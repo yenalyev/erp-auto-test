@@ -1,0 +1,121 @@
+{
+  "run": "nsp-description-dev-20261031-02",
+  "counts": {
+    "PASS": 2,
+    "SKIPPED": 6
+  },
+  "testngSummary": {
+    "ignored": "0",
+    "total": "8",
+    "passed": "2",
+    "failed": "0",
+    "skipped": "6"
+  },
+  "configurationFailures": [
+    {
+      "method": "cleanupAdjacentData",
+      "status": "FAIL",
+      "errorMessage": "\n              Connection refused: getsockopt\n            "
+    }
+  ],
+  "cleanupMethods": [
+    {
+      "method": "cleanupTransferData",
+      "status": "PASS",
+      "errorMessage": null
+    },
+    {
+      "method": "cleanupAdjacentData",
+      "status": "FAIL",
+      "errorMessage": "\n              Connection refused: getsockopt\n            "
+    },
+    {
+      "method": "cleanupAdjacentData",
+      "status": "PASS",
+      "errorMessage": null
+    },
+    {
+      "method": "cleanupAdjacentData",
+      "status": "PASS",
+      "errorMessage": null
+    },
+    {
+      "method": "cleanupAdjacentData",
+      "status": "PASS",
+      "errorMessage": null
+    },
+    {
+      "method": "cleanupAdjacentData",
+      "status": "PASS",
+      "errorMessage": null
+    },
+    {
+      "method": "cleanupAdjacentData",
+      "status": "PASS",
+      "errorMessage": null
+    },
+    {
+      "method": "cleanupAdjacentData",
+      "status": "PASS",
+      "errorMessage": null
+    }
+  ],
+  "results": [
+    {
+      "testCaseId": "TC-NSP-MOVE-API-004",
+      "status": "PASS",
+      "durationMs": 38377,
+      "executedAt": "2026-10-31T11:00:35",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-NSP-ADJ-API-010",
+      "status": "PASS",
+      "durationMs": 13967,
+      "executedAt": "2026-10-31T11:01:39",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-NSP-ADJ-API-023",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "executedAt": "2026-10-31T11:02:46",
+      "errorMessage": "Connection refused: getsockopt"
+    },
+    {
+      "testCaseId": "TC-NSP-ADJ-API-022",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "executedAt": "2026-10-31T11:02:46",
+      "errorMessage": "Connection refused: getsockopt"
+    },
+    {
+      "testCaseId": "TC-NSP-ADJ-API-021",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "executedAt": "2026-10-31T11:02:46",
+      "errorMessage": "Connection refused: getsockopt"
+    },
+    {
+      "testCaseId": "TC-NSP-ADJ-API-014",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "executedAt": "2026-10-31T11:02:46",
+      "errorMessage": "Connection refused: getsockopt"
+    },
+    {
+      "testCaseId": "TC-NSP-ADJ-API-013",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "executedAt": "2026-10-31T11:02:46",
+      "errorMessage": "Connection refused: getsockopt"
+    },
+    {
+      "testCaseId": "TC-NSP-ADJ-API-001",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "executedAt": "2026-10-31T11:02:46",
+      "errorMessage": "Connection refused: getsockopt"
+    }
+  ]
+}

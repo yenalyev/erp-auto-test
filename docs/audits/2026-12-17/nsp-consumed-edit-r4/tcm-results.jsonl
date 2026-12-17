@@ -1,0 +1,16 @@
+{"remoteRunId":"nsp-consumed-edit-dev-20261217-r4"}
+{"testCaseId":"TC-NSP-STOCK-API-001","status":"PASS","durationMs":2373,"errorMessage":null,"executedAt":"2026-12-17T12:05:38.376837600"}
+{"remoteRunId":"nsp-consumed-edit-dev-20261217-r4"}
+{"testCaseId":"TC-NSP-STOCK-UI-005","status":"FAIL","durationMs":24864,"errorMessage":"\r\nMultiple Failures (2 failures)\r\n-- failure 1 --Locator expected to have count: 2\nReceived: 3\n\nCall log:\n  - Locator.expect with timeout 5000ms\n  - waiting for locator(\"[data-slot='combobox-item']\")\n    9 × locator resolved to 3 elements\n      - unexpected value \"3\"\r\nat AssertionsBase.expectImpl(AssertionsBase.java:74)\r\n-- failure 2 --Locator expected to have count: 0\nReceived: 1\n\nCall log:\n  - Locator.expect with timeout 5000ms\n  - waiting for locator(\"[data-slot='combobox-item']\")\n    9 × locator resolved to 1 element\n      - unexpected value \"1\"\r\nat AssertionsBase.expectImpl(AssertionsBase.java:74)","executedAt":"2026-12-17T12:06:59.372838900"}
+{"remoteRunId":"nsp-consumed-edit-dev-20261217-r4"}
+{"testCaseId":"TC-NSP-STOCK-UI-006","status":"FAIL","durationMs":10568,"errorMessage":"Locator expected to have count: 0\nReceived: 3\n\nCall log:\n  - Locator.expect with timeout 5000ms\n  - waiting for locator(\"[data-slot='combobox-item']\")\n    9 × locator resolved to 3 elements\n      - unexpected value \"3\"","executedAt":"2026-12-17T12:07:10.136188400"}
+{"remoteRunId":"nsp-consumed-edit-dev-20261217-r4"}
+{"testCaseId":"TC-NSP-STOCK-UI-004","status":"PASS","durationMs":6713,"errorMessage":null,"executedAt":"2026-12-17T12:07:16.986727200"}
+{"remoteRunId":"nsp-consumed-edit-dev-20261217-r4"}
+{"testCaseId":"TC-NSP-STOCK-UI-007","status":"PASS","durationMs":7164,"errorMessage":null,"executedAt":"2026-12-17T12:07:24.277184200"}
+{"remoteRunId":"nsp-consumed-edit-dev-20261217-r4"}
+{"testCaseId":"TC-NSP-STOCK-UI-001","status":"PASS","durationMs":5587,"errorMessage":null,"executedAt":"2026-12-17T12:07:29.995031300"}
+{"remoteRunId":"nsp-consumed-edit-dev-20261217-r4"}
+{"testCaseId":"TC-NSP-STOCK-UI-002","status":"PASS","durationMs":14437,"errorMessage":null,"executedAt":"2026-12-17T12:07:44.549393"}
+{"remoteRunId":"nsp-consumed-edit-dev-20261217-r4"}
+{"testCaseId":"TC-NSP-STOCK-UI-003","status":"PASS","durationMs":18026,"errorMessage":null,"executedAt":"2026-12-17T12:08:02.694235100"}

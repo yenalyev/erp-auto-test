@@ -1,0 +1,34 @@
+[
+  {
+    "run": "expense-write-off-04-dev",
+    "cleanupExpense": [
+      "PASS",
+      "PASS"
+    ]
+  },
+  {
+    "run": "expense-write-off-05-dev",
+    "cleanupExpense": [
+      "PASS",
+      "PASS"
+    ]
+  },
+  {
+    "run": "expense-write-off-07-ui",
+    "cleanupExpense": [
+      "PASS"
+    ]
+  },
+  {
+    "run": "expense-write-off-10-description",
+    "cleanupExpense": [
+      "PASS"
+    ]
+  },
+  {
+    "run": "expense-write-off-11-navigation",
+    "cleanupExpense": [
+      "PASS"
+    ]
+  }
+]

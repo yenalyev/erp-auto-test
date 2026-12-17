@@ -1,6 +1,8 @@
 package com.erp.pages;
 
+import com.erp.api.endpoints.ApiEndpointDefinition;
 import com.erp.utils.config.ConfigProvider;
+import com.erp.utils.helpers.UiDownloadAssertions;
 import com.microsoft.playwright.Locator;
 import com.microsoft.playwright.Page;
 import com.microsoft.playwright.options.AriaRole;
@@ -8,6 +10,7 @@ import com.microsoft.playwright.options.LoadState;
 import com.microsoft.playwright.options.WaitForSelectorState;
 import lombok.extern.slf4j.Slf4j;
 
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.regex.Matcher;
@@ -31,7 +34,6 @@ public class TechnologicalMapsListPage extends BasePage {
     private static final String LOADING_TEXT = "Завантаження...";
     private static final String EMPTY_TEXT = "Немає даних";
     private static final String NOTES_COLUMN_HEADER = "Примітки";
-    private static final String INTERCHANGEABLE_COLUMN_HEADER = "Взаємозамінні";
     private static final String NOTES_EDIT_BUTTON_LABEL = "Редагувати примітки";
     private static final String NOTES_DIALOG_PLACEHOLDER = "Введіть примітки...";
     private static final String NOTES_SAVE_BUTTON = "Зберегти";
@@ -40,6 +42,11 @@ public class TechnologicalMapsListPage extends BasePage {
 
     public TechnologicalMapsListPage(Page page) {
         super(page);
+    }
+
+    public TechnologicalMapsListPage open() {
+        page.navigate(ConfigProvider.getBaseUrl() + PATH);
+        return waitForLoaded();
     }
 
     public TechnologicalMapsListPage openForStorage(long storageId) {
@@ -120,6 +127,48 @@ public class TechnologicalMapsListPage extends BasePage {
 
     public boolean isPageTitleVisible() {
         return page.getByRole(AriaRole.HEADING, new Page.GetByRoleOptions().setName(PAGE_TITLE)).isVisible();
+    }
+
+    public Locator exportExcelButton() {
+        return page.getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName("Експорт в Excel").setExact(true));
+    }
+
+    public byte[] downloadExcel() throws IOException {
+        return UiDownloadAssertions.downloadXlsx(page, exportExcelButton(), ApiEndpointDefinition.EXPORT_FILTERED_TECH_MAPS_GET);
+    }
+
+    public TechnologicalMapsListPage filterArchived() {
+        waitForTechMapsDuring(() -> {
+            page.getByRole(AriaRole.COMBOBOX).filter(new Locator.FilterOptions().setHasText("Активні")).click();
+            page.getByRole(AriaRole.OPTION, new Page.GetByRoleOptions()
+                    .setName(java.util.regex.Pattern.compile("^(Архівні|Неактивні)$"))).click();
+        });
+        waitForTableSettled();
+        return this;
+    }
+
+    public TechnologicalMapsListPage filterActive() {
+        waitForTechMapsDuring(() -> {
+            page.getByRole(AriaRole.COMBOBOX).filter(new Locator.FilterOptions()
+                    .setHasText(Pattern.compile("Архівні|Неактивні"))).click();
+            page.getByRole(AriaRole.OPTION, new Page.GetByRoleOptions().setName("Активні").setExact(true)).click();
+        });
+        waitForTableSettled();
+        return this;
+    }
+
+    public TechnologicalMapsListPage archiveTechMap(long id) {
+        page.getByTestId("technological-map-row-" + id + "-menu").click();
+        page.onceDialog(com.microsoft.playwright.Dialog::accept);
+        String path = ApiEndpointDefinition.TECH_MAP_DEACTIVATE.getPath().split("\\?")[0]
+                .replace("{id}", Long.toString(id));
+        var response = page.waitForResponse(r -> "DELETE".equals(r.request().method())
+                        && java.net.URI.create(r.url()).getPath().endsWith(path),
+                () -> page.getByTestId("technological-map-row-" + id + "-archive").click());
+        org.assertj.core.api.Assertions.assertThat(response.status()).as(response.text()).isIn(200, 204);
+        com.microsoft.playwright.assertions.PlaywrightAssertions.assertThat(
+                page.getByTestId("technological-map-row-" + id)).hasCount(0);
+        return waitForTableSettled();
     }
 
     public boolean isProductSearchVisible() {
@@ -231,6 +280,11 @@ public class TechnologicalMapsListPage extends BasePage {
         return new TechnologicalMapFormPage(page).waitForUpdateLoaded();
     }
 
+    public TechnologicalMapFormPage editTechMap(long id) {
+        clickTechMapAction(page.getByTestId("technological-map-row-" + id), "Редагувати");
+        return new TechnologicalMapFormPage(page).waitForUpdateLoaded();
+    }
+
     public TechnologicalMapFormPage cloneTechMap(String techMapName) {
         clickTechMapAction(techMapName, "Клонувати");
         return new TechnologicalMapFormPage(page).waitForCloneLoaded();
@@ -238,7 +292,10 @@ public class TechnologicalMapsListPage extends BasePage {
 
     /** Does not assume the action can load a form in the selected workspace. */
     public void clickTechMapAction(String techMapName, String action) {
-        Locator row = techMapRow(techMapName);
+        clickTechMapAction(techMapRow(techMapName), action);
+    }
+
+    private void clickTechMapAction(Locator row, String action) {
         if (action.equals("Редагувати") || action.equals("Клонувати")) {
             row.getByTitle("Інші дії", new Locator.GetByTitleOptions().setExact(true)).click();
             page.getByRole(AriaRole.MENUITEM, new Page.GetByRoleOptions().setName(action).setExact(true)).click();
@@ -470,13 +527,10 @@ public class TechnologicalMapsListPage extends BasePage {
         }
     }
 
-    public String getInterchangeableColumnTextForTechMap(String techMapName) {
-        int rowIndex = findRowIndexByTechMapName(techMapName);
-        int columnIndex = columnIndexByHeader(INTERCHANGEABLE_COLUMN_HEADER);
-        return textContent(page.locator("table tbody tr")
-                .nth(rowIndex)
-                .locator("td")
-                .nth(columnIndex));
+    public Locator ingredientCell(long techMapId) {
+        int columnIndex = columnIndexByHeader("Сировина");
+        return page.getByTestId("technological-map-row-" + techMapId)
+                .getByRole(AriaRole.CELL).nth(columnIndex);
     }
 
     private int columnIndexByHeader(String headerText) {

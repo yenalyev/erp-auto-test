@@ -1,0 +1,18 @@
+{
+  "projectId": 1,
+  "featureId": 93,
+  "environment": "dev",
+  "suite": "unit-analytics",
+  "remoteRunId": "unit-analytics-source-retest-20261027T141759",
+  "runName": "Unit analytics source-retest — dev — 2026-10-27 14:17:59 Kyiv",
+  "buildName": "Actual TestNG results; cleanup verified",
+  "results": [
+    {
+      "testCaseId": "TC-UA-API-001",
+      "status": "PASS",
+      "durationMs": 5380,
+      "executedAt": "2026-10-27T14:18:17",
+      "errorMessage": "ERP dev; historical source controls 7 from Cukrarnia and 5 outside; analytics view refreshed 2026-10-27T14:13:06.796328+02:00[Europe/Kyiv]. Current stock is 0 after original cleanup.\n['\\n                GET /api/v1/unit-analytics [default] → void\\n              ']: PASS; \n['\\n                GET /api/v1/unit-analytics/by-month [default] → void\\n              ']: PASS; \n['\\n                GET /api/v1/unit-analytics/by-resource [default] → void\\n              ']: PASS; \nEvidence: docs/audits/2026-10-27/unit-analytics-source-retest-20261027T141759-results.json"
+    }
+  ]
+}

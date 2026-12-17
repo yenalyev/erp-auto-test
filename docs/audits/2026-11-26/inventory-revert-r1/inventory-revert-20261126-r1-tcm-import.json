@@ -1,0 +1,87 @@
+{
+  "projectId": 1,
+  "remoteRunId": "inventory-revert-20261126-r1",
+  "runName": "Інвентаризація: скасування — inventory-revert-20261126-r1",
+  "environment": "dev",
+  "suite": "inventory-revert",
+  "buildName": "inventory-revert-20261126-r1",
+  "results": [
+    {
+      "testCaseId": "TC-INV-REVERT-UI-002",
+      "status": "PASS",
+      "durationMs": 27628,
+      "executedAt": "2026-11-26T10:37:38",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-INV-REVERT-UI-001",
+      "status": "PASS",
+      "durationMs": 19690,
+      "executedAt": "2026-11-26T10:38:39",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-INV-REVERT-UI-003",
+      "status": "PASS",
+      "durationMs": 12968,
+      "executedAt": "2026-11-26T10:39:31",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-INV-REVERT-API-008",
+      "status": "FAIL",
+      "durationMs": 5293,
+      "executedAt": "2026-11-26T10:31:16",
+      "errorMessage": "expected: 200 but was: 409"
+    },
+    {
+      "testCaseId": "TC-INV-REVERT-API-006",
+      "status": "FAIL",
+      "durationMs": 6722,
+      "executedAt": "2026-11-26T10:31:48",
+      "errorMessage": "expected: {13062L=10.0, 13063L=5.0, 13064L=7.0} but was: {13062L=10.0, 13063L=8.0, 13064L=7.0}"
+    },
+    {
+      "testCaseId": "TC-INV-REVERT-API-004",
+      "status": "PASS",
+      "durationMs": 14180,
+      "executedAt": "2026-11-26T10:32:20",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-INV-REVERT-API-003",
+      "status": "PASS",
+      "durationMs": 27624,
+      "executedAt": "2026-11-26T10:32:58",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-INV-REVERT-API-005",
+      "status": "PASS",
+      "durationMs": 26120,
+      "executedAt": "2026-11-26T10:34:58",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-INV-REVERT-API-001",
+      "status": "PASS",
+      "durationMs": 8918,
+      "executedAt": "2026-11-26T10:35:46",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-INV-REVERT-API-002",
+      "status": "PASS",
+      "durationMs": 22482,
+      "executedAt": "2026-11-26T10:36:18",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-INV-REVERT-API-007",
+      "status": "PASS",
+      "durationMs": 12247,
+      "executedAt": "2026-11-26T10:37:02",
+      "errorMessage": null
+    }
+  ]
+}

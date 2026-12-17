@@ -1,0 +1,5 @@
+# Create invoice
+
+```
+{"id":37,"supplier":{"id":15646,"name":"invoice-import-control-loc_1796718795035_T1"},"number":"IPbe81cd2fc9af-entered-status","documentDate":"2026-12-08","status":"ENTERED","comment":null,"services":[{"id":15647,"name":"IPbe81cd2fc9af-service-loc_1796718800732_T1"}],"lines":[{"id":38,"position":0,"kind":"UNKNOWN","resourceId":null,"equipmentModelId":null,"itemName":"IPbe81cd2fc9af невідомо","unit":"шт.","accResourceId":"IPbe81cd2fc9af невідомо","amount":1,"unitPrice":null,"matched":0,"matches":[],"units":[]}],"files":[{"id":11,"name":"invoice.png","contentType":"image/png","createdAt":"2026-12-08T08:33:21.621433498Z","createdBy":"vector"}],"declared":1,"matched":0,"unit":"шт.","awaitingGoods":true,"closedAt":null,"closedBy":null,"cancelledAt":null,"cancelledBy":null,"createdAt":"2026-12-08T08:33:21.613319010Z","createdBy":"vector","version":2,"operations":["EDIT","IDENTIFY","MATCH","CANCEL"],"closeBlockedBy":"NOT_READY","reopened":false,"sourceReceipt":null,"review":{"ready":false,"attention":[{"kind":"NEEDS_IDENTIFICATION","lineIds":[38]}],"incompleteKits":[]}}
+```

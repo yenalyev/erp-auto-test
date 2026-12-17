@@ -1,0 +1,38 @@
+{
+  "importResult": {
+    "runId": 290,
+    "matched": 1,
+    "created": 1,
+    "updated": 0,
+    "skippedManual": 0,
+    "skippedOutOfScope": 0,
+    "unmatched": [],
+    "outOfScope": []
+  },
+  "readback": {
+    "id": 290,
+    "name": "AUTO Брак: вкладення — run-06",
+    "status": "COMPLETED",
+    "environment": "dev",
+    "version": null,
+    "assignee": "autotest",
+    "testPlanId": 63,
+    "testPlanName": "AUTO TP REQ-DEF-ATT",
+    "startedAt": "2026-12-15T12:39:16.146086",
+    "completedAt": "2026-12-15T12:39:16.18532",
+    "createdAt": "2026-12-15T12:39:16.146233",
+    "items": [
+      {
+        "id": 17909,
+        "testId": "TC-DEF-ATT-UI-13",
+        "title": "Реальний старий запис після міграції V252",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-DEF-ATT-UI-13",
+        "executedAt": "2026-12-15T14:38:21.404"
+      }
+    ]
+  }
+}

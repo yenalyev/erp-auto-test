@@ -1,0 +1,5 @@
+# SUPPLIER_INVOICE_GET
+
+```
+{"id":122,"supplier":{"id":16316,"name":"invoice-import-control-loc_1797262545552_T1"},"number":"IPfe3d93fb43b5-manual-no-price","documentDate":"2026-12-14","status":"DRAFT","comment":null,"services":[{"id":16317,"name":"IPfe3d93fb43b5-service-loc_1797262550317_T1"},{"id":14895,"name":"Служба зв'язку"}],"lines":[{"id":141,"position":0,"kind":"UNKNOWN","resourceId":null,"equipmentModelId":null,"itemName":"IPfe3d93fb43b5 документарна назва","unit":"шт.","accResourceId":"IPfe3d93fb43b5 документарна назва","amount":1.00000,"unitPrice":null,"nomenclatureCode":null,"documentUnit":null,"grade":null,"sum":99.99,"manualSum":99.99,"matched":0,"matches":[],"units":[]}],"files":[],"declared":1.00000,"matched":0,"unit":"шт.","awaitingGoods":false,"closedAt":null,"closedBy":null,"cancelledAt":null,"cancelledBy":null,"createdAt":"2026-12-14T15:35:53.864183Z","createdBy":"vector","version":1,"operations":["EDIT","IDENTIFY","DELETE","ENTER","MATCH","CANCEL"],"closeBlockedBy":"FORBIDDEN","reopened":false,"sourceReceipt":null,"review":{"ready":false,"attention":[],"incompleteKits":[]}}
+```

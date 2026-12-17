@@ -1,0 +1,69 @@
+{
+  "featureDbId": 181,
+  "featureId": "REQ-REL-SIDEBAR",
+  "documentationMatchesSource": true,
+  "managedAcCount": 5,
+  "managedCaseCount": 5,
+  "cases": [
+    {
+      "id": 2152,
+      "testId": "TC-REL-SIDEBAR-UI-001",
+      "title": "Початкове перенесення локації",
+      "status": "ACTIVE",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "testType": "UI",
+      "executionStatus": "PASS",
+      "acId": "AC-01",
+      "featureId": "REQ-REL-SIDEBAR"
+    },
+    {
+      "id": 2153,
+      "testId": "TC-REL-SIDEBAR-UI-002",
+      "title": "Перемикання A на B",
+      "status": "ACTIVE",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "testType": "UI",
+      "executionStatus": "PASS",
+      "acId": "AC-02",
+      "featureId": "REQ-REL-SIDEBAR"
+    },
+    {
+      "id": 2154,
+      "testId": "TC-REL-SIDEBAR-UI-003",
+      "title": "Повернення до всіх локацій",
+      "status": "ACTIVE",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "testType": "UI",
+      "executionStatus": "PASS",
+      "acId": "AC-03",
+      "featureId": "REQ-REL-SIDEBAR"
+    },
+    {
+      "id": 2155,
+      "testId": "TC-REL-SIDEBAR-UI-004",
+      "title": "Відкриття з усіма локаціями",
+      "status": "ACTIVE",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "testType": "UI",
+      "executionStatus": "PASS",
+      "acId": "AC-04",
+      "featureId": "REQ-REL-SIDEBAR"
+    },
+    {
+      "id": 2156,
+      "testId": "TC-REL-SIDEBAR-UI-005",
+      "title": "Ручний вибір і reload",
+      "status": "ACTIVE",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "testType": "UI",
+      "executionStatus": "PASS",
+      "acId": "AC-05",
+      "featureId": "REQ-REL-SIDEBAR"
+    }
+  ]
+}

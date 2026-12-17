@@ -1,0 +1,16 @@
+HTTP/1.1 200 OK
+Cache-Control=no-cache, no-store, max-age=0, must-revalidate
+Content-Length=401
+Content-Type=application/json
+Date=Tue, 27 Oct 2026 12:16:35 GMT
+Expires=0
+Pragma=no-cache
+Strict-Transport-Security=max-age=31536000 ; includeSubDomains
+Vary=Origin
+Vary=Access-Control-Request-Method
+Vary=Access-Control-Request-Headers
+X-Content-Type-Options=nosniff
+X-Frame-Options=DENY
+X-Xss-Protection=0
+
+{"content":[{"active":false,"assetCategory":"REGULAR","category":{"id":1,"name":"Ресурс"},"id":6074,"imagePath":null,"name":"nsp-hist-comment-1-_1793103371480_T1","notes":null,"properties":[],"resourceFaitaAlias":null,"unit":{"id":1,"name":"штуки","shortName":"шт","active":true},"updatedAt":"2026-10-27T12:16:35.157834Z"}],"page":{"size":500,"number":0,"totalElements":1,"totalPages":1}}

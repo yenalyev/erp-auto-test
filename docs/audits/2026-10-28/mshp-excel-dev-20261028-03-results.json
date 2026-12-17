@@ -1,0 +1,357 @@
+{
+  "environment": "dev",
+  "endpoint": "https://dev.cukerochka.sbs",
+  "runDirectory": "target\\mshp-excel-dev-20261028-03",
+  "timezone": "Europe/Kyiv",
+  "counts": {
+    "PASS": 8
+  },
+  "regressionCounts": {
+    "PASS": 3
+  },
+  "regressionResults": [
+    {
+      "testCaseId": "TC-MSHP-API-008",
+      "status": "PASS",
+      "durationMs": 8252,
+      "executedAt": "2026-10-28T11:15:50.039000",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-MSHP-API-007",
+      "status": "PASS",
+      "durationMs": 2962,
+      "executedAt": "2026-10-28T11:15:46.800000",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-MSHP-UI-010",
+      "status": "PASS",
+      "durationMs": 6810,
+      "executedAt": "2026-10-28T11:15:58.500000",
+      "errorMessage": null
+    }
+  ],
+  "testngCounts": {
+    "passed": "11",
+    "failed": "0",
+    "skipped": "0",
+    "total": "11"
+  },
+  "configurationFailures": [],
+  "attachments": [
+    {
+      "testCaseId": "TC-MSHP-XLSX-UI-004",
+      "name": "TC-MSHP-XLSX-UI-004 — один день, обидві межі",
+      "path": "docs\\audits\\2026-10-28\\mshp-excel-dev-20261028-03-evidence\\TC-MSHP-XLSX-UI-004-0.png"
+    },
+    {
+      "testCaseId": "TC-MSHP-XLSX-UI-004",
+      "name": "TC-MSHP-XLSX-UI-004 — вчора без операцій",
+      "path": "docs\\audits\\2026-10-28\\mshp-excel-dev-20261028-03-evidence\\TC-MSHP-XLSX-UI-004-1.png"
+    },
+    {
+      "testCaseId": "TC-MSHP-XLSX-UI-004",
+      "name": "TC-MSHP-XLSX-UI-004 - final state",
+      "path": "docs\\audits\\2026-10-28\\mshp-excel-dev-20261028-03-evidence\\TC-MSHP-XLSX-UI-004-2.png"
+    },
+    {
+      "testCaseId": "TC-MSHP-XLSX-UI-004",
+      "name": "Export request",
+      "path": "docs\\audits\\2026-10-28\\mshp-excel-dev-20261028-03-evidence\\TC-MSHP-XLSX-UI-004-5-request.md"
+    },
+    {
+      "testCaseId": "TC-MSHP-XLSX-UI-004",
+      "name": "Списання малоцінки.xlsx",
+      "path": "docs\\audits\\2026-10-28\\mshp-excel-dev-20261028-03-evidence\\TC-MSHP-XLSX-UI-004-6.xlsx"
+    },
+    {
+      "testCaseId": "TC-MSHP-XLSX-UI-004",
+      "name": "Export request",
+      "path": "docs\\audits\\2026-10-28\\mshp-excel-dev-20261028-03-evidence\\TC-MSHP-XLSX-UI-004-7-request.md"
+    },
+    {
+      "testCaseId": "TC-MSHP-XLSX-UI-004",
+      "name": "Списання малоцінки.xlsx",
+      "path": "docs\\audits\\2026-10-28\\mshp-excel-dev-20261028-03-evidence\\TC-MSHP-XLSX-UI-004-8.xlsx"
+    },
+    {
+      "testCaseId": "TC-MSHP-XLSX-UI-007",
+      "name": "TC-MSHP-XLSX-UI-007 — друга сторінка, 26 операцій",
+      "path": "docs\\audits\\2026-10-28\\mshp-excel-dev-20261028-03-evidence\\TC-MSHP-XLSX-UI-007-0.png"
+    },
+    {
+      "testCaseId": "TC-MSHP-XLSX-UI-007",
+      "name": "TC-MSHP-XLSX-UI-007 - final state",
+      "path": "docs\\audits\\2026-10-28\\mshp-excel-dev-20261028-03-evidence\\TC-MSHP-XLSX-UI-007-1.png"
+    },
+    {
+      "testCaseId": "TC-MSHP-XLSX-UI-007",
+      "name": "Export request",
+      "path": "docs\\audits\\2026-10-28\\mshp-excel-dev-20261028-03-evidence\\TC-MSHP-XLSX-UI-007-64-request.md"
+    },
+    {
+      "testCaseId": "TC-MSHP-XLSX-UI-007",
+      "name": "Списання малоцінки.xlsx",
+      "path": "docs\\audits\\2026-10-28\\mshp-excel-dev-20261028-03-evidence\\TC-MSHP-XLSX-UI-007-65.xlsx"
+    },
+    {
+      "testCaseId": "TC-MSHP-XLSX-UI-003",
+      "name": "TC-MSHP-XLSX-UI-003 — категорія та A",
+      "path": "docs\\audits\\2026-10-28\\mshp-excel-dev-20261028-03-evidence\\TC-MSHP-XLSX-UI-003-0.png"
+    },
+    {
+      "testCaseId": "TC-MSHP-XLSX-UI-003",
+      "name": "TC-MSHP-XLSX-UI-003 — A OR B",
+      "path": "docs\\audits\\2026-10-28\\mshp-excel-dev-20261028-03-evidence\\TC-MSHP-XLSX-UI-003-1.png"
+    },
+    {
+      "testCaseId": "TC-MSHP-XLSX-UI-003",
+      "name": "TC-MSHP-XLSX-UI-003 — контрольна категорія",
+      "path": "docs\\audits\\2026-10-28\\mshp-excel-dev-20261028-03-evidence\\TC-MSHP-XLSX-UI-003-2.png"
+    },
+    {
+      "testCaseId": "TC-MSHP-XLSX-UI-003",
+      "name": "TC-MSHP-XLSX-UI-003 - final state",
+      "path": "docs\\audits\\2026-10-28\\mshp-excel-dev-20261028-03-evidence\\TC-MSHP-XLSX-UI-003-3.png"
+    },
+    {
+      "testCaseId": "TC-MSHP-XLSX-UI-003",
+      "name": "Export request",
+      "path": "docs\\audits\\2026-10-28\\mshp-excel-dev-20261028-03-evidence\\TC-MSHP-XLSX-UI-003-6-request.md"
+    },
+    {
+      "testCaseId": "TC-MSHP-XLSX-UI-003",
+      "name": "Списання малоцінки.xlsx",
+      "path": "docs\\audits\\2026-10-28\\mshp-excel-dev-20261028-03-evidence\\TC-MSHP-XLSX-UI-003-7.xlsx"
+    },
+    {
+      "testCaseId": "TC-MSHP-XLSX-UI-003",
+      "name": "Export request",
+      "path": "docs\\audits\\2026-10-28\\mshp-excel-dev-20261028-03-evidence\\TC-MSHP-XLSX-UI-003-12-request.md"
+    },
+    {
+      "testCaseId": "TC-MSHP-XLSX-UI-003",
+      "name": "Списання малоцінки.xlsx",
+      "path": "docs\\audits\\2026-10-28\\mshp-excel-dev-20261028-03-evidence\\TC-MSHP-XLSX-UI-003-13.xlsx"
+    },
+    {
+      "testCaseId": "TC-MSHP-XLSX-UI-003",
+      "name": "Export request",
+      "path": "docs\\audits\\2026-10-28\\mshp-excel-dev-20261028-03-evidence\\TC-MSHP-XLSX-UI-003-14-request.md"
+    },
+    {
+      "testCaseId": "TC-MSHP-XLSX-UI-003",
+      "name": "Списання малоцінки.xlsx",
+      "path": "docs\\audits\\2026-10-28\\mshp-excel-dev-20261028-03-evidence\\TC-MSHP-XLSX-UI-003-15.xlsx"
+    },
+    {
+      "testCaseId": "TC-MSHP-XLSX-UI-001",
+      "name": "TC-MSHP-XLSX-UI-001 — журнал і кнопка експорту",
+      "path": "docs\\audits\\2026-10-28\\mshp-excel-dev-20261028-03-evidence\\TC-MSHP-XLSX-UI-001-0.png"
+    },
+    {
+      "testCaseId": "TC-MSHP-XLSX-UI-001",
+      "name": "TC-MSHP-XLSX-UI-001 - final state",
+      "path": "docs\\audits\\2026-10-28\\mshp-excel-dev-20261028-03-evidence\\TC-MSHP-XLSX-UI-001-1.png"
+    },
+    {
+      "testCaseId": "TC-MSHP-XLSX-UI-001",
+      "name": "Export request",
+      "path": "docs\\audits\\2026-10-28\\mshp-excel-dev-20261028-03-evidence\\TC-MSHP-XLSX-UI-001-16-request.md"
+    },
+    {
+      "testCaseId": "TC-MSHP-XLSX-UI-001",
+      "name": "Списання малоцінки.xlsx",
+      "path": "docs\\audits\\2026-10-28\\mshp-excel-dev-20261028-03-evidence\\TC-MSHP-XLSX-UI-001-17.xlsx"
+    },
+    {
+      "testCaseId": "TC-MSHP-XLSX-UI-006",
+      "name": "TC-MSHP-XLSX-UI-006 — порожній пошук",
+      "path": "docs\\audits\\2026-10-28\\mshp-excel-dev-20261028-03-evidence\\TC-MSHP-XLSX-UI-006-0.png"
+    },
+    {
+      "testCaseId": "TC-MSHP-XLSX-UI-006",
+      "name": "TC-MSHP-XLSX-UI-006 - final state",
+      "path": "docs\\audits\\2026-10-28\\mshp-excel-dev-20261028-03-evidence\\TC-MSHP-XLSX-UI-006-1.png"
+    },
+    {
+      "testCaseId": "TC-MSHP-XLSX-UI-006",
+      "name": "Export request",
+      "path": "docs\\audits\\2026-10-28\\mshp-excel-dev-20261028-03-evidence\\TC-MSHP-XLSX-UI-006-2-request.md"
+    },
+    {
+      "testCaseId": "TC-MSHP-XLSX-UI-006",
+      "name": "Списання малоцінки.xlsx",
+      "path": "docs\\audits\\2026-10-28\\mshp-excel-dev-20261028-03-evidence\\TC-MSHP-XLSX-UI-006-3.xlsx"
+    },
+    {
+      "testCaseId": "TC-MSHP-XLSX-UI-002",
+      "name": "TC-MSHP-XLSX-UI-002 — пошук cloth",
+      "path": "docs\\audits\\2026-10-28\\mshp-excel-dev-20261028-03-evidence\\TC-MSHP-XLSX-UI-002-0.png"
+    },
+    {
+      "testCaseId": "TC-MSHP-XLSX-UI-002",
+      "name": "TC-MSHP-XLSX-UI-002 — змінено на gloves",
+      "path": "docs\\audits\\2026-10-28\\mshp-excel-dev-20261028-03-evidence\\TC-MSHP-XLSX-UI-002-1.png"
+    },
+    {
+      "testCaseId": "TC-MSHP-XLSX-UI-002",
+      "name": "TC-MSHP-XLSX-UI-002 - final state",
+      "path": "docs\\audits\\2026-10-28\\mshp-excel-dev-20261028-03-evidence\\TC-MSHP-XLSX-UI-002-2.png"
+    },
+    {
+      "testCaseId": "TC-MSHP-XLSX-UI-002",
+      "name": "Export request",
+      "path": "docs\\audits\\2026-10-28\\mshp-excel-dev-20261028-03-evidence\\TC-MSHP-XLSX-UI-002-5-request.md"
+    },
+    {
+      "testCaseId": "TC-MSHP-XLSX-UI-002",
+      "name": "Списання малоцінки.xlsx",
+      "path": "docs\\audits\\2026-10-28\\mshp-excel-dev-20261028-03-evidence\\TC-MSHP-XLSX-UI-002-6.xlsx"
+    },
+    {
+      "testCaseId": "TC-MSHP-XLSX-UI-002",
+      "name": "Export request",
+      "path": "docs\\audits\\2026-10-28\\mshp-excel-dev-20261028-03-evidence\\TC-MSHP-XLSX-UI-002-9-request.md"
+    },
+    {
+      "testCaseId": "TC-MSHP-XLSX-UI-002",
+      "name": "Списання малоцінки.xlsx",
+      "path": "docs\\audits\\2026-10-28\\mshp-excel-dev-20261028-03-evidence\\TC-MSHP-XLSX-UI-002-10.xlsx"
+    },
+    {
+      "testCaseId": "TC-MSHP-XLSX-UI-005",
+      "name": "TC-MSHP-XLSX-UI-005 — перетин фільтрів",
+      "path": "docs\\audits\\2026-10-28\\mshp-excel-dev-20261028-03-evidence\\TC-MSHP-XLSX-UI-005-0.png"
+    },
+    {
+      "testCaseId": "TC-MSHP-XLSX-UI-005",
+      "name": "TC-MSHP-XLSX-UI-005 — скинуто фільтри",
+      "path": "docs\\audits\\2026-10-28\\mshp-excel-dev-20261028-03-evidence\\TC-MSHP-XLSX-UI-005-1.png"
+    },
+    {
+      "testCaseId": "TC-MSHP-XLSX-UI-005",
+      "name": "TC-MSHP-XLSX-UI-005 - final state",
+      "path": "docs\\audits\\2026-10-28\\mshp-excel-dev-20261028-03-evidence\\TC-MSHP-XLSX-UI-005-2.png"
+    },
+    {
+      "testCaseId": "TC-MSHP-XLSX-UI-005",
+      "name": "Export request",
+      "path": "docs\\audits\\2026-10-28\\mshp-excel-dev-20261028-03-evidence\\TC-MSHP-XLSX-UI-005-5-request.md"
+    },
+    {
+      "testCaseId": "TC-MSHP-XLSX-UI-005",
+      "name": "Списання малоцінки.xlsx",
+      "path": "docs\\audits\\2026-10-28\\mshp-excel-dev-20261028-03-evidence\\TC-MSHP-XLSX-UI-005-6.xlsx"
+    },
+    {
+      "testCaseId": "TC-MSHP-XLSX-UI-005",
+      "name": "Export request",
+      "path": "docs\\audits\\2026-10-28\\mshp-excel-dev-20261028-03-evidence\\TC-MSHP-XLSX-UI-005-9-request.md"
+    },
+    {
+      "testCaseId": "TC-MSHP-XLSX-UI-005",
+      "name": "Списання малоцінки.xlsx",
+      "path": "docs\\audits\\2026-10-28\\mshp-excel-dev-20261028-03-evidence\\TC-MSHP-XLSX-UI-005-10.xlsx"
+    },
+    {
+      "testCaseId": "TC-MSHP-API-008",
+      "name": "TC-MSHP-API-008 - final state",
+      "path": "docs\\audits\\2026-10-28\\mshp-excel-dev-20261028-03-evidence\\TC-MSHP-API-008-0.png"
+    },
+    {
+      "testCaseId": "TC-MSHP-API-007",
+      "name": "TC-MSHP-API-007 - final state",
+      "path": "docs\\audits\\2026-10-28\\mshp-excel-dev-20261028-03-evidence\\TC-MSHP-API-007-0.png"
+    },
+    {
+      "testCaseId": "TC-MSHP-UI-010",
+      "name": "TC-MSHP-UI-010 - final state",
+      "path": "docs\\audits\\2026-10-28\\mshp-excel-dev-20261028-03-evidence\\TC-MSHP-UI-010-0.png"
+    },
+    {
+      "testCaseId": "TC-MSHP-XLSX-UI-008",
+      "name": "TC-MSHP-XLSX-UI-008 — користувачу без права заборонено",
+      "path": "docs\\audits\\2026-10-28\\mshp-excel-dev-20261028-03-evidence\\TC-MSHP-XLSX-UI-008-0.png"
+    },
+    {
+      "testCaseId": "TC-MSHP-XLSX-UI-008",
+      "name": "TC-MSHP-XLSX-UI-008 — Бухгалтер читає історію",
+      "path": "docs\\audits\\2026-10-28\\mshp-excel-dev-20261028-03-evidence\\TC-MSHP-XLSX-UI-008-1.png"
+    },
+    {
+      "testCaseId": "TC-MSHP-XLSX-UI-008",
+      "name": "TC-MSHP-XLSX-UI-008 - final state",
+      "path": "docs\\audits\\2026-10-28\\mshp-excel-dev-20261028-03-evidence\\TC-MSHP-XLSX-UI-008-2.png"
+    },
+    {
+      "testCaseId": "TC-MSHP-XLSX-UI-008",
+      "name": "Export request",
+      "path": "docs\\audits\\2026-10-28\\mshp-excel-dev-20261028-03-evidence\\TC-MSHP-XLSX-UI-008-9-request.md"
+    },
+    {
+      "testCaseId": "TC-MSHP-XLSX-UI-008",
+      "name": "Списання малоцінки.xlsx",
+      "path": "docs\\audits\\2026-10-28\\mshp-excel-dev-20261028-03-evidence\\TC-MSHP-XLSX-UI-008-10.xlsx"
+    }
+  ],
+  "results": [
+    {
+      "testCaseId": "TC-MSHP-XLSX-UI-001",
+      "status": "PASS",
+      "durationMs": 7749,
+      "executedAt": "2026-10-28T11:13:49.018000",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-MSHP-XLSX-UI-002",
+      "status": "PASS",
+      "durationMs": 5589,
+      "executedAt": "2026-10-28T11:14:06.257000",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-MSHP-XLSX-UI-003",
+      "status": "PASS",
+      "durationMs": 9708,
+      "executedAt": "2026-10-28T11:13:31.856000",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-MSHP-XLSX-UI-004",
+      "status": "PASS",
+      "durationMs": 5709,
+      "executedAt": "2026-10-28T11:14:00.311000",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-MSHP-XLSX-UI-005",
+      "status": "PASS",
+      "durationMs": 6867,
+      "executedAt": "2026-10-28T11:13:41.833000",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-MSHP-XLSX-UI-006",
+      "status": "PASS",
+      "durationMs": 3200,
+      "executedAt": "2026-10-28T11:13:56.950000",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-MSHP-XLSX-UI-007",
+      "status": "PASS",
+      "durationMs": 36297,
+      "executedAt": "2026-10-28T11:14:12.029000",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-MSHP-XLSX-UI-008",
+      "status": "PASS",
+      "durationMs": 21723,
+      "executedAt": "2026-10-28T11:13:09.787000",
+      "errorMessage": null
+    }
+  ]
+}

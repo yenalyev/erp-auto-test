@@ -1,0 +1,16 @@
+{
+  "projectId": 1,
+  "remoteRunId": "kit-receipt-r3-adjacent-20261215",
+  "runName": "kit-receipt-r3 — суміжна накладна комплекту",
+  "environment": "dev",
+  "suite": "supplier-invoices",
+  "results": [
+    {
+      "testCaseId": "TC-SIF-API-011",
+      "status": "FAIL",
+      "durationMs": 1137,
+      "executedAt": "2026-12-15T16:46:14",
+      "errorMessage": "TEST ERROR: застарілий provider FUND; виправлено на VOLUNTEER за актуальним контрактом. [Response: {\"errors\":[{\"field\":\"kits[0].provider\",\"messages\":[\"Некоректні дані запиту\"]}]}] \r\nExpecting actual:\r\n  400\r\nto be between:\r\n  [200, 299]\r\n"
+    }
+  ]
+}

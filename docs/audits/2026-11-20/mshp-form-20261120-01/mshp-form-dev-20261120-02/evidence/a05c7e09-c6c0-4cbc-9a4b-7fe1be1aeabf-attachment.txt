@@ -1,0 +1,16 @@
+HTTP/1.1 200 OK
+Cache-Control=no-cache, no-store, max-age=0, must-revalidate
+Content-Length=593
+Content-Type=application/json
+Date=Fri, 20 Nov 2026 14:55:09 GMT
+Expires=0
+Pragma=no-cache
+Strict-Transport-Security=max-age=31536000 ; includeSubDomains
+Vary=Origin
+Vary=Access-Control-Request-Method
+Vary=Access-Control-Request-Headers
+X-Content-Type-Options=nosniff
+X-Frame-Options=DENY
+X-Xss-Protection=0
+
+[{"id":55095,"amount":10.00000,"date":"2026-11-19T22:00:00Z","batchUuid":"40249b09-0723-4ddf-88ad-197c80cf666e","batchNumber":"mshp-40d8bd09-batch-B","isProduced":false,"techmap":null,"storage":{"id":7078,"name":"mshp-40d8bd09-a-loc_1795186476367_T1"},"accResourceId":null,"accResourceName":null},{"id":55094,"amount":19.00000,"date":"2026-11-19T22:00:00Z","batchUuid":"b6a75a8f-9f56-4f5f-9fc5-2b96e890420d","batchNumber":"mshp-40d8bd09-batch-A","isProduced":false,"techmap":null,"storage":{"id":7078,"name":"mshp-40d8bd09-a-loc_1795186476367_T1"},"accResourceId":null,"accResourceName":null}]

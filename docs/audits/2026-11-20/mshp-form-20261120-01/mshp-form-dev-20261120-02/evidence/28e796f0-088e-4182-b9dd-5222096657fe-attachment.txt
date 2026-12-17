@@ -1,0 +1,16 @@
+HTTP/1.1 200 OK
+Cache-Control=no-cache, no-store, max-age=0, must-revalidate
+Content-Length=353
+Content-Type=application/json
+Date=Fri, 20 Nov 2026 14:54:42 GMT
+Expires=0
+Pragma=no-cache
+Strict-Transport-Security=max-age=31536000 ; includeSubDomains
+Vary=Origin
+Vary=Access-Control-Request-Method
+Vary=Access-Control-Request-Headers
+X-Content-Type-Options=nosniff
+X-Frame-Options=DENY
+X-Xss-Protection=0
+
+{"active":true,"assetCategory":"LOW_VALUE_ITEM","category":{"id":1,"name":"Ресурс"},"id":6963,"imagePath":null,"name":"mshp-40d8bd09-no-stock_1795186481283_T1","nonSeries":false,"notes":null,"properties":[],"resourceFaitaAlias":null,"unit":{"id":1,"name":"штуки","shortName":"шт","active":true},"updatedAt":"2026-11-20T14:54:42.017934580Z"}

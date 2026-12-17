@@ -1,0 +1,125 @@
+{
+  "id": 225,
+  "name": "AUTO Адаптивна таблиця Видано/Отримано — dev — relocation-responsive-dev-20261027-initial",
+  "status": "COMPLETED",
+  "environment": "dev",
+  "version": null,
+  "assignee": "autotest",
+  "testPlanId": 59,
+  "testPlanName": "AUTO TP REQ-REL-RESP",
+  "startedAt": "2026-10-27T16:10:09.360094",
+  "completedAt": "2026-10-27T16:10:09.799035",
+  "createdAt": "2026-10-27T16:10:09.360205",
+  "items": [
+    {
+      "id": 19500,
+      "testId": "TC-REL-RESP-UI-001",
+      "title": "Повна таблиця ≥1920",
+      "status": "SKIPPED",
+      "actualResult": null,
+      "comment": null,
+      "defectId": null,
+      "automationTestId": "TC-REL-RESP-UI-001",
+      "executedAt": "2026-10-27T16:10:09.406591"
+    },
+    {
+      "id": 19501,
+      "testId": "TC-REL-RESP-UI-002",
+      "title": "Компактні дії 1536–1919",
+      "status": "SKIPPED",
+      "actualResult": null,
+      "comment": null,
+      "defectId": null,
+      "automationTestId": "TC-REL-RESP-UI-002",
+      "executedAt": "2026-10-27T16:10:09.459036"
+    },
+    {
+      "id": 19502,
+      "testId": "TC-REL-RESP-UI-003",
+      "title": "Маршрут 1280–1535",
+      "status": "SKIPPED",
+      "actualResult": null,
+      "comment": null,
+      "defectId": null,
+      "automationTestId": "TC-REL-RESP-UI-003",
+      "executedAt": "2026-10-27T16:10:09.499359"
+    },
+    {
+      "id": 19503,
+      "testId": "TC-REL-RESP-UI-004",
+      "title": "Маршрут без приміток 1024–1279",
+      "status": "SKIPPED",
+      "actualResult": null,
+      "comment": null,
+      "defectId": null,
+      "automationTestId": "TC-REL-RESP-UI-004",
+      "executedAt": "2026-10-27T16:10:09.538038"
+    },
+    {
+      "id": 19504,
+      "testId": "TC-REL-RESP-UI-005",
+      "title": "Картки нижче 1024",
+      "status": "SKIPPED",
+      "actualResult": null,
+      "comment": null,
+      "defectId": null,
+      "automationTestId": "TC-REL-RESP-UI-005",
+      "executedAt": "2026-10-27T16:10:09.576331"
+    },
+    {
+      "id": 19505,
+      "testId": "TC-REL-RESP-UI-006",
+      "title": "Повні деталі та індикатор примітки",
+      "status": "SKIPPED",
+      "actualResult": null,
+      "comment": null,
+      "defectId": null,
+      "automationTestId": "TC-REL-RESP-UI-006",
+      "executedAt": "2026-10-27T16:10:09.613732"
+    },
+    {
+      "id": 19506,
+      "testId": "TC-REL-RESP-UI-007",
+      "title": "Довільні стовпці й збереження вибору",
+      "status": "SKIPPED",
+      "actualResult": null,
+      "comment": null,
+      "defectId": null,
+      "automationTestId": "TC-REL-RESP-UI-007",
+      "executedAt": "2026-10-27T16:10:09.651873"
+    },
+    {
+      "id": 19507,
+      "testId": "TC-REL-RESP-UI-008",
+      "title": "Меню ⋯: Esc, клік, scroll та край екрана",
+      "status": "SKIPPED",
+      "actualResult": null,
+      "comment": null,
+      "defectId": null,
+      "automationTestId": "TC-REL-RESP-UI-008",
+      "executedAt": "2026-10-27T16:10:09.687481"
+    },
+    {
+      "id": 19508,
+      "testId": "TC-REL-RESP-UI-009",
+      "title": "Бізнес-регресія дій",
+      "status": "SKIPPED",
+      "actualResult": null,
+      "comment": null,
+      "defectId": null,
+      "automationTestId": "TC-REL-RESP-UI-009",
+      "executedAt": "2026-10-27T16:10:09.727007"
+    },
+    {
+      "id": 19509,
+      "testId": "TC-REL-RESP-UI-010",
+      "title": "Кнопка деталей лише за прихованого вмісту",
+      "status": "SKIPPED",
+      "actualResult": null,
+      "comment": null,
+      "defectId": null,
+      "automationTestId": "TC-REL-RESP-UI-010",
+      "executedAt": "2026-10-27T16:10:09.767122"
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+# SUPPLIER_INVOICE_GET
+
+```
+{"id":243,"supplier":{"id":17394,"name":"invoice-import-control-loc_1797418132978_T3"},"number":"IP524a39240b6f-ui-edit","documentDate":"2026-12-16","status":"ENTERED","comment":null,"services":[{"id":17395,"name":"IP524a39240b6f-service-loc_1797418137435_T3"}],"lines":[{"id":286,"position":0,"kind":"UNKNOWN","resourceId":null,"equipmentModelId":null,"itemName":"IP524a39240b6f додано","unit":"шт.","accResourceId":"IP524a39240b6f додано","amount":1.00000,"unitPrice":null,"nomenclatureCode":null,"documentUnit":null,"grade":null,"sum":null,"manualSum":null,"matched":0,"matches":[],"units":[]}],"files":[],"declared":1.00000,"matched":0,"unit":"шт.","awaitingGoods":true,"closedAt":null,"closedBy":null,"cancelledAt":null,"cancelledBy":null,"createdAt":"2026-12-16T10:48:58.778033Z","createdBy":"vector","version":6,"operations":["EDIT","EDIT_LINES","IDENTIFY","MATCH","CANCEL"],"closeBlockedBy":"NOT_READY","reopened":true,"sourceReceipt":{"relocationId":33295,"date":"2026-12-16","documentStatus":"OPTIONAL"},"review":{"ready":false,"attention":[{"kind":"NEEDS_IDENTIFICATION","lineIds":[286]}],"incompleteKits":[]}}
+```

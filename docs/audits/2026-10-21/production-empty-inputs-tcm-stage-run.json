@@ -1,0 +1,128 @@
+{
+  "result": "SUCCESS",
+  "baseUrl": "http://localhost:18100",
+  "importResponse": {
+    "runId": 212,
+    "matched": 9,
+    "created": 9,
+    "updated": 0,
+    "skippedManual": 0,
+    "skippedOutOfScope": 0,
+    "unmatched": [],
+    "outOfScope": []
+  },
+  "run": {
+    "id": 212,
+    "name": "AUTO Production empty inputs — dev — 2026-10-21",
+    "status": "COMPLETED",
+    "environment": "dev",
+    "version": null,
+    "assignee": "autotest",
+    "testPlanId": 40,
+    "testPlanName": "AUTO TP REQ-PROD-EMPTY",
+    "startedAt": "2026-10-21T12:12:20.176343",
+    "completedAt": "2026-10-21T12:12:20.775395",
+    "createdAt": "2026-10-21T12:12:20.177095",
+    "items": [
+      {
+        "id": 20903,
+        "testId": "TC-PROD-EMPTY-API-001",
+        "title": "Порожній список сировини",
+        "status": "FAIL",
+        "actualResult": "{\"role\": \"CREW_INVENTORY_OPERATOR\", \"variant\": \"null\"}: \r\nMultiple Failures (1 failure)\r\n-- failure 1 --\r\n[Validation HTTP status: Something went wrong] \r\nexpected: 400\r\n but was: 500\r\nat ProductionEmptyInputsApiTest.rejectWithoutEffects(ProductionEmptyInputsApiTest.java:148)\n\n{\"role\": \"CREW_INVENTORY_OPERATOR\", \"variant\": \"omitted\"}: \r\nMultiple Failures (1 failure)\r\n-- failure 1 --\r\n[Validation HTTP status: Something went wrong] \r\nexpected: 400\r\n but was: 500\r\nat ProductionEmptyInputsApiTest.rejectWithoutEffects(ProductionEmptyInputsApiTest.java:148)\n\n{\"role\": \"BUSINESS_UNIT_OWNER\", \"variant\": \"null\"}: \r\nMultiple Failures (1 failure)\r\n-- failure 1 --\r\n[Validation HTTP status: Something went wrong] \r\nexpected: 400\r\n but was: 500\r\nat ProductionEmptyInputsApiTest.rejectWithoutEffects(ProductionEmptyInputsApiTest.java:148)\n\n{\"role\": \"BUSINESS_UNIT_OWNER\", \"variant\": \"omitted\"}: \r\nMultiple Failures (1 failure)\r\n-- failure 1 --\r\n[Validation HTTP status: Something went wrong] \r\nexpected: 400\r\n but was: 500\r\nat ProductionEmptyInputsApiTest.rejectWithoutEffects(ProductionEmptyInputsApiTest.java:148)",
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-PROD-EMPTY-API-001",
+        "executedAt": "2026-10-21T15:05:31"
+      },
+      {
+        "id": 20904,
+        "testId": "TC-PROD-EMPTY-API-002",
+        "title": "Порожні поля рядка сировини",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-PROD-EMPTY-API-002",
+        "executedAt": "2026-10-21T15:04:51"
+      },
+      {
+        "id": 20905,
+        "testId": "TC-PROD-EMPTY-API-003",
+        "title": "Пропущений обов'язковий компонент",
+        "status": "FAIL",
+        "actualResult": "{\"role\": \"CREW_INVENTORY_OPERATOR\"}: \r\nMultiple Failures (2 failures)\r\n-- failure 1 --\r\n[Validation HTTP status: [{\"id\":16124,\"amount\":1.0,\"technologicalMap\":{\"id\":2611,\"name\":\"Production-TM-1792584160884\"},\"product\":{\"id\":5330,\"name\":\"PRD-OUT-1792584158929_1792584160401_T1\"},\"storage\":{\"id\":4540,\"name\":\"raw-batch-rule--loc_1792584143544_T1\"},\"input\":[{\"resource\":{\"active\":null,\"category\":null,\"id\":5328,\"imagePath\":null,\"name\":\"PRD-IN1-1792584158929_1792584158933_T1\",\"notes\":null,\"properties\":null,\"resourceFaitaAlias\":null,\"unit\":{\"id\":1,\"name\":\"штуки\",\"shortName\":\"шт\",\"active\":null},\"updatedAt\":null},\"amount\":10.00000,\"totalAmount\":10.00000}],\"date\":\"2026-10-21\",\"batchNumber\":\"AT-3d57a3a8\",\"time\":null,\"shift\":{\"shiftId\":212,\"name\":\"empty-inputs-180245\",\"workerQty\":4,\"timeStart\":\"08:00:00\",\"timeEnd\":\"16:00:00\"},\"notes\":null}]] \r\nexpected: 400\r\n but was: 200\r\nat ProductionEmptyInputsApiTest.rejectWithoutEffects(ProductionEmptyInputsApiTest.java:148)\r\n-- failure 2 --\r\n[Journal, raw/finished stocks and all batch quantities must be unchanged] \r\nexpected: Snapshot[stock={5328=1100.0, 5329=1100.0, 5330=0.0}, batches={5328:15390267-c217-4fdf-9237-b874f4535c18=100.0, 5328:6ba8f16b-da7a-4a01-ac47-c9294b27ad82=500.0, 5328:9f6edbdc-debf-4d8c-92a3-9bed3854ae36=500.0, 5329:3849f14e-8693-45ad-ab28-57a6036044d3=500.0, 5329:4befc60d-d511-4e5f-a138-4a7c2bac3c43=500.0, 5329:7e634c4d-55c8-4d86-87d5-da497adf707d=100.0}, journal=0, ingredients=]\r\n but was: Snapshot[stock={5328=1090.0, 5329=1100.0, 5330=1.0}, batches={5328:15390267-c217-4fdf-9237-b874f4535c18=90.0, 5328:6ba8f16b-da7a-4a01-ac47-c9294b27ad82=500.0, 5328:9f6edbdc-debf-4d8c-92a3-9bed3854ae36=500.0, 5329:3849f14e-8693-45ad-ab28-57a6036044d3=500.0, 5329:4befc60d-d511-4e5f-a138-4a7c2bac3c43=500.0, 5329:7e634c4d-55c8-4d86-87d5-da497adf707d=100.0, 5330:afd74969-1570-4865-bc0d-1e12c605b771=1.0}, journal=1, ingredients=]\r\nat ProductionEmptyInputsApiTest.rejectWithoutEffects(ProductionEmptyInputsApiTest.java:149)\n\n{\"role\": \"BUSINESS_UNIT_OWNER\"}: \r\nMultiple Failures (2 failures)\r\n-- failure 1 --\r\n[Validation HTTP status: [{\"id\":16123,\"amount\":1.0,\"technologicalMap\":{\"id\":2611,\"name\":\"Production-TM-1792584160884\"},\"product\":{\"id\":5330,\"name\":\"PRD-OUT-1792584158929_1792584160401_T1\"},\"storage\":{\"id\":4540,\"name\":\"raw-batch-rule--loc_1792584143544_T1\"},\"input\":[{\"resource\":{\"active\":null,\"category\":null,\"id\":5328,\"imagePath\":null,\"name\":\"PRD-IN1-1792584158929_1792584158933_T1\",\"notes\":null,\"properties\":null,\"resourceFaitaAlias\":null,\"unit\":{\"id\":1,\"name\":\"штуки\",\"shortName\":\"шт\",\"active\":null},\"updatedAt\":null},\"amount\":10.00000,\"totalAmount\":10.00000}],\"date\":\"2026-10-21\",\"batchNumber\":\"AT-cb9c8c12\",\"time\":null,\"shift\":{\"shiftId\":212,\"name\":\"empty-inputs-180245\",\"workerQty\":4,\"timeStart\":\"08:00:00\",\"timeEnd\":\"16:00:00\"},\"notes\":null}]] \r\nexpected: 400\r\n but was: 200\r\nat ProductionEmptyInputsApiTest.rejectWithoutEffects(ProductionEmptyInputsApiTest.java:148)\r\n-- failure 2 --\r\n[Journal, raw/finished stocks and all batch quantities must be unchanged] \r\nexpected: Snapshot[stock={5328=1100.0, 5329=1100.0, 5330=0.0}, batches={5328:15390267-c217-4fdf-9237-b874f4535c18=100.0, 5328:6ba8f16b-da7a-4a01-ac47-c9294b27ad82=500.0, 5328:9f6edbdc-debf-4d8c-92a3-9bed3854ae36=500.0, 5329:3849f14e-8693-45ad-ab28-57a6036044d3=500.0, 5329:4befc60d-d511-4e5f-a138-4a7c2bac3c43=500.0, 5329:7e634c4d-55c8-4d86-87d5-da497adf707d=100.0}, journal=0, ingredients=]\r\n but was: Snapshot[stock={5328=1090.0, 5329=1100.0, 5330=1.0}, batches={5328:15390267-c217-4fdf-9237-b874f4535c18=90.0, 5328:6ba8f16b-da7a-4a01-ac47-c9294b27ad82=500.0, 5328:9f6edbdc-debf-4d8c-92a3-9bed3854ae36=500.0, 5329:3849f14e-8693-45ad-ab28-57a6036044d3=500.0, 5329:4befc60d-d511-4e5f-a138-4a7c2bac3c43=500.0, 5329:7e634c4d-55c8-4d86-87d5-da497adf707d=100.0, 5330:4ad8e890-72ab-4143-821c-dee21a5a4706=1.0}, journal=1, ingredients=]\r\nat ProductionEmptyInputsApiTest.rejectWithoutEffects(ProductionEmptyInputsApiTest.java:149)",
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-PROD-EMPTY-API-003",
+        "executedAt": "2026-10-21T15:05:54"
+      },
+      {
+        "id": 20906,
+        "testId": "TC-PROD-EMPTY-API-004",
+        "title": "Атомарність пакетного створення",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-PROD-EMPTY-API-004",
+        "executedAt": "2026-10-21T15:05:42"
+      },
+      {
+        "id": 20907,
+        "testId": "TC-PROD-EMPTY-API-005",
+        "title": "Валідна сировина та права",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-PROD-EMPTY-API-005",
+        "executedAt": "2026-10-21T15:06:10"
+      },
+      {
+        "id": 20908,
+        "testId": "TC-PROD-EMPTY-API-006",
+        "title": "Редагування без повторного inputs",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-PROD-EMPTY-API-006",
+        "executedAt": "2026-10-21T15:11:26"
+      },
+      {
+        "id": 20909,
+        "testId": "TC-PROD-EMPTY-UI-001",
+        "title": "Порожні обов'язкові поля",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-PROD-EMPTY-UI-001",
+        "executedAt": "2026-10-21T15:07:21"
+      },
+      {
+        "id": 20910,
+        "testId": "TC-PROD-EMPTY-UI-002",
+        "title": "Порожній вибір партії сировини",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-PROD-EMPTY-UI-002",
+        "executedAt": "2026-10-21T15:07:44"
+      },
+      {
+        "id": 20911,
+        "testId": "TC-PROD-EMPTY-UI-003",
+        "title": "Повний inputs у реальному POST",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-PROD-EMPTY-UI-003",
+        "executedAt": "2026-10-21T15:08:05"
+      }
+    ]
+  }
+}

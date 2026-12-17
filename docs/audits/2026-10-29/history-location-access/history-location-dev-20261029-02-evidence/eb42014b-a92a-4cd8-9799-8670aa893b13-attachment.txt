@@ -1,0 +1,40 @@
+Request method:	POST
+Request URI:	https://dev.cukerochka.sbs/server/api/v1/relocations/receive
+Proxy:			<none>
+Request params:	<none>
+Query params:	<none>
+Form params:	<none>
+Path params:	<none>
+Headers:		Accept=application/json, application/javascript, text/javascript, text/json
+				Content-Type=multipart/form-data
+Cookies: <redacted>
+Multiparts:		------------
+				Content-Disposition: form-data; name = request; filename = file
+				Content-Type: application/json
+
+				{
+    "description": "erp-auto-test external receive",
+    "items": [
+        {
+            "resourceId": 6692,
+            "amount": 3.0,
+            "batchUuid": null,
+            "version": null,
+            "batches": [
+                {
+                    "batchUuid": null,
+                    "batchNumber": "rel-batch-0ee8539e-7ef4-483f-9d36-4b65c270e120",
+                    "amount": 3.0,
+                    "isProduced": false,
+                    "accResourceId": null,
+                    "paidAmount": null
+                }
+            ]
+        }
+    ],
+    "senderId": 2360,
+    "recipientId": 6547,
+    "date": "2026-10-29",
+    "invoiceNumber": "INV-REL-f1c820f5-8bd5-4f64-9259-8bdfaec8af0c"
+}
+Body:			<none>

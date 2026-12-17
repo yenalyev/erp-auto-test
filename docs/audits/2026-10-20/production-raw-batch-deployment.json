@@ -1,0 +1,61 @@
+{
+  "createdAt": "2026-10-20T07:02:05.924415+00:00",
+  "request": {
+    "env": "dev",
+    "suite": "production",
+    "projectId": 1,
+    "featureId": 166,
+    "triggeredBy": "approved-raw-batch-behavior-2026-10-20"
+  },
+  "featureId": "REQ-PROD-RAW-BATCH",
+  "sourceHashes": {
+    "Dockerfile": "1806bd48dd3b863f2c5d09b67e741f3d4d1458084e20ef8060ce88d4506e1c05",
+    "pom.xml": "56a7cc85c4625f71431eb7c2f63adf140a0144d01f038d5d1d42eb18c4b8b655",
+    "src/main/java/com/erp/fixtures/ProductionRawBatchFixture.java": "a5c103d1441bf3e7579f93cf93ab1fe79ffdb795a7e7c697b42cc92625d388ff",
+    "src/test/java/com/erp/tests/ui/ProductionRawBatchValidationUiTest.java": "d6e3a19b8d79b4beda7d884af695934a39898b162b9c8abbb8ea0be633d17484",
+    "src/test/java/com/erp/tests/functional/production/ProductionRawBatchValidationApiTest.java": "4d83b02b251f199958a4fd292f8b87f9fa07c8a4d0fd71bccd86c55fd17dcb2c",
+    "src/test/resources/suites/production.xml": "b96f9b9931cba5e613d23c27aadc79d5474b89a96d023b7de1a21e65923b78f4"
+  },
+  "created": {
+    "runId": "dd1780a6-e995-4c1e-bd00-f38c6d2b0d73",
+    "status": "QUEUED"
+  },
+  "latestStatus": {
+    "runId": "dd1780a6-e995-4c1e-bd00-f38c6d2b0d73",
+    "status": "SUCCESS",
+    "suite": "production",
+    "env": "dev",
+    "featureId": 166,
+    "acId": null,
+    "triggeredBy": "approved-raw-batch-behavior-2026-10-20",
+    "startedAt": "2026-10-20T07:02:07.856893296Z",
+    "finishedAt": "2026-10-20T07:07:36.100046692Z",
+    "exitCode": 0,
+    "importConfirmed": true,
+    "errorMessage": null,
+    "progress": {
+      "total": 210,
+      "completed": 17,
+      "passed": 17,
+      "failed": 0,
+      "skipped": 0,
+      "currentTest": "newFinishedBatchRequiresRawSelectionAndSavesSelectedBatch",
+      "currentTestCaseId": "TC-PRB-UI-001",
+      "percent": 8,
+      "phase": "DONE"
+    },
+    "cancellable": false
+  },
+  "imageProof": {
+    "id": "sha256:6b5cdaaec8f5863dbfd632216ea4cc44166879c230b24aa522a3fcd27f2c131f",
+    "createdAt": "2026-10-20T07:03:24.921124941Z",
+    "uiSourceSha256": "d6e3a19b8d79b4beda7d884af695934a39898b162b9c8abbb8ea0be633d17484",
+    "uiSourceMatchesManifest": true
+  },
+  "attemptContainerRemoved": true,
+  "localTcmReadback": {
+    "runId": 208,
+    "uiCaseStatus": "PASS",
+    "featureDbId": 166
+  }
+}

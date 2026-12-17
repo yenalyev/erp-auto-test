@@ -1,0 +1,5 @@
+# Create invoice
+
+```
+{"id":205,"supplier":{"id":17270,"name":"invoice-import-control-loc_1797417372857_T3"},"number":"IP8f66dd90de2f-archive-control","documentDate":"2026-12-16","status":"DRAFT","comment":null,"services":[{"id":17271,"name":"IP8f66dd90de2f-service-loc_1797417379625_T3"}],"lines":[{"id":240,"position":0,"kind":"EQUIPMENT","resourceId":null,"equipmentModelId":2026,"itemName":"IP8f66dd90de2f archived model","unit":"шт.","accResourceId":null,"amount":1.0,"unitPrice":null,"nomenclatureCode":null,"documentUnit":null,"grade":null,"sum":null,"manualSum":null,"matched":0,"matches":[],"units":[]}],"files":[{"id":106,"name":"invoice.png","contentType":"image/png","createdAt":"2026-12-16T10:36:20.344561592Z","createdBy":"vector"}],"declared":1.0,"matched":0,"unit":"шт.","awaitingGoods":false,"closedAt":null,"closedBy":null,"cancelledAt":null,"cancelledBy":null,"createdAt":"2026-12-16T10:36:20.120821463Z","createdBy":"vector","version":1,"operations":["EDIT","IDENTIFY","DELETE","ENTER","MATCH","CANCEL"],"closeBlockedBy":"FORBIDDEN","reopened":false,"sourceReceipt":null,"review":{"ready":false,"attention":[],"incompleteKits":[]}}
+```

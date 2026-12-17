@@ -1,0 +1,82 @@
+{
+  "featureId": "REQ-OPER-HIST-TABS",
+  "runDirectory": "target\\equipment-history-excel-dev-20261028-02",
+  "counts": {
+    "PASS": 1,
+    "FAIL": 1,
+    "SKIPPED": 0
+  },
+  "results": [
+    {
+      "testCaseId": "TC-HIST-TABS-UI-023",
+      "status": "PASS",
+      "durationMs": 26871,
+      "executedAt": "2026-10-28T12:47:03",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-HIST-TABS-UI-028",
+      "status": "FAIL",
+      "durationMs": 77458,
+      "executedAt": "2026-10-28T12:45:46",
+      "errorMessage": "Invoice file not ready for relocation 26807 within 45s"
+    }
+  ],
+  "configurationFailures": [],
+  "cleanupRecovery": null,
+  "screenshots": [
+    {
+      "test": "[TC-HIST-TABS-UI-023] parentSubtreeEquipmentScopeAndExportAvailability",
+      "name": "TC-HIST-TABS-UI-023 — initial workspace/session",
+      "path": "C:\\Users\\gigam\\IdeaProjects\\erp-auto-test\\docs\\audits\\2026-10-28\\equipment-history-excel-dev-20261028-02-evidence\\fe564c26-1a8a-4c20-928a-91dee81b0ff8-attachment.png"
+    },
+    {
+      "test": "[TC-HIST-TABS-UI-023] parentSubtreeEquipmentScopeAndExportAvailability",
+      "name": "TC-HIST-TABS-UI-023 — SUBTREE equipment table includes P+A+B+D",
+      "path": "C:\\Users\\gigam\\IdeaProjects\\erp-auto-test\\docs\\audits\\2026-10-28\\equipment-history-excel-dev-20261028-02-evidence\\9157bd02-6008-4b16-9504-5a25cf6c82cc-attachment.png"
+    },
+    {
+      "test": "[TC-HIST-TABS-UI-023] parentSubtreeEquipmentScopeAndExportAvailability",
+      "name": "TC-HIST-TABS-UI-023 — separate resource Excel control downloaded",
+      "path": "C:\\Users\\gigam\\IdeaProjects\\erp-auto-test\\docs\\audits\\2026-10-28\\equipment-history-excel-dev-20261028-02-evidence\\e44b26bf-5847-4b81-8cfb-7505c902c360-attachment.png"
+    },
+    {
+      "test": "[TC-HIST-TABS-UI-023] parentSubtreeEquipmentScopeAndExportAvailability",
+      "name": "TC-HIST-TABS-UI-023 — Equipment Excel must be available for P+A+B+D",
+      "path": "C:\\Users\\gigam\\IdeaProjects\\erp-auto-test\\docs\\audits\\2026-10-28\\equipment-history-excel-dev-20261028-02-evidence\\c4cc6581-55da-431c-a5a4-fa6a918fa32a-attachment.png"
+    },
+    {
+      "test": "[TC-HIST-TABS-UI-023] parentSubtreeEquipmentScopeAndExportAvailability",
+      "name": "TC-HIST-TABS-UI-023 - final state",
+      "path": "C:\\Users\\gigam\\IdeaProjects\\erp-auto-test\\docs\\audits\\2026-10-28\\equipment-history-excel-dev-20261028-02-evidence\\4116928c-3a3b-4d52-b140-d13e6dffa291-attachment.png"
+    },
+    {
+      "test": "[TC-HIST-TABS-UI-028] equipmentExportUsesHistoricalOperationLocation",
+      "name": "TC-HIST-TABS-UI-028 - failure",
+      "path": "C:\\Users\\gigam\\IdeaProjects\\erp-auto-test\\docs\\audits\\2026-10-28\\equipment-history-excel-dev-20261028-02-evidence\\e46bf1a8-65e6-45ea-bb16-2be859715b97-attachment.png"
+    }
+  ],
+  "tcmImport": {
+    "projectId": 1,
+    "remoteRunId": "equipment-history-excel-dev-20261028-02",
+    "environment": "dev",
+    "runName": "Історія операцій — таби — dev",
+    "suite": "operation-history-equipment-export",
+    "results": [
+      {
+        "testCaseId": "TC-HIST-TABS-UI-023",
+        "status": "PASS",
+        "durationMs": 26871,
+        "executedAt": "2026-10-28T12:47:03",
+        "errorMessage": null
+      },
+      {
+        "testCaseId": "TC-HIST-TABS-UI-028",
+        "status": "FAIL",
+        "durationMs": 77458,
+        "executedAt": "2026-10-28T12:45:46",
+        "errorMessage": "Invoice file not ready for relocation 26807 within 45s"
+      }
+    ]
+  }
+}

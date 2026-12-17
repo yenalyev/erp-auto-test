@@ -1,0 +1,182 @@
+{
+  "baseUrl": "http://localhost:18100",
+  "feature": {
+    "created": false,
+    "updated": true
+  },
+  "acceptanceCriteria": {
+    "created": [],
+    "updated": [
+      "AC-01",
+      "AC-02",
+      "AC-03",
+      "AC-04"
+    ]
+  },
+  "testCases": {
+    "created": [],
+    "updated": [
+      "TC-EQA-API-001",
+      "TC-EQA-API-002",
+      "TC-EQA-API-003",
+      "TC-EQA-API-004",
+      "TC-EQA-API-005",
+      "TC-EQA-API-006",
+      "TC-EQA-UI-001",
+      "TC-EQA-UI-002",
+      "TC-EQA-UI-003",
+      "TC-EQA-UI-004",
+      "TC-EQA-UI-005",
+      "TC-EQA-UI-006",
+      "TC-EQA-UI-007"
+    ]
+  },
+  "verification": {
+    "featureId": "REQ-EQU-ARCHIVE",
+    "parentFeatureId": "REQ-EQU-DICT",
+    "status": "ACTIVE",
+    "documentationLength": 10115,
+    "documentationSha256": "aeb817d4de12cea4945500ddc958c07036212e4e5177f95148caede2d2414639",
+    "sourceDocumentationSha256": "aeb817d4de12cea4945500ddc958c07036212e4e5177f95148caede2d2414639",
+    "requiredAcPresent": true,
+    "managedAcCount": 4,
+    "managedCaseCount": 13,
+    "automatedCaseCount": 13,
+    "manualCaseCount": 0,
+    "allCasesPresent": true,
+    "documentationMatchesSource": true,
+    "testCases": {
+      "TC-EQA-API-001": {
+        "featureId": "REQ-EQU-ARCHIVE",
+        "acId": "AC-01",
+        "status": "ACTIVE",
+        "apiAutomationIds": [
+          "TC-EQA-API-001"
+        ],
+        "uiAutomationIds": [],
+        "stepCount": 2
+      },
+      "TC-EQA-API-002": {
+        "featureId": "REQ-EQU-ARCHIVE",
+        "acId": "AC-02",
+        "status": "ACTIVE",
+        "apiAutomationIds": [
+          "TC-EQA-API-002"
+        ],
+        "uiAutomationIds": [],
+        "stepCount": 2
+      },
+      "TC-EQA-API-003": {
+        "featureId": "REQ-EQU-ARCHIVE",
+        "acId": "AC-02",
+        "status": "ACTIVE",
+        "apiAutomationIds": [
+          "TC-EQA-API-003"
+        ],
+        "uiAutomationIds": [],
+        "stepCount": 2
+      },
+      "TC-EQA-API-004": {
+        "featureId": "REQ-EQU-ARCHIVE",
+        "acId": "AC-02",
+        "status": "ACTIVE",
+        "apiAutomationIds": [
+          "TC-EQA-API-004"
+        ],
+        "uiAutomationIds": [],
+        "stepCount": 2
+      },
+      "TC-EQA-API-005": {
+        "featureId": "REQ-EQU-ARCHIVE",
+        "acId": "AC-04",
+        "status": "ACTIVE",
+        "apiAutomationIds": [
+          "TC-EQA-API-005"
+        ],
+        "uiAutomationIds": [],
+        "stepCount": 2
+      },
+      "TC-EQA-API-006": {
+        "featureId": "REQ-EQU-ARCHIVE",
+        "acId": "AC-03",
+        "status": "ACTIVE",
+        "apiAutomationIds": [
+          "TC-EQA-API-006"
+        ],
+        "uiAutomationIds": [],
+        "stepCount": 2
+      },
+      "TC-EQA-UI-001": {
+        "featureId": "REQ-EQU-ARCHIVE",
+        "acId": "AC-04",
+        "status": "ACTIVE",
+        "apiAutomationIds": [],
+        "uiAutomationIds": [
+          "TC-EQA-UI-001"
+        ],
+        "stepCount": 2
+      },
+      "TC-EQA-UI-002": {
+        "featureId": "REQ-EQU-ARCHIVE",
+        "acId": "AC-04",
+        "status": "ACTIVE",
+        "apiAutomationIds": [],
+        "uiAutomationIds": [
+          "TC-EQA-UI-002"
+        ],
+        "stepCount": 2
+      },
+      "TC-EQA-UI-003": {
+        "featureId": "REQ-EQU-ARCHIVE",
+        "acId": "AC-01",
+        "status": "ACTIVE",
+        "apiAutomationIds": [],
+        "uiAutomationIds": [
+          "TC-EQA-UI-003"
+        ],
+        "stepCount": 2
+      },
+      "TC-EQA-UI-004": {
+        "featureId": "REQ-EQU-ARCHIVE",
+        "acId": "AC-01",
+        "status": "ACTIVE",
+        "apiAutomationIds": [],
+        "uiAutomationIds": [
+          "TC-EQA-UI-004"
+        ],
+        "stepCount": 2
+      },
+      "TC-EQA-UI-005": {
+        "featureId": "REQ-EQU-ARCHIVE",
+        "acId": "AC-02",
+        "status": "ACTIVE",
+        "apiAutomationIds": [],
+        "uiAutomationIds": [
+          "TC-EQA-UI-005"
+        ],
+        "stepCount": 2
+      },
+      "TC-EQA-UI-006": {
+        "featureId": "REQ-EQU-ARCHIVE",
+        "acId": "AC-03",
+        "status": "ACTIVE",
+        "apiAutomationIds": [],
+        "uiAutomationIds": [
+          "TC-EQA-UI-006"
+        ],
+        "stepCount": 2
+      },
+      "TC-EQA-UI-007": {
+        "featureId": "REQ-EQU-ARCHIVE",
+        "acId": "AC-02",
+        "status": "ACTIVE",
+        "apiAutomationIds": [],
+        "uiAutomationIds": [
+          "TC-EQA-UI-007"
+        ],
+        "stepCount": 2
+      }
+    }
+  },
+  "fullCaseReadbackVerified": true
+}

@@ -1,0 +1,192 @@
+{
+  "importResponse": {
+    "runId": 378,
+    "matched": 15,
+    "created": 0,
+    "updated": 15,
+    "skippedManual": 0,
+    "skippedOutOfScope": 0,
+    "unmatched": [],
+    "outOfScope": []
+  },
+  "readback": {
+    "id": 378,
+    "name": "AUTO Обладнання: зведення фактичних результатів після ретестів — 29.10.2026",
+    "status": "COMPLETED",
+    "environment": "dev",
+    "version": null,
+    "assignee": "autotest",
+    "testPlanId": 80,
+    "testPlanName": "AUTO TP REQ-EQU-COMMENT",
+    "startedAt": "2026-10-29T14:43:38.033954",
+    "completedAt": "2026-10-29T14:45:43.627192",
+    "createdAt": "2026-10-29T14:43:38.034082",
+    "items": [
+      {
+        "id": 21943,
+        "testId": "TC-EQC-API-001",
+        "title": "Списання без змістовної причини відхиляється",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-EQC-API-001",
+        "executedAt": "2026-10-29T16:28:07"
+      },
+      {
+        "id": 21944,
+        "testId": "TC-EQC-API-002",
+        "title": "Причина списання зберігається без втрати тексту",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-EQC-API-002",
+        "executedAt": "2026-10-29T16:25:57"
+      },
+      {
+        "id": 21945,
+        "testId": "TC-EQC-API-003",
+        "title": "Опціональний коментар ремонту, відновлення та зняття зі списання",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-EQC-API-003",
+        "executedAt": "2026-10-29T16:28:59"
+      },
+      {
+        "id": 21946,
+        "testId": "TC-EQC-API-004",
+        "title": "Незалежні коментарі закріплення та повернення",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-EQC-API-004",
+        "executedAt": "2026-10-29T16:30:23"
+      },
+      {
+        "id": 21947,
+        "testId": "TC-EQC-API-005",
+        "title": "Опціональні коментарі надходження, передачі й приймання",
+        "status": "FAIL",
+        "actualResult": "['\\n                Коментар №2\\nПеревірено ✓\\n              ']: Multiple Failures (3 failures)\n-- failure 1 --\nExpecting ListN:\n  [null]\nto contain:\n  [\"Коментар №2\nПеревірено ✓\"]\nbut could not find the following element(s):\n  [\"Коментар №2\nПеревірено ✓\"]\nat EquipmentCommentApiTest.receiptSendReceiveHaveOptionalComment(EquipmentCommentApiTest.java:112)\n-- failure 2 --\nExpecting ListN:\n  [\"Коментар №2\nПеревірено ✓ Отримання Коментар №2\nПеревірено ✓\"]\nto contain:\n  [\"Отримання Коментар №2\nПеревірено ✓\"]\nbut could not find the following element(s):\n  [\"Отримання Коментар №2\nПеревірено ✓\"]\nat EquipmentCommentApiTest.receiptSendReceiveHaveOptionalComment(EquipmentCommentApiTest.java:124)\n-- failure 3 --\nExpecting ListN:\n  [\"Коментар №2\nПеревірено ✓ Отримання Коментар №2\nПеревірено ✓\"]\nto contain:\n  [\"Отримання Коментар №2\nПеревірено ✓\"]\nbut could not find the following element(s):\n  [\"Отримання Коментар №2\nПеревірено ✓\"]\nat EquipmentCommentApiTest.receiptSendReceiveHaveOptionalComment(EquipmentCommentApiTest.java:135)",
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-EQC-API-005",
+        "executedAt": "2026-10-29T16:26:47"
+      },
+      {
+        "id": 21948,
+        "testId": "TC-EQC-API-006",
+        "title": "Причина списання не обходить доступ",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-EQC-API-006",
+        "executedAt": "2026-10-29T16:25:29"
+      },
+      {
+        "id": 21949,
+        "testId": "TC-EQC-API-007",
+        "title": "Конкурентні списання без причини не змінюють дані",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-EQC-API-007",
+        "executedAt": "2026-10-29T16:25:44"
+      },
+      {
+        "id": 21950,
+        "testId": "TC-EQC-UI-001",
+        "title": "Причина списання: placeholder, валідація та скасування",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-EQC-UI-001",
+        "executedAt": "2026-10-29T16:37:16"
+      },
+      {
+        "id": 21951,
+        "testId": "TC-EQC-UI-002",
+        "title": "Введення причини списання та reload",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-EQC-UI-002",
+        "executedAt": "2026-10-29T16:36:59"
+      },
+      {
+        "id": 21952,
+        "testId": "TC-EQC-UI-003",
+        "title": "Опціональний коментар статусних операцій",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-EQC-UI-003",
+        "executedAt": "2026-10-29T16:35:28"
+      },
+      {
+        "id": 21953,
+        "testId": "TC-EQC-UI-004",
+        "title": "Опціональні примітки закріплення та повернення",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-EQC-UI-004",
+        "executedAt": "2026-10-29T16:29:20"
+      },
+      {
+        "id": 21954,
+        "testId": "TC-EQC-UI-005",
+        "title": "Опціональний коментар у формі надходження",
+        "status": "FAIL",
+        "actualResult": "[]: Expecting any element of:\n  [EquipmentHistoryResponse(dateTime=2026-10-29T14:35:55.491Z, equipment=SimpleEntityResponse(id=2732, name=eqcomment-7d61803e ui-receipt-87aa4480-3a79-4045-97a8-7c742c96c7b4, notes=null), storage=SimpleEntityResponse(id=6824, name=eqcomment-7d61803e-source-loc_1793284541894_T1, notes=null), operation=ADDED, message=Додано основний засіб eqcomment-7d61803e ui-receipt-87aa4480-3a79-4045-97a8-7c742c96c7b4, інв.номер EQ-2026-1616, invoiceNumber=null, invoiceDownloadUrl=null, comment=null)]\nto satisfy the given assertions requirements but none did:\n\nEquipmentHistoryResponse(dateTime=2026-10-29T14:35:55.491Z, equipment=SimpleEntityResponse(id=2732, name=eqcomment-7d61803e ui-receipt-87aa4480-3a79-4045-97a8-7c742c96c7b4, notes=null), storage=SimpleEntityResponse(id=6824, name=eqcomment-7d61803e-source-loc_1793284541894_T1, notes=null), operation=ADDED, message=Додано основний засіб eqcomment-7d61803e ui-receipt-87aa4480-3a79-4045-97a8-7c742c96c7b4, інв.номер EQ-2026-1616, invoiceNumber=null, invoiceDownloadUrl=null, comment=null)\nerror: org.opentest4j.AssertionFailedError: \nexpected: \"eqcomment-7d61803e Отримано без пошкоджень\"\n but was: null\nat com.erp.tests.ui.EquipmentCommentUiTest.lambda$receiptOffersOptionalComment$13(EquipmentCommentUiTest.java:176)\nat com.erp.tests.ui.EquipmentCommentUiTest.receiptOffersOptionalComment(EquipmentCommentUiTest.java:175)",
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-EQC-UI-005",
+        "executedAt": "2026-10-29T16:35:56"
+      },
+      {
+        "id": 21955,
+        "testId": "TC-EQC-UI-006",
+        "title": "Коментар передачі через реальну форму",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-EQC-UI-006",
+        "executedAt": "2026-10-29T16:38:07"
+      },
+      {
+        "id": 21956,
+        "testId": "TC-EQC-UI-007",
+        "title": "Опціональний коментар у формі приймання обладнання",
+        "status": "FAIL",
+        "actualResult": "Обидва UI-приймання успішно виконуються: з порожнім і введеним коментарем. FAIL у збереженні власного тексту: порожній RECEIVED успадковує 'setup send'; непорожній містить 'setup send '+введений текст. GET з обов'язковим діапазоном дат успішний. Докази: ui-verified-20261029-1640.",
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-EQC-UI-007",
+        "executedAt": "2026-10-29T16:41:47"
+      },
+      {
+        "id": 21957,
+        "testId": "TC-EQC-UI-008",
+        "title": "Коментарі дев'яти операцій однакові в обох історіях обладнання",
+        "status": "FAIL",
+        "actualResult": "Зведення останніх фактичних результатів дев'яти параметрів: 7 PASS / 2 FAIL. ADDED: власний коментар null в обох API та UI історіях, також після reload. RECEIVED: коментар попереднього передавання склеєно з власним текстом приймання в обох історіях. SENT після уточнення порівняння динамічного invoiceNumber PASS. Це зведення 4 фактичних спроб, а не новий запуск TestNG.",
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-EQC-UI-008",
+        "executedAt": "2026-10-29T16:41:06"
+      }
+    ]
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "endpoint": "http://localhost:18100",
+  "importResult": {
+    "runId": 348,
+    "matched": 1,
+    "created": 1,
+    "updated": 0,
+    "skippedManual": 0,
+    "skippedOutOfScope": 0,
+    "unmatched": [],
+    "outOfScope": []
+  },
+  "saved": {
+    "id": 348,
+    "name": "AUTO nsp-excel-columns-null-20261029",
+    "status": "COMPLETED",
+    "environment": "dev",
+    "version": null,
+    "assignee": "autotest",
+    "testPlanId": 26,
+    "testPlanName": "AUTO TP REQ-NSP-EXCEL",
+    "startedAt": "2026-10-29T09:14:37.993757",
+    "completedAt": "2026-10-29T09:14:38.064646",
+    "createdAt": "2026-10-29T09:14:37.993981",
+    "items": [
+      {
+        "id": 21793,
+        "testId": "TC-NSP-XLSX-API-011",
+        "title": "Відсутній опис і порожня комірка Excel",
+        "status": "FAIL",
+        "actualResult": "Fixture setup critical failure: Create filter fixture record (status=500, body=Something went wrong, request=Request method: POST Request URI: https://dev.cukerochka.sbs/server/api/v1/non-series-production Proxy: <none> Request params: <none> Query params: <none> Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=application/json Cookies: <redacted> Multiparts: <none> Body: { \"start\": [ 2026, 10, 29 ], \"end\": [ 2026, 10, 29 ], \"workerQty\": 2, \"product\": null, \"productResourceId\": null, \"newProduct\": { \"name\": \"nspfilter-88ecb97e null description\", \"measurementUnitId\": 1, \"categoryId\": 1 }, \"amount\": 1.0, \"description\": null, \"status\": null, \"storageId\": 6460, \"resourceUsageList\": [ ] })",
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-NSP-XLSX-API-011",
+        "executedAt": "2026-10-29T11:12:16"
+      }
+    ]
+  }
+}

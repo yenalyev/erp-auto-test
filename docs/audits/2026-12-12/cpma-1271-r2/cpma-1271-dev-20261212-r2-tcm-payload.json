@@ -1,0 +1,51 @@
+{
+  "projectId": 1,
+  "remoteRunId": "cpma-1271-dev-20261212-r2",
+  "environment": "dev",
+  "suite": "invoice-name-export",
+  "runName": "Експорт назв з накладних в Excel — dev",
+  "results": [
+    {
+      "testCaseId": "TC-INVNAME-EXP-API-002",
+      "status": "PASS",
+      "durationMs": 6161,
+      "errorMessage": ""
+    },
+    {
+      "testCaseId": "TC-INVNAME-EXP-API-001",
+      "status": "PASS",
+      "durationMs": 6382,
+      "errorMessage": ""
+    },
+    {
+      "testCaseId": "TC-INVNAME-EXP-API-003",
+      "status": "PASS",
+      "durationMs": 7820,
+      "errorMessage": ""
+    },
+    {
+      "testCaseId": "TC-INVNAME-EXP-UI-003",
+      "status": "PASS",
+      "durationMs": 8179,
+      "errorMessage": ""
+    },
+    {
+      "testCaseId": "TC-INVNAME-EXP-UI-002",
+      "status": "PASS",
+      "durationMs": 8520,
+      "errorMessage": ""
+    },
+    {
+      "testCaseId": "TC-INVNAME-EXP-UI-001",
+      "status": "PASS",
+      "durationMs": 9045,
+      "errorMessage": ""
+    },
+    {
+      "testCaseId": "TC-INVNAME-EXP-UI-004",
+      "status": "PASS",
+      "durationMs": 9722,
+      "errorMessage": ""
+    }
+  ]
+}

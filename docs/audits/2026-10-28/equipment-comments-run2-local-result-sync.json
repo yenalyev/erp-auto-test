@@ -1,0 +1,181 @@
+{
+  "importResponse": {
+    "runId": 330,
+    "matched": 14,
+    "created": 14,
+    "updated": 0,
+    "skippedManual": 0,
+    "skippedOutOfScope": 0,
+    "unmatched": [],
+    "outOfScope": []
+  },
+  "readback": {
+    "id": 330,
+    "name": "AUTO Обладнання: коментарі — run2 — 28.10.2026",
+    "status": "COMPLETED",
+    "environment": "dev",
+    "version": null,
+    "assignee": "autotest",
+    "testPlanId": 80,
+    "testPlanName": "AUTO TP REQ-EQU-COMMENT",
+    "startedAt": "2026-10-28T15:09:50.881192",
+    "completedAt": "2026-10-28T15:09:51.769846",
+    "createdAt": "2026-10-28T15:09:50.881575",
+    "items": [
+      {
+        "id": 21629,
+        "testId": "TC-EQC-API-001",
+        "title": "Списання без змістовної причини відхиляється",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-EQC-API-001",
+        "executedAt": "2026-10-28T16:59:27"
+      },
+      {
+        "id": 21630,
+        "testId": "TC-EQC-API-002",
+        "title": "Причина списання зберігається без втрати тексту",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-EQC-API-002",
+        "executedAt": "2026-10-28T16:57:34"
+      },
+      {
+        "id": 21631,
+        "testId": "TC-EQC-API-003",
+        "title": "Опціональний коментар ремонту, відновлення та зняття зі списання",
+        "status": "FAIL",
+        "actualResult": "['\\n                Коментар №2\\nПеревірено ✓\\n              ']: Multiple Failures (1 failure)\n-- failure 1 --\nExpecting actual:\n  []\nto contain exactly (and in same order):\n  [\"Коментар №2\nПеревірено ✓\"]\nbut could not find the following elements:\n  [\"Коментар №2\nПеревірено ✓\"]\nat EquipmentCommentApiTest.repairAndRestoreHaveOptionalComment(EquipmentCommentApiTest.java:79)",
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-EQC-API-003",
+        "executedAt": "2026-10-28T17:00:02"
+      },
+      {
+        "id": 21632,
+        "testId": "TC-EQC-API-004",
+        "title": "Незалежні коментарі закріплення та повернення",
+        "status": "FAIL",
+        "actualResult": "['\\n                Коментар №2\\nПеревірено ✓\\n              ']: [Persisted comment for ASSIGNED check single element] (1 failure)\n-- failure 1 --\nexpected: \"Коментар №2\nПеревірено ✓\"\n but was: null\nat EquipmentCommentApiTest.lambda$expectComment$1(EquipmentCommentApiTest.java:165)",
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-EQC-API-004",
+        "executedAt": "2026-10-28T16:56:43"
+      },
+      {
+        "id": 21633,
+        "testId": "TC-EQC-API-005",
+        "title": "Опціональні коментарі надходження, передачі й приймання",
+        "status": "FAIL",
+        "actualResult": "['\\n                Коментар №2\\nПеревірено ✓\\n              ']: Multiple Failures (2 failures)\n-- failure 1 --\nExpecting ListN:\n  [null]\nto contain:\n  [\"Коментар №2\nПеревірено ✓\"]\nbut could not find the following element(s):\n  [\"Коментар №2\nПеревірено ✓\"]\nat EquipmentCommentApiTest.receiptSendReceiveHaveOptionalComment(EquipmentCommentApiTest.java:107)\n-- failure 2 --\nExpecting ListN:\n  [\"Коментар №2\nПеревірено ✓\"]\nto contain:\n  [\"Отримання Коментар №2\nПеревірено ✓\"]\nbut could not find the following element(s):\n  [\"Отримання Коментар №2\nПеревірено ✓\"]\nat EquipmentCommentApiTest.receiptSendReceiveHaveOptionalComment(EquipmentCommentApiTest.java:122)",
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-EQC-API-005",
+        "executedAt": "2026-10-28T16:58:08"
+      },
+      {
+        "id": 21634,
+        "testId": "TC-EQC-API-006",
+        "title": "Причина списання не обходить доступ",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-EQC-API-006",
+        "executedAt": "2026-10-28T16:57:00"
+      },
+      {
+        "id": 21635,
+        "testId": "TC-EQC-API-007",
+        "title": "Конкурентні списання без причини не змінюють дані",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-EQC-API-007",
+        "executedAt": "2026-10-28T16:57:16"
+      },
+      {
+        "id": 21636,
+        "testId": "TC-EQC-UI-001",
+        "title": "Причина списання: placeholder, валідація та скасування",
+        "status": "SKIPPED",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-EQC-UI-001",
+        "executedAt": "2026-10-28T17:05:49"
+      },
+      {
+        "id": 21637,
+        "testId": "TC-EQC-UI-002",
+        "title": "Введення причини списання та reload",
+        "status": "SKIPPED",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-EQC-UI-002",
+        "executedAt": "2026-10-28T17:05:37"
+      },
+      {
+        "id": 21638,
+        "testId": "TC-EQC-UI-003",
+        "title": "Опціональний коментар статусних операцій",
+        "status": "FAIL",
+        "actualResult": "['\\n                У ремонт\\n              ', '\\n                AVAILABLE\\n              ']: Error {\n  message='Timeout 30000ms exceeded.\n  name='TimeoutError\n  stack='TimeoutError: Timeout 30000ms exceeded.\n    at ProgressController.run (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-167973104688129726\\package\\lib\\server\\progress.js:75:26)\n    at Frame.click (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-167973104688129726\\package\\lib\\server\\frames.js:1021:23)\n    at FrameDispatcher.click (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-167973104688129726\\package\\lib\\server\\dispatchers\\frameDispatcher.js:159:30)\n    at FrameDispatcher._handleCommand (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-167973104688129726\\package\\lib\\server\\dispatchers\\dispatcher.js:94:40)\n    at DispatcherConnection.dispatch (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-167973104688129726\\package\\lib\\server\\dispatchers\\dispatcher.js:361:39)\n}\nCall log:\n-   - waiting for getByRole(AriaRole.DIALOG).getByRole(AriaRole.BUTTON, new Locator.GetByRoleOptions().setName(\"У ремонт\").setExact(true))\n['\\n                Повернути з ремонту\\n              ', '\\n                IN_REPAIR\\n              ']: Error {\n  message='Timeout 30000ms exceeded.\n  name='TimeoutError\n  stack='TimeoutError: Timeout 30000ms exceeded.\n    at ProgressController.run (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-167973104688129726\\package\\lib\\server\\progress.js:75:26)\n    at Frame.click (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-167973104688129726\\package\\lib\\server\\frames.js:1021:23)\n    at FrameDispatcher.click (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-167973104688129726\\package\\lib\\server\\dispatchers\\frameDispatcher.js:159:30)\n    at FrameDispatcher._handleCommand (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-167973104688129726\\package\\lib\\server\\dispatchers\\dispatcher.js:94:40)\n    at DispatcherConnection.dispatch (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-167973104688129726\\package\\lib\\server\\dispatchers\\dispatcher.js:361:39)\n}\nCall log:\n-   - waiting for getByRole(AriaRole.DIALOG).getByRole(AriaRole.BUTTON, new Locator.GetByRoleOptions().setName(\"Повернути з ремонту\").setExact(true))\n['\\n                Зняти зі списання\\n              ', '\\n                RETIRED\\n              ']: Expecting any element of:\n  []\nto satisfy the given assertions requirements but none did:",
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-EQC-UI-003",
+        "executedAt": "2026-10-28T17:02:31"
+      },
+      {
+        "id": 21639,
+        "testId": "TC-EQC-UI-004",
+        "title": "Опціональні примітки закріплення та повернення",
+        "status": "FAIL",
+        "actualResult": "[]: Expecting any element of:\n  [EquipmentHistoryResponse(dateTime=2026-10-28T15:00:28.307Z, equipment=SimpleEntityResponse(id=2455, name=eqcomment-c2a91325 assignment, notes=null), storage=SimpleEntityResponse(id=5899, name=eqcomment-c2a91325-source-loc_1793199620045_T3, notes=null), operation=RETURNED, message=Основний засіб eqcomment-c2a91325 assignment інв.номер INV-ece7852b-a067-459d-874d-e0c0716f9f51 повернуто, invoiceNumber=null, invoiceDownloadUrl=null, comment=null),\n    EquipmentHistoryResponse(dateTime=2026-10-28T15:00:27.629Z, equipment=SimpleEntityResponse(id=2455, name=eqcomment-c2a91325 assignment, notes=null), storage=SimpleEntityResponse(id=5899, name=eqcomment-c2a91325-source-loc_1793199620045_T3, notes=null), operation=ASSIGNED, message=Основний засіб eqcomment-c2a91325 assignment інв.номер INV-ece7852b-a067-459d-874d-e0c0716f9f51 закріплено за eqcomment-c2a91325-employee, invoiceNumber=null, invoiceDownloadUrl=null, comment=null),\n    EquipmentHistoryResponse(dateTime=2026-10-28T15:00:22.195Z, equipment=SimpleEntityResponse(id=2455, name=eqcomment-c2a91325 assignment, notes=null), storage=SimpleEntityResponse(id=5899, name=eqcomment-c2a91325-source-loc_1793199620045_T3, notes=null), operation=ADDED, message=Додано основний засіб eqcomment-c2a91325 assignment, інв.номер INV-ece7852b-a067-459d-874d-e0c0716f9f51, invoiceNumber=null, invoiceDownloadUrl=null, comment",
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-EQC-UI-004",
+        "executedAt": "2026-10-28T17:00:21"
+      },
+      {
+        "id": 21640,
+        "testId": "TC-EQC-UI-005",
+        "title": "Опціональний коментар у формі надходження",
+        "status": "FAIL",
+        "actualResult": "[]: Error {\n  message='Timeout 30000ms exceeded.\n  name='TimeoutError\n  stack='TimeoutError: Timeout 30000ms exceeded.\n    at ProgressController.run (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-167973104688129726\\package\\lib\\server\\progress.js:75:26)\n    at Frame.click (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-167973104688129726\\package\\lib\\server\\frames.js:1021:23)\n    at FrameDispatcher.click (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-167973104688129726\\package\\lib\\server\\dispatchers\\frameDispatcher.js:159:30)\n    at FrameDispatcher._handleCommand (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-167973104688129726\\package\\lib\\server\\dispatchers\\dispatcher.js:94:40)\n    at DispatcherConnection.dispatch (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-167973104688129726\\package\\lib\\server\\dispatchers\\dispatcher.js:361:39)\n}\nCall log:\n-   - waiting for getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName(\"Скасувати\").setExact(true))",
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-EQC-UI-005",
+        "executedAt": "2026-10-28T17:03:04"
+      },
+      {
+        "id": 21641,
+        "testId": "TC-EQC-UI-006",
+        "title": "Коментар передачі через реальну форму",
+        "status": "FAIL",
+        "actualResult": "[]: Error {\n  message='Timeout 30000ms exceeded.\n  name='TimeoutError\n  stack='TimeoutError: Timeout 30000ms exceeded.\n    at ProgressController.run (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-167973104688129726\\package\\lib\\server\\progress.js:75:26)\n    at Frame._callOnElementOnceMatches (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-167973104688129726\\package\\lib\\server\\frames.js:1482:23)\n    at Frame.inputValue (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-167973104688129726\\package\\lib\\server\\frames.js:1105:17)\n    at FrameDispatcher.inputValue (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-167973104688129726\\package\\lib\\server\\dispatchers\\frameDispatcher.js:202:37)\n    at FrameDispatcher._handleCommand (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-167973104688129726\\package\\lib\\server\\dispatchers\\dispatcher.js:94:40)\n    at DispatcherConnection.dispatch (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-167973104688129726\\package\\lib\\server\\dispatchers\\dispatcher.js:361:39)\n}\nCall log:\n-   - waiting for getByRole(AriaRole.DIALOG).filter(new Locator.FilterOptions().setHas(getByRole(AriaRole.HEADING, new Page.GetByRoleOptions().setName(\"Передати обладнання\")))).locator(\"input[name='sendingPersonName']\")",
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-EQC-UI-006",
+        "executedAt": "2026-10-28T17:04:39"
+      },
+      {
+        "id": 21642,
+        "testId": "TC-EQC-UI-007",
+        "title": "Опціональний коментар у формі приймання обладнання",
+        "status": "FAIL",
+        "actualResult": "[]: Error {\n  message='Timeout 30000ms exceeded.\n  name='TimeoutError\n  stack='TimeoutError: Timeout 30000ms exceeded.\n    at ProgressController.run (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-167973104688129726\\package\\lib\\server\\progress.js:75:26)\n    at Frame.waitForSelector (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-167973104688129726\\package\\lib\\server\\frames.js:628:23)\n    at FrameDispatcher.waitForSelector (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-167973104688129726\\package\\lib\\server\\dispatchers\\frameDispatcher.js:107:103)\n    at FrameDispatcher._handleCommand (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-167973104688129726\\package\\lib\\server\\dispatchers\\dispatcher.js:94:40)\n    at DispatcherConnection.dispatch (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-167973104688129726\\package\\lib\\server\\dispatchers\\dispatcher.js:361:39)\n}\nCall log:\n-   - waiting for locator(\"table tbody tr\").filter(new Locator.FilterOptions().setHasText(\"eqcomment-d5e3004a receive-ui\")).first() to be visible",
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-EQC-UI-007",
+        "executedAt": "2026-10-28T17:03:54"
+      }
+    ]
+  }
+}

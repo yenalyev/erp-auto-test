@@ -1,0 +1,110 @@
+{
+  "uuid": "c0934c1e-aa92-407f-a543-4122688c42b6",
+  "historyId": "a6ed5530e7747a7a6c67ea1f1a8656dc",
+  "fullName": "com.erp.tests.ui.DefectAttachmentsUiTest.dragDropHonorsCapacity",
+  "labels": [
+    {
+      "name": "package",
+      "value": "com.erp.tests.ui.DefectAttachmentsUiTest"
+    },
+    {
+      "name": "testClass",
+      "value": "com.erp.tests.ui.DefectAttachmentsUiTest"
+    },
+    {
+      "name": "testMethod",
+      "value": "dragDropHonorsCapacity"
+    },
+    {
+      "name": "parentSuite",
+      "value": "Defect attachments"
+    },
+    {
+      "name": "suite",
+      "value": "Attachment UI"
+    },
+    {
+      "name": "subSuite",
+      "value": "com.erp.tests.ui.DefectAttachmentsUiTest"
+    },
+    {
+      "name": "host",
+      "value": "Laptop"
+    },
+    {
+      "name": "thread",
+      "value": "8992@Laptop.main(3)"
+    },
+    {
+      "name": "framework",
+      "value": "testng"
+    },
+    {
+      "name": "language",
+      "value": "java"
+    },
+    {
+      "name": "feature",
+      "value": "REQ-DEF-ATT: Multiple attachments UI"
+    },
+    {
+      "name": "epic",
+      "value": "Defects"
+    },
+    {
+      "name": "testCaseId",
+      "value": "TC-DEF-ATT-UI-03"
+    }
+  ],
+  "links": [
+    {
+      "name": "TestCase",
+      "url": "TC-DEF-ATT-UI-03",
+      "type": "tms"
+    },
+    {
+      "name": "Новий запис браку (/defects/create)",
+      "url": "https://dev.cukerochka.sbs/defects/create"
+    }
+  ],
+  "name": "[TC-DEF-ATT-UI-03] dragDropHonorsCapacity",
+  "status": "passed",
+  "statusDetails": {
+    "known": false,
+    "muted": false,
+    "flaky": false
+  },
+  "stage": "finished",
+  "steps": [
+    {
+      "name": "Перехід: Новий запис браку (/defects/create)",
+      "status": "passed",
+      "stage": "finished",
+      "steps": [],
+      "attachments": [],
+      "parameters": [],
+      "start": 1797336692252,
+      "stop": 1797336692722
+    }
+  ],
+  "attachments": [
+    {
+      "name": "TC-DEF-ATT-UI-03 — drop at capacity",
+      "source": "e42dcc25-6b7b-41bd-b81d-35aced08425f-attachment.png",
+      "type": "image/png"
+    },
+    {
+      "name": "TC-DEF-ATT-UI-03 - final state",
+      "source": "ea13c4a1-2770-4822-ad1d-743278f10546-attachment.png",
+      "type": "image/png"
+    }
+  ],
+  "parameters": [
+    {
+      "name": "URL",
+      "value": "https://dev.cukerochka.sbs/defects/create"
+    }
+  ],
+  "start": 1797336692251,
+  "stop": 1797336694238
+}

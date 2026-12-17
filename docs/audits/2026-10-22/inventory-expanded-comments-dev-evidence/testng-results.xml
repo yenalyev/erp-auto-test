@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testng-results ignored="0" total="6" passed="6" failed="0" skipped="0">
+  <reporter-output>
+  </reporter-output>
+  <suite started-at="2026-10-22T13:00:05 EEST" name="Inventory expanded comments" finished-at="2026-10-22T13:01:13 EEST" duration-ms="67544">
+    <groups>
+    </groups>
+    <test started-at="2026-10-22T13:00:05 EEST" name="Closed inventory comments without hover" finished-at="2026-10-22T13:01:13 EEST" duration-ms="67544">
+      <class name="com.erp.tests.ui.InventoryExpandedCommentsUiTest">
+        <test-method is-config="true" signature="globalSetup()[pri:0, instance:com.erp.tests.ui.InventoryExpandedCommentsUiTest@588545ac]" started-at="2026-10-22T12:59:53 EEST" name="globalSetup" finished-at="2026-10-22T13:00:05 EEST" duration-ms="12571" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- globalSetup -->
+        <test-method is-config="true" signature="baseTestClassSetup()[pri:0, instance:com.erp.tests.ui.InventoryExpandedCommentsUiTest@588545ac]" started-at="2026-10-22T13:00:06 EEST" name="baseTestClassSetup" finished-at="2026-10-22T13:00:35 EEST" duration-ms="29543" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- baseTestClassSetup -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.InventoryExpandedCommentsUiTest@588545ac]" started-at="2026-10-22T13:00:35 EEST" name="testSetup" finished-at="2026-10-22T13:00:35 EEST" duration-ms="224" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="completedCommentsAreVisibleWithoutHover()[pri:0, instance:com.erp.tests.ui.InventoryExpandedCommentsUiTest@588545ac]" started-at="2026-10-22T13:00:36 EEST" name="completedCommentsAreVisibleWithoutHover" finished-at="2026-10-22T13:00:38 EEST" duration-ms="2685" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- completedCommentsAreVisibleWithoutHover -->
+        <test-method is-config="true" signature="historyIsReadOnly()[pri:0, instance:com.erp.tests.ui.InventoryExpandedCommentsUiTest@588545ac]" started-at="2026-10-22T13:00:39 EEST" name="historyIsReadOnly" finished-at="2026-10-22T13:00:41 EEST" duration-ms="2387" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- historyIsReadOnly -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.InventoryExpandedCommentsUiTest@588545ac]" started-at="2026-10-22T13:00:41 EEST" name="uiTestTeardown" finished-at="2026-10-22T13:00:41 EEST" duration-ms="19" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.InventoryExpandedCommentsUiTest@588545ac]" started-at="2026-10-22T13:00:41 EEST" name="testTeardown" finished-at="2026-10-22T13:00:41 EEST" duration-ms="6" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.InventoryExpandedCommentsUiTest@588545ac]" started-at="2026-10-22T13:00:41 EEST" name="testSetup" finished-at="2026-10-22T13:00:41 EEST" duration-ms="252" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="filteringAndReloadKeepCommentsWithTheirProcess()[pri:0, instance:com.erp.tests.ui.InventoryExpandedCommentsUiTest@588545ac]" started-at="2026-10-22T13:00:41 EEST" name="filteringAndReloadKeepCommentsWithTheirProcess" finished-at="2026-10-22T13:00:47 EEST" duration-ms="6021" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- filteringAndReloadKeepCommentsWithTheirProcess -->
+        <test-method is-config="true" signature="historyIsReadOnly()[pri:0, instance:com.erp.tests.ui.InventoryExpandedCommentsUiTest@588545ac]" started-at="2026-10-22T13:00:48 EEST" name="historyIsReadOnly" finished-at="2026-10-22T13:00:50 EEST" duration-ms="2139" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- historyIsReadOnly -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.InventoryExpandedCommentsUiTest@588545ac]" started-at="2026-10-22T13:00:50 EEST" name="uiTestTeardown" finished-at="2026-10-22T13:00:50 EEST" duration-ms="11" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.InventoryExpandedCommentsUiTest@588545ac]" started-at="2026-10-22T13:00:50 EEST" name="testTeardown" finished-at="2026-10-22T13:00:50 EEST" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.InventoryExpandedCommentsUiTest@588545ac]" started-at="2026-10-22T13:00:50 EEST" name="testSetup" finished-at="2026-10-22T13:00:50 EEST" duration-ms="270" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="longMultilineCommentsAreFullyExpanded()[pri:0, instance:com.erp.tests.ui.InventoryExpandedCommentsUiTest@588545ac]" started-at="2026-10-22T13:00:50 EEST" name="longMultilineCommentsAreFullyExpanded" finished-at="2026-10-22T13:00:53 EEST" duration-ms="3319" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- longMultilineCommentsAreFullyExpanded -->
+        <test-method is-config="true" signature="historyIsReadOnly()[pri:0, instance:com.erp.tests.ui.InventoryExpandedCommentsUiTest@588545ac]" started-at="2026-10-22T13:00:54 EEST" name="historyIsReadOnly" finished-at="2026-10-22T13:00:56 EEST" duration-ms="2085" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- historyIsReadOnly -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.InventoryExpandedCommentsUiTest@588545ac]" started-at="2026-10-22T13:00:56 EEST" name="uiTestTeardown" finished-at="2026-10-22T13:00:56 EEST" duration-ms="8" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.InventoryExpandedCommentsUiTest@588545ac]" started-at="2026-10-22T13:00:56 EEST" name="testTeardown" finished-at="2026-10-22T13:00:56 EEST" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.InventoryExpandedCommentsUiTest@588545ac]" started-at="2026-10-22T13:00:56 EEST" name="testSetup" finished-at="2026-10-22T13:00:56 EEST" duration-ms="233" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="manualClosureShowsOnlyItsOwnComments()[pri:0, instance:com.erp.tests.ui.InventoryExpandedCommentsUiTest@588545ac]" started-at="2026-10-22T13:00:56 EEST" name="manualClosureShowsOnlyItsOwnComments" finished-at="2026-10-22T13:00:59 EEST" duration-ms="2747" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- manualClosureShowsOnlyItsOwnComments -->
+        <test-method is-config="true" signature="historyIsReadOnly()[pri:0, instance:com.erp.tests.ui.InventoryExpandedCommentsUiTest@588545ac]" started-at="2026-10-22T13:00:59 EEST" name="historyIsReadOnly" finished-at="2026-10-22T13:01:01 EEST" duration-ms="2226" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- historyIsReadOnly -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.InventoryExpandedCommentsUiTest@588545ac]" started-at="2026-10-22T13:01:01 EEST" name="uiTestTeardown" finished-at="2026-10-22T13:01:01 EEST" duration-ms="9" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.InventoryExpandedCommentsUiTest@588545ac]" started-at="2026-10-22T13:01:01 EEST" name="testTeardown" finished-at="2026-10-22T13:01:01 EEST" duration-ms="3" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.InventoryExpandedCommentsUiTest@588545ac]" started-at="2026-10-22T13:01:01 EEST" name="testSetup" finished-at="2026-10-22T13:01:02 EEST" duration-ms="237" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="missingOptionalCommentsLeaveNoStaleText()[pri:0, instance:com.erp.tests.ui.InventoryExpandedCommentsUiTest@588545ac]" started-at="2026-10-22T13:01:02 EEST" name="missingOptionalCommentsLeaveNoStaleText" finished-at="2026-10-22T13:01:04 EEST" duration-ms="2756" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- missingOptionalCommentsLeaveNoStaleText -->
+        <test-method is-config="true" signature="historyIsReadOnly()[pri:0, instance:com.erp.tests.ui.InventoryExpandedCommentsUiTest@588545ac]" started-at="2026-10-22T13:01:05 EEST" name="historyIsReadOnly" finished-at="2026-10-22T13:01:07 EEST" duration-ms="2044" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- historyIsReadOnly -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.InventoryExpandedCommentsUiTest@588545ac]" started-at="2026-10-22T13:01:07 EEST" name="uiTestTeardown" finished-at="2026-10-22T13:01:07 EEST" duration-ms="7" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.InventoryExpandedCommentsUiTest@588545ac]" started-at="2026-10-22T13:01:07 EEST" name="testTeardown" finished-at="2026-10-22T13:01:07 EEST" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.InventoryExpandedCommentsUiTest@588545ac]" started-at="2026-10-22T13:01:07 EEST" name="testSetup" finished-at="2026-10-22T13:01:07 EEST" duration-ms="227" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="rejectedReasonIsVisibleWithoutHover()[pri:0, instance:com.erp.tests.ui.InventoryExpandedCommentsUiTest@588545ac]" started-at="2026-10-22T13:01:07 EEST" name="rejectedReasonIsVisibleWithoutHover" finished-at="2026-10-22T13:01:09 EEST" duration-ms="2396" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- rejectedReasonIsVisibleWithoutHover -->
+        <test-method is-config="true" signature="historyIsReadOnly()[pri:0, instance:com.erp.tests.ui.InventoryExpandedCommentsUiTest@588545ac]" started-at="2026-10-22T13:01:10 EEST" name="historyIsReadOnly" finished-at="2026-10-22T13:01:12 EEST" duration-ms="2071" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- historyIsReadOnly -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.InventoryExpandedCommentsUiTest@588545ac]" started-at="2026-10-22T13:01:12 EEST" name="uiTestTeardown" finished-at="2026-10-22T13:01:12 EEST" duration-ms="10" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.InventoryExpandedCommentsUiTest@588545ac]" started-at="2026-10-22T13:01:12 EEST" name="testTeardown" finished-at="2026-10-22T13:01:12 EEST" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="cleanup()[pri:0, instance:com.erp.tests.ui.InventoryExpandedCommentsUiTest@588545ac]" started-at="2026-10-22T13:01:12 EEST" name="cleanup" finished-at="2026-10-22T13:01:13 EEST" duration-ms="967" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanup -->
+        <test-method is-config="true" signature="classTeardown()[pri:0, instance:com.erp.tests.ui.InventoryExpandedCommentsUiTest@588545ac]" started-at="2026-10-22T13:01:13 EEST" name="classTeardown" finished-at="2026-10-22T13:01:13 EEST" duration-ms="12" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- classTeardown -->
+        <test-method is-config="true" signature="globalTeardown()[pri:0, instance:com.erp.tests.ui.InventoryExpandedCommentsUiTest@588545ac]" started-at="2026-10-22T13:01:13 EEST" name="globalTeardown" finished-at="2026-10-22T13:01:13 EEST" duration-ms="444" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- globalTeardown -->
+      </class> <!-- com.erp.tests.ui.InventoryExpandedCommentsUiTest -->
+    </test> <!-- Closed inventory comments without hover -->
+  </suite> <!-- Inventory expanded comments -->
+</testng-results>

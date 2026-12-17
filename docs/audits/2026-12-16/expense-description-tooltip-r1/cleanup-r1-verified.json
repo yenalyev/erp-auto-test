@@ -1,0 +1,64 @@
+{
+  "manifestChecks": [
+    {
+      "marker": "exp-01353a0a",
+      "locations": [
+        {
+          "id": 17024,
+          "name": "exp-01353a0a-a-loc_1797407768115_T1"
+        },
+        {
+          "id": 17025,
+          "name": "exp-01353a0a-control-loc_1797407768585_T1"
+        },
+        {
+          "id": 17026,
+          "name": "exp-01353a0a-supplier-loc_1797407768907_T1"
+        }
+      ],
+      "resources": [
+        {
+          "id": 18280,
+          "name": "exp-01353a0a-raw_1797407769337_T1"
+        },
+        {
+          "id": 18281,
+          "name": "exp-01353a0a-second_1797407769675_T1"
+        }
+      ],
+      "operations": {},
+      "receives": {}
+    },
+    {
+      "marker": "exp-8666b07b",
+      "locations": [
+        {
+          "id": 17021,
+          "name": "exp-8666b07b-a-loc_1797407642646_T1"
+        },
+        {
+          "id": 17022,
+          "name": "exp-8666b07b-control-loc_1797407645118_T1"
+        },
+        {
+          "id": 17023,
+          "name": "exp-8666b07b-supplier-loc_1797407645543_T1"
+        }
+      ],
+      "resources": [
+        {
+          "id": 18278,
+          "name": "exp-8666b07b-raw_1797407646370_T1"
+        },
+        {
+          "id": 18279,
+          "name": "exp-8666b07b-second_1797407646815_T1"
+        }
+      ],
+      "operations": {},
+      "receives": {}
+    }
+  ],
+  "configurationFailures": 0,
+  "cleanupMethods": "Both cleanupExpense PASS; fixture asserts GET active=false for every created location/resource and GET 404 for deleted expenses."
+}

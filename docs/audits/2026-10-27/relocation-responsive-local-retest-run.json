@@ -1,0 +1,1075 @@
+{
+  "endpoint": "http://localhost:18100",
+  "feature": {
+    "id": 180,
+    "featureId": "REQ-REL-RESP",
+    "title": "Адаптивна таблиця Видано/отримано без горизонтального скролу",
+    "description": null,
+    "documentation": "# REQ-REL-RESP — Адаптивний журнал Видано/Отримано\n\nКонтракт наданий користувачем 2026-10-27. ERP: dev, відкрите бічне меню.\nЗастосовується до Видано, Отримано та таблиці В дорозі з діями.\n\n## Вимоги\n\n- AC-01: ≥1920 px — усі інформаційні стовпці, примітка до трьох рядків і «Показати повністю», три дозволені дії у рядку.\n- AC-02: 1536–1919 px — примітка до двох рядків, перші три ресурси та «+ ще N», Прийняти у рядку, Інцидент/Скасувати у меню ⋯.\n- AC-03: 1280–1535 px — Маршрут Від → До, дата під № накладної, два ресурси та «ще N», примітка до двох рядків.\n- AC-04: 1024–1279 px — як AC-03; примітка доступна лише у розгорнутому рядку.\n- AC-05: <1024 px — окрема картка на накладну, великі нижні кнопки дій, сортування через select.\n- AC-06: на всіх ширинах немає горизонтального скролу документа чи контейнера журналу; перевіряються межі 1023/1024, 1279/1280, 1535/1536, 1919/1920.\n- AC-07: розгортання доступне лише за наявності прихованого вмісту; показує повний перелік ресурсів, приховані поля й повну примітку. Прихована непорожня примітка позначена індикатором на кнопці та міткою Примітка біля номера.\n- AC-08: меню Стовпці дозволяє приховати кожен інформаційний стовпець. Значення доступні в деталях; вибір переживає reload для того самого користувача.\n- AC-09: меню ⋯ закривається за Esc, зовнішнім кліком і прокруткою; цілком залишається у viewport біля його краю.\n- AC-10: Інцидент, Прийняти, Скасувати зберігають бізнес-поведінку; завершення перевіряється повторним API-читанням і точними залишками, контрольна передача не змінюється.\n\n## Дані й ризики\n\nADMIN створює власну кореневу локацію, відправника, одержувача, постачальника та п'ять ресурсів. Журнал містить довгу багаторядкову примітку, багатопозиційну накладну та контрольну накладну з одним ресурсом без примітки. Збережені історичні передачі залишаються лише на архівованих власних локаціях; залишки прибираються, ресурси й локації архівуються з повторним GET.\n\nЦя зміна стосується компонування, а не конкурентної зміни залишків чи генерації номерів. Нового race-інваріанта немає; бізнес-дії перевіряються послідовно як регресія. Перевірка ролей обмежена ADMIN у власних локаціях; наявні RBAC-тести лишаються окремим покриттям.\n\n## Автоматизація\n\nКлас: `src/test/java/com/erp/tests/ui/RelocationResponsiveUiTest.java`.\nTC-REL-RESP-UI-001…005 — п'ять режимів на граничних ширинах і вкладках Видано/Отримано.\nTC-REL-RESP-UI-006 — розгортання та індикатор примітки.\nTC-REL-RESP-UI-007 — довільні стовпці й повторне читання налаштувань.\nTC-REL-RESP-UI-008 — закриття та геометрія меню дій.\nTC-REL-RESP-UI-009 — бізнес-регресія дій.\nTC-REL-RESP-UI-010 — відсутність зайвого розгортання.\n",
+    "module": "REL",
+    "priority": "HIGH",
+    "status": "ACTIVE",
+    "treeDepth": 2,
+    "parentFeatureId": "REQ-EDIT_REL",
+    "acceptanceCriteria": [
+      {
+        "id": 875,
+        "acId": "AC-01",
+        "text": "Усі стовпці; примітка ≤3 рядків та Показати повністю; без горизонтального скролу.",
+        "featureDbId": 180,
+        "featureId": "REQ-REL-RESP",
+        "featureTitle": "Адаптивна таблиця Видано/отримано без горизонтального скролу",
+        "testIds": [
+          "TC-REL-RESP-UI-001"
+        ]
+      },
+      {
+        "id": 876,
+        "acId": "AC-02",
+        "text": "Три ресурси + ще 2, примітка ≤2 рядків, Прийняти у рядку та дві дії у ⋯; без скролу.",
+        "featureDbId": 180,
+        "featureId": "REQ-REL-RESP",
+        "featureTitle": "Адаптивна таблиця Видано/отримано без горизонтального скролу",
+        "testIds": [
+          "TC-REL-RESP-UI-002"
+        ]
+      },
+      {
+        "id": 877,
+        "acId": "AC-03",
+        "text": "Маршрут Від → До, дата під номером, два ресурси + ще 3, примітка ≤2 рядків; без скролу.",
+        "featureDbId": 180,
+        "featureId": "REQ-REL-RESP",
+        "featureTitle": "Адаптивна таблиця Видано/отримано без горизонтального скролу",
+        "testIds": [
+          "TC-REL-RESP-UI-003"
+        ]
+      },
+      {
+        "id": 878,
+        "acId": "AC-04",
+        "text": "Маршрут, дата під номером, два ресурси + ще 3; примітка лише у деталях; без скролу.",
+        "featureDbId": 180,
+        "featureId": "REQ-REL-RESP",
+        "featureTitle": "Адаптивна таблиця Видано/отримано без горизонтального скролу",
+        "testIds": [
+          "TC-REL-RESP-UI-004"
+        ]
+      },
+      {
+        "id": 879,
+        "acId": "AC-05",
+        "text": "Одна накладна = одна картка, великі дії внизу, select змінює сортування, скролу немає.",
+        "featureDbId": 180,
+        "featureId": "REQ-REL-RESP",
+        "featureTitle": "Адаптивна таблиця Видано/отримано без горизонтального скролу",
+        "testIds": [
+          "TC-REL-RESP-UI-005"
+        ]
+      },
+      {
+        "id": 880,
+        "acId": "AC-07",
+        "text": "Кнопка розгортання лише за наявності прихованого вмісту; повний перелік ресурсів, приховані поля та примітка у деталях; індикатор на кнопці й мітка Примітка біля номера для прихованої непорожньої примітки.",
+        "featureDbId": 180,
+        "featureId": "REQ-REL-RESP",
+        "featureTitle": "Адаптивна таблиця Видано/отримано без горизонтального скролу",
+        "testIds": [
+          "TC-REL-RESP-UI-006",
+          "TC-REL-RESP-UI-010"
+        ]
+      },
+      {
+        "id": 881,
+        "acId": "AC-08",
+        "text": "Кожен інформаційний стовпець доступний у меню; приховані дані є у деталях; вибір зберігається.",
+        "featureDbId": 180,
+        "featureId": "REQ-REL-RESP",
+        "featureTitle": "Адаптивна таблиця Видано/отримано без горизонтального скролу",
+        "testIds": [
+          "TC-REL-RESP-UI-007"
+        ]
+      },
+      {
+        "id": 882,
+        "acId": "AC-09",
+        "text": "Інцидент і Скасувати доступні; меню цілком у viewport; усі три способи закриття працюють.",
+        "featureDbId": 180,
+        "featureId": "REQ-REL-RESP",
+        "featureTitle": "Адаптивна таблиця Видано/отримано без горизонтального скролу",
+        "testIds": [
+          "TC-REL-RESP-UI-008"
+        ]
+      },
+      {
+        "id": 883,
+        "acId": "AC-10",
+        "text": "Правильна форма інциденту; FINISHED/CANCELLED, точні залишки, контрольна передача й ресурс незмінні.",
+        "featureDbId": 180,
+        "featureId": "REQ-REL-RESP",
+        "featureTitle": "Адаптивна таблиця Видано/отримано без горизонтального скролу",
+        "testIds": [
+          "TC-REL-RESP-UI-009"
+        ]
+      },
+      {
+        "id": 884,
+        "acId": "AC-06",
+        "text": "Жодного горизонтального скролу на ширинах 375/768/1023/1024/1279/1280/1535/1536/1919/1920/2048 px з відкритим бічним меню.",
+        "featureDbId": 180,
+        "featureId": "REQ-REL-RESP",
+        "featureTitle": "Адаптивна таблиця Видано/отримано без горизонтального скролу",
+        "testIds": []
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": 2141,
+      "testId": "TC-REL-RESP-UI-001",
+      "title": "Повна таблиця ≥1920",
+      "description": "Java: src/test/java/com/erp/tests/ui/RelocationResponsiveUiTest.java",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "UI",
+      "preconditions": "ERP dev; ADMIN, власні динамічні локації; sidebar відкритий.",
+      "testData": null,
+      "expectedResult": "Усі стовпці; примітка ≤3 рядків та Показати повністю; без горизонтального скролу.",
+      "tags": null,
+      "author": "ai-mcp",
+      "jiraIssueKey": null,
+      "dependencies": null,
+      "automation": true,
+      "apiAutomationIds": [],
+      "uiAutomationIds": [
+        "TC-REL-RESP-UI-001"
+      ],
+      "parameterized": false,
+      "executionStatus": "SKIPPED",
+      "executionStatusSource": "AUTO",
+      "executionStatusAt": "2026-10-27T16:11:57.264512",
+      "executionStatusComment": null,
+      "acceptanceCriterionId": 875,
+      "acId": "AC-01",
+      "featureDbId": 180,
+      "featureId": "REQ-REL-RESP",
+      "featureTitle": "Адаптивна таблиця Видано/отримано без горизонтального скролу",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Відкрити Видано й Отримано на 1920 і 2048 px з відкритим сайдбаром.",
+          "expectedText": "Усі стовпці; примітка ≤3 рядків та Показати повністю; без горизонтального скролу."
+        }
+      ],
+      "createdAt": "2026-10-27T15:55:09.885876",
+      "updatedAt": "2026-10-27T16:24:33.803398"
+    },
+    {
+      "id": 2142,
+      "testId": "TC-REL-RESP-UI-002",
+      "title": "Компактні дії 1536–1919",
+      "description": "Java: src/test/java/com/erp/tests/ui/RelocationResponsiveUiTest.java",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "UI",
+      "preconditions": "ERP dev; ADMIN, власні динамічні локації; sidebar відкритий.",
+      "testData": null,
+      "expectedResult": "Три ресурси + ще 2, примітка ≤2 рядків, Прийняти у рядку та дві дії у ⋯; без скролу.",
+      "tags": null,
+      "author": "ai-mcp",
+      "jiraIssueKey": null,
+      "dependencies": null,
+      "automation": true,
+      "apiAutomationIds": [],
+      "uiAutomationIds": [
+        "TC-REL-RESP-UI-002"
+      ],
+      "parameterized": false,
+      "executionStatus": "SKIPPED",
+      "executionStatusSource": "AUTO",
+      "executionStatusAt": "2026-10-27T16:11:57.302939",
+      "executionStatusComment": null,
+      "acceptanceCriterionId": 876,
+      "acId": "AC-02",
+      "featureDbId": 180,
+      "featureId": "REQ-REL-RESP",
+      "featureTitle": "Адаптивна таблиця Видано/отримано без горизонтального скролу",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Відкрити журнал на 1536 і 1919 px.",
+          "expectedText": "Три ресурси + ще 2, примітка ≤2 рядків, Прийняти у рядку та дві дії у ⋯; без скролу."
+        }
+      ],
+      "createdAt": "2026-10-27T15:55:16.23732",
+      "updatedAt": "2026-10-27T16:24:40.213032"
+    },
+    {
+      "id": 2143,
+      "testId": "TC-REL-RESP-UI-003",
+      "title": "Маршрут 1280–1535",
+      "description": "Java: src/test/java/com/erp/tests/ui/RelocationResponsiveUiTest.java",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "UI",
+      "preconditions": "ERP dev; ADMIN, власні динамічні локації; sidebar відкритий.",
+      "testData": null,
+      "expectedResult": "Маршрут Від → До, дата під номером, два ресурси + ще 3, примітка ≤2 рядків; без скролу.",
+      "tags": null,
+      "author": "ai-mcp",
+      "jiraIssueKey": null,
+      "dependencies": null,
+      "automation": true,
+      "apiAutomationIds": [],
+      "uiAutomationIds": [
+        "TC-REL-RESP-UI-003"
+      ],
+      "parameterized": false,
+      "executionStatus": "SKIPPED",
+      "executionStatusSource": "AUTO",
+      "executionStatusAt": "2026-10-27T16:11:57.33635",
+      "executionStatusComment": null,
+      "acceptanceCriterionId": 877,
+      "acId": "AC-03",
+      "featureDbId": 180,
+      "featureId": "REQ-REL-RESP",
+      "featureTitle": "Адаптивна таблиця Видано/отримано без горизонтального скролу",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Відкрити журнал на 1280 і 1535 px.",
+          "expectedText": "Маршрут Від → До, дата під номером, два ресурси + ще 3, примітка ≤2 рядків; без скролу."
+        }
+      ],
+      "createdAt": "2026-10-27T15:55:22.510881",
+      "updatedAt": "2026-10-27T16:24:46.6793"
+    },
+    {
+      "id": 2144,
+      "testId": "TC-REL-RESP-UI-004",
+      "title": "Маршрут без приміток 1024–1279",
+      "description": "Java: src/test/java/com/erp/tests/ui/RelocationResponsiveUiTest.java",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "UI",
+      "preconditions": "ERP dev; ADMIN, власні динамічні локації; sidebar відкритий.",
+      "testData": null,
+      "expectedResult": "Маршрут, дата під номером, два ресурси + ще 3; примітка лише у деталях; без скролу.",
+      "tags": null,
+      "author": "ai-mcp",
+      "jiraIssueKey": null,
+      "dependencies": null,
+      "automation": true,
+      "apiAutomationIds": [],
+      "uiAutomationIds": [
+        "TC-REL-RESP-UI-004"
+      ],
+      "parameterized": false,
+      "executionStatus": "SKIPPED",
+      "executionStatusSource": "AUTO",
+      "executionStatusAt": "2026-10-27T16:11:57.364318",
+      "executionStatusComment": null,
+      "acceptanceCriterionId": 878,
+      "acId": "AC-04",
+      "featureDbId": 180,
+      "featureId": "REQ-REL-RESP",
+      "featureTitle": "Адаптивна таблиця Видано/отримано без горизонтального скролу",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Відкрити журнал на 1024 і 1279 px.",
+          "expectedText": "Маршрут, дата під номером, два ресурси + ще 3; примітка лише у деталях; без скролу."
+        }
+      ],
+      "createdAt": "2026-10-27T15:55:28.785464",
+      "updatedAt": "2026-10-27T16:24:53.019353"
+    },
+    {
+      "id": 2145,
+      "testId": "TC-REL-RESP-UI-005",
+      "title": "Картки нижче 1024",
+      "description": "Java: src/test/java/com/erp/tests/ui/RelocationResponsiveUiTest.java",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "UI",
+      "preconditions": "ERP dev; ADMIN, власні динамічні локації; sidebar відкритий.",
+      "testData": null,
+      "expectedResult": "Одна накладна = одна картка, великі дії внизу, select змінює сортування, скролу немає.",
+      "tags": null,
+      "author": "ai-mcp",
+      "jiraIssueKey": null,
+      "dependencies": null,
+      "automation": true,
+      "apiAutomationIds": [],
+      "uiAutomationIds": [
+        "TC-REL-RESP-UI-005"
+      ],
+      "parameterized": false,
+      "executionStatus": "SKIPPED",
+      "executionStatusSource": "AUTO",
+      "executionStatusAt": "2026-10-27T16:11:57.393425",
+      "executionStatusComment": null,
+      "acceptanceCriterionId": 879,
+      "acId": "AC-05",
+      "featureDbId": 180,
+      "featureId": "REQ-REL-RESP",
+      "featureTitle": "Адаптивна таблиця Видано/отримано без горизонтального скролу",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Відкрити журнал на 375, 768 і 1023 px; змінити select сортування.",
+          "expectedText": "Одна накладна = одна картка, великі дії внизу, select змінює сортування, скролу немає."
+        }
+      ],
+      "createdAt": "2026-10-27T15:55:35.266025",
+      "updatedAt": "2026-10-27T16:24:59.528547"
+    },
+    {
+      "id": 2146,
+      "testId": "TC-REL-RESP-UI-006",
+      "title": "Повні деталі та індикатор примітки",
+      "description": "Java: src/test/java/com/erp/tests/ui/RelocationResponsiveUiTest.java",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "UI",
+      "preconditions": "ERP dev; ADMIN, власні динамічні локації; sidebar відкритий.",
+      "testData": null,
+      "expectedResult": "Мітка Примітка біля номера, індикатор на кнопці; всі ресурси, приховані поля та повний текст у деталях.",
+      "tags": null,
+      "author": "ai-mcp",
+      "jiraIssueKey": null,
+      "dependencies": null,
+      "automation": true,
+      "apiAutomationIds": [],
+      "uiAutomationIds": [
+        "TC-REL-RESP-UI-006"
+      ],
+      "parameterized": false,
+      "executionStatus": "SKIPPED",
+      "executionStatusSource": "AUTO",
+      "executionStatusAt": "2026-10-27T16:11:57.418964",
+      "executionStatusComment": null,
+      "acceptanceCriterionId": 880,
+      "acId": "AC-07",
+      "featureDbId": 180,
+      "featureId": "REQ-REL-RESP",
+      "featureTitle": "Адаптивна таблиця Видано/отримано без горизонтального скролу",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "На 1024 px відкрити накладну з п'ятьма ресурсами й прихованою непорожньою приміткою; розгорнути й згорнути.",
+          "expectedText": "Мітка Примітка біля номера, індикатор на кнопці; всі ресурси, приховані поля та повний текст у деталях."
+        }
+      ],
+      "createdAt": "2026-10-27T15:55:41.774123",
+      "updatedAt": "2026-10-27T16:25:05.850644"
+    },
+    {
+      "id": 2147,
+      "testId": "TC-REL-RESP-UI-007",
+      "title": "Довільні стовпці й збереження вибору",
+      "description": "Java: src/test/java/com/erp/tests/ui/RelocationResponsiveUiTest.java",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "UI",
+      "preconditions": "ERP dev; ADMIN, власні динамічні локації; sidebar відкритий.",
+      "testData": null,
+      "expectedResult": "Кожен інформаційний стовпець доступний у меню; приховані дані є у деталях; вибір зберігається.",
+      "tags": null,
+      "author": "ai-mcp",
+      "jiraIssueKey": null,
+      "dependencies": null,
+      "automation": true,
+      "apiAutomationIds": [],
+      "uiAutomationIds": [
+        "TC-REL-RESP-UI-007"
+      ],
+      "parameterized": false,
+      "executionStatus": "SKIPPED",
+      "executionStatusSource": "AUTO",
+      "executionStatusAt": "2026-10-27T16:11:57.445078",
+      "executionStatusComment": null,
+      "acceptanceCriterionId": 881,
+      "acId": "AC-08",
+      "featureDbId": 180,
+      "featureId": "REQ-REL-RESP",
+      "featureTitle": "Адаптивна таблиця Видано/отримано без горизонтального скролу",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Через Стовпці по черзі приховати кожен інформаційний стовпець, прочитати деталі, reload, перевірити вибір.",
+          "expectedText": "Кожен інформаційний стовпець доступний у меню; приховані дані є у деталях; вибір зберігається."
+        }
+      ],
+      "createdAt": "2026-10-27T15:55:48.327824",
+      "updatedAt": "2026-10-27T16:25:12.217438"
+    },
+    {
+      "id": 2148,
+      "testId": "TC-REL-RESP-UI-008",
+      "title": "Меню ⋯: Esc, клік, scroll та край екрана",
+      "description": "Java: src/test/java/com/erp/tests/ui/RelocationResponsiveUiTest.java",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "UI",
+      "preconditions": "ERP dev; ADMIN, власні динамічні локації; sidebar відкритий.",
+      "testData": null,
+      "expectedResult": "Інцидент і Скасувати доступні; меню цілком у viewport; усі три способи закриття працюють.",
+      "tags": null,
+      "author": "ai-mcp",
+      "jiraIssueKey": null,
+      "dependencies": null,
+      "automation": true,
+      "apiAutomationIds": [],
+      "uiAutomationIds": [
+        "TC-REL-RESP-UI-008"
+      ],
+      "parameterized": false,
+      "executionStatus": "SKIPPED",
+      "executionStatusSource": "AUTO",
+      "executionStatusAt": "2026-10-27T16:11:57.469097",
+      "executionStatusComment": null,
+      "acceptanceCriterionId": 882,
+      "acId": "AC-09",
+      "featureDbId": 180,
+      "featureId": "REQ-REL-RESP",
+      "featureTitle": "Адаптивна таблиця Видано/отримано без горизонтального скролу",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "На 1536 px відкрити ⋯; перевірити bounding box; закрити Esc, зовнішнім кліком і прокруткою.",
+          "expectedText": "Інцидент і Скасувати доступні; меню цілком у viewport; усі три способи закриття працюють."
+        }
+      ],
+      "createdAt": "2026-10-27T15:55:54.662285",
+      "updatedAt": "2026-10-27T16:25:18.669687"
+    },
+    {
+      "id": 2149,
+      "testId": "TC-REL-RESP-UI-009",
+      "title": "Бізнес-регресія дій",
+      "description": "Java: src/test/java/com/erp/tests/ui/RelocationResponsiveUiTest.java",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "UI",
+      "preconditions": "ERP dev; ADMIN, власні динамічні локації; sidebar відкритий.",
+      "testData": null,
+      "expectedResult": "Правильна форма інциденту; FINISHED/CANCELLED, точні залишки, контрольна передача й ресурс незмінні.",
+      "tags": null,
+      "author": "ai-mcp",
+      "jiraIssueKey": null,
+      "dependencies": null,
+      "automation": true,
+      "apiAutomationIds": [],
+      "uiAutomationIds": [
+        "TC-REL-RESP-UI-009"
+      ],
+      "parameterized": false,
+      "executionStatus": "SKIPPED",
+      "executionStatusSource": "AUTO",
+      "executionStatusAt": "2026-10-27T16:11:57.494489",
+      "executionStatusComment": null,
+      "acceptanceCriterionId": 883,
+      "acId": "AC-10",
+      "featureDbId": 180,
+      "featureId": "REQ-REL-RESP",
+      "featureTitle": "Адаптивна таблиця Видано/отримано без горизонтального скролу",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "На desktop і mobile відкрити Інцидент без збереження; окремі власні передачі прийняти й скасувати через UI; повторно GET і залишки.",
+          "expectedText": "Правильна форма інциденту; FINISHED/CANCELLED, точні залишки, контрольна передача й ресурс незмінні."
+        }
+      ],
+      "createdAt": "2026-10-27T15:56:01.405535",
+      "updatedAt": "2026-10-27T16:25:24.967259"
+    },
+    {
+      "id": 2150,
+      "testId": "TC-REL-RESP-UI-010",
+      "title": "Кнопка деталей лише за прихованого вмісту",
+      "description": "Java: src/test/java/com/erp/tests/ui/RelocationResponsiveUiTest.java",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "UI",
+      "preconditions": "ERP dev; ADMIN, власні динамічні локації; sidebar відкритий.",
+      "testData": null,
+      "expectedResult": "Зайвого розгортання немає; повна накладна з прихованим вмістом має розгортання.",
+      "tags": null,
+      "author": "ai-mcp",
+      "jiraIssueKey": null,
+      "dependencies": null,
+      "automation": true,
+      "apiAutomationIds": [],
+      "uiAutomationIds": [
+        "TC-REL-RESP-UI-010"
+      ],
+      "parameterized": false,
+      "executionStatus": "SKIPPED",
+      "executionStatusSource": "AUTO",
+      "executionStatusAt": "2026-10-27T16:11:57.519589",
+      "executionStatusComment": null,
+      "acceptanceCriterionId": 880,
+      "acId": "AC-07",
+      "featureDbId": 180,
+      "featureId": "REQ-REL-RESP",
+      "featureTitle": "Адаптивна таблиця Видано/отримано без горизонтального скролу",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "На 1920 px зі всіма стовпцями знайти коротку накладну з одним ресурсом без примітки.",
+          "expectedText": "Зайвого розгортання немає; повна накладна з прихованим вмістом має розгортання."
+        }
+      ],
+      "createdAt": "2026-10-27T15:56:07.884561",
+      "updatedAt": "2026-10-27T16:25:31.295041"
+    }
+  ],
+  "run": {
+    "id": 287,
+    "name": "AUTO Адаптивна таблиця Видано/Отримано — dev — retest (помилка helper фільтра)",
+    "status": "COMPLETED",
+    "environment": "dev",
+    "version": null,
+    "assignee": "autotest",
+    "testPlanId": 70,
+    "testPlanName": "AUTO TP REQ-REL-RESP",
+    "startedAt": "2026-10-27T16:25:39.680255",
+    "completedAt": "2026-10-27T16:25:39.995491",
+    "createdAt": "2026-10-27T16:25:39.680385",
+    "items": [
+      {
+        "id": 21390,
+        "testId": "TC-REL-RESP-UI-001",
+        "title": "Повна таблиця ≥1920",
+        "status": "FAIL",
+        "actualResult": "['\\n                1920\\n              ']: Timeout 30000ms exceeded\n\n['\\n                2048\\n              ']: Timeout 30000ms exceeded",
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-REL-RESP-UI-001",
+        "executedAt": "2026-10-27T16:25:39.749246"
+      },
+      {
+        "id": 21391,
+        "testId": "TC-REL-RESP-UI-002",
+        "title": "Компактні дії 1536–1919",
+        "status": "FAIL",
+        "actualResult": "['\\n                1536\\n              ']: Timeout 30000ms exceeded\n\n['\\n                1919\\n              ']: Timeout 30000ms exceeded",
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-REL-RESP-UI-002",
+        "executedAt": "2026-10-27T16:25:39.773075"
+      },
+      {
+        "id": 21392,
+        "testId": "TC-REL-RESP-UI-003",
+        "title": "Маршрут 1280–1535",
+        "status": "FAIL",
+        "actualResult": "['\\n                1280\\n              ']: Timeout 30000ms exceeded\n\n['\\n                1535\\n              ']: Timeout 30000ms exceeded",
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-REL-RESP-UI-003",
+        "executedAt": "2026-10-27T16:25:39.796872"
+      },
+      {
+        "id": 21393,
+        "testId": "TC-REL-RESP-UI-004",
+        "title": "Маршрут без приміток 1024–1279",
+        "status": "FAIL",
+        "actualResult": "['\\n                1024\\n              ']: Timeout 30000ms exceeded\n\n['\\n                1279\\n              ']: Timeout 30000ms exceeded",
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-REL-RESP-UI-004",
+        "executedAt": "2026-10-27T16:25:39.82249"
+      },
+      {
+        "id": 21394,
+        "testId": "TC-REL-RESP-UI-005",
+        "title": "Картки нижче 1024",
+        "status": "FAIL",
+        "actualResult": "['\\n                375\\n              ']: Timeout 30000ms exceeded\n\n['\\n                768\\n              ']: Timeout 30000ms exceeded\n\n['\\n                1023\\n              ']: Timeout 30000ms exceeded",
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-REL-RESP-UI-005",
+        "executedAt": "2026-10-27T16:25:39.850074"
+      },
+      {
+        "id": 21395,
+        "testId": "TC-REL-RESP-UI-006",
+        "title": "Повні деталі та індикатор примітки",
+        "status": "FAIL",
+        "actualResult": "[]: Timeout 30000ms exceeded",
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-REL-RESP-UI-006",
+        "executedAt": "2026-10-27T16:25:39.875016"
+      },
+      {
+        "id": 21396,
+        "testId": "TC-REL-RESP-UI-007",
+        "title": "Довільні стовпці й збереження вибору",
+        "status": "FAIL",
+        "actualResult": "[]: Timeout 30000ms exceeded",
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-REL-RESP-UI-007",
+        "executedAt": "2026-10-27T16:25:39.902693"
+      },
+      {
+        "id": 21397,
+        "testId": "TC-REL-RESP-UI-008",
+        "title": "Меню ⋯: Esc, клік, scroll та край екрана",
+        "status": "FAIL",
+        "actualResult": "[]: Timeout 30000ms exceeded",
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-REL-RESP-UI-008",
+        "executedAt": "2026-10-27T16:25:39.927228"
+      },
+      {
+        "id": 21398,
+        "testId": "TC-REL-RESP-UI-009",
+        "title": "Бізнес-регресія дій",
+        "status": "FAIL",
+        "actualResult": "['\\n                1920\\n              ']: Timeout 30000ms exceeded\n\n['\\n                1536\\n              ']: Timeout 30000ms exceeded\n\n['\\n                768\\n              ']: Timeout 30000ms exceeded",
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-REL-RESP-UI-009",
+        "executedAt": "2026-10-27T16:25:39.952381"
+      },
+      {
+        "id": 21399,
+        "testId": "TC-REL-RESP-UI-010",
+        "title": "Кнопка деталей лише за прихованого вмісту",
+        "status": "FAIL",
+        "actualResult": "[]: Timeout 30000ms exceeded",
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-REL-RESP-UI-010",
+        "executedAt": "2026-10-27T16:25:39.976199"
+      }
+    ]
+  },
+  "casesAfterRun": [
+    {
+      "id": 2141,
+      "testId": "TC-REL-RESP-UI-001",
+      "title": "Повна таблиця ≥1920",
+      "description": "Java: src/test/java/com/erp/tests/ui/RelocationResponsiveUiTest.java",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "UI",
+      "preconditions": "ERP dev; ADMIN, власні динамічні локації; sidebar відкритий.",
+      "testData": null,
+      "expectedResult": "Усі стовпці; примітка ≤3 рядків та Показати повністю; без горизонтального скролу.",
+      "tags": null,
+      "author": "ai-mcp",
+      "jiraIssueKey": null,
+      "dependencies": null,
+      "automation": true,
+      "apiAutomationIds": [],
+      "uiAutomationIds": [
+        "TC-REL-RESP-UI-001"
+      ],
+      "parameterized": false,
+      "executionStatus": "FAIL",
+      "executionStatusSource": "AUTO",
+      "executionStatusAt": "2026-10-27T16:25:39.749246",
+      "executionStatusComment": null,
+      "acceptanceCriterionId": 875,
+      "acId": "AC-01",
+      "featureDbId": 180,
+      "featureId": "REQ-REL-RESP",
+      "featureTitle": "Адаптивна таблиця Видано/отримано без горизонтального скролу",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Відкрити Видано й Отримано на 1920 і 2048 px з відкритим сайдбаром.",
+          "expectedText": "Усі стовпці; примітка ≤3 рядків та Показати повністю; без горизонтального скролу."
+        }
+      ],
+      "createdAt": "2026-10-27T15:55:09.885876",
+      "updatedAt": "2026-10-27T16:25:39.769147"
+    },
+    {
+      "id": 2142,
+      "testId": "TC-REL-RESP-UI-002",
+      "title": "Компактні дії 1536–1919",
+      "description": "Java: src/test/java/com/erp/tests/ui/RelocationResponsiveUiTest.java",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "UI",
+      "preconditions": "ERP dev; ADMIN, власні динамічні локації; sidebar відкритий.",
+      "testData": null,
+      "expectedResult": "Три ресурси + ще 2, примітка ≤2 рядків, Прийняти у рядку та дві дії у ⋯; без скролу.",
+      "tags": null,
+      "author": "ai-mcp",
+      "jiraIssueKey": null,
+      "dependencies": null,
+      "automation": true,
+      "apiAutomationIds": [],
+      "uiAutomationIds": [
+        "TC-REL-RESP-UI-002"
+      ],
+      "parameterized": false,
+      "executionStatus": "FAIL",
+      "executionStatusSource": "AUTO",
+      "executionStatusAt": "2026-10-27T16:25:39.773075",
+      "executionStatusComment": null,
+      "acceptanceCriterionId": 876,
+      "acId": "AC-02",
+      "featureDbId": 180,
+      "featureId": "REQ-REL-RESP",
+      "featureTitle": "Адаптивна таблиця Видано/отримано без горизонтального скролу",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Відкрити журнал на 1536 і 1919 px.",
+          "expectedText": "Три ресурси + ще 2, примітка ≤2 рядків, Прийняти у рядку та дві дії у ⋯; без скролу."
+        }
+      ],
+      "createdAt": "2026-10-27T15:55:16.23732",
+      "updatedAt": "2026-10-27T16:25:39.792968"
+    },
+    {
+      "id": 2143,
+      "testId": "TC-REL-RESP-UI-003",
+      "title": "Маршрут 1280–1535",
+      "description": "Java: src/test/java/com/erp/tests/ui/RelocationResponsiveUiTest.java",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "UI",
+      "preconditions": "ERP dev; ADMIN, власні динамічні локації; sidebar відкритий.",
+      "testData": null,
+      "expectedResult": "Маршрут Від → До, дата під номером, два ресурси + ще 3, примітка ≤2 рядків; без скролу.",
+      "tags": null,
+      "author": "ai-mcp",
+      "jiraIssueKey": null,
+      "dependencies": null,
+      "automation": true,
+      "apiAutomationIds": [],
+      "uiAutomationIds": [
+        "TC-REL-RESP-UI-003"
+      ],
+      "parameterized": false,
+      "executionStatus": "FAIL",
+      "executionStatusSource": "AUTO",
+      "executionStatusAt": "2026-10-27T16:25:39.796872",
+      "executionStatusComment": null,
+      "acceptanceCriterionId": 877,
+      "acId": "AC-03",
+      "featureDbId": 180,
+      "featureId": "REQ-REL-RESP",
+      "featureTitle": "Адаптивна таблиця Видано/отримано без горизонтального скролу",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Відкрити журнал на 1280 і 1535 px.",
+          "expectedText": "Маршрут Від → До, дата під номером, два ресурси + ще 3, примітка ≤2 рядків; без скролу."
+        }
+      ],
+      "createdAt": "2026-10-27T15:55:22.510881",
+      "updatedAt": "2026-10-27T16:25:39.818255"
+    },
+    {
+      "id": 2144,
+      "testId": "TC-REL-RESP-UI-004",
+      "title": "Маршрут без приміток 1024–1279",
+      "description": "Java: src/test/java/com/erp/tests/ui/RelocationResponsiveUiTest.java",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "UI",
+      "preconditions": "ERP dev; ADMIN, власні динамічні локації; sidebar відкритий.",
+      "testData": null,
+      "expectedResult": "Маршрут, дата під номером, два ресурси + ще 3; примітка лише у деталях; без скролу.",
+      "tags": null,
+      "author": "ai-mcp",
+      "jiraIssueKey": null,
+      "dependencies": null,
+      "automation": true,
+      "apiAutomationIds": [],
+      "uiAutomationIds": [
+        "TC-REL-RESP-UI-004"
+      ],
+      "parameterized": false,
+      "executionStatus": "FAIL",
+      "executionStatusSource": "AUTO",
+      "executionStatusAt": "2026-10-27T16:25:39.82249",
+      "executionStatusComment": null,
+      "acceptanceCriterionId": 878,
+      "acId": "AC-04",
+      "featureDbId": 180,
+      "featureId": "REQ-REL-RESP",
+      "featureTitle": "Адаптивна таблиця Видано/отримано без горизонтального скролу",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Відкрити журнал на 1024 і 1279 px.",
+          "expectedText": "Маршрут, дата під номером, два ресурси + ще 3; примітка лише у деталях; без скролу."
+        }
+      ],
+      "createdAt": "2026-10-27T15:55:28.785464",
+      "updatedAt": "2026-10-27T16:25:39.845058"
+    },
+    {
+      "id": 2145,
+      "testId": "TC-REL-RESP-UI-005",
+      "title": "Картки нижче 1024",
+      "description": "Java: src/test/java/com/erp/tests/ui/RelocationResponsiveUiTest.java",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "UI",
+      "preconditions": "ERP dev; ADMIN, власні динамічні локації; sidebar відкритий.",
+      "testData": null,
+      "expectedResult": "Одна накладна = одна картка, великі дії внизу, select змінює сортування, скролу немає.",
+      "tags": null,
+      "author": "ai-mcp",
+      "jiraIssueKey": null,
+      "dependencies": null,
+      "automation": true,
+      "apiAutomationIds": [],
+      "uiAutomationIds": [
+        "TC-REL-RESP-UI-005"
+      ],
+      "parameterized": false,
+      "executionStatus": "FAIL",
+      "executionStatusSource": "AUTO",
+      "executionStatusAt": "2026-10-27T16:25:39.850074",
+      "executionStatusComment": null,
+      "acceptanceCriterionId": 879,
+      "acId": "AC-05",
+      "featureDbId": 180,
+      "featureId": "REQ-REL-RESP",
+      "featureTitle": "Адаптивна таблиця Видано/отримано без горизонтального скролу",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Відкрити журнал на 375, 768 і 1023 px; змінити select сортування.",
+          "expectedText": "Одна накладна = одна картка, великі дії внизу, select змінює сортування, скролу немає."
+        }
+      ],
+      "createdAt": "2026-10-27T15:55:35.266025",
+      "updatedAt": "2026-10-27T16:25:39.871401"
+    },
+    {
+      "id": 2146,
+      "testId": "TC-REL-RESP-UI-006",
+      "title": "Повні деталі та індикатор примітки",
+      "description": "Java: src/test/java/com/erp/tests/ui/RelocationResponsiveUiTest.java",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "UI",
+      "preconditions": "ERP dev; ADMIN, власні динамічні локації; sidebar відкритий.",
+      "testData": null,
+      "expectedResult": "Мітка Примітка біля номера, індикатор на кнопці; всі ресурси, приховані поля та повний текст у деталях.",
+      "tags": null,
+      "author": "ai-mcp",
+      "jiraIssueKey": null,
+      "dependencies": null,
+      "automation": true,
+      "apiAutomationIds": [],
+      "uiAutomationIds": [
+        "TC-REL-RESP-UI-006"
+      ],
+      "parameterized": false,
+      "executionStatus": "FAIL",
+      "executionStatusSource": "AUTO",
+      "executionStatusAt": "2026-10-27T16:25:39.875016",
+      "executionStatusComment": null,
+      "acceptanceCriterionId": 880,
+      "acId": "AC-07",
+      "featureDbId": 180,
+      "featureId": "REQ-REL-RESP",
+      "featureTitle": "Адаптивна таблиця Видано/отримано без горизонтального скролу",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "На 1024 px відкрити накладну з п'ятьма ресурсами й прихованою непорожньою приміткою; розгорнути й згорнути.",
+          "expectedText": "Мітка Примітка біля номера, індикатор на кнопці; всі ресурси, приховані поля та повний текст у деталях."
+        }
+      ],
+      "createdAt": "2026-10-27T15:55:41.774123",
+      "updatedAt": "2026-10-27T16:25:39.898516"
+    },
+    {
+      "id": 2147,
+      "testId": "TC-REL-RESP-UI-007",
+      "title": "Довільні стовпці й збереження вибору",
+      "description": "Java: src/test/java/com/erp/tests/ui/RelocationResponsiveUiTest.java",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "UI",
+      "preconditions": "ERP dev; ADMIN, власні динамічні локації; sidebar відкритий.",
+      "testData": null,
+      "expectedResult": "Кожен інформаційний стовпець доступний у меню; приховані дані є у деталях; вибір зберігається.",
+      "tags": null,
+      "author": "ai-mcp",
+      "jiraIssueKey": null,
+      "dependencies": null,
+      "automation": true,
+      "apiAutomationIds": [],
+      "uiAutomationIds": [
+        "TC-REL-RESP-UI-007"
+      ],
+      "parameterized": false,
+      "executionStatus": "FAIL",
+      "executionStatusSource": "AUTO",
+      "executionStatusAt": "2026-10-27T16:25:39.902693",
+      "executionStatusComment": null,
+      "acceptanceCriterionId": 881,
+      "acId": "AC-08",
+      "featureDbId": 180,
+      "featureId": "REQ-REL-RESP",
+      "featureTitle": "Адаптивна таблиця Видано/отримано без горизонтального скролу",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Через Стовпці по черзі приховати кожен інформаційний стовпець, прочитати деталі, reload, перевірити вибір.",
+          "expectedText": "Кожен інформаційний стовпець доступний у меню; приховані дані є у деталях; вибір зберігається."
+        }
+      ],
+      "createdAt": "2026-10-27T15:55:48.327824",
+      "updatedAt": "2026-10-27T16:25:39.923468"
+    },
+    {
+      "id": 2148,
+      "testId": "TC-REL-RESP-UI-008",
+      "title": "Меню ⋯: Esc, клік, scroll та край екрана",
+      "description": "Java: src/test/java/com/erp/tests/ui/RelocationResponsiveUiTest.java",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "UI",
+      "preconditions": "ERP dev; ADMIN, власні динамічні локації; sidebar відкритий.",
+      "testData": null,
+      "expectedResult": "Інцидент і Скасувати доступні; меню цілком у viewport; усі три способи закриття працюють.",
+      "tags": null,
+      "author": "ai-mcp",
+      "jiraIssueKey": null,
+      "dependencies": null,
+      "automation": true,
+      "apiAutomationIds": [],
+      "uiAutomationIds": [
+        "TC-REL-RESP-UI-008"
+      ],
+      "parameterized": false,
+      "executionStatus": "FAIL",
+      "executionStatusSource": "AUTO",
+      "executionStatusAt": "2026-10-27T16:25:39.927228",
+      "executionStatusComment": null,
+      "acceptanceCriterionId": 882,
+      "acId": "AC-09",
+      "featureDbId": 180,
+      "featureId": "REQ-REL-RESP",
+      "featureTitle": "Адаптивна таблиця Видано/отримано без горизонтального скролу",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "На 1536 px відкрити ⋯; перевірити bounding box; закрити Esc, зовнішнім кліком і прокруткою.",
+          "expectedText": "Інцидент і Скасувати доступні; меню цілком у viewport; усі три способи закриття працюють."
+        }
+      ],
+      "createdAt": "2026-10-27T15:55:54.662285",
+      "updatedAt": "2026-10-27T16:25:39.948582"
+    },
+    {
+      "id": 2149,
+      "testId": "TC-REL-RESP-UI-009",
+      "title": "Бізнес-регресія дій",
+      "description": "Java: src/test/java/com/erp/tests/ui/RelocationResponsiveUiTest.java",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "UI",
+      "preconditions": "ERP dev; ADMIN, власні динамічні локації; sidebar відкритий.",
+      "testData": null,
+      "expectedResult": "Правильна форма інциденту; FINISHED/CANCELLED, точні залишки, контрольна передача й ресурс незмінні.",
+      "tags": null,
+      "author": "ai-mcp",
+      "jiraIssueKey": null,
+      "dependencies": null,
+      "automation": true,
+      "apiAutomationIds": [],
+      "uiAutomationIds": [
+        "TC-REL-RESP-UI-009"
+      ],
+      "parameterized": false,
+      "executionStatus": "FAIL",
+      "executionStatusSource": "AUTO",
+      "executionStatusAt": "2026-10-27T16:25:39.952381",
+      "executionStatusComment": null,
+      "acceptanceCriterionId": 883,
+      "acId": "AC-10",
+      "featureDbId": 180,
+      "featureId": "REQ-REL-RESP",
+      "featureTitle": "Адаптивна таблиця Видано/отримано без горизонтального скролу",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "На desktop і mobile відкрити Інцидент без збереження; окремі власні передачі прийняти й скасувати через UI; повторно GET і залишки.",
+          "expectedText": "Правильна форма інциденту; FINISHED/CANCELLED, точні залишки, контрольна передача й ресурс незмінні."
+        }
+      ],
+      "createdAt": "2026-10-27T15:56:01.405535",
+      "updatedAt": "2026-10-27T16:25:39.972163"
+    },
+    {
+      "id": 2150,
+      "testId": "TC-REL-RESP-UI-010",
+      "title": "Кнопка деталей лише за прихованого вмісту",
+      "description": "Java: src/test/java/com/erp/tests/ui/RelocationResponsiveUiTest.java",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "UI",
+      "preconditions": "ERP dev; ADMIN, власні динамічні локації; sidebar відкритий.",
+      "testData": null,
+      "expectedResult": "Зайвого розгортання немає; повна накладна з прихованим вмістом має розгортання.",
+      "tags": null,
+      "author": "ai-mcp",
+      "jiraIssueKey": null,
+      "dependencies": null,
+      "automation": true,
+      "apiAutomationIds": [],
+      "uiAutomationIds": [
+        "TC-REL-RESP-UI-010"
+      ],
+      "parameterized": false,
+      "executionStatus": "FAIL",
+      "executionStatusSource": "AUTO",
+      "executionStatusAt": "2026-10-27T16:25:39.976199",
+      "executionStatusComment": null,
+      "acceptanceCriterionId": 880,
+      "acId": "AC-07",
+      "featureDbId": 180,
+      "featureId": "REQ-REL-RESP",
+      "featureTitle": "Адаптивна таблиця Видано/отримано без горизонтального скролу",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "На 1920 px зі всіма стовпцями знайти коротку накладну з одним ресурсом без примітки.",
+          "expectedText": "Зайвого розгортання немає; повна накладна з прихованим вмістом має розгортання."
+        }
+      ],
+      "createdAt": "2026-10-27T15:56:07.884561",
+      "updatedAt": "2026-10-27T16:25:39.997999"
+    }
+  ]
+}

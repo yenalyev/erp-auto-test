@@ -1,0 +1,41 @@
+[
+  {
+    "featureId": "REQ-PLAN-ANL-EXCEL",
+    "importResponse": {
+      "runId": 266,
+      "matched": 1,
+      "created": 1,
+      "updated": 0,
+      "skippedManual": 0,
+      "skippedOutOfScope": 0,
+      "unmatched": [],
+      "outOfScope": []
+    },
+    "run": {
+      "id": 266,
+      "name": "AUTO Аналітика для плану — Excel проти первинних FAITA — dev",
+      "status": "COMPLETED",
+      "environment": "dev",
+      "version": null,
+      "assignee": "autotest",
+      "testPlanId": 63,
+      "testPlanName": "AUTO TP REQ-PLAN-ANL-EXCEL",
+      "startedAt": "2026-10-27T13:33:22.272868",
+      "completedAt": "2026-10-27T13:33:22.387548",
+      "createdAt": "2026-10-27T13:33:22.273082",
+      "items": [
+        {
+          "id": 21289,
+          "testId": "TC-PLAN-ANL-XLSX-API-005",
+          "title": "Використано ПМ/СБС в Excel дорівнює первинним подіям FAITA",
+          "status": "FAIL",
+          "actualResult": "[Стабільна вибірка під час читання] \nexpected: 2053\n but was: 2054",
+          "comment": null,
+          "defectId": null,
+          "automationTestId": "TC-PLAN-ANL-XLSX-API-005",
+          "executedAt": "2026-10-27T15:27:00"
+        }
+      ]
+    }
+  }
+]

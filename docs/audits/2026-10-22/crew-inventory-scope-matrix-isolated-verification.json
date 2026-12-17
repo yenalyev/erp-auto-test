@@ -1,0 +1,24 @@
+{
+  "result": "SUCCESS",
+  "context": "isolated worktree containing only task changes over the existing base commit",
+  "baseCommit": "e2ca3e1fabb5dafeddef956d97f2d271570d9b02",
+  "suite": "framework",
+  "counts": {
+    "total": 85,
+    "passed": 85,
+    "failed": 0,
+    "skipped": 0
+  },
+  "tcmPayloadVerified": {
+    "criteria": 3,
+    "cases": 19
+  },
+  "erpDevScopeMatrix": {
+    "passed": 12,
+    "failed": 0,
+    "skipped": 0,
+    "prodRunId": 161,
+    "devTcmRunId": 222
+  },
+  "regressionRegistrationVerified": true
+}

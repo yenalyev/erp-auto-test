@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testng-results ignored="0" total="1" passed="1" failed="0" skipped="0">
+  <reporter-output>
+  </reporter-output>
+  <suite started-at="2026-10-29T12:27:24 EET" name="Surefire suite" finished-at="2026-10-29T12:28:17 EET" duration-ms="52904">
+    <groups>
+    </groups>
+    <test started-at="2026-10-29T12:27:24 EET" name="Surefire test" finished-at="2026-10-29T12:28:17 EET" duration-ms="52904">
+      <class name="com.erp.tests.ui.TechMapGraphUiTest">
+        <test-method is-config="true" signature="globalSetup()[pri:0, instance:com.erp.tests.ui.TechMapGraphUiTest@c386958]" started-at="2026-10-29T12:27:15 EET" name="globalSetup" finished-at="2026-10-29T12:27:24 EET" duration-ms="9432" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- globalSetup -->
+        <test-method is-config="true" signature="baseTestClassSetup()[pri:0, instance:com.erp.tests.ui.TechMapGraphUiTest@c386958]" started-at="2026-10-29T12:27:24 EET" name="baseTestClassSetup" finished-at="2026-10-29T12:27:24 EET" duration-ms="65" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- baseTestClassSetup -->
+        <test-method is-config="true" signature="seedGraph()[pri:0, instance:com.erp.tests.ui.TechMapGraphUiTest@c386958]" started-at="2026-10-29T12:27:24 EET" name="seedGraph" finished-at="2026-10-29T12:27:46 EET" duration-ms="21339" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- seedGraph -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.TechMapGraphUiTest@c386958]" started-at="2026-10-29T12:27:46 EET" name="testSetup" finished-at="2026-10-29T12:27:46 EET" duration-ms="219" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method is-config="true" signature="loginGraphAdmin()[pri:0, instance:com.erp.tests.ui.TechMapGraphUiTest@c386958]" started-at="2026-10-29T12:27:46 EET" name="loginGraphAdmin" finished-at="2026-10-29T12:27:46 EET" duration-ms="27" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- loginGraphAdmin -->
+        <test-method signature="alternativeGroupColorsMatchLegend()[pri:0, instance:com.erp.tests.ui.TechMapGraphUiTest@c386958]" started-at="2026-10-29T12:27:46 EET" name="alternativeGroupColorsMatchLegend" finished-at="2026-10-29T12:28:05 EET" duration-ms="18671" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- alternativeGroupColorsMatchLegend -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.TechMapGraphUiTest@c386958]" started-at="2026-10-29T12:28:05 EET" name="uiTestTeardown" finished-at="2026-10-29T12:28:05 EET" duration-ms="8" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.TechMapGraphUiTest@c386958]" started-at="2026-10-29T12:28:05 EET" name="testTeardown" finished-at="2026-10-29T12:28:05 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="cleanupGraph()[pri:0, instance:com.erp.tests.ui.TechMapGraphUiTest@c386958]" started-at="2026-10-29T12:28:05 EET" name="cleanupGraph" finished-at="2026-10-29T12:28:17 EET" duration-ms="12064" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupGraph -->
+        <test-method is-config="true" signature="classTeardown()[pri:0, instance:com.erp.tests.ui.TechMapGraphUiTest@c386958]" started-at="2026-10-29T12:28:17 EET" name="classTeardown" finished-at="2026-10-29T12:28:17 EET" duration-ms="7" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- classTeardown -->
+        <test-method is-config="true" signature="globalTeardown()[pri:0, instance:com.erp.tests.ui.TechMapGraphUiTest@c386958]" started-at="2026-10-29T12:28:17 EET" name="globalTeardown" finished-at="2026-10-29T12:28:17 EET" duration-ms="286" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- globalTeardown -->
+      </class> <!-- com.erp.tests.ui.TechMapGraphUiTest -->
+    </test> <!-- Surefire test -->
+  </suite> <!-- Surefire suite -->
+</testng-results>

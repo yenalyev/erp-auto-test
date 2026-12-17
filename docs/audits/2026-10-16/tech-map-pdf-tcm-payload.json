@@ -1,0 +1,797 @@
+{
+  "feature": {
+    "featureId": "REQ-MFG-PDF",
+    "parentFeatureId": "REQ-MFG-001",
+    "module": "MFG",
+    "title": "Завантаження PDF у техкарти",
+    "description": "PDF-вкладення техкарти, окремий permission, роль Відділ якості, скачування за read і спільність між версіями.",
+    "priority": "HIGH",
+    "documentation": "# Завантаження PDF у техкарти\n\nТехкарта може мати кілька PDF-документів з інструкціями або матеріалами контролю якості. Документи належать усій техкарті через `groupId`, тому залишаються доступними після створення нової версії. Повторне завантаження зберігає обидва документи, зокрема за однакових назв файлів.\n\n## Доступ\n\nОкремий дозвіл `tech-map-attachment.manage` дозволяє завантажувати вкладення. Він має бути включений у системну роль «Адміністратор системи».\n\nРоль «Відділ якості» має містити:\n\n- Аналітика переміщень і плану — `analytics.read`.\n- Аналітика підрозділів — `unit-analytics.read`.\n- Звіт для Шефа — `dashboard_for_boss.read`.\n- Завантаження вкладень техкарт — `tech-map-attachment.manage`.\n\nСкачування та отримання списку вкладень перевіряють `hasPermission('tech-map-list', 'read')`. Канонічний ключ призначення в каталозі доступу — `tech-map.read`; він розгортається в `tech-map-list::read` та `tech-map::view`. Право на завантаження не є умовою скачування. Без відповідного права прямий API-запит має бути відхилений; невдала спроба не створює вкладення й не змінює наявні файли.\n\nКористувач ролі «Відділ якості» має мати змогу дістатися форми завантаження. Якщо сама роль не дає перегляду техкарт, потрібне узгоджене правило додаткового read-доступу. Автотест перевіряє користувача лише з цією роллю, щоб виявити таку прогалину.\n\n## Користувацький сценарій\n\n1. Відкрити список техкарт і перейти до історії версій потрібної карти.\n2. У спільній секції «Вкладення» над переліком версій відкрити додавання, вибрати PDF і підтвердити завантаження.\n3. Після успішного збереження одразу доступне скачування; перезавантаження сторінки зберігає документ.\n4. Скачаний файл має оригінальні байти й коректну назву.\n5. Скасування діалогу не відправляє запит на створення вкладення.\n6. У колонці «Дії» таблиці списку кнопка «Вкладення» відкриває попап з активними вкладеннями вибраної карти. У попапі користувач скачує потрібний документ. За відсутності активних вкладень кнопка не показана. Відкриття попапа не переводить на іншу сторінку; файли інших техкарт не показані.\n7. Додавання другого документа зберігає обидва незалежні вкладення. Створення нової версії карти не втрачає їх і не копіює до іншої техкарти.\n\n## Контракт поточної реалізації\n\nFrontend надсилає `POST /api/v1/technological-maps/attachments` з multipart-частинами:\n\n- `request`, MIME `application/json`: `technologicalMapGroupId` (UUID) і необов'язковий `comment`.\n- `file`: оригінальний документ, для PDF MIME `application/pdf`.\n\nУспішна відповідь — HTTP 200 та поля `id`, `technologicalMapGroupId`, `fileName`, `comment`, `state`, `createdBy`, `createdAt`, `updatedBy`, `updatedAt`. Початковий стан — `ACTIVE`.\n\n`GET /api/v1/technological-maps/groups/{groupId}/attachments` повертає вкладення всієї групи версій.\n\n`GET /api/v1/technological-maps/attachments/{id}/file` повертає оригінальний файл з `Content-Disposition: attachment` та PDF content type.\n\nПоточна реалізація додатково має редагування коментаря/стану через `PUT /attachments/{id}` і видалення через `DELETE /attachments/{id}`. Вони використовують manage-право. Ці додаткові сценарії не входять до початкового запиту на PDF; DELETE використовується для очищення тестових вкладень.\n\n## Валідація та питання для узгодження\n\nПогоджено приймання PDF, JPG/JPEG і PNG до 10 MiB включно. Перевіряються MIME, розширення, порожній файл і початкові байти. Автоматизація перевіряє успішне збереження кожного формату та PDF рівно 10 MiB, а також відмову для порожнього PDF, підробленого PDF, TXT та PDF розміром 10 MiB + 1 байт; попередній документ має залишатися незмінним. HTTP 413 допускається на рівні транспортного ліміту, 400 — від прикладної валідації.\n\n16 жовтня 2026 року погоджено поточний контракт: спільна секція вкладень над усіма версіями та підтримка зображень і ліміту 10 MiB. Для списку погоджено кнопку в колонці «Дії», яка відкриває попап; попередня вимога про посилання під назвою більше не застосовується. Відкритим залишається спосіб надання read-доступу ролі «Відділ якості». Редагування/архівація/видалення є додатковими можливостями реалізації поза цією перевіркою PDF.\n\n## Приймальні критерії\n\n- AC-01. Є окремий глобальний upload/manage permission; його має Адміністратор.\n- AC-02. Роль «Відділ якості» містить чотири зазначені права й дозволяє виконати завантаження через інтерфейс.\n- AC-03. Спільна секція вкладень на історії версій підтримує upload PDF, негайний download, збереження після reload та скасування без створення файла.\n- AC-04. Download/list потребують read (канонічне призначення `tech-map.read`); читач без manage скачує, але не завантажує. Manage без read та користувач без обох прав не можуть скачувати.\n- AC-05. PDF прив'язаний до groupId, переживає нову версію; сусідня карта не змінюється.\n- AC-06. Кнопка «Вкладення» в колонці «Дії» відкриває попап з активними документами тільки вибраної карти. Кожний документ можна скачати. Для карти без активних вкладень кнопка відсутня.\n- AC-07. Другий upload зберігає обидва документи з незалежними ID та оригінальними байтами.\n- AC-08. Підтримуються PDF, JPG/JPEG та PNG до 10 MiB включно. Невалідні файли відхиляються без частково створених записів та пошкодження попередніх документів.\n\n## Автоматизація\n\nКейси та покрокові очікування: [TECH_MAP_PDF_TEST_CASES.md](TECH_MAP_PDF_TEST_CASES.md).\n\nЗапуск окремого підтримуваного набору:\n\n```powershell\nmvn test '-Denv=dev' '-Dsuite=tech-map-pdf' '-Dtcm.enabled=false' '-Dgoogle.sheets.enabled=false' '-Dtest.output.directory=target/tech-map-pdf-dev'\n```\n\n`TechMapPdfApiTest` і `TechMapPdfUiTest` включені також до `technological-maps` та `regression`; UI-клас — до `ui`. Тести використовують браузерну сесію, власні карти/вкладення/користувачів і прибирають лише створені ними дані. Для перевірки доступу постійні користувачі та системні ролі не змінюються. Кожний UI-кейс має скріншоти Allure.\n"
+  },
+  "acceptanceCriteria": [
+    {
+      "acKey": "AC-01",
+      "text": "Окреме глобальне право завантаження PDF надано Адміністратору."
+    },
+    {
+      "acKey": "AC-02",
+      "text": "Відділ якості має аналітику переміщень/плану, підрозділів, звіт Шефу та право завантаження PDF; користувач ролі може виконати upload через UI."
+    },
+    {
+      "acKey": "AC-03",
+      "text": "У спільній секції вкладень над усіма версіями доступні upload, негайний download оригіналу, збереження після reload та скасування без створення файла."
+    },
+    {
+      "acKey": "AC-04",
+      "text": "Download/list перевіряють tech-map-list::read (канонічне призначення tech-map.read); читач без manage скачує, upload без manage відхилено. Manage без read не дає download."
+    },
+    {
+      "acKey": "AC-05",
+      "text": "PDF належить groupId техкарти, зберігається після нової версії; upload не змінює інші карти та не створює версію."
+    },
+    {
+      "acKey": "AC-06",
+      "text": "Кнопка Вкладення в колонці Дії відкриває попап з активними документами тільки вибраної карти без переходу зі списку; кожний документ скачується. Без активних вкладень кнопка відсутня."
+    },
+    {
+      "acKey": "AC-07",
+      "text": "Повторний upload зберігає обидва документи, навіть з однаковою назвою; ID та байти незалежні."
+    },
+    {
+      "acKey": "AC-08",
+      "text": "Погоджений контракт: PDF, JPG/JPEG та PNG до 10 MiB включно зберігаються. Порожні/підроблені PDF, недозволені файли та PDF понад 10 MiB відхиляються без часткових записів."
+    }
+  ],
+  "cases": [
+    {
+      "testId": "TC-TM-PDF-API-001",
+      "acKey": "AC-01",
+      "title": "Окремий permission для вкладень техкарт",
+      "description": "Окремий permission для вкладень техкарт",
+      "preconditions": "Dev ERP; браузерна сесія; власні тестові карти й користувачі. Системні ролі та постійні користувачі тест не змінює.",
+      "testData": "Валідний односторінковий PDF; унікальні карти; для RBAC свіжий користувач лише з заданими grants.",
+      "expectedResult": "Право існує, має GLOBAL scope і відрізняється від tech-map-list.read.",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "FUNCTIONAL",
+      "tags": "tech-map,pdf,dev,automated,rbac",
+      "apiAutomationIds": [
+        "TC-TM-PDF-API-001"
+      ],
+      "uiAutomationIds": [],
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Отримати каталог прав та знайти tech-map-attachment.manage.",
+          "expectedText": "Право існує, має GLOBAL scope і відрізняється від tech-map-list.read."
+        },
+        {
+          "stepOrder": 2,
+          "actionText": "Прибрати тільки створені тестом вкладення, карти й призначення користувачів.",
+          "expectedText": "Інші карти, документи та постійні користувачі не змінені."
+        }
+      ]
+    },
+    {
+      "testId": "TC-TM-PDF-API-002",
+      "acKey": "AC-01",
+      "title": "Новий permission у системного Адміністратора",
+      "description": "Новий permission у системного Адміністратора",
+      "preconditions": "Dev ERP; браузерна сесія; власні тестові карти й користувачі. Системні ролі та постійні користувачі тест не змінює.",
+      "testData": "Валідний односторінковий PDF; унікальні карти; для RBAC свіжий користувач лише з заданими grants.",
+      "expectedResult": "Склад permissionKeys містить tech-map-attachment.manage без додавання його тестом.",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "FUNCTIONAL",
+      "tags": "tech-map,pdf,dev,automated,rbac",
+      "apiAutomationIds": [
+        "TC-TM-PDF-API-002"
+      ],
+      "uiAutomationIds": [],
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Отримати системну роль Адміністратор системи.",
+          "expectedText": "Склад permissionKeys містить tech-map-attachment.manage без додавання його тестом."
+        },
+        {
+          "stepOrder": 2,
+          "actionText": "Прибрати тільки створені тестом вкладення, карти й призначення користувачів.",
+          "expectedText": "Інші карти, документи та постійні користувачі не змінені."
+        }
+      ]
+    },
+    {
+      "testId": "TC-TM-PDF-API-003",
+      "acKey": "AC-02",
+      "title": "Чотири права ролі Відділ якості",
+      "description": "Чотири права ролі Відділ якості",
+      "preconditions": "Dev ERP; браузерна сесія; власні тестові карти й користувачі. Системні ролі та постійні користувачі тест не змінює.",
+      "testData": "Валідний односторінковий PDF; унікальні карти; для RBAC свіжий користувач лише з заданими grants.",
+      "expectedResult": "GLOBAL роль містить manage вкладень, analytics.read, unit-analytics.read та dashboard_for_boss.read.",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "FUNCTIONAL",
+      "tags": "tech-map,pdf,dev,automated,rbac",
+      "apiAutomationIds": [
+        "TC-TM-PDF-API-003"
+      ],
+      "uiAutomationIds": [],
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Отримати системну роль Відділ якості.",
+          "expectedText": "GLOBAL роль містить manage вкладень, analytics.read, unit-analytics.read та dashboard_for_boss.read."
+        },
+        {
+          "stepOrder": 2,
+          "actionText": "Прибрати тільки створені тестом вкладення, карти й призначення користувачів.",
+          "expectedText": "Інші карти, документи та постійні користувачі не змінені."
+        }
+      ]
+    },
+    {
+      "testId": "TC-TM-PDF-API-004",
+      "acKey": "AC-03",
+      "title": "Admin upload і download оригінального PDF",
+      "description": "Admin upload і download оригінального PDF",
+      "preconditions": "Dev ERP; браузерна сесія; власні тестові карти й користувачі. Системні ролі та постійні користувачі тест не змінює.",
+      "testData": "Валідний односторінковий PDF; унікальні карти; для RBAC свіжий користувач лише з заданими grants.",
+      "expectedResult": "Метадані збережено; download=200/application/pdf з attachment disposition та оригінальними байтами; версія одна, друга карта та її вкладення не змінені.",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "FUNCTIONAL",
+      "tags": "tech-map,pdf,dev,automated",
+      "apiAutomationIds": [
+        "TC-TM-PDF-API-004"
+      ],
+      "uiAutomationIds": [],
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Створити дві карти. Завантажити PDF multipart у першу. Отримати list, file, версії та стан другої карти.",
+          "expectedText": "Метадані збережено; download=200/application/pdf з attachment disposition та оригінальними байтами; версія одна, друга карта та її вкладення не змінені."
+        },
+        {
+          "stepOrder": 2,
+          "actionText": "Прибрати тільки створені тестом вкладення, карти й призначення користувачів.",
+          "expectedText": "Інші карти, документи та постійні користувачі не змінені."
+        }
+      ]
+    },
+    {
+      "testId": "TC-TM-PDF-API-005",
+      "acKey": "AC-05",
+      "title": "PDF зберігається після нової версії карти",
+      "description": "PDF зберігається після нової версії карти",
+      "preconditions": "Dev ERP; браузерна сесія; власні тестові карти й користувачі. Системні ролі та постійні користувачі тест не змінює.",
+      "testData": "Валідний односторінковий PDF; унікальні карти; для RBAC свіжий користувач лише з заданими grants.",
+      "expectedResult": "Створено нову версію з тим самим groupId; PDF має попередній ID та незмінні байти.",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "FUNCTIONAL",
+      "tags": "tech-map,pdf,dev,automated",
+      "apiAutomationIds": [
+        "TC-TM-PDF-API-005"
+      ],
+      "uiAutomationIds": [],
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Завантажити PDF, виконати повний PUT зі збільшеною нормою input, отримати вкладення тієї самої групи.",
+          "expectedText": "Створено нову версію з тим самим groupId; PDF має попередній ID та незмінні байти."
+        },
+        {
+          "stepOrder": 2,
+          "actionText": "Прибрати тільки створені тестом вкладення, карти й призначення користувачів.",
+          "expectedText": "Інші карти, документи та постійні користувачі не змінені."
+        }
+      ]
+    },
+    {
+      "testId": "TC-TM-PDF-API-006",
+      "acKey": "AC-02",
+      "title": "Відділ якості завантажує PDF через API",
+      "description": "Відділ якості завантажує PDF через API",
+      "preconditions": "Dev ERP; браузерна сесія; власні тестові карти й користувачі. Системні ролі та постійні користувачі тест не змінює.",
+      "testData": "Валідний односторінковий PDF; унікальні карти; для RBAC свіжий користувач лише з заданими grants.",
+      "expectedResult": "Усі чотири права ефективні; upload=200; Admin отримує оригінальні байти документа.",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "FUNCTIONAL",
+      "tags": "tech-map,pdf,dev,automated,rbac",
+      "apiAutomationIds": [
+        "TC-TM-PDF-API-006"
+      ],
+      "uiAutomationIds": [],
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Створити користувача лише з роллю Відділ якості. Перевірити ефективні права та виконати upload для створеної карти.",
+          "expectedText": "Усі чотири права ефективні; upload=200; Admin отримує оригінальні байти документа."
+        },
+        {
+          "stepOrder": 2,
+          "actionText": "Прибрати тільки створені тестом вкладення, карти й призначення користувачів.",
+          "expectedText": "Інші карти, документи та постійні користувачі не змінені."
+        }
+      ]
+    },
+    {
+      "testId": "TC-TM-PDF-API-007",
+      "acKey": "AC-04",
+      "title": "Read дозволяє download без upload",
+      "description": "Read дозволяє download без upload",
+      "preconditions": "Dev ERP; браузерна сесія; власні тестові карти й користувачі. Системні ролі та постійні користувачі тест не змінює.",
+      "testData": "Валідний односторінковий PDF; унікальні карти; для RBAC свіжий користувач лише з заданими grants.",
+      "expectedResult": "Download=200 з оригіналом; upload=403; склад вкладень і байти попереднього файла не змінені.",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "FUNCTIONAL",
+      "tags": "tech-map,pdf,dev,automated,rbac",
+      "apiAutomationIds": [
+        "TC-TM-PDF-API-007"
+      ],
+      "uiAutomationIds": [],
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Створити PDF та актора лише з канонічним tech-map.read, що надає tech-map-list::read. Скачати файл; спробувати upload іншого PDF.",
+          "expectedText": "Download=200 з оригіналом; upload=403; склад вкладень і байти попереднього файла не змінені."
+        },
+        {
+          "stepOrder": 2,
+          "actionText": "Прибрати тільки створені тестом вкладення, карти й призначення користувачів.",
+          "expectedText": "Інші карти, документи та постійні користувачі не змінені."
+        }
+      ]
+    },
+    {
+      "testId": "TC-TM-PDF-API-008",
+      "acKey": "AC-04",
+      "title": "Manage без read не дозволяє download",
+      "description": "Manage без read не дозволяє download",
+      "preconditions": "Dev ERP; браузерна сесія; власні тестові карти й користувачі. Системні ролі та постійні користувачі тест не змінює.",
+      "testData": "Валідний односторінковий PDF; унікальні карти; для RBAC свіжий користувач лише з заданими grants.",
+      "expectedResult": "Обидва GET=403; Admin усе ще отримує оригінальний PDF.",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "FUNCTIONAL",
+      "tags": "tech-map,pdf,dev,automated,rbac",
+      "apiAutomationIds": [
+        "TC-TM-PDF-API-008"
+      ],
+      "uiAutomationIds": [],
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Актор лише з tech-map-attachment.manage викликає GET list та GET file існуючого PDF.",
+          "expectedText": "Обидва GET=403; Admin усе ще отримує оригінальний PDF."
+        },
+        {
+          "stepOrder": 2,
+          "actionText": "Прибрати тільки створені тестом вкладення, карти й призначення користувачів.",
+          "expectedText": "Інші карти, документи та постійні користувачі не змінені."
+        }
+      ]
+    },
+    {
+      "testId": "TC-TM-PDF-API-009",
+      "acKey": "AC-04",
+      "title": "Користувач без обох прав не має доступу до PDF",
+      "description": "Користувач без обох прав не має доступу до PDF",
+      "preconditions": "Dev ERP; браузерна сесія; власні тестові карти й користувачі. Системні ролі та постійні користувачі тест не змінює.",
+      "testData": "Валідний односторінковий PDF; унікальні карти; для RBAC свіжий користувач лише з заданими grants.",
+      "expectedResult": "Обидві операції=403; список і наявний документ не змінені.",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "FUNCTIONAL",
+      "tags": "tech-map,pdf,dev,automated,rbac",
+      "apiAutomationIds": [
+        "TC-TM-PDF-API-009"
+      ],
+      "uiAutomationIds": [],
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Актор без призначених прав виконує upload і download існуючого PDF.",
+          "expectedText": "Обидві операції=403; список і наявний документ не змінені."
+        },
+        {
+          "stepOrder": 2,
+          "actionText": "Прибрати тільки створені тестом вкладення, карти й призначення користувачів.",
+          "expectedText": "Інші карти, документи та постійні користувачі не змінені."
+        }
+      ]
+    },
+    {
+      "testId": "TC-TM-PDF-API-010",
+      "acKey": "AC-08",
+      "title": "Порожній PDF відхилено без часткового запису",
+      "description": "Порожній PDF відхилено без часткового запису",
+      "preconditions": "Dev ERP; браузерна сесія; власні тестові карти й користувачі. Системні ролі та постійні користувачі тест не змінює.",
+      "testData": "Валідний односторінковий PDF; унікальні карти; для RBAC свіжий користувач лише з заданими grants.",
+      "expectedResult": "HTTP 400; список дорівнює попередньому, валідний PDF не змінено.",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "FUNCTIONAL",
+      "tags": "tech-map,pdf,dev,automated",
+      "apiAutomationIds": [
+        "TC-TM-PDF-API-010"
+      ],
+      "uiAutomationIds": [],
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Після валідного PDF завантажити empty.pdf із нульовими байтами.",
+          "expectedText": "HTTP 400; список дорівнює попередньому, валідний PDF не змінено."
+        },
+        {
+          "stepOrder": 2,
+          "actionText": "Прибрати тільки створені тестом вкладення, карти й призначення користувачів.",
+          "expectedText": "Інші карти, документи та постійні користувачі не змінені."
+        }
+      ]
+    },
+    {
+      "testId": "TC-TM-PDF-API-011",
+      "acKey": "AC-08",
+      "title": "Текст під виглядом PDF відхилено",
+      "description": "Текст під виглядом PDF відхилено",
+      "preconditions": "Dev ERP; браузерна сесія; власні тестові карти й користувачі. Системні ролі та постійні користувачі тест не змінює.",
+      "testData": "Валідний односторінковий PDF; унікальні карти; для RBAC свіжий користувач лише з заданими grants.",
+      "expectedResult": "HTTP 400; немає нового вкладення, попередні байти збережено.",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "FUNCTIONAL",
+      "tags": "tech-map,pdf,dev,automated",
+      "apiAutomationIds": [
+        "TC-TM-PDF-API-011"
+      ],
+      "uiAutomationIds": [],
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Після валідного PDF завантажити текст як fake.pdf з application/pdf.",
+          "expectedText": "HTTP 400; немає нового вкладення, попередні байти збережено."
+        },
+        {
+          "stepOrder": 2,
+          "actionText": "Прибрати тільки створені тестом вкладення, карти й призначення користувачів.",
+          "expectedText": "Інші карти, документи та постійні користувачі не змінені."
+        }
+      ]
+    },
+    {
+      "testId": "TC-TM-PDF-API-012",
+      "acKey": "AC-08",
+      "title": "Недозволений формат відхилено",
+      "description": "Недозволений формат відхилено",
+      "preconditions": "Dev ERP; браузерна сесія; власні тестові карти й користувачі. Системні ролі та постійні користувачі тест не змінює.",
+      "testData": "Валідний односторінковий PDF; унікальні карти; для RBAC свіжий користувач лише з заданими grants.",
+      "expectedResult": "HTTP 400; немає нового вкладення, попередній PDF не змінено.",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "FUNCTIONAL",
+      "tags": "tech-map,pdf,dev,automated",
+      "apiAutomationIds": [
+        "TC-TM-PDF-API-012"
+      ],
+      "uiAutomationIds": [],
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Після валідного PDF надіслати bad.txt з text/plain.",
+          "expectedText": "HTTP 400; немає нового вкладення, попередній PDF не змінено."
+        },
+        {
+          "stepOrder": 2,
+          "actionText": "Прибрати тільки створені тестом вкладення, карти й призначення користувачів.",
+          "expectedText": "Інші карти, документи та постійні користувачі не змінені."
+        }
+      ]
+    },
+    {
+      "testId": "TC-TM-PDF-API-013",
+      "acKey": "AC-08",
+      "title": "PDF понад погоджений ліміт відхилено",
+      "description": "PDF понад погоджений ліміт відхилено",
+      "preconditions": "Dev ERP; браузерна сесія; власні тестові карти й користувачі. Системні ролі та постійні користувачі тест не змінює.",
+      "testData": "Валідний односторінковий PDF; унікальні карти; для RBAC свіжий користувач лише з заданими grants.",
+      "expectedResult": "HTTP 400 або транспортний 413; немає часткового запису, попередній PDF збережено.",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "FUNCTIONAL",
+      "tags": "tech-map,pdf,dev,automated",
+      "apiAutomationIds": [
+        "TC-TM-PDF-API-013"
+      ],
+      "uiAutomationIds": [],
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Після валідного PDF надіслати PDF розміром 10 MiB + 1 байт.",
+          "expectedText": "HTTP 400 або транспортний 413; немає часткового запису, попередній PDF збережено."
+        },
+        {
+          "stepOrder": 2,
+          "actionText": "Прибрати тільки створені тестом вкладення, карти й призначення користувачів.",
+          "expectedText": "Інші карти, документи та постійні користувачі не змінені."
+        }
+      ]
+    },
+    {
+      "testId": "TC-TM-PDF-API-014",
+      "acKey": "AC-07",
+      "title": "Два upload з однаковою назвою зберігають обидва PDF",
+      "description": "Два upload з однаковою назвою зберігають обидва PDF",
+      "preconditions": "Dev ERP; браузерна сесія; власні тестові карти й користувачі. Системні ролі та постійні користувачі тест не змінює.",
+      "testData": "Валідний односторінковий PDF; унікальні карти; для RBAC свіжий користувач лише з заданими grants.",
+      "expectedResult": "Два різні ID; список містить обидва; кожний download повертає власні байти.",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "FUNCTIONAL",
+      "tags": "tech-map,pdf,dev,automated",
+      "apiAutomationIds": [
+        "TC-TM-PDF-API-014"
+      ],
+      "uiAutomationIds": [],
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Завантажити два різних PDF як tech-map.pdf до тієї самої групи; скачати кожен за ID.",
+          "expectedText": "Два різні ID; список містить обидва; кожний download повертає власні байти."
+        },
+        {
+          "stepOrder": 2,
+          "actionText": "Прибрати тільки створені тестом вкладення, карти й призначення користувачів.",
+          "expectedText": "Інші карти, документи та постійні користувачі не змінені."
+        }
+      ]
+    },
+    {
+      "testId": "TC-TM-PDF-API-015",
+      "acKey": "AC-08",
+      "title": "PNG зберігається поруч із PDF",
+      "description": "PNG зберігається поруч із PDF",
+      "preconditions": "Dev ERP; браузерна сесія; власні тестові карти й користувачі. Системні ролі та постійні користувачі тест не змінює.",
+      "testData": "Валідний односторінковий PDF; унікальні карти; для RBAC свіжий користувач лише з заданими grants.",
+      "expectedResult": "Upload=200; скачаний PNG має image/png і точні байти; наявний PDF не змінено.",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "FUNCTIONAL",
+      "tags": "tech-map,pdf,dev,automated",
+      "apiAutomationIds": [
+        "TC-TM-PDF-API-015"
+      ],
+      "uiAutomationIds": [],
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Додати валідний PNG до карти з PDF, скачати обидва документи.",
+          "expectedText": "Upload=200; скачаний PNG має image/png і точні байти; наявний PDF не змінено."
+        },
+        {
+          "stepOrder": 2,
+          "actionText": "Прибрати тільки створені тестом вкладення, карти й призначення користувачів.",
+          "expectedText": "Інші карти, документи та постійні користувачі не змінені."
+        }
+      ]
+    },
+    {
+      "testId": "TC-TM-PDF-API-016",
+      "acKey": "AC-08",
+      "title": "JPG зберігається поруч із PDF",
+      "description": "JPG зберігається поруч із PDF",
+      "preconditions": "Dev ERP; браузерна сесія; власні тестові карти й користувачі. Системні ролі та постійні користувачі тест не змінює.",
+      "testData": "Валідний односторінковий PDF; унікальні карти; для RBAC свіжий користувач лише з заданими grants.",
+      "expectedResult": "Upload=200; скачаний JPG має image/jpeg і точні байти; наявний PDF не змінено.",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "FUNCTIONAL",
+      "tags": "tech-map,pdf,dev,automated",
+      "apiAutomationIds": [
+        "TC-TM-PDF-API-016"
+      ],
+      "uiAutomationIds": [],
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Додати валідний JPG до карти з PDF, скачати обидва документи.",
+          "expectedText": "Upload=200; скачаний JPG має image/jpeg і точні байти; наявний PDF не змінено."
+        },
+        {
+          "stepOrder": 2,
+          "actionText": "Прибрати тільки створені тестом вкладення, карти й призначення користувачів.",
+          "expectedText": "Інші карти, документи та постійні користувачі не змінені."
+        }
+      ]
+    },
+    {
+      "testId": "TC-TM-PDF-API-017",
+      "acKey": "AC-08",
+      "title": "Розширення JPEG підтримується",
+      "description": "Розширення JPEG підтримується",
+      "preconditions": "Dev ERP; браузерна сесія; власні тестові карти й користувачі. Системні ролі та постійні користувачі тест не змінює.",
+      "testData": "Валідний односторінковий PDF; унікальні карти; для RBAC свіжий користувач лише з заданими grants.",
+      "expectedResult": "Upload=200; скачаний JPEG має image/jpeg і точні байти; наявний PDF не змінено.",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "FUNCTIONAL",
+      "tags": "tech-map,pdf,dev,automated",
+      "apiAutomationIds": [
+        "TC-TM-PDF-API-017"
+      ],
+      "uiAutomationIds": [],
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Додати валідний JPEG до карти з PDF, скачати обидва документи.",
+          "expectedText": "Upload=200; скачаний JPEG має image/jpeg і точні байти; наявний PDF не змінено."
+        },
+        {
+          "stepOrder": 2,
+          "actionText": "Прибрати тільки створені тестом вкладення, карти й призначення користувачів.",
+          "expectedText": "Інші карти, документи та постійні користувачі не змінені."
+        }
+      ]
+    },
+    {
+      "testId": "TC-TM-PDF-API-018",
+      "acKey": "AC-08",
+      "title": "PDF рівно 10 MiB приймається",
+      "description": "PDF рівно 10 MiB приймається",
+      "preconditions": "Dev ERP; браузерна сесія; власні тестові карти й користувачі. Системні ролі та постійні користувачі тест не змінює.",
+      "testData": "Валідний односторінковий PDF; унікальні карти; для RBAC свіжий користувач лише з заданими grants.",
+      "expectedResult": "Upload=200; обидва незалежні ID присутні у списку; байти великого та попереднього PDF точні.",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "FUNCTIONAL",
+      "tags": "tech-map,pdf,dev,automated",
+      "apiAutomationIds": [
+        "TC-TM-PDF-API-018"
+      ],
+      "uiAutomationIds": [],
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Додати PDF рівно 10 MiB до карти з іншим PDF; скачати обидва документи.",
+          "expectedText": "Upload=200; обидва незалежні ID присутні у списку; байти великого та попереднього PDF точні."
+        },
+        {
+          "stepOrder": 2,
+          "actionText": "Прибрати тільки створені тестом вкладення, карти й призначення користувачів.",
+          "expectedText": "Інші карти, документи та постійні користувачі не змінені."
+        }
+      ]
+    },
+    {
+      "testId": "TC-TM-PDF-UI-001",
+      "acKey": "AC-03",
+      "title": "Завантаження та негайне скачування PDF через форму",
+      "description": "Завантаження та негайне скачування PDF через форму",
+      "preconditions": "Dev ERP; браузерна сесія; власні тестові карти й користувачі. Системні ролі та постійні користувачі тест не змінює.",
+      "testData": "Валідний односторінковий PDF; унікальні карти; для RBAC свіжий користувач лише з заданими grants.",
+      "expectedResult": "Upload=200; посилання видиме одразу й після reload; браузер зберігає quality.pdf з точними байтами; нова версія не створена.",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "UI",
+      "tags": "tech-map,pdf,dev,automated",
+      "apiAutomationIds": [],
+      "uiAutomationIds": [
+        "TC-TM-PDF-UI-001"
+      ],
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Admin відкриває історію версій, вибирає quality.pdf, зберігає та одразу скачує; перезавантажує сторінку.",
+          "expectedText": "Upload=200; посилання видиме одразу й після reload; браузер зберігає quality.pdf з точними байтами; нова версія не створена."
+        },
+        {
+          "stepOrder": 2,
+          "actionText": "Прибрати тільки створені тестом вкладення, карти й призначення користувачів.",
+          "expectedText": "Інші карти, документи та постійні користувачі не змінені."
+        }
+      ]
+    },
+    {
+      "testId": "TC-TM-PDF-UI-002",
+      "acKey": "AC-04",
+      "title": "Читач бачить download і не бачить керування PDF",
+      "description": "Читач бачить download і не бачить керування PDF",
+      "preconditions": "Dev ERP; браузерна сесія; власні тестові карти й користувачі. Системні ролі та постійні користувачі тест не змінює.",
+      "testData": "Валідний односторінковий PDF; унікальні карти; для RBAC свіжий користувач лише з заданими grants.",
+      "expectedResult": "Download видимий та зберігає оригінальні байти; додавання, редагування й видалення приховані.",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "UI",
+      "tags": "tech-map,pdf,dev,automated,rbac",
+      "apiAutomationIds": [],
+      "uiAutomationIds": [
+        "TC-TM-PDF-UI-002"
+      ],
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Створити користувача з tech-map.read і location.read для навігації, без manage вкладень, та карту з PDF. Відкрити історію версій і скачати файл.",
+          "expectedText": "Download видимий та зберігає оригінальні байти; додавання, редагування й видалення приховані."
+        },
+        {
+          "stepOrder": 2,
+          "actionText": "Прибрати тільки створені тестом вкладення, карти й призначення користувачів.",
+          "expectedText": "Інші карти, документи та постійні користувачі не змінені."
+        }
+      ]
+    },
+    {
+      "testId": "TC-TM-PDF-UI-003",
+      "acKey": "AC-06",
+      "title": "Попап вкладень із колонки Дії та скачування PDF",
+      "description": "Попап вкладень із колонки Дії та скачування PDF",
+      "preconditions": "Dev ERP; браузерна сесія; власні тестові карти й користувачі. Системні ролі та постійні користувачі тест не змінює.",
+      "testData": "Валідний односторінковий PDF; унікальні карти; для RBAC свіжий користувач лише з заданими grants.",
+      "expectedResult": "Попап має назву вибраної карти та тільки її активні документи. Обидва PDF скачуються з точними байтами; URL списку не змінений. Після перемикання на іншу карту в попапі лише її документ.",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "UI",
+      "tags": "tech-map,pdf,dev,automated",
+      "apiAutomationIds": [],
+      "uiAutomationIds": [
+        "TC-TM-PDF-UI-003"
+      ],
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Створити карту з двома PDF і сусідню карту з іншим PDF. У списку натиснути Вкладення в колонці Дії, скачати обидва документи, закрити попап. Відкрити вкладення сусідньої карти.",
+          "expectedText": "Попап має назву вибраної карти та тільки її активні документи. Обидва PDF скачуються з точними байтами; URL списку не змінений. Після перемикання на іншу карту в попапі лише її документ."
+        },
+        {
+          "stepOrder": 2,
+          "actionText": "Прибрати тільки створені тестом вкладення, карти й призначення користувачів.",
+          "expectedText": "Інші карти, документи та постійні користувачі не змінені."
+        }
+      ]
+    },
+    {
+      "testId": "TC-TM-PDF-UI-004",
+      "acKey": "AC-06",
+      "title": "Без вкладень немає кнопки відкриття попапа",
+      "description": "Без вкладень немає кнопки відкриття попапа",
+      "preconditions": "Dev ERP; браузерна сесія; власні тестові карти й користувачі. Системні ролі та постійні користувачі тест не змінює.",
+      "testData": "Валідний односторінковий PDF; унікальні карти; для RBAC свіжий користувач лише з заданими grants.",
+      "expectedResult": "Рядок видимий, кнопка Вкладення відсутня, попап не відкритий; кнопка перегляду версій доступна.",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "UI",
+      "tags": "tech-map,pdf,dev,automated",
+      "apiAutomationIds": [],
+      "uiAutomationIds": [
+        "TC-TM-PDF-UI-004"
+      ],
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Відкрити список з новою картою без вкладень; перевірити її рядок і колонку Дії.",
+          "expectedText": "Рядок видимий, кнопка Вкладення відсутня, попап не відкритий; кнопка перегляду версій доступна."
+        },
+        {
+          "stepOrder": 2,
+          "actionText": "Прибрати тільки створені тестом вкладення, карти й призначення користувачів.",
+          "expectedText": "Інші карти, документи та постійні користувачі не змінені."
+        }
+      ]
+    },
+    {
+      "testId": "TC-TM-PDF-UI-005",
+      "acKey": "AC-03",
+      "title": "Скасування додавання не створює вкладення",
+      "description": "Скасування додавання не створює вкладення",
+      "preconditions": "Dev ERP; браузерна сесія; власні тестові карти й користувачі. Системні ролі та постійні користувачі тест не змінює.",
+      "testData": "Валідний односторінковий PDF; унікальні карти; для RBAC свіжий користувач лише з заданими grants.",
+      "expectedResult": "Діалог закритий; POST attachment не відправлено; API list порожній.",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "UI",
+      "tags": "tech-map,pdf,dev,automated",
+      "apiAutomationIds": [],
+      "uiAutomationIds": [
+        "TC-TM-PDF-UI-005"
+      ],
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Відкрити додавання, вибрати cancel.pdf, скасувати та перезавантажити сторінку.",
+          "expectedText": "Діалог закритий; POST attachment не відправлено; API list порожній."
+        },
+        {
+          "stepOrder": 2,
+          "actionText": "Прибрати тільки створені тестом вкладення, карти й призначення користувачів.",
+          "expectedText": "Інші карти, документи та постійні користувачі не змінені."
+        }
+      ]
+    },
+    {
+      "testId": "TC-TM-PDF-UI-006",
+      "acKey": "AC-07",
+      "title": "Історія версій показує обидва PDF",
+      "description": "Історія версій показує обидва PDF",
+      "preconditions": "Dev ERP; браузерна сесія; власні тестові карти й користувачі. Системні ролі та постійні користувачі тест не змінює.",
+      "testData": "Валідний односторінковий PDF; унікальні карти; для RBAC свіжий користувач лише з заданими grants.",
+      "expectedResult": "Одночасно видимі два посилання; обидва download зберігають відповідні оригінальні байти.",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "UI",
+      "tags": "tech-map,pdf,dev,automated",
+      "apiAutomationIds": [],
+      "uiAutomationIds": [
+        "TC-TM-PDF-UI-006"
+      ],
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Додати два різні PDF до карти, відкрити історію та скачати кожний через його посилання.",
+          "expectedText": "Одночасно видимі два посилання; обидва download зберігають відповідні оригінальні байти."
+        },
+        {
+          "stepOrder": 2,
+          "actionText": "Прибрати тільки створені тестом вкладення, карти й призначення користувачів.",
+          "expectedText": "Інші карти, документи та постійні користувачі не змінені."
+        }
+      ]
+    },
+    {
+      "testId": "TC-TM-PDF-UI-007",
+      "acKey": "AC-02",
+      "title": "Відділ якості завантажує PDF через інтерфейс",
+      "description": "Відділ якості завантажує PDF через інтерфейс",
+      "preconditions": "Dev ERP; браузерна сесія; власні тестові карти й користувачі. Системні ролі та постійні користувачі тест не змінює.",
+      "testData": "Валідний односторінковий PDF; унікальні карти; для RBAC свіжий користувач лише з заданими grants.",
+      "expectedResult": "Сторінка та додавання доступні; upload=200; новий download-лінк видимий.",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "UI",
+      "tags": "tech-map,pdf,dev,automated,rbac",
+      "apiAutomationIds": [],
+      "uiAutomationIds": [
+        "TC-TM-PDF-UI-007"
+      ],
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Створити користувача лише з роллю Відділ якості. Відкрити історію та завантажити PDF без додаткових ролей.",
+          "expectedText": "Сторінка та додавання доступні; upload=200; новий download-лінк видимий."
+        },
+        {
+          "stepOrder": 2,
+          "actionText": "Прибрати тільки створені тестом вкладення, карти й призначення користувачів.",
+          "expectedText": "Інші карти, документи та постійні користувачі не змінені."
+        }
+      ]
+    }
+  ]
+}

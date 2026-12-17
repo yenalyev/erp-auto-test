@@ -1,0 +1,16 @@
+HTTP/1.1 200 OK
+Cache-Control=no-cache, no-store, max-age=0, must-revalidate
+Content-Length=707
+Content-Type=application/json
+Date=Tue, 27 Oct 2026 11:22:00 GMT
+Expires=0
+Pragma=no-cache
+Strict-Transport-Security=max-age=31536000 ; includeSubDomains
+Vary=Origin
+Vary=Access-Control-Request-Method
+Vary=Access-Control-Request-Headers
+X-Content-Type-Options=nosniff
+X-Frame-Options=DENY
+X-Xss-Protection=0
+
+{"id":1097,"start":"2026-10-27","end":"2026-10-27","workerQty":2,"product":"NSP-Gorgeous Concrete Shoes-c3ebc3","amount":2.0,"description":"Опис операції «виріб» <>& be482bb6-9f54-41b7-8ab4-1eb698cf3a36","status":"DONE","storage":{"id":1,"name":"ПМ Алькатрас"},"resourceUsageList":[{"id":3350,"resource":{"id":6027,"name":"nsp-hist-comment-0-_1793100112859_T1"},"amount":2.0,"unit":{"id":1,"name":"штуки","shortName":"шт","active":true},"batchUuid":null,"batchName":null},{"id":3351,"resource":{"id":6028,"name":"nsp-hist-comment-1-_1793100115638_T1"},"amount":3.0,"unit":{"id":1,"name":"штуки","shortName":"шт","active":true},"batchUuid":null,"batchName":null}]}

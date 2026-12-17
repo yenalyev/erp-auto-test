@@ -1,0 +1,44 @@
+{
+  "projectId": 1,
+  "remoteRunId": "kit-receipt-r4-20261215",
+  "runName": "Отримання комплектів — kit-receipt-r4",
+  "environment": "dev",
+  "suite": "kit-receipt",
+  "results": [
+    {
+      "testCaseId": "TC-KIT-RCV-UI-006",
+      "status": "FAIL",
+      "durationMs": 14063,
+      "executedAt": "2026-12-15T16:51:35",
+      "errorMessage": "Locator expected to be enabled\nCall log:\n  - Locator.expect with timeout 5000ms\n  - waiting for getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName(\"Зберегти\").setExact(true))\n    9 × locator resolved to <button disabled type=\"submit\" data-testid=\"equipment-create-submit\" class=\"flex items-center rounded-xl px-5 py-3 font-semibold transition-all cursor-not-allowed bg-gray-300 text-gray-500\">Зберегти</button>\n      - unexpected value \"disabled\""
+    },
+    {
+      "testCaseId": "TC-KIT-RCV-UI-003",
+      "status": "PASS",
+      "durationMs": 11680,
+      "executedAt": "2026-12-15T16:50:55",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-KIT-RCV-API-009",
+      "status": "FAIL",
+      "durationMs": 1365,
+      "executedAt": "2026-12-15T16:48:52",
+      "errorMessage": "[{\"id\":34,\"version\":1,\"name\":\"IP4242891C742F   TEMPLATE\",\"status\":\"ACTIVE\",\"equipmentModelId\":1977,\"latest\":true,\"items\":[{\"position\":1,\"quantity\":1,\"itemType\":\"EQUIPMENT\",\"itemScope\":\"ASSET\",\"name\":\"Role\",\"itemFilter\":{\"type\":\"EQUIPMENT\",\"modelIds\":null,\"equipmentCategories\":[541]},\"defaultName\":\"IP4242891c742f Role\"}],\"stats\":{\"available\":0,\"assigned\":0,\"complete\":0,\"incomplete\":0,\"total\":0},\"createdBy\":\"vector\",\"createdAt\":\"2026-12-15T14:48:53.357705205Z\"}] \r\nexpected: 400\r\n but was: 200"
+    },
+    {
+      "testCaseId": "TC-KIT-RCV-UI-004",
+      "status": "FAIL",
+      "durationMs": 34993,
+      "executedAt": "2026-12-15T16:49:40",
+      "errorMessage": "TEST ERROR (виправлено): категорію не було створено перед відкриттям форми шаблону. Error {\n  message='Timeout 30000ms exceeded.\n  name='TimeoutError\n  stack='TimeoutError: Timeout 30000ms exceeded.\n    at ProgressController.run (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-6146725641618719419\\package\\lib\\server\\progress.js:75:26)\n    at Frame.click (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-6146725641618719419\\package\\lib\\server\\frames.js:1021:23)\n    at FrameDispatcher.click (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-6146725641618719419\\package\\lib\\server\\dispatchers\\frameDispatcher.js:159:30)\n    at FrameDispatcher._handleCommand (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-6146725641618719419\\package\\lib\\server\\dispatchers\\dispatcher.js:94:40)\n    at DispatcherConnection.dispatch (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-6146725641618719419\\package\\lib\\server\\dispatchers\\dispatcher.js:361:39)\n}\nCall log:\n-   - waiting for getByRole(AriaRole.OPTION, new Page.GetByRoleOptions().setName(\"IP08ab18b1a68b category\").setExact(true))\n"
+    },
+    {
+      "testCaseId": "TC-KIT-RCV-UI-007",
+      "status": "PASS",
+      "durationMs": 8620,
+      "executedAt": "2026-12-15T16:50:27",
+      "errorMessage": null
+    }
+  ]
+}

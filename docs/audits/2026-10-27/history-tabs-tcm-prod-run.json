@@ -1,0 +1,119 @@
+{
+  "baseUrl": "http://tcm.lab",
+  "featureId": "REQ-OPER-HIST-TABS",
+  "featureDbId": 183,
+  "importResponse": {
+    "runId": 176,
+    "matched": 8,
+    "created": 8,
+    "updated": 0,
+    "skippedManual": 0,
+    "skippedOutOfScope": 0,
+    "unmatched": [],
+    "outOfScope": []
+  },
+  "run": {
+    "id": 176,
+    "name": "AUTO Історія операцій — таби — dev",
+    "status": "COMPLETED",
+    "environment": "dev",
+    "version": null,
+    "assignee": "autotest",
+    "testPlanId": 52,
+    "testPlanName": "AUTO TP REQ-OPER-HIST-TABS",
+    "startedAt": "2026-10-27T10:19:16.405602",
+    "completedAt": "2026-10-27T10:19:16.797988",
+    "createdAt": "2026-10-27T10:19:16.405708",
+    "items": [
+      {
+        "id": 19264,
+        "testId": "TC-HIST-TABS-UI-001",
+        "title": "Початковий таб «Ресурси»",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-HIST-TABS-UI-001",
+        "executedAt": "2026-10-27T12:18:27"
+      },
+      {
+        "id": 19265,
+        "testId": "TC-HIST-TABS-UI-002",
+        "title": "Ресурси без домішки обладнання",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-HIST-TABS-UI-002",
+        "executedAt": "2026-10-27T12:18:30"
+      },
+      {
+        "id": 19266,
+        "testId": "TC-HIST-TABS-UI-003",
+        "title": "Обладнання без домішки ресурсів",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-HIST-TABS-UI-003",
+        "executedAt": "2026-10-27T12:17:00"
+      },
+      {
+        "id": 19267,
+        "testId": "TC-HIST-TABS-UI-004",
+        "title": "Три цикли перемикання без зміни рядків",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-HIST-TABS-UI-004",
+        "executedAt": "2026-10-27T12:17:50"
+      },
+      {
+        "id": 19268,
+        "testId": "TC-HIST-TABS-UI-005",
+        "title": "Ресурсний пошук після перемикання",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-HIST-TABS-UI-005",
+        "executedAt": "2026-10-27T12:18:11"
+      },
+      {
+        "id": 19269,
+        "testId": "TC-HIST-TABS-UI-006",
+        "title": "Спільний період після перемикання",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-HIST-TABS-UI-006",
+        "executedAt": "2026-10-27T12:17:26"
+      },
+      {
+        "id": 19270,
+        "testId": "TC-HIST-TABS-UI-007",
+        "title": "Порожня локація в обох табах",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-HIST-TABS-UI-007",
+        "executedAt": "2026-10-27T12:16:49"
+      },
+      {
+        "id": 19271,
+        "testId": "TC-HIST-TABS-UI-008",
+        "title": "Стрілки, Enter і зв’язок панелей",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-HIST-TABS-UI-008",
+        "executedAt": "2026-10-27T12:17:23"
+      }
+    ]
+  },
+  "result": "SUCCESS"
+}

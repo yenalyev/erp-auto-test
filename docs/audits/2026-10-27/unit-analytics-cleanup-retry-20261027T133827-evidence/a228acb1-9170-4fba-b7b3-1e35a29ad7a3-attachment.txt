@@ -1,0 +1,16 @@
+HTTP/1.1 200 OK
+Cache-Control=no-cache, no-store, max-age=0, must-revalidate
+Content-Length=1456
+Content-Type=application/json
+Date=Tue, 27 Oct 2026 11:38:44 GMT
+Expires=0
+Pragma=no-cache
+Strict-Transport-Security=max-age=31536000 ; includeSubDomains
+Vary=Origin
+Vary=Access-Control-Request-Method
+Vary=Access-Control-Request-Headers
+X-Content-Type-Options=nosniff
+X-Frame-Options=DENY
+X-Xss-Protection=0
+
+[{"id":2,"name":"resource_tracking_categories","value":[{"name":"categoryIds","values":["6","26","8","2","4"]}],"username":null},{"id":1,"name":"category_property_options","value":[{"name":"Постачальник","values":["МОУ","ПМ Цукрарня","Інші"]},{"name":"Тип дії","values":["уламково-фугасний","кумулятивний","уламковий","запалювальний","фугасний","термобаричний","кумулятивно-уламковий","кумулятивно-фугасний","хімічний","міна","макет","патрон"]},{"name":"Тип носія","values":["FPV","Нічний Бомбер","Мавік","Винищувач Крило"]},{"name":"Завод","values":["завод","готове","переробка"]}],"username":null},{"id":13,"name":"unit_analytics_categories","value":[{"name":"resource","values":["6"]},{"name":"initiator","values":["26","8"]}],"username":null},{"id":11,"name":"order_availability_root_storage","value":[{"name":"storageId","values":["2151"]}],"username":null},{"id":21,"name":"cukrarnia_storage","value":[{"name":"storageId","values":["2151"]}],"username":null},{"id":17,"name":"resource_tags","value":["#auto-xlsx-19885617","#auto-xlsx-5d9fcdee","#auto-xlsx-c6e3302e","#auto-xlsx-f634fe12","#БЧ_МОУ","#ВДК","#Гаррі","#Гном","#ДМ","#Дике_поле","#ЗМЛ","#УАБ","#УАБК"],"username":null}]

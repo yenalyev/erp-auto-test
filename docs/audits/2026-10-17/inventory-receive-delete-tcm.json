@@ -1,0 +1,122 @@
+{
+  "cases": [
+    {
+      "featureId": "REQ-WMS-003",
+      "acKey": "AC-23",
+      "priority": "HIGH",
+      "severity": "CRITICAL",
+      "status": "ACTIVE",
+      "testType": "REGRESSION",
+      "tags": "inventory,concurrency,receipt,row-deletion,known-bug",
+      "preconditions": "Окремий тестовий склад; відкрита сесія інвентаризації. A=10/B=20/C=30. Форма завантажила snapshot до отримання.",
+      "testData": "Отримання B=7 збільшує поточний залишок до 27; після цього з форми видалено рядок B.",
+      "expectedResult": "Попередження про конкурентну зміну (HTTP 412), B лишається 27, процес OPEN до явного узгодження. Видалений рядок не обходить перевірку версій.",
+      "description": "Known product gap, dev 17.10.2026: фактично HTTP 200, попередження відсутнє, B видалено повністю, CLOSED.diff містить B:-27. Очікування захисту збережено; автотест FAIL.",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Відкрити форму інвентаризації зі snapshot B=20."
+        },
+        {
+          "stepOrder": 2,
+          "actionText": "Окремим запитом провести отримання B=7.",
+          "expectedText": "Поточний залишок B=27; відкрита форма лишається застарілою."
+        },
+        {
+          "stepOrder": 3,
+          "actionText": "У відкритій формі видалити рядок B й зберегти.",
+          "expectedText": "Повинне з’явитися попередження про конфлікт замість автоматичного списання 27 одиниць."
+        },
+        {
+          "stepOrder": 4,
+          "actionText": "Перевірити HTTP статус, залишки та запис інвентаризації.",
+          "expectedText": "412, B=27, процес OPEN, немає нового REMOVED_INV."
+        }
+      ],
+      "testId": "TC-INV-CONCURRENT-API-005",
+      "title": "Отримання ресурсу та видалення його рядка не обходять API-перевірку версій",
+      "apiAutomationIds": [
+        "TC-INV-CONCURRENT-API-005"
+      ]
+    },
+    {
+      "featureId": "REQ-WMS-003",
+      "acKey": "AC-23",
+      "priority": "HIGH",
+      "severity": "CRITICAL",
+      "status": "ACTIVE",
+      "testType": "REGRESSION",
+      "tags": "inventory,concurrency,receipt,row-deletion,known-bug",
+      "preconditions": "Окремий тестовий склад; відкрита сесія інвентаризації. A=10/B=20/C=30. Форма завантажила snapshot до отримання.",
+      "testData": "Отримання B=7 збільшує поточний залишок до 27; після цього з форми видалено рядок B.",
+      "expectedResult": "Попередження про конкурентну зміну (HTTP 412), B лишається 27, процес OPEN до явного узгодження. Видалений рядок не обходить перевірку версій.",
+      "description": "Known product gap, dev 17.10.2026: фактично HTTP 200, попередження відсутнє, B видалено повністю, CLOSED.diff містить B:-27. Очікування захисту збережено; автотест FAIL.",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Відкрити форму інвентаризації зі snapshot B=20."
+        },
+        {
+          "stepOrder": 2,
+          "actionText": "Окремим запитом провести отримання B=7.",
+          "expectedText": "Поточний залишок B=27; відкрита форма лишається застарілою."
+        },
+        {
+          "stepOrder": 3,
+          "actionText": "У відкритій формі видалити рядок B й зберегти.",
+          "expectedText": "Повинне з’явитися попередження про конфлікт замість автоматичного списання 27 одиниць."
+        },
+        {
+          "stepOrder": 4,
+          "actionText": "Перевірити HTTP статус, залишки та запис інвентаризації.",
+          "expectedText": "412, B=27, процес OPEN, немає нового REMOVED_INV."
+        }
+      ],
+      "testId": "TC-INV-CONCURRENT-UI-004",
+      "title": "Видалення рядка після паралельного отримання показує попередження про конфлікт",
+      "uiAutomationIds": [
+        "TC-INV-CONCURRENT-UI-004"
+      ]
+    }
+  ],
+  "runPayload": {
+    "featureId": 10,
+    "projectId": 1,
+    "remoteRunId": "inventory-receive-delete-dev-20261017-1623",
+    "environment": "dev",
+    "suite": "inventory-receive-delete",
+    "runName": "Inventory receipt + deleted row — dev — known concurrency gap",
+    "results": [
+      {
+        "testCaseId": "TC-INV-CONCURRENT-UI-004",
+        "status": "FAIL",
+        "durationMs": 5142,
+        "executedAt": "2026-10-17T16:24:00",
+        "errorMessage": "[HTTP=200; conflictVisible=false; payload={\"resources\":[{\"resourceId\":5038,\"amount\":10,\"version\":0},{\"resourceId\":5040,\"amount\":30,\"version\":0}],\"comment\":\"inv-concurrent-8d18aaaa delete received row\",\"knownResourceIds\":[5038,5039,5040]}; stock={5040=30.0, 5038=10.0}; process=InventoryProcessResponse(id=967, storage=SimpleEntityResponse(id=3722, name=inv-concurrent-8d18aaaa-source--loc_1792243427729_T3, notes=null), state=CLOSED, requestedAt=2026-10-17T13:23:51.823375Z, requestedBy=vector, requestedComment=inv-concurrent-8d18aaaa request, openedAt=2026-10-17T13:23:52.118111Z, closedAt=2026-10-17T13:23:58.836286Z, resolutionComment=inv-concurrent-8d18aaaa approve, resolutionBy=vector, completedBy=vector, completedComment=inv-concurrent-8d18aaaa delete received row, diff=[{\"diffAmount\":-27.0,\"resourceId\":5039,\"resourceName\":\"partial-inv-concurrent-8d18aaaa-_1792243429448_T3\"}])] \r\nexpected: 412\r\n but was: 200"
+      },
+      {
+        "testCaseId": "TC-INV-CONCURRENT-API-005",
+        "status": "FAIL",
+        "durationMs": 3740,
+        "executedAt": "2026-10-17T16:23:41",
+        "errorMessage": "[HTTP=200; stock={5035=10.0, 5037=30.0}; process=InventoryProcessResponse(id=963, storage=SimpleEntityResponse(id=3720, name=inv-concurrent-bb4f6b6a-source--loc_1792243401615_T3, notes=null), state=CLOSED, requestedAt=2026-10-17T13:23:37.127051Z, requestedBy=vector, requestedComment=inv-concurrent-bb4f6b6a request, openedAt=2026-10-17T13:23:37.447485Z, closedAt=2026-10-17T13:23:40.389098Z, resolutionComment=inv-concurrent-bb4f6b6a approve, resolutionBy=vector, completedBy=vector, completedComment=inv-concurrent-bb4f6b6a receive deletion, diff=[{\"diffAmount\":-27.0,\"resourceId\":5036,\"resourceName\":\"partial-inv-concurrent-bb4f6b6a-_1792243414066_T3\"}])] \r\nexpected: 412\r\n but was: 200"
+      }
+    ]
+  },
+  "importResponse": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"runId\": 126,\n  \"matched\": 2,\n  \"created\": 2,\n  \"updated\": 0,\n  \"skippedManual\": 0,\n  \"skippedOutOfScope\": 0,\n  \"unmatched\": [],\n  \"outOfScope\": []\n}"
+      }
+    ]
+  },
+  "verifiedRun": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"id\": 126,\n  \"name\": \"AUTO Inventory receipt + deleted row — dev — known concurrency gap\",\n  \"status\": \"COMPLETED\",\n  \"environment\": \"dev\",\n  \"version\": null,\n  \"assignee\": \"autotest\",\n  \"testPlanId\": 20,\n  \"testPlanName\": \"AUTO TP REQ-WMS-003\",\n  \"startedAt\": \"2026-10-17T13:24:52.011622\",\n  \"completedAt\": \"2026-10-17T13:24:52.171972\",\n  \"createdAt\": \"2026-10-17T13:24:52.011821\",\n  \"items\": [\n    {\n      \"id\": 18847,\n      \"testId\": \"TC-INV-CONCURRENT-API-005\",\n      \"title\": \"Отримання ресурсу та видалення його рядка не обходять API-перевірку версій\",\n      \"status\": \"FAIL\",\n      \"actualResult\": \"[HTTP=200; stock={5035=10.0, 5037=30.0}; process=InventoryProcessResponse(id=963, storage=SimpleEntityResponse(id=3720, name=inv-concurrent-bb4f6b6a-source--loc_1792243401615_T3, notes=null), state=CLOSED, requestedAt=2026-10-17T13:23:37.127051Z, requestedBy=vector, requestedComment=inv-concurrent-bb4f6b6a request, openedAt=2026-10-17T13:23:37.447485Z, closedAt=2026-10-17T13:23:40.389098Z, resolutionComment=inv-concurrent-bb4f6b6a approve, resolutionBy=vector, completedBy=vector, completedComment=inv-concurrent-bb4f6b6a receive deletion, diff=[{\\\"diffAmount\\\":-27.0,\\\"resourceId\\\":5036,\\\"resourceName\\\":\\\"partial-inv-concurrent-bb4f6b6a-_1792243414066_T3\\\"}])] \\r\\nexpected: 412\\r\\n but was: 200\",\n      \"comment\": null,\n      \"defectId\": null,\n      \"automationTestId\": \"TC-INV-CONCURRENT-API-005\",\n      \"executedAt\": \"2026-10-17T16:23:41\"\n    },\n    {\n      \"id\": 18848,\n      \"testId\": \"TC-INV-CONCURRENT-UI-004\",\n      \"title\": \"Видалення рядка після паралельного отримання показує попередження про конфлікт\",\n      \"status\": \"FAIL\",\n      \"actualResult\": \"[HTTP=200; conflictVisible=false; payload={\\\"resources\\\":[{\\\"resourceId\\\":5038,\\\"amount\\\":10,\\\"version\\\":0},{\\\"resourceId\\\":5040,\\\"amount\\\":30,\\\"version\\\":0}],\\\"comment\\\":\\\"inv-concurrent-8d18aaaa delete received row\\\",\\\"knownResourceIds\\\":[5038,5039,5040]}; stock={5040=30.0, 5038=10.0}; process=InventoryProcessResponse(id=967, storage=SimpleEntityResponse(id=3722, name=inv-concurrent-8d18aaaa-source--loc_1792243427729_T3, notes=null), state=CLOSED, requestedAt=2026-10-17T13:23:51.823375Z, requestedBy=vector, requestedComment=inv-concurrent-8d18aaaa request, openedAt=2026-10-17T13:23:52.118111Z, closedAt=2026-10-17T13:23:58.836286Z, resolutionComment=inv-concurrent-8d18aaaa approve, resolutionBy=vector, completedBy=vector, completedComment=inv-concurrent-8d18aaaa delete received row, diff=[{\\\"diffAmount\\\":-27.0,\\\"resourceId\\\":5039,\\\"resourceName\\\":\\\"partial-inv-concurrent-8d18aaaa-_1792243429448_T3\\\"}])] \\r\\nexpected: 412\\r\\n but was: 200\",\n      \"comment\": null,\n      \"defectId\": null,\n      \"automationTestId\": \"TC-INV-CONCURRENT-UI-004\",\n      \"executedAt\": \"2026-10-17T16:24:00\"\n    }\n  ]\n}"
+      }
+    ]
+  }
+}

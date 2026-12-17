@@ -1,0 +1,188 @@
+{
+  "suite": "inventory-revert",
+  "environment": "dev",
+  "testng": {
+    "statuses": {
+      "PASS": 14
+    },
+    "total": "14"
+  },
+  "configuration": [],
+  "cleanup": [
+    "archived location 14836",
+    "archived location 14837",
+    "archived location 14838",
+    "archived location 14840",
+    "archived location 14841",
+    "archived location 14842",
+    "archived location 14843",
+    "archived location 14844",
+    "archived location 14845",
+    "archived location 14846",
+    "archived location 14847",
+    "archived location 14848",
+    "archived location 14849",
+    "archived location 14850",
+    "archived location 14851",
+    "archived location 14852",
+    "archived location 14853",
+    "archived location 14854",
+    "archived location 14855",
+    "archived location 14856",
+    "archived location 14857",
+    "archived location 14858",
+    "archived location 14859",
+    "archived location 14860",
+    "archived location 14861",
+    "archived location 14862",
+    "archived location 14863",
+    "archived location 14867",
+    "archived location 14868",
+    "archived location 14869",
+    "archived location 14870",
+    "archived location 14871",
+    "archived location 14872",
+    "archived location 14873",
+    "archived location 14874",
+    "archived location 14875",
+    "archived location 14876",
+    "archived location 14877",
+    "archived location 14878",
+    "archived location 14879",
+    "archived location 14880",
+    "archived location 14881"
+  ],
+  "attachments": [
+    {
+      "testId": "TC-INV-REVERT-API-006",
+      "title": "Client request intervals (monotonic ns)",
+      "file": "inventory-revert/TC-INV-REVERT-API-006-28cd9de3-9a1e-42bf-bfbd-b54f8bcc1059-attachment.txt"
+    },
+    {
+      "testId": "TC-INV-REVERT-UI-001",
+      "title": "TC-INV-REVERT-UI-001 — confirmation before dismiss",
+      "file": "inventory-revert/TC-INV-REVERT-UI-001-727a4281-57a0-43d6-9933-15c41f9f44c5-attachment.png"
+    },
+    {
+      "testId": "TC-INV-REVERT-UI-001",
+      "title": "TC-INV-REVERT-UI-001 - final state",
+      "file": "inventory-revert/TC-INV-REVERT-UI-001-b1dc53cd-9b21-45e9-b3ac-ad5709adfb73-attachment.png"
+    },
+    {
+      "testId": "TC-INV-REVERT-UI-002",
+      "title": "TC-INV-REVERT-UI-002 — before submit",
+      "file": "inventory-revert/TC-INV-REVERT-UI-002-5993ed83-6654-40b8-ab05-17f088369018-attachment.png"
+    },
+    {
+      "testId": "TC-INV-REVERT-UI-002",
+      "title": "TC-INV-REVERT-UI-002 — requested with audit",
+      "file": "inventory-revert/TC-INV-REVERT-UI-002-5b64cb34-f966-4060-8841-247467d9c5dc-attachment.png"
+    },
+    {
+      "testId": "TC-INV-REVERT-UI-002",
+      "title": "TC-INV-REVERT-UI-002 - final state",
+      "file": "inventory-revert/TC-INV-REVERT-UI-002-f44d813d-df87-43e6-99d8-9c2034701f69-attachment.png"
+    },
+    {
+      "testId": "TC-INV-REVERT-API-008",
+      "title": "Client request intervals (monotonic ns)",
+      "file": "inventory-revert/TC-INV-REVERT-API-008-609a0d37-f612-4a45-b266-56119a232e17-attachment.txt"
+    },
+    {
+      "testId": "TC-INV-REVERT-UI-003",
+      "title": "TC-INV-REVERT-UI-003 — previous record unavailable",
+      "file": "inventory-revert/TC-INV-REVERT-UI-003-2a9842e3-cb9d-4b87-9a50-56294f892f06-attachment.png"
+    },
+    {
+      "testId": "TC-INV-REVERT-UI-003",
+      "title": "TC-INV-REVERT-UI-003 - final state",
+      "file": "inventory-revert/TC-INV-REVERT-UI-003-fd798a53-91a6-447c-986d-19bc3d69f5de-attachment.png"
+    }
+  ],
+  "results": [
+    {
+      "testCaseId": "TC-INV-REVERT-API-001",
+      "status": "PASS",
+      "durationMs": 6918,
+      "executedAt": "2026-12-02T17:09:17"
+    },
+    {
+      "testCaseId": "TC-INV-REVERT-API-002",
+      "status": "PASS",
+      "durationMs": 15881,
+      "executedAt": "2026-12-02T17:09:41"
+    },
+    {
+      "testCaseId": "TC-INV-REVERT-API-003",
+      "status": "PASS",
+      "durationMs": 4831,
+      "executedAt": "2026-12-02T17:06:59"
+    },
+    {
+      "testCaseId": "TC-INV-REVERT-API-003",
+      "status": "PASS",
+      "durationMs": 5581,
+      "executedAt": "2026-12-02T17:07:22"
+    },
+    {
+      "testCaseId": "TC-INV-REVERT-API-003",
+      "status": "PASS",
+      "durationMs": 6168,
+      "executedAt": "2026-12-02T17:08:07"
+    },
+    {
+      "testCaseId": "TC-INV-REVERT-API-003",
+      "status": "PASS",
+      "durationMs": 4670,
+      "executedAt": "2026-12-02T17:07:46"
+    },
+    {
+      "testCaseId": "TC-INV-REVERT-API-004",
+      "status": "PASS",
+      "durationMs": 9864,
+      "executedAt": "2026-12-02T17:06:33"
+    },
+    {
+      "testCaseId": "TC-INV-REVERT-API-005",
+      "status": "PASS",
+      "durationMs": 23295,
+      "executedAt": "2026-12-02T17:08:32"
+    },
+    {
+      "testCaseId": "TC-INV-REVERT-API-006",
+      "status": "PASS",
+      "durationMs": 8123,
+      "executedAt": "2026-12-02T17:06:06"
+    },
+    {
+      "testCaseId": "TC-INV-REVERT-API-007",
+      "status": "PASS",
+      "durationMs": 9343,
+      "executedAt": "2026-12-02T17:10:15"
+    },
+    {
+      "testCaseId": "TC-INV-REVERT-API-008",
+      "status": "PASS",
+      "durationMs": 7657,
+      "executedAt": "2026-12-02T17:05:39"
+    },
+    {
+      "testCaseId": "TC-INV-REVERT-UI-001",
+      "status": "PASS",
+      "durationMs": 14539,
+      "executedAt": "2026-12-02T17:11:38"
+    },
+    {
+      "testCaseId": "TC-INV-REVERT-UI-002",
+      "status": "PASS",
+      "durationMs": 22340,
+      "executedAt": "2026-12-02T17:10:46"
+    },
+    {
+      "testCaseId": "TC-INV-REVERT-UI-003",
+      "status": "PASS",
+      "durationMs": 11606,
+      "executedAt": "2026-12-02T17:12:14"
+    }
+  ]
+}

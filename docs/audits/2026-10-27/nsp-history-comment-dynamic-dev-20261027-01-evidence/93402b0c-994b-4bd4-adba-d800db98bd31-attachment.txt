@@ -1,0 +1,37 @@
+Request method:	POST
+Request URI:	https://dev.cukerochka.sbs/server/api/v1/non-series-production
+Proxy:			<none>
+Request params:	<none>
+Query params:	<none>
+Form params:	<none>
+Path params:	<none>
+Headers:		Accept=application/json, application/javascript, text/javascript, text/json
+				Content-Type=application/json
+Cookies: <redacted>
+Multiparts:		<none>
+Body:
+{
+    "start": [
+        2026,
+        10,
+        27
+    ],
+    "end": [
+        2026,
+        10,
+        27
+    ],
+    "workerQty": 2,
+    "product": "NSP-Mediocre Concrete Plate-71c2d2",
+    "amount": 1.0,
+    "description": "Опис сусідньої операції 3922b1d2-188d-4629-94b4-76a1ac07ed78",
+    "status": "IN_PROGRESS",
+    "storageId": 5374,
+    "resourceUsageList": [
+        {
+            "resourceId": 6075,
+            "amount": 1.0,
+            "batchUuid": null
+        }
+    ]
+}

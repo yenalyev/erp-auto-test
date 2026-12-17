@@ -1,0 +1,115 @@
+{
+  "run": "dual-history-20261029-01-ui-diagnostic",
+  "totals": {
+    "ignored": "0",
+    "total": "1",
+    "passed": "1",
+    "failed": "0",
+    "skipped": "0"
+  },
+  "methods": [
+    {
+      "className": "com.erp.tests.ui.EquipmentCommentUiTest",
+      "method": "globalSetup",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 9010,
+      "startedAt": "2026-10-29T10:30:50 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.ui.EquipmentCommentUiTest",
+      "method": "baseTestClassSetup",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 69,
+      "startedAt": "2026-10-29T10:30:59 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.ui.EquipmentCommentUiTest",
+      "method": "testSetup",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 178,
+      "startedAt": "2026-10-29T10:30:59 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.ui.EquipmentCommentUiTest",
+      "method": "prepareComments",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 18419,
+      "startedAt": "2026-10-29T10:30:59 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.ui.EquipmentCommentUiTest",
+      "method": "operationCommentAppearsInBothHistories",
+      "status": "PASS",
+      "config": false,
+      "durationMs": 19797,
+      "startedAt": "2026-10-29T10:31:18 EET",
+      "parameters": [
+        "\n                WRITE_OFF\n              ",
+        "\n                Списано\n              "
+      ],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.ui.EquipmentCommentUiTest",
+      "method": "cleanupComments",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 9165,
+      "startedAt": "2026-10-29T10:31:38 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.ui.EquipmentCommentUiTest",
+      "method": "uiTestTeardown",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 10,
+      "startedAt": "2026-10-29T10:31:47 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.ui.EquipmentCommentUiTest",
+      "method": "testTeardown",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 2,
+      "startedAt": "2026-10-29T10:31:47 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.ui.EquipmentCommentUiTest",
+      "method": "classTeardown",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 12,
+      "startedAt": "2026-10-29T10:31:47 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.ui.EquipmentCommentUiTest",
+      "method": "globalTeardown",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 129,
+      "startedAt": "2026-10-29T10:31:47 EET",
+      "parameters": [],
+      "error": ""
+    }
+  ]
+}

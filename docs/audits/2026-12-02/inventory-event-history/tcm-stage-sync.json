@@ -1,0 +1,180 @@
+{
+  "endpoint": "http://localhost:18100",
+  "features": {
+    "REQ-INV-COMMENTS": {
+      "dbId": 125,
+      "criteria": {
+        "AC-01": 579,
+        "AC-02": 580,
+        "AC-03": 581,
+        "AC-04": 582,
+        "AC-05": 583,
+        "AC-06": 584,
+        "AC-07": 585
+      },
+      "cases": {
+        "TC-INV-COMMENTS-UI-001": {
+          "dbId": 1414,
+          "criterion": "AC-01"
+        },
+        "TC-INV-COMMENTS-UI-002": {
+          "dbId": 1415,
+          "criterion": "AC-01"
+        },
+        "TC-INV-COMMENTS-UI-003": {
+          "dbId": 1416,
+          "criterion": "AC-01"
+        },
+        "TC-INV-COMMENTS-UI-004": {
+          "dbId": 1417,
+          "criterion": "AC-02"
+        },
+        "TC-INV-COMMENTS-UI-005": {
+          "dbId": 1418,
+          "criterion": "AC-02"
+        },
+        "TC-INV-COMMENTS-UI-006": {
+          "dbId": 1419,
+          "criterion": "AC-03"
+        },
+        "TC-INV-COMMENTS-API-001": {
+          "dbId": 1420,
+          "criterion": "AC-04"
+        },
+        "TC-INV-COMMENTS-API-002": {
+          "dbId": 1421,
+          "criterion": "AC-04"
+        },
+        "TC-INV-COMMENTS-API-003": {
+          "dbId": 1422,
+          "criterion": "AC-04"
+        },
+        "TC-INV-COMMENTS-API-004": {
+          "dbId": 1423,
+          "criterion": "AC-04"
+        },
+        "TC-INV-COMMENTS-API-005": {
+          "dbId": 1424,
+          "criterion": "AC-07"
+        },
+        "TC-INV-COMMENTS-UI-007": {
+          "dbId": 1425,
+          "criterion": "AC-05"
+        },
+        "TC-INV-COMMENTS-UI-008": {
+          "dbId": 1426,
+          "criterion": "AC-05"
+        },
+        "TC-INV-COMMENTS-UI-009": {
+          "dbId": 1427,
+          "criterion": "AC-06"
+        },
+        "TC-INV-COMMENTS-UI-010": {
+          "dbId": 1428,
+          "criterion": "AC-06"
+        }
+      }
+    },
+    "REQ-INV-EXPORT": {
+      "dbId": 126,
+      "criteria": {
+        "AC-01": 586,
+        "AC-02": 587,
+        "AC-03": 588
+      },
+      "cases": {
+        "TC-INV-EXPORT-API-001": {
+          "dbId": 1429,
+          "criterion": "AC-01"
+        },
+        "TC-INV-EXPORT-API-002": {
+          "dbId": 1430,
+          "criterion": "AC-02"
+        },
+        "TC-INV-EXPORT-API-003": {
+          "dbId": 1431,
+          "criterion": "AC-02"
+        },
+        "TC-INV-EXPORT-API-004": {
+          "dbId": 1432,
+          "criterion": "AC-03"
+        },
+        "TC-INV-EXPORT-API-005": {
+          "dbId": 1433,
+          "criterion": "AC-02"
+        },
+        "TC-INV-EXPORT-UI-001": {
+          "dbId": 1434,
+          "criterion": "AC-03"
+        },
+        "TC-INV-EXPORT-UI-002": {
+          "dbId": 1435,
+          "criterion": "AC-02"
+        }
+      }
+    },
+    "REQ-INV-REVERT": {
+      "dbId": 127,
+      "criteria": {
+        "AC-01": 589,
+        "AC-02": 590,
+        "AC-03": 591,
+        "AC-04": 592,
+        "AC-05": 593,
+        "AC-06": 594
+      },
+      "cases": {
+        "TC-INV-REVERT-API-001": {
+          "dbId": 1436,
+          "criterion": "AC-01"
+        },
+        "TC-INV-REVERT-API-002": {
+          "dbId": 1437,
+          "criterion": "AC-03"
+        },
+        "TC-INV-REVERT-API-003": {
+          "dbId": 1438,
+          "criterion": "AC-02"
+        },
+        "TC-INV-REVERT-API-004": {
+          "dbId": 1439,
+          "criterion": "AC-02"
+        },
+        "TC-INV-REVERT-API-005": {
+          "dbId": 1440,
+          "criterion": "AC-04"
+        },
+        "TC-INV-REVERT-API-006": {
+          "dbId": 1441,
+          "criterion": "AC-05"
+        },
+        "TC-INV-REVERT-API-007": {
+          "dbId": 1442,
+          "criterion": "AC-05"
+        },
+        "TC-INV-REVERT-API-008": {
+          "dbId": 1443,
+          "criterion": "AC-05"
+        },
+        "TC-INV-REVERT-UI-001": {
+          "dbId": 1444,
+          "criterion": "AC-06"
+        },
+        "TC-INV-REVERT-UI-002": {
+          "dbId": 1445,
+          "criterion": "AC-06"
+        },
+        "TC-INV-REVERT-UI-003": {
+          "dbId": 1446,
+          "criterion": "AC-06"
+        }
+      }
+    },
+    "REQ-WMS-003": {
+      "criteria": {
+        "AC-18": 595,
+        "AC-19": 596
+      }
+    }
+  }
+}

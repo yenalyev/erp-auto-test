@@ -1,0 +1,16 @@
+HTTP/1.1 200 OK
+Cache-Control=no-cache, no-store, max-age=0, must-revalidate
+Content-Length=540
+Content-Type=application/json
+Date=Tue, 27 Oct 2026 12:17:14 GMT
+Expires=0
+Pragma=no-cache
+Strict-Transport-Security=max-age=31536000 ; includeSubDomains
+Vary=Origin
+Vary=Access-Control-Request-Method
+Vary=Access-Control-Request-Headers
+X-Content-Type-Options=nosniff
+X-Frame-Options=DENY
+X-Xss-Protection=0
+
+{"id":1116,"start":"2026-10-27","end":"2026-10-27","workerQty":2,"product":"NSP-Aerodynamic Paper Knife-e5fa45","amount":1.0,"description":"Опис сусідньої операції 17cddabc-f87c-42c4-80fc-dce4a8f80954","status":"IN_PROGRESS","storage":{"id":5380,"name":"nsp-hist-comment-main--loc_1793103428289_T1"},"resourceUsageList":[{"id":3389,"resource":{"id":6080,"name":"nsp-hist-comment-0-_1793103431583_T1"},"amount":1.0,"unit":{"id":1,"name":"штуки","shortName":"шт","active":true},"batchUuid":null,"batchName":null}]}

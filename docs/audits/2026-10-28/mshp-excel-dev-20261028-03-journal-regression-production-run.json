@@ -1,0 +1,60 @@
+{
+  "importResponse": {
+    "runId": 236,
+    "matched": 3,
+    "created": 3,
+    "updated": 0,
+    "skippedManual": 0,
+    "skippedOutOfScope": 0,
+    "unmatched": [],
+    "outOfScope": []
+  },
+  "readback": {
+    "id": 236,
+    "name": "AUTO Списання МШП — Excel / dev / mshp-excel-dev-20261028-03 / adjacent journal regression",
+    "status": "COMPLETED",
+    "environment": "dev",
+    "version": null,
+    "assignee": "autotest",
+    "testPlanId": 49,
+    "testPlanName": "AUTO TP REQ-MSHP",
+    "startedAt": "2026-10-28T09:17:36.048712",
+    "completedAt": "2026-10-28T09:17:36.193016",
+    "createdAt": "2026-10-28T09:17:36.048846",
+    "items": [
+      {
+        "id": 19581,
+        "testId": "TC-MSHP-API-007",
+        "title": "Пошук, локації, період та пагінація журналу",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-MSHP-API-007",
+        "executedAt": "2026-10-28T11:15:46.8"
+      },
+      {
+        "id": 19582,
+        "testId": "TC-MSHP-API-008",
+        "title": "RBAC журналу та прямого створення",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-MSHP-API-008",
+        "executedAt": "2026-10-28T11:15:50.039"
+      },
+      {
+        "id": 19583,
+        "testId": "TC-MSHP-UI-010",
+        "title": "UI multiselect локацій та період у комбінації з пошуком",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-MSHP-UI-010",
+        "executedAt": "2026-10-28T11:15:58.5"
+      }
+    ]
+  }
+}

@@ -1,0 +1,5 @@
+# SUPPLIER_INVOICE_GET
+
+```
+{"id":163,"supplier":{"id":17111,"name":"invoice-import-control-loc_1797415761508_T3"},"number":"IP7a88dbd74ed9-race-132a44df-606b-4c57-81b1-ecc30064fcfe","documentDate":"2026-12-16","status":"DRAFT","comment":null,"services":[{"id":17112,"name":"IP7a88dbd74ed9-service-loc_1797415767089_T3"}],"lines":[{"id":192,"position":0,"kind":"EQUIPMENT","resourceId":null,"equipmentModelId":2010,"itemName":"IP7a88dbd74ed9 independent B","unit":"шт.","accResourceId":null,"amount":2.00000,"unitPrice":null,"nomenclatureCode":null,"documentUnit":null,"grade":null,"sum":null,"manualSum":null,"matched":0,"matches":[],"units":[]}],"files":[],"declared":2.00000,"matched":0,"unit":"шт.","awaitingGoods":false,"closedAt":null,"closedBy":null,"cancelledAt":null,"cancelledBy":null,"createdAt":"2026-12-16T10:09:36.736616Z","createdBy":"vector","version":1,"operations":["EDIT","IDENTIFY","DELETE","ENTER","MATCH","CANCEL"],"closeBlockedBy":"FORBIDDEN","reopened":false,"sourceReceipt":null,"review":{"ready":false,"attention":[],"incompleteKits":[]}}
+```

@@ -1,0 +1,16 @@
+HTTP/1.1 200 OK
+Cache-Control=no-cache, no-store, max-age=0, must-revalidate
+Content-Length=551
+Content-Type=application/json
+Date=Mon, 23 Nov 2026 14:51:56 GMT
+Expires=0
+Pragma=no-cache
+Strict-Transport-Security=max-age=31536000 ; includeSubDomains
+Vary=Origin
+Vary=Access-Control-Request-Method
+Vary=Access-Control-Request-Headers
+X-Content-Type-Options=nosniff
+X-Frame-Options=DENY
+X-Xss-Protection=0
+
+{"id":3788,"storage":{"id":7255,"name":"order-merge-32a18311-d505-4c52-b092-6a3d799ef761-point1--loc_1795445428261_T1"},"state":"OPEN","requestedAt":"2026-11-23T14:51:56.687244Z","requestedBy":"vector","requestedComment":"automation inventory request","reason":"PARTIAL_RECOUNT","requestedChanges":null,"openedAt":"2026-11-23T14:51:56.927024359Z","closedAt":null,"resolutionComment":"automation inventory approval","resolutionBy":"vector","completedBy":null,"completedComment":null,"diff":null,"revertedAt":null,"revertedBy":null,"revertComment":null}

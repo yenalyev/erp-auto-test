@@ -1,0 +1,738 @@
+{
+  "source": "target\\surefire-reports\\testng-results.xml",
+  "environment": "dev",
+  "invocations": {
+    "PASS": 11,
+    "FAIL": 7
+  },
+  "cases": {
+    "PASS": 5,
+    "FAIL": 5
+  },
+  "configurationFailures": [],
+  "tests": [
+    {
+      "method": "actionMenuDismissesAndStaysInsideViewport",
+      "status": "PASS",
+      "durationMs": 10606,
+      "startedAt": "2026-10-28T12:53:13 EET",
+      "parameters": [],
+      "error": "",
+      "stack": "",
+      "testCaseId": "TC-REL-RESP-UI-008"
+    },
+    {
+      "method": "actionsRetainBusinessBehaviour",
+      "status": "PASS",
+      "durationMs": 28509,
+      "startedAt": "2026-10-28T12:53:25 EET",
+      "parameters": [
+        "\n                1920\n              "
+      ],
+      "error": "",
+      "stack": "",
+      "testCaseId": "TC-REL-RESP-UI-009"
+    },
+    {
+      "method": "actionsRetainBusinessBehaviour",
+      "status": "PASS",
+      "durationMs": 25986,
+      "startedAt": "2026-10-28T12:53:54 EET",
+      "parameters": [
+        "\n                1536\n              "
+      ],
+      "error": "",
+      "stack": "",
+      "testCaseId": "TC-REL-RESP-UI-009"
+    },
+    {
+      "method": "actionsRetainBusinessBehaviour",
+      "status": "PASS",
+      "durationMs": 27823,
+      "startedAt": "2026-10-28T12:54:21 EET",
+      "parameters": [
+        "\n                768\n              "
+      ],
+      "error": "",
+      "stack": "",
+      "testCaseId": "TC-REL-RESP-UI-009"
+    },
+    {
+      "method": "combinedRoute",
+      "status": "PASS",
+      "durationMs": 28963,
+      "startedAt": "2026-10-28T12:54:51 EET",
+      "parameters": [
+        "\n                1280\n              "
+      ],
+      "error": "",
+      "stack": "",
+      "testCaseId": "TC-REL-RESP-UI-003"
+    },
+    {
+      "method": "combinedRoute",
+      "status": "FAIL",
+      "durationMs": 22452,
+      "startedAt": "2026-10-28T12:55:21 EET",
+      "parameters": [
+        "\n                1535\n              "
+      ],
+      "error": "Multiple Failures (21 failures)\n-- failure 1 --\n[Стовпець Маршрут на 1535] \nExpecting value to be true but was false\nat RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:130)\n-- failure 2 --\nExpecting value to be false but was true\nat RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:132)\n-- failure 3 --\nExpecting value to be false but was true\nat RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:132)\n-- failure 4 --\n[Дата перенесена під номер] \nExpecting value to be false but was true\nat RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:133)\n-- failure 5 --\n[Дата разом із номером накладної] \nExpecting actual:\n  \"56423\"\nto contain pattern:\n  \"\\d{2}\\.\\d{2}\\.\\d{4}\"\nat RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:137)\n-- failure 6 --\n[Ресурс 2; ліміт 2] \nexpected: false\n but was: true\nat RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:151)\n-- failure 7 --\n[Лічильник решти] \nExpecting actual:\n  \"rel-resp-be906016-resource-0-_1793184778369_T3:\n1 шт\nrel-resp-be906016-resource-1-_1793184779856_T3:\n1 шт\nrel-resp-be906016-resource-2-_1793184780668_T3:\n1 шт\nЩе 2 позиції...\"\nto contain:\n  \"ще 3\"\n (ignoring case)\nat RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:152)\n-- failure 8 --\n[Стовпець Маршрут на 1535] \nExpecting value to be true but was false\nat RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:130)\n-- failure 9 --\nExpecting value to be false but was true\nat RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:132)\n-- failure 10 --\nExpecting value to be false but was true\nat RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:132)\n-- failure 11 --\n[Дата перенесена під номер] \nExpecting value to be false but was true\nat RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:133)\n-- failure 12 --\n[Дата разом із номером накладної] \nExpecting actual:\n  \"56423\"\nto contain pattern:\n  \"\\d{2}\\.\\d{2}\\.\\d{4}\"\nat RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:137)\n-- failure 13 --\n[Ресурс 2; ліміт 2] \nexpected: false\n but was: true\nat RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:151)\n-- failure 14 --\n[Лічильник решти] \nExpecting actual:\n  \"rel-resp-be906016-resource-0-_1793184778369_T3:\n1 шт\nrel-resp-be906016-resource-1-_1793184779856_T3:\n1 шт\nrel-resp-be906016-resource-2-_1793184780668_T3:\n1 шт\nЩе 2 позиції...\"\nto contain:\n  \"ще 3\"\n (ignoring case)\nat RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:152)\n-- failure 15 --\n[Стовпець Маршрут на 1535] \nExpecting value to be true but was false\nat RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:130)\n-- failure 16 --\nExpecting value to be false but was true\nat RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:132)\n-- failure 17 --\nExpecting value to be false but was true\nat RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:132)\n-- failure 18 --\n[Дата перенесена під номер] \nExpecting value to be false but was true\nat RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:133)\n-- failure 19 --\n[Дата разом із номером накладної] \nExpecting actual:\n  \"56421\"\nto contain pattern:\n  \"\\d{2}\\.\\d{2}\\.\\d{4}\"\nat RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:137)\n-- failure 20 --\n[Ресурс 2; ліміт 2] \nexpected: false\n but was: true\nat RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:151)\n-- failure 21 --\n[Лічильник решти] \nExpecting actual:\n  \"rel-resp-be906016-resource-0-_1793184778369_T3:\n1 шт\nrel-resp-be906016-resource-1-_1793184779856_T3:\n1 шт\nrel-resp-be906016-resource-2-_1793184780668_T3:\n1 шт\nЩе 2 позиції...\"\nto contain:\n  \"ще 3\"\n (ignoring case)\nat RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:152)",
+      "stack": "org.assertj.core.error.AssertJMultipleFailuresError: \nMultiple Failures (21 failures)\n-- failure 1 --\n[Стовпець Маршрут на 1535] \nExpecting value to be true but was false\nat RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:130)\n-- failure 2 --\nExpecting value to be false but was true\nat RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:132)\n-- failure 3 --\nExpecting value to be false but was true\nat RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:132)\n-- failure 4 --\n[Дата перенесена під номер] \nExpecting value to be false but was true\nat RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:133)\n-- failure 5 --\n[Дата разом із номером накладної] \nExpecting actual:\n  \"56423\"\nto contain pattern:\n  \"\\d{2}\\.\\d{2}\\.\\d{4}\"\nat RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:137)\n-- failure 6 --\n[Ресурс 2; ліміт 2] \nexpected: false\n but was: true\nat RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:151)\n-- failure 7 --\n[Лічильник решти] \nExpecting actual:\n  \"rel-resp-be906016-resource-0-_1793184778369_T3:\n1 шт\nrel-resp-be906016-resource-1-_1793184779856_T3:\n1 шт\nrel-resp-be906016-resource-2-_1793184780668_T3:\n1 шт\nЩе 2 позиції...\"\nto contain:\n  \"ще 3\"\n (ignoring case)\nat RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:152)\n-- failure 8 --\n[Стовпець Маршрут на 1535] \nExpecting value to be true but was false\nat RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:130)\n-- failure 9 --\nExpecting value to be false but was true\nat RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:132)\n-- failure 10 --\nExpecting value to be false but was true\nat RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:132)\n-- failure 11 --\n[Дата перенесена під номер] \nExpecting value to be false but was true\nat RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:133)\n-- failure 12 --\n[Дата разом із номером накладної] \nExpecting actual:\n  \"56423\"\nto contain pattern:\n  \"\\d{2}\\.\\d{2}\\.\\d{4}\"\nat RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:137)\n-- failure 13 --\n[Ресурс 2; ліміт 2] \nexpected: false\n but was: true\nat RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:151)\n-- failure 14 --\n[Лічильник решти] \nExpecting actual:\n  \"rel-resp-be906016-resource-0-_1793184778369_T3:\n1 шт\nrel-resp-be906016-resource-1-_1793184779856_T3:\n1 шт\nrel-resp-be906016-resource-2-_1793184780668_T3:\n1 шт\nЩе 2 позиції...\"\nto contain:\n  \"ще 3\"\n (ignoring case)\nat RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:152)\n-- failure 15 --\n[Стовпець Маршрут на 1535] \nExpecting value to be true but was false\nat RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:130)\n-- failure 16 --\nExpecting value to be false but was true\nat RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:132)\n-- failure 17 --\nExpecting value to be false but was true\nat RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:132)\n-- failure 18 --\n[Дата перенесена під номер] \nExpecting value to be false but was true\nat RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:133)\n-- failure 19 --\n[Дата разом із номером накладної] \nExpecting actual:\n  \"56421\"\nto contain pattern:\n  \"\\d{2}\\.\\d{2}\\.\\d{4}\"\nat RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:137)\n-- failure 20 --\n[Ресурс 2; ліміт 2] \nexpected: false\n but was: true\nat RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:151)\n-- failure 21 --\n[Лічильник решти] \nExpecting actual:\n  \"rel-resp-be906016-resource-0-_1793184778369_T3:\n1 шт\nrel-resp-be906016-resource-1-_1793184779856_T3:\n1 шт\nrel-resp-be906016-resource-2-_1793184780668_T3:\n1 шт\nЩе 2 позиції...\"\nto contain:\n  \"ще 3\"\n (ignoring case)\nat RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:152)\nat com.erp.tests.ui.RelocationResponsiveUiTest.modes(RelocationResponsiveUiTest.java:65)\nat com.erp.tests.ui.RelocationResponsiveUiTest.combinedRoute(RelocationResponsiveUiTest.java:52)\nat java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)\nat java.base/java.lang.reflect.Method.invoke(Method.java:565)\nat org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)\nat org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:686)\nat org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)\nat org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)\nat org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:992)\nat org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)\nat org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)\nat org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)\nat java.base/java.util.ArrayList.forEach(ArrayList.java:1604)\nat org.testng.TestRunner.privateRun(TestRunner.java:739)\nat org.testng.TestRunner.run(TestRunner.java:614)\nat org.testng.SuiteRunner.runTest(SuiteRunner.java:421)\nat org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)\nat org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)\nat org.testng.SuiteRunner.run(SuiteRunner.java:312)\nat org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)\nat org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)\nat org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)\nat org.testng.TestNG.runSuitesLocally(TestNG.java:1208)\nat org.testng.TestNG.runSuites(TestNG.java:1112)\nat org.testng.TestNG.run(TestNG.java:1079)\nat org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:308)\nat org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:71)\nat org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:113)\nat org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)\nat org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)\nat org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)\nat org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)",
+      "testCaseId": "TC-REL-RESP-UI-003"
+    },
+    {
+      "method": "compactActions",
+      "status": "PASS",
+      "durationMs": 24100,
+      "startedAt": "2026-10-28T12:55:45 EET",
+      "parameters": [
+        "\n                1536\n              "
+      ],
+      "error": "",
+      "stack": "",
+      "testCaseId": "TC-REL-RESP-UI-002"
+    },
+    {
+      "method": "compactActions",
+      "status": "FAIL",
+      "durationMs": 18748,
+      "startedAt": "2026-10-28T12:56:10 EET",
+      "parameters": [
+        "\n                1919\n              "
+      ],
+      "error": "Multiple Failures (6 failures)\n-- failure 1 --\n[Максимум рядків примітки] \nExpecting actual:\n  3.0\nto be less than or equal to:\n  2.1 \nat RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:160)\n-- failure 2 --\n[Максимум рядків примітки] \nExpecting actual:\n  3.0\nto be less than or equal to:\n  2.1 \nat RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:160)\n-- failure 3 --\n[Максимум рядків примітки] \nExpecting actual:\n  3.0\nto be less than or equal to:\n  2.1 \nat RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:160)\n-- failure 4 --\n[Розміщення Інцидент] \nexpected: false\n but was: true\nat RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:178)\n-- failure 5 --\n[Розміщення Скасувати] \nexpected: false\n but was: true\nat RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:178)\n-- failure 6 --\n[Меню ⋯] \nExpecting value to be true but was false\nat RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:179)",
+      "stack": "org.assertj.core.error.AssertJMultipleFailuresError: \nMultiple Failures (6 failures)\n-- failure 1 --\n[Максимум рядків примітки] \nExpecting actual:\n  3.0\nto be less than or equal to:\n  2.1 \nat RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:160)\n-- failure 2 --\n[Максимум рядків примітки] \nExpecting actual:\n  3.0\nto be less than or equal to:\n  2.1 \nat RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:160)\n-- failure 3 --\n[Максимум рядків примітки] \nExpecting actual:\n  3.0\nto be less than or equal to:\n  2.1 \nat RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:160)\n-- failure 4 --\n[Розміщення Інцидент] \nexpected: false\n but was: true\nat RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:178)\n-- failure 5 --\n[Розміщення Скасувати] \nexpected: false\n but was: true\nat RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:178)\n-- failure 6 --\n[Меню ⋯] \nExpecting value to be true but was false\nat RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:179)\nat com.erp.tests.ui.RelocationResponsiveUiTest.modes(RelocationResponsiveUiTest.java:65)\nat com.erp.tests.ui.RelocationResponsiveUiTest.compactActions(RelocationResponsiveUiTest.java:50)\nat java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)\nat java.base/java.lang.reflect.Method.invoke(Method.java:565)\nat org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)\nat org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:686)\nat org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)\nat org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)\nat org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:992)\nat org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)\nat org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)\nat org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)\nat java.base/java.util.ArrayList.forEach(ArrayList.java:1604)\nat org.testng.TestRunner.privateRun(TestRunner.java:739)\nat org.testng.TestRunner.run(TestRunner.java:614)\nat org.testng.SuiteRunner.runTest(SuiteRunner.java:421)\nat org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)\nat org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)\nat org.testng.SuiteRunner.run(SuiteRunner.java:312)\nat org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)\nat org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)\nat org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)\nat org.testng.TestNG.runSuitesLocally(TestNG.java:1208)\nat org.testng.TestNG.runSuites(TestNG.java:1112)\nat org.testng.TestNG.run(TestNG.java:1079)\nat org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:308)\nat org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:71)\nat org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:113)\nat org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)\nat org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)\nat org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)\nat org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)",
+      "testCaseId": "TC-REL-RESP-UI-002"
+    },
+    {
+      "method": "everyInformationColumnCanBeHiddenAndChoiceSurvivesReload",
+      "status": "FAIL",
+      "durationMs": 23811,
+      "startedAt": "2026-10-28T12:56:29 EET",
+      "parameters": [],
+      "error": "Multiple Failures (1 failure)\n-- failure 1 --\n[Меню Стовпці] \nExpecting value to be true but was false\nat RelocationResponsiveUiTest.everyInformationColumnCanBeHiddenAndChoiceSurvivesReload(RelocationResponsiveUiTest.java:95)",
+      "stack": "org.assertj.core.error.AssertJMultipleFailuresError: \nMultiple Failures (1 failure)\n-- failure 1 --\n[Меню Стовпці] \nExpecting value to be true but was false\nat RelocationResponsiveUiTest.everyInformationColumnCanBeHiddenAndChoiceSurvivesReload(RelocationResponsiveUiTest.java:95)\nat com.erp.tests.ui.RelocationResponsiveUiTest.everyInformationColumnCanBeHiddenAndChoiceSurvivesReload(RelocationResponsiveUiTest.java:131)\nat java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)\nat java.base/java.lang.reflect.Method.invoke(Method.java:565)\nat org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)\nat org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:686)\nat org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)\nat org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)\nat org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:992)\nat org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)\nat org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)\nat org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)\nat java.base/java.util.ArrayList.forEach(ArrayList.java:1604)\nat org.testng.TestRunner.privateRun(TestRunner.java:739)\nat org.testng.TestRunner.run(TestRunner.java:614)\nat org.testng.SuiteRunner.runTest(SuiteRunner.java:421)\nat org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)\nat org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)\nat org.testng.SuiteRunner.run(SuiteRunner.java:312)\nat org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)\nat org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)\nat org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)\nat org.testng.TestNG.runSuitesLocally(TestNG.java:1208)\nat org.testng.TestNG.runSuites(TestNG.java:1112)\nat org.testng.TestNG.run(TestNG.java:1079)\nat org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:308)\nat org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:71)\nat org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:113)\nat org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)\nat org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)\nat org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)\nat org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)",
+      "testCaseId": "TC-REL-RESP-UI-007"
+    },
+    {
+      "method": "expandedRowPreservesHiddenContentsAndNoteIndicator",
+      "status": "PASS",
+      "durationMs": 7499,
+      "startedAt": "2026-10-28T12:56:54 EET",
+      "parameters": [],
+      "error": "",
+      "stack": "",
+      "testCaseId": "TC-REL-RESP-UI-006"
+    },
+    {
+      "method": "expanderAppearsOnlyForHiddenContent",
+      "status": "PASS",
+      "durationMs": 8277,
+      "startedAt": "2026-10-28T12:57:03 EET",
+      "parameters": [],
+      "error": "",
+      "stack": "",
+      "testCaseId": "TC-REL-RESP-UI-010"
+    },
+    {
+      "method": "fullTable",
+      "status": "PASS",
+      "durationMs": 13257,
+      "startedAt": "2026-10-28T12:57:12 EET",
+      "parameters": [
+        "\n                1920\n              "
+      ],
+      "error": "",
+      "stack": "",
+      "testCaseId": "TC-REL-RESP-UI-001"
+    },
+    {
+      "method": "fullTable",
+      "status": "PASS",
+      "durationMs": 13822,
+      "startedAt": "2026-10-28T12:57:26 EET",
+      "parameters": [
+        "\n                2048\n              "
+      ],
+      "error": "",
+      "stack": "",
+      "testCaseId": "TC-REL-RESP-UI-001"
+    },
+    {
+      "method": "mobileCards",
+      "status": "FAIL",
+      "durationMs": 17867,
+      "startedAt": "2026-10-28T12:57:41 EET",
+      "parameters": [
+        "\n                375\n              "
+      ],
+      "error": "Error {\n  message='TypeError: Cannot read properties of null (reading 'contains')\n    at eval (eval at evaluate (:234:30), <anonymous>:1:109)\n    at UtilityScript.evaluate (<anonymous>:241:19)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)\n  name='Error\n  stack='Error: TypeError: Cannot read properties of null (reading 'contains')\n    at eval (eval at evaluate (:234:30), <anonymous>:1:109)\n    at UtilityScript.evaluate (<anonymous>:241:19)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)\n    at CRExecutionContext.evaluateWithArguments (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-3761112225654295147\\package\\lib\\server\\chromium\\crExecutionContext.js:79:33)\n    at async LongStandingScope._race (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-3761112225654295147\\package\\lib\\utils\\manualPromise.js:96:14)\n    at async evaluateExpression (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-3761112225654295147\\package\\lib\\server\\javascript.js:229:12)\n    at async ElementHandle.evaluateExpression (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-3761112225654295147\\package\\lib\\server\\javascript.js:115:19)\n    at async ElementHandleDispatcher.evaluateExpression (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-3761112225654295147\\package\\lib\\server\\dispatchers\\jsHandleDispatcher.js:42:30)\n    at async LongStandingScope._race (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-3761112225654295147\\package\\lib\\utils\\manualPromise.js:96:14)\n    at async ElementHandleDispatcher._handleCommand (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-3761112225654295147\\package\\lib\\server\\dispatchers\\dispatcher.js:96:14)\n    at async DispatcherConnection.dispatch (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-3761112225654295147\\package\\lib\\server\\dispatchers\\dispatcher.js:361:22)\n}",
+      "stack": "com.microsoft.playwright.PlaywrightException: Error {\n  message='TypeError: Cannot read properties of null (reading 'contains')\n    at eval (eval at evaluate (:234:30), <anonymous>:1:109)\n    at UtilityScript.evaluate (<anonymous>:241:19)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)\n  name='Error\n  stack='Error: TypeError: Cannot read properties of null (reading 'contains')\n    at eval (eval at evaluate (:234:30), <anonymous>:1:109)\n    at UtilityScript.evaluate (<anonymous>:241:19)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)\n    at CRExecutionContext.evaluateWithArguments (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-3761112225654295147\\package\\lib\\server\\chromium\\crExecutionContext.js:79:33)\n    at async LongStandingScope._race (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-3761112225654295147\\package\\lib\\utils\\manualPromise.js:96:14)\n    at async evaluateExpression (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-3761112225654295147\\package\\lib\\server\\javascript.js:229:12)\n    at async ElementHandle.evaluateExpression (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-3761112225654295147\\package\\lib\\server\\javascript.js:115:19)\n    at async ElementHandleDispatcher.evaluateExpression (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-3761112225654295147\\package\\lib\\server\\dispatchers\\jsHandleDispatcher.js:42:30)\n    at async LongStandingScope._race (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-3761112225654295147\\package\\lib\\utils\\manualPromise.js:96:14)\n    at async ElementHandleDispatcher._handleCommand (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-3761112225654295147\\package\\lib\\server\\dispatchers\\dispatcher.js:96:14)\n    at async DispatcherConnection.dispatch (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-3761112225654295147\\package\\lib\\server\\dispatchers\\dispatcher.js:361:22)\n}\nat com.microsoft.playwright.impl.WaitableResult.get(WaitableResult.java:56)\nat com.microsoft.playwright.impl.ChannelOwner.runUntil(ChannelOwner.java:132)\nat com.microsoft.playwright.impl.Connection.sendMessage(Connection.java:130)\nat com.microsoft.playwright.impl.ChannelOwner.sendMessage(ChannelOwner.java:118)\nat com.microsoft.playwright.impl.JSHandleImpl.lambda$evaluate$1(JSHandleImpl.java:59)\nat com.microsoft.playwright.impl.LoggingSupport.withLogging(LoggingSupport.java:47)\nat com.microsoft.playwright.impl.ChannelOwner.withLogging(ChannelOwner.java:97)\nat com.microsoft.playwright.impl.JSHandleImpl.evaluate(JSHandleImpl.java:54)\nat com.microsoft.playwright.impl.LocatorImpl.lambda$evaluate$3(LocatorImpl.java:232)\nat com.microsoft.playwright.impl.LocatorImpl.withElement(LocatorImpl.java:86)\nat com.microsoft.playwright.impl.LocatorImpl.evaluate(LocatorImpl.java:232)\nat com.microsoft.playwright.Locator.evaluate(Locator.java:2854)\nat com.microsoft.playwright.Locator.evaluate(Locator.java:2881)\nat com.erp.pages.RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:121)\nat com.erp.tests.ui.RelocationResponsiveUiTest.lambda$modes$0(RelocationResponsiveUiTest.java:63)\nat io.qameta.allure.Allure.lambda$step$0(Allure.java:113)\nat io.qameta.allure.Allure.lambda$step$1(Allure.java:127)\nat io.qameta.allure.Allure.step(Allure.java:181)\nat io.qameta.allure.Allure.step(Allure.java:125)\nat io.qameta.allure.Allure.step(Allure.java:112)\nat com.erp.tests.ui.RelocationResponsiveUiTest.modes(RelocationResponsiveUiTest.java:60)\nat com.erp.tests.ui.RelocationResponsiveUiTest.mobileCards(RelocationResponsiveUiTest.java:56)\nat java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)\nat java.base/java.lang.reflect.Method.invoke(Method.java:565)\nat org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)\nat org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:686)\nat org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)\nat org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)\nat org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:992)\nat org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)\nat org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)\nat org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)\nat java.base/java.util.ArrayList.forEach(ArrayList.java:1604)\nat org.testng.TestRunner.privateRun(TestRunner.java:739)\nat org.testng.TestRunner.run(TestRunner.java:614)\nat org.testng.SuiteRunner.runTest(SuiteRunner.java:421)\nat org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)\nat org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)\nat org.testng.SuiteRunner.run(SuiteRunner.java:312)\nat org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)\nat org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)\nat org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)\nat org.testng.TestNG.runSuitesLocally(TestNG.java:1208)\nat org.testng.TestNG.runSuites(TestNG.java:1112)\nat org.testng.TestNG.run(TestNG.java:1079)\nat org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:308)\nat org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:71)\nat org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:113)\nat org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)\nat org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)\nat org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)\nat org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)\nCaused by: com.microsoft.playwright.impl.DriverException: Error {\n  message='TypeError: Cannot read properties of null (reading 'contains')\n    at eval (eval at evaluate (:234:30), <anonymous>:1:109)\n    at UtilityScript.evaluate (<anonymous>:241:19)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)\n  name='Error\n  stack='Error: TypeError: Cannot read properties of null (reading 'contains')\n    at eval (eval at evaluate (:234:30), <anonymous>:1:109)\n    at UtilityScript.evaluate (<anonymous>:241:19)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)\n    at CRExecutionContext.evaluateWithArguments (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-3761112225654295147\\package\\lib\\server\\chromium\\crExecutionContext.js:79:33)\n    at async LongStandingScope._race (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-3761112225654295147\\package\\lib\\utils\\manualPromise.js:96:14)\n    at async evaluateExpression (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-3761112225654295147\\package\\lib\\server\\javascript.js:229:12)\n    at async ElementHandle.evaluateExpression (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-3761112225654295147\\package\\lib\\server\\javascript.js:115:19)\n    at async ElementHandleDispatcher.evaluateExpression (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-3761112225654295147\\package\\lib\\server\\dispatchers\\jsHandleDispatcher.js:42:30)\n    at async LongStandingScope._race (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-3761112225654295147\\package\\lib\\utils\\manualPromise.js:96:14)\n    at async ElementHandleDispatcher._handleCommand (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-3761112225654295147\\package\\lib\\server\\dispatchers\\dispatcher.js:96:14)\n    at async DispatcherConnection.dispatch (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-3761112225654295147\\package\\lib\\server\\dispatchers\\dispatcher.js:361:22)\n}\nat com.microsoft.playwright.impl.Connection.dispatch(Connection.java:259)\nat com.microsoft.playwright.impl.Connection.processOneMessage(Connection.java:211)\nat com.microsoft.playwright.impl.ChannelOwner.runUntil(ChannelOwner.java:130)\n... 50 more",
+      "testCaseId": "TC-REL-RESP-UI-005"
+    },
+    {
+      "method": "mobileCards",
+      "status": "FAIL",
+      "durationMs": 14426,
+      "startedAt": "2026-10-28T12:57:59 EET",
+      "parameters": [
+        "\n                768\n              "
+      ],
+      "error": "Error {\n  message='TypeError: Cannot read properties of null (reading 'contains')\n    at eval (eval at evaluate (:234:30), <anonymous>:1:109)\n    at UtilityScript.evaluate (<anonymous>:241:19)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)\n  name='Error\n  stack='Error: TypeError: Cannot read properties of null (reading 'contains')\n    at eval (eval at evaluate (:234:30), <anonymous>:1:109)\n    at UtilityScript.evaluate (<anonymous>:241:19)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)\n    at CRExecutionContext.evaluateWithArguments (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-3761112225654295147\\package\\lib\\server\\chromium\\crExecutionContext.js:79:33)\n    at async LongStandingScope._race (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-3761112225654295147\\package\\lib\\utils\\manualPromise.js:96:14)\n    at async evaluateExpression (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-3761112225654295147\\package\\lib\\server\\javascript.js:229:12)\n    at async ElementHandle.evaluateExpression (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-3761112225654295147\\package\\lib\\server\\javascript.js:115:19)\n    at async ElementHandleDispatcher.evaluateExpression (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-3761112225654295147\\package\\lib\\server\\dispatchers\\jsHandleDispatcher.js:42:30)\n    at async LongStandingScope._race (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-3761112225654295147\\package\\lib\\utils\\manualPromise.js:96:14)\n    at async ElementHandleDispatcher._handleCommand (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-3761112225654295147\\package\\lib\\server\\dispatchers\\dispatcher.js:96:14)\n    at async DispatcherConnection.dispatch (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-3761112225654295147\\package\\lib\\server\\dispatchers\\dispatcher.js:361:22)\n}",
+      "stack": "com.microsoft.playwright.PlaywrightException: Error {\n  message='TypeError: Cannot read properties of null (reading 'contains')\n    at eval (eval at evaluate (:234:30), <anonymous>:1:109)\n    at UtilityScript.evaluate (<anonymous>:241:19)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)\n  name='Error\n  stack='Error: TypeError: Cannot read properties of null (reading 'contains')\n    at eval (eval at evaluate (:234:30), <anonymous>:1:109)\n    at UtilityScript.evaluate (<anonymous>:241:19)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)\n    at CRExecutionContext.evaluateWithArguments (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-3761112225654295147\\package\\lib\\server\\chromium\\crExecutionContext.js:79:33)\n    at async LongStandingScope._race (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-3761112225654295147\\package\\lib\\utils\\manualPromise.js:96:14)\n    at async evaluateExpression (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-3761112225654295147\\package\\lib\\server\\javascript.js:229:12)\n    at async ElementHandle.evaluateExpression (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-3761112225654295147\\package\\lib\\server\\javascript.js:115:19)\n    at async ElementHandleDispatcher.evaluateExpression (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-3761112225654295147\\package\\lib\\server\\dispatchers\\jsHandleDispatcher.js:42:30)\n    at async LongStandingScope._race (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-3761112225654295147\\package\\lib\\utils\\manualPromise.js:96:14)\n    at async ElementHandleDispatcher._handleCommand (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-3761112225654295147\\package\\lib\\server\\dispatchers\\dispatcher.js:96:14)\n    at async DispatcherConnection.dispatch (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-3761112225654295147\\package\\lib\\server\\dispatchers\\dispatcher.js:361:22)\n}\nat com.microsoft.playwright.impl.WaitableResult.get(WaitableResult.java:56)\nat com.microsoft.playwright.impl.ChannelOwner.runUntil(ChannelOwner.java:132)\nat com.microsoft.playwright.impl.Connection.sendMessage(Connection.java:130)\nat com.microsoft.playwright.impl.ChannelOwner.sendMessage(ChannelOwner.java:118)\nat com.microsoft.playwright.impl.JSHandleImpl.lambda$evaluate$1(JSHandleImpl.java:59)\nat com.microsoft.playwright.impl.LoggingSupport.withLogging(LoggingSupport.java:47)\nat com.microsoft.playwright.impl.ChannelOwner.withLogging(ChannelOwner.java:97)\nat com.microsoft.playwright.impl.JSHandleImpl.evaluate(JSHandleImpl.java:54)\nat com.microsoft.playwright.impl.LocatorImpl.lambda$evaluate$3(LocatorImpl.java:232)\nat com.microsoft.playwright.impl.LocatorImpl.withElement(LocatorImpl.java:86)\nat com.microsoft.playwright.impl.LocatorImpl.evaluate(LocatorImpl.java:232)\nat com.microsoft.playwright.Locator.evaluate(Locator.java:2854)\nat com.microsoft.playwright.Locator.evaluate(Locator.java:2881)\nat com.erp.pages.RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:121)\nat com.erp.tests.ui.RelocationResponsiveUiTest.lambda$modes$0(RelocationResponsiveUiTest.java:63)\nat io.qameta.allure.Allure.lambda$step$0(Allure.java:113)\nat io.qameta.allure.Allure.lambda$step$1(Allure.java:127)\nat io.qameta.allure.Allure.step(Allure.java:181)\nat io.qameta.allure.Allure.step(Allure.java:125)\nat io.qameta.allure.Allure.step(Allure.java:112)\nat com.erp.tests.ui.RelocationResponsiveUiTest.modes(RelocationResponsiveUiTest.java:60)\nat com.erp.tests.ui.RelocationResponsiveUiTest.mobileCards(RelocationResponsiveUiTest.java:56)\nat java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)\nat java.base/java.lang.reflect.Method.invoke(Method.java:565)\nat org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)\nat org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:686)\nat org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)\nat org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)\nat org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:992)\nat org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)\nat org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)\nat org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)\nat java.base/java.util.ArrayList.forEach(ArrayList.java:1604)\nat org.testng.TestRunner.privateRun(TestRunner.java:739)\nat org.testng.TestRunner.run(TestRunner.java:614)\nat org.testng.SuiteRunner.runTest(SuiteRunner.java:421)\nat org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)\nat org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)\nat org.testng.SuiteRunner.run(SuiteRunner.java:312)\nat org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)\nat org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)\nat org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)\nat org.testng.TestNG.runSuitesLocally(TestNG.java:1208)\nat org.testng.TestNG.runSuites(TestNG.java:1112)\nat org.testng.TestNG.run(TestNG.java:1079)\nat org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:308)\nat org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:71)\nat org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:113)\nat org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)\nat org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)\nat org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)\nat org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)\nCaused by: com.microsoft.playwright.impl.DriverException: Error {\n  message='TypeError: Cannot read properties of null (reading 'contains')\n    at eval (eval at evaluate (:234:30), <anonymous>:1:109)\n    at UtilityScript.evaluate (<anonymous>:241:19)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)\n  name='Error\n  stack='Error: TypeError: Cannot read properties of null (reading 'contains')\n    at eval (eval at evaluate (:234:30), <anonymous>:1:109)\n    at UtilityScript.evaluate (<anonymous>:241:19)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)\n    at CRExecutionContext.evaluateWithArguments (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-3761112225654295147\\package\\lib\\server\\chromium\\crExecutionContext.js:79:33)\n    at async LongStandingScope._race (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-3761112225654295147\\package\\lib\\utils\\manualPromise.js:96:14)\n    at async evaluateExpression (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-3761112225654295147\\package\\lib\\server\\javascript.js:229:12)\n    at async ElementHandle.evaluateExpression (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-3761112225654295147\\package\\lib\\server\\javascript.js:115:19)\n    at async ElementHandleDispatcher.evaluateExpression (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-3761112225654295147\\package\\lib\\server\\dispatchers\\jsHandleDispatcher.js:42:30)\n    at async LongStandingScope._race (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-3761112225654295147\\package\\lib\\utils\\manualPromise.js:96:14)\n    at async ElementHandleDispatcher._handleCommand (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-3761112225654295147\\package\\lib\\server\\dispatchers\\dispatcher.js:96:14)\n    at async DispatcherConnection.dispatch (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-3761112225654295147\\package\\lib\\server\\dispatchers\\dispatcher.js:361:22)\n}\nat com.microsoft.playwright.impl.Connection.dispatch(Connection.java:259)\nat com.microsoft.playwright.impl.Connection.processOneMessage(Connection.java:211)\nat com.microsoft.playwright.impl.ChannelOwner.runUntil(ChannelOwner.java:130)\n... 50 more",
+      "testCaseId": "TC-REL-RESP-UI-005"
+    },
+    {
+      "method": "mobileCards",
+      "status": "FAIL",
+      "durationMs": 14248,
+      "startedAt": "2026-10-28T12:58:14 EET",
+      "parameters": [
+        "\n                1023\n              "
+      ],
+      "error": "Error {\n  message='TypeError: Cannot read properties of null (reading 'contains')\n    at eval (eval at evaluate (:234:30), <anonymous>:1:109)\n    at UtilityScript.evaluate (<anonymous>:241:19)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)\n  name='Error\n  stack='Error: TypeError: Cannot read properties of null (reading 'contains')\n    at eval (eval at evaluate (:234:30), <anonymous>:1:109)\n    at UtilityScript.evaluate (<anonymous>:241:19)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)\n    at CRExecutionContext.evaluateWithArguments (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-3761112225654295147\\package\\lib\\server\\chromium\\crExecutionContext.js:79:33)\n    at async LongStandingScope._race (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-3761112225654295147\\package\\lib\\utils\\manualPromise.js:96:14)\n    at async evaluateExpression (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-3761112225654295147\\package\\lib\\server\\javascript.js:229:12)\n    at async ElementHandle.evaluateExpression (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-3761112225654295147\\package\\lib\\server\\javascript.js:115:19)\n    at async ElementHandleDispatcher.evaluateExpression (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-3761112225654295147\\package\\lib\\server\\dispatchers\\jsHandleDispatcher.js:42:30)\n    at async LongStandingScope._race (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-3761112225654295147\\package\\lib\\utils\\manualPromise.js:96:14)\n    at async ElementHandleDispatcher._handleCommand (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-3761112225654295147\\package\\lib\\server\\dispatchers\\dispatcher.js:96:14)\n    at async DispatcherConnection.dispatch (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-3761112225654295147\\package\\lib\\server\\dispatchers\\dispatcher.js:361:22)\n}",
+      "stack": "com.microsoft.playwright.PlaywrightException: Error {\n  message='TypeError: Cannot read properties of null (reading 'contains')\n    at eval (eval at evaluate (:234:30), <anonymous>:1:109)\n    at UtilityScript.evaluate (<anonymous>:241:19)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)\n  name='Error\n  stack='Error: TypeError: Cannot read properties of null (reading 'contains')\n    at eval (eval at evaluate (:234:30), <anonymous>:1:109)\n    at UtilityScript.evaluate (<anonymous>:241:19)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)\n    at CRExecutionContext.evaluateWithArguments (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-3761112225654295147\\package\\lib\\server\\chromium\\crExecutionContext.js:79:33)\n    at async LongStandingScope._race (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-3761112225654295147\\package\\lib\\utils\\manualPromise.js:96:14)\n    at async evaluateExpression (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-3761112225654295147\\package\\lib\\server\\javascript.js:229:12)\n    at async ElementHandle.evaluateExpression (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-3761112225654295147\\package\\lib\\server\\javascript.js:115:19)\n    at async ElementHandleDispatcher.evaluateExpression (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-3761112225654295147\\package\\lib\\server\\dispatchers\\jsHandleDispatcher.js:42:30)\n    at async LongStandingScope._race (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-3761112225654295147\\package\\lib\\utils\\manualPromise.js:96:14)\n    at async ElementHandleDispatcher._handleCommand (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-3761112225654295147\\package\\lib\\server\\dispatchers\\dispatcher.js:96:14)\n    at async DispatcherConnection.dispatch (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-3761112225654295147\\package\\lib\\server\\dispatchers\\dispatcher.js:361:22)\n}\nat com.microsoft.playwright.impl.WaitableResult.get(WaitableResult.java:56)\nat com.microsoft.playwright.impl.ChannelOwner.runUntil(ChannelOwner.java:132)\nat com.microsoft.playwright.impl.Connection.sendMessage(Connection.java:130)\nat com.microsoft.playwright.impl.ChannelOwner.sendMessage(ChannelOwner.java:118)\nat com.microsoft.playwright.impl.JSHandleImpl.lambda$evaluate$1(JSHandleImpl.java:59)\nat com.microsoft.playwright.impl.LoggingSupport.withLogging(LoggingSupport.java:47)\nat com.microsoft.playwright.impl.ChannelOwner.withLogging(ChannelOwner.java:97)\nat com.microsoft.playwright.impl.JSHandleImpl.evaluate(JSHandleImpl.java:54)\nat com.microsoft.playwright.impl.LocatorImpl.lambda$evaluate$3(LocatorImpl.java:232)\nat com.microsoft.playwright.impl.LocatorImpl.withElement(LocatorImpl.java:86)\nat com.microsoft.playwright.impl.LocatorImpl.evaluate(LocatorImpl.java:232)\nat com.microsoft.playwright.Locator.evaluate(Locator.java:2854)\nat com.microsoft.playwright.Locator.evaluate(Locator.java:2881)\nat com.erp.pages.RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:121)\nat com.erp.tests.ui.RelocationResponsiveUiTest.lambda$modes$0(RelocationResponsiveUiTest.java:63)\nat io.qameta.allure.Allure.lambda$step$0(Allure.java:113)\nat io.qameta.allure.Allure.lambda$step$1(Allure.java:127)\nat io.qameta.allure.Allure.step(Allure.java:181)\nat io.qameta.allure.Allure.step(Allure.java:125)\nat io.qameta.allure.Allure.step(Allure.java:112)\nat com.erp.tests.ui.RelocationResponsiveUiTest.modes(RelocationResponsiveUiTest.java:60)\nat com.erp.tests.ui.RelocationResponsiveUiTest.mobileCards(RelocationResponsiveUiTest.java:56)\nat java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)\nat java.base/java.lang.reflect.Method.invoke(Method.java:565)\nat org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)\nat org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:686)\nat org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)\nat org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)\nat org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:992)\nat org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)\nat org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)\nat org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)\nat java.base/java.util.ArrayList.forEach(ArrayList.java:1604)\nat org.testng.TestRunner.privateRun(TestRunner.java:739)\nat org.testng.TestRunner.run(TestRunner.java:614)\nat org.testng.SuiteRunner.runTest(SuiteRunner.java:421)\nat org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)\nat org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)\nat org.testng.SuiteRunner.run(SuiteRunner.java:312)\nat org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)\nat org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)\nat org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)\nat org.testng.TestNG.runSuitesLocally(TestNG.java:1208)\nat org.testng.TestNG.runSuites(TestNG.java:1112)\nat org.testng.TestNG.run(TestNG.java:1079)\nat org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:308)\nat org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:71)\nat org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:113)\nat org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)\nat org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)\nat org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)\nat org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)\nCaused by: com.microsoft.playwright.impl.DriverException: Error {\n  message='TypeError: Cannot read properties of null (reading 'contains')\n    at eval (eval at evaluate (:234:30), <anonymous>:1:109)\n    at UtilityScript.evaluate (<anonymous>:241:19)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)\n  name='Error\n  stack='Error: TypeError: Cannot read properties of null (reading 'contains')\n    at eval (eval at evaluate (:234:30), <anonymous>:1:109)\n    at UtilityScript.evaluate (<anonymous>:241:19)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)\n    at CRExecutionContext.evaluateWithArguments (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-3761112225654295147\\package\\lib\\server\\chromium\\crExecutionContext.js:79:33)\n    at async LongStandingScope._race (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-3761112225654295147\\package\\lib\\utils\\manualPromise.js:96:14)\n    at async evaluateExpression (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-3761112225654295147\\package\\lib\\server\\javascript.js:229:12)\n    at async ElementHandle.evaluateExpression (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-3761112225654295147\\package\\lib\\server\\javascript.js:115:19)\n    at async ElementHandleDispatcher.evaluateExpression (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-3761112225654295147\\package\\lib\\server\\dispatchers\\jsHandleDispatcher.js:42:30)\n    at async LongStandingScope._race (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-3761112225654295147\\package\\lib\\utils\\manualPromise.js:96:14)\n    at async ElementHandleDispatcher._handleCommand (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-3761112225654295147\\package\\lib\\server\\dispatchers\\dispatcher.js:96:14)\n    at async DispatcherConnection.dispatch (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-3761112225654295147\\package\\lib\\server\\dispatchers\\dispatcher.js:361:22)\n}\nat com.microsoft.playwright.impl.Connection.dispatch(Connection.java:259)\nat com.microsoft.playwright.impl.Connection.processOneMessage(Connection.java:211)\nat com.microsoft.playwright.impl.ChannelOwner.runUntil(ChannelOwner.java:130)\n... 50 more",
+      "testCaseId": "TC-REL-RESP-UI-005"
+    },
+    {
+      "method": "routeWithoutNotes",
+      "status": "PASS",
+      "durationMs": 13075,
+      "startedAt": "2026-10-28T12:58:29 EET",
+      "parameters": [
+        "\n                1024\n              "
+      ],
+      "error": "",
+      "stack": "",
+      "testCaseId": "TC-REL-RESP-UI-004"
+    },
+    {
+      "method": "routeWithoutNotes",
+      "status": "FAIL",
+      "durationMs": 11614,
+      "startedAt": "2026-10-28T12:58:43 EET",
+      "parameters": [
+        "\n                1279\n              "
+      ],
+      "error": "Multiple Failures (3 failures)\n-- failure 1 --\n[Прихована колонка примітки] \nExpecting value to be false but was true\nat RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:154)\n-- failure 2 --\n[Прихована колонка примітки] \nExpecting value to be false but was true\nat RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:154)\n-- failure 3 --\n[Прихована колонка примітки] \nExpecting value to be false but was true\nat RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:154)",
+      "stack": "org.assertj.core.error.AssertJMultipleFailuresError: \nMultiple Failures (3 failures)\n-- failure 1 --\n[Прихована колонка примітки] \nExpecting value to be false but was true\nat RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:154)\n-- failure 2 --\n[Прихована колонка примітки] \nExpecting value to be false but was true\nat RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:154)\n-- failure 3 --\n[Прихована колонка примітки] \nExpecting value to be false but was true\nat RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:154)\nat com.erp.tests.ui.RelocationResponsiveUiTest.modes(RelocationResponsiveUiTest.java:65)\nat com.erp.tests.ui.RelocationResponsiveUiTest.routeWithoutNotes(RelocationResponsiveUiTest.java:54)\nat java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)\nat java.base/java.lang.reflect.Method.invoke(Method.java:565)\nat org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)\nat org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:686)\nat org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)\nat org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)\nat org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:992)\nat org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)\nat org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)\nat org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)\nat java.base/java.util.ArrayList.forEach(ArrayList.java:1604)\nat org.testng.TestRunner.privateRun(TestRunner.java:739)\nat org.testng.TestRunner.run(TestRunner.java:614)\nat org.testng.SuiteRunner.runTest(SuiteRunner.java:421)\nat org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)\nat org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)\nat org.testng.SuiteRunner.run(SuiteRunner.java:312)\nat org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)\nat org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)\nat org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)\nat org.testng.TestNG.runSuitesLocally(TestNG.java:1208)\nat org.testng.TestNG.runSuites(TestNG.java:1112)\nat org.testng.TestNG.run(TestNG.java:1079)\nat org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:308)\nat org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:71)\nat org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:113)\nat org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)\nat org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)\nat org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)\nat org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)",
+      "testCaseId": "TC-REL-RESP-UI-004"
+    }
+  ],
+  "configurations": [
+    {
+      "method": "baseTestClassSetup",
+      "status": "PASS",
+      "durationMs": 36625,
+      "startedAt": "2026-10-28T12:52:36 EET",
+      "parameters": [],
+      "error": "",
+      "stack": ""
+    },
+    {
+      "method": "testSetup",
+      "status": "PASS",
+      "durationMs": 361,
+      "startedAt": "2026-10-28T12:53:13 EET",
+      "parameters": [],
+      "error": "",
+      "stack": ""
+    },
+    {
+      "method": "uiTestTeardown",
+      "status": "PASS",
+      "durationMs": 13,
+      "startedAt": "2026-10-28T12:53:24 EET",
+      "parameters": [],
+      "error": "",
+      "stack": ""
+    },
+    {
+      "method": "testTeardown",
+      "status": "PASS",
+      "durationMs": 2,
+      "startedAt": "2026-10-28T12:53:24 EET",
+      "parameters": [],
+      "error": "",
+      "stack": ""
+    },
+    {
+      "method": "testSetup",
+      "status": "PASS",
+      "durationMs": 960,
+      "startedAt": "2026-10-28T12:53:24 EET",
+      "parameters": [],
+      "error": "",
+      "stack": ""
+    },
+    {
+      "method": "uiTestTeardown",
+      "status": "PASS",
+      "durationMs": 6,
+      "startedAt": "2026-10-28T12:53:54 EET",
+      "parameters": [],
+      "error": "",
+      "stack": ""
+    },
+    {
+      "method": "testTeardown",
+      "status": "PASS",
+      "durationMs": 3,
+      "startedAt": "2026-10-28T12:53:54 EET",
+      "parameters": [],
+      "error": "",
+      "stack": ""
+    },
+    {
+      "method": "testSetup",
+      "status": "PASS",
+      "durationMs": 707,
+      "startedAt": "2026-10-28T12:53:54 EET",
+      "parameters": [],
+      "error": "",
+      "stack": ""
+    },
+    {
+      "method": "uiTestTeardown",
+      "status": "PASS",
+      "durationMs": 4,
+      "startedAt": "2026-10-28T12:54:21 EET",
+      "parameters": [],
+      "error": "",
+      "stack": ""
+    },
+    {
+      "method": "testTeardown",
+      "status": "PASS",
+      "durationMs": 2,
+      "startedAt": "2026-10-28T12:54:21 EET",
+      "parameters": [],
+      "error": "",
+      "stack": ""
+    },
+    {
+      "method": "testSetup",
+      "status": "PASS",
+      "durationMs": 669,
+      "startedAt": "2026-10-28T12:54:21 EET",
+      "parameters": [],
+      "error": "",
+      "stack": ""
+    },
+    {
+      "method": "uiTestTeardown",
+      "status": "PASS",
+      "durationMs": 23,
+      "startedAt": "2026-10-28T12:54:50 EET",
+      "parameters": [],
+      "error": "",
+      "stack": ""
+    },
+    {
+      "method": "testTeardown",
+      "status": "PASS",
+      "durationMs": 12,
+      "startedAt": "2026-10-28T12:54:50 EET",
+      "parameters": [],
+      "error": "",
+      "stack": ""
+    },
+    {
+      "method": "testSetup",
+      "status": "PASS",
+      "durationMs": 1184,
+      "startedAt": "2026-10-28T12:54:50 EET",
+      "parameters": [],
+      "error": "",
+      "stack": ""
+    },
+    {
+      "method": "uiTestTeardown",
+      "status": "PASS",
+      "durationMs": 23,
+      "startedAt": "2026-10-28T12:55:20 EET",
+      "parameters": [],
+      "error": "",
+      "stack": ""
+    },
+    {
+      "method": "testTeardown",
+      "status": "PASS",
+      "durationMs": 3,
+      "startedAt": "2026-10-28T12:55:20 EET",
+      "parameters": [],
+      "error": "",
+      "stack": ""
+    },
+    {
+      "method": "testSetup",
+      "status": "PASS",
+      "durationMs": 695,
+      "startedAt": "2026-10-28T12:55:20 EET",
+      "parameters": [],
+      "error": "",
+      "stack": ""
+    },
+    {
+      "method": "uiTestTeardown",
+      "status": "PASS",
+      "durationMs": 9,
+      "startedAt": "2026-10-28T12:55:44 EET",
+      "parameters": [],
+      "error": "",
+      "stack": ""
+    },
+    {
+      "method": "testTeardown",
+      "status": "PASS",
+      "durationMs": 1,
+      "startedAt": "2026-10-28T12:55:44 EET",
+      "parameters": [],
+      "error": "",
+      "stack": ""
+    },
+    {
+      "method": "testSetup",
+      "status": "PASS",
+      "durationMs": 732,
+      "startedAt": "2026-10-28T12:55:44 EET",
+      "parameters": [],
+      "error": "",
+      "stack": ""
+    },
+    {
+      "method": "uiTestTeardown",
+      "status": "PASS",
+      "durationMs": 10,
+      "startedAt": "2026-10-28T12:56:09 EET",
+      "parameters": [],
+      "error": "",
+      "stack": ""
+    },
+    {
+      "method": "testTeardown",
+      "status": "PASS",
+      "durationMs": 2,
+      "startedAt": "2026-10-28T12:56:09 EET",
+      "parameters": [],
+      "error": "",
+      "stack": ""
+    },
+    {
+      "method": "testSetup",
+      "status": "PASS",
+      "durationMs": 817,
+      "startedAt": "2026-10-28T12:56:09 EET",
+      "parameters": [],
+      "error": "",
+      "stack": ""
+    },
+    {
+      "method": "uiTestTeardown",
+      "status": "PASS",
+      "durationMs": 7,
+      "startedAt": "2026-10-28T12:56:29 EET",
+      "parameters": [],
+      "error": "",
+      "stack": ""
+    },
+    {
+      "method": "testTeardown",
+      "status": "PASS",
+      "durationMs": 1,
+      "startedAt": "2026-10-28T12:56:29 EET",
+      "parameters": [],
+      "error": "",
+      "stack": ""
+    },
+    {
+      "method": "testSetup",
+      "status": "PASS",
+      "durationMs": 533,
+      "startedAt": "2026-10-28T12:56:29 EET",
+      "parameters": [],
+      "error": "",
+      "stack": ""
+    },
+    {
+      "method": "uiTestTeardown",
+      "status": "PASS",
+      "durationMs": 6,
+      "startedAt": "2026-10-28T12:56:53 EET",
+      "parameters": [],
+      "error": "",
+      "stack": ""
+    },
+    {
+      "method": "testTeardown",
+      "status": "PASS",
+      "durationMs": 1,
+      "startedAt": "2026-10-28T12:56:53 EET",
+      "parameters": [],
+      "error": "",
+      "stack": ""
+    },
+    {
+      "method": "testSetup",
+      "status": "PASS",
+      "durationMs": 918,
+      "startedAt": "2026-10-28T12:56:53 EET",
+      "parameters": [],
+      "error": "",
+      "stack": ""
+    },
+    {
+      "method": "uiTestTeardown",
+      "status": "PASS",
+      "durationMs": 6,
+      "startedAt": "2026-10-28T12:57:02 EET",
+      "parameters": [],
+      "error": "",
+      "stack": ""
+    },
+    {
+      "method": "testTeardown",
+      "status": "PASS",
+      "durationMs": 1,
+      "startedAt": "2026-10-28T12:57:02 EET",
+      "parameters": [],
+      "error": "",
+      "stack": ""
+    },
+    {
+      "method": "testSetup",
+      "status": "PASS",
+      "durationMs": 673,
+      "startedAt": "2026-10-28T12:57:02 EET",
+      "parameters": [],
+      "error": "",
+      "stack": ""
+    },
+    {
+      "method": "uiTestTeardown",
+      "status": "PASS",
+      "durationMs": 3,
+      "startedAt": "2026-10-28T12:57:11 EET",
+      "parameters": [],
+      "error": "",
+      "stack": ""
+    },
+    {
+      "method": "testTeardown",
+      "status": "PASS",
+      "durationMs": 1,
+      "startedAt": "2026-10-28T12:57:11 EET",
+      "parameters": [],
+      "error": "",
+      "stack": ""
+    },
+    {
+      "method": "testSetup",
+      "status": "PASS",
+      "durationMs": 649,
+      "startedAt": "2026-10-28T12:57:11 EET",
+      "parameters": [],
+      "error": "",
+      "stack": ""
+    },
+    {
+      "method": "uiTestTeardown",
+      "status": "PASS",
+      "durationMs": 4,
+      "startedAt": "2026-10-28T12:57:25 EET",
+      "parameters": [],
+      "error": "",
+      "stack": ""
+    },
+    {
+      "method": "testTeardown",
+      "status": "PASS",
+      "durationMs": 1,
+      "startedAt": "2026-10-28T12:57:25 EET",
+      "parameters": [],
+      "error": "",
+      "stack": ""
+    },
+    {
+      "method": "testSetup",
+      "status": "PASS",
+      "durationMs": 576,
+      "startedAt": "2026-10-28T12:57:25 EET",
+      "parameters": [],
+      "error": "",
+      "stack": ""
+    },
+    {
+      "method": "uiTestTeardown",
+      "status": "PASS",
+      "durationMs": 5,
+      "startedAt": "2026-10-28T12:57:40 EET",
+      "parameters": [],
+      "error": "",
+      "stack": ""
+    },
+    {
+      "method": "testTeardown",
+      "status": "PASS",
+      "durationMs": 2,
+      "startedAt": "2026-10-28T12:57:40 EET",
+      "parameters": [],
+      "error": "",
+      "stack": ""
+    },
+    {
+      "method": "testSetup",
+      "status": "PASS",
+      "durationMs": 580,
+      "startedAt": "2026-10-28T12:57:40 EET",
+      "parameters": [],
+      "error": "",
+      "stack": ""
+    },
+    {
+      "method": "uiTestTeardown",
+      "status": "PASS",
+      "durationMs": 4,
+      "startedAt": "2026-10-28T12:57:59 EET",
+      "parameters": [],
+      "error": "",
+      "stack": ""
+    },
+    {
+      "method": "testTeardown",
+      "status": "PASS",
+      "durationMs": 1,
+      "startedAt": "2026-10-28T12:57:59 EET",
+      "parameters": [],
+      "error": "",
+      "stack": ""
+    },
+    {
+      "method": "testSetup",
+      "status": "PASS",
+      "durationMs": 523,
+      "startedAt": "2026-10-28T12:57:59 EET",
+      "parameters": [],
+      "error": "",
+      "stack": ""
+    },
+    {
+      "method": "uiTestTeardown",
+      "status": "PASS",
+      "durationMs": 3,
+      "startedAt": "2026-10-28T12:58:14 EET",
+      "parameters": [],
+      "error": "",
+      "stack": ""
+    },
+    {
+      "method": "testTeardown",
+      "status": "PASS",
+      "durationMs": 1,
+      "startedAt": "2026-10-28T12:58:14 EET",
+      "parameters": [],
+      "error": "",
+      "stack": ""
+    },
+    {
+      "method": "testSetup",
+      "status": "PASS",
+      "durationMs": 577,
+      "startedAt": "2026-10-28T12:58:14 EET",
+      "parameters": [],
+      "error": "",
+      "stack": ""
+    },
+    {
+      "method": "uiTestTeardown",
+      "status": "PASS",
+      "durationMs": 4,
+      "startedAt": "2026-10-28T12:58:29 EET",
+      "parameters": [],
+      "error": "",
+      "stack": ""
+    },
+    {
+      "method": "testTeardown",
+      "status": "PASS",
+      "durationMs": 1,
+      "startedAt": "2026-10-28T12:58:29 EET",
+      "parameters": [],
+      "error": "",
+      "stack": ""
+    },
+    {
+      "method": "testSetup",
+      "status": "PASS",
+      "durationMs": 561,
+      "startedAt": "2026-10-28T12:58:29 EET",
+      "parameters": [],
+      "error": "",
+      "stack": ""
+    },
+    {
+      "method": "uiTestTeardown",
+      "status": "PASS",
+      "durationMs": 3,
+      "startedAt": "2026-10-28T12:58:43 EET",
+      "parameters": [],
+      "error": "",
+      "stack": ""
+    },
+    {
+      "method": "testTeardown",
+      "status": "PASS",
+      "durationMs": 0,
+      "startedAt": "2026-10-28T12:58:43 EET",
+      "parameters": [],
+      "error": "",
+      "stack": ""
+    },
+    {
+      "method": "testSetup",
+      "status": "PASS",
+      "durationMs": 463,
+      "startedAt": "2026-10-28T12:58:43 EET",
+      "parameters": [],
+      "error": "",
+      "stack": ""
+    },
+    {
+      "method": "uiTestTeardown",
+      "status": "PASS",
+      "durationMs": 3,
+      "startedAt": "2026-10-28T12:58:55 EET",
+      "parameters": [],
+      "error": "",
+      "stack": ""
+    },
+    {
+      "method": "testTeardown",
+      "status": "PASS",
+      "durationMs": 0,
+      "startedAt": "2026-10-28T12:58:55 EET",
+      "parameters": [],
+      "error": "",
+      "stack": ""
+    },
+    {
+      "method": "cleanupResponsiveData",
+      "status": "PASS",
+      "durationMs": 39022,
+      "startedAt": "2026-10-28T12:58:55 EET",
+      "parameters": [],
+      "error": "",
+      "stack": ""
+    },
+    {
+      "method": "classTeardown",
+      "status": "PASS",
+      "durationMs": 7,
+      "startedAt": "2026-10-28T12:59:34 EET",
+      "parameters": [],
+      "error": "",
+      "stack": ""
+    }
+  ]
+}

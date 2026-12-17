@@ -41,6 +41,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.TreeMap;
 
+import static com.erp.models.response.InventoryEventResponse.Type.*;
 import static org.assertj.core.api.Assertions.assertThat;
 
 /** Both location roles on the same fresh user; no legacy region or global grants. */
@@ -497,7 +498,7 @@ public class CrewInventoryAccessUiTest extends BaseUITest {
         assertThat(completed.getState()).isEqualTo("CLOSED");
         assertThat(completed.getStorage().getId()).isEqualTo(s.target().getId());
         assertThat(completed.getCompletedBy()).isEqualTo(s.actor().username());
-        assertThat(completed.getCompletedComment()).isEqualTo(COMMENT);
+        assertThat(completed.lastEvent(COMPLETED).comment()).isEqualTo(COMMENT);
         assertThat(completed.getDiff()).hasSize(1);
         assertThat(completed.getDiff().get(0).path("resourceId").asLong()).isEqualTo(s.changed().getId());
         assertThat(completed.getDiff().get(0).path("diffAmount").asDouble()).isEqualTo(-4.0);

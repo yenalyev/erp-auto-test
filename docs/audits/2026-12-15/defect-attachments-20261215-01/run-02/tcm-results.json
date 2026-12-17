@@ -1,0 +1,64 @@
+{
+  "remoteRunId": "defect-attachments-dev-20261215-run-02",
+  "environment": "dev",
+  "runName": "Брак: вкладення — run-02",
+  "suite": "defect-attachments",
+  "results": [
+    {
+      "testCaseId": "TC-DEF-ATT-UI-08",
+      "status": "FAIL",
+      "durationMs": 6641,
+      "executedAt": "2026-12-15T14:16:45.642000",
+      "errorMessage": "\r\nMultiple Failures (5 failures)\r\n-- failure 1 --\r\nExpecting actual:\r\n  \"Вкладення: def-att-c78eca83_1797336991488_T3\nФайл\t\n\nакт-0.pdf\n\t\n\n\nакт-1.pdf\n\t\nClose\"\r\nto contain:\r\n  [\"Вкладення · 2\",\r\n    \"def-att-c78eca83_1797336991488_T3\",\r\n    \"PDF\",\r\n    \"Завантажити всі (.zip)\"]\r\nbut could not find:\r\n  [\"Вкладення · 2\", \"PDF\", \"Завантажити всі (.zip)\"]\r\n \r\nat DefectAttachmentsUiTest.multipleFilesShowMetadataAndDownloadIndividualAndZip(DefectAttachmentsUiTest.java:150)\r\n-- failure 2 --\r\nExpecting actual:\r\n  \"Вкладення: def-att-c78eca83_1797336991488_T3\nФайл\t\n\nакт-0.pdf\n\t\n\n\nакт-1.pdf\n\t\nClose\"\r\nto contain pattern:\r\n  \"(15\\.12\\.2026|2026-12-15)\"\r\nat DefectAttachmentsUiTest.multipleFilesShowMetadataAndDownloadIndividualAndZip(DefectAttachmentsUiTest.java:153)\r\n-- failure 3 --\r\n[Attachment size shown] \r\nExpecting actual:\r\n  \"акт-0.pdf\n\t\"\r\nto contain pattern:\r\n  \"(128|129|0[,.]1).*([Бб]|KB|кБ|МБ)\"\r\nat DefectAttachmentsUiTest.multipleFilesShowMetadataAndDownloadIndividualAndZip(DefectAttachmentsUiTest.java:161)\r\n-- failure 4 --\r\n[Attachment size shown] \r\nExpecting actual:\r\n  \"акт-1.pdf\n\t\"\r\nto contain pattern:\r\n  \"(128|129|0[,.]1).*([Бб]|KB|кБ|МБ)\"\r\nat DefectAttachmentsUiTest.multipleFilesShowMetadataAndDownloadIndividualAndZip(DefectAttachmentsUiTest.java:161)\r\n-- failure 5 --\r\nexpected: 1\r\n but was: 0\r\nat DefectAttachmentsUiTest.multipleFilesShowMetadataAndDownloadIndividualAndZip(DefectAttachmentsUiTest.java:165)"
+    },
+    {
+      "testCaseId": "TC-DEF-ATT-UI-11",
+      "status": "FAIL",
+      "durationMs": 9850,
+      "executedAt": "2026-12-15T14:16:55.050000",
+      "errorMessage": "Locator expected to have text: \nReceived: 15.12.2026\n\nCall log:\n  - Locator.expect with timeout 5000ms\n  - waiting for locator(\"tr\").filter(new Locator.FilterOptions().setHasText(\"def-att-c78eca83-empty-row\")).locator(\"td\").first()\n    9 × locator resolved to <td data-slot=\"table-cell\" class=\"p-2 align-middle [&:has([role=checkbox])]:pr-0 font-medium text-sm py-5 whitespace-nowrap\">15.12.2026</td>\n      - unexpected value \"15.12.2026\""
+    },
+    {
+      "testCaseId": "TC-DEF-ATT-API-07",
+      "status": "PASS",
+      "durationMs": 2842,
+      "executedAt": "2026-12-15T14:16:11.450000",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-DEF-ATT-API-08",
+      "status": "PASS",
+      "durationMs": 3967,
+      "executedAt": "2026-12-15T14:16:07.443000",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-DEF-ATT-UI-09",
+      "status": "FAIL",
+      "durationMs": 8702,
+      "executedAt": "2026-12-15T14:16:36.776000",
+      "errorMessage": "Locator expected to be visible\nCall log:\n  - Locator.expect with timeout 5000ms\n  - waiting for getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName(\"Прибрати акт-0.pdf\").setExact(true))"
+    },
+    {
+      "testCaseId": "TC-DEF-ATT-UI-05",
+      "status": "FAIL",
+      "durationMs": 2534,
+      "executedAt": "2026-12-15T14:16:52.411000",
+      "errorMessage": "Cannot set buffer larger than 50Mb, please write it to a file and pass its path instead."
+    },
+    {
+      "testCaseId": "TC-DEF-ATT-API-01",
+      "status": "PASS",
+      "durationMs": 3075,
+      "executedAt": "2026-12-15T14:16:14.318000",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-DEF-ATT-UI-07",
+      "status": "FAIL",
+      "durationMs": 15658,
+      "executedAt": "2026-12-15T14:17:05.011000",
+      "errorMessage": "Timeout 10000ms exceeded"
+    }
+  ]
+}

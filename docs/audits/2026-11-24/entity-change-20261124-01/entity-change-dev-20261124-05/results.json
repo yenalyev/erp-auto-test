@@ -1,0 +1,80 @@
+{
+  "run": "entity-change-dev-20261124-05",
+  "counts": {
+    "FAIL": 4
+  },
+  "tests": [
+    {
+      "className": "com.erp.tests.functional.change_request.EntityChangeRequestApiTest",
+      "method": "resourcePendingCreate",
+      "status": "FAIL",
+      "durationMs": 3199,
+      "executedAt": "2026-11-24T10:34:09 EET",
+      "errorMessage": "[AC-01: новий об’єкт знайдено повторним GET каталогу, а не лише у proposal] \nExpected size: 1 but was: 0 in:\n[]",
+      "testCaseId": "TC-ECR-RES-001"
+    },
+    {
+      "className": "com.erp.tests.functional.change_request.EntityChangeRequestApiTest",
+      "method": "resourceRejectCreate",
+      "status": "FAIL",
+      "durationMs": 2336,
+      "executedAt": "2026-11-24T10:34:22 EET",
+      "errorMessage": "[AC-01: перед відмовою був саме новий об’єкт у каталозі] \nExpected size: 1 but was: 0 in:\n[]",
+      "testCaseId": "TC-ECR-RES-002"
+    },
+    {
+      "className": "com.erp.tests.functional.change_request.EntityChangeRequestApiTest",
+      "method": "techMapPendingCreate",
+      "status": "FAIL",
+      "durationMs": 1945,
+      "executedAt": "2026-11-24T10:34:33 EET",
+      "errorMessage": "[AC-01: новий об’єкт знайдено повторним GET каталогу, а не лише у proposal] \nExpected size: 1 but was: 0 in:\n[]",
+      "testCaseId": "TC-ECR-TM-001"
+    },
+    {
+      "className": "com.erp.tests.functional.change_request.EntityChangeRequestApiTest",
+      "method": "techMapRejectCreate",
+      "status": "FAIL",
+      "durationMs": 2289,
+      "executedAt": "2026-11-24T10:34:47 EET",
+      "errorMessage": "[AC-01: перед відмовою був саме новий об’єкт у каталозі] \nExpected size: 1 but was: 0 in:\n[]",
+      "testCaseId": "TC-ECR-TM-002"
+    }
+  ],
+  "configurationFailures": [],
+  "cleanup": [
+    {
+      "className": "com.erp.tests.functional.change_request.EntityChangeRequestApiTest",
+      "method": "cleanup",
+      "status": "PASS",
+      "durationMs": 7157,
+      "executedAt": "2026-11-24T10:34:12 EET",
+      "errorMessage": null
+    },
+    {
+      "className": "com.erp.tests.functional.change_request.EntityChangeRequestApiTest",
+      "method": "cleanup",
+      "status": "PASS",
+      "durationMs": 4076,
+      "executedAt": "2026-11-24T10:34:24 EET",
+      "errorMessage": null
+    },
+    {
+      "className": "com.erp.tests.functional.change_request.EntityChangeRequestApiTest",
+      "method": "cleanup",
+      "status": "PASS",
+      "durationMs": 7886,
+      "executedAt": "2026-11-24T10:34:34 EET",
+      "errorMessage": null
+    },
+    {
+      "className": "com.erp.tests.functional.change_request.EntityChangeRequestApiTest",
+      "method": "cleanup",
+      "status": "PASS",
+      "durationMs": 7536,
+      "executedAt": "2026-11-24T10:34:49 EET",
+      "errorMessage": null
+    }
+  ],
+  "screenshots": []
+}

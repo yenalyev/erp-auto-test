@@ -1,0 +1,969 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report.xsd" version="3.0.2" name="TestSuite" time="53.645" tests="193" errors="0" skipped="0" failures="0">
+  <properties>
+    <property name="surefire.reportsDirectory" value="C:\Users\gigam\IdeaProjects\erp-auto-test\docs\audits\2026-12-16\equipment-assignment-history-r1/framework-final-r2/surefire"/>
+    <property name="java.specification.version" value="25"/>
+    <property name="bot.delivery.data.url" value="https://dev.cukerochka.sbs/server/api/v1/internal/relocations"/>
+    <property name="sun.cpu.isalist" value="amd64"/>
+    <property name="sun.jnu.encoding" value="Cp1251"/>
+    <property name="user.admin.password" value="karta33#"/>
+    <property name="java.class.path" value="C:\Users\gigam\IdeaProjects\erp-auto-test\target\test-classes;C:\Users\gigam\IdeaProjects\erp-auto-test\target\classes;C:\Users\gigam\.m2\repository\org\testng\testng\7.10.2\testng-7.10.2.jar;C:\Users\gigam\.m2\repository\com\beust\jcommander\1.82\jcommander-1.82.jar;C:\Users\gigam\.m2\repository\org\webjars\jquery\3.7.1\jquery-3.7.1.jar;C:\Users\gigam\.m2\repository\io\rest-assured\rest-assured\5.5.0\rest-assured-5.5.0.jar;C:\Users\gigam\.m2\repository\org\apache\groovy\groovy\4.0.22\groovy-4.0.22.jar;C:\Users\gigam\.m2\repository\org\apache\groovy\groovy-xml\4.0.22\groovy-xml-4.0.22.jar;C:\Users\gigam\.m2\repository\org\apache\httpcomponents\httpclient\4.5.13\httpclient-4.5.13.jar;C:\Users\gigam\.m2\repository\org\apache\httpcomponents\httpmime\4.5.13\httpmime-4.5.13.jar;C:\Users\gigam\.m2\repository\org\hamcrest\hamcrest\2.2\hamcrest-2.2.jar;C:\Users\gigam\.m2\repository\org\ccil\cowan\tagsoup\tagsoup\1.2.1\tagsoup-1.2.1.jar;C:\Users\gigam\.m2\repository\io\rest-assured\json-path\5.5.0\json-path-5.5.0.jar;C:\Users\gigam\.m2\repository\org\apache\groovy\groovy-json\4.0.22\groovy-json-4.0.22.jar;C:\Users\gigam\.m2\repository\io\rest-assured\rest-assured-common\5.5.0\rest-assured-common-5.5.0.jar;C:\Users\gigam\.m2\repository\io\rest-assured\xml-path\5.5.0\xml-path-5.5.0.jar;C:\Users\gigam\.m2\repository\io\rest-assured\json-schema-validator\5.5.0\json-schema-validator-5.5.0.jar;C:\Users\gigam\.m2\repository\com\github\java-json-tools\json-schema-validator\2.2.14\json-schema-validator-2.2.14.jar;C:\Users\gigam\.m2\repository\com\github\java-json-tools\jackson-coreutils-equivalence\1.0\jackson-coreutils-equivalence-1.0.jar;C:\Users\gigam\.m2\repository\com\github\java-json-tools\jackson-coreutils\2.0\jackson-coreutils-2.0.jar;C:\Users\gigam\.m2\repository\com\github\java-json-tools\msg-simple\1.2\msg-simple-1.2.jar;C:\Users\gigam\.m2\repository\com\github\java-json-tools\btf\1.3\btf-1.3.jar;C:\Users\gigam\.m2\repository\com\github\java-json-tools\json-schema-core\1.2.14\json-schema-core-1.2.14.jar;C:\Users\gigam\.m2\repository\com\github\java-json-tools\uri-template\0.10\uri-template-0.10.jar;C:\Users\gigam\.m2\repository\org\mozilla\rhino\1.7.7.2\rhino-1.7.7.2.jar;C:\Users\gigam\.m2\repository\com\sun\mail\mailapi\1.6.2\mailapi-1.6.2.jar;C:\Users\gigam\.m2\repository\joda-time\joda-time\2.10.5\joda-time-2.10.5.jar;C:\Users\gigam\.m2\repository\com\googlecode\libphonenumber\libphonenumber\8.11.1\libphonenumber-8.11.1.jar;C:\Users\gigam\.m2\repository\net\sf\jopt-simple\jopt-simple\5.0.4\jopt-simple-5.0.4.jar;C:\Users\gigam\.m2\repository\com\google\guava\guava\33.2.1-jre\guava-33.2.1-jre.jar;C:\Users\gigam\.m2\repository\com\google\guava\failureaccess\1.0.2\failureaccess-1.0.2.jar;C:\Users\gigam\.m2\repository\com\google\guava\listenablefuture\9999.0-empty-to-avoid-conflict-with-guava\listenablefuture-9999.0-empty-to-avoid-conflict-with-guava.jar;C:\Users\gigam\.m2\repository\com\google\errorprone\error_prone_annotations\2.26.1\error_prone_annotations-2.26.1.jar;C:\Users\gigam\.m2\repository\com\google\j2objc\j2objc-annotations\3.0.0\j2objc-annotations-3.0.0.jar;C:\Users\gigam\.m2\repository\io\qameta\allure\allure-testng\2.29.0\allure-testng-2.29.0.jar;C:\Users\gigam\.m2\repository\io\qameta\allure\allure-java-commons\2.29.0\allure-java-commons-2.29.0.jar;C:\Users\gigam\.m2\repository\io\qameta\allure\allure-model\2.29.0\allure-model-2.29.0.jar;C:\Users\gigam\.m2\repository\io\qameta\allure\allure-test-filter\2.29.0\allure-test-filter-2.29.0.jar;C:\Users\gigam\.m2\repository\io\qameta\allure\allure-rest-assured\2.29.0\allure-rest-assured-2.29.0.jar;C:\Users\gigam\.m2\repository\io\qameta\allure\allure-attachments\2.29.0\allure-attachments-2.29.0.jar;C:\Users\gigam\.m2\repository\org\freemarker\freemarker\2.3.33\freemarker-2.3.33.jar;C:\Users\gigam\.m2\repository\org\projectlombok\lombok\1.18.40\lombok-1.18.40.jar;C:\Users\gigam\.m2\repository\org\slf4j\slf4j-api\2.0.16\slf4j-api-2.0.16.jar;C:\Users\gigam\.m2\repository\ch\qos\logback\logback-classic\1.5.12\logback-classic-1.5.12.jar;C:\Users\gigam\.m2\repository\ch\qos\logback\logback-core\1.5.12\logback-core-1.5.12.jar;C:\Users\gigam\.m2\repository\com\fasterxml\jackson\dataformat\jackson-dataformat-yaml\2.18.2\jackson-dataformat-yaml-2.18.2.jar;C:\Users\gigam\.m2\repository\org\yaml\snakeyaml\2.3\snakeyaml-2.3.jar;C:\Users\gigam\.m2\repository\com\fasterxml\jackson\core\jackson-databind\2.18.2\jackson-databind-2.18.2.jar;C:\Users\gigam\.m2\repository\com\fasterxml\jackson\core\jackson-core\2.18.2\jackson-core-2.18.2.jar;C:\Users\gigam\.m2\repository\com\fasterxml\jackson\core\jackson-annotations\2.18.2\jackson-annotations-2.18.2.jar;C:\Users\gigam\.m2\repository\com\fasterxml\jackson\datatype\jackson-datatype-jsr310\2.18.2\jackson-datatype-jsr310-2.18.2.jar;C:\Users\gigam\.m2\repository\com\github\javafaker\javafaker\1.0.2\javafaker-1.0.2.jar;C:\Users\gigam\.m2\repository\org\yaml\snakeyaml\1.23\snakeyaml-1.23-android.jar;C:\Users\gigam\.m2\repository\com\github\mifmif\generex\1.0.2\generex-1.0.2.jar;C:\Users\gigam\.m2\repository\dk\brics\automaton\automaton\1.11-8\automaton-1.11-8.jar;C:\Users\gigam\.m2\repository\org\aeonbits\owner\owner\1.0.12\owner-1.0.12.jar;C:\Users\gigam\.m2\repository\org\assertj\assertj-core\3.27.6\assertj-core-3.27.6.jar;C:\Users\gigam\.m2\repository\net\bytebuddy\byte-buddy\1.17.7\byte-buddy-1.17.7.jar;C:\Users\gigam\.m2\repository\org\apache\pdfbox\pdfbox\3.0.8\pdfbox-3.0.8.jar;C:\Users\gigam\.m2\repository\org\apache\pdfbox\pdfbox-io\3.0.8\pdfbox-io-3.0.8.jar;C:\Users\gigam\.m2\repository\org\apache\pdfbox\fontbox\3.0.8\fontbox-3.0.8.jar;C:\Users\gigam\.m2\repository\commons-logging\commons-logging\1.4.0\commons-logging-1.4.0.jar;C:\Users\gigam\.m2\repository\commons-io\commons-io\2.17.0\commons-io-2.17.0.jar;C:\Users\gigam\.m2\repository\org\apache\poi\poi-ooxml\5.4.0\poi-ooxml-5.4.0.jar;C:\Users\gigam\.m2\repository\org\apache\poi\poi\5.4.0\poi-5.4.0.jar;C:\Users\gigam\.m2\repository\org\apache\commons\commons-math3\3.6.1\commons-math3-3.6.1.jar;C:\Users\gigam\.m2\repository\com\zaxxer\SparseBitSet\1.3\SparseBitSet-1.3.jar;C:\Users\gigam\.m2\repository\org\apache\poi\poi-ooxml-lite\5.4.0\poi-ooxml-lite-5.4.0.jar;C:\Users\gigam\.m2\repository\org\apache\xmlbeans\xmlbeans\5.3.0\xmlbeans-5.3.0.jar;C:\Users\gigam\.m2\repository\org\apache\commons\commons-compress\1.27.1\commons-compress-1.27.1.jar;C:\Users\gigam\.m2\repository\com\github\virtuald\curvesapi\1.08\curvesapi-1.08.jar;C:\Users\gigam\.m2\repository\org\apache\logging\log4j\log4j-api\2.24.3\log4j-api-2.24.3.jar;C:\Users\gigam\.m2\repository\org\apache\commons\commons-collections4\4.4\commons-collections4-4.4.jar;C:\Users\gigam\.m2\repository\com\auth0\java-jwt\4.4.0\java-jwt-4.4.0.jar;C:\Users\gigam\.m2\repository\org\springframework\security\spring-security-core\6.4.1\spring-security-core-6.4.1.jar;C:\Users\gigam\.m2\repository\org\springframework\security\spring-security-crypto\6.4.1\spring-security-crypto-6.4.1.jar;C:\Users\gigam\.m2\repository\org\springframework\spring-aop\6.2.0\spring-aop-6.2.0.jar;C:\Users\gigam\.m2\repository\org\springframework\spring-beans\6.2.0\spring-beans-6.2.0.jar;C:\Users\gigam\.m2\repository\org\springframework\spring-context\6.2.0\spring-context-6.2.0.jar;C:\Users\gigam\.m2\repository\org\springframework\spring-core\6.2.0\spring-core-6.2.0.jar;C:\Users\gigam\.m2\repository\org\springframework\spring-jcl\6.2.0\spring-jcl-6.2.0.jar;C:\Users\gigam\.m2\repository\org\springframework\spring-expression\6.2.0\spring-expression-6.2.0.jar;C:\Users\gigam\.m2\repository\io\micrometer\micrometer-observation\1.14.1\micrometer-observation-1.14.1.jar;C:\Users\gigam\.m2\repository\io\micrometer\micrometer-commons\1.14.1\micrometer-commons-1.14.1.jar;C:\Users\gigam\.m2\repository\org\springframework\security\spring-security-web\6.4.1\spring-security-web-6.4.1.jar;C:\Users\gigam\.m2\repository\org\springframework\spring-web\6.2.0\spring-web-6.2.0.jar;C:\Users\gigam\.m2\repository\org\springframework\security\spring-security-oauth2-core\6.4.1\spring-security-oauth2-core-6.4.1.jar;C:\Users\gigam\.m2\repository\org\springframework\security\spring-security-oauth2-client\6.4.1\spring-security-oauth2-client-6.4.1.jar;C:\Users\gigam\.m2\repository\com\nimbusds\oauth2-oidc-sdk\9.43.4\oauth2-oidc-sdk-9.43.4.jar;C:\Users\gigam\.m2\repository\com\github\stephenc\jcip\jcip-annotations\1.0-1\jcip-annotations-1.0-1.jar;C:\Users\gigam\.m2\repository\com\nimbusds\content-type\2.2\content-type-2.2.jar;C:\Users\gigam\.m2\repository\net\minidev\json-smart\2.4.10\json-smart-2.4.10.jar;C:\Users\gigam\.m2\repository\net\minidev\accessors-smart\2.4.9\accessors-smart-2.4.9.jar;C:\Users\gigam\.m2\repository\org\ow2\asm\asm\9.3\asm-9.3.jar;C:\Users\gigam\.m2\repository\com\nimbusds\lang-tag\1.7\lang-tag-1.7.jar;C:\Users\gigam\.m2\repository\com\nimbusds\nimbus-jose-jwt\9.37.3\nimbus-jose-jwt-9.37.3.jar;C:\Users\gigam\.m2\repository\org\postgresql\postgresql\42.7.4\postgresql-42.7.4.jar;C:\Users\gigam\.m2\repository\org\checkerframework\checker-qual\3.42.0\checker-qual-3.42.0.jar;C:\Users\gigam\.m2\repository\org\testcontainers\testcontainers\1.20.4\testcontainers-1.20.4.jar;C:\Users\gigam\.m2\repository\junit\junit\4.13.2\junit-4.13.2.jar;C:\Users\gigam\.m2\repository\org\hamcrest\hamcrest-core\1.3\hamcrest-core-1.3.jar;C:\Users\gigam\.m2\repository\org\rnorth\duct-tape\duct-tape\1.0.8\duct-tape-1.0.8.jar;C:\Users\gigam\.m2\repository\org\jetbrains\annotations\17.0.0\annotations-17.0.0.jar;C:\Users\gigam\.m2\repository\com\github\docker-java\docker-java-api\3.4.0\docker-java-api-3.4.0.jar;C:\Users\gigam\.m2\repository\com\github\docker-java\docker-java-transport-zerodep\3.4.0\docker-java-transport-zerodep-3.4.0.jar;C:\Users\gigam\.m2\repository\com\github\docker-java\docker-java-transport\3.4.0\docker-java-transport-3.4.0.jar;C:\Users\gigam\.m2\repository\net\java\dev\jna\jna\5.13.0\jna-5.13.0.jar;C:\Users\gigam\.m2\repository\org\testcontainers\postgresql\1.20.4\postgresql-1.20.4.jar;C:\Users\gigam\.m2\repository\org\testcontainers\jdbc\1.20.4\jdbc-1.20.4.jar;C:\Users\gigam\.m2\repository\org\testcontainers\database-commons\1.20.4\database-commons-1.20.4.jar;C:\Users\gigam\.m2\repository\com\google\apis\google-api-services-sheets\v4-rev20220927-2.0.0\google-api-services-sheets-v4-rev20220927-2.0.0.jar;C:\Users\gigam\.m2\repository\com\google\auth\google-auth-library-oauth2-http\1.19.0\google-auth-library-oauth2-http-1.19.0.jar;C:\Users\gigam\.m2\repository\com\google\auto\value\auto-value-annotations\1.10.1\auto-value-annotations-1.10.1.jar;C:\Users\gigam\.m2\repository\com\google\code\findbugs\jsr305\3.0.2\jsr305-3.0.2.jar;C:\Users\gigam\.m2\repository\com\google\auth\google-auth-library-credentials\1.19.0\google-auth-library-credentials-1.19.0.jar;C:\Users\gigam\.m2\repository\com\google\http-client\google-http-client\1.42.3\google-http-client-1.42.3.jar;C:\Users\gigam\.m2\repository\io\opencensus\opencensus-api\0.31.1\opencensus-api-0.31.1.jar;C:\Users\gigam\.m2\repository\io\grpc\grpc-context\1.27.2\grpc-context-1.27.2.jar;C:\Users\gigam\.m2\repository\io\opencensus\opencensus-contrib-http-util\0.31.1\opencensus-contrib-http-util-0.31.1.jar;C:\Users\gigam\.m2\repository\com\google\http-client\google-http-client-gson\1.43.3\google-http-client-gson-1.43.3.jar;C:\Users\gigam\.m2\repository\com\google\api-client\google-api-client\2.2.0\google-api-client-2.2.0.jar;C:\Users\gigam\.m2\repository\commons-codec\commons-codec\1.15\commons-codec-1.15.jar;C:\Users\gigam\.m2\repository\com\google\oauth-client\google-oauth-client\1.34.1\google-oauth-client-1.34.1.jar;C:\Users\gigam\.m2\repository\com\google\http-client\google-http-client-apache-v2\1.42.3\google-http-client-apache-v2-1.42.3.jar;C:\Users\gigam\.m2\repository\org\apache\httpcomponents\httpcore\4.4.16\httpcore-4.4.16.jar;C:\Users\gigam\.m2\repository\com\google\code\gson\gson\2.8.9\gson-2.8.9.jar;C:\Users\gigam\.m2\repository\org\apache\commons\commons-lang3\3.12.0\commons-lang3-3.12.0.jar;C:\Users\gigam\.m2\repository\com\microsoft\playwright\playwright\1.50.0\playwright-1.50.0.jar;C:\Users\gigam\.m2\repository\org\opentest4j\opentest4j\1.3.0\opentest4j-1.3.0.jar;C:\Users\gigam\.m2\repository\com\microsoft\playwright\driver\1.50.0\driver-1.50.0.jar;C:\Users\gigam\.m2\repository\com\microsoft\playwright\driver-bundle\1.50.0\driver-bundle-1.50.0.jar;C:\Users\gigam\.m2\repository\com\github\mwiede\jsch\0.2.20\jsch-0.2.20.jar;"/>
+    <property name="java.vm.vendor" value="Oracle Corporation"/>
+    <property name="sun.arch.data.model" value="64"/>
+    <property name="user.variant" value=""/>
+    <property name="bot.oauth.token.url" value="https://auth.dev.faita.army/realms/cukerochka/protocol/openid-connect/token"/>
+    <property name="java.vendor.url" value="https://java.oracle.com/"/>
+    <property name="user.timezone" value="Europe/Kiev"/>
+    <property name="bot.whatsapp.data.url" value="https://dev.cukerochka.sbs/server/api/v1/internal/storages"/>
+    <property name="java.vm.specification.version" value="25"/>
+    <property name="os.name" value="Windows 11"/>
+    <property name="sun.java.launcher" value="SUN_STANDARD"/>
+    <property name="user.country" value="UA"/>
+    <property name="bot.oauth.client.secret" value="6KP1GeiA7L3gqIL2ISvxzofb5jLsKEyr"/>
+    <property name="sun.boot.library.path" value="C:\Users\gigam\.jdks\openjdk-25.0.1\bin"/>
+    <property name="sun.java.command" value="C:\Users\gigam\AppData\Local\Temp\surefire15822209934820868087\surefirebooter-20261216110507580_3.jar C:\Users\gigam\AppData\Local\Temp\surefire15822209934820868087 2026-12-16T11-05-07_292-jvmRun1 surefire-20261216110507580_1tmp surefire_0-20261216110507580_2tmp"/>
+    <property name="jdk.debug" value="release"/>
+    <property name="surefire.test.class.path" value="C:\Users\gigam\IdeaProjects\erp-auto-test\target\test-classes;C:\Users\gigam\IdeaProjects\erp-auto-test\target\classes;C:\Users\gigam\.m2\repository\org\testng\testng\7.10.2\testng-7.10.2.jar;C:\Users\gigam\.m2\repository\com\beust\jcommander\1.82\jcommander-1.82.jar;C:\Users\gigam\.m2\repository\org\webjars\jquery\3.7.1\jquery-3.7.1.jar;C:\Users\gigam\.m2\repository\io\rest-assured\rest-assured\5.5.0\rest-assured-5.5.0.jar;C:\Users\gigam\.m2\repository\org\apache\groovy\groovy\4.0.22\groovy-4.0.22.jar;C:\Users\gigam\.m2\repository\org\apache\groovy\groovy-xml\4.0.22\groovy-xml-4.0.22.jar;C:\Users\gigam\.m2\repository\org\apache\httpcomponents\httpclient\4.5.13\httpclient-4.5.13.jar;C:\Users\gigam\.m2\repository\org\apache\httpcomponents\httpmime\4.5.13\httpmime-4.5.13.jar;C:\Users\gigam\.m2\repository\org\hamcrest\hamcrest\2.2\hamcrest-2.2.jar;C:\Users\gigam\.m2\repository\org\ccil\cowan\tagsoup\tagsoup\1.2.1\tagsoup-1.2.1.jar;C:\Users\gigam\.m2\repository\io\rest-assured\json-path\5.5.0\json-path-5.5.0.jar;C:\Users\gigam\.m2\repository\org\apache\groovy\groovy-json\4.0.22\groovy-json-4.0.22.jar;C:\Users\gigam\.m2\repository\io\rest-assured\rest-assured-common\5.5.0\rest-assured-common-5.5.0.jar;C:\Users\gigam\.m2\repository\io\rest-assured\xml-path\5.5.0\xml-path-5.5.0.jar;C:\Users\gigam\.m2\repository\io\rest-assured\json-schema-validator\5.5.0\json-schema-validator-5.5.0.jar;C:\Users\gigam\.m2\repository\com\github\java-json-tools\json-schema-validator\2.2.14\json-schema-validator-2.2.14.jar;C:\Users\gigam\.m2\repository\com\github\java-json-tools\jackson-coreutils-equivalence\1.0\jackson-coreutils-equivalence-1.0.jar;C:\Users\gigam\.m2\repository\com\github\java-json-tools\jackson-coreutils\2.0\jackson-coreutils-2.0.jar;C:\Users\gigam\.m2\repository\com\github\java-json-tools\msg-simple\1.2\msg-simple-1.2.jar;C:\Users\gigam\.m2\repository\com\github\java-json-tools\btf\1.3\btf-1.3.jar;C:\Users\gigam\.m2\repository\com\github\java-json-tools\json-schema-core\1.2.14\json-schema-core-1.2.14.jar;C:\Users\gigam\.m2\repository\com\github\java-json-tools\uri-template\0.10\uri-template-0.10.jar;C:\Users\gigam\.m2\repository\org\mozilla\rhino\1.7.7.2\rhino-1.7.7.2.jar;C:\Users\gigam\.m2\repository\com\sun\mail\mailapi\1.6.2\mailapi-1.6.2.jar;C:\Users\gigam\.m2\repository\joda-time\joda-time\2.10.5\joda-time-2.10.5.jar;C:\Users\gigam\.m2\repository\com\googlecode\libphonenumber\libphonenumber\8.11.1\libphonenumber-8.11.1.jar;C:\Users\gigam\.m2\repository\net\sf\jopt-simple\jopt-simple\5.0.4\jopt-simple-5.0.4.jar;C:\Users\gigam\.m2\repository\com\google\guava\guava\33.2.1-jre\guava-33.2.1-jre.jar;C:\Users\gigam\.m2\repository\com\google\guava\failureaccess\1.0.2\failureaccess-1.0.2.jar;C:\Users\gigam\.m2\repository\com\google\guava\listenablefuture\9999.0-empty-to-avoid-conflict-with-guava\listenablefuture-9999.0-empty-to-avoid-conflict-with-guava.jar;C:\Users\gigam\.m2\repository\com\google\errorprone\error_prone_annotations\2.26.1\error_prone_annotations-2.26.1.jar;C:\Users\gigam\.m2\repository\com\google\j2objc\j2objc-annotations\3.0.0\j2objc-annotations-3.0.0.jar;C:\Users\gigam\.m2\repository\io\qameta\allure\allure-testng\2.29.0\allure-testng-2.29.0.jar;C:\Users\gigam\.m2\repository\io\qameta\allure\allure-java-commons\2.29.0\allure-java-commons-2.29.0.jar;C:\Users\gigam\.m2\repository\io\qameta\allure\allure-model\2.29.0\allure-model-2.29.0.jar;C:\Users\gigam\.m2\repository\io\qameta\allure\allure-test-filter\2.29.0\allure-test-filter-2.29.0.jar;C:\Users\gigam\.m2\repository\io\qameta\allure\allure-rest-assured\2.29.0\allure-rest-assured-2.29.0.jar;C:\Users\gigam\.m2\repository\io\qameta\allure\allure-attachments\2.29.0\allure-attachments-2.29.0.jar;C:\Users\gigam\.m2\repository\org\freemarker\freemarker\2.3.33\freemarker-2.3.33.jar;C:\Users\gigam\.m2\repository\org\projectlombok\lombok\1.18.40\lombok-1.18.40.jar;C:\Users\gigam\.m2\repository\org\slf4j\slf4j-api\2.0.16\slf4j-api-2.0.16.jar;C:\Users\gigam\.m2\repository\ch\qos\logback\logback-classic\1.5.12\logback-classic-1.5.12.jar;C:\Users\gigam\.m2\repository\ch\qos\logback\logback-core\1.5.12\logback-core-1.5.12.jar;C:\Users\gigam\.m2\repository\com\fasterxml\jackson\dataformat\jackson-dataformat-yaml\2.18.2\jackson-dataformat-yaml-2.18.2.jar;C:\Users\gigam\.m2\repository\org\yaml\snakeyaml\2.3\snakeyaml-2.3.jar;C:\Users\gigam\.m2\repository\com\fasterxml\jackson\core\jackson-databind\2.18.2\jackson-databind-2.18.2.jar;C:\Users\gigam\.m2\repository\com\fasterxml\jackson\core\jackson-core\2.18.2\jackson-core-2.18.2.jar;C:\Users\gigam\.m2\repository\com\fasterxml\jackson\core\jackson-annotations\2.18.2\jackson-annotations-2.18.2.jar;C:\Users\gigam\.m2\repository\com\fasterxml\jackson\datatype\jackson-datatype-jsr310\2.18.2\jackson-datatype-jsr310-2.18.2.jar;C:\Users\gigam\.m2\repository\com\github\javafaker\javafaker\1.0.2\javafaker-1.0.2.jar;C:\Users\gigam\.m2\repository\org\yaml\snakeyaml\1.23\snakeyaml-1.23-android.jar;C:\Users\gigam\.m2\repository\com\github\mifmif\generex\1.0.2\generex-1.0.2.jar;C:\Users\gigam\.m2\repository\dk\brics\automaton\automaton\1.11-8\automaton-1.11-8.jar;C:\Users\gigam\.m2\repository\org\aeonbits\owner\owner\1.0.12\owner-1.0.12.jar;C:\Users\gigam\.m2\repository\org\assertj\assertj-core\3.27.6\assertj-core-3.27.6.jar;C:\Users\gigam\.m2\repository\net\bytebuddy\byte-buddy\1.17.7\byte-buddy-1.17.7.jar;C:\Users\gigam\.m2\repository\org\apache\pdfbox\pdfbox\3.0.8\pdfbox-3.0.8.jar;C:\Users\gigam\.m2\repository\org\apache\pdfbox\pdfbox-io\3.0.8\pdfbox-io-3.0.8.jar;C:\Users\gigam\.m2\repository\org\apache\pdfbox\fontbox\3.0.8\fontbox-3.0.8.jar;C:\Users\gigam\.m2\repository\commons-logging\commons-logging\1.4.0\commons-logging-1.4.0.jar;C:\Users\gigam\.m2\repository\commons-io\commons-io\2.17.0\commons-io-2.17.0.jar;C:\Users\gigam\.m2\repository\org\apache\poi\poi-ooxml\5.4.0\poi-ooxml-5.4.0.jar;C:\Users\gigam\.m2\repository\org\apache\poi\poi\5.4.0\poi-5.4.0.jar;C:\Users\gigam\.m2\repository\org\apache\commons\commons-math3\3.6.1\commons-math3-3.6.1.jar;C:\Users\gigam\.m2\repository\com\zaxxer\SparseBitSet\1.3\SparseBitSet-1.3.jar;C:\Users\gigam\.m2\repository\org\apache\poi\poi-ooxml-lite\5.4.0\poi-ooxml-lite-5.4.0.jar;C:\Users\gigam\.m2\repository\org\apache\xmlbeans\xmlbeans\5.3.0\xmlbeans-5.3.0.jar;C:\Users\gigam\.m2\repository\org\apache\commons\commons-compress\1.27.1\commons-compress-1.27.1.jar;C:\Users\gigam\.m2\repository\com\github\virtuald\curvesapi\1.08\curvesapi-1.08.jar;C:\Users\gigam\.m2\repository\org\apache\logging\log4j\log4j-api\2.24.3\log4j-api-2.24.3.jar;C:\Users\gigam\.m2\repository\org\apache\commons\commons-collections4\4.4\commons-collections4-4.4.jar;C:\Users\gigam\.m2\repository\com\auth0\java-jwt\4.4.0\java-jwt-4.4.0.jar;C:\Users\gigam\.m2\repository\org\springframework\security\spring-security-core\6.4.1\spring-security-core-6.4.1.jar;C:\Users\gigam\.m2\repository\org\springframework\security\spring-security-crypto\6.4.1\spring-security-crypto-6.4.1.jar;C:\Users\gigam\.m2\repository\org\springframework\spring-aop\6.2.0\spring-aop-6.2.0.jar;C:\Users\gigam\.m2\repository\org\springframework\spring-beans\6.2.0\spring-beans-6.2.0.jar;C:\Users\gigam\.m2\repository\org\springframework\spring-context\6.2.0\spring-context-6.2.0.jar;C:\Users\gigam\.m2\repository\org\springframework\spring-core\6.2.0\spring-core-6.2.0.jar;C:\Users\gigam\.m2\repository\org\springframework\spring-jcl\6.2.0\spring-jcl-6.2.0.jar;C:\Users\gigam\.m2\repository\org\springframework\spring-expression\6.2.0\spring-expression-6.2.0.jar;C:\Users\gigam\.m2\repository\io\micrometer\micrometer-observation\1.14.1\micrometer-observation-1.14.1.jar;C:\Users\gigam\.m2\repository\io\micrometer\micrometer-commons\1.14.1\micrometer-commons-1.14.1.jar;C:\Users\gigam\.m2\repository\org\springframework\security\spring-security-web\6.4.1\spring-security-web-6.4.1.jar;C:\Users\gigam\.m2\repository\org\springframework\spring-web\6.2.0\spring-web-6.2.0.jar;C:\Users\gigam\.m2\repository\org\springframework\security\spring-security-oauth2-core\6.4.1\spring-security-oauth2-core-6.4.1.jar;C:\Users\gigam\.m2\repository\org\springframework\security\spring-security-oauth2-client\6.4.1\spring-security-oauth2-client-6.4.1.jar;C:\Users\gigam\.m2\repository\com\nimbusds\oauth2-oidc-sdk\9.43.4\oauth2-oidc-sdk-9.43.4.jar;C:\Users\gigam\.m2\repository\com\github\stephenc\jcip\jcip-annotations\1.0-1\jcip-annotations-1.0-1.jar;C:\Users\gigam\.m2\repository\com\nimbusds\content-type\2.2\content-type-2.2.jar;C:\Users\gigam\.m2\repository\net\minidev\json-smart\2.4.10\json-smart-2.4.10.jar;C:\Users\gigam\.m2\repository\net\minidev\accessors-smart\2.4.9\accessors-smart-2.4.9.jar;C:\Users\gigam\.m2\repository\org\ow2\asm\asm\9.3\asm-9.3.jar;C:\Users\gigam\.m2\repository\com\nimbusds\lang-tag\1.7\lang-tag-1.7.jar;C:\Users\gigam\.m2\repository\com\nimbusds\nimbus-jose-jwt\9.37.3\nimbus-jose-jwt-9.37.3.jar;C:\Users\gigam\.m2\repository\org\postgresql\postgresql\42.7.4\postgresql-42.7.4.jar;C:\Users\gigam\.m2\repository\org\checkerframework\checker-qual\3.42.0\checker-qual-3.42.0.jar;C:\Users\gigam\.m2\repository\org\testcontainers\testcontainers\1.20.4\testcontainers-1.20.4.jar;C:\Users\gigam\.m2\repository\junit\junit\4.13.2\junit-4.13.2.jar;C:\Users\gigam\.m2\repository\org\hamcrest\hamcrest-core\1.3\hamcrest-core-1.3.jar;C:\Users\gigam\.m2\repository\org\rnorth\duct-tape\duct-tape\1.0.8\duct-tape-1.0.8.jar;C:\Users\gigam\.m2\repository\org\jetbrains\annotations\17.0.0\annotations-17.0.0.jar;C:\Users\gigam\.m2\repository\com\github\docker-java\docker-java-api\3.4.0\docker-java-api-3.4.0.jar;C:\Users\gigam\.m2\repository\com\github\docker-java\docker-java-transport-zerodep\3.4.0\docker-java-transport-zerodep-3.4.0.jar;C:\Users\gigam\.m2\repository\com\github\docker-java\docker-java-transport\3.4.0\docker-java-transport-3.4.0.jar;C:\Users\gigam\.m2\repository\net\java\dev\jna\jna\5.13.0\jna-5.13.0.jar;C:\Users\gigam\.m2\repository\org\testcontainers\postgresql\1.20.4\postgresql-1.20.4.jar;C:\Users\gigam\.m2\repository\org\testcontainers\jdbc\1.20.4\jdbc-1.20.4.jar;C:\Users\gigam\.m2\repository\org\testcontainers\database-commons\1.20.4\database-commons-1.20.4.jar;C:\Users\gigam\.m2\repository\com\google\apis\google-api-services-sheets\v4-rev20220927-2.0.0\google-api-services-sheets-v4-rev20220927-2.0.0.jar;C:\Users\gigam\.m2\repository\com\google\auth\google-auth-library-oauth2-http\1.19.0\google-auth-library-oauth2-http-1.19.0.jar;C:\Users\gigam\.m2\repository\com\google\auto\value\auto-value-annotations\1.10.1\auto-value-annotations-1.10.1.jar;C:\Users\gigam\.m2\repository\com\google\code\findbugs\jsr305\3.0.2\jsr305-3.0.2.jar;C:\Users\gigam\.m2\repository\com\google\auth\google-auth-library-credentials\1.19.0\google-auth-library-credentials-1.19.0.jar;C:\Users\gigam\.m2\repository\com\google\http-client\google-http-client\1.42.3\google-http-client-1.42.3.jar;C:\Users\gigam\.m2\repository\io\opencensus\opencensus-api\0.31.1\opencensus-api-0.31.1.jar;C:\Users\gigam\.m2\repository\io\grpc\grpc-context\1.27.2\grpc-context-1.27.2.jar;C:\Users\gigam\.m2\repository\io\opencensus\opencensus-contrib-http-util\0.31.1\opencensus-contrib-http-util-0.31.1.jar;C:\Users\gigam\.m2\repository\com\google\http-client\google-http-client-gson\1.43.3\google-http-client-gson-1.43.3.jar;C:\Users\gigam\.m2\repository\com\google\api-client\google-api-client\2.2.0\google-api-client-2.2.0.jar;C:\Users\gigam\.m2\repository\commons-codec\commons-codec\1.15\commons-codec-1.15.jar;C:\Users\gigam\.m2\repository\com\google\oauth-client\google-oauth-client\1.34.1\google-oauth-client-1.34.1.jar;C:\Users\gigam\.m2\repository\com\google\http-client\google-http-client-apache-v2\1.42.3\google-http-client-apache-v2-1.42.3.jar;C:\Users\gigam\.m2\repository\org\apache\httpcomponents\httpcore\4.4.16\httpcore-4.4.16.jar;C:\Users\gigam\.m2\repository\com\google\code\gson\gson\2.8.9\gson-2.8.9.jar;C:\Users\gigam\.m2\repository\org\apache\commons\commons-lang3\3.12.0\commons-lang3-3.12.0.jar;C:\Users\gigam\.m2\repository\com\microsoft\playwright\playwright\1.50.0\playwright-1.50.0.jar;C:\Users\gigam\.m2\repository\org\opentest4j\opentest4j\1.3.0\opentest4j-1.3.0.jar;C:\Users\gigam\.m2\repository\com\microsoft\playwright\driver\1.50.0\driver-1.50.0.jar;C:\Users\gigam\.m2\repository\com\microsoft\playwright\driver-bundle\1.50.0\driver-bundle-1.50.0.jar;C:\Users\gigam\.m2\repository\com\github\mwiede\jsch\0.2.20\jsch-0.2.20.jar;"/>
+    <property name="sun.cpu.endian" value="little"/>
+    <property name="allure.results.directory" value="C:\Users\gigam\IdeaProjects\erp-auto-test\docs\audits\2026-12-16\equipment-assignment-history-r1/framework-final-r2/allure"/>
+    <property name="user.home" value="C:\Users\gigam"/>
+    <property name="user.language" value="uk"/>
+    <property name="sun.stderr.encoding" value="UTF-8"/>
+    <property name="java.specification.vendor" value="Oracle Corporation"/>
+    <property name="java.version.date" value="2025-10-21"/>
+    <property name="java.home" value="C:\Users\gigam\.jdks\openjdk-25.0.1"/>
+    <property name="file.separator" value="\"/>
+    <property name="basedir" value="C:\Users\gigam\IdeaProjects\erp-auto-test"/>
+    <property name="java.vm.compressedOopsMode" value="Zero based"/>
+    <property name="sun.stdout.encoding" value="UTF-8"/>
+    <property name="line.separator" value="&#10;"/>
+    <property name="bot.oauth.client.id" value="inventory-bot"/>
+    <property name="java.vm.specification.vendor" value="Oracle Corporation"/>
+    <property name="java.specification.name" value="Java Platform API Specification"/>
+    <property name="tcm.base.url" value="https://tcm.lab"/>
+    <property name="TCM_AI_TOKEN" value="94193c431620b4cd5b0e9ef6cae0815a9fc885c6b7430470"/>
+    <property name="surefire.real.class.path" value="C:\Users\gigam\AppData\Local\Temp\surefire15822209934820868087\surefirebooter-20261216110507580_3.jar"/>
+    <property name="user.script" value=""/>
+    <property name="sun.management.compiler" value="HotSpot 64-Bit Tiered Compilers"/>
+    <property name="java.runtime.version" value="25.0.1+8-27"/>
+    <property name="user.name" value="gigam"/>
+    <property name="stdout.encoding" value="UTF-8"/>
+    <property name="path.separator" value=";"/>
+    <property name="os.version" value="10.0"/>
+    <property name="java.runtime.name" value="OpenJDK Runtime Environment"/>
+    <property name="file.encoding" value="UTF-8"/>
+    <property name="project.build.sourceEncoding" value="UTF-8"/>
+    <property name="java.vm.name" value="OpenJDK 64-Bit Server VM"/>
+    <property name="localRepository" value="C:\Users\gigam\.m2\repository"/>
+    <property name="java.vendor.url.bug" value="https://bugreport.java.com/bugreport/"/>
+    <property name="java.io.tmpdir" value="C:\Users\gigam\AppData\Local\Temp\"/>
+    <property name="user.admin.username" value="admin"/>
+    <property name="java.version" value="25.0.1"/>
+    <property name="user.dir" value="C:\Users\gigam\IdeaProjects\erp-auto-test"/>
+    <property name="os.arch" value="amd64"/>
+    <property name="java.vm.specification.name" value="Java Virtual Machine Specification"/>
+    <property name="env" value="dev"/>
+    <property name="sun.os.patch.level" value=""/>
+    <property name="console.encoding" value="UTF-8"/>
+    <property name="native.encoding" value="Cp1251"/>
+    <property name="java.library.path" value="C:\Users\gigam\.jdks\openjdk-25.0.1\bin;C:\WINDOWS\Sun\Java\bin;C:\WINDOWS\system32;C:\WINDOWS;C:\Program Files\WindowsApps\OpenAI.CodexPrimaryRuntime.v26-1123-915-0_26.1123.915.0_x64__3k8sg7r9htsxt\dependencies\native\powershell;C:\Users\gigam\.codex\tmp\arg0-windows\codex-arg002XscP;C:\Program Files\WindowsApps\OpenAI.CodexPrimaryRuntime.v26-1123-915-0_26.1123.915.0_x64__3k8sg7r9htsxt\dependencies\native\powershell;C:\Program Files\WindowsApps\OpenAI.CodexPrimaryRuntime.v26-1123-915-0_26.1123.915.0_x64__3k8sg7r9htsxt\dependencies\native\libheif\libheif\bin;C:\Program Files\WindowsApps\OpenAI.CodexPrimaryRuntime.v26-1123-915-0_26.1123.915.0_x64__3k8sg7r9htsxt\dependencies\native\jxrlib\jxrlib\bin;C:\Program Files\WindowsApps\OpenAI.CodexPrimaryRuntime.v26-1123-915-0_26.1123.915.0_x64__3k8sg7r9htsxt\dependencies\native\poppler\Library\bin;C:\Program Files\WindowsApps\OpenAI.CodexPrimaryRuntime.v26-1123-915-0_26.1123.915.0_x64__3k8sg7r9htsxt\dependencies\native\tectonic;C:\Program Files\WindowsApps\OpenAI.CodexPrimaryRuntime.v26-1123-915-0_26.1123.915.0_x64__3k8sg7r9htsxt\dependencies\bin\override;C:\Python314\Scripts\;C:\Python314\;C:\WINDOWS\system32;C:\WINDOWS;C:\WINDOWS\System32\Wbem;C:\WINDOWS\System32\WindowsPowerShell\v1.0\;C:\WINDOWS\System32\OpenSSH\;C:\Program Files\Git\cmd;C:\Program Files\WireGuard\;C:\Program Files\nodejs\;C:\ProgramData\chocolatey\bin;C:\Program Files\PuTTY\;C:\Users\gigam\.jdks\openjdk-25.0.1\bin;C:\Program Files\JetBrains\IntelliJ IDEA 2025.3\plugins\maven\lib\maven3\bin;C:\Program Files\GitHub CLI\;C:\Program Files\Docker\Docker\resources\bin;c:\Users\gigam\AppData\Local\Programs\cursor\resources\app\codeBin;C:\Users\gigam\AppData\Local\Microsoft\WindowsApps;C:\Program Files\JetBrains\IntelliJ IDEA 2025.3\bin;C:\Users\gigam\AppData\Roaming\npm;C:\Program Files\WindowsApps\OpenAI.CodexPrimaryRuntime.v26-1123-915-0_26.1123.915.0_x64__3k8sg7r9htsxt\dependencies\bin\fallback;C:\Program Files\WindowsApps\OpenAI.CodexPrimaryRuntime.v26-1123-915-0_26.1123.915.0_x64__3k8sg7r9htsxt\dependencies\node\bin;C:\Program Files\WindowsApps\OpenAI.CodexPrimaryRuntime.v26-1123-915-0_26.1123.915.0_x64__3k8sg7r9htsxt\dependencies\native\git\cmd;C:\Program Files\WindowsApps\OpenAI.Codex_26.1212.2500.0_x64__2p2nqsd0c76g0\app\resources;."/>
+    <property name="suite" value="framework"/>
+    <property name="java.vm.info" value="mixed mode, sharing"/>
+    <property name="stderr.encoding" value="UTF-8"/>
+    <property name="java.vendor" value="Oracle Corporation"/>
+    <property name="java.vm.version" value="25.0.1+8-27"/>
+    <property name="stdin.encoding" value="Cp1251"/>
+    <property name="sun.io.unicode.encoding" value="UnicodeLittle"/>
+    <property name="java.class.version" value="69.0"/>
+  </properties>
+  <testcase name="concurrentAppendsProduceCompleteRecords" classname="com.erp.tests.framework.TcmResultOutboxTest" time="0.789">
+    <system-out><![CDATA[Standard Commons Logging discovery in action with spring-jcl: please remove commons-logging.jar from classpath in order to avoid potential conflicts
+2026-12-16T09:05:14.163359800Z main ERROR Log4j API could not find a logging provider.
+11:05:14.562 [main] INFO  com.erp.utils.config.ConfigProvider - Loading configuration for environment: dev
+11:05:14.576 [main] INFO  com.erp.utils.config.DotEnvLoader - Loaded 5 entries from C:\Users\gigam\IdeaProjects\erp-auto-test\.env.dev
+11:05:14.673 [main] INFO  com.erp.utils.config.ConfigProvider - ✅ Configuration loaded successfully
+11:05:14.701 [main] INFO  com.erp.utils.config.ConfigProvider - Base URL (frontend): https://dev.cukerochka.sbs
+11:05:14.702 [main] INFO  com.erp.utils.config.ConfigProvider - Backend URL (API): https://dev.cukerochka.sbs/server
+11:05:14.704 [main] INFO  com.erp.utils.config.ConfigProvider - Keycloak URL: http://localhost:8090
+11:05:14.705 [main] INFO  com.erp.utils.config.ConfigProvider - Auth Username: vector
+11:05:14.706 [main] INFO  com.erp.utils.config.ConfigProvider - Bot OAuth: tokenUrl=https://auth.dev.faita.army/realms/cukerochka/protocol/openid-connect/token, clientId=inventory-bot, secretConfigured=true
+]]></system-out>
+  </testcase>
+  <testcase name="defaultPathsAreIsolatedByRunId" classname="com.erp.tests.framework.TcmResultOutboxTest" time="0.017"/>
+  <testcase name="deliveryMarkerBelongsToItsRun" classname="com.erp.tests.framework.TcmResultOutboxTest" time="0.032"/>
+  <testcase name="filtersForeignAndLegacyResultsWhenAnExplicitPathIsReused" classname="com.erp.tests.framework.TcmResultOutboxTest" time="0.021"/>
+  <testcase name="roundTripsControlCharactersAndRecoversCompleteRecords" classname="com.erp.tests.framework.TcmResultOutboxTest" time="0.024">
+    <system-out><![CDATA[11:05:16.231 [main] WARN  c.erp.utils.helpers.TcmResultOutbox - Ignoring malformed record in TCM outbox C:\Users\gigam\IdeaProjects\erp-auto-test\target\framework-tests\outbox-17219535623762061285\results.jsonl
+]]></system-out>
+  </testcase>
+  <testcase name="runnerCanForwardResultRowsToStrictTcmDto" classname="com.erp.tests.framework.TcmResultOutboxTest" time="0.088"/>
+  <testcase name="allRequestTypesRespectTheConfiguredTimeout[JSON](1)" classname="com.erp.tests.framework.HttpClientInfrastructureTest" time="3.026">
+    <system-out><![CDATA[11:05:16.412 [main] INFO  com.erp.utils.config.ConfigProvider - Loading configuration for environment: framework
+11:05:16.413 [main] INFO  com.erp.utils.config.DotEnvLoader - Loaded 4 entries from C:\Users\gigam\IdeaProjects\erp-auto-test\.env
+11:05:16.416 [main] INFO  com.erp.utils.config.ConfigProvider - ✅ Configuration loaded successfully
+11:05:16.417 [main] INFO  com.erp.utils.config.ConfigProvider - Base URL (frontend): http://127.0.0.1:62191
+11:05:16.418 [main] INFO  com.erp.utils.config.ConfigProvider - Backend URL (API): http://127.0.0.1:62191
+11:05:16.418 [main] INFO  com.erp.utils.config.ConfigProvider - Keycloak URL: http://localhost:8090
+11:05:16.419 [main] INFO  com.erp.utils.config.ConfigProvider - Auth Username: admin
+11:05:16.419 [main] INFO  com.erp.utils.config.ConfigProvider - Bot OAuth: tokenUrl=https://auth.dev.faita.army/realms/cukerochka/protocol/openid-connect/token, clientId=inventory-bot, secretConfigured=true
+11:05:18.398 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - POST http://127.0.0.1:62191/echo
+11:05:19.455 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - POST http://127.0.0.1:62191/slow
+]]></system-out>
+  </testcase>
+  <testcase name="allRequestTypesRespectTheConfiguredTimeout[POST](2)" classname="com.erp.tests.framework.HttpClientInfrastructureTest" time="1.337">
+    <system-out><![CDATA[11:05:19.769 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - POST http://127.0.0.1:62191/echo
+11:05:20.799 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - POST http://127.0.0.1:62191/slow
+]]></system-out>
+  </testcase>
+  <testcase name="allRequestTypesRespectTheConfiguredTimeout[PUT](3)" classname="com.erp.tests.framework.HttpClientInfrastructureTest" time="1.085">
+    <system-out><![CDATA[11:05:20.857 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - PUT http://127.0.0.1:62191/echo
+11:05:21.885 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - PUT http://127.0.0.1:62191/slow
+]]></system-out>
+  </testcase>
+  <testcase name="allRequestTypesRespectTheConfiguredTimeout[FILE](4)" classname="com.erp.tests.framework.HttpClientInfrastructureTest" time="1.059">
+    <system-out><![CDATA[11:05:21.924 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - POST http://127.0.0.1:62191/echo
+11:05:22.944 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - POST http://127.0.0.1:62191/slow
+]]></system-out>
+  </testcase>
+  <testcase name="allRequestTypesRespectTheConfiguredTimeout[JSON_FILE](5)" classname="com.erp.tests.framework.HttpClientInfrastructureTest" time="1.054">
+    <system-out><![CDATA[11:05:22.973 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - POST http://127.0.0.1:62191/echo
+11:05:23.999 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - POST http://127.0.0.1:62191/slow
+]]></system-out>
+  </testcase>
+  <testcase name="enforcesBotGzipLimitOnDecodedBytes" classname="com.erp.tests.framework.HttpClientInfrastructureTest" time="0.067">
+    <system-out><![CDATA[11:05:24.013 [main] INFO  com.erp.utils.config.ConfigProvider - Loading configuration for environment: framework
+11:05:24.015 [main] INFO  com.erp.utils.config.DotEnvLoader - Loaded 0 entries from C:\Users\gigam\IdeaProjects\erp-auto-test\.env
+11:05:24.018 [main] INFO  com.erp.utils.config.ConfigProvider - ✅ Configuration loaded successfully
+11:05:24.018 [main] INFO  com.erp.utils.config.ConfigProvider - Base URL (frontend): http://127.0.0.1:62191
+11:05:24.019 [main] INFO  com.erp.utils.config.ConfigProvider - Backend URL (API): http://127.0.0.1:62191
+11:05:24.020 [main] INFO  com.erp.utils.config.ConfigProvider - Keycloak URL: http://localhost:8090
+11:05:24.021 [main] INFO  com.erp.utils.config.ConfigProvider - Auth Username: admin
+11:05:24.022 [main] INFO  com.erp.utils.config.ConfigProvider - Bot OAuth: tokenUrl=https://auth.dev.faita.army/realms/cukerochka/protocol/openid-connect/token, clientId=inventory-bot, secretConfigured=true
+11:05:24.057 [main] INFO  com.erp.utils.config.ConfigProvider - Loading configuration for environment: framework
+11:05:24.060 [main] INFO  com.erp.utils.config.DotEnvLoader - Loaded 0 entries from C:\Users\gigam\IdeaProjects\erp-auto-test\.env
+11:05:24.064 [main] INFO  com.erp.utils.config.ConfigProvider - ✅ Configuration loaded successfully
+11:05:24.065 [main] INFO  com.erp.utils.config.ConfigProvider - Base URL (frontend): http://127.0.0.1:62191
+11:05:24.067 [main] INFO  com.erp.utils.config.ConfigProvider - Backend URL (API): http://127.0.0.1:62191
+11:05:24.068 [main] INFO  com.erp.utils.config.ConfigProvider - Keycloak URL: http://localhost:8090
+11:05:24.068 [main] INFO  com.erp.utils.config.ConfigProvider - Auth Username: admin
+11:05:24.069 [main] INFO  com.erp.utils.config.ConfigProvider - Bot OAuth: tokenUrl=https://auth.dev.faita.army/realms/cukerochka/protocol/openid-connect/token, clientId=inventory-bot, secretConfigured=true
+]]></system-out>
+  </testcase>
+  <testcase name="masksEscapedJsonAndCaseInsensitiveHeaders" classname="com.erp.tests.framework.HttpClientInfrastructureTest" time="0.007"/>
+  <testcase name="preservesJsonAndMultipartPayloads[JSON](1)" classname="com.erp.tests.framework.HttpClientInfrastructureTest" time="0.044">
+    <system-out><![CDATA[11:05:24.118 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - POST http://127.0.0.1:62191/echo
+]]></system-out>
+  </testcase>
+  <testcase name="preservesJsonAndMultipartPayloads[POST](2)" classname="com.erp.tests.framework.HttpClientInfrastructureTest" time="0.067">
+    <system-out><![CDATA[11:05:24.182 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - POST http://127.0.0.1:62191/echo
+]]></system-out>
+  </testcase>
+  <testcase name="preservesJsonAndMultipartPayloads[PUT](3)" classname="com.erp.tests.framework.HttpClientInfrastructureTest" time="0.047">
+    <system-out><![CDATA[11:05:24.237 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - PUT http://127.0.0.1:62191/echo
+]]></system-out>
+  </testcase>
+  <testcase name="preservesJsonAndMultipartPayloads[FILE](4)" classname="com.erp.tests.framework.HttpClientInfrastructureTest" time="0.04">
+    <system-out><![CDATA[11:05:24.276 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - POST http://127.0.0.1:62191/echo
+]]></system-out>
+  </testcase>
+  <testcase name="preservesJsonAndMultipartPayloads[JSON_FILE](5)" classname="com.erp.tests.framework.HttpClientInfrastructureTest" time="0.043">
+    <system-out><![CDATA[11:05:24.320 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - POST http://127.0.0.1:62191/echo
+]]></system-out>
+  </testcase>
+  <testcase name="preservesRepeatedFilePartsAndUkrainianFilenames" classname="com.erp.tests.framework.HttpClientInfrastructureTest" time="0.085">
+    <system-out><![CDATA[11:05:24.373 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - POST http://127.0.0.1:62191/echo
+11:05:24.405 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - PUT http://127.0.0.1:62191/echo
+]]></system-out>
+  </testcase>
+  <testcase name="readsBotGzipResponseLargerThanTwentyMiB" classname="com.erp.tests.framework.HttpClientInfrastructureTest" time="0.24">
+    <system-out><![CDATA[11:05:24.642 [main] INFO  c.e.api.clients.BotInternalApiClient - GET http://127.0.0.1:62191/bot/large-inventory completed in 81 ms (HTTP 200, 20971521 decoded bytes)
+]]></system-out>
+  </testcase>
+  <testcase name="readsBotRelocationsUsingPagedEndpointContract" classname="com.erp.tests.framework.HttpClientInfrastructureTest" time="1.053">
+    <system-out><![CDATA[11:05:24.657 [main] INFO  c.e.api.clients.BotInternalApiClient - GET http://127.0.0.1:62191/api/v1/internal/relocations completed in 1 ms (HTTP 200, 89 decoded bytes)
+]]></system-out>
+  </testcase>
+  <testcase name="redactsArtifactsAndLogsWithoutChangingTheWire[false](1)" classname="com.erp.tests.framework.HttpClientInfrastructureTest" time="1.35">
+    <system-out><![CDATA[11:05:25.712 [main] INFO  com.erp.utils.config.ConfigProvider - Loading configuration for environment: framework
+11:05:25.713 [main] INFO  com.erp.utils.config.DotEnvLoader - Loaded 0 entries from C:\Users\gigam\IdeaProjects\erp-auto-test\.env
+11:05:25.715 [main] INFO  com.erp.utils.config.ConfigProvider - ✅ Configuration loaded successfully
+11:05:25.715 [main] INFO  com.erp.utils.config.ConfigProvider - Base URL (frontend): http://127.0.0.1:62191
+11:05:25.716 [main] INFO  com.erp.utils.config.ConfigProvider - Backend URL (API): http://127.0.0.1:62191
+11:05:25.716 [main] INFO  com.erp.utils.config.ConfigProvider - Keycloak URL: http://localhost:8090
+11:05:25.716 [main] INFO  com.erp.utils.config.ConfigProvider - Auth Username: admin
+11:05:25.716 [main] INFO  com.erp.utils.config.ConfigProvider - Bot OAuth: tokenUrl=https://auth.dev.faita.army/realms/cukerochka/protocol/openid-connect/token, clientId=inventory-bot, secretConfigured=true
+11:05:25.779 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - POST http://127.0.0.1:62191/echo?access_token=<redacted>
+]]></system-out>
+  </testcase>
+  <testcase name="redactsArtifactsAndLogsWithoutChangingTheWire[true](2)" classname="com.erp.tests.framework.HttpClientInfrastructureTest" time="0.079">
+    <system-out><![CDATA[11:05:27.062 [main] INFO  com.erp.utils.config.ConfigProvider - Loading configuration for environment: framework
+11:05:27.064 [main] INFO  com.erp.utils.config.DotEnvLoader - Loaded 0 entries from C:\Users\gigam\IdeaProjects\erp-auto-test\.env
+11:05:27.068 [main] INFO  com.erp.utils.config.ConfigProvider - ✅ Configuration loaded successfully
+11:05:27.069 [main] INFO  com.erp.utils.config.ConfigProvider - Base URL (frontend): http://127.0.0.1:62191
+11:05:27.069 [main] INFO  com.erp.utils.config.ConfigProvider - Backend URL (API): http://127.0.0.1:62191
+11:05:27.070 [main] INFO  com.erp.utils.config.ConfigProvider - Keycloak URL: http://localhost:8090
+11:05:27.071 [main] INFO  com.erp.utils.config.ConfigProvider - Auth Username: admin
+11:05:27.072 [main] INFO  com.erp.utils.config.ConfigProvider - Bot OAuth: tokenUrl=https://auth.dev.faita.army/realms/cukerochka/protocol/openid-connect/token, clientId=inventory-bot, secretConfigured=true
+11:05:27.112 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - HTTP Request
+Request method:	POST
+Request URI:	http://127.0.0.1:62191/echo?access_token=<redacted>
+Proxy:			<none>
+Request params:	<none>
+Query params:	<none>
+Form params:	<none>
+Path params:	<none>
+Headers:		Accept=application/json, application/javascript, text/javascript, text/json
+				Authorization=<redacted>
+				Content-Type=application/json
+Cookies: <redacted>
+Multiparts:		<none>
+Body:
+{
+    "nested": {
+        "client_secret": "<redacted>"
+    },
+    "value": "kept",
+    "password": "<redacted>"
+}
+
+11:05:27.113 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - HTTP Response
+HTTP/1.1 200 OK
+Date=Wed, 16 Dec 2026 09:05:27 GMT
+Content-type=application/json
+Content-length=56
+Set-cookie=<redacted>
+
+{"access_token":"<redacted>","value":"kept"}
+]]></system-out>
+  </testcase>
+  <testcase name="doesNotRetryFastCallbackRejection" classname="com.erp.tests.framework.LocalParallelOAuthRecoveryTest" time="0.569">
+    <system-out><![CDATA[11:05:27.142 [main] INFO  com.erp.utils.config.ConfigProvider - Loading configuration for environment: dev
+11:05:27.143 [main] INFO  com.erp.utils.config.DotEnvLoader - Loaded 0 entries from C:\Users\gigam\IdeaProjects\erp-auto-test\.env.dev
+11:05:27.147 [main] INFO  com.erp.utils.config.ConfigProvider - ✅ Configuration loaded successfully
+11:05:27.148 [main] INFO  com.erp.utils.config.ConfigProvider - Base URL (frontend): https://dev.cukerochka.sbs
+11:05:27.148 [main] INFO  com.erp.utils.config.ConfigProvider - Backend URL (API): https://dev.cukerochka.sbs/server
+11:05:27.149 [main] INFO  com.erp.utils.config.ConfigProvider - Keycloak URL: http://localhost:8090
+11:05:27.149 [main] INFO  com.erp.utils.config.ConfigProvider - Auth Username: admin
+11:05:27.150 [main] INFO  com.erp.utils.config.ConfigProvider - Bot OAuth: tokenUrl=https://auth.dev.faita.army/realms/cukerochka/protocol/openid-connect/token, clientId=inventory-bot, secretConfigured=true
+11:05:27.160 [main] INFO  com.erp.utils.config.ConfigProvider - Loading configuration for environment: local-parallel
+11:05:27.162 [main] INFO  com.erp.utils.config.DotEnvLoader - Loaded 0 entries from C:\Users\gigam\IdeaProjects\erp-auto-test\.env
+11:05:27.164 [main] INFO  com.erp.utils.config.ConfigProvider - ✅ Configuration loaded successfully
+11:05:27.165 [main] INFO  com.erp.utils.config.ConfigProvider - Base URL (frontend): http://localhost:8080
+11:05:27.166 [main] INFO  com.erp.utils.config.ConfigProvider - Backend URL (API): http://localhost:8080
+11:05:27.166 [main] INFO  com.erp.utils.config.ConfigProvider - Keycloak URL: http://127.0.0.1:62214
+11:05:27.167 [main] INFO  com.erp.utils.config.ConfigProvider - Auth Username: admin
+11:05:27.167 [main] INFO  com.erp.utils.config.ConfigProvider - Bot OAuth: tokenUrl=https://auth.dev.faita.army/realms/cukerochka/protocol/openid-connect/token, clientId=inventory-bot, secretConfigured=true
+11:05:27.171 [main] INFO  com.erp.utils.auth.AuthService - 🔐 AuthService initialized
+11:05:27.171 [main] INFO  com.erp.utils.auth.AuthService - 🚀 Starting NEW browser login flow with redirectUri
+11:05:27.172 [main] INFO  com.erp.utils.auth.AuthService -    Username: test-user
+11:05:27.172 [main] INFO  com.erp.utils.auth.AuthService -    Target URL: http://127.0.0.1:62214/done
+11:05:27.172 [main] INFO  com.erp.utils.auth.AuthService - 📍 Step 1: Accessing login endpoint: http://127.0.0.1:62214/login?redirectUri=http://127.0.0.1:62214/done
+11:05:27.192 [main] INFO  com.erp.utils.auth.AuthService -    ✅ Received redirect to Keycloak
+11:05:27.193 [main] INFO  com.erp.utils.auth.AuthService -    ✅ Got JSESSIONID: initial-...
+11:05:27.193 [main] INFO  com.erp.utils.auth.AuthService - 📍 Step 2: Following redirect to Keycloak: http://127.0.0.1:62214/oauth2/authorization/keycloak
+11:05:27.206 [main] INFO  com.erp.utils.auth.AuthService -    ⚠️ Additional redirect detected: http://127.0.0.1:62214/authorize
+11:05:27.207 [main] INFO  com.erp.utils.auth.AuthService - 📍 Step 3: Loading Keycloak login page
+11:05:27.221 [main] INFO  com.erp.utils.auth.AuthService - 📍 Step 4: Parsing Keycloak login form
+11:05:27.642 [main] INFO  com.erp.utils.auth.AuthService -    ✅ Form action URL: http://127.0.0.1:62214/authenticate
+11:05:27.643 [main] INFO  com.erp.utils.auth.AuthService -    ✅ AUTH_SESSION_ID: keycloak-auth-sessio...
+11:05:27.643 [main] INFO  com.erp.utils.auth.AuthService - 📍 Step 5: Submitting credentials to Keycloak
+11:05:27.677 [main] INFO  com.erp.utils.auth.AuthService -    ✅ Received OAuth callback
+11:05:27.688 [main] INFO  com.erp.utils.auth.AuthService -    ✅ Keycloak cookies: []
+11:05:27.688 [main] INFO  com.erp.utils.auth.AuthService - 📍 Step 6: Executing OAuth callback to backend
+11:05:27.688 [main] INFO  com.erp.utils.auth.AuthService -    Using JSESSIONID: initial-...
+11:05:27.706 [main] INFO  com.erp.utils.auth.AuthService -    Callback response status: 302
+11:05:27.707 [main] INFO  com.erp.utils.auth.AuthService -    Final redirect: /login?error
+11:05:27.707 [main] ERROR com.erp.utils.auth.AuthService - ❌ Backend rejected the OAuth code
+11:05:27.707 [main] ERROR com.erp.utils.auth.AuthService -    Redirect URL: /login?error
+11:05:27.710 [main] INFO  com.erp.utils.config.ConfigProvider - Loading configuration for environment: dev
+11:05:27.711 [main] INFO  com.erp.utils.config.DotEnvLoader - Loaded 0 entries from C:\Users\gigam\IdeaProjects\erp-auto-test\.env.dev
+11:05:27.715 [main] INFO  com.erp.utils.config.ConfigProvider - ✅ Configuration loaded successfully
+11:05:27.716 [main] INFO  com.erp.utils.config.ConfigProvider - Base URL (frontend): https://dev.cukerochka.sbs
+11:05:27.717 [main] INFO  com.erp.utils.config.ConfigProvider - Backend URL (API): https://dev.cukerochka.sbs/server
+11:05:27.717 [main] INFO  com.erp.utils.config.ConfigProvider - Keycloak URL: http://localhost:8090
+11:05:27.718 [main] INFO  com.erp.utils.config.ConfigProvider - Auth Username: admin
+11:05:27.719 [main] INFO  com.erp.utils.config.ConfigProvider - Bot OAuth: tokenUrl=https://auth.dev.faita.army/realms/cukerochka/protocol/openid-connect/token, clientId=inventory-bot, secretConfigured=true
+]]></system-out>
+  </testcase>
+  <testcase name="doesNotRetrySlowCallbackRejectionOutsideLocalParallelProfile" classname="com.erp.tests.framework.LocalParallelOAuthRecoveryTest" time="5.341">
+    <system-out><![CDATA[11:05:27.730 [main] INFO  com.erp.utils.config.ConfigProvider - Loading configuration for environment: framework
+11:05:27.731 [main] INFO  com.erp.utils.config.DotEnvLoader - Loaded 0 entries from C:\Users\gigam\IdeaProjects\erp-auto-test\.env
+11:05:27.735 [main] INFO  com.erp.utils.config.ConfigProvider - ✅ Configuration loaded successfully
+11:05:27.736 [main] INFO  com.erp.utils.config.ConfigProvider - Base URL (frontend): http://localhost:8080
+11:05:27.736 [main] INFO  com.erp.utils.config.ConfigProvider - Backend URL (API): http://localhost:8080
+11:05:27.737 [main] INFO  com.erp.utils.config.ConfigProvider - Keycloak URL: http://127.0.0.1:62220
+11:05:27.737 [main] INFO  com.erp.utils.config.ConfigProvider - Auth Username: admin
+11:05:27.738 [main] INFO  com.erp.utils.config.ConfigProvider - Bot OAuth: tokenUrl=https://auth.dev.faita.army/realms/cukerochka/protocol/openid-connect/token, clientId=inventory-bot, secretConfigured=true
+11:05:27.739 [main] INFO  com.erp.utils.auth.AuthService - 🔐 AuthService initialized
+11:05:27.740 [main] INFO  com.erp.utils.auth.AuthService - 🚀 Starting NEW browser login flow with redirectUri
+11:05:27.741 [main] INFO  com.erp.utils.auth.AuthService -    Username: test-user
+11:05:27.742 [main] INFO  com.erp.utils.auth.AuthService -    Target URL: http://127.0.0.1:62220/done
+11:05:27.742 [main] INFO  com.erp.utils.auth.AuthService - 📍 Step 1: Accessing login endpoint: http://127.0.0.1:62220/login?redirectUri=http://127.0.0.1:62220/done
+11:05:27.759 [main] INFO  com.erp.utils.auth.AuthService -    ✅ Received redirect to Keycloak
+11:05:27.760 [main] INFO  com.erp.utils.auth.AuthService -    ✅ Got JSESSIONID: initial-...
+11:05:27.760 [main] INFO  com.erp.utils.auth.AuthService - 📍 Step 2: Following redirect to Keycloak: http://127.0.0.1:62220/oauth2/authorization/keycloak
+11:05:27.774 [main] INFO  com.erp.utils.auth.AuthService -    ⚠️ Additional redirect detected: http://127.0.0.1:62220/authorize
+11:05:27.774 [main] INFO  com.erp.utils.auth.AuthService - 📍 Step 3: Loading Keycloak login page
+11:05:27.786 [main] INFO  com.erp.utils.auth.AuthService - 📍 Step 4: Parsing Keycloak login form
+11:05:27.830 [main] INFO  com.erp.utils.auth.AuthService -    ✅ Form action URL: http://127.0.0.1:62220/authenticate
+11:05:27.830 [main] INFO  com.erp.utils.auth.AuthService -    ✅ AUTH_SESSION_ID: keycloak-auth-sessio...
+11:05:27.830 [main] INFO  com.erp.utils.auth.AuthService - 📍 Step 5: Submitting credentials to Keycloak
+11:05:27.843 [main] INFO  com.erp.utils.auth.AuthService -    ✅ Received OAuth callback
+11:05:27.843 [main] INFO  com.erp.utils.auth.AuthService -    ✅ Keycloak cookies: []
+11:05:27.843 [main] INFO  com.erp.utils.auth.AuthService - 📍 Step 6: Executing OAuth callback to backend
+11:05:27.843 [main] INFO  com.erp.utils.auth.AuthService -    Using JSESSIONID: initial-...
+11:05:33.057 [main] INFO  com.erp.utils.auth.AuthService -    Callback response status: 302
+11:05:33.057 [main] INFO  com.erp.utils.auth.AuthService -    Final redirect: /login?error
+11:05:33.057 [main] ERROR com.erp.utils.auth.AuthService - ❌ Backend rejected the OAuth code
+11:05:33.057 [main] ERROR com.erp.utils.auth.AuthService -    Redirect URL: /login?error
+11:05:33.057 [main] INFO  com.erp.utils.config.ConfigProvider - Loading configuration for environment: dev
+11:05:33.058 [main] INFO  com.erp.utils.config.DotEnvLoader - Loaded 0 entries from C:\Users\gigam\IdeaProjects\erp-auto-test\.env.dev
+11:05:33.060 [main] INFO  com.erp.utils.config.ConfigProvider - ✅ Configuration loaded successfully
+11:05:33.060 [main] INFO  com.erp.utils.config.ConfigProvider - Base URL (frontend): https://dev.cukerochka.sbs
+11:05:33.060 [main] INFO  com.erp.utils.config.ConfigProvider - Backend URL (API): https://dev.cukerochka.sbs/server
+11:05:33.060 [main] INFO  com.erp.utils.config.ConfigProvider - Keycloak URL: http://localhost:8090
+11:05:33.060 [main] INFO  com.erp.utils.config.ConfigProvider - Auth Username: admin
+11:05:33.060 [main] INFO  com.erp.utils.config.ConfigProvider - Bot OAuth: tokenUrl=https://auth.dev.faita.army/realms/cukerochka/protocol/openid-connect/token, clientId=inventory-bot, secretConfigured=true
+]]></system-out>
+  </testcase>
+  <testcase name="preservesOAuthErrorWhenSecondCallbackAlsoFails" classname="com.erp.tests.framework.LocalParallelOAuthRecoveryTest" time="11.091">
+    <system-out><![CDATA[11:05:33.069 [main] INFO  com.erp.utils.config.ConfigProvider - Loading configuration for environment: local-parallel
+11:05:33.070 [main] INFO  com.erp.utils.config.DotEnvLoader - Loaded 0 entries from C:\Users\gigam\IdeaProjects\erp-auto-test\.env
+11:05:33.072 [main] INFO  com.erp.utils.config.ConfigProvider - ✅ Configuration loaded successfully
+11:05:33.072 [main] INFO  com.erp.utils.config.ConfigProvider - Base URL (frontend): http://localhost:8080
+11:05:33.073 [main] INFO  com.erp.utils.config.ConfigProvider - Backend URL (API): http://localhost:8080
+11:05:33.073 [main] INFO  com.erp.utils.config.ConfigProvider - Keycloak URL: http://127.0.0.1:62228
+11:05:33.073 [main] INFO  com.erp.utils.config.ConfigProvider - Auth Username: admin
+11:05:33.073 [main] INFO  com.erp.utils.config.ConfigProvider - Bot OAuth: tokenUrl=https://auth.dev.faita.army/realms/cukerochka/protocol/openid-connect/token, clientId=inventory-bot, secretConfigured=true
+11:05:33.074 [main] INFO  com.erp.utils.auth.AuthService - 🔐 AuthService initialized
+11:05:33.074 [main] INFO  com.erp.utils.auth.AuthService - 🚀 Starting NEW browser login flow with redirectUri
+11:05:33.074 [main] INFO  com.erp.utils.auth.AuthService -    Username: test-user
+11:05:33.074 [main] INFO  com.erp.utils.auth.AuthService -    Target URL: http://127.0.0.1:62228/done
+11:05:33.075 [main] INFO  com.erp.utils.auth.AuthService - 📍 Step 1: Accessing login endpoint: http://127.0.0.1:62228/login?redirectUri=http://127.0.0.1:62228/done
+11:05:33.082 [main] INFO  com.erp.utils.auth.AuthService -    ✅ Received redirect to Keycloak
+11:05:33.082 [main] INFO  com.erp.utils.auth.AuthService -    ✅ Got JSESSIONID: initial-...
+11:05:33.082 [main] INFO  com.erp.utils.auth.AuthService - 📍 Step 2: Following redirect to Keycloak: http://127.0.0.1:62228/oauth2/authorization/keycloak
+11:05:33.089 [main] INFO  com.erp.utils.auth.AuthService -    ⚠️ Additional redirect detected: http://127.0.0.1:62228/authorize
+11:05:33.089 [main] INFO  com.erp.utils.auth.AuthService - 📍 Step 3: Loading Keycloak login page
+11:05:33.098 [main] INFO  com.erp.utils.auth.AuthService - 📍 Step 4: Parsing Keycloak login form
+11:05:33.129 [main] INFO  com.erp.utils.auth.AuthService -    ✅ Form action URL: http://127.0.0.1:62228/authenticate
+11:05:33.130 [main] INFO  com.erp.utils.auth.AuthService -    ✅ AUTH_SESSION_ID: keycloak-auth-sessio...
+11:05:33.130 [main] INFO  com.erp.utils.auth.AuthService - 📍 Step 5: Submitting credentials to Keycloak
+11:05:33.138 [main] INFO  com.erp.utils.auth.AuthService -    ✅ Received OAuth callback
+11:05:33.139 [main] INFO  com.erp.utils.auth.AuthService -    ✅ Keycloak cookies: []
+11:05:33.139 [main] INFO  com.erp.utils.auth.AuthService - 📍 Step 6: Executing OAuth callback to backend
+11:05:33.139 [main] INFO  com.erp.utils.auth.AuthService -    Using JSESSIONID: initial-...
+11:05:38.349 [main] INFO  com.erp.utils.auth.AuthService -    Callback response status: 302
+11:05:38.349 [main] INFO  com.erp.utils.auth.AuthService -    Final redirect: /login?error
+11:05:38.349 [main] ERROR com.erp.utils.auth.AuthService - ❌ Backend rejected the OAuth code
+11:05:38.349 [main] ERROR com.erp.utils.auth.AuthService -    Redirect URL: /login?error
+11:05:38.852 [main] WARN  com.erp.utils.auth.AuthService - Local OAuth login timed out or returned a slow callback error; retrying once with a fresh session
+11:05:38.852 [main] INFO  com.erp.utils.auth.AuthService - 🚀 Starting NEW browser login flow with redirectUri
+11:05:38.852 [main] INFO  com.erp.utils.auth.AuthService -    Username: test-user
+11:05:38.852 [main] INFO  com.erp.utils.auth.AuthService -    Target URL: http://127.0.0.1:62228/done
+11:05:38.852 [main] INFO  com.erp.utils.auth.AuthService - 📍 Step 1: Accessing login endpoint: http://127.0.0.1:62228/login?redirectUri=http://127.0.0.1:62228/done
+11:05:38.861 [main] INFO  com.erp.utils.auth.AuthService -    ✅ Received redirect to Keycloak
+11:05:38.861 [main] INFO  com.erp.utils.auth.AuthService -    ✅ Got JSESSIONID: initial-...
+11:05:38.862 [main] INFO  com.erp.utils.auth.AuthService - 📍 Step 2: Following redirect to Keycloak: http://127.0.0.1:62228/oauth2/authorization/keycloak
+11:05:38.871 [main] INFO  com.erp.utils.auth.AuthService -    ⚠️ Additional redirect detected: http://127.0.0.1:62228/authorize
+11:05:38.871 [main] INFO  com.erp.utils.auth.AuthService - 📍 Step 3: Loading Keycloak login page
+11:05:38.879 [main] INFO  com.erp.utils.auth.AuthService - 📍 Step 4: Parsing Keycloak login form
+11:05:38.911 [main] INFO  com.erp.utils.auth.AuthService -    ✅ Form action URL: http://127.0.0.1:62228/authenticate
+11:05:38.912 [main] INFO  com.erp.utils.auth.AuthService -    ✅ AUTH_SESSION_ID: keycloak-auth-sessio...
+11:05:38.912 [main] INFO  com.erp.utils.auth.AuthService - 📍 Step 5: Submitting credentials to Keycloak
+11:05:38.922 [main] INFO  com.erp.utils.auth.AuthService -    ✅ Received OAuth callback
+11:05:38.922 [main] INFO  com.erp.utils.auth.AuthService -    ✅ Keycloak cookies: []
+11:05:38.922 [main] INFO  com.erp.utils.auth.AuthService - 📍 Step 6: Executing OAuth callback to backend
+11:05:38.923 [main] INFO  com.erp.utils.auth.AuthService -    Using JSESSIONID: initial-...
+11:05:44.135 [main] INFO  com.erp.utils.auth.AuthService -    Callback response status: 302
+11:05:44.136 [main] INFO  com.erp.utils.auth.AuthService -    Final redirect: /login?error
+11:05:44.137 [main] ERROR com.erp.utils.auth.AuthService - ❌ Backend rejected the OAuth code
+11:05:44.137 [main] ERROR com.erp.utils.auth.AuthService -    Redirect URL: /login?error
+11:05:44.137 [main] INFO  com.erp.utils.config.ConfigProvider - Loading configuration for environment: dev
+11:05:44.139 [main] INFO  com.erp.utils.config.DotEnvLoader - Loaded 0 entries from C:\Users\gigam\IdeaProjects\erp-auto-test\.env.dev
+11:05:44.143 [main] INFO  com.erp.utils.config.ConfigProvider - ✅ Configuration loaded successfully
+11:05:44.144 [main] INFO  com.erp.utils.config.ConfigProvider - Base URL (frontend): https://dev.cukerochka.sbs
+11:05:44.145 [main] INFO  com.erp.utils.config.ConfigProvider - Backend URL (API): https://dev.cukerochka.sbs/server
+11:05:44.146 [main] INFO  com.erp.utils.config.ConfigProvider - Keycloak URL: http://localhost:8090
+11:05:44.146 [main] INFO  com.erp.utils.config.ConfigProvider - Auth Username: admin
+11:05:44.148 [main] INFO  com.erp.utils.config.ConfigProvider - Bot OAuth: tokenUrl=https://auth.dev.faita.army/realms/cukerochka/protocol/openid-connect/token, clientId=inventory-bot, secretConfigured=true
+]]></system-out>
+  </testcase>
+  <testcase name="restartsLocalAuthorizationWithNewCookiesAndCodeAfterSlowCallbackError" classname="com.erp.tests.framework.LocalParallelOAuthRecoveryTest" time="5.887">
+    <system-out><![CDATA[11:05:44.165 [main] INFO  com.erp.utils.config.ConfigProvider - Loading configuration for environment: local-parallel
+11:05:44.166 [main] INFO  com.erp.utils.config.DotEnvLoader - Loaded 0 entries from C:\Users\gigam\IdeaProjects\erp-auto-test\.env
+11:05:44.168 [main] INFO  com.erp.utils.config.ConfigProvider - ✅ Configuration loaded successfully
+11:05:44.169 [main] INFO  com.erp.utils.config.ConfigProvider - Base URL (frontend): http://localhost:8080
+11:05:44.169 [main] INFO  com.erp.utils.config.ConfigProvider - Backend URL (API): http://localhost:8080
+11:05:44.169 [main] INFO  com.erp.utils.config.ConfigProvider - Keycloak URL: http://127.0.0.1:62244
+11:05:44.170 [main] INFO  com.erp.utils.config.ConfigProvider - Auth Username: admin
+11:05:44.170 [main] INFO  com.erp.utils.config.ConfigProvider - Bot OAuth: tokenUrl=https://auth.dev.faita.army/realms/cukerochka/protocol/openid-connect/token, clientId=inventory-bot, secretConfigured=true
+11:05:44.171 [main] INFO  com.erp.utils.auth.AuthService - 🔐 AuthService initialized
+11:05:44.171 [main] INFO  com.erp.utils.auth.AuthService - 🚀 Starting NEW browser login flow with redirectUri
+11:05:44.171 [main] INFO  com.erp.utils.auth.AuthService -    Username: test-user
+11:05:44.171 [main] INFO  com.erp.utils.auth.AuthService -    Target URL: http://127.0.0.1:62244/done
+11:05:44.171 [main] INFO  com.erp.utils.auth.AuthService - 📍 Step 1: Accessing login endpoint: http://127.0.0.1:62244/login?redirectUri=http://127.0.0.1:62244/done
+11:05:44.183 [main] INFO  com.erp.utils.auth.AuthService -    ✅ Received redirect to Keycloak
+11:05:44.183 [main] INFO  com.erp.utils.auth.AuthService -    ✅ Got JSESSIONID: initial-...
+11:05:44.183 [main] INFO  com.erp.utils.auth.AuthService - 📍 Step 2: Following redirect to Keycloak: http://127.0.0.1:62244/oauth2/authorization/keycloak
+11:05:44.195 [main] INFO  com.erp.utils.auth.AuthService -    ⚠️ Additional redirect detected: http://127.0.0.1:62244/authorize
+11:05:44.195 [main] INFO  com.erp.utils.auth.AuthService - 📍 Step 3: Loading Keycloak login page
+11:05:44.204 [main] INFO  com.erp.utils.auth.AuthService - 📍 Step 4: Parsing Keycloak login form
+11:05:44.236 [main] INFO  com.erp.utils.auth.AuthService -    ✅ Form action URL: http://127.0.0.1:62244/authenticate
+11:05:44.236 [main] INFO  com.erp.utils.auth.AuthService -    ✅ AUTH_SESSION_ID: keycloak-auth-sessio...
+11:05:44.237 [main] INFO  com.erp.utils.auth.AuthService - 📍 Step 5: Submitting credentials to Keycloak
+11:05:44.247 [main] INFO  com.erp.utils.auth.AuthService -    ✅ Received OAuth callback
+11:05:44.247 [main] INFO  com.erp.utils.auth.AuthService -    ✅ Keycloak cookies: []
+11:05:44.247 [main] INFO  com.erp.utils.auth.AuthService - 📍 Step 6: Executing OAuth callback to backend
+11:05:44.247 [main] INFO  com.erp.utils.auth.AuthService -    Using JSESSIONID: initial-...
+11:05:49.456 [main] INFO  com.erp.utils.auth.AuthService -    Callback response status: 302
+11:05:49.456 [main] INFO  com.erp.utils.auth.AuthService -    Final redirect: /login?error
+11:05:49.456 [main] ERROR com.erp.utils.auth.AuthService - ❌ Backend rejected the OAuth code
+11:05:49.456 [main] ERROR com.erp.utils.auth.AuthService -    Redirect URL: /login?error
+11:05:49.956 [main] WARN  com.erp.utils.auth.AuthService - Local OAuth login timed out or returned a slow callback error; retrying once with a fresh session
+11:05:49.956 [main] INFO  com.erp.utils.auth.AuthService - 🚀 Starting NEW browser login flow with redirectUri
+11:05:49.956 [main] INFO  com.erp.utils.auth.AuthService -    Username: test-user
+11:05:49.956 [main] INFO  com.erp.utils.auth.AuthService -    Target URL: http://127.0.0.1:62244/done
+11:05:49.956 [main] INFO  com.erp.utils.auth.AuthService - 📍 Step 1: Accessing login endpoint: http://127.0.0.1:62244/login?redirectUri=http://127.0.0.1:62244/done
+11:05:49.963 [main] INFO  com.erp.utils.auth.AuthService -    ✅ Received redirect to Keycloak
+11:05:49.963 [main] INFO  com.erp.utils.auth.AuthService -    ✅ Got JSESSIONID: initial-...
+11:05:49.963 [main] INFO  com.erp.utils.auth.AuthService - 📍 Step 2: Following redirect to Keycloak: http://127.0.0.1:62244/oauth2/authorization/keycloak
+11:05:49.970 [main] INFO  com.erp.utils.auth.AuthService -    ⚠️ Additional redirect detected: http://127.0.0.1:62244/authorize
+11:05:49.970 [main] INFO  com.erp.utils.auth.AuthService - 📍 Step 3: Loading Keycloak login page
+11:05:49.975 [main] INFO  com.erp.utils.auth.AuthService - 📍 Step 4: Parsing Keycloak login form
+11:05:50.001 [main] INFO  com.erp.utils.auth.AuthService -    ✅ Form action URL: http://127.0.0.1:62244/authenticate
+11:05:50.002 [main] INFO  com.erp.utils.auth.AuthService -    ✅ AUTH_SESSION_ID: keycloak-auth-sessio...
+11:05:50.002 [main] INFO  com.erp.utils.auth.AuthService - 📍 Step 5: Submitting credentials to Keycloak
+11:05:50.010 [main] INFO  com.erp.utils.auth.AuthService -    ✅ Received OAuth callback
+11:05:50.010 [main] INFO  com.erp.utils.auth.AuthService -    ✅ Keycloak cookies: []
+11:05:50.011 [main] INFO  com.erp.utils.auth.AuthService - 📍 Step 6: Executing OAuth callback to backend
+11:05:50.011 [main] INFO  com.erp.utils.auth.AuthService -    Using JSESSIONID: initial-...
+11:05:50.018 [main] INFO  com.erp.utils.auth.AuthService -    Callback response status: 302
+11:05:50.018 [main] INFO  com.erp.utils.auth.AuthService -    Final redirect: http://127.0.0.1:62244/done
+11:05:50.019 [main] INFO  com.erp.utils.auth.AuthService - 📍 Step 7: Following final redirect to target: http://127.0.0.1:62244/done
+11:05:50.027 [main] INFO  com.erp.utils.auth.AuthService -    Final response status: 200
+11:05:50.028 [main] INFO  com.erp.utils.auth.AuthService - ✅ Browser session established successfully
+11:05:50.028 [main] INFO  com.erp.utils.auth.AuthService -    Final cookies: [JSESSIONID]
+11:05:50.028 [main] INFO  com.erp.utils.auth.AuthService -    JSESSIONID: verified...
+11:05:50.034 [main] INFO  com.erp.utils.config.ConfigProvider - Loading configuration for environment: dev
+11:05:50.035 [main] INFO  com.erp.utils.config.DotEnvLoader - Loaded 0 entries from C:\Users\gigam\IdeaProjects\erp-auto-test\.env.dev
+11:05:50.038 [main] INFO  com.erp.utils.config.ConfigProvider - ✅ Configuration loaded successfully
+11:05:50.039 [main] INFO  com.erp.utils.config.ConfigProvider - Base URL (frontend): https://dev.cukerochka.sbs
+11:05:50.039 [main] INFO  com.erp.utils.config.ConfigProvider - Backend URL (API): https://dev.cukerochka.sbs/server
+11:05:50.039 [main] INFO  com.erp.utils.config.ConfigProvider - Keycloak URL: http://localhost:8090
+11:05:50.039 [main] INFO  com.erp.utils.config.ConfigProvider - Auth Username: admin
+11:05:50.039 [main] INFO  com.erp.utils.config.ConfigProvider - Bot OAuth: tokenUrl=https://auth.dev.faita.army/realms/cukerochka/protocol/openid-connect/token, clientId=inventory-bot, secretConfigured=true
+]]></system-out>
+  </testcase>
+  <testcase name="businessUnitOwnerNeedsNoAdditionalGrant" classname="com.erp.tests.framework.BusinessRoleCatalogTest" time="0.13"/>
+  <testcase name="catalogDefinesEveryBusinessRole" classname="com.erp.tests.framework.BusinessRoleCatalogTest" time="0.012"/>
+  <testcase name="orderAdminMappingUsesExactDevRoleName" classname="com.erp.tests.framework.BusinessRoleCatalogTest" time="0.003"/>
+  <testcase name="productionGroupDirectorUsesExactRole" classname="com.erp.tests.framework.BusinessRoleCatalogTest" time="0.003"/>
+  <testcase name="projectOwnerMappingUsesGranularPermissions" classname="com.erp.tests.framework.BusinessRoleCatalogTest" time="0.005"/>
+  <testcase name="regularActorsReceiveLocationHeadBeforeAdditionalRoles" classname="com.erp.tests.framework.BusinessRoleCatalogTest" time="0.004"/>
+  <testcase name="resourceViewerMappingUsesGlobalTrackerRoleOnly" classname="com.erp.tests.framework.BusinessRoleCatalogTest" time="0.004"/>
+  <testcase name="testCaseMetadataCarriesBusinessRoles" classname="com.erp.tests.framework.BusinessRoleCatalogTest" time="0.016"/>
+  <testcase name="unitKomirnikMappingIsCentralized" classname="com.erp.tests.framework.BusinessRoleCatalogTest" time="0.014"/>
+  <testcase name="aggregatePermissionsUseGrantScopeToSeparateFullAndReadOnlyLocations" classname="com.erp.tests.framework.UserMeResponsePermissionTest" time="0.012"/>
+  <testcase name="explicitLocationGrantIsAuthoritativeWhenAllowedStorageIdsLagsBehind" classname="com.erp.tests.framework.UserMeResponsePermissionTest" time="0.004"/>
+  <testcase name="legacyPerLocationPermissionsRemainSupported" classname="com.erp.tests.framework.UserMeResponsePermissionTest" time="0.004"/>
+  <testcase name="battalionParentPoolUsesGeneratedLocations" classname="com.erp.tests.framework.LocationProfileCatalogTest" time="0.041"/>
+  <testcase name="battalionUnitProfileDefinesLocationWithoutMilitaryType" classname="com.erp.tests.framework.LocationProfileCatalogTest" time="0.015"/>
+  <testcase name="tsukProfilesUseSharedParentPool" classname="com.erp.tests.framework.LocationProfileCatalogTest" time="0.004"/>
+  <testcase name="emptyNewSuiteDoesNotImportOldPass[org.testng.TestRunner@7e4d93e7](1)" classname="com.erp.tests.framework.TcmReportListenerTest" time="0.012">
+    <system-out><![CDATA[11:05:50.334 [main] INFO  com.erp.utils.config.ConfigProvider - Loading configuration for environment: framework
+11:05:50.335 [main] INFO  com.erp.utils.config.DotEnvLoader - Loaded 0 entries from C:\Users\gigam\IdeaProjects\erp-auto-test\.env
+11:05:50.337 [main] INFO  com.erp.utils.config.ConfigProvider - ✅ Configuration loaded successfully
+11:05:50.337 [main] INFO  com.erp.utils.config.ConfigProvider - Base URL (frontend): http://localhost:8080
+11:05:50.337 [main] INFO  com.erp.utils.config.ConfigProvider - Backend URL (API): http://localhost:8080
+11:05:50.337 [main] INFO  com.erp.utils.config.ConfigProvider - Keycloak URL: http://localhost:8090
+11:05:50.337 [main] INFO  com.erp.utils.config.ConfigProvider - Auth Username: admin
+11:05:50.338 [main] INFO  com.erp.utils.config.ConfigProvider - Bot OAuth: tokenUrl=https://auth.dev.faita.army/realms/cukerochka/protocol/openid-connect/token, clientId=inventory-bot, secretConfigured=true
+11:05:50.348 [main] INFO  com.erp.listeners.TcmReportListener - TCM listener initialized for suite: Framework infrastructure remoteRunId=suite-a0f5a5c5-cc32-49d4-90da-59d13a8197a6 (outbox=C:\Users\gigam\IdeaProjects\erp-auto-test\target\framework-tests\listener-7444942260050242591\results.jsonl)
+11:05:50.351 [main] INFO  com.erp.listeners.TcmReportListener - No test results to send to TCM
+]]></system-out>
+  </testcase>
+  <testcase name="preservesExplicitRunnerId[org.testng.TestRunner@7e4d93e7](1)" classname="com.erp.tests.framework.TcmReportListenerTest" time="0.063">
+    <system-out><![CDATA[11:05:50.356 [main] INFO  com.erp.listeners.TcmReportListener - TCM listener initialized for suite: Framework infrastructure remoteRunId=runner-invocation (outbox=C:\Users\gigam\IdeaProjects\erp-auto-test\target\framework-tests\listener-7444942260050242591\results.jsonl)
+11:05:50.414 [main] INFO  com.erp.listeners.TcmReportListener - TCM import complete: runId=1, matched=1, skippedManual=0, unmatched=[]
+]]></system-out>
+  </testcase>
+  <testcase name="scopedEmptySuiteStillFailsEvenWithForeignOutbox[org.testng.TestRunner@7e4d93e7](1)" classname="com.erp.tests.framework.TcmReportListenerTest" time="0.008">
+    <system-out><![CDATA[11:05:50.421 [main] INFO  com.erp.listeners.TcmReportListener - TCM listener initialized for suite: Framework infrastructure remoteRunId=suite-8abbaa56-79e0-4d75-b766-7a9cda5962d0 (outbox=C:\Users\gigam\IdeaProjects\erp-auto-test\target\framework-tests\listener-7444942260050242591\results.jsonl)
+]]></system-out>
+  </testcase>
+  <testcase name="sequentialSuitesUseDistinctIdsAndOnlyCurrentResults[org.testng.TestRunner@7e4d93e7](1)" classname="com.erp.tests.framework.TcmReportListenerTest" time="0.042">
+    <system-out><![CDATA[11:05:50.428 [main] INFO  com.erp.listeners.TcmReportListener - TCM listener initialized for suite: Framework infrastructure remoteRunId=suite-b0ac9ff1-43a9-45f1-874c-3ccd58fa11b9 (outbox=C:\Users\gigam\IdeaProjects\erp-auto-test\target\framework-tests\listener-7444942260050242591\results.jsonl)
+11:05:50.447 [main] INFO  com.erp.listeners.TcmReportListener - TCM import complete: runId=1, matched=1, skippedManual=0, unmatched=[]
+11:05:50.449 [main] INFO  com.erp.listeners.TcmReportListener - TCM listener initialized for suite: Framework infrastructure remoteRunId=suite-108eb8a6-f0b8-4f86-aa21-ae0911917389 (outbox=C:\Users\gigam\IdeaProjects\erp-auto-test\target\framework-tests\listener-7444942260050242591\results.jsonl)
+11:05:50.464 [main] INFO  com.erp.listeners.TcmReportListener - TCM import complete: runId=1, matched=1, skippedManual=0, unmatched=[]
+]]></system-out>
+  </testcase>
+  <testcase name="cleanupCannotClaimAnExistingStorageOrTouchItsStock" classname="com.erp.tests.framework.CleanupIsolationTest" time="0.032">
+    <system-out><![CDATA[11:05:50.468 [main] INFO  com.erp.utils.config.ConfigProvider - Loading configuration for environment: dev
+11:05:50.469 [main] INFO  com.erp.utils.config.DotEnvLoader - Loaded 0 entries from C:\Users\gigam\IdeaProjects\erp-auto-test\.env.dev
+11:05:50.471 [main] INFO  com.erp.utils.config.ConfigProvider - ✅ Configuration loaded successfully
+11:05:50.471 [main] INFO  com.erp.utils.config.ConfigProvider - Base URL (frontend): https://dev.cukerochka.sbs
+11:05:50.472 [main] INFO  com.erp.utils.config.ConfigProvider - Backend URL (API): https://dev.cukerochka.sbs/server
+11:05:50.472 [main] INFO  com.erp.utils.config.ConfigProvider - Keycloak URL: http://localhost:8090
+11:05:50.472 [main] INFO  com.erp.utils.config.ConfigProvider - Auth Username: admin
+11:05:50.472 [main] INFO  com.erp.utils.config.ConfigProvider - Bot OAuth: tokenUrl=https://auth.dev.faita.army/realms/cukerochka/protocol/openid-connect/token, clientId=inventory-bot, secretConfigured=true
+11:05:50.499 [main] WARN  com.erp.fixtures.StorageFixture - Refusing cleanup of storage 999: not created by this suite
+]]></system-out>
+  </testcase>
+  <testcase name="concurrentRegistrationsAreRetainedAndMalformedCreatesCannotClaimOwnership" classname="com.erp.tests.framework.CleanupIsolationTest" time="0.436">
+    <system-out><![CDATA[11:05:50.915 [main] WARN  c.erp.fixtures.TestArtifactRegistry - Cleanup cannot track POST /api/v1/storages [CREATE_STORAGE] → StorageResponse: successful create returned an unreadable id
+11:05:50.934 [main] WARN  c.erp.fixtures.TestArtifactRegistry - Cleanup cannot track POST /api/v1/storages [CREATE_STORAGE] → StorageResponse: successful create returned an unreadable id
+]]></system-out>
+  </testcase>
+  <testcase name="holdCleanupSkipsForeignOrdersAndFindsOwnedOrdersBeyondFirstPage" classname="com.erp.tests.framework.CleanupIsolationTest" time="0.225">
+    <system-out><![CDATA[11:05:51.156 [main] INFO  com.erp.fixtures.OrderFixture - Cancelled open order 71 (state=null, storage=999) to clear holds
+]]></system-out>
+  </testcase>
+  <testcase name="onlySuccessfulCreatesConferOwnershipAcrossExecutors" classname="com.erp.tests.framework.CleanupIsolationTest" time="0.032"/>
+  <testcase name="overriddenAfterMethodDefersFailedArchivesUntilTheClassRetry" classname="com.erp.tests.framework.CleanupIsolationTest" time="0.108">
+    <system-out><![CDATA[11:05:51.264 [main] WARN  com.erp.fixtures.StorageFixture - Cleanup: failed to archive test storage id=72; retained for retry
+11:05:51.264 [main] WARN  com.erp.fixtures.StorageFixture - Cleanup: failed to archive test storage id=71; retained for retry
+11:05:51.301 [main] WARN  com.erp.fixtures.StorageFixture - Cleanup: failed to archive test storage id=71; retained for retry
+]]></system-out>
+  </testcase>
+  <testcase name="prefixPurgeCannotDeleteOtherRunsIdenticallyNamedRegions" classname="com.erp.tests.framework.CleanupIsolationTest" time="0.043">
+    <system-out><![CDATA[11:05:51.347 [main] INFO  c.erp.fixtures.StorageRegionFixture - Purge: deleted 1 regions by name prefix
+]]></system-out>
+  </testcase>
+  <testcase name="queryParameterExecutionAlsoTracksSuccessfulCreates" classname="com.erp.tests.framework.CleanupIsolationTest" time="0.021"/>
+  <testcase name="rawDeleteAndUnarchiveUpdatePendingCleanupWithoutLosingOwnership" classname="com.erp.tests.framework.CleanupIsolationTest" time="0.025"/>
+  <testcase name="regionCleanupRetainsFailuresAndDoesNotNeedCatalogSearch" classname="com.erp.tests.framework.CleanupIsolationTest" time="0.04">
+    <system-out><![CDATA[11:05:51.422 [main] WARN  c.erp.fixtures.StorageRegionFixture - Cleanup: delete region 71 returned HTTP 500; retained for retry
+]]></system-out>
+  </testcase>
+  <testcase name="storageSweepUsesRegisteredIdsAndRetriesFailures" classname="com.erp.tests.framework.CleanupIsolationTest" time="0.025"/>
+  <testcase name="trackedCleanupArchivesChildBeforeItsParent" classname="com.erp.tests.framework.CleanupIsolationTest" time="0.052"/>
+  <testcase name="visibilityPurgeLeavesForeignMembershipsAndGrantsUntouched" classname="com.erp.tests.framework.CleanupIsolationTest" time="0.1">
+    <system-out><![CDATA[11:05:51.575 [main] INFO  c.erp.fixtures.StorageRegionFixture - Purge: removed viewer 999 from region 71
+11:05:51.597 [main] INFO  c.erp.fixtures.StorageRegionFixture - Purge: probing 1 storages for explicit grants to viewer 999
+11:05:51.601 [main] INFO  c.erp.fixtures.StorageRegionFixture - Purge: revoked explicit grant visible=71 viewer=999
+11:05:51.619 [main] WARN  c.erp.fixtures.StorageRegionFixture - Purge: viewer 999 still sees 2 entries in /names: [71, 72]
+]]></system-out>
+  </testcase>
+  <testcase name="explicitActorBindingSurvives401WithoutProvisioningDefaultUsers" classname="com.erp.tests.framework.RuntimeTestDataTest" time="0.019">
+    <system-out><![CDATA[11:05:51.629 [main] INFO  com.erp.utils.auth.AuthService - 🔐 AuthService initialized
+11:05:51.631 [main] INFO  com.erp.api.clients.ApiExecutor - 🔐 Binding role DYNAMIC_LOCATION_OWNER to Keycloak user created-actor
+11:05:51.633 [main] WARN  com.erp.api.clients.ApiExecutor - ⚠️ DYNAMIC_LOCATION_OWNER returned 401 — re-login and retry once
+11:05:51.633 [main] INFO  com.erp.api.clients.ApiExecutor - 🔐 Authenticating and caching session for: DYNAMIC_LOCATION_OWNER (created-actor)
+11:05:51.634 [main] INFO  com.erp.api.clients.ApiExecutor - 🔐 Restored the default actor for role DYNAMIC_LOCATION_OWNER
+]]></system-out>
+  </testcase>
+  <testcase name="failedCreationIsNotCachedAsAUsableIdentity" classname="com.erp.tests.framework.RuntimeTestDataTest" time="0.009"/>
+  <testcase name="legacyOverridesCannotSelectStandUsersOrLocations" classname="com.erp.tests.framework.RuntimeTestDataTest" time="0.018">
+    <system-out><![CDATA[11:05:51.679 [main] INFO  com.erp.utils.config.ConfigProvider - Loading configuration for environment: dev
+11:05:51.680 [main] INFO  com.erp.utils.config.DotEnvLoader - Loaded 0 entries from C:\Users\gigam\IdeaProjects\erp-auto-test\.env.dev
+11:05:51.683 [main] INFO  com.erp.utils.config.ConfigProvider - ✅ Configuration loaded successfully
+11:05:51.683 [main] INFO  com.erp.utils.config.ConfigProvider - Base URL (frontend): https://dev.cukerochka.sbs
+11:05:51.683 [main] INFO  com.erp.utils.config.ConfigProvider - Backend URL (API): https://dev.cukerochka.sbs/server
+11:05:51.683 [main] INFO  com.erp.utils.config.ConfigProvider - Keycloak URL: http://localhost:8090
+11:05:51.684 [main] INFO  com.erp.utils.config.ConfigProvider - Auth Username: admin
+11:05:51.684 [main] INFO  com.erp.utils.config.ConfigProvider - Bot OAuth: tokenUrl=https://auth.dev.faita.army/realms/cukerochka/protocol/openid-connect/token, clientId=inventory-bot, secretConfigured=true
+11:05:51.686 [main] INFO  com.erp.utils.config.ConfigProvider - Loading configuration for environment: dev
+11:05:51.687 [main] INFO  com.erp.utils.config.DotEnvLoader - Loaded 0 entries from C:\Users\gigam\IdeaProjects\erp-auto-test\.env.dev
+11:05:51.690 [main] INFO  com.erp.utils.config.ConfigProvider - ✅ Configuration loaded successfully
+11:05:51.690 [main] INFO  com.erp.utils.config.ConfigProvider - Base URL (frontend): https://dev.cukerochka.sbs
+11:05:51.690 [main] INFO  com.erp.utils.config.ConfigProvider - Backend URL (API): https://dev.cukerochka.sbs/server
+11:05:51.690 [main] INFO  com.erp.utils.config.ConfigProvider - Keycloak URL: http://localhost:8090
+11:05:51.691 [main] INFO  com.erp.utils.config.ConfigProvider - Auth Username: admin
+11:05:51.691 [main] INFO  com.erp.utils.config.ConfigProvider - Bot OAuth: tokenUrl=https://auth.dev.faita.army/realms/cukerochka/protocol/openid-connect/token, clientId=inventory-bot, secretConfigured=true
+]]></system-out>
+  </testcase>
+  <testcase name="locationProvisioningUsesAdminResponsesAndTracksEveryCreatedLocation" classname="com.erp.tests.framework.RuntimeTestDataTest" time="1.426">
+    <system-out><![CDATA[11:05:51.781 [main] INFO  com.erp.fixtures.BaseFixture - ✅ Create storage successful (Status: 200)
+11:05:51.812 [main] INFO  com.erp.fixtures.BaseFixture - ✅ Create storage successful (Status: 200)
+11:05:52.089 [main] INFO  com.erp.fixtures.BaseFixture - ✅ Create storage successful (Status: 200)
+11:05:52.118 [main] INFO  com.erp.fixtures.BaseFixture - ✅ Create storage successful (Status: 200)
+11:05:52.158 [main] INFO  com.erp.fixtures.BaseFixture - ✅ Create storage successful (Status: 200)
+11:05:52.214 [main] INFO  com.erp.fixtures.BaseFixture - ✅ GET storage inventory successful (Status: 200)
+11:05:53.015 [main] INFO  com.erp.fixtures.BaseFixture - ✅ GET storage inventory successful (Status: 200)
+11:05:53.043 [main] INFO  com.erp.fixtures.BaseFixture - ✅ GET storage inventory successful (Status: 200)
+11:05:53.070 [main] INFO  com.erp.fixtures.BaseFixture - ✅ GET storage inventory successful (Status: 200)
+11:05:53.096 [main] INFO  com.erp.fixtures.BaseFixture - ✅ GET storage inventory successful (Status: 200)
+]]></system-out>
+  </testcase>
+  <testcase name="missingSetupFailsBeforeAnyStandFallback" classname="com.erp.tests.framework.RuntimeTestDataTest" time="0.008"/>
+  <testcase name="newSuiteDoesNotReusePreviousUsersOrLocationIds" classname="com.erp.tests.framework.RuntimeTestDataTest" time="0.004"/>
+  <testcase name="packagedProfilesContainOnlyAdminApplicationCredentials" classname="com.erp.tests.framework.RuntimeTestDataTest" time="0.009"/>
+  <testcase name="repeatedAndConcurrentAccessCreatesOneIdentityPerSlot" classname="com.erp.tests.framework.RuntimeTestDataTest" time="0.006"/>
+  <testcase name="connectionFailureKeepsItsOriginalCause" classname="com.erp.tests.framework.IntegrationPrerequisitesTest" time="0.007"/>
+  <testcase name="enabledHealthyIntegrationRuns" classname="com.erp.tests.framework.IntegrationPrerequisitesTest" time="0.007"/>
+  <testcase name="enabledIntegrationFailuresNeverBecomeSkips[403, {}](1)" classname="com.erp.tests.framework.IntegrationPrerequisitesTest" time="0.011"/>
+  <testcase name="enabledIntegrationFailuresNeverBecomeSkips[404, {}](2)" classname="com.erp.tests.framework.IntegrationPrerequisitesTest" time="0.005"/>
+  <testcase name="enabledIntegrationFailuresNeverBecomeSkips[500, {}](3)" classname="com.erp.tests.framework.IntegrationPrerequisitesTest" time="0.005"/>
+  <testcase name="enabledIntegrationFailuresNeverBecomeSkips[201, {}](4)" classname="com.erp.tests.framework.IntegrationPrerequisitesTest" time="0.005"/>
+  <testcase name="enabledIntegrationFailuresNeverBecomeSkips[200, &lt;html&gt;login&lt;/html&gt;](5)" classname="com.erp.tests.framework.IntegrationPrerequisitesTest" time="0.005"/>
+  <testcase name="enabledIntegrationFailuresNeverBecomeSkips[200, not json](6)" classname="com.erp.tests.framework.IntegrationPrerequisitesTest" time="0.004"/>
+  <testcase name="enabledIntegrationFailuresNeverBecomeSkips[200, ](7)" classname="com.erp.tests.framework.IntegrationPrerequisitesTest" time="0.006"/>
+  <testcase name="explicitlyDisabledIntegrationDoesNotProbe" classname="com.erp.tests.framework.IntegrationPrerequisitesTest" time="0.005"/>
+  <testcase name="htmlLoginPageIsAFailureForEveryJsonConsumer" classname="com.erp.tests.framework.IntegrationPrerequisitesTest" time="0.003"/>
+  <testcase name="mapsContainerEnvironmentWithoutOverridingCliProperties" classname="com.erp.utils.config.DotEnvLoaderTest" time="0.004"/>
+  <testcase name="allRunnableErpTestsAreRegisteredInRegressionSuite" classname="com.erp.tests.framework.RegressionSuiteCompletenessTest" time="0.276"/>
+  <testcase name="createForExplicitLocationEnablesAndBindsOnlyThatLocation" classname="com.erp.tests.framework.TechMapUpdateContractTest" time="0.15">
+    <system-out><![CDATA[11:05:53.636 [main] INFO  com.erp.fixtures.BaseFixture - ✅ Update tech map mode for storage 19 successful (Status: 200)
+11:05:53.643 [main] INFO  com.erp.fixtures.BaseFixture - ✅ Create tech map successful (Status: 200)
+]]></system-out>
+  </testcase>
+  <testcase name="createWithoutLocationsBindsRuntimePrimaryAndPreservesCallerRequest" classname="com.erp.tests.framework.TechMapUpdateContractTest" time="0.02">
+    <system-out><![CDATA[11:05:53.678 [main] INFO  com.erp.fixtures.BaseFixture - ✅ Update tech map mode for storage 7 successful (Status: 200)
+11:05:53.682 [main] INFO  com.erp.fixtures.BaseFixture - ✅ Create tech map successful (Status: 200)
+]]></system-out>
+  </testcase>
+  <testcase name="editSnapshotRetainsIndependentWeightSpecsWithoutMutatingReadback" classname="com.erp.tests.framework.TechMapUpdateContractTest" time="0.069"/>
+  <testcase name="formPayloadOmitsDatabaseRowIdsAndKeepsBusinessValues" classname="com.erp.tests.framework.TechMapUpdateContractTest" time="0.021"/>
+  <testcase name="mapRequestsSerializeUsageWithoutInventoryFields" classname="com.erp.tests.framework.TechMapUpdateContractTest" time="0.012"/>
+  <testcase name="mutationStillRejectsBrokenBusinessFields[resourceId](1)" classname="com.erp.tests.framework.TechMapUpdateContractTest" time="0.169">
+    <system-out><![CDATA[11:05:53.965 [main] ERROR com.erp.validators.SchemaRegistry - ❌ Schema validation failed for PUT /api/v1/technological-maps/{id} [UPDATE_TECH_MAP_NAME] → TechnologicalMapResponse: 1 expectation failed.
+Response body doesn't match expectation.
+Expected: The content to match the given JSON schema.
+error: instance type (null) does not match any allowed primitive type (allowed: ["integer"])
+    level: "error"
+    schema: {"loadingURI":"file:/C:/Users/gigam/IdeaProjects/erp-auto-test/target/test-classes/schemas/technological-maps/technological-map-update-response-schema.json#","pointer":"/definitions/resourceReference/properties/id"}
+    instance: {"pointer":"/groups/0/alternativeResources/0/resource/id"}
+    domain: "validation"
+    keyword: "type"
+    found: "null"
+    expected: ["integer"]
+
+  Actual: {"id":9,"name":"map","type":"PRODUCTION","version":2,"groupId":"e614e4ed-3826-4e31-8931-a0c8682acd6a","dateTime":"2026-10-27T08:00:00Z","storages":[{"id":7,"name":"location"}],"input":[{"resource":{"id":1,"name":null,"unit":null},"amount":1}],"output":[{"resource":{"id":2,"name":null,"unit":null},"amount":1}],"groups":[{"id":4,"name":"alternatives","alternativeResources":[{"id":5,"resource":{"id":null,"name":null,"unit":null},"amount":2,"isDefault":true}]}]}
+
+]]></system-out>
+  </testcase>
+  <testcase name="mutationStillRejectsBrokenBusinessFields[amount](2)" classname="com.erp.tests.framework.TechMapUpdateContractTest" time="0.03">
+    <system-out><![CDATA[11:05:53.996 [main] ERROR com.erp.validators.SchemaRegistry - ❌ Schema validation failed for PUT /api/v1/technological-maps/{id} [UPDATE_TECH_MAP_NAME] → TechnologicalMapResponse: 1 expectation failed.
+Response body doesn't match expectation.
+Expected: The content to match the given JSON schema.
+error: instance type (string) does not match any allowed primitive type (allowed: ["integer","number"])
+    level: "error"
+    schema: {"loadingURI":"file:/C:/Users/gigam/IdeaProjects/erp-auto-test/target/test-classes/schemas/technological-maps/technological-map-update-response-schema.json#","pointer":"/definitions/usage/properties/amount"}
+    instance: {"pointer":"/output/0/amount"}
+    domain: "validation"
+    keyword: "type"
+    found: "string"
+    expected: ["integer","number"]
+
+  Actual: {"id":9,"name":"map","type":"PRODUCTION","version":2,"groupId":"e614e4ed-3826-4e31-8931-a0c8682acd6a","dateTime":"2026-10-27T08:00:00Z","storages":[{"id":7,"name":"location"}],"input":[{"resource":{"id":1,"name":null,"unit":null},"amount":1}],"output":[{"resource":{"id":2,"name":null,"unit":null},"amount":"broken"}],"groups":[{"id":4,"name":"alternatives","alternativeResources":[{"id":5,"resource":{"id":3,"name":null,"unit":null},"amount":2,"isDefault":true}]}]}
+
+]]></system-out>
+  </testcase>
+  <testcase name="mutationStillRejectsBrokenBusinessFields[defaultFlag](3)" classname="com.erp.tests.framework.TechMapUpdateContractTest" time="0.021">
+    <system-out><![CDATA[11:05:54.018 [main] ERROR com.erp.validators.SchemaRegistry - ❌ Schema validation failed for PUT /api/v1/technological-maps/{id} [UPDATE_TECH_MAP_NAME] → TechnologicalMapResponse: 1 expectation failed.
+Response body doesn't match expectation.
+Expected: The content to match the given JSON schema.
+error: object has missing required properties (["isDefault"])
+    level: "error"
+    schema: {"loadingURI":"file:/C:/Users/gigam/IdeaProjects/erp-auto-test/target/test-classes/schemas/technological-maps/technological-map-update-response-schema.json#","pointer":"/definitions/alternative"}
+    instance: {"pointer":"/groups/0/alternativeResources/0"}
+    domain: "validation"
+    keyword: "required"
+    required: ["amount","id","isDefault","resource"]
+    missing: ["isDefault"]
+
+  Actual: {"id":9,"name":"map","type":"PRODUCTION","version":2,"groupId":"e614e4ed-3826-4e31-8931-a0c8682acd6a","dateTime":"2026-10-27T08:00:00Z","storages":[{"id":7,"name":"location"}],"input":[{"resource":{"id":1,"name":null,"unit":null},"amount":1}],"output":[{"resource":{"id":2,"name":null,"unit":null},"amount":1}],"groups":[{"id":4,"name":"alternatives","alternativeResources":[{"id":5,"resource":{"id":3,"name":null,"unit":null},"amount":2}]}]}
+
+]]></system-out>
+  </testcase>
+  <testcase name="mutationStillRejectsBrokenBusinessFields[version](4)" classname="com.erp.tests.framework.TechMapUpdateContractTest" time="0.034">
+    <system-out><![CDATA[11:05:54.052 [main] ERROR com.erp.validators.SchemaRegistry - ❌ Schema validation failed for PUT /api/v1/technological-maps/{id} [UPDATE_TECH_MAP_NAME] → TechnologicalMapResponse: 1 expectation failed.
+Response body doesn't match expectation.
+Expected: The content to match the given JSON schema.
+error: numeric instance is lower than the required minimum (minimum: 1, found: 0)
+    level: "error"
+    schema: {"loadingURI":"file:/C:/Users/gigam/IdeaProjects/erp-auto-test/target/test-classes/schemas/technological-maps/technological-map-update-response-schema.json#","pointer":"/properties/version"}
+    instance: {"pointer":"/version"}
+    domain: "validation"
+    keyword: "minimum"
+    minimum: 1
+    found: 0
+
+  Actual: {"id":9,"name":"map","type":"PRODUCTION","version":0,"groupId":"e614e4ed-3826-4e31-8931-a0c8682acd6a","dateTime":"2026-10-27T08:00:00Z","storages":[{"id":7,"name":"location"}],"input":[{"resource":{"id":1,"name":null,"unit":null},"amount":1}],"output":[{"resource":{"id":2,"name":null,"unit":null},"amount":1}],"groups":[{"id":4,"name":"alternatives","alternativeResources":[{"id":5,"resource":{"id":3,"name":null,"unit":null},"amount":2,"isDefault":true}]}]}
+
+]]></system-out>
+  </testcase>
+  <testcase name="readsStillRequirePopulatedMetadata" classname="com.erp.tests.framework.TechMapUpdateContractTest" time="0.028">
+    <system-out><![CDATA[11:05:54.080 [main] ERROR com.erp.validators.SchemaRegistry - ❌ Schema validation failed for GET /api/v1/technological-maps/{id}?storageId={storageId} [default] → TechnologicalMapResponse: 1 expectation failed.
+Response body doesn't match expectation.
+Expected: The content to match the given JSON schema.
+error: instance type (null) does not match any allowed primitive type (allowed: ["string"])
+    level: "error"
+    schema: {"loadingURI":"file:/C:/Users/gigam/IdeaProjects/erp-auto-test/target/test-classes/schemas/technological-maps/alternative-option-response-schema.json#","pointer":"/properties/resource/properties/name"}
+    instance: {"pointer":"/groups/0/alternativeResources/0/resource/name"}
+    domain: "validation"
+    keyword: "type"
+    found: "null"
+    expected: ["string"]
+
+  Actual: {"id":9,"name":"map","type":"PRODUCTION","version":2,
+ "groupId":"e614e4ed-3826-4e31-8931-a0c8682acd6a","dateTime":"2026-10-27T08:00:00Z",
+ "storages":[{"id":7,"name":"location"}],
+ "input":[{"resource":{"id":1,"name":null,"unit":null},"amount":1}],
+ "output":[{"resource":{"id":2,"name":null,"unit":null},"amount":1}],
+ "groups":[{"id":4,"name":"alternatives","alternativeResources":[
+   {"id":5,"resource":{"id":3,"name":null,"unit":null},"amount":2,"isDefault":true}]}]}
+
+
+]]></system-out>
+  </testcase>
+  <testcase name="updateAcceptsResourceReferences" classname="com.erp.tests.framework.TechMapUpdateContractTest" time="0.029"/>
+  <testcase name="existingSingleOutputRequestUsesCurrentWireFields" classname="com.erp.tests.framework.ProductionRunContractTest" time="0.041"/>
+  <testcase name="outputProjectionPreservesRunCountForExistingSingleOutputChecks" classname="com.erp.tests.framework.ProductionRunContractTest" time="0.058"/>
+  <testcase name="repeatedStockSeedingUsesDistinctNewExternalBatches" classname="com.erp.tests.framework.BatchIdentityContractTest" time="0.028">
+    <system-out><![CDATA[11:05:54.233 [main] INFO  c.e.d.f.r.RelocationStockSeeder - Seeding stock via relocation receive: storage=2, resources={3=4.0}
+11:05:54.234 [main] INFO  c.e.d.f.r.RelocationStockSeeder - Relocation receive completed with status 200
+11:05:54.234 [main] INFO  c.e.d.f.r.RelocationStockSeeder - Seeding stock via relocation receive: storage=2, resources={3=4.0}
+11:05:54.235 [main] INFO  c.e.d.f.r.RelocationStockSeeder - Relocation receive completed with status 200
+]]></system-out>
+  </testcase>
+  <testcase name="sendPreservesExistingBatchUuidAndRejectsMissingIdentity" classname="com.erp.tests.framework.BatchIdentityContractTest" time="0.027"/>
+  <testcase name="writeOffPreservesDistinctUuidsForBatchesWithTheSameName" classname="com.erp.tests.framework.BatchIdentityContractTest" time="0.052"/>
+  <testcase name="writeOffRejectsResponseThatLostBatchIdentity" classname="com.erp.tests.framework.BatchIdentityContractTest" time="0.008"/>
+  <testcase name="endpointMappingPreservesKitSpecifications" classname="com.erp.tests.framework.EquipmentCreateContractTest" time="0.02"/>
+  <testcase name="groupFixtureReadsUnitsFromTheCreationEnvelope[](1)" classname="com.erp.tests.framework.EquipmentCreateContractTest" time="0.037">
+    <system-out><![CDATA[11:05:54.380 [main] INFO  com.erp.fixtures.BaseFixture - ✅ Create equipment group successful (Status: 201)
+]]></system-out>
+  </testcase>
+  <testcase name="groupFixtureReadsUnitsFromTheCreationEnvelope[,&quot;kitSpecifications&quot;:[]](2)" classname="com.erp.tests.framework.EquipmentCreateContractTest" time="0.019">
+    <system-out><![CDATA[11:05:54.401 [main] INFO  com.erp.fixtures.BaseFixture - ✅ Create equipment group successful (Status: 201)
+]]></system-out>
+  </testcase>
+  <testcase name="groupFixtureReadsUnitsFromTheCreationEnvelope[,&quot;kitSpecifications&quot;:[{&quot;id&quot;:31,&quot;version&quot;:2,&quot;equipmentModelId&quot;:41,&quot;stats&quot;:null}]](3)" classname="com.erp.tests.framework.EquipmentCreateContractTest" time="0.017">
+    <system-out><![CDATA[11:05:54.421 [main] INFO  com.erp.fixtures.BaseFixture - ✅ Create equipment group successful (Status: 201)
+]]></system-out>
+  </testcase>
+  <testcase name="groupFixtureStillChecksTheRequestedCount" classname="com.erp.tests.framework.EquipmentCreateContractTest" time="0.019">
+    <system-out><![CDATA[11:05:54.441 [main] INFO  com.erp.fixtures.BaseFixture - ✅ Create equipment group successful (Status: 201)
+]]></system-out>
+  </testcase>
+  <testcase name="rejectsMalformedCreationResponses[[{&quot;id&quot;:11,&quot;name&quot;:&quot;first&quot;},{&quot;id&quot;:12,&quot;name&quot;:&quot;second&quot;}]](1)" classname="com.erp.tests.framework.EquipmentCreateContractTest" time="0.011">
+    <system-out><![CDATA[11:05:54.464 [main] ERROR com.erp.validators.SchemaRegistry - ❌ Schema validation failed for POST /api/v1/equipment [default] → EquipmentCreateResponse: 1 expectation failed.
+Response body doesn't match expectation.
+Expected: The content to match the given JSON schema.
+error: instance type (array) does not match any allowed primitive type (allowed: ["object"])
+    level: "error"
+    schema: {"loadingURI":"file:/C:/Users/gigam/IdeaProjects/erp-auto-test/target/test-classes/schemas/equipment/equipment-create-list-schema.json#","pointer":""}
+    instance: {"pointer":""}
+    domain: "validation"
+    keyword: "type"
+    found: "array"
+    expected: ["object"]
+
+  Actual: [{"id":11,"name":"first"},{"id":12,"name":"second"}]
+
+]]></system-out>
+  </testcase>
+  <testcase name="rejectsMalformedCreationResponses[{&quot;kitSpecifications&quot;:[]}](2)" classname="com.erp.tests.framework.EquipmentCreateContractTest" time="0.01">
+    <system-out><![CDATA[11:05:54.474 [main] ERROR com.erp.validators.SchemaRegistry - ❌ Schema validation failed for POST /api/v1/equipment [default] → EquipmentCreateResponse: 1 expectation failed.
+Response body doesn't match expectation.
+Expected: The content to match the given JSON schema.
+error: object has missing required properties (["equipments"])
+    level: "error"
+    schema: {"loadingURI":"file:/C:/Users/gigam/IdeaProjects/erp-auto-test/target/test-classes/schemas/equipment/equipment-create-list-schema.json#","pointer":""}
+    instance: {"pointer":""}
+    domain: "validation"
+    keyword: "required"
+    required: ["equipments"]
+    missing: ["equipments"]
+
+  Actual: {"kitSpecifications":[]}
+
+]]></system-out>
+  </testcase>
+  <testcase name="rejectsMalformedCreationResponses[{&quot;equipments&quot;:[],&quot;kitSpecifications&quot;:[]}](3)" classname="com.erp.tests.framework.EquipmentCreateContractTest" time="0.012">
+    <system-out><![CDATA[11:05:54.488 [main] ERROR com.erp.validators.SchemaRegistry - ❌ Schema validation failed for POST /api/v1/equipment [default] → EquipmentCreateResponse: 1 expectation failed.
+Response body doesn't match expectation.
+Expected: The content to match the given JSON schema.
+error: array is too short: must have at least 1 elements but instance has 0 elements
+    level: "error"
+    schema: {"loadingURI":"file:/C:/Users/gigam/IdeaProjects/erp-auto-test/target/test-classes/schemas/equipment/equipment-create-list-schema.json#","pointer":"/properties/equipments"}
+    instance: {"pointer":"/equipments"}
+    domain: "validation"
+    keyword: "minItems"
+    minItems: 1
+    found: 0
+
+  Actual: {"equipments":[],"kitSpecifications":[]}
+
+]]></system-out>
+  </testcase>
+  <testcase name="rejectsMalformedCreationResponses[{&quot;equipments&quot;:null,&quot;kitSpecifications&quot;:[]}](4)" classname="com.erp.tests.framework.EquipmentCreateContractTest" time="0.01">
+    <system-out><![CDATA[11:05:54.499 [main] ERROR com.erp.validators.SchemaRegistry - ❌ Schema validation failed for POST /api/v1/equipment [default] → EquipmentCreateResponse: 1 expectation failed.
+Response body doesn't match expectation.
+Expected: The content to match the given JSON schema.
+error: instance type (null) does not match any allowed primitive type (allowed: ["array"])
+    level: "error"
+    schema: {"loadingURI":"file:/C:/Users/gigam/IdeaProjects/erp-auto-test/target/test-classes/schemas/equipment/equipment-create-list-schema.json#","pointer":"/properties/equipments"}
+    instance: {"pointer":"/equipments"}
+    domain: "validation"
+    keyword: "type"
+    found: "null"
+    expected: ["array"]
+
+  Actual: {"equipments":null,"kitSpecifications":[]}
+
+]]></system-out>
+  </testcase>
+  <testcase name="rejectsMalformedCreationResponses[{&quot;equipments&quot;:[{}],&quot;kitSpecifications&quot;:[]}](5)" classname="com.erp.tests.framework.EquipmentCreateContractTest" time="0.011">
+    <system-out><![CDATA[11:05:54.510 [main] ERROR com.erp.validators.SchemaRegistry - ❌ Schema validation failed for POST /api/v1/equipment [default] → EquipmentCreateResponse: 1 expectation failed.
+Response body doesn't match expectation.
+Expected: The content to match the given JSON schema.
+error: object has missing required properties (["id"])
+    level: "error"
+    schema: {"loadingURI":"file:/C:/Users/gigam/IdeaProjects/erp-auto-test/target/test-classes/schemas/equipment/equipment-create-list-schema.json#","pointer":"/properties/equipments/items"}
+    instance: {"pointer":"/equipments/0"}
+    domain: "validation"
+    keyword: "required"
+    required: ["id"]
+    missing: ["id"]
+
+  Actual: {"equipments":[{}],"kitSpecifications":[]}
+
+]]></system-out>
+  </testcase>
+  <testcase name="rejectsMalformedCreationResponses[{&quot;equipments&quot;:[{&quot;id&quot;:11,&quot;name&quot;:&quot;first&quot;},{&quot;id&quot;:12,&quot;name&quot;:&quot;second&quot;}],&quot;kitSpecifications&quot;:null}](6)" classname="com.erp.tests.framework.EquipmentCreateContractTest" time="0.01">
+    <system-out><![CDATA[11:05:54.522 [main] ERROR com.erp.validators.SchemaRegistry - ❌ Schema validation failed for POST /api/v1/equipment [default] → EquipmentCreateResponse: 1 expectation failed.
+Response body doesn't match expectation.
+Expected: The content to match the given JSON schema.
+error: instance type (null) does not match any allowed primitive type (allowed: ["array"])
+    level: "error"
+    schema: {"loadingURI":"file:/C:/Users/gigam/IdeaProjects/erp-auto-test/target/test-classes/schemas/equipment/equipment-create-list-schema.json#","pointer":"/properties/kitSpecifications"}
+    instance: {"pointer":"/kitSpecifications"}
+    domain: "validation"
+    keyword: "type"
+    found: "null"
+    expected: ["array"]
+
+  Actual: {"equipments":[{"id":11,"name":"first"},{"id":12,"name":"second"}],"kitSpecifications":null}
+
+]]></system-out>
+  </testcase>
+  <testcase name="rejectsMalformedCreationResponses[{&quot;equipments&quot;:[{&quot;id&quot;:11,&quot;name&quot;:&quot;first&quot;},{&quot;id&quot;:12,&quot;name&quot;:&quot;second&quot;}],&quot;kitSpecifications&quot;:{}}](7)" classname="com.erp.tests.framework.EquipmentCreateContractTest" time="0.011">
+    <system-out><![CDATA[11:05:54.533 [main] ERROR com.erp.validators.SchemaRegistry - ❌ Schema validation failed for POST /api/v1/equipment [default] → EquipmentCreateResponse: 1 expectation failed.
+Response body doesn't match expectation.
+Expected: The content to match the given JSON schema.
+error: instance type (object) does not match any allowed primitive type (allowed: ["array"])
+    level: "error"
+    schema: {"loadingURI":"file:/C:/Users/gigam/IdeaProjects/erp-auto-test/target/test-classes/schemas/equipment/equipment-create-list-schema.json#","pointer":"/properties/kitSpecifications"}
+    instance: {"pointer":"/kitSpecifications"}
+    domain: "validation"
+    keyword: "type"
+    found: "object"
+    expected: ["array"]
+
+  Actual: {"equipments":[{"id":11,"name":"first"},{"id":12,"name":"second"}],"kitSpecifications":{}}
+
+]]></system-out>
+  </testcase>
+  <testcase name="rejectsMalformedCreationResponses[{&quot;equipments&quot;:[{&quot;id&quot;:11,&quot;name&quot;:&quot;first&quot;},{&quot;id&quot;:12,&quot;name&quot;:&quot;second&quot;}],&quot;kitSpecifications&quot;:[{&quot;id&quot;:31}]}](8)" classname="com.erp.tests.framework.EquipmentCreateContractTest" time="0.012">
+    <system-out><![CDATA[11:05:54.544 [main] ERROR com.erp.validators.SchemaRegistry - ❌ Schema validation failed for POST /api/v1/equipment [default] → EquipmentCreateResponse: 1 expectation failed.
+Response body doesn't match expectation.
+Expected: The content to match the given JSON schema.
+error: object has missing required properties (["equipmentModelId","version"])
+    level: "error"
+    schema: {"loadingURI":"file:/C:/Users/gigam/IdeaProjects/erp-auto-test/target/test-classes/schemas/equipment/equipment-create-list-schema.json#","pointer":"/properties/kitSpecifications/items"}
+    instance: {"pointer":"/kitSpecifications/0"}
+    domain: "validation"
+    keyword: "required"
+    required: ["equipmentModelId","id","version"]
+    missing: ["equipmentModelId","version"]
+
+  Actual: {"equipments":[{"id":11,"name":"first"},{"id":12,"name":"second"}],"kitSpecifications":[{"id":31}]}
+
+]]></system-out>
+  </testcase>
+  <testcase name="singleFixtureReadsTheCreatedUnit" classname="com.erp.tests.framework.EquipmentCreateContractTest" time="0.016">
+    <system-out><![CDATA[11:05:54.551 [main] INFO  com.erp.fixtures.BaseFixture - ✅ Create equipment successful (Status: 201)
+]]></system-out>
+  </testcase>
+  <testcase name="numericCountCannotHideTextAmountInAnyRow" classname="com.erp.tests.framework.XlsxColumnContractTest" time="1.496"/>
+  <testcase name="readsTwoReportMetricsByHeaderEvenWhenTheirColumnsAreReordered" classname="com.erp.tests.framework.XlsxColumnContractTest" time="0.075"/>
+  <testcase name="resourceExportRejectsDuplicateAcrossPageBoundaryEvenWhenCountIsCorrect" classname="com.erp.tests.framework.XlsxColumnContractTest" time="0.715"/>
+  <testcase name="selectsNamedColumnAndChecksEveryAmount" classname="com.erp.tests.framework.XlsxColumnContractTest" time="0.055"/>
+  <testcase name="acceptsDecimalsZeroesAndSeparateUnits" classname="com.erp.tests.framework.PlanAnalyticsExportContractTest" time="0.151"/>
+  <testcase name="primaryUsageIsIndependentOfLiveStock" classname="com.erp.tests.framework.PlanAnalyticsExportContractTest" time="0.14"/>
+  <testcase name="primaryUsageRejectsIncorrectCells[missing row](1)" classname="com.erp.tests.framework.PlanAnalyticsExportContractTest" time="0.133"/>
+  <testcase name="primaryUsageRejectsIncorrectCells[extra row](2)" classname="com.erp.tests.framework.PlanAnalyticsExportContractTest" time="0.118"/>
+  <testcase name="primaryUsageRejectsIncorrectCells[wrong usage total](3)" classname="com.erp.tests.framework.PlanAnalyticsExportContractTest" time="0.109"/>
+  <testcase name="primaryUsageRejectsIncorrectCells[text SBS number](4)" classname="com.erp.tests.framework.PlanAnalyticsExportContractTest" time="0.086"/>
+  <testcase name="primaryUsageRejectsIncorrectCells[swapped usage groups](5)" classname="com.erp.tests.framework.PlanAnalyticsExportContractTest" time="0.072"/>
+  <testcase name="primaryUsageRejectsIncorrectCells[wrong PM total](6)" classname="com.erp.tests.framework.PlanAnalyticsExportContractTest" time="0.069"/>
+  <testcase name="primaryUsageRejectsIncorrectCells[wrong category](7)" classname="com.erp.tests.framework.PlanAnalyticsExportContractTest" time="0.071"/>
+  <testcase name="rejectsBrokenExport[missing row](1)" classname="com.erp.tests.framework.PlanAnalyticsExportContractTest" time="0.062"/>
+  <testcase name="rejectsBrokenExport[extra row](2)" classname="com.erp.tests.framework.PlanAnalyticsExportContractTest" time="0.058"/>
+  <testcase name="rejectsBrokenExport[wrong total](3)" classname="com.erp.tests.framework.PlanAnalyticsExportContractTest" time="0.089"/>
+  <testcase name="rejectsBrokenExport[text number](4)" classname="com.erp.tests.framework.PlanAnalyticsExportContractTest" time="0.073"/>
+  <testcase name="rejectsBrokenExport[swapped sheets](5)" classname="com.erp.tests.framework.PlanAnalyticsExportContractTest" time="0.043"/>
+  <testcase name="rejectsBrokenExport[wrong category](6)" classname="com.erp.tests.framework.PlanAnalyticsExportContractTest" time="0.074"/>
+  <testcase name="rejectsBrokenExport[wrong resource amount](7)" classname="com.erp.tests.framework.PlanAnalyticsExportContractTest" time="0.06"/>
+  <testcase name="rejectsBrokenExport[swapped usage groups](8)" classname="com.erp.tests.framework.PlanAnalyticsExportContractTest" time="0.058"/>
+  <testcase name="rejectsBrokenExport[wrong PM total](9)" classname="com.erp.tests.framework.PlanAnalyticsExportContractTest" time="0.055"/>
+  <testcase name="rejectsBrokenExport[text SBS number](10)" classname="com.erp.tests.framework.PlanAnalyticsExportContractTest" time="0.071"/>
+  <testcase name="compositeUsesEachPartMultiplierAndOneInitiator" classname="com.erp.tests.framework.FaitaUsageOracleTest" time="0.013"/>
+  <testcase name="pmTakesPriorityOverItsSbsParent" classname="com.erp.tests.framework.FaitaUsageOracleTest" time="0.004"/>
+  <testcase name="sbsIncludesDirectChildrenAndLeavesGrandchildrenAndUnknownOutside" classname="com.erp.tests.framework.FaitaUsageOracleTest" time="0.004"/>
+  <testcase name="simpleUsesIdMappingAndIgnoresNameOnlyAliases" classname="com.erp.tests.framework.FaitaUsageOracleTest" time="0.003"/>
+  <testcase name="utcBoundaryUsesKyivCalendarDateInSummerAndWinter" classname="com.erp.tests.framework.FaitaUsageOracleTest" time="0.006"/>
+  <testcase name="zeroAndNullResourceMappingsDoNotCreatePhantomUsage" classname="com.erp.tests.framework.FaitaUsageOracleTest" time="0.003"/>
+  <testcase name="deltaRejectsCancelledContributionAndChangesToUnrelatedGroups" classname="com.erp.tests.framework.ForBossReportContractTest" time="1.631"/>
+  <testcase name="excelReadsIndependentBlocksAndRejectsCancelledAmountsInFormulas" classname="com.erp.tests.framework.ForBossReportContractTest" time="0.39"/>
+  <testcase name="snapshotsRejectMissingFieldsAndDuplicateRowsInsteadOfTreatingThemAsZero" classname="com.erp.tests.framework.ForBossReportContractTest" time="0.01"/>
+  <testcase name="acceptsExactWorkbook" classname="com.erp.tests.framework.NonSeriesExportContractTest" time="0.043"/>
+  <testcase name="rejectsForeignMaterials" classname="com.erp.tests.framework.NonSeriesExportContractTest" time="0.023"/>
+  <testcase name="rejectsForeignProducts" classname="com.erp.tests.framework.NonSeriesExportContractTest" time="0.024"/>
+  <testcase name="rejectsMissingPerUnitHeader" classname="com.erp.tests.framework.NonSeriesExportContractTest" time="0.023"/>
+  <testcase name="rejectsTextInsteadOfNumber" classname="com.erp.tests.framework.NonSeriesExportContractTest" time="0.023"/>
+  <testcase name="rejectsUnmultipliedQuantity" classname="com.erp.tests.framework.NonSeriesExportContractTest" time="0.027"/>
+  <testcase name="rejectsWrongDescription" classname="com.erp.tests.framework.NonSeriesExportContractTest" time="0.028"/>
+  <testcase name="acceptsDecimalsAndHeaderOnlyEmptyResult" classname="com.erp.tests.framework.DefectExportContractTest" time="0.053"/>
+  <testcase name="acceptsGlobalExportAndChecksOwnedSubset" classname="com.erp.tests.framework.DefectExportContractTest" time="0.034"/>
+  <testcase name="rejectsGlobalRowsOutsidePeriodEvenIfTheyAreNotOwned" classname="com.erp.tests.framework.DefectExportContractTest" time="0.024"/>
+  <testcase name="rejectsMissingDuplicateForeignOrStaleRows" classname="com.erp.tests.framework.DefectExportContractTest" time="0.106"/>
+  <testcase name="rejectsUnfilteredRowsInEmptyExport" classname="com.erp.tests.framework.DefectExportContractTest" time="0.019"/>
+  <testcase name="acceptsAgreedSixColumnsWithoutBatchOrTechMap" classname="com.erp.tests.framework.DisassembleExportContractTest" time="0.025"/>
+  <testcase name="acceptsOptionalColumnsAlongsideRequiredBusinessData" classname="com.erp.tests.framework.DisassembleExportContractTest" time="0.021"/>
+  <testcase name="rejectsCorruptOrUnfilteredExport[empty](1)" classname="com.erp.tests.framework.DisassembleExportContractTest" time="0.02"/>
+  <testcase name="rejectsCorruptOrUnfilteredExport[duplicate](2)" classname="com.erp.tests.framework.DisassembleExportContractTest" time="0.014"/>
+  <testcase name="rejectsCorruptOrUnfilteredExport[date](3)" classname="com.erp.tests.framework.DisassembleExportContractTest" time="0.017"/>
+  <testcase name="rejectsCorruptOrUnfilteredExport[location](4)" classname="com.erp.tests.framework.DisassembleExportContractTest" time="0.021"/>
+  <testcase name="rejectsCorruptOrUnfilteredExport[resource](5)" classname="com.erp.tests.framework.DisassembleExportContractTest" time="0.023"/>
+  <testcase name="rejectsCorruptOrUnfilteredExport[category](6)" classname="com.erp.tests.framework.DisassembleExportContractTest" time="0.025"/>
+  <testcase name="rejectsCorruptOrUnfilteredExport[amount](7)" classname="com.erp.tests.framework.DisassembleExportContractTest" time="0.024"/>
+  <testcase name="rejectsCorruptOrUnfilteredExport[text amount](8)" classname="com.erp.tests.framework.DisassembleExportContractTest" time="0.023"/>
+  <testcase name="rejectsCorruptOrUnfilteredExport[notes](9)" classname="com.erp.tests.framework.DisassembleExportContractTest" time="0.023"/>
+  <testcase name="rejectsCorruptOrUnfilteredExport[missing header](10)" classname="com.erp.tests.framework.DisassembleExportContractTest" time="0.022"/>
+  <testcase name="acceptsExactDecimalAndEmptyWorkbooks" classname="com.erp.tests.framework.LowValueWriteOffExportContractTest" time="0.046"/>
+  <testcase name="comparesReasonAndOptionalNotesIndependently" classname="com.erp.tests.framework.LowValueWriteOffExportContractTest" time="0.055"/>
+  <testcase name="rejectsMissingAndDuplicateOperations" classname="com.erp.tests.framework.LowValueWriteOffExportContractTest" time="0.04"/>
+  <testcase name="rejectsTextInsteadOfNumericAmount" classname="com.erp.tests.framework.LowValueWriteOffExportContractTest" time="0.021"/>
+  <testcase name="rejectsWrongDecimalAndForeignResource" classname="com.erp.tests.framework.LowValueWriteOffExportContractTest" time="0.04"/>
+  <testcase name="requiresExactColumnNamesAndOrder" classname="com.erp.tests.framework.LowValueWriteOffExportContractTest" time="0.047"/>
+  <testcase name="acceptsCorrectRowsWithReorderedColumns" classname="com.erp.tests.framework.RemainderExportContractTest" time="0.336"/>
+  <testcase name="rejectsCorruptedExport[missing-header](1)" classname="com.erp.tests.framework.RemainderExportContractTest" time="0.03"/>
+  <testcase name="rejectsCorruptedExport[duplicate-header](2)" classname="com.erp.tests.framework.RemainderExportContractTest" time="0.027"/>
+  <testcase name="rejectsCorruptedExport[swapped-kind](3)" classname="com.erp.tests.framework.RemainderExportContractTest" time="0.045"/>
+  <testcase name="rejectsCorruptedExport[swapped-affiliation](4)" classname="com.erp.tests.framework.RemainderExportContractTest" time="0.039"/>
+  <testcase name="rejectsCorruptedExport[duplicate-row](5)" classname="com.erp.tests.framework.RemainderExportContractTest" time="0.033"/>
+  <testcase name="rejectsCorruptedExport[foreign-row](6)" classname="com.erp.tests.framework.RemainderExportContractTest" time="0.032"/>
+  <testcase name="rejectsCorruptedExport[missing-row](7)" classname="com.erp.tests.framework.RemainderExportContractTest" time="0.032"/>
+  <testcase name="rejectsCorruptedExport[text-amount](8)" classname="com.erp.tests.framework.RemainderExportContractTest" time="0.032"/>
+  <testcase name="rejectsCorruptedExport[wrong-amount](9)" classname="com.erp.tests.framework.RemainderExportContractTest" time="0.033"/>
+  <testcase name="failuresCannotBecomeZeroStock[403, text/plain, Forbidden](1)" classname="com.erp.utils.helpers.InventorySnapshotContractTest" time="0.011"/>
+  <testcase name="failuresCannotBecomeZeroStock[404, application/json, {&quot;content&quot;:[]}](2)" classname="com.erp.utils.helpers.InventorySnapshotContractTest" time="0.003"/>
+  <testcase name="failuresCannotBecomeZeroStock[500, text/html, &lt;html&gt;Unavailable&lt;/html&gt;](3)" classname="com.erp.utils.helpers.InventorySnapshotContractTest" time="0.004"/>
+  <testcase name="failuresCannotBecomeZeroStock[500, application/json, {&quot;content&quot;:[]}](4)" classname="com.erp.utils.helpers.InventorySnapshotContractTest" time="0.004"/>
+  <testcase name="failuresCannotBecomeZeroStock[200, text/html, &lt;html&gt;Login&lt;/html&gt;](5)" classname="com.erp.utils.helpers.InventorySnapshotContractTest" time="0.006"/>
+  <testcase name="failuresCannotBecomeZeroStock[200, application/json, {}](6)" classname="com.erp.utils.helpers.InventorySnapshotContractTest" time="0.024"/>
+  <testcase name="failuresCannotBecomeZeroStock[200, application/json, {&quot;content&quot;:null}](7)" classname="com.erp.utils.helpers.InventorySnapshotContractTest" time="0.019"/>
+  <testcase name="missingResponseIsAnError" classname="com.erp.utils.helpers.InventorySnapshotContractTest" time="0.005"/>
+  <testcase name="validEmptyPageRepresentsZeroStock" classname="com.erp.utils.helpers.InventorySnapshotContractTest" time="0.03"/>
+  <testcase name="firstTestCreatesTwoStoragesThatCannotBeArchivedYet" classname="com.erp.tests.framework.CleanupIsolationTest$CleanupLifecycleCases" time="0.039"/>
+  <testcase name="secondTestCreatesTwoStoragesThatCanBeArchived" classname="com.erp.tests.framework.CleanupIsolationTest$CleanupLifecycleCases" time="0.035">
+    <system-out><![CDATA[11:06:02.333 [main] WARN  com.erp.fixtures.StorageFixture - Cleanup: failed to archive test storage id=72; retained for retry
+11:06:02.334 [main] WARN  com.erp.fixtures.StorageFixture - Cleanup: failed to archive test storage id=71; retained for retry
+]]></system-out>
+  </testcase>
+</testsuite>

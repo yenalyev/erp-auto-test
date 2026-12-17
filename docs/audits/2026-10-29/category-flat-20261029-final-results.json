@@ -1,0 +1,237 @@
+{
+  "runId": "category-flat-20261029-final",
+  "tests": [
+    {
+      "method": "productionIsFlat",
+      "status": "SKIP",
+      "durationMs": 0,
+      "startedAt": "2026-10-29T12:07:27 EET",
+      "parameters": [],
+      "error": "Fixture setup critical failure: Send multi-item relocation (status=500, body=Something went wrong, request=Request method: POST Request URI: https://dev.cukerochka.sbs/server/api/v1/relocations/send?generateInvoice=false Proxy: <none> Request params: <none> Query params: <none> Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=application/json Cookies: <redacted> Multiparts: <none> Body: { \"description\": \"flat-cat-da53aca5-active\", \"items\": [ { \"resourceId\": 6700, \"amount\": 1.0, \"batchUuid\": null, \"version\": null, \"batches\": null }, { \"resourceId\": 6701, \"amount\": 1.0, \"batchUuid\": null, \"version\": null, \"batches\": null }, { \"resourceId\": 6702, \"amount\": 1.0, \"batchUuid\": null, \"version\": null, \"batches\": null }, { \"resourceId\": 6703, \"amount\": 1.0, \"batchUuid\": null, \"version\": null, \"batches\": null } ], \"senderId\": 6561, \"recipientId\": 6562, \"date\": \"2026-10-29\" })",
+      "testId": "TC-CAT-FLAT-UI-003"
+    },
+    {
+      "method": "productionSelection",
+      "status": "SKIP",
+      "durationMs": 0,
+      "startedAt": "2026-10-29T12:07:27 EET",
+      "parameters": [],
+      "error": "Fixture setup critical failure: Send multi-item relocation (status=500, body=Something went wrong, request=Request method: POST Request URI: https://dev.cukerochka.sbs/server/api/v1/relocations/send?generateInvoice=false Proxy: <none> Request params: <none> Query params: <none> Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=application/json Cookies: <redacted> Multiparts: <none> Body: { \"description\": \"flat-cat-da53aca5-active\", \"items\": [ { \"resourceId\": 6700, \"amount\": 1.0, \"batchUuid\": null, \"version\": null, \"batches\": null }, { \"resourceId\": 6701, \"amount\": 1.0, \"batchUuid\": null, \"version\": null, \"batches\": null }, { \"resourceId\": 6702, \"amount\": 1.0, \"batchUuid\": null, \"version\": null, \"batches\": null }, { \"resourceId\": 6703, \"amount\": 1.0, \"batchUuid\": null, \"version\": null, \"batches\": null } ], \"senderId\": 6561, \"recipientId\": 6562, \"date\": \"2026-10-29\" })",
+      "testId": "TC-CAT-FLAT-UI-007"
+    },
+    {
+      "method": "relocationSelection",
+      "status": "SKIP",
+      "durationMs": 0,
+      "startedAt": "2026-10-29T12:07:28 EET",
+      "parameters": [
+        "\n                active\n              "
+      ],
+      "error": "Fixture setup critical failure: Send multi-item relocation (status=500, body=Something went wrong, request=Request method: POST Request URI: https://dev.cukerochka.sbs/server/api/v1/relocations/send?generateInvoice=false Proxy: <none> Request params: <none> Query params: <none> Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=application/json Cookies: <redacted> Multiparts: <none> Body: { \"description\": \"flat-cat-da53aca5-active\", \"items\": [ { \"resourceId\": 6700, \"amount\": 1.0, \"batchUuid\": null, \"version\": null, \"batches\": null }, { \"resourceId\": 6701, \"amount\": 1.0, \"batchUuid\": null, \"version\": null, \"batches\": null }, { \"resourceId\": 6702, \"amount\": 1.0, \"batchUuid\": null, \"version\": null, \"batches\": null }, { \"resourceId\": 6703, \"amount\": 1.0, \"batchUuid\": null, \"version\": null, \"batches\": null } ], \"senderId\": 6561, \"recipientId\": 6562, \"date\": \"2026-10-29\" })",
+      "testId": "TC-CAT-FLAT-UI-008"
+    },
+    {
+      "method": "relocationSelection",
+      "status": "SKIP",
+      "durationMs": 0,
+      "startedAt": "2026-10-29T12:07:29 EET",
+      "parameters": [
+        "\n                sent\n              "
+      ],
+      "error": "Fixture setup critical failure: Send multi-item relocation (status=500, body=Something went wrong, request=Request method: POST Request URI: https://dev.cukerochka.sbs/server/api/v1/relocations/send?generateInvoice=false Proxy: <none> Request params: <none> Query params: <none> Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=application/json Cookies: <redacted> Multiparts: <none> Body: { \"description\": \"flat-cat-da53aca5-active\", \"items\": [ { \"resourceId\": 6700, \"amount\": 1.0, \"batchUuid\": null, \"version\": null, \"batches\": null }, { \"resourceId\": 6701, \"amount\": 1.0, \"batchUuid\": null, \"version\": null, \"batches\": null }, { \"resourceId\": 6702, \"amount\": 1.0, \"batchUuid\": null, \"version\": null, \"batches\": null }, { \"resourceId\": 6703, \"amount\": 1.0, \"batchUuid\": null, \"version\": null, \"batches\": null } ], \"senderId\": 6561, \"recipientId\": 6562, \"date\": \"2026-10-29\" })",
+      "testId": "TC-CAT-FLAT-UI-008"
+    },
+    {
+      "method": "relocationSelection",
+      "status": "SKIP",
+      "durationMs": 0,
+      "startedAt": "2026-10-29T12:07:31 EET",
+      "parameters": [
+        "\n                received\n              "
+      ],
+      "error": "Fixture setup critical failure: Send multi-item relocation (status=500, body=Something went wrong, request=Request method: POST Request URI: https://dev.cukerochka.sbs/server/api/v1/relocations/send?generateInvoice=false Proxy: <none> Request params: <none> Query params: <none> Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=application/json Cookies: <redacted> Multiparts: <none> Body: { \"description\": \"flat-cat-da53aca5-active\", \"items\": [ { \"resourceId\": 6700, \"amount\": 1.0, \"batchUuid\": null, \"version\": null, \"batches\": null }, { \"resourceId\": 6701, \"amount\": 1.0, \"batchUuid\": null, \"version\": null, \"batches\": null }, { \"resourceId\": 6702, \"amount\": 1.0, \"batchUuid\": null, \"version\": null, \"batches\": null }, { \"resourceId\": 6703, \"amount\": 1.0, \"batchUuid\": null, \"version\": null, \"batches\": null } ], \"senderId\": 6561, \"recipientId\": 6562, \"date\": \"2026-10-29\" })",
+      "testId": "TC-CAT-FLAT-UI-008"
+    },
+    {
+      "method": "relocationSelection",
+      "status": "SKIP",
+      "durationMs": 0,
+      "startedAt": "2026-10-29T12:07:32 EET",
+      "parameters": [
+        "\n                lost\n              "
+      ],
+      "error": "Fixture setup critical failure: Send multi-item relocation (status=500, body=Something went wrong, request=Request method: POST Request URI: https://dev.cukerochka.sbs/server/api/v1/relocations/send?generateInvoice=false Proxy: <none> Request params: <none> Query params: <none> Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=application/json Cookies: <redacted> Multiparts: <none> Body: { \"description\": \"flat-cat-da53aca5-active\", \"items\": [ { \"resourceId\": 6700, \"amount\": 1.0, \"batchUuid\": null, \"version\": null, \"batches\": null }, { \"resourceId\": 6701, \"amount\": 1.0, \"batchUuid\": null, \"version\": null, \"batches\": null }, { \"resourceId\": 6702, \"amount\": 1.0, \"batchUuid\": null, \"version\": null, \"batches\": null }, { \"resourceId\": 6703, \"amount\": 1.0, \"batchUuid\": null, \"version\": null, \"batches\": null } ], \"senderId\": 6561, \"recipientId\": 6562, \"date\": \"2026-10-29\" })",
+      "testId": "TC-CAT-FLAT-UI-008"
+    },
+    {
+      "method": "relocationsAreFlat",
+      "status": "SKIP",
+      "durationMs": 0,
+      "startedAt": "2026-10-29T12:07:32 EET",
+      "parameters": [
+        "\n                active\n              "
+      ],
+      "error": "Fixture setup critical failure: Send multi-item relocation (status=500, body=Something went wrong, request=Request method: POST Request URI: https://dev.cukerochka.sbs/server/api/v1/relocations/send?generateInvoice=false Proxy: <none> Request params: <none> Query params: <none> Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=application/json Cookies: <redacted> Multiparts: <none> Body: { \"description\": \"flat-cat-da53aca5-active\", \"items\": [ { \"resourceId\": 6700, \"amount\": 1.0, \"batchUuid\": null, \"version\": null, \"batches\": null }, { \"resourceId\": 6701, \"amount\": 1.0, \"batchUuid\": null, \"version\": null, \"batches\": null }, { \"resourceId\": 6702, \"amount\": 1.0, \"batchUuid\": null, \"version\": null, \"batches\": null }, { \"resourceId\": 6703, \"amount\": 1.0, \"batchUuid\": null, \"version\": null, \"batches\": null } ], \"senderId\": 6561, \"recipientId\": 6562, \"date\": \"2026-10-29\" })",
+      "testId": "TC-CAT-FLAT-UI-004"
+    },
+    {
+      "method": "relocationsAreFlat",
+      "status": "SKIP",
+      "durationMs": 1,
+      "startedAt": "2026-10-29T12:07:33 EET",
+      "parameters": [
+        "\n                sent\n              "
+      ],
+      "error": "Fixture setup critical failure: Send multi-item relocation (status=500, body=Something went wrong, request=Request method: POST Request URI: https://dev.cukerochka.sbs/server/api/v1/relocations/send?generateInvoice=false Proxy: <none> Request params: <none> Query params: <none> Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=application/json Cookies: <redacted> Multiparts: <none> Body: { \"description\": \"flat-cat-da53aca5-active\", \"items\": [ { \"resourceId\": 6700, \"amount\": 1.0, \"batchUuid\": null, \"version\": null, \"batches\": null }, { \"resourceId\": 6701, \"amount\": 1.0, \"batchUuid\": null, \"version\": null, \"batches\": null }, { \"resourceId\": 6702, \"amount\": 1.0, \"batchUuid\": null, \"version\": null, \"batches\": null }, { \"resourceId\": 6703, \"amount\": 1.0, \"batchUuid\": null, \"version\": null, \"batches\": null } ], \"senderId\": 6561, \"recipientId\": 6562, \"date\": \"2026-10-29\" })",
+      "testId": "TC-CAT-FLAT-UI-004"
+    },
+    {
+      "method": "relocationsAreFlat",
+      "status": "SKIP",
+      "durationMs": 0,
+      "startedAt": "2026-10-29T12:07:34 EET",
+      "parameters": [
+        "\n                received\n              "
+      ],
+      "error": "Fixture setup critical failure: Send multi-item relocation (status=500, body=Something went wrong, request=Request method: POST Request URI: https://dev.cukerochka.sbs/server/api/v1/relocations/send?generateInvoice=false Proxy: <none> Request params: <none> Query params: <none> Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=application/json Cookies: <redacted> Multiparts: <none> Body: { \"description\": \"flat-cat-da53aca5-active\", \"items\": [ { \"resourceId\": 6700, \"amount\": 1.0, \"batchUuid\": null, \"version\": null, \"batches\": null }, { \"resourceId\": 6701, \"amount\": 1.0, \"batchUuid\": null, \"version\": null, \"batches\": null }, { \"resourceId\": 6702, \"amount\": 1.0, \"batchUuid\": null, \"version\": null, \"batches\": null }, { \"resourceId\": 6703, \"amount\": 1.0, \"batchUuid\": null, \"version\": null, \"batches\": null } ], \"senderId\": 6561, \"recipientId\": 6562, \"date\": \"2026-10-29\" })",
+      "testId": "TC-CAT-FLAT-UI-004"
+    },
+    {
+      "method": "relocationsAreFlat",
+      "status": "SKIP",
+      "durationMs": 0,
+      "startedAt": "2026-10-29T12:07:35 EET",
+      "parameters": [
+        "\n                lost\n              "
+      ],
+      "error": "Fixture setup critical failure: Send multi-item relocation (status=500, body=Something went wrong, request=Request method: POST Request URI: https://dev.cukerochka.sbs/server/api/v1/relocations/send?generateInvoice=false Proxy: <none> Request params: <none> Query params: <none> Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=application/json Cookies: <redacted> Multiparts: <none> Body: { \"description\": \"flat-cat-da53aca5-active\", \"items\": [ { \"resourceId\": 6700, \"amount\": 1.0, \"batchUuid\": null, \"version\": null, \"batches\": null }, { \"resourceId\": 6701, \"amount\": 1.0, \"batchUuid\": null, \"version\": null, \"batches\": null }, { \"resourceId\": 6702, \"amount\": 1.0, \"batchUuid\": null, \"version\": null, \"batches\": null }, { \"resourceId\": 6703, \"amount\": 1.0, \"batchUuid\": null, \"version\": null, \"batches\": null } ], \"senderId\": 6561, \"recipientId\": 6562, \"date\": \"2026-10-29\" })",
+      "testId": "TC-CAT-FLAT-UI-004"
+    },
+    {
+      "method": "resourceSelection",
+      "status": "SKIP",
+      "durationMs": 0,
+      "startedAt": "2026-10-29T12:07:36 EET",
+      "parameters": [],
+      "error": "Fixture setup critical failure: Send multi-item relocation (status=500, body=Something went wrong, request=Request method: POST Request URI: https://dev.cukerochka.sbs/server/api/v1/relocations/send?generateInvoice=false Proxy: <none> Request params: <none> Query params: <none> Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=application/json Cookies: <redacted> Multiparts: <none> Body: { \"description\": \"flat-cat-da53aca5-active\", \"items\": [ { \"resourceId\": 6700, \"amount\": 1.0, \"batchUuid\": null, \"version\": null, \"batches\": null }, { \"resourceId\": 6701, \"amount\": 1.0, \"batchUuid\": null, \"version\": null, \"batches\": null }, { \"resourceId\": 6702, \"amount\": 1.0, \"batchUuid\": null, \"version\": null, \"batches\": null }, { \"resourceId\": 6703, \"amount\": 1.0, \"batchUuid\": null, \"version\": null, \"batches\": null } ], \"senderId\": 6561, \"recipientId\": 6562, \"date\": \"2026-10-29\" })",
+      "testId": "TC-CAT-FLAT-UI-005"
+    },
+    {
+      "method": "resourcesAreFlat",
+      "status": "SKIP",
+      "durationMs": 1,
+      "startedAt": "2026-10-29T12:07:37 EET",
+      "parameters": [],
+      "error": "Fixture setup critical failure: Send multi-item relocation (status=500, body=Something went wrong, request=Request method: POST Request URI: https://dev.cukerochka.sbs/server/api/v1/relocations/send?generateInvoice=false Proxy: <none> Request params: <none> Query params: <none> Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=application/json Cookies: <redacted> Multiparts: <none> Body: { \"description\": \"flat-cat-da53aca5-active\", \"items\": [ { \"resourceId\": 6700, \"amount\": 1.0, \"batchUuid\": null, \"version\": null, \"batches\": null }, { \"resourceId\": 6701, \"amount\": 1.0, \"batchUuid\": null, \"version\": null, \"batches\": null }, { \"resourceId\": 6702, \"amount\": 1.0, \"batchUuid\": null, \"version\": null, \"batches\": null }, { \"resourceId\": 6703, \"amount\": 1.0, \"batchUuid\": null, \"version\": null, \"batches\": null } ], \"senderId\": 6561, \"recipientId\": 6562, \"date\": \"2026-10-29\" })",
+      "testId": "TC-CAT-FLAT-UI-001"
+    },
+    {
+      "method": "techMapSelection",
+      "status": "SKIP",
+      "durationMs": 0,
+      "startedAt": "2026-10-29T12:07:38 EET",
+      "parameters": [],
+      "error": "Fixture setup critical failure: Send multi-item relocation (status=500, body=Something went wrong, request=Request method: POST Request URI: https://dev.cukerochka.sbs/server/api/v1/relocations/send?generateInvoice=false Proxy: <none> Request params: <none> Query params: <none> Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=application/json Cookies: <redacted> Multiparts: <none> Body: { \"description\": \"flat-cat-da53aca5-active\", \"items\": [ { \"resourceId\": 6700, \"amount\": 1.0, \"batchUuid\": null, \"version\": null, \"batches\": null }, { \"resourceId\": 6701, \"amount\": 1.0, \"batchUuid\": null, \"version\": null, \"batches\": null }, { \"resourceId\": 6702, \"amount\": 1.0, \"batchUuid\": null, \"version\": null, \"batches\": null }, { \"resourceId\": 6703, \"amount\": 1.0, \"batchUuid\": null, \"version\": null, \"batches\": null } ], \"senderId\": 6561, \"recipientId\": 6562, \"date\": \"2026-10-29\" })",
+      "testId": "TC-CAT-FLAT-UI-006"
+    },
+    {
+      "method": "techMapsAreFlat",
+      "status": "SKIP",
+      "durationMs": 0,
+      "startedAt": "2026-10-29T12:07:39 EET",
+      "parameters": [],
+      "error": "Fixture setup critical failure: Send multi-item relocation (status=500, body=Something went wrong, request=Request method: POST Request URI: https://dev.cukerochka.sbs/server/api/v1/relocations/send?generateInvoice=false Proxy: <none> Request params: <none> Query params: <none> Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=application/json Cookies: <redacted> Multiparts: <none> Body: { \"description\": \"flat-cat-da53aca5-active\", \"items\": [ { \"resourceId\": 6700, \"amount\": 1.0, \"batchUuid\": null, \"version\": null, \"batches\": null }, { \"resourceId\": 6701, \"amount\": 1.0, \"batchUuid\": null, \"version\": null, \"batches\": null }, { \"resourceId\": 6702, \"amount\": 1.0, \"batchUuid\": null, \"version\": null, \"batches\": null }, { \"resourceId\": 6703, \"amount\": 1.0, \"batchUuid\": null, \"version\": null, \"batches\": null } ], \"senderId\": 6561, \"recipientId\": 6562, \"date\": \"2026-10-29\" })",
+      "testId": "TC-CAT-FLAT-UI-002"
+    }
+  ],
+  "counts": {
+    "SKIP": 14
+  },
+  "configurationFailures": [
+    {
+      "method": "baseTestClassSetup",
+      "status": "FAIL",
+      "durationMs": 25739,
+      "startedAt": "2026-10-29T12:07:00 EET",
+      "parameters": [],
+      "error": "Fixture setup critical failure: Send multi-item relocation (status=500, body=Something went wrong, request=Request method: POST Request URI: https://dev.cukerochka.sbs/server/api/v1/relocations/send?generateInvoice=false Proxy: <none> Request params: <none> Query params: <none> Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=application/json Cookies: <redacted> Multiparts: <none> Body: { \"description\": \"flat-cat-da53aca5-active\", \"items\": [ { \"resourceId\": 6700, \"amount\": 1.0, \"batchUuid\": null, \"version\": null, \"batches\": null }, { \"resourceId\": 6701, \"amount\": 1.0, \"batchUuid\": null, \"version\": null, \"batches\": null }, { \"resourceId\": 6702, \"amount\": 1.0, \"batchUuid\": null, \"version\": null, \"batches\": null }, { \"resourceId\": 6703, \"amount\": 1.0, \"batchUuid\": null, \"version\": null, \"batches\": null } ], \"senderId\": 6561, \"recipientId\": 6562, \"date\": \"2026-10-29\" })"
+    }
+  ],
+  "evidence": [
+    {
+      "name": "TC-CAT-FLAT-UI-004 - failure",
+      "file": "fbd37bea-b329-45cf-b8e2-4f75d82371d4-attachment.png",
+      "result": "[TC-CAT-FLAT-UI-004] relocationsAreFlat"
+    },
+    {
+      "name": "TC-CAT-FLAT-UI-004 - failure",
+      "file": "ee24092c-cd0d-4374-907e-11df5e293a69-attachment.png",
+      "result": "[TC-CAT-FLAT-UI-004] relocationsAreFlat"
+    },
+    {
+      "name": "Flat category cleanup",
+      "file": "41ed293d-ea0b-4e9b-b0f0-2d55327558e5-attachment.txt",
+      "result": "cleanupCategories"
+    },
+    {
+      "name": "TC-CAT-FLAT-UI-002 - failure",
+      "file": "1c0c5544-326a-4161-8143-92158210dda2-attachment.png",
+      "result": "[TC-CAT-FLAT-UI-002] techMapsAreFlat"
+    },
+    {
+      "name": "TC-CAT-FLAT-UI-006 - failure",
+      "file": "b2e55d46-1230-4d19-9122-906a08167ef3-attachment.png",
+      "result": "[TC-CAT-FLAT-UI-006] techMapSelection"
+    },
+    {
+      "name": "TC-CAT-FLAT-UI-001 - failure",
+      "file": "f45824d2-1075-46fe-aa08-5126fa06f180-attachment.png",
+      "result": "[TC-CAT-FLAT-UI-001] resourcesAreFlat"
+    },
+    {
+      "name": "TC-CAT-FLAT-UI-003 - failure",
+      "file": "c243d780-177b-4b28-ba00-e891736b9b0e-attachment.png",
+      "result": "[TC-CAT-FLAT-UI-003] productionIsFlat"
+    },
+    {
+      "name": "TC-CAT-FLAT-UI-004 - failure",
+      "file": "b1c4345a-54b4-4f04-9f31-2af36ad81954-attachment.png",
+      "result": "[TC-CAT-FLAT-UI-004] relocationsAreFlat"
+    },
+    {
+      "name": "TC-CAT-FLAT-UI-004 - failure",
+      "file": "648cdb84-e68e-4163-b23e-e54122d33785-attachment.png",
+      "result": "[TC-CAT-FLAT-UI-004] relocationsAreFlat"
+    },
+    {
+      "name": "TC-CAT-FLAT-UI-007 - failure",
+      "file": "af242d7b-8ece-4094-abe1-d03021f8cb5f-attachment.png",
+      "result": "[TC-CAT-FLAT-UI-007] productionSelection"
+    },
+    {
+      "name": "TC-CAT-FLAT-UI-005 - failure",
+      "file": "b0c13a0f-0f4c-447f-852d-00d9f0a3c0b7-attachment.png",
+      "result": "[TC-CAT-FLAT-UI-005] resourceSelection"
+    },
+    {
+      "name": "TC-CAT-FLAT-UI-008 - failure",
+      "file": "d36c6079-ff7c-4f99-9455-ee4c4543ee02-attachment.png",
+      "result": "[TC-CAT-FLAT-UI-008] relocationSelection"
+    },
+    {
+      "name": "TC-CAT-FLAT-UI-008 - failure",
+      "file": "f67d8ebd-7687-4a03-9a79-79044a9f5e75-attachment.png",
+      "result": "[TC-CAT-FLAT-UI-008] relocationSelection"
+    },
+    {
+      "name": "TC-CAT-FLAT-UI-008 - failure",
+      "file": "49b5580e-129a-463f-a445-3ebdbf7b39aa-attachment.png",
+      "result": "[TC-CAT-FLAT-UI-008] relocationSelection"
+    },
+    {
+      "name": "TC-CAT-FLAT-UI-008 - failure",
+      "file": "c588214f-da8e-4926-b645-0027ff919419-attachment.png",
+      "result": "[TC-CAT-FLAT-UI-008] relocationSelection"
+    }
+  ]
+}

@@ -1,0 +1,3367 @@
+{
+  "uuid": "ff34fae9-8264-4e9c-ae8b-9744f2e755b5",
+  "name": "com.erp.tests.ui.DefectAttachmentsUiTest",
+  "children": [
+    "153ca3ff-ebcb-4b77-8fd3-b9eb499f38da"
+  ],
+  "befores": [
+    {
+      "name": "baseTestClassSetup",
+      "status": "passed",
+      "stage": "finished",
+      "description": "",
+      "steps": [],
+      "attachments": [],
+      "parameters": [],
+      "start": 1797338284048,
+      "stop": 1797338284135
+    },
+    {
+      "name": "prepareAttachments",
+      "status": "passed",
+      "stage": "finished",
+      "description": "",
+      "steps": [
+        {
+          "name": "Підготувати власні parent, production і контрольну локації та ресурс",
+          "status": "passed",
+          "stage": "finished",
+          "steps": [
+            {
+              "name": "API: створити ізольовану батьківську локацію «def-att-b0c83d01-parent»",
+              "status": "passed",
+              "stage": "finished",
+              "steps": [
+                {
+                  "name": "API: POST створити локацію (автоматично в cleanup-чергу для архівації)",
+                  "status": "passed",
+                  "stage": "finished",
+                  "steps": [
+                    {
+                      "name": "API Request: POST /api/v1/storages [CREATE_STORAGE] → StorageResponse as ADMIN",
+                      "status": "passed",
+                      "stage": "finished",
+                      "steps": [],
+                      "attachments": [
+                        {
+                          "name": "HTTP Request",
+                          "source": "3cd9ea46-aea1-435a-8ddc-b942ef5aa697-attachment.txt.md",
+                          "type": "text/plain"
+                        },
+                        {
+                          "name": "HTTP Response",
+                          "source": "0efe2f10-504f-40b9-bf5c-3b066578ba32-attachment.txt.md",
+                          "type": "text/plain"
+                        }
+                      ],
+                      "parameters": [
+                        {
+                          "name": "endpoint",
+                          "value": "POST /api/v1/storages [CREATE_STORAGE] → StorageResponse"
+                        },
+                        {
+                          "name": "role",
+                          "value": "ADMIN"
+                        },
+                        {
+                          "name": "requestBody",
+                          "value": "StorageRequest(name=def-att-b0c83d01-parent-loc_1797338284508_T3, alias=null, parentId=null, kind=LOCATION, features=[RELOCATIONS], milUnitType=null, milUnitNumber=null, relation=INTERNAL, identifierNumber=null, accessMode=FULL_ACCESS, nameForInvoices=null, provider=null, orderHub=false, productionGroup=false)"
+                        },
+                        {
+                          "name": "pathParams",
+                          "value": "[]"
+                        }
+                      ],
+                      "start": 1797338285980,
+                      "stop": 1797338293143
+                    }
+                  ],
+                  "attachments": [],
+                  "parameters": [
+                    {
+                      "name": "request",
+                      "value": "StorageRequest(name=def-att-b0c83d01-parent-loc_1797338284508_T3, alias=null, parentId=null, kind=LOCATION, features=[RELOCATIONS], milUnitType=null, milUnitNumber=null, relation=INTERNAL, identifierNumber=null, accessMode=FULL_ACCESS, nameForInvoices=null, provider=null, orderHub=false, productionGroup=false)"
+                    }
+                  ],
+                  "start": 1797338284530,
+                  "stop": 1797338293319
+                }
+              ],
+              "attachments": [],
+              "parameters": [
+                {
+                  "name": "namePrefix",
+                  "value": "def-att-b0c83d01-parent"
+                }
+              ],
+              "start": 1797338284500,
+              "stop": 1797338293319
+            },
+            {
+              "name": "API: створити дочірню production-локацію parentId=16717, prefix=def-att-b0c83d01",
+              "status": "passed",
+              "stage": "finished",
+              "steps": [
+                {
+                  "name": "API: POST створити локацію (автоматично в cleanup-чергу для архівації)",
+                  "status": "passed",
+                  "stage": "finished",
+                  "steps": [
+                    {
+                      "name": "API Request: POST /api/v1/storages [CREATE_STORAGE] → StorageResponse as ADMIN",
+                      "status": "passed",
+                      "stage": "finished",
+                      "steps": [],
+                      "attachments": [
+                        {
+                          "name": "HTTP Request",
+                          "source": "24eef04b-86a8-4a41-9662-3e85abd3c163-attachment.txt.md",
+                          "type": "text/plain"
+                        },
+                        {
+                          "name": "HTTP Response",
+                          "source": "77b764e7-78f0-4246-9dad-c898cba1b6a1-attachment.txt.md",
+                          "type": "text/plain"
+                        }
+                      ],
+                      "parameters": [
+                        {
+                          "name": "endpoint",
+                          "value": "POST /api/v1/storages [CREATE_STORAGE] → StorageResponse"
+                        },
+                        {
+                          "name": "role",
+                          "value": "ADMIN"
+                        },
+                        {
+                          "name": "requestBody",
+                          "value": "StorageRequest(name=def-att-b0c83d01-loc_1797338293666_T3, alias=null, parentId=16717, kind=LOCATION, features=[EQUIPMENT, PRODUCE, RELOCATIONS], milUnitType=null, milUnitNumber=null, relation=INTERNAL, identifierNumber=null, accessMode=FULL_ACCESS, nameForInvoices=null, provider=null, orderHub=false, productionGroup=false)"
+                        },
+                        {
+                          "name": "pathParams",
+                          "value": "[]"
+                        }
+                      ],
+                      "start": 1797338293667,
+                      "stop": 1797338294035
+                    }
+                  ],
+                  "attachments": [],
+                  "parameters": [
+                    {
+                      "name": "request",
+                      "value": "StorageRequest(name=def-att-b0c83d01-loc_1797338293666_T3, alias=null, parentId=16717, kind=LOCATION, features=[EQUIPMENT, PRODUCE, RELOCATIONS], milUnitType=null, milUnitNumber=null, relation=INTERNAL, identifierNumber=null, accessMode=FULL_ACCESS, nameForInvoices=null, provider=null, orderHub=false, productionGroup=false)"
+                    }
+                  ],
+                  "start": 1797338293666,
+                  "stop": 1797338294045
+                }
+              ],
+              "attachments": [],
+              "parameters": [
+                {
+                  "name": "parentId",
+                  "value": "16717"
+                },
+                {
+                  "name": "namePrefix",
+                  "value": "def-att-b0c83d01"
+                }
+              ],
+              "start": 1797338293319,
+              "stop": 1797338294045
+            },
+            {
+              "name": "API: створити дочірню production-локацію parentId=16717, prefix=def-att-b0c83d01-control",
+              "status": "passed",
+              "stage": "finished",
+              "steps": [
+                {
+                  "name": "API: POST створити локацію (автоматично в cleanup-чергу для архівації)",
+                  "status": "passed",
+                  "stage": "finished",
+                  "steps": [
+                    {
+                      "name": "API Request: POST /api/v1/storages [CREATE_STORAGE] → StorageResponse as ADMIN",
+                      "status": "passed",
+                      "stage": "finished",
+                      "steps": [],
+                      "attachments": [
+                        {
+                          "name": "HTTP Request",
+                          "source": "c780458a-69e8-4e47-a5c0-ecad13aecb8b-attachment.txt.md",
+                          "type": "text/plain"
+                        },
+                        {
+                          "name": "HTTP Response",
+                          "source": "c50c28e1-3b55-458c-ae20-0f53958859c7-attachment.txt.md",
+                          "type": "text/plain"
+                        }
+                      ],
+                      "parameters": [
+                        {
+                          "name": "endpoint",
+                          "value": "POST /api/v1/storages [CREATE_STORAGE] → StorageResponse"
+                        },
+                        {
+                          "name": "role",
+                          "value": "ADMIN"
+                        },
+                        {
+                          "name": "requestBody",
+                          "value": "StorageRequest(name=def-att-b0c83d01-control-loc_1797338294045_T3, alias=null, parentId=16717, kind=LOCATION, features=[EQUIPMENT, PRODUCE, RELOCATIONS], milUnitType=null, milUnitNumber=null, relation=INTERNAL, identifierNumber=null, accessMode=FULL_ACCESS, nameForInvoices=null, provider=null, orderHub=false, productionGroup=false)"
+                        },
+                        {
+                          "name": "pathParams",
+                          "value": "[]"
+                        }
+                      ],
+                      "start": 1797338294045,
+                      "stop": 1797338294380
+                    }
+                  ],
+                  "attachments": [],
+                  "parameters": [
+                    {
+                      "name": "request",
+                      "value": "StorageRequest(name=def-att-b0c83d01-control-loc_1797338294045_T3, alias=null, parentId=16717, kind=LOCATION, features=[EQUIPMENT, PRODUCE, RELOCATIONS], milUnitType=null, milUnitNumber=null, relation=INTERNAL, identifierNumber=null, accessMode=FULL_ACCESS, nameForInvoices=null, provider=null, orderHub=false, productionGroup=false)"
+                    }
+                  ],
+                  "start": 1797338294045,
+                  "stop": 1797338294395
+                }
+              ],
+              "attachments": [],
+              "parameters": [
+                {
+                  "name": "parentId",
+                  "value": "16717"
+                },
+                {
+                  "name": "namePrefix",
+                  "value": "def-att-b0c83d01-control"
+                }
+              ],
+              "start": 1797338294045,
+              "stop": 1797338294395
+            },
+            {
+              "name": "Ensure realistic Measurement Units exist",
+              "status": "passed",
+              "stage": "finished",
+              "steps": [
+                {
+                  "name": "API Request: GET /api/v1/measurement-unit [default] → List<MeasurementUnitResponse> as ADMIN",
+                  "status": "passed",
+                  "stage": "finished",
+                  "steps": [],
+                  "attachments": [
+                    {
+                      "name": "HTTP Request",
+                      "source": "b12bed27-aafa-41de-8cf0-121d9e9847fb-attachment.txt.md",
+                      "type": "text/plain"
+                    },
+                    {
+                      "name": "HTTP Response",
+                      "source": "7a1fb1d9-1dca-4e7d-83c0-7294934d6d11-attachment.txt.md",
+                      "type": "text/plain"
+                    }
+                  ],
+                  "parameters": [
+                    {
+                      "name": "endpoint",
+                      "value": "GET /api/v1/measurement-unit [default] → List<MeasurementUnitResponse>"
+                    },
+                    {
+                      "name": "role",
+                      "value": "ADMIN"
+                    },
+                    {
+                      "name": "requestBody",
+                      "value": "null"
+                    },
+                    {
+                      "name": "pathParams",
+                      "value": "[]"
+                    }
+                  ],
+                  "start": 1797338294396,
+                  "stop": 1797338294699
+                }
+              ],
+              "attachments": [],
+              "parameters": [
+                {
+                  "name": "length",
+                  "value": "1"
+                }
+              ],
+              "start": 1797338294396,
+              "stop": 1797338294785
+            },
+            {
+              "name": "Fetch Shared Resource Category",
+              "status": "passed",
+              "stage": "finished",
+              "steps": [
+                {
+                  "name": "API Request: GET /api/v1/resources/categories [default] → List<ResourceCategoryResponse> as ADMIN",
+                  "status": "passed",
+                  "stage": "finished",
+                  "steps": [],
+                  "attachments": [
+                    {
+                      "name": "HTTP Request",
+                      "source": "d176eb19-818f-413a-b5e1-057849e7ac73-attachment.txt.md",
+                      "type": "text/plain"
+                    },
+                    {
+                      "name": "HTTP Response",
+                      "source": "98f48456-e5bd-4bb6-8d43-ec8c4df4254f-attachment.txt.md",
+                      "type": "text/plain"
+                    }
+                  ],
+                  "parameters": [
+                    {
+                      "name": "endpoint",
+                      "value": "GET /api/v1/resources/categories [default] → List<ResourceCategoryResponse>"
+                    },
+                    {
+                      "name": "role",
+                      "value": "ADMIN"
+                    },
+                    {
+                      "name": "requestBody",
+                      "value": "null"
+                    },
+                    {
+                      "name": "pathParams",
+                      "value": "[]"
+                    }
+                  ],
+                  "start": 1797338294785,
+                  "stop": 1797338295097
+                }
+              ],
+              "attachments": [],
+              "parameters": [],
+              "start": 1797338294785,
+              "stop": 1797338295290
+            },
+            {
+              "name": "API: створити ізольований ресурс «def-att-b0c83d01»",
+              "status": "passed",
+              "stage": "finished",
+              "steps": [
+                {
+                  "name": "API: створити ізольований ресурс «def-att-b0c83d01» у категорії 1",
+                  "status": "passed",
+                  "stage": "finished",
+                  "steps": [
+                    {
+                      "name": "API: створити ізольований ресурс «def-att-b0c83d01» (unitId=1, categoryId=1)",
+                      "status": "passed",
+                      "stage": "finished",
+                      "steps": [
+                        {
+                          "name": "API Request: POST /api/v1/resources [CREATE] → ResourceResponse as ADMIN",
+                          "status": "passed",
+                          "stage": "finished",
+                          "steps": [],
+                          "attachments": [
+                            {
+                              "name": "HTTP Request",
+                              "source": "5f780e36-f56d-4136-9917-f5c5c444146c-attachment.txt.md",
+                              "type": "text/plain"
+                            },
+                            {
+                              "name": "HTTP Response",
+                              "source": "67ff98bc-6f1a-41c5-8422-c3d301aea2b3-attachment.txt.md",
+                              "type": "text/plain"
+                            }
+                          ],
+                          "parameters": [
+                            {
+                              "name": "endpoint",
+                              "value": "POST /api/v1/resources [CREATE] → ResourceResponse"
+                            },
+                            {
+                              "name": "role",
+                              "value": "ADMIN"
+                            },
+                            {
+                              "name": "requestBody",
+                              "value": "ResourceRequest(name=def-att-b0c83d01_1797338295292_T3, measurementUnitId=1, categoryId=1, properties=[], notes=null, removeImage=null, responsibleUnit=null)"
+                            },
+                            {
+                              "name": "pathParams",
+                              "value": "[]"
+                            }
+                          ],
+                          "start": 1797338295294,
+                          "stop": 1797338295654
+                        }
+                      ],
+                      "attachments": [],
+                      "parameters": [
+                        {
+                          "name": "namePrefix",
+                          "value": "def-att-b0c83d01"
+                        },
+                        {
+                          "name": "unitId",
+                          "value": "1"
+                        },
+                        {
+                          "name": "categoryId",
+                          "value": "1"
+                        }
+                      ],
+                      "start": 1797338295291,
+                      "stop": 1797338295658
+                    }
+                  ],
+                  "attachments": [],
+                  "parameters": [
+                    {
+                      "name": "namePrefix",
+                      "value": "def-att-b0c83d01"
+                    },
+                    {
+                      "name": "categoryId",
+                      "value": "1"
+                    }
+                  ],
+                  "start": 1797338295290,
+                  "stop": 1797338295658
+                }
+              ],
+              "attachments": [],
+              "parameters": [
+                {
+                  "name": "namePrefix",
+                  "value": "def-att-b0c83d01"
+                }
+              ],
+              "start": 1797338295290,
+              "stop": 1797338295658
+            },
+            {
+              "name": "API: Відновити залишок ресурсу 18130 до 100.0",
+              "status": "passed",
+              "stage": "finished",
+              "steps": [
+                {
+                  "name": "API: Закрити сесію інвентаризації на складі 16718, якщо відкрита",
+                  "status": "passed",
+                  "stage": "finished",
+                  "steps": [
+                    {
+                      "name": "API: отримати поточний стан інвентаризації складу 16718",
+                      "status": "passed",
+                      "stage": "finished",
+                      "steps": [
+                        {
+                          "name": "API Request: GET /api/v1/storages/{id}/inventory/state [default] → InventoryStateResponse as ADMIN",
+                          "status": "passed",
+                          "stage": "finished",
+                          "steps": [],
+                          "attachments": [
+                            {
+                              "name": "HTTP Request",
+                              "source": "6c0fb063-ed87-466b-a673-fffb3532bdd2-attachment.txt.md",
+                              "type": "text/plain"
+                            },
+                            {
+                              "name": "HTTP Response",
+                              "source": "1044fd11-53a6-4dc1-9723-d754625927dc-attachment.txt.md",
+                              "type": "text/plain"
+                            }
+                          ],
+                          "parameters": [
+                            {
+                              "name": "endpoint",
+                              "value": "GET /api/v1/storages/{id}/inventory/state [default] → InventoryStateResponse"
+                            },
+                            {
+                              "name": "role",
+                              "value": "ADMIN"
+                            },
+                            {
+                              "name": "requestBody",
+                              "value": "null"
+                            },
+                            {
+                              "name": "pathParams",
+                              "value": "[16718]"
+                            }
+                          ],
+                          "start": 1797338295661,
+                          "stop": 1797338295960
+                        }
+                      ],
+                      "attachments": [],
+                      "parameters": [
+                        {
+                          "name": "storageId",
+                          "value": "16718"
+                        },
+                        {
+                          "name": "role",
+                          "value": "ADMIN"
+                        }
+                      ],
+                      "start": 1797338295661,
+                      "stop": 1797338296572
+                    }
+                  ],
+                  "attachments": [],
+                  "parameters": [
+                    {
+                      "name": "storageId",
+                      "value": "16718"
+                    }
+                  ],
+                  "start": 1797338295661,
+                  "stop": 1797338296572
+                },
+                {
+                  "name": "API: Відкрити сесію інвентаризації на складі 16718",
+                  "status": "passed",
+                  "stage": "finished",
+                  "steps": [
+                    {
+                      "name": "API: змінити стан процесу інвентаризації open=true на складі 16718",
+                      "status": "passed",
+                      "stage": "finished",
+                      "steps": [
+                        {
+                          "name": "API: отримати поточний стан інвентаризації складу 16718",
+                          "status": "passed",
+                          "stage": "finished",
+                          "steps": [
+                            {
+                              "name": "API Request: GET /api/v1/storages/{id}/inventory/state [default] → InventoryStateResponse as ADMIN",
+                              "status": "passed",
+                              "stage": "finished",
+                              "steps": [],
+                              "attachments": [
+                                {
+                                  "name": "HTTP Request",
+                                  "source": "4d4f891c-5f86-40e6-ba06-faf8d136d4d2-attachment.txt.md",
+                                  "type": "text/plain"
+                                },
+                                {
+                                  "name": "HTTP Response",
+                                  "source": "c2c1f8a7-6daa-4185-8e6f-5e369b6713e3-attachment.txt.md",
+                                  "type": "text/plain"
+                                }
+                              ],
+                              "parameters": [
+                                {
+                                  "name": "endpoint",
+                                  "value": "GET /api/v1/storages/{id}/inventory/state [default] → InventoryStateResponse"
+                                },
+                                {
+                                  "name": "role",
+                                  "value": "ADMIN"
+                                },
+                                {
+                                  "name": "requestBody",
+                                  "value": "null"
+                                },
+                                {
+                                  "name": "pathParams",
+                                  "value": "[16718]"
+                                }
+                              ],
+                              "start": 1797338296572,
+                              "stop": 1797338296874
+                            }
+                          ],
+                          "attachments": [],
+                          "parameters": [
+                            {
+                              "name": "storageId",
+                              "value": "16718"
+                            },
+                            {
+                              "name": "role",
+                              "value": "ADMIN"
+                            }
+                          ],
+                          "start": 1797338296572,
+                          "stop": 1797338296884
+                        },
+                        {
+                          "name": "API: створити запит на інвентаризацію складу 16718 з причиною",
+                          "status": "passed",
+                          "stage": "finished",
+                          "steps": [
+                            {
+                              "name": "API Request: POST /api/v1/storages/inventory [REQUEST_INVENTORY_SESSION] → InventoryProcessResponse as ADMIN",
+                              "status": "passed",
+                              "stage": "finished",
+                              "steps": [],
+                              "attachments": [
+                                {
+                                  "name": "HTTP Request",
+                                  "source": "17bb6af1-0fb0-4382-ad06-85acaeca8b7d-attachment.txt.md",
+                                  "type": "text/plain"
+                                },
+                                {
+                                  "name": "HTTP Response",
+                                  "source": "84dc365e-7488-4253-92de-7008a163b921-attachment.txt.md",
+                                  "type": "text/plain"
+                                }
+                              ],
+                              "parameters": [
+                                {
+                                  "name": "endpoint",
+                                  "value": "POST /api/v1/storages/inventory [REQUEST_INVENTORY_SESSION] → InventoryProcessResponse"
+                                },
+                                {
+                                  "name": "role",
+                                  "value": "ADMIN"
+                                },
+                                {
+                                  "name": "requestBody",
+                                  "value": "InventoryProcessRequest(storageId=16718, comment=automation inventory request, reason=PARTIAL_RECOUNT)"
+                                },
+                                {
+                                  "name": "pathParams",
+                                  "value": "[]"
+                                }
+                              ],
+                              "start": 1797338296886,
+                              "stop": 1797338297184
+                            }
+                          ],
+                          "attachments": [],
+                          "parameters": [
+                            {
+                              "name": "storageId",
+                              "value": "16718"
+                            },
+                            {
+                              "name": "role",
+                              "value": "ADMIN"
+                            },
+                            {
+                              "name": "reason",
+                              "value": "automation inventory request"
+                            }
+                          ],
+                          "start": 1797338296884,
+                          "stop": 1797338297184
+                        },
+                        {
+                          "name": "API: погодити запит на інвентаризацію складу 16718",
+                          "status": "passed",
+                          "stage": "finished",
+                          "steps": [
+                            {
+                              "name": "API Request: PUT /api/v1/storages/inventory [OPEN_INVENTORY_SESSION] → InventoryProcessResponse as ADMIN",
+                              "status": "passed",
+                              "stage": "finished",
+                              "steps": [],
+                              "attachments": [
+                                {
+                                  "name": "HTTP Request",
+                                  "source": "daebc320-380c-427f-989a-4ee388ffda01-attachment.txt.md",
+                                  "type": "text/plain"
+                                },
+                                {
+                                  "name": "HTTP Response",
+                                  "source": "83bef052-0cdc-4a34-a78c-e492220ae3de-attachment.txt.md",
+                                  "type": "text/plain"
+                                }
+                              ],
+                              "parameters": [
+                                {
+                                  "name": "endpoint",
+                                  "value": "PUT /api/v1/storages/inventory [OPEN_INVENTORY_SESSION] → InventoryProcessResponse"
+                                },
+                                {
+                                  "name": "role",
+                                  "value": "ADMIN"
+                                },
+                                {
+                                  "name": "requestBody",
+                                  "value": "InventoryProcessRequest(storageId=16718, comment=automation inventory approval, reason=PARTIAL_RECOUNT)"
+                                },
+                                {
+                                  "name": "pathParams",
+                                  "value": "[]"
+                                }
+                              ],
+                              "start": 1797338297185,
+                              "stop": 1797338297498
+                            }
+                          ],
+                          "attachments": [],
+                          "parameters": [
+                            {
+                              "name": "storageId",
+                              "value": "16718"
+                            },
+                            {
+                              "name": "role",
+                              "value": "ADMIN"
+                            },
+                            {
+                              "name": "comment",
+                              "value": "automation inventory approval"
+                            }
+                          ],
+                          "start": 1797338297185,
+                          "stop": 1797338297498
+                        }
+                      ],
+                      "attachments": [],
+                      "parameters": [
+                        {
+                          "name": "storageId",
+                          "value": "16718"
+                        },
+                        {
+                          "name": "role",
+                          "value": "ADMIN"
+                        },
+                        {
+                          "name": "open",
+                          "value": "true"
+                        }
+                      ],
+                      "start": 1797338296572,
+                      "stop": 1797338297498
+                    }
+                  ],
+                  "attachments": [],
+                  "parameters": [
+                    {
+                      "name": "storageId",
+                      "value": "16718"
+                    }
+                  ],
+                  "start": 1797338296572,
+                  "stop": 1797338297720
+                },
+                {
+                  "name": "API: Оновити залишок ресурсу 18130 до 100.0",
+                  "status": "passed",
+                  "stage": "finished",
+                  "steps": [
+                    {
+                      "name": "API: Список залишків на складі 16718",
+                      "status": "passed",
+                      "stage": "finished",
+                      "steps": [
+                        {
+                          "name": "API: Список залишків на складі 16718 з фільтрами",
+                          "status": "passed",
+                          "stage": "finished",
+                          "steps": [
+                            {
+                              "name": "API Request: GET /api/v1/storages/{id}/inventory?size=500 [default] → List<StorageItemResponse> as ADMIN",
+                              "status": "passed",
+                              "stage": "finished",
+                              "steps": [],
+                              "attachments": [
+                                {
+                                  "name": "HTTP Request",
+                                  "source": "41419790-19d8-45d6-8cb3-dd77ee926cec-attachment.txt.md",
+                                  "type": "text/plain"
+                                },
+                                {
+                                  "name": "HTTP Response",
+                                  "source": "6f87123c-d482-4ada-811e-c6e88bddc632-attachment.txt.md",
+                                  "type": "text/plain"
+                                }
+                              ],
+                              "parameters": [
+                                {
+                                  "name": "endpoint",
+                                  "value": "GET /api/v1/storages/{id}/inventory?size=500 [default] → List<StorageItemResponse>"
+                                },
+                                {
+                                  "name": "role",
+                                  "value": "ADMIN"
+                                },
+                                {
+                                  "name": "requestBody",
+                                  "value": "null"
+                                },
+                                {
+                                  "name": "pathParams",
+                                  "value": "[16718]"
+                                }
+                              ],
+                              "start": 1797338297720,
+                              "stop": 1797338298077
+                            }
+                          ],
+                          "attachments": [],
+                          "parameters": [
+                            {
+                              "name": "storageId",
+                              "value": "16718"
+                            },
+                            {
+                              "name": "role",
+                              "value": "ADMIN"
+                            },
+                            {
+                              "name": "queryParams",
+                              "value": "{}"
+                            }
+                          ],
+                          "start": 1797338297720,
+                          "stop": 1797338298112
+                        }
+                      ],
+                      "attachments": [],
+                      "parameters": [
+                        {
+                          "name": "storageId",
+                          "value": "16718"
+                        },
+                        {
+                          "name": "role",
+                          "value": "ADMIN"
+                        }
+                      ],
+                      "start": 1797338297720,
+                      "stop": 1797338298112
+                    },
+                    {
+                      "name": "API: Провести інвентаризацію на складі 16718",
+                      "status": "passed",
+                      "stage": "finished",
+                      "steps": [
+                        {
+                          "name": "API Request: PUT /api/v1/storages/{id}/inventory [UPDATE_INVENTORY] → StorageResponse as ADMIN",
+                          "status": "passed",
+                          "stage": "finished",
+                          "steps": [],
+                          "attachments": [
+                            {
+                              "name": "HTTP Request",
+                              "source": "53d83084-e179-4208-a1ec-a0bc3ae53f5f-attachment.txt.md",
+                              "type": "text/plain"
+                            },
+                            {
+                              "name": "HTTP Response",
+                              "source": "f1bf145e-8b5a-4573-9c51-b0db556d25a2-attachment.txt.md",
+                              "type": "text/plain"
+                            }
+                          ],
+                          "parameters": [
+                            {
+                              "name": "endpoint",
+                              "value": "PUT /api/v1/storages/{id}/inventory [UPDATE_INVENTORY] → StorageResponse"
+                            },
+                            {
+                              "name": "role",
+                              "value": "ADMIN"
+                            },
+                            {
+                              "name": "requestBody",
+                              "value": "InventoryRequest(resources=[ResourceUsageRequest(resourceId=18130, amount=100.0, adjustableAmount=null, totalAmount=null, weightSpec=null, batchUuid=null, version=null, invoiceLineId=null, invoiceLineIndex=null, removed=null, batches=null)], comment=null, knownResourceIds=null, newBatchResourceIds=null)"
+                            },
+                            {
+                              "name": "pathParams",
+                              "value": "[16718]"
+                            }
+                          ],
+                          "start": 1797338298124,
+                          "stop": 1797338298498
+                        }
+                      ],
+                      "attachments": [],
+                      "parameters": [
+                        {
+                          "name": "storageId",
+                          "value": "16718"
+                        },
+                        {
+                          "name": "role",
+                          "value": "ADMIN"
+                        },
+                        {
+                          "name": "request",
+                          "value": "InventoryRequest(resources=[ResourceUsageRequest(resourceId=18130, amount=100.0, adjustableAmount=null, totalAmount=null, weightSpec=null, batchUuid=null, version=null, invoiceLineId=null, invoiceLineIndex=null, removed=null, batches=null)], comment=null, knownResourceIds=null, newBatchResourceIds=null)"
+                        }
+                      ],
+                      "start": 1797338298124,
+                      "stop": 1797338298529
+                    }
+                  ],
+                  "attachments": [],
+                  "parameters": [
+                    {
+                      "name": "storageId",
+                      "value": "16718"
+                    },
+                    {
+                      "name": "role",
+                      "value": "ADMIN"
+                    },
+                    {
+                      "name": "resourceId",
+                      "value": "18130"
+                    },
+                    {
+                      "name": "targetAmount",
+                      "value": "100.0"
+                    }
+                  ],
+                  "start": 1797338297720,
+                  "stop": 1797338298529
+                },
+                {
+                  "name": "API: Закрити сесію інвентаризації на складі 16718",
+                  "status": "passed",
+                  "stage": "finished",
+                  "steps": [
+                    {
+                      "name": "API: отримати поточний стан інвентаризації складу 16718",
+                      "status": "passed",
+                      "stage": "finished",
+                      "steps": [
+                        {
+                          "name": "API Request: GET /api/v1/storages/{id}/inventory/state [default] → InventoryStateResponse as ADMIN",
+                          "status": "passed",
+                          "stage": "finished",
+                          "steps": [],
+                          "attachments": [
+                            {
+                              "name": "HTTP Request",
+                              "source": "ffc8d6f5-77b4-426d-ae73-eeee97652f31-attachment.txt.md",
+                              "type": "text/plain"
+                            },
+                            {
+                              "name": "HTTP Response",
+                              "source": "f9bdd6b2-7dc2-4f4e-90e1-1af71fc2c2f4-attachment.txt.md",
+                              "type": "text/plain"
+                            }
+                          ],
+                          "parameters": [
+                            {
+                              "name": "endpoint",
+                              "value": "GET /api/v1/storages/{id}/inventory/state [default] → InventoryStateResponse"
+                            },
+                            {
+                              "name": "role",
+                              "value": "ADMIN"
+                            },
+                            {
+                              "name": "requestBody",
+                              "value": "null"
+                            },
+                            {
+                              "name": "pathParams",
+                              "value": "[16718]"
+                            }
+                          ],
+                          "start": 1797338298530,
+                          "stop": 1797338298822
+                        }
+                      ],
+                      "attachments": [],
+                      "parameters": [
+                        {
+                          "name": "storageId",
+                          "value": "16718"
+                        },
+                        {
+                          "name": "role",
+                          "value": "ADMIN"
+                        }
+                      ],
+                      "start": 1797338298530,
+                      "stop": 1797338298830
+                    }
+                  ],
+                  "attachments": [],
+                  "parameters": [
+                    {
+                      "name": "storageId",
+                      "value": "16718"
+                    }
+                  ],
+                  "start": 1797338298529,
+                  "stop": 1797338298831
+                }
+              ],
+              "attachments": [],
+              "parameters": [
+                {
+                  "name": "storageId",
+                  "value": "16718"
+                },
+                {
+                  "name": "resourceId",
+                  "value": "18130"
+                },
+                {
+                  "name": "targetAmount",
+                  "value": "100.0"
+                },
+                {
+                  "name": "role",
+                  "value": "ADMIN"
+                }
+              ],
+              "start": 1797338295660,
+              "stop": 1797338298831
+            },
+            {
+              "name": "API: Відновити залишок ресурсу 18130 до 7.0",
+              "status": "passed",
+              "stage": "finished",
+              "steps": [
+                {
+                  "name": "API: Закрити сесію інвентаризації на складі 16719, якщо відкрита",
+                  "status": "passed",
+                  "stage": "finished",
+                  "steps": [
+                    {
+                      "name": "API: отримати поточний стан інвентаризації складу 16719",
+                      "status": "passed",
+                      "stage": "finished",
+                      "steps": [
+                        {
+                          "name": "API Request: GET /api/v1/storages/{id}/inventory/state [default] → InventoryStateResponse as ADMIN",
+                          "status": "passed",
+                          "stage": "finished",
+                          "steps": [],
+                          "attachments": [
+                            {
+                              "name": "HTTP Request",
+                              "source": "7ad72e5c-3e95-40c7-b601-1f720427495a-attachment.txt.md",
+                              "type": "text/plain"
+                            },
+                            {
+                              "name": "HTTP Response",
+                              "source": "a92523cb-f4d8-4c38-b8ad-ffc2741befeb-attachment.txt.md",
+                              "type": "text/plain"
+                            }
+                          ],
+                          "parameters": [
+                            {
+                              "name": "endpoint",
+                              "value": "GET /api/v1/storages/{id}/inventory/state [default] → InventoryStateResponse"
+                            },
+                            {
+                              "name": "role",
+                              "value": "ADMIN"
+                            },
+                            {
+                              "name": "requestBody",
+                              "value": "null"
+                            },
+                            {
+                              "name": "pathParams",
+                              "value": "[16719]"
+                            }
+                          ],
+                          "start": 1797338298831,
+                          "stop": 1797338299125
+                        }
+                      ],
+                      "attachments": [],
+                      "parameters": [
+                        {
+                          "name": "storageId",
+                          "value": "16719"
+                        },
+                        {
+                          "name": "role",
+                          "value": "ADMIN"
+                        }
+                      ],
+                      "start": 1797338298831,
+                      "stop": 1797338299153
+                    }
+                  ],
+                  "attachments": [],
+                  "parameters": [
+                    {
+                      "name": "storageId",
+                      "value": "16719"
+                    }
+                  ],
+                  "start": 1797338298831,
+                  "stop": 1797338299153
+                },
+                {
+                  "name": "API: Відкрити сесію інвентаризації на складі 16719",
+                  "status": "passed",
+                  "stage": "finished",
+                  "steps": [
+                    {
+                      "name": "API: змінити стан процесу інвентаризації open=true на складі 16719",
+                      "status": "passed",
+                      "stage": "finished",
+                      "steps": [
+                        {
+                          "name": "API: отримати поточний стан інвентаризації складу 16719",
+                          "status": "passed",
+                          "stage": "finished",
+                          "steps": [
+                            {
+                              "name": "API Request: GET /api/v1/storages/{id}/inventory/state [default] → InventoryStateResponse as ADMIN",
+                              "status": "passed",
+                              "stage": "finished",
+                              "steps": [],
+                              "attachments": [
+                                {
+                                  "name": "HTTP Request",
+                                  "source": "b5f2a7ba-7837-414c-a96a-0b7d21e80c04-attachment.txt.md",
+                                  "type": "text/plain"
+                                },
+                                {
+                                  "name": "HTTP Response",
+                                  "source": "dfc74932-263d-4af4-a46c-066e64da1b03-attachment.txt.md",
+                                  "type": "text/plain"
+                                }
+                              ],
+                              "parameters": [
+                                {
+                                  "name": "endpoint",
+                                  "value": "GET /api/v1/storages/{id}/inventory/state [default] → InventoryStateResponse"
+                                },
+                                {
+                                  "name": "role",
+                                  "value": "ADMIN"
+                                },
+                                {
+                                  "name": "requestBody",
+                                  "value": "null"
+                                },
+                                {
+                                  "name": "pathParams",
+                                  "value": "[16719]"
+                                }
+                              ],
+                              "start": 1797338299154,
+                              "stop": 1797338299448
+                            }
+                          ],
+                          "attachments": [],
+                          "parameters": [
+                            {
+                              "name": "storageId",
+                              "value": "16719"
+                            },
+                            {
+                              "name": "role",
+                              "value": "ADMIN"
+                            }
+                          ],
+                          "start": 1797338299154,
+                          "stop": 1797338299456
+                        },
+                        {
+                          "name": "API: створити запит на інвентаризацію складу 16719 з причиною",
+                          "status": "passed",
+                          "stage": "finished",
+                          "steps": [
+                            {
+                              "name": "API Request: POST /api/v1/storages/inventory [REQUEST_INVENTORY_SESSION] → InventoryProcessResponse as ADMIN",
+                              "status": "passed",
+                              "stage": "finished",
+                              "steps": [],
+                              "attachments": [
+                                {
+                                  "name": "HTTP Request",
+                                  "source": "c82d3ae0-3fd3-45cd-a146-7c3e4fe18ed9-attachment.txt.md",
+                                  "type": "text/plain"
+                                },
+                                {
+                                  "name": "HTTP Response",
+                                  "source": "bc3493e8-b45b-47f2-b645-49c13678f659-attachment.txt.md",
+                                  "type": "text/plain"
+                                }
+                              ],
+                              "parameters": [
+                                {
+                                  "name": "endpoint",
+                                  "value": "POST /api/v1/storages/inventory [REQUEST_INVENTORY_SESSION] → InventoryProcessResponse"
+                                },
+                                {
+                                  "name": "role",
+                                  "value": "ADMIN"
+                                },
+                                {
+                                  "name": "requestBody",
+                                  "value": "InventoryProcessRequest(storageId=16719, comment=automation inventory request, reason=PARTIAL_RECOUNT)"
+                                },
+                                {
+                                  "name": "pathParams",
+                                  "value": "[]"
+                                }
+                              ],
+                              "start": 1797338299457,
+                              "stop": 1797338299757
+                            }
+                          ],
+                          "attachments": [],
+                          "parameters": [
+                            {
+                              "name": "storageId",
+                              "value": "16719"
+                            },
+                            {
+                              "name": "role",
+                              "value": "ADMIN"
+                            },
+                            {
+                              "name": "reason",
+                              "value": "automation inventory request"
+                            }
+                          ],
+                          "start": 1797338299456,
+                          "stop": 1797338299757
+                        },
+                        {
+                          "name": "API: погодити запит на інвентаризацію складу 16719",
+                          "status": "passed",
+                          "stage": "finished",
+                          "steps": [
+                            {
+                              "name": "API Request: PUT /api/v1/storages/inventory [OPEN_INVENTORY_SESSION] → InventoryProcessResponse as ADMIN",
+                              "status": "passed",
+                              "stage": "finished",
+                              "steps": [],
+                              "attachments": [
+                                {
+                                  "name": "HTTP Request",
+                                  "source": "3ed97616-5652-4fbd-a55e-4fa581fb5724-attachment.txt.md",
+                                  "type": "text/plain"
+                                },
+                                {
+                                  "name": "HTTP Response",
+                                  "source": "83ee308c-bfdf-40ef-9086-ce3b503f4c30-attachment.txt.md",
+                                  "type": "text/plain"
+                                }
+                              ],
+                              "parameters": [
+                                {
+                                  "name": "endpoint",
+                                  "value": "PUT /api/v1/storages/inventory [OPEN_INVENTORY_SESSION] → InventoryProcessResponse"
+                                },
+                                {
+                                  "name": "role",
+                                  "value": "ADMIN"
+                                },
+                                {
+                                  "name": "requestBody",
+                                  "value": "InventoryProcessRequest(storageId=16719, comment=automation inventory approval, reason=PARTIAL_RECOUNT)"
+                                },
+                                {
+                                  "name": "pathParams",
+                                  "value": "[]"
+                                }
+                              ],
+                              "start": 1797338299757,
+                              "stop": 1797338300070
+                            }
+                          ],
+                          "attachments": [],
+                          "parameters": [
+                            {
+                              "name": "storageId",
+                              "value": "16719"
+                            },
+                            {
+                              "name": "role",
+                              "value": "ADMIN"
+                            },
+                            {
+                              "name": "comment",
+                              "value": "automation inventory approval"
+                            }
+                          ],
+                          "start": 1797338299757,
+                          "stop": 1797338300070
+                        }
+                      ],
+                      "attachments": [],
+                      "parameters": [
+                        {
+                          "name": "storageId",
+                          "value": "16719"
+                        },
+                        {
+                          "name": "role",
+                          "value": "ADMIN"
+                        },
+                        {
+                          "name": "open",
+                          "value": "true"
+                        }
+                      ],
+                      "start": 1797338299154,
+                      "stop": 1797338300070
+                    }
+                  ],
+                  "attachments": [],
+                  "parameters": [
+                    {
+                      "name": "storageId",
+                      "value": "16719"
+                    }
+                  ],
+                  "start": 1797338299154,
+                  "stop": 1797338300085
+                },
+                {
+                  "name": "API: Оновити залишок ресурсу 18130 до 7.0",
+                  "status": "passed",
+                  "stage": "finished",
+                  "steps": [
+                    {
+                      "name": "API: Список залишків на складі 16719",
+                      "status": "passed",
+                      "stage": "finished",
+                      "steps": [
+                        {
+                          "name": "API: Список залишків на складі 16719 з фільтрами",
+                          "status": "passed",
+                          "stage": "finished",
+                          "steps": [
+                            {
+                              "name": "API Request: GET /api/v1/storages/{id}/inventory?size=500 [default] → List<StorageItemResponse> as ADMIN",
+                              "status": "passed",
+                              "stage": "finished",
+                              "steps": [],
+                              "attachments": [
+                                {
+                                  "name": "HTTP Request",
+                                  "source": "665ca19b-1cf0-4257-ae72-c9db8e6b4159-attachment.txt.md",
+                                  "type": "text/plain"
+                                },
+                                {
+                                  "name": "HTTP Response",
+                                  "source": "fc22f419-d7e3-482f-b887-44901be13529-attachment.txt.md",
+                                  "type": "text/plain"
+                                }
+                              ],
+                              "parameters": [
+                                {
+                                  "name": "endpoint",
+                                  "value": "GET /api/v1/storages/{id}/inventory?size=500 [default] → List<StorageItemResponse>"
+                                },
+                                {
+                                  "name": "role",
+                                  "value": "ADMIN"
+                                },
+                                {
+                                  "name": "requestBody",
+                                  "value": "null"
+                                },
+                                {
+                                  "name": "pathParams",
+                                  "value": "[16719]"
+                                }
+                              ],
+                              "start": 1797338300086,
+                              "stop": 1797338300385
+                            }
+                          ],
+                          "attachments": [],
+                          "parameters": [
+                            {
+                              "name": "storageId",
+                              "value": "16719"
+                            },
+                            {
+                              "name": "role",
+                              "value": "ADMIN"
+                            },
+                            {
+                              "name": "queryParams",
+                              "value": "{}"
+                            }
+                          ],
+                          "start": 1797338300086,
+                          "stop": 1797338300405
+                        }
+                      ],
+                      "attachments": [],
+                      "parameters": [
+                        {
+                          "name": "storageId",
+                          "value": "16719"
+                        },
+                        {
+                          "name": "role",
+                          "value": "ADMIN"
+                        }
+                      ],
+                      "start": 1797338300086,
+                      "stop": 1797338300405
+                    },
+                    {
+                      "name": "API: Провести інвентаризацію на складі 16719",
+                      "status": "passed",
+                      "stage": "finished",
+                      "steps": [
+                        {
+                          "name": "API Request: PUT /api/v1/storages/{id}/inventory [UPDATE_INVENTORY] → StorageResponse as ADMIN",
+                          "status": "passed",
+                          "stage": "finished",
+                          "steps": [],
+                          "attachments": [
+                            {
+                              "name": "HTTP Request",
+                              "source": "28ba258e-510f-4827-833b-b55649aafa40-attachment.txt.md",
+                              "type": "text/plain"
+                            },
+                            {
+                              "name": "HTTP Response",
+                              "source": "30a4b63c-1d67-43f9-a273-7e9a68ef5d4e-attachment.txt.md",
+                              "type": "text/plain"
+                            }
+                          ],
+                          "parameters": [
+                            {
+                              "name": "endpoint",
+                              "value": "PUT /api/v1/storages/{id}/inventory [UPDATE_INVENTORY] → StorageResponse"
+                            },
+                            {
+                              "name": "role",
+                              "value": "ADMIN"
+                            },
+                            {
+                              "name": "requestBody",
+                              "value": "InventoryRequest(resources=[ResourceUsageRequest(resourceId=18130, amount=7.0, adjustableAmount=null, totalAmount=null, weightSpec=null, batchUuid=null, version=null, invoiceLineId=null, invoiceLineIndex=null, removed=null, batches=null)], comment=null, knownResourceIds=null, newBatchResourceIds=null)"
+                            },
+                            {
+                              "name": "pathParams",
+                              "value": "[16719]"
+                            }
+                          ],
+                          "start": 1797338300406,
+                          "stop": 1797338300754
+                        }
+                      ],
+                      "attachments": [],
+                      "parameters": [
+                        {
+                          "name": "storageId",
+                          "value": "16719"
+                        },
+                        {
+                          "name": "role",
+                          "value": "ADMIN"
+                        },
+                        {
+                          "name": "request",
+                          "value": "InventoryRequest(resources=[ResourceUsageRequest(resourceId=18130, amount=7.0, adjustableAmount=null, totalAmount=null, weightSpec=null, batchUuid=null, version=null, invoiceLineId=null, invoiceLineIndex=null, removed=null, batches=null)], comment=null, knownResourceIds=null, newBatchResourceIds=null)"
+                        }
+                      ],
+                      "start": 1797338300406,
+                      "stop": 1797338300780
+                    }
+                  ],
+                  "attachments": [],
+                  "parameters": [
+                    {
+                      "name": "storageId",
+                      "value": "16719"
+                    },
+                    {
+                      "name": "role",
+                      "value": "ADMIN"
+                    },
+                    {
+                      "name": "resourceId",
+                      "value": "18130"
+                    },
+                    {
+                      "name": "targetAmount",
+                      "value": "7.0"
+                    }
+                  ],
+                  "start": 1797338300085,
+                  "stop": 1797338300780
+                },
+                {
+                  "name": "API: Закрити сесію інвентаризації на складі 16719",
+                  "status": "passed",
+                  "stage": "finished",
+                  "steps": [
+                    {
+                      "name": "API: отримати поточний стан інвентаризації складу 16719",
+                      "status": "passed",
+                      "stage": "finished",
+                      "steps": [
+                        {
+                          "name": "API Request: GET /api/v1/storages/{id}/inventory/state [default] → InventoryStateResponse as ADMIN",
+                          "status": "passed",
+                          "stage": "finished",
+                          "steps": [],
+                          "attachments": [
+                            {
+                              "name": "HTTP Request",
+                              "source": "2e2b5e01-d172-4e04-86df-286caf88de3c-attachment.txt.md",
+                              "type": "text/plain"
+                            },
+                            {
+                              "name": "HTTP Response",
+                              "source": "0c9a8f73-d320-41cc-bbac-28f733b58cf1-attachment.txt.md",
+                              "type": "text/plain"
+                            }
+                          ],
+                          "parameters": [
+                            {
+                              "name": "endpoint",
+                              "value": "GET /api/v1/storages/{id}/inventory/state [default] → InventoryStateResponse"
+                            },
+                            {
+                              "name": "role",
+                              "value": "ADMIN"
+                            },
+                            {
+                              "name": "requestBody",
+                              "value": "null"
+                            },
+                            {
+                              "name": "pathParams",
+                              "value": "[16719]"
+                            }
+                          ],
+                          "start": 1797338300781,
+                          "stop": 1797338301068
+                        }
+                      ],
+                      "attachments": [],
+                      "parameters": [
+                        {
+                          "name": "storageId",
+                          "value": "16719"
+                        },
+                        {
+                          "name": "role",
+                          "value": "ADMIN"
+                        }
+                      ],
+                      "start": 1797338300781,
+                      "stop": 1797338301076
+                    }
+                  ],
+                  "attachments": [],
+                  "parameters": [
+                    {
+                      "name": "storageId",
+                      "value": "16719"
+                    }
+                  ],
+                  "start": 1797338300781,
+                  "stop": 1797338301076
+                }
+              ],
+              "attachments": [],
+              "parameters": [
+                {
+                  "name": "storageId",
+                  "value": "16719"
+                },
+                {
+                  "name": "resourceId",
+                  "value": "18130"
+                },
+                {
+                  "name": "targetAmount",
+                  "value": "7.0"
+                },
+                {
+                  "name": "role",
+                  "value": "ADMIN"
+                }
+              ],
+              "start": 1797338298831,
+              "stop": 1797338301076
+            }
+          ],
+          "attachments": [],
+          "parameters": [],
+          "start": 1797338284471,
+          "stop": 1797338301076
+        }
+      ],
+      "attachments": [],
+      "parameters": [],
+      "start": 1797338284137,
+      "stop": 1797338301076
+    }
+  ],
+  "afters": [
+    {
+      "name": "cleanupAttachments",
+      "status": "passed",
+      "stage": "finished",
+      "description": "",
+      "steps": [
+        {
+          "name": "Cleanup: усі власні записи браку, запаси й локації; перевірка GET",
+          "status": "passed",
+          "stage": "finished",
+          "steps": [
+            {
+              "name": "API Request: GET /api/v1/defects [default] → void as ADMIN with query params",
+              "status": "passed",
+              "stage": "finished",
+              "steps": [],
+              "attachments": [
+                {
+                  "name": "HTTP Request",
+                  "source": "502953cc-dc6d-49f6-b44d-6483379d87c5-attachment.txt.md",
+                  "type": "text/plain"
+                },
+                {
+                  "name": "HTTP Response",
+                  "source": "1c06b7d1-7e46-424b-930c-b4a484808951-attachment.txt.md",
+                  "type": "text/plain"
+                }
+              ],
+              "parameters": [
+                {
+                  "name": "endpoint",
+                  "value": "GET /api/v1/defects [default] → void"
+                },
+                {
+                  "name": "role",
+                  "value": "ADMIN"
+                },
+                {
+                  "name": "queryParams",
+                  "value": "{storageIds=16718, size=500}"
+                },
+                {
+                  "name": "pathParams",
+                  "value": "[]"
+                }
+              ],
+              "start": 1797338310147,
+              "stop": 1797338310432
+            },
+            {
+              "name": "API: Обнулити залишки на складі 16719 інвентаризацією",
+              "status": "passed",
+              "stage": "finished",
+              "steps": [
+                {
+                  "name": "API: Список залишків на складі 16719 з фільтрами",
+                  "status": "passed",
+                  "stage": "finished",
+                  "steps": [
+                    {
+                      "name": "API Request: GET /api/v1/storages/{id}/inventory?size=500 [default] → List<StorageItemResponse> as ADMIN with query params",
+                      "status": "passed",
+                      "stage": "finished",
+                      "steps": [],
+                      "attachments": [
+                        {
+                          "name": "HTTP Request",
+                          "source": "8028da73-8d71-4335-ba68-42f66fa1f6c5-attachment.txt.md",
+                          "type": "text/plain"
+                        },
+                        {
+                          "name": "HTTP Response",
+                          "source": "e1a62886-336f-4cae-8e47-1294595f5f74-attachment.txt.md",
+                          "type": "text/plain"
+                        }
+                      ],
+                      "parameters": [
+                        {
+                          "name": "endpoint",
+                          "value": "GET /api/v1/storages/{id}/inventory?size=500 [default] → List<StorageItemResponse>"
+                        },
+                        {
+                          "name": "role",
+                          "value": "ADMIN"
+                        },
+                        {
+                          "name": "queryParams",
+                          "value": "{page=0, size=1000}"
+                        },
+                        {
+                          "name": "pathParams",
+                          "value": "[16719]"
+                        }
+                      ],
+                      "start": 1797338310448,
+                      "stop": 1797338310828
+                    }
+                  ],
+                  "attachments": [],
+                  "parameters": [
+                    {
+                      "name": "storageId",
+                      "value": "16719"
+                    },
+                    {
+                      "name": "role",
+                      "value": "ADMIN"
+                    },
+                    {
+                      "name": "queryParams",
+                      "value": "{page=0, size=1000}"
+                    }
+                  ],
+                  "start": 1797338310448,
+                  "stop": 1797338310856
+                },
+                {
+                  "name": "API: Закрити сесію інвентаризації на складі 16719, якщо відкрита",
+                  "status": "passed",
+                  "stage": "finished",
+                  "steps": [
+                    {
+                      "name": "API: отримати поточний стан інвентаризації складу 16719",
+                      "status": "passed",
+                      "stage": "finished",
+                      "steps": [
+                        {
+                          "name": "API Request: GET /api/v1/storages/{id}/inventory/state [default] → InventoryStateResponse as ADMIN",
+                          "status": "passed",
+                          "stage": "finished",
+                          "steps": [],
+                          "attachments": [
+                            {
+                              "name": "HTTP Request",
+                              "source": "79e54c7b-595e-4673-8435-160106b50374-attachment.txt.md",
+                              "type": "text/plain"
+                            },
+                            {
+                              "name": "HTTP Response",
+                              "source": "bebb7ff9-e7fa-4413-a09e-a1d7775f710a-attachment.txt.md",
+                              "type": "text/plain"
+                            }
+                          ],
+                          "parameters": [
+                            {
+                              "name": "endpoint",
+                              "value": "GET /api/v1/storages/{id}/inventory/state [default] → InventoryStateResponse"
+                            },
+                            {
+                              "name": "role",
+                              "value": "ADMIN"
+                            },
+                            {
+                              "name": "requestBody",
+                              "value": "null"
+                            },
+                            {
+                              "name": "pathParams",
+                              "value": "[16719]"
+                            }
+                          ],
+                          "start": 1797338310856,
+                          "stop": 1797338311144
+                        }
+                      ],
+                      "attachments": [],
+                      "parameters": [
+                        {
+                          "name": "storageId",
+                          "value": "16719"
+                        },
+                        {
+                          "name": "role",
+                          "value": "ADMIN"
+                        }
+                      ],
+                      "start": 1797338310856,
+                      "stop": 1797338311156
+                    }
+                  ],
+                  "attachments": [],
+                  "parameters": [
+                    {
+                      "name": "storageId",
+                      "value": "16719"
+                    }
+                  ],
+                  "start": 1797338310856,
+                  "stop": 1797338311156
+                },
+                {
+                  "name": "API: Відкрити сесію інвентаризації на складі 16719",
+                  "status": "passed",
+                  "stage": "finished",
+                  "steps": [
+                    {
+                      "name": "API: змінити стан процесу інвентаризації open=true на складі 16719",
+                      "status": "passed",
+                      "stage": "finished",
+                      "steps": [
+                        {
+                          "name": "API: отримати поточний стан інвентаризації складу 16719",
+                          "status": "passed",
+                          "stage": "finished",
+                          "steps": [
+                            {
+                              "name": "API Request: GET /api/v1/storages/{id}/inventory/state [default] → InventoryStateResponse as ADMIN",
+                              "status": "passed",
+                              "stage": "finished",
+                              "steps": [],
+                              "attachments": [
+                                {
+                                  "name": "HTTP Request",
+                                  "source": "cb3608d2-1115-478e-ad2e-8dfcd326b17a-attachment.txt.md",
+                                  "type": "text/plain"
+                                },
+                                {
+                                  "name": "HTTP Response",
+                                  "source": "796065bc-ac68-42f7-855a-80d9580bb9b6-attachment.txt.md",
+                                  "type": "text/plain"
+                                }
+                              ],
+                              "parameters": [
+                                {
+                                  "name": "endpoint",
+                                  "value": "GET /api/v1/storages/{id}/inventory/state [default] → InventoryStateResponse"
+                                },
+                                {
+                                  "name": "role",
+                                  "value": "ADMIN"
+                                },
+                                {
+                                  "name": "requestBody",
+                                  "value": "null"
+                                },
+                                {
+                                  "name": "pathParams",
+                                  "value": "[16719]"
+                                }
+                              ],
+                              "start": 1797338311156,
+                              "stop": 1797338311463
+                            }
+                          ],
+                          "attachments": [],
+                          "parameters": [
+                            {
+                              "name": "storageId",
+                              "value": "16719"
+                            },
+                            {
+                              "name": "role",
+                              "value": "ADMIN"
+                            }
+                          ],
+                          "start": 1797338311156,
+                          "stop": 1797338311471
+                        },
+                        {
+                          "name": "API: створити запит на інвентаризацію складу 16719 з причиною",
+                          "status": "passed",
+                          "stage": "finished",
+                          "steps": [
+                            {
+                              "name": "API Request: POST /api/v1/storages/inventory [REQUEST_INVENTORY_SESSION] → InventoryProcessResponse as ADMIN",
+                              "status": "passed",
+                              "stage": "finished",
+                              "steps": [],
+                              "attachments": [
+                                {
+                                  "name": "HTTP Request",
+                                  "source": "18d503e3-63cb-4523-9e02-93a3d141fa92-attachment.txt.md",
+                                  "type": "text/plain"
+                                },
+                                {
+                                  "name": "HTTP Response",
+                                  "source": "8133f6ea-8603-4991-9e04-42b7eaadec8b-attachment.txt.md",
+                                  "type": "text/plain"
+                                }
+                              ],
+                              "parameters": [
+                                {
+                                  "name": "endpoint",
+                                  "value": "POST /api/v1/storages/inventory [REQUEST_INVENTORY_SESSION] → InventoryProcessResponse"
+                                },
+                                {
+                                  "name": "role",
+                                  "value": "ADMIN"
+                                },
+                                {
+                                  "name": "requestBody",
+                                  "value": "InventoryProcessRequest(storageId=16719, comment=automation inventory request, reason=PARTIAL_RECOUNT)"
+                                },
+                                {
+                                  "name": "pathParams",
+                                  "value": "[]"
+                                }
+                              ],
+                              "start": 1797338311471,
+                              "stop": 1797338311776
+                            }
+                          ],
+                          "attachments": [],
+                          "parameters": [
+                            {
+                              "name": "storageId",
+                              "value": "16719"
+                            },
+                            {
+                              "name": "role",
+                              "value": "ADMIN"
+                            },
+                            {
+                              "name": "reason",
+                              "value": "automation inventory request"
+                            }
+                          ],
+                          "start": 1797338311471,
+                          "stop": 1797338311776
+                        },
+                        {
+                          "name": "API: погодити запит на інвентаризацію складу 16719",
+                          "status": "passed",
+                          "stage": "finished",
+                          "steps": [
+                            {
+                              "name": "API Request: PUT /api/v1/storages/inventory [OPEN_INVENTORY_SESSION] → InventoryProcessResponse as ADMIN",
+                              "status": "passed",
+                              "stage": "finished",
+                              "steps": [],
+                              "attachments": [
+                                {
+                                  "name": "HTTP Request",
+                                  "source": "08b2bbbf-d1aa-4a97-95eb-4bc669fb8b45-attachment.txt.md",
+                                  "type": "text/plain"
+                                },
+                                {
+                                  "name": "HTTP Response",
+                                  "source": "b68d0418-a0c4-4ec2-9482-f2503621d2e4-attachment.txt.md",
+                                  "type": "text/plain"
+                                }
+                              ],
+                              "parameters": [
+                                {
+                                  "name": "endpoint",
+                                  "value": "PUT /api/v1/storages/inventory [OPEN_INVENTORY_SESSION] → InventoryProcessResponse"
+                                },
+                                {
+                                  "name": "role",
+                                  "value": "ADMIN"
+                                },
+                                {
+                                  "name": "requestBody",
+                                  "value": "InventoryProcessRequest(storageId=16719, comment=automation inventory approval, reason=PARTIAL_RECOUNT)"
+                                },
+                                {
+                                  "name": "pathParams",
+                                  "value": "[]"
+                                }
+                              ],
+                              "start": 1797338311777,
+                              "stop": 1797338312089
+                            }
+                          ],
+                          "attachments": [],
+                          "parameters": [
+                            {
+                              "name": "storageId",
+                              "value": "16719"
+                            },
+                            {
+                              "name": "role",
+                              "value": "ADMIN"
+                            },
+                            {
+                              "name": "comment",
+                              "value": "automation inventory approval"
+                            }
+                          ],
+                          "start": 1797338311777,
+                          "stop": 1797338312089
+                        }
+                      ],
+                      "attachments": [],
+                      "parameters": [
+                        {
+                          "name": "storageId",
+                          "value": "16719"
+                        },
+                        {
+                          "name": "role",
+                          "value": "ADMIN"
+                        },
+                        {
+                          "name": "open",
+                          "value": "true"
+                        }
+                      ],
+                      "start": 1797338311156,
+                      "stop": 1797338312089
+                    }
+                  ],
+                  "attachments": [],
+                  "parameters": [
+                    {
+                      "name": "storageId",
+                      "value": "16719"
+                    }
+                  ],
+                  "start": 1797338311156,
+                  "stop": 1797338312099
+                },
+                {
+                  "name": "API: Провести інвентаризацію на складі 16719",
+                  "status": "passed",
+                  "stage": "finished",
+                  "steps": [
+                    {
+                      "name": "API Request: PUT /api/v1/storages/{id}/inventory [UPDATE_INVENTORY] → StorageResponse as ADMIN",
+                      "status": "passed",
+                      "stage": "finished",
+                      "steps": [],
+                      "attachments": [
+                        {
+                          "name": "HTTP Request",
+                          "source": "2620ab8a-2ea6-4e15-801a-5f554e74d441-attachment.txt.md",
+                          "type": "text/plain"
+                        },
+                        {
+                          "name": "HTTP Response",
+                          "source": "62245831-ddcf-4278-bb5f-fcaadf5e4e57-attachment.txt.md",
+                          "type": "text/plain"
+                        }
+                      ],
+                      "parameters": [
+                        {
+                          "name": "endpoint",
+                          "value": "PUT /api/v1/storages/{id}/inventory [UPDATE_INVENTORY] → StorageResponse"
+                        },
+                        {
+                          "name": "role",
+                          "value": "ADMIN"
+                        },
+                        {
+                          "name": "requestBody",
+                          "value": "InventoryRequest(resources=[ResourceUsageRequest(resourceId=18130, amount=0.0, adjustableAmount=null, totalAmount=null, weightSpec=null, batchUuid=null, version=null, invoiceLineId=null, invoiceLineIndex=null, removed=null, batches=null)], comment=null, knownResourceIds=null, newBatchResourceIds=null)"
+                        },
+                        {
+                          "name": "pathParams",
+                          "value": "[16719]"
+                        }
+                      ],
+                      "start": 1797338312099,
+                      "stop": 1797338312451
+                    }
+                  ],
+                  "attachments": [],
+                  "parameters": [
+                    {
+                      "name": "storageId",
+                      "value": "16719"
+                    },
+                    {
+                      "name": "role",
+                      "value": "ADMIN"
+                    },
+                    {
+                      "name": "request",
+                      "value": "InventoryRequest(resources=[ResourceUsageRequest(resourceId=18130, amount=0.0, adjustableAmount=null, totalAmount=null, weightSpec=null, batchUuid=null, version=null, invoiceLineId=null, invoiceLineIndex=null, removed=null, batches=null)], comment=null, knownResourceIds=null, newBatchResourceIds=null)"
+                    }
+                  ],
+                  "start": 1797338312099,
+                  "stop": 1797338312468
+                },
+                {
+                  "name": "API: Закрити сесію інвентаризації на складі 16719",
+                  "status": "passed",
+                  "stage": "finished",
+                  "steps": [
+                    {
+                      "name": "API: отримати поточний стан інвентаризації складу 16719",
+                      "status": "passed",
+                      "stage": "finished",
+                      "steps": [
+                        {
+                          "name": "API Request: GET /api/v1/storages/{id}/inventory/state [default] → InventoryStateResponse as ADMIN",
+                          "status": "passed",
+                          "stage": "finished",
+                          "steps": [],
+                          "attachments": [
+                            {
+                              "name": "HTTP Request",
+                              "source": "e4c39959-2200-4945-9a9d-a81c48c0b0c3-attachment.txt.md",
+                              "type": "text/plain"
+                            },
+                            {
+                              "name": "HTTP Response",
+                              "source": "8a794263-4f18-476c-b468-d2a86134c692-attachment.txt.md",
+                              "type": "text/plain"
+                            }
+                          ],
+                          "parameters": [
+                            {
+                              "name": "endpoint",
+                              "value": "GET /api/v1/storages/{id}/inventory/state [default] → InventoryStateResponse"
+                            },
+                            {
+                              "name": "role",
+                              "value": "ADMIN"
+                            },
+                            {
+                              "name": "requestBody",
+                              "value": "null"
+                            },
+                            {
+                              "name": "pathParams",
+                              "value": "[16719]"
+                            }
+                          ],
+                          "start": 1797338312468,
+                          "stop": 1797338312766
+                        }
+                      ],
+                      "attachments": [],
+                      "parameters": [
+                        {
+                          "name": "storageId",
+                          "value": "16719"
+                        },
+                        {
+                          "name": "role",
+                          "value": "ADMIN"
+                        }
+                      ],
+                      "start": 1797338312468,
+                      "stop": 1797338312773
+                    }
+                  ],
+                  "attachments": [],
+                  "parameters": [
+                    {
+                      "name": "storageId",
+                      "value": "16719"
+                    }
+                  ],
+                  "start": 1797338312468,
+                  "stop": 1797338312773
+                }
+              ],
+              "attachments": [],
+              "parameters": [
+                {
+                  "name": "storageId",
+                  "value": "16719"
+                }
+              ],
+              "start": 1797338310448,
+              "stop": 1797338312773
+            },
+            {
+              "name": "API: DELETE деактивувати локацію id=16719",
+              "status": "passed",
+              "stage": "finished",
+              "steps": [
+                {
+                  "name": "API Request: DELETE /api/v1/storages/{id} [DEACTIVATE] → void as ADMIN",
+                  "status": "passed",
+                  "stage": "finished",
+                  "steps": [],
+                  "attachments": [
+                    {
+                      "name": "HTTP Request",
+                      "source": "9b491748-5bba-4692-aa7d-98204dfc1ceb-attachment.txt.md",
+                      "type": "text/plain"
+                    },
+                    {
+                      "name": "HTTP Response",
+                      "source": "31805438-705e-49ba-8b85-3f8a69bbed86-attachment.txt.md",
+                      "type": "text/plain"
+                    }
+                  ],
+                  "parameters": [
+                    {
+                      "name": "endpoint",
+                      "value": "DELETE /api/v1/storages/{id} [DEACTIVATE] → void"
+                    },
+                    {
+                      "name": "role",
+                      "value": "ADMIN"
+                    },
+                    {
+                      "name": "requestBody",
+                      "value": "null"
+                    },
+                    {
+                      "name": "pathParams",
+                      "value": "[16719]"
+                    }
+                  ],
+                  "start": 1797338312774,
+                  "stop": 1797338313073
+                }
+              ],
+              "attachments": [],
+              "parameters": [
+                {
+                  "name": "role",
+                  "value": "ADMIN"
+                },
+                {
+                  "name": "storageId",
+                  "value": "16719"
+                }
+              ],
+              "start": 1797338312774,
+              "stop": 1797338313073
+            },
+            {
+              "name": "API: GET локація id=16719",
+              "status": "passed",
+              "stage": "finished",
+              "steps": [
+                {
+                  "name": "API Request: GET /api/v1/storages/{id} [default] → StorageResponse as ADMIN",
+                  "status": "passed",
+                  "stage": "finished",
+                  "steps": [],
+                  "attachments": [
+                    {
+                      "name": "HTTP Request",
+                      "source": "e244d85b-6d82-499f-8b81-34171d615e33-attachment.txt.md",
+                      "type": "text/plain"
+                    },
+                    {
+                      "name": "HTTP Response",
+                      "source": "0902a76b-8d42-406f-9090-a43fbc39cf76-attachment.txt.md",
+                      "type": "text/plain"
+                    }
+                  ],
+                  "parameters": [
+                    {
+                      "name": "endpoint",
+                      "value": "GET /api/v1/storages/{id} [default] → StorageResponse"
+                    },
+                    {
+                      "name": "role",
+                      "value": "ADMIN"
+                    },
+                    {
+                      "name": "requestBody",
+                      "value": "null"
+                    },
+                    {
+                      "name": "pathParams",
+                      "value": "[16719]"
+                    }
+                  ],
+                  "start": 1797338313073,
+                  "stop": 1797338313424
+                }
+              ],
+              "attachments": [],
+              "parameters": [
+                {
+                  "name": "role",
+                  "value": "ADMIN"
+                },
+                {
+                  "name": "storageId",
+                  "value": "16719"
+                }
+              ],
+              "start": 1797338313073,
+              "stop": 1797338313424
+            },
+            {
+              "name": "API: Обнулити залишки на складі 16718 інвентаризацією",
+              "status": "passed",
+              "stage": "finished",
+              "steps": [
+                {
+                  "name": "API: Список залишків на складі 16718 з фільтрами",
+                  "status": "passed",
+                  "stage": "finished",
+                  "steps": [
+                    {
+                      "name": "API Request: GET /api/v1/storages/{id}/inventory?size=500 [default] → List<StorageItemResponse> as ADMIN with query params",
+                      "status": "passed",
+                      "stage": "finished",
+                      "steps": [],
+                      "attachments": [
+                        {
+                          "name": "HTTP Request",
+                          "source": "016ccaf5-cdfa-4db7-b6ad-142759e9a8f9-attachment.txt.md",
+                          "type": "text/plain"
+                        },
+                        {
+                          "name": "HTTP Response",
+                          "source": "289ae965-bd8b-4790-8085-b5151825b175-attachment.txt.md",
+                          "type": "text/plain"
+                        }
+                      ],
+                      "parameters": [
+                        {
+                          "name": "endpoint",
+                          "value": "GET /api/v1/storages/{id}/inventory?size=500 [default] → List<StorageItemResponse>"
+                        },
+                        {
+                          "name": "role",
+                          "value": "ADMIN"
+                        },
+                        {
+                          "name": "queryParams",
+                          "value": "{page=0, size=1000}"
+                        },
+                        {
+                          "name": "pathParams",
+                          "value": "[16718]"
+                        }
+                      ],
+                      "start": 1797338313424,
+                      "stop": 1797338313742
+                    }
+                  ],
+                  "attachments": [],
+                  "parameters": [
+                    {
+                      "name": "storageId",
+                      "value": "16718"
+                    },
+                    {
+                      "name": "role",
+                      "value": "ADMIN"
+                    },
+                    {
+                      "name": "queryParams",
+                      "value": "{page=0, size=1000}"
+                    }
+                  ],
+                  "start": 1797338313424,
+                  "stop": 1797338313764
+                },
+                {
+                  "name": "API: Закрити сесію інвентаризації на складі 16718, якщо відкрита",
+                  "status": "passed",
+                  "stage": "finished",
+                  "steps": [
+                    {
+                      "name": "API: отримати поточний стан інвентаризації складу 16718",
+                      "status": "passed",
+                      "stage": "finished",
+                      "steps": [
+                        {
+                          "name": "API Request: GET /api/v1/storages/{id}/inventory/state [default] → InventoryStateResponse as ADMIN",
+                          "status": "passed",
+                          "stage": "finished",
+                          "steps": [],
+                          "attachments": [
+                            {
+                              "name": "HTTP Request",
+                              "source": "8c7eeaf5-4b5e-4ecb-910c-248865074301-attachment.txt.md",
+                              "type": "text/plain"
+                            },
+                            {
+                              "name": "HTTP Response",
+                              "source": "36ecbc9e-0a30-4343-9aee-4c3611184949-attachment.txt.md",
+                              "type": "text/plain"
+                            }
+                          ],
+                          "parameters": [
+                            {
+                              "name": "endpoint",
+                              "value": "GET /api/v1/storages/{id}/inventory/state [default] → InventoryStateResponse"
+                            },
+                            {
+                              "name": "role",
+                              "value": "ADMIN"
+                            },
+                            {
+                              "name": "requestBody",
+                              "value": "null"
+                            },
+                            {
+                              "name": "pathParams",
+                              "value": "[16718]"
+                            }
+                          ],
+                          "start": 1797338313764,
+                          "stop": 1797338314058
+                        }
+                      ],
+                      "attachments": [],
+                      "parameters": [
+                        {
+                          "name": "storageId",
+                          "value": "16718"
+                        },
+                        {
+                          "name": "role",
+                          "value": "ADMIN"
+                        }
+                      ],
+                      "start": 1797338313764,
+                      "stop": 1797338314068
+                    }
+                  ],
+                  "attachments": [],
+                  "parameters": [
+                    {
+                      "name": "storageId",
+                      "value": "16718"
+                    }
+                  ],
+                  "start": 1797338313764,
+                  "stop": 1797338314068
+                },
+                {
+                  "name": "API: Відкрити сесію інвентаризації на складі 16718",
+                  "status": "passed",
+                  "stage": "finished",
+                  "steps": [
+                    {
+                      "name": "API: змінити стан процесу інвентаризації open=true на складі 16718",
+                      "status": "passed",
+                      "stage": "finished",
+                      "steps": [
+                        {
+                          "name": "API: отримати поточний стан інвентаризації складу 16718",
+                          "status": "passed",
+                          "stage": "finished",
+                          "steps": [
+                            {
+                              "name": "API Request: GET /api/v1/storages/{id}/inventory/state [default] → InventoryStateResponse as ADMIN",
+                              "status": "passed",
+                              "stage": "finished",
+                              "steps": [],
+                              "attachments": [
+                                {
+                                  "name": "HTTP Request",
+                                  "source": "3c7a27fa-c08b-43ff-9125-42cb58c6e113-attachment.txt.md",
+                                  "type": "text/plain"
+                                },
+                                {
+                                  "name": "HTTP Response",
+                                  "source": "125d984c-6351-40d0-b577-eb7da4266c13-attachment.txt.md",
+                                  "type": "text/plain"
+                                }
+                              ],
+                              "parameters": [
+                                {
+                                  "name": "endpoint",
+                                  "value": "GET /api/v1/storages/{id}/inventory/state [default] → InventoryStateResponse"
+                                },
+                                {
+                                  "name": "role",
+                                  "value": "ADMIN"
+                                },
+                                {
+                                  "name": "requestBody",
+                                  "value": "null"
+                                },
+                                {
+                                  "name": "pathParams",
+                                  "value": "[16718]"
+                                }
+                              ],
+                              "start": 1797338314068,
+                              "stop": 1797338314356
+                            }
+                          ],
+                          "attachments": [],
+                          "parameters": [
+                            {
+                              "name": "storageId",
+                              "value": "16718"
+                            },
+                            {
+                              "name": "role",
+                              "value": "ADMIN"
+                            }
+                          ],
+                          "start": 1797338314068,
+                          "stop": 1797338314364
+                        },
+                        {
+                          "name": "API: створити запит на інвентаризацію складу 16718 з причиною",
+                          "status": "passed",
+                          "stage": "finished",
+                          "steps": [
+                            {
+                              "name": "API Request: POST /api/v1/storages/inventory [REQUEST_INVENTORY_SESSION] → InventoryProcessResponse as ADMIN",
+                              "status": "passed",
+                              "stage": "finished",
+                              "steps": [],
+                              "attachments": [
+                                {
+                                  "name": "HTTP Request",
+                                  "source": "16dff0e4-8e24-4742-a864-606bd4435cb0-attachment.txt.md",
+                                  "type": "text/plain"
+                                },
+                                {
+                                  "name": "HTTP Response",
+                                  "source": "bcc4e1d5-6dfa-4bc1-9e30-982d14ed6e44-attachment.txt.md",
+                                  "type": "text/plain"
+                                }
+                              ],
+                              "parameters": [
+                                {
+                                  "name": "endpoint",
+                                  "value": "POST /api/v1/storages/inventory [REQUEST_INVENTORY_SESSION] → InventoryProcessResponse"
+                                },
+                                {
+                                  "name": "role",
+                                  "value": "ADMIN"
+                                },
+                                {
+                                  "name": "requestBody",
+                                  "value": "InventoryProcessRequest(storageId=16718, comment=automation inventory request, reason=PARTIAL_RECOUNT)"
+                                },
+                                {
+                                  "name": "pathParams",
+                                  "value": "[]"
+                                }
+                              ],
+                              "start": 1797338314364,
+                              "stop": 1797338314735
+                            }
+                          ],
+                          "attachments": [],
+                          "parameters": [
+                            {
+                              "name": "storageId",
+                              "value": "16718"
+                            },
+                            {
+                              "name": "role",
+                              "value": "ADMIN"
+                            },
+                            {
+                              "name": "reason",
+                              "value": "automation inventory request"
+                            }
+                          ],
+                          "start": 1797338314364,
+                          "stop": 1797338314735
+                        },
+                        {
+                          "name": "API: погодити запит на інвентаризацію складу 16718",
+                          "status": "passed",
+                          "stage": "finished",
+                          "steps": [
+                            {
+                              "name": "API Request: PUT /api/v1/storages/inventory [OPEN_INVENTORY_SESSION] → InventoryProcessResponse as ADMIN",
+                              "status": "passed",
+                              "stage": "finished",
+                              "steps": [],
+                              "attachments": [
+                                {
+                                  "name": "HTTP Request",
+                                  "source": "0f3d65b2-0b66-4355-8d5c-07ac46227413-attachment.txt.md",
+                                  "type": "text/plain"
+                                },
+                                {
+                                  "name": "HTTP Response",
+                                  "source": "4a8f81a9-5922-452d-bbf7-63cf6b46df2f-attachment.txt.md",
+                                  "type": "text/plain"
+                                }
+                              ],
+                              "parameters": [
+                                {
+                                  "name": "endpoint",
+                                  "value": "PUT /api/v1/storages/inventory [OPEN_INVENTORY_SESSION] → InventoryProcessResponse"
+                                },
+                                {
+                                  "name": "role",
+                                  "value": "ADMIN"
+                                },
+                                {
+                                  "name": "requestBody",
+                                  "value": "InventoryProcessRequest(storageId=16718, comment=automation inventory approval, reason=PARTIAL_RECOUNT)"
+                                },
+                                {
+                                  "name": "pathParams",
+                                  "value": "[]"
+                                }
+                              ],
+                              "start": 1797338314735,
+                              "stop": 1797338315042
+                            }
+                          ],
+                          "attachments": [],
+                          "parameters": [
+                            {
+                              "name": "storageId",
+                              "value": "16718"
+                            },
+                            {
+                              "name": "role",
+                              "value": "ADMIN"
+                            },
+                            {
+                              "name": "comment",
+                              "value": "automation inventory approval"
+                            }
+                          ],
+                          "start": 1797338314735,
+                          "stop": 1797338315042
+                        }
+                      ],
+                      "attachments": [],
+                      "parameters": [
+                        {
+                          "name": "storageId",
+                          "value": "16718"
+                        },
+                        {
+                          "name": "role",
+                          "value": "ADMIN"
+                        },
+                        {
+                          "name": "open",
+                          "value": "true"
+                        }
+                      ],
+                      "start": 1797338314068,
+                      "stop": 1797338315042
+                    }
+                  ],
+                  "attachments": [],
+                  "parameters": [
+                    {
+                      "name": "storageId",
+                      "value": "16718"
+                    }
+                  ],
+                  "start": 1797338314068,
+                  "stop": 1797338315052
+                },
+                {
+                  "name": "API: Провести інвентаризацію на складі 16718",
+                  "status": "passed",
+                  "stage": "finished",
+                  "steps": [
+                    {
+                      "name": "API Request: PUT /api/v1/storages/{id}/inventory [UPDATE_INVENTORY] → StorageResponse as ADMIN",
+                      "status": "passed",
+                      "stage": "finished",
+                      "steps": [],
+                      "attachments": [
+                        {
+                          "name": "HTTP Request",
+                          "source": "51672dcb-0c61-42fa-8050-c2e9fb6a2459-attachment.txt.md",
+                          "type": "text/plain"
+                        },
+                        {
+                          "name": "HTTP Response",
+                          "source": "5f121f3f-c8a7-4e98-8009-e2c777b143f1-attachment.txt.md",
+                          "type": "text/plain"
+                        }
+                      ],
+                      "parameters": [
+                        {
+                          "name": "endpoint",
+                          "value": "PUT /api/v1/storages/{id}/inventory [UPDATE_INVENTORY] → StorageResponse"
+                        },
+                        {
+                          "name": "role",
+                          "value": "ADMIN"
+                        },
+                        {
+                          "name": "requestBody",
+                          "value": "InventoryRequest(resources=[ResourceUsageRequest(resourceId=18130, amount=0.0, adjustableAmount=null, totalAmount=null, weightSpec=null, batchUuid=null, version=null, invoiceLineId=null, invoiceLineIndex=null, removed=null, batches=null)], comment=null, knownResourceIds=null, newBatchResourceIds=null)"
+                        },
+                        {
+                          "name": "pathParams",
+                          "value": "[16718]"
+                        }
+                      ],
+                      "start": 1797338315052,
+                      "stop": 1797338315433
+                    }
+                  ],
+                  "attachments": [],
+                  "parameters": [
+                    {
+                      "name": "storageId",
+                      "value": "16718"
+                    },
+                    {
+                      "name": "role",
+                      "value": "ADMIN"
+                    },
+                    {
+                      "name": "request",
+                      "value": "InventoryRequest(resources=[ResourceUsageRequest(resourceId=18130, amount=0.0, adjustableAmount=null, totalAmount=null, weightSpec=null, batchUuid=null, version=null, invoiceLineId=null, invoiceLineIndex=null, removed=null, batches=null)], comment=null, knownResourceIds=null, newBatchResourceIds=null)"
+                    }
+                  ],
+                  "start": 1797338315052,
+                  "stop": 1797338315447
+                },
+                {
+                  "name": "API: Закрити сесію інвентаризації на складі 16718",
+                  "status": "passed",
+                  "stage": "finished",
+                  "steps": [
+                    {
+                      "name": "API: отримати поточний стан інвентаризації складу 16718",
+                      "status": "passed",
+                      "stage": "finished",
+                      "steps": [
+                        {
+                          "name": "API Request: GET /api/v1/storages/{id}/inventory/state [default] → InventoryStateResponse as ADMIN",
+                          "status": "passed",
+                          "stage": "finished",
+                          "steps": [],
+                          "attachments": [
+                            {
+                              "name": "HTTP Request",
+                              "source": "03eb97d0-a68b-4973-a5c9-5aaadf041177-attachment.txt.md",
+                              "type": "text/plain"
+                            },
+                            {
+                              "name": "HTTP Response",
+                              "source": "6b4266d8-72c4-46e6-bbfe-b3523ac9e2ac-attachment.txt.md",
+                              "type": "text/plain"
+                            }
+                          ],
+                          "parameters": [
+                            {
+                              "name": "endpoint",
+                              "value": "GET /api/v1/storages/{id}/inventory/state [default] → InventoryStateResponse"
+                            },
+                            {
+                              "name": "role",
+                              "value": "ADMIN"
+                            },
+                            {
+                              "name": "requestBody",
+                              "value": "null"
+                            },
+                            {
+                              "name": "pathParams",
+                              "value": "[16718]"
+                            }
+                          ],
+                          "start": 1797338315447,
+                          "stop": 1797338315736
+                        }
+                      ],
+                      "attachments": [],
+                      "parameters": [
+                        {
+                          "name": "storageId",
+                          "value": "16718"
+                        },
+                        {
+                          "name": "role",
+                          "value": "ADMIN"
+                        }
+                      ],
+                      "start": 1797338315447,
+                      "stop": 1797338315742
+                    }
+                  ],
+                  "attachments": [],
+                  "parameters": [
+                    {
+                      "name": "storageId",
+                      "value": "16718"
+                    }
+                  ],
+                  "start": 1797338315447,
+                  "stop": 1797338315742
+                }
+              ],
+              "attachments": [],
+              "parameters": [
+                {
+                  "name": "storageId",
+                  "value": "16718"
+                }
+              ],
+              "start": 1797338313424,
+              "stop": 1797338315743
+            },
+            {
+              "name": "API: DELETE деактивувати локацію id=16718",
+              "status": "passed",
+              "stage": "finished",
+              "steps": [
+                {
+                  "name": "API Request: DELETE /api/v1/storages/{id} [DEACTIVATE] → void as ADMIN",
+                  "status": "passed",
+                  "stage": "finished",
+                  "steps": [],
+                  "attachments": [
+                    {
+                      "name": "HTTP Request",
+                      "source": "54c7b089-7aa5-4e68-81e2-d947f577f8d3-attachment.txt.md",
+                      "type": "text/plain"
+                    },
+                    {
+                      "name": "HTTP Response",
+                      "source": "07bb2c21-5296-4773-870f-d0e237d16e1c-attachment.txt.md",
+                      "type": "text/plain"
+                    }
+                  ],
+                  "parameters": [
+                    {
+                      "name": "endpoint",
+                      "value": "DELETE /api/v1/storages/{id} [DEACTIVATE] → void"
+                    },
+                    {
+                      "name": "role",
+                      "value": "ADMIN"
+                    },
+                    {
+                      "name": "requestBody",
+                      "value": "null"
+                    },
+                    {
+                      "name": "pathParams",
+                      "value": "[16718]"
+                    }
+                  ],
+                  "start": 1797338315743,
+                  "stop": 1797338316051
+                }
+              ],
+              "attachments": [],
+              "parameters": [
+                {
+                  "name": "role",
+                  "value": "ADMIN"
+                },
+                {
+                  "name": "storageId",
+                  "value": "16718"
+                }
+              ],
+              "start": 1797338315743,
+              "stop": 1797338316051
+            },
+            {
+              "name": "API: GET локація id=16718",
+              "status": "passed",
+              "stage": "finished",
+              "steps": [
+                {
+                  "name": "API Request: GET /api/v1/storages/{id} [default] → StorageResponse as ADMIN",
+                  "status": "passed",
+                  "stage": "finished",
+                  "steps": [],
+                  "attachments": [
+                    {
+                      "name": "HTTP Request",
+                      "source": "9befec54-e8c2-446d-b123-fcd5b63bce51-attachment.txt.md",
+                      "type": "text/plain"
+                    },
+                    {
+                      "name": "HTTP Response",
+                      "source": "0449a422-c087-4660-9ccd-2716f29d2fac-attachment.txt.md",
+                      "type": "text/plain"
+                    }
+                  ],
+                  "parameters": [
+                    {
+                      "name": "endpoint",
+                      "value": "GET /api/v1/storages/{id} [default] → StorageResponse"
+                    },
+                    {
+                      "name": "role",
+                      "value": "ADMIN"
+                    },
+                    {
+                      "name": "requestBody",
+                      "value": "null"
+                    },
+                    {
+                      "name": "pathParams",
+                      "value": "[16718]"
+                    }
+                  ],
+                  "start": 1797338316051,
+                  "stop": 1797338316360
+                }
+              ],
+              "attachments": [],
+              "parameters": [
+                {
+                  "name": "role",
+                  "value": "ADMIN"
+                },
+                {
+                  "name": "storageId",
+                  "value": "16718"
+                }
+              ],
+              "start": 1797338316051,
+              "stop": 1797338316364
+            },
+            {
+              "name": "API: Обнулити залишки на складі 16717 інвентаризацією",
+              "status": "passed",
+              "stage": "finished",
+              "steps": [
+                {
+                  "name": "API: Список залишків на складі 16717 з фільтрами",
+                  "status": "passed",
+                  "stage": "finished",
+                  "steps": [
+                    {
+                      "name": "API Request: GET /api/v1/storages/{id}/inventory?size=500 [default] → List<StorageItemResponse> as ADMIN with query params",
+                      "status": "passed",
+                      "stage": "finished",
+                      "steps": [],
+                      "attachments": [
+                        {
+                          "name": "HTTP Request",
+                          "source": "b36933b4-dc0d-471b-8090-f4e0bc1a153f-attachment.txt.md",
+                          "type": "text/plain"
+                        },
+                        {
+                          "name": "HTTP Response",
+                          "source": "0de1f7c8-c800-413d-84bb-c75507c0fdc9-attachment.txt.md",
+                          "type": "text/plain"
+                        }
+                      ],
+                      "parameters": [
+                        {
+                          "name": "endpoint",
+                          "value": "GET /api/v1/storages/{id}/inventory?size=500 [default] → List<StorageItemResponse>"
+                        },
+                        {
+                          "name": "role",
+                          "value": "ADMIN"
+                        },
+                        {
+                          "name": "queryParams",
+                          "value": "{page=0, size=1000}"
+                        },
+                        {
+                          "name": "pathParams",
+                          "value": "[16717]"
+                        }
+                      ],
+                      "start": 1797338316364,
+                      "stop": 1797338316657
+                    }
+                  ],
+                  "attachments": [],
+                  "parameters": [
+                    {
+                      "name": "storageId",
+                      "value": "16717"
+                    },
+                    {
+                      "name": "role",
+                      "value": "ADMIN"
+                    },
+                    {
+                      "name": "queryParams",
+                      "value": "{page=0, size=1000}"
+                    }
+                  ],
+                  "start": 1797338316364,
+                  "stop": 1797338316678
+                }
+              ],
+              "attachments": [],
+              "parameters": [
+                {
+                  "name": "storageId",
+                  "value": "16717"
+                }
+              ],
+              "start": 1797338316364,
+              "stop": 1797338316678
+            },
+            {
+              "name": "API: GET локація id=16718",
+              "status": "passed",
+              "stage": "finished",
+              "steps": [
+                {
+                  "name": "API Request: GET /api/v1/storages/{id} [default] → StorageResponse as ADMIN",
+                  "status": "passed",
+                  "stage": "finished",
+                  "steps": [],
+                  "attachments": [
+                    {
+                      "name": "HTTP Request",
+                      "source": "6ab4e4a4-84b1-4f37-9a32-05275b2e3a20-attachment.txt.md",
+                      "type": "text/plain"
+                    },
+                    {
+                      "name": "HTTP Response",
+                      "source": "0b5be080-ddc7-4381-af45-c3048f85659a-attachment.txt.md",
+                      "type": "text/plain"
+                    }
+                  ],
+                  "parameters": [
+                    {
+                      "name": "endpoint",
+                      "value": "GET /api/v1/storages/{id} [default] → StorageResponse"
+                    },
+                    {
+                      "name": "role",
+                      "value": "ADMIN"
+                    },
+                    {
+                      "name": "requestBody",
+                      "value": "null"
+                    },
+                    {
+                      "name": "pathParams",
+                      "value": "[16718]"
+                    }
+                  ],
+                  "start": 1797338316678,
+                  "stop": 1797338316972
+                }
+              ],
+              "attachments": [],
+              "parameters": [
+                {
+                  "name": "role",
+                  "value": "ADMIN"
+                },
+                {
+                  "name": "storageId",
+                  "value": "16718"
+                }
+              ],
+              "start": 1797338316678,
+              "stop": 1797338316977
+            },
+            {
+              "name": "API: GET локація id=16719",
+              "status": "passed",
+              "stage": "finished",
+              "steps": [
+                {
+                  "name": "API Request: GET /api/v1/storages/{id} [default] → StorageResponse as ADMIN",
+                  "status": "passed",
+                  "stage": "finished",
+                  "steps": [],
+                  "attachments": [
+                    {
+                      "name": "HTTP Request",
+                      "source": "15f7e200-8098-4c81-a40a-66f2359d7c2a-attachment.txt.md",
+                      "type": "text/plain"
+                    },
+                    {
+                      "name": "HTTP Response",
+                      "source": "b2d30c4e-6652-49c9-b585-d251f0cd2c2d-attachment.txt.md",
+                      "type": "text/plain"
+                    }
+                  ],
+                  "parameters": [
+                    {
+                      "name": "endpoint",
+                      "value": "GET /api/v1/storages/{id} [default] → StorageResponse"
+                    },
+                    {
+                      "name": "role",
+                      "value": "ADMIN"
+                    },
+                    {
+                      "name": "requestBody",
+                      "value": "null"
+                    },
+                    {
+                      "name": "pathParams",
+                      "value": "[16719]"
+                    }
+                  ],
+                  "start": 1797338316977,
+                  "stop": 1797338317310
+                }
+              ],
+              "attachments": [],
+              "parameters": [
+                {
+                  "name": "role",
+                  "value": "ADMIN"
+                },
+                {
+                  "name": "storageId",
+                  "value": "16719"
+                }
+              ],
+              "start": 1797338316977,
+              "stop": 1797338317315
+            },
+            {
+              "name": "API: DELETE деактивувати локацію id=16717",
+              "status": "passed",
+              "stage": "finished",
+              "steps": [
+                {
+                  "name": "API Request: DELETE /api/v1/storages/{id} [DEACTIVATE] → void as ADMIN",
+                  "status": "passed",
+                  "stage": "finished",
+                  "steps": [],
+                  "attachments": [
+                    {
+                      "name": "HTTP Request",
+                      "source": "45ea482e-b0fc-4031-9097-3a821a81d52f-attachment.txt.md",
+                      "type": "text/plain"
+                    },
+                    {
+                      "name": "HTTP Response",
+                      "source": "676a76ba-aba8-4451-9101-9f8ab02aeaf4-attachment.txt.md",
+                      "type": "text/plain"
+                    }
+                  ],
+                  "parameters": [
+                    {
+                      "name": "endpoint",
+                      "value": "DELETE /api/v1/storages/{id} [DEACTIVATE] → void"
+                    },
+                    {
+                      "name": "role",
+                      "value": "ADMIN"
+                    },
+                    {
+                      "name": "requestBody",
+                      "value": "null"
+                    },
+                    {
+                      "name": "pathParams",
+                      "value": "[16717]"
+                    }
+                  ],
+                  "start": 1797338317317,
+                  "stop": 1797338317615
+                }
+              ],
+              "attachments": [],
+              "parameters": [
+                {
+                  "name": "role",
+                  "value": "ADMIN"
+                },
+                {
+                  "name": "storageId",
+                  "value": "16717"
+                }
+              ],
+              "start": 1797338317317,
+              "stop": 1797338317615
+            },
+            {
+              "name": "API: GET локація id=16717",
+              "status": "passed",
+              "stage": "finished",
+              "steps": [
+                {
+                  "name": "API Request: GET /api/v1/storages/{id} [default] → StorageResponse as ADMIN",
+                  "status": "passed",
+                  "stage": "finished",
+                  "steps": [],
+                  "attachments": [
+                    {
+                      "name": "HTTP Request",
+                      "source": "75c0e1b6-90e1-49ff-9e00-ab942aebb9d2-attachment.txt.md",
+                      "type": "text/plain"
+                    },
+                    {
+                      "name": "HTTP Response",
+                      "source": "e5004719-a4e2-4b3f-857b-8bb7166321b6-attachment.txt.md",
+                      "type": "text/plain"
+                    }
+                  ],
+                  "parameters": [
+                    {
+                      "name": "endpoint",
+                      "value": "GET /api/v1/storages/{id} [default] → StorageResponse"
+                    },
+                    {
+                      "name": "role",
+                      "value": "ADMIN"
+                    },
+                    {
+                      "name": "requestBody",
+                      "value": "null"
+                    },
+                    {
+                      "name": "pathParams",
+                      "value": "[16717]"
+                    }
+                  ],
+                  "start": 1797338317615,
+                  "stop": 1797338317904
+                }
+              ],
+              "attachments": [],
+              "parameters": [
+                {
+                  "name": "role",
+                  "value": "ADMIN"
+                },
+                {
+                  "name": "storageId",
+                  "value": "16717"
+                }
+              ],
+              "start": 1797338317615,
+              "stop": 1797338317908
+            },
+            {
+              "name": "API: деактивувати ресурс id=18130",
+              "status": "passed",
+              "stage": "finished",
+              "steps": [
+                {
+                  "name": "API Request: DELETE /api/v1/resources/{id} [DEACTIVATE] → void as ADMIN",
+                  "status": "passed",
+                  "stage": "finished",
+                  "steps": [],
+                  "attachments": [
+                    {
+                      "name": "HTTP Request",
+                      "source": "910a4fa7-e177-4ca1-9bdd-64a98c4d8499-attachment.txt.md",
+                      "type": "text/plain"
+                    },
+                    {
+                      "name": "HTTP Response",
+                      "source": "8e100d06-c632-4f86-974d-85c17cf41eb8-attachment.txt.md",
+                      "type": "text/plain"
+                    }
+                  ],
+                  "parameters": [
+                    {
+                      "name": "endpoint",
+                      "value": "DELETE /api/v1/resources/{id} [DEACTIVATE] → void"
+                    },
+                    {
+                      "name": "role",
+                      "value": "ADMIN"
+                    },
+                    {
+                      "name": "requestBody",
+                      "value": "null"
+                    },
+                    {
+                      "name": "pathParams",
+                      "value": "[18130]"
+                    }
+                  ],
+                  "start": 1797338317910,
+                  "stop": 1797338318230
+                }
+              ],
+              "attachments": [],
+              "parameters": [
+                {
+                  "name": "role",
+                  "value": "ADMIN"
+                },
+                {
+                  "name": "resourceId",
+                  "value": "18130"
+                }
+              ],
+              "start": 1797338317909,
+              "stop": 1797338318230
+            },
+            {
+              "name": "API: GET ресурс id=18130",
+              "status": "passed",
+              "stage": "finished",
+              "steps": [
+                {
+                  "name": "API Request: GET /api/v1/resources/{id} [default] → ResourceResponse as ADMIN",
+                  "status": "passed",
+                  "stage": "finished",
+                  "steps": [],
+                  "attachments": [
+                    {
+                      "name": "HTTP Request",
+                      "source": "94ecbf37-7191-4db5-80f3-cd4f971036cc-attachment.txt.md",
+                      "type": "text/plain"
+                    },
+                    {
+                      "name": "HTTP Response",
+                      "source": "0908addf-13a5-4868-a628-ef5f14ed2e84-attachment.txt.md",
+                      "type": "text/plain"
+                    }
+                  ],
+                  "parameters": [
+                    {
+                      "name": "endpoint",
+                      "value": "GET /api/v1/resources/{id} [default] → ResourceResponse"
+                    },
+                    {
+                      "name": "role",
+                      "value": "ADMIN"
+                    },
+                    {
+                      "name": "requestBody",
+                      "value": "null"
+                    },
+                    {
+                      "name": "pathParams",
+                      "value": "[18130]"
+                    }
+                  ],
+                  "start": 1797338318232,
+                  "stop": 1797338318526
+                }
+              ],
+              "attachments": [],
+              "parameters": [
+                {
+                  "name": "role",
+                  "value": "ADMIN"
+                },
+                {
+                  "name": "resourceId",
+                  "value": "18130"
+                }
+              ],
+              "start": 1797338318231,
+              "stop": 1797338318529
+            }
+          ],
+          "attachments": [
+            {
+              "name": "Owned resource cleanup 18130",
+              "source": "e014c2c3-3daa-4105-a81c-cfb19d5ad0f3-attachment.txt.md",
+              "type": "text/plain"
+            },
+            {
+              "name": "Cleanup verified",
+              "source": "17fde9fa-44d4-4247-bdfb-57c480616ee6-attachment.txt.md",
+              "type": "text/plain"
+            }
+          ],
+          "parameters": [],
+          "start": 1797338310147,
+          "stop": 1797338318531
+        }
+      ],
+      "attachments": [],
+      "parameters": [],
+      "start": 1797338310147,
+      "stop": 1797338318531
+    },
+    {
+      "name": "classTeardown",
+      "status": "passed",
+      "stage": "finished",
+      "description": "",
+      "steps": [],
+      "attachments": [],
+      "parameters": [],
+      "start": 1797338318531,
+      "stop": 1797338318537
+    }
+  ],
+  "start": 1797338283992,
+  "stop": 1797338318543
+}

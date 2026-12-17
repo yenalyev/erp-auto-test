@@ -1,0 +1,440 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testng-results ignored="0" total="15" passed="15" failed="0" skipped="0">
+  <reporter-output>
+  </reporter-output>
+  <suite started-at="2026-11-25T16:43:20 EET" name="Receipt amount separators" finished-at="2026-11-25T16:48:12 EET" duration-ms="292662">
+    <groups>
+    </groups>
+    <test started-at="2026-11-25T16:43:20 EET" name="Receipt amount keyboard and clipboard" finished-at="2026-11-25T16:48:12 EET" duration-ms="292662">
+      <class name="com.erp.tests.ui.RelocationAmountSeparatorsUiTest">
+        <test-method is-config="true" signature="globalSetup()[pri:0, instance:com.erp.tests.ui.RelocationAmountSeparatorsUiTest@11228bee]" started-at="2026-11-25T16:43:11 EET" name="globalSetup" finished-at="2026-11-25T16:43:20 EET" duration-ms="8487" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- globalSetup -->
+        <test-method is-config="true" signature="baseTestClassSetup()[pri:0, instance:com.erp.tests.ui.RelocationAmountSeparatorsUiTest@11228bee]" started-at="2026-11-25T16:43:20 EET" name="baseTestClassSetup" finished-at="2026-11-25T16:43:41 EET" duration-ms="21015" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- baseTestClassSetup -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.RelocationAmountSeparatorsUiTest@11228bee]" started-at="2026-11-25T16:43:41 EET" name="testSetup" finished-at="2026-11-25T16:43:41 EET" duration-ms="87" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="invalidPastePreservesValidAmount()[pri:0, instance:com.erp.tests.ui.RelocationAmountSeparatorsUiTest@11228bee]" started-at="2026-11-25T16:43:41 EET" name="invalidPastePreservesValidAmount" finished-at="2026-11-25T16:43:55 EET" duration-ms="13780" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- invalidPastePreservesValidAmount -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.RelocationAmountSeparatorsUiTest@11228bee]" started-at="2026-11-25T16:43:55 EET" name="uiTestTeardown" finished-at="2026-11-25T16:43:55 EET" duration-ms="6" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.RelocationAmountSeparatorsUiTest@11228bee]" started-at="2026-11-25T16:43:55 EET" name="testTeardown" finished-at="2026-11-25T16:43:55 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.RelocationAmountSeparatorsUiTest@11228bee]" started-at="2026-11-25T16:43:55 EET" name="testSetup" finished-at="2026-11-25T16:43:55 EET" duration-ms="87" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="mixedSeparatorsRecalculateAndClearTotal()[pri:0, instance:com.erp.tests.ui.RelocationAmountSeparatorsUiTest@11228bee]" started-at="2026-11-25T16:43:55 EET" name="mixedSeparatorsRecalculateAndClearTotal" finished-at="2026-11-25T16:44:07 EET" duration-ms="11687" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- mixedSeparatorsRecalculateAndClearTotal -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.RelocationAmountSeparatorsUiTest@11228bee]" started-at="2026-11-25T16:44:07 EET" name="uiTestTeardown" finished-at="2026-11-25T16:44:07 EET" duration-ms="13" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.RelocationAmountSeparatorsUiTest@11228bee]" started-at="2026-11-25T16:44:07 EET" name="testTeardown" finished-at="2026-11-25T16:44:07 EET" duration-ms="4" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.RelocationAmountSeparatorsUiTest@11228bee]" started-at="2026-11-25T16:44:07 EET" name="testSetup" finished-at="2026-11-25T16:44:07 EET" duration-ms="147" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="pasteComma(java.lang.String)[pri:0, instance:com.erp.tests.ui.RelocationAmountSeparatorsUiTest@11228bee]" started-at="2026-11-25T16:44:07 EET" name="pasteComma" data-provider="amounts" finished-at="2026-11-25T16:44:23 EET" duration-ms="15737" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[1234.56]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- pasteComma -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.RelocationAmountSeparatorsUiTest@11228bee]" started-at="2026-11-25T16:44:23 EET" name="uiTestTeardown" finished-at="2026-11-25T16:44:23 EET" duration-ms="9" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.RelocationAmountSeparatorsUiTest@11228bee]" started-at="2026-11-25T16:44:23 EET" name="testTeardown" finished-at="2026-11-25T16:44:23 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.RelocationAmountSeparatorsUiTest@11228bee]" started-at="2026-11-25T16:44:23 EET" name="testSetup" finished-at="2026-11-25T16:44:23 EET" duration-ms="149" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="pasteComma(java.lang.String)[pri:0, instance:com.erp.tests.ui.RelocationAmountSeparatorsUiTest@11228bee]" started-at="2026-11-25T16:44:23 EET" name="pasteComma" data-provider="amounts" finished-at="2026-11-25T16:44:39 EET" duration-ms="16427" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[0.01]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- pasteComma -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.RelocationAmountSeparatorsUiTest@11228bee]" started-at="2026-11-25T16:44:40 EET" name="uiTestTeardown" finished-at="2026-11-25T16:44:40 EET" duration-ms="5" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.RelocationAmountSeparatorsUiTest@11228bee]" started-at="2026-11-25T16:44:40 EET" name="testTeardown" finished-at="2026-11-25T16:44:40 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.RelocationAmountSeparatorsUiTest@11228bee]" started-at="2026-11-25T16:44:40 EET" name="testSetup" finished-at="2026-11-25T16:44:40 EET" duration-ms="115" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="pasteComma(java.lang.String)[pri:0, instance:com.erp.tests.ui.RelocationAmountSeparatorsUiTest@11228bee]" started-at="2026-11-25T16:44:40 EET" name="pasteComma" data-provider="amounts" finished-at="2026-11-25T16:44:55 EET" duration-ms="15358" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[0.00]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- pasteComma -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.RelocationAmountSeparatorsUiTest@11228bee]" started-at="2026-11-25T16:44:55 EET" name="uiTestTeardown" finished-at="2026-11-25T16:44:55 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.RelocationAmountSeparatorsUiTest@11228bee]" started-at="2026-11-25T16:44:55 EET" name="testTeardown" finished-at="2026-11-25T16:44:55 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.RelocationAmountSeparatorsUiTest@11228bee]" started-at="2026-11-25T16:44:55 EET" name="testSetup" finished-at="2026-11-25T16:44:55 EET" duration-ms="84" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="pasteDot(java.lang.String)[pri:0, instance:com.erp.tests.ui.RelocationAmountSeparatorsUiTest@11228bee]" started-at="2026-11-25T16:44:55 EET" name="pasteDot" data-provider="amounts" finished-at="2026-11-25T16:45:15 EET" duration-ms="19709" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[1234.56]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- pasteDot -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.RelocationAmountSeparatorsUiTest@11228bee]" started-at="2026-11-25T16:45:15 EET" name="uiTestTeardown" finished-at="2026-11-25T16:45:15 EET" duration-ms="5" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.RelocationAmountSeparatorsUiTest@11228bee]" started-at="2026-11-25T16:45:15 EET" name="testTeardown" finished-at="2026-11-25T16:45:15 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.RelocationAmountSeparatorsUiTest@11228bee]" started-at="2026-11-25T16:45:15 EET" name="testSetup" finished-at="2026-11-25T16:45:15 EET" duration-ms="88" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="pasteDot(java.lang.String)[pri:0, instance:com.erp.tests.ui.RelocationAmountSeparatorsUiTest@11228bee]" started-at="2026-11-25T16:45:15 EET" name="pasteDot" data-provider="amounts" finished-at="2026-11-25T16:45:30 EET" duration-ms="14670" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[0.01]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- pasteDot -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.RelocationAmountSeparatorsUiTest@11228bee]" started-at="2026-11-25T16:45:30 EET" name="uiTestTeardown" finished-at="2026-11-25T16:45:30 EET" duration-ms="8" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.RelocationAmountSeparatorsUiTest@11228bee]" started-at="2026-11-25T16:45:30 EET" name="testTeardown" finished-at="2026-11-25T16:45:30 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.RelocationAmountSeparatorsUiTest@11228bee]" started-at="2026-11-25T16:45:30 EET" name="testSetup" finished-at="2026-11-25T16:45:30 EET" duration-ms="135" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="pasteDot(java.lang.String)[pri:0, instance:com.erp.tests.ui.RelocationAmountSeparatorsUiTest@11228bee]" started-at="2026-11-25T16:45:30 EET" name="pasteDot" data-provider="amounts" finished-at="2026-11-25T16:45:44 EET" duration-ms="13732" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[0.00]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- pasteDot -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.RelocationAmountSeparatorsUiTest@11228bee]" started-at="2026-11-25T16:45:44 EET" name="uiTestTeardown" finished-at="2026-11-25T16:45:44 EET" duration-ms="6" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.RelocationAmountSeparatorsUiTest@11228bee]" started-at="2026-11-25T16:45:44 EET" name="testTeardown" finished-at="2026-11-25T16:45:44 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.RelocationAmountSeparatorsUiTest@11228bee]" started-at="2026-11-25T16:45:44 EET" name="testSetup" finished-at="2026-11-25T16:45:44 EET" duration-ms="103" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="pasteReplacesSelectionAndAppendsFraction()[pri:0, instance:com.erp.tests.ui.RelocationAmountSeparatorsUiTest@11228bee]" started-at="2026-11-25T16:45:44 EET" name="pasteReplacesSelectionAndAppendsFraction" finished-at="2026-11-25T16:45:58 EET" duration-ms="13592" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- pasteReplacesSelectionAndAppendsFraction -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.RelocationAmountSeparatorsUiTest@11228bee]" started-at="2026-11-25T16:45:58 EET" name="uiTestTeardown" finished-at="2026-11-25T16:45:58 EET" duration-ms="9" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.RelocationAmountSeparatorsUiTest@11228bee]" started-at="2026-11-25T16:45:58 EET" name="testTeardown" finished-at="2026-11-25T16:45:58 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.RelocationAmountSeparatorsUiTest@11228bee]" started-at="2026-11-25T16:45:58 EET" name="testSetup" finished-at="2026-11-25T16:45:58 EET" duration-ms="207" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="typeComma(java.lang.String)[pri:0, instance:com.erp.tests.ui.RelocationAmountSeparatorsUiTest@11228bee]" started-at="2026-11-25T16:45:58 EET" name="typeComma" data-provider="amounts" finished-at="2026-11-25T16:46:13 EET" duration-ms="14995" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[1234.56]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- typeComma -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.RelocationAmountSeparatorsUiTest@11228bee]" started-at="2026-11-25T16:46:14 EET" name="uiTestTeardown" finished-at="2026-11-25T16:46:14 EET" duration-ms="35" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.RelocationAmountSeparatorsUiTest@11228bee]" started-at="2026-11-25T16:46:14 EET" name="testTeardown" finished-at="2026-11-25T16:46:14 EET" duration-ms="11" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.RelocationAmountSeparatorsUiTest@11228bee]" started-at="2026-11-25T16:46:14 EET" name="testSetup" finished-at="2026-11-25T16:46:14 EET" duration-ms="524" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="typeComma(java.lang.String)[pri:0, instance:com.erp.tests.ui.RelocationAmountSeparatorsUiTest@11228bee]" started-at="2026-11-25T16:46:14 EET" name="typeComma" data-provider="amounts" finished-at="2026-11-25T16:46:29 EET" duration-ms="15168" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[0.01]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- typeComma -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.RelocationAmountSeparatorsUiTest@11228bee]" started-at="2026-11-25T16:46:29 EET" name="uiTestTeardown" finished-at="2026-11-25T16:46:29 EET" duration-ms="7" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.RelocationAmountSeparatorsUiTest@11228bee]" started-at="2026-11-25T16:46:30 EET" name="testTeardown" finished-at="2026-11-25T16:46:30 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.RelocationAmountSeparatorsUiTest@11228bee]" started-at="2026-11-25T16:46:30 EET" name="testSetup" finished-at="2026-11-25T16:46:30 EET" duration-ms="121" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="typeComma(java.lang.String)[pri:0, instance:com.erp.tests.ui.RelocationAmountSeparatorsUiTest@11228bee]" started-at="2026-11-25T16:46:30 EET" name="typeComma" data-provider="amounts" finished-at="2026-11-25T16:46:49 EET" duration-ms="19545" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[0.00]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- typeComma -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.RelocationAmountSeparatorsUiTest@11228bee]" started-at="2026-11-25T16:46:49 EET" name="uiTestTeardown" finished-at="2026-11-25T16:46:49 EET" duration-ms="7" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.RelocationAmountSeparatorsUiTest@11228bee]" started-at="2026-11-25T16:46:49 EET" name="testTeardown" finished-at="2026-11-25T16:46:49 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.RelocationAmountSeparatorsUiTest@11228bee]" started-at="2026-11-25T16:46:49 EET" name="testSetup" finished-at="2026-11-25T16:46:49 EET" duration-ms="103" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="typeDot(java.lang.String)[pri:0, instance:com.erp.tests.ui.RelocationAmountSeparatorsUiTest@11228bee]" started-at="2026-11-25T16:46:49 EET" name="typeDot" data-provider="amounts" finished-at="2026-11-25T16:47:05 EET" duration-ms="15494" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[1234.56]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- typeDot -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.RelocationAmountSeparatorsUiTest@11228bee]" started-at="2026-11-25T16:47:05 EET" name="uiTestTeardown" finished-at="2026-11-25T16:47:05 EET" duration-ms="6" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.RelocationAmountSeparatorsUiTest@11228bee]" started-at="2026-11-25T16:47:05 EET" name="testTeardown" finished-at="2026-11-25T16:47:05 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.RelocationAmountSeparatorsUiTest@11228bee]" started-at="2026-11-25T16:47:05 EET" name="testSetup" finished-at="2026-11-25T16:47:05 EET" duration-ms="113" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="typeDot(java.lang.String)[pri:0, instance:com.erp.tests.ui.RelocationAmountSeparatorsUiTest@11228bee]" started-at="2026-11-25T16:47:05 EET" name="typeDot" data-provider="amounts" finished-at="2026-11-25T16:47:26 EET" duration-ms="20523" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[0.01]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- typeDot -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.RelocationAmountSeparatorsUiTest@11228bee]" started-at="2026-11-25T16:47:26 EET" name="uiTestTeardown" finished-at="2026-11-25T16:47:26 EET" duration-ms="16" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.RelocationAmountSeparatorsUiTest@11228bee]" started-at="2026-11-25T16:47:26 EET" name="testTeardown" finished-at="2026-11-25T16:47:26 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.RelocationAmountSeparatorsUiTest@11228bee]" started-at="2026-11-25T16:47:26 EET" name="testSetup" finished-at="2026-11-25T16:47:26 EET" duration-ms="269" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="typeDot(java.lang.String)[pri:0, instance:com.erp.tests.ui.RelocationAmountSeparatorsUiTest@11228bee]" started-at="2026-11-25T16:47:26 EET" name="typeDot" data-provider="amounts" finished-at="2026-11-25T16:47:48 EET" duration-ms="21607" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[0.00]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- typeDot -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.RelocationAmountSeparatorsUiTest@11228bee]" started-at="2026-11-25T16:47:48 EET" name="uiTestTeardown" finished-at="2026-11-25T16:47:48 EET" duration-ms="18" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.RelocationAmountSeparatorsUiTest@11228bee]" started-at="2026-11-25T16:47:48 EET" name="testTeardown" finished-at="2026-11-25T16:47:48 EET" duration-ms="7" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="cleanupAmounts()[pri:0, instance:com.erp.tests.ui.RelocationAmountSeparatorsUiTest@11228bee]" started-at="2026-11-25T16:47:48 EET" name="cleanupAmounts" finished-at="2026-11-25T16:48:12 EET" duration-ms="24009" status="FAIL">
+          <exception class="java.lang.NoClassDefFoundError">
+            <message>
+              <![CDATA[com/erp/fixtures/TestArtifactCleanup]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[java.lang.NoClassDefFoundError: com/erp/fixtures/TestArtifactCleanup
+at com.erp.fixtures.ReceivedDateFixture.lambda$cleanupOwned$3(ReceivedDateFixture.java:105)
+at com.erp.fixtures.ReceivedDateFixture.attempt(ReceivedDateFixture.java:114)
+at com.erp.fixtures.ReceivedDateFixture.cleanupOwned(ReceivedDateFixture.java:105)
+at com.erp.tests.ui.RelocationAmountSeparatorsUiTest.cleanupAmounts(RelocationAmountSeparatorsUiTest.java:49)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)
+at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethodConsideringTimeout(MethodInvocationHelper.java:71)
+at org.testng.internal.invokers.ConfigInvoker.invokeConfigurationMethod(ConfigInvoker.java:400)
+at org.testng.internal.invokers.ConfigInvoker.invokeConfigurations(ConfigInvoker.java:333)
+at org.testng.internal.invokers.TestMethodWorker.invokeAfterClassConfigurations(TestMethodWorker.java:238)
+at org.testng.internal.invokers.TestMethodWorker.invokeAfterClassMethods(TestMethodWorker.java:223)
+at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:137)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+at org.testng.TestRunner.privateRun(TestRunner.java:739)
+at org.testng.TestRunner.run(TestRunner.java:614)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+at org.testng.TestNG.runSuites(TestNG.java:1112)
+at org.testng.TestNG.run(TestNG.java:1079)
+at org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:308)
+at org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:71)
+at org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:113)
+at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+Caused by: java.lang.ClassNotFoundException: com.erp.fixtures.TestArtifactCleanup
+at java.base/jdk.internal.loader.BuiltinClassLoader.loadClass(BuiltinClassLoader.java:580)
+at java.base/java.lang.ClassLoader.loadClass(ClassLoader.java:490)
+... 33 more
+]]>
+            </full-stacktrace>
+          </exception> <!-- java.lang.NoClassDefFoundError -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupAmounts -->
+        <test-method is-config="true" signature="classTeardown()[pri:0, instance:com.erp.tests.ui.RelocationAmountSeparatorsUiTest@11228bee]" started-at="2026-11-25T16:48:12 EET" name="classTeardown" finished-at="2026-11-25T16:48:12 EET" duration-ms="24" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- classTeardown -->
+        <test-method is-config="true" signature="globalTeardown()[pri:0, instance:com.erp.tests.ui.RelocationAmountSeparatorsUiTest@11228bee]" started-at="2026-11-25T16:48:12 EET" name="globalTeardown" finished-at="2026-11-25T16:48:12 EET" duration-ms="4" status="FAIL">
+          <exception class="java.lang.NoClassDefFoundError">
+            <message>
+              <![CDATA[com/erp/fixtures/TestArtifactCleanup]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[java.lang.NoClassDefFoundError: com/erp/fixtures/TestArtifactCleanup
+at com.erp.fixtures.UserFixture.deactivateTrackedUsers(UserFixture.java:499)
+at com.erp.fixtures.RuntimeIdentityFixture.cleanupUsers(RuntimeIdentityFixture.java:156)
+at com.erp.tests.BaseTest.globalTeardown(BaseTest.java:145)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)
+at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethodConsideringTimeout(MethodInvocationHelper.java:71)
+at org.testng.internal.invokers.ConfigInvoker.invokeConfigurationMethod(ConfigInvoker.java:400)
+at org.testng.internal.invokers.ConfigInvoker.invokeConfigurations(ConfigInvoker.java:333)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:386)
+at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+at org.testng.TestNG.runSuites(TestNG.java:1112)
+at org.testng.TestNG.run(TestNG.java:1079)
+at org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:308)
+at org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:71)
+at org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:113)
+at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+Caused by: java.lang.ClassNotFoundException: com.erp.fixtures.TestArtifactCleanup
+at java.base/jdk.internal.loader.BuiltinClassLoader.loadClass(BuiltinClassLoader.java:580)
+at java.base/java.lang.ClassLoader.loadClass(ClassLoader.java:490)
+... 24 more
+]]>
+            </full-stacktrace>
+          </exception> <!-- java.lang.NoClassDefFoundError -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- globalTeardown -->
+      </class> <!-- com.erp.tests.ui.RelocationAmountSeparatorsUiTest -->
+    </test> <!-- Receipt amount keyboard and clipboard -->
+  </suite> <!-- Receipt amount separators -->
+</testng-results>

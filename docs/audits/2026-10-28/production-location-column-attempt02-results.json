@@ -1,0 +1,37 @@
+{
+  "remoteRunId": "production-location-column-20261028-02",
+  "runName": "Production Location column — test harness diagnostics 02",
+  "suite": "production-location-columns",
+  "environment": "dev",
+  "buildName": "2026-10-28 attempt 02",
+  "results": [
+    {
+      "testCaseId": "TC-PROD-LOC-UI-001",
+      "status": "FAIL",
+      "durationMs": 37521,
+      "executedAt": "2026-10-28T14:33:40",
+      "errorMessage": "TEST HARNESS issue, not a product defect: exact accessible header locator did not match sortable header; corrected before attempt 03. Actual: Timeout 30000ms exceeded"
+    },
+    {
+      "testCaseId": "TC-PROD-LOC-UI-002",
+      "status": "FAIL",
+      "durationMs": 36471,
+      "executedAt": "2026-10-28T14:34:18",
+      "errorMessage": "TEST HARNESS issue, not a product defect: exact accessible header locator did not match sortable header; corrected before attempt 03. Actual: Timeout 30000ms exceeded"
+    },
+    {
+      "testCaseId": "TC-PROD-LOC-UI-003",
+      "status": "FAIL",
+      "durationMs": 108871,
+      "executedAt": "2026-10-28T14:36:07",
+      "errorMessage": "TEST HARNESS issue, not a product defect: exact accessible header locator did not match sortable header; corrected before attempt 03. Actual: Timeout 30000ms exceeded"
+    },
+    {
+      "testCaseId": "TC-PROD-LOC-UI-004",
+      "status": "FAIL",
+      "durationMs": 35623,
+      "executedAt": "2026-10-28T14:34:55",
+      "errorMessage": "TEST HARNESS issue, not a product defect: exact accessible header locator did not match sortable header; corrected before attempt 03. Actual: Timeout 30000ms exceeded"
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testng-results ignored="0" total="1" passed="1" failed="0" skipped="0">
+  <reporter-output>
+  </reporter-output>
+  <suite started-at="2026-10-29T10:30:59 EET" name="Surefire suite" finished-at="2026-10-29T10:31:47 EET" duration-ms="48255">
+    <groups>
+    </groups>
+    <test started-at="2026-10-29T10:30:59 EET" name="Surefire test" finished-at="2026-10-29T10:31:47 EET" duration-ms="48255">
+      <class name="com.erp.tests.ui.EquipmentCommentUiTest">
+        <test-method is-config="true" signature="globalSetup()[pri:0, instance:com.erp.tests.ui.EquipmentCommentUiTest@363c4251]" started-at="2026-10-29T10:30:50 EET" name="globalSetup" finished-at="2026-10-29T10:30:59 EET" duration-ms="9010" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- globalSetup -->
+        <test-method is-config="true" signature="baseTestClassSetup()[pri:0, instance:com.erp.tests.ui.EquipmentCommentUiTest@363c4251]" started-at="2026-10-29T10:30:59 EET" name="baseTestClassSetup" finished-at="2026-10-29T10:30:59 EET" duration-ms="69" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- baseTestClassSetup -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.EquipmentCommentUiTest@363c4251]" started-at="2026-10-29T10:30:59 EET" name="testSetup" finished-at="2026-10-29T10:30:59 EET" duration-ms="178" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method is-config="true" signature="prepareComments()[pri:0, instance:com.erp.tests.ui.EquipmentCommentUiTest@363c4251]" started-at="2026-10-29T10:30:59 EET" name="prepareComments" finished-at="2026-10-29T10:31:18 EET" duration-ms="18419" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- prepareComments -->
+        <test-method signature="operationCommentAppearsInBothHistories(java.lang.String,java.lang.String)[pri:0, instance:com.erp.tests.ui.EquipmentCommentUiTest@363c4251]" started-at="2026-10-29T10:31:18 EET" name="operationCommentAppearsInBothHistories" data-provider="historyOperations" finished-at="2026-10-29T10:31:38 EET" duration-ms="19797" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[WRITE_OFF]]>
+              </value>
+            </param>
+            <param index="1">
+              <value>
+                <![CDATA[Списано]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- operationCommentAppearsInBothHistories -->
+        <test-method is-config="true" signature="cleanupComments()[pri:0, instance:com.erp.tests.ui.EquipmentCommentUiTest@363c4251]" started-at="2026-10-29T10:31:38 EET" name="cleanupComments" finished-at="2026-10-29T10:31:47 EET" duration-ms="9165" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupComments -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.EquipmentCommentUiTest@363c4251]" started-at="2026-10-29T10:31:47 EET" name="uiTestTeardown" finished-at="2026-10-29T10:31:47 EET" duration-ms="10" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.EquipmentCommentUiTest@363c4251]" started-at="2026-10-29T10:31:47 EET" name="testTeardown" finished-at="2026-10-29T10:31:47 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="classTeardown()[pri:0, instance:com.erp.tests.ui.EquipmentCommentUiTest@363c4251]" started-at="2026-10-29T10:31:47 EET" name="classTeardown" finished-at="2026-10-29T10:31:47 EET" duration-ms="12" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- classTeardown -->
+        <test-method is-config="true" signature="globalTeardown()[pri:0, instance:com.erp.tests.ui.EquipmentCommentUiTest@363c4251]" started-at="2026-10-29T10:31:47 EET" name="globalTeardown" finished-at="2026-10-29T10:31:47 EET" duration-ms="129" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- globalTeardown -->
+      </class> <!-- com.erp.tests.ui.EquipmentCommentUiTest -->
+    </test> <!-- Surefire test -->
+  </suite> <!-- Surefire suite -->
+</testng-results>

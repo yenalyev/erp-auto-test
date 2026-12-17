@@ -1,0 +1,171 @@
+{
+  "baseUrl": "http://localhost:18100",
+  "feature": {
+    "created": false,
+    "updated": true
+  },
+  "acceptanceCriteria": {
+    "created": [],
+    "updated": [
+      "AC-01",
+      "AC-02",
+      "AC-03"
+    ]
+  },
+  "testCases": {
+    "created": [
+      "TC-REL-RECEIVED-DATE-008"
+    ],
+    "updated": [
+      "TC-REL-RECEIVED-DATE-001",
+      "TC-REL-RECEIVED-DATE-002",
+      "TC-REL-RECEIVED-DATE-003",
+      "TC-UI-REL-RECEIVED-DATE-001",
+      "TC-UI-REL-RECEIVED-DATE-002",
+      "TC-UI-REL-RECEIVED-DATE-003",
+      "TC-REL-RECEIVED-DATE-004",
+      "TC-REL-RECEIVED-DATE-005",
+      "TC-REL-RECEIVED-DATE-006",
+      "TC-REL-RECEIVED-DATE-007",
+      "TC-REL-DATE-017"
+    ]
+  },
+  "verification": {
+    "featureId": "REQ-EDIT_REL-009",
+    "parentFeatureId": "REQ-EDIT_REL",
+    "status": "ACTIVE",
+    "documentationLength": 4096,
+    "documentationSha256": "df41cb62bc305e1274f46a385f309a67a774ba04e973f40cb731e6fbb6ee7da8",
+    "sourceDocumentationSha256": "df41cb62bc305e1274f46a385f309a67a774ba04e973f40cb731e6fbb6ee7da8",
+    "requiredAcPresent": true,
+    "managedAcCount": 3,
+    "managedCaseCount": 12,
+    "automatedCaseCount": 12,
+    "manualCaseCount": 0,
+    "allCasesPresent": true,
+    "documentationMatchesSource": true,
+    "testCases": {
+      "TC-REL-RECEIVED-DATE-001": {
+        "featureId": "REQ-EDIT_REL-009",
+        "acId": "AC-01",
+        "status": "ACTIVE",
+        "apiAutomationIds": [
+          "TC-REL-RECEIVED-DATE-001"
+        ],
+        "uiAutomationIds": [],
+        "stepCount": 2
+      },
+      "TC-REL-RECEIVED-DATE-002": {
+        "featureId": "REQ-EDIT_REL-009",
+        "acId": "AC-02",
+        "status": "ACTIVE",
+        "apiAutomationIds": [
+          "TC-REL-RECEIVED-DATE-002"
+        ],
+        "uiAutomationIds": [],
+        "stepCount": 2
+      },
+      "TC-REL-RECEIVED-DATE-003": {
+        "featureId": "REQ-EDIT_REL-009",
+        "acId": "AC-03",
+        "status": "ACTIVE",
+        "apiAutomationIds": [
+          "TC-REL-RECEIVED-DATE-003"
+        ],
+        "uiAutomationIds": [],
+        "stepCount": 2
+      },
+      "TC-UI-REL-RECEIVED-DATE-001": {
+        "featureId": "REQ-EDIT_REL-009",
+        "acId": "AC-03",
+        "status": "ACTIVE",
+        "apiAutomationIds": [],
+        "uiAutomationIds": [
+          "TC-UI-REL-RECEIVED-DATE-001"
+        ],
+        "stepCount": 2
+      },
+      "TC-UI-REL-RECEIVED-DATE-002": {
+        "featureId": "REQ-EDIT_REL-009",
+        "acId": "AC-01",
+        "status": "ACTIVE",
+        "apiAutomationIds": [],
+        "uiAutomationIds": [
+          "TC-UI-REL-RECEIVED-DATE-002"
+        ],
+        "stepCount": 2
+      },
+      "TC-UI-REL-RECEIVED-DATE-003": {
+        "featureId": "REQ-EDIT_REL-009",
+        "acId": "AC-02",
+        "status": "ACTIVE",
+        "apiAutomationIds": [],
+        "uiAutomationIds": [
+          "TC-UI-REL-RECEIVED-DATE-003"
+        ],
+        "stepCount": 2
+      },
+      "TC-REL-RECEIVED-DATE-004": {
+        "featureId": "REQ-EDIT_REL-009",
+        "acId": "AC-03",
+        "status": "ACTIVE",
+        "apiAutomationIds": [
+          "TC-REL-RECEIVED-DATE-004"
+        ],
+        "uiAutomationIds": [],
+        "stepCount": 2
+      },
+      "TC-REL-RECEIVED-DATE-005": {
+        "featureId": "REQ-EDIT_REL-009",
+        "acId": "AC-03",
+        "status": "ACTIVE",
+        "apiAutomationIds": [
+          "TC-REL-RECEIVED-DATE-005"
+        ],
+        "uiAutomationIds": [],
+        "stepCount": 2
+      },
+      "TC-REL-RECEIVED-DATE-006": {
+        "featureId": "REQ-EDIT_REL-009",
+        "acId": "AC-03",
+        "status": "ACTIVE",
+        "apiAutomationIds": [
+          "TC-REL-RECEIVED-DATE-006"
+        ],
+        "uiAutomationIds": [],
+        "stepCount": 2
+      },
+      "TC-REL-RECEIVED-DATE-007": {
+        "featureId": "REQ-EDIT_REL-009",
+        "acId": "AC-03",
+        "status": "ACTIVE",
+        "apiAutomationIds": [
+          "TC-REL-RECEIVED-DATE-007"
+        ],
+        "uiAutomationIds": [],
+        "stepCount": 2
+      },
+      "TC-REL-RECEIVED-DATE-008": {
+        "featureId": "REQ-EDIT_REL-009",
+        "acId": "AC-03",
+        "status": "ACTIVE",
+        "apiAutomationIds": [
+          "TC-REL-RECEIVED-DATE-008"
+        ],
+        "uiAutomationIds": [],
+        "stepCount": 2
+      },
+      "TC-REL-DATE-017": {
+        "featureId": "REQ-EDIT_REL",
+        "acId": "AC-08",
+        "status": "ACTIVE",
+        "apiAutomationIds": [
+          "TC-REL-DATE-017"
+        ],
+        "uiAutomationIds": [],
+        "stepCount": 2
+      }
+    }
+  },
+  "featureDbId": 128
+}

@@ -1,0 +1,229 @@
+{
+  "uuid": "a8f43899-ab7a-4814-8c88-4bc741652f4e",
+  "name": "Брак — експорт в Excel",
+  "children": [
+    "ccd43abe-1823-460e-a2d4-f057310bb4ec"
+  ],
+  "befores": [
+    {
+      "name": "globalSetup",
+      "status": "passed",
+      "stage": "finished",
+      "description": "",
+      "steps": [
+        {
+          "name": "Authenticate user and get access token",
+          "status": "passed",
+          "stage": "finished",
+          "steps": [],
+          "attachments": [],
+          "parameters": [],
+          "start": 1797336995509,
+          "stop": 1797336995517
+        }
+      ],
+      "attachments": [],
+      "parameters": [],
+      "start": 1797336987094,
+      "stop": 1797336995853
+    }
+  ],
+  "afters": [
+    {
+      "name": "globalTeardown",
+      "status": "passed",
+      "stage": "finished",
+      "description": "",
+      "steps": [
+        {
+          "name": "API: cleanup tracked test users",
+          "status": "passed",
+          "stage": "finished",
+          "steps": [],
+          "attachments": [],
+          "parameters": [],
+          "start": 1797337118740,
+          "stop": 1797337118740
+        },
+        {
+          "name": "FIXTURE: деактивувати тестові локації та повторити відкладене очищення",
+          "status": "passed",
+          "stage": "finished",
+          "steps": [
+            {
+              "name": "API: інвентаризація (zero stock) + архівація локації id=16703",
+              "status": "passed",
+              "stage": "finished",
+              "steps": [
+                {
+                  "name": "API: Обнулити залишки на складі 16703 інвентаризацією",
+                  "status": "passed",
+                  "stage": "finished",
+                  "steps": [
+                    {
+                      "name": "API: Список залишків на складі 16703 з фільтрами",
+                      "status": "passed",
+                      "stage": "finished",
+                      "steps": [
+                        {
+                          "name": "API Request: GET /api/v1/storages/{id}/inventory?size=500 [default] → List<StorageItemResponse> as ADMIN with query params",
+                          "status": "passed",
+                          "stage": "finished",
+                          "steps": [],
+                          "attachments": [
+                            {
+                              "name": "HTTP Request",
+                              "source": "54c9b523-37da-4b06-ae81-d246c97704b3-attachment.txt.md",
+                              "type": "text/plain"
+                            },
+                            {
+                              "name": "HTTP Response",
+                              "source": "80848c35-5b86-454d-9f8e-94f6f2184a54-attachment.txt.md",
+                              "type": "text/plain"
+                            }
+                          ],
+                          "parameters": [
+                            {
+                              "name": "endpoint",
+                              "value": "GET /api/v1/storages/{id}/inventory?size=500 [default] → List<StorageItemResponse>"
+                            },
+                            {
+                              "name": "role",
+                              "value": "ADMIN"
+                            },
+                            {
+                              "name": "queryParams",
+                              "value": "{size=1000, page=0}"
+                            },
+                            {
+                              "name": "pathParams",
+                              "value": "[16703]"
+                            }
+                          ],
+                          "start": 1797337118741,
+                          "stop": 1797337119018
+                        }
+                      ],
+                      "attachments": [],
+                      "parameters": [
+                        {
+                          "name": "storageId",
+                          "value": "16703"
+                        },
+                        {
+                          "name": "role",
+                          "value": "ADMIN"
+                        },
+                        {
+                          "name": "queryParams",
+                          "value": "{size=1000, page=0}"
+                        }
+                      ],
+                      "start": 1797337118741,
+                      "stop": 1797337119033
+                    }
+                  ],
+                  "attachments": [],
+                  "parameters": [
+                    {
+                      "name": "storageId",
+                      "value": "16703"
+                    }
+                  ],
+                  "start": 1797337118740,
+                  "stop": 1797337119033
+                },
+                {
+                  "name": "API: DELETE деактивувати локацію id=16703",
+                  "status": "passed",
+                  "stage": "finished",
+                  "steps": [
+                    {
+                      "name": "API Request: DELETE /api/v1/storages/{id} [DEACTIVATE] → void as ADMIN",
+                      "status": "passed",
+                      "stage": "finished",
+                      "steps": [],
+                      "attachments": [
+                        {
+                          "name": "HTTP Request",
+                          "source": "42f33f86-bbc4-474e-ad61-e0e53f6f005f-attachment.txt.md",
+                          "type": "text/plain"
+                        },
+                        {
+                          "name": "HTTP Response",
+                          "source": "185e1246-ed57-48ca-bc21-4810c156b1de-attachment.txt.md",
+                          "type": "text/plain"
+                        }
+                      ],
+                      "parameters": [
+                        {
+                          "name": "endpoint",
+                          "value": "DELETE /api/v1/storages/{id} [DEACTIVATE] → void"
+                        },
+                        {
+                          "name": "role",
+                          "value": "ADMIN"
+                        },
+                        {
+                          "name": "requestBody",
+                          "value": "null"
+                        },
+                        {
+                          "name": "pathParams",
+                          "value": "[16703]"
+                        }
+                      ],
+                      "start": 1797337119033,
+                      "stop": 1797337119339
+                    }
+                  ],
+                  "attachments": [],
+                  "parameters": [
+                    {
+                      "name": "role",
+                      "value": "ADMIN"
+                    },
+                    {
+                      "name": "storageId",
+                      "value": "16703"
+                    }
+                  ],
+                  "start": 1797337119033,
+                  "stop": 1797337119339
+                }
+              ],
+              "attachments": [],
+              "parameters": [
+                {
+                  "name": "role",
+                  "value": "ADMIN"
+                },
+                {
+                  "name": "storageId",
+                  "value": "16703"
+                }
+              ],
+              "start": 1797337118740,
+              "stop": 1797337119339
+            }
+          ],
+          "attachments": [],
+          "parameters": [
+            {
+              "name": "role",
+              "value": "ADMIN"
+            }
+          ],
+          "start": 1797337118740,
+          "stop": 1797337119339
+        }
+      ],
+      "attachments": [],
+      "parameters": [],
+      "start": 1797337118739,
+      "stop": 1797337119458
+    }
+  ],
+  "start": 1797336986850,
+  "stop": 1797337119459
+}

@@ -1,0 +1,292 @@
+{
+  "featureId": "REQ-REL-RESP",
+  "acs": [
+    [
+      "AC-01",
+      "≥1904 px — усі інформаційні стовпці, примітка до трьох рядків і «Показати повністю», три дозволені дії у рядку."
+    ],
+    [
+      "AC-02",
+      "1520–1903 px — примітка до двох рядків, перші три ресурси та «+ ще N», Прийняти у рядку, Інцидент/Скасувати у меню ⋯."
+    ],
+    [
+      "AC-03",
+      "1264–1519 px — Маршрут Від → До, дата під № накладної, два ресурси та «ще N», примітка до двох рядків."
+    ],
+    [
+      "AC-04",
+      "1024–1263 px — як AC-03; примітка доступна лише у розгорнутому рядку."
+    ],
+    [
+      "AC-05",
+      "<1024 px — окрема картка на накладну, великі нижні кнопки дій, сортування через select."
+    ],
+    [
+      "AC-06",
+      "на всіх ширинах немає горизонтального скролу документа чи контейнера журналу; перевіряються межі 1023/1024, 1263/1264, 1519/1520, 1903/1904. Спільне покриття: TC-REL-RESP-UI-001…005 та TC-REL-RESP-UI-011; `RelocationResponsivePage.assertNoOverflow` на кожній вкладці; TC-011 перевіряє точні сусідні пікселі та обидва напрями resize."
+    ],
+    [
+      "AC-07",
+      "розгортання доступне лише за наявності прихованого вмісту; показує повний перелік ресурсів, приховані поля й повну примітку. Прихована непорожня примітка позначена індикатором на кнопці та міткою Примітка біля номера."
+    ],
+    [
+      "AC-08",
+      "меню Колонки дозволяє приховати кожен інформаційний стовпець. Значення доступні в деталях; вибір переживає reload для того самого користувача."
+    ],
+    [
+      "AC-09",
+      "меню ⋯ закривається за Esc, зовнішнім кліком і прокруткою; цілком залишається у viewport біля його краю."
+    ],
+    [
+      "AC-10",
+      "Інцидент, Прийняти, Скасувати зберігають бізнес-поведінку; завершення перевіряється повторним API-читанням і точними залишками, контрольна передача не змінюється."
+    ]
+  ],
+  "cases": [
+    {
+      "testId": "TC-REL-RESP-UI-001",
+      "acKey": "AC-01",
+      "title": "Повна таблиця ≥1904",
+      "description": "Погоджена редакція контракту 2026-10-28 після явного рішення користувача. Java: RelocationResponsiveUiTest; докази docs/audits/2026-10-28/relocation-responsive-accepted-evidence/.",
+      "preconditions": "ERP dev; ADMIN, власні динамічні локації; sidebar відкритий.",
+      "expectedResult": "Усі стовпці; примітка ≤3 рядків та Показати повністю; без горизонтального скролу.",
+      "testType": "UI",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Відкрити Видано, Отримано й В дорозі на 1904, 1919 і 2048 CSS px з відкритим sidebar.",
+          "expectedText": "Усі стовпці; примітка ≤3 рядків та Показати повністю; без горизонтального скролу."
+        }
+      ],
+      "uiAutomationIds": [
+        "TC-REL-RESP-UI-001"
+      ]
+    },
+    {
+      "testId": "TC-REL-RESP-UI-002",
+      "acKey": "AC-02",
+      "title": "Компактні дії 1520–1903",
+      "description": "Погоджена редакція контракту 2026-10-28 після явного рішення користувача. Java: RelocationResponsiveUiTest; докази docs/audits/2026-10-28/relocation-responsive-accepted-evidence/.",
+      "preconditions": "ERP dev; ADMIN, власні динамічні локації; sidebar відкритий.",
+      "expectedResult": "Три ресурси + ще 2, примітка ≤2 рядків, Прийняти у рядку та дві дії у ⋯; без скролу.",
+      "testType": "UI",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Відкрити Видано, Отримано й В дорозі на 1520, 1535 і 1903 CSS px з відкритим sidebar.",
+          "expectedText": "Три ресурси + ще 2, примітка ≤2 рядків, Прийняти у рядку та дві дії у ⋯; без скролу."
+        }
+      ],
+      "uiAutomationIds": [
+        "TC-REL-RESP-UI-002"
+      ]
+    },
+    {
+      "testId": "TC-REL-RESP-UI-003",
+      "acKey": "AC-03",
+      "title": "Маршрут 1264–1519",
+      "description": "Погоджена редакція контракту 2026-10-28 після явного рішення користувача. Java: RelocationResponsiveUiTest; докази docs/audits/2026-10-28/relocation-responsive-accepted-evidence/.",
+      "preconditions": "ERP dev; ADMIN, власні динамічні локації; sidebar відкритий.",
+      "expectedResult": "Маршрут Від → До, дата під номером, два ресурси + ще 3, примітка ≤2 рядків; без скролу.",
+      "testType": "UI",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Відкрити Видано, Отримано й В дорозі на 1264, 1279 і 1519 CSS px з відкритим sidebar.",
+          "expectedText": "Маршрут Від → До, дата під номером, два ресурси + ще 3, примітка ≤2 рядків; без скролу."
+        }
+      ],
+      "uiAutomationIds": [
+        "TC-REL-RESP-UI-003"
+      ]
+    },
+    {
+      "testId": "TC-REL-RESP-UI-004",
+      "acKey": "AC-04",
+      "title": "Маршрут без приміток 1024–1263",
+      "description": "Погоджена редакція контракту 2026-10-28 після явного рішення користувача. Java: RelocationResponsiveUiTest; докази docs/audits/2026-10-28/relocation-responsive-accepted-evidence/.",
+      "preconditions": "ERP dev; ADMIN, власні динамічні локації; sidebar відкритий.",
+      "expectedResult": "Маршрут, дата під номером, два ресурси + ще 3; примітка лише у деталях; без скролу.",
+      "testType": "UI",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Відкрити Видано, Отримано й В дорозі на 1024 і 1263 CSS px з відкритим sidebar.",
+          "expectedText": "Маршрут, дата під номером, два ресурси + ще 3; примітка лише у деталях; без скролу."
+        }
+      ],
+      "uiAutomationIds": [
+        "TC-REL-RESP-UI-004"
+      ]
+    },
+    {
+      "testId": "TC-REL-RESP-UI-005",
+      "acKey": "AC-05",
+      "title": "Картки нижче 1024",
+      "description": "Погоджена редакція контракту 2026-10-28 після явного рішення користувача. Java: RelocationResponsiveUiTest; докази docs/audits/2026-10-28/relocation-responsive-accepted-evidence/.",
+      "preconditions": "ERP dev; ADMIN, власні динамічні локації; sidebar відкритий.",
+      "expectedResult": "Одна накладна = одна картка, великі дії внизу, select змінює сортування, скролу немає.",
+      "testType": "UI",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Відкрити журнал на 375, 768 і 1023 px; змінити select сортування.",
+          "expectedText": "Одна накладна = одна картка, великі дії внизу, select змінює сортування, скролу немає."
+        }
+      ],
+      "testData": "Уточнення користувача 2026-10-28: Без числового порога — перевірити видимість і розміщення. Перевіряються видимість та нижнє розташування всіх трьох дій; геометрія зберігається як доказ.",
+      "uiAutomationIds": [
+        "TC-REL-RESP-UI-005"
+      ]
+    },
+    {
+      "testId": "TC-REL-RESP-UI-006",
+      "acKey": "AC-07",
+      "title": "Повні деталі та індикатор примітки",
+      "description": "Погоджена редакція контракту 2026-10-28 після явного рішення користувача. Java: RelocationResponsiveUiTest; докази docs/audits/2026-10-28/relocation-responsive-accepted-evidence/.",
+      "preconditions": "ERP dev; ADMIN, власні динамічні локації; sidebar відкритий.",
+      "expectedResult": "Мітка Примітка біля номера, індикатор на кнопці; всі ресурси, приховані поля та повний текст у деталях.",
+      "testType": "UI",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "На 1024 px відкрити накладну з п'ятьма ресурсами й прихованою непорожньою приміткою; розгорнути й згорнути.",
+          "expectedText": "Мітка Примітка біля номера, індикатор на кнопці; всі ресурси, приховані поля та повний текст у деталях."
+        }
+      ],
+      "uiAutomationIds": [
+        "TC-REL-RESP-UI-006"
+      ]
+    },
+    {
+      "testId": "TC-REL-RESP-UI-007",
+      "acKey": "AC-08",
+      "title": "Колонки: довільне приховування та збереження вибору",
+      "description": "Погоджена редакція контракту 2026-10-28 після явного рішення користувача. Java: RelocationResponsiveUiTest; докази docs/audits/2026-10-28/relocation-responsive-accepted-evidence/.",
+      "preconditions": "ERP dev; ADMIN, власні динамічні локації; sidebar відкритий.",
+      "expectedResult": "Меню Колонки; кожен інформаційний стовпець приховується, точні значення доступні у деталях; вибір зберігається після reload.",
+      "testType": "UI",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Через Колонки по черзі приховати кожен інформаційний стовпець, прочитати деталі, reload, перевірити вибір.",
+          "expectedText": "Меню Колонки; кожен із шести стовпців приховується, точні значення (дата, Від/До, всі ресурси, номер, повна примітка) доступні в деталях; вибір переживає reload."
+        }
+      ],
+      "uiAutomationIds": [
+        "TC-REL-RESP-UI-007"
+      ]
+    },
+    {
+      "testId": "TC-REL-RESP-UI-008",
+      "acKey": "AC-09",
+      "title": "Меню ⋯: Esc, клік, scroll та край екрана",
+      "description": "Погоджена редакція контракту 2026-10-28 після явного рішення користувача. Java: RelocationResponsiveUiTest; докази docs/audits/2026-10-28/relocation-responsive-accepted-evidence/.",
+      "preconditions": "ERP dev; ADMIN, власні динамічні локації; sidebar відкритий.",
+      "expectedResult": "Інцидент і Скасувати доступні; меню цілком у viewport; усі три способи закриття працюють.",
+      "testType": "UI",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "На 1536 px відкрити ⋯; перевірити bounding box; закрити Esc, зовнішнім кліком і прокруткою.",
+          "expectedText": "Інцидент і Скасувати доступні; меню цілком у viewport; усі три способи закриття працюють."
+        }
+      ],
+      "uiAutomationIds": [
+        "TC-REL-RESP-UI-008"
+      ]
+    },
+    {
+      "testId": "TC-REL-RESP-UI-009",
+      "acKey": "AC-10",
+      "title": "Бізнес-регресія дій",
+      "description": "Погоджена редакція контракту 2026-10-28 після явного рішення користувача. Java: RelocationResponsiveUiTest; докази docs/audits/2026-10-28/relocation-responsive-accepted-evidence/.",
+      "preconditions": "ERP dev; ADMIN, власні динамічні локації; sidebar відкритий.",
+      "expectedResult": "Правильна форма інциденту; FINISHED/CANCELLED, точні залишки, контрольна передача й ресурс незмінні.",
+      "testType": "UI",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "На desktop і mobile відкрити Інцидент без збереження; окремі власні передачі прийняти й скасувати через UI; повторно GET і залишки.",
+          "expectedText": "Правильна форма інциденту; FINISHED/CANCELLED, точні залишки, контрольна передача й ресурс незмінні."
+        }
+      ],
+      "uiAutomationIds": [
+        "TC-REL-RESP-UI-009"
+      ]
+    },
+    {
+      "testId": "TC-REL-RESP-UI-010",
+      "acKey": "AC-07",
+      "title": "Кнопка деталей лише за прихованого вмісту",
+      "description": "Погоджена редакція контракту 2026-10-28 після явного рішення користувача. Java: RelocationResponsiveUiTest; докази docs/audits/2026-10-28/relocation-responsive-accepted-evidence/.",
+      "preconditions": "ERP dev; ADMIN, власні динамічні локації; sidebar відкритий.",
+      "expectedResult": "Зайвого розгортання немає; повна накладна з прихованим вмістом має розгортання.",
+      "testType": "UI",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "На 1920 px зі всіма стовпцями знайти коротку накладну з одним ресурсом без примітки.",
+          "expectedText": "Зайвого розгортання немає; повна накладна з прихованим вмістом має розгортання."
+        }
+      ],
+      "uiAutomationIds": [
+        "TC-REL-RESP-UI-010"
+      ]
+    },
+    {
+      "featureId": "REQ-REL-RESP",
+      "acKey": "AC-06",
+      "testId": "TC-REL-RESP-UI-011",
+      "title": "Точні ширини перемикання режимів з відкритим sidebar",
+      "description": "RelocationResponsiveUiTest.exactModeSwitchWidths. Погоджений контракт 2026-10-28; реальний resize, очікування зафіксовані як константи тесту.",
+      "preconditions": "ADMIN; ізольовані динамічні локації; Chromium, viewport height 1000; sidebar відкритий на табличних ширинах.",
+      "expectedResult": "Точні переходи 1024/1264/1520/1904 CSS px з відкритим sidebar; B-1/B/B+1 у двох напрямах на трьох вкладках і висотах 720/1000; overflow відсутній.",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Через реальний resize знайти мінімальну ширину routeNoNotes, route, compact і full; перевірити B-1/B/B+1, збільшення та зменшення.",
+          "expectedText": "Точні переходи 1024/1264/1520/1904 CSS px з відкритим sidebar; B-1/B/B+1 у двох напрямах на трьох вкладках і висотах 720/1000; overflow відсутній."
+        }
+      ],
+      "testType": "UI",
+      "status": "ACTIVE",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "uiAutomationIds": [
+        "TC-REL-RESP-UI-011"
+      ],
+      "testData": "cards <1024; routeNoNotes 1024–1263; route 1264–1519; compact 1520–1903; full ≥1904."
+    }
+  ]
+}

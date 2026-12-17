@@ -1,0 +1,20 @@
+{
+  "environment" : "dev",
+  "proofs" : [ {
+    "activeBookings" : 0,
+    "states" : {
+      "MERGED" : 20,
+      "CANCELLED" : 52,
+      "DONE" : 1
+    },
+    "archivedResources" : 2,
+    "archivedLocations" : 7,
+    "manifest" : "target\\order-merge-dev-20261126-01\\order-merge-e4c0800d-5d21-43b6-98a1-110c7a6ac0b1-owned.json",
+    "verified" : true,
+    "inventoryZero" : true,
+    "marker" : "order-merge-e4c0800d-5d21-43b6-98a1-110c7a6ac0b1",
+    "closedOrders" : 73,
+    "disabledUsers" : 4
+  } ],
+  "readOnly" : true
+}

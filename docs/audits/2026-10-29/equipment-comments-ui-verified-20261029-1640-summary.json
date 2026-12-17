@@ -1,0 +1,239 @@
+{
+  "run": "ui-verified-20261029-1640",
+  "totals": {
+    "ignored": "0",
+    "total": "3",
+    "passed": "1",
+    "failed": "2",
+    "skipped": "0"
+  },
+  "methods": [
+    {
+      "className": "com.erp.tests.ui.EquipmentCommentUiTest",
+      "method": "globalSetup",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 9456,
+      "startedAt": "2026-10-29T16:40:25 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.ui.EquipmentCommentUiTest",
+      "method": "baseTestClassSetup",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 90,
+      "startedAt": "2026-10-29T16:40:34 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.ui.EquipmentCommentUiTest",
+      "method": "testSetup",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 277,
+      "startedAt": "2026-10-29T16:40:34 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.ui.EquipmentCommentUiTest",
+      "method": "prepareComments",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 12521,
+      "startedAt": "2026-10-29T16:40:35 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.ui.EquipmentCommentUiTest",
+      "method": "operationCommentAppearsInBothHistories",
+      "status": "PASS",
+      "config": false,
+      "durationMs": 19592,
+      "startedAt": "2026-10-29T16:40:47 EET",
+      "parameters": [
+        "\n                SENT\n              ",
+        "\n                Відправлено\n              "
+      ],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.ui.EquipmentCommentUiTest",
+      "method": "cleanupComments",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 10390,
+      "startedAt": "2026-10-29T16:41:07 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.ui.EquipmentCommentUiTest",
+      "method": "uiTestTeardown",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 10,
+      "startedAt": "2026-10-29T16:41:18 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.ui.EquipmentCommentUiTest",
+      "method": "testTeardown",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 2,
+      "startedAt": "2026-10-29T16:41:18 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.ui.EquipmentCommentUiTest",
+      "method": "testSetup",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 162,
+      "startedAt": "2026-10-29T16:41:18 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.ui.EquipmentCommentUiTest",
+      "method": "prepareComments",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 2507,
+      "startedAt": "2026-10-29T16:41:18 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.ui.EquipmentCommentUiTest",
+      "method": "receiveOffersOptionalComment",
+      "status": "FAIL",
+      "config": false,
+      "durationMs": 9054,
+      "startedAt": "2026-10-29T16:41:20 EET",
+      "parameters": [
+        "\n                false\n              "
+      ],
+      "error": "Expecting any element of:\n  [EquipmentHistoryResponse(dateTime=2026-10-29T14:41:29.001246Z, equipment=SimpleEntityResponse(id=2749, name=eqcomment-79ce7cc6 receive-ui, notes=null), storage=SimpleEntityResponse(id=6869, name=eqcomment-79ce7cc6-target-loc_1793284878953_T1, notes=null), operation=RECEIVED, message=Основний засіб eqcomment-79ce7cc6 receive-ui інв.номер INV-e44c0653-9615-4b22-b1ef-6da4607eebb5 отримано з локації eqcomment-79ce7cc6-source-loc_1793284878643_T1, invoiceNumber=68681, invoiceDownloadUrl=/invoice/27590?senderId=6868&receiverId=6869, comment=setup send)]\nto satisfy the given assertions requirements but none did:\n\nEquipmentHistoryResponse(dateTime=2026-10-29T14:41:29.001246Z, equipment=SimpleEntityResponse(id=2749, name=eqcomment-79ce7cc6 receive-ui, notes=null), storage=SimpleEntityResponse(id=6869, name=eqcomment-79ce7cc6-target-loc_1793284878953_T1, notes=null), operation=RECEIVED, message=Основний засіб eqcomment-79ce7cc6 receive-ui інв.номер INV-e44c0653-9615-4b22-b1ef-6da4607eebb5 отримано з локації eqcomment-79ce7cc6-source-loc_1793284878643_T1, invoiceNumber=68681, invoiceDownloadUrl=/invoice/27590?senderId=6868&receiverId=6869, comment=setup send)\nerror: java.lang.AssertionError: \nExpecting null or empty but was: \"setup send\"\nat com.erp.tests.ui.EquipmentCommentUiTest.lambda$receiveOffersOptionalComment$16(EquipmentCommentUiTest.java:232)\nat com.erp.tests.ui.EquipmentCommentUiTest.receiveOffersOptionalComment(EquipmentCommentUiTest.java:228)\nat java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)\n...(30 remaining lines not displayed - this can be changed with Assertions.setMaxStackTraceElementsDisplayed)"
+    },
+    {
+      "className": "com.erp.tests.ui.EquipmentCommentUiTest",
+      "method": "cleanupComments",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 6672,
+      "startedAt": "2026-10-29T16:41:29 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.ui.EquipmentCommentUiTest",
+      "method": "uiTestTeardown",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 6,
+      "startedAt": "2026-10-29T16:41:36 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.ui.EquipmentCommentUiTest",
+      "method": "testTeardown",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 0,
+      "startedAt": "2026-10-29T16:41:36 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.ui.EquipmentCommentUiTest",
+      "method": "testSetup",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 134,
+      "startedAt": "2026-10-29T16:41:36 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.ui.EquipmentCommentUiTest",
+      "method": "prepareComments",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 2493,
+      "startedAt": "2026-10-29T16:41:36 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.ui.EquipmentCommentUiTest",
+      "method": "receiveOffersOptionalComment",
+      "status": "FAIL",
+      "config": false,
+      "durationMs": 8908,
+      "startedAt": "2026-10-29T16:41:39 EET",
+      "parameters": [
+        "\n                true\n              "
+      ],
+      "error": "Expecting any element of:\n  [EquipmentHistoryResponse(dateTime=2026-10-29T14:41:47.579513Z, equipment=SimpleEntityResponse(id=2750, name=eqcomment-452c9a33 receive-ui, notes=null), storage=SimpleEntityResponse(id=6873, name=eqcomment-452c9a33-target-loc_1793284897442_T1, notes=null), operation=RECEIVED, message=Основний засіб eqcomment-452c9a33 receive-ui інв.номер INV-c37fb164-306c-47db-bd04-93b1bf484b1d отримано з локації eqcomment-452c9a33-source-loc_1793284897111_T1, invoiceNumber=68721, invoiceDownloadUrl=/invoice/27592?senderId=6872&receiverId=6873, comment=setup send eqcomment-452c9a33 Прийнято без пошкоджень ✓)]\nto satisfy the given assertions requirements but none did:\n\nEquipmentHistoryResponse(dateTime=2026-10-29T14:41:47.579513Z, equipment=SimpleEntityResponse(id=2750, name=eqcomment-452c9a33 receive-ui, notes=null), storage=SimpleEntityResponse(id=6873, name=eqcomment-452c9a33-target-loc_1793284897442_T1, notes=null), operation=RECEIVED, message=Основний засіб eqcomment-452c9a33 receive-ui інв.номер INV-c37fb164-306c-47db-bd04-93b1bf484b1d отримано з локації eqcomment-452c9a33-source-loc_1793284897111_T1, invoiceNumber=68721, invoiceDownloadUrl=/invoice/27592?senderId=6872&receiverId=6873, comment=setup send eqcomment-452c9a33 Прийнято без пошкоджень ✓)\nerror: org.opentest4j.AssertionFailedError: \nexpected: \"eqcomment-452c9a33 Прийнято без пошкоджень ✓\"\n but was: \"setup send eqcomment-452c9a33 Прийнято без пошкоджень ✓\"\nat com.erp.tests.ui.EquipmentCommentUiTest.lambda$receiveOffersOptionalComment$16(EquipmentCommentUiTest.java:231)\nat com.erp.tests.ui.EquipmentCommentUiTest.receiveOffersOptionalComment(EquipmentCommentUiTest.java:228)\nat java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)\n...(30 remaining lines not displayed - this can be changed with Assertions.setMaxStackTraceElementsDisplayed)"
+    },
+    {
+      "className": "com.erp.tests.ui.EquipmentCommentUiTest",
+      "method": "cleanupComments",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 7725,
+      "startedAt": "2026-10-29T16:41:48 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.ui.EquipmentCommentUiTest",
+      "method": "uiTestTeardown",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 7,
+      "startedAt": "2026-10-29T16:41:56 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.ui.EquipmentCommentUiTest",
+      "method": "testTeardown",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 0,
+      "startedAt": "2026-10-29T16:41:56 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.ui.EquipmentCommentUiTest",
+      "method": "classTeardown",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 34,
+      "startedAt": "2026-10-29T16:41:56 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.ui.EquipmentCommentUiTest",
+      "method": "globalTeardown",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 319,
+      "startedAt": "2026-10-29T16:41:56 EET",
+      "parameters": [],
+      "error": ""
+    }
+  ]
+}

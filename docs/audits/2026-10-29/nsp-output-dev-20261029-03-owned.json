@@ -1,0 +1,2115 @@
+[
+  {
+    "id": 1309,
+    "start": "2026-10-29",
+    "end": "2026-10-29",
+    "workerQty": 1,
+    "productKind": "NONE",
+    "product": "nsp-output-34328f87-1ee2-41e0-8966-dc1f4a904a48-name",
+    "productResource": null,
+    "productUnit": null,
+    "productBatchUuid": null,
+    "productBatchName": null,
+    "equipment": [],
+    "amount": 2.0,
+    "description": "nsp-output-34328f87-1ee2-41e0-8966-dc1f4a904a48",
+    "storage": {
+      "id": 6921,
+      "name": "nsp-output-34328f87-1ee2-41e0-8966-dc1f4a904a48-main--loc_1793288206717_T1"
+    },
+    "resourceUsageList": [
+      {
+        "id": 3547,
+        "resource": {
+          "id": 6792,
+          "name": "nsp-output-34328f87-1ee2-41e0-8966-dc1f4a904a48-raw-_1793288208492_T1"
+        },
+        "amount": 7.0,
+        "unit": {
+          "id": 1,
+          "name": "штуки",
+          "shortName": "шт",
+          "active": true
+        },
+        "batchUuid": null,
+        "batchName": null
+      }
+    ]
+  },
+  {
+    "id": 6921,
+    "name": "nsp-output-34328f87-1ee2-41e0-8966-dc1f4a904a48-main--loc_1793288206717_T1"
+  },
+  {
+    "id": 6792,
+    "name": "nsp-output-34328f87-1ee2-41e0-8966-dc1f4a904a48-raw-_1793288208492_T1"
+  },
+  {
+    "active": false,
+    "assetCategory": "REGULAR",
+    "category": {
+      "id": 1,
+      "name": "Ресурс"
+    },
+    "id": 6791,
+    "imagePath": null,
+    "name": "nsp-output-85b16d2e-a870-4308-b083-482ca8852dd1-raw-_1793288183894_T1",
+    "nonSeries": false,
+    "notes": null,
+    "properties": [],
+    "resourceFaitaAlias": null,
+    "unit": {
+      "id": 1,
+      "name": "штуки",
+      "shortName": "шт",
+      "active": true
+    },
+    "updatedAt": "2026-10-29T15:36:43.221941Z"
+  },
+  {
+    "id": 254,
+    "name": "nsp-output-34328f87-1ee2-41e0-8966-dc1f4a904a48",
+    "parameters": []
+  },
+  {
+    "id": 6920,
+    "name": "nsp-output-85b16d2e-a870-4308-b083-482ca8852dd1-control--loc_1793288181673_T1"
+  },
+  {
+    "active": true,
+    "assetCategory": "REGULAR",
+    "category": {
+      "id": 1,
+      "name": "Ресурс"
+    },
+    "id": 6793,
+    "imagePath": null,
+    "name": "nsp-output-13b37f3e-5a49-4495-b649-53d870ce69d5-raw-_1793288228847_T1",
+    "nonSeries": false,
+    "notes": null,
+    "properties": [],
+    "resourceFaitaAlias": null,
+    "unit": {
+      "id": 1,
+      "name": "штуки",
+      "shortName": "шт",
+      "active": true
+    },
+    "updatedAt": "2026-10-29T15:37:09.132281Z"
+  },
+  {
+    "id": 1307,
+    "start": "2026-10-29",
+    "end": "2026-10-29",
+    "workerQty": 1,
+    "productKind": "EQUIPMENT",
+    "product": "nsp-output-85b16d2e-a870-4308-b083-482ca8852dd1",
+    "productResource": null,
+    "productUnit": null,
+    "productBatchUuid": null,
+    "productBatchName": null,
+    "equipment": [],
+    "amount": 2.0,
+    "description": "nsp-output-85b16d2e-a870-4308-b083-482ca8852dd1",
+    "storage": {
+      "id": 6919,
+      "name": "nsp-output-85b16d2e-a870-4308-b083-482ca8852dd1-main--loc_1793288169637_T1"
+    },
+    "resourceUsageList": [
+      {
+        "id": 3545,
+        "resource": {
+          "id": 6791,
+          "name": "nsp-output-85b16d2e-a870-4308-b083-482ca8852dd1-raw-_1793288183894_T1"
+        },
+        "amount": 3.0,
+        "unit": {
+          "id": 1,
+          "name": "штуки",
+          "shortName": "шт",
+          "active": true
+        },
+        "batchUuid": null,
+        "batchName": null
+      }
+    ]
+  },
+  {
+    "id": 6919,
+    "name": "nsp-output-85b16d2e-a870-4308-b083-482ca8852dd1-main--loc_1793288169637_T1"
+  },
+  {
+    "id": 6791,
+    "name": "nsp-output-85b16d2e-a870-4308-b083-482ca8852dd1-raw-_1793288183894_T1"
+  },
+  {
+    "id": 6920,
+    "name": "nsp-output-85b16d2e-a870-4308-b083-482ca8852dd1-control--loc_1793288181673_T1",
+    "alias": null,
+    "items": [],
+    "parent": null,
+    "kind": "LOCATION",
+    "features": [
+      "PRODUCE",
+      "RELOCATIONS",
+      "EQUIPMENT"
+    ],
+    "milUnitType": null,
+    "milUnitNumber": null,
+    "relation": "INTERNAL",
+    "active": false,
+    "identifierNumber": null,
+    "accessMode": "FULL_ACCESS",
+    "nameForInvoices": null
+  },
+  {
+    "active": true,
+    "assetCategory": "REGULAR",
+    "category": {
+      "id": 1,
+      "name": "Ресурс"
+    },
+    "id": 6791,
+    "imagePath": null,
+    "name": "nsp-output-85b16d2e-a870-4308-b083-482ca8852dd1-raw-_1793288183894_T1",
+    "nonSeries": false,
+    "notes": null,
+    "properties": [],
+    "resourceFaitaAlias": null,
+    "unit": {
+      "id": 1,
+      "name": "штуки",
+      "shortName": "шт",
+      "active": true
+    },
+    "updatedAt": "2026-10-29T15:36:24.259781Z"
+  },
+  {
+    "active": true,
+    "assetCategory": "REGULAR",
+    "category": {
+      "id": 1,
+      "name": "Ресурс"
+    },
+    "id": 6793,
+    "imagePath": null,
+    "name": "nsp-output-13b37f3e-5a49-4495-b649-53d870ce69d5-raw-_1793288228847_T1",
+    "nonSeries": false,
+    "notes": null,
+    "properties": [],
+    "resourceFaitaAlias": null,
+    "unit": {
+      "id": 1,
+      "name": "штуки",
+      "shortName": "шт",
+      "active": true
+    },
+    "updatedAt": "2026-10-29T15:37:09.132281Z"
+  },
+  {
+    "active": true,
+    "assetCategory": "REGULAR",
+    "category": {
+      "id": 1,
+      "name": "Ресурс"
+    },
+    "id": 6793,
+    "imagePath": null,
+    "name": "nsp-output-13b37f3e-5a49-4495-b649-53d870ce69d5-raw-_1793288228847_T1",
+    "nonSeries": false,
+    "notes": null,
+    "properties": [],
+    "resourceFaitaAlias": null,
+    "unit": {
+      "id": 1,
+      "name": "штуки",
+      "shortName": "шт",
+      "active": true
+    },
+    "updatedAt": "2026-10-29T15:37:09.132281Z"
+  },
+  {
+    "id": 6924,
+    "name": "nsp-output-13b37f3e-5a49-4495-b649-53d870ce69d5-control--loc_1793288227755_T1"
+  },
+  {
+    "id": 1309,
+    "start": "2026-10-29",
+    "end": "2026-10-29",
+    "workerQty": 1,
+    "productKind": "NONE",
+    "product": "nsp-output-34328f87-1ee2-41e0-8966-dc1f4a904a48-name",
+    "productResource": null,
+    "productUnit": null,
+    "productBatchUuid": null,
+    "productBatchName": null,
+    "equipment": [],
+    "amount": 2,
+    "description": "nsp-output-34328f87-1ee2-41e0-8966-dc1f4a904a48",
+    "storage": {
+      "id": 6921,
+      "name": "nsp-output-34328f87-1ee2-41e0-8966-dc1f4a904a48-main--loc_1793288206717_T1"
+    },
+    "resourceUsageList": [
+      {
+        "id": 3547,
+        "resource": {
+          "id": 6792,
+          "name": "nsp-output-34328f87-1ee2-41e0-8966-dc1f4a904a48-raw-_1793288208492_T1"
+        },
+        "amount": 7.0,
+        "unit": {
+          "id": 1,
+          "name": "штуки",
+          "shortName": "шт",
+          "active": true
+        },
+        "batchUuid": null,
+        "batchName": null
+      }
+    ]
+  },
+  {
+    "id": 6921,
+    "name": "nsp-output-34328f87-1ee2-41e0-8966-dc1f4a904a48-main--loc_1793288206717_T1"
+  },
+  {
+    "id": 6792,
+    "name": "nsp-output-34328f87-1ee2-41e0-8966-dc1f4a904a48-raw-_1793288208492_T1"
+  },
+  {
+    "id": 6920,
+    "name": "nsp-output-85b16d2e-a870-4308-b083-482ca8852dd1-control--loc_1793288181673_T1",
+    "alias": null,
+    "items": [
+      {
+        "id": 17537,
+        "resource": {
+          "active": true,
+          "assetCategory": "REGULAR",
+          "category": {
+            "id": 1,
+            "name": "Ресурс"
+          },
+          "id": 6791,
+          "imagePath": null,
+          "name": "nsp-output-85b16d2e-a870-4308-b083-482ca8852dd1-raw-_1793288183894_T1",
+          "nonSeries": false,
+          "notes": null,
+          "properties": [],
+          "resourceFaitaAlias": null,
+          "unit": {
+            "id": 1,
+            "name": "штуки",
+            "shortName": "шт",
+            "active": true
+          },
+          "updatedAt": "2026-10-29T15:36:24.259781Z"
+        },
+        "amount": 9.0,
+        "bookedAmount": null,
+        "weight": 0,
+        "alertLimit": null,
+        "version": 0
+      }
+    ],
+    "parent": null,
+    "kind": "LOCATION",
+    "features": [
+      "PRODUCE",
+      "RELOCATIONS",
+      "EQUIPMENT"
+    ],
+    "milUnitType": null,
+    "milUnitNumber": null,
+    "relation": "INTERNAL",
+    "active": true,
+    "identifierNumber": null,
+    "accessMode": "FULL_ACCESS",
+    "nameForInvoices": null
+  },
+  {
+    "active": true,
+    "assetCategory": "REGULAR",
+    "category": {
+      "id": 1,
+      "name": "Ресурс"
+    },
+    "id": 6791,
+    "imagePath": null,
+    "name": "nsp-output-85b16d2e-a870-4308-b083-482ca8852dd1-raw-_1793288183894_T1",
+    "nonSeries": false,
+    "notes": null,
+    "properties": [],
+    "resourceFaitaAlias": null,
+    "unit": {
+      "id": 1,
+      "name": "штуки",
+      "shortName": "шт",
+      "active": true
+    },
+    "updatedAt": "2026-10-29T15:36:24.259781Z"
+  },
+  {
+    "active": true,
+    "assetCategory": "REGULAR",
+    "category": {
+      "id": 1,
+      "name": "Ресурс"
+    },
+    "id": 6791,
+    "imagePath": null,
+    "name": "nsp-output-85b16d2e-a870-4308-b083-482ca8852dd1-raw-_1793288183894_T1",
+    "nonSeries": false,
+    "notes": null,
+    "properties": [],
+    "resourceFaitaAlias": null,
+    "unit": {
+      "id": 1,
+      "name": "штуки",
+      "shortName": "шт",
+      "active": true
+    },
+    "updatedAt": "2026-10-29T15:36:24.259781057Z"
+  },
+  {
+    "id": 1310,
+    "start": "2026-10-29",
+    "end": "2026-10-29",
+    "workerQty": 1,
+    "productKind": "EQUIPMENT",
+    "product": "nsp-output-13b37f3e-5a49-4495-b649-53d870ce69d5",
+    "productResource": null,
+    "productUnit": null,
+    "productBatchUuid": null,
+    "productBatchName": null,
+    "equipment": [
+      {
+        "id": 2768,
+        "name": "nsp-output-13b37f3e-5a49-4495-b649-53d870ce69d5",
+        "inventoryNumber": "EQ-2026-1628",
+        "serialNumber": "nsp-output-13b37f3e-5a49-4495-b649-53d870ce69d5-1",
+        "imagePath": null,
+        "category": {
+          "id": 255,
+          "name": "nsp-output-13b37f3e-5a49-4495-b649-53d870ce69d5"
+        },
+        "status": "AVAILABLE",
+        "storage": {
+          "id": 6923,
+          "name": "nsp-output-13b37f3e-5a49-4495-b649-53d870ce69d5-main--loc_1793288227420_T1"
+        },
+        "currentAssignee": null,
+        "nonSeries": true,
+        "parameters": {}
+      },
+      {
+        "id": 2769,
+        "name": "nsp-output-13b37f3e-5a49-4495-b649-53d870ce69d5",
+        "inventoryNumber": "EQ-2026-1629",
+        "serialNumber": "nsp-output-13b37f3e-5a49-4495-b649-53d870ce69d5-2",
+        "imagePath": null,
+        "category": {
+          "id": 255,
+          "name": "nsp-output-13b37f3e-5a49-4495-b649-53d870ce69d5"
+        },
+        "status": "AVAILABLE",
+        "storage": {
+          "id": 6923,
+          "name": "nsp-output-13b37f3e-5a49-4495-b649-53d870ce69d5-main--loc_1793288227420_T1"
+        },
+        "currentAssignee": null,
+        "nonSeries": true,
+        "parameters": {}
+      }
+    ],
+    "amount": 2.0,
+    "description": "nsp-output-13b37f3e-5a49-4495-b649-53d870ce69d5",
+    "storage": {
+      "id": 6923,
+      "name": "nsp-output-13b37f3e-5a49-4495-b649-53d870ce69d5-main--loc_1793288227420_T1"
+    },
+    "resourceUsageList": [
+      {
+        "id": 3548,
+        "resource": {
+          "id": 6793,
+          "name": "nsp-output-13b37f3e-5a49-4495-b649-53d870ce69d5-raw-_1793288228847_T1"
+        },
+        "amount": 3.0,
+        "unit": {
+          "id": 1,
+          "name": "штуки",
+          "shortName": "шт",
+          "active": true
+        },
+        "batchUuid": null,
+        "batchName": null
+      }
+    ]
+  },
+  {
+    "id": 2768,
+    "name": "nsp-output-13b37f3e-5a49-4495-b649-53d870ce69d5",
+    "inventoryNumber": "EQ-2026-1628",
+    "serialNumber": "nsp-output-13b37f3e-5a49-4495-b649-53d870ce69d5-1",
+    "imagePath": null,
+    "category": {
+      "id": 255,
+      "name": "nsp-output-13b37f3e-5a49-4495-b649-53d870ce69d5"
+    },
+    "status": "AVAILABLE",
+    "storage": {
+      "id": 6923,
+      "name": "nsp-output-13b37f3e-5a49-4495-b649-53d870ce69d5-main--loc_1793288227420_T1"
+    },
+    "currentAssignee": null,
+    "nonSeries": true,
+    "parameters": {}
+  },
+  {
+    "id": 255,
+    "name": "nsp-output-13b37f3e-5a49-4495-b649-53d870ce69d5"
+  },
+  {
+    "id": 6923,
+    "name": "nsp-output-13b37f3e-5a49-4495-b649-53d870ce69d5-main--loc_1793288227420_T1"
+  },
+  {
+    "id": 2769,
+    "name": "nsp-output-13b37f3e-5a49-4495-b649-53d870ce69d5",
+    "inventoryNumber": "EQ-2026-1629",
+    "serialNumber": "nsp-output-13b37f3e-5a49-4495-b649-53d870ce69d5-2",
+    "imagePath": null,
+    "category": {
+      "id": 255,
+      "name": "nsp-output-13b37f3e-5a49-4495-b649-53d870ce69d5"
+    },
+    "status": "AVAILABLE",
+    "storage": {
+      "id": 6923,
+      "name": "nsp-output-13b37f3e-5a49-4495-b649-53d870ce69d5-main--loc_1793288227420_T1"
+    },
+    "currentAssignee": null,
+    "nonSeries": true,
+    "parameters": {}
+  },
+  {
+    "id": 255,
+    "name": "nsp-output-13b37f3e-5a49-4495-b649-53d870ce69d5"
+  },
+  {
+    "id": 6923,
+    "name": "nsp-output-13b37f3e-5a49-4495-b649-53d870ce69d5-main--loc_1793288227420_T1"
+  },
+  {
+    "id": 6923,
+    "name": "nsp-output-13b37f3e-5a49-4495-b649-53d870ce69d5-main--loc_1793288227420_T1"
+  },
+  {
+    "id": 6793,
+    "name": "nsp-output-13b37f3e-5a49-4495-b649-53d870ce69d5-raw-_1793288228847_T1"
+  },
+  {
+    "active": true,
+    "assetCategory": "REGULAR",
+    "category": {
+      "id": 1,
+      "name": "Ресурс"
+    },
+    "id": 6792,
+    "imagePath": null,
+    "name": "nsp-output-34328f87-1ee2-41e0-8966-dc1f4a904a48-raw-_1793288208492_T1",
+    "nonSeries": false,
+    "notes": null,
+    "properties": [],
+    "resourceFaitaAlias": null,
+    "unit": {
+      "id": 1,
+      "name": "штуки",
+      "shortName": "шт",
+      "active": true
+    },
+    "updatedAt": "2026-10-29T15:36:48.753995Z"
+  },
+  {
+    "id": 6921,
+    "name": "nsp-output-34328f87-1ee2-41e0-8966-dc1f4a904a48-main--loc_1793288206717_T1",
+    "alias": null,
+    "items": [],
+    "parent": null,
+    "kind": "LOCATION",
+    "features": [
+      "PRODUCE",
+      "RELOCATIONS",
+      "EQUIPMENT"
+    ],
+    "milUnitType": null,
+    "milUnitNumber": null,
+    "relation": "INTERNAL",
+    "active": false,
+    "identifierNumber": null,
+    "accessMode": "FULL_ACCESS",
+    "nameForInvoices": null
+  },
+  {
+    "id": 6924,
+    "name": "nsp-output-13b37f3e-5a49-4495-b649-53d870ce69d5-control--loc_1793288227755_T1",
+    "alias": null,
+    "items": [],
+    "parent": null,
+    "kind": "LOCATION",
+    "features": [
+      "RELOCATIONS",
+      "PRODUCE",
+      "EQUIPMENT"
+    ],
+    "milUnitType": null,
+    "milUnitNumber": null,
+    "relation": "INTERNAL",
+    "active": true,
+    "identifierNumber": null,
+    "accessMode": "FULL_ACCESS",
+    "nameForInvoices": null
+  },
+  {
+    "active": true,
+    "assetCategory": "REGULAR",
+    "category": {
+      "id": 1,
+      "name": "Ресурс"
+    },
+    "id": 6793,
+    "imagePath": null,
+    "name": "nsp-output-13b37f3e-5a49-4495-b649-53d870ce69d5-raw-_1793288228847_T1",
+    "nonSeries": false,
+    "notes": null,
+    "properties": [],
+    "resourceFaitaAlias": null,
+    "unit": {
+      "id": 1,
+      "name": "штуки",
+      "shortName": "шт",
+      "active": true
+    },
+    "updatedAt": "2026-10-29T15:37:09.132281Z"
+  },
+  {
+    "active": true,
+    "assetCategory": "REGULAR",
+    "category": {
+      "id": 1,
+      "name": "Ресурс"
+    },
+    "id": 6791,
+    "imagePath": null,
+    "name": "nsp-output-85b16d2e-a870-4308-b083-482ca8852dd1-raw-_1793288183894_T1",
+    "nonSeries": false,
+    "notes": null,
+    "properties": [],
+    "resourceFaitaAlias": null,
+    "unit": {
+      "id": 1,
+      "name": "штуки",
+      "shortName": "шт",
+      "active": true
+    },
+    "updatedAt": "2026-10-29T15:36:24.259781Z"
+  },
+  {
+    "id": 6919,
+    "name": "nsp-output-85b16d2e-a870-4308-b083-482ca8852dd1-main--loc_1793288169637_T1"
+  },
+  {
+    "id": 2764,
+    "name": "nsp-output-85b16d2e-a870-4308-b083-482ca8852dd1",
+    "inventoryNumber": "EQ-2026-1626",
+    "serialNumber": "nsp-output-85b16d2e-a870-4308-b083-482ca8852dd1-1",
+    "imagePath": null,
+    "category": {
+      "id": 253,
+      "name": "nsp-output-85b16d2e-a870-4308-b083-482ca8852dd1"
+    },
+    "status": "AVAILABLE",
+    "storage": {
+      "id": 6919,
+      "name": "nsp-output-85b16d2e-a870-4308-b083-482ca8852dd1-main--loc_1793288169637_T1"
+    },
+    "currentAssignee": null,
+    "nonSeries": true,
+    "parameters": {}
+  },
+  {
+    "id": 253,
+    "name": "nsp-output-85b16d2e-a870-4308-b083-482ca8852dd1"
+  },
+  {
+    "id": 6919,
+    "name": "nsp-output-85b16d2e-a870-4308-b083-482ca8852dd1-main--loc_1793288169637_T1"
+  },
+  {
+    "id": 2765,
+    "name": "nsp-output-85b16d2e-a870-4308-b083-482ca8852dd1",
+    "inventoryNumber": "EQ-2026-1627",
+    "serialNumber": "nsp-output-85b16d2e-a870-4308-b083-482ca8852dd1-2",
+    "imagePath": null,
+    "category": {
+      "id": 253,
+      "name": "nsp-output-85b16d2e-a870-4308-b083-482ca8852dd1"
+    },
+    "status": "AVAILABLE",
+    "storage": {
+      "id": 6919,
+      "name": "nsp-output-85b16d2e-a870-4308-b083-482ca8852dd1-main--loc_1793288169637_T1"
+    },
+    "currentAssignee": null,
+    "nonSeries": true,
+    "parameters": {}
+  },
+  {
+    "id": 253,
+    "name": "nsp-output-85b16d2e-a870-4308-b083-482ca8852dd1"
+  },
+  {
+    "id": 6919,
+    "name": "nsp-output-85b16d2e-a870-4308-b083-482ca8852dd1-main--loc_1793288169637_T1"
+  },
+  {
+    "id": 2768,
+    "name": "nsp-output-13b37f3e-5a49-4495-b649-53d870ce69d5",
+    "inventoryNumber": "EQ-2026-1628",
+    "serialNumber": "nsp-output-13b37f3e-5a49-4495-b649-53d870ce69d5-1",
+    "imagePath": null,
+    "category": {
+      "id": 255,
+      "name": "nsp-output-13b37f3e-5a49-4495-b649-53d870ce69d5"
+    },
+    "status": "AVAILABLE",
+    "storage": {
+      "id": 6923,
+      "name": "nsp-output-13b37f3e-5a49-4495-b649-53d870ce69d5-main--loc_1793288227420_T1"
+    },
+    "currentAssignee": null,
+    "nonSeries": true,
+    "parameters": {}
+  },
+  {
+    "id": 255,
+    "name": "nsp-output-13b37f3e-5a49-4495-b649-53d870ce69d5"
+  },
+  {
+    "id": 6923,
+    "name": "nsp-output-13b37f3e-5a49-4495-b649-53d870ce69d5-main--loc_1793288227420_T1"
+  },
+  {
+    "id": 2769,
+    "name": "nsp-output-13b37f3e-5a49-4495-b649-53d870ce69d5",
+    "inventoryNumber": "EQ-2026-1629",
+    "serialNumber": "nsp-output-13b37f3e-5a49-4495-b649-53d870ce69d5-2",
+    "imagePath": null,
+    "category": {
+      "id": 255,
+      "name": "nsp-output-13b37f3e-5a49-4495-b649-53d870ce69d5"
+    },
+    "status": "AVAILABLE",
+    "storage": {
+      "id": 6923,
+      "name": "nsp-output-13b37f3e-5a49-4495-b649-53d870ce69d5-main--loc_1793288227420_T1"
+    },
+    "currentAssignee": null,
+    "nonSeries": true,
+    "parameters": {}
+  },
+  {
+    "id": 255,
+    "name": "nsp-output-13b37f3e-5a49-4495-b649-53d870ce69d5"
+  },
+  {
+    "id": 6923,
+    "name": "nsp-output-13b37f3e-5a49-4495-b649-53d870ce69d5-main--loc_1793288227420_T1"
+  },
+  {
+    "id": 6920,
+    "name": "nsp-output-85b16d2e-a870-4308-b083-482ca8852dd1-control--loc_1793288181673_T1",
+    "alias": null,
+    "items": [],
+    "parent": null,
+    "kind": "LOCATION",
+    "features": [
+      "RELOCATIONS",
+      "PRODUCE",
+      "EQUIPMENT"
+    ],
+    "milUnitType": null,
+    "milUnitNumber": null,
+    "relation": "INTERNAL",
+    "active": true,
+    "identifierNumber": null,
+    "accessMode": "FULL_ACCESS",
+    "nameForInvoices": null
+  },
+  {
+    "active": true,
+    "assetCategory": "REGULAR",
+    "category": {
+      "id": 1,
+      "name": "Ресурс"
+    },
+    "id": 6792,
+    "imagePath": null,
+    "name": "nsp-output-34328f87-1ee2-41e0-8966-dc1f4a904a48-raw-_1793288208492_T1",
+    "nonSeries": false,
+    "notes": null,
+    "properties": [],
+    "resourceFaitaAlias": null,
+    "unit": {
+      "id": 1,
+      "name": "штуки",
+      "shortName": "шт",
+      "active": true
+    },
+    "updatedAt": "2026-10-29T15:36:48.753995Z"
+  },
+  {
+    "id": 6922,
+    "name": "nsp-output-34328f87-1ee2-41e0-8966-dc1f4a904a48-control--loc_1793288207069_T1",
+    "alias": null,
+    "items": [],
+    "parent": null,
+    "kind": "LOCATION",
+    "features": [
+      "PRODUCE",
+      "RELOCATIONS",
+      "EQUIPMENT"
+    ],
+    "milUnitType": null,
+    "milUnitNumber": null,
+    "relation": "INTERNAL",
+    "active": false,
+    "identifierNumber": null,
+    "accessMode": "FULL_ACCESS",
+    "nameForInvoices": null
+  },
+  {
+    "id": 255,
+    "name": "nsp-output-13b37f3e-5a49-4495-b649-53d870ce69d5",
+    "parameters": []
+  },
+  {
+    "id": 6919,
+    "name": "nsp-output-85b16d2e-a870-4308-b083-482ca8852dd1-main--loc_1793288169637_T1"
+  },
+  {
+    "id": 6921,
+    "name": "nsp-output-34328f87-1ee2-41e0-8966-dc1f4a904a48-main--loc_1793288206717_T1",
+    "alias": null,
+    "items": [],
+    "parent": null,
+    "kind": "LOCATION",
+    "features": [
+      "PRODUCE",
+      "RELOCATIONS",
+      "EQUIPMENT"
+    ],
+    "milUnitType": null,
+    "milUnitNumber": null,
+    "relation": "INTERNAL",
+    "active": true,
+    "identifierNumber": null,
+    "accessMode": "FULL_ACCESS",
+    "nameForInvoices": null
+  },
+  {
+    "active": true,
+    "assetCategory": "REGULAR",
+    "category": {
+      "id": 1,
+      "name": "Ресурс"
+    },
+    "id": 6792,
+    "imagePath": null,
+    "name": "nsp-output-34328f87-1ee2-41e0-8966-dc1f4a904a48-raw-_1793288208492_T1",
+    "nonSeries": false,
+    "notes": null,
+    "properties": [],
+    "resourceFaitaAlias": null,
+    "unit": {
+      "id": 1,
+      "name": "штуки",
+      "shortName": "шт",
+      "active": true
+    },
+    "updatedAt": "2026-10-29T15:36:48.753995Z"
+  },
+  {
+    "id": 6921,
+    "name": "nsp-output-34328f87-1ee2-41e0-8966-dc1f4a904a48-main--loc_1793288206717_T1"
+  },
+  {
+    "id": 6919,
+    "name": "nsp-output-85b16d2e-a870-4308-b083-482ca8852dd1-main--loc_1793288169637_T1",
+    "alias": null,
+    "items": [],
+    "parent": null,
+    "kind": "LOCATION",
+    "features": [
+      "PRODUCE",
+      "RELOCATIONS",
+      "EQUIPMENT"
+    ],
+    "milUnitType": null,
+    "milUnitNumber": null,
+    "relation": "INTERNAL",
+    "active": false,
+    "identifierNumber": null,
+    "accessMode": "FULL_ACCESS",
+    "nameForInvoices": null
+  },
+  {
+    "active": true,
+    "assetCategory": "REGULAR",
+    "category": {
+      "id": 1,
+      "name": "Ресурс"
+    },
+    "id": 6792,
+    "imagePath": null,
+    "name": "nsp-output-34328f87-1ee2-41e0-8966-dc1f4a904a48-raw-_1793288208492_T1",
+    "nonSeries": false,
+    "notes": null,
+    "properties": [],
+    "resourceFaitaAlias": null,
+    "unit": {
+      "id": 1,
+      "name": "штуки",
+      "shortName": "шт",
+      "active": true
+    },
+    "updatedAt": "2026-10-29T15:36:48.753995Z"
+  },
+  {
+    "active": true,
+    "assetCategory": "REGULAR",
+    "category": {
+      "id": 1,
+      "name": "Ресурс"
+    },
+    "id": 6791,
+    "imagePath": null,
+    "name": "nsp-output-85b16d2e-a870-4308-b083-482ca8852dd1-raw-_1793288183894_T1",
+    "nonSeries": false,
+    "notes": null,
+    "properties": [],
+    "resourceFaitaAlias": null,
+    "unit": {
+      "id": 1,
+      "name": "штуки",
+      "shortName": "шт",
+      "active": true
+    },
+    "updatedAt": "2026-10-29T15:36:24.259781Z"
+  },
+  {
+    "id": 6922,
+    "name": "nsp-output-34328f87-1ee2-41e0-8966-dc1f4a904a48-control--loc_1793288207069_T1",
+    "alias": null,
+    "items": [],
+    "parent": null,
+    "kind": "LOCATION",
+    "features": [
+      "PRODUCE",
+      "RELOCATIONS",
+      "EQUIPMENT"
+    ],
+    "milUnitType": null,
+    "milUnitNumber": null,
+    "relation": "INTERNAL",
+    "active": true,
+    "identifierNumber": null,
+    "accessMode": "FULL_ACCESS",
+    "nameForInvoices": null
+  },
+  {
+    "id": 6919,
+    "name": "nsp-output-85b16d2e-a870-4308-b083-482ca8852dd1-main--loc_1793288169637_T1"
+  },
+  {
+    "id": 6919,
+    "name": "nsp-output-85b16d2e-a870-4308-b083-482ca8852dd1-main--loc_1793288169637_T1",
+    "alias": null,
+    "items": [],
+    "parent": null,
+    "kind": "LOCATION",
+    "features": [
+      "PRODUCE",
+      "RELOCATIONS",
+      "EQUIPMENT"
+    ],
+    "milUnitType": null,
+    "milUnitNumber": null,
+    "relation": "INTERNAL",
+    "active": true,
+    "identifierNumber": null,
+    "accessMode": "FULL_ACCESS",
+    "nameForInvoices": null
+  },
+  {
+    "active": true,
+    "assetCategory": "REGULAR",
+    "category": {
+      "id": 1,
+      "name": "Ресурс"
+    },
+    "id": 6792,
+    "imagePath": null,
+    "name": "nsp-output-34328f87-1ee2-41e0-8966-dc1f4a904a48-raw-_1793288208492_T1",
+    "nonSeries": false,
+    "notes": null,
+    "properties": [],
+    "resourceFaitaAlias": null,
+    "unit": {
+      "id": 1,
+      "name": "штуки",
+      "shortName": "шт",
+      "active": true
+    },
+    "updatedAt": "2026-10-29T15:36:48.753995Z"
+  },
+  {
+    "id": 6922,
+    "name": "nsp-output-34328f87-1ee2-41e0-8966-dc1f4a904a48-control--loc_1793288207069_T1"
+  },
+  {
+    "id": 6923,
+    "name": "nsp-output-13b37f3e-5a49-4495-b649-53d870ce69d5-main--loc_1793288227420_T1",
+    "alias": null,
+    "items": [],
+    "parent": null,
+    "kind": "LOCATION",
+    "features": [
+      "RELOCATIONS",
+      "PRODUCE",
+      "EQUIPMENT"
+    ],
+    "milUnitType": null,
+    "milUnitNumber": null,
+    "relation": "INTERNAL",
+    "active": true,
+    "identifierNumber": null,
+    "accessMode": "FULL_ACCESS",
+    "nameForInvoices": null
+  },
+  {
+    "active": true,
+    "assetCategory": "REGULAR",
+    "category": {
+      "id": 1,
+      "name": "Ресурс"
+    },
+    "id": 6793,
+    "imagePath": null,
+    "name": "nsp-output-13b37f3e-5a49-4495-b649-53d870ce69d5-raw-_1793288228847_T1",
+    "nonSeries": false,
+    "notes": null,
+    "properties": [],
+    "resourceFaitaAlias": null,
+    "unit": {
+      "id": 1,
+      "name": "штуки",
+      "shortName": "шт",
+      "active": true
+    },
+    "updatedAt": "2026-10-29T15:37:09.132281Z"
+  },
+  {
+    "id": 1307,
+    "start": "2026-10-29",
+    "end": "2026-10-29",
+    "workerQty": 1,
+    "productKind": "EQUIPMENT",
+    "product": "nsp-output-85b16d2e-a870-4308-b083-482ca8852dd1",
+    "productResource": null,
+    "productUnit": null,
+    "productBatchUuid": null,
+    "productBatchName": null,
+    "equipment": [
+      {
+        "id": 2764,
+        "name": "nsp-output-85b16d2e-a870-4308-b083-482ca8852dd1",
+        "inventoryNumber": "EQ-2026-1626",
+        "serialNumber": "nsp-output-85b16d2e-a870-4308-b083-482ca8852dd1-1",
+        "imagePath": null,
+        "category": {
+          "id": 253,
+          "name": "nsp-output-85b16d2e-a870-4308-b083-482ca8852dd1"
+        },
+        "status": "AVAILABLE",
+        "storage": {
+          "id": 6919,
+          "name": "nsp-output-85b16d2e-a870-4308-b083-482ca8852dd1-main--loc_1793288169637_T1"
+        },
+        "currentAssignee": null,
+        "nonSeries": true,
+        "parameters": {}
+      },
+      {
+        "id": 2765,
+        "name": "nsp-output-85b16d2e-a870-4308-b083-482ca8852dd1",
+        "inventoryNumber": "EQ-2026-1627",
+        "serialNumber": "nsp-output-85b16d2e-a870-4308-b083-482ca8852dd1-2",
+        "imagePath": null,
+        "category": {
+          "id": 253,
+          "name": "nsp-output-85b16d2e-a870-4308-b083-482ca8852dd1"
+        },
+        "status": "AVAILABLE",
+        "storage": {
+          "id": 6919,
+          "name": "nsp-output-85b16d2e-a870-4308-b083-482ca8852dd1-main--loc_1793288169637_T1"
+        },
+        "currentAssignee": null,
+        "nonSeries": true,
+        "parameters": {}
+      }
+    ],
+    "amount": 2,
+    "description": "nsp-output-85b16d2e-a870-4308-b083-482ca8852dd1",
+    "storage": {
+      "id": 6919,
+      "name": "nsp-output-85b16d2e-a870-4308-b083-482ca8852dd1-main--loc_1793288169637_T1"
+    },
+    "resourceUsageList": [
+      {
+        "id": 3545,
+        "resource": {
+          "id": 6791,
+          "name": "nsp-output-85b16d2e-a870-4308-b083-482ca8852dd1-raw-_1793288183894_T1"
+        },
+        "amount": 3.0,
+        "unit": {
+          "id": 1,
+          "name": "штуки",
+          "shortName": "шт",
+          "active": true
+        },
+        "batchUuid": null,
+        "batchName": null
+      }
+    ]
+  },
+  {
+    "id": 2764,
+    "name": "nsp-output-85b16d2e-a870-4308-b083-482ca8852dd1",
+    "inventoryNumber": "EQ-2026-1626",
+    "serialNumber": "nsp-output-85b16d2e-a870-4308-b083-482ca8852dd1-1",
+    "imagePath": null,
+    "category": {
+      "id": 253,
+      "name": "nsp-output-85b16d2e-a870-4308-b083-482ca8852dd1"
+    },
+    "status": "AVAILABLE",
+    "storage": {
+      "id": 6919,
+      "name": "nsp-output-85b16d2e-a870-4308-b083-482ca8852dd1-main--loc_1793288169637_T1"
+    },
+    "currentAssignee": null,
+    "nonSeries": true,
+    "parameters": {}
+  },
+  {
+    "id": 253,
+    "name": "nsp-output-85b16d2e-a870-4308-b083-482ca8852dd1"
+  },
+  {
+    "id": 6919,
+    "name": "nsp-output-85b16d2e-a870-4308-b083-482ca8852dd1-main--loc_1793288169637_T1"
+  },
+  {
+    "id": 2765,
+    "name": "nsp-output-85b16d2e-a870-4308-b083-482ca8852dd1",
+    "inventoryNumber": "EQ-2026-1627",
+    "serialNumber": "nsp-output-85b16d2e-a870-4308-b083-482ca8852dd1-2",
+    "imagePath": null,
+    "category": {
+      "id": 253,
+      "name": "nsp-output-85b16d2e-a870-4308-b083-482ca8852dd1"
+    },
+    "status": "AVAILABLE",
+    "storage": {
+      "id": 6919,
+      "name": "nsp-output-85b16d2e-a870-4308-b083-482ca8852dd1-main--loc_1793288169637_T1"
+    },
+    "currentAssignee": null,
+    "nonSeries": true,
+    "parameters": {}
+  },
+  {
+    "id": 253,
+    "name": "nsp-output-85b16d2e-a870-4308-b083-482ca8852dd1"
+  },
+  {
+    "id": 6919,
+    "name": "nsp-output-85b16d2e-a870-4308-b083-482ca8852dd1-main--loc_1793288169637_T1"
+  },
+  {
+    "id": 6919,
+    "name": "nsp-output-85b16d2e-a870-4308-b083-482ca8852dd1-main--loc_1793288169637_T1"
+  },
+  {
+    "id": 6791,
+    "name": "nsp-output-85b16d2e-a870-4308-b083-482ca8852dd1-raw-_1793288183894_T1"
+  },
+  {
+    "active": true,
+    "assetCategory": "REGULAR",
+    "category": {
+      "id": 1,
+      "name": "Ресурс"
+    },
+    "id": 6793,
+    "imagePath": null,
+    "name": "nsp-output-13b37f3e-5a49-4495-b649-53d870ce69d5-raw-_1793288228847_T1",
+    "nonSeries": false,
+    "notes": null,
+    "properties": [],
+    "resourceFaitaAlias": null,
+    "unit": {
+      "id": 1,
+      "name": "штуки",
+      "shortName": "шт",
+      "active": true
+    },
+    "updatedAt": "2026-10-29T15:37:09.132281Z"
+  },
+  {
+    "id": 6923,
+    "name": "nsp-output-13b37f3e-5a49-4495-b649-53d870ce69d5-main--loc_1793288227420_T1"
+  },
+  {
+    "active": true,
+    "assetCategory": "REGULAR",
+    "category": {
+      "id": 1,
+      "name": "Ресурс"
+    },
+    "id": 6791,
+    "imagePath": null,
+    "name": "nsp-output-85b16d2e-a870-4308-b083-482ca8852dd1-raw-_1793288183894_T1",
+    "nonSeries": false,
+    "notes": null,
+    "properties": [],
+    "resourceFaitaAlias": null,
+    "unit": {
+      "id": 1,
+      "name": "штуки",
+      "shortName": "шт",
+      "active": true
+    },
+    "updatedAt": "2026-10-29T15:36:24.259781Z"
+  },
+  {
+    "id": 6919,
+    "name": "nsp-output-85b16d2e-a870-4308-b083-482ca8852dd1-main--loc_1793288169637_T1",
+    "alias": null,
+    "items": [
+      {
+        "id": 17536,
+        "resource": {
+          "active": true,
+          "assetCategory": "REGULAR",
+          "category": {
+            "id": 1,
+            "name": "Ресурс"
+          },
+          "id": 6791,
+          "imagePath": null,
+          "name": "nsp-output-85b16d2e-a870-4308-b083-482ca8852dd1-raw-_1793288183894_T1",
+          "nonSeries": false,
+          "notes": null,
+          "properties": [],
+          "resourceFaitaAlias": null,
+          "unit": {
+            "id": 1,
+            "name": "штуки",
+            "shortName": "шт",
+            "active": true
+          },
+          "updatedAt": "2026-10-29T15:36:24.259781Z"
+        },
+        "amount": 20.0,
+        "bookedAmount": null,
+        "weight": 0,
+        "alertLimit": null,
+        "version": 0
+      }
+    ],
+    "parent": null,
+    "kind": "LOCATION",
+    "features": [
+      "PRODUCE",
+      "RELOCATIONS",
+      "EQUIPMENT"
+    ],
+    "milUnitType": null,
+    "milUnitNumber": null,
+    "relation": "INTERNAL",
+    "active": true,
+    "identifierNumber": null,
+    "accessMode": "FULL_ACCESS",
+    "nameForInvoices": null
+  },
+  {
+    "active": true,
+    "assetCategory": "REGULAR",
+    "category": {
+      "id": 1,
+      "name": "Ресурс"
+    },
+    "id": 6791,
+    "imagePath": null,
+    "name": "nsp-output-85b16d2e-a870-4308-b083-482ca8852dd1-raw-_1793288183894_T1",
+    "nonSeries": false,
+    "notes": null,
+    "properties": [],
+    "resourceFaitaAlias": null,
+    "unit": {
+      "id": 1,
+      "name": "штуки",
+      "shortName": "шт",
+      "active": true
+    },
+    "updatedAt": "2026-10-29T15:36:24.259781Z"
+  },
+  {
+    "id": 6924,
+    "name": "nsp-output-13b37f3e-5a49-4495-b649-53d870ce69d5-control--loc_1793288227755_T1",
+    "alias": null,
+    "items": [
+      {
+        "id": 17541,
+        "resource": {
+          "active": true,
+          "assetCategory": "REGULAR",
+          "category": {
+            "id": 1,
+            "name": "Ресурс"
+          },
+          "id": 6793,
+          "imagePath": null,
+          "name": "nsp-output-13b37f3e-5a49-4495-b649-53d870ce69d5-raw-_1793288228847_T1",
+          "nonSeries": false,
+          "notes": null,
+          "properties": [],
+          "resourceFaitaAlias": null,
+          "unit": {
+            "id": 1,
+            "name": "штуки",
+            "shortName": "шт",
+            "active": true
+          },
+          "updatedAt": "2026-10-29T15:37:09.132281Z"
+        },
+        "amount": 9.0,
+        "bookedAmount": null,
+        "weight": 0,
+        "alertLimit": null,
+        "version": 0
+      }
+    ],
+    "parent": null,
+    "kind": "LOCATION",
+    "features": [
+      "PRODUCE",
+      "RELOCATIONS",
+      "EQUIPMENT"
+    ],
+    "milUnitType": null,
+    "milUnitNumber": null,
+    "relation": "INTERNAL",
+    "active": true,
+    "identifierNumber": null,
+    "accessMode": "FULL_ACCESS",
+    "nameForInvoices": null
+  },
+  {
+    "active": true,
+    "assetCategory": "REGULAR",
+    "category": {
+      "id": 1,
+      "name": "Ресурс"
+    },
+    "id": 6793,
+    "imagePath": null,
+    "name": "nsp-output-13b37f3e-5a49-4495-b649-53d870ce69d5-raw-_1793288228847_T1",
+    "nonSeries": false,
+    "notes": null,
+    "properties": [],
+    "resourceFaitaAlias": null,
+    "unit": {
+      "id": 1,
+      "name": "штуки",
+      "shortName": "шт",
+      "active": true
+    },
+    "updatedAt": "2026-10-29T15:37:09.132281Z"
+  },
+  {
+    "active": false,
+    "assetCategory": "REGULAR",
+    "category": {
+      "id": 1,
+      "name": "Ресурс"
+    },
+    "id": 6792,
+    "imagePath": null,
+    "name": "nsp-output-34328f87-1ee2-41e0-8966-dc1f4a904a48-raw-_1793288208492_T1",
+    "nonSeries": false,
+    "notes": null,
+    "properties": [],
+    "resourceFaitaAlias": null,
+    "unit": {
+      "id": 1,
+      "name": "штуки",
+      "shortName": "шт",
+      "active": true
+    },
+    "updatedAt": "2026-10-29T15:37:04.086709Z"
+  },
+  {
+    "id": 1310,
+    "start": "2026-10-29",
+    "end": "2026-10-29",
+    "workerQty": 1,
+    "productKind": "EQUIPMENT",
+    "product": "nsp-output-13b37f3e-5a49-4495-b649-53d870ce69d5",
+    "productResource": null,
+    "productUnit": null,
+    "productBatchUuid": null,
+    "productBatchName": null,
+    "equipment": [
+      {
+        "id": 2768,
+        "name": "nsp-output-13b37f3e-5a49-4495-b649-53d870ce69d5",
+        "inventoryNumber": "EQ-2026-1628",
+        "serialNumber": "nsp-output-13b37f3e-5a49-4495-b649-53d870ce69d5-1",
+        "imagePath": null,
+        "category": {
+          "id": 255,
+          "name": "nsp-output-13b37f3e-5a49-4495-b649-53d870ce69d5"
+        },
+        "status": "AVAILABLE",
+        "storage": {
+          "id": 6923,
+          "name": "nsp-output-13b37f3e-5a49-4495-b649-53d870ce69d5-main--loc_1793288227420_T1"
+        },
+        "currentAssignee": null,
+        "nonSeries": true,
+        "parameters": {}
+      },
+      {
+        "id": 2769,
+        "name": "nsp-output-13b37f3e-5a49-4495-b649-53d870ce69d5",
+        "inventoryNumber": "EQ-2026-1629",
+        "serialNumber": "nsp-output-13b37f3e-5a49-4495-b649-53d870ce69d5-2",
+        "imagePath": null,
+        "category": {
+          "id": 255,
+          "name": "nsp-output-13b37f3e-5a49-4495-b649-53d870ce69d5"
+        },
+        "status": "AVAILABLE",
+        "storage": {
+          "id": 6923,
+          "name": "nsp-output-13b37f3e-5a49-4495-b649-53d870ce69d5-main--loc_1793288227420_T1"
+        },
+        "currentAssignee": null,
+        "nonSeries": true,
+        "parameters": {}
+      }
+    ],
+    "amount": 2,
+    "description": "nsp-output-13b37f3e-5a49-4495-b649-53d870ce69d5",
+    "storage": {
+      "id": 6923,
+      "name": "nsp-output-13b37f3e-5a49-4495-b649-53d870ce69d5-main--loc_1793288227420_T1"
+    },
+    "resourceUsageList": [
+      {
+        "id": 3548,
+        "resource": {
+          "id": 6793,
+          "name": "nsp-output-13b37f3e-5a49-4495-b649-53d870ce69d5-raw-_1793288228847_T1"
+        },
+        "amount": 3.0,
+        "unit": {
+          "id": 1,
+          "name": "штуки",
+          "shortName": "шт",
+          "active": true
+        },
+        "batchUuid": null,
+        "batchName": null
+      }
+    ]
+  },
+  {
+    "id": 2768,
+    "name": "nsp-output-13b37f3e-5a49-4495-b649-53d870ce69d5",
+    "inventoryNumber": "EQ-2026-1628",
+    "serialNumber": "nsp-output-13b37f3e-5a49-4495-b649-53d870ce69d5-1",
+    "imagePath": null,
+    "category": {
+      "id": 255,
+      "name": "nsp-output-13b37f3e-5a49-4495-b649-53d870ce69d5"
+    },
+    "status": "AVAILABLE",
+    "storage": {
+      "id": 6923,
+      "name": "nsp-output-13b37f3e-5a49-4495-b649-53d870ce69d5-main--loc_1793288227420_T1"
+    },
+    "currentAssignee": null,
+    "nonSeries": true,
+    "parameters": {}
+  },
+  {
+    "id": 255,
+    "name": "nsp-output-13b37f3e-5a49-4495-b649-53d870ce69d5"
+  },
+  {
+    "id": 6923,
+    "name": "nsp-output-13b37f3e-5a49-4495-b649-53d870ce69d5-main--loc_1793288227420_T1"
+  },
+  {
+    "id": 2769,
+    "name": "nsp-output-13b37f3e-5a49-4495-b649-53d870ce69d5",
+    "inventoryNumber": "EQ-2026-1629",
+    "serialNumber": "nsp-output-13b37f3e-5a49-4495-b649-53d870ce69d5-2",
+    "imagePath": null,
+    "category": {
+      "id": 255,
+      "name": "nsp-output-13b37f3e-5a49-4495-b649-53d870ce69d5"
+    },
+    "status": "AVAILABLE",
+    "storage": {
+      "id": 6923,
+      "name": "nsp-output-13b37f3e-5a49-4495-b649-53d870ce69d5-main--loc_1793288227420_T1"
+    },
+    "currentAssignee": null,
+    "nonSeries": true,
+    "parameters": {}
+  },
+  {
+    "id": 255,
+    "name": "nsp-output-13b37f3e-5a49-4495-b649-53d870ce69d5"
+  },
+  {
+    "id": 6923,
+    "name": "nsp-output-13b37f3e-5a49-4495-b649-53d870ce69d5-main--loc_1793288227420_T1"
+  },
+  {
+    "id": 6923,
+    "name": "nsp-output-13b37f3e-5a49-4495-b649-53d870ce69d5-main--loc_1793288227420_T1"
+  },
+  {
+    "id": 6793,
+    "name": "nsp-output-13b37f3e-5a49-4495-b649-53d870ce69d5-raw-_1793288228847_T1"
+  },
+  {
+    "id": 6921,
+    "name": "nsp-output-34328f87-1ee2-41e0-8966-dc1f4a904a48-main--loc_1793288206717_T1"
+  },
+  {
+    "id": 6924,
+    "name": "nsp-output-13b37f3e-5a49-4495-b649-53d870ce69d5-control--loc_1793288227755_T1"
+  },
+  {
+    "id": 6921,
+    "name": "nsp-output-34328f87-1ee2-41e0-8966-dc1f4a904a48-main--loc_1793288206717_T1"
+  },
+  {
+    "active": true,
+    "assetCategory": "REGULAR",
+    "category": {
+      "id": 1,
+      "name": "Ресурс"
+    },
+    "id": 6792,
+    "imagePath": null,
+    "name": "nsp-output-34328f87-1ee2-41e0-8966-dc1f4a904a48-raw-_1793288208492_T1",
+    "nonSeries": false,
+    "notes": null,
+    "properties": [],
+    "resourceFaitaAlias": null,
+    "unit": {
+      "id": 1,
+      "name": "штуки",
+      "shortName": "шт",
+      "active": true
+    },
+    "updatedAt": "2026-10-29T15:36:48.753995092Z"
+  },
+  {
+    "id": 6920,
+    "name": "nsp-output-85b16d2e-a870-4308-b083-482ca8852dd1-control--loc_1793288181673_T1"
+  },
+  {
+    "active": true,
+    "assetCategory": "REGULAR",
+    "category": {
+      "id": 1,
+      "name": "Ресурс"
+    },
+    "id": 6793,
+    "imagePath": null,
+    "name": "nsp-output-13b37f3e-5a49-4495-b649-53d870ce69d5-raw-_1793288228847_T1",
+    "nonSeries": false,
+    "notes": null,
+    "properties": [],
+    "resourceFaitaAlias": null,
+    "unit": {
+      "id": 1,
+      "name": "штуки",
+      "shortName": "шт",
+      "active": true
+    },
+    "updatedAt": "2026-10-29T15:37:09.132281Z"
+  },
+  {
+    "id": 6924,
+    "name": "nsp-output-13b37f3e-5a49-4495-b649-53d870ce69d5-control--loc_1793288227755_T1"
+  },
+  {
+    "id": 6919,
+    "name": "nsp-output-85b16d2e-a870-4308-b083-482ca8852dd1-main--loc_1793288169637_T1",
+    "alias": null,
+    "items": [],
+    "parent": null,
+    "kind": "LOCATION",
+    "features": [
+      "RELOCATIONS",
+      "PRODUCE",
+      "EQUIPMENT"
+    ],
+    "milUnitType": null,
+    "milUnitNumber": null,
+    "relation": "INTERNAL",
+    "active": true,
+    "identifierNumber": null,
+    "accessMode": "FULL_ACCESS",
+    "nameForInvoices": null
+  },
+  {
+    "id": 253,
+    "name": "nsp-output-85b16d2e-a870-4308-b083-482ca8852dd1",
+    "parameters": []
+  },
+  {
+    "active": true,
+    "assetCategory": "REGULAR",
+    "category": {
+      "id": 1,
+      "name": "Ресурс"
+    },
+    "id": 6791,
+    "imagePath": null,
+    "name": "nsp-output-85b16d2e-a870-4308-b083-482ca8852dd1-raw-_1793288183894_T1",
+    "nonSeries": false,
+    "notes": null,
+    "properties": [],
+    "resourceFaitaAlias": null,
+    "unit": {
+      "id": 1,
+      "name": "штуки",
+      "shortName": "шт",
+      "active": true
+    },
+    "updatedAt": "2026-10-29T15:36:24.259781Z"
+  },
+  {
+    "id": 1309,
+    "start": "2026-10-29",
+    "end": "2026-10-29",
+    "workerQty": 1,
+    "productKind": "NONE",
+    "product": "nsp-output-34328f87-1ee2-41e0-8966-dc1f4a904a48-name",
+    "productResource": null,
+    "productUnit": null,
+    "productBatchUuid": null,
+    "productBatchName": null,
+    "equipment": [],
+    "amount": 2.0,
+    "description": "nsp-output-34328f87-1ee2-41e0-8966-dc1f4a904a48",
+    "storage": {
+      "id": 6921,
+      "name": "nsp-output-34328f87-1ee2-41e0-8966-dc1f4a904a48-main--loc_1793288206717_T1"
+    },
+    "resourceUsageList": [
+      {
+        "id": 3547,
+        "resource": {
+          "id": 6792,
+          "name": "nsp-output-34328f87-1ee2-41e0-8966-dc1f4a904a48-raw-_1793288208492_T1"
+        },
+        "amount": 7.0,
+        "unit": {
+          "id": 1,
+          "name": "штуки",
+          "shortName": "шт",
+          "active": true
+        },
+        "batchUuid": null,
+        "batchName": null
+      }
+    ]
+  },
+  {
+    "id": 6921,
+    "name": "nsp-output-34328f87-1ee2-41e0-8966-dc1f4a904a48-main--loc_1793288206717_T1"
+  },
+  {
+    "id": 6792,
+    "name": "nsp-output-34328f87-1ee2-41e0-8966-dc1f4a904a48-raw-_1793288208492_T1"
+  },
+  {
+    "id": 6921,
+    "name": "nsp-output-34328f87-1ee2-41e0-8966-dc1f4a904a48-main--loc_1793288206717_T1",
+    "alias": null,
+    "items": [
+      {
+        "id": 17538,
+        "resource": {
+          "active": true,
+          "assetCategory": "REGULAR",
+          "category": {
+            "id": 1,
+            "name": "Ресурс"
+          },
+          "id": 6792,
+          "imagePath": null,
+          "name": "nsp-output-34328f87-1ee2-41e0-8966-dc1f4a904a48-raw-_1793288208492_T1",
+          "nonSeries": false,
+          "notes": null,
+          "properties": [],
+          "resourceFaitaAlias": null,
+          "unit": {
+            "id": 1,
+            "name": "штуки",
+            "shortName": "шт",
+            "active": true
+          },
+          "updatedAt": "2026-10-29T15:36:48.753995Z"
+        },
+        "amount": 20.0,
+        "bookedAmount": null,
+        "weight": 0,
+        "alertLimit": null,
+        "version": 0
+      }
+    ],
+    "parent": null,
+    "kind": "LOCATION",
+    "features": [
+      "PRODUCE",
+      "RELOCATIONS",
+      "EQUIPMENT"
+    ],
+    "milUnitType": null,
+    "milUnitNumber": null,
+    "relation": "INTERNAL",
+    "active": true,
+    "identifierNumber": null,
+    "accessMode": "FULL_ACCESS",
+    "nameForInvoices": null
+  },
+  {
+    "active": true,
+    "assetCategory": "REGULAR",
+    "category": {
+      "id": 1,
+      "name": "Ресурс"
+    },
+    "id": 6792,
+    "imagePath": null,
+    "name": "nsp-output-34328f87-1ee2-41e0-8966-dc1f4a904a48-raw-_1793288208492_T1",
+    "nonSeries": false,
+    "notes": null,
+    "properties": [],
+    "resourceFaitaAlias": null,
+    "unit": {
+      "id": 1,
+      "name": "штуки",
+      "shortName": "шт",
+      "active": true
+    },
+    "updatedAt": "2026-10-29T15:36:48.753995Z"
+  },
+  {
+    "active": true,
+    "assetCategory": "REGULAR",
+    "category": {
+      "id": 1,
+      "name": "Ресурс"
+    },
+    "id": 6792,
+    "imagePath": null,
+    "name": "nsp-output-34328f87-1ee2-41e0-8966-dc1f4a904a48-raw-_1793288208492_T1",
+    "nonSeries": false,
+    "notes": null,
+    "properties": [],
+    "resourceFaitaAlias": null,
+    "unit": {
+      "id": 1,
+      "name": "штуки",
+      "shortName": "шт",
+      "active": true
+    },
+    "updatedAt": "2026-10-29T15:36:48.753995Z"
+  },
+  {
+    "id": 6920,
+    "name": "nsp-output-85b16d2e-a870-4308-b083-482ca8852dd1-control--loc_1793288181673_T1",
+    "alias": null,
+    "items": [],
+    "parent": null,
+    "kind": "LOCATION",
+    "features": [
+      "PRODUCE",
+      "RELOCATIONS",
+      "EQUIPMENT"
+    ],
+    "milUnitType": null,
+    "milUnitNumber": null,
+    "relation": "INTERNAL",
+    "active": true,
+    "identifierNumber": null,
+    "accessMode": "FULL_ACCESS",
+    "nameForInvoices": null
+  },
+  {
+    "id": 6923,
+    "name": "nsp-output-13b37f3e-5a49-4495-b649-53d870ce69d5-main--loc_1793288227420_T1"
+  },
+  {
+    "id": 6921,
+    "name": "nsp-output-34328f87-1ee2-41e0-8966-dc1f4a904a48-main--loc_1793288206717_T1",
+    "alias": null,
+    "items": [],
+    "parent": null,
+    "kind": "LOCATION",
+    "features": [
+      "RELOCATIONS",
+      "PRODUCE",
+      "EQUIPMENT"
+    ],
+    "milUnitType": null,
+    "milUnitNumber": null,
+    "relation": "INTERNAL",
+    "active": true,
+    "identifierNumber": null,
+    "accessMode": "FULL_ACCESS",
+    "nameForInvoices": null
+  },
+  {
+    "active": true,
+    "assetCategory": "REGULAR",
+    "category": {
+      "id": 1,
+      "name": "Ресурс"
+    },
+    "id": 6793,
+    "imagePath": null,
+    "name": "nsp-output-13b37f3e-5a49-4495-b649-53d870ce69d5-raw-_1793288228847_T1",
+    "nonSeries": false,
+    "notes": null,
+    "properties": [],
+    "resourceFaitaAlias": null,
+    "unit": {
+      "id": 1,
+      "name": "штуки",
+      "shortName": "шт",
+      "active": true
+    },
+    "updatedAt": "2026-10-29T15:37:09.132281Z"
+  },
+  {
+    "id": 6923,
+    "name": "nsp-output-13b37f3e-5a49-4495-b649-53d870ce69d5-main--loc_1793288227420_T1"
+  },
+  {
+    "active": true,
+    "assetCategory": "REGULAR",
+    "category": {
+      "id": 1,
+      "name": "Ресурс"
+    },
+    "id": 6791,
+    "imagePath": null,
+    "name": "nsp-output-85b16d2e-a870-4308-b083-482ca8852dd1-raw-_1793288183894_T1",
+    "nonSeries": false,
+    "notes": null,
+    "properties": [],
+    "resourceFaitaAlias": null,
+    "unit": {
+      "id": 1,
+      "name": "штуки",
+      "shortName": "шт",
+      "active": true
+    },
+    "updatedAt": "2026-10-29T15:36:24.259781Z"
+  },
+  {
+    "id": 6920,
+    "name": "nsp-output-85b16d2e-a870-4308-b083-482ca8852dd1-control--loc_1793288181673_T1"
+  },
+  {
+    "id": 6922,
+    "name": "nsp-output-34328f87-1ee2-41e0-8966-dc1f4a904a48-control--loc_1793288207069_T1"
+  },
+  {
+    "active": true,
+    "assetCategory": "REGULAR",
+    "category": {
+      "id": 1,
+      "name": "Ресурс"
+    },
+    "id": 6793,
+    "imagePath": null,
+    "name": "nsp-output-13b37f3e-5a49-4495-b649-53d870ce69d5-raw-_1793288228847_T1",
+    "nonSeries": false,
+    "notes": null,
+    "properties": [],
+    "resourceFaitaAlias": null,
+    "unit": {
+      "id": 1,
+      "name": "штуки",
+      "shortName": "шт",
+      "active": true
+    },
+    "updatedAt": "2026-10-29T15:37:09.132280629Z"
+  },
+  {
+    "active": true,
+    "assetCategory": "REGULAR",
+    "category": {
+      "id": 1,
+      "name": "Ресурс"
+    },
+    "id": 6792,
+    "imagePath": null,
+    "name": "nsp-output-34328f87-1ee2-41e0-8966-dc1f4a904a48-raw-_1793288208492_T1",
+    "nonSeries": false,
+    "notes": null,
+    "properties": [],
+    "resourceFaitaAlias": null,
+    "unit": {
+      "id": 1,
+      "name": "штуки",
+      "shortName": "шт",
+      "active": true
+    },
+    "updatedAt": "2026-10-29T15:36:48.753995Z"
+  },
+  {
+    "id": 6921,
+    "name": "nsp-output-34328f87-1ee2-41e0-8966-dc1f4a904a48-main--loc_1793288206717_T1"
+  },
+  {
+    "id": 6922,
+    "name": "nsp-output-34328f87-1ee2-41e0-8966-dc1f4a904a48-control--loc_1793288207069_T1"
+  },
+  {
+    "id": 6922,
+    "name": "nsp-output-34328f87-1ee2-41e0-8966-dc1f4a904a48-control--loc_1793288207069_T1",
+    "alias": null,
+    "items": [
+      {
+        "id": 17539,
+        "resource": {
+          "active": true,
+          "assetCategory": "REGULAR",
+          "category": {
+            "id": 1,
+            "name": "Ресурс"
+          },
+          "id": 6792,
+          "imagePath": null,
+          "name": "nsp-output-34328f87-1ee2-41e0-8966-dc1f4a904a48-raw-_1793288208492_T1",
+          "nonSeries": false,
+          "notes": null,
+          "properties": [],
+          "resourceFaitaAlias": null,
+          "unit": {
+            "id": 1,
+            "name": "штуки",
+            "shortName": "шт",
+            "active": true
+          },
+          "updatedAt": "2026-10-29T15:36:48.753995Z"
+        },
+        "amount": 9.0,
+        "bookedAmount": null,
+        "weight": 0,
+        "alertLimit": null,
+        "version": 0
+      }
+    ],
+    "parent": null,
+    "kind": "LOCATION",
+    "features": [
+      "PRODUCE",
+      "RELOCATIONS",
+      "EQUIPMENT"
+    ],
+    "milUnitType": null,
+    "milUnitNumber": null,
+    "relation": "INTERNAL",
+    "active": true,
+    "identifierNumber": null,
+    "accessMode": "FULL_ACCESS",
+    "nameForInvoices": null
+  },
+  {
+    "active": true,
+    "assetCategory": "REGULAR",
+    "category": {
+      "id": 1,
+      "name": "Ресурс"
+    },
+    "id": 6792,
+    "imagePath": null,
+    "name": "nsp-output-34328f87-1ee2-41e0-8966-dc1f4a904a48-raw-_1793288208492_T1",
+    "nonSeries": false,
+    "notes": null,
+    "properties": [],
+    "resourceFaitaAlias": null,
+    "unit": {
+      "id": 1,
+      "name": "штуки",
+      "shortName": "шт",
+      "active": true
+    },
+    "updatedAt": "2026-10-29T15:36:48.753995Z"
+  },
+  {
+    "id": 6922,
+    "name": "nsp-output-34328f87-1ee2-41e0-8966-dc1f4a904a48-control--loc_1793288207069_T1",
+    "alias": null,
+    "items": [],
+    "parent": null,
+    "kind": "LOCATION",
+    "features": [
+      "RELOCATIONS",
+      "PRODUCE",
+      "EQUIPMENT"
+    ],
+    "milUnitType": null,
+    "milUnitNumber": null,
+    "relation": "INTERNAL",
+    "active": true,
+    "identifierNumber": null,
+    "accessMode": "FULL_ACCESS",
+    "nameForInvoices": null
+  },
+  {
+    "id": 6923,
+    "name": "nsp-output-13b37f3e-5a49-4495-b649-53d870ce69d5-main--loc_1793288227420_T1",
+    "alias": null,
+    "items": [
+      {
+        "id": 17540,
+        "resource": {
+          "active": true,
+          "assetCategory": "REGULAR",
+          "category": {
+            "id": 1,
+            "name": "Ресурс"
+          },
+          "id": 6793,
+          "imagePath": null,
+          "name": "nsp-output-13b37f3e-5a49-4495-b649-53d870ce69d5-raw-_1793288228847_T1",
+          "nonSeries": false,
+          "notes": null,
+          "properties": [],
+          "resourceFaitaAlias": null,
+          "unit": {
+            "id": 1,
+            "name": "штуки",
+            "shortName": "шт",
+            "active": true
+          },
+          "updatedAt": "2026-10-29T15:37:09.132281Z"
+        },
+        "amount": 20.0,
+        "bookedAmount": null,
+        "weight": 0,
+        "alertLimit": null,
+        "version": 0
+      }
+    ],
+    "parent": null,
+    "kind": "LOCATION",
+    "features": [
+      "PRODUCE",
+      "RELOCATIONS",
+      "EQUIPMENT"
+    ],
+    "milUnitType": null,
+    "milUnitNumber": null,
+    "relation": "INTERNAL",
+    "active": true,
+    "identifierNumber": null,
+    "accessMode": "FULL_ACCESS",
+    "nameForInvoices": null
+  },
+  {
+    "active": true,
+    "assetCategory": "REGULAR",
+    "category": {
+      "id": 1,
+      "name": "Ресурс"
+    },
+    "id": 6793,
+    "imagePath": null,
+    "name": "nsp-output-13b37f3e-5a49-4495-b649-53d870ce69d5-raw-_1793288228847_T1",
+    "nonSeries": false,
+    "notes": null,
+    "properties": [],
+    "resourceFaitaAlias": null,
+    "unit": {
+      "id": 1,
+      "name": "штуки",
+      "shortName": "шт",
+      "active": true
+    },
+    "updatedAt": "2026-10-29T15:37:09.132281Z"
+  },
+  {
+    "id": 6923,
+    "name": "nsp-output-13b37f3e-5a49-4495-b649-53d870ce69d5-main--loc_1793288227420_T1"
+  },
+  {
+    "active": true,
+    "assetCategory": "REGULAR",
+    "category": {
+      "id": 1,
+      "name": "Ресурс"
+    },
+    "id": 6792,
+    "imagePath": null,
+    "name": "nsp-output-34328f87-1ee2-41e0-8966-dc1f4a904a48-raw-_1793288208492_T1",
+    "nonSeries": false,
+    "notes": null,
+    "properties": [],
+    "resourceFaitaAlias": null,
+    "unit": {
+      "id": 1,
+      "name": "штуки",
+      "shortName": "шт",
+      "active": true
+    },
+    "updatedAt": "2026-10-29T15:36:48.753995Z"
+  },
+  {
+    "id": 6922,
+    "name": "nsp-output-34328f87-1ee2-41e0-8966-dc1f4a904a48-control--loc_1793288207069_T1"
+  }
+]

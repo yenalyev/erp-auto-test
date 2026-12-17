@@ -1,0 +1,61 @@
+{
+  "endpoint": "http://localhost:18100",
+  "importResponse": {
+    "runId": 384,
+    "matched": 3,
+    "created": 3,
+    "updated": 0,
+    "skippedManual": 0,
+    "skippedOutOfScope": 0,
+    "unmatched": [],
+    "outOfScope": []
+  },
+  "run": {
+    "id": 384,
+    "name": "AUTO Ретест гонки створення обладнання — dev — 2026-10-30",
+    "status": "COMPLETED",
+    "environment": "dev",
+    "version": null,
+    "assignee": "autotest",
+    "testPlanId": 88,
+    "testPlanName": "AUTO TP REQ-NSP-OUTPUT",
+    "startedAt": "2026-10-30T11:37:50.49635",
+    "completedAt": "2026-10-30T11:37:50.611049",
+    "createdAt": "2026-10-30T11:37:50.496629",
+    "items": [
+      {
+        "id": 22013,
+        "testId": "TC-NSP-OUT-API-002",
+        "title": "Обладнання: дві одиниці й точні номери",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-NSP-OUT-API-002",
+        "executedAt": "2026-10-30T13:36:44"
+      },
+      {
+        "id": 22014,
+        "testId": "TC-NSP-OUT-API-005",
+        "title": "Конфліктні одночасні NONE та EQUIPMENT",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-NSP-OUT-API-005",
+        "executedAt": "2026-10-30T13:36:20"
+      },
+      {
+        "id": 22015,
+        "testId": "TC-NSP-OUT-API-006",
+        "title": "Сумісні одночасні виробництва обладнання",
+        "status": "FAIL",
+        "actualResult": "[Something went wrong] \nExpecting actual:\n  500\nto be in:\n  [200, 400, 409]",
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-NSP-OUT-API-006",
+        "executedAt": "2026-10-30T13:35:41"
+      }
+    ]
+  }
+}

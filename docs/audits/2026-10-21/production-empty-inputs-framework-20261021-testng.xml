@@ -1,0 +1,888 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testng-results ignored="0" total="100" passed="100" failed="0" skipped="0">
+  <reporter-output>
+  </reporter-output>
+  <suite started-at="2026-10-21T15:06:14 EEST" name="Framework infrastructure" finished-at="2026-10-21T15:06:44 EEST" duration-ms="29222">
+    <groups>
+    </groups>
+    <test started-at="2026-10-21T15:06:14 EEST" name="HTTP clients and TCM reporting" finished-at="2026-10-21T15:06:44 EEST" duration-ms="29222">
+      <class name="com.erp.tests.framework.NonSeriesExportContractTest">
+        <test-method signature="acceptsExactWorkbook()[pri:0, instance:com.erp.tests.framework.NonSeriesExportContractTest@6fa7ce4]" started-at="2026-10-21T15:06:42 EEST" name="acceptsExactWorkbook" finished-at="2026-10-21T15:06:42 EEST" duration-ms="62" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- acceptsExactWorkbook -->
+        <test-method signature="rejectsForeignMaterials()[pri:0, instance:com.erp.tests.framework.NonSeriesExportContractTest@6fa7ce4]" started-at="2026-10-21T15:06:42 EEST" name="rejectsForeignMaterials" finished-at="2026-10-21T15:06:42 EEST" duration-ms="44" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- rejectsForeignMaterials -->
+        <test-method signature="rejectsForeignProducts()[pri:0, instance:com.erp.tests.framework.NonSeriesExportContractTest@6fa7ce4]" started-at="2026-10-21T15:06:42 EEST" name="rejectsForeignProducts" finished-at="2026-10-21T15:06:42 EEST" duration-ms="51" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- rejectsForeignProducts -->
+        <test-method signature="rejectsTextInsteadOfNumber()[pri:0, instance:com.erp.tests.framework.NonSeriesExportContractTest@6fa7ce4]" started-at="2026-10-21T15:06:42 EEST" name="rejectsTextInsteadOfNumber" finished-at="2026-10-21T15:06:42 EEST" duration-ms="38" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- rejectsTextInsteadOfNumber -->
+      </class> <!-- com.erp.tests.framework.NonSeriesExportContractTest -->
+      <class name="com.erp.tests.framework.LocationProfileCatalogTest">
+        <test-method signature="battalionParentPoolUsesConfiguredLocationIds()[pri:0, instance:com.erp.tests.framework.LocationProfileCatalogTest@c0004b7]" started-at="2026-10-21T15:06:31 EEST" name="battalionParentPoolUsesConfiguredLocationIds" finished-at="2026-10-21T15:06:31 EEST" duration-ms="65" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- battalionParentPoolUsesConfiguredLocationIds -->
+        <test-method signature="battalionUnitProfileDefinesLocationWithoutMilitaryType()[pri:0, instance:com.erp.tests.framework.LocationProfileCatalogTest@c0004b7]" started-at="2026-10-21T15:06:31 EEST" name="battalionUnitProfileDefinesLocationWithoutMilitaryType" finished-at="2026-10-21T15:06:31 EEST" duration-ms="85" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- battalionUnitProfileDefinesLocationWithoutMilitaryType -->
+        <test-method signature="tsukProfilesUseSharedParentPool()[pri:0, instance:com.erp.tests.framework.LocationProfileCatalogTest@c0004b7]" started-at="2026-10-21T15:06:31 EEST" name="tsukProfilesUseSharedParentPool" finished-at="2026-10-21T15:06:31 EEST" duration-ms="3" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- tsukProfilesUseSharedParentPool -->
+      </class> <!-- com.erp.tests.framework.LocationProfileCatalogTest -->
+      <class name="com.erp.tests.framework.RegressionSuiteCompletenessTest">
+        <test-method signature="allRunnableErpTestsAreRegisteredInRegressionSuite()[pri:0, instance:com.erp.tests.framework.RegressionSuiteCompletenessTest@52d59507]" started-at="2026-10-21T15:06:34 EEST" name="allRunnableErpTestsAreRegisteredInRegressionSuite" finished-at="2026-10-21T15:06:34 EEST" duration-ms="283" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- allRunnableErpTestsAreRegisteredInRegressionSuite -->
+      </class> <!-- com.erp.tests.framework.RegressionSuiteCompletenessTest -->
+      <class name="com.erp.tests.framework.TcmReportListenerTest">
+        <test-method is-config="true" signature="startLocalTcm()[pri:0, instance:com.erp.tests.framework.TcmReportListenerTest@6a0e97fc]" started-at="2026-10-21T15:06:31 EEST" name="startLocalTcm" finished-at="2026-10-21T15:06:31 EEST" duration-ms="17" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- startLocalTcm -->
+        <test-method signature="emptyNewSuiteDoesNotImportOldPass(org.testng.ITestContext)[pri:0, instance:com.erp.tests.framework.TcmReportListenerTest@6a0e97fc]" started-at="2026-10-21T15:06:31 EEST" name="emptyNewSuiteDoesNotImportOldPass" finished-at="2026-10-21T15:06:31 EEST" duration-ms="16" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[org.testng.TestRunner@5d708ef6]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- emptyNewSuiteDoesNotImportOldPass -->
+        <test-method signature="preservesExplicitRunnerId(org.testng.ITestContext)[pri:0, instance:com.erp.tests.framework.TcmReportListenerTest@6a0e97fc]" started-at="2026-10-21T15:06:31 EEST" name="preservesExplicitRunnerId" finished-at="2026-10-21T15:06:31 EEST" duration-ms="140" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[org.testng.TestRunner@5d708ef6]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- preservesExplicitRunnerId -->
+        <test-method signature="scopedEmptySuiteStillFailsEvenWithForeignOutbox(org.testng.ITestContext)[pri:0, instance:com.erp.tests.framework.TcmReportListenerTest@6a0e97fc]" started-at="2026-10-21T15:06:31 EEST" name="scopedEmptySuiteStillFailsEvenWithForeignOutbox" finished-at="2026-10-21T15:06:31 EEST" duration-ms="7" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[org.testng.TestRunner@5d708ef6]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- scopedEmptySuiteStillFailsEvenWithForeignOutbox -->
+        <test-method signature="sequentialSuitesUseDistinctIdsAndOnlyCurrentResults(org.testng.ITestContext)[pri:0, instance:com.erp.tests.framework.TcmReportListenerTest@6a0e97fc]" started-at="2026-10-21T15:06:31 EEST" name="sequentialSuitesUseDistinctIdsAndOnlyCurrentResults" finished-at="2026-10-21T15:06:31 EEST" duration-ms="62" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[org.testng.TestRunner@5d708ef6]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- sequentialSuitesUseDistinctIdsAndOnlyCurrentResults -->
+        <test-method is-config="true" signature="stopLocalTcm()[pri:0, instance:com.erp.tests.framework.TcmReportListenerTest@6a0e97fc]" started-at="2026-10-21T15:06:31 EEST" name="stopLocalTcm" finished-at="2026-10-21T15:06:31 EEST" duration-ms="7" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- stopLocalTcm -->
+      </class> <!-- com.erp.tests.framework.TcmReportListenerTest -->
+      <class name="com.erp.tests.framework.BusinessRoleCatalogTest">
+        <test-method signature="businessUnitOwnerNeedsNoAdditionalGrant()[pri:0, instance:com.erp.tests.framework.BusinessRoleCatalogTest@27ec74a3]" started-at="2026-10-21T15:06:30 EEST" name="businessUnitOwnerNeedsNoAdditionalGrant" finished-at="2026-10-21T15:06:30 EEST" duration-ms="206" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- businessUnitOwnerNeedsNoAdditionalGrant -->
+        <test-method signature="catalogDefinesEveryBusinessRole()[pri:0, instance:com.erp.tests.framework.BusinessRoleCatalogTest@27ec74a3]" started-at="2026-10-21T15:06:30 EEST" name="catalogDefinesEveryBusinessRole" finished-at="2026-10-21T15:06:31 EEST" duration-ms="32" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- catalogDefinesEveryBusinessRole -->
+        <test-method signature="orderAdminMappingUsesExactDevRoleName()[pri:0, instance:com.erp.tests.framework.BusinessRoleCatalogTest@27ec74a3]" started-at="2026-10-21T15:06:31 EEST" name="orderAdminMappingUsesExactDevRoleName" finished-at="2026-10-21T15:06:31 EEST" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- orderAdminMappingUsesExactDevRoleName -->
+        <test-method signature="productionGroupDirectorUsesExactRole()[pri:0, instance:com.erp.tests.framework.BusinessRoleCatalogTest@27ec74a3]" started-at="2026-10-21T15:06:31 EEST" name="productionGroupDirectorUsesExactRole" finished-at="2026-10-21T15:06:31 EEST" duration-ms="3" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- productionGroupDirectorUsesExactRole -->
+        <test-method signature="projectOwnerMappingUsesGranularPermissions()[pri:0, instance:com.erp.tests.framework.BusinessRoleCatalogTest@27ec74a3]" started-at="2026-10-21T15:06:31 EEST" name="projectOwnerMappingUsesGranularPermissions" finished-at="2026-10-21T15:06:31 EEST" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- projectOwnerMappingUsesGranularPermissions -->
+        <test-method signature="regularActorsReceiveLocationHeadBeforeAdditionalRoles()[pri:0, instance:com.erp.tests.framework.BusinessRoleCatalogTest@27ec74a3]" started-at="2026-10-21T15:06:31 EEST" name="regularActorsReceiveLocationHeadBeforeAdditionalRoles" finished-at="2026-10-21T15:06:31 EEST" duration-ms="3" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- regularActorsReceiveLocationHeadBeforeAdditionalRoles -->
+        <test-method signature="resourceViewerMappingUsesGlobalTrackerRoleOnly()[pri:0, instance:com.erp.tests.framework.BusinessRoleCatalogTest@27ec74a3]" started-at="2026-10-21T15:06:31 EEST" name="resourceViewerMappingUsesGlobalTrackerRoleOnly" finished-at="2026-10-21T15:06:31 EEST" duration-ms="6" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- resourceViewerMappingUsesGlobalTrackerRoleOnly -->
+        <test-method signature="testCaseMetadataCarriesBusinessRoles()[pri:0, instance:com.erp.tests.framework.BusinessRoleCatalogTest@27ec74a3]" started-at="2026-10-21T15:06:31 EEST" name="testCaseMetadataCarriesBusinessRoles" finished-at="2026-10-21T15:06:31 EEST" duration-ms="30" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testCaseMetadataCarriesBusinessRoles -->
+        <test-method signature="unitKomirnikMappingIsCentralized()[pri:0, instance:com.erp.tests.framework.BusinessRoleCatalogTest@27ec74a3]" started-at="2026-10-21T15:06:31 EEST" name="unitKomirnikMappingIsCentralized" finished-at="2026-10-21T15:06:31 EEST" duration-ms="5" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- unitKomirnikMappingIsCentralized -->
+      </class> <!-- com.erp.tests.framework.BusinessRoleCatalogTest -->
+      <class name="com.erp.tests.framework.ForBossReportContractTest">
+        <test-method signature="deltaRejectsCancelledContributionAndChangesToUnrelatedGroups()[pri:0, instance:com.erp.tests.framework.ForBossReportContractTest@2792c28]" started-at="2026-10-21T15:06:39 EEST" name="deltaRejectsCancelledContributionAndChangesToUnrelatedGroups" finished-at="2026-10-21T15:06:41 EEST" duration-ms="2295" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- deltaRejectsCancelledContributionAndChangesToUnrelatedGroups -->
+        <test-method signature="excelReadsIndependentBlocksAndRejectsCancelledAmountsInFormulas()[pri:0, instance:com.erp.tests.framework.ForBossReportContractTest@2792c28]" started-at="2026-10-21T15:06:41 EEST" name="excelReadsIndependentBlocksAndRejectsCancelledAmountsInFormulas" finished-at="2026-10-21T15:06:42 EEST" duration-ms="668" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- excelReadsIndependentBlocksAndRejectsCancelledAmountsInFormulas -->
+        <test-method signature="snapshotsRejectMissingFieldsAndDuplicateRowsInsteadOfTreatingThemAsZero()[pri:0, instance:com.erp.tests.framework.ForBossReportContractTest@2792c28]" started-at="2026-10-21T15:06:42 EEST" name="snapshotsRejectMissingFieldsAndDuplicateRowsInsteadOfTreatingThemAsZero" finished-at="2026-10-21T15:06:42 EEST" duration-ms="13" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- snapshotsRejectMissingFieldsAndDuplicateRowsInsteadOfTreatingThemAsZero -->
+      </class> <!-- com.erp.tests.framework.ForBossReportContractTest -->
+      <class name="com.erp.tests.framework.HttpClientInfrastructureTest">
+        <test-method is-config="true" signature="startLocalServer()[pri:0, instance:com.erp.tests.framework.HttpClientInfrastructureTest@39ead1b7]" started-at="2026-10-21T15:06:17 EEST" name="startLocalServer" finished-at="2026-10-21T15:06:19 EEST" duration-ms="2284" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- startLocalServer -->
+        <test-method signature="allRequestTypesRespectTheConfiguredTimeout(java.lang.String)[pri:0, instance:com.erp.tests.framework.HttpClientInfrastructureTest@39ead1b7]" started-at="2026-10-21T15:06:19 EEST" name="allRequestTypesRespectTheConfiguredTimeout" data-provider="requestKinds" finished-at="2026-10-21T15:06:24 EEST" duration-ms="4883" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[JSON]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- allRequestTypesRespectTheConfiguredTimeout -->
+        <test-method signature="allRequestTypesRespectTheConfiguredTimeout(java.lang.String)[pri:0, instance:com.erp.tests.framework.HttpClientInfrastructureTest@39ead1b7]" started-at="2026-10-21T15:06:24 EEST" name="allRequestTypesRespectTheConfiguredTimeout" data-provider="requestKinds" finished-at="2026-10-21T15:06:25 EEST" duration-ms="1268" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[POST]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- allRequestTypesRespectTheConfiguredTimeout -->
+        <test-method signature="allRequestTypesRespectTheConfiguredTimeout(java.lang.String)[pri:0, instance:com.erp.tests.framework.HttpClientInfrastructureTest@39ead1b7]" started-at="2026-10-21T15:06:25 EEST" name="allRequestTypesRespectTheConfiguredTimeout" data-provider="requestKinds" finished-at="2026-10-21T15:06:26 EEST" duration-ms="1096" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[PUT]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- allRequestTypesRespectTheConfiguredTimeout -->
+        <test-method signature="allRequestTypesRespectTheConfiguredTimeout(java.lang.String)[pri:0, instance:com.erp.tests.framework.HttpClientInfrastructureTest@39ead1b7]" started-at="2026-10-21T15:06:26 EEST" name="allRequestTypesRespectTheConfiguredTimeout" data-provider="requestKinds" finished-at="2026-10-21T15:06:27 EEST" duration-ms="1090" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[FILE]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- allRequestTypesRespectTheConfiguredTimeout -->
+        <test-method signature="allRequestTypesRespectTheConfiguredTimeout(java.lang.String)[pri:0, instance:com.erp.tests.framework.HttpClientInfrastructureTest@39ead1b7]" started-at="2026-10-21T15:06:27 EEST" name="allRequestTypesRespectTheConfiguredTimeout" data-provider="requestKinds" finished-at="2026-10-21T15:06:29 EEST" duration-ms="1053" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[JSON_FILE]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- allRequestTypesRespectTheConfiguredTimeout -->
+        <test-method signature="masksEscapedJsonAndCaseInsensitiveHeaders()[pri:0, instance:com.erp.tests.framework.HttpClientInfrastructureTest@39ead1b7]" started-at="2026-10-21T15:06:29 EEST" name="masksEscapedJsonAndCaseInsensitiveHeaders" finished-at="2026-10-21T15:06:29 EEST" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- masksEscapedJsonAndCaseInsensitiveHeaders -->
+        <test-method signature="preservesJsonAndMultipartPayloads(java.lang.String)[pri:0, instance:com.erp.tests.framework.HttpClientInfrastructureTest@39ead1b7]" started-at="2026-10-21T15:06:29 EEST" name="preservesJsonAndMultipartPayloads" data-provider="requestKinds" finished-at="2026-10-21T15:06:29 EEST" duration-ms="28" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[JSON]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- preservesJsonAndMultipartPayloads -->
+        <test-method signature="preservesJsonAndMultipartPayloads(java.lang.String)[pri:0, instance:com.erp.tests.framework.HttpClientInfrastructureTest@39ead1b7]" started-at="2026-10-21T15:06:29 EEST" name="preservesJsonAndMultipartPayloads" data-provider="requestKinds" finished-at="2026-10-21T15:06:29 EEST" duration-ms="26" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[POST]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- preservesJsonAndMultipartPayloads -->
+        <test-method signature="preservesJsonAndMultipartPayloads(java.lang.String)[pri:0, instance:com.erp.tests.framework.HttpClientInfrastructureTest@39ead1b7]" started-at="2026-10-21T15:06:29 EEST" name="preservesJsonAndMultipartPayloads" data-provider="requestKinds" finished-at="2026-10-21T15:06:29 EEST" duration-ms="21" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[PUT]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- preservesJsonAndMultipartPayloads -->
+        <test-method signature="preservesJsonAndMultipartPayloads(java.lang.String)[pri:0, instance:com.erp.tests.framework.HttpClientInfrastructureTest@39ead1b7]" started-at="2026-10-21T15:06:29 EEST" name="preservesJsonAndMultipartPayloads" data-provider="requestKinds" finished-at="2026-10-21T15:06:29 EEST" duration-ms="30" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[FILE]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- preservesJsonAndMultipartPayloads -->
+        <test-method signature="preservesJsonAndMultipartPayloads(java.lang.String)[pri:0, instance:com.erp.tests.framework.HttpClientInfrastructureTest@39ead1b7]" started-at="2026-10-21T15:06:29 EEST" name="preservesJsonAndMultipartPayloads" data-provider="requestKinds" finished-at="2026-10-21T15:06:29 EEST" duration-ms="31" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[JSON_FILE]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- preservesJsonAndMultipartPayloads -->
+        <test-method signature="redactsArtifactsAndLogsWithoutChangingTheWire(boolean)[pri:0, instance:com.erp.tests.framework.HttpClientInfrastructureTest@39ead1b7]" started-at="2026-10-21T15:06:29 EEST" name="redactsArtifactsAndLogsWithoutChangingTheWire" data-provider="verbose" finished-at="2026-10-21T15:06:30 EEST" duration-ms="1402" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[false]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- redactsArtifactsAndLogsWithoutChangingTheWire -->
+        <test-method signature="redactsArtifactsAndLogsWithoutChangingTheWire(boolean)[pri:0, instance:com.erp.tests.framework.HttpClientInfrastructureTest@39ead1b7]" started-at="2026-10-21T15:06:30 EEST" name="redactsArtifactsAndLogsWithoutChangingTheWire" data-provider="verbose" finished-at="2026-10-21T15:06:30 EEST" duration-ms="103" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[true]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- redactsArtifactsAndLogsWithoutChangingTheWire -->
+        <test-method is-config="true" signature="stopLocalServer()[pri:0, instance:com.erp.tests.framework.HttpClientInfrastructureTest@39ead1b7]" started-at="2026-10-21T15:06:30 EEST" name="stopLocalServer" finished-at="2026-10-21T15:06:30 EEST" duration-ms="17" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- stopLocalServer -->
+      </class> <!-- com.erp.tests.framework.HttpClientInfrastructureTest -->
+      <class name="com.erp.tests.framework.IntegrationPrerequisitesTest">
+        <test-method signature="connectionFailureKeepsItsOriginalCause()[pri:0, instance:com.erp.tests.framework.IntegrationPrerequisitesTest@45539bd8]" started-at="2026-10-21T15:06:34 EEST" name="connectionFailureKeepsItsOriginalCause" finished-at="2026-10-21T15:06:34 EEST" duration-ms="9" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- connectionFailureKeepsItsOriginalCause -->
+        <test-method signature="enabledHealthyIntegrationRuns()[pri:0, instance:com.erp.tests.framework.IntegrationPrerequisitesTest@45539bd8]" started-at="2026-10-21T15:06:34 EEST" name="enabledHealthyIntegrationRuns" finished-at="2026-10-21T15:06:34 EEST" duration-ms="8" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- enabledHealthyIntegrationRuns -->
+        <test-method signature="enabledIntegrationFailuresNeverBecomeSkips(int,java.lang.String)[pri:0, instance:com.erp.tests.framework.IntegrationPrerequisitesTest@45539bd8]" started-at="2026-10-21T15:06:34 EEST" name="enabledIntegrationFailuresNeverBecomeSkips" data-provider="failedProbes" finished-at="2026-10-21T15:06:34 EEST" duration-ms="12" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[403]]>
+              </value>
+            </param>
+            <param index="1">
+              <value>
+                <![CDATA[{}]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- enabledIntegrationFailuresNeverBecomeSkips -->
+        <test-method signature="enabledIntegrationFailuresNeverBecomeSkips(int,java.lang.String)[pri:0, instance:com.erp.tests.framework.IntegrationPrerequisitesTest@45539bd8]" started-at="2026-10-21T15:06:34 EEST" name="enabledIntegrationFailuresNeverBecomeSkips" data-provider="failedProbes" finished-at="2026-10-21T15:06:34 EEST" duration-ms="4" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[404]]>
+              </value>
+            </param>
+            <param index="1">
+              <value>
+                <![CDATA[{}]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- enabledIntegrationFailuresNeverBecomeSkips -->
+        <test-method signature="enabledIntegrationFailuresNeverBecomeSkips(int,java.lang.String)[pri:0, instance:com.erp.tests.framework.IntegrationPrerequisitesTest@45539bd8]" started-at="2026-10-21T15:06:34 EEST" name="enabledIntegrationFailuresNeverBecomeSkips" data-provider="failedProbes" finished-at="2026-10-21T15:06:34 EEST" duration-ms="3" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[500]]>
+              </value>
+            </param>
+            <param index="1">
+              <value>
+                <![CDATA[{}]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- enabledIntegrationFailuresNeverBecomeSkips -->
+        <test-method signature="enabledIntegrationFailuresNeverBecomeSkips(int,java.lang.String)[pri:0, instance:com.erp.tests.framework.IntegrationPrerequisitesTest@45539bd8]" started-at="2026-10-21T15:06:34 EEST" name="enabledIntegrationFailuresNeverBecomeSkips" data-provider="failedProbes" finished-at="2026-10-21T15:06:34 EEST" duration-ms="2" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[201]]>
+              </value>
+            </param>
+            <param index="1">
+              <value>
+                <![CDATA[{}]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- enabledIntegrationFailuresNeverBecomeSkips -->
+        <test-method signature="enabledIntegrationFailuresNeverBecomeSkips(int,java.lang.String)[pri:0, instance:com.erp.tests.framework.IntegrationPrerequisitesTest@45539bd8]" started-at="2026-10-21T15:06:34 EEST" name="enabledIntegrationFailuresNeverBecomeSkips" data-provider="failedProbes" finished-at="2026-10-21T15:06:34 EEST" duration-ms="3" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[200]]>
+              </value>
+            </param>
+            <param index="1">
+              <value>
+                <![CDATA[<html>login</html>]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- enabledIntegrationFailuresNeverBecomeSkips -->
+        <test-method signature="enabledIntegrationFailuresNeverBecomeSkips(int,java.lang.String)[pri:0, instance:com.erp.tests.framework.IntegrationPrerequisitesTest@45539bd8]" started-at="2026-10-21T15:06:34 EEST" name="enabledIntegrationFailuresNeverBecomeSkips" data-provider="failedProbes" finished-at="2026-10-21T15:06:34 EEST" duration-ms="3" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[200]]>
+              </value>
+            </param>
+            <param index="1">
+              <value>
+                <![CDATA[not json]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- enabledIntegrationFailuresNeverBecomeSkips -->
+        <test-method signature="enabledIntegrationFailuresNeverBecomeSkips(int,java.lang.String)[pri:0, instance:com.erp.tests.framework.IntegrationPrerequisitesTest@45539bd8]" started-at="2026-10-21T15:06:34 EEST" name="enabledIntegrationFailuresNeverBecomeSkips" data-provider="failedProbes" finished-at="2026-10-21T15:06:34 EEST" duration-ms="4" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[200]]>
+              </value>
+            </param>
+            <param index="1">
+              <value>
+                <![CDATA[]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- enabledIntegrationFailuresNeverBecomeSkips -->
+        <test-method signature="explicitlyDisabledIntegrationDoesNotProbe()[pri:0, instance:com.erp.tests.framework.IntegrationPrerequisitesTest@45539bd8]" started-at="2026-10-21T15:06:34 EEST" name="explicitlyDisabledIntegrationDoesNotProbe" finished-at="2026-10-21T15:06:34 EEST" duration-ms="3" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- explicitlyDisabledIntegrationDoesNotProbe -->
+        <test-method signature="htmlLoginPageIsAFailureForEveryJsonConsumer()[pri:0, instance:com.erp.tests.framework.IntegrationPrerequisitesTest@45539bd8]" started-at="2026-10-21T15:06:34 EEST" name="htmlLoginPageIsAFailureForEveryJsonConsumer" finished-at="2026-10-21T15:06:34 EEST" duration-ms="3" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- htmlLoginPageIsAFailureForEveryJsonConsumer -->
+      </class> <!-- com.erp.tests.framework.IntegrationPrerequisitesTest -->
+      <class name="com.erp.tests.framework.PlanAnalyticsExportContractTest">
+        <test-method signature="acceptsDecimalsZeroesAndSeparateUnits()[pri:0, instance:com.erp.tests.framework.PlanAnalyticsExportContractTest@183ef89a]" started-at="2026-10-21T15:06:37 EEST" name="acceptsDecimalsZeroesAndSeparateUnits" finished-at="2026-10-21T15:06:38 EEST" duration-ms="275" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- acceptsDecimalsZeroesAndSeparateUnits -->
+        <test-method signature="rejectsBrokenExport(java.lang.String)[pri:0, instance:com.erp.tests.framework.PlanAnalyticsExportContractTest@183ef89a]" started-at="2026-10-21T15:06:38 EEST" name="rejectsBrokenExport" data-provider="regressions" finished-at="2026-10-21T15:06:38 EEST" duration-ms="237" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[missing row]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- rejectsBrokenExport -->
+        <test-method signature="rejectsBrokenExport(java.lang.String)[pri:0, instance:com.erp.tests.framework.PlanAnalyticsExportContractTest@183ef89a]" started-at="2026-10-21T15:06:38 EEST" name="rejectsBrokenExport" data-provider="regressions" finished-at="2026-10-21T15:06:38 EEST" duration-ms="183" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[extra row]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- rejectsBrokenExport -->
+        <test-method signature="rejectsBrokenExport(java.lang.String)[pri:0, instance:com.erp.tests.framework.PlanAnalyticsExportContractTest@183ef89a]" started-at="2026-10-21T15:06:38 EEST" name="rejectsBrokenExport" data-provider="regressions" finished-at="2026-10-21T15:06:38 EEST" duration-ms="191" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[wrong total]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- rejectsBrokenExport -->
+        <test-method signature="rejectsBrokenExport(java.lang.String)[pri:0, instance:com.erp.tests.framework.PlanAnalyticsExportContractTest@183ef89a]" started-at="2026-10-21T15:06:38 EEST" name="rejectsBrokenExport" data-provider="regressions" finished-at="2026-10-21T15:06:38 EEST" duration-ms="174" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[text number]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- rejectsBrokenExport -->
+        <test-method signature="rejectsBrokenExport(java.lang.String)[pri:0, instance:com.erp.tests.framework.PlanAnalyticsExportContractTest@183ef89a]" started-at="2026-10-21T15:06:38 EEST" name="rejectsBrokenExport" data-provider="regressions" finished-at="2026-10-21T15:06:38 EEST" duration-ms="115" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[swapped sheets]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- rejectsBrokenExport -->
+        <test-method signature="rejectsBrokenExport(java.lang.String)[pri:0, instance:com.erp.tests.framework.PlanAnalyticsExportContractTest@183ef89a]" started-at="2026-10-21T15:06:38 EEST" name="rejectsBrokenExport" data-provider="regressions" finished-at="2026-10-21T15:06:39 EEST" duration-ms="297" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[wrong category]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- rejectsBrokenExport -->
+        <test-method signature="rejectsBrokenExport(java.lang.String)[pri:0, instance:com.erp.tests.framework.PlanAnalyticsExportContractTest@183ef89a]" started-at="2026-10-21T15:06:39 EEST" name="rejectsBrokenExport" data-provider="regressions" finished-at="2026-10-21T15:06:39 EEST" duration-ms="163" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[wrong resource amount]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- rejectsBrokenExport -->
+      </class> <!-- com.erp.tests.framework.PlanAnalyticsExportContractTest -->
+      <class name="com.erp.tests.framework.RemainderExportContractTest">
+        <test-method signature="acceptsCorrectRowsWithReorderedColumns()[pri:0, instance:com.erp.tests.framework.RemainderExportContractTest@5649f55]" started-at="2026-10-21T15:06:42 EEST" name="acceptsCorrectRowsWithReorderedColumns" finished-at="2026-10-21T15:06:43 EEST" duration-ms="647" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- acceptsCorrectRowsWithReorderedColumns -->
+        <test-method signature="rejectsCorruptedExport(java.lang.String)[pri:0, instance:com.erp.tests.framework.RemainderExportContractTest@5649f55]" started-at="2026-10-21T15:06:43 EEST" name="rejectsCorruptedExport" data-provider="corruptions" finished-at="2026-10-21T15:06:43 EEST" duration-ms="58" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[missing-header]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- rejectsCorruptedExport -->
+        <test-method signature="rejectsCorruptedExport(java.lang.String)[pri:0, instance:com.erp.tests.framework.RemainderExportContractTest@5649f55]" started-at="2026-10-21T15:06:43 EEST" name="rejectsCorruptedExport" data-provider="corruptions" finished-at="2026-10-21T15:06:43 EEST" duration-ms="54" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[duplicate-header]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- rejectsCorruptedExport -->
+        <test-method signature="rejectsCorruptedExport(java.lang.String)[pri:0, instance:com.erp.tests.framework.RemainderExportContractTest@5649f55]" started-at="2026-10-21T15:06:43 EEST" name="rejectsCorruptedExport" data-provider="corruptions" finished-at="2026-10-21T15:06:43 EEST" duration-ms="68" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[swapped-kind]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- rejectsCorruptedExport -->
+        <test-method signature="rejectsCorruptedExport(java.lang.String)[pri:0, instance:com.erp.tests.framework.RemainderExportContractTest@5649f55]" started-at="2026-10-21T15:06:43 EEST" name="rejectsCorruptedExport" data-provider="corruptions" finished-at="2026-10-21T15:06:43 EEST" duration-ms="71" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[swapped-affiliation]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- rejectsCorruptedExport -->
+        <test-method signature="rejectsCorruptedExport(java.lang.String)[pri:0, instance:com.erp.tests.framework.RemainderExportContractTest@5649f55]" started-at="2026-10-21T15:06:43 EEST" name="rejectsCorruptedExport" data-provider="corruptions" finished-at="2026-10-21T15:06:43 EEST" duration-ms="62" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[duplicate-row]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- rejectsCorruptedExport -->
+        <test-method signature="rejectsCorruptedExport(java.lang.String)[pri:0, instance:com.erp.tests.framework.RemainderExportContractTest@5649f55]" started-at="2026-10-21T15:06:43 EEST" name="rejectsCorruptedExport" data-provider="corruptions" finished-at="2026-10-21T15:06:43 EEST" duration-ms="58" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[foreign-row]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- rejectsCorruptedExport -->
+        <test-method signature="rejectsCorruptedExport(java.lang.String)[pri:0, instance:com.erp.tests.framework.RemainderExportContractTest@5649f55]" started-at="2026-10-21T15:06:43 EEST" name="rejectsCorruptedExport" data-provider="corruptions" finished-at="2026-10-21T15:06:43 EEST" duration-ms="56" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[missing-row]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- rejectsCorruptedExport -->
+        <test-method signature="rejectsCorruptedExport(java.lang.String)[pri:0, instance:com.erp.tests.framework.RemainderExportContractTest@5649f55]" started-at="2026-10-21T15:06:43 EEST" name="rejectsCorruptedExport" data-provider="corruptions" finished-at="2026-10-21T15:06:43 EEST" duration-ms="58" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[text-amount]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- rejectsCorruptedExport -->
+        <test-method signature="rejectsCorruptedExport(java.lang.String)[pri:0, instance:com.erp.tests.framework.RemainderExportContractTest@5649f55]" started-at="2026-10-21T15:06:43 EEST" name="rejectsCorruptedExport" data-provider="corruptions" finished-at="2026-10-21T15:06:43 EEST" duration-ms="74" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[wrong-amount]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- rejectsCorruptedExport -->
+      </class> <!-- com.erp.tests.framework.RemainderExportContractTest -->
+      <class name="com.erp.tests.framework.UserMeResponsePermissionTest">
+        <test-method signature="aggregatePermissionsUseGrantScopeToSeparateFullAndReadOnlyLocations()[pri:0, instance:com.erp.tests.framework.UserMeResponsePermissionTest@35ff072c]" started-at="2026-10-21T15:06:31 EEST" name="aggregatePermissionsUseGrantScopeToSeparateFullAndReadOnlyLocations" finished-at="2026-10-21T15:06:31 EEST" duration-ms="19" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- aggregatePermissionsUseGrantScopeToSeparateFullAndReadOnlyLocations -->
+        <test-method signature="explicitLocationGrantIsAuthoritativeWhenAllowedStorageIdsLagsBehind()[pri:0, instance:com.erp.tests.framework.UserMeResponsePermissionTest@35ff072c]" started-at="2026-10-21T15:06:31 EEST" name="explicitLocationGrantIsAuthoritativeWhenAllowedStorageIdsLagsBehind" finished-at="2026-10-21T15:06:31 EEST" duration-ms="8" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- explicitLocationGrantIsAuthoritativeWhenAllowedStorageIdsLagsBehind -->
+        <test-method signature="legacyPerLocationPermissionsRemainSupported()[pri:0, instance:com.erp.tests.framework.UserMeResponsePermissionTest@35ff072c]" started-at="2026-10-21T15:06:31 EEST" name="legacyPerLocationPermissionsRemainSupported" finished-at="2026-10-21T15:06:31 EEST" duration-ms="6" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- legacyPerLocationPermissionsRemainSupported -->
+      </class> <!-- com.erp.tests.framework.UserMeResponsePermissionTest -->
+      <class name="com.erp.utils.helpers.InventorySnapshotContractTest">
+        <test-method signature="failuresCannotBecomeZeroStock(int,java.lang.String,java.lang.String)[pri:0, instance:com.erp.utils.helpers.InventorySnapshotContractTest@558127d2]" started-at="2026-10-21T15:06:43 EEST" name="failuresCannotBecomeZeroStock" data-provider="failedResponses" finished-at="2026-10-21T15:06:43 EEST" duration-ms="21" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[403]]>
+              </value>
+            </param>
+            <param index="1">
+              <value>
+                <![CDATA[text/plain]]>
+              </value>
+            </param>
+            <param index="2">
+              <value>
+                <![CDATA[Forbidden]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- failuresCannotBecomeZeroStock -->
+        <test-method signature="failuresCannotBecomeZeroStock(int,java.lang.String,java.lang.String)[pri:0, instance:com.erp.utils.helpers.InventorySnapshotContractTest@558127d2]" started-at="2026-10-21T15:06:43 EEST" name="failuresCannotBecomeZeroStock" data-provider="failedResponses" finished-at="2026-10-21T15:06:43 EEST" duration-ms="4" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[404]]>
+              </value>
+            </param>
+            <param index="1">
+              <value>
+                <![CDATA[application/json]]>
+              </value>
+            </param>
+            <param index="2">
+              <value>
+                <![CDATA[{"content":[]}]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- failuresCannotBecomeZeroStock -->
+        <test-method signature="failuresCannotBecomeZeroStock(int,java.lang.String,java.lang.String)[pri:0, instance:com.erp.utils.helpers.InventorySnapshotContractTest@558127d2]" started-at="2026-10-21T15:06:43 EEST" name="failuresCannotBecomeZeroStock" data-provider="failedResponses" finished-at="2026-10-21T15:06:43 EEST" duration-ms="5" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[500]]>
+              </value>
+            </param>
+            <param index="1">
+              <value>
+                <![CDATA[text/html]]>
+              </value>
+            </param>
+            <param index="2">
+              <value>
+                <![CDATA[<html>Unavailable</html>]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- failuresCannotBecomeZeroStock -->
+        <test-method signature="failuresCannotBecomeZeroStock(int,java.lang.String,java.lang.String)[pri:0, instance:com.erp.utils.helpers.InventorySnapshotContractTest@558127d2]" started-at="2026-10-21T15:06:43 EEST" name="failuresCannotBecomeZeroStock" data-provider="failedResponses" finished-at="2026-10-21T15:06:43 EEST" duration-ms="4" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[500]]>
+              </value>
+            </param>
+            <param index="1">
+              <value>
+                <![CDATA[application/json]]>
+              </value>
+            </param>
+            <param index="2">
+              <value>
+                <![CDATA[{"content":[]}]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- failuresCannotBecomeZeroStock -->
+        <test-method signature="failuresCannotBecomeZeroStock(int,java.lang.String,java.lang.String)[pri:0, instance:com.erp.utils.helpers.InventorySnapshotContractTest@558127d2]" started-at="2026-10-21T15:06:43 EEST" name="failuresCannotBecomeZeroStock" data-provider="failedResponses" finished-at="2026-10-21T15:06:43 EEST" duration-ms="5" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[200]]>
+              </value>
+            </param>
+            <param index="1">
+              <value>
+                <![CDATA[text/html]]>
+              </value>
+            </param>
+            <param index="2">
+              <value>
+                <![CDATA[<html>Login</html>]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- failuresCannotBecomeZeroStock -->
+        <test-method signature="failuresCannotBecomeZeroStock(int,java.lang.String,java.lang.String)[pri:0, instance:com.erp.utils.helpers.InventorySnapshotContractTest@558127d2]" started-at="2026-10-21T15:06:43 EEST" name="failuresCannotBecomeZeroStock" data-provider="failedResponses" finished-at="2026-10-21T15:06:43 EEST" duration-ms="57" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[200]]>
+              </value>
+            </param>
+            <param index="1">
+              <value>
+                <![CDATA[application/json]]>
+              </value>
+            </param>
+            <param index="2">
+              <value>
+                <![CDATA[{}]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- failuresCannotBecomeZeroStock -->
+        <test-method signature="failuresCannotBecomeZeroStock(int,java.lang.String,java.lang.String)[pri:0, instance:com.erp.utils.helpers.InventorySnapshotContractTest@558127d2]" started-at="2026-10-21T15:06:43 EEST" name="failuresCannotBecomeZeroStock" data-provider="failedResponses" finished-at="2026-10-21T15:06:44 EEST" duration-ms="33" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[200]]>
+              </value>
+            </param>
+            <param index="1">
+              <value>
+                <![CDATA[application/json]]>
+              </value>
+            </param>
+            <param index="2">
+              <value>
+                <![CDATA[{"content":null}]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- failuresCannotBecomeZeroStock -->
+        <test-method signature="missingResponseIsAnError()[pri:0, instance:com.erp.utils.helpers.InventorySnapshotContractTest@558127d2]" started-at="2026-10-21T15:06:44 EEST" name="missingResponseIsAnError" finished-at="2026-10-21T15:06:44 EEST" duration-ms="3" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- missingResponseIsAnError -->
+        <test-method signature="validEmptyPageRepresentsZeroStock()[pri:0, instance:com.erp.utils.helpers.InventorySnapshotContractTest@558127d2]" started-at="2026-10-21T15:06:44 EEST" name="validEmptyPageRepresentsZeroStock" finished-at="2026-10-21T15:06:44 EEST" duration-ms="69" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- validEmptyPageRepresentsZeroStock -->
+      </class> <!-- com.erp.utils.helpers.InventorySnapshotContractTest -->
+      <class name="com.erp.tests.framework.XlsxColumnContractTest">
+        <test-method signature="numericCountCannotHideTextAmountInAnyRow()[pri:0, instance:com.erp.tests.framework.XlsxColumnContractTest@3265995e]" started-at="2026-10-21T15:06:34 EEST" name="numericCountCannotHideTextAmountInAnyRow" finished-at="2026-10-21T15:06:37 EEST" duration-ms="2664" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- numericCountCannotHideTextAmountInAnyRow -->
+        <test-method signature="selectsNamedColumnAndChecksEveryAmount()[pri:0, instance:com.erp.tests.framework.XlsxColumnContractTest@3265995e]" started-at="2026-10-21T15:06:37 EEST" name="selectsNamedColumnAndChecksEveryAmount" finished-at="2026-10-21T15:06:37 EEST" duration-ms="317" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- selectsNamedColumnAndChecksEveryAmount -->
+      </class> <!-- com.erp.tests.framework.XlsxColumnContractTest -->
+      <class name="com.erp.utils.config.DotEnvLoaderTest">
+        <test-method signature="mapsContainerEnvironmentWithoutOverridingCliProperties()[pri:0, instance:com.erp.utils.config.DotEnvLoaderTest@4bca8eaf]" started-at="2026-10-21T15:06:34 EEST" name="mapsContainerEnvironmentWithoutOverridingCliProperties" finished-at="2026-10-21T15:06:34 EEST" duration-ms="3" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- mapsContainerEnvironmentWithoutOverridingCliProperties -->
+      </class> <!-- com.erp.utils.config.DotEnvLoaderTest -->
+      <class name="com.erp.tests.framework.BatchIdentityContractTest">
+        <test-method signature="sendPreservesExistingBatchUuidAndRejectsMissingIdentity()[pri:0, instance:com.erp.tests.framework.BatchIdentityContractTest@4d75c604]" started-at="2026-10-21T15:06:34 EEST" name="sendPreservesExistingBatchUuidAndRejectsMissingIdentity" finished-at="2026-10-21T15:06:34 EEST" duration-ms="51" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- sendPreservesExistingBatchUuidAndRejectsMissingIdentity -->
+        <test-method signature="writeOffPreservesDistinctUuidsForBatchesWithTheSameName()[pri:0, instance:com.erp.tests.framework.BatchIdentityContractTest@4d75c604]" started-at="2026-10-21T15:06:34 EEST" name="writeOffPreservesDistinctUuidsForBatchesWithTheSameName" finished-at="2026-10-21T15:06:34 EEST" duration-ms="34" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- writeOffPreservesDistinctUuidsForBatchesWithTheSameName -->
+        <test-method signature="writeOffRejectsResponseThatLostBatchIdentity()[pri:0, instance:com.erp.tests.framework.BatchIdentityContractTest@4d75c604]" started-at="2026-10-21T15:06:34 EEST" name="writeOffRejectsResponseThatLostBatchIdentity" finished-at="2026-10-21T15:06:34 EEST" duration-ms="7" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- writeOffRejectsResponseThatLostBatchIdentity -->
+      </class> <!-- com.erp.tests.framework.BatchIdentityContractTest -->
+      <class name="com.erp.tests.framework.CleanupIsolationTest">
+        <test-method signature="cleanupCannotClaimAnExistingStorageOrTouchItsStock()[pri:0, instance:com.erp.tests.framework.CleanupIsolationTest@662713b6]" started-at="2026-10-21T15:06:31 EEST" name="cleanupCannotClaimAnExistingStorageOrTouchItsStock" finished-at="2026-10-21T15:06:31 EEST" duration-ms="87" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupCannotClaimAnExistingStorageOrTouchItsStock -->
+        <test-method signature="concurrentRegistrationsAreRetainedAndMalformedCreatesCannotClaimOwnership()[pri:0, instance:com.erp.tests.framework.CleanupIsolationTest@662713b6]" started-at="2026-10-21T15:06:31 EEST" name="concurrentRegistrationsAreRetainedAndMalformedCreatesCannotClaimOwnership" finished-at="2026-10-21T15:06:33 EEST" duration-ms="1404" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- concurrentRegistrationsAreRetainedAndMalformedCreatesCannotClaimOwnership -->
+        <test-method signature="holdCleanupSkipsForeignOrdersAndFindsOwnedOrdersBeyondFirstPage()[pri:0, instance:com.erp.tests.framework.CleanupIsolationTest@662713b6]" started-at="2026-10-21T15:06:33 EEST" name="holdCleanupSkipsForeignOrdersAndFindsOwnedOrdersBeyondFirstPage" finished-at="2026-10-21T15:06:33 EEST" duration-ms="585" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- holdCleanupSkipsForeignOrdersAndFindsOwnedOrdersBeyondFirstPage -->
+        <test-method signature="onlySuccessfulCreatesConferOwnershipAcrossExecutors()[pri:0, instance:com.erp.tests.framework.CleanupIsolationTest@662713b6]" started-at="2026-10-21T15:06:33 EEST" name="onlySuccessfulCreatesConferOwnershipAcrossExecutors" finished-at="2026-10-21T15:06:33 EEST" duration-ms="59" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- onlySuccessfulCreatesConferOwnershipAcrossExecutors -->
+        <test-method signature="prefixPurgeCannotDeleteOtherRunsIdenticallyNamedRegions()[pri:0, instance:com.erp.tests.framework.CleanupIsolationTest@662713b6]" started-at="2026-10-21T15:06:33 EEST" name="prefixPurgeCannotDeleteOtherRunsIdenticallyNamedRegions" finished-at="2026-10-21T15:06:33 EEST" duration-ms="63" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- prefixPurgeCannotDeleteOtherRunsIdenticallyNamedRegions -->
+        <test-method signature="queryParameterExecutionAlsoTracksSuccessfulCreates()[pri:0, instance:com.erp.tests.framework.CleanupIsolationTest@662713b6]" started-at="2026-10-21T15:06:33 EEST" name="queryParameterExecutionAlsoTracksSuccessfulCreates" finished-at="2026-10-21T15:06:33 EEST" duration-ms="45" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- queryParameterExecutionAlsoTracksSuccessfulCreates -->
+        <test-method signature="rawDeleteAndUnarchiveUpdatePendingCleanupWithoutLosingOwnership()[pri:0, instance:com.erp.tests.framework.CleanupIsolationTest@662713b6]" started-at="2026-10-21T15:06:33 EEST" name="rawDeleteAndUnarchiveUpdatePendingCleanupWithoutLosingOwnership" finished-at="2026-10-21T15:06:33 EEST" duration-ms="66" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- rawDeleteAndUnarchiveUpdatePendingCleanupWithoutLosingOwnership -->
+        <test-method signature="regionCleanupRetainsFailuresAndDoesNotNeedCatalogSearch()[pri:0, instance:com.erp.tests.framework.CleanupIsolationTest@662713b6]" started-at="2026-10-21T15:06:33 EEST" name="regionCleanupRetainsFailuresAndDoesNotNeedCatalogSearch" finished-at="2026-10-21T15:06:33 EEST" duration-ms="85" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- regionCleanupRetainsFailuresAndDoesNotNeedCatalogSearch -->
+        <test-method signature="storageSweepUsesRegisteredIdsAndRetriesFailures()[pri:0, instance:com.erp.tests.framework.CleanupIsolationTest@662713b6]" started-at="2026-10-21T15:06:33 EEST" name="storageSweepUsesRegisteredIdsAndRetriesFailures" finished-at="2026-10-21T15:06:34 EEST" duration-ms="68" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- storageSweepUsesRegisteredIdsAndRetriesFailures -->
+        <test-method signature="visibilityPurgeLeavesForeignMembershipsAndGrantsUntouched()[pri:0, instance:com.erp.tests.framework.CleanupIsolationTest@662713b6]" started-at="2026-10-21T15:06:34 EEST" name="visibilityPurgeLeavesForeignMembershipsAndGrantsUntouched" finished-at="2026-10-21T15:06:34 EEST" duration-ms="162" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- visibilityPurgeLeavesForeignMembershipsAndGrantsUntouched -->
+      </class> <!-- com.erp.tests.framework.CleanupIsolationTest -->
+      <class name="com.erp.tests.framework.TcmResultOutboxTest">
+        <test-method signature="concurrentAppendsProduceCompleteRecords()[pri:0, instance:com.erp.tests.framework.TcmResultOutboxTest@2a259f6f]" started-at="2026-10-21T15:06:15 EEST" name="concurrentAppendsProduceCompleteRecords" finished-at="2026-10-21T15:06:16 EEST" duration-ms="1399" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- concurrentAppendsProduceCompleteRecords -->
+        <test-method signature="defaultPathsAreIsolatedByRunId()[pri:0, instance:com.erp.tests.framework.TcmResultOutboxTest@2a259f6f]" started-at="2026-10-21T15:06:16 EEST" name="defaultPathsAreIsolatedByRunId" finished-at="2026-10-21T15:06:16 EEST" duration-ms="45" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- defaultPathsAreIsolatedByRunId -->
+        <test-method signature="deliveryMarkerBelongsToItsRun()[pri:0, instance:com.erp.tests.framework.TcmResultOutboxTest@2a259f6f]" started-at="2026-10-21T15:06:17 EEST" name="deliveryMarkerBelongsToItsRun" finished-at="2026-10-21T15:06:17 EEST" duration-ms="62" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- deliveryMarkerBelongsToItsRun -->
+        <test-method signature="filtersForeignAndLegacyResultsWhenAnExplicitPathIsReused()[pri:0, instance:com.erp.tests.framework.TcmResultOutboxTest@2a259f6f]" started-at="2026-10-21T15:06:17 EEST" name="filtersForeignAndLegacyResultsWhenAnExplicitPathIsReused" finished-at="2026-10-21T15:06:17 EEST" duration-ms="34" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- filtersForeignAndLegacyResultsWhenAnExplicitPathIsReused -->
+        <test-method signature="roundTripsControlCharactersAndRecoversCompleteRecords()[pri:0, instance:com.erp.tests.framework.TcmResultOutboxTest@2a259f6f]" started-at="2026-10-21T15:06:17 EEST" name="roundTripsControlCharactersAndRecoversCompleteRecords" finished-at="2026-10-21T15:06:17 EEST" duration-ms="51" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- roundTripsControlCharactersAndRecoversCompleteRecords -->
+        <test-method signature="runnerCanForwardResultRowsToStrictTcmDto()[pri:0, instance:com.erp.tests.framework.TcmResultOutboxTest@2a259f6f]" started-at="2026-10-21T15:06:17 EEST" name="runnerCanForwardResultRowsToStrictTcmDto" finished-at="2026-10-21T15:06:17 EEST" duration-ms="148" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- runnerCanForwardResultRowsToStrictTcmDto -->
+      </class> <!-- com.erp.tests.framework.TcmResultOutboxTest -->
+    </test> <!-- HTTP clients and TCM reporting -->
+  </suite> <!-- Framework infrastructure -->
+</testng-results>

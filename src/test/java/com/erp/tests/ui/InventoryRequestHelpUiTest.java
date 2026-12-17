@@ -1,5 +1,6 @@
 package com.erp.tests.ui;
 
+import com.fasterxml.jackson.databind.ObjectMapper;
 import com.erp.annotations.TestCaseId;
 import com.erp.enums.*;
 import com.erp.fixtures.InventoryFixture;
@@ -167,7 +168,7 @@ public class InventoryRequestHelpUiTest extends BaseUITest {
 
     @Test(priority = 60) @TestCaseId("TC-INV-HELP-UI-006")
     @Description("Реальні UI-дії: POST request {storageId, reason, comment: trim(text)}. Повторний API GET і reload підтверджують єдиний запит; контрольна локація без змін.")
-    public void requestValidationAndPersistence() {
+    public void requestValidationAndPersistence() throws java.io.IOException {
         var form = open();
         com.microsoft.playwright.assertions.PlaywrightAssertions.assertThat(form.submit()).isDisabled();
         form.comment().fill("   ");
@@ -179,7 +180,11 @@ public class InventoryRequestHelpUiTest extends BaseUITest {
         form.chooseReason("PLANNED_RECOUNT");
         com.microsoft.playwright.assertions.PlaywrightAssertions.assertThat(form.submit()).isEnabled();
         form.attachScreenshot("TC-INV-HELP-UI-006 — valid request");
-        form.send();
+        var response = form.send();
+        var mapper = new ObjectMapper();
+        var expectedPayload = mapper.readTree(mapper.writeValueAsBytes(Map.of(
+                "storageId", subject.getId(), "reason", "PLANNED_RECOUNT", "comment", comment)));
+        assertThat(mapper.readTree(response.request().postData())).isEqualTo(expectedPayload);
         var saved = history(subject);
         assertThat(saved).hasSize(historyBefore.size() + 1);
         assertThat(saved).filteredOn(p -> comment.equals(p.getRequestedComment())).singleElement()
@@ -192,6 +197,22 @@ public class InventoryRequestHelpUiTest extends BaseUITest {
         page.reload();
         com.microsoft.playwright.assertions.PlaywrightAssertions.assertThat(page.getByTestId("inventory-request-pending")).isVisible();
         assertThat(history(subject)).isEqualTo(saved);
+    }
+
+    @Test(priority = 55)
+    @TestCaseId("TC-INV-REMOVE-RES-UI-001")
+    @Description("Колишній devFlag:canSubmitResources=true у браузері не відновлює кнопку або редактор. Скасування без побічних дій.")
+    public void requestFormHasNoResourceSelection() {
+        page.addInitScript("localStorage.setItem('devFlag:canSubmitResources', 'true');");
+        var form = open();
+        assertThat(page.evaluate("localStorage.getItem('devFlag:canSubmitResources')")).isEqualTo("true");
+        form.attachScreenshot("TC-INV-REMOVE-RES-UI-001 — порожня форма");
+        form.expectNoResourceSelection();
+        form.chooseReason("PARTIAL_RECOUNT");
+        form.comment().fill("Частковий переоблік. Перерахувати залишок на " + subject.getName());
+        form.attachScreenshot("TC-INV-REMOVE-RES-UI-001 — заповнена форма");
+        form.expectNoResourceSelection();
+        form.cancel();
     }
 
     private List<InventoryProcessResponse> history(StorageResponse storage) {

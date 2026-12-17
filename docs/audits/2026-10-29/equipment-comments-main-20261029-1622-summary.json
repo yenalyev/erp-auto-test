@@ -1,0 +1,2086 @@
+{
+  "run": "main-20261029-1622",
+  "totals": {
+    "ignored": "0",
+    "total": "35",
+    "passed": "28",
+    "failed": "7",
+    "skipped": "0"
+  },
+  "methods": [
+    {
+      "className": "com.erp.tests.ui.EquipmentCommentUiTest",
+      "method": "baseTestClassSetup",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 18,
+      "startedAt": "2026-10-29T16:29:09 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.ui.EquipmentCommentUiTest",
+      "method": "testSetup",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 323,
+      "startedAt": "2026-10-29T16:29:09 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.ui.EquipmentCommentUiTest",
+      "method": "prepareComments",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 3098,
+      "startedAt": "2026-10-29T16:29:09 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.ui.EquipmentCommentUiTest",
+      "method": "assignmentAndReturnExposeOptionalComments",
+      "status": "PASS",
+      "config": false,
+      "durationMs": 7525,
+      "startedAt": "2026-10-29T16:29:13 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.ui.EquipmentCommentUiTest",
+      "method": "cleanupComments",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 10245,
+      "startedAt": "2026-10-29T16:29:20 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.ui.EquipmentCommentUiTest",
+      "method": "uiTestTeardown",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 47,
+      "startedAt": "2026-10-29T16:29:30 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.ui.EquipmentCommentUiTest",
+      "method": "testTeardown",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 1,
+      "startedAt": "2026-10-29T16:29:31 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.ui.EquipmentCommentUiTest",
+      "method": "testSetup",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 372,
+      "startedAt": "2026-10-29T16:29:31 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.ui.EquipmentCommentUiTest",
+      "method": "prepareComments",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 3658,
+      "startedAt": "2026-10-29T16:29:31 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.ui.EquipmentCommentUiTest",
+      "method": "operationCommentAppearsInBothHistories",
+      "status": "FAIL",
+      "config": false,
+      "durationMs": 16083,
+      "startedAt": "2026-10-29T16:29:35 EET",
+      "parameters": [
+        "\n                ADDED\n              ",
+        "\n                Додано\n              "
+      ],
+      "error": "Multiple Failures (6 failures)\n-- failure 1 --\n[ADDED: unit API operation and exact comment] \nExpecting all elements of:\n  [EquipmentHistoryResponse(dateTime=2026-10-29T14:29:37.574Z, equipment=SimpleEntityResponse(id=2698, name=eqcomment-1747ca0c dual-added, notes=null), storage=SimpleEntityResponse(id=6764, name=eqcomment-1747ca0c-source-loc_1793284171968_T1, notes=null), operation=ADDED, message=Додано основний засіб eqcomment-1747ca0c dual-added, інв.номер INV-25c74bbf-43f4-43ab-bed8-da1b61b0ad2d, invoiceNumber=null, invoiceDownloadUrl=null, comment=null)]\nto satisfy given requirements, but these elements did not:\n\nEquipmentHistoryResponse(dateTime=2026-10-29T14:29:37.574Z, equipment=SimpleEntityResponse(id=2698, name=eqcomment-1747ca0c dual-added, notes=null), storage=SimpleEntityResponse(id=6764, name=eqcomment-1747ca0c-source-loc_1793284171968_T1, notes=null), operation=ADDED, message=Додано основний засіб eqcomment-1747ca0c dual-added, інв.номер INV-25c74bbf-43f4-43ab-bed8-da1b61b0ad2d, invoiceNumber=null, invoiceDownloadUrl=null, comment=null)\nerror: org.opentest4j.AssertionFailedError: \nexpected: \"eqcomment-1747ca0c коментар ADDED №29 ✓\"\n but was: null\nat com.erp.tests.ui.EquipmentCommentUiTest.lambda$operationCommentAppearsInBothHistories$22(EquipmentCommentUiTest.java:302)\nat com.erp.tests.ui.EquipmentCommentUiTest.operationCommentAppearsInBothHistories(EquipmentCommentUiTest.java:302)\nat java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)\n...(29 remaining lines not displayed - this can be changed with Assertions.setMaxStackTraceElementsDisplayed)\nat EquipmentCommentUiTest.operationCommentAppearsInBothHistories(EquipmentCommentUiTest.java:302)\n-- failure 2 --\n[ADDED: operation-history API operation and exact comment] \nExpecting all elements of:\n  [EquipmentHistoryResponse(dateTime=2026-10-29T14:29:37.574Z, equipment=SimpleEntityResponse(id=2698, name=eqcomment-1747ca0c dual-added, notes=null), storage=SimpleEntityResponse(id=6764, name=eqcomment-1747ca0c-source-loc_1793284171968_T1, notes=null), operation=ADDED, message=Додано основний засіб eqcomment-1747ca0c dual-added, інв.номер INV-25c74bbf-43f4-43ab-bed8-da1b61b0ad2d, invoiceNumber=null, invoiceDownloadUrl=null, comment=null)]\nto satisfy given requirements, but these elements did not:\n\nEquipmentHistoryResponse(dateTime=2026-10-29T14:29:37.574Z, equipment=SimpleEntityResponse(id=2698, name=eqcomment-1747ca0c dual-added, notes=null), storage=SimpleEntityResponse(id=6764, name=eqcomment-1747ca0c-source-loc_1793284171968_T1, notes=null), operation=ADDED, message=Додано основний засіб eqcomment-1747ca0c dual-added, інв.номер INV-25c74bbf-43f4-43ab-bed8-da1b61b0ad2d, invoiceNumber=null, invoiceDownloadUrl=null, comment=null)\nerror: org.opentest4j.AssertionFailedError: \nexpected: \"eqcomment-1747ca0c коментар ADDED №29 ✓\"\n but was: null\nat com.erp.tests.ui.EquipmentCommentUiTest.lambda$operationCommentAppearsInBothHistories$23(EquipmentCommentUiTest.java:304)\nat com.erp.tests.ui.EquipmentCommentUiTest.operationCommentAppearsInBothHistories(EquipmentCommentUiTest.java:304)\nat java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)\n...(29 remaining lines not displayed - this can be changed with Assertions.setMaxStackTraceElementsDisplayed)\nat EquipmentCommentUiTest.operationCommentAppearsInBothHistories(EquipmentCommentUiTest.java:304)\n-- failure 3 --\n[ADDED: unit UI exact comment cell] \nExpecting value to be true but was false\nat EquipmentCommentUiTest.operationCommentAppearsInBothHistories(EquipmentCommentUiTest.java:321)\n-- failure 4 --\n[ADDED: unit UI comment after reload] \nExpecting value to be true but was false\nat EquipmentCommentUiTest.operationCommentAppearsInBothHistories(EquipmentCommentUiTest.java:322)\n-- failure 5 --\n[ADDED: operation-history UI exact comment cell] \nExpecting value to be true but was false\nat EquipmentCommentUiTest.operationCommentAppearsInBothHistories(EquipmentCommentUiTest.java:323)\n-- failure 6 --\n[ADDED: operation-history UI comment after reload] \nExpecting value to be true but was false\nat EquipmentCommentUiTest.operationCommentAppearsInBothHistories(EquipmentCommentUiTest.java:324)"
+    },
+    {
+      "className": "com.erp.tests.ui.EquipmentCommentUiTest",
+      "method": "cleanupComments",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 12513,
+      "startedAt": "2026-10-29T16:29:51 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.ui.EquipmentCommentUiTest",
+      "method": "uiTestTeardown",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 4,
+      "startedAt": "2026-10-29T16:30:03 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.ui.EquipmentCommentUiTest",
+      "method": "testTeardown",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 0,
+      "startedAt": "2026-10-29T16:30:03 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.ui.EquipmentCommentUiTest",
+      "method": "testSetup",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 183,
+      "startedAt": "2026-10-29T16:30:03 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.ui.EquipmentCommentUiTest",
+      "method": "prepareComments",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 3212,
+      "startedAt": "2026-10-29T16:30:04 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.ui.EquipmentCommentUiTest",
+      "method": "operationCommentAppearsInBothHistories",
+      "status": "PASS",
+      "config": false,
+      "durationMs": 15951,
+      "startedAt": "2026-10-29T16:30:07 EET",
+      "parameters": [
+        "\n                ASSIGNED\n              ",
+        "\n                Закріплено\n              "
+      ],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.ui.EquipmentCommentUiTest",
+      "method": "cleanupComments",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 12824,
+      "startedAt": "2026-10-29T16:30:23 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.ui.EquipmentCommentUiTest",
+      "method": "uiTestTeardown",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 4,
+      "startedAt": "2026-10-29T16:30:36 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.ui.EquipmentCommentUiTest",
+      "method": "testTeardown",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 1,
+      "startedAt": "2026-10-29T16:30:36 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.ui.EquipmentCommentUiTest",
+      "method": "testSetup",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 179,
+      "startedAt": "2026-10-29T16:30:36 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.ui.EquipmentCommentUiTest",
+      "method": "prepareComments",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 3520,
+      "startedAt": "2026-10-29T16:30:36 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.ui.EquipmentCommentUiTest",
+      "method": "operationCommentAppearsInBothHistories",
+      "status": "PASS",
+      "config": false,
+      "durationMs": 17493,
+      "startedAt": "2026-10-29T16:30:39 EET",
+      "parameters": [
+        "\n                RETURNED\n              ",
+        "\n                Повернено\n              "
+      ],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.ui.EquipmentCommentUiTest",
+      "method": "cleanupComments",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 13502,
+      "startedAt": "2026-10-29T16:30:57 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.ui.EquipmentCommentUiTest",
+      "method": "uiTestTeardown",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 13,
+      "startedAt": "2026-10-29T16:31:11 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.ui.EquipmentCommentUiTest",
+      "method": "testTeardown",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 1,
+      "startedAt": "2026-10-29T16:31:11 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.ui.EquipmentCommentUiTest",
+      "method": "testSetup",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 211,
+      "startedAt": "2026-10-29T16:31:11 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.ui.EquipmentCommentUiTest",
+      "method": "prepareComments",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 3574,
+      "startedAt": "2026-10-29T16:31:11 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.ui.EquipmentCommentUiTest",
+      "method": "operationCommentAppearsInBothHistories",
+      "status": "PASS",
+      "config": false,
+      "durationMs": 16382,
+      "startedAt": "2026-10-29T16:31:14 EET",
+      "parameters": [
+        "\n                BROKEN\n              ",
+        "\n                Пошкоджено\n              "
+      ],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.ui.EquipmentCommentUiTest",
+      "method": "cleanupComments",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 10264,
+      "startedAt": "2026-10-29T16:31:31 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.ui.EquipmentCommentUiTest",
+      "method": "uiTestTeardown",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 14,
+      "startedAt": "2026-10-29T16:31:41 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.ui.EquipmentCommentUiTest",
+      "method": "testSetup",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 142,
+      "startedAt": "2026-10-29T16:31:41 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.ui.EquipmentCommentUiTest",
+      "method": "testTeardown",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 0,
+      "startedAt": "2026-10-29T16:31:41 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.ui.EquipmentCommentUiTest",
+      "method": "prepareComments",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 2477,
+      "startedAt": "2026-10-29T16:31:41 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.ui.EquipmentCommentUiTest",
+      "method": "operationCommentAppearsInBothHistories",
+      "status": "PASS",
+      "config": false,
+      "durationMs": 14872,
+      "startedAt": "2026-10-29T16:31:44 EET",
+      "parameters": [
+        "\n                REPAIRED\n              ",
+        "\n                Відремонтовано\n              "
+      ],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.ui.EquipmentCommentUiTest",
+      "method": "cleanupComments",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 8865,
+      "startedAt": "2026-10-29T16:31:59 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.ui.EquipmentCommentUiTest",
+      "method": "uiTestTeardown",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 7,
+      "startedAt": "2026-10-29T16:32:08 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.ui.EquipmentCommentUiTest",
+      "method": "testTeardown",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 0,
+      "startedAt": "2026-10-29T16:32:08 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.ui.EquipmentCommentUiTest",
+      "method": "testSetup",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 176,
+      "startedAt": "2026-10-29T16:32:08 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.ui.EquipmentCommentUiTest",
+      "method": "prepareComments",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 2488,
+      "startedAt": "2026-10-29T16:32:08 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.ui.EquipmentCommentUiTest",
+      "method": "operationCommentAppearsInBothHistories",
+      "status": "PASS",
+      "config": false,
+      "durationMs": 15343,
+      "startedAt": "2026-10-29T16:32:11 EET",
+      "parameters": [
+        "\n                WRITE_OFF\n              ",
+        "\n                Списано\n              "
+      ],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.ui.EquipmentCommentUiTest",
+      "method": "cleanupComments",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 8280,
+      "startedAt": "2026-10-29T16:32:26 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.ui.EquipmentCommentUiTest",
+      "method": "uiTestTeardown",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 13,
+      "startedAt": "2026-10-29T16:32:34 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.ui.EquipmentCommentUiTest",
+      "method": "testTeardown",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 2,
+      "startedAt": "2026-10-29T16:32:34 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.ui.EquipmentCommentUiTest",
+      "method": "testSetup",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 181,
+      "startedAt": "2026-10-29T16:32:34 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.ui.EquipmentCommentUiTest",
+      "method": "prepareComments",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 2400,
+      "startedAt": "2026-10-29T16:32:35 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.ui.EquipmentCommentUiTest",
+      "method": "operationCommentAppearsInBothHistories",
+      "status": "PASS",
+      "config": false,
+      "durationMs": 15185,
+      "startedAt": "2026-10-29T16:32:37 EET",
+      "parameters": [
+        "\n                RESTORED\n              ",
+        "\n                Додано\n              "
+      ],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.ui.EquipmentCommentUiTest",
+      "method": "cleanupComments",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 8977,
+      "startedAt": "2026-10-29T16:32:52 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.ui.EquipmentCommentUiTest",
+      "method": "uiTestTeardown",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 6,
+      "startedAt": "2026-10-29T16:33:01 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.ui.EquipmentCommentUiTest",
+      "method": "testTeardown",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 0,
+      "startedAt": "2026-10-29T16:33:01 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.ui.EquipmentCommentUiTest",
+      "method": "testSetup",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 173,
+      "startedAt": "2026-10-29T16:33:01 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.ui.EquipmentCommentUiTest",
+      "method": "prepareComments",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 2474,
+      "startedAt": "2026-10-29T16:33:02 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.ui.EquipmentCommentUiTest",
+      "method": "operationCommentAppearsInBothHistories",
+      "status": "FAIL",
+      "config": false,
+      "durationMs": 15236,
+      "startedAt": "2026-10-29T16:33:04 EET",
+      "parameters": [
+        "\n                SENT\n              ",
+        "\n                Відправлено\n              "
+      ],
+      "error": "Multiple Failures (2 failures)\n-- failure 1 --\n[Unit history after reopening both pages] \nExpecting actual:\n  [EquipmentHistoryResponse(dateTime=2026-10-29T14:33:07.439763Z, equipment=SimpleEntityResponse(id=2718, name=eqcomment-afa0cb40 dual-SENT, notes=null), storage=SimpleEntityResponse(id=6804, name=eqcomment-afa0cb40-source-loc_1793284382367_T1, notes=null), operation=SENT, message=Основний засіб eqcomment-afa0cb40 dual-SENT інв.номер INV-ba826f38-4784-4832-9bae-a25adf6e7f79 відправлено на локацію eqcomment-afa0cb40-target-loc_1793284382680_T1, invoiceNumber=68041, invoiceDownloadUrl=/invoice/27549?senderId=6804&receiverId=6805, comment=eqcomment-afa0cb40 коментар SENT №29 ✓),\n    EquipmentHistoryResponse(dateTime=2026-10-29T14:33:05.807Z, equipment=SimpleEntityResponse(id=2718, name=eqcomment-afa0cb40 dual-SENT, notes=null), storage=SimpleEntityResponse(id=6804, name=eqcomment-afa0cb40-source-loc_1793284382367_T1, notes=null), operation=ADDED, message=Додано основний засіб eqcomment-afa0cb40 dual-SENT, інв.номер INV-ba826f38-4784-4832-9bae-a25adf6e7f79, invoiceNumber=null, invoiceDownloadUrl=null, comment=null)]\nto be equal to:\n  [EquipmentHistoryResponse(dateTime=2026-10-29T14:33:07.439763Z, equipment=SimpleEntityResponse(id=2718, name=eqcomment-afa0cb40 dual-SENT, notes=null), storage=SimpleEntityResponse(id=6804, name=eqcomment-afa0cb40-source-loc_1793284382367_T1, notes=null), operation=SENT, message=Основний засіб eqcomment-afa0cb40 dual-SENT інв.номер INV-ba826f38-4784-4832-9bae-a25adf6e7f79 відправлено на локацію eqcomment-afa0cb40-target-loc_1793284382680_T1, invoiceNumber=null, invoiceDownloadUrl=/invoice/27549?senderId=6804&receiverId=6805, comment=eqcomment-afa0cb40 коментар SENT №29 ✓),\n    EquipmentHistoryResponse(dateTime=2026-10-29T14:33:05.807Z, equipment=SimpleEntityResponse(id=2718, name=eqcomment-afa0cb40 dual-SENT, notes=null), storage=SimpleEntityResponse(id=6804, name=eqcomment-afa0cb40-source-loc_1793284382367_T1, notes=null), operation=ADDED, message=Додано основний засіб eqcomment-afa0cb40 dual-SENT, інв.номер INV-ba826f38-4784-4832-9bae-a25adf6e7f79, invoiceNumber=null, invoiceDownloadUrl=null, comment=null)]\nwhen recursively comparing field by field, but found the following difference:\n\nfield/property '[0].invoiceNumber' differ:\n- actual value  : \"68041\"\n- expected value: null\n\nThe recursive comparison was performed with this configuration:\n- no equals methods were used in the comparison EXCEPT for java JDK types since introspecting JDK types is forbidden in java 17+ (use withEqualsForType to register a specific way to compare a JDK type if you need it)\n- these types were compared with the following comparators:\n  - java.lang.Double -> DoubleComparator[precision=1.0E-15]\n  - java.lang.Float -> FloatComparator[precision=1.0E-6]\n  - java.nio.file.Path -> lexicographic comparator (Path natural order)\n- actual and expected objects and their fields were compared field by field recursively even if they were not of the same type, this allows for example to compare a Person to a PersonDto (call strictTypeChecking(true) to change that behavior).\n- the introspection strategy used was: DefaultRecursiveComparisonIntrospectionStrategy\nat EquipmentCommentUiTest.operationCommentAppearsInBothHistories(EquipmentCommentUiTest.java:326)\n-- failure 2 --\n[Global history after reloading both pages] \nExpecting actual:\n  [EquipmentHistoryResponse(dateTime=2026-10-29T14:33:07.439763Z, equipment=SimpleEntityResponse(id=2718, name=eqcomment-afa0cb40 dual-SENT, notes=null), storage=SimpleEntityResponse(id=6804, name=eqcomment-afa0cb40-source-loc_1793284382367_T1, notes=null), operation=SENT, message=Основний засіб eqcomment-afa0cb40 dual-SENT інв.номер INV-ba826f38-4784-4832-9bae-a25adf6e7f79 відправлено на локацію eqcomment-afa0cb40-target-loc_1793284382680_T1, invoiceNumber=68041, invoiceDownloadUrl=/invoice/27549?senderId=6804&receiverId=6805, comment=eqcomment-afa0cb40 коментар SENT №29 ✓),\n    EquipmentHistoryResponse(dateTime=2026-10-29T14:33:05.807Z, equipment=SimpleEntityResponse(id=2718, name=eqcomment-afa0cb40 dual-SENT, notes=null), storage=SimpleEntityResponse(id=6804, name=eqcomment-afa0cb40-source-loc_1793284382367_T1, notes=null), operation=ADDED, message=Додано основний засіб eqcomment-afa0cb40 dual-SENT, інв.номер INV-ba826f38-4784-4832-9bae-a25adf6e7f79, invoiceNumber=null, invoiceDownloadUrl=null, comment=null),\n    EquipmentHistoryResponse(dateTime=2026-10-29T14:33:04.873Z, equipment=SimpleEntityResponse(id=2717, name=eqcomment-afa0cb40 dual-control, notes=null), storage=SimpleEntityResponse(id=6804, name=eqcomment-afa0cb40-source-loc_1793284382367_T1, notes=null), operation=ADDED, message=Додано основний засіб eqcomment-afa0cb40 dual-control, інв.номер INV-5d58f8f0-6875-488f-ab55-75a8706e346d, invoiceNumber=null, invoiceDownloadUrl=null, comment=null)]\nto be equal to:\n  [EquipmentHistoryResponse(dateTime=2026-10-29T14:33:07.439763Z, equipment=SimpleEntityResponse(id=2718, name=eqcomment-afa0cb40 dual-SENT, notes=null), storage=SimpleEntityResponse(id=6804, name=eqcomment-afa0cb40-source-loc_1793284382367_T1, notes=null), operation=SENT, message=Основний засіб eqcomment-afa0cb40 dual-SENT інв.номер INV-ba826f38-4784-4832-9bae-a25adf6e7f79 відправлено на локацію eqcomment-afa0cb40-target-loc_1793284382680_T1, invoiceNumber=null, invoiceDownloadUrl=/invoice/27549?senderId=6804&receiverId=6805, comment=eqcomment-afa0cb40 коментар SENT №29 ✓),\n    EquipmentHistoryResponse(dateTime=2026-10-29T14:33:05.807Z, equipment=SimpleEntityResponse(id=2718, name=eqcomment-afa0cb40 dual-SENT, notes=null), storage=SimpleEntityResponse(id=6804, name=eqcomment-afa0cb40-source-loc_1793284382367_T1, notes=null), operation=ADDED, message=Додано основний засіб eqcomment-afa0cb40 dual-SENT, інв.номер INV-ba826f38-4784-4832-9bae-a25adf6e7f79, invoiceNumber=null, invoiceDownloadUrl=null, comment=null),\n    EquipmentHistoryResponse(dateTime=2026-10-29T14:33:04.873Z, equipment=SimpleEntityResponse(id=2717, name=eqcomment-afa0cb40 dual-control, notes=null), storage=SimpleEntityResponse(id=6804, name=eqcomment-afa0cb40-source-loc_1793284382367_T1, notes=null), operation=ADDED, message=Додано основний засіб eqcomment-afa0cb40 dual-control, інв.номер INV-5d58f8f0-6875-488f-ab55-75a8706e346d, invoiceNumber=null, invoiceDownloadUrl=null, comment=null)]\nwhen recursively comparing field by field, but found the following difference:\n\nfield/property '[0].invoiceNumber' differ:\n- actual value  : \"68041\"\n- expected value: null\n\nThe recursive comparison was performed with this configuration:\n- no equals methods were used in the comparison EXCEPT for java JDK types since introspecting JDK types is forbidden in java 17+ (use withEqualsForType to register a specific way to compare a JDK type if you need it)\n- these types were compared with the following comparators:\n  - java.lang.Double -> DoubleComparator[precision=1.0E-15]\n  - java.lang.Float -> FloatComparator[precision=1.0E-6]\n  - java.nio.file.Path -> lexicographic comparator (Path natural order)\n- actual and expected objects and their fields were compared field by field recursively even if they were not of the same type, this allows for example to compare a Person to a PersonDto (call strictTypeChecking(true) to change that behavior).\n- the introspection strategy used was: DefaultRecursiveComparisonIntrospectionStrategy\nat EquipmentCommentUiTest.operationCommentAppearsInBothHistories(EquipmentCommentUiTest.java:328)"
+    },
+    {
+      "className": "com.erp.tests.ui.EquipmentCommentUiTest",
+      "method": "cleanupComments",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 10244,
+      "startedAt": "2026-10-29T16:33:19 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.ui.EquipmentCommentUiTest",
+      "method": "uiTestTeardown",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 8,
+      "startedAt": "2026-10-29T16:33:30 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.ui.EquipmentCommentUiTest",
+      "method": "testTeardown",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 0,
+      "startedAt": "2026-10-29T16:33:30 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.ui.EquipmentCommentUiTest",
+      "method": "testSetup",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 168,
+      "startedAt": "2026-10-29T16:33:30 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.ui.EquipmentCommentUiTest",
+      "method": "prepareComments",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 2495,
+      "startedAt": "2026-10-29T16:33:30 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.ui.EquipmentCommentUiTest",
+      "method": "operationCommentAppearsInBothHistories",
+      "status": "FAIL",
+      "config": false,
+      "durationMs": 29349,
+      "startedAt": "2026-10-29T16:33:32 EET",
+      "parameters": [
+        "\n                RECEIVED\n              ",
+        "\n                Отримано\n              "
+      ],
+      "error": "Multiple Failures (8 failures)\n-- failure 1 --\n[RECEIVED: unit API operation and exact comment] \nExpecting all elements of:\n  [EquipmentHistoryResponse(dateTime=2026-10-29T14:33:37.032604Z, equipment=SimpleEntityResponse(id=2720, name=eqcomment-7ad732d5 dual-RECEIVED, notes=null), storage=SimpleEntityResponse(id=6809, name=eqcomment-7ad732d5-target-loc_1793284411014_T1, notes=null), operation=RECEIVED, message=Основний засіб eqcomment-7ad732d5 dual-RECEIVED інв.номер INV-5a5babf1-002a-4aef-bcc5-53dcd05db591 отримано з локації eqcomment-7ad732d5-source-loc_1793284410670_T1, invoiceNumber=68081, invoiceDownloadUrl=/invoice/27552?senderId=6808&receiverId=6809, comment=eqcomment-7ad732d5 попередня операція eqcomment-7ad732d5 коментар RECEIVED №29 ✓)]\nto satisfy given requirements, but these elements did not:\n\nEquipmentHistoryResponse(dateTime=2026-10-29T14:33:37.032604Z, equipment=SimpleEntityResponse(id=2720, name=eqcomment-7ad732d5 dual-RECEIVED, notes=null), storage=SimpleEntityResponse(id=6809, name=eqcomment-7ad732d5-target-loc_1793284411014_T1, notes=null), operation=RECEIVED, message=Основний засіб eqcomment-7ad732d5 dual-RECEIVED інв.номер INV-5a5babf1-002a-4aef-bcc5-53dcd05db591 отримано з локації eqcomment-7ad732d5-source-loc_1793284410670_T1, invoiceNumber=68081, invoiceDownloadUrl=/invoice/27552?senderId=6808&receiverId=6809, comment=eqcomment-7ad732d5 попередня операція eqcomment-7ad732d5 коментар RECEIVED №29 ✓)\nerror: org.opentest4j.AssertionFailedError: \nexpected: \"eqcomment-7ad732d5 коментар RECEIVED №29 ✓\"\n but was: \"eqcomment-7ad732d5 попередня операція eqcomment-7ad732d5 коментар RECEIVED №29 ✓\"\nat com.erp.tests.ui.EquipmentCommentUiTest.lambda$operationCommentAppearsInBothHistories$22(EquipmentCommentUiTest.java:302)\nat com.erp.tests.ui.EquipmentCommentUiTest.operationCommentAppearsInBothHistories(EquipmentCommentUiTest.java:302)\nat java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)\n...(29 remaining lines not displayed - this can be changed with Assertions.setMaxStackTraceElementsDisplayed)\nat EquipmentCommentUiTest.operationCommentAppearsInBothHistories(EquipmentCommentUiTest.java:302)\n-- failure 2 --\n[RECEIVED: operation-history API operation and exact comment] \nExpecting all elements of:\n  [EquipmentHistoryResponse(dateTime=2026-10-29T14:33:37.032604Z, equipment=SimpleEntityResponse(id=2720, name=eqcomment-7ad732d5 dual-RECEIVED, notes=null), storage=SimpleEntityResponse(id=6809, name=eqcomment-7ad732d5-target-loc_1793284411014_T1, notes=null), operation=RECEIVED, message=Основний засіб eqcomment-7ad732d5 dual-RECEIVED інв.номер INV-5a5babf1-002a-4aef-bcc5-53dcd05db591 отримано з локації eqcomment-7ad732d5-source-loc_1793284410670_T1, invoiceNumber=68081, invoiceDownloadUrl=/invoice/27552?senderId=6808&receiverId=6809, comment=eqcomment-7ad732d5 попередня операція eqcomment-7ad732d5 коментар RECEIVED №29 ✓)]\nto satisfy given requirements, but these elements did not:\n\nEquipmentHistoryResponse(dateTime=2026-10-29T14:33:37.032604Z, equipment=SimpleEntityResponse(id=2720, name=eqcomment-7ad732d5 dual-RECEIVED, notes=null), storage=SimpleEntityResponse(id=6809, name=eqcomment-7ad732d5-target-loc_1793284411014_T1, notes=null), operation=RECEIVED, message=Основний засіб eqcomment-7ad732d5 dual-RECEIVED інв.номер INV-5a5babf1-002a-4aef-bcc5-53dcd05db591 отримано з локації eqcomment-7ad732d5-source-loc_1793284410670_T1, invoiceNumber=68081, invoiceDownloadUrl=/invoice/27552?senderId=6808&receiverId=6809, comment=eqcomment-7ad732d5 попередня операція eqcomment-7ad732d5 коментар RECEIVED №29 ✓)\nerror: org.opentest4j.AssertionFailedError: \nexpected: \"eqcomment-7ad732d5 коментар RECEIVED №29 ✓\"\n but was: \"eqcomment-7ad732d5 попередня операція eqcomment-7ad732d5 коментар RECEIVED №29 ✓\"\nat com.erp.tests.ui.EquipmentCommentUiTest.lambda$operationCommentAppearsInBothHistories$23(EquipmentCommentUiTest.java:304)\nat com.erp.tests.ui.EquipmentCommentUiTest.operationCommentAppearsInBothHistories(EquipmentCommentUiTest.java:304)\nat java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)\n...(29 remaining lines not displayed - this can be changed with Assertions.setMaxStackTraceElementsDisplayed)\nat EquipmentCommentUiTest.operationCommentAppearsInBothHistories(EquipmentCommentUiTest.java:304)\n-- failure 3 --\n[Previous operation unchanged: SENT] \nExpecting any element of:\n  [EquipmentHistoryResponse(dateTime=2026-10-29T14:33:37.032604Z, equipment=SimpleEntityResponse(id=2720, name=eqcomment-7ad732d5 dual-RECEIVED, notes=null), storage=SimpleEntityResponse(id=6809, name=eqcomment-7ad732d5-target-loc_1793284411014_T1, notes=null), operation=RECEIVED, message=Основний засіб eqcomment-7ad732d5 dual-RECEIVED інв.номер INV-5a5babf1-002a-4aef-bcc5-53dcd05db591 отримано з локації eqcomment-7ad732d5-source-loc_1793284410670_T1, invoiceNumber=68081, invoiceDownloadUrl=/invoice/27552?senderId=6808&receiverId=6809, comment=eqcomment-7ad732d5 попередня операція eqcomment-7ad732d5 коментар RECEIVED №29 ✓),\n    EquipmentHistoryResponse(dateTime=2026-10-29T14:33:34.802626Z, equipment=SimpleEntityResponse(id=2720, name=eqcomment-7ad732d5 dual-RECEIVED, notes=null), storage=SimpleEntityResponse(id=6808, name=eqcomment-7ad732d5-source-loc_1793284410670_T1, notes=null), operation=SENT, message=Основний засіб eqcomment-7ad732d5 dual-RECEIVED інв.номер INV-5a5babf1-002a-4aef-bcc5-53dcd05db591 відправлено на локацію eqcomment-7ad732d5-target-loc_1793284411014_T1, invoiceNumber=68081, invoiceDownloadUrl=/invoice/27552?senderId=6808&receiverId=6809, comment=eqcomment-7ad732d5 попередня операція),\n    EquipmentHistoryResponse(dateTime=2026-10-29T14:33:34.113Z, equipment=SimpleEntityResponse(id=2720, name=eqcomment-7ad732d5 dual-RECEIVED, notes=null), storage=SimpleEntityResponse(id=6808, name=eqcomment-7ad732d5-source-loc_1793284410670_T1, notes=null), operation=ADDED, message=Додано основний засіб eqcomment-7ad732d5 dual-RECEIVED, інв.номер INV-5a5babf1-002a-4aef-bcc5-53dcd05db591, invoiceNumber=null, invoiceDownloadUrl=null, comment=null)]\nto satisfy the given assertions requirements but none did:\n\nEquipmentHistoryResponse(dateTime=2026-10-29T14:33:37.032604Z, equipment=SimpleEntityResponse(id=2720, name=eqcomment-7ad732d5 dual-RECEIVED, notes=null), storage=SimpleEntityResponse(id=6809, name=eqcomment-7ad732d5-target-loc_1793284411014_T1, notes=null), operation=RECEIVED, message=Основний засіб eqcomment-7ad732d5 dual-RECEIVED інв.номер INV-5a5babf1-002a-4aef-bcc5-53dcd05db591 отримано з локації eqcomment-7ad732d5-source-loc_1793284410670_T1, invoiceNumber=68081, invoiceDownloadUrl=/invoice/27552?senderId=6808&receiverId=6809, comment=eqcomment-7ad732d5 попередня операція eqcomment-7ad732d5 коментар RECEIVED №29 ✓)\nerror: java.lang.AssertionError: \nExpecting actual:\n  EquipmentHistoryResponse(dateTime=2026-10-29T14:33:37.032604Z, equipment=SimpleEntityResponse(id=2720, name=eqcomment-7ad732d5 dual-RECEIVED, notes=null), storage=SimpleEntityResponse(id=6809, name=eqcomment-7ad732d5-target-loc_1793284411014_T1, notes=null), operation=RECEIVED, message=Основний засіб eqcomment-7ad732d5 dual-RECEIVED інв.номер INV-5a5babf1-002a-4aef-bcc5-53dcd05db591 отримано з локації eqcomment-7ad732d5-source-loc_1793284410670_T1, invoiceNumber=68081, invoiceDownloadUrl=/invoice/27552?senderId=6808&receiverId=6809, comment=eqcomment-7ad732d5 попередня операція eqcomment-7ad732d5 коментар RECEIVED №29 ✓)\nto be equal to:\n  EquipmentHistoryResponse(dateTime=2026-10-29T14:33:34.802626Z, equipment=SimpleEntityResponse(id=2720, name=eqcomment-7ad732d5 dual-RECEIVED, notes=null), storage=SimpleEntityResponse(id=6808, name=eqcomment-7ad732d5-source-loc_1793284410670_T1, notes=null), operation=SENT, message=Основний засіб eqcomment-7ad732d5 dual-RECEIVED інв.номер INV-5a5babf1-002a-4aef-bcc5-53dcd05db591 відправлено на локацію eqcomment-7ad732d5-target-loc_1793284411014_T1, invoiceNumber=null, invoiceDownloadUrl=/invoice/27552?senderId=6808&receiverId=6809, comment=eqcomment-7ad732d5 попередня операція)\nwhen recursively comparing field by field, but found the following 7 differences:\n\nfield/property 'comment' differ:\n- actual value  : \"eqcomment-7ad732d5 попередня операція eqcomment-7ad732d5 коментар RECEIVED №29 ✓\"\n- expected value: \"eqcomment-7ad732d5 попередня операція\"\nCompared objects have java types and were thus compared with equals method\n\nfield/property 'dateTime' differ:\n- actual value  : 2026-10-29T14:33:37.032604Z\n- expected value: 2026-10-29T14:33:34.802626Z\nCompared objects have java types and were thus compared with equals method\n\nfield/property 'invoiceNumber' differ:\n- actual value  : \"68081\"\n- expected value: null\n\nfield/property 'message' differ:\n- actual value  : \"Основний засіб eqcomment-7ad732d5 dual-RECEIVED інв.номер INV-5a5babf1-002a-4aef-bcc5-53dcd05db591 отримано з локації eqcomment-7ad732d5-source-loc_1793284410670_T1\"\n- expected value: \"Основний засіб eqcomment-7ad732d5 dual-RECEIVED інв.номер INV-5a5babf1-002a-4aef-bcc5-53dcd05db591 відправлено на локацію eqcomment-7ad732d5-target-loc_1793284411014_T1\"\nCompared objects have java types and were thus compared with equals method\n\nfield/property 'operation' differ:\n- actual value  : \"RECEIVED\"\n- expected value: \"SENT\"\nCompared objects have java types and were thus compared with equals method\n\nfield/property 'storage.id' differ:\n- actual value  : 6809L\n- expected value: 6808L\nCompared objects have java types and were thus compared with equals method\n\nfield/property 'storage.name' differ:\n- actual value  : \"eqcomment-7ad732d5-target-loc_1793284411014_T1\"\n- expected value: \"eqcomment-7ad732d5-source-loc_1793284410670_T1\"\nCompared objects have java types and were thus compared with equals method\n\nThe recursive comparison was performed with this configuration:\n- no equals methods were used in the comparison EXCEPT for java JDK types since introspecting JDK types is forbidden in java 17+ (use withEqualsForType to register a specific way to compare a JDK type if you need it)\n- these types were compared with the following comparators:\n  - java.lang.Double -> DoubleComparator[precision=1.0E-15]\n  - java.lang.Float -> FloatComparator[precision=1.0E-6]\n  - java.nio.file.Path -> lexicographic comparator (Path natural order)\n- actual and expected objects and their fields were compared field by field recursively even if they were not of the same type, this allows for example to compare a Person to a PersonDto (call strictTypeChecking(true) to change that behavior).\n- the introspection strategy used was: DefaultRecursiveComparisonIntrospectionStrategy\n\nat com.erp.tests.ui.EquipmentCommentUiTest.lambda$operationCommentAppearsInBothHistories$24(EquipmentCommentUiTest.java:306)\nat com.erp.tests.ui.EquipmentCommentUiTest.operationCommentAppearsInBothHistories(EquipmentCommentUiTest.java:306)\nat java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)\n...(29 remaining lines not displayed - this can be changed with Assertions.setMaxStackTraceElementsDisplayed)\n\nEquipmentHistoryResponse(dateTime=2026-10-29T14:33:34.802626Z, equipment=SimpleEntityResponse(id=2720, name=eqcomment-7ad732d5 dual-RECEIVED, notes=null), storage=SimpleEntityResponse(id=6808, name=eqcomment-7ad732d5-source-loc_1793284410670_T1, notes=null), operation=SENT, message=Основний засіб eqcomment-7ad732d5 dual-RECEIVED інв.номер INV-5a5babf1-002a-4aef-bcc5-53dcd05db591 відправлено на локацію eqcomment-7ad732d5-target-loc_1793284411014_T1, invoiceNumber=68081, invoiceDownloadUrl=/invoice/27552?senderId=6808&receiverId=6809, comment=eqcomment-7ad732d5 попередня операція)\nerror: java.lang.AssertionError: \nExpecting actual:\n  EquipmentHistoryResponse(dateTime=2026-10-29T14:33:34.802626Z, equipment=SimpleEntityResponse(id=2720, name=eqcomment-7ad732d5 dual-RECEIVED, notes=null), storage=SimpleEntityResponse(id=6808, name=eqcomment-7ad732d5-source-loc_1793284410670_T1, notes=null), operation=SENT, message=Основний засіб eqcomment-7ad732d5 dual-RECEIVED інв.номер INV-5a5babf1-002a-4aef-bcc5-53dcd05db591 відправлено на локацію eqcomment-7ad732d5-target-loc_1793284411014_T1, invoiceNumber=68081, invoiceDownloadUrl=/invoice/27552?senderId=6808&receiverId=6809, comment=eqcomment-7ad732d5 попередня операція)\nto be equal to:\n  EquipmentHistoryResponse(dateTime=2026-10-29T14:33:34.802626Z, equipment=SimpleEntityResponse(id=2720, name=eqcomment-7ad732d5 dual-RECEIVED, notes=null), storage=SimpleEntityResponse(id=6808, name=eqcomment-7ad732d5-source-loc_1793284410670_T1, notes=null), operation=SENT, message=Основний засіб eqcomment-7ad732d5 dual-RECEIVED інв.номер INV-5a5babf1-002a-4aef-bcc5-53dcd05db591 відправлено на локацію eqcomment-7ad732d5-target-loc_1793284411014_T1, invoiceNumber=null, invoiceDownloadUrl=/invoice/27552?senderId=6808&receiverId=6809, comment=eqcomment-7ad732d5 попередня операція)\nwhen recursively comparing field by field, but found the following difference:\n\nfield/property 'invoiceNumber' differ:\n- actual value  : \"68081\"\n- expected value: null\n\nThe recursive comparison was performed with this configuration:\n- no equals methods were used in the comparison EXCEPT for java JDK types since introspecting JDK types is forbidden in java 17+ (use withEqualsForType to register a specific way to compare a JDK type if you need it)\n- these types were compared with the following comparators:\n  - java.lang.Double -> DoubleComparator[precision=1.0E-15]\n  - java.lang.Float -> FloatComparator[precision=1.0E-6]\n  - java.nio.file.Path -> lexicographic comparator (Path natural order)\n- actual and expected objects and their fields were compared field by field recursively even if they were not of the same type, this allows for example to compare a Person to a PersonDto (call strictTypeChecking(true) to change that behavior).\n- the introspection strategy used was: DefaultRecursiveComparisonIntrospectionStrategy\n\nat com.erp.tests.ui.EquipmentCommentUiTest.lambda$operationCommentAppearsInBothHistories$24(EquipmentCommentUiTest.java:306)\nat com.erp.tests.ui.EquipmentCommentUiTest.operationCommentAppearsInBothHistories(EquipmentCommentUiTest.java:306)\nat java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)\n...(29 remaining lines not displayed - this can be changed with Assertions.setMaxStackTraceElementsDisplayed)\n\nEquipmentHistoryResponse(dateTime=2026-10-29T14:33:34.113Z, equipment=SimpleEntityResponse(id=2720, name=eqcomment-7ad732d5 dual-RECEIVED, notes=null), storage=SimpleEntityResponse(id=6808, name=eqcomment-7ad732d5-source-loc_1793284410670_T1, notes=null), operation=ADDED, message=Додано основний засіб eqcomment-7ad732d5 dual-RECEIVED, інв.номер INV-5a5babf1-002a-4aef-bcc5-53dcd05db591, invoiceNumber=null, invoiceDownloadUrl=null, comment=null)\nerror: java.lang.AssertionError: \nExpecting actual:\n  EquipmentHistoryResponse(dateTime=2026-10-29T14:33:34.113Z, equipment=SimpleEntityResponse(id=2720, name=eqcomment-7ad732d5 dual-RECEIVED, notes=null), storage=SimpleEntityResponse(id=6808, name=eqcomment-7ad732d5-source-loc_1793284410670_T1, notes=null), operation=ADDED, message=Додано основний засіб eqcomment-7ad732d5 dual-RECEIVED, інв.номер INV-5a5babf1-002a-4aef-bcc5-53dcd05db591, invoiceNumber=null, invoiceDownloadUrl=null, comment=null)\nto be equal to:\n  EquipmentHistoryResponse(dateTime=2026-10-29T14:33:34.802626Z, equipment=SimpleEntityResponse(id=2720, name=eqcomment-7ad732d5 dual-RECEIVED, notes=null), storage=SimpleEntityResponse(id=6808, name=eqcomment-7ad732d5-source-loc_1793284410670_T1, notes=null), operation=SENT, message=Основний засіб eqcomment-7ad732d5 dual-RECEIVED інв.номер INV-5a5babf1-002a-4aef-bcc5-53dcd05db591 відправлено на локацію eqcomment-7ad732d5-target-loc_1793284411014_T1, invoiceNumber=null, invoiceDownloadUrl=/invoice/27552?senderId=6808&receiverId=6809, comment=eqcomment-7ad732d5 попередня операція)\nwhen recursively comparing field by field, but found the following 5 differences:\n\nfield/property 'comment' differ:\n- actual value  : null\n- expected value: \"eqcomment-7ad732d5 попередня операція\"\n\nfield/property 'dateTime' differ:\n- actual value  : 2026-10-29T14:33:34.113Z\n- expected value: 2026-10-29T14:33:34.802626Z\nCompared objects have java types and were thus compared with equals method\n\nfield/property 'invoiceDownloadUrl' differ:\n- actual value  : null\n- expected value: \"/invoice/27552?senderId=6808&receiverId=6809\"\n\nfield/property 'message' differ:\n- actual value  : \"Додано основний засіб eqcomment-7ad732d5 dual-RECEIVED, інв.номер INV-5a5babf1-002a-4aef-bcc5-53dcd05db591\"\n- expected value: \"Основний засіб eqcomment-7ad732d5 dual-RECEIVED інв.номер INV-5a5babf1-002a-4aef-bcc5-53dcd05db591 відправлено на локацію eqcomment-7ad732d5-target-loc_1793284411014_T1\"\nCompared objects have java types and were thus compared with equals method\n\nfield/property 'operation' differ:\n- actual value  : \"ADDED\"\n- expected value: \"SENT\"\nCompared objects have java types and were thus compared with equals method\n\nThe recursive comparison was performed with this configuration:\n- no equals methods were used in the comparison EXCEPT for java JDK types since introspecting JDK types is forbidden in java 17+ (use withEqualsForType to register a specific way to compare a JDK type if you need it)\n- these types were compared with the following comparators:\n  - java.lang.Double -> DoubleComparator[precision=1.0E-15]\n  - java.lang.Float -> FloatComparator[precision=1.0E-6]\n  - java.nio.file.Path -> lexicographic comparator (Path natural order)\n- actual and expected objects and their fields were compared field by field recursively even if they were not of the same type, this allows for example to compare a Person to a PersonDto (call strictTypeChecking(true) to change that behavior).\n- the introspection strategy used was: DefaultRecursiveComparisonIntrospectionStrategy\n\nat com.erp.tests.ui.EquipmentCommentUiTest.lambda$operationCommentAppearsInBothHistories$24(EquipmentCommentUiTest.java:306)\nat com.erp.tests.ui.EquipmentCommentUiTest.operationCommentAppearsInBothHistories(EquipmentCommentUiTest.java:306)\nat java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)\n...(29 remaining lines not displayed - this can be changed with Assertions.setMaxStackTraceElementsDisplayed)\nat EquipmentCommentUiTest.operationCommentAppearsInBothHistories(EquipmentCommentUiTest.java:306)\n-- failure 4 --\n[Previous global operation unchanged: SENT] \nExpecting any element of:\n  [EquipmentHistoryResponse(dateTime=2026-10-29T14:33:34.802626Z, equipment=SimpleEntityResponse(id=2720, name=eqcomment-7ad732d5 dual-RECEIVED, notes=null), storage=SimpleEntityResponse(id=6808, name=eqcomment-7ad732d5-source-loc_1793284410670_T1, notes=null), operation=SENT, message=Основний засіб eqcomment-7ad732d5 dual-RECEIVED інв.номер INV-5a5babf1-002a-4aef-bcc5-53dcd05db591 відправлено на локацію eqcomment-7ad732d5-target-loc_1793284411014_T1, invoiceNumber=68081, invoiceDownloadUrl=/invoice/27552?senderId=6808&receiverId=6809, comment=eqcomment-7ad732d5 попередня операція),\n    EquipmentHistoryResponse(dateTime=2026-10-29T14:33:34.113Z, equipment=SimpleEntityResponse(id=2720, name=eqcomment-7ad732d5 dual-RECEIVED, notes=null), storage=SimpleEntityResponse(id=6808, name=eqcomment-7ad732d5-source-loc_1793284410670_T1, notes=null), operation=ADDED, message=Додано основний засіб eqcomment-7ad732d5 dual-RECEIVED, інв.номер INV-5a5babf1-002a-4aef-bcc5-53dcd05db591, invoiceNumber=null, invoiceDownloadUrl=null, comment=null),\n    EquipmentHistoryResponse(dateTime=2026-10-29T14:33:33.188Z, equipment=SimpleEntityResponse(id=2719, name=eqcomment-7ad732d5 dual-control, notes=null), storage=SimpleEntityResponse(id=6808, name=eqcomment-7ad732d5-source-loc_1793284410670_T1, notes=null), operation=ADDED, message=Додано основний засіб eqcomment-7ad732d5 dual-control, інв.номер INV-010355b2-dc3f-47ae-ba4e-f7295375a57a, invoiceNumber=null, invoiceDownloadUrl=null, comment=null),\n    EquipmentHistoryResponse(dateTime=2026-10-29T14:33:37.032604Z, equipment=SimpleEntityResponse(id=2720, name=eqcomment-7ad732d5 dual-RECEIVED, notes=null), storage=SimpleEntityResponse(id=6809, name=eqcomment-7ad732d5-target-loc_1793284411014_T1, notes=null), operation=RECEIVED, message=Основний засіб eqcomment-7ad732d5 dual-RECEIVED інв.номер INV-5a5babf1-002a-4aef-bcc5-53dcd05db591 отримано з локації eqcomment-7ad732d5-source-loc_1793284410670_T1, invoiceNumber=68081, invoiceDownloadUrl=/invoice/27552?senderId=6808&receiverId=6809, comment=eqcomment-7ad732d5 попередня операція eqcomment-7ad732d5 коментар RECEIVED №29 ✓)]\nto satisfy the given assertions requirements but none did:\n\nEquipmentHistoryResponse(dateTime=2026-10-29T14:33:34.802626Z, equipment=SimpleEntityResponse(id=2720, name=eqcomment-7ad732d5 dual-RECEIVED, notes=null), storage=SimpleEntityResponse(id=6808, name=eqcomment-7ad732d5-source-loc_1793284410670_T1, notes=null), operation=SENT, message=Основний засіб eqcomment-7ad732d5 dual-RECEIVED інв.номер INV-5a5babf1-002a-4aef-bcc5-53dcd05db591 відправлено на локацію eqcomment-7ad732d5-target-loc_1793284411014_T1, invoiceNumber=68081, invoiceDownloadUrl=/invoice/27552?senderId=6808&receiverId=6809, comment=eqcomment-7ad732d5 попередня операція)\nerror: java.lang.AssertionError: \nExpecting actual:\n  EquipmentHistoryResponse(dateTime=2026-10-29T14:33:34.802626Z, equipment=SimpleEntityResponse(id=2720, name=eqcomment-7ad732d5 dual-RECEIVED, notes=null), storage=SimpleEntityResponse(id=6808, name=eqcomment-7ad732d5-source-loc_1793284410670_T1, notes=null), operation=SENT, message=Основний засіб eqcomment-7ad732d5 dual-RECEIVED інв.номер INV-5a5babf1-002a-4aef-bcc5-53dcd05db591 відправлено на локацію eqcomment-7ad732d5-target-loc_1793284411014_T1, invoiceNumber=68081, invoiceDownloadUrl=/invoice/27552?senderId=6808&receiverId=6809, comment=eqcomment-7ad732d5 попередня операція)\nto be equal to:\n  EquipmentHistoryResponse(dateTime=2026-10-29T14:33:34.802626Z, equipment=SimpleEntityResponse(id=2720, name=eqcomment-7ad732d5 dual-RECEIVED, notes=null), storage=SimpleEntityResponse(id=6808, name=eqcomment-7ad732d5-source-loc_1793284410670_T1, notes=null), operation=SENT, message=Основний засіб eqcomment-7ad732d5 dual-RECEIVED інв.номер INV-5a5babf1-002a-4aef-bcc5-53dcd05db591 відправлено на локацію eqcomment-7ad732d5-target-loc_1793284411014_T1, invoiceNumber=null, invoiceDownloadUrl=/invoice/27552?senderId=6808&receiverId=6809, comment=eqcomment-7ad732d5 попередня операція)\nwhen recursively comparing field by field, but found the following difference:\n\nfield/property 'invoiceNumber' differ:\n- actual value  : \"68081\"\n- expected value: null\n\nThe recursive comparison was performed with this configuration:\n- no equals methods were used in the comparison EXCEPT for java JDK types since introspecting JDK types is forbidden in java 17+ (use withEqualsForType to register a specific way to compare a JDK type if you need it)\n- these types were compared with the following comparators:\n  - java.lang.Double -> DoubleComparator[precision=1.0E-15]\n  - java.lang.Float -> FloatComparator[precision=1.0E-6]\n  - java.nio.file.Path -> lexicographic comparator (Path natural order)\n- actual and expected objects and their fields were compared field by field recursively even if they were not of the same type, this allows for example to compare a Person to a PersonDto (call strictTypeChecking(true) to change that behavior).\n- the introspection strategy used was: DefaultRecursiveComparisonIntrospectionStrategy\n\nat com.erp.tests.ui.EquipmentCommentUiTest.lambda$operationCommentAppearsInBothHistories$25(EquipmentCommentUiTest.java:309)\nat com.erp.tests.ui.EquipmentCommentUiTest.operationCommentAppearsInBothHistories(EquipmentCommentUiTest.java:309)\nat java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)\n...(29 remaining lines not displayed - this can be changed with Assertions.setMaxStackTraceElementsDisplayed)\n\nEquipmentHistoryResponse(dateTime=2026-10-29T14:33:34.113Z, equipment=SimpleEntityResponse(id=2720, name=eqcomment-7ad732d5 dual-RECEIVED, notes=null), storage=SimpleEntityResponse(id=6808, name=eqcomment-7ad732d5-source-loc_1793284410670_T1, notes=null), operation=ADDED, message=Додано основний засіб eqcomment-7ad732d5 dual-RECEIVED, інв.номер INV-5a5babf1-002a-4aef-bcc5-53dcd05db591, invoiceNumber=null, invoiceDownloadUrl=null, comment=null)\nerror: java.lang.AssertionError: \nExpecting actual:\n  EquipmentHistoryResponse(dateTime=2026-10-29T14:33:34.113Z, equipment=SimpleEntityResponse(id=2720, name=eqcomment-7ad732d5 dual-RECEIVED, notes=null), storage=SimpleEntityResponse(id=6808, name=eqcomment-7ad732d5-source-loc_1793284410670_T1, notes=null), operation=ADDED, message=Додано основний засіб eqcomment-7ad732d5 dual-RECEIVED, інв.номер INV-5a5babf1-002a-4aef-bcc5-53dcd05db591, invoiceNumber=null, invoiceDownloadUrl=null, comment=null)\nto be equal to:\n  EquipmentHistoryResponse(dateTime=2026-10-29T14:33:34.802626Z, equipment=SimpleEntityResponse(id=2720, name=eqcomment-7ad732d5 dual-RECEIVED, notes=null), storage=SimpleEntityResponse(id=6808, name=eqcomment-7ad732d5-source-loc_1793284410670_T1, notes=null), operation=SENT, message=Основний засіб eqcomment-7ad732d5 dual-RECEIVED інв.номер INV-5a5babf1-002a-4aef-bcc5-53dcd05db591 відправлено на локацію eqcomment-7ad732d5-target-loc_1793284411014_T1, invoiceNumber=null, invoiceDownloadUrl=/invoice/27552?senderId=6808&receiverId=6809, comment=eqcomment-7ad732d5 попередня операція)\nwhen recursively comparing field by field, but found the following 5 differences:\n\nfield/property 'comment' differ:\n- actual value  : null\n- expected value: \"eqcomment-7ad732d5 попередня операція\"\n\nfield/property 'dateTime' differ:\n- actual value  : 2026-10-29T14:33:34.113Z\n- expected value: 2026-10-29T14:33:34.802626Z\nCompared objects have java types and were thus compared with equals method\n\nfield/property 'invoiceDownloadUrl' differ:\n- actual value  : null\n- expected value: \"/invoice/27552?senderId=6808&receiverId=6809\"\n\nfield/property 'message' differ:\n- actual value  : \"Додано основний засіб eqcomment-7ad732d5 dual-RECEIVED, інв.номер INV-5a5babf1-002a-4aef-bcc5-53dcd05db591\"\n- expected value: \"Основний засіб eqcomment-7ad732d5 dual-RECEIVED інв.номер INV-5a5babf1-002a-4aef-bcc5-53dcd05db591 відправлено на локацію eqcomment-7ad732d5-target-loc_1793284411014_T1\"\nCompared objects have java types and were thus compared with equals method\n\nfield/property 'operation' differ:\n- actual value  : \"ADDED\"\n- expected value: \"SENT\"\nCompared objects have java types and were thus compared with equals method\n\nThe recursive comparison was performed with this configuration:\n- no equals methods were used in the comparison EXCEPT for java JDK types since introspecting JDK types is forbidden in java 17+ (use withEqualsForType to register a specific way to compare a JDK type if you need it)\n- these types were compared with the following comparators:\n  - java.lang.Double -> DoubleComparator[precision=1.0E-15]\n  - java.lang.Float -> FloatComparator[precision=1.0E-6]\n  - java.nio.file.Path -> lexicographic comparator (Path natural order)\n- actual and expected objects and their fields were compared field by field recursively even if they were not of the same type, this allows for example to compare a Person to a PersonDto (call strictTypeChecking(true) to change that behavior).\n- the introspection strategy used was: DefaultRecursiveComparisonIntrospectionStrategy\n\nat com.erp.tests.ui.EquipmentCommentUiTest.lambda$operationCommentAppearsInBothHistories$25(EquipmentCommentUiTest.java:309)\nat com.erp.tests.ui.EquipmentCommentUiTest.operationCommentAppearsInBothHistories(EquipmentCommentUiTest.java:309)\nat java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)\n...(29 remaining lines not displayed - this can be changed with Assertions.setMaxStackTraceElementsDisplayed)\n\nEquipmentHistoryResponse(dateTime=2026-10-29T14:33:33.188Z, equipment=SimpleEntityResponse(id=2719, name=eqcomment-7ad732d5 dual-control, notes=null), storage=SimpleEntityResponse(id=6808, name=eqcomment-7ad732d5-source-loc_1793284410670_T1, notes=null), operation=ADDED, message=Додано основний засіб eqcomment-7ad732d5 dual-control, інв.номер INV-010355b2-dc3f-47ae-ba4e-f7295375a57a, invoiceNumber=null, invoiceDownloadUrl=null, comment=null)\nerror: java.lang.AssertionError: \nExpecting actual:\n  EquipmentHistoryResponse(dateTime=2026-10-29T14:33:33.188Z, equipment=SimpleEntityResponse(id=2719, name=eqcomment-7ad732d5 dual-control, notes=null), storage=SimpleEntityResponse(id=6808, name=eqcomment-7ad732d5-source-loc_1793284410670_T1, notes=null), operation=ADDED, message=Додано основний засіб eqcomment-7ad732d5 dual-control, інв.номер INV-010355b2-dc3f-47ae-ba4e-f7295375a57a, invoiceNumber=null, invoiceDownloadUrl=null, comment=null)\nto be equal to:\n  EquipmentHistoryResponse(dateTime=2026-10-29T14:33:34.802626Z, equipment=SimpleEntityResponse(id=2720, name=eqcomment-7ad732d5 dual-RECEIVED, notes=null), storage=SimpleEntityResponse(id=6808, name=eqcomment-7ad732d5-source-loc_1793284410670_T1, notes=null), operation=SENT, message=Основний засіб eqcomment-7ad732d5 dual-RECEIVED інв.номер INV-5a5babf1-002a-4aef-bcc5-53dcd05db591 відправлено на локацію eqcomment-7ad732d5-target-loc_1793284411014_T1, invoiceNumber=null, invoiceDownloadUrl=/invoice/27552?senderId=6808&receiverId=6809, comment=eqcomment-7ad732d5 попередня операція)\nwhen recursively comparing field by field, but found the following 7 differences:\n\nfield/property 'comment' differ:\n- actual value  : null\n- expected value: \"eqcomment-7ad732d5 попередня операція\"\n\nfield/property 'dateTime' differ:\n- actual value  : 2026-10-29T14:33:33.188Z\n- expected value: 2026-10-29T14:33:34.802626Z\nCompared objects have java types and were thus compared with equals method\n\nfield/property 'equipment.id' differ:\n- actual value  : 2719L\n- expected value: 2720L\nCompared objects have java types and were thus compared with equals method\n\nfield/property 'equipment.name' differ:\n- actual value  : \"eqcomment-7ad732d5 dual-control\"\n- expected value: \"eqcomment-7ad732d5 dual-RECEIVED\"\nCompared objects have java types and were thus compared with equals method\n\nfield/property 'invoiceDownloadUrl' differ:\n- actual value  : null\n- expected value: \"/invoice/27552?senderId=6808&receiverId=6809\"\n\nfield/property 'message' differ:\n- actual value  : \"Додано основний засіб eqcomment-7ad732d5 dual-control, інв.номер INV-010355b2-dc3f-47ae-ba4e-f7295375a57a\"\n- expected value: \"Основний засіб eqcomment-7ad732d5 dual-RECEIVED інв.номер INV-5a5babf1-002a-4aef-bcc5-53dcd05db591 відправлено на локацію eqcomment-7ad732d5-target-loc_1793284411014_T1\"\nCompared objects have java types and were thus compared with equals method\n\nfield/property 'operation' differ:\n- actual value  : \"ADDED\"\n- expected value: \"SENT\"\nCompared objects have java types and were thus compared with equals method\n\nThe recursive comparison was performed with this configuration:\n- no equals methods were used in the comparison EXCEPT for java JDK types since introspecting JDK types is forbidden in java 17+ (use withEqualsForType to register a specific way to compare a JDK type if you need it)\n- these types were compared with the following comparators:\n  - java.lang.Double -> DoubleComparator[precision=1.0E-15]\n  - java.lang.Float -> FloatComparator[precision=1.0E-6]\n  - java.nio.file.Path -> lexicographic comparator (Path natural order)\n- actual and expected objects and their fields were compared field by field recursively even if they were not of the same type, this allows for example to compare a Person to a PersonDto (call strictTypeChecking(true) to change that behavior).\n- the introspection strategy used was: DefaultRecursiveComparisonIntrospectionStrategy\n\nat com.erp.tests.ui.EquipmentCommentUiTest.lambda$operationCommentAppearsInBothHistories$25(EquipmentCommentUiTest.java:309)\nat com.erp.tests.ui.EquipmentCommentUiTest.operationCommentAppearsInBothHistories(EquipmentCommentUiTest.java:309)\nat java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)\n...(29 remaining lines not displayed - this can be changed with Assertions.setMaxStackTraceElementsDisplayed)\n\nEquipmentHistoryResponse(dateTime=2026-10-29T14:33:37.032604Z, equipment=SimpleEntityResponse(id=2720, name=eqcomment-7ad732d5 dual-RECEIVED, notes=null), storage=SimpleEntityResponse(id=6809, name=eqcomment-7ad732d5-target-loc_1793284411014_T1, notes=null), operation=RECEIVED, message=Основний засіб eqcomment-7ad732d5 dual-RECEIVED інв.номер INV-5a5babf1-002a-4aef-bcc5-53dcd05db591 отримано з локації eqcomment-7ad732d5-source-loc_1793284410670_T1, invoiceNumber=68081, invoiceDownloadUrl=/invoice/27552?senderId=6808&receiverId=6809, comment=eqcomment-7ad732d5 попередня операція eqcomment-7ad732d5 коментар RECEIVED №29 ✓)\nerror: java.lang.AssertionError: \nExpecting actual:\n  EquipmentHistoryResponse(dateTime=2026-10-29T14:33:37.032604Z, equipment=SimpleEntityResponse(id=2720, name=eqcomment-7ad732d5 dual-RECEIVED, notes=null), storage=SimpleEntityResponse(id=6809, name=eqcomment-7ad732d5-target-loc_1793284411014_T1, notes=null), operation=RECEIVED, message=Основний засіб eqcomment-7ad732d5 dual-RECEIVED інв.номер INV-5a5babf1-002a-4aef-bcc5-53dcd05db591 отримано з локації eqcomment-7ad732d5-source-loc_1793284410670_T1, invoiceNumber=68081, invoiceDownloadUrl=/invoice/27552?senderId=6808&receiverId=6809, comment=eqcomment-7ad732d5 попередня операція eqcomment-7ad732d5 коментар RECEIVED №29 ✓)\nto be equal to:\n  EquipmentHistoryResponse(dateTime=2026-10-29T14:33:34.802626Z, equipment=SimpleEntityResponse(id=2720, name=eqcomment-7ad732d5 dual-RECEIVED, notes=null), storage=SimpleEntityResponse(id=6808, name=eqcomment-7ad732d5-source-loc_1793284410670_T1, notes=null), operation=SENT, message=Основний засіб eqcomment-7ad732d5 dual-RECEIVED інв.номер INV-5a5babf1-002a-4aef-bcc5-53dcd05db591 відправлено на локацію eqcomment-7ad732d5-target-loc_1793284411014_T1, invoiceNumber=null, invoiceDownloadUrl=/invoice/27552?senderId=6808&receiverId=6809, comment=eqcomment-7ad732d5 попередня операція)\nwhen recursively comparing field by field, but found the following 7 differences:\n\nfield/property 'comment' differ:\n- actual value  : \"eqcomment-7ad732d5 попередня операція eqcomment-7ad732d5 коментар RECEIVED №29 ✓\"\n- expected value: \"eqcomment-7ad732d5 попередня операція\"\nCompared objects have java types and were thus compared with equals method\n\nfield/property 'dateTime' differ:\n- actual value  : 2026-10-29T14:33:37.032604Z\n- expected value: 2026-10-29T14:33:34.802626Z\nCompared objects have java types and were thus compared with equals method\n\nfield/property 'invoiceNumber' differ:\n- actual value  : \"68081\"\n- expected value: null\n\nfield/property 'message' differ:\n- actual value  : \"Основний засіб eqcomment-7ad732d5 dual-RECEIVED інв.номер INV-5a5babf1-002a-4aef-bcc5-53dcd05db591 отримано з локації eqcomment-7ad732d5-source-loc_1793284410670_T1\"\n- expected value: \"Основний засіб eqcomment-7ad732d5 dual-RECEIVED інв.номер INV-5a5babf1-002a-4aef-bcc5-53dcd05db591 відправлено на локацію eqcomment-7ad732d5-target-loc_1793284411014_T1\"\nCompared objects have java types and were thus compared with equals method\n\nfield/property 'operation' differ:\n- actual value  : \"RECEIVED\"\n- expected value: \"SENT\"\nCompared objects have java types and were thus compared with equals method\n\nfield/property 'storage.id' differ:\n- actual value  : 6809L\n- expected value: 6808L\nCompared objects have java types and were thus compared with equals method\n\nfield/property 'storage.name' differ:\n- actual value  : \"eqcomment-7ad732d5-target-loc_1793284411014_T1\"\n- expected value: \"eqcomment-7ad732d5-source-loc_1793284410670_T1\"\nCompared objects have java types and were thus compared with equals method\n\nThe recursive comparison was performed with this configuration:\n- no equals methods were used in the comparison EXCEPT for java JDK types since introspecting JDK types is forbidden in java 17+ (use withEqualsForType to register a specific way to compare a JDK type if you need it)\n- these types were compared with the following comparators:\n  - java.lang.Double -> DoubleComparator[precision=1.0E-15]\n  - java.lang.Float -> FloatComparator[precision=1.0E-6]\n  - java.nio.file.Path -> lexicographic comparator (Path natural order)\n- actual and expected objects and their fields were compared field by field recursively even if they were not of the same type, this allows for example to compare a Person to a PersonDto (call strictTypeChecking(true) to change that behavior).\n- the introspection strategy used was: DefaultRecursiveComparisonIntrospectionStrategy\n\nat com.erp.tests.ui.EquipmentCommentUiTest.lambda$operationCommentAppearsInBothHistories$25(EquipmentCommentUiTest.java:309)\nat com.erp.tests.ui.EquipmentCommentUiTest.operationCommentAppearsInBothHistories(EquipmentCommentUiTest.java:309)\nat java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)\n...(29 remaining lines not displayed - this can be changed with Assertions.setMaxStackTraceElementsDisplayed)\nat EquipmentCommentUiTest.operationCommentAppearsInBothHistories(EquipmentCommentUiTest.java:309)\n-- failure 5 --\n[RECEIVED: unit UI exact comment cell] \nExpecting value to be true but was false\nat EquipmentCommentUiTest.operationCommentAppearsInBothHistories(EquipmentCommentUiTest.java:321)\n-- failure 6 --\n[RECEIVED: unit UI comment after reload] \nExpecting value to be true but was false\nat EquipmentCommentUiTest.operationCommentAppearsInBothHistories(EquipmentCommentUiTest.java:322)\n-- failure 7 --\n[RECEIVED: operation-history UI exact comment cell] \nExpecting value to be true but was false\nat EquipmentCommentUiTest.operationCommentAppearsInBothHistories(EquipmentCommentUiTest.java:323)\n-- failure 8 --\n[RECEIVED: operation-history UI comment after reload] \nExpecting value to be true but was false\nat EquipmentCommentUiTest.operationCommentAppearsInBothHistories(EquipmentCommentUiTest.java:324)"
+    },
+    {
+      "className": "com.erp.tests.ui.EquipmentCommentUiTest",
+      "method": "cleanupComments",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 8610,
+      "startedAt": "2026-10-29T16:34:02 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.ui.EquipmentCommentUiTest",
+      "method": "uiTestTeardown",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 17,
+      "startedAt": "2026-10-29T16:34:11 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.ui.EquipmentCommentUiTest",
+      "method": "testTeardown",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 1,
+      "startedAt": "2026-10-29T16:34:11 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.ui.EquipmentCommentUiTest",
+      "method": "testSetup",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 348,
+      "startedAt": "2026-10-29T16:34:11 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.ui.EquipmentCommentUiTest",
+      "method": "prepareComments",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 2518,
+      "startedAt": "2026-10-29T16:34:11 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.ui.EquipmentCommentUiTest",
+      "method": "otherStatusActionsOfferOptionalComment",
+      "status": "PASS",
+      "config": false,
+      "durationMs": 14938,
+      "startedAt": "2026-10-29T16:34:13 EET",
+      "parameters": [
+        "\n                У ремонт\n              ",
+        "\n                AVAILABLE\n              "
+      ],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.ui.EquipmentCommentUiTest",
+      "method": "cleanupComments",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 11018,
+      "startedAt": "2026-10-29T16:34:28 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.ui.EquipmentCommentUiTest",
+      "method": "uiTestTeardown",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 10,
+      "startedAt": "2026-10-29T16:34:39 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.ui.EquipmentCommentUiTest",
+      "method": "testTeardown",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 0,
+      "startedAt": "2026-10-29T16:34:40 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.ui.EquipmentCommentUiTest",
+      "method": "testSetup",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 294,
+      "startedAt": "2026-10-29T16:34:40 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.ui.EquipmentCommentUiTest",
+      "method": "prepareComments",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 2887,
+      "startedAt": "2026-10-29T16:34:40 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.ui.EquipmentCommentUiTest",
+      "method": "otherStatusActionsOfferOptionalComment",
+      "status": "PASS",
+      "config": false,
+      "durationMs": 15457,
+      "startedAt": "2026-10-29T16:34:43 EET",
+      "parameters": [
+        "\n                Повернути з ремонту\n              ",
+        "\n                IN_REPAIR\n              "
+      ],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.ui.EquipmentCommentUiTest",
+      "method": "cleanupComments",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 11905,
+      "startedAt": "2026-10-29T16:34:58 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.ui.EquipmentCommentUiTest",
+      "method": "uiTestTeardown",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 9,
+      "startedAt": "2026-10-29T16:35:10 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.ui.EquipmentCommentUiTest",
+      "method": "testTeardown",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 0,
+      "startedAt": "2026-10-29T16:35:10 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.ui.EquipmentCommentUiTest",
+      "method": "testSetup",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 312,
+      "startedAt": "2026-10-29T16:35:10 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.ui.EquipmentCommentUiTest",
+      "method": "prepareComments",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 2565,
+      "startedAt": "2026-10-29T16:35:11 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.ui.EquipmentCommentUiTest",
+      "method": "otherStatusActionsOfferOptionalComment",
+      "status": "PASS",
+      "config": false,
+      "durationMs": 15623,
+      "startedAt": "2026-10-29T16:35:13 EET",
+      "parameters": [
+        "\n                Зняти зі списання\n              ",
+        "\n                RETIRED\n              "
+      ],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.ui.EquipmentCommentUiTest",
+      "method": "cleanupComments",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 11971,
+      "startedAt": "2026-10-29T16:35:29 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.ui.EquipmentCommentUiTest",
+      "method": "uiTestTeardown",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 15,
+      "startedAt": "2026-10-29T16:35:41 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.ui.EquipmentCommentUiTest",
+      "method": "testTeardown",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 3,
+      "startedAt": "2026-10-29T16:35:41 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.ui.EquipmentCommentUiTest",
+      "method": "testSetup",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 266,
+      "startedAt": "2026-10-29T16:35:41 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.ui.EquipmentCommentUiTest",
+      "method": "prepareComments",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 2402,
+      "startedAt": "2026-10-29T16:35:41 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.ui.EquipmentCommentUiTest",
+      "method": "receiptOffersOptionalComment",
+      "status": "FAIL",
+      "config": false,
+      "durationMs": 12671,
+      "startedAt": "2026-10-29T16:35:44 EET",
+      "parameters": [],
+      "error": "Expecting any element of:\n  [EquipmentHistoryResponse(dateTime=2026-10-29T14:35:55.491Z, equipment=SimpleEntityResponse(id=2732, name=eqcomment-7d61803e ui-receipt-87aa4480-3a79-4045-97a8-7c742c96c7b4, notes=null), storage=SimpleEntityResponse(id=6824, name=eqcomment-7d61803e-source-loc_1793284541894_T1, notes=null), operation=ADDED, message=Додано основний засіб eqcomment-7d61803e ui-receipt-87aa4480-3a79-4045-97a8-7c742c96c7b4, інв.номер EQ-2026-1616, invoiceNumber=null, invoiceDownloadUrl=null, comment=null)]\nto satisfy the given assertions requirements but none did:\n\nEquipmentHistoryResponse(dateTime=2026-10-29T14:35:55.491Z, equipment=SimpleEntityResponse(id=2732, name=eqcomment-7d61803e ui-receipt-87aa4480-3a79-4045-97a8-7c742c96c7b4, notes=null), storage=SimpleEntityResponse(id=6824, name=eqcomment-7d61803e-source-loc_1793284541894_T1, notes=null), operation=ADDED, message=Додано основний засіб eqcomment-7d61803e ui-receipt-87aa4480-3a79-4045-97a8-7c742c96c7b4, інв.номер EQ-2026-1616, invoiceNumber=null, invoiceDownloadUrl=null, comment=null)\nerror: org.opentest4j.AssertionFailedError: \nexpected: \"eqcomment-7d61803e Отримано без пошкоджень\"\n but was: null\nat com.erp.tests.ui.EquipmentCommentUiTest.lambda$receiptOffersOptionalComment$13(EquipmentCommentUiTest.java:176)\nat com.erp.tests.ui.EquipmentCommentUiTest.receiptOffersOptionalComment(EquipmentCommentUiTest.java:175)\nat java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)\n...(29 remaining lines not displayed - this can be changed with Assertions.setMaxStackTraceElementsDisplayed)"
+    },
+    {
+      "className": "com.erp.tests.ui.EquipmentCommentUiTest",
+      "method": "cleanupComments",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 11690,
+      "startedAt": "2026-10-29T16:35:56 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.ui.EquipmentCommentUiTest",
+      "method": "uiTestTeardown",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 8,
+      "startedAt": "2026-10-29T16:36:08 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.ui.EquipmentCommentUiTest",
+      "method": "testTeardown",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 0,
+      "startedAt": "2026-10-29T16:36:08 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.ui.EquipmentCommentUiTest",
+      "method": "testSetup",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 255,
+      "startedAt": "2026-10-29T16:36:08 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.ui.EquipmentCommentUiTest",
+      "method": "prepareComments",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 2725,
+      "startedAt": "2026-10-29T16:36:08 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.ui.EquipmentCommentUiTest",
+      "method": "receiveOffersOptionalComment",
+      "status": "FAIL",
+      "config": false,
+      "durationMs": 10204,
+      "startedAt": "2026-10-29T16:36:11 EET",
+      "parameters": [],
+      "error": "expected: 200\n but was: 400"
+    },
+    {
+      "className": "com.erp.tests.ui.EquipmentCommentUiTest",
+      "method": "cleanupComments",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 6011,
+      "startedAt": "2026-10-29T16:36:21 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.ui.EquipmentCommentUiTest",
+      "method": "uiTestTeardown",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 13,
+      "startedAt": "2026-10-29T16:36:27 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.ui.EquipmentCommentUiTest",
+      "method": "testTeardown",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 0,
+      "startedAt": "2026-10-29T16:36:27 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.ui.EquipmentCommentUiTest",
+      "method": "testSetup",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 200,
+      "startedAt": "2026-10-29T16:36:27 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.ui.EquipmentCommentUiTest",
+      "method": "prepareComments",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 2573,
+      "startedAt": "2026-10-29T16:36:28 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.ui.EquipmentCommentUiTest",
+      "method": "sendPersistsOptionalComment",
+      "status": "PASS",
+      "config": false,
+      "durationMs": 9202,
+      "startedAt": "2026-10-29T16:36:30 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.ui.EquipmentCommentUiTest",
+      "method": "cleanupComments",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 9706,
+      "startedAt": "2026-10-29T16:36:39 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.ui.EquipmentCommentUiTest",
+      "method": "uiTestTeardown",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 5,
+      "startedAt": "2026-10-29T16:36:49 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.ui.EquipmentCommentUiTest",
+      "method": "testSetup",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 244,
+      "startedAt": "2026-10-29T16:36:49 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.ui.EquipmentCommentUiTest",
+      "method": "testTeardown",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 0,
+      "startedAt": "2026-10-29T16:36:49 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.ui.EquipmentCommentUiTest",
+      "method": "prepareComments",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 1941,
+      "startedAt": "2026-10-29T16:36:49 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.ui.EquipmentCommentUiTest",
+      "method": "writeOffReasonSurvivesReload",
+      "status": "PASS",
+      "config": false,
+      "durationMs": 8306,
+      "startedAt": "2026-10-29T16:36:51 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.ui.EquipmentCommentUiTest",
+      "method": "cleanupComments",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 8845,
+      "startedAt": "2026-10-29T16:37:00 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.ui.EquipmentCommentUiTest",
+      "method": "uiTestTeardown",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 10,
+      "startedAt": "2026-10-29T16:37:09 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.ui.EquipmentCommentUiTest",
+      "method": "testTeardown",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 1,
+      "startedAt": "2026-10-29T16:37:09 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.ui.EquipmentCommentUiTest",
+      "method": "testSetup",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 273,
+      "startedAt": "2026-10-29T16:37:09 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.ui.EquipmentCommentUiTest",
+      "method": "prepareComments",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 2633,
+      "startedAt": "2026-10-29T16:37:09 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.ui.EquipmentCommentUiTest",
+      "method": "writeOffRequiresReasonAndCanBeCancelled",
+      "status": "PASS",
+      "config": false,
+      "durationMs": 4796,
+      "startedAt": "2026-10-29T16:37:12 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.ui.EquipmentCommentUiTest",
+      "method": "cleanupComments",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 6349,
+      "startedAt": "2026-10-29T16:37:16 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.ui.EquipmentCommentUiTest",
+      "method": "uiTestTeardown",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 8,
+      "startedAt": "2026-10-29T16:37:23 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.ui.EquipmentCommentUiTest",
+      "method": "classTeardown",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 63,
+      "startedAt": "2026-10-29T16:37:23 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.ui.EquipmentCommentUiTest",
+      "method": "testTeardown",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 0,
+      "startedAt": "2026-10-29T16:37:23 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.functional.equipment.EquipmentCommentApiTest",
+      "method": "globalSetup",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 10207,
+      "startedAt": "2026-10-29T16:24:02 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.functional.equipment.EquipmentCommentApiTest",
+      "method": "baseTestClassSetup",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 2,
+      "startedAt": "2026-10-29T16:24:13 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.functional.equipment.EquipmentCommentApiTest",
+      "method": "recoverPriorOwnedTransit",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 0,
+      "startedAt": "2026-10-29T16:24:13 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.functional.equipment.EquipmentCommentApiTest",
+      "method": "setupFunctionalContext",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 0,
+      "startedAt": "2026-10-29T16:24:13 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.functional.equipment.EquipmentCommentApiTest",
+      "method": "testSetup",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 0,
+      "startedAt": "2026-10-29T16:24:13 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.functional.equipment.EquipmentCommentApiTest",
+      "method": "prepareComments",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 24303,
+      "startedAt": "2026-10-29T16:24:13 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.functional.equipment.EquipmentCommentApiTest",
+      "method": "assignmentAndReturnHaveOptionalComment",
+      "status": "FAIL",
+      "config": false,
+      "durationMs": 4515,
+      "startedAt": "2026-10-29T16:24:37 EET",
+      "parameters": [
+        ""
+      ],
+      "error": "expected: 200\n but was: 500"
+    },
+    {
+      "className": "com.erp.tests.functional.equipment.EquipmentCommentApiTest",
+      "method": "cleanupComments",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 10920,
+      "startedAt": "2026-10-29T16:24:42 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.functional.equipment.EquipmentCommentApiTest",
+      "method": "testTeardown",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 2,
+      "startedAt": "2026-10-29T16:24:53 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.functional.equipment.EquipmentCommentApiTest",
+      "method": "testSetup",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 0,
+      "startedAt": "2026-10-29T16:24:53 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.functional.equipment.EquipmentCommentApiTest",
+      "method": "prepareComments",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 2156,
+      "startedAt": "2026-10-29T16:24:53 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.functional.equipment.EquipmentCommentApiTest",
+      "method": "assignmentAndReturnHaveOptionalComment",
+      "status": "PASS",
+      "config": false,
+      "durationMs": 3898,
+      "startedAt": "2026-10-29T16:24:55 EET",
+      "parameters": [
+        "\n                \n              "
+      ],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.functional.equipment.EquipmentCommentApiTest",
+      "method": "cleanupComments",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 9719,
+      "startedAt": "2026-10-29T16:24:59 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.functional.equipment.EquipmentCommentApiTest",
+      "method": "testTeardown",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 0,
+      "startedAt": "2026-10-29T16:25:08 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.functional.equipment.EquipmentCommentApiTest",
+      "method": "prepareComments",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 2165,
+      "startedAt": "2026-10-29T16:25:08 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.functional.equipment.EquipmentCommentApiTest",
+      "method": "testSetup",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 0,
+      "startedAt": "2026-10-29T16:25:08 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.functional.equipment.EquipmentCommentApiTest",
+      "method": "assignmentAndReturnHaveOptionalComment",
+      "status": "PASS",
+      "config": false,
+      "durationMs": 4549,
+      "startedAt": "2026-10-29T16:25:11 EET",
+      "parameters": [
+        "\n                Коментар №2\nПеревірено ✓\n              "
+      ],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.functional.equipment.EquipmentCommentApiTest",
+      "method": "cleanupComments",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 9368,
+      "startedAt": "2026-10-29T16:25:15 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.functional.equipment.EquipmentCommentApiTest",
+      "method": "testTeardown",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 0,
+      "startedAt": "2026-10-29T16:25:25 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.functional.equipment.EquipmentCommentApiTest",
+      "method": "testSetup",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 0,
+      "startedAt": "2026-10-29T16:25:25 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.functional.equipment.EquipmentCommentApiTest",
+      "method": "prepareComments",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 2014,
+      "startedAt": "2026-10-29T16:25:25 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.functional.equipment.EquipmentCommentApiTest",
+      "method": "commentCannotBypassPermissions",
+      "status": "PASS",
+      "config": false,
+      "durationMs": 2228,
+      "startedAt": "2026-10-29T16:25:27 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.functional.equipment.EquipmentCommentApiTest",
+      "method": "cleanupComments",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 8185,
+      "startedAt": "2026-10-29T16:25:29 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.functional.equipment.EquipmentCommentApiTest",
+      "method": "testTeardown",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 0,
+      "startedAt": "2026-10-29T16:25:37 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.functional.equipment.EquipmentCommentApiTest",
+      "method": "testSetup",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 1,
+      "startedAt": "2026-10-29T16:25:37 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.functional.equipment.EquipmentCommentApiTest",
+      "method": "prepareComments",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 2023,
+      "startedAt": "2026-10-29T16:25:37 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.functional.equipment.EquipmentCommentApiTest",
+      "method": "concurrentInvalidWriteOffsCannotMutate",
+      "status": "PASS",
+      "config": false,
+      "durationMs": 5499,
+      "startedAt": "2026-10-29T16:25:39 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.functional.equipment.EquipmentCommentApiTest",
+      "method": "cleanupComments",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 6981,
+      "startedAt": "2026-10-29T16:25:45 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.functional.equipment.EquipmentCommentApiTest",
+      "method": "testTeardown",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 8,
+      "startedAt": "2026-10-29T16:25:51 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.functional.equipment.EquipmentCommentApiTest",
+      "method": "prepareComments",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 2049,
+      "startedAt": "2026-10-29T16:25:52 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.functional.equipment.EquipmentCommentApiTest",
+      "method": "testSetup",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 0,
+      "startedAt": "2026-10-29T16:25:52 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.functional.equipment.EquipmentCommentApiTest",
+      "method": "persistsWriteOffReason",
+      "status": "PASS",
+      "config": false,
+      "durationMs": 3145,
+      "startedAt": "2026-10-29T16:25:54 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.functional.equipment.EquipmentCommentApiTest",
+      "method": "cleanupComments",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 9023,
+      "startedAt": "2026-10-29T16:25:57 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.functional.equipment.EquipmentCommentApiTest",
+      "method": "testSetup",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 5,
+      "startedAt": "2026-10-29T16:26:06 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.functional.equipment.EquipmentCommentApiTest",
+      "method": "testTeardown",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 0,
+      "startedAt": "2026-10-29T16:26:06 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.functional.equipment.EquipmentCommentApiTest",
+      "method": "prepareComments",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 2288,
+      "startedAt": "2026-10-29T16:26:06 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.functional.equipment.EquipmentCommentApiTest",
+      "method": "receiptSendReceiveHaveOptionalComment",
+      "status": "PASS",
+      "config": false,
+      "durationMs": 6540,
+      "startedAt": "2026-10-29T16:26:08 EET",
+      "parameters": [
+        ""
+      ],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.functional.equipment.EquipmentCommentApiTest",
+      "method": "cleanupComments",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 9000,
+      "startedAt": "2026-10-29T16:26:15 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.functional.equipment.EquipmentCommentApiTest",
+      "method": "testTeardown",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 0,
+      "startedAt": "2026-10-29T16:26:24 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.functional.equipment.EquipmentCommentApiTest",
+      "method": "testSetup",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 0,
+      "startedAt": "2026-10-29T16:26:24 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.functional.equipment.EquipmentCommentApiTest",
+      "method": "prepareComments",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 1988,
+      "startedAt": "2026-10-29T16:26:24 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.functional.equipment.EquipmentCommentApiTest",
+      "method": "receiptSendReceiveHaveOptionalComment",
+      "status": "PASS",
+      "config": false,
+      "durationMs": 4738,
+      "startedAt": "2026-10-29T16:26:26 EET",
+      "parameters": [
+        "\n                \n              "
+      ],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.functional.equipment.EquipmentCommentApiTest",
+      "method": "cleanupComments",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 9043,
+      "startedAt": "2026-10-29T16:26:30 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.functional.equipment.EquipmentCommentApiTest",
+      "method": "testTeardown",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 1,
+      "startedAt": "2026-10-29T16:26:39 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.functional.equipment.EquipmentCommentApiTest",
+      "method": "testSetup",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 0,
+      "startedAt": "2026-10-29T16:26:39 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.functional.equipment.EquipmentCommentApiTest",
+      "method": "prepareComments",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 2027,
+      "startedAt": "2026-10-29T16:26:39 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.functional.equipment.EquipmentCommentApiTest",
+      "method": "receiptSendReceiveHaveOptionalComment",
+      "status": "FAIL",
+      "config": false,
+      "durationMs": 6338,
+      "startedAt": "2026-10-29T16:26:41 EET",
+      "parameters": [
+        "\n                Коментар №2\nПеревірено ✓\n              "
+      ],
+      "error": "Multiple Failures (3 failures)\n-- failure 1 --\nExpecting ListN:\n  [null]\nto contain:\n  [\"Коментар №2\nПеревірено ✓\"]\nbut could not find the following element(s):\n  [\"Коментар №2\nПеревірено ✓\"]\nat EquipmentCommentApiTest.receiptSendReceiveHaveOptionalComment(EquipmentCommentApiTest.java:112)\n-- failure 2 --\nExpecting ListN:\n  [\"Коментар №2\nПеревірено ✓ Отримання Коментар №2\nПеревірено ✓\"]\nto contain:\n  [\"Отримання Коментар №2\nПеревірено ✓\"]\nbut could not find the following element(s):\n  [\"Отримання Коментар №2\nПеревірено ✓\"]\nat EquipmentCommentApiTest.receiptSendReceiveHaveOptionalComment(EquipmentCommentApiTest.java:124)\n-- failure 3 --\nExpecting ListN:\n  [\"Коментар №2\nПеревірено ✓ Отримання Коментар №2\nПеревірено ✓\"]\nto contain:\n  [\"Отримання Коментар №2\nПеревірено ✓\"]\nbut could not find the following element(s):\n  [\"Отримання Коментар №2\nПеревірено ✓\"]\nat EquipmentCommentApiTest.receiptSendReceiveHaveOptionalComment(EquipmentCommentApiTest.java:135)"
+    },
+    {
+      "className": "com.erp.tests.functional.equipment.EquipmentCommentApiTest",
+      "method": "cleanupComments",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 10982,
+      "startedAt": "2026-10-29T16:26:48 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.functional.equipment.EquipmentCommentApiTest",
+      "method": "testTeardown",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 2,
+      "startedAt": "2026-10-29T16:26:59 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.functional.equipment.EquipmentCommentApiTest",
+      "method": "testSetup",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 1,
+      "startedAt": "2026-10-29T16:26:59 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.functional.equipment.EquipmentCommentApiTest",
+      "method": "prepareComments",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 2174,
+      "startedAt": "2026-10-29T16:26:59 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.functional.equipment.EquipmentCommentApiTest",
+      "method": "rejectsMissingWriteOffReason",
+      "status": "PASS",
+      "config": false,
+      "durationMs": 3596,
+      "startedAt": "2026-10-29T16:27:01 EET",
+      "parameters": [
+        "\n                omitted\n              "
+      ],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.functional.equipment.EquipmentCommentApiTest",
+      "method": "cleanupComments",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 9213,
+      "startedAt": "2026-10-29T16:27:05 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.functional.equipment.EquipmentCommentApiTest",
+      "method": "testTeardown",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 2,
+      "startedAt": "2026-10-29T16:27:14 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.functional.equipment.EquipmentCommentApiTest",
+      "method": "testSetup",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 2,
+      "startedAt": "2026-10-29T16:27:14 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.functional.equipment.EquipmentCommentApiTest",
+      "method": "prepareComments",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 2245,
+      "startedAt": "2026-10-29T16:27:14 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.functional.equipment.EquipmentCommentApiTest",
+      "method": "rejectsMissingWriteOffReason",
+      "status": "PASS",
+      "config": false,
+      "durationMs": 3870,
+      "startedAt": "2026-10-29T16:27:16 EET",
+      "parameters": [
+        "\n                null\n              "
+      ],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.functional.equipment.EquipmentCommentApiTest",
+      "method": "cleanupComments",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 10562,
+      "startedAt": "2026-10-29T16:27:20 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.functional.equipment.EquipmentCommentApiTest",
+      "method": "testTeardown",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 3,
+      "startedAt": "2026-10-29T16:27:30 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.functional.equipment.EquipmentCommentApiTest",
+      "method": "testSetup",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 0,
+      "startedAt": "2026-10-29T16:27:30 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.functional.equipment.EquipmentCommentApiTest",
+      "method": "prepareComments",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 2588,
+      "startedAt": "2026-10-29T16:27:30 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.functional.equipment.EquipmentCommentApiTest",
+      "method": "rejectsMissingWriteOffReason",
+      "status": "PASS",
+      "config": false,
+      "durationMs": 4152,
+      "startedAt": "2026-10-29T16:27:33 EET",
+      "parameters": [
+        "\n                \n              "
+      ],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.functional.equipment.EquipmentCommentApiTest",
+      "method": "cleanupComments",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 9947,
+      "startedAt": "2026-10-29T16:27:37 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.functional.equipment.EquipmentCommentApiTest",
+      "method": "testTeardown",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 0,
+      "startedAt": "2026-10-29T16:27:47 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.functional.equipment.EquipmentCommentApiTest",
+      "method": "testSetup",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 1,
+      "startedAt": "2026-10-29T16:27:47 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.functional.equipment.EquipmentCommentApiTest",
+      "method": "prepareComments",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 1920,
+      "startedAt": "2026-10-29T16:27:47 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.functional.equipment.EquipmentCommentApiTest",
+      "method": "rejectsMissingWriteOffReason",
+      "status": "PASS",
+      "config": false,
+      "durationMs": 3546,
+      "startedAt": "2026-10-29T16:27:49 EET",
+      "parameters": [
+        "\n                   \n              "
+      ],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.functional.equipment.EquipmentCommentApiTest",
+      "method": "cleanupComments",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 9333,
+      "startedAt": "2026-10-29T16:27:53 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.functional.equipment.EquipmentCommentApiTest",
+      "method": "testTeardown",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 1,
+      "startedAt": "2026-10-29T16:28:02 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.functional.equipment.EquipmentCommentApiTest",
+      "method": "testSetup",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 1,
+      "startedAt": "2026-10-29T16:28:02 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.functional.equipment.EquipmentCommentApiTest",
+      "method": "prepareComments",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 2230,
+      "startedAt": "2026-10-29T16:28:02 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.functional.equipment.EquipmentCommentApiTest",
+      "method": "rejectsMissingWriteOffReason",
+      "status": "PASS",
+      "config": false,
+      "durationMs": 3558,
+      "startedAt": "2026-10-29T16:28:04 EET",
+      "parameters": [
+        "\n                \n\n              "
+      ],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.functional.equipment.EquipmentCommentApiTest",
+      "method": "cleanupComments",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 9029,
+      "startedAt": "2026-10-29T16:28:08 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.functional.equipment.EquipmentCommentApiTest",
+      "method": "testSetup",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 11,
+      "startedAt": "2026-10-29T16:28:17 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.functional.equipment.EquipmentCommentApiTest",
+      "method": "testTeardown",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 0,
+      "startedAt": "2026-10-29T16:28:17 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.functional.equipment.EquipmentCommentApiTest",
+      "method": "prepareComments",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 2034,
+      "startedAt": "2026-10-29T16:28:17 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.functional.equipment.EquipmentCommentApiTest",
+      "method": "repairAndRestoreHaveOptionalComment",
+      "status": "PASS",
+      "config": false,
+      "durationMs": 5146,
+      "startedAt": "2026-10-29T16:28:19 EET",
+      "parameters": [
+        ""
+      ],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.functional.equipment.EquipmentCommentApiTest",
+      "method": "cleanupComments",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 10924,
+      "startedAt": "2026-10-29T16:28:24 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.functional.equipment.EquipmentCommentApiTest",
+      "method": "testTeardown",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 5,
+      "startedAt": "2026-10-29T16:28:35 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.functional.equipment.EquipmentCommentApiTest",
+      "method": "testSetup",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 0,
+      "startedAt": "2026-10-29T16:28:35 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.functional.equipment.EquipmentCommentApiTest",
+      "method": "prepareComments",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 2075,
+      "startedAt": "2026-10-29T16:28:35 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.functional.equipment.EquipmentCommentApiTest",
+      "method": "repairAndRestoreHaveOptionalComment",
+      "status": "PASS",
+      "config": false,
+      "durationMs": 4650,
+      "startedAt": "2026-10-29T16:28:37 EET",
+      "parameters": [
+        "\n                \n              "
+      ],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.functional.equipment.EquipmentCommentApiTest",
+      "method": "cleanupComments",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 9303,
+      "startedAt": "2026-10-29T16:28:42 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.functional.equipment.EquipmentCommentApiTest",
+      "method": "testTeardown",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 0,
+      "startedAt": "2026-10-29T16:28:51 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.functional.equipment.EquipmentCommentApiTest",
+      "method": "testSetup",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 0,
+      "startedAt": "2026-10-29T16:28:51 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.functional.equipment.EquipmentCommentApiTest",
+      "method": "prepareComments",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 2290,
+      "startedAt": "2026-10-29T16:28:51 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.functional.equipment.EquipmentCommentApiTest",
+      "method": "repairAndRestoreHaveOptionalComment",
+      "status": "PASS",
+      "config": false,
+      "durationMs": 6599,
+      "startedAt": "2026-10-29T16:28:53 EET",
+      "parameters": [
+        "\n                Коментар №2\nПеревірено ✓\n              "
+      ],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.functional.equipment.EquipmentCommentApiTest",
+      "method": "cleanupComments",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 9187,
+      "startedAt": "2026-10-29T16:29:00 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.functional.equipment.EquipmentCommentApiTest",
+      "method": "testTeardown",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 1,
+      "startedAt": "2026-10-29T16:29:09 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.functional.equipment.EquipmentCommentApiTest",
+      "method": "classTeardown",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 0,
+      "startedAt": "2026-10-29T16:29:09 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.functional.equipment.EquipmentCommentApiTest",
+      "method": "globalTeardown",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 490,
+      "startedAt": "2026-10-29T16:37:23 EET",
+      "parameters": [],
+      "error": ""
+    }
+  ]
+}

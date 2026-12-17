@@ -1,0 +1,5 @@
+# SUPPLIER_INVOICE_GET
+
+```
+{"id":96,"supplier":{"id":16175,"name":"invoice-import-control-loc_1797076133144_T3"},"number":"IPc62be51a1317-blank-ui","documentDate":"2026-12-12","status":"DRAFT","comment":null,"services":[{"id":16176,"name":"IPc62be51a1317-service-loc_1797076140215_T3"},{"id":14895,"name":"Служба зв'язку"}],"lines":[{"id":108,"position":0,"kind":"UNKNOWN","resourceId":null,"equipmentModelId":null,"itemName":"IPc62be51a1317 документарна назва","unit":"шт.","accResourceId":"IPc62be51a1317 документарна назва","amount":1.00000,"unitPrice":null,"nomenclatureCode":null,"documentUnit":null,"grade":null,"sum":null,"matched":0,"matches":[],"units":[]}],"files":[],"declared":1.00000,"matched":0,"unit":"шт.","awaitingGoods":false,"closedAt":null,"closedBy":null,"cancelledAt":null,"cancelledBy":null,"createdAt":"2026-12-12T11:49:04.900993Z","createdBy":"vector","version":1,"operations":["EDIT","IDENTIFY","DELETE","ENTER","MATCH","CANCEL"],"closeBlockedBy":"FORBIDDEN","reopened":false,"sourceReceipt":null,"review":{"ready":false,"attention":[],"incompleteKits":[]}}
+```

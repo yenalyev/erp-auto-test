@@ -1,0 +1,41 @@
+{
+  "endpoint": "http://localhost:18100",
+  "featureId": "REQ-INV-REVERT",
+  "featureDbId": 195,
+  "importResponse": {
+    "runId": 435,
+    "matched": 1,
+    "created": 1,
+    "updated": 0,
+    "skippedManual": 0,
+    "skippedOutOfScope": 0,
+    "unmatched": [],
+    "outOfScope": []
+  },
+  "run": {
+    "id": 435,
+    "name": "AUTO Інвентаризація: скасування — inventory-revert-20261124-initial",
+    "status": "COMPLETED",
+    "environment": "dev",
+    "version": null,
+    "assignee": "autotest",
+    "testPlanId": 98,
+    "testPlanName": "AUTO TP REQ-INV-REVERT",
+    "startedAt": "2026-11-24T08:31:23.168671",
+    "completedAt": "2026-11-24T08:31:23.277053",
+    "createdAt": "2026-11-24T08:31:23.168913",
+    "items": [
+      {
+        "id": 22315,
+        "testId": "TC-INV-REVERT-API-001",
+        "title": "A 10→15, B 5→0 (removed), C 7→7, D 0→3; rollback точних залишків/партій/історії та control",
+        "status": "FAIL",
+        "actualResult": "Expecting value to be true but was false",
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-INV-REVERT-API-001",
+        "executedAt": "2026-11-24T08:31:23.23355"
+      }
+    ]
+  }
+}

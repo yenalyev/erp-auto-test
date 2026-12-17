@@ -1,0 +1,45 @@
+{
+  "remoteRunId": "nsp-adjacent-ui-20261029",
+  "runName": "nsp-adjacent-ui-20261029",
+  "buildName": "CPMA-1066",
+  "environment": "dev",
+  "suite": "non-series-transfer",
+  "featureId": 32,
+  "results": [
+    {
+      "testCaseId": "TC-NSP-ADJ-UI-003",
+      "status": "FAIL",
+      "durationMs": 23092,
+      "executedAt": "2026-10-29T10:52:44",
+      "errorMessage": "Fixture setup critical failure: Create storage (status=503, body=no available server, request=Request method: POST Request URI: https://dev.cukerochka.sbs/server/api/v1/storages Proxy: <none> Request params: <none> Query params: <none> Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=application/json Cookies: <redacted> Multiparts: <none> Body: { \"name\": \"nsp-transfer-81db58dd-1e57-4345-bae1-f2ea982491bf-b--loc_1793263986987_T1\", \"alias\": null, \"parentId\": null, \"kind\": \"LOCATION\", \"features\": [ \"RELOCATIONS\", \"PRODUCE\" ], \"milUnitType\": null, \"milUnitNumber\": null, \"relation\": \"INTERNAL\", \"identifierNumber\": null, \"accessMode\": \"FULL_ACCESS\", \"nameForInvoices\": null, \"orderHub\": false, \"productionGroup\": false })"
+    },
+    {
+      "testCaseId": "TC-NSP-ADJ-UI-001",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "executedAt": "2026-10-29T10:53:10",
+      "errorMessage": "[Cleanup nsp-transfer-81db58dd-1e57-4345-bae1-f2ea982491bf] \nExpecting empty but was: [\"java.lang.RuntimeException: Fixture setup critical failure: Get storage by id 6346 (status=503, body=no available server, request=Request method: GET Request URI: https://dev.cukerochka.sbs/server/api/v1/storages/6346 Proxy: <none> Request params: <none> Query params: <none> Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=application/json Cookies: <redacted> Multiparts: <none> Body: <none>)\"]"
+    },
+    {
+      "testCaseId": "TC-NSP-MOVE-UI-001",
+      "status": "SKIPPED",
+      "durationMs": 1,
+      "executedAt": "2026-10-29T10:53:11",
+      "errorMessage": "[Cleanup nsp-transfer-81db58dd-1e57-4345-bae1-f2ea982491bf] \nExpecting empty but was: [\"java.lang.RuntimeException: Fixture setup critical failure: Get storage by id 6346 (status=503, body=no available server, request=Request method: GET Request URI: https://dev.cukerochka.sbs/server/api/v1/storages/6346 Proxy: <none> Request params: <none> Query params: <none> Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=application/json Cookies: <redacted> Multiparts: <none> Body: <none>)\"]"
+    },
+    {
+      "testCaseId": "TC-NSP-MOVE-UI-002",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "executedAt": "2026-10-29T10:53:11",
+      "errorMessage": "[Cleanup nsp-transfer-81db58dd-1e57-4345-bae1-f2ea982491bf] \nExpecting empty but was: [\"java.lang.RuntimeException: Fixture setup critical failure: Get storage by id 6346 (status=503, body=no available server, request=Request method: GET Request URI: https://dev.cukerochka.sbs/server/api/v1/storages/6346 Proxy: <none> Request params: <none> Query params: <none> Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=application/json Cookies: <redacted> Multiparts: <none> Body: <none>)\"]"
+    },
+    {
+      "testCaseId": "TC-NSP-ADJ-UI-002",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "executedAt": "2026-10-29T10:53:12",
+      "errorMessage": "[Cleanup nsp-transfer-81db58dd-1e57-4345-bae1-f2ea982491bf] \nExpecting empty but was: [\"java.lang.RuntimeException: Fixture setup critical failure: Get storage by id 6346 (status=503, body=no available server, request=Request method: GET Request URI: https://dev.cukerochka.sbs/server/api/v1/storages/6346 Proxy: <none> Request params: <none> Query params: <none> Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=application/json Cookies: <redacted> Multiparts: <none> Body: <none>)\"]"
+    }
+  ]
+}

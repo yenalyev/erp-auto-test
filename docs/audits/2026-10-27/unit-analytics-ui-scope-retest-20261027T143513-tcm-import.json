@@ -1,0 +1,39 @@
+{
+  "projectId": 1,
+  "featureId": 93,
+  "environment": "dev",
+  "suite": "unit-analytics-ui-regression",
+  "remoteRunId": "unit-analytics-ui-scope-retest-20261027T143513",
+  "runName": "Unit analytics ui-scope-retest — dev — 2026-10-27 14:35:13 Kyiv",
+  "buildName": "Actual TestNG results; cleanup verified",
+  "results": [
+    {
+      "testCaseId": "TC-UI-UA-001",
+      "status": "PASS",
+      "durationMs": 64527,
+      "executedAt": "2026-10-27T14:35:14",
+      "errorMessage": "ERP dev; isolated non-admin analytics reader with unit-analytics.read GLOBAL and one owner SUBTREE. Actual TestNG status=PASS.  Evidence: docs/audits/2026-10-27/unit-analytics-ui-scope-retest-20261027T143513-results.json"
+    },
+    {
+      "testCaseId": "TC-UI-UA-002",
+      "status": "PASS",
+      "durationMs": 45880,
+      "executedAt": "2026-10-27T14:36:19",
+      "errorMessage": "ERP dev; isolated non-admin analytics reader with unit-analytics.read GLOBAL and one owner SUBTREE. Actual TestNG status=PASS.  Evidence: docs/audits/2026-10-27/unit-analytics-ui-scope-retest-20261027T143513-results.json"
+    },
+    {
+      "testCaseId": "TC-UI-UA-003",
+      "status": "PASS",
+      "durationMs": 37916,
+      "executedAt": "2026-10-27T14:37:05",
+      "errorMessage": "ERP dev; isolated non-admin analytics reader with unit-analytics.read GLOBAL and one owner SUBTREE. Actual TestNG status=PASS.  Evidence: docs/audits/2026-10-27/unit-analytics-ui-scope-retest-20261027T143513-results.json"
+    },
+    {
+      "testCaseId": "TC-UI-UA-004",
+      "status": "PASS",
+      "durationMs": 2832,
+      "executedAt": "2026-10-27T14:37:44",
+      "errorMessage": "ERP dev; isolated non-admin analytics reader with unit-analytics.read GLOBAL and one owner SUBTREE. Actual TestNG status=PASS.  Evidence: docs/audits/2026-10-27/unit-analytics-ui-scope-retest-20261027T143513-results.json"
+    }
+  ]
+}

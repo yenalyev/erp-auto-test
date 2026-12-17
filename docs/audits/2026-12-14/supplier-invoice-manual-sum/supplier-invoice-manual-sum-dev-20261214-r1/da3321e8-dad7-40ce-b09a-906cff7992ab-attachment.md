@@ -1,0 +1,5 @@
+# SUPPLIER_INVOICE_GET
+
+```
+{"id":110,"supplier":{"id":16284,"name":"invoice-import-control-loc_1797262367748_T1"},"number":"IPc96748dea111-sum-control","documentDate":"2026-12-14","status":"DRAFT","comment":null,"services":[{"id":16285,"name":"IPc96748dea111-service-loc_1797262372689_T1"}],"lines":[{"id":126,"position":0,"kind":"RESOURCE","resourceId":18010,"equipmentModelId":null,"itemName":"IPc96748dea111 Alpha","unit":"шт","accResourceId":null,"amount":1.00000,"unitPrice":null,"nomenclatureCode":null,"documentUnit":null,"grade":null,"sum":null,"manualSum":null,"matched":0,"matches":[],"units":[]}],"files":[{"id":48,"name":"invoice.png","contentType":"image/png","createdAt":"2026-12-14T15:32:53.056504Z","createdBy":"vector"}],"declared":1.00000,"matched":0,"unit":"шт","awaitingGoods":false,"closedAt":null,"closedBy":null,"cancelledAt":null,"cancelledBy":null,"createdAt":"2026-12-14T15:32:53.048974Z","createdBy":"vector","version":1,"operations":["EDIT","IDENTIFY","DELETE","ENTER","MATCH","CANCEL"],"closeBlockedBy":"FORBIDDEN","reopened":false,"sourceReceipt":null,"review":{"ready":false,"attention":[],"incompleteKits":[]}}
+```

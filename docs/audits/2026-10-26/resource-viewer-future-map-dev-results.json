@@ -1,0 +1,1086 @@
+{
+  "environment": "dev",
+  "url": "https://dev.cukerochka.sbs",
+  "date": "2026-10-26",
+  "timezone": "Europe/Kyiv",
+  "verdict": "Reported future-tech-map defect passes both specified scenarios. TC-RVW-BOM-031 fails for a same-day tech map, but its three-days-earlier variant passes in the follow-up.",
+  "summary": {
+    "passed": 5,
+    "failed": 1,
+    "skipped": 0,
+    "configurationFailures": 0
+  },
+  "tests": [
+    {
+      "testCaseId": "TC-RVW-BOM-001",
+      "method": "com.erp.tests.functional.resource_viewer.ResourceViewerBomApiTest.testDirectIssueOfTrackedResource",
+      "status": "passed",
+      "durationMs": 4317,
+      "error": null
+    },
+    {
+      "testCaseId": "TC-RVW-BOM-002",
+      "method": "com.erp.tests.functional.resource_viewer.ResourceViewerBomApiTest.testSelfProducedProductWithTrackedComponent",
+      "status": "passed",
+      "durationMs": 5747,
+      "error": null
+    },
+    {
+      "testCaseId": "TC-RVW-BOM-003",
+      "method": "com.erp.tests.functional.resource_viewer.ResourceViewerBomApiTest.testExternalFinishedGoodRemainsAtomic",
+      "status": "passed",
+      "durationMs": 6581,
+      "error": null
+    },
+    {
+      "testCaseId": "TC-RVW-BOM-031",
+      "method": "com.erp.tests.functional.resource_viewer.ResourceViewerBomApiTest.testInventoryCreatedProductFallsBackToHistoricalTechMap",
+      "status": "failed",
+      "durationMs": 5014,
+      "error": "[sum for resourceId=5674] \r\nExpecting actual:\r\n  0.0\r\nto be close to:\r\n  8.0\r\nby less than 0.001 but difference was 8.0.\r\n(a difference of exactly 0.001 being considered valid)"
+    },
+    {
+      "testCaseId": "TC-RVW-BOM-035",
+      "method": "com.erp.tests.functional.resource_viewer.ResourceViewerBomApiTest.testMovementBeforeFirstTechMapRemainsAtomic",
+      "status": "passed",
+      "durationMs": 6403,
+      "error": null
+    },
+    {
+      "testCaseId": "TC-RVW-BOM-036",
+      "method": "com.erp.tests.functional.resource_viewer.ResourceViewerBomApiTest.testExternalBatchMovedBeforeFirstTechMapRemainsAtomic",
+      "status": "passed",
+      "durationMs": 4245,
+      "error": null
+    }
+  ],
+  "verification": {
+    "scope": "API Resource Viewer journal and sums; UI not exercised",
+    "databaseEnabled": false,
+    "movementDate": "2026-10-25",
+    "firstTechMapDate": "2026-10-26",
+    "cacheBypass": "Different end date before/after map creation: 2026-10-27 then 2026-10-28",
+    "mainCases": [
+      {
+        "testCaseId": "TC-RVW-BOM-035",
+        "evidence": {
+          "TC-RVW-BOM-035 — before future map": {
+            "root": {
+              "content": [
+                {
+                  "relocationId": 25981,
+                  "sender": {
+                    "id": 5046,
+                    "name": "tsuk-production--loc_1793017116002_T1",
+                    "notes": null
+                  },
+                  "recipient": {
+                    "id": 5047,
+                    "name": "battalion--loc_1793017116647_T1",
+                    "notes": null
+                  },
+                  "date": [
+                    2026,
+                    10,
+                    25
+                  ],
+                  "state": "CREATED",
+                  "amount": 5.0,
+                  "product": {
+                    "id": 5677,
+                    "name": "RVW-P-PRE-TM-1793017139371_1793017139698_T1",
+                    "notes": null
+                  },
+                  "unit": "шт",
+                  "isProduct": false,
+                  "ingredients": [
+                    {
+                      "resourceId": 5677,
+                      "name": "RVW-P-PRE-TM-1793017139371_1793017139698_T1",
+                      "usage": 1,
+                      "totallyUsage": 5.0,
+                      "unit": "шт",
+                      "groupedFrom": []
+                    }
+                  ],
+                  "invoiceNumber": null,
+                  "hasInvoice": false
+                }
+              ],
+              "page": {
+                "size": 9999,
+                "number": 0,
+                "totalElements": 1,
+                "totalPages": 1
+              },
+              "sums": [
+                {
+                  "resourceId": 5677,
+                  "resourceName": "RVW-P-PRE-TM-1793017139371_1793017139698_T1",
+                  "shortName": "шт",
+                  "amount": 5.0,
+                  "groupedFrom": []
+                }
+              ]
+            },
+            "components": {
+              "content": [],
+              "page": {
+                "size": 9999,
+                "number": 0,
+                "totalElements": 0,
+                "totalPages": 0
+              },
+              "sums": [
+                {
+                  "resourceId": 5676,
+                  "resourceName": "RVW-ALC-PRE-TM-1793017139371_1793017139371_T1",
+                  "shortName": "шт",
+                  "amount": 0,
+                  "groupedFrom": []
+                }
+              ]
+            },
+            "relocation": {
+              "id": 25981,
+              "type": "RESOURCE",
+              "state": "CREATED",
+              "description": "Для дітей & Садові інструменти",
+              "invoiceNumber": null,
+              "items": [
+                {
+                  "resource": {
+                    "id": 5677,
+                    "name": "RVW-P-PRE-TM-1793017139371_1793017139698_T1",
+                    "active": true,
+                    "unit": {
+                      "id": 1,
+                      "name": "штуки",
+                      "shortName": "шт"
+                    },
+                    "category": {
+                      "id": 1,
+                      "name": "Ресурс",
+                      "notes": null
+                    },
+                    "imagePath": null
+                  },
+                  "amount": 5.0,
+                  "batches": [
+                    {
+                      "id": 48931,
+                      "amount": 5.0,
+                      "batchUuid": "2fcefadf-8b62-44b3-a498-1031ef423249",
+                      "batchNumber": "Партія невідомого походження",
+                      "isProduced": false,
+                      "paidAmount": null,
+                      "accResourceId": null
+                    }
+                  ]
+                }
+              ],
+              "equipmentItems": [],
+              "sender": {
+                "id": 5046,
+                "name": "tsuk-production--loc_1793017116002_T1",
+                "notes": null
+              },
+              "recipient": {
+                "id": 5047,
+                "name": "battalion--loc_1793017116647_T1",
+                "notes": null
+              },
+              "date": [
+                2026,
+                10,
+                25
+              ],
+              "receivedAt": null,
+              "canGenerateInvoice": true,
+              "hasExternalInvoicePhoto": null,
+              "isPaidByCash": null,
+              "paidAmount": null,
+              "sendingPersonName": null,
+              "sendingPersonRank": null,
+              "receivingPersonName": null,
+              "receivingPersonRank": null,
+              "createdAt": 1793017141.6804736,
+              "orderId": null,
+              "version": 0
+            }
+          },
+          "TC-RVW-BOM-035 — map created after movement": {
+            "map": {
+              "id": 2656,
+              "name": "RVW-BOM-AFTER-MOVE-1793017144191",
+              "type": "PRODUCTION",
+              "version": 1,
+              "groupId": "d4d6a25e-bb1e-4148-8faf-8c918fec3af5",
+              "dateTime": 1793017143.47596,
+              "storages": [
+                {
+                  "id": 5046,
+                  "name": "tsuk-production--loc_1793017116002_T1",
+                  "notes": null
+                }
+              ],
+              "input": [
+                {
+                  "resource": {
+                    "id": 5676,
+                    "name": "RVW-ALC-PRE-TM-1793017139371_1793017139371_T1",
+                    "active": null,
+                    "unit": {
+                      "id": 1,
+                      "name": "штуки",
+                      "shortName": "шт"
+                    },
+                    "category": null,
+                    "imagePath": null
+                  },
+                  "amount": 2.0,
+                  "totalAmount": null
+                }
+              ],
+              "output": [
+                {
+                  "resource": {
+                    "id": 5677,
+                    "name": "RVW-P-PRE-TM-1793017139371_1793017139698_T1",
+                    "active": null,
+                    "unit": {
+                      "id": 1,
+                      "name": "штуки",
+                      "shortName": "шт"
+                    },
+                    "category": null,
+                    "imagePath": null
+                  },
+                  "amount": 1.0,
+                  "totalAmount": null
+                }
+              ],
+              "groups": []
+            },
+            "relocation": {
+              "id": 25981,
+              "type": "RESOURCE",
+              "state": "CREATED",
+              "description": "Для дітей & Садові інструменти",
+              "invoiceNumber": null,
+              "items": [
+                {
+                  "resource": {
+                    "id": 5677,
+                    "name": "RVW-P-PRE-TM-1793017139371_1793017139698_T1",
+                    "active": true,
+                    "unit": {
+                      "id": 1,
+                      "name": "штуки",
+                      "shortName": "шт"
+                    },
+                    "category": {
+                      "id": 1,
+                      "name": "Ресурс",
+                      "notes": null
+                    },
+                    "imagePath": null
+                  },
+                  "amount": 5.0,
+                  "batches": [
+                    {
+                      "id": 48931,
+                      "amount": 5.0,
+                      "batchUuid": "2fcefadf-8b62-44b3-a498-1031ef423249",
+                      "batchNumber": "Партія невідомого походження",
+                      "isProduced": false,
+                      "paidAmount": null,
+                      "accResourceId": null
+                    }
+                  ]
+                }
+              ],
+              "equipmentItems": [],
+              "sender": {
+                "id": 5046,
+                "name": "tsuk-production--loc_1793017116002_T1",
+                "notes": null
+              },
+              "recipient": {
+                "id": 5047,
+                "name": "battalion--loc_1793017116647_T1",
+                "notes": null
+              },
+              "date": [
+                2026,
+                10,
+                25
+              ],
+              "receivedAt": null,
+              "canGenerateInvoice": true,
+              "hasExternalInvoicePhoto": null,
+              "isPaidByCash": null,
+              "paidAmount": null,
+              "sendingPersonName": null,
+              "sendingPersonRank": null,
+              "receivingPersonName": null,
+              "receivingPersonRank": null,
+              "createdAt": 1793017141.6804736,
+              "orderId": null,
+              "version": 0
+            }
+          },
+          "TC-RVW-BOM-035 — after future map": {
+            "root": {
+              "content": [
+                {
+                  "relocationId": 25981,
+                  "sender": {
+                    "id": 5046,
+                    "name": "tsuk-production--loc_1793017116002_T1",
+                    "notes": null
+                  },
+                  "recipient": {
+                    "id": 5047,
+                    "name": "battalion--loc_1793017116647_T1",
+                    "notes": null
+                  },
+                  "date": [
+                    2026,
+                    10,
+                    25
+                  ],
+                  "state": "CREATED",
+                  "amount": 5.0,
+                  "product": {
+                    "id": 5677,
+                    "name": "RVW-P-PRE-TM-1793017139371_1793017139698_T1",
+                    "notes": null
+                  },
+                  "unit": "шт",
+                  "isProduct": false,
+                  "ingredients": [
+                    {
+                      "resourceId": 5677,
+                      "name": "RVW-P-PRE-TM-1793017139371_1793017139698_T1",
+                      "usage": 1,
+                      "totallyUsage": 5.0,
+                      "unit": "шт",
+                      "groupedFrom": []
+                    }
+                  ],
+                  "invoiceNumber": null,
+                  "hasInvoice": false
+                }
+              ],
+              "page": {
+                "size": 9999,
+                "number": 0,
+                "totalElements": 1,
+                "totalPages": 1
+              },
+              "sums": [
+                {
+                  "resourceId": 5677,
+                  "resourceName": "RVW-P-PRE-TM-1793017139371_1793017139698_T1",
+                  "shortName": "шт",
+                  "amount": 5.0,
+                  "groupedFrom": []
+                }
+              ]
+            },
+            "components": {
+              "content": [],
+              "page": {
+                "size": 9999,
+                "number": 0,
+                "totalElements": 0,
+                "totalPages": 0
+              },
+              "sums": [
+                {
+                  "resourceId": 5676,
+                  "resourceName": "RVW-ALC-PRE-TM-1793017139371_1793017139371_T1",
+                  "shortName": "шт",
+                  "amount": 0,
+                  "groupedFrom": []
+                }
+              ]
+            },
+            "relocation": {
+              "id": 25981,
+              "type": "RESOURCE",
+              "state": "CREATED",
+              "description": "Для дітей & Садові інструменти",
+              "invoiceNumber": null,
+              "items": [
+                {
+                  "resource": {
+                    "id": 5677,
+                    "name": "RVW-P-PRE-TM-1793017139371_1793017139698_T1",
+                    "active": true,
+                    "unit": {
+                      "id": 1,
+                      "name": "штуки",
+                      "shortName": "шт"
+                    },
+                    "category": {
+                      "id": 1,
+                      "name": "Ресурс",
+                      "notes": null
+                    },
+                    "imagePath": null
+                  },
+                  "amount": 5.0,
+                  "batches": [
+                    {
+                      "id": 48931,
+                      "amount": 5.0,
+                      "batchUuid": "2fcefadf-8b62-44b3-a498-1031ef423249",
+                      "batchNumber": "Партія невідомого походження",
+                      "isProduced": false,
+                      "paidAmount": null,
+                      "accResourceId": null
+                    }
+                  ]
+                }
+              ],
+              "equipmentItems": [],
+              "sender": {
+                "id": 5046,
+                "name": "tsuk-production--loc_1793017116002_T1",
+                "notes": null
+              },
+              "recipient": {
+                "id": 5047,
+                "name": "battalion--loc_1793017116647_T1",
+                "notes": null
+              },
+              "date": [
+                2026,
+                10,
+                25
+              ],
+              "receivedAt": null,
+              "canGenerateInvoice": true,
+              "hasExternalInvoicePhoto": null,
+              "isPaidByCash": null,
+              "paidAmount": null,
+              "sendingPersonName": null,
+              "sendingPersonRank": null,
+              "receivingPersonName": null,
+              "receivingPersonRank": null,
+              "createdAt": 1793017141.6804736,
+              "orderId": null,
+              "version": 0
+            }
+          }
+        }
+      },
+      {
+        "testCaseId": "TC-RVW-BOM-036",
+        "evidence": {
+          "TC-RVW-BOM-036 — before future map": {
+            "root": {
+              "content": [
+                {
+                  "relocationId": 25983,
+                  "sender": {
+                    "id": 5046,
+                    "name": "tsuk-production--loc_1793017116002_T1",
+                    "notes": null
+                  },
+                  "recipient": {
+                    "id": 5047,
+                    "name": "battalion--loc_1793017116647_T1",
+                    "notes": null
+                  },
+                  "date": [
+                    2026,
+                    10,
+                    25
+                  ],
+                  "state": "CREATED",
+                  "amount": 5.0,
+                  "product": {
+                    "id": 5679,
+                    "name": "RVW-P-EXT-PRE-TM-1793017145787_1793017146111_T1",
+                    "notes": null
+                  },
+                  "unit": "шт",
+                  "isProduct": false,
+                  "ingredients": [
+                    {
+                      "resourceId": 5679,
+                      "name": "RVW-P-EXT-PRE-TM-1793017145787_1793017146111_T1",
+                      "usage": 1,
+                      "totallyUsage": 5.0,
+                      "unit": "шт",
+                      "groupedFrom": []
+                    }
+                  ],
+                  "invoiceNumber": null,
+                  "hasInvoice": false
+                }
+              ],
+              "page": {
+                "size": 9999,
+                "number": 0,
+                "totalElements": 1,
+                "totalPages": 1
+              },
+              "sums": [
+                {
+                  "resourceId": 5679,
+                  "resourceName": "RVW-P-EXT-PRE-TM-1793017145787_1793017146111_T1",
+                  "shortName": "шт",
+                  "amount": 5.0,
+                  "groupedFrom": []
+                }
+              ]
+            },
+            "components": {
+              "content": [],
+              "page": {
+                "size": 9999,
+                "number": 0,
+                "totalElements": 0,
+                "totalPages": 0
+              },
+              "sums": [
+                {
+                  "resourceId": 5678,
+                  "resourceName": "RVW-ALC-EXT-PRE-TM-1793017145787_1793017145787_T1",
+                  "shortName": "шт",
+                  "amount": 0,
+                  "groupedFrom": []
+                }
+              ]
+            },
+            "relocation": {
+              "id": 25983,
+              "type": "RESOURCE",
+              "state": "CREATED",
+              "description": "erp-auto-test send with batch",
+              "invoiceNumber": null,
+              "items": [
+                {
+                  "resource": {
+                    "id": 5679,
+                    "name": "RVW-P-EXT-PRE-TM-1793017145787_1793017146111_T1",
+                    "active": true,
+                    "unit": {
+                      "id": 1,
+                      "name": "штуки",
+                      "shortName": "шт"
+                    },
+                    "category": {
+                      "id": 1,
+                      "name": "Ресурс",
+                      "notes": null
+                    },
+                    "imagePath": null
+                  },
+                  "amount": 5.0,
+                  "batches": [
+                    {
+                      "id": 48933,
+                      "amount": 5.0,
+                      "batchUuid": "76a87418-f163-4752-baa9-20d6f886f7da",
+                      "batchNumber": "EXT-PRE-TM-1793017145787",
+                      "isProduced": false,
+                      "paidAmount": null,
+                      "accResourceId": null
+                    }
+                  ]
+                }
+              ],
+              "equipmentItems": [],
+              "sender": {
+                "id": 5046,
+                "name": "tsuk-production--loc_1793017116002_T1",
+                "notes": null
+              },
+              "recipient": {
+                "id": 5047,
+                "name": "battalion--loc_1793017116647_T1",
+                "notes": null
+              },
+              "date": [
+                2026,
+                10,
+                25
+              ],
+              "receivedAt": null,
+              "canGenerateInvoice": true,
+              "hasExternalInvoicePhoto": null,
+              "isPaidByCash": null,
+              "paidAmount": null,
+              "sendingPersonName": null,
+              "sendingPersonRank": null,
+              "receivingPersonName": null,
+              "receivingPersonRank": null,
+              "createdAt": 1793017146.2436152,
+              "orderId": null,
+              "version": 0
+            }
+          },
+          "TC-RVW-BOM-036 — map created after movement": {
+            "map": {
+              "id": 2657,
+              "name": "RVW-BOM-EXT-AFTER-MOVE-1793017148535",
+              "type": "PRODUCTION",
+              "version": 1,
+              "groupId": "885321fc-df34-4f2b-a07d-1719caf0e042",
+              "dateTime": 1793017147.836172,
+              "storages": [
+                {
+                  "id": 5046,
+                  "name": "tsuk-production--loc_1793017116002_T1",
+                  "notes": null
+                }
+              ],
+              "input": [
+                {
+                  "resource": {
+                    "id": 5678,
+                    "name": "RVW-ALC-EXT-PRE-TM-1793017145787_1793017145787_T1",
+                    "active": null,
+                    "unit": {
+                      "id": 1,
+                      "name": "штуки",
+                      "shortName": "шт"
+                    },
+                    "category": null,
+                    "imagePath": null
+                  },
+                  "amount": 2.0,
+                  "totalAmount": null
+                }
+              ],
+              "output": [
+                {
+                  "resource": {
+                    "id": 5679,
+                    "name": "RVW-P-EXT-PRE-TM-1793017145787_1793017146111_T1",
+                    "active": null,
+                    "unit": {
+                      "id": 1,
+                      "name": "штуки",
+                      "shortName": "шт"
+                    },
+                    "category": null,
+                    "imagePath": null
+                  },
+                  "amount": 1.0,
+                  "totalAmount": null
+                }
+              ],
+              "groups": []
+            },
+            "relocation": {
+              "id": 25983,
+              "type": "RESOURCE",
+              "state": "CREATED",
+              "description": "erp-auto-test send with batch",
+              "invoiceNumber": null,
+              "items": [
+                {
+                  "resource": {
+                    "id": 5679,
+                    "name": "RVW-P-EXT-PRE-TM-1793017145787_1793017146111_T1",
+                    "active": true,
+                    "unit": {
+                      "id": 1,
+                      "name": "штуки",
+                      "shortName": "шт"
+                    },
+                    "category": {
+                      "id": 1,
+                      "name": "Ресурс",
+                      "notes": null
+                    },
+                    "imagePath": null
+                  },
+                  "amount": 5.0,
+                  "batches": [
+                    {
+                      "id": 48933,
+                      "amount": 5.0,
+                      "batchUuid": "76a87418-f163-4752-baa9-20d6f886f7da",
+                      "batchNumber": "EXT-PRE-TM-1793017145787",
+                      "isProduced": false,
+                      "paidAmount": null,
+                      "accResourceId": null
+                    }
+                  ]
+                }
+              ],
+              "equipmentItems": [],
+              "sender": {
+                "id": 5046,
+                "name": "tsuk-production--loc_1793017116002_T1",
+                "notes": null
+              },
+              "recipient": {
+                "id": 5047,
+                "name": "battalion--loc_1793017116647_T1",
+                "notes": null
+              },
+              "date": [
+                2026,
+                10,
+                25
+              ],
+              "receivedAt": null,
+              "canGenerateInvoice": true,
+              "hasExternalInvoicePhoto": null,
+              "isPaidByCash": null,
+              "paidAmount": null,
+              "sendingPersonName": null,
+              "sendingPersonRank": null,
+              "receivingPersonName": null,
+              "receivingPersonRank": null,
+              "createdAt": 1793017146.2436152,
+              "orderId": null,
+              "version": 0
+            }
+          },
+          "TC-RVW-BOM-036 — after future map": {
+            "root": {
+              "content": [
+                {
+                  "relocationId": 25983,
+                  "sender": {
+                    "id": 5046,
+                    "name": "tsuk-production--loc_1793017116002_T1",
+                    "notes": null
+                  },
+                  "recipient": {
+                    "id": 5047,
+                    "name": "battalion--loc_1793017116647_T1",
+                    "notes": null
+                  },
+                  "date": [
+                    2026,
+                    10,
+                    25
+                  ],
+                  "state": "CREATED",
+                  "amount": 5.0,
+                  "product": {
+                    "id": 5679,
+                    "name": "RVW-P-EXT-PRE-TM-1793017145787_1793017146111_T1",
+                    "notes": null
+                  },
+                  "unit": "шт",
+                  "isProduct": false,
+                  "ingredients": [
+                    {
+                      "resourceId": 5679,
+                      "name": "RVW-P-EXT-PRE-TM-1793017145787_1793017146111_T1",
+                      "usage": 1,
+                      "totallyUsage": 5.0,
+                      "unit": "шт",
+                      "groupedFrom": []
+                    }
+                  ],
+                  "invoiceNumber": null,
+                  "hasInvoice": false
+                }
+              ],
+              "page": {
+                "size": 9999,
+                "number": 0,
+                "totalElements": 1,
+                "totalPages": 1
+              },
+              "sums": [
+                {
+                  "resourceId": 5679,
+                  "resourceName": "RVW-P-EXT-PRE-TM-1793017145787_1793017146111_T1",
+                  "shortName": "шт",
+                  "amount": 5.0,
+                  "groupedFrom": []
+                }
+              ]
+            },
+            "components": {
+              "content": [],
+              "page": {
+                "size": 9999,
+                "number": 0,
+                "totalElements": 0,
+                "totalPages": 0
+              },
+              "sums": [
+                {
+                  "resourceId": 5678,
+                  "resourceName": "RVW-ALC-EXT-PRE-TM-1793017145787_1793017145787_T1",
+                  "shortName": "шт",
+                  "amount": 0,
+                  "groupedFrom": []
+                }
+              ]
+            },
+            "relocation": {
+              "id": 25983,
+              "type": "RESOURCE",
+              "state": "CREATED",
+              "description": "erp-auto-test send with batch",
+              "invoiceNumber": null,
+              "items": [
+                {
+                  "resource": {
+                    "id": 5679,
+                    "name": "RVW-P-EXT-PRE-TM-1793017145787_1793017146111_T1",
+                    "active": true,
+                    "unit": {
+                      "id": 1,
+                      "name": "штуки",
+                      "shortName": "шт"
+                    },
+                    "category": {
+                      "id": 1,
+                      "name": "Ресурс",
+                      "notes": null
+                    },
+                    "imagePath": null
+                  },
+                  "amount": 5.0,
+                  "batches": [
+                    {
+                      "id": 48933,
+                      "amount": 5.0,
+                      "batchUuid": "76a87418-f163-4752-baa9-20d6f886f7da",
+                      "batchNumber": "EXT-PRE-TM-1793017145787",
+                      "isProduced": false,
+                      "paidAmount": null,
+                      "accResourceId": null
+                    }
+                  ]
+                }
+              ],
+              "equipmentItems": [],
+              "sender": {
+                "id": 5046,
+                "name": "tsuk-production--loc_1793017116002_T1",
+                "notes": null
+              },
+              "recipient": {
+                "id": 5047,
+                "name": "battalion--loc_1793017116647_T1",
+                "notes": null
+              },
+              "date": [
+                2026,
+                10,
+                25
+              ],
+              "receivedAt": null,
+              "canGenerateInvoice": true,
+              "hasExternalInvoicePhoto": null,
+              "isPaidByCash": null,
+              "paidAmount": null,
+              "sendingPersonName": null,
+              "sendingPersonRank": null,
+              "receivingPersonName": null,
+              "receivingPersonRank": null,
+              "createdAt": 1793017146.2436152,
+              "orderId": null,
+              "version": 0
+            }
+          }
+        }
+      }
+    ]
+  },
+  "failedControl": {
+    "testCaseId": "TC-RVW-BOM-031",
+    "description": "Inventory-created stock issued after the recipe was created on the same calendar day",
+    "expectedComponentSum": 8,
+    "actualComponentSum": 0,
+    "techMap": {
+      "id": 2655,
+      "name": "RVW-BOM-NB-1793017134998",
+      "type": "PRODUCTION",
+      "version": 1,
+      "groupId": "92170d3a-db8e-4aa6-8352-6d92367ad7f9",
+      "dateTime": "2026-10-26T12:18:54.246256Z",
+      "storages": [
+        {
+          "id": 5046,
+          "name": "tsuk-production--loc_1793017116002_T1",
+          "notes": null
+        }
+      ],
+      "input": [
+        {
+          "resource": {
+            "active": null,
+            "assetCategory": "REGULAR",
+            "category": null,
+            "id": 5674,
+            "imagePath": null,
+            "name": "RVW-ALC-NB-1793017134341_1793017134341_T1",
+            "notes": null,
+            "properties": null,
+            "resourceFaitaAlias": null,
+            "unit": {
+              "id": 1,
+              "name": "штуки",
+              "shortName": "шт",
+              "active": true
+            },
+            "updatedAt": null
+          },
+          "amount": 2.0,
+          "totalAmount": null
+        }
+      ],
+      "output": [
+        {
+          "resource": {
+            "active": null,
+            "assetCategory": "REGULAR",
+            "category": null,
+            "id": 5675,
+            "imagePath": null,
+            "name": "RVW-P-NB-1793017134341_1793017134673_T1",
+            "notes": null,
+            "properties": null,
+            "resourceFaitaAlias": null,
+            "unit": {
+              "id": 1,
+              "name": "штуки",
+              "shortName": "шт",
+              "active": true
+            },
+            "updatedAt": null
+          },
+          "amount": 1.0,
+          "totalAmount": null
+        }
+      ],
+      "groups": [],
+      "attachments": []
+    },
+    "relocation": {
+      "id": 25980,
+      "version": 0,
+      "type": "RESOURCE",
+      "state": "CREATED",
+      "description": "Для автомобілів",
+      "invoiceNumber": null,
+      "items": [
+        {
+          "resource": {
+            "active": true,
+            "assetCategory": "REGULAR",
+            "category": {
+              "id": 1,
+              "name": "Ресурс"
+            },
+            "id": 5675,
+            "imagePath": null,
+            "name": "RVW-P-NB-1793017134341_1793017134673_T1",
+            "notes": null,
+            "properties": null,
+            "resourceFaitaAlias": null,
+            "unit": {
+              "id": 1,
+              "name": "штуки",
+              "shortName": "шт",
+              "active": true
+            },
+            "updatedAt": null
+          },
+          "amount": 4.0,
+          "batches": [
+            {
+              "id": 48930,
+              "amount": 4.0,
+              "batchUuid": "b97a4322-b01e-4f9c-b8c9-2df82b4f07df",
+              "batchNumber": "Партія невідомого походження",
+              "isProduced": false,
+              "paidAmount": null,
+              "accResourceId": null
+            }
+          ]
+        }
+      ],
+      "equipmentItems": [],
+      "sender": {
+        "id": 5046,
+        "name": "tsuk-production--loc_1793017116002_T1",
+        "kind": "LOCATION",
+        "features": [
+          "PRODUCE",
+          "EQUIPMENT",
+          "RELOCATIONS"
+        ],
+        "parentId": 2151
+      },
+      "recipient": {
+        "id": 5047,
+        "name": "battalion--loc_1793017116647_T1",
+        "kind": "LOCATION",
+        "features": [
+          "ORDERS",
+          "RELOCATIONS"
+        ],
+        "parentId": 156
+      },
+      "orderId": null,
+      "parcelId": null,
+      "relocationTaskId": null,
+      "relocationTaskOrderId": null,
+      "date": "2026-10-26",
+      "receivedAt": null,
+      "canGenerateInvoice": true,
+      "hasExternalInvoicePhoto": null,
+      "isPaidByCash": null,
+      "paidAmount": null,
+      "sendingPersonName": null,
+      "sendingPersonRank": null,
+      "receivingPersonName": null,
+      "receivingPersonRank": null,
+      "sendName": null,
+      "receiveName": null,
+      "files": [],
+      "createdAt": "2026-10-26T12:18:57.300398340Z",
+      "updatedAt": "2026-10-26T12:18:57.300398340Z"
+    },
+    "viewer": {
+      "content": [],
+      "page": {
+        "number": 0,
+        "size": 9999,
+        "totalElements": 0,
+        "totalPages": 0
+      },
+      "sums": [
+        {
+          "amount": 0,
+          "groupedFrom": [],
+          "resourceId": 5674,
+          "resourceName": "RVW-ALC-NB-1793017134341_1793017134341_T1",
+          "shortName": "шт"
+        }
+      ]
+    },
+    "note": "Cause is not established. Recipe dateTime precedes relocation createdAt. Positive fallback previously passed in the 2026-10-22 diagnosis."
+  },
+  "cleanup": "Class teardown completed: created tech maps deactivated, mode restored, isolated locations archived, RESOURCE_VIEWER grant revoked and actor deactivated; no configuration failures",
+  "initialSandboxAttempt": "Skipped all six tests due to ERR_NAME_NOT_RESOLVED before test execution; rerun outside sandbox completed actual scenarios",
+  "log": "C:\\Users\\gigam\\IdeaProjects\\erp-auto-test\\target\\resource-viewer-future-map-recheck-20261026\\maven-retry.log",
+  "allure": "C:\\Users\\gigam\\IdeaProjects\\erp-auto-test\\target\\resource-viewer-future-map-recheck-20261026\\allure-retry",
+  "earlierMapFollowUp": {
+    "status": "PASS",
+    "techMapDate": "2026-10-23",
+    "inventoryAndMovementDate": "2026-10-26",
+    "expectedComponentSum": 8,
+    "actualComponentSum": 8,
+    "report": "C:\\Users\\gigam\\IdeaProjects\\erp-auto-test\\docs\\audits\\2026-10-26\\resource-viewer-inventory-aged-map-dev-results.json"
+  }
+}

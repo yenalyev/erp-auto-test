@@ -1,0 +1,66 @@
+{
+  "remoteRunId": "tech-map-graph-dev-20261028-01",
+  "runName": "Техкарти: граф/дерево — dev 28.10.2026",
+  "environment": "dev",
+  "suite": "tech-map-graph",
+  "featureId": 188,
+  "buildName": "Maven Java 21",
+  "results": [
+    {
+      "testCaseId": "TC-TM-GRAPH-API-003",
+      "status": "PASS",
+      "durationMs": 22004,
+      "executedAt": "2026-10-28T13:19:50",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-TM-GRAPH-API-002",
+      "status": "FAIL",
+      "durationMs": 531,
+      "executedAt": "2026-10-28T13:20:12",
+      "errorMessage": "Expecting ArrayList:\n  [2869L]\nto contain:\n  [2866L, 2865L]\nbut could not find the following element(s):\n  [2866L, 2865L]"
+    },
+    {
+      "testCaseId": "TC-TM-GRAPH-API-001",
+      "status": "PASS",
+      "durationMs": 5499,
+      "executedAt": "2026-10-28T13:20:12",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-TM-GRAPH-API-004",
+      "status": "PASS",
+      "durationMs": 20234,
+      "executedAt": "2026-10-28T13:20:18",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-TM-GRAPH-UI-004",
+      "status": "FAIL",
+      "durationMs": 8456,
+      "executedAt": "2026-10-28T13:21:03",
+      "errorMessage": "Locator expected to have count: 5\nReceived: 3\n\nCall log:\n  - Locator.expect with timeout 5000ms\n  - waiting for locator(\"internal:attr=[data-testid=\\\"tech-map-graph-dialog\\\"]\").locator(\".react-flow__node\")\n    9 × locator resolved to 3 elements\n      - unexpected value \"3\""
+    },
+    {
+      "testCaseId": "TC-TM-GRAPH-UI-001",
+      "status": "FAIL",
+      "durationMs": 2405,
+      "executedAt": "2026-10-28T13:21:12",
+      "errorMessage": "Unexpected RegEx flag, only CASE_INSENSITIVE, DOTALL and MULTILINE are supported."
+    },
+    {
+      "testCaseId": "TC-TM-GRAPH-UI-003",
+      "status": "PASS",
+      "durationMs": 8406,
+      "executedAt": "2026-10-28T13:21:15",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-TM-GRAPH-UI-002",
+      "status": "PASS",
+      "durationMs": 6824,
+      "executedAt": "2026-10-28T13:21:24",
+      "errorMessage": null
+    }
+  ]
+}

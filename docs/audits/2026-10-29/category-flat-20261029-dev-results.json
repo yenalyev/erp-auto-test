@@ -1,0 +1,233 @@
+{
+  "runId": "category-flat-20261029-dev",
+  "tests": [
+    {
+      "method": "productionIsFlat",
+      "status": "FAIL",
+      "durationMs": 34088,
+      "startedAt": "2026-10-29T11:52:23 EET",
+      "parameters": [],
+      "error": "Error {\n  message='Timeout 30000ms exceeded.\n  name='TimeoutError\n  stack='TimeoutError: Timeout 30000ms exceeded.\n    at ProgressController.run (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-9557951445229457055\\package\\lib\\server\\progress.js:75:26)\n    at Frame.waitForSelector (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-9557951445229457055\\package\\lib\\server\\frames.js:628:23)\n    at FrameDispatcher.waitForSelector (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-9557951445229457055\\package\\lib\\server\\dispatchers\\frameDispatcher.js:107:103)\n    at FrameDispatcher._handleCommand (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-9557951445229457055\\package\\lib\\server\\dispatchers\\dispatcher.js:94:40)\n    at DispatcherConnection.dispatch (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-9557951445229457055\\package\\lib\\server\\dispatchers\\dispatcher.js:361:39)\n}\nCall log:\n-   - waiting for locator(\"[data-radix-popper-content-wrapper] [data-state='open']\").last().getByRole(AriaRole.BUTTON, new Locator.GetByRoleOptions().setName(\"flat-cat-a3097249-root\").setExact(true)) to be visible",
+      "testId": "TC-CAT-FLAT-UI-003"
+    },
+    {
+      "method": "productionSelection",
+      "status": "FAIL",
+      "durationMs": 32304,
+      "startedAt": "2026-10-29T11:52:58 EET",
+      "parameters": [],
+      "error": "Error {\n  message='Timeout 30000ms exceeded.\n  name='TimeoutError\n  stack='TimeoutError: Timeout 30000ms exceeded.\n    at ProgressController.run (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-9557951445229457055\\package\\lib\\server\\progress.js:75:26)\n    at Frame.click (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-9557951445229457055\\package\\lib\\server\\frames.js:1021:23)\n    at FrameDispatcher.click (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-9557951445229457055\\package\\lib\\server\\dispatchers\\frameDispatcher.js:159:30)\n    at FrameDispatcher._handleCommand (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-9557951445229457055\\package\\lib\\server\\dispatchers\\dispatcher.js:94:40)\n    at DispatcherConnection.dispatch (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-9557951445229457055\\package\\lib\\server\\dispatchers\\dispatcher.js:361:39)\n}\nCall log:\n-   - waiting for locator(\"[data-radix-popper-content-wrapper] [data-state='open']\").last().getByRole(AriaRole.BUTTON, new Locator.GetByRoleOptions().setName(\"flat-cat-a3097249-root\").setExact(true))",
+      "testId": "TC-CAT-FLAT-UI-007"
+    },
+    {
+      "method": "relocationSelection",
+      "status": "FAIL",
+      "durationMs": 33042,
+      "startedAt": "2026-10-29T11:53:31 EET",
+      "parameters": [
+        "\n                active\n              "
+      ],
+      "error": "Error {\n  message='Timeout 30000ms exceeded.\n  name='TimeoutError\n  stack='TimeoutError: Timeout 30000ms exceeded.\n    at ProgressController.run (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-9557951445229457055\\package\\lib\\server\\progress.js:75:26)\n    at Frame.click (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-9557951445229457055\\package\\lib\\server\\frames.js:1021:23)\n    at FrameDispatcher.click (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-9557951445229457055\\package\\lib\\server\\dispatchers\\frameDispatcher.js:159:30)\n    at FrameDispatcher._handleCommand (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-9557951445229457055\\package\\lib\\server\\dispatchers\\dispatcher.js:94:40)\n    at DispatcherConnection.dispatch (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-9557951445229457055\\package\\lib\\server\\dispatchers\\dispatcher.js:361:39)\n}\nCall log:\n-   - waiting for locator(\"[data-radix-popper-content-wrapper] [data-state='open']\").last().getByRole(AriaRole.BUTTON, new Locator.GetByRoleOptions().setName(\"flat-cat-a3097249-root\").setExact(true))",
+      "testId": "TC-CAT-FLAT-UI-008"
+    },
+    {
+      "method": "relocationSelection",
+      "status": "FAIL",
+      "durationMs": 34681,
+      "startedAt": "2026-10-29T11:54:05 EET",
+      "parameters": [
+        "\n                sent\n              "
+      ],
+      "error": "Error {\n  message='Timeout 30000ms exceeded.\n  name='TimeoutError\n  stack='TimeoutError: Timeout 30000ms exceeded.\n    at ProgressController.run (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-9557951445229457055\\package\\lib\\server\\progress.js:75:26)\n    at Frame.click (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-9557951445229457055\\package\\lib\\server\\frames.js:1021:23)\n    at FrameDispatcher.click (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-9557951445229457055\\package\\lib\\server\\dispatchers\\frameDispatcher.js:159:30)\n    at FrameDispatcher._handleCommand (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-9557951445229457055\\package\\lib\\server\\dispatchers\\dispatcher.js:94:40)\n    at DispatcherConnection.dispatch (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-9557951445229457055\\package\\lib\\server\\dispatchers\\dispatcher.js:361:39)\n}\nCall log:\n-   - waiting for locator(\"[data-radix-popper-content-wrapper] [data-state='open']\").last().getByRole(AriaRole.BUTTON, new Locator.GetByRoleOptions().setName(\"flat-cat-a3097249-root\").setExact(true))",
+      "testId": "TC-CAT-FLAT-UI-008"
+    },
+    {
+      "method": "relocationSelection",
+      "status": "FAIL",
+      "durationMs": 33234,
+      "startedAt": "2026-10-29T11:54:41 EET",
+      "parameters": [
+        "\n                received\n              "
+      ],
+      "error": "Error {\n  message='Timeout 30000ms exceeded.\n  name='TimeoutError\n  stack='TimeoutError: Timeout 30000ms exceeded.\n    at ProgressController.run (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-9557951445229457055\\package\\lib\\server\\progress.js:75:26)\n    at Frame.click (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-9557951445229457055\\package\\lib\\server\\frames.js:1021:23)\n    at FrameDispatcher.click (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-9557951445229457055\\package\\lib\\server\\dispatchers\\frameDispatcher.js:159:30)\n    at FrameDispatcher._handleCommand (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-9557951445229457055\\package\\lib\\server\\dispatchers\\dispatcher.js:94:40)\n    at DispatcherConnection.dispatch (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-9557951445229457055\\package\\lib\\server\\dispatchers\\dispatcher.js:361:39)\n}\nCall log:\n-   - waiting for locator(\"[data-radix-popper-content-wrapper] [data-state='open']\").last().getByRole(AriaRole.BUTTON, new Locator.GetByRoleOptions().setName(\"flat-cat-a3097249-root\").setExact(true))",
+      "testId": "TC-CAT-FLAT-UI-008"
+    },
+    {
+      "method": "relocationSelection",
+      "status": "FAIL",
+      "durationMs": 33062,
+      "startedAt": "2026-10-29T11:55:15 EET",
+      "parameters": [
+        "\n                lost\n              "
+      ],
+      "error": "Error {\n  message='Timeout 30000ms exceeded.\n  name='TimeoutError\n  stack='TimeoutError: Timeout 30000ms exceeded.\n    at ProgressController.run (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-9557951445229457055\\package\\lib\\server\\progress.js:75:26)\n    at Frame.click (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-9557951445229457055\\package\\lib\\server\\frames.js:1021:23)\n    at FrameDispatcher.click (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-9557951445229457055\\package\\lib\\server\\dispatchers\\frameDispatcher.js:159:30)\n    at FrameDispatcher._handleCommand (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-9557951445229457055\\package\\lib\\server\\dispatchers\\dispatcher.js:94:40)\n    at DispatcherConnection.dispatch (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-9557951445229457055\\package\\lib\\server\\dispatchers\\dispatcher.js:361:39)\n}\nCall log:\n-   - waiting for locator(\"[data-radix-popper-content-wrapper] [data-state='open']\").last().getByRole(AriaRole.BUTTON, new Locator.GetByRoleOptions().setName(\"flat-cat-a3097249-root\").setExact(true))",
+      "testId": "TC-CAT-FLAT-UI-008"
+    },
+    {
+      "method": "relocationsAreFlat",
+      "status": "FAIL",
+      "durationMs": 33550,
+      "startedAt": "2026-10-29T11:55:49 EET",
+      "parameters": [
+        "\n                active\n              "
+      ],
+      "error": "Error {\n  message='Timeout 30000ms exceeded.\n  name='TimeoutError\n  stack='TimeoutError: Timeout 30000ms exceeded.\n    at ProgressController.run (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-9557951445229457055\\package\\lib\\server\\progress.js:75:26)\n    at Frame.waitForSelector (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-9557951445229457055\\package\\lib\\server\\frames.js:628:23)\n    at FrameDispatcher.waitForSelector (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-9557951445229457055\\package\\lib\\server\\dispatchers\\frameDispatcher.js:107:103)\n    at FrameDispatcher._handleCommand (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-9557951445229457055\\package\\lib\\server\\dispatchers\\dispatcher.js:94:40)\n    at DispatcherConnection.dispatch (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-9557951445229457055\\package\\lib\\server\\dispatchers\\dispatcher.js:361:39)\n}\nCall log:\n-   - waiting for locator(\"[data-radix-popper-content-wrapper] [data-state='open']\").last().getByRole(AriaRole.BUTTON, new Locator.GetByRoleOptions().setName(\"flat-cat-a3097249-root\").setExact(true)) to be visible",
+      "testId": "TC-CAT-FLAT-UI-004"
+    },
+    {
+      "method": "relocationsAreFlat",
+      "status": "FAIL",
+      "durationMs": 34162,
+      "startedAt": "2026-10-29T11:56:24 EET",
+      "parameters": [
+        "\n                sent\n              "
+      ],
+      "error": "Error {\n  message='Timeout 30000ms exceeded.\n  name='TimeoutError\n  stack='TimeoutError: Timeout 30000ms exceeded.\n    at ProgressController.run (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-9557951445229457055\\package\\lib\\server\\progress.js:75:26)\n    at Frame.waitForSelector (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-9557951445229457055\\package\\lib\\server\\frames.js:628:23)\n    at FrameDispatcher.waitForSelector (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-9557951445229457055\\package\\lib\\server\\dispatchers\\frameDispatcher.js:107:103)\n    at FrameDispatcher._handleCommand (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-9557951445229457055\\package\\lib\\server\\dispatchers\\dispatcher.js:94:40)\n    at DispatcherConnection.dispatch (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-9557951445229457055\\package\\lib\\server\\dispatchers\\dispatcher.js:361:39)\n}\nCall log:\n-   - waiting for locator(\"[data-radix-popper-content-wrapper] [data-state='open']\").last().getByRole(AriaRole.BUTTON, new Locator.GetByRoleOptions().setName(\"flat-cat-a3097249-root\").setExact(true)) to be visible",
+      "testId": "TC-CAT-FLAT-UI-004"
+    },
+    {
+      "method": "relocationsAreFlat",
+      "status": "FAIL",
+      "durationMs": 33687,
+      "startedAt": "2026-10-29T11:56:59 EET",
+      "parameters": [
+        "\n                received\n              "
+      ],
+      "error": "Error {\n  message='Timeout 30000ms exceeded.\n  name='TimeoutError\n  stack='TimeoutError: Timeout 30000ms exceeded.\n    at ProgressController.run (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-9557951445229457055\\package\\lib\\server\\progress.js:75:26)\n    at Frame.waitForSelector (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-9557951445229457055\\package\\lib\\server\\frames.js:628:23)\n    at FrameDispatcher.waitForSelector (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-9557951445229457055\\package\\lib\\server\\dispatchers\\frameDispatcher.js:107:103)\n    at FrameDispatcher._handleCommand (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-9557951445229457055\\package\\lib\\server\\dispatchers\\dispatcher.js:94:40)\n    at DispatcherConnection.dispatch (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-9557951445229457055\\package\\lib\\server\\dispatchers\\dispatcher.js:361:39)\n}\nCall log:\n-   - waiting for locator(\"[data-radix-popper-content-wrapper] [data-state='open']\").last().getByRole(AriaRole.BUTTON, new Locator.GetByRoleOptions().setName(\"flat-cat-a3097249-root\").setExact(true)) to be visible",
+      "testId": "TC-CAT-FLAT-UI-004"
+    },
+    {
+      "method": "relocationsAreFlat",
+      "status": "FAIL",
+      "durationMs": 33750,
+      "startedAt": "2026-10-29T11:57:34 EET",
+      "parameters": [
+        "\n                lost\n              "
+      ],
+      "error": "Error {\n  message='Timeout 30000ms exceeded.\n  name='TimeoutError\n  stack='TimeoutError: Timeout 30000ms exceeded.\n    at ProgressController.run (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-9557951445229457055\\package\\lib\\server\\progress.js:75:26)\n    at Frame.waitForSelector (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-9557951445229457055\\package\\lib\\server\\frames.js:628:23)\n    at FrameDispatcher.waitForSelector (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-9557951445229457055\\package\\lib\\server\\dispatchers\\frameDispatcher.js:107:103)\n    at FrameDispatcher._handleCommand (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-9557951445229457055\\package\\lib\\server\\dispatchers\\dispatcher.js:94:40)\n    at DispatcherConnection.dispatch (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-9557951445229457055\\package\\lib\\server\\dispatchers\\dispatcher.js:361:39)\n}\nCall log:\n-   - waiting for locator(\"[data-radix-popper-content-wrapper] [data-state='open']\").last().getByRole(AriaRole.BUTTON, new Locator.GetByRoleOptions().setName(\"flat-cat-a3097249-root\").setExact(true)) to be visible",
+      "testId": "TC-CAT-FLAT-UI-004"
+    },
+    {
+      "method": "resourceSelection",
+      "status": "FAIL",
+      "durationMs": 35661,
+      "startedAt": "2026-10-29T11:58:09 EET",
+      "parameters": [],
+      "error": "Error {\n  message='Timeout 30000ms exceeded.\n  name='TimeoutError\n  stack='TimeoutError: Timeout 30000ms exceeded.\n    at ProgressController.run (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-9557951445229457055\\package\\lib\\server\\progress.js:75:26)\n    at Frame.click (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-9557951445229457055\\package\\lib\\server\\frames.js:1021:23)\n    at FrameDispatcher.click (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-9557951445229457055\\package\\lib\\server\\dispatchers\\frameDispatcher.js:159:30)\n    at FrameDispatcher._handleCommand (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-9557951445229457055\\package\\lib\\server\\dispatchers\\dispatcher.js:94:40)\n    at DispatcherConnection.dispatch (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-9557951445229457055\\package\\lib\\server\\dispatchers\\dispatcher.js:361:39)\n}\nCall log:\n-   - waiting for locator(\"[data-radix-popper-content-wrapper] [data-state='open']\").last().getByRole(AriaRole.BUTTON, new Locator.GetByRoleOptions().setName(\"flat-cat-a3097249-root\").setExact(true))",
+      "testId": "TC-CAT-FLAT-UI-005"
+    },
+    {
+      "method": "resourcesAreFlat",
+      "status": "FAIL",
+      "durationMs": 35160,
+      "startedAt": "2026-10-29T11:58:48 EET",
+      "parameters": [],
+      "error": "Error {\n  message='Timeout 30000ms exceeded.\n  name='TimeoutError\n  stack='TimeoutError: Timeout 30000ms exceeded.\n    at ProgressController.run (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-9557951445229457055\\package\\lib\\server\\progress.js:75:26)\n    at Frame.waitForSelector (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-9557951445229457055\\package\\lib\\server\\frames.js:628:23)\n    at FrameDispatcher.waitForSelector (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-9557951445229457055\\package\\lib\\server\\dispatchers\\frameDispatcher.js:107:103)\n    at FrameDispatcher._handleCommand (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-9557951445229457055\\package\\lib\\server\\dispatchers\\dispatcher.js:94:40)\n    at DispatcherConnection.dispatch (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-9557951445229457055\\package\\lib\\server\\dispatchers\\dispatcher.js:361:39)\n}\nCall log:\n-   - waiting for locator(\"[data-radix-popper-content-wrapper] [data-state='open']\").last().getByRole(AriaRole.BUTTON, new Locator.GetByRoleOptions().setName(\"flat-cat-a3097249-root\").setExact(true)) to be visible",
+      "testId": "TC-CAT-FLAT-UI-001"
+    },
+    {
+      "method": "techMapSelection",
+      "status": "FAIL",
+      "durationMs": 33478,
+      "startedAt": "2026-10-29T11:59:27 EET",
+      "parameters": [],
+      "error": "Error {\n  message='Timeout 30000ms exceeded.\n  name='TimeoutError\n  stack='TimeoutError: Timeout 30000ms exceeded.\n    at ProgressController.run (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-9557951445229457055\\package\\lib\\server\\progress.js:75:26)\n    at Frame.click (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-9557951445229457055\\package\\lib\\server\\frames.js:1021:23)\n    at FrameDispatcher.click (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-9557951445229457055\\package\\lib\\server\\dispatchers\\frameDispatcher.js:159:30)\n    at FrameDispatcher._handleCommand (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-9557951445229457055\\package\\lib\\server\\dispatchers\\dispatcher.js:94:40)\n    at DispatcherConnection.dispatch (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-9557951445229457055\\package\\lib\\server\\dispatchers\\dispatcher.js:361:39)\n}\nCall log:\n-   - waiting for locator(\"[data-radix-popper-content-wrapper] [data-state='open']\").last().getByRole(AriaRole.BUTTON, new Locator.GetByRoleOptions().setName(\"flat-cat-a3097249-root\").setExact(true))",
+      "testId": "TC-CAT-FLAT-UI-006"
+    },
+    {
+      "method": "techMapsAreFlat",
+      "status": "FAIL",
+      "durationMs": 33258,
+      "startedAt": "2026-10-29T12:00:02 EET",
+      "parameters": [],
+      "error": "Error {\n  message='Timeout 30000ms exceeded.\n  name='TimeoutError\n  stack='TimeoutError: Timeout 30000ms exceeded.\n    at ProgressController.run (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-9557951445229457055\\package\\lib\\server\\progress.js:75:26)\n    at Frame.waitForSelector (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-9557951445229457055\\package\\lib\\server\\frames.js:628:23)\n    at FrameDispatcher.waitForSelector (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-9557951445229457055\\package\\lib\\server\\dispatchers\\frameDispatcher.js:107:103)\n    at FrameDispatcher._handleCommand (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-9557951445229457055\\package\\lib\\server\\dispatchers\\dispatcher.js:94:40)\n    at DispatcherConnection.dispatch (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-9557951445229457055\\package\\lib\\server\\dispatchers\\dispatcher.js:361:39)\n}\nCall log:\n-   - waiting for locator(\"[data-radix-popper-content-wrapper] [data-state='open']\").last().getByRole(AriaRole.BUTTON, new Locator.GetByRoleOptions().setName(\"flat-cat-a3097249-root\").setExact(true)) to be visible",
+      "testId": "TC-CAT-FLAT-UI-002"
+    }
+  ],
+  "counts": {
+    "FAIL": 14
+  },
+  "configurationFailures": [],
+  "evidence": [
+    {
+      "name": "TC-CAT-FLAT-UI-006 - failure",
+      "file": "2929eae9-675b-4442-9734-3f6463be5fb7-attachment.png",
+      "result": "[TC-CAT-FLAT-UI-006] techMapSelection"
+    },
+    {
+      "name": "TC-CAT-FLAT-UI-005 - failure",
+      "file": "b0f359e6-8e77-45eb-b9e7-3f8e60b6e58d-attachment.png",
+      "result": "[TC-CAT-FLAT-UI-005] resourceSelection"
+    },
+    {
+      "name": "TC-CAT-FLAT-UI-008 - failure",
+      "file": "32753550-827e-44a9-8a46-1ce0bb79dd0c-attachment.png",
+      "result": "[TC-CAT-FLAT-UI-008] relocationSelection"
+    },
+    {
+      "name": "TC-CAT-FLAT-UI-004 - failure",
+      "file": "9b6d5dcf-13e3-45eb-9d50-8422d5ee9c57-attachment.png",
+      "result": "[TC-CAT-FLAT-UI-004] relocationsAreFlat"
+    },
+    {
+      "name": "TC-CAT-FLAT-UI-004 - failure",
+      "file": "7f5564b5-02b9-42ff-9a52-642f035aab65-attachment.png",
+      "result": "[TC-CAT-FLAT-UI-004] relocationsAreFlat"
+    },
+    {
+      "name": "TC-CAT-FLAT-UI-008 - failure",
+      "file": "bf942857-f910-4fe2-a7c5-7d40c9c89d6d-attachment.png",
+      "result": "[TC-CAT-FLAT-UI-008] relocationSelection"
+    },
+    {
+      "name": "TC-CAT-FLAT-UI-003 - failure",
+      "file": "f9814051-8e90-4b5f-9e61-1a25fa6535c3-attachment.png",
+      "result": "[TC-CAT-FLAT-UI-003] productionIsFlat"
+    },
+    {
+      "name": "TC-CAT-FLAT-UI-001 - failure",
+      "file": "03be7612-ebe6-497d-a198-a1ad0a4ebd03-attachment.png",
+      "result": "[TC-CAT-FLAT-UI-001] resourcesAreFlat"
+    },
+    {
+      "name": "TC-CAT-FLAT-UI-008 - failure",
+      "file": "d6b85ee9-219e-4326-b062-e3ab52dc9bff-attachment.png",
+      "result": "[TC-CAT-FLAT-UI-008] relocationSelection"
+    },
+    {
+      "name": "TC-CAT-FLAT-UI-007 - failure",
+      "file": "fd6dcd4e-697e-45ff-9f77-f8e4081f7302-attachment.png",
+      "result": "[TC-CAT-FLAT-UI-007] productionSelection"
+    },
+    {
+      "name": "TC-CAT-FLAT-UI-002 - failure",
+      "file": "22ad2ecb-5f0e-4652-9e0e-ed2f0daf3601-attachment.png",
+      "result": "[TC-CAT-FLAT-UI-002] techMapsAreFlat"
+    },
+    {
+      "name": "TC-CAT-FLAT-UI-004 - failure",
+      "file": "b7ab813e-6445-427b-b7e5-6b268b225dde-attachment.png",
+      "result": "[TC-CAT-FLAT-UI-004] relocationsAreFlat"
+    },
+    {
+      "name": "Flat category cleanup",
+      "file": "a77a1db8-06ff-4d16-8752-c470e0409fb8-attachment.txt",
+      "result": "cleanupCategories"
+    },
+    {
+      "name": "Flat category fixture",
+      "file": "03c60dd5-c4ff-494e-988d-170ca72efa92-attachment.txt",
+      "result": "baseTestClassSetup"
+    },
+    {
+      "name": "TC-CAT-FLAT-UI-008 - failure",
+      "file": "90f02093-8e85-4fe6-b31a-1475348c2685-attachment.png",
+      "result": "[TC-CAT-FLAT-UI-008] relocationSelection"
+    },
+    {
+      "name": "TC-CAT-FLAT-UI-004 - failure",
+      "file": "f272f8dd-52d6-4b4a-ab64-2cca5ab850f1-attachment.png",
+      "result": "[TC-CAT-FLAT-UI-004] relocationsAreFlat"
+    }
+  ]
+}

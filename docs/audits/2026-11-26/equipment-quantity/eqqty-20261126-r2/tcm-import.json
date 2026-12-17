@@ -1,0 +1,51 @@
+{
+  "remoteRunId": "eqqty-20261126-r2",
+  "runName": "Обладнання — поле «Кількість» (eqqty-20261126-r2)",
+  "environment": "dev",
+  "suite": "equipment-quantity",
+  "results": [
+    {
+      "testCaseId": "TC-EQU-QTY-API-001",
+      "status": "PASS",
+      "durationMs": 6904,
+      "executedAt": "2026-11-26T11:18:46"
+    },
+    {
+      "testCaseId": "TC-EQU-QTY-API-002",
+      "status": "PASS",
+      "durationMs": 10362,
+      "executedAt": "2026-11-26T11:18:59"
+    },
+    {
+      "testCaseId": "TC-EQU-QTY-API-003",
+      "status": "PASS",
+      "durationMs": 6083,
+      "executedAt": "2026-11-26T11:18:53"
+    },
+    {
+      "testCaseId": "TC-EQU-QTY-UI-001",
+      "status": "PASS",
+      "durationMs": 3140,
+      "executedAt": "2026-11-26T11:19:32"
+    },
+    {
+      "testCaseId": "TC-EQU-QTY-UI-002",
+      "status": "FAIL",
+      "durationMs": 7981,
+      "executedAt": "2026-11-26T11:19:52",
+      "errorMessage": "На ERP dev немає видимого інфозначка біля поля «Кількість». Точний текст тултіпа з'являється при наведенні на саме поле."
+    },
+    {
+      "testCaseId": "TC-EQU-QTY-UI-003",
+      "status": "PASS",
+      "durationMs": 6482,
+      "executedAt": "2026-11-26T11:19:35"
+    },
+    {
+      "testCaseId": "TC-EQU-QTY-UI-004",
+      "status": "PASS",
+      "durationMs": 9692,
+      "executedAt": "2026-11-26T11:19:42"
+    }
+  ]
+}

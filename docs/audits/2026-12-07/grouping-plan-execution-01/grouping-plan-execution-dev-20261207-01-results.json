@@ -1,0 +1,136 @@
+{
+  "runId": "grouping-plan-execution-dev-20261207-01",
+  "environment": "dev",
+  "baseUrl": "https://dev.cukerochka.sbs",
+  "counts": {
+    "SKIPPED": 6
+  },
+  "configurationFailures": [
+    {
+      "method": "baseTestClassSetup",
+      "message": "PlaywrightSessionProvider is not initialised. Make sure Chromium is installed: mvn exec:java@install-chromium"
+    },
+    {
+      "method": "prepareGroups",
+      "message": "No such host is known (dev.cukerochka.sbs)"
+    },
+    {
+      "method": "testSetup",
+      "message": "Cannot invoke \"com.microsoft.playwright.BrowserContext.newPage()\" because \"this.browserContext\" is null"
+    },
+    {
+      "method": "testSetup",
+      "message": "Cannot invoke \"com.microsoft.playwright.BrowserContext.newPage()\" because \"this.browserContext\" is null"
+    },
+    {
+      "method": "testSetup",
+      "message": "Cannot invoke \"com.microsoft.playwright.BrowserContext.newPage()\" because \"this.browserContext\" is null"
+    },
+    {
+      "method": "testSetup",
+      "message": "Cannot invoke \"com.microsoft.playwright.BrowserContext.newPage()\" because \"this.browserContext\" is null"
+    },
+    {
+      "method": "testSetup",
+      "message": "Cannot invoke \"com.microsoft.playwright.BrowserContext.newPage()\" because \"this.browserContext\" is null"
+    },
+    {
+      "method": "testSetup",
+      "message": "Cannot invoke \"com.microsoft.playwright.BrowserContext.newPage()\" because \"this.browserContext\" is null"
+    }
+  ],
+  "lifecycle": [
+    {
+      "method": "prepareGroups",
+      "status": "FAIL",
+      "error": "No such host is known (dev.cukerochka.sbs)"
+    },
+    {
+      "method": "verifyNavigationDidNotMutateLocations",
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "method": "verifyNavigationDidNotMutateLocations",
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "method": "verifyNavigationDidNotMutateLocations",
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "method": "verifyNavigationDidNotMutateLocations",
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "method": "verifyNavigationDidNotMutateLocations",
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "method": "verifyNavigationDidNotMutateLocations",
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "method": "cleanupGroups",
+      "status": "PASS",
+      "error": null
+    }
+  ],
+  "results": [
+    {
+      "testCaseId": "TC-PLAN-GROUP-UI-003",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "executedAt": "2026-12-07T17:21:12",
+      "errorMessage": "No such host is known (dev.cukerochka.sbs)"
+    },
+    {
+      "testCaseId": "TC-PLAN-GROUP-UI-004",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "executedAt": "2026-12-07T17:21:12",
+      "errorMessage": "No such host is known (dev.cukerochka.sbs)"
+    },
+    {
+      "testCaseId": "TC-PLAN-GROUP-UI-001",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "executedAt": "2026-12-07T17:21:12",
+      "errorMessage": "No such host is known (dev.cukerochka.sbs)"
+    },
+    {
+      "testCaseId": "TC-PLAN-GROUP-UI-006",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "executedAt": "2026-12-07T17:21:12",
+      "errorMessage": "No such host is known (dev.cukerochka.sbs)"
+    },
+    {
+      "testCaseId": "TC-PLAN-GROUP-UI-002",
+      "status": "SKIPPED",
+      "durationMs": 1,
+      "executedAt": "2026-12-07T17:21:12",
+      "errorMessage": "No such host is known (dev.cukerochka.sbs)"
+    },
+    {
+      "testCaseId": "TC-PLAN-GROUP-UI-005",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "executedAt": "2026-12-07T17:21:12",
+      "errorMessage": "No such host is known (dev.cukerochka.sbs)"
+    }
+  ],
+  "missing": [],
+  "attachments": [
+    {
+      "name": "Cleanup підтверджено GET",
+      "source": "bc174122-64c0-48b0-9ca6-a315a8513376-attachment.txt",
+      "type": "text/plain"
+    }
+  ]
+}

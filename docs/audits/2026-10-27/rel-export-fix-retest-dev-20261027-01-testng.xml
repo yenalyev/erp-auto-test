@@ -1,0 +1,501 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testng-results ignored="0" total="18" passed="18" failed="0" skipped="0">
+  <reporter-output>
+  </reporter-output>
+  <suite started-at="2026-10-27T16:03:51 EET" name="Export data relocation columns" finished-at="2026-10-27T16:10:13 EET" duration-ms="382046">
+    <groups>
+    </groups>
+    <test started-at="2026-10-27T16:03:51 EET" name="Global relocation export API and real UI" finished-at="2026-10-27T16:10:13 EET" duration-ms="382046">
+      <class name="com.erp.tests.functional.relocation.RelocationBatchTechMapExportTest">
+        <test-method is-config="true" signature="baseTestClassSetup()[pri:0, instance:com.erp.tests.functional.relocation.RelocationBatchTechMapExportTest@49cd946c]" started-at="2026-10-27T16:09:04 EET" name="baseTestClassSetup" finished-at="2026-10-27T16:09:04 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- baseTestClassSetup -->
+        <test-method is-config="true" signature="setupFunctionalContext()[pri:0, instance:com.erp.tests.functional.relocation.RelocationBatchTechMapExportTest@49cd946c]" started-at="2026-10-27T16:09:04 EET" name="setupFunctionalContext" finished-at="2026-10-27T16:09:04 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- setupFunctionalContext -->
+        <test-method is-config="true" signature="prepareExportScenario()[pri:0, instance:com.erp.tests.functional.relocation.RelocationBatchTechMapExportTest@49cd946c]" started-at="2026-10-27T16:09:04 EET" name="prepareExportScenario" finished-at="2026-10-27T16:09:17 EET" depends-on-methods="com.erp.tests.BaseTest.baseTestClassSetup" duration-ms="13125" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- prepareExportScenario -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.relocation.RelocationBatchTechMapExportTest@49cd946c]" started-at="2026-10-27T16:09:17 EET" name="testSetup" finished-at="2026-10-27T16:09:17 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="exportHasBatchAndTechMapColumns()[pri:10, instance:com.erp.tests.functional.relocation.RelocationBatchTechMapExportTest@49cd946c]" started-at="2026-10-27T16:09:17 EET" name="exportHasBatchAndTechMapColumns" finished-at="2026-10-27T16:09:17 EET" duration-ms="455" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- exportHasBatchAndTechMapColumns -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.relocation.RelocationBatchTechMapExportTest@49cd946c]" started-at="2026-10-27T16:09:17 EET" name="testTeardown" finished-at="2026-10-27T16:09:17 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.relocation.RelocationBatchTechMapExportTest@49cd946c]" started-at="2026-10-27T16:09:17 EET" name="testSetup" finished-at="2026-10-27T16:09:17 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="oneResourceExportsOneRowPerProducedBatchWithItsTechMap()[pri:20, instance:com.erp.tests.functional.relocation.RelocationBatchTechMapExportTest@49cd946c]" started-at="2026-10-27T16:09:17 EET" name="oneResourceExportsOneRowPerProducedBatchWithItsTechMap" finished-at="2026-10-27T16:09:18 EET" duration-ms="429" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- oneResourceExportsOneRowPerProducedBatchWithItsTechMap -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.relocation.RelocationBatchTechMapExportTest@49cd946c]" started-at="2026-10-27T16:09:18 EET" name="testTeardown" finished-at="2026-10-27T16:09:18 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.relocation.RelocationBatchTechMapExportTest@49cd946c]" started-at="2026-10-27T16:09:18 EET" name="testSetup" finished-at="2026-10-27T16:09:18 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="multiResourceExportKeepsBatchRowsUnderTheirOwnResource()[pri:25, instance:com.erp.tests.functional.relocation.RelocationBatchTechMapExportTest@49cd946c]" started-at="2026-10-27T16:09:18 EET" name="multiResourceExportKeepsBatchRowsUnderTheirOwnResource" finished-at="2026-10-27T16:09:18 EET" duration-ms="441" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- multiResourceExportKeepsBatchRowsUnderTheirOwnResource -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.relocation.RelocationBatchTechMapExportTest@49cd946c]" started-at="2026-10-27T16:09:18 EET" name="testTeardown" finished-at="2026-10-27T16:09:18 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.relocation.RelocationBatchTechMapExportTest@49cd946c]" started-at="2026-10-27T16:09:18 EET" name="testSetup" finished-at="2026-10-27T16:09:18 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="externalBatchExportsWithoutUnrelatedTechMap()[pri:30, instance:com.erp.tests.functional.relocation.RelocationBatchTechMapExportTest@49cd946c]" started-at="2026-10-27T16:09:18 EET" name="externalBatchExportsWithoutUnrelatedTechMap" finished-at="2026-10-27T16:09:18 EET" duration-ms="421" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- externalBatchExportsWithoutUnrelatedTechMap -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.relocation.RelocationBatchTechMapExportTest@49cd946c]" started-at="2026-10-27T16:09:18 EET" name="testTeardown" finished-at="2026-10-27T16:09:18 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method signature="defaultAndFalseAggregateBatchesWithoutChangingRelocation()[pri:40, instance:com.erp.tests.functional.relocation.RelocationBatchTechMapExportTest@49cd946c]" started-at="2026-10-27T16:09:18 EET" name="defaultAndFalseAggregateBatchesWithoutChangingRelocation" finished-at="2026-10-27T16:09:21 EET" duration-ms="2410" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- defaultAndFalseAggregateBatchesWithoutChangingRelocation -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.relocation.RelocationBatchTechMapExportTest@49cd946c]" started-at="2026-10-27T16:09:18 EET" name="testSetup" finished-at="2026-10-27T16:09:18 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.relocation.RelocationBatchTechMapExportTest@49cd946c]" started-at="2026-10-27T16:09:21 EET" name="testTeardown" finished-at="2026-10-27T16:09:21 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.relocation.RelocationBatchTechMapExportTest@49cd946c]" started-at="2026-10-27T16:09:21 EET" name="testSetup" finished-at="2026-10-27T16:09:21 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="globalAndJournalExportsHaveIdenticalBaseRowsAndDenyAnonymous()[pri:50, instance:com.erp.tests.functional.relocation.RelocationBatchTechMapExportTest@49cd946c]" started-at="2026-10-27T16:09:21 EET" name="globalAndJournalExportsHaveIdenticalBaseRowsAndDenyAnonymous" finished-at="2026-10-27T16:09:24 EET" duration-ms="2999" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- globalAndJournalExportsHaveIdenticalBaseRowsAndDenyAnonymous -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.relocation.RelocationBatchTechMapExportTest@49cd946c]" started-at="2026-10-27T16:09:24 EET" name="testTeardown" finished-at="2026-10-27T16:09:24 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="cleanupExportScenario()[pri:0, instance:com.erp.tests.functional.relocation.RelocationBatchTechMapExportTest@49cd946c]" started-at="2026-10-27T16:09:24 EET" name="cleanupExportScenario" finished-at="2026-10-27T16:09:43 EET" duration-ms="18863" status="FAIL">
+          <exception class="java.lang.AssertionError">
+            <message>
+              <![CDATA[Relocation batch export cleanup failed]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[java.lang.AssertionError: Relocation batch export cleanup failed
+at com.erp.tests.functional.relocation.RelocationBatchTechMapExportTest.cleanupExportScenario(RelocationBatchTechMapExportTest.java:409)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethodConsideringTimeout(MethodInvocationHelper.java:71)
+at org.testng.internal.invokers.ConfigInvoker.invokeConfigurationMethod(ConfigInvoker.java:400)
+at org.testng.internal.invokers.ConfigInvoker.invokeConfigurations(ConfigInvoker.java:333)
+at org.testng.internal.invokers.TestMethodWorker.invokeAfterClassConfigurations(TestMethodWorker.java:238)
+at org.testng.internal.invokers.TestMethodWorker.invokeAfterClassMethods(TestMethodWorker.java:223)
+at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:137)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+at org.testng.TestRunner.privateRun(TestRunner.java:739)
+at org.testng.TestRunner.run(TestRunner.java:614)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+at org.testng.TestNG.runSuites(TestNG.java:1112)
+at org.testng.TestNG.run(TestNG.java:1079)
+at org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:308)
+at org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:71)
+at org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:113)
+at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+Suppressed: org.opentest4j.AssertionFailedError: 
+Expecting value to be false but was true
+at com.erp.tests.functional.relocation.RelocationBatchTechMapExportTest.cleanupExportScenario(RelocationBatchTechMapExportTest.java:404)
+... 29 more
+]]>
+            </full-stacktrace>
+          </exception> <!-- java.lang.AssertionError -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupExportScenario -->
+        <test-method is-config="true" signature="classTeardown()[pri:0, instance:com.erp.tests.functional.relocation.RelocationBatchTechMapExportTest@49cd946c]" started-at="2026-10-27T16:09:43 EET" name="classTeardown" finished-at="2026-10-27T16:09:43 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- classTeardown -->
+      </class> <!-- com.erp.tests.functional.relocation.RelocationBatchTechMapExportTest -->
+      <class name="com.erp.tests.ui.RelocationExportColumnsUiTest">
+        <test-method is-config="true" signature="baseTestClassSetup()[pri:0, instance:com.erp.tests.ui.RelocationExportColumnsUiTest@5b35c7d]" started-at="2026-10-27T16:07:45 EET" name="baseTestClassSetup" finished-at="2026-10-27T16:08:08 EET" duration-ms="23225" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- baseTestClassSetup -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.RelocationExportColumnsUiTest@5b35c7d]" started-at="2026-10-27T16:08:08 EET" name="testSetup" finished-at="2026-10-27T16:08:08 EET" duration-ms="162" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="globalExportDownloadsCorrectColumnsAndAllKinds()[pri:1, instance:com.erp.tests.ui.RelocationExportColumnsUiTest@5b35c7d]" started-at="2026-10-27T16:08:08 EET" name="globalExportDownloadsCorrectColumnsAndAllKinds" finished-at="2026-10-27T16:08:17 EET" duration-ms="8852" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- globalExportDownloadsCorrectColumnsAndAllKinds -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.RelocationExportColumnsUiTest@5b35c7d]" started-at="2026-10-27T16:08:17 EET" name="uiTestTeardown" finished-at="2026-10-27T16:08:17 EET" duration-ms="11" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.RelocationExportColumnsUiTest@5b35c7d]" started-at="2026-10-27T16:08:17 EET" name="testTeardown" finished-at="2026-10-27T16:08:17 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.RelocationExportColumnsUiTest@5b35c7d]" started-at="2026-10-27T16:08:17 EET" name="testSetup" finished-at="2026-10-27T16:08:17 EET" duration-ms="160" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="sentAndReceivedScreensMatchExportedResourceAmounts()[pri:2, instance:com.erp.tests.ui.RelocationExportColumnsUiTest@5b35c7d]" started-at="2026-10-27T16:08:17 EET" name="sentAndReceivedScreensMatchExportedResourceAmounts" finished-at="2026-10-27T16:08:31 EET" duration-ms="13925" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- sentAndReceivedScreensMatchExportedResourceAmounts -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.RelocationExportColumnsUiTest@5b35c7d]" started-at="2026-10-27T16:08:31 EET" name="uiTestTeardown" finished-at="2026-10-27T16:08:31 EET" duration-ms="6" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.RelocationExportColumnsUiTest@5b35c7d]" started-at="2026-10-27T16:08:31 EET" name="testTeardown" finished-at="2026-10-27T16:08:31 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.RelocationExportColumnsUiTest@5b35c7d]" started-at="2026-10-27T16:08:31 EET" name="testSetup" finished-at="2026-10-27T16:08:32 EET" duration-ms="139" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="globalCheckboxDefaultsOffAndSwitchesBatchRowsWithoutLosingQuantities()[pri:3, instance:com.erp.tests.ui.RelocationExportColumnsUiTest@5b35c7d]" started-at="2026-10-27T16:08:32 EET" name="globalCheckboxDefaultsOffAndSwitchesBatchRowsWithoutLosingQuantities" finished-at="2026-10-27T16:08:37 EET" duration-ms="5313" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- globalCheckboxDefaultsOffAndSwitchesBatchRowsWithoutLosingQuantities -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.RelocationExportColumnsUiTest@5b35c7d]" started-at="2026-10-27T16:08:37 EET" name="uiTestTeardown" finished-at="2026-10-27T16:08:37 EET" duration-ms="6" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.RelocationExportColumnsUiTest@5b35c7d]" started-at="2026-10-27T16:08:37 EET" name="testTeardown" finished-at="2026-10-27T16:08:37 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="cleanup()[pri:0, instance:com.erp.tests.ui.RelocationExportColumnsUiTest@5b35c7d]" started-at="2026-10-27T16:08:37 EET" name="cleanup" finished-at="2026-10-27T16:09:04 EET" duration-ms="26531" status="FAIL">
+          <exception class="java.lang.AssertionError">
+            <message>
+              <![CDATA[Relocation columns cleanup failed]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[java.lang.AssertionError: Relocation columns cleanup failed
+at com.erp.fixtures.RelocationExportColumnsFixture.cleanup(RelocationExportColumnsFixture.java:185)
+at com.erp.tests.ui.RelocationExportColumnsUiTest.cleanup(RelocationExportColumnsUiTest.java:134)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethodConsideringTimeout(MethodInvocationHelper.java:71)
+at org.testng.internal.invokers.ConfigInvoker.invokeConfigurationMethod(ConfigInvoker.java:400)
+at org.testng.internal.invokers.ConfigInvoker.invokeConfigurations(ConfigInvoker.java:333)
+at org.testng.internal.invokers.TestMethodWorker.invokeAfterClassConfigurations(TestMethodWorker.java:238)
+at org.testng.internal.invokers.TestMethodWorker.invokeAfterClassMethods(TestMethodWorker.java:223)
+at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:137)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+at org.testng.TestRunner.privateRun(TestRunner.java:739)
+at org.testng.TestRunner.run(TestRunner.java:614)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+at org.testng.TestNG.runSuites(TestNG.java:1112)
+at org.testng.TestNG.run(TestNG.java:1079)
+at org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:308)
+at org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:71)
+at org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:113)
+at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+Suppressed: org.opentest4j.AssertionFailedError: 
+Expecting value to be false but was true
+at com.erp.fixtures.RelocationExportColumnsFixture.cleanup(RelocationExportColumnsFixture.java:181)
+... 30 more
+]]>
+            </full-stacktrace>
+          </exception> <!-- java.lang.AssertionError -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanup -->
+        <test-method is-config="true" signature="classTeardown()[pri:0, instance:com.erp.tests.ui.RelocationExportColumnsUiTest@5b35c7d]" started-at="2026-10-27T16:09:04 EET" name="classTeardown" finished-at="2026-10-27T16:09:04 EET" duration-ms="9" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- classTeardown -->
+      </class> <!-- com.erp.tests.ui.RelocationExportColumnsUiTest -->
+      <class name="com.erp.tests.functional.analytics.RelocationExportColumnsApiTest">
+        <test-method is-config="true" signature="globalSetup()[pri:0, instance:com.erp.tests.functional.analytics.RelocationExportColumnsApiTest@5e9bbd9d]" started-at="2026-10-27T16:03:41 EET" name="globalSetup" finished-at="2026-10-27T16:03:51 EET" duration-ms="9983" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- globalSetup -->
+        <test-method is-config="true" signature="baseTestClassSetup()[pri:0, instance:com.erp.tests.functional.analytics.RelocationExportColumnsApiTest@5e9bbd9d]" started-at="2026-10-27T16:03:51 EET" name="baseTestClassSetup" finished-at="2026-10-27T16:03:51 EET" duration-ms="8" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- baseTestClassSetup -->
+        <test-method is-config="true" signature="setupFunctionalContext()[pri:0, instance:com.erp.tests.functional.analytics.RelocationExportColumnsApiTest@5e9bbd9d]" started-at="2026-10-27T16:03:51 EET" name="setupFunctionalContext" finished-at="2026-10-27T16:03:51 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- setupFunctionalContext -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.analytics.RelocationExportColumnsApiTest@5e9bbd9d]" started-at="2026-10-27T16:03:51 EET" name="testSetup" finished-at="2026-10-27T16:03:51 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="exactHeadersAndColumnOrder()[pri:1, instance:com.erp.tests.functional.analytics.RelocationExportColumnsApiTest@5e9bbd9d]" started-at="2026-10-27T16:03:51 EET" name="exactHeadersAndColumnOrder" finished-at="2026-10-27T16:04:01 EET" duration-ms="10380" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- exactHeadersAndColumnOrder -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.analytics.RelocationExportColumnsApiTest@5e9bbd9d]" started-at="2026-10-27T16:04:01 EET" name="testTeardown" finished-at="2026-10-27T16:04:01 EET" duration-ms="4" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.analytics.RelocationExportColumnsApiTest@5e9bbd9d]" started-at="2026-10-27T16:04:01 EET" name="testSetup" finished-at="2026-10-27T16:04:01 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="kindBelongsToRecipientRow()[pri:2, instance:com.erp.tests.functional.analytics.RelocationExportColumnsApiTest@5e9bbd9d]" started-at="2026-10-27T16:04:01 EET" name="kindBelongsToRecipientRow" finished-at="2026-10-27T16:04:25 EET" duration-ms="23100" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- kindBelongsToRecipientRow -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.analytics.RelocationExportColumnsApiTest@5e9bbd9d]" started-at="2026-10-27T16:04:25 EET" name="testTeardown" finished-at="2026-10-27T16:04:25 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.analytics.RelocationExportColumnsApiTest@5e9bbd9d]" started-at="2026-10-27T16:04:25 EET" name="testSetup" finished-at="2026-10-27T16:04:25 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="recipientGroupsAcrossAllKinds()[pri:3, instance:com.erp.tests.functional.analytics.RelocationExportColumnsApiTest@5e9bbd9d]" started-at="2026-10-27T16:04:25 EET" name="recipientGroupsAcrossAllKinds" finished-at="2026-10-27T16:05:16 EET" duration-ms="51247" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- recipientGroupsAcrossAllKinds -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.analytics.RelocationExportColumnsApiTest@5e9bbd9d]" started-at="2026-10-27T16:05:16 EET" name="testTeardown" finished-at="2026-10-27T16:05:16 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.analytics.RelocationExportColumnsApiTest@5e9bbd9d]" started-at="2026-10-27T16:05:16 EET" name="testSetup" finished-at="2026-10-27T16:05:16 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="senderGroupsAreIndependentOfRecipientGroups()[pri:4, instance:com.erp.tests.functional.analytics.RelocationExportColumnsApiTest@5e9bbd9d]" started-at="2026-10-27T16:05:16 EET" name="senderGroupsAreIndependentOfRecipientGroups" finished-at="2026-10-27T16:05:17 EET" duration-ms="1033" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- senderGroupsAreIndependentOfRecipientGroups -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.analytics.RelocationExportColumnsApiTest@5e9bbd9d]" started-at="2026-10-27T16:05:17 EET" name="testTeardown" finished-at="2026-10-27T16:05:17 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.analytics.RelocationExportColumnsApiTest@5e9bbd9d]" started-at="2026-10-27T16:05:17 EET" name="testSetup" finished-at="2026-10-27T16:05:17 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="excelMatchesBothJournalTabsWithoutDuplicatingBatchRows()[pri:5, instance:com.erp.tests.functional.analytics.RelocationExportColumnsApiTest@5e9bbd9d]" started-at="2026-10-27T16:05:17 EET" name="excelMatchesBothJournalTabsWithoutDuplicatingBatchRows" finished-at="2026-10-27T16:05:21 EET" duration-ms="4594" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- excelMatchesBothJournalTabsWithoutDuplicatingBatchRows -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.analytics.RelocationExportColumnsApiTest@5e9bbd9d]" started-at="2026-10-27T16:05:21 EET" name="testTeardown" finished-at="2026-10-27T16:05:21 EET" duration-ms="4" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.analytics.RelocationExportColumnsApiTest@5e9bbd9d]" started-at="2026-10-27T16:05:21 EET" name="testSetup" finished-at="2026-10-27T16:05:21 EET" duration-ms="5" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="dateRangeIncludesTodayAndExcludesTomorrow()[pri:6, instance:com.erp.tests.functional.analytics.RelocationExportColumnsApiTest@5e9bbd9d]" started-at="2026-10-27T16:05:21 EET" name="dateRangeIncludesTodayAndExcludesTomorrow" finished-at="2026-10-27T16:05:23 EET" duration-ms="1753" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- dateRangeIncludesTodayAndExcludesTomorrow -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.analytics.RelocationExportColumnsApiTest@5e9bbd9d]" started-at="2026-10-27T16:05:23 EET" name="testTeardown" finished-at="2026-10-27T16:05:23 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="cleanup()[pri:0, instance:com.erp.tests.functional.analytics.RelocationExportColumnsApiTest@5e9bbd9d]" started-at="2026-10-27T16:05:23 EET" name="cleanup" finished-at="2026-10-27T16:07:45 EET" duration-ms="141597" status="FAIL">
+          <exception class="java.lang.AssertionError">
+            <message>
+              <![CDATA[Relocation columns cleanup failed]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[java.lang.AssertionError: Relocation columns cleanup failed
+at com.erp.fixtures.RelocationExportColumnsFixture.cleanup(RelocationExportColumnsFixture.java:185)
+at com.erp.tests.functional.analytics.RelocationExportColumnsApiTest.cleanup(RelocationExportColumnsApiTest.java:103)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethodConsideringTimeout(MethodInvocationHelper.java:71)
+at org.testng.internal.invokers.ConfigInvoker.invokeConfigurationMethod(ConfigInvoker.java:400)
+at org.testng.internal.invokers.ConfigInvoker.invokeConfigurations(ConfigInvoker.java:333)
+at org.testng.internal.invokers.TestMethodWorker.invokeAfterClassConfigurations(TestMethodWorker.java:238)
+at org.testng.internal.invokers.TestMethodWorker.invokeAfterClassMethods(TestMethodWorker.java:223)
+at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:137)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+at org.testng.TestRunner.privateRun(TestRunner.java:739)
+at org.testng.TestRunner.run(TestRunner.java:614)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+at org.testng.TestNG.runSuites(TestNG.java:1112)
+at org.testng.TestNG.run(TestNG.java:1079)
+at org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:308)
+at org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:71)
+at org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:113)
+at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+Suppressed: org.opentest4j.AssertionFailedError: 
+Expecting value to be false but was true
+at com.erp.fixtures.RelocationExportColumnsFixture.cleanup(RelocationExportColumnsFixture.java:181)
+... 30 more
+]]>
+            </full-stacktrace>
+          </exception> <!-- java.lang.AssertionError -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanup -->
+        <test-method is-config="true" signature="classTeardown()[pri:0, instance:com.erp.tests.functional.analytics.RelocationExportColumnsApiTest@5e9bbd9d]" started-at="2026-10-27T16:07:45 EET" name="classTeardown" finished-at="2026-10-27T16:07:45 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- classTeardown -->
+        <test-method is-config="true" signature="globalTeardown()[pri:0, instance:com.erp.tests.functional.analytics.RelocationExportColumnsApiTest@5e9bbd9d]" started-at="2026-10-27T16:10:13 EET" name="globalTeardown" finished-at="2026-10-27T16:10:13 EET" duration-ms="410" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- globalTeardown -->
+      </class> <!-- com.erp.tests.functional.analytics.RelocationExportColumnsApiTest -->
+      <class name="com.erp.tests.ui.RelocationBatchTechMapExportUiTest">
+        <test-method is-config="true" signature="baseTestClassSetup()[pri:0, instance:com.erp.tests.ui.RelocationBatchTechMapExportUiTest@40bf4386]" started-at="2026-10-27T16:09:43 EET" name="baseTestClassSetup" finished-at="2026-10-27T16:09:47 EET" duration-ms="4657" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- baseTestClassSetup -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.RelocationBatchTechMapExportUiTest@40bf4386]" started-at="2026-10-27T16:09:47 EET" name="testSetup" finished-at="2026-10-27T16:09:48 EET" duration-ms="189" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="receiveJournalDownloadsWorkbookWithBatchColumn()[pri:10, instance:com.erp.tests.ui.RelocationBatchTechMapExportUiTest@40bf4386]" started-at="2026-10-27T16:09:48 EET" name="receiveJournalDownloadsWorkbookWithBatchColumn" finished-at="2026-10-27T16:09:52 EET" duration-ms="4577" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- receiveJournalDownloadsWorkbookWithBatchColumn -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.RelocationBatchTechMapExportUiTest@40bf4386]" started-at="2026-10-27T16:09:52 EET" name="uiTestTeardown" finished-at="2026-10-27T16:09:52 EET" duration-ms="9" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.RelocationBatchTechMapExportUiTest@40bf4386]" started-at="2026-10-27T16:09:52 EET" name="testTeardown" finished-at="2026-10-27T16:09:52 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.RelocationBatchTechMapExportUiTest@40bf4386]" started-at="2026-10-27T16:09:52 EET" name="testSetup" finished-at="2026-10-27T16:09:53 EET" duration-ms="228" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="sentHistoryDownloadsWorkbookWithBatchColumn()[pri:20, instance:com.erp.tests.ui.RelocationBatchTechMapExportUiTest@40bf4386]" started-at="2026-10-27T16:09:53 EET" name="sentHistoryDownloadsWorkbookWithBatchColumn" finished-at="2026-10-27T16:09:57 EET" duration-ms="4456" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- sentHistoryDownloadsWorkbookWithBatchColumn -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.RelocationBatchTechMapExportUiTest@40bf4386]" started-at="2026-10-27T16:09:57 EET" name="uiTestTeardown" finished-at="2026-10-27T16:09:57 EET" duration-ms="11" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.RelocationBatchTechMapExportUiTest@40bf4386]" started-at="2026-10-27T16:09:57 EET" name="testTeardown" finished-at="2026-10-27T16:09:57 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.RelocationBatchTechMapExportUiTest@40bf4386]" started-at="2026-10-27T16:09:57 EET" name="testSetup" finished-at="2026-10-27T16:09:57 EET" duration-ms="248" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="logisticsDownloadsSameBaseFormat()[pri:30, instance:com.erp.tests.ui.RelocationBatchTechMapExportUiTest@40bf4386]" started-at="2026-10-27T16:09:57 EET" name="logisticsDownloadsSameBaseFormat" finished-at="2026-10-27T16:10:04 EET" duration-ms="6251" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- logisticsDownloadsSameBaseFormat -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.RelocationBatchTechMapExportUiTest@40bf4386]" started-at="2026-10-27T16:10:06 EET" name="uiTestTeardown" finished-at="2026-10-27T16:10:06 EET" duration-ms="3" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.RelocationBatchTechMapExportUiTest@40bf4386]" started-at="2026-10-27T16:10:06 EET" name="testTeardown" finished-at="2026-10-27T16:10:06 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="cleanupExportScenario()[pri:0, instance:com.erp.tests.ui.RelocationBatchTechMapExportUiTest@40bf4386]" started-at="2026-10-27T16:10:06 EET" name="cleanupExportScenario" finished-at="2026-10-27T16:10:13 EET" duration-ms="6851" status="FAIL">
+          <exception class="java.lang.AssertionError">
+            <message>
+              <![CDATA[Relocation UI export cleanup failed]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[java.lang.AssertionError: Relocation UI export cleanup failed
+at com.erp.tests.ui.RelocationBatchTechMapExportUiTest.cleanupExportScenario(RelocationBatchTechMapExportUiTest.java:211)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethodConsideringTimeout(MethodInvocationHelper.java:71)
+at org.testng.internal.invokers.ConfigInvoker.invokeConfigurationMethod(ConfigInvoker.java:400)
+at org.testng.internal.invokers.ConfigInvoker.invokeConfigurations(ConfigInvoker.java:333)
+at org.testng.internal.invokers.TestMethodWorker.invokeAfterClassConfigurations(TestMethodWorker.java:238)
+at org.testng.internal.invokers.TestMethodWorker.invokeAfterClassMethods(TestMethodWorker.java:223)
+at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:137)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+at org.testng.TestRunner.privateRun(TestRunner.java:739)
+at org.testng.TestRunner.run(TestRunner.java:614)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+at org.testng.TestNG.runSuites(TestNG.java:1112)
+at org.testng.TestNG.run(TestNG.java:1079)
+at org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:308)
+at org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:71)
+at org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:113)
+at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+Suppressed: org.opentest4j.AssertionFailedError: 
+Expecting value to be false but was true
+at com.erp.tests.ui.RelocationBatchTechMapExportUiTest.cleanupExportScenario(RelocationBatchTechMapExportUiTest.java:208)
+... 29 more
+]]>
+            </full-stacktrace>
+          </exception> <!-- java.lang.AssertionError -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupExportScenario -->
+        <test-method is-config="true" signature="classTeardown()[pri:0, instance:com.erp.tests.ui.RelocationBatchTechMapExportUiTest@40bf4386]" started-at="2026-10-27T16:10:13 EET" name="classTeardown" finished-at="2026-10-27T16:10:13 EET" duration-ms="15" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- classTeardown -->
+      </class> <!-- com.erp.tests.ui.RelocationBatchTechMapExportUiTest -->
+    </test> <!-- Global relocation export API and real UI -->
+  </suite> <!-- Export data relocation columns -->
+</testng-results>

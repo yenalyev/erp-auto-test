@@ -1,0 +1,26 @@
+{
+  "endpoint": "http://localhost:18100",
+  "featureId": 31,
+  "acId": 866,
+  "documentationVerified": true,
+  "cases": [
+    {
+      "id": 2121,
+      "testId": "TC-BAT-REL-001",
+      "executionStatus": "FAIL",
+      "automation": true
+    },
+    {
+      "id": 2122,
+      "testId": "TC-BAT-REL-002",
+      "executionStatus": "PASS",
+      "automation": true
+    },
+    {
+      "id": 2123,
+      "testId": "TC-BAT-REL-003",
+      "executionStatus": "PASS",
+      "automation": true
+    }
+  ]
+}

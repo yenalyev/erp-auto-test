@@ -1,0 +1,72 @@
+{
+  "endpoint": "http://localhost:18100",
+  "importResponse": {
+    "runId": 397,
+    "matched": 4,
+    "created": 4,
+    "updated": 0,
+    "skippedManual": 0,
+    "skippedOutOfScope": 0,
+    "unmatched": [],
+    "outOfScope": []
+  },
+  "run": {
+    "id": 397,
+    "name": "AUTO NSP new model race dev — initial test-filter error",
+    "status": "COMPLETED",
+    "environment": "dev",
+    "version": null,
+    "assignee": "autotest",
+    "testPlanId": 88,
+    "testPlanName": "AUTO TP REQ-NSP-OUTPUT",
+    "startedAt": "2026-10-31T07:43:50.201217",
+    "completedAt": "2026-10-31T07:43:51.502815",
+    "createdAt": "2026-10-31T07:43:50.206995",
+    "items": [
+      {
+        "id": 22036,
+        "testId": "TC-NSP-OUT-API-002",
+        "title": "Обладнання: дві одиниці й точні номери",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-NSP-OUT-API-002",
+        "executedAt": "2026-10-31T09:41:03"
+      },
+      {
+        "id": 22037,
+        "testId": "TC-NSP-OUT-API-004",
+        "title": "Невалідний результат і перевитрата атомарно відхилені",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-NSP-OUT-API-004",
+        "executedAt": "2026-10-31T09:41:34"
+      },
+      {
+        "id": 22038,
+        "testId": "TC-NSP-OUT-API-005",
+        "title": "Конфліктні одночасні NONE та EQUIPMENT",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-NSP-OUT-API-005",
+        "executedAt": "2026-10-31T09:40:25"
+      },
+      {
+        "id": 22039,
+        "testId": "TC-NSP-OUT-API-006",
+        "title": "Сумісні одночасні виробництва обладнання",
+        "status": "FAIL",
+        "actualResult": "TEST_ERROR: helper used name instead of modelName; production POSTs both HTTP200, GET 2 productions / 4 equipment / raw8. Original assertion: Expected size: 1 but was: 0 in:\n[]",
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-NSP-OUT-API-006",
+        "executedAt": "2026-10-31T09:39:21"
+      }
+    ]
+  }
+}

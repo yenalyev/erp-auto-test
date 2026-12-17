@@ -1,0 +1,23 @@
+{
+  "projectId": 1,
+  "remoteRunId": "order-merge-dev-20261126-02",
+  "environment": "dev",
+  "suite": "order-merge",
+  "runName": "Об’єднання замовлень — order-merge-dev-20261126-02",
+  "results": [
+    {
+      "testCaseId": "TC-ORD-MERGE-UI-008",
+      "status": "PASS",
+      "durationMs": 36120,
+      "executedAt": "2026-11-26T17:14:50",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-ORD-MERGE-UI-007",
+      "status": "FAIL",
+      "durationMs": 9853,
+      "executedAt": "2026-11-26T17:15:49",
+      "errorMessage": "Test assertion matched only nominative role names. The displayed merge guidance names the order administrator and the gathering-location manager in dative forms and lists all three eligible statuses. The screenshot and relevant text show the actual UI."
+    }
+  ]
+}

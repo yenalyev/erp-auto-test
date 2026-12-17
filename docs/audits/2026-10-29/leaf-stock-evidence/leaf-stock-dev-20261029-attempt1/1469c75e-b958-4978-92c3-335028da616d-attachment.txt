@@ -1,0 +1,16 @@
+HTTP/1.1 200 OK
+Cache-Control=no-cache, no-store, max-age=0, must-revalidate
+Content-Length=1415
+Content-Type=application/json
+Date=Thu, 29 Oct 2026 13:59:42 GMT
+Expires=0
+Pragma=no-cache
+Strict-Transport-Security=max-age=31536000 ; includeSubDomains
+Vary=Origin
+Vary=Access-Control-Request-Method
+Vary=Access-Control-Request-Headers
+X-Content-Type-Options=nosniff
+X-Frame-Options=DENY
+X-Xss-Protection=0
+
+{"id":27481,"version":0,"type":"RESOURCE","state":"AUTO_FINISHED","description":"erp-auto-test external receive","invoiceNumber":"INV-REL-efc79198-8ee6-41b9-845c-ebbe85ce8402","items":[{"resource":{"active":true,"assetCategory":"REGULAR","category":null,"id":6761,"imagePath":null,"name":null,"nonSeries":false,"notes":null,"properties":null,"resourceFaitaAlias":null,"unit":null,"updatedAt":null},"amount":99.0,"batches":[{"id":50841,"amount":99.0,"batchUuid":"bffa61e4-c39e-45f5-8ada-56b95bc2826e","batchNumber":"leaf-36821369-7360-4ccd-947e-d7e07679c5c9-control","isProduced":false,"paidAmount":null,"accResourceId":null}]}],"equipmentItems":[],"sender":{"id":6671,"name":"leaf-supplier--loc_1793282378882_T1","kind":"LOCATION","features":["RELOCATIONS","EQUIPMENT"],"parentId":6668},"recipient":{"id":6670,"name":"leaf-control--loc_1793282378501_T1","kind":"LOCATION","features":["RELOCATIONS","EQUIPMENT"],"parentId":6668},"orderId":null,"parcelId":null,"relocationTaskId":null,"relocationTaskOrderId":null,"date":"2026-10-29","receivedAt":"2026-10-29T11:59:41.940671084Z","canGenerateInvoice":false,"hasExternalInvoicePhoto":false,"isPaidByCash":null,"paidAmount":null,"sendingPersonName":null,"sendingPersonRank":null,"receivingPersonName":null,"receivingPersonRank":null,"sendName":null,"receiveName":null,"files":[],"createdAt":"2026-10-29T13:59:41.940907743Z","updatedAt":"2026-10-29T13:59:41.940907743Z"}

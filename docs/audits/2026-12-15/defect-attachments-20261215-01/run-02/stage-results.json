@@ -1,0 +1,115 @@
+{
+  "importResult": {
+    "runId": 285,
+    "matched": 8,
+    "created": 8,
+    "updated": 0,
+    "skippedManual": 0,
+    "skippedOutOfScope": 0,
+    "unmatched": [],
+    "outOfScope": []
+  },
+  "readback": {
+    "id": 285,
+    "name": "AUTO Брак: вкладення — run-02",
+    "status": "COMPLETED",
+    "environment": "dev",
+    "version": null,
+    "assignee": "autotest",
+    "testPlanId": 63,
+    "testPlanName": "AUTO TP REQ-DEF-ATT",
+    "startedAt": "2026-12-15T12:19:11.665174",
+    "completedAt": "2026-12-15T12:19:11.909891",
+    "createdAt": "2026-12-15T12:19:11.665325",
+    "items": [
+      {
+        "id": 17887,
+        "testId": "TC-DEF-ATT-API-01",
+        "title": "П’ять файлів: збереження й побайтове завантаження",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-DEF-ATT-API-01",
+        "executedAt": "2026-12-15T14:16:14.318"
+      },
+      {
+        "id": 17888,
+        "testId": "TC-DEF-ATT-API-07",
+        "title": "Додавання під час редагування",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-DEF-ATT-API-07",
+        "executedAt": "2026-12-15T14:16:11.45"
+      },
+      {
+        "id": 17889,
+        "testId": "TC-DEF-ATT-API-08",
+        "title": "Конкурентне додавання не обходить максимум 5",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-DEF-ATT-API-08",
+        "executedAt": "2026-12-15T14:16:07.443"
+      },
+      {
+        "id": 17890,
+        "testId": "TC-DEF-ATT-UI-05",
+        "title": "Перевищення сумарного розміру й відновлення",
+        "status": "FAIL",
+        "actualResult": "Cannot set buffer larger than 50Mb, please write it to a file and pass its path instead.",
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-DEF-ATT-UI-05",
+        "executedAt": "2026-12-15T14:16:52.411"
+      },
+      {
+        "id": 17891,
+        "testId": "TC-DEF-ATT-UI-07",
+        "title": "Один файл завантажується одразу",
+        "status": "FAIL",
+        "actualResult": "Timeout 10000ms exceeded",
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-DEF-ATT-UI-07",
+        "executedAt": "2026-12-15T14:17:05.011"
+      },
+      {
+        "id": 17892,
+        "testId": "TC-DEF-ATT-UI-08",
+        "title": "Попап, окремі файли та ZIP",
+        "status": "FAIL",
+        "actualResult": "\r\nMultiple Failures (5 failures)\r\n-- failure 1 --\r\nExpecting actual:\r\n  \"Вкладення: def-att-c78eca83_1797336991488_T3\nФайл\t\n\nакт-0.pdf\n\t\n\n\nакт-1.pdf\n\t\nClose\"\r\nto contain:\r\n  [\"Вкладення · 2\",\r\n    \"def-att-c78eca83_1797336991488_T3\",\r\n    \"PDF\",\r\n    \"Завантажити всі (.zip)\"]\r\nbut could not find:\r\n  [\"Вкладення · 2\", \"PDF\", \"Завантажити всі (.zip)\"]\r\n \r\nat DefectAttachmentsUiTest.multipleFilesShowMetadataAndDownloadIndividualAndZip(DefectAttachmentsUiTest.java:150)\r\n-- failure 2 --\r\nExpecting actual:\r\n  \"Вкладення: def-att-c78eca83_1797336991488_T3\nФайл\t\n\nакт-0.pdf\n\t\n\n\nакт-1.pdf\n\t\nClose\"\r\nto contain pattern:\r\n  \"(15\\.12\\.2026|2026-12-15)\"\r\nat DefectAttachmentsUiTest.multipleFilesShowMetadataAndDownloadIndividualAndZip(DefectAttachmentsUiTest.java:153)\r\n-- failure 3 --\r\n[Attachment size shown] \r\nExpecting actual:\r\n  \"акт-0.pdf\n\t\"\r\nto contain pattern:\r\n  \"(128|129|0[,.]1).*([Бб]|KB|кБ|МБ)\"\r\nat DefectAttachmentsUiTest.multipleFilesShowMetadataAndDownloadIndividualAndZip(DefectAttachmentsUiTest.java:161)\r\n-- failure 4 --\r\n[Attachment size shown] \r\nExpecting actual:\r\n  \"акт-1.pdf\n\t\"\r\nto contain pattern:\r\n  \"(128|129|0[,.]1).*([Бб]|KB|кБ|МБ)\"\r\nat DefectAttachmentsUiTest.multipleFilesShowMetadataAndDownloadIndividualAndZip(DefectAttachmentsUiTest.java:161)\r\n-- failure 5 --\r\nexpected: 1\r\n but was: 0\r\nat DefectAttachmentsUiTest.multipleFilesShowMetadataAndDownloadIndividualAndZip(DefectAttachmentsUiTest.java:165)",
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-DEF-ATT-UI-08",
+        "executedAt": "2026-12-15T14:16:45.642"
+      },
+      {
+        "id": 17893,
+        "testId": "TC-DEF-ATT-UI-09",
+        "title": "Видалення збереженого й додавання нового",
+        "status": "FAIL",
+        "actualResult": "Locator expected to be visible\nCall log:\n  - Locator.expect with timeout 5000ms\n  - waiting for getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName(\"Прибрати акт-0.pdf\").setExact(true))",
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-DEF-ATT-UI-09",
+        "executedAt": "2026-12-15T14:16:36.776"
+      },
+      {
+        "id": 17894,
+        "testId": "TC-DEF-ATT-UI-11",
+        "title": "Без вкладень перша клітинка порожня",
+        "status": "FAIL",
+        "actualResult": "Locator expected to have text: \nReceived: 15.12.2026\n\nCall log:\n  - Locator.expect with timeout 5000ms\n  - waiting for locator(\"tr\").filter(new Locator.FilterOptions().setHasText(\"def-att-c78eca83-empty-row\")).locator(\"td\").first()\n    9 × locator resolved to <td data-slot=\"table-cell\" class=\"p-2 align-middle [&:has([role=checkbox])]:pr-0 font-medium text-sm py-5 whitespace-nowrap\">15.12.2026</td>\n      - unexpected value \"15.12.2026\"",
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-DEF-ATT-UI-11",
+        "executedAt": "2026-12-15T14:16:55.05"
+      }
+    ]
+  }
+}

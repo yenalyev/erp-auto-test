@@ -1,0 +1,299 @@
+{
+  "environment": "dev",
+  "featureId": "REQ-MFG-CUK-EDIT",
+  "suite": "tech-map-cukrarnia-edit",
+  "sources": [
+    "target/tm-cuk-contract-review-dev",
+    "target/tm-cuk-contract-review-ui"
+  ],
+  "counts": {
+    "PASS": 13
+  },
+  "results": [
+    {
+      "testCaseId": "TC-TM-CUK-API-006",
+      "method": "closedLocationModeRejectsStaleFormSave",
+      "status": "PASS",
+      "durationMs": 18242,
+      "executedAt": "2026-10-27T10:45:04",
+      "parameters": [],
+      "errorMessage": null,
+      "source": "target/tm-cuk-contract-review-dev"
+    },
+    {
+      "testCaseId": "TC-TM-CUK-API-001",
+      "method": "parentContextLoadsDescendantMap",
+      "status": "PASS",
+      "durationMs": 1798,
+      "executedAt": "2026-10-27T10:45:33",
+      "parameters": [],
+      "errorMessage": null,
+      "source": "target/tm-cuk-contract-review-dev"
+    },
+    {
+      "testCaseId": "TC-TM-CUK-API-005",
+      "method": "readOnlyActorCannotUpdate",
+      "status": "PASS",
+      "durationMs": 4717,
+      "executedAt": "2026-10-27T10:45:46",
+      "parameters": [],
+      "errorMessage": null,
+      "source": "target/tm-cuk-contract-review-dev"
+    },
+    {
+      "testCaseId": "TC-TM-CUK-API-002",
+      "method": "renamePreservesVersionAndLocation",
+      "status": "PASS",
+      "durationMs": 1722,
+      "executedAt": "2026-10-27T10:46:01",
+      "parameters": [],
+      "errorMessage": null,
+      "source": "target/tm-cuk-contract-review-dev"
+    },
+    {
+      "testCaseId": "TC-TM-CUK-API-003",
+      "method": "structuralEditPreservesAllBindings",
+      "status": "PASS",
+      "durationMs": 2668,
+      "executedAt": "2026-10-27T10:46:13",
+      "parameters": [
+        "false"
+      ],
+      "errorMessage": null,
+      "source": "target/tm-cuk-contract-review-dev"
+    },
+    {
+      "testCaseId": "TC-TM-CUK-API-003",
+      "method": "structuralEditPreservesAllBindings",
+      "status": "PASS",
+      "durationMs": 4112,
+      "executedAt": "2026-10-27T10:46:28",
+      "parameters": [
+        "true"
+      ],
+      "errorMessage": null,
+      "source": "target/tm-cuk-contract-review-dev"
+    },
+    {
+      "testCaseId": "TC-TM-CUK-API-004",
+      "method": "validationDoesNotCreateVersion",
+      "status": "PASS",
+      "durationMs": 2096,
+      "executedAt": "2026-10-27T10:46:49",
+      "parameters": [
+        "zero"
+      ],
+      "errorMessage": null,
+      "source": "target/tm-cuk-contract-review-dev"
+    },
+    {
+      "testCaseId": "TC-TM-CUK-API-004",
+      "method": "validationDoesNotCreateVersion",
+      "status": "PASS",
+      "durationMs": 2018,
+      "executedAt": "2026-10-27T10:47:01",
+      "parameters": [
+        "overlap"
+      ],
+      "errorMessage": null,
+      "source": "target/tm-cuk-contract-review-dev"
+    },
+    {
+      "testCaseId": "TC-TM-CUK-UI-003",
+      "method": "cancelHasNoSideEffects",
+      "status": "PASS",
+      "durationMs": 14202,
+      "executedAt": "2026-10-27T10:52:32",
+      "parameters": [],
+      "errorMessage": null,
+      "source": "target/tm-cuk-contract-review-ui"
+    },
+    {
+      "testCaseId": "TC-TM-CUK-UI-004",
+      "method": "invalidAmountKeepsFormAndOriginal",
+      "status": "PASS",
+      "durationMs": 5878,
+      "executedAt": "2026-10-27T10:52:59",
+      "parameters": [],
+      "errorMessage": null,
+      "source": "target/tm-cuk-contract-review-ui"
+    },
+    {
+      "testCaseId": "TC-TM-CUK-UI-005",
+      "method": "ownLocationEditingStillWorks",
+      "status": "PASS",
+      "durationMs": 11260,
+      "executedAt": "2026-10-27T10:53:19",
+      "parameters": [],
+      "errorMessage": null,
+      "source": "target/tm-cuk-contract-review-ui"
+    },
+    {
+      "testCaseId": "TC-TM-CUK-UI-001",
+      "method": "renameWithoutLeavingCukrarnia",
+      "status": "PASS",
+      "durationMs": 11571,
+      "executedAt": "2026-10-27T10:53:46",
+      "parameters": [],
+      "errorMessage": null,
+      "source": "target/tm-cuk-contract-review-ui"
+    },
+    {
+      "testCaseId": "TC-TM-CUK-UI-002",
+      "method": "structuralEditWithoutLeavingCukrarnia",
+      "status": "PASS",
+      "durationMs": 5581,
+      "executedAt": "2026-10-27T10:54:12",
+      "parameters": [],
+      "errorMessage": null,
+      "source": "target/tm-cuk-contract-review-ui"
+    }
+  ],
+  "configurationFailures": [],
+  "framework": {
+    "total": 112,
+    "passed": 112,
+    "failed": 0,
+    "skipped": 0
+  },
+  "beforeTargetedRerun": [
+    {
+      "testCaseId": "TC-TM-CUK-API-006",
+      "method": "closedLocationModeRejectsStaleFormSave",
+      "status": "PASS",
+      "durationMs": 18242,
+      "executedAt": "2026-10-27T10:45:04",
+      "parameters": [],
+      "errorMessage": null,
+      "source": "target/tm-cuk-contract-review-dev"
+    },
+    {
+      "testCaseId": "TC-TM-CUK-API-001",
+      "method": "parentContextLoadsDescendantMap",
+      "status": "PASS",
+      "durationMs": 1798,
+      "executedAt": "2026-10-27T10:45:33",
+      "parameters": [],
+      "errorMessage": null,
+      "source": "target/tm-cuk-contract-review-dev"
+    },
+    {
+      "testCaseId": "TC-TM-CUK-API-005",
+      "method": "readOnlyActorCannotUpdate",
+      "status": "PASS",
+      "durationMs": 4717,
+      "executedAt": "2026-10-27T10:45:46",
+      "parameters": [],
+      "errorMessage": null,
+      "source": "target/tm-cuk-contract-review-dev"
+    },
+    {
+      "testCaseId": "TC-TM-CUK-API-002",
+      "method": "renamePreservesVersionAndLocation",
+      "status": "PASS",
+      "durationMs": 1722,
+      "executedAt": "2026-10-27T10:46:01",
+      "parameters": [],
+      "errorMessage": null,
+      "source": "target/tm-cuk-contract-review-dev"
+    },
+    {
+      "testCaseId": "TC-TM-CUK-API-003",
+      "method": "structuralEditPreservesAllBindings",
+      "status": "PASS",
+      "durationMs": 2668,
+      "executedAt": "2026-10-27T10:46:13",
+      "parameters": [
+        "false"
+      ],
+      "errorMessage": null,
+      "source": "target/tm-cuk-contract-review-dev"
+    },
+    {
+      "testCaseId": "TC-TM-CUK-API-003",
+      "method": "structuralEditPreservesAllBindings",
+      "status": "PASS",
+      "durationMs": 4112,
+      "executedAt": "2026-10-27T10:46:28",
+      "parameters": [
+        "true"
+      ],
+      "errorMessage": null,
+      "source": "target/tm-cuk-contract-review-dev"
+    },
+    {
+      "testCaseId": "TC-TM-CUK-API-004",
+      "method": "validationDoesNotCreateVersion",
+      "status": "PASS",
+      "durationMs": 2096,
+      "executedAt": "2026-10-27T10:46:49",
+      "parameters": [
+        "zero"
+      ],
+      "errorMessage": null,
+      "source": "target/tm-cuk-contract-review-dev"
+    },
+    {
+      "testCaseId": "TC-TM-CUK-API-004",
+      "method": "validationDoesNotCreateVersion",
+      "status": "PASS",
+      "durationMs": 2018,
+      "executedAt": "2026-10-27T10:47:01",
+      "parameters": [
+        "overlap"
+      ],
+      "errorMessage": null,
+      "source": "target/tm-cuk-contract-review-dev"
+    },
+    {
+      "testCaseId": "TC-TM-CUK-UI-003",
+      "method": "cancelHasNoSideEffects",
+      "status": "FAIL",
+      "durationMs": 16038,
+      "executedAt": "2026-10-27T10:47:15",
+      "parameters": [],
+      "errorMessage": "Locator expected to be visible\nCall log:\n  - Locator.expect with timeout 5000ms\n  - waiting for getByText(\"tm-cuk-6cddab29-source\", new Page.GetByTextOptions().setExact(true))",
+      "source": "target/tm-cuk-contract-review-dev"
+    },
+    {
+      "testCaseId": "TC-TM-CUK-UI-004",
+      "method": "invalidAmountKeepsFormAndOriginal",
+      "status": "PASS",
+      "durationMs": 10921,
+      "executedAt": "2026-10-27T10:47:43",
+      "parameters": [],
+      "errorMessage": null,
+      "source": "target/tm-cuk-contract-review-dev"
+    },
+    {
+      "testCaseId": "TC-TM-CUK-UI-005",
+      "method": "ownLocationEditingStillWorks",
+      "status": "PASS",
+      "durationMs": 10248,
+      "executedAt": "2026-10-27T10:48:05",
+      "parameters": [],
+      "errorMessage": null,
+      "source": "target/tm-cuk-contract-review-dev"
+    },
+    {
+      "testCaseId": "TC-TM-CUK-UI-001",
+      "method": "renameWithoutLeavingCukrarnia",
+      "status": "PASS",
+      "durationMs": 10160,
+      "executedAt": "2026-10-27T10:48:27",
+      "parameters": [],
+      "errorMessage": null,
+      "source": "target/tm-cuk-contract-review-dev"
+    },
+    {
+      "testCaseId": "TC-TM-CUK-UI-002",
+      "method": "structuralEditWithoutLeavingCukrarnia",
+      "status": "PASS",
+      "durationMs": 10264,
+      "executedAt": "2026-10-27T10:48:48",
+      "parameters": [],
+      "errorMessage": null,
+      "source": "target/tm-cuk-contract-review-dev"
+    }
+  ]
+}

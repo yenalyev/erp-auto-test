@@ -1,0 +1,32 @@
+Request method:	POST
+Request URI:	https://dev.cukerochka.sbs/server/api/v1/defects
+Proxy:			<none>
+Request params:	<none>
+Query params:	<none>
+Form params:	<none>
+Path params:	<none>
+Headers:		Accept=application/json, application/javascript, text/javascript, text/json
+				Content-Type=multipart/form-data
+Cookies: <redacted>
+Multiparts:		------------
+				Content-Disposition: form-data; name = request; filename = file
+				Content-Type: application/json
+
+				{
+    "date": "2026-10-29",
+    "storageId": 6403,
+    "resourceId": 6595,
+    "description": "nsp-transfer-b44eb7f2-daca-417a-9de8-0847f265ac17",
+    "amount": 2.0,
+    "type": "STORAGE",
+    "isProduced": true,
+    "defectBatches": [
+        {
+            "batchUuid": "c6f9859a-890a-4889-aabc-5663029bed4c",
+            "batchNumber": "29.10.2026-6595-1",
+            "isProduced": true,
+            "amount": 2.0
+        }
+    ]
+}
+Body:			<none>

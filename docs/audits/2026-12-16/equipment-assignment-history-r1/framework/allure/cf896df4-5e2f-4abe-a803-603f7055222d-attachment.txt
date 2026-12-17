@@ -1,0 +1,16 @@
+Request method:	POST
+Request URI:	http://127.0.0.1:55131/echo
+Proxy:			<none>
+Request params:	<none>
+Query params:	<none>
+Form params:	<none>
+Path params:	<none>
+Headers:		Accept=*/*
+				Content-Type=multipart/form-data
+Cookies: <redacted>
+Multiparts:		------------
+				Content-Disposition: form-data; name = file; filename = sample.txt
+				Content-Type: text/plain
+
+				[112, 97, 121, 108, 111, 97, 100, 45, 107, 101, 112, 116]
+Body:			<none>

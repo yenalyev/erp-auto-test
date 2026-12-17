@@ -1,0 +1,255 @@
+[ {
+  "kind" : "FLY_POINT",
+  "rootId" : 4428,
+  "targetId" : 4429,
+  "actor" : "autotest-crew-inventory-operator-630bcc269df0",
+  "targetAdjust" : true,
+  "parentAdjustBefore" : false,
+  "meBefore" : {
+    "username" : "autotest-crew-inventory-operator-630bcc269df0",
+    "allowedStorageIds" : [ ],
+    "permissions" : [ "business-unit-alert::create", "business-unit-alert::delete", "business-unit-alert::read", "business-unit-alert::update", "business-unit-alert::view", "business-unit::create", "business-unit::delete", "business-unit::update", "defect::create", "defect::delete", "defect::dispose", "defect::read", "defect::update", "defect::view", "disassemble-list::read", "disassemble::create", "disassemble::delete", "disassemble::update", "disassemble::view", "employee-list::read", "employee::create", "employee::delete", "employee::update", "employee::view", "equipment-assignment::update", "equipment-category-list::read", "equipment-category::view", "equipment::create", "equipment::read", "equipment::update", "equipment::view", "fly-point-relocation::create", "fly-point::read", "incident::create", "incident::delete", "incident::view", "inventory-write-off::read", "inventory-write-off::update", "inventory::create", "inventory::delete", "inventory::update", "inventory::view", "measurement-unit-list::read", "measurement-unit::view", "non-series-production::create", "non-series-production::delete", "non-series-production::read", "non-series-production::update", "non-series-production::view", "order::create", "order::read", "order::update", "order::view", "plan-distribution::update", "plan-list::read", "plan::create", "plan::delete", "plan::update", "plan::view", "production-list::read", "production-order::read", "production-order::tasks", "production::create", "production::delete", "production::update", "production::view", "project-production-template::create", "project-production-template::delete", "project-production-template::read", "project-production-template::update", "project-production-template::view", "project-production::create", "project-production::delete", "project-production::read", "project-production::update", "project-production::view", "relocation-active::update", "relocation-list::read", "relocation::create", "relocation::delete", "relocation::update", "relocation::view", "resource-batch-selection::update", "resource-category-list::read", "resource-category::view", "resource-list::read", "resource-operation-history::read", "resource-operation-history::view", "resource-reconciliation::read", "resource-reconciliation::view", "resource::view", "shift-list::read", "shift::create", "shift::delete", "shift::read", "shift::update", "shift::view", "statistics-plan-execution::read", "statistics-plan-execution::view", "statistics-plan::read", "statistics-plan::view", "tech-map-list::read", "tech-map-mode::update", "tech-map::create", "tech-map::delete", "tech-map::update", "tech-map::view", "unit-analytics::read", "unit-analytics::view" ],
+    "scopedPermissions" : [ ],
+    "grants" : [ {
+      "id" : 3586,
+      "name" : "Керівник локації",
+      "direct" : false,
+      "scopeKind" : "LOCATION",
+      "storage" : {
+        "id" : 4429,
+        "name" : "inv-diag-fly--loc_1792421050235_T3"
+      },
+      "storageKinds" : null
+    }, {
+      "id" : 3587,
+      "name" : "Екіпажі: облік",
+      "direct" : false,
+      "scopeKind" : "LOCATION",
+      "storage" : {
+        "id" : 4429,
+        "name" : "inv-diag-fly--loc_1792421050235_T3"
+      },
+      "storageKinds" : null
+    } ]
+  },
+  "apiInventoryStatusBefore" : 200,
+  "directAll" : {
+    "requested" : "https://dev.cukerochka.sbs/inventory?storageId=4429",
+    "url" : "https://dev.cukerochka.sbs/analytics/unit-analytics",
+    "conductVisible" : false,
+    "editorVisible" : false,
+    "body" : "Цукерочка\nToggle Sidebar\nDEV\nАналітика\nПідрозділи\nСловники\nДовідники ресурсів\nВсі локації\nAutotest CREW_INVENTORY_OPERATOR\nОбороти\nЗалишки\nРесурси\nБоєприпас\nПлати ініціації\nІніціатори\nДетонатори\nПостачальник\nПеріод\nвід 01.01.2025\nЗа період\nПо місяцях\nПо ресурсах\nВикористано та отримано\n\nЗа обраний період\n\nНемає даних для відображення",
+    "targetResponses" : [ ]
+  },
+  "directDefault" : {
+    "requested" : "https://dev.cukerochka.sbs/inventory?storageId=4429",
+    "url" : "https://dev.cukerochka.sbs/analytics/unit-analytics",
+    "conductVisible" : false,
+    "editorVisible" : false,
+    "body" : "Цукерочка\nToggle Sidebar\nDEV\nАналітика\nПідрозділи\nСловники\nДовідники ресурсів\nВсі локації\nAutotest CREW_INVENTORY_OPERATOR\nОбороти\nЗалишки\nРесурси\nБоєприпас\nПлати ініціації\nІніціатори\nДетонатори\nПостачальник\nПеріод\nвід 01.01.2025\nЗа період\nПо місяцях\nПо ресурсах\nВикористано та отримано\n\nЗа обраний період\n\nНемає даних для відображення",
+    "targetResponses" : [ ]
+  },
+  "editorBefore" : {
+    "requested" : "https://dev.cukerochka.sbs/inventory/4429",
+    "url" : "https://dev.cukerochka.sbs/analytics/unit-analytics",
+    "conductVisible" : false,
+    "editorVisible" : false,
+    "body" : "Цукерочка\nToggle Sidebar\nDEV\nАналітика\nПідрозділи\nСловники\nДовідники ресурсів\nВсі локації\nAutotest CREW_INVENTORY_OPERATOR\nОбороти\nЗалишки\nРесурси\nБоєприпас\nПлати ініціації\nІніціатори\nДетонатори\nПостачальник\nПеріод\nвід 01.01.2025\nЗа період\nПо місяцях\nПо ресурсах\nВикористано та отримано\n\nЗа обраний період\n\nНемає даних для відображення",
+    "targetResponses" : [ ]
+  },
+  "meAfter" : {
+    "username" : "autotest-crew-inventory-operator-630bcc269df0",
+    "allowedStorageIds" : [ 4428 ],
+    "permissions" : [ "business-unit-alert::create", "business-unit-alert::delete", "business-unit-alert::read", "business-unit-alert::update", "business-unit-alert::view", "business-unit-list::read", "business-unit::create", "business-unit::delete", "business-unit::update", "defect::create", "defect::delete", "defect::dispose", "defect::read", "defect::update", "defect::view", "disassemble-list::read", "disassemble::create", "disassemble::delete", "disassemble::update", "disassemble::view", "employee-list::read", "employee::create", "employee::delete", "employee::update", "employee::view", "equipment-assignment::update", "equipment-category-list::read", "equipment-category::view", "equipment::create", "equipment::read", "equipment::update", "equipment::view", "fly-point-relocation::create", "fly-point::read", "incident::create", "incident::delete", "incident::view", "inventory-list::read", "inventory-write-off::read", "inventory-write-off::update", "inventory::create", "inventory::delete", "inventory::update", "inventory::view", "measurement-unit-list::read", "measurement-unit::view", "non-series-production::create", "non-series-production::delete", "non-series-production::read", "non-series-production::update", "non-series-production::view", "order::create", "order::read", "order::update", "order::view", "plan-distribution::update", "plan-list::read", "plan::create", "plan::delete", "plan::update", "plan::view", "production-list::read", "production-order::read", "production-order::tasks", "production::create", "production::delete", "production::update", "production::view", "project-production-template::create", "project-production-template::delete", "project-production-template::read", "project-production-template::update", "project-production-template::view", "project-production::create", "project-production::delete", "project-production::read", "project-production::update", "project-production::view", "relocation-active::update", "relocation-list::read", "relocation::create", "relocation::delete", "relocation::update", "relocation::view", "resource-batch-selection::update", "resource-category-list::read", "resource-category::view", "resource-list::read", "resource-operation-history::read", "resource-operation-history::view", "resource-reconciliation::read", "resource-reconciliation::view", "resource::view", "shift-list::read", "shift::create", "shift::delete", "shift::read", "shift::update", "shift::view", "statistics-plan-execution::read", "statistics-plan-execution::view", "statistics-plan::read", "statistics-plan::view", "tech-map-list::read", "tech-map-mode::update", "tech-map::create", "tech-map::delete", "tech-map::update", "tech-map::view", "unit-analytics::read", "unit-analytics::view" ],
+    "scopedPermissions" : [ {
+      "storageIds" : [ 4428 ],
+      "permissions" : [ "business-unit-list::read", "fly-point::read", "inventory-list::read", "inventory::view" ]
+    } ],
+    "grants" : [ {
+      "id" : 3588,
+      "name" : "Локації: Бачити локацію",
+      "direct" : true,
+      "scopeKind" : "LOCATION",
+      "storage" : {
+        "id" : 4428,
+        "name" : "inv-diag-root--loc_1792421048408_T3"
+      },
+      "storageKinds" : null
+    }, {
+      "id" : 3586,
+      "name" : "Керівник локації",
+      "direct" : false,
+      "scopeKind" : "LOCATION",
+      "storage" : {
+        "id" : 4429,
+        "name" : "inv-diag-fly--loc_1792421050235_T3"
+      },
+      "storageKinds" : null
+    }, {
+      "id" : 3587,
+      "name" : "Екіпажі: облік",
+      "direct" : false,
+      "scopeKind" : "LOCATION",
+      "storage" : {
+        "id" : 4429,
+        "name" : "inv-diag-fly--loc_1792421050235_T3"
+      },
+      "storageKinds" : null
+    }, {
+      "id" : 3589,
+      "name" : "Залишки: Переглядати залишки",
+      "direct" : true,
+      "scopeKind" : "LOCATION",
+      "storage" : {
+        "id" : 4428,
+        "name" : "inv-diag-root--loc_1792421048408_T3"
+      },
+      "storageKinds" : null
+    } ]
+  },
+  "parentAdjustAfter" : false,
+  "targetAdjustAfter" : true,
+  "withReadOnlyWorkspace" : {
+    "requested" : "https://dev.cukerochka.sbs/inventory?storageId=4429",
+    "url" : "https://dev.cukerochka.sbs/inventory?storageId=4429",
+    "conductVisible" : true,
+    "editorVisible" : false,
+    "body" : "Цукерочка\nToggle Sidebar\nDEV\nЗалишки\nБрак\nЕкіпажі\nАналітика\ninv-diag-root--loc_1792421048408_T3\nAutotest CREW_INVENTORY_OPERATOR\nРесурси та залишки\n—\ninv-diag-fly--loc_1792421050235_T3\nІнвентаризація\nСповіщення\nНадзвичайна подія\nІсторія НП\nЕкспорт в Excel\nПошук\nРесурс\nВсі\nКатегорії\nПостачальник\nПоказувати нульові\nзалишки\nСкопіювати\nЗображення\n\tРесурс\tВсього\nПоказувати по:\n100\nСторінка 1 з 1",
+    "targetResponses" : [ "200 https://dev.cukerochka.sbs/server/api/v1/storages/4429/names?id=4429", "200 https://dev.cukerochka.sbs/server/api/v1/storages/4429/inventory/state" ]
+  },
+  "editorAfter" : {
+    "requested" : "https://dev.cukerochka.sbs/inventory/4429",
+    "url" : "https://dev.cukerochka.sbs/inventory/4429",
+    "conductVisible" : false,
+    "editorVisible" : true,
+    "body" : "Цукерочка\nToggle Sidebar\nDEV\nЗалишки\nБрак\nЕкіпажі\nАналітика\ninv-diag-root--loc_1792421048408_T3\nAutotest CREW_INVENTORY_OPERATOR\nНазад\nІнвентаризація — inv-diag-fly--loc_1792421050235_T3\nОберіть ресурс\nДодати\nКоментар\n\nЗберігається до кожної зміни залишку цієї інвентаризації та видно в історії операцій. 0/1000\n\nЗберегти",
+    "targetResponses" : [ "200 https://dev.cukerochka.sbs/server/api/v1/storages/4429/storage-item", "200 https://dev.cukerochka.sbs/server/api/v1/storages/4429" ]
+  }
+}, {
+  "kind" : "CREW",
+  "rootId" : 4430,
+  "targetId" : 4431,
+  "actor" : "autotest-crew-inventory-operator-706014746aec",
+  "targetAdjust" : true,
+  "parentAdjustBefore" : false,
+  "meBefore" : {
+    "username" : "autotest-crew-inventory-operator-706014746aec",
+    "allowedStorageIds" : [ ],
+    "permissions" : [ "business-unit-alert::create", "business-unit-alert::delete", "business-unit-alert::read", "business-unit-alert::update", "business-unit-alert::view", "business-unit::create", "business-unit::delete", "business-unit::update", "defect::create", "defect::delete", "defect::dispose", "defect::read", "defect::update", "defect::view", "disassemble-list::read", "disassemble::create", "disassemble::delete", "disassemble::update", "disassemble::view", "employee-list::read", "employee::create", "employee::delete", "employee::update", "employee::view", "equipment-assignment::update", "equipment-category-list::read", "equipment-category::view", "equipment::create", "equipment::read", "equipment::update", "equipment::view", "fly-point-relocation::create", "fly-point::read", "incident::create", "incident::delete", "incident::view", "inventory-write-off::read", "inventory-write-off::update", "inventory::create", "inventory::delete", "inventory::update", "inventory::view", "measurement-unit-list::read", "measurement-unit::view", "non-series-production::create", "non-series-production::delete", "non-series-production::read", "non-series-production::update", "non-series-production::view", "order::create", "order::read", "order::update", "order::view", "plan-distribution::update", "plan-list::read", "plan::create", "plan::delete", "plan::update", "plan::view", "production-list::read", "production-order::read", "production-order::tasks", "production::create", "production::delete", "production::update", "production::view", "project-production-template::create", "project-production-template::delete", "project-production-template::read", "project-production-template::update", "project-production-template::view", "project-production::create", "project-production::delete", "project-production::read", "project-production::update", "project-production::view", "relocation-active::update", "relocation-list::read", "relocation::create", "relocation::delete", "relocation::update", "relocation::view", "resource-batch-selection::update", "resource-category-list::read", "resource-category::view", "resource-list::read", "resource-operation-history::read", "resource-operation-history::view", "resource-reconciliation::read", "resource-reconciliation::view", "resource::view", "shift-list::read", "shift::create", "shift::delete", "shift::read", "shift::update", "shift::view", "statistics-plan-execution::read", "statistics-plan-execution::view", "statistics-plan::read", "statistics-plan::view", "tech-map-list::read", "tech-map-mode::update", "tech-map::create", "tech-map::delete", "tech-map::update", "tech-map::view", "unit-analytics::read", "unit-analytics::view" ],
+    "scopedPermissions" : [ ],
+    "grants" : [ {
+      "id" : 3590,
+      "name" : "Керівник локації",
+      "direct" : false,
+      "scopeKind" : "LOCATION",
+      "storage" : {
+        "id" : 4431,
+        "name" : "inv-diag-crew--loc_1792421089853_T3"
+      },
+      "storageKinds" : null
+    }, {
+      "id" : 3591,
+      "name" : "Екіпажі: облік",
+      "direct" : false,
+      "scopeKind" : "LOCATION",
+      "storage" : {
+        "id" : 4431,
+        "name" : "inv-diag-crew--loc_1792421089853_T3"
+      },
+      "storageKinds" : null
+    } ]
+  },
+  "apiInventoryStatusBefore" : 200,
+  "directAll" : {
+    "requested" : "https://dev.cukerochka.sbs/inventory?storageId=4431",
+    "url" : "https://dev.cukerochka.sbs/analytics/unit-analytics",
+    "conductVisible" : false,
+    "editorVisible" : false,
+    "body" : "Цукерочка\nToggle Sidebar\nDEV\nАналітика\nПідрозділи\nСловники\nДовідники ресурсів\nВсі локації\nAutotest CREW_INVENTORY_OPERATOR\nОбороти\nЗалишки\nРесурси\nБоєприпас\nПлати ініціації\nІніціатори\nДетонатори\nПостачальник\nПеріод\nвід 01.01.2025\nЗа період\nПо місяцях\nПо ресурсах\nВикористано та отримано\n\nЗа обраний період\n\nНемає даних для відображення",
+    "targetResponses" : [ ]
+  },
+  "directDefault" : {
+    "requested" : "https://dev.cukerochka.sbs/inventory?storageId=4431",
+    "url" : "https://dev.cukerochka.sbs/analytics/unit-analytics",
+    "conductVisible" : false,
+    "editorVisible" : false,
+    "body" : "Цукерочка\nToggle Sidebar\nDEV\nАналітика\nПідрозділи\nСловники\nДовідники ресурсів\nВсі локації\nAutotest CREW_INVENTORY_OPERATOR\nОбороти\nЗалишки\nРесурси\nБоєприпас\nПлати ініціації\nІніціатори\nДетонатори\nПостачальник\nПеріод\nвід 01.01.2025\nЗа період\nПо місяцях\nПо ресурсах\nВикористано та отримано\n\nЗа обраний період\n\nНемає даних для відображення",
+    "targetResponses" : [ ]
+  },
+  "editorBefore" : {
+    "requested" : "https://dev.cukerochka.sbs/inventory/4431",
+    "url" : "https://dev.cukerochka.sbs/analytics/unit-analytics",
+    "conductVisible" : false,
+    "editorVisible" : false,
+    "body" : "Цукерочка\nToggle Sidebar\nDEV\nАналітика\nПідрозділи\nСловники\nДовідники ресурсів\nВсі локації\nAutotest CREW_INVENTORY_OPERATOR\nОбороти\nЗалишки\nРесурси\nБоєприпас\nПлати ініціації\nІніціатори\nДетонатори\nПостачальник\nПеріод\nвід 01.01.2025\nЗа період\nПо місяцях\nПо ресурсах\nВикористано та отримано\n\nЗа обраний період\n\nНемає даних для відображення",
+    "targetResponses" : [ ]
+  },
+  "meAfter" : {
+    "username" : "autotest-crew-inventory-operator-706014746aec",
+    "allowedStorageIds" : [ 4430 ],
+    "permissions" : [ "business-unit-alert::create", "business-unit-alert::delete", "business-unit-alert::read", "business-unit-alert::update", "business-unit-alert::view", "business-unit-list::read", "business-unit::create", "business-unit::delete", "business-unit::update", "defect::create", "defect::delete", "defect::dispose", "defect::read", "defect::update", "defect::view", "disassemble-list::read", "disassemble::create", "disassemble::delete", "disassemble::update", "disassemble::view", "employee-list::read", "employee::create", "employee::delete", "employee::update", "employee::view", "equipment-assignment::update", "equipment-category-list::read", "equipment-category::view", "equipment::create", "equipment::read", "equipment::update", "equipment::view", "fly-point-relocation::create", "fly-point::read", "incident::create", "incident::delete", "incident::view", "inventory-list::read", "inventory-write-off::read", "inventory-write-off::update", "inventory::create", "inventory::delete", "inventory::update", "inventory::view", "measurement-unit-list::read", "measurement-unit::view", "non-series-production::create", "non-series-production::delete", "non-series-production::read", "non-series-production::update", "non-series-production::view", "order::create", "order::read", "order::update", "order::view", "plan-distribution::update", "plan-list::read", "plan::create", "plan::delete", "plan::update", "plan::view", "production-list::read", "production-order::read", "production-order::tasks", "production::create", "production::delete", "production::update", "production::view", "project-production-template::create", "project-production-template::delete", "project-production-template::read", "project-production-template::update", "project-production-template::view", "project-production::create", "project-production::delete", "project-production::read", "project-production::update", "project-production::view", "relocation-active::update", "relocation-list::read", "relocation::create", "relocation::delete", "relocation::update", "relocation::view", "resource-batch-selection::update", "resource-category-list::read", "resource-category::view", "resource-list::read", "resource-operation-history::read", "resource-operation-history::view", "resource-reconciliation::read", "resource-reconciliation::view", "resource::view", "shift-list::read", "shift::create", "shift::delete", "shift::read", "shift::update", "shift::view", "statistics-plan-execution::read", "statistics-plan-execution::view", "statistics-plan::read", "statistics-plan::view", "tech-map-list::read", "tech-map-mode::update", "tech-map::create", "tech-map::delete", "tech-map::update", "tech-map::view", "unit-analytics::read", "unit-analytics::view" ],
+    "scopedPermissions" : [ {
+      "storageIds" : [ 4430 ],
+      "permissions" : [ "business-unit-list::read", "fly-point::read", "inventory-list::read", "inventory::view" ]
+    } ],
+    "grants" : [ {
+      "id" : 3590,
+      "name" : "Керівник локації",
+      "direct" : false,
+      "scopeKind" : "LOCATION",
+      "storage" : {
+        "id" : 4431,
+        "name" : "inv-diag-crew--loc_1792421089853_T3"
+      },
+      "storageKinds" : null
+    }, {
+      "id" : 3591,
+      "name" : "Екіпажі: облік",
+      "direct" : false,
+      "scopeKind" : "LOCATION",
+      "storage" : {
+        "id" : 4431,
+        "name" : "inv-diag-crew--loc_1792421089853_T3"
+      },
+      "storageKinds" : null
+    }, {
+      "id" : 3592,
+      "name" : "Локації: Бачити локацію",
+      "direct" : true,
+      "scopeKind" : "LOCATION",
+      "storage" : {
+        "id" : 4430,
+        "name" : "inv-diag-root--loc_1792421089441_T3"
+      },
+      "storageKinds" : null
+    }, {
+      "id" : 3593,
+      "name" : "Залишки: Переглядати залишки",
+      "direct" : true,
+      "scopeKind" : "LOCATION",
+      "storage" : {
+        "id" : 4430,
+        "name" : "inv-diag-root--loc_1792421089441_T3"
+      },
+      "storageKinds" : null
+    } ]
+  },
+  "parentAdjustAfter" : false,
+  "targetAdjustAfter" : true,
+  "withReadOnlyWorkspace" : {
+    "requested" : "https://dev.cukerochka.sbs/inventory?storageId=4431",
+    "url" : "https://dev.cukerochka.sbs/inventory?storageId=4431",
+    "conductVisible" : true,
+    "editorVisible" : false,
+    "body" : "Цукерочка\nToggle Sidebar\nDEV\nЗалишки\nБрак\nЕкіпажі\nАналітика\ninv-diag-root--loc_1792421089441_T3\nAutotest CREW_INVENTORY_OPERATOR\nРесурси та залишки\n—\ninv-diag-crew--loc_1792421089853_T3\nІнвентаризація\nСповіщення\nЕкспорт в Excel\nПошук\nРесурс\nВсі\nКатегорії\nПостачальник\nПоказувати нульові\nзалишки\nСкопіювати\nЗображення\n\tРесурс\tВсього\nПоказувати по:\n100\nСторінка 1 з 1",
+    "targetResponses" : [ "200 https://dev.cukerochka.sbs/server/api/v1/storages/4431/names?id=4431", "200 https://dev.cukerochka.sbs/server/api/v1/storages/4431/inventory/state" ]
+  },
+  "editorAfter" : {
+    "requested" : "https://dev.cukerochka.sbs/inventory/4431",
+    "url" : "https://dev.cukerochka.sbs/inventory/4431",
+    "conductVisible" : false,
+    "editorVisible" : true,
+    "body" : "Цукерочка\nToggle Sidebar\nDEV\nЗалишки\nБрак\nЕкіпажі\nАналітика\ninv-diag-root--loc_1792421089441_T3\nAutotest CREW_INVENTORY_OPERATOR\nНазад\nІнвентаризація — inv-diag-crew--loc_1792421089853_T3\nОберіть ресурс\nДодати\nКоментар\n\nЗберігається до кожної зміни залишку цієї інвентаризації та видно в історії операцій. 0/1000\n\nЗберегти",
+    "targetResponses" : [ "200 https://dev.cukerochka.sbs/server/api/v1/storages/4431/storage-item", "200 https://dev.cukerochka.sbs/server/api/v1/storages/4431" ]
+  }
+} ]

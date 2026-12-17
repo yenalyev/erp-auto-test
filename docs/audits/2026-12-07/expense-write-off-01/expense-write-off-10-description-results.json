@@ -1,0 +1,54 @@
+{
+  "environment": "dev",
+  "baseUrl": "https://dev.cukerochka.sbs",
+  "backendUrl": "https://dev.cukerochka.sbs/server",
+  "run": "expense-write-off-10-description",
+  "counts": {
+    "FAIL": 1
+  },
+  "configurationFailures": [],
+  "results": [
+    {
+      "testCaseId": "TC-EXP-UI-004",
+      "status": "FAIL",
+      "durationMs": 16452,
+      "errorMessage": "Locator expected to be visible\nCall log:\n  - Locator.expect with timeout 5000ms\n  - waiting for getByText(\"Пошук за описом\", new Page.GetByTextOptions().setExact(true))",
+      "executedAt": "2026-12-07T13:05:13"
+    }
+  ],
+  "missing": [
+    "TC-EXP-API-001",
+    "TC-EXP-API-002",
+    "TC-EXP-API-003",
+    "TC-EXP-API-004",
+    "TC-EXP-API-005",
+    "TC-EXP-API-006",
+    "TC-EXP-API-007",
+    "TC-EXP-UI-001",
+    "TC-EXP-UI-002",
+    "TC-EXP-UI-003",
+    "TC-EXP-UI-005",
+    "TC-EXP-UI-006"
+  ],
+  "screenshots": [
+    "docs\\audits\\2026-12-07\\expense-write-off-01\\expense-write-off-10-description\\03969524-90db-470b-86f7-5bb47e230f06-attachment.png",
+    "docs\\audits\\2026-12-07\\expense-write-off-01\\expense-write-off-10-description\\b412983e-2e04-4ed2-9098-813adcca5ebc-attachment.png",
+    "docs\\audits\\2026-12-07\\expense-write-off-01\\expense-write-off-10-description\\205e34c7-eee1-4d47-9860-c3eb12a12e94-attachment.png"
+  ],
+  "tcmImport": {
+    "projectId": 1,
+    "remoteRunId": "expense-write-off-10-description",
+    "environment": "dev",
+    "suite": "expense-write-off",
+    "runName": "Списання витрат — expense-write-off-10-description",
+    "results": [
+      {
+        "testCaseId": "TC-EXP-UI-004",
+        "status": "FAIL",
+        "durationMs": 16452,
+        "errorMessage": "Locator expected to be visible\nCall log:\n  - Locator.expect with timeout 5000ms\n  - waiting for getByText(\"Пошук за описом\", new Page.GetByTextOptions().setExact(true))",
+        "executedAt": "2026-12-07T13:05:13"
+      }
+    ]
+  }
+}

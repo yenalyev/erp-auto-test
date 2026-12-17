@@ -1,0 +1,1045 @@
+<html>
+<head>
+<title>TestNG:  HTTP clients and TCM reporting</title>
+<link href="../testng.css" rel="stylesheet" type="text/css" />
+<link href="../my-testng.css" rel="stylesheet" type="text/css" />
+
+<style type="text/css">
+.log { display: none;} 
+.stack-trace { display: none;} 
+</style>
+<script type="text/javascript">
+<!--
+function flip(e) {
+  current = e.style.display;
+  if (current == 'block') {
+    e.style.display = 'none';
+    return 0;
+  }
+  else {
+    e.style.display = 'block';
+    return 1;
+  }
+}
+
+function toggleBox(szDivId, elem, msg1, msg2)
+{
+  var res = -1;  if (document.getElementById) {
+    res = flip(document.getElementById(szDivId));
+  }
+  else if (document.all) {
+    // this is the way old msie versions work
+    res = flip(document.all[szDivId]);
+  }
+  if(elem) {
+    if(res == 0) elem.innerHTML = msg1; else elem.innerHTML = msg2;
+  }
+
+}
+
+function toggleAllBoxes() {
+  if (document.getElementsByTagName) {
+    d = document.getElementsByTagName('div');
+    for (i = 0; i < d.length; i++) {
+      if (d[i].className == 'log') {
+        flip(d[i]);
+      }
+    }
+  }
+}
+
+// -->
+</script>
+
+</head>
+<body>
+<h2 align='center'>HTTP clients and TCM reporting</h2><table border='1' align="center">
+<tr>
+<td>Tests passed/Failed/Skipped:</td><td>193/0/0</td>
+</tr><tr>
+<td>Started on:</td><td>Wed Dec 16 07:35:04 GMT 2026</td>
+</tr>
+<tr><td>Total time:</td><td>49 seconds (49488 ms)</td>
+</tr><tr>
+<td>Included groups:</td><td></td>
+</tr><tr>
+<td>Excluded groups:</td><td></td>
+</tr>
+</table><p/>
+<small><i>(Hover the method name to see the test class name)</i></small><p/>
+<table width='100%' border='1' class='invocation-passed'>
+<tr><td colspan='4' align='center'><b>PASSED TESTS</b></td></tr>
+<tr><td><b>Test method</b></td>
+<td><b>Attribute(s)</b></td>
+<td width="30%"><b>Exception</b></td>
+<td width="10%"><b>Time (seconds)</b></td>
+<td><b>Instance</b></td>
+</tr>
+<tr>
+<td title='com.erp.tests.framework.BusinessRoleCatalogTest.unitKomirnikMappingIsCentralized()'><b>unitKomirnikMappingIsCentralized</b><br>Test class: com.erp.tests.framework.BusinessRoleCatalogTest</td>
+<td></td>
+<td>0</td>
+<td>com.erp.tests.framework.BusinessRoleCatalogTest@22657db1</td></tr>
+<tr>
+<td title='com.erp.tests.framework.RuntimeTestDataTest.packagedProfilesContainOnlyAdminApplicationCredentials()'><b>packagedProfilesContainOnlyAdminApplicationCredentials</b><br>Test class: com.erp.tests.framework.RuntimeTestDataTest</td>
+<td></td>
+<td>0</td>
+<td>com.erp.tests.framework.RuntimeTestDataTest@410c1f44</td></tr>
+<tr>
+<td title='com.erp.tests.framework.LocalParallelOAuthRecoveryTest.doesNotRetrySlowCallbackRejectionOutsideLocalParallelProfile()'><b>doesNotRetrySlowCallbackRejectionOutsideLocalParallelProfile</b><br>Test class: com.erp.tests.framework.LocalParallelOAuthRecoveryTest</td>
+<td></td>
+<td>5</td>
+<td>com.erp.tests.framework.LocalParallelOAuthRecoveryTest@2b625e82</td></tr>
+<tr>
+<td title='com.erp.tests.framework.PlanAnalyticsExportContractTest.primaryUsageRejectsIncorrectCells()'><b>primaryUsageRejectsIncorrectCells</b><br>Test class: com.erp.tests.framework.PlanAnalyticsExportContractTest<br>Parameters: extra row</td>
+<td></td>
+<td>0</td>
+<td>com.erp.tests.framework.PlanAnalyticsExportContractTest@2c855eb7</td></tr>
+<tr>
+<td title='com.erp.tests.framework.NonSeriesExportContractTest.rejectsForeignProducts()'><b>rejectsForeignProducts</b><br>Test class: com.erp.tests.framework.NonSeriesExportContractTest</td>
+<td></td>
+<td>0</td>
+<td>com.erp.tests.framework.NonSeriesExportContractTest@72f86029</td></tr>
+<tr>
+<td title='com.erp.tests.framework.HttpClientInfrastructureTest.enforcesBotGzipLimitOnDecodedBytes()'><b>enforcesBotGzipLimitOnDecodedBytes</b><br>Test class: com.erp.tests.framework.HttpClientInfrastructureTest</td>
+<td></td>
+<td>0</td>
+<td>com.erp.tests.framework.HttpClientInfrastructureTest@7a1878d</td></tr>
+<tr>
+<td title='com.erp.tests.framework.BatchIdentityContractTest.repeatedStockSeedingUsesDistinctNewExternalBatches()'><b>repeatedStockSeedingUsesDistinctNewExternalBatches</b><br>Test class: com.erp.tests.framework.BatchIdentityContractTest</td>
+<td></td>
+<td>0</td>
+<td>com.erp.tests.framework.BatchIdentityContractTest@6d98e607</td></tr>
+<tr>
+<td title='com.erp.tests.framework.EquipmentCreateContractTest.groupFixtureReadsUnitsFromTheCreationEnvelope()'><b>groupFixtureReadsUnitsFromTheCreationEnvelope</b><br>Test class: com.erp.tests.framework.EquipmentCreateContractTest<br>Parameters: ,"kitSpecifications":[{"id":31,"version":2,"equipmentModelId":41,"stats":null}]</td>
+<td></td>
+<td>0</td>
+<td>com.erp.tests.framework.EquipmentCreateContractTest@71ed3bc8</td></tr>
+<tr>
+<td title='com.erp.tests.framework.BusinessRoleCatalogTest.orderAdminMappingUsesExactDevRoleName()'><b>orderAdminMappingUsesExactDevRoleName</b><br>Test class: com.erp.tests.framework.BusinessRoleCatalogTest</td>
+<td></td>
+<td>0</td>
+<td>com.erp.tests.framework.BusinessRoleCatalogTest@22657db1</td></tr>
+<tr>
+<td title='com.erp.tests.framework.TechMapUpdateContractTest.mapRequestsSerializeUsageWithoutInventoryFields()'><b>mapRequestsSerializeUsageWithoutInventoryFields</b><br>Test class: com.erp.tests.framework.TechMapUpdateContractTest</td>
+<td></td>
+<td>0</td>
+<td>com.erp.tests.framework.TechMapUpdateContractTest@26c7940a</td></tr>
+<tr>
+<td title='com.erp.tests.framework.PlanAnalyticsExportContractTest.rejectsBrokenExport()'><b>rejectsBrokenExport</b><br>Test class: com.erp.tests.framework.PlanAnalyticsExportContractTest<br>Parameters: swapped sheets</td>
+<td></td>
+<td>0</td>
+<td>com.erp.tests.framework.PlanAnalyticsExportContractTest@2c855eb7</td></tr>
+<tr>
+<td title='com.erp.tests.framework.XlsxColumnContractTest.resourceExportRejectsDuplicateAcrossPageBoundaryEvenWhenCountIsCorrect()'><b>resourceExportRejectsDuplicateAcrossPageBoundaryEvenWhenCountIsCorrect</b><br>Test class: com.erp.tests.framework.XlsxColumnContractTest</td>
+<td></td>
+<td>0</td>
+<td>com.erp.tests.framework.XlsxColumnContractTest@2c6c6b7b</td></tr>
+<tr>
+<td title='com.erp.tests.framework.HttpClientInfrastructureTest.redactsArtifactsAndLogsWithoutChangingTheWire()'><b>redactsArtifactsAndLogsWithoutChangingTheWire</b><br>Test class: com.erp.tests.framework.HttpClientInfrastructureTest<br>Parameters: true</td>
+<td></td>
+<td>0</td>
+<td>com.erp.tests.framework.HttpClientInfrastructureTest@7a1878d</td></tr>
+<tr>
+<td title='com.erp.tests.framework.IntegrationPrerequisitesTest.enabledIntegrationFailuresNeverBecomeSkips()'><b>enabledIntegrationFailuresNeverBecomeSkips</b><br>Test class: com.erp.tests.framework.IntegrationPrerequisitesTest<br>Parameters: 200, </td>
+<td></td>
+<td>0</td>
+<td>com.erp.tests.framework.IntegrationPrerequisitesTest@16ef07fa</td></tr>
+<tr>
+<td title='com.erp.tests.framework.EquipmentCreateContractTest.rejectsMalformedCreationResponses()'><b>rejectsMalformedCreationResponses</b><br>Test class: com.erp.tests.framework.EquipmentCreateContractTest<br>Parameters: {"kitSpecifications":[]}</td>
+<td></td>
+<td>0</td>
+<td>com.erp.tests.framework.EquipmentCreateContractTest@71ed3bc8</td></tr>
+<tr>
+<td title='com.erp.tests.framework.CleanupIsolationTest$CleanupLifecycleCases.secondTestCreatesTwoStoragesThatCanBeArchived()'><b>secondTestCreatesTwoStoragesThatCanBeArchived</b><br>Test class: com.erp.tests.framework.CleanupIsolationTest$CleanupLifecycleCases</td>
+<td></td>
+<td>0</td>
+<td>com.erp.tests.framework.CleanupIsolationTest$CleanupLifecycleCases@7a1587e8</td></tr>
+<tr>
+<td title='com.erp.tests.framework.DisassembleExportContractTest.rejectsCorruptOrUnfilteredExport()'><b>rejectsCorruptOrUnfilteredExport</b><br>Test class: com.erp.tests.framework.DisassembleExportContractTest<br>Parameters: location</td>
+<td></td>
+<td>0</td>
+<td>com.erp.tests.framework.DisassembleExportContractTest@5824b485</td></tr>
+<tr>
+<td title='com.erp.tests.framework.PlanAnalyticsExportContractTest.primaryUsageRejectsIncorrectCells()'><b>primaryUsageRejectsIncorrectCells</b><br>Test class: com.erp.tests.framework.PlanAnalyticsExportContractTest<br>Parameters: text SBS number</td>
+<td></td>
+<td>0</td>
+<td>com.erp.tests.framework.PlanAnalyticsExportContractTest@2c855eb7</td></tr>
+<tr>
+<td title='com.erp.tests.framework.LowValueWriteOffExportContractTest.requiresExactColumnNamesAndOrder()'><b>requiresExactColumnNamesAndOrder</b><br>Test class: com.erp.tests.framework.LowValueWriteOffExportContractTest</td>
+<td></td>
+<td>0</td>
+<td>com.erp.tests.framework.LowValueWriteOffExportContractTest@4c2b8df7</td></tr>
+<tr>
+<td title='com.erp.tests.framework.DisassembleExportContractTest.rejectsCorruptOrUnfilteredExport()'><b>rejectsCorruptOrUnfilteredExport</b><br>Test class: com.erp.tests.framework.DisassembleExportContractTest<br>Parameters: empty</td>
+<td></td>
+<td>0</td>
+<td>com.erp.tests.framework.DisassembleExportContractTest@5824b485</td></tr>
+<tr>
+<td title='com.erp.tests.framework.RemainderExportContractTest.rejectsCorruptedExport()'><b>rejectsCorruptedExport</b><br>Test class: com.erp.tests.framework.RemainderExportContractTest<br>Parameters: text-amount</td>
+<td></td>
+<td>0</td>
+<td>com.erp.tests.framework.RemainderExportContractTest@1683b9ba</td></tr>
+<tr>
+<td title='com.erp.utils.helpers.InventorySnapshotContractTest.failuresCannotBecomeZeroStock()'><b>failuresCannotBecomeZeroStock</b><br>Test class: com.erp.utils.helpers.InventorySnapshotContractTest<br>Parameters: 200, application/json, {}</td>
+<td></td>
+<td>0</td>
+<td>com.erp.utils.helpers.InventorySnapshotContractTest@470b7fcf</td></tr>
+<tr>
+<td title='com.erp.tests.framework.IntegrationPrerequisitesTest.explicitlyDisabledIntegrationDoesNotProbe()'><b>explicitlyDisabledIntegrationDoesNotProbe</b><br>Test class: com.erp.tests.framework.IntegrationPrerequisitesTest</td>
+<td></td>
+<td>0</td>
+<td>com.erp.tests.framework.IntegrationPrerequisitesTest@16ef07fa</td></tr>
+<tr>
+<td title='com.erp.tests.framework.CleanupIsolationTest.rawDeleteAndUnarchiveUpdatePendingCleanupWithoutLosingOwnership()'><b>rawDeleteAndUnarchiveUpdatePendingCleanupWithoutLosingOwnership</b><br>Test class: com.erp.tests.framework.CleanupIsolationTest</td>
+<td></td>
+<td>0</td>
+<td>com.erp.tests.framework.CleanupIsolationTest@5b6ec94a</td></tr>
+<tr>
+<td title='com.erp.tests.framework.TcmResultOutboxTest.runnerCanForwardResultRowsToStrictTcmDto()'><b>runnerCanForwardResultRowsToStrictTcmDto</b><br>Test class: com.erp.tests.framework.TcmResultOutboxTest</td>
+<td></td>
+<td>0</td>
+<td>com.erp.tests.framework.TcmResultOutboxTest@2446be5f</td></tr>
+<tr>
+<td title='com.erp.tests.framework.TcmResultOutboxTest.defaultPathsAreIsolatedByRunId()'><b>defaultPathsAreIsolatedByRunId</b><br>Test class: com.erp.tests.framework.TcmResultOutboxTest</td>
+<td></td>
+<td>0</td>
+<td>com.erp.tests.framework.TcmResultOutboxTest@2446be5f</td></tr>
+<tr>
+<td title='com.erp.tests.framework.CleanupIsolationTest.cleanupCannotClaimAnExistingStorageOrTouchItsStock()'><b>cleanupCannotClaimAnExistingStorageOrTouchItsStock</b><br>Test class: com.erp.tests.framework.CleanupIsolationTest</td>
+<td></td>
+<td>0</td>
+<td>com.erp.tests.framework.CleanupIsolationTest@5b6ec94a</td></tr>
+<tr>
+<td title='com.erp.tests.framework.BatchIdentityContractTest.writeOffRejectsResponseThatLostBatchIdentity()'><b>writeOffRejectsResponseThatLostBatchIdentity</b><br>Test class: com.erp.tests.framework.BatchIdentityContractTest</td>
+<td></td>
+<td>0</td>
+<td>com.erp.tests.framework.BatchIdentityContractTest@6d98e607</td></tr>
+<tr>
+<td title='com.erp.tests.framework.RuntimeTestDataTest.missingSetupFailsBeforeAnyStandFallback()'><b>missingSetupFailsBeforeAnyStandFallback</b><br>Test class: com.erp.tests.framework.RuntimeTestDataTest</td>
+<td></td>
+<td>0</td>
+<td>com.erp.tests.framework.RuntimeTestDataTest@410c1f44</td></tr>
+<tr>
+<td title='com.erp.tests.framework.IntegrationPrerequisitesTest.enabledIntegrationFailuresNeverBecomeSkips()'><b>enabledIntegrationFailuresNeverBecomeSkips</b><br>Test class: com.erp.tests.framework.IntegrationPrerequisitesTest<br>Parameters: 403, {}</td>
+<td></td>
+<td>0</td>
+<td>com.erp.tests.framework.IntegrationPrerequisitesTest@16ef07fa</td></tr>
+<tr>
+<td title='com.erp.tests.framework.UserMeResponsePermissionTest.legacyPerLocationPermissionsRemainSupported()'><b>legacyPerLocationPermissionsRemainSupported</b><br>Test class: com.erp.tests.framework.UserMeResponsePermissionTest</td>
+<td></td>
+<td>0</td>
+<td>com.erp.tests.framework.UserMeResponsePermissionTest@58b30e3e</td></tr>
+<tr>
+<td title='com.erp.tests.framework.TcmResultOutboxTest.deliveryMarkerBelongsToItsRun()'><b>deliveryMarkerBelongsToItsRun</b><br>Test class: com.erp.tests.framework.TcmResultOutboxTest</td>
+<td></td>
+<td>0</td>
+<td>com.erp.tests.framework.TcmResultOutboxTest@2446be5f</td></tr>
+<tr>
+<td title='com.erp.tests.framework.LowValueWriteOffExportContractTest.acceptsExactDecimalAndEmptyWorkbooks()'><b>acceptsExactDecimalAndEmptyWorkbooks</b><br>Test class: com.erp.tests.framework.LowValueWriteOffExportContractTest</td>
+<td></td>
+<td>0</td>
+<td>com.erp.tests.framework.LowValueWriteOffExportContractTest@4c2b8df7</td></tr>
+<tr>
+<td title='com.erp.tests.framework.HttpClientInfrastructureTest.preservesJsonAndMultipartPayloads()'><b>preservesJsonAndMultipartPayloads</b><br>Test class: com.erp.tests.framework.HttpClientInfrastructureTest<br>Parameters: PUT</td>
+<td></td>
+<td>0</td>
+<td>com.erp.tests.framework.HttpClientInfrastructureTest@7a1878d</td></tr>
+<tr>
+<td title='com.erp.tests.framework.BusinessRoleCatalogTest.productionGroupDirectorUsesExactRole()'><b>productionGroupDirectorUsesExactRole</b><br>Test class: com.erp.tests.framework.BusinessRoleCatalogTest</td>
+<td></td>
+<td>0</td>
+<td>com.erp.tests.framework.BusinessRoleCatalogTest@22657db1</td></tr>
+<tr>
+<td title='com.erp.tests.framework.IntegrationPrerequisitesTest.htmlLoginPageIsAFailureForEveryJsonConsumer()'><b>htmlLoginPageIsAFailureForEveryJsonConsumer</b><br>Test class: com.erp.tests.framework.IntegrationPrerequisitesTest</td>
+<td></td>
+<td>0</td>
+<td>com.erp.tests.framework.IntegrationPrerequisitesTest@16ef07fa</td></tr>
+<tr>
+<td title='com.erp.tests.framework.CleanupIsolationTest.holdCleanupSkipsForeignOrdersAndFindsOwnedOrdersBeyondFirstPage()'><b>holdCleanupSkipsForeignOrdersAndFindsOwnedOrdersBeyondFirstPage</b><br>Test class: com.erp.tests.framework.CleanupIsolationTest</td>
+<td></td>
+<td>0</td>
+<td>com.erp.tests.framework.CleanupIsolationTest@5b6ec94a</td></tr>
+<tr>
+<td title='com.erp.tests.framework.TechMapUpdateContractTest.mutationStillRejectsBrokenBusinessFields()'><b>mutationStillRejectsBrokenBusinessFields</b><br>Test class: com.erp.tests.framework.TechMapUpdateContractTest<br>Parameters: defaultFlag</td>
+<td></td>
+<td>0</td>
+<td>com.erp.tests.framework.TechMapUpdateContractTest@26c7940a</td></tr>
+<tr>
+<td title='com.erp.tests.framework.ForBossReportContractTest.deltaRejectsCancelledContributionAndChangesToUnrelatedGroups()'><b>deltaRejectsCancelledContributionAndChangesToUnrelatedGroups</b><br>Test class: com.erp.tests.framework.ForBossReportContractTest</td>
+<td></td>
+<td>1</td>
+<td>com.erp.tests.framework.ForBossReportContractTest@7854f2a2</td></tr>
+<tr>
+<td title='com.erp.tests.framework.CleanupIsolationTest.storageSweepUsesRegisteredIdsAndRetriesFailures()'><b>storageSweepUsesRegisteredIdsAndRetriesFailures</b><br>Test class: com.erp.tests.framework.CleanupIsolationTest</td>
+<td></td>
+<td>0</td>
+<td>com.erp.tests.framework.CleanupIsolationTest@5b6ec94a</td></tr>
+<tr>
+<td title='com.erp.tests.framework.ProductionRunContractTest.existingSingleOutputRequestUsesCurrentWireFields()'><b>existingSingleOutputRequestUsesCurrentWireFields</b><br>Test class: com.erp.tests.framework.ProductionRunContractTest</td>
+<td></td>
+<td>0</td>
+<td>com.erp.tests.framework.ProductionRunContractTest@1d07d728</td></tr>
+<tr>
+<td title='com.erp.tests.framework.HttpClientInfrastructureTest.readsBotGzipResponseLargerThanTwentyMiB()'><b>readsBotGzipResponseLargerThanTwentyMiB</b><br>Test class: com.erp.tests.framework.HttpClientInfrastructureTest</td>
+<td></td>
+<td>0</td>
+<td>com.erp.tests.framework.HttpClientInfrastructureTest@7a1878d</td></tr>
+<tr>
+<td title='com.erp.tests.framework.RemainderExportContractTest.rejectsCorruptedExport()'><b>rejectsCorruptedExport</b><br>Test class: com.erp.tests.framework.RemainderExportContractTest<br>Parameters: foreign-row</td>
+<td></td>
+<td>0</td>
+<td>com.erp.tests.framework.RemainderExportContractTest@1683b9ba</td></tr>
+<tr>
+<td title='com.erp.tests.framework.DisassembleExportContractTest.rejectsCorruptOrUnfilteredExport()'><b>rejectsCorruptOrUnfilteredExport</b><br>Test class: com.erp.tests.framework.DisassembleExportContractTest<br>Parameters: category</td>
+<td></td>
+<td>0</td>
+<td>com.erp.tests.framework.DisassembleExportContractTest@5824b485</td></tr>
+<tr>
+<td title='com.erp.tests.framework.PlanAnalyticsExportContractTest.primaryUsageRejectsIncorrectCells()'><b>primaryUsageRejectsIncorrectCells</b><br>Test class: com.erp.tests.framework.PlanAnalyticsExportContractTest<br>Parameters: missing row</td>
+<td></td>
+<td>0</td>
+<td>com.erp.tests.framework.PlanAnalyticsExportContractTest@2c855eb7</td></tr>
+<tr>
+<td title='com.erp.tests.framework.RemainderExportContractTest.rejectsCorruptedExport()'><b>rejectsCorruptedExport</b><br>Test class: com.erp.tests.framework.RemainderExportContractTest<br>Parameters: swapped-kind</td>
+<td></td>
+<td>0</td>
+<td>com.erp.tests.framework.RemainderExportContractTest@1683b9ba</td></tr>
+<tr>
+<td title='com.erp.tests.framework.RuntimeTestDataTest.explicitActorBindingSurvives401WithoutProvisioningDefaultUsers()'><b>explicitActorBindingSurvives401WithoutProvisioningDefaultUsers</b><br>Test class: com.erp.tests.framework.RuntimeTestDataTest</td>
+<td></td>
+<td>0</td>
+<td>com.erp.tests.framework.RuntimeTestDataTest@410c1f44</td></tr>
+<tr>
+<td title='com.erp.tests.framework.HttpClientInfrastructureTest.preservesJsonAndMultipartPayloads()'><b>preservesJsonAndMultipartPayloads</b><br>Test class: com.erp.tests.framework.HttpClientInfrastructureTest<br>Parameters: JSON</td>
+<td></td>
+<td>0</td>
+<td>com.erp.tests.framework.HttpClientInfrastructureTest@7a1878d</td></tr>
+<tr>
+<td title='com.erp.tests.framework.BusinessRoleCatalogTest.testCaseMetadataCarriesBusinessRoles()'><b>testCaseMetadataCarriesBusinessRoles</b><br>Test class: com.erp.tests.framework.BusinessRoleCatalogTest</td>
+<td></td>
+<td>0</td>
+<td>com.erp.tests.framework.BusinessRoleCatalogTest@22657db1</td></tr>
+<tr>
+<td title='com.erp.tests.framework.NonSeriesExportContractTest.rejectsForeignMaterials()'><b>rejectsForeignMaterials</b><br>Test class: com.erp.tests.framework.NonSeriesExportContractTest</td>
+<td></td>
+<td>0</td>
+<td>com.erp.tests.framework.NonSeriesExportContractTest@72f86029</td></tr>
+<tr>
+<td title='com.erp.tests.framework.NonSeriesExportContractTest.rejectsUnmultipliedQuantity()'><b>rejectsUnmultipliedQuantity</b><br>Test class: com.erp.tests.framework.NonSeriesExportContractTest</td>
+<td></td>
+<td>0</td>
+<td>com.erp.tests.framework.NonSeriesExportContractTest@72f86029</td></tr>
+<tr>
+<td title='com.erp.tests.framework.CleanupIsolationTest.queryParameterExecutionAlsoTracksSuccessfulCreates()'><b>queryParameterExecutionAlsoTracksSuccessfulCreates</b><br>Test class: com.erp.tests.framework.CleanupIsolationTest</td>
+<td></td>
+<td>0</td>
+<td>com.erp.tests.framework.CleanupIsolationTest@5b6ec94a</td></tr>
+<tr>
+<td title='com.erp.tests.framework.RuntimeTestDataTest.repeatedAndConcurrentAccessCreatesOneIdentityPerSlot()'><b>repeatedAndConcurrentAccessCreatesOneIdentityPerSlot</b><br>Test class: com.erp.tests.framework.RuntimeTestDataTest</td>
+<td></td>
+<td>0</td>
+<td>com.erp.tests.framework.RuntimeTestDataTest@410c1f44</td></tr>
+<tr>
+<td title='com.erp.tests.framework.PlanAnalyticsExportContractTest.primaryUsageRejectsIncorrectCells()'><b>primaryUsageRejectsIncorrectCells</b><br>Test class: com.erp.tests.framework.PlanAnalyticsExportContractTest<br>Parameters: wrong PM total</td>
+<td></td>
+<td>0</td>
+<td>com.erp.tests.framework.PlanAnalyticsExportContractTest@2c855eb7</td></tr>
+<tr>
+<td title='com.erp.tests.framework.FaitaUsageOracleTest.utcBoundaryUsesKyivCalendarDateInSummerAndWinter()'><b>utcBoundaryUsesKyivCalendarDateInSummerAndWinter</b><br>Test class: com.erp.tests.framework.FaitaUsageOracleTest</td>
+<td></td>
+<td>0</td>
+<td>com.erp.tests.framework.FaitaUsageOracleTest@3a6ae0f0</td></tr>
+<tr>
+<td title='com.erp.tests.framework.RuntimeTestDataTest.newSuiteDoesNotReusePreviousUsersOrLocationIds()'><b>newSuiteDoesNotReusePreviousUsersOrLocationIds</b><br>Test class: com.erp.tests.framework.RuntimeTestDataTest</td>
+<td></td>
+<td>0</td>
+<td>com.erp.tests.framework.RuntimeTestDataTest@410c1f44</td></tr>
+<tr>
+<td title='com.erp.tests.framework.EquipmentCreateContractTest.rejectsMalformedCreationResponses()'><b>rejectsMalformedCreationResponses</b><br>Test class: com.erp.tests.framework.EquipmentCreateContractTest<br>Parameters: {"equipments":[{"id":11,"name":"first"},{"id":12,"name":"second"}],"kitSpecifications":[{"id":31}]}</td>
+<td></td>
+<td>0</td>
+<td>com.erp.tests.framework.EquipmentCreateContractTest@71ed3bc8</td></tr>
+<tr>
+<td title='com.erp.tests.framework.EquipmentCreateContractTest.rejectsMalformedCreationResponses()'><b>rejectsMalformedCreationResponses</b><br>Test class: com.erp.tests.framework.EquipmentCreateContractTest<br>Parameters: {"equipments":[{}],"kitSpecifications":[]}</td>
+<td></td>
+<td>0</td>
+<td>com.erp.tests.framework.EquipmentCreateContractTest@71ed3bc8</td></tr>
+<tr>
+<td title='com.erp.tests.framework.PlanAnalyticsExportContractTest.rejectsBrokenExport()'><b>rejectsBrokenExport</b><br>Test class: com.erp.tests.framework.PlanAnalyticsExportContractTest<br>Parameters: text SBS number</td>
+<td></td>
+<td>0</td>
+<td>com.erp.tests.framework.PlanAnalyticsExportContractTest@2c855eb7</td></tr>
+<tr>
+<td title='com.erp.tests.framework.HttpClientInfrastructureTest.allRequestTypesRespectTheConfiguredTimeout()'><b>allRequestTypesRespectTheConfiguredTimeout</b><br>Test class: com.erp.tests.framework.HttpClientInfrastructureTest<br>Parameters: FILE</td>
+<td></td>
+<td>1</td>
+<td>com.erp.tests.framework.HttpClientInfrastructureTest@7a1878d</td></tr>
+<tr>
+<td title='com.erp.tests.framework.FaitaUsageOracleTest.sbsIncludesDirectChildrenAndLeavesGrandchildrenAndUnknownOutside()'><b>sbsIncludesDirectChildrenAndLeavesGrandchildrenAndUnknownOutside</b><br>Test class: com.erp.tests.framework.FaitaUsageOracleTest</td>
+<td></td>
+<td>0</td>
+<td>com.erp.tests.framework.FaitaUsageOracleTest@3a6ae0f0</td></tr>
+<tr>
+<td title='com.erp.tests.framework.EquipmentCreateContractTest.endpointMappingPreservesKitSpecifications()'><b>endpointMappingPreservesKitSpecifications</b><br>Test class: com.erp.tests.framework.EquipmentCreateContractTest</td>
+<td></td>
+<td>0</td>
+<td>com.erp.tests.framework.EquipmentCreateContractTest@71ed3bc8</td></tr>
+<tr>
+<td title='com.erp.tests.framework.DisassembleExportContractTest.rejectsCorruptOrUnfilteredExport()'><b>rejectsCorruptOrUnfilteredExport</b><br>Test class: com.erp.tests.framework.DisassembleExportContractTest<br>Parameters: duplicate</td>
+<td></td>
+<td>0</td>
+<td>com.erp.tests.framework.DisassembleExportContractTest@5824b485</td></tr>
+<tr>
+<td title='com.erp.tests.framework.LocationProfileCatalogTest.battalionParentPoolUsesGeneratedLocations()'><b>battalionParentPoolUsesGeneratedLocations</b><br>Test class: com.erp.tests.framework.LocationProfileCatalogTest</td>
+<td></td>
+<td>0</td>
+<td>com.erp.tests.framework.LocationProfileCatalogTest@5325674a</td></tr>
+<tr>
+<td title='com.erp.tests.framework.PlanAnalyticsExportContractTest.rejectsBrokenExport()'><b>rejectsBrokenExport</b><br>Test class: com.erp.tests.framework.PlanAnalyticsExportContractTest<br>Parameters: extra row</td>
+<td></td>
+<td>0</td>
+<td>com.erp.tests.framework.PlanAnalyticsExportContractTest@2c855eb7</td></tr>
+<tr>
+<td title='com.erp.tests.framework.LocalParallelOAuthRecoveryTest.restartsLocalAuthorizationWithNewCookiesAndCodeAfterSlowCallbackError()'><b>restartsLocalAuthorizationWithNewCookiesAndCodeAfterSlowCallbackError</b><br>Test class: com.erp.tests.framework.LocalParallelOAuthRecoveryTest</td>
+<td></td>
+<td>5</td>
+<td>com.erp.tests.framework.LocalParallelOAuthRecoveryTest@2b625e82</td></tr>
+<tr>
+<td title='com.erp.tests.framework.DisassembleExportContractTest.acceptsOptionalColumnsAlongsideRequiredBusinessData()'><b>acceptsOptionalColumnsAlongsideRequiredBusinessData</b><br>Test class: com.erp.tests.framework.DisassembleExportContractTest</td>
+<td></td>
+<td>0</td>
+<td>com.erp.tests.framework.DisassembleExportContractTest@5824b485</td></tr>
+<tr>
+<td title='com.erp.tests.framework.PlanAnalyticsExportContractTest.primaryUsageIsIndependentOfLiveStock()'><b>primaryUsageIsIndependentOfLiveStock</b><br>Test class: com.erp.tests.framework.PlanAnalyticsExportContractTest</td>
+<td></td>
+<td>0</td>
+<td>com.erp.tests.framework.PlanAnalyticsExportContractTest@2c855eb7</td></tr>
+<tr>
+<td title='com.erp.tests.framework.CleanupIsolationTest.overriddenAfterMethodDefersFailedArchivesUntilTheClassRetry()'><b>overriddenAfterMethodDefersFailedArchivesUntilTheClassRetry</b><br>Test class: com.erp.tests.framework.CleanupIsolationTest</td>
+<td></td>
+<td>0</td>
+<td>com.erp.tests.framework.CleanupIsolationTest@5b6ec94a</td></tr>
+<tr>
+<td title='com.erp.tests.framework.LocationProfileCatalogTest.battalionUnitProfileDefinesLocationWithoutMilitaryType()'><b>battalionUnitProfileDefinesLocationWithoutMilitaryType</b><br>Test class: com.erp.tests.framework.LocationProfileCatalogTest</td>
+<td></td>
+<td>0</td>
+<td>com.erp.tests.framework.LocationProfileCatalogTest@5325674a</td></tr>
+<tr>
+<td title='com.erp.tests.framework.XlsxColumnContractTest.readsTwoReportMetricsByHeaderEvenWhenTheirColumnsAreReordered()'><b>readsTwoReportMetricsByHeaderEvenWhenTheirColumnsAreReordered</b><br>Test class: com.erp.tests.framework.XlsxColumnContractTest</td>
+<td></td>
+<td>0</td>
+<td>com.erp.tests.framework.XlsxColumnContractTest@2c6c6b7b</td></tr>
+<tr>
+<td title='com.erp.utils.helpers.InventorySnapshotContractTest.failuresCannotBecomeZeroStock()'><b>failuresCannotBecomeZeroStock</b><br>Test class: com.erp.utils.helpers.InventorySnapshotContractTest<br>Parameters: 200, text/html, <html>Login</html></td>
+<td></td>
+<td>0</td>
+<td>com.erp.utils.helpers.InventorySnapshotContractTest@470b7fcf</td></tr>
+<tr>
+<td title='com.erp.tests.framework.FaitaUsageOracleTest.simpleUsesIdMappingAndIgnoresNameOnlyAliases()'><b>simpleUsesIdMappingAndIgnoresNameOnlyAliases</b><br>Test class: com.erp.tests.framework.FaitaUsageOracleTest</td>
+<td></td>
+<td>0</td>
+<td>com.erp.tests.framework.FaitaUsageOracleTest@3a6ae0f0</td></tr>
+<tr>
+<td title='com.erp.tests.framework.ForBossReportContractTest.excelReadsIndependentBlocksAndRejectsCancelledAmountsInFormulas()'><b>excelReadsIndependentBlocksAndRejectsCancelledAmountsInFormulas</b><br>Test class: com.erp.tests.framework.ForBossReportContractTest</td>
+<td></td>
+<td>0</td>
+<td>com.erp.tests.framework.ForBossReportContractTest@7854f2a2</td></tr>
+<tr>
+<td title='com.erp.tests.framework.TcmReportListenerTest.emptyNewSuiteDoesNotImportOldPass()'><b>emptyNewSuiteDoesNotImportOldPass</b><br>Test class: com.erp.tests.framework.TcmReportListenerTest<br>Parameters: org.testng.TestRunner@7e983867</td>
+<td></td>
+<td>0</td>
+<td>com.erp.tests.framework.TcmReportListenerTest@2389f546</td></tr>
+<tr>
+<td title='com.erp.tests.framework.FaitaUsageOracleTest.compositeUsesEachPartMultiplierAndOneInitiator()'><b>compositeUsesEachPartMultiplierAndOneInitiator</b><br>Test class: com.erp.tests.framework.FaitaUsageOracleTest</td>
+<td></td>
+<td>0</td>
+<td>com.erp.tests.framework.FaitaUsageOracleTest@3a6ae0f0</td></tr>
+<tr>
+<td title='com.erp.tests.framework.UserMeResponsePermissionTest.aggregatePermissionsUseGrantScopeToSeparateFullAndReadOnlyLocations()'><b>aggregatePermissionsUseGrantScopeToSeparateFullAndReadOnlyLocations</b><br>Test class: com.erp.tests.framework.UserMeResponsePermissionTest</td>
+<td></td>
+<td>0</td>
+<td>com.erp.tests.framework.UserMeResponsePermissionTest@58b30e3e</td></tr>
+<tr>
+<td title='com.erp.tests.framework.CleanupIsolationTest.trackedCleanupArchivesChildBeforeItsParent()'><b>trackedCleanupArchivesChildBeforeItsParent</b><br>Test class: com.erp.tests.framework.CleanupIsolationTest</td>
+<td></td>
+<td>0</td>
+<td>com.erp.tests.framework.CleanupIsolationTest@5b6ec94a</td></tr>
+<tr>
+<td title='com.erp.tests.framework.RemainderExportContractTest.rejectsCorruptedExport()'><b>rejectsCorruptedExport</b><br>Test class: com.erp.tests.framework.RemainderExportContractTest<br>Parameters: missing-header</td>
+<td></td>
+<td>0</td>
+<td>com.erp.tests.framework.RemainderExportContractTest@1683b9ba</td></tr>
+<tr>
+<td title='com.erp.tests.framework.EquipmentCreateContractTest.rejectsMalformedCreationResponses()'><b>rejectsMalformedCreationResponses</b><br>Test class: com.erp.tests.framework.EquipmentCreateContractTest<br>Parameters: {"equipments":[{"id":11,"name":"first"},{"id":12,"name":"second"}],"kitSpecifications":null}</td>
+<td></td>
+<td>0</td>
+<td>com.erp.tests.framework.EquipmentCreateContractTest@71ed3bc8</td></tr>
+<tr>
+<td title='com.erp.tests.framework.HttpClientInfrastructureTest.readsBotRelocationsUsingPagedEndpointContract()'><b>readsBotRelocationsUsingPagedEndpointContract</b><br>Test class: com.erp.tests.framework.HttpClientInfrastructureTest</td>
+<td></td>
+<td>0</td>
+<td>com.erp.tests.framework.HttpClientInfrastructureTest@7a1878d</td></tr>
+<tr>
+<td title='com.erp.tests.framework.HttpClientInfrastructureTest.preservesRepeatedFilePartsAndUkrainianFilenames()'><b>preservesRepeatedFilePartsAndUkrainianFilenames</b><br>Test class: com.erp.tests.framework.HttpClientInfrastructureTest</td>
+<td></td>
+<td>0</td>
+<td>com.erp.tests.framework.HttpClientInfrastructureTest@7a1878d</td></tr>
+<tr>
+<td title='com.erp.tests.framework.PlanAnalyticsExportContractTest.primaryUsageRejectsIncorrectCells()'><b>primaryUsageRejectsIncorrectCells</b><br>Test class: com.erp.tests.framework.PlanAnalyticsExportContractTest<br>Parameters: wrong usage total</td>
+<td></td>
+<td>0</td>
+<td>com.erp.tests.framework.PlanAnalyticsExportContractTest@2c855eb7</td></tr>
+<tr>
+<td title='com.erp.tests.framework.EquipmentCreateContractTest.singleFixtureReadsTheCreatedUnit()'><b>singleFixtureReadsTheCreatedUnit</b><br>Test class: com.erp.tests.framework.EquipmentCreateContractTest</td>
+<td></td>
+<td>0</td>
+<td>com.erp.tests.framework.EquipmentCreateContractTest@71ed3bc8</td></tr>
+<tr>
+<td title='com.erp.tests.framework.RuntimeTestDataTest.legacyOverridesCannotSelectStandUsersOrLocations()'><b>legacyOverridesCannotSelectStandUsersOrLocations</b><br>Test class: com.erp.tests.framework.RuntimeTestDataTest</td>
+<td></td>
+<td>0</td>
+<td>com.erp.tests.framework.RuntimeTestDataTest@410c1f44</td></tr>
+<tr>
+<td title='com.erp.tests.framework.RuntimeTestDataTest.failedCreationIsNotCachedAsAUsableIdentity()'><b>failedCreationIsNotCachedAsAUsableIdentity</b><br>Test class: com.erp.tests.framework.RuntimeTestDataTest</td>
+<td></td>
+<td>0</td>
+<td>com.erp.tests.framework.RuntimeTestDataTest@410c1f44</td></tr>
+<tr>
+<td title='com.erp.tests.framework.TechMapUpdateContractTest.editSnapshotRetainsIndependentWeightSpecsWithoutMutatingReadback()'><b>editSnapshotRetainsIndependentWeightSpecsWithoutMutatingReadback</b><br>Test class: com.erp.tests.framework.TechMapUpdateContractTest</td>
+<td></td>
+<td>0</td>
+<td>com.erp.tests.framework.TechMapUpdateContractTest@26c7940a</td></tr>
+<tr>
+<td title='com.erp.tests.framework.RuntimeTestDataTest.locationProvisioningUsesAdminResponsesAndTracksEveryCreatedLocation()'><b>locationProvisioningUsesAdminResponsesAndTracksEveryCreatedLocation</b><br>Test class: com.erp.tests.framework.RuntimeTestDataTest</td>
+<td></td>
+<td>1</td>
+<td>com.erp.tests.framework.RuntimeTestDataTest@410c1f44</td></tr>
+<tr>
+<td title='com.erp.tests.framework.LocationProfileCatalogTest.tsukProfilesUseSharedParentPool()'><b>tsukProfilesUseSharedParentPool</b><br>Test class: com.erp.tests.framework.LocationProfileCatalogTest</td>
+<td></td>
+<td>0</td>
+<td>com.erp.tests.framework.LocationProfileCatalogTest@5325674a</td></tr>
+<tr>
+<td title='com.erp.tests.framework.DefectExportContractTest.rejectsMissingDuplicateForeignOrStaleRows()'><b>rejectsMissingDuplicateForeignOrStaleRows</b><br>Test class: com.erp.tests.framework.DefectExportContractTest</td>
+<td></td>
+<td>0</td>
+<td>com.erp.tests.framework.DefectExportContractTest@740ef827</td></tr>
+<tr>
+<td title='com.erp.tests.framework.EquipmentCreateContractTest.groupFixtureReadsUnitsFromTheCreationEnvelope()'><b>groupFixtureReadsUnitsFromTheCreationEnvelope</b><br>Test class: com.erp.tests.framework.EquipmentCreateContractTest<br>Parameters: </td>
+<td></td>
+<td>0</td>
+<td>com.erp.tests.framework.EquipmentCreateContractTest@71ed3bc8</td></tr>
+<tr>
+<td title='com.erp.tests.framework.PlanAnalyticsExportContractTest.rejectsBrokenExport()'><b>rejectsBrokenExport</b><br>Test class: com.erp.tests.framework.PlanAnalyticsExportContractTest<br>Parameters: wrong total</td>
+<td></td>
+<td>0</td>
+<td>com.erp.tests.framework.PlanAnalyticsExportContractTest@2c855eb7</td></tr>
+<tr>
+<td title='com.erp.tests.framework.FaitaUsageOracleTest.zeroAndNullResourceMappingsDoNotCreatePhantomUsage()'><b>zeroAndNullResourceMappingsDoNotCreatePhantomUsage</b><br>Test class: com.erp.tests.framework.FaitaUsageOracleTest</td>
+<td></td>
+<td>0</td>
+<td>com.erp.tests.framework.FaitaUsageOracleTest@3a6ae0f0</td></tr>
+<tr>
+<td title='com.erp.tests.framework.PlanAnalyticsExportContractTest.rejectsBrokenExport()'><b>rejectsBrokenExport</b><br>Test class: com.erp.tests.framework.PlanAnalyticsExportContractTest<br>Parameters: wrong category</td>
+<td></td>
+<td>0</td>
+<td>com.erp.tests.framework.PlanAnalyticsExportContractTest@2c855eb7</td></tr>
+<tr>
+<td title='com.erp.tests.framework.TechMapUpdateContractTest.createWithoutLocationsBindsRuntimePrimaryAndPreservesCallerRequest()'><b>createWithoutLocationsBindsRuntimePrimaryAndPreservesCallerRequest</b><br>Test class: com.erp.tests.framework.TechMapUpdateContractTest</td>
+<td></td>
+<td>0</td>
+<td>com.erp.tests.framework.TechMapUpdateContractTest@26c7940a</td></tr>
+<tr>
+<td title='com.erp.utils.config.DotEnvLoaderTest.mapsContainerEnvironmentWithoutOverridingCliProperties()'><b>mapsContainerEnvironmentWithoutOverridingCliProperties</b><br>Test class: com.erp.utils.config.DotEnvLoaderTest</td>
+<td></td>
+<td>0</td>
+<td>com.erp.utils.config.DotEnvLoaderTest@7227e3f1</td></tr>
+<tr>
+<td title='com.erp.tests.framework.PlanAnalyticsExportContractTest.acceptsDecimalsZeroesAndSeparateUnits()'><b>acceptsDecimalsZeroesAndSeparateUnits</b><br>Test class: com.erp.tests.framework.PlanAnalyticsExportContractTest</td>
+<td></td>
+<td>0</td>
+<td>com.erp.tests.framework.PlanAnalyticsExportContractTest@2c855eb7</td></tr>
+<tr>
+<td title='com.erp.tests.framework.EquipmentCreateContractTest.rejectsMalformedCreationResponses()'><b>rejectsMalformedCreationResponses</b><br>Test class: com.erp.tests.framework.EquipmentCreateContractTest<br>Parameters: {"equipments":null,"kitSpecifications":[]}</td>
+<td></td>
+<td>0</td>
+<td>com.erp.tests.framework.EquipmentCreateContractTest@71ed3bc8</td></tr>
+<tr>
+<td title='com.erp.tests.framework.DisassembleExportContractTest.rejectsCorruptOrUnfilteredExport()'><b>rejectsCorruptOrUnfilteredExport</b><br>Test class: com.erp.tests.framework.DisassembleExportContractTest<br>Parameters: missing header</td>
+<td></td>
+<td>0</td>
+<td>com.erp.tests.framework.DisassembleExportContractTest@5824b485</td></tr>
+<tr>
+<td title='com.erp.tests.framework.FaitaUsageOracleTest.pmTakesPriorityOverItsSbsParent()'><b>pmTakesPriorityOverItsSbsParent</b><br>Test class: com.erp.tests.framework.FaitaUsageOracleTest</td>
+<td></td>
+<td>0</td>
+<td>com.erp.tests.framework.FaitaUsageOracleTest@3a6ae0f0</td></tr>
+<tr>
+<td title='com.erp.utils.helpers.InventorySnapshotContractTest.failuresCannotBecomeZeroStock()'><b>failuresCannotBecomeZeroStock</b><br>Test class: com.erp.utils.helpers.InventorySnapshotContractTest<br>Parameters: 403, text/plain, Forbidden</td>
+<td></td>
+<td>0</td>
+<td>com.erp.utils.helpers.InventorySnapshotContractTest@470b7fcf</td></tr>
+<tr>
+<td title='com.erp.tests.framework.LocalParallelOAuthRecoveryTest.doesNotRetryFastCallbackRejection()'><b>doesNotRetryFastCallbackRejection</b><br>Test class: com.erp.tests.framework.LocalParallelOAuthRecoveryTest</td>
+<td></td>
+<td>0</td>
+<td>com.erp.tests.framework.LocalParallelOAuthRecoveryTest@2b625e82</td></tr>
+<tr>
+<td title='com.erp.tests.framework.PlanAnalyticsExportContractTest.rejectsBrokenExport()'><b>rejectsBrokenExport</b><br>Test class: com.erp.tests.framework.PlanAnalyticsExportContractTest<br>Parameters: missing row</td>
+<td></td>
+<td>0</td>
+<td>com.erp.tests.framework.PlanAnalyticsExportContractTest@2c855eb7</td></tr>
+<tr>
+<td title='com.erp.tests.framework.BatchIdentityContractTest.sendPreservesExistingBatchUuidAndRejectsMissingIdentity()'><b>sendPreservesExistingBatchUuidAndRejectsMissingIdentity</b><br>Test class: com.erp.tests.framework.BatchIdentityContractTest</td>
+<td></td>
+<td>0</td>
+<td>com.erp.tests.framework.BatchIdentityContractTest@6d98e607</td></tr>
+<tr>
+<td title='com.erp.tests.framework.RemainderExportContractTest.rejectsCorruptedExport()'><b>rejectsCorruptedExport</b><br>Test class: com.erp.tests.framework.RemainderExportContractTest<br>Parameters: swapped-affiliation</td>
+<td></td>
+<td>0</td>
+<td>com.erp.tests.framework.RemainderExportContractTest@1683b9ba</td></tr>
+<tr>
+<td title='com.erp.tests.framework.DisassembleExportContractTest.rejectsCorruptOrUnfilteredExport()'><b>rejectsCorruptOrUnfilteredExport</b><br>Test class: com.erp.tests.framework.DisassembleExportContractTest<br>Parameters: text amount</td>
+<td></td>
+<td>0</td>
+<td>com.erp.tests.framework.DisassembleExportContractTest@5824b485</td></tr>
+<tr>
+<td title='com.erp.tests.framework.BusinessRoleCatalogTest.projectOwnerMappingUsesGranularPermissions()'><b>projectOwnerMappingUsesGranularPermissions</b><br>Test class: com.erp.tests.framework.BusinessRoleCatalogTest</td>
+<td></td>
+<td>0</td>
+<td>com.erp.tests.framework.BusinessRoleCatalogTest@22657db1</td></tr>
+<tr>
+<td title='com.erp.tests.framework.DisassembleExportContractTest.rejectsCorruptOrUnfilteredExport()'><b>rejectsCorruptOrUnfilteredExport</b><br>Test class: com.erp.tests.framework.DisassembleExportContractTest<br>Parameters: resource</td>
+<td></td>
+<td>0</td>
+<td>com.erp.tests.framework.DisassembleExportContractTest@5824b485</td></tr>
+<tr>
+<td title='com.erp.tests.framework.TcmResultOutboxTest.filtersForeignAndLegacyResultsWhenAnExplicitPathIsReused()'><b>filtersForeignAndLegacyResultsWhenAnExplicitPathIsReused</b><br>Test class: com.erp.tests.framework.TcmResultOutboxTest</td>
+<td></td>
+<td>0</td>
+<td>com.erp.tests.framework.TcmResultOutboxTest@2446be5f</td></tr>
+<tr>
+<td title='com.erp.tests.framework.PlanAnalyticsExportContractTest.rejectsBrokenExport()'><b>rejectsBrokenExport</b><br>Test class: com.erp.tests.framework.PlanAnalyticsExportContractTest<br>Parameters: swapped usage groups</td>
+<td></td>
+<td>0</td>
+<td>com.erp.tests.framework.PlanAnalyticsExportContractTest@2c855eb7</td></tr>
+<tr>
+<td title='com.erp.tests.framework.BusinessRoleCatalogTest.resourceViewerMappingUsesGlobalTrackerRoleOnly()'><b>resourceViewerMappingUsesGlobalTrackerRoleOnly</b><br>Test class: com.erp.tests.framework.BusinessRoleCatalogTest</td>
+<td></td>
+<td>0</td>
+<td>com.erp.tests.framework.BusinessRoleCatalogTest@22657db1</td></tr>
+<tr>
+<td title='com.erp.tests.framework.HttpClientInfrastructureTest.allRequestTypesRespectTheConfiguredTimeout()'><b>allRequestTypesRespectTheConfiguredTimeout</b><br>Test class: com.erp.tests.framework.HttpClientInfrastructureTest<br>Parameters: JSON_FILE</td>
+<td></td>
+<td>1</td>
+<td>com.erp.tests.framework.HttpClientInfrastructureTest@7a1878d</td></tr>
+<tr>
+<td title='com.erp.tests.framework.HttpClientInfrastructureTest.preservesJsonAndMultipartPayloads()'><b>preservesJsonAndMultipartPayloads</b><br>Test class: com.erp.tests.framework.HttpClientInfrastructureTest<br>Parameters: JSON_FILE</td>
+<td></td>
+<td>0</td>
+<td>com.erp.tests.framework.HttpClientInfrastructureTest@7a1878d</td></tr>
+<tr>
+<td title='com.erp.tests.framework.EquipmentCreateContractTest.rejectsMalformedCreationResponses()'><b>rejectsMalformedCreationResponses</b><br>Test class: com.erp.tests.framework.EquipmentCreateContractTest<br>Parameters: {"equipments":[{"id":11,"name":"first"},{"id":12,"name":"second"}],"kitSpecifications":{}}</td>
+<td></td>
+<td>0</td>
+<td>com.erp.tests.framework.EquipmentCreateContractTest@71ed3bc8</td></tr>
+<tr>
+<td title='com.erp.tests.framework.HttpClientInfrastructureTest.redactsArtifactsAndLogsWithoutChangingTheWire()'><b>redactsArtifactsAndLogsWithoutChangingTheWire</b><br>Test class: com.erp.tests.framework.HttpClientInfrastructureTest<br>Parameters: false</td>
+<td></td>
+<td>1</td>
+<td>com.erp.tests.framework.HttpClientInfrastructureTest@7a1878d</td></tr>
+<tr>
+<td title='com.erp.tests.framework.EquipmentCreateContractTest.groupFixtureReadsUnitsFromTheCreationEnvelope()'><b>groupFixtureReadsUnitsFromTheCreationEnvelope</b><br>Test class: com.erp.tests.framework.EquipmentCreateContractTest<br>Parameters: ,"kitSpecifications":[]</td>
+<td></td>
+<td>0</td>
+<td>com.erp.tests.framework.EquipmentCreateContractTest@71ed3bc8</td></tr>
+<tr>
+<td title='com.erp.tests.framework.TechMapUpdateContractTest.mutationStillRejectsBrokenBusinessFields()'><b>mutationStillRejectsBrokenBusinessFields</b><br>Test class: com.erp.tests.framework.TechMapUpdateContractTest<br>Parameters: resourceId</td>
+<td></td>
+<td>0</td>
+<td>com.erp.tests.framework.TechMapUpdateContractTest@26c7940a</td></tr>
+<tr>
+<td title='com.erp.tests.framework.IntegrationPrerequisitesTest.enabledIntegrationFailuresNeverBecomeSkips()'><b>enabledIntegrationFailuresNeverBecomeSkips</b><br>Test class: com.erp.tests.framework.IntegrationPrerequisitesTest<br>Parameters: 201, {}</td>
+<td></td>
+<td>0</td>
+<td>com.erp.tests.framework.IntegrationPrerequisitesTest@16ef07fa</td></tr>
+<tr>
+<td title='com.erp.tests.framework.PlanAnalyticsExportContractTest.primaryUsageRejectsIncorrectCells()'><b>primaryUsageRejectsIncorrectCells</b><br>Test class: com.erp.tests.framework.PlanAnalyticsExportContractTest<br>Parameters: swapped usage groups</td>
+<td></td>
+<td>0</td>
+<td>com.erp.tests.framework.PlanAnalyticsExportContractTest@2c855eb7</td></tr>
+<tr>
+<td title='com.erp.tests.framework.UserMeResponsePermissionTest.explicitLocationGrantIsAuthoritativeWhenAllowedStorageIdsLagsBehind()'><b>explicitLocationGrantIsAuthoritativeWhenAllowedStorageIdsLagsBehind</b><br>Test class: com.erp.tests.framework.UserMeResponsePermissionTest</td>
+<td></td>
+<td>0</td>
+<td>com.erp.tests.framework.UserMeResponsePermissionTest@58b30e3e</td></tr>
+<tr>
+<td title='com.erp.tests.framework.DisassembleExportContractTest.rejectsCorruptOrUnfilteredExport()'><b>rejectsCorruptOrUnfilteredExport</b><br>Test class: com.erp.tests.framework.DisassembleExportContractTest<br>Parameters: amount</td>
+<td></td>
+<td>0</td>
+<td>com.erp.tests.framework.DisassembleExportContractTest@5824b485</td></tr>
+<tr>
+<td title='com.erp.tests.framework.NonSeriesExportContractTest.rejectsMissingPerUnitHeader()'><b>rejectsMissingPerUnitHeader</b><br>Test class: com.erp.tests.framework.NonSeriesExportContractTest</td>
+<td></td>
+<td>0</td>
+<td>com.erp.tests.framework.NonSeriesExportContractTest@72f86029</td></tr>
+<tr>
+<td title='com.erp.utils.helpers.InventorySnapshotContractTest.failuresCannotBecomeZeroStock()'><b>failuresCannotBecomeZeroStock</b><br>Test class: com.erp.utils.helpers.InventorySnapshotContractTest<br>Parameters: 200, application/json, {"content":null}</td>
+<td></td>
+<td>0</td>
+<td>com.erp.utils.helpers.InventorySnapshotContractTest@470b7fcf</td></tr>
+<tr>
+<td title='com.erp.tests.framework.IntegrationPrerequisitesTest.connectionFailureKeepsItsOriginalCause()'><b>connectionFailureKeepsItsOriginalCause</b><br>Test class: com.erp.tests.framework.IntegrationPrerequisitesTest</td>
+<td></td>
+<td>0</td>
+<td>com.erp.tests.framework.IntegrationPrerequisitesTest@16ef07fa</td></tr>
+<tr>
+<td title='com.erp.tests.framework.TechMapUpdateContractTest.createForExplicitLocationEnablesAndBindsOnlyThatLocation()'><b>createForExplicitLocationEnablesAndBindsOnlyThatLocation</b><br>Test class: com.erp.tests.framework.TechMapUpdateContractTest</td>
+<td></td>
+<td>0</td>
+<td>com.erp.tests.framework.TechMapUpdateContractTest@26c7940a</td></tr>
+<tr>
+<td title='com.erp.tests.framework.RemainderExportContractTest.acceptsCorrectRowsWithReorderedColumns()'><b>acceptsCorrectRowsWithReorderedColumns</b><br>Test class: com.erp.tests.framework.RemainderExportContractTest</td>
+<td></td>
+<td>0</td>
+<td>com.erp.tests.framework.RemainderExportContractTest@1683b9ba</td></tr>
+<tr>
+<td title='com.erp.tests.framework.DefectExportContractTest.rejectsGlobalRowsOutsidePeriodEvenIfTheyAreNotOwned()'><b>rejectsGlobalRowsOutsidePeriodEvenIfTheyAreNotOwned</b><br>Test class: com.erp.tests.framework.DefectExportContractTest</td>
+<td></td>
+<td>0</td>
+<td>com.erp.tests.framework.DefectExportContractTest@740ef827</td></tr>
+<tr>
+<td title='com.erp.utils.helpers.InventorySnapshotContractTest.validEmptyPageRepresentsZeroStock()'><b>validEmptyPageRepresentsZeroStock</b><br>Test class: com.erp.utils.helpers.InventorySnapshotContractTest</td>
+<td></td>
+<td>0</td>
+<td>com.erp.utils.helpers.InventorySnapshotContractTest@470b7fcf</td></tr>
+<tr>
+<td title='com.erp.tests.framework.LowValueWriteOffExportContractTest.rejectsMissingAndDuplicateOperations()'><b>rejectsMissingAndDuplicateOperations</b><br>Test class: com.erp.tests.framework.LowValueWriteOffExportContractTest</td>
+<td></td>
+<td>0</td>
+<td>com.erp.tests.framework.LowValueWriteOffExportContractTest@4c2b8df7</td></tr>
+<tr>
+<td title='com.erp.tests.framework.CleanupIsolationTest.regionCleanupRetainsFailuresAndDoesNotNeedCatalogSearch()'><b>regionCleanupRetainsFailuresAndDoesNotNeedCatalogSearch</b><br>Test class: com.erp.tests.framework.CleanupIsolationTest</td>
+<td></td>
+<td>0</td>
+<td>com.erp.tests.framework.CleanupIsolationTest@5b6ec94a</td></tr>
+<tr>
+<td title='com.erp.tests.framework.IntegrationPrerequisitesTest.enabledIntegrationFailuresNeverBecomeSkips()'><b>enabledIntegrationFailuresNeverBecomeSkips</b><br>Test class: com.erp.tests.framework.IntegrationPrerequisitesTest<br>Parameters: 500, {}</td>
+<td></td>
+<td>0</td>
+<td>com.erp.tests.framework.IntegrationPrerequisitesTest@16ef07fa</td></tr>
+<tr>
+<td title='com.erp.tests.framework.TechMapUpdateContractTest.updateAcceptsResourceReferences()'><b>updateAcceptsResourceReferences</b><br>Test class: com.erp.tests.framework.TechMapUpdateContractTest</td>
+<td></td>
+<td>0</td>
+<td>com.erp.tests.framework.TechMapUpdateContractTest@26c7940a</td></tr>
+<tr>
+<td title='com.erp.tests.framework.PlanAnalyticsExportContractTest.rejectsBrokenExport()'><b>rejectsBrokenExport</b><br>Test class: com.erp.tests.framework.PlanAnalyticsExportContractTest<br>Parameters: text number</td>
+<td></td>
+<td>0</td>
+<td>com.erp.tests.framework.PlanAnalyticsExportContractTest@2c855eb7</td></tr>
+<tr>
+<td title='com.erp.tests.framework.DefectExportContractTest.acceptsGlobalExportAndChecksOwnedSubset()'><b>acceptsGlobalExportAndChecksOwnedSubset</b><br>Test class: com.erp.tests.framework.DefectExportContractTest</td>
+<td></td>
+<td>0</td>
+<td>com.erp.tests.framework.DefectExportContractTest@740ef827</td></tr>
+<tr>
+<td title='com.erp.tests.framework.DisassembleExportContractTest.acceptsAgreedSixColumnsWithoutBatchOrTechMap()'><b>acceptsAgreedSixColumnsWithoutBatchOrTechMap</b><br>Test class: com.erp.tests.framework.DisassembleExportContractTest</td>
+<td></td>
+<td>0</td>
+<td>com.erp.tests.framework.DisassembleExportContractTest@5824b485</td></tr>
+<tr>
+<td title='com.erp.tests.framework.LocalParallelOAuthRecoveryTest.preservesOAuthErrorWhenSecondCallbackAlsoFails()'><b>preservesOAuthErrorWhenSecondCallbackAlsoFails</b><br>Test class: com.erp.tests.framework.LocalParallelOAuthRecoveryTest</td>
+<td></td>
+<td>11</td>
+<td>com.erp.tests.framework.LocalParallelOAuthRecoveryTest@2b625e82</td></tr>
+<tr>
+<td title='com.erp.tests.framework.EquipmentCreateContractTest.rejectsMalformedCreationResponses()'><b>rejectsMalformedCreationResponses</b><br>Test class: com.erp.tests.framework.EquipmentCreateContractTest<br>Parameters: [{"id":11,"name":"first"},{"id":12,"name":"second"}]</td>
+<td></td>
+<td>0</td>
+<td>com.erp.tests.framework.EquipmentCreateContractTest@71ed3bc8</td></tr>
+<tr>
+<td title='com.erp.tests.framework.BusinessRoleCatalogTest.catalogDefinesEveryBusinessRole()'><b>catalogDefinesEveryBusinessRole</b><br>Test class: com.erp.tests.framework.BusinessRoleCatalogTest</td>
+<td></td>
+<td>0</td>
+<td>com.erp.tests.framework.BusinessRoleCatalogTest@22657db1</td></tr>
+<tr>
+<td title='com.erp.tests.framework.ProductionRunContractTest.outputProjectionPreservesRunCountForExistingSingleOutputChecks()'><b>outputProjectionPreservesRunCountForExistingSingleOutputChecks</b><br>Test class: com.erp.tests.framework.ProductionRunContractTest</td>
+<td></td>
+<td>0</td>
+<td>com.erp.tests.framework.ProductionRunContractTest@1d07d728</td></tr>
+<tr>
+<td title='com.erp.tests.framework.DefectExportContractTest.acceptsDecimalsAndHeaderOnlyEmptyResult()'><b>acceptsDecimalsAndHeaderOnlyEmptyResult</b><br>Test class: com.erp.tests.framework.DefectExportContractTest</td>
+<td></td>
+<td>0</td>
+<td>com.erp.tests.framework.DefectExportContractTest@740ef827</td></tr>
+<tr>
+<td title='com.erp.tests.framework.DisassembleExportContractTest.rejectsCorruptOrUnfilteredExport()'><b>rejectsCorruptOrUnfilteredExport</b><br>Test class: com.erp.tests.framework.DisassembleExportContractTest<br>Parameters: notes</td>
+<td></td>
+<td>0</td>
+<td>com.erp.tests.framework.DisassembleExportContractTest@5824b485</td></tr>
+<tr>
+<td title='com.erp.tests.framework.LowValueWriteOffExportContractTest.rejectsWrongDecimalAndForeignResource()'><b>rejectsWrongDecimalAndForeignResource</b><br>Test class: com.erp.tests.framework.LowValueWriteOffExportContractTest</td>
+<td></td>
+<td>0</td>
+<td>com.erp.tests.framework.LowValueWriteOffExportContractTest@4c2b8df7</td></tr>
+<tr>
+<td title='com.erp.tests.framework.HttpClientInfrastructureTest.preservesJsonAndMultipartPayloads()'><b>preservesJsonAndMultipartPayloads</b><br>Test class: com.erp.tests.framework.HttpClientInfrastructureTest<br>Parameters: FILE</td>
+<td></td>
+<td>0</td>
+<td>com.erp.tests.framework.HttpClientInfrastructureTest@7a1878d</td></tr>
+<tr>
+<td title='com.erp.tests.framework.PlanAnalyticsExportContractTest.rejectsBrokenExport()'><b>rejectsBrokenExport</b><br>Test class: com.erp.tests.framework.PlanAnalyticsExportContractTest<br>Parameters: wrong PM total</td>
+<td></td>
+<td>0</td>
+<td>com.erp.tests.framework.PlanAnalyticsExportContractTest@2c855eb7</td></tr>
+<tr>
+<td title='com.erp.tests.framework.DefectExportContractTest.rejectsUnfilteredRowsInEmptyExport()'><b>rejectsUnfilteredRowsInEmptyExport</b><br>Test class: com.erp.tests.framework.DefectExportContractTest</td>
+<td></td>
+<td>0</td>
+<td>com.erp.tests.framework.DefectExportContractTest@740ef827</td></tr>
+<tr>
+<td title='com.erp.tests.framework.TcmResultOutboxTest.concurrentAppendsProduceCompleteRecords()'><b>concurrentAppendsProduceCompleteRecords</b><br>Test class: com.erp.tests.framework.TcmResultOutboxTest</td>
+<td></td>
+<td>0</td>
+<td>com.erp.tests.framework.TcmResultOutboxTest@2446be5f</td></tr>
+<tr>
+<td title='com.erp.tests.framework.TechMapUpdateContractTest.mutationStillRejectsBrokenBusinessFields()'><b>mutationStillRejectsBrokenBusinessFields</b><br>Test class: com.erp.tests.framework.TechMapUpdateContractTest<br>Parameters: amount</td>
+<td></td>
+<td>0</td>
+<td>com.erp.tests.framework.TechMapUpdateContractTest@26c7940a</td></tr>
+<tr>
+<td title='com.erp.tests.framework.HttpClientInfrastructureTest.allRequestTypesRespectTheConfiguredTimeout()'><b>allRequestTypesRespectTheConfiguredTimeout</b><br>Test class: com.erp.tests.framework.HttpClientInfrastructureTest<br>Parameters: PUT</td>
+<td></td>
+<td>1</td>
+<td>com.erp.tests.framework.HttpClientInfrastructureTest@7a1878d</td></tr>
+<tr>
+<td title='com.erp.tests.framework.IntegrationPrerequisitesTest.enabledIntegrationFailuresNeverBecomeSkips()'><b>enabledIntegrationFailuresNeverBecomeSkips</b><br>Test class: com.erp.tests.framework.IntegrationPrerequisitesTest<br>Parameters: 404, {}</td>
+<td></td>
+<td>0</td>
+<td>com.erp.tests.framework.IntegrationPrerequisitesTest@16ef07fa</td></tr>
+<tr>
+<td title='com.erp.tests.framework.CleanupIsolationTest.onlySuccessfulCreatesConferOwnershipAcrossExecutors()'><b>onlySuccessfulCreatesConferOwnershipAcrossExecutors</b><br>Test class: com.erp.tests.framework.CleanupIsolationTest</td>
+<td></td>
+<td>0</td>
+<td>com.erp.tests.framework.CleanupIsolationTest@5b6ec94a</td></tr>
+<tr>
+<td title='com.erp.tests.framework.NonSeriesExportContractTest.rejectsWrongDescription()'><b>rejectsWrongDescription</b><br>Test class: com.erp.tests.framework.NonSeriesExportContractTest</td>
+<td></td>
+<td>0</td>
+<td>com.erp.tests.framework.NonSeriesExportContractTest@72f86029</td></tr>
+<tr>
+<td title='com.erp.tests.framework.EquipmentCreateContractTest.groupFixtureStillChecksTheRequestedCount()'><b>groupFixtureStillChecksTheRequestedCount</b><br>Test class: com.erp.tests.framework.EquipmentCreateContractTest</td>
+<td></td>
+<td>0</td>
+<td>com.erp.tests.framework.EquipmentCreateContractTest@71ed3bc8</td></tr>
+<tr>
+<td title='com.erp.tests.framework.TcmReportListenerTest.sequentialSuitesUseDistinctIdsAndOnlyCurrentResults()'><b>sequentialSuitesUseDistinctIdsAndOnlyCurrentResults</b><br>Test class: com.erp.tests.framework.TcmReportListenerTest<br>Parameters: org.testng.TestRunner@7e983867</td>
+<td></td>
+<td>0</td>
+<td>com.erp.tests.framework.TcmReportListenerTest@2389f546</td></tr>
+<tr>
+<td title='com.erp.utils.helpers.InventorySnapshotContractTest.failuresCannotBecomeZeroStock()'><b>failuresCannotBecomeZeroStock</b><br>Test class: com.erp.utils.helpers.InventorySnapshotContractTest<br>Parameters: 404, application/json, {"content":[]}</td>
+<td></td>
+<td>0</td>
+<td>com.erp.utils.helpers.InventorySnapshotContractTest@470b7fcf</td></tr>
+<tr>
+<td title='com.erp.tests.framework.TechMapUpdateContractTest.formPayloadOmitsDatabaseRowIdsAndKeepsBusinessValues()'><b>formPayloadOmitsDatabaseRowIdsAndKeepsBusinessValues</b><br>Test class: com.erp.tests.framework.TechMapUpdateContractTest</td>
+<td></td>
+<td>0</td>
+<td>com.erp.tests.framework.TechMapUpdateContractTest@26c7940a</td></tr>
+<tr>
+<td title='com.erp.tests.framework.XlsxColumnContractTest.selectsNamedColumnAndChecksEveryAmount()'><b>selectsNamedColumnAndChecksEveryAmount</b><br>Test class: com.erp.tests.framework.XlsxColumnContractTest</td>
+<td></td>
+<td>0</td>
+<td>com.erp.tests.framework.XlsxColumnContractTest@2c6c6b7b</td></tr>
+<tr>
+<td title='com.erp.utils.helpers.InventorySnapshotContractTest.failuresCannotBecomeZeroStock()'><b>failuresCannotBecomeZeroStock</b><br>Test class: com.erp.utils.helpers.InventorySnapshotContractTest<br>Parameters: 500, text/html, <html>Unavailable</html></td>
+<td></td>
+<td>0</td>
+<td>com.erp.utils.helpers.InventorySnapshotContractTest@470b7fcf</td></tr>
+<tr>
+<td title='com.erp.tests.framework.RemainderExportContractTest.rejectsCorruptedExport()'><b>rejectsCorruptedExport</b><br>Test class: com.erp.tests.framework.RemainderExportContractTest<br>Parameters: duplicate-row</td>
+<td></td>
+<td>0</td>
+<td>com.erp.tests.framework.RemainderExportContractTest@1683b9ba</td></tr>
+<tr>
+<td title='com.erp.tests.framework.CleanupIsolationTest.visibilityPurgeLeavesForeignMembershipsAndGrantsUntouched()'><b>visibilityPurgeLeavesForeignMembershipsAndGrantsUntouched</b><br>Test class: com.erp.tests.framework.CleanupIsolationTest</td>
+<td></td>
+<td>0</td>
+<td>com.erp.tests.framework.CleanupIsolationTest@5b6ec94a</td></tr>
+<tr>
+<td title='com.erp.tests.framework.TechMapUpdateContractTest.readsStillRequirePopulatedMetadata()'><b>readsStillRequirePopulatedMetadata</b><br>Test class: com.erp.tests.framework.TechMapUpdateContractTest</td>
+<td></td>
+<td>0</td>
+<td>com.erp.tests.framework.TechMapUpdateContractTest@26c7940a</td></tr>
+<tr>
+<td title='com.erp.tests.framework.PlanAnalyticsExportContractTest.primaryUsageRejectsIncorrectCells()'><b>primaryUsageRejectsIncorrectCells</b><br>Test class: com.erp.tests.framework.PlanAnalyticsExportContractTest<br>Parameters: wrong category</td>
+<td></td>
+<td>0</td>
+<td>com.erp.tests.framework.PlanAnalyticsExportContractTest@2c855eb7</td></tr>
+<tr>
+<td title='com.erp.tests.framework.HttpClientInfrastructureTest.preservesJsonAndMultipartPayloads()'><b>preservesJsonAndMultipartPayloads</b><br>Test class: com.erp.tests.framework.HttpClientInfrastructureTest<br>Parameters: POST</td>
+<td></td>
+<td>0</td>
+<td>com.erp.tests.framework.HttpClientInfrastructureTest@7a1878d</td></tr>
+<tr>
+<td title='com.erp.tests.framework.IntegrationPrerequisitesTest.enabledIntegrationFailuresNeverBecomeSkips()'><b>enabledIntegrationFailuresNeverBecomeSkips</b><br>Test class: com.erp.tests.framework.IntegrationPrerequisitesTest<br>Parameters: 200, not json</td>
+<td></td>
+<td>0</td>
+<td>com.erp.tests.framework.IntegrationPrerequisitesTest@16ef07fa</td></tr>
+<tr>
+<td title='com.erp.tests.framework.PlanAnalyticsExportContractTest.rejectsBrokenExport()'><b>rejectsBrokenExport</b><br>Test class: com.erp.tests.framework.PlanAnalyticsExportContractTest<br>Parameters: wrong resource amount</td>
+<td></td>
+<td>0</td>
+<td>com.erp.tests.framework.PlanAnalyticsExportContractTest@2c855eb7</td></tr>
+<tr>
+<td title='com.erp.tests.framework.LowValueWriteOffExportContractTest.rejectsTextInsteadOfNumericAmount()'><b>rejectsTextInsteadOfNumericAmount</b><br>Test class: com.erp.tests.framework.LowValueWriteOffExportContractTest</td>
+<td></td>
+<td>0</td>
+<td>com.erp.tests.framework.LowValueWriteOffExportContractTest@4c2b8df7</td></tr>
+<tr>
+<td title='com.erp.tests.framework.BusinessRoleCatalogTest.businessUnitOwnerNeedsNoAdditionalGrant()'><b>businessUnitOwnerNeedsNoAdditionalGrant</b><br>Test class: com.erp.tests.framework.BusinessRoleCatalogTest</td>
+<td></td>
+<td>0</td>
+<td>com.erp.tests.framework.BusinessRoleCatalogTest@22657db1</td></tr>
+<tr>
+<td title='com.erp.tests.framework.HttpClientInfrastructureTest.allRequestTypesRespectTheConfiguredTimeout()'><b>allRequestTypesRespectTheConfiguredTimeout</b><br>Test class: com.erp.tests.framework.HttpClientInfrastructureTest<br>Parameters: POST</td>
+<td></td>
+<td>1</td>
+<td>com.erp.tests.framework.HttpClientInfrastructureTest@7a1878d</td></tr>
+<tr>
+<td title='com.erp.tests.framework.EquipmentCreateContractTest.rejectsMalformedCreationResponses()'><b>rejectsMalformedCreationResponses</b><br>Test class: com.erp.tests.framework.EquipmentCreateContractTest<br>Parameters: {"equipments":[],"kitSpecifications":[]}</td>
+<td></td>
+<td>0</td>
+<td>com.erp.tests.framework.EquipmentCreateContractTest@71ed3bc8</td></tr>
+<tr>
+<td title='com.erp.tests.framework.TcmResultOutboxTest.roundTripsControlCharactersAndRecoversCompleteRecords()'><b>roundTripsControlCharactersAndRecoversCompleteRecords</b><br>Test class: com.erp.tests.framework.TcmResultOutboxTest</td>
+<td></td>
+<td>0</td>
+<td>com.erp.tests.framework.TcmResultOutboxTest@2446be5f</td></tr>
+<tr>
+<td title='com.erp.tests.framework.TcmReportListenerTest.preservesExplicitRunnerId()'><b>preservesExplicitRunnerId</b><br>Test class: com.erp.tests.framework.TcmReportListenerTest<br>Parameters: org.testng.TestRunner@7e983867</td>
+<td></td>
+<td>0</td>
+<td>com.erp.tests.framework.TcmReportListenerTest@2389f546</td></tr>
+<tr>
+<td title='com.erp.tests.framework.TechMapUpdateContractTest.mutationStillRejectsBrokenBusinessFields()'><b>mutationStillRejectsBrokenBusinessFields</b><br>Test class: com.erp.tests.framework.TechMapUpdateContractTest<br>Parameters: version</td>
+<td></td>
+<td>0</td>
+<td>com.erp.tests.framework.TechMapUpdateContractTest@26c7940a</td></tr>
+<tr>
+<td title='com.erp.tests.framework.CleanupIsolationTest.concurrentRegistrationsAreRetainedAndMalformedCreatesCannotClaimOwnership()'><b>concurrentRegistrationsAreRetainedAndMalformedCreatesCannotClaimOwnership</b><br>Test class: com.erp.tests.framework.CleanupIsolationTest</td>
+<td></td>
+<td>0</td>
+<td>com.erp.tests.framework.CleanupIsolationTest@5b6ec94a</td></tr>
+<tr>
+<td title='com.erp.tests.framework.HttpClientInfrastructureTest.masksEscapedJsonAndCaseInsensitiveHeaders()'><b>masksEscapedJsonAndCaseInsensitiveHeaders</b><br>Test class: com.erp.tests.framework.HttpClientInfrastructureTest</td>
+<td></td>
+<td>0</td>
+<td>com.erp.tests.framework.HttpClientInfrastructureTest@7a1878d</td></tr>
+<tr>
+<td title='com.erp.tests.framework.RemainderExportContractTest.rejectsCorruptedExport()'><b>rejectsCorruptedExport</b><br>Test class: com.erp.tests.framework.RemainderExportContractTest<br>Parameters: wrong-amount</td>
+<td></td>
+<td>0</td>
+<td>com.erp.tests.framework.RemainderExportContractTest@1683b9ba</td></tr>
+<tr>
+<td title='com.erp.tests.framework.IntegrationPrerequisitesTest.enabledIntegrationFailuresNeverBecomeSkips()'><b>enabledIntegrationFailuresNeverBecomeSkips</b><br>Test class: com.erp.tests.framework.IntegrationPrerequisitesTest<br>Parameters: 200, <html>login</html></td>
+<td></td>
+<td>0</td>
+<td>com.erp.tests.framework.IntegrationPrerequisitesTest@16ef07fa</td></tr>
+<tr>
+<td title='com.erp.tests.framework.DisassembleExportContractTest.rejectsCorruptOrUnfilteredExport()'><b>rejectsCorruptOrUnfilteredExport</b><br>Test class: com.erp.tests.framework.DisassembleExportContractTest<br>Parameters: date</td>
+<td></td>
+<td>0</td>
+<td>com.erp.tests.framework.DisassembleExportContractTest@5824b485</td></tr>
+<tr>
+<td title='com.erp.tests.framework.LowValueWriteOffExportContractTest.comparesReasonAndOptionalNotesIndependently()'><b>comparesReasonAndOptionalNotesIndependently</b><br>Test class: com.erp.tests.framework.LowValueWriteOffExportContractTest</td>
+<td></td>
+<td>0</td>
+<td>com.erp.tests.framework.LowValueWriteOffExportContractTest@4c2b8df7</td></tr>
+<tr>
+<td title='com.erp.tests.framework.RemainderExportContractTest.rejectsCorruptedExport()'><b>rejectsCorruptedExport</b><br>Test class: com.erp.tests.framework.RemainderExportContractTest<br>Parameters: duplicate-header</td>
+<td></td>
+<td>0</td>
+<td>com.erp.tests.framework.RemainderExportContractTest@1683b9ba</td></tr>
+<tr>
+<td title='com.erp.tests.framework.NonSeriesExportContractTest.acceptsExactWorkbook()'><b>acceptsExactWorkbook</b><br>Test class: com.erp.tests.framework.NonSeriesExportContractTest</td>
+<td></td>
+<td>0</td>
+<td>com.erp.tests.framework.NonSeriesExportContractTest@72f86029</td></tr>
+<tr>
+<td title='com.erp.utils.helpers.InventorySnapshotContractTest.missingResponseIsAnError()'><b>missingResponseIsAnError</b><br>Test class: com.erp.utils.helpers.InventorySnapshotContractTest</td>
+<td></td>
+<td>0</td>
+<td>com.erp.utils.helpers.InventorySnapshotContractTest@470b7fcf</td></tr>
+<tr>
+<td title='com.erp.utils.helpers.InventorySnapshotContractTest.failuresCannotBecomeZeroStock()'><b>failuresCannotBecomeZeroStock</b><br>Test class: com.erp.utils.helpers.InventorySnapshotContractTest<br>Parameters: 500, application/json, {"content":[]}</td>
+<td></td>
+<td>0</td>
+<td>com.erp.utils.helpers.InventorySnapshotContractTest@470b7fcf</td></tr>
+<tr>
+<td title='com.erp.tests.framework.BatchIdentityContractTest.writeOffPreservesDistinctUuidsForBatchesWithTheSameName()'><b>writeOffPreservesDistinctUuidsForBatchesWithTheSameName</b><br>Test class: com.erp.tests.framework.BatchIdentityContractTest</td>
+<td></td>
+<td>0</td>
+<td>com.erp.tests.framework.BatchIdentityContractTest@6d98e607</td></tr>
+<tr>
+<td title='com.erp.tests.framework.TcmReportListenerTest.scopedEmptySuiteStillFailsEvenWithForeignOutbox()'><b>scopedEmptySuiteStillFailsEvenWithForeignOutbox</b><br>Test class: com.erp.tests.framework.TcmReportListenerTest<br>Parameters: org.testng.TestRunner@7e983867</td>
+<td></td>
+<td>0</td>
+<td>com.erp.tests.framework.TcmReportListenerTest@2389f546</td></tr>
+<tr>
+<td title='com.erp.tests.framework.BusinessRoleCatalogTest.regularActorsReceiveLocationHeadBeforeAdditionalRoles()'><b>regularActorsReceiveLocationHeadBeforeAdditionalRoles</b><br>Test class: com.erp.tests.framework.BusinessRoleCatalogTest</td>
+<td></td>
+<td>0</td>
+<td>com.erp.tests.framework.BusinessRoleCatalogTest@22657db1</td></tr>
+<tr>
+<td title='com.erp.tests.framework.IntegrationPrerequisitesTest.enabledHealthyIntegrationRuns()'><b>enabledHealthyIntegrationRuns</b><br>Test class: com.erp.tests.framework.IntegrationPrerequisitesTest</td>
+<td></td>
+<td>0</td>
+<td>com.erp.tests.framework.IntegrationPrerequisitesTest@16ef07fa</td></tr>
+<tr>
+<td title='com.erp.tests.framework.NonSeriesExportContractTest.rejectsTextInsteadOfNumber()'><b>rejectsTextInsteadOfNumber</b><br>Test class: com.erp.tests.framework.NonSeriesExportContractTest</td>
+<td></td>
+<td>0</td>
+<td>com.erp.tests.framework.NonSeriesExportContractTest@72f86029</td></tr>
+<tr>
+<td title='com.erp.tests.framework.CleanupIsolationTest$CleanupLifecycleCases.firstTestCreatesTwoStoragesThatCannotBeArchivedYet()'><b>firstTestCreatesTwoStoragesThatCannotBeArchivedYet</b><br>Test class: com.erp.tests.framework.CleanupIsolationTest$CleanupLifecycleCases</td>
+<td></td>
+<td>0</td>
+<td>com.erp.tests.framework.CleanupIsolationTest$CleanupLifecycleCases@7a1587e8</td></tr>
+<tr>
+<td title='com.erp.tests.framework.CleanupIsolationTest.prefixPurgeCannotDeleteOtherRunsIdenticallyNamedRegions()'><b>prefixPurgeCannotDeleteOtherRunsIdenticallyNamedRegions</b><br>Test class: com.erp.tests.framework.CleanupIsolationTest</td>
+<td></td>
+<td>0</td>
+<td>com.erp.tests.framework.CleanupIsolationTest@5b6ec94a</td></tr>
+<tr>
+<td title='com.erp.tests.framework.HttpClientInfrastructureTest.allRequestTypesRespectTheConfiguredTimeout()'><b>allRequestTypesRespectTheConfiguredTimeout</b><br>Test class: com.erp.tests.framework.HttpClientInfrastructureTest<br>Parameters: JSON</td>
+<td></td>
+<td>2</td>
+<td>com.erp.tests.framework.HttpClientInfrastructureTest@7a1878d</td></tr>
+<tr>
+<td title='com.erp.tests.framework.ForBossReportContractTest.snapshotsRejectMissingFieldsAndDuplicateRowsInsteadOfTreatingThemAsZero()'><b>snapshotsRejectMissingFieldsAndDuplicateRowsInsteadOfTreatingThemAsZero</b><br>Test class: com.erp.tests.framework.ForBossReportContractTest</td>
+<td></td>
+<td>0</td>
+<td>com.erp.tests.framework.ForBossReportContractTest@7854f2a2</td></tr>
+<tr>
+<td title='com.erp.tests.framework.XlsxColumnContractTest.numericCountCannotHideTextAmountInAnyRow()'><b>numericCountCannotHideTextAmountInAnyRow</b><br>Test class: com.erp.tests.framework.XlsxColumnContractTest</td>
+<td></td>
+<td>1</td>
+<td>com.erp.tests.framework.XlsxColumnContractTest@2c6c6b7b</td></tr>
+<tr>
+<td title='com.erp.tests.framework.RegressionSuiteCompletenessTest.allRunnableErpTestsAreRegisteredInRegressionSuite()'><b>allRunnableErpTestsAreRegisteredInRegressionSuite</b><br>Test class: com.erp.tests.framework.RegressionSuiteCompletenessTest</td>
+<td></td>
+<td>0</td>
+<td>com.erp.tests.framework.RegressionSuiteCompletenessTest@50ccd6a</td></tr>
+<tr>
+<td title='com.erp.tests.framework.RemainderExportContractTest.rejectsCorruptedExport()'><b>rejectsCorruptedExport</b><br>Test class: com.erp.tests.framework.RemainderExportContractTest<br>Parameters: missing-row</td>
+<td></td>
+<td>0</td>
+<td>com.erp.tests.framework.RemainderExportContractTest@1683b9ba</td></tr>
+</table><p>
+</body>
+</html>

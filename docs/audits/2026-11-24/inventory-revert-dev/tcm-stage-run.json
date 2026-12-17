@@ -1,0 +1,140 @@
+{
+  "endpoint": "http://localhost:18100",
+  "featureId": "REQ-INV-REVERT",
+  "featureDbId": 195,
+  "importResponse": {
+    "runId": 437,
+    "matched": 10,
+    "created": 10,
+    "updated": 0,
+    "skippedManual": 0,
+    "skippedOutOfScope": 0,
+    "unmatched": [],
+    "outOfScope": []
+  },
+  "run": {
+    "id": 437,
+    "name": "AUTO Інвентаризація: скасування — inventory-revert-20261124-dev",
+    "status": "COMPLETED",
+    "environment": "dev",
+    "version": null,
+    "assignee": "autotest",
+    "testPlanId": 98,
+    "testPlanName": "AUTO TP REQ-INV-REVERT",
+    "startedAt": "2026-11-24T08:43:26.913606",
+    "completedAt": "2026-11-24T08:43:27.558156",
+    "createdAt": "2026-11-24T08:43:26.913814",
+    "items": [
+      {
+        "id": 22320,
+        "testId": "TC-INV-REVERT-API-001",
+        "title": "A 10→15, B 5→0 (removed), C 7→7, D 0→3; rollback точних залишків/партій/історії та control",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-INV-REVERT-API-001",
+        "executedAt": "2026-11-24T08:43:26.992281"
+      },
+      {
+        "id": 22321,
+        "testId": "TC-INV-REVERT-API-002",
+        "title": "Метадані; comment trim; повторне проведення того самого id; порожній необов'язковий коментар",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-INV-REVERT-API-002",
+        "executedAt": "2026-11-24T08:43:27.067197"
+      },
+      {
+        "id": 22322,
+        "testId": "TC-INV-REVERT-API-003",
+        "title": "REQUESTED/OPEN/REJECTED/manual CLOSED відхиляються без змін",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-INV-REVERT-API-003",
+        "executedAt": "2026-11-24T08:43:27.124768"
+      },
+      {
+        "id": 22323,
+        "testId": "TC-INV-REVERT-API-004",
+        "title": "Попередній процес 409, невідповідність локації 404; атомарність",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-INV-REVERT-API-004",
+        "executedAt": "2026-11-24T08:43:27.183912"
+      },
+      {
+        "id": 22324,
+        "testId": "TC-INV-REVERT-API-005",
+        "title": "status-only 403; adjust на іншій локації 403; scoped adjust дозволяє rollback",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-INV-REVERT-API-005",
+        "executedAt": "2026-11-24T08:43:27.241578"
+      },
+      {
+        "id": 22325,
+        "testId": "TC-INV-REVERT-API-006",
+        "title": "Нестача B 5→2; два запити зі спільного snapshot через barrier; часові інтервали; рівно один rollback",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-INV-REVERT-API-006",
+        "executedAt": "2026-11-24T08:43:27.300892"
+      },
+      {
+        "id": 22326,
+        "testId": "TC-INV-REVERT-API-007",
+        "title": "Після використання надлишку відмова не повертає нестачу й не стирає історію",
+        "status": "FAIL",
+        "actualResult": "Delete relocation failed: 400 {\"errors\":[{\"field\":\"state\",\"messages\":[\"Це переміщення вже не можна редагувати чи видалити\"]},{\"field\":\"items[0].amount\",\"messages\":[\"Недостатньо залишку ресурсу 'inv-revert-8a1a5ed7-surplus_1795509392525_T1' у отримувача для скасування переміщення\"]}]}",
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-INV-REVERT-API-007",
+        "executedAt": "2026-11-24T08:43:27.365492"
+      },
+      {
+        "id": 22327,
+        "testId": "TC-INV-REVERT-UI-001",
+        "title": "Реальна дія, текст діалогу, коментар, відмова, відсутність POST та незмінні GET",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-INV-REVERT-UI-001",
+        "executedAt": "2026-11-24T08:43:27.427531"
+      },
+      {
+        "id": 22328,
+        "testId": "TC-INV-REVERT-UI-002",
+        "title": "Реальний submit, POST {comment}, «Запитані», audit та reload, API rollback",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-INV-REVERT-UI-002",
+        "executedAt": "2026-11-24T08:43:27.475749"
+      },
+      {
+        "id": 22329,
+        "testId": "TC-INV-REVERT-UI-003",
+        "title": "Новіший процес: попередній запис не має доступної дії",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-INV-REVERT-UI-003",
+        "executedAt": "2026-11-24T08:43:27.52161"
+      }
+    ]
+  }
+}

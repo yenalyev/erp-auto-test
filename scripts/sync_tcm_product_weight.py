@@ -112,7 +112,7 @@ def import_results(environment, payload_path, feature_id=FEATURE):
             imported = json.load(response)
     assert imported['matched'] == len(payload['results']) and not imported['unmatched'] and not imported.get('outOfScope'), imported
     run = c.request('GET', f"/api/ai/projects/1/test-runs/{imported['runId']}")
-    assert run['environment'] == 'dev'
+    assert run['environment'] == payload['environment']
     assert {r['testId']: r['status'] for r in run['items']} == {r['testCaseId']: r['status'] for r in payload['results']}
     cases = [c.request('GET', '/api/ai/projects/1/test-cases/' + r['testCaseId']) for r in payload['results']]
     assert all(actual['executionStatus'] == expected['status'] for expected, actual in zip(payload['results'], cases))

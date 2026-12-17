@@ -1,0 +1,149 @@
+{
+  "projectId": 1,
+  "remoteRunId": "entity-change-dev-20261124-03",
+  "environment": "dev",
+  "suite": "entity-change-requests",
+  "runName": "Запити на редагування — entity-change-dev-20261124-03",
+  "results": [
+    {
+      "testCaseId": "TC-ECR-RES-009",
+      "status": "PASS",
+      "durationMs": 5372,
+      "executedAt": "2026-11-24T10:09:00",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-ECR-RES-003",
+      "status": "FAIL",
+      "durationMs": 1677,
+      "executedAt": "2026-11-24T10:09:18",
+      "errorMessage": "TEST ERROR: initial resource approval payload omitted applyImage=false; fixed for the next run. Actual assertion: [Successful API response: ] \nExpecting actual:\n  400\nto be in:\n  [200, 201, 204]"
+    },
+    {
+      "testCaseId": "TC-ECR-RES-006",
+      "status": "FAIL",
+      "durationMs": 1760,
+      "executedAt": "2026-11-24T10:09:31",
+      "errorMessage": "TEST ERROR: initial resource approval payload omitted applyImage=false; fixed for the next run. Actual assertion: [Successful API response: ] \nExpecting actual:\n  400\nto be in:\n  [200, 201, 204]"
+    },
+    {
+      "testCaseId": "TC-ECR-RES-008",
+      "status": "FAIL",
+      "durationMs": 3379,
+      "executedAt": "2026-11-24T10:09:42",
+      "errorMessage": "TEST ERROR: initial resource approval payload omitted applyImage=false; fixed for the next run. Actual assertion: Expecting ArrayList:\n  [400, 400, 200]\nto contain only:\n  [200, 409]\nelement(s) not found:\n  [409]\nand element(s) not expected:\n  [400, 400]"
+    },
+    {
+      "testCaseId": "TC-ECR-RES-001",
+      "status": "FAIL",
+      "durationMs": 1821,
+      "executedAt": "2026-11-24T10:09:55",
+      "errorMessage": "[AC-01: новий об’єкт уже існує до рішення; proposal не замінює об’єкт] \nExpecting actual not to be null"
+    },
+    {
+      "testCaseId": "TC-ECR-RES-004",
+      "status": "FAIL",
+      "durationMs": 1449,
+      "executedAt": "2026-11-24T10:10:05",
+      "errorMessage": "[AC-02: чинна версія також недоступна до рішення] \nExpecting\n  [7193L, 7194L]\nnot to contain\n  [7193L]\nbut found\n  [7193L]"
+    },
+    {
+      "testCaseId": "TC-ECR-RES-002",
+      "status": "FAIL",
+      "durationMs": 1821,
+      "executedAt": "2026-11-24T10:10:12",
+      "errorMessage": "[AC-01: перед відмовою був саме новий об’єкт] \nExpecting actual not to be null"
+    },
+    {
+      "testCaseId": "TC-ECR-RES-005",
+      "status": "FAIL",
+      "durationMs": 2521,
+      "executedAt": "2026-11-24T10:10:20",
+      "errorMessage": "TEST ERROR: initial resource approval payload omitted applyImage=false; fixed for the next run. Actual assertion: expected: 409\n but was: 400"
+    },
+    {
+      "testCaseId": "TC-ECR-RES-007",
+      "status": "PASS",
+      "durationMs": 4752,
+      "executedAt": "2026-11-24T10:10:29",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-ECR-TM-009",
+      "status": "PASS",
+      "durationMs": 2550,
+      "executedAt": "2026-11-24T10:10:43",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-ECR-TM-003",
+      "status": "PASS",
+      "durationMs": 2823,
+      "executedAt": "2026-11-24T10:10:56",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-ECR-TM-006",
+      "status": "PASS",
+      "durationMs": 2319,
+      "executedAt": "2026-11-24T10:11:11",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-ECR-TM-008",
+      "status": "PASS",
+      "durationMs": 2775,
+      "executedAt": "2026-11-24T10:11:24",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-ECR-TM-001",
+      "status": "FAIL",
+      "durationMs": 1015,
+      "executedAt": "2026-11-24T10:11:38",
+      "errorMessage": "[AC-01: новий об’єкт уже існує до рішення; proposal не замінює об’єкт] \nExpecting actual not to be null"
+    },
+    {
+      "testCaseId": "TC-ECR-TM-004",
+      "status": "FAIL",
+      "durationMs": 1873,
+      "executedAt": "2026-11-24T10:11:50",
+      "errorMessage": "[AC-02: чинна версія також недоступна до рішення] \nExpecting\n  [3106L, 3105L]\nnot to contain\n  [3105L]\nbut found\n  [3105L]"
+    },
+    {
+      "testCaseId": "TC-ECR-TM-002",
+      "status": "FAIL",
+      "durationMs": 1723,
+      "executedAt": "2026-11-24T10:12:04",
+      "errorMessage": "[AC-01: перед відмовою був саме новий об’єкт] \nExpecting actual not to be null"
+    },
+    {
+      "testCaseId": "TC-ECR-TM-005",
+      "status": "PASS",
+      "durationMs": 2969,
+      "executedAt": "2026-11-24T10:12:17",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-ECR-TM-007",
+      "status": "PASS",
+      "durationMs": 6353,
+      "executedAt": "2026-11-24T10:12:33",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-ECR-RES-UI-001",
+      "status": "PASS",
+      "durationMs": 21905,
+      "executedAt": "2026-11-24T10:12:53",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-ECR-TM-UI-001",
+      "status": "PASS",
+      "durationMs": 24776,
+      "executedAt": "2026-11-24T10:13:25",
+      "errorMessage": null
+    }
+  ]
+}

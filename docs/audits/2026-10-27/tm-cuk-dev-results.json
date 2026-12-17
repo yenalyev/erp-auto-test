@@ -1,0 +1,301 @@
+{
+  "environment": "dev",
+  "featureId": "REQ-MFG-CUK-EDIT",
+  "suite": "tech-map-cukrarnia-edit",
+  "sources": [
+    "target/tm-cuk-dev-full",
+    "target/tm-cuk-final",
+    "target/tm-cuk-assertions-final"
+  ],
+  "counts": {
+    "PASS": 11,
+    "FAIL": 2
+  },
+  "results": [
+    {
+      "testCaseId": "TC-TM-CUK-API-006",
+      "method": "closedLocationModeRejectsStaleFormSave",
+      "status": "PASS",
+      "durationMs": 15279,
+      "executedAt": "2026-10-27T09:50:00",
+      "parameters": [],
+      "errorMessage": null,
+      "source": "target/tm-cuk-dev-full"
+    },
+    {
+      "testCaseId": "TC-TM-CUK-API-001",
+      "method": "parentContextLoadsDescendantMap",
+      "status": "PASS",
+      "durationMs": 1373,
+      "executedAt": "2026-10-27T09:50:25",
+      "parameters": [],
+      "errorMessage": null,
+      "source": "target/tm-cuk-dev-full"
+    },
+    {
+      "testCaseId": "TC-TM-CUK-API-005",
+      "method": "readOnlyActorCannotUpdate",
+      "status": "PASS",
+      "durationMs": 4425,
+      "executedAt": "2026-10-27T09:50:35",
+      "parameters": [],
+      "errorMessage": null,
+      "source": "target/tm-cuk-dev-full"
+    },
+    {
+      "testCaseId": "TC-TM-CUK-API-002",
+      "method": "renamePreservesVersionAndLocation",
+      "status": "PASS",
+      "durationMs": 1754,
+      "executedAt": "2026-10-27T09:50:49",
+      "parameters": [],
+      "errorMessage": null,
+      "source": "target/tm-cuk-dev-full"
+    },
+    {
+      "testCaseId": "TC-TM-CUK-API-004",
+      "method": "validationDoesNotCreateVersion",
+      "status": "PASS",
+      "durationMs": 1554,
+      "executedAt": "2026-10-27T09:51:34",
+      "parameters": [
+        "zero"
+      ],
+      "errorMessage": null,
+      "source": "target/tm-cuk-dev-full"
+    },
+    {
+      "testCaseId": "TC-TM-CUK-API-004",
+      "method": "validationDoesNotCreateVersion",
+      "status": "PASS",
+      "durationMs": 2090,
+      "executedAt": "2026-10-27T09:51:45",
+      "parameters": [
+        "overlap"
+      ],
+      "errorMessage": null,
+      "source": "target/tm-cuk-dev-full"
+    },
+    {
+      "testCaseId": "TC-TM-CUK-UI-003",
+      "method": "cancelHasNoSideEffects",
+      "status": "PASS",
+      "durationMs": 11633,
+      "executedAt": "2026-10-27T09:59:24",
+      "parameters": [],
+      "errorMessage": null,
+      "source": "target/tm-cuk-final"
+    },
+    {
+      "testCaseId": "TC-TM-CUK-UI-004",
+      "method": "invalidAmountKeepsFormAndOriginal",
+      "status": "PASS",
+      "durationMs": 9539,
+      "executedAt": "2026-10-27T09:59:47",
+      "parameters": [],
+      "errorMessage": null,
+      "source": "target/tm-cuk-final"
+    },
+    {
+      "testCaseId": "TC-TM-CUK-UI-005",
+      "method": "ownLocationEditingStillWorks",
+      "status": "PASS",
+      "durationMs": 9930,
+      "executedAt": "2026-10-27T10:00:07",
+      "parameters": [],
+      "errorMessage": null,
+      "source": "target/tm-cuk-final"
+    },
+    {
+      "testCaseId": "TC-TM-CUK-UI-001",
+      "method": "renameWithoutLeavingCukrarnia",
+      "status": "PASS",
+      "durationMs": 9896,
+      "executedAt": "2026-10-27T10:00:28",
+      "parameters": [],
+      "errorMessage": null,
+      "source": "target/tm-cuk-final"
+    },
+    {
+      "testCaseId": "TC-TM-CUK-API-003",
+      "method": "structuralEditPreservesAllBindings",
+      "status": "FAIL",
+      "durationMs": 2921,
+      "executedAt": "2026-10-27T10:02:39",
+      "parameters": [
+        "false"
+      ],
+      "errorMessage": "1 expectation failed.\nResponse body doesn't match expectation.\nExpected: The content to match the given JSON schema.\nerror: instance type (null) does not match any allowed primitive type (allowed: [\"string\"])\n    level: \"error\"\n    schema: {\"loadingURI\":\"file:/C:/Users/gigam/IdeaProjects/erp-auto-test/target/tm-cuk-dev/test-classes/schemas/technological-maps/alternative-option-response-schema.json#\",\"pointer\":\"/properties/resource/properties/name\"}\n    instance: {\"pointer\":\"/groups/0/alternativeResources/0/resource/name\"}\n    domain: \"validation\"\n    keyword: \"type\"\n    found: \"null\"\n    expected: [\"string\"]\n\n  Actual: {\"id\":2791,\"name\":\"tm-cuk-9d5c86c6-source\",\"type\":\"PRODUCTION\",\"version\":2,\"groupId\":\"2b3c5541-0486-4c86-8df7-d4ad2ff6ff51\",\"dateTime\":\"2026-10-27T08:02:38.414627320Z\",\"storages\":[{\"id\":5189,\"name\":\"tm-cuk-9d5c86c6-leaf--loc_1793088155126_T1\",\"notes\":null}],\"input\":[{\"resource\":{\"active\":null,\"assetCategory\":\"REGULAR\",\"category\":null,\"id\":5885,\"imagePath\":null,\"name\":null,\"notes\":null,\"properties\":null,\"resourceFaitaAlias\":null,\"unit\":null,\"updatedAt\":null},\"amount\":3.0,\"totalAmount\":null}],\"output\":[{\"resource\":{\"active\":null,\"assetCategory\":\"REGULAR\",\"category\":null,\"id\":5888,\"imagePath\":null,\"name\":null,\"notes\":null,\"properties\":null,\"resourceFaitaAlias\":null,\"unit\":null,\"updatedAt\":null},\"amount\":1.0,\"totalAmount\":null}],\"groups\":[{\"id\":430,\"name\":\"Клей\",\"alternativeResources\":[{\"id\":888,\"resource\":{\"id\":5886,\"name\":null,\"unit\":null,\"category\":null},\"amount\":2.0,\"isDefault\":true},{\"id\":889,\"resource\":{\"id\":5887,\"name\":null,\"unit\":null,\"category\":null},\"amount\":2.5,\"isDefault\":false}]}],\"attachments\":[]}",
+      "source": "target/tm-cuk-assertions-final"
+    },
+    {
+      "testCaseId": "TC-TM-CUK-API-003",
+      "method": "structuralEditPreservesAllBindings",
+      "status": "FAIL",
+      "durationMs": 3777,
+      "executedAt": "2026-10-27T10:02:54",
+      "parameters": [
+        "true"
+      ],
+      "errorMessage": "1 expectation failed.\nResponse body doesn't match expectation.\nExpected: The content to match the given JSON schema.\nerror: instance type (null) does not match any allowed primitive type (allowed: [\"string\"])\n    level: \"error\"\n    schema: {\"loadingURI\":\"file:/C:/Users/gigam/IdeaProjects/erp-auto-test/target/tm-cuk-dev/test-classes/schemas/technological-maps/alternative-option-response-schema.json#\",\"pointer\":\"/properties/resource/properties/name\"}\n    instance: {\"pointer\":\"/groups/0/alternativeResources/0/resource/name\"}\n    domain: \"validation\"\n    keyword: \"type\"\n    found: \"null\"\n    expected: [\"string\"]\n\n  Actual: {\"id\":2795,\"name\":\"tm-cuk-9ec84621-shared\",\"type\":\"PRODUCTION\",\"version\":2,\"groupId\":\"11d450e7-f165-4772-b75f-046d9beb6f42\",\"dateTime\":\"2026-10-27T08:02:55.164743988Z\",\"storages\":[{\"id\":5190,\"name\":\"tm-cuk-9ec84621-child--loc_1793088170495_T1\",\"notes\":null},{\"id\":5191,\"name\":\"tm-cuk-9ec84621-leaf--loc_1793088170917_T1\",\"notes\":null}],\"input\":[{\"resource\":{\"active\":null,\"assetCategory\":\"REGULAR\",\"category\":null,\"id\":5889,\"imagePath\":null,\"name\":null,\"notes\":null,\"properties\":null,\"resourceFaitaAlias\":null,\"unit\":null,\"updatedAt\":null},\"amount\":3.0,\"totalAmount\":null}],\"output\":[{\"resource\":{\"active\":null,\"assetCategory\":\"REGULAR\",\"category\":null,\"id\":5892,\"imagePath\":null,\"name\":null,\"notes\":null,\"properties\":null,\"resourceFaitaAlias\":null,\"unit\":null,\"updatedAt\":null},\"amount\":1.0,\"totalAmount\":null}],\"groups\":[{\"id\":434,\"name\":\"Клей\",\"alternativeResources\":[{\"id\":896,\"resource\":{\"id\":5890,\"name\":null,\"unit\":null,\"category\":null},\"amount\":2.0,\"isDefault\":true},{\"id\":897,\"resource\":{\"id\":5891,\"name\":null,\"unit\":null,\"category\":null},\"amount\":2.5,\"isDefault\":false}]}],\"attachments\":[]}",
+      "source": "target/tm-cuk-assertions-final"
+    },
+    {
+      "testCaseId": "TC-TM-CUK-UI-002",
+      "method": "structuralEditWithoutLeavingCukrarnia",
+      "status": "PASS",
+      "durationMs": 12259,
+      "executedAt": "2026-10-27T10:03:17",
+      "parameters": [],
+      "errorMessage": null,
+      "source": "target/tm-cuk-assertions-final"
+    }
+  ],
+  "configurationFailures": [],
+  "framework": {
+    "total": 105,
+    "passed": 105,
+    "failed": 0,
+    "skipped": 0
+  },
+  "beforeTargetedRerun": [
+    {
+      "testCaseId": "TC-TM-CUK-API-006",
+      "method": "closedLocationModeRejectsStaleFormSave",
+      "status": "PASS",
+      "durationMs": 15279,
+      "executedAt": "2026-10-27T09:50:00",
+      "parameters": [],
+      "errorMessage": null,
+      "source": "target/tm-cuk-dev-full"
+    },
+    {
+      "testCaseId": "TC-TM-CUK-API-001",
+      "method": "parentContextLoadsDescendantMap",
+      "status": "PASS",
+      "durationMs": 1373,
+      "executedAt": "2026-10-27T09:50:25",
+      "parameters": [],
+      "errorMessage": null,
+      "source": "target/tm-cuk-dev-full"
+    },
+    {
+      "testCaseId": "TC-TM-CUK-API-005",
+      "method": "readOnlyActorCannotUpdate",
+      "status": "PASS",
+      "durationMs": 4425,
+      "executedAt": "2026-10-27T09:50:35",
+      "parameters": [],
+      "errorMessage": null,
+      "source": "target/tm-cuk-dev-full"
+    },
+    {
+      "testCaseId": "TC-TM-CUK-API-002",
+      "method": "renamePreservesVersionAndLocation",
+      "status": "PASS",
+      "durationMs": 1754,
+      "executedAt": "2026-10-27T09:50:49",
+      "parameters": [],
+      "errorMessage": null,
+      "source": "target/tm-cuk-dev-full"
+    },
+    {
+      "testCaseId": "TC-TM-CUK-API-003",
+      "method": "structuralEditPreservesAllBindings",
+      "status": "FAIL",
+      "durationMs": 2088,
+      "executedAt": "2026-10-27T09:51:00",
+      "parameters": [
+        "false"
+      ],
+      "errorMessage": "1 expectation failed.\nResponse body doesn't match expectation.\nExpected: The content to match the given JSON schema.\nerror: instance type (null) does not match any allowed primitive type (allowed: [\"string\"])\n    level: \"error\"\n    schema: {\"loadingURI\":\"file:/C:/Users/gigam/IdeaProjects/erp-auto-test/target/tm-cuk-dev/test-classes/schemas/technological-maps/alternative-option-response-schema.json#\",\"pointer\":\"/properties/resource/properties/name\"}\n    instance: {\"pointer\":\"/groups/0/alternativeResources/0/resource/name\"}\n    domain: \"validation\"\n    keyword: \"type\"\n    found: \"null\"\n    expected: [\"string\"]\n\n  Actual: {\"id\":2739,\"name\":\"tm-cuk-9fcdb896-source\",\"type\":\"PRODUCTION\",\"version\":2,\"groupId\":\"5c8dfb80-7cc1-4c47-87bf-c1bbfe09bfe7\",\"dateTime\":\"2026-10-27T07:51:00.216807807Z\",\"storages\":[{\"id\":5151,\"name\":\"tm-cuk-9fcdb896-leaf--loc_1793087457319_T1\",\"notes\":null}],\"input\":[{\"resource\":{\"active\":null,\"assetCategory\":\"REGULAR\",\"category\":null,\"id\":5809,\"imagePath\":null,\"name\":null,\"notes\":null,\"properties\":null,\"resourceFaitaAlias\":null,\"unit\":null,\"updatedAt\":null},\"amount\":3.0,\"totalAmount\":null}],\"output\":[{\"resource\":{\"active\":null,\"assetCategory\":\"REGULAR\",\"category\":null,\"id\":5812,\"imagePath\":null,\"name\":null,\"notes\":null,\"properties\":null,\"resourceFaitaAlias\":null,\"unit\":null,\"updatedAt\":null},\"amount\":1.0,\"totalAmount\":null}],\"groups\":[{\"id\":379,\"name\":\"Клей\",\"alternativeResources\":[{\"id\":786,\"resource\":{\"id\":5810,\"name\":null,\"unit\":null,\"category\":null},\"amount\":2.0,\"isDefault\":true},{\"id\":787,\"resource\":{\"id\":5811,\"name\":null,\"unit\":null,\"category\":null},\"amount\":2.5,\"isDefault\":false}]}],\"attachments\":[]}",
+      "source": "target/tm-cuk-dev-full"
+    },
+    {
+      "testCaseId": "TC-TM-CUK-API-003",
+      "method": "structuralEditPreservesAllBindings",
+      "status": "FAIL",
+      "durationMs": 3497,
+      "executedAt": "2026-10-27T09:51:14",
+      "parameters": [
+        "true"
+      ],
+      "errorMessage": "1 expectation failed.\nResponse body doesn't match expectation.\nExpected: The content to match the given JSON schema.\nerror: instance type (null) does not match any allowed primitive type (allowed: [\"string\"])\n    level: \"error\"\n    schema: {\"loadingURI\":\"file:/C:/Users/gigam/IdeaProjects/erp-auto-test/target/tm-cuk-dev/test-classes/schemas/technological-maps/alternative-option-response-schema.json#\",\"pointer\":\"/properties/resource/properties/name\"}\n    instance: {\"pointer\":\"/groups/0/alternativeResources/0/resource/name\"}\n    domain: \"validation\"\n    keyword: \"type\"\n    found: \"null\"\n    expected: [\"string\"]\n\n  Actual: {\"id\":2743,\"name\":\"tm-cuk-8a3d7391-shared\",\"type\":\"PRODUCTION\",\"version\":2,\"groupId\":\"145fadc6-22aa-4cf2-bb67-edc5b70dac39\",\"dateTime\":\"2026-10-27T07:51:15.030811499Z\",\"storages\":[{\"id\":5153,\"name\":\"tm-cuk-8a3d7391-leaf--loc_1793087471165_T1\",\"notes\":null},{\"id\":5152,\"name\":\"tm-cuk-8a3d7391-child--loc_1793087470844_T1\",\"notes\":null}],\"input\":[{\"resource\":{\"active\":null,\"assetCategory\":\"REGULAR\",\"category\":null,\"id\":5813,\"imagePath\":null,\"name\":null,\"notes\":null,\"properties\":null,\"resourceFaitaAlias\":null,\"unit\":null,\"updatedAt\":null},\"amount\":3.0,\"totalAmount\":null}],\"output\":[{\"resource\":{\"active\":null,\"assetCategory\":\"REGULAR\",\"category\":null,\"id\":5816,\"imagePath\":null,\"name\":null,\"notes\":null,\"properties\":null,\"resourceFaitaAlias\":null,\"unit\":null,\"updatedAt\":null},\"amount\":1.0,\"totalAmount\":null}],\"groups\":[{\"id\":383,\"name\":\"Клей\",\"alternativeResources\":[{\"id\":794,\"resource\":{\"id\":5814,\"name\":null,\"unit\":null,\"category\":null},\"amount\":2.0,\"isDefault\":true},{\"id\":795,\"resource\":{\"id\":5815,\"name\":null,\"unit\":null,\"category\":null},\"amount\":2.5,\"isDefault\":false}]}],\"attachments\":[]}",
+      "source": "target/tm-cuk-dev-full"
+    },
+    {
+      "testCaseId": "TC-TM-CUK-API-004",
+      "method": "validationDoesNotCreateVersion",
+      "status": "PASS",
+      "durationMs": 1554,
+      "executedAt": "2026-10-27T09:51:34",
+      "parameters": [
+        "zero"
+      ],
+      "errorMessage": null,
+      "source": "target/tm-cuk-dev-full"
+    },
+    {
+      "testCaseId": "TC-TM-CUK-API-004",
+      "method": "validationDoesNotCreateVersion",
+      "status": "PASS",
+      "durationMs": 2090,
+      "executedAt": "2026-10-27T09:51:45",
+      "parameters": [
+        "overlap"
+      ],
+      "errorMessage": null,
+      "source": "target/tm-cuk-dev-full"
+    },
+    {
+      "testCaseId": "TC-TM-CUK-UI-003",
+      "method": "cancelHasNoSideEffects",
+      "status": "FAIL",
+      "durationMs": 11263,
+      "executedAt": "2026-10-27T09:51:58",
+      "parameters": [],
+      "errorMessage": "Expecting value to be true but was false",
+      "source": "target/tm-cuk-dev-full"
+    },
+    {
+      "testCaseId": "TC-TM-CUK-UI-004",
+      "method": "invalidAmountKeepsFormAndOriginal",
+      "status": "PASS",
+      "durationMs": 10551,
+      "executedAt": "2026-10-27T09:52:20",
+      "parameters": [],
+      "errorMessage": null,
+      "source": "target/tm-cuk-dev-full"
+    },
+    {
+      "testCaseId": "TC-TM-CUK-UI-005",
+      "method": "ownLocationEditingStillWorks",
+      "status": "PASS",
+      "durationMs": 9819,
+      "executedAt": "2026-10-27T09:52:42",
+      "parameters": [],
+      "errorMessage": null,
+      "source": "target/tm-cuk-dev-full"
+    },
+    {
+      "testCaseId": "TC-TM-CUK-UI-001",
+      "method": "renameWithoutLeavingCukrarnia",
+      "status": "PASS",
+      "durationMs": 12691,
+      "executedAt": "2026-10-27T09:53:03",
+      "parameters": [],
+      "errorMessage": null,
+      "source": "target/tm-cuk-dev-full"
+    },
+    {
+      "testCaseId": "TC-TM-CUK-UI-002",
+      "method": "structuralEditWithoutLeavingCukrarnia",
+      "status": "PASS",
+      "durationMs": 11799,
+      "executedAt": "2026-10-27T09:53:28",
+      "parameters": [],
+      "errorMessage": null,
+      "source": "target/tm-cuk-dev-full"
+    }
+  ]
+}

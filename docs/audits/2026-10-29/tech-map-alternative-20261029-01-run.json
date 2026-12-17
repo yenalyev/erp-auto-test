@@ -1,0 +1,73 @@
+{
+  "remoteRunId": "tech-map-alternative-20261029-01",
+  "runName": "Техкарти: граф/дерево — dev 2026-10-29",
+  "environment": "dev",
+  "suite": "tech-map-graph",
+  "featureId": 188,
+  "buildName": "Maven Java 21",
+  "results": [
+    {
+      "testCaseId": "TC-TM-GRAPH-API-003",
+      "status": "PASS",
+      "durationMs": 28818,
+      "executedAt": "2026-10-29T11:37:08",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-TM-GRAPH-API-002",
+      "status": "FAIL",
+      "durationMs": 7663,
+      "executedAt": "2026-10-29T11:37:37",
+      "errorMessage": "Expecting actual:\n  [2933L]\nto contain exactly in any order:\n  [2933L, 2930L, 2929L]\nbut could not find the following elements:\n  [2930L, 2929L]"
+    },
+    {
+      "testCaseId": "TC-TM-GRAPH-API-001",
+      "status": "PASS",
+      "durationMs": 5011,
+      "executedAt": "2026-10-29T11:37:45",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-TM-GRAPH-API-004",
+      "status": "PASS",
+      "durationMs": 27692,
+      "executedAt": "2026-10-29T11:37:50",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-TM-GRAPH-UI-005",
+      "status": "FAIL",
+      "durationMs": 11381,
+      "executedAt": "2026-10-29T11:38:52",
+      "errorMessage": "Помилка тесту: label assertion не врахував default *. Не є доказом дефекту кольорів. Locator expected to have text: tm-graph-1e7eac86-B_1793266723402_T1\nReceived: tm-graph-1e7eac86-B_1793266723402_T1*\n\nCall log:\n  - Locator.expect with timeout 5000ms\n  - waiting for locator(\"internal:attr=[data-testid=\\\"tech-map-graph-dialog\\\"]\").locator(\".react-flow__node[data-id='6683/6679']\")\n    8 × locator resolved to <div tabindex=\"0\" role=\"group\" data-id=\"6683/6679\" aria-roledescription=\"node\" data-testid=\"rf__node-6683/6679\" aria-describedby=\"react-flow__node-desc-1\" class=\"react-flow__node react-flow__node-resource selectable\">…</div>\n      - unexpected value \"tm-graph-1e7eac86-B_1793266723402_T1*\""
+    },
+    {
+      "testCaseId": "TC-TM-GRAPH-UI-004",
+      "status": "FAIL",
+      "durationMs": 15841,
+      "executedAt": "2026-10-29T11:39:05",
+      "errorMessage": "Locator expected to have count: 6\nReceived: 4\n\nCall log:\n  - Locator.expect with timeout 5000ms\n  - waiting for locator(\"internal:attr=[data-testid=\\\"tech-map-graph-dialog\\\"]\").locator(\".react-flow__node\")\n    8 × locator resolved to 4 elements\n      - unexpected value \"4\""
+    },
+    {
+      "testCaseId": "TC-TM-GRAPH-UI-001",
+      "status": "PASS",
+      "durationMs": 15818,
+      "executedAt": "2026-10-29T11:39:22",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-TM-GRAPH-UI-003",
+      "status": "PASS",
+      "durationMs": 10123,
+      "executedAt": "2026-10-29T11:39:39",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-TM-GRAPH-UI-002",
+      "status": "PASS",
+      "durationMs": 9485,
+      "executedAt": "2026-10-29T11:39:51",
+      "errorMessage": null
+    }
+  ]
+}

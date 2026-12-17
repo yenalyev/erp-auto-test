@@ -1,0 +1,5 @@
+# SUPPLIER_INVOICE_IDENTIFY
+
+```
+{"id":32,"supplier":{"id":15622,"name":"invoice-import-control-loc_1796718571922_T1"},"number":"IP635501cb7c73-unknown","documentDate":"2026-12-08","status":"ENTERED","comment":null,"services":[{"id":15623,"name":"IP635501cb7c73-service-loc_1796718576973_T1"}],"lines":[{"id":33,"position":0,"kind":"RESOURCE","resourceId":17680,"equipmentModelId":null,"itemName":"IP635501cb7c73 Alpha","unit":"шт","accResourceId":"Оригінальна назва № IP635501cb7c73","amount":4.00000,"unitPrice":null,"matched":0,"matches":[],"units":[]}],"files":[{"id":7,"name":"invoice.png","contentType":"image/png","createdAt":"2026-12-08T08:29:37.752397Z","createdBy":"vector"}],"declared":4.00000,"matched":0,"unit":"шт","awaitingGoods":false,"closedAt":null,"closedBy":null,"cancelledAt":null,"cancelledBy":null,"createdAt":"2026-12-08T08:29:37.745876Z","createdBy":"vector","version":3,"operations":["EDIT","IDENTIFY","MATCH","CANCEL"],"closeBlockedBy":"NOT_READY","reopened":false,"sourceReceipt":null,"review":{"ready":false,"attention":[{"kind":"AWAITING_MATCH","lineIds":[33]}],"incompleteKits":[]}}
+```

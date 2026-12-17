@@ -1,0 +1,78 @@
+{
+  "testCaseId": "TC-HIST-TABS-UI-020",
+  "environment": "dev",
+  "status": "failed",
+  "effectivePermissions": {
+    "5271": {
+      "location.read": false,
+      "inventory.history.read": false,
+      "equipment.read": false
+    },
+    "5272": {
+      "location.read": false,
+      "inventory.history.read": false,
+      "equipment.read": false
+    },
+    "5273": {
+      "location.read": false,
+      "inventory.history.read": false,
+      "equipment.read": false
+    }
+  },
+  "grants": [
+    {
+      "permissionKey": "location.read",
+      "scopeKind": "LOCATION",
+      "storageId": 5270
+    },
+    {
+      "permissionKey": "inventory.history.read",
+      "scopeKind": "LOCATION",
+      "storageId": 5270
+    },
+    {
+      "permissionKey": "relocation.read",
+      "scopeKind": "LOCATION",
+      "storageId": 5270
+    },
+    {
+      "permissionKey": "resource.read",
+      "scopeKind": "LOCATION",
+      "storageId": 5270
+    },
+    {
+      "permissionKey": "equipment.read",
+      "scopeKind": "LOCATION",
+      "storageId": 5270
+    }
+  ],
+  "responses": {
+    "location-parent-resource-response.json": "docs\\audits\\2026-10-27\\history-tabs-access-dev-20261027-verified-evidence\\location-parent-resource-response.json",
+    "location-parent-equipment-response.json": "docs\\audits\\2026-10-27\\history-tabs-access-dev-20261027-verified-evidence\\location-parent-equipment-response.json",
+    "location-child-resource-denied.json": "docs\\audits\\2026-10-27\\history-tabs-access-dev-20261027-verified-evidence\\location-child-resource-denied.json",
+    "location-child-equipment-response.json": "docs\\audits\\2026-10-27\\history-tabs-access-dev-20261027-verified-evidence\\location-child-equipment-response.json",
+    "location-parent-network.txt": "docs\\audits\\2026-10-27\\history-tabs-access-dev-20261027-verified-evidence\\location-parent-network.txt"
+  },
+  "userId": "88eb7c90-687c-4a60-b83d-1d98a3cbbaaf",
+  "exposedRows": [
+    {
+      "resourceId": 6016,
+      "resourceName": "hist-tabs-access-a-resource-_1793097730184_T1",
+      "storageId": 5271,
+      "amount": 3.0,
+      "comment": "erp-auto-test external receive"
+    },
+    {
+      "resourceId": 6017,
+      "resourceName": "hist-tabs-access-b-resource-_1793097732537_T1",
+      "storageId": 5272,
+      "amount": 3.0,
+      "comment": "erp-auto-test external receive"
+    }
+  ],
+  "exposedTotalAdded": 6.0,
+  "parentStorageId": 5270,
+  "directChildResourceHttpStatus": 403,
+  "parentResourceHttpStatus": 200,
+  "equipmentExposesChildren": false
+}

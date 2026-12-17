@@ -1,0 +1,5 @@
+# SUPPLIER_INVOICE_CANCEL
+
+```
+{"id":242,"supplier":{"id":17390,"name":"invoice-import-control-loc_1797418097690_T3"},"number":"IP267085d31fe6-cancelled-status","documentDate":"2026-12-16","status":"CANCELLED","comment":null,"services":[{"id":17391,"name":"IP267085d31fe6-service-loc_1797418104278_T3"}],"lines":[{"id":284,"position":0,"kind":"RESOURCE","resourceId":18451,"equipmentModelId":null,"itemName":"IP267085d31fe6 Alpha","unit":"шт","accResourceId":null,"amount":1.00000,"unitPrice":null,"nomenclatureCode":null,"documentUnit":null,"grade":null,"sum":null,"manualSum":null,"matched":0,"matches":[],"units":[]}],"files":[{"id":129,"name":"invoice.png","contentType":"image/png","createdAt":"2026-12-16T10:48:28.623682Z","createdBy":"vector"}],"declared":1.00000,"matched":0,"unit":"шт","awaitingGoods":false,"closedAt":null,"closedBy":null,"cancelledAt":"2026-12-16T10:48:29.113097029Z","cancelledBy":"vector","createdAt":"2026-12-16T10:48:28.538950Z","createdBy":"vector","version":3,"operations":[],"closeBlockedBy":"FORBIDDEN","reopened":false,"sourceReceipt":null,"review":{"ready":false,"attention":[],"incompleteKits":[]}}
+```

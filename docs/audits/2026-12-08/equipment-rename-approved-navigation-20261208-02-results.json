@@ -1,0 +1,148 @@
+{
+  "runId": "equipment-rename-approved-navigation-20261208-02",
+  "environment": "dev",
+  "summary": {
+    "PASS": 16
+  },
+  "results": [
+    {
+      "testCaseId": "TC-EQ-HINT-UI-001",
+      "status": "PASS",
+      "durationMs": 4237,
+      "executedAt": "2026-12-08T17:55:04.108000",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-EQ-HINT-UI-002",
+      "status": "PASS",
+      "durationMs": 8634,
+      "executedAt": "2026-12-08T17:54:27.658000",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-EQ-HINT-UI-003",
+      "status": "PASS",
+      "durationMs": 4209,
+      "executedAt": "2026-12-08T17:54:59.758000",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-EQ-HINT-UI-004",
+      "status": "PASS",
+      "durationMs": 2948,
+      "executedAt": "2026-12-08T17:55:08.515000",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-EQ-HINT-UI-005",
+      "status": "PASS",
+      "durationMs": 13977,
+      "executedAt": "2026-12-08T17:54:36.426000",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-EQ-HINT-UI-006",
+      "status": "PASS",
+      "durationMs": 2704,
+      "executedAt": "2026-12-08T17:54:56.954000",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-EQ-HINT-UI-007",
+      "status": "PASS",
+      "durationMs": 2168,
+      "executedAt": "2026-12-08T17:54:54.660000",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-EQ-HINT-UI-008",
+      "status": "PASS",
+      "durationMs": 4011,
+      "executedAt": "2026-12-08T17:54:50.532000",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-EQU-NAME-API-001",
+      "status": "PASS",
+      "durationMs": 3582,
+      "executedAt": "2026-12-08T17:54:23.874000",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-EQU-NAME-UI-001",
+      "status": "PASS",
+      "durationMs": 2012,
+      "executedAt": "2026-12-08T17:54:07.465000",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-EQU-NAME-UI-002",
+      "status": "PASS",
+      "durationMs": 5687,
+      "executedAt": "2026-12-08T17:53:42.466000",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-EQU-NAME-UI-003",
+      "status": "PASS",
+      "durationMs": 4890,
+      "executedAt": "2026-12-08T17:53:36.371000",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-EQU-NAME-UI-004",
+      "status": "PASS",
+      "durationMs": 5075,
+      "executedAt": "2026-12-08T17:54:01.317000",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-EQU-NAME-UI-005",
+      "status": "PASS",
+      "durationMs": 4883,
+      "executedAt": "2026-12-08T17:53:55.381000",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-EQU-NAME-UI-006",
+      "status": "PASS",
+      "durationMs": 8911,
+      "executedAt": "2026-12-08T17:53:26.143000",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-EQU-NAME-UI-007",
+      "status": "PASS",
+      "durationMs": 4956,
+      "executedAt": "2026-12-08T17:53:49.254000",
+      "errorMessage": null
+    }
+  ],
+  "testng": {
+    "ignored": "0",
+    "total": "16",
+    "passed": "16",
+    "failed": "0",
+    "skipped": "0"
+  },
+  "configurationFailures": [],
+  "cleanup": [
+    {
+      "name": "cleanupOwnedWorkspace",
+      "status": "passed",
+      "source": "5c7ab734-1a64-4691-8744-1cf17c2c0123-container.json"
+    }
+  ],
+  "framework": {
+    "ignored": "0",
+    "total": "191",
+    "passed": "191",
+    "failed": "0",
+    "skipped": "0"
+  },
+  "regressionCompleteness": [
+    {
+      "name": "com.erp.tests.framework.RegressionSuiteCompletenessTest"
+    }
+  ]
+}

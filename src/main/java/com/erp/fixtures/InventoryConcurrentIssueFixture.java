@@ -136,7 +136,7 @@ public class InventoryConcurrentIssueFixture extends BaseFixture {
     public void assertOnlyEditedDiff(double delta, String comment) {
         InventoryProcessResponse completed = currentProcess();
         assertThat(completed.getState()).isEqualTo("CLOSED");
-        assertThat(completed.getCompletedComment()).isEqualTo(comment);
+        assertThat(completed.lastEvent(com.erp.models.response.InventoryEventResponse.Type.COMPLETED).comment()).isEqualTo(comment);
         assertThat(completed.getDiff().isArray()).isTrue();
         assertThat(completed.getDiff().size()).isEqualTo(1);
         var row = completed.getDiff().get(0);

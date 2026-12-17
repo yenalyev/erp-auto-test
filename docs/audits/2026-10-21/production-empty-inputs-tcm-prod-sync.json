@@ -1,0 +1,85 @@
+{
+  "result": "SUCCESS",
+  "baseUrl": "http://tcm.lab",
+  "featureId": "REQ-PROD-EMPTY",
+  "featureDbId": 173,
+  "criteriaVerified": 4,
+  "casesVerified": 9,
+  "automationLinksVerified": 9,
+  "cases": [
+    {
+      "testId": "TC-PROD-EMPTY-API-001",
+      "id": 2057,
+      "apiAutomationIds": [
+        "TC-PROD-EMPTY-API-001"
+      ],
+      "uiAutomationIds": []
+    },
+    {
+      "testId": "TC-PROD-EMPTY-API-002",
+      "id": 2058,
+      "apiAutomationIds": [
+        "TC-PROD-EMPTY-API-002"
+      ],
+      "uiAutomationIds": []
+    },
+    {
+      "testId": "TC-PROD-EMPTY-API-003",
+      "id": 2059,
+      "apiAutomationIds": [
+        "TC-PROD-EMPTY-API-003"
+      ],
+      "uiAutomationIds": []
+    },
+    {
+      "testId": "TC-PROD-EMPTY-API-004",
+      "id": 2060,
+      "apiAutomationIds": [
+        "TC-PROD-EMPTY-API-004"
+      ],
+      "uiAutomationIds": []
+    },
+    {
+      "testId": "TC-PROD-EMPTY-API-005",
+      "id": 2061,
+      "apiAutomationIds": [
+        "TC-PROD-EMPTY-API-005"
+      ],
+      "uiAutomationIds": []
+    },
+    {
+      "testId": "TC-PROD-EMPTY-API-006",
+      "id": 2062,
+      "apiAutomationIds": [
+        "TC-PROD-EMPTY-API-006"
+      ],
+      "uiAutomationIds": []
+    },
+    {
+      "testId": "TC-PROD-EMPTY-UI-001",
+      "id": 2063,
+      "apiAutomationIds": [],
+      "uiAutomationIds": [
+        "TC-PROD-EMPTY-UI-001"
+      ]
+    },
+    {
+      "testId": "TC-PROD-EMPTY-UI-002",
+      "id": 2064,
+      "apiAutomationIds": [],
+      "uiAutomationIds": [
+        "TC-PROD-EMPTY-UI-002"
+      ]
+    },
+    {
+      "testId": "TC-PROD-EMPTY-UI-003",
+      "id": 2065,
+      "apiAutomationIds": [],
+      "uiAutomationIds": [
+        "TC-PROD-EMPTY-UI-003"
+      ]
+    }
+  ],
+  "documentationSha256": "92409e1015fb85c311847a0982cb29e6273b682f850d7baf39d0c38b59258ca6",
+  "documentationReadbackVerified": true
+}

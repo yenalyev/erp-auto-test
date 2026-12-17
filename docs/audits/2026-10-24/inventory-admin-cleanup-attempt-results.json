@@ -1,0 +1,124 @@
+{
+  "environment": "dev",
+  "timezone": "Europe/Kyiv",
+  "utcOffset": "+03:00",
+  "runDirectory": "target\\inventory-admin-dev-final-20261024",
+  "counts": {
+    "PASS": 2,
+    "FAIL": 6
+  },
+  "configurationFailures": [
+    {
+      "name": "cleanup",
+      "status": "FAIL",
+      "error": "Inventory admin fixture cleanup failed"
+    }
+  ],
+  "screenshots": [
+    {
+      "testId": "TC-INV-ADMIN-API-001",
+      "path": "docs\\audits\\2026-10-24\\inventory-admin-cleanup-attempt-evidence\\TC-INV-ADMIN-API-001-0.png"
+    },
+    {
+      "testId": "TC-INV-ADMIN-API-002",
+      "path": "docs\\audits\\2026-10-24\\inventory-admin-cleanup-attempt-evidence\\TC-INV-ADMIN-API-002-0.png"
+    },
+    {
+      "testId": "TC-INV-ADMIN-UI-001",
+      "path": "docs\\audits\\2026-10-24\\inventory-admin-cleanup-attempt-evidence\\TC-INV-ADMIN-UI-001-0.png"
+    },
+    {
+      "testId": "TC-INV-ADMIN-UI-001",
+      "path": "docs\\audits\\2026-10-24\\inventory-admin-cleanup-attempt-evidence\\TC-INV-ADMIN-UI-001-1.png"
+    },
+    {
+      "testId": "TC-INV-ADMIN-UI-002",
+      "path": "docs\\audits\\2026-10-24\\inventory-admin-cleanup-attempt-evidence\\TC-INV-ADMIN-UI-002-0.png"
+    },
+    {
+      "testId": "TC-INV-ADMIN-UI-002",
+      "path": "docs\\audits\\2026-10-24\\inventory-admin-cleanup-attempt-evidence\\TC-INV-ADMIN-UI-002-1.png"
+    },
+    {
+      "testId": "TC-INV-ADMIN-UI-003",
+      "path": "docs\\audits\\2026-10-24\\inventory-admin-cleanup-attempt-evidence\\TC-INV-ADMIN-UI-003-0.png"
+    },
+    {
+      "testId": "TC-INV-ADMIN-UI-004",
+      "path": "docs\\audits\\2026-10-24\\inventory-admin-cleanup-attempt-evidence\\TC-INV-ADMIN-UI-004-0.png"
+    },
+    {
+      "testId": "TC-INV-ADMIN-UI-005",
+      "path": "docs\\audits\\2026-10-24\\inventory-admin-cleanup-attempt-evidence\\TC-INV-ADMIN-UI-005-0.png"
+    },
+    {
+      "testId": "TC-INV-ADMIN-UI-006",
+      "path": "docs\\audits\\2026-10-24\\inventory-admin-cleanup-attempt-evidence\\TC-INV-ADMIN-UI-006-0.png"
+    }
+  ],
+  "tcmImport": {
+    "projectId": 1,
+    "remoteRunId": "inventory-admin-dev-final-20261024",
+    "environment": "dev",
+    "suite": "inventory-admin",
+    "runName": "Інвентаризація для адміна / dev",
+    "results": [
+      {
+        "testCaseId": "TC-INV-ADMIN-API-001",
+        "status": "PASS",
+        "durationMs": 8161,
+        "executedAt": "2026-10-24T10:23:53.593000",
+        "errorMessage": null
+      },
+      {
+        "testCaseId": "TC-INV-ADMIN-API-002",
+        "status": "PASS",
+        "durationMs": 8097,
+        "executedAt": "2026-10-24T10:25:13.137000",
+        "errorMessage": null
+      },
+      {
+        "testCaseId": "TC-INV-ADMIN-UI-001",
+        "status": "FAIL",
+        "durationMs": 3620,
+        "executedAt": "2026-10-24T10:25:09.335000",
+        "errorMessage": "\r\nExpecting value to be true but was false"
+      },
+      {
+        "testCaseId": "TC-INV-ADMIN-UI-002",
+        "status": "FAIL",
+        "durationMs": 2484,
+        "executedAt": "2026-10-24T10:26:26.426000",
+        "errorMessage": "\r\nExpecting value to be true but was false"
+      },
+      {
+        "testCaseId": "TC-INV-ADMIN-UI-003",
+        "status": "FAIL",
+        "durationMs": 33855,
+        "executedAt": "2026-10-24T10:24:35.283000",
+        "errorMessage": "Error {\n  message='Timeout 30000ms exceeded.\n  name='TimeoutError\n  stack='TimeoutError: Timeout 30000ms exceeded.\n    at ProgressController.run (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-9802129763961421019\\package\\lib\\server\\progress.js:75:26)\n    at Frame.waitForSelector (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-9802129763961421019\\package\\lib\\server\\frames.js:628:23)\n    at FrameDispatcher.waitForSelector (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-9802129763961421019\\package\\lib\\server\\dispatchers\\frameDispatcher.js:107:103)\n    at FrameDispatcher._handleCommand (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-9802129763961421019\\package\\lib\\server\\dispatchers\\dispatcher.js:94:40)\n    at DispatcherConnection.dispatch (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-9802129763961421019\\package\\lib\\server\\dispatchers\\dispatcher.js:361:39)\n}\nCall log:\n-   - waiting for locator(\"internal:attr=[data-testid=\\\"inventory-processes-tab-requested\\\"]\") to be visible\n"
+      },
+      {
+        "testCaseId": "TC-INV-ADMIN-UI-004",
+        "status": "FAIL",
+        "durationMs": 32799,
+        "executedAt": "2026-10-24T10:25:53.446000",
+        "errorMessage": "Error {\n  message='Timeout 30000ms exceeded.\n  name='TimeoutError\n  stack='TimeoutError: Timeout 30000ms exceeded.\n    at ProgressController.run (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-9802129763961421019\\package\\lib\\server\\progress.js:75:26)\n    at Frame.waitForSelector (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-9802129763961421019\\package\\lib\\server\\frames.js:628:23)\n    at FrameDispatcher.waitForSelector (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-9802129763961421019\\package\\lib\\server\\dispatchers\\frameDispatcher.js:107:103)\n    at FrameDispatcher._handleCommand (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-9802129763961421019\\package\\lib\\server\\dispatchers\\dispatcher.js:94:40)\n    at DispatcherConnection.dispatch (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-9802129763961421019\\package\\lib\\server\\dispatchers\\dispatcher.js:361:39)\n}\nCall log:\n-   - waiting for locator(\"internal:attr=[data-testid=\\\"inventory-processes-tab-requested\\\"]\") to be visible\n"
+      },
+      {
+        "testCaseId": "TC-INV-ADMIN-UI-005",
+        "status": "FAIL",
+        "durationMs": 33139,
+        "executedAt": "2026-10-24T10:24:01.961000",
+        "errorMessage": "Error {\n  message='Timeout 30000ms exceeded.\n  name='TimeoutError\n  stack='TimeoutError: Timeout 30000ms exceeded.\n    at ProgressController.run (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-9802129763961421019\\package\\lib\\server\\progress.js:75:26)\n    at Frame.waitForSelector (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-9802129763961421019\\package\\lib\\server\\frames.js:628:23)\n    at FrameDispatcher.waitForSelector (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-9802129763961421019\\package\\lib\\server\\dispatchers\\frameDispatcher.js:107:103)\n    at FrameDispatcher._handleCommand (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-9802129763961421019\\package\\lib\\server\\dispatchers\\dispatcher.js:94:40)\n    at DispatcherConnection.dispatch (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-9802129763961421019\\package\\lib\\server\\dispatchers\\dispatcher.js:361:39)\n}\nCall log:\n-   - waiting for locator(\"internal:attr=[data-testid=\\\"inventory-processes-tab-requested\\\"]\") to be visible\n"
+      },
+      {
+        "testCaseId": "TC-INV-ADMIN-UI-006",
+        "status": "FAIL",
+        "durationMs": 31860,
+        "executedAt": "2026-10-24T10:25:21.400000",
+        "errorMessage": "Error {\n  message='Timeout 30000ms exceeded.\n  name='TimeoutError\n  stack='TimeoutError: Timeout 30000ms exceeded.\n    at ProgressController.run (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-9802129763961421019\\package\\lib\\server\\progress.js:75:26)\n    at Frame.waitForSelector (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-9802129763961421019\\package\\lib\\server\\frames.js:628:23)\n    at FrameDispatcher.waitForSelector (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-9802129763961421019\\package\\lib\\server\\dispatchers\\frameDispatcher.js:107:103)\n    at FrameDispatcher._handleCommand (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-9802129763961421019\\package\\lib\\server\\dispatchers\\dispatcher.js:94:40)\n    at DispatcherConnection.dispatch (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-9802129763961421019\\package\\lib\\server\\dispatchers\\dispatcher.js:361:39)\n    at runNextTicks (node:internal/process/task_queues:65:5)\n    at process.processImmediate (node:internal/timers:459:9)\n}\nCall log:\n-   - waiting for locator(\"internal:attr=[data-testid=\\\"inventory-processes-tab-requested\\\"]\") to be visible\n"
+      }
+    ]
+  }
+}

@@ -15,6 +15,9 @@ import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
+import java.util.LinkedHashSet;
+import java.util.Optional;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
@@ -66,6 +69,7 @@ public class ResourceExportFixture extends ResourceFixture {
         expected.add(resource.getCategory().getName());
         expected.addAll(propertyValues);
         expected.add(archived ? "Архівований" : "Активний");
+        expected.add(""); // Legacy POST defaults to NONE; export displays an empty service cell.
         rows.add(List.copyOf(expected));
         Allure.addAttachment("Resource export fixture " + resource.getId(), snapshot.toString());
     }
@@ -77,6 +81,43 @@ public class ResourceExportFixture extends ResourceFixture {
     }
 
     public List<List<String>> expectedRows() { return List.copyOf(rows); }
+
+    @Step("Контрольний каталог API: усі активні й архівовані ID, sort=name,asc")
+    public Set<String> catalogueIds() {
+        var result = new LinkedHashSet<String>();
+        Long total = null;
+        for (int page = 0; page < 1000; page++) {
+            var response = apiExecutor.executeWithQueryParams(ApiEndpointDefinition.RESOURCE_GET_ALL,
+                    UserRole.ADMIN, Map.of("page", page, "size", 2000, "sort", "name,asc"));
+            assertThat(response.statusCode()).isEqualTo(200);
+            var content = response.jsonPath().getList("content", ResourceResponse.class);
+            long currentTotal = response.jsonPath().getLong("page.totalElements");
+            if (total == null) total = currentTotal;
+            assertThat(currentTotal).as("Control catalogue count remains stable").isEqualTo(total);
+            assertThat(content).as("Paged control catalogue content").isNotNull();
+            for (var resource : content) {
+                assertThat(result.add(resource.getId().toString()))
+                        .as("Control catalogue itself must not duplicate ID %s", resource.getId()).isTrue();
+            }
+            int totalPages = response.jsonPath().getInt("page.totalPages");
+            if (page + 1 >= totalPages) {
+                assertThat((long) result.size()).as("Complete control catalogue").isEqualTo(total);
+                Allure.addAttachment("Control catalogue IDs", String.join(",", result));
+                return Set.copyOf(result);
+            }
+        }
+        throw new AssertionError("Control catalogue exceeded pagination guard");
+    }
+
+    /** A changing or inconsistently paged reference cannot prove an export defect. */
+    public Optional<Set<String>> stableCatalogueIds() {
+        try {
+            return Optional.of(catalogueIds());
+        } catch (AssertionError error) {
+            Allure.addAttachment("Control catalogue unavailable — completeness blocked", error.getMessage());
+            return Optional.empty();
+        }
+    }
 
     @Step("Повторний GET: експорт не змінює обидва контрольні ресурси")
     public void assertUnchanged() {

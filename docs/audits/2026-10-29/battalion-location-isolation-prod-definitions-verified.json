@@ -1,0 +1,44 @@
+{
+  "endpoint": "http://tcm.lab",
+  "featureId": 31,
+  "criterion": {
+    "id": 911,
+    "acId": "AC-17",
+    "text": "Комірник з ролями «Керівник локації» та «Екіпажі: облік» відкриває «Видати/Отримати» з обраним батальйоном без 403 на дозволені запити журналу, підсумків і допоміжних довідників. LOCATION обмежує власну сторону батальйоном; SUBTREE з storageKinds=LOCATION додає звичайні дочірні локації, але не екіпажі/точки; SUBTREE усіх типів охоплює також екіпажі/точки. Наявність недоступної дочірньої локації не повинна блокувати дозволений журнал. Власні контрольні переміщення відображаються у відповідних вкладках «В дорозі», «Отримано», «Видано». Сторонній батальйон не розкривається прямим API-запитом; читання не змінює залишки. Уточнення користувача 27.10.2026: дочірні склади видимі лише з SUBTREE; LOCATION на батальйоні не дає їх агрегованого перегляду. Уточнення 29.10.2026: LOCATION лише на P без грантів A повертає тільки P→C; A→C доступне з SUBTREE або окремим LOCATION на A. API список, підсумки та UI мають однакову область даних.",
+    "featureDbId": 31,
+    "featureId": "REQ-WMS-006",
+    "featureTitle": "Розділ Видати/Отримати",
+    "testIds": [
+      "TC-BAT-REL-001",
+      "TC-BAT-REL-002",
+      "TC-BAT-REL-003",
+      "TC-BAT-REL-004"
+    ]
+  },
+  "cases": [
+    {
+      "testId": "TC-BAT-REL-001",
+      "id": 2218,
+      "automation": true,
+      "method": "Автотест: com.erp.tests.ui.BattalionRelocationAccessUiTest#keeperLocationOpensBattalion. Код: src/test/java/com/erp/tests/ui/BattalionRelocationAccessUiTest.java. Вимоги docs/REQ-BAT-REL-ACCESS.md. Suites battalion-relocation-access, relocations, regression."
+    },
+    {
+      "testId": "TC-BAT-REL-002",
+      "id": 2219,
+      "automation": true,
+      "method": "Автотест: com.erp.tests.ui.BattalionRelocationAccessUiTest#keeperLocationSubtreeOpensBattalion. Код: src/test/java/com/erp/tests/ui/BattalionRelocationAccessUiTest.java. Вимоги docs/REQ-BAT-REL-ACCESS.md. Suites battalion-relocation-access, relocations, regression."
+    },
+    {
+      "testId": "TC-BAT-REL-003",
+      "id": 2220,
+      "automation": true,
+      "method": "Автотест: com.erp.tests.ui.BattalionRelocationAccessUiTest#keeperFullSubtreeOpensBattalion. Код: src/test/java/com/erp/tests/ui/BattalionRelocationAccessUiTest.java. Вимоги docs/REQ-BAT-REL-ACCESS.md. Suites battalion-relocation-access, relocations, regression."
+    },
+    {
+      "testId": "TC-BAT-REL-004",
+      "id": 2352,
+      "automation": true,
+      "method": "Автотест: com.erp.tests.ui.BattalionRelocationAccessUiTest#keeperExplicitChildLocationOpensBattalion. Код: src/test/java/com/erp/tests/ui/BattalionRelocationAccessUiTest.java. Suites battalion-relocation-access, relocations, regression."
+    }
+  ]
+}

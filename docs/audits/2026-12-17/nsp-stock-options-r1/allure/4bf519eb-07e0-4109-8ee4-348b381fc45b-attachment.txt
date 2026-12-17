@@ -1,0 +1,16 @@
+HTTP/1.1 200 OK
+Cache-Control=no-cache, no-store, max-age=0, must-revalidate
+Content-Length=1056
+Content-Type=application/json
+Date=Thu, 17 Dec 2026 08:53:46 GMT
+Expires=0
+Pragma=no-cache
+Strict-Transport-Security=max-age=31536000 ; includeSubDomains
+Vary=Origin
+Vary=Access-Control-Request-Method
+Vary=Access-Control-Request-Headers
+X-Content-Type-Options=nosniff
+X-Frame-Options=DENY
+X-Xss-Protection=0
+
+{"id":18034,"name":"nsp-stock-dcb3883c-control-loc_1797497612221_T3","alias":null,"items":[{"id":23572,"resource":{"accountingReconciliations":null,"active":true,"assetCategory":"REGULAR","category":{"id":1,"name":"Ресурс"},"id":18590,"imagePath":null,"name":"nsp-stock-dcb3883c-zero_1797497613589_T3","nonSeries":false,"notes":null,"properties":[],"resourceFaitaAlias":null,"responsibleUnit":"NONE","unit":{"id":1,"name":"штуки","shortName":"шт","active":true},"updatedAt":"2026-12-17T08:53:33.514998Z"},"amount":7.0,"bookedAmount":null,"weight":0,"alertLimit":null,"version":1}],"parent":{"id":18032,"name":"nsp-stock-dcb3883c-root-loc_1797497611525_T3"},"kind":"LOCATION","features":["RELOCATIONS","EQUIPMENT","PRODUCE"],"milUnitType":null,"milUnitNumber":null,"milInfo":null,"relation":"INTERNAL","active":true,"identifierNumber":null,"accessMode":"FULL_ACCESS","provider":null,"nameForInvoices":null,"docsTracking":false,"docsTrackingFrom":null,"docsWriteOffUncovered":false,"updatedAt":"2026-12-17T08:53:32.214228Z","updatedBy":"vector"}

@@ -1,0 +1,5 @@
+# EQUIPMENT_KIT_UNGROUP
+
+```
+{"category":null,"complete":false,"currentAssignee":null,"debts":[],"description":"","id":3829,"imagePath":null,"inventoryNumber":"KIT-2026-0039","items":[{"name":"Антена","itemType":"EQUIPMENT","consumable":false,"required":1,"present":0,"missing":1,"equipment":[],"resources":[]},{"name":"Роутер","itemType":"EQUIPMENT","consumable":false,"required":1,"present":0,"missing":1,"equipment":[],"resources":[]}],"kind":"KIT","kit":null,"kitId":null,"kitItemName":null,"lastRejection":null,"modelId":1967,"modelName":"IPd9210ea08a54 template","name":"IPd9210ea08a54 template","nonSeries":false,"outOfSpecificationEquipment":[],"outOfSpecificationResources":[],"parameters":{},"pendingParts":[],"provider":"VOLUNTEER","responsiblePerson":null,"route":null,"serialNumber":null,"service":null,"serviceCategory":null,"serviceRequest":null,"specification":{"id":29,"version":2,"latestVersion":2,"name":"IPd9210ea08a54 template","status":"ACTIVE","equipmentModelId":1967,"equipmentModelName":"IPd9210ea08a54 template"},"state":"RETIRED","status":"RETIRED","storage":{"id":16892,"name":"invoice-import-recipient-loc_1797345852270_T1"}}
+```

@@ -1,0 +1,16 @@
+HTTP/1.1 200 OK
+Cache-Control=no-cache, no-store, max-age=0, must-revalidate
+Content-Length=1477
+Content-Type=application/json
+Date=Sat, 31 Oct 2026 09:32:21 GMT
+Expires=0
+Pragma=no-cache
+Strict-Transport-Security=max-age=31536000 ; includeSubDomains
+Vary=Origin
+Vary=Access-Control-Request-Method
+Vary=Access-Control-Request-Headers
+X-Content-Type-Options=nosniff
+X-Frame-Options=DENY
+X-Xss-Protection=0
+
+{"content":[{"id":1388,"start":"2026-10-31","end":"2026-10-31","workerQty":1,"productKind":"EQUIPMENT","product":"nsp-output-3a3929ed-b2eb-4736-a4fc-da7e3ca7cc34","productResource":null,"productUnit":null,"productBatchUuid":null,"productBatchName":null,"equipment":[],"amount":2.00000,"description":"nsp-output-3a3929ed-b2eb-4736-a4fc-da7e3ca7cc34","storage":{"id":7044,"name":"nsp-output-3a3929ed-b2eb-4736-a4fc-da7e3ca7cc34-main--loc_1793439107801_T1"},"resourceUsageList":[{"id":3604,"resource":{"id":6920,"name":"nsp-output-3a3929ed-b2eb-4736-a4fc-da7e3ca7cc34-raw-_1793439125506_T1"},"amount":3.00000,"unit":{"id":1,"name":"штуки","shortName":"шт","active":true},"batchUuid":null,"batchName":null}]},{"id":1387,"start":"2026-10-31","end":"2026-10-31","workerQty":1,"productKind":"EQUIPMENT","product":"nsp-output-3a3929ed-b2eb-4736-a4fc-da7e3ca7cc34","productResource":null,"productUnit":null,"productBatchUuid":null,"productBatchName":null,"equipment":[],"amount":2.00000,"description":"nsp-output-3a3929ed-b2eb-4736-a4fc-da7e3ca7cc34","storage":{"id":7044,"name":"nsp-output-3a3929ed-b2eb-4736-a4fc-da7e3ca7cc34-main--loc_1793439107801_T1"},"resourceUsageList":[{"id":3603,"resource":{"id":6920,"name":"nsp-output-3a3929ed-b2eb-4736-a4fc-da7e3ca7cc34-raw-_1793439125506_T1"},"amount":3.00000,"unit":{"id":1,"name":"штуки","shortName":"шт","active":true},"batchUuid":null,"batchName":null}]}],"page":{"size":100,"number":0,"totalElements":2,"totalPages":1}}

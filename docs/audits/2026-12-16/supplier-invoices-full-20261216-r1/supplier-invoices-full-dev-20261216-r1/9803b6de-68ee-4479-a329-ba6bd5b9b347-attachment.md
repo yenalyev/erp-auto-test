@@ -1,0 +1,5 @@
+# SUPPLIER_INVOICE_GET
+
+```
+{"id":225,"supplier":{"id":17338,"name":"invoice-import-control-loc_1797417776629_T3"},"number":"IP92fb38dfb9ca-duplicate-ui","documentDate":"2026-12-13","status":"DRAFT","comment":null,"services":[{"id":17339,"name":"IP92fb38dfb9ca-service-loc_1797417781435_T3"}],"lines":[{"id":266,"position":0,"kind":"RESOURCE","resourceId":18425,"equipmentModelId":null,"itemName":"IP92fb38dfb9ca Alpha","unit":"шт","accResourceId":null,"amount":2.00000,"unitPrice":null,"nomenclatureCode":null,"documentUnit":null,"grade":null,"sum":null,"manualSum":null,"matched":0,"matches":[],"units":[]}],"files":[{"id":119,"name":"invoice.png","contentType":"image/png","createdAt":"2026-12-16T10:43:03.799026Z","createdBy":"vector"}],"declared":2.00000,"matched":0,"unit":"шт","awaitingGoods":false,"closedAt":null,"closedBy":null,"cancelledAt":null,"cancelledBy":null,"createdAt":"2026-12-16T10:43:03.412799Z","createdBy":"vector","version":1,"operations":["EDIT","IDENTIFY","DELETE","ENTER","MATCH","CANCEL"],"closeBlockedBy":"FORBIDDEN","reopened":false,"sourceReceipt":null,"review":{"ready":false,"attention":[],"incompleteKits":[]}}
+```

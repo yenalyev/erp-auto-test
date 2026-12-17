@@ -1,0 +1,30 @@
+{
+  "projectId": 1,
+  "remoteRunId": "kit-receipt-r5-20261215",
+  "runName": "Отримання комплектів — kit-receipt-r5",
+  "environment": "dev",
+  "suite": "kit-receipt",
+  "results": [
+    {
+      "testCaseId": "TC-KIT-RCV-API-009",
+      "status": "FAIL",
+      "durationMs": 11143,
+      "executedAt": "2026-12-15T16:54:24",
+      "errorMessage": "\r\nMultiple Failures (1 failure)\r\n-- failure 1 --\r\n[{\"id\":39,\"version\":1,\"name\":\"IP9EB5F995BB8B   TEMPLATE\",\"status\":\"ACTIVE\",\"equipmentModelId\":1987,\"latest\":true,\"items\":[{\"position\":1,\"quantity\":1,\"itemType\":\"EQUIPMENT\",\"itemScope\":\"ASSET\",\"name\":\"Role\",\"itemFilter\":{\"type\":\"EQUIPMENT\",\"modelIds\":null,\"equipmentCategories\":[546]},\"defaultName\":\"IP9eb5f995bb8b Role\"}],\"stats\":{\"available\":0,\"assigned\":0,\"complete\":0,\"incomplete\":0,\"total\":0},\"createdBy\":\"vector\",\"createdAt\":\"2026-12-15T14:54:26.720949424Z\"}] \r\nexpected: 400\r\n but was: 200\r\nat KitReceiptApiTest.namesAreNormalizedAndTemplatesRequirePartsAndRoles(KitReceiptApiTest.java:128)"
+    },
+    {
+      "testCaseId": "TC-KIT-RCV-UI-004",
+      "status": "PASS",
+      "durationMs": 12659,
+      "executedAt": "2026-12-15T16:55:55",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-KIT-RCV-API-001",
+      "status": "PASS",
+      "durationMs": 10318,
+      "executedAt": "2026-12-15T16:55:06",
+      "errorMessage": null
+    }
+  ]
+}

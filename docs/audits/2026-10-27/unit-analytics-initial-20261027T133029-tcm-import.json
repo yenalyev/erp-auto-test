@@ -1,0 +1,67 @@
+{
+  "projectId": 1,
+  "featureId": 93,
+  "environment": "dev",
+  "suite": "unit-analytics",
+  "remoteRunId": "unit-analytics-initial-20261027T133029",
+  "runName": "Unit analytics initial — dev — 2026-10-27 13:30:29 Kyiv",
+  "buildName": "Actual TestNG results; configuration failure(s): cleanupOwnMovements",
+  "results": [
+    {
+      "testCaseId": "TC-UI-UA-001",
+      "status": "FAIL",
+      "durationMs": 4625,
+      "executedAt": "2026-10-27T13:32:16",
+      "errorMessage": "ENVIRONMENT: UNIT_ANALYST (3bat) не має unit-analytics::view/read; сторінка 403. Фактичний TestNG FAIL; потрібна роль для регресійного сценарію. Докази: docs/audits/2026-10-27/unit-analytics-initial-20261027T133029-testng.xml. У цьому виконанні cleanup configuration FAIL; стан відновлено окремим recovery, історію збережено."
+    },
+    {
+      "testCaseId": "TC-UI-UA-002",
+      "status": "FAIL",
+      "durationMs": 1621,
+      "executedAt": "2026-10-27T13:32:21",
+      "errorMessage": "ENVIRONMENT: UNIT_ANALYST (3bat) не має unit-analytics::view/read; сторінка 403. Фактичний TestNG FAIL; потрібна роль для регресійного сценарію. Докази: docs/audits/2026-10-27/unit-analytics-initial-20261027T133029-testng.xml. У цьому виконанні cleanup configuration FAIL; стан відновлено окремим recovery, історію збережено."
+    },
+    {
+      "testCaseId": "TC-UI-UA-003",
+      "status": "FAIL",
+      "durationMs": 1214,
+      "executedAt": "2026-10-27T13:32:23",
+      "errorMessage": "ENVIRONMENT: UNIT_ANALYST (3bat) не має unit-analytics::view/read; сторінка 403. Фактичний TestNG FAIL; потрібна роль для регресійного сценарію. Докази: docs/audits/2026-10-27/unit-analytics-initial-20261027T133029-testng.xml. У цьому виконанні cleanup configuration FAIL; стан відновлено окремим recovery, історію збережено."
+    },
+    {
+      "testCaseId": "TC-UI-UA-004",
+      "status": "FAIL",
+      "durationMs": 1178,
+      "executedAt": "2026-10-27T13:32:24",
+      "errorMessage": "ENVIRONMENT: UNIT_ANALYST (3bat) не має unit-analytics::view/read; сторінка 403. Фактичний TestNG FAIL; потрібна роль для регресійного сценарію. Докази: docs/audits/2026-10-27/unit-analytics-initial-20261027T133029-testng.xml. У цьому виконанні cleanup configuration FAIL; стан відновлено окремим recovery, історію збережено."
+    },
+    {
+      "testCaseId": "TC-UI-UA-005",
+      "status": "PASS",
+      "durationMs": 5327,
+      "executedAt": "2026-10-27T13:32:26",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-UI-UA-006",
+      "status": "PASS",
+      "durationMs": 7673,
+      "executedAt": "2026-10-27T13:32:32",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-UI-UA-007",
+      "status": "PASS",
+      "durationMs": 7211,
+      "executedAt": "2026-10-27T13:32:40",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-UA-API-001",
+      "status": "SKIPPED",
+      "durationMs": 75385,
+      "executedAt": "2026-10-27T13:30:50",
+      "errorMessage": "BLOCKED: позитивне отримання 7 одиниць не видиме в аналітиці; значення 0. 3 DataProvider виконання SKIP; правильність фільтра не підтверджена. Докази: docs/audits/2026-10-27/unit-analytics-initial-20261027T133029-testng.xml. У цьому виконанні cleanup configuration FAIL; стан відновлено окремим recovery, історію збережено."
+    }
+  ]
+}

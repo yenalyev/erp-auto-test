@@ -1,0 +1,42 @@
+Request method:	POST
+Request URI:	https://dev.cukerochka.sbs/server/api/v1/non-series-production
+Proxy:			<none>
+Request params:	<none>
+Query params:	<none>
+Form params:	<none>
+Path params:	<none>
+Headers:		Accept=application/json, application/javascript, text/javascript, text/json
+				Content-Type=application/json
+Cookies: <redacted>
+Multiparts:		<none>
+Body:
+{
+    "start": [
+        2026,
+        10,
+        27
+    ],
+    "end": [
+        2026,
+        10,
+        27
+    ],
+    "workerQty": 2,
+    "product": "NSP-Gorgeous Aluminum Watch-3c8d3b",
+    "amount": 2.0,
+    "description": "Опис українською «NSP» <>& c34b48e7-6145-4733-a308-5e07c71fe830",
+    "status": "IN_PROGRESS",
+    "storageId": 1,
+    "resourceUsageList": [
+        {
+            "resourceId": 6033,
+            "amount": 2.0,
+            "batchUuid": null
+        },
+        {
+            "resourceId": 6034,
+            "amount": 3.0,
+            "batchUuid": null
+        }
+    ]
+}

@@ -1,0 +1,325 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testng-results ignored="0" total="4" passed="0" failed="4" skipped="0">
+  <reporter-output>
+  </reporter-output>
+  <suite started-at="2026-11-24T10:33:50 EET" name="Surefire suite" finished-at="2026-11-24T10:34:56 EET" duration-ms="66382">
+    <groups>
+    </groups>
+    <test started-at="2026-11-24T10:33:50 EET" name="Surefire test" finished-at="2026-11-24T10:34:56 EET" duration-ms="66382">
+      <class name="com.erp.tests.functional.change_request.EntityChangeRequestApiTest">
+        <test-method is-config="true" signature="globalSetup()[pri:0, instance:com.erp.tests.functional.change_request.EntityChangeRequestApiTest@5dcd0cdf]" started-at="2026-11-24T10:33:32 EET" name="globalSetup" finished-at="2026-11-24T10:33:50 EET" duration-ms="17889" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- globalSetup -->
+        <test-method is-config="true" signature="baseTestClassSetup()[pri:0, instance:com.erp.tests.functional.change_request.EntityChangeRequestApiTest@5dcd0cdf]" started-at="2026-11-24T10:33:50 EET" name="baseTestClassSetup" finished-at="2026-11-24T10:33:50 EET" duration-ms="7" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- baseTestClassSetup -->
+        <test-method is-config="true" signature="setupFunctionalContext()[pri:0, instance:com.erp.tests.functional.change_request.EntityChangeRequestApiTest@5dcd0cdf]" started-at="2026-11-24T10:33:50 EET" name="setupFunctionalContext" finished-at="2026-11-24T10:33:50 EET" duration-ms="3" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- setupFunctionalContext -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.change_request.EntityChangeRequestApiTest@5dcd0cdf]" started-at="2026-11-24T10:33:50 EET" name="testSetup" finished-at="2026-11-24T10:33:50 EET" duration-ms="4" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method is-config="true" signature="arrange(java.lang.reflect.Method)[pri:0, instance:com.erp.tests.functional.change_request.EntityChangeRequestApiTest@5dcd0cdf]" started-at="2026-11-24T10:33:51 EET" name="arrange" finished-at="2026-11-24T10:34:09 EET" duration-ms="18280" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[public void com.erp.tests.functional.change_request.EntityChangeRequestApiTest.resourcePendingCreate()]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- arrange -->
+        <test-method signature="resourcePendingCreate()[pri:0, instance:com.erp.tests.functional.change_request.EntityChangeRequestApiTest@5dcd0cdf]" started-at="2026-11-24T10:34:09 EET" name="resourcePendingCreate" finished-at="2026-11-24T10:34:12 EET" duration-ms="3199" status="FAIL">
+          <exception class="java.lang.AssertionError">
+            <message>
+              <![CDATA[[AC-01: новий об’єкт знайдено повторним GET каталогу, а не лише у proposal] 
+Expected size: 1 but was: 0 in:
+[]]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[java.lang.AssertionError: [AC-01: новий об’єкт знайдено повторним GET каталогу, а не лише у proposal] 
+Expected size: 1 but was: 0 in:
+[]
+at com.erp.tests.functional.change_request.EntityChangeRequestApiTest.pendingCreate(EntityChangeRequestApiTest.java:61)
+at com.erp.tests.functional.change_request.EntityChangeRequestApiTest.resourcePendingCreate(EntityChangeRequestApiTest.java:34)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:686)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
+at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
+at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:992)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)
+at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)
+at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+at org.testng.TestRunner.privateRun(TestRunner.java:739)
+at org.testng.TestRunner.run(TestRunner.java:614)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+at org.testng.TestNG.runSuites(TestNG.java:1112)
+at org.testng.TestNG.run(TestNG.java:1079)
+at org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:155)
+at org.apache.maven.surefire.testng.TestNGDirectoryTestSuite.executeSingleClass(TestNGDirectoryTestSuite.java:102)
+at org.apache.maven.surefire.testng.TestNGDirectoryTestSuite.execute(TestNGDirectoryTestSuite.java:91)
+at org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:137)
+at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+]]>
+            </full-stacktrace>
+          </exception> <!-- java.lang.AssertionError -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- resourcePendingCreate -->
+        <test-method is-config="true" signature="cleanup()[pri:0, instance:com.erp.tests.functional.change_request.EntityChangeRequestApiTest@5dcd0cdf]" started-at="2026-11-24T10:34:12 EET" name="cleanup" finished-at="2026-11-24T10:34:19 EET" duration-ms="7157" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanup -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.change_request.EntityChangeRequestApiTest@5dcd0cdf]" started-at="2026-11-24T10:34:19 EET" name="testTeardown" finished-at="2026-11-24T10:34:19 EET" duration-ms="4" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.change_request.EntityChangeRequestApiTest@5dcd0cdf]" started-at="2026-11-24T10:34:19 EET" name="testSetup" finished-at="2026-11-24T10:34:19 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method is-config="true" signature="arrange(java.lang.reflect.Method)[pri:0, instance:com.erp.tests.functional.change_request.EntityChangeRequestApiTest@5dcd0cdf]" started-at="2026-11-24T10:34:19 EET" name="arrange" finished-at="2026-11-24T10:34:22 EET" duration-ms="2262" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[public void com.erp.tests.functional.change_request.EntityChangeRequestApiTest.resourceRejectCreate()]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- arrange -->
+        <test-method signature="resourceRejectCreate()[pri:0, instance:com.erp.tests.functional.change_request.EntityChangeRequestApiTest@5dcd0cdf]" started-at="2026-11-24T10:34:22 EET" name="resourceRejectCreate" finished-at="2026-11-24T10:34:24 EET" duration-ms="2336" status="FAIL">
+          <exception class="java.lang.AssertionError">
+            <message>
+              <![CDATA[[AC-01: перед відмовою був саме новий об’єкт у каталозі] 
+Expected size: 1 but was: 0 in:
+[]]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[java.lang.AssertionError: [AC-01: перед відмовою був саме новий об’єкт у каталозі] 
+Expected size: 1 but was: 0 in:
+[]
+at com.erp.tests.functional.change_request.EntityChangeRequestApiTest.rejectCreate(EntityChangeRequestApiTest.java:78)
+at com.erp.tests.functional.change_request.EntityChangeRequestApiTest.resourceRejectCreate(EntityChangeRequestApiTest.java:36)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:686)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
+at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
+at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:992)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)
+at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)
+at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+at org.testng.TestRunner.privateRun(TestRunner.java:739)
+at org.testng.TestRunner.run(TestRunner.java:614)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+at org.testng.TestNG.runSuites(TestNG.java:1112)
+at org.testng.TestNG.run(TestNG.java:1079)
+at org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:155)
+at org.apache.maven.surefire.testng.TestNGDirectoryTestSuite.executeSingleClass(TestNGDirectoryTestSuite.java:102)
+at org.apache.maven.surefire.testng.TestNGDirectoryTestSuite.execute(TestNGDirectoryTestSuite.java:91)
+at org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:137)
+at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+]]>
+            </full-stacktrace>
+          </exception> <!-- java.lang.AssertionError -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- resourceRejectCreate -->
+        <test-method is-config="true" signature="cleanup()[pri:0, instance:com.erp.tests.functional.change_request.EntityChangeRequestApiTest@5dcd0cdf]" started-at="2026-11-24T10:34:24 EET" name="cleanup" finished-at="2026-11-24T10:34:28 EET" duration-ms="4076" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanup -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.change_request.EntityChangeRequestApiTest@5dcd0cdf]" started-at="2026-11-24T10:34:28 EET" name="testTeardown" finished-at="2026-11-24T10:34:28 EET" duration-ms="3" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.change_request.EntityChangeRequestApiTest@5dcd0cdf]" started-at="2026-11-24T10:34:28 EET" name="testSetup" finished-at="2026-11-24T10:34:28 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method is-config="true" signature="arrange(java.lang.reflect.Method)[pri:0, instance:com.erp.tests.functional.change_request.EntityChangeRequestApiTest@5dcd0cdf]" started-at="2026-11-24T10:34:28 EET" name="arrange" finished-at="2026-11-24T10:34:33 EET" duration-ms="4401" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[public void com.erp.tests.functional.change_request.EntityChangeRequestApiTest.techMapPendingCreate()]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- arrange -->
+        <test-method signature="techMapPendingCreate()[pri:0, instance:com.erp.tests.functional.change_request.EntityChangeRequestApiTest@5dcd0cdf]" started-at="2026-11-24T10:34:33 EET" name="techMapPendingCreate" finished-at="2026-11-24T10:34:34 EET" duration-ms="1945" status="FAIL">
+          <exception class="java.lang.AssertionError">
+            <message>
+              <![CDATA[[AC-01: новий об’єкт знайдено повторним GET каталогу, а не лише у proposal] 
+Expected size: 1 but was: 0 in:
+[]]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[java.lang.AssertionError: [AC-01: новий об’єкт знайдено повторним GET каталогу, а не лише у proposal] 
+Expected size: 1 but was: 0 in:
+[]
+at com.erp.tests.functional.change_request.EntityChangeRequestApiTest.pendingCreate(EntityChangeRequestApiTest.java:61)
+at com.erp.tests.functional.change_request.EntityChangeRequestApiTest.techMapPendingCreate(EntityChangeRequestApiTest.java:35)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:686)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
+at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
+at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:992)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)
+at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)
+at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+at org.testng.TestRunner.privateRun(TestRunner.java:739)
+at org.testng.TestRunner.run(TestRunner.java:614)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+at org.testng.TestNG.runSuites(TestNG.java:1112)
+at org.testng.TestNG.run(TestNG.java:1079)
+at org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:155)
+at org.apache.maven.surefire.testng.TestNGDirectoryTestSuite.executeSingleClass(TestNGDirectoryTestSuite.java:102)
+at org.apache.maven.surefire.testng.TestNGDirectoryTestSuite.execute(TestNGDirectoryTestSuite.java:91)
+at org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:137)
+at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+]]>
+            </full-stacktrace>
+          </exception> <!-- java.lang.AssertionError -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- techMapPendingCreate -->
+        <test-method is-config="true" signature="cleanup()[pri:0, instance:com.erp.tests.functional.change_request.EntityChangeRequestApiTest@5dcd0cdf]" started-at="2026-11-24T10:34:34 EET" name="cleanup" finished-at="2026-11-24T10:34:42 EET" duration-ms="7886" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanup -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.change_request.EntityChangeRequestApiTest@5dcd0cdf]" started-at="2026-11-24T10:34:42 EET" name="testTeardown" finished-at="2026-11-24T10:34:42 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.change_request.EntityChangeRequestApiTest@5dcd0cdf]" started-at="2026-11-24T10:34:42 EET" name="testSetup" finished-at="2026-11-24T10:34:42 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method is-config="true" signature="arrange(java.lang.reflect.Method)[pri:0, instance:com.erp.tests.functional.change_request.EntityChangeRequestApiTest@5dcd0cdf]" started-at="2026-11-24T10:34:42 EET" name="arrange" finished-at="2026-11-24T10:34:47 EET" duration-ms="4144" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[public void com.erp.tests.functional.change_request.EntityChangeRequestApiTest.techMapRejectCreate()]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- arrange -->
+        <test-method signature="techMapRejectCreate()[pri:0, instance:com.erp.tests.functional.change_request.EntityChangeRequestApiTest@5dcd0cdf]" started-at="2026-11-24T10:34:47 EET" name="techMapRejectCreate" finished-at="2026-11-24T10:34:49 EET" duration-ms="2289" status="FAIL">
+          <exception class="java.lang.AssertionError">
+            <message>
+              <![CDATA[[AC-01: перед відмовою був саме новий об’єкт у каталозі] 
+Expected size: 1 but was: 0 in:
+[]]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[java.lang.AssertionError: [AC-01: перед відмовою був саме новий об’єкт у каталозі] 
+Expected size: 1 but was: 0 in:
+[]
+at com.erp.tests.functional.change_request.EntityChangeRequestApiTest.rejectCreate(EntityChangeRequestApiTest.java:78)
+at com.erp.tests.functional.change_request.EntityChangeRequestApiTest.techMapRejectCreate(EntityChangeRequestApiTest.java:37)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:686)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
+at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
+at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:992)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)
+at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)
+at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+at org.testng.TestRunner.privateRun(TestRunner.java:739)
+at org.testng.TestRunner.run(TestRunner.java:614)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+at org.testng.TestNG.runSuites(TestNG.java:1112)
+at org.testng.TestNG.run(TestNG.java:1079)
+at org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:155)
+at org.apache.maven.surefire.testng.TestNGDirectoryTestSuite.executeSingleClass(TestNGDirectoryTestSuite.java:102)
+at org.apache.maven.surefire.testng.TestNGDirectoryTestSuite.execute(TestNGDirectoryTestSuite.java:91)
+at org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:137)
+at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+]]>
+            </full-stacktrace>
+          </exception> <!-- java.lang.AssertionError -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- techMapRejectCreate -->
+        <test-method is-config="true" signature="cleanup()[pri:0, instance:com.erp.tests.functional.change_request.EntityChangeRequestApiTest@5dcd0cdf]" started-at="2026-11-24T10:34:49 EET" name="cleanup" finished-at="2026-11-24T10:34:56 EET" duration-ms="7536" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanup -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.change_request.EntityChangeRequestApiTest@5dcd0cdf]" started-at="2026-11-24T10:34:56 EET" name="testTeardown" finished-at="2026-11-24T10:34:56 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="classTeardown()[pri:0, instance:com.erp.tests.functional.change_request.EntityChangeRequestApiTest@5dcd0cdf]" started-at="2026-11-24T10:34:56 EET" name="classTeardown" finished-at="2026-11-24T10:34:56 EET" duration-ms="4" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- classTeardown -->
+        <test-method is-config="true" signature="globalTeardown()[pri:0, instance:com.erp.tests.functional.change_request.EntityChangeRequestApiTest@5dcd0cdf]" started-at="2026-11-24T10:34:57 EET" name="globalTeardown" finished-at="2026-11-24T10:34:57 EET" duration-ms="464" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- globalTeardown -->
+      </class> <!-- com.erp.tests.functional.change_request.EntityChangeRequestApiTest -->
+    </test> <!-- Surefire test -->
+  </suite> <!-- Surefire suite -->
+</testng-results>

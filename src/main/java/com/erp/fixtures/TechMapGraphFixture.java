@@ -9,6 +9,7 @@ import com.erp.models.response.*;
 import com.erp.test_context.TestContext;
 import com.erp.utils.config.ConfigProvider;
 import com.erp.validators.SchemaRegistry;
+import io.qameta.allure.Allure;
 import io.qameta.allure.Step;
 import io.restassured.response.Response;
 import java.util.*;
@@ -92,12 +93,29 @@ public class TechMapGraphFixture {
 
     private TechnologicalMapResponse create(String name, long storageId, ResourceResponse input,
                                            ResourceResponse output, List<TechnologicalMapAlternativeGroupRequest> groups) {
+        return create(name, storageId, input, List.of(new ResourceUsageRequest(output.getId(), 1.0)), groups);
+    }
+
+    private TechnologicalMapResponse create(String name, long storageId, ResourceResponse input,
+                                            List<ResourceUsageRequest> outputs,
+                                            List<TechnologicalMapAlternativeGroupRequest> groups) {
         var map = maps.createTechMapWithRequest(UserRole.ADMIN, TechnologicalMapRequest.builder()
                 .name(marker + "-" + name).type("PRODUCTION").storageIds(Set.of(storageId))
                 .input(List.of(new ResourceUsageRequest(input.getId(), 2.0)))
-                .output(List.of(new ResourceUsageRequest(output.getId(), 1.0))).groups(groups).build());
+                .output(outputs).groups(groups).build());
         ownedMaps.put(map, storageId);
         return map;
+    }
+
+    @Step("Створити техкарту з {count} різними виходами, спільним входом і групою альтернатив")
+    public TechnologicalMapResponse createMultiOutputGraph(int count) {
+        List<ResourceUsageRequest> outputs = new ArrayList<>();
+        for (int index = 1; index <= count; index++) {
+            var output = resource("out-" + count + "-" + index);
+            outputs.add(new ResourceUsageRequest(output.getId(), index + 1.0));
+        }
+        var group = paletteGroup("multi-" + count, middleProduct, alternative);
+        return create("multi-" + count, location.getId(), raw, outputs, List.of(group));
     }
 
     public void trackActor(UserFixture.BusinessActor actor) { actors.add(actor.userId()); }
@@ -151,6 +169,11 @@ public class TechMapGraphFixture {
         });
         attempt(failures, users::deactivateTrackedUsers);
         attempt(failures, () -> api.restoreDefaultSessionForRole(UserRole.DYNAMIC_GLOBAL_ACTOR));
+        Allure.addAttachment("Graph fixture cleanup — " + marker, "text/plain",
+                "Map IDs: " + ownedMaps.keySet().stream().map(TechnologicalMapResponse::getId).toList()
+                        + "\nResource IDs: " + ownedResources
+                        + "\nLocation IDs: " + ownedStorages.stream().map(StorageResponse::getId).toList()
+                        + "\nActor IDs: " + actors + "\nFailures: " + failures);
         assertThat(failures).as("Graph fixture cleanup failures").isEmpty();
     }
 

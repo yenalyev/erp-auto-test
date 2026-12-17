@@ -1,0 +1,314 @@
+{
+  "testngTotals": {
+    "ignored": "0",
+    "total": "4",
+    "passed": "4",
+    "failed": "0",
+    "skipped": "0"
+  },
+  "configurationFailures": [],
+  "methods": [
+    {
+      "is-config": "true",
+      "signature": "globalSetup()[pri:0, instance:com.erp.tests.functional.relocation.RelocationReceivedDateTest@7f6b57f2]",
+      "started-at": "2026-10-31T10:48:34 EET",
+      "name": "globalSetup",
+      "finished-at": "2026-10-31T10:48:41 EET",
+      "duration-ms": "6851",
+      "status": "PASS",
+      "error": ""
+    },
+    {
+      "is-config": "true",
+      "signature": "baseTestClassSetup()[pri:0, instance:com.erp.tests.functional.relocation.RelocationReceivedDateTest@7f6b57f2]",
+      "started-at": "2026-10-31T10:48:41 EET",
+      "name": "baseTestClassSetup",
+      "finished-at": "2026-10-31T10:48:41 EET",
+      "duration-ms": "5",
+      "status": "PASS",
+      "error": ""
+    },
+    {
+      "is-config": "true",
+      "signature": "setupFunctionalContext()[pri:0, instance:com.erp.tests.functional.relocation.RelocationReceivedDateTest@7f6b57f2]",
+      "started-at": "2026-10-31T10:48:41 EET",
+      "name": "setupFunctionalContext",
+      "finished-at": "2026-10-31T10:48:41 EET",
+      "duration-ms": "2",
+      "status": "PASS",
+      "error": ""
+    },
+    {
+      "is-config": "true",
+      "signature": "prepareRelocations()[pri:0, instance:com.erp.tests.functional.relocation.RelocationReceivedDateTest@7f6b57f2]",
+      "started-at": "2026-10-31T10:48:41 EET",
+      "name": "prepareRelocations",
+      "finished-at": "2026-10-31T10:48:59 EET",
+      "depends-on-methods": "com.erp.tests.BaseTest.baseTestClassSetup",
+      "duration-ms": "17809",
+      "status": "PASS",
+      "error": ""
+    },
+    {
+      "is-config": "true",
+      "signature": "testSetup()[pri:0, instance:com.erp.tests.functional.relocation.RelocationReceivedDateTest@7f6b57f2]",
+      "started-at": "2026-10-31T10:48:59 EET",
+      "name": "testSetup",
+      "finished-at": "2026-10-31T10:48:59 EET",
+      "duration-ms": "0",
+      "status": "PASS",
+      "error": ""
+    },
+    {
+      "signature": "concurrentDifferentTransfersBothPersist()[pri:0, instance:com.erp.tests.functional.relocation.RelocationReceivedDateTest@7f6b57f2]",
+      "started-at": "2026-10-31T10:48:59 EET",
+      "name": "concurrentDifferentTransfersBothPersist",
+      "finished-at": "2026-10-31T10:49:17 EET",
+      "duration-ms": "17977",
+      "status": "PASS",
+      "error": ""
+    },
+    {
+      "is-config": "true",
+      "signature": "testTeardown()[pri:0, instance:com.erp.tests.functional.relocation.RelocationReceivedDateTest@7f6b57f2]",
+      "started-at": "2026-10-31T10:49:17 EET",
+      "name": "testTeardown",
+      "finished-at": "2026-10-31T10:49:17 EET",
+      "duration-ms": "2",
+      "status": "PASS",
+      "error": ""
+    },
+    {
+      "is-config": "true",
+      "signature": "testSetup()[pri:0, instance:com.erp.tests.functional.relocation.RelocationReceivedDateTest@7f6b57f2]",
+      "started-at": "2026-10-31T10:49:17 EET",
+      "name": "testSetup",
+      "finished-at": "2026-10-31T10:49:17 EET",
+      "duration-ms": "1",
+      "status": "PASS",
+      "error": ""
+    },
+    {
+      "signature": "concurrentSameTransferCreditsOnce()[pri:0, instance:com.erp.tests.functional.relocation.RelocationReceivedDateTest@7f6b57f2]",
+      "started-at": "2026-10-31T10:49:17 EET",
+      "name": "concurrentSameTransferCreditsOnce",
+      "finished-at": "2026-10-31T10:49:26 EET",
+      "duration-ms": "9337",
+      "status": "PASS",
+      "error": ""
+    },
+    {
+      "is-config": "true",
+      "signature": "testTeardown()[pri:0, instance:com.erp.tests.functional.relocation.RelocationReceivedDateTest@7f6b57f2]",
+      "started-at": "2026-10-31T10:49:26 EET",
+      "name": "testTeardown",
+      "finished-at": "2026-10-31T10:49:26 EET",
+      "duration-ms": "2",
+      "status": "PASS",
+      "error": ""
+    },
+    {
+      "is-config": "true",
+      "signature": "testSetup()[pri:0, instance:com.erp.tests.functional.relocation.RelocationReceivedDateTest@7f6b57f2]",
+      "started-at": "2026-10-31T10:49:26 EET",
+      "name": "testSetup",
+      "finished-at": "2026-10-31T10:49:26 EET",
+      "duration-ms": "1",
+      "status": "PASS",
+      "error": ""
+    },
+    {
+      "signature": "internalAcceptanceUsesCurrentDateWithoutChangingSendDate()[pri:0, instance:com.erp.tests.functional.relocation.RelocationReceivedDateTest@7f6b57f2]",
+      "started-at": "2026-10-31T10:49:26 EET",
+      "name": "internalAcceptanceUsesCurrentDateWithoutChangingSendDate",
+      "finished-at": "2026-10-31T10:49:32 EET",
+      "duration-ms": "5297",
+      "status": "PASS",
+      "error": ""
+    },
+    {
+      "is-config": "true",
+      "signature": "testTeardown()[pri:0, instance:com.erp.tests.functional.relocation.RelocationReceivedDateTest@7f6b57f2]",
+      "started-at": "2026-10-31T10:49:32 EET",
+      "name": "testTeardown",
+      "finished-at": "2026-10-31T10:49:32 EET",
+      "duration-ms": "0",
+      "status": "PASS",
+      "error": ""
+    },
+    {
+      "is-config": "true",
+      "signature": "testSetup()[pri:0, instance:com.erp.tests.functional.relocation.RelocationReceivedDateTest@7f6b57f2]",
+      "started-at": "2026-10-31T10:49:32 EET",
+      "name": "testSetup",
+      "finished-at": "2026-10-31T10:49:32 EET",
+      "duration-ms": "1",
+      "status": "PASS",
+      "error": ""
+    },
+    {
+      "signature": "replayDoesNotCreditTwice()[pri:0, instance:com.erp.tests.functional.relocation.RelocationReceivedDateTest@7f6b57f2]",
+      "started-at": "2026-10-31T10:49:32 EET",
+      "name": "replayDoesNotCreditTwice",
+      "finished-at": "2026-10-31T10:49:37 EET",
+      "duration-ms": "5419",
+      "status": "PASS",
+      "error": ""
+    },
+    {
+      "is-config": "true",
+      "signature": "testTeardown()[pri:0, instance:com.erp.tests.functional.relocation.RelocationReceivedDateTest@7f6b57f2]",
+      "started-at": "2026-10-31T10:49:37 EET",
+      "name": "testTeardown",
+      "finished-at": "2026-10-31T10:49:37 EET",
+      "duration-ms": "1",
+      "status": "PASS",
+      "error": ""
+    },
+    {
+      "is-config": "true",
+      "signature": "cleanupReceivedDateStorages()[pri:0, instance:com.erp.tests.functional.relocation.RelocationReceivedDateTest@7f6b57f2]",
+      "started-at": "2026-10-31T10:49:37 EET",
+      "name": "cleanupReceivedDateStorages",
+      "finished-at": "2026-10-31T10:50:01 EET",
+      "duration-ms": "24176",
+      "status": "PASS",
+      "error": ""
+    },
+    {
+      "is-config": "true",
+      "signature": "classTeardown()[pri:0, instance:com.erp.tests.functional.relocation.RelocationReceivedDateTest@7f6b57f2]",
+      "started-at": "2026-10-31T10:50:01 EET",
+      "name": "classTeardown",
+      "finished-at": "2026-10-31T10:50:01 EET",
+      "duration-ms": "2",
+      "status": "PASS",
+      "error": ""
+    },
+    {
+      "is-config": "true",
+      "signature": "globalTeardown()[pri:0, instance:com.erp.tests.functional.relocation.RelocationReceivedDateTest@7f6b57f2]",
+      "started-at": "2026-10-31T10:50:01 EET",
+      "name": "globalTeardown",
+      "finished-at": "2026-10-31T10:50:02 EET",
+      "duration-ms": "90",
+      "status": "PASS",
+      "error": ""
+    }
+  ],
+  "allureTotals": {
+    "PASS": 4
+  },
+  "attachments": [
+    {
+      "test": "[TC-REL-RECEIVED-DATE-006] concurrentDifferentTransfersBothPersist",
+      "name": "Concurrent receipt request snapshots",
+      "source": "976a8b12-f3c0-4f37-8eb1-7d9794d8b018-attachment.txt",
+      "type": "text/plain"
+    },
+    {
+      "test": "[TC-REL-RECEIVED-DATE-006] concurrentDifferentTransfersBothPersist",
+      "name": "Concurrent request intervals and responses",
+      "source": "29d71e46-0d09-4ba6-9c3f-fbbe630c1563-attachment.txt",
+      "type": "text/plain"
+    },
+    {
+      "test": "[TC-REL-RECEIVED-DATE-006] concurrentDifferentTransfersBothPersist",
+      "name": "User receipt retry request and response",
+      "source": "d1ce5ff3-63d6-43a4-9fca-3d0cb112d36d-attachment.txt",
+      "type": "text/plain"
+    },
+    {
+      "test": "[TC-REL-RECEIVED-DATE-006] concurrentDifferentTransfersBothPersist",
+      "name": "User retry branch coverage",
+      "source": "4562b6b7-600a-4237-a8bd-cb3f1153e9dc-attachment.txt",
+      "type": "text/plain"
+    },
+    {
+      "test": "[TC-REL-RECEIVED-DATE-006] concurrentDifferentTransfersBothPersist",
+      "name": "Concurrent receipt persisted outcome",
+      "source": "d07be807-060f-4504-b9da-e56f62dbae95-attachment.txt",
+      "type": "text/plain"
+    },
+    {
+      "test": "[TC-REL-RECEIVED-DATE-006] concurrentDifferentTransfersBothPersist",
+      "name": "Concurrent receipt persisted outcome",
+      "source": "9dbd9fbd-a061-426e-8e26-ba3e87916d47-attachment.txt",
+      "type": "text/plain"
+    },
+    {
+      "test": "[TC-REL-RECEIVED-DATE-005] concurrentSameTransferCreditsOnce",
+      "name": "Concurrent receipt request snapshots",
+      "source": "864ef3ff-e36b-4100-ac23-a9b2ef185adc-attachment.txt",
+      "type": "text/plain"
+    },
+    {
+      "test": "[TC-REL-RECEIVED-DATE-005] concurrentSameTransferCreditsOnce",
+      "name": "Concurrent request intervals and responses",
+      "source": "6a805269-db68-4b9c-989d-2e3f79d24a48-attachment.txt",
+      "type": "text/plain"
+    },
+    {
+      "test": "[TC-REL-RECEIVED-DATE-005] concurrentSameTransferCreditsOnce",
+      "name": "Concurrent receipt persisted outcome",
+      "source": "e984945a-e4b8-4f9d-b501-6e9625e5323a-attachment.txt",
+      "type": "text/plain"
+    },
+    {
+      "test": "prepareRelocations",
+      "name": "Owned receipt data",
+      "source": "95cbf206-0dbe-4266-b396-3f9754091e4b-attachment.txt",
+      "type": "text/plain"
+    },
+    {
+      "test": "cleanupReceivedDateStorages",
+      "name": "Receipt cleanup verified",
+      "source": "3f707965-3868-4014-bdc7-1c3ecc194868-attachment.txt",
+      "type": "text/plain"
+    }
+  ],
+  "retryBranchCoverage": [
+    "executed=true; attempt=1; refreshedId=27621; refreshedVersion=0"
+  ],
+  "cleanup": [
+    "locations=[6983, 6984, 6985, 6986, 6987]; errors=0; historical transfers=[27620, 27621, 27622, 27623, 27624]"
+  ],
+  "tcmImport": {
+    "projectId": 1,
+    "featureId": 128,
+    "remoteRunId": "relocation-user-retry-dev-20261031-02",
+    "runName": "Повтор користувачем після конкурентного 409 — dev 31.10.2026",
+    "environment": "dev",
+    "suite": "relocations (targeted API methods)",
+    "results": [
+      {
+        "testCaseId": "TC-REL-RECEIVED-DATE-006",
+        "status": "PASS",
+        "durationMs": 17930,
+        "executedAt": "2026-10-31T10:48:59",
+        "errorMessage": null
+      },
+      {
+        "testCaseId": "TC-REL-RECEIVED-DATE-004",
+        "status": "PASS",
+        "durationMs": 5416,
+        "executedAt": "2026-10-31T10:49:32",
+        "errorMessage": null
+      },
+      {
+        "testCaseId": "TC-REL-RECEIVED-DATE-005",
+        "status": "PASS",
+        "durationMs": 9335,
+        "executedAt": "2026-10-31T10:49:17",
+        "errorMessage": null
+      },
+      {
+        "testCaseId": "TC-REL-RECEIVED-DATE-003",
+        "status": "PASS",
+        "durationMs": 5293,
+        "executedAt": "2026-10-31T10:49:26",
+        "errorMessage": null
+      }
+    ]
+  }
+}

@@ -1,0 +1,115 @@
+{
+  "importResponse": {
+    "runId": 233,
+    "matched": 8,
+    "created": 8,
+    "updated": 0,
+    "skippedManual": 0,
+    "skippedOutOfScope": 0,
+    "unmatched": [],
+    "outOfScope": []
+  },
+  "readback": {
+    "id": 233,
+    "name": "AUTO Списання МШП — Excel / dev / mshp-excel-dev-20261028-02",
+    "status": "COMPLETED",
+    "environment": "dev",
+    "version": null,
+    "assignee": "autotest",
+    "testPlanId": 60,
+    "testPlanName": "AUTO TP REQ-MSHP-EXCEL",
+    "startedAt": "2026-10-28T09:12:22.076933",
+    "completedAt": "2026-10-28T09:12:22.397772",
+    "createdAt": "2026-10-28T09:12:22.077026",
+    "items": [
+      {
+        "id": 19562,
+        "testId": "TC-MSHP-XLSX-UI-001",
+        "title": "Завантаження Excel та точний вміст без зміни даних",
+        "status": "FAIL",
+        "actualResult": "Test selector compatibility issue; corrected in next run. Unexpected RegEx flag, only CASE_INSENSITIVE, DOTALL and MULTILINE are supported.",
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-MSHP-XLSX-UI-001",
+        "executedAt": "2026-10-28T11:05:52.474"
+      },
+      {
+        "id": 19563,
+        "testId": "TC-MSHP-XLSX-UI-002",
+        "title": "Пошук ресурсу переноситься до Excel",
+        "status": "FAIL",
+        "actualResult": "Test selector compatibility issue; corrected in next run. Unexpected RegEx flag, only CASE_INSENSITIVE, DOTALL and MULTILINE are supported.",
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-MSHP-XLSX-UI-002",
+        "executedAt": "2026-10-28T11:06:12.536"
+      },
+      {
+        "id": 19564,
+        "testId": "TC-MSHP-XLSX-UI-003",
+        "title": "Категорії та локації застосовуються до Excel",
+        "status": "FAIL",
+        "actualResult": "Test selector compatibility issue; corrected in next run. Unexpected RegEx flag, only CASE_INSENSITIVE, DOTALL and MULTILINE are supported.",
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-MSHP-XLSX-UI-003",
+        "executedAt": "2026-10-28T11:05:42.919"
+      },
+      {
+        "id": 19565,
+        "testId": "TC-MSHP-XLSX-UI-004",
+        "title": "Період із включними межами та день без записів",
+        "status": "FAIL",
+        "actualResult": "Test selector compatibility issue; corrected in next run. Unexpected RegEx flag, only CASE_INSENSITIVE, DOTALL and MULTILINE are supported.",
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-MSHP-XLSX-UI-004",
+        "executedAt": "2026-10-28T11:06:09.087"
+      },
+      {
+        "id": 19566,
+        "testId": "TC-MSHP-XLSX-UI-005",
+        "title": "Перетин та скидання фільтрів",
+        "status": "FAIL",
+        "actualResult": "Test selector compatibility issue; corrected in next run. Unexpected RegEx flag, only CASE_INSENSITIVE, DOTALL and MULTILINE are supported.",
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-MSHP-XLSX-UI-005",
+        "executedAt": "2026-10-28T11:05:47.991"
+      },
+      {
+        "id": 19567,
+        "testId": "TC-MSHP-XLSX-UI-006",
+        "title": "Порожня вибірка не експортує сторонні записи",
+        "status": "FAIL",
+        "actualResult": "Test selector compatibility issue; corrected in next run. Locator expected to be visible\nCall log:\n  - Locator.expect with timeout 5000ms\n  - waiting for getByText(\"Записів не знайдено\", new Page.GetByTextOptions().setExact(true))",
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-MSHP-XLSX-UI-006",
+        "executedAt": "2026-10-28T11:06:01.28"
+      },
+      {
+        "id": 19568,
+        "testId": "TC-MSHP-XLSX-UI-007",
+        "title": "Excel із другої сторінки містить усю вибірку",
+        "status": "FAIL",
+        "actualResult": "Test selector compatibility issue; corrected in next run. Error {\n  message='Timeout 30000ms exceeded.\n  name='TimeoutError\n  stack='TimeoutError: Timeout 30000ms exceeded.\n    at ProgressController.run (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-5490237529725021432\\package\\lib\\server\\progress.js:75:26)\n    at Frame.click (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-5490237529725021432\\package\\lib\\server\\frames.js:1021:23)\n    at FrameDispatcher.click (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-5490237529725021432\\package\\lib\\server\\dispatchers\\frameDispatcher.js:159:30)\n    at FrameDispatcher._handleCommand (C:\\Users\\gigam\\AppDat",
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-MSHP-XLSX-UI-007",
+        "executedAt": "2026-10-28T11:06:16.63"
+      },
+      {
+        "id": 19569,
+        "testId": "TC-MSHP-XLSX-UI-008",
+        "title": "Доступ Бухгалтера й заборона користувачу без права",
+        "status": "FAIL",
+        "actualResult": "Test selector compatibility issue; corrected in next run. Unexpected RegEx flag, only CASE_INSENSITIVE, DOTALL and MULTILINE are supported.",
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-MSHP-XLSX-UI-008",
+        "executedAt": "2026-10-28T11:05:33.913"
+      }
+    ]
+  }
+}

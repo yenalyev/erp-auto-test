@@ -1,0 +1,12 @@
+{
+  "endpoint": "http://localhost:18100",
+  "runs": {
+    "REQ-INV-COMMENTS": {
+      "id": 147,
+      "environment": "local-postgresql-17",
+      "statuses": {
+        "TC-INV-COMMENTS-API-005": "PASS"
+      }
+    }
+  }
+}

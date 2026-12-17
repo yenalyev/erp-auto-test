@@ -1,0 +1,351 @@
+{
+  "environment": "dev",
+  "status": "VERIFIED_CLEAN",
+  "sourceManifests": [
+    "relocation-export-refactor-isolation-cleanup-manifest.json",
+    "relocation-export-refactor-cleanup-check-manifest.json"
+  ],
+  "storages": [
+    {
+      "id": 5361,
+      "name": "rel-xls-sender--loc_1793102574914_T1",
+      "senderId": null,
+      "recipientId": null,
+      "creationResponse": "target\\rel-export-refactor-isolation-20261027\\allure-results\\ee51b5de-b381-46fb-a451-1f50cc0719de-attachment.txt"
+    },
+    {
+      "id": 5362,
+      "name": "rel-xls-recipient--loc_1793102585119_T1",
+      "senderId": null,
+      "recipientId": null,
+      "creationResponse": "target\\rel-export-refactor-isolation-20261027\\allure-results\\207f4760-cb41-45bb-9a5e-91d6ddecd616-attachment.txt"
+    },
+    {
+      "id": 5363,
+      "name": "rel-xls-ui-recipient--loc_1793102642337_T1",
+      "senderId": null,
+      "recipientId": null,
+      "creationResponse": "target\\rel-export-refactor-isolation-20261027\\allure-results\\5128e399-1ccd-469a-86a9-bb85b15edfba-attachment.txt"
+    },
+    {
+      "id": 5364,
+      "name": "rel-columns--loc_1793102688051_T1",
+      "senderId": null,
+      "recipientId": null,
+      "creationResponse": "target\\rel-export-refactor-isolation-20261027\\allure-results\\0c5337e6-8283-4fa3-a9cc-9c09001279e3-attachment.txt"
+    },
+    {
+      "id": 5365,
+      "name": "rel-columns--loc_1793102688398_T1",
+      "senderId": null,
+      "recipientId": null,
+      "creationResponse": "target\\rel-export-refactor-isolation-20261027\\allure-results\\6b5e5d57-22ac-4a89-af4e-fcbd9c04624e-attachment.txt"
+    },
+    {
+      "id": 5366,
+      "name": "rel-columns--loc_1793102691466_T1",
+      "senderId": null,
+      "recipientId": null,
+      "creationResponse": "target\\rel-export-refactor-isolation-20261027\\allure-results\\9c18b28d-0337-4404-b6f4-a5f3a82f4f07-attachment.txt"
+    },
+    {
+      "id": 5367,
+      "name": "rel-columns--loc_1793102694466_T1",
+      "senderId": null,
+      "recipientId": null,
+      "creationResponse": "target\\rel-export-refactor-isolation-20261027\\allure-results\\6bab7664-480b-4f8c-b7b5-21e2a00a9e8e-attachment.txt"
+    },
+    {
+      "id": 5368,
+      "name": "rel-xls-sender--loc_1793102868721_T1",
+      "senderId": null,
+      "recipientId": null,
+      "creationResponse": "target\\rel-export-refactor-cleanup-check-20261027\\allure-results\\60d7b8cd-9ca1-4e70-a868-b43e826a41ca-attachment.txt"
+    },
+    {
+      "id": 5369,
+      "name": "rel-xls-recipient--loc_1793102878322_T1",
+      "senderId": null,
+      "recipientId": null,
+      "creationResponse": "target\\rel-export-refactor-cleanup-check-20261027\\allure-results\\8f5989aa-ae2a-440e-a9df-54a4d1c1fb42-attachment.txt"
+    }
+  ],
+  "resources": [
+    {
+      "id": 6060,
+      "name": "TM-IN1-1793102588314_1793102588321_T1",
+      "senderId": null,
+      "recipientId": null,
+      "creationResponse": "target\\rel-export-refactor-isolation-20261027\\allure-results\\3f90a323-671a-4c4a-ab6d-3db10a8db0b8-attachment.txt"
+    },
+    {
+      "id": 6061,
+      "name": "TM-IN2-1793102588314_1793102588584_T1",
+      "senderId": null,
+      "recipientId": null,
+      "creationResponse": "target\\rel-export-refactor-isolation-20261027\\allure-results\\a5000947-95e2-4638-9826-aef90ac79e56-attachment.txt"
+    },
+    {
+      "id": 6062,
+      "name": "TM-OUT-1793102588314_1793102588862_T1",
+      "senderId": null,
+      "recipientId": null,
+      "creationResponse": "target\\rel-export-refactor-isolation-20261027\\allure-results\\798ba6d0-393d-410b-9a98-72f2f7badeea-attachment.txt"
+    },
+    {
+      "id": 6063,
+      "name": "REL-XLS-OTHER-_1793102595989_T1",
+      "senderId": null,
+      "recipientId": null,
+      "creationResponse": "target\\rel-export-refactor-isolation-20261027\\allure-results\\1b7d9452-13df-40fd-b333-9d85f6c16daf-attachment.txt"
+    },
+    {
+      "id": 6064,
+      "name": "REL-XLS-UI-_1793102641886_T1",
+      "senderId": null,
+      "recipientId": null,
+      "creationResponse": "target\\rel-export-refactor-isolation-20261027\\allure-results\\28066496-2c22-4548-9ca1-8d0a8ef3b563-attachment.txt"
+    },
+    {
+      "id": 6065,
+      "name": "rel-columns-A-_1793102687408_T1",
+      "senderId": null,
+      "recipientId": null,
+      "creationResponse": "target\\rel-export-refactor-isolation-20261027\\allure-results\\f756da4e-b443-4fd7-afa6-f52e639a39f4-attachment.txt"
+    },
+    {
+      "id": 6066,
+      "name": "rel-columns-B-_1793102687731_T1",
+      "senderId": null,
+      "recipientId": null,
+      "creationResponse": "target\\rel-export-refactor-isolation-20261027\\allure-results\\e154b5eb-0835-4286-8518-20ceb81be62d-attachment.txt"
+    },
+    {
+      "id": 6067,
+      "name": "TM-IN1-1793102881657_1793102881662_T1",
+      "senderId": null,
+      "recipientId": null,
+      "creationResponse": "target\\rel-export-refactor-cleanup-check-20261027\\allure-results\\9fa727b2-18c0-4499-9c1e-e6a1c0b9c917-attachment.txt"
+    },
+    {
+      "id": 6068,
+      "name": "TM-IN2-1793102881657_1793102882003_T1",
+      "senderId": null,
+      "recipientId": null,
+      "creationResponse": "target\\rel-export-refactor-cleanup-check-20261027\\allure-results\\f40dc34d-8559-49f9-953d-a90fe9fbe6ce-attachment.txt"
+    },
+    {
+      "id": 6069,
+      "name": "TM-OUT-1793102881657_1793102882347_T1",
+      "senderId": null,
+      "recipientId": null,
+      "creationResponse": "target\\rel-export-refactor-cleanup-check-20261027\\allure-results\\2f14d61c-acf8-4254-aaca-252ce0ce446f-attachment.txt"
+    },
+    {
+      "id": 6070,
+      "name": "REL-XLS-OTHER-_1793102890065_T1",
+      "senderId": null,
+      "recipientId": null,
+      "creationResponse": "target\\rel-export-refactor-cleanup-check-20261027\\allure-results\\a9b35bfc-aadc-4d50-ad0b-8b3a56b719c8-attachment.txt"
+    }
+  ],
+  "relocations": [
+    {
+      "id": 26297,
+      "name": null,
+      "senderId": 2360,
+      "recipientId": 5361,
+      "creationResponse": "target\\rel-export-refactor-isolation-20261027\\allure-results\\2c8d9dea-7bac-442c-80fa-0344bb74dcd7-attachment.txt"
+    },
+    {
+      "id": 26298,
+      "name": null,
+      "senderId": 2360,
+      "recipientId": 5361,
+      "creationResponse": "target\\rel-export-refactor-isolation-20261027\\allure-results\\cb842238-e89c-4ceb-8fa6-ae6d3cd40697-attachment.txt"
+    },
+    {
+      "id": 26299,
+      "name": null,
+      "senderId": 2360,
+      "recipientId": 5361,
+      "creationResponse": "target\\rel-export-refactor-isolation-20261027\\allure-results\\f996704c-ebd5-4eac-ac70-e4827e5d0082-attachment.txt"
+    },
+    {
+      "id": 26300,
+      "name": null,
+      "senderId": 5361,
+      "recipientId": 5362,
+      "creationResponse": "target\\rel-export-refactor-isolation-20261027\\allure-results\\b3fa6830-ab30-4f1e-8fd8-cf0549e8c1e6-attachment.txt"
+    },
+    {
+      "id": 26301,
+      "name": null,
+      "senderId": 2360,
+      "recipientId": 5361,
+      "creationResponse": "target\\rel-export-refactor-isolation-20261027\\allure-results\\5a1341d4-5b95-4cdc-a742-3b860734d5ad-attachment.txt"
+    },
+    {
+      "id": 26302,
+      "name": null,
+      "senderId": 2360,
+      "recipientId": 1,
+      "creationResponse": "target\\rel-export-refactor-isolation-20261027\\allure-results\\624efb07-7d29-4dae-b021-aa1e7e924d2a-attachment.txt"
+    },
+    {
+      "id": 26303,
+      "name": null,
+      "senderId": 1,
+      "recipientId": 5363,
+      "creationResponse": "target\\rel-export-refactor-isolation-20261027\\allure-results\\2ae888fe-b0a9-4d9f-a249-d77fd1722dd0-attachment.txt"
+    },
+    {
+      "id": 26304,
+      "name": null,
+      "senderId": 2360,
+      "recipientId": 5364,
+      "creationResponse": "target\\rel-export-refactor-isolation-20261027\\allure-results\\5255cd1e-79dc-4b86-9d4f-0a0092e822c1-attachment.txt"
+    },
+    {
+      "id": 26305,
+      "name": null,
+      "senderId": 2360,
+      "recipientId": 5364,
+      "creationResponse": "target\\rel-export-refactor-isolation-20261027\\allure-results\\f2fedc19-7ed4-4432-a2bc-b30d91ac09ab-attachment.txt"
+    },
+    {
+      "id": 26306,
+      "name": null,
+      "senderId": 2360,
+      "recipientId": 5364,
+      "creationResponse": "target\\rel-export-refactor-isolation-20261027\\allure-results\\eaa864e0-5a63-4579-9996-49990eba1bd2-attachment.txt"
+    },
+    {
+      "id": 26307,
+      "name": null,
+      "senderId": 5364,
+      "recipientId": 5365,
+      "creationResponse": "target\\rel-export-refactor-isolation-20261027\\allure-results\\392b26f7-66f3-450a-b97a-923615e9f181-attachment.txt"
+    },
+    {
+      "id": 26308,
+      "name": null,
+      "senderId": 2360,
+      "recipientId": 5364,
+      "creationResponse": "target\\rel-export-refactor-isolation-20261027\\allure-results\\5c7a8820-f2b2-417a-ac23-676e6447eec5-attachment.txt"
+    },
+    {
+      "id": 26309,
+      "name": null,
+      "senderId": 2360,
+      "recipientId": 5364,
+      "creationResponse": "target\\rel-export-refactor-isolation-20261027\\allure-results\\135c5ba4-e720-424b-8ad7-b939bce5b533-attachment.txt"
+    },
+    {
+      "id": 26310,
+      "name": null,
+      "senderId": 2360,
+      "recipientId": 5364,
+      "creationResponse": "target\\rel-export-refactor-isolation-20261027\\allure-results\\4c681770-c3fa-4665-bace-af276a23ec2b-attachment.txt"
+    },
+    {
+      "id": 26311,
+      "name": null,
+      "senderId": 5364,
+      "recipientId": 5366,
+      "creationResponse": "target\\rel-export-refactor-isolation-20261027\\allure-results\\da3543d9-9cfc-4da5-9e5b-47bff37e9048-attachment.txt"
+    },
+    {
+      "id": 26312,
+      "name": null,
+      "senderId": 2360,
+      "recipientId": 5364,
+      "creationResponse": "target\\rel-export-refactor-isolation-20261027\\allure-results\\b447e95c-d307-4cb8-a843-bcd18dd9e4e0-attachment.txt"
+    },
+    {
+      "id": 26313,
+      "name": null,
+      "senderId": 2360,
+      "recipientId": 5364,
+      "creationResponse": "target\\rel-export-refactor-isolation-20261027\\allure-results\\f3b79a4e-100a-4f41-b823-e6a896c96144-attachment.txt"
+    },
+    {
+      "id": 26314,
+      "name": null,
+      "senderId": 2360,
+      "recipientId": 5364,
+      "creationResponse": "target\\rel-export-refactor-isolation-20261027\\allure-results\\b1996db1-6433-4bea-9548-cf9a49729e6b-attachment.txt"
+    },
+    {
+      "id": 26315,
+      "name": null,
+      "senderId": 5364,
+      "recipientId": 5367,
+      "creationResponse": "target\\rel-export-refactor-isolation-20261027\\allure-results\\89d08613-1d0c-4168-97a4-1bb20c54d55b-attachment.txt"
+    },
+    {
+      "id": 26316,
+      "name": null,
+      "senderId": 2360,
+      "recipientId": 5364,
+      "creationResponse": "target\\rel-export-refactor-isolation-20261027\\allure-results\\7b9d9387-a7d3-44b5-b301-e0d37fc46ab6-attachment.txt"
+    },
+    {
+      "id": 26317,
+      "name": null,
+      "senderId": 2360,
+      "recipientId": 5364,
+      "creationResponse": "target\\rel-export-refactor-isolation-20261027\\allure-results\\105c4568-dcbf-4405-8a55-4ac743a46801-attachment.txt"
+    },
+    {
+      "id": 26318,
+      "name": null,
+      "senderId": 2360,
+      "recipientId": 5364,
+      "creationResponse": "target\\rel-export-refactor-isolation-20261027\\allure-results\\7e487686-a04b-4610-abec-8faf58340426-attachment.txt"
+    },
+    {
+      "id": 26319,
+      "name": null,
+      "senderId": 5364,
+      "recipientId": 5365,
+      "creationResponse": "target\\rel-export-refactor-isolation-20261027\\allure-results\\f27aa5d3-f826-4dd9-b02d-1ed38ffd2c3f-attachment.txt"
+    },
+    {
+      "id": 26320,
+      "name": null,
+      "senderId": 2360,
+      "recipientId": 5368,
+      "creationResponse": "target\\rel-export-refactor-cleanup-check-20261027\\allure-results\\d16f2e81-767d-43c1-be5d-1fe1466cda9f-attachment.txt"
+    },
+    {
+      "id": 26321,
+      "name": null,
+      "senderId": 2360,
+      "recipientId": 5368,
+      "creationResponse": "target\\rel-export-refactor-cleanup-check-20261027\\allure-results\\a00604e7-0403-4932-ac42-93f70a4b9d6d-attachment.txt"
+    },
+    {
+      "id": 26322,
+      "name": null,
+      "senderId": 2360,
+      "recipientId": 5368,
+      "creationResponse": "target\\rel-export-refactor-cleanup-check-20261027\\allure-results\\5450112e-3404-4eb1-bb4f-682b4fbdef9b-attachment.txt"
+    },
+    {
+      "id": 26323,
+      "name": null,
+      "senderId": 5368,
+      "recipientId": 5369,
+      "creationResponse": "target\\rel-export-refactor-cleanup-check-20261027\\allure-results\\6d83cfe4-ea71-47f1-ba0c-aa0bdcc0afac-attachment.txt"
+    },
+    {
+      "id": 26324,
+      "name": null,
+      "senderId": 2360,
+      "recipientId": 5368,
+      "creationResponse": "target\\rel-export-refactor-cleanup-check-20261027\\allure-results\\0d534392-0527-4898-98ee-cefbd4a76917-attachment.txt"
+    }
+  ],
+  "recoveryReport": "docs/audits/2026-10-27/relocation-export-refactor-final-cleanup-verified.json"
+}

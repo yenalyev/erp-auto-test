@@ -1,0 +1,47 @@
+{
+  "proofs" : [ {
+    "marker" : "order-merge-077a1624-9a93-4724-91ce-818ee082b929",
+    "closedOrders" : 4,
+    "disabledUsers" : 3,
+    "activeBookings" : 0,
+    "states" : {
+      "MERGED" : 2,
+      "CANCELLED" : 2
+    },
+    "archivedResources" : 2,
+    "archivedLocations" : 5,
+    "manifest" : "target\\order-merge-dev-20261126-03\\order-merge-077a1624-9a93-4724-91ce-818ee082b929-owned.json",
+    "verified" : true,
+    "inventoryZero" : true
+  }, {
+    "marker" : "order-merge-762bfc7c-c322-4596-8ebe-60d8cf3788bb",
+    "closedOrders" : 3,
+    "disabledUsers" : 3,
+    "activeBookings" : 0,
+    "states" : {
+      "CANCELLED" : 3
+    },
+    "archivedResources" : 2,
+    "archivedLocations" : 5,
+    "manifest" : "target\\order-merge-dev-20261126-04\\order-merge-762bfc7c-c322-4596-8ebe-60d8cf3788bb-owned.json",
+    "verified" : true,
+    "inventoryZero" : true
+  }, {
+    "marker" : "order-merge-9a2150a0-b35b-4a5d-82cf-44cafbf99eda",
+    "closedOrders" : 11,
+    "disabledUsers" : 3,
+    "activeBookings" : 0,
+    "states" : {
+      "DONE" : 1,
+      "CANCELLED" : 6,
+      "MERGED" : 4
+    },
+    "archivedResources" : 2,
+    "archivedLocations" : 7,
+    "manifest" : "target\\order-merge-dev-20261126-05\\order-merge-9a2150a0-b35b-4a5d-82cf-44cafbf99eda-owned.json",
+    "verified" : true,
+    "inventoryZero" : true
+  } ],
+  "readOnly" : true,
+  "environment" : "dev"
+}

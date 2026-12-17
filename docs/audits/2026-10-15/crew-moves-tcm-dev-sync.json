@@ -1,0 +1,275 @@
+{
+  "baseUrl": "http://localhost:18100",
+  "feature": {
+    "created": true,
+    "updated": false
+  },
+  "acceptanceCriteria": {
+    "created": [
+      "AC-01",
+      "AC-02",
+      "AC-03",
+      "AC-04",
+      "AC-05",
+      "AC-06",
+      "AC-07",
+      "AC-08"
+    ],
+    "updated": []
+  },
+  "testCases": {
+    "created": [
+      "TC-CMOV-API-001",
+      "TC-CMOV-API-002",
+      "TC-CMOV-API-003",
+      "TC-CMOV-API-004",
+      "TC-CMOV-API-005",
+      "TC-CMOV-API-006",
+      "TC-CMOV-API-007",
+      "TC-CMOV-API-008",
+      "TC-CMOV-API-009",
+      "TC-CMOV-API-010",
+      "TC-CMOV-API-011",
+      "TC-CMOV-API-012",
+      "TC-CMOV-UI-001",
+      "TC-CMOV-UI-002",
+      "TC-CMOV-UI-003",
+      "TC-CMOV-UI-004",
+      "TC-CMOV-UI-005",
+      "TC-CMOV-UI-006",
+      "TC-CMOV-UI-007",
+      "TC-CMOV-SRC-001",
+      "TC-CMOV-SRC-002"
+    ],
+    "updated": []
+  },
+  "verification": {
+    "featureId": "REQ-CREW-005",
+    "parentFeatureId": "REQ-CREW",
+    "status": "ACTIVE",
+    "documentationLength": 9091,
+    "documentationSha256": "1b05e2f3a3ba98a7bc0076645367b4557b6565042865cc0e09019958be23fde5",
+    "sourceDocumentationSha256": "1b05e2f3a3ba98a7bc0076645367b4557b6565042865cc0e09019958be23fde5",
+    "requiredAcPresent": true,
+    "managedAcCount": 8,
+    "managedCaseCount": 21,
+    "automatedCaseCount": 21,
+    "manualCaseCount": 0,
+    "allCasesPresent": true,
+    "documentationMatchesSource": true,
+    "testCases": {
+      "TC-CMOV-API-001": {
+        "featureId": "REQ-CREW-005",
+        "acId": "AC-01",
+        "status": "ACTIVE",
+        "apiAutomationIds": [
+          "TC-CMOV-API-001"
+        ],
+        "uiAutomationIds": [],
+        "stepCount": 3
+      },
+      "TC-CMOV-API-002": {
+        "featureId": "REQ-CREW-005",
+        "acId": "AC-02",
+        "status": "ACTIVE",
+        "apiAutomationIds": [
+          "TC-CMOV-API-002"
+        ],
+        "uiAutomationIds": [],
+        "stepCount": 3
+      },
+      "TC-CMOV-API-003": {
+        "featureId": "REQ-CREW-005",
+        "acId": "AC-02",
+        "status": "ACTIVE",
+        "apiAutomationIds": [
+          "TC-CMOV-API-003"
+        ],
+        "uiAutomationIds": [],
+        "stepCount": 3
+      },
+      "TC-CMOV-API-004": {
+        "featureId": "REQ-CREW-005",
+        "acId": "AC-01",
+        "status": "ACTIVE",
+        "apiAutomationIds": [
+          "TC-CMOV-API-004"
+        ],
+        "uiAutomationIds": [],
+        "stepCount": 3
+      },
+      "TC-CMOV-API-005": {
+        "featureId": "REQ-CREW-005",
+        "acId": "AC-05",
+        "status": "ACTIVE",
+        "apiAutomationIds": [
+          "TC-CMOV-API-005"
+        ],
+        "uiAutomationIds": [],
+        "stepCount": 3
+      },
+      "TC-CMOV-API-006": {
+        "featureId": "REQ-CREW-005",
+        "acId": "AC-05",
+        "status": "ACTIVE",
+        "apiAutomationIds": [
+          "TC-CMOV-API-006"
+        ],
+        "uiAutomationIds": [],
+        "stepCount": 3
+      },
+      "TC-CMOV-API-007": {
+        "featureId": "REQ-CREW-005",
+        "acId": "AC-05",
+        "status": "ACTIVE",
+        "apiAutomationIds": [
+          "TC-CMOV-API-007"
+        ],
+        "uiAutomationIds": [],
+        "stepCount": 3
+      },
+      "TC-CMOV-API-008": {
+        "featureId": "REQ-CREW-005",
+        "acId": "AC-08",
+        "status": "ACTIVE",
+        "apiAutomationIds": [
+          "TC-CMOV-API-008"
+        ],
+        "uiAutomationIds": [],
+        "stepCount": 3
+      },
+      "TC-CMOV-API-009": {
+        "featureId": "REQ-CREW-005",
+        "acId": "AC-01",
+        "status": "ACTIVE",
+        "apiAutomationIds": [
+          "TC-CMOV-API-009"
+        ],
+        "uiAutomationIds": [],
+        "stepCount": 3
+      },
+      "TC-CMOV-API-010": {
+        "featureId": "REQ-CREW-005",
+        "acId": "AC-07",
+        "status": "ACTIVE",
+        "apiAutomationIds": [
+          "TC-CMOV-API-010"
+        ],
+        "uiAutomationIds": [],
+        "stepCount": 3
+      },
+      "TC-CMOV-API-011": {
+        "featureId": "REQ-CREW-005",
+        "acId": "AC-02",
+        "status": "ACTIVE",
+        "apiAutomationIds": [
+          "TC-CMOV-API-011"
+        ],
+        "uiAutomationIds": [],
+        "stepCount": 3
+      },
+      "TC-CMOV-API-012": {
+        "featureId": "REQ-CREW-005",
+        "acId": "AC-08",
+        "status": "ACTIVE",
+        "apiAutomationIds": [
+          "TC-CMOV-API-012"
+        ],
+        "uiAutomationIds": [],
+        "stepCount": 3
+      },
+      "TC-CMOV-UI-001": {
+        "featureId": "REQ-CREW-005",
+        "acId": "AC-01",
+        "status": "ACTIVE",
+        "apiAutomationIds": [],
+        "uiAutomationIds": [
+          "TC-CMOV-UI-001"
+        ],
+        "stepCount": 3
+      },
+      "TC-CMOV-UI-002": {
+        "featureId": "REQ-CREW-005",
+        "acId": "AC-02",
+        "status": "ACTIVE",
+        "apiAutomationIds": [],
+        "uiAutomationIds": [
+          "TC-CMOV-UI-002"
+        ],
+        "stepCount": 3
+      },
+      "TC-CMOV-UI-003": {
+        "featureId": "REQ-CREW-005",
+        "acId": "AC-05",
+        "status": "ACTIVE",
+        "apiAutomationIds": [],
+        "uiAutomationIds": [
+          "TC-CMOV-UI-003"
+        ],
+        "stepCount": 3
+      },
+      "TC-CMOV-UI-004": {
+        "featureId": "REQ-CREW-005",
+        "acId": "AC-06",
+        "status": "ACTIVE",
+        "apiAutomationIds": [],
+        "uiAutomationIds": [
+          "TC-CMOV-UI-004"
+        ],
+        "stepCount": 3
+      },
+      "TC-CMOV-UI-005": {
+        "featureId": "REQ-CREW-005",
+        "acId": "AC-06",
+        "status": "ACTIVE",
+        "apiAutomationIds": [],
+        "uiAutomationIds": [
+          "TC-CMOV-UI-005"
+        ],
+        "stepCount": 3
+      },
+      "TC-CMOV-UI-006": {
+        "featureId": "REQ-CREW-005",
+        "acId": "AC-07",
+        "status": "ACTIVE",
+        "apiAutomationIds": [],
+        "uiAutomationIds": [
+          "TC-CMOV-UI-006"
+        ],
+        "stepCount": 3
+      },
+      "TC-CMOV-UI-007": {
+        "featureId": "REQ-CREW-005",
+        "acId": "AC-05",
+        "status": "ACTIVE",
+        "apiAutomationIds": [],
+        "uiAutomationIds": [
+          "TC-CMOV-UI-007"
+        ],
+        "stepCount": 3
+      },
+      "TC-CMOV-SRC-001": {
+        "featureId": "REQ-CREW-005",
+        "acId": "AC-03",
+        "status": "ACTIVE",
+        "apiAutomationIds": [
+          "TC-CMOV-SRC-001"
+        ],
+        "uiAutomationIds": [],
+        "stepCount": 3
+      },
+      "TC-CMOV-SRC-002": {
+        "featureId": "REQ-CREW-005",
+        "acId": "AC-04",
+        "status": "ACTIVE",
+        "apiAutomationIds": [
+          "TC-CMOV-SRC-002"
+        ],
+        "uiAutomationIds": [],
+        "stepCount": 3
+      }
+    }
+  },
+  "completedAt": "2026-10-15T07:22:35.203241+00:00",
+  "result": "SUCCESS"
+}

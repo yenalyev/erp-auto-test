@@ -1,0 +1,52 @@
+[
+  {
+    "featureId": "REQ-PLAN-ANL",
+    "importResponse": {
+      "runId": 246,
+      "matched": 2,
+      "created": 2,
+      "updated": 0,
+      "skippedManual": 0,
+      "skippedOutOfScope": 0,
+      "unmatched": [],
+      "outOfScope": []
+    },
+    "run": {
+      "id": 246,
+      "name": "AUTO Аналітика для плану — розподіл використання — dev — main",
+      "status": "COMPLETED",
+      "environment": "dev",
+      "version": null,
+      "assignee": "autotest",
+      "testPlanId": 60,
+      "testPlanName": "AUTO TP REQ-PLAN-ANL",
+      "startedAt": "2026-10-27T11:55:36.325686",
+      "completedAt": "2026-10-27T11:55:36.418114",
+      "createdAt": "2026-10-27T11:55:36.326137",
+      "items": [
+        {
+          "id": 21207,
+          "testId": "TC-PLAN-ANL-SPLIT-UI-001",
+          "title": "Реальні підписи, порядок і значення використання на екрані",
+          "status": "PASS",
+          "actualResult": null,
+          "comment": null,
+          "defectId": null,
+          "automationTestId": "TC-PLAN-ANL-SPLIT-UI-001",
+          "executedAt": "2026-10-27T13:54:39"
+        },
+        {
+          "id": 21208,
+          "testId": "TC-PLAN-ANL-SPLIT-UI-002",
+          "title": "Нулі, окремі складові й дроби у Totals та таблиці",
+          "status": "PASS",
+          "actualResult": null,
+          "comment": null,
+          "defectId": null,
+          "automationTestId": "TC-PLAN-ANL-SPLIT-UI-002",
+          "executedAt": "2026-10-27T13:54:23"
+        }
+      ]
+    }
+  }
+]

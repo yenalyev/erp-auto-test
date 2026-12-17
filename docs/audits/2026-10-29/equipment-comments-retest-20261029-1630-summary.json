@@ -1,0 +1,228 @@
+{
+  "run": "retest-20261029-1630",
+  "totals": {
+    "ignored": "0",
+    "total": "3",
+    "passed": "3",
+    "failed": "0",
+    "skipped": "0"
+  },
+  "methods": [
+    {
+      "className": "com.erp.tests.functional.equipment.EquipmentCommentApiTest",
+      "method": "globalSetup",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 9335,
+      "startedAt": "2026-10-29T16:29:12 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.functional.equipment.EquipmentCommentApiTest",
+      "method": "baseTestClassSetup",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 0,
+      "startedAt": "2026-10-29T16:29:22 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.functional.equipment.EquipmentCommentApiTest",
+      "method": "setupFunctionalContext",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 1,
+      "startedAt": "2026-10-29T16:29:22 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.functional.equipment.EquipmentCommentApiTest",
+      "method": "recoverPriorOwnedTransit",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 2,
+      "startedAt": "2026-10-29T16:29:22 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.functional.equipment.EquipmentCommentApiTest",
+      "method": "testSetup",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 2,
+      "startedAt": "2026-10-29T16:29:22 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.functional.equipment.EquipmentCommentApiTest",
+      "method": "prepareComments",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 15546,
+      "startedAt": "2026-10-29T16:29:22 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.functional.equipment.EquipmentCommentApiTest",
+      "method": "assignmentAndReturnHaveOptionalComment",
+      "status": "PASS",
+      "config": false,
+      "durationMs": 6109,
+      "startedAt": "2026-10-29T16:29:38 EET",
+      "parameters": [
+        ""
+      ],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.functional.equipment.EquipmentCommentApiTest",
+      "method": "cleanupComments",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 13999,
+      "startedAt": "2026-10-29T16:29:44 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.functional.equipment.EquipmentCommentApiTest",
+      "method": "testTeardown",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 0,
+      "startedAt": "2026-10-29T16:29:58 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.functional.equipment.EquipmentCommentApiTest",
+      "method": "testSetup",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 3,
+      "startedAt": "2026-10-29T16:29:58 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.functional.equipment.EquipmentCommentApiTest",
+      "method": "prepareComments",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 2605,
+      "startedAt": "2026-10-29T16:29:58 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.functional.equipment.EquipmentCommentApiTest",
+      "method": "assignmentAndReturnHaveOptionalComment",
+      "status": "PASS",
+      "config": false,
+      "durationMs": 4618,
+      "startedAt": "2026-10-29T16:30:00 EET",
+      "parameters": [
+        "\n                \n              "
+      ],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.functional.equipment.EquipmentCommentApiTest",
+      "method": "cleanupComments",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 11734,
+      "startedAt": "2026-10-29T16:30:05 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.functional.equipment.EquipmentCommentApiTest",
+      "method": "testTeardown",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 1,
+      "startedAt": "2026-10-29T16:30:17 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.functional.equipment.EquipmentCommentApiTest",
+      "method": "testSetup",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 2,
+      "startedAt": "2026-10-29T16:30:17 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.functional.equipment.EquipmentCommentApiTest",
+      "method": "prepareComments",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 2009,
+      "startedAt": "2026-10-29T16:30:17 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.functional.equipment.EquipmentCommentApiTest",
+      "method": "assignmentAndReturnHaveOptionalComment",
+      "status": "PASS",
+      "config": false,
+      "durationMs": 4928,
+      "startedAt": "2026-10-29T16:30:19 EET",
+      "parameters": [
+        "\n                Коментар №2\nПеревірено ✓\n              "
+      ],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.functional.equipment.EquipmentCommentApiTest",
+      "method": "cleanupComments",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 12569,
+      "startedAt": "2026-10-29T16:30:24 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.functional.equipment.EquipmentCommentApiTest",
+      "method": "testTeardown",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 1,
+      "startedAt": "2026-10-29T16:30:36 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.functional.equipment.EquipmentCommentApiTest",
+      "method": "classTeardown",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 2,
+      "startedAt": "2026-10-29T16:30:36 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.functional.equipment.EquipmentCommentApiTest",
+      "method": "globalTeardown",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 264,
+      "startedAt": "2026-10-29T16:30:36 EET",
+      "parameters": [],
+      "error": ""
+    }
+  ]
+}

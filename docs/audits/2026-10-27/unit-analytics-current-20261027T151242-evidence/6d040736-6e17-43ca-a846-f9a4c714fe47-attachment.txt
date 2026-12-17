@@ -1,0 +1,15 @@
+HTTP/1.1 200 OK
+Cache-Control=no-cache, no-store, max-age=0, must-revalidate
+Content-Encoding=gzip
+Content-Type=application/json
+Date=Tue, 27 Oct 2026 13:17:47 GMT
+Expires=0
+Pragma=no-cache
+Strict-Transport-Security=max-age=31536000 ; includeSubDomains
+Vary=origin,access-control-request-method,access-control-request-headers,accept-encoding
+X-Content-Type-Options=nosniff
+X-Frame-Options=DENY
+X-Xss-Protection=0
+Transfer-Encoding=chunked
+
+{"id":2089,"name":"1 рота 1 Бат","alias":null,"items":[{"id":15739,"resource":{"active":true,"assetCategory":"REGULAR","category":{"id":6,"name":"Боєприпас"},"id":248,"imagePath":null,"name":"Гном-2","notes":"#Гном","outputOfTechMaps":[{"id":224,"groupId":"2815557a-c020-4d39-a4cb-8298edbc1d96","name":"Гном-2"},{"id":258,"groupId":"2815557a-c020-4d39-a4cb-8298edbc1d96","name":"Гном-2"},{"id":290,"groupId":"2815557a-c020-4d39-a4cb-8298edbc1d96","name":"Гном-2"},{"id":1285,"groupId":"5688aa08-adbf-448e-a74a-b052af38e527","name":"Гном-2(ІІ)"}],"properties":[{"name":"Тип дії","value":"кумулятивно-уламковий"},{"name":"Тип носія","value":"FPV"},{"name":"Завод","value":"готове"},{"name":"Постачальник","value":"ПМ Цукрарня"},{"name":"Вага, г","value":"2000"}],"resourceFaitaAlias":"Гном-2","unit":{"id":1,"name":"штуки","shortName":"шт","active":true},"updatedAt":"2026-09-18T11:14:30.760580Z"},"amount":10.00000,"bookedAmount":null,"weight":0,"alertLimit":null,"version":1},{"id":5045,"resource":{"active":true,"assetCategory":"REGULAR","category":{"id":6,"name":"Боєприпас"},"id":556,"imagePath":null,"name":"М77-Н","notes":null,"outputOfTechMaps":[{"id":2295,"groupId":"f3ca8415-5868-4c40-9e3c-49a92d1edfba","name":"М77-Н(С4)"},{"id":2202,"groupId":"cfaca394-c33a-4f6b-b4c7-6f5252f1beef","name":"М77-Н(С4)"},{"id":226,"groupId":"131ced58-c537-4332-9338-59aaa92f218f","name":"М77-Н"},{"id":2055,"groupId":"cfaca394-c33a-4f6b-b4c7-6f5252f1beef","name":"М77-Н(С4)"}],"properties":[{"name":"Тип дії","value":"уламково-фугасний"},{"name":"Тип носія","value":"Мавік"},{"name":"Завод","value":"готове"},{"name":"Постачальник","value":"ПМ Цукрарня"},{"name":"Вага, г","value":"250"}],"resourceFaitaAlias":"М77-Н","unit":{"id":1,"name":"штуки","shortName":"шт","active":true},"updatedAt":"2026-05-01T13:16:52.093219Z"},"amount":77.00000,"bookedAmount":null,"weight":0,"alertLimit":null,"version":0}],"parent":{"id":77,"name":"ПМ Аргумент (1 бат)"},"kind":"LOCATION","features":["ORDERS","RELOCATIONS"],"milUnitType":null,"milUnitNumber":null,"relation":"INTERNAL","active":true,"identifierNumber":"","accessMode":"REGIONS","nameForInvoices":null}

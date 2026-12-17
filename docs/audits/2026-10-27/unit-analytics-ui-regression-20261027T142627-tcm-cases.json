@@ -1,0 +1,112 @@
+{
+  "cases": [
+    {
+      "projectId": 1,
+      "testId": "TC-UI-UA-001",
+      "title": "Вкладки оборотів для юзера з permission",
+      "preconditions": "ERP dev. Ізольований неадміністративний актор: unit-analytics.read GLOBAL та «Керівник локації» SUBTREE лише на дереві 3-го батальйону; API read/view і область підтверджено через /users/me та незалежне читання ієрархії. Потрібні непорожні аналітичні дані. Після прогону grants актора відкликаються, акаунт деактивується; спільний UNIT_ANALYST не змінюється.",
+      "description": "com.erp.tests.ui.UnitAnalyticsUiTest#unitAnalyticsTurnoverTabsLoadForPermittedUser; suite=unit-analytics, group=unit-analytics-ui-regression. docs/REQ-UA-UI-REGRESSION.md. Власний actor fixture, cleanup та повторне читання стану; API-oracle дерева незалежний від аналітичних таблиць.",
+      "uiAutomationIds": [
+        "TC-UI-UA-001"
+      ],
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Увійти ізольованим підготовленим актором дерева 3-го батальйону і відкрити /unit-analytics",
+          "expectedText": "URL містить /unit-analytics; у сайдбарі є «Аналітика Підрозділів»; видимі вкладки «Обороти», «За період», «По місяцях», «По ресурсах»"
+        },
+        {
+          "stepOrder": 2,
+          "actionText": "Перевірити вкладку «За період»",
+          "expectedText": "Заголовок «Використано та отримано»; таблиця або порожній стан; немає помилки завантаження"
+        },
+        {
+          "stepOrder": 3,
+          "actionText": "Перемкнути на «По місяцях»",
+          "expectedText": "Таблиця «Рік/Місяць» або порожній стан; немає помилки завантаження"
+        },
+        {
+          "stepOrder": 4,
+          "actionText": "Перемкнути на «По ресурсах»",
+          "expectedText": "Видимий пошук «Пошук за назвою ресурсу»; таблиця без банера помилки"
+        }
+      ]
+    },
+    {
+      "projectId": 1,
+      "testId": "TC-UI-UA-002",
+      "title": "«По місяцях» у режимі «Всі локації» обмежені деревом 3bat",
+      "preconditions": "ERP dev. Ізольований неадміністративний актор: unit-analytics.read GLOBAL та «Керівник локації» SUBTREE лише на дереві 3-го батальйону; API read/view і область підтверджено через /users/me та незалежне читання ієрархії. Потрібні непорожні аналітичні дані. Після прогону grants актора відкликаються, акаунт деактивується; спільний UNIT_ANALYST не змінюється.",
+      "description": "com.erp.tests.ui.UnitAnalyticsUiTest#monthlyTabAllLocationsScopedToOwnerTree; suite=unit-analytics, group=unit-analytics-ui-regression. docs/REQ-UA-UI-REGRESSION.md. Власний actor fixture, cleanup та повторне читання стану; API-oracle дерева незалежний від аналітичних таблиць.",
+      "uiAutomationIds": [
+        "TC-UI-UA-002"
+      ],
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Увійти ізольованим підготовленим актором дерева 3-го батальйону, відкрити /unit-analytics, у «Робочий простір» обрати «Всі локації»",
+          "expectedText": "Селектор у режимі «Всі локації»; вкладка «За період» завантажена"
+        },
+        {
+          "stepOrder": 2,
+          "actionText": "Зіставити підрозділи «За період» та селектора з незалежним API-oracle дозволеного дерева",
+          "expectedText": "Отримано непорожній oracle скоупу дерева 3bat"
+        },
+        {
+          "stepOrder": 3,
+          "actionText": "Відкрити вкладку «По місяцях» і зібрати імена з колонки «Підрозділ»",
+          "expectedText": "Кожне ім’я входить у дерево 3bat; сторонній підрозділ (з адмінського списку поза деревом) не відображається"
+        }
+      ]
+    },
+    {
+      "projectId": 1,
+      "testId": "TC-UI-UA-003",
+      "title": "«По ресурсах» у режимі «Всі локації» обмежені деревом 3bat",
+      "preconditions": "ERP dev. Ізольований неадміністративний актор: unit-analytics.read GLOBAL та «Керівник локації» SUBTREE лише на дереві 3-го батальйону; API read/view і область підтверджено через /users/me та незалежне читання ієрархії. Потрібні непорожні аналітичні дані. Після прогону grants актора відкликаються, акаунт деактивується; спільний UNIT_ANALYST не змінюється.",
+      "description": "com.erp.tests.ui.UnitAnalyticsUiTest#byResourceTabAllLocationsScopedToOwnerTree; suite=unit-analytics, group=unit-analytics-ui-regression. docs/REQ-UA-UI-REGRESSION.md. Власний actor fixture, cleanup та повторне читання стану; API-oracle дерева незалежний від аналітичних таблиць.",
+      "uiAutomationIds": [
+        "TC-UI-UA-003"
+      ],
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Увійти ізольованим підготовленим актором дерева 3-го батальйону, відкрити /unit-analytics, у «Робочий простір» обрати «Всі локації»",
+          "expectedText": "Селектор у режимі «Всі локації»; вкладка «За період» завантажена"
+        },
+        {
+          "stepOrder": 2,
+          "actionText": "Зіставити підрозділи «За період» та селектора з незалежним API-oracle дозволеного дерева",
+          "expectedText": "Отримано oracle скоупу дерева 3bat"
+        },
+        {
+          "stepOrder": 3,
+          "actionText": "Відкрити вкладку «По ресурсах» і зібрати імена з колонки «Підрозділ»",
+          "expectedText": "Кожне ім’я входить у дерево 3bat; сторонній підрозділ не відображається"
+        }
+      ]
+    },
+    {
+      "projectId": 1,
+      "testId": "TC-UI-UA-004",
+      "title": "Залишки підрозділів не змінюються від вибору періоду",
+      "preconditions": "ERP dev. Ізольований неадміністративний актор: unit-analytics.read GLOBAL та «Керівник локації» SUBTREE лише на дереві 3-го батальйону; API read/view і область підтверджено через /users/me та незалежне читання ієрархії. Потрібні непорожні аналітичні дані. Після прогону grants актора відкликаються, акаунт деактивується; спільний UNIT_ANALYST не змінюється.",
+      "description": "com.erp.tests.ui.UnitAnalyticsUiTest#stockTabShowsCurrentAmountsForAnyPeriod; suite=unit-analytics, group=unit-analytics-ui-regression. docs/REQ-UA-UI-REGRESSION.md. Власний actor fixture, cleanup та повторне читання стану; API-oracle дерева незалежний від аналітичних таблиць.",
+      "uiAutomationIds": [
+        "TC-UI-UA-004"
+      ],
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Відкрити аналітику підрозділів і вкладку «Залишки».",
+          "expectedText": "Показано рядки поточних залишків і пояснення «Стан на зараз, період не враховується»."
+        },
+        {
+          "stepOrder": 2,
+          "actionText": "Обрати інший період і дочекатися оновлення даних.",
+          "expectedText": "Рядки та значення залишків не змінюються."
+        }
+      ]
+    }
+  ]
+}

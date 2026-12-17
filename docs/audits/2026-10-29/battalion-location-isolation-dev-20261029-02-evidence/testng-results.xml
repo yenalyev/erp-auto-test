@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testng-results ignored="0" total="4" passed="4" failed="0" skipped="0">
+  <reporter-output>
+  </reporter-output>
+  <suite started-at="2026-10-29T12:03:07 EET" name="Battalion relocation access" finished-at="2026-10-29T12:09:11 EET" duration-ms="364457">
+    <groups>
+    </groups>
+    <test started-at="2026-10-29T12:03:07 EET" name="Keeper opens battalion journal with scoped grants" finished-at="2026-10-29T12:09:11 EET" duration-ms="364457">
+      <class name="com.erp.tests.ui.BattalionRelocationAccessUiTest">
+        <test-method is-config="true" signature="globalSetup()[pri:0, instance:com.erp.tests.ui.BattalionRelocationAccessUiTest@4f3e9fbb]" started-at="2026-10-29T12:02:41 EET" name="globalSetup" finished-at="2026-10-29T12:03:07 EET" duration-ms="26066" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- globalSetup -->
+        <test-method is-config="true" signature="baseTestClassSetup()[pri:0, instance:com.erp.tests.ui.BattalionRelocationAccessUiTest@4f3e9fbb]" started-at="2026-10-29T12:03:07 EET" name="baseTestClassSetup" finished-at="2026-10-29T12:03:42 EET" duration-ms="34954" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- baseTestClassSetup -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.BattalionRelocationAccessUiTest@4f3e9fbb]" started-at="2026-10-29T12:03:42 EET" name="testSetup" finished-at="2026-10-29T12:03:43 EET" duration-ms="648" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="keeperExplicitChildLocationOpensBattalion()[pri:0, instance:com.erp.tests.ui.BattalionRelocationAccessUiTest@4f3e9fbb]" started-at="2026-10-29T12:03:44 EET" name="keeperExplicitChildLocationOpensBattalion" finished-at="2026-10-29T12:05:03 EET" duration-ms="78865" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- keeperExplicitChildLocationOpensBattalion -->
+        <test-method is-config="true" signature="cleanupScenario()[pri:0, instance:com.erp.tests.ui.BattalionRelocationAccessUiTest@4f3e9fbb]" started-at="2026-10-29T12:05:03 EET" name="cleanupScenario" finished-at="2026-10-29T12:05:38 EET" duration-ms="34804" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupScenario -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.BattalionRelocationAccessUiTest@4f3e9fbb]" started-at="2026-10-29T12:05:38 EET" name="uiTestTeardown" finished-at="2026-10-29T12:05:38 EET" duration-ms="37" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.BattalionRelocationAccessUiTest@4f3e9fbb]" started-at="2026-10-29T12:05:38 EET" name="testTeardown" finished-at="2026-10-29T12:05:38 EET" duration-ms="4" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.BattalionRelocationAccessUiTest@4f3e9fbb]" started-at="2026-10-29T12:05:38 EET" name="testSetup" finished-at="2026-10-29T12:05:38 EET" duration-ms="281" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="keeperFullSubtreeOpensBattalion()[pri:0, instance:com.erp.tests.ui.BattalionRelocationAccessUiTest@4f3e9fbb]" started-at="2026-10-29T12:05:38 EET" name="keeperFullSubtreeOpensBattalion" finished-at="2026-10-29T12:06:35 EET" duration-ms="57214" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- keeperFullSubtreeOpensBattalion -->
+        <test-method is-config="true" signature="cleanupScenario()[pri:0, instance:com.erp.tests.ui.BattalionRelocationAccessUiTest@4f3e9fbb]" started-at="2026-10-29T12:06:35 EET" name="cleanupScenario" finished-at="2026-10-29T12:07:04 EET" duration-ms="28169" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupScenario -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.BattalionRelocationAccessUiTest@4f3e9fbb]" started-at="2026-10-29T12:07:04 EET" name="uiTestTeardown" finished-at="2026-10-29T12:07:04 EET" duration-ms="39" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.BattalionRelocationAccessUiTest@4f3e9fbb]" started-at="2026-10-29T12:07:04 EET" name="testTeardown" finished-at="2026-10-29T12:07:04 EET" duration-ms="3" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.BattalionRelocationAccessUiTest@4f3e9fbb]" started-at="2026-10-29T12:07:04 EET" name="testSetup" finished-at="2026-10-29T12:07:04 EET" duration-ms="429" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="keeperLocationOpensBattalion()[pri:0, instance:com.erp.tests.ui.BattalionRelocationAccessUiTest@4f3e9fbb]" started-at="2026-10-29T12:07:04 EET" name="keeperLocationOpensBattalion" finished-at="2026-10-29T12:07:41 EET" duration-ms="37168" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- keeperLocationOpensBattalion -->
+        <test-method is-config="true" signature="cleanupScenario()[pri:0, instance:com.erp.tests.ui.BattalionRelocationAccessUiTest@4f3e9fbb]" started-at="2026-10-29T12:07:41 EET" name="cleanupScenario" finished-at="2026-10-29T12:08:08 EET" duration-ms="26563" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupScenario -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.BattalionRelocationAccessUiTest@4f3e9fbb]" started-at="2026-10-29T12:08:08 EET" name="uiTestTeardown" finished-at="2026-10-29T12:08:08 EET" duration-ms="13" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.BattalionRelocationAccessUiTest@4f3e9fbb]" started-at="2026-10-29T12:08:08 EET" name="testTeardown" finished-at="2026-10-29T12:08:08 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.BattalionRelocationAccessUiTest@4f3e9fbb]" started-at="2026-10-29T12:08:08 EET" name="testSetup" finished-at="2026-10-29T12:08:08 EET" duration-ms="285" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="keeperLocationSubtreeOpensBattalion()[pri:0, instance:com.erp.tests.ui.BattalionRelocationAccessUiTest@4f3e9fbb]" started-at="2026-10-29T12:08:08 EET" name="keeperLocationSubtreeOpensBattalion" finished-at="2026-10-29T12:08:46 EET" duration-ms="37826" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- keeperLocationSubtreeOpensBattalion -->
+        <test-method is-config="true" signature="cleanupScenario()[pri:0, instance:com.erp.tests.ui.BattalionRelocationAccessUiTest@4f3e9fbb]" started-at="2026-10-29T12:08:46 EET" name="cleanupScenario" finished-at="2026-10-29T12:09:11 EET" duration-ms="25051" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupScenario -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.BattalionRelocationAccessUiTest@4f3e9fbb]" started-at="2026-10-29T12:09:11 EET" name="uiTestTeardown" finished-at="2026-10-29T12:09:11 EET" duration-ms="14" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.BattalionRelocationAccessUiTest@4f3e9fbb]" started-at="2026-10-29T12:09:11 EET" name="testTeardown" finished-at="2026-10-29T12:09:11 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="retryCleanup()[pri:0, instance:com.erp.tests.ui.BattalionRelocationAccessUiTest@4f3e9fbb]" started-at="2026-10-29T12:09:11 EET" name="retryCleanup" finished-at="2026-10-29T12:09:11 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- retryCleanup -->
+        <test-method is-config="true" signature="classTeardown()[pri:0, instance:com.erp.tests.ui.BattalionRelocationAccessUiTest@4f3e9fbb]" started-at="2026-10-29T12:09:11 EET" name="classTeardown" finished-at="2026-10-29T12:09:11 EET" duration-ms="74" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- classTeardown -->
+        <test-method is-config="true" signature="globalTeardown()[pri:0, instance:com.erp.tests.ui.BattalionRelocationAccessUiTest@4f3e9fbb]" started-at="2026-10-29T12:09:12 EET" name="globalTeardown" finished-at="2026-10-29T12:09:12 EET" duration-ms="726" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- globalTeardown -->
+      </class> <!-- com.erp.tests.ui.BattalionRelocationAccessUiTest -->
+    </test> <!-- Keeper opens battalion journal with scoped grants -->
+  </suite> <!-- Battalion relocation access -->
+</testng-results>

@@ -1,0 +1,31 @@
+Request method:	POST
+Request URI:	https://dev.cukerochka.sbs/server/api/v1/storages
+Proxy:			<none>
+Request params:	<none>
+Query params:	<none>
+Form params:	<none>
+Path params:	<none>
+Headers:		Accept=application/json, application/javascript, text/javascript, text/json
+				Content-Type=application/json
+Cookies: <redacted>
+Multiparts:		<none>
+Body:
+{
+    "name": "order-merge-d0c06b06-710f-4f4d-b782-1072d6c7b4ad-requester-B--loc_1795445118531_T1",
+    "alias": null,
+    "parentId": 7243,
+    "kind": "LOCATION",
+    "features": [
+        "EQUIPMENT",
+        "ORDERS",
+        "RELOCATIONS"
+    ],
+    "milUnitType": null,
+    "milUnitNumber": null,
+    "relation": "INTERNAL",
+    "identifierNumber": null,
+    "accessMode": "FULL_ACCESS",
+    "nameForInvoices": null,
+    "orderHub": false,
+    "productionGroup": false
+}

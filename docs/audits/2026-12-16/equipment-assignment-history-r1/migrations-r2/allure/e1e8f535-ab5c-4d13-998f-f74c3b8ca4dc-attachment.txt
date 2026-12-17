@@ -1,0 +1,51 @@
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE INDEX
+CREATE TABLE
+SET
+INSERT 0 2
+INSERT 0 1
+INSERT 0 3
+INSERT 0 5
+INSERT 0 5
+CREATE VIEW
+CREATE VIEW
+BEGIN
+UPDATE 0
+SELECT 5
+SELECT 4
+SELECT 5
+SELECT 3
+INSERT 0 1
+INSERT 0 3
+UPDATE 4
+UPDATE 0
+UPDATE 9
+UPDATE 0
+COMMIT
+DROP VIEW
+SELECT 9
+SELECT 2
+SELECT 3
+BEGIN
+DROP TABLE
+COMMIT
+DO
+                                       result                                       
+------------------------------------------------------------------------------------
+ TC-EQ-AH-MIG-002 PASS: legacy table absent; unified history and siblings unchanged
+(1 row)
+
+BEGIN
+NOTICE:  table "equipment_assignment" does not exist, skipping
+DROP TABLE
+COMMIT
+DO
+                                       result                                       
+------------------------------------------------------------------------------------
+ TC-EQ-AH-MIG-002 PASS: legacy table absent; unified history and siblings unchanged
+(1 row)
+

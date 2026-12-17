@@ -1,0 +1,5 @@
+# SUPPLIER_INVOICE_GET
+
+```
+{"id":173,"supplier":{"id":17135,"name":"invoice-import-control-loc_1797415923624_T3"},"number":"IPaf9ef47f1523-select-existing","documentDate":"2026-12-16","status":"DRAFT","comment":null,"services":[{"id":17136,"name":"IPaf9ef47f1523-service-loc_1797415928152_T3"},{"id":14895,"name":"Служба зв'язку"}],"lines":[{"id":204,"position":0,"kind":"EQUIPMENT","resourceId":null,"equipmentModelId":2015,"itemName":"IPaf9ef47f1523 Existing model","unit":"шт.","accResourceId":"IPaf9ef47f1523 документарна назва","amount":1.00000,"unitPrice":null,"nomenclatureCode":null,"documentUnit":null,"grade":null,"sum":null,"manualSum":null,"matched":0,"matches":[],"units":[]}],"files":[],"declared":1.00000,"matched":0,"unit":"шт.","awaitingGoods":false,"closedAt":null,"closedBy":null,"cancelledAt":null,"cancelledBy":null,"createdAt":"2026-12-16T10:12:18.812574Z","createdBy":"vector","version":1,"operations":["EDIT","IDENTIFY","DELETE","ENTER","MATCH","CANCEL"],"closeBlockedBy":"FORBIDDEN","reopened":false,"sourceReceipt":null,"review":{"ready":false,"attention":[],"incompleteKits":[]}}
+```

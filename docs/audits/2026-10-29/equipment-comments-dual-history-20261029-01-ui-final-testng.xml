@@ -1,0 +1,1091 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testng-results ignored="0" total="8" passed="2" failed="6" skipped="0">
+  <reporter-output>
+  </reporter-output>
+  <suite started-at="2026-10-29T10:34:40 EET" name="Surefire suite" finished-at="2026-10-29T10:38:51 EET" duration-ms="251435">
+    <groups>
+    </groups>
+    <test started-at="2026-10-29T10:34:40 EET" name="Surefire test" finished-at="2026-10-29T10:38:51 EET" duration-ms="251435">
+      <class name="com.erp.tests.ui.EquipmentCommentUiTest">
+        <test-method is-config="true" signature="globalSetup()[pri:0, instance:com.erp.tests.ui.EquipmentCommentUiTest@1f346ad2]" started-at="2026-10-29T10:34:30 EET" name="globalSetup" finished-at="2026-10-29T10:34:40 EET" duration-ms="9438" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- globalSetup -->
+        <test-method is-config="true" signature="baseTestClassSetup()[pri:0, instance:com.erp.tests.ui.EquipmentCommentUiTest@1f346ad2]" started-at="2026-10-29T10:34:40 EET" name="baseTestClassSetup" finished-at="2026-10-29T10:34:40 EET" duration-ms="53" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- baseTestClassSetup -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.EquipmentCommentUiTest@1f346ad2]" started-at="2026-10-29T10:34:40 EET" name="testSetup" finished-at="2026-10-29T10:34:40 EET" duration-ms="126" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method is-config="true" signature="prepareComments()[pri:0, instance:com.erp.tests.ui.EquipmentCommentUiTest@1f346ad2]" started-at="2026-10-29T10:34:40 EET" name="prepareComments" finished-at="2026-10-29T10:34:51 EET" duration-ms="11014" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- prepareComments -->
+        <test-method signature="operationCommentAppearsInBothHistories(java.lang.String,java.lang.String)[pri:0, instance:com.erp.tests.ui.EquipmentCommentUiTest@1f346ad2]" started-at="2026-10-29T10:34:51 EET" name="operationCommentAppearsInBothHistories" data-provider="historyOperations" finished-at="2026-10-29T10:35:06 EET" duration-ms="15172" status="FAIL">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[ADDED]]>
+              </value>
+            </param>
+            <param index="1">
+              <value>
+                <![CDATA[Додано]]>
+              </value>
+            </param>
+          </params>
+          <exception class="org.assertj.core.error.AssertJMultipleFailuresError">
+            <message>
+              <![CDATA[
+Multiple Failures (6 failures)
+-- failure 1 --
+[ADDED: unit API operation and exact comment] 
+Expecting all elements of:
+  [EquipmentHistoryResponse(dateTime=2026-10-29T08:34:53.961Z, equipment=SimpleEntityResponse(id=2595, name=eqcomment-d6a4e41d dual-added, notes=null), storage=SimpleEntityResponse(id=6259, name=eqcomment-d6a4e41d-source-loc_1793262889317_T3, notes=null), operation=ADDED, message=Додано основний засіб eqcomment-d6a4e41d dual-added, інв.номер INV-62601808-58a2-4fb8-884e-1a0c0597ac86, invoiceNumber=null, invoiceDownloadUrl=null, comment=null)]
+to satisfy given requirements, but these elements did not:
+
+EquipmentHistoryResponse(dateTime=2026-10-29T08:34:53.961Z, equipment=SimpleEntityResponse(id=2595, name=eqcomment-d6a4e41d dual-added, notes=null), storage=SimpleEntityResponse(id=6259, name=eqcomment-d6a4e41d-source-loc_1793262889317_T3, notes=null), operation=ADDED, message=Додано основний засіб eqcomment-d6a4e41d dual-added, інв.номер INV-62601808-58a2-4fb8-884e-1a0c0597ac86, invoiceNumber=null, invoiceDownloadUrl=null, comment=null)
+error: org.opentest4j.AssertionFailedError: 
+expected: "eqcomment-d6a4e41d коментар ADDED №29 ✓"
+ but was: null
+at com.erp.tests.ui.EquipmentCommentUiTest.lambda$operationCommentAppearsInBothHistories$3(EquipmentCommentUiTest.java:299)
+at com.erp.tests.ui.EquipmentCommentUiTest.operationCommentAppearsInBothHistories(EquipmentCommentUiTest.java:299)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)
+...(30 remaining lines not displayed - this can be changed with Assertions.setMaxStackTraceElementsDisplayed)
+at EquipmentCommentUiTest.operationCommentAppearsInBothHistories(EquipmentCommentUiTest.java:299)
+-- failure 2 --
+[ADDED: operation-history API operation and exact comment] 
+Expecting all elements of:
+  [EquipmentHistoryResponse(dateTime=2026-10-29T08:34:53.961Z, equipment=SimpleEntityResponse(id=2595, name=eqcomment-d6a4e41d dual-added, notes=null), storage=SimpleEntityResponse(id=6259, name=eqcomment-d6a4e41d-source-loc_1793262889317_T3, notes=null), operation=ADDED, message=Додано основний засіб eqcomment-d6a4e41d dual-added, інв.номер INV-62601808-58a2-4fb8-884e-1a0c0597ac86, invoiceNumber=null, invoiceDownloadUrl=null, comment=null)]
+to satisfy given requirements, but these elements did not:
+
+EquipmentHistoryResponse(dateTime=2026-10-29T08:34:53.961Z, equipment=SimpleEntityResponse(id=2595, name=eqcomment-d6a4e41d dual-added, notes=null), storage=SimpleEntityResponse(id=6259, name=eqcomment-d6a4e41d-source-loc_1793262889317_T3, notes=null), operation=ADDED, message=Додано основний засіб eqcomment-d6a4e41d dual-added, інв.номер INV-62601808-58a2-4fb8-884e-1a0c0597ac86, invoiceNumber=null, invoiceDownloadUrl=null, comment=null)
+error: org.opentest4j.AssertionFailedError: 
+expected: "eqcomment-d6a4e41d коментар ADDED №29 ✓"
+ but was: null
+at com.erp.tests.ui.EquipmentCommentUiTest.lambda$operationCommentAppearsInBothHistories$4(EquipmentCommentUiTest.java:301)
+at com.erp.tests.ui.EquipmentCommentUiTest.operationCommentAppearsInBothHistories(EquipmentCommentUiTest.java:301)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)
+...(30 remaining lines not displayed - this can be changed with Assertions.setMaxStackTraceElementsDisplayed)
+at EquipmentCommentUiTest.operationCommentAppearsInBothHistories(EquipmentCommentUiTest.java:301)
+-- failure 3 --
+[ADDED: unit UI exact comment cell] 
+Expecting value to be true but was false
+at EquipmentCommentUiTest.operationCommentAppearsInBothHistories(EquipmentCommentUiTest.java:315)
+-- failure 4 --
+[ADDED: unit UI comment after reload] 
+Expecting value to be true but was false
+at EquipmentCommentUiTest.operationCommentAppearsInBothHistories(EquipmentCommentUiTest.java:316)
+-- failure 5 --
+[ADDED: operation-history UI exact comment cell] 
+Expecting value to be true but was false
+at EquipmentCommentUiTest.operationCommentAppearsInBothHistories(EquipmentCommentUiTest.java:317)
+-- failure 6 --
+[ADDED: operation-history UI comment after reload] 
+Expecting value to be true but was false
+at EquipmentCommentUiTest.operationCommentAppearsInBothHistories(EquipmentCommentUiTest.java:318)]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[org.assertj.core.error.AssertJMultipleFailuresError: 
+Multiple Failures (6 failures)
+-- failure 1 --
+[ADDED: unit API operation and exact comment] 
+Expecting all elements of:
+  [EquipmentHistoryResponse(dateTime=2026-10-29T08:34:53.961Z, equipment=SimpleEntityResponse(id=2595, name=eqcomment-d6a4e41d dual-added, notes=null), storage=SimpleEntityResponse(id=6259, name=eqcomment-d6a4e41d-source-loc_1793262889317_T3, notes=null), operation=ADDED, message=Додано основний засіб eqcomment-d6a4e41d dual-added, інв.номер INV-62601808-58a2-4fb8-884e-1a0c0597ac86, invoiceNumber=null, invoiceDownloadUrl=null, comment=null)]
+to satisfy given requirements, but these elements did not:
+
+EquipmentHistoryResponse(dateTime=2026-10-29T08:34:53.961Z, equipment=SimpleEntityResponse(id=2595, name=eqcomment-d6a4e41d dual-added, notes=null), storage=SimpleEntityResponse(id=6259, name=eqcomment-d6a4e41d-source-loc_1793262889317_T3, notes=null), operation=ADDED, message=Додано основний засіб eqcomment-d6a4e41d dual-added, інв.номер INV-62601808-58a2-4fb8-884e-1a0c0597ac86, invoiceNumber=null, invoiceDownloadUrl=null, comment=null)
+error: org.opentest4j.AssertionFailedError: 
+expected: "eqcomment-d6a4e41d коментар ADDED №29 ✓"
+ but was: null
+at com.erp.tests.ui.EquipmentCommentUiTest.lambda$operationCommentAppearsInBothHistories$3(EquipmentCommentUiTest.java:299)
+at com.erp.tests.ui.EquipmentCommentUiTest.operationCommentAppearsInBothHistories(EquipmentCommentUiTest.java:299)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)
+...(30 remaining lines not displayed - this can be changed with Assertions.setMaxStackTraceElementsDisplayed)
+at EquipmentCommentUiTest.operationCommentAppearsInBothHistories(EquipmentCommentUiTest.java:299)
+-- failure 2 --
+[ADDED: operation-history API operation and exact comment] 
+Expecting all elements of:
+  [EquipmentHistoryResponse(dateTime=2026-10-29T08:34:53.961Z, equipment=SimpleEntityResponse(id=2595, name=eqcomment-d6a4e41d dual-added, notes=null), storage=SimpleEntityResponse(id=6259, name=eqcomment-d6a4e41d-source-loc_1793262889317_T3, notes=null), operation=ADDED, message=Додано основний засіб eqcomment-d6a4e41d dual-added, інв.номер INV-62601808-58a2-4fb8-884e-1a0c0597ac86, invoiceNumber=null, invoiceDownloadUrl=null, comment=null)]
+to satisfy given requirements, but these elements did not:
+
+EquipmentHistoryResponse(dateTime=2026-10-29T08:34:53.961Z, equipment=SimpleEntityResponse(id=2595, name=eqcomment-d6a4e41d dual-added, notes=null), storage=SimpleEntityResponse(id=6259, name=eqcomment-d6a4e41d-source-loc_1793262889317_T3, notes=null), operation=ADDED, message=Додано основний засіб eqcomment-d6a4e41d dual-added, інв.номер INV-62601808-58a2-4fb8-884e-1a0c0597ac86, invoiceNumber=null, invoiceDownloadUrl=null, comment=null)
+error: org.opentest4j.AssertionFailedError: 
+expected: "eqcomment-d6a4e41d коментар ADDED №29 ✓"
+ but was: null
+at com.erp.tests.ui.EquipmentCommentUiTest.lambda$operationCommentAppearsInBothHistories$4(EquipmentCommentUiTest.java:301)
+at com.erp.tests.ui.EquipmentCommentUiTest.operationCommentAppearsInBothHistories(EquipmentCommentUiTest.java:301)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)
+...(30 remaining lines not displayed - this can be changed with Assertions.setMaxStackTraceElementsDisplayed)
+at EquipmentCommentUiTest.operationCommentAppearsInBothHistories(EquipmentCommentUiTest.java:301)
+-- failure 3 --
+[ADDED: unit UI exact comment cell] 
+Expecting value to be true but was false
+at EquipmentCommentUiTest.operationCommentAppearsInBothHistories(EquipmentCommentUiTest.java:315)
+-- failure 4 --
+[ADDED: unit UI comment after reload] 
+Expecting value to be true but was false
+at EquipmentCommentUiTest.operationCommentAppearsInBothHistories(EquipmentCommentUiTest.java:316)
+-- failure 5 --
+[ADDED: operation-history UI exact comment cell] 
+Expecting value to be true but was false
+at EquipmentCommentUiTest.operationCommentAppearsInBothHistories(EquipmentCommentUiTest.java:317)
+-- failure 6 --
+[ADDED: operation-history UI comment after reload] 
+Expecting value to be true but was false
+at EquipmentCommentUiTest.operationCommentAppearsInBothHistories(EquipmentCommentUiTest.java:318)
+at com.erp.tests.ui.EquipmentCommentUiTest.operationCommentAppearsInBothHistories(EquipmentCommentUiTest.java:324)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)
+at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:686)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
+at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
+at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:992)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)
+at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)
+at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+at org.testng.TestRunner.privateRun(TestRunner.java:739)
+at org.testng.TestRunner.run(TestRunner.java:614)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+at org.testng.TestNG.runSuites(TestNG.java:1112)
+at org.testng.TestNG.run(TestNG.java:1079)
+at org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:155)
+at org.apache.maven.surefire.testng.TestNGDirectoryTestSuite.executeSingleClass(TestNGDirectoryTestSuite.java:102)
+at org.apache.maven.surefire.testng.TestNGDirectoryTestSuite.execute(TestNGDirectoryTestSuite.java:91)
+at org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:137)
+at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+]]>
+            </full-stacktrace>
+          </exception> <!-- org.assertj.core.error.AssertJMultipleFailuresError -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- operationCommentAppearsInBothHistories -->
+        <test-method is-config="true" signature="cleanupComments()[pri:0, instance:com.erp.tests.ui.EquipmentCommentUiTest@1f346ad2]" started-at="2026-10-29T10:35:07 EET" name="cleanupComments" finished-at="2026-10-29T10:35:16 EET" duration-ms="9608" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupComments -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.EquipmentCommentUiTest@1f346ad2]" started-at="2026-10-29T10:35:16 EET" name="uiTestTeardown" finished-at="2026-10-29T10:35:16 EET" duration-ms="6" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.EquipmentCommentUiTest@1f346ad2]" started-at="2026-10-29T10:35:16 EET" name="testTeardown" finished-at="2026-10-29T10:35:16 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.EquipmentCommentUiTest@1f346ad2]" started-at="2026-10-29T10:35:16 EET" name="testSetup" finished-at="2026-10-29T10:35:16 EET" duration-ms="108" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method is-config="true" signature="prepareComments()[pri:0, instance:com.erp.tests.ui.EquipmentCommentUiTest@1f346ad2]" started-at="2026-10-29T10:35:16 EET" name="prepareComments" finished-at="2026-10-29T10:35:19 EET" duration-ms="2642" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- prepareComments -->
+        <test-method signature="operationCommentAppearsInBothHistories(java.lang.String,java.lang.String)[pri:0, instance:com.erp.tests.ui.EquipmentCommentUiTest@1f346ad2]" started-at="2026-10-29T10:35:19 EET" name="operationCommentAppearsInBothHistories" data-provider="historyOperations" finished-at="2026-10-29T10:35:32 EET" duration-ms="12972" status="FAIL">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[ASSIGNED]]>
+              </value>
+            </param>
+            <param index="1">
+              <value>
+                <![CDATA[Закріплено]]>
+              </value>
+            </param>
+          </params>
+          <exception class="org.assertj.core.error.AssertJMultipleFailuresError">
+            <message>
+              <![CDATA[
+Multiple Failures (6 failures)
+-- failure 1 --
+[ASSIGNED: unit API operation and exact comment] 
+Expecting all elements of:
+  [EquipmentHistoryResponse(dateTime=2026-10-29T08:35:22.330Z, equipment=SimpleEntityResponse(id=2597, name=eqcomment-8d2d44ab dual-ASSIGNED, notes=null), storage=SimpleEntityResponse(id=6263, name=eqcomment-8d2d44ab-source-loc_1793262917124_T3, notes=null), operation=ASSIGNED, message=Основний засіб eqcomment-8d2d44ab dual-ASSIGNED інв.номер INV-5050930f-9487-41e1-98e7-ef2a756d81e4 закріплено за eqcomment-8d2d44ab-employee, invoiceNumber=null, invoiceDownloadUrl=null, comment=null)]
+to satisfy given requirements, but these elements did not:
+
+EquipmentHistoryResponse(dateTime=2026-10-29T08:35:22.330Z, equipment=SimpleEntityResponse(id=2597, name=eqcomment-8d2d44ab dual-ASSIGNED, notes=null), storage=SimpleEntityResponse(id=6263, name=eqcomment-8d2d44ab-source-loc_1793262917124_T3, notes=null), operation=ASSIGNED, message=Основний засіб eqcomment-8d2d44ab dual-ASSIGNED інв.номер INV-5050930f-9487-41e1-98e7-ef2a756d81e4 закріплено за eqcomment-8d2d44ab-employee, invoiceNumber=null, invoiceDownloadUrl=null, comment=null)
+error: org.opentest4j.AssertionFailedError: 
+expected: "eqcomment-8d2d44ab коментар ASSIGNED №29 ✓"
+ but was: null
+at com.erp.tests.ui.EquipmentCommentUiTest.lambda$operationCommentAppearsInBothHistories$3(EquipmentCommentUiTest.java:299)
+at com.erp.tests.ui.EquipmentCommentUiTest.operationCommentAppearsInBothHistories(EquipmentCommentUiTest.java:299)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)
+...(30 remaining lines not displayed - this can be changed with Assertions.setMaxStackTraceElementsDisplayed)
+at EquipmentCommentUiTest.operationCommentAppearsInBothHistories(EquipmentCommentUiTest.java:299)
+-- failure 2 --
+[ASSIGNED: operation-history API operation and exact comment] 
+Expected size: 1 but was: 0 in:
+[]
+at EquipmentCommentUiTest.operationCommentAppearsInBothHistories(EquipmentCommentUiTest.java:300)
+-- failure 3 --
+[ASSIGNED: unit UI exact comment cell] 
+Expecting value to be true but was false
+at EquipmentCommentUiTest.operationCommentAppearsInBothHistories(EquipmentCommentUiTest.java:315)
+-- failure 4 --
+[ASSIGNED: unit UI comment after reload] 
+Expecting value to be true but was false
+at EquipmentCommentUiTest.operationCommentAppearsInBothHistories(EquipmentCommentUiTest.java:316)
+-- failure 5 --
+[ASSIGNED: operation-history UI exact comment cell] 
+Expecting value to be true but was false
+at EquipmentCommentUiTest.operationCommentAppearsInBothHistories(EquipmentCommentUiTest.java:317)
+-- failure 6 --
+[ASSIGNED: operation-history UI comment after reload] 
+Expecting value to be true but was false
+at EquipmentCommentUiTest.operationCommentAppearsInBothHistories(EquipmentCommentUiTest.java:318)]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[org.assertj.core.error.AssertJMultipleFailuresError: 
+Multiple Failures (6 failures)
+-- failure 1 --
+[ASSIGNED: unit API operation and exact comment] 
+Expecting all elements of:
+  [EquipmentHistoryResponse(dateTime=2026-10-29T08:35:22.330Z, equipment=SimpleEntityResponse(id=2597, name=eqcomment-8d2d44ab dual-ASSIGNED, notes=null), storage=SimpleEntityResponse(id=6263, name=eqcomment-8d2d44ab-source-loc_1793262917124_T3, notes=null), operation=ASSIGNED, message=Основний засіб eqcomment-8d2d44ab dual-ASSIGNED інв.номер INV-5050930f-9487-41e1-98e7-ef2a756d81e4 закріплено за eqcomment-8d2d44ab-employee, invoiceNumber=null, invoiceDownloadUrl=null, comment=null)]
+to satisfy given requirements, but these elements did not:
+
+EquipmentHistoryResponse(dateTime=2026-10-29T08:35:22.330Z, equipment=SimpleEntityResponse(id=2597, name=eqcomment-8d2d44ab dual-ASSIGNED, notes=null), storage=SimpleEntityResponse(id=6263, name=eqcomment-8d2d44ab-source-loc_1793262917124_T3, notes=null), operation=ASSIGNED, message=Основний засіб eqcomment-8d2d44ab dual-ASSIGNED інв.номер INV-5050930f-9487-41e1-98e7-ef2a756d81e4 закріплено за eqcomment-8d2d44ab-employee, invoiceNumber=null, invoiceDownloadUrl=null, comment=null)
+error: org.opentest4j.AssertionFailedError: 
+expected: "eqcomment-8d2d44ab коментар ASSIGNED №29 ✓"
+ but was: null
+at com.erp.tests.ui.EquipmentCommentUiTest.lambda$operationCommentAppearsInBothHistories$3(EquipmentCommentUiTest.java:299)
+at com.erp.tests.ui.EquipmentCommentUiTest.operationCommentAppearsInBothHistories(EquipmentCommentUiTest.java:299)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)
+...(30 remaining lines not displayed - this can be changed with Assertions.setMaxStackTraceElementsDisplayed)
+at EquipmentCommentUiTest.operationCommentAppearsInBothHistories(EquipmentCommentUiTest.java:299)
+-- failure 2 --
+[ASSIGNED: operation-history API operation and exact comment] 
+Expected size: 1 but was: 0 in:
+[]
+at EquipmentCommentUiTest.operationCommentAppearsInBothHistories(EquipmentCommentUiTest.java:300)
+-- failure 3 --
+[ASSIGNED: unit UI exact comment cell] 
+Expecting value to be true but was false
+at EquipmentCommentUiTest.operationCommentAppearsInBothHistories(EquipmentCommentUiTest.java:315)
+-- failure 4 --
+[ASSIGNED: unit UI comment after reload] 
+Expecting value to be true but was false
+at EquipmentCommentUiTest.operationCommentAppearsInBothHistories(EquipmentCommentUiTest.java:316)
+-- failure 5 --
+[ASSIGNED: operation-history UI exact comment cell] 
+Expecting value to be true but was false
+at EquipmentCommentUiTest.operationCommentAppearsInBothHistories(EquipmentCommentUiTest.java:317)
+-- failure 6 --
+[ASSIGNED: operation-history UI comment after reload] 
+Expecting value to be true but was false
+at EquipmentCommentUiTest.operationCommentAppearsInBothHistories(EquipmentCommentUiTest.java:318)
+at com.erp.tests.ui.EquipmentCommentUiTest.operationCommentAppearsInBothHistories(EquipmentCommentUiTest.java:324)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)
+at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:686)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
+at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
+at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:992)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)
+at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)
+at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+at org.testng.TestRunner.privateRun(TestRunner.java:739)
+at org.testng.TestRunner.run(TestRunner.java:614)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+at org.testng.TestNG.runSuites(TestNG.java:1112)
+at org.testng.TestNG.run(TestNG.java:1079)
+at org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:155)
+at org.apache.maven.surefire.testng.TestNGDirectoryTestSuite.executeSingleClass(TestNGDirectoryTestSuite.java:102)
+at org.apache.maven.surefire.testng.TestNGDirectoryTestSuite.execute(TestNGDirectoryTestSuite.java:91)
+at org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:137)
+at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+]]>
+            </full-stacktrace>
+          </exception> <!-- org.assertj.core.error.AssertJMultipleFailuresError -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- operationCommentAppearsInBothHistories -->
+        <test-method is-config="true" signature="cleanupComments()[pri:0, instance:com.erp.tests.ui.EquipmentCommentUiTest@1f346ad2]" started-at="2026-10-29T10:35:32 EET" name="cleanupComments" finished-at="2026-10-29T10:35:43 EET" duration-ms="11224" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupComments -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.EquipmentCommentUiTest@1f346ad2]" started-at="2026-10-29T10:35:43 EET" name="uiTestTeardown" finished-at="2026-10-29T10:35:43 EET" duration-ms="3" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.EquipmentCommentUiTest@1f346ad2]" started-at="2026-10-29T10:35:43 EET" name="testTeardown" finished-at="2026-10-29T10:35:43 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.EquipmentCommentUiTest@1f346ad2]" started-at="2026-10-29T10:35:43 EET" name="testSetup" finished-at="2026-10-29T10:35:43 EET" duration-ms="105" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method is-config="true" signature="prepareComments()[pri:0, instance:com.erp.tests.ui.EquipmentCommentUiTest@1f346ad2]" started-at="2026-10-29T10:35:43 EET" name="prepareComments" finished-at="2026-10-29T10:35:46 EET" duration-ms="3098" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- prepareComments -->
+        <test-method signature="operationCommentAppearsInBothHistories(java.lang.String,java.lang.String)[pri:0, instance:com.erp.tests.ui.EquipmentCommentUiTest@1f346ad2]" started-at="2026-10-29T10:35:46 EET" name="operationCommentAppearsInBothHistories" data-provider="historyOperations" finished-at="2026-10-29T10:36:02 EET" duration-ms="15434" status="FAIL">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[RETURNED]]>
+              </value>
+            </param>
+            <param index="1">
+              <value>
+                <![CDATA[Повернено]]>
+              </value>
+            </param>
+          </params>
+          <exception class="org.assertj.core.error.AssertJMultipleFailuresError">
+            <message>
+              <![CDATA[
+Multiple Failures (6 failures)
+-- failure 1 --
+[RETURNED: unit API operation and exact comment] 
+Expecting all elements of:
+  [EquipmentHistoryResponse(dateTime=2026-10-29T08:35:50.557Z, equipment=SimpleEntityResponse(id=2599, name=eqcomment-545c9b05 dual-RETURNED, notes=null), storage=SimpleEntityResponse(id=6267, name=eqcomment-545c9b05-source-loc_1793262944361_T3, notes=null), operation=RETURNED, message=Основний засіб eqcomment-545c9b05 dual-RETURNED інв.номер INV-ce377cb2-857d-410e-af07-c22b7f239dc0 повернуто, invoiceNumber=null, invoiceDownloadUrl=null, comment=null)]
+to satisfy given requirements, but these elements did not:
+
+EquipmentHistoryResponse(dateTime=2026-10-29T08:35:50.557Z, equipment=SimpleEntityResponse(id=2599, name=eqcomment-545c9b05 dual-RETURNED, notes=null), storage=SimpleEntityResponse(id=6267, name=eqcomment-545c9b05-source-loc_1793262944361_T3, notes=null), operation=RETURNED, message=Основний засіб eqcomment-545c9b05 dual-RETURNED інв.номер INV-ce377cb2-857d-410e-af07-c22b7f239dc0 повернуто, invoiceNumber=null, invoiceDownloadUrl=null, comment=null)
+error: org.opentest4j.AssertionFailedError: 
+expected: "eqcomment-545c9b05 коментар RETURNED №29 ✓"
+ but was: null
+at com.erp.tests.ui.EquipmentCommentUiTest.lambda$operationCommentAppearsInBothHistories$3(EquipmentCommentUiTest.java:299)
+at com.erp.tests.ui.EquipmentCommentUiTest.operationCommentAppearsInBothHistories(EquipmentCommentUiTest.java:299)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)
+...(30 remaining lines not displayed - this can be changed with Assertions.setMaxStackTraceElementsDisplayed)
+at EquipmentCommentUiTest.operationCommentAppearsInBothHistories(EquipmentCommentUiTest.java:299)
+-- failure 2 --
+[RETURNED: operation-history API operation and exact comment] 
+Expected size: 1 but was: 0 in:
+[]
+at EquipmentCommentUiTest.operationCommentAppearsInBothHistories(EquipmentCommentUiTest.java:300)
+-- failure 3 --
+[RETURNED: unit UI exact comment cell] 
+Expecting value to be true but was false
+at EquipmentCommentUiTest.operationCommentAppearsInBothHistories(EquipmentCommentUiTest.java:315)
+-- failure 4 --
+[RETURNED: unit UI comment after reload] 
+Expecting value to be true but was false
+at EquipmentCommentUiTest.operationCommentAppearsInBothHistories(EquipmentCommentUiTest.java:316)
+-- failure 5 --
+[RETURNED: operation-history UI exact comment cell] 
+Expecting value to be true but was false
+at EquipmentCommentUiTest.operationCommentAppearsInBothHistories(EquipmentCommentUiTest.java:317)
+-- failure 6 --
+[RETURNED: operation-history UI comment after reload] 
+Expecting value to be true but was false
+at EquipmentCommentUiTest.operationCommentAppearsInBothHistories(EquipmentCommentUiTest.java:318)]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[org.assertj.core.error.AssertJMultipleFailuresError: 
+Multiple Failures (6 failures)
+-- failure 1 --
+[RETURNED: unit API operation and exact comment] 
+Expecting all elements of:
+  [EquipmentHistoryResponse(dateTime=2026-10-29T08:35:50.557Z, equipment=SimpleEntityResponse(id=2599, name=eqcomment-545c9b05 dual-RETURNED, notes=null), storage=SimpleEntityResponse(id=6267, name=eqcomment-545c9b05-source-loc_1793262944361_T3, notes=null), operation=RETURNED, message=Основний засіб eqcomment-545c9b05 dual-RETURNED інв.номер INV-ce377cb2-857d-410e-af07-c22b7f239dc0 повернуто, invoiceNumber=null, invoiceDownloadUrl=null, comment=null)]
+to satisfy given requirements, but these elements did not:
+
+EquipmentHistoryResponse(dateTime=2026-10-29T08:35:50.557Z, equipment=SimpleEntityResponse(id=2599, name=eqcomment-545c9b05 dual-RETURNED, notes=null), storage=SimpleEntityResponse(id=6267, name=eqcomment-545c9b05-source-loc_1793262944361_T3, notes=null), operation=RETURNED, message=Основний засіб eqcomment-545c9b05 dual-RETURNED інв.номер INV-ce377cb2-857d-410e-af07-c22b7f239dc0 повернуто, invoiceNumber=null, invoiceDownloadUrl=null, comment=null)
+error: org.opentest4j.AssertionFailedError: 
+expected: "eqcomment-545c9b05 коментар RETURNED №29 ✓"
+ but was: null
+at com.erp.tests.ui.EquipmentCommentUiTest.lambda$operationCommentAppearsInBothHistories$3(EquipmentCommentUiTest.java:299)
+at com.erp.tests.ui.EquipmentCommentUiTest.operationCommentAppearsInBothHistories(EquipmentCommentUiTest.java:299)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)
+...(30 remaining lines not displayed - this can be changed with Assertions.setMaxStackTraceElementsDisplayed)
+at EquipmentCommentUiTest.operationCommentAppearsInBothHistories(EquipmentCommentUiTest.java:299)
+-- failure 2 --
+[RETURNED: operation-history API operation and exact comment] 
+Expected size: 1 but was: 0 in:
+[]
+at EquipmentCommentUiTest.operationCommentAppearsInBothHistories(EquipmentCommentUiTest.java:300)
+-- failure 3 --
+[RETURNED: unit UI exact comment cell] 
+Expecting value to be true but was false
+at EquipmentCommentUiTest.operationCommentAppearsInBothHistories(EquipmentCommentUiTest.java:315)
+-- failure 4 --
+[RETURNED: unit UI comment after reload] 
+Expecting value to be true but was false
+at EquipmentCommentUiTest.operationCommentAppearsInBothHistories(EquipmentCommentUiTest.java:316)
+-- failure 5 --
+[RETURNED: operation-history UI exact comment cell] 
+Expecting value to be true but was false
+at EquipmentCommentUiTest.operationCommentAppearsInBothHistories(EquipmentCommentUiTest.java:317)
+-- failure 6 --
+[RETURNED: operation-history UI comment after reload] 
+Expecting value to be true but was false
+at EquipmentCommentUiTest.operationCommentAppearsInBothHistories(EquipmentCommentUiTest.java:318)
+at com.erp.tests.ui.EquipmentCommentUiTest.operationCommentAppearsInBothHistories(EquipmentCommentUiTest.java:324)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)
+at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:686)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
+at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
+at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:992)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)
+at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)
+at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+at org.testng.TestRunner.privateRun(TestRunner.java:739)
+at org.testng.TestRunner.run(TestRunner.java:614)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+at org.testng.TestNG.runSuites(TestNG.java:1112)
+at org.testng.TestNG.run(TestNG.java:1079)
+at org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:155)
+at org.apache.maven.surefire.testng.TestNGDirectoryTestSuite.executeSingleClass(TestNGDirectoryTestSuite.java:102)
+at org.apache.maven.surefire.testng.TestNGDirectoryTestSuite.execute(TestNGDirectoryTestSuite.java:91)
+at org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:137)
+at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+]]>
+            </full-stacktrace>
+          </exception> <!-- org.assertj.core.error.AssertJMultipleFailuresError -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- operationCommentAppearsInBothHistories -->
+        <test-method is-config="true" signature="cleanupComments()[pri:0, instance:com.erp.tests.ui.EquipmentCommentUiTest@1f346ad2]" started-at="2026-10-29T10:36:02 EET" name="cleanupComments" finished-at="2026-10-29T10:36:12 EET" duration-ms="9604" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupComments -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.EquipmentCommentUiTest@1f346ad2]" started-at="2026-10-29T10:36:12 EET" name="uiTestTeardown" finished-at="2026-10-29T10:36:12 EET" duration-ms="9" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.EquipmentCommentUiTest@1f346ad2]" started-at="2026-10-29T10:36:12 EET" name="testTeardown" finished-at="2026-10-29T10:36:12 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.EquipmentCommentUiTest@1f346ad2]" started-at="2026-10-29T10:36:12 EET" name="testSetup" finished-at="2026-10-29T10:36:12 EET" duration-ms="165" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method is-config="true" signature="prepareComments()[pri:0, instance:com.erp.tests.ui.EquipmentCommentUiTest@1f346ad2]" started-at="2026-10-29T10:36:12 EET" name="prepareComments" finished-at="2026-10-29T10:36:15 EET" duration-ms="2730" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- prepareComments -->
+        <test-method signature="operationCommentAppearsInBothHistories(java.lang.String,java.lang.String)[pri:0, instance:com.erp.tests.ui.EquipmentCommentUiTest@1f346ad2]" started-at="2026-10-29T10:36:15 EET" name="operationCommentAppearsInBothHistories" data-provider="historyOperations" finished-at="2026-10-29T10:36:29 EET" duration-ms="14279" status="FAIL">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[BROKEN]]>
+              </value>
+            </param>
+            <param index="1">
+              <value>
+                <![CDATA[Пошкоджено]]>
+              </value>
+            </param>
+          </params>
+          <exception class="org.assertj.core.error.AssertJMultipleFailuresError">
+            <message>
+              <![CDATA[
+Multiple Failures (3 failures)
+-- failure 1 --
+[BROKEN: operation-history API operation and exact comment] 
+Expected size: 1 but was: 0 in:
+[]
+at EquipmentCommentUiTest.operationCommentAppearsInBothHistories(EquipmentCommentUiTest.java:300)
+-- failure 2 --
+[BROKEN: operation-history UI exact comment cell] 
+Expecting value to be true but was false
+at EquipmentCommentUiTest.operationCommentAppearsInBothHistories(EquipmentCommentUiTest.java:317)
+-- failure 3 --
+[BROKEN: operation-history UI comment after reload] 
+Expecting value to be true but was false
+at EquipmentCommentUiTest.operationCommentAppearsInBothHistories(EquipmentCommentUiTest.java:318)]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[org.assertj.core.error.AssertJMultipleFailuresError: 
+Multiple Failures (3 failures)
+-- failure 1 --
+[BROKEN: operation-history API operation and exact comment] 
+Expected size: 1 but was: 0 in:
+[]
+at EquipmentCommentUiTest.operationCommentAppearsInBothHistories(EquipmentCommentUiTest.java:300)
+-- failure 2 --
+[BROKEN: operation-history UI exact comment cell] 
+Expecting value to be true but was false
+at EquipmentCommentUiTest.operationCommentAppearsInBothHistories(EquipmentCommentUiTest.java:317)
+-- failure 3 --
+[BROKEN: operation-history UI comment after reload] 
+Expecting value to be true but was false
+at EquipmentCommentUiTest.operationCommentAppearsInBothHistories(EquipmentCommentUiTest.java:318)
+at com.erp.tests.ui.EquipmentCommentUiTest.operationCommentAppearsInBothHistories(EquipmentCommentUiTest.java:324)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)
+at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:686)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
+at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
+at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:992)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)
+at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)
+at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+at org.testng.TestRunner.privateRun(TestRunner.java:739)
+at org.testng.TestRunner.run(TestRunner.java:614)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+at org.testng.TestNG.runSuites(TestNG.java:1112)
+at org.testng.TestNG.run(TestNG.java:1079)
+at org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:155)
+at org.apache.maven.surefire.testng.TestNGDirectoryTestSuite.executeSingleClass(TestNGDirectoryTestSuite.java:102)
+at org.apache.maven.surefire.testng.TestNGDirectoryTestSuite.execute(TestNGDirectoryTestSuite.java:91)
+at org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:137)
+at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+]]>
+            </full-stacktrace>
+          </exception> <!-- org.assertj.core.error.AssertJMultipleFailuresError -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- operationCommentAppearsInBothHistories -->
+        <test-method is-config="true" signature="cleanupComments()[pri:0, instance:com.erp.tests.ui.EquipmentCommentUiTest@1f346ad2]" started-at="2026-10-29T10:36:29 EET" name="cleanupComments" finished-at="2026-10-29T10:36:43 EET" duration-ms="13939" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupComments -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.EquipmentCommentUiTest@1f346ad2]" started-at="2026-10-29T10:36:43 EET" name="uiTestTeardown" finished-at="2026-10-29T10:36:43 EET" duration-ms="76" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.EquipmentCommentUiTest@1f346ad2]" started-at="2026-10-29T10:36:43 EET" name="testTeardown" finished-at="2026-10-29T10:36:43 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.EquipmentCommentUiTest@1f346ad2]" started-at="2026-10-29T10:36:43 EET" name="testSetup" finished-at="2026-10-29T10:36:43 EET" duration-ms="371" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method is-config="true" signature="prepareComments()[pri:0, instance:com.erp.tests.ui.EquipmentCommentUiTest@1f346ad2]" started-at="2026-10-29T10:36:43 EET" name="prepareComments" finished-at="2026-10-29T10:36:47 EET" duration-ms="3882" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- prepareComments -->
+        <test-method signature="operationCommentAppearsInBothHistories(java.lang.String,java.lang.String)[pri:0, instance:com.erp.tests.ui.EquipmentCommentUiTest@1f346ad2]" started-at="2026-10-29T10:36:47 EET" name="operationCommentAppearsInBothHistories" data-provider="historyOperations" finished-at="2026-10-29T10:37:05 EET" duration-ms="17590" status="FAIL">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[REPAIRED]]>
+              </value>
+            </param>
+            <param index="1">
+              <value>
+                <![CDATA[Відремонтовано]]>
+              </value>
+            </param>
+          </params>
+          <exception class="org.assertj.core.error.AssertJMultipleFailuresError">
+            <message>
+              <![CDATA[
+Multiple Failures (3 failures)
+-- failure 1 --
+[REPAIRED: operation-history API operation and exact comment] 
+Expected size: 1 but was: 0 in:
+[]
+at EquipmentCommentUiTest.operationCommentAppearsInBothHistories(EquipmentCommentUiTest.java:300)
+-- failure 2 --
+[REPAIRED: operation-history UI exact comment cell] 
+Expecting value to be true but was false
+at EquipmentCommentUiTest.operationCommentAppearsInBothHistories(EquipmentCommentUiTest.java:317)
+-- failure 3 --
+[REPAIRED: operation-history UI comment after reload] 
+Expecting value to be true but was false
+at EquipmentCommentUiTest.operationCommentAppearsInBothHistories(EquipmentCommentUiTest.java:318)]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[org.assertj.core.error.AssertJMultipleFailuresError: 
+Multiple Failures (3 failures)
+-- failure 1 --
+[REPAIRED: operation-history API operation and exact comment] 
+Expected size: 1 but was: 0 in:
+[]
+at EquipmentCommentUiTest.operationCommentAppearsInBothHistories(EquipmentCommentUiTest.java:300)
+-- failure 2 --
+[REPAIRED: operation-history UI exact comment cell] 
+Expecting value to be true but was false
+at EquipmentCommentUiTest.operationCommentAppearsInBothHistories(EquipmentCommentUiTest.java:317)
+-- failure 3 --
+[REPAIRED: operation-history UI comment after reload] 
+Expecting value to be true but was false
+at EquipmentCommentUiTest.operationCommentAppearsInBothHistories(EquipmentCommentUiTest.java:318)
+at com.erp.tests.ui.EquipmentCommentUiTest.operationCommentAppearsInBothHistories(EquipmentCommentUiTest.java:324)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)
+at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:686)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
+at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
+at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:992)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)
+at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)
+at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+at org.testng.TestRunner.privateRun(TestRunner.java:739)
+at org.testng.TestRunner.run(TestRunner.java:614)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+at org.testng.TestNG.runSuites(TestNG.java:1112)
+at org.testng.TestNG.run(TestNG.java:1079)
+at org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:155)
+at org.apache.maven.surefire.testng.TestNGDirectoryTestSuite.executeSingleClass(TestNGDirectoryTestSuite.java:102)
+at org.apache.maven.surefire.testng.TestNGDirectoryTestSuite.execute(TestNGDirectoryTestSuite.java:91)
+at org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:137)
+at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+]]>
+            </full-stacktrace>
+          </exception> <!-- org.assertj.core.error.AssertJMultipleFailuresError -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- operationCommentAppearsInBothHistories -->
+        <test-method is-config="true" signature="cleanupComments()[pri:0, instance:com.erp.tests.ui.EquipmentCommentUiTest@1f346ad2]" started-at="2026-10-29T10:37:05 EET" name="cleanupComments" finished-at="2026-10-29T10:37:15 EET" duration-ms="9884" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupComments -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.EquipmentCommentUiTest@1f346ad2]" started-at="2026-10-29T10:37:15 EET" name="uiTestTeardown" finished-at="2026-10-29T10:37:15 EET" duration-ms="7" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.EquipmentCommentUiTest@1f346ad2]" started-at="2026-10-29T10:37:15 EET" name="testTeardown" finished-at="2026-10-29T10:37:15 EET" duration-ms="3" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.EquipmentCommentUiTest@1f346ad2]" started-at="2026-10-29T10:37:15 EET" name="testSetup" finished-at="2026-10-29T10:37:15 EET" duration-ms="109" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method is-config="true" signature="prepareComments()[pri:0, instance:com.erp.tests.ui.EquipmentCommentUiTest@1f346ad2]" started-at="2026-10-29T10:37:15 EET" name="prepareComments" finished-at="2026-10-29T10:37:18 EET" duration-ms="2740" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- prepareComments -->
+        <test-method signature="operationCommentAppearsInBothHistories(java.lang.String,java.lang.String)[pri:0, instance:com.erp.tests.ui.EquipmentCommentUiTest@1f346ad2]" started-at="2026-10-29T10:37:18 EET" name="operationCommentAppearsInBothHistories" data-provider="historyOperations" finished-at="2026-10-29T10:37:32 EET" duration-ms="14481" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[RESTORED]]>
+              </value>
+            </param>
+            <param index="1">
+              <value>
+                <![CDATA[Додано]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- operationCommentAppearsInBothHistories -->
+        <test-method is-config="true" signature="cleanupComments()[pri:0, instance:com.erp.tests.ui.EquipmentCommentUiTest@1f346ad2]" started-at="2026-10-29T10:37:32 EET" name="cleanupComments" finished-at="2026-10-29T10:37:44 EET" duration-ms="11061" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupComments -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.EquipmentCommentUiTest@1f346ad2]" started-at="2026-10-29T10:37:44 EET" name="uiTestTeardown" finished-at="2026-10-29T10:37:44 EET" duration-ms="8" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.EquipmentCommentUiTest@1f346ad2]" started-at="2026-10-29T10:37:44 EET" name="testTeardown" finished-at="2026-10-29T10:37:44 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.EquipmentCommentUiTest@1f346ad2]" started-at="2026-10-29T10:37:44 EET" name="testSetup" finished-at="2026-10-29T10:37:44 EET" duration-ms="143" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method is-config="true" signature="prepareComments()[pri:0, instance:com.erp.tests.ui.EquipmentCommentUiTest@1f346ad2]" started-at="2026-10-29T10:37:44 EET" name="prepareComments" finished-at="2026-10-29T10:37:47 EET" duration-ms="3002" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- prepareComments -->
+        <test-method signature="operationCommentAppearsInBothHistories(java.lang.String,java.lang.String)[pri:0, instance:com.erp.tests.ui.EquipmentCommentUiTest@1f346ad2]" started-at="2026-10-29T10:37:47 EET" name="operationCommentAppearsInBothHistories" data-provider="historyOperations" finished-at="2026-10-29T10:38:02 EET" duration-ms="15182" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[SENT]]>
+              </value>
+            </param>
+            <param index="1">
+              <value>
+                <![CDATA[Відправлено]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- operationCommentAppearsInBothHistories -->
+        <test-method is-config="true" signature="cleanupComments()[pri:0, instance:com.erp.tests.ui.EquipmentCommentUiTest@1f346ad2]" started-at="2026-10-29T10:38:02 EET" name="cleanupComments" finished-at="2026-10-29T10:38:11 EET" duration-ms="8945" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupComments -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.EquipmentCommentUiTest@1f346ad2]" started-at="2026-10-29T10:38:11 EET" name="uiTestTeardown" finished-at="2026-10-29T10:38:11 EET" duration-ms="5" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.EquipmentCommentUiTest@1f346ad2]" started-at="2026-10-29T10:38:11 EET" name="testTeardown" finished-at="2026-10-29T10:38:11 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.EquipmentCommentUiTest@1f346ad2]" started-at="2026-10-29T10:38:11 EET" name="testSetup" finished-at="2026-10-29T10:38:11 EET" duration-ms="106" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method is-config="true" signature="prepareComments()[pri:0, instance:com.erp.tests.ui.EquipmentCommentUiTest@1f346ad2]" started-at="2026-10-29T10:38:11 EET" name="prepareComments" finished-at="2026-10-29T10:38:14 EET" duration-ms="2416" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- prepareComments -->
+        <test-method signature="operationCommentAppearsInBothHistories(java.lang.String,java.lang.String)[pri:0, instance:com.erp.tests.ui.EquipmentCommentUiTest@1f346ad2]" started-at="2026-10-29T10:38:14 EET" name="operationCommentAppearsInBothHistories" data-provider="historyOperations" finished-at="2026-10-29T10:38:42 EET" duration-ms="28833" status="FAIL">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[RECEIVED]]>
+              </value>
+            </param>
+            <param index="1">
+              <value>
+                <![CDATA[Отримано]]>
+              </value>
+            </param>
+          </params>
+          <exception class="org.assertj.core.error.AssertJMultipleFailuresError">
+            <message>
+              <![CDATA[
+Multiple Failures (7 failures)
+-- failure 1 --
+[RECEIVED: unit API operation and exact comment] 
+Expected size: 1 but was: 0 in:
+[]
+at EquipmentCommentUiTest.operationCommentAppearsInBothHistories(EquipmentCommentUiTest.java:298)
+-- failure 2 --
+[RECEIVED: operation-history API operation and exact comment] 
+Expecting all elements of:
+  [EquipmentHistoryResponse(dateTime=2026-10-29T08:38:18.243466Z, equipment=SimpleEntityResponse(id=2609, name=eqcomment-d8b8cc37 dual-RECEIVED, notes=null), storage=SimpleEntityResponse(id=6288, name=eqcomment-d8b8cc37-target-loc_1793263092296_T3, notes=null), operation=RECEIVED, message=Основний засіб eqcomment-d8b8cc37 dual-RECEIVED інв.номер INV-608f17e6-c652-4c80-83e3-2edbd7933429 отримано з локації eqcomment-d8b8cc37-source-loc_1793263091969_T3, invoiceNumber=62871, invoiceDownloadUrl=/invoice/27195?senderId=6287&receiverId=6288, comment=eqcomment-d8b8cc37 попередня операція)]
+to satisfy given requirements, but these elements did not:
+
+EquipmentHistoryResponse(dateTime=2026-10-29T08:38:18.243466Z, equipment=SimpleEntityResponse(id=2609, name=eqcomment-d8b8cc37 dual-RECEIVED, notes=null), storage=SimpleEntityResponse(id=6288, name=eqcomment-d8b8cc37-target-loc_1793263092296_T3, notes=null), operation=RECEIVED, message=Основний засіб eqcomment-d8b8cc37 dual-RECEIVED інв.номер INV-608f17e6-c652-4c80-83e3-2edbd7933429 отримано з локації eqcomment-d8b8cc37-source-loc_1793263091969_T3, invoiceNumber=62871, invoiceDownloadUrl=/invoice/27195?senderId=6287&receiverId=6288, comment=eqcomment-d8b8cc37 попередня операція)
+error: org.opentest4j.AssertionFailedError: 
+expected: "eqcomment-d8b8cc37 коментар RECEIVED №29 ✓"
+ but was: "eqcomment-d8b8cc37 попередня операція"
+at com.erp.tests.ui.EquipmentCommentUiTest.lambda$operationCommentAppearsInBothHistories$4(EquipmentCommentUiTest.java:301)
+at com.erp.tests.ui.EquipmentCommentUiTest.operationCommentAppearsInBothHistories(EquipmentCommentUiTest.java:301)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)
+...(30 remaining lines not displayed - this can be changed with Assertions.setMaxStackTraceElementsDisplayed)
+at EquipmentCommentUiTest.operationCommentAppearsInBothHistories(EquipmentCommentUiTest.java:301)
+-- failure 3 --
+[Previous operation unchanged: SENT] 
+Expecting any element of:
+  [EquipmentHistoryResponse(dateTime=2026-10-29T08:38:16.902089Z, equipment=SimpleEntityResponse(id=2609, name=eqcomment-d8b8cc37 dual-RECEIVED, notes=null), storage=SimpleEntityResponse(id=6287, name=eqcomment-d8b8cc37-source-loc_1793263091969_T3, notes=null), operation=SENT, message=Основний засіб eqcomment-d8b8cc37 dual-RECEIVED інв.номер INV-608f17e6-c652-4c80-83e3-2edbd7933429 відправлено на локацію eqcomment-d8b8cc37-target-loc_1793263092296_T3, invoiceNumber=62871, invoiceDownloadUrl=/invoice/27195?senderId=6287&receiverId=6288, comment=eqcomment-d8b8cc37 попередня операція),
+    EquipmentHistoryResponse(dateTime=2026-10-29T08:38:16.052Z, equipment=SimpleEntityResponse(id=2609, name=eqcomment-d8b8cc37 dual-RECEIVED, notes=null), storage=SimpleEntityResponse(id=6287, name=eqcomment-d8b8cc37-source-loc_1793263091969_T3, notes=null), operation=ADDED, message=Додано основний засіб eqcomment-d8b8cc37 dual-RECEIVED, інв.номер INV-608f17e6-c652-4c80-83e3-2edbd7933429, invoiceNumber=null, invoiceDownloadUrl=null, comment=null)]
+to satisfy the given assertions requirements but none did:
+
+EquipmentHistoryResponse(dateTime=2026-10-29T08:38:16.902089Z, equipment=SimpleEntityResponse(id=2609, name=eqcomment-d8b8cc37 dual-RECEIVED, notes=null), storage=SimpleEntityResponse(id=6287, name=eqcomment-d8b8cc37-source-loc_1793263091969_T3, notes=null), operation=SENT, message=Основний засіб eqcomment-d8b8cc37 dual-RECEIVED інв.номер INV-608f17e6-c652-4c80-83e3-2edbd7933429 відправлено на локацію eqcomment-d8b8cc37-target-loc_1793263092296_T3, invoiceNumber=62871, invoiceDownloadUrl=/invoice/27195?senderId=6287&receiverId=6288, comment=eqcomment-d8b8cc37 попередня операція)
+error: java.lang.AssertionError: 
+Expecting actual:
+  EquipmentHistoryResponse(dateTime=2026-10-29T08:38:16.902089Z, equipment=SimpleEntityResponse(id=2609, name=eqcomment-d8b8cc37 dual-RECEIVED, notes=null), storage=SimpleEntityResponse(id=6287, name=eqcomment-d8b8cc37-source-loc_1793263091969_T3, notes=null), operation=SENT, message=Основний засіб eqcomment-d8b8cc37 dual-RECEIVED інв.номер INV-608f17e6-c652-4c80-83e3-2edbd7933429 відправлено на локацію eqcomment-d8b8cc37-target-loc_1793263092296_T3, invoiceNumber=62871, invoiceDownloadUrl=/invoice/27195?senderId=6287&receiverId=6288, comment=eqcomment-d8b8cc37 попередня операція)
+to be equal to:
+  EquipmentHistoryResponse(dateTime=2026-10-29T08:38:16.902089Z, equipment=SimpleEntityResponse(id=2609, name=eqcomment-d8b8cc37 dual-RECEIVED, notes=null), storage=SimpleEntityResponse(id=6287, name=eqcomment-d8b8cc37-source-loc_1793263091969_T3, notes=null), operation=SENT, message=Основний засіб eqcomment-d8b8cc37 dual-RECEIVED інв.номер INV-608f17e6-c652-4c80-83e3-2edbd7933429 відправлено на локацію eqcomment-d8b8cc37-target-loc_1793263092296_T3, invoiceNumber=null, invoiceDownloadUrl=/invoice/27195?senderId=6287&receiverId=6288, comment=eqcomment-d8b8cc37 попередня операція)
+when recursively comparing field by field, but found the following difference:
+
+field/property 'invoiceNumber' differ:
+- actual value  : "62871"
+- expected value: null
+
+The recursive comparison was performed with this configuration:
+- no equals methods were used in the comparison EXCEPT for java JDK types since introspecting JDK types is forbidden in java 17+ (use withEqualsForType to register a specific way to compare a JDK type if you need it)
+- these types were compared with the following comparators:
+  - java.lang.Double -> DoubleComparator[precision=1.0E-15]
+  - java.lang.Float -> FloatComparator[precision=1.0E-6]
+  - java.nio.file.Path -> lexicographic comparator (Path natural order)
+- actual and expected objects and their fields were compared field by field recursively even if they were not of the same type, this allows for example to compare a Person to a PersonDto (call strictTypeChecking(true) to change that behavior).
+- the introspection strategy used was: DefaultRecursiveComparisonIntrospectionStrategy
+
+at com.erp.tests.ui.EquipmentCommentUiTest.lambda$operationCommentAppearsInBothHistories$5(EquipmentCommentUiTest.java:303)
+at com.erp.tests.ui.EquipmentCommentUiTest.operationCommentAppearsInBothHistories(EquipmentCommentUiTest.java:303)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)
+...(30 remaining lines not displayed - this can be changed with Assertions.setMaxStackTraceElementsDisplayed)
+
+EquipmentHistoryResponse(dateTime=2026-10-29T08:38:16.052Z, equipment=SimpleEntityResponse(id=2609, name=eqcomment-d8b8cc37 dual-RECEIVED, notes=null), storage=SimpleEntityResponse(id=6287, name=eqcomment-d8b8cc37-source-loc_1793263091969_T3, notes=null), operation=ADDED, message=Додано основний засіб eqcomment-d8b8cc37 dual-RECEIVED, інв.номер INV-608f17e6-c652-4c80-83e3-2edbd7933429, invoiceNumber=null, invoiceDownloadUrl=null, comment=null)
+error: java.lang.AssertionError: 
+Expecting actual:
+  EquipmentHistoryResponse(dateTime=2026-10-29T08:38:16.052Z, equipment=SimpleEntityResponse(id=2609, name=eqcomment-d8b8cc37 dual-RECEIVED, notes=null), storage=SimpleEntityResponse(id=6287, name=eqcomment-d8b8cc37-source-loc_1793263091969_T3, notes=null), operation=ADDED, message=Додано основний засіб eqcomment-d8b8cc37 dual-RECEIVED, інв.номер INV-608f17e6-c652-4c80-83e3-2edbd7933429, invoiceNumber=null, invoiceDownloadUrl=null, comment=null)
+to be equal to:
+  EquipmentHistoryResponse(dateTime=2026-10-29T08:38:16.902089Z, equipment=SimpleEntityResponse(id=2609, name=eqcomment-d8b8cc37 dual-RECEIVED, notes=null), storage=SimpleEntityResponse(id=6287, name=eqcomment-d8b8cc37-source-loc_1793263091969_T3, notes=null), operation=SENT, message=Основний засіб eqcomment-d8b8cc37 dual-RECEIVED інв.номер INV-608f17e6-c652-4c80-83e3-2edbd7933429 відправлено на локацію eqcomment-d8b8cc37-target-loc_1793263092296_T3, invoiceNumber=null, invoiceDownloadUrl=/invoice/27195?senderId=6287&receiverId=6288, comment=eqcomment-d8b8cc37 попередня операція)
+when recursively comparing field by field, but found the following 5 differences:
+
+field/property 'comment' differ:
+- actual value  : null
+- expected value: "eqcomment-d8b8cc37 попередня операція"
+
+field/property 'dateTime' differ:
+- actual value  : 2026-10-29T08:38:16.052Z
+- expected value: 2026-10-29T08:38:16.902089Z
+Compared objects have java types and were thus compared with equals method
+
+field/property 'invoiceDownloadUrl' differ:
+- actual value  : null
+- expected value: "/invoice/27195?senderId=6287&receiverId=6288"
+
+field/property 'message' differ:
+- actual value  : "Додано основний засіб eqcomment-d8b8cc37 dual-RECEIVED, інв.номер INV-608f17e6-c652-4c80-83e3-2edbd7933429"
+- expected value: "Основний засіб eqcomment-d8b8cc37 dual-RECEIVED інв.номер INV-608f17e6-c652-4c80-83e3-2edbd7933429 відправлено на локацію eqcomment-d8b8cc37-target-loc_1793263092296_T3"
+Compared objects have java types and were thus compared with equals method
+
+field/property 'operation' differ:
+- actual value  : "ADDED"
+- expected value: "SENT"
+Compared objects have java types and were thus compared with equals method
+
+The recursive comparison was performed with this configuration:
+- no equals methods were used in the comparison EXCEPT for java JDK types since introspecting JDK types is forbidden in java 17+ (use withEqualsForType to register a specific way to compare a JDK type if you need it)
+- these types were compared with the following comparators:
+  - java.lang.Double -> DoubleComparator[precision=1.0E-15]
+  - java.lang.Float -> FloatComparator[precision=1.0E-6]
+  - java.nio.file.Path -> lexicographic comparator (Path natural order)
+- actual and expected objects and their fields were compared field by field recursively even if they were not of the same type, this allows for example to compare a Person to a PersonDto (call strictTypeChecking(true) to change that behavior).
+- the introspection strategy used was: DefaultRecursiveComparisonIntrospectionStrategy
+
+at com.erp.tests.ui.EquipmentCommentUiTest.lambda$operationCommentAppearsInBothHistories$5(EquipmentCommentUiTest.java:303)
+at com.erp.tests.ui.EquipmentCommentUiTest.operationCommentAppearsInBothHistories(EquipmentCommentUiTest.java:303)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)
+...(30 remaining lines not displayed - this can be changed with Assertions.setMaxStackTraceElementsDisplayed)
+at EquipmentCommentUiTest.operationCommentAppearsInBothHistories(EquipmentCommentUiTest.java:303)
+-- failure 4 --
+[RECEIVED: unit UI exact comment cell] 
+Expecting value to be true but was false
+at EquipmentCommentUiTest.operationCommentAppearsInBothHistories(EquipmentCommentUiTest.java:315)
+-- failure 5 --
+[RECEIVED: unit UI comment after reload] 
+Expecting value to be true but was false
+at EquipmentCommentUiTest.operationCommentAppearsInBothHistories(EquipmentCommentUiTest.java:316)
+-- failure 6 --
+[RECEIVED: operation-history UI exact comment cell] 
+Expecting value to be true but was false
+at EquipmentCommentUiTest.operationCommentAppearsInBothHistories(EquipmentCommentUiTest.java:317)
+-- failure 7 --
+[RECEIVED: operation-history UI comment after reload] 
+Expecting value to be true but was false
+at EquipmentCommentUiTest.operationCommentAppearsInBothHistories(EquipmentCommentUiTest.java:318)]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[org.assertj.core.error.AssertJMultipleFailuresError: 
+Multiple Failures (7 failures)
+-- failure 1 --
+[RECEIVED: unit API operation and exact comment] 
+Expected size: 1 but was: 0 in:
+[]
+at EquipmentCommentUiTest.operationCommentAppearsInBothHistories(EquipmentCommentUiTest.java:298)
+-- failure 2 --
+[RECEIVED: operation-history API operation and exact comment] 
+Expecting all elements of:
+  [EquipmentHistoryResponse(dateTime=2026-10-29T08:38:18.243466Z, equipment=SimpleEntityResponse(id=2609, name=eqcomment-d8b8cc37 dual-RECEIVED, notes=null), storage=SimpleEntityResponse(id=6288, name=eqcomment-d8b8cc37-target-loc_1793263092296_T3, notes=null), operation=RECEIVED, message=Основний засіб eqcomment-d8b8cc37 dual-RECEIVED інв.номер INV-608f17e6-c652-4c80-83e3-2edbd7933429 отримано з локації eqcomment-d8b8cc37-source-loc_1793263091969_T3, invoiceNumber=62871, invoiceDownloadUrl=/invoice/27195?senderId=6287&receiverId=6288, comment=eqcomment-d8b8cc37 попередня операція)]
+to satisfy given requirements, but these elements did not:
+
+EquipmentHistoryResponse(dateTime=2026-10-29T08:38:18.243466Z, equipment=SimpleEntityResponse(id=2609, name=eqcomment-d8b8cc37 dual-RECEIVED, notes=null), storage=SimpleEntityResponse(id=6288, name=eqcomment-d8b8cc37-target-loc_1793263092296_T3, notes=null), operation=RECEIVED, message=Основний засіб eqcomment-d8b8cc37 dual-RECEIVED інв.номер INV-608f17e6-c652-4c80-83e3-2edbd7933429 отримано з локації eqcomment-d8b8cc37-source-loc_1793263091969_T3, invoiceNumber=62871, invoiceDownloadUrl=/invoice/27195?senderId=6287&receiverId=6288, comment=eqcomment-d8b8cc37 попередня операція)
+error: org.opentest4j.AssertionFailedError: 
+expected: "eqcomment-d8b8cc37 коментар RECEIVED №29 ✓"
+ but was: "eqcomment-d8b8cc37 попередня операція"
+at com.erp.tests.ui.EquipmentCommentUiTest.lambda$operationCommentAppearsInBothHistories$4(EquipmentCommentUiTest.java:301)
+at com.erp.tests.ui.EquipmentCommentUiTest.operationCommentAppearsInBothHistories(EquipmentCommentUiTest.java:301)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)
+...(30 remaining lines not displayed - this can be changed with Assertions.setMaxStackTraceElementsDisplayed)
+at EquipmentCommentUiTest.operationCommentAppearsInBothHistories(EquipmentCommentUiTest.java:301)
+-- failure 3 --
+[Previous operation unchanged: SENT] 
+Expecting any element of:
+  [EquipmentHistoryResponse(dateTime=2026-10-29T08:38:16.902089Z, equipment=SimpleEntityResponse(id=2609, name=eqcomment-d8b8cc37 dual-RECEIVED, notes=null), storage=SimpleEntityResponse(id=6287, name=eqcomment-d8b8cc37-source-loc_1793263091969_T3, notes=null), operation=SENT, message=Основний засіб eqcomment-d8b8cc37 dual-RECEIVED інв.номер INV-608f17e6-c652-4c80-83e3-2edbd7933429 відправлено на локацію eqcomment-d8b8cc37-target-loc_1793263092296_T3, invoiceNumber=62871, invoiceDownloadUrl=/invoice/27195?senderId=6287&receiverId=6288, comment=eqcomment-d8b8cc37 попередня операція),
+    EquipmentHistoryResponse(dateTime=2026-10-29T08:38:16.052Z, equipment=SimpleEntityResponse(id=2609, name=eqcomment-d8b8cc37 dual-RECEIVED, notes=null), storage=SimpleEntityResponse(id=6287, name=eqcomment-d8b8cc37-source-loc_1793263091969_T3, notes=null), operation=ADDED, message=Додано основний засіб eqcomment-d8b8cc37 dual-RECEIVED, інв.номер INV-608f17e6-c652-4c80-83e3-2edbd7933429, invoiceNumber=null, invoiceDownloadUrl=null, comment=null)]
+to satisfy the given assertions requirements but none did:
+
+EquipmentHistoryResponse(dateTime=2026-10-29T08:38:16.902089Z, equipment=SimpleEntityResponse(id=2609, name=eqcomment-d8b8cc37 dual-RECEIVED, notes=null), storage=SimpleEntityResponse(id=6287, name=eqcomment-d8b8cc37-source-loc_1793263091969_T3, notes=null), operation=SENT, message=Основний засіб eqcomment-d8b8cc37 dual-RECEIVED інв.номер INV-608f17e6-c652-4c80-83e3-2edbd7933429 відправлено на локацію eqcomment-d8b8cc37-target-loc_1793263092296_T3, invoiceNumber=62871, invoiceDownloadUrl=/invoice/27195?senderId=6287&receiverId=6288, comment=eqcomment-d8b8cc37 попередня операція)
+error: java.lang.AssertionError: 
+Expecting actual:
+  EquipmentHistoryResponse(dateTime=2026-10-29T08:38:16.902089Z, equipment=SimpleEntityResponse(id=2609, name=eqcomment-d8b8cc37 dual-RECEIVED, notes=null), storage=SimpleEntityResponse(id=6287, name=eqcomment-d8b8cc37-source-loc_1793263091969_T3, notes=null), operation=SENT, message=Основний засіб eqcomment-d8b8cc37 dual-RECEIVED інв.номер INV-608f17e6-c652-4c80-83e3-2edbd7933429 відправлено на локацію eqcomment-d8b8cc37-target-loc_1793263092296_T3, invoiceNumber=62871, invoiceDownloadUrl=/invoice/27195?senderId=6287&receiverId=6288, comment=eqcomment-d8b8cc37 попередня операція)
+to be equal to:
+  EquipmentHistoryResponse(dateTime=2026-10-29T08:38:16.902089Z, equipment=SimpleEntityResponse(id=2609, name=eqcomment-d8b8cc37 dual-RECEIVED, notes=null), storage=SimpleEntityResponse(id=6287, name=eqcomment-d8b8cc37-source-loc_1793263091969_T3, notes=null), operation=SENT, message=Основний засіб eqcomment-d8b8cc37 dual-RECEIVED інв.номер INV-608f17e6-c652-4c80-83e3-2edbd7933429 відправлено на локацію eqcomment-d8b8cc37-target-loc_1793263092296_T3, invoiceNumber=null, invoiceDownloadUrl=/invoice/27195?senderId=6287&receiverId=6288, comment=eqcomment-d8b8cc37 попередня операція)
+when recursively comparing field by field, but found the following difference:
+
+field/property 'invoiceNumber' differ:
+- actual value  : "62871"
+- expected value: null
+
+The recursive comparison was performed with this configuration:
+- no equals methods were used in the comparison EXCEPT for java JDK types since introspecting JDK types is forbidden in java 17+ (use withEqualsForType to register a specific way to compare a JDK type if you need it)
+- these types were compared with the following comparators:
+  - java.lang.Double -> DoubleComparator[precision=1.0E-15]
+  - java.lang.Float -> FloatComparator[precision=1.0E-6]
+  - java.nio.file.Path -> lexicographic comparator (Path natural order)
+- actual and expected objects and their fields were compared field by field recursively even if they were not of the same type, this allows for example to compare a Person to a PersonDto (call strictTypeChecking(true) to change that behavior).
+- the introspection strategy used was: DefaultRecursiveComparisonIntrospectionStrategy
+
+at com.erp.tests.ui.EquipmentCommentUiTest.lambda$operationCommentAppearsInBothHistories$5(EquipmentCommentUiTest.java:303)
+at com.erp.tests.ui.EquipmentCommentUiTest.operationCommentAppearsInBothHistories(EquipmentCommentUiTest.java:303)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)
+...(30 remaining lines not displayed - this can be changed with Assertions.setMaxStackTraceElementsDisplayed)
+
+EquipmentHistoryResponse(dateTime=2026-10-29T08:38:16.052Z, equipment=SimpleEntityResponse(id=2609, name=eqcomment-d8b8cc37 dual-RECEIVED, notes=null), storage=SimpleEntityResponse(id=6287, name=eqcomment-d8b8cc37-source-loc_1793263091969_T3, notes=null), operation=ADDED, message=Додано основний засіб eqcomment-d8b8cc37 dual-RECEIVED, інв.номер INV-608f17e6-c652-4c80-83e3-2edbd7933429, invoiceNumber=null, invoiceDownloadUrl=null, comment=null)
+error: java.lang.AssertionError: 
+Expecting actual:
+  EquipmentHistoryResponse(dateTime=2026-10-29T08:38:16.052Z, equipment=SimpleEntityResponse(id=2609, name=eqcomment-d8b8cc37 dual-RECEIVED, notes=null), storage=SimpleEntityResponse(id=6287, name=eqcomment-d8b8cc37-source-loc_1793263091969_T3, notes=null), operation=ADDED, message=Додано основний засіб eqcomment-d8b8cc37 dual-RECEIVED, інв.номер INV-608f17e6-c652-4c80-83e3-2edbd7933429, invoiceNumber=null, invoiceDownloadUrl=null, comment=null)
+to be equal to:
+  EquipmentHistoryResponse(dateTime=2026-10-29T08:38:16.902089Z, equipment=SimpleEntityResponse(id=2609, name=eqcomment-d8b8cc37 dual-RECEIVED, notes=null), storage=SimpleEntityResponse(id=6287, name=eqcomment-d8b8cc37-source-loc_1793263091969_T3, notes=null), operation=SENT, message=Основний засіб eqcomment-d8b8cc37 dual-RECEIVED інв.номер INV-608f17e6-c652-4c80-83e3-2edbd7933429 відправлено на локацію eqcomment-d8b8cc37-target-loc_1793263092296_T3, invoiceNumber=null, invoiceDownloadUrl=/invoice/27195?senderId=6287&receiverId=6288, comment=eqcomment-d8b8cc37 попередня операція)
+when recursively comparing field by field, but found the following 5 differences:
+
+field/property 'comment' differ:
+- actual value  : null
+- expected value: "eqcomment-d8b8cc37 попередня операція"
+
+field/property 'dateTime' differ:
+- actual value  : 2026-10-29T08:38:16.052Z
+- expected value: 2026-10-29T08:38:16.902089Z
+Compared objects have java types and were thus compared with equals method
+
+field/property 'invoiceDownloadUrl' differ:
+- actual value  : null
+- expected value: "/invoice/27195?senderId=6287&receiverId=6288"
+
+field/property 'message' differ:
+- actual value  : "Додано основний засіб eqcomment-d8b8cc37 dual-RECEIVED, інв.номер INV-608f17e6-c652-4c80-83e3-2edbd7933429"
+- expected value: "Основний засіб eqcomment-d8b8cc37 dual-RECEIVED інв.номер INV-608f17e6-c652-4c80-83e3-2edbd7933429 відправлено на локацію eqcomment-d8b8cc37-target-loc_1793263092296_T3"
+Compared objects have java types and were thus compared with equals method
+
+field/property 'operation' differ:
+- actual value  : "ADDED"
+- expected value: "SENT"
+Compared objects have java types and were thus compared with equals method
+
+The recursive comparison was performed with this configuration:
+- no equals methods were used in the comparison EXCEPT for java JDK types since introspecting JDK types is forbidden in java 17+ (use withEqualsForType to register a specific way to compare a JDK type if you need it)
+- these types were compared with the following comparators:
+  - java.lang.Double -> DoubleComparator[precision=1.0E-15]
+  - java.lang.Float -> FloatComparator[precision=1.0E-6]
+  - java.nio.file.Path -> lexicographic comparator (Path natural order)
+- actual and expected objects and their fields were compared field by field recursively even if they were not of the same type, this allows for example to compare a Person to a PersonDto (call strictTypeChecking(true) to change that behavior).
+- the introspection strategy used was: DefaultRecursiveComparisonIntrospectionStrategy
+
+at com.erp.tests.ui.EquipmentCommentUiTest.lambda$operationCommentAppearsInBothHistories$5(EquipmentCommentUiTest.java:303)
+at com.erp.tests.ui.EquipmentCommentUiTest.operationCommentAppearsInBothHistories(EquipmentCommentUiTest.java:303)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)
+...(30 remaining lines not displayed - this can be changed with Assertions.setMaxStackTraceElementsDisplayed)
+at EquipmentCommentUiTest.operationCommentAppearsInBothHistories(EquipmentCommentUiTest.java:303)
+-- failure 4 --
+[RECEIVED: unit UI exact comment cell] 
+Expecting value to be true but was false
+at EquipmentCommentUiTest.operationCommentAppearsInBothHistories(EquipmentCommentUiTest.java:315)
+-- failure 5 --
+[RECEIVED: unit UI comment after reload] 
+Expecting value to be true but was false
+at EquipmentCommentUiTest.operationCommentAppearsInBothHistories(EquipmentCommentUiTest.java:316)
+-- failure 6 --
+[RECEIVED: operation-history UI exact comment cell] 
+Expecting value to be true but was false
+at EquipmentCommentUiTest.operationCommentAppearsInBothHistories(EquipmentCommentUiTest.java:317)
+-- failure 7 --
+[RECEIVED: operation-history UI comment after reload] 
+Expecting value to be true but was false
+at EquipmentCommentUiTest.operationCommentAppearsInBothHistories(EquipmentCommentUiTest.java:318)
+at com.erp.tests.ui.EquipmentCommentUiTest.operationCommentAppearsInBothHistories(EquipmentCommentUiTest.java:324)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)
+at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:686)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
+at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
+at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:992)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)
+at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)
+at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+at org.testng.TestRunner.privateRun(TestRunner.java:739)
+at org.testng.TestRunner.run(TestRunner.java:614)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+at org.testng.TestNG.runSuites(TestNG.java:1112)
+at org.testng.TestNG.run(TestNG.java:1079)
+at org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:155)
+at org.apache.maven.surefire.testng.TestNGDirectoryTestSuite.executeSingleClass(TestNGDirectoryTestSuite.java:102)
+at org.apache.maven.surefire.testng.TestNGDirectoryTestSuite.execute(TestNGDirectoryTestSuite.java:91)
+at org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:137)
+at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+]]>
+            </full-stacktrace>
+          </exception> <!-- org.assertj.core.error.AssertJMultipleFailuresError -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- operationCommentAppearsInBothHistories -->
+        <test-method is-config="true" signature="cleanupComments()[pri:0, instance:com.erp.tests.ui.EquipmentCommentUiTest@1f346ad2]" started-at="2026-10-29T10:38:43 EET" name="cleanupComments" finished-at="2026-10-29T10:38:51 EET" duration-ms="8564" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupComments -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.EquipmentCommentUiTest@1f346ad2]" started-at="2026-10-29T10:38:51 EET" name="uiTestTeardown" finished-at="2026-10-29T10:38:51 EET" duration-ms="5" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.EquipmentCommentUiTest@1f346ad2]" started-at="2026-10-29T10:38:51 EET" name="testTeardown" finished-at="2026-10-29T10:38:51 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="classTeardown()[pri:0, instance:com.erp.tests.ui.EquipmentCommentUiTest@1f346ad2]" started-at="2026-10-29T10:38:51 EET" name="classTeardown" finished-at="2026-10-29T10:38:51 EET" duration-ms="6" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- classTeardown -->
+        <test-method is-config="true" signature="globalTeardown()[pri:0, instance:com.erp.tests.ui.EquipmentCommentUiTest@1f346ad2]" started-at="2026-10-29T10:38:51 EET" name="globalTeardown" finished-at="2026-10-29T10:38:51 EET" duration-ms="148" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- globalTeardown -->
+      </class> <!-- com.erp.tests.ui.EquipmentCommentUiTest -->
+    </test> <!-- Surefire test -->
+  </suite> <!-- Surefire suite -->
+</testng-results>

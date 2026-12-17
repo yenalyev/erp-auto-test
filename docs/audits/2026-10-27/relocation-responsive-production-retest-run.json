@@ -1,0 +1,125 @@
+{
+  "id": 226,
+  "name": "AUTO Адаптивна таблиця Видано/Отримано — dev — retest (помилка helper фільтра)",
+  "status": "COMPLETED",
+  "environment": "dev",
+  "version": null,
+  "assignee": "autotest",
+  "testPlanId": 59,
+  "testPlanName": "AUTO TP REQ-REL-RESP",
+  "startedAt": "2026-10-27T16:23:54.719136",
+  "completedAt": "2026-10-27T16:23:55.172689",
+  "createdAt": "2026-10-27T16:23:54.719238",
+  "items": [
+    {
+      "id": 19510,
+      "testId": "TC-REL-RESP-UI-001",
+      "title": "Повна таблиця ≥1920",
+      "status": "FAIL",
+      "actualResult": "TEST HARNESS ERROR: selected workspace option was toggled off by the non-idempotent filter helper; acceptance behaviour was not reached. Corrected in next execution.\n['\\n                1920\\n              ']: Timeout 30000ms exceeded\n\n['\\n                2048\\n              ']: Timeout 30000ms exceeded",
+      "comment": null,
+      "defectId": null,
+      "automationTestId": "TC-REL-RESP-UI-001",
+      "executedAt": "2026-10-27T16:23:54.779849"
+    },
+    {
+      "id": 19511,
+      "testId": "TC-REL-RESP-UI-002",
+      "title": "Компактні дії 1536–1919",
+      "status": "FAIL",
+      "actualResult": "TEST HARNESS ERROR: selected workspace option was toggled off by the non-idempotent filter helper; acceptance behaviour was not reached. Corrected in next execution.\n['\\n                1536\\n              ']: Timeout 30000ms exceeded\n\n['\\n                1919\\n              ']: Timeout 30000ms exceeded",
+      "comment": null,
+      "defectId": null,
+      "automationTestId": "TC-REL-RESP-UI-002",
+      "executedAt": "2026-10-27T16:23:54.838857"
+    },
+    {
+      "id": 19512,
+      "testId": "TC-REL-RESP-UI-003",
+      "title": "Маршрут 1280–1535",
+      "status": "FAIL",
+      "actualResult": "TEST HARNESS ERROR: selected workspace option was toggled off by the non-idempotent filter helper; acceptance behaviour was not reached. Corrected in next execution.\n['\\n                1280\\n              ']: Timeout 30000ms exceeded\n\n['\\n                1535\\n              ']: Timeout 30000ms exceeded",
+      "comment": null,
+      "defectId": null,
+      "automationTestId": "TC-REL-RESP-UI-003",
+      "executedAt": "2026-10-27T16:23:54.876906"
+    },
+    {
+      "id": 19513,
+      "testId": "TC-REL-RESP-UI-004",
+      "title": "Маршрут без приміток 1024–1279",
+      "status": "FAIL",
+      "actualResult": "TEST HARNESS ERROR: selected workspace option was toggled off by the non-idempotent filter helper; acceptance behaviour was not reached. Corrected in next execution.\n['\\n                1024\\n              ']: Timeout 30000ms exceeded\n\n['\\n                1279\\n              ']: Timeout 30000ms exceeded",
+      "comment": null,
+      "defectId": null,
+      "automationTestId": "TC-REL-RESP-UI-004",
+      "executedAt": "2026-10-27T16:23:54.914506"
+    },
+    {
+      "id": 19514,
+      "testId": "TC-REL-RESP-UI-005",
+      "title": "Картки нижче 1024",
+      "status": "FAIL",
+      "actualResult": "TEST HARNESS ERROR: selected workspace option was toggled off by the non-idempotent filter helper; acceptance behaviour was not reached. Corrected in next execution.\n['\\n                375\\n              ']: Timeout 30000ms exceeded\n\n['\\n                768\\n              ']: Timeout 30000ms exceeded\n\n['\\n                1023\\n              ']: Timeout 30000ms exceeded",
+      "comment": null,
+      "defectId": null,
+      "automationTestId": "TC-REL-RESP-UI-005",
+      "executedAt": "2026-10-27T16:23:54.957533"
+    },
+    {
+      "id": 19515,
+      "testId": "TC-REL-RESP-UI-006",
+      "title": "Повні деталі та індикатор примітки",
+      "status": "FAIL",
+      "actualResult": "TEST HARNESS ERROR: selected workspace option was toggled off by the non-idempotent filter helper; acceptance behaviour was not reached. Corrected in next execution.\n[]: Timeout 30000ms exceeded",
+      "comment": null,
+      "defectId": null,
+      "automationTestId": "TC-REL-RESP-UI-006",
+      "executedAt": "2026-10-27T16:23:54.995146"
+    },
+    {
+      "id": 19516,
+      "testId": "TC-REL-RESP-UI-007",
+      "title": "Довільні стовпці й збереження вибору",
+      "status": "FAIL",
+      "actualResult": "TEST HARNESS ERROR: selected workspace option was toggled off by the non-idempotent filter helper; acceptance behaviour was not reached. Corrected in next execution.\n[]: Timeout 30000ms exceeded",
+      "comment": null,
+      "defectId": null,
+      "automationTestId": "TC-REL-RESP-UI-007",
+      "executedAt": "2026-10-27T16:23:55.031689"
+    },
+    {
+      "id": 19517,
+      "testId": "TC-REL-RESP-UI-008",
+      "title": "Меню ⋯: Esc, клік, scroll та край екрана",
+      "status": "FAIL",
+      "actualResult": "TEST HARNESS ERROR: selected workspace option was toggled off by the non-idempotent filter helper; acceptance behaviour was not reached. Corrected in next execution.\n[]: Timeout 30000ms exceeded",
+      "comment": null,
+      "defectId": null,
+      "automationTestId": "TC-REL-RESP-UI-008",
+      "executedAt": "2026-10-27T16:23:55.063467"
+    },
+    {
+      "id": 19518,
+      "testId": "TC-REL-RESP-UI-009",
+      "title": "Бізнес-регресія дій",
+      "status": "FAIL",
+      "actualResult": "TEST HARNESS ERROR: selected workspace option was toggled off by the non-idempotent filter helper; acceptance behaviour was not reached. Corrected in next execution.\n['\\n                1920\\n              ']: Timeout 30000ms exceeded\n\n['\\n                1536\\n              ']: Timeout 30000ms exceeded\n\n['\\n                768\\n              ']: Timeout 30000ms exceeded",
+      "comment": null,
+      "defectId": null,
+      "automationTestId": "TC-REL-RESP-UI-009",
+      "executedAt": "2026-10-27T16:23:55.100343"
+    },
+    {
+      "id": 19519,
+      "testId": "TC-REL-RESP-UI-010",
+      "title": "Кнопка деталей лише за прихованого вмісту",
+      "status": "FAIL",
+      "actualResult": "TEST HARNESS ERROR: selected workspace option was toggled off by the non-idempotent filter helper; acceptance behaviour was not reached. Corrected in next execution.\n[]: Timeout 30000ms exceeded",
+      "comment": null,
+      "defectId": null,
+      "automationTestId": "TC-REL-RESP-UI-010",
+      "executedAt": "2026-10-27T16:23:55.135142"
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+HTTP/1.1 200 OK
+Cache-Control=no-cache, no-store, max-age=0, must-revalidate
+Content-Length=1538
+Content-Type=application/json
+Date=Thu, 29 Oct 2026 09:09:25 GMT
+Expires=0
+Pragma=no-cache
+Strict-Transport-Security=max-age=31536000 ; includeSubDomains
+Vary=Origin
+Vary=Access-Control-Request-Method
+Vary=Access-Control-Request-Headers
+X-Content-Type-Options=nosniff
+X-Frame-Options=DENY
+X-Xss-Protection=0
+
+{"content":[{"amount":4.00000,"date":"2026-10-29","hasInvoice":false,"ingredients":[{"groupedFrom":[],"name":"nsp-transfer-98cac60c-7d56-4022-bddc-3a159cf379ce-raw-_1793264958910_T1","resourceId":6615,"totallyUsage":8.0000000000,"unit":"шт","usage":2.00000}],"invoiceNumber":null,"isProduct":true,"product":{"id":6616,"name":"nsp-transfer-98cac60c-7d56-4022-bddc-3a159cf379ce-product"},"recipient":{"id":6434,"name":"nsp-transfer-98cac60c-7d56-4022-bddc-3a159cf379ce-b--loc_1793264957250_T1"},"relocationId":27311,"sender":{"id":6433,"name":"nsp-transfer-98cac60c-7d56-4022-bddc-3a159cf379ce-a--loc_1793264956947_T1"},"state":"FINISHED","unit":"шт"},{"amount":1.00000,"date":"2026-10-29","hasInvoice":false,"ingredients":[{"groupedFrom":[],"name":"nsp-transfer-98cac60c-7d56-4022-bddc-3a159cf379ce-raw-_1793264958910_T1","resourceId":6615,"totallyUsage":5.0000000000,"unit":"шт","usage":5.00000}],"invoiceNumber":null,"isProduct":true,"product":{"id":6616,"name":"nsp-transfer-98cac60c-7d56-4022-bddc-3a159cf379ce-product"},"recipient":{"id":6434,"name":"nsp-transfer-98cac60c-7d56-4022-bddc-3a159cf379ce-b--loc_1793264957250_T1"},"relocationId":27312,"sender":{"id":6433,"name":"nsp-transfer-98cac60c-7d56-4022-bddc-3a159cf379ce-a--loc_1793264956947_T1"},"state":"FINISHED","unit":"шт"}],"page":{"number":0,"size":100,"totalElements":2,"totalPages":1},"sums":[{"amount":13.0000000000,"groupedFrom":[],"resourceId":6615,"resourceName":"nsp-transfer-98cac60c-7d56-4022-bddc-3a159cf379ce-raw-_1793264958910_T1","shortName":"шт"}]}

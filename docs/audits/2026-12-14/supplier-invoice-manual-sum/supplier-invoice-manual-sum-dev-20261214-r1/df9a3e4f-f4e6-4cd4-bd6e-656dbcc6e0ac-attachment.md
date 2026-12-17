@@ -1,0 +1,5 @@
+# Create invoice
+
+```
+{"id":112,"supplier":{"id":16288,"name":"invoice-import-control-loc_1797262386699_T1"},"number":"IPbba96fe8b76a-manual-control","documentDate":"2026-12-14","status":"DRAFT","comment":null,"services":[{"id":16289,"name":"IPbba96fe8b76a-service-loc_1797262391278_T1"}],"lines":[{"id":128,"position":0,"kind":"RESOURCE","resourceId":18012,"equipmentModelId":null,"itemName":"IPbba96fe8b76a Alpha","unit":"шт","accResourceId":null,"amount":1.0,"unitPrice":null,"nomenclatureCode":null,"documentUnit":null,"grade":null,"sum":null,"manualSum":null,"matched":0,"matches":[],"units":[]}],"files":[{"id":50,"name":"invoice.png","contentType":"image/png","createdAt":"2026-12-14T15:33:11.467188958Z","createdBy":"vector"}],"declared":1.0,"matched":0,"unit":"шт","awaitingGoods":false,"closedAt":null,"closedBy":null,"cancelledAt":null,"cancelledBy":null,"createdAt":"2026-12-14T15:33:11.458907648Z","createdBy":"vector","version":1,"operations":["EDIT","IDENTIFY","DELETE","ENTER","MATCH","CANCEL"],"closeBlockedBy":"FORBIDDEN","reopened":false,"sourceReceipt":null,"review":{"ready":false,"attention":[],"incompleteKits":[]}}
+```

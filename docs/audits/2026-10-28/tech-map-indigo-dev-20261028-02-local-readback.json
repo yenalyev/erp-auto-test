@@ -1,0 +1,26 @@
+{
+  "id": 324,
+  "name": "AUTO Техкарти: граф/дерево — dev 28.10.2026",
+  "status": "COMPLETED",
+  "environment": "dev",
+  "version": null,
+  "assignee": "autotest",
+  "testPlanId": 76,
+  "testPlanName": "AUTO TP REQ-MFG-GRAPH",
+  "startedAt": "2026-10-28T14:54:24.333176",
+  "completedAt": "2026-10-28T14:54:24.432361",
+  "createdAt": "2026-10-28T14:54:24.333396",
+  "items": [
+    {
+      "id": 21573,
+      "testId": "TC-TM-GRAPH-UI-004",
+      "title": "Граф розгортає default складову альтернативної групи",
+      "status": "FAIL",
+      "actualResult": "Locator expected to have count: 6\nReceived: 4\n\nCall log:\n  - Locator.expect with timeout 5000ms\n  - waiting for locator(\"internal:attr=[data-testid=\\\"tech-map-graph-dialog\\\"]\").locator(\".react-flow__node\")\n    8 × locator resolved to 4 elements\n      - unexpected value \"4\"",
+      "comment": null,
+      "defectId": null,
+      "automationTestId": "TC-TM-GRAPH-UI-004",
+      "executedAt": "2026-10-28T16:52:36"
+    }
+  ]
+}

@@ -1,0 +1,88 @@
+{
+  "confirmedBusinessRule": "FLY_POINT and CREW do not create orders. Test requester is LOCATION; fly point used only as optional delivery destination. No crew created.",
+  "requester": [
+    {
+      "file": "order-merge-handler-dev-20261123-05/evidence/73a0103d-e4f7-42c6-86ed-9294d1a250f4-attachment.txt",
+      "id": 7260,
+      "kind": "LOCATION",
+      "active": true,
+      "name": "order-merge-603ba23f-9310-4632-aac5-b4132f1b6b39-requester-A--loc_1795447486421_T1"
+    },
+    {
+      "file": "order-merge-handler-dev-20261123-05/evidence/7412188a-ded8-413c-96c6-702dc569c344-attachment.txt",
+      "id": 7260,
+      "kind": "LOCATION",
+      "active": true,
+      "name": "order-merge-603ba23f-9310-4632-aac5-b4132f1b6b39-requester-A--loc_1795447486421_T1"
+    },
+    {
+      "file": "order-merge-handler-dev-20261123-05/evidence/ae459c46-c4bb-440d-977e-8dcf19718ea3-attachment.txt",
+      "id": 7260,
+      "kind": "LOCATION",
+      "active": false,
+      "name": "order-merge-603ba23f-9310-4632-aac5-b4132f1b6b39-requester-A--loc_1795447486421_T1"
+    }
+  ],
+  "orderCreateRequests": [
+    {
+      "file": "order-merge-handler-dev-20261123-05/evidence/1c22df8c-01c5-4bb6-ac2b-ce54916205bf-attachment.txt",
+      "storageId": 7260,
+      "destinationFlyPointId": 7262
+    },
+    {
+      "file": "order-merge-handler-dev-20261123-05/evidence/2c497455-4377-49db-995c-c6c88ad73feb-attachment.txt",
+      "storageId": 7260,
+      "destinationFlyPointId": 7262
+    },
+    {
+      "file": "order-merge-handler-dev-20261123-05/evidence/33165bcb-93f4-47b5-929b-1652525c6b35-attachment.txt",
+      "storageId": 7260,
+      "destinationFlyPointId": 7262
+    },
+    {
+      "file": "order-merge-handler-dev-20261123-05/evidence/5b0eb96c-c157-41ce-a937-754087501599-attachment.txt",
+      "storageId": 7260,
+      "destinationFlyPointId": 7262
+    },
+    {
+      "file": "order-merge-handler-dev-20261123-05/evidence/5c6ee8e5-9c01-4dba-8fec-66d589a9eb85-attachment.txt",
+      "storageId": 7260,
+      "destinationFlyPointId": 7262
+    },
+    {
+      "file": "order-merge-handler-dev-20261123-05/evidence/5f45adfe-5633-462d-a914-12452560289b-attachment.txt",
+      "storageId": 7260,
+      "destinationFlyPointId": 7262
+    },
+    {
+      "file": "order-merge-handler-dev-20261123-05/evidence/756fd0ca-f1c0-472b-8135-f2fd26e97833-attachment.txt",
+      "storageId": 7260,
+      "destinationFlyPointId": 7262
+    },
+    {
+      "file": "order-merge-handler-dev-20261123-05/evidence/7bcac81c-ab8a-4324-9d66-e32ad1ab73fa-attachment.txt",
+      "storageId": 7260,
+      "destinationFlyPointId": 7262
+    },
+    {
+      "file": "order-merge-handler-dev-20261123-05/evidence/aed9647c-7e8b-4b07-be1d-a43bbe6104fc-attachment.txt",
+      "storageId": 7260,
+      "destinationFlyPointId": 7262
+    },
+    {
+      "file": "order-merge-handler-dev-20261123-05/evidence/e8cf5332-3a4e-48b8-9b47-e87dc25b6431-attachment.txt",
+      "storageId": 7260,
+      "destinationFlyPointId": 7262
+    },
+    {
+      "file": "order-merge-handler-dev-20261123-05/evidence/f40b54b2-1df3-4deb-b7d0-377236ab01c8-attachment.txt",
+      "storageId": 7260,
+      "destinationFlyPointId": 7262
+    },
+    {
+      "file": "order-merge-handler-dev-20261123-05/evidence/fcae2122-dcad-448b-ac5f-ec6a38167467-attachment.txt",
+      "storageId": 7260,
+      "destinationFlyPointId": 7262
+    }
+  ]
+}

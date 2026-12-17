@@ -1,0 +1,51 @@
+{
+  "projectId": 1,
+  "remoteRunId": "equipment-concurrent-restore-dev-20261029-01",
+  "environment": "dev",
+  "suite": "equipment-restore-history",
+  "runName": "Повернення зі списання — equipment-concurrent-restore-dev-20261029-01",
+  "results": [
+    {
+      "testCaseId": "TC-EQRH-API-003",
+      "status": "PASS",
+      "durationMs": 14381,
+      "executedAt": "2026-10-29T14:16:37",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-EQRH-API-005",
+      "status": "PASS",
+      "durationMs": 8645,
+      "executedAt": "2026-10-29T14:17:02",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-EQRH-API-002",
+      "status": "PASS",
+      "durationMs": 9464,
+      "executedAt": "2026-10-29T14:17:22",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-EQRH-API-004",
+      "status": "PASS",
+      "durationMs": 9189,
+      "executedAt": "2026-10-29T14:17:43",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-EQRH-API-001",
+      "status": "PASS",
+      "durationMs": 13838,
+      "executedAt": "2026-10-29T14:18:23",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-EQRH-UI-001",
+      "status": "PASS",
+      "durationMs": 17194,
+      "executedAt": "2026-10-29T14:18:44",
+      "errorMessage": null
+    }
+  ]
+}

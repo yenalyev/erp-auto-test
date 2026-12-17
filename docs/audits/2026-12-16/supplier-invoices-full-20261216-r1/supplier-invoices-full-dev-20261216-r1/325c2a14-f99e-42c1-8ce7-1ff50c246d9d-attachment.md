@@ -1,0 +1,5 @@
+# SUPPLIER_INVOICE_CANCEL
+
+```
+{"id":238,"supplier":{"id":17386,"name":"invoice-import-control-loc_1797418065927_T3"},"number":"IPe93e60c25397-remaining","documentDate":"2026-12-16","status":"CANCELLED","comment":null,"services":[{"id":17387,"name":"IPe93e60c25397-service-loc_1797418071623_T3"}],"lines":[{"id":280,"position":0,"kind":"RESOURCE","resourceId":18449,"equipmentModelId":null,"itemName":"IPe93e60c25397 Alpha","unit":"шт","accResourceId":null,"amount":8.00000,"unitPrice":null,"nomenclatureCode":null,"documentUnit":null,"grade":null,"sum":null,"manualSum":null,"matched":0,"matches":[],"units":[]}],"files":[{"id":126,"name":"invoice.png","contentType":"image/png","createdAt":"2026-12-16T10:47:53.253284Z","createdBy":"vector"}],"declared":8.00000,"matched":0,"unit":"шт","awaitingGoods":false,"closedAt":null,"closedBy":null,"cancelledAt":"2026-12-16T10:48:01.274288371Z","cancelledBy":"vector","createdAt":"2026-12-16T10:47:53.020804Z","createdBy":"vector","version":7,"operations":[],"closeBlockedBy":"FORBIDDEN","reopened":true,"sourceReceipt":null,"review":{"ready":false,"attention":[],"incompleteKits":[]}}
+```

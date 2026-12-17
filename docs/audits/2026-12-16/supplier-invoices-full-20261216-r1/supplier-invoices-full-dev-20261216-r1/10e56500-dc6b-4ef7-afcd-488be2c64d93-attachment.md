@@ -1,0 +1,5 @@
+# Create invoice
+
+```
+{"id":231,"supplier":{"id":17362,"name":"invoice-import-control-loc_1797417916061_T3"},"number":"IP4a2d23167749-ui-identify-control","documentDate":"2026-12-16","status":"DRAFT","comment":null,"services":[{"id":17363,"name":"IP4a2d23167749-service-loc_1797417920800_T3"}],"lines":[{"id":273,"position":0,"kind":"RESOURCE","resourceId":18437,"equipmentModelId":null,"itemName":"IP4a2d23167749 Alpha","unit":"шт","accResourceId":null,"amount":1.0,"unitPrice":null,"nomenclatureCode":null,"documentUnit":null,"grade":null,"sum":null,"manualSum":null,"matched":0,"matches":[],"units":[]}],"files":[{"id":122,"name":"invoice.png","contentType":"image/png","createdAt":"2026-12-16T10:45:22.092228099Z","createdBy":"vector"}],"declared":1.0,"matched":0,"unit":"шт","awaitingGoods":false,"closedAt":null,"closedBy":null,"cancelledAt":null,"cancelledBy":null,"createdAt":"2026-12-16T10:45:21.675641687Z","createdBy":"vector","version":1,"operations":["EDIT","IDENTIFY","DELETE","ENTER","MATCH","CANCEL"],"closeBlockedBy":"FORBIDDEN","reopened":false,"sourceReceipt":null,"review":{"ready":false,"attention":[],"incompleteKits":[]}}
+```

@@ -1,0 +1,225 @@
+{
+  "endpoint": "http://tcm.lab",
+  "featureId": 31,
+  "criterion": {
+    "id": 911,
+    "acId": "AC-17",
+    "text": "Комірник з ролями «Керівник локації» та «Екіпажі: облік» відкриває «Видати/Отримати» з обраним батальйоном без 403 на дозволені запити журналу, підсумків і допоміжних довідників. LOCATION обмежує власну сторону батальйоном; SUBTREE з storageKinds=LOCATION додає звичайні дочірні локації, але не екіпажі/точки; SUBTREE усіх типів охоплює також екіпажі/точки. Наявність недоступної дочірньої локації не повинна блокувати дозволений журнал. Власні контрольні переміщення відображаються у відповідних вкладках «В дорозі», «Отримано», «Видано». Сторонній батальйон не розкривається прямим API-запитом; читання не змінює залишки. Уточнення 29.10.2026: LOCATION лише на P без грантів A повертає тільки P→C; A→C доступне з SUBTREE або окремим LOCATION на A. API список, підсумки та UI мають однакову область даних.",
+    "featureDbId": 31,
+    "featureId": "REQ-WMS-006",
+    "featureTitle": "Розділ Видати/Отримати",
+    "testIds": [
+      "TC-BAT-REL-001",
+      "TC-BAT-REL-002",
+      "TC-BAT-REL-003",
+      "TC-BAT-REL-004"
+    ]
+  },
+  "retestNote": "\n## Ретест LOCATION — ERP dev, 29.10.2026\n\nПрогін `battalion-location-isolation-dev-20261029-02`: 4 PASS / 0 FAIL / 0 SKIP, configuration failures 0. Описаний витік не відтворився: P=6551, A=6552, C=6558; рівно дві ролі LOCATION тільки на P. Запит senderIds=6551&receiverIds=6551 повернув тільки P→C ID 27384, без дочірнього A→C ID 27387; totalElements=1, підсумок 1 шт., UI один рядок. Прямі запити A і стороннього батальйону 403. SUBTREE LOCATION, SUBTREE усіх типів і окремий LOCATION на A пройшли. Власна історія та залишки пройшли. Framework 145 PASS, RegressionSuiteCompletenessTest PASS.\n\nCleanup підтверджений GET: 28 локацій архівовані з нульовими залишками, 4 користувачі деактивовані без грантів, 4 ресурси деактивовані. 20 FINISHED записів історії збережено в архівованих локаціях за контрактом API. Перша спроба 01 зупинилась до TestNG через сторонню паралельну зміну page object; TCM run для неї не створено.\n\nНовий ретест: [production 297](http://tcm.lab/test-runs/297), [local 358](http://localhost:18100/test-runs/358). Історичні FAIL 27.10.2026 збережено. Версію розгорнутого backend та коміт виправлення не встановлювали. Це PASS заявленого сценарію на dev, а не повної ERP-регресії чи всіх типів переміщень.\n\nЗвіт: `docs/audits/2026-10-29/battalion-location-isolation-dev-20261029-report.md`; докази: `battalion-location-isolation-dev-20261029-02-evidence/evidence-index.md`. Автотест `BattalionRelocationAccessUiTest`, TC-BAT-REL-001…004.\n",
+  "cases": [
+    {
+      "id": 2218,
+      "testId": "TC-BAT-REL-001",
+      "title": "Комірник LOCATION лише на батальйоні не бачить переміщення дочірнього складу",
+      "description": "Автотест: com.erp.tests.ui.BattalionRelocationAccessUiTest#keeperLocationOpensBattalion. Код: src/test/java/com/erp/tests/ui/BattalionRelocationAccessUiTest.java. Вимоги docs/REQ-BAT-REL-ACCESS.md. Suites battalion-relocation-access, relocations, regression.",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "UI",
+      "preconditions": "ERP dev; динамічні батьківська локація, батальйон, дочірній склад, екіпаж, точка та сторонній батальйон. Ізольований комірник: Керівник локації + Екіпажі: облік; LOCATION. ADMIN готує контрольні переміщення.",
+      "testData": null,
+      "expectedResult": "API senderIds=P&receiverIds=P: HTTP 200, тільки P→C; A→C відсутнє у списку, підсумках та UI. Прямий запит A і стороннього батальйону: 403. Власні завершені записи доступні, залишки незмінні.",
+      "tags": "battalion,relocation,403,rbac",
+      "author": "ai-mcp",
+      "jiraIssueKey": null,
+      "dependencies": null,
+      "automation": true,
+      "apiAutomationIds": [],
+      "uiAutomationIds": [
+        "TC-BAT-REL-001"
+      ],
+      "parameterized": false,
+      "executionStatus": "PASS",
+      "executionStatusSource": "AUTO",
+      "executionStatusAt": "2026-10-29T12:07:04",
+      "executionStatusComment": null,
+      "acceptanceCriterionId": 911,
+      "acId": "AC-17",
+      "featureDbId": 31,
+      "featureId": "REQ-WMS-006",
+      "featureTitle": "Розділ Видати/Отримати",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Перевірити точні гранти і дозволений API журнал; запросити сторонній батальйон.",
+          "expectedText": "API senderIds=P&receiverIds=P: HTTP 200, тільки P→C; A→C відсутнє у списку, підсумках та UI. Прямий запит A і стороннього батальйону: 403. Власні завершені записи доступні, залишки незмінні."
+        },
+        {
+          "stepOrder": 2,
+          "actionText": "Увійти комірником, обрати батальйон і через sidebar відкрити Видати/Отримати; перемкнути В дорозі, Отримано, Видано.",
+          "expectedText": "У В дорозі тільки P→C; маркер A→C відсутній. Власні Отримано/Видано доступні без 403."
+        },
+        {
+          "stepOrder": 3,
+          "actionText": "Повторно прочитати залишки і прибрати власні дані.",
+          "expectedText": "Залишки незмінні; створені користувачі деактивовані, локації архівовані і підтверджені GET."
+        }
+      ],
+      "createdAt": "2026-10-27T13:08:43.075025",
+      "updatedAt": "2026-10-29T10:09:54.379472"
+    },
+    {
+      "id": 2219,
+      "testId": "TC-BAT-REL-002",
+      "title": "Комірник SUBTREE LOCATION відкриває журнал батальйону з екіпажем і точкою",
+      "description": "Автотест: com.erp.tests.ui.BattalionRelocationAccessUiTest#keeperLocationSubtreeOpensBattalion. Код: src/test/java/com/erp/tests/ui/BattalionRelocationAccessUiTest.java. Вимоги docs/REQ-BAT-REL-ACCESS.md. Suites battalion-relocation-access, relocations, regression.",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "UI",
+      "preconditions": "ERP dev; динамічні батьківська локація, батальйон, дочірній склад, екіпаж, точка та сторонній батальйон. Ізольований комірник: Керівник локації + Екіпажі: облік; SUBTREE LOCATION. ADMIN готує контрольні переміщення.",
+      "testData": null,
+      "expectedResult": "Відкриття дозволеного журналу батальйону без 403; точні контрольні рядки у трьох вкладках, ізоляція стороннього батальйону, залишки без змін.",
+      "tags": "battalion,relocation,403,rbac",
+      "author": "ai-mcp",
+      "jiraIssueKey": null,
+      "dependencies": null,
+      "automation": true,
+      "apiAutomationIds": [],
+      "uiAutomationIds": [
+        "TC-BAT-REL-002"
+      ],
+      "parameterized": false,
+      "executionStatus": "PASS",
+      "executionStatusSource": "AUTO",
+      "executionStatusAt": "2026-10-29T12:08:08",
+      "executionStatusComment": null,
+      "acceptanceCriterionId": 911,
+      "acId": "AC-17",
+      "featureDbId": 31,
+      "featureId": "REQ-WMS-006",
+      "featureTitle": "Розділ Видати/Отримати",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Перевірити точні гранти і дозволений API журнал; запросити сторонній батальйон.",
+          "expectedText": "Дозволений scope 200 з власними ID; сторонній 403 без даних."
+        },
+        {
+          "stepOrder": 2,
+          "actionText": "Увійти комірником, обрати батальйон і через sidebar відкрити Видати/Отримати; перемкнути В дорозі, Отримано, Видано.",
+          "expectedText": "Контрольні власні рядки на відповідних вкладках; журнал і підсумки завантажуються без 403."
+        },
+        {
+          "stepOrder": 3,
+          "actionText": "Повторно прочитати залишки і прибрати власні дані.",
+          "expectedText": "Залишки незмінні; створені користувачі деактивовані, локації архівовані і підтверджені GET."
+        }
+      ],
+      "createdAt": "2026-10-27T13:08:44.795863",
+      "updatedAt": "2026-10-29T10:09:54.425553"
+    },
+    {
+      "id": 2220,
+      "testId": "TC-BAT-REL-003",
+      "title": "Комірник SUBTREE усіх типів відкриває журнал батальйону",
+      "description": "Автотест: com.erp.tests.ui.BattalionRelocationAccessUiTest#keeperFullSubtreeOpensBattalion. Код: src/test/java/com/erp/tests/ui/BattalionRelocationAccessUiTest.java. Вимоги docs/REQ-BAT-REL-ACCESS.md. Suites battalion-relocation-access, relocations, regression.",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "UI",
+      "preconditions": "ERP dev; динамічні батьківська локація, батальйон, дочірній склад, екіпаж, точка та сторонній батальйон. Ізольований комірник: Керівник локації + Екіпажі: облік; SUBTREE all. ADMIN готує контрольні переміщення.",
+      "testData": null,
+      "expectedResult": "Відкриття дозволеного журналу батальйону без 403; точні контрольні рядки у трьох вкладках, ізоляція стороннього батальйону, залишки без змін.",
+      "tags": "battalion,relocation,403,rbac",
+      "author": "ai-mcp",
+      "jiraIssueKey": null,
+      "dependencies": null,
+      "automation": true,
+      "apiAutomationIds": [],
+      "uiAutomationIds": [
+        "TC-BAT-REL-003"
+      ],
+      "parameterized": false,
+      "executionStatus": "PASS",
+      "executionStatusSource": "AUTO",
+      "executionStatusAt": "2026-10-29T12:05:38",
+      "executionStatusComment": null,
+      "acceptanceCriterionId": 911,
+      "acId": "AC-17",
+      "featureDbId": 31,
+      "featureId": "REQ-WMS-006",
+      "featureTitle": "Розділ Видати/Отримати",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Перевірити точні гранти і дозволений API журнал; запросити сторонній батальйон.",
+          "expectedText": "Дозволений scope 200 з власними ID; сторонній 403 без даних."
+        },
+        {
+          "stepOrder": 2,
+          "actionText": "Увійти комірником, обрати батальйон і через sidebar відкрити Видати/Отримати; перемкнути В дорозі, Отримано, Видано.",
+          "expectedText": "Контрольні власні рядки на відповідних вкладках; журнал і підсумки завантажуються без 403."
+        },
+        {
+          "stepOrder": 3,
+          "actionText": "Повторно прочитати залишки і прибрати власні дані.",
+          "expectedText": "Залишки незмінні; створені користувачі деактивовані, локації архівовані і підтверджені GET."
+        }
+      ],
+      "createdAt": "2026-10-27T13:08:46.252538",
+      "updatedAt": "2026-10-29T10:09:54.475464"
+    },
+    {
+      "id": 2352,
+      "testId": "TC-BAT-REL-004",
+      "title": "LOCATION на батальйоні та окремий LOCATION на складі дозволяють обидва переміщення",
+      "description": "Автотест: com.erp.tests.ui.BattalionRelocationAccessUiTest#keeperExplicitChildLocationOpensBattalion. Код: src/test/java/com/erp/tests/ui/BattalionRelocationAccessUiTest.java. Suites battalion-relocation-access, relocations, regression.",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "UI",
+      "preconditions": "ERP dev; динамічні P, A під P, незалежна C і сторонній батальйон. Обидві ролі LOCATION на P і окремо A, без SUBTREE.",
+      "testData": null,
+      "expectedResult": "API і UI журналу P показують P→C та A→C; прямий журнал A показує лише A→C; сторонній батальйон 403. Залишки незмінні.",
+      "tags": "battalion,relocation,403,rbac",
+      "author": "ai-mcp",
+      "jiraIssueKey": null,
+      "dependencies": null,
+      "automation": true,
+      "apiAutomationIds": [],
+      "uiAutomationIds": [
+        "TC-BAT-REL-004"
+      ],
+      "parameterized": false,
+      "executionStatus": "PASS",
+      "executionStatusSource": "AUTO",
+      "executionStatusAt": "2026-10-29T12:03:44",
+      "executionStatusComment": null,
+      "acceptanceCriterionId": 911,
+      "acId": "AC-17",
+      "featureDbId": 31,
+      "featureId": "REQ-WMS-006",
+      "featureTitle": "Розділ Видати/Отримати",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Перевірити 4 LOCATION гранти: по дві ролі на P і A. Запросити журнал P, A та сторонній батальйон.",
+          "expectedText": "P: P→C та A→C; A: лише A→C; сторонній: 403; підсумки відповідають списку."
+        },
+        {
+          "stepOrder": 2,
+          "actionText": "Увійти комірником, обрати P, відкрити Видати/Отримати → В дорозі, Отримано, Видано.",
+          "expectedText": "В дорозі обидва дозволені записи, стороннього немає; власна історія доступна."
+        },
+        {
+          "stepOrder": 3,
+          "actionText": "Звірити залишки і виконати cleanup.",
+          "expectedText": "Читання не змінює залишки; cleanup підтверджено повторним GET."
+        }
+      ],
+      "createdAt": "2026-10-29T09:54:31.289432",
+      "updatedAt": "2026-10-29T10:09:54.521754"
+    }
+  ]
+}

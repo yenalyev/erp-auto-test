@@ -1,0 +1,16 @@
+HTTP/1.1 200 OK
+Cache-Control=no-cache, no-store, max-age=0, must-revalidate
+Content-Length=727
+Content-Type=application/json
+Date=Thu, 29 Oct 2026 10:18:41 GMT
+Expires=0
+Pragma=no-cache
+Strict-Transport-Security=max-age=31536000 ; includeSubDomains
+Vary=Origin
+Vary=Access-Control-Request-Method
+Vary=Access-Control-Request-Headers
+X-Content-Type-Options=nosniff
+X-Frame-Options=DENY
+X-Xss-Protection=0
+
+[{"dateTime":"2026-10-29T10:18:11.081Z","equipment":{"id":2643,"name":"erp-test-equipment-90175"},"storage":{"id":6580,"name":"hist-tabs-access-b--loc_1793269088432_T1"},"operation":"ADDED","message":"Додано основний засіб erp-test-equipment-90175, інв.номер INV-ERP-90175","invoiceNumber":null,"invoiceDownloadUrl":null,"comment":null},{"dateTime":"2026-10-29T10:18:05.270Z","equipment":{"id":2642,"name":"erp-test-equipment-80720"},"storage":{"id":6579,"name":"hist-tabs-access-a--loc_1793269075889_T1"},"operation":"ADDED","message":"Додано основний засіб erp-test-equipment-80720, інв.номер INV-ERP-80720","invoiceNumber":null,"invoiceDownloadUrl":null,"comment":null}]

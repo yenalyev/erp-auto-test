@@ -1,0 +1,17 @@
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<!-- Maintained focused regression for property naming, navigation and read-only dialogs. -->
+<suite name="Equipment terminology" parallel="none" verbose="1">
+    <listeners>
+        <listener class-name="com.erp.listeners.TcmScopeListener"/>
+        <listener class-name="com.erp.listeners.TcmReportListener"/>
+        <listener class-name="com.erp.listeners.RunProgressListener"/>
+        <listener class-name="com.erp.listeners.TestCaseIdListener"/>
+    </listeners>
+    <test name="Property terminology UI">
+        <classes>
+            <class name="com.erp.tests.ui.EquipmentTerminologyUiTest"/>
+            <class name="com.erp.tests.functional.equipment.EquipmentTerminologyApiTest"/>
+            <class name="com.erp.tests.ui.EquipmentKindHintUiTest"/>
+        </classes>
+    </test>
+</suite>

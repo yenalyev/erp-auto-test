@@ -1,0 +1,16 @@
+HTTP/1.1 200 OK
+Cache-Control=no-cache, no-store, max-age=0, must-revalidate
+Content-Length=570
+Content-Type=application/json
+Date=Tue, 27 Oct 2026 11:22:47 GMT
+Expires=0
+Pragma=no-cache
+Strict-Transport-Security=max-age=31536000 ; includeSubDomains
+Vary=Origin
+Vary=Access-Control-Request-Method
+Vary=Access-Control-Request-Headers
+X-Content-Type-Options=nosniff
+X-Frame-Options=DENY
+X-Xss-Protection=0
+
+{"content":[{"resource":{"active":true,"assetCategory":"REGULAR","category":{"id":1,"name":"Ресурс"},"id":6030,"imagePath":null,"name":"nsp-hist-comment-1-_1793100159446_T1","notes":null,"properties":[],"resourceFaitaAlias":null,"unit":{"id":1,"name":"штуки","shortName":"шт","active":true},"updatedAt":"2026-10-27T11:22:39.521766Z"},"locations":[{"storage":{"id":1,"name":"ПМ Алькатрас"},"storageType":"PRODUCTION","amount":24.00000,"bookedAmount":0,"weight":0,"alertLimit":null}]}],"page":{"size":1,"number":0,"totalElements":1,"totalPages":1}}

@@ -1,0 +1,639 @@
+{
+  "environment": "dev",
+  "timezone": "Europe/Kyiv",
+  "utcOffset": "+02:00",
+  "runDirectory": "target\\low-value-write-off-dev-20261026",
+  "executionCounts": {
+    "PASS": 10,
+    "FAIL": 22
+  },
+  "caseCounts": {
+    "PASS": 9,
+    "FAIL": 10
+  },
+  "configurationFailures": [
+    {
+      "method": "cleanup",
+      "error": "МШП cleanup failed; see owned manifest"
+    }
+  ],
+  "executions": [
+    {
+      "testCaseId": "TC-MSHP-API-002",
+      "status": "PASS",
+      "durationMs": 782,
+      "executedAt": "2026-10-26T11:59:44.235000",
+      "parameters": [],
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-MSHP-API-009",
+      "status": "PASS",
+      "durationMs": 3479,
+      "executedAt": "2026-10-26T12:01:22.696000",
+      "parameters": [],
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-MSHP-UI-002",
+      "status": "FAIL",
+      "durationMs": 7214,
+      "executedAt": "2026-10-26T12:01:15.271000",
+      "parameters": [
+        {
+          "name": "URL",
+          "value": "https://dev.cukerochka.sbs/resources/update/5650"
+        }
+      ],
+      "errorMessage": "Locator expected to be visible\nCall log:\n  - Locator.expect with timeout 5000ms\n  - waiting for getByText(\"МШП (малоцінні та швидкозношувані предмети) - засоби, що використовують у процесі виробництва продукції і підпадають під списання\", new Page.GetByTextOptions().setExact(true))"
+    },
+    {
+      "testCaseId": "TC-MSHP-API-008",
+      "status": "FAIL",
+      "durationMs": 3234,
+      "executedAt": "2026-10-26T12:00:53.932000",
+      "parameters": [],
+      "errorMessage": "\r\nexpected: 200\r\n but was: 500"
+    },
+    {
+      "testCaseId": "TC-MSHP-API-003",
+      "status": "PASS",
+      "durationMs": 3556,
+      "executedAt": "2026-10-26T12:01:04.339000",
+      "parameters": [],
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-MSHP-API-004",
+      "status": "FAIL",
+      "durationMs": 1069,
+      "executedAt": "2026-10-26T12:00:26.280000",
+      "parameters": [
+        {
+          "name": "variant",
+          "value": "negative"
+        }
+      ],
+      "errorMessage": "1 expectation failed.\nResponse body doesn't match expectation.\nExpected: The content to match the given JSON schema.\nerror: object has missing required properties ([\"origin\"])\n    level: \"error\"\n    schema: {\"loadingURI\":\"file:/C:/Users/gigam/IdeaProjects/erp-auto-test/target/low-value-write-off-dev-20261026/test-classes/schemas/inventory/storage-item-batch-list-schema.json#\",\"pointer\":\"/items\"}\n    instance: {\"pointer\":\"/0\"}\n    domain: \"validation\"\n    keyword: \"required\"\n    required: [\"batchUuid\",\"origin\"]\n    missing: [\"origin\"]\nerror: object has missing required properties ([\"origin\"])\n    level: \"error\"\n    schema: {\"loadingURI\":\"file:/C:/Users/gigam/IdeaProjects/erp-auto-test/target/low-value-write-off-dev-20261026/test-classes/schemas/inventory/storage-item-batch-list-schema.json#\",\"pointer\":\"/items\"}\n    instance: {\"pointer\":\"/1\"}\n    domain: \"validation\"\n    keyword: \"required\"\n    required: [\"batchUuid\",\"origin\"]\n    missing: [\"origin\"]\n\n  Actual: [{\"id\":53213,\"amount\":10.00000,\"date\":\"2026-10-26T00:00:00Z\",\"batchUuid\":\"a58401c7-50d5-4ca8-8c09-37424a5d14d1\",\"batchNumber\":\"mshp-1571aaab-batch-B\",\"isProduced\":false,\"techmap\":null,\"storage\":{\"id\":5030,\"name\":\"mshp-1571aaab-a-loc_1793008751261_T1\"},\"accResourceId\":null,\"accResourceName\":null},{\"id\":53212,\"amount\":19.00000,\"date\":\"2026-10-26T00:00:00Z\",\"batchUuid\":\"8d2a5ced-9ae7-4eb3-b170-4b6c057ff10c\",\"batchNumber\":\"mshp-1571aaab-batch-A\",\"isProduced\":false,\"techmap\":null,\"storage\":{\"id\":5030,\"name\":\"mshp-1571aaab-a-loc_1793008751261_T1\"},\"accResourceId\":null,\"accResourceName\":null}]\n"
+    },
+    {
+      "testCaseId": "TC-MSHP-API-007",
+      "status": "FAIL",
+      "durationMs": 415,
+      "executedAt": "2026-10-26T12:00:48.529000",
+      "parameters": [],
+      "errorMessage": "[List: Something went wrong] \r\nexpected: 200\r\n but was: 500"
+    },
+    {
+      "testCaseId": "TC-MSHP-UI-004",
+      "status": "FAIL",
+      "durationMs": 10042,
+      "executedAt": "2026-10-26T12:00:05.015000",
+      "parameters": [],
+      "errorMessage": "Locator expected to be visible\nCall log:\n  - Locator.expect with timeout 5000ms\n  - waiting for getByRole(AriaRole.CHECKBOX, new Page.GetByRoleOptions().setName(\"МШП\").setExact(true))"
+    },
+    {
+      "testCaseId": "TC-MSHP-UI-009",
+      "status": "PASS",
+      "durationMs": 5247,
+      "executedAt": "2026-10-26T12:01:26.396000",
+      "parameters": [],
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-MSHP-UI-003",
+      "status": "PASS",
+      "durationMs": 7159,
+      "executedAt": "2026-10-26T11:59:57.606000",
+      "parameters": [],
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-MSHP-API-004",
+      "status": "FAIL",
+      "durationMs": 1091,
+      "executedAt": "2026-10-26T12:00:25.009000",
+      "parameters": [
+        {
+          "name": "variant",
+          "value": "zero"
+        }
+      ],
+      "errorMessage": "1 expectation failed.\nResponse body doesn't match expectation.\nExpected: The content to match the given JSON schema.\nerror: object has missing required properties ([\"origin\"])\n    level: \"error\"\n    schema: {\"loadingURI\":\"file:/C:/Users/gigam/IdeaProjects/erp-auto-test/target/low-value-write-off-dev-20261026/test-classes/schemas/inventory/storage-item-batch-list-schema.json#\",\"pointer\":\"/items\"}\n    instance: {\"pointer\":\"/0\"}\n    domain: \"validation\"\n    keyword: \"required\"\n    required: [\"batchUuid\",\"origin\"]\n    missing: [\"origin\"]\nerror: object has missing required properties ([\"origin\"])\n    level: \"error\"\n    schema: {\"loadingURI\":\"file:/C:/Users/gigam/IdeaProjects/erp-auto-test/target/low-value-write-off-dev-20261026/test-classes/schemas/inventory/storage-item-batch-list-schema.json#\",\"pointer\":\"/items\"}\n    instance: {\"pointer\":\"/1\"}\n    domain: \"validation\"\n    keyword: \"required\"\n    required: [\"batchUuid\",\"origin\"]\n    missing: [\"origin\"]\n\n  Actual: [{\"id\":53213,\"amount\":10.00000,\"date\":\"2026-10-26T00:00:00Z\",\"batchUuid\":\"a58401c7-50d5-4ca8-8c09-37424a5d14d1\",\"batchNumber\":\"mshp-1571aaab-batch-B\",\"isProduced\":false,\"techmap\":null,\"storage\":{\"id\":5030,\"name\":\"mshp-1571aaab-a-loc_1793008751261_T1\"},\"accResourceId\":null,\"accResourceName\":null},{\"id\":53212,\"amount\":19.00000,\"date\":\"2026-10-26T00:00:00Z\",\"batchUuid\":\"8d2a5ced-9ae7-4eb3-b170-4b6c057ff10c\",\"batchNumber\":\"mshp-1571aaab-batch-A\",\"isProduced\":false,\"techmap\":null,\"storage\":{\"id\":5030,\"name\":\"mshp-1571aaab-a-loc_1793008751261_T1\"},\"accResourceId\":null,\"accResourceName\":null}]\n"
+    },
+    {
+      "testCaseId": "TC-MSHP-API-001",
+      "status": "PASS",
+      "durationMs": 3060,
+      "executedAt": "2026-10-26T11:59:45.268000",
+      "parameters": [],
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-MSHP-API-004",
+      "status": "FAIL",
+      "durationMs": 1099,
+      "executedAt": "2026-10-26T12:00:39.058000",
+      "parameters": [
+        {
+          "name": "variant",
+          "value": "longComment"
+        }
+      ],
+      "errorMessage": "1 expectation failed.\nResponse body doesn't match expectation.\nExpected: The content to match the given JSON schema.\nerror: object has missing required properties ([\"origin\"])\n    level: \"error\"\n    schema: {\"loadingURI\":\"file:/C:/Users/gigam/IdeaProjects/erp-auto-test/target/low-value-write-off-dev-20261026/test-classes/schemas/inventory/storage-item-batch-list-schema.json#\",\"pointer\":\"/items\"}\n    instance: {\"pointer\":\"/0\"}\n    domain: \"validation\"\n    keyword: \"required\"\n    required: [\"batchUuid\",\"origin\"]\n    missing: [\"origin\"]\nerror: object has missing required properties ([\"origin\"])\n    level: \"error\"\n    schema: {\"loadingURI\":\"file:/C:/Users/gigam/IdeaProjects/erp-auto-test/target/low-value-write-off-dev-20261026/test-classes/schemas/inventory/storage-item-batch-list-schema.json#\",\"pointer\":\"/items\"}\n    instance: {\"pointer\":\"/1\"}\n    domain: \"validation\"\n    keyword: \"required\"\n    required: [\"batchUuid\",\"origin\"]\n    missing: [\"origin\"]\n\n  Actual: [{\"id\":53213,\"amount\":10.00000,\"date\":\"2026-10-26T00:00:00Z\",\"batchUuid\":\"a58401c7-50d5-4ca8-8c09-37424a5d14d1\",\"batchNumber\":\"mshp-1571aaab-batch-B\",\"isProduced\":false,\"techmap\":null,\"storage\":{\"id\":5030,\"name\":\"mshp-1571aaab-a-loc_1793008751261_T1\"},\"accResourceId\":null,\"accResourceName\":null},{\"id\":53212,\"amount\":19.00000,\"date\":\"2026-10-26T00:00:00Z\",\"batchUuid\":\"8d2a5ced-9ae7-4eb3-b170-4b6c057ff10c\",\"batchNumber\":\"mshp-1571aaab-batch-A\",\"isProduced\":false,\"techmap\":null,\"storage\":{\"id\":5030,\"name\":\"mshp-1571aaab-a-loc_1793008751261_T1\"},\"accResourceId\":null,\"accResourceName\":null}]\n"
+    },
+    {
+      "testCaseId": "TC-MSHP-UI-005",
+      "status": "FAIL",
+      "durationMs": 7892,
+      "executedAt": "2026-10-26T12:00:40.347000",
+      "parameters": [],
+      "errorMessage": "Locator expected to have value matching regex: \\Qmshp-1571aaab-cloth_1793008755533_T1\\E.*\nReceived: mshp-1571aaab-cloth_1793008755533_T1 - доступно: 15шт\n\nCall log:\n  - Locator.expect with timeout 5000ms\n  - waiting for getByPlaceholder(\"Оберіть ресурс...\").last()\n    9 × locator resolved to <input type=\"text\" role=\"combobox\" autocorrect=\"off\" autocomplete=\"off\" spellcheck=\"false\" id=\"base-ui-_r_2a_\" autocapitalize=\"none\" aria-expanded=\"false\" aria-haspopup=\"listbox\" aria-autocomplete=\"list\" data-slot=\"input-group-control\" placeholder=\"Оберіть ресурс...\" value=\"mshp-1571aaab-cloth_1793008755533_T1 - доступно: 15шт\" class=\"w-full min-w-0 h-8 px-2.5 py-1 outline-none border-input text-base md:text-sm transition-colors focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-d…/>\n      - unexpected value \"mshp-1571aaab-cloth_1793008755533_T1 - доступно: 15шт\""
+    },
+    {
+      "testCaseId": "TC-MSHP-UI-001",
+      "status": "PASS",
+      "durationMs": 6933,
+      "executedAt": "2026-10-26T12:01:08.106000",
+      "parameters": [
+        {
+          "name": "URL",
+          "value": "https://dev.cukerochka.sbs/resources/update/5650"
+        },
+        {
+          "name": "URL",
+          "value": "https://dev.cukerochka.sbs/resources/update/5650"
+        }
+      ],
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-MSHP-UI-007",
+      "status": "FAIL",
+      "durationMs": 8590,
+      "executedAt": "2026-10-26T11:59:48.684000",
+      "parameters": [],
+      "errorMessage": "Locator expected to have value matching regex: \\Qmshp-1571aaab-cloth_1793008755533_T1\\E.*\nReceived: mshp-1571aaab-cloth_1793008755533_T1 - доступно: 15шт\n\nCall log:\n  - Locator.expect with timeout 5000ms\n  - waiting for getByPlaceholder(\"Оберіть ресурс...\").last()\n    9 × locator resolved to <input type=\"text\" role=\"combobox\" autocorrect=\"off\" autocomplete=\"off\" spellcheck=\"false\" id=\"base-ui-_r_19_\" autocapitalize=\"none\" aria-expanded=\"false\" aria-haspopup=\"listbox\" aria-autocomplete=\"list\" data-slot=\"input-group-control\" placeholder=\"Оберіть ресурс...\" value=\"mshp-1571aaab-cloth_1793008755533_T1 - доступно: 15шт\" class=\"w-full min-w-0 h-8 px-2.5 py-1 outline-none border-input text-base md:text-sm transition-colors focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-d…/>\n      - unexpected value \"mshp-1571aaab-cloth_1793008755533_T1 - доступно: 15шт\""
+    },
+    {
+      "testCaseId": "TC-MSHP-API-004",
+      "status": "FAIL",
+      "durationMs": 1133,
+      "executedAt": "2026-10-26T12:00:37.737000",
+      "parameters": [
+        {
+          "name": "variant",
+          "value": "tomorrow"
+        }
+      ],
+      "errorMessage": "1 expectation failed.\nResponse body doesn't match expectation.\nExpected: The content to match the given JSON schema.\nerror: object has missing required properties ([\"origin\"])\n    level: \"error\"\n    schema: {\"loadingURI\":\"file:/C:/Users/gigam/IdeaProjects/erp-auto-test/target/low-value-write-off-dev-20261026/test-classes/schemas/inventory/storage-item-batch-list-schema.json#\",\"pointer\":\"/items\"}\n    instance: {\"pointer\":\"/0\"}\n    domain: \"validation\"\n    keyword: \"required\"\n    required: [\"batchUuid\",\"origin\"]\n    missing: [\"origin\"]\nerror: object has missing required properties ([\"origin\"])\n    level: \"error\"\n    schema: {\"loadingURI\":\"file:/C:/Users/gigam/IdeaProjects/erp-auto-test/target/low-value-write-off-dev-20261026/test-classes/schemas/inventory/storage-item-batch-list-schema.json#\",\"pointer\":\"/items\"}\n    instance: {\"pointer\":\"/1\"}\n    domain: \"validation\"\n    keyword: \"required\"\n    required: [\"batchUuid\",\"origin\"]\n    missing: [\"origin\"]\n\n  Actual: [{\"id\":53213,\"amount\":10.00000,\"date\":\"2026-10-26T00:00:00Z\",\"batchUuid\":\"a58401c7-50d5-4ca8-8c09-37424a5d14d1\",\"batchNumber\":\"mshp-1571aaab-batch-B\",\"isProduced\":false,\"techmap\":null,\"storage\":{\"id\":5030,\"name\":\"mshp-1571aaab-a-loc_1793008751261_T1\"},\"accResourceId\":null,\"accResourceName\":null},{\"id\":53212,\"amount\":19.00000,\"date\":\"2026-10-26T00:00:00Z\",\"batchUuid\":\"8d2a5ced-9ae7-4eb3-b170-4b6c057ff10c\",\"batchNumber\":\"mshp-1571aaab-batch-A\",\"isProduced\":false,\"techmap\":null,\"storage\":{\"id\":5030,\"name\":\"mshp-1571aaab-a-loc_1793008751261_T1\"},\"accResourceId\":null,\"accResourceName\":null}]\n"
+    },
+    {
+      "testCaseId": "TC-MSHP-UI-006",
+      "status": "FAIL",
+      "durationMs": 7472,
+      "executedAt": "2026-10-26T12:00:16.062000",
+      "parameters": [],
+      "errorMessage": "Locator expected to have value matching regex: \\Qmshp-1571aaab-cloth_1793008755533_T1\\E.*\nReceived: mshp-1571aaab-cloth_1793008755533_T1 - доступно: 15шт\n\nCall log:\n  - Locator.expect with timeout 5000ms\n  - waiting for getByPlaceholder(\"Оберіть ресурс...\").last()\n    9 × locator resolved to <input type=\"text\" role=\"combobox\" autocorrect=\"off\" autocomplete=\"off\" spellcheck=\"false\" id=\"base-ui-_r_19_\" autocapitalize=\"none\" aria-expanded=\"false\" aria-haspopup=\"listbox\" aria-autocomplete=\"list\" data-slot=\"input-group-control\" placeholder=\"Оберіть ресурс...\" value=\"mshp-1571aaab-cloth_1793008755533_T1 - доступно: 15шт\" class=\"w-full min-w-0 h-8 px-2.5 py-1 outline-none border-input text-base md:text-sm transition-colors focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-d…/>\n      - unexpected value \"mshp-1571aaab-cloth_1793008755533_T1 - доступно: 15шт\""
+    },
+    {
+      "testCaseId": "TC-MSHP-API-006",
+      "status": "FAIL",
+      "durationMs": 1244,
+      "executedAt": "2026-10-26T12:01:31.822000",
+      "parameters": [],
+      "errorMessage": "\r\nexpected: \"mshp-1571aaab списання\"\r\n but was: \"Списання малоцінних ресурсів #6\""
+    },
+    {
+      "testCaseId": "TC-MSHP-API-004",
+      "status": "FAIL",
+      "durationMs": 1090,
+      "executedAt": "2026-10-26T12:00:31.559000",
+      "parameters": [
+        {
+          "name": "variant",
+          "value": "absent"
+        }
+      ],
+      "errorMessage": "1 expectation failed.\nResponse body doesn't match expectation.\nExpected: The content to match the given JSON schema.\nerror: object has missing required properties ([\"origin\"])\n    level: \"error\"\n    schema: {\"loadingURI\":\"file:/C:/Users/gigam/IdeaProjects/erp-auto-test/target/low-value-write-off-dev-20261026/test-classes/schemas/inventory/storage-item-batch-list-schema.json#\",\"pointer\":\"/items\"}\n    instance: {\"pointer\":\"/0\"}\n    domain: \"validation\"\n    keyword: \"required\"\n    required: [\"batchUuid\",\"origin\"]\n    missing: [\"origin\"]\nerror: object has missing required properties ([\"origin\"])\n    level: \"error\"\n    schema: {\"loadingURI\":\"file:/C:/Users/gigam/IdeaProjects/erp-auto-test/target/low-value-write-off-dev-20261026/test-classes/schemas/inventory/storage-item-batch-list-schema.json#\",\"pointer\":\"/items\"}\n    instance: {\"pointer\":\"/1\"}\n    domain: \"validation\"\n    keyword: \"required\"\n    required: [\"batchUuid\",\"origin\"]\n    missing: [\"origin\"]\n\n  Actual: [{\"id\":53213,\"amount\":10.00000,\"date\":\"2026-10-26T00:00:00Z\",\"batchUuid\":\"a58401c7-50d5-4ca8-8c09-37424a5d14d1\",\"batchNumber\":\"mshp-1571aaab-batch-B\",\"isProduced\":false,\"techmap\":null,\"storage\":{\"id\":5030,\"name\":\"mshp-1571aaab-a-loc_1793008751261_T1\"},\"accResourceId\":null,\"accResourceName\":null},{\"id\":53212,\"amount\":19.00000,\"date\":\"2026-10-26T00:00:00Z\",\"batchUuid\":\"8d2a5ced-9ae7-4eb3-b170-4b6c057ff10c\",\"batchNumber\":\"mshp-1571aaab-batch-A\",\"isProduced\":false,\"techmap\":null,\"storage\":{\"id\":5030,\"name\":\"mshp-1571aaab-a-loc_1793008751261_T1\"},\"accResourceId\":null,\"accResourceName\":null}]\n"
+    },
+    {
+      "testCaseId": "TC-MSHP-UI-008",
+      "status": "PASS",
+      "durationMs": 3373,
+      "executedAt": "2026-10-26T12:01:00.773000",
+      "parameters": [
+        {
+          "name": "role",
+          "value": "accountant"
+        }
+      ],
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-MSHP-API-004",
+      "status": "FAIL",
+      "durationMs": 1190,
+      "executedAt": "2026-10-26T12:00:27.564000",
+      "parameters": [
+        {
+          "name": "variant",
+          "value": "missingAmount"
+        }
+      ],
+      "errorMessage": "1 expectation failed.\nResponse body doesn't match expectation.\nExpected: The content to match the given JSON schema.\nerror: object has missing required properties ([\"origin\"])\n    level: \"error\"\n    schema: {\"loadingURI\":\"file:/C:/Users/gigam/IdeaProjects/erp-auto-test/target/low-value-write-off-dev-20261026/test-classes/schemas/inventory/storage-item-batch-list-schema.json#\",\"pointer\":\"/items\"}\n    instance: {\"pointer\":\"/0\"}\n    domain: \"validation\"\n    keyword: \"required\"\n    required: [\"batchUuid\",\"origin\"]\n    missing: [\"origin\"]\nerror: object has missing required properties ([\"origin\"])\n    level: \"error\"\n    schema: {\"loadingURI\":\"file:/C:/Users/gigam/IdeaProjects/erp-auto-test/target/low-value-write-off-dev-20261026/test-classes/schemas/inventory/storage-item-batch-list-schema.json#\",\"pointer\":\"/items\"}\n    instance: {\"pointer\":\"/1\"}\n    domain: \"validation\"\n    keyword: \"required\"\n    required: [\"batchUuid\",\"origin\"]\n    missing: [\"origin\"]\n\n  Actual: [{\"id\":53213,\"amount\":10.00000,\"date\":\"2026-10-26T00:00:00Z\",\"batchUuid\":\"a58401c7-50d5-4ca8-8c09-37424a5d14d1\",\"batchNumber\":\"mshp-1571aaab-batch-B\",\"isProduced\":false,\"techmap\":null,\"storage\":{\"id\":5030,\"name\":\"mshp-1571aaab-a-loc_1793008751261_T1\"},\"accResourceId\":null,\"accResourceName\":null},{\"id\":53212,\"amount\":19.00000,\"date\":\"2026-10-26T00:00:00Z\",\"batchUuid\":\"8d2a5ced-9ae7-4eb3-b170-4b6c057ff10c\",\"batchNumber\":\"mshp-1571aaab-batch-A\",\"isProduced\":false,\"techmap\":null,\"storage\":{\"id\":5030,\"name\":\"mshp-1571aaab-a-loc_1793008751261_T1\"},\"accResourceId\":null,\"accResourceName\":null}]\n"
+    },
+    {
+      "testCaseId": "TC-MSHP-API-004",
+      "status": "FAIL",
+      "durationMs": 1076,
+      "executedAt": "2026-10-26T12:00:35.245000",
+      "parameters": [
+        {
+          "name": "variant",
+          "value": "external"
+        }
+      ],
+      "errorMessage": "1 expectation failed.\nResponse body doesn't match expectation.\nExpected: The content to match the given JSON schema.\nerror: object has missing required properties ([\"origin\"])\n    level: \"error\"\n    schema: {\"loadingURI\":\"file:/C:/Users/gigam/IdeaProjects/erp-auto-test/target/low-value-write-off-dev-20261026/test-classes/schemas/inventory/storage-item-batch-list-schema.json#\",\"pointer\":\"/items\"}\n    instance: {\"pointer\":\"/0\"}\n    domain: \"validation\"\n    keyword: \"required\"\n    required: [\"batchUuid\",\"origin\"]\n    missing: [\"origin\"]\nerror: object has missing required properties ([\"origin\"])\n    level: \"error\"\n    schema: {\"loadingURI\":\"file:/C:/Users/gigam/IdeaProjects/erp-auto-test/target/low-value-write-off-dev-20261026/test-classes/schemas/inventory/storage-item-batch-list-schema.json#\",\"pointer\":\"/items\"}\n    instance: {\"pointer\":\"/1\"}\n    domain: \"validation\"\n    keyword: \"required\"\n    required: [\"batchUuid\",\"origin\"]\n    missing: [\"origin\"]\n\n  Actual: [{\"id\":53213,\"amount\":10.00000,\"date\":\"2026-10-26T00:00:00Z\",\"batchUuid\":\"a58401c7-50d5-4ca8-8c09-37424a5d14d1\",\"batchNumber\":\"mshp-1571aaab-batch-B\",\"isProduced\":false,\"techmap\":null,\"storage\":{\"id\":5030,\"name\":\"mshp-1571aaab-a-loc_1793008751261_T1\"},\"accResourceId\":null,\"accResourceName\":null},{\"id\":53212,\"amount\":19.00000,\"date\":\"2026-10-26T00:00:00Z\",\"batchUuid\":\"8d2a5ced-9ae7-4eb3-b170-4b6c057ff10c\",\"batchNumber\":\"mshp-1571aaab-batch-A\",\"isProduced\":false,\"techmap\":null,\"storage\":{\"id\":5030,\"name\":\"mshp-1571aaab-a-loc_1793008751261_T1\"},\"accResourceId\":null,\"accResourceName\":null}]\n"
+    },
+    {
+      "testCaseId": "TC-MSHP-API-004",
+      "status": "FAIL",
+      "durationMs": 1091,
+      "executedAt": "2026-10-26T12:00:30.293000",
+      "parameters": [
+        {
+          "name": "variant",
+          "value": "regular"
+        }
+      ],
+      "errorMessage": "1 expectation failed.\nResponse body doesn't match expectation.\nExpected: The content to match the given JSON schema.\nerror: object has missing required properties ([\"origin\"])\n    level: \"error\"\n    schema: {\"loadingURI\":\"file:/C:/Users/gigam/IdeaProjects/erp-auto-test/target/low-value-write-off-dev-20261026/test-classes/schemas/inventory/storage-item-batch-list-schema.json#\",\"pointer\":\"/items\"}\n    instance: {\"pointer\":\"/0\"}\n    domain: \"validation\"\n    keyword: \"required\"\n    required: [\"batchUuid\",\"origin\"]\n    missing: [\"origin\"]\nerror: object has missing required properties ([\"origin\"])\n    level: \"error\"\n    schema: {\"loadingURI\":\"file:/C:/Users/gigam/IdeaProjects/erp-auto-test/target/low-value-write-off-dev-20261026/test-classes/schemas/inventory/storage-item-batch-list-schema.json#\",\"pointer\":\"/items\"}\n    instance: {\"pointer\":\"/1\"}\n    domain: \"validation\"\n    keyword: \"required\"\n    required: [\"batchUuid\",\"origin\"]\n    missing: [\"origin\"]\n\n  Actual: [{\"id\":53213,\"amount\":10.00000,\"date\":\"2026-10-26T00:00:00Z\",\"batchUuid\":\"a58401c7-50d5-4ca8-8c09-37424a5d14d1\",\"batchNumber\":\"mshp-1571aaab-batch-B\",\"isProduced\":false,\"techmap\":null,\"storage\":{\"id\":5030,\"name\":\"mshp-1571aaab-a-loc_1793008751261_T1\"},\"accResourceId\":null,\"accResourceName\":null},{\"id\":53212,\"amount\":19.00000,\"date\":\"2026-10-26T00:00:00Z\",\"batchUuid\":\"8d2a5ced-9ae7-4eb3-b170-4b6c057ff10c\",\"batchNumber\":\"mshp-1571aaab-batch-A\",\"isProduced\":false,\"techmap\":null,\"storage\":{\"id\":5030,\"name\":\"mshp-1571aaab-a-loc_1793008751261_T1\"},\"accResourceId\":null,\"accResourceName\":null}]\n"
+    },
+    {
+      "testCaseId": "TC-MSHP-API-004",
+      "status": "FAIL",
+      "durationMs": 1132,
+      "executedAt": "2026-10-26T12:00:28.958000",
+      "parameters": [
+        {
+          "name": "variant",
+          "value": "overStock"
+        }
+      ],
+      "errorMessage": "1 expectation failed.\nResponse body doesn't match expectation.\nExpected: The content to match the given JSON schema.\nerror: object has missing required properties ([\"origin\"])\n    level: \"error\"\n    schema: {\"loadingURI\":\"file:/C:/Users/gigam/IdeaProjects/erp-auto-test/target/low-value-write-off-dev-20261026/test-classes/schemas/inventory/storage-item-batch-list-schema.json#\",\"pointer\":\"/items\"}\n    instance: {\"pointer\":\"/0\"}\n    domain: \"validation\"\n    keyword: \"required\"\n    required: [\"batchUuid\",\"origin\"]\n    missing: [\"origin\"]\nerror: object has missing required properties ([\"origin\"])\n    level: \"error\"\n    schema: {\"loadingURI\":\"file:/C:/Users/gigam/IdeaProjects/erp-auto-test/target/low-value-write-off-dev-20261026/test-classes/schemas/inventory/storage-item-batch-list-schema.json#\",\"pointer\":\"/items\"}\n    instance: {\"pointer\":\"/1\"}\n    domain: \"validation\"\n    keyword: \"required\"\n    required: [\"batchUuid\",\"origin\"]\n    missing: [\"origin\"]\n\n  Actual: [{\"id\":53213,\"amount\":10.00000,\"date\":\"2026-10-26T00:00:00Z\",\"batchUuid\":\"a58401c7-50d5-4ca8-8c09-37424a5d14d1\",\"batchNumber\":\"mshp-1571aaab-batch-B\",\"isProduced\":false,\"techmap\":null,\"storage\":{\"id\":5030,\"name\":\"mshp-1571aaab-a-loc_1793008751261_T1\"},\"accResourceId\":null,\"accResourceName\":null},{\"id\":53212,\"amount\":19.00000,\"date\":\"2026-10-26T00:00:00Z\",\"batchUuid\":\"8d2a5ced-9ae7-4eb3-b170-4b6c057ff10c\",\"batchNumber\":\"mshp-1571aaab-batch-A\",\"isProduced\":false,\"techmap\":null,\"storage\":{\"id\":5030,\"name\":\"mshp-1571aaab-a-loc_1793008751261_T1\"},\"accResourceId\":null,\"accResourceName\":null}]\n"
+    },
+    {
+      "testCaseId": "TC-MSHP-API-005",
+      "status": "FAIL",
+      "durationMs": 539,
+      "executedAt": "2026-10-26T12:00:15.305000",
+      "parameters": [],
+      "errorMessage": "1 expectation failed.\nResponse body doesn't match expectation.\nExpected: The content to match the given JSON schema.\nerror: object has missing required properties ([\"origin\"])\n    level: \"error\"\n    schema: {\"loadingURI\":\"file:/C:/Users/gigam/IdeaProjects/erp-auto-test/target/low-value-write-off-dev-20261026/test-classes/schemas/inventory/storage-item-batch-list-schema.json#\",\"pointer\":\"/items\"}\n    instance: {\"pointer\":\"/0\"}\n    domain: \"validation\"\n    keyword: \"required\"\n    required: [\"batchUuid\",\"origin\"]\n    missing: [\"origin\"]\nerror: object has missing required properties ([\"origin\"])\n    level: \"error\"\n    schema: {\"loadingURI\":\"file:/C:/Users/gigam/IdeaProjects/erp-auto-test/target/low-value-write-off-dev-20261026/test-classes/schemas/inventory/storage-item-batch-list-schema.json#\",\"pointer\":\"/items\"}\n    instance: {\"pointer\":\"/1\"}\n    domain: \"validation\"\n    keyword: \"required\"\n    required: [\"batchUuid\",\"origin\"]\n    missing: [\"origin\"]\n\n  Actual: [{\"id\":53213,\"amount\":10.00000,\"date\":\"2026-10-26T00:00:00Z\",\"batchUuid\":\"a58401c7-50d5-4ca8-8c09-37424a5d14d1\",\"batchNumber\":\"mshp-1571aaab-batch-B\",\"isProduced\":false,\"techmap\":null,\"storage\":{\"id\":5030,\"name\":\"mshp-1571aaab-a-loc_1793008751261_T1\"},\"accResourceId\":null,\"accResourceName\":null},{\"id\":53212,\"amount\":19.00000,\"date\":\"2026-10-26T00:00:00Z\",\"batchUuid\":\"8d2a5ced-9ae7-4eb3-b170-4b6c057ff10c\",\"batchNumber\":\"mshp-1571aaab-batch-A\",\"isProduced\":false,\"techmap\":null,\"storage\":{\"id\":5030,\"name\":\"mshp-1571aaab-a-loc_1793008751261_T1\"},\"accResourceId\":null,\"accResourceName\":null}]\n"
+    },
+    {
+      "testCaseId": "TC-MSHP-UI-010",
+      "status": "PASS",
+      "durationMs": 4601,
+      "executedAt": "2026-10-26T12:00:49.164000",
+      "parameters": [],
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-MSHP-API-004",
+      "status": "FAIL",
+      "durationMs": 974,
+      "executedAt": "2026-10-26T12:00:34.090000",
+      "parameters": [
+        {
+          "name": "variant",
+          "value": "unknownBatch"
+        }
+      ],
+      "errorMessage": "1 expectation failed.\nResponse body doesn't match expectation.\nExpected: The content to match the given JSON schema.\nerror: object has missing required properties ([\"origin\"])\n    level: \"error\"\n    schema: {\"loadingURI\":\"file:/C:/Users/gigam/IdeaProjects/erp-auto-test/target/low-value-write-off-dev-20261026/test-classes/schemas/inventory/storage-item-batch-list-schema.json#\",\"pointer\":\"/items\"}\n    instance: {\"pointer\":\"/0\"}\n    domain: \"validation\"\n    keyword: \"required\"\n    required: [\"batchUuid\",\"origin\"]\n    missing: [\"origin\"]\nerror: object has missing required properties ([\"origin\"])\n    level: \"error\"\n    schema: {\"loadingURI\":\"file:/C:/Users/gigam/IdeaProjects/erp-auto-test/target/low-value-write-off-dev-20261026/test-classes/schemas/inventory/storage-item-batch-list-schema.json#\",\"pointer\":\"/items\"}\n    instance: {\"pointer\":\"/1\"}\n    domain: \"validation\"\n    keyword: \"required\"\n    required: [\"batchUuid\",\"origin\"]\n    missing: [\"origin\"]\n\n  Actual: [{\"id\":53213,\"amount\":10.00000,\"date\":\"2026-10-26T00:00:00Z\",\"batchUuid\":\"a58401c7-50d5-4ca8-8c09-37424a5d14d1\",\"batchNumber\":\"mshp-1571aaab-batch-B\",\"isProduced\":false,\"techmap\":null,\"storage\":{\"id\":5030,\"name\":\"mshp-1571aaab-a-loc_1793008751261_T1\"},\"accResourceId\":null,\"accResourceName\":null},{\"id\":53212,\"amount\":19.00000,\"date\":\"2026-10-26T00:00:00Z\",\"batchUuid\":\"8d2a5ced-9ae7-4eb3-b170-4b6c057ff10c\",\"batchNumber\":\"mshp-1571aaab-batch-A\",\"isProduced\":false,\"techmap\":null,\"storage\":{\"id\":5030,\"name\":\"mshp-1571aaab-a-loc_1793008751261_T1\"},\"accResourceId\":null,\"accResourceName\":null}]\n"
+    },
+    {
+      "testCaseId": "TC-MSHP-API-004",
+      "status": "FAIL",
+      "durationMs": 1120,
+      "executedAt": "2026-10-26T12:00:23.715000",
+      "parameters": [
+        {
+          "name": "variant",
+          "value": "empty"
+        }
+      ],
+      "errorMessage": "1 expectation failed.\nResponse body doesn't match expectation.\nExpected: The content to match the given JSON schema.\nerror: object has missing required properties ([\"origin\"])\n    level: \"error\"\n    schema: {\"loadingURI\":\"file:/C:/Users/gigam/IdeaProjects/erp-auto-test/target/low-value-write-off-dev-20261026/test-classes/schemas/inventory/storage-item-batch-list-schema.json#\",\"pointer\":\"/items\"}\n    instance: {\"pointer\":\"/0\"}\n    domain: \"validation\"\n    keyword: \"required\"\n    required: [\"batchUuid\",\"origin\"]\n    missing: [\"origin\"]\nerror: object has missing required properties ([\"origin\"])\n    level: \"error\"\n    schema: {\"loadingURI\":\"file:/C:/Users/gigam/IdeaProjects/erp-auto-test/target/low-value-write-off-dev-20261026/test-classes/schemas/inventory/storage-item-batch-list-schema.json#\",\"pointer\":\"/items\"}\n    instance: {\"pointer\":\"/1\"}\n    domain: \"validation\"\n    keyword: \"required\"\n    required: [\"batchUuid\",\"origin\"]\n    missing: [\"origin\"]\n\n  Actual: [{\"id\":53213,\"amount\":10.00000,\"date\":\"2026-10-26T00:00:00Z\",\"batchUuid\":\"a58401c7-50d5-4ca8-8c09-37424a5d14d1\",\"batchNumber\":\"mshp-1571aaab-batch-B\",\"isProduced\":false,\"techmap\":null,\"storage\":{\"id\":5030,\"name\":\"mshp-1571aaab-a-loc_1793008751261_T1\"},\"accResourceId\":null,\"accResourceName\":null},{\"id\":53212,\"amount\":19.00000,\"date\":\"2026-10-26T00:00:00Z\",\"batchUuid\":\"8d2a5ced-9ae7-4eb3-b170-4b6c057ff10c\",\"batchNumber\":\"mshp-1571aaab-batch-A\",\"isProduced\":false,\"techmap\":null,\"storage\":{\"id\":5030,\"name\":\"mshp-1571aaab-a-loc_1793008751261_T1\"},\"accResourceId\":null,\"accResourceName\":null}]\n"
+    },
+    {
+      "testCaseId": "TC-MSHP-API-004",
+      "status": "FAIL",
+      "durationMs": 1092,
+      "executedAt": "2026-10-26T12:00:32.823000",
+      "parameters": [
+        {
+          "name": "variant",
+          "value": "duplicate"
+        }
+      ],
+      "errorMessage": "1 expectation failed.\nResponse body doesn't match expectation.\nExpected: The content to match the given JSON schema.\nerror: object has missing required properties ([\"origin\"])\n    level: \"error\"\n    schema: {\"loadingURI\":\"file:/C:/Users/gigam/IdeaProjects/erp-auto-test/target/low-value-write-off-dev-20261026/test-classes/schemas/inventory/storage-item-batch-list-schema.json#\",\"pointer\":\"/items\"}\n    instance: {\"pointer\":\"/0\"}\n    domain: \"validation\"\n    keyword: \"required\"\n    required: [\"batchUuid\",\"origin\"]\n    missing: [\"origin\"]\nerror: object has missing required properties ([\"origin\"])\n    level: \"error\"\n    schema: {\"loadingURI\":\"file:/C:/Users/gigam/IdeaProjects/erp-auto-test/target/low-value-write-off-dev-20261026/test-classes/schemas/inventory/storage-item-batch-list-schema.json#\",\"pointer\":\"/items\"}\n    instance: {\"pointer\":\"/1\"}\n    domain: \"validation\"\n    keyword: \"required\"\n    required: [\"batchUuid\",\"origin\"]\n    missing: [\"origin\"]\n\n  Actual: [{\"id\":53213,\"amount\":10.00000,\"date\":\"2026-10-26T00:00:00Z\",\"batchUuid\":\"a58401c7-50d5-4ca8-8c09-37424a5d14d1\",\"batchNumber\":\"mshp-1571aaab-batch-B\",\"isProduced\":false,\"techmap\":null,\"storage\":{\"id\":5030,\"name\":\"mshp-1571aaab-a-loc_1793008751261_T1\"},\"accResourceId\":null,\"accResourceName\":null},{\"id\":53212,\"amount\":19.00000,\"date\":\"2026-10-26T00:00:00Z\",\"batchUuid\":\"8d2a5ced-9ae7-4eb3-b170-4b6c057ff10c\",\"batchNumber\":\"mshp-1571aaab-batch-A\",\"isProduced\":false,\"techmap\":null,\"storage\":{\"id\":5030,\"name\":\"mshp-1571aaab-a-loc_1793008751261_T1\"},\"accResourceId\":null,\"accResourceName\":null}]\n"
+    },
+    {
+      "testCaseId": "TC-MSHP-UI-008",
+      "status": "PASS",
+      "durationMs": 3191,
+      "executedAt": "2026-10-26T12:00:57.366000",
+      "parameters": [
+        {
+          "name": "role",
+          "value": "admin"
+        }
+      ],
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-MSHP-API-004",
+      "status": "FAIL",
+      "durationMs": 1078,
+      "executedAt": "2026-10-26T12:00:36.486000",
+      "parameters": [
+        {
+          "name": "variant",
+          "value": "yesterday"
+        }
+      ],
+      "errorMessage": "1 expectation failed.\nResponse body doesn't match expectation.\nExpected: The content to match the given JSON schema.\nerror: object has missing required properties ([\"origin\"])\n    level: \"error\"\n    schema: {\"loadingURI\":\"file:/C:/Users/gigam/IdeaProjects/erp-auto-test/target/low-value-write-off-dev-20261026/test-classes/schemas/inventory/storage-item-batch-list-schema.json#\",\"pointer\":\"/items\"}\n    instance: {\"pointer\":\"/0\"}\n    domain: \"validation\"\n    keyword: \"required\"\n    required: [\"batchUuid\",\"origin\"]\n    missing: [\"origin\"]\nerror: object has missing required properties ([\"origin\"])\n    level: \"error\"\n    schema: {\"loadingURI\":\"file:/C:/Users/gigam/IdeaProjects/erp-auto-test/target/low-value-write-off-dev-20261026/test-classes/schemas/inventory/storage-item-batch-list-schema.json#\",\"pointer\":\"/items\"}\n    instance: {\"pointer\":\"/1\"}\n    domain: \"validation\"\n    keyword: \"required\"\n    required: [\"batchUuid\",\"origin\"]\n    missing: [\"origin\"]\n\n  Actual: [{\"id\":53213,\"amount\":10.00000,\"date\":\"2026-10-26T00:00:00Z\",\"batchUuid\":\"a58401c7-50d5-4ca8-8c09-37424a5d14d1\",\"batchNumber\":\"mshp-1571aaab-batch-B\",\"isProduced\":false,\"techmap\":null,\"storage\":{\"id\":5030,\"name\":\"mshp-1571aaab-a-loc_1793008751261_T1\"},\"accResourceId\":null,\"accResourceName\":null},{\"id\":53212,\"amount\":19.00000,\"date\":\"2026-10-26T00:00:00Z\",\"batchUuid\":\"8d2a5ced-9ae7-4eb3-b170-4b6c057ff10c\",\"batchNumber\":\"mshp-1571aaab-batch-A\",\"isProduced\":false,\"techmap\":null,\"storage\":{\"id\":5030,\"name\":\"mshp-1571aaab-a-loc_1793008751261_T1\"},\"accResourceId\":null,\"accResourceName\":null}]\n"
+    }
+  ],
+  "screenshots": [
+    {
+      "testId": "TC-MSHP-API-002",
+      "path": "docs\\audits\\2026-10-26\\initial\\low-value-write-off-evidence\\TC-MSHP-API-002-00a599ae-0.png"
+    },
+    {
+      "testId": "TC-MSHP-API-009",
+      "path": "docs\\audits\\2026-10-26\\initial\\low-value-write-off-evidence\\TC-MSHP-API-009-01e896ad-0.png"
+    },
+    {
+      "testId": "TC-MSHP-UI-002",
+      "path": "docs\\audits\\2026-10-26\\initial\\low-value-write-off-evidence\\TC-MSHP-UI-002-1106b116-0.png"
+    },
+    {
+      "testId": "TC-MSHP-API-008",
+      "path": "docs\\audits\\2026-10-26\\initial\\low-value-write-off-evidence\\TC-MSHP-API-008-291950f2-0.png"
+    },
+    {
+      "testId": "TC-MSHP-API-003",
+      "path": "docs\\audits\\2026-10-26\\initial\\low-value-write-off-evidence\\TC-MSHP-API-003-3bc0ae90-0.png"
+    },
+    {
+      "testId": "TC-MSHP-API-004",
+      "path": "docs\\audits\\2026-10-26\\initial\\low-value-write-off-evidence\\TC-MSHP-API-004-3fcba8c3-0.png"
+    },
+    {
+      "testId": "TC-MSHP-API-007",
+      "path": "docs\\audits\\2026-10-26\\initial\\low-value-write-off-evidence\\TC-MSHP-API-007-4994cac8-0.png"
+    },
+    {
+      "testId": "TC-MSHP-UI-004",
+      "path": "docs\\audits\\2026-10-26\\initial\\low-value-write-off-evidence\\TC-MSHP-UI-004-4f506d04-0.png"
+    },
+    {
+      "testId": "TC-MSHP-UI-009",
+      "path": "docs\\audits\\2026-10-26\\initial\\low-value-write-off-evidence\\TC-MSHP-UI-009-51b2be4b-0.png"
+    },
+    {
+      "testId": "TC-MSHP-UI-003",
+      "path": "docs\\audits\\2026-10-26\\initial\\low-value-write-off-evidence\\TC-MSHP-UI-003-5346101b-0.png"
+    },
+    {
+      "testId": "TC-MSHP-API-004",
+      "path": "docs\\audits\\2026-10-26\\initial\\low-value-write-off-evidence\\TC-MSHP-API-004-5b66786d-0.png"
+    },
+    {
+      "testId": "TC-MSHP-API-001",
+      "path": "docs\\audits\\2026-10-26\\initial\\low-value-write-off-evidence\\TC-MSHP-API-001-74ab4a81-0.png"
+    },
+    {
+      "testId": "TC-MSHP-API-004",
+      "path": "docs\\audits\\2026-10-26\\initial\\low-value-write-off-evidence\\TC-MSHP-API-004-7e749f73-0.png"
+    },
+    {
+      "testId": "TC-MSHP-UI-005",
+      "path": "docs\\audits\\2026-10-26\\initial\\low-value-write-off-evidence\\TC-MSHP-UI-005-8f15803f-0.png"
+    },
+    {
+      "testId": "TC-MSHP-UI-001",
+      "path": "docs\\audits\\2026-10-26\\initial\\low-value-write-off-evidence\\TC-MSHP-UI-001-9313494e-0.png"
+    },
+    {
+      "testId": "TC-MSHP-UI-007",
+      "path": "docs\\audits\\2026-10-26\\initial\\low-value-write-off-evidence\\TC-MSHP-UI-007-95cbe2e1-0.png"
+    },
+    {
+      "testId": "TC-MSHP-API-004",
+      "path": "docs\\audits\\2026-10-26\\initial\\low-value-write-off-evidence\\TC-MSHP-API-004-9e6c194c-0.png"
+    },
+    {
+      "testId": "TC-MSHP-UI-006",
+      "path": "docs\\audits\\2026-10-26\\initial\\low-value-write-off-evidence\\TC-MSHP-UI-006-9ec2d45f-0.png"
+    },
+    {
+      "testId": "TC-MSHP-API-006",
+      "path": "docs\\audits\\2026-10-26\\initial\\low-value-write-off-evidence\\TC-MSHP-API-006-ae888205-0.png"
+    },
+    {
+      "testId": "TC-MSHP-API-004",
+      "path": "docs\\audits\\2026-10-26\\initial\\low-value-write-off-evidence\\TC-MSHP-API-004-b4741e23-0.png"
+    },
+    {
+      "testId": "TC-MSHP-UI-008",
+      "path": "docs\\audits\\2026-10-26\\initial\\low-value-write-off-evidence\\TC-MSHP-UI-008-b6442752-0.png"
+    },
+    {
+      "testId": "TC-MSHP-API-004",
+      "path": "docs\\audits\\2026-10-26\\initial\\low-value-write-off-evidence\\TC-MSHP-API-004-bf530cab-0.png"
+    },
+    {
+      "testId": "TC-MSHP-API-004",
+      "path": "docs\\audits\\2026-10-26\\initial\\low-value-write-off-evidence\\TC-MSHP-API-004-c83aecaa-0.png"
+    },
+    {
+      "testId": "TC-MSHP-API-004",
+      "path": "docs\\audits\\2026-10-26\\initial\\low-value-write-off-evidence\\TC-MSHP-API-004-cfa38816-0.png"
+    },
+    {
+      "testId": "TC-MSHP-API-004",
+      "path": "docs\\audits\\2026-10-26\\initial\\low-value-write-off-evidence\\TC-MSHP-API-004-dd3d688f-0.png"
+    },
+    {
+      "testId": "TC-MSHP-API-005",
+      "path": "docs\\audits\\2026-10-26\\initial\\low-value-write-off-evidence\\TC-MSHP-API-005-e481037e-0.png"
+    },
+    {
+      "testId": "TC-MSHP-UI-010",
+      "path": "docs\\audits\\2026-10-26\\initial\\low-value-write-off-evidence\\TC-MSHP-UI-010-e586fe1d-0.png"
+    },
+    {
+      "testId": "TC-MSHP-API-004",
+      "path": "docs\\audits\\2026-10-26\\initial\\low-value-write-off-evidence\\TC-MSHP-API-004-e857645c-0.png"
+    },
+    {
+      "testId": "TC-MSHP-API-004",
+      "path": "docs\\audits\\2026-10-26\\initial\\low-value-write-off-evidence\\TC-MSHP-API-004-eacff1b2-0.png"
+    },
+    {
+      "testId": "TC-MSHP-API-004",
+      "path": "docs\\audits\\2026-10-26\\initial\\low-value-write-off-evidence\\TC-MSHP-API-004-eb6d0042-0.png"
+    },
+    {
+      "testId": "TC-MSHP-UI-008",
+      "path": "docs\\audits\\2026-10-26\\initial\\low-value-write-off-evidence\\TC-MSHP-UI-008-fa80c8e8-0.png"
+    },
+    {
+      "testId": "TC-MSHP-API-004",
+      "path": "docs\\audits\\2026-10-26\\initial\\low-value-write-off-evidence\\TC-MSHP-API-004-fb582695-0.png"
+    }
+  ],
+  "tcmImport": {
+    "projectId": 1,
+    "remoteRunId": "low-value-write-off-dev-20261026",
+    "environment": "dev",
+    "suite": "low-value-write-off",
+    "runName": "Списання ресурсів МШП / dev",
+    "results": [
+      {
+        "testCaseId": "TC-MSHP-API-001",
+        "status": "PASS",
+        "durationMs": 3060,
+        "executedAt": "2026-10-26T11:59:45.268000",
+        "errorMessage": null
+      },
+      {
+        "testCaseId": "TC-MSHP-API-002",
+        "status": "PASS",
+        "durationMs": 782,
+        "executedAt": "2026-10-26T11:59:44.235000",
+        "errorMessage": null
+      },
+      {
+        "testCaseId": "TC-MSHP-API-003",
+        "status": "PASS",
+        "durationMs": 3556,
+        "executedAt": "2026-10-26T12:01:04.339000",
+        "errorMessage": null
+      },
+      {
+        "testCaseId": "TC-MSHP-API-004",
+        "status": "FAIL",
+        "durationMs": 14235,
+        "executedAt": "2026-10-26T12:00:23.715000",
+        "errorMessage": "parameters=[{\"name\": \"variant\", \"value\": \"negative\"}]\n1 expectation failed.\nResponse body doesn't match expectation.\nExpected: The content to match the given JSON schema.\nerror: object has missing required properties ([\"origin\"])\n    level: \"error\"\n    schema: {\"loadingURI\":\"file:/C:/Users/gigam/IdeaProjects/erp-auto-test/target/low-value-write-off-dev-20261026/test-classes/schemas/inventory/storage-item-batch-list-schema.json#\",\"pointer\":\"/items\"}\n    instance: {\"pointer\":\"/0\"}\n    domain: \"validation\"\n    keyword: \"required\"\n    required: [\"batchUuid\",\"origin\"]\n    missing: [\"origin\"]\nerror: object has missing required properties ([\"origin\"])\n    level: \"error\"\n    schema: {\"loadingURI\":\"file:/C:/Users/gigam/IdeaProjects/erp-auto-test/target/low-value-write-off-dev-20261026/test-classes/schemas/inventory/storage-item-batch-list-schema.json#\",\"pointer\":\"/items\"}\n    instance: {\"pointer\":\"/1\"}\n    domain: \"validation\"\n    keyword: \"required\"\n    required: [\"batchUuid\",\"origin\"]\n    missing: [\"origin\"]\n\n  Actual: [{\"id\":53213,\"amount\":10.00000,\"date\":\"2026-10-26T00:00:00Z\",\"batchUuid\":\"a58401c7-50d5-4ca8-8c09-37424a5d14d1\",\"batchNumber\":\"mshp-1571aaab-batch-B\",\"isProduced\":false,\"techmap\":null,\"storage\":{\"id\":5030,\"name\":\"mshp-1571aaab-a-loc_1793008751261_T1\"},\"accResourceId\":null,\"accResourceName\":null},{\"id\":53212,\"amount\":19.00000,\"date\":\"2026-10-26T00:00:00Z\",\"batchUuid\":\"8d2a5ced-9ae7-4eb3-b170-4b6c057ff10c\",\"batchNumber\":\"mshp-1571aaab-batch-A\",\"isProduced\":false,\"techmap\":null,\"storage\":{\"id\":5030,\"name\":\"mshp-1571aaab-a-loc_1793008751261_T1\"},\"accResourceId\":null,\"accResourceName\":null}]\n\n\nparameters=[{\"name\": \"variant\", \"value\": \"zero\"}]\n1 expectation failed.\nResponse body doesn't match expectation.\nExpected: The content to match the given JSON schema.\nerror: object has missing required properties ([\"origin\"])\n    level: \"error\"\n    schema: {\"loadingURI\":\"file:/C:/Users/gigam/IdeaProjects/erp-auto-test/target/low-value-write-off-dev-20261026/test-classes/schemas/inventory/storage-item-batch-list-schema.json#\",\"pointer\":\"/items\"}\n    instance: {\"pointer\":\"/0\"}\n    domain: \"validation\"\n    keyword: \"required\"\n    required: [\"batchUuid\",\"origin\"]\n    missing: [\"origin\"]\nerror: object has missing required properties ([\"origin\"])\n    level: \"error\"\n    schema: {\"loadingURI\":\"file:/C:/Users/gigam/IdeaProjects/erp-auto-test/target/low-value-write-off-dev-20261026/test-classes/schemas/inventory/storage-item-batch-list-schema.json#\",\"pointer\":\"/items\"}\n    instance: {\"pointer\":\"/1\"}\n    domain: \"validation\"\n    keyword: \"required\"\n    required: [\"batchUuid\",\"origin\"]\n    missing: [\"origin\"]\n\n  Actual: [{\"id\":53213,\"amount\":10.00000,\"date\":\"2026-10-26T00:00:00Z\",\"batchUuid\":\"a58401c7-50d5-4ca8-8c09-37424a5d14d1\",\"batchNumber\":\"mshp-1571aaab-batch-B\",\"isProduced\":false,\"techmap\":null,\"storage\":{\"id\":5030,\"name\":\"mshp-1571aaab-a-loc_1793008751261_T1\"},\"accResourceId\":null,\"accResourceName\":null},{\"id\":53212,\"amount\":19.00000,\"date\":\"2026-10-26T00:00:00Z\",\"batchUuid\":\"8d2a5ced-9ae7-4eb3-b170-4b6c057ff10c\",\"batchNumber\":\"mshp-1571aaab-batch-A\",\"isProduced\":false,\"techmap\":null,\"storage\":{\"id\":5030,\"name\":\"mshp-1571aaab-a-loc_1793008751261_T1\"},\"accResourceId\":null,\"accResourceName\":null}]\n\n\nparameters=[{\"name\": \"variant\", \"value\": \"longComment\"}]\n1 expectation failed.\nResponse body doesn't match expectation.\nExpected: The content to match the given JSON schema.\nerror: object has missing required properties ([\"origin\"])\n    level: \"error\"\n    schema: {\"loadingURI\":\"file:/C:/Users/gigam/IdeaProjects/erp-auto-test/target/low-value-write-off-dev-20261026/test-classes/schemas/inventory/storage-item-batch-list-schema.json#\",\"pointer\":\"/items\"}\n    instance: {\"pointer\":\"/0\"}\n    domain: \"validation\"\n    keyword: \"required\"\n    required: [\"batchUuid\",\"origin\"]\n    missing: [\"origin\"]\nerror: object has missing required properties ([\"origin\"])\n    level: \"error\"\n    schema: {\"loadingURI\":\"file:/C:/Users/gigam/IdeaProjects/erp-auto-test/target/low-value-write-off-dev-20261026/test-classes/schemas/inventory/storage-item-batch-list-schema.json#\",\"pointer\":\"/items\"}\n    instance: {\"pointer\":\"/1\"}\n    domain: \"validation\"\n    keyword: \"required\"\n    required: [\"batchUuid\",\"origin\"]\n    missing: [\"origin\"]\n\n  Actual: [{\"id\":53213,\"amount\":10.00000,\"date\":\"2026-10-26T00:00:00Z\",\"batchUuid\":\"a58401c7-50d5-4ca8-8c09-37424a5d14d1\",\"batchNumber\":\"mshp-1571aaab-batch-B\",\"isProduced\":false,\"techmap\":null,\"storage\":{\"id\":5030,\"name\":\"mshp-1571aaab-a-loc_1793008751261_T1\"},\"accResourceId\":null,\"accResourceName\":null},{\"id\":53212,\"amount\":19.00000,\"date\":\"2026-10-26T00:00:00Z\",\"batchUuid\":\"8d2a5ced-9ae7-4eb3-b170-4b6c057ff10c\",\"batchNumber\":\"mshp-1571aaab-batch-A\",\"isProduced\":false,\"techmap\":null,\"storage\":{\"id\":5030,\"name\":\"mshp-1571aaab-a-loc_1793008751261_T1\"},\"accResourceId\":null,\"accResourceName\":null}]\n\n\nparameters=[{\"name\": \"variant\", \"value\": \"tomorrow\"}]\n1 expectation failed.\nResponse body doesn't match expectation.\nExpected: The content to match the given JSON schema.\nerror: object has missing required properties ([\"origin\"])\n    level: \"error\"\n    schema: {\"loadingURI\":\"file:/C:/Users/gigam/IdeaProjects/erp-auto-test/target/low-value-write-off-dev-20261026/test-classes/schemas/inventory/storage-item-batch-list-schema.json#\",\"pointer\":\"/items\"}\n    instance: {\"pointer\":\"/0\"}\n    domain: \"validation\"\n    keyword: \"required\"\n    required: [\"batchUuid\",\"origin\"]\n    missing: [\"origin\"]\nerror: object has missing required properties ([\"origin\"])\n    level: \"error\"\n    schema: {\"loadingURI\":\"file:/C:/Users/gigam/IdeaProjects/erp-auto-test/target/low-value-write-off-dev-20261026/test-classes/schemas/inventory/storage-item-batch-list-schema.json#\",\"pointer\":\"/items\"}\n    instance: {\"pointer\":\"/1\"}\n    domain: \"validation\"\n    keyword: \"required\"\n    required: [\"batchUuid\",\"origin\"]\n    missing: [\"origin\"]\n\n  Actual: [{\"id\":53213,\"amount\":10.00000,\"date\":\"2026-10-26T00:00:00Z\",\"batchUuid\":\"a58401c7-50d5-4ca8-8c09-37424a5d14d1\",\"batchNumber\":\"mshp-1571aaab-batch-B\",\"isProduced\":false,\"techmap\":null,\"storage\":{\"id\":5030,\"name\":\"mshp-1571aaab-a-loc_1793008751261_T1\"},\"accResourceId\":null,\"accResourceName\":null},{\"id\":53212,\"amount\":19.00000,\"date\":\"2026-10-26T00:00:00Z\",\"batchUuid\":\"8d2a5ced-9ae7-4eb3-b170-4b6c057ff10c\",\"batchNumber\":\"mshp-1571aaab-batch-A\",\"isProduced\":false,\"techmap\":null,\"storage\":{\"id\":5030,\"name\":\"mshp-1571aaab-a-loc_1793008751261_T1\"},\"accResourceId\":null,\"accResourceName\":null}]\n\n\nparameters=[{\"name\": \"variant\", \"value\": \"absent\"}]\n1 expectation failed.\nResponse body doesn't match expectation.\nExpected: The content to match the given JSON schema.\nerror: object has missing required properties ([\"origin\"])\n    level: \"error\"\n    schema: {\"loadingURI\":\"file:/C:/Users/gigam/IdeaProjects/erp-auto-test/target/low-value-write-off-dev-20261026/test-classes/schemas/inventory/storage-item-batch-list-schema.json#\",\"pointer\":\"/items\"}\n    instance: {\"pointer\":\"/0\"}\n    domain: \"validation\"\n    keyword: \"required\"\n    required: [\"batchUuid\",\"origin\"]\n    missing: [\"origin\"]\nerror: object has missing required properties ([\"origin\"])\n    level: \"error\"\n    schema: {\"loadingURI\":\"file:/C:/Users/gigam/IdeaProjects/erp-auto-test/target/low-value-write-off-dev-20261026/test-classes/schemas/inventory/storage-item-batch-list-schema.json#\",\"pointer\":\"/items\"}\n    instance: {\"pointer\":\"/1\"}\n    domain: \"validation\"\n    keyword: \"required\"\n    required: [\"batchUuid\",\"origin\"]\n    missing: [\"origin\"]\n\n  Actual: [{\"id\":53213,\"amount\":10.00000,\"date\":\"2026-10-26T00:00:00Z\",\"batchUuid\":\"a58401c7-50d5-4ca8-8c09-37424a5d14d1\",\"batchNumber\":\"mshp-1571aaab-batch-B\",\"isProduced\":false,\"techmap\":null,\"storage\":{\"id\":5030,\"name\":\"mshp-1571aaab-a-loc_1793008751261_T1\"},\"accResourceId\":null,\"accResourceName\":null},{\"id\":53212,\"amount\":19.00000,\"date\":\"2026-10-26T00:00:00Z\",\"batchUuid\":\"8d2a5ced-9ae7-4eb3-b170-4b6c057ff10c\",\"batchNumber\":\"mshp-1571aaab-batch-A\",\"isProduced\":false,\"techmap\":null,\"storage\":{\"id\":5030,\"name\":\"mshp-1571aaab-a-loc_1793008751261_T1\"},\"accResourceId\":null,\"accResourceName\":null}]\n\n\nparameters=[{\"name\": \"variant\", \"value\": \"missingAmount\"}]\n1 expectation failed.\nResponse body doesn't match expectation.\nExpected: The content to match the given JSON schema.\nerror: object has missing required properties ([\"origin\"])\n    level: \"error\"\n    schema: {\"loadingURI\":\"file:/C:/Users/gigam/IdeaProjects/erp-auto-test/target/low-value-write-off-dev-20261026/test-classes/schemas/inventory/storage-item-batch-list-schema.json#\",\"pointer\":\"/items\"}\n    instance: {\"pointer\":\"/0\"}\n    domain: \"validation\"\n    keyword: \"required\"\n    required: [\"batchUuid\",\"origin\"]\n    missing: [\"origin\"]\nerror: object has missing required properties ([\"origin\"])\n    level: \"error\"\n    schema: {\"loadingURI\":\"file:/C:/Users/gigam/IdeaProjects/erp-auto-test/target/low-value-write-off-dev-20261026/test-classes/schemas/inventory/storage-item-batch-list-schema.json#\",\"pointer\":\"/items\"}\n    instance: {\"pointer\":\"/1\"}\n    domain: \"validation\"\n    keyword: \"required\"\n    required: [\"batchUuid\",\"origin\"]\n    missing: [\"origin\"]\n\n  Actual: [{\"id\":53213,\"amount\":10.00000,\"date\":\"2026-10-26T00:00:00Z\",\"batchUuid\":\"a58401c7-50d5-4ca8-8c09-37424a5d14d1\",\"batchNumber\":\"mshp-1571aaab-batch-B\",\"isProduced\":false,\"techmap\":null,\"storage\":{\"id\":5030,\"name\":\"mshp-1571aaab-a-loc_1793008751261_T1\"},\"accResourceId\":null,\"accResourceName\":null},{\"id\":53212,\"amount\":19.00000,\"date\":\"2026-10-26T00:00:00Z\",\"batchUuid\":\"8d2a5ced-9ae7-4eb3-b170-4b6c057ff10c\",\"batchNumber\":\"mshp-1571aaab-batch-A\",\"isProduced\":false,\"techmap\":null,\"storage\":{\"id\":5030,\"name\":\"mshp-1571aaab-a-loc_1793008751261_T1\"},\"accResourceId\":null,\"accResourceName\":null}]\n\n\nparameters=[{\"name\": \"variant\", \"value\": \"external\"}]\n1 expectation failed.\nResponse body doesn't match expectation.\nExpected: The content to match the given JSON schema.\nerror: object has missing required properties ([\"origin\"])\n    level: \"error\"\n    schema: {\"loadingURI\":\"file:/C:/Users/gigam/IdeaProjects/erp-auto-test/target/low-value-write-off-dev-20261026/test-classes/schemas/inventory/storage-item-batch-list-schema.json#\",\"pointer\":\"/items\"}\n    instance: {\"pointer\":\"/0\"}\n    domain: \"validation\"\n    keyword: \"required\"\n    required: [\"batchUuid\",\"origin\"]\n    missing: [\"origin\"]\nerror: object has missing required properties ([\"origin\"])\n    level: \"error\"\n    schema: {\"loadingURI\":\"file:/C:/Users/gigam/IdeaProjects/erp-auto-test/target/low-value-write-off-dev-20261026/test-classes/schemas/inventory/storage-item-batch-list-schema.json#\",\"pointer\":\"/items\"}\n    instance: {\"pointer\":\"/1\"}\n    domain: \"validation\"\n    keyword: \"required\"\n    required: [\"batchUuid\",\"origin\"]\n    missing: [\"origin\"]\n\n  Actual: [{\"id\":53213,\"amount\":10.00000,\"date\":\"2026-10-26T00:00:00Z\",\"batchUuid\":\"a58401c7-50d5-4ca8-8c09-37424a5d14d1\",\"batchNumber\":\"mshp-1571aaab-batch-B\",\"isProduced\":false,\"techmap\":null,\"storage\":{\"id\":5030,\"name\":\"mshp-1571aaab-a-loc_1793008751261_T1\"},\"accResourceId\":null,\"accResourceName\":null},{\"id\":53212,\"amount\":19.00000,\"date\":\"2026-10-26T00:00:00Z\",\"batchUuid\":\"8d2a5ced-9ae7-4eb3-b170-4b6c057ff10c\",\"batchNumber\":\"mshp-1571aaab-batch-A\",\"isProduced\":false,\"techmap\":null,\"storage\":{\"id\":5030,\"name\":\"mshp-1571aaab-a-loc_1793008751261_T1\"},\"accResourceId\":null,\"accResourceName\":null}]\n\n\nparameters=[{\"name\": \"variant\", \"value\": \"regular\"}]\n1 expectation failed.\nResponse body doesn't match expectation.\nExpected: The content to match the given JSON schema.\nerror: object has missing required properties ([\"origin\"])\n    level: \"error\"\n    schema: {\"loadingURI\":\"file:/C:/Users/gigam/IdeaProjects/erp-auto-test/target/low-value-write-off-dev-20261026/test-classes/schemas/inventory/storage-item-batch-list-schema.json#\",\"pointer\":\"/items\"}\n    instance: {\"pointer\":\"/0\"}\n    domain: \"validation\"\n    keyword: \"required\"\n    required: [\"batchUuid\",\"origin\"]\n    missing: [\"origin\"]\nerror: object has missing required properties ([\"origin\"])\n    level: \"error\"\n    schema: {\"loadingURI\":\"file:/C:/Users/gigam/IdeaProjects/erp-auto-test/target/low-value-write-off-dev-20261026/test-classes/schemas/inventory/storage-item-batch-list-schema.json#\",\"pointer\":\"/items\"}\n    instance: {\"pointer\":\"/1\"}\n    domain: \"validation\"\n    keyword: \"required\"\n    required: [\"batchUuid\",\"origin\"]\n    missing: [\"origin\"]\n\n  Actual: [{\"id\":53213,\"amount\":10.00000,\"date\":\"2026-10-26T00:00:00Z\",\"batchUuid\":\"a58401c7-50d5-4ca8-8c09-37424a5d14d1\",\"batchNumber\":\"mshp-1571aaab-batch-B\",\"isProduced\":false,\"techmap\":null,\"storage\":{\"id\":5030,\"name\":\"mshp-1571aaab-a-loc_1793008751261_T1\"},\"accResourceId\":null,\"accResourceName\":null},{\"id\":53212,\"amount\":19.00000,\"date\":\"2026-10-26T00:00:00Z\",\"batchUuid\":\"8d2a5ced-9ae7-4eb3-b170-4b6c057ff10c\",\"batchNumber\":\"mshp-1571aaab-batch-A\",\"isProduced\":false,\"techmap\":null,\"storage\":{\"id\":5030,\"name\":\"mshp-1571aaab-a-loc_1793008751261_T1\"},\"accResourceId\":null,\"accResourceName\":null}]\n\n\nparameters=[{\"name\": \"variant\", \"value\": \"overStock\"}]\n1 expectation failed.\nResponse body doesn't match expectation.\nExpected: The content to match the given JSON schema.\nerror: object has missing required properties ([\"origin\"])\n    level: \"error\"\n    schema: {\"loadingURI\":\"file:/C:/Users/gigam/IdeaProjects/erp-auto-test/target/low-value-write-off-dev-20261026/test-classes/schemas/inventory/storage-item-batch-list-schema.json#\",\"pointer\":\"/items\"}\n    instance: {\"pointer\":\"/0\"}\n    domain: \"validation\"\n    keyword: \"required\"\n    required: [\"batchUuid\",\"origin\"]\n    missing: [\"origin\"]\nerror: object has missing required properties ([\"origin\"])\n    level: \"error\"\n    schema: {\"loadingURI\":\"file:/C:/Users/gigam/IdeaProjects/erp-auto-test/target/low-value-write-off-dev-20261026/test-classes/schemas/inventory/storage-item-batch-list-schema.json#\",\"pointer\":\"/items\"}\n    instance: {\"pointer\":\"/1\"}\n    domain: \"validation\"\n    keyword: \"required\"\n    required: [\"batchUuid\",\"origin\"]\n    missing: [\"origin\"]\n\n  Actual: [{\"id\":53213,\"amount\":10.00000,\"date\":\"2026-10-26T00:00:00Z\",\"batchUuid\":\"a58401c7-50d5-4ca8-8c09-37424a5d14d1\",\"batchNumber\":\"mshp-1571aaab-batch-B\",\"isProduced\":false,\"techmap\":null,\"storage\":{\"id\":5030,\"name\":\"mshp-1571aaab-a-loc_1793008751261_T1\"},\"accResourceId\":null,\"accResourceName\":null},{\"id\":53212,\"amount\":19.00000,\"date\":\"2026-10-26T00:00:00Z\",\"batchUuid\":\"8d2a5ced-9ae7-4eb3-b170-4b6c057ff10c\",\"batchNumber\":\"mshp-1571aaab-batch-A\",\"isProduced\":false,\"techmap\":null,\"storage\":{\"id\":5030,\"name\":\"mshp-1571aaab-a-loc_1793008751261_T1\"},\"accResourceId\":null,\"accResourceName\":null}]\n\n\nparameters=[{\"name\": \"variant\", \"value\": \"unknownBatch\"}]\n1 expectation failed.\nResponse body doesn't match expectation.\nExpected: The content to match the given JSON schema.\nerror: object has missing required properties ([\"origin\"])\n    level: \"error\"\n    schema: {\"loadingURI\":\"file:/C:/Users/gigam/IdeaProjects/erp-auto-test/target/low-value-write-off-dev-20261026/test-classes/schemas/inventory/storage-item-batch-list-schema.json#\",\"pointer\":\"/items\"}\n    instance: {\"pointer\":\"/0\"}\n    domain: \"validation\"\n    keyword: \"required\"\n    required: [\"batchUuid\",\"origin\"]\n    missing: [\"origin\"]\nerror: object has missing required properties ([\"origin\"])\n    level: \"error\"\n    schema: {\"loadingURI\":\"file:/C:/Users/gigam/IdeaProjects/erp-auto-test/target/low-value-write-off-dev-20261026/test-classes/schemas/inventory/storage-item-batch-list-schema.json#\",\"pointer\":\"/items\"}\n    instance: {\"pointer\":\"/1\"}\n    domain: \"validation\"\n    keyword: \"required\"\n    required: [\"batchUuid\",\"origin\"]\n    missing: [\"origin\"]\n\n  Actual: [{\"id\":53213,\"amount\":10.00000,\"date\":\"2026-10-26T00:00:00Z\",\"batchUuid\":\"a58401c7-50d5-4ca8-8c09-37424a5d14d1\",\"batchNumber\":\"mshp-1571aaab-batch-B\",\"isProduced\":false,\"techmap\":null,\"storage\":{\"id\":5030,\"name\":\"mshp-1571aaab-a-loc_1793008751261_T1\"},\"accResourceId\":null,\"accResourceName\":null},{\"id\":53212,\"amount\":19.00000,\"date\":\"2026-10-26T00:00:00Z\",\"batchUuid\":\"8d2a5ced-9ae7-4eb3-b170-4b6c057ff10c\",\"batchNumber\":\"mshp-1571aaab-batch-A\",\"isProduced\":false,\"techmap\":null,\"storage\":{\"id\":5030,\"name\":\"mshp-1571aaab-a-loc_1793008751261_T1\"},\"accResourceId\":null,\"accResourceName\":null}]\n\n\nparameters=[{\"name\": \"variant\", \"value\": \"empty\"}]\n1 expectation failed.\nResponse body doesn't match expectation.\nExpected: The content to match the given JSON schema.\nerror: object has missing required properties ([\"origin\"])\n    level: \"error\"\n    schema: {\"loadingURI\":\"file:/C:/Users/gigam/IdeaProjects/erp-auto-test/target/low-value-write-off-dev-20261026/test-classes/schemas/inventory/storage-item-batch-list-schema.json#\",\"pointer\":\"/items\"}\n    instance: {\"pointer\":\"/0\"}\n    domain: \"validation\"\n    keyword: \"required\"\n    required: [\"batchUuid\",\"origin\"]\n    missing: [\"origin\"]\nerror: object has missing required properties ([\"origin\"])\n    level: \"error\"\n    schema: {\"loadingURI\":\"file:/C:/Users/gigam/IdeaProjects/erp-auto-test/target/low-value-write-off-dev-20261026/test-classes/schemas/inventory/storage-item-batch-list-schema.json#\",\"pointer\":\"/items\"}\n    instance: {\"pointer\":\"/1\"}\n    domain: \"validation\"\n    keyword: \"required\"\n    required: [\"batchUuid\",\"origin\"]\n    missing: [\"origin\"]\n\n  Actual: [{\"id\":53213,\"amount\":10.00000,\"date\":\"2026-10-26T00:00:00Z\",\"batchUuid\":\"a58401c7-50d5-4ca8-8c09-37424a5d14d1\",\"batchNumber\":\"mshp-1571aaab-batch-B\",\"isProduced\":false,\"techmap\":null,\"storage\":{\"id\":5030,\"name\":\"mshp-1571aaab-a-loc_1793008751261_T1\"},\"accResourceId\":null,\"accResourceName\":null},{\"id\":53212,\"amount\":19.00000,\"date\":\"2026-10-26T00:00:00Z\",\"batchUuid\":\"8d2a5ced-9ae7-4eb3-b170-4b6c057ff10c\",\"batchNumber\":\"mshp-1571aaab-batch-A\",\"isProduced\":false,\"techmap\":null,\"storage\":{\"id\":5030,\"name\":\"mshp-1571aaab-a-loc_1793008751261_T1\"},\"accResourceId\":null,\"accResourceName\":null}]\n\n\nparameters=[{\"name\": \"variant\", \"value\": \"duplicate\"}]\n1 expectation failed.\nResponse body doesn't match expectation.\nExpected: The content to match the given JSON schema.\nerror: object has missing required properties ([\"origin\"])\n    level: \"error\"\n    schema: {\"loadingURI\":\"file:/C:/Users/gigam/IdeaProjects/erp-auto-test/target/low-value-write-off-dev-20261026/test-classes/schemas/inventory/storage-item-batch-list-schema.json#\",\"pointer\":\"/items\"}\n    instance: {\"pointer\":\"/0\"}\n    domain: \"validation\"\n    keyword: \"required\"\n    required: [\"batchUuid\",\"origin\"]\n    missing: [\"origin\"]\nerror: object has missing required properties ([\"origin\"])\n    level: \"error\"\n    schema: {\"loadingURI\":\"file:/C:/Users/gigam/IdeaProjects/erp-auto-test/target/low-value-write-off-dev-20261026/test-classes/schemas/inventory/storage-item-batch-list-schema.json#\",\"pointer\":\"/items\"}\n    instance: {\"pointer\":\"/1\"}\n    domain: \"validation\"\n    keyword: \"required\"\n    required: [\"batchUuid\",\"origin\"]\n    missing: [\"origin\"]\n\n  Actual: [{\"id\":53213,\"amount\":10.00000,\"date\":\"2026-10-26T00:00:00Z\",\"batchUuid\":\"a58401c7-50d5-4ca8-8c09-37424a5d14d1\",\"batchNumber\":\"mshp-1571aaab-batch-B\",\"isProduced\":false,\"techmap\":null,\"storage\":{\"id\":5030,\"name\":\"mshp-1571aaab-a-loc_1793008751261_T1\"},\"accResourceId\":null,\"accResourceName\":null},{\"id\":53212,\"amount\":19.00000,\"date\":\"2026-10-26T00:00:00Z\",\"batchUuid\":\"8d2a5ced-9ae7-4eb3-b170-4b6c057ff10c\",\"batchNumber\":\"mshp-1571aaab-batch-A\",\"isProduced\":false,\"techmap\":null,\"storage\":{\"id\":5030,\"name\":\"mshp-1571aaab-a-loc_1793008751261_T1\"},\"accResourceId\":null,\"accResourceName\":null}]\n\n\nparameters=[{\"name\": \"variant\", \"value\": \"yesterday\"}]\n1 expectation failed.\nResponse body doesn't match expectation.\nExpected: The content to match the given JSON schema.\nerror: object has missing required properties ([\"origin\"])\n    level: \"error\"\n    schema: {\"loadingURI\":\"file:/C:/Users/gigam/IdeaProjects/erp-auto-test/target/low-value-write-off-dev-20261026/test-classes/schemas/inventory/storage-item-batch-list-schema.json#\",\"pointer\":\"/items\"}\n    instance: {\"pointer\":\"/0\"}\n    domain: \"validation\"\n    keyword: \"required\"\n    required: [\"batchUuid\",\"origin\"]\n    missing: [\"origin\"]\nerror: object has missing required properties ([\"origin\"])\n    level: \"error\"\n    schema: {\"loadingURI\":\"file:/C:/Users/gigam/IdeaProjects/erp-auto-test/target/low-value-write-off-dev-20261026/test-classes/schemas/inventory/storage-item-batch-list-schema.json#\",\"pointer\":\"/items\"}\n    instance: {\"pointer\":\"/1\"}\n    domain: \"validation\"\n    keyword: \"required\"\n    required: [\"batchUuid\",\"origin\"]\n    missing: [\"origin\"]\n\n  Actual: [{\"id\":53213,\"amount\":10.00000,\"date\":\"2026-10-26T00:00:00Z\",\"batchUuid\":\"a58401c7-50d5-4ca8-8c09-37424a5d14d1\",\"batchNumber\":\"mshp-1571aaab-batch-B\",\"isProduced\":false,\"techmap\":null,\"storage\":{\"id\":5030,\"name\":\"mshp-1571aaab-a-loc_1793008751261_T1\"},\"accResourceId\":null,\"accResourceName\":null},{\"id\":53212,\"amount\":19.00000,\"date\":\"2026-10-26T00:00:00Z\",\"batchUuid\":\"8d2a5ced-9ae7-4eb3-b170-4b6c057ff10c\",\"batchNumber\":\"mshp-1571aaab-batch-A\",\"isProduced\":false,\"techmap\":null,\"storage\":{\"id\":5030,\"name\":\"mshp-1571aaab-a-loc_1793008751261_T1\"},\"accResourceId\":null,\"accResourceName\":null}]\n"
+      },
+      {
+        "testCaseId": "TC-MSHP-API-005",
+        "status": "FAIL",
+        "durationMs": 539,
+        "executedAt": "2026-10-26T12:00:15.305000",
+        "errorMessage": "parameters=[]\n1 expectation failed.\nResponse body doesn't match expectation.\nExpected: The content to match the given JSON schema.\nerror: object has missing required properties ([\"origin\"])\n    level: \"error\"\n    schema: {\"loadingURI\":\"file:/C:/Users/gigam/IdeaProjects/erp-auto-test/target/low-value-write-off-dev-20261026/test-classes/schemas/inventory/storage-item-batch-list-schema.json#\",\"pointer\":\"/items\"}\n    instance: {\"pointer\":\"/0\"}\n    domain: \"validation\"\n    keyword: \"required\"\n    required: [\"batchUuid\",\"origin\"]\n    missing: [\"origin\"]\nerror: object has missing required properties ([\"origin\"])\n    level: \"error\"\n    schema: {\"loadingURI\":\"file:/C:/Users/gigam/IdeaProjects/erp-auto-test/target/low-value-write-off-dev-20261026/test-classes/schemas/inventory/storage-item-batch-list-schema.json#\",\"pointer\":\"/items\"}\n    instance: {\"pointer\":\"/1\"}\n    domain: \"validation\"\n    keyword: \"required\"\n    required: [\"batchUuid\",\"origin\"]\n    missing: [\"origin\"]\n\n  Actual: [{\"id\":53213,\"amount\":10.00000,\"date\":\"2026-10-26T00:00:00Z\",\"batchUuid\":\"a58401c7-50d5-4ca8-8c09-37424a5d14d1\",\"batchNumber\":\"mshp-1571aaab-batch-B\",\"isProduced\":false,\"techmap\":null,\"storage\":{\"id\":5030,\"name\":\"mshp-1571aaab-a-loc_1793008751261_T1\"},\"accResourceId\":null,\"accResourceName\":null},{\"id\":53212,\"amount\":19.00000,\"date\":\"2026-10-26T00:00:00Z\",\"batchUuid\":\"8d2a5ced-9ae7-4eb3-b170-4b6c057ff10c\",\"batchNumber\":\"mshp-1571aaab-batch-A\",\"isProduced\":false,\"techmap\":null,\"storage\":{\"id\":5030,\"name\":\"mshp-1571aaab-a-loc_1793008751261_T1\"},\"accResourceId\":null,\"accResourceName\":null}]\n"
+      },
+      {
+        "testCaseId": "TC-MSHP-API-006",
+        "status": "FAIL",
+        "durationMs": 1244,
+        "executedAt": "2026-10-26T12:01:31.822000",
+        "errorMessage": "parameters=[]\n\r\nexpected: \"mshp-1571aaab списання\"\r\n but was: \"Списання малоцінних ресурсів #6\""
+      },
+      {
+        "testCaseId": "TC-MSHP-API-007",
+        "status": "FAIL",
+        "durationMs": 415,
+        "executedAt": "2026-10-26T12:00:48.529000",
+        "errorMessage": "parameters=[]\n[List: Something went wrong] \r\nexpected: 200\r\n but was: 500"
+      },
+      {
+        "testCaseId": "TC-MSHP-API-008",
+        "status": "FAIL",
+        "durationMs": 3234,
+        "executedAt": "2026-10-26T12:00:53.932000",
+        "errorMessage": "parameters=[]\n\r\nexpected: 200\r\n but was: 500"
+      },
+      {
+        "testCaseId": "TC-MSHP-API-009",
+        "status": "PASS",
+        "durationMs": 3479,
+        "executedAt": "2026-10-26T12:01:22.696000",
+        "errorMessage": null
+      },
+      {
+        "testCaseId": "TC-MSHP-UI-001",
+        "status": "PASS",
+        "durationMs": 6933,
+        "executedAt": "2026-10-26T12:01:08.106000",
+        "errorMessage": null
+      },
+      {
+        "testCaseId": "TC-MSHP-UI-002",
+        "status": "FAIL",
+        "durationMs": 7214,
+        "executedAt": "2026-10-26T12:01:15.271000",
+        "errorMessage": "parameters=[{\"name\": \"URL\", \"value\": \"https://dev.cukerochka.sbs/resources/update/5650\"}]\nLocator expected to be visible\nCall log:\n  - Locator.expect with timeout 5000ms\n  - waiting for getByText(\"МШП (малоцінні та швидкозношувані предмети) - засоби, що використовують у процесі виробництва продукції і підпадають під списання\", new Page.GetByTextOptions().setExact(true))"
+      },
+      {
+        "testCaseId": "TC-MSHP-UI-003",
+        "status": "PASS",
+        "durationMs": 7159,
+        "executedAt": "2026-10-26T11:59:57.606000",
+        "errorMessage": null
+      },
+      {
+        "testCaseId": "TC-MSHP-UI-004",
+        "status": "FAIL",
+        "durationMs": 10042,
+        "executedAt": "2026-10-26T12:00:05.015000",
+        "errorMessage": "parameters=[]\nLocator expected to be visible\nCall log:\n  - Locator.expect with timeout 5000ms\n  - waiting for getByRole(AriaRole.CHECKBOX, new Page.GetByRoleOptions().setName(\"МШП\").setExact(true))"
+      },
+      {
+        "testCaseId": "TC-MSHP-UI-005",
+        "status": "FAIL",
+        "durationMs": 7892,
+        "executedAt": "2026-10-26T12:00:40.347000",
+        "errorMessage": "parameters=[]\nLocator expected to have value matching regex: \\Qmshp-1571aaab-cloth_1793008755533_T1\\E.*\nReceived: mshp-1571aaab-cloth_1793008755533_T1 - доступно: 15шт\n\nCall log:\n  - Locator.expect with timeout 5000ms\n  - waiting for getByPlaceholder(\"Оберіть ресурс...\").last()\n    9 × locator resolved to <input type=\"text\" role=\"combobox\" autocorrect=\"off\" autocomplete=\"off\" spellcheck=\"false\" id=\"base-ui-_r_2a_\" autocapitalize=\"none\" aria-expanded=\"false\" aria-haspopup=\"listbox\" aria-autocomplete=\"list\" data-slot=\"input-group-control\" placeholder=\"Оберіть ресурс...\" value=\"mshp-1571aaab-cloth_1793008755533_T1 - доступно: 15шт\" class=\"w-full min-w-0 h-8 px-2.5 py-1 outline-none border-input text-base md:text-sm transition-colors focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-d…/>\n      - unexpected value \"mshp-1571aaab-cloth_1793008755533_T1 - доступно: 15шт\""
+      },
+      {
+        "testCaseId": "TC-MSHP-UI-006",
+        "status": "FAIL",
+        "durationMs": 7472,
+        "executedAt": "2026-10-26T12:00:16.062000",
+        "errorMessage": "parameters=[]\nLocator expected to have value matching regex: \\Qmshp-1571aaab-cloth_1793008755533_T1\\E.*\nReceived: mshp-1571aaab-cloth_1793008755533_T1 - доступно: 15шт\n\nCall log:\n  - Locator.expect with timeout 5000ms\n  - waiting for getByPlaceholder(\"Оберіть ресурс...\").last()\n    9 × locator resolved to <input type=\"text\" role=\"combobox\" autocorrect=\"off\" autocomplete=\"off\" spellcheck=\"false\" id=\"base-ui-_r_19_\" autocapitalize=\"none\" aria-expanded=\"false\" aria-haspopup=\"listbox\" aria-autocomplete=\"list\" data-slot=\"input-group-control\" placeholder=\"Оберіть ресурс...\" value=\"mshp-1571aaab-cloth_1793008755533_T1 - доступно: 15шт\" class=\"w-full min-w-0 h-8 px-2.5 py-1 outline-none border-input text-base md:text-sm transition-colors focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-d…/>\n      - unexpected value \"mshp-1571aaab-cloth_1793008755533_T1 - доступно: 15шт\""
+      },
+      {
+        "testCaseId": "TC-MSHP-UI-007",
+        "status": "FAIL",
+        "durationMs": 8590,
+        "executedAt": "2026-10-26T11:59:48.684000",
+        "errorMessage": "parameters=[]\nLocator expected to have value matching regex: \\Qmshp-1571aaab-cloth_1793008755533_T1\\E.*\nReceived: mshp-1571aaab-cloth_1793008755533_T1 - доступно: 15шт\n\nCall log:\n  - Locator.expect with timeout 5000ms\n  - waiting for getByPlaceholder(\"Оберіть ресурс...\").last()\n    9 × locator resolved to <input type=\"text\" role=\"combobox\" autocorrect=\"off\" autocomplete=\"off\" spellcheck=\"false\" id=\"base-ui-_r_19_\" autocapitalize=\"none\" aria-expanded=\"false\" aria-haspopup=\"listbox\" aria-autocomplete=\"list\" data-slot=\"input-group-control\" placeholder=\"Оберіть ресурс...\" value=\"mshp-1571aaab-cloth_1793008755533_T1 - доступно: 15шт\" class=\"w-full min-w-0 h-8 px-2.5 py-1 outline-none border-input text-base md:text-sm transition-colors focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-d…/>\n      - unexpected value \"mshp-1571aaab-cloth_1793008755533_T1 - доступно: 15шт\""
+      },
+      {
+        "testCaseId": "TC-MSHP-UI-008",
+        "status": "PASS",
+        "durationMs": 6564,
+        "executedAt": "2026-10-26T12:00:57.366000",
+        "errorMessage": null
+      },
+      {
+        "testCaseId": "TC-MSHP-UI-009",
+        "status": "PASS",
+        "durationMs": 5247,
+        "executedAt": "2026-10-26T12:01:26.396000",
+        "errorMessage": null
+      },
+      {
+        "testCaseId": "TC-MSHP-UI-010",
+        "status": "PASS",
+        "durationMs": 4601,
+        "executedAt": "2026-10-26T12:00:49.164000",
+        "errorMessage": null
+      }
+    ]
+  }
+}

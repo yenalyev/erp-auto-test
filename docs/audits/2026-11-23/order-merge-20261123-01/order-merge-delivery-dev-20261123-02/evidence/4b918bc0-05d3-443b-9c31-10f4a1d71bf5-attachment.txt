@@ -1,0 +1,16 @@
+HTTP/1.1 200 OK
+Cache-Control=no-cache, no-store, max-age=0, must-revalidate
+Content-Length=725
+Content-Type=application/json
+Date=Mon, 23 Nov 2026 14:40:27 GMT
+Expires=0
+Pragma=no-cache
+Strict-Transport-Security=max-age=31536000 ; includeSubDomains
+Vary=Origin
+Vary=Access-Control-Request-Method
+Vary=Access-Control-Request-Headers
+X-Content-Type-Options=nosniff
+X-Frame-Options=DENY
+X-Xss-Protection=0
+
+{"id":4560,"userId":"2a585545-9a3c-425f-94f1-957b107259f0","username":"autotest-order-admin-7780627e98e4","role":{"id":11,"name":"Замовлення: адміністратор"},"permissionKey":null,"name":"Замовлення: адміністратор","targetScopeKind":"LOCATION","scopeKind":"LOCATION","storage":{"id":7238,"name":"order-merge-5a02d76b-a78d-49ac-be88-b2805edbc28a-requester-B--loc_1795444746935_T1"},"storageKinds":null,"storagePath":"order-merge-5a02d76b-a78d-49ac-be88-b2805edbc28a-root--loc_1795444731696_T1","coveredCount":1,"comment":"Automated test fixture reset","createdBy":"vector","createdAt":"2026-11-23T14:39:20.507509Z","revokedAt":"2026-11-23T14:40:27.919362855Z","revokedBy":"vector"}

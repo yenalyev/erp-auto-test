@@ -1,0 +1,193 @@
+{
+  "runDirectory": "C:\\Users\\gigam\\IdeaProjects\\erp-auto-test\\target\\gp-selective-dev-20261120-02",
+  "counts": {
+    "PASS": 8
+  },
+  "invocations": [
+    {
+      "className": "com.erp.tests.ui.GlobalPlanSelectiveRegenerationTest",
+      "method": "concurrentRegenerationReplayIsIdempotent",
+      "status": "PASS",
+      "durationMs": 7043,
+      "executedAt": "2026-11-20T17:34:25 EET",
+      "errorMessage": null,
+      "testCaseId": "TC-GP-SELECT-API-006"
+    },
+    {
+      "className": "com.erp.tests.ui.GlobalPlanSelectiveRegenerationTest",
+      "method": "concurrentUnrelatedManualEditIsPreserved",
+      "status": "PASS",
+      "durationMs": 6750,
+      "executedAt": "2026-11-20T17:35:03 EET",
+      "errorMessage": null,
+      "testCaseId": "TC-GP-SELECT-API-005"
+    },
+    {
+      "className": "com.erp.tests.ui.GlobalPlanSelectiveRegenerationTest",
+      "method": "explicitConflictChoiceUpdatesAffectedLocationOnly",
+      "status": "PASS",
+      "durationMs": 8180,
+      "executedAt": "2026-11-20T17:35:38 EET",
+      "errorMessage": null,
+      "testCaseId": "TC-GP-SELECT-API-002"
+    },
+    {
+      "className": "com.erp.tests.ui.GlobalPlanSelectiveRegenerationTest",
+      "method": "explicitUiChoicePreservesOtherLocations",
+      "status": "PASS",
+      "durationMs": 15910,
+      "executedAt": "2026-11-20T17:36:14 EET",
+      "errorMessage": null,
+      "testCaseId": "TC-GP-SELECT-UI-002"
+    },
+    {
+      "className": "com.erp.tests.ui.GlobalPlanSelectiveRegenerationTest",
+      "method": "previewCancellationPreservesAllManualPlans",
+      "status": "PASS",
+      "durationMs": 13888,
+      "executedAt": "2026-11-20T17:36:57 EET",
+      "errorMessage": null,
+      "testCaseId": "TC-GP-SELECT-UI-001"
+    },
+    {
+      "className": "com.erp.tests.ui.GlobalPlanSelectiveRegenerationTest",
+      "method": "readerCannotRegeneratePlans",
+      "status": "PASS",
+      "durationMs": 18371,
+      "executedAt": "2026-11-20T17:37:39 EET",
+      "errorMessage": null,
+      "testCaseId": "TC-GP-SELECT-API-004"
+    },
+    {
+      "className": "com.erp.tests.ui.GlobalPlanSelectiveRegenerationTest",
+      "method": "staleSnapshotDoesNotDestroyManualPlans",
+      "status": "PASS",
+      "durationMs": 6942,
+      "executedAt": "2026-11-20T17:38:35 EET",
+      "errorMessage": null,
+      "testCaseId": "TC-GP-SELECT-API-003"
+    },
+    {
+      "className": "com.erp.tests.ui.GlobalPlanSelectiveRegenerationTest",
+      "method": "unaffectedManualChangesSurviveRecalculationAndReplay",
+      "status": "PASS",
+      "durationMs": 11587,
+      "executedAt": "2026-11-20T17:39:12 EET",
+      "errorMessage": null,
+      "testCaseId": "TC-GP-SELECT-API-001"
+    }
+  ],
+  "configurationFailures": [],
+  "cleanup": [
+    {
+      "className": "com.erp.tests.ui.GlobalPlanSelectiveRegenerationTest",
+      "method": "cleanupSelective",
+      "status": "PASS",
+      "durationMs": 18261,
+      "executedAt": "2026-11-20T17:34:32 EET",
+      "errorMessage": null
+    },
+    {
+      "className": "com.erp.tests.ui.GlobalPlanSelectiveRegenerationTest",
+      "method": "cleanupSelective",
+      "status": "PASS",
+      "durationMs": 15423,
+      "executedAt": "2026-11-20T17:35:10 EET",
+      "errorMessage": null
+    },
+    {
+      "className": "com.erp.tests.ui.GlobalPlanSelectiveRegenerationTest",
+      "method": "cleanupSelective",
+      "status": "PASS",
+      "durationMs": 16480,
+      "executedAt": "2026-11-20T17:35:46 EET",
+      "errorMessage": null
+    },
+    {
+      "className": "com.erp.tests.ui.GlobalPlanSelectiveRegenerationTest",
+      "method": "cleanupSelective",
+      "status": "PASS",
+      "durationMs": 14720,
+      "executedAt": "2026-11-20T17:36:30 EET",
+      "errorMessage": null
+    },
+    {
+      "className": "com.erp.tests.ui.GlobalPlanSelectiveRegenerationTest",
+      "method": "cleanupSelective",
+      "status": "PASS",
+      "durationMs": 15670,
+      "executedAt": "2026-11-20T17:37:11 EET",
+      "errorMessage": null
+    },
+    {
+      "className": "com.erp.tests.ui.GlobalPlanSelectiveRegenerationTest",
+      "method": "cleanupSelective",
+      "status": "PASS",
+      "durationMs": 22124,
+      "executedAt": "2026-11-20T17:37:57 EET",
+      "errorMessage": null
+    },
+    {
+      "className": "com.erp.tests.ui.GlobalPlanSelectiveRegenerationTest",
+      "method": "cleanupSelective",
+      "status": "PASS",
+      "durationMs": 18171,
+      "executedAt": "2026-11-20T17:38:42 EET",
+      "errorMessage": null
+    },
+    {
+      "className": "com.erp.tests.ui.GlobalPlanSelectiveRegenerationTest",
+      "method": "cleanupSelective",
+      "status": "PASS",
+      "durationMs": 14410,
+      "executedAt": "2026-11-20T17:39:24 EET",
+      "errorMessage": null
+    }
+  ],
+  "screenshots": [
+    {
+      "name": "TC-GP-SELECT-API-004 - final state",
+      "file": "e3721cb0-8017-4a0d-9ce1-0a5d23842f3a-attachment.png"
+    },
+    {
+      "name": "TC-GP-SELECT-API-006 - final state",
+      "file": "8db95ed5-5c3b-45e3-b317-29b196987261-attachment.png"
+    },
+    {
+      "name": "TC-GP-SELECT-UI-002 — explicit affected resource choice",
+      "file": "cfa7f252-dcc2-483e-8a69-ba8991df633d-attachment.png"
+    },
+    {
+      "name": "TC-GP-SELECT-UI-002 — selectively regenerated plans",
+      "file": "e35dc630-8146-4cdf-b6cb-91c668e0e61e-attachment.png"
+    },
+    {
+      "name": "TC-GP-SELECT-UI-002 - final state",
+      "file": "267a1f1b-1e4e-40b1-a9d7-eec20356b48b-attachment.png"
+    },
+    {
+      "name": "TC-GP-SELECT-API-002 - final state",
+      "file": "40c82e52-5405-4365-9d24-b3df20b9b7ac-attachment.png"
+    },
+    {
+      "name": "TC-GP-SELECT-API-001 - final state",
+      "file": "c14a59ba-3a3d-4271-8d06-156b27195eeb-attachment.png"
+    },
+    {
+      "name": "TC-GP-SELECT-UI-001 — changed-location preview before cancel",
+      "file": "9b05239f-28b2-4441-834c-0f114e4a0aac-attachment.png"
+    },
+    {
+      "name": "TC-GP-SELECT-UI-001 - final state",
+      "file": "3e2a9ec9-0701-48a4-83e9-5f1b2e906a30-attachment.png"
+    },
+    {
+      "name": "TC-GP-SELECT-API-003 - final state",
+      "file": "82f60345-80cf-4238-9b28-68eb0ae66900-attachment.png"
+    },
+    {
+      "name": "TC-GP-SELECT-API-005 - final state",
+      "file": "8a114e43-ebf3-425e-927a-b73a9f4d4861-attachment.png"
+    }
+  ]
+}

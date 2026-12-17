@@ -1,0 +1,182 @@
+{
+  "environment": "dev",
+  "endpoint": "https://dev.cukerochka.sbs",
+  "runDirectory": "target\\mshp-excel-dev-20261028-02",
+  "timezone": "Europe/Kyiv",
+  "counts": {
+    "FAIL": 8
+  },
+  "regressionCounts": {
+    "PASS": 3
+  },
+  "regressionResults": [
+    {
+      "testCaseId": "TC-MSHP-UI-010",
+      "status": "PASS",
+      "durationMs": 5931,
+      "executedAt": "2026-10-28T11:08:29.401000",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-MSHP-API-007",
+      "status": "PASS",
+      "durationMs": 3106,
+      "executedAt": "2026-10-28T11:08:17.702000",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-MSHP-API-008",
+      "status": "PASS",
+      "durationMs": 8013,
+      "executedAt": "2026-10-28T11:08:21.050000",
+      "errorMessage": null
+    }
+  ],
+  "testngCounts": {
+    "passed": "3",
+    "failed": "8",
+    "skipped": "0",
+    "total": "11"
+  },
+  "configurationFailures": [],
+  "attachments": [
+    {
+      "testCaseId": "TC-MSHP-XLSX-UI-002",
+      "name": "TC-MSHP-XLSX-UI-002 — пошук cloth",
+      "path": "docs\\audits\\2026-10-28\\mshp-excel-dev-20261028-02-evidence\\TC-MSHP-XLSX-UI-002-0.png"
+    },
+    {
+      "testCaseId": "TC-MSHP-XLSX-UI-002",
+      "name": "TC-MSHP-XLSX-UI-002 - failure",
+      "path": "docs\\audits\\2026-10-28\\mshp-excel-dev-20261028-02-evidence\\TC-MSHP-XLSX-UI-002-1.png"
+    },
+    {
+      "testCaseId": "TC-MSHP-XLSX-UI-008",
+      "name": "TC-MSHP-XLSX-UI-008 - failure",
+      "path": "docs\\audits\\2026-10-28\\mshp-excel-dev-20261028-02-evidence\\TC-MSHP-XLSX-UI-008-0.png"
+    },
+    {
+      "testCaseId": "TC-MSHP-XLSX-UI-001",
+      "name": "TC-MSHP-XLSX-UI-001 — журнал і кнопка експорту",
+      "path": "docs\\audits\\2026-10-28\\mshp-excel-dev-20261028-02-evidence\\TC-MSHP-XLSX-UI-001-0.png"
+    },
+    {
+      "testCaseId": "TC-MSHP-XLSX-UI-001",
+      "name": "TC-MSHP-XLSX-UI-001 - failure",
+      "path": "docs\\audits\\2026-10-28\\mshp-excel-dev-20261028-02-evidence\\TC-MSHP-XLSX-UI-001-1.png"
+    },
+    {
+      "testCaseId": "TC-MSHP-UI-010",
+      "name": "TC-MSHP-UI-010 - final state",
+      "path": "docs\\audits\\2026-10-28\\mshp-excel-dev-20261028-02-evidence\\TC-MSHP-UI-010-0.png"
+    },
+    {
+      "testCaseId": "TC-MSHP-XLSX-UI-005",
+      "name": "TC-MSHP-XLSX-UI-005 — перетин фільтрів",
+      "path": "docs\\audits\\2026-10-28\\mshp-excel-dev-20261028-02-evidence\\TC-MSHP-XLSX-UI-005-0.png"
+    },
+    {
+      "testCaseId": "TC-MSHP-XLSX-UI-005",
+      "name": "TC-MSHP-XLSX-UI-005 - failure",
+      "path": "docs\\audits\\2026-10-28\\mshp-excel-dev-20261028-02-evidence\\TC-MSHP-XLSX-UI-005-1.png"
+    },
+    {
+      "testCaseId": "TC-MSHP-XLSX-UI-004",
+      "name": "TC-MSHP-XLSX-UI-004 — один день, обидві межі",
+      "path": "docs\\audits\\2026-10-28\\mshp-excel-dev-20261028-02-evidence\\TC-MSHP-XLSX-UI-004-0.png"
+    },
+    {
+      "testCaseId": "TC-MSHP-XLSX-UI-004",
+      "name": "TC-MSHP-XLSX-UI-004 - failure",
+      "path": "docs\\audits\\2026-10-28\\mshp-excel-dev-20261028-02-evidence\\TC-MSHP-XLSX-UI-004-1.png"
+    },
+    {
+      "testCaseId": "TC-MSHP-XLSX-UI-006",
+      "name": "TC-MSHP-XLSX-UI-006 - failure",
+      "path": "docs\\audits\\2026-10-28\\mshp-excel-dev-20261028-02-evidence\\TC-MSHP-XLSX-UI-006-0.png"
+    },
+    {
+      "testCaseId": "TC-MSHP-API-007",
+      "name": "TC-MSHP-API-007 - final state",
+      "path": "docs\\audits\\2026-10-28\\mshp-excel-dev-20261028-02-evidence\\TC-MSHP-API-007-0.png"
+    },
+    {
+      "testCaseId": "TC-MSHP-XLSX-UI-007",
+      "name": "TC-MSHP-XLSX-UI-007 - failure",
+      "path": "docs\\audits\\2026-10-28\\mshp-excel-dev-20261028-02-evidence\\TC-MSHP-XLSX-UI-007-0.png"
+    },
+    {
+      "testCaseId": "TC-MSHP-API-008",
+      "name": "TC-MSHP-API-008 - final state",
+      "path": "docs\\audits\\2026-10-28\\mshp-excel-dev-20261028-02-evidence\\TC-MSHP-API-008-0.png"
+    },
+    {
+      "testCaseId": "TC-MSHP-XLSX-UI-003",
+      "name": "TC-MSHP-XLSX-UI-003 — категорія та A",
+      "path": "docs\\audits\\2026-10-28\\mshp-excel-dev-20261028-02-evidence\\TC-MSHP-XLSX-UI-003-0.png"
+    },
+    {
+      "testCaseId": "TC-MSHP-XLSX-UI-003",
+      "name": "TC-MSHP-XLSX-UI-003 - failure",
+      "path": "docs\\audits\\2026-10-28\\mshp-excel-dev-20261028-02-evidence\\TC-MSHP-XLSX-UI-003-1.png"
+    }
+  ],
+  "results": [
+    {
+      "testCaseId": "TC-MSHP-XLSX-UI-001",
+      "status": "FAIL",
+      "durationMs": 8379,
+      "executedAt": "2026-10-28T11:05:52.474000",
+      "errorMessage": "Unexpected RegEx flag, only CASE_INSENSITIVE, DOTALL and MULTILINE are supported."
+    },
+    {
+      "testCaseId": "TC-MSHP-XLSX-UI-002",
+      "status": "FAIL",
+      "durationMs": 3897,
+      "executedAt": "2026-10-28T11:06:12.536000",
+      "errorMessage": "Unexpected RegEx flag, only CASE_INSENSITIVE, DOTALL and MULTILINE are supported."
+    },
+    {
+      "testCaseId": "TC-MSHP-XLSX-UI-003",
+      "status": "FAIL",
+      "durationMs": 4867,
+      "executedAt": "2026-10-28T11:05:42.919000",
+      "errorMessage": "Unexpected RegEx flag, only CASE_INSENSITIVE, DOTALL and MULTILINE are supported."
+    },
+    {
+      "testCaseId": "TC-MSHP-XLSX-UI-004",
+      "status": "FAIL",
+      "durationMs": 3252,
+      "executedAt": "2026-10-28T11:06:09.087000",
+      "errorMessage": "Unexpected RegEx flag, only CASE_INSENSITIVE, DOTALL and MULTILINE are supported."
+    },
+    {
+      "testCaseId": "TC-MSHP-XLSX-UI-005",
+      "status": "FAIL",
+      "durationMs": 4310,
+      "executedAt": "2026-10-28T11:05:47.991000",
+      "errorMessage": "Unexpected RegEx flag, only CASE_INSENSITIVE, DOTALL and MULTILINE are supported."
+    },
+    {
+      "testCaseId": "TC-MSHP-XLSX-UI-006",
+      "status": "FAIL",
+      "durationMs": 7614,
+      "executedAt": "2026-10-28T11:06:01.280000",
+      "errorMessage": "Locator expected to be visible\nCall log:\n  - Locator.expect with timeout 5000ms\n  - waiting for getByText(\"Записів не знайдено\", new Page.GetByTextOptions().setExact(true))"
+    },
+    {
+      "testCaseId": "TC-MSHP-XLSX-UI-007",
+      "status": "FAIL",
+      "durationMs": 60168,
+      "executedAt": "2026-10-28T11:06:16.630000",
+      "errorMessage": "Error {\n  message='Timeout 30000ms exceeded.\n  name='TimeoutError\n  stack='TimeoutError: Timeout 30000ms exceeded.\n    at ProgressController.run (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-5490237529725021432\\package\\lib\\server\\progress.js:75:26)\n    at Frame.click (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-5490237529725021432\\package\\lib\\server\\frames.js:1021:23)\n    at FrameDispatcher.click (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-5490237529725021432\\package\\lib\\server\\dispatchers\\frameDispatcher.js:159:30)\n    at FrameDispatcher._handleCommand (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-5490237529725021432\\package\\lib\\server\\dispatchers\\dispatcher.js:94:40)\n    at DispatcherConnection.dispatch (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-5490237529725021432\\package\\lib\\server\\dispatchers\\dispatcher.js:361:39)\n}\nCall log:\n-   - waiting for getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName(\"Далі\").setExact(true))\n"
+    },
+    {
+      "testCaseId": "TC-MSHP-XLSX-UI-008",
+      "status": "FAIL",
+      "durationMs": 8685,
+      "executedAt": "2026-10-28T11:05:33.913000",
+      "errorMessage": "Unexpected RegEx flag, only CASE_INSENSITIVE, DOTALL and MULTILINE are supported."
+    }
+  ]
+}

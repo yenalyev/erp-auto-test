@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testng-results ignored="0" total="3" passed="3" failed="0" skipped="0">
+  <reporter-output>
+  </reporter-output>
+  <suite started-at="2026-12-16T13:46:16 EET" name="Surefire suite" finished-at="2026-12-16T13:48:19 EET" duration-ms="122631">
+    <groups>
+    </groups>
+    <test started-at="2026-12-16T13:46:16 EET" name="Surefire test" finished-at="2026-12-16T13:48:19 EET" duration-ms="122631">
+      <class name="com.erp.tests.functional.storage.FlyPointOperationHistoryApiTest">
+        <test-method is-config="true" signature="globalSetup()[pri:0, instance:com.erp.tests.functional.storage.FlyPointOperationHistoryApiTest@28ee7bee]" started-at="2026-12-16T13:46:09 EET" name="globalSetup" finished-at="2026-12-16T13:46:16 EET" duration-ms="7650" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- globalSetup -->
+        <test-method is-config="true" signature="baseTestClassSetup()[pri:0, instance:com.erp.tests.functional.storage.FlyPointOperationHistoryApiTest@28ee7bee]" started-at="2026-12-16T13:46:16 EET" name="baseTestClassSetup" finished-at="2026-12-16T13:46:28 EET" duration-ms="11817" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- baseTestClassSetup -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.storage.FlyPointOperationHistoryApiTest@28ee7bee]" started-at="2026-12-16T13:46:28 EET" name="testSetup" finished-at="2026-12-16T13:46:28 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="historyFiltersResourcePeriodCounterpartySupplierAndType()[pri:0, instance:com.erp.tests.functional.storage.FlyPointOperationHistoryApiTest@28ee7bee]" started-at="2026-12-16T13:46:28 EET" name="historyFiltersResourcePeriodCounterpartySupplierAndType" finished-at="2026-12-16T13:46:37 EET" duration-ms="9174" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- historyFiltersResourcePeriodCounterpartySupplierAndType -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.storage.FlyPointOperationHistoryApiTest@28ee7bee]" started-at="2026-12-16T13:46:37 EET" name="testTeardown" finished-at="2026-12-16T13:46:37 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="cleanUpHistoryFixtures()[pri:0, instance:com.erp.tests.functional.storage.FlyPointOperationHistoryApiTest@28ee7bee]" started-at="2026-12-16T13:46:37 EET" name="cleanUpHistoryFixtures" finished-at="2026-12-16T13:46:50 EET" duration-ms="12300" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanUpHistoryFixtures -->
+        <test-method is-config="true" signature="classTeardown()[pri:0, instance:com.erp.tests.functional.storage.FlyPointOperationHistoryApiTest@28ee7bee]" started-at="2026-12-16T13:46:50 EET" name="classTeardown" finished-at="2026-12-16T13:46:50 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- classTeardown -->
+        <test-method is-config="true" signature="globalTeardown()[pri:0, instance:com.erp.tests.functional.storage.FlyPointOperationHistoryApiTest@28ee7bee]" started-at="2026-12-16T13:48:19 EET" name="globalTeardown" finished-at="2026-12-16T13:48:19 EET" duration-ms="231" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- globalTeardown -->
+      </class> <!-- com.erp.tests.functional.storage.FlyPointOperationHistoryApiTest -->
+      <class name="com.erp.tests.ui.FlyPointsUiTest">
+        <test-method is-config="true" signature="baseTestClassSetup()[pri:0, instance:com.erp.tests.ui.FlyPointsUiTest@10177794]" started-at="2026-12-16T13:46:50 EET" name="baseTestClassSetup" finished-at="2026-12-16T13:47:05 EET" duration-ms="15192" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- baseTestClassSetup -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.FlyPointsUiTest@10177794]" started-at="2026-12-16T13:47:05 EET" name="testSetup" finished-at="2026-12-16T13:47:05 EET" duration-ms="146" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="historyFiltersRealMovementsAndShowsSignedAmounts()[pri:0, instance:com.erp.tests.ui.FlyPointsUiTest@10177794]" started-at="2026-12-16T13:47:05 EET" name="historyFiltersRealMovementsAndShowsSignedAmounts" finished-at="2026-12-16T13:47:40 EET" duration-ms="34950" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- historyFiltersRealMovementsAndShowsSignedAmounts -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.FlyPointsUiTest@10177794]" started-at="2026-12-16T13:47:40 EET" name="uiTestTeardown" finished-at="2026-12-16T13:47:40 EET" duration-ms="11" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.FlyPointsUiTest@10177794]" started-at="2026-12-16T13:47:40 EET" name="testTeardown" finished-at="2026-12-16T13:47:40 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.FlyPointsUiTest@10177794]" started-at="2026-12-16T13:47:40 EET" name="testSetup" finished-at="2026-12-16T13:47:41 EET" duration-ms="116" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="operationHistoryTableExposesRequestedColumnsAndFilters()[pri:0, instance:com.erp.tests.ui.FlyPointsUiTest@10177794]" started-at="2026-12-16T13:47:41 EET" name="operationHistoryTableExposesRequestedColumnsAndFilters" finished-at="2026-12-16T13:47:47 EET" duration-ms="6105" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- operationHistoryTableExposesRequestedColumnsAndFilters -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.FlyPointsUiTest@10177794]" started-at="2026-12-16T13:47:48 EET" name="uiTestTeardown" finished-at="2026-12-16T13:47:48 EET" duration-ms="7" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.FlyPointsUiTest@10177794]" started-at="2026-12-16T13:47:48 EET" name="testTeardown" finished-at="2026-12-16T13:47:48 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="cleanupFlyPointsScenario()[pri:0, instance:com.erp.tests.ui.FlyPointsUiTest@10177794]" started-at="2026-12-16T13:47:48 EET" name="cleanupFlyPointsScenario" finished-at="2026-12-16T13:48:19 EET" duration-ms="31173" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupFlyPointsScenario -->
+        <test-method is-config="true" signature="classTeardown()[pri:0, instance:com.erp.tests.ui.FlyPointsUiTest@10177794]" started-at="2026-12-16T13:48:19 EET" name="classTeardown" finished-at="2026-12-16T13:48:19 EET" duration-ms="14" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- classTeardown -->
+      </class> <!-- com.erp.tests.ui.FlyPointsUiTest -->
+    </test> <!-- Surefire test -->
+  </suite> <!-- Surefire suite -->
+</testng-results>

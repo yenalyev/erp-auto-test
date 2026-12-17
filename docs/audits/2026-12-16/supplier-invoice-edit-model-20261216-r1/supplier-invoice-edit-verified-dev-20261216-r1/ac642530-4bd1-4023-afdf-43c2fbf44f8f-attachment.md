@@ -1,0 +1,5 @@
+# SUPPLIER_INVOICE_GET
+
+```
+{"id":179,"supplier":{"id":17151,"name":"invoice-import-control-loc_1797416230016_T3"},"number":"IPf7d81d0370ef-edit-race-b","documentDate":"2026-12-16","status":"CANCELLED","comment":null,"services":[{"id":17152,"name":"IPf7d81d0370ef-service-loc_1797416235522_T3"}],"lines":[{"id":211,"position":0,"kind":"RESOURCE","resourceId":18331,"equipmentModelId":null,"itemName":"IPf7d81d0370ef Alpha","unit":"шт","accResourceId":null,"amount":1.00000,"unitPrice":null,"nomenclatureCode":"OWN-B","documentUnit":"шт","grade":"І","sum":88.88,"manualSum":88.88,"matched":0,"matches":[],"units":[]}],"files":[],"declared":1.00000,"matched":0,"unit":"шт","awaitingGoods":false,"closedAt":null,"closedBy":null,"cancelledAt":"2026-12-16T10:17:28.689181Z","cancelledBy":"vector","createdAt":"2026-12-16T10:17:17.878689Z","createdBy":"vector","version":6,"operations":[],"closeBlockedBy":"FORBIDDEN","reopened":true,"sourceReceipt":{"relocationId":33202,"date":"2026-12-16","documentStatus":"OPTIONAL"},"review":{"ready":false,"attention":[],"incompleteKits":[]}}
+```

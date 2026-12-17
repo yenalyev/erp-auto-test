@@ -1,0 +1,193 @@
+{
+  "endpoint": "http://localhost:18100",
+  "importResult": {
+    "runId": 345,
+    "matched": 15,
+    "created": 15,
+    "updated": 0,
+    "skippedManual": 0,
+    "skippedOutOfScope": 0,
+    "unmatched": [],
+    "outOfScope": []
+  },
+  "saved": {
+    "id": 345,
+    "name": "AUTO nsp-excel-columns-dev-final-20261029",
+    "status": "COMPLETED",
+    "environment": "dev",
+    "version": null,
+    "assignee": "autotest",
+    "testPlanId": 26,
+    "testPlanName": "AUTO TP REQ-NSP-EXCEL",
+    "startedAt": "2026-10-29T09:00:33.049988",
+    "completedAt": "2026-10-29T09:00:33.509513",
+    "createdAt": "2026-10-29T09:00:33.050161",
+    "items": [
+      {
+        "id": 21768,
+        "testId": "TC-NSP-XLSX-API-001",
+        "title": "Повний файл і поля виробів",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-NSP-XLSX-API-001",
+        "executedAt": "2026-10-29T10:52:04.228"
+      },
+      {
+        "id": 21769,
+        "testId": "TC-NSP-XLSX-API-002",
+        "title": "Назва виробу",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-NSP-XLSX-API-002",
+        "executedAt": "2026-10-29T10:52:10.459"
+      },
+      {
+        "id": 21770,
+        "testId": "TC-NSP-XLSX-API-003",
+        "title": "Експорт без застарілого статусу",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-NSP-XLSX-API-003",
+        "executedAt": "2026-10-29T10:52:03.117"
+      },
+      {
+        "id": 21771,
+        "testId": "TC-NSP-XLSX-API-004",
+        "title": "Період і його межі",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-NSP-XLSX-API-004",
+        "executedAt": "2026-10-29T10:52:05.402"
+      },
+      {
+        "id": 21772,
+        "testId": "TC-NSP-XLSX-API-005",
+        "title": "Матеріал і перетин усіх фільтрів",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-NSP-XLSX-API-005",
+        "executedAt": "2026-10-29T10:52:17.411"
+      },
+      {
+        "id": 21773,
+        "testId": "TC-NSP-XLSX-API-006",
+        "title": "Порожній результат і нові фільтри",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-NSP-XLSX-API-006",
+        "executedAt": "2026-10-29T10:52:13.079"
+      },
+      {
+        "id": 21774,
+        "testId": "TC-NSP-XLSX-API-007",
+        "title": "Усі сторінки та локації без мутацій",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-NSP-XLSX-API-007",
+        "executedAt": "2026-10-29T10:51:49.484"
+      },
+      {
+        "id": 21775,
+        "testId": "TC-NSP-XLSX-API-008",
+        "title": "Кількість на одиницю",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-NSP-XLSX-API-008",
+        "executedAt": "2026-10-29T10:52:02.652"
+      },
+      {
+        "id": 21776,
+        "testId": "TC-NSP-XLSX-API-009",
+        "title": "Розрахована кількість матеріалу",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-NSP-XLSX-API-009",
+        "executedAt": "2026-10-29T10:52:20.599"
+      },
+      {
+        "id": 21777,
+        "testId": "TC-NSP-XLSX-API-010",
+        "title": "Опис виробництва",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-NSP-XLSX-API-010",
+        "executedAt": "2026-10-29T10:52:02.259"
+      },
+      {
+        "id": 21778,
+        "testId": "TC-NSP-XLSX-UI-001",
+        "title": "Кожен активний UI-фільтр",
+        "status": "BLOCKED",
+        "actualResult": "ERP dev returned HTTP 502/503 during API cleanup and UI authentication; run stopped after confirmed outage. UI not executed; cleanup incomplete.",
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-NSP-XLSX-UI-001",
+        "executedAt": "2026-10-29T09:00:33.381371"
+      },
+      {
+        "id": 21779,
+        "testId": "TC-NSP-XLSX-UI-002",
+        "title": "Поєднання, зміна й очищення UI-фільтрів",
+        "status": "BLOCKED",
+        "actualResult": "ERP dev returned HTTP 502/503 during API cleanup and UI authentication; run stopped after confirmed outage. UI not executed; cleanup incomplete.",
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-NSP-XLSX-UI-002",
+        "executedAt": "2026-10-29T09:00:33.40739"
+      },
+      {
+        "id": 21780,
+        "testId": "TC-NSP-XLSX-UI-003",
+        "title": "Експорт порожнього журналу",
+        "status": "BLOCKED",
+        "actualResult": "ERP dev returned HTTP 502/503 during API cleanup and UI authentication; run stopped after confirmed outage. UI not executed; cleanup incomplete.",
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-NSP-XLSX-UI-003",
+        "executedAt": "2026-10-29T09:00:33.435138"
+      },
+      {
+        "id": 21781,
+        "testId": "TC-NSP-XLSX-UI-004",
+        "title": "Експорт із другої сторінки",
+        "status": "BLOCKED",
+        "actualResult": "ERP dev returned HTTP 502/503 during API cleanup and UI authentication; run stopped after confirmed outage. UI not executed; cleanup incomplete.",
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-NSP-XLSX-UI-004",
+        "executedAt": "2026-10-29T09:00:33.460767"
+      },
+      {
+        "id": 21782,
+        "testId": "TC-NSP-XLSX-UI-005",
+        "title": "Завантаження кількостей і опису через UI",
+        "status": "BLOCKED",
+        "actualResult": "ERP dev returned HTTP 502/503 during API cleanup and UI authentication; run stopped after confirmed outage. UI not executed; cleanup incomplete.",
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-NSP-XLSX-UI-005",
+        "executedAt": "2026-10-29T09:00:33.486529"
+      }
+    ]
+  }
+}

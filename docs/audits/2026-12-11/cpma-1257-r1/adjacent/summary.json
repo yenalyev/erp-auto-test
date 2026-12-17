@@ -1,0 +1,51 @@
+{
+  "environment": "dev",
+  "suite": "resource-excel-export",
+  "remoteRunId": "cpma-1257-adjacent-dev-20261211-r1",
+  "counts": {
+    "PASS": 4
+  },
+  "configurationFailures": [],
+  "cleanupMethods": [
+    {
+      "method": "cleanupExportResources",
+      "status": "PASS",
+      "errorMessage": null
+    },
+    {
+      "method": "cleanupExportResources",
+      "status": "PASS",
+      "errorMessage": null
+    }
+  ],
+  "results": [
+    {
+      "testCaseId": "TC-RES-XLS-ID-API-003",
+      "status": "PASS",
+      "durationMs": 1079,
+      "executedAt": "2026-12-11T13:35:11",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-RES-XLS-ID-API-001",
+      "status": "PASS",
+      "durationMs": 14431,
+      "executedAt": "2026-12-11T13:35:12",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-RES-XLS-ID-API-002",
+      "status": "PASS",
+      "durationMs": 12410,
+      "executedAt": "2026-12-11T13:35:27",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-RES-XLS-ID-UI-001",
+      "status": "PASS",
+      "durationMs": 17084,
+      "executedAt": "2026-12-11T13:35:41",
+      "errorMessage": null
+    }
+  ]
+}

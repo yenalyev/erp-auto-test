@@ -1,0 +1,310 @@
+{
+  "feature": {
+    "featureId": "REQ-WMS-007-EXCEL",
+    "parentFeatureId": "REQ-WMS-007",
+    "title": "Залишки — експорт в Excel",
+    "description": "Актуальна вибірка /inventory у книзі «Залишок» і «По складах»: фільтри, ієрархія, дробові кількості, бронювання, нулі та доступ до локацій.",
+    "documentation": "# Інвентаризація — експорт залишків в Excel\n\nФіча TCM: `REQ-WMS-007-EXCEL`, батьківська `REQ-WMS-007`. Актуалізовано 21.10.2026.\nПогоджений обсяг: кнопка **«Експорт в Excel» на /inventory («Залишки»)**.\n\n## Поведінка\n\nКнопка формує XLSX актуальної вибірки через `GET /export-analytics/inventory`.\nДля вибраної локації UI передає `parentStorageId` (разом із дочірніми локаціями).\nДля явного вибору локацій або режиму «Всі локації» передається `locations`.\nПоточні `searchTerm`, `categories`, `resourceIds`, `tags`, `suppliers`, `showZeroStock`\nпередаються з форми. Ім'я файлу береться з `Content-Disposition`; книга відкривається як XLSX.\nРезультат не обмежується поточною сторінкою таблиці: сервер перебирає сторінки вибірки по 100 ресурсів.\n\nАркуш **«Залишок»** містить колонки в порядку:\n«Склад», «Назва», «Кількість», «Заброньовано», «Од. виміру», «Категорія».\nОдин рядок відповідає парі склад + ресурс. Кількість — валовий залишок, бронювання зберігається окремо.\n\nАркуш **«По складах»** містить «Назва», «Залишок», «Заброньовано»,\n«Одиниця Виміру», «Категорія», далі назви складів за алфавітом.\nРесурс має один рядок, загальний залишок і бронювання — суми відповідних рядків першого аркуша.\nКолонка складу показує його кількість. Якщо ресурсу на цьому складі немає, комірка порожня.\nСклад без рядків після фільтрації не має колонки. Кількості, дроби та явний нуль — числові комірки Excel.\n\nБез `showZeroStock` або при `false` вичерпані рядки відсутні; при `true` існуючий нульовий StorageItem\nвідображається з числовим 0. Пошук без збігів повертає книгу з обома аркушами й тільки заголовками.\nПовторний експорт після зміни або очищення фільтра використовує новий стан.\n\nДоступ визначається правом `inventory-list::read` на локації. Явне додавання чужої локації в `locations`\nмає відхиляти весь запит із 403. Чужі залишки не потрапляють у дозволений експорт.\nЧитання/експорт не змінює залишки власних або чужих локацій.\n\n## Критерії приймання\n\n- **AC-01:** Кнопка завантажує коректний XLSX з обома аркушами, точними заголовками, ім'ям .xlsx та актуальним UI payload; порожня вибірка має тільки заголовки.\n- **AC-02:** Рядки відповідають парам склад + ресурс; агрегат містить один рядок ресурсу, валову суму, окрему суму броні, точні дробові числа, одиницю й категорію. Динамічні колонки відсортовані, відсутні кількості порожні.\n- **AC-03:** parentStorageId включає доступну ієрархію, locations — лише явний перелік. Пошук, категорія, ресурс, теги, постачальники (OR) та showZeroStock застосовуються до обох аркушів; повторний експорт відповідає поточному стану.\n- **AC-04:** Запит із чужою локацією в locations повертає 403 без файлу. Дозволена книга не містить чужих залишків; усі залишки після експорту незмінні.\n\n## Нові автоматизовані сценарії\n\n### TC-INV-XLSX-API-001 — Точний склад книги для двох локацій [AC-02]\n1. Підготувати R: A=2.25, B=3.5, дочірній склад=1.75, чужий=99; A-only=7, B-only=11, інша категорія на A=17.\n2. Експортувати locations=A,B під restricted owner.\nОчікування: рівно п'ять детальних рядків, R=5.75 в агрегаті, числові типи, Unicode без спотворень; дочірнього й чужого залишків немає. Для A-only/B-only на іншому складі порожня комірка.\n\n### TC-INV-XLSX-API-002 — Ієрархія та явна локація [AC-03]\n1. Під ADMIN експортувати parentStorageId=A, потім locations=A.\n2. Під owner з LOCATION-grants лише на A/B експортувати parentStorageId=A.\nОчікування: у першій книзі ADMIN R=4 з A та дочірнім складом; у другій R=2.25 тільки на A. Owner отримує лише A=2.25, бо не має grant на дочірню локацію. Порожній дочірній склад не має колонки; B і чужа локація відсутні.\n\n### TC-INV-XLSX-API-003 — Фільтри й перетин [AC-03]\n1. Окремо експортувати searchTerm=R, resourceIds=R, tags=унікальний тег R, suppliers=МОУ та їх перетин із categories=категорія R. У R постачальник МОУ, в A-only — Інші, інші ресурси без цієї властивості.\n2. Експортувати іншу категорію та suppliers=МОУ,Інші (OR).\nОчікування: у кожній книзі точні рядки обох аркушів, тільки відповідні ресурси; сторонні ресурси виключені.\n\n### TC-INV-XLSX-API-004 — Нульові залишки [AC-03]\n1. Створити вичерпаний рядок ресурсу Z на A.\n2. Експортувати resourceIds=Z з false → true → false та без showZeroStock.\nОчікування: лише при true є рядок Z з числовим 0 в обох аркушах; інші книги містять тільки заголовки.\n\n### TC-INV-XLSX-API-005 — Порожній результат і скидання [AC-01]\n1. Експортувати пошук без збігів.\n2. Повторити експорт без пошуку.\nОчікування: спочатку два порожні аркуші з заголовками, потім точна повна вибірка A/B, без кешованого результату попередньої дії.\n\n### TC-INV-XLSX-API-006 — Чужа локація [AC-04]\n1. Restricted owner запитує locations=A,foreign.\n2. Виконати позитивний контроль locations=A,B і перечитати залишки всіх тестових локацій.\nОчікування: перший запит 403 без Content-Disposition; дозволений XLSX містить тільки власні залишки, усі кількості й набір ресурсів незмінні.\n\n### TC-WMS-007-026 — Дробові кількості та ненульова бронь [AC-02]\n1. На A/B створити справжні замовлення та бронь R=0.5/1.25 при залишках 2.25/3.5.\n2. Експортувати R на A/B; після перевірки скасувати власні замовлення.\nОчікування: у деталях бронь 0.5/1.25, в агрегаті валовий залишок 5.75 і окрема бронь 1.75; кількості не зменшуються на бронь. Числові типи перевірені.\n\n### TC-INV-XLSX-UI-001 — Пошук, зміна та очищення [AC-03]\n1. У браузері owner відкрити /inventory у режимі всіх доступних локацій.\n2. Пошук R → кнопка Excel; пошук B-only → Excel; очистити → Excel.\nОчікування: три актуальні книги з точними рядками й кількостями; filename .xlsx; запит містить locations і поточний searchTerm, після очищення searchTerm відсутній. Скриншот і XLSX додаються в Allure.\n\n### TC-INV-XLSX-UI-002 — Порожній пошук та перемикач нулів [AC-01]\n1. У браузері задати пошук без збігів, завантажити Excel.\n2. Задати пошук Z, увімкнути показ нулів і експортувати, вимкнути й повторити.\nОчікування: порожній XLSX → Z з числовим 0 → порожній XLSX. В обох аркушах відображений поточний стан; скриншот і файли в Allure.\n\n## Запуск і межі перевірки\n\n```powershell\nmvn test -Denv=dev -Dsuite=inventory-excel-export -Duse.database=false -Dssh.enabled=false -Dsuite.artifact.sweep=false -Dtcm.enabled=false -Dgoogle.sheets.enabled=false\nmvn test -Dsuite=framework -Dtcm.enabled=false -Dgoogle.sheets.enabled=false\n```\n\n`InventoryExcelExportApiTest` — 7 тестів, `InventoryExcelExportUiTest` — 2 тести.\nКласи входять до inventory, regression та окремого inventory-excel-export suite.\nВикористовується ephemeral owner із двома UNIT, власні дочірні/порожня/чужа локації та унікальні ресурси.\nCleanup видаляє власні залишки, архівує ресурси, локації й користувача; довідники користувача не редагуються.\nКожен сценарій перевіряє незмінність усіх залишків fixture.\n\nНаявні регресії TC-WMS-007-023/024/025/028 збережені з їх automation links.\nПоточний suite додає глибші перевірки й автоматизує ненульову бронь TC-WMS-007-026.\nМежа серверної пагінації 100 ресурсів описана за кодом, але цим suite окремо не перевірена.\nСтатуси PASS/FAIL встановлюються лише з фактичного прогону; цей документ не підтверджує успішність виконання.\n\nДжерела контракту (SUT тільки читання): tk-ui `InventoryPage.handleExport`, `api/exportAnalytics.ts`;\ntk `ExportDbController`, `StorageItemExportService`. Legacy `/export-remainder` — окремий експорт.\n",
+    "module": "WMS",
+    "priority": "HIGH"
+  },
+  "acceptanceCriteria": [
+    {
+      "acKey": "AC-01",
+      "text": "Кнопка завантажує коректний XLSX з обома аркушами, точними заголовками, ім'ям .xlsx та актуальним UI payload; порожня вибірка має тільки заголовки."
+    },
+    {
+      "acKey": "AC-02",
+      "text": "Рядки відповідають парам склад + ресурс; агрегат містить один рядок ресурсу, валову суму, окрему суму броні, точні дробові числа, одиницю й категорію. Динамічні колонки відсортовані, відсутні кількості порожні."
+    },
+    {
+      "acKey": "AC-03",
+      "text": "parentStorageId включає доступну ієрархію, locations — лише явний перелік. Пошук, категорія, ресурс, теги, постачальники (OR) та showZeroStock застосовуються до обох аркушів; повторний експорт відповідає поточному стану."
+    },
+    {
+      "acKey": "AC-04",
+      "text": "Запит із чужою локацією в locations повертає 403 без файлу. Дозволена книга не містить чужих залишків; усі залишки після експорту незмінні."
+    }
+  ],
+  "cases": [
+    {
+      "testId": "TC-INV-XLSX-API-001",
+      "featureId": "REQ-WMS-007-EXCEL",
+      "acKey": "AC-02",
+      "title": "Точний склад книги для двох локацій",
+      "description": "InventoryExcelExportApiTest#explicitLocationsHaveExactRowsAndNumericTotals\n1. Підготувати R: A=2.25, B=3.5, дочірній склад=1.75, чужий=99; A-only=7, B-only=11, інша категорія на A=17.\n2. Експортувати locations=A,B під restricted owner.\nОчікування: рівно п'ять детальних рядків, R=5.75 в агрегаті, числові типи, Unicode без спотворень; дочірнього й чужого залишків немає. Для A-only/B-only на іншому складі порожня комірка.",
+      "preconditions": "ERP dev; ADMIN для arrange, ephemeral restricted owner для експорту; власні A/B UNIT, child A, empty child, foreign; R=2.25/3.5/1.75/99, A-only=7, B-only=11, zero=0, інша категорія=17. Для UI Chromium; JDBC не потрібен.",
+      "testData": "InventoryExcelFixture; власні дані видаляються/архівуються після класу; замовлення TC-WMS-007-026 скасовуються у finally.",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Підготувати R: A=2.25, B=3.5, дочірній склад=1.75, чужий=99; A-only=7, B-only=11, інша категорія на A=17.",
+          "expectedText": ""
+        },
+        {
+          "stepOrder": 2,
+          "actionText": "Експортувати locations=A,B під restricted owner.",
+          "expectedText": "рівно п'ять детальних рядків, R=5.75 в агрегаті, числові типи, Unicode без спотворень; дочірнього й чужого залишків немає. Для A-only/B-only на іншому складі порожня комірка."
+        }
+      ],
+      "expectedResult": "рівно п'ять детальних рядків, R=5.75 в агрегаті, числові типи, Unicode без спотворень; дочірнього й чужого залишків немає. Для A-only/B-only на іншому складі порожня комірка.",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "FUNCTIONAL",
+      "tags": "inventory,excel,xlsx,automated,isolated,dev",
+      "apiAutomationIds": [
+        "TC-INV-XLSX-API-001"
+      ],
+      "uiAutomationIds": []
+    },
+    {
+      "testId": "TC-INV-XLSX-API-002",
+      "featureId": "REQ-WMS-007-EXCEL",
+      "acKey": "AC-03",
+      "title": "Ієрархія та явна локація",
+      "description": "InventoryExcelExportApiTest#hierarchyAndExplicitLocationHaveDifferentScopes\n1. Під ADMIN експортувати parentStorageId=A, потім locations=A.\n2. Під owner з LOCATION-grants лише на A/B експортувати parentStorageId=A.\nОчікування: у першій книзі ADMIN R=4 з A та дочірнім складом; у другій R=2.25 тільки на A. Owner отримує лише A=2.25, бо не має grant на дочірню локацію. Порожній дочірній склад не має колонки; B і чужа локація відсутні.",
+      "preconditions": "ERP dev; ADMIN для arrange, ephemeral restricted owner для експорту; власні A/B UNIT, child A, empty child, foreign; R=2.25/3.5/1.75/99, A-only=7, B-only=11, zero=0, інша категорія=17. Для UI Chromium; JDBC не потрібен.",
+      "testData": "InventoryExcelFixture; власні дані видаляються/архівуються після класу; замовлення TC-WMS-007-026 скасовуються у finally.",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Під ADMIN експортувати parentStorageId=A, потім locations=A.",
+          "expectedText": ""
+        },
+        {
+          "stepOrder": 2,
+          "actionText": "Під owner з LOCATION-grants лише на A/B експортувати parentStorageId=A.",
+          "expectedText": "у першій книзі ADMIN R=4 з A та дочірнім складом; у другій R=2.25 тільки на A. Owner отримує лише A=2.25, бо не має grant на дочірню локацію. Порожній дочірній склад не має колонки; B і чужа локація відсутні."
+        }
+      ],
+      "expectedResult": "у першій книзі ADMIN R=4 з A та дочірнім складом; у другій R=2.25 тільки на A. Owner отримує лише A=2.25, бо не має grant на дочірню локацію. Порожній дочірній склад не має колонки; B і чужа локація відсутні.",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "FUNCTIONAL",
+      "tags": "inventory,excel,xlsx,automated,isolated,dev",
+      "apiAutomationIds": [
+        "TC-INV-XLSX-API-002"
+      ],
+      "uiAutomationIds": []
+    },
+    {
+      "testId": "TC-INV-XLSX-API-003",
+      "featureId": "REQ-WMS-007-EXCEL",
+      "acKey": "AC-03",
+      "title": "Фільтри й перетин",
+      "description": "InventoryExcelExportApiTest#filtersAndTheirIntersectionApplyToBothSheets\n1. Окремо експортувати searchTerm=R, resourceIds=R, tags=унікальний тег R, suppliers=МОУ та їх перетин із categories=категорія R. У R постачальник МОУ, в A-only — Інші, інші ресурси без цієї властивості.\n2. Експортувати іншу категорію та suppliers=МОУ,Інші (OR).\nОчікування: у кожній книзі точні рядки обох аркушів, тільки відповідні ресурси; сторонні ресурси виключені.",
+      "preconditions": "ERP dev; ADMIN для arrange, ephemeral restricted owner для експорту; власні A/B UNIT, child A, empty child, foreign; R=2.25/3.5/1.75/99, A-only=7, B-only=11, zero=0, інша категорія=17. Для UI Chromium; JDBC не потрібен.",
+      "testData": "InventoryExcelFixture; власні дані видаляються/архівуються після класу; замовлення TC-WMS-007-026 скасовуються у finally.",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Окремо експортувати searchTerm=R, resourceIds=R, tags=унікальний тег R, suppliers=МОУ та їх перетин із categories=категорія R. У R постачальник МОУ, в A-only — Інші, інші ресурси без цієї властивості.",
+          "expectedText": ""
+        },
+        {
+          "stepOrder": 2,
+          "actionText": "Експортувати іншу категорію та suppliers=МОУ,Інші (OR).",
+          "expectedText": "у кожній книзі точні рядки обох аркушів, тільки відповідні ресурси; сторонні ресурси виключені."
+        }
+      ],
+      "expectedResult": "у кожній книзі точні рядки обох аркушів, тільки відповідні ресурси; сторонні ресурси виключені.",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "FUNCTIONAL",
+      "tags": "inventory,excel,xlsx,automated,isolated,dev",
+      "apiAutomationIds": [
+        "TC-INV-XLSX-API-003"
+      ],
+      "uiAutomationIds": []
+    },
+    {
+      "testId": "TC-INV-XLSX-API-004",
+      "featureId": "REQ-WMS-007-EXCEL",
+      "acKey": "AC-03",
+      "title": "Нульові залишки",
+      "description": "InventoryExcelExportApiTest#zeroStockToggleCanBeRepeated\n1. Створити вичерпаний рядок ресурсу Z на A.\n2. Експортувати resourceIds=Z з false → true → false та без showZeroStock.\nОчікування: лише при true є рядок Z з числовим 0 в обох аркушах; інші книги містять тільки заголовки.",
+      "preconditions": "ERP dev; ADMIN для arrange, ephemeral restricted owner для експорту; власні A/B UNIT, child A, empty child, foreign; R=2.25/3.5/1.75/99, A-only=7, B-only=11, zero=0, інша категорія=17. Для UI Chromium; JDBC не потрібен.",
+      "testData": "InventoryExcelFixture; власні дані видаляються/архівуються після класу; замовлення TC-WMS-007-026 скасовуються у finally.",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Створити вичерпаний рядок ресурсу Z на A.",
+          "expectedText": ""
+        },
+        {
+          "stepOrder": 2,
+          "actionText": "Експортувати resourceIds=Z з false → true → false та без showZeroStock.",
+          "expectedText": "лише при true є рядок Z з числовим 0 в обох аркушах; інші книги містять тільки заголовки."
+        }
+      ],
+      "expectedResult": "лише при true є рядок Z з числовим 0 в обох аркушах; інші книги містять тільки заголовки.",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "FUNCTIONAL",
+      "tags": "inventory,excel,xlsx,automated,isolated,dev",
+      "apiAutomationIds": [
+        "TC-INV-XLSX-API-004"
+      ],
+      "uiAutomationIds": []
+    },
+    {
+      "testId": "TC-INV-XLSX-API-005",
+      "featureId": "REQ-WMS-007-EXCEL",
+      "acKey": "AC-01",
+      "title": "Порожній результат і скидання",
+      "description": "InventoryExcelExportApiTest#emptySearchThenResetDoesNotReusePreviousExport\n1. Експортувати пошук без збігів.\n2. Повторити експорт без пошуку.\nОчікування: спочатку два порожні аркуші з заголовками, потім точна повна вибірка A/B, без кешованого результату попередньої дії.",
+      "preconditions": "ERP dev; ADMIN для arrange, ephemeral restricted owner для експорту; власні A/B UNIT, child A, empty child, foreign; R=2.25/3.5/1.75/99, A-only=7, B-only=11, zero=0, інша категорія=17. Для UI Chromium; JDBC не потрібен.",
+      "testData": "InventoryExcelFixture; власні дані видаляються/архівуються після класу; замовлення TC-WMS-007-026 скасовуються у finally.",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Експортувати пошук без збігів.",
+          "expectedText": ""
+        },
+        {
+          "stepOrder": 2,
+          "actionText": "Повторити експорт без пошуку.",
+          "expectedText": "спочатку два порожні аркуші з заголовками, потім точна повна вибірка A/B, без кешованого результату попередньої дії."
+        }
+      ],
+      "expectedResult": "спочатку два порожні аркуші з заголовками, потім точна повна вибірка A/B, без кешованого результату попередньої дії.",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "FUNCTIONAL",
+      "tags": "inventory,excel,xlsx,automated,isolated,dev",
+      "apiAutomationIds": [
+        "TC-INV-XLSX-API-005"
+      ],
+      "uiAutomationIds": []
+    },
+    {
+      "testId": "TC-INV-XLSX-API-006",
+      "featureId": "REQ-WMS-007-EXCEL",
+      "acKey": "AC-04",
+      "title": "Чужа локація",
+      "description": "InventoryExcelExportApiTest#forbiddenLocationRejectsWholeExplicitExport\n1. Restricted owner запитує locations=A,foreign.\n2. Виконати позитивний контроль locations=A,B і перечитати залишки всіх тестових локацій.\nОчікування: перший запит 403 без Content-Disposition; дозволений XLSX містить тільки власні залишки, усі кількості й набір ресурсів незмінні.",
+      "preconditions": "ERP dev; ADMIN для arrange, ephemeral restricted owner для експорту; власні A/B UNIT, child A, empty child, foreign; R=2.25/3.5/1.75/99, A-only=7, B-only=11, zero=0, інша категорія=17. Для UI Chromium; JDBC не потрібен.",
+      "testData": "InventoryExcelFixture; власні дані видаляються/архівуються після класу; замовлення TC-WMS-007-026 скасовуються у finally.",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Restricted owner запитує locations=A,foreign.",
+          "expectedText": ""
+        },
+        {
+          "stepOrder": 2,
+          "actionText": "Виконати позитивний контроль locations=A,B і перечитати залишки всіх тестових локацій.",
+          "expectedText": "перший запит 403 без Content-Disposition; дозволений XLSX містить тільки власні залишки, усі кількості й набір ресурсів незмінні."
+        }
+      ],
+      "expectedResult": "перший запит 403 без Content-Disposition; дозволений XLSX містить тільки власні залишки, усі кількості й набір ресурсів незмінні.",
+      "priority": "CRITICAL",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "FUNCTIONAL",
+      "tags": "inventory,excel,xlsx,automated,isolated,dev",
+      "apiAutomationIds": [
+        "TC-INV-XLSX-API-006"
+      ],
+      "uiAutomationIds": []
+    },
+    {
+      "testId": "TC-WMS-007-026",
+      "featureId": "REQ-WMS-007-EXCEL",
+      "acKey": "AC-02",
+      "title": "Дробові кількості та ненульова бронь",
+      "description": "InventoryExcelExportApiTest#fractionalStockAndActiveBookingsRemainSeparate\n1. На A/B створити справжні замовлення та бронь R=0.5/1.25 при залишках 2.25/3.5.\n2. Експортувати R на A/B; після перевірки скасувати власні замовлення.\nОчікування: у деталях бронь 0.5/1.25, в агрегаті валовий залишок 5.75 і окрема бронь 1.75; кількості не зменшуються на бронь. Числові типи перевірені.",
+      "preconditions": "ERP dev; ADMIN для arrange, ephemeral restricted owner для експорту; власні A/B UNIT, child A, empty child, foreign; R=2.25/3.5/1.75/99, A-only=7, B-only=11, zero=0, інша категорія=17. Для UI Chromium; JDBC не потрібен.",
+      "testData": "InventoryExcelFixture; власні дані видаляються/архівуються після класу; замовлення TC-WMS-007-026 скасовуються у finally.",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "На A/B створити справжні замовлення та бронь R=0.5/1.25 при залишках 2.25/3.5.",
+          "expectedText": ""
+        },
+        {
+          "stepOrder": 2,
+          "actionText": "Експортувати R на A/B; після перевірки скасувати власні замовлення.",
+          "expectedText": "у деталях бронь 0.5/1.25, в агрегаті валовий залишок 5.75 і окрема бронь 1.75; кількості не зменшуються на бронь. Числові типи перевірені."
+        }
+      ],
+      "expectedResult": "у деталях бронь 0.5/1.25, в агрегаті валовий залишок 5.75 і окрема бронь 1.75; кількості не зменшуються на бронь. Числові типи перевірені.",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "FUNCTIONAL",
+      "tags": "inventory,excel,xlsx,automated,isolated,dev",
+      "apiAutomationIds": [
+        "TC-WMS-007-026"
+      ],
+      "uiAutomationIds": []
+    },
+    {
+      "testId": "TC-INV-XLSX-UI-001",
+      "featureId": "REQ-WMS-007-EXCEL",
+      "acKey": "AC-03",
+      "title": "Пошук, зміна та очищення",
+      "description": "InventoryExcelExportUiTest#searchChangesAndResetProduceFreshWorkbooks\n1. У браузері owner відкрити /inventory у режимі всіх доступних локацій.\n2. Пошук R → кнопка Excel; пошук B-only → Excel; очистити → Excel.\nОчікування: три актуальні книги з точними рядками й кількостями; filename .xlsx; запит містить locations і поточний searchTerm, після очищення searchTerm відсутній. Скриншот і XLSX додаються в Allure.",
+      "preconditions": "ERP dev; ADMIN для arrange, ephemeral restricted owner для експорту; власні A/B UNIT, child A, empty child, foreign; R=2.25/3.5/1.75/99, A-only=7, B-only=11, zero=0, інша категорія=17. Для UI Chromium; JDBC не потрібен.",
+      "testData": "InventoryExcelFixture; власні дані видаляються/архівуються після класу; замовлення TC-WMS-007-026 скасовуються у finally.",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "У браузері owner відкрити /inventory у режимі всіх доступних локацій.",
+          "expectedText": ""
+        },
+        {
+          "stepOrder": 2,
+          "actionText": "Пошук R → кнопка Excel; пошук B-only → Excel; очистити → Excel.",
+          "expectedText": "три актуальні книги з точними рядками й кількостями; filename .xlsx; запит містить locations і поточний searchTerm, після очищення searchTerm відсутній. Скриншот і XLSX додаються в Allure."
+        }
+      ],
+      "expectedResult": "три актуальні книги з точними рядками й кількостями; filename .xlsx; запит містить locations і поточний searchTerm, після очищення searchTerm відсутній. Скриншот і XLSX додаються в Allure.",
+      "priority": "CRITICAL",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "UI",
+      "tags": "inventory,excel,xlsx,automated,isolated,dev",
+      "apiAutomationIds": [],
+      "uiAutomationIds": [
+        "TC-INV-XLSX-UI-001"
+      ]
+    },
+    {
+      "testId": "TC-INV-XLSX-UI-002",
+      "featureId": "REQ-WMS-007-EXCEL",
+      "acKey": "AC-01",
+      "title": "Порожній пошук та перемикач нулів",
+      "description": "InventoryExcelExportUiTest#emptyResultAndZeroToggleExportCurrentState\n1. У браузері задати пошук без збігів, завантажити Excel.\n2. Задати пошук Z, увімкнути показ нулів і експортувати, вимкнути й повторити.\nОчікування: порожній XLSX → Z з числовим 0 → порожній XLSX. В обох аркушах відображений поточний стан; скриншот і файли в Allure.",
+      "preconditions": "ERP dev; ADMIN для arrange, ephemeral restricted owner для експорту; власні A/B UNIT, child A, empty child, foreign; R=2.25/3.5/1.75/99, A-only=7, B-only=11, zero=0, інша категорія=17. Для UI Chromium; JDBC не потрібен.",
+      "testData": "InventoryExcelFixture; власні дані видаляються/архівуються після класу; замовлення TC-WMS-007-026 скасовуються у finally.",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "У браузері задати пошук без збігів, завантажити Excel.",
+          "expectedText": ""
+        },
+        {
+          "stepOrder": 2,
+          "actionText": "Задати пошук Z, увімкнути показ нулів і експортувати, вимкнути й повторити.",
+          "expectedText": "порожній XLSX → Z з числовим 0 → порожній XLSX. В обох аркушах відображений поточний стан; скриншот і файли в Allure."
+        }
+      ],
+      "expectedResult": "порожній XLSX → Z з числовим 0 → порожній XLSX. В обох аркушах відображений поточний стан; скриншот і файли в Allure.",
+      "priority": "CRITICAL",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "UI",
+      "tags": "inventory,excel,xlsx,automated,isolated,dev",
+      "apiAutomationIds": [],
+      "uiAutomationIds": [
+        "TC-INV-XLSX-UI-002"
+      ]
+    }
+  ]
+}

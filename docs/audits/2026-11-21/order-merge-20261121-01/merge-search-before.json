@@ -1,0 +1,74 @@
+[
+  {
+    "id": 1769,
+    "testId": "TC-CMOV-API-001",
+    "title": "Об’єднання знімків та повернення A→B→A",
+    "status": "ACTIVE",
+    "priority": "HIGH",
+    "severity": "MAJOR",
+    "testType": "FUNCTIONAL",
+    "executionStatus": "NOT_RUN",
+    "acId": "AC-01",
+    "featureId": "REQ-CREW-005"
+  },
+  {
+    "id": 1106,
+    "testId": "TC-DEF-032",
+    "title": "Зведення браку об’єднує батьківську та кілька дочірніх локацій",
+    "status": "ACTIVE",
+    "priority": "MEDIUM",
+    "severity": "MAJOR",
+    "testType": "FUNCTIONAL",
+    "executionStatus": "SKIPPED",
+    "acId": "AC-08",
+    "featureId": "REQ-DEF-001"
+  },
+  {
+    "id": 1797,
+    "testId": "TC-EQD-API-007",
+    "title": "Пагінація після сортування та фільтрації",
+    "status": "ACTIVE",
+    "priority": "HIGH",
+    "severity": "MAJOR",
+    "testType": "FUNCTIONAL",
+    "executionStatus": "NOT_RUN",
+    "acId": "AC-04",
+    "featureId": "REQ-EQU-DICT"
+  },
+  {
+    "id": 1243,
+    "testId": "TC-PG-031",
+    "title": "У дії «Видати» виробничі групи відсутні в селекторах локацій",
+    "status": "ACTIVE",
+    "priority": "HIGH",
+    "severity": "MAJOR",
+    "testType": "UI",
+    "executionStatus": "SKIPPED",
+    "acId": "AC-13",
+    "featureId": "REQ-PO-GROUPS"
+  },
+  {
+    "id": 1244,
+    "testId": "TC-PG-032",
+    "title": "У дії «Отримати» виробничі групи відсутні в селекторах локацій",
+    "status": "ACTIVE",
+    "priority": "HIGH",
+    "severity": "MAJOR",
+    "testType": "UI",
+    "executionStatus": "SKIPPED",
+    "acId": "AC-13",
+    "featureId": "REQ-PO-GROUPS"
+  },
+  {
+    "id": 1948,
+    "testId": "TC-TM-CAT-API-002",
+    "title": "Кілька категорій дають об’єднання без дублів",
+    "status": "ACTIVE",
+    "priority": "HIGH",
+    "severity": "MAJOR",
+    "testType": "FUNCTIONAL",
+    "executionStatus": "NOT_RUN",
+    "acId": "AC-05",
+    "featureId": "REQ-MFG-001-03"
+  }
+]

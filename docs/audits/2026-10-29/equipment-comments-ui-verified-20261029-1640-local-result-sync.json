@@ -1,0 +1,49 @@
+{
+  "importResponse": {
+    "runId": 377,
+    "matched": 2,
+    "created": 2,
+    "updated": 0,
+    "skippedManual": 0,
+    "skippedOutOfScope": 0,
+    "unmatched": [],
+    "outOfScope": []
+  },
+  "readback": {
+    "id": 377,
+    "name": "AUTO Обладнання: цільовий ретест приймання і SENT — 29.10.2026 16:40",
+    "status": "COMPLETED",
+    "environment": "dev",
+    "version": null,
+    "assignee": "autotest",
+    "testPlanId": 80,
+    "testPlanName": "AUTO TP REQ-EQU-COMMENT",
+    "startedAt": "2026-10-29T14:43:29.529191",
+    "completedAt": "2026-10-29T14:43:29.628645",
+    "createdAt": "2026-10-29T14:43:29.529315",
+    "items": [
+      {
+        "id": 21941,
+        "testId": "TC-EQC-UI-007",
+        "title": "Опціональний коментар у формі приймання обладнання",
+        "status": "FAIL",
+        "actualResult": "['\\n                false\\n              ']: Expecting any element of:\n  [EquipmentHistoryResponse(dateTime=2026-10-29T14:41:29.001246Z, equipment=SimpleEntityResponse(id=2749, name=eqcomment-79ce7cc6 receive-ui, notes=null), storage=SimpleEntityResponse(id=6869, name=eqcomment-79ce7cc6-target-loc_1793284878953_T1, notes=null), operation=RECEIVED, message=Основний засіб eqcomment-79ce7cc6 receive-ui інв.номер INV-e44c0653-9615-4b22-b1ef-6da4607eebb5 отримано з локації eqcomment-79ce7cc6-source-loc_1793284878643_T1, invoiceNumber=68681, invoiceDownloadUrl=/invoice/27590?senderId=6868&receiverId=6869, comment=setup send)]\nto satisfy the given assertions requirements but none did:\n\nEquipmentHistoryResponse(dateTime=2026-10-29T14:41:29.001246Z, equipment=SimpleEntityResponse(id=2749, name=eqcomment-79ce7cc6 receive-ui, notes=null), storage=SimpleEntityResponse(id=6869, name=eqcomment-79ce7cc6-target-loc_1793284878953_T1, notes=null), operation=RECEIVED, message=Основний засіб eqcomment-79ce7cc6 receive-ui інв.номер INV-e44c0653-9615-4b22-b1ef-6da4607eebb5 отримано з локації eqcomment-79ce7cc6-source-loc_1793284878643_T1, invoiceNumber=68681, invoiceDownloadUrl=/invoice/27590?senderId=6868&receiverId=6869, comment=setup send)\nerror: java.lang.AssertionError: \nExpecting null or empty but was: \"setup send\"\nat com.erp.tests.ui.EquipmentCommentUiTest.lambda$receiveOffersOptionalComment$16(EquipmentCommentUiTest.java:232)\nat com.er\n['\\n                true\\n              ']: Expecting any element of:\n  [EquipmentHistoryResponse(dateTime=2026-10-29T14:41:47.579513Z, equipment=SimpleEntityResponse(id=2750, name=eqcomment-452c9a33 receive-ui, notes=null), storage=SimpleEntityResponse(id=6873, name=eqcomment-452c9a33-target-loc_1793284897442_T1, notes=null), operation=RECEIVED, message=Основний засіб eqcomment-452c9a33 receive-ui інв.номер INV-c37fb164-306c-47db-bd04-93b1bf484b1d отримано з локації eqcomment-452c9a33-source-loc_1793284897111_T1, invoiceNumber=68721, invoiceDownloadUrl=/invoice/27592?senderId=6872&receiverId=6873, comment=setup send eqcomment-452c9a33 Прийнято без пошкоджень ✓)]\nto satisfy the given assertions requirements but none did:\n\nEquipmentHistoryResponse(dateTime=2026-10-29T14:41:47.579513Z, equipment=SimpleEntityResponse(id=2750, name=eqcomment-452c9a33 receive-ui, notes=null), storage=SimpleEntityResponse(id=6873, name=eqcomment-452c9a33-target-loc_1793284897442_T1, notes=null), operation=RECEIVED, message=Основний засіб eqcomment-452c9a33 receive-ui інв.номер INV-c37fb164-306c-47db-bd04-93b1bf484b1d отримано з локації eqcomment-452c9a33-source-loc_1793284897111_T1, invoiceNumber=68721, invoiceDownloadUrl=/invoice/27592?senderId=6872&receiverId=6873, comment=setup send eqcomment-452c9a33 Прийнято без пошкоджень ✓)\nerror: org.opentest4j.AssertionFailedError: \nexpected: \"eqcomment-452c9a33 Прийнято без пошкоджень ✓\"\n but was: \"s",
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-EQC-UI-007",
+        "executedAt": "2026-10-29T16:41:39"
+      },
+      {
+        "id": 21942,
+        "testId": "TC-EQC-UI-008",
+        "title": "Коментарі дев'яти операцій однакові в обох історіях обладнання",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-EQC-UI-008",
+        "executedAt": "2026-10-29T16:40:47"
+      }
+    ]
+  }
+}

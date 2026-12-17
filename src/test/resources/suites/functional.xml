@@ -18,6 +18,7 @@
             <class name="com.erp.tests.functional.measurement_unit.MeasurementUnitTest"/>
             <class name="com.erp.tests.functional.resource.ResourceTest"/>
             <class name="com.erp.tests.functional.resource.ResourceInvoiceNamesApiTest"/>
+            <class name="com.erp.tests.functional.resource.ResourceResponsibleUnitApiTest"/>
             <class name="com.erp.tests.functional.resource.ProductWeightApiTest"/>
             <class name="com.erp.tests.functional.resource.ResourceExcelExportApiTest"/>
             <class name="com.erp.tests.functional.resource.ResourceModifiedSortApiTest"/>
@@ -33,6 +34,7 @@
             <class name="com.erp.tests.functional.alert.AlertStockHighlightApiTest"/>
             <class name="com.erp.tests.functional.alert.AlertStorageTypeApiTest"/>
             <class name="com.erp.tests.functional.storage.StorageTest"/>
+            <class name="com.erp.tests.functional.storage.StorageProviderApiTest"/>
             <class name="com.erp.tests.functional.storage.StorageRelationTest"/>
             <class name="com.erp.tests.functional.storage.StorageFieldLengthValidationTest"/>
             <class name="com.erp.tests.functional.storage.StorageDeactivationTest"/>

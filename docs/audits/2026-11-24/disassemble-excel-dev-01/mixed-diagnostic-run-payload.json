@@ -1,0 +1,16 @@
+{
+  "remoteRunId": "disassemble-excel-dev-20261124-mixed-diagnostic",
+  "runName": "Розбір — Excel — dev — disassemble-excel-dev-20261124-mixed-diagnostic",
+  "environment": "dev",
+  "suite": "disassemble-excel-export",
+  "buildName": "disassemble-excel-dev-20261124-mixed-diagnostic",
+  "results": [
+    {
+      "testCaseId": "TC-DIS-XLSX-API-002",
+      "status": "FAIL",
+      "durationMs": 6160,
+      "executedAt": "2026-11-24T11:15:26",
+      "errorMessage": "[Exact disassembly data; no extra, duplicated or foreign-location records] \r\nExpecting actual:\r\n  [[\"24.11.2026\",\r\n    \"dis-xlsx-main--loc_1795511702551_T3\",\r\n    \"dis-xlsx-a866afaa-input-_1795511703393_T3\",\r\n    \"Ресурс\",\r\n    2.5,\r\n    \"Розбір для Excel — dis-xlsx-a866afaa\nДруга лінія, 2.5 од.\"],\r\n    [\"24.11.2026\",\r\n    \"dis-xlsx-main--loc_1795511702551_T3\",\r\n    \"dis-xlsx-a866afaa-input-_1795511703393_T3\",\r\n    \"Ресурс\",\r\n    4.0,\r\n    \"\"],\r\n    [\"24.11.2026\",\r\n    \"dis-xlsx-other--loc_1795511702972_T3\",\r\n    \"dis-xlsx-a866afaa-input-_1795511703393_T3\",\r\n    \"Ресурс\",\r\n    7.0,\r\n    \"\"]]\r\nto contain exactly in any order:\r\n  [[\"24.11.2026\",\r\n    \"dis-xlsx-main--loc_1795511702551_T3\",\r\n    \"dis-xlsx-a866afaa-input-_1795511703393_T3\",\r\n    \"Ресурс\",\r\n    2.5,\r\n    \"Розбір для Excel — dis-xlsx-a866afaa\nДруга лінія, 2.5 од.\"],\r\n    [\"24.11.2026\",\r\n    \"dis-xlsx-main--loc_1795511702551_T3\",\r\n    \"dis-xlsx-a866afaa-input-_1795511703393_T3\",\r\n    \"Ресурс\",\r\n    4.0,\r\n    \"\"]]\r\nbut the following elements were unexpected:\r\n  [[\"24.11.2026\",\r\n    \"dis-xlsx-other--loc_1795511702972_T3\",\r\n    \"dis-xlsx-a866afaa-input-_1795511703393_T3\",\r\n    \"Ресурс\",\r\n    7.0,\r\n    \"\"]]\r\n"
+    }
+  ]
+}

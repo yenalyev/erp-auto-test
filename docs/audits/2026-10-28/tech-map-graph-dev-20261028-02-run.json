@@ -1,0 +1,17 @@
+{
+  "remoteRunId": "tech-map-graph-dev-20261028-02",
+  "runName": "Техкарти: граф/дерево — dev 28.10.2026",
+  "environment": "dev",
+  "suite": "tech-map-graph",
+  "featureId": 188,
+  "buildName": "Maven Java 21",
+  "results": [
+    {
+      "testCaseId": "TC-TM-GRAPH-UI-001",
+      "status": "FAIL",
+      "durationMs": 8316,
+      "executedAt": "2026-10-28T13:24:20",
+      "errorMessage": "Locator expected to be visible\nCall log:\n  - Locator.expect with timeout 5000ms\n  - waiting for locator(\"table tbody tr\").filter(new Locator.FilterOptions().setHas(getByText(\"tm-graph-afc39e00-A\", new Page.GetByTextOptions().setExact(true)))).getByRole(AriaRole.BUTTON, new Locator.GetByRoleOptions().setName(Pattern.compile(\"[Гг]раф|[Дд]ерев\")))"
+    }
+  ]
+}

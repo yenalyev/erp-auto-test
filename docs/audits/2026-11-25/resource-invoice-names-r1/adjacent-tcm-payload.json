@@ -1,0 +1,30 @@
+{
+  "projectId": 1,
+  "remoteRunId": "resource-invoice-names-adjacent-dev-20261125-r1",
+  "environment": "dev",
+  "suite": "resource-modified-sort",
+  "runName": "Регресія сортування після перевірки назв накладних",
+  "results": [
+    {
+      "testCaseId": "TC-RES-SORT-API-001",
+      "status": "PASS",
+      "durationMs": 1029,
+      "executedAt": "2026-11-25T16:08:09",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-RES-SORT-API-002",
+      "status": "PASS",
+      "durationMs": 6671,
+      "executedAt": "2026-11-25T16:08:10",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-RES-SORT-UI-001",
+      "status": "PASS",
+      "durationMs": 10102,
+      "executedAt": "2026-11-25T16:08:27",
+      "errorMessage": null
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "configuration": [
+    {
+      "method": "cleanupResponsiveData",
+      "status": "PASS",
+      "durationMs": 44523,
+      "startedAt": "2026-10-28T13:31:26 EET",
+      "parameters": [],
+      "error": "",
+      "stack": ""
+    }
+  ],
+  "attachments": [
+    {
+      "name": "Owned fixture IDs",
+      "content": "locations=[5675, 5676, 5677, 5678]; resources=[6321, 6322, 6323, 6324, 6325]; transfers=[26869, 26870, 26871]"
+    },
+    {
+      "name": "Cleanup verified",
+      "content": "locations=[5675, 5676, 5677, 5678]; errors=0; historical relocation IDs=[26869, 26870, 26871, 26872, 26873, 26874, 26875, 26876, 26877]"
+    }
+  ]
+}

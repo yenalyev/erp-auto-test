@@ -1,0 +1,78 @@
+{
+  "environment": "dev",
+  "sourceBuild": "C:\\Users\\gigam\\IdeaProjects\\erp-auto-test\\target\\battalion-relocation-access-dev-20261027-02",
+  "storages": [
+    {
+      "id": 5395,
+      "name": "bat-rel-parent-loc_1793107132213_T1"
+    },
+    {
+      "id": 5396,
+      "name": "bat-rel-root-loc_1793107135888_T1"
+    },
+    {
+      "id": 5397,
+      "name": "bat-rel-child-loc_1793107137360_T1"
+    },
+    {
+      "id": 5398,
+      "name": "bat-rel-crew-loc_1793107138024_T1"
+    },
+    {
+      "id": 5399,
+      "name": "bat-rel-point-loc_1793107138496_T1"
+    },
+    {
+      "id": 5400,
+      "name": "bat-rel-foreign-loc_1793107138998_T1"
+    },
+    {
+      "id": 5401,
+      "name": "bat-rel-counterparty-loc_1793107139560_T1"
+    }
+  ],
+  "resources": [
+    {
+      "id": 6096,
+      "name": "bat-rel-resource_1793107140028_T1"
+    }
+  ],
+  "relocations": [
+    {
+      "id": 26365,
+      "description": "TC-BAT-REL-003-active",
+      "senderId": 5396,
+      "recipientId": 5401
+    },
+    {
+      "id": 26366,
+      "description": "TC-BAT-REL-003-sent",
+      "senderId": 5396,
+      "recipientId": 5401
+    },
+    {
+      "id": 26367,
+      "description": "TC-BAT-REL-003-received",
+      "senderId": 5401,
+      "recipientId": 5396
+    },
+    {
+      "id": 26368,
+      "description": "TC-BAT-REL-003-child",
+      "senderId": 5397,
+      "recipientId": 5401
+    },
+    {
+      "id": 26369,
+      "description": "TC-BAT-REL-003-foreign",
+      "senderId": 5400,
+      "recipientId": 5401
+    }
+  ],
+  "users": [
+    {
+      "id": "c4c7430f-4acf-4836-b7ba-c6cfd3b91560",
+      "username": "autotest-unit-komirnik-388884dd1dab"
+    }
+  ]
+}

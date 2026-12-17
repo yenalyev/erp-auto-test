@@ -1,0 +1,121 @@
+{
+  "testngTotals": {
+    "ignored": "0",
+    "total": "4",
+    "passed": "2",
+    "failed": "0",
+    "skipped": "2"
+  },
+  "counts": {
+    "SKIPPED": 2,
+    "PASS": 2
+  },
+  "results": [
+    {
+      "testCaseId": "TC-DIS-XLSX-API-001",
+      "method": "com.erp.tests.functional.disassemble.DisassembleExcelExportApiTest.scopedReaderExportsFilteredWorkbook",
+      "status": "SKIPPED",
+      "durationMs": 2,
+      "executedAt": "2026-11-24T11:00:48",
+      "errorMessage": "Unknown canonical permission keys: [disassemble-list.read]",
+      "evidence": "attempt-01/allure/71efad7e-b911-4780-9179-dcd85fc26a6b-result.json"
+    },
+    {
+      "testCaseId": "TC-DIS-XLSX-UI-002",
+      "method": "com.erp.tests.ui.DisassembleExcelExportUiTest.downloadedWorkbookContainsDisassembleRecords",
+      "status": "PASS",
+      "durationMs": 11409,
+      "executedAt": "2026-11-24T11:01:16",
+      "errorMessage": null,
+      "evidence": "attempt-01/allure/9f194364-a546-4c44-a9a0-600f42242e43-result.json"
+    },
+    {
+      "testCaseId": "TC-DIS-XLSX-UI-001",
+      "method": "com.erp.tests.ui.DisassembleExcelExportUiTest.exportIsAvailableForDisassemble",
+      "status": "PASS",
+      "durationMs": 3092,
+      "executedAt": "2026-11-24T11:01:28",
+      "errorMessage": null,
+      "evidence": "attempt-01/allure/d285bc56-5823-48f9-974a-3491d07e28cf-result.json"
+    },
+    {
+      "testCaseId": "TC-DIS-XLSX-API-002",
+      "method": "com.erp.tests.functional.disassemble.DisassembleExcelExportApiTest.foreignAndMixedLocationExportsAreForbidden",
+      "status": "SKIPPED",
+      "durationMs": 16,
+      "executedAt": "2026-11-24T11:00:48",
+      "errorMessage": "Unknown canonical permission keys: [disassemble-list.read]",
+      "evidence": "attempt-01/allure/f0273132-51cf-4780-a7ce-6f4156ae8bf7-result.json"
+    }
+  ],
+  "configurationFailures": [
+    {
+      "name": "arrange",
+      "status": "FAIL",
+      "message": "Unknown canonical permission keys: [disassemble-list.read]"
+    }
+  ],
+  "cleanup": [
+    {
+      "container": "attempt-01/allure/0d363b85-e2f4-496f-8b2c-ab2de5022cc4-container.json",
+      "name": "cleanup",
+      "status": "passed",
+      "details": null,
+      "archivedLocations": [
+        "99d32a4e-fdfd-4402-bf10-05cfbce8f084-attachment.txt",
+        "9727248a-de08-4380-9c19-a4eba32a9f6e-attachment.txt",
+        "d5497cb3-07b1-4fd7-b6c1-f05b15d78fbc-attachment.txt",
+        "46643a4f-131c-407b-b4bd-5a324cb11bb5-attachment.txt"
+      ]
+    },
+    {
+      "container": "attempt-01/allure/6fc00039-d2a1-49ff-8fe0-24b7d0b057c7-container.json",
+      "name": "cleanupExcelData",
+      "status": "passed",
+      "details": null,
+      "archivedLocations": [
+        "26a8e4a2-db8d-4e81-89d7-13ce1cc742af-attachment.txt",
+        "6374a7fd-db9f-44d0-9116-d696ac84d14d-attachment.txt",
+        "13994d02-18ed-45f2-ba0e-2baa8dad0847-attachment.txt",
+        "f968cf0d-bcbc-471f-a891-60618c5707db-attachment.txt"
+      ]
+    },
+    {
+      "container": "attempt-01/allure/acd02feb-b98e-4c83-bdf8-9e6dcf8eade7-container.json",
+      "name": "globalTeardown",
+      "status": "passed",
+      "details": null,
+      "archivedLocations": []
+    }
+  ],
+  "screenshots": [
+    {
+      "test": "[TC-DIS-XLSX-UI-002] downloadedWorkbookContainsDisassembleRecords",
+      "name": "TC-DIS-XLSX-UI-002 — фільтр ресурсу та локація",
+      "path": "attempt-01/allure/5f953861-84be-45df-a18f-34c585fb05f6-attachment.png"
+    },
+    {
+      "test": "[TC-DIS-XLSX-UI-002] downloadedWorkbookContainsDisassembleRecords",
+      "name": "TC-DIS-XLSX-UI-002 - final state",
+      "path": "attempt-01/allure/ec09fa55-12a2-48d6-b780-d024573fa28f-attachment.png"
+    },
+    {
+      "test": "[TC-DIS-XLSX-UI-001] exportIsAvailableForDisassemble",
+      "name": "TC-DIS-XLSX-UI-001 — Розбір перед експортом",
+      "path": "attempt-01/allure/be3d0d6a-b90f-4df2-a4ab-9e85a5972c7e-attachment.png"
+    },
+    {
+      "test": "[TC-DIS-XLSX-UI-001] exportIsAvailableForDisassemble",
+      "name": "TC-DIS-XLSX-UI-001 - final state",
+      "path": "attempt-01/allure/a206ad78-2b53-4e6c-91cd-6b09ee038d79-attachment.png"
+    }
+  ],
+  "workbooks": [
+    {
+      "test": "[TC-DIS-XLSX-UI-002] downloadedWorkbookContainsDisassembleRecords",
+      "name": "Розбирання.xlsx",
+      "path": "attempt-01/allure/39dd9fc7-3bc8-4443-885d-9abe1cb906dc-attachment.xlsx"
+    }
+  ],
+  "completeness": []
+}

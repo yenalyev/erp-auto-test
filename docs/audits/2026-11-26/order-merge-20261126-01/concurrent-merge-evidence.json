@@ -1,0 +1,53 @@
+{
+  "caseId": "TC-ORD-MERGE-API-006",
+  "attempts": [
+    {
+      "run": "order-merge-dev-20261126-01",
+      "status": "passed",
+      "intervals": [
+        {
+          "startNs": 698356858008500,
+          "finishNs": 698357459369100,
+          "httpStatus": 200
+        },
+        {
+          "startNs": 698356858028000,
+          "finishNs": 698357482440000,
+          "httpStatus": 400
+        }
+      ],
+      "clientOverlapNs": 601341100,
+      "persistedOrderIds": [
+        663
+      ],
+      "evidence": [
+        "order-merge-dev-20261126-01/evidence/23d411b8-e369-4c85-9bb5-e2c57e07587e-attachment.txt",
+        "order-merge-dev-20261126-01/evidence/c7039704-4e0e-4c22-b6eb-1c67371db704-attachment.txt"
+      ]
+    },
+    {
+      "run": "order-merge-dev-20261126-03",
+      "status": "passed",
+      "intervals": [
+        {
+          "startNs": 699241011129600,
+          "finishNs": 699241693266000,
+          "httpStatus": 200
+        },
+        {
+          "startNs": 699241011102600,
+          "finishNs": 699241640691800,
+          "httpStatus": 400
+        }
+      ],
+      "clientOverlapNs": 629562200,
+      "persistedOrderIds": [
+        705
+      ],
+      "evidence": [
+        "order-merge-dev-20261126-03/evidence/4a9b75c7-e341-4a62-8199-9d68ebdcf52d-attachment.txt",
+        "order-merge-dev-20261126-03/evidence/5238669a-5fbd-4760-9526-460a3e758955-attachment.txt"
+      ]
+    }
+  ]
+}

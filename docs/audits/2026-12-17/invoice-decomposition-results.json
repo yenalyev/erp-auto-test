@@ -1,0 +1,227 @@
+{
+  "rvw-invoice-dev-r1": {
+    "counts": {
+      "PASS": 5,
+      "FAIL": 2,
+      "SKIPPED": 0
+    },
+    "configurationFailures": [
+      {
+        "name": "cleanupInvoices",
+        "status": "FAIL",
+        "message": "Multiple Failures (1 failure)\n-- failure 1 --\n[Archive own resource 18566] \nExpecting code not to raise a throwable but caught\n  \"org.opentest4j.AssertionFailedError: \nexpected: 200\n but was: 400\nat com.erp.fixtures.ResourceViewerInvoiceFixture.lambda$cleanup$2(ResourceViewerInvoiceFixture.java:134)\nat com.erp.fixtures.ResourceViewerInvoiceFixture.cleanup(ResourceViewerInvoiceFixture.java:133)\nat com.erp.tests.functional.resource_viewer.ResourceViewerInvoiceApiTest.cleanupInvoices(ResourceViewerInvoiceApiTest.java:35)\nat java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)\nat java.base/java.lang.reflect.Method.invoke(Method.java:565)\nat org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)\nat org.testng.internal.invokers.MethodInvocationHelper.invokeMethodConsideringTimeout(MethodInvocationHelper.java:71)\nat org.testng.internal.invokers.ConfigInvoker.invokeConfigurationMethod(ConfigInvoker.java:400)\nat org.testng.internal.invokers.ConfigInvoker.invokeConfigurations(ConfigInvoker.java:333)\nat org.testng.internal.invokers.TestMethodWorker.invokeAfterClassConfigurations(TestMethodWorker.java:238)\nat org.testng.internal.invokers.TestMethodWorker.invokeAfterClassMethods(TestMethodWorker.java:223)\nat org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:137)\nat java.base/java.util.ArrayList.forEach(ArrayList.java:1604)\nat org.testng.TestRunner.privateRun(TestRunner.java:739)\nat org.testng.TestRunner.run(TestRunner.java:614)\nat org.testng.SuiteRunner.runTest(SuiteRunner.java:421)\nat org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)\nat org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)\nat org.testng.SuiteRunner.run(SuiteRunner.java:312)\nat org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)\nat org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)\nat org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)\nat org.testng.TestNG.runSuitesLocally(TestNG.java:1208)\nat org.testng.TestNG.runSuites(TestNG.java:1112)\nat org.testng.TestNG.run(TestNG.java:1079)\nat org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:308)\nat org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:71)\nat org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:113)\nat org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)\nat org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)\nat org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)\nat org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)\n\"\nat ResourceViewerInvoiceFixture.cleanup(ResourceViewerInvoiceFixture.java:136)"
+      },
+      {
+        "name": "cleanupInvoices",
+        "status": "FAIL",
+        "message": "Multiple Failures (1 failure)\n-- failure 1 --\n[Archive own resource 18569] \nExpecting code not to raise a throwable but caught\n  \"org.opentest4j.AssertionFailedError: \nexpected: 200\n but was: 400\nat com.erp.fixtures.ResourceViewerInvoiceFixture.lambda$cleanup$2(ResourceViewerInvoiceFixture.java:134)\nat com.erp.fixtures.ResourceViewerInvoiceFixture.cleanup(ResourceViewerInvoiceFixture.java:133)\nat com.erp.tests.ui.ResourceViewerInvoiceUiTest.cleanupInvoices(ResourceViewerInvoiceUiTest.java:40)\nat java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)\nat java.base/java.lang.reflect.Method.invoke(Method.java:565)\nat org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)\nat org.testng.internal.invokers.MethodInvocationHelper.invokeMethodConsideringTimeout(MethodInvocationHelper.java:71)\nat org.testng.internal.invokers.ConfigInvoker.invokeConfigurationMethod(ConfigInvoker.java:400)\nat org.testng.internal.invokers.ConfigInvoker.invokeConfigurations(ConfigInvoker.java:333)\nat org.testng.internal.invokers.TestMethodWorker.invokeAfterClassConfigurations(TestMethodWorker.java:238)\nat org.testng.internal.invokers.TestMethodWorker.invokeAfterClassMethods(TestMethodWorker.java:223)\nat org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:137)\nat java.base/java.util.ArrayList.forEach(ArrayList.java:1604)\nat org.testng.TestRunner.privateRun(TestRunner.java:739)\nat org.testng.TestRunner.run(TestRunner.java:614)\nat org.testng.SuiteRunner.runTest(SuiteRunner.java:421)\nat org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)\nat org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)\nat org.testng.SuiteRunner.run(SuiteRunner.java:312)\nat org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)\nat org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)\nat org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)\nat org.testng.TestNG.runSuitesLocally(TestNG.java:1208)\nat org.testng.TestNG.runSuites(TestNG.java:1112)\nat org.testng.TestNG.run(TestNG.java:1079)\nat org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:308)\nat org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:71)\nat org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:113)\nat org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)\nat org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)\nat org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)\nat org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)\n\"\nat ResourceViewerInvoiceFixture.cleanup(ResourceViewerInvoiceFixture.java:136)"
+      }
+    ],
+    "cleanup": [
+      {
+        "status": "failed",
+        "name": "cleanupInvoices"
+      },
+      {
+        "status": "failed",
+        "name": "cleanupInvoices"
+      }
+    ],
+    "results": [
+      {
+        "testCaseId": "TC-RVW-INV-API-001",
+        "status": "PASS",
+        "durationMs": 3394,
+        "executedAt": "2026-12-17T10:30:39.592000",
+        "errorMessage": null
+      },
+      {
+        "testCaseId": "TC-RVW-INV-API-002",
+        "status": "PASS",
+        "durationMs": 4193,
+        "executedAt": "2026-12-17T10:30:31.138000",
+        "errorMessage": null
+      },
+      {
+        "testCaseId": "TC-RVW-INV-API-003",
+        "status": "PASS",
+        "durationMs": 3832,
+        "executedAt": "2026-12-17T10:30:42.998000",
+        "errorMessage": null
+      },
+      {
+        "testCaseId": "TC-RVW-INV-API-004",
+        "status": "PASS",
+        "durationMs": 4229,
+        "executedAt": "2026-12-17T10:30:35.342000",
+        "errorMessage": null
+      },
+      {
+        "testCaseId": "TC-RVW-INV-API-005",
+        "status": "PASS",
+        "durationMs": 4147,
+        "executedAt": "2026-12-17T10:30:26.965000",
+        "errorMessage": null
+      },
+      {
+        "testCaseId": "TC-RVW-INV-UI-001",
+        "status": "FAIL",
+        "durationMs": 33290,
+        "executedAt": "2026-12-17T10:31:22",
+        "errorMessage": "Помилка UI-фікстури: глобальна копія ролі не містила resource.read для autocomplete. Виправлено у r2; продуктова декомпозиція до цього кроку не перевірялась. Фактична помилка: Timeout 30000ms exceeded"
+      },
+      {
+        "testCaseId": "TC-RVW-INV-UI-002",
+        "status": "FAIL",
+        "durationMs": 32834,
+        "executedAt": "2026-12-17T10:31:55.387000",
+        "errorMessage": "Помилка UI-фікстури: глобальна копія ролі не містила resource.read для autocomplete. Виправлено у r2; продуктова декомпозиція до цього кроку не перевірялась. Фактична помилка: Timeout 30000ms exceeded"
+      }
+    ]
+  },
+  "rvw-invoice-dev-r2": {
+    "counts": {
+      "PASS": 7,
+      "FAIL": 0,
+      "SKIPPED": 0
+    },
+    "configurationFailures": [],
+    "cleanup": [
+      {
+        "status": "passed",
+        "name": "cleanupInvoices"
+      },
+      {
+        "status": "passed",
+        "name": "cleanupInvoices"
+      }
+    ],
+    "results": [
+      {
+        "testCaseId": "TC-RVW-INV-API-001",
+        "status": "PASS",
+        "durationMs": 4101,
+        "executedAt": "2026-12-17T10:35:27.335000",
+        "errorMessage": null
+      },
+      {
+        "testCaseId": "TC-RVW-INV-API-002",
+        "status": "PASS",
+        "durationMs": 3913,
+        "executedAt": "2026-12-17T10:35:19.606000",
+        "errorMessage": null
+      },
+      {
+        "testCaseId": "TC-RVW-INV-API-003",
+        "status": "PASS",
+        "durationMs": 4529,
+        "executedAt": "2026-12-17T10:35:31.451000",
+        "errorMessage": null
+      },
+      {
+        "testCaseId": "TC-RVW-INV-API-004",
+        "status": "PASS",
+        "durationMs": 3783,
+        "executedAt": "2026-12-17T10:35:23.534000",
+        "errorMessage": null
+      },
+      {
+        "testCaseId": "TC-RVW-INV-API-005",
+        "status": "PASS",
+        "durationMs": 3541,
+        "executedAt": "2026-12-17T10:35:16.024000",
+        "errorMessage": null
+      },
+      {
+        "testCaseId": "TC-RVW-INV-UI-001",
+        "status": "PASS",
+        "durationMs": 6658,
+        "executedAt": "2026-12-17T10:36:13.370000",
+        "errorMessage": null
+      },
+      {
+        "testCaseId": "TC-RVW-INV-UI-002",
+        "status": "PASS",
+        "durationMs": 5942,
+        "executedAt": "2026-12-17T10:36:20.120000",
+        "errorMessage": null
+      }
+    ]
+  },
+  "rvw-invoice-dev-r3": {
+    "counts": {
+      "PASS": 8,
+      "FAIL": 0,
+      "SKIPPED": 0
+    },
+    "configurationFailures": [],
+    "cleanup": [
+      {
+        "status": "passed",
+        "name": "cleanupInvoices"
+      },
+      {
+        "status": "passed",
+        "name": "cleanupInvoices"
+      }
+    ],
+    "results": [
+      {
+        "testCaseId": "TC-RVW-INV-API-001",
+        "status": "PASS",
+        "durationMs": 3606,
+        "executedAt": "2026-12-17T10:41:37.181000",
+        "errorMessage": null
+      },
+      {
+        "testCaseId": "TC-RVW-INV-API-002",
+        "status": "PASS",
+        "durationMs": 4275,
+        "executedAt": "2026-12-17T10:41:28.276000",
+        "errorMessage": null
+      },
+      {
+        "testCaseId": "TC-RVW-INV-API-003",
+        "status": "PASS",
+        "durationMs": 6286,
+        "executedAt": "2026-12-17T10:41:40.797000",
+        "errorMessage": null
+      },
+      {
+        "testCaseId": "TC-RVW-INV-API-004",
+        "status": "PASS",
+        "durationMs": 4600,
+        "executedAt": "2026-12-17T10:41:32.563000",
+        "errorMessage": null
+      },
+      {
+        "testCaseId": "TC-RVW-INV-API-005",
+        "status": "PASS",
+        "durationMs": 4023,
+        "executedAt": "2026-12-17T10:41:24.215000",
+        "errorMessage": null
+      },
+      {
+        "testCaseId": "TC-RVW-INV-API-006",
+        "status": "PASS",
+        "durationMs": 6178,
+        "executedAt": "2026-12-17T10:41:47.099000",
+        "errorMessage": null
+      },
+      {
+        "testCaseId": "TC-RVW-INV-UI-001",
+        "status": "PASS",
+        "durationMs": 7132,
+        "executedAt": "2026-12-17T10:42:42.640000",
+        "errorMessage": null
+      },
+      {
+        "testCaseId": "TC-RVW-INV-UI-002",
+        "status": "PASS",
+        "durationMs": 6038,
+        "executedAt": "2026-12-17T10:42:49.868000",
+        "errorMessage": null
+      }
+    ]
+  }
+}

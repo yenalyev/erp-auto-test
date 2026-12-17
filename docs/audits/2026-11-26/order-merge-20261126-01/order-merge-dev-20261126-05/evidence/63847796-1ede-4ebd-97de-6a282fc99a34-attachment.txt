@@ -1,0 +1,16 @@
+HTTP/1.1 200 OK
+Cache-Control=no-cache, no-store, max-age=0, must-revalidate
+Content-Length=661
+Content-Type=application/json
+Date=Thu, 26 Nov 2026 15:25:31 GMT
+Expires=0
+Pragma=no-cache
+Strict-Transport-Security=max-age=31536000 ; includeSubDomains
+Vary=Origin
+Vary=Access-Control-Request-Method
+Vary=Access-Control-Request-Headers
+X-Content-Type-Options=nosniff
+X-Frame-Options=DENY
+X-Xss-Protection=0
+
+[{"id":939,"authorName":"Система","text":"Замовлення створено об'єднанням замовлень #734, #735. Виконав: Autotest ORDER_ADMIN","createdAt":"2026-11-26T15:25:30.725222Z","unread":true},{"id":938,"authorName":"Autotest BUSINESS_UNIT_OWNER","text":"order-merge-9a2150a0-b35b-4a5d-82cf-44cafbf99eda другий — примітка №2","createdAt":"2026-11-26T15:25:02.806564Z","unread":true},{"id":937,"authorName":"Max dfdsfdsfs","text":"order-merge-9a2150a0-b35b-4a5d-82cf-44cafbf99eda перший\nДоставити обережно <текст>","createdAt":"2026-11-26T15:25:02.499244Z","unread":false}]

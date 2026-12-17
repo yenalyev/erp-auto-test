@@ -1,0 +1,38 @@
+{
+  "projectId": 1,
+  "remoteRunId": "resource-id-accepted-dev-20261028-r1",
+  "runName": "Ресурси — погоджений заголовок Ідентифікатор / dev / 2026-10-28",
+  "environment": "dev",
+  "suite": "resource-excel-export",
+  "buildName": "resource-id-accepted-dev-20261028-r1",
+  "results": [
+    {
+      "testCaseId": "TC-RES-XLS-ID-API-001",
+      "status": "PASS",
+      "durationMs": 13648,
+      "executedAt": "2026-10-28T12:09:20",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-RES-XLS-ID-API-002",
+      "status": "PASS",
+      "durationMs": 4602,
+      "executedAt": "2026-10-28T12:09:34",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-RES-XLS-ID-API-003",
+      "status": "PASS",
+      "durationMs": 1091,
+      "executedAt": "2026-10-28T12:09:19",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-RES-XLS-ID-UI-001",
+      "status": "PASS",
+      "durationMs": 9346,
+      "executedAt": "2026-10-28T12:09:40",
+      "errorMessage": null
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "remoteRunId": "tech-map-alternative-20261029-02",
+  "runName": "Техкарти: граф/дерево — dev 2026-10-29",
+  "environment": "dev",
+  "suite": "tech-map-graph",
+  "featureId": 188,
+  "buildName": "Maven Java 21",
+  "results": [
+    {
+      "testCaseId": "TC-TM-GRAPH-UI-005",
+      "status": "FAIL",
+      "durationMs": 9783,
+      "executedAt": "2026-10-29T12:25:28",
+      "errorMessage": "Помилка тесту: Java Pattern.quote не підтримується JS regex у Playwright; виправлено точним порівнянням текстового вузла. Locator expected to have text matching regex: ^\\Qtm-graph-c1758639-B_1793269519319_T1\\E\\s*\\*?$\nReceived: tm-graph-c1758639-B_1793269519319_T1*\n\nCall log:\n  - Locator.expect with timeout 5000ms\n  - waiting for locator(\"internal:attr=[data-testid=\\\"tech-map-graph-dialog\\\"]\").locator(\".react-flow__node[data-id='6743/6739']\")\n    9 × locator resolved to <div tabindex=\"0\" role=\"group\" data-id=\"6743/6739\" aria-roledescription=\"node\" data-testid=\"rf__node-6743/6739\" aria-describedby=\"react-flow__node-desc-1\" class=\"react-flow__node react-flow__node-resource selectable\">…</div>\n      - unexpected value \"tm-graph-c1758639-B_1793269519319_T1*\""
+    }
+  ]
+}

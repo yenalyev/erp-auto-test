@@ -1,0 +1,16 @@
+HTTP/1.1 200 OK
+Cache-Control=no-cache, no-store, max-age=0, must-revalidate
+Content-Length=1424
+Content-Type=application/json
+Date=Tue, 24 Nov 2026 09:01:11 GMT
+Expires=0
+Pragma=no-cache
+Strict-Transport-Security=max-age=31536000 ; includeSubDomains
+Vary=Origin
+Vary=Access-Control-Request-Method
+Vary=Access-Control-Request-Headers
+X-Content-Type-Options=nosniff
+X-Frame-Options=DENY
+X-Xss-Protection=0
+
+{"id":27778,"version":0,"type":"RESOURCE","state":"AUTO_FINISHED","description":"erp-auto-test: seed stock via relocation receive","invoiceNumber":"erp-auto-test-seed","items":[{"resource":{"active":true,"assetCategory":"REGULAR","category":null,"id":7389,"imagePath":null,"name":null,"nonSeries":false,"notes":null,"properties":null,"resourceFaitaAlias":null,"unit":null,"updatedAt":null},"amount":100.0,"batches":[{"id":52021,"amount":100.0,"batchUuid":"7a1a9c7c-fd6b-44e8-9d77-298f827854fb","batchNumber":"seed-7389","isProduced":false,"paidAmount":null,"accResourceId":null}]}],"equipmentItems":[],"sender":{"id":7506,"name":"dis-xlsx-source--loc_1795510866549_T3","kind":"LOCATION","features":["RELOCATIONS"],"parentId":null},"recipient":{"id":7508,"name":"dis-xlsx-other--loc_1795510867277_T3","kind":"LOCATION","features":["PRODUCE","RELOCATIONS","EQUIPMENT"],"parentId":7505},"orderId":null,"parcelId":null,"relocationTaskId":null,"relocationTaskOrderId":null,"locationRequestId":null,"locationRequestShort":null,"date":"2026-11-24","receivedAt":"2026-11-24T09:01:11.402998580Z","canGenerateInvoice":false,"hasExternalInvoicePhoto":false,"isPaidByCash":null,"paidAmount":null,"sendingPersonName":null,"sendingPersonRank":null,"receivingPersonName":null,"receivingPersonRank":null,"sendName":null,"receiveName":null,"files":[],"createdAt":"2026-11-24T09:01:11.403172990Z","updatedAt":"2026-11-24T09:01:11.403172990Z"}

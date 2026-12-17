@@ -1,0 +1,30 @@
+{
+  "baseUrl": "http://localhost:18100",
+  "featureDbId": 152,
+  "acDbId": 873,
+  "caseDbId": 2136,
+  "testId": "TC-PLAN-ANL-XLSX-API-005",
+  "automation": true,
+  "executionStatus": "PASS",
+  "documentationVerified": true,
+  "runs": [
+    {
+      "runId": 266,
+      "environment": "dev",
+      "status": "FAIL",
+      "remoteRunId": null
+    },
+    {
+      "runId": 272,
+      "environment": "dev",
+      "status": "FAIL",
+      "remoteRunId": null
+    },
+    {
+      "runId": 274,
+      "environment": "dev",
+      "status": "PASS",
+      "remoteRunId": null
+    }
+  ]
+}

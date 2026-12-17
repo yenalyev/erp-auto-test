@@ -1,0 +1,16 @@
+HTTP/1.1 200 OK
+Cache-Control=no-cache, no-store, max-age=0, must-revalidate
+Content-Length=1603
+Content-Type=application/json
+Date=Thu, 17 Dec 2026 08:35:36 GMT
+Expires=0
+Pragma=no-cache
+Strict-Transport-Security=max-age=31536000 ; includeSubDomains
+Vary=Origin
+Vary=Access-Control-Request-Method
+Vary=Access-Control-Request-Headers
+X-Content-Type-Options=nosniff
+X-Frame-Options=DENY
+X-Xss-Protection=0
+
+{"id":33613,"supplierInvoiceId":null,"version":1,"type":"RESOURCE","state":"FINISHED","description":"rvw-invoice-first-464694207284400","invoiceNumber":"180011","items":[{"resource":{"accountingReconciliations":null,"active":true,"assetCategory":"REGULAR","category":{"id":1,"name":"Ресурс"},"id":18572,"imagePath":null,"name":"RVW-INV-PRODUCT_1797496507414_T3","nonSeries":false,"notes":null,"properties":null,"resourceFaitaAlias":null,"responsibleUnit":"NONE","unit":{"id":1,"name":"штуки","shortName":"шт","active":true},"updatedAt":null},"amount":2.00000,"batches":[{"id":59967,"amount":2.00000,"batchUuid":"59f2bbc0-1bee-43b2-b058-fc540cb39113","batchNumber":"AT-a06491cd","isProduced":true,"paidAmount":null,"accResourceId":null}]}],"equipmentItems":[],"sender":{"id":18001,"name":"rvw-invoice-production-loc_1797496505163_T3","kind":"LOCATION","features":["RELOCATIONS","PRODUCE","EQUIPMENT"],"parentId":18000},"recipient":{"id":18002,"name":"rvw-invoice-recipient-loc_1797496505528_T3","kind":"LOCATION","features":["RELOCATIONS","EQUIPMENT"],"parentId":18000},"orderId":null,"parcelId":null,"relocationTaskId":null,"relocationTaskOrderId":null,"locationRequestId":null,"locationRequestShort":null,"documents":null,"date":"2026-12-17","receivedAt":"2026-12-17T08:35:36.542059355Z","canGenerateInvoice":true,"isPaidByCash":null,"paidAmount":null,"sendingPersonName":null,"sendingPersonRank":null,"receivingPersonName":null,"receivingPersonRank":null,"sendName":null,"receiveName":null,"files":[],"createdAt":"2026-12-17T08:35:12.651256Z","updatedAt":"2026-12-17T08:35:36.560334765Z"}

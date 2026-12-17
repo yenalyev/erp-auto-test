@@ -1,0 +1,79 @@
+{
+  "environment": "dev",
+  "suite": "tech-map-excel-export",
+  "remoteRunId": "tech-map-excel-20261215-r1",
+  "counts": {
+    "PASS": 8
+  },
+  "configurationFailures": [],
+  "cleanupMethods": [
+    {
+      "method": "cleanupExportData",
+      "status": "PASS",
+      "errorMessage": null
+    },
+    {
+      "method": "cleanupExportData",
+      "status": "PASS",
+      "errorMessage": null
+    }
+  ],
+  "results": [
+    {
+      "testCaseId": "TC-TM-XLSX-API-001",
+      "status": "PASS",
+      "durationMs": 7966,
+      "executedAt": "2026-12-15T11:23:25",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-TM-XLSX-API-002",
+      "status": "PASS",
+      "durationMs": 746,
+      "executedAt": "2026-12-15T11:23:33",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-TM-XLSX-API-003",
+      "status": "PASS",
+      "durationMs": 10475,
+      "executedAt": "2026-12-15T11:23:34",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-TM-XLSX-API-004",
+      "status": "PASS",
+      "durationMs": 14984,
+      "executedAt": "2026-12-15T11:23:45",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-TM-XLSX-UI-003",
+      "status": "PASS",
+      "durationMs": 18509,
+      "executedAt": "2026-12-15T11:24:34",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-TM-XLSX-UI-002",
+      "status": "PASS",
+      "durationMs": 7853,
+      "executedAt": "2026-12-15T11:24:53",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-TM-XLSX-UI-001",
+      "status": "PASS",
+      "durationMs": 8930,
+      "executedAt": "2026-12-15T11:25:01",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-TM-XLSX-UI-004",
+      "status": "PASS",
+      "durationMs": 17594,
+      "executedAt": "2026-12-15T11:25:10",
+      "errorMessage": null
+    }
+  ]
+}

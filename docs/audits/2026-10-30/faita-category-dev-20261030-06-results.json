@@ -1,0 +1,77 @@
+{
+  "runId": "faita-category-dev-20261030-06",
+  "testng": {
+    "ignored": "0",
+    "total": "1",
+    "passed": "0",
+    "failed": "1",
+    "skipped": "0"
+  },
+  "results": [
+    {
+      "testCaseId": "TC-FMAP-UI-024",
+      "status": "FAIL",
+      "durationMs": 26588,
+      "executedAt": "2026-10-30T14:09:24",
+      "errorMessage": "Locator expected to be visible\nCall log:\n  - Locator.expect with timeout 5000ms\n  - waiting for getByRole(AriaRole.OPTION, new Page.GetByRoleOptions().setName(\"Ініціатори\").setExact(true))",
+      "method": "ammoKeyboardCategoryFilterBothForms",
+      "evidence": [
+        {
+          "name": "TC-FMAP-UI-024 — початкова форма співставлення",
+          "source": "11f0e70b-f62d-46b9-9310-3730131231a9-attachment.png",
+          "type": "image/png"
+        },
+        {
+          "name": "TC-FMAP-UI-024 — категорії [Боєприпас]; результати 1",
+          "source": "ccde491e-4449-4646-a26a-00f27a28cda2-attachment.png",
+          "type": "image/png"
+        },
+        {
+          "name": "TC-FMAP-UI-024 — категорії [Ініціатори]; результати 1",
+          "source": "f578e44a-0b8a-40ab-8985-ab513e3ab2d7-attachment.png",
+          "type": "image/png"
+        },
+        {
+          "name": "TC-FMAP-UI-024 — категорії [Ініціатори]; результати 0",
+          "source": "468f6a3b-e025-46aa-9b76-6ea2143d5952-attachment.png",
+          "type": "image/png"
+        },
+        {
+          "name": "Category popup after successive search",
+          "source": "c72ec6fd-5bce-4f42-80b1-95dce3c3a151-attachment.png",
+          "type": "image/png"
+        },
+        {
+          "name": "TC-FMAP-UI-024 - failure",
+          "source": "391c0fe5-563c-44ef-86e1-6d00e758db79-attachment.png",
+          "type": "image/png"
+        },
+        {
+          "name": "TC-FMAP-UI-024 — search evidence",
+          "source": "96091179-c456-4dc1-b0b2-e682deb3e0d7-attachment.txt",
+          "type": "application/json"
+        },
+        {
+          "name": "TC-FMAP-UI-024 — search evidence",
+          "source": "1202c929-420f-42a2-8b9c-4b721b38559a-attachment.txt",
+          "type": "application/json"
+        },
+        {
+          "name": "TC-FMAP-UI-024 — search evidence",
+          "source": "ed6fc092-edc5-444c-b46e-8b28773c42d6-attachment.txt",
+          "type": "application/json"
+        },
+        {
+          "name": "Category popup accessibility evidence",
+          "source": "9e7b150b-9a64-4865-9326-6b2d4eb67a79-attachment.txt",
+          "type": "text/plain"
+        }
+      ],
+      "trace": "org.opentest4j.AssertionFailedError: Locator expected to be visible\nCall log:\n  - Locator.expect with timeout 5000ms\n  - waiting for getByRole(AriaRole.OPTION, new Page.GetByRoleOptions().setName(\"Ініціатори\").setExact(true))\r\n\tat com.microsoft.playwright.impl.AssertionsBase.expectImpl(AssertionsBase.java:69)\r\n\tat com.microsoft.playwright.impl.AssertionsBase.expectImpl(AssertionsBase.java:50)\r\n\tat com.microsoft.playwright.impl.LocatorAssertionsImpl.expectTrue(LocatorAssertionsImpl.java:445)\r\n\tat com.microsoft.playwright.impl.LocatorAssertionsImpl.isVisible(LocatorAssertionsImpl.java:440)\r\n\tat com.microsoft.playwright.assertions.LocatorAssertions.isVisible(LocatorAssertions.java:830)\r\n\tat com.erp.pages.FaitaMappingCategoryPage.selectCategories(FaitaMappingCategoryPage.java:34)\r\n\tat com.erp.tests.ui.FaitaMappingCategoryUiTest.verify(FaitaMappingCategoryUiTest.java:69)\r\n\tat com.erp.tests.ui.FaitaMappingCategoryUiTest.ammoKeyboardCategoryFilterBothForms(FaitaMappingCategoryUiTest.java:101)\r\n\tat java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)\r\n\tat java.base/java.lang.reflect.Method.invoke(Method.java:580)\r\n\tat org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)\r\n\tat org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:686)\r\n\tat org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)\r\n\tat org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)\r\n\tat org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:992)\r\n\tat org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)\r\n\tat org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)\r\n\tat org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)\r\n\tat java.base/java.util.ArrayList.forEach(ArrayList.java:1596)\r\n\tat org.testng.TestRunner.privateRun(TestRunner.java:739)\r\n\tat org.testng.TestRunner.run(TestRunner.java:614)\r\n\tat org.testng.SuiteRunner.runTest(SuiteRunner.java:421)\r\n\tat org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)\r\n\tat org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)\r\n\tat org.testng.SuiteRunner.run(SuiteRunner.java:312)\r\n\tat org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)\r\n\tat org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)\r\n\tat org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)\r\n\tat org.testng.TestNG.runSuitesLocally(TestNG.java:1208)\r\n\tat org.testng.TestNG.runSuites(TestNG.java:1112)\r\n\tat org.testng.TestNG.run(TestNG.java:1079)\r\n\tat org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:155)\r\n\tat org.apache.maven.surefire.testng.TestNGDirectoryTestSuite.executeSingleClass(TestNGDirectoryTestSuite.java:102)\r\n\tat org.apache.maven.surefire.testng.TestNGDirectoryTestSuite.execute(TestNGDirectoryTestSuite.java:91)\r\n\tat org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:137)\r\n\tat org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)\r\n\tat org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)\r\n\tat org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)\r\n\tat org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)\r\n"
+    }
+  ],
+  "cleanup": [
+    "ownedResourceIds=[6878, 6879]; readbackFailures=0"
+  ],
+  "configurationFailures": []
+}

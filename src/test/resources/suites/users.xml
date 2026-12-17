@@ -7,6 +7,12 @@
         <listener class-name="com.erp.listeners.RunProgressListener"/>
         <listener class-name="com.erp.listeners.TestCaseIdListener"/>
     </listeners>
+    <test name="Two-factor authentication reset API and UI">
+        <classes>
+            <class name="com.erp.tests.functional.access.UserMfaResetApiTest"/>
+            <class name="com.erp.tests.ui.UserMfaResetUiTest"/>
+        </classes>
+    </test>
     <test name="Password reset API and UI">
         <classes>
             <class name="com.erp.tests.functional.access.UserPasswordResetApiTest"/>
@@ -17,7 +23,11 @@
         <classes>
             <class name="com.erp.tests.ui.UsersAdminUiTest">
                 <methods>
+                    <include name="longLoginAndNameWrap"/>
+                    <include name="sortsFilteredUsersByAllFiveColumns"/>
+                    <include name="adaptsUsersTableAcrossViewports"/>
                     <include name="usersListLanding"/>
+                    <include name="searchFilterByUsername"/>
                     <include name="viewUserDetail"/>
                     <include name="editUserFirstName"/>
                     <include name="sidebarNavigationToUsers"/>

@@ -1,0 +1,1 @@
+marker=eqcomment-f3fa69c9; locations=[16209, 16210, 16211, 16212]; items=[3548, 3549, 3550, 3551]; historical sends=[]; errors=0

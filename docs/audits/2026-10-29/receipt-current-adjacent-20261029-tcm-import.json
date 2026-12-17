@@ -1,0 +1,24 @@
+{
+  "remoteRunId": "receipt-current-adjacent-20261029",
+  "runName": "receipt-current-adjacent-20261029",
+  "buildName": "Current receipt without modal; Java21 Chrome",
+  "environment": "dev",
+  "suite": "received-date",
+  "featureId": 127,
+  "results": [
+    {
+      "testCaseId": "TC-REL-DATE-017",
+      "status": "PASS",
+      "durationMs": 1144,
+      "executedAt": "2026-10-29T14:58:31",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-REL-RECEIVED-DATE-008",
+      "status": "FAIL",
+      "durationMs": 1011,
+      "executedAt": "2026-10-29T14:59:20",
+      "errorMessage": "[Something went wrong] \nexpected: 200\n but was: 500"
+    }
+  ]
+}

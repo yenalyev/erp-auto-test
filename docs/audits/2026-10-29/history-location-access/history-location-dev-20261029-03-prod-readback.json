@@ -1,0 +1,144 @@
+{
+  "baseUrl": "http://tcm.lab",
+  "run": {
+    "id": 300,
+    "name": "AUTO LOCATION P resource history isolation and adjacent regression — dev",
+    "status": "COMPLETED",
+    "environment": "dev",
+    "version": null,
+    "assignee": "autotest",
+    "testPlanId": 52,
+    "testPlanName": "AUTO TP REQ-OPER-HIST-TABS",
+    "startedAt": "2026-10-29T10:22:07.741068",
+    "completedAt": "2026-10-29T10:22:07.923051",
+    "createdAt": "2026-10-29T10:22:07.741163",
+    "items": [
+      {
+        "id": 19991,
+        "testId": "TC-HIST-TABS-UI-019",
+        "title": "SUBTREE на P охоплює A/B без C",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-HIST-TABS-UI-019",
+        "executedAt": "2026-10-29T12:18:16"
+      },
+      {
+        "id": 19992,
+        "testId": "TC-HIST-TABS-UI-020",
+        "title": "LOCATION на P не розкриває дочірні A/B",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-HIST-TABS-UI-020",
+        "executedAt": "2026-10-29T12:18:45"
+      },
+      {
+        "id": 19993,
+        "testId": "TC-HIST-TABS-UI-021",
+        "title": "Ізоляція дочірніх локацій у Excel-експорті",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-HIST-TABS-UI-021",
+        "executedAt": "2026-10-29T12:19:31"
+      },
+      {
+        "id": 19994,
+        "testId": "TC-HIST-TABS-UI-022",
+        "title": "SUBTREE-експорт батька відповідає історії всіх нащадків",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-HIST-TABS-UI-022",
+        "executedAt": "2026-10-29T12:19:56"
+      }
+    ]
+  },
+  "case": {
+    "id": 2187,
+    "testId": "TC-HIST-TABS-UI-020",
+    "title": "LOCATION на P не розкриває дочірні A/B",
+    "description": "OperationHistoryTabsAccessUiTest#parentLocationGrantDoesNotLeakUngrantedChildren; suite=operation-history-resource-export; docs/REQ-OPER-HIST-TABS.md.\nАвтотест: `OperationHistoryTabsAccessUiTest#parentLocationGrantDoesNotLeakUngrantedChildren`\n\n1. ADMIN створює окремі динамічні P/A/B та сторонню C; на A/B/C — різні ресурси по 3 з коментарями; P порожня. ADMIN GET P підтверджує лише A/B: 2 операції, 6 одиниць. Позитивні дані існують; C відсутня в історії P.\n2. Створити користувача без ролей; надати рівно location.read, inventory.history.read, relocation.read, resource.read, equipment.read зі scope LOCATION лише P. Перечитати grants і effective permissions P/A/B/C. Лише 5 прямих LOCATION P; P=true, A/B/C=false, жодних ADMIN/SUBTREE/ALL.\n3. Відкрити P → Історія операцій → Ресурси за період отримань. Зберегти query, JSON, таблицю, картку «Отримано» та screenshot. Окремо GET storageIds=P. Запит містить лише P, статус 200; operationHistoryList і totalAddedResources порожні; у таблиці й картці немає дочірніх назв, кількостей чи коментарів.\n4. Під тим самим користувачем GET storageIds=A, B і P,A; перевірити історію обладнання P. Три ресурсні запити дають 403; обладнання P порожнє.\n5. ADMIN додає власне отримання P=7; повторити GET P і reload ресурсного табу. Рівно один рядок P і totalAddedResources=7; у таблиці та картці тільки P, без A/B/C, їхніх кількостей і коментарів.\n6. Cleanup лише власних користувачів, грантів, отримань, ресурсів та локацій; повторно прочитати стан. Користувачі disabled, grants порожні; ресурси й локації inactive; власні незалежні отримання видалені.\n\nОчікування: LOCATION P не розкриває операції та підсумки дітей: порожня P → 200 і порожня історія/картка; P=7 → лише власна операція та 7 одиниць. Прямі A/B та P+A → 403.\n\nІсторичний дефект: 27.10.2026 dev порушував ізоляцію ресурсів; ретест 29.10.2026 підтвердив PASS описаного сценарію. Тест активний і перевіряє погоджену ізоляцію; повторний витік повинен давати FAIL.",
+    "priority": "CRITICAL",
+    "severity": "CRITICAL",
+    "status": "ACTIVE",
+    "testType": "UI",
+    "preconditions": "ERP dev; Chrome; реальні API та UI, без mocks. Окремий користувач без ролей має рівно п’ять LOCATION-грантів лише на P.",
+    "testData": "Окремі динамічні P/A/B/C, незалежні від інших методів. A/B/C: різні ресурси по 3. P спочатку порожня, потім власне отримання 7. Cleanup з GET readback.",
+    "expectedResult": "LOCATION P не розкриває операції та підсумки дітей: порожня P → 200 і порожня історія/картка; P=7 → лише власна операція та 7 одиниць. Прямі A/B та P+A → 403.",
+    "tags": "history,tabs,resources,equipment,automated,dev,rbac,regression,location",
+    "author": "ai-mcp",
+    "jiraIssueKey": null,
+    "dependencies": null,
+    "automation": true,
+    "apiAutomationIds": [],
+    "uiAutomationIds": [
+      "TC-HIST-TABS-UI-020"
+    ],
+    "parameterized": false,
+    "executionStatus": "PASS",
+    "executionStatusSource": "AUTO",
+    "executionStatusAt": "2026-10-29T12:18:45",
+    "executionStatusComment": null,
+    "acceptanceCriterionId": 893,
+    "acId": "AC-09",
+    "featureDbId": 183,
+    "featureId": "REQ-OPER-HIST-TABS",
+    "featureTitle": "Історія операцій — таби «Ресурси», «Обладнання»",
+    "steps": [
+      {
+        "stepOrder": 1,
+        "actionText": "ADMIN створює окремі динамічні P/A/B та сторонню C; на A/B/C — різні ресурси по 3 з коментарями; P порожня. ADMIN GET P підтверджує лише A/B: 2 операції, 6 одиниць. Позитивні дані існують; C відсутня в історії P.",
+        "expectedText": "LOCATION P не розкриває операції та підсумки дітей: порожня P → 200 і порожня історія/картка; P=7 → лише власна операція та 7 одиниць. Прямі A/B та P+A → 403."
+      },
+      {
+        "stepOrder": 2,
+        "actionText": "Створити користувача без ролей; надати рівно location.read, inventory.history.read, relocation.read, resource.read, equipment.read зі scope LOCATION лише P. Перечитати grants і effective permissions P/A/B/C. Лише 5 прямих LOCATION P; P=true, A/B/C=false, жодних ADMIN/SUBTREE/ALL.",
+        "expectedText": "LOCATION P не розкриває операції та підсумки дітей: порожня P → 200 і порожня історія/картка; P=7 → лише власна операція та 7 одиниць. Прямі A/B та P+A → 403."
+      },
+      {
+        "stepOrder": 3,
+        "actionText": "Відкрити P → Історія операцій → Ресурси за період отримань. Зберегти query, JSON, таблицю, картку «Отримано» та screenshot. Окремо GET storageIds=P. Запит містить лише P, статус 200; operationHistoryList і totalAddedResources порожні; у таблиці й картці немає дочірніх назв, кількостей чи коментарів.",
+        "expectedText": "LOCATION P не розкриває операції та підсумки дітей: порожня P → 200 і порожня історія/картка; P=7 → лише власна операція та 7 одиниць. Прямі A/B та P+A → 403."
+      },
+      {
+        "stepOrder": 4,
+        "actionText": "Під тим самим користувачем GET storageIds=A, B і P,A; перевірити історію обладнання P. Три ресурсні запити дають 403; обладнання P порожнє.",
+        "expectedText": "LOCATION P не розкриває операції та підсумки дітей: порожня P → 200 і порожня історія/картка; P=7 → лише власна операція та 7 одиниць. Прямі A/B та P+A → 403."
+      },
+      {
+        "stepOrder": 5,
+        "actionText": "ADMIN додає власне отримання P=7; повторити GET P і reload ресурсного табу. Рівно один рядок P і totalAddedResources=7; у таблиці та картці тільки P, без A/B/C, їхніх кількостей і коментарів.",
+        "expectedText": "LOCATION P не розкриває операції та підсумки дітей: порожня P → 200 і порожня історія/картка; P=7 → лише власна операція та 7 одиниць. Прямі A/B та P+A → 403."
+      },
+      {
+        "stepOrder": 6,
+        "actionText": "Cleanup лише власних користувачів, грантів, отримань, ресурсів та локацій; повторно прочитати стан. Користувачі disabled, grants порожні; ресурси й локації inactive; власні незалежні отримання видалені.",
+        "expectedText": "LOCATION P не розкриває операції та підсумки дітей: порожня P → 200 і порожня історія/картка; P=7 → лише власна операція та 7 одиниць. Прямі A/B та P+A → 403."
+      }
+    ],
+    "createdAt": "2026-10-27T10:41:19.687617",
+    "updatedAt": "2026-10-29T10:22:07.850697"
+  },
+  "featureId": "REQ-OPER-HIST-TABS",
+  "featureDbId": 183,
+  "documentationMatchesRepository": true,
+  "ac": {
+    "id": 893,
+    "acId": "AC-09",
+    "text": "Прямі ALL-гранти читання працюють без адміністративної ролі. SUBTREE на P включає A/B під P та виключає сторонню C. LOCATION на P не надає читання A/B: запит батьківської історії не повинен розкривати дочірні операції у payload, таблицях чи картках. Для LOCATION на P API ресурсної історії перевіряє область кожної операції та підсумку: без власних операцій P повертає 200 з порожніми operationHistoryList і totalAddedResources; картка «Отримано» порожня. Прямі A/B та змішаний P+A без прав на дітей повертають 403. За наявності власного отримання P=7 повертаються лише цей рядок і 7 одиниць, без A/B=3+3 та їхніх коментарів.",
+    "featureDbId": 183,
+    "featureId": "REQ-OPER-HIST-TABS",
+    "featureTitle": "Історія операцій — таби «Ресурси», «Обладнання»",
+    "testIds": [
+      "TC-HIST-TABS-UI-018",
+      "TC-HIST-TABS-UI-019",
+      "TC-HIST-TABS-UI-020"
+    ]
+  }
+}

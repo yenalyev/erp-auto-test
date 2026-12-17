@@ -1,0 +1,61 @@
+[
+  {
+    "kind": "intervals",
+    "file": "b118703a-65b6-4343-9cd0-5084b06171cc-attachment.txt",
+    "text": "[238445581184300..238446142500800 HTTP=200, 238445581211200..238446263190000 HTTP=200]"
+  },
+  {
+    "kind": "request",
+    "file": "388e085b-260f-4c62-97ec-32635a487592-attachment.txt",
+    "body": {
+      "storageId": 7162,
+      "orderIds": [
+        33,
+        34
+      ]
+    }
+  },
+  {
+    "kind": "response",
+    "file": "2fde1039-9ed4-4c81-aa3b-bd4aacd397f4-attachment.txt",
+    "id": 37,
+    "state": "NEW",
+    "lines": [
+      {
+        "resourceId": 7088,
+        "quantity": 4.0
+      },
+      {
+        "resourceId": 7089,
+        "quantity": 7.5
+      }
+    ]
+  },
+  {
+    "kind": "request",
+    "file": "bf15c0c9-d437-47b8-b6de-abeb2d0502e6-attachment.txt",
+    "body": {
+      "storageId": 7162,
+      "orderIds": [
+        33,
+        34
+      ]
+    }
+  },
+  {
+    "kind": "response",
+    "file": "862e8185-5494-4ae5-9e8a-fdfa0d1dac03-attachment.txt",
+    "id": 36,
+    "state": "NEW",
+    "lines": [
+      {
+        "resourceId": 7088,
+        "quantity": 4.0
+      },
+      {
+        "resourceId": 7089,
+        "quantity": 7.5
+      }
+    ]
+  }
+]

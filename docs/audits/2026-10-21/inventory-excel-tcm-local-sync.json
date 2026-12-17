@@ -1,0 +1,154 @@
+{
+  "baseUrl": "http://127.0.0.1:18100",
+  "feature": {
+    "created": false,
+    "updated": true
+  },
+  "acceptanceCriteria": {
+    "created": [
+      "AC-04"
+    ],
+    "updated": [
+      "AC-01",
+      "AC-02",
+      "AC-03"
+    ]
+  },
+  "testCases": {
+    "created": [
+      "TC-INV-XLSX-API-001",
+      "TC-INV-XLSX-API-002",
+      "TC-INV-XLSX-API-003",
+      "TC-INV-XLSX-API-004",
+      "TC-INV-XLSX-API-005",
+      "TC-INV-XLSX-API-006",
+      "TC-INV-XLSX-UI-001",
+      "TC-INV-XLSX-UI-002"
+    ],
+    "updated": [
+      "TC-WMS-007-026"
+    ]
+  },
+  "verification": {
+    "featureId": "REQ-WMS-007-EXCEL",
+    "parentFeatureId": "REQ-WMS-007",
+    "status": "ACTIVE",
+    "documentationLength": 7284,
+    "documentationSha256": "586921c5cac3d6ed38f8d0d41cbe7d887f78d862df75d1f6ccd8e49f102eb7d5",
+    "sourceDocumentationSha256": "586921c5cac3d6ed38f8d0d41cbe7d887f78d862df75d1f6ccd8e49f102eb7d5",
+    "requiredAcPresent": true,
+    "managedAcCount": 4,
+    "managedCaseCount": 9,
+    "automatedCaseCount": 9,
+    "manualCaseCount": 0,
+    "allCasesPresent": true,
+    "documentationMatchesSource": true,
+    "testCases": {
+      "TC-INV-XLSX-API-001": {
+        "featureId": "REQ-WMS-007-EXCEL",
+        "acId": "AC-02",
+        "status": "ACTIVE",
+        "apiAutomationIds": [
+          "TC-INV-XLSX-API-001"
+        ],
+        "uiAutomationIds": [],
+        "stepCount": 2
+      },
+      "TC-INV-XLSX-API-002": {
+        "featureId": "REQ-WMS-007-EXCEL",
+        "acId": "AC-03",
+        "status": "ACTIVE",
+        "apiAutomationIds": [
+          "TC-INV-XLSX-API-002"
+        ],
+        "uiAutomationIds": [],
+        "stepCount": 2
+      },
+      "TC-INV-XLSX-API-003": {
+        "featureId": "REQ-WMS-007-EXCEL",
+        "acId": "AC-03",
+        "status": "ACTIVE",
+        "apiAutomationIds": [
+          "TC-INV-XLSX-API-003"
+        ],
+        "uiAutomationIds": [],
+        "stepCount": 2
+      },
+      "TC-INV-XLSX-API-004": {
+        "featureId": "REQ-WMS-007-EXCEL",
+        "acId": "AC-03",
+        "status": "ACTIVE",
+        "apiAutomationIds": [
+          "TC-INV-XLSX-API-004"
+        ],
+        "uiAutomationIds": [],
+        "stepCount": 2
+      },
+      "TC-INV-XLSX-API-005": {
+        "featureId": "REQ-WMS-007-EXCEL",
+        "acId": "AC-01",
+        "status": "ACTIVE",
+        "apiAutomationIds": [
+          "TC-INV-XLSX-API-005"
+        ],
+        "uiAutomationIds": [],
+        "stepCount": 2
+      },
+      "TC-INV-XLSX-API-006": {
+        "featureId": "REQ-WMS-007-EXCEL",
+        "acId": "AC-04",
+        "status": "ACTIVE",
+        "apiAutomationIds": [
+          "TC-INV-XLSX-API-006"
+        ],
+        "uiAutomationIds": [],
+        "stepCount": 2
+      },
+      "TC-WMS-007-026": {
+        "featureId": "REQ-WMS-007-EXCEL",
+        "acId": "AC-02",
+        "status": "ACTIVE",
+        "apiAutomationIds": [
+          "TC-WMS-007-026"
+        ],
+        "uiAutomationIds": [],
+        "stepCount": 2
+      },
+      "TC-INV-XLSX-UI-001": {
+        "featureId": "REQ-WMS-007-EXCEL",
+        "acId": "AC-03",
+        "status": "ACTIVE",
+        "apiAutomationIds": [],
+        "uiAutomationIds": [
+          "TC-INV-XLSX-UI-001"
+        ],
+        "stepCount": 2
+      },
+      "TC-INV-XLSX-UI-002": {
+        "featureId": "REQ-WMS-007-EXCEL",
+        "acId": "AC-01",
+        "status": "ACTIVE",
+        "apiAutomationIds": [],
+        "uiAutomationIds": [
+          "TC-INV-XLSX-UI-002"
+        ],
+        "stepCount": 2
+      }
+    }
+  },
+  "fullReadback": {
+    "documentationMatches": true,
+    "criteriaMatch": true,
+    "cases": {
+      "TC-INV-XLSX-API-001": true,
+      "TC-INV-XLSX-API-002": true,
+      "TC-INV-XLSX-API-003": true,
+      "TC-INV-XLSX-API-004": true,
+      "TC-INV-XLSX-API-005": true,
+      "TC-INV-XLSX-API-006": true,
+      "TC-WMS-007-026": true,
+      "TC-INV-XLSX-UI-001": true,
+      "TC-INV-XLSX-UI-002": true
+    }
+  }
+}

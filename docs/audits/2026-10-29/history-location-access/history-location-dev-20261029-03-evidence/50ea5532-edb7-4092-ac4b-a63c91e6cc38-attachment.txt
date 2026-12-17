@@ -1,0 +1,16 @@
+HTTP/1.1 200 OK
+Cache-Control=no-cache, no-store, max-age=0, must-revalidate
+Content-Length=526
+Content-Type=application/json
+Date=Thu, 29 Oct 2026 10:21:07 GMT
+Expires=0
+Pragma=no-cache
+Strict-Transport-Security=max-age=31536000 ; includeSubDomains
+Vary=Origin
+Vary=Access-Control-Request-Method
+Vary=Access-Control-Request-Headers
+X-Content-Type-Options=nosniff
+X-Frame-Options=DENY
+X-Xss-Protection=0
+
+{"content":[{"id":17446,"resource":{"active":true,"assetCategory":"REGULAR","category":{"id":1,"name":"Ресурс"},"id":6727,"imagePath":null,"name":"hist-tabs-access-b-resource-_1793269130877_T1","nonSeries":false,"notes":null,"properties":[],"resourceFaitaAlias":null,"unit":{"id":1,"name":"штуки","shortName":"шт","active":true},"updatedAt":"2026-10-29T10:18:51.541330Z"},"amount":0.00000,"bookedAmount":0,"weight":0,"alertLimit":null,"version":2}],"page":{"size":500,"number":0,"totalElements":1,"totalPages":1}}

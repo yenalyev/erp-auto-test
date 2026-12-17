@@ -1,0 +1,19 @@
+Request method:	PUT
+Request URI:	https://dev.cukerochka.sbs/server/api/v1/users/2a585545-9a3c-425f-94f1-957b107259f0
+Proxy:			<none>
+Request params:	<none>
+Query params:	<none>
+Form params:	<none>
+Path params:	<none>
+Headers:		Accept=application/json, application/javascript, text/javascript, text/json
+				Content-Type=application/json
+Cookies: <redacted>
+Multiparts:		<none>
+Body:
+{
+    "username": "autotest-order-admin-7780627e98e4",
+    "firstName": "Autotest",
+    "lastName": "ORDER_ADMIN",
+    "rank": "",
+    "enabled": false
+}

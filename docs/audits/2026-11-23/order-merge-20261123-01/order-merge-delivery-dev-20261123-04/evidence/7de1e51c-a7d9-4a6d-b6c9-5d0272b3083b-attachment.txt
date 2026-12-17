@@ -1,0 +1,17 @@
+Request method:	POST
+Request URI:	https://dev.cukerochka.sbs/server/api/v1/parcels/by-token/3d437101-4f57-4b7d-9d6d-5891c70dfb4b/receive
+Proxy:			<none>
+Request params:	<none>
+Query params:	<none>
+Form params:	<none>
+Path params:	<none>
+Headers:		Accept=application/json, application/javascript, text/javascript, text/json
+				Content-Type=application/json
+Cookies: <redacted>
+Multiparts:		<none>
+Body:
+{
+    "expectedPosition": "AT_HUB",
+    "storageId": 7254,
+    "boxCount": 1
+}

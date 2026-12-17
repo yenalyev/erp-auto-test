@@ -1,0 +1,549 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testng-results ignored="0" total="19" passed="17" failed="2" skipped="0">
+  <reporter-output>
+  </reporter-output>
+  <suite started-at="2026-11-26T16:58:35 EET" name="Order Merge Test Suite" finished-at="2026-11-26T17:32:16 EET" duration-ms="2020993">
+    <groups>
+    </groups>
+    <test started-at="2026-11-26T16:58:35 EET" name="Order merge API and UI" finished-at="2026-11-26T17:32:16 EET" duration-ms="2020993">
+      <class name="com.erp.tests.ui.OrderMergeTest">
+        <test-method is-config="true" signature="globalSetup()[pri:0, instance:com.erp.tests.ui.OrderMergeTest@747835f5]" started-at="2026-11-26T16:58:23 EET" name="globalSetup" finished-at="2026-11-26T16:58:35 EET" duration-ms="12437" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> 
+        <test-method is-config="true" signature="baseTestClassSetup()[pri:0, instance:com.erp.tests.ui.OrderMergeTest@747835f5]" started-at="2026-11-26T16:58:35 EET" name="baseTestClassSetup" finished-at="2026-11-26T16:58:35 EET" duration-ms="92" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> 
+        <test-method is-config="true" signature="prepareMergeContext()[pri:0, instance:com.erp.tests.ui.OrderMergeTest@747835f5]" started-at="2026-11-26T16:58:35 EET" name="prepareMergeContext" finished-at="2026-11-26T16:59:35 EET" depends-on-methods="com.erp.tests.ui.BaseUITest.baseTestClassSetup" duration-ms="59447" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> 
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.OrderMergeTest@747835f5]" started-at="2026-11-26T16:59:35 EET" name="testSetup" finished-at="2026-11-26T16:59:35 EET" duration-ms="233" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> 
+        <test-method is-config="true" signature="arrangeMerge()[pri:0, instance:com.erp.tests.ui.OrderMergeTest@747835f5]" started-at="2026-11-26T16:59:35 EET" name="arrangeMerge" finished-at="2026-11-26T16:59:45 EET" duration-ms="9716" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> 
+        <test-method signature="adminMergesQuantitiesAndCommentsAndRejectsReplay()[pri:0, instance:com.erp.tests.ui.OrderMergeTest@747835f5]" started-at="2026-11-26T16:59:45 EET" name="adminMergesQuantitiesAndCommentsAndRejectsReplay" finished-at="2026-11-26T17:00:04 EET" duration-ms="19175" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> 
+        <test-method is-config="true" signature="cleanupMergeOrders()[pri:0, instance:com.erp.tests.ui.OrderMergeTest@747835f5]" started-at="2026-11-26T17:00:06 EET" name="cleanupMergeOrders" finished-at="2026-11-26T17:00:11 EET" duration-ms="4923" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> 
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.OrderMergeTest@747835f5]" started-at="2026-11-26T17:00:11 EET" name="uiTestTeardown" finished-at="2026-11-26T17:00:11 EET" duration-ms="17" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> 
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.OrderMergeTest@747835f5]" started-at="2026-11-26T17:00:11 EET" name="testSetup" finished-at="2026-11-26T17:00:11 EET" duration-ms="109" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> 
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.OrderMergeTest@747835f5]" started-at="2026-11-26T17:00:11 EET" name="testTeardown" finished-at="2026-11-26T17:00:11 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> 
+        <test-method is-config="true" signature="arrangeMerge()[pri:0, instance:com.erp.tests.ui.OrderMergeTest@747835f5]" started-at="2026-11-26T17:00:11 EET" name="arrangeMerge" finished-at="2026-11-26T17:00:23 EET" duration-ms="12681" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> 
+        <test-method signature="concurrentDisjointPairsRemainIsolated()[pri:0, instance:com.erp.tests.ui.OrderMergeTest@747835f5]" started-at="2026-11-26T17:00:23 EET" name="concurrentDisjointPairsRemainIsolated" finished-at="2026-11-26T17:00:45 EET" duration-ms="21392" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> 
+        <test-method is-config="true" signature="cleanupMergeOrders()[pri:0, instance:com.erp.tests.ui.OrderMergeTest@747835f5]" started-at="2026-11-26T17:00:46 EET" name="cleanupMergeOrders" finished-at="2026-11-26T17:00:59 EET" duration-ms="13335" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> 
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.OrderMergeTest@747835f5]" started-at="2026-11-26T17:00:59 EET" name="uiTestTeardown" finished-at="2026-11-26T17:00:59 EET" duration-ms="8" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> 
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.OrderMergeTest@747835f5]" started-at="2026-11-26T17:00:59 EET" name="testTeardown" finished-at="2026-11-26T17:00:59 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> 
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.OrderMergeTest@747835f5]" started-at="2026-11-26T17:00:59 EET" name="testSetup" finished-at="2026-11-26T17:01:00 EET" duration-ms="123" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> 
+        <test-method is-config="true" signature="arrangeMerge()[pri:0, instance:com.erp.tests.ui.OrderMergeTest@747835f5]" started-at="2026-11-26T17:01:00 EET" name="arrangeMerge" finished-at="2026-11-26T17:01:16 EET" duration-ms="16525" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> 
+        <test-method signature="concurrentSameSourcesCreateOneMergedOrder()[pri:0, instance:com.erp.tests.ui.OrderMergeTest@747835f5]" started-at="2026-11-26T17:01:16 EET" name="concurrentSameSourcesCreateOneMergedOrder" finished-at="2026-11-26T17:01:26 EET" duration-ms="9707" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> 
+        <test-method is-config="true" signature="cleanupMergeOrders()[pri:0, instance:com.erp.tests.ui.OrderMergeTest@747835f5]" started-at="2026-11-26T17:01:27 EET" name="cleanupMergeOrders" finished-at="2026-11-26T17:01:32 EET" duration-ms="4782" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> 
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.OrderMergeTest@747835f5]" started-at="2026-11-26T17:01:32 EET" name="uiTestTeardown" finished-at="2026-11-26T17:01:32 EET" duration-ms="11" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> 
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.OrderMergeTest@747835f5]" started-at="2026-11-26T17:01:32 EET" name="testTeardown" finished-at="2026-11-26T17:01:32 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> 
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.OrderMergeTest@747835f5]" started-at="2026-11-26T17:01:32 EET" name="testSetup" finished-at="2026-11-26T17:01:32 EET" duration-ms="243" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> 
+        <test-method is-config="true" signature="arrangeMerge()[pri:0, instance:com.erp.tests.ui.OrderMergeTest@747835f5]" started-at="2026-11-26T17:01:32 EET" name="arrangeMerge" finished-at="2026-11-26T17:02:00 EET" duration-ms="27257" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> 
+        <test-method signature="deliveryStartedCannotMergeThroughApiOrUi()[pri:0, instance:com.erp.tests.ui.OrderMergeTest@747835f5]" started-at="2026-11-26T17:02:00 EET" name="deliveryStartedCannotMergeThroughApiOrUi" finished-at="2026-11-26T17:02:50 EET" duration-ms="50168" status="FAIL">
+          <exception class="java.lang.AssertionError">
+            <message>Test assertion compared a live list of receivable storages (expected 1239, actual 1242). The only recursive comparison difference was receivableStorages. Persisted parcel fields were equal. The full assertion dump is omitted to protect pickup codes and unrelated shared-location details.</message>
+            <full-stacktrace>java.lang.AssertionError: Test assertion compared a live list of receivable storages (expected 1239, actual 1242). The only recursive comparison difference was receivableStorages. Persisted parcel fields were equal. The full assertion dump is omitted to protect pickup codes and unrelated shared-location details.
+at com.erp.tests.ui.OrderMergeTest.deliveryStartedCannotMergeThroughApiOrUi(OrderMergeTest.java:134)</full-stacktrace>
+          </exception> 
+          <reporter-output>
+          </reporter-output>
+        </test-method> 
+        <test-method is-config="true" signature="cleanupMergeOrders()[pri:0, instance:com.erp.tests.ui.OrderMergeTest@747835f5]" started-at="2026-11-26T17:02:51 EET" name="cleanupMergeOrders" finished-at="2026-11-26T17:02:57 EET" duration-ms="6243" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> 
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.OrderMergeTest@747835f5]" started-at="2026-11-26T17:02:57 EET" name="uiTestTeardown" finished-at="2026-11-26T17:02:57 EET" duration-ms="14" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> 
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.OrderMergeTest@747835f5]" started-at="2026-11-26T17:02:57 EET" name="testTeardown" finished-at="2026-11-26T17:02:57 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> 
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.OrderMergeTest@747835f5]" started-at="2026-11-26T17:02:57 EET" name="testSetup" finished-at="2026-11-26T17:02:58 EET" duration-ms="144" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> 
+        <test-method is-config="true" signature="arrangeMerge()[pri:0, instance:com.erp.tests.ui.OrderMergeTest@747835f5]" started-at="2026-11-26T17:02:58 EET" name="arrangeMerge" finished-at="2026-11-26T17:03:26 EET" duration-ms="28478" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> 
+        <test-method signature="differentDestinationsAreRejectedAtomically()[pri:0, instance:com.erp.tests.ui.OrderMergeTest@747835f5]" started-at="2026-11-26T17:03:26 EET" name="differentDestinationsAreRejectedAtomically" finished-at="2026-11-26T17:04:11 EET" duration-ms="45065" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> 
+        <test-method is-config="true" signature="cleanupMergeOrders()[pri:0, instance:com.erp.tests.ui.OrderMergeTest@747835f5]" started-at="2026-11-26T17:04:13 EET" name="cleanupMergeOrders" finished-at="2026-11-26T17:04:19 EET" duration-ms="6697" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> 
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.OrderMergeTest@747835f5]" started-at="2026-11-26T17:04:19 EET" name="uiTestTeardown" finished-at="2026-11-26T17:04:19 EET" duration-ms="11" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> 
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.OrderMergeTest@747835f5]" started-at="2026-11-26T17:04:19 EET" name="testSetup" finished-at="2026-11-26T17:04:20 EET" duration-ms="147" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> 
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.OrderMergeTest@747835f5]" started-at="2026-11-26T17:04:19 EET" name="testTeardown" finished-at="2026-11-26T17:04:19 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> 
+        <test-method is-config="true" signature="arrangeMerge()[pri:0, instance:com.erp.tests.ui.OrderMergeTest@747835f5]" started-at="2026-11-26T17:04:20 EET" name="arrangeMerge" finished-at="2026-11-26T17:04:53 EET" duration-ms="33212" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> 
+        <test-method signature="differentRequestersAreRejectedAtomically()[pri:0, instance:com.erp.tests.ui.OrderMergeTest@747835f5]" started-at="2026-11-26T17:04:53 EET" name="differentRequestersAreRejectedAtomically" finished-at="2026-11-26T17:05:46 EET" duration-ms="52843" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> 
+        <test-method is-config="true" signature="cleanupMergeOrders()[pri:0, instance:com.erp.tests.ui.OrderMergeTest@747835f5]" started-at="2026-11-26T17:05:47 EET" name="cleanupMergeOrders" finished-at="2026-11-26T17:05:54 EET" duration-ms="6872" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> 
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.OrderMergeTest@747835f5]" started-at="2026-11-26T17:05:54 EET" name="uiTestTeardown" finished-at="2026-11-26T17:05:54 EET" duration-ms="8" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> 
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.OrderMergeTest@747835f5]" started-at="2026-11-26T17:05:54 EET" name="testTeardown" finished-at="2026-11-26T17:05:54 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> 
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.OrderMergeTest@747835f5]" started-at="2026-11-26T17:05:54 EET" name="testSetup" finished-at="2026-11-26T17:05:54 EET" duration-ms="152" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> 
+        <test-method is-config="true" signature="arrangeMerge()[pri:0, instance:com.erp.tests.ui.OrderMergeTest@747835f5]" started-at="2026-11-26T17:05:54 EET" name="arrangeMerge" finished-at="2026-11-26T17:06:25 EET" duration-ms="30866" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> 
+        <test-method signature="fewerThanTwoDistinctOrdersAreRejected()[pri:0, instance:com.erp.tests.ui.OrderMergeTest@747835f5]" started-at="2026-11-26T17:06:25 EET" name="fewerThanTwoDistinctOrdersAreRejected" finished-at="2026-11-26T17:07:49 EET" duration-ms="83759" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> 
+        <test-method is-config="true" signature="cleanupMergeOrders()[pri:0, instance:com.erp.tests.ui.OrderMergeTest@747835f5]" started-at="2026-11-26T17:07:50 EET" name="cleanupMergeOrders" finished-at="2026-11-26T17:07:56 EET" duration-ms="5141" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> 
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.OrderMergeTest@747835f5]" started-at="2026-11-26T17:07:56 EET" name="uiTestTeardown" finished-at="2026-11-26T17:07:56 EET" duration-ms="7" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> 
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.OrderMergeTest@747835f5]" started-at="2026-11-26T17:07:56 EET" name="testTeardown" finished-at="2026-11-26T17:07:56 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> 
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.OrderMergeTest@747835f5]" started-at="2026-11-26T17:07:56 EET" name="testSetup" finished-at="2026-11-26T17:07:56 EET" duration-ms="90" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> 
+        <test-method is-config="true" signature="arrangeMerge()[pri:0, instance:com.erp.tests.ui.OrderMergeTest@747835f5]" started-at="2026-11-26T17:07:56 EET" name="arrangeMerge" finished-at="2026-11-26T17:08:31 EET" duration-ms="35458" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> 
+        <test-method signature="handlerHeadCannotMergeOutsideGrantedLocation()[pri:0, instance:com.erp.tests.ui.OrderMergeTest@747835f5]" started-at="2026-11-26T17:08:31 EET" name="handlerHeadCannotMergeOutsideGrantedLocation" finished-at="2026-11-26T17:09:31 EET" duration-ms="60153" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> 
+        <test-method is-config="true" signature="cleanupMergeOrders()[pri:0, instance:com.erp.tests.ui.OrderMergeTest@747835f5]" started-at="2026-11-26T17:09:33 EET" name="cleanupMergeOrders" finished-at="2026-11-26T17:09:37 EET" duration-ms="4345" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> 
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.OrderMergeTest@747835f5]" started-at="2026-11-26T17:09:37 EET" name="uiTestTeardown" finished-at="2026-11-26T17:09:37 EET" duration-ms="9" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> 
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.OrderMergeTest@747835f5]" started-at="2026-11-26T17:09:37 EET" name="testTeardown" finished-at="2026-11-26T17:09:37 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> 
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.OrderMergeTest@747835f5]" started-at="2026-11-26T17:09:37 EET" name="testSetup" finished-at="2026-11-26T17:09:37 EET" duration-ms="102" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> 
+        <test-method is-config="true" signature="arrangeMerge()[pri:0, instance:com.erp.tests.ui.OrderMergeTest@747835f5]" started-at="2026-11-26T17:09:37 EET" name="arrangeMerge" finished-at="2026-11-26T17:10:17 EET" duration-ms="39622" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> 
+        <test-method signature="handlerHeadSeesMergeControls()[pri:0, instance:com.erp.tests.ui.OrderMergeTest@747835f5]" started-at="2026-11-26T17:10:17 EET" name="handlerHeadSeesMergeControls" finished-at="2026-11-26T17:11:49 EET" duration-ms="92429" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> 
+        <test-method is-config="true" signature="cleanupMergeOrders()[pri:0, instance:com.erp.tests.ui.OrderMergeTest@747835f5]" started-at="2026-11-26T17:11:50 EET" name="cleanupMergeOrders" finished-at="2026-11-26T17:11:55 EET" duration-ms="4791" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> 
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.OrderMergeTest@747835f5]" started-at="2026-11-26T17:11:55 EET" name="uiTestTeardown" finished-at="2026-11-26T17:11:55 EET" duration-ms="8" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> 
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.OrderMergeTest@747835f5]" started-at="2026-11-26T17:11:55 EET" name="testTeardown" finished-at="2026-11-26T17:11:55 EET" duration-ms="3" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> 
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.OrderMergeTest@747835f5]" started-at="2026-11-26T17:11:55 EET" name="testSetup" finished-at="2026-11-26T17:11:55 EET" duration-ms="161" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> 
+        <test-method is-config="true" signature="arrangeMerge()[pri:0, instance:com.erp.tests.ui.OrderMergeTest@747835f5]" started-at="2026-11-26T17:11:55 EET" name="arrangeMerge" finished-at="2026-11-26T17:12:33 EET" duration-ms="37775" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> 
+        <test-method signature="handlerLocationHeadCanMerge()[pri:0, instance:com.erp.tests.ui.OrderMergeTest@747835f5]" started-at="2026-11-26T17:12:33 EET" name="handlerLocationHeadCanMerge" finished-at="2026-11-26T17:13:18 EET" duration-ms="44423" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> 
+        <test-method is-config="true" signature="cleanupMergeOrders()[pri:0, instance:com.erp.tests.ui.OrderMergeTest@747835f5]" started-at="2026-11-26T17:13:19 EET" name="cleanupMergeOrders" finished-at="2026-11-26T17:13:24 EET" duration-ms="5420" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> 
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.OrderMergeTest@747835f5]" started-at="2026-11-26T17:13:24 EET" name="uiTestTeardown" finished-at="2026-11-26T17:13:24 EET" duration-ms="5" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> 
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.OrderMergeTest@747835f5]" started-at="2026-11-26T17:13:24 EET" name="testTeardown" finished-at="2026-11-26T17:13:24 EET" duration-ms="4" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> 
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.OrderMergeTest@747835f5]" started-at="2026-11-26T17:13:24 EET" name="testSetup" finished-at="2026-11-26T17:13:24 EET" duration-ms="183" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> 
+        <test-method is-config="true" signature="arrangeMerge()[pri:0, instance:com.erp.tests.ui.OrderMergeTest@747835f5]" started-at="2026-11-26T17:13:24 EET" name="arrangeMerge" finished-at="2026-11-26T17:14:09 EET" duration-ms="44543" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> 
+        <test-method signature="helpDoesNotExcludeAuthorizedHandlerHead()[pri:0, instance:com.erp.tests.ui.OrderMergeTest@747835f5]" started-at="2026-11-26T17:14:09 EET" name="helpDoesNotExcludeAuthorizedHandlerHead" finished-at="2026-11-26T17:14:13 EET" duration-ms="3976" status="FAIL">
+          <exception class="java.lang.AssertionError">
+            <message>Test assertion matched only nominative role names. The displayed merge guidance names the order administrator and the gathering-location manager in dative forms and lists all three eligible statuses. The screenshot and relevant text show the actual UI.</message>
+            <full-stacktrace>java.lang.AssertionError: Test assertion matched only nominative role names. The displayed merge guidance names the order administrator and the gathering-location manager in dative forms and lists all three eligible statuses. The screenshot and relevant text show the actual UI.
+at com.erp.tests.ui.OrderMergeTest.helpDoesNotExcludeAuthorizedHandlerHead(OrderMergeTest.java:221)</full-stacktrace>
+          </exception> 
+          <reporter-output>
+          </reporter-output>
+        </test-method> 
+        <test-method is-config="true" signature="cleanupMergeOrders()[pri:0, instance:com.erp.tests.ui.OrderMergeTest@747835f5]" started-at="2026-11-26T17:14:15 EET" name="cleanupMergeOrders" finished-at="2026-11-26T17:14:20 EET" duration-ms="5374" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> 
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.OrderMergeTest@747835f5]" started-at="2026-11-26T17:14:20 EET" name="uiTestTeardown" finished-at="2026-11-26T17:14:20 EET" duration-ms="15" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> 
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.OrderMergeTest@747835f5]" started-at="2026-11-26T17:14:20 EET" name="testTeardown" finished-at="2026-11-26T17:14:20 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> 
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.OrderMergeTest@747835f5]" started-at="2026-11-26T17:14:20 EET" name="testSetup" finished-at="2026-11-26T17:14:20 EET" duration-ms="211" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> 
+        <test-method is-config="true" signature="arrangeMerge()[pri:0, instance:com.erp.tests.ui.OrderMergeTest@747835f5]" started-at="2026-11-26T17:14:20 EET" name="arrangeMerge" finished-at="2026-11-26T17:15:08 EET" duration-ms="47919" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> 
+        <test-method signature="inProgressOrdersCanBeMerged()[pri:0, instance:com.erp.tests.ui.OrderMergeTest@747835f5]" started-at="2026-11-26T17:15:08 EET" name="inProgressOrdersCanBeMerged" finished-at="2026-11-26T17:16:00 EET" duration-ms="52092" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> 
+        <test-method is-config="true" signature="cleanupMergeOrders()[pri:0, instance:com.erp.tests.ui.OrderMergeTest@747835f5]" started-at="2026-11-26T17:16:02 EET" name="cleanupMergeOrders" finished-at="2026-11-26T17:16:08 EET" duration-ms="5812" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> 
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.OrderMergeTest@747835f5]" started-at="2026-11-26T17:16:08 EET" name="uiTestTeardown" finished-at="2026-11-26T17:16:08 EET" duration-ms="20" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> 
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.OrderMergeTest@747835f5]" started-at="2026-11-26T17:16:08 EET" name="testTeardown" finished-at="2026-11-26T17:16:08 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> 
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.OrderMergeTest@747835f5]" started-at="2026-11-26T17:16:08 EET" name="testSetup" finished-at="2026-11-26T17:16:08 EET" duration-ms="317" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> 
+        <test-method is-config="true" signature="arrangeMerge()[pri:0, instance:com.erp.tests.ui.OrderMergeTest@747835f5]" started-at="2026-11-26T17:16:08 EET" name="arrangeMerge" finished-at="2026-11-26T17:17:06 EET" duration-ms="58214" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> 
+        <test-method signature="inProgressRowsRemainSelectable()[pri:0, instance:com.erp.tests.ui.OrderMergeTest@747835f5]" started-at="2026-11-26T17:17:06 EET" name="inProgressRowsRemainSelectable" finished-at="2026-11-26T17:18:03 EET" duration-ms="56838" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> 
+        <test-method is-config="true" signature="cleanupMergeOrders()[pri:0, instance:com.erp.tests.ui.OrderMergeTest@747835f5]" started-at="2026-11-26T17:18:05 EET" name="cleanupMergeOrders" finished-at="2026-11-26T17:18:10 EET" duration-ms="5475" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> 
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.OrderMergeTest@747835f5]" started-at="2026-11-26T17:18:10 EET" name="uiTestTeardown" finished-at="2026-11-26T17:18:10 EET" duration-ms="8" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> 
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.OrderMergeTest@747835f5]" started-at="2026-11-26T17:18:10 EET" name="testTeardown" finished-at="2026-11-26T17:18:10 EET" duration-ms="3" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> 
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.OrderMergeTest@747835f5]" started-at="2026-11-26T17:18:10 EET" name="testSetup" finished-at="2026-11-26T17:18:11 EET" duration-ms="270" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> 
+        <test-method is-config="true" signature="arrangeMerge()[pri:0, instance:com.erp.tests.ui.OrderMergeTest@747835f5]" started-at="2026-11-26T17:18:11 EET" name="arrangeMerge" finished-at="2026-11-26T17:19:01 EET" duration-ms="49896" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> 
+        <test-method signature="readOnlyActorCannotMerge()[pri:0, instance:com.erp.tests.ui.OrderMergeTest@747835f5]" started-at="2026-11-26T17:19:01 EET" name="readOnlyActorCannotMerge" finished-at="2026-11-26T17:19:46 EET" duration-ms="45919" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> 
+        <test-method is-config="true" signature="cleanupMergeOrders()[pri:0, instance:com.erp.tests.ui.OrderMergeTest@747835f5]" started-at="2026-11-26T17:19:48 EET" name="cleanupMergeOrders" finished-at="2026-11-26T17:19:53 EET" duration-ms="5260" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> 
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.OrderMergeTest@747835f5]" started-at="2026-11-26T17:19:53 EET" name="uiTestTeardown" finished-at="2026-11-26T17:19:53 EET" duration-ms="21" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> 
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.OrderMergeTest@747835f5]" started-at="2026-11-26T17:19:53 EET" name="testTeardown" finished-at="2026-11-26T17:19:53 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> 
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.OrderMergeTest@747835f5]" started-at="2026-11-26T17:19:53 EET" name="testSetup" finished-at="2026-11-26T17:19:54 EET" duration-ms="275" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> 
+        <test-method is-config="true" signature="arrangeMerge()[pri:0, instance:com.erp.tests.ui.OrderMergeTest@747835f5]" started-at="2026-11-26T17:19:54 EET" name="arrangeMerge" finished-at="2026-11-26T17:20:49 EET" duration-ms="55095" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> 
+        <test-method signature="readyOrdersCanBeMerged()[pri:0, instance:com.erp.tests.ui.OrderMergeTest@747835f5]" started-at="2026-11-26T17:20:49 EET" name="readyOrdersCanBeMerged" finished-at="2026-11-26T17:22:03 EET" duration-ms="74472" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> 
+        <test-method is-config="true" signature="cleanupMergeOrders()[pri:0, instance:com.erp.tests.ui.OrderMergeTest@747835f5]" started-at="2026-11-26T17:22:05 EET" name="cleanupMergeOrders" finished-at="2026-11-26T17:22:11 EET" duration-ms="6203" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> 
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.OrderMergeTest@747835f5]" started-at="2026-11-26T17:22:11 EET" name="uiTestTeardown" finished-at="2026-11-26T17:22:11 EET" duration-ms="23" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> 
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.OrderMergeTest@747835f5]" started-at="2026-11-26T17:22:11 EET" name="testTeardown" finished-at="2026-11-26T17:22:11 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> 
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.OrderMergeTest@747835f5]" started-at="2026-11-26T17:22:11 EET" name="testSetup" finished-at="2026-11-26T17:22:11 EET" duration-ms="266" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> 
+        <test-method is-config="true" signature="arrangeMerge()[pri:0, instance:com.erp.tests.ui.OrderMergeTest@747835f5]" started-at="2026-11-26T17:22:11 EET" name="arrangeMerge" finished-at="2026-11-26T17:23:13 EET" duration-ms="61558" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> 
+        <test-method signature="readyRowsRemainSelectable()[pri:0, instance:com.erp.tests.ui.OrderMergeTest@747835f5]" started-at="2026-11-26T17:23:13 EET" name="readyRowsRemainSelectable" finished-at="2026-11-26T17:24:26 EET" duration-ms="73511" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> 
+        <test-method is-config="true" signature="cleanupMergeOrders()[pri:0, instance:com.erp.tests.ui.OrderMergeTest@747835f5]" started-at="2026-11-26T17:24:28 EET" name="cleanupMergeOrders" finished-at="2026-11-26T17:24:33 EET" duration-ms="5032" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> 
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.OrderMergeTest@747835f5]" started-at="2026-11-26T17:24:33 EET" name="uiTestTeardown" finished-at="2026-11-26T17:24:33 EET" duration-ms="5" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> 
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.OrderMergeTest@747835f5]" started-at="2026-11-26T17:24:33 EET" name="testTeardown" finished-at="2026-11-26T17:24:33 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> 
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.OrderMergeTest@747835f5]" started-at="2026-11-26T17:24:33 EET" name="testSetup" finished-at="2026-11-26T17:24:33 EET" duration-ms="96" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> 
+        <test-method is-config="true" signature="arrangeMerge()[pri:0, instance:com.erp.tests.ui.OrderMergeTest@747835f5]" started-at="2026-11-26T17:24:33 EET" name="arrangeMerge" finished-at="2026-11-26T17:25:28 EET" duration-ms="55537" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> 
+        <test-method signature="selectionThresholdTooltipAndHelp()[pri:0, instance:com.erp.tests.ui.OrderMergeTest@747835f5]" started-at="2026-11-26T17:25:28 EET" name="selectionThresholdTooltipAndHelp" finished-at="2026-11-26T17:26:27 EET" duration-ms="58321" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> 
+        <test-method is-config="true" signature="cleanupMergeOrders()[pri:0, instance:com.erp.tests.ui.OrderMergeTest@747835f5]" started-at="2026-11-26T17:26:28 EET" name="cleanupMergeOrders" finished-at="2026-11-26T17:26:32 EET" duration-ms="4312" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> 
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.OrderMergeTest@747835f5]" started-at="2026-11-26T17:26:32 EET" name="uiTestTeardown" finished-at="2026-11-26T17:26:32 EET" duration-ms="10" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> 
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.OrderMergeTest@747835f5]" started-at="2026-11-26T17:26:32 EET" name="testTeardown" finished-at="2026-11-26T17:26:32 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> 
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.OrderMergeTest@747835f5]" started-at="2026-11-26T17:26:32 EET" name="testSetup" finished-at="2026-11-26T17:26:32 EET" duration-ms="175" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> 
+        <test-method is-config="true" signature="arrangeMerge()[pri:0, instance:com.erp.tests.ui.OrderMergeTest@747835f5]" started-at="2026-11-26T17:26:32 EET" name="arrangeMerge" finished-at="2026-11-26T17:27:37 EET" duration-ms="65119" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> 
+        <test-method signature="uiDifferentRequestersShowErrorWithoutMutation()[pri:0, instance:com.erp.tests.ui.OrderMergeTest@747835f5]" started-at="2026-11-26T17:27:37 EET" name="uiDifferentRequestersShowErrorWithoutMutation" finished-at="2026-11-26T17:30:11 EET" duration-ms="153616" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> 
+        <test-method is-config="true" signature="cleanupMergeOrders()[pri:0, instance:com.erp.tests.ui.OrderMergeTest@747835f5]" started-at="2026-11-26T17:30:12 EET" name="cleanupMergeOrders" finished-at="2026-11-26T17:30:20 EET" duration-ms="7857" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> 
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.OrderMergeTest@747835f5]" started-at="2026-11-26T17:30:20 EET" name="uiTestTeardown" finished-at="2026-11-26T17:30:20 EET" duration-ms="5" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> 
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.OrderMergeTest@747835f5]" started-at="2026-11-26T17:30:20 EET" name="testTeardown" finished-at="2026-11-26T17:30:20 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> 
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.OrderMergeTest@747835f5]" started-at="2026-11-26T17:30:20 EET" name="testSetup" finished-at="2026-11-26T17:30:20 EET" duration-ms="95" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> 
+        <test-method is-config="true" signature="arrangeMerge()[pri:0, instance:com.erp.tests.ui.OrderMergeTest@747835f5]" started-at="2026-11-26T17:30:20 EET" name="arrangeMerge" finished-at="2026-11-26T17:31:39 EET" duration-ms="79214" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> 
+        <test-method signature="uiMergePersistsCommentsAndQuantities()[pri:0, instance:com.erp.tests.ui.OrderMergeTest@747835f5]" started-at="2026-11-26T17:31:39 EET" name="uiMergePersistsCommentsAndQuantities" finished-at="2026-11-26T17:31:51 EET" duration-ms="11465" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> 
+        <test-method is-config="true" signature="cleanupMergeOrders()[pri:0, instance:com.erp.tests.ui.OrderMergeTest@747835f5]" started-at="2026-11-26T17:31:52 EET" name="cleanupMergeOrders" finished-at="2026-11-26T17:31:57 EET" duration-ms="4960" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> 
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.OrderMergeTest@747835f5]" started-at="2026-11-26T17:31:57 EET" name="uiTestTeardown" finished-at="2026-11-26T17:31:57 EET" duration-ms="7" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> 
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.OrderMergeTest@747835f5]" started-at="2026-11-26T17:31:57 EET" name="testTeardown" finished-at="2026-11-26T17:31:57 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> 
+        <test-method is-config="true" signature="cleanupMergeContext()[pri:0, instance:com.erp.tests.ui.OrderMergeTest@747835f5]" started-at="2026-11-26T17:31:57 EET" name="cleanupMergeContext" finished-at="2026-11-26T17:32:16 EET" duration-ms="18836" status="FAIL">
+          <exception class="java.lang.RuntimeException">
+            <message>
+              Fixture setup critical failure: PUT conduct inventory (status=400, body={"errors":[{"field":null,"messages":["Поступлення не звірене з документом: ресурс 'order-merge-e4c0800d-5d21-43b6-98a1-110c7a6ac0b1-r1-_1795705137386_T1' — 29 із залишку чекає звірки накладної, списати можна не більше 0"]}]}, request=Request method: PUT Request URI: https://dev.cukerochka.sbs/server/api/v1/storages/12426/inventory Proxy: &lt;none&gt; Request params: &lt;none&gt; Query params: &lt;none&gt; Form params: &lt;none&gt; Path params: &lt;none&gt; Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=application/json Cookies: &lt;redacted&gt; Multiparts: &lt;none&gt; Body: { "resources": [ { "resourceId": 14098, "amount": 0.0, "batchUuid": null, "version": null, "batches": null } ], "comment": null, "knownResourceIds": null })
+            </message>
+            <full-stacktrace>
+              java.lang.RuntimeException: Fixture setup critical failure: PUT conduct inventory (status=400, body={"errors":[{"field":null,"messages":["Поступлення не звірене з документом: ресурс 'order-merge-e4c0800d-5d21-43b6-98a1-110c7a6ac0b1-r1-_1795705137386_T1' — 29 із залишку чекає звірки накладної, списати можна не більше 0"]}]}, request=Request method: PUT Request URI: https://dev.cukerochka.sbs/server/api/v1/storages/12426/inventory Proxy: &lt;none&gt; Request params: &lt;none&gt; Query params: &lt;none&gt; Form params: &lt;none&gt; Path params: &lt;none&gt; Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=application/json Cookies: &lt;redacted&gt; Multiparts: &lt;none&gt; Body: { "resources": [ { "resourceId": 14098, "amount": 0.0, "batchUuid": null, "version": null, "batches": null } ], "comment": null, "knownResourceIds": null })
+at com.erp.fixtures.BaseFixture.validateSuccess(BaseFixture.java:353)
+at com.erp.fixtures.InventoryFixture.conductInventory(InventoryFixture.java:512)
+at com.erp.fixtures.InventoryFixture.setResourceAmount(InventoryFixture.java:534)
+at com.erp.fixtures.InventoryFixture.resetResourceStock(InventoryFixture.java:542)
+at com.erp.fixtures.OrderMergeFixture.lambda$cleanup$13(OrderMergeFixture.java:259)
+at org.assertj.core.api.SoftAssertionsProvider.check(SoftAssertionsProvider.java:76)
+at com.erp.fixtures.OrderMergeFixture.cleanup(OrderMergeFixture.java:259)
+at com.erp.tests.ui.OrderMergeTest.cleanupMergeContext(OrderMergeTest.java:26)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethodConsideringTimeout(MethodInvocationHelper.java:71)
+at org.testng.internal.invokers.ConfigInvoker.invokeConfigurationMethod(ConfigInvoker.java:400)
+at org.testng.internal.invokers.ConfigInvoker.invokeConfigurations(ConfigInvoker.java:333)
+at org.testng.internal.invokers.TestMethodWorker.invokeAfterClassConfigurations(TestMethodWorker.java:238)
+at org.testng.internal.invokers.TestMethodWorker.invokeAfterClassMethods(TestMethodWorker.java:223)
+at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:137)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+at org.testng.TestRunner.privateRun(TestRunner.java:739)
+at org.testng.TestRunner.run(TestRunner.java:614)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+at org.testng.TestNG.runSuites(TestNG.java:1112)
+at org.testng.TestNG.run(TestNG.java:1079)
+at org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:308)
+at org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:71)
+at org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:113)
+at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+
+            </full-stacktrace>
+          </exception> 
+          <reporter-output>
+          </reporter-output>
+        </test-method> 
+        <test-method is-config="true" signature="classTeardown()[pri:0, instance:com.erp.tests.ui.OrderMergeTest@747835f5]" started-at="2026-11-26T17:32:16 EET" name="classTeardown" finished-at="2026-11-26T17:32:16 EET" duration-ms="6" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> 
+        <test-method is-config="true" signature="globalTeardown()[pri:0, instance:com.erp.tests.ui.OrderMergeTest@747835f5]" started-at="2026-11-26T17:32:17 EET" name="globalTeardown" finished-at="2026-11-26T17:32:22 EET" duration-ms="5884" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> 
+      </class> 
+    </test> 
+  </suite> 
+</testng-results>

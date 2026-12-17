@@ -1,0 +1,247 @@
+{
+  "runDirectory": "C:\\Users\\gigam\\IdeaProjects\\erp-auto-test\\target\\gp-selective-dev-20261120-01",
+  "counts": {
+    "PASS": 1,
+    "SKIP": 7
+  },
+  "invocations": [
+    {
+      "className": "com.erp.tests.ui.GlobalPlanSelectiveRegenerationTest",
+      "method": "concurrentRegenerationReplayIsIdempotent",
+      "status": "PASS",
+      "durationMs": 6739,
+      "executedAt": "2026-11-20T17:30:17 EET",
+      "errorMessage": null,
+      "testCaseId": "TC-GP-SELECT-API-006"
+    },
+    {
+      "className": "com.erp.tests.ui.GlobalPlanSelectiveRegenerationTest",
+      "method": "concurrentUnrelatedManualEditIsPreserved",
+      "status": "SKIP",
+      "durationMs": 0,
+      "executedAt": "2026-11-20T17:30:51 EET",
+      "errorMessage": "Multiple Failures (3 failures)\n-- failure 1 --\nexpected: 404\n but was: 403\nat GlobalPlanSelectiveFixture.lambda$cleanup$11(GlobalPlanSelectiveFixture.java:240)\n-- failure 2 --\nexpected: 404\n but was: 403\nat GlobalPlanSelectiveFixture.lambda$cleanup$11(GlobalPlanSelectiveFixture.java:240)\n-- failure 3 --\nexpected: 404\n but was: 403\nat GlobalPlanSelectiveFixture.lambda$cleanup$11(GlobalPlanSelectiveFixture.java:240)",
+      "testCaseId": "TC-GP-SELECT-API-005"
+    },
+    {
+      "className": "com.erp.tests.ui.GlobalPlanSelectiveRegenerationTest",
+      "method": "explicitConflictChoiceUpdatesAffectedLocationOnly",
+      "status": "SKIP",
+      "durationMs": 0,
+      "executedAt": "2026-11-20T17:31:28 EET",
+      "errorMessage": "Multiple Failures (3 failures)\n-- failure 1 --\nexpected: 404\n but was: 403\nat GlobalPlanSelectiveFixture.lambda$cleanup$11(GlobalPlanSelectiveFixture.java:240)\n-- failure 2 --\nexpected: 404\n but was: 403\nat GlobalPlanSelectiveFixture.lambda$cleanup$11(GlobalPlanSelectiveFixture.java:240)\n-- failure 3 --\nexpected: 404\n but was: 403\nat GlobalPlanSelectiveFixture.lambda$cleanup$11(GlobalPlanSelectiveFixture.java:240)",
+      "testCaseId": "TC-GP-SELECT-API-002"
+    },
+    {
+      "className": "com.erp.tests.ui.GlobalPlanSelectiveRegenerationTest",
+      "method": "explicitUiChoicePreservesOtherLocations",
+      "status": "SKIP",
+      "durationMs": 0,
+      "executedAt": "2026-11-20T17:32:01 EET",
+      "errorMessage": "Multiple Failures (3 failures)\n-- failure 1 --\nexpected: 404\n but was: 403\nat GlobalPlanSelectiveFixture.lambda$cleanup$11(GlobalPlanSelectiveFixture.java:240)\n-- failure 2 --\nexpected: 404\n but was: 403\nat GlobalPlanSelectiveFixture.lambda$cleanup$11(GlobalPlanSelectiveFixture.java:240)\n-- failure 3 --\nexpected: 404\n but was: 403\nat GlobalPlanSelectiveFixture.lambda$cleanup$11(GlobalPlanSelectiveFixture.java:240)",
+      "testCaseId": "TC-GP-SELECT-UI-002"
+    },
+    {
+      "className": "com.erp.tests.ui.GlobalPlanSelectiveRegenerationTest",
+      "method": "previewCancellationPreservesAllManualPlans",
+      "status": "SKIP",
+      "durationMs": 0,
+      "executedAt": "2026-11-20T17:32:28 EET",
+      "errorMessage": "Multiple Failures (3 failures)\n-- failure 1 --\nexpected: 404\n but was: 403\nat GlobalPlanSelectiveFixture.lambda$cleanup$11(GlobalPlanSelectiveFixture.java:240)\n-- failure 2 --\nexpected: 404\n but was: 403\nat GlobalPlanSelectiveFixture.lambda$cleanup$11(GlobalPlanSelectiveFixture.java:240)\n-- failure 3 --\nexpected: 404\n but was: 403\nat GlobalPlanSelectiveFixture.lambda$cleanup$11(GlobalPlanSelectiveFixture.java:240)",
+      "testCaseId": "TC-GP-SELECT-UI-001"
+    },
+    {
+      "className": "com.erp.tests.ui.GlobalPlanSelectiveRegenerationTest",
+      "method": "readerCannotRegeneratePlans",
+      "status": "SKIP",
+      "durationMs": 0,
+      "executedAt": "2026-11-20T17:32:58 EET",
+      "errorMessage": "Multiple Failures (3 failures)\n-- failure 1 --\nexpected: 404\n but was: 403\nat GlobalPlanSelectiveFixture.lambda$cleanup$11(GlobalPlanSelectiveFixture.java:240)\n-- failure 2 --\nexpected: 404\n but was: 403\nat GlobalPlanSelectiveFixture.lambda$cleanup$11(GlobalPlanSelectiveFixture.java:240)\n-- failure 3 --\nexpected: 404\n but was: 403\nat GlobalPlanSelectiveFixture.lambda$cleanup$11(GlobalPlanSelectiveFixture.java:240)",
+      "testCaseId": "TC-GP-SELECT-API-004"
+    },
+    {
+      "className": "com.erp.tests.ui.GlobalPlanSelectiveRegenerationTest",
+      "method": "staleSnapshotDoesNotDestroyManualPlans",
+      "status": "SKIP",
+      "durationMs": 0,
+      "executedAt": "2026-11-20T17:33:26 EET",
+      "errorMessage": "Multiple Failures (3 failures)\n-- failure 1 --\nexpected: 404\n but was: 403\nat GlobalPlanSelectiveFixture.lambda$cleanup$11(GlobalPlanSelectiveFixture.java:240)\n-- failure 2 --\nexpected: 404\n but was: 403\nat GlobalPlanSelectiveFixture.lambda$cleanup$11(GlobalPlanSelectiveFixture.java:240)\n-- failure 3 --\nexpected: 404\n but was: 403\nat GlobalPlanSelectiveFixture.lambda$cleanup$11(GlobalPlanSelectiveFixture.java:240)",
+      "testCaseId": "TC-GP-SELECT-API-003"
+    },
+    {
+      "className": "com.erp.tests.ui.GlobalPlanSelectiveRegenerationTest",
+      "method": "unaffectedManualChangesSurviveRecalculationAndReplay",
+      "status": "SKIP",
+      "durationMs": 0,
+      "executedAt": "2026-11-20T17:33:53 EET",
+      "errorMessage": "Multiple Failures (3 failures)\n-- failure 1 --\nexpected: 404\n but was: 403\nat GlobalPlanSelectiveFixture.lambda$cleanup$11(GlobalPlanSelectiveFixture.java:240)\n-- failure 2 --\nexpected: 404\n but was: 403\nat GlobalPlanSelectiveFixture.lambda$cleanup$11(GlobalPlanSelectiveFixture.java:240)\n-- failure 3 --\nexpected: 404\n but was: 403\nat GlobalPlanSelectiveFixture.lambda$cleanup$11(GlobalPlanSelectiveFixture.java:240)",
+      "testCaseId": "TC-GP-SELECT-API-001"
+    }
+  ],
+  "configurationFailures": [
+    {
+      "className": "com.erp.tests.ui.GlobalPlanSelectiveRegenerationTest",
+      "method": "cleanupSelective",
+      "status": "FAIL",
+      "durationMs": 15583,
+      "executedAt": "2026-11-20T17:30:24 EET",
+      "errorMessage": "Multiple Failures (3 failures)\n-- failure 1 --\nexpected: 404\n but was: 403\nat GlobalPlanSelectiveFixture.lambda$cleanup$11(GlobalPlanSelectiveFixture.java:240)\n-- failure 2 --\nexpected: 404\n but was: 403\nat GlobalPlanSelectiveFixture.lambda$cleanup$11(GlobalPlanSelectiveFixture.java:240)\n-- failure 3 --\nexpected: 404\n but was: 403\nat GlobalPlanSelectiveFixture.lambda$cleanup$11(GlobalPlanSelectiveFixture.java:240)"
+    },
+    {
+      "className": "com.erp.tests.ui.GlobalPlanSelectiveRegenerationTest",
+      "method": "cleanupSelective",
+      "status": "FAIL",
+      "durationMs": 20927,
+      "executedAt": "2026-11-20T17:30:51 EET",
+      "errorMessage": "Multiple Failures (3 failures)\n-- failure 1 --\nexpected: 404\n but was: 403\nat GlobalPlanSelectiveFixture.lambda$cleanup$11(GlobalPlanSelectiveFixture.java:240)\n-- failure 2 --\nexpected: 404\n but was: 403\nat GlobalPlanSelectiveFixture.lambda$cleanup$11(GlobalPlanSelectiveFixture.java:240)\n-- failure 3 --\nexpected: 404\n but was: 403\nat GlobalPlanSelectiveFixture.lambda$cleanup$11(GlobalPlanSelectiveFixture.java:240)"
+    },
+    {
+      "className": "com.erp.tests.ui.GlobalPlanSelectiveRegenerationTest",
+      "method": "cleanupSelective",
+      "status": "FAIL",
+      "durationMs": 21111,
+      "executedAt": "2026-11-20T17:31:28 EET",
+      "errorMessage": "Multiple Failures (3 failures)\n-- failure 1 --\nexpected: 404\n but was: 403\nat GlobalPlanSelectiveFixture.lambda$cleanup$11(GlobalPlanSelectiveFixture.java:240)\n-- failure 2 --\nexpected: 404\n but was: 403\nat GlobalPlanSelectiveFixture.lambda$cleanup$11(GlobalPlanSelectiveFixture.java:240)\n-- failure 3 --\nexpected: 404\n but was: 403\nat GlobalPlanSelectiveFixture.lambda$cleanup$11(GlobalPlanSelectiveFixture.java:240)"
+    },
+    {
+      "className": "com.erp.tests.ui.GlobalPlanSelectiveRegenerationTest",
+      "method": "cleanupSelective",
+      "status": "FAIL",
+      "durationMs": 13991,
+      "executedAt": "2026-11-20T17:32:01 EET",
+      "errorMessage": "Multiple Failures (3 failures)\n-- failure 1 --\nexpected: 404\n but was: 403\nat GlobalPlanSelectiveFixture.lambda$cleanup$11(GlobalPlanSelectiveFixture.java:240)\n-- failure 2 --\nexpected: 404\n but was: 403\nat GlobalPlanSelectiveFixture.lambda$cleanup$11(GlobalPlanSelectiveFixture.java:240)\n-- failure 3 --\nexpected: 404\n but was: 403\nat GlobalPlanSelectiveFixture.lambda$cleanup$11(GlobalPlanSelectiveFixture.java:240)"
+    },
+    {
+      "className": "com.erp.tests.ui.GlobalPlanSelectiveRegenerationTest",
+      "method": "cleanupSelective",
+      "status": "FAIL",
+      "durationMs": 15505,
+      "executedAt": "2026-11-20T17:32:28 EET",
+      "errorMessage": "Multiple Failures (3 failures)\n-- failure 1 --\nexpected: 404\n but was: 403\nat GlobalPlanSelectiveFixture.lambda$cleanup$11(GlobalPlanSelectiveFixture.java:240)\n-- failure 2 --\nexpected: 404\n but was: 403\nat GlobalPlanSelectiveFixture.lambda$cleanup$11(GlobalPlanSelectiveFixture.java:240)\n-- failure 3 --\nexpected: 404\n but was: 403\nat GlobalPlanSelectiveFixture.lambda$cleanup$11(GlobalPlanSelectiveFixture.java:240)"
+    },
+    {
+      "className": "com.erp.tests.ui.GlobalPlanSelectiveRegenerationTest",
+      "method": "cleanupSelective",
+      "status": "FAIL",
+      "durationMs": 15084,
+      "executedAt": "2026-11-20T17:32:58 EET",
+      "errorMessage": "Multiple Failures (3 failures)\n-- failure 1 --\nexpected: 404\n but was: 403\nat GlobalPlanSelectiveFixture.lambda$cleanup$11(GlobalPlanSelectiveFixture.java:240)\n-- failure 2 --\nexpected: 404\n but was: 403\nat GlobalPlanSelectiveFixture.lambda$cleanup$11(GlobalPlanSelectiveFixture.java:240)\n-- failure 3 --\nexpected: 404\n but was: 403\nat GlobalPlanSelectiveFixture.lambda$cleanup$11(GlobalPlanSelectiveFixture.java:240)"
+    },
+    {
+      "className": "com.erp.tests.ui.GlobalPlanSelectiveRegenerationTest",
+      "method": "cleanupSelective",
+      "status": "FAIL",
+      "durationMs": 14222,
+      "executedAt": "2026-11-20T17:33:26 EET",
+      "errorMessage": "Multiple Failures (3 failures)\n-- failure 1 --\nexpected: 404\n but was: 403\nat GlobalPlanSelectiveFixture.lambda$cleanup$11(GlobalPlanSelectiveFixture.java:240)\n-- failure 2 --\nexpected: 404\n but was: 403\nat GlobalPlanSelectiveFixture.lambda$cleanup$11(GlobalPlanSelectiveFixture.java:240)\n-- failure 3 --\nexpected: 404\n but was: 403\nat GlobalPlanSelectiveFixture.lambda$cleanup$11(GlobalPlanSelectiveFixture.java:240)"
+    },
+    {
+      "className": "com.erp.tests.ui.GlobalPlanSelectiveRegenerationTest",
+      "method": "cleanupSelective",
+      "status": "FAIL",
+      "durationMs": 13857,
+      "executedAt": "2026-11-20T17:33:53 EET",
+      "errorMessage": "Multiple Failures (3 failures)\n-- failure 1 --\nexpected: 404\n but was: 403\nat GlobalPlanSelectiveFixture.lambda$cleanup$11(GlobalPlanSelectiveFixture.java:240)\n-- failure 2 --\nexpected: 404\n but was: 403\nat GlobalPlanSelectiveFixture.lambda$cleanup$11(GlobalPlanSelectiveFixture.java:240)\n-- failure 3 --\nexpected: 404\n but was: 403\nat GlobalPlanSelectiveFixture.lambda$cleanup$11(GlobalPlanSelectiveFixture.java:240)"
+    }
+  ],
+  "cleanup": [
+    {
+      "className": "com.erp.tests.ui.GlobalPlanSelectiveRegenerationTest",
+      "method": "cleanupSelective",
+      "status": "FAIL",
+      "durationMs": 15583,
+      "executedAt": "2026-11-20T17:30:24 EET",
+      "errorMessage": "Multiple Failures (3 failures)\n-- failure 1 --\nexpected: 404\n but was: 403\nat GlobalPlanSelectiveFixture.lambda$cleanup$11(GlobalPlanSelectiveFixture.java:240)\n-- failure 2 --\nexpected: 404\n but was: 403\nat GlobalPlanSelectiveFixture.lambda$cleanup$11(GlobalPlanSelectiveFixture.java:240)\n-- failure 3 --\nexpected: 404\n but was: 403\nat GlobalPlanSelectiveFixture.lambda$cleanup$11(GlobalPlanSelectiveFixture.java:240)"
+    },
+    {
+      "className": "com.erp.tests.ui.GlobalPlanSelectiveRegenerationTest",
+      "method": "cleanupSelective",
+      "status": "FAIL",
+      "durationMs": 20927,
+      "executedAt": "2026-11-20T17:30:51 EET",
+      "errorMessage": "Multiple Failures (3 failures)\n-- failure 1 --\nexpected: 404\n but was: 403\nat GlobalPlanSelectiveFixture.lambda$cleanup$11(GlobalPlanSelectiveFixture.java:240)\n-- failure 2 --\nexpected: 404\n but was: 403\nat GlobalPlanSelectiveFixture.lambda$cleanup$11(GlobalPlanSelectiveFixture.java:240)\n-- failure 3 --\nexpected: 404\n but was: 403\nat GlobalPlanSelectiveFixture.lambda$cleanup$11(GlobalPlanSelectiveFixture.java:240)"
+    },
+    {
+      "className": "com.erp.tests.ui.GlobalPlanSelectiveRegenerationTest",
+      "method": "cleanupSelective",
+      "status": "FAIL",
+      "durationMs": 21111,
+      "executedAt": "2026-11-20T17:31:28 EET",
+      "errorMessage": "Multiple Failures (3 failures)\n-- failure 1 --\nexpected: 404\n but was: 403\nat GlobalPlanSelectiveFixture.lambda$cleanup$11(GlobalPlanSelectiveFixture.java:240)\n-- failure 2 --\nexpected: 404\n but was: 403\nat GlobalPlanSelectiveFixture.lambda$cleanup$11(GlobalPlanSelectiveFixture.java:240)\n-- failure 3 --\nexpected: 404\n but was: 403\nat GlobalPlanSelectiveFixture.lambda$cleanup$11(GlobalPlanSelectiveFixture.java:240)"
+    },
+    {
+      "className": "com.erp.tests.ui.GlobalPlanSelectiveRegenerationTest",
+      "method": "cleanupSelective",
+      "status": "FAIL",
+      "durationMs": 13991,
+      "executedAt": "2026-11-20T17:32:01 EET",
+      "errorMessage": "Multiple Failures (3 failures)\n-- failure 1 --\nexpected: 404\n but was: 403\nat GlobalPlanSelectiveFixture.lambda$cleanup$11(GlobalPlanSelectiveFixture.java:240)\n-- failure 2 --\nexpected: 404\n but was: 403\nat GlobalPlanSelectiveFixture.lambda$cleanup$11(GlobalPlanSelectiveFixture.java:240)\n-- failure 3 --\nexpected: 404\n but was: 403\nat GlobalPlanSelectiveFixture.lambda$cleanup$11(GlobalPlanSelectiveFixture.java:240)"
+    },
+    {
+      "className": "com.erp.tests.ui.GlobalPlanSelectiveRegenerationTest",
+      "method": "cleanupSelective",
+      "status": "FAIL",
+      "durationMs": 15505,
+      "executedAt": "2026-11-20T17:32:28 EET",
+      "errorMessage": "Multiple Failures (3 failures)\n-- failure 1 --\nexpected: 404\n but was: 403\nat GlobalPlanSelectiveFixture.lambda$cleanup$11(GlobalPlanSelectiveFixture.java:240)\n-- failure 2 --\nexpected: 404\n but was: 403\nat GlobalPlanSelectiveFixture.lambda$cleanup$11(GlobalPlanSelectiveFixture.java:240)\n-- failure 3 --\nexpected: 404\n but was: 403\nat GlobalPlanSelectiveFixture.lambda$cleanup$11(GlobalPlanSelectiveFixture.java:240)"
+    },
+    {
+      "className": "com.erp.tests.ui.GlobalPlanSelectiveRegenerationTest",
+      "method": "cleanupSelective",
+      "status": "FAIL",
+      "durationMs": 15084,
+      "executedAt": "2026-11-20T17:32:58 EET",
+      "errorMessage": "Multiple Failures (3 failures)\n-- failure 1 --\nexpected: 404\n but was: 403\nat GlobalPlanSelectiveFixture.lambda$cleanup$11(GlobalPlanSelectiveFixture.java:240)\n-- failure 2 --\nexpected: 404\n but was: 403\nat GlobalPlanSelectiveFixture.lambda$cleanup$11(GlobalPlanSelectiveFixture.java:240)\n-- failure 3 --\nexpected: 404\n but was: 403\nat GlobalPlanSelectiveFixture.lambda$cleanup$11(GlobalPlanSelectiveFixture.java:240)"
+    },
+    {
+      "className": "com.erp.tests.ui.GlobalPlanSelectiveRegenerationTest",
+      "method": "cleanupSelective",
+      "status": "FAIL",
+      "durationMs": 14222,
+      "executedAt": "2026-11-20T17:33:26 EET",
+      "errorMessage": "Multiple Failures (3 failures)\n-- failure 1 --\nexpected: 404\n but was: 403\nat GlobalPlanSelectiveFixture.lambda$cleanup$11(GlobalPlanSelectiveFixture.java:240)\n-- failure 2 --\nexpected: 404\n but was: 403\nat GlobalPlanSelectiveFixture.lambda$cleanup$11(GlobalPlanSelectiveFixture.java:240)\n-- failure 3 --\nexpected: 404\n but was: 403\nat GlobalPlanSelectiveFixture.lambda$cleanup$11(GlobalPlanSelectiveFixture.java:240)"
+    },
+    {
+      "className": "com.erp.tests.ui.GlobalPlanSelectiveRegenerationTest",
+      "method": "cleanupSelective",
+      "status": "FAIL",
+      "durationMs": 13857,
+      "executedAt": "2026-11-20T17:33:53 EET",
+      "errorMessage": "Multiple Failures (3 failures)\n-- failure 1 --\nexpected: 404\n but was: 403\nat GlobalPlanSelectiveFixture.lambda$cleanup$11(GlobalPlanSelectiveFixture.java:240)\n-- failure 2 --\nexpected: 404\n but was: 403\nat GlobalPlanSelectiveFixture.lambda$cleanup$11(GlobalPlanSelectiveFixture.java:240)\n-- failure 3 --\nexpected: 404\n but was: 403\nat GlobalPlanSelectiveFixture.lambda$cleanup$11(GlobalPlanSelectiveFixture.java:240)"
+    }
+  ],
+  "screenshots": [
+    {
+      "name": "TC-GP-SELECT-API-005 - failure",
+      "file": "8b4663de-6301-44e1-a9de-e257c1ccb429-attachment.png"
+    },
+    {
+      "name": "TC-GP-SELECT-API-004 - failure",
+      "file": "74e09d38-bdd6-4081-b1a3-8bf44ca704b5-attachment.png"
+    },
+    {
+      "name": "TC-GP-SELECT-API-006 - final state",
+      "file": "36fa5539-3537-4bef-86cc-cf7c49967e60-attachment.png"
+    },
+    {
+      "name": "TC-GP-SELECT-UI-001 - failure",
+      "file": "4b194c8f-ca0f-44ac-9c36-e8f10b0b5f13-attachment.png"
+    },
+    {
+      "name": "TC-GP-SELECT-API-003 - failure",
+      "file": "9f1f2797-96cf-4cc1-8081-b5da72d328ee-attachment.png"
+    },
+    {
+      "name": "TC-GP-SELECT-API-001 - failure",
+      "file": "1b78d18d-8ac8-44a5-aef4-e61d3215851d-attachment.png"
+    },
+    {
+      "name": "TC-GP-SELECT-UI-002 - failure",
+      "file": "5aca22ec-1f10-435b-96d4-1fd08e368b46-attachment.png"
+    },
+    {
+      "name": "TC-GP-SELECT-API-002 - failure",
+      "file": "0777fa10-cc33-45ef-90ae-fecbf08b657f-attachment.png"
+    }
+  ]
+}

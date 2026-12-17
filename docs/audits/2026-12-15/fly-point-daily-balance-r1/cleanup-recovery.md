@@ -1,0 +1,43 @@
+# Cleanup recovery after dev HTTP 503
+
+ERP dev. Exact successful POST IDs/names from this execution only.
+
+- Storage 16539 (`fp-daily-ui-supplier--loc_1797324011192_T1`): active=false verified; recovery mutation=false.
+- Storage 16538 (`fp-daily-ui-recipient--loc_1797324009312_T1`): active=false verified; recovery mutation=false.
+- Storage 16537 (`fp-daily-ui--loc_1797324008783_T1`): active=false verified; recovery mutation=false.
+- Storage 16536 (`fp-history-ui-recipient--loc_1797323980813_T1`): active=false verified; recovery mutation=false.
+- Storage 16535 (`fp-history-ui-supplier--loc_1797323978225_T1`): active=false verified; recovery mutation=false.
+- Storage 16534 (`fp-history-ui-columns-supplier--loc_1797323965480_T1`): active=false verified; recovery mutation=false.
+- Storage 16533 (`fp-history-ui-columns--loc_1797323964084_T1`): active=false verified; recovery mutation=false.
+- Storage 16532 (`fp-page-unassigned--loc_1797323955399_T1`): active=false verified; recovery mutation=false.
+- Storage 16531 (`fp-page-attached--loc_1797323955036_T1`): active=false verified; recovery mutation=false.
+- Storage 16530 (`fp-page-zulu--loc_1797323954711_T1`): active=false verified; recovery mutation=false.
+- Storage 16529 (`fp-page-alpha--loc_1797323954371_T1`): active=false verified; recovery mutation=false.
+- Storage 16528 (`bat-war-komirnik--loc_1797323954055_T1`): active=false verified; recovery mutation=true.
+- Storage 16527 (`fp-page-battalion--loc_1797323953441_T1`): active=false verified; recovery mutation=true.
+- Storage 16526 (`fp-page-root--loc_1797323952377_T1`): active=false verified; recovery mutation=true.
+- Storage 16525 (`fp-history-unrelated-point--loc_1797323903001_T1`): active=false verified; recovery mutation=false.
+- Storage 16524 (`fp-history-unrelated-unit--loc_1797323902665_T1`): active=false verified; recovery mutation=false.
+- Storage 16523 (`fp-daily-control--loc_1797323833485_T1`): active=false verified; recovery mutation=false.
+- Storage 16522 (`fp-history-supplier--loc_1797323804645_T1`): active=false verified; recovery mutation=false.
+- Storage 16521 (`fp-history-control--loc_1797323803859_T1`): active=false verified; recovery mutation=false.
+- Storage 16520 (`fp-history-point--loc_1797323803452_T1`): active=false verified; recovery mutation=false.
+- Storage 16519 (`fp-history-unit--loc_1797323803016_T1`): active=false verified; recovery mutation=false.
+- Storage 16518 (`fp-history-root--loc_1797323801219_T1`): active=false verified; recovery mutation=false.
+- Resource 18064 (`fp-history-ui-alpha-_1797323977421_T1`): active=false verified; recovery mutation=true.
+- Resource 18065 (`fp-history-ui-zulu-_1797323977822_T1`): active=false verified; recovery mutation=true.
+- Resource 18053 (`fp-history-flight-write-off-_1797323821071_T1`): active=false verified; recovery mutation=false.
+- Resource 18059 (`fp-history-point-incident-_1797323897441_T1`): active=false verified; recovery mutation=false.
+- Resource 18063 (`fp-history-ui-columns-_1797323965118_T1`): active=false verified; recovery mutation=true.
+- Resource 18061 (`fp-history-low-value-_1797323914813_T1`): active=false verified; recovery mutation=false.
+- Resource 18055 (`fp-history-daily-balance-_1797323833140_T1`): active=false verified; recovery mutation=false.
+- Resource 18060 (`fp-history-rights-_1797323903336_T1`): active=false verified; recovery mutation=false.
+- Resource 18058 (`fp-history-movements-_1797323891071_T1`): active=false verified; recovery mutation=false.
+- Resource 18062 (`fp-history-race-_1797323920399_T1`): active=false verified; recovery mutation=false.
+- Resource 18052 (`fp-history-backdate-_1797323815649_T1`): active=false verified; recovery mutation=false.
+- Resource 18066 (`fp-daily-ui-_1797324010705_T1`): active=false verified; recovery mutation=true.
+- Resource 18054 (`fp-history-conflict-_1797323829580_T1`): active=false verified; recovery mutation=false.
+- Resource 18056 (`fp-history-filter-alpha-_1797323884241_T1`): active=false verified; recovery mutation=false.
+- Resource 18057 (`fp-history-filter-zulu-_1797323884609_T1`): active=false verified; recovery mutation=false.
+- Resource 18050 (`fp-history-backdated-issue-_1797323805426_T1`): active=false verified; recovery mutation=false.
+- Resource 18051 (`fp-history-backdated-issue-control-_1797323805857_T1`): active=false verified; recovery mutation=false.

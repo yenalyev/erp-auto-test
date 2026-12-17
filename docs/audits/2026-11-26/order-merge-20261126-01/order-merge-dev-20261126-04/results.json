@@ -1,0 +1,46 @@
+{
+  "runDirectory": "C:\\Users\\gigam\\IdeaProjects\\erp-auto-test\\target\\order-merge-dev-20261126-04",
+  "counts": {
+    "PASS": 1
+  },
+  "invocations": [
+    {
+      "className": "com.erp.tests.ui.OrderMergeTest",
+      "method": "helpDoesNotExcludeAuthorizedHandlerHead",
+      "status": "PASS",
+      "durationMs": 4885,
+      "executedAt": "2026-11-26T17:19:28 EET",
+      "errorMessage": null,
+      "testCaseId": "TC-ORD-MERGE-UI-007"
+    }
+  ],
+  "configurationFailures": [],
+  "cleanup": [
+    {
+      "className": "com.erp.tests.ui.OrderMergeTest",
+      "method": "cleanupMergeOrders",
+      "status": "PASS",
+      "durationMs": 6004,
+      "executedAt": "2026-11-26T17:19:34 EET",
+      "errorMessage": null
+    },
+    {
+      "className": "com.erp.tests.ui.OrderMergeTest",
+      "method": "cleanupMergeContext",
+      "status": "PASS",
+      "durationMs": 19774,
+      "executedAt": "2026-11-26T17:19:40 EET",
+      "errorMessage": null
+    }
+  ],
+  "screenshots": [
+    {
+      "name": "TC-ORD-MERGE-UI-007 — merge roles and states",
+      "file": "27c21a8b-21de-4eda-9acc-ae3816b5bfa7-attachment.png"
+    },
+    {
+      "name": "TC-ORD-MERGE-UI-007 - final state",
+      "file": "9bc49ac7-6764-4553-9eb5-f0782f078249-attachment.png"
+    }
+  ]
+}

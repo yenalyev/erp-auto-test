@@ -1,0 +1,598 @@
+{
+  "endpoint": "http://tcm.lab",
+  "featureId": 193,
+  "counts": {
+    "PASS": 10,
+    "FAIL": 1,
+    "SKIPPED": 0
+  },
+  "cases": [
+    {
+      "id": 2362,
+      "testId": "TC-NSP-OUT-API-001",
+      "title": "Залишки: ресурс, партія, сировина й видалення",
+      "description": "Автотест NonSeriesOutputApiTest#stockOutput. Вимога docs/REQ-NSP-OUTPUT.md; докази docs/audits/2026-10-29/nsp-output-20261029-report.md.",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "FUNCTIONAL",
+      "preconditions": "ERP dev. ADMIN створює власні динамічні A/control з PRODUCE/EQUIPMENT, сировину20/9 та категорію. Cleanup лише власних ID з повторним GET.",
+      "testData": null,
+      "expectedResult": "Виріб 2, сировина 14; обладнання відсутнє; після видалення сировина 20; контрольна локація 9.",
+      "tags": null,
+      "author": "ai-mcp",
+      "jiraIssueKey": null,
+      "dependencies": null,
+      "automation": true,
+      "apiAutomationIds": [
+        "TC-NSP-OUT-API-001"
+      ],
+      "uiAutomationIds": [],
+      "parameterized": false,
+      "executionStatus": "PASS",
+      "executionStatusSource": "AUTO",
+      "executionStatusAt": "2026-10-29T17:47:27",
+      "executionStatusComment": null,
+      "acceptanceCriterionId": 972,
+      "acId": "AC-02",
+      "featureDbId": 193,
+      "featureId": "REQ-NSP-OUTPUT",
+      "featureTitle": "Несерійне виробництво — місце збереження результату",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "STOCK, новий виріб, 2 од., сировина 3 на одиницю; POST → GET → DELETE → GET.",
+          "expectedText": "Виріб 2, сировина 14; обладнання відсутнє; після видалення сировина 20; контрольна локація 9."
+        },
+        {
+          "stepOrder": 2,
+          "actionText": "Виконати cleanup створених виробництв, ресурсів, обладнання та локацій; повторити GET.",
+          "expectedText": "Створені виробництва й обладнання видалені, залишки прибрані, ресурси та локації архівовані."
+        }
+      ],
+      "createdAt": "2026-10-29T15:21:30.053265",
+      "updatedAt": "2026-10-29T15:49:48.796639"
+    },
+    {
+      "id": 2363,
+      "testId": "TC-NSP-OUT-API-002",
+      "title": "Обладнання: дві одиниці й точні номери",
+      "description": "Автотест NonSeriesOutputApiTest#equipmentOutput. Вимога docs/REQ-NSP-OUTPUT.md; докази docs/audits/2026-10-29/nsp-output-20261029-report.md.",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "FUNCTIONAL",
+      "preconditions": "ERP dev. ADMIN створює власні динамічні A/control з PRODUCE/EQUIPMENT, сировину20/9 та категорію. Cleanup лише власних ID з повторним GET.",
+      "testData": null,
+      "expectedResult": "Два обладнання з різними інвентарними номерами, без складського результату; сировина 14; після видалення 20.",
+      "tags": null,
+      "author": "ai-mcp",
+      "jiraIssueKey": null,
+      "dependencies": null,
+      "automation": true,
+      "apiAutomationIds": [
+        "TC-NSP-OUT-API-002"
+      ],
+      "uiAutomationIds": [],
+      "parameterized": false,
+      "executionStatus": "PASS",
+      "executionStatusSource": "AUTO",
+      "executionStatusAt": "2026-10-29T17:37:07",
+      "executionStatusComment": null,
+      "acceptanceCriterionId": 973,
+      "acId": "AC-03",
+      "featureDbId": 193,
+      "featureId": "REQ-NSP-OUTPUT",
+      "featureTitle": "Несерійне виробництво — місце збереження результату",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "EQUIPMENT, власні категорія та модель, 2 серійні номери; POST → GET → DELETE.",
+          "expectedText": "Два обладнання з різними інвентарними номерами, без складського результату; сировина 14; після видалення 20."
+        },
+        {
+          "stepOrder": 2,
+          "actionText": "Виконати cleanup створених виробництв, ресурсів, обладнання та локацій; повторити GET.",
+          "expectedText": "Створені виробництва й обладнання видалені, залишки прибрані, ресурси та локації архівовані."
+        }
+      ],
+      "createdAt": "2026-10-29T15:21:32.580859",
+      "updatedAt": "2026-10-29T15:44:28.908443"
+    },
+    {
+      "id": 2364,
+      "testId": "TC-NSP-OUT-API-003",
+      "title": "Без збереження: запис і витрати без ресурсу",
+      "description": "Автотест NonSeriesOutputApiTest#noneOutput. Вимога docs/REQ-NSP-OUTPUT.md; докази docs/audits/2026-10-29/nsp-output-20261029-report.md.",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "FUNCTIONAL",
+      "preconditions": "ERP dev. ADMIN створює власні динамічні A/control з PRODUCE/EQUIPMENT, сировину20/9 та категорію. Cleanup лише власних ID з повторним GET.",
+      "testData": null,
+      "expectedResult": "Запис з назвою, без ресурсу/партії/обладнання; сировина 14, після видалення 20.",
+      "tags": null,
+      "author": "ai-mcp",
+      "jiraIssueKey": null,
+      "dependencies": null,
+      "automation": true,
+      "apiAutomationIds": [
+        "TC-NSP-OUT-API-003"
+      ],
+      "uiAutomationIds": [],
+      "parameterized": false,
+      "executionStatus": "PASS",
+      "executionStatusSource": "AUTO",
+      "executionStatusAt": "2026-10-29T17:46:27",
+      "executionStatusComment": null,
+      "acceptanceCriterionId": 974,
+      "acId": "AC-04",
+      "featureDbId": 193,
+      "featureId": "REQ-NSP-OUTPUT",
+      "featureTitle": "Несерійне виробництво — місце збереження результату",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "NONE, назва виробу, 2 од., сировина 3 на одиницю; POST → GET → DELETE.",
+          "expectedText": "Запис з назвою, без ресурсу/партії/обладнання; сировина 14, після видалення 20."
+        },
+        {
+          "stepOrder": 2,
+          "actionText": "Виконати cleanup створених виробництв, ресурсів, обладнання та локацій; повторити GET.",
+          "expectedText": "Створені виробництва й обладнання видалені, залишки прибрані, ресурси та локації архівовані."
+        }
+      ],
+      "createdAt": "2026-10-29T15:21:34.203459",
+      "updatedAt": "2026-10-29T15:49:48.838045"
+    },
+    {
+      "id": 2365,
+      "testId": "TC-NSP-OUT-API-004",
+      "title": "Невалідний результат і перевитрата атомарно відхилені",
+      "description": "Автотест NonSeriesOutputApiTest#invalidOutputIsAtomic. Вимога docs/REQ-NSP-OUTPUT.md; докази docs/audits/2026-10-29/nsp-output-20261029-report.md.",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "FUNCTIONAL",
+      "preconditions": "ERP dev. ADMIN створює власні динамічні A/control з PRODUCE/EQUIPMENT, сировину20/9 та категорію. Cleanup лише власних ID з повторним GET.",
+      "testData": null,
+      "expectedResult": "400 без створення виробництв, обладнання або зміни запасів.",
+      "tags": null,
+      "author": "ai-mcp",
+      "jiraIssueKey": null,
+      "dependencies": null,
+      "automation": true,
+      "apiAutomationIds": [
+        "TC-NSP-OUT-API-004"
+      ],
+      "uiAutomationIds": [],
+      "parameterized": false,
+      "executionStatus": "PASS",
+      "executionStatusSource": "AUTO",
+      "executionStatusAt": "2026-10-29T17:45:45",
+      "executionStatusComment": null,
+      "acceptanceCriterionId": 975,
+      "acId": "AC-05",
+      "featureDbId": 193,
+      "featureId": "REQ-NSP-OUTPUT",
+      "featureTitle": "Несерійне виробництво — місце збереження результату",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Порожня назва NONE, відсутня категорія EQUIPMENT, перевитрата всіх трьох режимів.",
+          "expectedText": "400 без створення виробництв, обладнання або зміни запасів."
+        },
+        {
+          "stepOrder": 2,
+          "actionText": "Виконати cleanup створених виробництв, ресурсів, обладнання та локацій; повторити GET.",
+          "expectedText": "Створені виробництва й обладнання видалені, залишки прибрані, ресурси та локації архівовані."
+        }
+      ],
+      "createdAt": "2026-10-29T15:21:36.254335",
+      "updatedAt": "2026-10-29T15:49:48.877516"
+    },
+    {
+      "id": 2366,
+      "testId": "TC-NSP-OUT-API-005",
+      "title": "Конфліктні одночасні NONE та EQUIPMENT",
+      "description": "Автотест NonSeriesOutputApiTest#conflictingOutputs. Вимога docs/REQ-NSP-OUTPUT.md; докази docs/audits/2026-10-29/nsp-output-20261029-report.md.",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "FUNCTIONAL",
+      "preconditions": "ERP dev. ADMIN створює власні динамічні A/control з PRODUCE/EQUIPMENT, сировину20/9 та категорію. Cleanup лише власних ID з повторним GET.",
+      "testData": null,
+      "expectedResult": "Клієнтські інтервали перекриваються; один успіх, інший 400/409; raw=6, контроль=9.",
+      "tags": null,
+      "author": "ai-mcp",
+      "jiraIssueKey": null,
+      "dependencies": null,
+      "automation": true,
+      "apiAutomationIds": [
+        "TC-NSP-OUT-API-005"
+      ],
+      "uiAutomationIds": [],
+      "parameterized": false,
+      "executionStatus": "PASS",
+      "executionStatusSource": "AUTO",
+      "executionStatusAt": "2026-10-29T17:36:46",
+      "executionStatusComment": null,
+      "acceptanceCriterionId": 976,
+      "acId": "AC-06",
+      "featureDbId": 193,
+      "featureId": "REQ-NSP-OUTPUT",
+      "featureTitle": "Несерійне виробництво — місце збереження результату",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "З raw=20 одночасно надіслати NONE та EQUIPMENT з витратою по14 через barrier; GET успішних записів.",
+          "expectedText": "Клієнтські інтервали перекриваються; один успіх, інший 400/409; raw=6, контроль=9."
+        },
+        {
+          "stepOrder": 2,
+          "actionText": "Виконати cleanup створених виробництв, ресурсів, обладнання та локацій; повторити GET.",
+          "expectedText": "Створені виробництва й обладнання видалені, залишки прибрані, ресурси та локації архівовані."
+        }
+      ],
+      "createdAt": "2026-10-29T15:21:38.348197",
+      "updatedAt": "2026-10-29T15:44:29.017322"
+    },
+    {
+      "id": 2367,
+      "testId": "TC-NSP-OUT-API-006",
+      "title": "Сумісні одночасні виробництва обладнання",
+      "description": "Автотест NonSeriesOutputApiTest#compatibleOutputs. Вимога docs/REQ-NSP-OUTPUT.md; докази docs/audits/2026-10-29/nsp-output-20261029-report.md.",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "FUNCTIONAL",
+      "preconditions": "ERP dev. ADMIN створює власні динамічні A/control з PRODUCE/EQUIPMENT, сировину20/9 та категорію. Cleanup лише власних ID з повторним GET.",
+      "testData": null,
+      "expectedResult": "Два збережені результати, raw=8, чотири різні інвентарні номери, контроль=9.",
+      "tags": null,
+      "author": "ai-mcp",
+      "jiraIssueKey": null,
+      "dependencies": null,
+      "automation": true,
+      "apiAutomationIds": [
+        "TC-NSP-OUT-API-006"
+      ],
+      "uiAutomationIds": [],
+      "parameterized": false,
+      "executionStatus": "FAIL",
+      "executionStatusSource": "AUTO",
+      "executionStatusAt": "2026-10-29T17:36:09",
+      "executionStatusComment": null,
+      "acceptanceCriterionId": 976,
+      "acId": "AC-06",
+      "featureDbId": 193,
+      "featureId": "REQ-NSP-OUTPUT",
+      "featureTitle": "Несерійне виробництво — місце збереження результату",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "З raw=20 одночасно два EQUIPMENT з витратою по6 та різними serialNumbers. За409 повтор після GET.",
+          "expectedText": "Два збережені результати, raw=8, чотири різні інвентарні номери, контроль=9."
+        },
+        {
+          "stepOrder": 2,
+          "actionText": "Виконати cleanup створених виробництв, ресурсів, обладнання та локацій; повторити GET.",
+          "expectedText": "Створені виробництва й обладнання видалені, залишки прибрані, ресурси та локації архівовані."
+        }
+      ],
+      "createdAt": "2026-10-29T15:21:40.068853",
+      "updatedAt": "2026-10-29T15:44:29.05875"
+    },
+    {
+      "id": 2368,
+      "testId": "TC-NSP-OUT-API-007",
+      "title": "Підміна storageId не обходить права",
+      "description": "Автотест NonSeriesOutputApiTest#outputScope. Вимога docs/REQ-NSP-OUTPUT.md; докази docs/audits/2026-10-29/nsp-output-20261029-report.md.",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "FUNCTIONAL",
+      "preconditions": "ERP dev. ADMIN створює власні динамічні A/control з PRODUCE/EQUIPMENT, сировину20/9 та категорію. Cleanup лише власних ID з повторним GET.",
+      "testData": null,
+      "expectedResult": "На control403 і дані незмінні; на A успіх зі списанням6.",
+      "tags": null,
+      "author": "ai-mcp",
+      "jiraIssueKey": null,
+      "dependencies": null,
+      "automation": true,
+      "apiAutomationIds": [
+        "TC-NSP-OUT-API-007"
+      ],
+      "uiAutomationIds": [],
+      "parameterized": false,
+      "executionStatus": "PASS",
+      "executionStatusSource": "AUTO",
+      "executionStatusAt": "2026-10-29T17:46:48",
+      "executionStatusComment": null,
+      "acceptanceCriterionId": 977,
+      "acId": "AC-07",
+      "featureDbId": 193,
+      "featureId": "REQ-NSP-OUTPUT",
+      "featureTitle": "Несерійне виробництво — місце збереження результату",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Динамічному керівнику дати право лише A. POST всіх режимів на control та NONE на A.",
+          "expectedText": "На control403 і дані незмінні; на A успіх зі списанням6."
+        },
+        {
+          "stepOrder": 2,
+          "actionText": "Виконати cleanup створених виробництв, ресурсів, обладнання та локацій; повторити GET.",
+          "expectedText": "Створені виробництва й обладнання видалені, залишки прибрані, ресурси та локації архівовані."
+        }
+      ],
+      "createdAt": "2026-10-29T15:21:41.53907",
+      "updatedAt": "2026-10-29T15:49:48.917484"
+    },
+    {
+      "id": 2369,
+      "testId": "TC-NSP-OUT-UI-001",
+      "title": "Три взаємовиключні радіоопції",
+      "description": "Автотест NonSeriesOutputUiTest#radioOptionsAreExclusive. Вимога docs/REQ-NSP-OUTPUT.md; докази docs/audits/2026-10-29/nsp-output-20261029-report.md.",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "UI",
+      "preconditions": "ERP dev. ADMIN створює власні динамічні A/control з PRODUCE/EQUIPMENT, сировину20/9 та категорію. Cleanup лише власних ID з повторним GET.",
+      "testData": null,
+      "expectedResult": "Точні назви трьох опцій; після кожного кліку вибрана лише одна.",
+      "tags": null,
+      "author": "ai-mcp",
+      "jiraIssueKey": null,
+      "dependencies": null,
+      "automation": true,
+      "apiAutomationIds": [],
+      "uiAutomationIds": [
+        "TC-NSP-OUT-UI-001"
+      ],
+      "parameterized": false,
+      "executionStatus": "PASS",
+      "executionStatusSource": "AUTO",
+      "executionStatusAt": "2026-10-29T17:41:12",
+      "executionStatusComment": null,
+      "acceptanceCriterionId": 971,
+      "acId": "AC-01",
+      "featureDbId": 193,
+      "featureId": "REQ-NSP-OUTPUT",
+      "featureTitle": "Несерійне виробництво — місце збереження результату",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Відкрити форму на власній локації EQUIPMENT/PRODUCE та натиснути кожну радіоопцію.",
+          "expectedText": "Точні назви трьох опцій; після кожного кліку вибрана лише одна."
+        },
+        {
+          "stepOrder": 2,
+          "actionText": "Виконати cleanup створених виробництв, ресурсів, обладнання та локацій; повторити GET.",
+          "expectedText": "Створені виробництва й обладнання видалені, залишки прибрані, ресурси та локації архівовані."
+        }
+      ],
+      "createdAt": "2026-10-29T15:21:43.127387",
+      "updatedAt": "2026-10-29T15:44:29.136967"
+    },
+    {
+      "id": 2370,
+      "testId": "TC-NSP-OUT-UI-002",
+      "title": "Збереження в залишки через справжню форму",
+      "description": "Автотест NonSeriesOutputUiTest#stockThroughUi. Вимога docs/REQ-NSP-OUTPUT.md; докази docs/audits/2026-10-29/nsp-output-20261029-report.md.",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "UI",
+      "preconditions": "ERP dev. ADMIN створює власні динамічні A/control з PRODUCE/EQUIPMENT, сировину20/9 та категорію. Cleanup лише власних ID з повторним GET.",
+      "testData": null,
+      "expectedResult": "Фактичний payload STOCK; повторний GET: сумарний виріб4/raw14/control9, без обладнання.",
+      "tags": null,
+      "author": "ai-mcp",
+      "jiraIssueKey": null,
+      "dependencies": null,
+      "automation": true,
+      "apiAutomationIds": [],
+      "uiAutomationIds": [
+        "TC-NSP-OUT-UI-002"
+      ],
+      "parameterized": false,
+      "executionStatus": "PASS",
+      "executionStatusSource": "AUTO",
+      "executionStatusAt": "2026-10-29T17:48:33",
+      "executionStatusComment": null,
+      "acceptanceCriterionId": 972,
+      "acId": "AC-02",
+      "featureDbId": 193,
+      "featureId": "REQ-NSP-OUTPUT",
+      "featureTitle": "Несерійне виробництво — місце збереження результату",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "API готує існуючий виріб2 без сировини. UI обирає STOCK, виріб,2од.,сировину3 та submit.",
+          "expectedText": "Фактичний payload STOCK; повторний GET: сумарний виріб4/raw14/control9, без обладнання."
+        },
+        {
+          "stepOrder": 2,
+          "actionText": "Виконати cleanup створених виробництв, ресурсів, обладнання та локацій; повторити GET.",
+          "expectedText": "Створені виробництва й обладнання видалені, залишки прибрані, ресурси та локації архівовані."
+        }
+      ],
+      "createdAt": "2026-10-29T15:21:44.80432",
+      "updatedAt": "2026-10-29T15:49:48.962368"
+    },
+    {
+      "id": 2371,
+      "testId": "TC-NSP-OUT-UI-003",
+      "title": "Збереження в обладнання через справжню форму",
+      "description": "Автотест NonSeriesOutputUiTest#equipmentThroughUi. Вимога docs/REQ-NSP-OUTPUT.md; докази docs/audits/2026-10-29/nsp-output-20261029-report.md.",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "UI",
+      "preconditions": "ERP dev. ADMIN створює власні динамічні A/control з PRODUCE/EQUIPMENT, сировину20/9 та категорію. Cleanup лише власних ID з повторним GET.",
+      "testData": null,
+      "expectedResult": "Фактичний payload EQUIPMENT; GET виробництва й обладнання:2шт., raw14, без output stock.",
+      "tags": null,
+      "author": "ai-mcp",
+      "jiraIssueKey": null,
+      "dependencies": null,
+      "automation": true,
+      "apiAutomationIds": [],
+      "uiAutomationIds": [
+        "TC-NSP-OUT-UI-003"
+      ],
+      "parameterized": false,
+      "executionStatus": "PASS",
+      "executionStatusSource": "AUTO",
+      "executionStatusAt": "2026-10-29T17:48:05",
+      "executionStatusComment": null,
+      "acceptanceCriterionId": 973,
+      "acId": "AC-03",
+      "featureDbId": 193,
+      "featureId": "REQ-NSP-OUTPUT",
+      "featureTitle": "Несерійне виробництво — місце збереження результату",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "UI обирає EQUIPMENT, категорію, нову модель, два серійні номери, сировину3 та submit.",
+          "expectedText": "Фактичний payload EQUIPMENT; GET виробництва й обладнання:2шт., raw14, без output stock."
+        },
+        {
+          "stepOrder": 2,
+          "actionText": "Виконати cleanup створених виробництв, ресурсів, обладнання та локацій; повторити GET.",
+          "expectedText": "Створені виробництва й обладнання видалені, залишки прибрані, ресурси та локації архівовані."
+        }
+      ],
+      "createdAt": "2026-10-29T15:21:46.551095",
+      "updatedAt": "2026-10-29T15:49:49.008079"
+    },
+    {
+      "id": 2372,
+      "testId": "TC-NSP-OUT-UI-004",
+      "title": "Не зберігати в залишки через справжню форму",
+      "description": "Автотест NonSeriesOutputUiTest#noneThroughUi. Вимога docs/REQ-NSP-OUTPUT.md; докази docs/audits/2026-10-29/nsp-output-20261029-report.md.",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "UI",
+      "preconditions": "ERP dev. ADMIN створює власні динамічні A/control з PRODUCE/EQUIPMENT, сировину20/9 та категорію. Cleanup лише власних ID з повторним GET.",
+      "testData": null,
+      "expectedResult": "Payload NONE без productResourceId/newProduct/equipment. Запис є, ресурс/партія/обладнання відсутні; raw14/control9.",
+      "tags": null,
+      "author": "ai-mcp",
+      "jiraIssueKey": null,
+      "dependencies": null,
+      "automation": true,
+      "apiAutomationIds": [],
+      "uiAutomationIds": [
+        "TC-NSP-OUT-UI-004"
+      ],
+      "parameterized": false,
+      "executionStatus": "PASS",
+      "executionStatusSource": "AUTO",
+      "executionStatusAt": "2026-10-29T17:40:37",
+      "executionStatusComment": null,
+      "acceptanceCriterionId": 974,
+      "acId": "AC-04",
+      "featureDbId": 193,
+      "featureId": "REQ-NSP-OUTPUT",
+      "featureTitle": "Несерійне виробництво — місце збереження результату",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "UI обирає NONE, назву,2од.,сировину3 та submit; перевірити фактичний payload і GET.",
+          "expectedText": "Payload NONE без productResourceId/newProduct/equipment. Запис є, ресурс/партія/обладнання відсутні; raw14/control9."
+        },
+        {
+          "stepOrder": 2,
+          "actionText": "Виконати cleanup створених виробництв, ресурсів, обладнання та локацій; повторити GET.",
+          "expectedText": "Створені виробництва й обладнання видалені, залишки прибрані, ресурси та локації архівовані."
+        }
+      ],
+      "createdAt": "2026-10-29T15:21:48.071255",
+      "updatedAt": "2026-10-29T15:44:29.250135"
+    }
+  ],
+  "finalRun": {
+    "id": 321,
+    "name": "AUTO Несерійне виробництво — залишки / обладнання / без збереження — dev",
+    "status": "COMPLETED",
+    "environment": "dev",
+    "version": null,
+    "assignee": "autotest",
+    "testPlanId": 73,
+    "testPlanName": "AUTO TP REQ-NSP-OUTPUT",
+    "startedAt": "2026-10-29T15:49:48.698407",
+    "completedAt": "2026-10-29T15:49:49.000006",
+    "createdAt": "2026-10-29T15:49:48.698492",
+    "items": [
+      {
+        "id": 20111,
+        "testId": "TC-NSP-OUT-API-001",
+        "title": "Залишки: ресурс, партія, сировина й видалення",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-NSP-OUT-API-001",
+        "executedAt": "2026-10-29T17:47:27"
+      },
+      {
+        "id": 20112,
+        "testId": "TC-NSP-OUT-API-003",
+        "title": "Без збереження: запис і витрати без ресурсу",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-NSP-OUT-API-003",
+        "executedAt": "2026-10-29T17:46:27"
+      },
+      {
+        "id": 20113,
+        "testId": "TC-NSP-OUT-API-004",
+        "title": "Невалідний результат і перевитрата атомарно відхилені",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-NSP-OUT-API-004",
+        "executedAt": "2026-10-29T17:45:45"
+      },
+      {
+        "id": 20114,
+        "testId": "TC-NSP-OUT-API-007",
+        "title": "Підміна storageId не обходить права",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-NSP-OUT-API-007",
+        "executedAt": "2026-10-29T17:46:48"
+      },
+      {
+        "id": 20115,
+        "testId": "TC-NSP-OUT-UI-002",
+        "title": "Збереження в залишки через справжню форму",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-NSP-OUT-UI-002",
+        "executedAt": "2026-10-29T17:48:33"
+      },
+      {
+        "id": 20116,
+        "testId": "TC-NSP-OUT-UI-003",
+        "title": "Збереження в обладнання через справжню форму",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-NSP-OUT-UI-003",
+        "executedAt": "2026-10-29T17:48:05"
+      }
+    ]
+  }
+}

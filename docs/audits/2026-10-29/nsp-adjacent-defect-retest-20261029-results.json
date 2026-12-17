@@ -1,0 +1,575 @@
+{
+  "runId": "nsp-adjacent-defect-retest-20261029",
+  "counts": {
+    "PASS": 5,
+    "FAIL": 1,
+    "SKIPPED": 0
+  },
+  "configurationFailures": [],
+  "results": [
+    {
+      "testCaseId": "TC-NSP-ADJ-API-010",
+      "status": "PASS",
+      "durationMs": 32068,
+      "executedAt": "2026-10-29T11:06:14",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-NSP-ADJ-API-014",
+      "status": "FAIL",
+      "durationMs": 12357,
+      "executedAt": "2026-10-29T11:07:07",
+      "errorMessage": "[{\"errors\":[{\"field\":null,\"messages\":[\"Неможливо відмінити виробництво — продукт \\\"nsp-transfer-b44eb7f2-daca-417a-9de8-0847f265ac17-product\\\" вже було частково або повністю використано з цієї партії\"]}]}] \nexpected: 200\n but was: 400"
+    },
+    {
+      "testCaseId": "TC-NSP-ADJ-API-002",
+      "status": "PASS",
+      "durationMs": 22991,
+      "executedAt": "2026-10-29T11:07:35",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-NSP-ADJ-API-003",
+      "status": "PASS",
+      "durationMs": 13722,
+      "executedAt": "2026-10-29T11:08:15",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-NSP-ADJ-API-001",
+      "status": "PASS",
+      "durationMs": 15371,
+      "executedAt": "2026-10-29T11:08:50",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-NSP-ADJ-API-004",
+      "status": "PASS",
+      "durationMs": 13254,
+      "executedAt": "2026-10-29T11:09:19",
+      "errorMessage": null
+    }
+  ],
+  "evidence": [
+    {
+      "test": "[TC-NSP-ADJ-API-001] storageDefectEditAndCancelRestoreOriginalBatch",
+      "name": "HTTP Request",
+      "file": "nsp-adjacent-defect-retest-20261029-evidence\\451dce9f-049d-4ec6-b614-cd64dce6ee11-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-001] storageDefectEditAndCancelRestoreOriginalBatch",
+      "name": "HTTP Response",
+      "file": "nsp-adjacent-defect-retest-20261029-evidence\\658b38d7-fa2c-4100-ba1d-f43c5a9e80d1-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-001] storageDefectEditAndCancelRestoreOriginalBatch",
+      "name": "HTTP Request",
+      "file": "nsp-adjacent-defect-retest-20261029-evidence\\2d867585-3c4a-4c32-880b-aabf5f35bf2e-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-001] storageDefectEditAndCancelRestoreOriginalBatch",
+      "name": "HTTP Response",
+      "file": "nsp-adjacent-defect-retest-20261029-evidence\\51e116c7-a95d-4b55-aa7c-3089e2961212-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-001] storageDefectEditAndCancelRestoreOriginalBatch",
+      "name": "HTTP Request",
+      "file": "nsp-adjacent-defect-retest-20261029-evidence\\442bf6bd-640f-4961-8fca-fe58a3306570-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-001] storageDefectEditAndCancelRestoreOriginalBatch",
+      "name": "HTTP Response",
+      "file": "nsp-adjacent-defect-retest-20261029-evidence\\2a83008c-268d-4373-8704-dba297d8f72d-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-001] storageDefectEditAndCancelRestoreOriginalBatch",
+      "name": "HTTP Request",
+      "file": "nsp-adjacent-defect-retest-20261029-evidence\\31d77ad8-fd96-4f4e-83bb-a9fc11c46066-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-001] storageDefectEditAndCancelRestoreOriginalBatch",
+      "name": "HTTP Response",
+      "file": "nsp-adjacent-defect-retest-20261029-evidence\\1cf7ae87-e1fb-4374-9dec-db0b7d824019-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-001] storageDefectEditAndCancelRestoreOriginalBatch",
+      "name": "HTTP Request",
+      "file": "nsp-adjacent-defect-retest-20261029-evidence\\8593dd12-f5b8-4ffd-a450-af63d47a6b08-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-001] storageDefectEditAndCancelRestoreOriginalBatch",
+      "name": "HTTP Response",
+      "file": "nsp-adjacent-defect-retest-20261029-evidence\\99fad4f0-eca0-4a14-9e28-ecff25c68516-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-001] storageDefectEditAndCancelRestoreOriginalBatch",
+      "name": "HTTP Request",
+      "file": "nsp-adjacent-defect-retest-20261029-evidence\\766a468b-e301-4035-ac12-df300c461566-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-001] storageDefectEditAndCancelRestoreOriginalBatch",
+      "name": "HTTP Response",
+      "file": "nsp-adjacent-defect-retest-20261029-evidence\\c186f8bd-018a-4d5b-948c-048825763eac-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-001] storageDefectEditAndCancelRestoreOriginalBatch",
+      "name": "HTTP Request",
+      "file": "nsp-adjacent-defect-retest-20261029-evidence\\6f69e1d5-0aa0-45a9-b597-3c16a5b6645a-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-001] storageDefectEditAndCancelRestoreOriginalBatch",
+      "name": "HTTP Response",
+      "file": "nsp-adjacent-defect-retest-20261029-evidence\\0608ccef-08db-4586-9fef-173904bcdc1e-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-001] storageDefectEditAndCancelRestoreOriginalBatch",
+      "name": "HTTP Request",
+      "file": "nsp-adjacent-defect-retest-20261029-evidence\\029a9c66-5406-4e64-bdf9-c7de70dc61fe-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-001] storageDefectEditAndCancelRestoreOriginalBatch",
+      "name": "HTTP Response",
+      "file": "nsp-adjacent-defect-retest-20261029-evidence\\0683173d-2ca5-47c1-b895-02f40496b2bc-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-002] receivedDefectWriteOffAndReversalPreserveConservation",
+      "name": "Stock snapshot",
+      "file": "nsp-adjacent-defect-retest-20261029-evidence\\53151d2e-80b3-4e0b-a2c7-7e1d834b75e2-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-002] receivedDefectWriteOffAndReversalPreserveConservation",
+      "name": "Stock snapshot",
+      "file": "nsp-adjacent-defect-retest-20261029-evidence\\29ec82f2-35ff-498b-8cd5-2ac012619f11-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-002] receivedDefectWriteOffAndReversalPreserveConservation",
+      "name": "HTTP Request",
+      "file": "nsp-adjacent-defect-retest-20261029-evidence\\24edc78c-97da-4d2e-b642-9b4e5cf1b21b-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-002] receivedDefectWriteOffAndReversalPreserveConservation",
+      "name": "HTTP Response",
+      "file": "nsp-adjacent-defect-retest-20261029-evidence\\502b2c18-9983-4310-8e23-dd1ea1306f05-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-002] receivedDefectWriteOffAndReversalPreserveConservation",
+      "name": "HTTP Request",
+      "file": "nsp-adjacent-defect-retest-20261029-evidence\\32576046-8150-4315-9241-eb8257c21500-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-002] receivedDefectWriteOffAndReversalPreserveConservation",
+      "name": "HTTP Response",
+      "file": "nsp-adjacent-defect-retest-20261029-evidence\\4ba04c3c-7845-4ae4-be48-6c773843e0ac-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-002] receivedDefectWriteOffAndReversalPreserveConservation",
+      "name": "HTTP Request",
+      "file": "nsp-adjacent-defect-retest-20261029-evidence\\22a8149d-1e74-4e0f-b281-39114a9b1b05-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-002] receivedDefectWriteOffAndReversalPreserveConservation",
+      "name": "HTTP Response",
+      "file": "nsp-adjacent-defect-retest-20261029-evidence\\f6d2ef5b-ccb3-4ed2-af47-8e0e07e5e445-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-002] receivedDefectWriteOffAndReversalPreserveConservation",
+      "name": "HTTP Request",
+      "file": "nsp-adjacent-defect-retest-20261029-evidence\\54199696-c34f-490c-866c-46915a7ec8f6-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-002] receivedDefectWriteOffAndReversalPreserveConservation",
+      "name": "HTTP Response",
+      "file": "nsp-adjacent-defect-retest-20261029-evidence\\8c792f57-2c6e-4af1-8cf9-a5e4a7742a12-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-002] receivedDefectWriteOffAndReversalPreserveConservation",
+      "name": "HTTP Request",
+      "file": "nsp-adjacent-defect-retest-20261029-evidence\\b630abde-1469-4e38-bfd3-f636fae7521f-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-002] receivedDefectWriteOffAndReversalPreserveConservation",
+      "name": "HTTP Response",
+      "file": "nsp-adjacent-defect-retest-20261029-evidence\\980c1947-508c-4d92-b469-959c9b02b6a6-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-002] receivedDefectWriteOffAndReversalPreserveConservation",
+      "name": "HTTP Request",
+      "file": "nsp-adjacent-defect-retest-20261029-evidence\\8e597c93-1638-48ed-aa39-b1677e03270c-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-002] receivedDefectWriteOffAndReversalPreserveConservation",
+      "name": "HTTP Response",
+      "file": "nsp-adjacent-defect-retest-20261029-evidence\\581c0279-86ca-4b58-8095-0da7a617176d-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-002] receivedDefectWriteOffAndReversalPreserveConservation",
+      "name": "HTTP Request",
+      "file": "nsp-adjacent-defect-retest-20261029-evidence\\45f9099e-19fd-4ae4-bae4-96257841a864-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-002] receivedDefectWriteOffAndReversalPreserveConservation",
+      "name": "HTTP Response",
+      "file": "nsp-adjacent-defect-retest-20261029-evidence\\9de31582-da8b-4f46-9be3-5364670df434-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-002] receivedDefectWriteOffAndReversalPreserveConservation",
+      "name": "HTTP Request",
+      "file": "nsp-adjacent-defect-retest-20261029-evidence\\de5c2ac9-38f3-4bf3-8e9f-bf79ddb16929-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-002] receivedDefectWriteOffAndReversalPreserveConservation",
+      "name": "HTTP Response",
+      "file": "nsp-adjacent-defect-retest-20261029-evidence\\ad56f9bb-92c0-47fa-b35c-79682b069637-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-002] receivedDefectWriteOffAndReversalPreserveConservation",
+      "name": "HTTP Request",
+      "file": "nsp-adjacent-defect-retest-20261029-evidence\\3cf98e4d-f7f9-4137-8082-b89e55fdfb4d-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-002] receivedDefectWriteOffAndReversalPreserveConservation",
+      "name": "HTTP Response",
+      "file": "nsp-adjacent-defect-retest-20261029-evidence\\de75c5ee-e7e2-4ed6-af85-8fbfc2860d15-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-002] receivedDefectWriteOffAndReversalPreserveConservation",
+      "name": "HTTP Request",
+      "file": "nsp-adjacent-defect-retest-20261029-evidence\\f1025b2a-6acd-4065-ba6d-5ec47985bcc6-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-002] receivedDefectWriteOffAndReversalPreserveConservation",
+      "name": "HTTP Response",
+      "file": "nsp-adjacent-defect-retest-20261029-evidence\\38ad373b-bb00-4b28-a008-b4e09809aa32-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-002] receivedDefectWriteOffAndReversalPreserveConservation",
+      "name": "HTTP Request",
+      "file": "nsp-adjacent-defect-retest-20261029-evidence\\5b7fc5d3-e13d-43b7-868c-c664ea55df5b-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-002] receivedDefectWriteOffAndReversalPreserveConservation",
+      "name": "HTTP Response",
+      "file": "nsp-adjacent-defect-retest-20261029-evidence\\6de88f9e-f8c9-43ce-bdea-e16669d91e0d-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-002] receivedDefectWriteOffAndReversalPreserveConservation",
+      "name": "HTTP Request",
+      "file": "nsp-adjacent-defect-retest-20261029-evidence\\a6e71e5e-3d55-4d43-b77a-3f35d12aa671-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-002] receivedDefectWriteOffAndReversalPreserveConservation",
+      "name": "HTTP Response",
+      "file": "nsp-adjacent-defect-retest-20261029-evidence\\71886649-b3f6-4fa2-816c-cb0391876a37-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-003] relocationDefectRequiresActualReceipt",
+      "name": "Stock snapshot",
+      "file": "nsp-adjacent-defect-retest-20261029-evidence\\0b884b8c-3503-4326-b77a-8307867acdb9-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-003] relocationDefectRequiresActualReceipt",
+      "name": "Stock snapshot",
+      "file": "nsp-adjacent-defect-retest-20261029-evidence\\7cd02db5-a271-429d-8059-e2867fb80e86-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-003] relocationDefectRequiresActualReceipt",
+      "name": "HTTP Request",
+      "file": "nsp-adjacent-defect-retest-20261029-evidence\\c6edddf4-84fe-4d36-b1f7-96ab0cabca37-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-003] relocationDefectRequiresActualReceipt",
+      "name": "HTTP Response",
+      "file": "nsp-adjacent-defect-retest-20261029-evidence\\47dc66e3-16a0-4465-8d37-e16fca4b38a0-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-003] relocationDefectRequiresActualReceipt",
+      "name": "HTTP Request",
+      "file": "nsp-adjacent-defect-retest-20261029-evidence\\261bc574-595f-4760-82c6-f17d843ac23e-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-003] relocationDefectRequiresActualReceipt",
+      "name": "HTTP Response",
+      "file": "nsp-adjacent-defect-retest-20261029-evidence\\6b05e6f9-90fc-4ff1-897f-18cc4f5d23fe-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-003] relocationDefectRequiresActualReceipt",
+      "name": "HTTP Request",
+      "file": "nsp-adjacent-defect-retest-20261029-evidence\\f0ff32a7-67c7-4df9-9ae9-c98c25f9a9b8-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-003] relocationDefectRequiresActualReceipt",
+      "name": "HTTP Response",
+      "file": "nsp-adjacent-defect-retest-20261029-evidence\\91b9666a-5a22-42b4-8bcb-8c697ee8b4c7-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-003] relocationDefectRequiresActualReceipt",
+      "name": "HTTP Request",
+      "file": "nsp-adjacent-defect-retest-20261029-evidence\\b5b5c7d3-70f6-4c30-a0b1-1084f658e028-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-003] relocationDefectRequiresActualReceipt",
+      "name": "HTTP Response",
+      "file": "nsp-adjacent-defect-retest-20261029-evidence\\0748cb1a-441b-4bc7-b44b-9d8bb9606ebf-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-014] descriptionRemainsEditableAfterDefect",
+      "name": "Stock snapshot",
+      "file": "nsp-adjacent-defect-retest-20261029-evidence\\48b8a2b0-e28f-49c7-b948-7f377b07e210-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-014] descriptionRemainsEditableAfterDefect",
+      "name": "Metadata-only edit outcome",
+      "file": "nsp-adjacent-defect-retest-20261029-evidence\\2e42d433-a7b9-4499-8193-431dce333234-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-014] descriptionRemainsEditableAfterDefect",
+      "name": "Stock snapshot",
+      "file": "nsp-adjacent-defect-retest-20261029-evidence\\374713b7-1267-4054-a259-b5fb695a8196-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-014] descriptionRemainsEditableAfterDefect",
+      "name": "Metadata-only stock before/after",
+      "file": "nsp-adjacent-defect-retest-20261029-evidence\\e3dc7551-bbe9-4667-932e-59b788cd2d12-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-014] descriptionRemainsEditableAfterDefect",
+      "name": "HTTP Request",
+      "file": "nsp-adjacent-defect-retest-20261029-evidence\\9700bacd-28f8-4dc8-a75e-5e5767c1bfe3-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-014] descriptionRemainsEditableAfterDefect",
+      "name": "HTTP Response",
+      "file": "nsp-adjacent-defect-retest-20261029-evidence\\c2df5ca8-1172-40e5-8436-4d8ecc294e8f-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-014] descriptionRemainsEditableAfterDefect",
+      "name": "HTTP Request",
+      "file": "nsp-adjacent-defect-retest-20261029-evidence\\d7a4c8d5-c159-4ac7-b0a9-080e4932ede2-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-014] descriptionRemainsEditableAfterDefect",
+      "name": "HTTP Response",
+      "file": "nsp-adjacent-defect-retest-20261029-evidence\\629fff12-3a0d-46b3-841e-e91aef670733-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-014] descriptionRemainsEditableAfterDefect",
+      "name": "HTTP Request",
+      "file": "nsp-adjacent-defect-retest-20261029-evidence\\a8131cdc-238f-4dcd-be77-e1f3bbd66f22-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-014] descriptionRemainsEditableAfterDefect",
+      "name": "HTTP Response",
+      "file": "nsp-adjacent-defect-retest-20261029-evidence\\99a4a15d-a332-40e9-9dfb-466fe4e32197-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-014] descriptionRemainsEditableAfterDefect",
+      "name": "HTTP Request",
+      "file": "nsp-adjacent-defect-retest-20261029-evidence\\6aad43fc-ffc5-43f3-8ec1-09d4b38cab75-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-014] descriptionRemainsEditableAfterDefect",
+      "name": "HTTP Response",
+      "file": "nsp-adjacent-defect-retest-20261029-evidence\\cd17268d-5533-44dc-ac0d-97903c2f4b36-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-014] descriptionRemainsEditableAfterDefect",
+      "name": "HTTP Request",
+      "file": "nsp-adjacent-defect-retest-20261029-evidence\\63115337-db94-4d4b-824a-6f7c7c949509-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-014] descriptionRemainsEditableAfterDefect",
+      "name": "HTTP Response",
+      "file": "nsp-adjacent-defect-retest-20261029-evidence\\a9e3ae4f-9649-4347-acb4-2271eabf8168-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-004] unrelatedBatchCannotCoverDepletedRelocation",
+      "name": "Stock snapshot",
+      "file": "nsp-adjacent-defect-retest-20261029-evidence\\dad84741-d5d4-4de8-be10-a79bce13c5ab-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-004] unrelatedBatchCannotCoverDepletedRelocation",
+      "name": "Stock snapshot",
+      "file": "nsp-adjacent-defect-retest-20261029-evidence\\d77a9951-47d1-47ce-9bad-569ae6a9febd-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-004] unrelatedBatchCannotCoverDepletedRelocation",
+      "name": "HTTP Request",
+      "file": "nsp-adjacent-defect-retest-20261029-evidence\\fc8e4c3d-96a3-4d72-80cd-a534c9aebae8-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-004] unrelatedBatchCannotCoverDepletedRelocation",
+      "name": "HTTP Response",
+      "file": "nsp-adjacent-defect-retest-20261029-evidence\\fbcf5560-7433-44a4-a3c9-831d63f3de94-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-004] unrelatedBatchCannotCoverDepletedRelocation",
+      "name": "HTTP Request",
+      "file": "nsp-adjacent-defect-retest-20261029-evidence\\df6d32f8-e090-4146-b19c-50b9821877c8-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-004] unrelatedBatchCannotCoverDepletedRelocation",
+      "name": "HTTP Response",
+      "file": "nsp-adjacent-defect-retest-20261029-evidence\\c571a162-8f8b-4896-98b7-3fdc9c02e2b7-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-004] unrelatedBatchCannotCoverDepletedRelocation",
+      "name": "HTTP Request",
+      "file": "nsp-adjacent-defect-retest-20261029-evidence\\a2341870-416a-4f0a-b7c1-e361450a2022-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-004] unrelatedBatchCannotCoverDepletedRelocation",
+      "name": "HTTP Response",
+      "file": "nsp-adjacent-defect-retest-20261029-evidence\\87299f4a-7c7e-45b7-b830-2f280b05cdba-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-004] unrelatedBatchCannotCoverDepletedRelocation",
+      "name": "HTTP Request",
+      "file": "nsp-adjacent-defect-retest-20261029-evidence\\072e617c-5d6f-4311-bc40-94cfd759e138-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-004] unrelatedBatchCannotCoverDepletedRelocation",
+      "name": "HTTP Response",
+      "file": "nsp-adjacent-defect-retest-20261029-evidence\\7b95ad58-404c-4a32-ae04-bac31dec1b20-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-004] unrelatedBatchCannotCoverDepletedRelocation",
+      "name": "HTTP Request",
+      "file": "nsp-adjacent-defect-retest-20261029-evidence\\897fbb53-bc4c-4729-887a-b0a8ea848799-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-004] unrelatedBatchCannotCoverDepletedRelocation",
+      "name": "HTTP Response",
+      "file": "nsp-adjacent-defect-retest-20261029-evidence\\fdb0a9cb-d471-4aba-a081-74e27f506131-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-004] unrelatedBatchCannotCoverDepletedRelocation",
+      "name": "HTTP Request",
+      "file": "nsp-adjacent-defect-retest-20261029-evidence\\41a39636-db83-4d11-8bb0-b5ecc6622932-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-004] unrelatedBatchCannotCoverDepletedRelocation",
+      "name": "HTTP Response",
+      "file": "nsp-adjacent-defect-retest-20261029-evidence\\cef374cd-9112-45a4-9f39-5d9ca942e333-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-004] unrelatedBatchCannotCoverDepletedRelocation",
+      "name": "HTTP Request",
+      "file": "nsp-adjacent-defect-retest-20261029-evidence\\374df3f4-9172-4bd8-9c8c-85d842c07690-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-004] unrelatedBatchCannotCoverDepletedRelocation",
+      "name": "HTTP Response",
+      "file": "nsp-adjacent-defect-retest-20261029-evidence\\fce01ea4-50cc-4351-aa3a-7b0fb2cb7a6e-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-010] concurrentDefectAndSendCannotSpendSameOutputTwice",
+      "name": "Adjacent concurrent intervals",
+      "file": "nsp-adjacent-defect-retest-20261029-evidence\\3ba04828-ce7a-4616-9bf7-88fd81f08340-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-010] concurrentDefectAndSendCannotSpendSameOutputTwice",
+      "name": "Stock snapshot",
+      "file": "nsp-adjacent-defect-retest-20261029-evidence\\21f6850f-cfcc-4705-b33c-324bccae1eb7-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-010] concurrentDefectAndSendCannotSpendSameOutputTwice",
+      "name": "HTTP Request",
+      "file": "nsp-adjacent-defect-retest-20261029-evidence\\5e353bca-92a3-42a5-a168-91a685c2a9ab-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-010] concurrentDefectAndSendCannotSpendSameOutputTwice",
+      "name": "HTTP Response",
+      "file": "nsp-adjacent-defect-retest-20261029-evidence\\ecb751b4-f4de-4986-a2d1-2fc1b1abe36e-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-010] concurrentDefectAndSendCannotSpendSameOutputTwice",
+      "name": "HTTP Request",
+      "file": "nsp-adjacent-defect-retest-20261029-evidence\\11209422-c2d9-405b-a3f7-15511c0e415a-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-010] concurrentDefectAndSendCannotSpendSameOutputTwice",
+      "name": "HTTP Response",
+      "file": "nsp-adjacent-defect-retest-20261029-evidence\\dab193e6-91c3-42b2-b31e-1523bba6743f-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-010] concurrentDefectAndSendCannotSpendSameOutputTwice",
+      "name": "HTTP Request",
+      "file": "nsp-adjacent-defect-retest-20261029-evidence\\6c02c0b0-d199-4b72-aecd-d374546279cc-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-010] concurrentDefectAndSendCannotSpendSameOutputTwice",
+      "name": "HTTP Response",
+      "file": "nsp-adjacent-defect-retest-20261029-evidence\\e77dae72-f660-4d8d-987a-51dbbed0bf49-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-010] concurrentDefectAndSendCannotSpendSameOutputTwice",
+      "name": "HTTP Request",
+      "file": "nsp-adjacent-defect-retest-20261029-evidence\\891a5ee8-fa63-41c1-a2c8-2bc851eaea05-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-010] concurrentDefectAndSendCannotSpendSameOutputTwice",
+      "name": "HTTP Response",
+      "file": "nsp-adjacent-defect-retest-20261029-evidence\\b01b7a91-c923-471b-8c08-4d4279c9e399-attachment.txt"
+    },
+    {
+      "test": "configuration cleanup",
+      "name": "NSP adjacent dependency cleanup",
+      "file": "nsp-adjacent-defect-retest-20261029-evidence\\0e26ec11-7cb5-4a70-bfe1-5592c0b7d471-attachment.txt"
+    },
+    {
+      "test": "configuration cleanup",
+      "name": "NSP transfer cleanup",
+      "file": "nsp-adjacent-defect-retest-20261029-evidence\\5b162e2e-4f80-4a06-9dd1-775d19ac25c3-attachment.txt"
+    },
+    {
+      "test": "configuration cleanup",
+      "name": "NSP adjacent dependency cleanup",
+      "file": "nsp-adjacent-defect-retest-20261029-evidence\\0e4e0cf3-67e5-433a-ba93-65d6bfb703b2-attachment.txt"
+    },
+    {
+      "test": "configuration cleanup",
+      "name": "NSP transfer cleanup",
+      "file": "nsp-adjacent-defect-retest-20261029-evidence\\dca51a91-d4d4-41d9-9111-1aad6d930ded-attachment.txt"
+    },
+    {
+      "test": "configuration cleanup",
+      "name": "NSP adjacent dependency cleanup",
+      "file": "nsp-adjacent-defect-retest-20261029-evidence\\6899f2ea-d3f2-4dc3-a46a-e2e1734000b8-attachment.txt"
+    },
+    {
+      "test": "configuration cleanup",
+      "name": "NSP transfer cleanup",
+      "file": "nsp-adjacent-defect-retest-20261029-evidence\\276619c7-44b6-4d46-90eb-48c345558075-attachment.txt"
+    },
+    {
+      "test": "configuration cleanup",
+      "name": "NSP adjacent dependency cleanup",
+      "file": "nsp-adjacent-defect-retest-20261029-evidence\\118b064b-cdd3-4b84-9fcc-b5ed65bc46a6-attachment.txt"
+    },
+    {
+      "test": "configuration cleanup",
+      "name": "NSP transfer cleanup",
+      "file": "nsp-adjacent-defect-retest-20261029-evidence\\96da9e6e-7a39-498e-83e7-867b355e4813-attachment.txt"
+    },
+    {
+      "test": "configuration cleanup",
+      "name": "NSP adjacent dependency cleanup",
+      "file": "nsp-adjacent-defect-retest-20261029-evidence\\3875bc64-7589-4656-bee8-f3d656e97333-attachment.txt"
+    },
+    {
+      "test": "configuration cleanup",
+      "name": "NSP transfer cleanup",
+      "file": "nsp-adjacent-defect-retest-20261029-evidence\\8403c065-db1f-4b4e-a989-8b340bc26fed-attachment.txt"
+    },
+    {
+      "test": "configuration cleanup",
+      "name": "NSP adjacent dependency cleanup",
+      "file": "nsp-adjacent-defect-retest-20261029-evidence\\5a937122-5963-41ff-8d88-64c7abaac5e4-attachment.txt"
+    },
+    {
+      "test": "configuration cleanup",
+      "name": "NSP transfer cleanup",
+      "file": "nsp-adjacent-defect-retest-20261029-evidence\\d2f2fe05-e329-483e-a6ea-2c1ef704e088-attachment.txt"
+    }
+  ]
+}

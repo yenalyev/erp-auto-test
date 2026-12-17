@@ -103,6 +103,15 @@ public class ProductionAnalyticsPage extends BasePage {
                 || "true".equals(selectedTab.getAttribute("aria-selected"));
     }
 
+    public List<String> statisticsViewTabLabels() {
+        Locator productsTab = page.getByRole(AriaRole.TAB,
+                new Page.GetByRoleOptions().setName(TAB_BY_PRODUCTS).setExact(true));
+        Locator viewTabs = page.getByRole(AriaRole.TABLIST)
+                .filter(new Locator.FilterOptions().setHas(productsTab));
+        viewTabs.waitFor(new Locator.WaitForOptions().setTimeout(uiTimeoutMs()));
+        return viewTabs.getByRole(AriaRole.TAB).allInnerTexts();
+    }
+
     public ProductionAnalyticsPage openDailyTab() {
         tab(TAB_DAILY).click();
         periodLabel().waitFor(new Locator.WaitForOptions().setTimeout(uiTimeoutMs()));

@@ -1,0 +1,380 @@
+{
+  "feature": {
+    "featureId": "REQ-EQU-COMMENT",
+    "title": "Коментарі до операцій з обладнанням",
+    "parentFeatureId": "REQ-EQU",
+    "module": "EQU",
+    "priority": "HIGH",
+    "documentation": "# REQ-EQU-COMMENT — Коментарі до операцій з обладнанням\n\nДжерело: запит користувача 28.10.2026 та уточнення переліку операцій у чаті.\n\n- AC-01: списання обладнання вимагає змістовної причини. Відсутній, null, порожній або пробільний коментар відхиляється без зміни одиниці та історії. Placeholder точно `Причина списання`; скасування не записує операцію.\n- AC-02: введена причина списання зберігається з відповідною операцією, доступна після повторного читання та reload. Український текст і переноси не губляться; сусідня одиниця не змінюється.\n- AC-03: ремонт, повернення з ремонту та зняття зі списання мають опціональний коментар; порожнє поле не блокує дію, введений текст зберігається з операцією.\n- AC-04: закріплення за співробітником та повернення мають опціональні коментарі; кожна операція зберігає власний текст.\n- AC-05: надходження, передавання та приймання обладнання мають опціональні коментарі; введений текст зберігається з відповідною операцією.\n- AC-06: коментар не обходить права доступу. Конкурентні списання без причини не порушують AC-01.\n\nОбласть: dev ERP. Для підготовки ADMIN; усі локації, включно з батьківською, постачальником і контрольною, створюються динамічно. Продуктовий код не змінюється.\n\nКонтракт клієнта fetched `origin/develop`: зміна статусу `{status,comment}`; закріплення `{assigneeId,note}`; повернення `{note}`; надходження multipart `request.items[].description`; передавання та приймання `description`. Робочі checkout SUT старіші за fetched develop і мають локальні зміни. Наявні поля опису перевіряються як введений користувачем коментар; очікування збереження не підлаштовуються під реалізацію.\n\nРизик перегонів: конкурентна зміна однієї одиниці може створити операцію без причини. Два запити з одного snapshot стартують через barrier; перевіряються часовий перетин, обидві відмови та незмінність GET. Це перевірка клієнтського перекриття; вона не доводить перекриття транзакцій БД. Нумерація та загальна stock-регресія поза межами зміни коментарів.\n\nАвтотести: `EquipmentCommentApiTest`, `EquipmentCommentUiTest`. Підтримуваний suite: `equipment-comments`; також `equipment` та `regression`."
+  },
+  "acs": [
+    {
+      "acKey": "AC-01",
+      "text": "Списання потребує непорожньої змістовної причини; omitted/null/empty/whitespace відхиляються без зміни одиниці та історії. Placeholder точно «Причина списання»; скасування не змінює дані.",
+      "featureId": "REQ-EQU-COMMENT"
+    },
+    {
+      "acKey": "AC-02",
+      "text": "Причина списання зберігається з операцією; український текст, спецсимволи та переноси доступні після повторного GET і UI reload; сусідня одиниця незмінна.",
+      "featureId": "REQ-EQU-COMMENT"
+    },
+    {
+      "acKey": "AC-03",
+      "text": "Ремонт, повернення з ремонту та зняття зі списання мають опціональний коментар: без тексту дія дозволена, введений текст зберігається з операцією.",
+      "featureId": "REQ-EQU-COMMENT"
+    },
+    {
+      "acKey": "AC-04",
+      "text": "Закріплення за співробітником і повернення мають опціональні коментарі; введений текст зберігається окремо для кожної операції.",
+      "featureId": "REQ-EQU-COMMENT"
+    },
+    {
+      "acKey": "AC-05",
+      "text": "Надходження, передавання й приймання обладнання мають опціональні коментарі; введений текст зберігається з відповідною операцією.",
+      "featureId": "REQ-EQU-COMMENT"
+    },
+    {
+      "acKey": "AC-06",
+      "text": "Коментар не обходить права доступу; конкурентні списання без причини відхиляються без зміни стану та історії.",
+      "featureId": "REQ-EQU-COMMENT"
+    }
+  ],
+  "cases": [
+    {
+      "featureId": "REQ-EQU-COMMENT",
+      "acKey": "AC-01",
+      "testId": "TC-EQC-API-001",
+      "title": "Списання без змістовної причини відхиляється",
+      "description": "Автотест com.erp.tests.functional.equipment.EquipmentCommentApiTest#rejectsMissingWriteOffReason. docs/REQ-EQU-COMMENT.md.",
+      "preconditions": "ERP dev; ADMIN; динамічні власні локації, постачальник, категорія, обладнання; tracked cleanup з GET.",
+      "expectedResult": "400 для кожного значення; стан, історія та контроль незмінні.",
+      "status": "ACTIVE",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "testType": "FUNCTIONAL",
+      "tags": "equipment,comments,automated",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Надіслати status=RETIRED з omitted/null/empty/пробільним comment; повторно прочитати одиницю, історію і контрольну одиницю.",
+          "expectedText": "400 для кожного значення; стан, історія та контроль незмінні."
+        }
+      ],
+      "apiAutomationIds": [
+        "TC-EQC-API-001"
+      ]
+    },
+    {
+      "featureId": "REQ-EQU-COMMENT",
+      "acKey": "AC-02",
+      "testId": "TC-EQC-API-002",
+      "title": "Причина списання зберігається без втрати тексту",
+      "description": "Автотест com.erp.tests.functional.equipment.EquipmentCommentApiTest#persistsWriteOffReason. docs/REQ-EQU-COMMENT.md.",
+      "preconditions": "ERP dev; ADMIN; динамічні власні локації, постачальник, категорія, обладнання; tracked cleanup з GET.",
+      "expectedResult": "RETIRED; точна причина у рядку Списано; контроль незмінний.",
+      "status": "ACTIVE",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "testType": "FUNCTIONAL",
+      "tags": "equipment,comments,automated",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Списати з українським багаторядковим comment; GET одиниці та історії, контрольний запис.",
+          "expectedText": "RETIRED; точна причина у рядку Списано; контроль незмінний."
+        }
+      ],
+      "apiAutomationIds": [
+        "TC-EQC-API-002"
+      ]
+    },
+    {
+      "featureId": "REQ-EQU-COMMENT",
+      "acKey": "AC-03",
+      "testId": "TC-EQC-API-003",
+      "title": "Опціональний коментар ремонту, відновлення та зняття зі списання",
+      "description": "Автотест com.erp.tests.functional.equipment.EquipmentCommentApiTest#repairAndRestoreHaveOptionalComment. docs/REQ-EQU-COMMENT.md.",
+      "preconditions": "ERP dev; ADMIN; динамічні власні локації, постачальник, категорія, обладнання; tracked cleanup з GET.",
+      "expectedResult": "Без коментаря дозволено; введений текст збережено; контроль незмінний.",
+      "status": "ACTIVE",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "testType": "FUNCTIONAL",
+      "tags": "equipment,comments,automated",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Виконати ремонт, повернення з ремонту й зняття зі списання без коментаря та з текстом; повторно прочитати історію й контроль.",
+          "expectedText": "Без коментаря дозволено; введений текст збережено; контроль незмінний."
+        }
+      ],
+      "apiAutomationIds": [
+        "TC-EQC-API-003"
+      ]
+    },
+    {
+      "featureId": "REQ-EQU-COMMENT",
+      "acKey": "AC-04",
+      "testId": "TC-EQC-API-004",
+      "title": "Незалежні коментарі закріплення та повернення",
+      "description": "Автотест com.erp.tests.functional.equipment.EquipmentCommentApiTest#assignmentAndReturnHaveOptionalComment. docs/REQ-EQU-COMMENT.md.",
+      "preconditions": "ERP dev; ADMIN; динамічні власні локації, постачальник, категорія, обладнання; tracked cleanup з GET.",
+      "expectedResult": "Обидві дії дозволені без тексту; власний текст кожної операції збережено.",
+      "status": "ACTIVE",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "testType": "FUNCTIONAL",
+      "tags": "equipment,comments,automated",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Закріпити й повернути з omitted note і з різними note; GET історії.",
+          "expectedText": "Обидві дії дозволені без тексту; власний текст кожної операції збережено."
+        }
+      ],
+      "apiAutomationIds": [
+        "TC-EQC-API-004"
+      ]
+    },
+    {
+      "featureId": "REQ-EQU-COMMENT",
+      "acKey": "AC-05",
+      "testId": "TC-EQC-API-005",
+      "title": "Опціональні коментарі надходження, передачі й приймання",
+      "description": "Автотест com.erp.tests.functional.equipment.EquipmentCommentApiTest#receiptSendReceiveHaveOptionalComment. docs/REQ-EQU-COMMENT.md.",
+      "preconditions": "ERP dev; ADMIN; динамічні власні локації, постачальник, категорія, обладнання; tracked cleanup з GET.",
+      "expectedResult": "Без тексту дозволено; введені коментарі збережено з власними операціями; точний статус і локація.",
+      "status": "ACTIVE",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "testType": "FUNCTIONAL",
+      "tags": "equipment,comments,automated",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Створити receipt items[].description; send.description; resolve.description; GET одиниці та історії.",
+          "expectedText": "Без тексту дозволено; введені коментарі збережено з власними операціями; точний статус і локація."
+        }
+      ],
+      "apiAutomationIds": [
+        "TC-EQC-API-005"
+      ]
+    },
+    {
+      "featureId": "REQ-EQU-COMMENT",
+      "acKey": "AC-06",
+      "testId": "TC-EQC-API-006",
+      "title": "Причина списання не обходить доступ",
+      "description": "Автотест com.erp.tests.functional.equipment.EquipmentCommentApiTest#commentCannotBypassPermissions. docs/REQ-EQU-COMMENT.md.",
+      "preconditions": "ERP dev; ADMIN; динамічні власні локації, постачальник, категорія, обладнання; tracked cleanup з GET.",
+      "expectedResult": "401/403; одиниця та історія незмінні.",
+      "status": "ACTIVE",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "testType": "FUNCTIONAL",
+      "tags": "equipment,comments,automated",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Anonymous надсилає списання із валідним коментарем; GET через ADMIN.",
+          "expectedText": "401/403; одиниця та історія незмінні."
+        }
+      ],
+      "apiAutomationIds": [
+        "TC-EQC-API-006"
+      ]
+    },
+    {
+      "featureId": "REQ-EQU-COMMENT",
+      "acKey": "AC-06",
+      "testId": "TC-EQC-API-007",
+      "title": "Конкурентні списання без причини не змінюють дані",
+      "description": "Автотест com.erp.tests.functional.equipment.EquipmentCommentApiTest#concurrentInvalidWriteOffsCannotMutate. docs/REQ-EQU-COMMENT.md.",
+      "preconditions": "ERP dev; ADMIN; динамічні власні локації, постачальник, категорія, обладнання; tracked cleanup з GET.",
+      "expectedResult": "Є клієнтське перекриття; обидва 400; одиниця та історія незмінні.",
+      "status": "ACTIVE",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "testType": "FUNCTIONAL",
+      "tags": "equipment,comments,automated",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Прогріти auth; barrier запускає два запити RETIRED із пустим/пробільним comment з одного snapshot; записати часові інтервали; GET.",
+          "expectedText": "Є клієнтське перекриття; обидва 400; одиниця та історія незмінні."
+        }
+      ],
+      "apiAutomationIds": [
+        "TC-EQC-API-007"
+      ]
+    },
+    {
+      "featureId": "REQ-EQU-COMMENT",
+      "acKey": "AC-01",
+      "testId": "TC-EQC-UI-001",
+      "title": "Причина списання: placeholder, валідація та скасування",
+      "description": "Автотест com.erp.tests.ui.EquipmentCommentUiTest#writeOffRequiresReasonAndCanBeCancelled. docs/REQ-EQU-COMMENT.md.",
+      "preconditions": "ERP dev; ADMIN; динамічні власні локації, постачальник, категорія, обладнання; tracked cleanup з GET.",
+      "expectedResult": "Точний placeholder; списання без причини неможливе; скасування не змінює стан/історію.",
+      "status": "ACTIVE",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "testType": "UI",
+      "tags": "equipment,comments,automated",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Відкрити одиницю; Списати; перевірити Причина списання, спробувати порожнє/пробільне значення; Скасувати.",
+          "expectedText": "Точний placeholder; списання без причини неможливе; скасування не змінює стан/історію."
+        }
+      ],
+      "uiAutomationIds": [
+        "TC-EQC-UI-001"
+      ]
+    },
+    {
+      "featureId": "REQ-EQU-COMMENT",
+      "acKey": "AC-02",
+      "testId": "TC-EQC-UI-002",
+      "title": "Введення причини списання та reload",
+      "description": "Автотест com.erp.tests.ui.EquipmentCommentUiTest#writeOffReasonSurvivesReload. docs/REQ-EQU-COMMENT.md.",
+      "preconditions": "ERP dev; ADMIN; динамічні власні локації, постачальник, категорія, обладнання; tracked cleanup з GET.",
+      "expectedResult": "RETIRED; точний текст у UI й API; контроль незмінний.",
+      "status": "ACTIVE",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "testType": "UI",
+      "tags": "equipment,comments,automated",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Ввести причину через UI; підтвердити; GET і reload та повторно відкрити історію.",
+          "expectedText": "RETIRED; точний текст у UI й API; контроль незмінний."
+        }
+      ],
+      "uiAutomationIds": [
+        "TC-EQC-UI-002"
+      ]
+    },
+    {
+      "featureId": "REQ-EQU-COMMENT",
+      "acKey": "AC-03",
+      "testId": "TC-EQC-UI-003",
+      "title": "Опціональний коментар статусних операцій",
+      "description": "Автотест com.erp.tests.ui.EquipmentCommentUiTest#otherStatusActionsOfferOptionalComment. docs/REQ-EQU-COMMENT.md.",
+      "preconditions": "ERP dev; ADMIN; динамічні власні локації, постачальник, категорія, обладнання; tracked cleanup з GET.",
+      "expectedResult": "Опціональне поле; скасування без мутацій; обидва submit успішні, введений текст збережено у новій операції.",
+      "status": "ACTIVE",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "testType": "UI",
+      "tags": "equipment,comments,automated",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Для У ремонт/Повернути з ремонту/Зняти зі списання ввести коментар і скасувати; повторити submit без тексту та з текстом.",
+          "expectedText": "Опціональне поле; скасування без мутацій; обидва submit успішні, введений текст збережено у новій операції."
+        }
+      ],
+      "uiAutomationIds": [
+        "TC-EQC-UI-003"
+      ]
+    },
+    {
+      "featureId": "REQ-EQU-COMMENT",
+      "acKey": "AC-04",
+      "testId": "TC-EQC-UI-004",
+      "title": "Опціональні примітки закріплення та повернення",
+      "description": "Автотест com.erp.tests.ui.EquipmentCommentUiTest#assignmentAndReturnExposeOptionalComments. docs/REQ-EQU-COMMENT.md.",
+      "preconditions": "ERP dev; ADMIN; динамічні власні локації, постачальник, категорія, обладнання; tracked cleanup з GET.",
+      "expectedResult": "Поле опціональне; стан AVAILABLE; текст повернення збережено у відповідній операції.",
+      "status": "ACTIVE",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "testType": "UI",
+      "tags": "equipment,comments,automated",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Відкрити закріплення, перевірити опціональну примітку; закріпити; повернути з текстом; GET.",
+          "expectedText": "Поле опціональне; стан AVAILABLE; текст повернення збережено у відповідній операції."
+        }
+      ],
+      "uiAutomationIds": [
+        "TC-EQC-UI-004"
+      ]
+    },
+    {
+      "featureId": "REQ-EQU-COMMENT",
+      "acKey": "AC-05",
+      "testId": "TC-EQC-UI-005",
+      "title": "Опціональний коментар у формі надходження",
+      "description": "Автотест com.erp.tests.ui.EquipmentCommentUiTest#receiptOffersOptionalComment. docs/REQ-EQU-COMMENT.md.",
+      "preconditions": "ERP dev; ADMIN; динамічні власні локації, постачальник, категорія, обладнання; tracked cleanup з GET.",
+      "expectedResult": "Опис опціональний; скасування без мутації контролю; обидва submit успішні, введений коментар збережено в ADDED.",
+      "status": "ACTIVE",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "testType": "UI",
+      "tags": "equipment,comments,automated",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Відкрити надходження, ввести опис та скасувати; створити через UI без тексту й із текстом; GET одиниці та ADDED.",
+          "expectedText": "Опис опціональний; скасування без мутації контролю; обидва submit успішні, введений коментар збережено в ADDED."
+        }
+      ],
+      "uiAutomationIds": [
+        "TC-EQC-UI-005"
+      ]
+    },
+    {
+      "featureId": "REQ-EQU-COMMENT",
+      "acKey": "AC-05",
+      "testId": "TC-EQC-UI-006",
+      "title": "Коментар передачі через реальну форму",
+      "description": "Автотест com.erp.tests.ui.EquipmentCommentUiTest#sendPersistsOptionalComment. docs/REQ-EQU-COMMENT.md.",
+      "preconditions": "ERP dev; ADMIN; динамічні власні локації, постачальник, категорія, обладнання; tracked cleanup з GET.",
+      "expectedResult": "Введений текст збережено у Відправлено; контроль незмінний.",
+      "status": "ACTIVE",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "testType": "UI",
+      "tags": "equipment,comments,automated",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Вибрати обладнання; Передати вибране; одержувач; Примітки; підтвердити; GET історії.",
+          "expectedText": "Введений текст збережено у Відправлено; контроль незмінний."
+        }
+      ],
+      "uiAutomationIds": [
+        "TC-EQC-UI-006"
+      ]
+    },
+    {
+      "featureId": "REQ-EQU-COMMENT",
+      "acKey": "AC-05",
+      "testId": "TC-EQC-UI-007",
+      "title": "Опціональний коментар у формі приймання обладнання",
+      "description": "Автотест com.erp.tests.ui.EquipmentCommentUiTest#receiveOffersOptionalComment. docs/REQ-EQU-COMMENT.md.",
+      "preconditions": "ERP dev; ADMIN; динамічні власні локації, постачальник, категорія, обладнання; tracked cleanup з GET.",
+      "expectedResult": "Форма містить опціональне поле; приймання з текстом успішне; RECEIVED зберігає введений коментар і точну локацію.",
+      "status": "ACTIVE",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "testType": "UI",
+      "tags": "equipment,comments,automated",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Створити власне обладнання та передати; відкрити В дорозі на динамічній локації одержувача; Прийняти; ввести коментар; підтвердити; GET історії.",
+          "expectedText": "Коментар збережено в RECEIVED, стан AVAILABLE і локація одержувача."
+        }
+      ],
+      "uiAutomationIds": [
+        "TC-EQC-UI-007"
+      ]
+    }
+  ]
+}

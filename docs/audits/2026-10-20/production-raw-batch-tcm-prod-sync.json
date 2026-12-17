@@ -1,0 +1,171 @@
+{
+  "featureId": "REQ-PROD-RAW-BATCH",
+  "featureDbId": 169,
+  "criteria": [
+    {
+      "key": "AC-01",
+      "id": 809
+    },
+    {
+      "key": "AC-02",
+      "id": 810
+    },
+    {
+      "key": "AC-03",
+      "id": 811
+    },
+    {
+      "key": "AC-04",
+      "id": 812
+    },
+    {
+      "key": "AC-05",
+      "id": 813
+    },
+    {
+      "key": "AC-06",
+      "id": 814
+    },
+    {
+      "key": "AC-07",
+      "id": 815
+    },
+    {
+      "key": "AC-08",
+      "id": 816
+    }
+  ],
+  "cases": [
+    {
+      "testId": "TC-PRB-API-001",
+      "id": 1993
+    },
+    {
+      "testId": "TC-PRB-API-002",
+      "id": 1994
+    },
+    {
+      "testId": "TC-PRB-API-003",
+      "id": 1995
+    },
+    {
+      "testId": "TC-PRB-API-004",
+      "id": 1996
+    },
+    {
+      "testId": "TC-PRB-API-005",
+      "id": 1997
+    },
+    {
+      "testId": "TC-PRB-API-006",
+      "id": 1998
+    },
+    {
+      "testId": "TC-PRB-API-007",
+      "id": 1999
+    },
+    {
+      "testId": "TC-PRB-API-008",
+      "id": 2000
+    },
+    {
+      "testId": "TC-PRB-API-009",
+      "id": 2001
+    },
+    {
+      "testId": "TC-PRB-API-010",
+      "id": 2002
+    },
+    {
+      "testId": "TC-PRB-API-011",
+      "id": 2003
+    },
+    {
+      "testId": "TC-PRB-API-012",
+      "id": 2004
+    },
+    {
+      "testId": "TC-PRB-API-013",
+      "id": 2005
+    },
+    {
+      "testId": "TC-PRB-UI-001",
+      "id": 2006
+    },
+    {
+      "testId": "TC-PRB-UI-002",
+      "id": 2007
+    },
+    {
+      "testId": "TC-PRB-UI-003",
+      "id": 2008
+    },
+    {
+      "testId": "TC-PRB-UI-004",
+      "id": 2009
+    }
+  ],
+  "documentationMatches": true,
+  "criteriaCoverage": [
+    {
+      "acId": "AC-01",
+      "testIds": [
+        "TC-PRB-API-001",
+        "TC-PRB-API-004",
+        "TC-PRB-UI-001",
+        "TC-PRB-UI-002"
+      ]
+    },
+    {
+      "acId": "AC-02",
+      "testIds": [
+        "TC-PRB-API-002",
+        "TC-PRB-API-012"
+      ]
+    },
+    {
+      "acId": "AC-03",
+      "testIds": [
+        "TC-PRB-API-003"
+      ]
+    },
+    {
+      "acId": "AC-04",
+      "testIds": [
+        "TC-PRB-API-005",
+        "TC-PRB-API-006",
+        "TC-PRB-API-007",
+        "TC-PRB-UI-004"
+      ]
+    },
+    {
+      "acId": "AC-05",
+      "testIds": [
+        "TC-PRB-API-009",
+        "TC-PRB-API-010"
+      ]
+    },
+    {
+      "acId": "AC-06",
+      "testIds": [
+        "TC-PRB-API-008",
+        "TC-PRB-API-011"
+      ]
+    },
+    {
+      "acId": "AC-07",
+      "testIds": [
+        "TC-PRB-UI-003"
+      ]
+    },
+    {
+      "acId": "AC-08",
+      "testIds": [
+        "TC-PRB-API-013"
+      ]
+    }
+  ],
+  "approvedUiCaseStatus": "PASS",
+  "latestRunId": 141,
+  "approvalDate": "2026-10-20"
+}

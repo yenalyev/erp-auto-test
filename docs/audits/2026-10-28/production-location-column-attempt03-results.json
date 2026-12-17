@@ -1,0 +1,37 @@
+{
+  "remoteRunId": "production-location-column-20261028-03",
+  "runName": "Production Location column — test harness diagnostics 03",
+  "suite": "production-location-columns",
+  "environment": "dev",
+  "buildName": "2026-10-28 attempt 03",
+  "results": [
+    {
+      "testCaseId": "TC-PROD-LOC-UI-001",
+      "status": "PASS",
+      "durationMs": 11223,
+      "executedAt": "2026-10-28T14:40:12",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-PROD-LOC-UI-002",
+      "status": "FAIL",
+      "durationMs": 56641,
+      "executedAt": "2026-10-28T14:40:23",
+      "errorMessage": "TEST HARNESS issue, not a product defect: parent fixture lacked PRODUCE and/or product search reset on navigation/reload; corrected for attempt 04. Actual: Timeout 30000ms exceeded"
+    },
+    {
+      "testCaseId": "TC-PROD-LOC-UI-003",
+      "status": "FAIL",
+      "durationMs": 129610,
+      "executedAt": "2026-10-28T14:42:09",
+      "errorMessage": "TEST HARNESS issue, not a product defect: parent fixture lacked PRODUCE and/or product search reset on navigation/reload; corrected for attempt 04. Actual: Timeout 30000ms exceeded"
+    },
+    {
+      "testCaseId": "TC-PROD-LOC-UI-004",
+      "status": "PASS",
+      "durationMs": 8401,
+      "executedAt": "2026-10-28T14:41:20",
+      "errorMessage": null
+    }
+  ]
+}

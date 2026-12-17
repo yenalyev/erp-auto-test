@@ -1,0 +1,51 @@
+{
+  "featureId": "REQ-OPER-HIST-TABS",
+  "runDirectory": "target\\history-export-location-dev-20261027-verified",
+  "counts": {
+    "PASS": 1,
+    "FAIL": 0,
+    "SKIPPED": 0
+  },
+  "results": [
+    {
+      "testCaseId": "TC-HIST-TABS-UI-021",
+      "status": "PASS",
+      "durationMs": 25360,
+      "executedAt": "2026-10-27T13:08:58",
+      "errorMessage": null
+    }
+  ],
+  "screenshots": [
+    {
+      "test": "[TC-HIST-TABS-UI-021] parentLocationExcelExportDoesNotLeakUngrantedChildren",
+      "name": "TC-HIST-TABS-UI-021 — initial workspace/session",
+      "path": "C:\\Users\\gigam\\IdeaProjects\\erp-auto-test\\docs\\audits\\2026-10-27\\history-export-location-dev-20261027-verified-evidence\\5e3a37c4-2958-41d1-b4b2-21a59a10e3cc-attachment.png"
+    },
+    {
+      "test": "[TC-HIST-TABS-UI-021] parentLocationExcelExportDoesNotLeakUngrantedChildren",
+      "name": "TC-HIST-TABS-UI-021 — LOCATION parent export downloaded",
+      "path": "C:\\Users\\gigam\\IdeaProjects\\erp-auto-test\\docs\\audits\\2026-10-27\\history-export-location-dev-20261027-verified-evidence\\42f6dea2-1d38-4583-b616-05ae01f800a4-attachment.png"
+    },
+    {
+      "test": "[TC-HIST-TABS-UI-021] parentLocationExcelExportDoesNotLeakUngrantedChildren",
+      "name": "TC-HIST-TABS-UI-021 - final state",
+      "path": "C:\\Users\\gigam\\IdeaProjects\\erp-auto-test\\docs\\audits\\2026-10-27\\history-export-location-dev-20261027-verified-evidence\\643a4c36-9cd0-4d99-9d6d-18d80cc0d987-attachment.png"
+    }
+  ],
+  "tcmImport": {
+    "projectId": 1,
+    "remoteRunId": "history-export-location-dev-20261027-verified",
+    "environment": "dev",
+    "runName": "Історія операцій — Excel scope — dev",
+    "suite": "operation-history-export",
+    "results": [
+      {
+        "testCaseId": "TC-HIST-TABS-UI-021",
+        "status": "PASS",
+        "durationMs": 25360,
+        "executedAt": "2026-10-27T13:08:58",
+        "errorMessage": null
+      }
+    ]
+  }
+}

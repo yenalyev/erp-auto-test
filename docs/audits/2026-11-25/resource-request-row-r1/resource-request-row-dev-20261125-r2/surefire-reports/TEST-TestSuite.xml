@@ -1,0 +1,743 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report.xsd" version="3.0.2" name="TestSuite" time="431.001" tests="7" errors="0" skipped="0" failures="0">
+  <properties>
+    <property name="tcm.enabled" value="false"/>
+    <property name="surefire.reportsDirectory" value="C:/Users/gigam/IdeaProjects/erp-auto-test/docs/audits/2026-11-25/resource-request-row-r1/resource-request-row-dev-20261125-r2/surefire-reports"/>
+    <property name="java.specification.version" value="21"/>
+    <property name="bot.delivery.data.url" value="https://dev.cukerochka.sbs/server/api/v1/internal/relocations"/>
+    <property name="sun.cpu.isalist" value="amd64"/>
+    <property name="sun.jnu.encoding" value="Cp1251"/>
+    <property name="java.class.path" value="C:\Users\gigam\IdeaProjects\erp-auto-test\target\test-classes;C:\Users\gigam\IdeaProjects\erp-auto-test\target\classes;C:\Users\gigam\.m2\repository\org\testng\testng\7.10.2\testng-7.10.2.jar;C:\Users\gigam\.m2\repository\com\beust\jcommander\1.82\jcommander-1.82.jar;C:\Users\gigam\.m2\repository\org\webjars\jquery\3.7.1\jquery-3.7.1.jar;C:\Users\gigam\.m2\repository\io\rest-assured\rest-assured\5.5.0\rest-assured-5.5.0.jar;C:\Users\gigam\.m2\repository\org\apache\groovy\groovy\4.0.22\groovy-4.0.22.jar;C:\Users\gigam\.m2\repository\org\apache\groovy\groovy-xml\4.0.22\groovy-xml-4.0.22.jar;C:\Users\gigam\.m2\repository\org\apache\httpcomponents\httpclient\4.5.13\httpclient-4.5.13.jar;C:\Users\gigam\.m2\repository\commons-logging\commons-logging\1.2\commons-logging-1.2.jar;C:\Users\gigam\.m2\repository\org\apache\httpcomponents\httpmime\4.5.13\httpmime-4.5.13.jar;C:\Users\gigam\.m2\repository\org\hamcrest\hamcrest\2.2\hamcrest-2.2.jar;C:\Users\gigam\.m2\repository\org\ccil\cowan\tagsoup\tagsoup\1.2.1\tagsoup-1.2.1.jar;C:\Users\gigam\.m2\repository\io\rest-assured\json-path\5.5.0\json-path-5.5.0.jar;C:\Users\gigam\.m2\repository\org\apache\groovy\groovy-json\4.0.22\groovy-json-4.0.22.jar;C:\Users\gigam\.m2\repository\io\rest-assured\rest-assured-common\5.5.0\rest-assured-common-5.5.0.jar;C:\Users\gigam\.m2\repository\io\rest-assured\xml-path\5.5.0\xml-path-5.5.0.jar;C:\Users\gigam\.m2\repository\io\rest-assured\json-schema-validator\5.5.0\json-schema-validator-5.5.0.jar;C:\Users\gigam\.m2\repository\com\github\java-json-tools\json-schema-validator\2.2.14\json-schema-validator-2.2.14.jar;C:\Users\gigam\.m2\repository\com\github\java-json-tools\jackson-coreutils-equivalence\1.0\jackson-coreutils-equivalence-1.0.jar;C:\Users\gigam\.m2\repository\com\github\java-json-tools\jackson-coreutils\2.0\jackson-coreutils-2.0.jar;C:\Users\gigam\.m2\repository\com\github\java-json-tools\msg-simple\1.2\msg-simple-1.2.jar;C:\Users\gigam\.m2\repository\com\github\java-json-tools\btf\1.3\btf-1.3.jar;C:\Users\gigam\.m2\repository\com\github\java-json-tools\json-schema-core\1.2.14\json-schema-core-1.2.14.jar;C:\Users\gigam\.m2\repository\com\github\java-json-tools\uri-template\0.10\uri-template-0.10.jar;C:\Users\gigam\.m2\repository\org\mozilla\rhino\1.7.7.2\rhino-1.7.7.2.jar;C:\Users\gigam\.m2\repository\com\sun\mail\mailapi\1.6.2\mailapi-1.6.2.jar;C:\Users\gigam\.m2\repository\joda-time\joda-time\2.10.5\joda-time-2.10.5.jar;C:\Users\gigam\.m2\repository\com\googlecode\libphonenumber\libphonenumber\8.11.1\libphonenumber-8.11.1.jar;C:\Users\gigam\.m2\repository\net\sf\jopt-simple\jopt-simple\5.0.4\jopt-simple-5.0.4.jar;C:\Users\gigam\.m2\repository\com\google\guava\guava\33.2.1-jre\guava-33.2.1-jre.jar;C:\Users\gigam\.m2\repository\com\google\guava\failureaccess\1.0.2\failureaccess-1.0.2.jar;C:\Users\gigam\.m2\repository\com\google\guava\listenablefuture\9999.0-empty-to-avoid-conflict-with-guava\listenablefuture-9999.0-empty-to-avoid-conflict-with-guava.jar;C:\Users\gigam\.m2\repository\com\google\errorprone\error_prone_annotations\2.26.1\error_prone_annotations-2.26.1.jar;C:\Users\gigam\.m2\repository\com\google\j2objc\j2objc-annotations\3.0.0\j2objc-annotations-3.0.0.jar;C:\Users\gigam\.m2\repository\io\qameta\allure\allure-testng\2.29.0\allure-testng-2.29.0.jar;C:\Users\gigam\.m2\repository\io\qameta\allure\allure-java-commons\2.29.0\allure-java-commons-2.29.0.jar;C:\Users\gigam\.m2\repository\io\qameta\allure\allure-model\2.29.0\allure-model-2.29.0.jar;C:\Users\gigam\.m2\repository\io\qameta\allure\allure-test-filter\2.29.0\allure-test-filter-2.29.0.jar;C:\Users\gigam\.m2\repository\io\qameta\allure\allure-rest-assured\2.29.0\allure-rest-assured-2.29.0.jar;C:\Users\gigam\.m2\repository\io\qameta\allure\allure-attachments\2.29.0\allure-attachments-2.29.0.jar;C:\Users\gigam\.m2\repository\org\freemarker\freemarker\2.3.33\freemarker-2.3.33.jar;C:\Users\gigam\.m2\repository\org\projectlombok\lombok\1.18.40\lombok-1.18.40.jar;C:\Users\gigam\.m2\repository\org\slf4j\slf4j-api\2.0.16\slf4j-api-2.0.16.jar;C:\Users\gigam\.m2\repository\ch\qos\logback\logback-classic\1.5.12\logback-classic-1.5.12.jar;C:\Users\gigam\.m2\repository\ch\qos\logback\logback-core\1.5.12\logback-core-1.5.12.jar;C:\Users\gigam\.m2\repository\com\fasterxml\jackson\dataformat\jackson-dataformat-yaml\2.18.2\jackson-dataformat-yaml-2.18.2.jar;C:\Users\gigam\.m2\repository\org\yaml\snakeyaml\2.3\snakeyaml-2.3.jar;C:\Users\gigam\.m2\repository\com\fasterxml\jackson\core\jackson-databind\2.18.2\jackson-databind-2.18.2.jar;C:\Users\gigam\.m2\repository\com\fasterxml\jackson\core\jackson-core\2.18.2\jackson-core-2.18.2.jar;C:\Users\gigam\.m2\repository\com\fasterxml\jackson\core\jackson-annotations\2.18.2\jackson-annotations-2.18.2.jar;C:\Users\gigam\.m2\repository\com\fasterxml\jackson\datatype\jackson-datatype-jsr310\2.18.2\jackson-datatype-jsr310-2.18.2.jar;C:\Users\gigam\.m2\repository\com\github\javafaker\javafaker\1.0.2\javafaker-1.0.2.jar;C:\Users\gigam\.m2\repository\org\yaml\snakeyaml\1.23\snakeyaml-1.23-android.jar;C:\Users\gigam\.m2\repository\com\github\mifmif\generex\1.0.2\generex-1.0.2.jar;C:\Users\gigam\.m2\repository\dk\brics\automaton\automaton\1.11-8\automaton-1.11-8.jar;C:\Users\gigam\.m2\repository\org\aeonbits\owner\owner\1.0.12\owner-1.0.12.jar;C:\Users\gigam\.m2\repository\org\assertj\assertj-core\3.27.6\assertj-core-3.27.6.jar;C:\Users\gigam\.m2\repository\net\bytebuddy\byte-buddy\1.17.7\byte-buddy-1.17.7.jar;C:\Users\gigam\.m2\repository\commons-io\commons-io\2.17.0\commons-io-2.17.0.jar;C:\Users\gigam\.m2\repository\org\apache\poi\poi-ooxml\5.4.0\poi-ooxml-5.4.0.jar;C:\Users\gigam\.m2\repository\org\apache\poi\poi\5.4.0\poi-5.4.0.jar;C:\Users\gigam\.m2\repository\org\apache\commons\commons-math3\3.6.1\commons-math3-3.6.1.jar;C:\Users\gigam\.m2\repository\com\zaxxer\SparseBitSet\1.3\SparseBitSet-1.3.jar;C:\Users\gigam\.m2\repository\org\apache\poi\poi-ooxml-lite\5.4.0\poi-ooxml-lite-5.4.0.jar;C:\Users\gigam\.m2\repository\org\apache\xmlbeans\xmlbeans\5.3.0\xmlbeans-5.3.0.jar;C:\Users\gigam\.m2\repository\org\apache\commons\commons-compress\1.27.1\commons-compress-1.27.1.jar;C:\Users\gigam\.m2\repository\com\github\virtuald\curvesapi\1.08\curvesapi-1.08.jar;C:\Users\gigam\.m2\repository\org\apache\logging\log4j\log4j-api\2.24.3\log4j-api-2.24.3.jar;C:\Users\gigam\.m2\repository\org\apache\commons\commons-collections4\4.4\commons-collections4-4.4.jar;C:\Users\gigam\.m2\repository\com\auth0\java-jwt\4.4.0\java-jwt-4.4.0.jar;C:\Users\gigam\.m2\repository\org\springframework\security\spring-security-core\6.4.1\spring-security-core-6.4.1.jar;C:\Users\gigam\.m2\repository\org\springframework\security\spring-security-crypto\6.4.1\spring-security-crypto-6.4.1.jar;C:\Users\gigam\.m2\repository\org\springframework\spring-aop\6.2.0\spring-aop-6.2.0.jar;C:\Users\gigam\.m2\repository\org\springframework\spring-beans\6.2.0\spring-beans-6.2.0.jar;C:\Users\gigam\.m2\repository\org\springframework\spring-context\6.2.0\spring-context-6.2.0.jar;C:\Users\gigam\.m2\repository\org\springframework\spring-core\6.2.0\spring-core-6.2.0.jar;C:\Users\gigam\.m2\repository\org\springframework\spring-jcl\6.2.0\spring-jcl-6.2.0.jar;C:\Users\gigam\.m2\repository\org\springframework\spring-expression\6.2.0\spring-expression-6.2.0.jar;C:\Users\gigam\.m2\repository\io\micrometer\micrometer-observation\1.14.1\micrometer-observation-1.14.1.jar;C:\Users\gigam\.m2\repository\io\micrometer\micrometer-commons\1.14.1\micrometer-commons-1.14.1.jar;C:\Users\gigam\.m2\repository\org\springframework\security\spring-security-web\6.4.1\spring-security-web-6.4.1.jar;C:\Users\gigam\.m2\repository\org\springframework\spring-web\6.2.0\spring-web-6.2.0.jar;C:\Users\gigam\.m2\repository\org\springframework\security\spring-security-oauth2-core\6.4.1\spring-security-oauth2-core-6.4.1.jar;C:\Users\gigam\.m2\repository\org\springframework\security\spring-security-oauth2-client\6.4.1\spring-security-oauth2-client-6.4.1.jar;C:\Users\gigam\.m2\repository\com\nimbusds\oauth2-oidc-sdk\9.43.4\oauth2-oidc-sdk-9.43.4.jar;C:\Users\gigam\.m2\repository\com\github\stephenc\jcip\jcip-annotations\1.0-1\jcip-annotations-1.0-1.jar;C:\Users\gigam\.m2\repository\com\nimbusds\content-type\2.2\content-type-2.2.jar;C:\Users\gigam\.m2\repository\net\minidev\json-smart\2.4.10\json-smart-2.4.10.jar;C:\Users\gigam\.m2\repository\net\minidev\accessors-smart\2.4.9\accessors-smart-2.4.9.jar;C:\Users\gigam\.m2\repository\org\ow2\asm\asm\9.3\asm-9.3.jar;C:\Users\gigam\.m2\repository\com\nimbusds\lang-tag\1.7\lang-tag-1.7.jar;C:\Users\gigam\.m2\repository\com\nimbusds\nimbus-jose-jwt\9.37.3\nimbus-jose-jwt-9.37.3.jar;C:\Users\gigam\.m2\repository\org\postgresql\postgresql\42.7.4\postgresql-42.7.4.jar;C:\Users\gigam\.m2\repository\org\checkerframework\checker-qual\3.42.0\checker-qual-3.42.0.jar;C:\Users\gigam\.m2\repository\org\testcontainers\testcontainers\1.20.4\testcontainers-1.20.4.jar;C:\Users\gigam\.m2\repository\junit\junit\4.13.2\junit-4.13.2.jar;C:\Users\gigam\.m2\repository\org\hamcrest\hamcrest-core\1.3\hamcrest-core-1.3.jar;C:\Users\gigam\.m2\repository\org\rnorth\duct-tape\duct-tape\1.0.8\duct-tape-1.0.8.jar;C:\Users\gigam\.m2\repository\org\jetbrains\annotations\17.0.0\annotations-17.0.0.jar;C:\Users\gigam\.m2\repository\com\github\docker-java\docker-java-api\3.4.0\docker-java-api-3.4.0.jar;C:\Users\gigam\.m2\repository\com\github\docker-java\docker-java-transport-zerodep\3.4.0\docker-java-transport-zerodep-3.4.0.jar;C:\Users\gigam\.m2\repository\com\github\docker-java\docker-java-transport\3.4.0\docker-java-transport-3.4.0.jar;C:\Users\gigam\.m2\repository\net\java\dev\jna\jna\5.13.0\jna-5.13.0.jar;C:\Users\gigam\.m2\repository\org\testcontainers\postgresql\1.20.4\postgresql-1.20.4.jar;C:\Users\gigam\.m2\repository\org\testcontainers\jdbc\1.20.4\jdbc-1.20.4.jar;C:\Users\gigam\.m2\repository\org\testcontainers\database-commons\1.20.4\database-commons-1.20.4.jar;C:\Users\gigam\.m2\repository\com\google\apis\google-api-services-sheets\v4-rev20220927-2.0.0\google-api-services-sheets-v4-rev20220927-2.0.0.jar;C:\Users\gigam\.m2\repository\com\google\auth\google-auth-library-oauth2-http\1.19.0\google-auth-library-oauth2-http-1.19.0.jar;C:\Users\gigam\.m2\repository\com\google\auto\value\auto-value-annotations\1.10.1\auto-value-annotations-1.10.1.jar;C:\Users\gigam\.m2\repository\com\google\code\findbugs\jsr305\3.0.2\jsr305-3.0.2.jar;C:\Users\gigam\.m2\repository\com\google\auth\google-auth-library-credentials\1.19.0\google-auth-library-credentials-1.19.0.jar;C:\Users\gigam\.m2\repository\com\google\http-client\google-http-client\1.42.3\google-http-client-1.42.3.jar;C:\Users\gigam\.m2\repository\io\opencensus\opencensus-api\0.31.1\opencensus-api-0.31.1.jar;C:\Users\gigam\.m2\repository\io\grpc\grpc-context\1.27.2\grpc-context-1.27.2.jar;C:\Users\gigam\.m2\repository\io\opencensus\opencensus-contrib-http-util\0.31.1\opencensus-contrib-http-util-0.31.1.jar;C:\Users\gigam\.m2\repository\com\google\http-client\google-http-client-gson\1.43.3\google-http-client-gson-1.43.3.jar;C:\Users\gigam\.m2\repository\com\google\api-client\google-api-client\2.2.0\google-api-client-2.2.0.jar;C:\Users\gigam\.m2\repository\commons-codec\commons-codec\1.15\commons-codec-1.15.jar;C:\Users\gigam\.m2\repository\com\google\oauth-client\google-oauth-client\1.34.1\google-oauth-client-1.34.1.jar;C:\Users\gigam\.m2\repository\com\google\http-client\google-http-client-apache-v2\1.42.3\google-http-client-apache-v2-1.42.3.jar;C:\Users\gigam\.m2\repository\org\apache\httpcomponents\httpcore\4.4.16\httpcore-4.4.16.jar;C:\Users\gigam\.m2\repository\com\google\code\gson\gson\2.8.9\gson-2.8.9.jar;C:\Users\gigam\.m2\repository\org\apache\commons\commons-lang3\3.12.0\commons-lang3-3.12.0.jar;C:\Users\gigam\.m2\repository\com\microsoft\playwright\playwright\1.50.0\playwright-1.50.0.jar;C:\Users\gigam\.m2\repository\org\opentest4j\opentest4j\1.3.0\opentest4j-1.3.0.jar;C:\Users\gigam\.m2\repository\com\microsoft\playwright\driver\1.50.0\driver-1.50.0.jar;C:\Users\gigam\.m2\repository\com\microsoft\playwright\driver-bundle\1.50.0\driver-bundle-1.50.0.jar;C:\Users\gigam\.m2\repository\com\github\mwiede\jsch\0.2.20\jsch-0.2.20.jar;"/>
+    <property name="java.vm.vendor" value="Amazon.com Inc."/>
+    <property name="sun.arch.data.model" value="64"/>
+    <property name="user.variant" value=""/>
+    <property name="bot.oauth.token.url" value="https://auth.dev.faita.army/realms/cukerochka/protocol/openid-connect/token"/>
+    <property name="java.vendor.url" value="https://aws.amazon.com/corretto/"/>
+    <property name="user.timezone" value="Europe/Kiev"/>
+    <property name="bot.whatsapp.data.url" value="https://dev.cukerochka.sbs/server/api/v1/internal/storages"/>
+    <property name="java.vm.specification.version" value="21"/>
+    <property name="os.name" value="Windows 11"/>
+    <property name="sun.java.launcher" value="SUN_STANDARD"/>
+    <property name="user.country" value="UA"/>
+    <property name="bot.oauth.client.secret" value="6KP1GeiA7L3gqIL2ISvxzofb5jLsKEyr"/>
+    <property name="sun.boot.library.path" value="C:\Users\gigam\.jdks\corretto-21.0.9\bin"/>
+    <property name="sun.java.command" value="C:\Users\gigam\AppData\Local\Temp\surefire7273956746479317840\surefirebooter-20261125174220080_3.jar C:\Users\gigam\AppData\Local\Temp\surefire7273956746479317840 2026-11-25T17-42-18_945-jvmRun1 surefire-20261125174220080_1tmp surefire_0-20261125174220080_2tmp"/>
+    <property name="jdk.debug" value="release"/>
+    <property name="surefire.test.class.path" value="C:\Users\gigam\IdeaProjects\erp-auto-test\target\test-classes;C:\Users\gigam\IdeaProjects\erp-auto-test\target\classes;C:\Users\gigam\.m2\repository\org\testng\testng\7.10.2\testng-7.10.2.jar;C:\Users\gigam\.m2\repository\com\beust\jcommander\1.82\jcommander-1.82.jar;C:\Users\gigam\.m2\repository\org\webjars\jquery\3.7.1\jquery-3.7.1.jar;C:\Users\gigam\.m2\repository\io\rest-assured\rest-assured\5.5.0\rest-assured-5.5.0.jar;C:\Users\gigam\.m2\repository\org\apache\groovy\groovy\4.0.22\groovy-4.0.22.jar;C:\Users\gigam\.m2\repository\org\apache\groovy\groovy-xml\4.0.22\groovy-xml-4.0.22.jar;C:\Users\gigam\.m2\repository\org\apache\httpcomponents\httpclient\4.5.13\httpclient-4.5.13.jar;C:\Users\gigam\.m2\repository\commons-logging\commons-logging\1.2\commons-logging-1.2.jar;C:\Users\gigam\.m2\repository\org\apache\httpcomponents\httpmime\4.5.13\httpmime-4.5.13.jar;C:\Users\gigam\.m2\repository\org\hamcrest\hamcrest\2.2\hamcrest-2.2.jar;C:\Users\gigam\.m2\repository\org\ccil\cowan\tagsoup\tagsoup\1.2.1\tagsoup-1.2.1.jar;C:\Users\gigam\.m2\repository\io\rest-assured\json-path\5.5.0\json-path-5.5.0.jar;C:\Users\gigam\.m2\repository\org\apache\groovy\groovy-json\4.0.22\groovy-json-4.0.22.jar;C:\Users\gigam\.m2\repository\io\rest-assured\rest-assured-common\5.5.0\rest-assured-common-5.5.0.jar;C:\Users\gigam\.m2\repository\io\rest-assured\xml-path\5.5.0\xml-path-5.5.0.jar;C:\Users\gigam\.m2\repository\io\rest-assured\json-schema-validator\5.5.0\json-schema-validator-5.5.0.jar;C:\Users\gigam\.m2\repository\com\github\java-json-tools\json-schema-validator\2.2.14\json-schema-validator-2.2.14.jar;C:\Users\gigam\.m2\repository\com\github\java-json-tools\jackson-coreutils-equivalence\1.0\jackson-coreutils-equivalence-1.0.jar;C:\Users\gigam\.m2\repository\com\github\java-json-tools\jackson-coreutils\2.0\jackson-coreutils-2.0.jar;C:\Users\gigam\.m2\repository\com\github\java-json-tools\msg-simple\1.2\msg-simple-1.2.jar;C:\Users\gigam\.m2\repository\com\github\java-json-tools\btf\1.3\btf-1.3.jar;C:\Users\gigam\.m2\repository\com\github\java-json-tools\json-schema-core\1.2.14\json-schema-core-1.2.14.jar;C:\Users\gigam\.m2\repository\com\github\java-json-tools\uri-template\0.10\uri-template-0.10.jar;C:\Users\gigam\.m2\repository\org\mozilla\rhino\1.7.7.2\rhino-1.7.7.2.jar;C:\Users\gigam\.m2\repository\com\sun\mail\mailapi\1.6.2\mailapi-1.6.2.jar;C:\Users\gigam\.m2\repository\joda-time\joda-time\2.10.5\joda-time-2.10.5.jar;C:\Users\gigam\.m2\repository\com\googlecode\libphonenumber\libphonenumber\8.11.1\libphonenumber-8.11.1.jar;C:\Users\gigam\.m2\repository\net\sf\jopt-simple\jopt-simple\5.0.4\jopt-simple-5.0.4.jar;C:\Users\gigam\.m2\repository\com\google\guava\guava\33.2.1-jre\guava-33.2.1-jre.jar;C:\Users\gigam\.m2\repository\com\google\guava\failureaccess\1.0.2\failureaccess-1.0.2.jar;C:\Users\gigam\.m2\repository\com\google\guava\listenablefuture\9999.0-empty-to-avoid-conflict-with-guava\listenablefuture-9999.0-empty-to-avoid-conflict-with-guava.jar;C:\Users\gigam\.m2\repository\com\google\errorprone\error_prone_annotations\2.26.1\error_prone_annotations-2.26.1.jar;C:\Users\gigam\.m2\repository\com\google\j2objc\j2objc-annotations\3.0.0\j2objc-annotations-3.0.0.jar;C:\Users\gigam\.m2\repository\io\qameta\allure\allure-testng\2.29.0\allure-testng-2.29.0.jar;C:\Users\gigam\.m2\repository\io\qameta\allure\allure-java-commons\2.29.0\allure-java-commons-2.29.0.jar;C:\Users\gigam\.m2\repository\io\qameta\allure\allure-model\2.29.0\allure-model-2.29.0.jar;C:\Users\gigam\.m2\repository\io\qameta\allure\allure-test-filter\2.29.0\allure-test-filter-2.29.0.jar;C:\Users\gigam\.m2\repository\io\qameta\allure\allure-rest-assured\2.29.0\allure-rest-assured-2.29.0.jar;C:\Users\gigam\.m2\repository\io\qameta\allure\allure-attachments\2.29.0\allure-attachments-2.29.0.jar;C:\Users\gigam\.m2\repository\org\freemarker\freemarker\2.3.33\freemarker-2.3.33.jar;C:\Users\gigam\.m2\repository\org\projectlombok\lombok\1.18.40\lombok-1.18.40.jar;C:\Users\gigam\.m2\repository\org\slf4j\slf4j-api\2.0.16\slf4j-api-2.0.16.jar;C:\Users\gigam\.m2\repository\ch\qos\logback\logback-classic\1.5.12\logback-classic-1.5.12.jar;C:\Users\gigam\.m2\repository\ch\qos\logback\logback-core\1.5.12\logback-core-1.5.12.jar;C:\Users\gigam\.m2\repository\com\fasterxml\jackson\dataformat\jackson-dataformat-yaml\2.18.2\jackson-dataformat-yaml-2.18.2.jar;C:\Users\gigam\.m2\repository\org\yaml\snakeyaml\2.3\snakeyaml-2.3.jar;C:\Users\gigam\.m2\repository\com\fasterxml\jackson\core\jackson-databind\2.18.2\jackson-databind-2.18.2.jar;C:\Users\gigam\.m2\repository\com\fasterxml\jackson\core\jackson-core\2.18.2\jackson-core-2.18.2.jar;C:\Users\gigam\.m2\repository\com\fasterxml\jackson\core\jackson-annotations\2.18.2\jackson-annotations-2.18.2.jar;C:\Users\gigam\.m2\repository\com\fasterxml\jackson\datatype\jackson-datatype-jsr310\2.18.2\jackson-datatype-jsr310-2.18.2.jar;C:\Users\gigam\.m2\repository\com\github\javafaker\javafaker\1.0.2\javafaker-1.0.2.jar;C:\Users\gigam\.m2\repository\org\yaml\snakeyaml\1.23\snakeyaml-1.23-android.jar;C:\Users\gigam\.m2\repository\com\github\mifmif\generex\1.0.2\generex-1.0.2.jar;C:\Users\gigam\.m2\repository\dk\brics\automaton\automaton\1.11-8\automaton-1.11-8.jar;C:\Users\gigam\.m2\repository\org\aeonbits\owner\owner\1.0.12\owner-1.0.12.jar;C:\Users\gigam\.m2\repository\org\assertj\assertj-core\3.27.6\assertj-core-3.27.6.jar;C:\Users\gigam\.m2\repository\net\bytebuddy\byte-buddy\1.17.7\byte-buddy-1.17.7.jar;C:\Users\gigam\.m2\repository\commons-io\commons-io\2.17.0\commons-io-2.17.0.jar;C:\Users\gigam\.m2\repository\org\apache\poi\poi-ooxml\5.4.0\poi-ooxml-5.4.0.jar;C:\Users\gigam\.m2\repository\org\apache\poi\poi\5.4.0\poi-5.4.0.jar;C:\Users\gigam\.m2\repository\org\apache\commons\commons-math3\3.6.1\commons-math3-3.6.1.jar;C:\Users\gigam\.m2\repository\com\zaxxer\SparseBitSet\1.3\SparseBitSet-1.3.jar;C:\Users\gigam\.m2\repository\org\apache\poi\poi-ooxml-lite\5.4.0\poi-ooxml-lite-5.4.0.jar;C:\Users\gigam\.m2\repository\org\apache\xmlbeans\xmlbeans\5.3.0\xmlbeans-5.3.0.jar;C:\Users\gigam\.m2\repository\org\apache\commons\commons-compress\1.27.1\commons-compress-1.27.1.jar;C:\Users\gigam\.m2\repository\com\github\virtuald\curvesapi\1.08\curvesapi-1.08.jar;C:\Users\gigam\.m2\repository\org\apache\logging\log4j\log4j-api\2.24.3\log4j-api-2.24.3.jar;C:\Users\gigam\.m2\repository\org\apache\commons\commons-collections4\4.4\commons-collections4-4.4.jar;C:\Users\gigam\.m2\repository\com\auth0\java-jwt\4.4.0\java-jwt-4.4.0.jar;C:\Users\gigam\.m2\repository\org\springframework\security\spring-security-core\6.4.1\spring-security-core-6.4.1.jar;C:\Users\gigam\.m2\repository\org\springframework\security\spring-security-crypto\6.4.1\spring-security-crypto-6.4.1.jar;C:\Users\gigam\.m2\repository\org\springframework\spring-aop\6.2.0\spring-aop-6.2.0.jar;C:\Users\gigam\.m2\repository\org\springframework\spring-beans\6.2.0\spring-beans-6.2.0.jar;C:\Users\gigam\.m2\repository\org\springframework\spring-context\6.2.0\spring-context-6.2.0.jar;C:\Users\gigam\.m2\repository\org\springframework\spring-core\6.2.0\spring-core-6.2.0.jar;C:\Users\gigam\.m2\repository\org\springframework\spring-jcl\6.2.0\spring-jcl-6.2.0.jar;C:\Users\gigam\.m2\repository\org\springframework\spring-expression\6.2.0\spring-expression-6.2.0.jar;C:\Users\gigam\.m2\repository\io\micrometer\micrometer-observation\1.14.1\micrometer-observation-1.14.1.jar;C:\Users\gigam\.m2\repository\io\micrometer\micrometer-commons\1.14.1\micrometer-commons-1.14.1.jar;C:\Users\gigam\.m2\repository\org\springframework\security\spring-security-web\6.4.1\spring-security-web-6.4.1.jar;C:\Users\gigam\.m2\repository\org\springframework\spring-web\6.2.0\spring-web-6.2.0.jar;C:\Users\gigam\.m2\repository\org\springframework\security\spring-security-oauth2-core\6.4.1\spring-security-oauth2-core-6.4.1.jar;C:\Users\gigam\.m2\repository\org\springframework\security\spring-security-oauth2-client\6.4.1\spring-security-oauth2-client-6.4.1.jar;C:\Users\gigam\.m2\repository\com\nimbusds\oauth2-oidc-sdk\9.43.4\oauth2-oidc-sdk-9.43.4.jar;C:\Users\gigam\.m2\repository\com\github\stephenc\jcip\jcip-annotations\1.0-1\jcip-annotations-1.0-1.jar;C:\Users\gigam\.m2\repository\com\nimbusds\content-type\2.2\content-type-2.2.jar;C:\Users\gigam\.m2\repository\net\minidev\json-smart\2.4.10\json-smart-2.4.10.jar;C:\Users\gigam\.m2\repository\net\minidev\accessors-smart\2.4.9\accessors-smart-2.4.9.jar;C:\Users\gigam\.m2\repository\org\ow2\asm\asm\9.3\asm-9.3.jar;C:\Users\gigam\.m2\repository\com\nimbusds\lang-tag\1.7\lang-tag-1.7.jar;C:\Users\gigam\.m2\repository\com\nimbusds\nimbus-jose-jwt\9.37.3\nimbus-jose-jwt-9.37.3.jar;C:\Users\gigam\.m2\repository\org\postgresql\postgresql\42.7.4\postgresql-42.7.4.jar;C:\Users\gigam\.m2\repository\org\checkerframework\checker-qual\3.42.0\checker-qual-3.42.0.jar;C:\Users\gigam\.m2\repository\org\testcontainers\testcontainers\1.20.4\testcontainers-1.20.4.jar;C:\Users\gigam\.m2\repository\junit\junit\4.13.2\junit-4.13.2.jar;C:\Users\gigam\.m2\repository\org\hamcrest\hamcrest-core\1.3\hamcrest-core-1.3.jar;C:\Users\gigam\.m2\repository\org\rnorth\duct-tape\duct-tape\1.0.8\duct-tape-1.0.8.jar;C:\Users\gigam\.m2\repository\org\jetbrains\annotations\17.0.0\annotations-17.0.0.jar;C:\Users\gigam\.m2\repository\com\github\docker-java\docker-java-api\3.4.0\docker-java-api-3.4.0.jar;C:\Users\gigam\.m2\repository\com\github\docker-java\docker-java-transport-zerodep\3.4.0\docker-java-transport-zerodep-3.4.0.jar;C:\Users\gigam\.m2\repository\com\github\docker-java\docker-java-transport\3.4.0\docker-java-transport-3.4.0.jar;C:\Users\gigam\.m2\repository\net\java\dev\jna\jna\5.13.0\jna-5.13.0.jar;C:\Users\gigam\.m2\repository\org\testcontainers\postgresql\1.20.4\postgresql-1.20.4.jar;C:\Users\gigam\.m2\repository\org\testcontainers\jdbc\1.20.4\jdbc-1.20.4.jar;C:\Users\gigam\.m2\repository\org\testcontainers\database-commons\1.20.4\database-commons-1.20.4.jar;C:\Users\gigam\.m2\repository\com\google\apis\google-api-services-sheets\v4-rev20220927-2.0.0\google-api-services-sheets-v4-rev20220927-2.0.0.jar;C:\Users\gigam\.m2\repository\com\google\auth\google-auth-library-oauth2-http\1.19.0\google-auth-library-oauth2-http-1.19.0.jar;C:\Users\gigam\.m2\repository\com\google\auto\value\auto-value-annotations\1.10.1\auto-value-annotations-1.10.1.jar;C:\Users\gigam\.m2\repository\com\google\code\findbugs\jsr305\3.0.2\jsr305-3.0.2.jar;C:\Users\gigam\.m2\repository\com\google\auth\google-auth-library-credentials\1.19.0\google-auth-library-credentials-1.19.0.jar;C:\Users\gigam\.m2\repository\com\google\http-client\google-http-client\1.42.3\google-http-client-1.42.3.jar;C:\Users\gigam\.m2\repository\io\opencensus\opencensus-api\0.31.1\opencensus-api-0.31.1.jar;C:\Users\gigam\.m2\repository\io\grpc\grpc-context\1.27.2\grpc-context-1.27.2.jar;C:\Users\gigam\.m2\repository\io\opencensus\opencensus-contrib-http-util\0.31.1\opencensus-contrib-http-util-0.31.1.jar;C:\Users\gigam\.m2\repository\com\google\http-client\google-http-client-gson\1.43.3\google-http-client-gson-1.43.3.jar;C:\Users\gigam\.m2\repository\com\google\api-client\google-api-client\2.2.0\google-api-client-2.2.0.jar;C:\Users\gigam\.m2\repository\commons-codec\commons-codec\1.15\commons-codec-1.15.jar;C:\Users\gigam\.m2\repository\com\google\oauth-client\google-oauth-client\1.34.1\google-oauth-client-1.34.1.jar;C:\Users\gigam\.m2\repository\com\google\http-client\google-http-client-apache-v2\1.42.3\google-http-client-apache-v2-1.42.3.jar;C:\Users\gigam\.m2\repository\org\apache\httpcomponents\httpcore\4.4.16\httpcore-4.4.16.jar;C:\Users\gigam\.m2\repository\com\google\code\gson\gson\2.8.9\gson-2.8.9.jar;C:\Users\gigam\.m2\repository\org\apache\commons\commons-lang3\3.12.0\commons-lang3-3.12.0.jar;C:\Users\gigam\.m2\repository\com\microsoft\playwright\playwright\1.50.0\playwright-1.50.0.jar;C:\Users\gigam\.m2\repository\org\opentest4j\opentest4j\1.3.0\opentest4j-1.3.0.jar;C:\Users\gigam\.m2\repository\com\microsoft\playwright\driver\1.50.0\driver-1.50.0.jar;C:\Users\gigam\.m2\repository\com\microsoft\playwright\driver-bundle\1.50.0\driver-bundle-1.50.0.jar;C:\Users\gigam\.m2\repository\com\github\mwiede\jsch\0.2.20\jsch-0.2.20.jar;"/>
+    <property name="sun.cpu.endian" value="little"/>
+    <property name="allure.results.directory" value="C:/Users/gigam/IdeaProjects/erp-auto-test/docs/audits/2026-11-25/resource-request-row-r1/resource-request-row-dev-20261125-r2/allure-results"/>
+    <property name="user.home" value="C:\Users\gigam"/>
+    <property name="user.language" value="uk"/>
+    <property name="sun.stderr.encoding" value="UTF-8"/>
+    <property name="java.specification.vendor" value="Oracle Corporation"/>
+    <property name="java.version.date" value="2025-10-21"/>
+    <property name="java.home" value="C:\Users\gigam\.jdks\corretto-21.0.9"/>
+    <property name="suite.artifact.sweep" value="false"/>
+    <property name="file.separator" value="\"/>
+    <property name="basedir" value="C:\Users\gigam\IdeaProjects\erp-auto-test"/>
+    <property name="java.vm.compressedOopsMode" value="Zero based"/>
+    <property name="sun.stdout.encoding" value="UTF-8"/>
+    <property name="line.separator" value="&#10;"/>
+    <property name="bot.oauth.client.id" value="inventory-bot"/>
+    <property name="java.vm.specification.vendor" value="Oracle Corporation"/>
+    <property name="java.specification.name" value="Java Platform API Specification"/>
+    <property name="surefire.real.class.path" value="C:\Users\gigam\AppData\Local\Temp\surefire7273956746479317840\surefirebooter-20261125174220080_3.jar"/>
+    <property name="user.script" value=""/>
+    <property name="sun.management.compiler" value="HotSpot 64-Bit Tiered Compilers"/>
+    <property name="java.runtime.version" value="21.0.9+10-LTS"/>
+    <property name="user.name" value="gigam"/>
+    <property name="stdout.encoding" value="UTF-8"/>
+    <property name="path.separator" value=";"/>
+    <property name="os.version" value="10.0"/>
+    <property name="java.runtime.name" value="OpenJDK Runtime Environment"/>
+    <property name="file.encoding" value="UTF-8"/>
+    <property name="project.build.sourceEncoding" value="UTF-8"/>
+    <property name="java.vm.name" value="OpenJDK 64-Bit Server VM"/>
+    <property name="use.database" value="false"/>
+    <property name="java.vendor.version" value="Corretto-21.0.9.10.1"/>
+    <property name="localRepository" value="C:\Users\gigam\.m2\repository"/>
+    <property name="java.vendor.url.bug" value="https://github.com/corretto/corretto-21/issues/"/>
+    <property name="java.io.tmpdir" value="C:\Users\gigam\AppData\Local\Temp\"/>
+    <property name="java.version" value="21.0.9"/>
+    <property name="user.dir" value="C:\Users\gigam\IdeaProjects\erp-auto-test"/>
+    <property name="os.arch" value="amd64"/>
+    <property name="groups" value="resource-request-row"/>
+    <property name="java.vm.specification.name" value="Java Virtual Machine Specification"/>
+    <property name="env" value="dev"/>
+    <property name="sun.os.patch.level" value=""/>
+    <property name="console.encoding" value="UTF-8"/>
+    <property name="native.encoding" value="Cp1251"/>
+    <property name="java.library.path" value="C:\Users\gigam\.jdks\corretto-21.0.9\bin;C:\WINDOWS\Sun\Java\bin;C:\WINDOWS\system32;C:\WINDOWS;C:/Users/gigam/.jdks/corretto-21.0.9/bin;C:\Program Files\WindowsApps\OpenAI.CodexPrimaryRuntime.v26-1123-915-0_26.1123.915.0_x64__3k8sg7r9htsxt\dependencies\native\powershell;C:\Users\gigam\.codex\tmp\arg0-windows\codex-arg04Ph069;C:\Program Files\WindowsApps\OpenAI.CodexPrimaryRuntime.v26-1123-915-0_26.1123.915.0_x64__3k8sg7r9htsxt\dependencies\native\powershell;C:\Program Files\WindowsApps\OpenAI.CodexPrimaryRuntime.v26-1123-915-0_26.1123.915.0_x64__3k8sg7r9htsxt\dependencies\native\libheif\libheif\bin;C:\Program Files\WindowsApps\OpenAI.CodexPrimaryRuntime.v26-1123-915-0_26.1123.915.0_x64__3k8sg7r9htsxt\dependencies\native\jxrlib\jxrlib\bin;C:\Program Files\WindowsApps\OpenAI.CodexPrimaryRuntime.v26-1123-915-0_26.1123.915.0_x64__3k8sg7r9htsxt\dependencies\native\poppler\Library\bin;C:\Program Files\WindowsApps\OpenAI.CodexPrimaryRuntime.v26-1123-915-0_26.1123.915.0_x64__3k8sg7r9htsxt\dependencies\native\tectonic;C:\Program Files\WindowsApps\OpenAI.CodexPrimaryRuntime.v26-1123-915-0_26.1123.915.0_x64__3k8sg7r9htsxt\dependencies\bin\override;C:\Python314\Scripts\;C:\Python314\;C:\WINDOWS\system32;C:\WINDOWS;C:\WINDOWS\System32\Wbem;C:\WINDOWS\System32\WindowsPowerShell\v1.0\;C:\WINDOWS\System32\OpenSSH\;C:\Program Files\Git\cmd;C:\Program Files\WireGuard\;C:\Program Files\Docker\Docker\resources\bin;C:\Program Files\nodejs\;C:\ProgramData\chocolatey\bin;C:\Program Files\PuTTY\;C:\Users\gigam\.jdks\openjdk-25.0.1\bin;C:\Program Files\JetBrains\IntelliJ IDEA 2025.3\plugins\maven\lib\maven3\bin;C:\Program Files\GitHub CLI\;c:\Users\gigam\AppData\Local\Programs\cursor\resources\app\codeBin;C:\Users\gigam\AppData\Local\Microsoft\WindowsApps;C:\Program Files\JetBrains\IntelliJ IDEA 2025.3\bin;C:\Users\gigam\AppData\Roaming\npm;C:\Program Files\WindowsApps\OpenAI.CodexPrimaryRuntime.v26-1123-915-0_26.1123.915.0_x64__3k8sg7r9htsxt\dependencies\bin\fallback;C:\Program Files\WindowsApps\OpenAI.CodexPrimaryRuntime.v26-1123-915-0_26.1123.915.0_x64__3k8sg7r9htsxt\dependencies\node\bin;C:\Program Files\WindowsApps\OpenAI.CodexPrimaryRuntime.v26-1123-915-0_26.1123.915.0_x64__3k8sg7r9htsxt\dependencies\native\git\cmd;C:\Program Files\WindowsApps\OpenAI.Codex_26.1120.6357.0_x64__2p2nqsd0c76g0\app\resources;."/>
+    <property name="suite" value="entity-change-requests"/>
+    <property name="java.vm.info" value="mixed mode, sharing"/>
+    <property name="stderr.encoding" value="UTF-8"/>
+    <property name="java.vendor" value="Amazon.com Inc."/>
+    <property name="java.vm.version" value="21.0.9+10-LTS"/>
+    <property name="sun.io.unicode.encoding" value="UnicodeLittle"/>
+    <property name="java.class.version" value="65.0"/>
+  </properties>
+  <testcase name="resourceComparisonAndRejection" classname="com.erp.tests.ui.EntityChangeRequestUiTest" time="32.626">
+    <system-out><![CDATA[17:42:37.811 [main] INFO  com.erp.utils.config.ConfigProvider - Loading configuration for environment: dev
+17:42:37.884 [main] INFO  com.erp.utils.config.DotEnvLoader - Loaded 5 entries from C:\Users\gigam\IdeaProjects\erp-auto-test\.env.dev
+17:42:38.369 [main] INFO  com.erp.utils.config.ConfigProvider - ✅ Configuration loaded successfully
+17:42:38.485 [main] INFO  com.erp.utils.config.ConfigProvider - Base URL (frontend): https://dev.cukerochka.sbs
+17:42:38.488 [main] INFO  com.erp.utils.config.ConfigProvider - Backend URL (API): https://dev.cukerochka.sbs/server
+17:42:38.489 [main] INFO  com.erp.utils.config.ConfigProvider - Keycloak URL: http://localhost:8090
+17:42:38.492 [main] INFO  com.erp.utils.config.ConfigProvider - Auth Username: vector
+17:42:38.495 [main] INFO  com.erp.utils.config.ConfigProvider - Bot OAuth: tokenUrl=https://auth.dev.faita.army/realms/cukerochka/protocol/openid-connect/token, clientId=inventory-bot, secretConfigured=true
+17:42:38.497 [main] INFO  com.erp.listeners.TcmReportListener - TCM reporting is disabled
+17:42:38.643 [main] INFO  com.erp.tests.BaseTest - 🚀 Starting test suite setup...
+17:42:38.646 [main] INFO  com.erp.tests.BaseTest - 📋 Running with profile: dev
+17:42:38.647 [main] INFO  com.erp.tests.BaseTest - 📝 Running WITHOUT Testcontainers (using config from properties)
+17:42:38.651 [main] INFO  com.erp.tests.BaseTest - 🌐 Backend URL (API + login): https://dev.cukerochka.sbs/server
+17:42:38.654 [main] INFO  com.erp.tests.BaseTest - 🖥️  Frontend URL (UI): https://dev.cukerochka.sbs
+17:42:38.681 [main] INFO  com.erp.utils.auth.AuthService - 🔐 AuthService initialized
+17:42:56.769 [main] INFO  c.e.u.auth.PlaywrightSessionProvider - 🎭 Playwright browser initialized (headless Chromium), backend=https://dev.cukerochka.sbs/server
+17:42:56.777 [main] INFO  com.erp.utils.auth.AuthService - 🎭 PlaywrightSessionProvider registered in AuthService
+Standard Commons Logging discovery in action with spring-jcl: please remove commons-logging.jar from classpath in order to avoid potential conflicts
+2026-11-25T15:43:00.303636100Z main ERROR Log4j API could not find a logging provider.
+17:43:02.665 [main] INFO  com.erp.tests.BaseTest - 🎭 Playwright session auth enabled — skipping Keycloak token grant
+17:43:03.285 [main] INFO  com.erp.tests.BaseTest - ✅ RestAssured configured
+17:43:04.014 [main] INFO  com.erp.tests.BaseTest - ✅ Test suite setup completed
+17:43:05.307 [main] INFO  com.erp.tests.BaseTest - 📦 Setting up test class: EntityChangeRequestUiTest
+17:43:05.308 [main] INFO  com.erp.tests.BaseTest - Initializing Base Test Context for: EntityChangeRequestUiTest
+17:43:05.311 [main] INFO  com.erp.tests.ui.BaseUITest - Setting up UI test context for: EntityChangeRequestUiTest
+17:43:05.504 [main] INFO  com.erp.tests.ui.BaseUITest - BrowserContext created for: EntityChangeRequestUiTest
+17:43:05.653 [main] INFO  com.erp.tests.BaseTest - ▶️  Starting test method
+17:43:10.789 [main] INFO  com.erp.api.clients.ApiExecutor - 🔐 Authenticating and caching session for: ADMIN (vector)
+17:43:10.791 [main] INFO  com.erp.utils.auth.AuthService - 🍪 Requesting new session for user: vector
+17:43:10.792 [main] INFO  com.erp.utils.auth.AuthService - 🎭 Delegating login to Playwright (headless browser) for user: vector
+17:43:10.793 [main] INFO  c.e.u.auth.PlaywrightSessionProvider - 🎭 Starting browser-based OAuth2 login for user: vector
+17:43:25.047 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/users/me
+17:43:25.323 [main] INFO  c.e.u.auth.PlaywrightSessionProvider - ✅ Session verified via /api/v1/users/me for user: vector
+17:43:25.325 [main] INFO  c.e.u.auth.PlaywrightSessionProvider - ✅ Browser session acquired for user: vector (JSESSIONID: 39A7B127...)
+17:43:27.032 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - POST https://dev.cukerochka.sbs/server/api/v1/storages
+17:43:30.592 [main] INFO  com.erp.fixtures.BaseFixture - ✅ Create storage successful (Status: 200)
+17:43:33.720 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - POST https://dev.cukerochka.sbs/server/api/v1/storages
+17:43:33.859 [main] INFO  com.erp.fixtures.BaseFixture - ✅ Create storage successful (Status: 200)
+17:43:34.402 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/measurement-unit
+17:43:34.645 [main] INFO  com.erp.fixtures.BaseFixture - ✅ Measurement units ready. Total: 19
+17:43:35.152 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/resources/categories
+17:43:35.790 [main] INFO  com.erp.fixtures.BaseFixture - ✅ Resource category ready. Using categoryId: 1
+17:43:36.363 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - POST https://dev.cukerochka.sbs/server/api/v1/resources
+17:43:36.368 [main] INFO  com.erp.fixtures.BaseFixture - ✅ Create isolated resource ecr-2512588d-r0 successful (Status: 200)
+17:43:36.946 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - POST https://dev.cukerochka.sbs/server/api/v1/resources
+17:43:36.954 [main] INFO  com.erp.fixtures.BaseFixture - ✅ Create isolated resource ecr-2512588d-r1 successful (Status: 200)
+17:43:37.169 [main] INFO  c.erp.listeners.TestCaseIdListener - 🏷️  Test Case ID: TC-ECR-RES-UI-001
+17:43:38.582 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - POST https://dev.cukerochka.sbs/server/api/v1/resource-change-requests
+17:43:40.086 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/resource-change-requests/27
+17:44:01.412 [main] INFO  com.erp.pages.BasePage - Navigating to [Деталі запиту]: https://dev.cukerochka.sbs/resource-requests/27
+17:44:03.745 [main] INFO  c.e.utils.helpers.AllureScreenshots - Screenshot attached to Allure test case: TC-ECR-RES-UI-001 — автор, причина та порівняння
+17:44:04.691 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/resource-change-requests/27
+17:44:04.957 [main] INFO  c.e.utils.helpers.AllureScreenshots - Screenshot attached to Allure test case: TC-ECR-RES-UI-001 — порожня причина не завершує запит
+17:44:07.838 [main] INFO  c.e.utils.helpers.AllureScreenshots - Screenshot attached to Allure test case: TC-ECR-RES-UI-001 — рішення після reload
+17:44:08.292 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/resource-change-requests/27
+17:44:08.843 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/resources/12280
+17:44:09.393 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/resources/12281
+17:44:09.400 [main] INFO  com.erp.fixtures.BaseFixture - ✅ Get resource by id 12281 successful (Status: 200)
+17:44:09.618 [main] INFO  c.e.utils.helpers.AllureScreenshots - Screenshot attached to Allure test case: TC-ECR-RES-UI-001 - final state
+]]></system-out>
+  </testcase>
+  <testcase name="resourceClosedRequestWholeRowOpensDetails[CANCELLED](1)" classname="com.erp.tests.ui.ResourceRequestRowUiTest" time="27.386">
+    <system-out><![CDATA[17:44:10.111 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/resource-change-requests/27
+17:44:10.638 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/resources/12280
+17:44:11.173 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - DELETE https://dev.cukerochka.sbs/server/api/v1/resources/12280
+17:44:11.619 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/resources/12280
+17:44:11.624 [main] INFO  com.erp.fixtures.BaseFixture - ✅ Get resource by id 12280 successful (Status: 200)
+17:44:12.064 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/resources/12281
+17:44:12.619 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - DELETE https://dev.cukerochka.sbs/server/api/v1/resources/12281
+17:44:13.073 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/resources/12281
+17:44:13.079 [main] INFO  com.erp.fixtures.BaseFixture - ✅ Get resource by id 12281 successful (Status: 200)
+17:44:13.837 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/storages/10390/inventory?size=1000&size=500&page=0
+17:44:13.842 [main] INFO  com.erp.fixtures.BaseFixture - ✅ GET storage inventory successful (Status: 200)
+17:44:15.737 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - DELETE https://dev.cukerochka.sbs/server/api/v1/storages/10390
+17:44:16.271 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/storages/10390
+17:44:16.277 [main] INFO  com.erp.fixtures.BaseFixture - ✅ Get storage by id 10390 successful (Status: 200)
+17:44:16.876 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/storages/10389/inventory?size=1000&size=500&page=0
+17:44:16.881 [main] INFO  com.erp.fixtures.BaseFixture - ✅ GET storage inventory successful (Status: 200)
+17:44:17.478 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - DELETE https://dev.cukerochka.sbs/server/api/v1/storages/10389
+17:44:18.014 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/storages/10389
+17:44:18.019 [main] INFO  com.erp.fixtures.BaseFixture - ✅ Get storage by id 10389 successful (Status: 200)
+17:44:18.098 [main] INFO  com.erp.tests.BaseTest - 🧹 Cleaning up after test method
+17:44:18.099 [main] INFO  com.erp.tests.BaseTest - ✅ Test method completed
+17:44:18.120 [main] INFO  com.erp.tests.ui.BaseUITest - BrowserContext closed for: EntityChangeRequestUiTest
+17:44:18.120 [main] INFO  com.erp.tests.BaseTest - 🧹 Cleaning up test class: EntityChangeRequestUiTest
+17:44:18.127 [main] INFO  com.erp.tests.BaseTest - 📦 Setting up test class: ResourceRequestRowUiTest
+17:44:18.127 [main] INFO  com.erp.tests.BaseTest - Initializing Base Test Context for: ResourceRequestRowUiTest
+17:44:18.127 [main] INFO  com.erp.tests.ui.BaseUITest - Setting up UI test context for: ResourceRequestRowUiTest
+17:44:18.138 [main] INFO  com.erp.tests.ui.BaseUITest - BrowserContext created for: ResourceRequestRowUiTest
+17:44:18.147 [main] INFO  com.erp.tests.BaseTest - ▶️  Starting test method
+17:44:18.342 [main] INFO  com.erp.api.clients.ApiExecutor - 🔐 Authenticating and caching session for: ADMIN (vector)
+17:44:19.318 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/users/me
+17:44:20.666 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - POST https://dev.cukerochka.sbs/server/api/v1/storages
+17:44:20.712 [main] INFO  com.erp.fixtures.BaseFixture - ✅ Create storage successful (Status: 200)
+17:44:21.452 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - POST https://dev.cukerochka.sbs/server/api/v1/storages
+17:44:21.503 [main] INFO  com.erp.fixtures.BaseFixture - ✅ Create storage successful (Status: 200)
+17:44:22.409 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/measurement-unit
+17:44:22.485 [main] INFO  com.erp.fixtures.BaseFixture - ✅ Measurement units ready. Total: 19
+17:44:23.092 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/resources/categories
+17:44:23.501 [main] INFO  com.erp.fixtures.BaseFixture - ✅ Resource category ready. Using categoryId: 1
+17:44:24.289 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - POST https://dev.cukerochka.sbs/server/api/v1/resources
+17:44:24.294 [main] INFO  com.erp.fixtures.BaseFixture - ✅ Create isolated resource ecr-9f9862fc-r0 successful (Status: 200)
+17:44:24.912 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - POST https://dev.cukerochka.sbs/server/api/v1/resources
+17:44:24.916 [main] INFO  com.erp.fixtures.BaseFixture - ✅ Create isolated resource ecr-9f9862fc-r1 successful (Status: 200)
+17:44:25.992 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/users/me
+17:44:45.710 [main] INFO  c.erp.listeners.TestCaseIdListener - 🏷️  Test Case ID: TC-ECR-RES-UI-003
+17:44:46.256 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - POST https://dev.cukerochka.sbs/server/api/v1/resource-change-requests
+17:44:47.737 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - PUT https://dev.cukerochka.sbs/server/api/v1/resource-change-requests/28/cancel
+17:44:48.198 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/resource-change-requests/28
+17:44:48.676 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/resource-change-requests/28
+17:44:49.171 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/resources/12282
+17:44:49.190 [main] ERROR io.qameta.allure.util.NamingUtils - Could not find parameter closed
+17:44:49.193 [main] INFO  com.erp.pages.BasePage - Navigating to [Запити на ресурси]: https://dev.cukerochka.sbs/resource-requests?tab=closed
+17:44:52.095 [main] INFO  c.e.utils.helpers.AllureScreenshots - Screenshot attached to Allure test case: TC-ECR-RES-UI-003 — рядок перед кліками #28
+17:44:52.096 [main] ERROR io.qameta.allure.util.NamingUtils - Could not find parameter column
+17:44:52.096 [main] ERROR io.qameta.allure.util.NamingUtils - Could not find parameter id
+17:44:52.097 [main] ERROR io.qameta.allure.util.NamingUtils - Could not find parameter padding
+17:44:53.275 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/resource-change-requests/28
+17:44:53.580 [main] INFO  c.e.utils.helpers.AllureScreenshots - Screenshot attached to Allure test case: TC-ECR-RES-UI-003 — перегляд після кліку комірки 0 #28
+17:44:54.118 [main] ERROR io.qameta.allure.util.NamingUtils - Could not find parameter column
+17:44:54.119 [main] ERROR io.qameta.allure.util.NamingUtils - Could not find parameter id
+17:44:54.119 [main] ERROR io.qameta.allure.util.NamingUtils - Could not find parameter padding
+17:44:54.923 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/resource-change-requests/28
+17:44:55.193 [main] INFO  c.e.utils.helpers.AllureScreenshots - Screenshot attached to Allure test case: TC-ECR-RES-UI-003 — перегляд після кліку комірки 1 #28
+17:44:55.672 [main] ERROR io.qameta.allure.util.NamingUtils - Could not find parameter column
+17:44:55.673 [main] ERROR io.qameta.allure.util.NamingUtils - Could not find parameter id
+17:44:55.673 [main] ERROR io.qameta.allure.util.NamingUtils - Could not find parameter padding
+17:44:56.511 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/resource-change-requests/28
+17:44:56.838 [main] INFO  c.e.utils.helpers.AllureScreenshots - Screenshot attached to Allure test case: TC-ECR-RES-UI-003 — перегляд після кліку комірки 2 #28
+17:44:57.333 [main] ERROR io.qameta.allure.util.NamingUtils - Could not find parameter column
+17:44:57.333 [main] ERROR io.qameta.allure.util.NamingUtils - Could not find parameter id
+17:44:57.333 [main] ERROR io.qameta.allure.util.NamingUtils - Could not find parameter padding
+17:44:58.086 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/resource-change-requests/28
+17:44:58.396 [main] INFO  c.e.utils.helpers.AllureScreenshots - Screenshot attached to Allure test case: TC-ECR-RES-UI-003 — перегляд після кліку комірки 3 #28
+17:44:58.901 [main] ERROR io.qameta.allure.util.NamingUtils - Could not find parameter column
+17:44:58.902 [main] ERROR io.qameta.allure.util.NamingUtils - Could not find parameter id
+17:44:58.902 [main] ERROR io.qameta.allure.util.NamingUtils - Could not find parameter padding
+17:44:59.837 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/resource-change-requests/28
+17:45:00.110 [main] INFO  c.e.utils.helpers.AllureScreenshots - Screenshot attached to Allure test case: TC-ECR-RES-UI-003 — перегляд після кліку комірки 4 #28
+17:45:00.665 [main] ERROR io.qameta.allure.util.NamingUtils - Could not find parameter column
+17:45:00.665 [main] ERROR io.qameta.allure.util.NamingUtils - Could not find parameter id
+17:45:00.665 [main] ERROR io.qameta.allure.util.NamingUtils - Could not find parameter padding
+17:45:01.438 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/resource-change-requests/28
+17:45:01.814 [main] INFO  c.e.utils.helpers.AllureScreenshots - Screenshot attached to Allure test case: TC-ECR-RES-UI-003 — перегляд після кліку комірки 5 #28
+17:45:02.384 [main] ERROR io.qameta.allure.util.NamingUtils - Could not find parameter column
+17:45:02.384 [main] ERROR io.qameta.allure.util.NamingUtils - Could not find parameter id
+17:45:02.385 [main] ERROR io.qameta.allure.util.NamingUtils - Could not find parameter padding
+17:45:03.165 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/resource-change-requests/28
+17:45:03.475 [main] INFO  c.e.utils.helpers.AllureScreenshots - Screenshot attached to Allure test case: TC-ECR-RES-UI-003 — перегляд після кліку комірки 6 #28
+17:45:04.077 [main] ERROR io.qameta.allure.util.NamingUtils - Could not find parameter column
+17:45:04.077 [main] ERROR io.qameta.allure.util.NamingUtils - Could not find parameter id
+17:45:04.079 [main] ERROR io.qameta.allure.util.NamingUtils - Could not find parameter padding
+17:45:05.014 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/resource-change-requests/28
+17:45:05.351 [main] INFO  c.e.utils.helpers.AllureScreenshots - Screenshot attached to Allure test case: TC-ECR-RES-UI-003 — перегляд після кліку комірки 7 #28
+17:45:05.896 [main] ERROR io.qameta.allure.util.NamingUtils - Could not find parameter column
+17:45:05.897 [main] ERROR io.qameta.allure.util.NamingUtils - Could not find parameter id
+17:45:05.898 [main] ERROR io.qameta.allure.util.NamingUtils - Could not find parameter padding
+17:45:06.777 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/resource-change-requests/28
+17:45:07.145 [main] INFO  c.e.utils.helpers.AllureScreenshots - Screenshot attached to Allure test case: TC-ECR-RES-UI-003 — padding комірки 0 #28
+17:45:07.720 [main] ERROR io.qameta.allure.util.NamingUtils - Could not find parameter column
+17:45:07.722 [main] ERROR io.qameta.allure.util.NamingUtils - Could not find parameter id
+17:45:07.722 [main] ERROR io.qameta.allure.util.NamingUtils - Could not find parameter padding
+17:45:08.461 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/resource-change-requests/28
+17:45:08.750 [main] INFO  c.e.utils.helpers.AllureScreenshots - Screenshot attached to Allure test case: TC-ECR-RES-UI-003 — padding комірки 2 #28
+17:45:09.250 [main] ERROR io.qameta.allure.util.NamingUtils - Could not find parameter column
+17:45:09.251 [main] ERROR io.qameta.allure.util.NamingUtils - Could not find parameter id
+17:45:09.251 [main] ERROR io.qameta.allure.util.NamingUtils - Could not find parameter padding
+17:45:10.061 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/resource-change-requests/28
+17:45:10.351 [main] INFO  c.e.utils.helpers.AllureScreenshots - Screenshot attached to Allure test case: TC-ECR-RES-UI-003 — padding комірки 7 #28
+17:45:11.290 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/resource-change-requests/28
+17:45:11.836 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/resources/12282
+17:45:12.256 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/resources/12283
+17:45:12.260 [main] INFO  com.erp.fixtures.BaseFixture - ✅ Get resource by id 12283 successful (Status: 200)
+17:45:13.078 [main] INFO  c.e.utils.helpers.AllureScreenshots - Screenshot attached to Allure test case: TC-ECR-RES-UI-003 - final state
+]]></system-out>
+  </testcase>
+  <testcase name="resourceClosedRequestWholeRowOpensDetails[REJECTED](2)" classname="com.erp.tests.ui.ResourceRequestRowUiTest" time="29.09">
+    <system-out><![CDATA[17:45:13.518 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/resource-change-requests/28
+17:45:13.997 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/resources/12282
+17:45:14.496 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - DELETE https://dev.cukerochka.sbs/server/api/v1/resources/12282
+17:45:14.894 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/resources/12282
+17:45:14.900 [main] INFO  com.erp.fixtures.BaseFixture - ✅ Get resource by id 12282 successful (Status: 200)
+17:45:15.296 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/resources/12283
+17:45:15.793 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - DELETE https://dev.cukerochka.sbs/server/api/v1/resources/12283
+17:45:16.223 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/resources/12283
+17:45:16.228 [main] INFO  com.erp.fixtures.BaseFixture - ✅ Get resource by id 12283 successful (Status: 200)
+17:45:16.626 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/storages/10392/inventory?size=1000&size=500&page=0
+17:45:16.630 [main] INFO  com.erp.fixtures.BaseFixture - ✅ GET storage inventory successful (Status: 200)
+17:45:17.083 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - DELETE https://dev.cukerochka.sbs/server/api/v1/storages/10392
+17:45:17.474 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/storages/10392
+17:45:17.479 [main] INFO  com.erp.fixtures.BaseFixture - ✅ Get storage by id 10392 successful (Status: 200)
+17:45:17.919 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/storages/10391/inventory?size=1000&size=500&page=0
+17:45:17.929 [main] INFO  com.erp.fixtures.BaseFixture - ✅ GET storage inventory successful (Status: 200)
+17:45:18.405 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - DELETE https://dev.cukerochka.sbs/server/api/v1/storages/10391
+17:45:18.816 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/storages/10391
+17:45:18.820 [main] INFO  com.erp.fixtures.BaseFixture - ✅ Get storage by id 10391 successful (Status: 200)
+17:45:18.855 [main] INFO  com.erp.tests.BaseTest - 🧹 Cleaning up after test method
+17:45:18.856 [main] INFO  com.erp.tests.BaseTest - ✅ Test method completed
+17:45:18.860 [main] INFO  com.erp.tests.BaseTest - ▶️  Starting test method
+17:45:19.466 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - POST https://dev.cukerochka.sbs/server/api/v1/storages
+17:45:19.531 [main] INFO  com.erp.fixtures.BaseFixture - ✅ Create storage successful (Status: 200)
+17:45:20.006 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - POST https://dev.cukerochka.sbs/server/api/v1/storages
+17:45:20.045 [main] INFO  com.erp.fixtures.BaseFixture - ✅ Create storage successful (Status: 200)
+17:45:20.451 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/measurement-unit
+17:45:20.517 [main] INFO  com.erp.fixtures.BaseFixture - ✅ Measurement units ready. Total: 19
+17:45:20.957 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/resources/categories
+17:45:21.236 [main] INFO  com.erp.fixtures.BaseFixture - ✅ Resource category ready. Using categoryId: 1
+17:45:21.710 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - POST https://dev.cukerochka.sbs/server/api/v1/resources
+17:45:21.716 [main] INFO  com.erp.fixtures.BaseFixture - ✅ Create isolated resource ecr-104a092c-r0 successful (Status: 200)
+17:45:22.165 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - POST https://dev.cukerochka.sbs/server/api/v1/resources
+17:45:22.169 [main] INFO  com.erp.fixtures.BaseFixture - ✅ Create isolated resource ecr-104a092c-r1 successful (Status: 200)
+17:45:22.851 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/users/me
+17:45:40.619 [main] INFO  c.erp.listeners.TestCaseIdListener - 🏷️  Test Case ID: TC-ECR-RES-UI-003
+17:45:41.193 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - POST https://dev.cukerochka.sbs/server/api/v1/resource-change-requests
+17:45:42.302 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - POST https://dev.cukerochka.sbs/server/api/v1/resource-change-requests/29/reject
+17:45:42.828 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/resource-change-requests/29
+17:45:43.549 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/resource-change-requests/29
+17:45:44.115 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/resources/12284
+17:45:44.125 [main] ERROR io.qameta.allure.util.NamingUtils - Could not find parameter closed
+17:45:44.127 [main] INFO  com.erp.pages.BasePage - Navigating to [Запити на ресурси]: https://dev.cukerochka.sbs/resource-requests?tab=closed
+17:45:47.046 [main] INFO  c.e.utils.helpers.AllureScreenshots - Screenshot attached to Allure test case: TC-ECR-RES-UI-003 — рядок перед кліками #29
+17:45:47.047 [main] ERROR io.qameta.allure.util.NamingUtils - Could not find parameter column
+17:45:47.048 [main] ERROR io.qameta.allure.util.NamingUtils - Could not find parameter id
+17:45:47.048 [main] ERROR io.qameta.allure.util.NamingUtils - Could not find parameter padding
+17:45:48.152 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/resource-change-requests/29
+17:45:48.487 [main] INFO  c.e.utils.helpers.AllureScreenshots - Screenshot attached to Allure test case: TC-ECR-RES-UI-003 — перегляд після кліку комірки 0 #29
+17:45:49.157 [main] ERROR io.qameta.allure.util.NamingUtils - Could not find parameter column
+17:45:49.158 [main] ERROR io.qameta.allure.util.NamingUtils - Could not find parameter id
+17:45:49.158 [main] ERROR io.qameta.allure.util.NamingUtils - Could not find parameter padding
+17:45:50.236 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/resource-change-requests/29
+17:45:50.536 [main] INFO  c.e.utils.helpers.AllureScreenshots - Screenshot attached to Allure test case: TC-ECR-RES-UI-003 — перегляд після кліку комірки 1 #29
+17:45:51.577 [main] ERROR io.qameta.allure.util.NamingUtils - Could not find parameter column
+17:45:51.577 [main] ERROR io.qameta.allure.util.NamingUtils - Could not find parameter id
+17:45:51.578 [main] ERROR io.qameta.allure.util.NamingUtils - Could not find parameter padding
+17:45:53.228 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/resource-change-requests/29
+17:45:53.602 [main] INFO  c.e.utils.helpers.AllureScreenshots - Screenshot attached to Allure test case: TC-ECR-RES-UI-003 — перегляд після кліку комірки 2 #29
+17:45:54.212 [main] ERROR io.qameta.allure.util.NamingUtils - Could not find parameter column
+17:45:54.212 [main] ERROR io.qameta.allure.util.NamingUtils - Could not find parameter id
+17:45:54.212 [main] ERROR io.qameta.allure.util.NamingUtils - Could not find parameter padding
+17:45:54.997 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/resource-change-requests/29
+17:45:55.327 [main] INFO  c.e.utils.helpers.AllureScreenshots - Screenshot attached to Allure test case: TC-ECR-RES-UI-003 — перегляд після кліку комірки 3 #29
+17:45:55.993 [main] ERROR io.qameta.allure.util.NamingUtils - Could not find parameter column
+17:45:55.993 [main] ERROR io.qameta.allure.util.NamingUtils - Could not find parameter id
+17:45:55.994 [main] ERROR io.qameta.allure.util.NamingUtils - Could not find parameter padding
+17:45:57.417 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/resource-change-requests/29
+17:45:57.740 [main] INFO  c.e.utils.helpers.AllureScreenshots - Screenshot attached to Allure test case: TC-ECR-RES-UI-003 — перегляд після кліку комірки 4 #29
+17:45:58.304 [main] ERROR io.qameta.allure.util.NamingUtils - Could not find parameter column
+17:45:58.304 [main] ERROR io.qameta.allure.util.NamingUtils - Could not find parameter id
+17:45:58.304 [main] ERROR io.qameta.allure.util.NamingUtils - Could not find parameter padding
+17:45:59.121 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/resource-change-requests/29
+17:45:59.471 [main] INFO  c.e.utils.helpers.AllureScreenshots - Screenshot attached to Allure test case: TC-ECR-RES-UI-003 — перегляд після кліку комірки 5 #29
+17:45:59.996 [main] ERROR io.qameta.allure.util.NamingUtils - Could not find parameter column
+17:45:59.996 [main] ERROR io.qameta.allure.util.NamingUtils - Could not find parameter id
+17:45:59.996 [main] ERROR io.qameta.allure.util.NamingUtils - Could not find parameter padding
+17:46:00.688 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/resource-change-requests/29
+17:46:01.029 [main] INFO  c.e.utils.helpers.AllureScreenshots - Screenshot attached to Allure test case: TC-ECR-RES-UI-003 — перегляд після кліку комірки 6 #29
+17:46:01.646 [main] ERROR io.qameta.allure.util.NamingUtils - Could not find parameter column
+17:46:01.647 [main] ERROR io.qameta.allure.util.NamingUtils - Could not find parameter id
+17:46:01.647 [main] ERROR io.qameta.allure.util.NamingUtils - Could not find parameter padding
+17:46:02.410 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/resource-change-requests/29
+17:46:02.724 [main] INFO  c.e.utils.helpers.AllureScreenshots - Screenshot attached to Allure test case: TC-ECR-RES-UI-003 — перегляд після кліку комірки 7 #29
+17:46:03.210 [main] ERROR io.qameta.allure.util.NamingUtils - Could not find parameter column
+17:46:03.211 [main] ERROR io.qameta.allure.util.NamingUtils - Could not find parameter id
+17:46:03.211 [main] ERROR io.qameta.allure.util.NamingUtils - Could not find parameter padding
+17:46:03.936 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/resource-change-requests/29
+17:46:04.198 [main] INFO  c.e.utils.helpers.AllureScreenshots - Screenshot attached to Allure test case: TC-ECR-RES-UI-003 — padding комірки 0 #29
+17:46:04.688 [main] ERROR io.qameta.allure.util.NamingUtils - Could not find parameter column
+17:46:04.688 [main] ERROR io.qameta.allure.util.NamingUtils - Could not find parameter id
+17:46:04.689 [main] ERROR io.qameta.allure.util.NamingUtils - Could not find parameter padding
+17:46:05.442 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/resource-change-requests/29
+17:46:05.705 [main] INFO  c.e.utils.helpers.AllureScreenshots - Screenshot attached to Allure test case: TC-ECR-RES-UI-003 — padding комірки 2 #29
+17:46:06.246 [main] ERROR io.qameta.allure.util.NamingUtils - Could not find parameter column
+17:46:06.247 [main] ERROR io.qameta.allure.util.NamingUtils - Could not find parameter id
+17:46:06.247 [main] ERROR io.qameta.allure.util.NamingUtils - Could not find parameter padding
+17:46:06.933 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/resource-change-requests/29
+17:46:07.216 [main] INFO  c.e.utils.helpers.AllureScreenshots - Screenshot attached to Allure test case: TC-ECR-RES-UI-003 — padding комірки 7 #29
+17:46:08.011 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/resource-change-requests/29
+17:46:08.483 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/resources/12284
+17:46:08.900 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/resources/12285
+17:46:08.906 [main] INFO  com.erp.fixtures.BaseFixture - ✅ Get resource by id 12285 successful (Status: 200)
+17:46:09.694 [main] INFO  c.e.utils.helpers.AllureScreenshots - Screenshot attached to Allure test case: TC-ECR-RES-UI-003 - final state
+]]></system-out>
+  </testcase>
+  <testcase name="resourceClosedRequestWholeRowOpensDetails[APPLIED](3)" classname="com.erp.tests.ui.ResourceRequestRowUiTest" time="30.826">
+    <system-out><![CDATA[17:46:10.016 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/resource-change-requests/29
+17:46:10.447 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/resources/12284
+17:46:10.902 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - DELETE https://dev.cukerochka.sbs/server/api/v1/resources/12284
+17:46:11.325 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/resources/12284
+17:46:11.331 [main] INFO  com.erp.fixtures.BaseFixture - ✅ Get resource by id 12284 successful (Status: 200)
+17:46:11.738 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/resources/12285
+17:46:12.194 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - DELETE https://dev.cukerochka.sbs/server/api/v1/resources/12285
+17:46:12.619 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/resources/12285
+17:46:12.624 [main] INFO  com.erp.fixtures.BaseFixture - ✅ Get resource by id 12285 successful (Status: 200)
+17:46:13.009 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/storages/10394/inventory?size=1000&size=500&page=0
+17:46:13.014 [main] INFO  com.erp.fixtures.BaseFixture - ✅ GET storage inventory successful (Status: 200)
+17:46:13.437 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - DELETE https://dev.cukerochka.sbs/server/api/v1/storages/10394
+17:46:13.830 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/storages/10394
+17:46:13.835 [main] INFO  com.erp.fixtures.BaseFixture - ✅ Get storage by id 10394 successful (Status: 200)
+17:46:14.201 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/storages/10393/inventory?size=1000&size=500&page=0
+17:46:14.205 [main] INFO  com.erp.fixtures.BaseFixture - ✅ GET storage inventory successful (Status: 200)
+17:46:14.660 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - DELETE https://dev.cukerochka.sbs/server/api/v1/storages/10393
+17:46:15.032 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/storages/10393
+17:46:15.039 [main] INFO  com.erp.fixtures.BaseFixture - ✅ Get storage by id 10393 successful (Status: 200)
+17:46:15.078 [main] INFO  com.erp.tests.BaseTest - 🧹 Cleaning up after test method
+17:46:15.079 [main] INFO  com.erp.tests.BaseTest - ✅ Test method completed
+17:46:15.084 [main] INFO  com.erp.tests.BaseTest - ▶️  Starting test method
+17:46:15.810 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - POST https://dev.cukerochka.sbs/server/api/v1/storages
+17:46:15.857 [main] INFO  com.erp.fixtures.BaseFixture - ✅ Create storage successful (Status: 200)
+17:46:16.296 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - POST https://dev.cukerochka.sbs/server/api/v1/storages
+17:46:16.376 [main] INFO  com.erp.fixtures.BaseFixture - ✅ Create storage successful (Status: 200)
+17:46:16.802 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/measurement-unit
+17:46:16.901 [main] INFO  com.erp.fixtures.BaseFixture - ✅ Measurement units ready. Total: 19
+17:46:17.281 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/resources/categories
+17:46:17.485 [main] INFO  com.erp.fixtures.BaseFixture - ✅ Resource category ready. Using categoryId: 1
+17:46:17.858 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - POST https://dev.cukerochka.sbs/server/api/v1/resources
+17:46:17.863 [main] INFO  com.erp.fixtures.BaseFixture - ✅ Create isolated resource ecr-e52b90f7-r0 successful (Status: 200)
+17:46:18.288 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - POST https://dev.cukerochka.sbs/server/api/v1/resources
+17:46:18.293 [main] INFO  com.erp.fixtures.BaseFixture - ✅ Create isolated resource ecr-e52b90f7-r1 successful (Status: 200)
+17:46:19.025 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/users/me
+17:46:37.563 [main] INFO  c.erp.listeners.TestCaseIdListener - 🏷️  Test Case ID: TC-ECR-RES-UI-003
+17:46:37.922 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - POST https://dev.cukerochka.sbs/server/api/v1/resource-change-requests
+17:46:38.477 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - POST https://dev.cukerochka.sbs/server/api/v1/resource-change-requests/30/apply
+17:46:38.849 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/resource-change-requests/30
+17:46:39.309 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/resource-change-requests/30
+17:46:39.731 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/resources/12286
+17:46:39.737 [main] ERROR io.qameta.allure.util.NamingUtils - Could not find parameter closed
+17:46:39.739 [main] INFO  com.erp.pages.BasePage - Navigating to [Запити на ресурси]: https://dev.cukerochka.sbs/resource-requests?tab=closed
+17:46:42.575 [main] INFO  c.e.utils.helpers.AllureScreenshots - Screenshot attached to Allure test case: TC-ECR-RES-UI-003 — рядок перед кліками #30
+17:46:42.576 [main] ERROR io.qameta.allure.util.NamingUtils - Could not find parameter column
+17:46:42.576 [main] ERROR io.qameta.allure.util.NamingUtils - Could not find parameter id
+17:46:42.576 [main] ERROR io.qameta.allure.util.NamingUtils - Could not find parameter padding
+17:46:43.472 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/resource-change-requests/30
+17:46:43.788 [main] INFO  c.e.utils.helpers.AllureScreenshots - Screenshot attached to Allure test case: TC-ECR-RES-UI-003 — перегляд після кліку комірки 0 #30
+17:46:44.305 [main] ERROR io.qameta.allure.util.NamingUtils - Could not find parameter column
+17:46:44.305 [main] ERROR io.qameta.allure.util.NamingUtils - Could not find parameter id
+17:46:44.305 [main] ERROR io.qameta.allure.util.NamingUtils - Could not find parameter padding
+17:46:45.060 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/resource-change-requests/30
+17:46:45.300 [main] INFO  c.e.utils.helpers.AllureScreenshots - Screenshot attached to Allure test case: TC-ECR-RES-UI-003 — перегляд після кліку комірки 1 #30
+17:46:45.793 [main] ERROR io.qameta.allure.util.NamingUtils - Could not find parameter column
+17:46:45.794 [main] ERROR io.qameta.allure.util.NamingUtils - Could not find parameter id
+17:46:45.794 [main] ERROR io.qameta.allure.util.NamingUtils - Could not find parameter padding
+17:46:46.553 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/resource-change-requests/30
+17:46:46.822 [main] INFO  c.e.utils.helpers.AllureScreenshots - Screenshot attached to Allure test case: TC-ECR-RES-UI-003 — перегляд після кліку комірки 2 #30
+17:46:47.317 [main] ERROR io.qameta.allure.util.NamingUtils - Could not find parameter column
+17:46:47.317 [main] ERROR io.qameta.allure.util.NamingUtils - Could not find parameter id
+17:46:47.317 [main] ERROR io.qameta.allure.util.NamingUtils - Could not find parameter padding
+17:46:48.111 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/resource-change-requests/30
+17:46:48.420 [main] INFO  c.e.utils.helpers.AllureScreenshots - Screenshot attached to Allure test case: TC-ECR-RES-UI-003 — перегляд після кліку комірки 3 #30
+17:46:48.933 [main] ERROR io.qameta.allure.util.NamingUtils - Could not find parameter column
+17:46:48.933 [main] ERROR io.qameta.allure.util.NamingUtils - Could not find parameter id
+17:46:48.933 [main] ERROR io.qameta.allure.util.NamingUtils - Could not find parameter padding
+17:46:49.655 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/resource-change-requests/30
+17:46:49.948 [main] INFO  c.e.utils.helpers.AllureScreenshots - Screenshot attached to Allure test case: TC-ECR-RES-UI-003 — перегляд після кліку комірки 4 #30
+17:46:50.467 [main] ERROR io.qameta.allure.util.NamingUtils - Could not find parameter column
+17:46:50.467 [main] ERROR io.qameta.allure.util.NamingUtils - Could not find parameter id
+17:46:50.467 [main] ERROR io.qameta.allure.util.NamingUtils - Could not find parameter padding
+17:46:51.196 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/resource-change-requests/30
+17:46:51.521 [main] INFO  c.e.utils.helpers.AllureScreenshots - Screenshot attached to Allure test case: TC-ECR-RES-UI-003 — перегляд після кліку комірки 5 #30
+17:46:52.046 [main] ERROR io.qameta.allure.util.NamingUtils - Could not find parameter column
+17:46:52.046 [main] ERROR io.qameta.allure.util.NamingUtils - Could not find parameter id
+17:46:52.046 [main] ERROR io.qameta.allure.util.NamingUtils - Could not find parameter padding
+17:46:52.813 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/resource-change-requests/30
+17:46:53.101 [main] INFO  c.e.utils.helpers.AllureScreenshots - Screenshot attached to Allure test case: TC-ECR-RES-UI-003 — перегляд після кліку комірки 6 #30
+17:46:53.710 [main] ERROR io.qameta.allure.util.NamingUtils - Could not find parameter column
+17:46:53.710 [main] ERROR io.qameta.allure.util.NamingUtils - Could not find parameter id
+17:46:53.710 [main] ERROR io.qameta.allure.util.NamingUtils - Could not find parameter padding
+17:46:54.349 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/resource-change-requests/30
+17:46:54.604 [main] INFO  c.e.utils.helpers.AllureScreenshots - Screenshot attached to Allure test case: TC-ECR-RES-UI-003 — перегляд після кліку комірки 7 #30
+17:46:55.065 [main] ERROR io.qameta.allure.util.NamingUtils - Could not find parameter column
+17:46:55.065 [main] ERROR io.qameta.allure.util.NamingUtils - Could not find parameter id
+17:46:55.065 [main] ERROR io.qameta.allure.util.NamingUtils - Could not find parameter padding
+17:46:55.817 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/resource-change-requests/30
+17:46:56.058 [main] INFO  c.e.utils.helpers.AllureScreenshots - Screenshot attached to Allure test case: TC-ECR-RES-UI-003 — padding комірки 0 #30
+17:46:56.550 [main] ERROR io.qameta.allure.util.NamingUtils - Could not find parameter column
+17:46:56.550 [main] ERROR io.qameta.allure.util.NamingUtils - Could not find parameter id
+17:46:56.550 [main] ERROR io.qameta.allure.util.NamingUtils - Could not find parameter padding
+17:47:03.822 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/resource-change-requests/30
+17:47:04.073 [main] INFO  c.e.utils.helpers.AllureScreenshots - Screenshot attached to Allure test case: TC-ECR-RES-UI-003 — padding комірки 2 #30
+17:47:04.562 [main] ERROR io.qameta.allure.util.NamingUtils - Could not find parameter column
+17:47:04.562 [main] ERROR io.qameta.allure.util.NamingUtils - Could not find parameter id
+17:47:04.562 [main] ERROR io.qameta.allure.util.NamingUtils - Could not find parameter padding
+17:47:05.385 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/resource-change-requests/30
+17:47:05.683 [main] INFO  c.e.utils.helpers.AllureScreenshots - Screenshot attached to Allure test case: TC-ECR-RES-UI-003 — padding комірки 7 #30
+17:47:06.683 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/resource-change-requests/30
+17:47:07.110 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/resources/12286
+17:47:07.532 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/resources/12287
+17:47:07.536 [main] INFO  com.erp.fixtures.BaseFixture - ✅ Get resource by id 12287 successful (Status: 200)
+17:47:08.375 [main] INFO  c.e.utils.helpers.AllureScreenshots - Screenshot attached to Allure test case: TC-ECR-RES-UI-003 - final state
+]]></system-out>
+  </testcase>
+  <testcase name="resourceOpenRequestWholeRowOpensDetails[false](1)" classname="com.erp.tests.ui.ResourceRequestRowUiTest" time="22.841">
+    <system-out><![CDATA[17:47:08.773 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/resource-change-requests/30
+17:47:09.279 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/resources/12286
+17:47:09.763 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - DELETE https://dev.cukerochka.sbs/server/api/v1/resources/12286
+17:47:10.173 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/resources/12286
+17:47:10.177 [main] INFO  com.erp.fixtures.BaseFixture - ✅ Get resource by id 12286 successful (Status: 200)
+17:47:10.451 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/resources/12287
+17:47:10.931 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - DELETE https://dev.cukerochka.sbs/server/api/v1/resources/12287
+17:47:11.360 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/resources/12287
+17:47:11.365 [main] INFO  com.erp.fixtures.BaseFixture - ✅ Get resource by id 12287 successful (Status: 200)
+17:47:11.750 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/storages/10396/inventory?size=1000&size=500&page=0
+17:47:11.760 [main] INFO  com.erp.fixtures.BaseFixture - ✅ GET storage inventory successful (Status: 200)
+17:47:12.197 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - DELETE https://dev.cukerochka.sbs/server/api/v1/storages/10396
+17:47:12.662 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/storages/10396
+17:47:12.667 [main] INFO  com.erp.fixtures.BaseFixture - ✅ Get storage by id 10396 successful (Status: 200)
+17:47:13.118 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/storages/10395/inventory?size=1000&size=500&page=0
+17:47:13.121 [main] INFO  com.erp.fixtures.BaseFixture - ✅ GET storage inventory successful (Status: 200)
+17:47:13.628 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - DELETE https://dev.cukerochka.sbs/server/api/v1/storages/10395
+17:47:14.031 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/storages/10395
+17:47:14.036 [main] INFO  com.erp.fixtures.BaseFixture - ✅ Get storage by id 10395 successful (Status: 200)
+17:47:14.068 [main] INFO  com.erp.tests.BaseTest - 🧹 Cleaning up after test method
+17:47:14.068 [main] INFO  com.erp.tests.BaseTest - ✅ Test method completed
+17:47:14.082 [main] INFO  com.erp.tests.BaseTest - ▶️  Starting test method
+17:47:15.032 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - POST https://dev.cukerochka.sbs/server/api/v1/storages
+17:47:15.065 [main] INFO  com.erp.fixtures.BaseFixture - ✅ Create storage successful (Status: 200)
+17:47:15.517 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - POST https://dev.cukerochka.sbs/server/api/v1/storages
+17:47:15.548 [main] INFO  com.erp.fixtures.BaseFixture - ✅ Create storage successful (Status: 200)
+17:47:15.969 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/measurement-unit
+17:47:16.022 [main] INFO  com.erp.fixtures.BaseFixture - ✅ Measurement units ready. Total: 19
+17:47:16.438 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/resources/categories
+17:47:16.581 [main] INFO  com.erp.fixtures.BaseFixture - ✅ Resource category ready. Using categoryId: 1
+17:47:17.477 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - POST https://dev.cukerochka.sbs/server/api/v1/resources
+17:47:17.481 [main] INFO  com.erp.fixtures.BaseFixture - ✅ Create isolated resource ecr-05e99ed4-r0 successful (Status: 200)
+17:47:17.917 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - POST https://dev.cukerochka.sbs/server/api/v1/resources
+17:47:17.922 [main] INFO  com.erp.fixtures.BaseFixture - ✅ Create isolated resource ecr-05e99ed4-r1 successful (Status: 200)
+17:47:18.619 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/users/me
+17:47:35.419 [main] INFO  c.erp.listeners.TestCaseIdListener - 🏷️  Test Case ID: TC-ECR-RES-UI-002
+17:47:35.964 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - POST https://dev.cukerochka.sbs/server/api/v1/resource-change-requests
+17:47:36.647 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/resource-change-requests/31
+17:47:37.051 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/resources/12288
+17:47:37.057 [main] ERROR io.qameta.allure.util.NamingUtils - Could not find parameter closed
+17:47:37.059 [main] INFO  com.erp.pages.BasePage - Navigating to [Запити на ресурси]: https://dev.cukerochka.sbs/resource-requests?tab=open
+17:47:38.745 [main] INFO  c.e.utils.helpers.AllureScreenshots - Screenshot attached to Allure test case: TC-ECR-RES-UI-002 — рядок перед кліками #31
+17:47:38.745 [main] ERROR io.qameta.allure.util.NamingUtils - Could not find parameter column
+17:47:38.745 [main] ERROR io.qameta.allure.util.NamingUtils - Could not find parameter id
+17:47:38.745 [main] ERROR io.qameta.allure.util.NamingUtils - Could not find parameter padding
+17:47:39.783 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/resource-change-requests/31
+17:47:40.046 [main] INFO  c.e.utils.helpers.AllureScreenshots - Screenshot attached to Allure test case: TC-ECR-RES-UI-002 — перегляд після кліку комірки 0 #31
+17:47:40.526 [main] ERROR io.qameta.allure.util.NamingUtils - Could not find parameter column
+17:47:40.526 [main] ERROR io.qameta.allure.util.NamingUtils - Could not find parameter id
+17:47:40.526 [main] ERROR io.qameta.allure.util.NamingUtils - Could not find parameter padding
+17:47:41.458 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/resource-change-requests/31
+17:47:41.759 [main] INFO  c.e.utils.helpers.AllureScreenshots - Screenshot attached to Allure test case: TC-ECR-RES-UI-002 — перегляд після кліку комірки 1 #31
+17:47:42.235 [main] ERROR io.qameta.allure.util.NamingUtils - Could not find parameter column
+17:47:42.235 [main] ERROR io.qameta.allure.util.NamingUtils - Could not find parameter id
+17:47:42.235 [main] ERROR io.qameta.allure.util.NamingUtils - Could not find parameter padding
+17:47:43.186 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/resource-change-requests/31
+17:47:43.446 [main] INFO  c.e.utils.helpers.AllureScreenshots - Screenshot attached to Allure test case: TC-ECR-RES-UI-002 — перегляд після кліку комірки 2 #31
+17:47:43.925 [main] ERROR io.qameta.allure.util.NamingUtils - Could not find parameter column
+17:47:43.925 [main] ERROR io.qameta.allure.util.NamingUtils - Could not find parameter id
+17:47:43.925 [main] ERROR io.qameta.allure.util.NamingUtils - Could not find parameter padding
+17:47:44.814 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/resource-change-requests/31
+17:47:45.122 [main] INFO  c.e.utils.helpers.AllureScreenshots - Screenshot attached to Allure test case: TC-ECR-RES-UI-002 — перегляд після кліку комірки 3 #31
+17:47:45.608 [main] ERROR io.qameta.allure.util.NamingUtils - Could not find parameter column
+17:47:45.609 [main] ERROR io.qameta.allure.util.NamingUtils - Could not find parameter id
+17:47:45.609 [main] ERROR io.qameta.allure.util.NamingUtils - Could not find parameter padding
+17:47:46.510 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/resource-change-requests/31
+17:47:46.776 [main] INFO  c.e.utils.helpers.AllureScreenshots - Screenshot attached to Allure test case: TC-ECR-RES-UI-002 — перегляд після кліку комірки 4 #31
+17:47:47.284 [main] ERROR io.qameta.allure.util.NamingUtils - Could not find parameter column
+17:47:47.284 [main] ERROR io.qameta.allure.util.NamingUtils - Could not find parameter id
+17:47:47.284 [main] ERROR io.qameta.allure.util.NamingUtils - Could not find parameter padding
+17:47:48.178 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/resource-change-requests/31
+17:47:48.427 [main] INFO  c.e.utils.helpers.AllureScreenshots - Screenshot attached to Allure test case: TC-ECR-RES-UI-002 — перегляд після кліку комірки 5 #31
+17:47:48.926 [main] ERROR io.qameta.allure.util.NamingUtils - Could not find parameter column
+17:47:48.927 [main] ERROR io.qameta.allure.util.NamingUtils - Could not find parameter id
+17:47:48.927 [main] ERROR io.qameta.allure.util.NamingUtils - Could not find parameter padding
+17:47:49.910 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/resource-change-requests/31
+17:47:50.250 [main] INFO  c.e.utils.helpers.AllureScreenshots - Screenshot attached to Allure test case: TC-ECR-RES-UI-002 — перегляд після кліку комірки 6 #31
+17:47:50.761 [main] ERROR io.qameta.allure.util.NamingUtils - Could not find parameter column
+17:47:50.762 [main] ERROR io.qameta.allure.util.NamingUtils - Could not find parameter id
+17:47:50.762 [main] ERROR io.qameta.allure.util.NamingUtils - Could not find parameter padding
+17:47:51.839 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/resource-change-requests/31
+17:47:52.153 [main] INFO  c.e.utils.helpers.AllureScreenshots - Screenshot attached to Allure test case: TC-ECR-RES-UI-002 — padding комірки 0 #31
+17:47:52.670 [main] ERROR io.qameta.allure.util.NamingUtils - Could not find parameter column
+17:47:52.671 [main] ERROR io.qameta.allure.util.NamingUtils - Could not find parameter id
+17:47:52.671 [main] ERROR io.qameta.allure.util.NamingUtils - Could not find parameter padding
+17:47:53.541 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/resource-change-requests/31
+17:47:53.837 [main] INFO  c.e.utils.helpers.AllureScreenshots - Screenshot attached to Allure test case: TC-ECR-RES-UI-002 — padding комірки 2 #31
+17:47:54.350 [main] ERROR io.qameta.allure.util.NamingUtils - Could not find parameter column
+17:47:54.350 [main] ERROR io.qameta.allure.util.NamingUtils - Could not find parameter id
+17:47:54.350 [main] ERROR io.qameta.allure.util.NamingUtils - Could not find parameter padding
+17:47:55.334 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/resource-change-requests/31
+17:47:55.570 [main] INFO  c.e.utils.helpers.AllureScreenshots - Screenshot attached to Allure test case: TC-ECR-RES-UI-002 — padding комірки 6 #31
+17:47:56.527 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/resource-change-requests/31
+17:47:57.642 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/resources/12288
+17:47:58.028 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/resources/12289
+17:47:58.032 [main] INFO  com.erp.fixtures.BaseFixture - ✅ Get resource by id 12289 successful (Status: 200)
+17:47:58.247 [main] INFO  c.e.utils.helpers.AllureScreenshots - Screenshot attached to Allure test case: TC-ECR-RES-UI-002 - final state
+]]></system-out>
+  </testcase>
+  <testcase name="resourceOpenRequestWholeRowOpensDetails[true](2)" classname="com.erp.tests.ui.ResourceRequestRowUiTest" time="24.562">
+    <system-out><![CDATA[17:47:58.699 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/resource-change-requests/31
+17:47:59.140 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - PUT https://dev.cukerochka.sbs/server/api/v1/resource-change-requests/31/cancel
+17:47:59.464 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/resource-change-requests/31
+17:47:59.987 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/resources/12288
+17:48:00.349 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - DELETE https://dev.cukerochka.sbs/server/api/v1/resources/12288
+17:48:00.807 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/resources/12288
+17:48:00.813 [main] INFO  com.erp.fixtures.BaseFixture - ✅ Get resource by id 12288 successful (Status: 200)
+17:48:01.207 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/resources/12289
+17:48:01.724 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - DELETE https://dev.cukerochka.sbs/server/api/v1/resources/12289
+17:48:02.254 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/resources/12289
+17:48:02.258 [main] INFO  com.erp.fixtures.BaseFixture - ✅ Get resource by id 12289 successful (Status: 200)
+17:48:02.542 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/storages/10398/inventory?size=1000&size=500&page=0
+17:48:02.546 [main] INFO  com.erp.fixtures.BaseFixture - ✅ GET storage inventory successful (Status: 200)
+17:48:02.980 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - DELETE https://dev.cukerochka.sbs/server/api/v1/storages/10398
+17:48:03.359 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/storages/10398
+17:48:03.365 [main] INFO  com.erp.fixtures.BaseFixture - ✅ Get storage by id 10398 successful (Status: 200)
+17:48:03.699 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/storages/10397/inventory?size=1000&size=500&page=0
+17:48:03.702 [main] INFO  com.erp.fixtures.BaseFixture - ✅ GET storage inventory successful (Status: 200)
+17:48:04.014 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - DELETE https://dev.cukerochka.sbs/server/api/v1/storages/10397
+17:48:04.371 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/storages/10397
+17:48:04.376 [main] INFO  com.erp.fixtures.BaseFixture - ✅ Get storage by id 10397 successful (Status: 200)
+17:48:04.406 [main] INFO  com.erp.tests.BaseTest - 🧹 Cleaning up after test method
+17:48:04.407 [main] INFO  com.erp.tests.BaseTest - ✅ Test method completed
+17:48:04.413 [main] INFO  com.erp.tests.BaseTest - ▶️  Starting test method
+17:48:05.166 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - POST https://dev.cukerochka.sbs/server/api/v1/storages
+17:48:05.194 [main] INFO  com.erp.fixtures.BaseFixture - ✅ Create storage successful (Status: 200)
+17:48:05.584 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - POST https://dev.cukerochka.sbs/server/api/v1/storages
+17:48:05.615 [main] INFO  com.erp.fixtures.BaseFixture - ✅ Create storage successful (Status: 200)
+17:48:05.993 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/measurement-unit
+17:48:06.046 [main] INFO  com.erp.fixtures.BaseFixture - ✅ Measurement units ready. Total: 19
+17:48:06.394 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/resources/categories
+17:48:06.601 [main] INFO  com.erp.fixtures.BaseFixture - ✅ Resource category ready. Using categoryId: 1
+17:48:07.017 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - POST https://dev.cukerochka.sbs/server/api/v1/resources
+17:48:07.022 [main] INFO  com.erp.fixtures.BaseFixture - ✅ Create isolated resource ecr-77d0ff3a-r0 successful (Status: 200)
+17:48:07.420 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - POST https://dev.cukerochka.sbs/server/api/v1/resources
+17:48:07.426 [main] INFO  com.erp.fixtures.BaseFixture - ✅ Create isolated resource ecr-77d0ff3a-r1 successful (Status: 200)
+17:48:07.899 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/users/me
+17:48:24.110 [main] INFO  c.erp.listeners.TestCaseIdListener - 🏷️  Test Case ID: TC-ECR-RES-UI-002
+17:48:25.551 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - POST https://dev.cukerochka.sbs/server/api/v1/resource-change-requests
+17:48:26.035 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/resource-change-requests/32
+17:48:26.416 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/resources/12290
+17:48:26.421 [main] ERROR io.qameta.allure.util.NamingUtils - Could not find parameter closed
+17:48:26.422 [main] INFO  com.erp.pages.BasePage - Navigating to [Запити на ресурси]: https://dev.cukerochka.sbs/resource-requests?tab=open
+17:48:28.182 [main] INFO  c.e.utils.helpers.AllureScreenshots - Screenshot attached to Allure test case: TC-ECR-RES-UI-002 — рядок перед кліками #32
+17:48:28.183 [main] ERROR io.qameta.allure.util.NamingUtils - Could not find parameter column
+17:48:28.183 [main] ERROR io.qameta.allure.util.NamingUtils - Could not find parameter id
+17:48:28.183 [main] ERROR io.qameta.allure.util.NamingUtils - Could not find parameter padding
+17:48:29.053 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/resource-change-requests/32
+17:48:29.333 [main] INFO  c.e.utils.helpers.AllureScreenshots - Screenshot attached to Allure test case: TC-ECR-RES-UI-002 — перегляд після кліку комірки 0 #32
+17:48:29.869 [main] ERROR io.qameta.allure.util.NamingUtils - Could not find parameter column
+17:48:29.869 [main] ERROR io.qameta.allure.util.NamingUtils - Could not find parameter id
+17:48:29.869 [main] ERROR io.qameta.allure.util.NamingUtils - Could not find parameter padding
+17:48:30.646 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/resource-change-requests/32
+17:48:30.912 [main] INFO  c.e.utils.helpers.AllureScreenshots - Screenshot attached to Allure test case: TC-ECR-RES-UI-002 — перегляд після кліку комірки 1 #32
+17:48:31.442 [main] ERROR io.qameta.allure.util.NamingUtils - Could not find parameter column
+17:48:31.442 [main] ERROR io.qameta.allure.util.NamingUtils - Could not find parameter id
+17:48:31.442 [main] ERROR io.qameta.allure.util.NamingUtils - Could not find parameter padding
+17:48:32.151 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/resource-change-requests/32
+17:48:32.448 [main] INFO  c.e.utils.helpers.AllureScreenshots - Screenshot attached to Allure test case: TC-ECR-RES-UI-002 — перегляд після кліку комірки 2 #32
+17:48:32.960 [main] ERROR io.qameta.allure.util.NamingUtils - Could not find parameter column
+17:48:32.960 [main] ERROR io.qameta.allure.util.NamingUtils - Could not find parameter id
+17:48:32.960 [main] ERROR io.qameta.allure.util.NamingUtils - Could not find parameter padding
+17:48:34.170 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/resource-change-requests/32
+17:48:34.442 [main] INFO  c.e.utils.helpers.AllureScreenshots - Screenshot attached to Allure test case: TC-ECR-RES-UI-002 — перегляд після кліку комірки 3 #32
+17:48:34.961 [main] ERROR io.qameta.allure.util.NamingUtils - Could not find parameter column
+17:48:34.961 [main] ERROR io.qameta.allure.util.NamingUtils - Could not find parameter id
+17:48:34.961 [main] ERROR io.qameta.allure.util.NamingUtils - Could not find parameter padding
+17:48:35.707 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/resource-change-requests/32
+17:48:35.956 [main] INFO  c.e.utils.helpers.AllureScreenshots - Screenshot attached to Allure test case: TC-ECR-RES-UI-002 — перегляд після кліку комірки 4 #32
+17:48:36.421 [main] ERROR io.qameta.allure.util.NamingUtils - Could not find parameter column
+17:48:36.421 [main] ERROR io.qameta.allure.util.NamingUtils - Could not find parameter id
+17:48:36.421 [main] ERROR io.qameta.allure.util.NamingUtils - Could not find parameter padding
+17:48:37.302 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/resource-change-requests/32
+17:48:37.590 [main] INFO  c.e.utils.helpers.AllureScreenshots - Screenshot attached to Allure test case: TC-ECR-RES-UI-002 — перегляд після кліку комірки 5 #32
+17:48:38.115 [main] ERROR io.qameta.allure.util.NamingUtils - Could not find parameter column
+17:48:38.115 [main] ERROR io.qameta.allure.util.NamingUtils - Could not find parameter id
+17:48:38.115 [main] ERROR io.qameta.allure.util.NamingUtils - Could not find parameter padding
+17:48:38.839 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/resource-change-requests/32
+17:48:39.094 [main] INFO  c.e.utils.helpers.AllureScreenshots - Screenshot attached to Allure test case: TC-ECR-RES-UI-002 — перегляд після кліку комірки 6 #32
+17:48:39.595 [main] ERROR io.qameta.allure.util.NamingUtils - Could not find parameter column
+17:48:39.595 [main] ERROR io.qameta.allure.util.NamingUtils - Could not find parameter id
+17:48:39.595 [main] ERROR io.qameta.allure.util.NamingUtils - Could not find parameter padding
+17:48:40.452 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/resource-change-requests/32
+17:48:40.778 [main] INFO  c.e.utils.helpers.AllureScreenshots - Screenshot attached to Allure test case: TC-ECR-RES-UI-002 — padding комірки 0 #32
+17:48:41.299 [main] ERROR io.qameta.allure.util.NamingUtils - Could not find parameter column
+17:48:41.300 [main] ERROR io.qameta.allure.util.NamingUtils - Could not find parameter id
+17:48:41.300 [main] ERROR io.qameta.allure.util.NamingUtils - Could not find parameter padding
+17:48:43.219 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/resource-change-requests/32
+17:48:43.528 [main] INFO  c.e.utils.helpers.AllureScreenshots - Screenshot attached to Allure test case: TC-ECR-RES-UI-002 — padding комірки 2 #32
+17:48:44.089 [main] ERROR io.qameta.allure.util.NamingUtils - Could not find parameter column
+17:48:44.090 [main] ERROR io.qameta.allure.util.NamingUtils - Could not find parameter id
+17:48:44.090 [main] ERROR io.qameta.allure.util.NamingUtils - Could not find parameter padding
+17:48:45.266 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/resource-change-requests/32
+17:48:45.613 [main] INFO  c.e.utils.helpers.AllureScreenshots - Screenshot attached to Allure test case: TC-ECR-RES-UI-002 — padding комірки 6 #32
+17:48:47.462 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/resource-change-requests/32
+17:48:48.000 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/resources/12290
+17:48:48.493 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/resources/12291
+17:48:48.497 [main] INFO  com.erp.fixtures.BaseFixture - ✅ Get resource by id 12291 successful (Status: 200)
+17:48:48.659 [main] INFO  c.e.utils.helpers.AllureScreenshots - Screenshot attached to Allure test case: TC-ECR-RES-UI-002 - final state
+]]></system-out>
+  </testcase>
+  <testcase name="resourceRowSelectsCorrectRequestAndLinkStillWorks" classname="com.erp.tests.ui.ResourceRequestRowUiTest" time="11.445">
+    <system-out><![CDATA[17:48:49.304 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/resource-change-requests/32
+17:48:49.914 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - PUT https://dev.cukerochka.sbs/server/api/v1/resource-change-requests/32/cancel
+17:48:50.320 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/resource-change-requests/32
+17:48:51.147 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/resources/12290
+17:48:51.710 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - DELETE https://dev.cukerochka.sbs/server/api/v1/resources/12290
+17:48:52.201 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/resources/12290
+17:48:52.205 [main] INFO  com.erp.fixtures.BaseFixture - ✅ Get resource by id 12290 successful (Status: 200)
+17:48:53.430 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/resources/12291
+17:48:53.941 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - DELETE https://dev.cukerochka.sbs/server/api/v1/resources/12291
+17:48:54.475 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/resources/12291
+17:48:54.481 [main] INFO  com.erp.fixtures.BaseFixture - ✅ Get resource by id 12291 successful (Status: 200)
+17:48:54.965 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/storages/10401/inventory?size=1000&size=500&page=0
+17:48:54.969 [main] INFO  com.erp.fixtures.BaseFixture - ✅ GET storage inventory successful (Status: 200)
+17:48:55.507 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - DELETE https://dev.cukerochka.sbs/server/api/v1/storages/10401
+17:48:55.905 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/storages/10401
+17:48:55.909 [main] INFO  com.erp.fixtures.BaseFixture - ✅ Get storage by id 10401 successful (Status: 200)
+17:48:56.729 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/storages/10400/inventory?size=1000&size=500&page=0
+17:48:56.732 [main] INFO  com.erp.fixtures.BaseFixture - ✅ GET storage inventory successful (Status: 200)
+17:48:57.275 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - DELETE https://dev.cukerochka.sbs/server/api/v1/storages/10400
+17:48:57.675 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/storages/10400
+17:48:57.680 [main] INFO  com.erp.fixtures.BaseFixture - ✅ Get storage by id 10400 successful (Status: 200)
+17:48:57.704 [main] INFO  com.erp.tests.BaseTest - 🧹 Cleaning up after test method
+17:48:57.704 [main] INFO  com.erp.tests.BaseTest - ✅ Test method completed
+17:48:57.711 [main] INFO  com.erp.tests.BaseTest - ▶️  Starting test method
+17:48:58.294 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - POST https://dev.cukerochka.sbs/server/api/v1/storages
+17:48:58.332 [main] INFO  com.erp.fixtures.BaseFixture - ✅ Create storage successful (Status: 200)
+17:48:58.772 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - POST https://dev.cukerochka.sbs/server/api/v1/storages
+17:48:58.800 [main] INFO  com.erp.fixtures.BaseFixture - ✅ Create storage successful (Status: 200)
+17:48:59.226 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/measurement-unit
+17:48:59.274 [main] INFO  com.erp.fixtures.BaseFixture - ✅ Measurement units ready. Total: 19
+17:48:59.998 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/resources/categories
+17:49:00.147 [main] INFO  com.erp.fixtures.BaseFixture - ✅ Resource category ready. Using categoryId: 1
+17:49:00.636 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - POST https://dev.cukerochka.sbs/server/api/v1/resources
+17:49:00.641 [main] INFO  com.erp.fixtures.BaseFixture - ✅ Create isolated resource ecr-a3985f6c-r0 successful (Status: 200)
+17:49:01.225 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - POST https://dev.cukerochka.sbs/server/api/v1/resources
+17:49:01.231 [main] INFO  com.erp.fixtures.BaseFixture - ✅ Create isolated resource ecr-a3985f6c-r1 successful (Status: 200)
+17:49:02.064 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/users/me
+17:49:17.769 [main] INFO  c.erp.listeners.TestCaseIdListener - 🏷️  Test Case ID: TC-ECR-RES-UI-004
+17:49:18.255 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - POST https://dev.cukerochka.sbs/server/api/v1/resource-change-requests
+17:49:19.023 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - POST https://dev.cukerochka.sbs/server/api/v1/resource-change-requests
+17:49:19.610 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/resource-change-requests/33
+17:49:20.054 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/resource-change-requests/34
+17:49:20.097 [main] ERROR io.qameta.allure.util.NamingUtils - Could not find parameter closed
+17:49:20.098 [main] INFO  com.erp.pages.BasePage - Navigating to [Запити на ресурси]: https://dev.cukerochka.sbs/resource-requests?tab=open
+17:49:21.783 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/resource-change-requests/33
+17:49:21.822 [main] ERROR io.qameta.allure.util.NamingUtils - Could not find parameter column
+17:49:21.822 [main] ERROR io.qameta.allure.util.NamingUtils - Could not find parameter id
+17:49:21.823 [main] ERROR io.qameta.allure.util.NamingUtils - Could not find parameter padding
+17:49:22.601 [main] INFO  c.e.utils.helpers.AllureScreenshots - Screenshot attached to Allure test case: TC-ECR-RES-UI-004 — вибраний запит #33
+17:49:23.426 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/resource-change-requests/34
+17:49:23.503 [main] ERROR io.qameta.allure.util.NamingUtils - Could not find parameter column
+17:49:23.504 [main] ERROR io.qameta.allure.util.NamingUtils - Could not find parameter id
+17:49:23.504 [main] ERROR io.qameta.allure.util.NamingUtils - Could not find parameter padding
+17:49:24.102 [main] INFO  c.e.utils.helpers.AllureScreenshots - Screenshot attached to Allure test case: TC-ECR-RES-UI-004 — вибраний запит #34
+17:49:25.091 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/resource-change-requests/33
+17:49:25.167 [main] ERROR io.qameta.allure.util.NamingUtils - Could not find parameter column
+17:49:25.167 [main] ERROR io.qameta.allure.util.NamingUtils - Could not find parameter id
+17:49:25.167 [main] ERROR io.qameta.allure.util.NamingUtils - Could not find parameter padding
+17:49:25.881 [main] INFO  c.e.utils.helpers.AllureScreenshots - Screenshot attached to Allure test case: TC-ECR-RES-UI-004 — вибраний запит #33
+17:49:26.352 [main] ERROR io.qameta.allure.util.NamingUtils - Could not find parameter id
+17:49:26.991 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/resource-change-requests/34
+17:49:27.238 [main] INFO  c.e.utils.helpers.AllureScreenshots - Screenshot attached to Allure test case: TC-ECR-RES-UI-004 — чинне посилання ресурсу
+17:49:27.758 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/resource-change-requests/33
+17:49:28.149 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/resource-change-requests/34
+17:49:28.570 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/resources/12294
+17:49:28.998 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/resources/12295
+17:49:29.003 [main] INFO  com.erp.fixtures.BaseFixture - ✅ Get resource by id 12295 successful (Status: 200)
+17:49:29.201 [main] INFO  c.e.utils.helpers.AllureScreenshots - Screenshot attached to Allure test case: TC-ECR-RES-UI-004 - final state
+]]></system-out>
+  </testcase>
+</testsuite>

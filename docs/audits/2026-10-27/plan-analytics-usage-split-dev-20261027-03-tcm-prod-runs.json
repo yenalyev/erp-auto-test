@@ -1,0 +1,294 @@
+[
+  {
+    "baseUrl": "http://tcm.lab",
+    "scope": "main",
+    "run": {
+      "id": 186,
+      "name": "AUTO Аналітика для плану — розподіл використання — dev — main",
+      "status": "COMPLETED",
+      "environment": "dev",
+      "version": null,
+      "assignee": "autotest",
+      "testPlanId": 54,
+      "testPlanName": "AUTO TP REQ-PLAN-ANL",
+      "startedAt": "2026-10-27T11:53:45.132655",
+      "completedAt": "2026-10-27T11:53:45.462093",
+      "createdAt": "2026-10-27T11:53:45.132756",
+      "items": [
+        {
+          "id": 19330,
+          "testId": "TC-PLAN-ANL-SPLIT-API-001",
+          "title": "Розподіл використання та підсумки всіх сторінок за одиницями",
+          "status": "PASS",
+          "actualResult": null,
+          "comment": null,
+          "defectId": null,
+          "automationTestId": "TC-PLAN-ANL-SPLIT-API-001",
+          "executedAt": "2026-10-27T13:49:18"
+        },
+        {
+          "id": 19331,
+          "testId": "TC-PLAN-ANL-SPLIT-API-002",
+          "title": "Ресурсна ізоляція, пагінація й сортування складових",
+          "status": "PASS",
+          "actualResult": null,
+          "comment": null,
+          "defectId": null,
+          "automationTestId": "TC-PLAN-ANL-SPLIT-API-002",
+          "executedAt": "2026-10-27T13:49:54"
+        },
+        {
+          "id": 19332,
+          "testId": "TC-PLAN-ANL-SPLIT-API-003",
+          "title": "Періоди, нульове використання, порожні фільтри та права",
+          "status": "PASS",
+          "actualResult": null,
+          "comment": null,
+          "defectId": null,
+          "automationTestId": "TC-PLAN-ANL-SPLIT-API-003",
+          "executedAt": "2026-10-27T13:49:21"
+        },
+        {
+          "id": 19333,
+          "testId": "TC-PLAN-ANL-SPLIT-UI-001",
+          "title": "Реальні підписи, порядок і значення використання на екрані",
+          "status": "FAIL",
+          "actualResult": "Expecting actual:\n  []\nto contain exactly (and in same order):\n  [\"Ресурс\",\n    \"Категорія\",\n    \"Од.\",\n    \"Вироблено\",\n    \"Відвантажено\",\n    \"Використано\",\n    \"Використано ПМ\",\n    \"Використано СБС\",\n    \"Залишок усього\",\n    \"Залишок (Цукрарня)\"]\nbut could not find the following elements:\n  [\"Ресурс\",\n    \"Категорія\",\n    \"Од.\",\n    \"Вироблено\",\n    \"Відвантажено\",\n    \"Використано\",\n    \"Використано ПМ\",\n    \"Використано СБС\",\n    \"Залишок усього\",\n    \"Залишок (Цукрарня)\"]",
+          "comment": null,
+          "defectId": null,
+          "automationTestId": "TC-PLAN-ANL-SPLIT-UI-001",
+          "executedAt": "2026-10-27T13:50:31"
+        },
+        {
+          "id": 19334,
+          "testId": "TC-PLAN-ANL-SPLIT-UI-002",
+          "title": "Нулі, окремі складові й дроби у Totals та таблиці",
+          "status": "FAIL",
+          "actualResult": "Expecting actual:\n  []\nto contain exactly (and in same order):\n  [\"Ресурс\",\n    \"Категорія\",\n    \"Од.\",\n    \"Вироблено\",\n    \"Відвантажено\",\n    \"Використано\",\n    \"Використано ПМ\",\n    \"Використано СБС\",\n    \"Залишок усього\",\n    \"Залишок (Цукрарня)\"]\nbut could not find the following elements:\n  [\"Ресурс\",\n    \"Категорія\",\n    \"Од.\",\n    \"Вироблено\",\n    \"Відвантажено\",\n    \"Використано\",\n    \"Використано ПМ\",\n    \"Використано СБС\",\n    \"Залишок усього\",\n    \"Залишок (Цукрарня)\"]",
+          "comment": null,
+          "defectId": null,
+          "automationTestId": "TC-PLAN-ANL-SPLIT-UI-002",
+          "executedAt": "2026-10-27T13:50:24"
+        },
+        {
+          "id": 19335,
+          "testId": "TC-PLAN-ANL-UI-003",
+          "title": "Окремі підсумки різних одиниць на екрані",
+          "status": "PASS",
+          "actualResult": null,
+          "comment": null,
+          "defectId": null,
+          "automationTestId": "TC-PLAN-ANL-UI-003",
+          "executedAt": "2026-10-27T13:50:41"
+        }
+      ]
+    },
+    "importPayload": {
+      "projectId": 1,
+      "featureId": 115,
+      "remoteRunId": "plan-analytics-usage-split-dev-20261027-03-main",
+      "environment": "dev",
+      "suite": "plan-analytics-usage-split",
+      "runName": "Аналітика для плану — розподіл використання — dev — main",
+      "results": [
+        {
+          "testCaseId": "TC-PLAN-ANL-SPLIT-API-001",
+          "status": "PASS",
+          "durationMs": 2652,
+          "executedAt": "2026-10-27T13:49:18",
+          "errorMessage": null
+        },
+        {
+          "testCaseId": "TC-PLAN-ANL-SPLIT-API-002",
+          "status": "PASS",
+          "durationMs": 29990,
+          "executedAt": "2026-10-27T13:49:54",
+          "errorMessage": null
+        },
+        {
+          "testCaseId": "TC-PLAN-ANL-SPLIT-API-003",
+          "status": "PASS",
+          "durationMs": 32776,
+          "executedAt": "2026-10-27T13:49:21",
+          "errorMessage": null
+        },
+        {
+          "testCaseId": "TC-PLAN-ANL-SPLIT-UI-001",
+          "status": "FAIL",
+          "durationMs": 8526,
+          "executedAt": "2026-10-27T13:50:31",
+          "errorMessage": "Expecting actual:\n  []\nto contain exactly (and in same order):\n  [\"Ресурс\",\n    \"Категорія\",\n    \"Од.\",\n    \"Вироблено\",\n    \"Відвантажено\",\n    \"Використано\",\n    \"Використано ПМ\",\n    \"Використано СБС\",\n    \"Залишок усього\",\n    \"Залишок (Цукрарня)\"]\nbut could not find the following elements:\n  [\"Ресурс\",\n    \"Категорія\",\n    \"Од.\",\n    \"Вироблено\",\n    \"Відвантажено\",\n    \"Використано\",\n    \"Використано ПМ\",\n    \"Використано СБС\",\n    \"Залишок усього\",\n    \"Залишок (Цукрарня)\"]"
+        },
+        {
+          "testCaseId": "TC-PLAN-ANL-SPLIT-UI-002",
+          "status": "FAIL",
+          "durationMs": 6535,
+          "executedAt": "2026-10-27T13:50:24",
+          "errorMessage": "Expecting actual:\n  []\nto contain exactly (and in same order):\n  [\"Ресурс\",\n    \"Категорія\",\n    \"Од.\",\n    \"Вироблено\",\n    \"Відвантажено\",\n    \"Використано\",\n    \"Використано ПМ\",\n    \"Використано СБС\",\n    \"Залишок усього\",\n    \"Залишок (Цукрарня)\"]\nbut could not find the following elements:\n  [\"Ресурс\",\n    \"Категорія\",\n    \"Од.\",\n    \"Вироблено\",\n    \"Відвантажено\",\n    \"Використано\",\n    \"Використано ПМ\",\n    \"Використано СБС\",\n    \"Залишок усього\",\n    \"Залишок (Цукрарня)\"]"
+        },
+        {
+          "testCaseId": "TC-PLAN-ANL-UI-003",
+          "status": "PASS",
+          "durationMs": 5512,
+          "executedAt": "2026-10-27T13:50:41",
+          "errorMessage": null
+        }
+      ]
+    }
+  },
+  {
+    "baseUrl": "http://tcm.lab",
+    "scope": "excel",
+    "run": {
+      "id": 187,
+      "name": "AUTO Аналітика для плану — розподіл використання — dev — excel",
+      "status": "COMPLETED",
+      "environment": "dev",
+      "version": null,
+      "assignee": "autotest",
+      "testPlanId": 56,
+      "testPlanName": "AUTO TP REQ-PLAN-ANL-EXCEL",
+      "startedAt": "2026-10-27T11:53:47.783496",
+      "completedAt": "2026-10-27T11:53:48.04438",
+      "createdAt": "2026-10-27T11:53:47.783581",
+      "items": [
+        {
+          "id": 19336,
+          "testId": "TC-PLAN-ANL-XLSX-API-001",
+          "title": "Excel містить усі сторінки ресурсів і підсумки за одиницями",
+          "status": "FAIL",
+          "actualResult": "[Кількість ресурсів у файлі дорівнює повній відфільтрованій вибірці] \nexpected: 1956\n but was: 1958",
+          "comment": null,
+          "defectId": null,
+          "automationTestId": "TC-PLAN-ANL-XLSX-API-001",
+          "executedAt": "2026-10-27T13:51:56"
+        },
+        {
+          "id": 19337,
+          "testId": "TC-PLAN-ANL-XLSX-API-002",
+          "title": "Excel застосовує бізнес-фільтри аналітики для плану",
+          "status": "FAIL",
+          "actualResult": "[Стабільна вибірка під час читання] \nexpected: 2053\n but was: 2054",
+          "comment": null,
+          "defectId": null,
+          "automationTestId": "TC-PLAN-ANL-XLSX-API-002",
+          "executedAt": "2026-10-27T13:51:00"
+        },
+        {
+          "id": 19338,
+          "testId": "TC-PLAN-ANL-XLSX-API-003",
+          "title": "Прямий Excel-експорт без вибору повертає весь каталог",
+          "status": "FAIL",
+          "actualResult": "[Стабільна вибірка під час читання] \nexpected: 1957\n but was: 1958",
+          "comment": null,
+          "defectId": null,
+          "automationTestId": "TC-PLAN-ANL-XLSX-API-003",
+          "executedAt": "2026-10-27T13:51:39"
+        },
+        {
+          "id": 19339,
+          "testId": "TC-PLAN-ANL-XLSX-API-004",
+          "title": "Позитивний Завод: точні ресурси, виключення та підсумки Excel",
+          "status": "PASS",
+          "actualResult": null,
+          "comment": null,
+          "defectId": null,
+          "automationTestId": "TC-PLAN-ANL-XLSX-API-004",
+          "executedAt": "2026-10-27T13:51:42"
+        },
+        {
+          "id": 19340,
+          "testId": "TC-PLAN-ANL-XLSX-UI-001",
+          "title": "UI приховує експорт без вибору ресурсу чи категорії",
+          "status": "PASS",
+          "actualResult": null,
+          "comment": null,
+          "defectId": null,
+          "automationTestId": "TC-PLAN-ANL-XLSX-UI-001",
+          "executedAt": "2026-10-27T13:52:41"
+        },
+        {
+          "id": 19341,
+          "testId": "TC-PLAN-ANL-XLSX-UI-002",
+          "title": "Завантаження Excel з UI: усі сторінки та оновлені фільтри",
+          "status": "PASS",
+          "actualResult": null,
+          "comment": null,
+          "defectId": null,
+          "automationTestId": "TC-PLAN-ANL-XLSX-UI-002",
+          "executedAt": "2026-10-27T13:52:13"
+        },
+        {
+          "id": 19342,
+          "testId": "TC-PLAN-ANL-XLSX-UI-003",
+          "title": "Початковий Excel містить тільки вибірку категорії Боєприпас",
+          "status": "PASS",
+          "actualResult": null,
+          "comment": null,
+          "defectId": null,
+          "automationTestId": "TC-PLAN-ANL-XLSX-UI-003",
+          "executedAt": "2026-10-27T13:52:00"
+        }
+      ]
+    },
+    "importPayload": {
+      "projectId": 1,
+      "featureId": 152,
+      "remoteRunId": "plan-analytics-usage-split-dev-20261027-03-excel",
+      "environment": "dev",
+      "suite": "plan-analytics-usage-split",
+      "runName": "Аналітика для плану — розподіл використання — dev — excel",
+      "results": [
+        {
+          "testCaseId": "TC-PLAN-ANL-XLSX-API-001",
+          "status": "FAIL",
+          "durationMs": 2877,
+          "executedAt": "2026-10-27T13:51:56",
+          "errorMessage": "[Кількість ресурсів у файлі дорівнює повній відфільтрованій вибірці] \nexpected: 1956\n but was: 1958"
+        },
+        {
+          "testCaseId": "TC-PLAN-ANL-XLSX-API-002",
+          "status": "FAIL",
+          "durationMs": 39541,
+          "executedAt": "2026-10-27T13:51:00",
+          "errorMessage": "[Стабільна вибірка під час читання] \nexpected: 2053\n but was: 2054"
+        },
+        {
+          "testCaseId": "TC-PLAN-ANL-XLSX-API-003",
+          "status": "FAIL",
+          "durationMs": 2631,
+          "executedAt": "2026-10-27T13:51:39",
+          "errorMessage": "[Стабільна вибірка під час читання] \nexpected: 1957\n but was: 1958"
+        },
+        {
+          "testCaseId": "TC-PLAN-ANL-XLSX-API-004",
+          "status": "PASS",
+          "durationMs": 14421,
+          "executedAt": "2026-10-27T13:51:42",
+          "errorMessage": null
+        },
+        {
+          "testCaseId": "TC-PLAN-ANL-XLSX-UI-001",
+          "status": "PASS",
+          "durationMs": 2466,
+          "executedAt": "2026-10-27T13:52:41",
+          "errorMessage": null
+        },
+        {
+          "testCaseId": "TC-PLAN-ANL-XLSX-UI-002",
+          "status": "PASS",
+          "durationMs": 26357,
+          "executedAt": "2026-10-27T13:52:13",
+          "errorMessage": null
+        },
+        {
+          "testCaseId": "TC-PLAN-ANL-XLSX-UI-003",
+          "status": "PASS",
+          "durationMs": 12735,
+          "executedAt": "2026-10-27T13:52:00",
+          "errorMessage": null
+        }
+      ]
+    }
+  }
+]

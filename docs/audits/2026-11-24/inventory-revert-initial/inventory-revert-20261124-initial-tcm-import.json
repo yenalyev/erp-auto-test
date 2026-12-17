@@ -1,0 +1,17 @@
+{
+  "projectId": 1,
+  "remoteRunId": "inventory-revert-20261124-initial",
+  "runName": "Інвентаризація: скасування — inventory-revert-20261124-initial",
+  "environment": "dev",
+  "suite": "inventory-revert",
+  "buildName": "inventory-revert-20261124-initial",
+  "results": [
+    {
+      "testCaseId": "TC-INV-REVERT-API-001",
+      "status": "FAIL",
+      "durationMs": 9032,
+      "executedAt": "2026-11-24T10:27:22",
+      "errorMessage": "Expecting value to be true but was false"
+    }
+  ]
+}

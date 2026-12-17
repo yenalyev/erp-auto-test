@@ -1,0 +1,5 @@
+# SUPPLIER_INVOICE_GET
+
+```
+{"id":128,"supplier":{"id":16340,"name":"invoice-import-control-loc_1797262809243_T1"},"number":"IP4ae55ff34394-manual-control","documentDate":"2026-12-14","status":"DRAFT","comment":null,"services":[{"id":16341,"name":"IP4ae55ff34394-service-loc_1797262814305_T1"}],"lines":[{"id":149,"position":0,"kind":"RESOURCE","resourceId":18038,"equipmentModelId":null,"itemName":"IP4ae55ff34394 Alpha","unit":"шт","accResourceId":null,"amount":1.00000,"unitPrice":null,"nomenclatureCode":null,"documentUnit":null,"grade":null,"sum":null,"manualSum":null,"matched":0,"matches":[],"units":[]}],"files":[{"id":59,"name":"invoice.png","contentType":"image/png","createdAt":"2026-12-14T15:40:14.661950Z","createdBy":"vector"}],"declared":1.00000,"matched":0,"unit":"шт","awaitingGoods":false,"closedAt":null,"closedBy":null,"cancelledAt":null,"cancelledBy":null,"createdAt":"2026-12-14T15:40:14.650637Z","createdBy":"vector","version":1,"operations":["EDIT","IDENTIFY","DELETE","ENTER","MATCH","CANCEL"],"closeBlockedBy":"FORBIDDEN","reopened":false,"sourceReceipt":null,"review":{"ready":false,"attention":[],"incompleteKits":[]}}
+```

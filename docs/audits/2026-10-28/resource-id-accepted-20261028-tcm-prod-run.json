@@ -1,0 +1,85 @@
+{
+  "endpoint": "http://tcm.lab",
+  "run": {
+    "id": 238,
+    "name": "AUTO Ресурси — погоджений заголовок Ідентифікатор / dev / 2026-10-28",
+    "status": "COMPLETED",
+    "environment": "dev",
+    "version": null,
+    "assignee": "autotest",
+    "testPlanId": 61,
+    "testPlanName": "AUTO TP REQ-RES-EXPORT-ID",
+    "startedAt": "2026-10-28T10:10:20.828859",
+    "completedAt": "2026-10-28T10:10:21.062589",
+    "createdAt": "2026-10-28T10:10:20.829062",
+    "items": [
+      {
+        "id": 19588,
+        "testId": "TC-RES-XLS-ID-API-001",
+        "title": "Ідентифікатор — перша колонка, старі заголовки збережено",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-RES-XLS-ID-API-001",
+        "executedAt": "2026-10-28T12:09:20"
+      },
+      {
+        "id": 19589,
+        "testId": "TC-RES-XLS-ID-API-002",
+        "title": "ID відповідають ресурсам без зміщення метаданих",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-RES-XLS-ID-API-002",
+        "executedAt": "2026-10-28T12:09:34"
+      },
+      {
+        "id": 19590,
+        "testId": "TC-RES-XLS-ID-API-003",
+        "title": "Неавторизований користувач не завантажує ID",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-RES-XLS-ID-API-003",
+        "executedAt": "2026-10-28T12:09:19"
+      },
+      {
+        "id": 19591,
+        "testId": "TC-RES-XLS-ID-UI-001",
+        "title": "Реальний Excel ресурсів з UI містить Ідентифікатор першою колонкою",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-RES-XLS-ID-UI-001",
+        "executedAt": "2026-10-28T12:09:40"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": 2250,
+      "testId": "TC-RES-XLS-ID-API-001",
+      "status": "PASS"
+    },
+    {
+      "id": 2251,
+      "testId": "TC-RES-XLS-ID-API-002",
+      "status": "PASS"
+    },
+    {
+      "id": 2252,
+      "testId": "TC-RES-XLS-ID-API-003",
+      "status": "PASS"
+    },
+    {
+      "id": 2253,
+      "testId": "TC-RES-XLS-ID-UI-001",
+      "status": "PASS"
+    }
+  ],
+  "readbackVerified": true
+}

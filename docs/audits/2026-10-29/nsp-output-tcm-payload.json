@@ -1,0 +1,362 @@
+{
+  "feature": {
+    "featureId": "REQ-NSP-OUTPUT",
+    "title": "Несерійне виробництво — місце збереження результату",
+    "parentFeatureId": "REQ-NON-SER-MAN",
+    "module": "NSP",
+    "priority": "HIGH",
+    "description": "Три радіоопції: залишки, обладнання, без збереження результату в залишки.",
+    "documentation": "# REQ-NSP-OUTPUT — місце збереження несерійного результату\n\nДжерело: запит користувача 2026-10-29 «Несерійне виробництво — опція не створювати ресурс». Батьківська вимога: REQ-NON-SER-MAN. ERP: dev.\n\nУ панелі «Деталі» доступна радіогрупа з взаємовиключними опціями «Створити і зберегти в залишки», «Створити і зберегти в обладнання», «Не зберігати в залишки». Обране місце визначає результат: складський ресурс і партія, обладнання або тільки запис виробництва без створення ресурсу. Витрачена сировина обліковується незалежно від місця результату. Контрольна локація не змінюється.\n\nДля перевірки всіх трьох опцій створюється локація з PRODUCE та EQUIPMENT. Поведінка на локаціях без EQUIPMENT, початковий вибір і можливість змінити режим уже збереженого запису не визначені запитом; ці аспекти не отримують нових бізнес-assert без погодження.\n\n## Критерії й автоматизація\n\n- AC-01: у «Деталі» показані точні три назви, перемикання залишає вибраною лише одну опцію. TC-NSP-OUT-UI-001 → NonSeriesOutputUiTest.radioOptionsAreExclusive.\n- AC-02: «Створити і зберегти в залишки» зберігає запис, ресурс і партію з точною кількістю. Обладнання не створюється. TC-NSP-OUT-API-001 → stockOutput; TC-NSP-OUT-UI-002 → stockThroughUi.\n- AC-03: «Створити і зберегти в обладнання» зберігає запис і обладнання з точними кількістю та номерами; складського результату немає. TC-NSP-OUT-API-002 → equipmentOutput; TC-NSP-OUT-UI-003 → equipmentThroughUi.\n- AC-04: «Не зберігати в залишки» зберігає назву та виробничий запис; ресурс, партія й обладнання не створюються. TC-NSP-OUT-API-003 → noneOutput; TC-NSP-OUT-UI-004 → noneThroughUi.\n- AC-05: усі режими списують тільки фактичну сировину; невдалий запис не змінює дані, інша локація незмінна. Видалення власного незміненого результату повертає сировину. TC-NSP-OUT-API-001–003; TC-NSP-OUT-API-004 → invalidOutputIsAtomic.\n- AC-06: одночасні операції зі спільною сировиною зберігають баланс; конфліктні не перевитрачають запас, сумісні не гублять результат. TC-NSP-OUT-API-005 → conflictingOutputs; TC-NSP-OUT-API-006 → compatibleOutputs. Клієнтське перекриття обов'язкове; воно не доводить перекриття транзакцій БД.\n- AC-07: право на створену локацію не надає права створювати виробництво на контрольній локації через підміну storageId. TC-NSP-OUT-API-007 → outputScope.\n\nAPI: NonSeriesOutputApiTest. UI: NonSeriesOutputUiTest. Перед прогоном усі результати заплановані; фактичні статуси й докази записуються окремо в docs/audits/2026-10-29/nsp-output-20261029-report.md.\n\n## Регресія та межі\n\nОсновна суміжна регресія: STOCK як попередній сценарій, точні витрати, контрольна локація, відновлення сировини після видалення, права. Новий контракт productKind перевіряється окремо від старих тестів зі статусами. Порожня назва NONE, відсутня категорія EQUIPMENT та перевитрата сировини перевіряються як негативні сценарії. Старі переміщення, брак, інспектор і повна ERP-регресія не входять до цього прогону.\n\r\n"
+  },
+  "acs": [
+    {
+      "acKey": "AC-01",
+      "text": "У панелі «Деталі» показані радіоопції «Створити і зберегти в залишки», «Створити і зберегти в обладнання», «Не зберігати в залишки»; вибір взаємовиключний."
+    },
+    {
+      "acKey": "AC-02",
+      "text": "Режим залишків зберігає виробничий запис, ресурс і партію з точною кількістю без створення обладнання."
+    },
+    {
+      "acKey": "AC-03",
+      "text": "Режим обладнання зберігає виробничий запис та обладнання з точною кількістю й номерами; складського результату немає."
+    },
+    {
+      "acKey": "AC-04",
+      "text": "Режим «Не зберігати в залишки» зберігає назву і виробничий запис без створення ресурсу, партії чи обладнання."
+    },
+    {
+      "acKey": "AC-05",
+      "text": "Кожен режим списує фактичну сировину; невдалий запис не змінює дані. Контрольна локація незмінна; видалення доступного незміненого результату повертає сировину."
+    },
+    {
+      "acKey": "AC-06",
+      "text": "Одночасні операції зі спільною сировиною не перевитрачають запас і не гублять результат; конфлікти відхиляються без часткового збереження."
+    },
+    {
+      "acKey": "AC-07",
+      "text": "Право на вихідну локацію не дозволяє створювати результат на недозволеній контрольній локації через підміну storageId."
+    }
+  ],
+  "cases": [
+    {
+      "testId": "TC-NSP-OUT-API-001",
+      "featureId": "REQ-NSP-OUTPUT",
+      "acKey": "AC-02",
+      "title": "Залишки: ресурс, партія, сировина й видалення",
+      "description": "Автотест NonSeriesOutputApiTest#stockOutput. Вимога docs/REQ-NSP-OUTPUT.md; докази docs/audits/2026-10-29/nsp-output-20261029-report.md.",
+      "status": "ACTIVE",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "testType": "FUNCTIONAL",
+      "preconditions": "ERP dev. ADMIN створює власні динамічні A/control з PRODUCE/EQUIPMENT, сировину20/9 та категорію. Cleanup лише власних ID з повторним GET.",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "STOCK, новий виріб, 2 од., сировина 3 на одиницю; POST → GET → DELETE → GET.",
+          "expectedText": "Виріб 2, сировина 14; обладнання відсутнє; після видалення сировина 20; контрольна локація 9."
+        },
+        {
+          "stepOrder": 2,
+          "actionText": "Виконати cleanup створених виробництв, ресурсів, обладнання та локацій; повторити GET.",
+          "expectedText": "Створені виробництва й обладнання видалені, залишки прибрані, ресурси та локації архівовані."
+        }
+      ],
+      "expectedResult": "Виріб 2, сировина 14; обладнання відсутнє; після видалення сировина 20; контрольна локація 9.",
+      "apiAutomationIds": [
+        "TC-NSP-OUT-API-001"
+      ],
+      "uiAutomationIds": []
+    },
+    {
+      "testId": "TC-NSP-OUT-API-002",
+      "featureId": "REQ-NSP-OUTPUT",
+      "acKey": "AC-03",
+      "title": "Обладнання: дві одиниці й точні номери",
+      "description": "Автотест NonSeriesOutputApiTest#equipmentOutput. Вимога docs/REQ-NSP-OUTPUT.md; докази docs/audits/2026-10-29/nsp-output-20261029-report.md.",
+      "status": "ACTIVE",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "testType": "FUNCTIONAL",
+      "preconditions": "ERP dev. ADMIN створює власні динамічні A/control з PRODUCE/EQUIPMENT, сировину20/9 та категорію. Cleanup лише власних ID з повторним GET.",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "EQUIPMENT, власні категорія та модель, 2 серійні номери; POST → GET → DELETE.",
+          "expectedText": "Два обладнання з різними інвентарними номерами, без складського результату; сировина 14; після видалення 20."
+        },
+        {
+          "stepOrder": 2,
+          "actionText": "Виконати cleanup створених виробництв, ресурсів, обладнання та локацій; повторити GET.",
+          "expectedText": "Створені виробництва й обладнання видалені, залишки прибрані, ресурси та локації архівовані."
+        }
+      ],
+      "expectedResult": "Два обладнання з різними інвентарними номерами, без складського результату; сировина 14; після видалення 20.",
+      "apiAutomationIds": [
+        "TC-NSP-OUT-API-002"
+      ],
+      "uiAutomationIds": []
+    },
+    {
+      "testId": "TC-NSP-OUT-API-003",
+      "featureId": "REQ-NSP-OUTPUT",
+      "acKey": "AC-04",
+      "title": "Без збереження: запис і витрати без ресурсу",
+      "description": "Автотест NonSeriesOutputApiTest#noneOutput. Вимога docs/REQ-NSP-OUTPUT.md; докази docs/audits/2026-10-29/nsp-output-20261029-report.md.",
+      "status": "ACTIVE",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "testType": "FUNCTIONAL",
+      "preconditions": "ERP dev. ADMIN створює власні динамічні A/control з PRODUCE/EQUIPMENT, сировину20/9 та категорію. Cleanup лише власних ID з повторним GET.",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "NONE, назва виробу, 2 од., сировина 3 на одиницю; POST → GET → DELETE.",
+          "expectedText": "Запис з назвою, без ресурсу/партії/обладнання; сировина 14, після видалення 20."
+        },
+        {
+          "stepOrder": 2,
+          "actionText": "Виконати cleanup створених виробництв, ресурсів, обладнання та локацій; повторити GET.",
+          "expectedText": "Створені виробництва й обладнання видалені, залишки прибрані, ресурси та локації архівовані."
+        }
+      ],
+      "expectedResult": "Запис з назвою, без ресурсу/партії/обладнання; сировина 14, після видалення 20.",
+      "apiAutomationIds": [
+        "TC-NSP-OUT-API-003"
+      ],
+      "uiAutomationIds": []
+    },
+    {
+      "testId": "TC-NSP-OUT-API-004",
+      "featureId": "REQ-NSP-OUTPUT",
+      "acKey": "AC-05",
+      "title": "Невалідний результат і перевитрата атомарно відхилені",
+      "description": "Автотест NonSeriesOutputApiTest#invalidOutputIsAtomic. Вимога docs/REQ-NSP-OUTPUT.md; докази docs/audits/2026-10-29/nsp-output-20261029-report.md.",
+      "status": "ACTIVE",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "testType": "FUNCTIONAL",
+      "preconditions": "ERP dev. ADMIN створює власні динамічні A/control з PRODUCE/EQUIPMENT, сировину20/9 та категорію. Cleanup лише власних ID з повторним GET.",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Порожня назва NONE, відсутня категорія EQUIPMENT, перевитрата всіх трьох режимів.",
+          "expectedText": "400 без створення виробництв, обладнання або зміни запасів."
+        },
+        {
+          "stepOrder": 2,
+          "actionText": "Виконати cleanup створених виробництв, ресурсів, обладнання та локацій; повторити GET.",
+          "expectedText": "Створені виробництва й обладнання видалені, залишки прибрані, ресурси та локації архівовані."
+        }
+      ],
+      "expectedResult": "400 без створення виробництв, обладнання або зміни запасів.",
+      "apiAutomationIds": [
+        "TC-NSP-OUT-API-004"
+      ],
+      "uiAutomationIds": []
+    },
+    {
+      "testId": "TC-NSP-OUT-API-005",
+      "featureId": "REQ-NSP-OUTPUT",
+      "acKey": "AC-06",
+      "title": "Конфліктні одночасні NONE та EQUIPMENT",
+      "description": "Автотест NonSeriesOutputApiTest#conflictingOutputs. Вимога docs/REQ-NSP-OUTPUT.md; докази docs/audits/2026-10-29/nsp-output-20261029-report.md.",
+      "status": "ACTIVE",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "testType": "FUNCTIONAL",
+      "preconditions": "ERP dev. ADMIN створює власні динамічні A/control з PRODUCE/EQUIPMENT, сировину20/9 та категорію. Cleanup лише власних ID з повторним GET.",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "З raw=20 одночасно надіслати NONE та EQUIPMENT з витратою по14 через barrier; GET успішних записів.",
+          "expectedText": "Клієнтські інтервали перекриваються; один успіх, інший 400/409; raw=6, контроль=9."
+        },
+        {
+          "stepOrder": 2,
+          "actionText": "Виконати cleanup створених виробництв, ресурсів, обладнання та локацій; повторити GET.",
+          "expectedText": "Створені виробництва й обладнання видалені, залишки прибрані, ресурси та локації архівовані."
+        }
+      ],
+      "expectedResult": "Клієнтські інтервали перекриваються; один успіх, інший 400/409; raw=6, контроль=9.",
+      "apiAutomationIds": [
+        "TC-NSP-OUT-API-005"
+      ],
+      "uiAutomationIds": []
+    },
+    {
+      "testId": "TC-NSP-OUT-API-006",
+      "featureId": "REQ-NSP-OUTPUT",
+      "acKey": "AC-06",
+      "title": "Сумісні одночасні виробництва обладнання",
+      "description": "Автотест NonSeriesOutputApiTest#compatibleOutputs. Вимога docs/REQ-NSP-OUTPUT.md; докази docs/audits/2026-10-29/nsp-output-20261029-report.md.",
+      "status": "ACTIVE",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "testType": "FUNCTIONAL",
+      "preconditions": "ERP dev. ADMIN створює власні динамічні A/control з PRODUCE/EQUIPMENT, сировину20/9 та категорію. Cleanup лише власних ID з повторним GET.",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "З raw=20 одночасно два EQUIPMENT з витратою по6 та різними serialNumbers. За409 повтор після GET.",
+          "expectedText": "Два збережені результати, raw=8, чотири різні інвентарні номери, контроль=9."
+        },
+        {
+          "stepOrder": 2,
+          "actionText": "Виконати cleanup створених виробництв, ресурсів, обладнання та локацій; повторити GET.",
+          "expectedText": "Створені виробництва й обладнання видалені, залишки прибрані, ресурси та локації архівовані."
+        }
+      ],
+      "expectedResult": "Два збережені результати, raw=8, чотири різні інвентарні номери, контроль=9.",
+      "apiAutomationIds": [
+        "TC-NSP-OUT-API-006"
+      ],
+      "uiAutomationIds": []
+    },
+    {
+      "testId": "TC-NSP-OUT-API-007",
+      "featureId": "REQ-NSP-OUTPUT",
+      "acKey": "AC-07",
+      "title": "Підміна storageId не обходить права",
+      "description": "Автотест NonSeriesOutputApiTest#outputScope. Вимога docs/REQ-NSP-OUTPUT.md; докази docs/audits/2026-10-29/nsp-output-20261029-report.md.",
+      "status": "ACTIVE",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "testType": "FUNCTIONAL",
+      "preconditions": "ERP dev. ADMIN створює власні динамічні A/control з PRODUCE/EQUIPMENT, сировину20/9 та категорію. Cleanup лише власних ID з повторним GET.",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Динамічному керівнику дати право лише A. POST всіх режимів на control та NONE на A.",
+          "expectedText": "На control403 і дані незмінні; на A успіх зі списанням6."
+        },
+        {
+          "stepOrder": 2,
+          "actionText": "Виконати cleanup створених виробництв, ресурсів, обладнання та локацій; повторити GET.",
+          "expectedText": "Створені виробництва й обладнання видалені, залишки прибрані, ресурси та локації архівовані."
+        }
+      ],
+      "expectedResult": "На control403 і дані незмінні; на A успіх зі списанням6.",
+      "apiAutomationIds": [
+        "TC-NSP-OUT-API-007"
+      ],
+      "uiAutomationIds": []
+    },
+    {
+      "testId": "TC-NSP-OUT-UI-001",
+      "featureId": "REQ-NSP-OUTPUT",
+      "acKey": "AC-01",
+      "title": "Три взаємовиключні радіоопції",
+      "description": "Автотест NonSeriesOutputUiTest#radioOptionsAreExclusive. Вимога docs/REQ-NSP-OUTPUT.md; докази docs/audits/2026-10-29/nsp-output-20261029-report.md.",
+      "status": "ACTIVE",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "testType": "UI",
+      "preconditions": "ERP dev. ADMIN створює власні динамічні A/control з PRODUCE/EQUIPMENT, сировину20/9 та категорію. Cleanup лише власних ID з повторним GET.",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Відкрити форму на власній локації EQUIPMENT/PRODUCE та натиснути кожну радіоопцію.",
+          "expectedText": "Точні назви трьох опцій; після кожного кліку вибрана лише одна."
+        },
+        {
+          "stepOrder": 2,
+          "actionText": "Виконати cleanup створених виробництв, ресурсів, обладнання та локацій; повторити GET.",
+          "expectedText": "Створені виробництва й обладнання видалені, залишки прибрані, ресурси та локації архівовані."
+        }
+      ],
+      "expectedResult": "Точні назви трьох опцій; після кожного кліку вибрана лише одна.",
+      "apiAutomationIds": [],
+      "uiAutomationIds": [
+        "TC-NSP-OUT-UI-001"
+      ]
+    },
+    {
+      "testId": "TC-NSP-OUT-UI-002",
+      "featureId": "REQ-NSP-OUTPUT",
+      "acKey": "AC-02",
+      "title": "Збереження в залишки через справжню форму",
+      "description": "Автотест NonSeriesOutputUiTest#stockThroughUi. Вимога docs/REQ-NSP-OUTPUT.md; докази docs/audits/2026-10-29/nsp-output-20261029-report.md.",
+      "status": "ACTIVE",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "testType": "UI",
+      "preconditions": "ERP dev. ADMIN створює власні динамічні A/control з PRODUCE/EQUIPMENT, сировину20/9 та категорію. Cleanup лише власних ID з повторним GET.",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "API готує існуючий виріб2 без сировини. UI обирає STOCK, виріб,2од.,сировину3 та submit.",
+          "expectedText": "Фактичний payload STOCK; повторний GET: сумарний виріб4/raw14/control9, без обладнання."
+        },
+        {
+          "stepOrder": 2,
+          "actionText": "Виконати cleanup створених виробництв, ресурсів, обладнання та локацій; повторити GET.",
+          "expectedText": "Створені виробництва й обладнання видалені, залишки прибрані, ресурси та локації архівовані."
+        }
+      ],
+      "expectedResult": "Фактичний payload STOCK; повторний GET: сумарний виріб4/raw14/control9, без обладнання.",
+      "apiAutomationIds": [],
+      "uiAutomationIds": [
+        "TC-NSP-OUT-UI-002"
+      ]
+    },
+    {
+      "testId": "TC-NSP-OUT-UI-003",
+      "featureId": "REQ-NSP-OUTPUT",
+      "acKey": "AC-03",
+      "title": "Збереження в обладнання через справжню форму",
+      "description": "Автотест NonSeriesOutputUiTest#equipmentThroughUi. Вимога docs/REQ-NSP-OUTPUT.md; докази docs/audits/2026-10-29/nsp-output-20261029-report.md.",
+      "status": "ACTIVE",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "testType": "UI",
+      "preconditions": "ERP dev. ADMIN створює власні динамічні A/control з PRODUCE/EQUIPMENT, сировину20/9 та категорію. Cleanup лише власних ID з повторним GET.",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "UI обирає EQUIPMENT, категорію, нову модель, два серійні номери, сировину3 та submit.",
+          "expectedText": "Фактичний payload EQUIPMENT; GET виробництва й обладнання:2шт., raw14, без output stock."
+        },
+        {
+          "stepOrder": 2,
+          "actionText": "Виконати cleanup створених виробництв, ресурсів, обладнання та локацій; повторити GET.",
+          "expectedText": "Створені виробництва й обладнання видалені, залишки прибрані, ресурси та локації архівовані."
+        }
+      ],
+      "expectedResult": "Фактичний payload EQUIPMENT; GET виробництва й обладнання:2шт., raw14, без output stock.",
+      "apiAutomationIds": [],
+      "uiAutomationIds": [
+        "TC-NSP-OUT-UI-003"
+      ]
+    },
+    {
+      "testId": "TC-NSP-OUT-UI-004",
+      "featureId": "REQ-NSP-OUTPUT",
+      "acKey": "AC-04",
+      "title": "Не зберігати в залишки через справжню форму",
+      "description": "Автотест NonSeriesOutputUiTest#noneThroughUi. Вимога docs/REQ-NSP-OUTPUT.md; докази docs/audits/2026-10-29/nsp-output-20261029-report.md.",
+      "status": "ACTIVE",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "testType": "UI",
+      "preconditions": "ERP dev. ADMIN створює власні динамічні A/control з PRODUCE/EQUIPMENT, сировину20/9 та категорію. Cleanup лише власних ID з повторним GET.",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "UI обирає NONE, назву,2од.,сировину3 та submit; перевірити фактичний payload і GET.",
+          "expectedText": "Payload NONE без productResourceId/newProduct/equipment. Запис є, ресурс/партія/обладнання відсутні; raw14/control9."
+        },
+        {
+          "stepOrder": 2,
+          "actionText": "Виконати cleanup створених виробництв, ресурсів, обладнання та локацій; повторити GET.",
+          "expectedText": "Створені виробництва й обладнання видалені, залишки прибрані, ресурси та локації архівовані."
+        }
+      ],
+      "expectedResult": "Payload NONE без productResourceId/newProduct/equipment. Запис є, ресурс/партія/обладнання відсутні; raw14/control9.",
+      "apiAutomationIds": [],
+      "uiAutomationIds": [
+        "TC-NSP-OUT-UI-004"
+      ]
+    }
+  ]
+}

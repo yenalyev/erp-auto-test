@@ -1,0 +1,45 @@
+{
+  "remoteRunId": "nsp-excel-columns-ui-final-20261029",
+  "runName": "nsp-excel-columns-ui-final-20261029",
+  "buildName": "NSP Excel columns",
+  "environment": "dev",
+  "suite": "non-series-excel-export",
+  "featureId": 154,
+  "results": [
+    {
+      "testCaseId": "TC-NSP-XLSX-UI-002",
+      "status": "FAIL",
+      "durationMs": 34883,
+      "executedAt": "2026-10-29T11:03:26",
+      "errorMessage": "Timeout 30000ms exceeded"
+    },
+    {
+      "testCaseId": "TC-NSP-XLSX-UI-001",
+      "status": "FAIL",
+      "durationMs": 46567,
+      "executedAt": "2026-10-29T11:04:02",
+      "errorMessage": "Timeout 30000ms exceeded"
+    },
+    {
+      "testCaseId": "TC-NSP-XLSX-UI-003",
+      "status": "FAIL",
+      "durationMs": 35111,
+      "executedAt": "2026-10-29T11:04:49",
+      "errorMessage": "Timeout 30000ms exceeded"
+    },
+    {
+      "testCaseId": "TC-NSP-XLSX-UI-005",
+      "status": "PASS",
+      "durationMs": 6003,
+      "executedAt": "2026-10-29T11:05:25",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-NSP-XLSX-UI-004",
+      "status": "PASS",
+      "durationMs": 27156,
+      "executedAt": "2026-10-29T11:05:31",
+      "errorMessage": null
+    }
+  ]
+}

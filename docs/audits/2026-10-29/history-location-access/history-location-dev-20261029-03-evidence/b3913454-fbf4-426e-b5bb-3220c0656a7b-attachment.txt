@@ -1,0 +1,16 @@
+HTTP/1.1 200 OK
+Cache-Control=no-cache, no-store, max-age=0, must-revalidate
+Content-Length=582
+Content-Type=application/json
+Date=Thu, 29 Oct 2026 10:20:35 GMT
+Expires=0
+Pragma=no-cache
+Strict-Transport-Security=max-age=31536000 ; includeSubDomains
+Vary=Origin
+Vary=Access-Control-Request-Method
+Vary=Access-Control-Request-Headers
+X-Content-Type-Options=nosniff
+X-Frame-Options=DENY
+X-Xss-Protection=0
+
+{"id":4446,"userId":"2acae3b1-c475-479a-8f59-0f540ff99bc7","username":"autotest-permission-9c5b3c03c948","role":null,"permissionKey":"relocation.read","name":"Переміщення: Переглядати переміщення","targetScopeKind":"LOCATION","scopeKind":"SUBTREE","storage":{"id":6578,"name":"hist-tabs-access-parent--loc_1793269072025_T1"},"storageKinds":null,"storagePath":"","coveredCount":4,"comment":"Automated test fixture reset","createdBy":"vector","createdAt":"2026-10-29T10:20:05.978251Z","revokedAt":"2026-10-29T10:20:35.439751935Z","revokedBy":"vector"}

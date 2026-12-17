@@ -1,0 +1,46 @@
+{
+  "runDirectory": "C:\\Users\\gigam\\IdeaProjects\\erp-auto-test\\target\\order-merge-delivery-dev-20261123-04",
+  "counts": {
+    "PASS": 1
+  },
+  "invocations": [
+    {
+      "className": "com.erp.tests.ui.OrderMergeTest",
+      "method": "deliveryStartedCannotMergeThroughApiOrUi",
+      "status": "PASS",
+      "durationMs": 22706,
+      "executedAt": "2026-11-23T16:51:19 EET",
+      "errorMessage": null,
+      "testCaseId": "TC-ORD-MERGE-UI-008"
+    }
+  ],
+  "configurationFailures": [],
+  "cleanup": [
+    {
+      "className": "com.erp.tests.ui.OrderMergeTest",
+      "method": "cleanupMergeOrders",
+      "status": "PASS",
+      "durationMs": 5032,
+      "executedAt": "2026-11-23T16:51:41 EET",
+      "errorMessage": null
+    },
+    {
+      "className": "com.erp.tests.ui.OrderMergeTest",
+      "method": "cleanupMergeContext",
+      "status": "PASS",
+      "durationMs": 19006,
+      "executedAt": "2026-11-23T16:51:46 EET",
+      "errorMessage": null
+    }
+  ],
+  "screenshots": [
+    {
+      "name": "TC-ORD-MERGE-UI-008 — delivery started, selection forbidden",
+      "file": "524155b7-a155-4acb-9e50-35f92f823e27-attachment.png"
+    },
+    {
+      "name": "TC-ORD-MERGE-UI-008 - final state",
+      "file": "a3b39619-35d1-4df4-b0c4-b560e6324c01-attachment.png"
+    }
+  ]
+}

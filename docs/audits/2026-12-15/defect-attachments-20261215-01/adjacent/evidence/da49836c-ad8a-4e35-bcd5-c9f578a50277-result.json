@@ -1,0 +1,130 @@
+{
+  "uuid": "da49836c-ad8a-4e35-bcd5-c9f578a50277",
+  "historyId": "a29e4d4df9fe055eadbee66c6d3b9c34",
+  "fullName": "com.erp.tests.ui.DefectExcelExportUiTest.exportsWriteOffFiltersAndDecimalQuantities",
+  "labels": [
+    {
+      "name": "package",
+      "value": "com.erp.tests.ui.DefectExcelExportUiTest"
+    },
+    {
+      "name": "testClass",
+      "value": "com.erp.tests.ui.DefectExcelExportUiTest"
+    },
+    {
+      "name": "testMethod",
+      "value": "exportsWriteOffFiltersAndDecimalQuantities"
+    },
+    {
+      "name": "parentSuite",
+      "value": "Брак — експорт в Excel"
+    },
+    {
+      "name": "suite",
+      "value": "Defect Excel export UI and content"
+    },
+    {
+      "name": "subSuite",
+      "value": "com.erp.tests.ui.DefectExcelExportUiTest"
+    },
+    {
+      "name": "host",
+      "value": "Laptop"
+    },
+    {
+      "name": "thread",
+      "value": "23048@Laptop.main(3)"
+    },
+    {
+      "name": "framework",
+      "value": "testng"
+    },
+    {
+      "name": "language",
+      "value": "java"
+    },
+    {
+      "name": "feature",
+      "value": "Брак — експорт в Excel"
+    },
+    {
+      "name": "epic",
+      "value": "Defects"
+    },
+    {
+      "name": "severity",
+      "value": "critical"
+    },
+    {
+      "name": "testCaseId",
+      "value": "TC-DEF-XLSX-004"
+    }
+  ],
+  "links": [
+    {
+      "name": "TestCase",
+      "url": "TC-DEF-XLSX-004",
+      "type": "tms"
+    },
+    {
+      "name": "Брак (/defects)",
+      "url": "https://dev.cukerochka.sbs/defects"
+    }
+  ],
+  "name": "[TC-DEF-XLSX-004] exportsWriteOffFiltersAndDecimalQuantities",
+  "status": "passed",
+  "statusDetails": {
+    "known": false,
+    "muted": false,
+    "flaky": false
+  },
+  "stage": "finished",
+  "description": "Очікується успішний XLSX із точним складом рядків. Реальні фільтри клієнта: resourceSearch, startDate/endDate, types[], isWriteOff, storageIds. Основні стовпці відповідають поточному журналу. Списано = залишок 0; Не списано включає частково списаний брак; Excel має залишок 3.25 та списання 1.25.",
+  "steps": [
+    {
+      "name": "Перехід: Брак (/defects)",
+      "status": "passed",
+      "stage": "finished",
+      "steps": [],
+      "attachments": [],
+      "parameters": [],
+      "start": 1797337074076,
+      "stop": 1797337074520
+    }
+  ],
+  "attachments": [
+    {
+      "name": "TC-DEF-XLSX-004 — повне списання",
+      "source": "d54fa8b2-6c8a-4de7-acfe-bd899b0e7e7c-attachment.png",
+      "type": "image/png"
+    },
+    {
+      "name": "Експорт дефектів (2026-12-15T14_17_57).xlsx",
+      "source": "7b6cc7ab-fc36-4e29-b2da-6853ea2c4684-attachment.xlsx",
+      "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+    },
+    {
+      "name": "TC-DEF-XLSX-004 — не списано повністю",
+      "source": "a6d87bc1-5ecc-4a99-9db7-5e5a043dd506-attachment.png",
+      "type": "image/png"
+    },
+    {
+      "name": "Експорт дефектів (2026-12-15T14_17_58).xlsx",
+      "source": "d8051db3-3a61-4eb8-afce-d61b2bfad4bb-attachment.xlsx",
+      "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+    },
+    {
+      "name": "TC-DEF-XLSX-004 - final state",
+      "source": "e427535c-cb90-4b61-823e-f1f3cc77fe2e-attachment.png",
+      "type": "image/png"
+    }
+  ],
+  "parameters": [
+    {
+      "name": "URL",
+      "value": "https://dev.cukerochka.sbs/defects"
+    }
+  ],
+  "start": 1797337074075,
+  "stop": 1797337079486
+}

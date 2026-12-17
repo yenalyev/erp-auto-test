@@ -1,0 +1,489 @@
+{
+  "remoteRunId": "rel-export-fix-retest-dev-20261027-02",
+  "environment": "dev",
+  "backendUrl": "https://dev.cukerochka.sbs/server",
+  "testngTotals": {
+    "ignored": "0",
+    "total": "18",
+    "passed": "18",
+    "failed": "0",
+    "skipped": "0"
+  },
+  "interrupted": false,
+  "rawMethods": [
+    {
+      "className": "com.erp.tests.functional.relocation.RelocationBatchTechMapExportTest",
+      "method": "exportHasBatchAndTechMapColumns",
+      "status": "PASS",
+      "message": ""
+    },
+    {
+      "className": "com.erp.tests.functional.relocation.RelocationBatchTechMapExportTest",
+      "method": "oneResourceExportsOneRowPerProducedBatchWithItsTechMap",
+      "status": "PASS",
+      "message": ""
+    },
+    {
+      "className": "com.erp.tests.functional.relocation.RelocationBatchTechMapExportTest",
+      "method": "multiResourceExportKeepsBatchRowsUnderTheirOwnResource",
+      "status": "PASS",
+      "message": ""
+    },
+    {
+      "className": "com.erp.tests.functional.relocation.RelocationBatchTechMapExportTest",
+      "method": "externalBatchExportsWithoutUnrelatedTechMap",
+      "status": "PASS",
+      "message": ""
+    },
+    {
+      "className": "com.erp.tests.functional.relocation.RelocationBatchTechMapExportTest",
+      "method": "defaultAndFalseAggregateBatchesWithoutChangingRelocation",
+      "status": "PASS",
+      "message": ""
+    },
+    {
+      "className": "com.erp.tests.functional.relocation.RelocationBatchTechMapExportTest",
+      "method": "globalAndJournalExportsHaveIdenticalBaseRowsAndDenyAnonymous",
+      "status": "PASS",
+      "message": ""
+    },
+    {
+      "className": "com.erp.tests.ui.RelocationExportColumnsUiTest",
+      "method": "globalExportDownloadsCorrectColumnsAndAllKinds",
+      "status": "PASS",
+      "message": ""
+    },
+    {
+      "className": "com.erp.tests.ui.RelocationExportColumnsUiTest",
+      "method": "sentAndReceivedScreensMatchExportedResourceAmounts",
+      "status": "PASS",
+      "message": ""
+    },
+    {
+      "className": "com.erp.tests.ui.RelocationExportColumnsUiTest",
+      "method": "globalCheckboxDefaultsOffAndSwitchesBatchRowsWithoutLosingQuantities",
+      "status": "PASS",
+      "message": ""
+    },
+    {
+      "className": "com.erp.tests.functional.analytics.RelocationExportColumnsApiTest",
+      "method": "exactHeadersAndColumnOrder",
+      "status": "PASS",
+      "message": ""
+    },
+    {
+      "className": "com.erp.tests.functional.analytics.RelocationExportColumnsApiTest",
+      "method": "kindBelongsToRecipientRow",
+      "status": "PASS",
+      "message": ""
+    },
+    {
+      "className": "com.erp.tests.functional.analytics.RelocationExportColumnsApiTest",
+      "method": "recipientGroupsAcrossAllKinds",
+      "status": "PASS",
+      "message": ""
+    },
+    {
+      "className": "com.erp.tests.functional.analytics.RelocationExportColumnsApiTest",
+      "method": "senderGroupsAreIndependentOfRecipientGroups",
+      "status": "PASS",
+      "message": ""
+    },
+    {
+      "className": "com.erp.tests.functional.analytics.RelocationExportColumnsApiTest",
+      "method": "excelMatchesBothJournalTabsWithoutDuplicatingBatchRows",
+      "status": "PASS",
+      "message": ""
+    },
+    {
+      "className": "com.erp.tests.functional.analytics.RelocationExportColumnsApiTest",
+      "method": "dateRangeIncludesTodayAndExcludesTomorrow",
+      "status": "PASS",
+      "message": ""
+    },
+    {
+      "className": "com.erp.tests.ui.RelocationBatchTechMapExportUiTest",
+      "method": "receiveJournalDownloadsWorkbookWithBatchColumn",
+      "status": "PASS",
+      "message": ""
+    },
+    {
+      "className": "com.erp.tests.ui.RelocationBatchTechMapExportUiTest",
+      "method": "sentHistoryDownloadsWorkbookWithBatchColumn",
+      "status": "PASS",
+      "message": ""
+    },
+    {
+      "className": "com.erp.tests.ui.RelocationBatchTechMapExportUiTest",
+      "method": "logisticsDownloadsSameBaseFormat",
+      "status": "PASS",
+      "message": ""
+    }
+  ],
+  "configurationFailures": [],
+  "rawCounts": {
+    "PASS": 18
+  },
+  "caseCounts": {
+    "PASS": 18
+  },
+  "invocations": [
+    {
+      "testCaseId": "TC-REL-XLS-008",
+      "status": "PASS",
+      "durationMs": 3066,
+      "executedAt": "2026-10-27T16:19:09",
+      "errorMessage": null,
+      "attachments": [
+        "docs\\audits\\2026-10-27\\rel-export-fix-retest-dev-20261027-02-evidence\\TC-REL-XLS-008-b6728b81-9e3b-41a0-a995-bf07ce8d40e5-attachment.xlsx",
+        "docs\\audits\\2026-10-27\\rel-export-fix-retest-dev-20261027-02-evidence\\TC-REL-XLS-008-f46101e2-6716-4386-acd3-7e6d7c8f69f6-attachment.xlsx",
+        "docs\\audits\\2026-10-27\\rel-export-fix-retest-dev-20261027-02-evidence\\TC-REL-XLS-008-aa909108-0897-4152-85e4-c9a39b1fd2b9-attachment.xlsx",
+        "docs\\audits\\2026-10-27\\rel-export-fix-retest-dev-20261027-02-evidence\\TC-REL-XLS-008-38e6222b-6ad5-43a8-bbd3-fe35f4797595-attachment.xlsx"
+      ],
+      "fullName": "com.erp.tests.functional.relocation.RelocationBatchTechMapExportTest.globalAndJournalExportsHaveIdenticalBaseRowsAndDenyAnonymous"
+    },
+    {
+      "testCaseId": "TC-REL-XLS-009",
+      "status": "PASS",
+      "durationMs": 4485,
+      "executedAt": "2026-10-27T16:19:45",
+      "errorMessage": null,
+      "attachments": [
+        "docs\\audits\\2026-10-27\\rel-export-fix-retest-dev-20261027-02-evidence\\TC-REL-XLS-009-fea3c8a6-61eb-4335-ac03-623ac56a2c7f-attachment.png",
+        "docs\\audits\\2026-10-27\\rel-export-fix-retest-dev-20261027-02-evidence\\TC-REL-XLS-009-1c34d27d-a496-4a86-b8d3-c6fe6715ca69-attachment.png",
+        "docs\\audits\\2026-10-27\\rel-export-fix-retest-dev-20261027-02-evidence\\TC-REL-XLS-009-8a018e81-75e5-49d5-b90b-495f1266ea8b-attachment.xlsx"
+      ],
+      "fullName": "com.erp.tests.ui.RelocationBatchTechMapExportUiTest.logisticsDownloadsSameBaseFormat"
+    },
+    {
+      "testCaseId": "TC-REL-COL-UI-002",
+      "status": "PASS",
+      "durationMs": 15365,
+      "executedAt": "2026-10-27T16:18:03",
+      "errorMessage": null,
+      "attachments": [
+        "docs\\audits\\2026-10-27\\rel-export-fix-retest-dev-20261027-02-evidence\\TC-REL-COL-UI-002-89ce5469-42d2-4a31-bfe0-4cc6f42848c2-attachment.png",
+        "docs\\audits\\2026-10-27\\rel-export-fix-retest-dev-20261027-02-evidence\\TC-REL-COL-UI-002-ea1c711f-28e4-4037-beb4-7af9e222cb77-attachment.png",
+        "docs\\audits\\2026-10-27\\rel-export-fix-retest-dev-20261027-02-evidence\\TC-REL-COL-UI-002-69a6f2f7-e85e-4b36-9157-4c87b9b8f881-attachment.xlsx",
+        "docs\\audits\\2026-10-27\\rel-export-fix-retest-dev-20261027-02-evidence\\TC-REL-COL-UI-002-2a0dff8d-a9eb-4a19-9560-b7acdb7d08fb-attachment.png"
+      ],
+      "fullName": "com.erp.tests.ui.RelocationExportColumnsUiTest.sentAndReceivedScreensMatchExportedResourceAmounts"
+    },
+    {
+      "testCaseId": "TC-REL-COL-API-005",
+      "status": "PASS",
+      "durationMs": 3923,
+      "executedAt": "2026-10-27T16:14:57",
+      "errorMessage": null,
+      "attachments": [
+        "docs\\audits\\2026-10-27\\rel-export-fix-retest-dev-20261027-02-evidence\\TC-REL-COL-API-005-2d345d45-fdec-456e-8bbc-a2a5d9e0e3c1-attachment.xlsx",
+        "docs\\audits\\2026-10-27\\rel-export-fix-retest-dev-20261027-02-evidence\\TC-REL-COL-API-005-aacb05ee-5488-494e-8749-de00907e8914-attachment.xlsx"
+      ],
+      "fullName": "com.erp.tests.functional.analytics.RelocationExportColumnsApiTest.excelMatchesBothJournalTabsWithoutDuplicatingBatchRows"
+    },
+    {
+      "testCaseId": "TC-REL-COL-UI-001",
+      "status": "PASS",
+      "durationMs": 8982,
+      "executedAt": "2026-10-27T16:17:53",
+      "errorMessage": null,
+      "attachments": [
+        "docs\\audits\\2026-10-27\\rel-export-fix-retest-dev-20261027-02-evidence\\TC-REL-COL-UI-001-62aaff6b-81e7-4107-947d-2296e5f59b7a-attachment.xlsx",
+        "docs\\audits\\2026-10-27\\rel-export-fix-retest-dev-20261027-02-evidence\\TC-REL-COL-UI-001-ba56f395-49dc-46fa-932f-9b92fe2c83f8-attachment.png",
+        "docs\\audits\\2026-10-27\\rel-export-fix-retest-dev-20261027-02-evidence\\TC-REL-COL-UI-001-a2ad1047-714a-40ab-9883-afb138d749c8-attachment.png"
+      ],
+      "fullName": "com.erp.tests.ui.RelocationExportColumnsUiTest.globalExportDownloadsCorrectColumnsAndAllKinds"
+    },
+    {
+      "testCaseId": "TC-REL-XLS-007",
+      "status": "PASS",
+      "durationMs": 2400,
+      "executedAt": "2026-10-27T16:19:07",
+      "errorMessage": null,
+      "attachments": [
+        "docs\\audits\\2026-10-27\\rel-export-fix-retest-dev-20261027-02-evidence\\TC-REL-XLS-007-1160c50f-adac-4223-bbd6-08076a865c8d-attachment.xlsx",
+        "docs\\audits\\2026-10-27\\rel-export-fix-retest-dev-20261027-02-evidence\\TC-REL-XLS-007-f08af066-3de0-43b0-be15-1e267468236b-attachment.xlsx",
+        "docs\\audits\\2026-10-27\\rel-export-fix-retest-dev-20261027-02-evidence\\TC-REL-XLS-007-81fb03d5-f1e7-4c10-b252-0f6734cf0092-attachment.xlsx",
+        "docs\\audits\\2026-10-27\\rel-export-fix-retest-dev-20261027-02-evidence\\TC-REL-XLS-007-98ef7eac-92e6-42fc-8f6d-6f5dd1280b85-attachment.xlsx"
+      ],
+      "fullName": "com.erp.tests.functional.relocation.RelocationBatchTechMapExportTest.defaultAndFalseAggregateBatchesWithoutChangingRelocation"
+    },
+    {
+      "testCaseId": "TC-REL-XLS-002",
+      "status": "PASS",
+      "durationMs": 435,
+      "executedAt": "2026-10-27T16:19:06",
+      "errorMessage": null,
+      "attachments": [
+        "docs\\audits\\2026-10-27\\rel-export-fix-retest-dev-20261027-02-evidence\\TC-REL-XLS-002-78688f47-62de-40b7-88df-a75d100827de-attachment.xlsx"
+      ],
+      "fullName": "com.erp.tests.functional.relocation.RelocationBatchTechMapExportTest.oneResourceExportsOneRowPerProducedBatchWithItsTechMap"
+    },
+    {
+      "testCaseId": "TC-REL-XLS-004",
+      "status": "PASS",
+      "durationMs": 552,
+      "executedAt": "2026-10-27T16:19:07",
+      "errorMessage": null,
+      "attachments": [
+        "docs\\audits\\2026-10-27\\rel-export-fix-retest-dev-20261027-02-evidence\\TC-REL-XLS-004-b552be8b-527f-4c50-afb6-89ee036e24d5-attachment.xlsx"
+      ],
+      "fullName": "com.erp.tests.functional.relocation.RelocationBatchTechMapExportTest.externalBatchExportsWithoutUnrelatedTechMap"
+    },
+    {
+      "testCaseId": "TC-REL-COL-API-004",
+      "status": "PASS",
+      "durationMs": 750,
+      "executedAt": "2026-10-27T16:14:56",
+      "errorMessage": null,
+      "attachments": [
+        "docs\\audits\\2026-10-27\\rel-export-fix-retest-dev-20261027-02-evidence\\TC-REL-COL-API-004-0704283c-0e9f-498f-b267-56fa63db5547-attachment.xlsx"
+      ],
+      "fullName": "com.erp.tests.functional.analytics.RelocationExportColumnsApiTest.senderGroupsAreIndependentOfRecipientGroups"
+    },
+    {
+      "testCaseId": "TC-REL-COL-API-001",
+      "status": "PASS",
+      "durationMs": 11843,
+      "executedAt": "2026-10-27T16:13:31",
+      "errorMessage": null,
+      "attachments": [
+        "docs\\audits\\2026-10-27\\rel-export-fix-retest-dev-20261027-02-evidence\\TC-REL-COL-API-001-613568c0-7b92-46f6-85fe-7a90daba2c59-attachment.xlsx"
+      ],
+      "fullName": "com.erp.tests.functional.analytics.RelocationExportColumnsApiTest.exactHeadersAndColumnOrder"
+    },
+    {
+      "testCaseId": "TC-REL-XLS-006",
+      "status": "PASS",
+      "durationMs": 3437,
+      "executedAt": "2026-10-27T16:19:42",
+      "errorMessage": null,
+      "attachments": [
+        "docs\\audits\\2026-10-27\\rel-export-fix-retest-dev-20261027-02-evidence\\TC-REL-XLS-006-d2f40c0a-9588-4d4d-b3e9-1678628e1959-attachment.png",
+        "docs\\audits\\2026-10-27\\rel-export-fix-retest-dev-20261027-02-evidence\\TC-REL-XLS-006-35335f0a-af6e-463b-a81e-9deb1e389d5b-attachment.xlsx",
+        "docs\\audits\\2026-10-27\\rel-export-fix-retest-dev-20261027-02-evidence\\TC-REL-XLS-006-2af5dd15-b480-44e4-a86a-1046fdad4dee-attachment.png",
+        "docs\\audits\\2026-10-27\\rel-export-fix-retest-dev-20261027-02-evidence\\TC-REL-XLS-006-d8fc8779-2178-4dc7-8a77-ad5596d3b216-attachment.png",
+        "docs\\audits\\2026-10-27\\rel-export-fix-retest-dev-20261027-02-evidence\\TC-REL-XLS-006-4c37b90b-e81d-4f43-b5d9-78363d48d842-attachment.xlsx",
+        "docs\\audits\\2026-10-27\\rel-export-fix-retest-dev-20261027-02-evidence\\TC-REL-XLS-006-c16829f0-f370-4e92-bd99-a769a807c694-attachment.png"
+      ],
+      "fullName": "com.erp.tests.ui.RelocationBatchTechMapExportUiTest.sentHistoryDownloadsWorkbookWithBatchColumn"
+    },
+    {
+      "testCaseId": "TC-REL-COL-UI-003",
+      "status": "PASS",
+      "durationMs": 5796,
+      "executedAt": "2026-10-27T16:18:18",
+      "errorMessage": null,
+      "attachments": [
+        "docs\\audits\\2026-10-27\\rel-export-fix-retest-dev-20261027-02-evidence\\TC-REL-COL-UI-003-b44a988e-6623-461e-a21e-1847b7fc1b0c-attachment.png",
+        "docs\\audits\\2026-10-27\\rel-export-fix-retest-dev-20261027-02-evidence\\TC-REL-COL-UI-003-1db8ce56-21ce-4f81-89f1-f75ab80f2cfb-attachment.xlsx",
+        "docs\\audits\\2026-10-27\\rel-export-fix-retest-dev-20261027-02-evidence\\TC-REL-COL-UI-003-b93b0275-a16f-4ea6-ab0c-9b3e90ab414a-attachment.png",
+        "docs\\audits\\2026-10-27\\rel-export-fix-retest-dev-20261027-02-evidence\\TC-REL-COL-UI-003-fc507e5b-cbea-4b09-9731-ba93d18e7224-attachment.xlsx",
+        "docs\\audits\\2026-10-27\\rel-export-fix-retest-dev-20261027-02-evidence\\TC-REL-COL-UI-003-e6cb1588-1365-4e0e-83b7-df997c9874e1-attachment.png",
+        "docs\\audits\\2026-10-27\\rel-export-fix-retest-dev-20261027-02-evidence\\TC-REL-COL-UI-003-320c3142-b16c-41de-9a6c-248a56489b04-attachment.xlsx",
+        "docs\\audits\\2026-10-27\\rel-export-fix-retest-dev-20261027-02-evidence\\TC-REL-COL-UI-003-7bbb6192-b62e-4be0-b4cd-949ac13cfaf1-attachment.png"
+      ],
+      "fullName": "com.erp.tests.ui.RelocationExportColumnsUiTest.globalCheckboxDefaultsOffAndSwitchesBatchRowsWithoutLosingQuantities"
+    },
+    {
+      "testCaseId": "TC-REL-COL-API-003",
+      "status": "PASS",
+      "durationMs": 49981,
+      "executedAt": "2026-10-27T16:14:06",
+      "errorMessage": null,
+      "attachments": [
+        "docs\\audits\\2026-10-27\\rel-export-fix-retest-dev-20261027-02-evidence\\TC-REL-COL-API-003-337cbbff-e37a-4e1a-8ece-bdc0666926ab-attachment.xlsx"
+      ],
+      "fullName": "com.erp.tests.functional.analytics.RelocationExportColumnsApiTest.recipientGroupsAcrossAllKinds"
+    },
+    {
+      "testCaseId": "TC-REL-XLS-005",
+      "status": "PASS",
+      "durationMs": 5128,
+      "executedAt": "2026-10-27T16:19:36",
+      "errorMessage": null,
+      "attachments": [
+        "docs\\audits\\2026-10-27\\rel-export-fix-retest-dev-20261027-02-evidence\\TC-REL-XLS-005-07835623-8235-44e0-b1ef-ab9b61474b9a-attachment.png",
+        "docs\\audits\\2026-10-27\\rel-export-fix-retest-dev-20261027-02-evidence\\TC-REL-XLS-005-ff17f0b0-2ccd-4a84-9d3c-650df5c1962b-attachment.xlsx",
+        "docs\\audits\\2026-10-27\\rel-export-fix-retest-dev-20261027-02-evidence\\TC-REL-XLS-005-94a93124-9dfb-48bb-836a-5c59aed781f4-attachment.png",
+        "docs\\audits\\2026-10-27\\rel-export-fix-retest-dev-20261027-02-evidence\\TC-REL-XLS-005-47286073-878d-4473-a287-d90d17daa1ec-attachment.png",
+        "docs\\audits\\2026-10-27\\rel-export-fix-retest-dev-20261027-02-evidence\\TC-REL-XLS-005-8d0179be-4cbe-4e5b-81fa-50a692f901fb-attachment.xlsx",
+        "docs\\audits\\2026-10-27\\rel-export-fix-retest-dev-20261027-02-evidence\\TC-REL-XLS-005-c812ba1c-4d18-427c-86ad-8c03d91b6e62-attachment.png"
+      ],
+      "fullName": "com.erp.tests.ui.RelocationBatchTechMapExportUiTest.receiveJournalDownloadsWorkbookWithBatchColumn"
+    },
+    {
+      "testCaseId": "TC-REL-COL-API-002",
+      "status": "PASS",
+      "durationMs": 23098,
+      "executedAt": "2026-10-27T16:13:43",
+      "errorMessage": null,
+      "attachments": [
+        "docs\\audits\\2026-10-27\\rel-export-fix-retest-dev-20261027-02-evidence\\TC-REL-COL-API-002-194c94a9-b7c6-49ea-9c3e-08b7a84ba114-attachment.xlsx"
+      ],
+      "fullName": "com.erp.tests.functional.analytics.RelocationExportColumnsApiTest.kindBelongsToRecipientRow"
+    },
+    {
+      "testCaseId": "TC-REL-COL-API-006",
+      "status": "PASS",
+      "durationMs": 1288,
+      "executedAt": "2026-10-27T16:15:01",
+      "errorMessage": null,
+      "attachments": [
+        "docs\\audits\\2026-10-27\\rel-export-fix-retest-dev-20261027-02-evidence\\TC-REL-COL-API-006-3fd43c06-1dde-45ed-9074-0b04bde1eed7-attachment.xlsx",
+        "docs\\audits\\2026-10-27\\rel-export-fix-retest-dev-20261027-02-evidence\\TC-REL-COL-API-006-650f9ed5-72b7-4bbc-84ae-6e0e8db23240-attachment.xlsx"
+      ],
+      "fullName": "com.erp.tests.functional.analytics.RelocationExportColumnsApiTest.dateRangeIncludesTodayAndExcludesTomorrow"
+    },
+    {
+      "testCaseId": "TC-REL-XLS-001",
+      "status": "PASS",
+      "durationMs": 419,
+      "executedAt": "2026-10-27T16:19:05",
+      "errorMessage": null,
+      "attachments": [
+        "docs\\audits\\2026-10-27\\rel-export-fix-retest-dev-20261027-02-evidence\\TC-REL-XLS-001-f8af58cd-8b63-4d3a-879d-8b32edca779f-attachment.xlsx"
+      ],
+      "fullName": "com.erp.tests.functional.relocation.RelocationBatchTechMapExportTest.exportHasBatchAndTechMapColumns"
+    },
+    {
+      "testCaseId": "TC-REL-XLS-003",
+      "status": "PASS",
+      "durationMs": 559,
+      "executedAt": "2026-10-27T16:19:06",
+      "errorMessage": null,
+      "attachments": [
+        "docs\\audits\\2026-10-27\\rel-export-fix-retest-dev-20261027-02-evidence\\TC-REL-XLS-003-9a7221f5-b322-4259-b809-9f8b59e11057-attachment.xlsx"
+      ],
+      "fullName": "com.erp.tests.functional.relocation.RelocationBatchTechMapExportTest.multiResourceExportKeepsBatchRowsUnderTheirOwnResource"
+    }
+  ],
+  "results": [
+    {
+      "testCaseId": "TC-REL-XLS-008",
+      "status": "PASS",
+      "durationMs": 3066,
+      "executedAt": "2026-10-27T16:19:09",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-REL-XLS-009",
+      "status": "PASS",
+      "durationMs": 4485,
+      "executedAt": "2026-10-27T16:19:45",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-REL-COL-UI-002",
+      "status": "PASS",
+      "durationMs": 15365,
+      "executedAt": "2026-10-27T16:18:03",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-REL-COL-API-005",
+      "status": "PASS",
+      "durationMs": 3923,
+      "executedAt": "2026-10-27T16:14:57",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-REL-COL-UI-001",
+      "status": "PASS",
+      "durationMs": 8982,
+      "executedAt": "2026-10-27T16:17:53",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-REL-XLS-007",
+      "status": "PASS",
+      "durationMs": 2400,
+      "executedAt": "2026-10-27T16:19:07",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-REL-XLS-002",
+      "status": "PASS",
+      "durationMs": 435,
+      "executedAt": "2026-10-27T16:19:06",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-REL-XLS-004",
+      "status": "PASS",
+      "durationMs": 552,
+      "executedAt": "2026-10-27T16:19:07",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-REL-COL-API-004",
+      "status": "PASS",
+      "durationMs": 750,
+      "executedAt": "2026-10-27T16:14:56",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-REL-COL-API-001",
+      "status": "PASS",
+      "durationMs": 11843,
+      "executedAt": "2026-10-27T16:13:31",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-REL-XLS-006",
+      "status": "PASS",
+      "durationMs": 3437,
+      "executedAt": "2026-10-27T16:19:42",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-REL-COL-UI-003",
+      "status": "PASS",
+      "durationMs": 5796,
+      "executedAt": "2026-10-27T16:18:18",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-REL-COL-API-003",
+      "status": "PASS",
+      "durationMs": 49981,
+      "executedAt": "2026-10-27T16:14:06",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-REL-XLS-005",
+      "status": "PASS",
+      "durationMs": 5128,
+      "executedAt": "2026-10-27T16:19:36",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-REL-COL-API-002",
+      "status": "PASS",
+      "durationMs": 23098,
+      "executedAt": "2026-10-27T16:13:43",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-REL-COL-API-006",
+      "status": "PASS",
+      "durationMs": 1288,
+      "executedAt": "2026-10-27T16:15:01",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-REL-XLS-001",
+      "status": "PASS",
+      "durationMs": 419,
+      "executedAt": "2026-10-27T16:19:05",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-REL-XLS-003",
+      "status": "PASS",
+      "durationMs": 559,
+      "executedAt": "2026-10-27T16:19:06",
+      "errorMessage": null
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "projectId": 1,
+  "featureId": 128,
+  "remoteRunId": "relocation-user-retry-dev-20261031-02",
+  "runName": "Повтор користувачем після конкурентного 409 — dev 31.10.2026",
+  "environment": "dev",
+  "suite": "relocations (targeted API methods)",
+  "results": [
+    {
+      "testCaseId": "TC-REL-RECEIVED-DATE-006",
+      "status": "PASS",
+      "durationMs": 17930,
+      "executedAt": "2026-10-31T10:48:59",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-REL-RECEIVED-DATE-004",
+      "status": "PASS",
+      "durationMs": 5416,
+      "executedAt": "2026-10-31T10:49:32",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-REL-RECEIVED-DATE-005",
+      "status": "PASS",
+      "durationMs": 9335,
+      "executedAt": "2026-10-31T10:49:17",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-REL-RECEIVED-DATE-003",
+      "status": "PASS",
+      "durationMs": 5293,
+      "executedAt": "2026-10-31T10:49:26",
+      "errorMessage": null
+    }
+  ]
+}

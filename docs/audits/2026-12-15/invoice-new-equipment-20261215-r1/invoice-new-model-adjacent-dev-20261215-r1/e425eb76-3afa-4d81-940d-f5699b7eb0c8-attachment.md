@@ -1,0 +1,5 @@
+# SUPPLIER_INVOICE_GET
+
+```
+{"id":142,"supplier":{"id":16760,"name":"invoice-import-control-loc_1797342959933_T3"},"number":"IPb10c88f6ba9d-access","documentDate":"2026-12-15","status":"DRAFT","comment":null,"services":[{"id":16762,"name":"IPb10c88f6ba9d-service-loc_1797342966226_T3"}],"lines":[{"id":167,"position":0,"kind":"RESOURCE","resourceId":18147,"equipmentModelId":null,"itemName":"IPb10c88f6ba9d Alpha","unit":"шт","accResourceId":null,"amount":2.00000,"unitPrice":null,"nomenclatureCode":null,"documentUnit":null,"grade":null,"sum":null,"manualSum":null,"matched":0,"matches":[],"units":[]}],"files":[{"id":65,"name":"invoice.png","contentType":"image/png","createdAt":"2026-12-15T13:56:07.475794Z","createdBy":"vector"}],"declared":2.00000,"matched":0,"unit":"шт","awaitingGoods":false,"closedAt":null,"closedBy":null,"cancelledAt":null,"cancelledBy":null,"createdAt":"2026-12-15T13:56:07.467474Z","createdBy":"vector","version":1,"operations":["EDIT","IDENTIFY","DELETE","ENTER","MATCH","CANCEL"],"closeBlockedBy":"FORBIDDEN","reopened":false,"sourceReceipt":null,"review":{"ready":false,"attention":[],"incompleteKits":[]}}
+```

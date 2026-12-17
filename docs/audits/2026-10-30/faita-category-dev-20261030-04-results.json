@@ -1,0 +1,119 @@
+{
+  "runId": "faita-category-dev-20261030-04",
+  "testng": {
+    "ignored": "0",
+    "total": "2",
+    "passed": "0",
+    "failed": "2",
+    "skipped": "0"
+  },
+  "results": [
+    {
+      "testCaseId": "TC-FMAP-UI-024",
+      "status": "FAIL",
+      "durationMs": 19440,
+      "executedAt": "2026-10-30T14:04:39",
+      "errorMessage": "Successive multi-select search blocked; explicit open state/key events did not resolve missing accessible option. See DOM diagnostic execution 06. Locator expected to be visible\nCall log:\n  - Locator.expect with timeout 5000ms\n  - waiting for getByRole(AriaRole.OPTION, new Page.GetByRoleOptions().setName(\"Ініціатори\").setExact(true))",
+      "method": "ammoKeyboardCategoryFilterBothForms",
+      "evidence": [
+        {
+          "name": "TC-FMAP-UI-024 — початкова форма співставлення",
+          "source": "a46d2795-9bbb-48b1-836d-3935290f362b-attachment.png",
+          "type": "image/png"
+        },
+        {
+          "name": "TC-FMAP-UI-024 — категорії [Боєприпас]; результати 1",
+          "source": "67fb74ae-87c0-42e8-9ed5-d13f0ab1f698-attachment.png",
+          "type": "image/png"
+        },
+        {
+          "name": "TC-FMAP-UI-024 — категорії [Ініціатори]; результати 1",
+          "source": "91b57c82-59b9-4c21-ba26-3c32e3fab065-attachment.png",
+          "type": "image/png"
+        },
+        {
+          "name": "TC-FMAP-UI-024 — категорії [Ініціатори]; результати 0",
+          "source": "b330f2bb-6935-4c0b-b4bd-94f07a0e3189-attachment.png",
+          "type": "image/png"
+        },
+        {
+          "name": "TC-FMAP-UI-024 - failure",
+          "source": "c38887f5-4535-44be-8d71-c3ee0dbb96dd-attachment.png",
+          "type": "image/png"
+        },
+        {
+          "name": "TC-FMAP-UI-024 — search evidence",
+          "source": "fa3557fa-2ff5-4349-a63e-cb11a8a5fd9e-attachment.txt",
+          "type": "application/json"
+        },
+        {
+          "name": "TC-FMAP-UI-024 — search evidence",
+          "source": "88477f90-a105-4564-aa14-35400458ca48-attachment.txt",
+          "type": "application/json"
+        },
+        {
+          "name": "TC-FMAP-UI-024 — search evidence",
+          "source": "5c95cd0e-c39a-4a5c-ac0b-6342d26b0b69-attachment.txt",
+          "type": "application/json"
+        }
+      ],
+      "trace": "org.opentest4j.AssertionFailedError: Locator expected to be visible\nCall log:\n  - Locator.expect with timeout 5000ms\n  - waiting for getByRole(AriaRole.OPTION, new Page.GetByRoleOptions().setName(\"Ініціатори\").setExact(true))\r\n\tat com.microsoft.playwright.impl.AssertionsBase.expectImpl(AssertionsBase.java:69)\r\n\tat com.microsoft.playwright.impl.AssertionsBase.expectImpl(AssertionsBase.java:50)\r\n\tat com.microsoft.playwright.impl.LocatorAssertionsImpl.expectTrue(LocatorAssertionsImpl.java:445)\r\n\tat com.microsoft.playwright.impl.LocatorAssertionsImpl.isVisible(LocatorAssertionsImpl.java:440)\r\n\tat com.microsoft.playwright.assertions.LocatorAssertions.isVisible(LocatorAssertions.java:830)\r\n\tat com.erp.pages.FaitaMappingCategoryPage.selectCategories(FaitaMappingCategoryPage.java:32)\r\n\tat com.erp.tests.ui.FaitaMappingCategoryUiTest.verify(FaitaMappingCategoryUiTest.java:69)\r\n\tat com.erp.tests.ui.FaitaMappingCategoryUiTest.ammoKeyboardCategoryFilterBothForms(FaitaMappingCategoryUiTest.java:101)\r\n\tat java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)\r\n\tat java.base/java.lang.reflect.Method.invoke(Method.java:580)\r\n\tat org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)\r\n\tat org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:686)\r\n\tat org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)\r\n\tat org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)\r\n\tat org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:992)\r\n\tat org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)\r\n\tat org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)\r\n\tat org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)\r\n\tat java.base/java.util.ArrayList.forEach(ArrayList.java:1596)\r\n\tat org.testng.TestRunner.privateRun(TestRunner.java:739)\r\n\tat org.testng.TestRunner.run(TestRunner.java:614)\r\n\tat org.testng.SuiteRunner.runTest(SuiteRunner.java:421)\r\n\tat org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)\r\n\tat org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)\r\n\tat org.testng.SuiteRunner.run(SuiteRunner.java:312)\r\n\tat org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)\r\n\tat org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)\r\n\tat org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)\r\n\tat org.testng.TestNG.runSuitesLocally(TestNG.java:1208)\r\n\tat org.testng.TestNG.runSuites(TestNG.java:1112)\r\n\tat org.testng.TestNG.run(TestNG.java:1079)\r\n\tat org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:155)\r\n\tat org.apache.maven.surefire.testng.TestNGDirectoryTestSuite.executeSingleClass(TestNGDirectoryTestSuite.java:102)\r\n\tat org.apache.maven.surefire.testng.TestNGDirectoryTestSuite.execute(TestNGDirectoryTestSuite.java:91)\r\n\tat org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:137)\r\n\tat org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)\r\n\tat org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)\r\n\tat org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)\r\n\tat org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)\r\n"
+    },
+    {
+      "testCaseId": "TC-FMAP-UI-025",
+      "status": "FAIL",
+      "durationMs": 22330,
+      "executedAt": "2026-10-30T14:05:01",
+      "errorMessage": "Successive multi-select search blocked; explicit open state/key events did not resolve missing accessible option. See DOM diagnostic execution 06. Locator expected to be visible\nCall log:\n  - Locator.expect with timeout 5000ms\n  - waiting for getByRole(AriaRole.OPTION, new Page.GetByRoleOptions().setName(\"Боєприпас\").setExact(true))",
+      "method": "initiatorKeyboardCategoryFilterBothForms",
+      "evidence": [
+        {
+          "name": "TC-FMAP-UI-025 — початкова форма співставлення",
+          "source": "7d0e4d5a-ed62-41f5-af38-442443c05076-attachment.png",
+          "type": "image/png"
+        },
+        {
+          "name": "TC-FMAP-UI-025 — категорії [Ініціатори]; результати 1",
+          "source": "63ad0c55-281c-43b8-97fd-a6b8ab779959-attachment.png",
+          "type": "image/png"
+        },
+        {
+          "name": "TC-FMAP-UI-025 — категорії [Боєприпас]; результати 1",
+          "source": "a40a2cfe-c7bc-4336-ab3f-60323321f4ba-attachment.png",
+          "type": "image/png"
+        },
+        {
+          "name": "TC-FMAP-UI-025 — категорії [Боєприпас]; результати 0",
+          "source": "10f4ee88-a124-41d4-a1a9-ab66d05e7840-attachment.png",
+          "type": "image/png"
+        },
+        {
+          "name": "TC-FMAP-UI-025 - failure",
+          "source": "c0860923-569a-4179-bfc7-031fac282a53-attachment.png",
+          "type": "image/png"
+        },
+        {
+          "name": "TC-FMAP-UI-025 — search evidence",
+          "source": "2508e334-adc6-49c8-aa05-5f3efda553e4-attachment.txt",
+          "type": "application/json"
+        },
+        {
+          "name": "TC-FMAP-UI-025 — search evidence",
+          "source": "d6726a0d-0ac9-4a50-b09a-7d223a0fabb4-attachment.txt",
+          "type": "application/json"
+        },
+        {
+          "name": "TC-FMAP-UI-025 — search evidence",
+          "source": "606f9262-f31b-4e35-8027-44eff7edd369-attachment.txt",
+          "type": "application/json"
+        }
+      ],
+      "trace": "org.opentest4j.AssertionFailedError: Locator expected to be visible\nCall log:\n  - Locator.expect with timeout 5000ms\n  - waiting for getByRole(AriaRole.OPTION, new Page.GetByRoleOptions().setName(\"Боєприпас\").setExact(true))\r\n\tat com.microsoft.playwright.impl.AssertionsBase.expectImpl(AssertionsBase.java:69)\r\n\tat com.microsoft.playwright.impl.AssertionsBase.expectImpl(AssertionsBase.java:50)\r\n\tat com.microsoft.playwright.impl.LocatorAssertionsImpl.expectTrue(LocatorAssertionsImpl.java:445)\r\n\tat com.microsoft.playwright.impl.LocatorAssertionsImpl.isVisible(LocatorAssertionsImpl.java:440)\r\n\tat com.microsoft.playwright.assertions.LocatorAssertions.isVisible(LocatorAssertions.java:830)\r\n\tat com.erp.pages.FaitaMappingCategoryPage.selectCategories(FaitaMappingCategoryPage.java:32)\r\n\tat com.erp.tests.ui.FaitaMappingCategoryUiTest.verify(FaitaMappingCategoryUiTest.java:69)\r\n\tat com.erp.tests.ui.FaitaMappingCategoryUiTest.initiatorKeyboardCategoryFilterBothForms(FaitaMappingCategoryUiTest.java:109)\r\n\tat java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)\r\n\tat java.base/java.lang.reflect.Method.invoke(Method.java:580)\r\n\tat org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)\r\n\tat org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:686)\r\n\tat org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)\r\n\tat org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)\r\n\tat org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:992)\r\n\tat org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)\r\n\tat org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)\r\n\tat org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)\r\n\tat java.base/java.util.ArrayList.forEach(ArrayList.java:1596)\r\n\tat org.testng.TestRunner.privateRun(TestRunner.java:739)\r\n\tat org.testng.TestRunner.run(TestRunner.java:614)\r\n\tat org.testng.SuiteRunner.runTest(SuiteRunner.java:421)\r\n\tat org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)\r\n\tat org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)\r\n\tat org.testng.SuiteRunner.run(SuiteRunner.java:312)\r\n\tat org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)\r\n\tat org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)\r\n\tat org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)\r\n\tat org.testng.TestNG.runSuitesLocally(TestNG.java:1208)\r\n\tat org.testng.TestNG.runSuites(TestNG.java:1112)\r\n\tat org.testng.TestNG.run(TestNG.java:1079)\r\n\tat org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:155)\r\n\tat org.apache.maven.surefire.testng.TestNGDirectoryTestSuite.executeSingleClass(TestNGDirectoryTestSuite.java:102)\r\n\tat org.apache.maven.surefire.testng.TestNGDirectoryTestSuite.execute(TestNGDirectoryTestSuite.java:91)\r\n\tat org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:137)\r\n\tat org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)\r\n\tat org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)\r\n\tat org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)\r\n\tat org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)\r\n"
+    }
+  ],
+  "cleanup": [
+    "ownedResourceIds=[6870, 6871]; readbackFailures=0",
+    "ownedResourceIds=[6872, 6873]; readbackFailures=0"
+  ],
+  "configurationFailures": []
+}

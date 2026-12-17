@@ -1,0 +1,667 @@
+{
+  "runDirectory": "C:\\Users\\gigam\\IdeaProjects\\erp-auto-test\\target\\order-merge-dev-20261121-02",
+  "counts": {
+    "SKIP": 17
+  },
+  "invocations": [
+    {
+      "className": "com.erp.tests.ui.OrderMergeTest",
+      "method": "adminMergesQuantitiesAndCommentsAndRejectsReplay",
+      "status": "SKIP",
+      "durationMs": 0,
+      "executedAt": "2026-11-21T09:07:16 EET",
+      "errorMessage": "Expecting actual not to be null",
+      "testCaseId": "TC-ORD-MERGE-API-001"
+    },
+    {
+      "className": "com.erp.tests.ui.OrderMergeTest",
+      "method": "concurrentDisjointPairsRemainIsolated",
+      "status": "SKIP",
+      "durationMs": 0,
+      "executedAt": "2026-11-21T09:07:18 EET",
+      "errorMessage": "Expecting actual not to be null",
+      "testCaseId": "TC-ORD-MERGE-API-007"
+    },
+    {
+      "className": "com.erp.tests.ui.OrderMergeTest",
+      "method": "concurrentSameSourcesCreateOneMergedOrder",
+      "status": "SKIP",
+      "durationMs": 0,
+      "executedAt": "2026-11-21T09:07:19 EET",
+      "errorMessage": "Expecting actual not to be null",
+      "testCaseId": "TC-ORD-MERGE-API-006"
+    },
+    {
+      "className": "com.erp.tests.ui.OrderMergeTest",
+      "method": "differentDestinationsAreRejectedAtomically",
+      "status": "SKIP",
+      "durationMs": 0,
+      "executedAt": "2026-11-21T09:07:21 EET",
+      "errorMessage": "Expecting actual not to be null",
+      "testCaseId": "TC-ORD-MERGE-API-008"
+    },
+    {
+      "className": "com.erp.tests.ui.OrderMergeTest",
+      "method": "differentRequestersAreRejectedAtomically",
+      "status": "SKIP",
+      "durationMs": 0,
+      "executedAt": "2026-11-21T09:07:22 EET",
+      "errorMessage": "Expecting actual:\n  3\nto be less than or equal to:\n  1",
+      "testCaseId": "TC-ORD-MERGE-API-003"
+    },
+    {
+      "className": "com.erp.tests.ui.OrderMergeTest",
+      "method": "fewerThanTwoDistinctOrdersAreRejected",
+      "status": "SKIP",
+      "durationMs": 0,
+      "executedAt": "2026-11-21T09:07:23 EET",
+      "errorMessage": "Expecting actual not to be null",
+      "testCaseId": "TC-ORD-MERGE-API-004"
+    },
+    {
+      "className": "com.erp.tests.ui.OrderMergeTest",
+      "method": "handlerHeadSeesMergeControls",
+      "status": "SKIP",
+      "durationMs": 0,
+      "executedAt": "2026-11-21T09:07:24 EET",
+      "errorMessage": "Expecting actual not to be null",
+      "testCaseId": "TC-ORD-MERGE-UI-004"
+    },
+    {
+      "className": "com.erp.tests.ui.OrderMergeTest",
+      "method": "handlerLocationHeadCanMerge",
+      "status": "SKIP",
+      "durationMs": 0,
+      "executedAt": "2026-11-21T09:07:25 EET",
+      "errorMessage": "Expecting actual not to be null",
+      "testCaseId": "TC-ORD-MERGE-API-002"
+    },
+    {
+      "className": "com.erp.tests.ui.OrderMergeTest",
+      "method": "helpDoesNotExcludeAuthorizedHandlerHead",
+      "status": "SKIP",
+      "durationMs": 0,
+      "executedAt": "2026-11-21T09:07:26 EET",
+      "errorMessage": "Expecting actual not to be null",
+      "testCaseId": "TC-ORD-MERGE-UI-007"
+    },
+    {
+      "className": "com.erp.tests.ui.OrderMergeTest",
+      "method": "inProgressOrdersCanBeMerged",
+      "status": "SKIP",
+      "durationMs": 0,
+      "executedAt": "2026-11-21T09:07:27 EET",
+      "errorMessage": "Expecting actual not to be null",
+      "testCaseId": "TC-ORD-MERGE-API-009"
+    },
+    {
+      "className": "com.erp.tests.ui.OrderMergeTest",
+      "method": "inProgressRowsRemainSelectable",
+      "status": "SKIP",
+      "durationMs": 0,
+      "executedAt": "2026-11-21T09:07:28 EET",
+      "errorMessage": "Expecting actual not to be null",
+      "testCaseId": "TC-ORD-MERGE-UI-005"
+    },
+    {
+      "className": "com.erp.tests.ui.OrderMergeTest",
+      "method": "readOnlyActorCannotMerge",
+      "status": "SKIP",
+      "durationMs": 0,
+      "executedAt": "2026-11-21T09:07:29 EET",
+      "errorMessage": "Expecting actual not to be null",
+      "testCaseId": "TC-ORD-MERGE-API-005"
+    },
+    {
+      "className": "com.erp.tests.ui.OrderMergeTest",
+      "method": "readyOrdersCanBeMerged",
+      "status": "SKIP",
+      "durationMs": 0,
+      "executedAt": "2026-11-21T09:07:30 EET",
+      "errorMessage": "Expecting actual not to be null",
+      "testCaseId": "TC-ORD-MERGE-API-010"
+    },
+    {
+      "className": "com.erp.tests.ui.OrderMergeTest",
+      "method": "readyRowsRemainSelectable",
+      "status": "SKIP",
+      "durationMs": 0,
+      "executedAt": "2026-11-21T09:07:31 EET",
+      "errorMessage": "Expecting actual not to be null",
+      "testCaseId": "TC-ORD-MERGE-UI-006"
+    },
+    {
+      "className": "com.erp.tests.ui.OrderMergeTest",
+      "method": "selectionThresholdTooltipAndHelp",
+      "status": "SKIP",
+      "durationMs": 0,
+      "executedAt": "2026-11-21T09:07:32 EET",
+      "errorMessage": "Expecting actual not to be null",
+      "testCaseId": "TC-ORD-MERGE-UI-001"
+    },
+    {
+      "className": "com.erp.tests.ui.OrderMergeTest",
+      "method": "uiDifferentRequestersShowErrorWithoutMutation",
+      "status": "SKIP",
+      "durationMs": 0,
+      "executedAt": "2026-11-21T09:07:33 EET",
+      "errorMessage": "Expecting actual not to be null",
+      "testCaseId": "TC-ORD-MERGE-UI-003"
+    },
+    {
+      "className": "com.erp.tests.ui.OrderMergeTest",
+      "method": "uiMergePersistsCommentsAndQuantities",
+      "status": "SKIP",
+      "durationMs": 0,
+      "executedAt": "2026-11-21T09:07:34 EET",
+      "errorMessage": "Expecting actual not to be null",
+      "testCaseId": "TC-ORD-MERGE-UI-002"
+    }
+  ],
+  "configurationFailures": [
+    {
+      "className": "com.erp.tests.ui.OrderMergeTest",
+      "method": "prepareMergeContext",
+      "status": "FAIL",
+      "durationMs": 49999,
+      "executedAt": "2026-11-21T09:06:25 EET",
+      "errorMessage": "Expecting actual not to be null"
+    },
+    {
+      "className": "com.erp.tests.ui.OrderMergeTest",
+      "method": "arrangeMerge",
+      "status": "FAIL",
+      "durationMs": 381,
+      "executedAt": "2026-11-21T09:07:15 EET",
+      "errorMessage": "[Access Denied] \nexpected: 200\n but was: 403"
+    },
+    {
+      "className": "com.erp.tests.ui.OrderMergeTest",
+      "method": "cleanupMergeOrders",
+      "status": "FAIL",
+      "durationMs": 1359,
+      "executedAt": "2026-11-21T09:07:16 EET",
+      "errorMessage": "Expecting actual:\n  3\nto be less than or equal to:\n  1"
+    },
+    {
+      "className": "com.erp.tests.ui.OrderMergeTest",
+      "method": "arrangeMerge",
+      "status": "FAIL",
+      "durationMs": 342,
+      "executedAt": "2026-11-21T09:07:18 EET",
+      "errorMessage": "[Access Denied] \nexpected: 200\n but was: 403"
+    },
+    {
+      "className": "com.erp.tests.ui.OrderMergeTest",
+      "method": "cleanupMergeOrders",
+      "status": "FAIL",
+      "durationMs": 402,
+      "executedAt": "2026-11-21T09:07:18 EET",
+      "errorMessage": "Expecting actual:\n  3\nto be less than or equal to:\n  1"
+    },
+    {
+      "className": "com.erp.tests.ui.OrderMergeTest",
+      "method": "arrangeMerge",
+      "status": "FAIL",
+      "durationMs": 311,
+      "executedAt": "2026-11-21T09:07:19 EET",
+      "errorMessage": "[Access Denied] \nexpected: 200\n but was: 403"
+    },
+    {
+      "className": "com.erp.tests.ui.OrderMergeTest",
+      "method": "cleanupMergeOrders",
+      "status": "FAIL",
+      "durationMs": 817,
+      "executedAt": "2026-11-21T09:07:19 EET",
+      "errorMessage": "Expecting actual:\n  3\nto be less than or equal to:\n  1"
+    },
+    {
+      "className": "com.erp.tests.ui.OrderMergeTest",
+      "method": "arrangeMerge",
+      "status": "FAIL",
+      "durationMs": 317,
+      "executedAt": "2026-11-21T09:07:20 EET",
+      "errorMessage": "[Access Denied] \nexpected: 200\n but was: 403"
+    },
+    {
+      "className": "com.erp.tests.ui.OrderMergeTest",
+      "method": "cleanupMergeOrders",
+      "status": "FAIL",
+      "durationMs": 465,
+      "executedAt": "2026-11-21T09:07:21 EET",
+      "errorMessage": "Expecting actual:\n  3\nto be less than or equal to:\n  1"
+    },
+    {
+      "className": "com.erp.tests.ui.OrderMergeTest",
+      "method": "arrangeMerge",
+      "status": "FAIL",
+      "durationMs": 304,
+      "executedAt": "2026-11-21T09:07:21 EET",
+      "errorMessage": "[Access Denied] \nexpected: 200\n but was: 403"
+    },
+    {
+      "className": "com.erp.tests.ui.OrderMergeTest",
+      "method": "cleanupMergeOrders",
+      "status": "FAIL",
+      "durationMs": 427,
+      "executedAt": "2026-11-21T09:07:22 EET",
+      "errorMessage": "Expecting actual:\n  3\nto be less than or equal to:\n  1"
+    },
+    {
+      "className": "com.erp.tests.ui.OrderMergeTest",
+      "method": "arrangeMerge",
+      "status": "FAIL",
+      "durationMs": 338,
+      "executedAt": "2026-11-21T09:07:23 EET",
+      "errorMessage": "[Access Denied] \nexpected: 200\n but was: 403"
+    },
+    {
+      "className": "com.erp.tests.ui.OrderMergeTest",
+      "method": "cleanupMergeOrders",
+      "status": "FAIL",
+      "durationMs": 404,
+      "executedAt": "2026-11-21T09:07:23 EET",
+      "errorMessage": "Expecting actual:\n  3\nto be less than or equal to:\n  1"
+    },
+    {
+      "className": "com.erp.tests.ui.OrderMergeTest",
+      "method": "arrangeMerge",
+      "status": "FAIL",
+      "durationMs": 283,
+      "executedAt": "2026-11-21T09:07:24 EET",
+      "errorMessage": "[Access Denied] \nexpected: 200\n but was: 403"
+    },
+    {
+      "className": "com.erp.tests.ui.OrderMergeTest",
+      "method": "cleanupMergeOrders",
+      "status": "FAIL",
+      "durationMs": 392,
+      "executedAt": "2026-11-21T09:07:24 EET",
+      "errorMessage": "Expecting actual:\n  3\nto be less than or equal to:\n  1"
+    },
+    {
+      "className": "com.erp.tests.ui.OrderMergeTest",
+      "method": "arrangeMerge",
+      "status": "FAIL",
+      "durationMs": 298,
+      "executedAt": "2026-11-21T09:07:25 EET",
+      "errorMessage": "[Access Denied] \nexpected: 200\n but was: 403"
+    },
+    {
+      "className": "com.erp.tests.ui.OrderMergeTest",
+      "method": "cleanupMergeOrders",
+      "status": "FAIL",
+      "durationMs": 414,
+      "executedAt": "2026-11-21T09:07:25 EET",
+      "errorMessage": "Expecting actual:\n  3\nto be less than or equal to:\n  1"
+    },
+    {
+      "className": "com.erp.tests.ui.OrderMergeTest",
+      "method": "arrangeMerge",
+      "status": "FAIL",
+      "durationMs": 302,
+      "executedAt": "2026-11-21T09:07:26 EET",
+      "errorMessage": "[Access Denied] \nexpected: 200\n but was: 403"
+    },
+    {
+      "className": "com.erp.tests.ui.OrderMergeTest",
+      "method": "cleanupMergeOrders",
+      "status": "FAIL",
+      "durationMs": 408,
+      "executedAt": "2026-11-21T09:07:26 EET",
+      "errorMessage": "Expecting actual:\n  3\nto be less than or equal to:\n  1"
+    },
+    {
+      "className": "com.erp.tests.ui.OrderMergeTest",
+      "method": "arrangeMerge",
+      "status": "FAIL",
+      "durationMs": 302,
+      "executedAt": "2026-11-21T09:07:27 EET",
+      "errorMessage": "[Access Denied] \nexpected: 200\n but was: 403"
+    },
+    {
+      "className": "com.erp.tests.ui.OrderMergeTest",
+      "method": "cleanupMergeOrders",
+      "status": "FAIL",
+      "durationMs": 423,
+      "executedAt": "2026-11-21T09:07:27 EET",
+      "errorMessage": "Expecting actual:\n  3\nto be less than or equal to:\n  1"
+    },
+    {
+      "className": "com.erp.tests.ui.OrderMergeTest",
+      "method": "arrangeMerge",
+      "status": "FAIL",
+      "durationMs": 299,
+      "executedAt": "2026-11-21T09:07:28 EET",
+      "errorMessage": "[Access Denied] \nexpected: 200\n but was: 403"
+    },
+    {
+      "className": "com.erp.tests.ui.OrderMergeTest",
+      "method": "cleanupMergeOrders",
+      "status": "FAIL",
+      "durationMs": 396,
+      "executedAt": "2026-11-21T09:07:28 EET",
+      "errorMessage": "Expecting actual:\n  3\nto be less than or equal to:\n  1"
+    },
+    {
+      "className": "com.erp.tests.ui.OrderMergeTest",
+      "method": "arrangeMerge",
+      "status": "FAIL",
+      "durationMs": 301,
+      "executedAt": "2026-11-21T09:07:29 EET",
+      "errorMessage": "[Access Denied] \nexpected: 200\n but was: 403"
+    },
+    {
+      "className": "com.erp.tests.ui.OrderMergeTest",
+      "method": "cleanupMergeOrders",
+      "status": "FAIL",
+      "durationMs": 353,
+      "executedAt": "2026-11-21T09:07:29 EET",
+      "errorMessage": "Expecting actual:\n  3\nto be less than or equal to:\n  1"
+    },
+    {
+      "className": "com.erp.tests.ui.OrderMergeTest",
+      "method": "arrangeMerge",
+      "status": "FAIL",
+      "durationMs": 301,
+      "executedAt": "2026-11-21T09:07:30 EET",
+      "errorMessage": "[Access Denied] \nexpected: 200\n but was: 403"
+    },
+    {
+      "className": "com.erp.tests.ui.OrderMergeTest",
+      "method": "cleanupMergeOrders",
+      "status": "FAIL",
+      "durationMs": 369,
+      "executedAt": "2026-11-21T09:07:30 EET",
+      "errorMessage": "Expecting actual:\n  3\nto be less than or equal to:\n  1"
+    },
+    {
+      "className": "com.erp.tests.ui.OrderMergeTest",
+      "method": "arrangeMerge",
+      "status": "FAIL",
+      "durationMs": 277,
+      "executedAt": "2026-11-21T09:07:31 EET",
+      "errorMessage": "[Access Denied] \nexpected: 200\n but was: 403"
+    },
+    {
+      "className": "com.erp.tests.ui.OrderMergeTest",
+      "method": "cleanupMergeOrders",
+      "status": "FAIL",
+      "durationMs": 303,
+      "executedAt": "2026-11-21T09:07:31 EET",
+      "errorMessage": "Expecting actual:\n  3\nto be less than or equal to:\n  1"
+    },
+    {
+      "className": "com.erp.tests.ui.OrderMergeTest",
+      "method": "arrangeMerge",
+      "status": "FAIL",
+      "durationMs": 297,
+      "executedAt": "2026-11-21T09:07:32 EET",
+      "errorMessage": "[Access Denied] \nexpected: 200\n but was: 403"
+    },
+    {
+      "className": "com.erp.tests.ui.OrderMergeTest",
+      "method": "cleanupMergeOrders",
+      "status": "FAIL",
+      "durationMs": 394,
+      "executedAt": "2026-11-21T09:07:32 EET",
+      "errorMessage": "Expecting actual:\n  3\nto be less than or equal to:\n  1"
+    },
+    {
+      "className": "com.erp.tests.ui.OrderMergeTest",
+      "method": "arrangeMerge",
+      "status": "FAIL",
+      "durationMs": 301,
+      "executedAt": "2026-11-21T09:07:33 EET",
+      "errorMessage": "[Access Denied] \nexpected: 200\n but was: 403"
+    },
+    {
+      "className": "com.erp.tests.ui.OrderMergeTest",
+      "method": "cleanupMergeOrders",
+      "status": "FAIL",
+      "durationMs": 336,
+      "executedAt": "2026-11-21T09:07:33 EET",
+      "errorMessage": "Expecting actual:\n  3\nto be less than or equal to:\n  1"
+    },
+    {
+      "className": "com.erp.tests.ui.OrderMergeTest",
+      "method": "arrangeMerge",
+      "status": "FAIL",
+      "durationMs": 284,
+      "executedAt": "2026-11-21T09:07:34 EET",
+      "errorMessage": "[Access Denied] \nexpected: 200\n but was: 403"
+    },
+    {
+      "className": "com.erp.tests.ui.OrderMergeTest",
+      "method": "cleanupMergeOrders",
+      "status": "FAIL",
+      "durationMs": 407,
+      "executedAt": "2026-11-21T09:07:34 EET",
+      "errorMessage": "Expecting actual:\n  3\nto be less than or equal to:\n  1"
+    },
+    {
+      "className": "com.erp.tests.ui.OrderMergeTest",
+      "method": "cleanupMergeContext",
+      "status": "FAIL",
+      "durationMs": 14389,
+      "executedAt": "2026-11-21T09:07:34 EET",
+      "errorMessage": "Multiple Failures (1 failure)\n-- failure 1 --\nExpecting actual:\n  3\nto be less than or equal to:\n  1 \nat OrderMergeFixture.list(OrderMergeFixture.java:109)"
+    }
+  ],
+  "cleanup": [
+    {
+      "className": "com.erp.tests.ui.OrderMergeTest",
+      "method": "cleanupMergeOrders",
+      "status": "FAIL",
+      "durationMs": 1359,
+      "executedAt": "2026-11-21T09:07:16 EET",
+      "errorMessage": "Expecting actual:\n  3\nto be less than or equal to:\n  1"
+    },
+    {
+      "className": "com.erp.tests.ui.OrderMergeTest",
+      "method": "cleanupMergeOrders",
+      "status": "FAIL",
+      "durationMs": 402,
+      "executedAt": "2026-11-21T09:07:18 EET",
+      "errorMessage": "Expecting actual:\n  3\nto be less than or equal to:\n  1"
+    },
+    {
+      "className": "com.erp.tests.ui.OrderMergeTest",
+      "method": "cleanupMergeOrders",
+      "status": "FAIL",
+      "durationMs": 817,
+      "executedAt": "2026-11-21T09:07:19 EET",
+      "errorMessage": "Expecting actual:\n  3\nto be less than or equal to:\n  1"
+    },
+    {
+      "className": "com.erp.tests.ui.OrderMergeTest",
+      "method": "cleanupMergeOrders",
+      "status": "FAIL",
+      "durationMs": 465,
+      "executedAt": "2026-11-21T09:07:21 EET",
+      "errorMessage": "Expecting actual:\n  3\nto be less than or equal to:\n  1"
+    },
+    {
+      "className": "com.erp.tests.ui.OrderMergeTest",
+      "method": "cleanupMergeOrders",
+      "status": "FAIL",
+      "durationMs": 427,
+      "executedAt": "2026-11-21T09:07:22 EET",
+      "errorMessage": "Expecting actual:\n  3\nto be less than or equal to:\n  1"
+    },
+    {
+      "className": "com.erp.tests.ui.OrderMergeTest",
+      "method": "cleanupMergeOrders",
+      "status": "FAIL",
+      "durationMs": 404,
+      "executedAt": "2026-11-21T09:07:23 EET",
+      "errorMessage": "Expecting actual:\n  3\nto be less than or equal to:\n  1"
+    },
+    {
+      "className": "com.erp.tests.ui.OrderMergeTest",
+      "method": "cleanupMergeOrders",
+      "status": "FAIL",
+      "durationMs": 392,
+      "executedAt": "2026-11-21T09:07:24 EET",
+      "errorMessage": "Expecting actual:\n  3\nto be less than or equal to:\n  1"
+    },
+    {
+      "className": "com.erp.tests.ui.OrderMergeTest",
+      "method": "cleanupMergeOrders",
+      "status": "FAIL",
+      "durationMs": 414,
+      "executedAt": "2026-11-21T09:07:25 EET",
+      "errorMessage": "Expecting actual:\n  3\nto be less than or equal to:\n  1"
+    },
+    {
+      "className": "com.erp.tests.ui.OrderMergeTest",
+      "method": "cleanupMergeOrders",
+      "status": "FAIL",
+      "durationMs": 408,
+      "executedAt": "2026-11-21T09:07:26 EET",
+      "errorMessage": "Expecting actual:\n  3\nto be less than or equal to:\n  1"
+    },
+    {
+      "className": "com.erp.tests.ui.OrderMergeTest",
+      "method": "cleanupMergeOrders",
+      "status": "FAIL",
+      "durationMs": 423,
+      "executedAt": "2026-11-21T09:07:27 EET",
+      "errorMessage": "Expecting actual:\n  3\nto be less than or equal to:\n  1"
+    },
+    {
+      "className": "com.erp.tests.ui.OrderMergeTest",
+      "method": "cleanupMergeOrders",
+      "status": "FAIL",
+      "durationMs": 396,
+      "executedAt": "2026-11-21T09:07:28 EET",
+      "errorMessage": "Expecting actual:\n  3\nto be less than or equal to:\n  1"
+    },
+    {
+      "className": "com.erp.tests.ui.OrderMergeTest",
+      "method": "cleanupMergeOrders",
+      "status": "FAIL",
+      "durationMs": 353,
+      "executedAt": "2026-11-21T09:07:29 EET",
+      "errorMessage": "Expecting actual:\n  3\nto be less than or equal to:\n  1"
+    },
+    {
+      "className": "com.erp.tests.ui.OrderMergeTest",
+      "method": "cleanupMergeOrders",
+      "status": "FAIL",
+      "durationMs": 369,
+      "executedAt": "2026-11-21T09:07:30 EET",
+      "errorMessage": "Expecting actual:\n  3\nto be less than or equal to:\n  1"
+    },
+    {
+      "className": "com.erp.tests.ui.OrderMergeTest",
+      "method": "cleanupMergeOrders",
+      "status": "FAIL",
+      "durationMs": 303,
+      "executedAt": "2026-11-21T09:07:31 EET",
+      "errorMessage": "Expecting actual:\n  3\nto be less than or equal to:\n  1"
+    },
+    {
+      "className": "com.erp.tests.ui.OrderMergeTest",
+      "method": "cleanupMergeOrders",
+      "status": "FAIL",
+      "durationMs": 394,
+      "executedAt": "2026-11-21T09:07:32 EET",
+      "errorMessage": "Expecting actual:\n  3\nto be less than or equal to:\n  1"
+    },
+    {
+      "className": "com.erp.tests.ui.OrderMergeTest",
+      "method": "cleanupMergeOrders",
+      "status": "FAIL",
+      "durationMs": 336,
+      "executedAt": "2026-11-21T09:07:33 EET",
+      "errorMessage": "Expecting actual:\n  3\nto be less than or equal to:\n  1"
+    },
+    {
+      "className": "com.erp.tests.ui.OrderMergeTest",
+      "method": "cleanupMergeOrders",
+      "status": "FAIL",
+      "durationMs": 407,
+      "executedAt": "2026-11-21T09:07:34 EET",
+      "errorMessage": "Expecting actual:\n  3\nto be less than or equal to:\n  1"
+    },
+    {
+      "className": "com.erp.tests.ui.OrderMergeTest",
+      "method": "cleanupMergeContext",
+      "status": "FAIL",
+      "durationMs": 14389,
+      "executedAt": "2026-11-21T09:07:34 EET",
+      "errorMessage": "Multiple Failures (1 failure)\n-- failure 1 --\nExpecting actual:\n  3\nto be less than or equal to:\n  1 \nat OrderMergeFixture.list(OrderMergeFixture.java:109)"
+    }
+  ],
+  "screenshots": [
+    {
+      "name": "TC-ORD-MERGE-API-004 - failure",
+      "file": "ca24b690-ca05-43a3-9ef5-e66056b4b13a-attachment.png"
+    },
+    {
+      "name": "TC-ORD-MERGE-API-010 - failure",
+      "file": "dcfc4800-f036-499e-a868-862963d1b186-attachment.png"
+    },
+    {
+      "name": "TC-ORD-MERGE-API-001 - failure",
+      "file": "9d28690f-4ab2-43a9-9368-c1f3ea91f793-attachment.png"
+    },
+    {
+      "name": "TC-ORD-MERGE-API-008 - failure",
+      "file": "c022e119-5250-443d-bc5e-80ab1cc3936d-attachment.png"
+    },
+    {
+      "name": "TC-ORD-MERGE-API-003 - failure",
+      "file": "2c5646f1-a554-475c-9744-6753abe4777c-attachment.png"
+    },
+    {
+      "name": "TC-ORD-MERGE-UI-003 - failure",
+      "file": "a3673667-58f4-41ea-b833-2d34c68b018e-attachment.png"
+    },
+    {
+      "name": "TC-ORD-MERGE-UI-005 - failure",
+      "file": "88a1896f-26dc-4ee5-8df4-d2e07b760d10-attachment.png"
+    },
+    {
+      "name": "TC-ORD-MERGE-API-002 - failure",
+      "file": "fccac06e-4591-4395-95a0-6e4e46d69110-attachment.png"
+    },
+    {
+      "name": "TC-ORD-MERGE-API-009 - failure",
+      "file": "819360d0-0b06-45bf-9fe6-da6f69425461-attachment.png"
+    },
+    {
+      "name": "TC-ORD-MERGE-UI-004 - failure",
+      "file": "495378ba-9c6c-4338-9061-3fb76d0180d5-attachment.png"
+    },
+    {
+      "name": "TC-ORD-MERGE-UI-001 - failure",
+      "file": "a5cf04de-082e-4f2f-b34e-c64181893035-attachment.png"
+    },
+    {
+      "name": "TC-ORD-MERGE-API-006 - failure",
+      "file": "40ddcc5a-48e8-4922-a545-5580b749d4c1-attachment.png"
+    },
+    {
+      "name": "TC-ORD-MERGE-UI-006 - failure",
+      "file": "10ecc0ea-ab19-4fa4-a216-e4d9e048687a-attachment.png"
+    },
+    {
+      "name": "TC-ORD-MERGE-UI-002 - failure",
+      "file": "2a08360d-ce12-49be-85a5-17efd97c4496-attachment.png"
+    },
+    {
+      "name": "TC-ORD-MERGE-UI-007 - failure",
+      "file": "73595527-2fe9-4209-bc6e-2b9ef85adf94-attachment.png"
+    },
+    {
+      "name": "TC-ORD-MERGE-API-005 - failure",
+      "file": "3d069c66-b29a-4ee2-9317-fdcd6c2afb7e-attachment.png"
+    },
+    {
+      "name": "TC-ORD-MERGE-API-007 - failure",
+      "file": "bbad3199-64c1-4097-8498-86e85abc5cca-attachment.png"
+    }
+  ]
+}

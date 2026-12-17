@@ -1,0 +1,44 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN" "https://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="https://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="content-type" content="text/html; charset=UTF-8"/>
+<title>TestNG Report</title>
+<style type="text/css">table {margin-bottom:10px;border-collapse:collapse;empty-cells:show}th,td {border:1px solid #009;padding:.25em .5em}th {vertical-align:bottom}td {vertical-align:top}table a {font-weight:bold}.stripe td {background-color: #E6EBF9}.num {text-align:right}.passedodd td {background-color: #3F3}.passedeven td {background-color: #0A0}.skippedodd td {background-color: #DDD}.skippedeven td {background-color: #CCC}.failedodd td,.attn {background-color: #F33}.failedeven td,.stripe .attn {background-color: #D00}.stacktrace {white-space:pre;font-family:monospace}.totop {font-size:85%;text-align:center;border-bottom:2px solid #000}.invisible {display:none}</style>
+</head>
+<body>
+<table>
+<tr><th>Test</th><th># Passed</th><th># Skipped</th><th># Retried</th><th># Failed</th><th>Time (ms)</th><th>Included Groups</th><th>Excluded Groups</th></tr>
+<tr><th colspan="8">Equipment History UI Verify</th></tr>
+<tr><td><a href="#t0">Equipment history UI</a></td><td class="num">3</td><td class="num">0</td><td class="num">0</td><td class="num attn">1</td><td class="num">87 281</td><td>equipment-assignment-history</td><td></td></tr>
+</table>
+<table id='summary'><thead><tr><th>Class</th><th>Method</th><th>Start</th><th>Time (ms)</th></tr></thead><tbody><tr><th colspan="4">Equipment History UI Verify</th></tr></tbody><tbody id="t0"><tr><th colspan="4">Equipment history UI &#8212; failed</th></tr><tr class="failedeven"><td rowspan="1">com.erp.tests.functional.equipment.EquipmentAssignmentHistoryApiTest</td><td><a href="#m0">concurrentReturnCreatesOneHistoryEvent</a></td><td rowspan="1">1797411076908</td><td rowspan="1">7083</td></tr><tr><th colspan="4">Equipment history UI &#8212; passed</th></tr><tr class="passedeven"><td rowspan="1">com.erp.tests.functional.equipment.EquipmentAssignmentHistoryApiTest</td><td><a href="#m1">assignmentAndReturnShareOneHistory</a></td><td rowspan="1">1797411055526</td><td rowspan="1">8609</td></tr><tr class="passedodd"><td rowspan="2">com.erp.tests.ui.EquipmentAssignmentHistoryUiTest</td><td><a href="#m2">operationsEquipmentTabShowsAssignmentAndReturn</a></td><td rowspan="1">1797411097166</td><td rowspan="1">3928</td></tr><tr class="passedodd"><td><a href="#m3">unitDialogShowsOneHistoryTable</a></td><td rowspan="1">1797411111124</td><td rowspan="1">7725</td></tr></tbody>
+</table>
+<h2>Equipment history UI</h2><h3 id="m0">com.erp.tests.functional.equipment.EquipmentAssignmentHistoryApiTest#concurrentReturnCreatesOneHistoryEvent</h3><table class="result"><tr><th>Exception</th></tr><tr><td><div class="stacktrace">org.assertj.core.error.AssertJMultipleFailuresError: 
+Multiple Failures (3 failures)
+-- failure 1 --
+Expected size: 1 but was: 2 in:
+[&quot;eqcomment-e0b638b2 A&quot;, &quot;eqcomment-e0b638b2 B&quot;]
+at EquipmentAssignmentHistoryApiTest.concurrentReturnCreatesOneHistoryEvent(EquipmentAssignmentHistoryApiTest.java:105)
+-- failure 2 --
+Expected size: 3 but was: 4 in:
+[EquipmentHistoryResponse(dateTime=2026-12-16T08:51:19.676Z, equipment=SimpleEntityResponse(id=3857, name=eqcomment-e0b638b2 concurrent-return, notes=null), storage=SimpleEntityResponse(id=17041, name=eqcomment-e0b638b2-source-loc_1797411075118_T3, notes=null), operation=RETURNED, message=Основний засіб eqcomment-e0b638b2 concurrent-return інв.номер INV-1c03a369-b4a7-433a-9f3c-aeb9ef970de4 повернуто від eqcomment-e0b638b2-employee, invoiceNumber=null, invoiceDownloadUrl=null, comment=eqcomment-e0b638b2 A),
+    EquipmentHistoryResponse(dateTime=2026-12-16T08:51:19.674Z, equipment=SimpleEntityResponse(id=3857, name=eqcomment-e0b638b2 concurrent-return, notes=null), storage=SimpleEntityResponse(id=17041, name=eqcomment-e0b638b2-source-loc_1797411075118_T3, notes=null), operation=RETURNED, message=Основний засіб eqcomment-e0b638b2 concurrent-return інв.номер INV-1c03a369-b4a7-433a-9f3c-aeb9ef970de4 повернуто від eqcomment-e0b638b2-employee, invoiceNumber=null, invoiceDownloadUrl=null, comment=eqcomment-e0b638b2 B),
+    EquipmentHistoryResponse(dateTime=2026-12-16T08:51:18.740Z, equipment=SimpleEntityResponse(id=3857, name=eqcomment-e0b638b2 concurrent-return, notes=null), storage=SimpleEntityResponse(id=17041, name=eqcomment-e0b638b2-source-loc_1797411075118_T3, notes=null), operation=ASSIGNED, message=Основний засіб eqcomment-e0b638b2 concurrent-return інв.номер INV-1c03a369-b4a7-433a-9f3c-aeb9ef970de4 закріплено за eqcomment-e0b638b2-employee, invoiceNumber=null, invoiceDownloadUrl=null, comment=eqcomment-e0b638b2 видано),
+    EquipmentHistoryResponse(dateTime=2026-12-16T08:51:16.958Z, equipment=SimpleEntityResponse(id=3857, name=eqcomment-e0b638b2 concurrent-return, notes=null), storage=SimpleEntityResponse(id=17041, name=eqcomment-e0b638b2-source-loc_1797411075118_T3, notes=null), operation=ADDED, message=Додано основний засіб eqcomment-e0b638b2 concurrent-return, інв.номер INV-1c03a369-b4a7-433a-9f3c-aeb9ef970de4, invoiceNumber=null, invoiceDownloadUrl=null, comment=null)]
+at EquipmentAssignmentHistoryApiTest.concurrentReturnCreatesOneHistoryEvent(EquipmentAssignmentHistoryApiTest.java:106)
+-- failure 3 --
+Expecting actual:
+  [&quot;RETURNED&quot;, &quot;RETURNED&quot;]
+to contain exactly (and in same order):
+  [&quot;RETURNED&quot;]
+but some elements were not expected:
+  [&quot;RETURNED&quot;]
+at EquipmentAssignmentHistoryApiTest.concurrentReturnCreatesOneHistoryEvent(EquipmentAssignmentHistoryApiTest.java:107)
+	at com.erp.tests.functional.equipment.EquipmentAssignmentHistoryApiTest.concurrentReturnCreatesOneHistoryEvent(EquipmentAssignmentHistoryApiTest.java:113)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+... Removed 29 stack frames</div></td></tr></table><p class="totop"><a href="#summary">back to summary</a></p>
+<h3 id="m1">com.erp.tests.functional.equipment.EquipmentAssignmentHistoryApiTest#assignmentAndReturnShareOneHistory</h3><table class="result"><tr><th class="invisible"/></tr></table><p class="totop"><a href="#summary">back to summary</a></p>
+<h3 id="m2">com.erp.tests.ui.EquipmentAssignmentHistoryUiTest#operationsEquipmentTabShowsAssignmentAndReturn</h3><table class="result"><tr><th class="invisible"/></tr></table><p class="totop"><a href="#summary">back to summary</a></p>
+<h3 id="m3">com.erp.tests.ui.EquipmentAssignmentHistoryUiTest#unitDialogShowsOneHistoryTable</h3><table class="result"><tr><th class="invisible"/></tr></table><p class="totop"><a href="#summary">back to summary</a></p>
+</body>
+</html>

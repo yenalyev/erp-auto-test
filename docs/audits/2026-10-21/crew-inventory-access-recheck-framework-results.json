@@ -1,0 +1,14 @@
+{
+  "suite": "framework",
+  "total": 100,
+  "passed": 99,
+  "failed": 1,
+  "skipped": 0,
+  "failures": [
+    {
+      "method": "allRunnableErpTestsAreRegisteredInRegressionSuite",
+      "message": "[Runnable ERP test classes missing from regression.xml] \nExpecting empty but was: [\"com.erp.tests.functional.analytics.RelocationExportColumnsApiTest\",\n    \"com.erp.tests.ui.RelocationExportColumnsUiTest\"]"
+    }
+  ],
+  "source": "target/crew-inventory-access-framework-20261021-recheck/surefire-reports/testng-results.xml"
+}

@@ -1,0 +1,42 @@
+Request method:	PUT
+Request URI:	https://dev.cukerochka.sbs/server/api/v1/non-series-production/1105
+Proxy:			<none>
+Request params:	<none>
+Query params:	<none>
+Form params:	<none>
+Path params:	<none>
+Headers:		Accept=application/json, application/javascript, text/javascript, text/json
+				Content-Type=application/json
+Cookies: <redacted>
+Multiparts:		<none>
+Body:
+{
+    "start": [
+        2026,
+        10,
+        27
+    ],
+    "end": [
+        2026,
+        10,
+        27
+    ],
+    "workerQty": 2,
+    "product": "NSP-Awesome Rubber Gloves-591211",
+    "amount": 2.00000,
+    "description": "Змінений опис <b>текст</b> & «виріб» 8bd87882-8993-4ac7-9145-a2719df7b0e1",
+    "status": "DONE",
+    "storageId": 1,
+    "resourceUsageList": [
+        {
+            "resourceId": 6039,
+            "amount": 2.00000,
+            "batchUuid": null
+        },
+        {
+            "resourceId": 6040,
+            "amount": 3.00000,
+            "batchUuid": null
+        }
+    ]
+}

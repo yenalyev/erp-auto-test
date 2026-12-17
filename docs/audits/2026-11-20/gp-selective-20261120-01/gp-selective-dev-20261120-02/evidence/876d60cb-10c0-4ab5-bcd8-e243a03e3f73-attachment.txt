@@ -1,0 +1,47 @@
+Request method:	POST
+Request URI:	https://dev.cukerochka.sbs/server/api/v1/global-plans
+Proxy:			<none>
+Request params:	<none>
+Query params:	<none>
+Form params:	<none>
+Path params:	<none>
+Headers:		Accept=application/json, application/javascript, text/javascript, text/json
+				Content-Type=application/json
+Cookies: <redacted>
+Multiparts:		<none>
+Body:
+{
+    "description": "gp-selective-bccbf747-7a21-4230-a8e4-13d80a9c03db",
+    "month": 12,
+    "year": 2026,
+    "output": [
+        {
+            "resourceId": 7063,
+            "amount": 10.0,
+            "batchUuid": null,
+            "version": null,
+            "batches": null
+        },
+        {
+            "resourceId": 7065,
+            "amount": 5.0,
+            "batchUuid": null,
+            "version": null,
+            "batches": null
+        },
+        {
+            "resourceId": 7066,
+            "amount": 6.0,
+            "batchUuid": null,
+            "version": null,
+            "batches": null
+        },
+        {
+            "resourceId": 7067,
+            "amount": 7.0,
+            "batchUuid": null,
+            "version": null,
+            "batches": null
+        }
+    ]
+}

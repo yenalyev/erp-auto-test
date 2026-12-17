@@ -1,0 +1,18 @@
+{
+  "endpoint": "http://localhost:18100",
+  "runs": {
+    "REQ-WMS-003": {
+      "id": 156,
+      "environment": "dev",
+      "statuses": {
+        "TC-INV-CLOSED-001": "PASS",
+        "TC-INV-CLOSED-002": "PASS",
+        "TC-INV-CLOSED-UI-002": "PASS",
+        "TC-INV-PROC-002": "PASS",
+        "TC-INV-PROC-003": "PASS",
+        "TC-INV-PROC-UI-003": "PASS",
+        "TC-INV-CLOSED-UI-001": "PASS"
+      }
+    }
+  }
+}

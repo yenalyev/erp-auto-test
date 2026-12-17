@@ -1,0 +1,16 @@
+HTTP/1.1 200 OK
+Cache-Control=no-cache, no-store, max-age=0, must-revalidate
+Content-Length=1451
+Content-Type=application/json
+Date=Sat, 21 Nov 2026 07:28:51 GMT
+Expires=0
+Pragma=no-cache
+Strict-Transport-Security=max-age=31536000 ; includeSubDomains
+Vary=Origin
+Vary=Access-Control-Request-Method
+Vary=Access-Control-Request-Headers
+X-Content-Type-Options=nosniff
+X-Frame-Options=DENY
+X-Xss-Protection=0
+
+{"id":78,"state":"CANCELLED","storage":{"id":7162,"name":"order-merge-0eb34562-4403-429f-ad14-7ba29b839e26-handler-A--loc_1795245260784_T1"},"gatheringStorage":{"id":7172,"name":"order-merge-0eb34562-4403-429f-ad14-7ba29b839e26-ready-hub--loc_1795246002756_T1"},"destination":{"id":7164,"name":"order-merge-0eb34562-4403-429f-ad14-7ba29b839e26-point1--loc_1795245261595_T1"},"needBy":"2026-11-28","overdue":false,"dueSoon":false,"notTaken":false,"parcel":null,"activeBookings":null,"preparedBookings":null,"hasLinkedProductionOrder":null,"hasOpenRelocationTask":null,"createdBy":"vector","createdAt":"2026-11-21T07:27:28.657285Z","lines":[{"id":179,"resource":{"id":7088,"name":"order-merge-0eb34562-4403-429f-ad14-7ba29b839e26-r1-_1795245263495_T1"},"unit":"шт","quantity":2.75000},{"id":180,"resource":{"id":7089,"name":"order-merge-0eb34562-4403-429f-ad14-7ba29b839e26-r2-_1795245263906_T1"},"unit":"шт","quantity":4.50000}],"comments":[{"id":110,"authorName":"Autotest BUSINESS_UNIT_OWNER","text":"order-merge-0eb34562-4403-429f-ad14-7ba29b839e26 другий — примітка №2","createdAt":"2026-11-21T07:27:29.625195Z","unread":true},{"id":112,"authorName":"Система","text":"Замовлення скасовано. Хто: Max dfdsfdsfs, коли: 21.11.2026 09:28. Коментар: order-merge-0eb34562-4403-429f-ad14-7ba29b839e26 cleanup","createdAt":"2026-11-21T07:28:51.229978Z","unread":false}],"unreadCommentsCount":1}

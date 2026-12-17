@@ -1,0 +1,405 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testng-results ignored="0" total="6" passed="2" failed="4" skipped="0">
+  <reporter-output>
+  </reporter-output>
+  <suite started-at="2026-10-28T14:39:36 EET" name="Production location column" finished-at="2026-10-28T14:43:49 EET" duration-ms="252986">
+    <groups>
+    </groups>
+    <test started-at="2026-10-28T14:39:36 EET" name="Location column UI" finished-at="2026-10-28T14:43:49 EET" duration-ms="252986">
+      <class name="com.erp.tests.ui.ProductionLocationColumnUiTest">
+        <test-method is-config="true" signature="globalSetup()[pri:0, instance:com.erp.tests.ui.ProductionLocationColumnUiTest@2443abd6]" started-at="2026-10-28T14:39:18 EET" name="globalSetup" finished-at="2026-10-28T14:39:36 EET" duration-ms="18727" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- globalSetup -->
+        <test-method is-config="true" signature="baseTestClassSetup()[pri:0, instance:com.erp.tests.ui.ProductionLocationColumnUiTest@2443abd6]" started-at="2026-10-28T14:39:37 EET" name="baseTestClassSetup" finished-at="2026-10-28T14:40:10 EET" duration-ms="33519" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- baseTestClassSetup -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.ProductionLocationColumnUiTest@2443abd6]" started-at="2026-10-28T14:40:10 EET" name="testSetup" finished-at="2026-10-28T14:40:11 EET" duration-ms="716" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="locationHeaderAndCellsUseAgreedName()[pri:0, instance:com.erp.tests.ui.ProductionLocationColumnUiTest@2443abd6]" started-at="2026-10-28T14:40:12 EET" name="locationHeaderAndCellsUseAgreedName" finished-at="2026-10-28T14:40:23 EET" duration-ms="11188" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- locationHeaderAndCellsUseAgreedName -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.ProductionLocationColumnUiTest@2443abd6]" started-at="2026-10-28T14:40:23 EET" name="uiTestTeardown" finished-at="2026-10-28T14:40:23 EET" duration-ms="34" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.ProductionLocationColumnUiTest@2443abd6]" started-at="2026-10-28T14:40:23 EET" name="testTeardown" finished-at="2026-10-28T14:40:23 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.ProductionLocationColumnUiTest@2443abd6]" started-at="2026-10-28T14:40:23 EET" name="testSetup" finished-at="2026-10-28T14:40:23 EET" duration-ms="260" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="locationRemainsVisibleAcrossSidebarScopes()[pri:0, instance:com.erp.tests.ui.ProductionLocationColumnUiTest@2443abd6]" started-at="2026-10-28T14:40:23 EET" name="locationRemainsVisibleAcrossSidebarScopes" finished-at="2026-10-28T14:41:20 EET" duration-ms="56492" status="FAIL">
+          <exception class="com.microsoft.playwright.TimeoutError">
+            <message>
+              <![CDATA[Timeout 30000ms exceeded]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[com.microsoft.playwright.TimeoutError: Timeout 30000ms exceeded
+at com.microsoft.playwright.impl.WaitableTimeout.get(WaitableTimeout.java:41)
+at com.microsoft.playwright.impl.WaitableRace.get(WaitableRace.java:46)
+at com.microsoft.playwright.impl.ChannelOwner.runUntil(ChannelOwner.java:132)
+at com.microsoft.playwright.impl.PageImpl.waitForCondition(PageImpl.java:1599)
+at com.microsoft.playwright.Page.waitForCondition(Page.java:8346)
+at com.erp.pages.ProductionLocationColumnPage.waitForBatches(ProductionLocationColumnPage.java:43)
+at com.erp.tests.ui.ProductionLocationColumnUiTest.verifyScope(ProductionLocationColumnUiTest.java:140)
+at com.erp.tests.ui.ProductionLocationColumnUiTest.locationRemainsVisibleAcrossSidebarScopes(ProductionLocationColumnUiTest.java:59)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:686)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
+at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
+at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:992)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)
+at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)
+at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+at org.testng.TestRunner.privateRun(TestRunner.java:739)
+at org.testng.TestRunner.run(TestRunner.java:614)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+at org.testng.TestNG.runSuites(TestNG.java:1112)
+at org.testng.TestNG.run(TestNG.java:1079)
+at org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:308)
+at org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:71)
+at org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:113)
+at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+]]>
+            </full-stacktrace>
+          </exception> <!-- com.microsoft.playwright.TimeoutError -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- locationRemainsVisibleAcrossSidebarScopes -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.ProductionLocationColumnUiTest@2443abd6]" started-at="2026-10-28T14:41:20 EET" name="uiTestTeardown" finished-at="2026-10-28T14:41:20 EET" duration-ms="21" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.ProductionLocationColumnUiTest@2443abd6]" started-at="2026-10-28T14:41:20 EET" name="testTeardown" finished-at="2026-10-28T14:41:20 EET" duration-ms="5" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.ProductionLocationColumnUiTest@2443abd6]" started-at="2026-10-28T14:41:20 EET" name="testSetup" finished-at="2026-10-28T14:41:20 EET" duration-ms="421" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="otherColumnTogglePreservesRowsAndLocation()[pri:0, instance:com.erp.tests.ui.ProductionLocationColumnUiTest@2443abd6]" started-at="2026-10-28T14:41:20 EET" name="otherColumnTogglePreservesRowsAndLocation" finished-at="2026-10-28T14:41:29 EET" duration-ms="8239" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- otherColumnTogglePreservesRowsAndLocation -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.ProductionLocationColumnUiTest@2443abd6]" started-at="2026-10-28T14:41:29 EET" name="uiTestTeardown" finished-at="2026-10-28T14:41:29 EET" duration-ms="17" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.ProductionLocationColumnUiTest@2443abd6]" started-at="2026-10-28T14:41:29 EET" name="testTeardown" finished-at="2026-10-28T14:41:29 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.ProductionLocationColumnUiTest@2443abd6]" started-at="2026-10-28T14:41:29 EET" name="testSetup" finished-at="2026-10-28T14:41:29 EET" duration-ms="330" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="userCanHideAndRestoreLocation(java.lang.String)[pri:0, instance:com.erp.tests.ui.ProductionLocationColumnUiTest@2443abd6]" started-at="2026-10-28T14:41:29 EET" name="userCanHideAndRestoreLocation" data-provider="scopes" finished-at="2026-10-28T14:42:07 EET" duration-ms="38162" status="FAIL">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[all]]>
+              </value>
+            </param>
+          </params>
+          <exception class="com.microsoft.playwright.TimeoutError">
+            <message>
+              <![CDATA[Timeout 30000ms exceeded]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[com.microsoft.playwright.TimeoutError: Timeout 30000ms exceeded
+at com.microsoft.playwright.impl.WaitableTimeout.get(WaitableTimeout.java:41)
+at com.microsoft.playwright.impl.WaitableRace.get(WaitableRace.java:46)
+at com.microsoft.playwright.impl.ChannelOwner.runUntil(ChannelOwner.java:132)
+at com.microsoft.playwright.impl.PageImpl.waitForCondition(PageImpl.java:1599)
+at com.microsoft.playwright.Page.waitForCondition(Page.java:8346)
+at com.erp.pages.ProductionLocationColumnPage.waitForBatches(ProductionLocationColumnPage.java:43)
+at com.erp.tests.ui.ProductionLocationColumnUiTest.userCanHideAndRestoreLocation(ProductionLocationColumnUiTest.java:92)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:686)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
+at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
+at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:992)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)
+at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)
+at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+at org.testng.TestRunner.privateRun(TestRunner.java:739)
+at org.testng.TestRunner.run(TestRunner.java:614)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+at org.testng.TestNG.runSuites(TestNG.java:1112)
+at org.testng.TestNG.run(TestNG.java:1079)
+at org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:308)
+at org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:71)
+at org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:113)
+at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+]]>
+            </full-stacktrace>
+          </exception> <!-- com.microsoft.playwright.TimeoutError -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- userCanHideAndRestoreLocation -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.ProductionLocationColumnUiTest@2443abd6]" started-at="2026-10-28T14:42:09 EET" name="uiTestTeardown" finished-at="2026-10-28T14:42:09 EET" duration-ms="58" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.ProductionLocationColumnUiTest@2443abd6]" started-at="2026-10-28T14:42:09 EET" name="testTeardown" finished-at="2026-10-28T14:42:09 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.ProductionLocationColumnUiTest@2443abd6]" started-at="2026-10-28T14:42:09 EET" name="testSetup" finished-at="2026-10-28T14:42:09 EET" duration-ms="376" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="userCanHideAndRestoreLocation(java.lang.String)[pri:0, instance:com.erp.tests.ui.ProductionLocationColumnUiTest@2443abd6]" started-at="2026-10-28T14:42:09 EET" name="userCanHideAndRestoreLocation" data-provider="scopes" finished-at="2026-10-28T14:42:53 EET" duration-ms="44054" status="FAIL">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[parent]]>
+              </value>
+            </param>
+          </params>
+          <exception class="com.microsoft.playwright.TimeoutError">
+            <message>
+              <![CDATA[Timeout 30000ms exceeded]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[com.microsoft.playwright.TimeoutError: Timeout 30000ms exceeded
+at com.microsoft.playwright.impl.WaitableTimeout.get(WaitableTimeout.java:41)
+at com.microsoft.playwright.impl.WaitableRace.get(WaitableRace.java:46)
+at com.microsoft.playwright.impl.ChannelOwner.runUntil(ChannelOwner.java:132)
+at com.microsoft.playwright.impl.PageImpl.waitForCondition(PageImpl.java:1599)
+at com.microsoft.playwright.Page.waitForCondition(Page.java:8346)
+at com.erp.pages.ProductionLocationColumnPage.waitForBatches(ProductionLocationColumnPage.java:43)
+at com.erp.tests.ui.ProductionLocationColumnUiTest.userCanHideAndRestoreLocation(ProductionLocationColumnUiTest.java:82)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:686)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
+at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
+at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:992)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)
+at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)
+at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+at org.testng.TestRunner.privateRun(TestRunner.java:739)
+at org.testng.TestRunner.run(TestRunner.java:614)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+at org.testng.TestNG.runSuites(TestNG.java:1112)
+at org.testng.TestNG.run(TestNG.java:1079)
+at org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:308)
+at org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:71)
+at org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:113)
+at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+]]>
+            </full-stacktrace>
+          </exception> <!-- com.microsoft.playwright.TimeoutError -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- userCanHideAndRestoreLocation -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.ProductionLocationColumnUiTest@2443abd6]" started-at="2026-10-28T14:42:53 EET" name="uiTestTeardown" finished-at="2026-10-28T14:42:53 EET" duration-ms="23" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.ProductionLocationColumnUiTest@2443abd6]" started-at="2026-10-28T14:42:53 EET" name="testTeardown" finished-at="2026-10-28T14:42:53 EET" duration-ms="3" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.ProductionLocationColumnUiTest@2443abd6]" started-at="2026-10-28T14:42:53 EET" name="testSetup" finished-at="2026-10-28T14:42:54 EET" duration-ms="342" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="userCanHideAndRestoreLocation(java.lang.String)[pri:0, instance:com.erp.tests.ui.ProductionLocationColumnUiTest@2443abd6]" started-at="2026-10-28T14:42:54 EET" name="userCanHideAndRestoreLocation" data-provider="scopes" finished-at="2026-10-28T14:43:39 EET" duration-ms="45164" status="FAIL">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[child]]>
+              </value>
+            </param>
+          </params>
+          <exception class="com.microsoft.playwright.TimeoutError">
+            <message>
+              <![CDATA[Timeout 30000ms exceeded]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[com.microsoft.playwright.TimeoutError: Timeout 30000ms exceeded
+at com.microsoft.playwright.impl.WaitableTimeout.get(WaitableTimeout.java:41)
+at com.microsoft.playwright.impl.WaitableRace.get(WaitableRace.java:46)
+at com.microsoft.playwright.impl.ChannelOwner.runUntil(ChannelOwner.java:132)
+at com.microsoft.playwright.impl.PageImpl.waitForCondition(PageImpl.java:1599)
+at com.microsoft.playwright.Page.waitForCondition(Page.java:8346)
+at com.erp.pages.ProductionLocationColumnPage.waitForBatches(ProductionLocationColumnPage.java:43)
+at com.erp.tests.ui.ProductionLocationColumnUiTest.userCanHideAndRestoreLocation(ProductionLocationColumnUiTest.java:96)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:686)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
+at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
+at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:992)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)
+at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)
+at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+at org.testng.TestRunner.privateRun(TestRunner.java:739)
+at org.testng.TestRunner.run(TestRunner.java:614)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+at org.testng.TestNG.runSuites(TestNG.java:1112)
+at org.testng.TestNG.run(TestNG.java:1079)
+at org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:308)
+at org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:71)
+at org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:113)
+at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+]]>
+            </full-stacktrace>
+          </exception> <!-- com.microsoft.playwright.TimeoutError -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- userCanHideAndRestoreLocation -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.ProductionLocationColumnUiTest@2443abd6]" started-at="2026-10-28T14:43:40 EET" name="uiTestTeardown" finished-at="2026-10-28T14:43:40 EET" duration-ms="67" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.ProductionLocationColumnUiTest@2443abd6]" started-at="2026-10-28T14:43:40 EET" name="testTeardown" finished-at="2026-10-28T14:43:40 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="cleanupColumnData()[pri:0, instance:com.erp.tests.ui.ProductionLocationColumnUiTest@2443abd6]" started-at="2026-10-28T14:43:40 EET" name="cleanupColumnData" finished-at="2026-10-28T14:43:49 EET" duration-ms="9499" status="FAIL">
+          <exception class="java.lang.AssertionError">
+            <message>
+              <![CDATA[Production location cleanup failed]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[java.lang.AssertionError: Production location cleanup failed
+at com.erp.fixtures.ProductionLocationColumnFixture.cleanup(ProductionLocationColumnFixture.java:94)
+at com.erp.tests.ui.ProductionLocationColumnUiTest.cleanupColumnData(ProductionLocationColumnUiTest.java:35)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethodConsideringTimeout(MethodInvocationHelper.java:71)
+at org.testng.internal.invokers.ConfigInvoker.invokeConfigurationMethod(ConfigInvoker.java:400)
+at org.testng.internal.invokers.ConfigInvoker.invokeConfigurations(ConfigInvoker.java:333)
+at org.testng.internal.invokers.TestMethodWorker.invokeAfterClassConfigurations(TestMethodWorker.java:238)
+at org.testng.internal.invokers.TestMethodWorker.invokeAfterClassMethods(TestMethodWorker.java:223)
+at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:137)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+at org.testng.TestRunner.privateRun(TestRunner.java:739)
+at org.testng.TestRunner.run(TestRunner.java:614)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+at org.testng.TestNG.runSuites(TestNG.java:1112)
+at org.testng.TestNG.run(TestNG.java:1079)
+at org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:308)
+at org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:71)
+at org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:113)
+at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+Suppressed: java.lang.AssertionError: 
+Expecting actual:
+  400
+to be between:
+  [200, 299]
+
+at com.erp.fixtures.ProductionLocationColumnFixture.lambda$cleanup$3(ProductionLocationColumnFixture.java:88)
+at com.erp.fixtures.ProductionLocationColumnFixture.attempt(ProductionLocationColumnFixture.java:101)
+at com.erp.fixtures.ProductionLocationColumnFixture.cleanup(ProductionLocationColumnFixture.java:87)
+... 30 more
+Suppressed: java.lang.AssertionError: 
+Expecting actual:
+  400
+to be between:
+  [200, 299]
+
+at com.erp.fixtures.ProductionLocationColumnFixture.lambda$cleanup$3(ProductionLocationColumnFixture.java:88)
+at com.erp.fixtures.ProductionLocationColumnFixture.attempt(ProductionLocationColumnFixture.java:101)
+at com.erp.fixtures.ProductionLocationColumnFixture.cleanup(ProductionLocationColumnFixture.java:87)
+... 30 more
+Suppressed: java.lang.AssertionError: 
+Expecting actual:
+  400
+to be between:
+  [200, 299]
+
+at com.erp.fixtures.ProductionLocationColumnFixture.lambda$cleanup$3(ProductionLocationColumnFixture.java:88)
+at com.erp.fixtures.ProductionLocationColumnFixture.attempt(ProductionLocationColumnFixture.java:101)
+at com.erp.fixtures.ProductionLocationColumnFixture.cleanup(ProductionLocationColumnFixture.java:87)
+... 30 more
+]]>
+            </full-stacktrace>
+          </exception> <!-- java.lang.AssertionError -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupColumnData -->
+        <test-method is-config="true" signature="classTeardown()[pri:0, instance:com.erp.tests.ui.ProductionLocationColumnUiTest@2443abd6]" started-at="2026-10-28T14:43:49 EET" name="classTeardown" finished-at="2026-10-28T14:43:49 EET" duration-ms="12" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- classTeardown -->
+        <test-method is-config="true" signature="globalTeardown()[pri:0, instance:com.erp.tests.ui.ProductionLocationColumnUiTest@2443abd6]" started-at="2026-10-28T14:43:49 EET" name="globalTeardown" finished-at="2026-10-28T14:43:50 EET" duration-ms="343" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- globalTeardown -->
+      </class> <!-- com.erp.tests.ui.ProductionLocationColumnUiTest -->
+    </test> <!-- Location column UI -->
+  </suite> <!-- Production location column -->
+</testng-results>

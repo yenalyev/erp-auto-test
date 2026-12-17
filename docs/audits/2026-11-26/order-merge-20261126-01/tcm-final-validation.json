@@ -1,0 +1,100 @@
+[
+  {
+    "endpoint": "http://tcm.local",
+    "featureId": 195,
+    "acceptanceCriteria": 8,
+    "automatedCases": 19,
+    "runs": [
+      {
+        "runId": 421,
+        "remoteRunId": "order-merge-dev-20261126-01",
+        "counts": {
+          "PASS": 17,
+          "FAIL": 2
+        }
+      },
+      {
+        "runId": 422,
+        "remoteRunId": "order-merge-dev-20261126-02",
+        "counts": {
+          "FAIL": 1,
+          "PASS": 1
+        }
+      },
+      {
+        "runId": 423,
+        "remoteRunId": "order-merge-dev-20261126-03",
+        "counts": {
+          "PASS": 1
+        }
+      },
+      {
+        "runId": 424,
+        "remoteRunId": "order-merge-dev-20261126-04",
+        "counts": {
+          "PASS": 1
+        }
+      },
+      {
+        "runId": 425,
+        "remoteRunId": "order-merge-dev-20261126-05",
+        "counts": {
+          "PASS": 3
+        }
+      }
+    ],
+    "latestCounts": {
+      "PASS": 19
+    },
+    "statusesExecutionTimesAndFailureReasonsVerified": true
+  },
+  {
+    "endpoint": "http://localhost:18100",
+    "featureId": 191,
+    "acceptanceCriteria": 8,
+    "automatedCases": 19,
+    "runs": [
+      {
+        "runId": 506,
+        "remoteRunId": "order-merge-dev-20261126-01",
+        "counts": {
+          "PASS": 17,
+          "FAIL": 2
+        }
+      },
+      {
+        "runId": 507,
+        "remoteRunId": "order-merge-dev-20261126-02",
+        "counts": {
+          "FAIL": 1,
+          "PASS": 1
+        }
+      },
+      {
+        "runId": 508,
+        "remoteRunId": "order-merge-dev-20261126-03",
+        "counts": {
+          "PASS": 1
+        }
+      },
+      {
+        "runId": 509,
+        "remoteRunId": "order-merge-dev-20261126-04",
+        "counts": {
+          "PASS": 1
+        }
+      },
+      {
+        "runId": 510,
+        "remoteRunId": "order-merge-dev-20261126-05",
+        "counts": {
+          "PASS": 3
+        }
+      }
+    ],
+    "latestCounts": {
+      "PASS": 19
+    },
+    "statusesExecutionTimesAndFailureReasonsVerified": true
+  }
+]

@@ -1,0 +1,450 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testng-results ignored="0" total="9" passed="8" failed="1" skipped="0">
+  <reporter-output>
+  </reporter-output>
+  <suite started-at="2026-11-25T16:33:15 EET" name="Region archive marking" finished-at="2026-11-25T16:37:48 EET" duration-ms="272784">
+    <groups>
+    </groups>
+    <test started-at="2026-11-25T16:33:15 EET" name="Archived locations and resources in regions" finished-at="2026-11-25T16:37:48 EET" duration-ms="272784">
+      <class name="com.erp.tests.ui.StorageRegionArchiveMarkingUiTest">
+        <test-method is-config="true" signature="globalSetup()[pri:0, instance:com.erp.tests.ui.StorageRegionArchiveMarkingUiTest@38d80d65]" started-at="2026-11-25T16:32:46 EET" name="globalSetup" finished-at="2026-11-25T16:33:15 EET" duration-ms="28621" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- globalSetup -->
+        <test-method is-config="true" signature="baseTestClassSetup()[pri:0, instance:com.erp.tests.ui.StorageRegionArchiveMarkingUiTest@38d80d65]" started-at="2026-11-25T16:33:15 EET" name="baseTestClassSetup" finished-at="2026-11-25T16:33:15 EET" duration-ms="274" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- baseTestClassSetup -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.StorageRegionArchiveMarkingUiTest@38d80d65]" started-at="2026-11-25T16:33:16 EET" name="testSetup" finished-at="2026-11-25T16:33:17 EET" duration-ms="1019" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method is-config="true" signature="prepareMarking()[pri:0, instance:com.erp.tests.ui.StorageRegionArchiveMarkingUiTest@38d80d65]" started-at="2026-11-25T16:33:17 EET" name="prepareMarking" finished-at="2026-11-25T16:33:34 EET" duration-ms="16703" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- prepareMarking -->
+        <test-method signature="archivedLocationsAreMarked()[pri:0, instance:com.erp.tests.ui.StorageRegionArchiveMarkingUiTest@38d80d65]" started-at="2026-11-25T16:33:34 EET" name="archivedLocationsAreMarked" finished-at="2026-11-25T16:34:18 EET" duration-ms="44364" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- archivedLocationsAreMarked -->
+        <test-method is-config="true" signature="cleanupMarking()[pri:0, instance:com.erp.tests.ui.StorageRegionArchiveMarkingUiTest@38d80d65]" started-at="2026-11-25T16:34:19 EET" name="cleanupMarking" finished-at="2026-11-25T16:34:27 EET" duration-ms="8666" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupMarking -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.StorageRegionArchiveMarkingUiTest@38d80d65]" started-at="2026-11-25T16:34:27 EET" name="uiTestTeardown" finished-at="2026-11-25T16:34:27 EET" duration-ms="22" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.StorageRegionArchiveMarkingUiTest@38d80d65]" started-at="2026-11-25T16:34:27 EET" name="testTeardown" finished-at="2026-11-25T16:34:27 EET" duration-ms="5" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.StorageRegionArchiveMarkingUiTest@38d80d65]" started-at="2026-11-25T16:34:27 EET" name="testSetup" finished-at="2026-11-25T16:34:28 EET" duration-ms="435" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method is-config="true" signature="prepareMarking()[pri:0, instance:com.erp.tests.ui.StorageRegionArchiveMarkingUiTest@38d80d65]" started-at="2026-11-25T16:34:28 EET" name="prepareMarking" finished-at="2026-11-25T16:34:29 EET" duration-ms="815" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- prepareMarking -->
+        <test-method signature="archivedMembersAreMarked()[pri:0, instance:com.erp.tests.ui.StorageRegionArchiveMarkingUiTest@38d80d65]" started-at="2026-11-25T16:34:29 EET" name="archivedMembersAreMarked" finished-at="2026-11-25T16:34:56 EET" duration-ms="27085" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- archivedMembersAreMarked -->
+        <test-method is-config="true" signature="cleanupMarking()[pri:0, instance:com.erp.tests.ui.StorageRegionArchiveMarkingUiTest@38d80d65]" started-at="2026-11-25T16:34:56 EET" name="cleanupMarking" finished-at="2026-11-25T16:35:00 EET" duration-ms="4187" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupMarking -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.StorageRegionArchiveMarkingUiTest@38d80d65]" started-at="2026-11-25T16:35:00 EET" name="uiTestTeardown" finished-at="2026-11-25T16:35:00 EET" duration-ms="35" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.StorageRegionArchiveMarkingUiTest@38d80d65]" started-at="2026-11-25T16:35:00 EET" name="testTeardown" finished-at="2026-11-25T16:35:00 EET" duration-ms="4" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.StorageRegionArchiveMarkingUiTest@38d80d65]" started-at="2026-11-25T16:35:00 EET" name="testSetup" finished-at="2026-11-25T16:35:01 EET" duration-ms="713" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method is-config="true" signature="prepareMarking()[pri:0, instance:com.erp.tests.ui.StorageRegionArchiveMarkingUiTest@38d80d65]" started-at="2026-11-25T16:35:01 EET" name="prepareMarking" finished-at="2026-11-25T16:35:02 EET" duration-ms="899" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- prepareMarking -->
+        <test-method signature="archivedResourcesAreMarked()[pri:0, instance:com.erp.tests.ui.StorageRegionArchiveMarkingUiTest@38d80d65]" started-at="2026-11-25T16:35:02 EET" name="archivedResourcesAreMarked" finished-at="2026-11-25T16:35:28 EET" duration-ms="26249" status="FAIL">
+          <exception class="org.assertj.core.error.AssertJMultipleFailuresError">
+            <message>
+              <![CDATA[
+Multiple Failures (12 failures)
+-- failure 1 --
+[initial / ram-target-_1795617306077_T1 / перекреслення] 
+expected: true
+ but was: false
+at RegionArchiveMarkingPage.checkAppearance(RegionArchiveMarkingPage.java:64)
+-- failure 2 --
+[initial / ram-target-_1795617306077_T1 / бейдж Архів] 
+expected: 1
+ but was: 0
+at RegionArchiveMarkingPage.checkAppearance(RegionArchiveMarkingPage.java:65)
+-- failure 3 --
+[initial / ram-target-_1795617306077_T1 / бейдж Неактивна] 
+expected: 0
+ but was: 1
+at RegionArchiveMarkingPage.checkAppearance(RegionArchiveMarkingPage.java:67)
+-- failure 4 --
+[filtered / ram-target-_1795617306077_T1 / перекреслення] 
+expected: true
+ but was: false
+at RegionArchiveMarkingPage.checkAppearance(RegionArchiveMarkingPage.java:64)
+-- failure 5 --
+[filtered / ram-target-_1795617306077_T1 / бейдж Архів] 
+expected: 1
+ but was: 0
+at RegionArchiveMarkingPage.checkAppearance(RegionArchiveMarkingPage.java:65)
+-- failure 6 --
+[filtered / ram-target-_1795617306077_T1 / бейдж Неактивна] 
+expected: 0
+ but was: 1
+at RegionArchiveMarkingPage.checkAppearance(RegionArchiveMarkingPage.java:67)
+-- failure 7 --
+[reset / ram-target-_1795617306077_T1 / перекреслення] 
+expected: true
+ but was: false
+at RegionArchiveMarkingPage.checkAppearance(RegionArchiveMarkingPage.java:64)
+-- failure 8 --
+[reset / ram-target-_1795617306077_T1 / бейдж Архів] 
+expected: 1
+ but was: 0
+at RegionArchiveMarkingPage.checkAppearance(RegionArchiveMarkingPage.java:65)
+-- failure 9 --
+[reset / ram-target-_1795617306077_T1 / бейдж Неактивна] 
+expected: 0
+ but was: 1
+at RegionArchiveMarkingPage.checkAppearance(RegionArchiveMarkingPage.java:67)
+-- failure 10 --
+[reload / ram-target-_1795617306077_T1 / перекреслення] 
+expected: true
+ but was: false
+at RegionArchiveMarkingPage.checkAppearance(RegionArchiveMarkingPage.java:64)
+-- failure 11 --
+[reload / ram-target-_1795617306077_T1 / бейдж Архів] 
+expected: 1
+ but was: 0
+at RegionArchiveMarkingPage.checkAppearance(RegionArchiveMarkingPage.java:65)
+-- failure 12 --
+[reload / ram-target-_1795617306077_T1 / бейдж Неактивна] 
+expected: 0
+ but was: 1
+at RegionArchiveMarkingPage.checkAppearance(RegionArchiveMarkingPage.java:67)]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[org.assertj.core.error.AssertJMultipleFailuresError: 
+Multiple Failures (12 failures)
+-- failure 1 --
+[initial / ram-target-_1795617306077_T1 / перекреслення] 
+expected: true
+ but was: false
+at RegionArchiveMarkingPage.checkAppearance(RegionArchiveMarkingPage.java:64)
+-- failure 2 --
+[initial / ram-target-_1795617306077_T1 / бейдж Архів] 
+expected: 1
+ but was: 0
+at RegionArchiveMarkingPage.checkAppearance(RegionArchiveMarkingPage.java:65)
+-- failure 3 --
+[initial / ram-target-_1795617306077_T1 / бейдж Неактивна] 
+expected: 0
+ but was: 1
+at RegionArchiveMarkingPage.checkAppearance(RegionArchiveMarkingPage.java:67)
+-- failure 4 --
+[filtered / ram-target-_1795617306077_T1 / перекреслення] 
+expected: true
+ but was: false
+at RegionArchiveMarkingPage.checkAppearance(RegionArchiveMarkingPage.java:64)
+-- failure 5 --
+[filtered / ram-target-_1795617306077_T1 / бейдж Архів] 
+expected: 1
+ but was: 0
+at RegionArchiveMarkingPage.checkAppearance(RegionArchiveMarkingPage.java:65)
+-- failure 6 --
+[filtered / ram-target-_1795617306077_T1 / бейдж Неактивна] 
+expected: 0
+ but was: 1
+at RegionArchiveMarkingPage.checkAppearance(RegionArchiveMarkingPage.java:67)
+-- failure 7 --
+[reset / ram-target-_1795617306077_T1 / перекреслення] 
+expected: true
+ but was: false
+at RegionArchiveMarkingPage.checkAppearance(RegionArchiveMarkingPage.java:64)
+-- failure 8 --
+[reset / ram-target-_1795617306077_T1 / бейдж Архів] 
+expected: 1
+ but was: 0
+at RegionArchiveMarkingPage.checkAppearance(RegionArchiveMarkingPage.java:65)
+-- failure 9 --
+[reset / ram-target-_1795617306077_T1 / бейдж Неактивна] 
+expected: 0
+ but was: 1
+at RegionArchiveMarkingPage.checkAppearance(RegionArchiveMarkingPage.java:67)
+-- failure 10 --
+[reload / ram-target-_1795617306077_T1 / перекреслення] 
+expected: true
+ but was: false
+at RegionArchiveMarkingPage.checkAppearance(RegionArchiveMarkingPage.java:64)
+-- failure 11 --
+[reload / ram-target-_1795617306077_T1 / бейдж Архів] 
+expected: 1
+ but was: 0
+at RegionArchiveMarkingPage.checkAppearance(RegionArchiveMarkingPage.java:65)
+-- failure 12 --
+[reload / ram-target-_1795617306077_T1 / бейдж Неактивна] 
+expected: 0
+ but was: 1
+at RegionArchiveMarkingPage.checkAppearance(RegionArchiveMarkingPage.java:67)
+at com.erp.tests.ui.StorageRegionArchiveMarkingUiTest.verifyArchived(StorageRegionArchiveMarkingUiTest.java:57)
+at com.erp.tests.ui.StorageRegionArchiveMarkingUiTest.archivedResourcesAreMarked(StorageRegionArchiveMarkingUiTest.java:37)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:686)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
+at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
+at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:992)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)
+at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)
+at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+at org.testng.TestRunner.privateRun(TestRunner.java:739)
+at org.testng.TestRunner.run(TestRunner.java:614)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+at org.testng.TestNG.runSuites(TestNG.java:1112)
+at org.testng.TestNG.run(TestNG.java:1079)
+at org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:308)
+at org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:71)
+at org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:113)
+at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+]]>
+            </full-stacktrace>
+          </exception> <!-- org.assertj.core.error.AssertJMultipleFailuresError -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- archivedResourcesAreMarked -->
+        <test-method is-config="true" signature="cleanupMarking()[pri:0, instance:com.erp.tests.ui.StorageRegionArchiveMarkingUiTest@38d80d65]" started-at="2026-11-25T16:35:29 EET" name="cleanupMarking" finished-at="2026-11-25T16:35:33 EET" duration-ms="4677" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupMarking -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.StorageRegionArchiveMarkingUiTest@38d80d65]" started-at="2026-11-25T16:35:33 EET" name="uiTestTeardown" finished-at="2026-11-25T16:35:33 EET" duration-ms="41" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.StorageRegionArchiveMarkingUiTest@38d80d65]" started-at="2026-11-25T16:35:33 EET" name="testTeardown" finished-at="2026-11-25T16:35:33 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.StorageRegionArchiveMarkingUiTest@38d80d65]" started-at="2026-11-25T16:35:33 EET" name="testSetup" finished-at="2026-11-25T16:35:34 EET" duration-ms="612" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method is-config="true" signature="prepareMarking()[pri:0, instance:com.erp.tests.ui.StorageRegionArchiveMarkingUiTest@38d80d65]" started-at="2026-11-25T16:35:34 EET" name="prepareMarking" finished-at="2026-11-25T16:35:35 EET" duration-ms="644" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- prepareMarking -->
+        <test-method signature="archivedRowsRemainRemovable(java.lang.String)[pri:0, instance:com.erp.tests.ui.StorageRegionArchiveMarkingUiTest@38d80d65]" started-at="2026-11-25T16:35:35 EET" name="archivedRowsRemainRemovable" data-provider="lists" finished-at="2026-11-25T16:35:49 EET" duration-ms="14454" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[locations]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- archivedRowsRemainRemovable -->
+        <test-method is-config="true" signature="cleanupMarking()[pri:0, instance:com.erp.tests.ui.StorageRegionArchiveMarkingUiTest@38d80d65]" started-at="2026-11-25T16:35:49 EET" name="cleanupMarking" finished-at="2026-11-25T16:35:54 EET" duration-ms="4198" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupMarking -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.StorageRegionArchiveMarkingUiTest@38d80d65]" started-at="2026-11-25T16:35:54 EET" name="uiTestTeardown" finished-at="2026-11-25T16:35:54 EET" duration-ms="25" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.StorageRegionArchiveMarkingUiTest@38d80d65]" started-at="2026-11-25T16:35:54 EET" name="testTeardown" finished-at="2026-11-25T16:35:54 EET" duration-ms="3" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.StorageRegionArchiveMarkingUiTest@38d80d65]" started-at="2026-11-25T16:35:54 EET" name="testSetup" finished-at="2026-11-25T16:35:54 EET" duration-ms="377" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method is-config="true" signature="prepareMarking()[pri:0, instance:com.erp.tests.ui.StorageRegionArchiveMarkingUiTest@38d80d65]" started-at="2026-11-25T16:35:54 EET" name="prepareMarking" finished-at="2026-11-25T16:35:55 EET" duration-ms="704" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- prepareMarking -->
+        <test-method signature="archivedRowsRemainRemovable(java.lang.String)[pri:0, instance:com.erp.tests.ui.StorageRegionArchiveMarkingUiTest@38d80d65]" started-at="2026-11-25T16:35:55 EET" name="archivedRowsRemainRemovable" data-provider="lists" finished-at="2026-11-25T16:36:09 EET" duration-ms="14371" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[members]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- archivedRowsRemainRemovable -->
+        <test-method is-config="true" signature="cleanupMarking()[pri:0, instance:com.erp.tests.ui.StorageRegionArchiveMarkingUiTest@38d80d65]" started-at="2026-11-25T16:36:09 EET" name="cleanupMarking" finished-at="2026-11-25T16:36:13 EET" duration-ms="4047" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupMarking -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.StorageRegionArchiveMarkingUiTest@38d80d65]" started-at="2026-11-25T16:36:13 EET" name="uiTestTeardown" finished-at="2026-11-25T16:36:13 EET" duration-ms="17" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.StorageRegionArchiveMarkingUiTest@38d80d65]" started-at="2026-11-25T16:36:13 EET" name="testTeardown" finished-at="2026-11-25T16:36:13 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.StorageRegionArchiveMarkingUiTest@38d80d65]" started-at="2026-11-25T16:36:13 EET" name="testSetup" finished-at="2026-11-25T16:36:14 EET" duration-ms="416" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method is-config="true" signature="prepareMarking()[pri:0, instance:com.erp.tests.ui.StorageRegionArchiveMarkingUiTest@38d80d65]" started-at="2026-11-25T16:36:14 EET" name="prepareMarking" finished-at="2026-11-25T16:36:15 EET" duration-ms="756" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- prepareMarking -->
+        <test-method signature="archivedRowsRemainRemovable(java.lang.String)[pri:0, instance:com.erp.tests.ui.StorageRegionArchiveMarkingUiTest@38d80d65]" started-at="2026-11-25T16:36:15 EET" name="archivedRowsRemainRemovable" data-provider="lists" finished-at="2026-11-25T16:36:30 EET" duration-ms="15573" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[resources]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- archivedRowsRemainRemovable -->
+        <test-method is-config="true" signature="cleanupMarking()[pri:0, instance:com.erp.tests.ui.StorageRegionArchiveMarkingUiTest@38d80d65]" started-at="2026-11-25T16:36:30 EET" name="cleanupMarking" finished-at="2026-11-25T16:36:34 EET" duration-ms="3997" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupMarking -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.StorageRegionArchiveMarkingUiTest@38d80d65]" started-at="2026-11-25T16:36:34 EET" name="uiTestTeardown" finished-at="2026-11-25T16:36:34 EET" duration-ms="54" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.StorageRegionArchiveMarkingUiTest@38d80d65]" started-at="2026-11-25T16:36:34 EET" name="testTeardown" finished-at="2026-11-25T16:36:34 EET" duration-ms="15" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.StorageRegionArchiveMarkingUiTest@38d80d65]" started-at="2026-11-25T16:36:34 EET" name="testSetup" finished-at="2026-11-25T16:36:35 EET" duration-ms="428" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method is-config="true" signature="prepareMarking()[pri:0, instance:com.erp.tests.ui.StorageRegionArchiveMarkingUiTest@38d80d65]" started-at="2026-11-25T16:36:35 EET" name="prepareMarking" finished-at="2026-11-25T16:36:36 EET" duration-ms="1205" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- prepareMarking -->
+        <test-method signature="restorationKeepsMembershipAndActiveAppearance(java.lang.String)[pri:0, instance:com.erp.tests.ui.StorageRegionArchiveMarkingUiTest@38d80d65]" started-at="2026-11-25T16:36:36 EET" name="restorationKeepsMembershipAndActiveAppearance" data-provider="lists" finished-at="2026-11-25T16:36:56 EET" duration-ms="20141" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[locations]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- restorationKeepsMembershipAndActiveAppearance -->
+        <test-method is-config="true" signature="cleanupMarking()[pri:0, instance:com.erp.tests.ui.StorageRegionArchiveMarkingUiTest@38d80d65]" started-at="2026-11-25T16:36:56 EET" name="cleanupMarking" finished-at="2026-11-25T16:37:02 EET" duration-ms="5202" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupMarking -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.StorageRegionArchiveMarkingUiTest@38d80d65]" started-at="2026-11-25T16:37:02 EET" name="uiTestTeardown" finished-at="2026-11-25T16:37:02 EET" duration-ms="135" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.StorageRegionArchiveMarkingUiTest@38d80d65]" started-at="2026-11-25T16:37:02 EET" name="testTeardown" finished-at="2026-11-25T16:37:02 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.StorageRegionArchiveMarkingUiTest@38d80d65]" started-at="2026-11-25T16:37:02 EET" name="testSetup" finished-at="2026-11-25T16:37:02 EET" duration-ms="461" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method is-config="true" signature="prepareMarking()[pri:0, instance:com.erp.tests.ui.StorageRegionArchiveMarkingUiTest@38d80d65]" started-at="2026-11-25T16:37:02 EET" name="prepareMarking" finished-at="2026-11-25T16:37:03 EET" duration-ms="843" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- prepareMarking -->
+        <test-method signature="restorationKeepsMembershipAndActiveAppearance(java.lang.String)[pri:0, instance:com.erp.tests.ui.StorageRegionArchiveMarkingUiTest@38d80d65]" started-at="2026-11-25T16:37:03 EET" name="restorationKeepsMembershipAndActiveAppearance" data-provider="lists" finished-at="2026-11-25T16:37:23 EET" duration-ms="19442" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[members]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- restorationKeepsMembershipAndActiveAppearance -->
+        <test-method is-config="true" signature="cleanupMarking()[pri:0, instance:com.erp.tests.ui.StorageRegionArchiveMarkingUiTest@38d80d65]" started-at="2026-11-25T16:37:23 EET" name="cleanupMarking" finished-at="2026-11-25T16:37:28 EET" duration-ms="5110" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupMarking -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.StorageRegionArchiveMarkingUiTest@38d80d65]" started-at="2026-11-25T16:37:28 EET" name="uiTestTeardown" finished-at="2026-11-25T16:37:28 EET" duration-ms="9" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.StorageRegionArchiveMarkingUiTest@38d80d65]" started-at="2026-11-25T16:37:28 EET" name="testTeardown" finished-at="2026-11-25T16:37:28 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.StorageRegionArchiveMarkingUiTest@38d80d65]" started-at="2026-11-25T16:37:28 EET" name="testSetup" finished-at="2026-11-25T16:37:28 EET" duration-ms="222" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method is-config="true" signature="prepareMarking()[pri:0, instance:com.erp.tests.ui.StorageRegionArchiveMarkingUiTest@38d80d65]" started-at="2026-11-25T16:37:28 EET" name="prepareMarking" finished-at="2026-11-25T16:37:29 EET" duration-ms="635" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- prepareMarking -->
+        <test-method signature="restorationKeepsMembershipAndActiveAppearance(java.lang.String)[pri:0, instance:com.erp.tests.ui.StorageRegionArchiveMarkingUiTest@38d80d65]" started-at="2026-11-25T16:37:29 EET" name="restorationKeepsMembershipAndActiveAppearance" data-provider="lists" finished-at="2026-11-25T16:37:44 EET" duration-ms="14987" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[resources]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- restorationKeepsMembershipAndActiveAppearance -->
+        <test-method is-config="true" signature="cleanupMarking()[pri:0, instance:com.erp.tests.ui.StorageRegionArchiveMarkingUiTest@38d80d65]" started-at="2026-11-25T16:37:44 EET" name="cleanupMarking" finished-at="2026-11-25T16:37:48 EET" duration-ms="3985" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupMarking -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.StorageRegionArchiveMarkingUiTest@38d80d65]" started-at="2026-11-25T16:37:48 EET" name="uiTestTeardown" finished-at="2026-11-25T16:37:48 EET" duration-ms="8" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.StorageRegionArchiveMarkingUiTest@38d80d65]" started-at="2026-11-25T16:37:48 EET" name="testTeardown" finished-at="2026-11-25T16:37:48 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="classTeardown()[pri:0, instance:com.erp.tests.ui.StorageRegionArchiveMarkingUiTest@38d80d65]" started-at="2026-11-25T16:37:48 EET" name="classTeardown" finished-at="2026-11-25T16:37:48 EET" duration-ms="40" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- classTeardown -->
+        <test-method is-config="true" signature="globalTeardown()[pri:0, instance:com.erp.tests.ui.StorageRegionArchiveMarkingUiTest@38d80d65]" started-at="2026-11-25T16:37:48 EET" name="globalTeardown" finished-at="2026-11-25T16:37:48 EET" duration-ms="370" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- globalTeardown -->
+      </class> <!-- com.erp.tests.ui.StorageRegionArchiveMarkingUiTest -->
+    </test> <!-- Archived locations and resources in regions -->
+  </suite> <!-- Region archive marking -->
+</testng-results>

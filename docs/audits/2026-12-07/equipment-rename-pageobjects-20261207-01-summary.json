@@ -1,0 +1,595 @@
+{
+  "run": "equipment-rename-pageobjects-20261207-01",
+  "testng": {
+    "ignored": "0",
+    "total": "27",
+    "passed": "27",
+    "failed": "0",
+    "skipped": "0"
+  },
+  "tests": [
+    {
+      "class": "com.erp.tests.framework.PageObjectContractTest",
+      "method": "battalionRequestReportsTheRenderedRouteDenial",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:01:10 EET",
+      "durationMs": "2591"
+    },
+    {
+      "class": "com.erp.tests.framework.PageObjectContractTest",
+      "method": "browserContextUsesDeclaredCalendarAtMidnight",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:01:13 EET",
+      "durationMs": "291"
+    },
+    {
+      "class": "com.erp.tests.framework.PageObjectContractTest",
+      "method": "browserContextUsesDeclaredCalendarAtMidnight",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:01:13 EET",
+      "durationMs": "232"
+    },
+    {
+      "class": "com.erp.tests.framework.PageObjectContractTest",
+      "method": "browserContextUsesDeclaredCalendarAtMidnight",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:01:14 EET",
+      "durationMs": "205"
+    },
+    {
+      "class": "com.erp.tests.framework.PageObjectContractTest",
+      "method": "browserContextUsesDeclaredCalendarAtMidnight",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:01:14 EET",
+      "durationMs": "220"
+    },
+    {
+      "class": "com.erp.tests.framework.PageObjectContractTest",
+      "method": "deletePermissionMustNotBeMistakenForEdit",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:01:15 EET",
+      "durationMs": "72"
+    },
+    {
+      "class": "com.erp.tests.framework.PageObjectContractTest",
+      "method": "editWorksEvenWhenActionOrderChanges",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:01:15 EET",
+      "durationMs": "666"
+    },
+    {
+      "class": "com.erp.tests.framework.PageObjectContractTest",
+      "method": "equipmentAssignmentSelectsTheExactEmployeeFromThePickerPortal",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:01:16 EET",
+      "durationMs": "510"
+    },
+    {
+      "class": "com.erp.tests.framework.PageObjectContractTest",
+      "method": "equipmentDictionaryReportsHeaderLabelsAndKeepsTheQuantityHint",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:01:17 EET",
+      "durationMs": "161"
+    },
+    {
+      "class": "com.erp.tests.framework.PageObjectContractTest",
+      "method": "equipmentHistoryUsesTheDetailTableOnTheSelectedTab",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:01:17 EET",
+      "durationMs": "289"
+    },
+    {
+      "class": "com.erp.tests.framework.PageObjectContractTest",
+      "method": "equipmentJournalSelectsTheEquipmentTypeBeforeReadingRows",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:01:18 EET",
+      "durationMs": "197"
+    },
+    {
+      "class": "com.erp.tests.framework.PageObjectContractTest",
+      "method": "fetchBlobMustProduceAnActualDownload",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:01:19 EET",
+      "durationMs": "3591"
+    },
+    {
+      "class": "com.erp.tests.framework.PageObjectContractTest",
+      "method": "inventoryAllLocationsRetainsLocationColumnsWhenTotalHasAHint",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:01:23 EET",
+      "durationMs": "157"
+    },
+    {
+      "class": "com.erp.tests.framework.PageObjectContractTest",
+      "method": "inventoryRejectionWaitsForTheStockOverlayAndTheRequestControls",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:01:23 EET",
+      "durationMs": "658"
+    },
+    {
+      "class": "com.erp.tests.framework.PageObjectContractTest",
+      "method": "logisticsUsesNativeTableRowsAndKeepsTheEmptyStateDistinctFromErrors",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:01:24 EET",
+      "durationMs": "391"
+    },
+    {
+      "class": "com.erp.tests.framework.PageObjectContractTest",
+      "method": "regionLinkChecksTheDestinationWithoutWaitingForIrrelevantAssets",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:01:25 EET",
+      "durationMs": "395"
+    },
+    {
+      "class": "com.erp.tests.framework.PageObjectContractTest",
+      "method": "relocationEditClicksTheCompactActionForTheExactRow",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:01:26 EET",
+      "durationMs": "842"
+    },
+    {
+      "class": "com.erp.tests.framework.PageObjectContractTest",
+      "method": "relocationEditOpensTheExactReceiptThroughItsInlineAction",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:01:27 EET",
+      "durationMs": "146"
+    },
+    {
+      "class": "com.erp.tests.framework.PageObjectContractTest",
+      "method": "relocationFiltersOpenTheCountedTabAndReplaceTheDefaultScope",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:01:27 EET",
+      "durationMs": "864"
+    },
+    {
+      "class": "com.erp.tests.framework.PageObjectContractTest",
+      "method": "relocationReadsCargoFromEachResponsiveRowById",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:01:28 EET",
+      "durationMs": "61"
+    },
+    {
+      "class": "com.erp.tests.framework.PageObjectContractTest",
+      "method": "relocationTypeRestoresStoredFiltersAndOnlySendsTheActiveOnes",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:01:29 EET",
+      "durationMs": "1397"
+    },
+    {
+      "class": "com.erp.tests.framework.PageObjectContractTest",
+      "method": "storageListArchiveUsesItsRowMenuAndOpensTheDialog",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:01:30 EET",
+      "durationMs": "232"
+    },
+    {
+      "class": "com.erp.tests.framework.PageObjectContractTest",
+      "method": "successfulFetchWithoutDownloadFails",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:01:31 EET",
+      "durationMs": "2080"
+    },
+    {
+      "class": "com.erp.tests.framework.PageObjectContractTest",
+      "method": "transferPickerDistinguishesNonSeriesAndKeepsItsBatchWhileBrowsing",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:01:33 EET",
+      "durationMs": "363"
+    },
+    {
+      "class": "com.erp.tests.framework.PageObjectContractTest",
+      "method": "usersNavigationOpensTheLinkWithinTheAccessGroup",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:01:34 EET",
+      "durationMs": "161"
+    },
+    {
+      "class": "com.erp.tests.framework.PageObjectContractTest",
+      "method": "usersVisibilityCheckOpensAClosedGroupAndHandlesMissingLinks",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:01:34 EET",
+      "durationMs": "168"
+    },
+    {
+      "class": "com.erp.tests.framework.PageObjectContractTest",
+      "method": "writeOffExportSelectsItsCategoryAndTheJournalPageSize",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:01:35 EET",
+      "durationMs": "1280"
+    }
+  ],
+  "configuration": [
+    {
+      "class": "com.erp.tests.framework.PageObjectContractTest",
+      "method": "startBrowser",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:01:03 EET",
+      "durationMs": "6155"
+    },
+    {
+      "class": "com.erp.tests.framework.PageObjectContractTest",
+      "method": "createPage",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:01:09 EET",
+      "durationMs": "541"
+    },
+    {
+      "class": "com.erp.tests.framework.PageObjectContractTest",
+      "method": "closePage",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:01:12 EET",
+      "durationMs": "26"
+    },
+    {
+      "class": "com.erp.tests.framework.PageObjectContractTest",
+      "method": "createPage",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:01:12 EET",
+      "durationMs": "345"
+    },
+    {
+      "class": "com.erp.tests.framework.PageObjectContractTest",
+      "method": "closePage",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:01:13 EET",
+      "durationMs": "23"
+    },
+    {
+      "class": "com.erp.tests.framework.PageObjectContractTest",
+      "method": "createPage",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:01:13 EET",
+      "durationMs": "305"
+    },
+    {
+      "class": "com.erp.tests.framework.PageObjectContractTest",
+      "method": "closePage",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:01:14 EET",
+      "durationMs": "36"
+    },
+    {
+      "class": "com.erp.tests.framework.PageObjectContractTest",
+      "method": "createPage",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:01:14 EET",
+      "durationMs": "221"
+    },
+    {
+      "class": "com.erp.tests.framework.PageObjectContractTest",
+      "method": "closePage",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:01:14 EET",
+      "durationMs": "31"
+    },
+    {
+      "class": "com.erp.tests.framework.PageObjectContractTest",
+      "method": "createPage",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:01:14 EET",
+      "durationMs": "198"
+    },
+    {
+      "class": "com.erp.tests.framework.PageObjectContractTest",
+      "method": "closePage",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:01:15 EET",
+      "durationMs": "43"
+    },
+    {
+      "class": "com.erp.tests.framework.PageObjectContractTest",
+      "method": "createPage",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:01:15 EET",
+      "durationMs": "301"
+    },
+    {
+      "class": "com.erp.tests.framework.PageObjectContractTest",
+      "method": "closePage",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:01:15 EET",
+      "durationMs": "15"
+    },
+    {
+      "class": "com.erp.tests.framework.PageObjectContractTest",
+      "method": "createPage",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:01:15 EET",
+      "durationMs": "198"
+    },
+    {
+      "class": "com.erp.tests.framework.PageObjectContractTest",
+      "method": "closePage",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:01:16 EET",
+      "durationMs": "11"
+    },
+    {
+      "class": "com.erp.tests.framework.PageObjectContractTest",
+      "method": "createPage",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:01:16 EET",
+      "durationMs": "233"
+    },
+    {
+      "class": "com.erp.tests.framework.PageObjectContractTest",
+      "method": "closePage",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:01:17 EET",
+      "durationMs": "19"
+    },
+    {
+      "class": "com.erp.tests.framework.PageObjectContractTest",
+      "method": "createPage",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:01:17 EET",
+      "durationMs": "236"
+    },
+    {
+      "class": "com.erp.tests.framework.PageObjectContractTest",
+      "method": "closePage",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:01:17 EET",
+      "durationMs": "15"
+    },
+    {
+      "class": "com.erp.tests.framework.PageObjectContractTest",
+      "method": "createPage",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:01:17 EET",
+      "durationMs": "214"
+    },
+    {
+      "class": "com.erp.tests.framework.PageObjectContractTest",
+      "method": "closePage",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:01:18 EET",
+      "durationMs": "23"
+    },
+    {
+      "class": "com.erp.tests.framework.PageObjectContractTest",
+      "method": "createPage",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:01:18 EET",
+      "durationMs": "442"
+    },
+    {
+      "class": "com.erp.tests.framework.PageObjectContractTest",
+      "method": "closePage",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:01:18 EET",
+      "durationMs": "12"
+    },
+    {
+      "class": "com.erp.tests.framework.PageObjectContractTest",
+      "method": "createPage",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:01:18 EET",
+      "durationMs": "232"
+    },
+    {
+      "class": "com.erp.tests.framework.PageObjectContractTest",
+      "method": "closePage",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:01:22 EET",
+      "durationMs": "21"
+    },
+    {
+      "class": "com.erp.tests.framework.PageObjectContractTest",
+      "method": "createPage",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:01:22 EET",
+      "durationMs": "316"
+    },
+    {
+      "class": "com.erp.tests.framework.PageObjectContractTest",
+      "method": "closePage",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:01:23 EET",
+      "durationMs": "16"
+    },
+    {
+      "class": "com.erp.tests.framework.PageObjectContractTest",
+      "method": "createPage",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:01:23 EET",
+      "durationMs": "368"
+    },
+    {
+      "class": "com.erp.tests.framework.PageObjectContractTest",
+      "method": "closePage",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:01:24 EET",
+      "durationMs": "20"
+    },
+    {
+      "class": "com.erp.tests.framework.PageObjectContractTest",
+      "method": "createPage",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:01:24 EET",
+      "durationMs": "370"
+    },
+    {
+      "class": "com.erp.tests.framework.PageObjectContractTest",
+      "method": "closePage",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:01:25 EET",
+      "durationMs": "20"
+    },
+    {
+      "class": "com.erp.tests.framework.PageObjectContractTest",
+      "method": "createPage",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:01:25 EET",
+      "durationMs": "397"
+    },
+    {
+      "class": "com.erp.tests.framework.PageObjectContractTest",
+      "method": "closePage",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:01:25 EET",
+      "durationMs": "21"
+    },
+    {
+      "class": "com.erp.tests.framework.PageObjectContractTest",
+      "method": "createPage",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:01:25 EET",
+      "durationMs": "321"
+    },
+    {
+      "class": "com.erp.tests.framework.PageObjectContractTest",
+      "method": "closePage",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:01:27 EET",
+      "durationMs": "14"
+    },
+    {
+      "class": "com.erp.tests.framework.PageObjectContractTest",
+      "method": "createPage",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:01:27 EET",
+      "durationMs": "229"
+    },
+    {
+      "class": "com.erp.tests.framework.PageObjectContractTest",
+      "method": "closePage",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:01:27 EET",
+      "durationMs": "15"
+    },
+    {
+      "class": "com.erp.tests.framework.PageObjectContractTest",
+      "method": "createPage",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:01:27 EET",
+      "durationMs": "248"
+    },
+    {
+      "class": "com.erp.tests.framework.PageObjectContractTest",
+      "method": "closePage",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:01:28 EET",
+      "durationMs": "14"
+    },
+    {
+      "class": "com.erp.tests.framework.PageObjectContractTest",
+      "method": "createPage",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:01:28 EET",
+      "durationMs": "270"
+    },
+    {
+      "class": "com.erp.tests.framework.PageObjectContractTest",
+      "method": "closePage",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:01:28 EET",
+      "durationMs": "13"
+    },
+    {
+      "class": "com.erp.tests.framework.PageObjectContractTest",
+      "method": "createPage",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:01:28 EET",
+      "durationMs": "231"
+    },
+    {
+      "class": "com.erp.tests.framework.PageObjectContractTest",
+      "method": "closePage",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:01:30 EET",
+      "durationMs": "12"
+    },
+    {
+      "class": "com.erp.tests.framework.PageObjectContractTest",
+      "method": "createPage",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:01:30 EET",
+      "durationMs": "191"
+    },
+    {
+      "class": "com.erp.tests.framework.PageObjectContractTest",
+      "method": "closePage",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:01:31 EET",
+      "durationMs": "21"
+    },
+    {
+      "class": "com.erp.tests.framework.PageObjectContractTest",
+      "method": "createPage",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:01:31 EET",
+      "durationMs": "221"
+    },
+    {
+      "class": "com.erp.tests.framework.PageObjectContractTest",
+      "method": "closePage",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:01:33 EET",
+      "durationMs": "12"
+    },
+    {
+      "class": "com.erp.tests.framework.PageObjectContractTest",
+      "method": "createPage",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:01:33 EET",
+      "durationMs": "255"
+    },
+    {
+      "class": "com.erp.tests.framework.PageObjectContractTest",
+      "method": "closePage",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:01:33 EET",
+      "durationMs": "12"
+    },
+    {
+      "class": "com.erp.tests.framework.PageObjectContractTest",
+      "method": "createPage",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:01:34 EET",
+      "durationMs": "235"
+    },
+    {
+      "class": "com.erp.tests.framework.PageObjectContractTest",
+      "method": "closePage",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:01:34 EET",
+      "durationMs": "17"
+    },
+    {
+      "class": "com.erp.tests.framework.PageObjectContractTest",
+      "method": "createPage",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:01:34 EET",
+      "durationMs": "222"
+    },
+    {
+      "class": "com.erp.tests.framework.PageObjectContractTest",
+      "method": "closePage",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:01:34 EET",
+      "durationMs": "17"
+    },
+    {
+      "class": "com.erp.tests.framework.PageObjectContractTest",
+      "method": "createPage",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:01:34 EET",
+      "durationMs": "263"
+    },
+    {
+      "class": "com.erp.tests.framework.PageObjectContractTest",
+      "method": "closePage",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:01:36 EET",
+      "durationMs": "13"
+    },
+    {
+      "class": "com.erp.tests.framework.PageObjectContractTest",
+      "method": "stopBrowser",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:01:36 EET",
+      "durationMs": "247"
+    }
+  ]
+}

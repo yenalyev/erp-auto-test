@@ -1,0 +1,171 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testng-results ignored="0" total="7" passed="7" failed="0" skipped="0">
+  <reporter-output>
+  </reporter-output>
+  <suite started-at="2026-12-12T14:51:02 EET" name="Invoice names in Excel exports" finished-at="2026-12-12T14:53:13 EET" duration-ms="130917">
+    <groups>
+    </groups>
+    <test started-at="2026-12-12T14:51:02 EET" name="Invoice name API and UI exports" finished-at="2026-12-12T14:53:13 EET" duration-ms="130917">
+      <class name="com.erp.tests.functional.relocation.InvoiceNameExportApiTest">
+        <test-method is-config="true" signature="globalSetup()[pri:0, instance:com.erp.tests.functional.relocation.InvoiceNameExportApiTest@5ae1c281]" started-at="2026-12-12T14:50:57 EET" name="globalSetup" finished-at="2026-12-12T14:51:02 EET" duration-ms="5306" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- globalSetup -->
+        <test-method is-config="true" signature="baseTestClassSetup()[pri:0, instance:com.erp.tests.functional.relocation.InvoiceNameExportApiTest@5ae1c281]" started-at="2026-12-12T14:51:02 EET" name="baseTestClassSetup" finished-at="2026-12-12T14:51:02 EET" duration-ms="3" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- baseTestClassSetup -->
+        <test-method is-config="true" signature="arrangeInvoiceExport()[pri:0, instance:com.erp.tests.functional.relocation.InvoiceNameExportApiTest@5ae1c281]" started-at="2026-12-12T14:51:02 EET" name="arrangeInvoiceExport" finished-at="2026-12-12T14:51:23 EET" duration-ms="20840" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- arrangeInvoiceExport -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.relocation.InvoiceNameExportApiTest@5ae1c281]" started-at="2026-12-12T14:51:23 EET" name="testSetup" finished-at="2026-12-12T14:51:23 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="equipmentExportKeepsNamesPerInventoryNumber()[pri:0, instance:com.erp.tests.functional.relocation.InvoiceNameExportApiTest@5ae1c281]" started-at="2026-12-12T14:51:23 EET" name="equipmentExportKeepsNamesPerInventoryNumber" finished-at="2026-12-12T14:51:29 EET" duration-ms="6161" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- equipmentExportKeepsNamesPerInventoryNumber -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.relocation.InvoiceNameExportApiTest@5ae1c281]" started-at="2026-12-12T14:51:29 EET" name="testTeardown" finished-at="2026-12-12T14:51:29 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.relocation.InvoiceNameExportApiTest@5ae1c281]" started-at="2026-12-12T14:51:29 EET" name="testSetup" finished-at="2026-12-12T14:51:29 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="resourceExportsKeepReceiptNamesAndBlankValues()[pri:0, instance:com.erp.tests.functional.relocation.InvoiceNameExportApiTest@5ae1c281]" started-at="2026-12-12T14:51:29 EET" name="resourceExportsKeepReceiptNamesAndBlankValues" finished-at="2026-12-12T14:51:36 EET" duration-ms="6382" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- resourceExportsKeepReceiptNamesAndBlankValues -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.relocation.InvoiceNameExportApiTest@5ae1c281]" started-at="2026-12-12T14:51:36 EET" name="testTeardown" finished-at="2026-12-12T14:51:36 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.relocation.InvoiceNameExportApiTest@5ae1c281]" started-at="2026-12-12T14:51:36 EET" name="testSetup" finished-at="2026-12-12T14:51:36 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="scopedAndAnonymousExportsDoNotLeakInvoiceNames()[pri:0, instance:com.erp.tests.functional.relocation.InvoiceNameExportApiTest@5ae1c281]" started-at="2026-12-12T14:51:36 EET" name="scopedAndAnonymousExportsDoNotLeakInvoiceNames" finished-at="2026-12-12T14:51:43 EET" duration-ms="7820" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- scopedAndAnonymousExportsDoNotLeakInvoiceNames -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.relocation.InvoiceNameExportApiTest@5ae1c281]" started-at="2026-12-12T14:51:43 EET" name="testTeardown" finished-at="2026-12-12T14:51:43 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="cleanupInvoiceExport()[pri:0, instance:com.erp.tests.functional.relocation.InvoiceNameExportApiTest@5ae1c281]" started-at="2026-12-12T14:51:43 EET" name="cleanupInvoiceExport" finished-at="2026-12-12T14:52:07 EET" duration-ms="23600" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupInvoiceExport -->
+        <test-method is-config="true" signature="classTeardown()[pri:0, instance:com.erp.tests.functional.relocation.InvoiceNameExportApiTest@5ae1c281]" started-at="2026-12-12T14:52:07 EET" name="classTeardown" finished-at="2026-12-12T14:52:07 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- classTeardown -->
+        <test-method is-config="true" signature="globalTeardown()[pri:0, instance:com.erp.tests.functional.relocation.InvoiceNameExportApiTest@5ae1c281]" started-at="2026-12-12T14:53:13 EET" name="globalTeardown" finished-at="2026-12-12T14:53:13 EET" duration-ms="99" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- globalTeardown -->
+      </class> <!-- com.erp.tests.functional.relocation.InvoiceNameExportApiTest -->
+      <class name="com.erp.tests.ui.InvoiceNameExportUiTest">
+        <test-method is-config="true" signature="baseTestClassSetup()[pri:0, instance:com.erp.tests.ui.InvoiceNameExportUiTest@4041739c]" started-at="2026-12-12T14:52:07 EET" name="baseTestClassSetup" finished-at="2026-12-12T14:52:07 EET" duration-ms="8" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- baseTestClassSetup -->
+        <test-method is-config="true" signature="arrangeInvoiceExport()[pri:0, instance:com.erp.tests.ui.InvoiceNameExportUiTest@4041739c]" started-at="2026-12-12T14:52:07 EET" name="arrangeInvoiceExport" finished-at="2026-12-12T14:52:19 EET" duration-ms="12089" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- arrangeInvoiceExport -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.InvoiceNameExportUiTest@4041739c]" started-at="2026-12-12T14:52:19 EET" name="testSetup" finished-at="2026-12-12T14:52:19 EET" duration-ms="83" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method is-config="true" signature="useOwnedWorkspace()[pri:0, instance:com.erp.tests.ui.InvoiceNameExportUiTest@4041739c]" started-at="2026-12-12T14:52:19 EET" name="useOwnedWorkspace" finished-at="2026-12-12T14:52:19 EET" duration-ms="13" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- useOwnedWorkspace -->
+        <test-method signature="equipmentListDownloadsInvoiceNames()[pri:0, instance:com.erp.tests.ui.InvoiceNameExportUiTest@4041739c]" started-at="2026-12-12T14:52:19 EET" name="equipmentListDownloadsInvoiceNames" finished-at="2026-12-12T14:52:27 EET" duration-ms="8179" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- equipmentListDownloadsInvoiceNames -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.InvoiceNameExportUiTest@4041739c]" started-at="2026-12-12T14:52:28 EET" name="uiTestTeardown" finished-at="2026-12-12T14:52:28 EET" duration-ms="6" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.InvoiceNameExportUiTest@4041739c]" started-at="2026-12-12T14:52:28 EET" name="testTeardown" finished-at="2026-12-12T14:52:28 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.InvoiceNameExportUiTest@4041739c]" started-at="2026-12-12T14:52:28 EET" name="testSetup" finished-at="2026-12-12T14:52:28 EET" duration-ms="72" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method is-config="true" signature="useOwnedWorkspace()[pri:0, instance:com.erp.tests.ui.InvoiceNameExportUiTest@4041739c]" started-at="2026-12-12T14:52:28 EET" name="useOwnedWorkspace" finished-at="2026-12-12T14:52:28 EET" duration-ms="11" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- useOwnedWorkspace -->
+        <test-method signature="globalExportDownloadsInvoiceNames()[pri:0, instance:com.erp.tests.ui.InvoiceNameExportUiTest@4041739c]" started-at="2026-12-12T14:52:28 EET" name="globalExportDownloadsInvoiceNames" finished-at="2026-12-12T14:52:36 EET" duration-ms="8520" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- globalExportDownloadsInvoiceNames -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.InvoiceNameExportUiTest@4041739c]" started-at="2026-12-12T14:52:36 EET" name="uiTestTeardown" finished-at="2026-12-12T14:52:36 EET" duration-ms="3" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.InvoiceNameExportUiTest@4041739c]" started-at="2026-12-12T14:52:36 EET" name="testTeardown" finished-at="2026-12-12T14:52:36 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.InvoiceNameExportUiTest@4041739c]" started-at="2026-12-12T14:52:36 EET" name="testSetup" finished-at="2026-12-12T14:52:36 EET" duration-ms="84" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method is-config="true" signature="useOwnedWorkspace()[pri:0, instance:com.erp.tests.ui.InvoiceNameExportUiTest@4041739c]" started-at="2026-12-12T14:52:36 EET" name="useOwnedWorkspace" finished-at="2026-12-12T14:52:36 EET" duration-ms="11" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- useOwnedWorkspace -->
+        <test-method signature="receivedJournalDownloadsInvoiceNames()[pri:0, instance:com.erp.tests.ui.InvoiceNameExportUiTest@4041739c]" started-at="2026-12-12T14:52:36 EET" name="receivedJournalDownloadsInvoiceNames" finished-at="2026-12-12T14:52:45 EET" duration-ms="9045" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- receivedJournalDownloadsInvoiceNames -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.InvoiceNameExportUiTest@4041739c]" started-at="2026-12-12T14:52:46 EET" name="uiTestTeardown" finished-at="2026-12-12T14:52:46 EET" duration-ms="4" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.InvoiceNameExportUiTest@4041739c]" started-at="2026-12-12T14:52:46 EET" name="testTeardown" finished-at="2026-12-12T14:52:46 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.InvoiceNameExportUiTest@4041739c]" started-at="2026-12-12T14:52:46 EET" name="testSetup" finished-at="2026-12-12T14:52:46 EET" duration-ms="80" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method is-config="true" signature="useOwnedWorkspace()[pri:0, instance:com.erp.tests.ui.InvoiceNameExportUiTest@4041739c]" started-at="2026-12-12T14:52:46 EET" name="useOwnedWorkspace" finished-at="2026-12-12T14:52:46 EET" duration-ms="8" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- useOwnedWorkspace -->
+        <test-method signature="renamedReceiptFieldSavesEnteredInvoiceName()[pri:0, instance:com.erp.tests.ui.InvoiceNameExportUiTest@4041739c]" started-at="2026-12-12T14:52:46 EET" name="renamedReceiptFieldSavesEnteredInvoiceName" finished-at="2026-12-12T14:52:55 EET" duration-ms="9722" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- renamedReceiptFieldSavesEnteredInvoiceName -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.InvoiceNameExportUiTest@4041739c]" started-at="2026-12-12T14:52:55 EET" name="uiTestTeardown" finished-at="2026-12-12T14:52:55 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.InvoiceNameExportUiTest@4041739c]" started-at="2026-12-12T14:52:55 EET" name="testTeardown" finished-at="2026-12-12T14:52:55 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="cleanupInvoiceExport()[pri:0, instance:com.erp.tests.ui.InvoiceNameExportUiTest@4041739c]" started-at="2026-12-12T14:52:55 EET" name="cleanupInvoiceExport" finished-at="2026-12-12T14:53:13 EET" duration-ms="17536" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupInvoiceExport -->
+        <test-method is-config="true" signature="classTeardown()[pri:0, instance:com.erp.tests.ui.InvoiceNameExportUiTest@4041739c]" started-at="2026-12-12T14:53:13 EET" name="classTeardown" finished-at="2026-12-12T14:53:13 EET" duration-ms="7" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- classTeardown -->
+      </class> <!-- com.erp.tests.ui.InvoiceNameExportUiTest -->
+    </test> <!-- Invoice name API and UI exports -->
+  </suite> <!-- Invoice names in Excel exports -->
+</testng-results>

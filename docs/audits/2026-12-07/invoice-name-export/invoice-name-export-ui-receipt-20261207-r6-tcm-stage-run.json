@@ -1,0 +1,83 @@
+{
+  "endpoint": "http://localhost:18100",
+  "imported": {
+    "runId": 210,
+    "matched": 1,
+    "created": 1,
+    "updated": 0,
+    "skippedManual": 0,
+    "skippedOutOfScope": 0,
+    "unmatched": [],
+    "outOfScope": []
+  },
+  "run": {
+    "id": 210,
+    "name": "AUTO Експорт назв з накладних в Excel — dev",
+    "status": "COMPLETED",
+    "environment": "dev",
+    "version": null,
+    "assignee": "autotest",
+    "testPlanId": 50,
+    "testPlanName": "AUTO TP REQ-INVNAME-EXPORT",
+    "startedAt": "2026-12-07T14:56:31.892172",
+    "completedAt": "2026-12-07T14:56:31.93858",
+    "createdAt": "2026-12-07T14:56:31.892474",
+    "items": [
+      {
+        "id": 17352,
+        "testId": "TC-INVNAME-EXP-UI-004",
+        "title": "Перейменоване поле отримання зберігає введену назву",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-INVNAME-EXP-UI-004",
+        "executedAt": "2026-12-07T14:56:31.915431"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": 1607,
+      "testId": "TC-INVNAME-EXP-UI-004",
+      "title": "Перейменоване поле отримання зберігає введену назву",
+      "description": "src/test/java/com/erp/tests/ui/InvoiceNameExportUiTest.java#renamedReceiptFieldSavesEnteredInvoiceName",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "UI",
+      "preconditions": "ERP dev; ADMIN; власні динамічні root/source/control/supplier; три ресурсні отримання та три одиниці майна.",
+      "testData": "Маркер iex-*; різні Unicode назви та відсутня назва. Cleanup лише власних записів, повторний GET архівації.",
+      "expectedResult": "Підпис Назва в накладній; старого підпису немає; збережена назва точно збігається в XLSX, контрольні одиниці незмінні.",
+      "tags": "export,invoice-name,xlsx,automated,dev",
+      "author": "ai-mcp",
+      "jiraIssueKey": null,
+      "dependencies": null,
+      "automation": true,
+      "apiAutomationIds": [],
+      "uiAutomationIds": [
+        "TC-INVNAME-EXP-UI-004"
+      ],
+      "parameterized": false,
+      "executionStatus": "PASS",
+      "executionStatusSource": "AUTO",
+      "executionStatusAt": "2026-12-07T14:56:31.915431",
+      "executionStatusComment": null,
+      "acceptanceCriterionId": 685,
+      "acId": "AC-02",
+      "featureDbId": 145,
+      "featureId": "REQ-INVNAME-EXPORT",
+      "featureTitle": "Експорт назв з накладних в Excel",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Відкрити Нове майно; перевірити підпис; ввести Unicode назву, зберегти через UI; GET отримання, reload, експорт.",
+          "expectedText": "Підпис Назва в накладній; старого підпису немає; збережена назва точно збігається в XLSX, контрольні одиниці незмінні."
+        }
+      ],
+      "createdAt": "2026-12-07T14:34:47.969768",
+      "updatedAt": "2026-12-07T14:56:31.941888"
+    }
+  ],
+  "readbackVerified": true
+}

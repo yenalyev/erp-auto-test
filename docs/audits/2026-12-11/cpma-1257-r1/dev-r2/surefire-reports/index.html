@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+
+<html>
+  <head>
+  <meta charset='utf-8'>
+  <title>TestNG reports</title>
+
+    <link type="text/css" href="testng-reports1.css" rel="stylesheet" id="ultra" />
+    <link type="text/css" href="testng-reports.css" rel="stylesheet" id="retro" disabled="false"/>
+    <script type="text/javascript" src="jquery-3.6.0.min.js"></script>
+    <script type="text/javascript" src="testng-reports.js"></script>
+    <script type="text/javascript" src="https://www.google.com/jsapi"></script>
+    <script type='text/javascript'>
+      google.load('visualization', '1', {packages:['table']});
+      google.setOnLoadCallback(drawTable);
+      var suiteTableInitFunctions = new Array();
+      var suiteTableData = new Array();
+    </script>
+    <!--
+      <script type="text/javascript" src="jquery-ui/js/jquery-ui-1.8.16.custom.min.js"></script>
+     -->
+  </head>
+
+  <body>    <div class="top-banner-root">
+      <span class="top-banner-title-font">Test results</span>
+      <button id="button" class="button">Switch Retro Theme</button> <!-- button -->
+      <br/>
+      <span class="top-banner-font-1">1 suite, 1 failed test</span>
+    </div> <!-- top-banner-root -->
+    <div class="navigator-root">
+      <div class="navigator-suite-header">
+        <span>All suites</span>
+        <a href="#" title="Collapse/expand all the suites" class="collapse-all-link">
+          <img src="collapseall.gif" class="collapse-all-icon">
+          </img> <!-- collapse-all-icon -->
+        </a> <!-- collapse-all-link -->
+      </div> <!-- navigator-suite-header -->
+      <div class="suite">
+        <div class="rounded-window">
+          <div class="suite-header light-rounded-window-top">
+            <a href="#" panel-name="suite-Tech_map_Excel_export" class="navigator-link">
+              <span class="suite-name border-failed">Tech map Excel export</span>
+            </a> <!-- navigator-link -->
+          </div> <!-- suite-header light-rounded-window-top -->
+          <div class="navigator-suite-content">
+            <div class="suite-section-title">
+              <span>Info</span>
+            </div> <!-- suite-section-title -->
+            <div class="suite-section-content">
+              <ul>
+                <li>
+                  <a href="#" panel-name="test-xml-Tech_map_Excel_export" class="navigator-link ">
+                    <span>C:\Users\gigam\IdeaProjects\erp-auto-test\src\test\resources\suites\tech-map-excel-export.xml</span>
+                  </a> <!-- navigator-link  -->
+                </li>
+                <li>
+                  <a href="#" panel-name="testlist-Tech_map_Excel_export" class="navigator-link ">
+                    <span class="test-stats">1 test</span>
+                  </a> <!-- navigator-link  -->
+                </li>
+                <li>
+                  <a href="#" panel-name="group-Tech_map_Excel_export" class="navigator-link ">
+                    <span>0 groups</span>
+                  </a> <!-- navigator-link  -->
+                </li>
+                <li>
+                  <a href="#" panel-name="times-Tech_map_Excel_export" class="navigator-link ">
+                    <span>Times</span>
+                  </a> <!-- navigator-link  -->
+                </li>
+                <li>
+                  <a href="#" panel-name="reporter-Tech_map_Excel_export" class="navigator-link ">
+                    <span>Reporter output</span>
+                  </a> <!-- navigator-link  -->
+                </li>
+                <li>
+                  <a href="#" panel-name="ignored-methods-Tech_map_Excel_export" class="navigator-link ">
+                    <span>Ignored methods</span>
+                  </a> <!-- navigator-link  -->
+                </li>
+                <li>
+                  <a href="#" panel-name="chronological-Tech_map_Excel_export" class="navigator-link ">
+                    <span>Chronological view</span>
+                  </a> <!-- navigator-link  -->
+                </li>
+              </ul>
+            </div> <!-- suite-section-content -->
+            <div class="result-section">
+              <div class="suite-section-title">
+                <span>Results</span>
+              </div> <!-- suite-section-title -->
+              <div class="suite-section-content">
+                <ul>
+                  <li>
+                    <span class="method-stats">7 methods, 1 failed,   6 passed</span>
+                  </li>
+                  <li>
+                    <span class="method-list-title failed">Failed methods</span>
+                    <span class="show-or-hide-methods failed">
+                      <a href="#" panel-name="suite-Tech_map_Excel_export" class="hide-methods failed suite-Tech_map_Excel_export"> (hide)</a> <!-- hide-methods failed suite-Tech_map_Excel_export -->
+                      <a href="#" panel-name="suite-Tech_map_Excel_export" class="show-methods failed suite-Tech_map_Excel_export"> (show)</a> <!-- show-methods failed suite-Tech_map_Excel_export -->
+                    </span>
+                    <div class="method-list-content failed suite-Tech_map_Excel_export">
+                      <span>
+                        <img src="failed.png" width="3%"/>
+                        <a href="#" panel-name="suite-Tech_map_Excel_export" title="com.erp.tests.functional.tech_map.TechMapExcelExportApiTest" class="method navigator-link" hash-for-method="exportsArchivedVersionShownByList">exportsArchivedVersionShownByList</a> <!-- method navigator-link -->
+                      </span>
+                      <br/>
+                    </div> <!-- method-list-content failed suite-Tech_map_Excel_export -->
+                  </li>
+                  <li>
+                    <span class="method-list-title passed">Passed methods</span>
+                    <span class="show-or-hide-methods passed">
+                      <a href="#" panel-name="suite-Tech_map_Excel_export" class="hide-methods passed suite-Tech_map_Excel_export"> (hide)</a> <!-- hide-methods passed suite-Tech_map_Excel_export -->
+                      <a href="#" panel-name="suite-Tech_map_Excel_export" class="show-methods passed suite-Tech_map_Excel_export"> (show)</a> <!-- show-methods passed suite-Tech_map_Excel_export -->
+                    </span>
+                    <div class="method-list-content passed suite-Tech_map_Excel_export">
+                      <span>
+                        <img src="passed.png" width="3%"/>
+                        <a href="#" panel-name="suite-Tech_map_Excel_export" title="com.erp.tests.ui.TechMapExcelExportUiTest" class="method navigator-link" hash-for-method="dataExportUsesSameWorkbookContract">dataExportUsesSameWorkbookContract</a> <!-- method navigator-link -->
+                      </span>
+                      <br/>
+                      <span>
+                        <img src="passed.png" width="3%"/>
+                        <a href="#" panel-name="suite-Tech_map_Excel_export" title="com.erp.tests.functional.tech_map.TechMapExcelExportApiTest" class="method navigator-link" hash-for-method="exportsExactRowsForFiltersAndEmptyResult">exportsExactRowsForFiltersAndEmptyResult</a> <!-- method navigator-link -->
+                      </span>
+                      <br/>
+                      <span>
+                        <img src="passed.png" width="3%"/>
+                        <a href="#" panel-name="suite-Tech_map_Excel_export" title="com.erp.tests.ui.TechMapExcelExportUiTest" class="method navigator-link" hash-for-method="parentLocationDownloadsVisibleChildTechMap">parentLocationDownloadsVisibleChildTechMap</a> <!-- method navigator-link -->
+                      </span>
+                      <br/>
+                      <span>
+                        <img src="passed.png" width="3%"/>
+                        <a href="#" panel-name="suite-Tech_map_Excel_export" title="com.erp.tests.functional.tech_map.TechMapExcelExportApiTest" class="method navigator-link" hash-for-method="parentLocationExportsSameMatchesAsList">parentLocationExportsSameMatchesAsList</a> <!-- method navigator-link -->
+                      </span>
+                      <br/>
+                      <span>
+                        <img src="passed.png" width="3%"/>
+                        <a href="#" panel-name="suite-Tech_map_Excel_export" title="com.erp.tests.functional.tech_map.TechMapExcelExportApiTest" class="method navigator-link" hash-for-method="scopedReaderCanExportOwnLocationOnly">scopedReaderCanExportOwnLocationOnly</a> <!-- method navigator-link -->
+                      </span>
+                      <br/>
+                      <span>
+                        <img src="passed.png" width="3%"/>
+                        <a href="#" panel-name="suite-Tech_map_Excel_export" title="com.erp.tests.ui.TechMapExcelExportUiTest" class="method navigator-link" hash-for-method="techMapsButtonDownloadsFilteredWorkbook">techMapsButtonDownloadsFilteredWorkbook</a> <!-- method navigator-link -->
+                      </span>
+                      <br/>
+                    </div> <!-- method-list-content passed suite-Tech_map_Excel_export -->
+                  </li>
+                </ul>
+              </div> <!-- suite-section-content -->
+            </div> <!-- result-section -->
+          </div> <!-- navigator-suite-content -->
+        </div> <!-- rounded-window -->
+      </div> <!-- suite -->
+    </div> <!-- navigator-root -->
+    <div class="wrapper">
+      <div class="main-panel-root">
+        <div panel-name="suite-Tech_map_Excel_export" class="panel Tech_map_Excel_export">
+          <div class="suite-Tech_map_Excel_export-class-failed">
+            <div class="main-panel-header rounded-window-top">
+              <img src="failed.png"/>
+              <span class="class-name">com.erp.tests.functional.tech_map.TechMapExcelExportApiTest</span>
+            </div> <!-- main-panel-header rounded-window-top -->
+            <div class="main-panel-content rounded-window-bottom">
+              <div class="method">
+                <div class="method-content">
+                  <a name="exportsArchivedVersionShownByList">
+                  </a> <!-- exportsArchivedVersionShownByList -->
+                  <span class="method-name">exportsArchivedVersionShownByList</span>
+                  <div class="stack-trace">java.lang.AssertionError: 
+Expecting actual:
+  []
+to contain exactly in any order:
+  [[&quot;6069&quot;,
+    &quot;tm-xlsx-ded80d13-history&quot;,
+    &quot;Виготовлення&quot;,
+    &quot;Архівна&quot;,
+    &quot;tm-xlsx-ded80d13-raw-_1796988800862_T3&quot;,
+    &quot;шт&quot;,
+    &quot;1.5&quot;,
+    &quot;Вхід&quot;,
+    &quot;&quot;],
+    [&quot;6069&quot;,
+    &quot;tm-xlsx-ded80d13-history&quot;,
+    &quot;Виготовлення&quot;,
+    &quot;Архівна&quot;,
+    &quot;tm-xlsx-ded80d13-product-_1796988801998_T3&quot;,
+    &quot;шт&quot;,
+    &quot;2&quot;,
+    &quot;Вихід&quot;,
+    &quot;&quot;]]
+but could not find the following elements:
+  [[&quot;6069&quot;,
+    &quot;tm-xlsx-ded80d13-history&quot;,
+    &quot;Виготовлення&quot;,
+    &quot;Архівна&quot;,
+    &quot;tm-xlsx-ded80d13-raw-_1796988800862_T3&quot;,
+    &quot;шт&quot;,
+    &quot;1.5&quot;,
+    &quot;Вхід&quot;,
+    &quot;&quot;],
+    [&quot;6069&quot;,
+    &quot;tm-xlsx-ded80d13-history&quot;,
+    &quot;Виготовлення&quot;,
+    &quot;Архівна&quot;,
+    &quot;tm-xlsx-ded80d13-product-_1796988801998_T3&quot;,
+    &quot;шт&quot;,
+    &quot;2&quot;,
+    &quot;Вихід&quot;,
+    &quot;&quot;]]
+
+	at com.erp.utils.assertions.TechMapExcelAssertions.assertRows(TechMapExcelAssertions.java:37)
+	at com.erp.tests.functional.tech_map.TechMapExcelExportApiTest.exportsArchivedVersionShownByList(TechMapExcelExportApiTest.java:90)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+... Removed 29 stack frames
+</div> <!-- stack-trace -->
+                </div> <!-- method-content -->
+              </div> <!-- method -->
+            </div> <!-- main-panel-content rounded-window-bottom -->
+          </div> <!-- suite-Tech_map_Excel_export-class-failed -->
+          <div class="suite-Tech_map_Excel_export-class-passed">
+            <div class="main-panel-header rounded-window-top">
+              <img src="passed.png"/>
+              <span class="class-name">com.erp.tests.ui.TechMapExcelExportUiTest</span>
+            </div> <!-- main-panel-header rounded-window-top -->
+            <div class="main-panel-content rounded-window-bottom">
+              <div class="method">
+                <div class="method-content">
+                  <a name="dataExportUsesSameWorkbookContract">
+                  </a> <!-- dataExportUsesSameWorkbookContract -->
+                  <span class="method-name">dataExportUsesSameWorkbookContract</span>
+                </div> <!-- method-content -->
+              </div> <!-- method -->
+              <div class="method">
+                <div class="method-content">
+                  <a name="parentLocationDownloadsVisibleChildTechMap">
+                  </a> <!-- parentLocationDownloadsVisibleChildTechMap -->
+                  <span class="method-name">parentLocationDownloadsVisibleChildTechMap</span>
+                </div> <!-- method-content -->
+              </div> <!-- method -->
+              <div class="method">
+                <div class="method-content">
+                  <a name="techMapsButtonDownloadsFilteredWorkbook">
+                  </a> <!-- techMapsButtonDownloadsFilteredWorkbook -->
+                  <span class="method-name">techMapsButtonDownloadsFilteredWorkbook</span>
+                </div> <!-- method-content -->
+              </div> <!-- method -->
+            </div> <!-- main-panel-content rounded-window-bottom -->
+          </div> <!-- suite-Tech_map_Excel_export-class-passed -->
+          <div class="suite-Tech_map_Excel_export-class-passed">
+            <div class="main-panel-header rounded-window-top">
+              <img src="passed.png"/>
+              <span class="class-name">com.erp.tests.functional.tech_map.TechMapExcelExportApiTest</span>
+            </div> <!-- main-panel-header rounded-window-top -->
+            <div class="main-panel-content rounded-window-bottom">
+              <div class="method">
+                <div class="method-content">
+                  <a name="exportsExactRowsForFiltersAndEmptyResult">
+                  </a> <!-- exportsExactRowsForFiltersAndEmptyResult -->
+                  <span class="method-name">exportsExactRowsForFiltersAndEmptyResult</span>
+                </div> <!-- method-content -->
+              </div> <!-- method -->
+              <div class="method">
+                <div class="method-content">
+                  <a name="parentLocationExportsSameMatchesAsList">
+                  </a> <!-- parentLocationExportsSameMatchesAsList -->
+                  <span class="method-name">parentLocationExportsSameMatchesAsList</span>
+                </div> <!-- method-content -->
+              </div> <!-- method -->
+              <div class="method">
+                <div class="method-content">
+                  <a name="scopedReaderCanExportOwnLocationOnly">
+                  </a> <!-- scopedReaderCanExportOwnLocationOnly -->
+                  <span class="method-name">scopedReaderCanExportOwnLocationOnly</span>
+                </div> <!-- method-content -->
+              </div> <!-- method -->
+            </div> <!-- main-panel-content rounded-window-bottom -->
+          </div> <!-- suite-Tech_map_Excel_export-class-passed -->
+        </div> <!-- panel Tech_map_Excel_export -->
+        <div panel-name="test-xml-Tech_map_Excel_export" class="panel">
+          <div class="main-panel-header rounded-window-top">
+            <span class="header-content">C:\Users\gigam\IdeaProjects\erp-auto-test\src\test\resources\suites\tech-map-excel-export.xml</span>
+          </div> <!-- main-panel-header rounded-window-top -->
+          <div class="main-panel-content rounded-window-bottom">
+            <pre>
+&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?&gt;
+&lt;!DOCTYPE suite SYSTEM &quot;https://testng.org/testng-1.0.dtd&quot;&gt;
+&lt;suite name=&quot;Tech map Excel export&quot; guice-stage=&quot;DEVELOPMENT&quot; verbose=&quot;0&quot;&gt;
+  &lt;listeners&gt;
+    &lt;listener class-name=&quot;com.erp.listeners.TcmScopeListener&quot;/&gt;
+    &lt;listener class-name=&quot;com.erp.listeners.TcmReportListener&quot;/&gt;
+    &lt;listener class-name=&quot;com.erp.listeners.RunProgressListener&quot;/&gt;
+    &lt;listener class-name=&quot;com.erp.listeners.TestCaseIdListener&quot;/&gt;
+  &lt;/listeners&gt;
+  &lt;test thread-count=&quot;5&quot; name=&quot;Tech map XLSX contents, filters, permissions and downloads&quot; verbose=&quot;0&quot;&gt;
+    &lt;classes&gt;
+      &lt;class name=&quot;com.erp.tests.functional.tech_map.TechMapExcelExportApiTest&quot;/&gt;
+      &lt;class name=&quot;com.erp.tests.ui.TechMapExcelExportUiTest&quot;/&gt;
+    &lt;/classes&gt;
+  &lt;/test&gt; &lt;!-- Tech map XLSX contents, filters, permissions and downloads --&gt;
+&lt;/suite&gt; &lt;!-- Tech map Excel export --&gt;
+            </pre>
+          </div> <!-- main-panel-content rounded-window-bottom -->
+        </div> <!-- panel -->
+        <div panel-name="testlist-Tech_map_Excel_export" class="panel">
+          <div class="main-panel-header rounded-window-top">
+            <span class="header-content">Tests for Tech map Excel export</span>
+          </div> <!-- main-panel-header rounded-window-top -->
+          <div class="main-panel-content rounded-window-bottom">
+            <ul>
+              <li>
+                <span class="test-name">Tech map XLSX contents, filters, permissions and downloads (2 classes)</span>
+              </li>
+            </ul>
+          </div> <!-- main-panel-content rounded-window-bottom -->
+        </div> <!-- panel -->
+        <div panel-name="group-Tech_map_Excel_export" class="panel">
+          <div class="main-panel-header rounded-window-top">
+            <span class="header-content">Groups for Tech map Excel export</span>
+          </div> <!-- main-panel-header rounded-window-top -->
+          <div class="main-panel-content rounded-window-bottom">
+          </div> <!-- main-panel-content rounded-window-bottom -->
+        </div> <!-- panel -->
+        <div panel-name="times-Tech_map_Excel_export" class="panel">
+          <div class="main-panel-header rounded-window-top">
+            <span class="header-content">Times for Tech map Excel export</span>
+          </div> <!-- main-panel-header rounded-window-top -->
+          <div class="main-panel-content rounded-window-bottom">
+            <div class="times-div">
+              <script type="text/javascript">
+suiteTableInitFunctions.push('tableData_Tech_map_Excel_export');
+function tableData_Tech_map_Excel_export() {
+var data = new google.visualization.DataTable();
+data.addColumn('number', 'Number');
+data.addColumn('string', 'Method');
+data.addColumn('string', 'Class');
+data.addColumn('number', 'Time (ms)');
+data.addRows(7);
+data.setCell(0, 0, 0)
+data.setCell(0, 1, 'dataExportUsesSameWorkbookContract')
+data.setCell(0, 2, 'com.erp.tests.ui.TechMapExcelExportUiTest')
+data.setCell(0, 3, 14197);
+data.setCell(1, 0, 1)
+data.setCell(1, 1, 'scopedReaderCanExportOwnLocationOnly')
+data.setCell(1, 2, 'com.erp.tests.functional.tech_map.TechMapExcelExportApiTest')
+data.setCell(1, 3, 10786);
+data.setCell(2, 0, 2)
+data.setCell(2, 1, 'techMapsButtonDownloadsFilteredWorkbook')
+data.setCell(2, 2, 'com.erp.tests.ui.TechMapExcelExportUiTest')
+data.setCell(2, 3, 8756);
+data.setCell(3, 0, 3)
+data.setCell(3, 1, 'exportsExactRowsForFiltersAndEmptyResult')
+data.setCell(3, 2, 'com.erp.tests.functional.tech_map.TechMapExcelExportApiTest')
+data.setCell(3, 3, 8484);
+data.setCell(4, 0, 4)
+data.setCell(4, 1, 'parentLocationDownloadsVisibleChildTechMap')
+data.setCell(4, 2, 'com.erp.tests.ui.TechMapExcelExportUiTest')
+data.setCell(4, 3, 7669);
+data.setCell(5, 0, 5)
+data.setCell(5, 1, 'exportsArchivedVersionShownByList')
+data.setCell(5, 2, 'com.erp.tests.functional.tech_map.TechMapExcelExportApiTest')
+data.setCell(5, 3, 1983);
+data.setCell(6, 0, 6)
+data.setCell(6, 1, 'parentLocationExportsSameMatchesAsList')
+data.setCell(6, 2, 'com.erp.tests.functional.tech_map.TechMapExcelExportApiTest')
+data.setCell(6, 3, 768);
+window.suiteTableData['Tech_map_Excel_export']= { tableData: data, tableDiv: 'times-div-Tech_map_Excel_export'}
+return data;
+}
+              </script>
+              <span class="suite-total-time">Total running time: 52 seconds</span>
+              <div id="times-div-Tech_map_Excel_export">
+              </div> <!-- times-div-Tech_map_Excel_export -->
+            </div> <!-- times-div -->
+          </div> <!-- main-panel-content rounded-window-bottom -->
+        </div> <!-- panel -->
+        <div panel-name="reporter-Tech_map_Excel_export" class="panel">
+          <div class="main-panel-header rounded-window-top">
+            <span class="header-content">Reporter output for Tech map Excel export</span>
+          </div> <!-- main-panel-header rounded-window-top -->
+          <div class="main-panel-content rounded-window-bottom">
+          </div> <!-- main-panel-content rounded-window-bottom -->
+        </div> <!-- panel -->
+        <div panel-name="ignored-methods-Tech_map_Excel_export" class="panel">
+          <div class="main-panel-header rounded-window-top">
+            <span class="header-content">2 ignored methods</span>
+          </div> <!-- main-panel-header rounded-window-top -->
+          <div class="main-panel-content rounded-window-bottom">
+            <div class="ignored-class-div">
+              <span class="ignored-class-name">com.erp.tests.ui.TechMapExcelExportUiTest</span>
+              <div class="ignored-methods-div">
+                <span class="ignored-method-name">globalSetup</span>
+                <br/>
+                <span class="ignored-method-name">globalTeardown</span>
+                <br/>
+              </div> <!-- ignored-methods-div -->
+            </div> <!-- ignored-class-div -->
+          </div> <!-- main-panel-content rounded-window-bottom -->
+        </div> <!-- panel -->
+        <div panel-name="chronological-Tech_map_Excel_export" class="panel">
+          <div class="main-panel-header rounded-window-top">
+            <span class="header-content">Methods in chronological order</span>
+          </div> <!-- main-panel-header rounded-window-top -->
+          <div class="main-panel-content rounded-window-bottom">
+            <div class="chronological-class">
+              <div class="chronological-class-name">com.erp.tests.functional.tech_map.TechMapExcelExportApiTest</div> <!-- chronological-class-name -->
+              <div class="configuration-suite before">
+                <span class="method-name">globalSetup</span>
+                <span class="method-start">0 ms</span>
+              </div> <!-- configuration-suite before -->
+              <div class="configuration-class before">
+                <span class="method-name">baseTestClassSetup</span>
+                <span class="method-start">9113 ms</span>
+              </div> <!-- configuration-class before -->
+              <div class="configuration-class before">
+                <span class="method-name">setupFunctionalContext</span>
+                <span class="method-start">9117 ms</span>
+              </div> <!-- configuration-class before -->
+              <div class="configuration-class before">
+                <span class="method-name">arrangeExportData</span>
+                <span class="method-start">9119 ms</span>
+              </div> <!-- configuration-class before -->
+              <div class="configuration-method before">
+                <span class="method-name">testSetup</span>
+                <span class="method-start">34913 ms</span>
+              </div> <!-- configuration-method before -->
+              <div class="test-method">
+                <span class="method-name">exportsExactRowsForFiltersAndEmptyResult</span>
+                <span class="method-start">35062 ms</span>
+              </div> <!-- test-method -->
+              <div class="configuration-method after">
+                <span class="method-name">testTeardown</span>
+                <span class="method-start">43595 ms</span>
+              </div> <!-- configuration-method after -->
+              <div class="configuration-method before">
+                <span class="method-name">testSetup</span>
+                <span class="method-start">43602 ms</span>
+              </div> <!-- configuration-method before -->
+              <div class="test-method">
+                <span class="method-name">parentLocationExportsSameMatchesAsList</span>
+                <span class="method-start">43605 ms</span>
+              </div> <!-- test-method -->
+              <div class="configuration-method after">
+                <span class="method-name">testTeardown</span>
+                <span class="method-start">44378 ms</span>
+              </div> <!-- configuration-method after -->
+              <div class="configuration-method before">
+                <span class="method-name">testSetup</span>
+                <span class="method-start">44381 ms</span>
+              </div> <!-- configuration-method before -->
+              <div class="test-method">
+                <span class="method-name">scopedReaderCanExportOwnLocationOnly</span>
+                <span class="method-start">44384 ms</span>
+              </div> <!-- test-method -->
+              <div class="configuration-method after">
+                <span class="method-name">testTeardown</span>
+                <span class="method-start">55178 ms</span>
+              </div> <!-- configuration-method after -->
+              <div class="configuration-method before">
+                <span class="method-name">testSetup</span>
+                <span class="method-start">55181 ms</span>
+              </div> <!-- configuration-method before -->
+              <div class="test-method">
+                <img src="failed.png">
+                </img>
+                <span class="method-name">exportsArchivedVersionShownByList</span>
+                <span class="method-start">55184 ms</span>
+              </div> <!-- test-method -->
+              <div class="configuration-method after">
+                <span class="method-name">testTeardown</span>
+                <span class="method-start">57175 ms</span>
+              </div> <!-- configuration-method after -->
+              <div class="configuration-class after">
+                <span class="method-name">cleanupExportData</span>
+                <span class="method-start">57178 ms</span>
+              </div> <!-- configuration-class after -->
+              <div class="configuration-class after">
+                <span class="method-name">classTeardown</span>
+                <span class="method-start">71378 ms</span>
+              </div> <!-- configuration-class after -->
+            </div> <!-- chronological-class -->
+            <div class="chronological-class">
+              <div class="chronological-class-name">com.erp.tests.ui.TechMapExcelExportUiTest</div> <!-- chronological-class-name -->
+              <div class="configuration-class before">
+                <span class="method-name">baseTestClassSetup</span>
+                <span class="method-start">71380 ms</span>
+              </div> <!-- configuration-class before -->
+              <div class="configuration-class before">
+                <span class="method-name">arrangeExportData</span>
+                <span class="method-start">71391 ms</span>
+              </div> <!-- configuration-class before -->
+              <div class="configuration-method before">
+                <span class="method-name">testSetup</span>
+                <span class="method-start">82248 ms</span>
+              </div> <!-- configuration-method before -->
+              <div class="test-method">
+                <span class="method-name">dataExportUsesSameWorkbookContract</span>
+                <span class="method-start">82328 ms</span>
+              </div> <!-- test-method -->
+              <div class="configuration-method after">
+                <span class="method-name">uiTestTeardown</span>
+                <span class="method-start">96612 ms</span>
+              </div> <!-- configuration-method after -->
+              <div class="configuration-method after">
+                <span class="method-name">testTeardown</span>
+                <span class="method-start">96620 ms</span>
+              </div> <!-- configuration-method after -->
+              <div class="configuration-method before">
+                <span class="method-name">testSetup</span>
+                <span class="method-start">96623 ms</span>
+              </div> <!-- configuration-method before -->
+              <div class="test-method">
+                <span class="method-name">parentLocationDownloadsVisibleChildTechMap</span>
+                <span class="method-start">96688 ms</span>
+              </div> <!-- test-method -->
+              <div class="configuration-method after">
+                <span class="method-name">uiTestTeardown</span>
+                <span class="method-start">104507 ms</span>
+              </div> <!-- configuration-method after -->
+              <div class="configuration-method after">
+                <span class="method-name">testTeardown</span>
+                <span class="method-start">104514 ms</span>
+              </div> <!-- configuration-method after -->
+              <div class="configuration-method before">
+                <span class="method-name">testSetup</span>
+                <span class="method-start">104519 ms</span>
+              </div> <!-- configuration-method before -->
+              <div class="test-method">
+                <span class="method-name">techMapsButtonDownloadsFilteredWorkbook</span>
+                <span class="method-start">104613 ms</span>
+              </div> <!-- test-method -->
+              <div class="configuration-method after">
+                <span class="method-name">uiTestTeardown</span>
+                <span class="method-start">113507 ms</span>
+              </div> <!-- configuration-method after -->
+              <div class="configuration-method after">
+                <span class="method-name">testTeardown</span>
+                <span class="method-start">113514 ms</span>
+              </div> <!-- configuration-method after -->
+              <div class="configuration-class after">
+                <span class="method-name">cleanupExportData</span>
+                <span class="method-start">113518 ms</span>
+              </div> <!-- configuration-class after -->
+              <div class="configuration-class after">
+                <span class="method-name">classTeardown</span>
+                <span class="method-start">125501 ms</span>
+              </div> <!-- configuration-class after -->
+            </div> <!-- chronological-class -->
+            <div class="chronological-class">
+              <div class="chronological-class-name">com.erp.tests.functional.tech_map.TechMapExcelExportApiTest</div> <!-- chronological-class-name -->
+              <div class="configuration-suite after">
+                <span class="method-name">globalTeardown</span>
+                <span class="method-start">125596 ms</span>
+              </div> <!-- configuration-suite after -->
+          </div> <!-- main-panel-content rounded-window-bottom -->
+        </div> <!-- panel -->
+      </div> <!-- main-panel-root -->
+    </div> <!-- wrapper -->
+  </body>
+<script type="text/javascript" src="testng-reports2.js"></script>
+</html>

@@ -1,0 +1,37 @@
+Request method:	POST
+Request URI:	https://dev.cukerochka.sbs/server/api/v1/non-series-production
+Proxy:			<none>
+Request params:	<none>
+Query params:	<none>
+Form params:	<none>
+Path params:	<none>
+Headers:		Accept=application/json, application/javascript, text/javascript, text/json
+				Content-Type=application/json
+Cookies: <redacted>
+Multiparts:		<none>
+Body:
+{
+    "start": [
+        2026,
+        10,
+        27
+    ],
+    "end": [
+        2026,
+        10,
+        27
+    ],
+    "workerQty": 2,
+    "product": "NSP-Aerodynamic Paper Knife-e5fa45",
+    "amount": 1.0,
+    "description": "Опис сусідньої операції 17cddabc-f87c-42c4-80fc-dce4a8f80954",
+    "status": "IN_PROGRESS",
+    "storageId": 5380,
+    "resourceUsageList": [
+        {
+            "resourceId": 6080,
+            "amount": 1.0,
+            "batchUuid": null
+        }
+    ]
+}

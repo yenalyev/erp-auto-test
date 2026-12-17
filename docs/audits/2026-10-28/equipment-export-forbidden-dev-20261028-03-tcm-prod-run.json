@@ -1,0 +1,114 @@
+{
+  "id": 250,
+  "name": "AUTO Ретест 403 Excel історії обладнання — dev 28.10.2026",
+  "status": "COMPLETED",
+  "environment": "dev",
+  "version": null,
+  "assignee": "autotest",
+  "testPlanId": 52,
+  "testPlanName": "AUTO TP REQ-OPER-HIST-TABS",
+  "startedAt": "2026-10-28T12:39:39.292044",
+  "completedAt": "2026-10-28T12:39:39.72799",
+  "createdAt": "2026-10-28T12:39:39.292136",
+  "items": [
+    {
+      "id": 19643,
+      "testId": "TC-HIST-TABS-UI-009",
+      "title": "Ресурсний читач без обладнання та доступу до C",
+      "status": "PASS",
+      "actualResult": null,
+      "comment": null,
+      "defectId": null,
+      "automationTestId": "TC-HIST-TABS-UI-009",
+      "executedAt": "2026-10-28T14:32:58"
+    },
+    {
+      "id": 19644,
+      "testId": "TC-HIST-TABS-UI-011",
+      "title": "Прямий URL без прав історії",
+      "status": "PASS",
+      "actualResult": null,
+      "comment": null,
+      "defectId": null,
+      "automationTestId": "TC-HIST-TABS-UI-011",
+      "executedAt": "2026-10-28T14:33:21"
+    },
+    {
+      "id": 19645,
+      "testId": "TC-HIST-TABS-UI-021",
+      "title": "Ізоляція дочірніх локацій у Excel-експорті",
+      "status": "PASS",
+      "actualResult": null,
+      "comment": null,
+      "defectId": null,
+      "automationTestId": "TC-HIST-TABS-UI-021",
+      "executedAt": "2026-10-28T14:33:38"
+    },
+    {
+      "id": 19646,
+      "testId": "TC-HIST-TABS-UI-023",
+      "title": "SUBTREE Excel обладнання відповідає P/A/B/D та зберігає окремий ресурсний експорт",
+      "status": "PASS",
+      "actualResult": null,
+      "comment": null,
+      "defectId": null,
+      "automationTestId": "TC-HIST-TABS-UI-023",
+      "executedAt": "2026-10-28T14:34:23"
+    },
+    {
+      "id": 19647,
+      "testId": "TC-HIST-TABS-UI-024",
+      "title": "LOCATION Excel обладнання включає лише операцію P",
+      "status": "PASS",
+      "actualResult": null,
+      "comment": null,
+      "defectId": null,
+      "automationTestId": "TC-HIST-TABS-UI-024",
+      "executedAt": "2026-10-28T14:34:51"
+    },
+    {
+      "id": 19648,
+      "testId": "TC-HIST-TABS-UI-025",
+      "title": "Порожній Excel обладнання містить лише заголовки",
+      "status": "PASS",
+      "actualResult": null,
+      "comment": null,
+      "defectId": null,
+      "automationTestId": "TC-HIST-TABS-UI-025",
+      "executedAt": "2026-10-28T14:35:16"
+    },
+    {
+      "id": 19649,
+      "testId": "TC-HIST-TABS-UI-026",
+      "title": "Генерація та помилка Excel обладнання видимі користувачу",
+      "status": "PASS",
+      "actualResult": null,
+      "comment": null,
+      "defectId": null,
+      "automationTestId": "TC-HIST-TABS-UI-026",
+      "executedAt": "2026-10-28T14:35:38"
+    },
+    {
+      "id": 19650,
+      "testId": "TC-HIST-TABS-UI-027",
+      "title": "Права UI й відмова прямого Excel-запиту забороненої локації",
+      "status": "PASS",
+      "actualResult": null,
+      "comment": null,
+      "defectId": null,
+      "automationTestId": "TC-HIST-TABS-UI-027",
+      "executedAt": "2026-10-28T14:35:56"
+    },
+    {
+      "id": 19651,
+      "testId": "TC-HIST-TABS-UI-028",
+      "title": "Scope Excel визначається локацією події після переміщення обладнання",
+      "status": "PASS",
+      "actualResult": null,
+      "comment": null,
+      "defectId": null,
+      "automationTestId": "TC-HIST-TABS-UI-028",
+      "executedAt": "2026-10-28T14:36:47"
+    }
+  ]
+}

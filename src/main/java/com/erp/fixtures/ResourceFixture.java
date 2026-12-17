@@ -47,6 +47,16 @@ public class ResourceFixture extends BaseFixture {
         return createUniqueResource(namePrefix, categoryId);
     }
 
+    @Step("API: прочитати листові категорії для незалежних відборів ресурсів")
+    public List<com.erp.models.response.ResourceCategoryResponse> fetchLeafResourceCategories() {
+        Response response = apiExecutor.execute(ApiEndpointDefinition.RESOURCE_CATEGORY_GET_ALL, UserRole.ADMIN);
+        validateSuccess(response, "Read categories for an isolated control resource");
+        var categories = response.jsonPath().getList("", com.erp.models.response.ResourceCategoryResponse.class);
+        var parentIds = categories.stream().map(com.erp.models.response.ResourceCategoryResponse::getParent)
+                .filter(Objects::nonNull).map(com.erp.models.response.SimpleEntityResponse::getId).toList();
+        return categories.stream().filter(category -> !parentIds.contains(category.getId())).toList();
+    }
+
     @Step("API: створити ізольований ресурс «{namePrefix}» у категорії {categoryId}")
     public ResourceResponse createUniqueResource(String namePrefix, Long categoryId) {
         Long unitId = testContext.get(com.erp.test_context.ContextKey.SHARED_UNIT_ID);
@@ -64,8 +74,13 @@ public class ResourceFixture extends BaseFixture {
 
     @Step("API: створити ресурс «{namePrefix}» з властивістю Постачальник={supplier}")
     public ResourceResponse createUniqueResourceWithSupplier(String namePrefix, String supplier) {
-        Long unitId = testContext.get(com.erp.test_context.ContextKey.SHARED_UNIT_ID);
         Long categoryId = testContext.get(com.erp.test_context.ContextKey.SHARED_RESOURCE_CATEGORY_ID);
+        return createUniqueResourceWithSupplier(namePrefix, supplier, categoryId);
+    }
+
+    @Step("API: створити ресурс «{namePrefix}» з постачальником {supplier} у категорії {categoryId}")
+    public ResourceResponse createUniqueResourceWithSupplier(String namePrefix, String supplier, Long categoryId) {
+        Long unitId = testContext.get(com.erp.test_context.ContextKey.SHARED_UNIT_ID);
         ResourceRequest request = ResourceDataFactory.uniqueResource(namePrefix, unitId, categoryId)
                 .toBuilder()
                 .properties(List.of(com.erp.models.request.ResourcePropertyRequest.builder()

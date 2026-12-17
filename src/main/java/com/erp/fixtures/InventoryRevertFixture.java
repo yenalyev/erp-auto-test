@@ -15,6 +15,7 @@ import java.math.BigDecimal;
 import java.util.*;
 import java.util.stream.Collectors;
 
+import static com.erp.models.response.InventoryEventResponse.Type.REVERTED;
 import static org.assertj.core.api.Assertions.assertThat;
 
 /** All locations, including the parent and control, belong to this invocation. */
@@ -155,13 +156,16 @@ public class InventoryRevertFixture extends BaseFixture {
         assertThat(saved.getRequestedAt()).isEqualTo(process.getRequestedAt());
         assertThat(saved.getRequestedComment()).isEqualTo(process.getRequestedComment());
         assertThat(saved.getOpenedAt()).isNull(); assertThat(saved.getClosedAt()).isNull();
-        assertThat(saved.getCompletedBy()).isNull(); assertThat(saved.getCompletedComment()).isNull();
-        assertThat(saved.getResolutionBy()).isNull(); assertThat(saved.getResolutionComment()).isNull();
+        assertThat(saved.getCompletedBy()).isNull();
+        assertThat(saved.getResolutionBy()).isNull();
         assertThat(saved.getDiff() == null || saved.getDiff().isNull()
                 || saved.getDiff().isArray() && saved.getDiff().isEmpty())
                 .as("No persisted differences after revert (GET serializes SQL JSON null as [])").isTrue();
-        assertThat(saved.getRevertedAt()).isNotNull(); assertThat(saved.getRevertedBy()).isNotBlank();
-        assertThat(saved.getRevertComment()).isEqualTo(comment);
+        var reverted = saved.lastEvent(REVERTED);
+        assertThat(reverted.createdAt()).isNotNull();
+        assertThat(reverted.createdBy()).isNotBlank();
+        assertThat(reverted.comment()).isEqualTo(comment);
+        assertThat(saved.getEvents()).startsWith(process.getEvents().toArray(InventoryEventResponse[]::new));
         assertThat(inventory.getInventoryState(source.getId(), UserRole.ADMIN).getState()).isEqualTo("REQUESTED");
     }
 

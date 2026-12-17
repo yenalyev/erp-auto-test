@@ -1,0 +1,16 @@
+HTTP/1.1 200 OK
+Cache-Control=no-cache, no-store, max-age=0, must-revalidate
+Content-Length=443
+Content-Type=application/json
+Date=Fri, 20 Nov 2026 15:31:48 GMT
+Expires=0
+Pragma=no-cache
+Strict-Transport-Security=max-age=31536000 ; includeSubDomains
+Vary=Origin
+Vary=Access-Control-Request-Method
+Vary=Access-Control-Request-Headers
+X-Content-Type-Options=nosniff
+X-Frame-Options=DENY
+X-Xss-Protection=0
+
+{"id":7096,"name":"gp-selective-2b803ed0-cda9-45f4-8f0e-6b845fd75ca4-A--loc_1795188673354_T1","alias":null,"items":[],"parent":{"id":7095,"name":"gp-selective-2b803ed0-cda9-45f4-8f0e-6b845fd75ca4-root--loc_1795188672860_T1"},"kind":"LOCATION","features":["EQUIPMENT","RELOCATIONS","PRODUCE"],"milUnitType":null,"milUnitNumber":null,"relation":"INTERNAL","active":false,"identifierNumber":null,"accessMode":"FULL_ACCESS","nameForInvoices":null}

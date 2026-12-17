@@ -1,0 +1,16 @@
+HTTP/1.1 200 OK
+Cache-Control=no-cache, no-store, max-age=0, must-revalidate
+Content-Length=728
+Content-Type=application/json
+Date=Tue, 27 Oct 2026 12:15:37 GMT
+Expires=0
+Pragma=no-cache
+Strict-Transport-Security=max-age=31536000 ; includeSubDomains
+Vary=Origin
+Vary=Access-Control-Request-Method
+Vary=Access-Control-Request-Headers
+X-Content-Type-Options=nosniff
+X-Frame-Options=DENY
+X-Xss-Protection=0
+
+{"id":1109,"start":"2026-10-27","end":"2026-10-27","workerQty":2,"product":"NSP-Incredible Wooden Car-365f87","amount":2.0,"description":"Опис операції «виріб» <>& 280c3fc1-a1ad-473d-b92b-d7614d55f5e4","status":"DONE","storage":{"id":5370,"name":"nsp-hist-comment-main--loc_1793103302423_T1"},"resourceUsageList":[{"id":3374,"resource":{"id":6071,"name":"nsp-hist-comment-0-_1793103332836_T1"},"amount":2.0,"unit":{"id":1,"name":"штуки","shortName":"шт","active":true},"batchUuid":null,"batchName":null},{"id":3375,"resource":{"id":6072,"name":"nsp-hist-comment-1-_1793103336031_T1"},"amount":3.0,"unit":{"id":1,"name":"штуки","shortName":"шт","active":true},"batchUuid":null,"batchName":null}]}

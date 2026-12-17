@@ -1,0 +1,424 @@
+{
+  "uuid": "05289c7a-8289-4836-baca-73237e5f0d4f",
+  "historyId": "edcb318cc7915ed063d13d055660e51e",
+  "fullName": "com.erp.tests.ui.DefectExcelExportUiTest.exportsJournalWithoutChangingDefectsOrStock",
+  "labels": [
+    {
+      "name": "package",
+      "value": "com.erp.tests.ui.DefectExcelExportUiTest"
+    },
+    {
+      "name": "testClass",
+      "value": "com.erp.tests.ui.DefectExcelExportUiTest"
+    },
+    {
+      "name": "testMethod",
+      "value": "exportsJournalWithoutChangingDefectsOrStock"
+    },
+    {
+      "name": "parentSuite",
+      "value": "Брак — експорт в Excel"
+    },
+    {
+      "name": "suite",
+      "value": "Defect Excel export UI and content"
+    },
+    {
+      "name": "subSuite",
+      "value": "com.erp.tests.ui.DefectExcelExportUiTest"
+    },
+    {
+      "name": "host",
+      "value": "Laptop"
+    },
+    {
+      "name": "thread",
+      "value": "23048@Laptop.main(3)"
+    },
+    {
+      "name": "framework",
+      "value": "testng"
+    },
+    {
+      "name": "language",
+      "value": "java"
+    },
+    {
+      "name": "feature",
+      "value": "Брак — експорт в Excel"
+    },
+    {
+      "name": "epic",
+      "value": "Defects"
+    },
+    {
+      "name": "severity",
+      "value": "critical"
+    },
+    {
+      "name": "testCaseId",
+      "value": "TC-DEF-XLSX-001"
+    }
+  ],
+  "links": [
+    {
+      "name": "TestCase",
+      "url": "TC-DEF-XLSX-001",
+      "type": "tms"
+    },
+    {
+      "name": "Брак (/defects)",
+      "url": "https://dev.cukerochka.sbs/defects"
+    }
+  ],
+  "name": "[TC-DEF-XLSX-001] exportsJournalWithoutChangingDefectsOrStock",
+  "status": "passed",
+  "statusDetails": {
+    "known": false,
+    "muted": false,
+    "flaky": false
+  },
+  "stage": "finished",
+  "description": "Очікується успішний XLSX із точним складом рядків. Реальні фільтри клієнта: resourceSearch, startDate/endDate, types[], isWriteOff, storageIds. Основні стовпці відповідають поточному журналу. Кнопка експорту на сторінці браку завантажує XLSX з усіма власними записами; інша локація виключена.",
+  "steps": [
+    {
+      "name": "API Request: GET /api/v1/defects [default] → void as ADMIN with query params",
+      "status": "passed",
+      "stage": "finished",
+      "steps": [],
+      "attachments": [
+        {
+          "name": "HTTP Request",
+          "source": "168e3fd4-cffd-4d68-9151-8cb9d7281c6e-attachment.txt.md",
+          "type": "text/plain"
+        },
+        {
+          "name": "HTTP Response",
+          "source": "a45282e1-257b-4543-8429-64359aba891f-attachment.txt.md",
+          "type": "text/plain"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "endpoint",
+          "value": "GET /api/v1/defects [default] → void"
+        },
+        {
+          "name": "role",
+          "value": "ADMIN"
+        },
+        {
+          "name": "queryParams",
+          "value": "{storageIds=16704, size=500}"
+        },
+        {
+          "name": "pathParams",
+          "value": "[]"
+        }
+      ],
+      "start": 1797337056274,
+      "stop": 1797337056693
+    },
+    {
+      "name": "API Request: GET /api/v1/storages/{id}/inventory?size=500 [default] → List<StorageItemResponse> as ADMIN",
+      "status": "passed",
+      "stage": "finished",
+      "steps": [],
+      "attachments": [
+        {
+          "name": "HTTP Request",
+          "source": "69ac5ccc-aad3-4227-91b0-3e003fe46d19-attachment.txt.md",
+          "type": "text/plain"
+        },
+        {
+          "name": "HTTP Response",
+          "source": "69b3a0cd-1480-4d8e-a22e-dc5880bebe39-attachment.txt.md",
+          "type": "text/plain"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "endpoint",
+          "value": "GET /api/v1/storages/{id}/inventory?size=500 [default] → List<StorageItemResponse>"
+        },
+        {
+          "name": "role",
+          "value": "ADMIN"
+        },
+        {
+          "name": "requestBody",
+          "value": "null"
+        },
+        {
+          "name": "pathParams",
+          "value": "[16704]"
+        }
+      ],
+      "start": 1797337056757,
+      "stop": 1797337057054
+    },
+    {
+      "name": "API Request: GET /api/v1/defects [default] → void as ADMIN with query params",
+      "status": "passed",
+      "stage": "finished",
+      "steps": [],
+      "attachments": [
+        {
+          "name": "HTTP Request",
+          "source": "1b3a21ba-8f67-4b82-8dbd-c30edc76553a-attachment.txt.md",
+          "type": "text/plain"
+        },
+        {
+          "name": "HTTP Response",
+          "source": "a61d86b0-0df1-49ea-86b2-59659228715e-attachment.txt.md",
+          "type": "text/plain"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "endpoint",
+          "value": "GET /api/v1/defects [default] → void"
+        },
+        {
+          "name": "role",
+          "value": "ADMIN"
+        },
+        {
+          "name": "queryParams",
+          "value": "{storageIds=16705, size=500}"
+        },
+        {
+          "name": "pathParams",
+          "value": "[]"
+        }
+      ],
+      "start": 1797337057056,
+      "stop": 1797337057358
+    },
+    {
+      "name": "API Request: GET /api/v1/storages/{id}/inventory?size=500 [default] → List<StorageItemResponse> as ADMIN",
+      "status": "passed",
+      "stage": "finished",
+      "steps": [],
+      "attachments": [
+        {
+          "name": "HTTP Request",
+          "source": "fc093ac4-67be-451b-b5df-ae9499143da8-attachment.txt.md",
+          "type": "text/plain"
+        },
+        {
+          "name": "HTTP Response",
+          "source": "ec9a7cca-5b22-485f-ac73-890ad2242ef3-attachment.txt.md",
+          "type": "text/plain"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "endpoint",
+          "value": "GET /api/v1/storages/{id}/inventory?size=500 [default] → List<StorageItemResponse>"
+        },
+        {
+          "name": "role",
+          "value": "ADMIN"
+        },
+        {
+          "name": "requestBody",
+          "value": "null"
+        },
+        {
+          "name": "pathParams",
+          "value": "[16705]"
+        }
+      ],
+      "start": 1797337057395,
+      "stop": 1797337057701
+    },
+    {
+      "name": "Перехід: Брак (/defects)",
+      "status": "passed",
+      "stage": "finished",
+      "steps": [],
+      "attachments": [],
+      "parameters": [],
+      "start": 1797337057706,
+      "stop": 1797337058112
+    },
+    {
+      "name": "API Request: GET /api/v1/defects [default] → void as ADMIN with query params",
+      "status": "passed",
+      "stage": "finished",
+      "steps": [],
+      "attachments": [
+        {
+          "name": "HTTP Request",
+          "source": "c1a0ee02-3825-4e24-9bdf-8b2559e53dbe-attachment.txt.md",
+          "type": "text/plain"
+        },
+        {
+          "name": "HTTP Response",
+          "source": "a757ec2c-2710-4617-b926-e9a7f89de978-attachment.txt.md",
+          "type": "text/plain"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "endpoint",
+          "value": "GET /api/v1/defects [default] → void"
+        },
+        {
+          "name": "role",
+          "value": "ADMIN"
+        },
+        {
+          "name": "queryParams",
+          "value": "{storageIds=16704, size=500}"
+        },
+        {
+          "name": "pathParams",
+          "value": "[]"
+        }
+      ],
+      "start": 1797337061261,
+      "stop": 1797337061559
+    },
+    {
+      "name": "API Request: GET /api/v1/storages/{id}/inventory?size=500 [default] → List<StorageItemResponse> as ADMIN",
+      "status": "passed",
+      "stage": "finished",
+      "steps": [],
+      "attachments": [
+        {
+          "name": "HTTP Request",
+          "source": "915a860a-cf4b-4e74-8702-2365f1e22fdf-attachment.txt.md",
+          "type": "text/plain"
+        },
+        {
+          "name": "HTTP Response",
+          "source": "d2d4a254-eaa7-49d2-bd31-ccd6024a1d78-attachment.txt.md",
+          "type": "text/plain"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "endpoint",
+          "value": "GET /api/v1/storages/{id}/inventory?size=500 [default] → List<StorageItemResponse>"
+        },
+        {
+          "name": "role",
+          "value": "ADMIN"
+        },
+        {
+          "name": "requestBody",
+          "value": "null"
+        },
+        {
+          "name": "pathParams",
+          "value": "[16704]"
+        }
+      ],
+      "start": 1797337061598,
+      "stop": 1797337061906
+    },
+    {
+      "name": "API Request: GET /api/v1/defects [default] → void as ADMIN with query params",
+      "status": "passed",
+      "stage": "finished",
+      "steps": [],
+      "attachments": [
+        {
+          "name": "HTTP Request",
+          "source": "d7c805a0-f263-40c1-91aa-0a86a75ea8f4-attachment.txt.md",
+          "type": "text/plain"
+        },
+        {
+          "name": "HTTP Response",
+          "source": "978507ac-87eb-4429-87ec-8451432c205d-attachment.txt.md",
+          "type": "text/plain"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "endpoint",
+          "value": "GET /api/v1/defects [default] → void"
+        },
+        {
+          "name": "role",
+          "value": "ADMIN"
+        },
+        {
+          "name": "queryParams",
+          "value": "{storageIds=16705, size=500}"
+        },
+        {
+          "name": "pathParams",
+          "value": "[]"
+        }
+      ],
+      "start": 1797337061908,
+      "stop": 1797337062221
+    },
+    {
+      "name": "API Request: GET /api/v1/storages/{id}/inventory?size=500 [default] → List<StorageItemResponse> as ADMIN",
+      "status": "passed",
+      "stage": "finished",
+      "steps": [],
+      "attachments": [
+        {
+          "name": "HTTP Request",
+          "source": "3eb91235-906e-4b07-adb9-ba1af54fca72-attachment.txt.md",
+          "type": "text/plain"
+        },
+        {
+          "name": "HTTP Response",
+          "source": "381be866-28d3-4d76-9dab-c49ca8fadae5-attachment.txt.md",
+          "type": "text/plain"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "endpoint",
+          "value": "GET /api/v1/storages/{id}/inventory?size=500 [default] → List<StorageItemResponse>"
+        },
+        {
+          "name": "role",
+          "value": "ADMIN"
+        },
+        {
+          "name": "requestBody",
+          "value": "null"
+        },
+        {
+          "name": "pathParams",
+          "value": "[16705]"
+        }
+      ],
+      "start": 1797337062257,
+      "stop": 1797337062550
+    }
+  ],
+  "attachments": [
+    {
+      "name": "TC-DEF-XLSX-001 — експорт журналу",
+      "source": "e278dab3-43fb-4f80-913e-290c7e68fad4-attachment.png",
+      "type": "image/png"
+    },
+    {
+      "name": "Експорт дефектів (2026-12-15T14_17_40).xlsx",
+      "source": "ed66d904-0d54-4faa-b7b9-bda9290f11cd-attachment.xlsx",
+      "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+    },
+    {
+      "name": "TC-DEF-XLSX-001 - final state",
+      "source": "4b6dd0e9-10be-4bfa-91d2-b26e8077159f-attachment.png",
+      "type": "image/png"
+    }
+  ],
+  "parameters": [
+    {
+      "name": "URL",
+      "value": "https://dev.cukerochka.sbs/defects"
+    }
+  ],
+  "start": 1797337056273,
+  "stop": 1797337062693
+}

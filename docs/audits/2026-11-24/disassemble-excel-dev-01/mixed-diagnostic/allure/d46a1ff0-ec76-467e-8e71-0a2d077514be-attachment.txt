@@ -1,0 +1,16 @@
+HTTP/1.1 200 OK
+Cache-Control=no-cache, no-store, max-age=0, must-revalidate
+Content-Length=574
+Content-Type=application/json
+Date=Tue, 24 Nov 2026 09:15:20 GMT
+Expires=0
+Pragma=no-cache
+Strict-Transport-Security=max-age=31536000 ; includeSubDomains
+Vary=Origin
+Vary=Access-Control-Request-Method
+Vary=Access-Control-Request-Headers
+X-Content-Type-Options=nosniff
+X-Frame-Options=DENY
+X-Xss-Protection=0
+
+[{"id":4589,"userId":"12a81dda-3c26-46e9-b8e2-2579deaccbe4","username":"autotest-permission-9253d181b640","role":null,"permissionKey":"disassembly.read","name":"Розбирання: Переглядати розбирання","targetScopeKind":"LOCATION","scopeKind":"LOCATION","storage":{"id":7527,"name":"dis-xlsx-main--loc_1795511702551_T3"},"storageKinds":null,"storagePath":"dis-xlsx-parent--loc_1795511698602_T3","coveredCount":1,"comment":"Automated test fixture","createdBy":"vector","createdAt":"2026-11-24T09:15:20.388368164Z","revokedAt":null,"revokedBy":null}]

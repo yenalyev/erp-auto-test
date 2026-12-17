@@ -1,0 +1,737 @@
+{
+  "runId": "plan-analytics-faita-excel-dev-20261027-01",
+  "erpFrontend": "https://dev.cukerochka.sbs",
+  "erpBackend": "https://dev.cukerochka.sbs/server",
+  "counts": {
+    "PASS": 0,
+    "FAIL": 2,
+    "SKIPPED": 0
+  },
+  "configurationFailures": [],
+  "invocations": [
+    {
+      "className": "com.erp.tests.functional.analytics.PlanAnalyticsFaitaSourceApiTest",
+      "method": "excelUsageMatchesRawFaita",
+      "testIds": [
+        "TC-PLAN-ANL-XLSX-API-005"
+      ],
+      "parameters": [
+        "three months",
+        "2026-07-01",
+        "2026-09-30"
+      ],
+      "status": "FAIL",
+      "durationMs": 141184,
+      "executedAt": "2026-10-27T15:27:00",
+      "errorMessage": "[Стабільна вибірка під час читання] \nexpected: 2053\n but was: 2054"
+    },
+    {
+      "className": "com.erp.tests.functional.analytics.PlanAnalyticsFaitaSourceApiTest",
+      "method": "excelUsageMatchesRawFaita",
+      "testIds": [
+        "TC-PLAN-ANL-XLSX-API-005"
+      ],
+      "parameters": [
+        "month",
+        "2026-09-01",
+        "2026-09-30"
+      ],
+      "status": "FAIL",
+      "durationMs": 76988,
+      "executedAt": "2026-10-27T15:29:21",
+      "errorMessage": "[All API rows unchanged across export] \nExpecting actual:\n  [{\"produced\"=0, \"relocated\"=0, \"resourceCategoryId\"=31, \"resourceCategoryName\"=\"Техніка\", \"resourceId\"=1600, \"resourceName\"=\" Ваги підлогові промислові \", \"stockInRoot\"=309.00000, \"stockTotal\"=309.00000, \"unit\"=\"штуки\", \"used\"=0, \"usedPm\"=0, \"usedSbs\"=0},\n    {\"produced\"=0, \"relocated\"=0, \"resourceCategoryId\"=27, \"resourceCategoryName\"=\"Основні засоби\", \"resourceId\"=1593, \"resourceName\"=\" Верстат токарний Craft DBL-290\", \"stockInRoot\"=250.00000, \"stockTotal\"=250.00000, \"unit\"=\"штуки\", \"used\"=0, \"usedPm\"=0, \"usedSbs\"=0},\n    {\"produced\"=0, \"relocated\"=0, \"resourceCategoryId\"=31, \"resourceCategoryName\"=\"Техніка\", \"resourceId\"=1586, \"resourceName\"=\" Маслостанція 3 фази \", \"stockInRoot\"=5.00000, \"stockTotal\"=5.00000, \"unit\"=\"штуки\", \"used\"=0, \"usedPm\"=0, \"usedSbs\"=0},\n    {\"produced\"=0, \"relocated\"=0, \"resourceCategoryId\"=18, \"resourceCategoryName\"=\"Електроніка\", \"resourceId\"=3442, \"resourceName\"=\"1 kOhm 5% 0.125W 150V 0805 (RC0805JR-071KL-Yageo) резистор SMD\", \"stockInRoot\"=2.00000, \"stockTotal\"=2.00000, \"unit\"=\"штуки\", \"used\"=0, \"usedPm\"=0, \"usedSbs\"=0},\n    {\"produced\"=0, \"relocated\"=0, \"resourceCategoryId\"=18, \"resourceCategoryName\"=\"Електроніка\", \"resourceId\"=3437, \"resourceName\"=\"1 MOhm 5% 0.125W 150V 0805 (RC0805FR-1M-Hitano) резистор SMD\", \"stockInRoot\"=2.00000, \"stockTotal\"=2.00000, \"unit\"=\"штуки\", \"used\"=0, \"usedPm\"=0, \"usedSbs\"=0},\n    {\"produced\"=0, \"relocated\"=0, \"resourceCategoryId\"=18, \"resourceCategoryName\"=\"Електроніка\", \"resourceId\"=3436, \"resourceName\"=\"1 Ohm 5% 0,125W 150V 0805 (RC0805JR-1R-Hitano) резистор SMD\", \"stockInRoot\"=2.00000, \"stockTotal\"=2.00000, \"unit\"=\"штуки\", \"used\"=0, \"usedPm\"=0, \"usedSbs\"=0},\n    {\"produced\"=0, \"relocated\"=0, \"resourceCategoryId\"=18, \"resourceCategoryName\"=\"Електроніка\", \"resourceId\"=3439, \"resourceName\"=\"10 kOhm 5% 0.125W 150V 0805 (RC0805JR-10KR) резистор SMD\", \"stockInRoot\"=4.00000, \"stockTotal\"=4.00000, \"unit\"=\"штуки\", \"used\"=0, \"usedPm\"=0, \"usedSbs\"=0},\n    {\"produced\"=0, \"relocated\"=0, \"resourceCategoryId\"=18, \"resourceCategoryName\"=\"Електроніка\", \"resourceId\"=3431, \"resourceName\"=\"100nF 50V X7R 10% 0805 (CL21B104KBCNNNC) конденсатор керамічний\", \"stockInRoot\"=4.00000, \"stockTotal\"=4.00000, \"unit\"=\"штуки\", \"used\"=0, \"usedPm\"=0, \"usedSbs\"=0},\n    {\"produced\"=0, \"relocated\"=0, \"resourceCategoryId\"=18, \"resourceCategoryName\"=\"Електроніка\", \"resourceId\"=3429, \"resourceName\"=\"10uF 10V X7R 10% 0805 (CL21B106KPQNNNE) конденсатор\", \"stockInRoot\"=2.00000, \"stockTotal\"=2.00000, \"unit\"=\"штуки\", \"used\"=0, \"usedPm\"=0, \"usedSbs\"=0},\n    {\"produced\"=0, \"relocated\"=0, \"resourceCategoryId\"=6, \"resourceCategoryName\"=\"Боєприпас\", \"resourceId\"=2898, \"resourceName\"=\"120 мм міна інд. ОФ-36\", \"stockInRoot\"=142.00000, \"stockTotal\"=142.00000, \"unit\"=\"штуки\", \"used\"=0, \"usedPm\"=0, \"usedSbs\"=0},\n    {\"produced\"=0, \"relocated\"=0, \"resourceCategoryId\"=6, \"resourceCategoryName\"=\"Боєприпас\", \"resourceId\"=2494, \"resourceName\"=\"120мм (НЕ) ВОФ 843Б з/сп\", \"stockInRoot\"=336.00000, \"stockTotal\"=336.00000, \"unit\"=\"штуки\", \"used\"=0, \"usedPm\"=0, \"usedSbs\"=0},\n    {\"produced\"=0, \"relocated\"=0, \"resourceCategoryId\"=6, \"resourceCategoryName\"=\"Боєприпас\", \"resourceId\"=2495, \"resourceName\"=\"120мм ОФ НЕ-120С з під. М12\", \"stockInRoot\"=30.00000, \"stockTotal\"=30.00000, \"unit\"=\"штуки\", \"used\"=0, \"usedPm\"=0, \"usedSbs\"=0},\n    {\"produced\"=0, \"relocated\"=0, \"resourceCategoryId\"=18, \"resourceCategoryName\"=\"Електроніка\", \"resourceId\"=3441, \"resourceName\"=\"15 kOhm 5% 0,125W 150V 0805 (RC0805JR-15KR-Hitano) резистор SMD\", \"stockInRoot\"=2.00000, \"stockTotal\"=2.00000, \"unit\"=\"штуки\", \"used\"=0, \"usedPm\"=0, \"usedSbs\"=0},\n    {\"produced\"=0, \"relocated\"=0, \"resourceCategoryId\"=18, \"resourceCategoryName\"=\"Електроніка\", \"resourceId\"=3444, \"resourceName\"=\"220 Ohm 1% 0,125W 150V 0805 (RC0805FR-220R-Hitano) (резистор SMD)\", \"stockInRoot\"=2.00000, \"stockTotal\"=2.00000, \"unit\"=\"штуки\", \"used\"=0, \"usedPm\"=0, \"usedSbs\"=0},\n    {\"produced\"=0, \"relocated\"=0, \"resourceCategoryId\"=6, \"r"
+    }
+  ],
+  "records": [
+    {
+      "testCaseId": "TC-PLAN-ANL-XLSX-API-005",
+      "status": "FAIL",
+      "durationMs": 218172,
+      "executedAt": "2026-10-27T15:27:00",
+      "errorMessage": "[Стабільна вибірка під час читання] \nexpected: 2053\n but was: 2054"
+    }
+  ],
+  "cleanup": "Read-only ERP: no created entities; suite artifact sweep disabled.",
+  "limitations": [
+    "Upstream FAITA completeness is outside scope; imported primary dev events are audited."
+  ],
+  "primarySourceEvidence": [
+    {
+      "label": "FAITA primary summary — month",
+      "source": "3edb5622-c868-4685-b88e-60afcb14ac94-attachment.txt",
+      "data": {
+        "period": "month",
+        "from": "2026-09-01",
+        "to": "2026-09-30",
+        "capturedAt": "2026-10-27 15:29:21.227073+02",
+        "readOnly": "on",
+        "sourceSignature": "3decebf9d5f8dc63d1b184bbc8805c2fdc8f34f1a2c73c5909d9c2dd74480885",
+        "rawEvents": 199761,
+        "compositeEvents": 70,
+        "nonUnitMultiplierEvents": 302,
+        "kyivShiftedEvents": 18323,
+        "nullQuantities": 0,
+        "pmRoots": [
+          156
+        ],
+        "sbsRoots": [
+          157
+        ],
+        "primaryMappedGroups": 8902,
+        "ammoViewGroups": 8902,
+        "primaryDailyGroups": 8899,
+        "dailyViewGroups": 8899,
+        "examples": [
+          {
+            "eventId": 4697163,
+            "utc": "2026-09-13T16:40",
+            "kyivDate": "2026-09-13",
+            "storageId": 80,
+            "group": "SBS",
+            "kind": "AMMO",
+            "resourceId": 1000,
+            "rawQuantity": 1,
+            "mappedAmount": 1,
+            "composite": false
+          },
+          {
+            "eventId": 4735938,
+            "utc": "2026-08-31T21:04",
+            "kyivDate": "2026-09-01",
+            "storageId": 76,
+            "group": "SBS",
+            "kind": "INITIATOR",
+            "resourceId": 1053,
+            "rawQuantity": 1,
+            "mappedAmount": 1,
+            "composite": false
+          },
+          {
+            "eventId": 4736007,
+            "utc": "2026-08-31T21:09",
+            "kyivDate": "2026-09-01",
+            "storageId": 156,
+            "group": "PM",
+            "kind": "AMMO",
+            "resourceId": 956,
+            "rawQuantity": 1,
+            "mappedAmount": 1,
+            "composite": false
+          },
+          {
+            "eventId": 4736087,
+            "utc": "2026-08-31T21:04",
+            "kyivDate": "2026-09-01",
+            "storageId": 29,
+            "group": "SBS",
+            "kind": "AMMO",
+            "resourceId": 657,
+            "rawQuantity": 3,
+            "mappedAmount": 3,
+            "composite": false
+          },
+          {
+            "eventId": 4736196,
+            "utc": "2026-08-31T21:06",
+            "kyivDate": "2026-09-01",
+            "storageId": 156,
+            "group": "PM",
+            "kind": "INITIATOR",
+            "resourceId": 1053,
+            "rawQuantity": 1,
+            "mappedAmount": 1,
+            "composite": false
+          },
+          {
+            "eventId": 4737680,
+            "utc": "2026-09-01T00:04",
+            "kyivDate": "2026-09-01",
+            "storageId": 156,
+            "group": "PM",
+            "kind": "AMMO",
+            "resourceId": 576,
+            "rawQuantity": 1,
+            "mappedAmount": 1,
+            "composite": false
+          },
+          {
+            "eventId": 4737680,
+            "utc": "2026-09-01T00:04",
+            "kyivDate": "2026-09-01",
+            "storageId": 156,
+            "group": "PM",
+            "kind": "INITIATOR",
+            "resourceId": 262,
+            "rawQuantity": 1,
+            "mappedAmount": 1,
+            "composite": false
+          },
+          {
+            "eventId": 4738040,
+            "utc": "2026-09-01T00:58",
+            "kyivDate": "2026-09-01",
+            "storageId": 76,
+            "group": "SBS",
+            "kind": "INITIATOR",
+            "resourceId": 1053,
+            "rawQuantity": 1,
+            "mappedAmount": 1,
+            "composite": false
+          },
+          {
+            "eventId": 4738554,
+            "utc": "2026-09-01T01:00",
+            "kyivDate": "2026-09-01",
+            "storageId": 80,
+            "group": "SBS",
+            "kind": "AMMO",
+            "resourceId": 632,
+            "rawQuantity": 1,
+            "mappedAmount": 7.5,
+            "composite": false
+          },
+          {
+            "eventId": 4742103,
+            "utc": "2026-09-01T07:05",
+            "kyivDate": "2026-09-01",
+            "storageId": 80,
+            "group": "SBS",
+            "kind": "AMMO",
+            "resourceId": 632,
+            "rawQuantity": 1,
+            "mappedAmount": 1.5,
+            "composite": true
+          },
+          {
+            "eventId": 4742103,
+            "utc": "2026-09-01T07:05",
+            "kyivDate": "2026-09-01",
+            "storageId": 80,
+            "group": "SBS",
+            "kind": "AMMO",
+            "resourceId": 371,
+            "rawQuantity": 1,
+            "mappedAmount": 1,
+            "composite": true
+          },
+          {
+            "eventId": 4753445,
+            "utc": "2026-09-01T23:12",
+            "kyivDate": "2026-09-02",
+            "storageId": 80,
+            "group": "SBS",
+            "kind": "AMMO",
+            "resourceId": 632,
+            "rawQuantity": 1,
+            "mappedAmount": 4.5,
+            "composite": false
+          },
+          {
+            "eventId": 4758372,
+            "utc": "2026-09-02T09:27",
+            "kyivDate": "2026-09-02",
+            "storageId": 156,
+            "group": "PM",
+            "kind": "AMMO",
+            "resourceId": 632,
+            "rawQuantity": 1,
+            "mappedAmount": 4.5,
+            "composite": false
+          },
+          {
+            "eventId": 4768289,
+            "utc": "2026-09-02T22:36",
+            "kyivDate": "2026-09-03",
+            "storageId": 40,
+            "group": "SBS",
+            "kind": "AMMO",
+            "resourceId": 371,
+            "rawQuantity": 1,
+            "mappedAmount": 1,
+            "composite": true
+          },
+          {
+            "eventId": 4768289,
+            "utc": "2026-09-02T22:36",
+            "kyivDate": "2026-09-03",
+            "storageId": 40,
+            "group": "SBS",
+            "kind": "AMMO",
+            "resourceId": 632,
+            "rawQuantity": 1,
+            "mappedAmount": 5,
+            "composite": true
+          },
+          {
+            "eventId": 4768582,
+            "utc": "2026-09-02T23:20",
+            "kyivDate": "2026-09-03",
+            "storageId": 287,
+            "group": "OTHER",
+            "kind": "AMMO",
+            "resourceId": 95,
+            "rawQuantity": 1,
+            "mappedAmount": 1,
+            "composite": false
+          },
+          {
+            "eventId": 4768582,
+            "utc": "2026-09-02T23:20",
+            "kyivDate": "2026-09-03",
+            "storageId": 287,
+            "group": "OTHER",
+            "kind": "INITIATOR",
+            "resourceId": 1079,
+            "rawQuantity": 1,
+            "mappedAmount": 1,
+            "composite": false
+          },
+          {
+            "eventId": 4784727,
+            "utc": "2026-09-04T00:05",
+            "kyivDate": "2026-09-04",
+            "storageId": 287,
+            "group": "OTHER",
+            "kind": "AMMO",
+            "resourceId": 95,
+            "rawQuantity": 1,
+            "mappedAmount": 1,
+            "composite": false
+          },
+          {
+            "eventId": 4784727,
+            "utc": "2026-09-04T00:05",
+            "kyivDate": "2026-09-04",
+            "storageId": 287,
+            "group": "OTHER",
+            "kind": "INITIATOR",
+            "resourceId": 1079,
+            "rawQuantity": 1,
+            "mappedAmount": 1,
+            "composite": false
+          },
+          {
+            "eventId": 5044989,
+            "utc": "2026-09-20T21:17",
+            "kyivDate": "2026-09-21",
+            "storageId": 156,
+            "group": "PM",
+            "kind": "AMMO",
+            "resourceId": 632,
+            "rawQuantity": 1,
+            "mappedAmount": 1.5,
+            "composite": false
+          },
+          {
+            "eventId": 101134651,
+            "utc": "2026-09-25T20:57",
+            "kyivDate": "2026-09-25",
+            "storageId": 156,
+            "group": "PM",
+            "kind": "INITIATOR",
+            "resourceId": 3267,
+            "rawQuantity": 50,
+            "mappedAmount": 50,
+            "composite": true
+          }
+        ],
+        "groupAmounts": {
+          "OTHER": 55,
+          "PM": 56916.5,
+          "SBS": 108256.36
+        }
+      }
+    },
+    {
+      "label": "FAITA historical source — month",
+      "source": "44e833b5-a155-4741-9100-ee54f6fa0381-attachment.txt",
+      "data": {
+        "referenceSignatures": [
+          "3decebf9d5f8dc63d1b184bbc8805c2fdc8f34f1a2c73c5909d9c2dd74480885"
+        ],
+        "reference": "docs/audits/2026-10-27/plan-analytics-faita-source-dev-20261027-01-results.json",
+        "currentSignature": "3decebf9d5f8dc63d1b184bbc8805c2fdc8f34f1a2c73c5909d9c2dd74480885",
+        "from": "2026-09-01",
+        "to": "2026-09-30"
+      }
+    },
+    {
+      "label": "FAITA source stability — Excel three months",
+      "source": "46d97c9f-14c2-40e6-8577-4fe7d2587ef7-attachment.txt",
+      "data": {
+        "before": "d091fed8c04785b938f8f5925673f5ee76edb8eb99f670f8bdc3adecbae2e341",
+        "beforeEvents": 555891,
+        "after": "d091fed8c04785b938f8f5925673f5ee76edb8eb99f670f8bdc3adecbae2e341",
+        "afterEvents": 555891
+      }
+    },
+    {
+      "label": "FAITA source stability — Excel month",
+      "source": "66c6d150-c6a3-4b12-825b-22c2a07a00ec-attachment.txt",
+      "data": {
+        "before": "3decebf9d5f8dc63d1b184bbc8805c2fdc8f34f1a2c73c5909d9c2dd74480885",
+        "beforeEvents": 199761,
+        "after": "3decebf9d5f8dc63d1b184bbc8805c2fdc8f34f1a2c73c5909d9c2dd74480885",
+        "afterEvents": 199761
+      }
+    },
+    {
+      "label": "FAITA primary summary — three months",
+      "source": "7e96a3c7-b41f-4c9b-8048-abd69140e5b1-attachment.txt",
+      "data": {
+        "period": "three months",
+        "from": "2026-07-01",
+        "to": "2026-09-30",
+        "capturedAt": "2026-10-27 15:27:00.293012+02",
+        "readOnly": "on",
+        "sourceSignature": "d091fed8c04785b938f8f5925673f5ee76edb8eb99f670f8bdc3adecbae2e341",
+        "rawEvents": 555891,
+        "compositeEvents": 194,
+        "nonUnitMultiplierEvents": 1023,
+        "kyivShiftedEvents": 58501,
+        "nullQuantities": 0,
+        "pmRoots": [
+          156
+        ],
+        "sbsRoots": [
+          157
+        ],
+        "primaryMappedGroups": 26268,
+        "ammoViewGroups": 26268,
+        "primaryDailyGroups": 26220,
+        "dailyViewGroups": 26220,
+        "examples": [
+          {
+            "eventId": 3806842,
+            "utc": "2026-06-30T21:05",
+            "kyivDate": "2026-07-01",
+            "storageId": 156,
+            "group": "PM",
+            "kind": "AMMO",
+            "resourceId": 161,
+            "rawQuantity": 1,
+            "mappedAmount": 1,
+            "composite": false
+          },
+          {
+            "eventId": 3806891,
+            "utc": "2026-06-30T21:06",
+            "kyivDate": "2026-07-01",
+            "storageId": 156,
+            "group": "PM",
+            "kind": "INITIATOR",
+            "resourceId": 1376,
+            "rawQuantity": 1,
+            "mappedAmount": 1,
+            "composite": false
+          },
+          {
+            "eventId": 3806982,
+            "utc": "2026-06-30T21:03",
+            "kyivDate": "2026-07-01",
+            "storageId": 29,
+            "group": "SBS",
+            "kind": "AMMO",
+            "resourceId": 639,
+            "rawQuantity": 1,
+            "mappedAmount": 1,
+            "composite": false
+          },
+          {
+            "eventId": 3807289,
+            "utc": "2026-06-30T21:50",
+            "kyivDate": "2026-07-01",
+            "storageId": 76,
+            "group": "SBS",
+            "kind": "INITIATOR",
+            "resourceId": 430,
+            "rawQuantity": 1,
+            "mappedAmount": 1,
+            "composite": false
+          },
+          {
+            "eventId": 3807469,
+            "utc": "2026-06-30T21:49",
+            "kyivDate": "2026-07-01",
+            "storageId": 156,
+            "group": "PM",
+            "kind": "AMMO",
+            "resourceId": 632,
+            "rawQuantity": 1,
+            "mappedAmount": 1.5,
+            "composite": false
+          },
+          {
+            "eventId": 3808351,
+            "utc": "2026-07-01T00:02",
+            "kyivDate": "2026-07-01",
+            "storageId": 156,
+            "group": "PM",
+            "kind": "AMMO",
+            "resourceId": 387,
+            "rawQuantity": 1,
+            "mappedAmount": 1,
+            "composite": false
+          },
+          {
+            "eventId": 3808351,
+            "utc": "2026-07-01T00:02",
+            "kyivDate": "2026-07-01",
+            "storageId": 156,
+            "group": "PM",
+            "kind": "INITIATOR",
+            "resourceId": 1376,
+            "rawQuantity": 1,
+            "mappedAmount": 1,
+            "composite": false
+          },
+          {
+            "eventId": 3808422,
+            "utc": "2026-07-01T00:22",
+            "kyivDate": "2026-07-01",
+            "storageId": 76,
+            "group": "SBS",
+            "kind": "INITIATOR",
+            "resourceId": 327,
+            "rawQuantity": 1,
+            "mappedAmount": 1,
+            "composite": false
+          },
+          {
+            "eventId": 3808442,
+            "utc": "2026-07-01T00:10",
+            "kyivDate": "2026-07-01",
+            "storageId": 80,
+            "group": "SBS",
+            "kind": "AMMO",
+            "resourceId": 639,
+            "rawQuantity": 1,
+            "mappedAmount": 1,
+            "composite": false
+          },
+          {
+            "eventId": 3810991,
+            "utc": "2026-07-01T05:39",
+            "kyivDate": "2026-07-01",
+            "storageId": 156,
+            "group": "PM",
+            "kind": "AMMO",
+            "resourceId": 632,
+            "rawQuantity": 1,
+            "mappedAmount": 2,
+            "composite": false
+          },
+          {
+            "eventId": 3811936,
+            "utc": "2026-07-01T07:14",
+            "kyivDate": "2026-07-01",
+            "storageId": 40,
+            "group": "SBS",
+            "kind": "AMMO",
+            "resourceId": 371,
+            "rawQuantity": 1,
+            "mappedAmount": 1,
+            "composite": true
+          },
+          {
+            "eventId": 3811956,
+            "utc": "2026-07-01T07:37",
+            "kyivDate": "2026-07-01",
+            "storageId": 80,
+            "group": "SBS",
+            "kind": "AMMO",
+            "resourceId": 632,
+            "rawQuantity": 1,
+            "mappedAmount": 1.5,
+            "composite": false
+          },
+          {
+            "eventId": 3820858,
+            "utc": "2026-07-01T22:05",
+            "kyivDate": "2026-07-02",
+            "storageId": 287,
+            "group": "OTHER",
+            "kind": "INITIATOR",
+            "resourceId": 1079,
+            "rawQuantity": 1,
+            "mappedAmount": 1,
+            "composite": false
+          },
+          {
+            "eventId": 3821000,
+            "utc": "2026-07-01T22:27",
+            "kyivDate": "2026-07-02",
+            "storageId": 287,
+            "group": "OTHER",
+            "kind": "AMMO",
+            "resourceId": 95,
+            "rawQuantity": 1,
+            "mappedAmount": 1,
+            "composite": false
+          },
+          {
+            "eventId": 3853319,
+            "utc": "2026-07-04T08:58",
+            "kyivDate": "2026-07-04",
+            "storageId": 40,
+            "group": "SBS",
+            "kind": "AMMO",
+            "resourceId": 632,
+            "rawQuantity": 1,
+            "mappedAmount": 5,
+            "composite": true
+          },
+          {
+            "eventId": 3909631,
+            "utc": "2026-07-08T22:13",
+            "kyivDate": "2026-07-09",
+            "storageId": 80,
+            "group": "SBS",
+            "kind": "AMMO",
+            "resourceId": 632,
+            "rawQuantity": 1,
+            "mappedAmount": 7.5,
+            "composite": false
+          },
+          {
+            "eventId": 3953619,
+            "utc": "2026-07-09T23:22",
+            "kyivDate": "2026-07-10",
+            "storageId": 80,
+            "group": "SBS",
+            "kind": "AMMO",
+            "resourceId": 606,
+            "rawQuantity": 1,
+            "mappedAmount": 1,
+            "composite": true
+          },
+          {
+            "eventId": 4027554,
+            "utc": "2026-07-16T00:30",
+            "kyivDate": "2026-07-16",
+            "storageId": 287,
+            "group": "OTHER",
+            "kind": "AMMO",
+            "resourceId": 95,
+            "rawQuantity": 1,
+            "mappedAmount": 1,
+            "composite": false
+          },
+          {
+            "eventId": 4027554,
+            "utc": "2026-07-16T00:30",
+            "kyivDate": "2026-07-16",
+            "storageId": 287,
+            "group": "OTHER",
+            "kind": "INITIATOR",
+            "resourceId": 1079,
+            "rawQuantity": 1,
+            "mappedAmount": 1,
+            "composite": false
+          },
+          {
+            "eventId": 4214987,
+            "utc": "2026-07-25T23:09",
+            "kyivDate": "2026-07-26",
+            "storageId": 40,
+            "group": "SBS",
+            "kind": "AMMO",
+            "resourceId": 632,
+            "rawQuantity": 1,
+            "mappedAmount": 5,
+            "composite": true
+          },
+          {
+            "eventId": 4304716,
+            "utc": "2026-08-01T19:29",
+            "kyivDate": "2026-08-01",
+            "storageId": 80,
+            "group": "SBS",
+            "kind": "INITIATOR",
+            "resourceId": 569,
+            "rawQuantity": 1,
+            "mappedAmount": 1,
+            "composite": true
+          },
+          {
+            "eventId": 101134651,
+            "utc": "2026-09-25T20:57",
+            "kyivDate": "2026-09-25",
+            "storageId": 156,
+            "group": "PM",
+            "kind": "INITIATOR",
+            "resourceId": 3267,
+            "rawQuantity": 50,
+            "mappedAmount": 50,
+            "composite": true
+          }
+        ],
+        "groupAmounts": {
+          "OTHER": 94,
+          "PM": 171981.5,
+          "SBS": 309966.66
+        }
+      }
+    },
+    {
+      "label": "FAITA historical source — three months",
+      "source": "b115e467-15db-48d5-8663-33499e09a4b6-attachment.txt",
+      "data": {
+        "referenceSignatures": [
+          "d091fed8c04785b938f8f5925673f5ee76edb8eb99f670f8bdc3adecbae2e341"
+        ],
+        "reference": "docs/audits/2026-10-27/plan-analytics-faita-source-dev-20261027-01-results.json",
+        "currentSignature": "d091fed8c04785b938f8f5925673f5ee76edb8eb99f670f8bdc3adecbae2e341",
+        "from": "2026-07-01",
+        "to": "2026-09-30"
+      }
+    }
+  ],
+  "stability": [
+    {
+      "label": "Stable dataset — FAITA Excel month — all categories; export page=1 size=1",
+      "source": "8111d6c3-1982-421d-b5b2-3dfd99a1808c-attachment.txt",
+      "filters": {
+        "fromDate": "2026-09-01",
+        "toDate": "2026-09-30",
+        "categoryIds": [
+          1,
+          15,
+          26,
+          6,
+          18,
+          5,
+          13,
+          16,
+          9,
+          23,
+          2,
+          12,
+          8,
+          17,
+          4,
+          14,
+          19,
+          25,
+          21,
+          20,
+          10,
+          11,
+          22,
+          24,
+          27,
+          29,
+          28,
+          31,
+          30
+        ]
+      },
+      "beforeRows": 1962,
+      "afterRows": 1962,
+      "units": 18,
+      "unchanged": false,
+      "beforeSha256": "af1b179d6cc55d0a6bfd798e741b5539d1a56a0ac29b5b28f2739a27b818c252",
+      "afterSha256": "dcb2733bb8471d34dee41766860432c5926a3e9644dd46e439fc588feb7f34da"
+    }
+  ]
+}

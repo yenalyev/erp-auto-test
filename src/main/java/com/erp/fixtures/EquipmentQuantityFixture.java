@@ -4,6 +4,7 @@ import com.erp.api.clients.ApiExecutor;
 import com.erp.api.endpoints.ApiEndpointDefinition;
 import com.erp.data.factories.storage.StorageDataFactory;
 import com.erp.enums.UserRole;
+import com.erp.enums.EquipmentProvider;
 import com.erp.models.request.EquipmentCategoryRequest;
 import com.erp.models.request.EquipmentCreateRequest;
 import com.erp.models.request.EquipmentRequest;
@@ -33,6 +34,8 @@ public class EquipmentQuantityFixture extends BaseFixture {
     private final StorageFixture locations;
     private final EquipmentFixture equipment;
     private final List<Long> locationIds = new ArrayList<>();
+    private final java.util.Set<Long> historicalEquipment = new java.util.LinkedHashSet<>();
+    private final java.util.Set<Long> historicalRelocations = new java.util.LinkedHashSet<>();
     public Long targetId;
     public Long controlId;
     public Long categoryId;
@@ -67,6 +70,7 @@ public class EquipmentQuantityFixture extends BaseFixture {
 
     public EquipmentRequest.EquipmentRequestBuilder item(String suffix) {
         return EquipmentRequest.builder().name(marker + "-" + suffix).categoryId(categoryId)
+                .provider(EquipmentProvider.GOVERNMENT)
                 .inventoryNumber("").serialNumber("").description(marker + " description");
     }
 
@@ -78,6 +82,10 @@ public class EquipmentQuantityFixture extends BaseFixture {
     public Response create(EquipmentCreateRequest request) {
         return apiExecutor.executeEquipmentCreate(request, UserRole.ADMIN);
     }
+
+    /** Settled internal transfers are immutable; retire and retain only these owned history anchors. */
+    public void retainHistoricalEquipment(Long id) { historicalEquipment.add(id); }
+    public void retainHistoricalRelocation(Long id) { historicalRelocations.add(id); }
 
     public List<EquipmentSimpleResponse> stock(Long storage) {
         var response = apiExecutor.executeWithQueryParams(ApiEndpointDefinition.EQUIPMENT_GET_PAGE,
@@ -140,22 +148,42 @@ public class EquipmentQuantityFixture extends BaseFixture {
     public void cleanup() {
         List<AssertionError> errors = new ArrayList<>();
         List<Long> deletedItems = new ArrayList<>();
+        for(Long id:historicalEquipment) verifyCleanup(errors,()->{
+            if(!"RETIRED".equals(read(id).jsonPath().getString("status"))) {
+                var retired=apiExecutor.execute(ApiEndpointDefinition.EQUIPMENT_PUT_STATUS,UserRole.ADMIN,
+                        Map.of("status","RETIRED","comment",marker+" historical transfer cleanup"),id);
+                validateSuccess(retired,"Retire owned historical equipment");
+            }
+            assertThat(read(id).jsonPath().getString("status")).isEqualTo("RETIRED");
+        });
         if (targetId != null && controlId != null && supplierId != null) {
             for (Long storage : List.of(targetId, controlId)) {
                 verifyCleanup(errors, () -> {
                     for (var receipt : receipts(storage)) {
                         verifyCleanup(errors, () -> {
-                            assertThat(receipt.getSender().getId()).isEqualTo(supplierId);
-                            assertThat(receipt.getRecipient().getId()).isEqualTo(storage);
                             assertThat(receipt.getEquipmentItems()).allSatisfy(item ->
                                     assertThat(item.getName()).startsWith(marker + "-"));
+                            if(receipt.getEquipmentItems().stream().anyMatch(item->historicalEquipment.contains(item.getId()))) {
+                                assertThat(receipt.getEquipmentItems()).allSatisfy(item->assertThat(historicalEquipment).contains(item.getId()));
+                                // receiverIds includes descendant services: keep only the explicitly tracked
+                                // settled transfer or its original supplier receipt, never an unknown row.
+                                assertThat(historicalRelocations.contains(receipt.getId())
+                                        || (receipt.getSender().getId().equals(supplierId)&&receipt.getRecipient().getId().equals(storage))).isTrue();
+                                return;
+                            }
+                            assertThat(receipt.getSender().getId()).isEqualTo(supplierId);
+                            assertThat(receipt.getRecipient().getId()).isEqualTo(storage);
                             equipment.deleteRelocation(UserRole.ADMIN, receipt.getId(), storage);
                             deletedItems.addAll(receipt.getEquipmentItems().stream()
                                     .map(EquipmentSimpleResponse::getId).toList());
                         });
                     }
-                    assertThat(stock(storage)).isEmpty();
-                    assertThat(receipts(storage)).isEmpty();
+                    assertThat(stock(storage)).allSatisfy(item->{
+                        assertThat(historicalEquipment).contains(item.getId());
+                        assertThat(read(item.getId()).jsonPath().getString("status")).isEqualTo("RETIRED");
+                    });
+                    assertThat(receipts(storage)).allSatisfy(receipt->assertThat(receipt.getEquipmentItems())
+                            .allSatisfy(item->assertThat(historicalEquipment).contains(item.getId())));
                 });
             }
         }
@@ -177,7 +205,7 @@ public class EquipmentQuantityFixture extends BaseFixture {
                 assertThat(model.getEquipmentCount()).isZero();
             });
         });
-        if (categoryId != null) {
+        if (categoryId != null && historicalEquipment.isEmpty()) {
             verifyCleanup(errors, () -> {
                 validateSuccess(apiExecutor.execute(ApiEndpointDefinition.EQUIPMENT_CATEGORY_DELETE,
                         UserRole.ADMIN, null, categoryId), "Delete owned equipment category");
@@ -185,12 +213,17 @@ public class EquipmentQuantityFixture extends BaseFixture {
                         UserRole.ADMIN, null, categoryId).statusCode()).isEqualTo(404);
             });
         }
+        if(categoryId!=null&&!historicalEquipment.isEmpty())verifyCleanup(errors,()->{
+            var retained=apiExecutor.execute(ApiEndpointDefinition.EQUIPMENT_CATEGORY_GET_BY_ID,UserRole.ADMIN,null,categoryId);
+            validateSuccess(retained,"Retained category anchors immutable transfer history");
+            assertThat(retained.jsonPath().getString("name")).isEqualTo(marker);
+        });
         verifyCleanup(errors, () -> locations.deactivateTrackedStorages(UserRole.ADMIN));
         for (Long id : locationIds) {
             verifyCleanup(errors, () -> assertThat(locations.getById(UserRole.ADMIN, id).getActive()).isFalse());
         }
         Allure.addAttachment("Equipment quantity cleanup", "marker=" + marker + ", locations=" + locationIds
-                + ", deleted equipment=" + deletedItems + ", errors=" + errors.size());
+                + ", deleted equipment=" + deletedItems + ", retained retired history="+historicalEquipment+", errors=" + errors.size());
         if (!errors.isEmpty()) {
             AssertionError failure = new AssertionError("Equipment quantity cleanup failed for " + marker);
             errors.forEach(failure::addSuppressed);

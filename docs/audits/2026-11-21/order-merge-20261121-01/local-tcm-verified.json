@@ -1,0 +1,1642 @@
+{
+  "endpoint": "http://localhost:18100",
+  "feature": {
+    "id": 191,
+    "featureId": "REQ-ORD-MERGE",
+    "title": "Об’єднання активних замовлень",
+    "description": "Об’єднання однієї локації/точки, права двох ролей, усі незакриті стани, коментарі та конкуренція.",
+    "documentation": "# REQ-ORD-MERGE — об’єднання активних замовлень\n\nДжерело: запит користувача 2026-11-20 та явне уточнення: **активні — усі незакриті стани, включно з «В роботі» та «Готово до доставки»**. Батьківська вимога REQ-ORD. ERP dev; production ERP не тестується.\n\nМенеджер об’єднує кілька замовлень, які їдуть однією машиною до однієї точки, в одне. Доступ мають адміністратор замовлень та керівник локації-обробника. Об’єднання різних замовників заборонене. Коментарі всіх джерел переходять у нове замовлення. Однакові ресурси мають сумарні кількості; повтор або перегони не повинні дублювати замовлені ресурси. Операція сама не є відправкою й не змінює фізичний залишок.\n\n## AC та автоматизація\n\n- AC-01: адміністратор замовлень і керівник власної локації-обробника можуть об’єднувати доступні активні замовлення; користувач лише з order.read не може виконати прямий merge. API-001/002/005, UI-004.\n- AC-02: зліва біля активних рядків є чекбокси; об’єднання доступне для всіх незакритих станів, зокрема IN_PROGRESS та READY_TO_DELIVER. Обмеження лише NEW суперечить уточненню користувача. API-009/010, UI-001/005/006; IN_DELIVERY потребує окремого наскрізного flow, результат не виводиться з інших станів.\n- AC-03: кнопка «Об'єднати замовлення» disabled при0/1 виборі, enabled при2+ різних замовленнях; hover disabled показує «Оберіть кілька замовлень для об'єднання». API також відхиляє0/1/повтор одного ID без мутації. API-004, UI-001.\n- AC-04: різні замовники або різні точки не об’єднуються. UI показує зрозумілу помилку для різних замовників; сервер перевіряє обидва обмеження, не змінюючи джерела/коментарі/кількість записів/залишки. API-003/008, UI-003.\n- AC-05: успішне об’єднання створює один запис для того самого замовника/точки, підсумовує кількості ресурсів без дублів; джерела більше не є активними; незачеплене контрольне замовлення та фізичні залишки незмінні. Повтор спожитих ID відхиляється. API-001, UI-002.\n- AC-06: усі коментарі джерел присутні в новому замовленні по одному разу, з текстом, автором і часом; persisted GET та повторне відкриття UI підтверджують перенесення. API-001, UI-002.\n- AC-07: на сторінці доступна довідка; короткі зрозумілі кроки пояснюють вибір кількох замовлень однієї локації/точки та перенесення коментарів. Довідка не повинна суперечити дозволеним ролям і активним станам. UI-001/007; невідповідний текст фіксується окремо.\n- AC-08: конфліктні одночасні merge тих самих джерел створюють лише один результат; другий отримує контрольовану400/409, не500. Сумісні об’єднання різних пар зберігають обидва результати без змішування ресурсів/дублів. Client overlap перевіряється barrier/інтервалами; перекриття транзакцій БД не доводиться. API-006/007.\n\nПрефікс кейсів TC-ORD-MERGE-. OrderMergeTest зареєстрований у order-merge/orders/ui/regression suites. [Звіт](audits/2026-11-21/order-merge-20261121-01/report.md).\n\n## Контракт і підготовка\n\nРозгорнутий dev index-BI2MWOJD.js: POST /api/v1/orders/merge з body `{storageId,orderIds}`; UI використовує order-list-merge, order-row-{id}-select та order-list-merge-confirm. Поточний UI-код обмежує вибір NEW і order.manage; це доказ реалізації, а не зміна очікувань.\n\nВласні root, orderHub/handler A, requester B і дві точки A; ресурси R1/R2. Пара A/point1: R1=1.25+2.75=4, R2=3+4.5=7.5. Контроль A/point1 R2=11. Коментарі з Unicode/переносом рядка й різними авторами. Рольовий head має лише «Керівник локації» на власній A з features ORDER_HUB/ORDERS; роль адміністратора не додається. READY готується штатними take-work/gathering/booking/ready на власних локаціях. Існуюча gathering candidate використовується лише як read-only ancestry anchor для власного subtree; чужі замовлення, залишки та глобальна конфігурація не змінюються.\n\nCleanup скасовує лише власні активні замовлення, перевіряє закриті стани й відсутність ACTIVE броней, деактивує власних actor/resources/locations з GET. Історичні MERGED/CANCELLED записи залишаються штатною історією, API фізичного видалення замовлень відсутнє. Масовий sweep вимкнений.\n\nПеревірено на dev 2026-11-21: останні результати17 кейсів —9 PASS /8 FAIL /0 SKIP. Виявлено4 групи дефектів: подвійне конкурентне об’єднання, недоступність для керівника orderHub, обмеження NEW-only та неправильна довідка. Framework145 PASS, cleanup підтверджується окремо у звіті. Production TCM заблокована DNS; статус агента відокремлено від стану ERP. Повна ERP-регресія, усі комбінації броней/виробничих зв’язків, доставка IN_DELIVERY і всі конкурентні розклади не оголошуються перевіреними.\n",
+    "module": "ORD",
+    "priority": "HIGH",
+    "status": "ACTIVE",
+    "treeDepth": 1,
+    "parentFeatureId": "REQ-ORD",
+    "acceptanceCriteria": [
+      {
+        "id": 952,
+        "acId": "AC-01",
+        "text": "адміністратор замовлень і керівник власної локації-обробника можуть об’єднувати доступні активні замовлення; користувач лише з order.read не може виконати прямий merge. API-001/002/005, UI-004.",
+        "featureDbId": 191,
+        "featureId": "REQ-ORD-MERGE",
+        "featureTitle": "Об’єднання активних замовлень",
+        "testIds": [
+          "TC-ORD-MERGE-API-002",
+          "TC-ORD-MERGE-API-005",
+          "TC-ORD-MERGE-UI-004"
+        ]
+      },
+      {
+        "id": 953,
+        "acId": "AC-02",
+        "text": "зліва біля активних рядків є чекбокси; об’єднання доступне для всіх незакритих станів, зокрема IN_PROGRESS та READY_TO_DELIVER. Обмеження лише NEW суперечить уточненню користувача. API-009/010, UI-001/005/006; IN_DELIVERY потребує окремого наскрізного flow, результат не виводиться з інших станів.",
+        "featureDbId": 191,
+        "featureId": "REQ-ORD-MERGE",
+        "featureTitle": "Об’єднання активних замовлень",
+        "testIds": [
+          "TC-ORD-MERGE-API-009",
+          "TC-ORD-MERGE-API-010",
+          "TC-ORD-MERGE-UI-005",
+          "TC-ORD-MERGE-UI-006"
+        ]
+      },
+      {
+        "id": 954,
+        "acId": "AC-03",
+        "text": "кнопка «Об'єднати замовлення» disabled при0/1 виборі, enabled при2+ різних замовленнях; hover disabled показує «Оберіть кілька замовлень для об'єднання». API також відхиляє0/1/повтор одного ID без мутації. API-004, UI-001.",
+        "featureDbId": 191,
+        "featureId": "REQ-ORD-MERGE",
+        "featureTitle": "Об’єднання активних замовлень",
+        "testIds": [
+          "TC-ORD-MERGE-API-004",
+          "TC-ORD-MERGE-UI-001"
+        ]
+      },
+      {
+        "id": 955,
+        "acId": "AC-04",
+        "text": "різні замовники або різні точки не об’єднуються. UI показує зрозумілу помилку для різних замовників; сервер перевіряє обидва обмеження, не змінюючи джерела/коментарі/кількість записів/залишки. API-003/008, UI-003.",
+        "featureDbId": 191,
+        "featureId": "REQ-ORD-MERGE",
+        "featureTitle": "Об’єднання активних замовлень",
+        "testIds": [
+          "TC-ORD-MERGE-API-003",
+          "TC-ORD-MERGE-API-008",
+          "TC-ORD-MERGE-UI-003"
+        ]
+      },
+      {
+        "id": 956,
+        "acId": "AC-05",
+        "text": "успішне об’єднання створює один запис для того самого замовника/точки, підсумовує кількості ресурсів без дублів; джерела більше не є активними; незачеплене контрольне замовлення та фізичні залишки незмінні. Повтор спожитих ID відхиляється. API-001, UI-002.",
+        "featureDbId": 191,
+        "featureId": "REQ-ORD-MERGE",
+        "featureTitle": "Об’єднання активних замовлень",
+        "testIds": [
+          "TC-ORD-MERGE-API-001"
+        ]
+      },
+      {
+        "id": 957,
+        "acId": "AC-06",
+        "text": "усі коментарі джерел присутні в новому замовленні по одному разу, з текстом, автором і часом; persisted GET та повторне відкриття UI підтверджують перенесення. API-001, UI-002.",
+        "featureDbId": 191,
+        "featureId": "REQ-ORD-MERGE",
+        "featureTitle": "Об’єднання активних замовлень",
+        "testIds": [
+          "TC-ORD-MERGE-UI-002"
+        ]
+      },
+      {
+        "id": 958,
+        "acId": "AC-07",
+        "text": "на сторінці доступна довідка; короткі зрозумілі кроки пояснюють вибір кількох замовлень однієї локації/точки та перенесення коментарів. Довідка не повинна суперечити дозволеним ролям і активним станам. UI-001/007; невідповідний текст фіксується окремо.",
+        "featureDbId": 191,
+        "featureId": "REQ-ORD-MERGE",
+        "featureTitle": "Об’єднання активних замовлень",
+        "testIds": [
+          "TC-ORD-MERGE-UI-007"
+        ]
+      },
+      {
+        "id": 959,
+        "acId": "AC-08",
+        "text": "конфліктні одночасні merge тих самих джерел створюють лише один результат; другий отримує контрольовану400/409, не500. Сумісні об’єднання різних пар зберігають обидва результати без змішування ресурсів/дублів. Client overlap перевіряється barrier/інтервалами; перекриття транзакцій БД не доводиться. API-006/007.",
+        "featureDbId": 191,
+        "featureId": "REQ-ORD-MERGE",
+        "featureTitle": "Об’єднання активних замовлень",
+        "testIds": [
+          "TC-ORD-MERGE-API-006",
+          "TC-ORD-MERGE-API-007"
+        ]
+      }
+    ]
+  },
+  "parent": {
+    "id": 95,
+    "featureId": "REQ-ORD",
+    "title": "Замовлення та бронювання ресурсів",
+    "description": "Огляд шляху замовлення ресурсів від заявки підрозділу до приймання; ролі, стани та наскрізні правила. Окремі дії описані в дочірніх розділах.",
+    "documentation": "# Замовлення ресурсів\n\nПідрозділ створює замовлення на потрібні ресурси. Адміністратор замовлень організовує збір, бронювання та покриття нестачі; комірники переміщують ресурси між локаціями, а підрозділ-замовник приймає доставку. Саме замовлення не змінює залишки: ресурс рухається лише через оформлені складські операції.\n\n## Шлях замовлення\n\n1. **Нове.** Автор із правом на локацію-замовника зазначає ресурси й кількості. Поки замовлення нове, він може його змінити або скасувати.\n2. **В роботі.** Адміністратор замовлень бере замовлення в роботу, обирає локацію збору, бронює доступні ресурси та покриває нестачу запитами на переміщення або виробництво. Автор уже не змінює і не скасовує замовлення. Комірник джерела відправляє ресурс лише зі своєї локації; комірник збору приймає його. Скасування зайвого запиту звільняє бронь на джерелі.\n3. **Готово до доставки.** Повне бронювання переводить замовлення в цей стан автоматично. Якщо заброньована лише частина, адміністратор замовлень може окремо підтвердити готовність до часткової доставки. Позначка «Підготовлено» допомагає під час збору, але не є умовою видачі. Зміна або зняття броні може повернути замовлення «В роботу»; готовність тоді потрібно підтвердити знову.\n4. **Виконано або скасовано.** Комірник локації збору видає доступну заброньовану частину зі стану «Готово до доставки». Успішна видача завершує замовлення й звільняє решту броней; навіть після цього залишок замовника збільшиться лише після приймання переміщення. Невдала видача не завершує замовлення. Скасування також звільняє активні броні. Кінцеві стани більше не редагують.\n\nЯкщо активних броней немає, адміністратор замовлень може закрити замовлення без видачі. Повернути замовлення зі стану «В роботі» у «Нове» не можна.\n\n## Відповідальність і залишки\n\nАвтор бачить доступне йому замовлення та його збір, але не керує бронями після початку роботи. Адміністратор замовлень керує процесом і може читати пов’язані [виробничі замовлення](http://tcm.lab/projects/1?feature=98), проте не створює їх і не відправляє складську видачу замість комірника. Виробниче замовлення на дефіцит створює глобальний адміністратор. Комірник збору готує та відправляє ресурс зі своєї локації, а комірник замовника приймає доставку. Право дії визначається і роллю, і доступом до конкретної локації.\n\nБронь утримує частину залишку на локації збору для цього замовлення. Вільна кількість дорівнює фактичному залишку мінус активні броні; інші операції не можуть витратити заброньовану частину. Деталі запитів на переміщення, виробництва дефіциту та часткового покриття наведені в розділі комплектації.\n\n## Де знайти правила окремих дій\n\n- [Оформлення, перегляд і коментарі](http://tcm.lab/projects/1?feature=141) (REQ-ORD-CREATE) — позиції, доступ до списку й картки, коментарі.\n- [Комплектація, поповнення і бронювання](http://tcm.lab/projects/1?feature=142) (REQ-ORD-PREPARE) — локація збору, вільний залишок, броні та покриття дефіциту.\n- [Видача та завершення](http://tcm.lab/projects/1?feature=143) (REQ-ORD-FULFILL) — відправлення, часткове виконання й доступні дії на картці.\n\n## Примітка для перевірок\n\nУ перевірках автора локації використовують роль `Unit_Owner-ROLE`, адміністратора замовлень — `Order_Admin-ROLE`; створення виробничого замовлення належить глобальному Admin. Наскрізні кейси та перевірки прав уже прив’язані до AC-11 і AC-13, а технічні передумови кожного сценарію залишаються в кейсах.\n\nДоступ автора до перегляду бронювань власного замовлення перевіряють TC-ORD-RBAC-007 і TC-ORD-UI-034. Станом на 2026-09-25 код обох тестів скомпільовано, але прицільний запуск на dev не дійшов до перевірки через затримку OAuth-форми; результат сценарію потребує повторної перевірки. Перевірки заборони скасування замовлення комірником локації збору TC-ORD-RBAC-006 і TC-ORD-UI-019 пройшли на dev 2026-09-23. Запис документа в prod TCM не означає запуск на prod ERP.\n",
+    "module": "ORD",
+    "priority": "CRITICAL",
+    "status": "ACTIVE",
+    "treeDepth": 0,
+    "parentFeatureId": null,
+    "acceptanceCriteria": [
+      {
+        "id": 385,
+        "acId": "AC-11",
+        "text": "Автор із правом на локацію замовника створює та змінює власне нове замовлення, але не керує його комплектацією після початку роботи. Адміністратор замовлень керує комплектацією, бронями, запитами на переміщення та зв'язками з виробничими замовленнями. Глобальний адміністратор може створити виробниче замовлення й скасувати активне замовлення. Комірник локації збору відправляє готове до доставки замовлення, комірник джерела виконує запит лише зі своєї локації. Дія без потрібного права заборонена. Уточнення об’єднання21.11.2026: адміністратор замовлень та керівник локації-обробника можуть об’єднувати замовлення одного замовника/точки в усіх незакритих станах, зокрема В роботі та Готово до доставки; коментарі переносяться. Це право об’єднання не надає всі інші права комплектації. Деталі REQ-ORD-MERGE.",
+        "featureDbId": 95,
+        "featureId": "REQ-ORD",
+        "featureTitle": "Замовлення та бронювання ресурсів",
+        "testIds": [
+          "TC-ORD-ADMIN-001",
+          "TC-ORD-RBAC-001",
+          "TC-ORD-RBAC-002",
+          "TC-ORD-RBAC-003",
+          "TC-ORD-RBAC-004",
+          "TC-ORD-RBAC-005",
+          "TC-ORD-RBAC-006",
+          "TC-ORD-RBAC-007"
+        ]
+      },
+      {
+        "id": 492,
+        "acId": "AC-13",
+        "text": "Наскрізні сценарії охоплюють повне й часткове виконання замовлення, поповнення зі сторонньої локації, поєднання місцевої броні з переміщенням, виробництво дефіциту, скасування зайвого запиту, права автора до та після початку роботи й звільнення броні при скасуванні адміністратором.",
+        "featureDbId": 95,
+        "featureId": "REQ-ORD",
+        "featureTitle": "Замовлення та бронювання ресурсів",
+        "testIds": [
+          "TC-ORD-ADMIN-002",
+          "TC-ORD-ADMIN-003",
+          "TC-ORD-ADMIN-004",
+          "TC-ORD-E2E-001",
+          "TC-ORD-E2E-002",
+          "TC-ORD-E2E-003",
+          "TC-ORD-E2E-004",
+          "TC-ORD-E2E-005",
+          "TC-ORD-E2E-006",
+          "TC-ORD-E2E-007",
+          "TC-ORD-E2E-008",
+          "TC-ORD-E2E-009",
+          "TC-ORD-E2E-010",
+          "TC-ORD-E2E-011",
+          "TC-ORD-FIXTURE-001"
+        ]
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": 2306,
+      "testId": "TC-ORD-MERGE-API-001",
+      "title": "Адміністратор об’єднує кількості й коментарі без повторного споживання",
+      "description": "OrderMergeTest#adminMergesQuantitiesAndCommentsAndRejectsReplay; docs/audits/2026-11-21/order-merge-20261121-01/report.md",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "FUNCTIONAL",
+      "preconditions": "ERP dev; власні root/orderHub-A/requester-B/point1/point2, R1/R2, два джерела й control; справжні ORDER_ADMIN/HEAD/read-only actors. Cleanup лише власних ID з GET.",
+      "testData": null,
+      "expectedResult": "HTTP200; одне нове A/point1: R1=4,R2=7.5; усі коментарі по1; джерела закриті; control/stock незмінні; replay400/409 без нового запису.",
+      "tags": "order,merge,comments,rbac,concurrency,automated,dev",
+      "author": "ai-mcp",
+      "jiraIssueKey": null,
+      "dependencies": null,
+      "automation": true,
+      "apiAutomationIds": [
+        "TC-ORD-MERGE-API-001"
+      ],
+      "uiAutomationIds": [],
+      "parameterized": false,
+      "executionStatus": "PASS",
+      "executionStatusSource": "AUTO",
+      "executionStatusAt": "2026-11-21T09:15:13",
+      "executionStatusComment": null,
+      "acceptanceCriterionId": 956,
+      "acId": "AC-05",
+      "featureDbId": 191,
+      "featureId": "REQ-ORD-MERGE",
+      "featureTitle": "Об’єднання активних замовлень",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "ordersApi.merge sends {storageId,orderIds}. Real order-admin merges two NEW orders, sums decimal lines, inherits every comment once; GET verifies destination, sources terminal, control and stock unchanged. Replay of consumed IDs rejected without phantom order.",
+          "expectedText": "HTTP200; одне нове A/point1: R1=4,R2=7.5; усі коментарі по1; джерела закриті; control/stock незмінні; replay400/409 без нового запису."
+        },
+        {
+          "stepOrder": 2,
+          "actionText": "Cleanup власних активних orders/bookings та actor/resource/location; повторні GET.",
+          "expectedText": "Лише власні orders terminal, ACTIVE броней немає; users enabled=false, ресурси/локації active=false. Історичні MERGED/CANCELLED залишаються."
+        }
+      ],
+      "createdAt": "2026-11-21T07:07:01.386235",
+      "updatedAt": "2026-11-21T07:40:07.193805"
+    },
+    {
+      "id": 2307,
+      "testId": "TC-ORD-MERGE-API-002",
+      "title": "Керівник локації-обробника може об’єднувати",
+      "description": "OrderMergeTest#handlerLocationHeadCanMerge; docs/audits/2026-11-21/order-merge-20261121-01/report.md",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "FUNCTIONAL",
+      "preconditions": "ERP dev; власні root/orderHub-A/requester-B/point1/point2, R1/R2, два джерела й control; справжні ORDER_ADMIN/HEAD/read-only actors. Cleanup лише власних ID з GET.",
+      "testData": null,
+      "expectedResult": "HEAD має лише Керівник локації на власній ORDER_HUB A; merge200 та точний persisted результат без надання ролі admin.",
+      "tags": "order,merge,comments,rbac,concurrency,automated,dev",
+      "author": "ai-mcp",
+      "jiraIssueKey": null,
+      "dependencies": null,
+      "automation": true,
+      "apiAutomationIds": [
+        "TC-ORD-MERGE-API-002"
+      ],
+      "uiAutomationIds": [],
+      "parameterized": false,
+      "executionStatus": "FAIL",
+      "executionStatusSource": "AUTO",
+      "executionStatusAt": "2026-11-21T09:21:43",
+      "executionStatusComment": null,
+      "acceptanceCriterionId": 952,
+      "acId": "AC-01",
+      "featureDbId": 191,
+      "featureId": "REQ-ORD-MERGE",
+      "featureTitle": "Об’єднання активних замовлень",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Requirement: location head of own ORDER_HUB A can merge its active orders. Exact role Керівник локації on A, no order-admin/system admin substitution. Expected200 even if deployed permissions currently deny.",
+          "expectedText": "HEAD має лише Керівник локації на власній ORDER_HUB A; merge200 та точний persisted результат без надання ролі admin."
+        },
+        {
+          "stepOrder": 2,
+          "actionText": "Cleanup власних активних orders/bookings та actor/resource/location; повторні GET.",
+          "expectedText": "Лише власні orders terminal, ACTIVE броней немає; users enabled=false, ресурси/локації active=false. Історичні MERGED/CANCELLED залишаються."
+        }
+      ],
+      "createdAt": "2026-11-21T07:07:03.609085",
+      "updatedAt": "2026-11-21T07:40:07.236046"
+    },
+    {
+      "id": 2308,
+      "testId": "TC-ORD-MERGE-API-003",
+      "title": "Різні замовники не об’єднуються через API",
+      "description": "OrderMergeTest#differentRequestersAreRejectedAtomically; docs/audits/2026-11-21/order-merge-20261121-01/report.md",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "FUNCTIONAL",
+      "preconditions": "ERP dev; власні root/orderHub-A/requester-B/point1/point2, R1/R2, два джерела й control; справжні ORDER_ADMIN/HEAD/read-only actors. Cleanup лише власних ID з GET.",
+      "testData": null,
+      "expectedResult": "HTTP400; усі джерела/коментарі/count/stock незмінні, phantom відсутній.",
+      "tags": "order,merge,comments,rbac,concurrency,automated,dev",
+      "author": "ai-mcp",
+      "jiraIssueKey": null,
+      "dependencies": null,
+      "automation": true,
+      "apiAutomationIds": [
+        "TC-ORD-MERGE-API-003"
+      ],
+      "uiAutomationIds": [],
+      "parameterized": false,
+      "executionStatus": "PASS",
+      "executionStatusSource": "AUTO",
+      "executionStatusAt": "2026-11-21T09:32:35",
+      "executionStatusComment": null,
+      "acceptanceCriterionId": 955,
+      "acId": "AC-04",
+      "featureDbId": 191,
+      "featureId": "REQ-ORD-MERGE",
+      "featureTitle": "Об’єднання активних замовлень",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Different requester A/B are rejected server-side with400 even when actor may manage both. Exact states/lines/comments/count/stock unchanged.",
+          "expectedText": "HTTP400; усі джерела/коментарі/count/stock незмінні, phantom відсутній."
+        },
+        {
+          "stepOrder": 2,
+          "actionText": "Cleanup власних активних orders/bookings та actor/resource/location; повторні GET.",
+          "expectedText": "Лише власні orders terminal, ACTIVE броней немає; users enabled=false, ресурси/локації active=false. Історичні MERGED/CANCELLED залишаються."
+        }
+      ],
+      "createdAt": "2026-11-21T07:07:05.747885",
+      "updatedAt": "2026-11-21T07:40:25.089025"
+    },
+    {
+      "id": 2309,
+      "testId": "TC-ORD-MERGE-API-004",
+      "title": "0/1 ID і повтор того самого ID відхиляються",
+      "description": "OrderMergeTest#fewerThanTwoDistinctOrdersAreRejected; docs/audits/2026-11-21/order-merge-20261121-01/report.md",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "FUNCTIONAL",
+      "preconditions": "ERP dev; власні root/orderHub-A/requester-B/point1/point2, R1/R2, два джерела й control; справжні ORDER_ADMIN/HEAD/read-only actors. Cleanup лише власних ID з GET.",
+      "testData": null,
+      "expectedResult": "Кожен із3 body повертає400; жодної мутації або phantom.",
+      "tags": "order,merge,comments,rbac,concurrency,automated,dev",
+      "author": "ai-mcp",
+      "jiraIssueKey": null,
+      "dependencies": null,
+      "automation": true,
+      "apiAutomationIds": [
+        "TC-ORD-MERGE-API-004"
+      ],
+      "uiAutomationIds": [],
+      "parameterized": false,
+      "executionStatus": "PASS",
+      "executionStatusSource": "AUTO",
+      "executionStatusAt": "2026-11-21T09:19:16",
+      "executionStatusComment": null,
+      "acceptanceCriterionId": 954,
+      "acId": "AC-03",
+      "featureDbId": 191,
+      "featureId": "REQ-ORD-MERGE",
+      "featureTitle": "Об’єднання активних замовлень",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Count guards cannot be bypassed: zero IDs, one ID and duplicate same ID. Each request must fail400 without mutation or phantom order.",
+          "expectedText": "Кожен із3 body повертає400; жодної мутації або phantom."
+        },
+        {
+          "stepOrder": 2,
+          "actionText": "Cleanup власних активних orders/bookings та actor/resource/location; повторні GET.",
+          "expectedText": "Лише власні orders terminal, ACTIVE броней немає; users enabled=false, ресурси/локації active=false. Історичні MERGED/CANCELLED залишаються."
+        }
+      ],
+      "createdAt": "2026-11-21T07:07:07.922611",
+      "updatedAt": "2026-11-21T07:40:07.323061"
+    },
+    {
+      "id": 2310,
+      "testId": "TC-ORD-MERGE-API-005",
+      "title": "Читач не обходить право прямим merge",
+      "description": "OrderMergeTest#readOnlyActorCannotMerge; docs/audits/2026-11-21/order-merge-20261121-01/report.md",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "FUNCTIONAL",
+      "preconditions": "ERP dev; власні root/orderHub-A/requester-B/point1/point2, R1/R2, два джерела й control; справжні ORDER_ADMIN/HEAD/read-only actors. Cleanup лише власних ID з GET.",
+      "testData": null,
+      "expectedResult": "GET200, merge403; усі записи й залишки незмінні.",
+      "tags": "order,merge,comments,rbac,concurrency,automated,dev",
+      "author": "ai-mcp",
+      "jiraIssueKey": null,
+      "dependencies": null,
+      "automation": true,
+      "apiAutomationIds": [
+        "TC-ORD-MERGE-API-005"
+      ],
+      "uiAutomationIds": [],
+      "parameterized": false,
+      "executionStatus": "PASS",
+      "executionStatusSource": "AUTO",
+      "executionStatusAt": "2026-11-21T09:25:20",
+      "executionStatusComment": null,
+      "acceptanceCriterionId": 952,
+      "acId": "AC-01",
+      "featureDbId": 191,
+      "featureId": "REQ-ORD-MERGE",
+      "featureTitle": "Об’єднання активних замовлень",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Fresh actor has only order.read. GET succeeds, merge direct POST denied403, all owned orders/comments/count/stock unchanged.",
+          "expectedText": "GET200, merge403; усі записи й залишки незмінні."
+        },
+        {
+          "stepOrder": 2,
+          "actionText": "Cleanup власних активних orders/bookings та actor/resource/location; повторні GET.",
+          "expectedText": "Лише власні orders terminal, ACTIVE броней немає; users enabled=false, ресурси/локації active=false. Історичні MERGED/CANCELLED залишаються."
+        }
+      ],
+      "createdAt": "2026-11-21T07:07:10.169008",
+      "updatedAt": "2026-11-21T07:40:07.368878"
+    },
+    {
+      "id": 2311,
+      "testId": "TC-ORD-MERGE-API-006",
+      "title": "Конкурентне об’єднання тих самих джерел",
+      "description": "OrderMergeTest#concurrentSameSourcesCreateOneMergedOrder; docs/audits/2026-11-21/order-merge-20261121-01/report.md",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "FUNCTIONAL",
+      "preconditions": "ERP dev; власні root/orderHub-A/requester-B/point1/point2, R1/R2, два джерела й control; справжні ORDER_ADMIN/HEAD/read-only actors. Cleanup лише власних ID з GET.",
+      "testData": null,
+      "expectedResult": "Підтверджене client overlap; один200 і другий400/409, не500; лише один новий запис, суми/коментарі/control/stock коректні.",
+      "tags": "order,merge,comments,rbac,concurrency,automated,dev",
+      "author": "ai-mcp",
+      "jiraIssueKey": null,
+      "dependencies": null,
+      "automation": true,
+      "apiAutomationIds": [
+        "TC-ORD-MERGE-API-006"
+      ],
+      "uiAutomationIds": [],
+      "parameterized": false,
+      "executionStatus": "FAIL",
+      "executionStatusSource": "AUTO",
+      "executionStatusAt": "2026-11-21T09:16:30",
+      "executionStatusComment": null,
+      "acceptanceCriterionId": 959,
+      "acId": "AC-08",
+      "featureDbId": 191,
+      "featureId": "REQ-ORD-MERGE",
+      "featureTitle": "Об’єднання активних замовлень",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Conflicting race: two real merge POSTs from same source snapshot, warmed auth/barrier/client overlap. Exactly one200 and other400/409; no500 or second merged copy. Final quantities/comments/control/stock verified.",
+          "expectedText": "Підтверджене client overlap; один200 і другий400/409, не500; лише один новий запис, суми/коментарі/control/stock коректні."
+        },
+        {
+          "stepOrder": 2,
+          "actionText": "Cleanup власних активних orders/bookings та actor/resource/location; повторні GET.",
+          "expectedText": "Лише власні orders terminal, ACTIVE броней немає; users enabled=false, ресурси/локації active=false. Історичні MERGED/CANCELLED залишаються."
+        }
+      ],
+      "createdAt": "2026-11-21T07:07:12.37489",
+      "updatedAt": "2026-11-21T07:40:07.414161"
+    },
+    {
+      "id": 2312,
+      "testId": "TC-ORD-MERGE-API-007",
+      "title": "Сумісні об’єднання різних пар не змішуються",
+      "description": "OrderMergeTest#concurrentDisjointPairsRemainIsolated; docs/audits/2026-11-21/order-merge-20261121-01/report.md",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "FUNCTIONAL",
+      "preconditions": "ERP dev; власні root/orderHub-A/requester-B/point1/point2, R1/R2, два джерела й control; справжні ORDER_ADMIN/HEAD/read-only actors. Cleanup лише власних ID з GET.",
+      "testData": null,
+      "expectedResult": "Client overlap, обидва200, різні new IDs, R1=4/R2=7.5 та друга пара R1=17; +2 записи, контроль і stock незмінні.",
+      "tags": "order,merge,comments,rbac,concurrency,automated,dev",
+      "author": "ai-mcp",
+      "jiraIssueKey": null,
+      "dependencies": null,
+      "automation": true,
+      "apiAutomationIds": [
+        "TC-ORD-MERGE-API-007"
+      ],
+      "uiAutomationIds": [],
+      "parameterized": false,
+      "executionStatus": "PASS",
+      "executionStatusSource": "AUTO",
+      "executionStatusAt": "2026-11-21T09:23:02",
+      "executionStatusComment": null,
+      "acceptanceCriterionId": 959,
+      "acId": "AC-08",
+      "featureDbId": 191,
+      "featureId": "REQ-ORD-MERGE",
+      "featureTitle": "Об’єднання активних замовлень",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Compatible race: disjoint pairs of own orders merge at once. Both200 with distinct new IDs, no mixed resources/quantities, sources terminal, exactly2 new records, unchanged stock/control.",
+          "expectedText": "Client overlap, обидва200, різні new IDs, R1=4/R2=7.5 та друга пара R1=17; +2 записи, контроль і stock незмінні."
+        },
+        {
+          "stepOrder": 2,
+          "actionText": "Cleanup власних активних orders/bookings та actor/resource/location; повторні GET.",
+          "expectedText": "Лише власні orders terminal, ACTIVE броней немає; users enabled=false, ресурси/локації active=false. Історичні MERGED/CANCELLED залишаються."
+        }
+      ],
+      "createdAt": "2026-11-21T07:07:14.632057",
+      "updatedAt": "2026-11-21T07:40:16.41758"
+    },
+    {
+      "id": 2313,
+      "testId": "TC-ORD-MERGE-API-008",
+      "title": "Різні точки одного замовника не об’єднуються",
+      "description": "OrderMergeTest#differentDestinationsAreRejectedAtomically; docs/audits/2026-11-21/order-merge-20261121-01/report.md",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "FUNCTIONAL",
+      "preconditions": "ERP dev; власні root/orderHub-A/requester-B/point1/point2, R1/R2, два джерела й control; справжні ORDER_ADMIN/HEAD/read-only actors. Cleanup лише власних ID з GET.",
+      "testData": null,
+      "expectedResult": "HTTP400; джерела/коментарі/count/stock без змін.",
+      "tags": "order,merge,comments,rbac,concurrency,automated,dev",
+      "author": "ai-mcp",
+      "jiraIssueKey": null,
+      "dependencies": null,
+      "automation": true,
+      "apiAutomationIds": [
+        "TC-ORD-MERGE-API-008"
+      ],
+      "uiAutomationIds": [],
+      "parameterized": false,
+      "executionStatus": "PASS",
+      "executionStatusSource": "AUTO",
+      "executionStatusAt": "2026-11-21T09:16:54",
+      "executionStatusComment": null,
+      "acceptanceCriterionId": 955,
+      "acId": "AC-04",
+      "featureDbId": 191,
+      "featureId": "REQ-ORD-MERGE",
+      "featureTitle": "Об’єднання активних замовлень",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Same requester but two different owned destination fly points: server400, no orders/comments/count/stock changes. One-point constraint independent of requester check.",
+          "expectedText": "HTTP400; джерела/коментарі/count/stock без змін."
+        },
+        {
+          "stepOrder": 2,
+          "actionText": "Cleanup власних активних orders/bookings та actor/resource/location; повторні GET.",
+          "expectedText": "Лише власні orders terminal, ACTIVE броней немає; users enabled=false, ресурси/локації active=false. Історичні MERGED/CANCELLED залишаються."
+        }
+      ],
+      "createdAt": "2026-11-21T07:07:16.82871",
+      "updatedAt": "2026-11-21T07:40:07.506238"
+    },
+    {
+      "id": 2314,
+      "testId": "TC-ORD-MERGE-API-009",
+      "title": "Замовлення В роботі також об’єднуються",
+      "description": "OrderMergeTest#inProgressOrdersCanBeMerged; docs/audits/2026-11-21/order-merge-20261121-01/report.md",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "FUNCTIONAL",
+      "preconditions": "ERP dev; власні root/orderHub-A/requester-B/point1/point2, R1/R2, два джерела й control; справжні ORDER_ADMIN/HEAD/read-only actors. Cleanup лише власних ID з GET.",
+      "testData": null,
+      "expectedResult": "Після штатного take-to-work обох, merge200 з точними сумами/коментарями та ізоляцією. NEW-only400 є дефектом за уточненням користувача.",
+      "tags": "order,merge,comments,rbac,concurrency,automated,dev",
+      "author": "ai-mcp",
+      "jiraIssueKey": null,
+      "dependencies": null,
+      "automation": true,
+      "apiAutomationIds": [
+        "TC-ORD-MERGE-API-009"
+      ],
+      "uiAutomationIds": [],
+      "parameterized": false,
+      "executionStatus": "FAIL",
+      "executionStatusSource": "AUTO",
+      "executionStatusAt": "2026-11-21T09:22:50",
+      "executionStatusComment": null,
+      "acceptanceCriterionId": 953,
+      "acId": "AC-02",
+      "featureDbId": 191,
+      "featureId": "REQ-ORD-MERGE",
+      "featureTitle": "Об’єднання активних замовлень",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Explicit user clarification: all unclosed states are mergeable, including IN_PROGRESS. Take both orders to work, then same real merge body expected200; do not change expected to deployed NEW-only validation.",
+          "expectedText": "Після штатного take-to-work обох, merge200 з точними сумами/коментарями та ізоляцією. NEW-only400 є дефектом за уточненням користувача."
+        },
+        {
+          "stepOrder": 2,
+          "actionText": "Cleanup власних активних orders/bookings та actor/resource/location; повторні GET.",
+          "expectedText": "Лише власні orders terminal, ACTIVE броней немає; users enabled=false, ресурси/локації active=false. Історичні MERGED/CANCELLED залишаються."
+        }
+      ],
+      "createdAt": "2026-11-21T07:07:18.975748",
+      "updatedAt": "2026-11-21T07:40:07.550178"
+    },
+    {
+      "id": 2315,
+      "testId": "TC-ORD-MERGE-API-010",
+      "title": "Готово до доставки також об’єднується",
+      "description": "OrderMergeTest#readyOrdersCanBeMerged; docs/audits/2026-11-21/order-merge-20261121-01/report.md",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "FUNCTIONAL",
+      "preconditions": "ERP dev; власні root/orderHub-A/requester-B/point1/point2, R1/R2, два джерела й control; справжні ORDER_ADMIN/HEAD/read-only actors. Cleanup лише власних ID з GET.",
+      "testData": null,
+      "expectedResult": "READY через штатні gathering/booking/ready; merge200, точні ресурси/коментарі, фізичний залишок і control незмінні.",
+      "tags": "order,merge,comments,rbac,concurrency,automated,dev",
+      "author": "ai-mcp",
+      "jiraIssueKey": null,
+      "dependencies": null,
+      "automation": true,
+      "apiAutomationIds": [
+        "TC-ORD-MERGE-API-010"
+      ],
+      "uiAutomationIds": [],
+      "parameterized": false,
+      "executionStatus": "FAIL",
+      "executionStatusSource": "AUTO",
+      "executionStatusAt": "2026-11-21T09:26:41",
+      "executionStatusComment": null,
+      "acceptanceCriterionId": 953,
+      "acId": "AC-02",
+      "featureDbId": 191,
+      "featureId": "REQ-ORD-MERGE",
+      "featureTitle": "Об’єднання активних замовлень",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Explicit clarification includes READY_TO_DELIVER. Arrange via real take-work/gathering/book/ready on owned locations, merge expected200; exact on-hand stock/control preserved. No fake state injection.",
+          "expectedText": "READY через штатні gathering/booking/ready; merge200, точні ресурси/коментарі, фізичний залишок і control незмінні."
+        },
+        {
+          "stepOrder": 2,
+          "actionText": "Cleanup власних активних orders/bookings та actor/resource/location; повторні GET.",
+          "expectedText": "Лише власні orders terminal, ACTIVE броней немає; users enabled=false, ресурси/локації active=false. Історичні MERGED/CANCELLED залишаються."
+        }
+      ],
+      "createdAt": "2026-11-21T07:07:21.120272",
+      "updatedAt": "2026-11-21T07:40:07.602551"
+    },
+    {
+      "id": 2316,
+      "testId": "TC-ORD-MERGE-UI-001",
+      "title": "Чекбокси зліва, поріг0/1/2 та точна підказка",
+      "description": "OrderMergeTest#selectionThresholdTooltipAndHelp; docs/audits/2026-11-21/order-merge-20261121-01/report.md",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "UI",
+      "preconditions": "ERP dev; власні root/orderHub-A/requester-B/point1/point2, R1/R2, два джерела й control; справжні ORDER_ADMIN/HEAD/read-only actors. Cleanup лише власних ID з GET.",
+      "testData": null,
+      "expectedResult": "Disabled0/1, точний hover tooltip; enabled2; deselect знову disabled. Довідка відкривається і має короткі кроки про одну локацію та коментарі.",
+      "tags": "order,merge,comments,rbac,concurrency,automated,dev",
+      "author": "ai-mcp",
+      "jiraIssueKey": null,
+      "dependencies": null,
+      "automation": true,
+      "apiAutomationIds": [],
+      "uiAutomationIds": [
+        "TC-ORD-MERGE-UI-001"
+      ],
+      "parameterized": false,
+      "executionStatus": "PASS",
+      "executionStatusSource": "AUTO",
+      "executionStatusAt": "2026-11-21T09:35:16",
+      "executionStatusComment": null,
+      "acceptanceCriterionId": 954,
+      "acId": "AC-03",
+      "featureDbId": 191,
+      "featureId": "REQ-ORD-MERGE",
+      "featureTitle": "Об’єднання активних замовлень",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Actual UI: left checkbox; disabled at0/1, exact hover tooltip, enabled at2, disabled after deselection; help accessed by user and concise merge steps mention same location, comments. No API substitutes for UI assertions.",
+          "expectedText": "Disabled0/1, точний hover tooltip; enabled2; deselect знову disabled. Довідка відкривається і має короткі кроки про одну локацію та коментарі."
+        },
+        {
+          "stepOrder": 2,
+          "actionText": "Cleanup власних активних orders/bookings та actor/resource/location; повторні GET.",
+          "expectedText": "Лише власні orders terminal, ACTIVE броней немає; users enabled=false, ресурси/локації active=false. Історичні MERGED/CANCELLED залишаються."
+        }
+      ],
+      "createdAt": "2026-11-21T07:07:23.33597",
+      "updatedAt": "2026-11-21T07:40:33.648058"
+    },
+    {
+      "id": 2317,
+      "testId": "TC-ORD-MERGE-UI-002",
+      "title": "UI об’єднання переносить коментарі та суми",
+      "description": "OrderMergeTest#uiMergePersistsCommentsAndQuantities; docs/audits/2026-11-21/order-merge-20261121-01/report.md",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "UI",
+      "preconditions": "ERP dev; власні root/orderHub-A/requester-B/point1/point2, R1/R2, два джерела й control; справжні ORDER_ADMIN/HEAD/read-only actors. Cleanup лише власних ID з GET.",
+      "testData": null,
+      "expectedResult": "Фактичний POST storageId/orderIds,200; GET і UI re-open підтверджують нове замовлення, коментарі, суми й ізоляцію.",
+      "tags": "order,merge,comments,rbac,concurrency,automated,dev",
+      "author": "ai-mcp",
+      "jiraIssueKey": null,
+      "dependencies": null,
+      "automation": true,
+      "apiAutomationIds": [],
+      "uiAutomationIds": [
+        "TC-ORD-MERGE-UI-002"
+      ],
+      "parameterized": false,
+      "executionStatus": "PASS",
+      "executionStatusSource": "AUTO",
+      "executionStatusAt": "2026-11-21T09:33:00",
+      "executionStatusComment": null,
+      "acceptanceCriterionId": 957,
+      "acId": "AC-06",
+      "featureDbId": 191,
+      "featureId": "REQ-ORD-MERGE",
+      "featureTitle": "Об’єднання активних замовлень",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "UI selects same requester/point sources, confirms, observes real POST with storageId/orderIds, opens merged details, comments visible. GET and re-open verify exact persisted sums/comments and isolation.",
+          "expectedText": "Фактичний POST storageId/orderIds,200; GET і UI re-open підтверджують нове замовлення, коментарі, суми й ізоляцію."
+        },
+        {
+          "stepOrder": 2,
+          "actionText": "Cleanup власних активних orders/bookings та actor/resource/location; повторні GET.",
+          "expectedText": "Лише власні orders terminal, ACTIVE броней немає; users enabled=false, ресурси/локації active=false. Історичні MERGED/CANCELLED залишаються."
+        }
+      ],
+      "createdAt": "2026-11-21T07:07:25.501875",
+      "updatedAt": "2026-11-21T07:40:07.686586"
+    },
+    {
+      "id": 2318,
+      "testId": "TC-ORD-MERGE-UI-003",
+      "title": "UI показує помилку різних замовників",
+      "description": "OrderMergeTest#uiDifferentRequestersShowErrorWithoutMutation; docs/audits/2026-11-21/order-merge-20261121-01/report.md",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "UI",
+      "preconditions": "ERP dev; власні root/orderHub-A/requester-B/point1/point2, R1/R2, два джерела й control; справжні ORDER_ADMIN/HEAD/read-only actors. Cleanup лише власних ID з GET.",
+      "testData": null,
+      "expectedResult": "Зрозуміла помилка після click, merge POST відсутній; всі записи/коментарі/stock незмінні.",
+      "tags": "order,merge,comments,rbac,concurrency,automated,dev",
+      "author": "ai-mcp",
+      "jiraIssueKey": null,
+      "dependencies": null,
+      "automation": true,
+      "apiAutomationIds": [],
+      "uiAutomationIds": [
+        "TC-ORD-MERGE-UI-003"
+      ],
+      "parameterized": false,
+      "executionStatus": "PASS",
+      "executionStatusSource": "AUTO",
+      "executionStatusAt": "2026-11-21T09:30:38",
+      "executionStatusComment": null,
+      "acceptanceCriterionId": 955,
+      "acId": "AC-04",
+      "featureDbId": 191,
+      "featureId": "REQ-ORD-MERGE",
+      "featureTitle": "Об’єднання активних замовлень",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Select different requester rows in all-locations UI. Click merge displays understandable error, never sends merge POST and leaves all records/stock unchanged.",
+          "expectedText": "Зрозуміла помилка після click, merge POST відсутній; всі записи/коментарі/stock незмінні."
+        },
+        {
+          "stepOrder": 2,
+          "actionText": "Cleanup власних активних orders/bookings та actor/resource/location; повторні GET.",
+          "expectedText": "Лише власні orders terminal, ACTIVE броней немає; users enabled=false, ресурси/локації active=false. Історичні MERGED/CANCELLED залишаються."
+        }
+      ],
+      "createdAt": "2026-11-21T07:07:27.64923",
+      "updatedAt": "2026-11-21T07:40:07.7298"
+    },
+    {
+      "id": 2319,
+      "testId": "TC-ORD-MERGE-UI-004",
+      "title": "Керівник orderHub бачить керування об’єднанням",
+      "description": "OrderMergeTest#handlerHeadSeesMergeControls; docs/audits/2026-11-21/order-merge-20261121-01/report.md",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "UI",
+      "preconditions": "ERP dev; власні root/orderHub-A/requester-B/point1/point2, R1/R2, два джерела й control; справжні ORDER_ADMIN/HEAD/read-only actors. Cleanup лише власних ID з GET.",
+      "testData": null,
+      "expectedResult": "У реальній HEAD сесії видно CTA і чекбокси джерел; при2 виборі кнопка enabled без order-admin grants.",
+      "tags": "order,merge,comments,rbac,concurrency,automated,dev",
+      "author": "ai-mcp",
+      "jiraIssueKey": null,
+      "dependencies": null,
+      "automation": true,
+      "apiAutomationIds": [],
+      "uiAutomationIds": [
+        "TC-ORD-MERGE-UI-004"
+      ],
+      "parameterized": false,
+      "executionStatus": "FAIL",
+      "executionStatusSource": "AUTO",
+      "executionStatusAt": "2026-11-21T09:21:00",
+      "executionStatusComment": null,
+      "acceptanceCriterionId": 952,
+      "acId": "AC-01",
+      "featureDbId": 191,
+      "featureId": "REQ-ORD-MERGE",
+      "featureTitle": "Об’єднання активних замовлень",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Location head on own ORDER_HUB A, actual UI role/session. Must see merge CTA and source checkboxes without order-admin role; expected availability per requirement even if current UI hides it.",
+          "expectedText": "У реальній HEAD сесії видно CTA і чекбокси джерел; при2 виборі кнопка enabled без order-admin grants."
+        },
+        {
+          "stepOrder": 2,
+          "actionText": "Cleanup власних активних orders/bookings та actor/resource/location; повторні GET.",
+          "expectedText": "Лише власні orders terminal, ACTIVE броней немає; users enabled=false, ресурси/локації active=false. Історичні MERGED/CANCELLED залишаються."
+        }
+      ],
+      "createdAt": "2026-11-21T07:07:29.759472",
+      "updatedAt": "2026-11-21T07:40:07.772097"
+    },
+    {
+      "id": 2320,
+      "testId": "TC-ORD-MERGE-UI-005",
+      "title": "Рядки В роботі мають чекбокси",
+      "description": "OrderMergeTest#inProgressRowsRemainSelectable; docs/audits/2026-11-21/order-merge-20261121-01/report.md",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "UI",
+      "preconditions": "ERP dev; власні root/orderHub-A/requester-B/point1/point2, R1/R2, два джерела й control; справжні ORDER_ADMIN/HEAD/read-only actors. Cleanup лише власних ID з GET.",
+      "testData": null,
+      "expectedResult": "Два IN_PROGRESS рядки selectable зліва; вибір2 вмикає merge; немає мутації даних.",
+      "tags": "order,merge,comments,rbac,concurrency,automated,dev",
+      "author": "ai-mcp",
+      "jiraIssueKey": null,
+      "dependencies": null,
+      "automation": true,
+      "apiAutomationIds": [],
+      "uiAutomationIds": [
+        "TC-ORD-MERGE-UI-005"
+      ],
+      "parameterized": false,
+      "executionStatus": "FAIL",
+      "executionStatusSource": "AUTO",
+      "executionStatusAt": "2026-11-21T09:23:49",
+      "executionStatusComment": null,
+      "acceptanceCriterionId": 953,
+      "acId": "AC-02",
+      "featureDbId": 191,
+      "featureId": "REQ-ORD-MERGE",
+      "featureTitle": "Об’єднання активних замовлень",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "User clarified active includes IN_PROGRESS. Actual order-admin journal must expose left checkboxes for both in-work orders and enable merge at2. Expected visible, not NEW-only observed implementation.",
+          "expectedText": "Два IN_PROGRESS рядки selectable зліва; вибір2 вмикає merge; немає мутації даних."
+        },
+        {
+          "stepOrder": 2,
+          "actionText": "Cleanup власних активних orders/bookings та actor/resource/location; повторні GET.",
+          "expectedText": "Лише власні orders terminal, ACTIVE броней немає; users enabled=false, ресурси/локації active=false. Історичні MERGED/CANCELLED залишаються."
+        }
+      ],
+      "createdAt": "2026-11-21T07:07:31.875159",
+      "updatedAt": "2026-11-21T07:40:07.818904"
+    },
+    {
+      "id": 2321,
+      "testId": "TC-ORD-MERGE-UI-006",
+      "title": "Рядки Готово до доставки мають чекбокси",
+      "description": "OrderMergeTest#readyRowsRemainSelectable; docs/audits/2026-11-21/order-merge-20261121-01/report.md",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "UI",
+      "preconditions": "ERP dev; власні root/orderHub-A/requester-B/point1/point2, R1/R2, два джерела й control; справжні ORDER_ADMIN/HEAD/read-only actors. Cleanup лише власних ID з GET.",
+      "testData": null,
+      "expectedResult": "Два READY_TO_DELIVER рядки selectable, кнопка enabled після2; залишки й контроль незмінні.",
+      "tags": "order,merge,comments,rbac,concurrency,automated,dev",
+      "author": "ai-mcp",
+      "jiraIssueKey": null,
+      "dependencies": null,
+      "automation": true,
+      "apiAutomationIds": [],
+      "uiAutomationIds": [
+        "TC-ORD-MERGE-UI-006"
+      ],
+      "parameterized": false,
+      "executionStatus": "FAIL",
+      "executionStatusSource": "AUTO",
+      "executionStatusAt": "2026-11-21T09:28:03",
+      "executionStatusComment": null,
+      "acceptanceCriterionId": 953,
+      "acId": "AC-02",
+      "featureDbId": 191,
+      "featureId": "REQ-ORD-MERGE",
+      "featureTitle": "Об’єднання активних замовлень",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Actual READY_TO_DELIVER rows prepared with own booking/location; both remain active per user clarification and must expose left checkboxes. Expected selectable even if current deployment only allows NEW.",
+          "expectedText": "Два READY_TO_DELIVER рядки selectable, кнопка enabled після2; залишки й контроль незмінні."
+        },
+        {
+          "stepOrder": 2,
+          "actionText": "Cleanup власних активних orders/bookings та actor/resource/location; повторні GET.",
+          "expectedText": "Лише власні orders terminal, ACTIVE броней немає; users enabled=false, ресурси/локації active=false. Історичні MERGED/CANCELLED залишаються."
+        }
+      ],
+      "createdAt": "2026-11-21T07:07:33.996851",
+      "updatedAt": "2026-11-21T07:40:07.867701"
+    },
+    {
+      "id": 2322,
+      "testId": "TC-ORD-MERGE-UI-007",
+      "title": "Довідка не виключає дозволеного керівника локації",
+      "description": "OrderMergeTest#helpDoesNotExcludeAuthorizedHandlerHead; docs/audits/2026-11-21/order-merge-20261121-01/report.md",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "UI",
+      "preconditions": "ERP dev; власні root/orderHub-A/requester-B/point1/point2, R1/R2, два джерела й control; справжні ORDER_ADMIN/HEAD/read-only actors. Cleanup лише власних ID з GET.",
+      "testData": null,
+      "expectedResult": "Доступна довідка не стверджує, що керування включно з об’єднанням бачить лише адміністратор замовлень.",
+      "tags": "order,merge,comments,rbac,concurrency,automated,dev",
+      "author": "ai-mcp",
+      "jiraIssueKey": null,
+      "dependencies": null,
+      "automation": true,
+      "apiAutomationIds": [],
+      "uiAutomationIds": [
+        "TC-ORD-MERGE-UI-007"
+      ],
+      "parameterized": false,
+      "executionStatus": "FAIL",
+      "executionStatusSource": "AUTO",
+      "executionStatusAt": "2026-11-21T09:22:16",
+      "executionStatusComment": null,
+      "acceptanceCriterionId": 958,
+      "acId": "AC-07",
+      "featureDbId": 191,
+      "featureId": "REQ-ORD-MERGE",
+      "featureTitle": "Об’єднання активних замовлень",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "User help must agree with authorized handler-head role and all active states. A claim that order controls including merge are available only to order admin contradicts the requested second role.",
+          "expectedText": "Доступна довідка не стверджує, що керування включно з об’єднанням бачить лише адміністратор замовлень."
+        },
+        {
+          "stepOrder": 2,
+          "actionText": "Cleanup власних активних orders/bookings та actor/resource/location; повторні GET.",
+          "expectedText": "Лише власні orders terminal, ACTIVE броней немає; users enabled=false, ресурси/локації active=false. Історичні MERGED/CANCELLED залишаються."
+        }
+      ],
+      "createdAt": "2026-11-21T07:07:36.120043",
+      "updatedAt": "2026-11-21T07:40:07.92131"
+    }
+  ],
+  "runs": [
+    {
+      "id": 413,
+      "name": "AUTO Об’єднання замовлень — order-merge-dev-20261121-02",
+      "status": "COMPLETED",
+      "environment": "dev",
+      "version": null,
+      "assignee": "autotest",
+      "testPlanId": 93,
+      "testPlanName": "AUTO TP REQ-ORD-MERGE",
+      "startedAt": "2026-11-21T07:39:49.14769",
+      "completedAt": "2026-11-21T07:39:49.853275",
+      "createdAt": "2026-11-21T07:39:49.147895",
+      "items": [
+        {
+          "id": 22137,
+          "testId": "TC-ORD-MERGE-API-001",
+          "title": "Адміністратор об’єднує кількості й коментарі без повторного споживання",
+          "status": "SKIPPED",
+          "actualResult": null,
+          "comment": null,
+          "defectId": null,
+          "automationTestId": "TC-ORD-MERGE-API-001",
+          "executedAt": "2026-11-21T09:07:16"
+        },
+        {
+          "id": 22138,
+          "testId": "TC-ORD-MERGE-API-002",
+          "title": "Керівник локації-обробника може об’єднувати",
+          "status": "SKIPPED",
+          "actualResult": null,
+          "comment": null,
+          "defectId": null,
+          "automationTestId": "TC-ORD-MERGE-API-002",
+          "executedAt": "2026-11-21T09:07:25"
+        },
+        {
+          "id": 22139,
+          "testId": "TC-ORD-MERGE-API-003",
+          "title": "Різні замовники не об’єднуються через API",
+          "status": "SKIPPED",
+          "actualResult": null,
+          "comment": null,
+          "defectId": null,
+          "automationTestId": "TC-ORD-MERGE-API-003",
+          "executedAt": "2026-11-21T09:07:22"
+        },
+        {
+          "id": 22140,
+          "testId": "TC-ORD-MERGE-API-004",
+          "title": "0/1 ID і повтор того самого ID відхиляються",
+          "status": "SKIPPED",
+          "actualResult": null,
+          "comment": null,
+          "defectId": null,
+          "automationTestId": "TC-ORD-MERGE-API-004",
+          "executedAt": "2026-11-21T09:07:23"
+        },
+        {
+          "id": 22141,
+          "testId": "TC-ORD-MERGE-API-005",
+          "title": "Читач не обходить право прямим merge",
+          "status": "SKIPPED",
+          "actualResult": null,
+          "comment": null,
+          "defectId": null,
+          "automationTestId": "TC-ORD-MERGE-API-005",
+          "executedAt": "2026-11-21T09:07:29"
+        },
+        {
+          "id": 22142,
+          "testId": "TC-ORD-MERGE-API-006",
+          "title": "Конкурентне об’єднання тих самих джерел",
+          "status": "SKIPPED",
+          "actualResult": null,
+          "comment": null,
+          "defectId": null,
+          "automationTestId": "TC-ORD-MERGE-API-006",
+          "executedAt": "2026-11-21T09:07:19"
+        },
+        {
+          "id": 22143,
+          "testId": "TC-ORD-MERGE-API-007",
+          "title": "Сумісні об’єднання різних пар не змішуються",
+          "status": "SKIPPED",
+          "actualResult": null,
+          "comment": null,
+          "defectId": null,
+          "automationTestId": "TC-ORD-MERGE-API-007",
+          "executedAt": "2026-11-21T09:07:18"
+        },
+        {
+          "id": 22144,
+          "testId": "TC-ORD-MERGE-API-008",
+          "title": "Різні точки одного замовника не об’єднуються",
+          "status": "SKIPPED",
+          "actualResult": null,
+          "comment": null,
+          "defectId": null,
+          "automationTestId": "TC-ORD-MERGE-API-008",
+          "executedAt": "2026-11-21T09:07:21"
+        },
+        {
+          "id": 22145,
+          "testId": "TC-ORD-MERGE-API-009",
+          "title": "Замовлення В роботі також об’єднуються",
+          "status": "SKIPPED",
+          "actualResult": null,
+          "comment": null,
+          "defectId": null,
+          "automationTestId": "TC-ORD-MERGE-API-009",
+          "executedAt": "2026-11-21T09:07:27"
+        },
+        {
+          "id": 22146,
+          "testId": "TC-ORD-MERGE-API-010",
+          "title": "Готово до доставки також об’єднується",
+          "status": "SKIPPED",
+          "actualResult": null,
+          "comment": null,
+          "defectId": null,
+          "automationTestId": "TC-ORD-MERGE-API-010",
+          "executedAt": "2026-11-21T09:07:30"
+        },
+        {
+          "id": 22147,
+          "testId": "TC-ORD-MERGE-UI-001",
+          "title": "Чекбокси зліва, поріг0/1/2 та точна підказка",
+          "status": "SKIPPED",
+          "actualResult": null,
+          "comment": null,
+          "defectId": null,
+          "automationTestId": "TC-ORD-MERGE-UI-001",
+          "executedAt": "2026-11-21T09:07:32"
+        },
+        {
+          "id": 22148,
+          "testId": "TC-ORD-MERGE-UI-002",
+          "title": "UI об’єднання переносить коментарі та суми",
+          "status": "SKIPPED",
+          "actualResult": null,
+          "comment": null,
+          "defectId": null,
+          "automationTestId": "TC-ORD-MERGE-UI-002",
+          "executedAt": "2026-11-21T09:07:34"
+        },
+        {
+          "id": 22149,
+          "testId": "TC-ORD-MERGE-UI-003",
+          "title": "UI показує помилку різних замовників",
+          "status": "SKIPPED",
+          "actualResult": null,
+          "comment": null,
+          "defectId": null,
+          "automationTestId": "TC-ORD-MERGE-UI-003",
+          "executedAt": "2026-11-21T09:07:33"
+        },
+        {
+          "id": 22150,
+          "testId": "TC-ORD-MERGE-UI-004",
+          "title": "Керівник orderHub бачить керування об’єднанням",
+          "status": "SKIPPED",
+          "actualResult": null,
+          "comment": null,
+          "defectId": null,
+          "automationTestId": "TC-ORD-MERGE-UI-004",
+          "executedAt": "2026-11-21T09:07:24"
+        },
+        {
+          "id": 22151,
+          "testId": "TC-ORD-MERGE-UI-005",
+          "title": "Рядки В роботі мають чекбокси",
+          "status": "SKIPPED",
+          "actualResult": null,
+          "comment": null,
+          "defectId": null,
+          "automationTestId": "TC-ORD-MERGE-UI-005",
+          "executedAt": "2026-11-21T09:07:28"
+        },
+        {
+          "id": 22152,
+          "testId": "TC-ORD-MERGE-UI-006",
+          "title": "Рядки Готово до доставки мають чекбокси",
+          "status": "SKIPPED",
+          "actualResult": null,
+          "comment": null,
+          "defectId": null,
+          "automationTestId": "TC-ORD-MERGE-UI-006",
+          "executedAt": "2026-11-21T09:07:31"
+        },
+        {
+          "id": 22153,
+          "testId": "TC-ORD-MERGE-UI-007",
+          "title": "Довідка не виключає дозволеного керівника локації",
+          "status": "SKIPPED",
+          "actualResult": null,
+          "comment": null,
+          "defectId": null,
+          "automationTestId": "TC-ORD-MERGE-UI-007",
+          "executedAt": "2026-11-21T09:07:26"
+        }
+      ]
+    },
+    {
+      "id": 414,
+      "name": "AUTO Об’єднання замовлень — order-merge-dev-20261121-03",
+      "status": "COMPLETED",
+      "environment": "dev",
+      "version": null,
+      "assignee": "autotest",
+      "testPlanId": 93,
+      "testPlanName": "AUTO TP REQ-ORD-MERGE",
+      "startedAt": "2026-11-21T07:39:58.191167",
+      "completedAt": "2026-11-21T07:39:58.73211",
+      "createdAt": "2026-11-21T07:39:58.191369",
+      "items": [
+        {
+          "id": 22154,
+          "testId": "TC-ORD-MERGE-API-001",
+          "title": "Адміністратор об’єднує кількості й коментарі без повторного споживання",
+          "status": "SKIPPED",
+          "actualResult": null,
+          "comment": null,
+          "defectId": null,
+          "automationTestId": "TC-ORD-MERGE-API-001",
+          "executedAt": "2026-11-21T09:11:23"
+        },
+        {
+          "id": 22155,
+          "testId": "TC-ORD-MERGE-API-002",
+          "title": "Керівник локації-обробника може об’єднувати",
+          "status": "SKIPPED",
+          "actualResult": null,
+          "comment": null,
+          "defectId": null,
+          "automationTestId": "TC-ORD-MERGE-API-002",
+          "executedAt": "2026-11-21T09:11:28"
+        },
+        {
+          "id": 22156,
+          "testId": "TC-ORD-MERGE-API-003",
+          "title": "Різні замовники не об’єднуються через API",
+          "status": "SKIPPED",
+          "actualResult": null,
+          "comment": null,
+          "defectId": null,
+          "automationTestId": "TC-ORD-MERGE-API-003",
+          "executedAt": "2026-11-21T09:11:26"
+        },
+        {
+          "id": 22157,
+          "testId": "TC-ORD-MERGE-API-004",
+          "title": "0/1 ID і повтор того самого ID відхиляються",
+          "status": "SKIPPED",
+          "actualResult": null,
+          "comment": null,
+          "defectId": null,
+          "automationTestId": "TC-ORD-MERGE-API-004",
+          "executedAt": "2026-11-21T09:11:26"
+        },
+        {
+          "id": 22158,
+          "testId": "TC-ORD-MERGE-API-005",
+          "title": "Читач не обходить право прямим merge",
+          "status": "SKIPPED",
+          "actualResult": null,
+          "comment": null,
+          "defectId": null,
+          "automationTestId": "TC-ORD-MERGE-API-005",
+          "executedAt": "2026-11-21T09:11:30"
+        },
+        {
+          "id": 22159,
+          "testId": "TC-ORD-MERGE-API-006",
+          "title": "Конкурентне об’єднання тих самих джерел",
+          "status": "SKIPPED",
+          "actualResult": null,
+          "comment": null,
+          "defectId": null,
+          "automationTestId": "TC-ORD-MERGE-API-006",
+          "executedAt": "2026-11-21T09:11:25"
+        },
+        {
+          "id": 22160,
+          "testId": "TC-ORD-MERGE-API-007",
+          "title": "Сумісні об’єднання різних пар не змішуються",
+          "status": "SKIPPED",
+          "actualResult": null,
+          "comment": null,
+          "defectId": null,
+          "automationTestId": "TC-ORD-MERGE-API-007",
+          "executedAt": "2026-11-21T09:11:24"
+        },
+        {
+          "id": 22161,
+          "testId": "TC-ORD-MERGE-API-008",
+          "title": "Різні точки одного замовника не об’єднуються",
+          "status": "SKIPPED",
+          "actualResult": null,
+          "comment": null,
+          "defectId": null,
+          "automationTestId": "TC-ORD-MERGE-API-008",
+          "executedAt": "2026-11-21T09:11:25"
+        },
+        {
+          "id": 22162,
+          "testId": "TC-ORD-MERGE-API-009",
+          "title": "Замовлення В роботі також об’єднуються",
+          "status": "SKIPPED",
+          "actualResult": null,
+          "comment": null,
+          "defectId": null,
+          "automationTestId": "TC-ORD-MERGE-API-009",
+          "executedAt": "2026-11-21T09:11:29"
+        },
+        {
+          "id": 22163,
+          "testId": "TC-ORD-MERGE-API-010",
+          "title": "Готово до доставки також об’єднується",
+          "status": "SKIPPED",
+          "actualResult": null,
+          "comment": null,
+          "defectId": null,
+          "automationTestId": "TC-ORD-MERGE-API-010",
+          "executedAt": "2026-11-21T09:11:31"
+        },
+        {
+          "id": 22164,
+          "testId": "TC-ORD-MERGE-UI-001",
+          "title": "Чекбокси зліва, поріг0/1/2 та точна підказка",
+          "status": "SKIPPED",
+          "actualResult": null,
+          "comment": null,
+          "defectId": null,
+          "automationTestId": "TC-ORD-MERGE-UI-001",
+          "executedAt": "2026-11-21T09:11:32"
+        },
+        {
+          "id": 22165,
+          "testId": "TC-ORD-MERGE-UI-002",
+          "title": "UI об’єднання переносить коментарі та суми",
+          "status": "SKIPPED",
+          "actualResult": null,
+          "comment": null,
+          "defectId": null,
+          "automationTestId": "TC-ORD-MERGE-UI-002",
+          "executedAt": "2026-11-21T09:11:33"
+        },
+        {
+          "id": 22166,
+          "testId": "TC-ORD-MERGE-UI-003",
+          "title": "UI показує помилку різних замовників",
+          "status": "SKIPPED",
+          "actualResult": null,
+          "comment": null,
+          "defectId": null,
+          "automationTestId": "TC-ORD-MERGE-UI-003",
+          "executedAt": "2026-11-21T09:11:32"
+        },
+        {
+          "id": 22167,
+          "testId": "TC-ORD-MERGE-UI-004",
+          "title": "Керівник orderHub бачить керування об’єднанням",
+          "status": "SKIPPED",
+          "actualResult": null,
+          "comment": null,
+          "defectId": null,
+          "automationTestId": "TC-ORD-MERGE-UI-004",
+          "executedAt": "2026-11-21T09:11:27"
+        },
+        {
+          "id": 22168,
+          "testId": "TC-ORD-MERGE-UI-005",
+          "title": "Рядки В роботі мають чекбокси",
+          "status": "SKIPPED",
+          "actualResult": null,
+          "comment": null,
+          "defectId": null,
+          "automationTestId": "TC-ORD-MERGE-UI-005",
+          "executedAt": "2026-11-21T09:11:29"
+        },
+        {
+          "id": 22169,
+          "testId": "TC-ORD-MERGE-UI-006",
+          "title": "Рядки Готово до доставки мають чекбокси",
+          "status": "SKIPPED",
+          "actualResult": null,
+          "comment": null,
+          "defectId": null,
+          "automationTestId": "TC-ORD-MERGE-UI-006",
+          "executedAt": "2026-11-21T09:11:31"
+        },
+        {
+          "id": 22170,
+          "testId": "TC-ORD-MERGE-UI-007",
+          "title": "Довідка не виключає дозволеного керівника локації",
+          "status": "SKIPPED",
+          "actualResult": null,
+          "comment": null,
+          "defectId": null,
+          "automationTestId": "TC-ORD-MERGE-UI-007",
+          "executedAt": "2026-11-21T09:11:28"
+        }
+      ]
+    },
+    {
+      "id": 415,
+      "name": "AUTO Об’єднання замовлень — order-merge-dev-20261121-04",
+      "status": "COMPLETED",
+      "environment": "dev",
+      "version": null,
+      "assignee": "autotest",
+      "testPlanId": 93,
+      "testPlanName": "AUTO TP REQ-ORD-MERGE",
+      "startedAt": "2026-11-21T07:40:07.13792",
+      "completedAt": "2026-11-21T07:40:07.91579",
+      "createdAt": "2026-11-21T07:40:07.138156",
+      "items": [
+        {
+          "id": 22171,
+          "testId": "TC-ORD-MERGE-API-001",
+          "title": "Адміністратор об’єднує кількості й коментарі без повторного споживання",
+          "status": "PASS",
+          "actualResult": null,
+          "comment": null,
+          "defectId": null,
+          "automationTestId": "TC-ORD-MERGE-API-001",
+          "executedAt": "2026-11-21T09:15:13"
+        },
+        {
+          "id": 22172,
+          "testId": "TC-ORD-MERGE-API-002",
+          "title": "Керівник локації-обробника може об’єднувати",
+          "status": "FAIL",
+          "actualResult": "[Access Denied] \nexpected: 200\n but was: 403",
+          "comment": null,
+          "defectId": null,
+          "automationTestId": "TC-ORD-MERGE-API-002",
+          "executedAt": "2026-11-21T09:21:43"
+        },
+        {
+          "id": 22173,
+          "testId": "TC-ORD-MERGE-API-003",
+          "title": "Різні замовники не об’єднуються через API",
+          "status": "PASS",
+          "actualResult": null,
+          "comment": null,
+          "defectId": null,
+          "automationTestId": "TC-ORD-MERGE-API-003",
+          "executedAt": "2026-11-21T09:18:05"
+        },
+        {
+          "id": 22174,
+          "testId": "TC-ORD-MERGE-API-004",
+          "title": "0/1 ID і повтор того самого ID відхиляються",
+          "status": "PASS",
+          "actualResult": null,
+          "comment": null,
+          "defectId": null,
+          "automationTestId": "TC-ORD-MERGE-API-004",
+          "executedAt": "2026-11-21T09:19:16"
+        },
+        {
+          "id": 22175,
+          "testId": "TC-ORD-MERGE-API-005",
+          "title": "Читач не обходить право прямим merge",
+          "status": "PASS",
+          "actualResult": null,
+          "comment": null,
+          "defectId": null,
+          "automationTestId": "TC-ORD-MERGE-API-005",
+          "executedAt": "2026-11-21T09:25:20"
+        },
+        {
+          "id": 22176,
+          "testId": "TC-ORD-MERGE-API-006",
+          "title": "Конкурентне об’єднання тих самих джерел",
+          "status": "FAIL",
+          "actualResult": "Expected size: 1 but was: 2 in:\n[Timed[response=io.restassured.internal.RestAssuredResponseImpl@1374c26f, start=238445581184300, end=238446142500800],\n    Timed[response=io.restassured.internal.RestAssuredResponseImpl@69fec435, start=238445581211200, end=238446263190000]]",
+          "comment": null,
+          "defectId": null,
+          "automationTestId": "TC-ORD-MERGE-API-006",
+          "executedAt": "2026-11-21T09:16:30"
+        },
+        {
+          "id": 22177,
+          "testId": "TC-ORD-MERGE-API-007",
+          "title": "Сумісні об’єднання різних пар не змішуються",
+          "status": "FAIL",
+          "actualResult": "Expecting actual:\n  OrderResponse(id=28, state=NEW, storage=SimpleEntityResponse(id=7162, name=order-merge-0eb34562-4403-429f-ad14-7ba29b839e26-handler-A--loc_1795245260784_T1, notes=null), gatheringStorage=null, destination=SimpleEntityResponse(id=7164, name=order-merge-0eb34562-4403-429f-ad14-7ba29b839e26-point1--loc_1795245261595_T1, notes=null), activeBookings=null, preparedBookings=null, hasLinkedProductionOrder=null, unreadCommentsCount=0, createdBy=vector, createdAt=2026-11-21T07:15:45.464182Z, lines=[OrderLineResponse(id=100, resource=SimpleEntityResponse(id=7089, name=order-merge-0eb34562-4403-429f-ad14-7ba29b839e26-r2-_1795245263906_T1, notes=null), quantity=11.00000)], comments=[])\nto be equal to:\n  OrderResponse(id=28, state=NEW, storage=SimpleEntityResponse(id=7162, name=order-merge-0eb34562-4403-429f-ad14-7ba29b839e26-handler-A--loc_1795245260784_T1, notes=null), gatheringStorage=null, destination=SimpleEntityResponse(id=7164, name=order-merge-0eb34562-4403-429f-ad14-7ba29b839e26-point1--loc_1795245261595_T1, notes=null), activeBookings=null, preparedBookings=null, hasLinkedProductionOrder=null, unreadCommentsCount=null, createdBy=vector, createdAt=2026-11-21T07:15:45.464182Z, lines=[OrderLineResponse(id=100, resource=SimpleEntityResponse(id=7089, name=order-merge-0eb34562-4403-429f-ad14-7ba29b839e26-r2-_1795245263906_T1, notes=null), quantity=11.00000)], comments=[])\nwhen recursively comparing field by field, but found the following difference:\n\nfield/property 'unreadCommentsCount' differ:\n- actual value  : 0\n- expected value: null\n\nThe recursive comparison was performed with this configuration:\n- no equals methods were used in the comparison EXCEPT for java JDK types since introspecting JDK types is forbidden in java 17+ (use withEqualsForType to register a specific way to compare a JDK type if you need it)\n- these types were compared with the following comparators:\n  - java.lang.Double -> DoubleComparator[precision=1.0E-15]\n  - java.lang.Float -> FloatComparator[precision=1.0E-6]\n  - java.nio.file.Path -> lexicographic comparator (Path natural order)\n- actual and expected objects and their fields were compared field by field recursively even if they were not of the same type, this allows for example to compare a Person to a PersonDto (call strictTypeChecking(true) to change that behavior).\n- the introspection strategy used was: DefaultRecursiveComparisonIntrospectionStrategy",
+          "comment": null,
+          "defectId": null,
+          "automationTestId": "TC-ORD-MERGE-API-007",
+          "executedAt": "2026-11-21T09:15:55"
+        },
+        {
+          "id": 22178,
+          "testId": "TC-ORD-MERGE-API-008",
+          "title": "Різні точки одного замовника не об’єднуються",
+          "status": "PASS",
+          "actualResult": null,
+          "comment": null,
+          "defectId": null,
+          "automationTestId": "TC-ORD-MERGE-API-008",
+          "executedAt": "2026-11-21T09:16:54"
+        },
+        {
+          "id": 22179,
+          "testId": "TC-ORD-MERGE-API-009",
+          "title": "Замовлення В роботі також об’єднуються",
+          "status": "FAIL",
+          "actualResult": "[{\"errors\":[{\"field\":\"orderIds\",\"messages\":[\"Об'єднати можна лише замовлення у статусі «Нове»\"]}]}] \nexpected: 200\n but was: 400",
+          "comment": null,
+          "defectId": null,
+          "automationTestId": "TC-ORD-MERGE-API-009",
+          "executedAt": "2026-11-21T09:22:50"
+        },
+        {
+          "id": 22180,
+          "testId": "TC-ORD-MERGE-API-010",
+          "title": "Готово до доставки також об’єднується",
+          "status": "FAIL",
+          "actualResult": "[{\"errors\":[{\"field\":\"orderIds\",\"messages\":[\"Об'єднати можна лише замовлення у статусі «Нове»\"]}]}] \nexpected: 200\n but was: 400",
+          "comment": null,
+          "defectId": null,
+          "automationTestId": "TC-ORD-MERGE-API-010",
+          "executedAt": "2026-11-21T09:26:41"
+        },
+        {
+          "id": 22181,
+          "testId": "TC-ORD-MERGE-UI-001",
+          "title": "Чекбокси зліва, поріг0/1/2 та точна підказка",
+          "status": "FAIL",
+          "actualResult": "Locator expected to contain text: Оберіть кілька замовлень для об'єднання\nReceived: <element(s) not found>\n\nCall log:\n  - Locator.expect with timeout 5000ms\n  - waiting for getByRole(AriaRole.TOOLTIP)",
+          "comment": null,
+          "defectId": null,
+          "automationTestId": "TC-ORD-MERGE-UI-001",
+          "executedAt": "2026-11-21T09:29:32"
+        },
+        {
+          "id": 22182,
+          "testId": "TC-ORD-MERGE-UI-002",
+          "title": "UI об’єднання переносить коментарі та суми",
+          "status": "PASS",
+          "actualResult": null,
+          "comment": null,
+          "defectId": null,
+          "automationTestId": "TC-ORD-MERGE-UI-002",
+          "executedAt": "2026-11-21T09:33:00"
+        },
+        {
+          "id": 22183,
+          "testId": "TC-ORD-MERGE-UI-003",
+          "title": "UI показує помилку різних замовників",
+          "status": "PASS",
+          "actualResult": null,
+          "comment": null,
+          "defectId": null,
+          "automationTestId": "TC-ORD-MERGE-UI-003",
+          "executedAt": "2026-11-21T09:30:38"
+        },
+        {
+          "id": 22184,
+          "testId": "TC-ORD-MERGE-UI-004",
+          "title": "Керівник orderHub бачить керування об’єднанням",
+          "status": "FAIL",
+          "actualResult": "Locator expected to be visible\nCall log:\n  - Locator.expect with timeout 5000ms\n  - waiting for locator(\"internal:attr=[data-testid=\\\"order-list-merge\\\"]\")",
+          "comment": null,
+          "defectId": null,
+          "automationTestId": "TC-ORD-MERGE-UI-004",
+          "executedAt": "2026-11-21T09:21:00"
+        },
+        {
+          "id": 22185,
+          "testId": "TC-ORD-MERGE-UI-005",
+          "title": "Рядки В роботі мають чекбокси",
+          "status": "FAIL",
+          "actualResult": "Locator expected to be visible\nCall log:\n  - Locator.expect with timeout 5000ms\n  - waiting for locator(\"internal:attr=[data-testid=\\\"order-row-68-select\\\"]\")",
+          "comment": null,
+          "defectId": null,
+          "automationTestId": "TC-ORD-MERGE-UI-005",
+          "executedAt": "2026-11-21T09:23:49"
+        },
+        {
+          "id": 22186,
+          "testId": "TC-ORD-MERGE-UI-006",
+          "title": "Рядки Готово до доставки мають чекбокси",
+          "status": "FAIL",
+          "actualResult": "Locator expected to be visible\nCall log:\n  - Locator.expect with timeout 5000ms\n  - waiting for locator(\"internal:attr=[data-testid=\\\"order-row-77-select\\\"]\")",
+          "comment": null,
+          "defectId": null,
+          "automationTestId": "TC-ORD-MERGE-UI-006",
+          "executedAt": "2026-11-21T09:28:03"
+        },
+        {
+          "id": 22187,
+          "testId": "TC-ORD-MERGE-UI-007",
+          "title": "Довідка не виключає дозволеного керівника локації",
+          "status": "FAIL",
+          "actualResult": "Expecting actual:\n  \"Замовлення\n\nТут локації замовляють потрібні ресурси, а адміністратор замовлень збирає їх і відправляє. Натисніть рядок, щоб відкрити картку замовлення.\n\nПокроково\nЛокація натискає «Створити замовлення», обирає ресурси й кількості та вказує, до якої дати вони потрібні. Замовлення стає «Нове».\nАдміністратор замовлень відкриває картку й натискає «Взяти в роботу». Стан — «В роботі».\nУ блоці «Збір замовлення» він обирає локацію збору («Обрати локацію збору») і бронює на ній ресурси: «Забронювати» по рядку чи «Забронювати все». Чого не вистачає, можна «Замовити виробництво» чи «Замовити переміщення» з іншої локації.\nКомірник локації збору бачить у картці список, готує ресурси й позначає кожну позицію підготовленою.\nАдміністратор натискає «Готово до доставки».\nЛокація збору натискає «Відправити замовлення»: відкриється форма видачі з уже підставленими ресурсами й одержувачем. Після підтвердження замовлення закривається тим, що фактично відправлено.\nКартка замовлення\n«Потрібно до» — до якої дати потрібні ресурси. Дату можна змінити в картці, поки замовлення не закрите.\n«Ресурси» — склад замовлення. Локація, що замовила, може «Редагувати» його, поки замовлення «Нове».\n«Виробництво», «Запити на переміщення», «Доставка» — що замовлено для цього замовлення і де воно зараз.\n«Коментарі» — переписка щодо замовлення. Синя крапка в рядку — є непрочитані коментарі.\n«Позначити виконаним» чи «Скасувати» — закрити замовлення вручну.\nОб'єднання замовлень\nПозначте галочками зліва два чи більше замовлень у стані «Нове» від однієї локації і натисніть «Об'єднати замовлення».\nПідтвердьте. Створиться одне нове замовлення: однакові ресурси додаються, «Потрібно до» — найраніша з дат, усі коментарі переносяться в нього.\nОбрані замовлення отримують стан «Об'єднано» і більше не змінюються. Нове замовлення відкриється одразу.\nФільтри й позначки\nРесурси, період, «Статус». За замовчуванням видно незакриті: «Нове», «В роботі», «Готово до доставки», «В дорозі».\n«Непрочитані коментарі», «Прострочені», «Не взяті в роботу» — швидкі фільтри. Кнопка з лійкою скидає всі фільтри.\nЧервоний рядок — замовлення прострочене. Помаранчевий — ще не взяте в роботу. «Підготовлено 3/5» — скільки позицій уже готово.\nЗначок заводу — є пов’язане виробниче замовлення. Значок вантажівки — є активний запит на переміщення.\nЗверніть увагу\n«Відправити замовлення» недоступна, поки немає жодної броні, поки замовлення не позначили «Готово до доставки» або якщо у вас немає права видавати з локації збору. Підказка на кнопці пояснює, що саме заважає.\nЯкщо забронювали не все, локація збору зможе відправити лише заброньовані позиції.\nКнопки керування замовленням («Взяти в роботу», бронювання, «Готово до доставки», «Об'єднати замовлення») бачить лише адміністратор замовлень.\nОб'єднати можна лише замовлення однієї локації з тією самою точкою вильоту. Інакше після натискання кнопки з'явиться помилка.\"\nnot to contain:\n  \"бачить лише адміністратор замовлень\"",
+          "comment": null,
+          "defectId": null,
+          "automationTestId": "TC-ORD-MERGE-UI-007",
+          "executedAt": "2026-11-21T09:22:16"
+        }
+      ]
+    },
+    {
+      "id": 416,
+      "name": "AUTO Об’єднання замовлень — order-merge-dev-20261121-05",
+      "status": "COMPLETED",
+      "environment": "dev",
+      "version": null,
+      "assignee": "autotest",
+      "testPlanId": 93,
+      "testPlanName": "AUTO TP REQ-ORD-MERGE",
+      "startedAt": "2026-11-21T07:40:16.358092",
+      "completedAt": "2026-11-21T07:40:16.414436",
+      "createdAt": "2026-11-21T07:40:16.358317",
+      "items": [
+        {
+          "id": 22188,
+          "testId": "TC-ORD-MERGE-API-007",
+          "title": "Сумісні об’єднання різних пар не змішуються",
+          "status": "PASS",
+          "actualResult": null,
+          "comment": null,
+          "defectId": null,
+          "automationTestId": "TC-ORD-MERGE-API-007",
+          "executedAt": "2026-11-21T09:23:02"
+        }
+      ]
+    },
+    {
+      "id": 417,
+      "name": "AUTO Об’єднання замовлень — order-merge-dev-20261121-06",
+      "status": "COMPLETED",
+      "environment": "dev",
+      "version": null,
+      "assignee": "autotest",
+      "testPlanId": 93,
+      "testPlanName": "AUTO TP REQ-ORD-MERGE",
+      "startedAt": "2026-11-21T07:40:24.951845",
+      "completedAt": "2026-11-21T07:40:25.084369",
+      "createdAt": "2026-11-21T07:40:24.952182",
+      "items": [
+        {
+          "id": 22189,
+          "testId": "TC-ORD-MERGE-API-003",
+          "title": "Різні замовники не об’єднуються через API",
+          "status": "PASS",
+          "actualResult": null,
+          "comment": null,
+          "defectId": null,
+          "automationTestId": "TC-ORD-MERGE-API-003",
+          "executedAt": "2026-11-21T09:32:35"
+        }
+      ]
+    },
+    {
+      "id": 418,
+      "name": "AUTO Об’єднання замовлень — order-merge-dev-20261121-07",
+      "status": "COMPLETED",
+      "environment": "dev",
+      "version": null,
+      "assignee": "autotest",
+      "testPlanId": 93,
+      "testPlanName": "AUTO TP REQ-ORD-MERGE",
+      "startedAt": "2026-11-21T07:40:33.566136",
+      "completedAt": "2026-11-21T07:40:33.643458",
+      "createdAt": "2026-11-21T07:40:33.566369",
+      "items": [
+        {
+          "id": 22190,
+          "testId": "TC-ORD-MERGE-UI-001",
+          "title": "Чекбокси зліва, поріг0/1/2 та точна підказка",
+          "status": "PASS",
+          "actualResult": null,
+          "comment": null,
+          "defectId": null,
+          "automationTestId": "TC-ORD-MERGE-UI-001",
+          "executedAt": "2026-11-21T09:35:16"
+        }
+      ]
+    }
+  ],
+  "readbackVerified": true
+}

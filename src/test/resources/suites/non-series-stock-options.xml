@@ -1,0 +1,16 @@
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<!-- Maintained scope: saved raw materials and positive-stock options in create/edit forms. -->
+<suite name="Non-Series Stock Options" parallel="none" verbose="1">
+    <listeners>
+        <listener class-name="com.erp.listeners.TcmScopeListener"/>
+        <listener class-name="com.erp.listeners.TcmReportListener"/>
+        <listener class-name="com.erp.listeners.RunProgressListener"/>
+        <listener class-name="com.erp.listeners.TestCaseIdListener"/>
+    </listeners>
+    <test name="Stock source API and real create/edit forms">
+        <classes>
+            <class name="com.erp.tests.functional.non_series_production.NonSeriesStockOptionsApiTest"/>
+            <class name="com.erp.tests.ui.NonSeriesStockOptionsUiTest"/>
+        </classes>
+    </test>
+</suite>

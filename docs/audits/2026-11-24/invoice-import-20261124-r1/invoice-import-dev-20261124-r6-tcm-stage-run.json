@@ -1,0 +1,83 @@
+{
+  "endpoint": "http://localhost:18100",
+  "imported": {
+    "runId": 434,
+    "matched": 1,
+    "created": 1,
+    "updated": 0,
+    "skippedManual": 0,
+    "skippedOutOfScope": 0,
+    "unmatched": [],
+    "outOfScope": []
+  },
+  "run": {
+    "id": 434,
+    "name": "AUTO invoice-import-dev-20261124-r6",
+    "status": "COMPLETED",
+    "environment": "dev",
+    "version": null,
+    "assignee": "autotest",
+    "testPlanId": 96,
+    "testPlanName": "AUTO TP REQ-REL-INVOICE-IMPORT",
+    "startedAt": "2026-11-24T08:28:39.098438",
+    "completedAt": "2026-11-24T08:28:39.250869",
+    "createdAt": "2026-11-24T08:28:39.098634",
+    "items": [
+      {
+        "id": 22314,
+        "testId": "TC-REL-IP-UI-004",
+        "title": "Ручне зіставлення та отримання з файлом зберігаються",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-REL-IP-UI-004",
+        "executedAt": "2026-11-24T08:28:39.181089"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": 2376,
+      "testId": "TC-REL-IP-UI-004",
+      "title": "Ручне зіставлення та отримання з файлом зберігаються",
+      "description": "src/test/java/com/erp/tests/ui/InvoiceImportUiTest.java#rememberedMappingAndReceiptPersist",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "UI",
+      "preconditions": "ERP dev; ізольовані parent/recipient/control; власні ресурси. ADMIN для arrange; власний owner для RBAC.",
+      "testData": "Справжні POI XLSX/XLS; UUID marker; cleanup архівує лише власні сутності та перевіряє GET.",
+      "expectedResult": "Повторний parse MATCHED; отримання з номером/датою/кількістю та файлом; stock +1234.5; контроль 0; cleanup видаляє отримання/mappings.",
+      "tags": "relocation,invoice,excel,automated,dev",
+      "author": "ai-mcp",
+      "jiraIssueKey": null,
+      "dependencies": null,
+      "automation": true,
+      "apiAutomationIds": [],
+      "uiAutomationIds": [
+        "TC-REL-IP-UI-004"
+      ],
+      "parameterized": false,
+      "executionStatus": "PASS",
+      "executionStatusSource": "AUTO",
+      "executionStatusAt": "2026-11-24T08:28:39.181089",
+      "executionStatusComment": null,
+      "acceptanceCriterionId": 982,
+      "acId": "AC-06",
+      "featureDbId": 194,
+      "featureId": "REQ-REL-INVOICE-IMPORT",
+      "featureTitle": "Парсинг Excel накладних по шаблону",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Upload XLSX; manual candidate; remember; apply; replay parse; UI submit receive; GET journal/stock.",
+          "expectedText": "Повторний parse MATCHED; отримання з номером/датою/кількістю та файлом; stock +1234.5; контроль 0; cleanup видаляє отримання/mappings."
+        }
+      ],
+      "createdAt": "2026-11-24T07:58:41.263634",
+      "updatedAt": "2026-11-24T08:28:39.257143"
+    }
+  ],
+  "readbackVerified": true
+}

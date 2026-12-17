@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testng-results ignored="0" total="1" passed="1" failed="0" skipped="0">
+  <reporter-output>
+  </reporter-output>
+  <suite started-at="2026-12-17T11:18:24 EET" name="Surefire suite" finished-at="2026-12-17T11:19:41 EET" duration-ms="76533">
+    <groups>
+    </groups>
+    <test started-at="2026-12-17T11:18:24 EET" name="Surefire test" finished-at="2026-12-17T11:19:41 EET" duration-ms="76533">
+      <class name="com.erp.tests.ui.NonSeriesStockOptionsUiTest">
+        <test-method is-config="true" signature="globalSetup()[pri:0, instance:com.erp.tests.ui.NonSeriesStockOptionsUiTest@3bb87d36]" started-at="2026-12-17T11:18:16 EET" name="globalSetup" finished-at="2026-12-17T11:18:24 EET" duration-ms="8906" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- globalSetup -->
+        <test-method is-config="true" signature="baseTestClassSetup()[pri:0, instance:com.erp.tests.ui.NonSeriesStockOptionsUiTest@3bb87d36]" started-at="2026-12-17T11:18:25 EET" name="baseTestClassSetup" finished-at="2026-12-17T11:18:25 EET" duration-ms="59" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- baseTestClassSetup -->
+        <test-method is-config="true" signature="prepareOptionsData()[pri:0, instance:com.erp.tests.ui.NonSeriesStockOptionsUiTest@3bb87d36]" started-at="2026-12-17T11:18:25 EET" name="prepareOptionsData" finished-at="2026-12-17T11:18:56 EET" depends-on-methods="com.erp.tests.ui.BaseUITest.baseTestClassSetup" duration-ms="30984" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- prepareOptionsData -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.NonSeriesStockOptionsUiTest@3bb87d36]" started-at="2026-12-17T11:18:56 EET" name="testSetup" finished-at="2026-12-17T11:18:56 EET" duration-ms="104" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="editAddsOnlyPositiveLocalStockWithoutLosingPreviousUsage()[pri:0, instance:com.erp.tests.ui.NonSeriesStockOptionsUiTest@3bb87d36]" started-at="2026-12-17T11:18:56 EET" name="editAddsOnlyPositiveLocalStockWithoutLosingPreviousUsage" finished-at="2026-12-17T11:19:10 EET" duration-ms="14629" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- editAddsOnlyPositiveLocalStockWithoutLosingPreviousUsage -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.NonSeriesStockOptionsUiTest@3bb87d36]" started-at="2026-12-17T11:19:11 EET" name="uiTestTeardown" finished-at="2026-12-17T11:19:11 EET" duration-ms="7" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.NonSeriesStockOptionsUiTest@3bb87d36]" started-at="2026-12-17T11:19:11 EET" name="testTeardown" finished-at="2026-12-17T11:19:11 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="cleanupOptionsData()[pri:0, instance:com.erp.tests.ui.NonSeriesStockOptionsUiTest@3bb87d36]" started-at="2026-12-17T11:19:11 EET" name="cleanupOptionsData" finished-at="2026-12-17T11:19:41 EET" duration-ms="30377" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupOptionsData -->
+        <test-method is-config="true" signature="classTeardown()[pri:0, instance:com.erp.tests.ui.NonSeriesStockOptionsUiTest@3bb87d36]" started-at="2026-12-17T11:19:41 EET" name="classTeardown" finished-at="2026-12-17T11:19:41 EET" duration-ms="8" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- classTeardown -->
+        <test-method is-config="true" signature="globalTeardown()[pri:0, instance:com.erp.tests.ui.NonSeriesStockOptionsUiTest@3bb87d36]" started-at="2026-12-17T11:19:41 EET" name="globalTeardown" finished-at="2026-12-17T11:19:41 EET" duration-ms="130" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- globalTeardown -->
+      </class> <!-- com.erp.tests.ui.NonSeriesStockOptionsUiTest -->
+    </test> <!-- Surefire test -->
+  </suite> <!-- Surefire suite -->
+</testng-results>

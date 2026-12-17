@@ -1,0 +1,141 @@
+{
+  "testCaseId": "TC-HIST-TABS-UI-022",
+  "environment": "dev",
+  "status": "FAIL",
+  "expectedRows": 4,
+  "expectedTotal": 24.0,
+  "historyJsonCount": 4,
+  "historyJsonTotal": 24.0,
+  "uiExportUrl": "https://dev.cukerochka.sbs/server/api/v1/export-analytics/export-operation-history?start=2026-10-27&end=2026-10-28&storage=5282",
+  "files": [
+    {
+      "name": "subtree-explicit-descendants-control.xlsx",
+      "rowCount": 4,
+      "total": 24.0,
+      "missingResourceNames": [],
+      "rows": [
+        [
+          "hist-tabs-access-parent--loc_1793100247987_T1",
+          "2026-10-27\"T\"00:00:00",
+          "Отримано",
+          "hist-tabs-access-parent-resource-_1793100262739_T1",
+          "7",
+          "штуки",
+          "ПП \"Українська підшипникова компанія\"",
+          "erp-auto-test external receive"
+        ],
+        [
+          "hist-tabs-access-a--loc_1793100249078_T1",
+          "2026-10-27\"T\"00:00:00",
+          "Отримано",
+          "hist-tabs-access-a-resource-_1793100249525_T1",
+          "3",
+          "штуки",
+          "ПП \"Українська підшипникова компанія\"",
+          "erp-auto-test external receive"
+        ],
+        [
+          "hist-tabs-access-b--loc_1793100256064_T1",
+          "2026-10-27\"T\"00:00:00",
+          "Отримано",
+          "hist-tabs-access-b-resource-_1793100256571_T1",
+          "3",
+          "штуки",
+          "ПП \"Українська підшипникова компанія\"",
+          "erp-auto-test external receive"
+        ],
+        [
+          "hist-tabs-access-grandchild--loc_1793100298011_T1",
+          "2026-10-27\"T\"00:00:00",
+          "Отримано",
+          "hist-tabs-access-grandchild-resource-_1793100298356_T1",
+          "11",
+          "штуки",
+          "ПП \"Українська підшипникова компанія\"",
+          "erp-auto-test external receive"
+        ]
+      ],
+      "sha256": "43435c85bbf510b89e85c166bdcc5317922cdc5a20fde5daf6b5b6804b58eaa5"
+    },
+    {
+      "name": "subtree-parent-api.xlsx",
+      "rowCount": 1,
+      "total": 7.0,
+      "missingResourceNames": [
+        "hist-tabs-access-a-resource-_1793100249525_T1",
+        "hist-tabs-access-b-resource-_1793100256571_T1",
+        "hist-tabs-access-grandchild-resource-_1793100298356_T1"
+      ],
+      "rows": [
+        [
+          "hist-tabs-access-parent--loc_1793100247987_T1",
+          "2026-10-27\"T\"00:00:00",
+          "Отримано",
+          "hist-tabs-access-parent-resource-_1793100262739_T1",
+          "7",
+          "штуки",
+          "ПП \"Українська підшипникова компанія\"",
+          "erp-auto-test external receive"
+        ]
+      ],
+      "sha256": "4bb86006c07821af41a8c34a4cf9e3614ec6306ede265bdc1e1614ed0d1a414a"
+    },
+    {
+      "name": "subtree-parent-ui.xlsx",
+      "rowCount": 1,
+      "total": 7.0,
+      "missingResourceNames": [
+        "hist-tabs-access-a-resource-_1793100249525_T1",
+        "hist-tabs-access-b-resource-_1793100256571_T1",
+        "hist-tabs-access-grandchild-resource-_1793100298356_T1"
+      ],
+      "rows": [
+        [
+          "hist-tabs-access-parent--loc_1793100247987_T1",
+          "2026-10-27\"T\"00:00:00",
+          "Отримано",
+          "hist-tabs-access-parent-resource-_1793100262739_T1",
+          "7",
+          "штуки",
+          "ПП \"Українська підшипникова компанія\"",
+          "erp-auto-test external receive"
+        ]
+      ],
+      "sha256": "4bb86006c07821af41a8c34a4cf9e3614ec6306ede265bdc1e1614ed0d1a414a"
+    }
+  ],
+  "permissions": {
+    "5282": {
+      "location.read": true,
+      "inventory.history.read": true
+    },
+    "5283": {
+      "location.read": true,
+      "inventory.history.read": true
+    },
+    "5284": {
+      "location.read": true,
+      "inventory.history.read": true
+    },
+    "5286": {
+      "location.read": true,
+      "inventory.history.read": true
+    },
+    "5285": {
+      "location.read": false,
+      "inventory.history.read": false
+    }
+  },
+  "requests": [
+    {
+      "url": "https://dev.cukerochka.sbs/server/api/v1/export-analytics/export-operation-history?end=2026-10-28&start=2026-10-27&storage=5282&storage=5283&storage=5284&storage=5286",
+      "status": 200
+    },
+    {
+      "url": "https://dev.cukerochka.sbs/server/api/v1/export-analytics/export-operation-history?end=2026-10-28&start=2026-10-27&storage=5282",
+      "status": 200
+    }
+  ],
+  "parentId": 5282,
+  "userId": "adb3153e-f8e7-4aba-9821-b37f444f60c6"
+}

@@ -1,0 +1,91 @@
+{
+  "endpoint": "http://tcm.lab",
+  "projectId": 1,
+  "featureId": "REQ-WMS-007-EXCEL",
+  "id": 130,
+  "documentationMatches": true,
+  "acMatches": true,
+  "cases": [
+    {
+      "testId": "TC-INV-XLSX-API-001",
+      "allFieldsMatch": true,
+      "stepsMatch": true,
+      "apiAutomationIds": [
+        "TC-INV-XLSX-API-001"
+      ],
+      "uiAutomationIds": []
+    },
+    {
+      "testId": "TC-INV-XLSX-API-002",
+      "allFieldsMatch": true,
+      "stepsMatch": true,
+      "apiAutomationIds": [
+        "TC-INV-XLSX-API-002"
+      ],
+      "uiAutomationIds": []
+    },
+    {
+      "testId": "TC-INV-XLSX-API-003",
+      "allFieldsMatch": true,
+      "stepsMatch": true,
+      "apiAutomationIds": [
+        "TC-INV-XLSX-API-003"
+      ],
+      "uiAutomationIds": []
+    },
+    {
+      "testId": "TC-INV-XLSX-API-004",
+      "allFieldsMatch": true,
+      "stepsMatch": true,
+      "apiAutomationIds": [
+        "TC-INV-XLSX-API-004"
+      ],
+      "uiAutomationIds": []
+    },
+    {
+      "testId": "TC-INV-XLSX-API-005",
+      "allFieldsMatch": true,
+      "stepsMatch": true,
+      "apiAutomationIds": [
+        "TC-INV-XLSX-API-005"
+      ],
+      "uiAutomationIds": []
+    },
+    {
+      "testId": "TC-INV-XLSX-API-006",
+      "allFieldsMatch": true,
+      "stepsMatch": true,
+      "apiAutomationIds": [
+        "TC-INV-XLSX-API-006"
+      ],
+      "uiAutomationIds": []
+    },
+    {
+      "testId": "TC-WMS-007-026",
+      "allFieldsMatch": true,
+      "stepsMatch": true,
+      "apiAutomationIds": [
+        "TC-WMS-007-026"
+      ],
+      "uiAutomationIds": []
+    },
+    {
+      "testId": "TC-INV-XLSX-UI-001",
+      "allFieldsMatch": true,
+      "stepsMatch": true,
+      "apiAutomationIds": [],
+      "uiAutomationIds": [
+        "TC-INV-XLSX-UI-001"
+      ]
+    },
+    {
+      "testId": "TC-INV-XLSX-UI-002",
+      "allFieldsMatch": true,
+      "stepsMatch": true,
+      "apiAutomationIds": [],
+      "uiAutomationIds": [
+        "TC-INV-XLSX-UI-002"
+      ]
+    }
+  ]
+}

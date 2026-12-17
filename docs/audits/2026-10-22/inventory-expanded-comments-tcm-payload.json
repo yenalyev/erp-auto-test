@@ -1,0 +1,241 @@
+{
+  "feature": {
+    "projectId": 1,
+    "featureId": "REQ-INV-COMMENTS",
+    "parentFeatureId": "REQ-WMS-003",
+    "module": "WMS",
+    "title": "Інвентаризація — розгорнуті коментарі",
+    "priority": "HIGH",
+    "description": "Інвентаризація → Закриті: коментарі запиту, рішення й проведення видимі без наведення на іконку.",
+    "documentation": "# REQ-INV-COMMENTS — Інвентаризація: розгорнуті коментарі\n\nБатьківська функціональність: REQ-WMS-003. Вимога: на сторінці «Інвентаризація» з історією інвентаризацій відображати коментарі без наведення на іконку.\n\n## Поведінка\n\nУ `/inventory-processes` → «Закриті» причина запиту відображається в колонці «Запит створено» разом із датою та автором запиту. Рішення адміністратора або причина відхилення відображається в колонці «Закрито» разом зі станом і автором рішення. Коментар проведення відображається в колонці «Проведено користувачем» разом із фактичним автором проведення.\n\nУсі наявні коментарі доступні одразу після завантаження таблиці. Для читання не потрібні hover, натискання іконки або відкриття діалогу. Довгий текст переноситься, багаторядковість зберігається. Ручне закриття та відхилення не створюють автора чи коментаря проведення. Відсутній необов’язковий коментар не замінюється текстом іншої інвентаризації, `null` або `undefined`.\n\nКоментарі запиту, рішення й проведення — окремі поля `requestedComment`, `resolutionComment`, `completedComment`; автори — `requestedBy`, `resolutionBy`, `completedBy`. Відображення не змінює API-дані історії.\n\n## Критерії приймання\n\n- **AC-01:** В історії завершеної, відхиленої та вручну закритої інвентаризації всі наявні коментарі видно у відповідних колонках без наведення на іконки; автори відповідають відповідним діям.\n- **AC-02:** Порожні необов’язкові поля не створюють зайвого тексту або чужих даних проведення; довгі багаторядкові українські коментарі доступні повністю без обрізання.\n- **AC-03:** Після фільтрації, очищення фільтра й перезавантаження коментарі лишаються у своїх процесах і колонках; читання історії не змінює збережені дані.\n\n## Тестові дані та ізоляція\n\nADMIN створює окрему локацію з унікальним префіксом `inv-comments-*` і п’ять процесів: завершений із трьома різними коментарями; завершений із довгими коментарями; завершений без необов’язкових коментарів рішення/проведення; ручне закриття; відхилений запит. Завершення порожнього складу через API дозволяє перевіряти історію без зміни наявних ресурсів. Після кожного тесту API-поля власних процесів порівнюються з початковими. Після класу сесію закрито, власну локацію архівовано.\n\nКурсор поза таблицею, hover у тестах відсутній. Перевірки локалізовані в клітинці конкретного process ID, використовують видимий точний текст і відсутність tooltip. Для довгого тексту перевіряються переноси та відсутність прихованого переповнення/line-clamp. Allure зберігає скриншоти.\n\n## Тест-кейси\n\n### TC-INV-COMMENTS-UI-001 — Завершена інвентаризація: усі три коментарі без hover [AC-01]\n\nАвтотест: `InventoryExpandedCommentsUiTest#completedCommentsAreVisibleWithoutHover`.\n1. Відкрити «Інвентаризація → Закриті» у власній локації, залишити курсор поза таблицею.\n2. Знайти завершений процес за ID й перевірити причину запиту, рішення та коментар проведення у відповідних колонках.\n3. Перевірити авторів, відсутність tooltip і чужих причин запиту.\nОчікування: усі три коментарі видимі без наведення; автори та прив’язка до процесу правильні.\n\n### TC-INV-COMMENTS-UI-002 — Відхилення: розгорнута причина [AC-01]\n\nАвтотест: `InventoryExpandedCommentsUiTest#rejectedReasonIsVisibleWithoutHover`.\n1. Відкрити закриту історію без наведення на рядки.\n2. Перевірити причину запиту, причину відхилення, автора рішення та стан «Відхилена».\n3. Перевірити відсутність автора й коментаря проведення.\nОчікування: обидві причини видимі, проведення відсутнє, чужих коментарів немає.\n\n### TC-INV-COMMENTS-UI-003 — Ручне закриття без даних проведення [AC-01]\n\nАвтотест: `InventoryExpandedCommentsUiTest#manualClosureShowsOnlyItsOwnComments`.\n1. Відкрити історію і знайти вручну закритий процес за ID.\n2. Перевірити видимість причини запиту й погодження адміністратора без hover.\n3. Перевірити, що колонка проведення містить тільки «—».\nОчікування: власні коментарі розгорнуті; ручне закриття не приписує проведення адміністратору.\n\n### TC-INV-COMMENTS-UI-004 — Відсутні необов’язкові коментарі [AC-02]\n\nАвтотест: `InventoryExpandedCommentsUiTest#missingOptionalCommentsLeaveNoStaleText`.\n1. Відкрити завершений процес без коментаря рішення та проведення.\n2. Перевірити видиму причину запиту й автора проведення.\n3. Перевірити відсутність null, undefined та тексту інших процесів.\nОчікування: автор проведення показаний без зайвого тексту; причина запиту лишається видимою.\n\n### TC-INV-COMMENTS-UI-005 — Довгі багаторядкові коментарі [AC-02]\n\nАвтотест: `InventoryExpandedCommentsUiTest#longMultilineCommentsAreFullyExpanded`.\n1. Відкрити процес із довгим українським текстом у трьох коментарях і переносом рядка в причині запиту.\n2. Перевірити повний текст у кожній відповідній клітинці без hover.\n3. Перевірити збереження переносів, відсутність line-clamp і прихованого переповнення тексту.\nОчікування: довгі коментарі видимі повністю й переносяться, включно з кінцевим маркером КІНЕЦЬ.\n\n### TC-INV-COMMENTS-UI-006 — Фільтрація та reload зберігають прив’язку коментарів [AC-03]\n\nАвтотест: `InventoryExpandedCommentsUiTest#filteringAndReloadKeepCommentsWithTheirProcess`.\n1. У закритій історії ввести назву ресурсу без збігів і перевірити порожню таблицю.\n2. Очистити фільтр та перевірити повернення п’яти власних процесів.\n3. Перезавантажити сторінку, відкрити «Закриті» та перевірити всі коментарі й авторів без hover.\nОчікування: точний набір процесів відновлено; коментарі лишаються у своїх рядках і колонках; API-історія незмінна.\n\n## Запуск і TCM\n\n`powershell -ExecutionPolicy Bypass -File scripts/run_inventory_expanded_comments_dev.ps1`\n\nАбо `mvn test -Denv=dev -Dsuite=inventory-expanded-comments -Duse.database=false -Dssh.enabled=false -Dtcm.enabled=false -Dgoogle.sheets.enabled=false -Dframework.browser.channel=chrome`.\n\nШість UI-кейсів, шість automation IDs. Клас включено до inventory-expanded-comments, inventory-process, inventory, ui та regression. JDBC/SSH не потрібні. Документація й кейси синхронізуються в prod та stage TCM як дочірня функціональність REQ-WMS-003 → REQ-INV-COMMENTS. Результати запуску мають environment=dev; prod TCM тут є місцем збереження, а середовище ERP для виконання — dev.\n\n## Перевірка на dev — 22.10.2026\n\nФінальний прогін `inventory-expanded-comments-dev-20261022-final`, 13:00:36–13:01:14 Europe/Kyiv: **6 PASS / 0 FAIL / 0 SKIP**, Maven exit code 0, configuration/cleanup failures 0. Повні багаторядкові коментарі, відхилення, ручне закриття, порожні поля, фільтрація й reload підтверджені в реальному Chrome. Власну локацію архівовано.\n\nДокументація, 3 AC і 6 кейсів із UI automation links збережені й прочитані назад у [prod TCM](http://tcm.lab/projects/1?feature=178) та [stage TCM](http://localhost:18100/projects/1?feature=173). Фактичні результати: [prod run 166](http://tcm.lab/test-runs/166), [stage run 227](http://localhost:18100/test-runs/227); обидва COMPLETED, environment=dev, 6/6 зіставлень, unmatched/outOfScope порожні.\n\nЛокальний звіт: `docs/audits/2026-10-22/inventory-expanded-comments-dev-report.md`; JSON результатів, TestNG XML та 6 скриншотів збережені поряд. Перший прогін мав 5 PASS і 1 помилку локатора тесту довгого тексту; після виправлення локатора та посилення перевірок API виконано весь набір повторно. Підсумкові TCM-прогони містять лише результати фінальної версії.\n"
+  },
+  "criteria": [
+    {
+      "featureId": "REQ-INV-COMMENTS",
+      "acKey": "AC-01",
+      "text": "В історії завершеної, відхиленої та вручну закритої інвентаризації всі наявні коментарі видно у відповідних колонках без наведення на іконки; автори відповідають відповідним діям."
+    },
+    {
+      "featureId": "REQ-INV-COMMENTS",
+      "acKey": "AC-02",
+      "text": "Порожні необов’язкові поля не створюють зайвого тексту або чужих даних проведення; довгі багаторядкові українські коментарі доступні повністю без обрізання."
+    },
+    {
+      "featureId": "REQ-INV-COMMENTS",
+      "acKey": "AC-03",
+      "text": "Після фільтрації, очищення фільтра й перезавантаження коментарі лишаються у своїх процесах і колонках; читання історії не змінює збережені дані."
+    }
+  ],
+  "cases": [
+    {
+      "projectId": 1,
+      "featureId": "REQ-INV-COMMENTS",
+      "acKey": "AC-01",
+      "testId": "TC-INV-COMMENTS-UI-001",
+      "title": "Завершена інвентаризація: усі три коментарі без hover",
+      "description": "InventoryExpandedCommentsUiTest#completedCommentsAreVisibleWithoutHover. Suite inventory-expanded-comments; docs/REQ-INV-COMMENTS.md. Автотест: `InventoryExpandedCommentsUiTest#completedCommentsAreVisibleWithoutHover`.\n1. Відкрити «Інвентаризація → Закриті» у власній локації, залишити курсор поза таблицею.\n2. Знайти завершений процес за ID й перевірити причину запиту, рішення та коментар проведення у відповідних колонках.\n3. Перевірити авторів, відсутність tooltip і чужих причин запиту.\nОчікування: усі три коментарі видимі без наведення; автори та прив’язка до процесу правильні.",
+      "preconditions": "ERP dev; ADMIN; власна порожня локація та 5 процесів. UI: Chrome, workspace власної локації; курсор поза таблицею. JDBC/SSH не потрібні.",
+      "testData": "InventoryExpandedCommentsUiTest: complete з різними коментарями, long з українським довгим текстом, empty без необов’язкових коментарів, manual, rejected. Після кожного тесту порівняння історії з baseline, cleanup власної локації.",
+      "expectedResult": "усі три коментарі видимі без наведення; автори та прив’язка до процесу правильні.",
+      "status": "ACTIVE",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "testType": "UI",
+      "tags": "inventory,history,comments,no-hover,automated,dev",
+      "apiAutomationIds": [],
+      "uiAutomationIds": [
+        "TC-INV-COMMENTS-UI-001"
+      ],
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Відкрити «Інвентаризація → Закриті» у власній локації, залишити курсор поза таблицею."
+        },
+        {
+          "stepOrder": 2,
+          "actionText": "Знайти завершений процес за ID й перевірити причину запиту, рішення та коментар проведення у відповідних колонках."
+        },
+        {
+          "stepOrder": 3,
+          "actionText": "Перевірити авторів, відсутність tooltip і чужих причин запиту.",
+          "expectedText": "усі три коментарі видимі без наведення; автори та прив’язка до процесу правильні."
+        }
+      ]
+    },
+    {
+      "projectId": 1,
+      "featureId": "REQ-INV-COMMENTS",
+      "acKey": "AC-01",
+      "testId": "TC-INV-COMMENTS-UI-002",
+      "title": "Відхилення: розгорнута причина",
+      "description": "InventoryExpandedCommentsUiTest#rejectedReasonIsVisibleWithoutHover. Suite inventory-expanded-comments; docs/REQ-INV-COMMENTS.md. Автотест: `InventoryExpandedCommentsUiTest#rejectedReasonIsVisibleWithoutHover`.\n1. Відкрити закриту історію без наведення на рядки.\n2. Перевірити причину запиту, причину відхилення, автора рішення та стан «Відхилена».\n3. Перевірити відсутність автора й коментаря проведення.\nОчікування: обидві причини видимі, проведення відсутнє, чужих коментарів немає.",
+      "preconditions": "ERP dev; ADMIN; власна порожня локація та 5 процесів. UI: Chrome, workspace власної локації; курсор поза таблицею. JDBC/SSH не потрібні.",
+      "testData": "InventoryExpandedCommentsUiTest: complete з різними коментарями, long з українським довгим текстом, empty без необов’язкових коментарів, manual, rejected. Після кожного тесту порівняння історії з baseline, cleanup власної локації.",
+      "expectedResult": "обидві причини видимі, проведення відсутнє, чужих коментарів немає.",
+      "status": "ACTIVE",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "testType": "UI",
+      "tags": "inventory,history,comments,no-hover,automated,dev",
+      "apiAutomationIds": [],
+      "uiAutomationIds": [
+        "TC-INV-COMMENTS-UI-002"
+      ],
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Відкрити закриту історію без наведення на рядки."
+        },
+        {
+          "stepOrder": 2,
+          "actionText": "Перевірити причину запиту, причину відхилення, автора рішення та стан «Відхилена»."
+        },
+        {
+          "stepOrder": 3,
+          "actionText": "Перевірити відсутність автора й коментаря проведення.",
+          "expectedText": "обидві причини видимі, проведення відсутнє, чужих коментарів немає."
+        }
+      ]
+    },
+    {
+      "projectId": 1,
+      "featureId": "REQ-INV-COMMENTS",
+      "acKey": "AC-01",
+      "testId": "TC-INV-COMMENTS-UI-003",
+      "title": "Ручне закриття без даних проведення",
+      "description": "InventoryExpandedCommentsUiTest#manualClosureShowsOnlyItsOwnComments. Suite inventory-expanded-comments; docs/REQ-INV-COMMENTS.md. Автотест: `InventoryExpandedCommentsUiTest#manualClosureShowsOnlyItsOwnComments`.\n1. Відкрити історію і знайти вручну закритий процес за ID.\n2. Перевірити видимість причини запиту й погодження адміністратора без hover.\n3. Перевірити, що колонка проведення містить тільки «—».\nОчікування: власні коментарі розгорнуті; ручне закриття не приписує проведення адміністратору.",
+      "preconditions": "ERP dev; ADMIN; власна порожня локація та 5 процесів. UI: Chrome, workspace власної локації; курсор поза таблицею. JDBC/SSH не потрібні.",
+      "testData": "InventoryExpandedCommentsUiTest: complete з різними коментарями, long з українським довгим текстом, empty без необов’язкових коментарів, manual, rejected. Після кожного тесту порівняння історії з baseline, cleanup власної локації.",
+      "expectedResult": "власні коментарі розгорнуті; ручне закриття не приписує проведення адміністратору.",
+      "status": "ACTIVE",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "testType": "UI",
+      "tags": "inventory,history,comments,no-hover,automated,dev",
+      "apiAutomationIds": [],
+      "uiAutomationIds": [
+        "TC-INV-COMMENTS-UI-003"
+      ],
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Відкрити історію і знайти вручну закритий процес за ID."
+        },
+        {
+          "stepOrder": 2,
+          "actionText": "Перевірити видимість причини запиту й погодження адміністратора без hover."
+        },
+        {
+          "stepOrder": 3,
+          "actionText": "Перевірити, що колонка проведення містить тільки «—».",
+          "expectedText": "власні коментарі розгорнуті; ручне закриття не приписує проведення адміністратору."
+        }
+      ]
+    },
+    {
+      "projectId": 1,
+      "featureId": "REQ-INV-COMMENTS",
+      "acKey": "AC-02",
+      "testId": "TC-INV-COMMENTS-UI-004",
+      "title": "Відсутні необов’язкові коментарі",
+      "description": "InventoryExpandedCommentsUiTest#missingOptionalCommentsLeaveNoStaleText. Suite inventory-expanded-comments; docs/REQ-INV-COMMENTS.md. Автотест: `InventoryExpandedCommentsUiTest#missingOptionalCommentsLeaveNoStaleText`.\n1. Відкрити завершений процес без коментаря рішення та проведення.\n2. Перевірити видиму причину запиту й автора проведення.\n3. Перевірити відсутність null, undefined та тексту інших процесів.\nОчікування: автор проведення показаний без зайвого тексту; причина запиту лишається видимою.",
+      "preconditions": "ERP dev; ADMIN; власна порожня локація та 5 процесів. UI: Chrome, workspace власної локації; курсор поза таблицею. JDBC/SSH не потрібні.",
+      "testData": "InventoryExpandedCommentsUiTest: complete з різними коментарями, long з українським довгим текстом, empty без необов’язкових коментарів, manual, rejected. Після кожного тесту порівняння історії з baseline, cleanup власної локації.",
+      "expectedResult": "автор проведення показаний без зайвого тексту; причина запиту лишається видимою.",
+      "status": "ACTIVE",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "testType": "UI",
+      "tags": "inventory,history,comments,no-hover,automated,dev",
+      "apiAutomationIds": [],
+      "uiAutomationIds": [
+        "TC-INV-COMMENTS-UI-004"
+      ],
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Відкрити завершений процес без коментаря рішення та проведення."
+        },
+        {
+          "stepOrder": 2,
+          "actionText": "Перевірити видиму причину запиту й автора проведення."
+        },
+        {
+          "stepOrder": 3,
+          "actionText": "Перевірити відсутність null, undefined та тексту інших процесів.",
+          "expectedText": "автор проведення показаний без зайвого тексту; причина запиту лишається видимою."
+        }
+      ]
+    },
+    {
+      "projectId": 1,
+      "featureId": "REQ-INV-COMMENTS",
+      "acKey": "AC-02",
+      "testId": "TC-INV-COMMENTS-UI-005",
+      "title": "Довгі багаторядкові коментарі",
+      "description": "InventoryExpandedCommentsUiTest#longMultilineCommentsAreFullyExpanded. Suite inventory-expanded-comments; docs/REQ-INV-COMMENTS.md. Автотест: `InventoryExpandedCommentsUiTest#longMultilineCommentsAreFullyExpanded`.\n1. Відкрити процес із довгим українським текстом у трьох коментарях і переносом рядка в причині запиту.\n2. Перевірити повний текст у кожній відповідній клітинці без hover.\n3. Перевірити збереження переносів, відсутність line-clamp і прихованого переповнення тексту.\nОчікування: довгі коментарі видимі повністю й переносяться, включно з кінцевим маркером КІНЕЦЬ.",
+      "preconditions": "ERP dev; ADMIN; власна порожня локація та 5 процесів. UI: Chrome, workspace власної локації; курсор поза таблицею. JDBC/SSH не потрібні.",
+      "testData": "InventoryExpandedCommentsUiTest: complete з різними коментарями, long з українським довгим текстом, empty без необов’язкових коментарів, manual, rejected. Після кожного тесту порівняння історії з baseline, cleanup власної локації.",
+      "expectedResult": "довгі коментарі видимі повністю й переносяться, включно з кінцевим маркером КІНЕЦЬ.",
+      "status": "ACTIVE",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "testType": "UI",
+      "tags": "inventory,history,comments,no-hover,automated,dev",
+      "apiAutomationIds": [],
+      "uiAutomationIds": [
+        "TC-INV-COMMENTS-UI-005"
+      ],
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Відкрити процес із довгим українським текстом у трьох коментарях і переносом рядка в причині запиту."
+        },
+        {
+          "stepOrder": 2,
+          "actionText": "Перевірити повний текст у кожній відповідній клітинці без hover."
+        },
+        {
+          "stepOrder": 3,
+          "actionText": "Перевірити збереження переносів, відсутність line-clamp і прихованого переповнення тексту.",
+          "expectedText": "довгі коментарі видимі повністю й переносяться, включно з кінцевим маркером КІНЕЦЬ."
+        }
+      ]
+    },
+    {
+      "projectId": 1,
+      "featureId": "REQ-INV-COMMENTS",
+      "acKey": "AC-03",
+      "testId": "TC-INV-COMMENTS-UI-006",
+      "title": "Фільтрація та reload зберігають прив’язку коментарів",
+      "description": "InventoryExpandedCommentsUiTest#filteringAndReloadKeepCommentsWithTheirProcess. Suite inventory-expanded-comments; docs/REQ-INV-COMMENTS.md. Автотест: `InventoryExpandedCommentsUiTest#filteringAndReloadKeepCommentsWithTheirProcess`.\n1. У закритій історії ввести назву ресурсу без збігів і перевірити порожню таблицю.\n2. Очистити фільтр та перевірити повернення п’яти власних процесів.\n3. Перезавантажити сторінку, відкрити «Закриті» та перевірити всі коментарі й авторів без hover.\nОчікування: точний набір процесів відновлено; коментарі лишаються у своїх рядках і колонках; API-історія незмінна.",
+      "preconditions": "ERP dev; ADMIN; власна порожня локація та 5 процесів. UI: Chrome, workspace власної локації; курсор поза таблицею. JDBC/SSH не потрібні.",
+      "testData": "InventoryExpandedCommentsUiTest: complete з різними коментарями, long з українським довгим текстом, empty без необов’язкових коментарів, manual, rejected. Після кожного тесту порівняння історії з baseline, cleanup власної локації.",
+      "expectedResult": "точний набір процесів відновлено; коментарі лишаються у своїх рядках і колонках; API-історія незмінна.",
+      "status": "ACTIVE",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "testType": "UI",
+      "tags": "inventory,history,comments,no-hover,automated,dev",
+      "apiAutomationIds": [],
+      "uiAutomationIds": [
+        "TC-INV-COMMENTS-UI-006"
+      ],
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "У закритій історії ввести назву ресурсу без збігів і перевірити порожню таблицю."
+        },
+        {
+          "stepOrder": 2,
+          "actionText": "Очистити фільтр та перевірити повернення п’яти власних процесів."
+        },
+        {
+          "stepOrder": 3,
+          "actionText": "Перезавантажити сторінку, відкрити «Закриті» та перевірити всі коментарі й авторів без hover.",
+          "expectedText": "точний набір процесів відновлено; коментарі лишаються у своїх рядках і колонках; API-історія незмінна."
+        }
+      ]
+    }
+  ]
+}

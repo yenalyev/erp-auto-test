@@ -1,0 +1,16 @@
+HTTP/1.1 200 OK
+Cache-Control=no-cache, no-store, max-age=0, must-revalidate
+Content-Length=1034
+Content-Type=application/json
+Date=Tue, 24 Nov 2026 14:17:00 GMT
+Expires=0
+Pragma=no-cache
+Strict-Transport-Security=max-age=31536000 ; includeSubDomains
+Vary=Origin
+Vary=Access-Control-Request-Method
+Vary=Access-Control-Request-Headers
+X-Content-Type-Options=nosniff
+X-Frame-Options=DENY
+X-Xss-Protection=0
+
+{"id":3164,"name":"Disassemble-TM-1795529819975","type":"DISASSEMBLE","version":1,"groupId":"10a07092-77dd-4b95-a354-627fc0ebd484","dateTime":"2026-11-24T14:17:00.557957Z","storages":[{"id":7610,"name":"dis-xlsx-main--loc_1795529817344_T1","notes":null}],"input":[{"resource":{"active":null,"assetCategory":"REGULAR","category":null,"id":7441,"imagePath":null,"name":"dis-xlsx-93d0c54e-input-_1795529818075_T1","nonSeries":false,"notes":null,"properties":null,"resourceFaitaAlias":null,"unit":{"id":1,"name":"штуки","shortName":"шт","active":true},"updatedAt":null},"amount":1.00000,"totalAmount":null,"weightSpec":null}],"output":[{"resource":{"active":null,"assetCategory":"REGULAR","category":null,"id":7442,"imagePath":null,"name":"dis-xlsx-93d0c54e-output-_1795529818392_T1","nonSeries":false,"notes":null,"properties":null,"resourceFaitaAlias":null,"unit":{"id":1,"name":"штуки","shortName":"шт","active":true},"updatedAt":null},"amount":0.50000,"totalAmount":null,"weightSpec":null}],"groups":[],"attachments":[]}

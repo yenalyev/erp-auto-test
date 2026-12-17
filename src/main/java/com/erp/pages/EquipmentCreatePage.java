@@ -17,10 +17,10 @@ public class EquipmentCreatePage extends BasePage {
 
     public static final String PATH = "/equipment/create";
 
-    private static final String PAGE_TITLE = "Нове обладнання";
+    private static final String PAGE_TITLE = "Нове майно";
     private static final String SUPPLIER_CHECKBOX_LABEL = "Обрати постачальника";
     private static final String SUPPLIER_PLACEHOLDER = "Оберіть постачальника";
-    private static final String ADD_ITEM_BUTTON = "Додати ще одне обладнання";
+    private static final String ADD_ITEM_BUTTON = "Додати ще одне майно";
     private static final String NO_SERIAL_LABEL = "Без серійного номера";
     private static final String COMBOBOX_ITEM_SELECTOR = "[data-slot='combobox-item']";
     private static final String CARD_SELECTOR = "[data-slot='card']";
@@ -105,6 +105,21 @@ public class EquipmentCreatePage extends BasePage {
         return this;
     }
 
+    public EquipmentCreatePage selectProvider(int index, String label) {
+        provider(index, label).click();
+        return this;
+    }
+
+    public Locator provider(int index, String label) {
+        return itemCard(index).getByRole(AriaRole.RADIO,
+                new Locator.GetByRoleOptions().setName(label).setExact(true));
+    }
+
+    public Locator selectedProviders(int index) {
+        return itemCard(index).getByRole(AriaRole.RADIO)
+                .and(itemCard(index).locator("[aria-checked='true']"));
+    }
+
     public Locator quantity(int index) {
         return itemCard(index).locator("input[data-testid^='equipment-create-item-'][data-testid$='-count']")
                 .or(itemCard(index).getByRole(AriaRole.SPINBUTTON,
@@ -145,6 +160,12 @@ public class EquipmentCreatePage extends BasePage {
                 .setState(WaitForSelectorState.VISIBLE)
                 .setTimeout(uiTimeoutMs()));
         return this;
+    }
+
+    public EquipmentListPage cancel() {
+        page.getByTestId("equipment-create-cancel").click();
+        page.waitForURL(url -> url.matches(".*/equipment(?:\\?.*)?$"));
+        return new EquipmentListPage(page).waitForLoaded();
     }
 
     public int positionCount() {

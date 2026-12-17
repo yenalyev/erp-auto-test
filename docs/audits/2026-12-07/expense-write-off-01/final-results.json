@@ -1,0 +1,129 @@
+{
+  "latestCaseCounts": {
+    "PASS": 12,
+    "FAIL": 1
+  },
+  "cases": {
+    "TC-EXP-UI-003": {
+      "testCaseId": "TC-EXP-UI-003",
+      "status": "PASS",
+      "durationMs": 18826,
+      "errorMessage": null,
+      "executedAt": "2026-12-07T13:01:03",
+      "run": "expense-write-off-07-ui"
+    },
+    "TC-EXP-UI-006": {
+      "testCaseId": "TC-EXP-UI-006",
+      "status": "PASS",
+      "durationMs": 15034,
+      "errorMessage": null,
+      "executedAt": "2026-12-07T13:01:23",
+      "run": "expense-write-off-07-ui"
+    },
+    "TC-EXP-UI-004": {
+      "testCaseId": "TC-EXP-UI-004",
+      "status": "FAIL",
+      "durationMs": 16452,
+      "errorMessage": "Locator expected to be visible\nCall log:\n  - Locator.expect with timeout 5000ms\n  - waiting for getByText(\"Пошук за описом\", new Page.GetByTextOptions().setExact(true))",
+      "executedAt": "2026-12-07T13:05:13",
+      "run": "expense-write-off-10-description"
+    },
+    "TC-EXP-UI-005": {
+      "testCaseId": "TC-EXP-UI-005",
+      "status": "PASS",
+      "durationMs": 12186,
+      "errorMessage": null,
+      "executedAt": "2026-12-07T13:01:55",
+      "run": "expense-write-off-07-ui"
+    },
+    "TC-EXP-UI-002": {
+      "testCaseId": "TC-EXP-UI-002",
+      "status": "PASS",
+      "durationMs": 8769,
+      "errorMessage": null,
+      "executedAt": "2026-12-07T13:02:08",
+      "run": "expense-write-off-07-ui"
+    },
+    "TC-EXP-UI-001": {
+      "testCaseId": "TC-EXP-UI-001",
+      "status": "PASS",
+      "durationMs": 11919,
+      "errorMessage": null,
+      "executedAt": "2026-12-07T13:08:59",
+      "run": "expense-write-off-11-navigation"
+    },
+    "TC-EXP-API-004": {
+      "testCaseId": "TC-EXP-API-004",
+      "status": "PASS",
+      "durationMs": 8169,
+      "errorMessage": null,
+      "executedAt": "2026-12-07T12:54:11",
+      "run": "expense-write-off-05-dev"
+    },
+    "TC-EXP-API-006": {
+      "testCaseId": "TC-EXP-API-006",
+      "status": "PASS",
+      "durationMs": 10040,
+      "errorMessage": null,
+      "executedAt": "2026-12-07T12:54:19",
+      "run": "expense-write-off-05-dev"
+    },
+    "TC-EXP-API-007": {
+      "testCaseId": "TC-EXP-API-007",
+      "status": "PASS",
+      "durationMs": 4202,
+      "errorMessage": null,
+      "executedAt": "2026-12-07T12:54:29",
+      "run": "expense-write-off-05-dev"
+    },
+    "TC-EXP-API-003": {
+      "testCaseId": "TC-EXP-API-003",
+      "status": "PASS",
+      "durationMs": 4139,
+      "errorMessage": null,
+      "executedAt": "2026-12-07T12:54:33",
+      "run": "expense-write-off-05-dev"
+    },
+    "TC-EXP-API-002": {
+      "testCaseId": "TC-EXP-API-002",
+      "status": "PASS",
+      "durationMs": 33538,
+      "errorMessage": null,
+      "executedAt": "2026-12-07T12:54:37",
+      "run": "expense-write-off-05-dev"
+    },
+    "TC-EXP-API-001": {
+      "testCaseId": "TC-EXP-API-001",
+      "status": "PASS",
+      "durationMs": 7291,
+      "errorMessage": null,
+      "executedAt": "2026-12-07T12:55:11",
+      "run": "expense-write-off-05-dev"
+    },
+    "TC-EXP-API-005": {
+      "testCaseId": "TC-EXP-API-005",
+      "status": "PASS",
+      "durationMs": 17342,
+      "errorMessage": null,
+      "executedAt": "2026-12-07T12:55:18",
+      "run": "expense-write-off-05-dev"
+    }
+  },
+  "configurationFailures": [],
+  "framework": {
+    "total": 191,
+    "pass": 191,
+    "fail": 0,
+    "skip": 0,
+    "run": "expense-write-off-12-framework",
+    "completeness": [
+      {
+        "method": "allRunnableErpTestsAreRegisteredInRegressionSuite",
+        "status": "PASS"
+      }
+    ]
+  },
+  "cleanupVerified": true,
+  "tcmStageVerified": true,
+  "productionTcm": "BLOCKED_AUTO_REVIEW"
+}

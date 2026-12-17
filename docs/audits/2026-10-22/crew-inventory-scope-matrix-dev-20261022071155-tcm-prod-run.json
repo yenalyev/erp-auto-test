@@ -1,0 +1,160 @@
+{
+  "result": "SUCCESS",
+  "importResponse": {
+    "runId": 161,
+    "matched": 12,
+    "created": 12,
+    "updated": 0,
+    "skippedManual": 0,
+    "skippedOutOfScope": 0,
+    "unmatched": [],
+    "outOfScope": []
+  },
+  "run": {
+    "id": 161,
+    "name": "AUTO Інвентаризація — обидві ролі та 403 / dev",
+    "status": "COMPLETED",
+    "environment": "dev",
+    "version": null,
+    "assignee": "autotest",
+    "testPlanId": 34,
+    "testPlanName": "AUTO TP REQ-CREW-INVENTORY",
+    "startedAt": "2026-10-22T07:29:29.742489",
+    "completedAt": "2026-10-22T07:29:30.40858",
+    "createdAt": "2026-10-22T07:29:29.742636",
+    "items": [
+      {
+        "id": 19093,
+        "testId": "TC-CREW-INV-ACCESS-008",
+        "title": "Точка вильоту: облік на батальйоні й складі LOCATION; керівник LOCATION, типи усі; очікується 403",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-CREW-INV-ACCESS-008",
+        "executedAt": "2026-10-22T10:17:14.158"
+      },
+      {
+        "id": 19094,
+        "testId": "TC-CREW-INV-ACCESS-009",
+        "title": "Точка вильоту: облік на батальйоні й складі LOCATION; керівник SUBTREE, типи LOCATION; очікується 403",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-CREW-INV-ACCESS-009",
+        "executedAt": "2026-10-22T10:18:18.732"
+      },
+      {
+        "id": 19095,
+        "testId": "TC-CREW-INV-ACCESS-010",
+        "title": "Точка вильоту: облік на батальйоні й складі LOCATION; керівник SUBTREE, типи LOCATION, CREW; очікується 403",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-CREW-INV-ACCESS-010",
+        "executedAt": "2026-10-22T10:19:07.819"
+      },
+      {
+        "id": 19096,
+        "testId": "TC-CREW-INV-ACCESS-011",
+        "title": "Точка вильоту: облік на батальйоні й складі LOCATION; керівник SUBTREE, типи LOCATION, FLY_POINT; очікується 200",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-CREW-INV-ACCESS-011",
+        "executedAt": "2026-10-22T10:19:56.717"
+      },
+      {
+        "id": 19097,
+        "testId": "TC-CREW-INV-ACCESS-012",
+        "title": "Точка вильоту: облік на батальйоні й складі LOCATION; керівник SUBTREE, типи усі; очікується 200",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-CREW-INV-ACCESS-012",
+        "executedAt": "2026-10-22T10:21:00.09"
+      },
+      {
+        "id": 19098,
+        "testId": "TC-CREW-INV-ACCESS-013",
+        "title": "Точка вильоту: облік на батальйоні й складі SUBTREE; керівник LOCATION, типи усі; очікується 200",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-CREW-INV-ACCESS-013",
+        "executedAt": "2026-10-22T10:22:00.601"
+      },
+      {
+        "id": 19099,
+        "testId": "TC-CREW-INV-ACCESS-014",
+        "title": "Точка вильоту: облік на батальйоні й складі SUBTREE; керівник SUBTREE, типи LOCATION; очікується 200",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-CREW-INV-ACCESS-014",
+        "executedAt": "2026-10-22T10:23:00.68"
+      },
+      {
+        "id": 19100,
+        "testId": "TC-CREW-INV-ACCESS-015",
+        "title": "Точка вильоту: облік на батальйоні й складі SUBTREE; керівник SUBTREE, типи LOCATION, CREW; очікується 200",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-CREW-INV-ACCESS-015",
+        "executedAt": "2026-10-22T10:24:03.804"
+      },
+      {
+        "id": 19101,
+        "testId": "TC-CREW-INV-ACCESS-016",
+        "title": "Точка вильоту: облік на батальйоні й складі SUBTREE; керівник SUBTREE, типи LOCATION, FLY_POINT; очікується 200",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-CREW-INV-ACCESS-016",
+        "executedAt": "2026-10-22T10:25:05.501"
+      },
+      {
+        "id": 19102,
+        "testId": "TC-CREW-INV-ACCESS-017",
+        "title": "Точка вильоту: облік на батальйоні й складі SUBTREE; керівник SUBTREE, типи усі; очікується 200",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-CREW-INV-ACCESS-017",
+        "executedAt": "2026-10-22T10:26:11.315"
+      },
+      {
+        "id": 19103,
+        "testId": "TC-CREW-INV-ACCESS-018",
+        "title": "Екіпаж: облік на батальйоні й складі LOCATION; керівник SUBTREE, типи LOCATION, CREW; очікується 200",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-CREW-INV-ACCESS-018",
+        "executedAt": "2026-10-22T10:27:18.657"
+      },
+      {
+        "id": 19104,
+        "testId": "TC-CREW-INV-ACCESS-019",
+        "title": "Екіпаж: облік на батальйоні й складі LOCATION; керівник SUBTREE, типи LOCATION, FLY_POINT; очікується 403",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-CREW-INV-ACCESS-019",
+        "executedAt": "2026-10-22T10:28:15.115"
+      }
+    ]
+  }
+}

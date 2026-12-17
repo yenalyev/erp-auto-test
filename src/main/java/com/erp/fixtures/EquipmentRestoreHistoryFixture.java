@@ -20,6 +20,14 @@ public class EquipmentRestoreHistoryFixture extends EquipmentCommentFixture {
         return new StorageFixture(testContext, apiExecutor).getById(UserRole.ADMIN, source).getParent().getId();
     }
 
+    @Step("Повторно прочитати повний стан і закриття закріплення {id}")
+    public Map<String, Object> detail(Long id) {
+        var response = apiExecutor.execute(ApiEndpointDefinition.EQUIPMENT_GET_BY_ID, UserRole.ADMIN, null, id);
+        validateSuccess(response, "Read assignment detail");
+        Allure.addAttachment("Equipment " + id + " assignment detail", "application/json", response.asString(), ".json");
+        return response.jsonPath().getMap(".");
+    }
+
     @Step("Прочитати Історію операцій обладнання локації {storage}")
     public List<EquipmentHistoryResponse> operations(Long storage) {
         var today = LocalDate.now(ZoneId.of("Europe/Kyiv"));

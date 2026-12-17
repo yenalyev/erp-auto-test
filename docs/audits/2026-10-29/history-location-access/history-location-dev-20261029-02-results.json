@@ -1,0 +1,86 @@
+{
+  "counts": {
+    "PASS": 3,
+    "FAIL": 1,
+    "SKIPPED": 0
+  },
+  "configurationFailures": [],
+  "runDirectory": "C:\\Users\\gigam\\IdeaProjects\\erp-auto-test\\target\\history-location-dev-20261029-02",
+  "results": [
+    {
+      "testCaseId": "TC-HIST-TABS-UI-019",
+      "status": "PASS",
+      "durationMs": 21514,
+      "executedAt": "2026-10-29T12:06:41",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-HIST-TABS-UI-020",
+      "status": "FAIL",
+      "durationMs": 44889,
+      "executedAt": "2026-10-29T12:07:04",
+      "errorMessage": "Error {\n  message='Protocol error (Network.getResponseBody): No resource with given identifier found\n  name='Error\n  stack='Error: Protocol error (Network.getResponseBody): No resource with given identifier found\n    at C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-10866228110121054392\\package\\lib\\server\\chromium\\crConnection.js:135:16\n    at new Promise (<anonymous>)\n    at CRSession.send (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-10866228110121054392\\package\\lib\\server\\chromium\\crConnection.js:131:12)\n    at Response.getResponseBody [as _getResponseBodyCallback] (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-10866228110121054392\\package\\lib\\server\\chromium\\crNetworkManager.js:354:38)\n    at C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-10866228110121054392\\package\\lib\\server\\network.js:418:21\n    at async ResponseDispatcher.body (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-10866228110121054392\\package\\lib\\server\\dispatchers\\networkDispatchers.js:96:15)\n    at async LongStandingScope._race (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-10866228110121054392\\package\\lib\\utils\\manualPromise.js:96:14)\n}"
+    },
+    {
+      "testCaseId": "TC-HIST-TABS-UI-021",
+      "status": "PASS",
+      "durationMs": 31485,
+      "executedAt": "2026-10-29T12:07:49",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-HIST-TABS-UI-022",
+      "status": "PASS",
+      "durationMs": 29522,
+      "executedAt": "2026-10-29T12:08:21",
+      "errorMessage": null
+    }
+  ],
+  "cleanup": [
+    {
+      "method": "cleanupAccessData",
+      "status": "PASS"
+    },
+    {
+      "method": "globalTeardown",
+      "status": "PASS"
+    }
+  ],
+  "tcmImport": {
+    "projectId": 1,
+    "remoteRunId": "history-location-dev-20261029-02",
+    "environment": "dev",
+    "suite": "operation-history-resource-export",
+    "runName": "LOCATION P resource history isolation and adjacent regression — dev",
+    "results": [
+      {
+        "testCaseId": "TC-HIST-TABS-UI-019",
+        "status": "PASS",
+        "durationMs": 21514,
+        "executedAt": "2026-10-29T12:06:41",
+        "errorMessage": null
+      },
+      {
+        "testCaseId": "TC-HIST-TABS-UI-020",
+        "status": "FAIL",
+        "durationMs": 44889,
+        "executedAt": "2026-10-29T12:07:04",
+        "errorMessage": "Error {\n  message='Protocol error (Network.getResponseBody): No resource with given identifier found\n  name='Error\n  stack='Error: Protocol error (Network.getResponseBody): No resource with given identifier found\n    at C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-10866228110121054392\\package\\lib\\server\\chromium\\crConnection.js:135:16\n    at new Promise (<anonymous>)\n    at CRSession.send (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-10866228110121054392\\package\\lib\\server\\chromium\\crConnection.js:131:12)\n    at Response.getResponseBody [as _getResponseBodyCallback] (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-10866228110121054392\\package\\lib\\server\\chromium\\crNetworkManager.js:354:38)\n    at C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-10866228110121054392\\package\\lib\\server\\network.js:418:21\n    at async ResponseDispatcher.body (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-10866228110121054392\\package\\lib\\server\\dispatchers\\networkDispatchers.js:96:15)\n    at async LongStandingScope._race (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-10866228110121054392\\package\\lib\\utils\\manualPromise.js:96:14)\n}"
+      },
+      {
+        "testCaseId": "TC-HIST-TABS-UI-021",
+        "status": "PASS",
+        "durationMs": 31485,
+        "executedAt": "2026-10-29T12:07:49",
+        "errorMessage": null
+      },
+      {
+        "testCaseId": "TC-HIST-TABS-UI-022",
+        "status": "PASS",
+        "durationMs": 29522,
+        "executedAt": "2026-10-29T12:08:21",
+        "errorMessage": null
+      }
+    ]
+  }
+}

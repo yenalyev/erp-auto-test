@@ -1,0 +1,990 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testng-results ignored="0" total="15" passed="0" failed="0" skipped="15">
+  <reporter-output>
+  </reporter-output>
+  <suite started-at="2026-10-29T10:40:39 EET" name="Non-Series Excel Export" finished-at="2026-10-29T10:41:28 EET" duration-ms="48842">
+    <groups>
+    </groups>
+    <test started-at="2026-10-29T10:40:39 EET" name="Excel API and UI" finished-at="2026-10-29T10:41:28 EET" duration-ms="48842">
+      <class name="com.erp.tests.ui.NonSeriesExcelExportUiTest">
+        <test-method is-config="true" signature="baseTestClassSetup()[pri:0, instance:com.erp.tests.ui.NonSeriesExcelExportUiTest@78b7f805]" started-at="2026-10-29T10:41:13 EET" name="baseTestClassSetup" finished-at="2026-10-29T10:41:13 EET" duration-ms="13" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- baseTestClassSetup -->
+        <test-method is-config="true" signature="prepareExportData()[pri:0, instance:com.erp.tests.ui.NonSeriesExcelExportUiTest@78b7f805]" started-at="2026-10-29T10:41:13 EET" name="prepareExportData" finished-at="2026-10-29T10:41:18 EET" depends-on-methods="com.erp.tests.ui.BaseUITest.baseTestClassSetup" duration-ms="4782" status="FAIL">
+          <exception class="java.lang.RuntimeException">
+            <message>
+              <![CDATA[Fixture setup critical failure: Create filter fixture record (status=400, body={"errors":[{"field":"productResourceId","messages":["Оберіть несерійний виріб або введіть новий"]}]}, request=Request method: POST Request URI: https://dev.cukerochka.sbs/server/api/v1/non-series-production Proxy: <none> Request params: <none> Query params: <none> Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=application/json Cookies: <redacted> Multiparts: <none> Body: { "start": [ 2026, 10, 29 ], "end": [ 2026, 10, 29 ], "workerQty": 2, "product": "Альфа nspfilter-b1603d1b", "productResourceId": null, "newProduct": null, "amount": 2.0, "description": "Опис Альфа nspfilter-b1603d1b: Ґанок, апостроф ' та <>&\"\nДругий рядок", "status": "IN_PROGRESS", "storageId": 6296, "resourceUsageList": [ { "resourceId": 6468, "amount": 1.25, "batchUuid": null } ] })]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[java.lang.RuntimeException: Fixture setup critical failure: Create filter fixture record (status=400, body={"errors":[{"field":"productResourceId","messages":["Оберіть несерійний виріб або введіть новий"]}]}, request=Request method: POST Request URI: https://dev.cukerochka.sbs/server/api/v1/non-series-production Proxy: <none> Request params: <none> Query params: <none> Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=application/json Cookies: <redacted> Multiparts: <none> Body: { "start": [ 2026, 10, 29 ], "end": [ 2026, 10, 29 ], "workerQty": 2, "product": "Альфа nspfilter-b1603d1b", "productResourceId": null, "newProduct": null, "amount": 2.0, "description": "Опис Альфа nspfilter-b1603d1b: Ґанок, апостроф ' та <>&\"\nДругий рядок", "status": "IN_PROGRESS", "storageId": 6296, "resourceUsageList": [ { "resourceId": 6468, "amount": 1.25, "batchUuid": null } ] })
+at com.erp.fixtures.BaseFixture.validateSuccess(BaseFixture.java:353)
+at com.erp.fixtures.NonSeriesResourceFilterFixture.createWithDescription(NonSeriesResourceFilterFixture.java:143)
+at com.erp.fixtures.NonSeriesResourceFilterFixture.create(NonSeriesResourceFilterFixture.java:133)
+at com.erp.fixtures.NonSeriesResourceFilterFixture.prepare(NonSeriesResourceFilterFixture.java:83)
+at com.erp.fixtures.NonSeriesResourceFilterFixture.prepareExport(NonSeriesResourceFilterFixture.java:101)
+at com.erp.tests.ui.NonSeriesExcelExportUiTest.prepareExportData(NonSeriesExcelExportUiTest.java:30)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethodConsideringTimeout(MethodInvocationHelper.java:71)
+at org.testng.internal.invokers.ConfigInvoker.invokeConfigurationMethod(ConfigInvoker.java:400)
+at org.testng.internal.invokers.ConfigInvoker.invokeConfigurations(ConfigInvoker.java:333)
+at org.testng.internal.invokers.TestMethodWorker.invokeBeforeClassMethods(TestMethodWorker.java:188)
+at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:128)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+at org.testng.TestRunner.privateRun(TestRunner.java:739)
+at org.testng.TestRunner.run(TestRunner.java:614)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+at org.testng.TestNG.runSuites(TestNG.java:1112)
+at org.testng.TestNG.run(TestNG.java:1079)
+at org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:308)
+at org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:71)
+at org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:113)
+at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+]]>
+            </full-stacktrace>
+          </exception> <!-- java.lang.RuntimeException -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- prepareExportData -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.NonSeriesExcelExportUiTest@78b7f805]" started-at="2026-10-29T10:41:18 EET" name="testSetup" finished-at="2026-10-29T10:41:18 EET" duration-ms="306" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="exportsCombinedChangedAndClearedFilters()[pri:0, instance:com.erp.tests.ui.NonSeriesExcelExportUiTest@78b7f805]" started-at="2026-10-29T10:41:18 EET" name="exportsCombinedChangedAndClearedFilters" finished-at="2026-10-29T10:41:18 EET" duration-ms="0" status="SKIP">
+          <exception class="java.lang.RuntimeException">
+            <message>
+              <![CDATA[Fixture setup critical failure: Create filter fixture record (status=400, body={"errors":[{"field":"productResourceId","messages":["Оберіть несерійний виріб або введіть новий"]}]}, request=Request method: POST Request URI: https://dev.cukerochka.sbs/server/api/v1/non-series-production Proxy: <none> Request params: <none> Query params: <none> Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=application/json Cookies: <redacted> Multiparts: <none> Body: { "start": [ 2026, 10, 29 ], "end": [ 2026, 10, 29 ], "workerQty": 2, "product": "Альфа nspfilter-b1603d1b", "productResourceId": null, "newProduct": null, "amount": 2.0, "description": "Опис Альфа nspfilter-b1603d1b: Ґанок, апостроф ' та <>&\"\nДругий рядок", "status": "IN_PROGRESS", "storageId": 6296, "resourceUsageList": [ { "resourceId": 6468, "amount": 1.25, "batchUuid": null } ] })]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[java.lang.RuntimeException: Fixture setup critical failure: Create filter fixture record (status=400, body={"errors":[{"field":"productResourceId","messages":["Оберіть несерійний виріб або введіть новий"]}]}, request=Request method: POST Request URI: https://dev.cukerochka.sbs/server/api/v1/non-series-production Proxy: <none> Request params: <none> Query params: <none> Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=application/json Cookies: <redacted> Multiparts: <none> Body: { "start": [ 2026, 10, 29 ], "end": [ 2026, 10, 29 ], "workerQty": 2, "product": "Альфа nspfilter-b1603d1b", "productResourceId": null, "newProduct": null, "amount": 2.0, "description": "Опис Альфа nspfilter-b1603d1b: Ґанок, апостроф ' та <>&\"\nДругий рядок", "status": "IN_PROGRESS", "storageId": 6296, "resourceUsageList": [ { "resourceId": 6468, "amount": 1.25, "batchUuid": null } ] })
+at com.erp.fixtures.BaseFixture.validateSuccess(BaseFixture.java:353)
+at com.erp.fixtures.NonSeriesResourceFilterFixture.createWithDescription(NonSeriesResourceFilterFixture.java:143)
+at com.erp.fixtures.NonSeriesResourceFilterFixture.create(NonSeriesResourceFilterFixture.java:133)
+at com.erp.fixtures.NonSeriesResourceFilterFixture.prepare(NonSeriesResourceFilterFixture.java:83)
+at com.erp.fixtures.NonSeriesResourceFilterFixture.prepareExport(NonSeriesResourceFilterFixture.java:101)
+at com.erp.tests.ui.NonSeriesExcelExportUiTest.prepareExportData(NonSeriesExcelExportUiTest.java:30)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethodConsideringTimeout(MethodInvocationHelper.java:71)
+at org.testng.internal.invokers.ConfigInvoker.invokeConfigurationMethod(ConfigInvoker.java:400)
+at org.testng.internal.invokers.ConfigInvoker.invokeConfigurations(ConfigInvoker.java:333)
+at org.testng.internal.invokers.TestMethodWorker.invokeBeforeClassMethods(TestMethodWorker.java:188)
+at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:128)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+at org.testng.TestRunner.privateRun(TestRunner.java:739)
+at org.testng.TestRunner.run(TestRunner.java:614)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+at org.testng.TestNG.runSuites(TestNG.java:1112)
+at org.testng.TestNG.run(TestNG.java:1079)
+at org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:308)
+at org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:71)
+at org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:113)
+at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+]]>
+            </full-stacktrace>
+          </exception> <!-- java.lang.RuntimeException -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- exportsCombinedChangedAndClearedFilters -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.NonSeriesExcelExportUiTest@78b7f805]" started-at="2026-10-29T10:41:18 EET" name="uiTestTeardown" finished-at="2026-10-29T10:41:18 EET" duration-ms="21" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.NonSeriesExcelExportUiTest@78b7f805]" started-at="2026-10-29T10:41:18 EET" name="testTeardown" finished-at="2026-10-29T10:41:18 EET" duration-ms="3" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.NonSeriesExcelExportUiTest@78b7f805]" started-at="2026-10-29T10:41:18 EET" name="testSetup" finished-at="2026-10-29T10:41:19 EET" duration-ms="304" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="exportsEachActiveFilter()[pri:0, instance:com.erp.tests.ui.NonSeriesExcelExportUiTest@78b7f805]" started-at="2026-10-29T10:41:19 EET" name="exportsEachActiveFilter" finished-at="2026-10-29T10:41:19 EET" duration-ms="0" status="SKIP">
+          <exception class="java.lang.RuntimeException">
+            <message>
+              <![CDATA[Fixture setup critical failure: Create filter fixture record (status=400, body={"errors":[{"field":"productResourceId","messages":["Оберіть несерійний виріб або введіть новий"]}]}, request=Request method: POST Request URI: https://dev.cukerochka.sbs/server/api/v1/non-series-production Proxy: <none> Request params: <none> Query params: <none> Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=application/json Cookies: <redacted> Multiparts: <none> Body: { "start": [ 2026, 10, 29 ], "end": [ 2026, 10, 29 ], "workerQty": 2, "product": "Альфа nspfilter-b1603d1b", "productResourceId": null, "newProduct": null, "amount": 2.0, "description": "Опис Альфа nspfilter-b1603d1b: Ґанок, апостроф ' та <>&\"\nДругий рядок", "status": "IN_PROGRESS", "storageId": 6296, "resourceUsageList": [ { "resourceId": 6468, "amount": 1.25, "batchUuid": null } ] })]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[java.lang.RuntimeException: Fixture setup critical failure: Create filter fixture record (status=400, body={"errors":[{"field":"productResourceId","messages":["Оберіть несерійний виріб або введіть новий"]}]}, request=Request method: POST Request URI: https://dev.cukerochka.sbs/server/api/v1/non-series-production Proxy: <none> Request params: <none> Query params: <none> Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=application/json Cookies: <redacted> Multiparts: <none> Body: { "start": [ 2026, 10, 29 ], "end": [ 2026, 10, 29 ], "workerQty": 2, "product": "Альфа nspfilter-b1603d1b", "productResourceId": null, "newProduct": null, "amount": 2.0, "description": "Опис Альфа nspfilter-b1603d1b: Ґанок, апостроф ' та <>&\"\nДругий рядок", "status": "IN_PROGRESS", "storageId": 6296, "resourceUsageList": [ { "resourceId": 6468, "amount": 1.25, "batchUuid": null } ] })
+at com.erp.fixtures.BaseFixture.validateSuccess(BaseFixture.java:353)
+at com.erp.fixtures.NonSeriesResourceFilterFixture.createWithDescription(NonSeriesResourceFilterFixture.java:143)
+at com.erp.fixtures.NonSeriesResourceFilterFixture.create(NonSeriesResourceFilterFixture.java:133)
+at com.erp.fixtures.NonSeriesResourceFilterFixture.prepare(NonSeriesResourceFilterFixture.java:83)
+at com.erp.fixtures.NonSeriesResourceFilterFixture.prepareExport(NonSeriesResourceFilterFixture.java:101)
+at com.erp.tests.ui.NonSeriesExcelExportUiTest.prepareExportData(NonSeriesExcelExportUiTest.java:30)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethodConsideringTimeout(MethodInvocationHelper.java:71)
+at org.testng.internal.invokers.ConfigInvoker.invokeConfigurationMethod(ConfigInvoker.java:400)
+at org.testng.internal.invokers.ConfigInvoker.invokeConfigurations(ConfigInvoker.java:333)
+at org.testng.internal.invokers.TestMethodWorker.invokeBeforeClassMethods(TestMethodWorker.java:188)
+at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:128)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+at org.testng.TestRunner.privateRun(TestRunner.java:739)
+at org.testng.TestRunner.run(TestRunner.java:614)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+at org.testng.TestNG.runSuites(TestNG.java:1112)
+at org.testng.TestNG.run(TestNG.java:1079)
+at org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:308)
+at org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:71)
+at org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:113)
+at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+]]>
+            </full-stacktrace>
+          </exception> <!-- java.lang.RuntimeException -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- exportsEachActiveFilter -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.NonSeriesExcelExportUiTest@78b7f805]" started-at="2026-10-29T10:41:19 EET" name="uiTestTeardown" finished-at="2026-10-29T10:41:19 EET" duration-ms="23" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.NonSeriesExcelExportUiTest@78b7f805]" started-at="2026-10-29T10:41:19 EET" name="testTeardown" finished-at="2026-10-29T10:41:19 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.NonSeriesExcelExportUiTest@78b7f805]" started-at="2026-10-29T10:41:19 EET" name="testSetup" finished-at="2026-10-29T10:41:19 EET" duration-ms="323" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="exportsEmptySelection()[pri:0, instance:com.erp.tests.ui.NonSeriesExcelExportUiTest@78b7f805]" started-at="2026-10-29T10:41:19 EET" name="exportsEmptySelection" finished-at="2026-10-29T10:41:19 EET" duration-ms="0" status="SKIP">
+          <exception class="java.lang.RuntimeException">
+            <message>
+              <![CDATA[Fixture setup critical failure: Create filter fixture record (status=400, body={"errors":[{"field":"productResourceId","messages":["Оберіть несерійний виріб або введіть новий"]}]}, request=Request method: POST Request URI: https://dev.cukerochka.sbs/server/api/v1/non-series-production Proxy: <none> Request params: <none> Query params: <none> Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=application/json Cookies: <redacted> Multiparts: <none> Body: { "start": [ 2026, 10, 29 ], "end": [ 2026, 10, 29 ], "workerQty": 2, "product": "Альфа nspfilter-b1603d1b", "productResourceId": null, "newProduct": null, "amount": 2.0, "description": "Опис Альфа nspfilter-b1603d1b: Ґанок, апостроф ' та <>&\"\nДругий рядок", "status": "IN_PROGRESS", "storageId": 6296, "resourceUsageList": [ { "resourceId": 6468, "amount": 1.25, "batchUuid": null } ] })]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[java.lang.RuntimeException: Fixture setup critical failure: Create filter fixture record (status=400, body={"errors":[{"field":"productResourceId","messages":["Оберіть несерійний виріб або введіть новий"]}]}, request=Request method: POST Request URI: https://dev.cukerochka.sbs/server/api/v1/non-series-production Proxy: <none> Request params: <none> Query params: <none> Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=application/json Cookies: <redacted> Multiparts: <none> Body: { "start": [ 2026, 10, 29 ], "end": [ 2026, 10, 29 ], "workerQty": 2, "product": "Альфа nspfilter-b1603d1b", "productResourceId": null, "newProduct": null, "amount": 2.0, "description": "Опис Альфа nspfilter-b1603d1b: Ґанок, апостроф ' та <>&\"\nДругий рядок", "status": "IN_PROGRESS", "storageId": 6296, "resourceUsageList": [ { "resourceId": 6468, "amount": 1.25, "batchUuid": null } ] })
+at com.erp.fixtures.BaseFixture.validateSuccess(BaseFixture.java:353)
+at com.erp.fixtures.NonSeriesResourceFilterFixture.createWithDescription(NonSeriesResourceFilterFixture.java:143)
+at com.erp.fixtures.NonSeriesResourceFilterFixture.create(NonSeriesResourceFilterFixture.java:133)
+at com.erp.fixtures.NonSeriesResourceFilterFixture.prepare(NonSeriesResourceFilterFixture.java:83)
+at com.erp.fixtures.NonSeriesResourceFilterFixture.prepareExport(NonSeriesResourceFilterFixture.java:101)
+at com.erp.tests.ui.NonSeriesExcelExportUiTest.prepareExportData(NonSeriesExcelExportUiTest.java:30)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethodConsideringTimeout(MethodInvocationHelper.java:71)
+at org.testng.internal.invokers.ConfigInvoker.invokeConfigurationMethod(ConfigInvoker.java:400)
+at org.testng.internal.invokers.ConfigInvoker.invokeConfigurations(ConfigInvoker.java:333)
+at org.testng.internal.invokers.TestMethodWorker.invokeBeforeClassMethods(TestMethodWorker.java:188)
+at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:128)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+at org.testng.TestRunner.privateRun(TestRunner.java:739)
+at org.testng.TestRunner.run(TestRunner.java:614)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+at org.testng.TestNG.runSuites(TestNG.java:1112)
+at org.testng.TestNG.run(TestNG.java:1079)
+at org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:308)
+at org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:71)
+at org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:113)
+at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+]]>
+            </full-stacktrace>
+          </exception> <!-- java.lang.RuntimeException -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- exportsEmptySelection -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.NonSeriesExcelExportUiTest@78b7f805]" started-at="2026-10-29T10:41:19 EET" name="uiTestTeardown" finished-at="2026-10-29T10:41:19 EET" duration-ms="19" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.NonSeriesExcelExportUiTest@78b7f805]" started-at="2026-10-29T10:41:19 EET" name="testTeardown" finished-at="2026-10-29T10:41:19 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.NonSeriesExcelExportUiTest@78b7f805]" started-at="2026-10-29T10:41:19 EET" name="testSetup" finished-at="2026-10-29T10:41:20 EET" duration-ms="362" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="downloadsQuantityAndDescriptionColumns()[pri:90, instance:com.erp.tests.ui.NonSeriesExcelExportUiTest@78b7f805]" started-at="2026-10-29T10:41:20 EET" name="downloadsQuantityAndDescriptionColumns" finished-at="2026-10-29T10:41:20 EET" duration-ms="0" status="SKIP">
+          <exception class="java.lang.RuntimeException">
+            <message>
+              <![CDATA[Fixture setup critical failure: Create filter fixture record (status=400, body={"errors":[{"field":"productResourceId","messages":["Оберіть несерійний виріб або введіть новий"]}]}, request=Request method: POST Request URI: https://dev.cukerochka.sbs/server/api/v1/non-series-production Proxy: <none> Request params: <none> Query params: <none> Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=application/json Cookies: <redacted> Multiparts: <none> Body: { "start": [ 2026, 10, 29 ], "end": [ 2026, 10, 29 ], "workerQty": 2, "product": "Альфа nspfilter-b1603d1b", "productResourceId": null, "newProduct": null, "amount": 2.0, "description": "Опис Альфа nspfilter-b1603d1b: Ґанок, апостроф ' та <>&\"\nДругий рядок", "status": "IN_PROGRESS", "storageId": 6296, "resourceUsageList": [ { "resourceId": 6468, "amount": 1.25, "batchUuid": null } ] })]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[java.lang.RuntimeException: Fixture setup critical failure: Create filter fixture record (status=400, body={"errors":[{"field":"productResourceId","messages":["Оберіть несерійний виріб або введіть новий"]}]}, request=Request method: POST Request URI: https://dev.cukerochka.sbs/server/api/v1/non-series-production Proxy: <none> Request params: <none> Query params: <none> Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=application/json Cookies: <redacted> Multiparts: <none> Body: { "start": [ 2026, 10, 29 ], "end": [ 2026, 10, 29 ], "workerQty": 2, "product": "Альфа nspfilter-b1603d1b", "productResourceId": null, "newProduct": null, "amount": 2.0, "description": "Опис Альфа nspfilter-b1603d1b: Ґанок, апостроф ' та <>&\"\nДругий рядок", "status": "IN_PROGRESS", "storageId": 6296, "resourceUsageList": [ { "resourceId": 6468, "amount": 1.25, "batchUuid": null } ] })
+at com.erp.fixtures.BaseFixture.validateSuccess(BaseFixture.java:353)
+at com.erp.fixtures.NonSeriesResourceFilterFixture.createWithDescription(NonSeriesResourceFilterFixture.java:143)
+at com.erp.fixtures.NonSeriesResourceFilterFixture.create(NonSeriesResourceFilterFixture.java:133)
+at com.erp.fixtures.NonSeriesResourceFilterFixture.prepare(NonSeriesResourceFilterFixture.java:83)
+at com.erp.fixtures.NonSeriesResourceFilterFixture.prepareExport(NonSeriesResourceFilterFixture.java:101)
+at com.erp.tests.ui.NonSeriesExcelExportUiTest.prepareExportData(NonSeriesExcelExportUiTest.java:30)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethodConsideringTimeout(MethodInvocationHelper.java:71)
+at org.testng.internal.invokers.ConfigInvoker.invokeConfigurationMethod(ConfigInvoker.java:400)
+at org.testng.internal.invokers.ConfigInvoker.invokeConfigurations(ConfigInvoker.java:333)
+at org.testng.internal.invokers.TestMethodWorker.invokeBeforeClassMethods(TestMethodWorker.java:188)
+at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:128)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+at org.testng.TestRunner.privateRun(TestRunner.java:739)
+at org.testng.TestRunner.run(TestRunner.java:614)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+at org.testng.TestNG.runSuites(TestNG.java:1112)
+at org.testng.TestNG.run(TestNG.java:1079)
+at org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:308)
+at org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:71)
+at org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:113)
+at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+]]>
+            </full-stacktrace>
+          </exception> <!-- java.lang.RuntimeException -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- downloadsQuantityAndDescriptionColumns -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.NonSeriesExcelExportUiTest@78b7f805]" started-at="2026-10-29T10:41:20 EET" name="uiTestTeardown" finished-at="2026-10-29T10:41:20 EET" duration-ms="18" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.NonSeriesExcelExportUiTest@78b7f805]" started-at="2026-10-29T10:41:20 EET" name="testTeardown" finished-at="2026-10-29T10:41:20 EET" duration-ms="3" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.NonSeriesExcelExportUiTest@78b7f805]" started-at="2026-10-29T10:41:20 EET" name="testSetup" finished-at="2026-10-29T10:41:20 EET" duration-ms="332" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="exportsEveryPageFromSecondUiPage()[pri:100, instance:com.erp.tests.ui.NonSeriesExcelExportUiTest@78b7f805]" started-at="2026-10-29T10:41:20 EET" name="exportsEveryPageFromSecondUiPage" finished-at="2026-10-29T10:41:20 EET" duration-ms="0" status="SKIP">
+          <exception class="java.lang.RuntimeException">
+            <message>
+              <![CDATA[Fixture setup critical failure: Create filter fixture record (status=400, body={"errors":[{"field":"productResourceId","messages":["Оберіть несерійний виріб або введіть новий"]}]}, request=Request method: POST Request URI: https://dev.cukerochka.sbs/server/api/v1/non-series-production Proxy: <none> Request params: <none> Query params: <none> Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=application/json Cookies: <redacted> Multiparts: <none> Body: { "start": [ 2026, 10, 29 ], "end": [ 2026, 10, 29 ], "workerQty": 2, "product": "Альфа nspfilter-b1603d1b", "productResourceId": null, "newProduct": null, "amount": 2.0, "description": "Опис Альфа nspfilter-b1603d1b: Ґанок, апостроф ' та <>&\"\nДругий рядок", "status": "IN_PROGRESS", "storageId": 6296, "resourceUsageList": [ { "resourceId": 6468, "amount": 1.25, "batchUuid": null } ] })]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[java.lang.RuntimeException: Fixture setup critical failure: Create filter fixture record (status=400, body={"errors":[{"field":"productResourceId","messages":["Оберіть несерійний виріб або введіть новий"]}]}, request=Request method: POST Request URI: https://dev.cukerochka.sbs/server/api/v1/non-series-production Proxy: <none> Request params: <none> Query params: <none> Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=application/json Cookies: <redacted> Multiparts: <none> Body: { "start": [ 2026, 10, 29 ], "end": [ 2026, 10, 29 ], "workerQty": 2, "product": "Альфа nspfilter-b1603d1b", "productResourceId": null, "newProduct": null, "amount": 2.0, "description": "Опис Альфа nspfilter-b1603d1b: Ґанок, апостроф ' та <>&\"\nДругий рядок", "status": "IN_PROGRESS", "storageId": 6296, "resourceUsageList": [ { "resourceId": 6468, "amount": 1.25, "batchUuid": null } ] })
+at com.erp.fixtures.BaseFixture.validateSuccess(BaseFixture.java:353)
+at com.erp.fixtures.NonSeriesResourceFilterFixture.createWithDescription(NonSeriesResourceFilterFixture.java:143)
+at com.erp.fixtures.NonSeriesResourceFilterFixture.create(NonSeriesResourceFilterFixture.java:133)
+at com.erp.fixtures.NonSeriesResourceFilterFixture.prepare(NonSeriesResourceFilterFixture.java:83)
+at com.erp.fixtures.NonSeriesResourceFilterFixture.prepareExport(NonSeriesResourceFilterFixture.java:101)
+at com.erp.tests.ui.NonSeriesExcelExportUiTest.prepareExportData(NonSeriesExcelExportUiTest.java:30)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethodConsideringTimeout(MethodInvocationHelper.java:71)
+at org.testng.internal.invokers.ConfigInvoker.invokeConfigurationMethod(ConfigInvoker.java:400)
+at org.testng.internal.invokers.ConfigInvoker.invokeConfigurations(ConfigInvoker.java:333)
+at org.testng.internal.invokers.TestMethodWorker.invokeBeforeClassMethods(TestMethodWorker.java:188)
+at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:128)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+at org.testng.TestRunner.privateRun(TestRunner.java:739)
+at org.testng.TestRunner.run(TestRunner.java:614)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+at org.testng.TestNG.runSuites(TestNG.java:1112)
+at org.testng.TestNG.run(TestNG.java:1079)
+at org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:308)
+at org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:71)
+at org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:113)
+at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+]]>
+            </full-stacktrace>
+          </exception> <!-- java.lang.RuntimeException -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- exportsEveryPageFromSecondUiPage -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.NonSeriesExcelExportUiTest@78b7f805]" started-at="2026-10-29T10:41:21 EET" name="uiTestTeardown" finished-at="2026-10-29T10:41:21 EET" duration-ms="20" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.NonSeriesExcelExportUiTest@78b7f805]" started-at="2026-10-29T10:41:21 EET" name="testTeardown" finished-at="2026-10-29T10:41:21 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="cleanupExportData()[pri:0, instance:com.erp.tests.ui.NonSeriesExcelExportUiTest@78b7f805]" started-at="2026-10-29T10:41:21 EET" name="cleanupExportData" finished-at="2026-10-29T10:41:28 EET" duration-ms="7520" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupExportData -->
+        <test-method is-config="true" signature="classTeardown()[pri:0, instance:com.erp.tests.ui.NonSeriesExcelExportUiTest@78b7f805]" started-at="2026-10-29T10:41:28 EET" name="classTeardown" finished-at="2026-10-29T10:41:28 EET" duration-ms="20" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- classTeardown -->
+      </class> <!-- com.erp.tests.ui.NonSeriesExcelExportUiTest -->
+      <class name="com.erp.tests.functional.non_series_production.NonSeriesExcelExportApiTest">
+        <test-method is-config="true" signature="globalSetup()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesExcelExportApiTest@2d5a1588]" started-at="2026-10-29T10:40:27 EET" name="globalSetup" finished-at="2026-10-29T10:40:39 EET" duration-ms="12460" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- globalSetup -->
+        <test-method is-config="true" signature="baseTestClassSetup()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesExcelExportApiTest@2d5a1588]" started-at="2026-10-29T10:40:40 EET" name="baseTestClassSetup" finished-at="2026-10-29T10:40:40 EET" duration-ms="8" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- baseTestClassSetup -->
+        <test-method is-config="true" signature="setupFunctionalContext()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesExcelExportApiTest@2d5a1588]" started-at="2026-10-29T10:40:40 EET" name="setupFunctionalContext" finished-at="2026-10-29T10:40:40 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- setupFunctionalContext -->
+        <test-method is-config="true" signature="prepareExportData()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesExcelExportApiTest@2d5a1588]" started-at="2026-10-29T10:40:40 EET" name="prepareExportData" finished-at="2026-10-29T10:41:02 EET" depends-on-methods="com.erp.tests.BaseTest.baseTestClassSetup" duration-ms="22305" status="FAIL">
+          <exception class="java.lang.RuntimeException">
+            <message>
+              <![CDATA[Fixture setup critical failure: Create filter fixture record (status=400, body={"errors":[{"field":"productResourceId","messages":["Оберіть несерійний виріб або введіть новий"]}]}, request=Request method: POST Request URI: https://dev.cukerochka.sbs/server/api/v1/non-series-production Proxy: <none> Request params: <none> Query params: <none> Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=application/json Cookies: <redacted> Multiparts: <none> Body: { "start": [ 2026, 10, 29 ], "end": [ 2026, 10, 29 ], "workerQty": 2, "product": "Альфа nspfilter-c5626595", "productResourceId": null, "newProduct": null, "amount": 2.0, "description": "Опис Альфа nspfilter-c5626595: Ґанок, апостроф ' та <>&\"\nДругий рядок", "status": "IN_PROGRESS", "storageId": 6292, "resourceUsageList": [ { "resourceId": 6465, "amount": 1.25, "batchUuid": null } ] })]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[java.lang.RuntimeException: Fixture setup critical failure: Create filter fixture record (status=400, body={"errors":[{"field":"productResourceId","messages":["Оберіть несерійний виріб або введіть новий"]}]}, request=Request method: POST Request URI: https://dev.cukerochka.sbs/server/api/v1/non-series-production Proxy: <none> Request params: <none> Query params: <none> Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=application/json Cookies: <redacted> Multiparts: <none> Body: { "start": [ 2026, 10, 29 ], "end": [ 2026, 10, 29 ], "workerQty": 2, "product": "Альфа nspfilter-c5626595", "productResourceId": null, "newProduct": null, "amount": 2.0, "description": "Опис Альфа nspfilter-c5626595: Ґанок, апостроф ' та <>&\"\nДругий рядок", "status": "IN_PROGRESS", "storageId": 6292, "resourceUsageList": [ { "resourceId": 6465, "amount": 1.25, "batchUuid": null } ] })
+at com.erp.fixtures.BaseFixture.validateSuccess(BaseFixture.java:353)
+at com.erp.fixtures.NonSeriesResourceFilterFixture.createWithDescription(NonSeriesResourceFilterFixture.java:143)
+at com.erp.fixtures.NonSeriesResourceFilterFixture.create(NonSeriesResourceFilterFixture.java:133)
+at com.erp.fixtures.NonSeriesResourceFilterFixture.prepare(NonSeriesResourceFilterFixture.java:83)
+at com.erp.fixtures.NonSeriesResourceFilterFixture.prepareExport(NonSeriesResourceFilterFixture.java:101)
+at com.erp.tests.functional.non_series_production.NonSeriesExcelExportApiTest.prepareExportData(NonSeriesExcelExportApiTest.java:29)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethodConsideringTimeout(MethodInvocationHelper.java:71)
+at org.testng.internal.invokers.ConfigInvoker.invokeConfigurationMethod(ConfigInvoker.java:400)
+at org.testng.internal.invokers.ConfigInvoker.invokeConfigurations(ConfigInvoker.java:333)
+at org.testng.internal.invokers.TestMethodWorker.invokeBeforeClassMethods(TestMethodWorker.java:188)
+at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:128)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+at org.testng.TestRunner.privateRun(TestRunner.java:739)
+at org.testng.TestRunner.run(TestRunner.java:614)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+at org.testng.TestNG.runSuites(TestNG.java:1112)
+at org.testng.TestNG.run(TestNG.java:1079)
+at org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:308)
+at org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:71)
+at org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:113)
+at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+]]>
+            </full-stacktrace>
+          </exception> <!-- java.lang.RuntimeException -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- prepareExportData -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesExcelExportApiTest@2d5a1588]" started-at="2026-10-29T10:41:03 EET" name="testSetup" finished-at="2026-10-29T10:41:03 EET" duration-ms="7" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="exportsAllPagesAndScopesLocationsWithoutMutations()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesExcelExportApiTest@2d5a1588]" started-at="2026-10-29T10:41:03 EET" name="exportsAllPagesAndScopesLocationsWithoutMutations" finished-at="2026-10-29T10:41:03 EET" duration-ms="0" status="SKIP">
+          <exception class="java.lang.RuntimeException">
+            <message>
+              <![CDATA[Fixture setup critical failure: Create filter fixture record (status=400, body={"errors":[{"field":"productResourceId","messages":["Оберіть несерійний виріб або введіть новий"]}]}, request=Request method: POST Request URI: https://dev.cukerochka.sbs/server/api/v1/non-series-production Proxy: <none> Request params: <none> Query params: <none> Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=application/json Cookies: <redacted> Multiparts: <none> Body: { "start": [ 2026, 10, 29 ], "end": [ 2026, 10, 29 ], "workerQty": 2, "product": "Альфа nspfilter-c5626595", "productResourceId": null, "newProduct": null, "amount": 2.0, "description": "Опис Альфа nspfilter-c5626595: Ґанок, апостроф ' та <>&\"\nДругий рядок", "status": "IN_PROGRESS", "storageId": 6292, "resourceUsageList": [ { "resourceId": 6465, "amount": 1.25, "batchUuid": null } ] })]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[java.lang.RuntimeException: Fixture setup critical failure: Create filter fixture record (status=400, body={"errors":[{"field":"productResourceId","messages":["Оберіть несерійний виріб або введіть новий"]}]}, request=Request method: POST Request URI: https://dev.cukerochka.sbs/server/api/v1/non-series-production Proxy: <none> Request params: <none> Query params: <none> Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=application/json Cookies: <redacted> Multiparts: <none> Body: { "start": [ 2026, 10, 29 ], "end": [ 2026, 10, 29 ], "workerQty": 2, "product": "Альфа nspfilter-c5626595", "productResourceId": null, "newProduct": null, "amount": 2.0, "description": "Опис Альфа nspfilter-c5626595: Ґанок, апостроф ' та <>&\"\nДругий рядок", "status": "IN_PROGRESS", "storageId": 6292, "resourceUsageList": [ { "resourceId": 6465, "amount": 1.25, "batchUuid": null } ] })
+at com.erp.fixtures.BaseFixture.validateSuccess(BaseFixture.java:353)
+at com.erp.fixtures.NonSeriesResourceFilterFixture.createWithDescription(NonSeriesResourceFilterFixture.java:143)
+at com.erp.fixtures.NonSeriesResourceFilterFixture.create(NonSeriesResourceFilterFixture.java:133)
+at com.erp.fixtures.NonSeriesResourceFilterFixture.prepare(NonSeriesResourceFilterFixture.java:83)
+at com.erp.fixtures.NonSeriesResourceFilterFixture.prepareExport(NonSeriesResourceFilterFixture.java:101)
+at com.erp.tests.functional.non_series_production.NonSeriesExcelExportApiTest.prepareExportData(NonSeriesExcelExportApiTest.java:29)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethodConsideringTimeout(MethodInvocationHelper.java:71)
+at org.testng.internal.invokers.ConfigInvoker.invokeConfigurationMethod(ConfigInvoker.java:400)
+at org.testng.internal.invokers.ConfigInvoker.invokeConfigurations(ConfigInvoker.java:333)
+at org.testng.internal.invokers.TestMethodWorker.invokeBeforeClassMethods(TestMethodWorker.java:188)
+at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:128)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+at org.testng.TestRunner.privateRun(TestRunner.java:739)
+at org.testng.TestRunner.run(TestRunner.java:614)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+at org.testng.TestNG.runSuites(TestNG.java:1112)
+at org.testng.TestNG.run(TestNG.java:1079)
+at org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:308)
+at org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:71)
+at org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:113)
+at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+]]>
+            </full-stacktrace>
+          </exception> <!-- java.lang.RuntimeException -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- exportsAllPagesAndScopesLocationsWithoutMutations -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesExcelExportApiTest@2d5a1588]" started-at="2026-10-29T10:41:03 EET" name="testTeardown" finished-at="2026-10-29T10:41:03 EET" duration-ms="7" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesExcelExportApiTest@2d5a1588]" started-at="2026-10-29T10:41:03 EET" name="testSetup" finished-at="2026-10-29T10:41:03 EET" duration-ms="3" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="exportsDescriptionsIncludingEmptyValues()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesExcelExportApiTest@2d5a1588]" started-at="2026-10-29T10:41:03 EET" name="exportsDescriptionsIncludingEmptyValues" finished-at="2026-10-29T10:41:03 EET" duration-ms="0" status="SKIP">
+          <exception class="java.lang.RuntimeException">
+            <message>
+              <![CDATA[Fixture setup critical failure: Create filter fixture record (status=400, body={"errors":[{"field":"productResourceId","messages":["Оберіть несерійний виріб або введіть новий"]}]}, request=Request method: POST Request URI: https://dev.cukerochka.sbs/server/api/v1/non-series-production Proxy: <none> Request params: <none> Query params: <none> Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=application/json Cookies: <redacted> Multiparts: <none> Body: { "start": [ 2026, 10, 29 ], "end": [ 2026, 10, 29 ], "workerQty": 2, "product": "Альфа nspfilter-c5626595", "productResourceId": null, "newProduct": null, "amount": 2.0, "description": "Опис Альфа nspfilter-c5626595: Ґанок, апостроф ' та <>&\"\nДругий рядок", "status": "IN_PROGRESS", "storageId": 6292, "resourceUsageList": [ { "resourceId": 6465, "amount": 1.25, "batchUuid": null } ] })]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[java.lang.RuntimeException: Fixture setup critical failure: Create filter fixture record (status=400, body={"errors":[{"field":"productResourceId","messages":["Оберіть несерійний виріб або введіть новий"]}]}, request=Request method: POST Request URI: https://dev.cukerochka.sbs/server/api/v1/non-series-production Proxy: <none> Request params: <none> Query params: <none> Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=application/json Cookies: <redacted> Multiparts: <none> Body: { "start": [ 2026, 10, 29 ], "end": [ 2026, 10, 29 ], "workerQty": 2, "product": "Альфа nspfilter-c5626595", "productResourceId": null, "newProduct": null, "amount": 2.0, "description": "Опис Альфа nspfilter-c5626595: Ґанок, апостроф ' та <>&\"\nДругий рядок", "status": "IN_PROGRESS", "storageId": 6292, "resourceUsageList": [ { "resourceId": 6465, "amount": 1.25, "batchUuid": null } ] })
+at com.erp.fixtures.BaseFixture.validateSuccess(BaseFixture.java:353)
+at com.erp.fixtures.NonSeriesResourceFilterFixture.createWithDescription(NonSeriesResourceFilterFixture.java:143)
+at com.erp.fixtures.NonSeriesResourceFilterFixture.create(NonSeriesResourceFilterFixture.java:133)
+at com.erp.fixtures.NonSeriesResourceFilterFixture.prepare(NonSeriesResourceFilterFixture.java:83)
+at com.erp.fixtures.NonSeriesResourceFilterFixture.prepareExport(NonSeriesResourceFilterFixture.java:101)
+at com.erp.tests.functional.non_series_production.NonSeriesExcelExportApiTest.prepareExportData(NonSeriesExcelExportApiTest.java:29)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethodConsideringTimeout(MethodInvocationHelper.java:71)
+at org.testng.internal.invokers.ConfigInvoker.invokeConfigurationMethod(ConfigInvoker.java:400)
+at org.testng.internal.invokers.ConfigInvoker.invokeConfigurations(ConfigInvoker.java:333)
+at org.testng.internal.invokers.TestMethodWorker.invokeBeforeClassMethods(TestMethodWorker.java:188)
+at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:128)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+at org.testng.TestRunner.privateRun(TestRunner.java:739)
+at org.testng.TestRunner.run(TestRunner.java:614)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+at org.testng.TestNG.runSuites(TestNG.java:1112)
+at org.testng.TestNG.run(TestNG.java:1079)
+at org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:308)
+at org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:71)
+at org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:113)
+at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+]]>
+            </full-stacktrace>
+          </exception> <!-- java.lang.RuntimeException -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- exportsDescriptionsIncludingEmptyValues -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesExcelExportApiTest@2d5a1588]" started-at="2026-10-29T10:41:03 EET" name="testTeardown" finished-at="2026-10-29T10:41:03 EET" duration-ms="3" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesExcelExportApiTest@2d5a1588]" started-at="2026-10-29T10:41:03 EET" name="testSetup" finished-at="2026-10-29T10:41:03 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="exportsPerUnitQuantityColumn()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesExcelExportApiTest@2d5a1588]" started-at="2026-10-29T10:41:03 EET" name="exportsPerUnitQuantityColumn" finished-at="2026-10-29T10:41:03 EET" duration-ms="1" status="SKIP">
+          <exception class="java.lang.RuntimeException">
+            <message>
+              <![CDATA[Fixture setup critical failure: Create filter fixture record (status=400, body={"errors":[{"field":"productResourceId","messages":["Оберіть несерійний виріб або введіть новий"]}]}, request=Request method: POST Request URI: https://dev.cukerochka.sbs/server/api/v1/non-series-production Proxy: <none> Request params: <none> Query params: <none> Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=application/json Cookies: <redacted> Multiparts: <none> Body: { "start": [ 2026, 10, 29 ], "end": [ 2026, 10, 29 ], "workerQty": 2, "product": "Альфа nspfilter-c5626595", "productResourceId": null, "newProduct": null, "amount": 2.0, "description": "Опис Альфа nspfilter-c5626595: Ґанок, апостроф ' та <>&\"\nДругий рядок", "status": "IN_PROGRESS", "storageId": 6292, "resourceUsageList": [ { "resourceId": 6465, "amount": 1.25, "batchUuid": null } ] })]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[java.lang.RuntimeException: Fixture setup critical failure: Create filter fixture record (status=400, body={"errors":[{"field":"productResourceId","messages":["Оберіть несерійний виріб або введіть новий"]}]}, request=Request method: POST Request URI: https://dev.cukerochka.sbs/server/api/v1/non-series-production Proxy: <none> Request params: <none> Query params: <none> Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=application/json Cookies: <redacted> Multiparts: <none> Body: { "start": [ 2026, 10, 29 ], "end": [ 2026, 10, 29 ], "workerQty": 2, "product": "Альфа nspfilter-c5626595", "productResourceId": null, "newProduct": null, "amount": 2.0, "description": "Опис Альфа nspfilter-c5626595: Ґанок, апостроф ' та <>&\"\nДругий рядок", "status": "IN_PROGRESS", "storageId": 6292, "resourceUsageList": [ { "resourceId": 6465, "amount": 1.25, "batchUuid": null } ] })
+at com.erp.fixtures.BaseFixture.validateSuccess(BaseFixture.java:353)
+at com.erp.fixtures.NonSeriesResourceFilterFixture.createWithDescription(NonSeriesResourceFilterFixture.java:143)
+at com.erp.fixtures.NonSeriesResourceFilterFixture.create(NonSeriesResourceFilterFixture.java:133)
+at com.erp.fixtures.NonSeriesResourceFilterFixture.prepare(NonSeriesResourceFilterFixture.java:83)
+at com.erp.fixtures.NonSeriesResourceFilterFixture.prepareExport(NonSeriesResourceFilterFixture.java:101)
+at com.erp.tests.functional.non_series_production.NonSeriesExcelExportApiTest.prepareExportData(NonSeriesExcelExportApiTest.java:29)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethodConsideringTimeout(MethodInvocationHelper.java:71)
+at org.testng.internal.invokers.ConfigInvoker.invokeConfigurationMethod(ConfigInvoker.java:400)
+at org.testng.internal.invokers.ConfigInvoker.invokeConfigurations(ConfigInvoker.java:333)
+at org.testng.internal.invokers.TestMethodWorker.invokeBeforeClassMethods(TestMethodWorker.java:188)
+at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:128)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+at org.testng.TestRunner.privateRun(TestRunner.java:739)
+at org.testng.TestRunner.run(TestRunner.java:614)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+at org.testng.TestNG.runSuites(TestNG.java:1112)
+at org.testng.TestNG.run(TestNG.java:1079)
+at org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:308)
+at org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:71)
+at org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:113)
+at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+]]>
+            </full-stacktrace>
+          </exception> <!-- java.lang.RuntimeException -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- exportsPerUnitQuantityColumn -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesExcelExportApiTest@2d5a1588]" started-at="2026-10-29T10:41:03 EET" name="testTeardown" finished-at="2026-10-29T10:41:03 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesExcelExportApiTest@2d5a1588]" started-at="2026-10-29T10:41:03 EET" name="testSetup" finished-at="2026-10-29T10:41:03 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="exportsUnfilteredSelectionAndWorkbookFields()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesExcelExportApiTest@2d5a1588]" started-at="2026-10-29T10:41:03 EET" name="exportsUnfilteredSelectionAndWorkbookFields" finished-at="2026-10-29T10:41:03 EET" duration-ms="0" status="SKIP">
+          <exception class="java.lang.RuntimeException">
+            <message>
+              <![CDATA[Fixture setup critical failure: Create filter fixture record (status=400, body={"errors":[{"field":"productResourceId","messages":["Оберіть несерійний виріб або введіть новий"]}]}, request=Request method: POST Request URI: https://dev.cukerochka.sbs/server/api/v1/non-series-production Proxy: <none> Request params: <none> Query params: <none> Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=application/json Cookies: <redacted> Multiparts: <none> Body: { "start": [ 2026, 10, 29 ], "end": [ 2026, 10, 29 ], "workerQty": 2, "product": "Альфа nspfilter-c5626595", "productResourceId": null, "newProduct": null, "amount": 2.0, "description": "Опис Альфа nspfilter-c5626595: Ґанок, апостроф ' та <>&\"\nДругий рядок", "status": "IN_PROGRESS", "storageId": 6292, "resourceUsageList": [ { "resourceId": 6465, "amount": 1.25, "batchUuid": null } ] })]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[java.lang.RuntimeException: Fixture setup critical failure: Create filter fixture record (status=400, body={"errors":[{"field":"productResourceId","messages":["Оберіть несерійний виріб або введіть новий"]}]}, request=Request method: POST Request URI: https://dev.cukerochka.sbs/server/api/v1/non-series-production Proxy: <none> Request params: <none> Query params: <none> Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=application/json Cookies: <redacted> Multiparts: <none> Body: { "start": [ 2026, 10, 29 ], "end": [ 2026, 10, 29 ], "workerQty": 2, "product": "Альфа nspfilter-c5626595", "productResourceId": null, "newProduct": null, "amount": 2.0, "description": "Опис Альфа nspfilter-c5626595: Ґанок, апостроф ' та <>&\"\nДругий рядок", "status": "IN_PROGRESS", "storageId": 6292, "resourceUsageList": [ { "resourceId": 6465, "amount": 1.25, "batchUuid": null } ] })
+at com.erp.fixtures.BaseFixture.validateSuccess(BaseFixture.java:353)
+at com.erp.fixtures.NonSeriesResourceFilterFixture.createWithDescription(NonSeriesResourceFilterFixture.java:143)
+at com.erp.fixtures.NonSeriesResourceFilterFixture.create(NonSeriesResourceFilterFixture.java:133)
+at com.erp.fixtures.NonSeriesResourceFilterFixture.prepare(NonSeriesResourceFilterFixture.java:83)
+at com.erp.fixtures.NonSeriesResourceFilterFixture.prepareExport(NonSeriesResourceFilterFixture.java:101)
+at com.erp.tests.functional.non_series_production.NonSeriesExcelExportApiTest.prepareExportData(NonSeriesExcelExportApiTest.java:29)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethodConsideringTimeout(MethodInvocationHelper.java:71)
+at org.testng.internal.invokers.ConfigInvoker.invokeConfigurationMethod(ConfigInvoker.java:400)
+at org.testng.internal.invokers.ConfigInvoker.invokeConfigurations(ConfigInvoker.java:333)
+at org.testng.internal.invokers.TestMethodWorker.invokeBeforeClassMethods(TestMethodWorker.java:188)
+at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:128)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+at org.testng.TestRunner.privateRun(TestRunner.java:739)
+at org.testng.TestRunner.run(TestRunner.java:614)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+at org.testng.TestNG.runSuites(TestNG.java:1112)
+at org.testng.TestNG.run(TestNG.java:1079)
+at org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:308)
+at org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:71)
+at org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:113)
+at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+]]>
+            </full-stacktrace>
+          </exception> <!-- java.lang.RuntimeException -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- exportsUnfilteredSelectionAndWorkbookFields -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesExcelExportApiTest@2d5a1588]" started-at="2026-10-29T10:41:03 EET" name="testTeardown" finished-at="2026-10-29T10:41:03 EET" duration-ms="6" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesExcelExportApiTest@2d5a1588]" started-at="2026-10-29T10:41:03 EET" name="testSetup" finished-at="2026-10-29T10:41:03 EET" duration-ms="7" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="filtersByInclusiveDateRange()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesExcelExportApiTest@2d5a1588]" started-at="2026-10-29T10:41:03 EET" name="filtersByInclusiveDateRange" finished-at="2026-10-29T10:41:03 EET" duration-ms="0" status="SKIP">
+          <exception class="java.lang.RuntimeException">
+            <message>
+              <![CDATA[Fixture setup critical failure: Create filter fixture record (status=400, body={"errors":[{"field":"productResourceId","messages":["Оберіть несерійний виріб або введіть новий"]}]}, request=Request method: POST Request URI: https://dev.cukerochka.sbs/server/api/v1/non-series-production Proxy: <none> Request params: <none> Query params: <none> Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=application/json Cookies: <redacted> Multiparts: <none> Body: { "start": [ 2026, 10, 29 ], "end": [ 2026, 10, 29 ], "workerQty": 2, "product": "Альфа nspfilter-c5626595", "productResourceId": null, "newProduct": null, "amount": 2.0, "description": "Опис Альфа nspfilter-c5626595: Ґанок, апостроф ' та <>&\"\nДругий рядок", "status": "IN_PROGRESS", "storageId": 6292, "resourceUsageList": [ { "resourceId": 6465, "amount": 1.25, "batchUuid": null } ] })]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[java.lang.RuntimeException: Fixture setup critical failure: Create filter fixture record (status=400, body={"errors":[{"field":"productResourceId","messages":["Оберіть несерійний виріб або введіть новий"]}]}, request=Request method: POST Request URI: https://dev.cukerochka.sbs/server/api/v1/non-series-production Proxy: <none> Request params: <none> Query params: <none> Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=application/json Cookies: <redacted> Multiparts: <none> Body: { "start": [ 2026, 10, 29 ], "end": [ 2026, 10, 29 ], "workerQty": 2, "product": "Альфа nspfilter-c5626595", "productResourceId": null, "newProduct": null, "amount": 2.0, "description": "Опис Альфа nspfilter-c5626595: Ґанок, апостроф ' та <>&\"\nДругий рядок", "status": "IN_PROGRESS", "storageId": 6292, "resourceUsageList": [ { "resourceId": 6465, "amount": 1.25, "batchUuid": null } ] })
+at com.erp.fixtures.BaseFixture.validateSuccess(BaseFixture.java:353)
+at com.erp.fixtures.NonSeriesResourceFilterFixture.createWithDescription(NonSeriesResourceFilterFixture.java:143)
+at com.erp.fixtures.NonSeriesResourceFilterFixture.create(NonSeriesResourceFilterFixture.java:133)
+at com.erp.fixtures.NonSeriesResourceFilterFixture.prepare(NonSeriesResourceFilterFixture.java:83)
+at com.erp.fixtures.NonSeriesResourceFilterFixture.prepareExport(NonSeriesResourceFilterFixture.java:101)
+at com.erp.tests.functional.non_series_production.NonSeriesExcelExportApiTest.prepareExportData(NonSeriesExcelExportApiTest.java:29)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethodConsideringTimeout(MethodInvocationHelper.java:71)
+at org.testng.internal.invokers.ConfigInvoker.invokeConfigurationMethod(ConfigInvoker.java:400)
+at org.testng.internal.invokers.ConfigInvoker.invokeConfigurations(ConfigInvoker.java:333)
+at org.testng.internal.invokers.TestMethodWorker.invokeBeforeClassMethods(TestMethodWorker.java:188)
+at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:128)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+at org.testng.TestRunner.privateRun(TestRunner.java:739)
+at org.testng.TestRunner.run(TestRunner.java:614)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+at org.testng.TestNG.runSuites(TestNG.java:1112)
+at org.testng.TestNG.run(TestNG.java:1079)
+at org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:308)
+at org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:71)
+at org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:113)
+at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+]]>
+            </full-stacktrace>
+          </exception> <!-- java.lang.RuntimeException -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- filtersByInclusiveDateRange -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesExcelExportApiTest@2d5a1588]" started-at="2026-10-29T10:41:03 EET" name="testTeardown" finished-at="2026-10-29T10:41:03 EET" duration-ms="6" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesExcelExportApiTest@2d5a1588]" started-at="2026-10-29T10:41:03 EET" name="testSetup" finished-at="2026-10-29T10:41:03 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="filtersByProduct()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesExcelExportApiTest@2d5a1588]" started-at="2026-10-29T10:41:03 EET" name="filtersByProduct" finished-at="2026-10-29T10:41:03 EET" duration-ms="0" status="SKIP">
+          <exception class="java.lang.RuntimeException">
+            <message>
+              <![CDATA[Fixture setup critical failure: Create filter fixture record (status=400, body={"errors":[{"field":"productResourceId","messages":["Оберіть несерійний виріб або введіть новий"]}]}, request=Request method: POST Request URI: https://dev.cukerochka.sbs/server/api/v1/non-series-production Proxy: <none> Request params: <none> Query params: <none> Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=application/json Cookies: <redacted> Multiparts: <none> Body: { "start": [ 2026, 10, 29 ], "end": [ 2026, 10, 29 ], "workerQty": 2, "product": "Альфа nspfilter-c5626595", "productResourceId": null, "newProduct": null, "amount": 2.0, "description": "Опис Альфа nspfilter-c5626595: Ґанок, апостроф ' та <>&\"\nДругий рядок", "status": "IN_PROGRESS", "storageId": 6292, "resourceUsageList": [ { "resourceId": 6465, "amount": 1.25, "batchUuid": null } ] })]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[java.lang.RuntimeException: Fixture setup critical failure: Create filter fixture record (status=400, body={"errors":[{"field":"productResourceId","messages":["Оберіть несерійний виріб або введіть новий"]}]}, request=Request method: POST Request URI: https://dev.cukerochka.sbs/server/api/v1/non-series-production Proxy: <none> Request params: <none> Query params: <none> Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=application/json Cookies: <redacted> Multiparts: <none> Body: { "start": [ 2026, 10, 29 ], "end": [ 2026, 10, 29 ], "workerQty": 2, "product": "Альфа nspfilter-c5626595", "productResourceId": null, "newProduct": null, "amount": 2.0, "description": "Опис Альфа nspfilter-c5626595: Ґанок, апостроф ' та <>&\"\nДругий рядок", "status": "IN_PROGRESS", "storageId": 6292, "resourceUsageList": [ { "resourceId": 6465, "amount": 1.25, "batchUuid": null } ] })
+at com.erp.fixtures.BaseFixture.validateSuccess(BaseFixture.java:353)
+at com.erp.fixtures.NonSeriesResourceFilterFixture.createWithDescription(NonSeriesResourceFilterFixture.java:143)
+at com.erp.fixtures.NonSeriesResourceFilterFixture.create(NonSeriesResourceFilterFixture.java:133)
+at com.erp.fixtures.NonSeriesResourceFilterFixture.prepare(NonSeriesResourceFilterFixture.java:83)
+at com.erp.fixtures.NonSeriesResourceFilterFixture.prepareExport(NonSeriesResourceFilterFixture.java:101)
+at com.erp.tests.functional.non_series_production.NonSeriesExcelExportApiTest.prepareExportData(NonSeriesExcelExportApiTest.java:29)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethodConsideringTimeout(MethodInvocationHelper.java:71)
+at org.testng.internal.invokers.ConfigInvoker.invokeConfigurationMethod(ConfigInvoker.java:400)
+at org.testng.internal.invokers.ConfigInvoker.invokeConfigurations(ConfigInvoker.java:333)
+at org.testng.internal.invokers.TestMethodWorker.invokeBeforeClassMethods(TestMethodWorker.java:188)
+at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:128)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+at org.testng.TestRunner.privateRun(TestRunner.java:739)
+at org.testng.TestRunner.run(TestRunner.java:614)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+at org.testng.TestNG.runSuites(TestNG.java:1112)
+at org.testng.TestNG.run(TestNG.java:1079)
+at org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:308)
+at org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:71)
+at org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:113)
+at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+]]>
+            </full-stacktrace>
+          </exception> <!-- java.lang.RuntimeException -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- filtersByProduct -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesExcelExportApiTest@2d5a1588]" started-at="2026-10-29T10:41:03 EET" name="testTeardown" finished-at="2026-10-29T10:41:03 EET" duration-ms="3" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesExcelExportApiTest@2d5a1588]" started-at="2026-10-29T10:41:03 EET" name="testSetup" finished-at="2026-10-29T10:41:03 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="filtersByStatus()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesExcelExportApiTest@2d5a1588]" started-at="2026-10-29T10:41:03 EET" name="filtersByStatus" finished-at="2026-10-29T10:41:03 EET" duration-ms="0" status="SKIP">
+          <exception class="java.lang.RuntimeException">
+            <message>
+              <![CDATA[Fixture setup critical failure: Create filter fixture record (status=400, body={"errors":[{"field":"productResourceId","messages":["Оберіть несерійний виріб або введіть новий"]}]}, request=Request method: POST Request URI: https://dev.cukerochka.sbs/server/api/v1/non-series-production Proxy: <none> Request params: <none> Query params: <none> Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=application/json Cookies: <redacted> Multiparts: <none> Body: { "start": [ 2026, 10, 29 ], "end": [ 2026, 10, 29 ], "workerQty": 2, "product": "Альфа nspfilter-c5626595", "productResourceId": null, "newProduct": null, "amount": 2.0, "description": "Опис Альфа nspfilter-c5626595: Ґанок, апостроф ' та <>&\"\nДругий рядок", "status": "IN_PROGRESS", "storageId": 6292, "resourceUsageList": [ { "resourceId": 6465, "amount": 1.25, "batchUuid": null } ] })]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[java.lang.RuntimeException: Fixture setup critical failure: Create filter fixture record (status=400, body={"errors":[{"field":"productResourceId","messages":["Оберіть несерійний виріб або введіть новий"]}]}, request=Request method: POST Request URI: https://dev.cukerochka.sbs/server/api/v1/non-series-production Proxy: <none> Request params: <none> Query params: <none> Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=application/json Cookies: <redacted> Multiparts: <none> Body: { "start": [ 2026, 10, 29 ], "end": [ 2026, 10, 29 ], "workerQty": 2, "product": "Альфа nspfilter-c5626595", "productResourceId": null, "newProduct": null, "amount": 2.0, "description": "Опис Альфа nspfilter-c5626595: Ґанок, апостроф ' та <>&\"\nДругий рядок", "status": "IN_PROGRESS", "storageId": 6292, "resourceUsageList": [ { "resourceId": 6465, "amount": 1.25, "batchUuid": null } ] })
+at com.erp.fixtures.BaseFixture.validateSuccess(BaseFixture.java:353)
+at com.erp.fixtures.NonSeriesResourceFilterFixture.createWithDescription(NonSeriesResourceFilterFixture.java:143)
+at com.erp.fixtures.NonSeriesResourceFilterFixture.create(NonSeriesResourceFilterFixture.java:133)
+at com.erp.fixtures.NonSeriesResourceFilterFixture.prepare(NonSeriesResourceFilterFixture.java:83)
+at com.erp.fixtures.NonSeriesResourceFilterFixture.prepareExport(NonSeriesResourceFilterFixture.java:101)
+at com.erp.tests.functional.non_series_production.NonSeriesExcelExportApiTest.prepareExportData(NonSeriesExcelExportApiTest.java:29)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethodConsideringTimeout(MethodInvocationHelper.java:71)
+at org.testng.internal.invokers.ConfigInvoker.invokeConfigurationMethod(ConfigInvoker.java:400)
+at org.testng.internal.invokers.ConfigInvoker.invokeConfigurations(ConfigInvoker.java:333)
+at org.testng.internal.invokers.TestMethodWorker.invokeBeforeClassMethods(TestMethodWorker.java:188)
+at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:128)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+at org.testng.TestRunner.privateRun(TestRunner.java:739)
+at org.testng.TestRunner.run(TestRunner.java:614)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+at org.testng.TestNG.runSuites(TestNG.java:1112)
+at org.testng.TestNG.run(TestNG.java:1079)
+at org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:308)
+at org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:71)
+at org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:113)
+at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+]]>
+            </full-stacktrace>
+          </exception> <!-- java.lang.RuntimeException -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- filtersByStatus -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesExcelExportApiTest@2d5a1588]" started-at="2026-10-29T10:41:03 EET" name="testTeardown" finished-at="2026-10-29T10:41:03 EET" duration-ms="4" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesExcelExportApiTest@2d5a1588]" started-at="2026-10-29T10:41:03 EET" name="testSetup" finished-at="2026-10-29T10:41:03 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="handlesNoMatchesAndChangedFilters()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesExcelExportApiTest@2d5a1588]" started-at="2026-10-29T10:41:03 EET" name="handlesNoMatchesAndChangedFilters" finished-at="2026-10-29T10:41:03 EET" duration-ms="0" status="SKIP">
+          <exception class="java.lang.RuntimeException">
+            <message>
+              <![CDATA[Fixture setup critical failure: Create filter fixture record (status=400, body={"errors":[{"field":"productResourceId","messages":["Оберіть несерійний виріб або введіть новий"]}]}, request=Request method: POST Request URI: https://dev.cukerochka.sbs/server/api/v1/non-series-production Proxy: <none> Request params: <none> Query params: <none> Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=application/json Cookies: <redacted> Multiparts: <none> Body: { "start": [ 2026, 10, 29 ], "end": [ 2026, 10, 29 ], "workerQty": 2, "product": "Альфа nspfilter-c5626595", "productResourceId": null, "newProduct": null, "amount": 2.0, "description": "Опис Альфа nspfilter-c5626595: Ґанок, апостроф ' та <>&\"\nДругий рядок", "status": "IN_PROGRESS", "storageId": 6292, "resourceUsageList": [ { "resourceId": 6465, "amount": 1.25, "batchUuid": null } ] })]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[java.lang.RuntimeException: Fixture setup critical failure: Create filter fixture record (status=400, body={"errors":[{"field":"productResourceId","messages":["Оберіть несерійний виріб або введіть новий"]}]}, request=Request method: POST Request URI: https://dev.cukerochka.sbs/server/api/v1/non-series-production Proxy: <none> Request params: <none> Query params: <none> Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=application/json Cookies: <redacted> Multiparts: <none> Body: { "start": [ 2026, 10, 29 ], "end": [ 2026, 10, 29 ], "workerQty": 2, "product": "Альфа nspfilter-c5626595", "productResourceId": null, "newProduct": null, "amount": 2.0, "description": "Опис Альфа nspfilter-c5626595: Ґанок, апостроф ' та <>&\"\nДругий рядок", "status": "IN_PROGRESS", "storageId": 6292, "resourceUsageList": [ { "resourceId": 6465, "amount": 1.25, "batchUuid": null } ] })
+at com.erp.fixtures.BaseFixture.validateSuccess(BaseFixture.java:353)
+at com.erp.fixtures.NonSeriesResourceFilterFixture.createWithDescription(NonSeriesResourceFilterFixture.java:143)
+at com.erp.fixtures.NonSeriesResourceFilterFixture.create(NonSeriesResourceFilterFixture.java:133)
+at com.erp.fixtures.NonSeriesResourceFilterFixture.prepare(NonSeriesResourceFilterFixture.java:83)
+at com.erp.fixtures.NonSeriesResourceFilterFixture.prepareExport(NonSeriesResourceFilterFixture.java:101)
+at com.erp.tests.functional.non_series_production.NonSeriesExcelExportApiTest.prepareExportData(NonSeriesExcelExportApiTest.java:29)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethodConsideringTimeout(MethodInvocationHelper.java:71)
+at org.testng.internal.invokers.ConfigInvoker.invokeConfigurationMethod(ConfigInvoker.java:400)
+at org.testng.internal.invokers.ConfigInvoker.invokeConfigurations(ConfigInvoker.java:333)
+at org.testng.internal.invokers.TestMethodWorker.invokeBeforeClassMethods(TestMethodWorker.java:188)
+at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:128)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+at org.testng.TestRunner.privateRun(TestRunner.java:739)
+at org.testng.TestRunner.run(TestRunner.java:614)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+at org.testng.TestNG.runSuites(TestNG.java:1112)
+at org.testng.TestNG.run(TestNG.java:1079)
+at org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:308)
+at org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:71)
+at org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:113)
+at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+]]>
+            </full-stacktrace>
+          </exception> <!-- java.lang.RuntimeException -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- handlesNoMatchesAndChangedFilters -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesExcelExportApiTest@2d5a1588]" started-at="2026-10-29T10:41:03 EET" name="testTeardown" finished-at="2026-10-29T10:41:03 EET" duration-ms="4" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesExcelExportApiTest@2d5a1588]" started-at="2026-10-29T10:41:03 EET" name="testSetup" finished-at="2026-10-29T10:41:03 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="intersectsAllFiltersAndKeepsAllMaterials()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesExcelExportApiTest@2d5a1588]" started-at="2026-10-29T10:41:03 EET" name="intersectsAllFiltersAndKeepsAllMaterials" finished-at="2026-10-29T10:41:03 EET" duration-ms="0" status="SKIP">
+          <exception class="java.lang.RuntimeException">
+            <message>
+              <![CDATA[Fixture setup critical failure: Create filter fixture record (status=400, body={"errors":[{"field":"productResourceId","messages":["Оберіть несерійний виріб або введіть новий"]}]}, request=Request method: POST Request URI: https://dev.cukerochka.sbs/server/api/v1/non-series-production Proxy: <none> Request params: <none> Query params: <none> Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=application/json Cookies: <redacted> Multiparts: <none> Body: { "start": [ 2026, 10, 29 ], "end": [ 2026, 10, 29 ], "workerQty": 2, "product": "Альфа nspfilter-c5626595", "productResourceId": null, "newProduct": null, "amount": 2.0, "description": "Опис Альфа nspfilter-c5626595: Ґанок, апостроф ' та <>&\"\nДругий рядок", "status": "IN_PROGRESS", "storageId": 6292, "resourceUsageList": [ { "resourceId": 6465, "amount": 1.25, "batchUuid": null } ] })]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[java.lang.RuntimeException: Fixture setup critical failure: Create filter fixture record (status=400, body={"errors":[{"field":"productResourceId","messages":["Оберіть несерійний виріб або введіть новий"]}]}, request=Request method: POST Request URI: https://dev.cukerochka.sbs/server/api/v1/non-series-production Proxy: <none> Request params: <none> Query params: <none> Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=application/json Cookies: <redacted> Multiparts: <none> Body: { "start": [ 2026, 10, 29 ], "end": [ 2026, 10, 29 ], "workerQty": 2, "product": "Альфа nspfilter-c5626595", "productResourceId": null, "newProduct": null, "amount": 2.0, "description": "Опис Альфа nspfilter-c5626595: Ґанок, апостроф ' та <>&\"\nДругий рядок", "status": "IN_PROGRESS", "storageId": 6292, "resourceUsageList": [ { "resourceId": 6465, "amount": 1.25, "batchUuid": null } ] })
+at com.erp.fixtures.BaseFixture.validateSuccess(BaseFixture.java:353)
+at com.erp.fixtures.NonSeriesResourceFilterFixture.createWithDescription(NonSeriesResourceFilterFixture.java:143)
+at com.erp.fixtures.NonSeriesResourceFilterFixture.create(NonSeriesResourceFilterFixture.java:133)
+at com.erp.fixtures.NonSeriesResourceFilterFixture.prepare(NonSeriesResourceFilterFixture.java:83)
+at com.erp.fixtures.NonSeriesResourceFilterFixture.prepareExport(NonSeriesResourceFilterFixture.java:101)
+at com.erp.tests.functional.non_series_production.NonSeriesExcelExportApiTest.prepareExportData(NonSeriesExcelExportApiTest.java:29)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethodConsideringTimeout(MethodInvocationHelper.java:71)
+at org.testng.internal.invokers.ConfigInvoker.invokeConfigurationMethod(ConfigInvoker.java:400)
+at org.testng.internal.invokers.ConfigInvoker.invokeConfigurations(ConfigInvoker.java:333)
+at org.testng.internal.invokers.TestMethodWorker.invokeBeforeClassMethods(TestMethodWorker.java:188)
+at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:128)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+at org.testng.TestRunner.privateRun(TestRunner.java:739)
+at org.testng.TestRunner.run(TestRunner.java:614)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+at org.testng.TestNG.runSuites(TestNG.java:1112)
+at org.testng.TestNG.run(TestNG.java:1079)
+at org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:308)
+at org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:71)
+at org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:113)
+at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+]]>
+            </full-stacktrace>
+          </exception> <!-- java.lang.RuntimeException -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- intersectsAllFiltersAndKeepsAllMaterials -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesExcelExportApiTest@2d5a1588]" started-at="2026-10-29T10:41:03 EET" name="testTeardown" finished-at="2026-10-29T10:41:03 EET" duration-ms="3" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesExcelExportApiTest@2d5a1588]" started-at="2026-10-29T10:41:03 EET" name="testSetup" finished-at="2026-10-29T10:41:03 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="exportsCalculatedTotalQuantity()[pri:50, instance:com.erp.tests.functional.non_series_production.NonSeriesExcelExportApiTest@2d5a1588]" started-at="2026-10-29T10:41:03 EET" name="exportsCalculatedTotalQuantity" finished-at="2026-10-29T10:41:03 EET" duration-ms="0" status="SKIP">
+          <exception class="java.lang.RuntimeException">
+            <message>
+              <![CDATA[Fixture setup critical failure: Create filter fixture record (status=400, body={"errors":[{"field":"productResourceId","messages":["Оберіть несерійний виріб або введіть новий"]}]}, request=Request method: POST Request URI: https://dev.cukerochka.sbs/server/api/v1/non-series-production Proxy: <none> Request params: <none> Query params: <none> Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=application/json Cookies: <redacted> Multiparts: <none> Body: { "start": [ 2026, 10, 29 ], "end": [ 2026, 10, 29 ], "workerQty": 2, "product": "Альфа nspfilter-c5626595", "productResourceId": null, "newProduct": null, "amount": 2.0, "description": "Опис Альфа nspfilter-c5626595: Ґанок, апостроф ' та <>&\"\nДругий рядок", "status": "IN_PROGRESS", "storageId": 6292, "resourceUsageList": [ { "resourceId": 6465, "amount": 1.25, "batchUuid": null } ] })]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[java.lang.RuntimeException: Fixture setup critical failure: Create filter fixture record (status=400, body={"errors":[{"field":"productResourceId","messages":["Оберіть несерійний виріб або введіть новий"]}]}, request=Request method: POST Request URI: https://dev.cukerochka.sbs/server/api/v1/non-series-production Proxy: <none> Request params: <none> Query params: <none> Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=application/json Cookies: <redacted> Multiparts: <none> Body: { "start": [ 2026, 10, 29 ], "end": [ 2026, 10, 29 ], "workerQty": 2, "product": "Альфа nspfilter-c5626595", "productResourceId": null, "newProduct": null, "amount": 2.0, "description": "Опис Альфа nspfilter-c5626595: Ґанок, апостроф ' та <>&\"\nДругий рядок", "status": "IN_PROGRESS", "storageId": 6292, "resourceUsageList": [ { "resourceId": 6465, "amount": 1.25, "batchUuid": null } ] })
+at com.erp.fixtures.BaseFixture.validateSuccess(BaseFixture.java:353)
+at com.erp.fixtures.NonSeriesResourceFilterFixture.createWithDescription(NonSeriesResourceFilterFixture.java:143)
+at com.erp.fixtures.NonSeriesResourceFilterFixture.create(NonSeriesResourceFilterFixture.java:133)
+at com.erp.fixtures.NonSeriesResourceFilterFixture.prepare(NonSeriesResourceFilterFixture.java:83)
+at com.erp.fixtures.NonSeriesResourceFilterFixture.prepareExport(NonSeriesResourceFilterFixture.java:101)
+at com.erp.tests.functional.non_series_production.NonSeriesExcelExportApiTest.prepareExportData(NonSeriesExcelExportApiTest.java:29)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethodConsideringTimeout(MethodInvocationHelper.java:71)
+at org.testng.internal.invokers.ConfigInvoker.invokeConfigurationMethod(ConfigInvoker.java:400)
+at org.testng.internal.invokers.ConfigInvoker.invokeConfigurations(ConfigInvoker.java:333)
+at org.testng.internal.invokers.TestMethodWorker.invokeBeforeClassMethods(TestMethodWorker.java:188)
+at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:128)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+at org.testng.TestRunner.privateRun(TestRunner.java:739)
+at org.testng.TestRunner.run(TestRunner.java:614)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+at org.testng.TestNG.runSuites(TestNG.java:1112)
+at org.testng.TestNG.run(TestNG.java:1079)
+at org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:308)
+at org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:71)
+at org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:113)
+at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+]]>
+            </full-stacktrace>
+          </exception> <!-- java.lang.RuntimeException -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- exportsCalculatedTotalQuantity -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesExcelExportApiTest@2d5a1588]" started-at="2026-10-29T10:41:03 EET" name="testTeardown" finished-at="2026-10-29T10:41:03 EET" duration-ms="4" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="cleanupExportData()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesExcelExportApiTest@2d5a1588]" started-at="2026-10-29T10:41:03 EET" name="cleanupExportData" finished-at="2026-10-29T10:41:13 EET" duration-ms="9962" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupExportData -->
+        <test-method is-config="true" signature="classTeardown()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesExcelExportApiTest@2d5a1588]" started-at="2026-10-29T10:41:13 EET" name="classTeardown" finished-at="2026-10-29T10:41:13 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- classTeardown -->
+        <test-method is-config="true" signature="globalTeardown()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesExcelExportApiTest@2d5a1588]" started-at="2026-10-29T10:41:29 EET" name="globalTeardown" finished-at="2026-10-29T10:41:30 EET" duration-ms="1215" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- globalTeardown -->
+      </class> <!-- com.erp.tests.functional.non_series_production.NonSeriesExcelExportApiTest -->
+    </test> <!-- Excel API and UI -->
+  </suite> <!-- Non-Series Excel Export -->
+</testng-results>

@@ -1,0 +1,5 @@
+# SUPPLIER_INVOICE_GET
+
+```
+{"id":79,"supplier":{"id":15974,"name":"invoice-import-control-loc_1797001893496_T3"},"number":"IP7b05e5e932c2-card-control","documentDate":"2026-12-11","status":"DRAFT","comment":null,"services":[{"id":15975,"name":"IP7b05e5e932c2-service-loc_1797001899428_T3"}],"lines":[{"id":87,"position":0,"kind":"RESOURCE","resourceId":17880,"equipmentModelId":null,"itemName":"IP7b05e5e932c2 Sibling","unit":"шт","accResourceId":null,"amount":1.00000,"unitPrice":null,"nomenclatureCode":null,"documentUnit":null,"grade":null,"sum":null,"matched":0,"matches":[],"units":[]}],"files":[{"id":31,"name":"invoice.png","contentType":"image/png","createdAt":"2026-12-11T15:11:40.666421Z","createdBy":"vector"}],"declared":1.00000,"matched":0,"unit":"шт","awaitingGoods":false,"closedAt":null,"closedBy":null,"cancelledAt":null,"cancelledBy":null,"createdAt":"2026-12-11T15:11:40.661211Z","createdBy":"vector","version":1,"operations":["EDIT","IDENTIFY","DELETE","ENTER","MATCH","CANCEL"],"closeBlockedBy":"FORBIDDEN","reopened":false,"sourceReceipt":null,"review":{"ready":false,"attention":[],"incompleteKits":[]}}
+```

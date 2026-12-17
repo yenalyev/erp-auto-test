@@ -1,0 +1,72 @@
+{
+  "projectId": 1,
+  "remoteRunId": "mshp-form-dev-20261120-02-regression",
+  "environment": "dev",
+  "suite": "low-value-write-off-form",
+  "runName": "МШП — зміни форми — regression",
+  "results": [
+    {
+      "testCaseId": "TC-MSHP-API-003",
+      "status": "PASS",
+      "durationMs": 3614,
+      "executedAt": "2026-11-20T16:55:03",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-MSHP-API-005",
+      "status": "PASS",
+      "durationMs": 1965,
+      "executedAt": "2026-11-20T16:55:07",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-MSHP-API-008",
+      "status": "PASS",
+      "durationMs": 7846,
+      "executedAt": "2026-11-20T16:55:13",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-MSHP-API-009",
+      "status": "PASS",
+      "durationMs": 3503,
+      "executedAt": "2026-11-20T16:55:09",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-MSHP-API-010",
+      "status": "PASS",
+      "durationMs": 10390,
+      "executedAt": "2026-11-20T16:56:53",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-MSHP-UI-005",
+      "status": "FAIL",
+      "durationMs": 9530,
+      "executedAt": "2026-11-20T16:55:21",
+      "errorMessage": "TEST_BUILD_ERROR: stale compiled LowValueWriteOffTest bytecode; old description selector or missing reason. Correct source recompiled and separately retested in run03. Locator expected to be enabled\nCall log:\n  - Locator.expect with timeout 5000ms\n  - waiting for locator(\"internal:attr=[data-testid=\\\"low-value-write-off-submit\\\"]\")\n    9 × locator resolved to <button disabled type=\"submit\" data-slot=\"button\" data-size=\"default\" data-variant=\"default\" data-testid=\"low-value-write-off-submit\" class=\"cursor-pointer focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive dark:aria-invalid:border-destructive/50 rounded-[5px] border border-transparent bg-clip-padding text-sm font-medium focus-visible:ring-[3px] aria-invalid:ring-[3px] [&_svg:not([class*='size-'])]…>Підтвердити</button>\n      - unexpected value \"disabled\""
+    },
+    {
+      "testCaseId": "TC-MSHP-UI-007",
+      "status": "FAIL",
+      "durationMs": 33020,
+      "executedAt": "2026-11-20T16:55:31",
+      "errorMessage": "TEST_BUILD_ERROR: stale compiled LowValueWriteOffTest bytecode; old description selector or missing reason. Correct source recompiled and separately retested in run03. Error {\n  message='Timeout 30000ms exceeded.\n  name='TimeoutError\n  stack='TimeoutError: Timeout 30000ms exceeded.\n    at ProgressController.run (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-8797084644444786424\\package\\lib\\server\\progress.js:75:26)\n    at Frame.fill (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-8797084644444786424\\package\\lib\\server\\frames.js:1071:23)\n    at FrameDispatcher.fill (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-8797084644444786424\\package\\lib\\server\\dispatchers\\frameDispatcher.js:171:30)\n    at FrameDispatcher._handleCommand (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-8797084644444786424\\package\\lib\\server\\dispatchers\\dispatcher.js:94:40)\n    at DispatcherConnection.dispatch (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-8797084644444786424\\package\\lib\\server\\dispatchers\\dispatcher.js:361:39)\n}\nCall log:\n-   - waiting for locator(\"internal:attr=[data-testid=\\\"low-value-write-off-description\\\"]\")"
+    },
+    {
+      "testCaseId": "TC-MSHP-UI-011",
+      "status": "PASS",
+      "durationMs": 22780,
+      "executedAt": "2026-11-20T16:57:04",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-MSHP-UI-012",
+      "status": "PASS",
+      "durationMs": 7938,
+      "executedAt": "2026-11-20T16:56:44",
+      "errorMessage": null
+    }
+  ]
+}

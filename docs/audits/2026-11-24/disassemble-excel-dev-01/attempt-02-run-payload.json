@@ -1,0 +1,37 @@
+{
+  "remoteRunId": "disassemble-excel-dev-20261124-02",
+  "runName": "Розбір — Excel — dev — disassemble-excel-dev-20261124-02",
+  "environment": "dev",
+  "suite": "disassemble-excel-export",
+  "buildName": "disassemble-excel-dev-20261124-02",
+  "results": [
+    {
+      "testCaseId": "TC-DIS-XLSX-UI-001",
+      "status": "PASS",
+      "durationMs": 3105,
+      "executedAt": "2026-11-24T11:06:39",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-DIS-XLSX-API-002",
+      "status": "PASS",
+      "durationMs": 5578,
+      "executedAt": "2026-11-24T11:05:48",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-DIS-XLSX-UI-002",
+      "status": "PASS",
+      "durationMs": 11990,
+      "executedAt": "2026-11-24T11:06:27",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-DIS-XLSX-API-001",
+      "status": "FAIL",
+      "durationMs": 2539,
+      "executedAt": "2026-11-24T11:05:54",
+      "errorMessage": "\r\nexpected: 200\r\n but was: 403\nInvestigation: test setup granted production.read (manufacturing), but actual dev catalog maps disassembly export to disassembly.read. Test error; not a confirmed product defect. See report.md, attempt-02-results.json and dev-permission-catalog.json."
+    }
+  ]
+}

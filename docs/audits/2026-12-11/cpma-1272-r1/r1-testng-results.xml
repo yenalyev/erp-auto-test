@@ -1,0 +1,186 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testng-results ignored="0" total="3" passed="1" failed="2" skipped="0">
+  <reporter-output>
+  </reporter-output>
+  <suite started-at="2026-12-11T12:58:02 EET" name="Relocation Test Suite" finished-at="2026-12-11T12:59:43 EET" duration-ms="100527">
+    <groups>
+      <group name="cpma-1272">
+        <method signature="ReceivedJournalAppearanceUiTest.coveredBadgeAndInvoiceLinkRemainVisible()[pri:0, instance:com.erp.tests.ui.ReceivedJournalAppearanceUiTest@11a7840f]" name="coveredBadgeAndInvoiceLinkRemainVisible" class="com.erp.tests.ui.ReceivedJournalAppearanceUiTest"/>
+        <method signature="ReceivedJournalAppearanceUiTest.keeperNumberIsNotRepeated()[pri:0, instance:com.erp.tests.ui.ReceivedJournalAppearanceUiTest@11a7840f]" name="keeperNumberIsNotRepeated" class="com.erp.tests.ui.ReceivedJournalAppearanceUiTest"/>
+        <method signature="ReceivedJournalAppearanceUiTest.optionalBadgeIsHiddenAndDocumentsRemainAccessible()[pri:0, instance:com.erp.tests.ui.ReceivedJournalAppearanceUiTest@11a7840f]" name="optionalBadgeIsHiddenAndDocumentsRemainAccessible" class="com.erp.tests.ui.ReceivedJournalAppearanceUiTest"/>
+      </group> <!-- cpma-1272 -->
+    </groups>
+    <test started-at="2026-12-11T12:58:02 EET" name="Relocation API" finished-at="2026-12-11T12:58:02 EET" duration-ms="48">
+    </test> <!-- Relocation API -->
+    <test started-at="2026-12-11T12:58:03 EET" name="Relocation UI" finished-at="2026-12-11T12:59:43 EET" duration-ms="100088">
+      <class name="com.erp.tests.ui.RelocationUITest">
+        <test-method is-config="true" signature="globalSetup()[pri:0, instance:com.erp.tests.ui.RelocationUITest@698e1bf5]" started-at="2026-12-11T12:57:55 EET" name="globalSetup" finished-at="2026-12-11T12:58:02 EET" duration-ms="7276" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- globalSetup -->
+        <test-method is-config="true" signature="globalTeardown()[pri:0, instance:com.erp.tests.ui.RelocationUITest@698e1bf5]" started-at="2026-12-11T12:59:43 EET" name="globalTeardown" finished-at="2026-12-11T12:59:43 EET" duration-ms="202" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- globalTeardown -->
+      </class> <!-- com.erp.tests.ui.RelocationUITest -->
+      <class name="com.erp.tests.ui.ReceivedJournalAppearanceUiTest">
+        <test-method is-config="true" signature="baseTestClassSetup()[pri:0, instance:com.erp.tests.ui.ReceivedJournalAppearanceUiTest@11a7840f]" started-at="2026-12-11T12:58:03 EET" name="baseTestClassSetup" finished-at="2026-12-11T12:58:41 EET" duration-ms="37967" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- baseTestClassSetup -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.ReceivedJournalAppearanceUiTest@11a7840f]" started-at="2026-12-11T12:58:41 EET" name="testSetup" finished-at="2026-12-11T12:58:41 EET" duration-ms="157" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="coveredBadgeAndInvoiceLinkRemainVisible()[pri:0, instance:com.erp.tests.ui.ReceivedJournalAppearanceUiTest@11a7840f]" started-at="2026-12-11T12:58:41 EET" name="coveredBadgeAndInvoiceLinkRemainVisible" finished-at="2026-12-11T12:59:07 EET" duration-ms="26348" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- coveredBadgeAndInvoiceLinkRemainVisible -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.ReceivedJournalAppearanceUiTest@11a7840f]" started-at="2026-12-11T12:59:09 EET" name="uiTestTeardown" finished-at="2026-12-11T12:59:09 EET" duration-ms="11" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.ReceivedJournalAppearanceUiTest@11a7840f]" started-at="2026-12-11T12:59:09 EET" name="testTeardown" finished-at="2026-12-11T12:59:09 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.ReceivedJournalAppearanceUiTest@11a7840f]" started-at="2026-12-11T12:59:09 EET" name="testSetup" finished-at="2026-12-11T12:59:09 EET" duration-ms="93" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="keeperNumberIsNotRepeated()[pri:0, instance:com.erp.tests.ui.ReceivedJournalAppearanceUiTest@11a7840f]" started-at="2026-12-11T12:59:09 EET" name="keeperNumberIsNotRepeated" finished-at="2026-12-11T12:59:18 EET" duration-ms="8620" status="FAIL">
+          <exception class="com.microsoft.playwright.PlaywrightException">
+            <message>
+              <![CDATA[Unexpected RegEx flag, only CASE_INSENSITIVE, DOTALL and MULTILINE are supported.]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[com.microsoft.playwright.PlaywrightException: Unexpected RegEx flag, only CASE_INSENSITIVE, DOTALL and MULTILINE are supported.
+at com.microsoft.playwright.impl.Utils.toJsRegexFlags(Utils.java:395)
+at com.microsoft.playwright.impl.LocatorUtils.toJsRegExp(LocatorUtils.java:122)
+at com.microsoft.playwright.impl.LocatorUtils.escapeRegexForSelector(LocatorUtils.java:94)
+at com.microsoft.playwright.impl.LocatorUtils.escapeForTextSelector(LocatorUtils.java:99)
+at com.microsoft.playwright.impl.LocatorUtils.getByTextSelector(LocatorUtils.java:30)
+at com.microsoft.playwright.impl.LocatorImpl.getByText(LocatorImpl.java:336)
+at com.microsoft.playwright.Locator.getByText(Locator.java:3644)
+at com.erp.tests.ui.ReceivedJournalAppearanceUiTest.assertNoText(ReceivedJournalAppearanceUiTest.java:135)
+at com.erp.tests.ui.ReceivedJournalAppearanceUiTest.keeperNumberIsNotRepeated(ReceivedJournalAppearanceUiTest.java:83)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:686)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
+at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
+at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:992)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)
+at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)
+at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+at org.testng.TestRunner.privateRun(TestRunner.java:739)
+at org.testng.TestRunner.run(TestRunner.java:614)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+at org.testng.TestNG.runSuites(TestNG.java:1112)
+at org.testng.TestNG.run(TestNG.java:1079)
+at org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:308)
+at org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:71)
+at org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:113)
+at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+]]>
+            </full-stacktrace>
+          </exception> <!-- com.microsoft.playwright.PlaywrightException -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- keeperNumberIsNotRepeated -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.ReceivedJournalAppearanceUiTest@11a7840f]" started-at="2026-12-11T12:59:19 EET" name="uiTestTeardown" finished-at="2026-12-11T12:59:19 EET" duration-ms="7" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.ReceivedJournalAppearanceUiTest@11a7840f]" started-at="2026-12-11T12:59:19 EET" name="testTeardown" finished-at="2026-12-11T12:59:19 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.ReceivedJournalAppearanceUiTest@11a7840f]" started-at="2026-12-11T12:59:19 EET" name="testSetup" finished-at="2026-12-11T12:59:19 EET" duration-ms="105" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="optionalBadgeIsHiddenAndDocumentsRemainAccessible()[pri:0, instance:com.erp.tests.ui.ReceivedJournalAppearanceUiTest@11a7840f]" started-at="2026-12-11T12:59:19 EET" name="optionalBadgeIsHiddenAndDocumentsRemainAccessible" finished-at="2026-12-11T12:59:25 EET" duration-ms="6518" status="FAIL">
+          <exception class="com.microsoft.playwright.PlaywrightException">
+            <message>
+              <![CDATA[Unexpected RegEx flag, only CASE_INSENSITIVE, DOTALL and MULTILINE are supported.]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[com.microsoft.playwright.PlaywrightException: Unexpected RegEx flag, only CASE_INSENSITIVE, DOTALL and MULTILINE are supported.
+at com.microsoft.playwright.impl.Utils.toJsRegexFlags(Utils.java:395)
+at com.microsoft.playwright.impl.LocatorUtils.toJsRegExp(LocatorUtils.java:122)
+at com.microsoft.playwright.impl.LocatorUtils.escapeRegexForSelector(LocatorUtils.java:94)
+at com.microsoft.playwright.impl.LocatorUtils.escapeForTextSelector(LocatorUtils.java:99)
+at com.microsoft.playwright.impl.LocatorUtils.getByTextSelector(LocatorUtils.java:30)
+at com.microsoft.playwright.impl.LocatorImpl.getByText(LocatorImpl.java:336)
+at com.microsoft.playwright.Locator.getByText(Locator.java:3644)
+at com.erp.tests.ui.ReceivedJournalAppearanceUiTest.assertNoText(ReceivedJournalAppearanceUiTest.java:135)
+at com.erp.tests.ui.ReceivedJournalAppearanceUiTest.optionalBadgeIsHiddenAndDocumentsRemainAccessible(ReceivedJournalAppearanceUiTest.java:102)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:686)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
+at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
+at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:992)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)
+at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)
+at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+at org.testng.TestRunner.privateRun(TestRunner.java:739)
+at org.testng.TestRunner.run(TestRunner.java:614)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+at org.testng.TestNG.runSuites(TestNG.java:1112)
+at org.testng.TestNG.run(TestNG.java:1079)
+at org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:308)
+at org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:71)
+at org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:113)
+at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+]]>
+            </full-stacktrace>
+          </exception> <!-- com.microsoft.playwright.PlaywrightException -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- optionalBadgeIsHiddenAndDocumentsRemainAccessible -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.ReceivedJournalAppearanceUiTest@11a7840f]" started-at="2026-12-11T12:59:27 EET" name="uiTestTeardown" finished-at="2026-12-11T12:59:27 EET" duration-ms="8" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.ReceivedJournalAppearanceUiTest@11a7840f]" started-at="2026-12-11T12:59:27 EET" name="testTeardown" finished-at="2026-12-11T12:59:27 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="cleanupOwnedData()[pri:0, instance:com.erp.tests.ui.ReceivedJournalAppearanceUiTest@11a7840f]" started-at="2026-12-11T12:59:27 EET" name="cleanupOwnedData" finished-at="2026-12-11T12:59:43 EET" duration-ms="16327" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupOwnedData -->
+        <test-method is-config="true" signature="classTeardown()[pri:0, instance:com.erp.tests.ui.ReceivedJournalAppearanceUiTest@11a7840f]" started-at="2026-12-11T12:59:43 EET" name="classTeardown" finished-at="2026-12-11T12:59:43 EET" duration-ms="9" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- classTeardown -->
+      </class> <!-- com.erp.tests.ui.ReceivedJournalAppearanceUiTest -->
+    </test> <!-- Relocation UI -->
+  </suite> <!-- Relocation Test Suite -->
+</testng-results>

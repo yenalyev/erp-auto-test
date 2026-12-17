@@ -1,0 +1,507 @@
+# Verified TCM definitions
+
+```json
+{
+  "endpoint": "http://tcm.local",
+  "feature": {
+    "id": 211,
+    "featureId": "REQ-MFG-XLSX-TECH-MAPS",
+    "title": "CPMA-1257 — Техкарти: експорт в Excel",
+    "description": "Експорт за активними фільтрами Техкарт; спільна генерація з Експортом даних; аркуш Тех_карти із дев’ятьма колонками.",
+    "documentation": "# CPMA-1257 — Excel-експорт техкарт\n\nВимога `REQ-MFG-XLSX-TECH-MAPS` належить до `REQ-MFG-001` («Техкарти»).\n\n## Критерії приймання\n\n- **AC-01.** На сторінці «Техкарти» кнопка «Експорт в Excel» завантажує XLSX.\n- **AC-02.** Експорт зі сторінки «Техкарти» містить карти, які відповідають активним фільтрам списку. Вибір батьківської локації має ту саму область, що й список. За відсутності збігів файл містить заголовки. Доступ до локацій перевіряється за правами користувача.\n- **AC-03.** «Експорт даних → Технологічні карти» і «Техкарти → Експорт в Excel» використовують спільний функціонал генерації. Для однієї техкарти обидва файли містять однакові рядки.\n- **AC-04.** Аркуш `Тех_карти` містить колонки в порядку `ID`, `Назва`, `Тип`, `Статус`, `Ресурс`, `Од. виміру`, `Кількість`, `Вхід/Вихід`, `Група альтернатив`. ID і назва належать карті. Тип відображається як `Виготовлення`, `Розбір` або `Розкрій`, статус — як `Активна` або `Архівна`. Кожна складова має власний рядок із назвою ресурсу, одиницею виміру та кількістю. Напрямок — `Вхід` або `Вихід`. Назву групи заповнюють для її альтернативних ресурсів, решта клітинок цієї колонки порожні.\n\n## Автоматизовані сценарії\n\n- `TC-TM-XLSX-UI-001` (`AC-01`, `AC-02`, `AC-04`). У виробничій локації застосувати фільтри назви, продукту, сировини, категорії та хештегу. Натиснути кнопку на сторінці списку та звірити завантажені рядки.\n- `TC-TM-XLSX-API-001` (`AC-02`, `AC-04`). Звірити точні рядки для активного виготовлення з альтернативами, пошуку за сировиною, категорією та хештегом, архівного розбору, активного розкрою та фільтрів без збігів.\n- `TC-TM-XLSX-API-002` і `TC-TM-XLSX-UI-002` (`AC-02`). Порівняти список і XLSX при фільтрі батьківської локації з відомою картою в дочірній локації та контрольною картою поза ієрархією.\n- `TC-TM-XLSX-API-003` (`AC-02`). Читач із доступом до створеної виробничої локації може завантажити її карти. Запит до сторонньої локації та до глобального експорту без відповідного права повертає 403 без вкладення.\n- `TC-TM-XLSX-API-004` (`AC-02`). Змінити кількість виходу, щоб отримати нову версію. Якщо список з фільтром архіву показує попередню версію, звірити її ID та складові в XLSX.\n- `TC-TM-XLSX-UI-003` (`AC-03`, `AC-04`). Завантажити файл з кожної сторінки. Звірити техкарту, спільну для двох експортів, і перевірити контрольні карти всіх типів та обох статусів у глобальному файлі.\n\nЕкспорт читає рецепти та формує файл. Сценарії не змінюють спільних залишків або лічильників, тому окремий конкурентний тест для цих вимог не потрібен. Усі тестові локації, ресурси й техкарти створюються з унікальною міткою та архівуються після прогону.\n",
+    "module": "MFG",
+    "priority": "HIGH",
+    "status": "ACTIVE",
+    "treeDepth": 2,
+    "parentFeatureId": "REQ-MFG-001",
+    "acceptanceCriteria": [
+      {
+        "id": 1121,
+        "acId": "AC-01",
+        "text": "На сторінці «Техкарти» кнопка «Експорт в Excel» завантажує XLSX.",
+        "featureDbId": 211,
+        "featureId": "REQ-MFG-XLSX-TECH-MAPS",
+        "featureTitle": "CPMA-1257 — Техкарти: експорт в Excel",
+        "testIds": [
+          "TC-TM-XLSX-UI-001"
+        ]
+      },
+      {
+        "id": 1122,
+        "acId": "AC-02",
+        "text": "Експорт зі сторінки «Техкарти» містить карти, які відповідають активним фільтрам списку. Вибір батьківської локації має ту саму область, що й список. За відсутності збігів файл містить заголовки. Доступ до локацій перевіряється за правами користувача.",
+        "featureDbId": 211,
+        "featureId": "REQ-MFG-XLSX-TECH-MAPS",
+        "featureTitle": "CPMA-1257 — Техкарти: експорт в Excel",
+        "testIds": [
+          "TC-TM-XLSX-API-001",
+          "TC-TM-XLSX-API-002",
+          "TC-TM-XLSX-API-003",
+          "TC-TM-XLSX-API-004",
+          "TC-TM-XLSX-UI-002"
+        ]
+      },
+      {
+        "id": 1123,
+        "acId": "AC-03",
+        "text": "«Експорт даних → Технологічні карти» і «Техкарти → Експорт в Excel» використовують спільний функціонал генерації. Для однієї техкарти обидва файли містять однакові рядки.",
+        "featureDbId": 211,
+        "featureId": "REQ-MFG-XLSX-TECH-MAPS",
+        "featureTitle": "CPMA-1257 — Техкарти: експорт в Excel",
+        "testIds": [
+          "TC-TM-XLSX-UI-003"
+        ]
+      },
+      {
+        "id": 1124,
+        "acId": "AC-04",
+        "text": "Аркуш `Тех_карти` містить колонки в порядку `ID`, `Назва`, `Тип`, `Статус`, `Ресурс`, `Од. виміру`, `Кількість`, `Вхід/Вихід`, `Група альтернатив`. ID і назва належать карті. Тип відображається як `Виготовлення`, `Розбір` або `Розкрій`, статус — як `Активна` або `Архівна`. Кожна складова має власний рядок із назвою ресурсу, одиницею виміру та кількістю. Напрямок — `Вхід` або `Вихід`. Назву групи заповнюють для її альтернативних ресурсів, решта клітинок цієї колонки порожні.",
+        "featureDbId": 211,
+        "featureId": "REQ-MFG-XLSX-TECH-MAPS",
+        "featureTitle": "CPMA-1257 — Техкарти: експорт в Excel",
+        "testIds": []
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": 2643,
+      "testId": "TC-TM-XLSX-API-001",
+      "title": "Точні рядки експорту за фільтрами та порожній результат",
+      "description": "src/test/java/com/erp/tests/functional/tech_map/TechMapExcelExportApiTest.java#exportsExactRowsForFiltersAndEmptyResult\nЕкспортувати власні карти за назвою, продуктом, сировиною, категорією, хештегом, типом і статусом; повторити без збігів.",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "FUNCTIONAL",
+      "preconditions": "ERP dev; ADMIN. TechMapExcelFixture створює динамічні parent/work/outside-parent/outside, власні ресурси, категорію і карти з унікальним marker.",
+      "testData": "input=1.5, output=2; альтернативи 0.25/0.75; cutting outputs=2/3. Cleanup архівує лише власні ID і перевіряє GET; видаляє власну категорію, деактивує читача.",
+      "expectedResult": "Точні рядки трьох типів і обох статусів; альтернативи й дробові кількості; без збігів тільки заголовки; карти незмінні.",
+      "tags": "tech-map,excel,cpma-1257,automated",
+      "author": "ai-mcp",
+      "jiraIssueKey": "CPMA-1257",
+      "dependencies": null,
+      "automation": true,
+      "apiAutomationIds": [
+        "TC-TM-XLSX-API-001"
+      ],
+      "uiAutomationIds": [],
+      "parameterized": false,
+      "executionStatus": "PASS",
+      "executionStatusSource": "AUTO",
+      "executionStatusAt": "2026-12-04T14:30:53",
+      "executionStatusComment": null,
+      "acceptanceCriterionId": 1122,
+      "acId": "AC-02",
+      "featureDbId": 211,
+      "featureId": "REQ-MFG-XLSX-TECH-MAPS",
+      "featureTitle": "CPMA-1257 — Техкарти: експорт в Excel",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Експортувати власні карти за назвою, продуктом, сировиною, категорією, хештегом, типом і статусом; повторити без збігів.",
+          "expectedText": "Точні рядки трьох типів і обох статусів; альтернативи й дробові кількості; без збігів тільки заголовки; карти незмінні."
+        },
+        {
+          "stepOrder": 2,
+          "actionText": "Виконати tracked cleanup та перевірити повторним GET.",
+          "expectedText": "Власні карти/ресурси/локації архівні, категорія видалена; cleanup без помилок."
+        }
+      ],
+      "createdAt": "2026-12-04T12:15:55.871633",
+      "updatedAt": "2026-12-11T11:35:41.682503"
+    },
+    {
+      "id": 2644,
+      "testId": "TC-TM-XLSX-API-002",
+      "title": "Батьківська локація експортує карти нащадка зі списку",
+      "description": "src/test/java/com/erp/tests/functional/tech_map/TechMapExcelExportApiTest.java#parentLocationExportsSameMatchesAsList\nПорівняти GET списку та XLSX із тим самим фільтром батьківської локації; контрольна карта поза ієрархією.",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "FUNCTIONAL",
+      "preconditions": "ERP dev; ADMIN. TechMapExcelFixture створює динамічні parent/work/outside-parent/outside, власні ресурси, категорію і карти з унікальним marker.",
+      "testData": "input=1.5, output=2; альтернативи 0.25/0.75; cutting outputs=2/3. Cleanup архівує лише власні ID і перевіряє GET; видаляє власну категорію, деактивує читача.",
+      "expectedResult": "У списку та XLSX є та сама дочірня карта; сторонньої карти немає.",
+      "tags": "tech-map,excel,cpma-1257,automated",
+      "author": "ai-mcp",
+      "jiraIssueKey": "CPMA-1257",
+      "dependencies": null,
+      "automation": true,
+      "apiAutomationIds": [
+        "TC-TM-XLSX-API-002"
+      ],
+      "uiAutomationIds": [],
+      "parameterized": false,
+      "executionStatus": "FAIL",
+      "executionStatusSource": "AUTO",
+      "executionStatusAt": "2026-12-04T14:31:00",
+      "executionStatusComment": null,
+      "acceptanceCriterionId": 1122,
+      "acId": "AC-02",
+      "featureDbId": 211,
+      "featureId": "REQ-MFG-XLSX-TECH-MAPS",
+      "featureTitle": "CPMA-1257 — Техкарти: експорт в Excel",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Порівняти GET списку та XLSX із тим самим фільтром батьківської локації; контрольна карта поза ієрархією.",
+          "expectedText": "У списку та XLSX є та сама дочірня карта; сторонньої карти немає."
+        },
+        {
+          "stepOrder": 2,
+          "actionText": "Виконати tracked cleanup та перевірити повторним GET.",
+          "expectedText": "Власні карти/ресурси/локації архівні, категорія видалена; cleanup без помилок."
+        }
+      ],
+      "createdAt": "2026-12-04T12:15:56.106708",
+      "updatedAt": "2026-12-11T11:36:09.454573"
+    },
+    {
+      "id": 2645,
+      "testId": "TC-TM-XLSX-API-003",
+      "title": "Читач експортує лише доступну йому локацію",
+      "description": "src/test/java/com/erp/tests/functional/tech_map/TechMapExcelExportApiTest.java#scopedReaderCanExportOwnLocationOnly\nСтворити читача з tech-map-list.read лише на власну локацію; запитати її експорт, сторонню локацію і глобальний експорт.",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "FUNCTIONAL",
+      "preconditions": "ERP dev; ADMIN. TechMapExcelFixture створює динамічні parent/work/outside-parent/outside, власні ресурси, категорію і карти з унікальним marker.",
+      "testData": "input=1.5, output=2; альтернативи 0.25/0.75; cutting outputs=2/3. Cleanup архівує лише власні ID і перевіряє GET; видаляє власну категорію, деактивує читача.",
+      "expectedResult": "Свій XLSX містить точні рядки; стороння локація та глобальний експорт без права повертають 403 без attachment.",
+      "tags": "tech-map,excel,cpma-1257,automated",
+      "author": "ai-mcp",
+      "jiraIssueKey": "CPMA-1257",
+      "dependencies": null,
+      "automation": true,
+      "apiAutomationIds": [
+        "TC-TM-XLSX-API-003"
+      ],
+      "uiAutomationIds": [],
+      "parameterized": false,
+      "executionStatus": "PASS",
+      "executionStatusSource": "AUTO",
+      "executionStatusAt": "2026-12-04T14:31:01",
+      "executionStatusComment": null,
+      "acceptanceCriterionId": 1122,
+      "acId": "AC-02",
+      "featureDbId": 211,
+      "featureId": "REQ-MFG-XLSX-TECH-MAPS",
+      "featureTitle": "CPMA-1257 — Техкарти: експорт в Excel",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Створити читача з tech-map-list.read лише на власну локацію; запитати її експорт, сторонню локацію і глобальний експорт.",
+          "expectedText": "Свій XLSX містить точні рядки; стороння локація та глобальний експорт без права повертають 403 без attachment."
+        },
+        {
+          "stepOrder": 2,
+          "actionText": "Виконати tracked cleanup та перевірити повторним GET.",
+          "expectedText": "Власні карти/ресурси/локації архівні, категорія видалена; cleanup без помилок."
+        }
+      ],
+      "createdAt": "2026-12-04T12:15:56.322316",
+      "updatedAt": "2026-12-11T11:36:37.259741"
+    },
+    {
+      "id": 2649,
+      "testId": "TC-TM-XLSX-API-004",
+      "title": "Архівна попередня версія зі списку присутня в Excel",
+      "description": "src/test/java/com/erp/tests/functional/tech_map/TechMapExcelExportApiTest.java#exportsArchivedVersionShownByList\nСтворити карту, змінити output amount з 2 на 4, зберегти нову версію; отримати архівний список та XLSX з однаковими фільтрами.",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "FUNCTIONAL",
+      "preconditions": "ERP dev; ADMIN. TechMapExcelFixture створює динамічні parent/work/outside-parent/outside, власні ресурси, категорію і карти з унікальним marker.",
+      "testData": "input=1.5, output=2; альтернативи 0.25/0.75; cutting outputs=2/3. Cleanup архівує лише власні ID і перевіряє GET; видаляє власну категорію, деактивує читача.",
+      "expectedResult": "Список та XLSX містять попередню версію з початковим ID і output amount=2, статус Архівна.",
+      "tags": "tech-map,excel,cpma-1257,automated",
+      "author": "ai-mcp",
+      "jiraIssueKey": "CPMA-1257",
+      "dependencies": null,
+      "automation": true,
+      "apiAutomationIds": [
+        "TC-TM-XLSX-API-004"
+      ],
+      "uiAutomationIds": [],
+      "parameterized": false,
+      "executionStatus": "FAIL",
+      "executionStatusSource": "AUTO",
+      "executionStatusAt": "2026-12-04T14:31:14",
+      "executionStatusComment": null,
+      "acceptanceCriterionId": 1122,
+      "acId": "AC-02",
+      "featureDbId": 211,
+      "featureId": "REQ-MFG-XLSX-TECH-MAPS",
+      "featureTitle": "CPMA-1257 — Техкарти: експорт в Excel",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Створити карту, змінити output amount з 2 на 4, зберегти нову версію; отримати архівний список та XLSX з однаковими фільтрами.",
+          "expectedText": "Список та XLSX містять попередню версію з початковим ID і output amount=2, статус Архівна."
+        },
+        {
+          "stepOrder": 2,
+          "actionText": "Виконати tracked cleanup та перевірити повторним GET.",
+          "expectedText": "Власні карти/ресурси/локації архівні, категорія видалена; cleanup без помилок."
+        }
+      ],
+      "createdAt": "2026-12-04T12:30:45.615933",
+      "updatedAt": "2026-12-11T11:37:04.989201"
+    },
+    {
+      "id": 2646,
+      "testId": "TC-TM-XLSX-UI-001",
+      "title": "Кнопка Техкарт завантажує Excel з активними UI-фільтрами",
+      "description": "src/test/java/com/erp/tests/ui/TechMapExcelExportUiTest.java#techMapsButtonDownloadsFilteredWorkbook\nУ реальному UI вибрати власну локацію, назву, продукт, сировину, категорію та хештег; натиснути Експорт в Excel.",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "UI",
+      "preconditions": "ERP dev; ADMIN. TechMapExcelFixture створює динамічні parent/work/outside-parent/outside, власні ресурси, категорію і карти з унікальним marker.",
+      "testData": "input=1.5, output=2; альтернативи 0.25/0.75; cutting outputs=2/3. Cleanup архівує лише власні ID і перевіряє GET; видаляє власну категорію, деактивує читача.",
+      "expectedResult": "Кнопка доступна; справжнє завантаження XLSX; дев’ять заголовків, точні рядки видимої карти, незмінність GET.",
+      "tags": "tech-map,excel,cpma-1257,automated",
+      "author": "ai-mcp",
+      "jiraIssueKey": "CPMA-1257",
+      "dependencies": null,
+      "automation": true,
+      "apiAutomationIds": [],
+      "uiAutomationIds": [
+        "TC-TM-XLSX-UI-001"
+      ],
+      "parameterized": false,
+      "executionStatus": "PASS",
+      "executionStatusSource": "AUTO",
+      "executionStatusAt": "2026-12-04T14:32:04",
+      "executionStatusComment": null,
+      "acceptanceCriterionId": 1121,
+      "acId": "AC-01",
+      "featureDbId": 211,
+      "featureId": "REQ-MFG-XLSX-TECH-MAPS",
+      "featureTitle": "CPMA-1257 — Техкарти: експорт в Excel",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "У реальному UI вибрати власну локацію, назву, продукт, сировину, категорію та хештег; натиснути Експорт в Excel.",
+          "expectedText": "Кнопка доступна; справжнє завантаження XLSX; дев’ять заголовків, точні рядки видимої карти, незмінність GET."
+        },
+        {
+          "stepOrder": 2,
+          "actionText": "Виконати tracked cleanup та перевірити повторним GET.",
+          "expectedText": "Власні карти/ресурси/локації архівні, категорія видалена; cleanup без помилок."
+        }
+      ],
+      "createdAt": "2026-12-04T12:15:56.51473",
+      "updatedAt": "2026-12-11T11:37:32.763828"
+    },
+    {
+      "id": 2647,
+      "testId": "TC-TM-XLSX-UI-002",
+      "title": "Експорт у батьківському workspace містить видиму дочірню карту",
+      "description": "src/test/java/com/erp/tests/ui/TechMapExcelExportUiTest.java#parentLocationDownloadsVisibleChildTechMap\nУ UI вибрати батьківський workspace, застосувати назву й продукт; перевірити видиму дочірню карту та завантажити Excel.",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "UI",
+      "preconditions": "ERP dev; ADMIN. TechMapExcelFixture створює динамічні parent/work/outside-parent/outside, власні ресурси, категорію і карти з унікальним marker.",
+      "testData": "input=1.5, output=2; альтернативи 0.25/0.75; cutting outputs=2/3. Cleanup архівує лише власні ID і перевіряє GET; видаляє власну категорію, деактивує читача.",
+      "expectedResult": "XLSX містить точні рядки видимої карти нащадка; контрольна гілка не експортується.",
+      "tags": "tech-map,excel,cpma-1257,automated",
+      "author": "ai-mcp",
+      "jiraIssueKey": "CPMA-1257",
+      "dependencies": null,
+      "automation": true,
+      "apiAutomationIds": [],
+      "uiAutomationIds": [
+        "TC-TM-XLSX-UI-002"
+      ],
+      "parameterized": false,
+      "executionStatus": "FAIL",
+      "executionStatusSource": "AUTO",
+      "executionStatusAt": "2026-12-04T14:31:55",
+      "executionStatusComment": null,
+      "acceptanceCriterionId": 1122,
+      "acId": "AC-02",
+      "featureDbId": 211,
+      "featureId": "REQ-MFG-XLSX-TECH-MAPS",
+      "featureTitle": "CPMA-1257 — Техкарти: експорт в Excel",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "У UI вибрати батьківський workspace, застосувати назву й продукт; перевірити видиму дочірню карту та завантажити Excel.",
+          "expectedText": "XLSX містить точні рядки видимої карти нащадка; контрольна гілка не експортується."
+        },
+        {
+          "stepOrder": 2,
+          "actionText": "Виконати tracked cleanup та перевірити повторним GET.",
+          "expectedText": "Власні карти/ресурси/локації архівні, категорія видалена; cleanup без помилок."
+        }
+      ],
+      "createdAt": "2026-12-04T12:15:56.71212",
+      "updatedAt": "2026-12-11T11:38:00.512758"
+    },
+    {
+      "id": 2648,
+      "testId": "TC-TM-XLSX-UI-003",
+      "title": "Техкарти й Експорт даних використовують однаковий формат і рядки",
+      "description": "src/test/java/com/erp/tests/ui/TechMapExcelExportUiTest.java#dataExportUsesSameWorkbookContract\nЗавантажити XLSX зі списку, перейти у Експорт даних → Технологічні карти, завантажити глобальний файл.",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "UI",
+      "preconditions": "ERP dev; ADMIN. TechMapExcelFixture створює динамічні parent/work/outside-parent/outside, власні ресурси, категорію і карти з унікальним marker.",
+      "testData": "input=1.5, output=2; альтернативи 0.25/0.75; cutting outputs=2/3. Cleanup архівує лише власні ID і перевіряє GET; видаляє власну категорію, деактивує читача.",
+      "expectedResult": "Рядки спільної карти однакові; глобальний файл містить усі власні карти трьох типів і обох статусів, альтернативи та дев’ять колонок; GET незмінний.",
+      "tags": "tech-map,excel,cpma-1257,automated",
+      "author": "ai-mcp",
+      "jiraIssueKey": "CPMA-1257",
+      "dependencies": null,
+      "automation": true,
+      "apiAutomationIds": [],
+      "uiAutomationIds": [
+        "TC-TM-XLSX-UI-003"
+      ],
+      "parameterized": false,
+      "executionStatus": "PASS",
+      "executionStatusSource": "AUTO",
+      "executionStatusAt": "2026-12-04T14:31:40",
+      "executionStatusComment": null,
+      "acceptanceCriterionId": 1123,
+      "acId": "AC-03",
+      "featureDbId": 211,
+      "featureId": "REQ-MFG-XLSX-TECH-MAPS",
+      "featureTitle": "CPMA-1257 — Техкарти: експорт в Excel",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Завантажити XLSX зі списку, перейти у Експорт даних → Технологічні карти, завантажити глобальний файл.",
+          "expectedText": "Рядки спільної карти однакові; глобальний файл містить усі власні карти трьох типів і обох статусів, альтернативи та дев’ять колонок; GET незмінний."
+        },
+        {
+          "stepOrder": 2,
+          "actionText": "Виконати tracked cleanup та перевірити повторним GET.",
+          "expectedText": "Власні карти/ресурси/локації архівні, категорія видалена; cleanup без помилок."
+        }
+      ],
+      "createdAt": "2026-12-04T12:15:56.887666",
+      "updatedAt": "2026-12-11T11:38:28.289099"
+    }
+  ],
+  "report": {
+    "baseUrl": "http://tcm.local",
+    "feature": {
+      "created": false,
+      "updated": true
+    },
+    "acceptanceCriteria": {
+      "created": [],
+      "updated": [
+        "AC-01",
+        "AC-02",
+        "AC-03",
+        "AC-04"
+      ]
+    },
+    "testCases": {
+      "created": [],
+      "updated": [
+        "TC-TM-XLSX-API-001",
+        "TC-TM-XLSX-API-002",
+        "TC-TM-XLSX-API-003",
+        "TC-TM-XLSX-API-004",
+        "TC-TM-XLSX-UI-001",
+        "TC-TM-XLSX-UI-002",
+        "TC-TM-XLSX-UI-003"
+      ]
+    },
+    "verification": {
+      "featureId": "REQ-MFG-XLSX-TECH-MAPS",
+      "parentFeatureId": "REQ-MFG-001",
+      "status": "ACTIVE",
+      "documentationLength": 2640,
+      "documentationSha256": "6082ba81be2a36fea2ebd8b71a44d61e65a4b8f06267a5e7356d424616d6cb5d",
+      "sourceDocumentationSha256": "6082ba81be2a36fea2ebd8b71a44d61e65a4b8f06267a5e7356d424616d6cb5d",
+      "requiredAcPresent": true,
+      "managedAcCount": 4,
+      "managedCaseCount": 7,
+      "automatedCaseCount": 7,
+      "manualCaseCount": 0,
+      "allCasesPresent": true,
+      "documentationMatchesSource": true,
+      "testCases": {
+        "TC-TM-XLSX-API-001": {
+          "featureId": "REQ-MFG-XLSX-TECH-MAPS",
+          "acId": "AC-02",
+          "status": "ACTIVE",
+          "apiAutomationIds": [
+            "TC-TM-XLSX-API-001"
+          ],
+          "uiAutomationIds": [],
+          "stepCount": 2
+        },
+        "TC-TM-XLSX-API-002": {
+          "featureId": "REQ-MFG-XLSX-TECH-MAPS",
+          "acId": "AC-02",
+          "status": "ACTIVE",
+          "apiAutomationIds": [
+            "TC-TM-XLSX-API-002"
+          ],
+          "uiAutomationIds": [],
+          "stepCount": 2
+        },
+        "TC-TM-XLSX-API-003": {
+          "featureId": "REQ-MFG-XLSX-TECH-MAPS",
+          "acId": "AC-02",
+          "status": "ACTIVE",
+          "apiAutomationIds": [
+            "TC-TM-XLSX-API-003"
+          ],
+          "uiAutomationIds": [],
+          "stepCount": 2
+        },
+        "TC-TM-XLSX-API-004": {
+          "featureId": "REQ-MFG-XLSX-TECH-MAPS",
+          "acId": "AC-02",
+          "status": "ACTIVE",
+          "apiAutomationIds": [
+            "TC-TM-XLSX-API-004"
+          ],
+          "uiAutomationIds": [],
+          "stepCount": 2
+        },
+        "TC-TM-XLSX-UI-001": {
+          "featureId": "REQ-MFG-XLSX-TECH-MAPS",
+          "acId": "AC-01",
+          "status": "ACTIVE",
+          "apiAutomationIds": [],
+          "uiAutomationIds": [
+            "TC-TM-XLSX-UI-001"
+          ],
+          "stepCount": 2
+        },
+        "TC-TM-XLSX-UI-002": {
+          "featureId": "REQ-MFG-XLSX-TECH-MAPS",
+          "acId": "AC-02",
+          "status": "ACTIVE",
+          "apiAutomationIds": [],
+          "uiAutomationIds": [
+            "TC-TM-XLSX-UI-002"
+          ],
+          "stepCount": 2
+        },
+        "TC-TM-XLSX-UI-003": {
+          "featureId": "REQ-MFG-XLSX-TECH-MAPS",
+          "acId": "AC-03",
+          "status": "ACTIVE",
+          "apiAutomationIds": [],
+          "uiAutomationIds": [
+            "TC-TM-XLSX-UI-003"
+          ],
+          "stepCount": 2
+        }
+      }
+    }
+  },
+  "verified": true
+}
+```

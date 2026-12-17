@@ -1,0 +1,218 @@
+{
+  "environment": "dev",
+  "baseUrl": "https://dev.cukerochka.sbs",
+  "backendUrl": "https://dev.cukerochka.sbs/server",
+  "run": "expense-write-off-05-dev",
+  "counts": {
+    "PASS": 11,
+    "FAIL": 2
+  },
+  "configurationFailures": [],
+  "results": [
+    {
+      "testCaseId": "TC-EXP-UI-003",
+      "status": "PASS",
+      "durationMs": 26298,
+      "errorMessage": null,
+      "executedAt": "2026-12-07T12:56:00"
+    },
+    {
+      "testCaseId": "TC-EXP-UI-006",
+      "status": "FAIL",
+      "durationMs": 43681,
+      "errorMessage": "Error {\n  message='Timeout 30000ms exceeded.\n  name='TimeoutError\n  stack='TimeoutError: Timeout 30000ms exceeded.\n    at ProgressController.run (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-1764141352233661103\\package\\lib\\server\\progress.js:75:26)\n    at Frame.click (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-1764141352233661103\\package\\lib\\server\\frames.js:1021:23)\n    at FrameDispatcher.click (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-1764141352233661103\\package\\lib\\server\\dispatchers\\frameDispatcher.js:159:30)\n    at FrameDispatcher._handleCommand (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-1764141352233661103\\package\\lib\\server\\dispatchers\\dispatcher.js:94:40)\n    at DispatcherConnection.dispatch (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-1764141352233661103\\package\\lib\\server\\dispatchers\\dispatcher.js:361:39)\n}\nCall log:\n-   - waiting for locator(\"[data-sidebar='sidebar']\").getByRole(AriaRole.COMBOBOX).first()",
+      "executedAt": "2026-12-07T12:56:28"
+    },
+    {
+      "testCaseId": "TC-EXP-UI-004",
+      "status": "PASS",
+      "durationMs": 12642,
+      "errorMessage": null,
+      "executedAt": "2026-12-07T12:57:13"
+    },
+    {
+      "testCaseId": "TC-EXP-UI-005",
+      "status": "PASS",
+      "durationMs": 13814,
+      "errorMessage": null,
+      "executedAt": "2026-12-07T12:57:27"
+    },
+    {
+      "testCaseId": "TC-EXP-UI-002",
+      "status": "PASS",
+      "durationMs": 11652,
+      "errorMessage": null,
+      "executedAt": "2026-12-07T12:57:41"
+    },
+    {
+      "testCaseId": "TC-EXP-UI-001",
+      "status": "FAIL",
+      "durationMs": 7248,
+      "errorMessage": "Error {\n  message='Error: strict mode violation: getByText(\"Ресурси\", new Page.GetByTextOptions().setExact(true)) resolved to 2 elements:\n    1) <span>Ресурси</span> aka getByRole(AriaRole.LINK, new Page.GetByRoleOptions().setName(\"Ресурси\"))\n    2) <th data-slot=\"table-head\" class=\"text-foreground h-10 px-2 text-left align-middle font-medium whitespace-nowrap [&:has([role=checkbox])]:pr-0\">Ресурси</th> aka getByRole(AriaRole.CELL, new Page.GetByRoleOptions().setName(\"Ресурси\"))\n\n  name='Error\n  stack='Error: Error: strict mode violation: getByText(\"Ресурси\", new Page.GetByTextOptions().setExact(true)) resolved to 2 elements:\n    1) <span>Ресурси</span> aka getByRole(AriaRole.LINK, new Page.GetByRoleOptions().setName(\"Ресурси\"))\n    2) <th data-slot=\"table-head\" class=\"text-foreground h-10 px-2 text-left align-middle font-medium whitespace-nowrap [&:has([role=checkbox])]:pr-0\">Ресурси</th> aka getByRole(AriaRole.CELL, new Page.GetByRoleOptions().setName(\"Ресурси\"))\n\n    at CRExecutionContext.evaluateWithArguments (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-1764141352233661103\\package\\lib\\server\\chromium\\crExecutionContext.js:79:33)\n    at async LongStandingScope._race (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-1764141352233661103\\package\\lib\\utils\\manualPromise.js:96:14)\n    at async evaluateExpression (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-1764141352233661103\\package\\lib\\server\\javascript.js:229:12)\n    at async Frame._expectInternal (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-1764141352233661103\\package\\lib\\server\\frames.js:1344:9)\n    at async C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-1764141352233661103\\package\\lib\\server\\frames.js:1271:18\n    at async ProgressController.run (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-1764141352233661103\\package\\lib\\server\\progress.js:79:22)\n    at async Frame._expectImpl (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-1764141352233661103\\package\\lib\\server\\frames.js:1270:31)\n    at async Frame.expect (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-1764141352233661103\\package\\lib\\server\\frames.js:1241:20)\n    at async FrameDispatcher.expect (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-1764141352233661103\\package\\lib\\server\\dispatchers\\frameDispatcher.js:281:20)\n    at async LongStandingScope._race (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-1764141352233661103\\package\\lib\\utils\\manualPromise.js:96:14)\n}\nCall log:\n-   - Locator.expect with timeout 5000ms\n-   - waiting for getByText(\"Ресурси\", new Page.GetByTextOptions().setExact(true))",
+      "executedAt": "2026-12-07T12:57:54"
+    },
+    {
+      "testCaseId": "TC-EXP-API-004",
+      "status": "PASS",
+      "durationMs": 8169,
+      "errorMessage": null,
+      "executedAt": "2026-12-07T12:54:11"
+    },
+    {
+      "testCaseId": "TC-EXP-API-006",
+      "status": "PASS",
+      "durationMs": 10040,
+      "errorMessage": null,
+      "executedAt": "2026-12-07T12:54:19"
+    },
+    {
+      "testCaseId": "TC-EXP-API-007",
+      "status": "PASS",
+      "durationMs": 4202,
+      "errorMessage": null,
+      "executedAt": "2026-12-07T12:54:29"
+    },
+    {
+      "testCaseId": "TC-EXP-API-003",
+      "status": "PASS",
+      "durationMs": 4139,
+      "errorMessage": null,
+      "executedAt": "2026-12-07T12:54:33"
+    },
+    {
+      "testCaseId": "TC-EXP-API-002",
+      "status": "PASS",
+      "durationMs": 33538,
+      "errorMessage": null,
+      "executedAt": "2026-12-07T12:54:37"
+    },
+    {
+      "testCaseId": "TC-EXP-API-001",
+      "status": "PASS",
+      "durationMs": 7291,
+      "errorMessage": null,
+      "executedAt": "2026-12-07T12:55:11"
+    },
+    {
+      "testCaseId": "TC-EXP-API-005",
+      "status": "PASS",
+      "durationMs": 17342,
+      "errorMessage": null,
+      "executedAt": "2026-12-07T12:55:18"
+    }
+  ],
+  "missing": [],
+  "screenshots": [
+    "docs\\audits\\2026-12-07\\expense-write-off-01\\expense-write-off-05-dev\\46b2f0df-e971-4007-8d59-af1eec250534-attachment.png",
+    "docs\\audits\\2026-12-07\\expense-write-off-01\\expense-write-off-05-dev\\b3862d4b-5b9b-4d7a-909a-f6dbf0106eec-attachment.png",
+    "docs\\audits\\2026-12-07\\expense-write-off-01\\expense-write-off-05-dev\\885072a4-4d93-4313-a97a-bb64760396d7-attachment.png",
+    "docs\\audits\\2026-12-07\\expense-write-off-01\\expense-write-off-05-dev\\96206637-0d1c-426e-a103-0b657f293355-attachment.png",
+    "docs\\audits\\2026-12-07\\expense-write-off-01\\expense-write-off-05-dev\\6aa1c874-35fc-4cde-bfe3-db3597b48c93-attachment.png",
+    "docs\\audits\\2026-12-07\\expense-write-off-01\\expense-write-off-05-dev\\635f4335-132e-4268-bba3-7655cb361317-attachment.png",
+    "docs\\audits\\2026-12-07\\expense-write-off-01\\expense-write-off-05-dev\\040b512c-b0dd-4241-b3ee-a02276a39d2c-attachment.png",
+    "docs\\audits\\2026-12-07\\expense-write-off-01\\expense-write-off-05-dev\\01606e22-2d2e-48e4-b49b-6b50cc28aa4f-attachment.png",
+    "docs\\audits\\2026-12-07\\expense-write-off-01\\expense-write-off-05-dev\\9712cb42-47a7-43e3-9ac1-d570c7e57d68-attachment.png",
+    "docs\\audits\\2026-12-07\\expense-write-off-01\\expense-write-off-05-dev\\d6457550-154d-40c0-b957-b97a793a5e50-attachment.png",
+    "docs\\audits\\2026-12-07\\expense-write-off-01\\expense-write-off-05-dev\\c1ad394a-56f8-43f2-b525-224ad6905e3c-attachment.png"
+  ],
+  "tcmImport": {
+    "projectId": 1,
+    "remoteRunId": "expense-write-off-05-dev",
+    "environment": "dev",
+    "suite": "expense-write-off",
+    "runName": "Списання витрат — expense-write-off-05-dev",
+    "results": [
+      {
+        "testCaseId": "TC-EXP-UI-003",
+        "status": "PASS",
+        "durationMs": 26298,
+        "errorMessage": null,
+        "executedAt": "2026-12-07T12:56:00"
+      },
+      {
+        "testCaseId": "TC-EXP-UI-006",
+        "status": "FAIL",
+        "durationMs": 43681,
+        "errorMessage": "Error {\n  message='Timeout 30000ms exceeded.\n  name='TimeoutError\n  stack='TimeoutError: Timeout 30000ms exceeded.\n    at ProgressController.run (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-1764141352233661103\\package\\lib\\server\\progress.js:75:26)\n    at Frame.click (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-1764141352233661103\\package\\lib\\server\\frames.js:1021:23)\n    at FrameDispatcher.click (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-1764141352233661103\\package\\lib\\server\\dispatchers\\frameDispatcher.js:159:30)\n    at FrameDispatcher._handleCommand (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-1764141352233661103\\package\\lib\\server\\dispatchers\\dispatcher.js:94:40)\n    at DispatcherConnection.dispatch (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-1764141352233661103\\package\\lib\\server\\dispatchers\\dispatcher.js:361:39)\n}\nCall log:\n-   - waiting for locator(\"[data-sidebar='sidebar']\").getByRole(AriaRole.COMBOBOX).first()",
+        "executedAt": "2026-12-07T12:56:28"
+      },
+      {
+        "testCaseId": "TC-EXP-UI-004",
+        "status": "PASS",
+        "durationMs": 12642,
+        "errorMessage": null,
+        "executedAt": "2026-12-07T12:57:13"
+      },
+      {
+        "testCaseId": "TC-EXP-UI-005",
+        "status": "PASS",
+        "durationMs": 13814,
+        "errorMessage": null,
+        "executedAt": "2026-12-07T12:57:27"
+      },
+      {
+        "testCaseId": "TC-EXP-UI-002",
+        "status": "PASS",
+        "durationMs": 11652,
+        "errorMessage": null,
+        "executedAt": "2026-12-07T12:57:41"
+      },
+      {
+        "testCaseId": "TC-EXP-UI-001",
+        "status": "FAIL",
+        "durationMs": 7248,
+        "errorMessage": "Error {\n  message='Error: strict mode violation: getByText(\"Ресурси\", new Page.GetByTextOptions().setExact(true)) resolved to 2 elements:\n    1) <span>Ресурси</span> aka getByRole(AriaRole.LINK, new Page.GetByRoleOptions().setName(\"Ресурси\"))\n    2) <th data-slot=\"table-head\" class=\"text-foreground h-10 px-2 text-left align-middle font-medium whitespace-nowrap [&:has([role=checkbox])]:pr-0\">Ресурси</th> aka getByRole(AriaRole.CELL, new Page.GetByRoleOptions().setName(\"Ресурси\"))\n\n  name='Error\n  stack='Error: Error: strict mode violation: getByText(\"Ресурси\", new Page.GetByTextOptions().setExact(true)) resolved to 2 elements:\n    1) <span>Ресурси</span> aka getByRole(AriaRole.LINK, new Page.GetByRoleOptions().setName(\"Ресурси\"))\n    2) <th data-slot=\"table-head\" class=\"text-foreground h-10 px-2 text-left align-middle font-medium whitespace-nowrap [&:has([role=checkbox])]:pr-0\">Ресурси</th> aka getByRole(AriaRole.CELL, new Page.GetByRoleOptions().setName(\"Ресурси\"))\n\n    at CRExecutionContext.evaluateWithArguments (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-1764141352233661103\\package\\lib\\server\\chromium\\crExecutionContext.js:79:33)\n    at async LongStandingScope._race (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-1764141352233661103\\package\\lib\\utils\\manualPromise.js:96:14)\n    at async evaluateExpression (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-1764141352233661103\\package\\lib\\server\\javascript.js:229:12)\n    at async Frame._expectInternal (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-1764141352233661103\\package\\lib\\server\\frames.js:1344:9)\n    at async C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-1764141352233661103\\package\\lib\\server\\frames.js:1271:18\n    at async ProgressController.run (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-1764141352233661103\\package\\lib\\server\\progress.js:79:22)\n    at async Frame._expectImpl (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-1764141352233661103\\package\\lib\\server\\frames.js:1270:31)\n    at async Frame.expect (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-1764141352233661103\\package\\lib\\server\\frames.js:1241:20)\n    at async FrameDispatcher.expect (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-1764141352233661103\\package\\lib\\server\\dispatchers\\frameDispatcher.js:281:20)\n    at async LongStandingScope._race (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-1764141352233661103\\package\\lib\\utils\\manualPromise.js:96:14)\n}\nCall log:\n-   - Locator.expect with timeout 5000ms\n-   - waiting for getByText(\"Ресурси\", new Page.GetByTextOptions().setExact(true))",
+        "executedAt": "2026-12-07T12:57:54"
+      },
+      {
+        "testCaseId": "TC-EXP-API-004",
+        "status": "PASS",
+        "durationMs": 8169,
+        "errorMessage": null,
+        "executedAt": "2026-12-07T12:54:11"
+      },
+      {
+        "testCaseId": "TC-EXP-API-006",
+        "status": "PASS",
+        "durationMs": 10040,
+        "errorMessage": null,
+        "executedAt": "2026-12-07T12:54:19"
+      },
+      {
+        "testCaseId": "TC-EXP-API-007",
+        "status": "PASS",
+        "durationMs": 4202,
+        "errorMessage": null,
+        "executedAt": "2026-12-07T12:54:29"
+      },
+      {
+        "testCaseId": "TC-EXP-API-003",
+        "status": "PASS",
+        "durationMs": 4139,
+        "errorMessage": null,
+        "executedAt": "2026-12-07T12:54:33"
+      },
+      {
+        "testCaseId": "TC-EXP-API-002",
+        "status": "PASS",
+        "durationMs": 33538,
+        "errorMessage": null,
+        "executedAt": "2026-12-07T12:54:37"
+      },
+      {
+        "testCaseId": "TC-EXP-API-001",
+        "status": "PASS",
+        "durationMs": 7291,
+        "errorMessage": null,
+        "executedAt": "2026-12-07T12:55:11"
+      },
+      {
+        "testCaseId": "TC-EXP-API-005",
+        "status": "PASS",
+        "durationMs": 17342,
+        "errorMessage": null,
+        "executedAt": "2026-12-07T12:55:18"
+      }
+    ]
+  }
+}

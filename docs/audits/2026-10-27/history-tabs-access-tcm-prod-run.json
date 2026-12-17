@@ -1,0 +1,251 @@
+{
+  "baseUrl": "http://tcm.lab",
+  "featureId": "REQ-OPER-HIST-TABS",
+  "featureDbId": 183,
+  "importResponse": {
+    "runId": 177,
+    "matched": 20,
+    "created": 20,
+    "updated": 0,
+    "skippedManual": 0,
+    "skippedOutOfScope": 0,
+    "unmatched": [],
+    "outOfScope": []
+  },
+  "run": {
+    "id": 177,
+    "name": "AUTO Історія операцій — таби — dev",
+    "status": "COMPLETED",
+    "environment": "dev",
+    "version": null,
+    "assignee": "autotest",
+    "testPlanId": 52,
+    "testPlanName": "AUTO TP REQ-OPER-HIST-TABS",
+    "startedAt": "2026-10-27T10:50:45.022197",
+    "completedAt": "2026-10-27T10:50:45.898214",
+    "createdAt": "2026-10-27T10:50:45.022358",
+    "items": [
+      {
+        "id": 19272,
+        "testId": "TC-HIST-TABS-UI-001",
+        "title": "Початковий таб «Ресурси»",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-HIST-TABS-UI-001",
+        "executedAt": "2026-10-27T12:41:49"
+      },
+      {
+        "id": 19273,
+        "testId": "TC-HIST-TABS-UI-002",
+        "title": "Ресурси без домішки обладнання",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-HIST-TABS-UI-002",
+        "executedAt": "2026-10-27T12:41:52"
+      },
+      {
+        "id": 19274,
+        "testId": "TC-HIST-TABS-UI-003",
+        "title": "Обладнання без домішки ресурсів",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-HIST-TABS-UI-003",
+        "executedAt": "2026-10-27T12:40:38"
+      },
+      {
+        "id": 19275,
+        "testId": "TC-HIST-TABS-UI-004",
+        "title": "Три цикли перемикання без зміни рядків",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-HIST-TABS-UI-004",
+        "executedAt": "2026-10-27T12:41:15"
+      },
+      {
+        "id": 19276,
+        "testId": "TC-HIST-TABS-UI-005",
+        "title": "Ресурсний пошук після перемикання",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-HIST-TABS-UI-005",
+        "executedAt": "2026-10-27T12:41:32"
+      },
+      {
+        "id": 19277,
+        "testId": "TC-HIST-TABS-UI-006",
+        "title": "Спільний період після перемикання",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-HIST-TABS-UI-006",
+        "executedAt": "2026-10-27T12:40:58"
+      },
+      {
+        "id": 19278,
+        "testId": "TC-HIST-TABS-UI-007",
+        "title": "Порожня локація в обох табах",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-HIST-TABS-UI-007",
+        "executedAt": "2026-10-27T12:40:27"
+      },
+      {
+        "id": 19279,
+        "testId": "TC-HIST-TABS-UI-008",
+        "title": "Стрілки, Enter і зв’язок панелей",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-HIST-TABS-UI-008",
+        "executedAt": "2026-10-27T12:40:56"
+      },
+      {
+        "id": 19280,
+        "testId": "TC-HIST-TABS-UI-009",
+        "title": "Ресурсний читач без обладнання та доступу до C",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-HIST-TABS-UI-009",
+        "executedAt": "2026-10-27T12:44:35"
+      },
+      {
+        "id": 19281,
+        "testId": "TC-HIST-TABS-UI-010",
+        "title": "Обладнання та окреме право на сторінку історії",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-HIST-TABS-UI-010",
+        "executedAt": "2026-10-27T12:42:50"
+      },
+      {
+        "id": 19282,
+        "testId": "TC-HIST-TABS-UI-011",
+        "title": "Прямий URL без прав історії",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-HIST-TABS-UI-011",
+        "executedAt": "2026-10-27T12:42:38"
+      },
+      {
+        "id": 19283,
+        "testId": "TC-HIST-TABS-UI-012",
+        "title": "ADMIN перемикає локації у ресурсах",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-HIST-TABS-UI-012",
+        "executedAt": "2026-10-27T12:42:26"
+      },
+      {
+        "id": 19284,
+        "testId": "TC-HIST-TABS-UI-013",
+        "title": "ADMIN перемикає локації в обладнанні",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-HIST-TABS-UI-013",
+        "executedAt": "2026-10-27T12:42:16"
+      },
+      {
+        "id": 19285,
+        "testId": "TC-HIST-TABS-UI-014",
+        "title": "Керівник A+B і заборонена C",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-HIST-TABS-UI-014",
+        "executedAt": "2026-10-27T12:43:47"
+      },
+      {
+        "id": 19286,
+        "testId": "TC-HIST-TABS-UI-015",
+        "title": "Ресурси A+B, обладнання лише A",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-HIST-TABS-UI-015",
+        "executedAt": "2026-10-27T12:43:22"
+      },
+      {
+        "id": 19287,
+        "testId": "TC-HIST-TABS-UI-016",
+        "title": "Workspace B після перемикання табів і reload",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-HIST-TABS-UI-016",
+        "executedAt": "2026-10-27T12:45:29"
+      },
+      {
+        "id": 19288,
+        "testId": "TC-HIST-TABS-UI-017",
+        "title": "Відкликання equipment.read у поточній сесії",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-HIST-TABS-UI-017",
+        "executedAt": "2026-10-27T12:44:54"
+      },
+      {
+        "id": 19289,
+        "testId": "TC-HIST-TABS-UI-018",
+        "title": "ALL-права без ADMIN",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-HIST-TABS-UI-018",
+        "executedAt": "2026-10-27T12:43:05"
+      },
+      {
+        "id": 19290,
+        "testId": "TC-HIST-TABS-UI-019",
+        "title": "SUBTREE на P охоплює A/B без C",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-HIST-TABS-UI-019",
+        "executedAt": "2026-10-27T12:45:14"
+      },
+      {
+        "id": 19291,
+        "testId": "TC-HIST-TABS-UI-020",
+        "title": "LOCATION на P не розкриває дочірні A/B",
+        "status": "FAIL",
+        "actualResult": "LOCATION grant on parent P leaks ungranted child resources A/B in API and UI. Effective permissions on A/B are false; direct child resource request returns 403.\nMultiple Failures (4 failures)\n-- failure 1 --\n[LOCATION parent must not expose child resource 0] \nExpecting actual:\n  \"{\"operationHistoryList\":[{\"date\":\"2026-10-27\",\"amount\":3.00000,\"resource\":{\"active\":true,\"assetCategory\":\"REGULAR\",\"category\":{\"id\":1,\"name\":\"Ресурс\"},\"id\":6016,\"imagePath\":null,\"name\":\"hist-tabs-access-a-resource-_1793097730184_T1\",\"notes\":null,\"properties\":[],\"resourceFaitaAlias\":null,\"unit\":{\"id\":1,\"name\":\"штуки\",\"shortName\":\"шт\",\"active\":true},\"updatedAt\":\"2026-10-27T10:42:10.296228Z\"},\"resourceOperationType\":\"ADDED\",\"fromUnit\":{\"id\":2360,\"name\":\" ПП \\\"Українська підшипникова компанія\\\"\"},\"toUnit\":{\"id\":5271,\"name\":\"hist-tabs-access-a--loc_1793097729858_T1\"},\"comment\":\"erp-auto-test external receive\"},{\"date\":\"2026-10-27\",\"amount\":3.00000,\"resource\":{\"active\":true,\"assetCategory\":\"REGULAR\",\"category\":{\"id\":1,\"name\":\"Ресурс\"},\"id\":6017,\"imagePath\":null,\"name\":\"hist-tabs-access-b-resource-_1793097732537_T1\",\"notes\":null,\"properties\":[],\"resourceFaitaAlias\":null,\"unit\":{\"id\":1,\"name\":\"штуки\",\"shortName\":\"шт\",\"active\":true},\"updatedAt\":\"2026-10-27T10:42:12.659191Z\"},\"resourceOperationType\":\"ADDED\",\"fromUnit\":{\"id\":2360,\"name\":\" ПП \\\"Українська підшипникова компанія\\\"\"},\"toUnit\":{\"id\":5272,\"name\":\"hist-tabs-access-b--loc_1793097732198_T1\"},\"comment\":\"erp-auto-test external receive\"}],\"totalByOperations\":{\"added\":6.00000,\"removed\":null,\"produced\":null,\"used\":null,\"lowValueWriteOff\":null},\"totalAddedResources\":[{\"resource\":{\"active\":null,\"assetCategory\":null,\"category\":null,\"id\":6016,\"imagePath\":null,\"name\":\"hist-tabs-access-a-resource-_1793097730184_T1\",\"notes\":null,\"properties\":null,\"resourceFaitaAlias\":null,\"unit\":null,\"updatedAt\":null},\"amount\":3.00000,",
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-HIST-TABS-UI-020",
+        "executedAt": "2026-10-27T12:44:13"
+      }
+    ]
+  },
+  "result": "SUCCESS"
+}

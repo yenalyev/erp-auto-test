@@ -1,0 +1,115 @@
+{
+  "projectId": 1,
+  "remoteRunId": "equipment-comments-dev-20261029-current-1642",
+  "environment": "dev",
+  "suite": "equipment-comments-current-after-retests",
+  "runName": "Обладнання: зведення фактичних результатів після ретестів — 29.10.2026",
+  "results": [
+    {
+      "testCaseId": "TC-EQC-API-004",
+      "status": "PASS",
+      "durationMs": 15655,
+      "executedAt": "2026-10-29T16:30:23",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-EQC-API-006",
+      "status": "PASS",
+      "durationMs": 2228,
+      "executedAt": "2026-10-29T16:25:29",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-EQC-API-007",
+      "status": "PASS",
+      "durationMs": 5499,
+      "executedAt": "2026-10-29T16:25:44",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-EQC-API-002",
+      "status": "PASS",
+      "durationMs": 3145,
+      "executedAt": "2026-10-29T16:25:57",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-EQC-API-005",
+      "status": "FAIL",
+      "durationMs": 17616,
+      "executedAt": "2026-10-29T16:26:47",
+      "errorMessage": "['\\n                Коментар №2\\nПеревірено ✓\\n              ']: Multiple Failures (3 failures)\n-- failure 1 --\nExpecting ListN:\n  [null]\nto contain:\n  [\"Коментар №2\nПеревірено ✓\"]\nbut could not find the following element(s):\n  [\"Коментар №2\nПеревірено ✓\"]\nat EquipmentCommentApiTest.receiptSendReceiveHaveOptionalComment(EquipmentCommentApiTest.java:112)\n-- failure 2 --\nExpecting ListN:\n  [\"Коментар №2\nПеревірено ✓ Отримання Коментар №2\nПеревірено ✓\"]\nto contain:\n  [\"Отримання Коментар №2\nПеревірено ✓\"]\nbut could not find the following element(s):\n  [\"Отримання Коментар №2\nПеревірено ✓\"]\nat EquipmentCommentApiTest.receiptSendReceiveHaveOptionalComment(EquipmentCommentApiTest.java:124)\n-- failure 3 --\nExpecting ListN:\n  [\"Коментар №2\nПеревірено ✓ Отримання Коментар №2\nПеревірено ✓\"]\nto contain:\n  [\"Отримання Коментар №2\nПеревірено ✓\"]\nbut could not find the following element(s):\n  [\"Отримання Коментар №2\nПеревірено ✓\"]\nat EquipmentCommentApiTest.receiptSendReceiveHaveOptionalComment(EquipmentCommentApiTest.java:135)"
+    },
+    {
+      "testCaseId": "TC-EQC-API-001",
+      "status": "PASS",
+      "durationMs": 18722,
+      "executedAt": "2026-10-29T16:28:07",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-EQC-API-003",
+      "status": "PASS",
+      "durationMs": 16395,
+      "executedAt": "2026-10-29T16:28:59",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-EQC-UI-004",
+      "status": "PASS",
+      "durationMs": 7525,
+      "executedAt": "2026-10-29T16:29:20",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-EQC-UI-008",
+      "status": "FAIL",
+      "durationMs": 160250,
+      "executedAt": "2026-10-29T16:41:06",
+      "errorMessage": "Зведення останніх фактичних результатів дев'яти параметрів: 7 PASS / 2 FAIL. ADDED: власний коментар null в обох API та UI історіях, також після reload. RECEIVED: коментар попереднього передавання склеєно з власним текстом приймання в обох історіях. SENT після уточнення порівняння динамічного invoiceNumber PASS. Це зведення 4 фактичних спроб, а не новий запуск TestNG."
+    },
+    {
+      "testCaseId": "TC-EQC-UI-003",
+      "status": "PASS",
+      "durationMs": 46018,
+      "executedAt": "2026-10-29T16:35:28",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-EQC-UI-005",
+      "status": "FAIL",
+      "durationMs": 12671,
+      "executedAt": "2026-10-29T16:35:56",
+      "errorMessage": "[]: Expecting any element of:\n  [EquipmentHistoryResponse(dateTime=2026-10-29T14:35:55.491Z, equipment=SimpleEntityResponse(id=2732, name=eqcomment-7d61803e ui-receipt-87aa4480-3a79-4045-97a8-7c742c96c7b4, notes=null), storage=SimpleEntityResponse(id=6824, name=eqcomment-7d61803e-source-loc_1793284541894_T1, notes=null), operation=ADDED, message=Додано основний засіб eqcomment-7d61803e ui-receipt-87aa4480-3a79-4045-97a8-7c742c96c7b4, інв.номер EQ-2026-1616, invoiceNumber=null, invoiceDownloadUrl=null, comment=null)]\nto satisfy the given assertions requirements but none did:\n\nEquipmentHistoryResponse(dateTime=2026-10-29T14:35:55.491Z, equipment=SimpleEntityResponse(id=2732, name=eqcomment-7d61803e ui-receipt-87aa4480-3a79-4045-97a8-7c742c96c7b4, notes=null), storage=SimpleEntityResponse(id=6824, name=eqcomment-7d61803e-source-loc_1793284541894_T1, notes=null), operation=ADDED, message=Додано основний засіб eqcomment-7d61803e ui-receipt-87aa4480-3a79-4045-97a8-7c742c96c7b4, інв.номер EQ-2026-1616, invoiceNumber=null, invoiceDownloadUrl=null, comment=null)\nerror: org.opentest4j.AssertionFailedError: \nexpected: \"eqcomment-7d61803e Отримано без пошкоджень\"\n but was: null\nat com.erp.tests.ui.EquipmentCommentUiTest.lambda$receiptOffersOptionalComment$13(EquipmentCommentUiTest.java:176)\nat com.erp.tests.ui.EquipmentCommentUiTest.receiptOffersOptionalComment(EquipmentCommentUiTest.java:175)"
+    },
+    {
+      "testCaseId": "TC-EQC-UI-007",
+      "status": "FAIL",
+      "durationMs": 17962,
+      "executedAt": "2026-10-29T16:41:47",
+      "errorMessage": "Обидва UI-приймання успішно виконуються: з порожнім і введеним коментарем. FAIL у збереженні власного тексту: порожній RECEIVED успадковує 'setup send'; непорожній містить 'setup send '+введений текст. GET з обов'язковим діапазоном дат успішний. Докази: ui-verified-20261029-1640."
+    },
+    {
+      "testCaseId": "TC-EQC-UI-006",
+      "status": "PASS",
+      "durationMs": 13870,
+      "executedAt": "2026-10-29T16:38:07",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-EQC-UI-002",
+      "status": "PASS",
+      "durationMs": 8306,
+      "executedAt": "2026-10-29T16:36:59",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-EQC-UI-001",
+      "status": "PASS",
+      "durationMs": 4796,
+      "executedAt": "2026-10-29T16:37:16",
+      "errorMessage": null
+    }
+  ],
+  "featureId": 190
+}

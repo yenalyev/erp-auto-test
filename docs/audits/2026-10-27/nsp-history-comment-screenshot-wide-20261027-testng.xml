@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testng-results ignored="0" total="1" passed="1" failed="0" skipped="0">
+  <reporter-output>
+  </reporter-output>
+  <suite started-at="2026-10-27T13:42:45 EET" name="Surefire suite" finished-at="2026-10-27T13:46:50 EET" duration-ms="245042">
+    <groups>
+    </groups>
+    <test started-at="2026-10-27T13:42:45 EET" name="Surefire test" finished-at="2026-10-27T13:46:50 EET" duration-ms="245042">
+      <class name="com.erp.tests.ui.NonSeriesHistoryCommentUiTest">
+        <test-method is-config="true" signature="globalSetup()[pri:0, instance:com.erp.tests.ui.NonSeriesHistoryCommentUiTest@6242ae3b]" started-at="2026-10-27T13:42:35 EET" name="globalSetup" finished-at="2026-10-27T13:42:45 EET" duration-ms="10787" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- globalSetup -->
+        <test-method is-config="true" signature="baseTestClassSetup()[pri:0, instance:com.erp.tests.ui.NonSeriesHistoryCommentUiTest@6242ae3b]" started-at="2026-10-27T13:42:46 EET" name="baseTestClassSetup" finished-at="2026-10-27T13:42:46 EET" duration-ms="112" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- baseTestClassSetup -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.NonSeriesHistoryCommentUiTest@6242ae3b]" started-at="2026-10-27T13:42:46 EET" name="testSetup" finished-at="2026-10-27T13:42:46 EET" duration-ms="443" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="descriptionSurvivesReloadAndUsedCardFilter()[pri:0, instance:com.erp.tests.ui.NonSeriesHistoryCommentUiTest@6242ae3b]" started-at="2026-10-27T13:42:46 EET" name="descriptionSurvivesReloadAndUsedCardFilter" finished-at="2026-10-27T13:46:09 EET" duration-ms="202982" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- descriptionSurvivesReloadAndUsedCardFilter -->
+        <test-method is-config="true" signature="cleanupCommentData()[pri:0, instance:com.erp.tests.ui.NonSeriesHistoryCommentUiTest@6242ae3b]" started-at="2026-10-27T13:46:10 EET" name="cleanupCommentData" finished-at="2026-10-27T13:46:50 EET" duration-ms="40462" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupCommentData -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.NonSeriesHistoryCommentUiTest@6242ae3b]" started-at="2026-10-27T13:46:50 EET" name="uiTestTeardown" finished-at="2026-10-27T13:46:50 EET" duration-ms="15" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.NonSeriesHistoryCommentUiTest@6242ae3b]" started-at="2026-10-27T13:46:50 EET" name="testTeardown" finished-at="2026-10-27T13:46:50 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="classTeardown()[pri:0, instance:com.erp.tests.ui.NonSeriesHistoryCommentUiTest@6242ae3b]" started-at="2026-10-27T13:46:50 EET" name="classTeardown" finished-at="2026-10-27T13:46:50 EET" duration-ms="47" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- classTeardown -->
+        <test-method is-config="true" signature="globalTeardown()[pri:0, instance:com.erp.tests.ui.NonSeriesHistoryCommentUiTest@6242ae3b]" started-at="2026-10-27T13:46:51 EET" name="globalTeardown" finished-at="2026-10-27T13:46:51 EET" duration-ms="744" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- globalTeardown -->
+      </class> <!-- com.erp.tests.ui.NonSeriesHistoryCommentUiTest -->
+    </test> <!-- Surefire test -->
+  </suite> <!-- Surefire suite -->
+</testng-results>

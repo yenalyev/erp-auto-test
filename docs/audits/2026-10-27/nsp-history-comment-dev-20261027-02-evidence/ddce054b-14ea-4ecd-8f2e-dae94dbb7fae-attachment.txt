@@ -1,0 +1,16 @@
+HTTP/1.1 200 OK
+Cache-Control=no-cache, no-store, max-age=0, must-revalidate
+Content-Length=528
+Content-Type=application/json
+Date=Tue, 27 Oct 2026 11:24:37 GMT
+Expires=0
+Pragma=no-cache
+Strict-Transport-Security=max-age=31536000 ; includeSubDomains
+Vary=Origin
+Vary=Access-Control-Request-Method
+Vary=Access-Control-Request-Headers
+X-Content-Type-Options=nosniff
+X-Frame-Options=DENY
+X-Xss-Protection=0
+
+{"id":1106,"start":"2026-10-27","end":"2026-10-27","workerQty":2,"product":"NSP-Synergistic Concrete Watch-0cacc6","amount":1.00000,"description":"Опис сусідньої операції bd782387-fe19-44f9-8fda-ba7cb8df892b","status":"IN_PROGRESS","storage":{"id":1,"name":"ПМ Алькатрас"},"resourceUsageList":[{"id":3368,"resource":{"id":6039,"name":"nsp-hist-comment-0-_1793100275566_T1"},"amount":1.00000,"unit":{"id":1,"name":"штуки","shortName":"шт","active":true},"batchUuid":null,"batchName":null}]}

@@ -1,0 +1,302 @@
+{
+  "import": {
+    "runId": 112,
+    "matched": 25,
+    "created": 25,
+    "updated": 0,
+    "skippedManual": 0,
+    "skippedOutOfScope": 0,
+    "unmatched": [],
+    "outOfScope": []
+  },
+  "run": {
+    "id": 112,
+    "name": "AUTO PDF у техкартах — ERP dev — 2026-10-16",
+    "status": "COMPLETED",
+    "environment": "dev",
+    "version": null,
+    "assignee": "autotest",
+    "testPlanId": 22,
+    "testPlanName": "AUTO TP REQ-MFG-PDF",
+    "startedAt": "2026-10-16T10:20:49.178431",
+    "completedAt": "2026-10-16T10:20:50.750034",
+    "createdAt": "2026-10-16T10:20:49.179506",
+    "items": [
+      {
+        "id": 18685,
+        "testId": "TC-TM-PDF-API-001",
+        "title": "Окремий permission для вкладень техкарт",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-TM-PDF-API-001",
+        "executedAt": "2026-10-16T13:13:40"
+      },
+      {
+        "id": 18686,
+        "testId": "TC-TM-PDF-API-002",
+        "title": "Новий permission у системного Адміністратора",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-TM-PDF-API-002",
+        "executedAt": "2026-10-16T13:11:10"
+      },
+      {
+        "id": 18687,
+        "testId": "TC-TM-PDF-API-003",
+        "title": "Чотири права ролі Відділ якості",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-TM-PDF-API-003",
+        "executedAt": "2026-10-16T13:12:50"
+      },
+      {
+        "id": 18688,
+        "testId": "TC-TM-PDF-API-004",
+        "title": "Admin upload і download оригінального PDF",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-TM-PDF-API-004",
+        "executedAt": "2026-10-16T13:11:21"
+      },
+      {
+        "id": 18689,
+        "testId": "TC-TM-PDF-API-005",
+        "title": "PDF зберігається після нової версії карти",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-TM-PDF-API-005",
+        "executedAt": "2026-10-16T13:12:23"
+      },
+      {
+        "id": 18690,
+        "testId": "TC-TM-PDF-API-006",
+        "title": "Відділ якості завантажує PDF через API",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-TM-PDF-API-006",
+        "executedAt": "2026-10-16T13:12:29"
+      },
+      {
+        "id": 18691,
+        "testId": "TC-TM-PDF-API-007",
+        "title": "Read дозволяє download без upload",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-TM-PDF-API-007",
+        "executedAt": "2026-10-16T13:12:50"
+      },
+      {
+        "id": 18692,
+        "testId": "TC-TM-PDF-API-008",
+        "title": "Manage без read не дозволяє download",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-TM-PDF-API-008",
+        "executedAt": "2026-10-16T13:11:45"
+      },
+      {
+        "id": 18693,
+        "testId": "TC-TM-PDF-API-009",
+        "title": "Користувач без обох прав не має доступу до PDF",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-TM-PDF-API-009",
+        "executedAt": "2026-10-16T13:13:18"
+      },
+      {
+        "id": 18694,
+        "testId": "TC-TM-PDF-API-010",
+        "title": "Порожній PDF відхилено без часткового запису",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-TM-PDF-API-010",
+        "executedAt": "2026-10-16T13:11:34"
+      },
+      {
+        "id": 18695,
+        "testId": "TC-TM-PDF-API-011",
+        "title": "Текст під виглядом PDF відхилено",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-TM-PDF-API-011",
+        "executedAt": "2026-10-16T13:11:40"
+      },
+      {
+        "id": 18696,
+        "testId": "TC-TM-PDF-API-012",
+        "title": "Недозволений формат відхилено",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-TM-PDF-API-012",
+        "executedAt": "2026-10-16T13:13:35"
+      },
+      {
+        "id": 18697,
+        "testId": "TC-TM-PDF-API-013",
+        "title": "PDF понад погоджений ліміт відхилено",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-TM-PDF-API-013",
+        "executedAt": "2026-10-16T13:12:03"
+      },
+      {
+        "id": 18698,
+        "testId": "TC-TM-PDF-API-014",
+        "title": "Два upload з однаковою назвою зберігають обидва PDF",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-TM-PDF-API-014",
+        "executedAt": "2026-10-16T13:13:12"
+      },
+      {
+        "id": 18699,
+        "testId": "TC-TM-PDF-API-015",
+        "title": "PNG зберігається поруч із PDF",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-TM-PDF-API-015",
+        "executedAt": "2026-10-16T13:17:09"
+      },
+      {
+        "id": 18700,
+        "testId": "TC-TM-PDF-API-016",
+        "title": "JPG зберігається поруч із PDF",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-TM-PDF-API-016",
+        "executedAt": "2026-10-16T13:17:04"
+      },
+      {
+        "id": 18701,
+        "testId": "TC-TM-PDF-API-017",
+        "title": "Розширення JPEG підтримується",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-TM-PDF-API-017",
+        "executedAt": "2026-10-16T13:16:59"
+      },
+      {
+        "id": 18702,
+        "testId": "TC-TM-PDF-API-018",
+        "title": "PDF рівно 10 MiB приймається",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-TM-PDF-API-018",
+        "executedAt": "2026-10-16T13:16:32"
+      },
+      {
+        "id": 18703,
+        "testId": "TC-TM-PDF-UI-001",
+        "title": "Завантаження та негайне скачування PDF через форму",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-TM-PDF-UI-001",
+        "executedAt": "2026-10-16T13:14:48"
+      },
+      {
+        "id": 18704,
+        "testId": "TC-TM-PDF-UI-002",
+        "title": "Читач бачить download і не бачить керування PDF",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-TM-PDF-UI-002",
+        "executedAt": "2026-10-16T13:18:53"
+      },
+      {
+        "id": 18705,
+        "testId": "TC-TM-PDF-UI-003",
+        "title": "PDF-лінк під назвою у списку техкарт",
+        "status": "FAIL",
+        "actualResult": "Locator expected to be visible\nCall log:\n  - Locator.expect with timeout 5000ms\n  - waiting for locator(\"table tbody tr\").filter(new Locator.FilterOptions().setHas(getByText(\"PDF-e0769f1e-f87f-49af-bfb7-71c22b76da00\", new Page.GetByTextOptions().setExact(true)))).getByText(\"PDF-e0769f1e-f87f-49af-bfb7-71c22b76da00\", new Locator.GetByTextOptions().setExact(true)).locator(\"xpath=ancestor::td[1]\").locator(\"a[href$='/api/v1/technological-maps/attachments/b2265bfe-1871-4874-92f5-93d728afd5f0/file']\")",
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-TM-PDF-UI-003",
+        "executedAt": "2026-10-16T13:13:48"
+      },
+      {
+        "id": 18706,
+        "testId": "TC-TM-PDF-UI-004",
+        "title": "Без PDF немає download-лінка у списку",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-TM-PDF-UI-004",
+        "executedAt": "2026-10-16T13:14:00"
+      },
+      {
+        "id": 18707,
+        "testId": "TC-TM-PDF-UI-005",
+        "title": "Скасування додавання не створює вкладення",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-TM-PDF-UI-005",
+        "executedAt": "2026-10-16T13:13:41"
+      },
+      {
+        "id": 18708,
+        "testId": "TC-TM-PDF-UI-006",
+        "title": "Історія версій показує обидва PDF",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-TM-PDF-UI-006",
+        "executedAt": "2026-10-16T13:14:56"
+      },
+      {
+        "id": 18709,
+        "testId": "TC-TM-PDF-UI-007",
+        "title": "Відділ якості завантажує PDF через інтерфейс",
+        "status": "FAIL",
+        "actualResult": "Locator expected to be visible\nCall log:\n  - Locator.expect with timeout 5000ms\n  - waiting for getByRole(AriaRole.HEADING, new Page.GetByRoleOptions().setName(Pattern.compile(\"Історія версій:\")))",
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-TM-PDF-UI-007",
+        "executedAt": "2026-10-16T13:14:07"
+      }
+    ]
+  }
+}

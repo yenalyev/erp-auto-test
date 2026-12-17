@@ -189,11 +189,95 @@ public class NonSeriesProductionFormPage extends BasePage {
         return this;
     }
 
+    @io.qameta.allure.Step("Відкрити список сировини нового рядка")
+    public NonSeriesProductionFormPage openResourceOptions() {
+        rawMaterialsCard().getByRole(AriaRole.BUTTON,
+                new Locator.GetByRoleOptions().setName(ADD_RESOURCE_BUTTON).setExact(true)).click();
+        rawMaterialsCard().locator(RESOURCE_COMBO_SELECTOR).last().click();
+        com.microsoft.playwright.assertions.PlaywrightAssertions.assertThat(
+                page.locator("[data-slot='combobox-content']")).isVisible();
+        return this;
+    }
+
+    @io.qameta.allure.Step("Пошук сировини: {name}")
+    public NonSeriesProductionFormPage searchResourceOptions(String name) {
+        rawMaterialsCard().locator(RESOURCE_COMBO_SELECTOR).last().fill(name);
+        return this;
+    }
+
+    @io.qameta.allure.Step("Вибрати ресурс {name} у вже відкритому списку")
+    public NonSeriesProductionFormPage selectResourceOption(String name) {
+        page.locator("[data-slot='combobox-item']")
+                .filter(new Locator.FilterOptions().setHasText(name + " - доступно:"))
+                .click();
+        return this;
+    }
+
+    @io.qameta.allure.Step("Перевірити всі збережені рядки сировини та кількості")
+    public void assertUsedResourceRows(java.util.Map<String, Double> expected) {
+        var combos = rawMaterialsCard().locator(RESOURCE_COMBO_SELECTOR);
+        var amounts = rawMaterialsCard().locator("input[placeholder='0.00']");
+        com.microsoft.playwright.assertions.PlaywrightAssertions.assertThat(combos).hasCount(expected.size());
+        com.microsoft.playwright.assertions.PlaywrightAssertions.assertThat(amounts).hasCount(expected.size());
+        var actual = new java.util.LinkedHashMap<String, Double>();
+        for (int i = 0; i < combos.count(); i++) {
+            assertThat(actual.put(combos.nth(i).inputValue(), Double.parseDouble(amounts.nth(i).inputValue())))
+                    .as("Кожен збережений рядок ресурсу має власну назву").isNull();
+        }
+        var checks = new org.assertj.core.api.SoftAssertions();
+        expected.forEach((name, amount) -> checks.check(() -> assertThat(actual.entrySet())
+                .as("Збережена сировина «%s»: назва й витрата %s; фактичні рядки %s", name, amount, actual)
+                .anySatisfy(row -> {
+                    assertThat(row.getKey()).startsWith(name + " - доступно:");
+                    assertThat(row.getValue()).isEqualTo(amount);
+                })));
+        checks.assertAll();
+    }
+
+    @io.qameta.allure.Step("Перевірити точний список доступної сировини")
+    public void assertResourceOptions(java.util.List<String> names) {
+        var options = page.locator("[data-slot='combobox-item']");
+        com.microsoft.playwright.assertions.PlaywrightAssertions.assertThat(options).hasCount(names.size());
+        assertThat(options.allTextContents()).allSatisfy(text -> assertThat(text).contains("доступно:"));
+        assertThat(options.allTextContents().stream()
+                .map(text -> text.substring(0, text.indexOf(" - доступно:")).trim()).toList())
+                .containsExactlyInAnyOrderElementsOf(names);
+    }
+
     public NonSeriesProductionFormPage setUsageAmountInLastRow(double amountPerUnit) {
         rawMaterialsCard()
                 .locator("input[placeholder='0.00']")
                 .last()
                 .fill(String.valueOf(amountPerUnit));
+        return this;
+    }
+
+    @io.qameta.allure.Step("Змінити збережену витрату {previous} на {next}")
+    public NonSeriesProductionFormPage changeUsageAmount(double previous, double next) {
+        var amounts = rawMaterialsCard().locator("input[placeholder='0.00']");
+        var matches = new java.util.ArrayList<Integer>();
+        for (int i = 0; i < amounts.count(); i++) {
+            if (Double.compare(Double.parseDouble(amounts.nth(i).inputValue()), previous) == 0) {
+                matches.add(i);
+            }
+        }
+        assertThat(matches).as("Єдиний рядок з попередньою витратою %s", previous).hasSize(1);
+        amounts.nth(matches.getFirst()).fill(String.valueOf(next));
+        return this;
+    }
+
+    @io.qameta.allure.Step("Перевірити допустимість загальної витрати: {allowed}")
+    public NonSeriesProductionFormPage assertUsageAllowed(boolean allowed) {
+        var button = com.microsoft.playwright.assertions.PlaywrightAssertions.assertThat(saveButton());
+        var deficit = com.microsoft.playwright.assertions.PlaywrightAssertions.assertThat(
+                page.getByText("Помилка залишків:", new Page.GetByTextOptions().setExact(true)));
+        if (allowed) {
+            button.isEnabled();
+            deficit.not().isVisible();
+        } else {
+            button.isDisabled();
+            deficit.isVisible();
+        }
         return this;
     }
 

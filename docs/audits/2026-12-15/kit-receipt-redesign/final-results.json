@@ -1,0 +1,2021 @@
+{
+  "counts": {
+    "PASS": 11,
+    "FAIL": 5
+  },
+  "attempts": [
+    {
+      "attempt": "kit-receipt-r1",
+      "counts": {
+        "FAIL": 7,
+        "PASS": 3,
+        "SKIPPED": 3
+      },
+      "configurationFailures": 1
+    },
+    {
+      "attempt": "kit-receipt-r2",
+      "counts": {
+        "SKIPPED": 7,
+        "PASS": 5,
+        "FAIL": 3
+      },
+      "configurationFailures": 15
+    },
+    {
+      "attempt": "kit-receipt-r3",
+      "counts": {
+        "PASS": 1
+      },
+      "configurationFailures": 0
+    },
+    {
+      "attempt": "kit-receipt-r4",
+      "counts": {
+        "FAIL": 3,
+        "PASS": 2
+      },
+      "configurationFailures": 1
+    },
+    {
+      "attempt": "kit-receipt-r5",
+      "counts": {
+        "FAIL": 1,
+        "PASS": 2
+      },
+      "configurationFailures": 0
+    },
+    {
+      "attempt": "kit-receipt-r6",
+      "counts": {
+        "PASS": 2,
+        "FAIL": 1
+      },
+      "configurationFailures": 0
+    }
+  ],
+  "latest": {
+    "TC-KIT-RCV-UI-003": {
+      "testCaseId": "TC-KIT-RCV-UI-003",
+      "method": "receivesTwoKitsThroughUiAndReadsEveryUnit",
+      "status": "PASS",
+      "error": "",
+      "trace": "",
+      "evidence": [
+        {
+          "label": "KIT_SPECIFICATION_CREATE_VERSION",
+          "path": "kit-receipt-r4/ae8b4775-d700-4929-9b63-7b20dc345c9a-attachment.md"
+        },
+        {
+          "label": "TC-KIT-RCV-UI-003 — два комплекти перед збереженням",
+          "path": "kit-receipt-r4/b9a10925-9727-483d-b40e-56690dfd7fed-attachment.png"
+        },
+        {
+          "label": "EQUIPMENT_KIT_GET_BY_ID",
+          "path": "kit-receipt-r4/d81a7c0a-11df-412c-aaa1-6b75a845215c-attachment.md"
+        },
+        {
+          "label": "EQUIPMENT_GET_BY_ID",
+          "path": "kit-receipt-r4/98a49fa2-ef72-4341-9175-ba87133b747e-attachment.md"
+        },
+        {
+          "label": "EQUIPMENT_GET_BY_ID",
+          "path": "kit-receipt-r4/71ed22a5-1f86-4401-8144-d89929ae7094-attachment.md"
+        },
+        {
+          "label": "EQUIPMENT_GET_BY_ID",
+          "path": "kit-receipt-r4/633aa7aa-dd6f-441d-ad4b-9216ead6a075-attachment.md"
+        },
+        {
+          "label": "EQUIPMENT_KIT_GET_BY_ID",
+          "path": "kit-receipt-r4/70f3f098-0602-4c99-8ecd-c0cf2a57442a-attachment.md"
+        },
+        {
+          "label": "EQUIPMENT_GET_BY_ID",
+          "path": "kit-receipt-r4/e8840057-5adf-40cb-95be-98bb2c9cb7e2-attachment.md"
+        },
+        {
+          "label": "EQUIPMENT_GET_BY_ID",
+          "path": "kit-receipt-r4/57ce457b-c12e-4339-a99a-ee98f33995c9-attachment.md"
+        },
+        {
+          "label": "EQUIPMENT_GET_BY_ID",
+          "path": "kit-receipt-r4/256ec2ce-7846-4a5d-aa04-eb4fb58ee593-attachment.md"
+        },
+        {
+          "label": "TC-KIT-RCV-UI-003 - final state",
+          "path": "kit-receipt-r4/f848ef94-13b4-42fa-a143-f277a8f76656-attachment.png"
+        },
+        {
+          "label": "EQUIPMENT_KIT_UNGROUP",
+          "path": "kit-receipt-r4/f0c94fde-7ce0-4d44-81d5-93110a3e3bda-attachment.md"
+        },
+        {
+          "label": "EQUIPMENT_KIT_UNGROUP",
+          "path": "kit-receipt-r4/53c5f250-6a94-476b-8ee7-b9baa37f2b4f-attachment.md"
+        },
+        {
+          "label": "EQUIPMENT_GET_BY_ID",
+          "path": "kit-receipt-r4/8d58f3bf-f3d1-413e-af0d-b12712ba5b10-attachment.md"
+        },
+        {
+          "label": "EQUIPMENT_GET_BY_ID",
+          "path": "kit-receipt-r4/6a9fc6b4-3443-454b-9377-23c9e2c402cd-attachment.md"
+        },
+        {
+          "label": "EQUIPMENT_GET_BY_ID",
+          "path": "kit-receipt-r4/0a5bd1d2-4869-48d8-8857-10f8bbbebe12-attachment.md"
+        },
+        {
+          "label": "EQUIPMENT_GET_BY_ID",
+          "path": "kit-receipt-r4/317f79ce-8d44-4a2c-89ab-b78ad7c0d31d-attachment.md"
+        },
+        {
+          "label": "EQUIPMENT_GET_BY_ID",
+          "path": "kit-receipt-r4/3d54d93e-b833-4174-bbf3-5c4002bf2a41-attachment.md"
+        },
+        {
+          "label": "EQUIPMENT_GET_BY_ID",
+          "path": "kit-receipt-r4/5610ef9c-b398-4cc9-b173-3685c990243d-attachment.md"
+        },
+        {
+          "label": "EQUIPMENT_GET_BY_ID",
+          "path": "kit-receipt-r4/1a3891df-804b-475b-9b78-190fc55a2387-attachment.md"
+        },
+        {
+          "label": "EQUIPMENT_GET_BY_ID",
+          "path": "kit-receipt-r4/fc4a5d6c-05ba-44c6-bc04-33658ae91363-attachment.md"
+        },
+        {
+          "label": "EQUIPMENT_GET_BY_ID",
+          "path": "kit-receipt-r4/8799bb37-547b-4da3-9248-b8cb45b85451-attachment.md"
+        },
+        {
+          "label": "EQUIPMENT_GET_BY_ID",
+          "path": "kit-receipt-r4/0a61174c-5366-4df6-a41e-fd809a43af6f-attachment.md"
+        },
+        {
+          "label": "EQUIPMENT_GET_BY_ID",
+          "path": "kit-receipt-r4/488ac33a-0bb0-4fd7-afda-840f57ef1f5a-attachment.md"
+        },
+        {
+          "label": "EQUIPMENT_GET_BY_ID",
+          "path": "kit-receipt-r4/24714075-23cf-4a2b-a00f-5102e40bfd78-attachment.md"
+        },
+        {
+          "label": "EQUIPMENT_GET_BY_ID",
+          "path": "kit-receipt-r4/916ab445-a225-44cf-9c06-a3d264ff0977-attachment.md"
+        },
+        {
+          "label": "EQUIPMENT_GET_BY_ID",
+          "path": "kit-receipt-r4/268bc935-4989-41f8-be9c-feef4a9f0c35-attachment.md"
+        },
+        {
+          "label": "EQUIPMENT_GET_BY_ID",
+          "path": "kit-receipt-r4/40313f36-d24a-456b-ad7a-6ea1f70173ea-attachment.md"
+        },
+        {
+          "label": "EQUIPMENT_GET_BY_ID",
+          "path": "kit-receipt-r4/a383abcc-c9d2-43ec-9051-fe5e3d06101c-attachment.md"
+        },
+        {
+          "label": "KIT_SPECIFICATION_ARCHIVE",
+          "path": "kit-receipt-r4/f07afc8e-a26c-45b6-b8d2-f4bd1eebf8a9-attachment.md"
+        },
+        {
+          "label": "Supplier flow cleanup",
+          "path": "kit-receipt-r4/65609852-0cfd-465a-a657-1aab3eb32016-attachment.md"
+        },
+        {
+          "label": "Cleanup resource 18241",
+          "path": "kit-receipt-r4/ccbd1c9e-28d8-4440-a74c-b9ece325cac1-attachment.md"
+        },
+        {
+          "label": "Cleanup resource 18242",
+          "path": "kit-receipt-r4/6d82456d-8d8e-44a9-a059-d7293a856514-attachment.md"
+        },
+        {
+          "label": "Cleanup storage 16947",
+          "path": "kit-receipt-r4/2f54d26c-7185-4c6f-934c-96d0aae0b304-attachment.md"
+        },
+        {
+          "label": "Cleanup storage 16948",
+          "path": "kit-receipt-r4/365d99e2-1d83-4dea-8594-bb35b471a8d8-attachment.md"
+        },
+        {
+          "label": "Cleanup storage 16949",
+          "path": "kit-receipt-r4/facf96b9-18bb-48bf-8c40-cfedafd4e957-attachment.md"
+        }
+      ],
+      "afterFixtures": [
+        {
+          "name": "cleanup",
+          "status": "passed",
+          "error": null
+        },
+        {
+          "name": "uiTestTeardown",
+          "status": "passed",
+          "error": null
+        },
+        {
+          "name": "testTeardown",
+          "status": "passed",
+          "error": null
+        },
+        {
+          "name": "classTeardown",
+          "status": "passed",
+          "error": null
+        }
+      ],
+      "attempt": "kit-receipt-r4"
+    },
+    "TC-KIT-RCV-API-003": {
+      "testCaseId": "TC-KIT-RCV-API-003",
+      "method": "differingBlocksAndRenamedModelsKeepTemplate",
+      "status": "PASS",
+      "error": "",
+      "trace": "",
+      "evidence": [
+        {
+          "label": "KIT_SPECIFICATION_CREATE_VERSION",
+          "path": "kit-receipt-r2/61e1a21d-8afa-400a-88a2-a6bdadd730ba-attachment.md"
+        },
+        {
+          "label": "KIT_SPECIFICATION_VERSION",
+          "path": "kit-receipt-r2/c0016789-15bf-4455-8a3d-122badea67c6-attachment.md"
+        },
+        {
+          "label": "Kit receipt request",
+          "path": "kit-receipt-r2/9eb54fbc-da61-4ae9-acf4-bffe4e566752-attachment.md"
+        },
+        {
+          "label": "Kit receipt response 201",
+          "path": "kit-receipt-r2/f0b77dc1-29de-454f-9c3e-1d34a18899e4-attachment.md"
+        },
+        {
+          "label": "Kit receipt request",
+          "path": "kit-receipt-r2/955cf680-c308-472c-82b7-978f6cbace2d-attachment.md"
+        },
+        {
+          "label": "Kit receipt response 201",
+          "path": "kit-receipt-r2/091f4b5d-ea62-497a-bc01-0657b0971e8a-attachment.md"
+        },
+        {
+          "label": "KIT_SPECIFICATION_VERSION",
+          "path": "kit-receipt-r2/79f2c090-fa80-4e51-ab5a-eff71918ef95-attachment.md"
+        },
+        {
+          "label": "EQUIPMENT_KIT_UNGROUP",
+          "path": "kit-receipt-r2/a97d8a85-4e54-410e-8a35-39fe1d68785d-attachment.md"
+        },
+        {
+          "label": "EQUIPMENT_KIT_UNGROUP",
+          "path": "kit-receipt-r2/0359d70c-c8db-4dee-9f11-097cf4bcabaf-attachment.md"
+        },
+        {
+          "label": "EQUIPMENT_KIT_UNGROUP",
+          "path": "kit-receipt-r2/43222f50-235e-4fb1-8ae6-185f534ec1ad-attachment.md"
+        },
+        {
+          "label": "EQUIPMENT_GET_BY_ID",
+          "path": "kit-receipt-r2/fa7749cc-4f4f-407b-8faf-3b7455edd46c-attachment.md"
+        },
+        {
+          "label": "EQUIPMENT_GET_BY_ID",
+          "path": "kit-receipt-r2/426d38ed-025f-4865-8968-061ba3f58113-attachment.md"
+        },
+        {
+          "label": "EQUIPMENT_GET_BY_ID",
+          "path": "kit-receipt-r2/0be652e5-b264-472b-bf2e-3ed796ddac09-attachment.md"
+        },
+        {
+          "label": "EQUIPMENT_GET_BY_ID",
+          "path": "kit-receipt-r2/734946df-d362-4a22-b254-b02d94291f6c-attachment.md"
+        },
+        {
+          "label": "EQUIPMENT_GET_BY_ID",
+          "path": "kit-receipt-r2/3c6b4062-2756-4cc3-a5cf-d04a2bfdc4b8-attachment.md"
+        },
+        {
+          "label": "EQUIPMENT_GET_BY_ID",
+          "path": "kit-receipt-r2/66f4043d-d2c1-4eb7-819a-fd5603455b29-attachment.md"
+        },
+        {
+          "label": "EQUIPMENT_GET_BY_ID",
+          "path": "kit-receipt-r2/52298867-0171-462e-9abd-9b2b285043c7-attachment.md"
+        },
+        {
+          "label": "EQUIPMENT_GET_BY_ID",
+          "path": "kit-receipt-r2/8efa4a33-5856-40ed-8c0b-103e4e1961df-attachment.md"
+        },
+        {
+          "label": "EQUIPMENT_GET_BY_ID",
+          "path": "kit-receipt-r2/25e93dd5-c6d9-487e-8ee1-b4b70e8edc4d-attachment.md"
+        },
+        {
+          "label": "EQUIPMENT_GET_BY_ID",
+          "path": "kit-receipt-r2/6a063f2f-2674-46fa-9eca-381c0e173ca8-attachment.md"
+        },
+        {
+          "label": "EQUIPMENT_GET_BY_ID",
+          "path": "kit-receipt-r2/43007c7a-35ac-472e-b861-21cb6ec7d855-attachment.md"
+        },
+        {
+          "label": "EQUIPMENT_GET_BY_ID",
+          "path": "kit-receipt-r2/4ecb973b-5cf0-44e0-8630-02f902beda5f-attachment.md"
+        },
+        {
+          "label": "EQUIPMENT_GET_BY_ID",
+          "path": "kit-receipt-r2/3df3c448-4a3c-4f9d-bf0c-5bd4cac374a4-attachment.md"
+        },
+        {
+          "label": "EQUIPMENT_GET_BY_ID",
+          "path": "kit-receipt-r2/73a5fb51-e834-45f1-b889-87c06d5d2169-attachment.md"
+        },
+        {
+          "label": "EQUIPMENT_GET_BY_ID",
+          "path": "kit-receipt-r2/68e406f7-c523-4de2-bede-c2a114b0a9a1-attachment.md"
+        },
+        {
+          "label": "EQUIPMENT_GET_BY_ID",
+          "path": "kit-receipt-r2/82d0792c-e7f5-442d-90b7-3acc00145396-attachment.md"
+        },
+        {
+          "label": "EQUIPMENT_GET_BY_ID",
+          "path": "kit-receipt-r2/0ccbee3b-56cf-48ac-9e18-de6e24fec794-attachment.md"
+        },
+        {
+          "label": "EQUIPMENT_GET_BY_ID",
+          "path": "kit-receipt-r2/4168bd87-49a2-4dc2-ac1c-24abc04d3d3b-attachment.md"
+        },
+        {
+          "label": "EQUIPMENT_GET_BY_ID",
+          "path": "kit-receipt-r2/6a3be2e5-c806-48c3-8aa0-711254c89f88-attachment.md"
+        },
+        {
+          "label": "EQUIPMENT_GET_BY_ID",
+          "path": "kit-receipt-r2/f8a43ed5-9476-44b6-8a3a-725bdb24b063-attachment.md"
+        },
+        {
+          "label": "KIT_SPECIFICATION_ARCHIVE",
+          "path": "kit-receipt-r2/947c8021-e1ed-4f04-af3a-4faf82847020-attachment.md"
+        },
+        {
+          "label": "Supplier flow cleanup",
+          "path": "kit-receipt-r2/33fa2e62-7e5f-4193-8ef2-c6a5b3c94a04-attachment.md"
+        },
+        {
+          "label": "Cleanup resource 18203",
+          "path": "kit-receipt-r2/a36349fd-8750-49f0-9e83-04528b61d8e8-attachment.md"
+        },
+        {
+          "label": "Cleanup resource 18204",
+          "path": "kit-receipt-r2/ef9d988b-f3db-4e51-a8e0-1e0099cccc0f-attachment.md"
+        },
+        {
+          "label": "Cleanup storage 16871",
+          "path": "kit-receipt-r2/1bb2ec9d-8f7b-466e-aa57-30ee616e18f0-attachment.md"
+        },
+        {
+          "label": "Cleanup storage 16872",
+          "path": "kit-receipt-r2/c118b841-49dc-4a09-a444-fa6a53eb2963-attachment.md"
+        },
+        {
+          "label": "Cleanup storage 16873",
+          "path": "kit-receipt-r2/d992872b-19c2-496b-9471-7ae756f4566a-attachment.md"
+        }
+      ],
+      "afterFixtures": [
+        {
+          "name": "cleanup",
+          "status": "passed",
+          "error": null
+        },
+        {
+          "name": "classTeardown",
+          "status": "passed",
+          "error": null
+        },
+        {
+          "name": "testTeardown",
+          "status": "passed",
+          "error": null
+        }
+      ],
+      "attempt": "kit-receipt-r2"
+    },
+    "TC-KIT-RCV-UI-005": {
+      "testCaseId": "TC-KIT-RCV-UI-005",
+      "method": "rejectsRepeatedManualInventoryAndShowsTemplateChoiceForUniformChanges",
+      "status": "PASS",
+      "error": "",
+      "trace": "",
+      "evidence": [
+        {
+          "label": "KIT_SPECIFICATION_CREATE_VERSION",
+          "path": "kit-receipt-r6/a3d8f8ab-974b-4400-838d-c23efdf41d73-attachment.md"
+        },
+        {
+          "label": "TC-KIT-RCV-UI-005 — повторений номер та однакова зміна складу",
+          "path": "kit-receipt-r6/cffb80a5-a32d-4abc-bea7-d8902e410700-attachment.png"
+        },
+        {
+          "label": "TC-KIT-RCV-UI-005 - final state",
+          "path": "kit-receipt-r6/5c8c1b66-be0d-493f-9c90-1fedc9e37a7f-attachment.png"
+        },
+        {
+          "label": "KIT_SPECIFICATION_ARCHIVE",
+          "path": "kit-receipt-r6/65c5cdd6-351a-4f89-a4d2-8ef4f89ebf27-attachment.md"
+        },
+        {
+          "label": "Supplier flow cleanup",
+          "path": "kit-receipt-r6/6276a455-8774-4070-adfe-a70b6b970d65-attachment.md"
+        },
+        {
+          "label": "Cleanup resource 18253",
+          "path": "kit-receipt-r6/2e81edf3-33a0-4788-ac85-f9f50e296324-attachment.md"
+        },
+        {
+          "label": "Cleanup resource 18254",
+          "path": "kit-receipt-r6/c065bcbb-49db-4c46-a35b-0e5a0bb29e92-attachment.md"
+        },
+        {
+          "label": "Cleanup storage 16971",
+          "path": "kit-receipt-r6/1d5a0a37-b161-4528-a8df-010ce99332b9-attachment.md"
+        },
+        {
+          "label": "Cleanup storage 16972",
+          "path": "kit-receipt-r6/be3a2557-1db3-42c9-90f7-af80cdb684c5-attachment.md"
+        },
+        {
+          "label": "Cleanup storage 16973",
+          "path": "kit-receipt-r6/ccb11ccc-9fe8-4dbf-a789-367aa290aa8c-attachment.md"
+        }
+      ],
+      "afterFixtures": [
+        {
+          "name": "uiTestTeardown",
+          "status": "passed",
+          "error": null
+        },
+        {
+          "name": "testTeardown",
+          "status": "passed",
+          "error": null
+        },
+        {
+          "name": "classTeardown",
+          "status": "passed",
+          "error": null
+        },
+        {
+          "name": "cleanup",
+          "status": "passed",
+          "error": null
+        }
+      ],
+      "attempt": "kit-receipt-r6"
+    },
+    "TC-KIT-RCV-UI-004": {
+      "testCaseId": "TC-KIT-RCV-UI-004",
+      "method": "createsEditsAndArchivesTemplateWithoutReceiving",
+      "status": "PASS",
+      "error": "",
+      "trace": "",
+      "evidence": [
+        {
+          "label": "TC-KIT-RCV-UI-004 — новий шаблон без отримання",
+          "path": "kit-receipt-r5/9a881e62-416c-4a08-9a35-9ed55c111c4c-attachment.png"
+        },
+        {
+          "label": "TC-KIT-RCV-UI-004 — архівний шаблон приховано",
+          "path": "kit-receipt-r5/c4debb19-e84d-4d38-91f7-5031e149c215-attachment.png"
+        },
+        {
+          "label": "TC-KIT-RCV-UI-004 - final state",
+          "path": "kit-receipt-r5/ac7f1a3f-0b2a-45ae-80da-03bf63a448a6-attachment.png"
+        },
+        {
+          "label": "KIT_SPECIFICATION_ARCHIVE",
+          "path": "kit-receipt-r5/486d1738-a571-4dab-ad89-e35af05942cb-attachment.md"
+        },
+        {
+          "label": "Supplier flow cleanup",
+          "path": "kit-receipt-r5/436f0443-6992-4ee3-a7a5-17aa09e26cba-attachment.md"
+        },
+        {
+          "label": "Cleanup resource 18249",
+          "path": "kit-receipt-r5/1400db3c-e1b1-43c5-b7f6-67ccddd660e6-attachment.md"
+        },
+        {
+          "label": "Cleanup resource 18250",
+          "path": "kit-receipt-r5/2f8551ff-f3c0-4ec9-b184-1363b13c825c-attachment.md"
+        },
+        {
+          "label": "Cleanup storage 16963",
+          "path": "kit-receipt-r5/3f06dd83-715c-4da9-a119-e1b7a17a07bb-attachment.md"
+        },
+        {
+          "label": "Cleanup storage 16964",
+          "path": "kit-receipt-r5/fe98cad0-78f1-4e5f-889b-1ef44e629be0-attachment.md"
+        },
+        {
+          "label": "Cleanup storage 16965",
+          "path": "kit-receipt-r5/64dc4c6e-5c95-4668-b26a-975afb85cccf-attachment.md"
+        }
+      ],
+      "afterFixtures": [
+        {
+          "name": "testTeardown",
+          "status": "passed",
+          "error": null
+        },
+        {
+          "name": "uiTestTeardown",
+          "status": "passed",
+          "error": null
+        },
+        {
+          "name": "cleanup",
+          "status": "passed",
+          "error": null
+        },
+        {
+          "name": "classTeardown",
+          "status": "passed",
+          "error": null
+        }
+      ],
+      "attempt": "kit-receipt-r5"
+    },
+    "TC-KIT-RCV-API-007": {
+      "testCaseId": "TC-KIT-RCV-API-007",
+      "method": "locationOwnerCannotReceiveIntoOtherLocation",
+      "status": "PASS",
+      "error": "",
+      "trace": "",
+      "evidence": [
+        {
+          "label": "KIT_SPECIFICATION_CREATE_VERSION",
+          "path": "kit-receipt-r2/3763b419-4bcc-4fd3-8fbe-8180c0a1b4cb-attachment.md"
+        },
+        {
+          "label": "Kit receipt request",
+          "path": "kit-receipt-r2/b947ca35-9cee-430a-88c3-ef0b0d3f4070-attachment.md"
+        },
+        {
+          "label": "Kit receipt response 403",
+          "path": "kit-receipt-r2/8192997e-ef4e-41c9-8f60-f79421122972-attachment.md"
+        },
+        {
+          "label": "KIT_SPECIFICATION_ARCHIVE",
+          "path": "kit-receipt-r2/989c9cbd-2884-4f9c-baf4-13681cbd5970-attachment.md"
+        },
+        {
+          "label": "Supplier flow cleanup",
+          "path": "kit-receipt-r2/35e66a86-dbca-47b9-adfe-8ff6dc217cdc-attachment.md"
+        },
+        {
+          "label": "Cleanup actor 4b2fb5a2-522c-45eb-aff1-3b7fb1b56753",
+          "path": "kit-receipt-r2/8535ff51-0ad3-470f-a4e7-b738601a1a67-attachment.md"
+        },
+        {
+          "label": "Cleanup resource 18205",
+          "path": "kit-receipt-r2/81f6a622-761b-4ece-8c6d-11ce9ba65828-attachment.md"
+        },
+        {
+          "label": "Cleanup resource 18206",
+          "path": "kit-receipt-r2/cfd3140a-5926-4935-bb6f-799731e1051f-attachment.md"
+        },
+        {
+          "label": "Cleanup storage 16875",
+          "path": "kit-receipt-r2/d9589ee9-c434-4ffe-a51b-2f3343bffea7-attachment.md"
+        },
+        {
+          "label": "Cleanup storage 16876",
+          "path": "kit-receipt-r2/73e62bc2-ae9f-4691-98b5-414489c56d18-attachment.md"
+        },
+        {
+          "label": "Cleanup storage 16877",
+          "path": "kit-receipt-r2/3d94171c-36a6-4bc2-9920-24b03d829111-attachment.md"
+        }
+      ],
+      "afterFixtures": [
+        {
+          "name": "classTeardown",
+          "status": "passed",
+          "error": null
+        },
+        {
+          "name": "cleanup",
+          "status": "passed",
+          "error": null
+        },
+        {
+          "name": "testTeardown",
+          "status": "passed",
+          "error": null
+        }
+      ],
+      "attempt": "kit-receipt-r2"
+    },
+    "TC-KIT-RCV-API-006": {
+      "testCaseId": "TC-KIT-RCV-API-006",
+      "method": "serialsCanRepeatAcrossKitsAndTemplateNamesAreValidated",
+      "status": "FAIL",
+      "error": "[Response: {\"errors\":[{\"field\":\"kits[0].kits[1].parts[0].serialNumbers[0]\",\"messages\":[\"Серійний номер «SHARED» вже існує\"]}]}] \r\nExpecting actual:\r\n  400\r\nto be between:\r\n  [200, 299]\r\n",
+      "trace": "java.lang.AssertionError: [Response: {\"errors\":[{\"field\":\"kits[0].kits[1].parts[0].serialNumbers[0]\",\"messages\":[\"Серійний номер «SHARED» вже існує\"]}]}] \r\nExpecting actual:\r\n  400\r\nto be between:\r\n  [200, 299]\r\n\r\n\tat com.erp.fixtures.SupplierInvoiceFlowFixture.ok(SupplierInvoiceFlowFixture.java:204)\r\n\tat com.erp.fixtures.KitReceiptFixture.receive(KitReceiptFixture.java:46)\r\n\tat com.erp.tests.functional.equipment.KitReceiptApiTest.serialsCanRepeatAcrossKitsAndTemplateNamesAreValidated(KitReceiptApiTest.java:112)\r\n\tat java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)\r\n\tat java.base/java.lang.reflect.Method.invoke(Method.java:580)\r\n\tat org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)\r\n\tat org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:686)\r\n\tat org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)\r\n\tat org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)\r\n\tat org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:992)\r\n\tat org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)\r\n\tat org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)\r\n\tat org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)\r\n\tat java.base/java.util.ArrayList.forEach(ArrayList.java:1596)\r\n\tat org.testng.TestRunner.privateRun(TestRunner.java:739)\r\n\tat org.testng.TestRunner.run(TestRunner.java:614)\r\n\tat org.testng.SuiteRunner.runTest(SuiteRunner.java:421)\r\n\tat org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)\r\n\tat org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)\r\n\tat org.testng.SuiteRunner.run(SuiteRunner.java:312)\r\n\tat org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)\r\n\tat org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)\r\n\tat org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)\r\n\tat org.testng.TestNG.runSuitesLocally(TestNG.java:1208)\r\n\tat org.testng.TestNG.runSuites(TestNG.java:1112)\r\n\tat org.testng.TestNG.run(TestNG.java:1079)\r\n\tat org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:308)\r\n\tat org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:71)\r\n\tat org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:113)\r\n\tat org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)\r\n\tat org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)\r\n\tat org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)\r\n\tat org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)\r\n",
+      "evidence": [
+        {
+          "label": "KIT_SPECIFICATION_CREATE_VERSION",
+          "path": "kit-receipt-r2/bce07ba6-9527-402a-98da-52bb38a363a7-attachment.md"
+        },
+        {
+          "label": "Kit receipt request",
+          "path": "kit-receipt-r2/63fad8e2-6108-4648-8c1c-753496bee003-attachment.md"
+        },
+        {
+          "label": "Kit receipt response 400",
+          "path": "kit-receipt-r2/19e71185-5456-4e8c-aad5-64f695c5f56b-attachment.md"
+        },
+        {
+          "label": "KIT_SPECIFICATION_ARCHIVE",
+          "path": "kit-receipt-r2/157f69b5-af6b-44a6-94cf-5be8a23f5442-attachment.md"
+        },
+        {
+          "label": "Supplier flow cleanup",
+          "path": "kit-receipt-r2/4a2ed2b5-0146-4dd7-ae33-d2665778959b-attachment.md"
+        },
+        {
+          "label": "Cleanup resource 18211",
+          "path": "kit-receipt-r2/869337b2-06cd-4cb7-9d02-85768462ad72-attachment.md"
+        },
+        {
+          "label": "Cleanup resource 18212",
+          "path": "kit-receipt-r2/74666372-7951-4b78-bcee-6ac901c2e9f3-attachment.md"
+        },
+        {
+          "label": "Cleanup storage 16887",
+          "path": "kit-receipt-r2/e22b2192-42b0-44fa-9218-269161e20ca0-attachment.md"
+        },
+        {
+          "label": "Cleanup storage 16888",
+          "path": "kit-receipt-r2/16ae9895-857a-4104-97ab-15127828a2fc-attachment.md"
+        },
+        {
+          "label": "Cleanup storage 16889",
+          "path": "kit-receipt-r2/08903ef1-dba6-43f9-a703-ad0fe0481596-attachment.md"
+        }
+      ],
+      "afterFixtures": [
+        {
+          "name": "classTeardown",
+          "status": "passed",
+          "error": null
+        },
+        {
+          "name": "testTeardown",
+          "status": "passed",
+          "error": null
+        },
+        {
+          "name": "cleanup",
+          "status": "passed",
+          "error": null
+        }
+      ],
+      "attempt": "kit-receipt-r2"
+    },
+    "TC-KIT-RCV-API-005": {
+      "testCaseId": "TC-KIT-RCV-API-005",
+      "method": "rejectsDuplicateNumbersAtomically",
+      "status": "PASS",
+      "error": "",
+      "trace": "",
+      "evidence": [
+        {
+          "label": "KIT_SPECIFICATION_CREATE_VERSION",
+          "path": "kit-receipt-r2/dff756e8-f260-4c22-ba98-c949c98c1d40-attachment.md"
+        },
+        {
+          "label": "Kit receipt request",
+          "path": "kit-receipt-r2/ba32bc00-4a02-469c-9f0e-eb39cc415e3e-attachment.md"
+        },
+        {
+          "label": "Kit receipt response 201",
+          "path": "kit-receipt-r2/e68720c4-68bc-4e1d-a767-6c2decfc6bc8-attachment.md"
+        },
+        {
+          "label": "EQUIPMENT_KIT_GET_BY_ID",
+          "path": "kit-receipt-r2/9d8797a9-bbec-4b0a-b4ce-fd60b9a495ee-attachment.md"
+        },
+        {
+          "label": "Kit receipt request",
+          "path": "kit-receipt-r2/44517de2-7da1-4f0d-9e9f-171ba820372f-attachment.md"
+        },
+        {
+          "label": "Kit receipt response 400",
+          "path": "kit-receipt-r2/8627ff8d-de77-4d88-afbd-11869f67e737-attachment.md"
+        },
+        {
+          "label": "EQUIPMENT_KIT_GET_BY_ID",
+          "path": "kit-receipt-r2/4d717343-6b0d-4fe9-aaa6-657eb106d64f-attachment.md"
+        },
+        {
+          "label": "Kit receipt request",
+          "path": "kit-receipt-r2/364f80d9-300e-4fc7-8d72-cca82019af90-attachment.md"
+        },
+        {
+          "label": "Kit receipt response 400",
+          "path": "kit-receipt-r2/8985df6f-bbfa-479e-b592-4d337df4c44a-attachment.md"
+        },
+        {
+          "label": "EQUIPMENT_KIT_GET_BY_ID",
+          "path": "kit-receipt-r2/43859f44-b620-4d7a-ae7c-552db35b9208-attachment.md"
+        },
+        {
+          "label": "Kit receipt request",
+          "path": "kit-receipt-r2/ffe9177d-4d2b-448b-af8c-5b6295ed54b7-attachment.md"
+        },
+        {
+          "label": "Kit receipt response 400",
+          "path": "kit-receipt-r2/246d8a14-ce65-4eb2-9427-2c224413e23a-attachment.md"
+        },
+        {
+          "label": "EQUIPMENT_KIT_GET_BY_ID",
+          "path": "kit-receipt-r2/d47ed687-70f0-475e-9c9a-e213ad93664a-attachment.md"
+        },
+        {
+          "label": "EQUIPMENT_KIT_UNGROUP",
+          "path": "kit-receipt-r2/925f308f-534b-42dc-90ad-4c8e329417f9-attachment.md"
+        },
+        {
+          "label": "EQUIPMENT_GET_BY_ID",
+          "path": "kit-receipt-r2/1f937f4a-19b0-4b20-abd8-1973e38dfb98-attachment.md"
+        },
+        {
+          "label": "EQUIPMENT_GET_BY_ID",
+          "path": "kit-receipt-r2/cffb6ed5-3af3-4b11-80b2-af34ee77a49b-attachment.md"
+        },
+        {
+          "label": "EQUIPMENT_GET_BY_ID",
+          "path": "kit-receipt-r2/c074de6a-5b99-415a-9dc5-cc9834791744-attachment.md"
+        },
+        {
+          "label": "EQUIPMENT_GET_BY_ID",
+          "path": "kit-receipt-r2/89183eed-e7a8-4dd7-9237-d6a050d0eede-attachment.md"
+        },
+        {
+          "label": "EQUIPMENT_GET_BY_ID",
+          "path": "kit-receipt-r2/3ee882c9-c9f5-4c55-9df0-96dbe76dc0bb-attachment.md"
+        },
+        {
+          "label": "EQUIPMENT_GET_BY_ID",
+          "path": "kit-receipt-r2/6db63b95-494a-4e64-9d9c-0b84261d1630-attachment.md"
+        },
+        {
+          "label": "EQUIPMENT_GET_BY_ID",
+          "path": "kit-receipt-r2/377a14ea-67ec-41f8-a09d-f0a210ba6328-attachment.md"
+        },
+        {
+          "label": "EQUIPMENT_GET_BY_ID",
+          "path": "kit-receipt-r2/e8e8ea7e-4ac5-4ea9-bd7f-3771fc6c8ae8-attachment.md"
+        },
+        {
+          "label": "KIT_SPECIFICATION_ARCHIVE",
+          "path": "kit-receipt-r2/e922f438-b6f2-4558-b1b0-8d02667eb7e1-attachment.md"
+        },
+        {
+          "label": "Supplier flow cleanup",
+          "path": "kit-receipt-r2/c7efe677-8e76-4d0c-ac14-5181d987d5ee-attachment.md"
+        },
+        {
+          "label": "Cleanup resource 18209",
+          "path": "kit-receipt-r2/0bd33864-63ba-4885-8f2d-8dbde5d7727f-attachment.md"
+        },
+        {
+          "label": "Cleanup resource 18210",
+          "path": "kit-receipt-r2/269e6165-1380-4763-adc1-b0b55b398a19-attachment.md"
+        },
+        {
+          "label": "Cleanup storage 16883",
+          "path": "kit-receipt-r2/cfabf34e-eb88-4562-98e4-fadb2699f6f5-attachment.md"
+        },
+        {
+          "label": "Cleanup storage 16884",
+          "path": "kit-receipt-r2/a98becc4-c788-4866-8f2f-dc484e5fc209-attachment.md"
+        },
+        {
+          "label": "Cleanup storage 16885",
+          "path": "kit-receipt-r2/d5817448-49ab-4572-835c-afaca95cb212-attachment.md"
+        }
+      ],
+      "afterFixtures": [
+        {
+          "name": "classTeardown",
+          "status": "passed",
+          "error": null
+        },
+        {
+          "name": "testTeardown",
+          "status": "passed",
+          "error": null
+        },
+        {
+          "name": "cleanup",
+          "status": "passed",
+          "error": null
+        }
+      ],
+      "attempt": "kit-receipt-r2"
+    },
+    "TC-KIT-RCV-API-002": {
+      "testCaseId": "TC-KIT-RCV-API-002",
+      "method": "updatesTemplateOnlyForFutureReceipts",
+      "status": "PASS",
+      "error": "",
+      "trace": "",
+      "evidence": [
+        {
+          "label": "KIT_SPECIFICATION_CREATE_VERSION",
+          "path": "kit-receipt-r2/8cd6628e-f35c-4767-ace6-bfe66d0ef875-attachment.md"
+        },
+        {
+          "label": "Kit receipt request",
+          "path": "kit-receipt-r2/b7143836-977d-4088-a5e8-10ed79b2c3e1-attachment.md"
+        },
+        {
+          "label": "Kit receipt response 201",
+          "path": "kit-receipt-r2/68c12f9c-6b37-4513-9601-604629304df3-attachment.md"
+        },
+        {
+          "label": "EQUIPMENT_KIT_GET_BY_ID",
+          "path": "kit-receipt-r2/1b412421-163b-47a3-8f13-e163f78a5774-attachment.md"
+        },
+        {
+          "label": "Kit receipt request",
+          "path": "kit-receipt-r2/64cd57bc-9816-4770-a6e1-d6a410bff401-attachment.md"
+        },
+        {
+          "label": "Kit receipt response 201",
+          "path": "kit-receipt-r2/d98ff87f-523d-4977-a12b-4ef4a6b847d2-attachment.md"
+        },
+        {
+          "label": "KIT_SPECIFICATION_VERSION",
+          "path": "kit-receipt-r2/c5b92cd5-7b03-4c09-9b95-74768be817fc-attachment.md"
+        },
+        {
+          "label": "EQUIPMENT_KIT_GET_BY_ID",
+          "path": "kit-receipt-r2/4e3d2dff-37b5-4c04-8121-e7eeebf2fefc-attachment.md"
+        },
+        {
+          "label": "EQUIPMENT_KIT_GET_BY_ID",
+          "path": "kit-receipt-r2/47914192-2f12-4163-b657-65019b99fda1-attachment.md"
+        },
+        {
+          "label": "Kit receipt request",
+          "path": "kit-receipt-r2/40d63b4d-938e-487b-8f88-8261c9c20595-attachment.md"
+        },
+        {
+          "label": "Kit receipt response 201",
+          "path": "kit-receipt-r2/b09a5dac-f8c9-4e6f-b737-66d310ba154f-attachment.md"
+        },
+        {
+          "label": "EQUIPMENT_KIT_GET_BY_ID",
+          "path": "kit-receipt-r2/af0dead1-05e0-4f3e-b2eb-6e61db11a15f-attachment.md"
+        },
+        {
+          "label": "EQUIPMENT_GET_BY_ID",
+          "path": "kit-receipt-r2/c10b5ac4-1a10-401e-a18f-0c34b786e4fd-attachment.md"
+        },
+        {
+          "label": "EQUIPMENT_GET_BY_ID",
+          "path": "kit-receipt-r2/ef284be0-edec-43df-91cc-c43cb2c06a21-attachment.md"
+        },
+        {
+          "label": "EQUIPMENT_KIT_GET_BY_ID",
+          "path": "kit-receipt-r2/3ea520ea-f9da-4f34-825b-6aec2eeabdc3-attachment.md"
+        },
+        {
+          "label": "EQUIPMENT_KIT_UNGROUP",
+          "path": "kit-receipt-r2/9d95b6b2-23f8-4283-998d-cf0111270c34-attachment.md"
+        },
+        {
+          "label": "EQUIPMENT_KIT_UNGROUP",
+          "path": "kit-receipt-r2/67142450-9a75-4d25-9d77-fba42d2217ba-attachment.md"
+        },
+        {
+          "label": "EQUIPMENT_KIT_UNGROUP",
+          "path": "kit-receipt-r2/a7ef68ca-8c7c-4269-88e1-f0bd6edfa86a-attachment.md"
+        },
+        {
+          "label": "EQUIPMENT_KIT_UNGROUP",
+          "path": "kit-receipt-r2/e0457c49-6363-43dc-9bae-1fd1bc6dc082-attachment.md"
+        },
+        {
+          "label": "EQUIPMENT_GET_BY_ID",
+          "path": "kit-receipt-r2/a5bc5d0d-2b1d-4e08-b400-d72479687b7e-attachment.md"
+        },
+        {
+          "label": "EQUIPMENT_GET_BY_ID",
+          "path": "kit-receipt-r2/935f5e0c-bd8d-43b7-a702-eab0e716fc66-attachment.md"
+        },
+        {
+          "label": "EQUIPMENT_GET_BY_ID",
+          "path": "kit-receipt-r2/d2818a43-3649-4686-9a01-b80b153cdd4c-attachment.md"
+        },
+        {
+          "label": "EQUIPMENT_GET_BY_ID",
+          "path": "kit-receipt-r2/59dfad9d-d891-4df8-b47d-651134202b73-attachment.md"
+        },
+        {
+          "label": "EQUIPMENT_GET_BY_ID",
+          "path": "kit-receipt-r2/d84b8d94-d27e-4c80-9fdd-bb773b4235e0-attachment.md"
+        },
+        {
+          "label": "EQUIPMENT_GET_BY_ID",
+          "path": "kit-receipt-r2/00e41863-eebb-4b4e-8ead-0858e499ca54-attachment.md"
+        },
+        {
+          "label": "EQUIPMENT_GET_BY_ID",
+          "path": "kit-receipt-r2/d5a2a52e-079f-4c29-99b3-17ae423715a3-attachment.md"
+        },
+        {
+          "label": "EQUIPMENT_GET_BY_ID",
+          "path": "kit-receipt-r2/85d9ddc8-579a-48f2-9ba9-ad1934e7ac47-attachment.md"
+        },
+        {
+          "label": "EQUIPMENT_GET_BY_ID",
+          "path": "kit-receipt-r2/0773557f-0133-42ea-b379-eed0b0fd66cd-attachment.md"
+        },
+        {
+          "label": "EQUIPMENT_GET_BY_ID",
+          "path": "kit-receipt-r2/4cccbf03-f503-42d4-9c2c-62788dccd62d-attachment.md"
+        },
+        {
+          "label": "EQUIPMENT_GET_BY_ID",
+          "path": "kit-receipt-r2/11073110-bc76-4411-820f-b77ac23b20ac-attachment.md"
+        },
+        {
+          "label": "EQUIPMENT_GET_BY_ID",
+          "path": "kit-receipt-r2/d041b902-db2d-44db-a9fa-bc735e0b6323-attachment.md"
+        },
+        {
+          "label": "EQUIPMENT_GET_BY_ID",
+          "path": "kit-receipt-r2/4dabfa9c-a716-46e3-85c4-c3a5ae086bee-attachment.md"
+        },
+        {
+          "label": "EQUIPMENT_GET_BY_ID",
+          "path": "kit-receipt-r2/9a7b14eb-76b4-45a8-a551-3dee6dd0ae5d-attachment.md"
+        },
+        {
+          "label": "EQUIPMENT_GET_BY_ID",
+          "path": "kit-receipt-r2/6257a6a4-aece-42a6-a893-bba6cb4ffce7-attachment.md"
+        },
+        {
+          "label": "EQUIPMENT_GET_BY_ID",
+          "path": "kit-receipt-r2/2476df83-385b-46cb-abc6-3dfa26a1029f-attachment.md"
+        },
+        {
+          "label": "EQUIPMENT_GET_BY_ID",
+          "path": "kit-receipt-r2/8a575e2f-a801-4a2f-97dc-f57418546258-attachment.md"
+        },
+        {
+          "label": "EQUIPMENT_GET_BY_ID",
+          "path": "kit-receipt-r2/3f428687-ec47-4532-b3a8-fd9a6db42631-attachment.md"
+        },
+        {
+          "label": "EQUIPMENT_GET_BY_ID",
+          "path": "kit-receipt-r2/da23d582-8cbf-4e68-bf36-2e8b3f4c3780-attachment.md"
+        },
+        {
+          "label": "EQUIPMENT_GET_BY_ID",
+          "path": "kit-receipt-r2/cc6bcf09-5187-4e69-b08d-81b77308a43d-attachment.md"
+        },
+        {
+          "label": "EQUIPMENT_GET_BY_ID",
+          "path": "kit-receipt-r2/06189f4b-4f39-42cd-bcf6-1ebcd4ff7296-attachment.md"
+        },
+        {
+          "label": "EQUIPMENT_GET_BY_ID",
+          "path": "kit-receipt-r2/6519fb75-14eb-4065-8d77-c3df9b74e718-attachment.md"
+        },
+        {
+          "label": "EQUIPMENT_GET_BY_ID",
+          "path": "kit-receipt-r2/eef330f0-4bc4-41dc-95bb-f592c99bf680-attachment.md"
+        },
+        {
+          "label": "EQUIPMENT_GET_BY_ID",
+          "path": "kit-receipt-r2/de29596d-148d-40c5-ad4c-c78aa7fdcdc9-attachment.md"
+        },
+        {
+          "label": "EQUIPMENT_GET_BY_ID",
+          "path": "kit-receipt-r2/76573c66-2eda-4872-9107-eee77014dfec-attachment.md"
+        },
+        {
+          "label": "EQUIPMENT_GET_BY_ID",
+          "path": "kit-receipt-r2/7b579c3f-745b-4a41-974c-9ce4d42088ea-attachment.md"
+        },
+        {
+          "label": "KIT_SPECIFICATION_ARCHIVE",
+          "path": "kit-receipt-r2/45be0f63-3a71-4480-9ca7-39287c0fa732-attachment.md"
+        },
+        {
+          "label": "Supplier flow cleanup",
+          "path": "kit-receipt-r2/deac8247-c97a-4081-81f7-9a3e27531fdc-attachment.md"
+        },
+        {
+          "label": "Cleanup resource 18213",
+          "path": "kit-receipt-r2/563ec98e-2625-47e2-870b-11ede51708b2-attachment.md"
+        },
+        {
+          "label": "Cleanup resource 18214",
+          "path": "kit-receipt-r2/0e5af8a3-1c72-4416-ba5a-12dedf705622-attachment.md"
+        },
+        {
+          "label": "Cleanup storage 16891",
+          "path": "kit-receipt-r2/019c7684-0470-445e-b7b6-d78d5c438e9b-attachment.md"
+        },
+        {
+          "label": "Cleanup storage 16892",
+          "path": "kit-receipt-r2/822e4a23-83dd-4f9c-82a9-c491925125aa-attachment.md"
+        },
+        {
+          "label": "Cleanup storage 16893",
+          "path": "kit-receipt-r2/275e8fe1-deaf-4258-9203-b89d0090fad3-attachment.md"
+        }
+      ],
+      "afterFixtures": [
+        {
+          "name": "classTeardown",
+          "status": "passed",
+          "error": null
+        },
+        {
+          "name": "cleanup",
+          "status": "passed",
+          "error": null
+        },
+        {
+          "name": "testTeardown",
+          "status": "passed",
+          "error": null
+        }
+      ],
+      "attempt": "kit-receipt-r2"
+    },
+    "TC-KIT-RCV-API-004": {
+      "testCaseId": "TC-KIT-RCV-API-004",
+      "method": "createsNewTemplateAndEditsArchivesWithoutReceipt",
+      "status": "PASS",
+      "error": "",
+      "trace": "",
+      "evidence": [
+        {
+          "label": "KIT_SPECIFICATION_CREATE_VERSION",
+          "path": "kit-receipt-r3/9cb1edd2-5d4e-494e-8784-54434cdddec6-attachment.md"
+        },
+        {
+          "label": "KIT_SPECIFICATION_VERSION",
+          "path": "kit-receipt-r3/c264a88e-7018-4eb1-a129-42a0f6e2167d-attachment.md"
+        },
+        {
+          "label": "Kit receipt request",
+          "path": "kit-receipt-r3/ac1a6c10-2509-4181-8d3d-a49135dfe265-attachment.md"
+        },
+        {
+          "label": "Kit receipt response 201",
+          "path": "kit-receipt-r3/d95d2217-5412-4518-a264-8837f18f7a15-attachment.md"
+        },
+        {
+          "label": "KIT_SPECIFICATION_VERSION",
+          "path": "kit-receipt-r3/9270d44f-349c-4681-a252-c03233ecc2ed-attachment.md"
+        },
+        {
+          "label": "KIT_SPECIFICATION_CREATE_VERSION",
+          "path": "kit-receipt-r3/63de676a-d364-4de9-abe0-48acb104d300-attachment.md"
+        },
+        {
+          "label": "KIT_SPECIFICATION_VERSION",
+          "path": "kit-receipt-r3/568c96f7-9f16-42cc-b559-12db6aa412c4-attachment.md"
+        },
+        {
+          "label": "KIT_SPECIFICATION_ARCHIVE",
+          "path": "kit-receipt-r3/1af30daf-b0f4-417d-8190-793589723369-attachment.md"
+        },
+        {
+          "label": "KIT_SPECIFICATION_VERSION",
+          "path": "kit-receipt-r3/f9db8af2-8797-4051-a306-f78de0037ad8-attachment.md"
+        },
+        {
+          "label": "EQUIPMENT_KIT_UNGROUP",
+          "path": "kit-receipt-r3/fd5a5f80-e279-4d42-a845-e9f8e41de20a-attachment.md"
+        },
+        {
+          "label": "EQUIPMENT_GET_BY_ID",
+          "path": "kit-receipt-r3/5e203195-1f12-4999-a957-93333504a468-attachment.md"
+        },
+        {
+          "label": "EQUIPMENT_GET_BY_ID",
+          "path": "kit-receipt-r3/a5e15efc-5a54-4ff1-b7ce-7e84e1b2386f-attachment.md"
+        },
+        {
+          "label": "EQUIPMENT_GET_BY_ID",
+          "path": "kit-receipt-r3/5b0ba093-e911-46a5-a665-ab3e6c86ff18-attachment.md"
+        },
+        {
+          "label": "EQUIPMENT_GET_BY_ID",
+          "path": "kit-receipt-r3/7924b379-bc4b-44a9-bf41-c049e2222255-attachment.md"
+        },
+        {
+          "label": "KIT_SPECIFICATION_ARCHIVE",
+          "path": "kit-receipt-r3/12878772-246c-4fd0-9dc2-7108afc09711-attachment.md"
+        },
+        {
+          "label": "KIT_SPECIFICATION_ARCHIVE",
+          "path": "kit-receipt-r3/1d513988-2304-407d-b541-12e0412b3a74-attachment.md"
+        },
+        {
+          "label": "Supplier flow cleanup",
+          "path": "kit-receipt-r3/0206a95b-b011-487d-9d8f-5936552b3fd2-attachment.md"
+        },
+        {
+          "label": "Cleanup resource 18221",
+          "path": "kit-receipt-r3/a6d838a8-05bd-4df4-a1e4-1e4cbed820d6-attachment.md"
+        },
+        {
+          "label": "Cleanup resource 18222",
+          "path": "kit-receipt-r3/75d331fd-ec9d-4786-bb0a-c56cc5b6ae19-attachment.md"
+        },
+        {
+          "label": "Cleanup storage 16906",
+          "path": "kit-receipt-r3/6cdc7ea3-d81d-41eb-9a6b-833b8dc8de18-attachment.md"
+        },
+        {
+          "label": "Cleanup storage 16907",
+          "path": "kit-receipt-r3/3419bf93-6a81-4431-bd68-9e8f241f5b0b-attachment.md"
+        },
+        {
+          "label": "Cleanup storage 16909",
+          "path": "kit-receipt-r3/07c37ec6-7c70-458a-b8f7-79910e6c03d4-attachment.md"
+        }
+      ],
+      "afterFixtures": [
+        {
+          "name": "testTeardown",
+          "status": "passed",
+          "error": null
+        },
+        {
+          "name": "classTeardown",
+          "status": "passed",
+          "error": null
+        },
+        {
+          "name": "cleanup",
+          "status": "passed",
+          "error": null
+        }
+      ],
+      "attempt": "kit-receipt-r3"
+    },
+    "TC-KIT-RCV-API-008": {
+      "testCaseId": "TC-KIT-RCV-API-008",
+      "method": "concurrentAutoAndManualNumbersPreserveUniqueness",
+      "status": "FAIL",
+      "error": "\r\nExpecting all elements of:\r\n  [500]\r\nto match given predicate but this element did not:\r\n  500",
+      "trace": "java.lang.AssertionError: \r\nExpecting all elements of:\r\n  [500]\r\nto match given predicate but this element did not:\r\n  500\r\n\tat com.erp.tests.functional.equipment.KitReceiptApiTest.concurrentAutoAndManualNumbersPreserveUniqueness(KitReceiptApiTest.java:154)\r\n\tat java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)\r\n\tat java.base/java.lang.reflect.Method.invoke(Method.java:580)\r\n\tat org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)\r\n\tat org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:686)\r\n\tat org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)\r\n\tat org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)\r\n\tat org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:992)\r\n\tat org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)\r\n\tat org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)\r\n\tat org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)\r\n\tat java.base/java.util.ArrayList.forEach(ArrayList.java:1596)\r\n\tat org.testng.TestRunner.privateRun(TestRunner.java:739)\r\n\tat org.testng.TestRunner.run(TestRunner.java:614)\r\n\tat org.testng.SuiteRunner.runTest(SuiteRunner.java:421)\r\n\tat org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)\r\n\tat org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)\r\n\tat org.testng.SuiteRunner.run(SuiteRunner.java:312)\r\n\tat org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)\r\n\tat org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)\r\n\tat org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)\r\n\tat org.testng.TestNG.runSuitesLocally(TestNG.java:1208)\r\n\tat org.testng.TestNG.runSuites(TestNG.java:1112)\r\n\tat org.testng.TestNG.run(TestNG.java:1079)\r\n\tat org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:308)\r\n\tat org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:71)\r\n\tat org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:113)\r\n\tat org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)\r\n\tat org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)\r\n\tat org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)\r\n\tat org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)\r\n",
+      "evidence": [
+        {
+          "label": "KIT_SPECIFICATION_CREATE_VERSION",
+          "path": "kit-receipt-r2/835b6ba3-49cc-4614-9a36-0ecad3911fec-attachment.md"
+        },
+        {
+          "label": "Kit number race",
+          "path": "kit-receipt-r2/af33a850-3fa9-48b0-8a63-683c5ef984c9-attachment.md"
+        },
+        {
+          "label": "EQUIPMENT_KIT_GET_BY_ID",
+          "path": "kit-receipt-r2/cc16e6a8-84b8-4954-82ee-7e28ab35c11d-attachment.md"
+        },
+        {
+          "label": "EQUIPMENT_GET_BY_ID",
+          "path": "kit-receipt-r2/57ae6d11-74d2-470b-8595-07e8a3eaa903-attachment.md"
+        },
+        {
+          "label": "EQUIPMENT_GET_BY_ID",
+          "path": "kit-receipt-r2/20c02eb1-74b8-4cd2-ae97-3aab493e964b-attachment.md"
+        },
+        {
+          "label": "EQUIPMENT_GET_BY_ID",
+          "path": "kit-receipt-r2/bb4ff6ed-3894-4cd3-a2c7-8a1c2b2218a4-attachment.md"
+        },
+        {
+          "label": "EQUIPMENT_KIT_GET_BY_ID",
+          "path": "kit-receipt-r2/5eedda0b-e607-4436-83c5-62dec2038b36-attachment.md"
+        },
+        {
+          "label": "EQUIPMENT_GET_BY_ID",
+          "path": "kit-receipt-r2/9735c734-954e-48f9-9178-fe2c5e3acfdf-attachment.md"
+        },
+        {
+          "label": "EQUIPMENT_GET_BY_ID",
+          "path": "kit-receipt-r2/e1e03437-34e7-4b68-8edd-1b23e62c6704-attachment.md"
+        },
+        {
+          "label": "EQUIPMENT_GET_BY_ID",
+          "path": "kit-receipt-r2/a26f81fb-5dbf-4c5a-b313-14d042dad6b1-attachment.md"
+        },
+        {
+          "label": "Kit number race",
+          "path": "kit-receipt-r2/cf5ec89e-ee07-4c88-bb02-6e75c80ee8c5-attachment.md"
+        },
+        {
+          "label": "EQUIPMENT_KIT_GET_BY_ID",
+          "path": "kit-receipt-r2/71e74695-17ff-4be4-b894-869302d3ea95-attachment.md"
+        },
+        {
+          "label": "EQUIPMENT_GET_BY_ID",
+          "path": "kit-receipt-r2/32201086-5a32-4ca9-958b-a413efab03fe-attachment.md"
+        },
+        {
+          "label": "EQUIPMENT_GET_BY_ID",
+          "path": "kit-receipt-r2/7758d1f8-6bfe-4b89-8932-bc027d32b5f2-attachment.md"
+        },
+        {
+          "label": "EQUIPMENT_GET_BY_ID",
+          "path": "kit-receipt-r2/e2830970-b2b3-4909-98ed-3f926d1e012a-attachment.md"
+        },
+        {
+          "label": "EQUIPMENT_KIT_UNGROUP",
+          "path": "kit-receipt-r2/66fd3590-4edd-42e5-bdb8-c7ccdda8af19-attachment.md"
+        },
+        {
+          "label": "EQUIPMENT_KIT_UNGROUP",
+          "path": "kit-receipt-r2/9d6cc354-e65e-46ea-a856-850bcb03f070-attachment.md"
+        },
+        {
+          "label": "EQUIPMENT_KIT_UNGROUP",
+          "path": "kit-receipt-r2/9482fa8f-07e7-41dd-8740-dca84258c154-attachment.md"
+        },
+        {
+          "label": "EQUIPMENT_GET_BY_ID",
+          "path": "kit-receipt-r2/2005c82a-c41a-4ecb-b495-86d73e06d06a-attachment.md"
+        },
+        {
+          "label": "EQUIPMENT_GET_BY_ID",
+          "path": "kit-receipt-r2/13751184-8ec2-4d61-9f66-3ae6d43a7e2b-attachment.md"
+        },
+        {
+          "label": "EQUIPMENT_GET_BY_ID",
+          "path": "kit-receipt-r2/3aac5e5f-8e09-4ff6-b71e-ca91c32df9bd-attachment.md"
+        },
+        {
+          "label": "EQUIPMENT_GET_BY_ID",
+          "path": "kit-receipt-r2/d12eb41e-2ab3-4c18-8de8-7494897905cd-attachment.md"
+        },
+        {
+          "label": "EQUIPMENT_GET_BY_ID",
+          "path": "kit-receipt-r2/5a9b892a-b82b-4908-afed-e27d8301e4f1-attachment.md"
+        },
+        {
+          "label": "EQUIPMENT_GET_BY_ID",
+          "path": "kit-receipt-r2/d5f836fb-6498-4252-94e5-6b9a5b827048-attachment.md"
+        },
+        {
+          "label": "EQUIPMENT_GET_BY_ID",
+          "path": "kit-receipt-r2/eec28fe4-6b5c-4ea2-a032-58384189314e-attachment.md"
+        },
+        {
+          "label": "EQUIPMENT_GET_BY_ID",
+          "path": "kit-receipt-r2/82cf76bb-ee5a-4e47-a796-fd039d6e1712-attachment.md"
+        },
+        {
+          "label": "EQUIPMENT_GET_BY_ID",
+          "path": "kit-receipt-r2/4b521f16-cfce-4155-ad0e-7126aa0db43b-attachment.md"
+        },
+        {
+          "label": "EQUIPMENT_GET_BY_ID",
+          "path": "kit-receipt-r2/67cf11f2-dd13-4b35-917c-4e75efdc4e5d-attachment.md"
+        },
+        {
+          "label": "EQUIPMENT_GET_BY_ID",
+          "path": "kit-receipt-r2/a64d471d-fe8e-40db-8e62-db2970ebf487-attachment.md"
+        },
+        {
+          "label": "EQUIPMENT_GET_BY_ID",
+          "path": "kit-receipt-r2/adef4bd5-9e04-47f7-9354-ef5d4af466b0-attachment.md"
+        },
+        {
+          "label": "EQUIPMENT_GET_BY_ID",
+          "path": "kit-receipt-r2/05f4cd16-92f3-457c-933b-d83d1fcaeabe-attachment.md"
+        },
+        {
+          "label": "EQUIPMENT_GET_BY_ID",
+          "path": "kit-receipt-r2/a52db496-8c58-42ff-9e62-278df6ff7144-attachment.md"
+        },
+        {
+          "label": "EQUIPMENT_GET_BY_ID",
+          "path": "kit-receipt-r2/48b12f35-dc37-4b2c-80e9-75439cb2002d-attachment.md"
+        },
+        {
+          "label": "EQUIPMENT_GET_BY_ID",
+          "path": "kit-receipt-r2/babcb160-95e5-4ed1-8311-6d8e529bfa11-attachment.md"
+        },
+        {
+          "label": "EQUIPMENT_GET_BY_ID",
+          "path": "kit-receipt-r2/63782272-edbf-4e7f-a5ef-055adee7366e-attachment.md"
+        },
+        {
+          "label": "EQUIPMENT_GET_BY_ID",
+          "path": "kit-receipt-r2/5c84c8f2-5310-4e00-9d92-345f2e28f082-attachment.md"
+        },
+        {
+          "label": "EQUIPMENT_GET_BY_ID",
+          "path": "kit-receipt-r2/a66396c2-c2f9-45f3-9265-e762bfb2a53c-attachment.md"
+        },
+        {
+          "label": "EQUIPMENT_GET_BY_ID",
+          "path": "kit-receipt-r2/b2e83e0d-0520-497f-9b90-a9326a6d9d4a-attachment.md"
+        },
+        {
+          "label": "EQUIPMENT_GET_BY_ID",
+          "path": "kit-receipt-r2/4fa1b2b7-ebbb-4e92-b431-d257de003545-attachment.md"
+        },
+        {
+          "label": "EQUIPMENT_GET_BY_ID",
+          "path": "kit-receipt-r2/76f53ab6-c201-4380-afbd-b48aaf70f7b9-attachment.md"
+        },
+        {
+          "label": "EQUIPMENT_GET_BY_ID",
+          "path": "kit-receipt-r2/dbf2a09f-9984-4d84-86fd-ad2a3741d4f5-attachment.md"
+        },
+        {
+          "label": "EQUIPMENT_GET_BY_ID",
+          "path": "kit-receipt-r2/fb204e1e-fcb4-431c-967b-933c12c6271e-attachment.md"
+        },
+        {
+          "label": "KIT_SPECIFICATION_ARCHIVE",
+          "path": "kit-receipt-r2/66101d06-21b2-4f61-871e-d28cf635377e-attachment.md"
+        },
+        {
+          "label": "Supplier flow cleanup",
+          "path": "kit-receipt-r2/b28bc777-1af9-44c3-a044-dbc7f932e490-attachment.md"
+        },
+        {
+          "label": "Cleanup resource 18199",
+          "path": "kit-receipt-r2/cd2327d9-3554-434d-9b8a-98e215355540-attachment.md"
+        },
+        {
+          "label": "Cleanup resource 18200",
+          "path": "kit-receipt-r2/09945c3f-220a-40ba-99e9-d5123c350be4-attachment.md"
+        },
+        {
+          "label": "Cleanup storage 16863",
+          "path": "kit-receipt-r2/b4a02ec1-8263-4f3a-96f4-e711a0740fe8-attachment.md"
+        },
+        {
+          "label": "Cleanup storage 16864",
+          "path": "kit-receipt-r2/d766c598-d95d-4685-9c0b-c2f6fc158ffc-attachment.md"
+        },
+        {
+          "label": "Cleanup storage 16865",
+          "path": "kit-receipt-r2/e0154c78-262c-46d5-ba4b-1a2ff3960ed2-attachment.md"
+        }
+      ],
+      "afterFixtures": [
+        {
+          "name": "classTeardown",
+          "status": "passed",
+          "error": null
+        },
+        {
+          "name": "testTeardown",
+          "status": "passed",
+          "error": null
+        },
+        {
+          "name": "cleanup",
+          "status": "passed",
+          "error": null
+        }
+      ],
+      "attempt": "kit-receipt-r2"
+    },
+    "TC-KIT-RCV-UI-001": {
+      "testCaseId": "TC-KIT-RCV-UI-001",
+      "method": "togglesFormAndKeepsBlocksIndependent",
+      "status": "PASS",
+      "error": "",
+      "trace": "",
+      "evidence": [
+        {
+          "label": "KIT_SPECIFICATION_CREATE_VERSION",
+          "path": "kit-receipt-r6/1f755894-89b6-400c-a904-573fe088923e-attachment.md"
+        },
+        {
+          "label": "TC-KIT-RCV-UI-001 — шаблон і початковий блок",
+          "path": "kit-receipt-r6/113ad53a-8701-4d70-8603-f872f039934b-attachment.png"
+        },
+        {
+          "label": "TC-KIT-RCV-UI-001 — незалежні блоки та повернення складової",
+          "path": "kit-receipt-r6/bbe7b4ff-8b96-4353-9338-a91fcc47ccee-attachment.png"
+        },
+        {
+          "label": "TC-KIT-RCV-UI-001 - final state",
+          "path": "kit-receipt-r6/a4d05d8d-61d9-4795-8f4a-a6356aa476dc-attachment.png"
+        },
+        {
+          "label": "KIT_SPECIFICATION_ARCHIVE",
+          "path": "kit-receipt-r6/872585b8-35fa-481d-a6f0-de4fcc99b48a-attachment.md"
+        },
+        {
+          "label": "Supplier flow cleanup",
+          "path": "kit-receipt-r6/1a8ff2dd-51f7-47cf-bf78-af94dda5d8f9-attachment.md"
+        },
+        {
+          "label": "Cleanup resource 18255",
+          "path": "kit-receipt-r6/b0ffcab1-32a5-472b-b150-97e93d69ffd8-attachment.md"
+        },
+        {
+          "label": "Cleanup resource 18256",
+          "path": "kit-receipt-r6/ce242f16-b8ad-4169-a4c9-23b6acfbc42d-attachment.md"
+        },
+        {
+          "label": "Cleanup storage 16975",
+          "path": "kit-receipt-r6/8dcc8c59-7c8e-40b7-8031-cebc341fe22e-attachment.md"
+        },
+        {
+          "label": "Cleanup storage 16976",
+          "path": "kit-receipt-r6/31c7b01c-e909-4257-b6ce-067a3be77a9e-attachment.md"
+        },
+        {
+          "label": "Cleanup storage 16977",
+          "path": "kit-receipt-r6/5a6805a3-233c-4714-87fd-55a423419d56-attachment.md"
+        }
+      ],
+      "afterFixtures": [
+        {
+          "name": "cleanup",
+          "status": "passed",
+          "error": null
+        },
+        {
+          "name": "classTeardown",
+          "status": "passed",
+          "error": null
+        },
+        {
+          "name": "testTeardown",
+          "status": "passed",
+          "error": null
+        },
+        {
+          "name": "uiTestTeardown",
+          "status": "passed",
+          "error": null
+        }
+      ],
+      "attempt": "kit-receipt-r6"
+    },
+    "TC-KIT-RCV-API-001": {
+      "testCaseId": "TC-KIT-RCV-API-001",
+      "method": "receivesIndependentKitsAndAssignsEveryPart",
+      "status": "PASS",
+      "error": "",
+      "trace": "",
+      "evidence": [
+        {
+          "label": "EQUIPMENT_GET_BY_ID",
+          "path": "kit-receipt-r5/fe896743-7bef-4c3f-80a0-4cde84922aae-attachment.md"
+        },
+        {
+          "label": "KIT_SPECIFICATION_CREATE_VERSION",
+          "path": "kit-receipt-r5/e682da76-b30b-47ce-a91e-c12fc550b261-attachment.md"
+        },
+        {
+          "label": "Kit receipt request",
+          "path": "kit-receipt-r5/e8de5163-ffa8-4c58-9a1d-8e071b09e540-attachment.md"
+        },
+        {
+          "label": "Kit receipt response 201",
+          "path": "kit-receipt-r5/2e6f4349-f5e2-46db-b4ee-c1369c4c5f2c-attachment.md"
+        },
+        {
+          "label": "EQUIPMENT_KIT_GET_BY_ID",
+          "path": "kit-receipt-r5/7b1c8719-2db2-4b3f-8d59-16ead8d34d8f-attachment.md"
+        },
+        {
+          "label": "EQUIPMENT_GET_BY_ID",
+          "path": "kit-receipt-r5/0f8160a8-436e-4042-8e46-1a586fdb86a1-attachment.md"
+        },
+        {
+          "label": "EQUIPMENT_GET_BY_ID",
+          "path": "kit-receipt-r5/09bbc747-f915-434e-acb2-03b26e11862b-attachment.md"
+        },
+        {
+          "label": "EQUIPMENT_GET_BY_ID",
+          "path": "kit-receipt-r5/a936712f-8812-4fc7-9f39-a373050ed401-attachment.md"
+        },
+        {
+          "label": "EQUIPMENT_KIT_GET_BY_ID",
+          "path": "kit-receipt-r5/3d46c7a9-e4a9-42bc-8d62-a2b3750d9d96-attachment.md"
+        },
+        {
+          "label": "EQUIPMENT_KIT_GET_BY_ID",
+          "path": "kit-receipt-r5/bb096c7d-3ea7-46fd-857f-feb228a26d19-attachment.md"
+        },
+        {
+          "label": "EQUIPMENT_GET_BY_ID",
+          "path": "kit-receipt-r5/7ff6ce69-2edc-4052-8d34-c8cba3a9139b-attachment.md"
+        },
+        {
+          "label": "EQUIPMENT_GET_BY_ID",
+          "path": "kit-receipt-r5/eb82a8e6-2d60-41d6-a113-163ab0b7965b-attachment.md"
+        },
+        {
+          "label": "EQUIPMENT_GET_BY_ID",
+          "path": "kit-receipt-r5/71bf828a-0e9a-4d1b-8842-8d08f36c5e45-attachment.md"
+        },
+        {
+          "label": "EQUIPMENT_KIT_GET_BY_ID",
+          "path": "kit-receipt-r5/4dc88269-ab9d-4f11-ae7d-67bd684f5657-attachment.md"
+        },
+        {
+          "label": "EQUIPMENT_KIT_GET_BY_ID",
+          "path": "kit-receipt-r5/596949dd-4f0b-4c30-87ab-62bfc7f6ffa2-attachment.md"
+        },
+        {
+          "label": "EQUIPMENT_GET_BY_ID",
+          "path": "kit-receipt-r5/7cffb0a9-7dab-47f6-bc8c-dbeb68e4a4da-attachment.md"
+        },
+        {
+          "label": "KIT_SPECIFICATION_VERSION",
+          "path": "kit-receipt-r5/67022758-55e5-4714-8fbf-397e87da35ca-attachment.md"
+        },
+        {
+          "label": "EQUIPMENT_KIT_UNGROUP",
+          "path": "kit-receipt-r5/29874ff7-e15d-4db7-b730-9beeee8e0c1c-attachment.md"
+        },
+        {
+          "label": "EQUIPMENT_KIT_UNGROUP",
+          "path": "kit-receipt-r5/98b7729d-b9eb-40ea-97c5-44ac342b96c6-attachment.md"
+        },
+        {
+          "label": "EQUIPMENT_GET_BY_ID",
+          "path": "kit-receipt-r5/2326681c-55f0-4c51-a4be-c31f35f59ea8-attachment.md"
+        },
+        {
+          "label": "EQUIPMENT_GET_BY_ID",
+          "path": "kit-receipt-r5/091856aa-e3e6-4220-8279-86ca9a00ac10-attachment.md"
+        },
+        {
+          "label": "EQUIPMENT_GET_BY_ID",
+          "path": "kit-receipt-r5/177328cb-6447-4738-b558-e761041ef43b-attachment.md"
+        },
+        {
+          "label": "EQUIPMENT_GET_BY_ID",
+          "path": "kit-receipt-r5/1a5e2b6e-69b9-4ab5-b8c6-a873c0e410ff-attachment.md"
+        },
+        {
+          "label": "EQUIPMENT_GET_BY_ID",
+          "path": "kit-receipt-r5/9f407a0b-fe73-43d7-a674-429805d79176-attachment.md"
+        },
+        {
+          "label": "EQUIPMENT_GET_BY_ID",
+          "path": "kit-receipt-r5/393f3703-ab27-4a4e-9b39-b87e228bbc1d-attachment.md"
+        },
+        {
+          "label": "EQUIPMENT_GET_BY_ID",
+          "path": "kit-receipt-r5/1a8a7642-5e21-49f6-9f4b-ed1871bedc00-attachment.md"
+        },
+        {
+          "label": "EQUIPMENT_GET_BY_ID",
+          "path": "kit-receipt-r5/6ced70fa-8deb-4020-b683-c2953c799a54-attachment.md"
+        },
+        {
+          "label": "EQUIPMENT_GET_BY_ID",
+          "path": "kit-receipt-r5/1b1827ad-9185-4fb8-a50d-0e3cc945ab25-attachment.md"
+        },
+        {
+          "label": "EQUIPMENT_GET_BY_ID",
+          "path": "kit-receipt-r5/15315eac-c2aa-4460-a7dd-a2e0f2c20ecc-attachment.md"
+        },
+        {
+          "label": "EQUIPMENT_GET_BY_ID",
+          "path": "kit-receipt-r5/27263ac6-2e0b-4c24-8f53-2fc29b6ad233-attachment.md"
+        },
+        {
+          "label": "EQUIPMENT_GET_BY_ID",
+          "path": "kit-receipt-r5/92aafbe3-f62d-4a3b-a850-d557d8a0eb8d-attachment.md"
+        },
+        {
+          "label": "EQUIPMENT_GET_BY_ID",
+          "path": "kit-receipt-r5/b31313ed-09e4-4c17-9491-a0327ad17c86-attachment.md"
+        },
+        {
+          "label": "EQUIPMENT_GET_BY_ID",
+          "path": "kit-receipt-r5/e468d9f9-defe-4dee-b7bf-3462397d3a98-attachment.md"
+        },
+        {
+          "label": "EQUIPMENT_GET_BY_ID",
+          "path": "kit-receipt-r5/80253205-8f93-49f7-9f6b-2beddf87ee94-attachment.md"
+        },
+        {
+          "label": "EQUIPMENT_GET_BY_ID",
+          "path": "kit-receipt-r5/5da1137f-b884-4b9e-8950-b81bf284f6b9-attachment.md"
+        },
+        {
+          "label": "EQUIPMENT_GET_BY_ID",
+          "path": "kit-receipt-r5/04569be7-860b-44de-a684-497486e03340-attachment.md"
+        },
+        {
+          "label": "EQUIPMENT_GET_BY_ID",
+          "path": "kit-receipt-r5/687d6316-0d03-4469-87f6-a295adb288c3-attachment.md"
+        },
+        {
+          "label": "KIT_SPECIFICATION_ARCHIVE",
+          "path": "kit-receipt-r5/7a1e7e8c-344d-42ad-81f9-f551f1e9424e-attachment.md"
+        },
+        {
+          "label": "Supplier flow cleanup",
+          "path": "kit-receipt-r5/e171ecb3-e21b-41b0-94f1-73479af1ae65-attachment.md"
+        },
+        {
+          "label": "Cleanup resource 18247",
+          "path": "kit-receipt-r5/5f114b27-bd6b-4fb4-abec-34698b70d903-attachment.md"
+        },
+        {
+          "label": "Cleanup resource 18248",
+          "path": "kit-receipt-r5/29212ce1-2b17-4bdd-9f91-0c467f0a9ae4-attachment.md"
+        },
+        {
+          "label": "Cleanup storage 16959",
+          "path": "kit-receipt-r5/07332498-1ab5-413c-bca0-c748de6d1be6-attachment.md"
+        },
+        {
+          "label": "Cleanup storage 16960",
+          "path": "kit-receipt-r5/ec607dc3-722e-4771-8eec-352cbe857090-attachment.md"
+        },
+        {
+          "label": "Cleanup storage 16961",
+          "path": "kit-receipt-r5/da999466-7c02-440f-be2f-3eaa35dd2d7d-attachment.md"
+        }
+      ],
+      "afterFixtures": [
+        {
+          "name": "classTeardown",
+          "status": "passed",
+          "error": null
+        },
+        {
+          "name": "testTeardown",
+          "status": "passed",
+          "error": null
+        },
+        {
+          "name": "cleanup",
+          "status": "passed",
+          "error": null
+        }
+      ],
+      "attempt": "kit-receipt-r5"
+    },
+    "TC-KIT-RCV-UI-002": {
+      "testCaseId": "TC-KIT-RCV-UI-002",
+      "method": "plainKitDefaultsToSavingTemplate",
+      "status": "FAIL",
+      "error": "Locator expected to be visible\nCall log:\n  - Locator.expect with timeout 5000ms\n  - waiting for getByRole(AriaRole.CHECKBOX, new Page.GetByRoleOptions().setName(\"Зберегти як шаблон\"))",
+      "trace": "org.opentest4j.AssertionFailedError: Locator expected to be visible\nCall log:\n  - Locator.expect with timeout 5000ms\n  - waiting for getByRole(AriaRole.CHECKBOX, new Page.GetByRoleOptions().setName(\"Зберегти як шаблон\"))\r\n\tat com.microsoft.playwright.impl.AssertionsBase.expectImpl(AssertionsBase.java:69)\r\n\tat com.microsoft.playwright.impl.AssertionsBase.expectImpl(AssertionsBase.java:50)\r\n\tat com.microsoft.playwright.impl.LocatorAssertionsImpl.expectTrue(LocatorAssertionsImpl.java:445)\r\n\tat com.microsoft.playwright.impl.LocatorAssertionsImpl.isVisible(LocatorAssertionsImpl.java:440)\r\n\tat com.microsoft.playwright.assertions.LocatorAssertions.isVisible(LocatorAssertions.java:830)\r\n\tat com.erp.tests.ui.KitReceiptUiTest.plainKitDefaultsToSavingTemplate(KitReceiptUiTest.java:55)\r\n\tat java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)\r\n\tat java.base/java.lang.reflect.Method.invoke(Method.java:580)\r\n\tat org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)\r\n\tat org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:686)\r\n\tat org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)\r\n\tat org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)\r\n\tat org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:992)\r\n\tat org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)\r\n\tat org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)\r\n\tat org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)\r\n\tat java.base/java.util.ArrayList.forEach(ArrayList.java:1596)\r\n\tat org.testng.TestRunner.privateRun(TestRunner.java:739)\r\n\tat org.testng.TestRunner.run(TestRunner.java:614)\r\n\tat org.testng.SuiteRunner.runTest(SuiteRunner.java:421)\r\n\tat org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)\r\n\tat org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)\r\n\tat org.testng.SuiteRunner.run(SuiteRunner.java:312)\r\n\tat org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)\r\n\tat org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)\r\n\tat org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)\r\n\tat org.testng.TestNG.runSuitesLocally(TestNG.java:1208)\r\n\tat org.testng.TestNG.runSuites(TestNG.java:1112)\r\n\tat org.testng.TestNG.run(TestNG.java:1079)\r\n\tat org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:155)\r\n\tat org.apache.maven.surefire.testng.TestNGDirectoryTestSuite.executeSingleClass(TestNGDirectoryTestSuite.java:102)\r\n\tat org.apache.maven.surefire.testng.TestNGDirectoryTestSuite.execute(TestNGDirectoryTestSuite.java:91)\r\n\tat org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:137)\r\n\tat org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)\r\n\tat org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)\r\n\tat org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)\r\n\tat org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)\r\n",
+      "evidence": [
+        {
+          "label": "TC-KIT-RCV-UI-002 — комплект без шаблону",
+          "path": "kit-receipt-r6/65ec4c6f-cd4b-4ad7-ba8e-cb76de972b3a-attachment.png"
+        },
+        {
+          "label": "TC-KIT-RCV-UI-002 - failure",
+          "path": "kit-receipt-r6/cf458418-36bb-4612-9ee4-cb5e8d5ba807-attachment.png"
+        },
+        {
+          "label": "Supplier flow cleanup",
+          "path": "kit-receipt-r6/7d84aeb2-2a1f-4f6a-8f82-61053ba919cd-attachment.md"
+        },
+        {
+          "label": "Cleanup resource 18251",
+          "path": "kit-receipt-r6/3a5f376f-ea9e-4d8d-9179-e80b1dcab436-attachment.md"
+        },
+        {
+          "label": "Cleanup resource 18252",
+          "path": "kit-receipt-r6/be3bdbdd-0e07-4471-8846-e01d5b80204f-attachment.md"
+        },
+        {
+          "label": "Cleanup storage 16967",
+          "path": "kit-receipt-r6/5189487a-1bfa-4721-bbbe-cf88f1161b54-attachment.md"
+        },
+        {
+          "label": "Cleanup storage 16968",
+          "path": "kit-receipt-r6/c4454abf-16b2-4d35-ae62-408570e56a0f-attachment.md"
+        },
+        {
+          "label": "Cleanup storage 16969",
+          "path": "kit-receipt-r6/eafad9f2-79ca-4e09-911b-4a5621e79d29-attachment.md"
+        }
+      ],
+      "afterFixtures": [
+        {
+          "name": "cleanup",
+          "status": "passed",
+          "error": null
+        },
+        {
+          "name": "classTeardown",
+          "status": "passed",
+          "error": null
+        },
+        {
+          "name": "testTeardown",
+          "status": "passed",
+          "error": null
+        },
+        {
+          "name": "uiTestTeardown",
+          "status": "passed",
+          "error": null
+        }
+      ],
+      "attempt": "kit-receipt-r6"
+    },
+    "TC-KIT-RCV-UI-006": {
+      "testCaseId": "TC-KIT-RCV-UI-006",
+      "method": "serialDuplicateScopeIsOneNomenclatureOfOneKit",
+      "status": "FAIL",
+      "error": "Locator expected to be enabled\nCall log:\n  - Locator.expect with timeout 5000ms\n  - waiting for getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName(\"Зберегти\").setExact(true))\n    9 × locator resolved to <button disabled type=\"submit\" data-testid=\"equipment-create-submit\" class=\"flex items-center rounded-xl px-5 py-3 font-semibold transition-all cursor-not-allowed bg-gray-300 text-gray-500\">Зберегти</button>\n      - unexpected value \"disabled\"",
+      "trace": "org.opentest4j.AssertionFailedError: Locator expected to be enabled\nCall log:\n  - Locator.expect with timeout 5000ms\n  - waiting for getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName(\"Зберегти\").setExact(true))\n    9 × locator resolved to <button disabled type=\"submit\" data-testid=\"equipment-create-submit\" class=\"flex items-center rounded-xl px-5 py-3 font-semibold transition-all cursor-not-allowed bg-gray-300 text-gray-500\">Зберегти</button>\n      - unexpected value \"disabled\"\r\n\tat com.microsoft.playwright.impl.AssertionsBase.expectImpl(AssertionsBase.java:69)\r\n\tat com.microsoft.playwright.impl.AssertionsBase.expectImpl(AssertionsBase.java:50)\r\n\tat com.microsoft.playwright.impl.LocatorAssertionsImpl.expectTrue(LocatorAssertionsImpl.java:445)\r\n\tat com.microsoft.playwright.impl.LocatorAssertionsImpl.isEnabled(LocatorAssertionsImpl.java:413)\r\n\tat com.microsoft.playwright.assertions.LocatorAssertions.isEnabled(LocatorAssertions.java:703)\r\n\tat com.erp.tests.ui.KitReceiptUiTest.serialDuplicateScopeIsOneNomenclatureOfOneKit(KitReceiptUiTest.java:110)\r\n\tat java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)\r\n\tat java.base/java.lang.reflect.Method.invoke(Method.java:580)\r\n\tat org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)\r\n\tat org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:686)\r\n\tat org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)\r\n\tat org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)\r\n\tat org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:992)\r\n\tat org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)\r\n\tat org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)\r\n\tat org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)\r\n\tat java.base/java.util.ArrayList.forEach(ArrayList.java:1596)\r\n\tat org.testng.TestRunner.privateRun(TestRunner.java:739)\r\n\tat org.testng.TestRunner.run(TestRunner.java:614)\r\n\tat org.testng.SuiteRunner.runTest(SuiteRunner.java:421)\r\n\tat org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)\r\n\tat org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)\r\n\tat org.testng.SuiteRunner.run(SuiteRunner.java:312)\r\n\tat org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)\r\n\tat org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)\r\n\tat org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)\r\n\tat org.testng.TestNG.runSuitesLocally(TestNG.java:1208)\r\n\tat org.testng.TestNG.runSuites(TestNG.java:1112)\r\n\tat org.testng.TestNG.run(TestNG.java:1079)\r\n\tat org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:155)\r\n\tat org.apache.maven.surefire.testng.TestNGDirectoryTestSuite.executeMulti(TestNGDirectoryTestSuite.java:169)\r\n\tat org.apache.maven.surefire.testng.TestNGDirectoryTestSuite.execute(TestNGDirectoryTestSuite.java:88)\r\n\tat org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:137)\r\n\tat org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)\r\n\tat org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)\r\n\tat org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)\r\n\tat org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)\r\n",
+      "evidence": [
+        {
+          "label": "KIT_SPECIFICATION_CREATE_VERSION",
+          "path": "kit-receipt-r4/e3b5ea62-8946-4c2d-80cf-d34d1c74f74e-attachment.md"
+        },
+        {
+          "label": "TC-KIT-RCV-UI-006 — дубль всередині номенклатури",
+          "path": "kit-receipt-r4/2d208976-8b68-4150-b666-4fd509480632-attachment.png"
+        },
+        {
+          "label": "TC-KIT-RCV-UI-006 — дозволений повтор у різних комплектах",
+          "path": "kit-receipt-r4/11ee7081-5671-46b6-9305-483b37a926a9-attachment.png"
+        },
+        {
+          "label": "TC-KIT-RCV-UI-006 - failure",
+          "path": "kit-receipt-r4/69753f52-49f2-4f48-9cc5-e1d525204c47-attachment.png"
+        },
+        {
+          "label": "KIT_SPECIFICATION_ARCHIVE",
+          "path": "kit-receipt-r4/1c6a4bc4-3a8a-4587-ad96-bac84cb5252c-attachment.md"
+        },
+        {
+          "label": "Supplier flow cleanup",
+          "path": "kit-receipt-r4/48f7403b-e84d-497f-9c7a-ede4bc2f4b58-attachment.md"
+        },
+        {
+          "label": "Cleanup resource 18243",
+          "path": "kit-receipt-r4/2f223ab5-61c1-4705-9047-14e7df6a4a13-attachment.md"
+        },
+        {
+          "label": "Cleanup resource 18244",
+          "path": "kit-receipt-r4/ab360d0e-2407-4957-be6d-5ab6d5b38fcd-attachment.md"
+        },
+        {
+          "label": "Cleanup storage 16951",
+          "path": "kit-receipt-r4/afbb382a-1326-4c3a-bb2f-9a5e48c9460d-attachment.md"
+        },
+        {
+          "label": "Cleanup storage 16952",
+          "path": "kit-receipt-r4/4b85923c-fd8a-43a9-9cd2-cbf9c7cbd038-attachment.md"
+        },
+        {
+          "label": "Cleanup storage 16953",
+          "path": "kit-receipt-r4/d04bec3f-caf2-4c16-af84-b77cf18f5b84-attachment.md"
+        }
+      ],
+      "afterFixtures": [
+        {
+          "name": "testTeardown",
+          "status": "passed",
+          "error": null
+        },
+        {
+          "name": "uiTestTeardown",
+          "status": "passed",
+          "error": null
+        },
+        {
+          "name": "classTeardown",
+          "status": "passed",
+          "error": null
+        },
+        {
+          "name": "cleanup",
+          "status": "passed",
+          "error": null
+        }
+      ],
+      "attempt": "kit-receipt-r4"
+    },
+    "TC-KIT-RCV-UI-007": {
+      "testCaseId": "TC-KIT-RCV-UI-007",
+      "method": "ordinaryEquipmentStillReceivesWithKitSwitchOff",
+      "status": "PASS",
+      "error": "",
+      "trace": "",
+      "evidence": [
+        {
+          "label": "TC-KIT-RCV-UI-007 — звичайне обладнання без комплекту",
+          "path": "kit-receipt-r4/f3a4b33c-f18f-4ce5-ad33-7b44ee8cf7c3-attachment.png"
+        },
+        {
+          "label": "EQUIPMENT_GET_BY_ID",
+          "path": "kit-receipt-r4/b04eb503-64e5-42c4-965f-59be61d222f1-attachment.md"
+        },
+        {
+          "label": "TC-KIT-RCV-UI-007 - final state",
+          "path": "kit-receipt-r4/212ca874-ea35-446f-a742-ca88cf0f19f1-attachment.png"
+        },
+        {
+          "label": "EQUIPMENT_GET_BY_ID",
+          "path": "kit-receipt-r4/75ea5ad7-ca57-4a10-a43a-1bfd8056c622-attachment.md"
+        },
+        {
+          "label": "EQUIPMENT_GET_BY_ID",
+          "path": "kit-receipt-r4/ee8db59c-73a1-4f62-b557-70bc05524cad-attachment.md"
+        },
+        {
+          "label": "Supplier flow cleanup",
+          "path": "kit-receipt-r4/ca0e8b1f-fe45-42d5-832f-c7fc4671bb5a-attachment.md"
+        },
+        {
+          "label": "Cleanup resource 18239",
+          "path": "kit-receipt-r4/dc801004-0f2b-4c88-ad68-f27e60393a05-attachment.md"
+        },
+        {
+          "label": "Cleanup resource 18240",
+          "path": "kit-receipt-r4/1f12a600-c068-47aa-8cd5-f8faebb8ee93-attachment.md"
+        },
+        {
+          "label": "Cleanup storage 16943",
+          "path": "kit-receipt-r4/4e4f82e1-d636-40a5-bafa-0e6569250a6f-attachment.md"
+        },
+        {
+          "label": "Cleanup storage 16944",
+          "path": "kit-receipt-r4/7e11e130-1842-4708-8b4e-b2b0c562e034-attachment.md"
+        },
+        {
+          "label": "Cleanup storage 16945",
+          "path": "kit-receipt-r4/50ad57be-241e-472b-baea-605f52475bef-attachment.md"
+        }
+      ],
+      "afterFixtures": [
+        {
+          "name": "uiTestTeardown",
+          "status": "passed",
+          "error": null
+        },
+        {
+          "name": "cleanup",
+          "status": "passed",
+          "error": null
+        },
+        {
+          "name": "classTeardown",
+          "status": "passed",
+          "error": null
+        },
+        {
+          "name": "testTeardown",
+          "status": "passed",
+          "error": null
+        }
+      ],
+      "attempt": "kit-receipt-r4"
+    },
+    "TC-KIT-RCV-API-009": {
+      "testCaseId": "TC-KIT-RCV-API-009",
+      "method": "namesAreNormalizedAndTemplatesRequirePartsAndRoles",
+      "status": "FAIL",
+      "error": "\r\nMultiple Failures (1 failure)\r\n-- failure 1 --\r\n[{\"id\":39,\"version\":1,\"name\":\"IP9EB5F995BB8B   TEMPLATE\",\"status\":\"ACTIVE\",\"equipmentModelId\":1987,\"latest\":true,\"items\":[{\"position\":1,\"quantity\":1,\"itemType\":\"EQUIPMENT\",\"itemScope\":\"ASSET\",\"name\":\"Role\",\"itemFilter\":{\"type\":\"EQUIPMENT\",\"modelIds\":null,\"equipmentCategories\":[546]},\"defaultName\":\"IP9eb5f995bb8b Role\"}],\"stats\":{\"available\":0,\"assigned\":0,\"complete\":0,\"incomplete\":0,\"total\":0},\"createdBy\":\"vector\",\"createdAt\":\"2026-12-15T14:54:26.720949424Z\"}] \r\nexpected: 400\r\n but was: 200\r\nat KitReceiptApiTest.namesAreNormalizedAndTemplatesRequirePartsAndRoles(KitReceiptApiTest.java:128)",
+      "trace": "org.assertj.core.error.AssertJMultipleFailuresError: \r\nMultiple Failures (1 failure)\r\n-- failure 1 --\r\n[{\"id\":39,\"version\":1,\"name\":\"IP9EB5F995BB8B   TEMPLATE\",\"status\":\"ACTIVE\",\"equipmentModelId\":1987,\"latest\":true,\"items\":[{\"position\":1,\"quantity\":1,\"itemType\":\"EQUIPMENT\",\"itemScope\":\"ASSET\",\"name\":\"Role\",\"itemFilter\":{\"type\":\"EQUIPMENT\",\"modelIds\":null,\"equipmentCategories\":[546]},\"defaultName\":\"IP9eb5f995bb8b Role\"}],\"stats\":{\"available\":0,\"assigned\":0,\"complete\":0,\"incomplete\":0,\"total\":0},\"createdBy\":\"vector\",\"createdAt\":\"2026-12-15T14:54:26.720949424Z\"}] \r\nexpected: 400\r\n but was: 200\r\nat KitReceiptApiTest.namesAreNormalizedAndTemplatesRequirePartsAndRoles(KitReceiptApiTest.java:128)\r\n\tat com.erp.tests.functional.equipment.KitReceiptApiTest.namesAreNormalizedAndTemplatesRequirePartsAndRoles(KitReceiptApiTest.java:142)\r\n\tat java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)\r\n\tat java.base/java.lang.reflect.Method.invoke(Method.java:580)\r\n\tat org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)\r\n\tat org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:686)\r\n\tat org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)\r\n\tat org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)\r\n\tat org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:992)\r\n\tat org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)\r\n\tat org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)\r\n\tat org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)\r\n\tat java.base/java.util.ArrayList.forEach(ArrayList.java:1596)\r\n\tat org.testng.TestRunner.privateRun(TestRunner.java:739)\r\n\tat org.testng.TestRunner.run(TestRunner.java:614)\r\n\tat org.testng.SuiteRunner.runTest(SuiteRunner.java:421)\r\n\tat org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)\r\n\tat org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)\r\n\tat org.testng.SuiteRunner.run(SuiteRunner.java:312)\r\n\tat org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)\r\n\tat org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)\r\n\tat org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)\r\n\tat org.testng.TestNG.runSuitesLocally(TestNG.java:1208)\r\n\tat org.testng.TestNG.runSuites(TestNG.java:1112)\r\n\tat org.testng.TestNG.run(TestNG.java:1079)\r\n\tat org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:155)\r\n\tat org.apache.maven.surefire.testng.TestNGDirectoryTestSuite.executeMulti(TestNGDirectoryTestSuite.java:169)\r\n\tat org.apache.maven.surefire.testng.TestNGDirectoryTestSuite.execute(TestNGDirectoryTestSuite.java:88)\r\n\tat org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:137)\r\n\tat org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)\r\n\tat org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)\r\n\tat org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)\r\n\tat org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)\r\n",
+      "evidence": [
+        {
+          "label": "KIT_SPECIFICATION_CREATE_VERSION",
+          "path": "kit-receipt-r5/842bcb14-090b-4bf0-b753-ab8bfa83d890-attachment.md"
+        },
+        {
+          "label": "KIT_SPECIFICATION_VERSION",
+          "path": "kit-receipt-r5/553db530-6e0c-4e10-8902-25dab0427ed1-attachment.md"
+        },
+        {
+          "label": "KIT_SPECIFICATION_CREATE_VERSION",
+          "path": "kit-receipt-r5/b1760960-6ae6-44c5-a508-4c374e463f19-attachment.md"
+        },
+        {
+          "label": "KIT_SPECIFICATION_CREATE_VERSION",
+          "path": "kit-receipt-r5/25aa9db9-68fe-40b4-a607-ead4518a0742-attachment.md"
+        },
+        {
+          "label": "KIT_SPECIFICATION_CREATE_VERSION",
+          "path": "kit-receipt-r5/6875aa36-08b4-4ede-8d6e-6f30ad44f8ea-attachment.md"
+        },
+        {
+          "label": "Kit receipt request",
+          "path": "kit-receipt-r5/7470a906-2c3d-40fc-93bf-4dd17b660fa4-attachment.md"
+        },
+        {
+          "label": "Kit receipt response 400",
+          "path": "kit-receipt-r5/36986232-cc68-46ea-9036-629c55ae4d6b-attachment.md"
+        },
+        {
+          "label": "KIT_SPECIFICATION_VERSION",
+          "path": "kit-receipt-r5/f64255c9-bd29-4caf-95cc-7089ebfce31e-attachment.md"
+        },
+        {
+          "label": "KIT_SPECIFICATION_CREATE_VERSION",
+          "path": "kit-receipt-r5/e38b75b3-30dc-4aed-899a-d98033bafb66-attachment.md"
+        },
+        {
+          "label": "Kit receipt request",
+          "path": "kit-receipt-r5/a797344d-9d20-4227-a551-a93290e4bf2f-attachment.md"
+        },
+        {
+          "label": "Kit receipt response 400",
+          "path": "kit-receipt-r5/39d14cdd-a6be-42fe-86ce-850604f3666d-attachment.md"
+        },
+        {
+          "label": "EQUIPMENT_GET_BY_ID",
+          "path": "kit-receipt-r5/06c22e82-e575-42fe-99fa-142d17697464-attachment.md"
+        },
+        {
+          "label": "EQUIPMENT_GET_BY_ID",
+          "path": "kit-receipt-r5/9bd3d63e-05e6-4ecb-85e7-ca4b486c25ec-attachment.md"
+        },
+        {
+          "label": "KIT_SPECIFICATION_ARCHIVE",
+          "path": "kit-receipt-r5/b1b07b57-f1b8-43ad-b0b7-917cdd242560-attachment.md"
+        },
+        {
+          "label": "KIT_SPECIFICATION_ARCHIVE",
+          "path": "kit-receipt-r5/13847806-b03e-43f3-b4ac-f52991965b40-attachment.md"
+        },
+        {
+          "label": "Supplier flow cleanup",
+          "path": "kit-receipt-r5/a23159cb-3b5c-4c78-911a-0ed033b7433b-attachment.md"
+        },
+        {
+          "label": "Cleanup resource 18245",
+          "path": "kit-receipt-r5/155a60e0-a463-43a3-9d88-003b4918a7f9-attachment.md"
+        },
+        {
+          "label": "Cleanup resource 18246",
+          "path": "kit-receipt-r5/3f4b1606-dcd0-44fc-a9c7-4ae77d22e108-attachment.md"
+        },
+        {
+          "label": "Cleanup storage 16955",
+          "path": "kit-receipt-r5/642542a5-8078-4ff2-8b8c-2a9fa8688a2d-attachment.md"
+        },
+        {
+          "label": "Cleanup storage 16956",
+          "path": "kit-receipt-r5/4a55c1fb-e034-4ac0-8def-41cbff7258a5-attachment.md"
+        },
+        {
+          "label": "Cleanup storage 16957",
+          "path": "kit-receipt-r5/cf468614-db91-4cf0-a9a8-41525a30c751-attachment.md"
+        }
+      ],
+      "afterFixtures": [
+        {
+          "name": "classTeardown",
+          "status": "passed",
+          "error": null
+        },
+        {
+          "name": "testTeardown",
+          "status": "passed",
+          "error": null
+        },
+        {
+          "name": "cleanup",
+          "status": "passed",
+          "error": null
+        }
+      ],
+      "attempt": "kit-receipt-r5"
+    }
+  },
+  "framework": {
+    "ignored": "0",
+    "total": "192",
+    "passed": "192",
+    "failed": "0",
+    "skipped": "0"
+  }
+}

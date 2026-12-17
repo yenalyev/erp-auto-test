@@ -1,0 +1,60 @@
+{
+  "endpoint": "http://tcm.local",
+  "run": {
+    "id": 489,
+    "name": "AUTO Історія операцій точки — dev — fp-history-dev-20261207-r3-card",
+    "status": "COMPLETED",
+    "environment": "dev",
+    "version": null,
+    "assignee": "autotest",
+    "testPlanId": 111,
+    "testPlanName": "AUTO TP REQ-CREW-STOCK",
+    "startedAt": "2026-12-07T08:00:11.489581",
+    "completedAt": "2026-12-07T08:00:11.634364",
+    "createdAt": "2026-12-07T08:00:11.489732",
+    "items": [
+      {
+        "id": 21041,
+        "testId": "TC-UI-FLY-POINTS-005",
+        "title": "Картка точки відкриває її дані",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-UI-FLY-POINTS-005",
+        "executedAt": "2026-12-07T09:58:32"
+      },
+      {
+        "id": 21042,
+        "testId": "TC-UI-FLY-POINTS-006",
+        "title": "Таблиця залишків вибраної точки після переходу з історії",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-UI-FLY-POINTS-006",
+        "executedAt": "2026-12-07T09:58:35"
+      }
+    ]
+  },
+  "importResponse": {
+    "runId": 489,
+    "matched": 2,
+    "created": 2,
+    "updated": 0,
+    "skippedManual": 0,
+    "skippedOutOfScope": 0,
+    "unmatched": [],
+    "outOfScope": []
+  },
+  "caseStatuses": [
+    {
+      "testId": "TC-UI-FLY-POINTS-005",
+      "executionStatus": "PASS"
+    },
+    {
+      "testId": "TC-UI-FLY-POINTS-006",
+      "executionStatus": "PASS"
+    }
+  ]
+}

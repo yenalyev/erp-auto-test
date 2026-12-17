@@ -1,0 +1,174 @@
+{
+  "uuid": "5a3e2ec6-92b8-4796-a716-bb78f533f7b6",
+  "historyId": "95c1f8264be2231e705cb4db320eb3f2",
+  "fullName": "com.erp.tests.ui.DefectAttachmentsUiTest.editCountsStoredFilesTowardCapacity",
+  "labels": [
+    {
+      "name": "package",
+      "value": "com.erp.tests.ui.DefectAttachmentsUiTest"
+    },
+    {
+      "name": "testClass",
+      "value": "com.erp.tests.ui.DefectAttachmentsUiTest"
+    },
+    {
+      "name": "testMethod",
+      "value": "editCountsStoredFilesTowardCapacity"
+    },
+    {
+      "name": "parentSuite",
+      "value": "Defect attachments"
+    },
+    {
+      "name": "suite",
+      "value": "Attachment UI"
+    },
+    {
+      "name": "subSuite",
+      "value": "com.erp.tests.ui.DefectAttachmentsUiTest"
+    },
+    {
+      "name": "host",
+      "value": "Laptop"
+    },
+    {
+      "name": "thread",
+      "value": "8992@Laptop.main(3)"
+    },
+    {
+      "name": "framework",
+      "value": "testng"
+    },
+    {
+      "name": "language",
+      "value": "java"
+    },
+    {
+      "name": "feature",
+      "value": "REQ-DEF-ATT: Multiple attachments UI"
+    },
+    {
+      "name": "epic",
+      "value": "Defects"
+    },
+    {
+      "name": "testCaseId",
+      "value": "TC-DEF-ATT-UI-12"
+    }
+  ],
+  "links": [
+    {
+      "name": "TestCase",
+      "url": "TC-DEF-ATT-UI-12",
+      "type": "tms"
+    },
+    {
+      "name": "Редагування запису браку 792",
+      "url": "https://dev.cukerochka.sbs/defects/update/792"
+    }
+  ],
+  "name": "[TC-DEF-ATT-UI-12] editCountsStoredFilesTowardCapacity",
+  "status": "failed",
+  "statusDetails": {
+    "known": false,
+    "muted": false,
+    "flaky": false,
+    "message": "\r\nMultiple Failures (2 failures)\r\n-- failure 1 --\r\nExpecting value to be true but was false\r\nat DefectAttachmentsUiTest.lambda$editCountsStoredFilesTowardCapacity$0(DefectAttachmentsUiTest.java:212)\r\n-- failure 2 --\r\nExpecting actual:\r\n  \"Цукерочка\nToggle Sidebar\nDEV\nРобочий простір\ndef-att-0dfdb670-loc_1797336676051_T3\nВиробництво\nПроєктне виробництво\nВидати/Отримати\nЛогістика\nМої заявки на транспорт\nЗаявки на транспорт\nВідстеження ресурсів\nЗамовлення\nЗалишки\nМайно\nПерсонал\nІнвентаризація\nБрак\nСписання\nІсторія операцій\nМої посилки\nПосилки до отримання\nВиробничі плани\nЕкспорт даних\nАналітика\nПланування\nОблік МО\nАрсенал\nДокументарний облік\nСловники\nТехкарти\nЛокації/Організми\nРесурси\nСловники Файти\n3148\nДоступ\ndef-att-0dfdb670-loc_1797336676051_T3\nMax dfdsfdsfs\nРедагування запису браку\nРЕСУРС\nТИП БРАКУ\nСклад\nВиробництво\nПереміщення\nПереміщення з підрозділів\nСклад\nДАТА БРАКУ\nКІЛЬКІСТЬ\n\nЗалишок на складі: 97 шт\n\nОПИС\nЗБЕРЕЖЕНІ ВКЛАДЕННЯ\n???-0.pdf\n???-1.pdf\n???-2.pdf\n???-3.pdf\n???-4.pdf\nДокументи\nДодати файли\nабо перетягніть\nРазом: 0 МБ з 50 МБ\nСкасувати\nЗберегти зміни\"\r\nto contain:\r\n  \"Файлів: 5 з 5\" \r\nat DefectAttachmentsUiTest.lambda$editCountsStoredFilesTowardCapacity$0(DefectAttachmentsUiTest.java:213)",
+    "trace": "org.assertj.core.error.AssertJMultipleFailuresError: \r\nMultiple Failures (2 failures)\r\n-- failure 1 --\r\nExpecting value to be true but was false\r\nat DefectAttachmentsUiTest.lambda$editCountsStoredFilesTowardCapacity$0(DefectAttachmentsUiTest.java:212)\r\n-- failure 2 --\r\nExpecting actual:\r\n  \"Цукерочка\nToggle Sidebar\nDEV\nРобочий простір\ndef-att-0dfdb670-loc_1797336676051_T3\nВиробництво\nПроєктне виробництво\nВидати/Отримати\nЛогістика\nМої заявки на транспорт\nЗаявки на транспорт\nВідстеження ресурсів\nЗамовлення\nЗалишки\nМайно\nПерсонал\nІнвентаризація\nБрак\nСписання\nІсторія операцій\nМої посилки\nПосилки до отримання\nВиробничі плани\nЕкспорт даних\nАналітика\nПланування\nОблік МО\nАрсенал\nДокументарний облік\nСловники\nТехкарти\nЛокації/Організми\nРесурси\nСловники Файти\n3148\nДоступ\ndef-att-0dfdb670-loc_1797336676051_T3\nMax dfdsfdsfs\nРедагування запису браку\nРЕСУРС\nТИП БРАКУ\nСклад\nВиробництво\nПереміщення\nПереміщення з підрозділів\nСклад\nДАТА БРАКУ\nКІЛЬКІСТЬ\n\nЗалишок на складі: 97 шт\n\nОПИС\nЗБЕРЕЖЕНІ ВКЛАДЕННЯ\n???-0.pdf\n???-1.pdf\n???-2.pdf\n???-3.pdf\n???-4.pdf\nДокументи\nДодати файли\nабо перетягніть\nРазом: 0 МБ з 50 МБ\nСкасувати\nЗберегти зміни\"\r\nto contain:\r\n  \"Файлів: 5 з 5\" \r\nat DefectAttachmentsUiTest.lambda$editCountsStoredFilesTowardCapacity$0(DefectAttachmentsUiTest.java:213)\r\n\tat com.erp.tests.ui.DefectAttachmentsUiTest.editCountsStoredFilesTowardCapacity(DefectAttachmentsUiTest.java:211)\r\n\tat java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)\r\n\tat java.base/java.lang.reflect.Method.invoke(Method.java:565)\r\n\tat org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)\r\n\tat org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:686)\r\n\tat org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)\r\n\tat org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)\r\n\tat org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:992)\r\n\tat org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)\r\n\tat org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)\r\n\tat org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)\r\n\tat java.base/java.util.ArrayList.forEach(ArrayList.java:1604)\r\n\tat org.testng.TestRunner.privateRun(TestRunner.java:739)\r\n\tat org.testng.TestRunner.run(TestRunner.java:614)\r\n\tat org.testng.SuiteRunner.runTest(SuiteRunner.java:421)\r\n\tat org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)\r\n\tat org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)\r\n\tat org.testng.SuiteRunner.run(SuiteRunner.java:312)\r\n\tat org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)\r\n\tat org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)\r\n\tat org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)\r\n\tat org.testng.TestNG.runSuitesLocally(TestNG.java:1208)\r\n\tat org.testng.TestNG.runSuites(TestNG.java:1112)\r\n\tat org.testng.TestNG.run(TestNG.java:1079)\r\n\tat org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:308)\r\n\tat org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:71)\r\n\tat org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:113)\r\n\tat org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)\r\n\tat org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)\r\n\tat org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)\r\n\tat org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)\r\n"
+  },
+  "stage": "finished",
+  "steps": [
+    {
+      "name": "Multipart request + повторне читання створеного браку",
+      "status": "passed",
+      "stage": "finished",
+      "steps": [
+        {
+          "name": "API: save defect null with ordered attachments as ADMIN",
+          "status": "passed",
+          "stage": "finished",
+          "steps": [],
+          "attachments": [
+            {
+              "name": "HTTP Request",
+              "source": "2463774e-1062-4e89-be51-19ee142669c8-attachment.txt.md",
+              "type": "text/plain"
+            },
+            {
+              "name": "HTTP Response",
+              "source": "54314d06-743a-48d3-bb94-16a6fb5b6340-attachment.txt.md",
+              "type": "text/plain"
+            }
+          ],
+          "parameters": [
+            {
+              "name": "defectId",
+              "value": "null"
+            },
+            {
+              "name": "request",
+              "value": "DefectRequest(date=2026-12-15, storageId=16695, resourceId=18122, description=def-att-0dfdb670, amount=1.0, type=STORAGE, relocationId=null, productionProcessId=null, isProduced=false, defectBatches=null)"
+            },
+            {
+              "name": "role",
+              "value": "ADMIN"
+            },
+            {
+              "name": "files",
+              "value": "[UploadFile[name=акт-0.pdf, mimeType=application/pdf, bytes=[B@6807aa0e], UploadFile[name=акт-1.pdf, mimeType=application/pdf, bytes=[B@2fd4527e], UploadFile[name=акт-2.pdf, mimeType=application/pdf, bytes=[B@692b7633], UploadFile[name=акт-3.pdf, mimeType=application/pdf, bytes=[B@4ae20b89], UploadFile[name=акт-4.pdf, mimeType=application/pdf, bytes=[B@1fe09f01]]"
+            }
+          ],
+          "start": 1797336702443,
+          "stop": 1797336702987
+        }
+      ],
+      "attachments": [],
+      "parameters": [
+        {
+          "name": "id",
+          "value": "null"
+        },
+        {
+          "name": "request",
+          "value": "DefectRequest(date=2026-12-15, storageId=16695, resourceId=18122, description=def-att-0dfdb670, amount=1.0, type=STORAGE, relocationId=null, productionProcessId=null, isProduced=false, defectBatches=null)"
+        },
+        {
+          "name": "files",
+          "value": "[UploadFile[name=акт-0.pdf, mimeType=application/pdf, bytes=[B@6807aa0e], UploadFile[name=акт-1.pdf, mimeType=application/pdf, bytes=[B@2fd4527e], UploadFile[name=акт-2.pdf, mimeType=application/pdf, bytes=[B@692b7633], UploadFile[name=акт-3.pdf, mimeType=application/pdf, bytes=[B@4ae20b89], UploadFile[name=акт-4.pdf, mimeType=application/pdf, bytes=[B@1fe09f01]]"
+        }
+      ],
+      "start": 1797336702443,
+      "stop": 1797336703002
+    },
+    {
+      "name": "Перехід: Редагування запису браку 792",
+      "status": "passed",
+      "stage": "finished",
+      "steps": [],
+      "attachments": [],
+      "parameters": [],
+      "start": 1797336703019,
+      "stop": 1797336703461
+    }
+  ],
+  "attachments": [
+    {
+      "name": "TC-DEF-ATT-UI-12 — five stored files",
+      "source": "c6bb2b6e-cd3f-4026-8b53-4abf756b29ac-attachment.png",
+      "type": "image/png"
+    },
+    {
+      "name": "TC-DEF-ATT-UI-12 - failure",
+      "source": "0f3767f3-72c8-4714-b225-932c49ec85e6-attachment.png",
+      "type": "image/png"
+    }
+  ],
+  "parameters": [
+    {
+      "name": "URL",
+      "value": "https://dev.cukerochka.sbs/defects/update/792"
+    }
+  ],
+  "start": 1797336702442,
+  "stop": 1797336705326
+}

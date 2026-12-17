@@ -1,0 +1,416 @@
+[
+  {
+    "id": 27232,
+    "version": 0,
+    "type": "RESOURCE",
+    "state": "AUTO_FINISHED",
+    "description": "erp-auto-test external receive",
+    "invoiceNumber": "INV-REL-232f4c64-ce92-4502-b9dc-c1d56a320887",
+    "items": [
+      {
+        "resource": {
+          "active": true,
+          "assetCategory": "REGULAR",
+          "category": null,
+          "id": 6520,
+          "imagePath": null,
+          "name": null,
+          "nonSeries": false,
+          "notes": null,
+          "properties": null,
+          "resourceFaitaAlias": null,
+          "unit": null,
+          "updatedAt": null
+        },
+        "amount": 100.0,
+        "batches": [
+          {
+            "id": 50471,
+            "amount": 100.0,
+            "batchUuid": "3d0d9127-eb2e-4f83-9d19-99fd865ef53d",
+            "batchNumber": "rel-batch-9d0c84ae-a6b3-4ae8-8ca3-73c14e302566",
+            "isProduced": false,
+            "paidAmount": null,
+            "accResourceId": null
+          }
+        ]
+      }
+    ],
+    "equipmentItems": [],
+    "sender": {
+      "id": 2360,
+      "name": " ПП \"Українська підшипникова компанія\"",
+      "kind": "LOCATION",
+      "features": [
+        "RELOCATIONS"
+      ],
+      "parentId": null
+    },
+    "recipient": {
+      "id": 6343,
+      "name": "nsp-transfer-ea80b148-8fee-4488-b8e2-0e5c73bbd06d-a--loc_1793263972203_T1",
+      "kind": "LOCATION",
+      "features": [
+        "RELOCATIONS",
+        "PRODUCE"
+      ],
+      "parentId": null
+    },
+    "orderId": null,
+    "parcelId": null,
+    "relocationTaskId": null,
+    "relocationTaskOrderId": null,
+    "date": "2026-10-29",
+    "receivedAt": "2026-10-29T06:52:58.936437324Z",
+    "canGenerateInvoice": false,
+    "hasExternalInvoicePhoto": false,
+    "isPaidByCash": null,
+    "paidAmount": null,
+    "sendingPersonName": null,
+    "sendingPersonRank": null,
+    "receivingPersonName": null,
+    "receivingPersonRank": null,
+    "sendName": null,
+    "receiveName": null,
+    "files": [],
+    "createdAt": "2026-10-29T08:52:58.936630435Z",
+    "updatedAt": "2026-10-29T08:52:58.936630435Z"
+  },
+  {
+    "id": 6345,
+    "name": "nsp-transfer-ea80b148-8fee-4488-b8e2-0e5c73bbd06d-control--loc_1793263974350_T1",
+    "alias": null,
+    "items": [],
+    "parent": null,
+    "kind": "LOCATION",
+    "features": [
+      "RELOCATIONS",
+      "PRODUCE"
+    ],
+    "milUnitType": null,
+    "milUnitNumber": null,
+    "relation": "INTERNAL",
+    "active": true,
+    "identifierNumber": null,
+    "accessMode": "FULL_ACCESS",
+    "nameForInvoices": null
+  },
+  {
+    "id": 6343,
+    "name": "nsp-transfer-ea80b148-8fee-4488-b8e2-0e5c73bbd06d-a--loc_1793263972203_T1",
+    "alias": null,
+    "items": [],
+    "parent": null,
+    "kind": "LOCATION",
+    "features": [
+      "RELOCATIONS",
+      "PRODUCE"
+    ],
+    "milUnitType": null,
+    "milUnitNumber": null,
+    "relation": "INTERNAL",
+    "active": true,
+    "identifierNumber": null,
+    "accessMode": "FULL_ACCESS",
+    "nameForInvoices": null
+  },
+  {
+    "active": true,
+    "assetCategory": "REGULAR",
+    "category": {
+      "id": 1,
+      "name": "Ресурс"
+    },
+    "id": 6520,
+    "imagePath": null,
+    "name": "nsp-transfer-ea80b148-8fee-4488-b8e2-0e5c73bbd06d-raw-_1793263976290_T1",
+    "nonSeries": false,
+    "notes": null,
+    "properties": [],
+    "resourceFaitaAlias": null,
+    "unit": {
+      "id": 1,
+      "name": "штуки",
+      "shortName": "шт",
+      "active": true
+    },
+    "updatedAt": "2026-10-29T08:52:57.235968343Z"
+  },
+  {
+    "id": 27233,
+    "version": 0,
+    "type": "RESOURCE",
+    "state": "CREATED",
+    "description": "erp-auto-test send with batch",
+    "invoiceNumber": null,
+    "items": [
+      {
+        "resource": {
+          "active": true,
+          "assetCategory": "REGULAR",
+          "category": {
+            "id": 1,
+            "name": "Ресурс"
+          },
+          "id": 6521,
+          "imagePath": null,
+          "name": "nsp-transfer-ea80b148-8fee-4488-b8e2-0e5c73bbd06d-product",
+          "nonSeries": true,
+          "notes": null,
+          "properties": null,
+          "resourceFaitaAlias": null,
+          "unit": {
+            "id": 1,
+            "name": "штуки",
+            "shortName": "шт",
+            "active": true
+          },
+          "updatedAt": null
+        },
+        "amount": 2.0,
+        "batches": [
+          {
+            "id": 50472,
+            "amount": 2.0,
+            "batchUuid": "29807b41-00a0-45e8-91b0-d20e45038a42",
+            "batchNumber": "29.10.2026-6521-1",
+            "isProduced": true,
+            "paidAmount": null,
+            "accResourceId": null
+          }
+        ]
+      }
+    ],
+    "equipmentItems": [],
+    "sender": {
+      "id": 6343,
+      "name": "nsp-transfer-ea80b148-8fee-4488-b8e2-0e5c73bbd06d-a--loc_1793263972203_T1",
+      "kind": "LOCATION",
+      "features": [
+        "RELOCATIONS",
+        "PRODUCE"
+      ],
+      "parentId": null
+    },
+    "recipient": {
+      "id": 6344,
+      "name": "nsp-transfer-ea80b148-8fee-4488-b8e2-0e5c73bbd06d-b--loc_1793263972774_T1",
+      "kind": "LOCATION",
+      "features": [
+        "RELOCATIONS",
+        "PRODUCE"
+      ],
+      "parentId": null
+    },
+    "orderId": null,
+    "parcelId": null,
+    "relocationTaskId": null,
+    "relocationTaskOrderId": null,
+    "date": "2026-10-29",
+    "receivedAt": null,
+    "canGenerateInvoice": true,
+    "hasExternalInvoicePhoto": null,
+    "isPaidByCash": null,
+    "paidAmount": null,
+    "sendingPersonName": null,
+    "sendingPersonRank": null,
+    "receivingPersonName": null,
+    "receivingPersonRank": null,
+    "sendName": null,
+    "receiveName": null,
+    "files": [],
+    "createdAt": "2026-10-29T08:53:00.770836593Z",
+    "updatedAt": "2026-10-29T08:53:00.770836593Z"
+  },
+  {
+    "id": 1181,
+    "start": "2026-10-29",
+    "end": "2026-10-29",
+    "workerQty": 1,
+    "product": "nsp-transfer-ea80b148-8fee-4488-b8e2-0e5c73bbd06d-product",
+    "productResource": {
+      "id": 6521,
+      "name": "nsp-transfer-ea80b148-8fee-4488-b8e2-0e5c73bbd06d-product"
+    },
+    "productUnit": {
+      "id": 1,
+      "name": "штуки",
+      "shortName": "шт",
+      "active": true
+    },
+    "productBatchUuid": "29807b41-00a0-45e8-91b0-d20e45038a42",
+    "productBatchName": "29.10.2026-6521-1",
+    "amount": 10,
+    "description": "nsp-transfer-ea80b148-8fee-4488-b8e2-0e5c73bbd06d",
+    "storage": {
+      "id": 6343,
+      "name": "nsp-transfer-ea80b148-8fee-4488-b8e2-0e5c73bbd06d-a--loc_1793263972203_T1"
+    },
+    "resourceUsageList": [
+      {
+        "id": 3459,
+        "resource": {
+          "id": 6520,
+          "name": "nsp-transfer-ea80b148-8fee-4488-b8e2-0e5c73bbd06d-raw-_1793263976290_T1"
+        },
+        "amount": 2.0,
+        "unit": {
+          "id": 1,
+          "name": "штуки",
+          "shortName": "шт",
+          "active": true
+        },
+        "batchUuid": null,
+        "batchName": null
+      }
+    ]
+  },
+  {
+    "id": 1181,
+    "start": "2026-10-29",
+    "end": "2026-10-29",
+    "workerQty": 1,
+    "product": "nsp-transfer-ea80b148-8fee-4488-b8e2-0e5c73bbd06d-product",
+    "productResource": {
+      "id": 6521,
+      "name": "nsp-transfer-ea80b148-8fee-4488-b8e2-0e5c73bbd06d-product"
+    },
+    "productUnit": {
+      "id": 1,
+      "name": "штуки",
+      "shortName": "шт",
+      "active": true
+    },
+    "productBatchUuid": "29807b41-00a0-45e8-91b0-d20e45038a42",
+    "productBatchName": "29.10.2026-6521-1",
+    "amount": 10.0,
+    "description": "nsp-transfer-ea80b148-8fee-4488-b8e2-0e5c73bbd06d",
+    "storage": {
+      "id": 6343,
+      "name": "nsp-transfer-ea80b148-8fee-4488-b8e2-0e5c73bbd06d-a--loc_1793263972203_T1"
+    },
+    "resourceUsageList": [
+      {
+        "id": 3459,
+        "resource": {
+          "id": 6520,
+          "name": "nsp-transfer-ea80b148-8fee-4488-b8e2-0e5c73bbd06d-raw-_1793263976290_T1"
+        },
+        "amount": 2.0,
+        "unit": {
+          "id": 1,
+          "name": "штуки",
+          "shortName": "шт",
+          "active": true
+        },
+        "batchUuid": null,
+        "batchName": null
+      }
+    ]
+  },
+  {
+    "id": 27233,
+    "version": 1,
+    "type": "RESOURCE",
+    "state": "FINISHED",
+    "description": "erp-auto-test send with batch",
+    "invoiceNumber": null,
+    "items": [
+      {
+        "resource": {
+          "active": true,
+          "assetCategory": "REGULAR",
+          "category": {
+            "id": 1,
+            "name": "Ресурс"
+          },
+          "id": 6521,
+          "imagePath": null,
+          "name": "nsp-transfer-ea80b148-8fee-4488-b8e2-0e5c73bbd06d-product",
+          "nonSeries": true,
+          "notes": null,
+          "properties": null,
+          "resourceFaitaAlias": null,
+          "unit": {
+            "id": 1,
+            "name": "штуки",
+            "shortName": "шт",
+            "active": true
+          },
+          "updatedAt": null
+        },
+        "amount": 2.0,
+        "batches": [
+          {
+            "id": 50472,
+            "amount": 2.0,
+            "batchUuid": "29807b41-00a0-45e8-91b0-d20e45038a42",
+            "batchNumber": "29.10.2026-6521-1",
+            "isProduced": true,
+            "paidAmount": null,
+            "accResourceId": null
+          }
+        ]
+      }
+    ],
+    "equipmentItems": [],
+    "sender": {
+      "id": 6343,
+      "name": "nsp-transfer-ea80b148-8fee-4488-b8e2-0e5c73bbd06d-a--loc_1793263972203_T1",
+      "kind": "LOCATION",
+      "features": [
+        "RELOCATIONS",
+        "PRODUCE"
+      ],
+      "parentId": null
+    },
+    "recipient": {
+      "id": 6344,
+      "name": "nsp-transfer-ea80b148-8fee-4488-b8e2-0e5c73bbd06d-b--loc_1793263972774_T1",
+      "kind": "LOCATION",
+      "features": [
+        "RELOCATIONS",
+        "PRODUCE"
+      ],
+      "parentId": null
+    },
+    "orderId": null,
+    "parcelId": null,
+    "relocationTaskId": null,
+    "relocationTaskOrderId": null,
+    "date": "2026-10-29",
+    "receivedAt": "2026-10-29T06:53:01.443575867Z",
+    "canGenerateInvoice": true,
+    "hasExternalInvoicePhoto": null,
+    "isPaidByCash": null,
+    "paidAmount": null,
+    "sendingPersonName": null,
+    "sendingPersonRank": null,
+    "receivingPersonName": null,
+    "receivingPersonRank": null,
+    "sendName": null,
+    "receiveName": null,
+    "files": [],
+    "createdAt": "2026-10-29T08:53:00.770837Z",
+    "updatedAt": "2026-10-29T08:53:01.458499756Z"
+  },
+  {
+    "id": 6344,
+    "name": "nsp-transfer-ea80b148-8fee-4488-b8e2-0e5c73bbd06d-b--loc_1793263972774_T1",
+    "alias": null,
+    "items": [],
+    "parent": null,
+    "kind": "LOCATION",
+    "features": [
+      "RELOCATIONS",
+      "PRODUCE"
+    ],
+    "milUnitType": null,
+    "milUnitNumber": null,
+    "relation": "INTERNAL",
+    "active": true,
+    "identifierNumber": null,
+    "accessMode": "FULL_ACCESS",
+    "nameForInvoices": null
+  }
+]

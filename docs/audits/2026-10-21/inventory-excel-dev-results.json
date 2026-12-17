@@ -1,0 +1,237 @@
+{
+  "environment": "dev",
+  "suite": "inventory-excel-export",
+  "counts": {
+    "PASS": 9
+  },
+  "configurationFailures": [],
+  "results": [
+    {
+      "testCaseId": "TC-INV-XLSX-UI-002",
+      "method": "InventoryExcelExportUiTest#emptyResultAndZeroToggleExportCurrentState",
+      "status": "PASS",
+      "durationMs": 10647,
+      "executedAt": "2026-10-21T09:42:51",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-INV-XLSX-UI-001",
+      "method": "InventoryExcelExportUiTest#searchChangesAndResetProduceFreshWorkbooks",
+      "status": "PASS",
+      "durationMs": 9488,
+      "executedAt": "2026-10-21T09:43:04",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-INV-XLSX-API-005",
+      "method": "InventoryExcelExportApiTest#emptySearchThenResetDoesNotReusePreviousExport",
+      "status": "PASS",
+      "durationMs": 5586,
+      "executedAt": "2026-10-21T09:40:34",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-INV-XLSX-API-001",
+      "method": "InventoryExcelExportApiTest#explicitLocationsHaveExactRowsAndNumericTotals",
+      "status": "PASS",
+      "durationMs": 1035,
+      "executedAt": "2026-10-21T09:40:42",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-INV-XLSX-API-003",
+      "method": "InventoryExcelExportApiTest#filtersAndTheirIntersectionApplyToBothSheets",
+      "status": "PASS",
+      "durationMs": 6096,
+      "executedAt": "2026-10-21T09:40:46",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-INV-XLSX-API-006",
+      "method": "InventoryExcelExportApiTest#forbiddenLocationRejectsWholeExplicitExport",
+      "status": "PASS",
+      "durationMs": 1138,
+      "executedAt": "2026-10-21T09:40:54",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-WMS-007-026",
+      "method": "InventoryExcelExportApiTest#fractionalStockAndActiveBookingsRemainSeparate",
+      "status": "PASS",
+      "durationMs": 9576,
+      "executedAt": "2026-10-21T09:40:58",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-INV-XLSX-API-002",
+      "method": "InventoryExcelExportApiTest#hierarchyAndExplicitLocationHaveDifferentScopes",
+      "status": "PASS",
+      "durationMs": 2112,
+      "executedAt": "2026-10-21T09:41:10",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-INV-XLSX-API-004",
+      "method": "InventoryExcelExportApiTest#zeroStockToggleCanBeRepeated",
+      "status": "PASS",
+      "durationMs": 2649,
+      "executedAt": "2026-10-21T09:41:14",
+      "errorMessage": null
+    }
+  ],
+  "evidence": [
+    {
+      "test": "[TC-WMS-007-026] fractionalStockAndActiveBookingsRemainSeparate",
+      "name": "Inventory Excel",
+      "path": "bb23edae-8869-4a1e-90e7-7468283c6eea-attachment.xlsx"
+    },
+    {
+      "test": "[TC-INV-XLSX-API-006] forbiddenLocationRejectsWholeExplicitExport",
+      "name": "Inventory Excel",
+      "path": "fc52288c-1698-467f-a01a-a350e1865aaf-attachment.xlsx"
+    },
+    {
+      "test": "[TC-INV-XLSX-API-003] filtersAndTheirIntersectionApplyToBothSheets",
+      "name": "Inventory Excel",
+      "path": "071f5eda-cf2f-4593-8128-9f7499d96fde-attachment.xlsx"
+    },
+    {
+      "test": "[TC-INV-XLSX-API-003] filtersAndTheirIntersectionApplyToBothSheets",
+      "name": "Inventory Excel",
+      "path": "dc72aafc-b018-4c18-9467-b91dd199425c-attachment.xlsx"
+    },
+    {
+      "test": "[TC-INV-XLSX-API-003] filtersAndTheirIntersectionApplyToBothSheets",
+      "name": "Inventory Excel",
+      "path": "9b35fd95-7961-4f47-98c4-9ee6e31a7d6f-attachment.xlsx"
+    },
+    {
+      "test": "[TC-INV-XLSX-API-003] filtersAndTheirIntersectionApplyToBothSheets",
+      "name": "Inventory Excel",
+      "path": "19ff024a-c4f3-41ee-8ec9-38b5cf5846ec-attachment.xlsx"
+    },
+    {
+      "test": "[TC-INV-XLSX-API-003] filtersAndTheirIntersectionApplyToBothSheets",
+      "name": "Inventory Excel",
+      "path": "40d4ff3e-07a7-4af9-9479-f9c5b4f5fb79-attachment.xlsx"
+    },
+    {
+      "test": "[TC-INV-XLSX-API-003] filtersAndTheirIntersectionApplyToBothSheets",
+      "name": "Inventory Excel",
+      "path": "5acdeb51-09e2-4064-961d-f370815e294b-attachment.xlsx"
+    },
+    {
+      "test": "[TC-INV-XLSX-API-003] filtersAndTheirIntersectionApplyToBothSheets",
+      "name": "Inventory Excel",
+      "path": "e4e62150-388d-459c-991f-73d075b80e0d-attachment.xlsx"
+    },
+    {
+      "test": "[TC-INV-XLSX-UI-001] searchChangesAndResetProduceFreshWorkbooks",
+      "name": "TC-INV-XLSX-UI-001 — filtered inventory before export",
+      "path": "5201e824-5f93-4db6-b17c-a0cdf5d26c0d-attachment.png"
+    },
+    {
+      "test": "[TC-INV-XLSX-UI-001] searchChangesAndResetProduceFreshWorkbooks",
+      "name": "UI inventory Excel",
+      "path": "56eeabb1-bb37-4e5f-9376-02672c9edc7c-attachment.xlsx"
+    },
+    {
+      "test": "[TC-INV-XLSX-UI-001] searchChangesAndResetProduceFreshWorkbooks",
+      "name": "UI inventory Excel",
+      "path": "e0ef35d2-2f67-4b02-951c-52fb53096567-attachment.xlsx"
+    },
+    {
+      "test": "[TC-INV-XLSX-UI-001] searchChangesAndResetProduceFreshWorkbooks",
+      "name": "UI inventory Excel",
+      "path": "7698ecf9-e348-4eb9-9c25-a887d1a63ec6-attachment.xlsx"
+    },
+    {
+      "test": "[TC-INV-XLSX-UI-001] searchChangesAndResetProduceFreshWorkbooks",
+      "name": "TC-INV-XLSX-UI-001 - final state",
+      "path": "7407ad0a-7fab-429c-9963-4c4d2173d662-attachment.png"
+    },
+    {
+      "test": "[TC-INV-XLSX-UI-002] emptyResultAndZeroToggleExportCurrentState",
+      "name": "TC-INV-XLSX-UI-002 — empty inventory",
+      "path": "3a7479f2-a424-4073-8b64-ecc578a6d97a-attachment.png"
+    },
+    {
+      "test": "[TC-INV-XLSX-UI-002] emptyResultAndZeroToggleExportCurrentState",
+      "name": "UI inventory Excel",
+      "path": "3e00d2a5-c4b6-41fc-9a19-333280a1fa72-attachment.xlsx"
+    },
+    {
+      "test": "[TC-INV-XLSX-UI-002] emptyResultAndZeroToggleExportCurrentState",
+      "name": "UI inventory Excel",
+      "path": "05257793-1257-489c-904c-c352629ac7cf-attachment.xlsx"
+    },
+    {
+      "test": "[TC-INV-XLSX-UI-002] emptyResultAndZeroToggleExportCurrentState",
+      "name": "UI inventory Excel",
+      "path": "c682f233-a2eb-4265-afaf-897845f10c94-attachment.xlsx"
+    },
+    {
+      "test": "[TC-INV-XLSX-UI-002] emptyResultAndZeroToggleExportCurrentState",
+      "name": "TC-INV-XLSX-UI-002 - final state",
+      "path": "3b445277-1b80-40b0-bd2d-a88bb4faff0c-attachment.png"
+    },
+    {
+      "test": "[TC-INV-XLSX-API-005] emptySearchThenResetDoesNotReusePreviousExport",
+      "name": "Inventory Excel",
+      "path": "c3e4762b-044a-4e87-81e3-389cb0b907a6-attachment.xlsx"
+    },
+    {
+      "test": "[TC-INV-XLSX-API-005] emptySearchThenResetDoesNotReusePreviousExport",
+      "name": "Inventory Excel",
+      "path": "9286141f-496a-427b-b5c5-5c1a60f4543a-attachment.xlsx"
+    },
+    {
+      "test": "[TC-INV-XLSX-API-004] zeroStockToggleCanBeRepeated",
+      "name": "Inventory Excel",
+      "path": "70d1dc88-dddc-43ac-918d-4cc313fba2f8-attachment.xlsx"
+    },
+    {
+      "test": "[TC-INV-XLSX-API-004] zeroStockToggleCanBeRepeated",
+      "name": "Inventory Excel",
+      "path": "6e18c53f-6e05-4bdb-bc01-2f4e1d286382-attachment.xlsx"
+    },
+    {
+      "test": "[TC-INV-XLSX-API-004] zeroStockToggleCanBeRepeated",
+      "name": "Inventory Excel",
+      "path": "d3962e37-211b-4b9c-86a1-83e5cd891fa0-attachment.xlsx"
+    },
+    {
+      "test": "[TC-INV-XLSX-API-004] zeroStockToggleCanBeRepeated",
+      "name": "Inventory Excel",
+      "path": "d19ba885-a47c-4348-a75b-80edee4dd102-attachment.xlsx"
+    },
+    {
+      "test": "[TC-INV-XLSX-API-002] hierarchyAndExplicitLocationHaveDifferentScopes",
+      "name": "Inventory Excel",
+      "path": "ff2fbfa4-8fed-403f-90eb-abe4725f6e61-attachment.xlsx"
+    },
+    {
+      "test": "[TC-INV-XLSX-API-002] hierarchyAndExplicitLocationHaveDifferentScopes",
+      "name": "Inventory Excel",
+      "path": "9515ad1f-93f0-49ec-9d52-f426f6dbd222-attachment.xlsx"
+    },
+    {
+      "test": "[TC-INV-XLSX-API-002] hierarchyAndExplicitLocationHaveDifferentScopes",
+      "name": "Inventory Excel",
+      "path": "b0b619e0-b1bf-40ae-b34f-bf1b08e43f30-attachment.xlsx"
+    },
+    {
+      "test": "[TC-INV-XLSX-API-001] explicitLocationsHaveExactRowsAndNumericTotals",
+      "name": "Inventory Excel",
+      "path": "f9563bd6-95ee-4fd4-8689-e42805a4c4c1-attachment.xlsx"
+    }
+  ],
+  "startedAt": "2026-10-21T09:38:59 EEST",
+  "finishedAt": "2026-10-21T09:43:52 EEST",
+  "framework": {
+    "total": 100,
+    "passed": 100,
+    "failed": 0,
+    "skipped": 0
+  }
+}

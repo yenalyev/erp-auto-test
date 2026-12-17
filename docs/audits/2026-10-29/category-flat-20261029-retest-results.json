@@ -1,0 +1,569 @@
+{
+  "runId": "category-flat-20261029-retest",
+  "tests": [
+    {
+      "method": "productionIsFlat",
+      "status": "PASS",
+      "durationMs": 9597,
+      "startedAt": "2026-10-29T12:23:04 EET",
+      "parameters": [],
+      "testId": "TC-CAT-FLAT-UI-003"
+    },
+    {
+      "method": "productionSelection",
+      "status": "PASS",
+      "durationMs": 8806,
+      "startedAt": "2026-10-29T12:23:14 EET",
+      "parameters": [],
+      "testId": "TC-CAT-FLAT-UI-007"
+    },
+    {
+      "method": "relocationSelection",
+      "status": "PASS",
+      "durationMs": 9606,
+      "startedAt": "2026-10-29T12:23:24 EET",
+      "parameters": [
+        "\n                active\n              "
+      ],
+      "testId": "TC-CAT-FLAT-UI-008"
+    },
+    {
+      "method": "relocationSelection",
+      "status": "PASS",
+      "durationMs": 9553,
+      "startedAt": "2026-10-29T12:23:35 EET",
+      "parameters": [
+        "\n                sent\n              "
+      ],
+      "testId": "TC-CAT-FLAT-UI-008"
+    },
+    {
+      "method": "relocationSelection",
+      "status": "PASS",
+      "durationMs": 9935,
+      "startedAt": "2026-10-29T12:23:46 EET",
+      "parameters": [
+        "\n                received\n              "
+      ],
+      "testId": "TC-CAT-FLAT-UI-008"
+    },
+    {
+      "method": "relocationSelection",
+      "status": "PASS",
+      "durationMs": 7597,
+      "startedAt": "2026-10-29T12:23:57 EET",
+      "parameters": [
+        "\n                lost\n              "
+      ],
+      "testId": "TC-CAT-FLAT-UI-008"
+    },
+    {
+      "method": "relocationsAreFlat",
+      "status": "PASS",
+      "durationMs": 3971,
+      "startedAt": "2026-10-29T12:24:06 EET",
+      "parameters": [
+        "\n                active\n              "
+      ],
+      "testId": "TC-CAT-FLAT-UI-004"
+    },
+    {
+      "method": "relocationsAreFlat",
+      "status": "PASS",
+      "durationMs": 4133,
+      "startedAt": "2026-10-29T12:24:10 EET",
+      "parameters": [
+        "\n                sent\n              "
+      ],
+      "testId": "TC-CAT-FLAT-UI-004"
+    },
+    {
+      "method": "relocationsAreFlat",
+      "status": "PASS",
+      "durationMs": 3984,
+      "startedAt": "2026-10-29T12:24:16 EET",
+      "parameters": [
+        "\n                received\n              "
+      ],
+      "testId": "TC-CAT-FLAT-UI-004"
+    },
+    {
+      "method": "relocationsAreFlat",
+      "status": "PASS",
+      "durationMs": 5240,
+      "startedAt": "2026-10-29T12:24:21 EET",
+      "parameters": [
+        "\n                lost\n              "
+      ],
+      "testId": "TC-CAT-FLAT-UI-004"
+    },
+    {
+      "method": "resourceSelection",
+      "status": "PASS",
+      "durationMs": 11933,
+      "startedAt": "2026-10-29T12:24:27 EET",
+      "parameters": [],
+      "testId": "TC-CAT-FLAT-UI-005"
+    },
+    {
+      "method": "resourcesAreFlat",
+      "status": "PASS",
+      "durationMs": 6778,
+      "startedAt": "2026-10-29T12:24:41 EET",
+      "parameters": [],
+      "testId": "TC-CAT-FLAT-UI-001"
+    },
+    {
+      "method": "techMapSelection",
+      "status": "PASS",
+      "durationMs": 7309,
+      "startedAt": "2026-10-29T12:24:51 EET",
+      "parameters": [],
+      "testId": "TC-CAT-FLAT-UI-006"
+    },
+    {
+      "method": "techMapsAreFlat",
+      "status": "PASS",
+      "durationMs": 3164,
+      "startedAt": "2026-10-29T12:25:00 EET",
+      "parameters": [],
+      "testId": "TC-CAT-FLAT-UI-002"
+    }
+  ],
+  "counts": {
+    "PASS": 14
+  },
+  "configurationFailures": [],
+  "evidence": [
+    {
+      "name": "TC-CAT-FLAT-UI-002 — technological-maps — category hierarchy",
+      "file": "65ea4178-5975-4b0a-bb1b-03b1478f94b9-attachment.png",
+      "result": "[TC-CAT-FLAT-UI-002] techMapsAreFlat"
+    },
+    {
+      "name": "TC-CAT-FLAT-UI-002 - final state",
+      "file": "25b7b672-1ee4-4fca-9f30-388638cead80-attachment.png",
+      "result": "[TC-CAT-FLAT-UI-002] techMapsAreFlat"
+    },
+    {
+      "name": "TC-CAT-FLAT-UI-002 geometry technological-maps",
+      "file": "39bb0250-68b5-4c9f-a5a7-a1954e25490f-attachment.txt",
+      "result": "[TC-CAT-FLAT-UI-002] techMapsAreFlat"
+    },
+    {
+      "name": "TC-CAT-FLAT-UI-008 — relocations:sent — parent selection",
+      "file": "25772629-c418-4025-bae8-c43fe1662d47-attachment.png",
+      "result": "[TC-CAT-FLAT-UI-008] relocationSelection"
+    },
+    {
+      "name": "TC-CAT-FLAT-UI-008 — relocations:sent — child subtree and isolation",
+      "file": "08f54586-6ce4-4c2c-ba53-a3ac53e6f1b1-attachment.png",
+      "result": "[TC-CAT-FLAT-UI-008] relocationSelection"
+    },
+    {
+      "name": "TC-CAT-FLAT-UI-008 - final state",
+      "file": "f48227e0-7d2f-42e5-bd10-3aa79efac9e4-attachment.png",
+      "result": "[TC-CAT-FLAT-UI-008] relocationSelection"
+    },
+    {
+      "name": "Filtered GET relocations:sent",
+      "file": "37bf473e-b0ff-4e5d-aa19-ea8cea8cb9f0-attachment.txt",
+      "result": "[TC-CAT-FLAT-UI-008] relocationSelection"
+    },
+    {
+      "name": "Filtered GET relocations:sent",
+      "file": "da608935-861f-4623-9fa9-1e0b79ca4693-attachment.txt",
+      "result": "[TC-CAT-FLAT-UI-008] relocationSelection"
+    },
+    {
+      "name": "Filtered GET relocations:sent",
+      "file": "b3e44888-6978-4717-82de-f52e26ae9e8e-attachment.txt",
+      "result": "[TC-CAT-FLAT-UI-008] relocationSelection"
+    },
+    {
+      "name": "Filtered GET relocations:sent",
+      "file": "13f69f29-283d-42c2-9b6b-57b6e9e6e8af-attachment.txt",
+      "result": "[TC-CAT-FLAT-UI-008] relocationSelection"
+    },
+    {
+      "name": "Filtered GET relocations:sent",
+      "file": "00368674-8c1d-48be-9f1e-7acff102d73f-attachment.txt",
+      "result": "[TC-CAT-FLAT-UI-008] relocationSelection"
+    },
+    {
+      "name": "Filtered GET relocations:sent",
+      "file": "75cfc186-5011-4b56-9882-4e8db3e0c9d6-attachment.txt",
+      "result": "[TC-CAT-FLAT-UI-008] relocationSelection"
+    },
+    {
+      "name": "TC-CAT-FLAT-UI-003 — production — category hierarchy",
+      "file": "3b7d4635-d9ae-42a6-bf79-7f801aaf9c2a-attachment.png",
+      "result": "[TC-CAT-FLAT-UI-003] productionIsFlat"
+    },
+    {
+      "name": "TC-CAT-FLAT-UI-003 - final state",
+      "file": "83db177d-5b9c-4b86-8799-52b5b21c3351-attachment.png",
+      "result": "[TC-CAT-FLAT-UI-003] productionIsFlat"
+    },
+    {
+      "name": "TC-CAT-FLAT-UI-003 geometry production",
+      "file": "812ded92-bb0c-4742-9ba6-629f1d2371cc-attachment.txt",
+      "result": "[TC-CAT-FLAT-UI-003] productionIsFlat"
+    },
+    {
+      "name": "TC-CAT-FLAT-UI-004 — relocations:lost — category hierarchy",
+      "file": "d329743b-545c-4f16-9cae-e42968932c37-attachment.png",
+      "result": "[TC-CAT-FLAT-UI-004] relocationsAreFlat"
+    },
+    {
+      "name": "TC-CAT-FLAT-UI-004 - final state",
+      "file": "2d5eb941-05a1-4146-b87e-f1bb4411fc7b-attachment.png",
+      "result": "[TC-CAT-FLAT-UI-004] relocationsAreFlat"
+    },
+    {
+      "name": "TC-CAT-FLAT-UI-004 geometry relocations:lost",
+      "file": "cfdbbb5e-fa43-4b81-aec5-f833d66135d9-attachment.txt",
+      "result": "[TC-CAT-FLAT-UI-004] relocationsAreFlat"
+    },
+    {
+      "name": "TC-CAT-FLAT-UI-008 — relocations:received — parent selection",
+      "file": "922da796-1ce3-4112-858d-c058fe29a092-attachment.png",
+      "result": "[TC-CAT-FLAT-UI-008] relocationSelection"
+    },
+    {
+      "name": "TC-CAT-FLAT-UI-008 — relocations:received — child subtree and isolation",
+      "file": "65318db2-9dc3-4699-9bdf-391b29549cad-attachment.png",
+      "result": "[TC-CAT-FLAT-UI-008] relocationSelection"
+    },
+    {
+      "name": "TC-CAT-FLAT-UI-008 - final state",
+      "file": "e6153720-cc17-4f9a-aea5-fed8148fdb1d-attachment.png",
+      "result": "[TC-CAT-FLAT-UI-008] relocationSelection"
+    },
+    {
+      "name": "Filtered GET relocations:received",
+      "file": "c69cb877-91e8-41a9-a3e2-85a9ebf37a86-attachment.txt",
+      "result": "[TC-CAT-FLAT-UI-008] relocationSelection"
+    },
+    {
+      "name": "Filtered GET relocations:received",
+      "file": "e508034a-1aed-4d81-ac43-30cbca5122b7-attachment.txt",
+      "result": "[TC-CAT-FLAT-UI-008] relocationSelection"
+    },
+    {
+      "name": "Filtered GET relocations:received",
+      "file": "ed82f4c7-d4a3-4878-8014-134d642bd308-attachment.txt",
+      "result": "[TC-CAT-FLAT-UI-008] relocationSelection"
+    },
+    {
+      "name": "Filtered GET relocations:received",
+      "file": "2acb0e7e-0790-4544-907a-bc47a621eb0b-attachment.txt",
+      "result": "[TC-CAT-FLAT-UI-008] relocationSelection"
+    },
+    {
+      "name": "Filtered GET relocations:received",
+      "file": "5e6e6bf0-4ec2-4aab-950f-a64fcaffd048-attachment.txt",
+      "result": "[TC-CAT-FLAT-UI-008] relocationSelection"
+    },
+    {
+      "name": "Filtered GET relocations:received",
+      "file": "822e54a2-6519-498f-8f27-00c155e6a630-attachment.txt",
+      "result": "[TC-CAT-FLAT-UI-008] relocationSelection"
+    },
+    {
+      "name": "TC-CAT-FLAT-UI-006 — technological-maps — parent selection",
+      "file": "c6362313-be40-47f4-ad59-b5b065cdaf26-attachment.png",
+      "result": "[TC-CAT-FLAT-UI-006] techMapSelection"
+    },
+    {
+      "name": "TC-CAT-FLAT-UI-006 — technological-maps — child subtree and isolation",
+      "file": "bf05f78e-6705-4d85-8ce8-3a78d662a967-attachment.png",
+      "result": "[TC-CAT-FLAT-UI-006] techMapSelection"
+    },
+    {
+      "name": "TC-CAT-FLAT-UI-006 - final state",
+      "file": "6d249f6d-7fbd-41a7-8293-2505f1dfe9c0-attachment.png",
+      "result": "[TC-CAT-FLAT-UI-006] techMapSelection"
+    },
+    {
+      "name": "Filtered GET technological-maps",
+      "file": "32e79a67-7d29-4d23-842d-1951e5d6e4ee-attachment.txt",
+      "result": "[TC-CAT-FLAT-UI-006] techMapSelection"
+    },
+    {
+      "name": "Filtered GET technological-maps",
+      "file": "fa3cae69-5da1-4ecc-880a-ad336af9fa62-attachment.txt",
+      "result": "[TC-CAT-FLAT-UI-006] techMapSelection"
+    },
+    {
+      "name": "Filtered GET technological-maps",
+      "file": "8d8102aa-e816-47a6-994a-5b6ad084d367-attachment.txt",
+      "result": "[TC-CAT-FLAT-UI-006] techMapSelection"
+    },
+    {
+      "name": "Filtered GET technological-maps",
+      "file": "0681b59c-5783-4d79-b316-67c25979874b-attachment.txt",
+      "result": "[TC-CAT-FLAT-UI-006] techMapSelection"
+    },
+    {
+      "name": "Filtered GET technological-maps",
+      "file": "c1776277-eb3a-4c7d-996e-f77f11a064e2-attachment.txt",
+      "result": "[TC-CAT-FLAT-UI-006] techMapSelection"
+    },
+    {
+      "name": "Filtered GET technological-maps",
+      "file": "676ea041-9667-4dc9-a090-68d77f2108ce-attachment.txt",
+      "result": "[TC-CAT-FLAT-UI-006] techMapSelection"
+    },
+    {
+      "name": "TC-CAT-FLAT-UI-004 — relocations:active — category hierarchy",
+      "file": "1b558b04-8e5b-49ad-ab89-baebaf06e26d-attachment.png",
+      "result": "[TC-CAT-FLAT-UI-004] relocationsAreFlat"
+    },
+    {
+      "name": "TC-CAT-FLAT-UI-004 - final state",
+      "file": "cdb7246d-bda5-41b8-b70f-905af172f757-attachment.png",
+      "result": "[TC-CAT-FLAT-UI-004] relocationsAreFlat"
+    },
+    {
+      "name": "TC-CAT-FLAT-UI-004 geometry relocations:active",
+      "file": "cf027f09-c335-48f3-9cd1-0ffcbe1f67e6-attachment.txt",
+      "result": "[TC-CAT-FLAT-UI-004] relocationsAreFlat"
+    },
+    {
+      "name": "TC-CAT-FLAT-UI-008 — relocations:active — parent selection",
+      "file": "0e455952-e73c-4588-b9aa-8b39fa717734-attachment.png",
+      "result": "[TC-CAT-FLAT-UI-008] relocationSelection"
+    },
+    {
+      "name": "TC-CAT-FLAT-UI-008 — relocations:active — child subtree and isolation",
+      "file": "21e47822-4000-48fb-988f-e7440008ce29-attachment.png",
+      "result": "[TC-CAT-FLAT-UI-008] relocationSelection"
+    },
+    {
+      "name": "TC-CAT-FLAT-UI-008 - final state",
+      "file": "e5276811-ceaf-4fd6-a41e-cf61962c2ead-attachment.png",
+      "result": "[TC-CAT-FLAT-UI-008] relocationSelection"
+    },
+    {
+      "name": "Filtered GET relocations:active",
+      "file": "6c8aacd5-3437-4fe1-97cf-92db46f29e5c-attachment.txt",
+      "result": "[TC-CAT-FLAT-UI-008] relocationSelection"
+    },
+    {
+      "name": "Filtered GET relocations:active",
+      "file": "eb177949-e911-45fa-ab10-acc87a1e5c9d-attachment.txt",
+      "result": "[TC-CAT-FLAT-UI-008] relocationSelection"
+    },
+    {
+      "name": "Filtered GET relocations:active",
+      "file": "f7f890d6-bae0-404f-ad01-fc1936534137-attachment.txt",
+      "result": "[TC-CAT-FLAT-UI-008] relocationSelection"
+    },
+    {
+      "name": "Filtered GET relocations:active",
+      "file": "3cee33af-5367-4fef-a526-16889a44d34a-attachment.txt",
+      "result": "[TC-CAT-FLAT-UI-008] relocationSelection"
+    },
+    {
+      "name": "Filtered GET relocations:active",
+      "file": "99aa2a1a-a971-476c-8b64-5ac139716196-attachment.txt",
+      "result": "[TC-CAT-FLAT-UI-008] relocationSelection"
+    },
+    {
+      "name": "Filtered GET relocations:active",
+      "file": "64b8c8e5-e93d-487b-850f-f59d4876c2c2-attachment.txt",
+      "result": "[TC-CAT-FLAT-UI-008] relocationSelection"
+    },
+    {
+      "name": "TC-CAT-FLAT-UI-001 — resources — category hierarchy",
+      "file": "f5852f3e-c5bc-4857-8d19-867594aa307c-attachment.png",
+      "result": "[TC-CAT-FLAT-UI-001] resourcesAreFlat"
+    },
+    {
+      "name": "TC-CAT-FLAT-UI-001 - final state",
+      "file": "bce530b5-5ab5-496b-a445-b70c155f80e9-attachment.png",
+      "result": "[TC-CAT-FLAT-UI-001] resourcesAreFlat"
+    },
+    {
+      "name": "TC-CAT-FLAT-UI-001 geometry resources",
+      "file": "95915d5e-3971-4177-8bba-d712a3238b55-attachment.txt",
+      "result": "[TC-CAT-FLAT-UI-001] resourcesAreFlat"
+    },
+    {
+      "name": "TC-CAT-FLAT-UI-004 — relocations:sent — category hierarchy",
+      "file": "b7edaac5-80b7-496a-9cb8-ea1436962a34-attachment.png",
+      "result": "[TC-CAT-FLAT-UI-004] relocationsAreFlat"
+    },
+    {
+      "name": "TC-CAT-FLAT-UI-004 - final state",
+      "file": "418e402a-9126-4dad-82f8-e8d30ce4b9d2-attachment.png",
+      "result": "[TC-CAT-FLAT-UI-004] relocationsAreFlat"
+    },
+    {
+      "name": "TC-CAT-FLAT-UI-004 geometry relocations:sent",
+      "file": "6a5453c2-fe94-4fae-86fc-7433eba663e9-attachment.txt",
+      "result": "[TC-CAT-FLAT-UI-004] relocationsAreFlat"
+    },
+    {
+      "name": "Flat category cleanup",
+      "file": "e7ca1308-737a-40a0-ab8f-c4a1cfdfbf9f-attachment.txt",
+      "result": "cleanupCategories"
+    },
+    {
+      "name": "Flat category fixture",
+      "file": "d8fb9b5b-4ac0-4a6c-896a-fda1932b0fd7-attachment.txt",
+      "result": "baseTestClassSetup"
+    },
+    {
+      "name": "TC-CAT-FLAT-UI-004 — relocations:received — category hierarchy",
+      "file": "e21729d3-dd67-4795-94e8-782ae75e453f-attachment.png",
+      "result": "[TC-CAT-FLAT-UI-004] relocationsAreFlat"
+    },
+    {
+      "name": "TC-CAT-FLAT-UI-004 - final state",
+      "file": "78d5da99-01e7-4d4e-9b83-df8b26c8145e-attachment.png",
+      "result": "[TC-CAT-FLAT-UI-004] relocationsAreFlat"
+    },
+    {
+      "name": "TC-CAT-FLAT-UI-004 geometry relocations:received",
+      "file": "1f81eeae-86bc-4e13-baec-f96bd4432714-attachment.txt",
+      "result": "[TC-CAT-FLAT-UI-004] relocationsAreFlat"
+    },
+    {
+      "name": "TC-CAT-FLAT-UI-005 — resources — parent selection",
+      "file": "c433d08e-780d-44fb-bdde-2427b5c5c518-attachment.png",
+      "result": "[TC-CAT-FLAT-UI-005] resourceSelection"
+    },
+    {
+      "name": "TC-CAT-FLAT-UI-005 — resources — child subtree and isolation",
+      "file": "efc640db-fa88-4727-b5f6-ade80f1c77a3-attachment.png",
+      "result": "[TC-CAT-FLAT-UI-005] resourceSelection"
+    },
+    {
+      "name": "TC-CAT-FLAT-UI-005 - final state",
+      "file": "3c039565-32a8-45a5-9bce-7200617047dc-attachment.png",
+      "result": "[TC-CAT-FLAT-UI-005] resourceSelection"
+    },
+    {
+      "name": "Filtered GET resources",
+      "file": "47edbc0a-2176-4eb9-b07d-b5a2f91e76cb-attachment.txt",
+      "result": "[TC-CAT-FLAT-UI-005] resourceSelection"
+    },
+    {
+      "name": "Filtered GET resources",
+      "file": "7ba28c2b-0269-4063-9c0f-5b92f799aa33-attachment.txt",
+      "result": "[TC-CAT-FLAT-UI-005] resourceSelection"
+    },
+    {
+      "name": "Filtered GET resources",
+      "file": "f7af79a2-a73d-4087-a735-2b1df259613e-attachment.txt",
+      "result": "[TC-CAT-FLAT-UI-005] resourceSelection"
+    },
+    {
+      "name": "Filtered GET resources",
+      "file": "d74c62de-6d36-49e5-b913-c30ad928c10b-attachment.txt",
+      "result": "[TC-CAT-FLAT-UI-005] resourceSelection"
+    },
+    {
+      "name": "Filtered GET resources",
+      "file": "21e453cc-4078-4fbb-a7c4-b58733b2616f-attachment.txt",
+      "result": "[TC-CAT-FLAT-UI-005] resourceSelection"
+    },
+    {
+      "name": "Filtered GET resources",
+      "file": "5b7cedd6-daba-42a2-bed3-a4de47df6b01-attachment.txt",
+      "result": "[TC-CAT-FLAT-UI-005] resourceSelection"
+    },
+    {
+      "name": "TC-CAT-FLAT-UI-008 — relocations:lost — parent selection",
+      "file": "ebb2b8a9-6ff2-471a-89bf-ee218261f7a4-attachment.png",
+      "result": "[TC-CAT-FLAT-UI-008] relocationSelection"
+    },
+    {
+      "name": "TC-CAT-FLAT-UI-008 — relocations:lost — child subtree and isolation",
+      "file": "e3898d9f-ecd1-48d6-a421-56c4eec3b6e6-attachment.png",
+      "result": "[TC-CAT-FLAT-UI-008] relocationSelection"
+    },
+    {
+      "name": "TC-CAT-FLAT-UI-008 - final state",
+      "file": "dbfe1997-7847-4e24-86af-fb515016b4f0-attachment.png",
+      "result": "[TC-CAT-FLAT-UI-008] relocationSelection"
+    },
+    {
+      "name": "Filtered GET relocations:lost",
+      "file": "489d3271-667b-43f7-8fad-47c4cbfb23b9-attachment.txt",
+      "result": "[TC-CAT-FLAT-UI-008] relocationSelection"
+    },
+    {
+      "name": "Filtered GET relocations:lost",
+      "file": "3a310fe5-bf96-4c87-a587-06eea9ff0dfc-attachment.txt",
+      "result": "[TC-CAT-FLAT-UI-008] relocationSelection"
+    },
+    {
+      "name": "Filtered GET relocations:lost",
+      "file": "b339f5fb-a873-4743-9590-64b69e9e5c7a-attachment.txt",
+      "result": "[TC-CAT-FLAT-UI-008] relocationSelection"
+    },
+    {
+      "name": "Filtered GET relocations:lost",
+      "file": "5f4a4d12-bcbf-4623-9944-49fcb1c531b3-attachment.txt",
+      "result": "[TC-CAT-FLAT-UI-008] relocationSelection"
+    },
+    {
+      "name": "Filtered GET relocations:lost",
+      "file": "46ae6eaa-e6cd-4622-b1ee-b443bb0bdfef-attachment.txt",
+      "result": "[TC-CAT-FLAT-UI-008] relocationSelection"
+    },
+    {
+      "name": "Filtered GET relocations:lost",
+      "file": "a05493b4-df4c-4e59-bdfe-7886a5004e95-attachment.txt",
+      "result": "[TC-CAT-FLAT-UI-008] relocationSelection"
+    },
+    {
+      "name": "TC-CAT-FLAT-UI-007 — production — parent selection",
+      "file": "7a0beb7b-0037-4b5e-918f-95a04c2493eb-attachment.png",
+      "result": "[TC-CAT-FLAT-UI-007] productionSelection"
+    },
+    {
+      "name": "TC-CAT-FLAT-UI-007 — production — child subtree and isolation",
+      "file": "35a9cbf8-39c0-454a-82c6-ad16227da917-attachment.png",
+      "result": "[TC-CAT-FLAT-UI-007] productionSelection"
+    },
+    {
+      "name": "TC-CAT-FLAT-UI-007 - final state",
+      "file": "f2a68aa3-60a8-4f56-9d9e-f2b776780da3-attachment.png",
+      "result": "[TC-CAT-FLAT-UI-007] productionSelection"
+    },
+    {
+      "name": "Filtered GET production",
+      "file": "3952870f-ec1d-45f7-9519-8084b25597c8-attachment.txt",
+      "result": "[TC-CAT-FLAT-UI-007] productionSelection"
+    },
+    {
+      "name": "Filtered GET production",
+      "file": "fc6b4a05-afee-4590-9e4d-85ba9535ee04-attachment.txt",
+      "result": "[TC-CAT-FLAT-UI-007] productionSelection"
+    },
+    {
+      "name": "Filtered GET production",
+      "file": "9ff4de91-2f1b-479e-8648-0777fab686cb-attachment.txt",
+      "result": "[TC-CAT-FLAT-UI-007] productionSelection"
+    },
+    {
+      "name": "Filtered GET production",
+      "file": "cb18af46-11e3-4c82-ae2f-5e107fb81bc5-attachment.txt",
+      "result": "[TC-CAT-FLAT-UI-007] productionSelection"
+    },
+    {
+      "name": "Filtered GET production",
+      "file": "c5d5d1ed-78c1-439f-8067-64e4e7ed35cd-attachment.txt",
+      "result": "[TC-CAT-FLAT-UI-007] productionSelection"
+    },
+    {
+      "name": "Filtered GET production",
+      "file": "8936b999-bcc7-4219-a649-ac74610cb620-attachment.txt",
+      "result": "[TC-CAT-FLAT-UI-007] productionSelection"
+    }
+  ]
+}

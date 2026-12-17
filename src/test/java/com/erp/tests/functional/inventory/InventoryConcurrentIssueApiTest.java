@@ -14,6 +14,7 @@ import java.math.BigDecimal;
 import java.util.List;
 import java.util.Map;
 
+import static com.erp.models.response.InventoryEventResponse.Type.*;
 import static org.assertj.core.api.Assertions.assertThat;
 
 @Epic("Inventory")
@@ -145,7 +146,7 @@ public class InventoryConcurrentIssueApiTest extends BaseFunctionalTest {
         var process = fixture.currentProcess();
         assertThat(process.getState()).isEqualTo("OPEN");
         assertThat(process.getClosedAt()).isNull();
-        assertThat(process.getCompletedComment()).isNull();
+        assertThat(process.getEvents()).noneMatch(event -> event.type() == COMPLETED);
         assertThat(process.getCompletedBy()).isNull();
         assertThat(process.getDiff() == null || process.getDiff().isNull() || process.getDiff().isEmpty()).isTrue();
     }

@@ -1,0 +1,95 @@
+{
+  "remoteRunId": "inventory-event-history-20261202-inventory-history-r2",
+  "runName": "Історія запиту на інвентаризацію · inventory-history-r2 · 02.12.2026",
+  "suite": "inventory-history-r2",
+  "environment": "dev",
+  "results": [
+    {
+      "testCaseId": "TC-INV-COMMENTS-API-001",
+      "status": "PASS",
+      "durationMs": 10968,
+      "executedAt": "2026-12-02T16:57:22"
+    },
+    {
+      "testCaseId": "TC-INV-COMMENTS-API-002",
+      "status": "PASS",
+      "durationMs": 11510,
+      "executedAt": "2026-12-02T16:57:51"
+    },
+    {
+      "testCaseId": "TC-INV-COMMENTS-API-003",
+      "status": "PASS",
+      "durationMs": 9465,
+      "executedAt": "2026-12-02T16:56:34"
+    },
+    {
+      "testCaseId": "TC-INV-COMMENTS-API-004",
+      "status": "FAIL",
+      "durationMs": 3682,
+      "executedAt": "2026-12-02T16:57:01",
+      "errorMessage": "\r\nExpecting actual:\r\n  [200, 200]\r\nto contain exactly in any order:\r\n  [200, 409]\r\nelements not found:\r\n  [409]\r\nand elements not expected:\r\n  [200]\r\n"
+    },
+    {
+      "testCaseId": "TC-INV-COMMENTS-UI-001",
+      "status": "PASS",
+      "durationMs": 10102,
+      "executedAt": "2026-12-02T16:55:16"
+    },
+    {
+      "testCaseId": "TC-INV-COMMENTS-UI-002",
+      "status": "PASS",
+      "durationMs": 7154,
+      "executedAt": "2026-12-02T16:56:08"
+    },
+    {
+      "testCaseId": "TC-INV-COMMENTS-UI-003",
+      "status": "PASS",
+      "durationMs": 5137,
+      "executedAt": "2026-12-02T16:55:51"
+    },
+    {
+      "testCaseId": "TC-INV-COMMENTS-UI-004",
+      "status": "PASS",
+      "durationMs": 6187,
+      "executedAt": "2026-12-02T16:55:59"
+    },
+    {
+      "testCaseId": "TC-INV-COMMENTS-UI-005",
+      "status": "PASS",
+      "durationMs": 4048,
+      "executedAt": "2026-12-02T16:55:43"
+    },
+    {
+      "testCaseId": "TC-INV-COMMENTS-UI-006",
+      "status": "PASS",
+      "durationMs": 12127,
+      "executedAt": "2026-12-02T16:55:29"
+    },
+    {
+      "testCaseId": "TC-INV-COMMENTS-UI-007",
+      "status": "FAIL",
+      "durationMs": 47568,
+      "executedAt": "2026-12-02T16:59:52",
+      "errorMessage": "Error {\n  message='Timeout 30000ms exceeded.\n  name='TimeoutError\n  stack='TimeoutError: Timeout 30000ms exceeded.\n    at ProgressController.run (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-5647671641864779407\\package\\lib\\server\\progress.js:75:26)\n    at Frame.waitForSelector (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-5647671641864779407\\package\\lib\\server\\frames.js:628:23)\n    at FrameDispatcher.waitForSelector (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-5647671641864779407\\package\\lib\\server\\dispatchers\\frameDispatcher.js:107:103)\n    at FrameDispatcher._handleCommand (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-5647671641864779407\\package\\lib\\server\\dispatchers\\dispatcher.js:94:40)\n    at DispatcherConnection.dispatch (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-5647671641864779407\\package\\lib\\server\\dispatchers\\dispatcher.js:361:39)\n}\nCall log:\n-   - waiting for getByText(Pattern.compile(\"^(Управління запасами|Ресурси та залишки)\")) to be visible\n"
+    },
+    {
+      "testCaseId": "TC-INV-COMMENTS-UI-008",
+      "status": "FAIL",
+      "durationMs": 44858,
+      "executedAt": "2026-12-02T17:01:02",
+      "errorMessage": "Error {\n  message='Timeout 30000ms exceeded.\n  name='TimeoutError\n  stack='TimeoutError: Timeout 30000ms exceeded.\n    at ProgressController.run (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-5647671641864779407\\package\\lib\\server\\progress.js:75:26)\n    at Frame.waitForSelector (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-5647671641864779407\\package\\lib\\server\\frames.js:628:23)\n    at FrameDispatcher.waitForSelector (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-5647671641864779407\\package\\lib\\server\\dispatchers\\frameDispatcher.js:107:103)\n    at FrameDispatcher._handleCommand (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-5647671641864779407\\package\\lib\\server\\dispatchers\\dispatcher.js:94:40)\n    at DispatcherConnection.dispatch (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-5647671641864779407\\package\\lib\\server\\dispatchers\\dispatcher.js:361:39)\n}\nCall log:\n-   - waiting for getByText(Pattern.compile(\"^(Управління запасами|Ресурси та залишки)\")) to be visible\n"
+    },
+    {
+      "testCaseId": "TC-INV-COMMENTS-UI-009",
+      "status": "PASS",
+      "durationMs": 17963,
+      "executedAt": "2026-12-02T16:58:20"
+    },
+    {
+      "testCaseId": "TC-INV-COMMENTS-UI-010",
+      "status": "PASS",
+      "durationMs": 34850,
+      "executedAt": "2026-12-02T16:58:56"
+    }
+  ]
+}

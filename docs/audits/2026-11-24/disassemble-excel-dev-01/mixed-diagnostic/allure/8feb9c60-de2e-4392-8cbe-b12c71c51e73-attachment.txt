@@ -1,0 +1,16 @@
+HTTP/1.1 200 OK
+Cache-Control=no-cache, no-store, max-age=0, must-revalidate
+Content-Length=1877
+Content-Type=application/json
+Date=Tue, 24 Nov 2026 09:15:40 GMT
+Expires=0
+Pragma=no-cache
+Strict-Transport-Security=max-age=31536000 ; includeSubDomains
+Vary=Origin
+Vary=Access-Control-Request-Method
+Vary=Access-Control-Request-Headers
+X-Content-Type-Options=nosniff
+X-Frame-Options=DENY
+X-Xss-Protection=0
+
+{"id":7528,"name":"dis-xlsx-other--loc_1795511702972_T3","alias":null,"items":[{"id":17917,"resource":{"active":true,"assetCategory":"REGULAR","category":{"id":1,"name":"Ресурс"},"id":7404,"imagePath":null,"ingredientOfTechMaps":[{"id":3158,"groupId":"69da0d0c-8062-4168-8af1-fa2816c1e49a","name":"Disassemble-TM-1795511705767"},{"id":3159,"groupId":"afeb052a-eb23-47e7-8340-551edc40b9bb","name":"Disassemble-TM-1795511709184"}],"name":"dis-xlsx-a866afaa-input-_1795511703393_T3","nonSeries":false,"notes":null,"properties":[],"resourceFaitaAlias":null,"unit":{"id":1,"name":"штуки","shortName":"шт","active":true},"updatedAt":"2026-11-24T09:15:03.579988Z"},"amount":0.0,"bookedAmount":null,"weight":0,"alertLimit":null,"version":4},{"id":17918,"resource":{"active":true,"assetCategory":"REGULAR","category":{"id":1,"name":"Ресурс"},"id":7405,"imagePath":null,"name":"dis-xlsx-a866afaa-output-_1795511703820_T3","nonSeries":false,"notes":null,"outputOfTechMaps":[{"id":3158,"groupId":"69da0d0c-8062-4168-8af1-fa2816c1e49a","name":"Disassemble-TM-1795511705767"},{"id":3159,"groupId":"afeb052a-eb23-47e7-8340-551edc40b9bb","name":"Disassemble-TM-1795511709184"},{"id":3160,"groupId":"d3f03898-03da-426d-950a-2b756b6375f4","name":"Disassemble-TM-1795511711189"}],"properties":[],"resourceFaitaAlias":null,"unit":{"id":1,"name":"штуки","shortName":"шт","active":true},"updatedAt":"2026-11-24T09:15:03.991908Z"},"amount":0.00000,"bookedAmount":null,"weight":0,"alertLimit":null,"version":2}],"parent":{"id":7525,"name":"dis-xlsx-parent--loc_1795511698602_T3"},"kind":"LOCATION","features":["PRODUCE","RELOCATIONS","EQUIPMENT"],"milUnitType":null,"milUnitNumber":null,"milInfo":null,"relation":"INTERNAL","active":true,"identifierNumber":null,"accessMode":"FULL_ACCESS","nameForInvoices":null,"updatedAt":"2026-11-24T09:15:03.145516Z","updatedBy":"vector"}

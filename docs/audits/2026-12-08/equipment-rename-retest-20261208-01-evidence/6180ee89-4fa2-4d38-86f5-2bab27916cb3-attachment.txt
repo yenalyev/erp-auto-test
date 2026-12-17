@@ -1,0 +1,16 @@
+HTTP/1.1 200 OK
+Cache-Control=no-cache, no-store, max-age=0, must-revalidate
+Content-Length=574
+Content-Type=application/json
+Date=Tue, 08 Dec 2026 15:29:51 GMT
+Expires=0
+Pragma=no-cache
+Strict-Transport-Security=max-age=31536000 ; includeSubDomains
+Vary=Origin
+Vary=Access-Control-Request-Method
+Vary=Access-Control-Request-Headers
+X-Content-Type-Options=nosniff
+X-Frame-Options=DENY
+X-Xss-Protection=0
+
+[{"id":6677,"userId":"aa67db6b-ab34-4112-91e0-bbac243e972d","username":"autotest-business-unit-owner-ea388da1a6ab","role":{"id":3,"name":"Керівник локації"},"permissionKey":null,"name":"Керівник локації","targetScopeKind":"LOCATION","scopeKind":"LOCATION","storage":{"id":15830,"name":"autotest-primary_test_location-loc_1796743776949_T1"},"storageKinds":null,"storagePath":" Цукрарня","coveredCount":1,"comment":"Automated test fixture","createdBy":"vector","createdAt":"2026-12-08T15:29:51.334772Z","revokedAt":null,"revokedBy":null}]

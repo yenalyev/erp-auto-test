@@ -1,0 +1,5 @@
+# SUPPLIER_INVOICE_GET
+
+```
+{"id":148,"supplier":{"id":16781,"name":"invoice-import-control-loc_1797343024026_T3"},"number":"IPb26b0af0a379-model-reuse","documentDate":"2026-12-15","status":"CANCELLED","comment":null,"services":[{"id":16782,"name":"IPb26b0af0a379-service-loc_1797343029724_T3"}],"lines":[{"id":174,"position":0,"kind":"EQUIPMENT","resourceId":null,"equipmentModelId":1919,"itemName":"IPb26b0af0a379 Прилад Д-120","unit":"шт.","accResourceId":null,"amount":1.00000,"unitPrice":null,"nomenclatureCode":null,"documentUnit":null,"grade":null,"sum":null,"manualSum":null,"matched":0,"matches":[],"units":[]}],"files":[{"id":70,"name":"invoice.png","contentType":"image/png","createdAt":"2026-12-15T13:57:11.887991Z","createdBy":"vector"}],"declared":1.00000,"matched":0,"unit":"шт.","awaitingGoods":false,"closedAt":null,"closedBy":null,"cancelledAt":"2026-12-15T13:57:20.783459Z","cancelledBy":"vector","createdAt":"2026-12-15T13:57:11.880011Z","createdBy":"vector","version":3,"operations":[],"closeBlockedBy":"FORBIDDEN","reopened":false,"sourceReceipt":null,"review":{"ready":false,"attention":[],"incompleteKits":[]}}
+```

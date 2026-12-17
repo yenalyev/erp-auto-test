@@ -1,0 +1,42 @@
+{
+  "runDirectory": "C:\\Users\\gigam\\IdeaProjects\\erp-auto-test\\target\\order-merge-dev-20261126-03",
+  "counts": {
+    "PASS": 1
+  },
+  "invocations": [
+    {
+      "className": "com.erp.tests.ui.OrderMergeTest",
+      "method": "concurrentSameSourcesCreateOneMergedOrder",
+      "status": "PASS",
+      "durationMs": 12989,
+      "executedAt": "2026-11-26T17:16:00 EET",
+      "errorMessage": null,
+      "testCaseId": "TC-ORD-MERGE-API-006"
+    }
+  ],
+  "configurationFailures": [],
+  "cleanup": [
+    {
+      "className": "com.erp.tests.ui.OrderMergeTest",
+      "method": "cleanupMergeOrders",
+      "status": "PASS",
+      "durationMs": 7535,
+      "executedAt": "2026-11-26T17:16:15 EET",
+      "errorMessage": null
+    },
+    {
+      "className": "com.erp.tests.ui.OrderMergeTest",
+      "method": "cleanupMergeContext",
+      "status": "PASS",
+      "durationMs": 20794,
+      "executedAt": "2026-11-26T17:16:22 EET",
+      "errorMessage": null
+    }
+  ],
+  "screenshots": [
+    {
+      "name": "TC-ORD-MERGE-API-006 - final state",
+      "file": "a196b2f4-266a-4a5f-95f6-56553ddddbfe-attachment.png"
+    }
+  ]
+}

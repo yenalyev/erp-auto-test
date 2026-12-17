@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testng-results ignored="0" total="1" passed="1" failed="0" skipped="0">
+  <reporter-output>
+  </reporter-output>
+  <suite started-at="2026-11-26T10:08:51 EET" name="Surefire suite" finished-at="2026-11-26T10:10:20 EET" duration-ms="88934">
+    <groups>
+    </groups>
+    <test started-at="2026-11-26T10:08:51 EET" name="Surefire test" finished-at="2026-11-26T10:10:20 EET" duration-ms="88934">
+      <class name="com.erp.tests.ui.TechMapMultiOutputUiTest">
+        <test-method is-config="true" signature="globalSetup()[pri:0, instance:com.erp.tests.ui.TechMapMultiOutputUiTest@74170687]" started-at="2026-11-26T10:08:21 EET" name="globalSetup" finished-at="2026-11-26T10:08:51 EET" duration-ms="29846" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- globalSetup -->
+        <test-method is-config="true" signature="baseTestClassSetup()[pri:0, instance:com.erp.tests.ui.TechMapMultiOutputUiTest@74170687]" started-at="2026-11-26T10:08:51 EET" name="baseTestClassSetup" finished-at="2026-11-26T10:08:51 EET" duration-ms="161" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- baseTestClassSetup -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.TechMapMultiOutputUiTest@74170687]" started-at="2026-11-26T10:08:52 EET" name="testSetup" finished-at="2026-11-26T10:08:53 EET" duration-ms="1408" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method is-config="true" signature="arrangeOwnResources()[pri:0, instance:com.erp.tests.ui.TechMapMultiOutputUiTest@74170687]" started-at="2026-11-26T10:08:54 EET" name="arrangeOwnResources" finished-at="2026-11-26T10:09:35 EET" duration-ms="41618" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- arrangeOwnResources -->
+        <test-method signature="createDefectForEachOutputInForm()[pri:0, instance:com.erp.tests.ui.TechMapMultiOutputUiTest@74170687]" started-at="2026-11-26T10:09:35 EET" name="createDefectForEachOutputInForm" finished-at="2026-11-26T10:10:07 EET" duration-ms="31316" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- createDefectForEachOutputInForm -->
+        <test-method is-config="true" signature="cleanupOwnArtifacts()[pri:0, instance:com.erp.tests.ui.TechMapMultiOutputUiTest@74170687]" started-at="2026-11-26T10:10:07 EET" name="cleanupOwnArtifacts" finished-at="2026-11-26T10:10:20 EET" duration-ms="13020" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupOwnArtifacts -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.TechMapMultiOutputUiTest@74170687]" started-at="2026-11-26T10:10:20 EET" name="uiTestTeardown" finished-at="2026-11-26T10:10:20 EET" duration-ms="17" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.TechMapMultiOutputUiTest@74170687]" started-at="2026-11-26T10:10:20 EET" name="testTeardown" finished-at="2026-11-26T10:10:20 EET" duration-ms="4" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="classTeardown()[pri:0, instance:com.erp.tests.ui.TechMapMultiOutputUiTest@74170687]" started-at="2026-11-26T10:10:20 EET" name="classTeardown" finished-at="2026-11-26T10:10:20 EET" duration-ms="54" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- classTeardown -->
+        <test-method is-config="true" signature="globalTeardown()[pri:0, instance:com.erp.tests.ui.TechMapMultiOutputUiTest@74170687]" started-at="2026-11-26T10:10:20 EET" name="globalTeardown" finished-at="2026-11-26T10:10:21 EET" duration-ms="1315" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- globalTeardown -->
+      </class> <!-- com.erp.tests.ui.TechMapMultiOutputUiTest -->
+    </test> <!-- Surefire test -->
+  </suite> <!-- Surefire suite -->
+</testng-results>

@@ -1,0 +1,181 @@
+{
+  "payload": {
+    "projectId": 1,
+    "remoteRunId": "equipment-rename-dev-20261207-04-feature",
+    "environment": "dev",
+    "suite": "equipment-terminology",
+    "runName": "Обладнання → Майно — dev — 07.12.2026",
+    "results": [
+      {
+        "testCaseId": "TC-EQU-NAME-API-001",
+        "status": "FAIL",
+        "durationMs": 2036,
+        "executedAt": "2026-12-07T16:10:46",
+        "errorMessage": "\r\nExpecting all elements of:\r\n  [AccessPermissionResponse(key=equipment.read, module=Обладнання, name=Переглядати обладнання, description=Сторінка «Обладнання», scopeKind=LOCATION, baseline=false, roleNames=[Перегляд локації, Керівник локації, Повний доступ, Адміністратор: перегляд, Бухгалтер]),\r\n    AccessPermissionResponse(key=equipment.create, module=Обладнання, name=Додавати обладнання, description=Кнопка «Додати», scopeKind=LOCATION, baseline=false, roleNames=[Керівник локації, Повний доступ]),\r\n    AccessPermissionResponse(key=equipment.update, module=Обладнання, name=Редагувати обладнання, description=Зміна, переміщення та списання обладнання, scopeKind=LOCATION, baseline=false, roleNames=[Керівник локації, Повний доступ]),\r\n    AccessPermissionResponse(key=equipment.service.manage, module=Обладнання, name=Змінювати службу обладнання, description=Зміна або зняття служби будь-якого обладнання, scopeKind=LOCATION, baseline=false, roleNames=[Повний доступ]),\r\n    AccessPermissionResponse(key=equipment.assign, module=Обладнання, name=Закріплювати обладнання, description=Закріплення за співробітником, scopeKind=LOCATION, baseline=false, roleNames=[Керівник локації, Повний доступ]),\r\n    AccessPermissionResponse(key=equipment-category.read, module=Обладнання, name=Категорії обладнання: переглядати, description=Сторінка «Категорії обладнання», scopeKind=GLOBAL, baseline=false, roleNames=[Адміністратор системи, Перегляд локації, Керівник локації, Повний доступ, Адміністратор: перегляд, Бухгалтер]),\r\n    AccessPermissionResponse(key=equipment-category.manage, module=Обладнання, name=Категорії обладнання: редагувати, description=Створення, зміна та видалення категорій, scopeKind=GLOBAL, baseline=false, roleNames=[Адміністратор системи])]\r\nto satisfy given requirements, but these elements did not:\r\n\r\nAccessPermissionResponse(key=equipment.read, module=Обладнання, name=Переглядати обладнання, description=Сторінка «Обладнання», scopeKind=LOCATION, baseline=false, roleNames=[Перегляд локації, Керівник локації, Повний доступ, Адміністратор: перегляд, Бухгалтер])\r\nerror: org.opentest4j.AssertionFailedError: [equipment.read] \r\nexpected: \"Майно\"\r\n but was: \"Обладнання\"\r\n\tat com.erp.tests.functional.equipment.EquipmentTerminologyApiTest.lambda$accessCatalogUsesPropertyNameForEquipmentPermissions$1(EquipmentTerminologyApiTest.java:30)\r\n\tat com.erp.tests.functional.equipment.EquipmentTerminologyApiTest.lambda$accessCatalogUsesPropertyNameForEquipmentPermissions$2(EquipmentTerminologyApiTest.java:29)\r\n\tat io.qameta.allure.Allure.lambda$step$0(Allure.java:113)\r\n\t...(35 remaining lines not displayed - this can be changed with Assertions.setMaxStackTraceElementsDisplayed)\r\n\r\nAccessPermissionResponse(key=equipment.create, module=Обладнання, name=Додавати обладнання, description=Кнопка «Додати», scopeKind=LOCATION, baseline=false, roleNames=[Керівник локації, Повний доступ])\r\nerror: org.opentest4j.AssertionFailedError: [equipment.create] \r\nexpected: \"Майно\"\r\n but was: \"Обладнання\"\r\n\tat com.erp.tests.functional.equipment.EquipmentTerminologyApiTest.lambda$accessCatalogUsesPropertyNameForEquipmentPermissions$1(EquipmentTerminologyApiTest.java:30)\r\n\tat com.erp.tests.functional.equipment.EquipmentTerminologyApiTest.lambda$accessCatalogUsesPropertyNameForEquipmentPermissions$2(EquipmentTerminologyApiTest.java:29)\r\n\tat io.qameta.allure.Allure.lambda$step$0(Allure.\nEvidence: docs/audits/2026-12-07/equipment-rename-dev-20261207-01.md"
+      },
+      {
+        "testCaseId": "TC-EQU-NAME-UI-001",
+        "status": "PASS",
+        "durationMs": 1912,
+        "executedAt": "2026-12-07T16:10:23",
+        "errorMessage": null
+      },
+      {
+        "testCaseId": "TC-EQU-NAME-UI-002",
+        "status": "PASS",
+        "durationMs": 5930,
+        "executedAt": "2026-12-07T16:09:58",
+        "errorMessage": null
+      },
+      {
+        "testCaseId": "TC-EQU-NAME-UI-003",
+        "status": "PASS",
+        "durationMs": 6168,
+        "executedAt": "2026-12-07T16:09:50",
+        "errorMessage": null
+      },
+      {
+        "testCaseId": "TC-EQU-NAME-UI-004",
+        "status": "PASS",
+        "durationMs": 2624,
+        "executedAt": "2026-12-07T16:10:18",
+        "errorMessage": null
+      },
+      {
+        "testCaseId": "TC-EQU-NAME-UI-005",
+        "status": "PASS",
+        "durationMs": 2992,
+        "executedAt": "2026-12-07T16:10:13",
+        "errorMessage": null
+      },
+      {
+        "testCaseId": "TC-EQU-NAME-UI-006",
+        "status": "PASS",
+        "durationMs": 8797,
+        "executedAt": "2026-12-07T16:09:40",
+        "errorMessage": null
+      },
+      {
+        "testCaseId": "TC-EQU-NAME-UI-007",
+        "status": "FAIL",
+        "durationMs": 6546,
+        "executedAt": "2026-12-07T16:10:05",
+        "errorMessage": "[Системний заголовок XLSX] \r\nExpecting ArrayList:\r\n  [\"Дата\",\r\n    \"Обладнання\",\r\n    \"Склад/локація\",\r\n    \"Тип операції\",\r\n    \"Повідомлення\",\r\n    \"Коментар\",\r\n    \"Номер накладної\"]\r\nto contain:\r\n  [\"Майно\"]\r\nbut could not find the following element(s):\r\n  [\"Майно\"]\r\n\nEvidence: docs/audits/2026-12-07/equipment-rename-dev-20261207-01.md"
+      }
+    ],
+    "featureId": 143
+  },
+  "importResponse": {
+    "runId": 197,
+    "matched": 8,
+    "created": 8,
+    "updated": 0,
+    "skippedManual": 0,
+    "skippedOutOfScope": 0,
+    "unmatched": [],
+    "outOfScope": []
+  },
+  "readback": {
+    "id": 197,
+    "name": "AUTO Обладнання → Майно — dev — 07.12.2026",
+    "status": "COMPLETED",
+    "environment": "dev",
+    "version": null,
+    "assignee": "autotest",
+    "testPlanId": 48,
+    "testPlanName": "AUTO TP REQ-EQU-NAME",
+    "startedAt": "2026-12-07T14:17:52.140608",
+    "completedAt": "2026-12-07T14:17:52.43552",
+    "createdAt": "2026-12-07T14:17:52.14117",
+    "items": [
+      {
+        "id": 17259,
+        "testId": "TC-EQU-NAME-API-001",
+        "title": "Назви майна у канонічному каталозі прав",
+        "status": "FAIL",
+        "actualResult": "\r\nExpecting all elements of:\r\n  [AccessPermissionResponse(key=equipment.read, module=Обладнання, name=Переглядати обладнання, description=Сторінка «Обладнання», scopeKind=LOCATION, baseline=false, roleNames=[Перегляд локації, Керівник локації, Повний доступ, Адміністратор: перегляд, Бухгалтер]),\r\n    AccessPermissionResponse(key=equipment.create, module=Обладнання, name=Додавати обладнання, description=Кнопка «Додати», scopeKind=LOCATION, baseline=false, roleNames=[Керівник локації, Повний доступ]),\r\n    AccessPermissionResponse(key=equipment.update, module=Обладнання, name=Редагувати обладнання, description=Зміна, переміщення та списання обладнання, scopeKind=LOCATION, baseline=false, roleNames=[Керівник локації, Повний доступ]),\r\n    AccessPermissionResponse(key=equipment.service.manage, module=Обладнання, name=Змінювати службу обладнання, description=Зміна або зняття служби будь-якого обладнання, scopeKind=LOCATION, baseline=false, roleNames=[Повний доступ]),\r\n    AccessPermissionResponse(key=equipment.assign, module=Обладнання, name=Закріплювати обладнання, description=Закріплення за співробітником, scopeKind=LOCATION, baseline=false, roleNames=[Керівник локації, Повний доступ]),\r\n    AccessPermissionResponse(key=equipment-category.read, module=Обладнання, name=Категорії обладнання: переглядати, description=Сторінка «Категорії обладнання», scopeKind=GLOBAL, baseline=false, roleNames=[Адміністратор системи, Перегляд локації, Керівник локації, Повний доступ, Адміністратор: перегляд, Бухгалтер]),\r\n    AccessPermissionResponse(key=equipment-category.manage, module=Обладнання, name=Категорії обладнання: редагувати, description=Створення, зміна та видалення категорій, scopeKind=GLOBAL, baseline=false, roleNames=[Адміністратор системи])]\r\nto satisfy given requirements, but these elements did not:\r\n\r\nAccessPermissionResponse(key=equipment.read, module=Обладнання, name=Переглядати обладнання, description=Сторінка «Обладнання», scopeKind=LOCATION, baseline=false, roleNames=[Перегляд локації, Керівник локації, Повний доступ, Адміністратор: перегляд, Бухгалтер])\r\nerror: org.opentest4j.AssertionFailedError: [equipment.read] \r\nexpected: \"Майно\"\r\n but was: \"Обладнання\"\r\n\tat com.erp.tests.functional.equipment.EquipmentTerminologyApiTest.lambda$accessCatalogUsesPropertyNameForEquipmentPermissions$1(EquipmentTerminologyApiTest.java:30)\r\n\tat com.erp.tests.functional.equipment.EquipmentTerminologyApiTest.lambda$accessCatalogUsesPropertyNameForEquipmentPermissions$2(EquipmentTerminologyApiTest.java:29)\r\n\tat io.qameta.allure.Allure.lambda$step$0(Allure.java:113)\r\n\t...(35 remaining lines not displayed - this can be changed with Assertions.setMaxStackTraceElementsDisplayed)\r\n\r\nAccessPermissionResponse(key=equipment.create, module=Обладнання, name=Додавати обладнання, description=Кнопка «Додати», scopeKind=LOCATION, baseline=false, roleNames=[Керівник локації, Повний доступ])\r\nerror: org.opentest4j.AssertionFailedError: [equipment.create] \r\nexpected: \"Майно\"\r\n but was: \"Обладнання\"\r\n\tat com.erp.tests.functional.equipment.EquipmentTerminologyApiTest.lambda$accessCatalogUsesPropertyNameForEquipmentPermissions$1(EquipmentTerminologyApiTest.java:30)\r\n\tat com.erp.tests.functional.equipment.EquipmentTerminologyApiTest.lambda$accessCatalogUsesPropertyNameForEquipmentPermissions$2(EquipmentTerminologyApiTest.java:29)\r\n\tat io.qameta.allure.Allure.lambda$step$0(Allure.\nEvidence: docs/audits/2026-12-07/equipment-rename-dev-20261207-01.md",
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-EQU-NAME-API-001",
+        "executedAt": "2026-12-07T16:10:46"
+      },
+      {
+        "id": 17260,
+        "testId": "TC-EQU-NAME-UI-001",
+        "title": "Меню і список Майно",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-EQU-NAME-UI-001",
+        "executedAt": "2026-12-07T16:10:23"
+      },
+      {
+        "id": 17261,
+        "testId": "TC-EQU-NAME-UI-002",
+        "title": "Форма нового майна, підказка і скасування",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-EQU-NAME-UI-002",
+        "executedAt": "2026-12-07T16:09:58"
+      },
+      {
+        "id": 17262,
+        "testId": "TC-EQU-NAME-UI-003",
+        "title": "Вкладка Категорії майна",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-EQU-NAME-UI-003",
+        "executedAt": "2026-12-07T16:09:50"
+      },
+      {
+        "id": 17263,
+        "testId": "TC-EQU-NAME-UI-004",
+        "title": "Майно в довідниках ресурсів",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-EQU-NAME-UI-004",
+        "executedAt": "2026-12-07T16:10:18"
+      },
+      {
+        "id": 17264,
+        "testId": "TC-EQU-NAME-UI-005",
+        "title": "Майно в історії операцій",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-EQU-NAME-UI-005",
+        "executedAt": "2026-12-07T16:10:13"
+      },
+      {
+        "id": 17265,
+        "testId": "TC-EQU-NAME-UI-006",
+        "title": "Назви діалогів закріплення, передавання й повернення",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-EQU-NAME-UI-006",
+        "executedAt": "2026-12-07T16:09:40"
+      },
+      {
+        "id": 17266,
+        "testId": "TC-EQU-NAME-UI-007",
+        "title": "Назва майна у вмісті експорту історії",
+        "status": "FAIL",
+        "actualResult": "[Системний заголовок XLSX] \r\nExpecting ArrayList:\r\n  [\"Дата\",\r\n    \"Обладнання\",\r\n    \"Склад/локація\",\r\n    \"Тип операції\",\r\n    \"Повідомлення\",\r\n    \"Коментар\",\r\n    \"Номер накладної\"]\r\nto contain:\r\n  [\"Майно\"]\r\nbut could not find the following element(s):\r\n  [\"Майно\"]\r\n\nEvidence: docs/audits/2026-12-07/equipment-rename-dev-20261207-01.md",
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-EQU-NAME-UI-007",
+        "executedAt": "2026-12-07T16:10:05"
+      }
+    ]
+  }
+}

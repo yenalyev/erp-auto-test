@@ -1,0 +1,73 @@
+{
+  "baseUrl": "http://localhost:18100",
+  "importResponse": {
+    "runId": 359,
+    "matched": 4,
+    "created": 4,
+    "updated": 0,
+    "skippedManual": 0,
+    "skippedOutOfScope": 0,
+    "unmatched": [],
+    "outOfScope": []
+  },
+  "run": {
+    "id": 359,
+    "name": "AUTO LOCATION P resource history isolation and adjacent regression — dev",
+    "status": "COMPLETED",
+    "environment": "dev",
+    "version": null,
+    "assignee": "autotest",
+    "testPlanId": 53,
+    "testPlanName": "AUTO TP REQ-OPER-HIST-TABS",
+    "startedAt": "2026-10-29T10:11:25.060933",
+    "completedAt": "2026-10-29T10:11:25.691924",
+    "createdAt": "2026-10-29T10:11:25.061134",
+    "items": [
+      {
+        "id": 21859,
+        "testId": "TC-HIST-TABS-UI-019",
+        "title": "SUBTREE на P охоплює A/B без C",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-HIST-TABS-UI-019",
+        "executedAt": "2026-10-29T12:06:41"
+      },
+      {
+        "id": 21860,
+        "testId": "TC-HIST-TABS-UI-020",
+        "title": "LOCATION на P не розкриває дочірні A/B",
+        "status": "FAIL",
+        "actualResult": "Error {\n  message='Protocol error (Network.getResponseBody): No resource with given identifier found\n  name='Error\n  stack='Error: Protocol error (Network.getResponseBody): No resource with given identifier found\n    at C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-10866228110121054392\\package\\lib\\server\\chromium\\crConnection.js:135:16\n    at new Promise (<anonymous>)\n    at CRSession.send (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-10866228110121054392\\package\\lib\\server\\chromium\\crConnection.js:131:12)\n    at Response.getResponseBody [as _getResponseBodyCallback] (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-10866228110121054392\\package\\lib\\server\\chromium\\crNetworkManager.js:354:38)\n    at C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-10866228110121054392\\package\\lib\\server\\network.js:418:21\n    at async ResponseDispatcher.body (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-10866228110121054392\\package\\lib\\server\\dispatchers\\networkDispatchers.js:96:15)\n    at async LongStandingScope._race (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-10866228110121054392\\package\\lib\\utils\\manualPromise.js:96:14)\n}",
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-HIST-TABS-UI-020",
+        "executedAt": "2026-10-29T12:07:04"
+      },
+      {
+        "id": 21861,
+        "testId": "TC-HIST-TABS-UI-021",
+        "title": "Ізоляція дочірніх локацій у Excel-експорті",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-HIST-TABS-UI-021",
+        "executedAt": "2026-10-29T12:07:49"
+      },
+      {
+        "id": 21862,
+        "testId": "TC-HIST-TABS-UI-022",
+        "title": "SUBTREE-експорт батька відповідає історії всіх нащадків",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-HIST-TABS-UI-022",
+        "executedAt": "2026-10-29T12:08:21"
+      }
+    ]
+  },
+  "result": "SUCCESS"
+}

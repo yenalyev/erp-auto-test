@@ -1,0 +1,36 @@
+[
+  {
+    "endpoint": "http://localhost:18100",
+    "featureDbId": 191,
+    "cases": 19,
+    "caseStatuses": {
+      "PASS": 11,
+      "FAIL": 8
+    },
+    "runIds": [
+      425,
+      426,
+      427,
+      428
+    ],
+    "failReasonsAndExecutionTimesVerified": true,
+    "historicalCleanupFailureLabelsVerified": true
+  },
+  {
+    "endpoint": "http://tcm.local",
+    "featureDbId": 195,
+    "cases": 19,
+    "caseStatuses": {
+      "PASS": 11,
+      "FAIL": 8
+    },
+    "runIds": [
+      338,
+      339,
+      340,
+      341
+    ],
+    "failReasonsAndExecutionTimesVerified": true,
+    "historicalCleanupFailureLabelsVerified": true
+  }
+]

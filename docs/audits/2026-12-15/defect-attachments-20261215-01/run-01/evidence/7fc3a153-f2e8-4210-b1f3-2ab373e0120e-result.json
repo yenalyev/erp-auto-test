@@ -1,0 +1,218 @@
+{
+  "uuid": "7fc3a153-f2e8-4210-b1f3-2ab373e0120e",
+  "historyId": "13d67b460cf801b84c36c0b9b7ad3c79",
+  "fullName": "com.erp.tests.functional.defect.DefectAttachmentsApiTest.exactlyFiftyMiBOfFileContentIsAllowed",
+  "labels": [
+    {
+      "name": "package",
+      "value": "com.erp.tests.functional.defect.DefectAttachmentsApiTest"
+    },
+    {
+      "name": "testClass",
+      "value": "com.erp.tests.functional.defect.DefectAttachmentsApiTest"
+    },
+    {
+      "name": "testMethod",
+      "value": "exactlyFiftyMiBOfFileContentIsAllowed"
+    },
+    {
+      "name": "parentSuite",
+      "value": "Defect attachments"
+    },
+    {
+      "name": "suite",
+      "value": "Attachment API"
+    },
+    {
+      "name": "subSuite",
+      "value": "com.erp.tests.functional.defect.DefectAttachmentsApiTest"
+    },
+    {
+      "name": "host",
+      "value": "Laptop"
+    },
+    {
+      "name": "thread",
+      "value": "8992@Laptop.main(3)"
+    },
+    {
+      "name": "framework",
+      "value": "testng"
+    },
+    {
+      "name": "language",
+      "value": "java"
+    },
+    {
+      "name": "feature",
+      "value": "REQ-DEF-ATT: Multiple attachments"
+    },
+    {
+      "name": "epic",
+      "value": "Defects"
+    },
+    {
+      "name": "testCaseId",
+      "value": "TC-DEF-ATT-API-10"
+    }
+  ],
+  "links": [
+    {
+      "name": "TestCase",
+      "url": "TC-DEF-ATT-API-10",
+      "type": "tms"
+    }
+  ],
+  "name": "[TC-DEF-ATT-API-10] exactlyFiftyMiBOfFileContentIsAllowed",
+  "status": "passed",
+  "statusDetails": {
+    "known": false,
+    "muted": false,
+    "flaky": false
+  },
+  "stage": "finished",
+  "steps": [
+    {
+      "name": "Multipart request + повторне читання створеного браку",
+      "status": "passed",
+      "stage": "finished",
+      "steps": [
+        {
+          "name": "API: save defect null with ordered attachments as ADMIN",
+          "status": "passed",
+          "stage": "finished",
+          "steps": [],
+          "attachments": [
+            {
+              "name": "HTTP Request",
+              "source": "810871c3-0aa5-4667-8571-511b12649dd9-attachment.txt.md",
+              "type": "text/plain"
+            },
+            {
+              "name": "HTTP Response",
+              "source": "c532edf1-46bd-4417-9c9c-770fc36ae328-attachment.txt.md",
+              "type": "text/plain"
+            }
+          ],
+          "parameters": [
+            {
+              "name": "defectId",
+              "value": "null"
+            },
+            {
+              "name": "request",
+              "value": "DefectRequest(date=2026-12-15, storageId=16692, resourceId=18121, description=def-att-2f2f18dc, amount=1.0, type=STORAGE, relocationId=null, productionProcessId=null, isProduced=false, defectBatches=null)"
+            },
+            {
+              "name": "role",
+              "value": "ADMIN"
+            },
+            {
+              "name": "files",
+              "value": "[UploadFile[name=exact-limit.pdf, mimeType=application/pdf, bytes=[B@35419399]]"
+            }
+          ],
+          "start": 1797336472805,
+          "stop": 1797336551606
+        }
+      ],
+      "attachments": [],
+      "parameters": [
+        {
+          "name": "id",
+          "value": "null"
+        },
+        {
+          "name": "request",
+          "value": "DefectRequest(date=2026-12-15, storageId=16692, resourceId=18121, description=def-att-2f2f18dc, amount=1.0, type=STORAGE, relocationId=null, productionProcessId=null, isProduced=false, defectBatches=null)"
+        },
+        {
+          "name": "files",
+          "value": "[UploadFile[name=exact-limit.pdf, mimeType=application/pdf, bytes=[B@35419399]]"
+        }
+      ],
+      "start": 1797336472805,
+      "stop": 1797336551637
+    },
+    {
+      "name": "API Request: GET /api/v1/defects/{id}?storageId={storageId} [default] → DefectResponse as ADMIN",
+      "status": "passed",
+      "stage": "finished",
+      "steps": [],
+      "attachments": [
+        {
+          "name": "HTTP Request",
+          "source": "347dc884-72d0-4475-868c-5ed6498c6565-attachment.txt.md",
+          "type": "text/plain"
+        },
+        {
+          "name": "HTTP Response",
+          "source": "aca65760-f64b-4d38-9387-dbc46ebbfe5e-attachment.txt.md",
+          "type": "text/plain"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "endpoint",
+          "value": "GET /api/v1/defects/{id}?storageId={storageId} [default] → DefectResponse"
+        },
+        {
+          "name": "role",
+          "value": "ADMIN"
+        },
+        {
+          "name": "requestBody",
+          "value": "null"
+        },
+        {
+          "name": "pathParams",
+          "value": "[784, 16692]"
+        }
+      ],
+      "start": 1797336551661,
+      "stop": 1797336551986
+    },
+    {
+      "name": "API Request: GET /api/v1/defects/{id}/attachments/{fileName} [default] → void as ADMIN",
+      "status": "passed",
+      "stage": "finished",
+      "steps": [],
+      "attachments": [
+        {
+          "name": "HTTP Request",
+          "source": "7fbffc17-95ee-4e4e-bfad-48a86434fa12-attachment.txt.md",
+          "type": "text/plain"
+        },
+        {
+          "name": "HTTP Response",
+          "source": "02b70131-14ab-4a9f-a77b-872a3932dabf-attachment.txt.md",
+          "type": "text/plain"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "endpoint",
+          "value": "GET /api/v1/defects/{id}/attachments/{fileName} [default] → void"
+        },
+        {
+          "name": "role",
+          "value": "ADMIN"
+        },
+        {
+          "name": "requestBody",
+          "value": "null"
+        },
+        {
+          "name": "pathParams",
+          "value": "[784, 784-e957ca3a-b0d0-4941-b14d-429790fea949.pdf]"
+        }
+      ],
+      "start": 1797336552013,
+      "stop": 1797336554590
+    }
+  ],
+  "attachments": [],
+  "parameters": [],
+  "start": 1797336472791,
+  "stop": 1797336554606
+}

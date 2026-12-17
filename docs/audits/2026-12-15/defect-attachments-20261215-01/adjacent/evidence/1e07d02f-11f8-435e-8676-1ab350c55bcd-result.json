@@ -1,0 +1,130 @@
+{
+  "uuid": "1e07d02f-11f8-435e-8676-1ab350c55bcd",
+  "historyId": "b401d0002c78b1247c32da3c60fa9096",
+  "fullName": "com.erp.tests.ui.DefectExcelExportUiTest.exportsInclusivePeriodAndSingleDay",
+  "labels": [
+    {
+      "name": "package",
+      "value": "com.erp.tests.ui.DefectExcelExportUiTest"
+    },
+    {
+      "name": "testClass",
+      "value": "com.erp.tests.ui.DefectExcelExportUiTest"
+    },
+    {
+      "name": "testMethod",
+      "value": "exportsInclusivePeriodAndSingleDay"
+    },
+    {
+      "name": "parentSuite",
+      "value": "Брак — експорт в Excel"
+    },
+    {
+      "name": "suite",
+      "value": "Defect Excel export UI and content"
+    },
+    {
+      "name": "subSuite",
+      "value": "com.erp.tests.ui.DefectExcelExportUiTest"
+    },
+    {
+      "name": "host",
+      "value": "Laptop"
+    },
+    {
+      "name": "thread",
+      "value": "23048@Laptop.main(3)"
+    },
+    {
+      "name": "framework",
+      "value": "testng"
+    },
+    {
+      "name": "language",
+      "value": "java"
+    },
+    {
+      "name": "feature",
+      "value": "Брак — експорт в Excel"
+    },
+    {
+      "name": "epic",
+      "value": "Defects"
+    },
+    {
+      "name": "severity",
+      "value": "critical"
+    },
+    {
+      "name": "testCaseId",
+      "value": "TC-DEF-XLSX-005"
+    }
+  ],
+  "links": [
+    {
+      "name": "TestCase",
+      "url": "TC-DEF-XLSX-005",
+      "type": "tms"
+    },
+    {
+      "name": "Брак (/defects)",
+      "url": "https://dev.cukerochka.sbs/defects"
+    }
+  ],
+  "name": "[TC-DEF-XLSX-005] exportsInclusivePeriodAndSingleDay",
+  "status": "passed",
+  "statusDetails": {
+    "known": false,
+    "muted": false,
+    "flaky": false
+  },
+  "stage": "finished",
+  "description": "Очікується успішний XLSX із точним складом рядків. Реальні фільтри клієнта: resourceSearch, startDate/endDate, types[], isWriteOff, storageIds. Основні стовпці відповідають поточному журналу. Період включає обидві межі; записи за день до/після виключені; окремий експорт за один день.",
+  "steps": [
+    {
+      "name": "Перехід: Брак (/defects)",
+      "status": "passed",
+      "stage": "finished",
+      "steps": [],
+      "attachments": [],
+      "parameters": [],
+      "start": 1797337043291,
+      "stop": 1797337043782
+    }
+  ],
+  "attachments": [
+    {
+      "name": "TC-DEF-XLSX-005 — включні межі",
+      "source": "594dfb11-6d3e-40ec-8563-52267aa47c8e-attachment.png",
+      "type": "image/png"
+    },
+    {
+      "name": "Експорт дефектів (2026-12-15T14_17_27).xlsx",
+      "source": "06a22f81-997d-4adc-a0bb-450fb7aa2644-attachment.xlsx",
+      "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+    },
+    {
+      "name": "TC-DEF-XLSX-005 — один день",
+      "source": "fbe6f3cb-ae2b-43d8-be03-9a25981267f1-attachment.png",
+      "type": "image/png"
+    },
+    {
+      "name": "Експорт дефектів (2026-12-15T14_17_28).xlsx",
+      "source": "c2d89b63-e3c9-467c-a93c-74b1ee0e0f8a-attachment.xlsx",
+      "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+    },
+    {
+      "name": "TC-DEF-XLSX-005 - final state",
+      "source": "dc61a7b8-d108-449e-96f9-f1e76064d355-attachment.png",
+      "type": "image/png"
+    }
+  ],
+  "parameters": [
+    {
+      "name": "URL",
+      "value": "https://dev.cukerochka.sbs/defects"
+    }
+  ],
+  "start": 1797337043289,
+  "stop": 1797337049765
+}

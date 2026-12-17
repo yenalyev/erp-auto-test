@@ -1,0 +1,210 @@
+{
+  "suite": "inventory-expanded-comments",
+  "environment": "dev",
+  "testng": {
+    "statuses": {
+      "FAIL": 13,
+      "PASS": 1
+    },
+    "total": "14"
+  },
+  "configuration": [],
+  "cleanup": [
+    "Archived location 14738",
+    "archived location 14746",
+    "archived location 14747",
+    "archived location 14748",
+    "archived location 14749",
+    "archived location 14750",
+    "archived location 14751",
+    "archived location 14752",
+    "archived location 14753",
+    "archived location 14754",
+    "archived location 14760",
+    "archived location 14761",
+    "archived location 14762",
+    "archived location 14763",
+    "archived location 14764",
+    "archived location 14765",
+    "archived location 14770",
+    "archived location 14771",
+    "archived location 14772",
+    "archived location 14773",
+    "archived location 14774",
+    "archived location 14775",
+    "archived location 14785",
+    "archived location 14786",
+    "archived location 14787"
+  ],
+  "attachments": [
+    {
+      "testId": "TC-INV-COMMENTS-UI-006",
+      "title": "TC-INV-COMMENTS-UI-006 - failure",
+      "file": "inventory-expanded-comments/TC-INV-COMMENTS-UI-006-730981bd-aa6b-4b88-a1df-7769c7501805-attachment.png"
+    },
+    {
+      "testId": "TC-INV-COMMENTS-UI-004",
+      "title": "TC-INV-COMMENTS-UI-004 - failure",
+      "file": "inventory-expanded-comments/TC-INV-COMMENTS-UI-004-a47452e3-46f4-4ae3-b3c3-5ad94201e976-attachment.png"
+    },
+    {
+      "testId": "TC-INV-COMMENTS-UI-010",
+      "title": "History above comment in reject",
+      "file": "inventory-expanded-comments/TC-INV-COMMENTS-UI-010-8727cedd-3dbd-4ec2-a0c7-4e7a874e1b0a-attachment.png"
+    },
+    {
+      "testId": "TC-INV-COMMENTS-UI-010",
+      "title": "History above comment in apply",
+      "file": "inventory-expanded-comments/TC-INV-COMMENTS-UI-010-e63abd5a-39b4-4a16-8b6a-9ba75d180abe-attachment.png"
+    },
+    {
+      "testId": "TC-INV-COMMENTS-UI-010",
+      "title": "History above comment in revert",
+      "file": "inventory-expanded-comments/TC-INV-COMMENTS-UI-010-fea1c01d-d160-49bc-8dcf-6c64c6f85ffd-attachment.png"
+    },
+    {
+      "testId": "TC-INV-COMMENTS-UI-010",
+      "title": "History after UI revert",
+      "file": "inventory-expanded-comments/TC-INV-COMMENTS-UI-010-33f8614e-1902-405a-abfe-f792bafc1f62-attachment.png"
+    },
+    {
+      "testId": "TC-INV-COMMENTS-UI-010",
+      "title": "TC-INV-COMMENTS-UI-010 - final state",
+      "file": "inventory-expanded-comments/TC-INV-COMMENTS-UI-010-afd8fbb2-5cd4-4eb5-aa20-471c9043ff22-attachment.png"
+    },
+    {
+      "testId": "TC-INV-COMMENTS-UI-002",
+      "title": "TC-INV-COMMENTS-UI-002 - failure",
+      "file": "inventory-expanded-comments/TC-INV-COMMENTS-UI-002-60c100e6-a952-43c9-8024-05e78b1f5ff6-attachment.png"
+    },
+    {
+      "testId": "TC-INV-COMMENTS-UI-005",
+      "title": "TC-INV-COMMENTS-UI-005 - failure",
+      "file": "inventory-expanded-comments/TC-INV-COMMENTS-UI-005-40c08014-6d53-4d59-992f-25277a2729a5-attachment.png"
+    },
+    {
+      "testId": "TC-INV-COMMENTS-UI-008",
+      "title": "TC-INV-COMMENTS-UI-008 - failure",
+      "file": "inventory-expanded-comments/TC-INV-COMMENTS-UI-008-cf50a6ca-bd6d-4da7-a834-6d6499abc641-attachment.png"
+    },
+    {
+      "testId": "TC-INV-COMMENTS-UI-009",
+      "title": "TC-INV-COMMENTS-UI-009 - failure",
+      "file": "inventory-expanded-comments/TC-INV-COMMENTS-UI-009-7c50eb32-b5e2-4a76-9864-ab0ef75a3dab-attachment.png"
+    },
+    {
+      "testId": "TC-INV-COMMENTS-UI-001",
+      "title": "TC-INV-COMMENTS-UI-001 - failure",
+      "file": "inventory-expanded-comments/TC-INV-COMMENTS-UI-001-bcbd9ec1-fdd9-4a3e-a70e-6e50907a25dd-attachment.png"
+    },
+    {
+      "testId": "TC-INV-COMMENTS-UI-003",
+      "title": "TC-INV-COMMENTS-UI-003 - failure",
+      "file": "inventory-expanded-comments/TC-INV-COMMENTS-UI-003-fe7ee375-01a1-4e3c-a940-ca512e60be7c-attachment.png"
+    },
+    {
+      "testId": "TC-INV-COMMENTS-UI-007",
+      "title": "TC-INV-COMMENTS-UI-007 - failure",
+      "file": "inventory-expanded-comments/TC-INV-COMMENTS-UI-007-9c12fd51-f437-474f-a109-76033de6a3a9-attachment.png"
+    }
+  ],
+  "results": [
+    {
+      "testCaseId": "TC-INV-COMMENTS-API-001",
+      "status": "FAIL",
+      "durationMs": 907,
+      "executedAt": "2026-12-02T16:54:06",
+      "errorMessage": "\r\nexpected: [InventoryEventResponse[id=24598, type=REQUESTED, createdAt=2026-12-02T14:54:06.372428128Z, createdBy=vector, comment=inv-revert-7452728e request, changes=null]]\r\n but was: [InventoryEventResponse[id=24598, type=REQUESTED, createdAt=2026-12-02T14:54:06.372428Z, createdBy=vector, comment=inv-revert-7452728e request, changes=null]]"
+    },
+    {
+      "testCaseId": "TC-INV-COMMENTS-API-002",
+      "status": "FAIL",
+      "durationMs": 1013,
+      "executedAt": "2026-12-02T16:54:30",
+      "errorMessage": "\r\nexpected: [InventoryEventResponse[id=24612, type=REQUESTED, createdAt=2026-12-02T14:54:30.195186204Z, createdBy=vector, comment=inv-revert-11597a8c request, changes=null]]\r\n but was: [InventoryEventResponse[id=24612, type=REQUESTED, createdAt=2026-12-02T14:54:30.195186Z, createdBy=vector, comment=inv-revert-11597a8c request, changes=null]]"
+    },
+    {
+      "testCaseId": "TC-INV-COMMENTS-API-003",
+      "status": "FAIL",
+      "durationMs": 726,
+      "executedAt": "2026-12-02T16:53:26",
+      "errorMessage": "\r\nexpected: [InventoryEventResponse[id=24570, type=REQUESTED, createdAt=2026-12-02T14:53:26.382737735Z, createdBy=vector, comment=inv-revert-908355c3 request, changes=null]]\r\n but was: [InventoryEventResponse[id=24570, type=REQUESTED, createdAt=2026-12-02T14:53:26.382738Z, createdBy=vector, comment=inv-revert-908355c3 request, changes=null]]"
+    },
+    {
+      "testCaseId": "TC-INV-COMMENTS-API-004",
+      "status": "FAIL",
+      "durationMs": 745,
+      "executedAt": "2026-12-02T16:53:42",
+      "errorMessage": "\r\nexpected: [InventoryEventResponse[id=24584, type=REQUESTED, createdAt=2026-12-02T14:53:42.811002314Z, createdBy=vector, comment=inv-revert-3d8f793c request, changes=null]]\r\n but was: [InventoryEventResponse[id=24584, type=REQUESTED, createdAt=2026-12-02T14:53:42.811002Z, createdBy=vector, comment=inv-revert-3d8f793c request, changes=null]]"
+    },
+    {
+      "testCaseId": "TC-INV-COMMENTS-UI-001",
+      "status": "FAIL",
+      "durationMs": 12707,
+      "executedAt": "2026-12-02T16:51:59",
+      "errorMessage": "Locator expected to be visible\nCall log:\n  - Locator.expect with timeout 5000ms\n  - waiting for getByRole(AriaRole.COLUMNHEADER, new Page.GetByRoleOptions().setName(\"Історія\").setExact(true))"
+    },
+    {
+      "testCaseId": "TC-INV-COMMENTS-UI-002",
+      "status": "FAIL",
+      "durationMs": 9221,
+      "executedAt": "2026-12-02T16:53:04",
+      "errorMessage": "Locator expected to be visible\nCall log:\n  - Locator.expect with timeout 5000ms\n  - waiting for getByRole(AriaRole.COLUMNHEADER, new Page.GetByRoleOptions().setName(\"Історія\").setExact(true))"
+    },
+    {
+      "testCaseId": "TC-INV-COMMENTS-UI-003",
+      "status": "FAIL",
+      "durationMs": 9344,
+      "executedAt": "2026-12-02T16:52:41",
+      "errorMessage": "Locator expected to be visible\nCall log:\n  - Locator.expect with timeout 5000ms\n  - waiting for getByRole(AriaRole.COLUMNHEADER, new Page.GetByRoleOptions().setName(\"Історія\").setExact(true))"
+    },
+    {
+      "testCaseId": "TC-INV-COMMENTS-UI-004",
+      "status": "FAIL",
+      "durationMs": 9208,
+      "executedAt": "2026-12-02T16:52:53",
+      "errorMessage": "Locator expected to be visible\nCall log:\n  - Locator.expect with timeout 5000ms\n  - waiting for getByRole(AriaRole.COLUMNHEADER, new Page.GetByRoleOptions().setName(\"Історія\").setExact(true))"
+    },
+    {
+      "testCaseId": "TC-INV-COMMENTS-UI-005",
+      "status": "FAIL",
+      "durationMs": 8976,
+      "executedAt": "2026-12-02T16:52:30",
+      "errorMessage": "Locator expected to be visible\nCall log:\n  - Locator.expect with timeout 5000ms\n  - waiting for getByRole(AriaRole.COLUMNHEADER, new Page.GetByRoleOptions().setName(\"Історія\").setExact(true))"
+    },
+    {
+      "testCaseId": "TC-INV-COMMENTS-UI-006",
+      "status": "FAIL",
+      "durationMs": 12261,
+      "executedAt": "2026-12-02T16:52:15",
+      "errorMessage": "Locator expected to be visible\nCall log:\n  - Locator.expect with timeout 5000ms\n  - waiting for getByRole(AriaRole.COLUMNHEADER, new Page.GetByRoleOptions().setName(\"Історія\").setExact(true))"
+    },
+    {
+      "testCaseId": "TC-INV-COMMENTS-UI-007",
+      "status": "FAIL",
+      "durationMs": 45489,
+      "executedAt": "2026-12-02T16:56:29",
+      "errorMessage": "Error {\n  message='Timeout 30000ms exceeded.\n  name='TimeoutError\n  stack='TimeoutError: Timeout 30000ms exceeded.\n    at ProgressController.run (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-4038203868727820781\\package\\lib\\server\\progress.js:75:26)\n    at Frame.waitForSelector (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-4038203868727820781\\package\\lib\\server\\frames.js:628:23)\n    at FrameDispatcher.waitForSelector (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-4038203868727820781\\package\\lib\\server\\dispatchers\\frameDispatcher.js:107:103)\n    at FrameDispatcher._handleCommand (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-4038203868727820781\\package\\lib\\server\\dispatchers\\dispatcher.js:94:40)\n    at DispatcherConnection.dispatch (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-4038203868727820781\\package\\lib\\server\\dispatchers\\dispatcher.js:361:39)\n}\nCall log:\n-   - waiting for getByText(Pattern.compile(\"^(Управління запасами|Ресурси та залишки)\")) to be visible\n"
+    },
+    {
+      "testCaseId": "TC-INV-COMMENTS-UI-008",
+      "status": "FAIL",
+      "durationMs": 43747,
+      "executedAt": "2026-12-02T16:57:33",
+      "errorMessage": "Error {\n  message='Timeout 30000ms exceeded.\n  name='TimeoutError\n  stack='TimeoutError: Timeout 30000ms exceeded.\n    at ProgressController.run (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-4038203868727820781\\package\\lib\\server\\progress.js:75:26)\n    at Frame.waitForSelector (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-4038203868727820781\\package\\lib\\server\\frames.js:628:23)\n    at FrameDispatcher.waitForSelector (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-4038203868727820781\\package\\lib\\server\\dispatchers\\frameDispatcher.js:107:103)\n    at FrameDispatcher._handleCommand (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-4038203868727820781\\package\\lib\\server\\dispatchers\\dispatcher.js:94:40)\n    at DispatcherConnection.dispatch (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-4038203868727820781\\package\\lib\\server\\dispatchers\\dispatcher.js:361:39)\n}\nCall log:\n-   - waiting for getByText(Pattern.compile(\"^(Управління запасами|Ресурси та залишки)\")) to be visible\n"
+    },
+    {
+      "testCaseId": "TC-INV-COMMENTS-UI-009",
+      "status": "FAIL",
+      "durationMs": 33847,
+      "executedAt": "2026-12-02T16:54:51",
+      "errorMessage": "Error {\n  message='Timeout 30000ms exceeded.\n  name='TimeoutError\n  stack='TimeoutError: Timeout 30000ms exceeded.\n    at ProgressController.run (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-4038203868727820781\\package\\lib\\server\\progress.js:75:26)\n    at Frame.click (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-4038203868727820781\\package\\lib\\server\\frames.js:1021:23)\n    at FrameDispatcher.click (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-4038203868727820781\\package\\lib\\server\\dispatchers\\frameDispatcher.js:159:30)\n    at FrameDispatcher._handleCommand (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-4038203868727820781\\package\\lib\\server\\dispatchers\\dispatcher.js:94:40)\n    at DispatcherConnection.dispatch (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-4038203868727820781\\package\\lib\\server\\dispatchers\\dispatcher.js:361:39)\n}\nCall log:\n-   - waiting for locator(\"internal:attr=[data-testid=\\\"inventory-process-row-8275-open\\\"]\")\n"
+    },
+    {
+      "testCaseId": "TC-INV-COMMENTS-UI-010",
+      "status": "PASS",
+      "durationMs": 24325,
+      "executedAt": "2026-12-02T16:55:41"
+    }
+  ]
+}

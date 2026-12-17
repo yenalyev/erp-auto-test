@@ -1,0 +1,220 @@
+{
+  "feature": {
+    "projectId": 1,
+    "featureId": "REQ-REL-SIDEBAR",
+    "parentFeatureId": "REQ-WMS-006",
+    "module": "WMS",
+    "title": "Improvement — локація сайдбара адміна у Від кого / Кому",
+    "description": "Видано: локація сайдбара автоматично в полі Від кого. Отримано: у полі Кому. Підтверджено користувачем 27.10.2026; 5 UI-кейсів, 10 виконань на ADMIN.",
+    "priority": "HIGH",
+    "documentation": "# Локація адміна у фільтрах журналу переміщень\n\nВибрана в сайдбарі локація адміністратора автоматично заповнює «Від кого» на вкладці\n«Видано» та «Кому» на вкладці «Отримано». Користувач підтвердив саме вкладки журналу\n27.10.2026; форми створення переміщення до цього покращення не належать.\n\n## Критерії та регресійні очікування\n\n- **AC-01:** Після вибору A у сайдбарі та відкриття журналу «Видано» показує A у «Від кого», а «Отримано» — A у «Кому». Протилежне поле залишається «Усі». Запит містить відповідно `fromIds=A` або `toIds=A`; таблиця містить лише відповідні контрольні передачі.\n- **AC-02:** Зміна сайдбара A→B у відкритій вкладці замінює A на B у відповідному полі, запиті й результатах без перезавантаження. Значення не накопичуються як A+B.\n- **AC-03:** Перехід A→«Всі локації» прибирає перенесений фільтр і повертає контрольні передачі всіх трьох локацій.\n- **AC-04:** Відкриття журналу з «Всі локації» залишає обидва поля «Усі». Запити адміністратора не містять прихованих `senderIds`/`receiverIds`.\n- **AC-05:** Адміністратор може вручну вибрати B у полі при робочій A. Явний вибір і відповідні записи зберігаються після reload, сайдбар залишається A.\n\nAC-01 — підтверджена користувачем вимога. AC-02–AC-05 — регресійні очікування для\nцієї взаємодії. Обсяг автоматизації: ADMIN, ресурси, дві історичні вкладки.\n«В дорозі», «Втрачено», інші ролі та обладнання цим набором не перевіряються.\n\n## Автотести\n\nКлас `RelocationSidebarLocationUiTest`, п'ять кейсів × два параметри вкладки = 10 виконань.\n\n### TC-REL-SIDEBAR-UI-001 — Початкове перенесення локації [AC-01]\n\n1. Як ADMIN обрати A через справжній селектор сайдбара до переходу в журнал.\n2. Відкрити «Видати/Отримати», потім «Видано» / «Отримано».\n3. Перевірити видиме поле, запит і всі три контрольні записи.\n\nОчікування: A у відповідному полі, точний ID у `fromIds` / `toIds`, одна відповідна\nпередача та відсутність двох сторонніх. Протилежний фільтр — «Усі».\nАвтотест: `RelocationSidebarLocationUiTest#selectedWorkspacePrefillsHistorySide`.\n\n### TC-REL-SIDEBAR-UI-002 — Перемикання A на B [AC-02]\n\n1. Відкрити вкладку журналу при робочій A.\n2. За потреби явно встановити A через фільтр, щоб не залежати від початкового перенесення.\n3. Обрати B у сайдбарі, перевірити поле, новий запит та контрольні записи.\n\nОчікування: лише B замість A; у таблиці лише передача відповідного напрямку B.\nАвтотест: `RelocationSidebarLocationUiTest#workspaceChangeReplacesPreviousLocation`.\n\n### TC-REL-SIDEBAR-UI-003 — Повернення до всіх локацій [AC-03]\n\n1. Відкрити історичну вкладку при A; за потреби задати A через фільтр.\n2. Обрати «Всі локації» через сайдбар.\n3. Перевірити обидва поля, запит та контрольні записи.\n\nОчікування: обидва поля «Усі», параметри локацій відсутні, видно всі три передачі.\nАвтотест: `RelocationSidebarLocationUiTest#allLocationsClearsTransferredScope`.\n\n### TC-REL-SIDEBAR-UI-004 — Відкриття з усіма локаціями [AC-04]\n\n1. Обрати «Всі локації» до переходу в журнал.\n2. Відкрити кожну історичну вкладку.\n3. Перевірити обидва поля, запит та контрольні записи.\n\nОчікування: обидва поля «Усі», немає прихованої прив'язки, видно всі три передачі.\nАвтотест: `RelocationSidebarLocationUiTest#globalWorkspaceStartsWithoutLocationFilter`.\n\n### TC-REL-SIDEBAR-UI-005 — Ручний вибір і reload [AC-05]\n\n1. Вибрати робочу A; відкрити історичну вкладку.\n2. Прибрати автоматично вибрану A, якщо вона є, та вручну обрати B через поле.\n3. Перевірити поле, запит і записи B; перезавантажити сторінку й повторити перевірки.\n4. Перевірити, що сайдбар досі показує A.\n\nОчікування: явний фільтр B збережено; в обох перевірках видно лише відповідну передачу B.\nАвтотест: `RelocationSidebarLocationUiTest#explicitFilterSurvivesReloadWithoutChangingWorkspace`.\n\n## Дані та очищення\n\n`RelocationSidebarFixture` створює три власні локації й унікальний ресурс. Після\nзовнішнього надходження 10 одиниць на A завершуються A→B (3), B→C (2), C→A (1).\nТаблиця перевіряється за унікальними примітками цих трьох передач; початкове\nнадходження не підміняє перевірку напрямку. Відповіді мережі не перехоплюються і не\nпідміняються. На ключових кроках додаються скриншоти Allure та URL фактичного запиту.\n\nCleanup завжди виконується: завершує незакінчені власні передачі, прибирає залишки\nчерез інвентаризацію, архівує ресурс та створені локації. Завершена історія залишається\nза правилами API; її ID додаються до Allure. Помилки очищення дають помилку конфігурації.\n\n## Запуск\n\nJava 21, встановлений Chrome, доступ до ERP dev:\n\n```powershell\nmvn test -Denv=dev -Dsuite=relocation-sidebar-location -Duse.database=false -Dssh.enabled=false -Dframework.browser.channel=chrome\n```\n\nКлас також зареєстрований у `relocations`, `ui` та `regression`.\nПеревірка фреймворку: `mvn test -Dsuite=framework`.\n\n## Результат на dev 27.10.2026\n\n**10 PASS / 0 FAIL / 0 SKIP**, BUILD SUCCESS. Перевірка фреймворку — **105 PASS**,\nвключно з повнотою `regression.xml`. Cleanup завершився успішно.\nПовторний прогін 09:45–09:47 за Києвом: **10 PASS / 0 FAIL / 0 SKIP**,\nBUILD SUCCESS; `cleanupSidebarData` — PASS. Усі п'ять сценаріїв повторено на обох вкладках.\nКейси, документацію та актуальні dev-результати перевірено в\n[production TCM](http://tcm.lab/projects/1?feature=181), прогін **172**, і\n[TCM dev](http://localhost:18100/projects/1?feature=176), прогін **233**.\nПопередні успішні прогони 171/232 залишаються в історії.\n[Звіт і докази](audits/2026-10-27/relocation-sidebar-dev-report.md)."
+  },
+  "criteria": [
+    {
+      "projectId": 1,
+      "featureId": "REQ-REL-SIDEBAR",
+      "acKey": "AC-01",
+      "text": "Після вибору A у сайдбарі та відкриття журналу «Видано» показує A у «Від кого», а «Отримано» — A у «Кому». Протилежне поле залишається «Усі». Запит містить відповідно `fromIds=A` або `toIds=A`; таблиця містить лише відповідні контрольні передачі."
+    },
+    {
+      "projectId": 1,
+      "featureId": "REQ-REL-SIDEBAR",
+      "acKey": "AC-02",
+      "text": "Зміна сайдбара A→B у відкритій вкладці замінює A на B у відповідному полі, запиті й результатах без перезавантаження. Значення не накопичуються як A+B."
+    },
+    {
+      "projectId": 1,
+      "featureId": "REQ-REL-SIDEBAR",
+      "acKey": "AC-03",
+      "text": "Перехід A→«Всі локації» прибирає перенесений фільтр і повертає контрольні передачі всіх трьох локацій."
+    },
+    {
+      "projectId": 1,
+      "featureId": "REQ-REL-SIDEBAR",
+      "acKey": "AC-04",
+      "text": "Відкриття журналу з «Всі локації» залишає обидва поля «Усі». Запити адміністратора не містять прихованих `senderIds`/`receiverIds`."
+    },
+    {
+      "projectId": 1,
+      "featureId": "REQ-REL-SIDEBAR",
+      "acKey": "AC-05",
+      "text": "Адміністратор може вручну вибрати B у полі при робочій A. Явний вибір і відповідні записи зберігаються після reload, сайдбар залишається A."
+    }
+  ],
+  "cases": [
+    {
+      "projectId": 1,
+      "featureId": "REQ-REL-SIDEBAR",
+      "testId": "TC-REL-SIDEBAR-UI-001",
+      "title": "Початкове перенесення локації",
+      "status": "ACTIVE",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "testType": "UI",
+      "uiAutomationIds": [
+        "TC-REL-SIDEBAR-UI-001"
+      ],
+      "apiAutomationIds": [],
+      "tags": "relocation,sidebar,admin,filters,automated,dev",
+      "description": "1. Як ADMIN обрати A через справжній селектор сайдбара до переходу в журнал.\n2. Відкрити «Видати/Отримати», потім «Видано» / «Отримано».\n3. Перевірити видиме поле, запит і всі три контрольні записи.\n\nОчікування: A у відповідному полі, точний ID у `fromIds` / `toIds`, одна відповідна\nпередача та відсутність двох сторонніх. Протилежний фільтр — «Усі».\nАвтотест: `RelocationSidebarLocationUiTest#selectedWorkspacePrefillsHistorySide`.\nКожен кейс виконується для Видано і Отримано; suite relocation-sidebar-location.",
+      "preconditions": "ERP dev; ADMIN; Java 21, Chrome; без БД та SSH.",
+      "testData": "Власні локації A/B/C; один ресурс; завершені A→B (3), B→C (2), C→A (1); cleanup власних залишків і архівація.",
+      "expectedResult": "A у відповідному полі, точний ID у `fromIds` / `toIds`, одна відповідна передача та відсутність двох сторонніх. Протилежний фільтр — «Усі».",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Як ADMIN обрати A через справжній селектор сайдбара до переходу в журнал."
+        },
+        {
+          "stepOrder": 2,
+          "actionText": "Відкрити «Видати/Отримати», потім «Видано» / «Отримано»."
+        },
+        {
+          "stepOrder": 3,
+          "actionText": "Перевірити видиме поле, запит і всі три контрольні записи."
+        }
+      ],
+      "acKey": "AC-01"
+    },
+    {
+      "projectId": 1,
+      "featureId": "REQ-REL-SIDEBAR",
+      "testId": "TC-REL-SIDEBAR-UI-002",
+      "title": "Перемикання A на B",
+      "status": "ACTIVE",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "testType": "UI",
+      "uiAutomationIds": [
+        "TC-REL-SIDEBAR-UI-002"
+      ],
+      "apiAutomationIds": [],
+      "tags": "relocation,sidebar,admin,filters,automated,dev",
+      "description": "1. Відкрити вкладку журналу при робочій A.\n2. За потреби явно встановити A через фільтр, щоб не залежати від початкового перенесення.\n3. Обрати B у сайдбарі, перевірити поле, новий запит та контрольні записи.\n\nОчікування: лише B замість A; у таблиці лише передача відповідного напрямку B.\nАвтотест: `RelocationSidebarLocationUiTest#workspaceChangeReplacesPreviousLocation`.\nКожен кейс виконується для Видано і Отримано; suite relocation-sidebar-location.",
+      "preconditions": "ERP dev; ADMIN; Java 21, Chrome; без БД та SSH.",
+      "testData": "Власні локації A/B/C; один ресурс; завершені A→B (3), B→C (2), C→A (1); cleanup власних залишків і архівація.",
+      "expectedResult": "лише B замість A; у таблиці лише передача відповідного напрямку B.",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Відкрити вкладку журналу при робочій A."
+        },
+        {
+          "stepOrder": 2,
+          "actionText": "За потреби явно встановити A через фільтр, щоб не залежати від початкового перенесення."
+        },
+        {
+          "stepOrder": 3,
+          "actionText": "Обрати B у сайдбарі, перевірити поле, новий запит та контрольні записи."
+        }
+      ],
+      "acKey": "AC-02"
+    },
+    {
+      "projectId": 1,
+      "featureId": "REQ-REL-SIDEBAR",
+      "testId": "TC-REL-SIDEBAR-UI-003",
+      "title": "Повернення до всіх локацій",
+      "status": "ACTIVE",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "testType": "UI",
+      "uiAutomationIds": [
+        "TC-REL-SIDEBAR-UI-003"
+      ],
+      "apiAutomationIds": [],
+      "tags": "relocation,sidebar,admin,filters,automated,dev",
+      "description": "1. Відкрити історичну вкладку при A; за потреби задати A через фільтр.\n2. Обрати «Всі локації» через сайдбар.\n3. Перевірити обидва поля, запит та контрольні записи.\n\nОчікування: обидва поля «Усі», параметри локацій відсутні, видно всі три передачі.\nАвтотест: `RelocationSidebarLocationUiTest#allLocationsClearsTransferredScope`.\nКожен кейс виконується для Видано і Отримано; suite relocation-sidebar-location.",
+      "preconditions": "ERP dev; ADMIN; Java 21, Chrome; без БД та SSH.",
+      "testData": "Власні локації A/B/C; один ресурс; завершені A→B (3), B→C (2), C→A (1); cleanup власних залишків і архівація.",
+      "expectedResult": "обидва поля «Усі», параметри локацій відсутні, видно всі три передачі.",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Відкрити історичну вкладку при A; за потреби задати A через фільтр."
+        },
+        {
+          "stepOrder": 2,
+          "actionText": "Обрати «Всі локації» через сайдбар."
+        },
+        {
+          "stepOrder": 3,
+          "actionText": "Перевірити обидва поля, запит та контрольні записи."
+        }
+      ],
+      "acKey": "AC-03"
+    },
+    {
+      "projectId": 1,
+      "featureId": "REQ-REL-SIDEBAR",
+      "testId": "TC-REL-SIDEBAR-UI-004",
+      "title": "Відкриття з усіма локаціями",
+      "status": "ACTIVE",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "testType": "UI",
+      "uiAutomationIds": [
+        "TC-REL-SIDEBAR-UI-004"
+      ],
+      "apiAutomationIds": [],
+      "tags": "relocation,sidebar,admin,filters,automated,dev",
+      "description": "1. Обрати «Всі локації» до переходу в журнал.\n2. Відкрити кожну історичну вкладку.\n3. Перевірити обидва поля, запит та контрольні записи.\n\nОчікування: обидва поля «Усі», немає прихованої прив'язки, видно всі три передачі.\nАвтотест: `RelocationSidebarLocationUiTest#globalWorkspaceStartsWithoutLocationFilter`.\nКожен кейс виконується для Видано і Отримано; suite relocation-sidebar-location.",
+      "preconditions": "ERP dev; ADMIN; Java 21, Chrome; без БД та SSH.",
+      "testData": "Власні локації A/B/C; один ресурс; завершені A→B (3), B→C (2), C→A (1); cleanup власних залишків і архівація.",
+      "expectedResult": "обидва поля «Усі», немає прихованої прив'язки, видно всі три передачі.",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Обрати «Всі локації» до переходу в журнал."
+        },
+        {
+          "stepOrder": 2,
+          "actionText": "Відкрити кожну історичну вкладку."
+        },
+        {
+          "stepOrder": 3,
+          "actionText": "Перевірити обидва поля, запит та контрольні записи."
+        }
+      ],
+      "acKey": "AC-04"
+    },
+    {
+      "projectId": 1,
+      "featureId": "REQ-REL-SIDEBAR",
+      "testId": "TC-REL-SIDEBAR-UI-005",
+      "title": "Ручний вибір і reload",
+      "status": "ACTIVE",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "testType": "UI",
+      "uiAutomationIds": [
+        "TC-REL-SIDEBAR-UI-005"
+      ],
+      "apiAutomationIds": [],
+      "tags": "relocation,sidebar,admin,filters,automated,dev",
+      "description": "1. Вибрати робочу A; відкрити історичну вкладку.\n2. Прибрати автоматично вибрану A, якщо вона є, та вручну обрати B через поле.\n3. Перевірити поле, запит і записи B; перезавантажити сторінку й повторити перевірки.\n4. Перевірити, що сайдбар досі показує A.\n\nОчікування: явний фільтр B збережено; в обох перевірках видно лише відповідну передачу B.\nАвтотест: `RelocationSidebarLocationUiTest#explicitFilterSurvivesReloadWithoutChangingWorkspace`.\nКожен кейс виконується для Видано і Отримано; suite relocation-sidebar-location.",
+      "preconditions": "ERP dev; ADMIN; Java 21, Chrome; без БД та SSH.",
+      "testData": "Власні локації A/B/C; один ресурс; завершені A→B (3), B→C (2), C→A (1); cleanup власних залишків і архівація.",
+      "expectedResult": "явний фільтр B збережено; в обох перевірках видно лише відповідну передачу B.",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Вибрати робочу A; відкрити історичну вкладку."
+        },
+        {
+          "stepOrder": 2,
+          "actionText": "Прибрати автоматично вибрану A, якщо вона є, та вручну обрати B через поле."
+        },
+        {
+          "stepOrder": 3,
+          "actionText": "Перевірити поле, запит і записи B; перезавантажити сторінку й повторити перевірки."
+        },
+        {
+          "stepOrder": 4,
+          "actionText": "Перевірити, що сайдбар досі показує A."
+        }
+      ],
+      "acKey": "AC-05"
+    }
+  ]
+}

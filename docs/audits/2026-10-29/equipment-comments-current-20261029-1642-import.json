@@ -1,0 +1,114 @@
+{
+  "projectId": 1,
+  "remoteRunId": "equipment-comments-dev-20261029-current-1642",
+  "environment": "dev",
+  "suite": "equipment-comments-current-after-retests",
+  "runName": "Обладнання: зведення фактичних результатів після ретестів — 29.10.2026",
+  "results": [
+    {
+      "testCaseId": "TC-EQC-API-004",
+      "status": "PASS",
+      "durationMs": 15655,
+      "executedAt": "2026-10-29T16:30:19",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-EQC-API-006",
+      "status": "PASS",
+      "durationMs": 2228,
+      "executedAt": "2026-10-29T16:25:27",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-EQC-API-007",
+      "status": "PASS",
+      "durationMs": 5499,
+      "executedAt": "2026-10-29T16:25:39",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-EQC-API-002",
+      "status": "PASS",
+      "durationMs": 3145,
+      "executedAt": "2026-10-29T16:25:54",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-EQC-API-005",
+      "status": "FAIL",
+      "durationMs": 17616,
+      "executedAt": "2026-10-29T16:26:41",
+      "errorMessage": "['\\n                Коментар №2\\nПеревірено ✓\\n              ']: Multiple Failures (3 failures)\n-- failure 1 --\nExpecting ListN:\n  [null]\nto contain:\n  [\"Коментар №2\nПеревірено ✓\"]\nbut could not find the following element(s):\n  [\"Коментар №2\nПеревірено ✓\"]\nat EquipmentCommentApiTest.receiptSendReceiveHaveOptionalComment(EquipmentCommentApiTest.java:112)\n-- failure 2 --\nExpecting ListN:\n  [\"Коментар №2\nПеревірено ✓ Отримання Коментар №2\nПеревірено ✓\"]\nto contain:\n  [\"Отримання Коментар №2\nПеревірено ✓\"]\nbut could not find the following element(s):\n  [\"Отримання Коментар №2\nПеревірено ✓\"]\nat EquipmentCommentApiTest.receiptSendReceiveHaveOptionalComment(EquipmentCommentApiTest.java:124)\n-- failure 3 --\nExpecting ListN:\n  [\"Коментар №2\nПеревірено ✓ Отримання Коментар №2\nПеревірено ✓\"]\nto contain:\n  [\"Отримання Коментар №2\nПеревірено ✓\"]\nbut could not find the following element(s):\n  [\"Отримання Коментар №2\nПеревірено ✓\"]\nat EquipmentCommentApiTest.receiptSendReceiveHaveOptionalComment(EquipmentCommentApiTest.java:135)"
+    },
+    {
+      "testCaseId": "TC-EQC-API-001",
+      "status": "PASS",
+      "durationMs": 18722,
+      "executedAt": "2026-10-29T16:28:04",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-EQC-API-003",
+      "status": "PASS",
+      "durationMs": 16395,
+      "executedAt": "2026-10-29T16:28:53",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-EQC-UI-004",
+      "status": "PASS",
+      "durationMs": 7525,
+      "executedAt": "2026-10-29T16:29:13",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-EQC-UI-008",
+      "status": "FAIL",
+      "durationMs": 160250,
+      "executedAt": "2026-10-29T16:40:47",
+      "errorMessage": "['\\n                ADDED\\n              ', '\\n                Додано\\n              ']: Multiple Failures (6 failures)\n-- failure 1 --\n[ADDED: unit API operation and exact comment] \nExpecting all elements of:\n  [EquipmentHistoryResponse(dateTime=2026-10-29T14:29:37.574Z, equipment=SimpleEntityResponse(id=2698, name=eqcomment-1747ca0c dual-added, notes=null), storage=SimpleEntityResponse(id=6764, name=eqcomment-1747ca0c-source-loc_1793284171968_T1, notes=null), operation=ADDED, message=Додано основний засіб eqcomment-1747ca0c dual-added, інв.номер INV-25c74bbf-43f4-43ab-bed8-da1b61b0ad2d, invoiceNumber=null, invoiceDownloadUrl=null, comment=null)]\nto satisfy given requirements, but these elements did not:\n\nEquipmentHistoryResponse(dateTime=2026-10-29T14:29:37.574Z, equipment=SimpleEntityResponse(id=2698, name=eqcomment-1747ca0c dual-added, notes=null), storage=SimpleEntityResponse(id=6764, name=eqcomment-1747ca0c-source-loc_1793284171968_T1, notes=null), operation=ADDED, message=Додано основний засіб eqcomment-1747ca0c dual-added, інв.номер INV-25c74bbf-43f4-43ab-bed8-da1b61b0ad2d, invoiceNumber=null, invoiceDownloadUrl=null, comment=null)\nerror: org.opentest4j.AssertionFailedError: \nexpected: \"eqcomment-1747ca0c коментар ADDED №29 ✓\"\n but was: null\nat com.erp.tests.ui.EquipmentCommentUiTest.lambda$operationCommentAppearsInBothHistories$22(EquipmentCommentUiTest.java:302)\nat com.erp.tests.ui.EquipmentCommentUiTest.operationCommentAppearsInBothHistories(EquipmentCom\n['\\n                RECEIVED\\n              ', '\\n                Отримано\\n              ']: Multiple Failures (8 failures)\n-- failure 1 --\n[RECEIVED: unit API operation and exact comment] \nExpecting all elements of:\n  [EquipmentHistoryResponse(dateTime=2026-10-29T14:33:37.032604Z, equipment=SimpleEntityResponse(id=2720, name=eqcomment-7ad732d5 dual-RECEIVED, notes=null), storage=SimpleEntityResponse(id=6809, name=eqcomment-7ad732d5-target-loc_1793284411014_T1, notes=null), operation=RECEIVED, message=Основний засіб eqcomment-7ad732d5 dual-RECEIVED інв.номер INV-5a5babf1-002a-4aef-bcc5-53dcd05db591 отримано з локації eqcomment-7ad732d5-source-loc_1793284410670_T1, invoiceNumber=68081, invoiceDownloadUrl=/invoice/27552?senderId=6808&receiverId=6809, comment=eqcomment-7ad732d5 попередня операція eqcomment-7ad732d5 коментар RECEIVED №29 ✓)]\nto satisfy given requirements, but these elements did not:\n\nEquipmentHistoryResponse(dateTime=2026-10-29T14:33:37.032604Z, equipment=SimpleEntityResponse(id=2720, name=eqcomment-7ad732d5 dual-RECEIVED, notes=null), storage=SimpleEntityResponse(id=6809, name=eqcomment-7ad732d5-target-loc_1793284411014_T1, notes=null), operation=RECEIVED, message=Основний засіб eqcomment-7ad732d5 dual-RECEIVED інв.номер INV-5a5babf1-002a-4aef-bcc5-53dcd05db591 отримано з локації eqcomment-7ad732d5-source-loc_1793284410670_T1, invoiceNumber=68081, invoiceDownloadUrl=/invoice/27552?senderId=6808&receiverId=6809, comment=eqcomment-7ad732d5 попередня операці"
+    },
+    {
+      "testCaseId": "TC-EQC-UI-003",
+      "status": "PASS",
+      "durationMs": 46018,
+      "executedAt": "2026-10-29T16:35:13",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-EQC-UI-005",
+      "status": "FAIL",
+      "durationMs": 12671,
+      "executedAt": "2026-10-29T16:35:44",
+      "errorMessage": "[]: Expecting any element of:\n  [EquipmentHistoryResponse(dateTime=2026-10-29T14:35:55.491Z, equipment=SimpleEntityResponse(id=2732, name=eqcomment-7d61803e ui-receipt-87aa4480-3a79-4045-97a8-7c742c96c7b4, notes=null), storage=SimpleEntityResponse(id=6824, name=eqcomment-7d61803e-source-loc_1793284541894_T1, notes=null), operation=ADDED, message=Додано основний засіб eqcomment-7d61803e ui-receipt-87aa4480-3a79-4045-97a8-7c742c96c7b4, інв.номер EQ-2026-1616, invoiceNumber=null, invoiceDownloadUrl=null, comment=null)]\nto satisfy the given assertions requirements but none did:\n\nEquipmentHistoryResponse(dateTime=2026-10-29T14:35:55.491Z, equipment=SimpleEntityResponse(id=2732, name=eqcomment-7d61803e ui-receipt-87aa4480-3a79-4045-97a8-7c742c96c7b4, notes=null), storage=SimpleEntityResponse(id=6824, name=eqcomment-7d61803e-source-loc_1793284541894_T1, notes=null), operation=ADDED, message=Додано основний засіб eqcomment-7d61803e ui-receipt-87aa4480-3a79-4045-97a8-7c742c96c7b4, інв.номер EQ-2026-1616, invoiceNumber=null, invoiceDownloadUrl=null, comment=null)\nerror: org.opentest4j.AssertionFailedError: \nexpected: \"eqcomment-7d61803e Отримано без пошкоджень\"\n but was: null\nat com.erp.tests.ui.EquipmentCommentUiTest.lambda$receiptOffersOptionalComment$13(EquipmentCommentUiTest.java:176)\nat com.erp.tests.ui.EquipmentCommentUiTest.receiptOffersOptionalComment(EquipmentCommentUiTest.java:175)"
+    },
+    {
+      "testCaseId": "TC-EQC-UI-007",
+      "status": "FAIL",
+      "durationMs": 17962,
+      "executedAt": "2026-10-29T16:41:39",
+      "errorMessage": "['\\n                false\\n              ']: Expecting any element of:\n  [EquipmentHistoryResponse(dateTime=2026-10-29T14:41:29.001246Z, equipment=SimpleEntityResponse(id=2749, name=eqcomment-79ce7cc6 receive-ui, notes=null), storage=SimpleEntityResponse(id=6869, name=eqcomment-79ce7cc6-target-loc_1793284878953_T1, notes=null), operation=RECEIVED, message=Основний засіб eqcomment-79ce7cc6 receive-ui інв.номер INV-e44c0653-9615-4b22-b1ef-6da4607eebb5 отримано з локації eqcomment-79ce7cc6-source-loc_1793284878643_T1, invoiceNumber=68681, invoiceDownloadUrl=/invoice/27590?senderId=6868&receiverId=6869, comment=setup send)]\nto satisfy the given assertions requirements but none did:\n\nEquipmentHistoryResponse(dateTime=2026-10-29T14:41:29.001246Z, equipment=SimpleEntityResponse(id=2749, name=eqcomment-79ce7cc6 receive-ui, notes=null), storage=SimpleEntityResponse(id=6869, name=eqcomment-79ce7cc6-target-loc_1793284878953_T1, notes=null), operation=RECEIVED, message=Основний засіб eqcomment-79ce7cc6 receive-ui інв.номер INV-e44c0653-9615-4b22-b1ef-6da4607eebb5 отримано з локації eqcomment-79ce7cc6-source-loc_1793284878643_T1, invoiceNumber=68681, invoiceDownloadUrl=/invoice/27590?senderId=6868&receiverId=6869, comment=setup send)\nerror: java.lang.AssertionError: \nExpecting null or empty but was: \"setup send\"\nat com.erp.tests.ui.EquipmentCommentUiTest.lambda$receiveOffersOptionalComment$16(EquipmentCommentUiTest.java:232)\nat com.er\n['\\n                true\\n              ']: Expecting any element of:\n  [EquipmentHistoryResponse(dateTime=2026-10-29T14:41:47.579513Z, equipment=SimpleEntityResponse(id=2750, name=eqcomment-452c9a33 receive-ui, notes=null), storage=SimpleEntityResponse(id=6873, name=eqcomment-452c9a33-target-loc_1793284897442_T1, notes=null), operation=RECEIVED, message=Основний засіб eqcomment-452c9a33 receive-ui інв.номер INV-c37fb164-306c-47db-bd04-93b1bf484b1d отримано з локації eqcomment-452c9a33-source-loc_1793284897111_T1, invoiceNumber=68721, invoiceDownloadUrl=/invoice/27592?senderId=6872&receiverId=6873, comment=setup send eqcomment-452c9a33 Прийнято без пошкоджень ✓)]\nto satisfy the given assertions requirements but none did:\n\nEquipmentHistoryResponse(dateTime=2026-10-29T14:41:47.579513Z, equipment=SimpleEntityResponse(id=2750, name=eqcomment-452c9a33 receive-ui, notes=null), storage=SimpleEntityResponse(id=6873, name=eqcomment-452c9a33-target-loc_1793284897442_T1, notes=null), operation=RECEIVED, message=Основний засіб eqcomment-452c9a33 receive-ui інв.номер INV-c37fb164-306c-47db-bd04-93b1bf484b1d отримано з локації eqcomment-452c9a33-source-loc_1793284897111_T1, invoiceNumber=68721, invoiceDownloadUrl=/invoice/27592?senderId=6872&receiverId=6873, comment=setup send eqcomment-452c9a33 Прийнято без пошкоджень ✓)\nerror: org.opentest4j.AssertionFailedError: \nexpected: \"eqcomment-452c9a33 Прийнято без пошкоджень ✓\"\n but was: \"s"
+    },
+    {
+      "testCaseId": "TC-EQC-UI-006",
+      "status": "PASS",
+      "durationMs": 13870,
+      "executedAt": "2026-10-29T16:38:00",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-EQC-UI-002",
+      "status": "PASS",
+      "durationMs": 8306,
+      "executedAt": "2026-10-29T16:36:51",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-EQC-UI-001",
+      "status": "PASS",
+      "durationMs": 4796,
+      "executedAt": "2026-10-29T16:37:12",
+      "errorMessage": null
+    }
+  ]
+}

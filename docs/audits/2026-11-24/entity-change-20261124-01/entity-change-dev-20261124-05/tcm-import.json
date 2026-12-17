@@ -1,0 +1,37 @@
+{
+  "projectId": 1,
+  "remoteRunId": "entity-change-dev-20261124-05",
+  "environment": "dev",
+  "suite": "entity-change-requests",
+  "runName": "Запити на редагування — entity-change-dev-20261124-05",
+  "results": [
+    {
+      "testCaseId": "TC-ECR-RES-001",
+      "status": "FAIL",
+      "durationMs": 3199,
+      "executedAt": "2026-11-24T10:34:09",
+      "errorMessage": "[AC-01: новий об’єкт знайдено повторним GET каталогу, а не лише у proposal] \nExpected size: 1 but was: 0 in:\n[]"
+    },
+    {
+      "testCaseId": "TC-ECR-RES-002",
+      "status": "FAIL",
+      "durationMs": 2336,
+      "executedAt": "2026-11-24T10:34:22",
+      "errorMessage": "[AC-01: перед відмовою був саме новий об’єкт у каталозі] \nExpected size: 1 but was: 0 in:\n[]"
+    },
+    {
+      "testCaseId": "TC-ECR-TM-001",
+      "status": "FAIL",
+      "durationMs": 1945,
+      "executedAt": "2026-11-24T10:34:33",
+      "errorMessage": "[AC-01: новий об’єкт знайдено повторним GET каталогу, а не лише у proposal] \nExpected size: 1 but was: 0 in:\n[]"
+    },
+    {
+      "testCaseId": "TC-ECR-TM-002",
+      "status": "FAIL",
+      "durationMs": 2289,
+      "executedAt": "2026-11-24T10:34:47",
+      "errorMessage": "[AC-01: перед відмовою був саме новий об’єкт у каталозі] \nExpected size: 1 but was: 0 in:\n[]"
+    }
+  ]
+}

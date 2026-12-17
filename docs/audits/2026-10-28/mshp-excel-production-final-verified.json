@@ -1,0 +1,58 @@
+{
+  "feature": "REQ-MSHP-EXCEL",
+  "featureDbId": 186,
+  "documentationVerified": true,
+  "criteriaVerified": 3,
+  "cases": [
+    {
+      "testId": "TC-MSHP-XLSX-UI-001",
+      "id": 2242,
+      "verified": true
+    },
+    {
+      "testId": "TC-MSHP-XLSX-UI-002",
+      "id": 2243,
+      "verified": true
+    },
+    {
+      "testId": "TC-MSHP-XLSX-UI-003",
+      "id": 2244,
+      "verified": true
+    },
+    {
+      "testId": "TC-MSHP-XLSX-UI-004",
+      "id": 2245,
+      "verified": true
+    },
+    {
+      "testId": "TC-MSHP-XLSX-UI-005",
+      "id": 2246,
+      "verified": true
+    },
+    {
+      "testId": "TC-MSHP-XLSX-UI-006",
+      "id": 2247,
+      "verified": true
+    },
+    {
+      "testId": "TC-MSHP-XLSX-UI-007",
+      "id": 2248,
+      "verified": true
+    },
+    {
+      "testId": "TC-MSHP-XLSX-UI-008",
+      "id": 2249,
+      "verified": true
+    }
+  ],
+  "exportRun": {
+    "id": 235,
+    "environment": "dev",
+    "pass": 8
+  },
+  "regressionRun": {
+    "id": 236,
+    "environment": "dev",
+    "pass": 3
+  }
+}

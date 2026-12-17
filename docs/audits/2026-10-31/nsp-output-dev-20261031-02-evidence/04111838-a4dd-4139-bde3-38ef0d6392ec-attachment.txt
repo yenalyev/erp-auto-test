@@ -1,0 +1,16 @@
+HTTP/1.1 200 OK
+Cache-Control=no-cache, no-store, max-age=0, must-revalidate
+Content-Length=1009
+Content-Type=application/json
+Date=Sat, 31 Oct 2026 09:36:25 GMT
+Expires=0
+Pragma=no-cache
+Strict-Transport-Security=max-age=31536000 ; includeSubDomains
+Vary=Origin
+Vary=Access-Control-Request-Method
+Vary=Access-Control-Request-Headers
+X-Content-Type-Options=nosniff
+X-Frame-Options=DENY
+X-Xss-Protection=0
+
+{"content":[{"id":17686,"resource":{"active":true,"assetCategory":"REGULAR","category":{"id":1,"name":"Ресурс"},"id":6927,"imagePath":null,"name":"nsp-output-d872a961-8681-4f45-b428-70cc6c38b3ac-raw-_1793439370777_T1","nonSeries":false,"notes":null,"properties":[],"resourceFaitaAlias":null,"unit":{"id":1,"name":"штуки","shortName":"шт","active":true},"updatedAt":"2026-10-31T09:36:10.177267Z"},"amount":20.00000,"bookedAmount":0,"weight":0,"alertLimit":null,"version":2},{"id":17688,"resource":{"active":true,"assetCategory":"REGULAR","category":{"id":1,"name":"Ресурс"},"id":6928,"imagePath":null,"name":"nsp-output-d872a961-8681-4f45-b428-70cc6c38b3ac-product","nonSeries":true,"notes":null,"properties":[],"resourceFaitaAlias":null,"unit":{"id":1,"name":"штуки","shortName":"шт","active":true},"updatedAt":"2026-10-31T09:36:16.501815Z"},"amount":0.00000,"bookedAmount":0,"weight":0,"alertLimit":null,"version":2}],"page":{"size":500,"number":0,"totalElements":2,"totalPages":1}}

@@ -1,0 +1,16 @@
+HTTP/1.1 200 OK
+Cache-Control=no-cache, no-store, max-age=0, must-revalidate
+Content-Length=524
+Content-Type=application/json
+Date=Tue, 27 Oct 2026 11:50:04 GMT
+Expires=0
+Pragma=no-cache
+Strict-Transport-Security=max-age=31536000 ; includeSubDomains
+Vary=Origin
+Vary=Access-Control-Request-Method
+Vary=Access-Control-Request-Headers
+X-Content-Type-Options=nosniff
+X-Frame-Options=DENY
+X-Xss-Protection=0
+
+{"content":[{"resourceId":1600,"resourceName":" Ваги підлогові промислові ","resourceCategoryId":31,"resourceCategoryName":"Техніка","unit":"штуки","produced":0,"relocated":0,"used":0,"usedPm":0,"usedSbs":0,"stockTotal":309.00000,"stockInRoot":309.00000}],"page":{"size":1,"number":0,"totalElements":5,"totalPages":5},"totals":[{"unit":"штуки","produced":5935.00000,"relocated":1930.00000,"used":53287,"usedPm":15745,"usedSbs":37542,"stockTotal":7586.00000,"stockInRoot":5151.00000}]}

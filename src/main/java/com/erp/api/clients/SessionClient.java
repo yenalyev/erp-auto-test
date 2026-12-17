@@ -175,4 +175,30 @@ public class SessionClient extends BaseClient {
                 .extract()
                 .response();
     }
+
+    /** Repeated parts preserve the browser's attachment order for create and edit. */
+    public Response executeMultipartFiles(io.restassured.http.Method method, String path,
+                                         Map<String, String> cookies, Object request,
+                                         String partName, java.util.List<UploadFile> files) {
+        String json;
+        try {
+            json = MULTIPART_MAPPER.writeValueAsString(request);
+        } catch (JsonProcessingException e) {
+            throw new IllegalStateException("Failed to serialize attachment request", e);
+        }
+        var config = HttpClientSupport.config();
+        config = config.httpClient(config.getHttpClientConfig()
+                .httpMultipartMode(org.apache.http.entity.mime.HttpMultipartMode.RFC6532));
+        var multipart = given().config(config.multiPartConfig(
+                        io.restassured.config.MultiPartConfig.multiPartConfig().defaultCharset("UTF-8")))
+                .baseUri(ConfigProvider.getBackendUrl()).accept(io.restassured.http.ContentType.ANY)
+                .cookies(cookies != null ? cookies : Map.of())
+                .multiPart(new io.restassured.builder.MultiPartSpecBuilder(json)
+                        .controlName("request").mimeType("application/json").charset("UTF-8").build())
+                .filter(new SafeHttpDiagnosticsFilter());
+        for (var file : files) multipart.multiPart(partName, file.name(), file.bytes(), file.mimeType());
+        return multipart.request(method, path).then().spec(responseSpec).extract().response();
+    }
+
+    public record UploadFile(String name, String mimeType, byte[] bytes) {}
 }

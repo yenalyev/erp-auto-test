@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testng-results ignored="0" total="2" passed="2" failed="0" skipped="0">
+  <reporter-output>
+  </reporter-output>
+  <suite started-at="2026-12-07T11:22:11 EET" name="Surefire suite" finished-at="2026-12-07T11:23:50 EET" duration-ms="98433">
+    <groups>
+      <group name="entity-change-reader">
+        <method signature="EntityChangeRequestApiTest.techMapScopedReaderCannotDecide(com.erp.models.access.GrantScopeKind)[pri:0, instance:com.erp.tests.functional.change_request.EntityChangeRequestApiTest@1536ea40]" name="techMapScopedReaderCannotDecide" class="com.erp.tests.functional.change_request.EntityChangeRequestApiTest"/>
+      </group> <!-- entity-change-reader -->
+    </groups>
+    <test started-at="2026-12-07T11:22:11 EET" name="Surefire test" finished-at="2026-12-07T11:23:50 EET" duration-ms="98433">
+      <class name="com.erp.tests.functional.change_request.EntityChangeRequestApiTest">
+        <test-method is-config="true" signature="globalSetup()[pri:0, instance:com.erp.tests.functional.change_request.EntityChangeRequestApiTest@1536ea40]" started-at="2026-12-07T11:22:04 EET" name="globalSetup" finished-at="2026-12-07T11:22:11 EET" duration-ms="7493" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- globalSetup -->
+        <test-method is-config="true" signature="baseTestClassSetup()[pri:0, instance:com.erp.tests.functional.change_request.EntityChangeRequestApiTest@1536ea40]" started-at="2026-12-07T11:22:11 EET" name="baseTestClassSetup" finished-at="2026-12-07T11:22:11 EET" duration-ms="12" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- baseTestClassSetup -->
+        <test-method is-config="true" signature="setupFunctionalContext()[pri:0, instance:com.erp.tests.functional.change_request.EntityChangeRequestApiTest@1536ea40]" started-at="2026-12-07T11:22:11 EET" name="setupFunctionalContext" finished-at="2026-12-07T11:22:11 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- setupFunctionalContext -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.change_request.EntityChangeRequestApiTest@1536ea40]" started-at="2026-12-07T11:22:11 EET" name="testSetup" finished-at="2026-12-07T11:22:11 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method is-config="true" signature="arrange(java.lang.reflect.Method)[pri:0, instance:com.erp.tests.functional.change_request.EntityChangeRequestApiTest@1536ea40]" started-at="2026-12-07T11:22:11 EET" name="arrange" finished-at="2026-12-07T11:22:27 EET" duration-ms="15360" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[public void com.erp.tests.functional.change_request.EntityChangeRequestApiTest.techMapScopedReaderCannotDecide(com.erp.models.access.GrantScopeKind)]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- arrange -->
+        <test-method signature="techMapScopedReaderCannotDecide(com.erp.models.access.GrantScopeKind)[pri:0, instance:com.erp.tests.functional.change_request.EntityChangeRequestApiTest@1536ea40]" started-at="2026-12-07T11:22:27 EET" name="techMapScopedReaderCannotDecide" data-provider="readerScopes" finished-at="2026-12-07T11:22:49 EET" duration-ms="22280" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[LOCATION]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- techMapScopedReaderCannotDecide -->
+        <test-method is-config="true" signature="cleanup()[pri:0, instance:com.erp.tests.functional.change_request.EntityChangeRequestApiTest@1536ea40]" started-at="2026-12-07T11:22:49 EET" name="cleanup" finished-at="2026-12-07T11:23:06 EET" duration-ms="17096" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanup -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.change_request.EntityChangeRequestApiTest@1536ea40]" started-at="2026-12-07T11:23:06 EET" name="testTeardown" finished-at="2026-12-07T11:23:06 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.change_request.EntityChangeRequestApiTest@1536ea40]" started-at="2026-12-07T11:23:06 EET" name="testSetup" finished-at="2026-12-07T11:23:06 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method is-config="true" signature="arrange(java.lang.reflect.Method)[pri:0, instance:com.erp.tests.functional.change_request.EntityChangeRequestApiTest@1536ea40]" started-at="2026-12-07T11:23:06 EET" name="arrange" finished-at="2026-12-07T11:23:10 EET" duration-ms="3538" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[public void com.erp.tests.functional.change_request.EntityChangeRequestApiTest.techMapScopedReaderCannotDecide(com.erp.models.access.GrantScopeKind)]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- arrange -->
+        <test-method signature="techMapScopedReaderCannotDecide(com.erp.models.access.GrantScopeKind)[pri:0, instance:com.erp.tests.functional.change_request.EntityChangeRequestApiTest@1536ea40]" started-at="2026-12-07T11:23:10 EET" name="techMapScopedReaderCannotDecide" data-provider="readerScopes" finished-at="2026-12-07T11:23:31 EET" duration-ms="21048" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[SUBTREE]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- techMapScopedReaderCannotDecide -->
+        <test-method is-config="true" signature="cleanup()[pri:0, instance:com.erp.tests.functional.change_request.EntityChangeRequestApiTest@1536ea40]" started-at="2026-12-07T11:23:31 EET" name="cleanup" finished-at="2026-12-07T11:23:49 EET" duration-ms="18690" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanup -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.change_request.EntityChangeRequestApiTest@1536ea40]" started-at="2026-12-07T11:23:49 EET" name="testTeardown" finished-at="2026-12-07T11:23:49 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="classTeardown()[pri:0, instance:com.erp.tests.functional.change_request.EntityChangeRequestApiTest@1536ea40]" started-at="2026-12-07T11:23:50 EET" name="classTeardown" finished-at="2026-12-07T11:23:50 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- classTeardown -->
+        <test-method is-config="true" signature="globalTeardown()[pri:0, instance:com.erp.tests.functional.change_request.EntityChangeRequestApiTest@1536ea40]" started-at="2026-12-07T11:23:50 EET" name="globalTeardown" finished-at="2026-12-07T11:23:50 EET" duration-ms="235" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- globalTeardown -->
+      </class> <!-- com.erp.tests.functional.change_request.EntityChangeRequestApiTest -->
+    </test> <!-- Surefire test -->
+  </suite> <!-- Surefire suite -->
+</testng-results>

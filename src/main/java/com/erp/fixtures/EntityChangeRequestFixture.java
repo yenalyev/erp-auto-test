@@ -5,9 +5,11 @@ import com.erp.api.endpoints.ApiEndpointDefinition;
 import com.erp.data.factories.ResourceDataFactory;
 import com.erp.data.factories.tech_map.TechnologicalMapDataFactory;
 import com.erp.enums.UserRole;
+import com.erp.models.access.GrantScopeKind;
 import com.erp.models.query.TechnologicalMapListQuery;
 import com.erp.models.response.*;
 import com.erp.test_context.TestContext;
+import com.erp.utils.auth.PlaywrightSessionProvider;
 import io.qameta.allure.Step;
 import io.restassured.response.Response;
 
@@ -26,6 +28,10 @@ public class EntityChangeRequestFixture {
     private final StorageFixture storages;
     private final ResourceFixture resources;
     private final TechnologicalMapFixture maps;
+    private final UserFixture users;
+    private final AccessFixture access;
+    private UserFixture.BusinessActor reader;
+    private boolean readerBound;
     private final List<Long> resourceIds = new ArrayList<>();
     private final Set<Long> mapIds = new LinkedHashSet<>();
     private final Set<Long> requestIds = new LinkedHashSet<>();
@@ -36,6 +42,8 @@ public class EntityChangeRequestFixture {
         storages = new StorageFixture(context, executor);
         resources = new ResourceFixture(context, executor);
         maps = new TechnologicalMapFixture(context, executor);
+        users = new UserFixture(context, executor);
+        access = new AccessFixture(context, executor);
     }
 
     @Step("Підготувати власні локації та контрольний каталог")
@@ -70,6 +78,22 @@ public class EntityChangeRequestFixture {
     public long sourceId() { return resource ? sourceResource.getId() : sourceMap.getId(); }
     public String sourceName() { return resource ? sourceResource.getName() : sourceMap.getName(); }
     public String entityIdField() { return resource ? "resourceId" : "techMapId"; }
+
+    @Step("Створити заявника без права рішення із правом {scope} на власну локацію/піддерево")
+    public UserRole bindReader(PlaywrightSessionProvider playwright, GrantScopeKind scope) {
+        reader = users.createPermissionActor(playwright, List.of(), List.of());
+        // Canonical catalog permissions bundle request read/create; raw controller actions are not grant keys.
+        String permission = resource ? "resource.suggest" : "tech-map.suggest";
+        access.ensureGrants(reader.userId(), List.of(), List.of(permission), scope,
+                scope == GrantScopeKind.SUBTREE ? root.getId() : location.getId());
+        assertThat(access.hasEffectivePermission(reader.userId(), permission, location.getId())).isTrue();
+        assertThat(access.hasEffectivePermission(reader.userId(), "resource.manage", null)).isFalse();
+        assertThat(access.hasEffectivePermission(reader.userId(), "tech-map.update", location.getId())).isFalse();
+        assertThat(access.hasEffectivePermission(reader.userId(), "tech-map.edit-locked", location.getId())).isFalse();
+        readerBound = true;
+        executor.setSessionForRole(UserRole.DYNAMIC_LOCATION_OWNER, reader.username(), reader.password());
+        return UserRole.DYNAMIC_LOCATION_OWNER;
+    }
 
     /** Exact client shape: JSON request part for resources, JSON body for maps; full proposal snapshot. */
     public Map<String, Object> payload(boolean update, String reason) {
@@ -164,6 +188,15 @@ public class EntityChangeRequestFixture {
     @Step("Cleanup власних запитів, каталогу та локацій з повторним GET")
     public void cleanup() {
         List<Throwable> failures = new ArrayList<>();
+        if (readerBound) attempt(failures, () -> {
+            executor.restoreDefaultSessionForRole(UserRole.DYNAMIC_LOCATION_OWNER);
+            readerBound = false;
+        });
+        if (reader != null) attempt(failures, () -> {
+            users.deactivateUser(UserRole.ADMIN, reader.userId());
+            assertThat(users.getUser(UserRole.ADMIN, reader.userId()).isEnabled()).isFalse();
+        });
+        attempt(failures, users::deactivateTrackedUsers);
         for (long id : requestIds) attempt(failures, () -> {
             Response request = read(id);
             if ("NEW".equals(request.jsonPath().getString("status"))) {

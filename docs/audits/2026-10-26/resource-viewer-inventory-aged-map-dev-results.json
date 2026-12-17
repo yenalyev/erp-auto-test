@@ -1,0 +1,201 @@
+{
+  "environment": "dev",
+  "date": "2026-10-26",
+  "testCaseId": "TC-RVW-BOM-031",
+  "scenario": "Tech map dated three days before inventory stock creation and issue",
+  "status": "passed",
+  "techMapDate": "2026-10-23T12:00:00Z",
+  "inventoryStartedAt": "2026-10-26T12:33:39.9110000+00:00",
+  "movementDate": "2026-10-26",
+  "expected": {
+    "issuedA": 4,
+    "componentUsage": 2,
+    "componentSumB": 8,
+    "isProduct": true
+  },
+  "actual": {
+    "componentSumB": 8.0,
+    "isProduct": true,
+    "componentJournalRows": 1
+  },
+  "dataPreparation": "A fresh isolated tech map was created via API. Only created_at of its owned ID 2659 was set to 2026-10-23T12:00:00Z via JDBC before inventory creation; API GET confirmed the date. No production record was created for this batch.",
+  "evidence": {
+    "fixture": {
+      "mapAgeDays": 3,
+      "map": {
+        "id": 2659,
+        "name": "RVW-BOM-NB-1793018017967",
+        "type": "PRODUCTION",
+        "version": 1,
+        "groupId": "f6b07b36-0012-472d-b86f-66401319b3b5",
+        "dateTime": 1792756800.0,
+        "storages": [
+          {
+            "id": 5052,
+            "name": "tsuk-production--loc_1793018014762_T1",
+            "notes": null
+          }
+        ],
+        "input": [
+          {
+            "resource": {
+              "id": 5682,
+              "name": "RVW-ALC-NB-1793018016971_1793018016974_T1",
+              "active": null,
+              "unit": {
+                "id": 1,
+                "name": "штуки",
+                "shortName": "шт"
+              },
+              "category": null,
+              "imagePath": null
+            },
+            "amount": 2.0,
+            "totalAmount": null
+          }
+        ],
+        "output": [
+          {
+            "resource": {
+              "id": 5683,
+              "name": "RVW-P-NB-1793018016971_1793018017462_T1",
+              "active": null,
+              "unit": {
+                "id": 1,
+                "name": "штуки",
+                "shortName": "шт"
+              },
+              "category": null,
+              "imagePath": null
+            },
+            "amount": 1.0,
+            "totalAmount": null
+          }
+        ],
+        "groups": []
+      },
+      "relocation": {
+        "id": 25984,
+        "type": "RESOURCE",
+        "state": "CREATED",
+        "description": "Для автомобілів",
+        "invoiceNumber": null,
+        "items": [
+          {
+            "resource": {
+              "id": 5683,
+              "name": "RVW-P-NB-1793018016971_1793018017462_T1",
+              "active": true,
+              "unit": {
+                "id": 1,
+                "name": "штуки",
+                "shortName": "шт"
+              },
+              "category": {
+                "id": 1,
+                "name": "Ресурс",
+                "notes": null
+              },
+              "imagePath": null
+            },
+            "amount": 4.0,
+            "batches": [
+              {
+                "id": 48961,
+                "amount": 4.0,
+                "batchUuid": "06858226-16ce-47e6-a35e-7beb4f5f98de",
+                "batchNumber": "Партія невідомого походження",
+                "isProduced": false,
+                "paidAmount": null,
+                "accResourceId": null
+              }
+            ]
+          }
+        ],
+        "equipmentItems": [],
+        "sender": {
+          "id": 5052,
+          "name": "tsuk-production--loc_1793018014762_T1",
+          "notes": null
+        },
+        "recipient": {
+          "id": 5053,
+          "name": "battalion--loc_1793018015758_T1",
+          "notes": null
+        },
+        "date": [
+          2026,
+          10,
+          26
+        ],
+        "receivedAt": null,
+        "canGenerateInvoice": true,
+        "hasExternalInvoicePhoto": null,
+        "isPaidByCash": null,
+        "paidAmount": null,
+        "sendingPersonName": null,
+        "sendingPersonRank": null,
+        "receivingPersonName": null,
+        "receivingPersonRank": null,
+        "createdAt": 1793018024.8844645,
+        "orderId": null,
+        "version": 0
+      }
+    },
+    "viewer": {
+      "content": [
+        {
+          "amount": 4.0,
+          "date": "2026-10-26",
+          "hasInvoice": false,
+          "ingredients": [
+            {
+              "groupedFrom": [],
+              "name": "RVW-ALC-NB-1793018016971_1793018016974_T1",
+              "resourceId": 5682,
+              "totallyUsage": 8.0,
+              "unit": "шт",
+              "usage": 2
+            }
+          ],
+          "invoiceNumber": null,
+          "isProduct": true,
+          "product": {
+            "id": 5683,
+            "name": "RVW-P-NB-1793018016971_1793018017462_T1"
+          },
+          "recipient": {
+            "id": 5053,
+            "name": "battalion--loc_1793018015758_T1"
+          },
+          "relocationId": 25984,
+          "sender": {
+            "id": 5052,
+            "name": "tsuk-production--loc_1793018014762_T1"
+          },
+          "state": "CREATED",
+          "unit": "шт"
+        }
+      ],
+      "page": {
+        "number": 0,
+        "size": 9999,
+        "totalElements": 1,
+        "totalPages": 1
+      },
+      "sums": [
+        {
+          "amount": 8.0,
+          "groupedFrom": [],
+          "resourceId": 5682,
+          "resourceName": "RVW-ALC-NB-1793018016971_1793018016974_T1",
+          "shortName": "шт"
+        }
+      ]
+    }
+  },
+  "cleanup": "Completed without configuration failures: test map deactivated, mode restored, locations archived, temporary role revoked and actor deactivated",
+  "outcome": "PASS for a map dated three days earlier. The earlier failed control used a map created on the same calendar day as inventory and issue; that failure is a separate date-boundary scenario.",
+  "reproduction": "mvn -o test -Denv=dev -Dtest=ResourceViewerBomApiTest#testInventoryCreatedProductFallsBackToHistoricalTechMap -Drvw.inventory.techMapAgeDays=3 -Duse.database=true -Dssh.enabled=false -Dtcm.enabled=false -Dgoogle.sheets.enabled=false -Dframework.browser.channel=chrome",
+  "log": "C:\\Users\\gigam\\IdeaProjects\\erp-auto-test\\target\\resource-viewer-future-map-recheck-20261026\\maven-aged-map-retry.log"
+}

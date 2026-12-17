@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testng-results ignored="0" total="3" passed="3" failed="0" skipped="0">
+  <reporter-output>
+  </reporter-output>
+  <suite started-at="2026-10-27T14:17:59 EET" name="Unit analytics" finished-at="2026-10-27T14:18:28 EET" duration-ms="29151">
+    <groups>
+      <group name="unit-analytics-source">
+        <method signature="UnitAnalyticsCorrectionsApiTest.receivedAmountsExcludeForeignSenders(com.erp.api.endpoints.ApiEndpointDefinition)[pri:0, instance:com.erp.tests.functional.analytics.UnitAnalyticsCorrectionsApiTest@3cc79c02]" name="receivedAmountsExcludeForeignSenders" class="com.erp.tests.functional.analytics.UnitAnalyticsCorrectionsApiTest"/>
+      </group> <!-- unit-analytics-source -->
+      <group name="unit-analytics-corrections">
+        <method signature="UnitAnalyticsCorrectionsApiTest.receivedAmountsExcludeForeignSenders(com.erp.api.endpoints.ApiEndpointDefinition)[pri:0, instance:com.erp.tests.functional.analytics.UnitAnalyticsCorrectionsApiTest@3cc79c02]" name="receivedAmountsExcludeForeignSenders" class="com.erp.tests.functional.analytics.UnitAnalyticsCorrectionsApiTest"/>
+      </group> <!-- unit-analytics-corrections -->
+    </groups>
+    <test started-at="2026-10-27T14:17:59 EET" name="Unit analytics API and UI" finished-at="2026-10-27T14:18:28 EET" duration-ms="29151">
+      <class name="com.erp.tests.functional.analytics.UnitAnalyticsCorrectionsApiTest">
+        <test-method is-config="true" signature="globalSetup()[pri:0, instance:com.erp.tests.functional.analytics.UnitAnalyticsCorrectionsApiTest@3cc79c02]" started-at="2026-10-27T14:17:47 EET" name="globalSetup" finished-at="2026-10-27T14:17:59 EET" duration-ms="11293" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- globalSetup -->
+        <test-method is-config="true" signature="baseTestClassSetup()[pri:0, instance:com.erp.tests.functional.analytics.UnitAnalyticsCorrectionsApiTest@3cc79c02]" started-at="2026-10-27T14:17:59 EET" name="baseTestClassSetup" finished-at="2026-10-27T14:17:59 EET" duration-ms="19" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- baseTestClassSetup -->
+        <test-method is-config="true" signature="setupFunctionalContext()[pri:0, instance:com.erp.tests.functional.analytics.UnitAnalyticsCorrectionsApiTest@3cc79c02]" started-at="2026-10-27T14:17:59 EET" name="setupFunctionalContext" finished-at="2026-10-27T14:17:59 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- setupFunctionalContext -->
+        <test-method is-config="true" signature="prepareOwnMovements()[pri:0, instance:com.erp.tests.functional.analytics.UnitAnalyticsCorrectionsApiTest@3cc79c02]" started-at="2026-10-27T14:17:59 EET" name="prepareOwnMovements" finished-at="2026-10-27T14:18:17 EET" duration-ms="18140" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- prepareOwnMovements -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.analytics.UnitAnalyticsCorrectionsApiTest@3cc79c02]" started-at="2026-10-27T14:18:17 EET" name="testSetup" finished-at="2026-10-27T14:18:17 EET" duration-ms="5" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="receivedAmountsExcludeForeignSenders(com.erp.api.endpoints.ApiEndpointDefinition)[pri:0, instance:com.erp.tests.functional.analytics.UnitAnalyticsCorrectionsApiTest@3cc79c02]" started-at="2026-10-27T14:18:17 EET" name="receivedAmountsExcludeForeignSenders" data-provider="analyticsViews" finished-at="2026-10-27T14:18:21 EET" duration-ms="4017" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[GET /api/v1/unit-analytics [default] → void]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- receivedAmountsExcludeForeignSenders -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.analytics.UnitAnalyticsCorrectionsApiTest@3cc79c02]" started-at="2026-10-27T14:18:21 EET" name="testTeardown" finished-at="2026-10-27T14:18:21 EET" duration-ms="4" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.analytics.UnitAnalyticsCorrectionsApiTest@3cc79c02]" started-at="2026-10-27T14:18:21 EET" name="testSetup" finished-at="2026-10-27T14:18:21 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="receivedAmountsExcludeForeignSenders(com.erp.api.endpoints.ApiEndpointDefinition)[pri:0, instance:com.erp.tests.functional.analytics.UnitAnalyticsCorrectionsApiTest@3cc79c02]" started-at="2026-10-27T14:18:21 EET" name="receivedAmountsExcludeForeignSenders" data-provider="analyticsViews" finished-at="2026-10-27T14:18:22 EET" duration-ms="704" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[GET /api/v1/unit-analytics/by-month [default] → void]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- receivedAmountsExcludeForeignSenders -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.analytics.UnitAnalyticsCorrectionsApiTest@3cc79c02]" started-at="2026-10-27T14:18:22 EET" name="testTeardown" finished-at="2026-10-27T14:18:22 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.analytics.UnitAnalyticsCorrectionsApiTest@3cc79c02]" started-at="2026-10-27T14:18:22 EET" name="testSetup" finished-at="2026-10-27T14:18:22 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="receivedAmountsExcludeForeignSenders(com.erp.api.endpoints.ApiEndpointDefinition)[pri:0, instance:com.erp.tests.functional.analytics.UnitAnalyticsCorrectionsApiTest@3cc79c02]" started-at="2026-10-27T14:18:22 EET" name="receivedAmountsExcludeForeignSenders" data-provider="analyticsViews" finished-at="2026-10-27T14:18:23 EET" duration-ms="659" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[GET /api/v1/unit-analytics/by-resource [default] → void]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- receivedAmountsExcludeForeignSenders -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.analytics.UnitAnalyticsCorrectionsApiTest@3cc79c02]" started-at="2026-10-27T14:18:23 EET" name="testTeardown" finished-at="2026-10-27T14:18:23 EET" duration-ms="3" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="cleanupOwnMovements()[pri:0, instance:com.erp.tests.functional.analytics.UnitAnalyticsCorrectionsApiTest@3cc79c02]" started-at="2026-10-27T14:18:23 EET" name="cleanupOwnMovements" finished-at="2026-10-27T14:18:28 EET" duration-ms="5052" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupOwnMovements -->
+        <test-method is-config="true" signature="classTeardown()[pri:0, instance:com.erp.tests.functional.analytics.UnitAnalyticsCorrectionsApiTest@3cc79c02]" started-at="2026-10-27T14:18:28 EET" name="classTeardown" finished-at="2026-10-27T14:18:28 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- classTeardown -->
+        <test-method is-config="true" signature="globalTeardown()[pri:0, instance:com.erp.tests.functional.analytics.UnitAnalyticsCorrectionsApiTest@3cc79c02]" started-at="2026-10-27T14:18:28 EET" name="globalTeardown" finished-at="2026-10-27T14:18:28 EET" duration-ms="426" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- globalTeardown -->
+      </class> <!-- com.erp.tests.functional.analytics.UnitAnalyticsCorrectionsApiTest -->
+    </test> <!-- Unit analytics API and UI -->
+  </suite> <!-- Unit analytics -->
+</testng-results>

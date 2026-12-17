@@ -1,0 +1,141 @@
+{
+  "environment": "dev",
+  "endpoint": "https://dev.cukerochka.sbs",
+  "runDirectory": "target\\mshp-excel-dev-20261028-01",
+  "timezone": "Europe/Kyiv",
+  "counts": {
+    "FAIL": 8
+  },
+  "testngCounts": {
+    "passed": "0",
+    "failed": "8",
+    "skipped": "0",
+    "total": "8"
+  },
+  "configurationFailures": [],
+  "attachments": [
+    {
+      "testCaseId": "TC-MSHP-XLSX-UI-002",
+      "name": "TC-MSHP-XLSX-UI-002 — пошук cloth",
+      "path": "docs\\audits\\2026-10-28\\mshp-excel-dev-20261028-01-evidence\\TC-MSHP-XLSX-UI-002-0.png"
+    },
+    {
+      "testCaseId": "TC-MSHP-XLSX-UI-002",
+      "name": "TC-MSHP-XLSX-UI-002 - failure",
+      "path": "docs\\audits\\2026-10-28\\mshp-excel-dev-20261028-01-evidence\\TC-MSHP-XLSX-UI-002-1.png"
+    },
+    {
+      "testCaseId": "TC-MSHP-XLSX-UI-005",
+      "name": "TC-MSHP-XLSX-UI-005 — перетин фільтрів",
+      "path": "docs\\audits\\2026-10-28\\mshp-excel-dev-20261028-01-evidence\\TC-MSHP-XLSX-UI-005-0.png"
+    },
+    {
+      "testCaseId": "TC-MSHP-XLSX-UI-005",
+      "name": "TC-MSHP-XLSX-UI-005 - failure",
+      "path": "docs\\audits\\2026-10-28\\mshp-excel-dev-20261028-01-evidence\\TC-MSHP-XLSX-UI-005-1.png"
+    },
+    {
+      "testCaseId": "TC-MSHP-XLSX-UI-001",
+      "name": "TC-MSHP-XLSX-UI-001 — журнал і кнопка експорту",
+      "path": "docs\\audits\\2026-10-28\\mshp-excel-dev-20261028-01-evidence\\TC-MSHP-XLSX-UI-001-0.png"
+    },
+    {
+      "testCaseId": "TC-MSHP-XLSX-UI-001",
+      "name": "TC-MSHP-XLSX-UI-001 - failure",
+      "path": "docs\\audits\\2026-10-28\\mshp-excel-dev-20261028-01-evidence\\TC-MSHP-XLSX-UI-001-1.png"
+    },
+    {
+      "testCaseId": "TC-MSHP-XLSX-UI-004",
+      "name": "TC-MSHP-XLSX-UI-004 — один день, обидві межі",
+      "path": "docs\\audits\\2026-10-28\\mshp-excel-dev-20261028-01-evidence\\TC-MSHP-XLSX-UI-004-0.png"
+    },
+    {
+      "testCaseId": "TC-MSHP-XLSX-UI-004",
+      "name": "TC-MSHP-XLSX-UI-004 - failure",
+      "path": "docs\\audits\\2026-10-28\\mshp-excel-dev-20261028-01-evidence\\TC-MSHP-XLSX-UI-004-1.png"
+    },
+    {
+      "testCaseId": "TC-MSHP-XLSX-UI-007",
+      "name": "TC-MSHP-XLSX-UI-007 - failure",
+      "path": "docs\\audits\\2026-10-28\\mshp-excel-dev-20261028-01-evidence\\TC-MSHP-XLSX-UI-007-0.png"
+    },
+    {
+      "testCaseId": "TC-MSHP-XLSX-UI-008",
+      "name": "TC-MSHP-XLSX-UI-008 - failure",
+      "path": "docs\\audits\\2026-10-28\\mshp-excel-dev-20261028-01-evidence\\TC-MSHP-XLSX-UI-008-0.png"
+    },
+    {
+      "testCaseId": "TC-MSHP-XLSX-UI-003",
+      "name": "TC-MSHP-XLSX-UI-003 — категорія та A",
+      "path": "docs\\audits\\2026-10-28\\mshp-excel-dev-20261028-01-evidence\\TC-MSHP-XLSX-UI-003-0.png"
+    },
+    {
+      "testCaseId": "TC-MSHP-XLSX-UI-003",
+      "name": "TC-MSHP-XLSX-UI-003 - failure",
+      "path": "docs\\audits\\2026-10-28\\mshp-excel-dev-20261028-01-evidence\\TC-MSHP-XLSX-UI-003-1.png"
+    },
+    {
+      "testCaseId": "TC-MSHP-XLSX-UI-006",
+      "name": "TC-MSHP-XLSX-UI-006 - failure",
+      "path": "docs\\audits\\2026-10-28\\mshp-excel-dev-20261028-01-evidence\\TC-MSHP-XLSX-UI-006-0.png"
+    }
+  ],
+  "results": [
+    {
+      "testCaseId": "TC-MSHP-XLSX-UI-001",
+      "status": "FAIL",
+      "durationMs": 7939,
+      "executedAt": "2026-10-28T10:59:32.858000",
+      "errorMessage": "Error {\n  message='InvalidSelectorError: Error while parsing selector `button[name=/(?i)(експорт.*excel|excel.*експорт)/i]`: Invalid regular expression: /(?i)(експорт.*excel|excel.*експорт)/i: Invalid group\n    at readRegularExpression (<anonymous>:2600:13)\n    at readAttribute (<anonymous>:2646:15)\n    at parseAttributeSelector (<anonymous>:2688:28)\n    at Object.queryAll (<anonymous>:3167:22)\n    at InjectedScript._queryEngineAll (<anonymous>:5916:49)\n    at InjectedScript.querySelectorAll (<anonymous>:5903:30)\n    at eval (eval at evaluate (:234:30), <anonymous>:6:40)\n    at UtilityScript.evaluate (<anonymous>:236:17)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)\n  name='Error\n  stack='Error: InvalidSelectorError: Error while parsing selector `button[name=/(?i)(експорт.*excel|excel.*експорт)/i]`: Invalid regular expression: /(?i)(експорт.*excel|excel.*експорт)/i: Invalid group\n    at readRegularExpression (<anonymous>:2600:13)\n    at readAttribute (<anonymous>:2646:15)\n    at parseAttributeSelector (<anonymous>:2688:28)\n    at Object.queryAll (<anonymous>:3167:22)\n    at InjectedScript._queryEngineAll (<anonymous>:5916:49)\n    at InjectedScript.querySelectorAll (<anonymous>:5903:30)\n    at eval (eval at evaluate (:234:30), <anonymous>:6:40)\n    at UtilityScript.evaluate (<anonymous>:236:17)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)\n    at CRExecutionContext.evaluateWithArguments (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-10498493586266942842\\package\\lib\\server\\chromium\\crExecutionContext.js:79:33)\n    at async LongStandingScope._race (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-10498493586266942842\\package\\lib\\utils\\manualPromise.js:96:14)\n    at async evaluateExpression (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-10498493586266942842\\package\\lib\\server\\javascript.js:229:12)\n    at async Frame._expectInternal (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-10498493586266942842\\package\\lib\\server\\frames.js:1344:9)\n    at async C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-10498493586266942842\\package\\lib\\server\\frames.js:1271:18\n    at async ProgressController.run (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-10498493586266942842\\package\\lib\\server\\progress.js:79:22)\n    at async Frame._expectImpl (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-10498493586266942842\\package\\lib\\server\\frames.js:1270:31)\n    at async Frame.expect (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-10498493586266942842\\package\\lib\\server\\frames.js:1241:20)\n    at async FrameDispatcher.expect (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-10498493586266942842\\package\\lib\\server\\dispatchers\\frameDispatcher.js:281:20)\n    at async LongStandingScope._race (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-10498493586266942842\\package\\lib\\utils\\manualPromise.js:96:14)\n}\nCall log:\n-   - Locator.expect with timeout 5000ms\n-   - waiting for internal:role=button[name=/(?i)(експорт.*excel|excel.*експорт)/i]\n"
+    },
+    {
+      "testCaseId": "TC-MSHP-XLSX-UI-002",
+      "status": "FAIL",
+      "durationMs": 3736,
+      "executedAt": "2026-10-28T10:59:52.821000",
+      "errorMessage": "Error {\n  message='InvalidSelectorError: Error while parsing selector `button[name=/(?i)(експорт.*excel|excel.*експорт)/i]`: Invalid regular expression: /(?i)(експорт.*excel|excel.*експорт)/i: Invalid group\n    at readRegularExpression (<anonymous>:2600:13)\n    at readAttribute (<anonymous>:2646:15)\n    at parseAttributeSelector (<anonymous>:2688:28)\n    at Object.queryAll (<anonymous>:3167:22)\n    at InjectedScript._queryEngineAll (<anonymous>:5916:49)\n    at InjectedScript.querySelectorAll (<anonymous>:5903:30)\n    at eval (eval at evaluate (:234:30), <anonymous>:6:40)\n    at UtilityScript.evaluate (<anonymous>:236:17)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)\n  name='Error\n  stack='Error: InvalidSelectorError: Error while parsing selector `button[name=/(?i)(експорт.*excel|excel.*експорт)/i]`: Invalid regular expression: /(?i)(експорт.*excel|excel.*експорт)/i: Invalid group\n    at readRegularExpression (<anonymous>:2600:13)\n    at readAttribute (<anonymous>:2646:15)\n    at parseAttributeSelector (<anonymous>:2688:28)\n    at Object.queryAll (<anonymous>:3167:22)\n    at InjectedScript._queryEngineAll (<anonymous>:5916:49)\n    at InjectedScript.querySelectorAll (<anonymous>:5903:30)\n    at eval (eval at evaluate (:234:30), <anonymous>:6:40)\n    at UtilityScript.evaluate (<anonymous>:236:17)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)\n    at CRExecutionContext.evaluateWithArguments (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-10498493586266942842\\package\\lib\\server\\chromium\\crExecutionContext.js:79:33)\n    at async LongStandingScope._race (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-10498493586266942842\\package\\lib\\utils\\manualPromise.js:96:14)\n    at async evaluateExpression (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-10498493586266942842\\package\\lib\\server\\javascript.js:229:12)\n    at async Frame._expectInternal (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-10498493586266942842\\package\\lib\\server\\frames.js:1344:9)\n    at async C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-10498493586266942842\\package\\lib\\server\\frames.js:1271:18\n    at async ProgressController.run (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-10498493586266942842\\package\\lib\\server\\progress.js:79:22)\n    at async Frame._expectImpl (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-10498493586266942842\\package\\lib\\server\\frames.js:1270:31)\n    at async Frame.expect (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-10498493586266942842\\package\\lib\\server\\frames.js:1241:20)\n    at async FrameDispatcher.expect (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-10498493586266942842\\package\\lib\\server\\dispatchers\\frameDispatcher.js:281:20)\n    at async LongStandingScope._race (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-10498493586266942842\\package\\lib\\utils\\manualPromise.js:96:14)\n}\nCall log:\n-   - Locator.expect with timeout 5000ms\n-   - waiting for internal:role=button[name=/(?i)(експорт.*excel|excel.*експорт)/i]\n"
+    },
+    {
+      "testCaseId": "TC-MSHP-XLSX-UI-003",
+      "status": "FAIL",
+      "durationMs": 5500,
+      "executedAt": "2026-10-28T10:59:22.063000",
+      "errorMessage": "Error {\n  message='InvalidSelectorError: Error while parsing selector `button[name=/(?i)(експорт.*excel|excel.*експорт)/i]`: Invalid regular expression: /(?i)(експорт.*excel|excel.*експорт)/i: Invalid group\n    at readRegularExpression (<anonymous>:2600:13)\n    at readAttribute (<anonymous>:2646:15)\n    at parseAttributeSelector (<anonymous>:2688:28)\n    at Object.queryAll (<anonymous>:3167:22)\n    at InjectedScript._queryEngineAll (<anonymous>:5916:49)\n    at InjectedScript.querySelectorAll (<anonymous>:5903:30)\n    at eval (eval at evaluate (:234:30), <anonymous>:6:40)\n    at UtilityScript.evaluate (<anonymous>:236:17)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)\n  name='Error\n  stack='Error: InvalidSelectorError: Error while parsing selector `button[name=/(?i)(експорт.*excel|excel.*експорт)/i]`: Invalid regular expression: /(?i)(експорт.*excel|excel.*експорт)/i: Invalid group\n    at readRegularExpression (<anonymous>:2600:13)\n    at readAttribute (<anonymous>:2646:15)\n    at parseAttributeSelector (<anonymous>:2688:28)\n    at Object.queryAll (<anonymous>:3167:22)\n    at InjectedScript._queryEngineAll (<anonymous>:5916:49)\n    at InjectedScript.querySelectorAll (<anonymous>:5903:30)\n    at eval (eval at evaluate (:234:30), <anonymous>:6:40)\n    at UtilityScript.evaluate (<anonymous>:236:17)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)\n    at CRExecutionContext.evaluateWithArguments (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-10498493586266942842\\package\\lib\\server\\chromium\\crExecutionContext.js:79:33)\n    at async LongStandingScope._race (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-10498493586266942842\\package\\lib\\utils\\manualPromise.js:96:14)\n    at async evaluateExpression (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-10498493586266942842\\package\\lib\\server\\javascript.js:229:12)\n    at async Frame._expectInternal (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-10498493586266942842\\package\\lib\\server\\frames.js:1344:9)\n    at async C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-10498493586266942842\\package\\lib\\server\\frames.js:1271:18\n    at async ProgressController.run (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-10498493586266942842\\package\\lib\\server\\progress.js:79:22)\n    at async Frame._expectImpl (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-10498493586266942842\\package\\lib\\server\\frames.js:1270:31)\n    at async Frame.expect (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-10498493586266942842\\package\\lib\\server\\frames.js:1241:20)\n    at async FrameDispatcher.expect (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-10498493586266942842\\package\\lib\\server\\dispatchers\\frameDispatcher.js:281:20)\n    at async LongStandingScope._race (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-10498493586266942842\\package\\lib\\utils\\manualPromise.js:96:14)\n}\nCall log:\n-   - Locator.expect with timeout 5000ms\n-   - waiting for internal:role=button[name=/(?i)(експорт.*excel|excel.*експорт)/i]\n"
+    },
+    {
+      "testCaseId": "TC-MSHP-XLSX-UI-004",
+      "status": "FAIL",
+      "durationMs": 3869,
+      "executedAt": "2026-10-28T10:59:48.656000",
+      "errorMessage": "Error {\n  message='InvalidSelectorError: Error while parsing selector `button[name=/(?i)(експорт.*excel|excel.*експорт)/i]`: Invalid regular expression: /(?i)(експорт.*excel|excel.*експорт)/i: Invalid group\n    at readRegularExpression (<anonymous>:2600:13)\n    at readAttribute (<anonymous>:2646:15)\n    at parseAttributeSelector (<anonymous>:2688:28)\n    at Object.queryAll (<anonymous>:3167:22)\n    at InjectedScript._queryEngineAll (<anonymous>:5916:49)\n    at InjectedScript.querySelectorAll (<anonymous>:5903:30)\n    at eval (eval at evaluate (:234:30), <anonymous>:6:40)\n    at UtilityScript.evaluate (<anonymous>:236:17)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)\n  name='Error\n  stack='Error: InvalidSelectorError: Error while parsing selector `button[name=/(?i)(експорт.*excel|excel.*експорт)/i]`: Invalid regular expression: /(?i)(експорт.*excel|excel.*експорт)/i: Invalid group\n    at readRegularExpression (<anonymous>:2600:13)\n    at readAttribute (<anonymous>:2646:15)\n    at parseAttributeSelector (<anonymous>:2688:28)\n    at Object.queryAll (<anonymous>:3167:22)\n    at InjectedScript._queryEngineAll (<anonymous>:5916:49)\n    at InjectedScript.querySelectorAll (<anonymous>:5903:30)\n    at eval (eval at evaluate (:234:30), <anonymous>:6:40)\n    at UtilityScript.evaluate (<anonymous>:236:17)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)\n    at CRExecutionContext.evaluateWithArguments (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-10498493586266942842\\package\\lib\\server\\chromium\\crExecutionContext.js:79:33)\n    at async LongStandingScope._race (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-10498493586266942842\\package\\lib\\utils\\manualPromise.js:96:14)\n    at async evaluateExpression (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-10498493586266942842\\package\\lib\\server\\javascript.js:229:12)\n    at async Frame._expectInternal (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-10498493586266942842\\package\\lib\\server\\frames.js:1344:9)\n    at async C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-10498493586266942842\\package\\lib\\server\\frames.js:1271:18\n    at async ProgressController.run (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-10498493586266942842\\package\\lib\\server\\progress.js:79:22)\n    at async Frame._expectImpl (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-10498493586266942842\\package\\lib\\server\\frames.js:1270:31)\n    at async Frame.expect (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-10498493586266942842\\package\\lib\\server\\frames.js:1241:20)\n    at async FrameDispatcher.expect (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-10498493586266942842\\package\\lib\\server\\dispatchers\\frameDispatcher.js:281:20)\n    at async LongStandingScope._race (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-10498493586266942842\\package\\lib\\utils\\manualPromise.js:96:14)\n}\nCall log:\n-   - Locator.expect with timeout 5000ms\n-   - waiting for internal:role=button[name=/(?i)(експорт.*excel|excel.*експорт)/i]\n"
+    },
+    {
+      "testCaseId": "TC-MSHP-XLSX-UI-005",
+      "status": "FAIL",
+      "durationMs": 4910,
+      "executedAt": "2026-10-28T10:59:27.710000",
+      "errorMessage": "Error {\n  message='InvalidSelectorError: Error while parsing selector `button[name=/(?i)(експорт.*excel|excel.*експорт)/i]`: Invalid regular expression: /(?i)(експорт.*excel|excel.*експорт)/i: Invalid group\n    at readRegularExpression (<anonymous>:2600:13)\n    at readAttribute (<anonymous>:2646:15)\n    at parseAttributeSelector (<anonymous>:2688:28)\n    at Object.queryAll (<anonymous>:3167:22)\n    at InjectedScript._queryEngineAll (<anonymous>:5916:49)\n    at InjectedScript.querySelectorAll (<anonymous>:5903:30)\n    at eval (eval at evaluate (:234:30), <anonymous>:6:40)\n    at UtilityScript.evaluate (<anonymous>:236:17)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)\n  name='Error\n  stack='Error: InvalidSelectorError: Error while parsing selector `button[name=/(?i)(експорт.*excel|excel.*експорт)/i]`: Invalid regular expression: /(?i)(експорт.*excel|excel.*експорт)/i: Invalid group\n    at readRegularExpression (<anonymous>:2600:13)\n    at readAttribute (<anonymous>:2646:15)\n    at parseAttributeSelector (<anonymous>:2688:28)\n    at Object.queryAll (<anonymous>:3167:22)\n    at InjectedScript._queryEngineAll (<anonymous>:5916:49)\n    at InjectedScript.querySelectorAll (<anonymous>:5903:30)\n    at eval (eval at evaluate (:234:30), <anonymous>:6:40)\n    at UtilityScript.evaluate (<anonymous>:236:17)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)\n    at CRExecutionContext.evaluateWithArguments (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-10498493586266942842\\package\\lib\\server\\chromium\\crExecutionContext.js:79:33)\n    at async LongStandingScope._race (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-10498493586266942842\\package\\lib\\utils\\manualPromise.js:96:14)\n    at async evaluateExpression (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-10498493586266942842\\package\\lib\\server\\javascript.js:229:12)\n    at async Frame._expectInternal (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-10498493586266942842\\package\\lib\\server\\frames.js:1344:9)\n    at async C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-10498493586266942842\\package\\lib\\server\\frames.js:1271:18\n    at async ProgressController.run (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-10498493586266942842\\package\\lib\\server\\progress.js:79:22)\n    at async Frame._expectImpl (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-10498493586266942842\\package\\lib\\server\\frames.js:1270:31)\n    at async Frame.expect (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-10498493586266942842\\package\\lib\\server\\frames.js:1241:20)\n    at async FrameDispatcher.expect (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-10498493586266942842\\package\\lib\\server\\dispatchers\\frameDispatcher.js:281:20)\n    at async LongStandingScope._race (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-10498493586266942842\\package\\lib\\utils\\manualPromise.js:96:14)\n}\nCall log:\n-   - Locator.expect with timeout 5000ms\n-   - waiting for internal:role=button[name=/(?i)(експорт.*excel|excel.*експорт)/i]\n"
+    },
+    {
+      "testCaseId": "TC-MSHP-XLSX-UI-006",
+      "status": "FAIL",
+      "durationMs": 7436,
+      "executedAt": "2026-10-28T10:59:41.017000",
+      "errorMessage": "Locator expected to be visible\nCall log:\n  - Locator.expect with timeout 5000ms\n  - waiting for getByText(\"Записів не знайдено\", new Page.GetByTextOptions().setExact(true))"
+    },
+    {
+      "testCaseId": "TC-MSHP-XLSX-UI-007",
+      "status": "FAIL",
+      "durationMs": 61952,
+      "executedAt": "2026-10-28T10:59:56.921000",
+      "errorMessage": "Error {\n  message='Timeout 30000ms exceeded.\n  name='TimeoutError\n  stack='TimeoutError: Timeout 30000ms exceeded.\n    at ProgressController.run (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-10498493586266942842\\package\\lib\\server\\progress.js:75:26)\n    at Frame.click (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-10498493586266942842\\package\\lib\\server\\frames.js:1021:23)\n    at FrameDispatcher.click (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-10498493586266942842\\package\\lib\\server\\dispatchers\\frameDispatcher.js:159:30)\n    at FrameDispatcher._handleCommand (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-10498493586266942842\\package\\lib\\server\\dispatchers\\dispatcher.js:94:40)\n    at DispatcherConnection.dispatch (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-10498493586266942842\\package\\lib\\server\\dispatchers\\dispatcher.js:361:39)\n}\nCall log:\n-   - waiting for getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName(\"Далі\").setExact(true))\n"
+    },
+    {
+      "testCaseId": "TC-MSHP-XLSX-UI-008",
+      "status": "FAIL",
+      "durationMs": 14007,
+      "executedAt": "2026-10-28T10:59:07.855000",
+      "errorMessage": "Error {\n  message='InvalidSelectorError: Error while parsing selector `button[name=/(?i)(експорт.*excel|excel.*експорт)/i]`: Invalid regular expression: /(?i)(експорт.*excel|excel.*експорт)/i: Invalid group\n    at readRegularExpression (<anonymous>:2600:13)\n    at readAttribute (<anonymous>:2646:15)\n    at parseAttributeSelector (<anonymous>:2688:28)\n    at Object.queryAll (<anonymous>:3167:22)\n    at InjectedScript._queryEngineAll (<anonymous>:5916:49)\n    at InjectedScript.querySelectorAll (<anonymous>:5903:30)\n    at eval (eval at evaluate (:234:30), <anonymous>:6:40)\n    at UtilityScript.evaluate (<anonymous>:236:17)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)\n  name='Error\n  stack='Error: InvalidSelectorError: Error while parsing selector `button[name=/(?i)(експорт.*excel|excel.*експорт)/i]`: Invalid regular expression: /(?i)(експорт.*excel|excel.*експорт)/i: Invalid group\n    at readRegularExpression (<anonymous>:2600:13)\n    at readAttribute (<anonymous>:2646:15)\n    at parseAttributeSelector (<anonymous>:2688:28)\n    at Object.queryAll (<anonymous>:3167:22)\n    at InjectedScript._queryEngineAll (<anonymous>:5916:49)\n    at InjectedScript.querySelectorAll (<anonymous>:5903:30)\n    at eval (eval at evaluate (:234:30), <anonymous>:6:40)\n    at UtilityScript.evaluate (<anonymous>:236:17)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)\n    at CRExecutionContext.evaluateWithArguments (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-10498493586266942842\\package\\lib\\server\\chromium\\crExecutionContext.js:79:33)\n    at async LongStandingScope._race (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-10498493586266942842\\package\\lib\\utils\\manualPromise.js:96:14)\n    at async evaluateExpression (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-10498493586266942842\\package\\lib\\server\\javascript.js:229:12)\n    at async Frame._expectInternal (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-10498493586266942842\\package\\lib\\server\\frames.js:1344:9)\n    at async C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-10498493586266942842\\package\\lib\\server\\frames.js:1271:18\n    at async ProgressController.run (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-10498493586266942842\\package\\lib\\server\\progress.js:79:22)\n    at async Frame._expectImpl (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-10498493586266942842\\package\\lib\\server\\frames.js:1270:31)\n    at async Frame.expect (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-10498493586266942842\\package\\lib\\server\\frames.js:1241:20)\n    at async FrameDispatcher.expect (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-10498493586266942842\\package\\lib\\server\\dispatchers\\frameDispatcher.js:281:20)\n    at async LongStandingScope._race (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-10498493586266942842\\package\\lib\\utils\\manualPromise.js:96:14)\n}\nCall log:\n-   - Locator.expect with timeout 5000ms\n-   - waiting for internal:role=button[name=/(?i)(експорт.*excel|excel.*експорт)/i]\n"
+    }
+  ]
+}

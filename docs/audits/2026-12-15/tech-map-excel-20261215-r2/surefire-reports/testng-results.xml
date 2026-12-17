@@ -1,0 +1,171 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testng-results ignored="0" total="8" passed="8" failed="0" skipped="0">
+  <reporter-output>
+  </reporter-output>
+  <suite started-at="2026-12-15T11:27:22 EET" name="Tech map Excel export" finished-at="2026-12-15T11:29:42 EET" duration-ms="139813">
+    <groups>
+    </groups>
+    <test started-at="2026-12-15T11:27:22 EET" name="Tech map XLSX contents, filters, permissions and downloads" finished-at="2026-12-15T11:29:42 EET" duration-ms="139813">
+      <class name="com.erp.tests.functional.tech_map.TechMapExcelExportApiTest">
+        <test-method is-config="true" signature="globalSetup()[pri:0, instance:com.erp.tests.functional.tech_map.TechMapExcelExportApiTest@5ef85555]" started-at="2026-12-15T11:27:15 EET" name="globalSetup" finished-at="2026-12-15T11:27:22 EET" duration-ms="6773" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- globalSetup -->
+        <test-method is-config="true" signature="baseTestClassSetup()[pri:0, instance:com.erp.tests.functional.tech_map.TechMapExcelExportApiTest@5ef85555]" started-at="2026-12-15T11:27:22 EET" name="baseTestClassSetup" finished-at="2026-12-15T11:27:22 EET" duration-ms="3" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- baseTestClassSetup -->
+        <test-method is-config="true" signature="setupFunctionalContext()[pri:0, instance:com.erp.tests.functional.tech_map.TechMapExcelExportApiTest@5ef85555]" started-at="2026-12-15T11:27:22 EET" name="setupFunctionalContext" finished-at="2026-12-15T11:27:22 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- setupFunctionalContext -->
+        <test-method is-config="true" signature="arrangeExportData()[pri:0, instance:com.erp.tests.functional.tech_map.TechMapExcelExportApiTest@5ef85555]" started-at="2026-12-15T11:27:22 EET" name="arrangeExportData" finished-at="2026-12-15T11:27:43 EET" duration-ms="20427" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- arrangeExportData -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.tech_map.TechMapExcelExportApiTest@5ef85555]" started-at="2026-12-15T11:27:43 EET" name="testSetup" finished-at="2026-12-15T11:27:43 EET" duration-ms="4" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="exportsExactRowsForFiltersAndEmptyResult()[pri:0, instance:com.erp.tests.functional.tech_map.TechMapExcelExportApiTest@5ef85555]" started-at="2026-12-15T11:27:43 EET" name="exportsExactRowsForFiltersAndEmptyResult" finished-at="2026-12-15T11:27:51 EET" duration-ms="8023" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- exportsExactRowsForFiltersAndEmptyResult -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.tech_map.TechMapExcelExportApiTest@5ef85555]" started-at="2026-12-15T11:27:51 EET" name="testTeardown" finished-at="2026-12-15T11:27:51 EET" duration-ms="3" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.tech_map.TechMapExcelExportApiTest@5ef85555]" started-at="2026-12-15T11:27:51 EET" name="testSetup" finished-at="2026-12-15T11:27:51 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="parentLocationExportsSameMatchesAsList()[pri:0, instance:com.erp.tests.functional.tech_map.TechMapExcelExportApiTest@5ef85555]" started-at="2026-12-15T11:27:51 EET" name="parentLocationExportsSameMatchesAsList" finished-at="2026-12-15T11:27:52 EET" duration-ms="781" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- parentLocationExportsSameMatchesAsList -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.tech_map.TechMapExcelExportApiTest@5ef85555]" started-at="2026-12-15T11:27:52 EET" name="testTeardown" finished-at="2026-12-15T11:27:52 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.tech_map.TechMapExcelExportApiTest@5ef85555]" started-at="2026-12-15T11:27:52 EET" name="testSetup" finished-at="2026-12-15T11:27:52 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="scopedReaderCanExportOwnLocationOnly()[pri:0, instance:com.erp.tests.functional.tech_map.TechMapExcelExportApiTest@5ef85555]" started-at="2026-12-15T11:27:52 EET" name="scopedReaderCanExportOwnLocationOnly" finished-at="2026-12-15T11:28:02 EET" duration-ms="10800" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- scopedReaderCanExportOwnLocationOnly -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.tech_map.TechMapExcelExportApiTest@5ef85555]" started-at="2026-12-15T11:28:02 EET" name="testTeardown" finished-at="2026-12-15T11:28:02 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.tech_map.TechMapExcelExportApiTest@5ef85555]" started-at="2026-12-15T11:28:02 EET" name="testSetup" finished-at="2026-12-15T11:28:02 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="exportsOnlyLatestVersionOfArchivedGroup()[pri:1, instance:com.erp.tests.functional.tech_map.TechMapExcelExportApiTest@5ef85555]" started-at="2026-12-15T11:28:02 EET" name="exportsOnlyLatestVersionOfArchivedGroup" finished-at="2026-12-15T11:28:15 EET" duration-ms="12220" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- exportsOnlyLatestVersionOfArchivedGroup -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.tech_map.TechMapExcelExportApiTest@5ef85555]" started-at="2026-12-15T11:28:15 EET" name="testTeardown" finished-at="2026-12-15T11:28:15 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="cleanupExportData()[pri:0, instance:com.erp.tests.functional.tech_map.TechMapExcelExportApiTest@5ef85555]" started-at="2026-12-15T11:28:15 EET" name="cleanupExportData" finished-at="2026-12-15T11:28:28 EET" duration-ms="13717" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupExportData -->
+        <test-method is-config="true" signature="classTeardown()[pri:0, instance:com.erp.tests.functional.tech_map.TechMapExcelExportApiTest@5ef85555]" started-at="2026-12-15T11:28:28 EET" name="classTeardown" finished-at="2026-12-15T11:28:28 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- classTeardown -->
+        <test-method is-config="true" signature="globalTeardown()[pri:0, instance:com.erp.tests.functional.tech_map.TechMapExcelExportApiTest@5ef85555]" started-at="2026-12-15T11:29:42 EET" name="globalTeardown" finished-at="2026-12-15T11:29:42 EET" duration-ms="112" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- globalTeardown -->
+      </class> <!-- com.erp.tests.functional.tech_map.TechMapExcelExportApiTest -->
+      <class name="com.erp.tests.ui.TechMapExcelExportUiTest">
+        <test-method is-config="true" signature="baseTestClassSetup()[pri:0, instance:com.erp.tests.ui.TechMapExcelExportUiTest@721d5b74]" started-at="2026-12-15T11:28:28 EET" name="baseTestClassSetup" finished-at="2026-12-15T11:28:28 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- baseTestClassSetup -->
+        <test-method is-config="true" signature="arrangeExportData()[pri:0, instance:com.erp.tests.ui.TechMapExcelExportUiTest@721d5b74]" started-at="2026-12-15T11:28:28 EET" name="arrangeExportData" finished-at="2026-12-15T11:28:39 EET" duration-ms="10600" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- arrangeExportData -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.TechMapExcelExportUiTest@721d5b74]" started-at="2026-12-15T11:28:39 EET" name="testSetup" finished-at="2026-12-15T11:28:39 EET" duration-ms="83" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="dataExportUsesSameWorkbookContract()[pri:0, instance:com.erp.tests.ui.TechMapExcelExportUiTest@721d5b74]" started-at="2026-12-15T11:28:39 EET" name="dataExportUsesSameWorkbookContract" finished-at="2026-12-15T11:28:56 EET" duration-ms="16667" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- dataExportUsesSameWorkbookContract -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.TechMapExcelExportUiTest@721d5b74]" started-at="2026-12-15T11:28:56 EET" name="uiTestTeardown" finished-at="2026-12-15T11:28:56 EET" duration-ms="8" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.TechMapExcelExportUiTest@721d5b74]" started-at="2026-12-15T11:28:56 EET" name="testTeardown" finished-at="2026-12-15T11:28:56 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.TechMapExcelExportUiTest@721d5b74]" started-at="2026-12-15T11:28:56 EET" name="testSetup" finished-at="2026-12-15T11:28:56 EET" duration-ms="113" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="parentLocationDownloadsVisibleChildTechMap()[pri:0, instance:com.erp.tests.ui.TechMapExcelExportUiTest@721d5b74]" started-at="2026-12-15T11:28:56 EET" name="parentLocationDownloadsVisibleChildTechMap" finished-at="2026-12-15T11:29:04 EET" duration-ms="7802" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- parentLocationDownloadsVisibleChildTechMap -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.TechMapExcelExportUiTest@721d5b74]" started-at="2026-12-15T11:29:04 EET" name="uiTestTeardown" finished-at="2026-12-15T11:29:04 EET" duration-ms="3" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.TechMapExcelExportUiTest@721d5b74]" started-at="2026-12-15T11:29:04 EET" name="testTeardown" finished-at="2026-12-15T11:29:04 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.TechMapExcelExportUiTest@721d5b74]" started-at="2026-12-15T11:29:04 EET" name="testSetup" finished-at="2026-12-15T11:29:04 EET" duration-ms="74" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="techMapsButtonDownloadsFilteredWorkbook()[pri:0, instance:com.erp.tests.ui.TechMapExcelExportUiTest@721d5b74]" started-at="2026-12-15T11:29:04 EET" name="techMapsButtonDownloadsFilteredWorkbook" finished-at="2026-12-15T11:29:13 EET" duration-ms="8846" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- techMapsButtonDownloadsFilteredWorkbook -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.TechMapExcelExportUiTest@721d5b74]" started-at="2026-12-15T11:29:13 EET" name="uiTestTeardown" finished-at="2026-12-15T11:29:13 EET" duration-ms="6" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.TechMapExcelExportUiTest@721d5b74]" started-at="2026-12-15T11:29:13 EET" name="testTeardown" finished-at="2026-12-15T11:29:13 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.TechMapExcelExportUiTest@721d5b74]" started-at="2026-12-15T11:29:13 EET" name="testSetup" finished-at="2026-12-15T11:29:13 EET" duration-ms="86" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="archivedGroupDownloadsOnlyLatestVersionAfterUiEdit()[pri:1, instance:com.erp.tests.ui.TechMapExcelExportUiTest@721d5b74]" started-at="2026-12-15T11:29:13 EET" name="archivedGroupDownloadsOnlyLatestVersionAfterUiEdit" finished-at="2026-12-15T11:29:29 EET" duration-ms="15844" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- archivedGroupDownloadsOnlyLatestVersionAfterUiEdit -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.TechMapExcelExportUiTest@721d5b74]" started-at="2026-12-15T11:29:29 EET" name="uiTestTeardown" finished-at="2026-12-15T11:29:29 EET" duration-ms="4" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.TechMapExcelExportUiTest@721d5b74]" started-at="2026-12-15T11:29:29 EET" name="testTeardown" finished-at="2026-12-15T11:29:29 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="cleanupExportData()[pri:0, instance:com.erp.tests.ui.TechMapExcelExportUiTest@721d5b74]" started-at="2026-12-15T11:29:29 EET" name="cleanupExportData" finished-at="2026-12-15T11:29:42 EET" duration-ms="12945" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupExportData -->
+        <test-method is-config="true" signature="classTeardown()[pri:0, instance:com.erp.tests.ui.TechMapExcelExportUiTest@721d5b74]" started-at="2026-12-15T11:29:42 EET" name="classTeardown" finished-at="2026-12-15T11:29:42 EET" duration-ms="3" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- classTeardown -->
+      </class> <!-- com.erp.tests.ui.TechMapExcelExportUiTest -->
+    </test> <!-- Tech map XLSX contents, filters, permissions and downloads -->
+  </suite> <!-- Tech map Excel export -->
+</testng-results>

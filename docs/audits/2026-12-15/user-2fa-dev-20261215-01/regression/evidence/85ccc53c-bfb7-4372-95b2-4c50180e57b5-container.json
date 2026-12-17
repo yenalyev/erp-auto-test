@@ -1,0 +1,35 @@
+{
+  "uuid": "85ccc53c-bfb7-4372-95b2-4c50180e57b5",
+  "name": "com.erp.tests.ui.UsersAdminUiTest.cleanupUsers",
+  "children": [
+    "110a731c-0c81-4cca-a7b8-4ec43303f25d"
+  ],
+  "description": "",
+  "befores": [],
+  "afters": [
+    {
+      "name": "cleanupUsers",
+      "status": "passed",
+      "stage": "finished",
+      "description": "",
+      "steps": [
+        {
+          "name": "API: cleanup tracked test users",
+          "status": "passed",
+          "stage": "finished",
+          "steps": [],
+          "attachments": [],
+          "parameters": [],
+          "start": 1797343754704,
+          "stop": 1797343754704
+        }
+      ],
+      "attachments": [],
+      "parameters": [],
+      "start": 1797343754703,
+      "stop": 1797343754704
+    }
+  ],
+  "start": 1797343754703,
+  "stop": 1797343754704
+}

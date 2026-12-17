@@ -1,0 +1,388 @@
+{
+  "endpoint": "http://localhost:18100",
+  "remoteRunId": "relocation-user-retry-dev-20261031-02",
+  "importResponse": {
+    "runId": 401,
+    "matched": 4,
+    "created": 0,
+    "updated": 4,
+    "skippedManual": 0,
+    "skippedOutOfScope": 0,
+    "unmatched": [],
+    "outOfScope": []
+  },
+  "run": {
+    "id": 401,
+    "name": "AUTO Повтор користувачем після конкурентного 409 — dev 31.10.2026",
+    "status": "COMPLETED",
+    "environment": "dev",
+    "version": null,
+    "assignee": "autotest",
+    "testPlanId": 83,
+    "testPlanName": "AUTO TP REQ-EDIT_REL-009",
+    "startedAt": "2026-10-31T08:50:42.335588",
+    "completedAt": "2026-10-31T08:51:21.77493",
+    "createdAt": "2026-10-31T08:50:42.336047",
+    "items": [
+      {
+        "id": 22053,
+        "testId": "TC-REL-RECEIVED-DATE-003",
+        "title": "Прийняття внутрішнього переміщення поточною датою",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-REL-RECEIVED-DATE-003",
+        "executedAt": "2026-10-31T10:49:26"
+      },
+      {
+        "id": 22054,
+        "testId": "TC-REL-RECEIVED-DATE-004",
+        "title": "Повтор прийняття не дублює залишок",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-REL-RECEIVED-DATE-004",
+        "executedAt": "2026-10-31T10:49:32"
+      },
+      {
+        "id": 22055,
+        "testId": "TC-REL-RECEIVED-DATE-005",
+        "title": "Конкурентне прийняття одного переміщення",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-REL-RECEIVED-DATE-005",
+        "executedAt": "2026-10-31T10:49:17"
+      },
+      {
+        "id": 22056,
+        "testId": "TC-REL-RECEIVED-DATE-006",
+        "title": "Конкурентне прийняття двох переміщень із повтором користувачем після 409",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-REL-RECEIVED-DATE-006",
+        "executedAt": "2026-10-31T10:48:59"
+      }
+    ]
+  },
+  "feature": {
+    "id": 128,
+    "featureId": "REQ-EDIT_REL-009",
+    "title": "Дата отримання у журналі переміщень",
+    "description": "Обрана дата зовнішнього отримання або видачі та дата прийняття внутрішнього переміщення зберігаються в колонці «Отримано».",
+    "documentation": "# Дата отримання та прийняття одним кліком\n\nTCM: **REQ-EDIT_REL-009**, батьківська вимога REQ-EDIT_REL. Конкурентне прийняття уточнено 31.10.2026 за явним погодженням користувача: після 409 дані оновлює і прийняття повторює користувач. Стабільні AC/TC ID збережено. Синхронізація: `scripts/sync_tcm_received_date.py`.\n\n## Контракт\n\n- **AC-01.** Зовнішнє отримання через форму «Отримано» зберігає обрану дату, включно з минулою, у `receivedAt`.\n- **AC-02.** Видача зовнішньому отримувачу AUTO_FINISHED зберігає обрану дату видачі в «Отримано».\n- **AC-03.** На «Видати/Отримати» кнопка «Прийняти» приймає внутрішнє відправлення одним кліком без модалки та вибору дати. Статус успішно прийнятого переміщення стає FINISHED («Прийнято»), `receivedAt` відповідає поточному дню Europe/Kyiv. Давня дата відправки `date` зберігається. Повторний GET та журнал «Отримано» підтверджують стан і дату. При конкурентному прийнятті різних переміщень допустимі 200 + 200 або 200 + 409. Після 409 користувач оновлює дані та повторює прийняття відхиленого переміщення з актуальною version. Зрештою обидва переміщення FINISHED, залишок отримувача сумарно +2. Повторні/конкурентні дії не зараховують ресурс двічі; контрольні сутності незмінні.\n\nЧас доби не є предметом контракту. Поточний день порівнюється за Europe/Kyiv. API-контракт не вимагає відхиляти всі явно задані минулі дати: запит користувача прибирає вибір у UI. Для прийняття достатньо FINISHED та актуальної version зі snapshot: якщо receivedDate відсутня в JSON, сервер встановлює поточний день автоматично, зберігає FINISHED, receivedAt і незмінну date відправлення. Явна receivedDate=сьогодні перевіряється як суміжна регресія. Для зовнішніх форм діють AC-01/02.\n\nПопередній AC-03 з date picker та межами від відправлення до сьогодні замінено цим запитом. Історичні результати від 26.09.2026 залишаються історією попереднього контракту.\n\n## Покриття\n\n- TC-REL-RECEIVED-DATE-001 → AC-01 → `RelocationReceivedDateTest#externalReceiveUsesSelectedDate`.\n- TC-REL-RECEIVED-DATE-002 → AC-02 → `RelocationReceivedDateTest#externalSendUsesSelectedDateAsReceivedDate`.\n- TC-REL-RECEIVED-DATE-003 → AC-03 → `internalAcceptanceUsesCurrentDateWithoutChangingSendDate`: відправка чотири дні тому, прийняття сьогодні, GET і журнал; точні залишки, контрольний склад та сусідній ресурс.\n- TC-REL-RECEIVED-DATE-004 → AC-03 → `replayDoesNotCreditTwice`: replay збереженого payload/version, незмінний receivedAt і рівно +1.\n- TC-REL-RECEIVED-DATE-005 → AC-03 → `concurrentSameTransferCreditsOnce`: конфліктні запити через barrier; один успіх, контрольована 4xx, рівно +1.\n- TC-REL-RECEIVED-DATE-006 → AC-03 → `concurrentDifferentTransfersBothPersist`: конкурентне прийняття двох відправок, допустимий 409, оновлення даних користувачем і повтор; зрештою два FINISHED і рівно +2. Java-метод реалізує GET → повторний PUT лише відхиленого ID, проміжні та фінальні залишки, незмінність першого успішного переміщення й журнал. Для отримання 409 допускається до трьох власних пар; якщо всі повернули два 200, гілка повтору отримує SKIP із доказом причини.\n- TC-REL-RECEIVED-DATE-007 → AC-03 → `onlyRecipientOwnerCanAccept`: відмова 403 сторонньому актору, незмінність запису й залишків; успішне прийняття власником отримувача. Обидва актори створені на власних локаціях і деактивуються після прогону.\n- TC-REL-RECEIVED-DATE-008 → AC-03 → `acceptanceWithoutClientDateUsesToday`: власник динамічної локації отримувача, FINISHED + актуальна version після GET, receivedDate відсутня в серіалізованому JSON; автоматична поточна дата сервера, persisted GET і рівно +1, без повторного списання у відправника. Стан, відповідь і контрольні залишки фіксуються також при HTTP 500 до cleanup.\n- TC-UI-REL-RECEIVED-DATE-001 → AC-03 → `RelocationReceivedDateUiTest#recipientAcceptsImmediatelyWithCurrentDate`: реальний один клік, відсутність модалки, GET, reload, вкладки «В дорозі» та «Отримано», незмінна контрольна відправка.\n- TC-UI-REL-RECEIVED-DATE-002 → AC-01 → `receiveFormUsesChosenDateInReceivedJournal`.\n- TC-UI-REL-RECEIVED-DATE-003 → AC-02 → `externalSendFormUsesChosenDateInReceivedJournal`.\n- TC-REL-DATE-017 → REQ-EDIT_REL/AC-08 → `RelocationOneDayLimitTest#tsukRecipientCanAlwaysAcceptOldRelocation`: давнє переміщення приймається сьогодні.\n\n## Ізоляція, права та прогін\n\nДані `ReceivedDateFixture`: створені ADMIN root, sender, recipient, control, supplier, два власні ресурси. Жодних фіксованих location ID чи OWNER_1. Cleanup завершує власні незавершені відправки, прибирає залишки, деактивує власні ресурси, архівує локації й перевіряє кожну повторним GET.\n\nРизик перегонів є, оскільки прийняття зараховує ресурс. Для обох конкурентних сценаріїв зберігаються start/end інтервали й відповіді. Перекриття клієнтських викликів не доводить перекриття транзакцій БД.\n\nУзгоджений контракт AC-03 від 31.10.2026 замінює попереднє очікування двох негайних HTTP 200: два різні CREATED-переміщення одного ресурсу по 1 одиниці між тими самими складами можуть завершити паралельне прийняття відповідями 200 + 409. HTTP 409 — очікуваний конфлікт, який не завершує бізнес-процес другого прийняття. Відхилене переміщення залишається CREATED без receivedAt та без зарахування його одиниці; перше FINISHED, приріст отримувача на цьому етапі +1. Користувач оновлює дані та повторює прийняття відхиленого переміщення з актуальною version. Після успіху повтору обидва записи FINISHED, отримувач сумарно +2. Для кожного успіху receivedAt відповідає дню його прийняття Europe/Kyiv; date відправлення незмінна. Повторного списання у відправника немає; контрольний склад і сусідній ресурс незмінні. Автоматичний повтор системою не є вимогою. Якщо обидва запити успішні відразу, повтор не потрібен. HTTP 500 залишається помилкою.\n\n## TC-REL-RECEIVED-DATE-006 — повтор користувачем після конкурентного 409\n\nПередумови: ADMIN підготував власні sender, recipient, control, батьківську локацію та ресурс. Є два різні CREATED-переміщення по 1 одиниці того самого ресурсу між sender і recipient. Баланси зафіксовано після відправлення; обидва прийняття та повтор виконуються в межах одного дня Europe/Kyiv.\n\n1. Прочитати актуальні ID/version обох переміщень, стан CREATED і порожню receivedAt; зафіксувати залишки sender, recipient, control та сусіднього ресурсу.\n2. Прогріти авторизацію двох окремих клієнтів. Через barrier одночасно надіслати PUT resolve для власних ID/version, state=FINISHED та поточної receivedDate; зберегти інтервали, перекриття та відповіді. Очікується 200 + 409 або 200 + 200; 5xx неприпустимі.\n3. Для 200 + 409 повторним GET перевірити: успішне переміщення FINISHED із датою прийняття, відхилене CREATED без receivedAt, recipient +1. Sender і контроль незмінні; відхилення атомарне, зарахування другої одиниці відсутнє.\n4. Користувач оновлює дані відхиленого переміщення, отримує актуальну version і повторно натискає «Прийняти». В API-кейсі це окремі GET та новий PUT resolve тільки для відхиленого ID з FINISHED, актуальною version і поточною receivedDate. Успішне переміщення повторно не приймати. Очікується HTTP 200.\n5. Повторним GET обох записів і журналу «Отримано» підтвердити два FINISHED, дати прийняття та незмінні дати відправлення. Recipient зріс сумарно рівно на 2 від початкового snapshot; sender, control і сусідній ресурс не змінилися. Проміжна одиниця не зарахована вдруге.\n\nДля 200 + 200 одразу перевіряється крок 5; гілка 409 → оновлення → повтор у такому виконанні залишається неперевіреною. Прибирання даних не замінює крок 4 і не є доказом проходження кейсу. Історичні TestNG/Allure/TCM результати збережено; оновлений Java-сценарій публікується окремим dev-прогоном. Результати та фактичне виконання гілки повтору: `docs/audits/2026-10-31/relocation-user-retry-20261031-02-report.md`.\n\nПідтримуваний suite: `received-date`; класи зареєстровані також у `relocations`, `functional`/`ui`, `regression`. Запуск ERP dev: `mvn test -Denv=dev -Dsuite=received-date`. Після змін: framework suite та RegressionSuiteCompletenessTest. Фактичні результати, прогалини, cleanup і синхронізація — у новому звіті `docs/audits/2026-10-29/receipt-current-*`.\n",
+    "module": "EDIT_REL",
+    "priority": "HIGH",
+    "status": "ACTIVE",
+    "treeDepth": 2,
+    "parentFeatureId": "REQ-EDIT_REL",
+    "acceptanceCriteria": [
+      {
+        "id": 612,
+        "acId": "AC-01",
+        "text": "Під час зовнішнього отримання дата з поля «Дата» форми, включно з датою в минулому, записується в «Отримано» замість поточної дати.",
+        "featureDbId": 128,
+        "featureId": "REQ-EDIT_REL-009",
+        "featureTitle": "Дата отримання у журналі переміщень",
+        "testIds": [
+          "TC-REL-RECEIVED-DATE-001",
+          "TC-UI-REL-RECEIVED-DATE-002"
+        ]
+      },
+      {
+        "id": 613,
+        "acId": "AC-02",
+        "text": "Під час видачі зовнішньому отримувачу дата з форми видачі записується в «Отримано» для автоматично завершеного переміщення.",
+        "featureDbId": 128,
+        "featureId": "REQ-EDIT_REL-009",
+        "featureTitle": "Дата отримання у журналі переміщень",
+        "testIds": [
+          "TC-REL-RECEIVED-DATE-002",
+          "TC-UI-REL-RECEIVED-DATE-003"
+        ]
+      },
+      {
+        "id": 614,
+        "acId": "AC-03",
+        "text": "Кнопка «Прийняти» приймає внутрішнє переміщення одним кліком без модалки й вибору дати. Статус стає FINISHED («Прийнято»), receivedAt — поточний день Europe/Kyiv, незалежно від дати відправлення; date не змінюється. Повторне читання й журнал «Отримано» підтверджують результат. PUT FINISHED з актуальною version без receivedDate повертає HTTP 200: сервер автоматично встановлює поточний день Europe/Kyiv, зберігає FINISHED і receivedAt; date відправлення незмінна. Повторні та конкурентні запити не зараховують залишок двічі; стороння локація не змінюється. Два різні CREATED-переміщення одного ресурсу по 1 одиниці між тими самими складами при одночасному FINISHED з актуальною version кожного та сьогоднішньою receivedDate можуть повернути 200 + 409 або 200 + 200. При 409 відхилене переміщення залишається CREATED без receivedAt і без зарахування його одиниці; успішне FINISHED, отримувач +1. Користувач оновлює дані та повторює прийняття відхиленого ID з актуальною version; повтор повертає 200. Зрештою обидва FINISHED, отримувач сумарно +2, відправник без повторного списання, контрольні дані незмінні. ReceivedAt відповідає дню кожного успішного прийняття Europe/Kyiv. Автоматичний повтор системою не вимагається; при двох 200 повтор не потрібен. HTTP 500 залишається помилкою.",
+        "featureDbId": 128,
+        "featureId": "REQ-EDIT_REL-009",
+        "featureTitle": "Дата отримання у журналі переміщень",
+        "testIds": [
+          "TC-REL-RECEIVED-DATE-003",
+          "TC-REL-RECEIVED-DATE-004",
+          "TC-REL-RECEIVED-DATE-005",
+          "TC-REL-RECEIVED-DATE-006",
+          "TC-REL-RECEIVED-DATE-007",
+          "TC-REL-RECEIVED-DATE-008",
+          "TC-UI-REL-RECEIVED-DATE-001"
+        ]
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": 2264,
+      "testId": "TC-REL-RECEIVED-DATE-006",
+      "title": "Конкурентне прийняття двох переміщень із повтором користувачем після 409",
+      "description": "Погоджений 31.10.2026 бізнес-процес: після конкурентного 409 користувач оновлює дані та повторює прийняття. Джерело: docs/RECEIVED_DATE_TEST_PLAN.md, TC-REL-RECEIVED-DATE-006. Автотест src/test/java/com/erp/tests/functional/relocation/RelocationReceivedDateTest.java#concurrentDifferentTransfersBothPersist реалізує проміжний GET/залишки, окреме оновлення даних та повторний PUT лише відхиленого ID, фінальні GET/журнал, два FINISHED і +2. До трьох власних конкурентних пар для отримання 409; якщо всі відповіли 200 + 200, гілка повтору SKIP. Історичний FAIL збережено; новий результат — окремий dev-прогін. Suites: received-date, relocations, regression.",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "FUNCTIONAL",
+      "preconditions": "ERP dev; ADMIN створює власні parent/sender/recipient/control і ресурс; два різні CREATED-переміщення одного ресурсу по 1 одиниці між sender і recipient. Прийняття і повтор у межах одного дня Europe/Kyiv; авторизовані клієнти мають право прийняття.",
+      "testData": null,
+      "expectedResult": "Допустимі 200 + 409 з подальшим повтором користувачем або 200 + 200 без повтору. При 409 відхилене переміщення CREATED без receivedAt і без зарахування; recipient +1. Після оновлення даних і повтору тільки відхиленого ID з актуальною version — HTTP 200. Зрештою обидва FINISHED, receivedAt — день кожного успішного прийняття Europe/Kyiv; date відправлення незмінна; recipient сумарно рівно +2, sender і контроль незмінні. 5xx, дублювання та часткове збереження відхиленої операції неприпустимі.",
+      "tags": "relocation,received-date,automated",
+      "author": "ai-mcp",
+      "jiraIssueKey": null,
+      "dependencies": null,
+      "automation": true,
+      "apiAutomationIds": [
+        "TC-REL-RECEIVED-DATE-006"
+      ],
+      "uiAutomationIds": [],
+      "parameterized": false,
+      "executionStatus": "PASS",
+      "executionStatusSource": "AUTO",
+      "executionStatusAt": "2026-10-31T10:48:59",
+      "executionStatusComment": null,
+      "acceptanceCriterionId": 614,
+      "acId": "AC-03",
+      "featureDbId": 128,
+      "featureId": "REQ-EDIT_REL-009",
+      "featureTitle": "Дата отримання у журналі переміщень",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "GET обох переміщень; зберегти актуальні ID/version і snapshot залишків після відправлення.",
+          "expectedText": "Обидва CREATED, receivedAt порожня; відомі баланси sender/recipient/control та сусіднього ресурсу."
+        },
+        {
+          "stepOrder": 2,
+          "actionText": "Прогріти два окремі клієнти; через barrier одночасно PUT resolve з власними ID/version, FINISHED і поточною receivedDate; зберегти перекриття й відповіді.",
+          "expectedText": "200 + 409 або 200 + 200. 5xx неприпустимі. Для 200 + 200 перейти до фінального GET; гілка повтору в цьому виконанні неперевірена."
+        },
+        {
+          "stepOrder": 3,
+          "actionText": "Для 200 + 409 повторним GET прочитати обидва записи і всі контрольні залишки до повтору.",
+          "expectedText": "Один FINISHED із receivedAt, інший CREATED без receivedAt; recipient +1. Sender/control/сусідній ресурс незмінні; відхилена операція не має часткового зарахування."
+        },
+        {
+          "stepOrder": 4,
+          "actionText": "Користувач оновлює дані відхиленого переміщення: GET актуальної version; повторно приймає тільки цей ID новим PUT FINISHED + version + поточна receivedDate.",
+          "expectedText": "Повтор повертає HTTP 200. Перший успішний ID не приймається повторно. Автоматичний повтор системою не потрібний."
+        },
+        {
+          "stepOrder": 5,
+          "actionText": "Повторним GET обох записів, журналу «Отримано» і залишків перевірити підсумок до cleanup.",
+          "expectedText": "Два FINISHED; receivedAt відповідає дню успіху, date відправлення незмінна; recipient сумарно рівно +2 від snapshot, без дублювання; sender і контроль незмінні. Cleanup не замінює повтор користувача."
+        }
+      ],
+      "createdAt": "2026-10-29T12:49:20.776262",
+      "updatedAt": "2026-10-31T08:50:42.494621"
+    },
+    {
+      "id": 2262,
+      "testId": "TC-REL-RECEIVED-DATE-004",
+      "title": "Повтор прийняття не дублює залишок",
+      "description": "Дата в журналі «Отримано»: Повтор прийняття не дублює залишок. Автотест: src/test/java/com/erp/tests/functional/relocation/RelocationReceivedDateTest.java#replayDoesNotCreditTwice. Suites: received-date, relocations, regression.",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "FUNCTIONAL",
+      "preconditions": "Є активні внутрішні локації, зовнішній постачальник/отримувач, доступний ресурс і користувач із правом на операцію.",
+      "testData": null,
+      "expectedResult": "Повтор відхилений 4xx; дата незмінна; рівно +1 у отримувача; контрольні дані незмінні.",
+      "tags": "relocation,received-date,automated",
+      "author": "ai-mcp",
+      "jiraIssueKey": null,
+      "dependencies": null,
+      "automation": true,
+      "apiAutomationIds": [
+        "TC-REL-RECEIVED-DATE-004"
+      ],
+      "uiAutomationIds": [],
+      "parameterized": false,
+      "executionStatus": "PASS",
+      "executionStatusSource": "AUTO",
+      "executionStatusAt": "2026-10-31T10:49:32",
+      "executionStatusComment": null,
+      "acceptanceCriterionId": 614,
+      "acId": "AC-03",
+      "featureDbId": 128,
+      "featureId": "REQ-EDIT_REL-009",
+      "featureTitle": "Дата отримання у журналі переміщень",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Прийняти переміщення, повторити збережений FINISHED payload/version, повторно прочитати запис і залишок.",
+          "expectedText": "Повтор відхилений 4xx; дата незмінна; рівно +1 у отримувача; контрольні дані незмінні."
+        },
+        {
+          "stepOrder": 2,
+          "actionText": "Знайти створене переміщення у журналі «Отримано» та звірити дати.",
+          "expectedText": "Повтор відхилений 4xx; дата незмінна; рівно +1 у отримувача; контрольні дані незмінні."
+        }
+      ],
+      "createdAt": "2026-10-29T12:49:12.315548",
+      "updatedAt": "2026-10-31T08:50:42.435333"
+    },
+    {
+      "id": 2263,
+      "testId": "TC-REL-RECEIVED-DATE-005",
+      "title": "Конкурентне прийняття одного переміщення",
+      "description": "Дата в журналі «Отримано»: Конкурентне прийняття одного переміщення. Автотест: src/test/java/com/erp/tests/functional/relocation/RelocationReceivedDateTest.java#concurrentSameTransferCreditsOnce. Suites: received-date, relocations, regression.",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "FUNCTIONAL",
+      "preconditions": "Є активні внутрішні локації, зовнішній постачальник/отримувач, доступний ресурс і користувач із правом на операцію.",
+      "testData": null,
+      "expectedResult": "Один 200, одна контрольована 4xx; FINISHED сьогодні, рівно +1; контрольні дані незмінні.",
+      "tags": "relocation,received-date,automated",
+      "author": "ai-mcp",
+      "jiraIssueKey": null,
+      "dependencies": null,
+      "automation": true,
+      "apiAutomationIds": [
+        "TC-REL-RECEIVED-DATE-005"
+      ],
+      "uiAutomationIds": [],
+      "parameterized": false,
+      "executionStatus": "PASS",
+      "executionStatusSource": "AUTO",
+      "executionStatusAt": "2026-10-31T10:49:17",
+      "executionStatusComment": null,
+      "acceptanceCriterionId": 614,
+      "acId": "AC-03",
+      "featureDbId": 128,
+      "featureId": "REQ-EDIT_REL-009",
+      "featureTitle": "Дата отримання у журналі переміщень",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Два FINISHED зі спільного snapshot/version через barrier; зафіксувати перекриття, GET та залишки.",
+          "expectedText": "Один 200, одна контрольована 4xx; FINISHED сьогодні, рівно +1; контрольні дані незмінні."
+        },
+        {
+          "stepOrder": 2,
+          "actionText": "Знайти створене переміщення у журналі «Отримано» та звірити дати.",
+          "expectedText": "Один 200, одна контрольована 4xx; FINISHED сьогодні, рівно +1; контрольні дані незмінні."
+        }
+      ],
+      "createdAt": "2026-10-29T12:49:16.534927",
+      "updatedAt": "2026-10-31T08:50:42.464571"
+    },
+    {
+      "id": 1522,
+      "testId": "TC-REL-RECEIVED-DATE-003",
+      "title": "Прийняття внутрішнього переміщення поточною датою",
+      "description": "Дата в журналі «Отримано»: Прийняття внутрішнього переміщення поточною датою. Автотест: src/test/java/com/erp/tests/functional/relocation/RelocationReceivedDateTest.java#internalAcceptanceUsesCurrentDateWithoutChangingSendDate. Suites: received-date, relocations, regression.",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "FUNCTIONAL",
+      "preconditions": "Є активні внутрішні локації, зовнішній постачальник/отримувач, доступний ресурс і користувач із правом на операцію.",
+      "testData": null,
+      "expectedResult": "FINISHED з поточною датою receivedAt; date лишається датою відправки; рівно +1 у отримувача; контрольний склад і сусідній ресурс незмінні.",
+      "tags": "relocation,received-date,automated",
+      "author": "ai-mcp",
+      "jiraIssueKey": null,
+      "dependencies": null,
+      "automation": true,
+      "apiAutomationIds": [
+        "TC-REL-RECEIVED-DATE-003"
+      ],
+      "uiAutomationIds": [],
+      "parameterized": false,
+      "executionStatus": "PASS",
+      "executionStatusSource": "AUTO",
+      "executionStatusAt": "2026-10-31T10:49:26",
+      "executionStatusComment": null,
+      "acceptanceCriterionId": 614,
+      "acId": "AC-03",
+      "featureDbId": 128,
+      "featureId": "REQ-EDIT_REL-009",
+      "featureTitle": "Дата отримання у журналі переміщень",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Надіслати ресурс чотири дні тому; передати FINISHED, receivedDate=сьогодні, version зі snapshot. Перевірити persisted GET, журнал, точні залишки та контрольні дані.",
+          "expectedText": "FINISHED з поточною датою receivedAt; date лишається датою відправки; рівно +1 у отримувача; контрольний склад і сусідній ресурс незмінні."
+        },
+        {
+          "stepOrder": 2,
+          "actionText": "Знайти створене переміщення у журналі «Отримано» та звірити дати.",
+          "expectedText": "FINISHED з поточною датою receivedAt; date лишається датою відправки; рівно +1 у отримувача; контрольний склад і сусідній ресурс незмінні."
+        }
+      ],
+      "createdAt": "2026-09-26T13:23:03.312555",
+      "updatedAt": "2026-10-31T08:50:42.406275"
+    }
+  ],
+  "historicalRun398": {
+    "id": 398,
+    "name": "AUTO Конкурентне прийняття різних переміщень — dev 31.10.2026",
+    "status": "COMPLETED",
+    "environment": "dev",
+    "version": null,
+    "assignee": "autotest",
+    "testPlanId": 83,
+    "testPlanName": "AUTO TP REQ-EDIT_REL-009",
+    "startedAt": "2026-10-31T07:45:40.541383",
+    "completedAt": "2026-10-31T07:45:41.057371",
+    "createdAt": "2026-10-31T07:45:40.541969",
+    "items": [
+      {
+        "id": 22040,
+        "testId": "TC-REL-RECEIVED-DATE-003",
+        "title": "Прийняття внутрішнього переміщення поточною датою",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-REL-RECEIVED-DATE-003",
+        "executedAt": "2026-10-31T09:41:57"
+      },
+      {
+        "id": 22041,
+        "testId": "TC-REL-RECEIVED-DATE-004",
+        "title": "Повтор прийняття не дублює залишок",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-REL-RECEIVED-DATE-004",
+        "executedAt": "2026-10-31T09:42:02"
+      },
+      {
+        "id": 22042,
+        "testId": "TC-REL-RECEIVED-DATE-005",
+        "title": "Конкурентне прийняття одного переміщення",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-REL-RECEIVED-DATE-005",
+        "executedAt": "2026-10-31T09:41:48"
+      },
+      {
+        "id": 22043,
+        "testId": "TC-REL-RECEIVED-DATE-006",
+        "title": "Конкурентне прийняття двох переміщень із повтором користувачем після 409",
+        "status": "FAIL",
+        "actualResult": "\r\nMultiple Failures (4 failures)\r\n-- failure 1 --\r\n[Resolve id=27604: {\"errors\":[{\"field\":null,\"messages\":[\"Дані змінив інший користувач. Оновіть сторінку та повторіть дію\"]}]}] \r\nexpected: 200\r\n but was: 409\r\nat RelocationReceivedDateTest.lambda$concurrentDifferentTransfersBothPersist$1(RelocationReceivedDateTest.java:183)\r\n-- failure 2 --\r\n[Recipient after compatible requests] \r\nexpected: 2.0\r\n but was: 1.0\r\nat RelocationReceivedDateTest.lambda$concurrentDifferentTransfersBothPersist$0(RelocationReceivedDateTest.java:184)\r\n-- failure 3 --\r\n[Persisted state id=27604] \r\nexpected: FINISHED\r\n but was: CREATED\r\nat RelocationReceivedDateTest.assertRaceOutcome(RelocationReceivedDateTest.java:216)\r\n-- failure 4 --\r\n[Receipt date id=27604] \r\nexpected: 2026-10-31 (java.time.LocalDate)\r\n but was: null\r\nat RelocationReceivedDateTest.assertRaceOutcome(RelocationReceivedDateTest.java:219)",
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-REL-RECEIVED-DATE-006",
+        "executedAt": "2026-10-31T09:41:34"
+      }
+    ]
+  }
+}

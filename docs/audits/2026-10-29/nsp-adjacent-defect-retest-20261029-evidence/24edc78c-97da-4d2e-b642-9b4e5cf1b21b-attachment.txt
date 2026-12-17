@@ -1,0 +1,43 @@
+Request method:	POST
+Request URI:	https://dev.cukerochka.sbs/server/api/v1/non-series-production
+Proxy:			<none>
+Request params:	<none>
+Query params:	<none>
+Form params:	<none>
+Path params:	<none>
+Headers:		Accept=application/json, application/javascript, text/javascript, text/json
+				Content-Type=application/json
+Cookies: <redacted>
+Multiparts:		<none>
+Body:
+{
+    "start": [
+        2026,
+        10,
+        29
+    ],
+    "end": [
+        2026,
+        10,
+        29
+    ],
+    "workerQty": 1,
+    "product": null,
+    "productResourceId": null,
+    "newProduct": {
+        "name": "nsp-transfer-0b1301d0-ca2a-43e0-aab9-4aa7c2d011bb-product",
+        "measurementUnitId": 1,
+        "categoryId": 1
+    },
+    "amount": 10,
+    "description": "nsp-transfer-0b1301d0-ca2a-43e0-aab9-4aa7c2d011bb",
+    "status": null,
+    "storageId": 6409,
+    "resourceUsageList": [
+        {
+            "resourceId": 6598,
+            "amount": 2.0,
+            "batchUuid": null
+        }
+    ]
+}

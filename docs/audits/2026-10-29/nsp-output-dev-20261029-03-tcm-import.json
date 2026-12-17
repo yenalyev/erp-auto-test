@@ -1,0 +1,87 @@
+{
+  "projectId": 1,
+  "featureId": 193,
+  "remoteRunId": "nsp-output-dev-20261029-03",
+  "environment": "dev",
+  "suite": "non-series-output",
+  "runName": "Несерійне виробництво — залишки / обладнання / без збереження — dev",
+  "results": [
+    {
+      "testCaseId": "TC-NSP-OUT-API-001",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "executedAt": "2026-10-29T17:37:24",
+      "errorMessage": "[Cleanup nsp-output-13b37f3e-5a49-4495-b649-53d870ce69d5] \nExpecting empty but was: [\"java.lang.RuntimeException: Fixture setup critical failure: GET inventory process state (status=503, body=no available server, request=Request method: GET Request URI: https://dev.cukerochka.sbs/server/api/v1/storages/6923/inventory/state Proxy: <none> Request params: <none> Query params: <none> Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=application/json Cookies: <redacted> Multiparts: <none> Body: <none>)\",\n    \"java.lang.RuntimeException: Fixture setup critical failure: GET storage inventory (status=503, body=no available server, request=Request method: GET Request URI: https://dev.cukerochka.sbs/server/api/v1/storages/6924/inventory?size=500 Proxy: <none> Request params: <none> Query params: <none> Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=application/json Cookies: <redacted> Multiparts: <none> Body: <none>)\",\n    \"org.opentest4j.AssertionFailedError: [no available server\n] \nexpected: 200\n but was: 503\",\n    \"org.opentest4j.AssertionFailedError: [no available server\n] \nexpected: 200\n but was: 503\",\n    \"org.opentest4j.AssertionFailedError: [no available server\n] \nexpected: 204\n but was: 503\",\n    \"java.lang.RuntimeException: Fixture setup critical failure: Get storage by id 6923 (status=503, body=no available server, request=Request method: GET Request URI: https://dev.cukerochka.sbs/server/api/v1/storages/6923 Proxy: <none> Request params: <none> Query params: <none> Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=application/json Cookies: <redacted> Multiparts: <none> Body: <none>)\",\n    \"java.lang.RuntimeException: Fixture setup critical failure: Get storage by id 6924 (status=503, body=no available server, request=Request method: GET Request URI: https://dev.cukerochka.sbs/server/api/v1/storages/6924 Proxy: <none> Request params: <none> Query params: <none> Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=application/json Cookies: <redacted> Multiparts: <none> Body: <none>)\"]"
+    },
+    {
+      "testCaseId": "TC-NSP-OUT-API-002",
+      "status": "PASS",
+      "durationMs": 12121,
+      "executedAt": "2026-10-29T17:37:07",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-NSP-OUT-API-003",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "executedAt": "2026-10-29T17:37:24",
+      "errorMessage": "[Cleanup nsp-output-13b37f3e-5a49-4495-b649-53d870ce69d5] \nExpecting empty but was: [\"java.lang.RuntimeException: Fixture setup critical failure: GET inventory process state (status=503, body=no available server, request=Request method: GET Request URI: https://dev.cukerochka.sbs/server/api/v1/storages/6923/inventory/state Proxy: <none> Request params: <none> Query params: <none> Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=application/json Cookies: <redacted> Multiparts: <none> Body: <none>)\",\n    \"java.lang.RuntimeException: Fixture setup critical failure: GET storage inventory (status=503, body=no available server, request=Request method: GET Request URI: https://dev.cukerochka.sbs/server/api/v1/storages/6924/inventory?size=500 Proxy: <none> Request params: <none> Query params: <none> Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=application/json Cookies: <redacted> Multiparts: <none> Body: <none>)\",\n    \"org.opentest4j.AssertionFailedError: [no available server\n] \nexpected: 200\n but was: 503\",\n    \"org.opentest4j.AssertionFailedError: [no available server\n] \nexpected: 200\n but was: 503\",\n    \"org.opentest4j.AssertionFailedError: [no available server\n] \nexpected: 204\n but was: 503\",\n    \"java.lang.RuntimeException: Fixture setup critical failure: Get storage by id 6923 (status=503, body=no available server, request=Request method: GET Request URI: https://dev.cukerochka.sbs/server/api/v1/storages/6923 Proxy: <none> Request params: <none> Query params: <none> Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=application/json Cookies: <redacted> Multiparts: <none> Body: <none>)\",\n    \"java.lang.RuntimeException: Fixture setup critical failure: Get storage by id 6924 (status=503, body=no available server, request=Request method: GET Request URI: https://dev.cukerochka.sbs/server/api/v1/storages/6924 Proxy: <none> Request params: <none> Query params: <none> Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=application/json Cookies: <redacted> Multiparts: <none> Body: <none>)\"]"
+    },
+    {
+      "testCaseId": "TC-NSP-OUT-API-004",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "executedAt": "2026-10-29T17:37:24",
+      "errorMessage": "[Cleanup nsp-output-13b37f3e-5a49-4495-b649-53d870ce69d5] \nExpecting empty but was: [\"java.lang.RuntimeException: Fixture setup critical failure: GET inventory process state (status=503, body=no available server, request=Request method: GET Request URI: https://dev.cukerochka.sbs/server/api/v1/storages/6923/inventory/state Proxy: <none> Request params: <none> Query params: <none> Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=application/json Cookies: <redacted> Multiparts: <none> Body: <none>)\",\n    \"java.lang.RuntimeException: Fixture setup critical failure: GET storage inventory (status=503, body=no available server, request=Request method: GET Request URI: https://dev.cukerochka.sbs/server/api/v1/storages/6924/inventory?size=500 Proxy: <none> Request params: <none> Query params: <none> Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=application/json Cookies: <redacted> Multiparts: <none> Body: <none>)\",\n    \"org.opentest4j.AssertionFailedError: [no available server\n] \nexpected: 200\n but was: 503\",\n    \"org.opentest4j.AssertionFailedError: [no available server\n] \nexpected: 200\n but was: 503\",\n    \"org.opentest4j.AssertionFailedError: [no available server\n] \nexpected: 204\n but was: 503\",\n    \"java.lang.RuntimeException: Fixture setup critical failure: Get storage by id 6923 (status=503, body=no available server, request=Request method: GET Request URI: https://dev.cukerochka.sbs/server/api/v1/storages/6923 Proxy: <none> Request params: <none> Query params: <none> Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=application/json Cookies: <redacted> Multiparts: <none> Body: <none>)\",\n    \"java.lang.RuntimeException: Fixture setup critical failure: Get storage by id 6924 (status=503, body=no available server, request=Request method: GET Request URI: https://dev.cukerochka.sbs/server/api/v1/storages/6924 Proxy: <none> Request params: <none> Query params: <none> Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=application/json Cookies: <redacted> Multiparts: <none> Body: <none>)\"]"
+    },
+    {
+      "testCaseId": "TC-NSP-OUT-API-005",
+      "status": "PASS",
+      "durationMs": 10503,
+      "executedAt": "2026-10-29T17:36:46",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-NSP-OUT-API-006",
+      "status": "FAIL",
+      "durationMs": 25576,
+      "executedAt": "2026-10-29T17:36:09",
+      "errorMessage": "[Something went wrong] \nExpecting actual:\n  500\nto be in:\n  [200, 400, 409]"
+    },
+    {
+      "testCaseId": "TC-NSP-OUT-API-007",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "executedAt": "2026-10-29T17:37:24",
+      "errorMessage": "[Cleanup nsp-output-13b37f3e-5a49-4495-b649-53d870ce69d5] \nExpecting empty but was: [\"java.lang.RuntimeException: Fixture setup critical failure: GET inventory process state (status=503, body=no available server, request=Request method: GET Request URI: https://dev.cukerochka.sbs/server/api/v1/storages/6923/inventory/state Proxy: <none> Request params: <none> Query params: <none> Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=application/json Cookies: <redacted> Multiparts: <none> Body: <none>)\",\n    \"java.lang.RuntimeException: Fixture setup critical failure: GET storage inventory (status=503, body=no available server, request=Request method: GET Request URI: https://dev.cukerochka.sbs/server/api/v1/storages/6924/inventory?size=500 Proxy: <none> Request params: <none> Query params: <none> Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=application/json Cookies: <redacted> Multiparts: <none> Body: <none>)\",\n    \"org.opentest4j.AssertionFailedError: [no available server\n] \nexpected: 200\n but was: 503\",\n    \"org.opentest4j.AssertionFailedError: [no available server\n] \nexpected: 200\n but was: 503\",\n    \"org.opentest4j.AssertionFailedError: [no available server\n] \nexpected: 204\n but was: 503\",\n    \"java.lang.RuntimeException: Fixture setup critical failure: Get storage by id 6923 (status=503, body=no available server, request=Request method: GET Request URI: https://dev.cukerochka.sbs/server/api/v1/storages/6923 Proxy: <none> Request params: <none> Query params: <none> Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=application/json Cookies: <redacted> Multiparts: <none> Body: <none>)\",\n    \"java.lang.RuntimeException: Fixture setup critical failure: Get storage by id 6924 (status=503, body=no available server, request=Request method: GET Request URI: https://dev.cukerochka.sbs/server/api/v1/storages/6924 Proxy: <none> Request params: <none> Query params: <none> Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=application/json Cookies: <redacted> Multiparts: <none> Body: <none>)\"]"
+    },
+    {
+      "testCaseId": "TC-NSP-OUT-UI-001",
+      "status": "PASS",
+      "durationMs": 13872,
+      "executedAt": "2026-10-29T17:41:12",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-NSP-OUT-UI-002",
+      "status": "FAIL",
+      "durationMs": 14977,
+      "executedAt": "2026-10-29T17:41:39",
+      "errorMessage": "Expected size: 1 but was: 0 in:\n[]"
+    },
+    {
+      "testCaseId": "TC-NSP-OUT-UI-003",
+      "status": "FAIL",
+      "durationMs": 184850,
+      "executedAt": "2026-10-29T17:37:24",
+      "errorMessage": "Error {\n  message='Timeout 60000ms exceeded.\n  name='TimeoutError\n  stack='TimeoutError: Timeout 60000ms exceeded.\n    at ProgressController.run (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-811933460413706092\\package\\lib\\server\\progress.js:75:26)\n    at Frame.waitForSelector (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-811933460413706092\\package\\lib\\server\\frames.js:628:23)\n    at FrameDispatcher.waitForSelector (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-811933460413706092\\package\\lib\\server\\dispatchers\\frameDispatcher.js:107:103)\n    at FrameDispatcher._handleCommand (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-811933460413706092\\package\\lib\\server\\dispatchers\\dispatcher.js:94:40)\n    at DispatcherConnection.dispatch (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-811933460413706092\\package\\lib\\server\\dispatchers\\dispatcher.js:361:39)\n}\nCall log:\n-   - waiting for locator(\"#username\") to be visible"
+    },
+    {
+      "testCaseId": "TC-NSP-OUT-UI-004",
+      "status": "PASS",
+      "durationMs": 20929,
+      "executedAt": "2026-10-29T17:40:37",
+      "errorMessage": null
+    }
+  ]
+}

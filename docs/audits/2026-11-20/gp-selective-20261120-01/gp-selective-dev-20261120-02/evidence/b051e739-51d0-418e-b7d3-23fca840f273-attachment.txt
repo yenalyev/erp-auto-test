@@ -1,0 +1,47 @@
+Request method:	PUT
+Request URI:	https://dev.cukerochka.sbs/server/api/v1/technological-maps/3070
+Proxy:			<none>
+Request params:	<none>
+Query params:	<none>
+Form params:	<none>
+Path params:	<none>
+Headers:		Accept=application/json, application/javascript, text/javascript, text/json
+				Content-Type=application/json
+Cookies: <redacted>
+Multiparts:		<none>
+Body:
+{
+    "name": "gp-selective-c5f69d8a-026c-4dbf-8657-0cc3a3c47d88-map-P-1795189144998",
+    "type": "PRODUCTION",
+    "input": [
+        {
+            "resourceId": 7078,
+            "amount": 3,
+            "batchUuid": null,
+            "version": null,
+            "batches": null
+        },
+        {
+            "resourceId": 7083,
+            "amount": 1.0,
+            "batchUuid": null,
+            "version": null,
+            "batches": null
+        }
+    ],
+    "output": [
+        {
+            "resourceId": 7077,
+            "amount": 1.0,
+            "batchUuid": null,
+            "version": null,
+            "batches": null
+        }
+    ],
+    "storageIds": [
+        7148
+    ],
+    "groups": [
+        
+    ]
+}

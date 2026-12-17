@@ -1,0 +1,46 @@
+{
+  "baseUrl": "http://localhost:18100",
+  "feature": {
+    "created": false,
+    "updated": true
+  },
+  "acceptanceCriteria": {
+    "created": [],
+    "updated": [
+      "AC-03"
+    ]
+  },
+  "testCases": {
+    "created": [],
+    "updated": [
+      "TC-REL-RECEIVED-DATE-006"
+    ]
+  },
+  "verification": {
+    "featureId": "REQ-EDIT_REL-009",
+    "parentFeatureId": "REQ-EDIT_REL",
+    "status": "ACTIVE",
+    "documentationLength": 4705,
+    "documentationSha256": "fe01f4c668cff3393d42308a5fa91cb3dfb4bb4bb51a257da68dfc634ba99b2b",
+    "sourceDocumentationSha256": "fe01f4c668cff3393d42308a5fa91cb3dfb4bb4bb51a257da68dfc634ba99b2b",
+    "requiredAcPresent": true,
+    "managedAcCount": 1,
+    "managedCaseCount": 1,
+    "automatedCaseCount": 1,
+    "manualCaseCount": 0,
+    "allCasesPresent": true,
+    "documentationMatchesSource": true,
+    "testCases": {
+      "TC-REL-RECEIVED-DATE-006": {
+        "featureId": "REQ-EDIT_REL-009",
+        "acId": "AC-03",
+        "status": "ACTIVE",
+        "apiAutomationIds": [
+          "TC-REL-RECEIVED-DATE-006"
+        ],
+        "uiAutomationIds": [],
+        "stepCount": 2
+      }
+    }
+  }
+}

@@ -1,0 +1,180 @@
+{
+  "featureId": "REQ-REL-FILTERS",
+  "featureDbId": 156,
+  "parentFeatureId": "REQ-WMS-006",
+  "criteria": 8,
+  "documentationMatches": true,
+  "cases": [
+    {
+      "testId": "TC-REL-FLT-API-001",
+      "featureId": "REQ-REL-FILTERS",
+      "status": "ACTIVE",
+      "apiAutomationIds": [
+        "TC-REL-FLT-API-001"
+      ],
+      "uiAutomationIds": [],
+      "steps": 2
+    },
+    {
+      "testId": "TC-REL-FLT-API-002",
+      "featureId": "REQ-REL-FILTERS",
+      "status": "ACTIVE",
+      "apiAutomationIds": [
+        "TC-REL-FLT-API-002"
+      ],
+      "uiAutomationIds": [],
+      "steps": 2
+    },
+    {
+      "testId": "TC-REL-FLT-API-003",
+      "featureId": "REQ-REL-FILTERS",
+      "status": "ACTIVE",
+      "apiAutomationIds": [
+        "TC-REL-FLT-API-003"
+      ],
+      "uiAutomationIds": [],
+      "steps": 3
+    },
+    {
+      "testId": "TC-REL-FLT-API-004",
+      "featureId": "REQ-REL-FILTERS",
+      "status": "ACTIVE",
+      "apiAutomationIds": [
+        "TC-REL-FLT-API-004"
+      ],
+      "uiAutomationIds": [],
+      "steps": 1
+    },
+    {
+      "testId": "TC-REL-FLT-API-005",
+      "featureId": "REQ-REL-FILTERS",
+      "status": "ACTIVE",
+      "apiAutomationIds": [
+        "TC-REL-FLT-API-005"
+      ],
+      "uiAutomationIds": [],
+      "steps": 2
+    },
+    {
+      "testId": "TC-REL-FLT-API-006",
+      "featureId": "REQ-REL-FILTERS",
+      "status": "ACTIVE",
+      "apiAutomationIds": [
+        "TC-REL-FLT-API-006"
+      ],
+      "uiAutomationIds": [],
+      "steps": 1
+    },
+    {
+      "testId": "TC-REL-FLT-API-007",
+      "featureId": "REQ-REL-FILTERS",
+      "status": "ACTIVE",
+      "apiAutomationIds": [
+        "TC-REL-FLT-API-007"
+      ],
+      "uiAutomationIds": [],
+      "steps": 2
+    },
+    {
+      "testId": "TC-REL-FLT-API-008",
+      "featureId": "REQ-REL-FILTERS",
+      "status": "ACTIVE",
+      "apiAutomationIds": [
+        "TC-REL-FLT-API-008"
+      ],
+      "uiAutomationIds": [],
+      "steps": 1
+    },
+    {
+      "testId": "TC-REL-FLT-API-009",
+      "featureId": "REQ-REL-FILTERS",
+      "status": "ACTIVE",
+      "apiAutomationIds": [
+        "TC-REL-FLT-API-009"
+      ],
+      "uiAutomationIds": [],
+      "steps": 2
+    },
+    {
+      "testId": "TC-REL-FLT-API-010",
+      "featureId": "REQ-REL-FILTERS",
+      "status": "ACTIVE",
+      "apiAutomationIds": [
+        "TC-REL-FLT-API-010"
+      ],
+      "uiAutomationIds": [],
+      "steps": 2
+    },
+    {
+      "testId": "TC-REL-FLT-UI-001",
+      "featureId": "REQ-REL-FILTERS",
+      "status": "ACTIVE",
+      "apiAutomationIds": [],
+      "uiAutomationIds": [
+        "TC-REL-FLT-UI-001"
+      ],
+      "steps": 2
+    },
+    {
+      "testId": "TC-REL-FLT-UI-002",
+      "featureId": "REQ-REL-FILTERS",
+      "status": "ACTIVE",
+      "apiAutomationIds": [],
+      "uiAutomationIds": [
+        "TC-REL-FLT-UI-002"
+      ],
+      "steps": 2
+    },
+    {
+      "testId": "TC-REL-FLT-UI-003",
+      "featureId": "REQ-REL-FILTERS",
+      "status": "ACTIVE",
+      "apiAutomationIds": [],
+      "uiAutomationIds": [
+        "TC-REL-FLT-UI-003"
+      ],
+      "steps": 2
+    },
+    {
+      "testId": "TC-REL-FLT-UI-004",
+      "featureId": "REQ-REL-FILTERS",
+      "status": "ACTIVE",
+      "apiAutomationIds": [],
+      "uiAutomationIds": [
+        "TC-REL-FLT-UI-004"
+      ],
+      "steps": 2
+    },
+    {
+      "testId": "TC-REL-FLT-UI-005",
+      "featureId": "REQ-REL-FILTERS",
+      "status": "ACTIVE",
+      "apiAutomationIds": [],
+      "uiAutomationIds": [
+        "TC-REL-FLT-UI-005"
+      ],
+      "steps": 2
+    },
+    {
+      "testId": "TC-REL-FLT-UI-006",
+      "featureId": "REQ-REL-FILTERS",
+      "status": "ACTIVE",
+      "apiAutomationIds": [],
+      "uiAutomationIds": [
+        "TC-REL-FLT-UI-006"
+      ],
+      "steps": 1
+    },
+    {
+      "testId": "TC-REL-FLT-UI-007",
+      "featureId": "REQ-REL-FILTERS",
+      "status": "ACTIVE",
+      "apiAutomationIds": [],
+      "uiAutomationIds": [
+        "TC-REL-FLT-UI-007"
+      ],
+      "steps": 2
+    }
+  ],
+  "environment": "production TCM; ERP execution is dev"
+}

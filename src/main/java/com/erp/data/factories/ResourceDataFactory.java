@@ -34,6 +34,7 @@ public class ResourceDataFactory {
                                                                      @NonNull Long categoryId) {
         return ResourceRequest.builder()
                 .name(existingResource.getName())
+                .responsibleUnit(existingResource.getResponsibleUnit())
                 .measurementUnitId(existingResource.getUnit().getId())
                 .categoryId(categoryId);
     }

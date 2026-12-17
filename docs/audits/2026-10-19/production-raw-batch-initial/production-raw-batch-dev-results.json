@@ -1,0 +1,202 @@
+{
+  "environment": "dev",
+  "frontend": "https://dev.cukerochka.sbs",
+  "sourceReport": "target\\production-raw-batch-dev-20261019\\surefire-reports\\testng-results.xml",
+  "results": [
+    {
+      "testCaseId": "TC-PRB-API-001",
+      "method": "sameRawBatchCanBeUsedAcrossProductionRecords",
+      "class": "com.erp.tests.functional.production.ProductionRawBatchValidationApiTest",
+      "status": "FAIL",
+      "durationMs": 2491,
+      "executedAt": "2026-10-19T17:27:20 EEST",
+      "errorMessage": "Fixture setup critical failure: Get production journal total elements (status=403, body=Access Denied, request=Request method: GET Request URI: https://dev.cukerochka.sbs/server/api/v1/productions?storageIds=4347&page=0&size=100&sort=date%2Ctime%2Cdesc&sort=updatedAt%2Cdesc Proxy: <none> Request params: <none> Query params: storageIds=4347 page=0 size=100 sort=[date,time,desc, updatedAt,desc] Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=application/json Cookies: <redacted> Multiparts: <none> Body: <none>)"
+    },
+    {
+      "testCaseId": "TC-PRB-API-002",
+      "method": "differentRawBatchIsRejectedAcrossRequests",
+      "class": "com.erp.tests.functional.production.ProductionRawBatchValidationApiTest",
+      "status": "FAIL",
+      "durationMs": 3577,
+      "executedAt": "2026-10-19T17:27:00 EEST",
+      "errorMessage": "Fixture setup critical failure: Get production journal total elements (status=403, body=Access Denied, request=Request method: GET Request URI: https://dev.cukerochka.sbs/server/api/v1/productions?storageIds=4347&page=0&size=100&sort=date%2Ctime%2Cdesc&sort=updatedAt%2Cdesc Proxy: <none> Request params: <none> Query params: storageIds=4347 page=0 size=100 sort=[date,time,desc, updatedAt,desc] Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=application/json Cookies: <redacted> Multiparts: <none> Body: <none>)"
+    },
+    {
+      "testCaseId": "TC-PRB-API-003",
+      "method": "conflictingBulkItemsAreRejectedAtomically",
+      "class": "com.erp.tests.functional.production.ProductionRawBatchValidationApiTest",
+      "status": "FAIL",
+      "durationMs": 2278,
+      "executedAt": "2026-10-19T17:26:48 EEST",
+      "errorMessage": "Fixture setup critical failure: Get production journal total elements (status=403, body=Access Denied, request=Request method: GET Request URI: https://dev.cukerochka.sbs/server/api/v1/productions?storageIds=4347&page=0&size=100&sort=date%2Ctime%2Cdesc&sort=updatedAt%2Cdesc Proxy: <none> Request params: <none> Query params: storageIds=4347 page=0 size=100 sort=[date,time,desc, updatedAt,desc] Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=application/json Cookies: <redacted> Multiparts: <none> Body: <none>)"
+    },
+    {
+      "testCaseId": "TC-PRB-API-004",
+      "method": "matchingBulkItemsAreAllowed",
+      "class": "com.erp.tests.functional.production.ProductionRawBatchValidationApiTest",
+      "status": "FAIL",
+      "durationMs": 2222,
+      "executedAt": "2026-10-19T17:27:14 EEST",
+      "errorMessage": "Fixture setup critical failure: Get production journal total elements (status=403, body=Access Denied, request=Request method: GET Request URI: https://dev.cukerochka.sbs/server/api/v1/productions?storageIds=4347&page=0&size=100&sort=date%2Ctime%2Cdesc&sort=updatedAt%2Cdesc Proxy: <none> Request params: <none> Query params: storageIds=4347 page=0 size=100 sort=[date,time,desc, updatedAt,desc] Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=application/json Cookies: <redacted> Multiparts: <none> Body: <none>)"
+    },
+    {
+      "testCaseId": "TC-PRB-API-005",
+      "method": "differentFinishedBatchesCanUseDifferentRawBatches",
+      "class": "com.erp.tests.functional.production.ProductionRawBatchValidationApiTest",
+      "status": "PASS",
+      "durationMs": 3037,
+      "executedAt": "2026-10-19T17:26:55 EEST",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-PRB-API-006",
+      "method": "twoManualResourcesCanEachUseOneBatch",
+      "class": "com.erp.tests.functional.production.ProductionRawBatchValidationApiTest",
+      "status": "PASS",
+      "durationMs": 2823,
+      "executedAt": "2026-10-19T17:27:23 EEST",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-PRB-API-007",
+      "method": "fifoMayCrossRawBatchBoundary",
+      "class": "com.erp.tests.functional.production.ProductionRawBatchValidationApiTest",
+      "status": "PASS",
+      "durationMs": 2324,
+      "executedAt": "2026-10-19T17:27:10 EEST",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-PRB-API-008",
+      "method": "missingRawUuidCannotBypassValidation",
+      "class": "com.erp.tests.functional.production.ProductionRawBatchValidationApiTest",
+      "status": "FAIL",
+      "durationMs": 3788,
+      "executedAt": "2026-10-19T17:27:16 EEST",
+      "errorMessage": "Fixture setup critical failure: Get production journal total elements (status=403, body=Access Denied, request=Request method: GET Request URI: https://dev.cukerochka.sbs/server/api/v1/productions?storageIds=4347&page=0&size=100&sort=date%2Ctime%2Cdesc&sort=updatedAt%2Cdesc Proxy: <none> Request params: <none> Query params: storageIds=4347 page=0 size=100 sort=[date,time,desc, updatedAt,desc] Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=application/json Cookies: <redacted> Multiparts: <none> Body: <none>)"
+    },
+    {
+      "testCaseId": "TC-PRB-API-009",
+      "method": "amountAndDateEditPreservesRawBatch",
+      "class": "com.erp.tests.functional.production.ProductionRawBatchValidationApiTest",
+      "status": "FAIL",
+      "durationMs": 14005,
+      "executedAt": "2026-10-19T17:26:27 EEST",
+      "errorMessage": "Fixture setup critical failure: Get production journal total elements (status=403, body=Access Denied, request=Request method: GET Request URI: https://dev.cukerochka.sbs/server/api/v1/productions?storageIds=4347&page=0&size=100&sort=date%2Ctime%2Cdesc&sort=updatedAt%2Cdesc Proxy: <none> Request params: <none> Query params: storageIds=4347 page=0 size=100 sort=[date,time,desc, updatedAt,desc] Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=application/json Cookies: <redacted> Multiparts: <none> Body: <none>)"
+    },
+    {
+      "testCaseId": "TC-PRB-API-010",
+      "method": "editCannotIntroduceAnotherRawBatch",
+      "class": "com.erp.tests.functional.production.ProductionRawBatchValidationApiTest",
+      "status": "FAIL",
+      "durationMs": 4589,
+      "executedAt": "2026-10-19T17:27:04 EEST",
+      "errorMessage": "Fixture setup critical failure: Get production journal total elements (status=403, body=Access Denied, request=Request method: GET Request URI: https://dev.cukerochka.sbs/server/api/v1/productions?storageIds=4347&page=0&size=100&sort=date%2Ctime%2Cdesc&sort=updatedAt%2Cdesc Proxy: <none> Request params: <none> Query params: storageIds=4347 page=0 size=100 sort=[date,time,desc, updatedAt,desc] Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=application/json Cookies: <redacted> Multiparts: <none> Body: <none>)"
+    },
+    {
+      "testCaseId": "TC-PRB-API-011",
+      "method": "unknownOrWrongResourceUuidIsRejectedWithoutEffects",
+      "class": "com.erp.tests.functional.production.ProductionRawBatchValidationApiTest",
+      "status": "FAIL",
+      "durationMs": 2532,
+      "executedAt": "2026-10-19T17:27:27 EEST",
+      "errorMessage": "Fixture setup critical failure: Get production journal total elements (status=403, body=Access Denied, request=Request method: GET Request URI: https://dev.cukerochka.sbs/server/api/v1/productions?storageIds=4347&page=0&size=100&sort=date%2Ctime%2Cdesc&sort=updatedAt%2Cdesc Proxy: <none> Request params: <none> Query params: storageIds=4347 page=0 size=100 sort=[date,time,desc, updatedAt,desc] Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=application/json Cookies: <redacted> Multiparts: <none> Body: <none>)"
+    },
+    {
+      "testCaseId": "TC-PRB-API-012",
+      "method": "changingSecondManualResourceIsAlsoRejected",
+      "class": "com.erp.tests.functional.production.ProductionRawBatchValidationApiTest",
+      "status": "FAIL",
+      "durationMs": 4580,
+      "executedAt": "2026-10-19T17:26:43 EEST",
+      "errorMessage": "Fixture setup critical failure: Get production journal total elements (status=403, body=Access Denied, request=Request method: GET Request URI: https://dev.cukerochka.sbs/server/api/v1/productions?storageIds=4347&page=0&size=100&sort=date%2Ctime%2Cdesc&sort=updatedAt%2Cdesc Proxy: <none> Request params: <none> Query params: storageIds=4347 page=0 size=100 sort=[date,time,desc, updatedAt,desc] Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=application/json Cookies: <redacted> Multiparts: <none> Body: <none>)"
+    },
+    {
+      "testCaseId": "TC-PRB-API-013",
+      "method": "conflictingItemRollsBackUnrelatedValidBulkItem",
+      "class": "com.erp.tests.functional.production.ProductionRawBatchValidationApiTest",
+      "status": "FAIL",
+      "durationMs": 3721,
+      "executedAt": "2026-10-19T17:26:50 EEST",
+      "errorMessage": "Fixture setup critical failure: Get production journal total elements (status=403, body=Access Denied, request=Request method: GET Request URI: https://dev.cukerochka.sbs/server/api/v1/productions?storageIds=4347&page=0&size=100&sort=date%2Ctime%2Cdesc&sort=updatedAt%2Cdesc Proxy: <none> Request params: <none> Query params: storageIds=4347 page=0 size=100 sort=[date,time,desc, updatedAt,desc] Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=application/json Cookies: <redacted> Multiparts: <none> Body: <none>)"
+    },
+    {
+      "testCaseId": "TC-PRB-UI-001",
+      "method": "newFinishedBatchRequiresRawSelectionAndSavesSelectedBatch",
+      "class": "com.erp.tests.ui.ProductionRawBatchValidationUiTest",
+      "status": "PASS",
+      "durationMs": 6585,
+      "executedAt": "2026-10-19T17:28:25 EEST",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-PRB-UI-002",
+      "method": "existingFinishedBatchAllowsItsOriginalRawBatch",
+      "class": "com.erp.tests.ui.ProductionRawBatchValidationUiTest",
+      "status": "PASS",
+      "durationMs": 14293,
+      "executedAt": "2026-10-19T17:27:55 EEST",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-PRB-UI-003",
+      "method": "existingFinishedBatchPreventsConflictingRawSelection",
+      "class": "com.erp.tests.ui.ProductionRawBatchValidationUiTest",
+      "status": "FAIL",
+      "durationMs": 4102,
+      "executedAt": "2026-10-19T17:28:10 EEST",
+      "errorMessage": "Fixture setup critical failure: Get production journal total elements (status=403, body=Access Denied, request=Request method: GET Request URI: https://dev.cukerochka.sbs/server/api/v1/productions?storageIds=4356&page=0&size=100&sort=date%2Ctime%2Cdesc&sort=updatedAt%2Cdesc Proxy: <none> Request params: <none> Query params: storageIds=4356 page=0 size=100 sort=[date,time,desc, updatedAt,desc] Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=application/json Cookies: <redacted> Multiparts: <none> Body: <none>)"
+    },
+    {
+      "testCaseId": "TC-PRB-UI-004",
+      "method": "newFinishedBatchCanUseDifferentRawBatchAfterExistingBatchLookup",
+      "class": "com.erp.tests.ui.ProductionRawBatchValidationUiTest",
+      "status": "PASS",
+      "durationMs": 7942,
+      "executedAt": "2026-10-19T17:28:15 EEST",
+      "errorMessage": null
+    }
+  ],
+  "counts": {
+    "FAIL": 11,
+    "PASS": 6
+  },
+  "configurationFailures": [],
+  "screenshots": [
+    {
+      "test": "com.erp.tests.ui.ProductionRawBatchValidationUiTest.newFinishedBatchRequiresRawSelectionAndSavesSelectedBatch",
+      "file": "docs\\audits\\2026-10-19\\production-raw-batch-initial\\production-raw-batch-evidence\\6256e3a9-abcf-40e9-9117-d09086645381-attachment.png",
+      "name": "TC-PRB-UI-001 — selected raw B"
+    },
+    {
+      "test": "com.erp.tests.ui.ProductionRawBatchValidationUiTest.newFinishedBatchRequiresRawSelectionAndSavesSelectedBatch",
+      "file": "docs\\audits\\2026-10-19\\production-raw-batch-initial\\production-raw-batch-evidence\\9da68bdd-67a6-466f-83b6-610d86642c34-attachment.png",
+      "name": "TC-PRB-UI-001 - final state"
+    },
+    {
+      "test": "com.erp.tests.ui.ProductionRawBatchValidationUiTest.existingFinishedBatchAllowsItsOriginalRawBatch",
+      "file": "docs\\audits\\2026-10-19\\production-raw-batch-initial\\production-raw-batch-evidence\\b50fafcf-8d57-4138-97f2-cfa207152121-attachment.png",
+      "name": "TC-PRB-UI-002 — same raw batch"
+    },
+    {
+      "test": "com.erp.tests.ui.ProductionRawBatchValidationUiTest.existingFinishedBatchAllowsItsOriginalRawBatch",
+      "file": "docs\\audits\\2026-10-19\\production-raw-batch-initial\\production-raw-batch-evidence\\28a207d7-c2eb-4059-9872-5f353e1b5235-attachment.png",
+      "name": "TC-PRB-UI-002 - final state"
+    },
+    {
+      "test": "com.erp.tests.ui.ProductionRawBatchValidationUiTest.existingFinishedBatchPreventsConflictingRawSelection",
+      "file": "docs\\audits\\2026-10-19\\production-raw-batch-initial\\production-raw-batch-evidence\\bf8a6cba-1b3b-40e3-8693-aa4937f12e0b-attachment.png",
+      "name": "TC-PRB-UI-003 - failure"
+    },
+    {
+      "test": "com.erp.tests.ui.ProductionRawBatchValidationUiTest.newFinishedBatchCanUseDifferentRawBatchAfterExistingBatchLookup",
+      "file": "docs\\audits\\2026-10-19\\production-raw-batch-initial\\production-raw-batch-evidence\\eca9c368-7b58-4f08-bfb4-13839ae6907b-attachment.png",
+      "name": "TC-PRB-UI-004 — new finished batch unlocks B"
+    },
+    {
+      "test": "com.erp.tests.ui.ProductionRawBatchValidationUiTest.newFinishedBatchCanUseDifferentRawBatchAfterExistingBatchLookup",
+      "file": "docs\\audits\\2026-10-19\\production-raw-batch-initial\\production-raw-batch-evidence\\d082aaeb-db32-43bd-a8ff-d7d9bf8e3a5a-attachment.png",
+      "name": "TC-PRB-UI-004 - final state"
+    }
+  ]
+}

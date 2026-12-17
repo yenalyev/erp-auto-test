@@ -1,0 +1,5 @@
+# EQUIPMENT_KIT_UNGROUP
+
+```
+{"category":null,"complete":false,"currentAssignee":null,"debts":[],"description":"","id":3831,"imagePath":null,"inventoryNumber":"KIT-2026-0040","items":[{"name":"Антена","itemType":"EQUIPMENT","consumable":false,"required":1,"present":0,"missing":1,"equipment":[],"resources":[]}],"kind":"KIT","kit":null,"kitId":null,"kitItemName":null,"lastRejection":null,"modelId":1972,"modelName":"IPf2f4937e7c08 renamed template","name":"IPf2f4937e7c08 new template","nonSeries":false,"outOfSpecificationEquipment":[],"outOfSpecificationResources":[],"parameters":{},"pendingParts":[],"provider":"VOLUNTEER","responsiblePerson":null,"route":null,"serialNumber":null,"service":null,"serviceCategory":null,"serviceRequest":null,"specification":{"id":31,"version":1,"latestVersion":2,"name":"IPf2f4937e7c08 renamed template","status":"ACTIVE","equipmentModelId":1972,"equipmentModelName":"IPf2f4937e7c08 renamed template"},"state":"RETIRED","status":"RETIRED","storage":{"id":16907,"name":"invoice-import-recipient-loc_1797345933673_T1"}}
+```

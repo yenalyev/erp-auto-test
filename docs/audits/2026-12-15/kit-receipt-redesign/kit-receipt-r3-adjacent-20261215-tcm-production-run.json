@@ -1,0 +1,83 @@
+{
+  "endpoint": "http://tcm.local",
+  "imported": {
+    "runId": 626,
+    "matched": 1,
+    "created": 1,
+    "updated": 0,
+    "skippedManual": 0,
+    "skippedOutOfScope": 0,
+    "unmatched": [],
+    "outOfScope": []
+  },
+  "run": {
+    "id": 626,
+    "name": "AUTO kit-receipt-r3 — суміжна накладна комплекту",
+    "status": "COMPLETED",
+    "environment": "dev",
+    "version": null,
+    "assignee": "autotest",
+    "testPlanId": 116,
+    "testPlanName": "AUTO TP REQ-SUPPLIER-INVOICE-FLOW",
+    "startedAt": "2026-12-15T14:58:30.658925",
+    "completedAt": "2026-12-15T14:58:30.734752",
+    "createdAt": "2026-12-15T14:58:30.659024",
+    "items": [
+      {
+        "id": 21982,
+        "testId": "TC-SIF-API-011",
+        "title": "Комплект зберігає версію шаблону та приймає пізню складову",
+        "status": "FAIL",
+        "actualResult": "TEST ERROR: застарілий provider FUND; виправлено на VOLUNTEER за актуальним контрактом. [Response: {\"errors\":[{\"field\":\"kits[0].provider\",\"messages\":[\"Некоректні дані запиту\"]}]}] \r\nExpecting actual:\r\n  400\r\nto be between:\r\n  [200, 299]\r\n",
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-SIF-API-011",
+        "executedAt": "2026-12-15T16:46:14"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": 2716,
+      "testId": "TC-SIF-API-011",
+      "title": "Комплект зберігає версію шаблону та приймає пізню складову",
+      "description": "src/test/java/com/erp/tests/functional/invoice/SupplierInvoiceFlowApiTest.java#kitUsesReceivedTemplateVersionAndClosesAfterLatePart",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "FUNCTIONAL",
+      "preconditions": "ERP dev; ADMIN; власні динамічні supplier/recipient/service/root та ресурси. Рольовий користувач створений у тесті.",
+      "testData": null,
+      "expectedResult": "Спочатку KIT_INCOMPLETE/ENTERED; після складової CLOSED; templateVersion=v1; PART_RECEIVED в історії.",
+      "tags": "supplier-invoice,document-flow,dev,automated",
+      "author": "ai-mcp",
+      "jiraIssueKey": null,
+      "dependencies": null,
+      "automation": true,
+      "apiAutomationIds": [
+        "TC-SIF-API-011"
+      ],
+      "uiAutomationIds": [],
+      "parameterized": false,
+      "executionStatus": "FAIL",
+      "executionStatusSource": "AUTO",
+      "executionStatusAt": "2026-12-15T16:46:14",
+      "executionStatusComment": null,
+      "acceptanceCriterionId": 1165,
+      "acId": "AC-05",
+      "featureDbId": 219,
+      "featureId": "REQ-SUPPLIER-INVOICE-FLOW",
+      "featureTitle": "Improvement — документообіг накладних",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Шаблон v1 з двома складовими; прийняти одну; створити v2 із третьою; прийняти пізню складову v1 до того самого kit.",
+          "expectedText": "Спочатку KIT_INCOMPLETE/ENTERED; після складової CLOSED; templateVersion=v1; PART_RECEIVED в історії."
+        }
+      ],
+      "createdAt": "2026-12-08T08:16:34.04535",
+      "updatedAt": "2026-12-15T14:58:30.749185"
+    }
+  ],
+  "readbackVerified": true
+}

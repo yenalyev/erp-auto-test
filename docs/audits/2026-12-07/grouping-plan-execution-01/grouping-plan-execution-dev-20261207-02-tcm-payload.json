@@ -1,0 +1,51 @@
+{
+  "projectId": 1,
+  "remoteRunId": "grouping-plan-execution-dev-20261207-02",
+  "environment": "dev",
+  "suite": "plan-execution-grouping",
+  "runName": "Виконання плану по групуючій локації — grouping-plan-execution-dev-20261207-02",
+  "results": [
+    {
+      "testCaseId": "TC-PLAN-GROUP-UI-003",
+      "status": "FAIL",
+      "durationMs": 4320,
+      "executedAt": "2026-12-07T17:22:00",
+      "errorMessage": "com.fasterxml.jackson.databind.exc.InvalidFormatException: Cannot deserialize value of type `com.erp.enums.LocationFeature` from String \"SERVICE\": not one of the values accepted for Enum class: [PRODUCE, CREWS, ORDER_HUB, ORDERS, EXPENSE_WRITE_OFF, PRODUCTION_GROUP, RELOCATIONS, RELOCATION_INVOICES, TASKS, EQUIPMENT, LOCATION_REQUESTS]\n at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); line: 1, column: 139] (through reference chain: com.erp.models.response.StorageResponse[\"features\"]->java.util.HashSet[2])"
+    },
+    {
+      "testCaseId": "TC-PLAN-GROUP-UI-004",
+      "status": "FAIL",
+      "durationMs": 2367,
+      "executedAt": "2026-12-07T17:22:09",
+      "errorMessage": "com.fasterxml.jackson.databind.exc.InvalidFormatException: Cannot deserialize value of type `com.erp.enums.LocationFeature` from String \"SERVICE\": not one of the values accepted for Enum class: [PRODUCE, CREWS, ORDER_HUB, ORDERS, EXPENSE_WRITE_OFF, PRODUCTION_GROUP, RELOCATIONS, RELOCATION_INVOICES, TASKS, EQUIPMENT, LOCATION_REQUESTS]\n at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); line: 1, column: 139] (through reference chain: com.erp.models.response.StorageResponse[\"features\"]->java.util.HashSet[2])"
+    },
+    {
+      "testCaseId": "TC-PLAN-GROUP-UI-001",
+      "status": "FAIL",
+      "durationMs": 13161,
+      "executedAt": "2026-12-07T17:22:15",
+      "errorMessage": "Locator expected to be visible\nCall log:\n  - Locator.expect with timeout 5000ms\n  - waiting for getByRole(AriaRole.TAB, new Page.GetByRoleOptions().setName(\"Виконання плану\").setExact(true))"
+    },
+    {
+      "testCaseId": "TC-PLAN-GROUP-UI-006",
+      "status": "PASS",
+      "durationMs": 6923,
+      "executedAt": "2026-12-07T17:22:30",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-PLAN-GROUP-UI-002",
+      "status": "FAIL",
+      "durationMs": 10874,
+      "executedAt": "2026-12-07T17:22:40",
+      "errorMessage": "Locator expected to be visible\nCall log:\n  - Locator.expect with timeout 5000ms\n  - waiting for getByRole(AriaRole.TAB, new Page.GetByRoleOptions().setName(\"Виконання плану\").setExact(true))"
+    },
+    {
+      "testCaseId": "TC-PLAN-GROUP-UI-005",
+      "status": "FAIL",
+      "durationMs": 19655,
+      "executedAt": "2026-12-07T17:22:55",
+      "errorMessage": "Locator expected to be visible\nCall log:\n  - Locator.expect with timeout 5000ms\n  - waiting for getByRole(AriaRole.TAB, new Page.GetByRoleOptions().setName(\"Виконання плану\").setExact(true))"
+    }
+  ]
+}

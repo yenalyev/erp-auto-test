@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testng-results ignored="0" total="3" passed="3" failed="0" skipped="0">
+  <reporter-output>
+  </reporter-output>
+  <suite started-at="2026-10-28T13:12:24 EET" name="Resource history Excel scope" finished-at="2026-10-28T13:15:09 EET" duration-ms="164497">
+    <groups>
+    </groups>
+    <test started-at="2026-10-28T13:12:24 EET" name="Resource SUBTREE completeness and LOCATION isolation" finished-at="2026-10-28T13:15:09 EET" duration-ms="164497">
+      <class name="com.erp.tests.ui.OperationHistoryTabsAccessUiTest">
+        <test-method is-config="true" signature="globalSetup()[pri:0, instance:com.erp.tests.ui.OperationHistoryTabsAccessUiTest@1df5c7e3]" started-at="2026-10-28T13:12:11 EET" name="globalSetup" finished-at="2026-10-28T13:12:24 EET" duration-ms="12872" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- globalSetup -->
+        <test-method is-config="true" signature="baseTestClassSetup()[pri:0, instance:com.erp.tests.ui.OperationHistoryTabsAccessUiTest@1df5c7e3]" started-at="2026-10-28T13:12:24 EET" name="baseTestClassSetup" finished-at="2026-10-28T13:13:00 EET" duration-ms="35792" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- baseTestClassSetup -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.OperationHistoryTabsAccessUiTest@1df5c7e3]" started-at="2026-10-28T13:13:00 EET" name="testSetup" finished-at="2026-10-28T13:13:00 EET" duration-ms="263" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="subtreeGrantsIncludeChildrenButExcludeForeignLocation()[pri:0, instance:com.erp.tests.ui.OperationHistoryTabsAccessUiTest@1df5c7e3]" started-at="2026-10-28T13:13:01 EET" name="subtreeGrantsIncludeChildrenButExcludeForeignLocation" finished-at="2026-10-28T13:13:24 EET" duration-ms="23025" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- subtreeGrantsIncludeChildrenButExcludeForeignLocation -->
+        <test-method is-config="true" signature="restoreActorSlot()[pri:0, instance:com.erp.tests.ui.OperationHistoryTabsAccessUiTest@1df5c7e3]" started-at="2026-10-28T13:13:24 EET" name="restoreActorSlot" finished-at="2026-10-28T13:13:24 EET" duration-ms="3" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- restoreActorSlot -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.OperationHistoryTabsAccessUiTest@1df5c7e3]" started-at="2026-10-28T13:13:24 EET" name="uiTestTeardown" finished-at="2026-10-28T13:13:24 EET" duration-ms="14" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.OperationHistoryTabsAccessUiTest@1df5c7e3]" started-at="2026-10-28T13:13:24 EET" name="testTeardown" finished-at="2026-10-28T13:13:24 EET" duration-ms="3" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.OperationHistoryTabsAccessUiTest@1df5c7e3]" started-at="2026-10-28T13:13:24 EET" name="testSetup" finished-at="2026-10-28T13:13:24 EET" duration-ms="227" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="parentLocationExcelExportDoesNotLeakUngrantedChildren()[pri:0, instance:com.erp.tests.ui.OperationHistoryTabsAccessUiTest@1df5c7e3]" started-at="2026-10-28T13:13:24 EET" name="parentLocationExcelExportDoesNotLeakUngrantedChildren" finished-at="2026-10-28T13:13:57 EET" duration-ms="32967" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- parentLocationExcelExportDoesNotLeakUngrantedChildren -->
+        <test-method is-config="true" signature="restoreActorSlot()[pri:0, instance:com.erp.tests.ui.OperationHistoryTabsAccessUiTest@1df5c7e3]" started-at="2026-10-28T13:13:57 EET" name="restoreActorSlot" finished-at="2026-10-28T13:13:57 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- restoreActorSlot -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.OperationHistoryTabsAccessUiTest@1df5c7e3]" started-at="2026-10-28T13:13:57 EET" name="uiTestTeardown" finished-at="2026-10-28T13:13:57 EET" duration-ms="11" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.OperationHistoryTabsAccessUiTest@1df5c7e3]" started-at="2026-10-28T13:13:57 EET" name="testTeardown" finished-at="2026-10-28T13:13:57 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.OperationHistoryTabsAccessUiTest@1df5c7e3]" started-at="2026-10-28T13:13:57 EET" name="testSetup" finished-at="2026-10-28T13:13:58 EET" duration-ms="255" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="parentSubtreeExcelExportMatchesHistoryIncludingDescendants()[pri:0, instance:com.erp.tests.ui.OperationHistoryTabsAccessUiTest@1df5c7e3]" started-at="2026-10-28T13:13:58 EET" name="parentSubtreeExcelExportMatchesHistoryIncludingDescendants" finished-at="2026-10-28T13:14:28 EET" duration-ms="30735" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- parentSubtreeExcelExportMatchesHistoryIncludingDescendants -->
+        <test-method is-config="true" signature="restoreActorSlot()[pri:0, instance:com.erp.tests.ui.OperationHistoryTabsAccessUiTest@1df5c7e3]" started-at="2026-10-28T13:14:28 EET" name="restoreActorSlot" finished-at="2026-10-28T13:14:28 EET" duration-ms="4" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- restoreActorSlot -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.OperationHistoryTabsAccessUiTest@1df5c7e3]" started-at="2026-10-28T13:14:28 EET" name="uiTestTeardown" finished-at="2026-10-28T13:14:28 EET" duration-ms="14" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.OperationHistoryTabsAccessUiTest@1df5c7e3]" started-at="2026-10-28T13:14:28 EET" name="testTeardown" finished-at="2026-10-28T13:14:28 EET" duration-ms="3" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="cleanupAccessData()[pri:0, instance:com.erp.tests.ui.OperationHistoryTabsAccessUiTest@1df5c7e3]" started-at="2026-10-28T13:14:28 EET" name="cleanupAccessData" finished-at="2026-10-28T13:15:09 EET" duration-ms="40025" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupAccessData -->
+        <test-method is-config="true" signature="classTeardown()[pri:0, instance:com.erp.tests.ui.OperationHistoryTabsAccessUiTest@1df5c7e3]" started-at="2026-10-28T13:15:09 EET" name="classTeardown" finished-at="2026-10-28T13:15:09 EET" duration-ms="39" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- classTeardown -->
+        <test-method is-config="true" signature="globalTeardown()[pri:0, instance:com.erp.tests.ui.OperationHistoryTabsAccessUiTest@1df5c7e3]" started-at="2026-10-28T13:15:09 EET" name="globalTeardown" finished-at="2026-10-28T13:15:09 EET" duration-ms="768" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- globalTeardown -->
+      </class> <!-- com.erp.tests.ui.OperationHistoryTabsAccessUiTest -->
+    </test> <!-- Resource SUBTREE completeness and LOCATION isolation -->
+  </suite> <!-- Resource history Excel scope -->
+</testng-results>

@@ -1,0 +1,1358 @@
+[
+  {
+    "attempt": 1,
+    "scope": "feature",
+    "payload": {
+      "projectId": 1,
+      "remoteRunId": "equipment-rename-dev-20261207-01-feature",
+      "environment": "dev",
+      "suite": "equipment-terminology",
+      "runName": "Обладнання → Майно — dev — спроба 1 (виправлені помилки автотестів)",
+      "results": [
+        {
+          "testCaseId": "TC-EQU-NAME-UI-001",
+          "status": "SKIPPED",
+          "durationMs": 122,
+          "executedAt": "2026-12-07T15:56:53",
+          "errorMessage": "TEST_AUTOMATION_ERROR: fixture omitted required provider; six scenarios were skipped. Adjacent cancellation test used obsolete LINK selector. Fixed before run 02.\nFixture setup critical failure: Create equipment receipt (status=400, body={\"errors\":[{\"field\":\"provider\",\"messages\":[\"Вкажіть джерело постачання\"]}]}, request=Request method: POST Request URI: https://dev.cukerochka.sbs/server/api/v1/equipment Proxy: <none> Request params: <none> Query params: <none> Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=multipart/form-data Cookies: <redacted> Multiparts: ------------ Content-Disposition: form-data; name = request; filename = file Content-Type: application/json { \"storageId\": 15334, \"senderStorageId\": 15336, \"invoiceNumber\": \"eqcomment-e17712af-invoice\", \"description\": null, \"isPaidByCash\": false, \"paidAmount\": null, \"items\": [ { \"name\": \"eqcomment-e17712af available\", \"inventoryNumber\": \"INV-d4fd6e38-2333-45ef-bdc7-c875367767bd\", \"serialNumber\": null, \"description\": null, \"categoryId\": 413, \"storageId\": null, \"senderStorageId\": null, \"invoiceNumber\": null, \"isPaidByCash\": null, \"paidAmount\": null, \"assigneeId\": null, \"parameters\": { } } ] } Body: <none>)"
+        },
+        {
+          "testCaseId": "TC-EQU-NAME-UI-002",
+          "status": "SKIPPED",
+          "durationMs": 147,
+          "executedAt": "2026-12-07T15:56:52",
+          "errorMessage": "TEST_AUTOMATION_ERROR: fixture omitted required provider; six scenarios were skipped. Adjacent cancellation test used obsolete LINK selector. Fixed before run 02.\nFixture setup critical failure: Create equipment receipt (status=400, body={\"errors\":[{\"field\":\"provider\",\"messages\":[\"Вкажіть джерело постачання\"]}]}, request=Request method: POST Request URI: https://dev.cukerochka.sbs/server/api/v1/equipment Proxy: <none> Request params: <none> Query params: <none> Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=multipart/form-data Cookies: <redacted> Multiparts: ------------ Content-Disposition: form-data; name = request; filename = file Content-Type: application/json { \"storageId\": 15334, \"senderStorageId\": 15336, \"invoiceNumber\": \"eqcomment-e17712af-invoice\", \"description\": null, \"isPaidByCash\": false, \"paidAmount\": null, \"items\": [ { \"name\": \"eqcomment-e17712af available\", \"inventoryNumber\": \"INV-d4fd6e38-2333-45ef-bdc7-c875367767bd\", \"serialNumber\": null, \"description\": null, \"categoryId\": 413, \"storageId\": null, \"senderStorageId\": null, \"invoiceNumber\": null, \"isPaidByCash\": null, \"paidAmount\": null, \"assigneeId\": null, \"parameters\": { } } ] } Body: <none>)"
+        },
+        {
+          "testCaseId": "TC-EQU-NAME-UI-003",
+          "status": "SKIPPED",
+          "durationMs": 125,
+          "executedAt": "2026-12-07T15:56:51",
+          "errorMessage": "TEST_AUTOMATION_ERROR: fixture omitted required provider; six scenarios were skipped. Adjacent cancellation test used obsolete LINK selector. Fixed before run 02.\nFixture setup critical failure: Create equipment receipt (status=400, body={\"errors\":[{\"field\":\"provider\",\"messages\":[\"Вкажіть джерело постачання\"]}]}, request=Request method: POST Request URI: https://dev.cukerochka.sbs/server/api/v1/equipment Proxy: <none> Request params: <none> Query params: <none> Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=multipart/form-data Cookies: <redacted> Multiparts: ------------ Content-Disposition: form-data; name = request; filename = file Content-Type: application/json { \"storageId\": 15334, \"senderStorageId\": 15336, \"invoiceNumber\": \"eqcomment-e17712af-invoice\", \"description\": null, \"isPaidByCash\": false, \"paidAmount\": null, \"items\": [ { \"name\": \"eqcomment-e17712af available\", \"inventoryNumber\": \"INV-d4fd6e38-2333-45ef-bdc7-c875367767bd\", \"serialNumber\": null, \"description\": null, \"categoryId\": 413, \"storageId\": null, \"senderStorageId\": null, \"invoiceNumber\": null, \"isPaidByCash\": null, \"paidAmount\": null, \"assigneeId\": null, \"parameters\": { } } ] } Body: <none>)"
+        },
+        {
+          "testCaseId": "TC-EQU-NAME-UI-004",
+          "status": "SKIPPED",
+          "durationMs": 118,
+          "executedAt": "2026-12-07T15:56:53",
+          "errorMessage": "TEST_AUTOMATION_ERROR: fixture omitted required provider; six scenarios were skipped. Adjacent cancellation test used obsolete LINK selector. Fixed before run 02.\nFixture setup critical failure: Create equipment receipt (status=400, body={\"errors\":[{\"field\":\"provider\",\"messages\":[\"Вкажіть джерело постачання\"]}]}, request=Request method: POST Request URI: https://dev.cukerochka.sbs/server/api/v1/equipment Proxy: <none> Request params: <none> Query params: <none> Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=multipart/form-data Cookies: <redacted> Multiparts: ------------ Content-Disposition: form-data; name = request; filename = file Content-Type: application/json { \"storageId\": 15334, \"senderStorageId\": 15336, \"invoiceNumber\": \"eqcomment-e17712af-invoice\", \"description\": null, \"isPaidByCash\": false, \"paidAmount\": null, \"items\": [ { \"name\": \"eqcomment-e17712af available\", \"inventoryNumber\": \"INV-d4fd6e38-2333-45ef-bdc7-c875367767bd\", \"serialNumber\": null, \"description\": null, \"categoryId\": 413, \"storageId\": null, \"senderStorageId\": null, \"invoiceNumber\": null, \"isPaidByCash\": null, \"paidAmount\": null, \"assigneeId\": null, \"parameters\": { } } ] } Body: <none>)"
+        },
+        {
+          "testCaseId": "TC-EQU-NAME-UI-005",
+          "status": "SKIPPED",
+          "durationMs": 142,
+          "executedAt": "2026-12-07T15:56:52",
+          "errorMessage": "TEST_AUTOMATION_ERROR: fixture omitted required provider; six scenarios were skipped. Adjacent cancellation test used obsolete LINK selector. Fixed before run 02.\nFixture setup critical failure: Create equipment receipt (status=400, body={\"errors\":[{\"field\":\"provider\",\"messages\":[\"Вкажіть джерело постачання\"]}]}, request=Request method: POST Request URI: https://dev.cukerochka.sbs/server/api/v1/equipment Proxy: <none> Request params: <none> Query params: <none> Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=multipart/form-data Cookies: <redacted> Multiparts: ------------ Content-Disposition: form-data; name = request; filename = file Content-Type: application/json { \"storageId\": 15334, \"senderStorageId\": 15336, \"invoiceNumber\": \"eqcomment-e17712af-invoice\", \"description\": null, \"isPaidByCash\": false, \"paidAmount\": null, \"items\": [ { \"name\": \"eqcomment-e17712af available\", \"inventoryNumber\": \"INV-d4fd6e38-2333-45ef-bdc7-c875367767bd\", \"serialNumber\": null, \"description\": null, \"categoryId\": 413, \"storageId\": null, \"senderStorageId\": null, \"invoiceNumber\": null, \"isPaidByCash\": null, \"paidAmount\": null, \"assigneeId\": null, \"parameters\": { } } ] } Body: <none>)"
+        },
+        {
+          "testCaseId": "TC-EQU-NAME-UI-006",
+          "status": "SKIPPED",
+          "durationMs": 157,
+          "executedAt": "2026-12-07T15:56:51",
+          "errorMessage": "TEST_AUTOMATION_ERROR: fixture omitted required provider; six scenarios were skipped. Adjacent cancellation test used obsolete LINK selector. Fixed before run 02.\nFixture setup critical failure: Create equipment receipt (status=400, body={\"errors\":[{\"field\":\"provider\",\"messages\":[\"Вкажіть джерело постачання\"]}]}, request=Request method: POST Request URI: https://dev.cukerochka.sbs/server/api/v1/equipment Proxy: <none> Request params: <none> Query params: <none> Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=multipart/form-data Cookies: <redacted> Multiparts: ------------ Content-Disposition: form-data; name = request; filename = file Content-Type: application/json { \"storageId\": 15334, \"senderStorageId\": 15336, \"invoiceNumber\": \"eqcomment-e17712af-invoice\", \"description\": null, \"isPaidByCash\": false, \"paidAmount\": null, \"items\": [ { \"name\": \"eqcomment-e17712af available\", \"inventoryNumber\": \"INV-d4fd6e38-2333-45ef-bdc7-c875367767bd\", \"serialNumber\": null, \"description\": null, \"categoryId\": 413, \"storageId\": null, \"senderStorageId\": null, \"invoiceNumber\": null, \"isPaidByCash\": null, \"paidAmount\": null, \"assigneeId\": null, \"parameters\": { } } ] } Body: <none>)"
+        }
+      ],
+      "featureId": 143
+    },
+    "importResponse": {
+      "runId": 198,
+      "matched": 6,
+      "created": 6,
+      "updated": 0,
+      "skippedManual": 0,
+      "skippedOutOfScope": 0,
+      "unmatched": [],
+      "outOfScope": []
+    },
+    "readback": {
+      "id": 198,
+      "name": "AUTO Обладнання → Майно — dev — спроба 1 (виправлені помилки автотестів)",
+      "status": "COMPLETED",
+      "environment": "dev",
+      "version": null,
+      "assignee": "autotest",
+      "testPlanId": 48,
+      "testPlanName": "AUTO TP REQ-EQU-NAME",
+      "startedAt": "2026-12-07T14:19:32.930965",
+      "completedAt": "2026-12-07T14:19:33.071808",
+      "createdAt": "2026-12-07T14:19:32.931085",
+      "items": [
+        {
+          "id": 17267,
+          "testId": "TC-EQU-NAME-UI-001",
+          "title": "Меню і список Майно",
+          "status": "SKIPPED",
+          "actualResult": null,
+          "comment": null,
+          "defectId": null,
+          "automationTestId": "TC-EQU-NAME-UI-001",
+          "executedAt": "2026-12-07T15:56:53"
+        },
+        {
+          "id": 17268,
+          "testId": "TC-EQU-NAME-UI-002",
+          "title": "Форма нового майна, підказка і скасування",
+          "status": "SKIPPED",
+          "actualResult": null,
+          "comment": null,
+          "defectId": null,
+          "automationTestId": "TC-EQU-NAME-UI-002",
+          "executedAt": "2026-12-07T15:56:52"
+        },
+        {
+          "id": 17269,
+          "testId": "TC-EQU-NAME-UI-003",
+          "title": "Вкладка Категорії майна",
+          "status": "SKIPPED",
+          "actualResult": null,
+          "comment": null,
+          "defectId": null,
+          "automationTestId": "TC-EQU-NAME-UI-003",
+          "executedAt": "2026-12-07T15:56:51"
+        },
+        {
+          "id": 17270,
+          "testId": "TC-EQU-NAME-UI-004",
+          "title": "Майно в довідниках ресурсів",
+          "status": "SKIPPED",
+          "actualResult": null,
+          "comment": null,
+          "defectId": null,
+          "automationTestId": "TC-EQU-NAME-UI-004",
+          "executedAt": "2026-12-07T15:56:53"
+        },
+        {
+          "id": 17271,
+          "testId": "TC-EQU-NAME-UI-005",
+          "title": "Майно в історії операцій",
+          "status": "SKIPPED",
+          "actualResult": null,
+          "comment": null,
+          "defectId": null,
+          "automationTestId": "TC-EQU-NAME-UI-005",
+          "executedAt": "2026-12-07T15:56:52"
+        },
+        {
+          "id": 17272,
+          "testId": "TC-EQU-NAME-UI-006",
+          "title": "Назви діалогів закріплення, передавання й повернення",
+          "status": "SKIPPED",
+          "actualResult": null,
+          "comment": null,
+          "defectId": null,
+          "automationTestId": "TC-EQU-NAME-UI-006",
+          "executedAt": "2026-12-07T15:56:51"
+        }
+      ]
+    }
+  },
+  {
+    "attempt": 1,
+    "scope": "hints",
+    "payload": {
+      "projectId": 1,
+      "remoteRunId": "equipment-rename-dev-20261207-01-hints",
+      "environment": "dev",
+      "suite": "equipment-terminology",
+      "runName": "Обладнання → Майно — dev — спроба 1 (виправлені помилки автотестів)",
+      "results": [
+        {
+          "testCaseId": "TC-EQ-HINT-UI-001",
+          "status": "PASS",
+          "durationMs": 4234,
+          "executedAt": "2026-12-07T15:58:16",
+          "errorMessage": null
+        },
+        {
+          "testCaseId": "TC-EQ-HINT-UI-002",
+          "status": "PASS",
+          "durationMs": 7087,
+          "executedAt": "2026-12-07T15:57:01",
+          "errorMessage": null
+        },
+        {
+          "testCaseId": "TC-EQ-HINT-UI-003",
+          "status": "PASS",
+          "durationMs": 4498,
+          "executedAt": "2026-12-07T15:58:11",
+          "errorMessage": null
+        },
+        {
+          "testCaseId": "TC-EQ-HINT-UI-004",
+          "status": "PASS",
+          "durationMs": 3567,
+          "executedAt": "2026-12-07T15:58:20",
+          "errorMessage": null
+        },
+        {
+          "testCaseId": "TC-EQ-HINT-UI-005",
+          "status": "PASS",
+          "durationMs": 16794,
+          "executedAt": "2026-12-07T15:57:09",
+          "errorMessage": null
+        },
+        {
+          "testCaseId": "TC-EQ-HINT-UI-006",
+          "status": "PASS",
+          "durationMs": 3229,
+          "executedAt": "2026-12-07T15:58:08",
+          "errorMessage": null
+        },
+        {
+          "testCaseId": "TC-EQ-HINT-UI-007",
+          "status": "PASS",
+          "durationMs": 6289,
+          "executedAt": "2026-12-07T15:58:01",
+          "errorMessage": null
+        },
+        {
+          "testCaseId": "TC-EQ-HINT-UI-008",
+          "status": "FAIL",
+          "durationMs": 33650,
+          "executedAt": "2026-12-07T15:57:26",
+          "errorMessage": "TEST_AUTOMATION_ERROR: fixture omitted required provider; six scenarios were skipped. Adjacent cancellation test used obsolete LINK selector. Fixed before run 02.\nError {\n  message='Timeout 30000ms exceeded.\n  name='TimeoutError\n  stack='TimeoutError: Timeout 30000ms exceeded.\n    at ProgressController.run (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-3030728377652360483\\package\\lib\\server\\progress.js:75:26)\n    at Frame.click (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-3030728377652360483\\package\\lib\\server\\frames.js:1021:23)\n    at FrameDispatcher.click (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-3030728377652360483\\package\\lib\\server\\dispatchers\\frameDispatcher.js:159:30)\n    at FrameDispatcher._handleCommand (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-3030728377652360483\\package\\lib\\server\\dispatchers\\dispatcher.js:94:40)\n    at DispatcherConnection.dispatch (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-3030728377652360483\\package\\lib\\server\\dispatchers\\dispatcher.js:361:39)\n}\nCall log:\n-   - waiting for getByRole(AriaRole.LINK, new Page.GetByRoleOptions().setName(\"Скасувати\").setExact(true))\n"
+        }
+      ],
+      "featureId": 144
+    },
+    "importResponse": {
+      "runId": 199,
+      "matched": 8,
+      "created": 8,
+      "updated": 0,
+      "skippedManual": 0,
+      "skippedOutOfScope": 0,
+      "unmatched": [],
+      "outOfScope": []
+    },
+    "readback": {
+      "id": 199,
+      "name": "AUTO Обладнання → Майно — dev — спроба 1 (виправлені помилки автотестів)",
+      "status": "COMPLETED",
+      "environment": "dev",
+      "version": null,
+      "assignee": "autotest",
+      "testPlanId": 49,
+      "testPlanName": "AUTO TP REQ-EQU-HINT",
+      "startedAt": "2026-12-07T14:19:37.284567",
+      "completedAt": "2026-12-07T14:19:37.465029",
+      "createdAt": "2026-12-07T14:19:37.284646",
+      "items": [
+        {
+          "id": 17273,
+          "testId": "TC-EQ-HINT-UI-001",
+          "title": "Відповідальний бачить підказку до введення даних",
+          "status": "PASS",
+          "actualResult": null,
+          "comment": null,
+          "defectId": null,
+          "automationTestId": "TC-EQ-HINT-UI-001",
+          "executedAt": "2026-12-07T15:58:16"
+        },
+        {
+          "id": 17274,
+          "testId": "TC-EQ-HINT-UI-002",
+          "title": "Адміністратор читає повні приклади та контакт",
+          "status": "PASS",
+          "actualResult": null,
+          "comment": null,
+          "defectId": null,
+          "automationTestId": "TC-EQ-HINT-UI-002",
+          "executedAt": "2026-12-07T15:57:01"
+        },
+        {
+          "id": 17275,
+          "testId": "TC-EQ-HINT-UI-003",
+          "title": "Відповідальний читає погоджений текст підказки",
+          "status": "PASS",
+          "actualResult": null,
+          "comment": null,
+          "defectId": null,
+          "automationTestId": "TC-EQ-HINT-UI-003",
+          "executedAt": "2026-12-07T15:58:11"
+        },
+        {
+          "id": 17276,
+          "testId": "TC-EQ-HINT-UI-004",
+          "title": "Повторні перемикання зберігають поля та не записують дані",
+          "status": "PASS",
+          "actualResult": null,
+          "comment": null,
+          "defectId": null,
+          "automationTestId": "TC-EQ-HINT-UI-004",
+          "executedAt": "2026-12-07T15:58:20"
+        },
+        {
+          "id": 17277,
+          "testId": "TC-EQ-HINT-UI-005",
+          "title": "Незалежні підказки при пакетному внесенні",
+          "status": "PASS",
+          "actualResult": null,
+          "comment": null,
+          "defectId": null,
+          "automationTestId": "TC-EQ-HINT-UI-005",
+          "executedAt": "2026-12-07T15:57:09"
+        },
+        {
+          "id": 17278,
+          "testId": "TC-EQ-HINT-UI-006",
+          "title": "Клавіатурне керування підказкою",
+          "status": "PASS",
+          "actualResult": null,
+          "comment": null,
+          "defectId": null,
+          "automationTestId": "TC-EQ-HINT-UI-006",
+          "executedAt": "2026-12-07T15:58:08"
+        },
+        {
+          "id": 17279,
+          "testId": "TC-EQ-HINT-UI-007",
+          "title": "Читабельність повного тексту на 1280 та 390 px",
+          "status": "PASS",
+          "actualResult": null,
+          "comment": null,
+          "defectId": null,
+          "automationTestId": "TC-EQ-HINT-UI-007",
+          "executedAt": "2026-12-07T15:58:01"
+        },
+        {
+          "id": 17280,
+          "testId": "TC-EQ-HINT-UI-008",
+          "title": "Скасування без створення та повторне відкриття",
+          "status": "FAIL",
+          "actualResult": "TEST_AUTOMATION_ERROR: fixture omitted required provider; six scenarios were skipped. Adjacent cancellation test used obsolete LINK selector. Fixed before run 02.\nError {\n  message='Timeout 30000ms exceeded.\n  name='TimeoutError\n  stack='TimeoutError: Timeout 30000ms exceeded.\n    at ProgressController.run (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-3030728377652360483\\package\\lib\\server\\progress.js:75:26)\n    at Frame.click (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-3030728377652360483\\package\\lib\\server\\frames.js:1021:23)\n    at FrameDispatcher.click (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-3030728377652360483\\package\\lib\\server\\dispatchers\\frameDispatcher.js:159:30)\n    at FrameDispatcher._handleCommand (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-3030728377652360483\\package\\lib\\server\\dispatchers\\dispatcher.js:94:40)\n    at DispatcherConnection.dispatch (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-3030728377652360483\\package\\lib\\server\\dispatchers\\dispatcher.js:361:39)\n}\nCall log:\n-   - waiting for getByRole(AriaRole.LINK, new Page.GetByRoleOptions().setName(\"Скасувати\").setExact(true))\n",
+          "comment": null,
+          "defectId": null,
+          "automationTestId": "TC-EQ-HINT-UI-008",
+          "executedAt": "2026-12-07T15:57:26"
+        }
+      ]
+    }
+  },
+  {
+    "attempt": 2,
+    "scope": "feature",
+    "payload": {
+      "projectId": 1,
+      "remoteRunId": "equipment-rename-dev-20261207-02-feature",
+      "environment": "dev",
+      "suite": "equipment-terminology",
+      "runName": "Обладнання → Майно — dev — спроба 2 (виправлені помилки автотестів)",
+      "results": [
+        {
+          "testCaseId": "TC-EQU-NAME-UI-001",
+          "status": "SKIPPED",
+          "durationMs": 174,
+          "executedAt": "2026-12-07T16:01:23",
+          "errorMessage": "TEST_AUTOMATION_ERROR: repeated unchanged search incorrectly awaited network; analytics/page-view was incorrectly classified as a business write. Fixed before run 03.\n[Перегляд і скасування не записують бізнес-дані] \r\nExpecting empty but was: [\"POST https://dev.cukerochka.sbs/server/api/v1/analytics/page-view\",\r\n    \"POST https://dev.cukerochka.sbs/server/api/v1/analytics/page-view\",\r\n    \"POST https://dev.cukerochka.sbs/server/api/v1/analytics/page-view\"]"
+        },
+        {
+          "testCaseId": "TC-EQU-NAME-UI-002",
+          "status": "SKIPPED",
+          "durationMs": 147,
+          "executedAt": "2026-12-07T16:01:18",
+          "errorMessage": "TEST_AUTOMATION_ERROR: repeated unchanged search incorrectly awaited network; analytics/page-view was incorrectly classified as a business write. Fixed before run 03.\n[Перегляд і скасування не записують бізнес-дані] \r\nExpecting empty but was: [\"POST https://dev.cukerochka.sbs/server/api/v1/analytics/page-view\",\r\n    \"POST https://dev.cukerochka.sbs/server/api/v1/analytics/page-view\",\r\n    \"POST https://dev.cukerochka.sbs/server/api/v1/analytics/page-view\"]"
+        },
+        {
+          "testCaseId": "TC-EQU-NAME-UI-003",
+          "status": "SKIPPED",
+          "durationMs": 148,
+          "executedAt": "2026-12-07T16:01:17",
+          "errorMessage": "TEST_AUTOMATION_ERROR: repeated unchanged search incorrectly awaited network; analytics/page-view was incorrectly classified as a business write. Fixed before run 03.\n[Перегляд і скасування не записують бізнес-дані] \r\nExpecting empty but was: [\"POST https://dev.cukerochka.sbs/server/api/v1/analytics/page-view\",\r\n    \"POST https://dev.cukerochka.sbs/server/api/v1/analytics/page-view\",\r\n    \"POST https://dev.cukerochka.sbs/server/api/v1/analytics/page-view\"]"
+        },
+        {
+          "testCaseId": "TC-EQU-NAME-UI-004",
+          "status": "SKIPPED",
+          "durationMs": 855,
+          "executedAt": "2026-12-07T16:01:21",
+          "errorMessage": "TEST_AUTOMATION_ERROR: repeated unchanged search incorrectly awaited network; analytics/page-view was incorrectly classified as a business write. Fixed before run 03.\n[Перегляд і скасування не записують бізнес-дані] \r\nExpecting empty but was: [\"POST https://dev.cukerochka.sbs/server/api/v1/analytics/page-view\",\r\n    \"POST https://dev.cukerochka.sbs/server/api/v1/analytics/page-view\",\r\n    \"POST https://dev.cukerochka.sbs/server/api/v1/analytics/page-view\"]"
+        },
+        {
+          "testCaseId": "TC-EQU-NAME-UI-005",
+          "status": "SKIPPED",
+          "durationMs": 163,
+          "executedAt": "2026-12-07T16:01:19",
+          "errorMessage": "TEST_AUTOMATION_ERROR: repeated unchanged search incorrectly awaited network; analytics/page-view was incorrectly classified as a business write. Fixed before run 03.\n[Перегляд і скасування не записують бізнес-дані] \r\nExpecting empty but was: [\"POST https://dev.cukerochka.sbs/server/api/v1/analytics/page-view\",\r\n    \"POST https://dev.cukerochka.sbs/server/api/v1/analytics/page-view\",\r\n    \"POST https://dev.cukerochka.sbs/server/api/v1/analytics/page-view\"]"
+        },
+        {
+          "testCaseId": "TC-EQU-NAME-UI-006",
+          "status": "FAIL",
+          "durationMs": 33617,
+          "executedAt": "2026-12-07T16:00:43",
+          "errorMessage": "TEST_AUTOMATION_ERROR: repeated unchanged search incorrectly awaited network; analytics/page-view was incorrectly classified as a business write. Fixed before run 03.\nTimeout 30000ms exceeded"
+        }
+      ],
+      "featureId": 143
+    },
+    "importResponse": {
+      "runId": 200,
+      "matched": 6,
+      "created": 6,
+      "updated": 0,
+      "skippedManual": 0,
+      "skippedOutOfScope": 0,
+      "unmatched": [],
+      "outOfScope": []
+    },
+    "readback": {
+      "id": 200,
+      "name": "AUTO Обладнання → Майно — dev — спроба 2 (виправлені помилки автотестів)",
+      "status": "COMPLETED",
+      "environment": "dev",
+      "version": null,
+      "assignee": "autotest",
+      "testPlanId": 48,
+      "testPlanName": "AUTO TP REQ-EQU-NAME",
+      "startedAt": "2026-12-07T14:19:41.610434",
+      "completedAt": "2026-12-07T14:19:41.746803",
+      "createdAt": "2026-12-07T14:19:41.610544",
+      "items": [
+        {
+          "id": 17281,
+          "testId": "TC-EQU-NAME-UI-001",
+          "title": "Меню і список Майно",
+          "status": "SKIPPED",
+          "actualResult": null,
+          "comment": null,
+          "defectId": null,
+          "automationTestId": "TC-EQU-NAME-UI-001",
+          "executedAt": "2026-12-07T16:01:23"
+        },
+        {
+          "id": 17282,
+          "testId": "TC-EQU-NAME-UI-002",
+          "title": "Форма нового майна, підказка і скасування",
+          "status": "SKIPPED",
+          "actualResult": null,
+          "comment": null,
+          "defectId": null,
+          "automationTestId": "TC-EQU-NAME-UI-002",
+          "executedAt": "2026-12-07T16:01:18"
+        },
+        {
+          "id": 17283,
+          "testId": "TC-EQU-NAME-UI-003",
+          "title": "Вкладка Категорії майна",
+          "status": "SKIPPED",
+          "actualResult": null,
+          "comment": null,
+          "defectId": null,
+          "automationTestId": "TC-EQU-NAME-UI-003",
+          "executedAt": "2026-12-07T16:01:17"
+        },
+        {
+          "id": 17284,
+          "testId": "TC-EQU-NAME-UI-004",
+          "title": "Майно в довідниках ресурсів",
+          "status": "SKIPPED",
+          "actualResult": null,
+          "comment": null,
+          "defectId": null,
+          "automationTestId": "TC-EQU-NAME-UI-004",
+          "executedAt": "2026-12-07T16:01:21"
+        },
+        {
+          "id": 17285,
+          "testId": "TC-EQU-NAME-UI-005",
+          "title": "Майно в історії операцій",
+          "status": "SKIPPED",
+          "actualResult": null,
+          "comment": null,
+          "defectId": null,
+          "automationTestId": "TC-EQU-NAME-UI-005",
+          "executedAt": "2026-12-07T16:01:19"
+        },
+        {
+          "id": 17286,
+          "testId": "TC-EQU-NAME-UI-006",
+          "title": "Назви діалогів закріплення, передавання й повернення",
+          "status": "FAIL",
+          "actualResult": "TEST_AUTOMATION_ERROR: repeated unchanged search incorrectly awaited network; analytics/page-view was incorrectly classified as a business write. Fixed before run 03.\nTimeout 30000ms exceeded",
+          "comment": null,
+          "defectId": null,
+          "automationTestId": "TC-EQU-NAME-UI-006",
+          "executedAt": "2026-12-07T16:00:43"
+        }
+      ]
+    }
+  },
+  {
+    "attempt": 2,
+    "scope": "hints",
+    "payload": {
+      "projectId": 1,
+      "remoteRunId": "equipment-rename-dev-20261207-02-hints",
+      "environment": "dev",
+      "suite": "equipment-terminology",
+      "runName": "Обладнання → Майно — dev — спроба 2 (виправлені помилки автотестів)",
+      "results": [
+        {
+          "testCaseId": "TC-EQ-HINT-UI-001",
+          "status": "PASS",
+          "durationMs": 4356,
+          "executedAt": "2026-12-07T16:02:16",
+          "errorMessage": null
+        },
+        {
+          "testCaseId": "TC-EQ-HINT-UI-002",
+          "status": "PASS",
+          "durationMs": 7228,
+          "executedAt": "2026-12-07T16:01:39",
+          "errorMessage": null
+        },
+        {
+          "testCaseId": "TC-EQ-HINT-UI-003",
+          "status": "PASS",
+          "durationMs": 4276,
+          "executedAt": "2026-12-07T16:02:12",
+          "errorMessage": null
+        },
+        {
+          "testCaseId": "TC-EQ-HINT-UI-004",
+          "status": "PASS",
+          "durationMs": 3218,
+          "executedAt": "2026-12-07T16:02:21",
+          "errorMessage": null
+        },
+        {
+          "testCaseId": "TC-EQ-HINT-UI-005",
+          "status": "PASS",
+          "durationMs": 14598,
+          "executedAt": "2026-12-07T16:01:46",
+          "errorMessage": null
+        },
+        {
+          "testCaseId": "TC-EQ-HINT-UI-006",
+          "status": "PASS",
+          "durationMs": 2912,
+          "executedAt": "2026-12-07T16:02:09",
+          "errorMessage": null
+        },
+        {
+          "testCaseId": "TC-EQ-HINT-UI-007",
+          "status": "PASS",
+          "durationMs": 2910,
+          "executedAt": "2026-12-07T16:02:06",
+          "errorMessage": null
+        },
+        {
+          "testCaseId": "TC-EQ-HINT-UI-008",
+          "status": "PASS",
+          "durationMs": 4924,
+          "executedAt": "2026-12-07T16:02:01",
+          "errorMessage": null
+        }
+      ],
+      "featureId": 144
+    },
+    "importResponse": {
+      "runId": 201,
+      "matched": 8,
+      "created": 8,
+      "updated": 0,
+      "skippedManual": 0,
+      "skippedOutOfScope": 0,
+      "unmatched": [],
+      "outOfScope": []
+    },
+    "readback": {
+      "id": 201,
+      "name": "AUTO Обладнання → Майно — dev — спроба 2 (виправлені помилки автотестів)",
+      "status": "COMPLETED",
+      "environment": "dev",
+      "version": null,
+      "assignee": "autotest",
+      "testPlanId": 49,
+      "testPlanName": "AUTO TP REQ-EQU-HINT",
+      "startedAt": "2026-12-07T14:19:45.925306",
+      "completedAt": "2026-12-07T14:19:46.104619",
+      "createdAt": "2026-12-07T14:19:45.925387",
+      "items": [
+        {
+          "id": 17287,
+          "testId": "TC-EQ-HINT-UI-001",
+          "title": "Відповідальний бачить підказку до введення даних",
+          "status": "PASS",
+          "actualResult": null,
+          "comment": null,
+          "defectId": null,
+          "automationTestId": "TC-EQ-HINT-UI-001",
+          "executedAt": "2026-12-07T16:02:16"
+        },
+        {
+          "id": 17288,
+          "testId": "TC-EQ-HINT-UI-002",
+          "title": "Адміністратор читає повні приклади та контакт",
+          "status": "PASS",
+          "actualResult": null,
+          "comment": null,
+          "defectId": null,
+          "automationTestId": "TC-EQ-HINT-UI-002",
+          "executedAt": "2026-12-07T16:01:39"
+        },
+        {
+          "id": 17289,
+          "testId": "TC-EQ-HINT-UI-003",
+          "title": "Відповідальний читає погоджений текст підказки",
+          "status": "PASS",
+          "actualResult": null,
+          "comment": null,
+          "defectId": null,
+          "automationTestId": "TC-EQ-HINT-UI-003",
+          "executedAt": "2026-12-07T16:02:12"
+        },
+        {
+          "id": 17290,
+          "testId": "TC-EQ-HINT-UI-004",
+          "title": "Повторні перемикання зберігають поля та не записують дані",
+          "status": "PASS",
+          "actualResult": null,
+          "comment": null,
+          "defectId": null,
+          "automationTestId": "TC-EQ-HINT-UI-004",
+          "executedAt": "2026-12-07T16:02:21"
+        },
+        {
+          "id": 17291,
+          "testId": "TC-EQ-HINT-UI-005",
+          "title": "Незалежні підказки при пакетному внесенні",
+          "status": "PASS",
+          "actualResult": null,
+          "comment": null,
+          "defectId": null,
+          "automationTestId": "TC-EQ-HINT-UI-005",
+          "executedAt": "2026-12-07T16:01:46"
+        },
+        {
+          "id": 17292,
+          "testId": "TC-EQ-HINT-UI-006",
+          "title": "Клавіатурне керування підказкою",
+          "status": "PASS",
+          "actualResult": null,
+          "comment": null,
+          "defectId": null,
+          "automationTestId": "TC-EQ-HINT-UI-006",
+          "executedAt": "2026-12-07T16:02:09"
+        },
+        {
+          "id": 17293,
+          "testId": "TC-EQ-HINT-UI-007",
+          "title": "Читабельність повного тексту на 1280 та 390 px",
+          "status": "PASS",
+          "actualResult": null,
+          "comment": null,
+          "defectId": null,
+          "automationTestId": "TC-EQ-HINT-UI-007",
+          "executedAt": "2026-12-07T16:02:06"
+        },
+        {
+          "id": 17294,
+          "testId": "TC-EQ-HINT-UI-008",
+          "title": "Скасування без створення та повторне відкриття",
+          "status": "PASS",
+          "actualResult": null,
+          "comment": null,
+          "defectId": null,
+          "automationTestId": "TC-EQ-HINT-UI-008",
+          "executedAt": "2026-12-07T16:02:01"
+        }
+      ]
+    }
+  },
+  {
+    "attempt": 3,
+    "scope": "feature",
+    "payload": {
+      "projectId": 1,
+      "remoteRunId": "equipment-rename-dev-20261207-03-feature",
+      "environment": "dev",
+      "suite": "equipment-terminology",
+      "runName": "Обладнання → Майно — dev — спроба 3 (виправлені помилки автотестів)",
+      "results": [
+        {
+          "testCaseId": "TC-EQU-NAME-UI-001",
+          "status": "PASS",
+          "durationMs": 2236,
+          "executedAt": "2026-12-07T16:05:26",
+          "errorMessage": null
+        },
+        {
+          "testCaseId": "TC-EQU-NAME-UI-002",
+          "status": "FAIL",
+          "durationMs": 4831,
+          "executedAt": "2026-12-07T16:05:12",
+          "errorMessage": "TEST_AUTOMATION_ERROR: nested dialog was not closed before clicking the table; native select option (user dictionary data) was incorrectly scanned as system copy. Fixed before run 04.\n\r\nExpecting actual:\r\n  \"Назад\nНове майно\n\nВведіть дані про майно, що надходить\n\nІмпорт з Excel накладної\nЗразок Excel\n2\nПозицій\nЗагальні дані\nОбрати постачальника\nЗвідки\n*\n№ накладної\nФото накладної\nВибрати файл...\nОплата готівкою\nПримітки до надходження\n1.Нова позиція...\nФото\nЗавантажити\nНазва\n*\nІнвентарний номер\nДжерело постачання\n*\nМОУ\nФонд\nАРС\nІнше (волонтери, тощо)\nЦе комплект\nКілька складових (антена, роутер, кабель…) під одним інвентарним номером\nЗасоби захисту та засоби побутового користування, пакування і т.д. не входять в майно\n\nПриклад:\n\nЗахисні окуляри - Засоби захисту, не майно\nНоутбук HP ZBook Power G7 - Майно\n\nУ разі сумнівів або неясності зверніться до адміністратора Цукерочки.\n\nЗгорнути\nСерійний номер\n*\nБез серійного номера\nКількість\ni\n*\nКатегорія\n*\nОберіть категорію\nБез категорії\nВиробниче обладнання\nЕлектроніка\nЗасоби побутового користування\nІнструмент\nКомплектуючі\nМеблі\nОснащення\nОсновні засоби\neqarchive-3487975a\neqarchive-6c6983ca\neqarchive-9b3fb8fa\neqarchive-d6bbb4d8\neqarchive-debe0060\neqarchive-e3a65946\neqarchive-eae57323\neqarchive-eca6097b\neqarchive-fe16509d\neqcomment-0048d648\neqcomment-03f7fd9b\neqcomment-1dcdc635\neqcomment-220f67f4\neqcomment-2eeb3a4e\neqcomm"
+        },
+        {
+          "testCaseId": "TC-EQU-NAME-UI-003",
+          "status": "PASS",
+          "durationMs": 3060,
+          "executedAt": "2026-12-07T16:05:08",
+          "errorMessage": null
+        },
+        {
+          "testCaseId": "TC-EQU-NAME-UI-004",
+          "status": "PASS",
+          "durationMs": 2004,
+          "executedAt": "2026-12-07T16:05:22",
+          "errorMessage": null
+        },
+        {
+          "testCaseId": "TC-EQU-NAME-UI-005",
+          "status": "PASS",
+          "durationMs": 2982,
+          "executedAt": "2026-12-07T16:05:18",
+          "errorMessage": null
+        },
+        {
+          "testCaseId": "TC-EQU-NAME-UI-006",
+          "status": "FAIL",
+          "durationMs": 35039,
+          "executedAt": "2026-12-07T16:04:32",
+          "errorMessage": "TEST_AUTOMATION_ERROR: nested dialog was not closed before clicking the table; native select option (user dictionary data) was incorrectly scanned as system copy. Fixed before run 04.\nError {\n  message='Timeout 30000ms exceeded.\n  name='TimeoutError\n  stack='TimeoutError: Timeout 30000ms exceeded.\n    at ProgressController.run (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-15325941164393436686\\package\\lib\\server\\progress.js:75:26)\n    at Frame.click (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-15325941164393436686\\package\\lib\\server\\frames.js:1021:23)\n    at FrameDispatcher.click (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-15325941164393436686\\package\\lib\\server\\dispatchers\\frameDispatcher.js:159:30)\n    at FrameDispatcher._handleCommand (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-15325941164393436686\\package\\lib\\server\\dispatchers\\dispatcher.js:94:40)\n    at DispatcherConnection.dispatch (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-15325941164393436686\\package\\lib\\server\\dispatchers\\dispatcher.js:361:39)\n}\nCall log:\n-   - waiting for locator(\"[data-slot='table-container']\").first().locator(\"tbody tr\").filter(new Locator.FilterOptions().setHasText(\"eqcomment-2eeb3a4e available\")).first().getByLabel(\"Вибрати\")\n-     - locator resolved to <button value=\"on\" type=\"button\" role=\"checkbox\" aria-checked=\"false\" data-slot=\"checkbox\" aria-l"
+        }
+      ],
+      "featureId": 143
+    },
+    "importResponse": {
+      "runId": 202,
+      "matched": 6,
+      "created": 6,
+      "updated": 0,
+      "skippedManual": 0,
+      "skippedOutOfScope": 0,
+      "unmatched": [],
+      "outOfScope": []
+    },
+    "readback": {
+      "id": 202,
+      "name": "AUTO Обладнання → Майно — dev — спроба 3 (виправлені помилки автотестів)",
+      "status": "COMPLETED",
+      "environment": "dev",
+      "version": null,
+      "assignee": "autotest",
+      "testPlanId": 48,
+      "testPlanName": "AUTO TP REQ-EQU-NAME",
+      "startedAt": "2026-12-07T14:19:50.285772",
+      "completedAt": "2026-12-07T14:19:50.42499",
+      "createdAt": "2026-12-07T14:19:50.285828",
+      "items": [
+        {
+          "id": 17295,
+          "testId": "TC-EQU-NAME-UI-001",
+          "title": "Меню і список Майно",
+          "status": "PASS",
+          "actualResult": null,
+          "comment": null,
+          "defectId": null,
+          "automationTestId": "TC-EQU-NAME-UI-001",
+          "executedAt": "2026-12-07T16:05:26"
+        },
+        {
+          "id": 17296,
+          "testId": "TC-EQU-NAME-UI-002",
+          "title": "Форма нового майна, підказка і скасування",
+          "status": "FAIL",
+          "actualResult": "TEST_AUTOMATION_ERROR: nested dialog was not closed before clicking the table; native select option (user dictionary data) was incorrectly scanned as system copy. Fixed before run 04.\n\r\nExpecting actual:\r\n  \"Назад\nНове майно\n\nВведіть дані про майно, що надходить\n\nІмпорт з Excel накладної\nЗразок Excel\n2\nПозицій\nЗагальні дані\nОбрати постачальника\nЗвідки\n*\n№ накладної\nФото накладної\nВибрати файл...\nОплата готівкою\nПримітки до надходження\n1.Нова позиція...\nФото\nЗавантажити\nНазва\n*\nІнвентарний номер\nДжерело постачання\n*\nМОУ\nФонд\nАРС\nІнше (волонтери, тощо)\nЦе комплект\nКілька складових (антена, роутер, кабель…) під одним інвентарним номером\nЗасоби захисту та засоби побутового користування, пакування і т.д. не входять в майно\n\nПриклад:\n\nЗахисні окуляри - Засоби захисту, не майно\nНоутбук HP ZBook Power G7 - Майно\n\nУ разі сумнівів або неясності зверніться до адміністратора Цукерочки.\n\nЗгорнути\nСерійний номер\n*\nБез серійного номера\nКількість\ni\n*\nКатегорія\n*\nОберіть категорію\nБез категорії\nВиробниче обладнання\nЕлектроніка\nЗасоби побутового користування\nІнструмент\nКомплектуючі\nМеблі\nОснащення\nОсновні засоби\neqarchive-3487975a\neqarchive-6c6983ca\neqarchive-9b3fb8fa\neqarchive-d6bbb4d8\neqarchive-debe0060\neqarchive-e3a65946\neqarchive-eae57323\neqarchive-eca6097b\neqarchive-fe16509d\neqcomment-0048d648\neqcomment-03f7fd9b\neqcomment-1dcdc635\neqcomment-220f67f4\neqcomment-2eeb3a4e\neqcomm",
+          "comment": null,
+          "defectId": null,
+          "automationTestId": "TC-EQU-NAME-UI-002",
+          "executedAt": "2026-12-07T16:05:12"
+        },
+        {
+          "id": 17297,
+          "testId": "TC-EQU-NAME-UI-003",
+          "title": "Вкладка Категорії майна",
+          "status": "PASS",
+          "actualResult": null,
+          "comment": null,
+          "defectId": null,
+          "automationTestId": "TC-EQU-NAME-UI-003",
+          "executedAt": "2026-12-07T16:05:08"
+        },
+        {
+          "id": 17298,
+          "testId": "TC-EQU-NAME-UI-004",
+          "title": "Майно в довідниках ресурсів",
+          "status": "PASS",
+          "actualResult": null,
+          "comment": null,
+          "defectId": null,
+          "automationTestId": "TC-EQU-NAME-UI-004",
+          "executedAt": "2026-12-07T16:05:22"
+        },
+        {
+          "id": 17299,
+          "testId": "TC-EQU-NAME-UI-005",
+          "title": "Майно в історії операцій",
+          "status": "PASS",
+          "actualResult": null,
+          "comment": null,
+          "defectId": null,
+          "automationTestId": "TC-EQU-NAME-UI-005",
+          "executedAt": "2026-12-07T16:05:18"
+        },
+        {
+          "id": 17300,
+          "testId": "TC-EQU-NAME-UI-006",
+          "title": "Назви діалогів закріплення, передавання й повернення",
+          "status": "FAIL",
+          "actualResult": "TEST_AUTOMATION_ERROR: nested dialog was not closed before clicking the table; native select option (user dictionary data) was incorrectly scanned as system copy. Fixed before run 04.\nError {\n  message='Timeout 30000ms exceeded.\n  name='TimeoutError\n  stack='TimeoutError: Timeout 30000ms exceeded.\n    at ProgressController.run (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-15325941164393436686\\package\\lib\\server\\progress.js:75:26)\n    at Frame.click (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-15325941164393436686\\package\\lib\\server\\frames.js:1021:23)\n    at FrameDispatcher.click (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-15325941164393436686\\package\\lib\\server\\dispatchers\\frameDispatcher.js:159:30)\n    at FrameDispatcher._handleCommand (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-15325941164393436686\\package\\lib\\server\\dispatchers\\dispatcher.js:94:40)\n    at DispatcherConnection.dispatch (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-15325941164393436686\\package\\lib\\server\\dispatchers\\dispatcher.js:361:39)\n}\nCall log:\n-   - waiting for locator(\"[data-slot='table-container']\").first().locator(\"tbody tr\").filter(new Locator.FilterOptions().setHasText(\"eqcomment-2eeb3a4e available\")).first().getByLabel(\"Вибрати\")\n-     - locator resolved to <button value=\"on\" type=\"button\" role=\"checkbox\" aria-checked=\"false\" data-slot=\"checkbox\" aria-l",
+          "comment": null,
+          "defectId": null,
+          "automationTestId": "TC-EQU-NAME-UI-006",
+          "executedAt": "2026-12-07T16:04:32"
+        }
+      ]
+    }
+  },
+  {
+    "attempt": 3,
+    "scope": "hints",
+    "payload": {
+      "projectId": 1,
+      "remoteRunId": "equipment-rename-dev-20261207-03-hints",
+      "environment": "dev",
+      "suite": "equipment-terminology",
+      "runName": "Обладнання → Майно — dev — спроба 3 (виправлені помилки автотестів)",
+      "results": [
+        {
+          "testCaseId": "TC-EQ-HINT-UI-001",
+          "status": "PASS",
+          "durationMs": 4216,
+          "executedAt": "2026-12-07T16:06:17",
+          "errorMessage": null
+        },
+        {
+          "testCaseId": "TC-EQ-HINT-UI-002",
+          "status": "PASS",
+          "durationMs": 7211,
+          "executedAt": "2026-12-07T16:05:42",
+          "errorMessage": null
+        },
+        {
+          "testCaseId": "TC-EQ-HINT-UI-003",
+          "status": "PASS",
+          "durationMs": 4223,
+          "executedAt": "2026-12-07T16:06:13",
+          "errorMessage": null
+        },
+        {
+          "testCaseId": "TC-EQ-HINT-UI-004",
+          "status": "PASS",
+          "durationMs": 3209,
+          "executedAt": "2026-12-07T16:06:21",
+          "errorMessage": null
+        },
+        {
+          "testCaseId": "TC-EQ-HINT-UI-005",
+          "status": "PASS",
+          "durationMs": 13256,
+          "executedAt": "2026-12-07T16:05:50",
+          "errorMessage": null
+        },
+        {
+          "testCaseId": "TC-EQ-HINT-UI-006",
+          "status": "PASS",
+          "durationMs": 2475,
+          "executedAt": "2026-12-07T16:06:10",
+          "errorMessage": null
+        },
+        {
+          "testCaseId": "TC-EQ-HINT-UI-007",
+          "status": "PASS",
+          "durationMs": 2380,
+          "executedAt": "2026-12-07T16:06:07",
+          "errorMessage": null
+        },
+        {
+          "testCaseId": "TC-EQ-HINT-UI-008",
+          "status": "PASS",
+          "durationMs": 4008,
+          "executedAt": "2026-12-07T16:06:03",
+          "errorMessage": null
+        }
+      ],
+      "featureId": 144
+    },
+    "importResponse": {
+      "runId": 203,
+      "matched": 8,
+      "created": 8,
+      "updated": 0,
+      "skippedManual": 0,
+      "skippedOutOfScope": 0,
+      "unmatched": [],
+      "outOfScope": []
+    },
+    "readback": {
+      "id": 203,
+      "name": "AUTO Обладнання → Майно — dev — спроба 3 (виправлені помилки автотестів)",
+      "status": "COMPLETED",
+      "environment": "dev",
+      "version": null,
+      "assignee": "autotest",
+      "testPlanId": 49,
+      "testPlanName": "AUTO TP REQ-EQU-HINT",
+      "startedAt": "2026-12-07T14:19:54.617397",
+      "completedAt": "2026-12-07T14:19:54.804386",
+      "createdAt": "2026-12-07T14:19:54.617468",
+      "items": [
+        {
+          "id": 17301,
+          "testId": "TC-EQ-HINT-UI-001",
+          "title": "Відповідальний бачить підказку до введення даних",
+          "status": "PASS",
+          "actualResult": null,
+          "comment": null,
+          "defectId": null,
+          "automationTestId": "TC-EQ-HINT-UI-001",
+          "executedAt": "2026-12-07T16:06:17"
+        },
+        {
+          "id": 17302,
+          "testId": "TC-EQ-HINT-UI-002",
+          "title": "Адміністратор читає повні приклади та контакт",
+          "status": "PASS",
+          "actualResult": null,
+          "comment": null,
+          "defectId": null,
+          "automationTestId": "TC-EQ-HINT-UI-002",
+          "executedAt": "2026-12-07T16:05:42"
+        },
+        {
+          "id": 17303,
+          "testId": "TC-EQ-HINT-UI-003",
+          "title": "Відповідальний читає погоджений текст підказки",
+          "status": "PASS",
+          "actualResult": null,
+          "comment": null,
+          "defectId": null,
+          "automationTestId": "TC-EQ-HINT-UI-003",
+          "executedAt": "2026-12-07T16:06:13"
+        },
+        {
+          "id": 17304,
+          "testId": "TC-EQ-HINT-UI-004",
+          "title": "Повторні перемикання зберігають поля та не записують дані",
+          "status": "PASS",
+          "actualResult": null,
+          "comment": null,
+          "defectId": null,
+          "automationTestId": "TC-EQ-HINT-UI-004",
+          "executedAt": "2026-12-07T16:06:21"
+        },
+        {
+          "id": 17305,
+          "testId": "TC-EQ-HINT-UI-005",
+          "title": "Незалежні підказки при пакетному внесенні",
+          "status": "PASS",
+          "actualResult": null,
+          "comment": null,
+          "defectId": null,
+          "automationTestId": "TC-EQ-HINT-UI-005",
+          "executedAt": "2026-12-07T16:05:50"
+        },
+        {
+          "id": 17306,
+          "testId": "TC-EQ-HINT-UI-006",
+          "title": "Клавіатурне керування підказкою",
+          "status": "PASS",
+          "actualResult": null,
+          "comment": null,
+          "defectId": null,
+          "automationTestId": "TC-EQ-HINT-UI-006",
+          "executedAt": "2026-12-07T16:06:10"
+        },
+        {
+          "id": 17307,
+          "testId": "TC-EQ-HINT-UI-007",
+          "title": "Читабельність повного тексту на 1280 та 390 px",
+          "status": "PASS",
+          "actualResult": null,
+          "comment": null,
+          "defectId": null,
+          "automationTestId": "TC-EQ-HINT-UI-007",
+          "executedAt": "2026-12-07T16:06:07"
+        },
+        {
+          "id": 17308,
+          "testId": "TC-EQ-HINT-UI-008",
+          "title": "Скасування без створення та повторне відкриття",
+          "status": "PASS",
+          "actualResult": null,
+          "comment": null,
+          "defectId": null,
+          "automationTestId": "TC-EQ-HINT-UI-008",
+          "executedAt": "2026-12-07T16:06:03"
+        }
+      ]
+    }
+  },
+  {
+    "attempt": 4,
+    "scope": "feature",
+    "payload": {
+      "projectId": 1,
+      "remoteRunId": "equipment-rename-dev-20261207-04-feature",
+      "environment": "dev",
+      "suite": "equipment-terminology",
+      "runName": "Обладнання → Майно — dev — 07.12.2026",
+      "results": [
+        {
+          "testCaseId": "TC-EQU-NAME-API-001",
+          "status": "FAIL",
+          "durationMs": 2036,
+          "executedAt": "2026-12-07T16:10:46",
+          "errorMessage": "\r\nExpecting all elements of:\r\n  [AccessPermissionResponse(key=equipment.read, module=Обладнання, name=Переглядати обладнання, description=Сторінка «Обладнання», scopeKind=LOCATION, baseline=false, roleNames=[Перегляд локації, Керівник локації, Повний доступ, Адміністратор: перегляд, Бухгалтер]),\r\n    AccessPermissionResponse(key=equipment.create, module=Обладнання, name=Додавати обладнання, description=Кнопка «Додати», scopeKind=LOCATION, baseline=false, roleNames=[Керівник локації, Повний доступ]),\r\n    AccessPermissionResponse(key=equipment.update, module=Обладнання, name=Редагувати обладнання, description=Зміна, переміщення та списання обладнання, scopeKind=LOCATION, baseline=false, roleNames=[Керівник локації, Повний доступ]),\r\n    AccessPermissionResponse(key=equipment.service.manage, module=Обладнання, name=Змінювати службу обладнання, description=Зміна або зняття служби будь-якого обладнання, scopeKind=LOCATION, baseline=false, roleNames=[Повний доступ]),\r\n    AccessPermissionResponse(key=equipment.assign, module=Обладнання, name=Закріплювати обладнання, description=Закріплення за співробітником, scopeKind=LOCATION, baseline=false, roleNames=[Керівник локації, Повний доступ]),\r\n    AccessPermissionResponse(key=equipment-category.read, module=Обладнання, name=Категорії обладнання: переглядати, description=Сторінка «Категорії обладнання», scopeKind=GLOBAL, baseline=false, roleNames=[Адміністратор системи, Перегляд локації, Керівник локації, Повний доступ, Адміністратор: перегляд, Бухгалтер]),\r\n    AccessPermissionResponse(key=equipment-category.manage, module=Обладнання, name=Категорії обладнання: редагувати, description=Створення, зміна та видалення категорій, scopeKind=GLOBAL, baseline=false, roleNames=[Адміністратор системи])]\r\nto satisfy given requirements, but these elements did not:\r\n\r\nAccessPermissionResponse(key=equipment.read, module=Обладнання, name=Переглядати обладнання, description=Сторінка «Обладнання», scopeKind=LOCATION, baseline=false, roleNames=[Перегляд локації, Керівник локації, Повний доступ, Адміністратор: перегляд, Бухгалтер])\r\nerror: org.opentest4j.AssertionFailedError: [equipment.read] \r\nexpected: \"Майно\"\r\n but was: \"Обладнання\"\r\n\tat com.erp.tests.functional.equipment.EquipmentTerminologyApiTest.lambda$accessCatalogUsesPropertyNameForEquipmentPermissions$1(EquipmentTerminologyApiTest.java:30)\r\n\tat com.erp.tests.functional.equipment.EquipmentTerminologyApiTest.lambda$accessCatalogUsesPropertyNameForEquipmentPermissions$2(EquipmentTerminologyApiTest.java:29)\r\n\tat io.qameta.allure.Allure.lambda$step$0(Allure.java:113)\r\n\t...(35 remaining lines not displayed - this can be changed with Assertions.setMaxStackTraceElementsDisplayed)\r\n\r\nAccessPermissionResponse(key=equipment.create, module=Обладнання, name=Додавати обладнання, description=Кнопка «Додати», scopeKind=LOCATION, baseline=false, roleNames=[Керівник локації, Повний доступ])\r\nerror: org.opentest4j.AssertionFailedError: [equipment.create] \r\nexpected: \"Майно\"\r\n but was: \"Обладнання\"\r\n\tat com.erp.tests.functional.equipment.EquipmentTerminologyApiTest.lambda$accessCatalogUsesPropertyNameForEquipmentPermissions$1(EquipmentTerminologyApiTest.java:30)\r\n\tat com.erp.tests.functional.equipment.EquipmentTerminologyApiTest.lambda$accessCatalogUsesPropertyNameForEquipmentPermissions$2(EquipmentTerminologyApiTest.java:29)\r\n\tat io.qameta.allure.Allure.lambda$step$0(Allure.\nEvidence: docs/audits/2026-12-07/equipment-rename-dev-20261207-01.md"
+        },
+        {
+          "testCaseId": "TC-EQU-NAME-UI-001",
+          "status": "PASS",
+          "durationMs": 1912,
+          "executedAt": "2026-12-07T16:10:23",
+          "errorMessage": null
+        },
+        {
+          "testCaseId": "TC-EQU-NAME-UI-002",
+          "status": "PASS",
+          "durationMs": 5930,
+          "executedAt": "2026-12-07T16:09:58",
+          "errorMessage": null
+        },
+        {
+          "testCaseId": "TC-EQU-NAME-UI-003",
+          "status": "PASS",
+          "durationMs": 6168,
+          "executedAt": "2026-12-07T16:09:50",
+          "errorMessage": null
+        },
+        {
+          "testCaseId": "TC-EQU-NAME-UI-004",
+          "status": "PASS",
+          "durationMs": 2624,
+          "executedAt": "2026-12-07T16:10:18",
+          "errorMessage": null
+        },
+        {
+          "testCaseId": "TC-EQU-NAME-UI-005",
+          "status": "PASS",
+          "durationMs": 2992,
+          "executedAt": "2026-12-07T16:10:13",
+          "errorMessage": null
+        },
+        {
+          "testCaseId": "TC-EQU-NAME-UI-006",
+          "status": "PASS",
+          "durationMs": 8797,
+          "executedAt": "2026-12-07T16:09:40",
+          "errorMessage": null
+        },
+        {
+          "testCaseId": "TC-EQU-NAME-UI-007",
+          "status": "FAIL",
+          "durationMs": 6546,
+          "executedAt": "2026-12-07T16:10:05",
+          "errorMessage": "[Системний заголовок XLSX] \r\nExpecting ArrayList:\r\n  [\"Дата\",\r\n    \"Обладнання\",\r\n    \"Склад/локація\",\r\n    \"Тип операції\",\r\n    \"Повідомлення\",\r\n    \"Коментар\",\r\n    \"Номер накладної\"]\r\nto contain:\r\n  [\"Майно\"]\r\nbut could not find the following element(s):\r\n  [\"Майно\"]\r\n\nEvidence: docs/audits/2026-12-07/equipment-rename-dev-20261207-01.md"
+        }
+      ],
+      "featureId": 143
+    },
+    "importResponse": {
+      "runId": 197,
+      "matched": 8,
+      "created": 0,
+      "updated": 8,
+      "skippedManual": 0,
+      "skippedOutOfScope": 0,
+      "unmatched": [],
+      "outOfScope": []
+    },
+    "readback": {
+      "id": 197,
+      "name": "AUTO Обладнання → Майно — dev — 07.12.2026",
+      "status": "COMPLETED",
+      "environment": "dev",
+      "version": null,
+      "assignee": "autotest",
+      "testPlanId": 48,
+      "testPlanName": "AUTO TP REQ-EQU-NAME",
+      "startedAt": "2026-12-07T14:17:52.140608",
+      "completedAt": "2026-12-07T14:19:59.217207",
+      "createdAt": "2026-12-07T14:17:52.14117",
+      "items": [
+        {
+          "id": 17259,
+          "testId": "TC-EQU-NAME-API-001",
+          "title": "Назви майна у канонічному каталозі прав",
+          "status": "FAIL",
+          "actualResult": "\r\nExpecting all elements of:\r\n  [AccessPermissionResponse(key=equipment.read, module=Обладнання, name=Переглядати обладнання, description=Сторінка «Обладнання», scopeKind=LOCATION, baseline=false, roleNames=[Перегляд локації, Керівник локації, Повний доступ, Адміністратор: перегляд, Бухгалтер]),\r\n    AccessPermissionResponse(key=equipment.create, module=Обладнання, name=Додавати обладнання, description=Кнопка «Додати», scopeKind=LOCATION, baseline=false, roleNames=[Керівник локації, Повний доступ]),\r\n    AccessPermissionResponse(key=equipment.update, module=Обладнання, name=Редагувати обладнання, description=Зміна, переміщення та списання обладнання, scopeKind=LOCATION, baseline=false, roleNames=[Керівник локації, Повний доступ]),\r\n    AccessPermissionResponse(key=equipment.service.manage, module=Обладнання, name=Змінювати службу обладнання, description=Зміна або зняття служби будь-якого обладнання, scopeKind=LOCATION, baseline=false, roleNames=[Повний доступ]),\r\n    AccessPermissionResponse(key=equipment.assign, module=Обладнання, name=Закріплювати обладнання, description=Закріплення за співробітником, scopeKind=LOCATION, baseline=false, roleNames=[Керівник локації, Повний доступ]),\r\n    AccessPermissionResponse(key=equipment-category.read, module=Обладнання, name=Категорії обладнання: переглядати, description=Сторінка «Категорії обладнання», scopeKind=GLOBAL, baseline=false, roleNames=[Адміністратор системи, Перегляд локації, Керівник локації, Повний доступ, Адміністратор: перегляд, Бухгалтер]),\r\n    AccessPermissionResponse(key=equipment-category.manage, module=Обладнання, name=Категорії обладнання: редагувати, description=Створення, зміна та видалення категорій, scopeKind=GLOBAL, baseline=false, roleNames=[Адміністратор системи])]\r\nto satisfy given requirements, but these elements did not:\r\n\r\nAccessPermissionResponse(key=equipment.read, module=Обладнання, name=Переглядати обладнання, description=Сторінка «Обладнання», scopeKind=LOCATION, baseline=false, roleNames=[Перегляд локації, Керівник локації, Повний доступ, Адміністратор: перегляд, Бухгалтер])\r\nerror: org.opentest4j.AssertionFailedError: [equipment.read] \r\nexpected: \"Майно\"\r\n but was: \"Обладнання\"\r\n\tat com.erp.tests.functional.equipment.EquipmentTerminologyApiTest.lambda$accessCatalogUsesPropertyNameForEquipmentPermissions$1(EquipmentTerminologyApiTest.java:30)\r\n\tat com.erp.tests.functional.equipment.EquipmentTerminologyApiTest.lambda$accessCatalogUsesPropertyNameForEquipmentPermissions$2(EquipmentTerminologyApiTest.java:29)\r\n\tat io.qameta.allure.Allure.lambda$step$0(Allure.java:113)\r\n\t...(35 remaining lines not displayed - this can be changed with Assertions.setMaxStackTraceElementsDisplayed)\r\n\r\nAccessPermissionResponse(key=equipment.create, module=Обладнання, name=Додавати обладнання, description=Кнопка «Додати», scopeKind=LOCATION, baseline=false, roleNames=[Керівник локації, Повний доступ])\r\nerror: org.opentest4j.AssertionFailedError: [equipment.create] \r\nexpected: \"Майно\"\r\n but was: \"Обладнання\"\r\n\tat com.erp.tests.functional.equipment.EquipmentTerminologyApiTest.lambda$accessCatalogUsesPropertyNameForEquipmentPermissions$1(EquipmentTerminologyApiTest.java:30)\r\n\tat com.erp.tests.functional.equipment.EquipmentTerminologyApiTest.lambda$accessCatalogUsesPropertyNameForEquipmentPermissions$2(EquipmentTerminologyApiTest.java:29)\r\n\tat io.qameta.allure.Allure.lambda$step$0(Allure.\nEvidence: docs/audits/2026-12-07/equipment-rename-dev-20261207-01.md",
+          "comment": null,
+          "defectId": null,
+          "automationTestId": "TC-EQU-NAME-API-001",
+          "executedAt": "2026-12-07T16:10:46"
+        },
+        {
+          "id": 17260,
+          "testId": "TC-EQU-NAME-UI-001",
+          "title": "Меню і список Майно",
+          "status": "PASS",
+          "actualResult": null,
+          "comment": null,
+          "defectId": null,
+          "automationTestId": "TC-EQU-NAME-UI-001",
+          "executedAt": "2026-12-07T16:10:23"
+        },
+        {
+          "id": 17261,
+          "testId": "TC-EQU-NAME-UI-002",
+          "title": "Форма нового майна, підказка і скасування",
+          "status": "PASS",
+          "actualResult": null,
+          "comment": null,
+          "defectId": null,
+          "automationTestId": "TC-EQU-NAME-UI-002",
+          "executedAt": "2026-12-07T16:09:58"
+        },
+        {
+          "id": 17262,
+          "testId": "TC-EQU-NAME-UI-003",
+          "title": "Вкладка Категорії майна",
+          "status": "PASS",
+          "actualResult": null,
+          "comment": null,
+          "defectId": null,
+          "automationTestId": "TC-EQU-NAME-UI-003",
+          "executedAt": "2026-12-07T16:09:50"
+        },
+        {
+          "id": 17263,
+          "testId": "TC-EQU-NAME-UI-004",
+          "title": "Майно в довідниках ресурсів",
+          "status": "PASS",
+          "actualResult": null,
+          "comment": null,
+          "defectId": null,
+          "automationTestId": "TC-EQU-NAME-UI-004",
+          "executedAt": "2026-12-07T16:10:18"
+        },
+        {
+          "id": 17264,
+          "testId": "TC-EQU-NAME-UI-005",
+          "title": "Майно в історії операцій",
+          "status": "PASS",
+          "actualResult": null,
+          "comment": null,
+          "defectId": null,
+          "automationTestId": "TC-EQU-NAME-UI-005",
+          "executedAt": "2026-12-07T16:10:13"
+        },
+        {
+          "id": 17265,
+          "testId": "TC-EQU-NAME-UI-006",
+          "title": "Назви діалогів закріплення, передавання й повернення",
+          "status": "PASS",
+          "actualResult": null,
+          "comment": null,
+          "defectId": null,
+          "automationTestId": "TC-EQU-NAME-UI-006",
+          "executedAt": "2026-12-07T16:09:40"
+        },
+        {
+          "id": 17266,
+          "testId": "TC-EQU-NAME-UI-007",
+          "title": "Назва майна у вмісті експорту історії",
+          "status": "FAIL",
+          "actualResult": "[Системний заголовок XLSX] \r\nExpecting ArrayList:\r\n  [\"Дата\",\r\n    \"Обладнання\",\r\n    \"Склад/локація\",\r\n    \"Тип операції\",\r\n    \"Повідомлення\",\r\n    \"Коментар\",\r\n    \"Номер накладної\"]\r\nto contain:\r\n  [\"Майно\"]\r\nbut could not find the following element(s):\r\n  [\"Майно\"]\r\n\nEvidence: docs/audits/2026-12-07/equipment-rename-dev-20261207-01.md",
+          "comment": null,
+          "defectId": null,
+          "automationTestId": "TC-EQU-NAME-UI-007",
+          "executedAt": "2026-12-07T16:10:05"
+        }
+      ]
+    }
+  },
+  {
+    "attempt": 4,
+    "scope": "hints",
+    "payload": {
+      "projectId": 1,
+      "remoteRunId": "equipment-rename-dev-20261207-04-hints",
+      "environment": "dev",
+      "suite": "equipment-terminology",
+      "runName": "Обладнання → Майно — dev — 07.12.2026",
+      "results": [
+        {
+          "testCaseId": "TC-EQ-HINT-UI-001",
+          "status": "PASS",
+          "durationMs": 4211,
+          "executedAt": "2026-12-07T16:11:25",
+          "errorMessage": null
+        },
+        {
+          "testCaseId": "TC-EQ-HINT-UI-002",
+          "status": "PASS",
+          "durationMs": 8360,
+          "executedAt": "2026-12-07T16:10:48",
+          "errorMessage": null
+        },
+        {
+          "testCaseId": "TC-EQ-HINT-UI-003",
+          "status": "PASS",
+          "durationMs": 5212,
+          "executedAt": "2026-12-07T16:11:19",
+          "errorMessage": null
+        },
+        {
+          "testCaseId": "TC-EQ-HINT-UI-004",
+          "status": "PASS",
+          "durationMs": 3213,
+          "executedAt": "2026-12-07T16:11:29",
+          "errorMessage": null
+        },
+        {
+          "testCaseId": "TC-EQ-HINT-UI-005",
+          "status": "PASS",
+          "durationMs": 13532,
+          "executedAt": "2026-12-07T16:10:56",
+          "errorMessage": null
+        },
+        {
+          "testCaseId": "TC-EQ-HINT-UI-006",
+          "status": "PASS",
+          "durationMs": 2548,
+          "executedAt": "2026-12-07T16:11:17",
+          "errorMessage": null
+        },
+        {
+          "testCaseId": "TC-EQ-HINT-UI-007",
+          "status": "PASS",
+          "durationMs": 2284,
+          "executedAt": "2026-12-07T16:11:14",
+          "errorMessage": null
+        },
+        {
+          "testCaseId": "TC-EQ-HINT-UI-008",
+          "status": "PASS",
+          "durationMs": 4001,
+          "executedAt": "2026-12-07T16:11:10",
+          "errorMessage": null
+        }
+      ],
+      "featureId": 144
+    },
+    "importResponse": {
+      "runId": 204,
+      "matched": 8,
+      "created": 8,
+      "updated": 0,
+      "skippedManual": 0,
+      "skippedOutOfScope": 0,
+      "unmatched": [],
+      "outOfScope": []
+    },
+    "readback": {
+      "id": 204,
+      "name": "AUTO Обладнання → Майно — dev — 07.12.2026",
+      "status": "COMPLETED",
+      "environment": "dev",
+      "version": null,
+      "assignee": "autotest",
+      "testPlanId": 49,
+      "testPlanName": "AUTO TP REQ-EQU-HINT",
+      "startedAt": "2026-12-07T14:20:03.349618",
+      "completedAt": "2026-12-07T14:20:03.526767",
+      "createdAt": "2026-12-07T14:20:03.349676",
+      "items": [
+        {
+          "id": 17309,
+          "testId": "TC-EQ-HINT-UI-001",
+          "title": "Відповідальний бачить підказку до введення даних",
+          "status": "PASS",
+          "actualResult": null,
+          "comment": null,
+          "defectId": null,
+          "automationTestId": "TC-EQ-HINT-UI-001",
+          "executedAt": "2026-12-07T16:11:25"
+        },
+        {
+          "id": 17310,
+          "testId": "TC-EQ-HINT-UI-002",
+          "title": "Адміністратор читає повні приклади та контакт",
+          "status": "PASS",
+          "actualResult": null,
+          "comment": null,
+          "defectId": null,
+          "automationTestId": "TC-EQ-HINT-UI-002",
+          "executedAt": "2026-12-07T16:10:48"
+        },
+        {
+          "id": 17311,
+          "testId": "TC-EQ-HINT-UI-003",
+          "title": "Відповідальний читає погоджений текст підказки",
+          "status": "PASS",
+          "actualResult": null,
+          "comment": null,
+          "defectId": null,
+          "automationTestId": "TC-EQ-HINT-UI-003",
+          "executedAt": "2026-12-07T16:11:19"
+        },
+        {
+          "id": 17312,
+          "testId": "TC-EQ-HINT-UI-004",
+          "title": "Повторні перемикання зберігають поля та не записують дані",
+          "status": "PASS",
+          "actualResult": null,
+          "comment": null,
+          "defectId": null,
+          "automationTestId": "TC-EQ-HINT-UI-004",
+          "executedAt": "2026-12-07T16:11:29"
+        },
+        {
+          "id": 17313,
+          "testId": "TC-EQ-HINT-UI-005",
+          "title": "Незалежні підказки при пакетному внесенні",
+          "status": "PASS",
+          "actualResult": null,
+          "comment": null,
+          "defectId": null,
+          "automationTestId": "TC-EQ-HINT-UI-005",
+          "executedAt": "2026-12-07T16:10:56"
+        },
+        {
+          "id": 17314,
+          "testId": "TC-EQ-HINT-UI-006",
+          "title": "Клавіатурне керування підказкою",
+          "status": "PASS",
+          "actualResult": null,
+          "comment": null,
+          "defectId": null,
+          "automationTestId": "TC-EQ-HINT-UI-006",
+          "executedAt": "2026-12-07T16:11:17"
+        },
+        {
+          "id": 17315,
+          "testId": "TC-EQ-HINT-UI-007",
+          "title": "Читабельність повного тексту на 1280 та 390 px",
+          "status": "PASS",
+          "actualResult": null,
+          "comment": null,
+          "defectId": null,
+          "automationTestId": "TC-EQ-HINT-UI-007",
+          "executedAt": "2026-12-07T16:11:14"
+        },
+        {
+          "id": 17316,
+          "testId": "TC-EQ-HINT-UI-008",
+          "title": "Скасування без створення та повторне відкриття",
+          "status": "PASS",
+          "actualResult": null,
+          "comment": null,
+          "defectId": null,
+          "automationTestId": "TC-EQ-HINT-UI-008",
+          "executedAt": "2026-12-07T16:11:10"
+        }
+      ]
+    }
+  }
+]

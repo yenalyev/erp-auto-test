@@ -1,0 +1,217 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testng-results ignored="0" total="4" passed="3" failed="1" skipped="0">
+  <reporter-output>
+  </reporter-output>
+  <suite started-at="2026-12-16T10:50:41 EET" name="Equipment History UI Verify" finished-at="2026-12-16T10:52:08 EET" duration-ms="87281">
+    <groups>
+      <group name="equipment-assignment-history">
+        <method signature="EquipmentAssignmentHistoryApiTest.assignmentAndReturnShareOneHistory()[pri:0, instance:com.erp.tests.functional.equipment.EquipmentAssignmentHistoryApiTest@33f2cfda]" name="assignmentAndReturnShareOneHistory" class="com.erp.tests.functional.equipment.EquipmentAssignmentHistoryApiTest"/>
+        <method signature="EquipmentAssignmentHistoryApiTest.concurrentReturnCreatesOneHistoryEvent()[pri:0, instance:com.erp.tests.functional.equipment.EquipmentAssignmentHistoryApiTest@33f2cfda]" name="concurrentReturnCreatesOneHistoryEvent" class="com.erp.tests.functional.equipment.EquipmentAssignmentHistoryApiTest"/>
+        <method signature="EquipmentAssignmentHistoryUiTest.operationsEquipmentTabShowsAssignmentAndReturn()[pri:0, instance:com.erp.tests.ui.EquipmentAssignmentHistoryUiTest@cde8c6c]" name="operationsEquipmentTabShowsAssignmentAndReturn" class="com.erp.tests.ui.EquipmentAssignmentHistoryUiTest"/>
+        <method signature="EquipmentAssignmentHistoryUiTest.unitDialogShowsOneHistoryTable()[pri:0, instance:com.erp.tests.ui.EquipmentAssignmentHistoryUiTest@cde8c6c]" name="unitDialogShowsOneHistoryTable" class="com.erp.tests.ui.EquipmentAssignmentHistoryUiTest"/>
+      </group> <!-- equipment-assignment-history -->
+    </groups>
+    <test started-at="2026-12-16T10:50:41 EET" name="Equipment history UI" finished-at="2026-12-16T10:52:08 EET" duration-ms="87281">
+      <class name="com.erp.tests.functional.equipment.EquipmentAssignmentHistoryApiTest">
+        <test-method is-config="true" signature="globalSetup()[pri:0, instance:com.erp.tests.functional.equipment.EquipmentAssignmentHistoryApiTest@33f2cfda]" started-at="2026-12-16T10:50:34 EET" name="globalSetup" finished-at="2026-12-16T10:50:41 EET" duration-ms="6923" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- globalSetup -->
+        <test-method is-config="true" signature="baseTestClassSetup()[pri:0, instance:com.erp.tests.functional.equipment.EquipmentAssignmentHistoryApiTest@33f2cfda]" started-at="2026-12-16T10:50:41 EET" name="baseTestClassSetup" finished-at="2026-12-16T10:50:41 EET" duration-ms="3" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- baseTestClassSetup -->
+        <test-method is-config="true" signature="setupFunctionalContext()[pri:0, instance:com.erp.tests.functional.equipment.EquipmentAssignmentHistoryApiTest@33f2cfda]" started-at="2026-12-16T10:50:41 EET" name="setupFunctionalContext" finished-at="2026-12-16T10:50:41 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- setupFunctionalContext -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.equipment.EquipmentAssignmentHistoryApiTest@33f2cfda]" started-at="2026-12-16T10:50:41 EET" name="testSetup" finished-at="2026-12-16T10:50:41 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method is-config="true" signature="prepareAssignmentHistory()[pri:0, instance:com.erp.tests.functional.equipment.EquipmentAssignmentHistoryApiTest@33f2cfda]" started-at="2026-12-16T10:50:41 EET" name="prepareAssignmentHistory" finished-at="2026-12-16T10:50:55 EET" duration-ms="13853" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- prepareAssignmentHistory -->
+        <test-method signature="assignmentAndReturnShareOneHistory()[pri:0, instance:com.erp.tests.functional.equipment.EquipmentAssignmentHistoryApiTest@33f2cfda]" started-at="2026-12-16T10:50:55 EET" name="assignmentAndReturnShareOneHistory" finished-at="2026-12-16T10:51:04 EET" duration-ms="8609" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- assignmentAndReturnShareOneHistory -->
+        <test-method is-config="true" signature="cleanupAssignmentHistory()[pri:0, instance:com.erp.tests.functional.equipment.EquipmentAssignmentHistoryApiTest@33f2cfda]" started-at="2026-12-16T10:51:04 EET" name="cleanupAssignmentHistory" finished-at="2026-12-16T10:51:14 EET" duration-ms="10595" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupAssignmentHistory -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.equipment.EquipmentAssignmentHistoryApiTest@33f2cfda]" started-at="2026-12-16T10:51:14 EET" name="testTeardown" finished-at="2026-12-16T10:51:14 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.equipment.EquipmentAssignmentHistoryApiTest@33f2cfda]" started-at="2026-12-16T10:51:14 EET" name="testSetup" finished-at="2026-12-16T10:51:14 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method is-config="true" signature="prepareAssignmentHistory()[pri:0, instance:com.erp.tests.functional.equipment.EquipmentAssignmentHistoryApiTest@33f2cfda]" started-at="2026-12-16T10:51:14 EET" name="prepareAssignmentHistory" finished-at="2026-12-16T10:51:16 EET" duration-ms="2133" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- prepareAssignmentHistory -->
+        <test-method signature="concurrentReturnCreatesOneHistoryEvent()[pri:0, instance:com.erp.tests.functional.equipment.EquipmentAssignmentHistoryApiTest@33f2cfda]" started-at="2026-12-16T10:51:16 EET" name="concurrentReturnCreatesOneHistoryEvent" finished-at="2026-12-16T10:51:23 EET" duration-ms="7083" status="FAIL">
+          <exception class="org.assertj.core.error.AssertJMultipleFailuresError">
+            <message>
+              <![CDATA[
+Multiple Failures (3 failures)
+-- failure 1 --
+Expected size: 1 but was: 2 in:
+["eqcomment-e0b638b2 A", "eqcomment-e0b638b2 B"]
+at EquipmentAssignmentHistoryApiTest.concurrentReturnCreatesOneHistoryEvent(EquipmentAssignmentHistoryApiTest.java:105)
+-- failure 2 --
+Expected size: 3 but was: 4 in:
+[EquipmentHistoryResponse(dateTime=2026-12-16T08:51:19.676Z, equipment=SimpleEntityResponse(id=3857, name=eqcomment-e0b638b2 concurrent-return, notes=null), storage=SimpleEntityResponse(id=17041, name=eqcomment-e0b638b2-source-loc_1797411075118_T3, notes=null), operation=RETURNED, message=Основний засіб eqcomment-e0b638b2 concurrent-return інв.номер INV-1c03a369-b4a7-433a-9f3c-aeb9ef970de4 повернуто від eqcomment-e0b638b2-employee, invoiceNumber=null, invoiceDownloadUrl=null, comment=eqcomment-e0b638b2 A),
+    EquipmentHistoryResponse(dateTime=2026-12-16T08:51:19.674Z, equipment=SimpleEntityResponse(id=3857, name=eqcomment-e0b638b2 concurrent-return, notes=null), storage=SimpleEntityResponse(id=17041, name=eqcomment-e0b638b2-source-loc_1797411075118_T3, notes=null), operation=RETURNED, message=Основний засіб eqcomment-e0b638b2 concurrent-return інв.номер INV-1c03a369-b4a7-433a-9f3c-aeb9ef970de4 повернуто від eqcomment-e0b638b2-employee, invoiceNumber=null, invoiceDownloadUrl=null, comment=eqcomment-e0b638b2 B),
+    EquipmentHistoryResponse(dateTime=2026-12-16T08:51:18.740Z, equipment=SimpleEntityResponse(id=3857, name=eqcomment-e0b638b2 concurrent-return, notes=null), storage=SimpleEntityResponse(id=17041, name=eqcomment-e0b638b2-source-loc_1797411075118_T3, notes=null), operation=ASSIGNED, message=Основний засіб eqcomment-e0b638b2 concurrent-return інв.номер INV-1c03a369-b4a7-433a-9f3c-aeb9ef970de4 закріплено за eqcomment-e0b638b2-employee, invoiceNumber=null, invoiceDownloadUrl=null, comment=eqcomment-e0b638b2 видано),
+    EquipmentHistoryResponse(dateTime=2026-12-16T08:51:16.958Z, equipment=SimpleEntityResponse(id=3857, name=eqcomment-e0b638b2 concurrent-return, notes=null), storage=SimpleEntityResponse(id=17041, name=eqcomment-e0b638b2-source-loc_1797411075118_T3, notes=null), operation=ADDED, message=Додано основний засіб eqcomment-e0b638b2 concurrent-return, інв.номер INV-1c03a369-b4a7-433a-9f3c-aeb9ef970de4, invoiceNumber=null, invoiceDownloadUrl=null, comment=null)]
+at EquipmentAssignmentHistoryApiTest.concurrentReturnCreatesOneHistoryEvent(EquipmentAssignmentHistoryApiTest.java:106)
+-- failure 3 --
+Expecting actual:
+  ["RETURNED", "RETURNED"]
+to contain exactly (and in same order):
+  ["RETURNED"]
+but some elements were not expected:
+  ["RETURNED"]
+at EquipmentAssignmentHistoryApiTest.concurrentReturnCreatesOneHistoryEvent(EquipmentAssignmentHistoryApiTest.java:107)]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[org.assertj.core.error.AssertJMultipleFailuresError: 
+Multiple Failures (3 failures)
+-- failure 1 --
+Expected size: 1 but was: 2 in:
+["eqcomment-e0b638b2 A", "eqcomment-e0b638b2 B"]
+at EquipmentAssignmentHistoryApiTest.concurrentReturnCreatesOneHistoryEvent(EquipmentAssignmentHistoryApiTest.java:105)
+-- failure 2 --
+Expected size: 3 but was: 4 in:
+[EquipmentHistoryResponse(dateTime=2026-12-16T08:51:19.676Z, equipment=SimpleEntityResponse(id=3857, name=eqcomment-e0b638b2 concurrent-return, notes=null), storage=SimpleEntityResponse(id=17041, name=eqcomment-e0b638b2-source-loc_1797411075118_T3, notes=null), operation=RETURNED, message=Основний засіб eqcomment-e0b638b2 concurrent-return інв.номер INV-1c03a369-b4a7-433a-9f3c-aeb9ef970de4 повернуто від eqcomment-e0b638b2-employee, invoiceNumber=null, invoiceDownloadUrl=null, comment=eqcomment-e0b638b2 A),
+    EquipmentHistoryResponse(dateTime=2026-12-16T08:51:19.674Z, equipment=SimpleEntityResponse(id=3857, name=eqcomment-e0b638b2 concurrent-return, notes=null), storage=SimpleEntityResponse(id=17041, name=eqcomment-e0b638b2-source-loc_1797411075118_T3, notes=null), operation=RETURNED, message=Основний засіб eqcomment-e0b638b2 concurrent-return інв.номер INV-1c03a369-b4a7-433a-9f3c-aeb9ef970de4 повернуто від eqcomment-e0b638b2-employee, invoiceNumber=null, invoiceDownloadUrl=null, comment=eqcomment-e0b638b2 B),
+    EquipmentHistoryResponse(dateTime=2026-12-16T08:51:18.740Z, equipment=SimpleEntityResponse(id=3857, name=eqcomment-e0b638b2 concurrent-return, notes=null), storage=SimpleEntityResponse(id=17041, name=eqcomment-e0b638b2-source-loc_1797411075118_T3, notes=null), operation=ASSIGNED, message=Основний засіб eqcomment-e0b638b2 concurrent-return інв.номер INV-1c03a369-b4a7-433a-9f3c-aeb9ef970de4 закріплено за eqcomment-e0b638b2-employee, invoiceNumber=null, invoiceDownloadUrl=null, comment=eqcomment-e0b638b2 видано),
+    EquipmentHistoryResponse(dateTime=2026-12-16T08:51:16.958Z, equipment=SimpleEntityResponse(id=3857, name=eqcomment-e0b638b2 concurrent-return, notes=null), storage=SimpleEntityResponse(id=17041, name=eqcomment-e0b638b2-source-loc_1797411075118_T3, notes=null), operation=ADDED, message=Додано основний засіб eqcomment-e0b638b2 concurrent-return, інв.номер INV-1c03a369-b4a7-433a-9f3c-aeb9ef970de4, invoiceNumber=null, invoiceDownloadUrl=null, comment=null)]
+at EquipmentAssignmentHistoryApiTest.concurrentReturnCreatesOneHistoryEvent(EquipmentAssignmentHistoryApiTest.java:106)
+-- failure 3 --
+Expecting actual:
+  ["RETURNED", "RETURNED"]
+to contain exactly (and in same order):
+  ["RETURNED"]
+but some elements were not expected:
+  ["RETURNED"]
+at EquipmentAssignmentHistoryApiTest.concurrentReturnCreatesOneHistoryEvent(EquipmentAssignmentHistoryApiTest.java:107)
+at com.erp.tests.functional.equipment.EquipmentAssignmentHistoryApiTest.concurrentReturnCreatesOneHistoryEvent(EquipmentAssignmentHistoryApiTest.java:113)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)
+at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:686)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
+at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
+at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:992)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)
+at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)
+at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+at org.testng.TestRunner.privateRun(TestRunner.java:739)
+at org.testng.TestRunner.run(TestRunner.java:614)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+at org.testng.TestNG.runSuites(TestNG.java:1112)
+at org.testng.TestNG.run(TestNG.java:1079)
+at org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:308)
+at org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:71)
+at org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:113)
+at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+]]>
+            </full-stacktrace>
+          </exception> <!-- org.assertj.core.error.AssertJMultipleFailuresError -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- concurrentReturnCreatesOneHistoryEvent -->
+        <test-method is-config="true" signature="cleanupAssignmentHistory()[pri:0, instance:com.erp.tests.functional.equipment.EquipmentAssignmentHistoryApiTest@33f2cfda]" started-at="2026-12-16T10:51:24 EET" name="cleanupAssignmentHistory" finished-at="2026-12-16T10:51:34 EET" duration-ms="10286" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupAssignmentHistory -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.equipment.EquipmentAssignmentHistoryApiTest@33f2cfda]" started-at="2026-12-16T10:51:34 EET" name="testTeardown" finished-at="2026-12-16T10:51:34 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="classTeardown()[pri:0, instance:com.erp.tests.functional.equipment.EquipmentAssignmentHistoryApiTest@33f2cfda]" started-at="2026-12-16T10:51:34 EET" name="classTeardown" finished-at="2026-12-16T10:51:34 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- classTeardown -->
+        <test-method is-config="true" signature="globalTeardown()[pri:0, instance:com.erp.tests.functional.equipment.EquipmentAssignmentHistoryApiTest@33f2cfda]" started-at="2026-12-16T10:52:08 EET" name="globalTeardown" finished-at="2026-12-16T10:52:08 EET" duration-ms="124" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- globalTeardown -->
+      </class> <!-- com.erp.tests.functional.equipment.EquipmentAssignmentHistoryApiTest -->
+      <class name="com.erp.tests.ui.EquipmentAssignmentHistoryUiTest">
+        <test-method is-config="true" signature="baseTestClassSetup()[pri:0, instance:com.erp.tests.ui.EquipmentAssignmentHistoryUiTest@cde8c6c]" started-at="2026-12-16T10:51:34 EET" name="baseTestClassSetup" finished-at="2026-12-16T10:51:34 EET" duration-ms="7" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- baseTestClassSetup -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.EquipmentAssignmentHistoryUiTest@cde8c6c]" started-at="2026-12-16T10:51:34 EET" name="testSetup" finished-at="2026-12-16T10:51:34 EET" duration-ms="91" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method is-config="true" signature="prepareAssignmentHistory()[pri:0, instance:com.erp.tests.ui.EquipmentAssignmentHistoryUiTest@cde8c6c]" started-at="2026-12-16T10:51:34 EET" name="prepareAssignmentHistory" finished-at="2026-12-16T10:51:37 EET" duration-ms="2761" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- prepareAssignmentHistory -->
+        <test-method signature="operationsEquipmentTabShowsAssignmentAndReturn()[pri:0, instance:com.erp.tests.ui.EquipmentAssignmentHistoryUiTest@cde8c6c]" started-at="2026-12-16T10:51:37 EET" name="operationsEquipmentTabShowsAssignmentAndReturn" finished-at="2026-12-16T10:51:41 EET" duration-ms="3928" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- operationsEquipmentTabShowsAssignmentAndReturn -->
+        <test-method is-config="true" signature="cleanupAssignmentHistory()[pri:0, instance:com.erp.tests.ui.EquipmentAssignmentHistoryUiTest@cde8c6c]" started-at="2026-12-16T10:51:41 EET" name="cleanupAssignmentHistory" finished-at="2026-12-16T10:51:48 EET" duration-ms="7633" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupAssignmentHistory -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.EquipmentAssignmentHistoryUiTest@cde8c6c]" started-at="2026-12-16T10:51:48 EET" name="uiTestTeardown" finished-at="2026-12-16T10:51:48 EET" duration-ms="6" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.EquipmentAssignmentHistoryUiTest@cde8c6c]" started-at="2026-12-16T10:51:48 EET" name="testTeardown" finished-at="2026-12-16T10:51:48 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.EquipmentAssignmentHistoryUiTest@cde8c6c]" started-at="2026-12-16T10:51:48 EET" name="testSetup" finished-at="2026-12-16T10:51:49 EET" duration-ms="90" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method is-config="true" signature="prepareAssignmentHistory()[pri:0, instance:com.erp.tests.ui.EquipmentAssignmentHistoryUiTest@cde8c6c]" started-at="2026-12-16T10:51:49 EET" name="prepareAssignmentHistory" finished-at="2026-12-16T10:51:51 EET" duration-ms="2101" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- prepareAssignmentHistory -->
+        <test-method signature="unitDialogShowsOneHistoryTable()[pri:0, instance:com.erp.tests.ui.EquipmentAssignmentHistoryUiTest@cde8c6c]" started-at="2026-12-16T10:51:51 EET" name="unitDialogShowsOneHistoryTable" finished-at="2026-12-16T10:51:58 EET" duration-ms="7725" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- unitDialogShowsOneHistoryTable -->
+        <test-method is-config="true" signature="cleanupAssignmentHistory()[pri:0, instance:com.erp.tests.ui.EquipmentAssignmentHistoryUiTest@cde8c6c]" started-at="2026-12-16T10:51:58 EET" name="cleanupAssignmentHistory" finished-at="2026-12-16T10:52:08 EET" duration-ms="9750" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupAssignmentHistory -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.EquipmentAssignmentHistoryUiTest@cde8c6c]" started-at="2026-12-16T10:52:08 EET" name="uiTestTeardown" finished-at="2026-12-16T10:52:08 EET" duration-ms="6" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.EquipmentAssignmentHistoryUiTest@cde8c6c]" started-at="2026-12-16T10:52:08 EET" name="testTeardown" finished-at="2026-12-16T10:52:08 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="classTeardown()[pri:0, instance:com.erp.tests.ui.EquipmentAssignmentHistoryUiTest@cde8c6c]" started-at="2026-12-16T10:52:08 EET" name="classTeardown" finished-at="2026-12-16T10:52:08 EET" duration-ms="8" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- classTeardown -->
+      </class> <!-- com.erp.tests.ui.EquipmentAssignmentHistoryUiTest -->
+    </test> <!-- Equipment history UI -->
+  </suite> <!-- Equipment History UI Verify -->
+</testng-results>

@@ -1,0 +1,80 @@
+{
+  "featureId": "REQ-PLAN-ANL",
+  "acKey": "AC-09",
+  "text": "Розподіл використання для плану звіряється з незалежним перерахунком імпортованих raw FAITA-подій: mapping боєприпасів/множників та ініціаторів, дата Europe/Kyiv, PM priority, SBS direct child, OTHER excluded. Матеріалізовані шари, кожен рядок API і totals за одиницею відповідають первинному еталону за місяць і три місяці; джерело стабільне під час звірки.",
+  "documentation": "# Аналітика для плану: незалежна звірка з первинними подіями FAITA\n\n`REQ-PLAN-ANL`, AC-09. Середовище перевірки — ERP dev; джерело — імпортовані первинні події `faita.ammo_agg_v3` на dev, а не відповіді аналітики або готова `analytics.vw_faita_by_day` як еталон.\n\n## Незалежний еталон\n\n- Дата naive UTC `event_date_time` перетворюється на дату Europe/Kyiv у Java. Період включає обидві граничні дати.\n- Простий боєприпас мапиться за ammunition_id. Складене найменування з довідника FAITA розбивається на непорожні частини; для частин застосовується явно позначений name mapping. Кількість ресурсу — `ammo_qty × multiplier` із точною десятковою арифметикою.\n- Ініціатор враховується один раз на подію, на першій частині складеного боєприпасу, із кількістю `ammo_qty`.\n- Storage визначається з alias первинного `unit_name`. Кореневі IDs ПМ/СБС читаються з поточної конфігурації; IDs не фіксуються в тесті.\n- PM: alias вказує безпосередньо на один із коренів «ПМ 414». SBS: батько aliased storage є коренем «СБС без ПМ 414». PM має пріоритет, бо ПМ також є дочірнім підрозділом СБС. Інші та невідомі aliases — OTHER.\n- Для API очікується `usedPm = сума PM`, `usedSbs = сума SBS`, `used = PM + SBS`; OTHER виключений. Підсумки рахуються окремо за одиницею ресурсу.\n\nПравила відтворюють визначений контракт розподілу, підтверджений актуальними deployed view definitions. Обчислення еталона не викликає SQL цих views: primary events і довідники обробляються незалежним Java oracle.\n\n## Кейси\n\n- `TC-PLAN-ANL-FAITA-API-001`: primary events → `faita.vw_ammo_usage`, кількості, множники, складені боєприпаси, ініціатори, дата Києва.\n- `TC-PLAN-ANL-FAITA-API-002`: primary events → групи PM/SBS/OTHER, незалежні суми проти матеріалізованої добової аналітики.\n- `TC-PLAN-ANL-FAITA-API-003`: кожен рядок API та Totals проти первинного еталона; PM/SBS не переплутані, OTHER не входить у total. Після API первинний еталон повторно читається для контролю стабільності.\n\nКожен кейс виконується за попередній повний місяць і за три повні місяці. Перевірка виключно read-only: імпорт, refresh materialized view, зміна alias/filter або SUT заборонені. Транзакція PostgreSQL — READ ONLY / REPEATABLE READ; наприкінці rollback і закриття connection. Cleanup даних не потрібен.\n\nЦе перевірка імпортованих raw-подій dev; доступ до зовнішньої upstream FAITA та повнота самого імпорту не є предметом цього прогону.\n",
+  "cases": [
+    {
+      "testId": "TC-PLAN-ANL-FAITA-API-001",
+      "featureId": "REQ-PLAN-ANL",
+      "acKey": "AC-09",
+      "title": "Первинні події FAITA: мапінг кількостей та дата Києва",
+      "description": "Автотест com.erp.tests.functional.analytics.PlanAnalyticsFaitaSourceApiTest#rawEventsMatchMappedAmmoUsage; два періоди. docs/REQ-PLAN-ANL-FAITA-SOURCE.md. READ ONLY PostgreSQL; no import/refresh/DML.",
+      "preconditions": "ERP dev; доступ ADMIN до аналітики; read-only доступ до імпортованих FAITA-таблиць і довідників; ненульові дані PM/SBS.",
+      "status": "ACTIVE",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "testType": "FUNCTIONAL",
+      "tags": "analytics,plan,faita,primary-source,automated",
+      "expectedResult": "Дробові множники точні; складені частини враховані; ініціатор один раз; дата за Києвом; суми матеріалізованого шару дорівнюють primary.",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Сформувати Java-еталон із ammo_agg_v3 та довідників; звірити date/storage/resource/kind aggregates із vw_ammo_usage.",
+          "expectedText": "Дробові множники точні; складені частини враховані; ініціатор один раз; дата за Києвом; суми матеріалізованого шару дорівнюють primary."
+        }
+      ],
+      "apiAutomationIds": [
+        "TC-PLAN-ANL-FAITA-API-001"
+      ]
+    },
+    {
+      "testId": "TC-PLAN-ANL-FAITA-API-002",
+      "featureId": "REQ-PLAN-ANL",
+      "acKey": "AC-09",
+      "title": "Класифікація PM/SBS/OTHER за первинними подіями",
+      "description": "Автотест com.erp.tests.functional.analytics.PlanAnalyticsFaitaSourceApiTest#rawEventsMatchDailyGroupMaterialization; два періоди. docs/REQ-PLAN-ANL-FAITA-SOURCE.md. READ ONLY PostgreSQL; no import/refresh/DML.",
+      "preconditions": "ERP dev; доступ ADMIN до аналітики; read-only доступ до імпортованих FAITA-таблиць і довідників; ненульові дані PM/SBS.",
+      "status": "ACTIVE",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "testType": "FUNCTIONAL",
+      "tags": "analytics,plan,faita,primary-source,automated",
+      "expectedResult": "PM має пріоритет; SBS — direct child; OTHER окремо; немає втрат, дублювання або переплутаних груп.",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "З первинних подій, alias unit_name і поточних коренів незалежно визначити PM/SBS/OTHER; звірити щоденні групи.",
+          "expectedText": "PM має пріоритет; SBS — direct child; OTHER окремо; немає втрат, дублювання або переплутаних груп."
+        }
+      ],
+      "apiAutomationIds": [
+        "TC-PLAN-ANL-FAITA-API-002"
+      ]
+    },
+    {
+      "testId": "TC-PLAN-ANL-FAITA-API-003",
+      "featureId": "REQ-PLAN-ANL",
+      "acKey": "AC-09",
+      "title": "Рядки API та Totals дорівнюють первинним витратам ПМ і СБС",
+      "description": "Автотест com.erp.tests.functional.analytics.PlanAnalyticsFaitaSourceApiTest#apiRowsAndTotalsMatchRawFaita; два періоди. docs/REQ-PLAN-ANL-FAITA-SOURCE.md. READ ONLY PostgreSQL; no import/refresh/DML.",
+      "preconditions": "ERP dev; доступ ADMIN до аналітики; read-only доступ до імпортованих FAITA-таблиць і довідників; ненульові дані PM/SBS.",
+      "status": "ACTIVE",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "testType": "FUNCTIONAL",
+      "tags": "analytics,plan,faita,primary-source,automated",
+      "expectedResult": "Кожна складова й total точні; OTHER виключено; підсумки за одиницями; немає phantom usage; primary signature незмінний.",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Завантажити всі сторінки rows за повним каталогом; звірити usedPm/usedSbs/used і totals з raw-еталоном; повторно прочитати primary для контролю стабільності.",
+          "expectedText": "Кожна складова й total точні; OTHER виключено; підсумки за одиницями; немає phantom usage; primary signature незмінний."
+        }
+      ],
+      "apiAutomationIds": [
+        "TC-PLAN-ANL-FAITA-API-003"
+      ]
+    }
+  ]
+}

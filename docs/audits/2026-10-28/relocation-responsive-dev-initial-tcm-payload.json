@@ -1,0 +1,78 @@
+{
+  "remoteRunId": "relocation-responsive-dev-20261028-125210",
+  "environment": "dev",
+  "suite": "relocations / relocation-responsive",
+  "runName": "Адаптивна таблиця Видано/Отримано — dev — relocation-responsive-dev-20261028-125210",
+  "results": [
+    {
+      "testCaseId": "TC-REL-RESP-UI-001",
+      "status": "PASS",
+      "durationMs": 27079,
+      "executedAt": "2026-10-28T12:57:12",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-REL-RESP-UI-002",
+      "status": "FAIL",
+      "durationMs": 42848,
+      "executedAt": "2026-10-28T12:55:45",
+      "errorMessage": "['\\n                1919\\n              ']: Multiple Failures (6 failures)\n-- failure 1 --\n[Максимум рядків примітки] \nExpecting actual:\n  3.0\nto be less than or equal to:\n  2.1 \nat RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:160)\n-- failure 2 --\n[Максимум рядків примітки] \nExpecting actual:\n  3.0\nto be less than or equal to:\n  2.1 \nat RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:160)\n-- failure 3 --\n[Максимум рядків примітки] \nExpecting actual:\n  3.0\nto be less than or equal to:\n  2.1 \nat RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:160)\n-- failure 4 --\n[Розміщення Інцидент] \nexpected: false\n but was: true\nat RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:178)\n-- failure 5 --\n[Розміщення Скасувати] \nexpected: false\n but was: true\nat RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:178)\n-- failure 6 --\n[Меню ⋯] \nExpecting value to be true but was false\nat RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:179)"
+    },
+    {
+      "testCaseId": "TC-REL-RESP-UI-003",
+      "status": "FAIL",
+      "durationMs": 51415,
+      "executedAt": "2026-10-28T12:54:51",
+      "errorMessage": "['\\n                1535\\n              ']: Multiple Failures (21 failures)\n-- failure 1 --\n[Стовпець Маршрут на 1535] \nExpecting value to be true but was false\nat RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:130)\n-- failure 2 --\nExpecting value to be false but was true\nat RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:132)\n-- failure 3 --\nExpecting value to be false but was true\nat RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:132)\n-- failure 4 --\n[Дата перенесена під номер] \nExpecting value to be false but was true\nat RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:133)\n-- failure 5 --\n[Дата разом із номером накладної] \nExpecting actual:\n  \"56423\"\nto contain pattern:\n  \"\\d{2}\\.\\d{2}\\.\\d{4}\"\nat RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:137)\n-- failure 6 --\n[Ресурс 2; ліміт 2] \nexpected: false\n but was: true\nat RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:151)\n-- failure 7 --\n[Лічильник решти] \nExpecting actual:\n  \"rel-resp-be906016-resource-0-_1793184778369_T3:\n1 шт\nrel-resp-be906016-resource-1-_1793184779856_T3:\n1 шт\nrel-resp-be906016-resource-2-_1793184780668_T3:\n1 шт\nЩе 2 позиції...\"\nto contain:\n  \"ще 3\"\n (ignoring case)\nat RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:152)\n-- failure 8 --\n[Стовпець Маршрут на 1535] \nExpecting value to be true but was false\nat RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:130)\n-- failure 9 --\nExpecting value to be false but was true\nat RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:132)\n-- failure 10 --\nExpecting value to be false but was true\nat RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:132)\n-- failure 11 --\n[Дата перенесена під номер] \nExpecting value to be false but was true\nat RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:133)\n-- failure 12 --\n[Дата разом із номером накладної] \nExpecting actual:\n  \"56423\"\nto contain pattern:\n  \"\\d{2}\\.\\d{2}\\.\\d{4}\"\nat RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:137)\n-- failure 13 --\n[Ресурс 2; ліміт 2] \nexpected: false\n but was: true\nat RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:151)\n-- failure 14 --\n[Лічильник решти] \nExpecting actual:\n  \"rel-resp-be906016-resource-0-_1793184778369_T3:\n1 шт\nrel-resp-be906016-resource-1-_1793184779856_T3:\n1 шт\nrel-resp-be906016-resource-2-_1793184780668_T3:\n1 шт\nЩе 2 позиції...\"\nto contain:\n  \"ще 3\"\n (ignoring case)\nat RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:152)\n-- failure 15 --\n[Стовпець Маршрут на 1535] \nExpecting value to be true but was false\nat RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:130)\n-- failure 16 --\nExpecting value to be false but was true\nat RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:132)\n-- failure 17 --\nExpecting value to be false but was true\nat RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:132)\n-- failure 18 --\n[Дата перенесена під номер] \nExpecting value to be false but was true\nat RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:133)\n-- failure 19 --\n[Дата разом із номером накладної] \nExpecting actual:\n  \"56421\"\nto contain pattern:\n  \"\\d{2}\\.\\d{2}\\.\\d{4}\"\nat RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:137)\n-- failure 20 --\n[Ресурс 2; ліміт 2] \nexpected: false\n but was: true\nat RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:151)\n-- failure 21 --\n[Лічильник решти] \nExpecting actual:\n  \"rel-resp-be906016-resource-0-_1793184778369_T3:\n1 шт\nrel-resp-be906016-resource-1-_1793184779856_T3:\n1 шт\nrel-resp-be906016-resource-2-_1793184780668_T3:\n1 шт\nЩе 2 позиції...\"\nto contain:\n  \"ще 3\"\n (ignoring case)\nat RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:152)"
+    },
+    {
+      "testCaseId": "TC-REL-RESP-UI-004",
+      "status": "FAIL",
+      "durationMs": 24689,
+      "executedAt": "2026-10-28T12:58:29",
+      "errorMessage": "['\\n                1279\\n              ']: Multiple Failures (3 failures)\n-- failure 1 --\n[Прихована колонка примітки] \nExpecting value to be false but was true\nat RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:154)\n-- failure 2 --\n[Прихована колонка примітки] \nExpecting value to be false but was true\nat RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:154)\n-- failure 3 --\n[Прихована колонка примітки] \nExpecting value to be false but was true\nat RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:154)"
+    },
+    {
+      "testCaseId": "TC-REL-RESP-UI-005",
+      "status": "FAIL",
+      "durationMs": 46541,
+      "executedAt": "2026-10-28T12:57:41",
+      "errorMessage": "TEST ERROR: новий селектор контейнера картки помилково знаходив кнопку; виправлено, буде окремий ретест. Це не доведений продуктовий дефект.\n['\\n                375\\n              ']: Error {\n  message='TypeError: Cannot read properties of null (reading 'contains')\n    at eval (eval at evaluate (:234:30), <anonymous>:1:109)\n    at UtilityScript.evaluate (<anonymous>:241:19)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)\n  name='Error\n  stack='Error: TypeError: Cannot read properties of null (reading 'contains')\n    at eval (eval at evaluate (:234:30), <anonymous>:1:109)\n    at UtilityScript.evaluate (<anonymous>:241:19)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)\n    at CRExecutionContext.evaluateWithArguments (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-3761112225654295147\\package\\lib\\server\\chromium\\crExecutionContext.js:79:33)\n    at async LongStandingScope._race (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-3761112225654295147\\package\\lib\\utils\\manualPromise.js:96:14)\n    at async evaluateExpression (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-3761112225654295147\\package\\lib\\server\\javascript.js:229:12)\n    at async ElementHandle.evaluateExpression (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-3761112225654295147\\package\\lib\\server\\javascript.js:115:19)\n    at async ElementHandleDispatcher.evaluateExpression (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-3761112225654295147\\package\\lib\\server\\dispatchers\\jsHandleDispatcher.js:42:30)\n    at async LongStandingScope._race (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-3761112225654295147\\package\\lib\\utils\\manualPromise.js:96:14)\n    at async ElementHandleDispatcher._handleCommand (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-3761112225654295147\\package\\lib\\server\\dispatchers\\dispatcher.js:96:14)\n    at async DispatcherConnection.dispatch (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-3761112225654295147\\package\\lib\\server\\dispatchers\\dispatcher.js:361:22)\n}\n\n['\\n                768\\n              ']: Error {\n  message='TypeError: Cannot read properties of null (reading 'contains')\n    at eval (eval at evaluate (:234:30), <anonymous>:1:109)\n    at UtilityScript.evaluate (<anonymous>:241:19)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)\n  name='Error\n  stack='Error: TypeError: Cannot read properties of null (reading 'contains')\n    at eval (eval at evaluate (:234:30), <anonymous>:1:109)\n    at UtilityScript.evaluate (<anonymous>:241:19)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)\n    at CRExecutionContext.evaluateWithArguments (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-3761112225654295147\\package\\lib\\server\\chromium\\crExecutionContext.js:79:33)\n    at async LongStandingScope._race (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-3761112225654295147\\package\\lib\\utils\\manualPromise.js:96:14)\n    at async evaluateExpression (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-3761112225654295147\\package\\lib\\server\\javascript.js:229:12)\n    at async ElementHandle.evaluateExpression (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-3761112225654295147\\package\\lib\\server\\javascript.js:115:19)\n    at async ElementHandleDispatcher.evaluateExpression (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-3761112225654295147\\package\\lib\\server\\dispatchers\\jsHandleDispatcher.js:42:30)\n    at async LongStandingScope._race (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-3761112225654295147\\package\\lib\\utils\\manualPromise.js:96:14)\n    at async ElementHandleDispatcher._handleCommand (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-3761112225654295147\\package\\lib\\server\\dispatchers\\dispatcher.js:96:14)\n    at async DispatcherConnection.dispatch (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-3761112225654295147\\package\\lib\\server\\dispatchers\\dispatcher.js:361:22)\n}\n\n['\\n                1023\\n              ']: Error {\n  message='TypeError: Cannot read properties of null (reading 'contains')\n    at eval (eval at evaluate (:234:30), <anonymous>:1:109)\n    at UtilityScript.evaluate (<anonymous>:241:19)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)\n  name='Error\n  stack='Error: TypeError: Cannot read properties of null (reading 'contains')\n    at eval (eval at evaluate (:234:30), <anonymous>:1:109)\n    at UtilityScript.evaluate (<anonymous>:241:19)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)\n    at CRExecutionContext.evaluateWithArguments (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-3761112225654295147\\package\\lib\\server\\chromium\\crExecutionContext.js:79:33)\n    at async LongStandingScope._race (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-3761112225654295147\\package\\lib\\utils\\manualPromise.js:96:14)\n    at async evaluateExpression (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-3761112225654295147\\package\\lib\\server\\javascript.js:229:12)\n    at async ElementHandle.evaluateExpression (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-3761112225654295147\\package\\lib\\server\\javascript.js:115:19)\n    at async ElementHandleDispatcher.evaluateExpression (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-3761112225654295147\\package\\lib\\server\\dispatchers\\jsHandleDispatcher.js:42:30)\n    at async LongStandingScope._race (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-3761112225654295147\\package\\lib\\utils\\manualPromise.js:96:14)\n    at async ElementHandleDispatcher._handleCommand (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-3761112225654295147\\package\\lib\\server\\dispatchers\\dispatcher.js:96:14)\n    at async DispatcherConnection.dispatch (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-3761112225654295147\\package\\lib\\server\\dispatchers\\dispatcher.js:361:22)\n}"
+    },
+    {
+      "testCaseId": "TC-REL-RESP-UI-006",
+      "status": "PASS",
+      "durationMs": 7499,
+      "executedAt": "2026-10-28T12:56:54",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-REL-RESP-UI-007",
+      "status": "FAIL",
+      "durationMs": 23811,
+      "executedAt": "2026-10-28T12:56:29",
+      "errorMessage": "[]: Multiple Failures (1 failure)\n-- failure 1 --\n[Меню Стовпці] \nExpecting value to be true but was false\nat RelocationResponsiveUiTest.everyInformationColumnCanBeHiddenAndChoiceSurvivesReload(RelocationResponsiveUiTest.java:95)"
+    },
+    {
+      "testCaseId": "TC-REL-RESP-UI-008",
+      "status": "PASS",
+      "durationMs": 10606,
+      "executedAt": "2026-10-28T12:53:13",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-REL-RESP-UI-009",
+      "status": "PASS",
+      "durationMs": 82318,
+      "executedAt": "2026-10-28T12:53:25",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-REL-RESP-UI-010",
+      "status": "PASS",
+      "durationMs": 8277,
+      "executedAt": "2026-10-28T12:57:03",
+      "errorMessage": null
+    }
+  ]
+}

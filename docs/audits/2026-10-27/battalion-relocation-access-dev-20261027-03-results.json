@@ -1,0 +1,101 @@
+{
+  "runDirectory": "target\\battalion-relocation-access-dev-20261027-03",
+  "counts": {
+    "PASS": 2,
+    "FAIL": 1,
+    "SKIPPED": 0
+  },
+  "configurationFailures": [],
+  "screenshots": [
+    {
+      "case": "[TC-BAT-REL-002] keeperLocationSubtreeOpensBattalion",
+      "name": "TC-BAT-REL-002 — В дорозі",
+      "file": "8dcd195e-9e14-4265-8549-3096274147a7-attachment.png"
+    },
+    {
+      "case": "[TC-BAT-REL-002] keeperLocationSubtreeOpensBattalion",
+      "name": "TC-BAT-REL-002 — Отримано",
+      "file": "6c4bf011-92b0-4fa2-aa4d-96b55ddeb9c9-attachment.png"
+    },
+    {
+      "case": "[TC-BAT-REL-002] keeperLocationSubtreeOpensBattalion",
+      "name": "TC-BAT-REL-002 — Видано",
+      "file": "c6b6c080-4e3a-438e-a40b-e42cc96fdefa-attachment.png"
+    },
+    {
+      "case": "[TC-BAT-REL-002] keeperLocationSubtreeOpensBattalion",
+      "name": "TC-BAT-REL-002 - final state",
+      "file": "b52f53c1-84d1-4c91-b2aa-6d2658928145-attachment.png"
+    },
+    {
+      "case": "[TC-BAT-REL-001] keeperLocationOpensBattalion",
+      "name": "TC-BAT-REL-001 — В дорозі",
+      "file": "f74a64da-5a1d-45bd-961a-ad6de7b783e2-attachment.png"
+    },
+    {
+      "case": "[TC-BAT-REL-001] keeperLocationOpensBattalion",
+      "name": "TC-BAT-REL-001 — Отримано",
+      "file": "93b279d9-81a5-41a4-831d-5007a376cdde-attachment.png"
+    },
+    {
+      "case": "[TC-BAT-REL-001] keeperLocationOpensBattalion",
+      "name": "TC-BAT-REL-001 — Видано",
+      "file": "0cb8710f-d02d-46b2-ad71-2f8575e303fe-attachment.png"
+    },
+    {
+      "case": "[TC-BAT-REL-001] keeperLocationOpensBattalion",
+      "name": "TC-BAT-REL-001 - failure",
+      "file": "37251aff-ab0e-42d6-b5ac-468ee0f02a95-attachment.png"
+    },
+    {
+      "case": "[TC-BAT-REL-003] keeperFullSubtreeOpensBattalion",
+      "name": "TC-BAT-REL-003 — В дорозі",
+      "file": "fda7fce1-9dd3-4186-9f7c-5f7b44b8c6d7-attachment.png"
+    },
+    {
+      "case": "[TC-BAT-REL-003] keeperFullSubtreeOpensBattalion",
+      "name": "TC-BAT-REL-003 — Отримано",
+      "file": "a201edf7-64a9-49dd-b444-36f33eaf18c5-attachment.png"
+    },
+    {
+      "case": "[TC-BAT-REL-003] keeperFullSubtreeOpensBattalion",
+      "name": "TC-BAT-REL-003 — Видано",
+      "file": "2ccbf758-dd3b-4d0b-8eb4-b7de351ffd6a-attachment.png"
+    },
+    {
+      "case": "[TC-BAT-REL-003] keeperFullSubtreeOpensBattalion",
+      "name": "TC-BAT-REL-003 - final state",
+      "file": "3dbca7ad-9aff-494c-9b89-0e19b2f43cab-attachment.png"
+    }
+  ],
+  "tcmImport": {
+    "projectId": 1,
+    "remoteRunId": "battalion-relocation-access-dev-20261027-03",
+    "environment": "dev",
+    "runName": "Комірник — відкриття Видати/Отримати на батальйоні — dev",
+    "suite": "battalion-relocation-access",
+    "results": [
+      {
+        "testCaseId": "TC-BAT-REL-001",
+        "status": "FAIL",
+        "durationMs": 38223,
+        "executedAt": "2026-10-27T15:28:16",
+        "errorMessage": "Multiple Failures (2 failures)\n-- failure 1 --\n[Exact API IDs В дорозі] \nExpecting actual:\n  [26398L, 26395L]\nto contain exactly in any order:\n  [26395L]\nbut the following elements were unexpected:\n  [26398L]\nat BattalionRelocationAccessUiTest.apiTab(BattalionRelocationAccessUiTest.java:181)\n-- failure 2 --\n[Exact UI row count В дорозі] \nexpected: 1\n but was: 2\nat BattalionRelocationAccessUiTest.lambda$uiTab$9(BattalionRelocationAccessUiTest.java:194)"
+      },
+      {
+        "testCaseId": "TC-BAT-REL-002",
+        "status": "PASS",
+        "durationMs": 36759,
+        "executedAt": "2026-10-27T15:29:17",
+        "errorMessage": null
+      },
+      {
+        "testCaseId": "TC-BAT-REL-003",
+        "status": "PASS",
+        "durationMs": 68542,
+        "executedAt": "2026-10-27T15:26:35",
+        "errorMessage": null
+      }
+    ]
+  }
+}

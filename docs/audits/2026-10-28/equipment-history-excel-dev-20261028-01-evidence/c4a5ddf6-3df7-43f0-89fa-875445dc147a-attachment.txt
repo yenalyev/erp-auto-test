@@ -1,0 +1,28 @@
+java.lang.RuntimeException: Delete equipment relocation failed: 400 {"errors":[{"field":"state","messages":["Це переміщення вже не можна редагувати чи видалити"]}]}
+java.lang.RuntimeException: Delete equipment relocation failed: 400 {"errors":[{"field":"state","messages":["Це переміщення вже не можна редагувати чи видалити"]}]}
+java.lang.AssertionError: [History tabs access fixture cleanup] 
+Expecting empty but was: ["java.lang.RuntimeException: Delete equipment relocation failed: 400 {"errors":[{"field":"equipmentIds","messages":["Обладнання «INV-ERP-615996» відсутнє в локації"]}]}",
+    "java.lang.RuntimeException: Delete equipment relocation failed: 400 {"errors":[{"field":"equipmentIds","messages":["Обладнання «INV-ERP-619986» відсутнє в локації"]}]}",
+    "java.lang.RuntimeException: Fixture setup critical failure: Get resource by id 6261 (status=503, body=no available server, request=Request method: GET Request URI: https://dev.cukerochka.sbs/server/api/v1/resources/6261 Proxy: <none> Request params: <none> Query params: <none> Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=application/json Cookies: <redacted> Multiparts: <none> Body: <none>)",
+    "java.lang.RuntimeException: Fixture setup critical failure: GET storage inventory (status=503, body=no available server, request=Request method: GET Request URI: https://dev.cukerochka.sbs/server/api/v1/storages/5630/inventory?size=500 Proxy: <none> Request params: <none> Query params: <none> Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=application/json Cookies: <redacted> Multiparts: <none> Body: <none>)",
+    "java.lang.AssertionError: 
+Expecting actual:
+  503
+to be between:
+  [200, 299]
+",
+    "java.lang.RuntimeException: Fixture setup critical failure: GET storage inventory (status=503, body=no available server, request=Request method: GET Request URI: https://dev.cukerochka.sbs/server/api/v1/storages/5631/inventory?size=500 Proxy: <none> Request params: <none> Query params: <none> Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=application/json Cookies: <redacted> Multiparts: <none> Body: <none>)",
+    "java.lang.AssertionError: 
+Expecting actual:
+  503
+to be between:
+  [200, 299]
+",
+    "org.opentest4j.AssertionFailedError: 
+Expecting value to be true but was false",
+    "org.opentest4j.AssertionFailedError: 
+Expecting value to be true but was false",
+    "org.opentest4j.AssertionFailedError: 
+Expecting value to be true but was false",
+    "org.opentest4j.AssertionFailedError: 
+Expecting value to be true but was false"]

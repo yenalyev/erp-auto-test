@@ -1,0 +1,20 @@
+# HTTP Response
+
+```text
+HTTP/1.1 200 OK
+Cache-Control=no-cache, no-store, max-age=0, must-revalidate
+Content-Length=1548
+Content-Type=application/json
+Date=Mon, 07 Dec 2026 09:17:51 GMT
+Expires=0
+Pragma=no-cache
+Strict-Transport-Security=max-age=31536000 ; includeSubDomains
+Vary=Origin
+Vary=Access-Control-Request-Method
+Vary=Access-Control-Request-Headers
+X-Content-Type-Options=nosniff
+X-Frame-Options=DENY
+X-Xss-Protection=0
+
+{"id":6007,"name":"ecr-359781ee-source","type":"PRODUCTION","version":1,"groupId":"f197721c-b489-49e0-a1eb-59376dbe4a23","dateTime":"2026-12-07T09:17:41.115082Z","storages":[{"id":15186,"name":"ecr-359781ee-production-loc_1796635057412_T1","notes":null}],"input":[{"resource":{"accountingReconciliations":null,"active":null,"assetCategory":"REGULAR","category":null,"id":17386,"imagePath":null,"name":"ecr-359781ee-r0_1796635058873_T1","nonSeries":false,"notes":null,"properties":null,"resourceFaitaAlias":null,"unit":{"id":1,"name":"штуки","shortName":"шт","active":true},"updatedAt":null},"amount":10.00000,"totalAmount":null,"weightSpec":null,"adjustableAmount":false},{"resource":{"accountingReconciliations":null,"active":null,"assetCategory":"REGULAR","category":null,"id":17387,"imagePath":null,"name":"ecr-359781ee-r1_1796635059352_T1","nonSeries":false,"notes":null,"properties":null,"resourceFaitaAlias":null,"unit":{"id":1,"name":"штуки","shortName":"шт","active":true},"updatedAt":null},"amount":5.00000,"totalAmount":null,"weightSpec":null,"adjustableAmount":false}],"output":[{"resource":{"accountingReconciliations":null,"active":null,"assetCategory":"REGULAR","category":null,"id":17388,"imagePath":null,"name":"ecr-359781ee-r2_1796635059939_T1","nonSeries":false,"notes":null,"properties":null,"resourceFaitaAlias":null,"unit":{"id":1,"name":"штуки","shortName":"шт","active":true},"updatedAt":null},"amount":1.00000,"totalAmount":null,"weightSpec":null,"adjustableAmount":false}],"groups":[],"attachments":[]}
+```

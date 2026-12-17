@@ -1,0 +1,16 @@
+HTTP/1.1 200 OK
+Cache-Control=no-cache, no-store, max-age=0, must-revalidate
+Content-Length=777
+Content-Type=application/json
+Date=Thu, 29 Oct 2026 14:05:11 GMT
+Expires=0
+Pragma=no-cache
+Strict-Transport-Security=max-age=31536000 ; includeSubDomains
+Vary=Origin
+Vary=Access-Control-Request-Method
+Vary=Access-Control-Request-Headers
+X-Content-Type-Options=nosniff
+X-Frame-Options=DENY
+X-Xss-Protection=0
+
+{"id":6688,"name":"leaf-target--loc_1793282702869_T1","alias":null,"items":[{"id":17488,"resource":{"active":true,"assetCategory":"REGULAR","category":{"id":1,"name":"Ресурс"},"id":6765,"imagePath":null,"name":"leaf-stock-_1793282704749_T1","nonSeries":false,"notes":null,"properties":[],"resourceFaitaAlias":null,"unit":{"id":1,"name":"штуки","shortName":"шт","active":true},"updatedAt":"2026-10-29T14:05:05.149459Z"},"amount":0.0,"bookedAmount":null,"weight":0,"alertLimit":null,"version":2}],"parent":{"id":6687,"name":"leaf-root--loc_1793282702500_T1"},"kind":"LOCATION","features":["RELOCATIONS","EQUIPMENT"],"milUnitType":null,"milUnitNumber":null,"relation":"INTERNAL","active":true,"identifierNumber":null,"accessMode":"FULL_ACCESS","nameForInvoices":null}

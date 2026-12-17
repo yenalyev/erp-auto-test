@@ -1,0 +1,190 @@
+{
+  "projectId": 1,
+  "featureId": "REQ-MFG-AUTO-BATCH",
+  "featureDbId": 158,
+  "url": "http://tcm.lab/projects/1?feature=158",
+  "criteria": {
+    "AC-01": {
+      "id": 753,
+      "text": "За кількох доступних техкарт ID вибраної карти додається до автоматичного номера партії: виготовлення D-L-R-T; розбір Р-D-L-R-T. Перевірки наявними TC-UI-PROD-BATCH-006, TC-DIS-008.",
+      "testIds": []
+    },
+    "AC-02": {
+      "id": 754,
+      "text": "При перемиканні техкарти старий ID замінюється актуальним без накопичення; визначення за ID працює для трьох доступних карт.",
+      "testIds": [
+        "TC-UI-DIS-BATCH-001",
+        "TC-UI-PROD-BATCH-010"
+      ]
+    },
+    "AC-03": {
+      "id": 755,
+      "text": "В один день на одній локації можна зберегти операції одного ресурсу за різними картами з автоматичними номерами: записи й партії окремі, рухи запасів точні, інші ресурси/локації незмінні. Повторне виготовлення за А додається лише до партії А.",
+      "testIds": [
+        "TC-UI-DIS-BATCH-003",
+        "TC-UI-PROD-BATCH-011"
+      ]
+    },
+    "AC-04": {
+      "id": 756,
+      "text": "Власний номер не перезаписується при виборі ресурсу чи карти. Зміна дати знову генерує автоматичний номер з актуальним ID; наявні TC-UI-PROD-BATCH-007/008 та TC-DIS-008.",
+      "testIds": [
+        "TC-UI-DIS-BATCH-002"
+      ]
+    },
+    "AC-05": {
+      "id": 757,
+      "text": "Для ресурсу з однією картою номер не отримує ID карти; зміна ресурсу прибирає застарілий суфікс, повернення до кількох карт враховує поточний ID.",
+      "testIds": [
+        "TC-UI-DIS-BATCH-004",
+        "TC-UI-PROD-BATCH-012"
+      ]
+    },
+    "AC-06": {
+      "id": 758,
+      "text": "Зміна робочої локації оновлює незмінений вручну автоматичний номер, а ручний зберігається; наявний TC-UI-PROD-BATCH-009.",
+      "testIds": [
+        "TC-UI-DIS-BATCH-005"
+      ]
+    }
+  },
+  "createdCases": 8,
+  "updatedCases": 4,
+  "readbackVerified": true,
+  "cases": [
+    {
+      "testId": "TC-UI-PROD-BATCH-010",
+      "id": 1893,
+      "featureId": "REQ-MFG-AUTO-BATCH",
+      "automation": true,
+      "uiAutomationIds": [
+        "TC-UI-PROD-BATCH-010"
+      ],
+      "executionStatus": "PASS"
+    },
+    {
+      "testId": "TC-UI-PROD-BATCH-011",
+      "id": 1894,
+      "featureId": "REQ-MFG-AUTO-BATCH",
+      "automation": true,
+      "uiAutomationIds": [
+        "TC-UI-PROD-BATCH-011"
+      ],
+      "executionStatus": "PASS"
+    },
+    {
+      "testId": "TC-UI-PROD-BATCH-012",
+      "id": 1895,
+      "featureId": "REQ-MFG-AUTO-BATCH",
+      "automation": true,
+      "uiAutomationIds": [
+        "TC-UI-PROD-BATCH-012"
+      ],
+      "executionStatus": "PASS"
+    },
+    {
+      "testId": "TC-UI-DIS-BATCH-001",
+      "id": 1896,
+      "featureId": "REQ-MFG-AUTO-BATCH",
+      "automation": true,
+      "uiAutomationIds": [
+        "TC-UI-DIS-BATCH-001"
+      ],
+      "executionStatus": "PASS"
+    },
+    {
+      "testId": "TC-UI-DIS-BATCH-002",
+      "id": 1897,
+      "featureId": "REQ-MFG-AUTO-BATCH",
+      "automation": true,
+      "uiAutomationIds": [
+        "TC-UI-DIS-BATCH-002"
+      ],
+      "executionStatus": "PASS"
+    },
+    {
+      "testId": "TC-UI-DIS-BATCH-003",
+      "id": 1898,
+      "featureId": "REQ-MFG-AUTO-BATCH",
+      "automation": true,
+      "uiAutomationIds": [
+        "TC-UI-DIS-BATCH-003"
+      ],
+      "executionStatus": "PASS"
+    },
+    {
+      "testId": "TC-UI-DIS-BATCH-004",
+      "id": 1899,
+      "featureId": "REQ-MFG-AUTO-BATCH",
+      "automation": true,
+      "uiAutomationIds": [
+        "TC-UI-DIS-BATCH-004"
+      ],
+      "executionStatus": "PASS"
+    },
+    {
+      "testId": "TC-UI-DIS-BATCH-005",
+      "id": 1900,
+      "featureId": "REQ-MFG-AUTO-BATCH",
+      "automation": true,
+      "uiAutomationIds": [
+        "TC-UI-DIS-BATCH-005"
+      ],
+      "executionStatus": "FAIL"
+    },
+    {
+      "testId": "TC-UI-PROD-BATCH-006",
+      "id": 1574,
+      "featureId": "REQ-MFG-002-01",
+      "automation": true,
+      "uiAutomationIds": [
+        "TC-UI-PROD-BATCH-006"
+      ],
+      "executionStatus": "PASS"
+    },
+    {
+      "testId": "TC-UI-PROD-BATCH-007",
+      "id": 1575,
+      "featureId": "REQ-MFG-002-01",
+      "automation": true,
+      "uiAutomationIds": [
+        "TC-UI-PROD-BATCH-007"
+      ],
+      "executionStatus": "PASS"
+    },
+    {
+      "testId": "TC-UI-PROD-BATCH-008",
+      "id": 1576,
+      "featureId": "REQ-MFG-002-01",
+      "automation": true,
+      "uiAutomationIds": [
+        "TC-UI-PROD-BATCH-008"
+      ],
+      "executionStatus": "PASS"
+    },
+    {
+      "testId": "TC-DIS-008",
+      "id": 1581,
+      "featureId": "REQ-MFG-DIS",
+      "automation": true,
+      "uiAutomationIds": [
+        "TC-DIS-008"
+      ],
+      "executionStatus": "PASS"
+    }
+  ],
+  "relatedFeaturesUpdated": [
+    "REQ-MFG-002",
+    "REQ-MFG-002-01",
+    "REQ-MFG-DIS"
+  ],
+  "localTcm": "Не змінювався: connector недоступний (fetch failed).",
+  "documentationVerified": true,
+  "runIds": [
+    113,
+    114,
+    115,
+    116
+  ],
+  "runItemsVerified": true
+}

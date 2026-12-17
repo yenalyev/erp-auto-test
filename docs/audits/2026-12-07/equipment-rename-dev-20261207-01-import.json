@@ -1,0 +1,107 @@
+{
+  "projectId": 1,
+  "remoteRunId": "equipment-rename-dev-20261207-01",
+  "environment": "dev",
+  "suite": "equipment-terminology",
+  "runName": "Обладнання → Майно — dev — спроба 1 (виправлені помилки автотестів)",
+  "results": [
+    {
+      "testCaseId": "TC-EQ-HINT-UI-001",
+      "status": "PASS",
+      "durationMs": 4234,
+      "executedAt": "2026-12-07T15:58:16",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-EQ-HINT-UI-002",
+      "status": "PASS",
+      "durationMs": 7087,
+      "executedAt": "2026-12-07T15:57:01",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-EQ-HINT-UI-003",
+      "status": "PASS",
+      "durationMs": 4498,
+      "executedAt": "2026-12-07T15:58:11",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-EQ-HINT-UI-004",
+      "status": "PASS",
+      "durationMs": 3567,
+      "executedAt": "2026-12-07T15:58:20",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-EQ-HINT-UI-005",
+      "status": "PASS",
+      "durationMs": 16794,
+      "executedAt": "2026-12-07T15:57:09",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-EQ-HINT-UI-006",
+      "status": "PASS",
+      "durationMs": 3229,
+      "executedAt": "2026-12-07T15:58:08",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-EQ-HINT-UI-007",
+      "status": "PASS",
+      "durationMs": 6289,
+      "executedAt": "2026-12-07T15:58:01",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-EQ-HINT-UI-008",
+      "status": "FAIL",
+      "durationMs": 33650,
+      "executedAt": "2026-12-07T15:57:26",
+      "errorMessage": "TEST_AUTOMATION_ERROR: fixture omitted required provider; six scenarios were skipped. Adjacent cancellation test used obsolete LINK selector. Fixed before run 02.\nError {\n  message='Timeout 30000ms exceeded.\n  name='TimeoutError\n  stack='TimeoutError: Timeout 30000ms exceeded.\n    at ProgressController.run (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-3030728377652360483\\package\\lib\\server\\progress.js:75:26)\n    at Frame.click (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-3030728377652360483\\package\\lib\\server\\frames.js:1021:23)\n    at FrameDispatcher.click (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-3030728377652360483\\package\\lib\\server\\dispatchers\\frameDispatcher.js:159:30)\n    at FrameDispatcher._handleCommand (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-3030728377652360483\\package\\lib\\server\\dispatchers\\dispatcher.js:94:40)\n    at DispatcherConnection.dispatch (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-3030728377652360483\\package\\lib\\server\\dispatchers\\dispatcher.js:361:39)\n}\nCall log:\n-   - waiting for getByRole(AriaRole.LINK, new Page.GetByRoleOptions().setName(\"Скасувати\").setExact(true))\n"
+    },
+    {
+      "testCaseId": "TC-EQU-NAME-UI-001",
+      "status": "SKIPPED",
+      "durationMs": 122,
+      "executedAt": "2026-12-07T15:56:53",
+      "errorMessage": "TEST_AUTOMATION_ERROR: fixture omitted required provider; six scenarios were skipped. Adjacent cancellation test used obsolete LINK selector. Fixed before run 02.\nFixture setup critical failure: Create equipment receipt (status=400, body={\"errors\":[{\"field\":\"provider\",\"messages\":[\"Вкажіть джерело постачання\"]}]}, request=Request method: POST Request URI: https://dev.cukerochka.sbs/server/api/v1/equipment Proxy: <none> Request params: <none> Query params: <none> Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=multipart/form-data Cookies: <redacted> Multiparts: ------------ Content-Disposition: form-data; name = request; filename = file Content-Type: application/json { \"storageId\": 15334, \"senderStorageId\": 15336, \"invoiceNumber\": \"eqcomment-e17712af-invoice\", \"description\": null, \"isPaidByCash\": false, \"paidAmount\": null, \"items\": [ { \"name\": \"eqcomment-e17712af available\", \"inventoryNumber\": \"INV-d4fd6e38-2333-45ef-bdc7-c875367767bd\", \"serialNumber\": null, \"description\": null, \"categoryId\": 413, \"storageId\": null, \"senderStorageId\": null, \"invoiceNumber\": null, \"isPaidByCash\": null, \"paidAmount\": null, \"assigneeId\": null, \"parameters\": { } } ] } Body: <none>)"
+    },
+    {
+      "testCaseId": "TC-EQU-NAME-UI-002",
+      "status": "SKIPPED",
+      "durationMs": 147,
+      "executedAt": "2026-12-07T15:56:52",
+      "errorMessage": "TEST_AUTOMATION_ERROR: fixture omitted required provider; six scenarios were skipped. Adjacent cancellation test used obsolete LINK selector. Fixed before run 02.\nFixture setup critical failure: Create equipment receipt (status=400, body={\"errors\":[{\"field\":\"provider\",\"messages\":[\"Вкажіть джерело постачання\"]}]}, request=Request method: POST Request URI: https://dev.cukerochka.sbs/server/api/v1/equipment Proxy: <none> Request params: <none> Query params: <none> Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=multipart/form-data Cookies: <redacted> Multiparts: ------------ Content-Disposition: form-data; name = request; filename = file Content-Type: application/json { \"storageId\": 15334, \"senderStorageId\": 15336, \"invoiceNumber\": \"eqcomment-e17712af-invoice\", \"description\": null, \"isPaidByCash\": false, \"paidAmount\": null, \"items\": [ { \"name\": \"eqcomment-e17712af available\", \"inventoryNumber\": \"INV-d4fd6e38-2333-45ef-bdc7-c875367767bd\", \"serialNumber\": null, \"description\": null, \"categoryId\": 413, \"storageId\": null, \"senderStorageId\": null, \"invoiceNumber\": null, \"isPaidByCash\": null, \"paidAmount\": null, \"assigneeId\": null, \"parameters\": { } } ] } Body: <none>)"
+    },
+    {
+      "testCaseId": "TC-EQU-NAME-UI-003",
+      "status": "SKIPPED",
+      "durationMs": 125,
+      "executedAt": "2026-12-07T15:56:51",
+      "errorMessage": "TEST_AUTOMATION_ERROR: fixture omitted required provider; six scenarios were skipped. Adjacent cancellation test used obsolete LINK selector. Fixed before run 02.\nFixture setup critical failure: Create equipment receipt (status=400, body={\"errors\":[{\"field\":\"provider\",\"messages\":[\"Вкажіть джерело постачання\"]}]}, request=Request method: POST Request URI: https://dev.cukerochka.sbs/server/api/v1/equipment Proxy: <none> Request params: <none> Query params: <none> Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=multipart/form-data Cookies: <redacted> Multiparts: ------------ Content-Disposition: form-data; name = request; filename = file Content-Type: application/json { \"storageId\": 15334, \"senderStorageId\": 15336, \"invoiceNumber\": \"eqcomment-e17712af-invoice\", \"description\": null, \"isPaidByCash\": false, \"paidAmount\": null, \"items\": [ { \"name\": \"eqcomment-e17712af available\", \"inventoryNumber\": \"INV-d4fd6e38-2333-45ef-bdc7-c875367767bd\", \"serialNumber\": null, \"description\": null, \"categoryId\": 413, \"storageId\": null, \"senderStorageId\": null, \"invoiceNumber\": null, \"isPaidByCash\": null, \"paidAmount\": null, \"assigneeId\": null, \"parameters\": { } } ] } Body: <none>)"
+    },
+    {
+      "testCaseId": "TC-EQU-NAME-UI-004",
+      "status": "SKIPPED",
+      "durationMs": 118,
+      "executedAt": "2026-12-07T15:56:53",
+      "errorMessage": "TEST_AUTOMATION_ERROR: fixture omitted required provider; six scenarios were skipped. Adjacent cancellation test used obsolete LINK selector. Fixed before run 02.\nFixture setup critical failure: Create equipment receipt (status=400, body={\"errors\":[{\"field\":\"provider\",\"messages\":[\"Вкажіть джерело постачання\"]}]}, request=Request method: POST Request URI: https://dev.cukerochka.sbs/server/api/v1/equipment Proxy: <none> Request params: <none> Query params: <none> Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=multipart/form-data Cookies: <redacted> Multiparts: ------------ Content-Disposition: form-data; name = request; filename = file Content-Type: application/json { \"storageId\": 15334, \"senderStorageId\": 15336, \"invoiceNumber\": \"eqcomment-e17712af-invoice\", \"description\": null, \"isPaidByCash\": false, \"paidAmount\": null, \"items\": [ { \"name\": \"eqcomment-e17712af available\", \"inventoryNumber\": \"INV-d4fd6e38-2333-45ef-bdc7-c875367767bd\", \"serialNumber\": null, \"description\": null, \"categoryId\": 413, \"storageId\": null, \"senderStorageId\": null, \"invoiceNumber\": null, \"isPaidByCash\": null, \"paidAmount\": null, \"assigneeId\": null, \"parameters\": { } } ] } Body: <none>)"
+    },
+    {
+      "testCaseId": "TC-EQU-NAME-UI-005",
+      "status": "SKIPPED",
+      "durationMs": 142,
+      "executedAt": "2026-12-07T15:56:52",
+      "errorMessage": "TEST_AUTOMATION_ERROR: fixture omitted required provider; six scenarios were skipped. Adjacent cancellation test used obsolete LINK selector. Fixed before run 02.\nFixture setup critical failure: Create equipment receipt (status=400, body={\"errors\":[{\"field\":\"provider\",\"messages\":[\"Вкажіть джерело постачання\"]}]}, request=Request method: POST Request URI: https://dev.cukerochka.sbs/server/api/v1/equipment Proxy: <none> Request params: <none> Query params: <none> Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=multipart/form-data Cookies: <redacted> Multiparts: ------------ Content-Disposition: form-data; name = request; filename = file Content-Type: application/json { \"storageId\": 15334, \"senderStorageId\": 15336, \"invoiceNumber\": \"eqcomment-e17712af-invoice\", \"description\": null, \"isPaidByCash\": false, \"paidAmount\": null, \"items\": [ { \"name\": \"eqcomment-e17712af available\", \"inventoryNumber\": \"INV-d4fd6e38-2333-45ef-bdc7-c875367767bd\", \"serialNumber\": null, \"description\": null, \"categoryId\": 413, \"storageId\": null, \"senderStorageId\": null, \"invoiceNumber\": null, \"isPaidByCash\": null, \"paidAmount\": null, \"assigneeId\": null, \"parameters\": { } } ] } Body: <none>)"
+    },
+    {
+      "testCaseId": "TC-EQU-NAME-UI-006",
+      "status": "SKIPPED",
+      "durationMs": 157,
+      "executedAt": "2026-12-07T15:56:51",
+      "errorMessage": "TEST_AUTOMATION_ERROR: fixture omitted required provider; six scenarios were skipped. Adjacent cancellation test used obsolete LINK selector. Fixed before run 02.\nFixture setup critical failure: Create equipment receipt (status=400, body={\"errors\":[{\"field\":\"provider\",\"messages\":[\"Вкажіть джерело постачання\"]}]}, request=Request method: POST Request URI: https://dev.cukerochka.sbs/server/api/v1/equipment Proxy: <none> Request params: <none> Query params: <none> Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=multipart/form-data Cookies: <redacted> Multiparts: ------------ Content-Disposition: form-data; name = request; filename = file Content-Type: application/json { \"storageId\": 15334, \"senderStorageId\": 15336, \"invoiceNumber\": \"eqcomment-e17712af-invoice\", \"description\": null, \"isPaidByCash\": false, \"paidAmount\": null, \"items\": [ { \"name\": \"eqcomment-e17712af available\", \"inventoryNumber\": \"INV-d4fd6e38-2333-45ef-bdc7-c875367767bd\", \"serialNumber\": null, \"description\": null, \"categoryId\": 413, \"storageId\": null, \"senderStorageId\": null, \"invoiceNumber\": null, \"isPaidByCash\": null, \"paidAmount\": null, \"assigneeId\": null, \"parameters\": { } } ] } Body: <none>)"
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+Request method:	POST
+Request URI:	https://dev.cukerochka.sbs/server/api/v1/equipment
+Proxy:			<none>
+Request params:	<none>
+Query params:	<none>
+Form params:	<none>
+Path params:	<none>
+Headers:		Accept=application/json, application/javascript, text/javascript, text/json
+				Content-Type=multipart/form-data
+Cookies: <redacted>
+Multiparts:		------------
+				Content-Disposition: form-data; name = request; filename = file
+				Content-Type: application/json
+
+				{
+    "storageId": 17037,
+    "senderStorageId": 17039,
+    "invoiceNumber": "eqcomment-08d22e50-invoice",
+    "description": null,
+    "isPaidByCash": false,
+    "paidAmount": null,
+    "items": [
+        {
+            "name": "eqcomment-08d22e50 control",
+            "inventoryNumber": "INV-be9e374a-7b7c-443b-9e5c-a31b41c85b27",
+            "serialNumber": null,
+            "description": null,
+            "categoryId": 551,
+            "storageId": null,
+            "senderStorageId": null,
+            "invoiceNumber": null,
+            "isPaidByCash": null,
+            "paidAmount": null,
+            "assigneeId": null,
+            "provider": "VOLUNTEER",
+            "parameters": {
+                
+            }
+        }
+    ]
+}
+Body:			<none>

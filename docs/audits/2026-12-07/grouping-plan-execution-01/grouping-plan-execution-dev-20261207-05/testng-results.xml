@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testng-results ignored="0" total="4" passed="4" failed="0" skipped="0">
+  <reporter-output>
+  </reporter-output>
+  <suite started-at="2026-12-07T17:33:08 EET" name="Виконання плану по групуючій локації" finished-at="2026-12-07T17:34:09 EET" duration-ms="61028">
+    <groups>
+      <group name="plan-execution-electronics">
+        <method signature="GroupingPlanExecutionUiTest.deployedElectronicsShowsExecution()[pri:0, instance:com.erp.tests.ui.GroupingPlanExecutionUiTest@7573b9ee]" name="deployedElectronicsShowsExecution" class="com.erp.tests.ui.GroupingPlanExecutionUiTest"/>
+        <method signature="GroupingPlanExecutionUiTest.electronicsGroupShowsExecution()[pri:0, instance:com.erp.tests.ui.GroupingPlanExecutionUiTest@7573b9ee]" name="electronicsGroupShowsExecution" class="com.erp.tests.ui.GroupingPlanExecutionUiTest"/>
+        <method signature="GroupingPlanExecutionUiTest.nonProducingControlHidesExecution()[pri:0, instance:com.erp.tests.ui.GroupingPlanExecutionUiTest@7573b9ee]" name="nonProducingControlHidesExecution" class="com.erp.tests.ui.GroupingPlanExecutionUiTest"/>
+        <method signature="GroupingPlanExecutionUiTest.switchingProductionAndGroupsKeepsNavigation()[pri:0, instance:com.erp.tests.ui.GroupingPlanExecutionUiTest@7573b9ee]" name="switchingProductionAndGroupsKeepsNavigation" class="com.erp.tests.ui.GroupingPlanExecutionUiTest"/>
+      </group> <!-- plan-execution-electronics -->
+    </groups>
+    <test started-at="2026-12-07T17:33:08 EET" name="Grouping location plan execution UI" finished-at="2026-12-07T17:34:09 EET" duration-ms="61028">
+      <class name="com.erp.tests.ui.GroupingPlanExecutionUiTest">
+        <test-method is-config="true" signature="globalSetup()[pri:0, instance:com.erp.tests.ui.GroupingPlanExecutionUiTest@7573b9ee]" started-at="2026-12-07T17:32:59 EET" name="globalSetup" finished-at="2026-12-07T17:33:08 EET" duration-ms="8942" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- globalSetup -->
+        <test-method is-config="true" signature="baseTestClassSetup()[pri:0, instance:com.erp.tests.ui.GroupingPlanExecutionUiTest@7573b9ee]" started-at="2026-12-07T17:33:08 EET" name="baseTestClassSetup" finished-at="2026-12-07T17:33:08 EET" duration-ms="80" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- baseTestClassSetup -->
+        <test-method is-config="true" signature="prepareGroups()[pri:0, instance:com.erp.tests.ui.GroupingPlanExecutionUiTest@7573b9ee]" started-at="2026-12-07T17:33:08 EET" name="prepareGroups" finished-at="2026-12-07T17:33:22 EET" depends-on-methods="com.erp.tests.ui.BaseUITest.baseTestClassSetup" duration-ms="13334" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- prepareGroups -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.GroupingPlanExecutionUiTest@7573b9ee]" started-at="2026-12-07T17:33:22 EET" name="testSetup" finished-at="2026-12-07T17:33:22 EET" duration-ms="287" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="deployedElectronicsShowsExecution()[pri:0, instance:com.erp.tests.ui.GroupingPlanExecutionUiTest@7573b9ee]" started-at="2026-12-07T17:33:22 EET" name="deployedElectronicsShowsExecution" finished-at="2026-12-07T17:33:36 EET" duration-ms="13984" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- deployedElectronicsShowsExecution -->
+        <test-method is-config="true" signature="verifyNavigationDidNotMutateLocations()[pri:0, instance:com.erp.tests.ui.GroupingPlanExecutionUiTest@7573b9ee]" started-at="2026-12-07T17:33:37 EET" name="verifyNavigationDidNotMutateLocations" finished-at="2026-12-07T17:33:39 EET" duration-ms="1766" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- verifyNavigationDidNotMutateLocations -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.GroupingPlanExecutionUiTest@7573b9ee]" started-at="2026-12-07T17:33:39 EET" name="uiTestTeardown" finished-at="2026-12-07T17:33:39 EET" duration-ms="9" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.GroupingPlanExecutionUiTest@7573b9ee]" started-at="2026-12-07T17:33:39 EET" name="testTeardown" finished-at="2026-12-07T17:33:39 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.GroupingPlanExecutionUiTest@7573b9ee]" started-at="2026-12-07T17:33:39 EET" name="testSetup" finished-at="2026-12-07T17:33:39 EET" duration-ms="100" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="electronicsGroupShowsExecution()[pri:0, instance:com.erp.tests.ui.GroupingPlanExecutionUiTest@7573b9ee]" started-at="2026-12-07T17:33:39 EET" name="electronicsGroupShowsExecution" finished-at="2026-12-07T17:33:43 EET" duration-ms="3994" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- electronicsGroupShowsExecution -->
+        <test-method is-config="true" signature="verifyNavigationDidNotMutateLocations()[pri:0, instance:com.erp.tests.ui.GroupingPlanExecutionUiTest@7573b9ee]" started-at="2026-12-07T17:33:43 EET" name="verifyNavigationDidNotMutateLocations" finished-at="2026-12-07T17:33:45 EET" duration-ms="1802" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- verifyNavigationDidNotMutateLocations -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.GroupingPlanExecutionUiTest@7573b9ee]" started-at="2026-12-07T17:33:45 EET" name="uiTestTeardown" finished-at="2026-12-07T17:33:45 EET" duration-ms="6" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.GroupingPlanExecutionUiTest@7573b9ee]" started-at="2026-12-07T17:33:45 EET" name="testTeardown" finished-at="2026-12-07T17:33:45 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.GroupingPlanExecutionUiTest@7573b9ee]" started-at="2026-12-07T17:33:45 EET" name="testSetup" finished-at="2026-12-07T17:33:45 EET" duration-ms="90" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="nonProducingControlHidesExecution()[pri:0, instance:com.erp.tests.ui.GroupingPlanExecutionUiTest@7573b9ee]" started-at="2026-12-07T17:33:45 EET" name="nonProducingControlHidesExecution" finished-at="2026-12-07T17:33:47 EET" duration-ms="2056" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- nonProducingControlHidesExecution -->
+        <test-method is-config="true" signature="verifyNavigationDidNotMutateLocations()[pri:0, instance:com.erp.tests.ui.GroupingPlanExecutionUiTest@7573b9ee]" started-at="2026-12-07T17:33:49 EET" name="verifyNavigationDidNotMutateLocations" finished-at="2026-12-07T17:33:51 EET" duration-ms="1830" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- verifyNavigationDidNotMutateLocations -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.GroupingPlanExecutionUiTest@7573b9ee]" started-at="2026-12-07T17:33:51 EET" name="uiTestTeardown" finished-at="2026-12-07T17:33:51 EET" duration-ms="16" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.GroupingPlanExecutionUiTest@7573b9ee]" started-at="2026-12-07T17:33:51 EET" name="testTeardown" finished-at="2026-12-07T17:33:51 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.GroupingPlanExecutionUiTest@7573b9ee]" started-at="2026-12-07T17:33:51 EET" name="testSetup" finished-at="2026-12-07T17:33:51 EET" duration-ms="97" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="switchingProductionAndGroupsKeepsNavigation()[pri:0, instance:com.erp.tests.ui.GroupingPlanExecutionUiTest@7573b9ee]" started-at="2026-12-07T17:33:51 EET" name="switchingProductionAndGroupsKeepsNavigation" finished-at="2026-12-07T17:33:59 EET" duration-ms="7424" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- switchingProductionAndGroupsKeepsNavigation -->
+        <test-method is-config="true" signature="verifyNavigationDidNotMutateLocations()[pri:0, instance:com.erp.tests.ui.GroupingPlanExecutionUiTest@7573b9ee]" started-at="2026-12-07T17:34:00 EET" name="verifyNavigationDidNotMutateLocations" finished-at="2026-12-07T17:34:02 EET" duration-ms="1820" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- verifyNavigationDidNotMutateLocations -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.GroupingPlanExecutionUiTest@7573b9ee]" started-at="2026-12-07T17:34:02 EET" name="uiTestTeardown" finished-at="2026-12-07T17:34:02 EET" duration-ms="18" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.GroupingPlanExecutionUiTest@7573b9ee]" started-at="2026-12-07T17:34:02 EET" name="testTeardown" finished-at="2026-12-07T17:34:02 EET" duration-ms="3" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="cleanupGroups()[pri:0, instance:com.erp.tests.ui.GroupingPlanExecutionUiTest@7573b9ee]" started-at="2026-12-07T17:34:02 EET" name="cleanupGroups" finished-at="2026-12-07T17:34:09 EET" duration-ms="7638" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupGroups -->
+        <test-method is-config="true" signature="classTeardown()[pri:0, instance:com.erp.tests.ui.GroupingPlanExecutionUiTest@7573b9ee]" started-at="2026-12-07T17:34:09 EET" name="classTeardown" finished-at="2026-12-07T17:34:09 EET" duration-ms="16" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- classTeardown -->
+        <test-method is-config="true" signature="globalTeardown()[pri:0, instance:com.erp.tests.ui.GroupingPlanExecutionUiTest@7573b9ee]" started-at="2026-12-07T17:34:09 EET" name="globalTeardown" finished-at="2026-12-07T17:34:10 EET" duration-ms="390" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- globalTeardown -->
+      </class> <!-- com.erp.tests.ui.GroupingPlanExecutionUiTest -->
+    </test> <!-- Grouping location plan execution UI -->
+  </suite> <!-- Виконання плану по групуючій локації -->
+</testng-results>

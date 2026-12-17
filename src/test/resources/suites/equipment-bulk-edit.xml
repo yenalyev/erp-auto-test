@@ -1,0 +1,16 @@
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<!-- Maintained CPMA-5854 API/UI domain runner. mvn test -Denv=dev -Dsuite=equipment-bulk-edit -->
+<suite name="Equipment bulk edit" parallel="none" verbose="1">
+    <listeners>
+        <listener class-name="com.erp.listeners.TcmScopeListener"/>
+        <listener class-name="com.erp.listeners.TcmReportListener"/>
+        <listener class-name="com.erp.listeners.RunProgressListener"/>
+        <listener class-name="com.erp.listeners.TestCaseIdListener"/>
+    </listeners>
+    <test name="Bulk edit API and UI">
+        <classes>
+            <class name="com.erp.tests.functional.equipment.EquipmentBulkEditApiTest"/>
+            <class name="com.erp.tests.ui.EquipmentBulkEditUiTest"/>
+        </classes>
+    </test>
+</suite>

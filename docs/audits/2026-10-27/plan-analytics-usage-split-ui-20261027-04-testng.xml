@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testng-results ignored="0" total="2" passed="2" failed="0" skipped="0">
+  <reporter-output>
+  </reporter-output>
+  <suite started-at="2026-10-27T13:54:15 EET" name="Surefire suite" finished-at="2026-10-27T13:55:17 EET" duration-ms="62126">
+    <groups>
+    </groups>
+    <test started-at="2026-10-27T13:54:15 EET" name="Surefire test" finished-at="2026-10-27T13:55:17 EET" duration-ms="62126">
+      <class name="com.erp.tests.ui.PlanAnalyticsUsageSplitUiTest">
+        <test-method is-config="true" signature="globalSetup()[pri:0, instance:com.erp.tests.ui.PlanAnalyticsUsageSplitUiTest@6c9b44bf]" started-at="2026-10-27T13:54:05 EET" name="globalSetup" finished-at="2026-10-27T13:54:15 EET" duration-ms="10105" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- globalSetup -->
+        <test-method is-config="true" signature="baseTestClassSetup()[pri:0, instance:com.erp.tests.ui.PlanAnalyticsUsageSplitUiTest@6c9b44bf]" started-at="2026-10-27T13:54:15 EET" name="baseTestClassSetup" finished-at="2026-10-27T13:54:23 EET" duration-ms="7966" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- baseTestClassSetup -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.PlanAnalyticsUsageSplitUiTest@6c9b44bf]" started-at="2026-10-27T13:54:23 EET" name="testSetup" finished-at="2026-10-27T13:54:23 EET" duration-ms="274" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="controlledUsageValuesRenderWithoutMixing()[pri:0, instance:com.erp.tests.ui.PlanAnalyticsUsageSplitUiTest@6c9b44bf]" started-at="2026-10-27T13:54:23 EET" name="controlledUsageValuesRenderWithoutMixing" finished-at="2026-10-27T13:54:38 EET" duration-ms="14817" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- controlledUsageValuesRenderWithoutMixing -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.PlanAnalyticsUsageSplitUiTest@6c9b44bf]" started-at="2026-10-27T13:54:38 EET" name="uiTestTeardown" finished-at="2026-10-27T13:54:38 EET" duration-ms="13" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.PlanAnalyticsUsageSplitUiTest@6c9b44bf]" started-at="2026-10-27T13:54:38 EET" name="testTeardown" finished-at="2026-10-27T13:54:38 EET" duration-ms="5" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.PlanAnalyticsUsageSplitUiTest@6c9b44bf]" started-at="2026-10-27T13:54:38 EET" name="testSetup" finished-at="2026-10-27T13:54:39 EET" duration-ms="204" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="livePageShowsSplitAndRefreshesAfterUserActions()[pri:0, instance:com.erp.tests.ui.PlanAnalyticsUsageSplitUiTest@6c9b44bf]" started-at="2026-10-27T13:54:39 EET" name="livePageShowsSplitAndRefreshesAfterUserActions" finished-at="2026-10-27T13:55:16 EET" duration-ms="37679" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- livePageShowsSplitAndRefreshesAfterUserActions -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.PlanAnalyticsUsageSplitUiTest@6c9b44bf]" started-at="2026-10-27T13:55:17 EET" name="uiTestTeardown" finished-at="2026-10-27T13:55:17 EET" duration-ms="6" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.PlanAnalyticsUsageSplitUiTest@6c9b44bf]" started-at="2026-10-27T13:55:17 EET" name="testTeardown" finished-at="2026-10-27T13:55:17 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="classTeardown()[pri:0, instance:com.erp.tests.ui.PlanAnalyticsUsageSplitUiTest@6c9b44bf]" started-at="2026-10-27T13:55:17 EET" name="classTeardown" finished-at="2026-10-27T13:55:17 EET" duration-ms="30" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- classTeardown -->
+        <test-method is-config="true" signature="globalTeardown()[pri:0, instance:com.erp.tests.ui.PlanAnalyticsUsageSplitUiTest@6c9b44bf]" started-at="2026-10-27T13:55:17 EET" name="globalTeardown" finished-at="2026-10-27T13:55:17 EET" duration-ms="362" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- globalTeardown -->
+      </class> <!-- com.erp.tests.ui.PlanAnalyticsUsageSplitUiTest -->
+    </test> <!-- Surefire test -->
+  </suite> <!-- Surefire suite -->
+</testng-results>

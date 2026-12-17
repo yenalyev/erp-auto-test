@@ -1,0 +1,82 @@
+[
+  {
+    "baseUrl": "http://localhost:18100",
+    "featureId": "REQ-EDIT_REL",
+    "import": {
+      "runId": 370,
+      "matched": 1,
+      "created": 1,
+      "updated": 0,
+      "skippedManual": 0,
+      "skippedOutOfScope": 0,
+      "unmatched": [],
+      "outOfScope": []
+    },
+    "run": {
+      "id": 370,
+      "name": "AUTO receipt-current-adjacent-20261029",
+      "status": "COMPLETED",
+      "environment": "dev",
+      "version": null,
+      "assignee": "autotest",
+      "testPlanId": 84,
+      "testPlanName": "AUTO TP REQ-EDIT_REL",
+      "startedAt": "2026-10-29T13:01:30.985876",
+      "completedAt": "2026-10-29T13:01:31.05949",
+      "createdAt": "2026-10-29T13:01:30.986005",
+      "items": [
+        {
+          "id": 21912,
+          "testId": "TC-REL-DATE-017",
+          "title": "Прийняття давнього переміщення поточною датою",
+          "status": "PASS",
+          "actualResult": null,
+          "comment": null,
+          "defectId": null,
+          "automationTestId": "TC-REL-DATE-017",
+          "executedAt": "2026-10-29T14:58:31"
+        }
+      ]
+    }
+  },
+  {
+    "baseUrl": "http://localhost:18100",
+    "featureId": "REQ-EDIT_REL-009",
+    "import": {
+      "runId": 371,
+      "matched": 1,
+      "created": 1,
+      "updated": 0,
+      "skippedManual": 0,
+      "skippedOutOfScope": 0,
+      "unmatched": [],
+      "outOfScope": []
+    },
+    "run": {
+      "id": 371,
+      "name": "AUTO receipt-current-adjacent-20261029",
+      "status": "COMPLETED",
+      "environment": "dev",
+      "version": null,
+      "assignee": "autotest",
+      "testPlanId": 83,
+      "testPlanName": "AUTO TP REQ-EDIT_REL-009",
+      "startedAt": "2026-10-29T13:01:39.421833",
+      "completedAt": "2026-10-29T13:01:39.460782",
+      "createdAt": "2026-10-29T13:01:39.421928",
+      "items": [
+        {
+          "id": 21913,
+          "testId": "TC-REL-RECEIVED-DATE-008",
+          "title": "Автоматична дата без receivedDate у запиті",
+          "status": "FAIL",
+          "actualResult": "[Something went wrong] \nexpected: 200\n but was: 500",
+          "comment": null,
+          "defectId": null,
+          "automationTestId": "TC-REL-RECEIVED-DATE-008",
+          "executedAt": "2026-10-29T14:59:20"
+        }
+      ]
+    }
+  }
+]

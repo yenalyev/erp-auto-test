@@ -1,0 +1,16 @@
+HTTP/1.1 200 OK
+Cache-Control=no-cache, no-store, max-age=0, must-revalidate
+Content-Length=1660
+Content-Type=application/json
+Date=Fri, 20 Nov 2026 14:56:44 GMT
+Expires=0
+Pragma=no-cache
+Strict-Transport-Security=max-age=31536000 ; includeSubDomains
+Vary=Origin
+Vary=Access-Control-Request-Method
+Vary=Access-Control-Request-Headers
+X-Content-Type-Options=nosniff
+X-Frame-Options=DENY
+X-Xss-Protection=0
+
+{"id":7081,"name":"mshp-1caa8faa-a-loc_1795186592883_T1","alias":null,"items":[{"id":17737,"resource":{"active":true,"assetCategory":"LOW_VALUE_ITEM","category":{"id":1,"name":"Ресурс"},"id":6964,"imagePath":null,"name":"mshp-1caa8faa-gloves_1795186593930_T1","nonSeries":false,"notes":null,"properties":[],"resourceFaitaAlias":null,"unit":{"id":1,"name":"штуки","shortName":"шт","active":true},"updatedAt":"2026-11-20T14:56:34.628340Z"},"amount":29.00000,"bookedAmount":null,"weight":0,"alertLimit":null,"version":3},{"id":17738,"resource":{"active":true,"assetCategory":"LOW_VALUE_ITEM","category":{"id":1,"name":"Ресурс"},"id":6965,"imagePath":null,"name":"mshp-1caa8faa-cloth_1795186595189_T1","nonSeries":false,"notes":null,"properties":[],"resourceFaitaAlias":null,"unit":{"id":1,"name":"штуки","shortName":"шт","active":true},"updatedAt":"2026-11-20T14:56:35.783218Z"},"amount":10.00000,"bookedAmount":null,"weight":0,"alertLimit":null,"version":1},{"id":17739,"resource":{"active":true,"assetCategory":"REGULAR","category":{"id":1,"name":"Ресурс"},"id":6966,"imagePath":null,"name":"mshp-1caa8faa-regular_1795186596356_T1","nonSeries":false,"notes":null,"properties":[],"resourceFaitaAlias":null,"unit":{"id":1,"name":"штуки","shortName":"шт","active":true},"updatedAt":"2026-11-20T14:56:37.043833Z"},"amount":10.00000,"bookedAmount":null,"weight":0,"alertLimit":null,"version":1}],"parent":null,"kind":"LOCATION","features":["EQUIPMENT","RELOCATIONS","PRODUCE"],"milUnitType":null,"milUnitNumber":null,"relation":"INTERNAL","active":true,"identifierNumber":null,"accessMode":"FULL_ACCESS","nameForInvoices":null}

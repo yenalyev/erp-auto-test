@@ -1,0 +1,33 @@
+Request method:	POST
+Request URI:	https://dev.cukerochka.sbs/server/api/v1/relocations/send?generateInvoice=false
+Proxy:			<none>
+Request params:	<none>
+Query params:	<none>
+Form params:	<none>
+Path params:	<none>
+Headers:		Accept=application/json, application/javascript, text/javascript, text/json
+				Content-Type=application/json
+Cookies: <redacted>
+Multiparts:		<none>
+Body:
+{
+    "description": "receipt-e07d69d8-send-057445fd-4e87-4dd6-b8b2-afeccd544d96",
+    "items": [
+        {
+            "resourceId": 6757,
+            "amount": 1.0,
+            "batchUuid": null,
+            "version": null,
+            "batches": [
+                
+            ]
+        }
+    ],
+    "senderId": 6641,
+    "recipientId": 6642,
+    "date": "2026-10-27",
+    "sendingPersonName": "Test Sender",
+    "sendingPersonRank": "Сержант",
+    "receivingPersonName": "Test Receiver",
+    "receivingPersonRank": "Лейтенант"
+}

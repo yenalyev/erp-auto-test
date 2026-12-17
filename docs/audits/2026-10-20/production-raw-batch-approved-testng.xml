@@ -1,0 +1,347 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testng-results ignored="0" total="17" passed="17" failed="0" skipped="0">
+  <reporter-output>
+  </reporter-output>
+  <suite started-at="2026-10-20T07:05:03 GMT" name="Production Test Suite" finished-at="2026-10-20T07:07:34 GMT" duration-ms="150958">
+    <groups>
+    </groups>
+    <test started-at="2026-10-20T07:05:03 GMT" name="Production API" finished-at="2026-10-20T07:06:45 GMT" duration-ms="102738">
+      <class name="com.erp.tests.functional.production.ProductionRawBatchValidationApiTest">
+        <test-method is-config="true" signature="baseTestClassSetup()[pri:0, instance:com.erp.tests.functional.production.ProductionRawBatchValidationApiTest@25a5c8e]" started-at="2026-10-20T07:05:03 GMT" name="baseTestClassSetup" finished-at="2026-10-20T07:05:03 GMT" duration-ms="12" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- baseTestClassSetup -->
+        <test-method is-config="true" signature="setupFunctionalContext()[pri:0, instance:com.erp.tests.functional.production.ProductionRawBatchValidationApiTest@25a5c8e]" started-at="2026-10-20T07:05:03 GMT" name="setupFunctionalContext" finished-at="2026-10-20T07:05:03 GMT" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- setupFunctionalContext -->
+        <test-method is-config="true" signature="prepareRawBatchRule()[pri:0, instance:com.erp.tests.functional.production.ProductionRawBatchValidationApiTest@25a5c8e]" started-at="2026-10-20T07:05:03 GMT" name="prepareRawBatchRule" finished-at="2026-10-20T07:05:27 GMT" depends-on-methods="com.erp.tests.BaseTest.baseTestClassSetup" duration-ms="24055" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- prepareRawBatchRule -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.production.ProductionRawBatchValidationApiTest@25a5c8e]" started-at="2026-10-20T07:05:27 GMT" name="testSetup" finished-at="2026-10-20T07:05:27 GMT" duration-ms="3" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="amountAndDateEditPreservesRawBatch()[pri:0, instance:com.erp.tests.functional.production.ProductionRawBatchValidationApiTest@25a5c8e]" started-at="2026-10-20T07:05:27 GMT" name="amountAndDateEditPreservesRawBatch" finished-at="2026-10-20T07:05:37 GMT" duration-ms="9817" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- amountAndDateEditPreservesRawBatch -->
+        <test-method is-config="true" signature="cleanupRecords()[pri:0, instance:com.erp.tests.functional.production.ProductionRawBatchValidationApiTest@25a5c8e]" started-at="2026-10-20T07:05:37 GMT" name="cleanupRecords" finished-at="2026-10-20T07:05:38 GMT" duration-ms="912" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupRecords -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.production.ProductionRawBatchValidationApiTest@25a5c8e]" started-at="2026-10-20T07:05:38 GMT" name="testTeardown" finished-at="2026-10-20T07:05:38 GMT" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.production.ProductionRawBatchValidationApiTest@25a5c8e]" started-at="2026-10-20T07:05:38 GMT" name="testSetup" finished-at="2026-10-20T07:05:38 GMT" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="changingSecondManualResourceIsAlsoRejected()[pri:0, instance:com.erp.tests.functional.production.ProductionRawBatchValidationApiTest@25a5c8e]" started-at="2026-10-20T07:05:38 GMT" name="changingSecondManualResourceIsAlsoRejected" finished-at="2026-10-20T07:05:44 GMT" duration-ms="6289" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- changingSecondManualResourceIsAlsoRejected -->
+        <test-method is-config="true" signature="cleanupRecords()[pri:0, instance:com.erp.tests.functional.production.ProductionRawBatchValidationApiTest@25a5c8e]" started-at="2026-10-20T07:05:44 GMT" name="cleanupRecords" finished-at="2026-10-20T07:05:45 GMT" duration-ms="435" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupRecords -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.production.ProductionRawBatchValidationApiTest@25a5c8e]" started-at="2026-10-20T07:05:45 GMT" name="testTeardown" finished-at="2026-10-20T07:05:45 GMT" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.production.ProductionRawBatchValidationApiTest@25a5c8e]" started-at="2026-10-20T07:05:45 GMT" name="testSetup" finished-at="2026-10-20T07:05:45 GMT" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="conflictingBulkItemsAreRejectedAtomically()[pri:0, instance:com.erp.tests.functional.production.ProductionRawBatchValidationApiTest@25a5c8e]" started-at="2026-10-20T07:05:45 GMT" name="conflictingBulkItemsAreRejectedAtomically" finished-at="2026-10-20T07:05:49 GMT" duration-ms="4117" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- conflictingBulkItemsAreRejectedAtomically -->
+        <test-method is-config="true" signature="cleanupRecords()[pri:0, instance:com.erp.tests.functional.production.ProductionRawBatchValidationApiTest@25a5c8e]" started-at="2026-10-20T07:05:49 GMT" name="cleanupRecords" finished-at="2026-10-20T07:05:49 GMT" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupRecords -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.production.ProductionRawBatchValidationApiTest@25a5c8e]" started-at="2026-10-20T07:05:49 GMT" name="testTeardown" finished-at="2026-10-20T07:05:49 GMT" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.production.ProductionRawBatchValidationApiTest@25a5c8e]" started-at="2026-10-20T07:05:49 GMT" name="testSetup" finished-at="2026-10-20T07:05:49 GMT" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="conflictingItemRollsBackUnrelatedValidBulkItem()[pri:0, instance:com.erp.tests.functional.production.ProductionRawBatchValidationApiTest@25a5c8e]" started-at="2026-10-20T07:05:49 GMT" name="conflictingItemRollsBackUnrelatedValidBulkItem" finished-at="2026-10-20T07:05:55 GMT" duration-ms="6002" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- conflictingItemRollsBackUnrelatedValidBulkItem -->
+        <test-method is-config="true" signature="cleanupRecords()[pri:0, instance:com.erp.tests.functional.production.ProductionRawBatchValidationApiTest@25a5c8e]" started-at="2026-10-20T07:05:55 GMT" name="cleanupRecords" finished-at="2026-10-20T07:05:55 GMT" duration-ms="377" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupRecords -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.production.ProductionRawBatchValidationApiTest@25a5c8e]" started-at="2026-10-20T07:05:55 GMT" name="testTeardown" finished-at="2026-10-20T07:05:55 GMT" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.production.ProductionRawBatchValidationApiTest@25a5c8e]" started-at="2026-10-20T07:05:55 GMT" name="testSetup" finished-at="2026-10-20T07:05:55 GMT" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="differentFinishedBatchesCanUseDifferentRawBatches()[pri:0, instance:com.erp.tests.functional.production.ProductionRawBatchValidationApiTest@25a5c8e]" started-at="2026-10-20T07:05:55 GMT" name="differentFinishedBatchesCanUseDifferentRawBatches" finished-at="2026-10-20T07:05:57 GMT" duration-ms="1707" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- differentFinishedBatchesCanUseDifferentRawBatches -->
+        <test-method is-config="true" signature="cleanupRecords()[pri:0, instance:com.erp.tests.functional.production.ProductionRawBatchValidationApiTest@25a5c8e]" started-at="2026-10-20T07:05:57 GMT" name="cleanupRecords" finished-at="2026-10-20T07:05:58 GMT" duration-ms="760" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupRecords -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.production.ProductionRawBatchValidationApiTest@25a5c8e]" started-at="2026-10-20T07:05:58 GMT" name="testTeardown" finished-at="2026-10-20T07:05:58 GMT" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.production.ProductionRawBatchValidationApiTest@25a5c8e]" started-at="2026-10-20T07:05:58 GMT" name="testSetup" finished-at="2026-10-20T07:05:58 GMT" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="differentRawBatchIsRejectedAcrossRequests()[pri:0, instance:com.erp.tests.functional.production.ProductionRawBatchValidationApiTest@25a5c8e]" started-at="2026-10-20T07:05:58 GMT" name="differentRawBatchIsRejectedAcrossRequests" finished-at="2026-10-20T07:06:03 GMT" duration-ms="4937" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- differentRawBatchIsRejectedAcrossRequests -->
+        <test-method is-config="true" signature="cleanupRecords()[pri:0, instance:com.erp.tests.functional.production.ProductionRawBatchValidationApiTest@25a5c8e]" started-at="2026-10-20T07:06:03 GMT" name="cleanupRecords" finished-at="2026-10-20T07:06:03 GMT" duration-ms="358" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupRecords -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.production.ProductionRawBatchValidationApiTest@25a5c8e]" started-at="2026-10-20T07:06:03 GMT" name="testTeardown" finished-at="2026-10-20T07:06:03 GMT" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.production.ProductionRawBatchValidationApiTest@25a5c8e]" started-at="2026-10-20T07:06:03 GMT" name="testSetup" finished-at="2026-10-20T07:06:03 GMT" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="editCannotIntroduceAnotherRawBatch()[pri:0, instance:com.erp.tests.functional.production.ProductionRawBatchValidationApiTest@25a5c8e]" started-at="2026-10-20T07:06:03 GMT" name="editCannotIntroduceAnotherRawBatch" finished-at="2026-10-20T07:06:09 GMT" duration-ms="5821" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- editCannotIntroduceAnotherRawBatch -->
+        <test-method is-config="true" signature="cleanupRecords()[pri:0, instance:com.erp.tests.functional.production.ProductionRawBatchValidationApiTest@25a5c8e]" started-at="2026-10-20T07:06:09 GMT" name="cleanupRecords" finished-at="2026-10-20T07:06:10 GMT" duration-ms="738" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupRecords -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.production.ProductionRawBatchValidationApiTest@25a5c8e]" started-at="2026-10-20T07:06:10 GMT" name="testTeardown" finished-at="2026-10-20T07:06:10 GMT" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.production.ProductionRawBatchValidationApiTest@25a5c8e]" started-at="2026-10-20T07:06:10 GMT" name="testSetup" finished-at="2026-10-20T07:06:10 GMT" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="fifoMayCrossRawBatchBoundary()[pri:0, instance:com.erp.tests.functional.production.ProductionRawBatchValidationApiTest@25a5c8e]" started-at="2026-10-20T07:06:10 GMT" name="fifoMayCrossRawBatchBoundary" finished-at="2026-10-20T07:06:11 GMT" duration-ms="1579" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- fifoMayCrossRawBatchBoundary -->
+        <test-method is-config="true" signature="cleanupRecords()[pri:0, instance:com.erp.tests.functional.production.ProductionRawBatchValidationApiTest@25a5c8e]" started-at="2026-10-20T07:06:11 GMT" name="cleanupRecords" finished-at="2026-10-20T07:06:12 GMT" duration-ms="793" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupRecords -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.production.ProductionRawBatchValidationApiTest@25a5c8e]" started-at="2026-10-20T07:06:12 GMT" name="testTeardown" finished-at="2026-10-20T07:06:12 GMT" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.production.ProductionRawBatchValidationApiTest@25a5c8e]" started-at="2026-10-20T07:06:12 GMT" name="testSetup" finished-at="2026-10-20T07:06:12 GMT" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="matchingBulkItemsAreAllowed()[pri:0, instance:com.erp.tests.functional.production.ProductionRawBatchValidationApiTest@25a5c8e]" started-at="2026-10-20T07:06:12 GMT" name="matchingBulkItemsAreAllowed" finished-at="2026-10-20T07:06:17 GMT" duration-ms="4856" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- matchingBulkItemsAreAllowed -->
+        <test-method is-config="true" signature="cleanupRecords()[pri:0, instance:com.erp.tests.functional.production.ProductionRawBatchValidationApiTest@25a5c8e]" started-at="2026-10-20T07:06:17 GMT" name="cleanupRecords" finished-at="2026-10-20T07:06:18 GMT" duration-ms="753" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupRecords -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.production.ProductionRawBatchValidationApiTest@25a5c8e]" started-at="2026-10-20T07:06:18 GMT" name="testTeardown" finished-at="2026-10-20T07:06:18 GMT" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.production.ProductionRawBatchValidationApiTest@25a5c8e]" started-at="2026-10-20T07:06:18 GMT" name="testSetup" finished-at="2026-10-20T07:06:18 GMT" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="missingRawUuidCannotBypassValidation()[pri:0, instance:com.erp.tests.functional.production.ProductionRawBatchValidationApiTest@25a5c8e]" started-at="2026-10-20T07:06:18 GMT" name="missingRawUuidCannotBypassValidation" finished-at="2026-10-20T07:06:23 GMT" duration-ms="5522" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- missingRawUuidCannotBypassValidation -->
+        <test-method is-config="true" signature="cleanupRecords()[pri:0, instance:com.erp.tests.functional.production.ProductionRawBatchValidationApiTest@25a5c8e]" started-at="2026-10-20T07:06:23 GMT" name="cleanupRecords" finished-at="2026-10-20T07:06:24 GMT" duration-ms="367" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupRecords -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.production.ProductionRawBatchValidationApiTest@25a5c8e]" started-at="2026-10-20T07:06:24 GMT" name="testTeardown" finished-at="2026-10-20T07:06:24 GMT" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.production.ProductionRawBatchValidationApiTest@25a5c8e]" started-at="2026-10-20T07:06:24 GMT" name="testSetup" finished-at="2026-10-20T07:06:24 GMT" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="sameRawBatchCanBeUsedAcrossProductionRecords()[pri:0, instance:com.erp.tests.functional.production.ProductionRawBatchValidationApiTest@25a5c8e]" started-at="2026-10-20T07:06:24 GMT" name="sameRawBatchCanBeUsedAcrossProductionRecords" finished-at="2026-10-20T07:06:29 GMT" duration-ms="5235" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- sameRawBatchCanBeUsedAcrossProductionRecords -->
+        <test-method is-config="true" signature="cleanupRecords()[pri:0, instance:com.erp.tests.functional.production.ProductionRawBatchValidationApiTest@25a5c8e]" started-at="2026-10-20T07:06:29 GMT" name="cleanupRecords" finished-at="2026-10-20T07:06:29 GMT" duration-ms="733" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupRecords -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.production.ProductionRawBatchValidationApiTest@25a5c8e]" started-at="2026-10-20T07:06:29 GMT" name="testTeardown" finished-at="2026-10-20T07:06:29 GMT" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.production.ProductionRawBatchValidationApiTest@25a5c8e]" started-at="2026-10-20T07:06:29 GMT" name="testSetup" finished-at="2026-10-20T07:06:29 GMT" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="twoManualResourcesCanEachUseOneBatch()[pri:0, instance:com.erp.tests.functional.production.ProductionRawBatchValidationApiTest@25a5c8e]" started-at="2026-10-20T07:06:29 GMT" name="twoManualResourcesCanEachUseOneBatch" finished-at="2026-10-20T07:06:31 GMT" duration-ms="1993" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- twoManualResourcesCanEachUseOneBatch -->
+        <test-method is-config="true" signature="cleanupRecords()[pri:0, instance:com.erp.tests.functional.production.ProductionRawBatchValidationApiTest@25a5c8e]" started-at="2026-10-20T07:06:31 GMT" name="cleanupRecords" finished-at="2026-10-20T07:06:32 GMT" duration-ms="762" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupRecords -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.production.ProductionRawBatchValidationApiTest@25a5c8e]" started-at="2026-10-20T07:06:32 GMT" name="testTeardown" finished-at="2026-10-20T07:06:32 GMT" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.production.ProductionRawBatchValidationApiTest@25a5c8e]" started-at="2026-10-20T07:06:32 GMT" name="testSetup" finished-at="2026-10-20T07:06:32 GMT" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="unknownOrWrongResourceUuidIsRejectedWithoutEffects()[pri:0, instance:com.erp.tests.functional.production.ProductionRawBatchValidationApiTest@25a5c8e]" started-at="2026-10-20T07:06:32 GMT" name="unknownOrWrongResourceUuidIsRejectedWithoutEffects" finished-at="2026-10-20T07:06:41 GMT" duration-ms="8372" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- unknownOrWrongResourceUuidIsRejectedWithoutEffects -->
+        <test-method is-config="true" signature="cleanupRecords()[pri:0, instance:com.erp.tests.functional.production.ProductionRawBatchValidationApiTest@25a5c8e]" started-at="2026-10-20T07:06:41 GMT" name="cleanupRecords" finished-at="2026-10-20T07:06:41 GMT" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupRecords -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.production.ProductionRawBatchValidationApiTest@25a5c8e]" started-at="2026-10-20T07:06:41 GMT" name="testTeardown" finished-at="2026-10-20T07:06:41 GMT" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="cleanupFixture()[pri:0, instance:com.erp.tests.functional.production.ProductionRawBatchValidationApiTest@25a5c8e]" started-at="2026-10-20T07:06:41 GMT" name="cleanupFixture" finished-at="2026-10-20T07:06:45 GMT" duration-ms="4768" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupFixture -->
+        <test-method is-config="true" signature="classTeardown()[pri:0, instance:com.erp.tests.functional.production.ProductionRawBatchValidationApiTest@25a5c8e]" started-at="2026-10-20T07:06:45 GMT" name="classTeardown" finished-at="2026-10-20T07:06:45 GMT" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- classTeardown -->
+      </class> <!-- com.erp.tests.functional.production.ProductionRawBatchValidationApiTest -->
+    </test> <!-- Production API -->
+    <test started-at="2026-10-20T07:06:45 GMT" name="Production UI" finished-at="2026-10-20T07:07:34 GMT" duration-ms="48166">
+      <class name="com.erp.tests.ui.ProductionUITest">
+        <test-method is-config="true" signature="globalSetup()[pri:0, instance:com.erp.tests.ui.ProductionUITest@1c3d9e28]" started-at="2026-10-20T07:04:55 GMT" name="globalSetup" finished-at="2026-10-20T07:05:03 GMT" duration-ms="7867" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- globalSetup -->
+        <test-method is-config="true" signature="globalTeardown()[pri:0, instance:com.erp.tests.ui.ProductionUITest@1c3d9e28]" started-at="2026-10-20T07:07:34 GMT" name="globalTeardown" finished-at="2026-10-20T07:07:34 GMT" duration-ms="184" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- globalTeardown -->
+      </class> <!-- com.erp.tests.ui.ProductionUITest -->
+      <class name="com.erp.tests.ui.ProductionRawBatchValidationUiTest">
+        <test-method is-config="true" signature="baseTestClassSetup()[pri:0, instance:com.erp.tests.ui.ProductionRawBatchValidationUiTest@46d148bd]" started-at="2026-10-20T07:06:45 GMT" name="baseTestClassSetup" finished-at="2026-10-20T07:06:55 GMT" duration-ms="9666" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- baseTestClassSetup -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.ProductionRawBatchValidationUiTest@46d148bd]" started-at="2026-10-20T07:06:55 GMT" name="testSetup" finished-at="2026-10-20T07:06:55 GMT" duration-ms="70" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="conflictingRawBatchIsRejectedWithoutChangingData()[pri:0, instance:com.erp.tests.ui.ProductionRawBatchValidationUiTest@46d148bd]" started-at="2026-10-20T07:06:55 GMT" name="conflictingRawBatchIsRejectedWithoutChangingData" finished-at="2026-10-20T07:07:06 GMT" duration-ms="10482" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- conflictingRawBatchIsRejectedWithoutChangingData -->
+        <test-method is-config="true" signature="cleanupRecords()[pri:0, instance:com.erp.tests.ui.ProductionRawBatchValidationUiTest@46d148bd]" started-at="2026-10-20T07:07:06 GMT" name="cleanupRecords" finished-at="2026-10-20T07:07:07 GMT" duration-ms="387" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupRecords -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.ProductionRawBatchValidationUiTest@46d148bd]" started-at="2026-10-20T07:07:07 GMT" name="uiTestTeardown" finished-at="2026-10-20T07:07:07 GMT" duration-ms="15" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.ProductionRawBatchValidationUiTest@46d148bd]" started-at="2026-10-20T07:07:07 GMT" name="testTeardown" finished-at="2026-10-20T07:07:07 GMT" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.ProductionRawBatchValidationUiTest@46d148bd]" started-at="2026-10-20T07:07:07 GMT" name="testSetup" finished-at="2026-10-20T07:07:07 GMT" duration-ms="216" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="existingFinishedBatchAllowsItsOriginalRawBatch()[pri:0, instance:com.erp.tests.ui.ProductionRawBatchValidationUiTest@46d148bd]" started-at="2026-10-20T07:07:07 GMT" name="existingFinishedBatchAllowsItsOriginalRawBatch" finished-at="2026-10-20T07:07:13 GMT" duration-ms="5938" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- existingFinishedBatchAllowsItsOriginalRawBatch -->
+        <test-method is-config="true" signature="cleanupRecords()[pri:0, instance:com.erp.tests.ui.ProductionRawBatchValidationUiTest@46d148bd]" started-at="2026-10-20T07:07:13 GMT" name="cleanupRecords" finished-at="2026-10-20T07:07:14 GMT" duration-ms="797" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupRecords -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.ProductionRawBatchValidationUiTest@46d148bd]" started-at="2026-10-20T07:07:14 GMT" name="uiTestTeardown" finished-at="2026-10-20T07:07:14 GMT" duration-ms="4" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.ProductionRawBatchValidationUiTest@46d148bd]" started-at="2026-10-20T07:07:14 GMT" name="testTeardown" finished-at="2026-10-20T07:07:14 GMT" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.ProductionRawBatchValidationUiTest@46d148bd]" started-at="2026-10-20T07:07:14 GMT" name="testSetup" finished-at="2026-10-20T07:07:14 GMT" duration-ms="60" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="newFinishedBatchCanUseDifferentRawBatchAfterExistingBatchLookup()[pri:0, instance:com.erp.tests.ui.ProductionRawBatchValidationUiTest@46d148bd]" started-at="2026-10-20T07:07:14 GMT" name="newFinishedBatchCanUseDifferentRawBatchAfterExistingBatchLookup" finished-at="2026-10-20T07:07:20 GMT" duration-ms="6603" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- newFinishedBatchCanUseDifferentRawBatchAfterExistingBatchLookup -->
+        <test-method is-config="true" signature="cleanupRecords()[pri:0, instance:com.erp.tests.ui.ProductionRawBatchValidationUiTest@46d148bd]" started-at="2026-10-20T07:07:21 GMT" name="cleanupRecords" finished-at="2026-10-20T07:07:21 GMT" duration-ms="806" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupRecords -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.ProductionRawBatchValidationUiTest@46d148bd]" started-at="2026-10-20T07:07:21 GMT" name="uiTestTeardown" finished-at="2026-10-20T07:07:21 GMT" duration-ms="5" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.ProductionRawBatchValidationUiTest@46d148bd]" started-at="2026-10-20T07:07:21 GMT" name="testTeardown" finished-at="2026-10-20T07:07:21 GMT" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.ProductionRawBatchValidationUiTest@46d148bd]" started-at="2026-10-20T07:07:21 GMT" name="testSetup" finished-at="2026-10-20T07:07:21 GMT" duration-ms="46" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="newFinishedBatchRequiresRawSelectionAndSavesSelectedBatch()[pri:0, instance:com.erp.tests.ui.ProductionRawBatchValidationUiTest@46d148bd]" started-at="2026-10-20T07:07:21 GMT" name="newFinishedBatchRequiresRawSelectionAndSavesSelectedBatch" finished-at="2026-10-20T07:07:26 GMT" duration-ms="4996" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- newFinishedBatchRequiresRawSelectionAndSavesSelectedBatch -->
+        <test-method is-config="true" signature="cleanupRecords()[pri:0, instance:com.erp.tests.ui.ProductionRawBatchValidationUiTest@46d148bd]" started-at="2026-10-20T07:07:27 GMT" name="cleanupRecords" finished-at="2026-10-20T07:07:27 GMT" duration-ms="467" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupRecords -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.ProductionRawBatchValidationUiTest@46d148bd]" started-at="2026-10-20T07:07:27 GMT" name="uiTestTeardown" finished-at="2026-10-20T07:07:27 GMT" duration-ms="5" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.ProductionRawBatchValidationUiTest@46d148bd]" started-at="2026-10-20T07:07:27 GMT" name="testTeardown" finished-at="2026-10-20T07:07:27 GMT" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="cleanupFixture()[pri:0, instance:com.erp.tests.ui.ProductionRawBatchValidationUiTest@46d148bd]" started-at="2026-10-20T07:07:27 GMT" name="cleanupFixture" finished-at="2026-10-20T07:07:34 GMT" duration-ms="6589" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupFixture -->
+        <test-method is-config="true" signature="classTeardown()[pri:0, instance:com.erp.tests.ui.ProductionRawBatchValidationUiTest@46d148bd]" started-at="2026-10-20T07:07:34 GMT" name="classTeardown" finished-at="2026-10-20T07:07:34 GMT" duration-ms="5" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- classTeardown -->
+      </class> <!-- com.erp.tests.ui.ProductionRawBatchValidationUiTest -->
+    </test> <!-- Production UI -->
+  </suite> <!-- Production Test Suite -->
+</testng-results>

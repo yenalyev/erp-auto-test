@@ -128,7 +128,9 @@ public class InventoryConcurrentIssueUiTest extends BaseUITest {
         assertThat(processes.resultCellText(fixture.process.getId()))
                 .contains(fixture.edited.getName(), sameResource ? "+9" : "+5")
                 .doesNotContain(fixture.partial.getName(), fixture.exhausted.getName());
-        assertThat(processes.completionCellText(fixture.process.getId())).contains(comment);
+        var completionComment = processes.openHistory(fixture.process.getId())
+                .locator("[data-type='COMPLETED']").getByTestId("inventory-process-details-history-comment");
+        com.microsoft.playwright.assertions.PlaywrightAssertions.assertThat(completionComment).hasText(comment);
         processes.attachScreenshot("Concurrent inventory — closed record has only intentional delta");
         page.reload();
         assertThat(new InventoryProcessesPage(page).waitForLoaded().showClosed()

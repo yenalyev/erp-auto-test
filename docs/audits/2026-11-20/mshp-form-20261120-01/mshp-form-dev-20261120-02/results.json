@@ -1,0 +1,617 @@
+{
+  "runDirectory": "C:\\Users\\gigam\\IdeaProjects\\erp-auto-test\\target\\mshp-form-dev-20261120-02",
+  "executionCounts": {
+    "PASS": 24,
+    "FAIL": 2
+  },
+  "caseCounts": {
+    "PASS": 14,
+    "FAIL": 2
+  },
+  "invocations": [
+    {
+      "className": "com.erp.tests.ui.LowValueWriteOffEditTest",
+      "method": "batchTrackedUiAcceptsValidEdit",
+      "status": "PASS",
+      "durationMs": 7938,
+      "executedAt": "2026-11-20T16:56:44 EET",
+      "errorMessage": null,
+      "parameters": [],
+      "testCaseId": "TC-MSHP-UI-012"
+    },
+    {
+      "className": "com.erp.tests.ui.LowValueWriteOffEditTest",
+      "method": "fifoApiAcceptsValidEdit",
+      "status": "PASS",
+      "durationMs": 3535,
+      "executedAt": "2026-11-20T16:56:53 EET",
+      "errorMessage": null,
+      "parameters": [
+        "\n                4\n              "
+      ],
+      "testCaseId": "TC-MSHP-API-010"
+    },
+    {
+      "className": "com.erp.tests.ui.LowValueWriteOffEditTest",
+      "method": "fifoApiAcceptsValidEdit",
+      "status": "PASS",
+      "durationMs": 3411,
+      "executedAt": "2026-11-20T16:56:57 EET",
+      "errorMessage": null,
+      "parameters": [
+        "\n                6\n              "
+      ],
+      "testCaseId": "TC-MSHP-API-010"
+    },
+    {
+      "className": "com.erp.tests.ui.LowValueWriteOffEditTest",
+      "method": "fifoApiAcceptsValidEdit",
+      "status": "PASS",
+      "durationMs": 3444,
+      "executedAt": "2026-11-20T16:57:01 EET",
+      "errorMessage": null,
+      "parameters": [
+        "\n                10\n              "
+      ],
+      "testCaseId": "TC-MSHP-API-010"
+    },
+    {
+      "className": "com.erp.tests.ui.LowValueWriteOffEditTest",
+      "method": "fifoUiAcceptsValidEdit",
+      "status": "PASS",
+      "durationMs": 7394,
+      "executedAt": "2026-11-20T16:57:04 EET",
+      "errorMessage": null,
+      "parameters": [
+        "\n                4\n              "
+      ],
+      "testCaseId": "TC-MSHP-UI-011"
+    },
+    {
+      "className": "com.erp.tests.ui.LowValueWriteOffEditTest",
+      "method": "fifoUiAcceptsValidEdit",
+      "status": "PASS",
+      "durationMs": 7642,
+      "executedAt": "2026-11-20T16:57:12 EET",
+      "errorMessage": null,
+      "parameters": [
+        "\n                6\n              "
+      ],
+      "testCaseId": "TC-MSHP-UI-011"
+    },
+    {
+      "className": "com.erp.tests.ui.LowValueWriteOffEditTest",
+      "method": "fifoUiAcceptsValidEdit",
+      "status": "PASS",
+      "durationMs": 7744,
+      "executedAt": "2026-11-20T16:57:20 EET",
+      "errorMessage": null,
+      "parameters": [
+        "\n                10\n              "
+      ],
+      "testCaseId": "TC-MSHP-UI-011"
+    },
+    {
+      "className": "com.erp.tests.ui.LowValueWriteOffTest",
+      "method": "multiResourceWriteOffDebitsExactAmounts",
+      "status": "PASS",
+      "durationMs": 3614,
+      "executedAt": "2026-11-20T16:55:03 EET",
+      "errorMessage": null,
+      "parameters": [],
+      "testCaseId": "TC-MSHP-API-003"
+    },
+    {
+      "className": "com.erp.tests.ui.LowValueWriteOffTest",
+      "method": "explicitBatchWriteOffAndCancellation",
+      "status": "PASS",
+      "durationMs": 1965,
+      "executedAt": "2026-11-20T16:55:07 EET",
+      "errorMessage": null,
+      "parameters": [],
+      "testCaseId": "TC-MSHP-API-005"
+    },
+    {
+      "className": "com.erp.tests.ui.LowValueWriteOffTest",
+      "method": "sameDayEditAndLocationIsolation",
+      "status": "PASS",
+      "durationMs": 3503,
+      "executedAt": "2026-11-20T16:55:09 EET",
+      "errorMessage": null,
+      "parameters": [],
+      "testCaseId": "TC-MSHP-API-009"
+    },
+    {
+      "className": "com.erp.tests.ui.LowValueWriteOffTest",
+      "method": "journalRbac",
+      "status": "PASS",
+      "durationMs": 7846,
+      "executedAt": "2026-11-20T16:55:13 EET",
+      "errorMessage": null,
+      "parameters": [],
+      "testCaseId": "TC-MSHP-API-008"
+    },
+    {
+      "className": "com.erp.tests.ui.LowValueWriteOffTest",
+      "method": "inventoryButtonAndFormValidation",
+      "status": "FAIL",
+      "durationMs": 9530,
+      "executedAt": "2026-11-20T16:55:21 EET",
+      "errorMessage": "Locator expected to be enabled\nCall log:\n  - Locator.expect with timeout 5000ms\n  - waiting for locator(\"internal:attr=[data-testid=\\\"low-value-write-off-submit\\\"]\")\n    9 × locator resolved to <button disabled type=\"submit\" data-slot=\"button\" data-size=\"default\" data-variant=\"default\" data-testid=\"low-value-write-off-submit\" class=\"cursor-pointer focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive dark:aria-invalid:border-destructive/50 rounded-[5px] border border-transparent bg-clip-padding text-sm font-medium focus-visible:ring-[3px] aria-invalid:ring-[3px] [&_svg:not([class*='size-'])]…>Підтвердити</button>\n      - unexpected value \"disabled\"",
+      "parameters": [],
+      "testCaseId": "TC-MSHP-UI-005"
+    },
+    {
+      "className": "com.erp.tests.ui.LowValueWriteOffTest",
+      "method": "createWriteOffThroughUi",
+      "status": "FAIL",
+      "durationMs": 33020,
+      "executedAt": "2026-11-20T16:55:31 EET",
+      "errorMessage": "Error {\n  message='Timeout 30000ms exceeded.\n  name='TimeoutError\n  stack='TimeoutError: Timeout 30000ms exceeded.\n    at ProgressController.run (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-8797084644444786424\\package\\lib\\server\\progress.js:75:26)\n    at Frame.fill (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-8797084644444786424\\package\\lib\\server\\frames.js:1071:23)\n    at FrameDispatcher.fill (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-8797084644444786424\\package\\lib\\server\\dispatchers\\frameDispatcher.js:171:30)\n    at FrameDispatcher._handleCommand (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-8797084644444786424\\package\\lib\\server\\dispatchers\\dispatcher.js:94:40)\n    at DispatcherConnection.dispatch (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-8797084644444786424\\package\\lib\\server\\dispatchers\\dispatcher.js:361:39)\n}\nCall log:\n-   - waiting for locator(\"internal:attr=[data-testid=\\\"low-value-write-off-description\\\"]\")",
+      "parameters": [],
+      "testCaseId": "TC-MSHP-UI-007"
+    },
+    {
+      "className": "com.erp.tests.ui.LowValueWriteOffFormChangesTest",
+      "method": "missingReasonIsRejectedAtomically",
+      "status": "PASS",
+      "durationMs": 8292,
+      "executedAt": "2026-11-20T16:52:58 EET",
+      "errorMessage": null,
+      "parameters": [
+        "\n                omitted\n              "
+      ],
+      "testCaseId": "TC-MSHP-FORM-API-001"
+    },
+    {
+      "className": "com.erp.tests.ui.LowValueWriteOffFormChangesTest",
+      "method": "missingReasonIsRejectedAtomically",
+      "status": "PASS",
+      "durationMs": 3965,
+      "executedAt": "2026-11-20T16:53:07 EET",
+      "errorMessage": null,
+      "parameters": [
+        "\n                empty\n              "
+      ],
+      "testCaseId": "TC-MSHP-FORM-API-001"
+    },
+    {
+      "className": "com.erp.tests.ui.LowValueWriteOffFormChangesTest",
+      "method": "missingReasonIsRejectedAtomically",
+      "status": "PASS",
+      "durationMs": 3633,
+      "executedAt": "2026-11-20T16:53:12 EET",
+      "errorMessage": null,
+      "parameters": [
+        "\n                spaces\n              "
+      ],
+      "testCaseId": "TC-MSHP-FORM-API-001"
+    },
+    {
+      "className": "com.erp.tests.ui.LowValueWriteOffFormChangesTest",
+      "method": "reasonIsRequired",
+      "status": "PASS",
+      "durationMs": 8980,
+      "executedAt": "2026-11-20T16:53:16 EET",
+      "errorMessage": null,
+      "parameters": [
+        "\n                false\n              "
+      ],
+      "testCaseId": "TC-MSHP-FORM-UI-002"
+    },
+    {
+      "className": "com.erp.tests.ui.LowValueWriteOffFormChangesTest",
+      "method": "reasonIsRequired",
+      "status": "PASS",
+      "durationMs": 8295,
+      "executedAt": "2026-11-20T16:53:25 EET",
+      "errorMessage": null,
+      "parameters": [
+        "\n                true\n              "
+      ],
+      "testCaseId": "TC-MSHP-FORM-UI-002"
+    },
+    {
+      "className": "com.erp.tests.ui.LowValueWriteOffFormChangesTest",
+      "method": "reasonAndNotesPersistThroughUi",
+      "status": "PASS",
+      "durationMs": 9207,
+      "executedAt": "2026-11-20T16:53:34 EET",
+      "errorMessage": null,
+      "parameters": [],
+      "testCaseId": "TC-MSHP-FORM-UI-004"
+    },
+    {
+      "className": "com.erp.tests.ui.LowValueWriteOffFormChangesTest",
+      "method": "removedPartyFieldsAreAbsent",
+      "status": "PASS",
+      "durationMs": 2389,
+      "executedAt": "2026-11-20T16:53:43 EET",
+      "errorMessage": null,
+      "parameters": [
+        "\n                false\n              "
+      ],
+      "testCaseId": "TC-MSHP-FORM-UI-001"
+    },
+    {
+      "className": "com.erp.tests.ui.LowValueWriteOffFormChangesTest",
+      "method": "removedPartyFieldsAreAbsent",
+      "status": "PASS",
+      "durationMs": 3244,
+      "executedAt": "2026-11-20T16:53:46 EET",
+      "errorMessage": null,
+      "parameters": [
+        "\n                true\n              "
+      ],
+      "testCaseId": "TC-MSHP-FORM-UI-001"
+    },
+    {
+      "className": "com.erp.tests.ui.LowValueWriteOffFormChangesTest",
+      "method": "concurrentMissingReasonsCannotDebitStock",
+      "status": "PASS",
+      "durationMs": 5235,
+      "executedAt": "2026-11-20T16:53:50 EET",
+      "errorMessage": null,
+      "parameters": [],
+      "testCaseId": "TC-MSHP-FORM-API-002"
+    },
+    {
+      "className": "com.erp.tests.ui.LowValueWriteOffFormChangesTest",
+      "method": "concurrentValidReasonsPreserveBalances",
+      "status": "PASS",
+      "durationMs": 7036,
+      "executedAt": "2026-11-20T16:53:56 EET",
+      "errorMessage": null,
+      "parameters": [
+        "\n                true\n              "
+      ],
+      "testCaseId": "TC-MSHP-FORM-API-003"
+    },
+    {
+      "className": "com.erp.tests.ui.LowValueWriteOffFormChangesTest",
+      "method": "concurrentValidReasonsPreserveBalances",
+      "status": "PASS",
+      "durationMs": 4500,
+      "executedAt": "2026-11-20T16:54:03 EET",
+      "errorMessage": null,
+      "parameters": [
+        "\n                false\n              "
+      ],
+      "testCaseId": "TC-MSHP-FORM-API-003"
+    },
+    {
+      "className": "com.erp.tests.ui.LowValueWriteOffFormChangesTest",
+      "method": "notesLabelReplacesComment",
+      "status": "PASS",
+      "durationMs": 3221,
+      "executedAt": "2026-11-20T16:54:08 EET",
+      "errorMessage": null,
+      "parameters": [
+        "\n                false\n              "
+      ],
+      "testCaseId": "TC-MSHP-FORM-UI-003"
+    },
+    {
+      "className": "com.erp.tests.ui.LowValueWriteOffFormChangesTest",
+      "method": "notesLabelReplacesComment",
+      "status": "PASS",
+      "durationMs": 3504,
+      "executedAt": "2026-11-20T16:54:12 EET",
+      "errorMessage": null,
+      "parameters": [
+        "\n                true\n              "
+      ],
+      "testCaseId": "TC-MSHP-FORM-UI-003"
+    }
+  ],
+  "cases": [
+    {
+      "testCaseId": "TC-MSHP-API-003",
+      "status": "PASS",
+      "durationMs": 3614,
+      "executedAt": "2026-11-20T16:55:03",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-MSHP-API-005",
+      "status": "PASS",
+      "durationMs": 1965,
+      "executedAt": "2026-11-20T16:55:07",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-MSHP-API-008",
+      "status": "PASS",
+      "durationMs": 7846,
+      "executedAt": "2026-11-20T16:55:13",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-MSHP-API-009",
+      "status": "PASS",
+      "durationMs": 3503,
+      "executedAt": "2026-11-20T16:55:09",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-MSHP-API-010",
+      "status": "PASS",
+      "durationMs": 10390,
+      "executedAt": "2026-11-20T16:56:53",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-MSHP-FORM-API-001",
+      "status": "PASS",
+      "durationMs": 15890,
+      "executedAt": "2026-11-20T16:52:58",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-MSHP-FORM-API-002",
+      "status": "PASS",
+      "durationMs": 5235,
+      "executedAt": "2026-11-20T16:53:50",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-MSHP-FORM-API-003",
+      "status": "PASS",
+      "durationMs": 11536,
+      "executedAt": "2026-11-20T16:53:56",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-MSHP-FORM-UI-001",
+      "status": "PASS",
+      "durationMs": 5633,
+      "executedAt": "2026-11-20T16:53:43",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-MSHP-FORM-UI-002",
+      "status": "PASS",
+      "durationMs": 17275,
+      "executedAt": "2026-11-20T16:53:16",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-MSHP-FORM-UI-003",
+      "status": "PASS",
+      "durationMs": 6725,
+      "executedAt": "2026-11-20T16:54:08",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-MSHP-FORM-UI-004",
+      "status": "PASS",
+      "durationMs": 9207,
+      "executedAt": "2026-11-20T16:53:34",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-MSHP-UI-005",
+      "status": "FAIL",
+      "durationMs": 9530,
+      "executedAt": "2026-11-20T16:55:21",
+      "errorMessage": "Locator expected to be enabled\nCall log:\n  - Locator.expect with timeout 5000ms\n  - waiting for locator(\"internal:attr=[data-testid=\\\"low-value-write-off-submit\\\"]\")\n    9 × locator resolved to <button disabled type=\"submit\" data-slot=\"button\" data-size=\"default\" data-variant=\"default\" data-testid=\"low-value-write-off-submit\" class=\"cursor-pointer focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive dark:aria-invalid:border-destructive/50 rounded-[5px] border border-transparent bg-clip-padding text-sm font-medium focus-visible:ring-[3px] aria-invalid:ring-[3px] [&_svg:not([class*='size-'])]…>Підтвердити</button>\n      - unexpected value \"disabled\""
+    },
+    {
+      "testCaseId": "TC-MSHP-UI-007",
+      "status": "FAIL",
+      "durationMs": 33020,
+      "executedAt": "2026-11-20T16:55:31",
+      "errorMessage": "Error {\n  message='Timeout 30000ms exceeded.\n  name='TimeoutError\n  stack='TimeoutError: Timeout 30000ms exceeded.\n    at ProgressController.run (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-8797084644444786424\\package\\lib\\server\\progress.js:75:26)\n    at Frame.fill (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-8797084644444786424\\package\\lib\\server\\frames.js:1071:23)\n    at FrameDispatcher.fill (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-8797084644444786424\\package\\lib\\server\\dispatchers\\frameDispatcher.js:171:30)\n    at FrameDispatcher._handleCommand (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-8797084644444786424\\package\\lib\\server\\dispatchers\\dispatcher.js:94:40)\n    at DispatcherConnection.dispatch (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-8797084644444786424\\package\\lib\\server\\dispatchers\\dispatcher.js:361:39)\n}\nCall log:\n-   - waiting for locator(\"internal:attr=[data-testid=\\\"low-value-write-off-description\\\"]\")"
+    },
+    {
+      "testCaseId": "TC-MSHP-UI-011",
+      "status": "PASS",
+      "durationMs": 22780,
+      "executedAt": "2026-11-20T16:57:04",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-MSHP-UI-012",
+      "status": "PASS",
+      "durationMs": 7938,
+      "executedAt": "2026-11-20T16:56:44",
+      "errorMessage": null
+    }
+  ],
+  "configurationFailures": [],
+  "cleanup": [
+    {
+      "className": "com.erp.tests.ui.LowValueWriteOffEditTest",
+      "method": "cleanupEditData",
+      "status": "PASS",
+      "durationMs": 17902,
+      "executedAt": "2026-11-20T16:57:28 EET",
+      "errorMessage": null,
+      "parameters": []
+    },
+    {
+      "className": "com.erp.tests.ui.LowValueWriteOffTest",
+      "method": "cleanup",
+      "status": "PASS",
+      "durationMs": 26591,
+      "executedAt": "2026-11-20T16:56:04 EET",
+      "errorMessage": null,
+      "parameters": []
+    },
+    {
+      "className": "com.erp.tests.ui.LowValueWriteOffFormChangesTest",
+      "method": "cleanupFormChanges",
+      "status": "PASS",
+      "durationMs": 19429,
+      "executedAt": "2026-11-20T16:54:15 EET",
+      "errorMessage": null,
+      "parameters": []
+    }
+  ],
+  "screenshots": [
+    {
+      "name": "TC-MSHP-UI-012 - final state",
+      "file": "c2896325-4b9d-47e7-bb87-e81f82d94307-attachment.png"
+    },
+    {
+      "name": "TC-MSHP-API-010 - final state",
+      "file": "03405ee5-2b5c-46e6-bcf9-23872d080053-attachment.png"
+    },
+    {
+      "name": "TC-MSHP-UI-007 - failure",
+      "file": "48d80dda-6e33-4181-9918-68901a0484f0-attachment.png"
+    },
+    {
+      "name": "TC-MSHP-UI-011 — FIFO 10 із доступних 10",
+      "file": "b2807f8d-ae2a-4498-b084-e76925318ce4-attachment.png"
+    },
+    {
+      "name": "TC-MSHP-UI-011 - final state",
+      "file": "fd6e34c6-7a24-4a72-ac23-5fa235e65e8b-attachment.png"
+    },
+    {
+      "name": "TC-MSHP-UI-005 - failure",
+      "file": "3dd61013-d7a5-413c-aebe-67d0390e2cee-attachment.png"
+    },
+    {
+      "name": "TC-MSHP-API-003 - final state",
+      "file": "daa4d217-3733-4b46-a784-b7d7dcea73f5-attachment.png"
+    },
+    {
+      "name": "TC-MSHP-FORM-API-003 - final state",
+      "file": "aa2712a0-ce99-4749-b7fd-bc4612f440fd-attachment.png"
+    },
+    {
+      "name": "TC-MSHP-FORM-UI-003 — edit notes label",
+      "file": "9f6c1a11-9fb1-4bdb-ac13-26b9314bd7d4-attachment.png"
+    },
+    {
+      "name": "TC-MSHP-FORM-UI-003 - final state",
+      "file": "003ac563-f534-46df-8a80-f07c341afda9-attachment.png"
+    },
+    {
+      "name": "TC-MSHP-FORM-UI-002 — create reason control",
+      "file": "8de93b05-9ceb-44e5-b7df-5427a83d3931-attachment.png"
+    },
+    {
+      "name": "TC-MSHP-FORM-UI-002 — blank reason validation",
+      "file": "a289367d-97aa-43f7-b767-aa4c9616c4d5-attachment.png"
+    },
+    {
+      "name": "TC-MSHP-FORM-UI-002 — blank reason validation",
+      "file": "c86ebb7a-1cf0-422c-b9a7-97711269d266-attachment.png"
+    },
+    {
+      "name": "TC-MSHP-FORM-UI-002 - final state",
+      "file": "74363c92-e121-4972-826e-d0211b83dcdd-attachment.png"
+    },
+    {
+      "name": "TC-MSHP-FORM-API-002 - final state",
+      "file": "0776fd53-6c3b-4542-b7a2-c47792190a84-attachment.png"
+    },
+    {
+      "name": "TC-MSHP-FORM-API-003 - final state",
+      "file": "2c9df782-3ea6-4505-9beb-cc61a5edc555-attachment.png"
+    },
+    {
+      "name": "TC-MSHP-API-010 - final state",
+      "file": "4956c99a-6733-4c47-84a5-d8dc4607cde3-attachment.png"
+    },
+    {
+      "name": "TC-MSHP-API-009 - final state",
+      "file": "566d5727-e816-47d3-923d-6294b8539c24-attachment.png"
+    },
+    {
+      "name": "TC-MSHP-API-008 - final state",
+      "file": "2d860bd5-6ff9-4be8-bc1e-2c9033a22800-attachment.png"
+    },
+    {
+      "name": "TC-MSHP-FORM-API-001 - final state",
+      "file": "490bedc1-642b-4d02-993f-5a7ac868fbe3-attachment.png"
+    },
+    {
+      "name": "TC-MSHP-UI-011 — FIFO 4 із доступних 10",
+      "file": "81e95d75-661f-48f9-935b-ff1a7d3114f5-attachment.png"
+    },
+    {
+      "name": "TC-MSHP-UI-011 - final state",
+      "file": "ac5dccd3-899b-40ab-9396-56df1439fb4d-attachment.png"
+    },
+    {
+      "name": "TC-MSHP-UI-011 — FIFO 6 із доступних 10",
+      "file": "5d77fcb3-3607-4e7b-8089-3c386a5c1fad-attachment.png"
+    },
+    {
+      "name": "TC-MSHP-UI-011 - final state",
+      "file": "5aa5061b-10a0-45c4-8482-de5886f10c45-attachment.png"
+    },
+    {
+      "name": "TC-MSHP-FORM-UI-001 — edit party fields",
+      "file": "2aa9ea59-7430-4f4c-8b62-0b376256c9d8-attachment.png"
+    },
+    {
+      "name": "TC-MSHP-FORM-UI-001 - final state",
+      "file": "4c17aada-81d8-4a4e-abfb-8ac7d503b8c8-attachment.png"
+    },
+    {
+      "name": "TC-MSHP-FORM-API-001 - final state",
+      "file": "f29eac38-bc67-426c-b998-a991abb1dc81-attachment.png"
+    },
+    {
+      "name": "TC-MSHP-FORM-UI-001 — create party fields",
+      "file": "3a15e704-8c0c-42e5-9674-f18281552ac0-attachment.png"
+    },
+    {
+      "name": "TC-MSHP-FORM-UI-001 - final state",
+      "file": "a6b99578-6674-4b5a-bbc9-39308d48adf1-attachment.png"
+    },
+    {
+      "name": "TC-MSHP-FORM-API-001 - final state",
+      "file": "19237026-0908-47f5-95c1-f8880c7d1cb9-attachment.png"
+    },
+    {
+      "name": "TC-MSHP-FORM-UI-002 — edit reason control",
+      "file": "c59b9592-312c-49ff-b717-d009283daa3e-attachment.png"
+    },
+    {
+      "name": "TC-MSHP-FORM-UI-002 — blank reason validation",
+      "file": "895f416e-3e2f-4ef1-8fd0-833819e908ad-attachment.png"
+    },
+    {
+      "name": "TC-MSHP-FORM-UI-002 — blank reason validation",
+      "file": "eb1741d3-d040-4e80-b677-b96cf05b6de7-attachment.png"
+    },
+    {
+      "name": "TC-MSHP-FORM-UI-002 - final state",
+      "file": "b04c4280-4c4c-4690-b25e-d89a10324efa-attachment.png"
+    },
+    {
+      "name": "TC-MSHP-API-010 - final state",
+      "file": "8994476e-c51e-4326-9d1a-19b8351b8764-attachment.png"
+    },
+    {
+      "name": "TC-MSHP-API-005 - final state",
+      "file": "c145687a-6bc9-4935-97f8-a9d204d994ce-attachment.png"
+    },
+    {
+      "name": "TC-MSHP-FORM-UI-003 — create notes label",
+      "file": "ffa89d19-7f7b-4b65-92c9-dc1689fb41da-attachment.png"
+    },
+    {
+      "name": "TC-MSHP-FORM-UI-003 - final state",
+      "file": "9f08a7b1-38b0-40cb-86da-441479c62d36-attachment.png"
+    },
+    {
+      "name": "TC-MSHP-FORM-UI-004 — reason and notes filled",
+      "file": "0b1150ca-1847-4702-ad49-bb1380c3aed9-attachment.png"
+    },
+    {
+      "name": "TC-MSHP-FORM-UI-004 — metadata edit",
+      "file": "06fde577-de75-4897-8517-c830fb5f1a3f-attachment.png"
+    },
+    {
+      "name": "TC-MSHP-FORM-UI-004 - final state",
+      "file": "bcffb160-b22c-441b-b585-b186ab3bdbda-attachment.png"
+    }
+  ]
+}

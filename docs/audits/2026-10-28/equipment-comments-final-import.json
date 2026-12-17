@@ -1,0 +1,65 @@
+{
+  "projectId": 1,
+  "remoteRunId": "equipment-comments-20261028-final",
+  "environment": "dev",
+  "suite": "equipment-comments-ui-retest",
+  "runName": "Обладнання: коментарі — final — 28.10.2026",
+  "results": [
+    {
+      "testCaseId": "TC-EQC-UI-004",
+      "status": "FAIL",
+      "durationMs": 10952,
+      "executedAt": "2026-10-28T17:14:51",
+      "errorMessage": "[]: Expecting any element of:\n  [EquipmentHistoryResponse(dateTime=2026-10-28T15:15:00.369Z, equipment=SimpleEntityResponse(id=2489, name=eqcomment-2d19ff04 assignment, notes=null), storage=SimpleEntityResponse(id=6034, name=eqcomment-2d19ff04-source-loc_1793200488497_T3, notes=null), operation=RETURNED, message=Основний засіб eqcomment-2d19ff04 assignment інв.номер INV-c13a577b-9ffc-47a6-bf48-d6bfe04242c9 повернуто, invoiceNumber=null, invoiceDownloadUrl=null, comment=null),\n    EquipmentHistoryResponse(dateTime=2026-10-28T15:14:59.230Z, equipment=SimpleEntityResponse(id=2489, name=eqcomment-2d19ff04 assignment, notes=null), storage=SimpleEntityResponse(id=6034, name=eqcomment-2d19ff04-source-loc_1793200488497_T3, notes=null), operation=ASSIGNED, message=Основний засіб eqcomment-2d19ff04 assignment інв.номер INV-c13a577b-9ffc-47a6-bf48-d6bfe04242c9 закріплено за eqcomment-2d19ff04-employee, invoiceNumber=null, invoiceDownloadUrl=null, comment=null),\n    EquipmentHistoryResponse(dateTime=2026-10-28T15:14:51.768Z, equipment=SimpleEntityResponse(id=2489, name=eqcomment-2d19ff04 assignment, notes=null), storage=SimpleEntityResponse(id=6034, name=eqcomment-2d19ff04-source-loc_1793200488497_T3, notes=null), operation=ADDED, message=Додано основний засіб eqcomment-2d19ff04 assignment, інв.номер INV-c13a577b-9ffc-47a6-bf48-d6bfe04242c9, invoiceNumber=null, invoiceDownloadUrl=null, comment"
+    },
+    {
+      "testCaseId": "TC-EQC-UI-003",
+      "status": "FAIL",
+      "durationMs": 49939,
+      "executedAt": "2026-10-28T17:16:19",
+      "errorMessage": "['\\n                Зняти зі списання\\n              ', '\\n                RETIRED\\n              ']: Expecting any element of:\n  []\nto satisfy the given assertions requirements but none did:"
+    },
+    {
+      "testCaseId": "TC-EQC-UI-005",
+      "status": "FAIL",
+      "durationMs": 12847,
+      "executedAt": "2026-10-28T17:16:49",
+      "errorMessage": "[]: Expecting any element of:\n  [EquipmentHistoryResponse(dateTime=2026-10-28T15:17:01.579Z, equipment=SimpleEntityResponse(id=2501, name=eqcomment-92a2ce2f ui-receipt-16813cc0-7bd2-4d0b-bca7-cee9eab5179a, notes=null), storage=SimpleEntityResponse(id=6056, name=eqcomment-92a2ce2f-source-loc_1793200607576_T3, notes=null), operation=ADDED, message=Додано основний засіб eqcomment-92a2ce2f ui-receipt-16813cc0-7bd2-4d0b-bca7-cee9eab5179a, інв.номер EQ-2026-1612, invoiceNumber=null, invoiceDownloadUrl=null, comment=null)]\nto satisfy the given assertions requirements but none did:\n\nEquipmentHistoryResponse(dateTime=2026-10-28T15:17:01.579Z, equipment=SimpleEntityResponse(id=2501, name=eqcomment-92a2ce2f ui-receipt-16813cc0-7bd2-4d0b-bca7-cee9eab5179a, notes=null), storage=SimpleEntityResponse(id=6056, name=eqcomment-92a2ce2f-source-loc_1793200607576_T3, notes=null), operation=ADDED, message=Додано основний засіб eqcomment-92a2ce2f ui-receipt-16813cc0-7bd2-4d0b-bca7-cee9eab5179a, інв.номер EQ-2026-1612, invoiceNumber=null, invoiceDownloadUrl=null, comment=null)\nerror: org.opentest4j.AssertionFailedError: \nexpected: \"eqcomment-92a2ce2f Отримано без пошкоджень\"\n but was: null\nat com.erp.tests.ui.EquipmentCommentUiTest.lambda$receiptOffersOptionalComment$2(EquipmentCommentUiTest.java:167)\nat com.erp.tests.ui.EquipmentCommentUiTest.receiptOffersOptionalComment(EquipmentCommentUiTest.java:166)\n"
+    },
+    {
+      "testCaseId": "TC-EQC-UI-007",
+      "status": "FAIL",
+      "durationMs": 38879,
+      "executedAt": "2026-10-28T17:17:16",
+      "errorMessage": "[]: Error {\n  message='Timeout 30000ms exceeded.\n  name='TimeoutError\n  stack='TimeoutError: Timeout 30000ms exceeded.\n    at ProgressController.run (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-2224137263385034875\\package\\lib\\server\\progress.js:75:26)\n    at Frame.click (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-2224137263385034875\\package\\lib\\server\\frames.js:1021:23)\n    at FrameDispatcher.click (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-2224137263385034875\\package\\lib\\server\\dispatchers\\frameDispatcher.js:159:30)\n    at FrameDispatcher._handleCommand (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-2224137263385034875\\package\\lib\\server\\dispatchers\\dispatcher.js:94:40)\n    at DispatcherConnection.dispatch (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-2224137263385034875\\package\\lib\\server\\dispatchers\\dispatcher.js:361:39)\n}\nCall log:\n-   - waiting for locator(\"label\").filter(new Locator.FilterOptions().setHasText(\"Обладнання\")).locator(\"xpath=following::button[1]\").first()"
+    },
+    {
+      "testCaseId": "TC-EQC-UI-006",
+      "status": "PASS",
+      "durationMs": 8959,
+      "executedAt": "2026-10-28T17:18:09",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-EQC-UI-002",
+      "status": "PASS",
+      "durationMs": 9945,
+      "executedAt": "2026-10-28T17:18:31",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-EQC-UI-001",
+      "status": "FAIL",
+      "durationMs": 6595,
+      "executedAt": "2026-10-28T17:18:52",
+      "errorMessage": "[]: Multiple Failures (1 failure)\n-- failure 1 --\nexpected: \"Причина списання\"\n but was: \"Вкажіть причину\"\nat EquipmentCommentUiTest.writeOffRequiresReasonAndCanBeCancelled(EquipmentCommentUiTest.java:38)"
+    },
+    {
+      "testCaseId": "TC-EQC-API-006",
+      "status": "PASS",
+      "durationMs": 2691,
+      "executedAt": "2026-10-28T17:14:23",
+      "errorMessage": null
+    }
+  ]
+}

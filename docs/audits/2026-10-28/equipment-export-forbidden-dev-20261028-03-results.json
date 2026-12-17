@@ -1,0 +1,315 @@
+{
+  "featureId": "REQ-OPER-HIST-TABS",
+  "runDirectory": "target\\equipment-export-forbidden-dev-20261028-03",
+  "counts": {
+    "PASS": 9,
+    "FAIL": 0,
+    "SKIPPED": 0
+  },
+  "results": [
+    {
+      "testCaseId": "TC-HIST-TABS-UI-009",
+      "status": "PASS",
+      "durationMs": 23049,
+      "executedAt": "2026-10-28T14:32:58",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-HIST-TABS-UI-011",
+      "status": "PASS",
+      "durationMs": 16366,
+      "executedAt": "2026-10-28T14:33:21",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-HIST-TABS-UI-021",
+      "status": "PASS",
+      "durationMs": 43785,
+      "executedAt": "2026-10-28T14:33:38",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-HIST-TABS-UI-023",
+      "status": "PASS",
+      "durationMs": 27754,
+      "executedAt": "2026-10-28T14:34:23",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-HIST-TABS-UI-024",
+      "status": "PASS",
+      "durationMs": 24953,
+      "executedAt": "2026-10-28T14:34:51",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-HIST-TABS-UI-025",
+      "status": "PASS",
+      "durationMs": 21683,
+      "executedAt": "2026-10-28T14:35:16",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-HIST-TABS-UI-026",
+      "status": "PASS",
+      "durationMs": 17518,
+      "executedAt": "2026-10-28T14:35:38",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-HIST-TABS-UI-027",
+      "status": "PASS",
+      "durationMs": 50498,
+      "executedAt": "2026-10-28T14:35:56",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-HIST-TABS-UI-028",
+      "status": "PASS",
+      "durationMs": 65079,
+      "executedAt": "2026-10-28T14:36:47",
+      "errorMessage": null
+    }
+  ],
+  "configurationFailures": [],
+  "cleanupRecovery": null,
+  "screenshots": [
+    {
+      "test": "[TC-HIST-TABS-UI-009] resourceReaderCannotAccessEquipmentOrForeignResources",
+      "name": "TC-HIST-TABS-UI-009 — initial workspace/session",
+      "path": "C:\\Users\\gigam\\IdeaProjects\\erp-auto-test\\docs\\audits\\2026-10-28\\equipment-export-forbidden-dev-20261028-03-evidence\\c0061b48-7434-4f5d-96d2-d7a9d807b84d-attachment.png"
+    },
+    {
+      "test": "[TC-HIST-TABS-UI-009] resourceReaderCannotAccessEquipmentOrForeignResources",
+      "name": "TC-HIST-TABS-UI-009 — resource reader, no equipment",
+      "path": "C:\\Users\\gigam\\IdeaProjects\\erp-auto-test\\docs\\audits\\2026-10-28\\equipment-export-forbidden-dev-20261028-03-evidence\\efbcacc4-6c69-4e11-a511-ec4125bc67c1-attachment.png"
+    },
+    {
+      "test": "[TC-HIST-TABS-UI-009] resourceReaderCannotAccessEquipmentOrForeignResources",
+      "name": "TC-HIST-TABS-UI-009 - final state",
+      "path": "C:\\Users\\gigam\\IdeaProjects\\erp-auto-test\\docs\\audits\\2026-10-28\\equipment-export-forbidden-dev-20261028-03-evidence\\5b193c24-1bb2-421f-8598-c95aca086c6f-attachment.png"
+    },
+    {
+      "test": "[TC-HIST-TABS-UI-021] parentLocationExcelExportDoesNotLeakUngrantedChildren",
+      "name": "TC-HIST-TABS-UI-021 — initial workspace/session",
+      "path": "C:\\Users\\gigam\\IdeaProjects\\erp-auto-test\\docs\\audits\\2026-10-28\\equipment-export-forbidden-dev-20261028-03-evidence\\624c0244-cb31-4bd3-84fd-f77f15d39c7f-attachment.png"
+    },
+    {
+      "test": "[TC-HIST-TABS-UI-021] parentLocationExcelExportDoesNotLeakUngrantedChildren",
+      "name": "TC-HIST-TABS-UI-021 — LOCATION parent export downloaded",
+      "path": "C:\\Users\\gigam\\IdeaProjects\\erp-auto-test\\docs\\audits\\2026-10-28\\equipment-export-forbidden-dev-20261028-03-evidence\\1897adc6-aa66-450e-8613-851149e59a07-attachment.png"
+    },
+    {
+      "test": "[TC-HIST-TABS-UI-021] parentLocationExcelExportDoesNotLeakUngrantedChildren",
+      "name": "TC-HIST-TABS-UI-021 - final state",
+      "path": "C:\\Users\\gigam\\IdeaProjects\\erp-auto-test\\docs\\audits\\2026-10-28\\equipment-export-forbidden-dev-20261028-03-evidence\\cae35420-62fd-410a-854e-013e80b0955b-attachment.png"
+    },
+    {
+      "test": "[TC-HIST-TABS-UI-026] equipmentExcelShowsLoadingAndGenerationError",
+      "name": "TC-HIST-TABS-UI-026 — initial workspace/session",
+      "path": "C:\\Users\\gigam\\IdeaProjects\\erp-auto-test\\docs\\audits\\2026-10-28\\equipment-export-forbidden-dev-20261028-03-evidence\\e565fcf2-24df-45aa-b615-ba5d6bba4194-attachment.png"
+    },
+    {
+      "test": "[TC-HIST-TABS-UI-026] equipmentExcelShowsLoadingAndGenerationError",
+      "name": "TC-HIST-TABS-UI-026 — export before generation",
+      "path": "C:\\Users\\gigam\\IdeaProjects\\erp-auto-test\\docs\\audits\\2026-10-28\\equipment-export-forbidden-dev-20261028-03-evidence\\914754eb-5c60-4019-ac31-c48cdd8d02eb-attachment.png"
+    },
+    {
+      "test": "[TC-HIST-TABS-UI-026] equipmentExcelShowsLoadingAndGenerationError",
+      "name": "TC-HIST-TABS-UI-026 — generation pending, duplicate click disabled",
+      "path": "C:\\Users\\gigam\\IdeaProjects\\erp-auto-test\\docs\\audits\\2026-10-28\\equipment-export-forbidden-dev-20261028-03-evidence\\a549240e-9643-4dad-91e5-2799557de70b-attachment.png"
+    },
+    {
+      "test": "[TC-HIST-TABS-UI-026] equipmentExcelShowsLoadingAndGenerationError",
+      "name": "TC-HIST-TABS-UI-026 — export error visible, button restored",
+      "path": "C:\\Users\\gigam\\IdeaProjects\\erp-auto-test\\docs\\audits\\2026-10-28\\equipment-export-forbidden-dev-20261028-03-evidence\\ffbbf857-eb8e-463b-a7cb-81442f4acfb2-attachment.png"
+    },
+    {
+      "test": "[TC-HIST-TABS-UI-026] equipmentExcelShowsLoadingAndGenerationError",
+      "name": "TC-HIST-TABS-UI-026 - final state",
+      "path": "C:\\Users\\gigam\\IdeaProjects\\erp-auto-test\\docs\\audits\\2026-10-28\\equipment-export-forbidden-dev-20261028-03-evidence\\d2ea1457-98a7-4e6f-838f-eb9c2baf0b9d-attachment.png"
+    },
+    {
+      "test": "[TC-HIST-TABS-UI-025] emptyEquipmentPeriodDownloadsHeadersOnly",
+      "name": "TC-HIST-TABS-UI-025 — initial workspace/session",
+      "path": "C:\\Users\\gigam\\IdeaProjects\\erp-auto-test\\docs\\audits\\2026-10-28\\equipment-export-forbidden-dev-20261028-03-evidence\\037cecf7-9f9f-456b-9524-6f9165e45d90-attachment.png"
+    },
+    {
+      "test": "[TC-HIST-TABS-UI-025] emptyEquipmentPeriodDownloadsHeadersOnly",
+      "name": "TC-HIST-TABS-UI-025 — empty period equipment export",
+      "path": "C:\\Users\\gigam\\IdeaProjects\\erp-auto-test\\docs\\audits\\2026-10-28\\equipment-export-forbidden-dev-20261028-03-evidence\\c03b7496-1df5-4a65-a92a-c3dbb75d6aed-attachment.png"
+    },
+    {
+      "test": "[TC-HIST-TABS-UI-025] emptyEquipmentPeriodDownloadsHeadersOnly",
+      "name": "TC-HIST-TABS-UI-025 - final state",
+      "path": "C:\\Users\\gigam\\IdeaProjects\\erp-auto-test\\docs\\audits\\2026-10-28\\equipment-export-forbidden-dev-20261028-03-evidence\\40f3cf00-29d0-447e-8446-3dfe3c8b9901-attachment.png"
+    },
+    {
+      "test": "[TC-HIST-TABS-UI-011] directHistoryLinkDoesNotBypassMissingPermissions",
+      "name": "TC-HIST-TABS-UI-011 — initial workspace/session",
+      "path": "C:\\Users\\gigam\\IdeaProjects\\erp-auto-test\\docs\\audits\\2026-10-28\\equipment-export-forbidden-dev-20261028-03-evidence\\24135915-5954-471c-8390-8d78fa444e06-attachment.png"
+    },
+    {
+      "test": "[TC-HIST-TABS-UI-011] directHistoryLinkDoesNotBypassMissingPermissions",
+      "name": "TC-HIST-TABS-UI-011 — direct URL without read grants",
+      "path": "C:\\Users\\gigam\\IdeaProjects\\erp-auto-test\\docs\\audits\\2026-10-28\\equipment-export-forbidden-dev-20261028-03-evidence\\835c5e37-8cec-4da2-b02e-79e09386cdbc-attachment.png"
+    },
+    {
+      "test": "[TC-HIST-TABS-UI-011] directHistoryLinkDoesNotBypassMissingPermissions",
+      "name": "TC-HIST-TABS-UI-011 - final state",
+      "path": "C:\\Users\\gigam\\IdeaProjects\\erp-auto-test\\docs\\audits\\2026-10-28\\equipment-export-forbidden-dev-20261028-03-evidence\\7e5e6a4e-149f-4e9e-8147-63be76e9b48a-attachment.png"
+    },
+    {
+      "test": "[TC-HIST-TABS-UI-027] equipmentExportEnforcesPermissionsAndRequestedLocations",
+      "name": "TC-HIST-TABS-UI-027 — initial workspace/session",
+      "path": "C:\\Users\\gigam\\IdeaProjects\\erp-auto-test\\docs\\audits\\2026-10-28\\equipment-export-forbidden-dev-20261028-03-evidence\\53cf54cb-4904-41f2-8d85-78b69d6dc99a-attachment.png"
+    },
+    {
+      "test": "[TC-HIST-TABS-UI-027] equipmentExportEnforcesPermissionsAndRequestedLocations",
+      "name": "TC-HIST-TABS-UI-027 — resource-only actor cannot export equipment",
+      "path": "C:\\Users\\gigam\\IdeaProjects\\erp-auto-test\\docs\\audits\\2026-10-28\\equipment-export-forbidden-dev-20261028-03-evidence\\94f40cda-9675-495b-8c37-041308c910fb-attachment.png"
+    },
+    {
+      "test": "[TC-HIST-TABS-UI-027] equipmentExportEnforcesPermissionsAndRequestedLocations",
+      "name": "TC-HIST-TABS-UI-027 — initial workspace/session",
+      "path": "C:\\Users\\gigam\\IdeaProjects\\erp-auto-test\\docs\\audits\\2026-10-28\\equipment-export-forbidden-dev-20261028-03-evidence\\6d89fab2-5f62-4543-996a-a923ad81d4c5-attachment.png"
+    },
+    {
+      "test": "[TC-HIST-TABS-UI-027] equipmentExportEnforcesPermissionsAndRequestedLocations",
+      "name": "TC-HIST-TABS-UI-027 — missing history route permission",
+      "path": "C:\\Users\\gigam\\IdeaProjects\\erp-auto-test\\docs\\audits\\2026-10-28\\equipment-export-forbidden-dev-20261028-03-evidence\\ec03962d-561e-4900-9724-02153e635204-attachment.png"
+    },
+    {
+      "test": "[TC-HIST-TABS-UI-027] equipmentExportEnforcesPermissionsAndRequestedLocations",
+      "name": "TC-HIST-TABS-UI-027 - final state",
+      "path": "C:\\Users\\gigam\\IdeaProjects\\erp-auto-test\\docs\\audits\\2026-10-28\\equipment-export-forbidden-dev-20261028-03-evidence\\85101c40-03cf-4365-889f-3c97363b27be-attachment.png"
+    },
+    {
+      "test": "[TC-HIST-TABS-UI-024] parentLocationEquipmentExcelContainsOnlyParent",
+      "name": "TC-HIST-TABS-UI-024 — initial workspace/session",
+      "path": "C:\\Users\\gigam\\IdeaProjects\\erp-auto-test\\docs\\audits\\2026-10-28\\equipment-export-forbidden-dev-20261028-03-evidence\\6ddc2eab-3d91-4bb0-ac50-129ec8a1112e-attachment.png"
+    },
+    {
+      "test": "[TC-HIST-TABS-UI-024] parentLocationEquipmentExcelContainsOnlyParent",
+      "name": "TC-HIST-TABS-UI-024 — LOCATION P excludes A/B/D/C",
+      "path": "C:\\Users\\gigam\\IdeaProjects\\erp-auto-test\\docs\\audits\\2026-10-28\\equipment-export-forbidden-dev-20261028-03-evidence\\c2e8dd5b-82d9-41ff-b6db-b1d8cbcf815b-attachment.png"
+    },
+    {
+      "test": "[TC-HIST-TABS-UI-024] parentLocationEquipmentExcelContainsOnlyParent",
+      "name": "TC-HIST-TABS-UI-024 - final state",
+      "path": "C:\\Users\\gigam\\IdeaProjects\\erp-auto-test\\docs\\audits\\2026-10-28\\equipment-export-forbidden-dev-20261028-03-evidence\\57a9d0f6-52f0-4a6b-8321-72bfb00d2799-attachment.png"
+    },
+    {
+      "test": "[TC-HIST-TABS-UI-023] parentSubtreeEquipmentScopeAndExportAvailability",
+      "name": "TC-HIST-TABS-UI-023 — initial workspace/session",
+      "path": "C:\\Users\\gigam\\IdeaProjects\\erp-auto-test\\docs\\audits\\2026-10-28\\equipment-export-forbidden-dev-20261028-03-evidence\\8da084ab-8624-4a1c-9736-38cd6e2f6f30-attachment.png"
+    },
+    {
+      "test": "[TC-HIST-TABS-UI-023] parentSubtreeEquipmentScopeAndExportAvailability",
+      "name": "TC-HIST-TABS-UI-023 — SUBTREE equipment table includes P+A+B+D",
+      "path": "C:\\Users\\gigam\\IdeaProjects\\erp-auto-test\\docs\\audits\\2026-10-28\\equipment-export-forbidden-dev-20261028-03-evidence\\148b3dd1-e59b-4161-848a-90920026f971-attachment.png"
+    },
+    {
+      "test": "[TC-HIST-TABS-UI-023] parentSubtreeEquipmentScopeAndExportAvailability",
+      "name": "TC-HIST-TABS-UI-023 — separate resource Excel control downloaded",
+      "path": "C:\\Users\\gigam\\IdeaProjects\\erp-auto-test\\docs\\audits\\2026-10-28\\equipment-export-forbidden-dev-20261028-03-evidence\\2b96dd46-e55b-4bdc-811b-fb446351b181-attachment.png"
+    },
+    {
+      "test": "[TC-HIST-TABS-UI-023] parentSubtreeEquipmentScopeAndExportAvailability",
+      "name": "TC-HIST-TABS-UI-023 — Equipment Excel must be available for P+A+B+D",
+      "path": "C:\\Users\\gigam\\IdeaProjects\\erp-auto-test\\docs\\audits\\2026-10-28\\equipment-export-forbidden-dev-20261028-03-evidence\\a9fb1c5e-8111-4cdd-a5b4-7030d83f4d52-attachment.png"
+    },
+    {
+      "test": "[TC-HIST-TABS-UI-023] parentSubtreeEquipmentScopeAndExportAvailability",
+      "name": "TC-HIST-TABS-UI-023 - final state",
+      "path": "C:\\Users\\gigam\\IdeaProjects\\erp-auto-test\\docs\\audits\\2026-10-28\\equipment-export-forbidden-dev-20261028-03-evidence\\fdfae88c-e264-4c75-b803-ed7f9deb2004-attachment.png"
+    },
+    {
+      "test": "[TC-HIST-TABS-UI-028] equipmentExportUsesHistoricalOperationLocation",
+      "name": "TC-HIST-TABS-UI-028 — initial workspace/session",
+      "path": "C:\\Users\\gigam\\IdeaProjects\\erp-auto-test\\docs\\audits\\2026-10-28\\equipment-export-forbidden-dev-20261028-03-evidence\\9ce543de-77e9-4292-8309-f5916169d0c5-attachment.png"
+    },
+    {
+      "test": "[TC-HIST-TABS-UI-028] equipmentExportUsesHistoricalOperationLocation",
+      "name": "TC-HIST-TABS-UI-028 — historical scope after opposite-direction moves",
+      "path": "C:\\Users\\gigam\\IdeaProjects\\erp-auto-test\\docs\\audits\\2026-10-28\\equipment-export-forbidden-dev-20261028-03-evidence\\d3269246-be2c-4620-b3e8-0558ecb27201-attachment.png"
+    },
+    {
+      "test": "[TC-HIST-TABS-UI-028] equipmentExportUsesHistoricalOperationLocation",
+      "name": "TC-HIST-TABS-UI-028 - final state",
+      "path": "C:\\Users\\gigam\\IdeaProjects\\erp-auto-test\\docs\\audits\\2026-10-28\\equipment-export-forbidden-dev-20261028-03-evidence\\8e46e8ee-015e-46fb-86bb-74f3f0d0d70b-attachment.png"
+    }
+  ],
+  "tcmImport": {
+    "projectId": 1,
+    "remoteRunId": "equipment-export-forbidden-dev-20261028-03",
+    "environment": "dev",
+    "runName": "Історія операцій — таби — dev",
+    "suite": "operation-history-equipment-export",
+    "results": [
+      {
+        "testCaseId": "TC-HIST-TABS-UI-009",
+        "status": "PASS",
+        "durationMs": 23049,
+        "executedAt": "2026-10-28T14:32:58",
+        "errorMessage": null
+      },
+      {
+        "testCaseId": "TC-HIST-TABS-UI-011",
+        "status": "PASS",
+        "durationMs": 16366,
+        "executedAt": "2026-10-28T14:33:21",
+        "errorMessage": null
+      },
+      {
+        "testCaseId": "TC-HIST-TABS-UI-021",
+        "status": "PASS",
+        "durationMs": 43785,
+        "executedAt": "2026-10-28T14:33:38",
+        "errorMessage": null
+      },
+      {
+        "testCaseId": "TC-HIST-TABS-UI-023",
+        "status": "PASS",
+        "durationMs": 27754,
+        "executedAt": "2026-10-28T14:34:23",
+        "errorMessage": null
+      },
+      {
+        "testCaseId": "TC-HIST-TABS-UI-024",
+        "status": "PASS",
+        "durationMs": 24953,
+        "executedAt": "2026-10-28T14:34:51",
+        "errorMessage": null
+      },
+      {
+        "testCaseId": "TC-HIST-TABS-UI-025",
+        "status": "PASS",
+        "durationMs": 21683,
+        "executedAt": "2026-10-28T14:35:16",
+        "errorMessage": null
+      },
+      {
+        "testCaseId": "TC-HIST-TABS-UI-026",
+        "status": "PASS",
+        "durationMs": 17518,
+        "executedAt": "2026-10-28T14:35:38",
+        "errorMessage": null
+      },
+      {
+        "testCaseId": "TC-HIST-TABS-UI-027",
+        "status": "PASS",
+        "durationMs": 50498,
+        "executedAt": "2026-10-28T14:35:56",
+        "errorMessage": null
+      },
+      {
+        "testCaseId": "TC-HIST-TABS-UI-028",
+        "status": "PASS",
+        "durationMs": 65079,
+        "executedAt": "2026-10-28T14:36:47",
+        "errorMessage": null
+      }
+    ]
+  }
+}

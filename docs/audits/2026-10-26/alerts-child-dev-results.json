@@ -1,0 +1,325 @@
+{
+  "environment": "dev",
+  "verifiedAtUtc": "2026-10-26T10:02:23.646230+00:00",
+  "result": "PASS",
+  "targetedFinalRun": {
+    "total": 4,
+    "passed": 4,
+    "failed": 0,
+    "skipped": 0
+  },
+  "latestUniqueMatrix": {
+    "total": 10,
+    "passed": 10,
+    "failed": 0,
+    "skipped": 0
+  },
+  "checks": [
+    "Child ID matches alerts URL, page heading, resource and threshold",
+    "UI save sends child storageId and stores threshold 12.5",
+    "Threshold 12.5 persists after reopening the child page",
+    "Parent UNIT alert remains unchanged at 37.5",
+    "Parent and child resources do not leak between alerts pages"
+  ],
+  "navigation": "Inventory opened with child storageId, followed by direct /alerts/{childId}; Configure alerts button was absent for the temporary UNIT_KOMIRNIK actors.",
+  "testRepair": "First expanded run had two test-only failures: BigDecimal 37.5 vs 37.50000. Numeric comparison was corrected; targeted rerun passed.",
+  "tests": [
+    {
+      "testCaseId": "TC-ALERT-004",
+      "method": "com.erp.tests.functional.alert.AlertStorageTypeApiTest.alertPersistsForEveryInventoryStorageType",
+      "storageType": "UNIT",
+      "status": "PASS",
+      "durationMs": 14348,
+      "artifacts": []
+    },
+    {
+      "testCaseId": "TC-ALERT-004",
+      "method": "com.erp.tests.functional.alert.AlertStorageTypeApiTest.alertPersistsForEveryInventoryStorageType",
+      "storageType": "PRODUCTION",
+      "status": "PASS",
+      "durationMs": 14450,
+      "artifacts": []
+    },
+    {
+      "testCaseId": "TC-UI-ALERT-003",
+      "method": "com.erp.tests.ui.AlertStorageTypeUiTest.alertsPageShowsThresholdForEveryStorageType",
+      "storageType": "UNIT",
+      "status": "PASS",
+      "durationMs": 28439,
+      "artifacts": []
+    },
+    {
+      "testCaseId": "TC-UI-ALERT-003",
+      "method": "com.erp.tests.ui.AlertStorageTypeUiTest.alertsPageShowsThresholdForEveryStorageType",
+      "storageType": "STORAGE",
+      "status": "PASS",
+      "durationMs": 26030,
+      "artifacts": []
+    },
+    {
+      "testCaseId": "TC-UI-ALERT-003",
+      "method": "com.erp.tests.ui.AlertStorageTypeUiTest.alertsPageShowsThresholdForEveryStorageType",
+      "storageType": "PRODUCTION",
+      "status": "PASS",
+      "durationMs": 27702,
+      "artifacts": []
+    },
+    {
+      "testCaseId": "TC-ALERT-004",
+      "method": "com.erp.tests.functional.alert.AlertStorageTypeApiTest.alertPersistsForEveryInventoryStorageType",
+      "storageType": "STORAGE",
+      "status": "PASS",
+      "durationMs": 16150,
+      "artifacts": []
+    },
+    {
+      "testCaseId": "TC-UI-ALERT-003",
+      "method": "com.erp.tests.ui.AlertStorageTypeUiTest.alertsPageShowsThresholdForEveryStorageType",
+      "storageType": "CREW",
+      "status": "PASS",
+      "durationMs": 30819,
+      "artifacts": [
+        "docs/audits/2026-10-26/alerts-child-dev-evidence/crew-save-request.json",
+        "docs/audits/2026-10-26/alerts-child-dev-evidence/crew-child.png",
+        "docs/audits/2026-10-26/alerts-child-dev-evidence/crew-parent.png"
+      ]
+    },
+    {
+      "testCaseId": "TC-ALERT-004",
+      "method": "com.erp.tests.functional.alert.AlertStorageTypeApiTest.alertPersistsForEveryInventoryStorageType",
+      "storageType": "FLY_POINT",
+      "status": "PASS",
+      "durationMs": 11013,
+      "artifacts": []
+    },
+    {
+      "testCaseId": "TC-ALERT-004",
+      "method": "com.erp.tests.functional.alert.AlertStorageTypeApiTest.alertPersistsForEveryInventoryStorageType",
+      "storageType": "CREW",
+      "status": "PASS",
+      "durationMs": 13860,
+      "artifacts": []
+    },
+    {
+      "testCaseId": "TC-UI-ALERT-003",
+      "method": "com.erp.tests.ui.AlertStorageTypeUiTest.alertsPageShowsThresholdForEveryStorageType",
+      "storageType": "FLY_POINT",
+      "status": "PASS",
+      "durationMs": 31350,
+      "artifacts": [
+        "docs/audits/2026-10-26/alerts-child-dev-evidence/fly_point-save-request.json",
+        "docs/audits/2026-10-26/alerts-child-dev-evidence/fly_point-child.png",
+        "docs/audits/2026-10-26/alerts-child-dev-evidence/fly_point-parent.png"
+      ]
+    }
+  ],
+  "cleanup": {
+    "verifiedArchivedStorages": [
+      {
+        "id": 5007,
+        "prefix": "alrt_1793008080348_T1-st--loc_1793008080348_T1"
+      },
+      {
+        "id": 5008,
+        "prefix": "alrt_1793008104548_T1-st--loc_1793008104549_T1"
+      },
+      {
+        "id": 5011,
+        "prefix": "alrt_1793008146996_T1-st-u--loc_1793008146996_T1"
+      },
+      {
+        "id": 5012,
+        "prefix": "alrt_1793008146996_T1-st-fp--loc_1793008147485_T1"
+      },
+      {
+        "id": 5015,
+        "prefix": "alrt_1793008205402_T1-st--loc_1793008205403_T1"
+      },
+      {
+        "id": 5020,
+        "prefix": "alrt_1793008356633_T1-st-u--loc_1793008356633_T1"
+      },
+      {
+        "id": 5021,
+        "prefix": "alrt_1793008356633_T1-st-fp--loc_1793008357073_T1"
+      },
+      {
+        "id": 5013,
+        "prefix": "alrt_1793008170252_T1-st--loc_1793008170253_T1"
+      },
+      {
+        "id": 5017,
+        "prefix": "alrt_1793008242716_T1-st--loc_1793008242716_T1"
+      },
+      {
+        "id": 5009,
+        "prefix": "alrt_1793008126734_T1-st-u--loc_1793008126735_T1"
+      },
+      {
+        "id": 5010,
+        "prefix": "alrt_1793008126734_T1-st-c--loc_1793008127058_T1"
+      },
+      {
+        "id": 5006,
+        "prefix": "alrt_1793008053902_T1-st--loc_1793008053908_T1"
+      },
+      {
+        "id": 5018,
+        "prefix": "alrt_1793008282934_T1-st-u--loc_1793008282934_T1"
+      },
+      {
+        "id": 5019,
+        "prefix": "alrt_1793008282934_T1-st-c--loc_1793008283409_T1"
+      },
+      {
+        "id": 5026,
+        "prefix": "alrt_1793008610556_T1-st-u--loc_1793008610556_T1"
+      },
+      {
+        "id": 5027,
+        "prefix": "alrt_1793008610556_T1-st-c--loc_1793008611032_T1"
+      },
+      {
+        "id": 5024,
+        "prefix": "alrt_1793008587773_T1-st-u--loc_1793008587774_T1"
+      },
+      {
+        "id": 5025,
+        "prefix": "alrt_1793008587773_T1-st-fp--loc_1793008588169_T1"
+      },
+      {
+        "id": 5022,
+        "prefix": "alrt_1793008566433_T1-st-u--loc_1793008566442_T1"
+      },
+      {
+        "id": 5023,
+        "prefix": "alrt_1793008566433_T1-st-c--loc_1793008567217_T1"
+      },
+      {
+        "id": 5028,
+        "prefix": "alrt_1793008652034_T1-st-u--loc_1793008652034_T1"
+      },
+      {
+        "id": 5029,
+        "prefix": "alrt_1793008652034_T1-st-fp--loc_1793008652376_T1"
+      }
+    ],
+    "environment": "dev",
+    "result": "SUCCESS",
+    "resources": [
+      {
+        "resourceId": 5621,
+        "active": false
+      },
+      {
+        "resourceId": 5622,
+        "active": false
+      },
+      {
+        "resourceId": 5623,
+        "active": false
+      },
+      {
+        "resourceId": 5624,
+        "active": false
+      },
+      {
+        "resourceId": 5627,
+        "active": false
+      },
+      {
+        "resourceId": 5628,
+        "active": false
+      },
+      {
+        "resourceId": 5631,
+        "active": false
+      },
+      {
+        "resourceId": 5632,
+        "active": false
+      },
+      {
+        "resourceId": 5637,
+        "active": false
+      },
+      {
+        "resourceId": 5638,
+        "active": false
+      },
+      {
+        "resourceId": 5629,
+        "active": false
+      },
+      {
+        "resourceId": 5630,
+        "active": false
+      },
+      {
+        "resourceId": 5633,
+        "active": false
+      },
+      {
+        "resourceId": 5634,
+        "active": false
+      },
+      {
+        "resourceId": 5625,
+        "active": false
+      },
+      {
+        "resourceId": 5626,
+        "active": false
+      },
+      {
+        "resourceId": 5619,
+        "active": false
+      },
+      {
+        "resourceId": 5620,
+        "active": false
+      },
+      {
+        "resourceId": 5635,
+        "active": false
+      },
+      {
+        "resourceId": 5636,
+        "active": false
+      },
+      {
+        "resourceId": 5643,
+        "active": false
+      },
+      {
+        "resourceId": 5644,
+        "active": false
+      },
+      {
+        "resourceId": 5641,
+        "active": false
+      },
+      {
+        "resourceId": 5642,
+        "active": false
+      },
+      {
+        "resourceId": 5639,
+        "active": false
+      },
+      {
+        "resourceId": 5640,
+        "active": false
+      },
+      {
+        "resourceId": 5645,
+        "active": false
+      },
+      {
+        "resourceId": 5646,
+        "active": false
+      }
+    ]
+  },
+  "rerunCommand": "mvn test -Denv=dev -Dsuite=alerts-child-locations -Duse.database=false -Dssh.enabled=false -Dframework.browser.channel=chrome"
+}

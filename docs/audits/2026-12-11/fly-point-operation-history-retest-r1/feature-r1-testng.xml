@@ -1,0 +1,573 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testng-results ignored="0" total="14" passed="9" failed="5" skipped="0">
+  <reporter-output>
+  </reporter-output>
+  <suite started-at="2026-12-11T11:16:39 EET" name="Fly Point Operation History" finished-at="2026-12-11T11:20:45 EET" duration-ms="245848">
+    <groups>
+    </groups>
+    <test started-at="2026-12-11T11:16:39 EET" name="Fly point history API" finished-at="2026-12-11T11:18:52 EET" duration-ms="132803">
+      <class name="com.erp.tests.functional.storage.FlyPointOperationHistoryApiTest">
+        <test-method is-config="true" signature="baseTestClassSetup()[pri:0, instance:com.erp.tests.functional.storage.FlyPointOperationHistoryApiTest@4ef4f627]" started-at="2026-12-11T11:16:39 EET" name="baseTestClassSetup" finished-at="2026-12-11T11:16:55 EET" duration-ms="15428" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- baseTestClassSetup -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.storage.FlyPointOperationHistoryApiTest@4ef4f627]" started-at="2026-12-11T11:16:55 EET" name="testSetup" finished-at="2026-12-11T11:16:55 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="backdatedIssueRecalculatesLaterBalancesAndPreservesRecipientStock()[pri:0, instance:com.erp.tests.functional.storage.FlyPointOperationHistoryApiTest@4ef4f627]" started-at="2026-12-11T11:16:55 EET" name="backdatedIssueRecalculatesLaterBalancesAndPreservesRecipientStock" finished-at="2026-12-11T11:17:09 EET" duration-ms="14146" status="FAIL">
+          <exception class="org.assertj.core.error.AssertJMultipleFailuresError">
+            <message>
+              <![CDATA[
+Multiple Failures (2 failures)
+-- failure 1 --
+expected: 13
+ but was: 17.00000
+at FlyPointOperationHistoryApiTest.assertOperationSequence(FlyPointOperationHistoryApiTest.java:564)
+-- failure 2 --
+expected: 13
+ but was: 17.00000
+at FlyPointOperationHistoryApiTest.assertOperationSequence(FlyPointOperationHistoryApiTest.java:564)]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[org.assertj.core.error.AssertJMultipleFailuresError: 
+Multiple Failures (2 failures)
+-- failure 1 --
+expected: 13
+ but was: 17.00000
+at FlyPointOperationHistoryApiTest.assertOperationSequence(FlyPointOperationHistoryApiTest.java:564)
+-- failure 2 --
+expected: 13
+ but was: 17.00000
+at FlyPointOperationHistoryApiTest.assertOperationSequence(FlyPointOperationHistoryApiTest.java:564)
+at com.erp.tests.functional.storage.FlyPointOperationHistoryApiTest.backdatedIssueRecalculatesLaterBalancesAndPreservesRecipientStock(FlyPointOperationHistoryApiTest.java:207)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:686)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
+at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
+at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:992)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)
+at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)
+at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+at org.testng.TestRunner.privateRun(TestRunner.java:739)
+at org.testng.TestRunner.run(TestRunner.java:614)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+at org.testng.TestNG.runSuites(TestNG.java:1112)
+at org.testng.TestNG.run(TestNG.java:1079)
+at org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:308)
+at org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:71)
+at org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:113)
+at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+]]>
+            </full-stacktrace>
+          </exception> <!-- org.assertj.core.error.AssertJMultipleFailuresError -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- backdatedIssueRecalculatesLaterBalancesAndPreservesRecipientStock -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.storage.FlyPointOperationHistoryApiTest@4ef4f627]" started-at="2026-12-11T11:17:09 EET" name="testTeardown" finished-at="2026-12-11T11:17:09 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.storage.FlyPointOperationHistoryApiTest@4ef4f627]" started-at="2026-12-11T11:17:09 EET" name="testSetup" finished-at="2026-12-11T11:17:09 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="backdatedReceiptRecalculatesLaterBalancesInOperationDateOrder()[pri:0, instance:com.erp.tests.functional.storage.FlyPointOperationHistoryApiTest@4ef4f627]" started-at="2026-12-11T11:17:09 EET" name="backdatedReceiptRecalculatesLaterBalancesInOperationDateOrder" finished-at="2026-12-11T11:17:14 EET" duration-ms="5142" status="FAIL">
+          <exception class="org.assertj.core.error.AssertJMultipleFailuresError">
+            <message>
+              <![CDATA[
+Multiple Failures (2 failures)
+-- failure 1 --
+expected: 22
+ but was: 17.00000
+at FlyPointOperationHistoryApiTest.assertOperationSequence(FlyPointOperationHistoryApiTest.java:564)
+-- failure 2 --
+expected: 22
+ but was: 17.00000
+at FlyPointOperationHistoryApiTest.assertOperationSequence(FlyPointOperationHistoryApiTest.java:564)]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[org.assertj.core.error.AssertJMultipleFailuresError: 
+Multiple Failures (2 failures)
+-- failure 1 --
+expected: 22
+ but was: 17.00000
+at FlyPointOperationHistoryApiTest.assertOperationSequence(FlyPointOperationHistoryApiTest.java:564)
+-- failure 2 --
+expected: 22
+ but was: 17.00000
+at FlyPointOperationHistoryApiTest.assertOperationSequence(FlyPointOperationHistoryApiTest.java:564)
+at com.erp.tests.functional.storage.FlyPointOperationHistoryApiTest.backdatedReceiptRecalculatesLaterBalancesInOperationDateOrder(FlyPointOperationHistoryApiTest.java:165)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:686)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
+at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
+at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:992)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)
+at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)
+at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+at org.testng.TestRunner.privateRun(TestRunner.java:739)
+at org.testng.TestRunner.run(TestRunner.java:614)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+at org.testng.TestNG.runSuites(TestNG.java:1112)
+at org.testng.TestNG.run(TestNG.java:1079)
+at org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:308)
+at org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:71)
+at org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:113)
+at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+]]>
+            </full-stacktrace>
+          </exception> <!-- org.assertj.core.error.AssertJMultipleFailuresError -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- backdatedReceiptRecalculatesLaterBalancesInOperationDateOrder -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.storage.FlyPointOperationHistoryApiTest@4ef4f627]" started-at="2026-12-11T11:17:14 EET" name="testTeardown" finished-at="2026-12-11T11:17:14 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.storage.FlyPointOperationHistoryApiTest@4ef4f627]" started-at="2026-12-11T11:17:14 EET" name="testSetup" finished-at="2026-12-11T11:17:14 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="completedFlightWriteOffAppearsExactlyOnceInPointHistory()[pri:0, instance:com.erp.tests.functional.storage.FlyPointOperationHistoryApiTest@4ef4f627]" started-at="2026-12-11T11:17:14 EET" name="completedFlightWriteOffAppearsExactlyOnceInPointHistory" finished-at="2026-12-11T11:17:23 EET" duration-ms="8297" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- completedFlightWriteOffAppearsExactlyOnceInPointHistory -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.storage.FlyPointOperationHistoryApiTest@4ef4f627]" started-at="2026-12-11T11:17:23 EET" name="testTeardown" finished-at="2026-12-11T11:17:23 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.storage.FlyPointOperationHistoryApiTest@4ef4f627]" started-at="2026-12-11T11:17:23 EET" name="testSetup" finished-at="2026-12-11T11:17:23 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="conflictingIssuesCannotDoubleSpendStockOrDoubleRecordHistory()[pri:0, instance:com.erp.tests.functional.storage.FlyPointOperationHistoryApiTest@4ef4f627]" started-at="2026-12-11T11:17:23 EET" name="conflictingIssuesCannotDoubleSpendStockOrDoubleRecordHistory" finished-at="2026-12-11T11:17:26 EET" duration-ms="3530" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- conflictingIssuesCannotDoubleSpendStockOrDoubleRecordHistory -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.storage.FlyPointOperationHistoryApiTest@4ef4f627]" started-at="2026-12-11T11:17:26 EET" name="testTeardown" finished-at="2026-12-11T11:17:26 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.storage.FlyPointOperationHistoryApiTest@4ef4f627]" started-at="2026-12-11T11:17:26 EET" name="testSetup" finished-at="2026-12-11T11:17:26 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="historyFiltersResourcePeriodCounterpartySupplierAndType()[pri:0, instance:com.erp.tests.functional.storage.FlyPointOperationHistoryApiTest@4ef4f627]" started-at="2026-12-11T11:17:26 EET" name="historyFiltersResourcePeriodCounterpartySupplierAndType" finished-at="2026-12-11T11:17:33 EET" duration-ms="7177" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- historyFiltersResourcePeriodCounterpartySupplierAndType -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.storage.FlyPointOperationHistoryApiTest@4ef4f627]" started-at="2026-12-11T11:17:33 EET" name="testTeardown" finished-at="2026-12-11T11:17:33 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.storage.FlyPointOperationHistoryApiTest@4ef4f627]" started-at="2026-12-11T11:17:33 EET" name="testSetup" finished-at="2026-12-11T11:17:33 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="historyIncludesIncomingIssueIncidentAndInventoryAtSelectedPoint()[pri:0, instance:com.erp.tests.functional.storage.FlyPointOperationHistoryApiTest@4ef4f627]" started-at="2026-12-11T11:17:33 EET" name="historyIncludesIncomingIssueIncidentAndInventoryAtSelectedPoint" finished-at="2026-12-11T11:17:41 EET" duration-ms="7760" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- historyIncludesIncomingIssueIncidentAndInventoryAtSelectedPoint -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.storage.FlyPointOperationHistoryApiTest@4ef4f627]" started-at="2026-12-11T11:17:41 EET" name="testTeardown" finished-at="2026-12-11T11:17:41 EET" duration-ms="5" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.storage.FlyPointOperationHistoryApiTest@4ef4f627]" started-at="2026-12-11T11:17:41 EET" name="testSetup" finished-at="2026-12-11T11:17:41 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="incidentAtPointDebitsStockOnceAndCancellationRestoresHistory()[pri:0, instance:com.erp.tests.functional.storage.FlyPointOperationHistoryApiTest@4ef4f627]" started-at="2026-12-11T11:17:41 EET" name="incidentAtPointDebitsStockOnceAndCancellationRestoresHistory" finished-at="2026-12-11T11:17:46 EET" duration-ms="5448" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- incidentAtPointDebitsStockOnceAndCancellationRestoresHistory -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.storage.FlyPointOperationHistoryApiTest@4ef4f627]" started-at="2026-12-11T11:17:47 EET" name="testTeardown" finished-at="2026-12-11T11:17:47 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.storage.FlyPointOperationHistoryApiTest@4ef4f627]" started-at="2026-12-11T11:17:47 EET" name="testSetup" finished-at="2026-12-11T11:17:47 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="keeperCanReadOwnedPointHistoryAndIsDeniedOnAnotherUnit()[pri:0, instance:com.erp.tests.functional.storage.FlyPointOperationHistoryApiTest@4ef4f627]" started-at="2026-12-11T11:17:47 EET" name="keeperCanReadOwnedPointHistoryAndIsDeniedOnAnotherUnit" finished-at="2026-12-11T11:18:04 EET" duration-ms="16997" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- keeperCanReadOwnedPointHistoryAndIsDeniedOnAnotherUnit -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.storage.FlyPointOperationHistoryApiTest@4ef4f627]" started-at="2026-12-11T11:18:04 EET" name="testTeardown" finished-at="2026-12-11T11:18:04 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.storage.FlyPointOperationHistoryApiTest@4ef4f627]" started-at="2026-12-11T11:18:04 EET" name="testSetup" finished-at="2026-12-11T11:18:04 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="lowValueWriteOffAppearsOnceAndCancellationRestoresPointHistory()[pri:0, instance:com.erp.tests.functional.storage.FlyPointOperationHistoryApiTest@4ef4f627]" started-at="2026-12-11T11:18:04 EET" name="lowValueWriteOffAppearsOnceAndCancellationRestoresPointHistory" finished-at="2026-12-11T11:18:12 EET" duration-ms="8804" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- lowValueWriteOffAppearsOnceAndCancellationRestoresPointHistory -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.storage.FlyPointOperationHistoryApiTest@4ef4f627]" started-at="2026-12-11T11:18:12 EET" name="testTeardown" finished-at="2026-12-11T11:18:12 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.storage.FlyPointOperationHistoryApiTest@4ef4f627]" started-at="2026-12-11T11:18:12 EET" name="testSetup" finished-at="2026-12-11T11:18:12 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="simultaneousReceiptsKeepOneHistoryRowPerMovementAndPreserveStock()[pri:0, instance:com.erp.tests.functional.storage.FlyPointOperationHistoryApiTest@4ef4f627]" started-at="2026-12-11T11:18:12 EET" name="simultaneousReceiptsKeepOneHistoryRowPerMovementAndPreserveStock" finished-at="2026-12-11T11:18:17 EET" duration-ms="4591" status="FAIL">
+          <exception class="org.assertj.core.error.AssertJMultipleFailuresError">
+            <message>
+              <![CDATA[
+Multiple Failures (2 failures)
+-- failure 1 --
+[Залишок після операції 32604] 
+expected: 3
+ but was: 13.00000
+at FlyPointOperationHistoryApiTest.assertMovement(FlyPointOperationHistoryApiTest.java:556)
+-- failure 2 --
+[Залишок після операції 32602] 
+expected: 13
+ but was: 10.00000
+at FlyPointOperationHistoryApiTest.assertMovement(FlyPointOperationHistoryApiTest.java:556)]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[org.assertj.core.error.AssertJMultipleFailuresError: 
+Multiple Failures (2 failures)
+-- failure 1 --
+[Залишок після операції 32604] 
+expected: 3
+ but was: 13.00000
+at FlyPointOperationHistoryApiTest.assertMovement(FlyPointOperationHistoryApiTest.java:556)
+-- failure 2 --
+[Залишок після операції 32602] 
+expected: 13
+ but was: 10.00000
+at FlyPointOperationHistoryApiTest.assertMovement(FlyPointOperationHistoryApiTest.java:556)
+at com.erp.tests.functional.storage.FlyPointOperationHistoryApiTest.simultaneousReceiptsKeepOneHistoryRowPerMovementAndPreserveStock(FlyPointOperationHistoryApiTest.java:365)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:686)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
+at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
+at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:992)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)
+at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)
+at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+at org.testng.TestRunner.privateRun(TestRunner.java:739)
+at org.testng.TestRunner.run(TestRunner.java:614)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+at org.testng.TestNG.runSuites(TestNG.java:1112)
+at org.testng.TestNG.run(TestNG.java:1079)
+at org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:308)
+at org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:71)
+at org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:113)
+at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+]]>
+            </full-stacktrace>
+          </exception> <!-- org.assertj.core.error.AssertJMultipleFailuresError -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- simultaneousReceiptsKeepOneHistoryRowPerMovementAndPreserveStock -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.storage.FlyPointOperationHistoryApiTest@4ef4f627]" started-at="2026-12-11T11:18:17 EET" name="testTeardown" finished-at="2026-12-11T11:18:17 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="cleanUpHistoryFixtures()[pri:0, instance:com.erp.tests.functional.storage.FlyPointOperationHistoryApiTest@4ef4f627]" started-at="2026-12-11T11:18:17 EET" name="cleanUpHistoryFixtures" finished-at="2026-12-11T11:18:52 EET" duration-ms="35006" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanUpHistoryFixtures -->
+        <test-method is-config="true" signature="classTeardown()[pri:0, instance:com.erp.tests.functional.storage.FlyPointOperationHistoryApiTest@4ef4f627]" started-at="2026-12-11T11:18:52 EET" name="classTeardown" finished-at="2026-12-11T11:18:52 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- classTeardown -->
+      </class> <!-- com.erp.tests.functional.storage.FlyPointOperationHistoryApiTest -->
+    </test> <!-- Fly point history API -->
+    <test started-at="2026-12-11T11:18:52 EET" name="Fly point history and stocks UI" finished-at="2026-12-11T11:20:45 EET" duration-ms="112977">
+      <class name="com.erp.tests.ui.FlyPointsUiTest">
+        <test-method is-config="true" signature="globalSetup()[pri:0, instance:com.erp.tests.ui.FlyPointsUiTest@644d1b61]" started-at="2026-12-11T11:16:30 EET" name="globalSetup" finished-at="2026-12-11T11:16:39 EET" duration-ms="9456" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- globalSetup -->
+        <test-method is-config="true" signature="baseTestClassSetup()[pri:0, instance:com.erp.tests.ui.FlyPointsUiTest@644d1b61]" started-at="2026-12-11T11:18:52 EET" name="baseTestClassSetup" finished-at="2026-12-11T11:19:04 EET" duration-ms="12195" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- baseTestClassSetup -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.FlyPointsUiTest@644d1b61]" started-at="2026-12-11T11:19:04 EET" name="testSetup" finished-at="2026-12-11T11:19:04 EET" duration-ms="159" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="operationHistoryTableExposesRequestedColumnsFiltersAndSort()[pri:0, instance:com.erp.tests.ui.FlyPointsUiTest@644d1b61]" started-at="2026-12-11T11:19:04 EET" name="operationHistoryTableExposesRequestedColumnsFiltersAndSort" finished-at="2026-12-11T11:19:12 EET" duration-ms="7726" status="FAIL">
+          <exception class="org.assertj.core.error.AssertJMultipleFailuresError">
+            <message>
+              <![CDATA[
+Multiple Failures (2 failures)
+-- failure 1 --
+[Колонки операцій] 
+Expecting actual:
+  ["Дата",
+    "Ресурс",
+    "Залишок на початок",
+    "Надходження",
+    "Списання / видача",
+    "Залишок на кінець"]
+to contain exactly (and in same order):
+  ["Дата операції",
+    "Ресурс",
+    "Операція",
+    "Кількість по операції",
+    "Залишок після операції"]
+but some elements were not found:
+  ["Дата операції", "Операція", "Кількість по операції", "Залишок після операції"]
+and others were not expected:
+  ["Дата",
+    "Залишок на початок",
+    "Надходження",
+    "Списання / видача",
+    "Залишок на кінець"]
+at FlyPointsUiTest.lambda$operationHistoryTableExposesRequestedColumnsFiltersAndSort$6(FlyPointsUiTest.java:304)
+-- failure 2 --
+[Доступне UI-сортування за операцією] 
+expected: 1
+ but was: 0
+at FlyPointsUiTest.lambda$operationHistoryTableExposesRequestedColumnsFiltersAndSort$6(FlyPointsUiTest.java:308)]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[org.assertj.core.error.AssertJMultipleFailuresError: 
+Multiple Failures (2 failures)
+-- failure 1 --
+[Колонки операцій] 
+Expecting actual:
+  ["Дата",
+    "Ресурс",
+    "Залишок на початок",
+    "Надходження",
+    "Списання / видача",
+    "Залишок на кінець"]
+to contain exactly (and in same order):
+  ["Дата операції",
+    "Ресурс",
+    "Операція",
+    "Кількість по операції",
+    "Залишок після операції"]
+but some elements were not found:
+  ["Дата операції", "Операція", "Кількість по операції", "Залишок після операції"]
+and others were not expected:
+  ["Дата",
+    "Залишок на початок",
+    "Надходження",
+    "Списання / видача",
+    "Залишок на кінець"]
+at FlyPointsUiTest.lambda$operationHistoryTableExposesRequestedColumnsFiltersAndSort$6(FlyPointsUiTest.java:304)
+-- failure 2 --
+[Доступне UI-сортування за операцією] 
+expected: 1
+ but was: 0
+at FlyPointsUiTest.lambda$operationHistoryTableExposesRequestedColumnsFiltersAndSort$6(FlyPointsUiTest.java:308)
+at com.erp.tests.ui.FlyPointsUiTest.operationHistoryTableExposesRequestedColumnsFiltersAndSort(FlyPointsUiTest.java:301)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:686)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
+at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
+at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:992)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)
+at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)
+at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+at org.testng.TestRunner.privateRun(TestRunner.java:739)
+at org.testng.TestRunner.run(TestRunner.java:614)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+at org.testng.TestNG.runSuites(TestNG.java:1112)
+at org.testng.TestNG.run(TestNG.java:1079)
+at org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:308)
+at org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:71)
+at org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:113)
+at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+]]>
+            </full-stacktrace>
+          </exception> <!-- org.assertj.core.error.AssertJMultipleFailuresError -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- operationHistoryTableExposesRequestedColumnsFiltersAndSort -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.FlyPointsUiTest@644d1b61]" started-at="2026-12-11T11:19:14 EET" name="uiTestTeardown" finished-at="2026-12-11T11:19:14 EET" duration-ms="13" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.FlyPointsUiTest@644d1b61]" started-at="2026-12-11T11:19:14 EET" name="testTeardown" finished-at="2026-12-11T11:19:14 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.FlyPointsUiTest@644d1b61]" started-at="2026-12-11T11:19:14 EET" name="testSetup" finished-at="2026-12-11T11:19:14 EET" duration-ms="139" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="historyFiltersAndSortsRealMovementsAndShowsSignedAmounts()[pri:0, instance:com.erp.tests.ui.FlyPointsUiTest@644d1b61]" started-at="2026-12-11T11:19:14 EET" name="historyFiltersAndSortsRealMovementsAndShowsSignedAmounts" finished-at="2026-12-11T11:19:51 EET" duration-ms="36777" status="FAIL">
+          <exception class="org.assertj.core.error.AssertJMultipleFailuresError">
+            <message>
+              <![CDATA[
+Multiple Failures (2 failures)
+-- failure 1 --
+[Кнопка сортування «Ресурс»] 
+expected: 1
+ but was: 0
+at FlyPointsUiTest.lambda$historyFiltersAndSortsRealMovementsAndShowsSignedAmounts$15(FlyPointsUiTest.java:403)
+-- failure 2 --
+[Кнопка сортування «Дата»] 
+expected: 1
+ but was: 0
+at FlyPointsUiTest.lambda$historyFiltersAndSortsRealMovementsAndShowsSignedAmounts$15(FlyPointsUiTest.java:403)]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[org.assertj.core.error.AssertJMultipleFailuresError: 
+Multiple Failures (2 failures)
+-- failure 1 --
+[Кнопка сортування «Ресурс»] 
+expected: 1
+ but was: 0
+at FlyPointsUiTest.lambda$historyFiltersAndSortsRealMovementsAndShowsSignedAmounts$15(FlyPointsUiTest.java:403)
+-- failure 2 --
+[Кнопка сортування «Дата»] 
+expected: 1
+ but was: 0
+at FlyPointsUiTest.lambda$historyFiltersAndSortsRealMovementsAndShowsSignedAmounts$15(FlyPointsUiTest.java:403)
+at com.erp.tests.ui.FlyPointsUiTest.historyFiltersAndSortsRealMovementsAndShowsSignedAmounts(FlyPointsUiTest.java:396)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:686)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
+at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
+at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:992)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)
+at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)
+at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+at org.testng.TestRunner.privateRun(TestRunner.java:739)
+at org.testng.TestRunner.run(TestRunner.java:614)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+at org.testng.TestNG.runSuites(TestNG.java:1112)
+at org.testng.TestNG.run(TestNG.java:1079)
+at org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:308)
+at org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:71)
+at org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:113)
+at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+]]>
+            </full-stacktrace>
+          </exception> <!-- org.assertj.core.error.AssertJMultipleFailuresError -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- historyFiltersAndSortsRealMovementsAndShowsSignedAmounts -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.FlyPointsUiTest@644d1b61]" started-at="2026-12-11T11:19:51 EET" name="uiTestTeardown" finished-at="2026-12-11T11:19:51 EET" duration-ms="11" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.FlyPointsUiTest@644d1b61]" started-at="2026-12-11T11:19:51 EET" name="testTeardown" finished-at="2026-12-11T11:19:51 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.FlyPointsUiTest@644d1b61]" started-at="2026-12-11T11:19:51 EET" name="testSetup" finished-at="2026-12-11T11:19:52 EET" duration-ms="139" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="pointCardOpensDetailWithStocksAsDefaultTab()[pri:50, instance:com.erp.tests.ui.FlyPointsUiTest@644d1b61]" started-at="2026-12-11T11:19:52 EET" name="pointCardOpensDetailWithStocksAsDefaultTab" finished-at="2026-12-11T11:19:56 EET" duration-ms="4259" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- pointCardOpensDetailWithStocksAsDefaultTab -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.FlyPointsUiTest@644d1b61]" started-at="2026-12-11T11:19:57 EET" name="uiTestTeardown" finished-at="2026-12-11T11:19:57 EET" duration-ms="13" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.FlyPointsUiTest@644d1b61]" started-at="2026-12-11T11:19:57 EET" name="testTeardown" finished-at="2026-12-11T11:19:57 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.FlyPointsUiTest@644d1b61]" started-at="2026-12-11T11:19:57 EET" name="testSetup" finished-at="2026-12-11T11:19:57 EET" duration-ms="166" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="stocksTabShowsInventoryScopedToFlyPoint()[pri:60, instance:com.erp.tests.ui.FlyPointsUiTest@644d1b61]" started-at="2026-12-11T11:19:57 EET" name="stocksTabShowsInventoryScopedToFlyPoint" finished-at="2026-12-11T11:20:07 EET" duration-ms="10025" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- stocksTabShowsInventoryScopedToFlyPoint -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.FlyPointsUiTest@644d1b61]" started-at="2026-12-11T11:20:08 EET" name="uiTestTeardown" finished-at="2026-12-11T11:20:08 EET" duration-ms="13" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.FlyPointsUiTest@644d1b61]" started-at="2026-12-11T11:20:08 EET" name="testTeardown" finished-at="2026-12-11T11:20:08 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="cleanupFlyPointsScenario()[pri:0, instance:com.erp.tests.ui.FlyPointsUiTest@644d1b61]" started-at="2026-12-11T11:20:08 EET" name="cleanupFlyPointsScenario" finished-at="2026-12-11T11:20:45 EET" duration-ms="37107" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupFlyPointsScenario -->
+        <test-method is-config="true" signature="classTeardown()[pri:0, instance:com.erp.tests.ui.FlyPointsUiTest@644d1b61]" started-at="2026-12-11T11:20:45 EET" name="classTeardown" finished-at="2026-12-11T11:20:45 EET" duration-ms="10" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- classTeardown -->
+        <test-method is-config="true" signature="globalTeardown()[pri:0, instance:com.erp.tests.ui.FlyPointsUiTest@644d1b61]" started-at="2026-12-11T11:20:45 EET" name="globalTeardown" finished-at="2026-12-11T11:20:45 EET" duration-ms="273" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- globalTeardown -->
+      </class> <!-- com.erp.tests.ui.FlyPointsUiTest -->
+    </test> <!-- Fly point history and stocks UI -->
+  </suite> <!-- Fly Point Operation History -->
+</testng-results>

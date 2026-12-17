@@ -1,0 +1,249 @@
+{
+  "featureId": "REQ-OPER-HIST-TABS",
+  "runDirectory": "target\\history-tabs-dev-20261027-verified",
+  "counts": {
+    "PASS": 8,
+    "FAIL": 0,
+    "SKIPPED": 0
+  },
+  "results": [
+    {
+      "testCaseId": "TC-HIST-TABS-UI-001",
+      "status": "PASS",
+      "durationMs": 1408,
+      "executedAt": "2026-10-27T12:18:27",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-HIST-TABS-UI-002",
+      "status": "PASS",
+      "durationMs": 6640,
+      "executedAt": "2026-10-27T12:18:30",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-HIST-TABS-UI-003",
+      "status": "PASS",
+      "durationMs": 10374,
+      "executedAt": "2026-10-27T12:17:00",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-HIST-TABS-UI-004",
+      "status": "PASS",
+      "durationMs": 9370,
+      "executedAt": "2026-10-27T12:17:50",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-HIST-TABS-UI-005",
+      "status": "PASS",
+      "durationMs": 7829,
+      "executedAt": "2026-10-27T12:18:11",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-HIST-TABS-UI-006",
+      "status": "PASS",
+      "durationMs": 10481,
+      "executedAt": "2026-10-27T12:17:26",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-HIST-TABS-UI-007",
+      "status": "PASS",
+      "durationMs": 8508,
+      "executedAt": "2026-10-27T12:16:49",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-HIST-TABS-UI-008",
+      "status": "PASS",
+      "durationMs": 1930,
+      "executedAt": "2026-10-27T12:17:23",
+      "errorMessage": null
+    }
+  ],
+  "screenshots": [
+    {
+      "test": "[TC-HIST-TABS-UI-003] equipmentTabContainsOnlyEquipmentHistory",
+      "name": "TC-HIST-TABS-UI-003 — сторінка перед перевіркою табів",
+      "path": "C:\\Users\\gigam\\IdeaProjects\\erp-auto-test\\docs\\audits\\2026-10-27\\history-tabs-dev-20261027-verified-evidence\\1587dc53-0bad-49ef-96bf-5797f2644cd0-attachment.png"
+    },
+    {
+      "test": "[TC-HIST-TABS-UI-003] equipmentTabContainsOnlyEquipmentHistory",
+      "name": "TC-HIST-TABS-UI-003 — обладнання",
+      "path": "C:\\Users\\gigam\\IdeaProjects\\erp-auto-test\\docs\\audits\\2026-10-27\\history-tabs-dev-20261027-verified-evidence\\5d6acf9b-f1f1-4daf-8930-540093873ff7-attachment.png"
+    },
+    {
+      "test": "[TC-HIST-TABS-UI-003] equipmentTabContainsOnlyEquipmentHistory",
+      "name": "TC-HIST-TABS-UI-003 - final state",
+      "path": "C:\\Users\\gigam\\IdeaProjects\\erp-auto-test\\docs\\audits\\2026-10-27\\history-tabs-dev-20261027-verified-evidence\\7c437e2e-8200-4182-a95c-7ac53e83b558-attachment.png"
+    },
+    {
+      "test": "[TC-HIST-TABS-UI-006] periodSurvivesTabRoundTrip",
+      "name": "TC-HIST-TABS-UI-006 — сторінка перед перевіркою табів",
+      "path": "C:\\Users\\gigam\\IdeaProjects\\erp-auto-test\\docs\\audits\\2026-10-27\\history-tabs-dev-20261027-verified-evidence\\919af7ec-8711-4937-bfb4-4761041a3b96-attachment.png"
+    },
+    {
+      "test": "[TC-HIST-TABS-UI-006] periodSurvivesTabRoundTrip",
+      "name": "TC-HIST-TABS-UI-006 — період після перемикання",
+      "path": "C:\\Users\\gigam\\IdeaProjects\\erp-auto-test\\docs\\audits\\2026-10-27\\history-tabs-dev-20261027-verified-evidence\\2b13c953-3fb0-479c-beae-375524b37266-attachment.png"
+    },
+    {
+      "test": "[TC-HIST-TABS-UI-006] periodSurvivesTabRoundTrip",
+      "name": "TC-HIST-TABS-UI-006 - final state",
+      "path": "C:\\Users\\gigam\\IdeaProjects\\erp-auto-test\\docs\\audits\\2026-10-27\\history-tabs-dev-20261027-verified-evidence\\f648ec53-c330-44c2-83e2-51f1dfa6ccca-attachment.png"
+    },
+    {
+      "test": "[TC-HIST-TABS-UI-001] resourcesSelectedByDefault",
+      "name": "TC-HIST-TABS-UI-001 — сторінка перед перевіркою табів",
+      "path": "C:\\Users\\gigam\\IdeaProjects\\erp-auto-test\\docs\\audits\\2026-10-27\\history-tabs-dev-20261027-verified-evidence\\1e46cad6-e86b-4011-857b-b41e0b66201a-attachment.png"
+    },
+    {
+      "test": "[TC-HIST-TABS-UI-001] resourcesSelectedByDefault",
+      "name": "TC-HIST-TABS-UI-001 - final state",
+      "path": "C:\\Users\\gigam\\IdeaProjects\\erp-auto-test\\docs\\audits\\2026-10-27\\history-tabs-dev-20261027-verified-evidence\\c2ebd2e0-ea4a-487d-ae4f-fa9938a0c640-attachment.png"
+    },
+    {
+      "test": "[TC-HIST-TABS-UI-005] resourceSearchSurvivesTabRoundTrip",
+      "name": "TC-HIST-TABS-UI-005 — сторінка перед перевіркою табів",
+      "path": "C:\\Users\\gigam\\IdeaProjects\\erp-auto-test\\docs\\audits\\2026-10-27\\history-tabs-dev-20261027-verified-evidence\\92942dc4-a878-400c-8bfd-dba34fca68bd-attachment.png"
+    },
+    {
+      "test": "[TC-HIST-TABS-UI-005] resourceSearchSurvivesTabRoundTrip",
+      "name": "TC-HIST-TABS-UI-005 — пошук після повернення",
+      "path": "C:\\Users\\gigam\\IdeaProjects\\erp-auto-test\\docs\\audits\\2026-10-27\\history-tabs-dev-20261027-verified-evidence\\f07e85f4-720e-4913-b708-812773e2c1ba-attachment.png"
+    },
+    {
+      "test": "[TC-HIST-TABS-UI-005] resourceSearchSurvivesTabRoundTrip",
+      "name": "TC-HIST-TABS-UI-005 - final state",
+      "path": "C:\\Users\\gigam\\IdeaProjects\\erp-auto-test\\docs\\audits\\2026-10-27\\history-tabs-dev-20261027-verified-evidence\\0965ac75-529c-4c6b-9d36-e34317ab840d-attachment.png"
+    },
+    {
+      "test": "[TC-HIST-TABS-UI-007] emptyLocationHasIndependentEmptyPanels",
+      "name": "TC-HIST-TABS-UI-007 — сторінка перед перевіркою табів",
+      "path": "C:\\Users\\gigam\\IdeaProjects\\erp-auto-test\\docs\\audits\\2026-10-27\\history-tabs-dev-20261027-verified-evidence\\7910512c-1ee0-4668-893e-d41cb504af97-attachment.png"
+    },
+    {
+      "test": "[TC-HIST-TABS-UI-007] emptyLocationHasIndependentEmptyPanels",
+      "name": "TC-HIST-TABS-UI-007 — порожні таби",
+      "path": "C:\\Users\\gigam\\IdeaProjects\\erp-auto-test\\docs\\audits\\2026-10-27\\history-tabs-dev-20261027-verified-evidence\\560cccd4-b429-4f48-806a-5b02eab8a557-attachment.png"
+    },
+    {
+      "test": "[TC-HIST-TABS-UI-007] emptyLocationHasIndependentEmptyPanels",
+      "name": "TC-HIST-TABS-UI-007 - final state",
+      "path": "C:\\Users\\gigam\\IdeaProjects\\erp-auto-test\\docs\\audits\\2026-10-27\\history-tabs-dev-20261027-verified-evidence\\bb3a5f8d-e160-493d-8159-9a914da81613-attachment.png"
+    },
+    {
+      "test": "[TC-HIST-TABS-UI-008] keyboardNavigationSelectsAssociatedPanel",
+      "name": "TC-HIST-TABS-UI-008 — сторінка перед перевіркою табів",
+      "path": "C:\\Users\\gigam\\IdeaProjects\\erp-auto-test\\docs\\audits\\2026-10-27\\history-tabs-dev-20261027-verified-evidence\\c1996ac3-2770-42b8-b630-9cfa3560fe38-attachment.png"
+    },
+    {
+      "test": "[TC-HIST-TABS-UI-008] keyboardNavigationSelectsAssociatedPanel",
+      "name": "TC-HIST-TABS-UI-008 — клавіатура",
+      "path": "C:\\Users\\gigam\\IdeaProjects\\erp-auto-test\\docs\\audits\\2026-10-27\\history-tabs-dev-20261027-verified-evidence\\b0baf655-d021-4a10-bb4e-6c2391478bc7-attachment.png"
+    },
+    {
+      "test": "[TC-HIST-TABS-UI-008] keyboardNavigationSelectsAssociatedPanel",
+      "name": "TC-HIST-TABS-UI-008 - final state",
+      "path": "C:\\Users\\gigam\\IdeaProjects\\erp-auto-test\\docs\\audits\\2026-10-27\\history-tabs-dev-20261027-verified-evidence\\77777813-74b1-468e-b8f4-8f7659feb3b8-attachment.png"
+    },
+    {
+      "test": "[TC-HIST-TABS-UI-002] resourcesTabContainsOnlyResourceHistory",
+      "name": "TC-HIST-TABS-UI-002 — сторінка перед перевіркою табів",
+      "path": "C:\\Users\\gigam\\IdeaProjects\\erp-auto-test\\docs\\audits\\2026-10-27\\history-tabs-dev-20261027-verified-evidence\\142395a8-056b-4f4b-98cb-9fa2ab05cd70-attachment.png"
+    },
+    {
+      "test": "[TC-HIST-TABS-UI-002] resourcesTabContainsOnlyResourceHistory",
+      "name": "TC-HIST-TABS-UI-002 — ресурси",
+      "path": "C:\\Users\\gigam\\IdeaProjects\\erp-auto-test\\docs\\audits\\2026-10-27\\history-tabs-dev-20261027-verified-evidence\\b84be602-2c9f-4bab-a3e6-e751ee1339f0-attachment.png"
+    },
+    {
+      "test": "[TC-HIST-TABS-UI-002] resourcesTabContainsOnlyResourceHistory",
+      "name": "TC-HIST-TABS-UI-002 - final state",
+      "path": "C:\\Users\\gigam\\IdeaProjects\\erp-auto-test\\docs\\audits\\2026-10-27\\history-tabs-dev-20261027-verified-evidence\\73b317c5-4d61-4820-ab21-3e06338ef335-attachment.png"
+    },
+    {
+      "test": "[TC-HIST-TABS-UI-004] repeatedSwitchPreservesBothTables",
+      "name": "TC-HIST-TABS-UI-004 — сторінка перед перевіркою табів",
+      "path": "C:\\Users\\gigam\\IdeaProjects\\erp-auto-test\\docs\\audits\\2026-10-27\\history-tabs-dev-20261027-verified-evidence\\da0cf7e3-4cf7-4e26-9084-2775ffb34d98-attachment.png"
+    },
+    {
+      "test": "[TC-HIST-TABS-UI-004] repeatedSwitchPreservesBothTables",
+      "name": "TC-HIST-TABS-UI-004 — три цикли перемикання",
+      "path": "C:\\Users\\gigam\\IdeaProjects\\erp-auto-test\\docs\\audits\\2026-10-27\\history-tabs-dev-20261027-verified-evidence\\b62e6a29-f19b-457f-acbd-c87560e81858-attachment.png"
+    },
+    {
+      "test": "[TC-HIST-TABS-UI-004] repeatedSwitchPreservesBothTables",
+      "name": "TC-HIST-TABS-UI-004 - final state",
+      "path": "C:\\Users\\gigam\\IdeaProjects\\erp-auto-test\\docs\\audits\\2026-10-27\\history-tabs-dev-20261027-verified-evidence\\5227f75c-a852-4f95-b141-9c5ba6a72374-attachment.png"
+    }
+  ],
+  "tcmImport": {
+    "projectId": 1,
+    "remoteRunId": "history-tabs-dev-20261027-verified",
+    "environment": "dev",
+    "runName": "Історія операцій — таби — dev",
+    "suite": "operation-history-tabs",
+    "results": [
+      {
+        "testCaseId": "TC-HIST-TABS-UI-001",
+        "status": "PASS",
+        "durationMs": 1408,
+        "executedAt": "2026-10-27T12:18:27",
+        "errorMessage": null
+      },
+      {
+        "testCaseId": "TC-HIST-TABS-UI-002",
+        "status": "PASS",
+        "durationMs": 6640,
+        "executedAt": "2026-10-27T12:18:30",
+        "errorMessage": null
+      },
+      {
+        "testCaseId": "TC-HIST-TABS-UI-003",
+        "status": "PASS",
+        "durationMs": 10374,
+        "executedAt": "2026-10-27T12:17:00",
+        "errorMessage": null
+      },
+      {
+        "testCaseId": "TC-HIST-TABS-UI-004",
+        "status": "PASS",
+        "durationMs": 9370,
+        "executedAt": "2026-10-27T12:17:50",
+        "errorMessage": null
+      },
+      {
+        "testCaseId": "TC-HIST-TABS-UI-005",
+        "status": "PASS",
+        "durationMs": 7829,
+        "executedAt": "2026-10-27T12:18:11",
+        "errorMessage": null
+      },
+      {
+        "testCaseId": "TC-HIST-TABS-UI-006",
+        "status": "PASS",
+        "durationMs": 10481,
+        "executedAt": "2026-10-27T12:17:26",
+        "errorMessage": null
+      },
+      {
+        "testCaseId": "TC-HIST-TABS-UI-007",
+        "status": "PASS",
+        "durationMs": 8508,
+        "executedAt": "2026-10-27T12:16:49",
+        "errorMessage": null
+      },
+      {
+        "testCaseId": "TC-HIST-TABS-UI-008",
+        "status": "PASS",
+        "durationMs": 1930,
+        "executedAt": "2026-10-27T12:17:23",
+        "errorMessage": null
+      }
+    ]
+  }
+}

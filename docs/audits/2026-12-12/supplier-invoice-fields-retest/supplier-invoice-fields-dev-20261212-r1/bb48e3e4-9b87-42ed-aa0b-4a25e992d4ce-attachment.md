@@ -1,0 +1,5 @@
+# SUPPLIER_INVOICE_GET
+
+```
+{"id":97,"supplier":{"id":16179,"name":"invoice-import-control-loc_1797076163913_T3"},"number":"IPa1aa355c3a06-card-control","documentDate":"2026-12-12","status":"DRAFT","comment":null,"services":[{"id":16180,"name":"IPa1aa355c3a06-service-loc_1797076170736_T3"}],"lines":[{"id":109,"position":0,"kind":"RESOURCE","resourceId":17912,"equipmentModelId":null,"itemName":"IPa1aa355c3a06 Sibling","unit":"шт","accResourceId":null,"amount":1.00000,"unitPrice":null,"nomenclatureCode":null,"documentUnit":null,"grade":null,"sum":null,"matched":0,"matches":[],"units":[]}],"files":[{"id":41,"name":"invoice.png","contentType":"image/png","createdAt":"2026-12-12T11:49:32.059068Z","createdBy":"vector"}],"declared":1.00000,"matched":0,"unit":"шт","awaitingGoods":false,"closedAt":null,"closedBy":null,"cancelledAt":null,"cancelledBy":null,"createdAt":"2026-12-12T11:49:32.043605Z","createdBy":"vector","version":1,"operations":["EDIT","IDENTIFY","DELETE","ENTER","MATCH","CANCEL"],"closeBlockedBy":"FORBIDDEN","reopened":false,"sourceReceipt":null,"review":{"ready":false,"attention":[],"incompleteKits":[]}}
+```

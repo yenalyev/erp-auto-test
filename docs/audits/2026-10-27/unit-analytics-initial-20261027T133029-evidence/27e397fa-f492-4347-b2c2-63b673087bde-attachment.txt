@@ -1,0 +1,16 @@
+HTTP/1.1 200 OK
+Cache-Control=no-cache, no-store, max-age=0, must-revalidate
+Content-Length=412
+Content-Type=application/json
+Date=Tue, 27 Oct 2026 11:31:35 GMT
+Expires=0
+Pragma=no-cache
+Strict-Transport-Security=max-age=31536000 ; includeSubDomains
+Vary=Origin
+Vary=Access-Control-Request-Method
+Vary=Access-Control-Request-Headers
+X-Content-Type-Options=nosniff
+X-Frame-Options=DENY
+X-Xss-Protection=0
+
+{"units":[{"storageId":5289,"storageName":"ua-6d4b0070-1 бат-loc_1793100639995_T3","usedAmount":0,"receivedAmount":0,"remainderAmount":12.00000},{"storageId":5288,"storageName":"ua-6d4b0070-2 бат-loc_1793100639606_T3","usedAmount":0,"receivedAmount":0,"remainderAmount":0},{"storageId":5287,"storageName":"ua-6d4b0070-10 бат-loc_1793100629441_T3","usedAmount":0,"receivedAmount":0,"remainderAmount":0}]}

@@ -1,0 +1,279 @@
+{
+  "feature": {
+    "featureId": "REQ-MSHP-FORM",
+    "parentFeatureId": "REQ-MSHP",
+    "module": "MSHP",
+    "title": "Списання МШП — зміни форми",
+    "priority": "HIGH",
+    "description": "Прибрати Видав/Прийняв/Звання, додати обов’язкову причину, перейменувати Коментар на Примітки.",
+    "documentation": "# REQ-MSHP-FORM — зміни форми списання МШП\n\nДжерело: запит користувача 2026-11-20. Батьківська вимога REQ-MSHP. Середовище перевірки ERP dev, project TCM1.\n\nУ формі створення та редагування списання МШП прибрані «Видав», «Прийняв», обидва поля звання. Додане окреме обов'язкове поле «Причина списання». Підпис «Коментар» замінений на «Примітки». Причина й примітки мають різне призначення та зберігаються окремо. Тип контролу, довжину причини та довідник значень запит не визначає; нові обмеження не вигадуються. Значення з пробілів не є заповненою причиною. Перейменування приміток не робить їх обов'язковими.\n\n## AC і автоматизація\n\n- AC-01: у формах створення й редагування немає підписів і editable controls «Видав», «Прийняв», «Звання». TC-MSHP-FORM-UI-001 → LowValueWriteOffFormChangesTest#removedPartyFieldsAreAbsent, create/edit.\n- AC-02: «Причина списання» — окреме видиме обов'язкове поле; порожнє або пробільне значення не дозволяє зберегти/змінити операцію. TC-MSHP-FORM-UI-002 → reasonIsRequired, create/edit. TC-MSHP-FORM-API-001 → missingReasonIsRejectedAtomically: відсутнє, порожнє або пробільне reason відхиляється400, журнал і залишки незмінні.\n- AC-03: точний підпис «Примітки» пов'язаний з полем тексту; «Коментар» у формі відсутній. Збережений раніше comment при редагуванні відображається як примітки. TC-MSHP-FORM-UI-003 → notesLabelReplacesComment, create/edit.\n- AC-04: реальне UI-збереження з причиною й примітками повторно читає обидва значення; редагування метаданих їх оновлює й не списує ресурс повторно. TC-MSHP-FORM-UI-004 → reasonAndNotesPersistThroughUi. Сценарій залежить від працездатності обов'язкового поля AC-02; його відсутність блокує flow. API-ключ причини береться з реального UI payload, не припускається.\n- AC-05: паралельні запити без обов'язкової причини відхиляються400/400 без зміни журналу та запасів A/control. TC-MSHP-FORM-API-002 → concurrentMissingReasonsCannotDebitStock. Warm auth, barrier, клієнтські інтервали й повторний GET. Це негативний конкурентний сценарій; він не доводить конкуренцію валідних нових payload або перекриття транзакцій БД.\n\n- AC-06: сумісні паралельні списання з валідними різними reason/comment зберігають обидва записи й точні метадані; конфліктні не перевитрачають запас. TC-MSHP-FORM-API-003 → concurrentValidReasonsPreserveBalances: із15 списання3+3 дають9 або10+10 дають один успіх і5; control B18 незмінний, скасування повертає15.\n\nДо виконання всі результати заплановані. Фактичні результати та межі: [звіт](audits/2026-11-20/mshp-form-20261120-01/report.md).\n\n## Контракт, ізоляція та регресія\n\nНа прочитаному origin/develop поля причини немає. Реально розгорнутий dev повернув400 з field=reason; публічний bundle index-XsH6OQ6G.js підтвердив payload storageId/date/reason/comment/assets без actors, reason.trim(), notes.trim()||null. Тести використовують цей підтверджений контракт; початкова невдала підготовка збережена як помилка тесту, не дефект ERP. [Доказ](audits/2026-11-20/mshp-form-20261120-01/deployed-contract.md).\n\nНаявний LowValueWriteOffFixture готує власні динамічні A/B/external і чотири ресурси, точні запаси, приймання та списання з валідною причиною. Він відстежує кожен успішний POST, включно з неочікуваним успіхом негативного запиту. Для конкурентного tracking синхронізовано лише запис ID/manifest після HTTP-виклику, не самі HTTP-запити. Cleanup видаляє власні списання/надходження, нульові рядки, архівує власні ресурси/локації й перевіряє GET. Масовий sweep вимкнений.\n\nСуміжна регресія: multi-resource дробові дельти, явна партія й скасування, права журналу/створення, редагування поточного дня й чужа локація; FIFO API/UI4/6/10 та попартійний edit. Це контроль чинної облікової поведінки поточним dev payload з валідною причиною. Повна ERP-регресія, експорт, минулі дати та нові формати/ліміти причини до scope не входять.\n"
+  },
+  "acceptanceCriteria": [
+    {
+      "acKey": "AC-01",
+      "text": "У створенні й редагуванні списання МШП прибрані підписи й editable controls Видав, Прийняв та обидва Звання."
+    },
+    {
+      "acKey": "AC-02",
+      "text": "Причина списання — окреме видиме обов’язкове поле. Порожнє/пробільне значення не дозволяє створення або редагування. API запит без причини відхиляється400 без зміни журналу й залишків."
+    },
+    {
+      "acKey": "AC-03",
+      "text": "Коментар перейменований на Примітки; точний label пов’язаний з текстовим полем. Збережений раніше comment відображається в ньому при редагуванні."
+    },
+    {
+      "acKey": "AC-04",
+      "text": "Реальне UI створення з причиною й примітками зберігає окремі значення; GET/reopen їх підтверджують. UI правка метаданих оновлює їх без повторного списання; контрольна локація незмінна."
+    },
+    {
+      "acKey": "AC-05",
+      "text": "Два одночасні запити без обов’язкової причини повертають400/400; запаси й журнали A/control незмінні. Перекриття перевірене на клієнті; перекриття транзакцій БД не заявляється."
+    },
+    {
+      "acKey": "AC-06",
+      "text": "Паралельні списання з валідними різними reason/comment зберігають точні метадані та баланс. Із15 сумісні3+3 дають два успіхи й9; конфліктні10+10 дають один успіх і5. Контроль B18 незмінний, GET кожного успіху, скасування повертає15."
+    }
+  ],
+  "cases": [
+    {
+      "testId": "TC-MSHP-FORM-UI-001",
+      "featureId": "REQ-MSHP-FORM",
+      "acKey": "AC-01",
+      "title": "Видав, Прийняв і Звання прибрані зі створення та редагування",
+      "description": "src/test/java/com/erp/tests/ui/LowValueWriteOffFormChangesTest.java#removedPartyFieldsAreAbsent; звіт docs/audits/2026-11-20/mshp-form-20261120-01/report.md",
+      "preconditions": "ERP dev; ADMIN; власні динамічні A/B/external, ресурси МШП й надходження. Записи для редагування підготовлені підтвердженим dev payload reason/comment/assets без actors.",
+      "testData": "Маркер mshp-UUID; cleanup лише власних ID з повторними GET; suite sweep=false.",
+      "expectedResult": "У створенні й редагуванні списання МШП прибрані підписи й editable controls Видав, Прийняв та обидва Звання.",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "UI",
+      "tags": "mshp,form,automated,dev",
+      "dependencies": null,
+      "apiAutomationIds": [],
+      "uiAutomationIds": [
+        "TC-MSHP-FORM-UI-001"
+      ],
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Відкрити обидві реальні форми, зробити скріншоти, перевірити labels та editable party inputs.",
+          "expectedText": "У створенні й редагуванні списання МШП прибрані підписи й editable controls Видав, Прийняв та обидва Звання."
+        },
+        {
+          "stepOrder": 2,
+          "actionText": "Cleanup власних списань, надходжень, ресурсів, локацій; GET підтвердження.",
+          "expectedText": "Власні зміни прибрані; active=false у створених ресурсів/локацій."
+        }
+      ]
+    },
+    {
+      "testId": "TC-MSHP-FORM-UI-002",
+      "featureId": "REQ-MSHP-FORM",
+      "acKey": "AC-02",
+      "title": "Обов’язкова причина у створенні й редагуванні",
+      "description": "src/test/java/com/erp/tests/ui/LowValueWriteOffFormChangesTest.java#reasonIsRequired; звіт docs/audits/2026-11-20/mshp-form-20261120-01/report.md",
+      "preconditions": "ERP dev; ADMIN; власні динамічні A/B/external, ресурси МШП й надходження. Записи для редагування підготовлені підтвердженим dev payload reason/comment/assets без actors.",
+      "testData": "Маркер mshp-UUID; cleanup лише власних ID з повторними GET; suite sweep=false.",
+      "expectedResult": "Причина списання — окреме видиме обов’язкове поле. Порожнє/пробільне значення не дозволяє створення або редагування. API запит без причини відхиляється400 без зміни журналу й залишків.",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "UI",
+      "tags": "mshp,form,automated,dev",
+      "dependencies": null,
+      "apiAutomationIds": [],
+      "uiAutomationIds": [
+        "TC-MSHP-FORM-UI-002"
+      ],
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Знайти окреме поле за label Причина списання; підготувати валідну кількість. Для порожнього/пробільного значення перевірити відсутність mutation request та side effects; заповнити причину.",
+          "expectedText": "Причина списання — окреме видиме обов’язкове поле. Порожнє/пробільне значення не дозволяє створення або редагування. API запит без причини відхиляється400 без зміни журналу й залишків."
+        },
+        {
+          "stepOrder": 2,
+          "actionText": "Cleanup власних списань, надходжень, ресурсів, локацій; GET підтвердження.",
+          "expectedText": "Власні зміни прибрані; active=false у створених ресурсів/локацій."
+        }
+      ]
+    },
+    {
+      "testId": "TC-MSHP-FORM-UI-003",
+      "featureId": "REQ-MSHP-FORM",
+      "acKey": "AC-03",
+      "title": "Примітки замінюють підпис Коментар",
+      "description": "src/test/java/com/erp/tests/ui/LowValueWriteOffFormChangesTest.java#notesLabelReplacesComment; звіт docs/audits/2026-11-20/mshp-form-20261120-01/report.md",
+      "preconditions": "ERP dev; ADMIN; власні динамічні A/B/external, ресурси МШП й надходження. Записи для редагування підготовлені підтвердженим dev payload reason/comment/assets без actors.",
+      "testData": "Маркер mshp-UUID; cleanup лише власних ID з повторними GET; suite sweep=false.",
+      "expectedResult": "Коментар перейменований на Примітки; точний label пов’язаний з текстовим полем. Збережений раніше comment відображається в ньому при редагуванні.",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "UI",
+      "tags": "mshp,form,automated,dev",
+      "dependencies": null,
+      "apiAutomationIds": [],
+      "uiAutomationIds": [
+        "TC-MSHP-FORM-UI-003"
+      ],
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "У створенні й редагуванні перевірити точний label/association; повторним GET зіставити значення приміток існуючого запису.",
+          "expectedText": "Коментар перейменований на Примітки; точний label пов’язаний з текстовим полем. Збережений раніше comment відображається в ньому при редагуванні."
+        },
+        {
+          "stepOrder": 2,
+          "actionText": "Cleanup власних списань, надходжень, ресурсів, локацій; GET підтвердження.",
+          "expectedText": "Власні зміни прибрані; active=false у створених ресурсів/локацій."
+        }
+      ]
+    },
+    {
+      "testId": "TC-MSHP-FORM-UI-004",
+      "featureId": "REQ-MSHP-FORM",
+      "acKey": "AC-04",
+      "title": "Причина і примітки зберігаються окремо та редагуються",
+      "description": "src/test/java/com/erp/tests/ui/LowValueWriteOffFormChangesTest.java#reasonAndNotesPersistThroughUi; звіт docs/audits/2026-11-20/mshp-form-20261120-01/report.md",
+      "preconditions": "ERP dev; ADMIN; власні динамічні A/B/external, ресурси МШП й надходження. Записи для редагування підготовлені підтвердженим dev payload reason/comment/assets без actors.",
+      "testData": "Маркер mshp-UUID; cleanup лише власних ID з повторними GET; suite sweep=false.",
+      "expectedResult": "Реальне UI створення з причиною й примітками зберігає окремі значення; GET/reopen їх підтверджують. UI правка метаданих оновлює їх без повторного списання; контрольна локація незмінна.",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "UI",
+      "tags": "mshp,form,automated,dev",
+      "dependencies": "TC-MSHP-FORM-UI-002 має пройти для обох форм",
+      "apiAutomationIds": [],
+      "uiAutomationIds": [
+        "TC-MSHP-FORM-UI-004"
+      ],
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Після успішної обов’язковості причини створити списання1.5 із15 через UI, GET/reopen, змінити лише метадані, PUT/GET; скасувати власний запис.",
+          "expectedText": "Реальне UI створення з причиною й примітками зберігає окремі значення; GET/reopen їх підтверджують. UI правка метаданих оновлює їх без повторного списання; контрольна локація незмінна."
+        },
+        {
+          "stepOrder": 2,
+          "actionText": "Cleanup власних списань, надходжень, ресурсів, локацій; GET підтвердження.",
+          "expectedText": "Власні зміни прибрані; active=false у створених ресурсів/локацій."
+        }
+      ]
+    },
+    {
+      "testId": "TC-MSHP-FORM-API-001",
+      "featureId": "REQ-MSHP-FORM",
+      "acKey": "AC-02",
+      "title": "API не дозволяє списання без причини",
+      "description": "src/test/java/com/erp/tests/ui/LowValueWriteOffFormChangesTest.java#missingReasonIsRejectedAtomically; звіт docs/audits/2026-11-20/mshp-form-20261120-01/report.md",
+      "preconditions": "ERP dev; ADMIN; власні динамічні A/B/external, ресурси МШП й надходження. Записи для редагування підготовлені підтвердженим dev payload reason/comment/assets без actors.",
+      "testData": "Маркер mshp-UUID; cleanup лише власних ID з повторними GET; suite sweep=false.",
+      "expectedResult": "HTTP400; stock A15/B18 і журнали незмінні. Невідома назва API-поля причини не вигадується.",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "FUNCTIONAL",
+      "tags": "mshp,form,automated,dev",
+      "dependencies": null,
+      "apiAutomationIds": [
+        "TC-MSHP-FORM-API-001"
+      ],
+      "uiAutomationIds": [],
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Надіслати реальний payload storageId/date/comment/assets без причини й actors; зіставити HTTP, журнал і запаси до/після. Неочікуваний успішний запис видалити за власним ID.",
+          "expectedText": "HTTP400; stock A15/B18 і журнали незмінні. Невідома назва API-поля причини не вигадується."
+        },
+        {
+          "stepOrder": 2,
+          "actionText": "Cleanup власних списань, надходжень, ресурсів, локацій; GET підтвердження.",
+          "expectedText": "Власні зміни прибрані; active=false у створених ресурсів/локацій."
+        }
+      ]
+    },
+    {
+      "testId": "TC-MSHP-FORM-API-002",
+      "featureId": "REQ-MSHP-FORM",
+      "acKey": "AC-05",
+      "title": "Паралельні запити без причини не списують запаси",
+      "description": "src/test/java/com/erp/tests/ui/LowValueWriteOffFormChangesTest.java#concurrentMissingReasonsCannotDebitStock; звіт docs/audits/2026-11-20/mshp-form-20261120-01/report.md",
+      "preconditions": "ERP dev; ADMIN; власні динамічні A/B/external, ресурси МШП й надходження. Записи для редагування підготовлені підтвердженим dev payload reason/comment/assets без actors.",
+      "testData": "Маркер mshp-UUID; cleanup лише власних ID з повторними GET; suite sweep=false.",
+      "expectedResult": "Два одночасні запити без обов’язкової причини повертають400/400; запаси й журнали A/control незмінні. Перекриття перевірене на клієнті; перекриття транзакцій БД не заявляється.",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "FUNCTIONAL",
+      "tags": "mshp,form,automated,dev",
+      "dependencies": null,
+      "apiAutomationIds": [
+        "TC-MSHP-FORM-API-002"
+      ],
+      "uiAutomationIds": [],
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Прогріти авторизацію, через barrier одночасно POST два payload без причини, зберегти інтервали, GET журналів/залишків; прибрати всі прийняті власні записи.",
+          "expectedText": "Два одночасні запити без обов’язкової причини повертають400/400; запаси й журнали A/control незмінні. Перекриття перевірене на клієнті; перекриття транзакцій БД не заявляється."
+        },
+        {
+          "stepOrder": 2,
+          "actionText": "Cleanup власних списань, надходжень, ресурсів, локацій; GET підтвердження.",
+          "expectedText": "Власні зміни прибрані; active=false у створених ресурсів/локацій."
+        }
+      ]
+    },
+    {
+      "testId": "TC-MSHP-FORM-API-003",
+      "featureId": "REQ-MSHP-FORM",
+      "acKey": "AC-06",
+      "title": "Валідні причини й баланс у сумісних та конфліктних списаннях",
+      "description": "src/test/java/com/erp/tests/ui/LowValueWriteOffFormChangesTest.java#concurrentValidReasonsPreserveBalances; звіт docs/audits/2026-11-20/mshp-form-20261120-01/report.md",
+      "preconditions": "ERP dev; ADMIN; власні динамічні A/B/external, ресурси МШП й надходження. Записи для редагування підготовлені підтвердженим dev payload reason/comment/assets без actors.",
+      "testData": "Маркер mshp-UUID; cleanup лише власних ID з повторними GET; suite sweep=false.",
+      "expectedResult": "Паралельні списання з валідними різними reason/comment зберігають точні метадані та баланс. Із15 сумісні3+3 дають два успіхи й9; конфліктні10+10 дають один успіх і5. Контроль B18 незмінний, GET кожного успіху, скасування повертає15.",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "FUNCTIONAL",
+      "tags": "mshp,form,automated,dev",
+      "dependencies": null,
+      "apiAutomationIds": [
+        "TC-MSHP-FORM-API-003"
+      ],
+      "uiAutomationIds": [],
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Із запасу15 через barrier виконати сумісні3+3 та окремо конфліктні10+10 з різними reason/comment. GET кожного успіху, журналу та запасів; скасувати лише власні записи.",
+          "expectedText": "Паралельні списання з валідними різними reason/comment зберігають точні метадані та баланс. Із15 сумісні3+3 дають два успіхи й9; конфліктні10+10 дають один успіх і5. Контроль B18 незмінний, GET кожного успіху, скасування повертає15."
+        },
+        {
+          "stepOrder": 2,
+          "actionText": "Cleanup власних списань, надходжень, ресурсів, локацій; GET підтвердження.",
+          "expectedText": "Власні зміни прибрані; active=false у створених ресурсів/локацій."
+        }
+      ]
+    }
+  ],
+  "relatedCases": [
+    {
+      "testId": "TC-MSHP-API-003",
+      "description": "LowValueWriteOffTest#multiResourceWriteOffDebitsExactAmounts. Поточний dev payload містить обов’язкову reason і comment, actors прибрані з форми й не надсилаються.",
+      "expectedResult": "HTTP200; reason/comment збережені повторним GET; дві позиції2.5/1.25, точні дельти та повне відновлення після скасування."
+    },
+    {
+      "testId": "TC-MSHP-UI-005",
+      "description": "LowValueWriteOffTest#inventoryButtonAndFormValidation. Перед перевірками0/-1/overstock/1.5 заповнена валідна причина; скасування не змінює даних."
+    },
+    {
+      "testId": "TC-MSHP-UI-007",
+      "description": "LowValueWriteOffTest#createWriteOffThroughUi. Справжня форма: cloth1.5, обов’язкова причина та Примітки; POST, точна дельта, журнал, cleanup."
+    }
+  ],
+  "parentDocumentationSection": "<!-- MSHP-FORM-20261120 -->\n## Зміни форми від 20.11.2026\n\nПрибрати Видав/Прийняв/Звання, додати окрему обов’язкову Причину списання, перейменувати Коментар на Примітки. Чинний dev payload reason/comment/assets без actors. REQ-MSHP-FORM містить актуальні AC і7 автокейсів. API003 перевіряє reason/comment, UI005 та UI007 заповнюють валідну причину. Ці уточнення застосовуються до поточних сценаріїв; історія попередніх виконань збережена.\n"
+}

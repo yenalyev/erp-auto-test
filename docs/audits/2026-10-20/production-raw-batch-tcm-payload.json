@@ -1,0 +1,597 @@
+{
+  "feature": {
+    "featureId": "REQ-PROD-RAW-BATCH",
+    "parentFeatureId": "REQ-WMS-013",
+    "title": "Валідація партій готової продукції за попартійною сировиною",
+    "description": "Одна партія кожного MANUAL-ресурсу в готовій партії. Погоджено 20.10.2026: UI може відправити POST; сервер має повернути 400 без зміни даних, форма пояснює конфлікт.",
+    "documentation": "# Валідація партій готової продукції за попартійною сировиною — v2\n\nЧинна редакція від **20.10.2026**, з урахуванням погодженої користувачем поведінки UI. Вимога: `REQ-PROD-RAW-BATCH`; набір: `production-raw-batch-validation`.\n\n## Бізнес-правило\n\nОдна готова виробнича партія може використовувати лише одну партію **кожного окремого ресурсу**, який обліковується попартійно (MANUAL). Готова партія F із R1/A та R2/X коректна; додавання R1/B до тієї самої F заборонене. Ідентичність сировини визначає `resourceId`, партії — `batchUuid`. Правило охоплює окремі випуски та елементи одного пакетного запиту. Для FIFO перехід між партіями дозволений.\n\nЩоб використати іншу партію попартійної сировини, користувач створює нову готову партію. Повторний випуск F із початковою A дозволений. Невалідний запит повністю відхиляється: без часткового випуску, списання чи зміни складу партії.\n\n## Погоджена поведінка UI\n\nФорма може залишати доступними іншу партію сировини та кнопку «Зберегти». Користувач може натиснути її, і POST може бути відправлений. Це **нормальна поведінка**, якщо:\n\n1. Бекенд повертає HTTP **400** з помилкою вибору партії (`batchUuid`).\n2. Форма залишається відкритою, номер готової партії зберігається, видно пояснення конфлікту з початковою партією сировини.\n3. Журнал, загальні та попартійні залишки й інгредієнти готової партії залишаються незмінними.\n\nПопередження може бути показане ще до відправки. Клієнтське блокування вибору або кнопки теж допустиме, але не обов'язкове. Обов'язковим є недопущення збереження конфлікту та зрозуміле пояснення у формі.\n\n## Критерії та покриття\n\nПовні AC-01..AC-08 наведені в [REQ-PROD-RAW-BATCH](REQ-PROD-RAW-BATCH.md), 13 API та 4 UI автокейси — у [каталозі тест-кейсів](PRODUCTION_RAW_BATCH_TEST_CASES.md). Змінений AC-07 не послаблює серверну валідацію чи перевірку атомарності.\n\n`TC-PRB-UI-003` перевіряє відхилення B при наявній F/A, повідомлення у формі та незмінність усіх даних. У разі відправки він перевіряє реальний HTTP 400. Неіснуючий UUID, чужа сировина, конфлікти bulk і другого MANUAL-ресурсу перевіряються окремими API-кейсами. Після тестів власні дані очищуються.\n\n## Зміна оцінки від 19.10.2026\n\nІсторичний прогін мав 16 PASS / 1 FAIL: `TC-PRB-UI-003` вимагав відсутності POST. Виявлені факти — попередження UI, POST, HTTP 400, незмінна F/A — залишаються достовірними. За рішенням користувача від 20.10 така поведінка прийнята; позначення `BUG-PRB-UI-001` більше не є чинним дефектом. Історичний FAIL не переписується на PASS: оновлений тест виконується в новому прогоні.\n\n## Запуск та розгортання\n\nЛокальна перевірка: `powershell -File scripts/run_production_raw_batch_dev.ps1`. Набір також входить до `production` та `regression`, UI-клас — до `ui`. Код тестів розгортається в immutable Docker-образі чинного runner; ERP SUT не змінюється. TCM отримує цю редакцію, актуальні AC і зв'язки `apiAutomationIds` / `uiAutomationIds` з усіма 17 кейсами.\n\nДодаткові EXT-сценарії в каталозі позначені NOT_RUN і не входять до 17 автоматизованих кейсів. Відновлення історично змішаних даних не входить у цей набір.\n",
+    "module": "WMS",
+    "priority": "HIGH"
+  },
+  "acceptanceCriteria": [
+    {
+      "acKey": "AC-01",
+      "text": "нова готова партія приймає одну явно вибрану партію сировини; повторні випуски з тим самим UUID дозволені."
+    },
+    {
+      "acKey": "AC-02",
+      "text": "додавання іншого UUID того самого MANUAL-ресурсу до наявної готової партії відхиляється бекендом з HTTP 400 і повідомленням про конфлікт партій. Поле помилки належить партії/її вибору; точний текст не зафіксований вимогою."
+    },
+    {
+      "acKey": "AC-03",
+      "text": "пакетна операція перевіряє взаємні конфлікти між `items` і конфлікти зі збереженими записами; відхилення атомарне для всього запиту."
+    },
+    {
+      "acKey": "AC-04",
+      "text": "правило незалежне для різних ресурсів, FIFO не обмежується, інші готові партії можуть використовувати інші UUID."
+    },
+    {
+      "acKey": "AC-05",
+      "text": "редагування кількості/дати не змінює збережену партію сировини. Поточний PUT не редагує inputs: переданий інший UUID має або відхилятися, або ігноруватися зі збереженням початкового UUID. Саме змішування заборонене за будь-якої відповіді."
+    },
+    {
+      "acKey": "AC-06",
+      "text": "відсутній, неіснуючий UUID або UUID іншого ресурсу не обходить валідацію."
+    },
+    {
+      "acKey": "AC-07",
+      "text": "UI пояснює конфлікт партій. Допускається активна кнопка й відправка POST: сервер повертає 400, форма залишається відкритою, номер готової партії збережений, запис не створюється. Блокування вибору/кнопки на клієнті також допустиме. Повторний випуск із початковою сировиною та нова готова партія з іншою сировиною дозволені."
+    },
+    {
+      "acKey": "AC-08",
+      "text": "помилка не змінює загальні та попартійні залишки, кількість записів журналу й інгредієнти в інспекторі."
+    }
+  ],
+  "cases": [
+    {
+      "testId": "TC-PRB-API-001",
+      "acKey": "AC-01",
+      "title": "нова партія та повторний випуск з A",
+      "description": "ProductionRawBatchValidationApiTest#sameRawBatchCanBeUsedAcrossProductionRecords. Чинна редакція від 20.10.2026; docs/PRODUCTION_RAW_BATCH_VALIDATION.md. 1. Зафіксувати залишки й журнал.\n2. Двічі створити по 1 P з однаковим номером готової партії F, вибравши UUID A.\n3. Перевірити інспектор F і залишки.\nОчікування: обидва POST 200, +2 записи, P +2, R1 −20; MANUAL-інгредієнт R1 має тільки A.",
+      "preconditions": "ERP dev; ADMIN; власна локація, техкарта R1×10 + R2×5 → P×1; R1 MANUAL з A/B по 500, R2 FIFO; унікальний F; use.database=false. Для UI — власна зміна й Chromium.",
+      "testData": "ProductionRawBatchFixture; усі випуски та власні довідники очищуються; дані користувача не змінюються.",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Зафіксувати залишки й журнал.",
+          "expectedText": "обидва POST 200, +2 записи, P +2, R1 −20; MANUAL-інгредієнт R1 має тільки A."
+        },
+        {
+          "stepOrder": 2,
+          "actionText": "Двічі створити по 1 P з однаковим номером готової партії F, вибравши UUID A.",
+          "expectedText": "обидва POST 200, +2 записи, P +2, R1 −20; MANUAL-інгредієнт R1 має тільки A."
+        },
+        {
+          "stepOrder": 3,
+          "actionText": "Перевірити інспектор F і залишки.",
+          "expectedText": "обидва POST 200, +2 записи, P +2, R1 −20; MANUAL-інгредієнт R1 має тільки A."
+        }
+      ],
+      "expectedResult": "обидва POST 200, +2 записи, P +2, R1 −20; MANUAL-інгредієнт R1 має тільки A.",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "FUNCTIONAL",
+      "tags": "production,raw-batch,manual,automated,dev,approved-2026-10-20",
+      "apiAutomationIds": [
+        "TC-PRB-API-001"
+      ],
+      "uiAutomationIds": []
+    },
+    {
+      "testId": "TC-PRB-API-002",
+      "acKey": "AC-02",
+      "title": "B в окремому запиті до F з A",
+      "description": "ProductionRawBatchValidationApiTest#differentRawBatchIsRejectedAcrossRequests. Чинна редакція від 20.10.2026; docs/PRODUCTION_RAW_BATCH_VALIDATION.md. 1. Створити F з A; зняти стан.\n2. POST ще 1 P до F з UUID B.\nОчікування: 400, помилка партії; стан без змін.",
+      "preconditions": "ERP dev; ADMIN; власна локація, техкарта R1×10 + R2×5 → P×1; R1 MANUAL з A/B по 500, R2 FIFO; унікальний F; use.database=false. Для UI — власна зміна й Chromium.",
+      "testData": "ProductionRawBatchFixture; усі випуски та власні довідники очищуються; дані користувача не змінюються.",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Створити F з A; зняти стан.",
+          "expectedText": "400, помилка партії; стан без змін."
+        },
+        {
+          "stepOrder": 2,
+          "actionText": "POST ще 1 P до F з UUID B.",
+          "expectedText": "400, помилка партії; стан без змін."
+        }
+      ],
+      "expectedResult": "400, помилка партії; стан без змін.",
+      "priority": "CRITICAL",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "FUNCTIONAL",
+      "tags": "production,raw-batch,manual,automated,dev,approved-2026-10-20",
+      "apiAutomationIds": [
+        "TC-PRB-API-002"
+      ],
+      "uiAutomationIds": []
+    },
+    {
+      "testId": "TC-PRB-API-003",
+      "acKey": "AC-03",
+      "title": "A та B в одному bulk",
+      "description": "ProductionRawBatchValidationApiTest#conflictingBulkItemsAreRejectedAtomically. Чинна редакція від 20.10.2026; docs/PRODUCTION_RAW_BATCH_VALIDATION.md. 1. Зняти стан порожньої локації щодо виробництва.\n2. Одним POST відправити два `items` F: перший A, другий B.\nОчікування: 400, не збережено жодного запису, залишки без змін.",
+      "preconditions": "ERP dev; ADMIN; власна локація, техкарта R1×10 + R2×5 → P×1; R1 MANUAL з A/B по 500, R2 FIFO; унікальний F; use.database=false. Для UI — власна зміна й Chromium.",
+      "testData": "ProductionRawBatchFixture; усі випуски та власні довідники очищуються; дані користувача не змінюються.",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Зняти стан порожньої локації щодо виробництва.",
+          "expectedText": "400, не збережено жодного запису, залишки без змін."
+        },
+        {
+          "stepOrder": 2,
+          "actionText": "Одним POST відправити два `items` F: перший A, другий B.",
+          "expectedText": "400, не збережено жодного запису, залишки без змін."
+        }
+      ],
+      "expectedResult": "400, не збережено жодного запису, залишки без змін.",
+      "priority": "CRITICAL",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "FUNCTIONAL",
+      "tags": "production,raw-batch,manual,automated,dev,approved-2026-10-20",
+      "apiAutomationIds": [
+        "TC-PRB-API-003"
+      ],
+      "uiAutomationIds": []
+    },
+    {
+      "testId": "TC-PRB-API-004",
+      "acKey": "AC-01",
+      "title": "A та A в одному bulk",
+      "description": "ProductionRawBatchValidationApiTest#matchingBulkItemsAreAllowed. Чинна редакція від 20.10.2026; docs/PRODUCTION_RAW_BATCH_VALIDATION.md. 1. Одним POST створити два `items` F з A.\n2. Перевірити журнал та інспектор.\nОчікування: 200, два записи; єдиний MANUAL batch R1 — A.",
+      "preconditions": "ERP dev; ADMIN; власна локація, техкарта R1×10 + R2×5 → P×1; R1 MANUAL з A/B по 500, R2 FIFO; унікальний F; use.database=false. Для UI — власна зміна й Chromium.",
+      "testData": "ProductionRawBatchFixture; усі випуски та власні довідники очищуються; дані користувача не змінюються.",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Одним POST створити два `items` F з A.",
+          "expectedText": "200, два записи; єдиний MANUAL batch R1 — A."
+        },
+        {
+          "stepOrder": 2,
+          "actionText": "Перевірити журнал та інспектор.",
+          "expectedText": "200, два записи; єдиний MANUAL batch R1 — A."
+        }
+      ],
+      "expectedResult": "200, два записи; єдиний MANUAL batch R1 — A.",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "FUNCTIONAL",
+      "tags": "production,raw-batch,manual,automated,dev,approved-2026-10-20",
+      "apiAutomationIds": [
+        "TC-PRB-API-004"
+      ],
+      "uiAutomationIds": []
+    },
+    {
+      "testId": "TC-PRB-API-005",
+      "acKey": "AC-04",
+      "title": "різні готові партії з A та B",
+      "description": "ProductionRawBatchValidationApiTest#differentFinishedBatchesCanUseDifferentRawBatches. Чинна редакція від 20.10.2026; docs/PRODUCTION_RAW_BATCH_VALIDATION.md. 1. Створити F1 з A, F2 з B.\n2. Перевірити обидва інспектори.\nОчікування: обидва POST 200; F1 містить A, F2 — B.",
+      "preconditions": "ERP dev; ADMIN; власна локація, техкарта R1×10 + R2×5 → P×1; R1 MANUAL з A/B по 500, R2 FIFO; унікальний F; use.database=false. Для UI — власна зміна й Chromium.",
+      "testData": "ProductionRawBatchFixture; усі випуски та власні довідники очищуються; дані користувача не змінюються.",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Створити F1 з A, F2 з B.",
+          "expectedText": "обидва POST 200; F1 містить A, F2 — B."
+        },
+        {
+          "stepOrder": 2,
+          "actionText": "Перевірити обидва інспектори.",
+          "expectedText": "обидва POST 200; F1 містить A, F2 — B."
+        }
+      ],
+      "expectedResult": "обидва POST 200; F1 містить A, F2 — B.",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "FUNCTIONAL",
+      "tags": "production,raw-batch,manual,automated,dev,approved-2026-10-20",
+      "apiAutomationIds": [
+        "TC-PRB-API-005"
+      ],
+      "uiAutomationIds": []
+    },
+    {
+      "testId": "TC-PRB-API-006",
+      "acKey": "AC-04",
+      "title": "два MANUAL-ресурси",
+      "description": "ProductionRawBatchValidationApiTest#twoManualResourcesCanEachUseOneBatch. Чинна редакція від 20.10.2026; docs/PRODUCTION_RAW_BATCH_VALIDATION.md. 1. Увімкнути MANUAL для R2.\n2. Двічі випустити F з R1/A та R2/X.\n3. Повернути налаштування R2 у FIFO.\nОчікування: обидва POST 200; в інспекторі два різних MANUAL-ресурси, а не глобальне обмеження «одна партія на весь рецепт».",
+      "preconditions": "ERP dev; ADMIN; власна локація, техкарта R1×10 + R2×5 → P×1; R1 MANUAL з A/B по 500, R2 FIFO; унікальний F; use.database=false. Для UI — власна зміна й Chromium.",
+      "testData": "ProductionRawBatchFixture; усі випуски та власні довідники очищуються; дані користувача не змінюються.",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Увімкнути MANUAL для R2.",
+          "expectedText": "обидва POST 200; в інспекторі два різних MANUAL-ресурси, а не глобальне обмеження «одна партія на весь рецепт»."
+        },
+        {
+          "stepOrder": 2,
+          "actionText": "Двічі випустити F з R1/A та R2/X.",
+          "expectedText": "обидва POST 200; в інспекторі два різних MANUAL-ресурси, а не глобальне обмеження «одна партія на весь рецепт»."
+        },
+        {
+          "stepOrder": 3,
+          "actionText": "Повернути налаштування R2 у FIFO.",
+          "expectedText": "обидва POST 200; в інспекторі два різних MANUAL-ресурси, а не глобальне обмеження «одна партія на весь рецепт»."
+        }
+      ],
+      "expectedResult": "обидва POST 200; в інспекторі два різних MANUAL-ресурси, а не глобальне обмеження «одна партія на весь рецепт».",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "FUNCTIONAL",
+      "tags": "production,raw-batch,manual,automated,dev,approved-2026-10-20",
+      "apiAutomationIds": [
+        "TC-PRB-API-006"
+      ],
+      "uiAutomationIds": []
+    },
+    {
+      "testId": "TC-PRB-API-007",
+      "acKey": "AC-04",
+      "title": "FIFO перетинає межу партії",
+      "description": "ProductionRawBatchValidationApiTest#fifoMayCrossRawBatchBoundary. Чинна редакція від 20.10.2026; docs/PRODUCTION_RAW_BATCH_VALIDATION.md. 1. R2 має початкову партію 100 та наступні надходження.\n2. Двічі випустити по 15 P до F з R1/A: сумарно потрібно 150 R2.\nОчікування: обидва POST 200, R1 використовує лише A; R2 має щонайменше дві різні FIFO-партії в інспекторі.",
+      "preconditions": "ERP dev; ADMIN; власна локація, техкарта R1×10 + R2×5 → P×1; R1 MANUAL з A/B по 500, R2 FIFO; унікальний F; use.database=false. Для UI — власна зміна й Chromium.",
+      "testData": "ProductionRawBatchFixture; усі випуски та власні довідники очищуються; дані користувача не змінюються.",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "R2 має початкову партію 100 та наступні надходження.",
+          "expectedText": "обидва POST 200, R1 використовує лише A; R2 має щонайменше дві різні FIFO-партії в інспекторі."
+        },
+        {
+          "stepOrder": 2,
+          "actionText": "Двічі випустити по 15 P до F з R1/A: сумарно потрібно 150 R2.",
+          "expectedText": "обидва POST 200, R1 використовує лише A; R2 має щонайменше дві різні FIFO-партії в інспекторі."
+        }
+      ],
+      "expectedResult": "обидва POST 200, R1 використовує лише A; R2 має щонайменше дві різні FIFO-партії в інспекторі.",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "FUNCTIONAL",
+      "tags": "production,raw-batch,manual,automated,dev,approved-2026-10-20",
+      "apiAutomationIds": [
+        "TC-PRB-API-007"
+      ],
+      "uiAutomationIds": []
+    },
+    {
+      "testId": "TC-PRB-API-008",
+      "acKey": "AC-06",
+      "title": "відсутній UUID",
+      "description": "ProductionRawBatchValidationApiTest#missingRawUuidCannotBypassValidation. Чинна редакція від 20.10.2026; docs/PRODUCTION_RAW_BATCH_VALIDATION.md. 1. Створити F з A; зняти стан.\n2. POST до F без `inputs[].batchUuid` для R1.\nОчікування: 400, помилка поля `batchUuid`, без змін.",
+      "preconditions": "ERP dev; ADMIN; власна локація, техкарта R1×10 + R2×5 → P×1; R1 MANUAL з A/B по 500, R2 FIFO; унікальний F; use.database=false. Для UI — власна зміна й Chromium.",
+      "testData": "ProductionRawBatchFixture; усі випуски та власні довідники очищуються; дані користувача не змінюються.",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Створити F з A; зняти стан.",
+          "expectedText": "400, помилка поля `batchUuid`, без змін."
+        },
+        {
+          "stepOrder": 2,
+          "actionText": "POST до F без `inputs[].batchUuid` для R1.",
+          "expectedText": "400, помилка поля `batchUuid`, без змін."
+        }
+      ],
+      "expectedResult": "400, помилка поля `batchUuid`, без змін.",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "FUNCTIONAL",
+      "tags": "production,raw-batch,manual,automated,dev,approved-2026-10-20",
+      "apiAutomationIds": [
+        "TC-PRB-API-008"
+      ],
+      "uiAutomationIds": []
+    },
+    {
+      "testId": "TC-PRB-API-009",
+      "acKey": "AC-05",
+      "title": "редагування кількості/дати",
+      "description": "ProductionRawBatchValidationApiTest#amountAndDateEditPreservesRawBatch. Чинна редакція від 20.10.2026; docs/PRODUCTION_RAW_BATCH_VALIDATION.md. 1. Створити два записи F з A.\n2. PUT першого запису: кількість 1 → 2, дата → учора, решта ідентифікаторів незмінна.\nОчікування: 200, дата й кількість оновлені; кількість записів незмінна, R1 −10, у складі F тільки A.",
+      "preconditions": "ERP dev; ADMIN; власна локація, техкарта R1×10 + R2×5 → P×1; R1 MANUAL з A/B по 500, R2 FIFO; унікальний F; use.database=false. Для UI — власна зміна й Chromium.",
+      "testData": "ProductionRawBatchFixture; усі випуски та власні довідники очищуються; дані користувача не змінюються.",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Створити два записи F з A.",
+          "expectedText": "200, дата й кількість оновлені; кількість записів незмінна, R1 −10, у складі F тільки A."
+        },
+        {
+          "stepOrder": 2,
+          "actionText": "PUT першого запису: кількість 1 → 2, дата → учора, решта ідентифікаторів незмінна.",
+          "expectedText": "200, дата й кількість оновлені; кількість записів незмінна, R1 −10, у складі F тільки A."
+        }
+      ],
+      "expectedResult": "200, дата й кількість оновлені; кількість записів незмінна, R1 −10, у складі F тільки A.",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "FUNCTIONAL",
+      "tags": "production,raw-batch,manual,automated,dev,approved-2026-10-20",
+      "apiAutomationIds": [
+        "TC-PRB-API-009"
+      ],
+      "uiAutomationIds": []
+    },
+    {
+      "testId": "TC-PRB-API-010",
+      "acKey": "AC-05",
+      "title": "підміна UUID через PUT",
+      "description": "ProductionRawBatchValidationApiTest#editCannotIntroduceAnotherRawBatch. Чинна редакція від 20.10.2026; docs/PRODUCTION_RAW_BATCH_VALIDATION.md. 1. Створити два записи F з A; зняти стан.\n2. PUT першого з незмінною кількістю, передавши UUID B в inputs.\nОчікування: поточний API повертає 400 з помилкою партії або 200 зі збереженням A, оскільки PUT не редагує inputs. У будь-якому разі весь стан без змін, у F тільки A.",
+      "preconditions": "ERP dev; ADMIN; власна локація, техкарта R1×10 + R2×5 → P×1; R1 MANUAL з A/B по 500, R2 FIFO; унікальний F; use.database=false. Для UI — власна зміна й Chromium.",
+      "testData": "ProductionRawBatchFixture; усі випуски та власні довідники очищуються; дані користувача не змінюються.",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Створити два записи F з A; зняти стан.",
+          "expectedText": "поточний API повертає 400 з помилкою партії або 200 зі збереженням A, оскільки PUT не редагує inputs. У будь-якому разі весь стан без змін, у F тільки A."
+        },
+        {
+          "stepOrder": 2,
+          "actionText": "PUT першого з незмінною кількістю, передавши UUID B в inputs.",
+          "expectedText": "поточний API повертає 400 з помилкою партії або 200 зі збереженням A, оскільки PUT не редагує inputs. У будь-якому разі весь стан без змін, у F тільки A."
+        }
+      ],
+      "expectedResult": "поточний API повертає 400 з помилкою партії або 200 зі збереженням A, оскільки PUT не редагує inputs. У будь-якому разі весь стан без змін, у F тільки A.",
+      "priority": "CRITICAL",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "FUNCTIONAL",
+      "tags": "production,raw-batch,manual,automated,dev,approved-2026-10-20",
+      "apiAutomationIds": [
+        "TC-PRB-API-010"
+      ],
+      "uiAutomationIds": []
+    },
+    {
+      "testId": "TC-PRB-API-011",
+      "acKey": "AC-06",
+      "title": "неіснуючий UUID / UUID іншого ресурсу",
+      "description": "ProductionRawBatchValidationApiTest#unknownOrWrongResourceUuidIsRejectedWithoutEffects. Чинна редакція від 20.10.2026; docs/PRODUCTION_RAW_BATCH_VALIDATION.md. 1. POST нового F з випадковим UUID R1.\n2. Повторити з UUID партії R2 у полі R1.\nОчікування: обидва запити 400 з помилкою `batchUuid`, журнал/залишки без змін.",
+      "preconditions": "ERP dev; ADMIN; власна локація, техкарта R1×10 + R2×5 → P×1; R1 MANUAL з A/B по 500, R2 FIFO; унікальний F; use.database=false. Для UI — власна зміна й Chromium.",
+      "testData": "ProductionRawBatchFixture; усі випуски та власні довідники очищуються; дані користувача не змінюються.",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "POST нового F з випадковим UUID R1.",
+          "expectedText": "обидва запити 400 з помилкою `batchUuid`, журнал/залишки без змін."
+        },
+        {
+          "stepOrder": 2,
+          "actionText": "Повторити з UUID партії R2 у полі R1.",
+          "expectedText": "обидва запити 400 з помилкою `batchUuid`, журнал/залишки без змін."
+        }
+      ],
+      "expectedResult": "обидва запити 400 з помилкою `batchUuid`, журнал/залишки без змін.",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "FUNCTIONAL",
+      "tags": "production,raw-batch,manual,automated,dev,approved-2026-10-20",
+      "apiAutomationIds": [
+        "TC-PRB-API-011"
+      ],
+      "uiAutomationIds": []
+    },
+    {
+      "testId": "TC-PRB-API-012",
+      "acKey": "AC-02",
+      "title": "конфлікт другого MANUAL-ресурсу",
+      "description": "ProductionRawBatchValidationApiTest#changingSecondManualResourceIsAlsoRejected. Чинна редакція від 20.10.2026; docs/PRODUCTION_RAW_BATCH_VALIDATION.md. 1. Увімкнути MANUAL для R2; створити F з R1/A, R2/X.\n2. Зняти стан; POST F з R1/A, R2/Y.\n3. Відновити FIFO R2.\nОчікування: 400; незмінність R1 не приховує конфлікт R2; весь стан без змін.",
+      "preconditions": "ERP dev; ADMIN; власна локація, техкарта R1×10 + R2×5 → P×1; R1 MANUAL з A/B по 500, R2 FIFO; унікальний F; use.database=false. Для UI — власна зміна й Chromium.",
+      "testData": "ProductionRawBatchFixture; усі випуски та власні довідники очищуються; дані користувача не змінюються.",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Увімкнути MANUAL для R2; створити F з R1/A, R2/X.",
+          "expectedText": "400; незмінність R1 не приховує конфлікт R2; весь стан без змін."
+        },
+        {
+          "stepOrder": 2,
+          "actionText": "Зняти стан; POST F з R1/A, R2/Y.",
+          "expectedText": "400; незмінність R1 не приховує конфлікт R2; весь стан без змін."
+        },
+        {
+          "stepOrder": 3,
+          "actionText": "Відновити FIFO R2.",
+          "expectedText": "400; незмінність R1 не приховує конфлікт R2; весь стан без змін."
+        }
+      ],
+      "expectedResult": "400; незмінність R1 не приховує конфлікт R2; весь стан без змін.",
+      "priority": "CRITICAL",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "FUNCTIONAL",
+      "tags": "production,raw-batch,manual,automated,dev,approved-2026-10-20",
+      "apiAutomationIds": [
+        "TC-PRB-API-012"
+      ],
+      "uiAutomationIds": []
+    },
+    {
+      "testId": "TC-PRB-API-013",
+      "acKey": "AC-08",
+      "title": "валідний item поруч із конфліктним",
+      "description": "ProductionRawBatchValidationApiTest#conflictingItemRollsBackUnrelatedValidBulkItem. Чинна редакція від 20.10.2026; docs/PRODUCTION_RAW_BATCH_VALIDATION.md. 1. Створити F1 з A; зняти стан.\n2. Одним POST відправити валідний F2/B і конфліктний F1/B.\nОчікування: 400; не збережено ні F2, ні додатковий F1, стан без змін.",
+      "preconditions": "ERP dev; ADMIN; власна локація, техкарта R1×10 + R2×5 → P×1; R1 MANUAL з A/B по 500, R2 FIFO; унікальний F; use.database=false. Для UI — власна зміна й Chromium.",
+      "testData": "ProductionRawBatchFixture; усі випуски та власні довідники очищуються; дані користувача не змінюються.",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Створити F1 з A; зняти стан.",
+          "expectedText": "400; не збережено ні F2, ні додатковий F1, стан без змін."
+        },
+        {
+          "stepOrder": 2,
+          "actionText": "Одним POST відправити валідний F2/B і конфліктний F1/B.",
+          "expectedText": "400; не збережено ні F2, ні додатковий F1, стан без змін."
+        }
+      ],
+      "expectedResult": "400; не збережено ні F2, ні додатковий F1, стан без змін.",
+      "priority": "CRITICAL",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "FUNCTIONAL",
+      "tags": "production,raw-batch,manual,automated,dev,approved-2026-10-20",
+      "apiAutomationIds": [
+        "TC-PRB-API-013"
+      ],
+      "uiAutomationIds": []
+    },
+    {
+      "testId": "TC-PRB-UI-001",
+      "acKey": "AC-01",
+      "title": "обов'язковий вибір та збереження B",
+      "description": "ProductionRawBatchValidationUiTest#newFinishedBatchRequiresRawSelectionAndSavesSelectedBatch. Чинна редакція від 20.10.2026; docs/PRODUCTION_RAW_BATCH_VALIDATION.md. 1. Відкрити форму, вибрати P/техкарту, кількість 1, новий F та зміну.\n2. Перевірити, що без вибору сировини submit заблокований.\n3. Вибрати B, зберегти, перевірити HTTP-відповідь, журнал і інспектор через API.\nОчікування: 200, перехід у журнал, у складі F є B.",
+      "preconditions": "ERP dev; ADMIN; власна локація, техкарта R1×10 + R2×5 → P×1; R1 MANUAL з A/B по 500, R2 FIFO; унікальний F; use.database=false. Для UI — власна зміна й Chromium.",
+      "testData": "ProductionRawBatchFixture; усі випуски та власні довідники очищуються; дані користувача не змінюються.",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Відкрити форму, вибрати P/техкарту, кількість 1, новий F та зміну.",
+          "expectedText": "200, перехід у журнал, у складі F є B."
+        },
+        {
+          "stepOrder": 2,
+          "actionText": "Перевірити, що без вибору сировини submit заблокований.",
+          "expectedText": "200, перехід у журнал, у складі F є B."
+        },
+        {
+          "stepOrder": 3,
+          "actionText": "Вибрати B, зберегти, перевірити HTTP-відповідь, журнал і інспектор через API.",
+          "expectedText": "200, перехід у журнал, у складі F є B."
+        }
+      ],
+      "expectedResult": "200, перехід у журнал, у складі F є B.",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "UI",
+      "tags": "production,raw-batch,manual,automated,dev,approved-2026-10-20",
+      "apiAutomationIds": [],
+      "uiAutomationIds": [
+        "TC-PRB-UI-001"
+      ]
+    },
+    {
+      "testId": "TC-PRB-UI-002",
+      "acKey": "AC-01",
+      "title": "повторний випуск F/A",
+      "description": "ProductionRawBatchValidationUiTest#existingFinishedBatchAllowsItsOriginalRawBatch. Чинна редакція від 20.10.2026; docs/PRODUCTION_RAW_BATCH_VALIDATION.md. 1. Через API підготувати F/A.\n2. У формі ввести F; дочекатися `batch-recipe`, залишити/вибрати A.\n3. Зберегти та перевірити інспектор.\nОчікування: 200, два випуски F, тільки A.",
+      "preconditions": "ERP dev; ADMIN; власна локація, техкарта R1×10 + R2×5 → P×1; R1 MANUAL з A/B по 500, R2 FIFO; унікальний F; use.database=false. Для UI — власна зміна й Chromium.",
+      "testData": "ProductionRawBatchFixture; усі випуски та власні довідники очищуються; дані користувача не змінюються.",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Через API підготувати F/A.",
+          "expectedText": "200, два випуски F, тільки A."
+        },
+        {
+          "stepOrder": 2,
+          "actionText": "У формі ввести F; дочекатися `batch-recipe`, залишити/вибрати A.",
+          "expectedText": "200, два випуски F, тільки A."
+        },
+        {
+          "stepOrder": 3,
+          "actionText": "Зберегти та перевірити інспектор.",
+          "expectedText": "200, два випуски F, тільки A."
+        }
+      ],
+      "expectedResult": "200, два випуски F, тільки A.",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "UI",
+      "tags": "production,raw-batch,manual,automated,dev,approved-2026-10-20",
+      "apiAutomationIds": [],
+      "uiAutomationIds": [
+        "TC-PRB-UI-002"
+      ]
+    },
+    {
+      "testId": "TC-PRB-UI-003",
+      "acKey": "AC-07",
+      "title": "конфлікт F/B відхиляється без зміни даних",
+      "description": "ProductionRawBatchValidationUiTest#conflictingRawBatchIsRejectedWithoutChangingData. Чинна редакція від 20.10.2026; docs/PRODUCTION_RAW_BATCH_VALIDATION.md. 1. Через API підготувати F/A; зняти стан.\n2. Відкрити форму для F й дочекатися рецепта.\n3. Якщо B доступна, вибрати B. Якщо кнопка активна — натиснути її та перевірити HTTP 400 з помилкою `batchUuid`, відкриту форму й збережений номер F. Активна кнопка та POST є погодженою нормальною поведінкою.\n4. Перевірити видиме пояснення з F і початковою A, незмінність журналу, загальних/попартійних залишків та інгредієнтів. Якщо вибір відфільтрований/заблокований — перевірити збереження A та незмінність стану.\nОчікування: конфлікт не збережений; у F лише A; UI пояснює причину. Не вимагається відсутність POST. Очікування погоджено користувачем 20.10.2026; автоматизація `ProductionRawBatchValidationUiTest#conflictingRawBatchIsRejectedWithoutChangingData`.",
+      "preconditions": "ERP dev; ADMIN; власна локація, техкарта R1×10 + R2×5 → P×1; R1 MANUAL з A/B по 500, R2 FIFO; унікальний F; use.database=false. Для UI — власна зміна й Chromium.",
+      "testData": "ProductionRawBatchFixture; усі випуски та власні довідники очищуються; дані користувача не змінюються.",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Через API підготувати F/A; зняти стан.",
+          "expectedText": "конфлікт не збережений; у F лише A; UI пояснює причину. Не вимагається відсутність POST. Очікування погоджено користувачем 20.10.2026; автоматизація `ProductionRawBatchValidationUiTest#conflictingRawBatchIsRejectedWithoutChangingData`."
+        },
+        {
+          "stepOrder": 2,
+          "actionText": "Відкрити форму для F й дочекатися рецепта.",
+          "expectedText": "конфлікт не збережений; у F лише A; UI пояснює причину. Не вимагається відсутність POST. Очікування погоджено користувачем 20.10.2026; автоматизація `ProductionRawBatchValidationUiTest#conflictingRawBatchIsRejectedWithoutChangingData`."
+        },
+        {
+          "stepOrder": 3,
+          "actionText": "Якщо B доступна, вибрати B. Якщо кнопка активна — натиснути її та перевірити HTTP 400 з помилкою `batchUuid`, відкриту форму й збережений номер F. Активна кнопка та POST є погодженою нормальною поведінкою.",
+          "expectedText": "конфлікт не збережений; у F лише A; UI пояснює причину. Не вимагається відсутність POST. Очікування погоджено користувачем 20.10.2026; автоматизація `ProductionRawBatchValidationUiTest#conflictingRawBatchIsRejectedWithoutChangingData`."
+        },
+        {
+          "stepOrder": 4,
+          "actionText": "Перевірити видиме пояснення з F і початковою A, незмінність журналу, загальних/попартійних залишків та інгредієнтів. Якщо вибір відфільтрований/заблокований — перевірити збереження A та незмінність стану.",
+          "expectedText": "конфлікт не збережений; у F лише A; UI пояснює причину. Не вимагається відсутність POST. Очікування погоджено користувачем 20.10.2026; автоматизація `ProductionRawBatchValidationUiTest#conflictingRawBatchIsRejectedWithoutChangingData`."
+        }
+      ],
+      "expectedResult": "конфлікт не збережений; у F лише A; UI пояснює причину. Не вимагається відсутність POST. Очікування погоджено користувачем 20.10.2026; автоматизація `ProductionRawBatchValidationUiTest#conflictingRawBatchIsRejectedWithoutChangingData`.",
+      "priority": "CRITICAL",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "UI",
+      "tags": "production,raw-batch,manual,automated,dev,approved-2026-10-20",
+      "apiAutomationIds": [],
+      "uiAutomationIds": [
+        "TC-PRB-UI-003"
+      ]
+    },
+    {
+      "testId": "TC-PRB-UI-004",
+      "acKey": "AC-04",
+      "title": "новий номер після перегляду наявної партії",
+      "description": "ProductionRawBatchValidationUiTest#newFinishedBatchCanUseDifferentRawBatchAfterExistingBatchLookup. Чинна редакція від 20.10.2026; docs/PRODUCTION_RAW_BATCH_VALIDATION.md. 1. Через API підготувати F1/A; у формі ввести F1 й дочекатися рецепта.\n2. Змінити номер на новий F2, дочекатися нового lookup.\n3. Вибрати B, зберегти.\nОчікування: 200, F1 зберігає A, F2 використовує B; застаріле блокування не переноситься на новий номер.",
+      "preconditions": "ERP dev; ADMIN; власна локація, техкарта R1×10 + R2×5 → P×1; R1 MANUAL з A/B по 500, R2 FIFO; унікальний F; use.database=false. Для UI — власна зміна й Chromium.",
+      "testData": "ProductionRawBatchFixture; усі випуски та власні довідники очищуються; дані користувача не змінюються.",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Через API підготувати F1/A; у формі ввести F1 й дочекатися рецепта.",
+          "expectedText": "200, F1 зберігає A, F2 використовує B; застаріле блокування не переноситься на новий номер."
+        },
+        {
+          "stepOrder": 2,
+          "actionText": "Змінити номер на новий F2, дочекатися нового lookup.",
+          "expectedText": "200, F1 зберігає A, F2 використовує B; застаріле блокування не переноситься на новий номер."
+        },
+        {
+          "stepOrder": 3,
+          "actionText": "Вибрати B, зберегти.",
+          "expectedText": "200, F1 зберігає A, F2 використовує B; застаріле блокування не переноситься на новий номер."
+        }
+      ],
+      "expectedResult": "200, F1 зберігає A, F2 використовує B; застаріле блокування не переноситься на новий номер.",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "UI",
+      "tags": "production,raw-batch,manual,automated,dev,approved-2026-10-20",
+      "apiAutomationIds": [],
+      "uiAutomationIds": [
+        "TC-PRB-UI-004"
+      ]
+    }
+  ]
+}

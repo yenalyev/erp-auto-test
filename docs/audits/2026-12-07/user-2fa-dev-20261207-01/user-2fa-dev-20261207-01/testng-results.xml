@@ -1,0 +1,653 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testng-results ignored="0" total="16" passed="11" failed="5" skipped="0">
+  <reporter-output>
+  </reporter-output>
+  <suite started-at="2026-12-07T17:54:29 EET" name="User administration" finished-at="2026-12-07T17:59:04 EET" duration-ms="275510">
+    <groups>
+      <group name="users-table">
+        <method signature="UsersAdminUiTest.adaptsUsersTableAcrossViewports()[pri:0, instance:com.erp.tests.ui.UsersAdminUiTest@1578fa9]" name="adaptsUsersTableAcrossViewports" class="com.erp.tests.ui.UsersAdminUiTest"/>
+        <method signature="UsersAdminUiTest.longLoginAndNameWrap()[pri:0, instance:com.erp.tests.ui.UsersAdminUiTest@1578fa9]" name="longLoginAndNameWrap" class="com.erp.tests.ui.UsersAdminUiTest"/>
+        <method signature="UsersAdminUiTest.sortsFilteredUsersByAllFiveColumns()[pri:0, instance:com.erp.tests.ui.UsersAdminUiTest@1578fa9]" name="sortsFilteredUsersByAllFiveColumns" class="com.erp.tests.ui.UsersAdminUiTest"/>
+      </group> <!-- users-table -->
+      <group name="mfa-reset">
+        <method signature="UserMfaResetApiTest.concurrentResetsKeepMandatoryEnrollment()[pri:0, instance:com.erp.tests.functional.access.UserMfaResetApiTest@74a820bf]" name="concurrentResetsKeepMandatoryEnrollment" class="com.erp.tests.functional.access.UserMfaResetApiTest"/>
+        <method signature="UserMfaResetApiTest.readOnlyAndAnonymousResetAreDenied()[pri:0, instance:com.erp.tests.functional.access.UserMfaResetApiTest@74a820bf]" name="readOnlyAndAnonymousResetAreDenied" class="com.erp.tests.functional.access.UserMfaResetApiTest"/>
+        <method signature="UserMfaResetApiTest.repeatedResetWithoutOtpPreservesProfilesAndCredentials()[pri:0, instance:com.erp.tests.functional.access.UserMfaResetApiTest@74a820bf]" name="repeatedResetWithoutOtpPreservesProfilesAndCredentials" class="com.erp.tests.functional.access.UserMfaResetApiTest"/>
+        <method signature="UserMfaResetApiTest.unknownUserReturnsControlledError()[pri:0, instance:com.erp.tests.functional.access.UserMfaResetApiTest@74a820bf]" name="unknownUserReturnsControlledError" class="com.erp.tests.functional.access.UserMfaResetApiTest"/>
+        <method signature="UserMfaResetUiTest.cancellationKeepsExistingAuthenticator()[pri:0, instance:com.erp.tests.ui.UserMfaResetUiTest@15d236fd]" name="cancellationKeepsExistingAuthenticator" class="com.erp.tests.ui.UserMfaResetUiTest"/>
+        <method signature="UserMfaResetUiTest.profileShowsRequested2faButtonLabel()[pri:0, instance:com.erp.tests.ui.UserMfaResetUiTest@15d236fd]" name="profileShowsRequested2faButtonLabel" class="com.erp.tests.ui.UserMfaResetUiTest"/>
+        <method signature="UserMfaResetUiTest.readOnlyUserCannotSeeResetButton()[pri:0, instance:com.erp.tests.ui.UserMfaResetUiTest@15d236fd]" name="readOnlyUserCannotSeeResetButton" class="com.erp.tests.ui.UserMfaResetUiTest"/>
+        <method signature="UserMfaResetUiTest.resetRequiresNewAuthenticatorAndPreservesAccess()[pri:0, instance:com.erp.tests.ui.UserMfaResetUiTest@15d236fd]" name="resetRequiresNewAuthenticatorAndPreservesAccess" class="com.erp.tests.ui.UserMfaResetUiTest"/>
+      </group> <!-- mfa-reset -->
+    </groups>
+    <test started-at="2026-12-07T17:54:29 EET" name="Two-factor authentication reset API and UI" finished-at="2026-12-07T17:57:05 EET" duration-ms="156701">
+      <class name="com.erp.tests.ui.UserMfaResetUiTest">
+        <test-method is-config="true" signature="baseTestClassSetup()[pri:0, instance:com.erp.tests.ui.UserMfaResetUiTest@15d236fd]" started-at="2026-12-07T17:55:39 EET" name="baseTestClassSetup" finished-at="2026-12-07T17:55:39 EET" duration-ms="11" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- baseTestClassSetup -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.UserMfaResetUiTest@15d236fd]" started-at="2026-12-07T17:55:39 EET" name="testSetup" finished-at="2026-12-07T17:55:40 EET" duration-ms="212" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="cancellationKeepsExistingAuthenticator()[pri:0, instance:com.erp.tests.ui.UserMfaResetUiTest@15d236fd]" started-at="2026-12-07T17:55:40 EET" name="cancellationKeepsExistingAuthenticator" finished-at="2026-12-07T17:55:47 EET" duration-ms="6991" status="FAIL">
+          <exception class="java.lang.IllegalArgumentException">
+            <message>
+              <![CDATA[Invalid authenticator secret encoding]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[java.lang.IllegalArgumentException: Invalid authenticator secret encoding
+at com.erp.pages.MfaLoginPage.code(MfaLoginPage.java:113)
+at com.erp.pages.MfaLoginPage.submitEnrollment(MfaLoginPage.java:62)
+at com.erp.tests.ui.UserMfaResetUiTest.lambda$enroll$0(UserMfaResetUiTest.java:44)
+at io.qameta.allure.Allure.lambda$step$1(Allure.java:127)
+at io.qameta.allure.Allure.step(Allure.java:181)
+at io.qameta.allure.Allure.step(Allure.java:125)
+at com.erp.tests.ui.UserMfaResetUiTest.enroll(UserMfaResetUiTest.java:40)
+at com.erp.tests.ui.UserMfaResetUiTest.cancellationKeepsExistingAuthenticator(UserMfaResetUiTest.java:115)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:686)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
+at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
+at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:992)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)
+at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)
+at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+at org.testng.TestRunner.privateRun(TestRunner.java:739)
+at org.testng.TestRunner.run(TestRunner.java:614)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+at org.testng.TestNG.runSuites(TestNG.java:1112)
+at org.testng.TestNG.run(TestNG.java:1079)
+at org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:308)
+at org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:71)
+at org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:113)
+at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+]]>
+            </full-stacktrace>
+          </exception> <!-- java.lang.IllegalArgumentException -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cancellationKeepsExistingAuthenticator -->
+        <test-method is-config="true" signature="cleanupMfaUsers()[pri:0, instance:com.erp.tests.ui.UserMfaResetUiTest@15d236fd]" started-at="2026-12-07T17:55:48 EET" name="cleanupMfaUsers" finished-at="2026-12-07T17:55:50 EET" duration-ms="1872" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupMfaUsers -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.UserMfaResetUiTest@15d236fd]" started-at="2026-12-07T17:55:50 EET" name="uiTestTeardown" finished-at="2026-12-07T17:55:50 EET" duration-ms="18" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.UserMfaResetUiTest@15d236fd]" started-at="2026-12-07T17:55:50 EET" name="testTeardown" finished-at="2026-12-07T17:55:50 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.UserMfaResetUiTest@15d236fd]" started-at="2026-12-07T17:55:50 EET" name="testSetup" finished-at="2026-12-07T17:55:51 EET" duration-ms="285" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="profileShowsRequested2faButtonLabel()[pri:0, instance:com.erp.tests.ui.UserMfaResetUiTest@15d236fd]" started-at="2026-12-07T17:55:51 EET" name="profileShowsRequested2faButtonLabel" finished-at="2026-12-07T17:55:58 EET" duration-ms="7849" status="FAIL">
+          <exception class="org.opentest4j.AssertionFailedError">
+            <message>
+              <![CDATA[
+expected: "Скинути 2FA"
+ but was: "Скинути MFA"]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[org.opentest4j.AssertionFailedError: 
+expected: "Скинути 2FA"
+ but was: "Скинути MFA"
+at com.erp.tests.ui.UserMfaResetUiTest.profileShowsRequested2faButtonLabel(UserMfaResetUiTest.java:58)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:686)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
+at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
+at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:992)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)
+at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)
+at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+at org.testng.TestRunner.privateRun(TestRunner.java:739)
+at org.testng.TestRunner.run(TestRunner.java:614)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+at org.testng.TestNG.runSuites(TestNG.java:1112)
+at org.testng.TestNG.run(TestNG.java:1079)
+at org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:308)
+at org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:71)
+at org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:113)
+at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+]]>
+            </full-stacktrace>
+          </exception> <!-- org.opentest4j.AssertionFailedError -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- profileShowsRequested2faButtonLabel -->
+        <test-method is-config="true" signature="cleanupMfaUsers()[pri:0, instance:com.erp.tests.ui.UserMfaResetUiTest@15d236fd]" started-at="2026-12-07T17:55:59 EET" name="cleanupMfaUsers" finished-at="2026-12-07T17:56:01 EET" duration-ms="1933" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupMfaUsers -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.UserMfaResetUiTest@15d236fd]" started-at="2026-12-07T17:56:01 EET" name="uiTestTeardown" finished-at="2026-12-07T17:56:01 EET" duration-ms="8" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.UserMfaResetUiTest@15d236fd]" started-at="2026-12-07T17:56:01 EET" name="testTeardown" finished-at="2026-12-07T17:56:01 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.UserMfaResetUiTest@15d236fd]" started-at="2026-12-07T17:56:01 EET" name="testSetup" finished-at="2026-12-07T17:56:01 EET" duration-ms="136" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="readOnlyUserCannotSeeResetButton()[pri:0, instance:com.erp.tests.ui.UserMfaResetUiTest@15d236fd]" started-at="2026-12-07T17:56:01 EET" name="readOnlyUserCannotSeeResetButton" finished-at="2026-12-07T17:56:15 EET" duration-ms="14267" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- readOnlyUserCannotSeeResetButton -->
+        <test-method is-config="true" signature="cleanupMfaUsers()[pri:0, instance:com.erp.tests.ui.UserMfaResetUiTest@15d236fd]" started-at="2026-12-07T17:56:16 EET" name="cleanupMfaUsers" finished-at="2026-12-07T17:56:20 EET" duration-ms="3708" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupMfaUsers -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.UserMfaResetUiTest@15d236fd]" started-at="2026-12-07T17:56:20 EET" name="uiTestTeardown" finished-at="2026-12-07T17:56:20 EET" duration-ms="6" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.UserMfaResetUiTest@15d236fd]" started-at="2026-12-07T17:56:20 EET" name="testTeardown" finished-at="2026-12-07T17:56:20 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.UserMfaResetUiTest@15d236fd]" started-at="2026-12-07T17:56:20 EET" name="testSetup" finished-at="2026-12-07T17:56:20 EET" duration-ms="126" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="resetRequiresNewAuthenticatorAndPreservesAccess()[pri:0, instance:com.erp.tests.ui.UserMfaResetUiTest@15d236fd]" started-at="2026-12-07T17:56:20 EET" name="resetRequiresNewAuthenticatorAndPreservesAccess" finished-at="2026-12-07T17:57:00 EET" duration-ms="40088" status="FAIL">
+          <exception class="com.microsoft.playwright.TimeoutError">
+            <message>
+              <![CDATA[Error {
+  message='Timeout 30000ms exceeded.
+  name='TimeoutError
+  stack='TimeoutError: Timeout 30000ms exceeded.
+    at ProgressController.run (C:\Users\gigam\AppData\Local\Temp\playwright-java-11717988505446489037\package\lib\server\progress.js:75:26)
+    at Frame.click (C:\Users\gigam\AppData\Local\Temp\playwright-java-11717988505446489037\package\lib\server\frames.js:1021:23)
+    at FrameDispatcher.click (C:\Users\gigam\AppData\Local\Temp\playwright-java-11717988505446489037\package\lib\server\dispatchers\frameDispatcher.js:159:30)
+    at FrameDispatcher._handleCommand (C:\Users\gigam\AppData\Local\Temp\playwright-java-11717988505446489037\package\lib\server\dispatchers\dispatcher.js:94:40)
+    at DispatcherConnection.dispatch (C:\Users\gigam\AppData\Local\Temp\playwright-java-11717988505446489037\package\lib\server\dispatchers\dispatcher.js:361:39)
+    at runNextTicks (node:internal/process/task_queues:65:5)
+    at process.processImmediate (node:internal/timers:459:9)
+}
+Call log:
+-   - waiting for locator("#saveTOTP, #kc-form-buttons input[type='submit'], #kc-form-buttons button[type='submit']").first()
+]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[com.microsoft.playwright.TimeoutError: Error {
+  message='Timeout 30000ms exceeded.
+  name='TimeoutError
+  stack='TimeoutError: Timeout 30000ms exceeded.
+    at ProgressController.run (C:\Users\gigam\AppData\Local\Temp\playwright-java-11717988505446489037\package\lib\server\progress.js:75:26)
+    at Frame.click (C:\Users\gigam\AppData\Local\Temp\playwright-java-11717988505446489037\package\lib\server\frames.js:1021:23)
+    at FrameDispatcher.click (C:\Users\gigam\AppData\Local\Temp\playwright-java-11717988505446489037\package\lib\server\dispatchers\frameDispatcher.js:159:30)
+    at FrameDispatcher._handleCommand (C:\Users\gigam\AppData\Local\Temp\playwright-java-11717988505446489037\package\lib\server\dispatchers\dispatcher.js:94:40)
+    at DispatcherConnection.dispatch (C:\Users\gigam\AppData\Local\Temp\playwright-java-11717988505446489037\package\lib\server\dispatchers\dispatcher.js:361:39)
+    at runNextTicks (node:internal/process/task_queues:65:5)
+    at process.processImmediate (node:internal/timers:459:9)
+}
+Call log:
+-   - waiting for locator("#saveTOTP, #kc-form-buttons input[type='submit'], #kc-form-buttons button[type='submit']").first()
+
+at com.microsoft.playwright.impl.WaitableResult.get(WaitableResult.java:52)
+at com.microsoft.playwright.impl.ChannelOwner.runUntil(ChannelOwner.java:132)
+at com.microsoft.playwright.impl.Connection.sendMessage(Connection.java:130)
+at com.microsoft.playwright.impl.ChannelOwner.sendMessage(ChannelOwner.java:118)
+at com.microsoft.playwright.impl.FrameImpl.clickImpl(FrameImpl.java:252)
+at com.microsoft.playwright.impl.FrameImpl.lambda$click$8(FrameImpl.java:243)
+at com.microsoft.playwright.impl.LoggingSupport.lambda$withLogging$0(LoggingSupport.java:36)
+at com.microsoft.playwright.impl.LoggingSupport.withLogging(LoggingSupport.java:47)
+at com.microsoft.playwright.impl.ChannelOwner.withLogging(ChannelOwner.java:97)
+at com.microsoft.playwright.impl.LoggingSupport.withLogging(LoggingSupport.java:35)
+at com.microsoft.playwright.impl.FrameImpl.click(FrameImpl.java:243)
+at com.microsoft.playwright.impl.LocatorImpl.click(LocatorImpl.java:175)
+at com.microsoft.playwright.Locator.click(Locator.java:2493)
+at com.erp.pages.MfaLoginPage.submitEnrollment(MfaLoginPage.java:65)
+at com.erp.tests.ui.UserMfaResetUiTest.lambda$enroll$0(UserMfaResetUiTest.java:44)
+at io.qameta.allure.Allure.lambda$step$1(Allure.java:127)
+at io.qameta.allure.Allure.step(Allure.java:181)
+at io.qameta.allure.Allure.step(Allure.java:125)
+at com.erp.tests.ui.UserMfaResetUiTest.enroll(UserMfaResetUiTest.java:40)
+at com.erp.tests.ui.UserMfaResetUiTest.resetRequiresNewAuthenticatorAndPreservesAccess(UserMfaResetUiTest.java:67)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:686)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
+at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
+at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:992)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)
+at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)
+at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+at org.testng.TestRunner.privateRun(TestRunner.java:739)
+at org.testng.TestRunner.run(TestRunner.java:614)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+at org.testng.TestNG.runSuites(TestNG.java:1112)
+at org.testng.TestNG.run(TestNG.java:1079)
+at org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:308)
+at org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:71)
+at org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:113)
+at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+Caused by: com.microsoft.playwright.TimeoutError: Error {
+  message='Timeout 30000ms exceeded.
+  name='TimeoutError
+  stack='TimeoutError: Timeout 30000ms exceeded.
+    at ProgressController.run (C:\Users\gigam\AppData\Local\Temp\playwright-java-11717988505446489037\package\lib\server\progress.js:75:26)
+    at Frame.click (C:\Users\gigam\AppData\Local\Temp\playwright-java-11717988505446489037\package\lib\server\frames.js:1021:23)
+    at FrameDispatcher.click (C:\Users\gigam\AppData\Local\Temp\playwright-java-11717988505446489037\package\lib\server\dispatchers\frameDispatcher.js:159:30)
+    at FrameDispatcher._handleCommand (C:\Users\gigam\AppData\Local\Temp\playwright-java-11717988505446489037\package\lib\server\dispatchers\dispatcher.js:94:40)
+    at DispatcherConnection.dispatch (C:\Users\gigam\AppData\Local\Temp\playwright-java-11717988505446489037\package\lib\server\dispatchers\dispatcher.js:361:39)
+    at runNextTicks (node:internal/process/task_queues:65:5)
+    at process.processImmediate (node:internal/timers:459:9)
+}
+Call log:
+-   - waiting for locator("#saveTOTP, #kc-form-buttons input[type='submit'], #kc-form-buttons button[type='submit']").first()
+
+at com.microsoft.playwright.impl.Connection.dispatch(Connection.java:254)
+at com.microsoft.playwright.impl.Connection.processOneMessage(Connection.java:211)
+at com.microsoft.playwright.impl.ChannelOwner.runUntil(ChannelOwner.java:130)
+... 48 more
+]]>
+            </full-stacktrace>
+          </exception> <!-- com.microsoft.playwright.TimeoutError -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- resetRequiresNewAuthenticatorAndPreservesAccess -->
+        <test-method is-config="true" signature="cleanupMfaUsers()[pri:0, instance:com.erp.tests.ui.UserMfaResetUiTest@15d236fd]" started-at="2026-12-07T17:57:02 EET" name="cleanupMfaUsers" finished-at="2026-12-07T17:57:05 EET" duration-ms="3771" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupMfaUsers -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.UserMfaResetUiTest@15d236fd]" started-at="2026-12-07T17:57:05 EET" name="uiTestTeardown" finished-at="2026-12-07T17:57:05 EET" duration-ms="9" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.UserMfaResetUiTest@15d236fd]" started-at="2026-12-07T17:57:05 EET" name="testTeardown" finished-at="2026-12-07T17:57:05 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="classTeardown()[pri:0, instance:com.erp.tests.ui.UserMfaResetUiTest@15d236fd]" started-at="2026-12-07T17:57:05 EET" name="classTeardown" finished-at="2026-12-07T17:57:05 EET" duration-ms="18" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- classTeardown -->
+      </class> <!-- com.erp.tests.ui.UserMfaResetUiTest -->
+      <class name="com.erp.tests.functional.access.UserMfaResetApiTest">
+        <test-method is-config="true" signature="baseTestClassSetup()[pri:0, instance:com.erp.tests.functional.access.UserMfaResetApiTest@74a820bf]" started-at="2026-12-07T17:54:29 EET" name="baseTestClassSetup" finished-at="2026-12-07T17:54:29 EET" duration-ms="16" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- baseTestClassSetup -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.access.UserMfaResetApiTest@74a820bf]" started-at="2026-12-07T17:54:29 EET" name="testSetup" finished-at="2026-12-07T17:54:29 EET" duration-ms="3" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="concurrentResetsKeepMandatoryEnrollment()[pri:0, instance:com.erp.tests.functional.access.UserMfaResetApiTest@74a820bf]" started-at="2026-12-07T17:54:29 EET" name="concurrentResetsKeepMandatoryEnrollment" finished-at="2026-12-07T17:54:54 EET" duration-ms="24631" status="FAIL">
+          <exception class="java.lang.IllegalArgumentException">
+            <message>
+              <![CDATA[Invalid authenticator secret encoding]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[java.lang.IllegalArgumentException: Invalid authenticator secret encoding
+at com.erp.pages.MfaLoginPage.code(MfaLoginPage.java:113)
+at com.erp.pages.MfaLoginPage.submitEnrollment(MfaLoginPage.java:62)
+at com.erp.tests.functional.access.UserMfaResetApiTest.concurrentResetsKeepMandatoryEnrollment(UserMfaResetApiTest.java:110)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:686)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
+at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
+at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:992)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)
+at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)
+at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+at org.testng.TestRunner.privateRun(TestRunner.java:739)
+at org.testng.TestRunner.run(TestRunner.java:614)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+at org.testng.TestNG.runSuites(TestNG.java:1112)
+at org.testng.TestNG.run(TestNG.java:1079)
+at org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:308)
+at org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:71)
+at org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:113)
+at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+]]>
+            </full-stacktrace>
+          </exception> <!-- java.lang.IllegalArgumentException -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- concurrentResetsKeepMandatoryEnrollment -->
+        <test-method is-config="true" signature="cleanupMfaUsers()[pri:0, instance:com.erp.tests.functional.access.UserMfaResetApiTest@74a820bf]" started-at="2026-12-07T17:54:54 EET" name="cleanupMfaUsers" finished-at="2026-12-07T17:54:59 EET" duration-ms="4678" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupMfaUsers -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.access.UserMfaResetApiTest@74a820bf]" started-at="2026-12-07T17:54:59 EET" name="testTeardown" finished-at="2026-12-07T17:54:59 EET" duration-ms="4" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.access.UserMfaResetApiTest@74a820bf]" started-at="2026-12-07T17:54:59 EET" name="testSetup" finished-at="2026-12-07T17:54:59 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="readOnlyAndAnonymousResetAreDenied()[pri:0, instance:com.erp.tests.functional.access.UserMfaResetApiTest@74a820bf]" started-at="2026-12-07T17:54:59 EET" name="readOnlyAndAnonymousResetAreDenied" finished-at="2026-12-07T17:55:12 EET" duration-ms="12991" status="FAIL">
+          <exception class="java.lang.IllegalArgumentException">
+            <message>
+              <![CDATA[Invalid authenticator secret encoding]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[java.lang.IllegalArgumentException: Invalid authenticator secret encoding
+at com.erp.pages.MfaLoginPage.code(MfaLoginPage.java:113)
+at com.erp.pages.MfaLoginPage.submitEnrollment(MfaLoginPage.java:62)
+at com.erp.tests.functional.access.UserMfaResetApiTest.readOnlyAndAnonymousResetAreDenied(UserMfaResetApiTest.java:69)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:686)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
+at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
+at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:992)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)
+at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)
+at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+at org.testng.TestRunner.privateRun(TestRunner.java:739)
+at org.testng.TestRunner.run(TestRunner.java:614)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+at org.testng.TestNG.runSuites(TestNG.java:1112)
+at org.testng.TestNG.run(TestNG.java:1079)
+at org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:308)
+at org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:71)
+at org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:113)
+at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+]]>
+            </full-stacktrace>
+          </exception> <!-- java.lang.IllegalArgumentException -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- readOnlyAndAnonymousResetAreDenied -->
+        <test-method is-config="true" signature="cleanupMfaUsers()[pri:0, instance:com.erp.tests.functional.access.UserMfaResetApiTest@74a820bf]" started-at="2026-12-07T17:55:12 EET" name="cleanupMfaUsers" finished-at="2026-12-07T17:55:16 EET" duration-ms="4242" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupMfaUsers -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.access.UserMfaResetApiTest@74a820bf]" started-at="2026-12-07T17:55:16 EET" name="testTeardown" finished-at="2026-12-07T17:55:16 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.access.UserMfaResetApiTest@74a820bf]" started-at="2026-12-07T17:55:16 EET" name="testSetup" finished-at="2026-12-07T17:55:16 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="repeatedResetWithoutOtpPreservesProfilesAndCredentials()[pri:0, instance:com.erp.tests.functional.access.UserMfaResetApiTest@74a820bf]" started-at="2026-12-07T17:55:16 EET" name="repeatedResetWithoutOtpPreservesProfilesAndCredentials" finished-at="2026-12-07T17:55:29 EET" duration-ms="12702" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- repeatedResetWithoutOtpPreservesProfilesAndCredentials -->
+        <test-method is-config="true" signature="cleanupMfaUsers()[pri:0, instance:com.erp.tests.functional.access.UserMfaResetApiTest@74a820bf]" started-at="2026-12-07T17:55:29 EET" name="cleanupMfaUsers" finished-at="2026-12-07T17:55:33 EET" duration-ms="3987" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupMfaUsers -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.access.UserMfaResetApiTest@74a820bf]" started-at="2026-12-07T17:55:33 EET" name="testTeardown" finished-at="2026-12-07T17:55:33 EET" duration-ms="3" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.access.UserMfaResetApiTest@74a820bf]" started-at="2026-12-07T17:55:33 EET" name="testSetup" finished-at="2026-12-07T17:55:33 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="unknownUserReturnsControlledError()[pri:0, instance:com.erp.tests.functional.access.UserMfaResetApiTest@74a820bf]" started-at="2026-12-07T17:55:33 EET" name="unknownUserReturnsControlledError" finished-at="2026-12-07T17:55:37 EET" duration-ms="4765" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- unknownUserReturnsControlledError -->
+        <test-method is-config="true" signature="cleanupMfaUsers()[pri:0, instance:com.erp.tests.functional.access.UserMfaResetApiTest@74a820bf]" started-at="2026-12-07T17:55:37 EET" name="cleanupMfaUsers" finished-at="2026-12-07T17:55:39 EET" duration-ms="1808" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupMfaUsers -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.access.UserMfaResetApiTest@74a820bf]" started-at="2026-12-07T17:55:39 EET" name="testTeardown" finished-at="2026-12-07T17:55:39 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="classTeardown()[pri:0, instance:com.erp.tests.functional.access.UserMfaResetApiTest@74a820bf]" started-at="2026-12-07T17:55:39 EET" name="classTeardown" finished-at="2026-12-07T17:55:39 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- classTeardown -->
+      </class> <!-- com.erp.tests.functional.access.UserMfaResetApiTest -->
+    </test> <!-- Two-factor authentication reset API and UI -->
+    <test started-at="2026-12-07T17:57:06 EET" name="Password reset API and UI" finished-at="2026-12-07T17:57:06 EET" duration-ms="1">
+    </test> <!-- Password reset API and UI -->
+    <test started-at="2026-12-07T17:57:06 EET" name="User profile regression" finished-at="2026-12-07T17:59:04 EET" duration-ms="118734">
+      <class name="com.erp.tests.ui.UsersAdminUiTest">
+        <test-method is-config="true" signature="globalSetup()[pri:0, instance:com.erp.tests.ui.UsersAdminUiTest@1578fa9]" started-at="2026-12-07T17:54:16 EET" name="globalSetup" finished-at="2026-12-07T17:54:29 EET" duration-ms="12665" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- globalSetup -->
+        <test-method is-config="true" signature="baseTestClassSetup()[pri:0, instance:com.erp.tests.ui.UsersAdminUiTest@1578fa9]" started-at="2026-12-07T17:57:06 EET" name="baseTestClassSetup" finished-at="2026-12-07T17:57:06 EET" duration-ms="8" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- baseTestClassSetup -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.UsersAdminUiTest@1578fa9]" started-at="2026-12-07T17:57:06 EET" name="testSetup" finished-at="2026-12-07T17:57:06 EET" duration-ms="153" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="longLoginAndNameWrap()[pri:0, instance:com.erp.tests.ui.UsersAdminUiTest@1578fa9]" started-at="2026-12-07T17:57:06 EET" name="longLoginAndNameWrap" finished-at="2026-12-07T17:57:18 EET" duration-ms="12360" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- longLoginAndNameWrap -->
+        <test-method is-config="true" signature="cleanupUsers()[pri:0, instance:com.erp.tests.ui.UsersAdminUiTest@1578fa9]" started-at="2026-12-07T17:57:18 EET" name="cleanupUsers" finished-at="2026-12-07T17:57:20 EET" duration-ms="1606" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupUsers -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.UsersAdminUiTest@1578fa9]" started-at="2026-12-07T17:57:20 EET" name="uiTestTeardown" finished-at="2026-12-07T17:57:20 EET" duration-ms="16" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.UsersAdminUiTest@1578fa9]" started-at="2026-12-07T17:57:20 EET" name="testTeardown" finished-at="2026-12-07T17:57:20 EET" duration-ms="3" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.UsersAdminUiTest@1578fa9]" started-at="2026-12-07T17:57:20 EET" name="testSetup" finished-at="2026-12-07T17:57:20 EET" duration-ms="206" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="sortsFilteredUsersByAllFiveColumns()[pri:0, instance:com.erp.tests.ui.UsersAdminUiTest@1578fa9]" started-at="2026-12-07T17:57:20 EET" name="sortsFilteredUsersByAllFiveColumns" finished-at="2026-12-07T17:57:54 EET" duration-ms="33446" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- sortsFilteredUsersByAllFiveColumns -->
+        <test-method is-config="true" signature="cleanupUsers()[pri:0, instance:com.erp.tests.ui.UsersAdminUiTest@1578fa9]" started-at="2026-12-07T17:57:55 EET" name="cleanupUsers" finished-at="2026-12-07T17:58:00 EET" duration-ms="4529" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupUsers -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.UsersAdminUiTest@1578fa9]" started-at="2026-12-07T17:58:00 EET" name="uiTestTeardown" finished-at="2026-12-07T17:58:00 EET" duration-ms="9" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.UsersAdminUiTest@1578fa9]" started-at="2026-12-07T17:58:00 EET" name="testTeardown" finished-at="2026-12-07T17:58:00 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.UsersAdminUiTest@1578fa9]" started-at="2026-12-07T17:58:00 EET" name="testSetup" finished-at="2026-12-07T17:58:00 EET" duration-ms="194" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="adaptsUsersTableAcrossViewports()[pri:0, instance:com.erp.tests.ui.UsersAdminUiTest@1578fa9]" started-at="2026-12-07T17:58:00 EET" name="adaptsUsersTableAcrossViewports" finished-at="2026-12-07T17:58:10 EET" duration-ms="10695" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- adaptsUsersTableAcrossViewports -->
+        <test-method is-config="true" signature="cleanupUsers()[pri:0, instance:com.erp.tests.ui.UsersAdminUiTest@1578fa9]" started-at="2026-12-07T17:58:11 EET" name="cleanupUsers" finished-at="2026-12-07T17:58:14 EET" duration-ms="2986" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupUsers -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.UsersAdminUiTest@1578fa9]" started-at="2026-12-07T17:58:14 EET" name="uiTestTeardown" finished-at="2026-12-07T17:58:14 EET" duration-ms="10" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.UsersAdminUiTest@1578fa9]" started-at="2026-12-07T17:58:14 EET" name="testTeardown" finished-at="2026-12-07T17:58:14 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.UsersAdminUiTest@1578fa9]" started-at="2026-12-07T17:58:14 EET" name="testSetup" finished-at="2026-12-07T17:58:14 EET" duration-ms="121" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="usersListLanding()[pri:0, instance:com.erp.tests.ui.UsersAdminUiTest@1578fa9]" started-at="2026-12-07T17:58:14 EET" name="usersListLanding" finished-at="2026-12-07T17:58:21 EET" duration-ms="7479" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- usersListLanding -->
+        <test-method is-config="true" signature="cleanupUsers()[pri:0, instance:com.erp.tests.ui.UsersAdminUiTest@1578fa9]" started-at="2026-12-07T17:58:23 EET" name="cleanupUsers" finished-at="2026-12-07T17:58:23 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupUsers -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.UsersAdminUiTest@1578fa9]" started-at="2026-12-07T17:58:23 EET" name="uiTestTeardown" finished-at="2026-12-07T17:58:23 EET" duration-ms="8" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.UsersAdminUiTest@1578fa9]" started-at="2026-12-07T17:58:23 EET" name="testTeardown" finished-at="2026-12-07T17:58:23 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.UsersAdminUiTest@1578fa9]" started-at="2026-12-07T17:58:23 EET" name="testSetup" finished-at="2026-12-07T17:58:24 EET" duration-ms="144" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="searchFilterByUsername()[pri:0, instance:com.erp.tests.ui.UsersAdminUiTest@1578fa9]" started-at="2026-12-07T17:58:24 EET" name="searchFilterByUsername" finished-at="2026-12-07T17:58:31 EET" duration-ms="7849" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- searchFilterByUsername -->
+        <test-method is-config="true" signature="cleanupUsers()[pri:0, instance:com.erp.tests.ui.UsersAdminUiTest@1578fa9]" started-at="2026-12-07T17:58:32 EET" name="cleanupUsers" finished-at="2026-12-07T17:58:33 EET" duration-ms="1105" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupUsers -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.UsersAdminUiTest@1578fa9]" started-at="2026-12-07T17:58:33 EET" name="uiTestTeardown" finished-at="2026-12-07T17:58:33 EET" duration-ms="14" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.UsersAdminUiTest@1578fa9]" started-at="2026-12-07T17:58:33 EET" name="testTeardown" finished-at="2026-12-07T17:58:33 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.UsersAdminUiTest@1578fa9]" started-at="2026-12-07T17:58:33 EET" name="testSetup" finished-at="2026-12-07T17:58:33 EET" duration-ms="208" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="viewUserDetail()[pri:0, instance:com.erp.tests.ui.UsersAdminUiTest@1578fa9]" started-at="2026-12-07T17:58:33 EET" name="viewUserDetail" finished-at="2026-12-07T17:58:41 EET" duration-ms="8089" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- viewUserDetail -->
+        <test-method is-config="true" signature="cleanupUsers()[pri:0, instance:com.erp.tests.ui.UsersAdminUiTest@1578fa9]" started-at="2026-12-07T17:58:42 EET" name="cleanupUsers" finished-at="2026-12-07T17:58:43 EET" duration-ms="1072" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupUsers -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.UsersAdminUiTest@1578fa9]" started-at="2026-12-07T17:58:43 EET" name="uiTestTeardown" finished-at="2026-12-07T17:58:43 EET" duration-ms="17" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.UsersAdminUiTest@1578fa9]" started-at="2026-12-07T17:58:43 EET" name="testTeardown" finished-at="2026-12-07T17:58:43 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.UsersAdminUiTest@1578fa9]" started-at="2026-12-07T17:58:43 EET" name="testSetup" finished-at="2026-12-07T17:58:43 EET" duration-ms="144" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="editUserFirstName()[pri:0, instance:com.erp.tests.ui.UsersAdminUiTest@1578fa9]" started-at="2026-12-07T17:58:43 EET" name="editUserFirstName" finished-at="2026-12-07T17:58:52 EET" duration-ms="9174" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- editUserFirstName -->
+        <test-method is-config="true" signature="cleanupUsers()[pri:0, instance:com.erp.tests.ui.UsersAdminUiTest@1578fa9]" started-at="2026-12-07T17:58:53 EET" name="cleanupUsers" finished-at="2026-12-07T17:58:54 EET" duration-ms="1022" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupUsers -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.UsersAdminUiTest@1578fa9]" started-at="2026-12-07T17:58:54 EET" name="uiTestTeardown" finished-at="2026-12-07T17:58:54 EET" duration-ms="11" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.UsersAdminUiTest@1578fa9]" started-at="2026-12-07T17:58:54 EET" name="testTeardown" finished-at="2026-12-07T17:58:54 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.UsersAdminUiTest@1578fa9]" started-at="2026-12-07T17:58:54 EET" name="testSetup" finished-at="2026-12-07T17:58:54 EET" duration-ms="203" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="sidebarNavigationToUsers()[pri:0, instance:com.erp.tests.ui.UsersAdminUiTest@1578fa9]" started-at="2026-12-07T17:58:54 EET" name="sidebarNavigationToUsers" finished-at="2026-12-07T17:59:02 EET" duration-ms="8105" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- sidebarNavigationToUsers -->
+        <test-method is-config="true" signature="cleanupUsers()[pri:0, instance:com.erp.tests.ui.UsersAdminUiTest@1578fa9]" started-at="2026-12-07T17:59:04 EET" name="cleanupUsers" finished-at="2026-12-07T17:59:04 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupUsers -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.UsersAdminUiTest@1578fa9]" started-at="2026-12-07T17:59:04 EET" name="uiTestTeardown" finished-at="2026-12-07T17:59:04 EET" duration-ms="9" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.UsersAdminUiTest@1578fa9]" started-at="2026-12-07T17:59:04 EET" name="testTeardown" finished-at="2026-12-07T17:59:04 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="classTeardown()[pri:0, instance:com.erp.tests.ui.UsersAdminUiTest@1578fa9]" started-at="2026-12-07T17:59:04 EET" name="classTeardown" finished-at="2026-12-07T17:59:04 EET" duration-ms="30" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- classTeardown -->
+        <test-method is-config="true" signature="globalTeardown()[pri:0, instance:com.erp.tests.ui.UsersAdminUiTest@1578fa9]" started-at="2026-12-07T17:59:04 EET" name="globalTeardown" finished-at="2026-12-07T17:59:05 EET" duration-ms="320" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- globalTeardown -->
+      </class> <!-- com.erp.tests.ui.UsersAdminUiTest -->
+    </test> <!-- User profile regression -->
+  </suite> <!-- User administration -->
+</testng-results>

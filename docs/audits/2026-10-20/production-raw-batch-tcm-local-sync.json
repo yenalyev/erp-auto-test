@@ -1,0 +1,229 @@
+{
+  "baseUrl": "http://127.0.0.1:18100",
+  "feature": {
+    "created": false,
+    "updated": true
+  },
+  "acceptanceCriteria": {
+    "created": [],
+    "updated": [
+      "AC-01",
+      "AC-02",
+      "AC-03",
+      "AC-04",
+      "AC-05",
+      "AC-06",
+      "AC-07",
+      "AC-08"
+    ]
+  },
+  "testCases": {
+    "created": [],
+    "updated": [
+      "TC-PRB-API-001",
+      "TC-PRB-API-002",
+      "TC-PRB-API-003",
+      "TC-PRB-API-004",
+      "TC-PRB-API-005",
+      "TC-PRB-API-006",
+      "TC-PRB-API-007",
+      "TC-PRB-API-008",
+      "TC-PRB-API-009",
+      "TC-PRB-API-010",
+      "TC-PRB-API-011",
+      "TC-PRB-API-012",
+      "TC-PRB-API-013",
+      "TC-PRB-UI-001",
+      "TC-PRB-UI-002",
+      "TC-PRB-UI-003",
+      "TC-PRB-UI-004"
+    ]
+  },
+  "verification": {
+    "featureId": "REQ-PROD-RAW-BATCH",
+    "parentFeatureId": "REQ-WMS-013",
+    "status": "ACTIVE",
+    "documentationLength": 3080,
+    "documentationSha256": "9e09caf2797c2639f018d86e878879baaee04f9c19377f02837b457f30a6edeb",
+    "sourceDocumentationSha256": "9e09caf2797c2639f018d86e878879baaee04f9c19377f02837b457f30a6edeb",
+    "requiredAcPresent": true,
+    "managedAcCount": 8,
+    "managedCaseCount": 17,
+    "automatedCaseCount": 17,
+    "manualCaseCount": 0,
+    "allCasesPresent": true,
+    "documentationMatchesSource": true,
+    "testCases": {
+      "TC-PRB-API-001": {
+        "featureId": "REQ-PROD-RAW-BATCH",
+        "acId": "AC-01",
+        "status": "ACTIVE",
+        "apiAutomationIds": [
+          "TC-PRB-API-001"
+        ],
+        "uiAutomationIds": [],
+        "stepCount": 3
+      },
+      "TC-PRB-API-002": {
+        "featureId": "REQ-PROD-RAW-BATCH",
+        "acId": "AC-02",
+        "status": "ACTIVE",
+        "apiAutomationIds": [
+          "TC-PRB-API-002"
+        ],
+        "uiAutomationIds": [],
+        "stepCount": 2
+      },
+      "TC-PRB-API-003": {
+        "featureId": "REQ-PROD-RAW-BATCH",
+        "acId": "AC-03",
+        "status": "ACTIVE",
+        "apiAutomationIds": [
+          "TC-PRB-API-003"
+        ],
+        "uiAutomationIds": [],
+        "stepCount": 2
+      },
+      "TC-PRB-API-004": {
+        "featureId": "REQ-PROD-RAW-BATCH",
+        "acId": "AC-01",
+        "status": "ACTIVE",
+        "apiAutomationIds": [
+          "TC-PRB-API-004"
+        ],
+        "uiAutomationIds": [],
+        "stepCount": 2
+      },
+      "TC-PRB-API-005": {
+        "featureId": "REQ-PROD-RAW-BATCH",
+        "acId": "AC-04",
+        "status": "ACTIVE",
+        "apiAutomationIds": [
+          "TC-PRB-API-005"
+        ],
+        "uiAutomationIds": [],
+        "stepCount": 2
+      },
+      "TC-PRB-API-006": {
+        "featureId": "REQ-PROD-RAW-BATCH",
+        "acId": "AC-04",
+        "status": "ACTIVE",
+        "apiAutomationIds": [
+          "TC-PRB-API-006"
+        ],
+        "uiAutomationIds": [],
+        "stepCount": 3
+      },
+      "TC-PRB-API-007": {
+        "featureId": "REQ-PROD-RAW-BATCH",
+        "acId": "AC-04",
+        "status": "ACTIVE",
+        "apiAutomationIds": [
+          "TC-PRB-API-007"
+        ],
+        "uiAutomationIds": [],
+        "stepCount": 2
+      },
+      "TC-PRB-API-008": {
+        "featureId": "REQ-PROD-RAW-BATCH",
+        "acId": "AC-06",
+        "status": "ACTIVE",
+        "apiAutomationIds": [
+          "TC-PRB-API-008"
+        ],
+        "uiAutomationIds": [],
+        "stepCount": 2
+      },
+      "TC-PRB-API-009": {
+        "featureId": "REQ-PROD-RAW-BATCH",
+        "acId": "AC-05",
+        "status": "ACTIVE",
+        "apiAutomationIds": [
+          "TC-PRB-API-009"
+        ],
+        "uiAutomationIds": [],
+        "stepCount": 2
+      },
+      "TC-PRB-API-010": {
+        "featureId": "REQ-PROD-RAW-BATCH",
+        "acId": "AC-05",
+        "status": "ACTIVE",
+        "apiAutomationIds": [
+          "TC-PRB-API-010"
+        ],
+        "uiAutomationIds": [],
+        "stepCount": 2
+      },
+      "TC-PRB-API-011": {
+        "featureId": "REQ-PROD-RAW-BATCH",
+        "acId": "AC-06",
+        "status": "ACTIVE",
+        "apiAutomationIds": [
+          "TC-PRB-API-011"
+        ],
+        "uiAutomationIds": [],
+        "stepCount": 2
+      },
+      "TC-PRB-API-012": {
+        "featureId": "REQ-PROD-RAW-BATCH",
+        "acId": "AC-02",
+        "status": "ACTIVE",
+        "apiAutomationIds": [
+          "TC-PRB-API-012"
+        ],
+        "uiAutomationIds": [],
+        "stepCount": 3
+      },
+      "TC-PRB-API-013": {
+        "featureId": "REQ-PROD-RAW-BATCH",
+        "acId": "AC-08",
+        "status": "ACTIVE",
+        "apiAutomationIds": [
+          "TC-PRB-API-013"
+        ],
+        "uiAutomationIds": [],
+        "stepCount": 2
+      },
+      "TC-PRB-UI-001": {
+        "featureId": "REQ-PROD-RAW-BATCH",
+        "acId": "AC-01",
+        "status": "ACTIVE",
+        "apiAutomationIds": [],
+        "uiAutomationIds": [
+          "TC-PRB-UI-001"
+        ],
+        "stepCount": 3
+      },
+      "TC-PRB-UI-002": {
+        "featureId": "REQ-PROD-RAW-BATCH",
+        "acId": "AC-01",
+        "status": "ACTIVE",
+        "apiAutomationIds": [],
+        "uiAutomationIds": [
+          "TC-PRB-UI-002"
+        ],
+        "stepCount": 3
+      },
+      "TC-PRB-UI-003": {
+        "featureId": "REQ-PROD-RAW-BATCH",
+        "acId": "AC-07",
+        "status": "ACTIVE",
+        "apiAutomationIds": [],
+        "uiAutomationIds": [
+          "TC-PRB-UI-003"
+        ],
+        "stepCount": 4
+      },
+      "TC-PRB-UI-004": {
+        "featureId": "REQ-PROD-RAW-BATCH",
+        "acId": "AC-04",
+        "status": "ACTIVE",
+        "apiAutomationIds": [],
+        "uiAutomationIds": [
+          "TC-PRB-UI-004"
+        ],
+        "stepCount": 3
+      }
+    }
+  }
+}

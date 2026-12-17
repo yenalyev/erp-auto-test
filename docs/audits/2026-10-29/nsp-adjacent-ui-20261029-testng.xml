@@ -1,0 +1,426 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testng-results ignored="0" total="5" passed="0" failed="1" skipped="4">
+  <reporter-output>
+  </reporter-output>
+  <suite started-at="2026-10-29T10:52:43 EET" name="Surefire suite" finished-at="2026-10-29T10:53:12 EET" duration-ms="29706">
+    <groups>
+    </groups>
+    <test started-at="2026-10-29T10:52:43 EET" name="Surefire test" finished-at="2026-10-29T10:53:12 EET" duration-ms="29706">
+      <class name="com.erp.tests.ui.NonSeriesTransferUiTest">
+        <test-method is-config="true" signature="globalSetup()[pri:0, instance:com.erp.tests.ui.NonSeriesTransferUiTest@7132a9dc]" started-at="2026-10-29T10:52:25 EET" name="globalSetup" finished-at="2026-10-29T10:52:43 EET" duration-ms="17311" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- globalSetup -->
+        <test-method is-config="true" signature="baseTestClassSetup()[pri:0, instance:com.erp.tests.ui.NonSeriesTransferUiTest@7132a9dc]" started-at="2026-10-29T10:52:43 EET" name="baseTestClassSetup" finished-at="2026-10-29T10:52:43 EET" duration-ms="119" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- baseTestClassSetup -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.NonSeriesTransferUiTest@7132a9dc]" started-at="2026-10-29T10:52:43 EET" name="testSetup" finished-at="2026-10-29T10:52:43 EET" duration-ms="536" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="batchInspectorRendersNonSeriesProductionAndIngredients()[pri:0, instance:com.erp.tests.ui.NonSeriesTransferUiTest@7132a9dc]" started-at="2026-10-29T10:52:44 EET" name="batchInspectorRendersNonSeriesProductionAndIngredients" finished-at="2026-10-29T10:53:07 EET" duration-ms="23092" status="FAIL">
+          <exception class="java.lang.RuntimeException">
+            <message>
+              <![CDATA[Fixture setup critical failure: Create storage (status=503, body=no available server, request=Request method: POST Request URI: https://dev.cukerochka.sbs/server/api/v1/storages Proxy: <none> Request params: <none> Query params: <none> Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=application/json Cookies: <redacted> Multiparts: <none> Body: { "name": "nsp-transfer-81db58dd-1e57-4345-bae1-f2ea982491bf-b--loc_1793263986987_T1", "alias": null, "parentId": null, "kind": "LOCATION", "features": [ "RELOCATIONS", "PRODUCE" ], "milUnitType": null, "milUnitNumber": null, "relation": "INTERNAL", "identifierNumber": null, "accessMode": "FULL_ACCESS", "nameForInvoices": null, "orderHub": false, "productionGroup": false })]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[java.lang.RuntimeException: Fixture setup critical failure: Create storage (status=503, body=no available server, request=Request method: POST Request URI: https://dev.cukerochka.sbs/server/api/v1/storages Proxy: <none> Request params: <none> Query params: <none> Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=application/json Cookies: <redacted> Multiparts: <none> Body: { "name": "nsp-transfer-81db58dd-1e57-4345-bae1-f2ea982491bf-b--loc_1793263986987_T1", "alias": null, "parentId": null, "kind": "LOCATION", "features": [ "RELOCATIONS", "PRODUCE" ], "milUnitType": null, "milUnitNumber": null, "relation": "INTERNAL", "identifierNumber": null, "accessMode": "FULL_ACCESS", "nameForInvoices": null, "orderHub": false, "productionGroup": false })
+at com.erp.fixtures.BaseFixture.validateSuccess(BaseFixture.java:353)
+at com.erp.fixtures.StorageFixture.createStorage(StorageFixture.java:162)
+at com.erp.fixtures.NonSeriesTransferFixture.location(NonSeriesTransferFixture.java:74)
+at com.erp.fixtures.NonSeriesTransferFixture.prepare(NonSeriesTransferFixture.java:61)
+at com.erp.fixtures.NonSeriesTransferFixture.prepare(NonSeriesTransferFixture.java:57)
+at com.erp.tests.ui.NonSeriesTransferUiTest.prepare(NonSeriesTransferUiTest.java:35)
+at com.erp.tests.ui.NonSeriesTransferUiTest.batchInspectorRendersNonSeriesProductionAndIngredients(NonSeriesTransferUiTest.java:146)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:686)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
+at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
+at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:992)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)
+at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)
+at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+at org.testng.TestRunner.privateRun(TestRunner.java:739)
+at org.testng.TestRunner.run(TestRunner.java:614)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+at org.testng.TestNG.runSuites(TestNG.java:1112)
+at org.testng.TestNG.run(TestNG.java:1079)
+at org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:155)
+at org.apache.maven.surefire.testng.TestNGDirectoryTestSuite.executeSingleClass(TestNGDirectoryTestSuite.java:102)
+at org.apache.maven.surefire.testng.TestNGDirectoryTestSuite.execute(TestNGDirectoryTestSuite.java:91)
+at org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:137)
+at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+]]>
+            </full-stacktrace>
+          </exception> <!-- java.lang.RuntimeException -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- batchInspectorRendersNonSeriesProductionAndIngredients -->
+        <test-method is-config="true" signature="cleanupTransferData()[pri:0, instance:com.erp.tests.ui.NonSeriesTransferUiTest@7132a9dc]" started-at="2026-10-29T10:53:07 EET" name="cleanupTransferData" finished-at="2026-10-29T10:53:09 EET" duration-ms="1947" status="FAIL">
+          <exception class="java.lang.AssertionError">
+            <message>
+              <![CDATA[[Cleanup nsp-transfer-81db58dd-1e57-4345-bae1-f2ea982491bf] 
+Expecting empty but was: ["java.lang.RuntimeException: Fixture setup critical failure: Get storage by id 6346 (status=503, body=no available server, request=Request method: GET Request URI: https://dev.cukerochka.sbs/server/api/v1/storages/6346 Proxy: <none> Request params: <none> Query params: <none> Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=application/json Cookies: <redacted> Multiparts: <none> Body: <none>)"]]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[java.lang.AssertionError: [Cleanup nsp-transfer-81db58dd-1e57-4345-bae1-f2ea982491bf] 
+Expecting empty but was: ["java.lang.RuntimeException: Fixture setup critical failure: Get storage by id 6346 (status=503, body=no available server, request=Request method: GET Request URI: https://dev.cukerochka.sbs/server/api/v1/storages/6346 Proxy: <none> Request params: <none> Query params: <none> Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=application/json Cookies: <redacted> Multiparts: <none> Body: <none>)"]
+at com.erp.fixtures.NonSeriesTransferFixture.cleanup(NonSeriesTransferFixture.java:248)
+at com.erp.fixtures.NonSeriesAdjacentFixture.cleanup(NonSeriesAdjacentFixture.java:182)
+at com.erp.tests.ui.NonSeriesTransferUiTest.cleanupTransferData(NonSeriesTransferUiTest.java:31)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethodConsideringTimeout(MethodInvocationHelper.java:71)
+at org.testng.internal.invokers.ConfigInvoker.invokeConfigurationMethod(ConfigInvoker.java:400)
+at org.testng.internal.invokers.ConfigInvoker.invokeConfigurations(ConfigInvoker.java:333)
+at org.testng.internal.invokers.TestInvoker.runConfigMethods(TestInvoker.java:833)
+at org.testng.internal.invokers.TestInvoker.runAfterConfigurations(TestInvoker.java:802)
+at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:778)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
+at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
+at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:992)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)
+at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)
+at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+at org.testng.TestRunner.privateRun(TestRunner.java:739)
+at org.testng.TestRunner.run(TestRunner.java:614)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+at org.testng.TestNG.runSuites(TestNG.java:1112)
+at org.testng.TestNG.run(TestNG.java:1079)
+at org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:155)
+at org.apache.maven.surefire.testng.TestNGDirectoryTestSuite.executeSingleClass(TestNGDirectoryTestSuite.java:102)
+at org.apache.maven.surefire.testng.TestNGDirectoryTestSuite.execute(TestNGDirectoryTestSuite.java:91)
+at org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:137)
+at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+]]>
+            </full-stacktrace>
+          </exception> <!-- java.lang.AssertionError -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupTransferData -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.NonSeriesTransferUiTest@7132a9dc]" started-at="2026-10-29T10:53:09 EET" name="uiTestTeardown" finished-at="2026-10-29T10:53:09 EET" duration-ms="23" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.NonSeriesTransferUiTest@7132a9dc]" started-at="2026-10-29T10:53:09 EET" name="testTeardown" finished-at="2026-10-29T10:53:09 EET" duration-ms="4" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.NonSeriesTransferUiTest@7132a9dc]" started-at="2026-10-29T10:53:09 EET" name="testSetup" finished-at="2026-10-29T10:53:10 EET" duration-ms="421" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="editingNonSeriesSendKeepsSelectedRowAcrossKindToggle()[pri:0, instance:com.erp.tests.ui.NonSeriesTransferUiTest@7132a9dc]" started-at="2026-10-29T10:53:10 EET" name="editingNonSeriesSendKeepsSelectedRowAcrossKindToggle" finished-at="2026-10-29T10:53:10 EET" duration-ms="0" status="SKIP">
+          <exception class="java.lang.AssertionError">
+            <message>
+              <![CDATA[[Cleanup nsp-transfer-81db58dd-1e57-4345-bae1-f2ea982491bf] 
+Expecting empty but was: ["java.lang.RuntimeException: Fixture setup critical failure: Get storage by id 6346 (status=503, body=no available server, request=Request method: GET Request URI: https://dev.cukerochka.sbs/server/api/v1/storages/6346 Proxy: <none> Request params: <none> Query params: <none> Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=application/json Cookies: <redacted> Multiparts: <none> Body: <none>)"]]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[java.lang.AssertionError: [Cleanup nsp-transfer-81db58dd-1e57-4345-bae1-f2ea982491bf] 
+Expecting empty but was: ["java.lang.RuntimeException: Fixture setup critical failure: Get storage by id 6346 (status=503, body=no available server, request=Request method: GET Request URI: https://dev.cukerochka.sbs/server/api/v1/storages/6346 Proxy: <none> Request params: <none> Query params: <none> Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=application/json Cookies: <redacted> Multiparts: <none> Body: <none>)"]
+at com.erp.fixtures.NonSeriesTransferFixture.cleanup(NonSeriesTransferFixture.java:248)
+at com.erp.fixtures.NonSeriesAdjacentFixture.cleanup(NonSeriesAdjacentFixture.java:182)
+at com.erp.tests.ui.NonSeriesTransferUiTest.cleanupTransferData(NonSeriesTransferUiTest.java:31)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethodConsideringTimeout(MethodInvocationHelper.java:71)
+at org.testng.internal.invokers.ConfigInvoker.invokeConfigurationMethod(ConfigInvoker.java:400)
+at org.testng.internal.invokers.ConfigInvoker.invokeConfigurations(ConfigInvoker.java:333)
+at org.testng.internal.invokers.TestInvoker.runConfigMethods(TestInvoker.java:833)
+at org.testng.internal.invokers.TestInvoker.runAfterConfigurations(TestInvoker.java:802)
+at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:778)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
+at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
+at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:992)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)
+at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)
+at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+at org.testng.TestRunner.privateRun(TestRunner.java:739)
+at org.testng.TestRunner.run(TestRunner.java:614)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+at org.testng.TestNG.runSuites(TestNG.java:1112)
+at org.testng.TestNG.run(TestNG.java:1079)
+at org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:155)
+at org.apache.maven.surefire.testng.TestNGDirectoryTestSuite.executeSingleClass(TestNGDirectoryTestSuite.java:102)
+at org.apache.maven.surefire.testng.TestNGDirectoryTestSuite.execute(TestNGDirectoryTestSuite.java:91)
+at org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:137)
+at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+]]>
+            </full-stacktrace>
+          </exception> <!-- java.lang.AssertionError -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- editingNonSeriesSendKeepsSelectedRowAcrossKindToggle -->
+        <test-method is-config="true" signature="cleanupTransferData()[pri:0, instance:com.erp.tests.ui.NonSeriesTransferUiTest@7132a9dc]" started-at="2026-10-29T10:53:10 EET" name="cleanupTransferData" finished-at="2026-10-29T10:53:10 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupTransferData -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.NonSeriesTransferUiTest@7132a9dc]" started-at="2026-10-29T10:53:10 EET" name="uiTestTeardown" finished-at="2026-10-29T10:53:10 EET" duration-ms="27" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.NonSeriesTransferUiTest@7132a9dc]" started-at="2026-10-29T10:53:10 EET" name="testTeardown" finished-at="2026-10-29T10:53:10 EET" duration-ms="4" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.NonSeriesTransferUiTest@7132a9dc]" started-at="2026-10-29T10:53:10 EET" name="testSetup" finished-at="2026-10-29T10:53:11 EET" duration-ms="327" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="existingProductCanBeProducedThroughFormWithoutStatus()[pri:0, instance:com.erp.tests.ui.NonSeriesTransferUiTest@7132a9dc]" started-at="2026-10-29T10:53:11 EET" name="existingProductCanBeProducedThroughFormWithoutStatus" finished-at="2026-10-29T10:53:11 EET" duration-ms="1" status="SKIP">
+          <exception class="java.lang.AssertionError">
+            <message>
+              <![CDATA[[Cleanup nsp-transfer-81db58dd-1e57-4345-bae1-f2ea982491bf] 
+Expecting empty but was: ["java.lang.RuntimeException: Fixture setup critical failure: Get storage by id 6346 (status=503, body=no available server, request=Request method: GET Request URI: https://dev.cukerochka.sbs/server/api/v1/storages/6346 Proxy: <none> Request params: <none> Query params: <none> Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=application/json Cookies: <redacted> Multiparts: <none> Body: <none>)"]]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[java.lang.AssertionError: [Cleanup nsp-transfer-81db58dd-1e57-4345-bae1-f2ea982491bf] 
+Expecting empty but was: ["java.lang.RuntimeException: Fixture setup critical failure: Get storage by id 6346 (status=503, body=no available server, request=Request method: GET Request URI: https://dev.cukerochka.sbs/server/api/v1/storages/6346 Proxy: <none> Request params: <none> Query params: <none> Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=application/json Cookies: <redacted> Multiparts: <none> Body: <none>)"]
+at com.erp.fixtures.NonSeriesTransferFixture.cleanup(NonSeriesTransferFixture.java:248)
+at com.erp.fixtures.NonSeriesAdjacentFixture.cleanup(NonSeriesAdjacentFixture.java:182)
+at com.erp.tests.ui.NonSeriesTransferUiTest.cleanupTransferData(NonSeriesTransferUiTest.java:31)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethodConsideringTimeout(MethodInvocationHelper.java:71)
+at org.testng.internal.invokers.ConfigInvoker.invokeConfigurationMethod(ConfigInvoker.java:400)
+at org.testng.internal.invokers.ConfigInvoker.invokeConfigurations(ConfigInvoker.java:333)
+at org.testng.internal.invokers.TestInvoker.runConfigMethods(TestInvoker.java:833)
+at org.testng.internal.invokers.TestInvoker.runAfterConfigurations(TestInvoker.java:802)
+at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:778)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
+at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
+at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:992)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)
+at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)
+at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+at org.testng.TestRunner.privateRun(TestRunner.java:739)
+at org.testng.TestRunner.run(TestRunner.java:614)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+at org.testng.TestNG.runSuites(TestNG.java:1112)
+at org.testng.TestNG.run(TestNG.java:1079)
+at org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:155)
+at org.apache.maven.surefire.testng.TestNGDirectoryTestSuite.executeSingleClass(TestNGDirectoryTestSuite.java:102)
+at org.apache.maven.surefire.testng.TestNGDirectoryTestSuite.execute(TestNGDirectoryTestSuite.java:91)
+at org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:137)
+at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+]]>
+            </full-stacktrace>
+          </exception> <!-- java.lang.AssertionError -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- existingProductCanBeProducedThroughFormWithoutStatus -->
+        <test-method is-config="true" signature="cleanupTransferData()[pri:0, instance:com.erp.tests.ui.NonSeriesTransferUiTest@7132a9dc]" started-at="2026-10-29T10:53:11 EET" name="cleanupTransferData" finished-at="2026-10-29T10:53:11 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupTransferData -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.NonSeriesTransferUiTest@7132a9dc]" started-at="2026-10-29T10:53:11 EET" name="uiTestTeardown" finished-at="2026-10-29T10:53:11 EET" duration-ms="21" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.NonSeriesTransferUiTest@7132a9dc]" started-at="2026-10-29T10:53:11 EET" name="testTeardown" finished-at="2026-10-29T10:53:11 EET" duration-ms="3" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.NonSeriesTransferUiTest@7132a9dc]" started-at="2026-10-29T10:53:11 EET" name="testSetup" finished-at="2026-10-29T10:53:11 EET" duration-ms="455" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="nonSeriesCheckboxOffersProductAndSendsItsBatch()[pri:0, instance:com.erp.tests.ui.NonSeriesTransferUiTest@7132a9dc]" started-at="2026-10-29T10:53:11 EET" name="nonSeriesCheckboxOffersProductAndSendsItsBatch" finished-at="2026-10-29T10:53:11 EET" duration-ms="0" status="SKIP">
+          <exception class="java.lang.AssertionError">
+            <message>
+              <![CDATA[[Cleanup nsp-transfer-81db58dd-1e57-4345-bae1-f2ea982491bf] 
+Expecting empty but was: ["java.lang.RuntimeException: Fixture setup critical failure: Get storage by id 6346 (status=503, body=no available server, request=Request method: GET Request URI: https://dev.cukerochka.sbs/server/api/v1/storages/6346 Proxy: <none> Request params: <none> Query params: <none> Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=application/json Cookies: <redacted> Multiparts: <none> Body: <none>)"]]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[java.lang.AssertionError: [Cleanup nsp-transfer-81db58dd-1e57-4345-bae1-f2ea982491bf] 
+Expecting empty but was: ["java.lang.RuntimeException: Fixture setup critical failure: Get storage by id 6346 (status=503, body=no available server, request=Request method: GET Request URI: https://dev.cukerochka.sbs/server/api/v1/storages/6346 Proxy: <none> Request params: <none> Query params: <none> Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=application/json Cookies: <redacted> Multiparts: <none> Body: <none>)"]
+at com.erp.fixtures.NonSeriesTransferFixture.cleanup(NonSeriesTransferFixture.java:248)
+at com.erp.fixtures.NonSeriesAdjacentFixture.cleanup(NonSeriesAdjacentFixture.java:182)
+at com.erp.tests.ui.NonSeriesTransferUiTest.cleanupTransferData(NonSeriesTransferUiTest.java:31)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethodConsideringTimeout(MethodInvocationHelper.java:71)
+at org.testng.internal.invokers.ConfigInvoker.invokeConfigurationMethod(ConfigInvoker.java:400)
+at org.testng.internal.invokers.ConfigInvoker.invokeConfigurations(ConfigInvoker.java:333)
+at org.testng.internal.invokers.TestInvoker.runConfigMethods(TestInvoker.java:833)
+at org.testng.internal.invokers.TestInvoker.runAfterConfigurations(TestInvoker.java:802)
+at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:778)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
+at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
+at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:992)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)
+at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)
+at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+at org.testng.TestRunner.privateRun(TestRunner.java:739)
+at org.testng.TestRunner.run(TestRunner.java:614)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+at org.testng.TestNG.runSuites(TestNG.java:1112)
+at org.testng.TestNG.run(TestNG.java:1079)
+at org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:155)
+at org.apache.maven.surefire.testng.TestNGDirectoryTestSuite.executeSingleClass(TestNGDirectoryTestSuite.java:102)
+at org.apache.maven.surefire.testng.TestNGDirectoryTestSuite.execute(TestNGDirectoryTestSuite.java:91)
+at org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:137)
+at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+]]>
+            </full-stacktrace>
+          </exception> <!-- java.lang.AssertionError -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- nonSeriesCheckboxOffersProductAndSendsItsBatch -->
+        <test-method is-config="true" signature="cleanupTransferData()[pri:0, instance:com.erp.tests.ui.NonSeriesTransferUiTest@7132a9dc]" started-at="2026-10-29T10:53:12 EET" name="cleanupTransferData" finished-at="2026-10-29T10:53:12 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupTransferData -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.NonSeriesTransferUiTest@7132a9dc]" started-at="2026-10-29T10:53:12 EET" name="uiTestTeardown" finished-at="2026-10-29T10:53:12 EET" duration-ms="25" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.NonSeriesTransferUiTest@7132a9dc]" started-at="2026-10-29T10:53:12 EET" name="testTeardown" finished-at="2026-10-29T10:53:12 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.NonSeriesTransferUiTest@7132a9dc]" started-at="2026-10-29T10:53:12 EET" name="testSetup" finished-at="2026-10-29T10:53:12 EET" duration-ms="380" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="receivedNonSeriesProductCanBeDefectedThroughRealForm()[pri:0, instance:com.erp.tests.ui.NonSeriesTransferUiTest@7132a9dc]" started-at="2026-10-29T10:53:12 EET" name="receivedNonSeriesProductCanBeDefectedThroughRealForm" finished-at="2026-10-29T10:53:12 EET" duration-ms="0" status="SKIP">
+          <exception class="java.lang.AssertionError">
+            <message>
+              <![CDATA[[Cleanup nsp-transfer-81db58dd-1e57-4345-bae1-f2ea982491bf] 
+Expecting empty but was: ["java.lang.RuntimeException: Fixture setup critical failure: Get storage by id 6346 (status=503, body=no available server, request=Request method: GET Request URI: https://dev.cukerochka.sbs/server/api/v1/storages/6346 Proxy: <none> Request params: <none> Query params: <none> Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=application/json Cookies: <redacted> Multiparts: <none> Body: <none>)"]]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[java.lang.AssertionError: [Cleanup nsp-transfer-81db58dd-1e57-4345-bae1-f2ea982491bf] 
+Expecting empty but was: ["java.lang.RuntimeException: Fixture setup critical failure: Get storage by id 6346 (status=503, body=no available server, request=Request method: GET Request URI: https://dev.cukerochka.sbs/server/api/v1/storages/6346 Proxy: <none> Request params: <none> Query params: <none> Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=application/json Cookies: <redacted> Multiparts: <none> Body: <none>)"]
+at com.erp.fixtures.NonSeriesTransferFixture.cleanup(NonSeriesTransferFixture.java:248)
+at com.erp.fixtures.NonSeriesAdjacentFixture.cleanup(NonSeriesAdjacentFixture.java:182)
+at com.erp.tests.ui.NonSeriesTransferUiTest.cleanupTransferData(NonSeriesTransferUiTest.java:31)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethodConsideringTimeout(MethodInvocationHelper.java:71)
+at org.testng.internal.invokers.ConfigInvoker.invokeConfigurationMethod(ConfigInvoker.java:400)
+at org.testng.internal.invokers.ConfigInvoker.invokeConfigurations(ConfigInvoker.java:333)
+at org.testng.internal.invokers.TestInvoker.runConfigMethods(TestInvoker.java:833)
+at org.testng.internal.invokers.TestInvoker.runAfterConfigurations(TestInvoker.java:802)
+at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:778)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
+at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
+at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:992)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)
+at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)
+at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+at org.testng.TestRunner.privateRun(TestRunner.java:739)
+at org.testng.TestRunner.run(TestRunner.java:614)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+at org.testng.TestNG.runSuites(TestNG.java:1112)
+at org.testng.TestNG.run(TestNG.java:1079)
+at org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:155)
+at org.apache.maven.surefire.testng.TestNGDirectoryTestSuite.executeSingleClass(TestNGDirectoryTestSuite.java:102)
+at org.apache.maven.surefire.testng.TestNGDirectoryTestSuite.execute(TestNGDirectoryTestSuite.java:91)
+at org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:137)
+at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+]]>
+            </full-stacktrace>
+          </exception> <!-- java.lang.AssertionError -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- receivedNonSeriesProductCanBeDefectedThroughRealForm -->
+        <test-method is-config="true" signature="cleanupTransferData()[pri:0, instance:com.erp.tests.ui.NonSeriesTransferUiTest@7132a9dc]" started-at="2026-10-29T10:53:12 EET" name="cleanupTransferData" finished-at="2026-10-29T10:53:12 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupTransferData -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.NonSeriesTransferUiTest@7132a9dc]" started-at="2026-10-29T10:53:12 EET" name="uiTestTeardown" finished-at="2026-10-29T10:53:12 EET" duration-ms="18" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.NonSeriesTransferUiTest@7132a9dc]" started-at="2026-10-29T10:53:12 EET" name="testTeardown" finished-at="2026-10-29T10:53:12 EET" duration-ms="4" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="classTeardown()[pri:0, instance:com.erp.tests.ui.NonSeriesTransferUiTest@7132a9dc]" started-at="2026-10-29T10:53:12 EET" name="classTeardown" finished-at="2026-10-29T10:53:12 EET" duration-ms="56" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- classTeardown -->
+        <test-method is-config="true" signature="globalTeardown()[pri:0, instance:com.erp.tests.ui.NonSeriesTransferUiTest@7132a9dc]" started-at="2026-10-29T10:53:12 EET" name="globalTeardown" finished-at="2026-10-29T10:53:13 EET" duration-ms="683" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- globalTeardown -->
+      </class> <!-- com.erp.tests.ui.NonSeriesTransferUiTest -->
+    </test> <!-- Surefire test -->
+  </suite> <!-- Surefire suite -->
+</testng-results>

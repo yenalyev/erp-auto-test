@@ -1,0 +1,187 @@
+{
+  "endpoint": "http://tcm.local",
+  "imported": {
+    "runId": 524,
+    "matched": 3,
+    "created": 3,
+    "updated": 0,
+    "skippedManual": 0,
+    "skippedOutOfScope": 0,
+    "unmatched": [],
+    "outOfScope": []
+  },
+  "run": {
+    "id": 524,
+    "name": "AUTO supplier-invoice-flow-dev-20261208-r4",
+    "status": "COMPLETED",
+    "environment": "dev",
+    "version": null,
+    "assignee": "autotest",
+    "testPlanId": 116,
+    "testPlanName": "AUTO TP REQ-SUPPLIER-INVOICE-FLOW",
+    "startedAt": "2026-12-08T08:49:12.580989",
+    "completedAt": "2026-12-08T08:49:12.760208",
+    "createdAt": "2026-12-08T08:49:12.581095",
+    "items": [
+      {
+        "id": 21324,
+        "testId": "TC-SIF-API-005",
+        "title": "Невідомий рядок, ідентифікація та звільнення зв’язку",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-SIF-API-005",
+        "executedAt": "2026-12-08T10:43:30"
+      },
+      {
+        "id": 21325,
+        "testId": "TC-SIF-API-007",
+        "title": "Видалення після перевідкриття звільняє лише свій рядок",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-SIF-API-007",
+        "executedAt": "2026-12-08T10:43:05"
+      },
+      {
+        "id": 21326,
+        "testId": "TC-SIF-UI-005",
+        "title": "Приймання з картки підставляє тільки залишок",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-SIF-UI-005",
+        "executedAt": "2026-12-08T10:45:47"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": 2707,
+      "testId": "TC-SIF-API-005",
+      "title": "Невідомий рядок, ідентифікація та звільнення зв’язку",
+      "description": "src/test/java/com/erp/tests/functional/invoice/SupplierInvoiceFlowApiTest.java#unknownNameSurvivesIdentificationAndUnlinkRestoresAvailability",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "FUNCTIONAL",
+      "preconditions": "ERP dev; ADMIN; власні динамічні supplier/recipient/service/root та ресурси. Рольовий користувач створений у тесті.",
+      "testData": null,
+      "expectedResult": "Оригінальна назва; NEEDS_IDENTIFICATION; 2/4; після unlink covered=0 available=4.",
+      "tags": "supplier-invoice,document-flow,dev,automated",
+      "author": "ai-mcp",
+      "jiraIssueKey": null,
+      "dependencies": null,
+      "automation": true,
+      "apiAutomationIds": [
+        "TC-SIF-API-005"
+      ],
+      "uiAutomationIds": [],
+      "parameterized": false,
+      "executionStatus": "PASS",
+      "executionStatusSource": "AUTO",
+      "executionStatusAt": "2026-12-08T10:43:30",
+      "executionStatusComment": null,
+      "acceptanceCriterionId": 1164,
+      "acId": "AC-04",
+      "featureDbId": 219,
+      "featureId": "REQ-SUPPLIER-INVOICE-FLOW",
+      "featureTitle": "Improvement — документообіг накладних",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "UNKNOWN → identify → match 2/4 → unlink; GET накладної, надходження й кандидатів.",
+          "expectedText": "Оригінальна назва; NEEDS_IDENTIFICATION; 2/4; після unlink covered=0 available=4."
+        }
+      ],
+      "createdAt": "2026-12-08T08:10:21.776842",
+      "updatedAt": "2026-12-08T08:49:12.675455"
+    },
+    {
+      "id": 2720,
+      "testId": "TC-SIF-UI-005",
+      "title": "Приймання з картки підставляє тільки залишок",
+      "description": "src/test/java/com/erp/tests/ui/SupplierInvoiceFlowUiTest.java#receivingFromInvoicePrefillsOnlyOutstandingQuantity",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "UI",
+      "preconditions": "ERP dev; ADMIN; власні динамічні supplier/recipient/service/root та ресурси. Рольовий користувач створений у тесті.",
+      "testData": null,
+      "expectedResult": "Номер підставлено; постачальник підставлено; кількість 5; та сама накладна CLOSED.",
+      "tags": "supplier-invoice,document-flow,dev,automated",
+      "author": "ai-mcp",
+      "jiraIssueKey": null,
+      "dependencies": null,
+      "automation": true,
+      "apiAutomationIds": [],
+      "uiAutomationIds": [
+        "TC-SIF-UI-005"
+      ],
+      "parameterized": false,
+      "executionStatus": "PASS",
+      "executionStatusSource": "AUTO",
+      "executionStatusAt": "2026-12-08T10:45:47",
+      "executionStatusComment": null,
+      "acceptanceCriterionId": 1163,
+      "acId": "AC-03",
+      "featureDbId": 219,
+      "featureId": "REQ-SUPPLIER-INVOICE-FLOW",
+      "featureTitle": "Improvement — документообіг накладних",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Invoice 8, прийнято 3; картка → Прийняти ресурси за накладною; submit 5; GET.",
+          "expectedText": "Номер підставлено; постачальник підставлено; кількість 5; та сама накладна CLOSED."
+        }
+      ],
+      "createdAt": "2026-12-08T08:16:34.794284",
+      "updatedAt": "2026-12-08T08:49:12.768789"
+    },
+    {
+      "id": 2709,
+      "testId": "TC-SIF-API-007",
+      "title": "Видалення після перевідкриття звільняє лише свій рядок",
+      "description": "src/test/java/com/erp/tests/functional/invoice/SupplierInvoiceFlowApiTest.java#reopenedPositionsReleaseOnlyDeletedLineAndRecordHistory",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "FUNCTIONAL",
+      "preconditions": "ERP dev; ADMIN; власні динамічні supplier/recipient/service/root та ресурси. Рольовий користувач створений у тесті.",
+      "testData": null,
+      "expectedResult": "Збережений match=3 незмінний; receipt covered=3; історія REOPENED/LINE_ADDED/LINE_REMOVED, released=2 і причина. Явний unlink фіксує MATCH_REMOVED (API-005).",
+      "tags": "supplier-invoice,document-flow,dev,automated",
+      "author": "ai-mcp",
+      "jiraIssueKey": null,
+      "dependencies": null,
+      "automation": true,
+      "apiAutomationIds": [
+        "TC-SIF-API-007"
+      ],
+      "uiAutomationIds": [],
+      "parameterized": false,
+      "executionStatus": "PASS",
+      "executionStatusSource": "AUTO",
+      "executionStatusAt": "2026-12-08T10:43:05",
+      "executionStatusComment": null,
+      "acceptanceCriterionId": 1167,
+      "acId": "AC-07",
+      "featureDbId": 219,
+      "featureId": "REQ-SUPPLIER-INVOICE-FLOW",
+      "featureTitle": "Improvement — документообіг накладних",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Receive 5; match rows 2+3; close; reopen з причиною; UI-shaped positions лишає рядок 3, видаляє 2, додає UNKNOWN.",
+          "expectedText": "Збережений match=3 незмінний; receipt covered=3; історія REOPENED/LINE_ADDED/LINE_REMOVED, released=2 і причина. Явний unlink фіксує MATCH_REMOVED (API-005)."
+        }
+      ],
+      "createdAt": "2026-12-08T08:10:22.142094",
+      "updatedAt": "2026-12-08T08:49:12.72174"
+    }
+  ],
+  "readbackVerified": true
+}

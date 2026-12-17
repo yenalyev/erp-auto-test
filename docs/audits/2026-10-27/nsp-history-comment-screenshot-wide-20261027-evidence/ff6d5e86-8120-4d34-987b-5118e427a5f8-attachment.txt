@@ -1,0 +1,16 @@
+HTTP/1.1 200 OK
+Cache-Control=no-cache, no-store, max-age=0, must-revalidate
+Content-Length=708
+Content-Type=application/json
+Date=Tue, 27 Oct 2026 11:45:39 GMT
+Expires=0
+Pragma=no-cache
+Strict-Transport-Security=max-age=31536000 ; includeSubDomains
+Vary=Origin
+Vary=Access-Control-Request-Method
+Vary=Access-Control-Request-Headers
+X-Content-Type-Options=nosniff
+X-Frame-Options=DENY
+X-Xss-Protection=0
+
+{"id":1107,"start":"2026-10-27","end":"2026-10-27","workerQty":2,"product":"NSP-Sleek Bronze Clock-1fc8ba","amount":2.0,"description":"Опис українською «NSP» <>& d62d3488-01b3-48e1-bc35-b777ad37711f","status":"IN_PROGRESS","storage":{"id":1,"name":"ПМ Алькатрас"},"resourceUsageList":[{"id":3371,"resource":{"id":6048,"name":"nsp-hist-comment-0-_1793101526535_T1"},"amount":2.0,"unit":{"id":1,"name":"штуки","shortName":"шт","active":true},"batchUuid":null,"batchName":null},{"id":3372,"resource":{"id":6049,"name":"nsp-hist-comment-1-_1793101531634_T1"},"amount":3.0,"unit":{"id":1,"name":"штуки","shortName":"шт","active":true},"batchUuid":null,"batchName":null}]}

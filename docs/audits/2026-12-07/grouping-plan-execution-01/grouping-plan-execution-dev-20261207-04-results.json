@@ -1,0 +1,875 @@
+{
+  "runId": "grouping-plan-execution-dev-20261207-04",
+  "scope": "all",
+  "environment": "dev",
+  "baseUrl": "https://dev.cukerochka.sbs",
+  "counts": {
+    "PASS": 2,
+    "FAIL": 4
+  },
+  "configurationFailures": [],
+  "lifecycle": [
+    {
+      "method": "prepareGroups",
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "method": "verifyNavigationDidNotMutateLocations",
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "method": "verifyNavigationDidNotMutateLocations",
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "method": "verifyNavigationDidNotMutateLocations",
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "method": "verifyNavigationDidNotMutateLocations",
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "method": "verifyNavigationDidNotMutateLocations",
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "method": "verifyNavigationDidNotMutateLocations",
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "method": "cleanupGroups",
+      "status": "PASS",
+      "error": null
+    }
+  ],
+  "results": [
+    {
+      "testCaseId": "TC-PLAN-GROUP-UI-003",
+      "status": "PASS",
+      "durationMs": 15854,
+      "executedAt": "2026-12-07T17:29:23",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-PLAN-GROUP-UI-004",
+      "status": "FAIL",
+      "durationMs": 3242,
+      "executedAt": "2026-12-07T17:29:43",
+      "errorMessage": "Середовище не містить активної локації з точною назвою «Неметали»"
+    },
+    {
+      "testCaseId": "TC-PLAN-GROUP-UI-001",
+      "status": "FAIL",
+      "durationMs": 7458,
+      "executedAt": "2026-12-07T17:29:49",
+      "errorMessage": "Locator expected to be visible\nCall log:\n  - Locator.expect with timeout 5000ms\n  - waiting for getByRole(AriaRole.TAB, new Page.GetByRoleOptions().setName(\"Виконання плану\").setExact(true))"
+    },
+    {
+      "testCaseId": "TC-PLAN-GROUP-UI-006",
+      "status": "PASS",
+      "durationMs": 3270,
+      "executedAt": "2026-12-07T17:29:59",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-PLAN-GROUP-UI-002",
+      "status": "FAIL",
+      "durationMs": 7679,
+      "executedAt": "2026-12-07T17:30:05",
+      "errorMessage": "Locator expected to be visible\nCall log:\n  - Locator.expect with timeout 5000ms\n  - waiting for getByRole(AriaRole.TAB, new Page.GetByRoleOptions().setName(\"Виконання плану\").setExact(true))"
+    },
+    {
+      "testCaseId": "TC-PLAN-GROUP-UI-005",
+      "status": "FAIL",
+      "durationMs": 10090,
+      "executedAt": "2026-12-07T17:30:15",
+      "errorMessage": "Locator expected to be visible\nCall log:\n  - Locator.expect with timeout 5000ms\n  - waiting for getByRole(AriaRole.TAB, new Page.GetByRoleOptions().setName(\"Виконання плану\").setExact(true))"
+    }
+  ],
+  "missing": [],
+  "attachments": [
+    {
+      "name": "HTTP Request",
+      "source": "cd221f4c-ad98-4820-8dbb-1e419b7f56fc-attachment.txt",
+      "type": "text/plain"
+    },
+    {
+      "name": "HTTP Response",
+      "source": "31587da2-3164-4220-9e42-88129e02d12e-attachment.txt",
+      "type": "text/plain"
+    },
+    {
+      "name": "HTTP Request",
+      "source": "684d718a-85bc-49ed-8181-085a2e6499c3-attachment.txt",
+      "type": "text/plain"
+    },
+    {
+      "name": "HTTP Response",
+      "source": "14fdc2a3-71f9-453d-8d6d-6b3959f4e95d-attachment.txt",
+      "type": "text/plain"
+    },
+    {
+      "name": "HTTP Request",
+      "source": "e3f07f15-5283-4152-8829-38c17be50552-attachment.txt",
+      "type": "text/plain"
+    },
+    {
+      "name": "HTTP Response",
+      "source": "415cb0c4-432b-457d-8c77-3f0c9717f3f1-attachment.txt",
+      "type": "text/plain"
+    },
+    {
+      "name": "HTTP Request",
+      "source": "77e2ef89-0b7a-4e3e-a574-b3ce916dd72d-attachment.txt",
+      "type": "text/plain"
+    },
+    {
+      "name": "HTTP Response",
+      "source": "d198a5ad-86c7-47dc-9d6b-23ee1bae995a-attachment.txt",
+      "type": "text/plain"
+    },
+    {
+      "name": "HTTP Request",
+      "source": "73cf97cb-4c7e-4906-b4ed-8474ae519191-attachment.txt",
+      "type": "text/plain"
+    },
+    {
+      "name": "HTTP Response",
+      "source": "01e1df12-9752-40c5-b031-6e15e5823b42-attachment.txt",
+      "type": "text/plain"
+    },
+    {
+      "name": "HTTP Request",
+      "source": "e92bc84e-9925-4853-a7d0-0f5a36235935-attachment.txt",
+      "type": "text/plain"
+    },
+    {
+      "name": "HTTP Response",
+      "source": "361b1d5a-6e98-4635-8c2f-71d004ff8836-attachment.txt",
+      "type": "text/plain"
+    },
+    {
+      "name": "HTTP Request",
+      "source": "3bf70743-6351-487d-9ab8-fc3e8f2c9a79-attachment.txt",
+      "type": "text/plain"
+    },
+    {
+      "name": "HTTP Response",
+      "source": "6c1d3efc-09ea-4561-8caf-1f0e01bc6c5f-attachment.txt",
+      "type": "text/plain"
+    },
+    {
+      "name": "HTTP Request",
+      "source": "89fc5e20-5ed6-4b2d-9cfe-b9829432ecff-attachment.txt",
+      "type": "text/plain"
+    },
+    {
+      "name": "HTTP Response",
+      "source": "509f8a3a-b117-472e-9ccc-ada6444e044e-attachment.txt",
+      "type": "text/plain"
+    },
+    {
+      "name": "HTTP Request",
+      "source": "4da97c46-7d53-4177-b111-6295dd13f51d-attachment.txt",
+      "type": "text/plain"
+    },
+    {
+      "name": "HTTP Response",
+      "source": "fa8c511b-97d2-4b7f-ae2e-62bfa0c96317-attachment.txt",
+      "type": "text/plain"
+    },
+    {
+      "name": "HTTP Request",
+      "source": "f5bf1e02-1392-4f23-8ad4-e580d02ec817-attachment.txt",
+      "type": "text/plain"
+    },
+    {
+      "name": "HTTP Response",
+      "source": "510b0437-a7de-4f99-948b-3553a244f6a4-attachment.txt",
+      "type": "text/plain"
+    },
+    {
+      "name": "HTTP Request",
+      "source": "5aad8f4a-9e48-414a-a073-3844c8cf8634-attachment.txt",
+      "type": "text/plain"
+    },
+    {
+      "name": "HTTP Response",
+      "source": "25dc2342-2cb9-41c5-a638-dcded6e2d7a5-attachment.txt",
+      "type": "text/plain"
+    },
+    {
+      "name": "HTTP Request",
+      "source": "97527f5e-2c21-4b5a-acff-24c8236e50d4-attachment.txt",
+      "type": "text/plain"
+    },
+    {
+      "name": "HTTP Response",
+      "source": "9a8a21d3-bd10-4606-bf1f-e8e2d55e3725-attachment.txt",
+      "type": "text/plain"
+    },
+    {
+      "name": "TC-PLAN-GROUP-UI-005 — виробнича до груп — вибраний workspace та вкладки",
+      "source": "79d2a64c-5805-4187-8700-092f8303ed1a-attachment.png",
+      "type": "image/png"
+    },
+    {
+      "name": "TC-PLAN-GROUP-UI-005 — виробнича до груп — виконання плану вибраної локації",
+      "source": "f1b51136-1d70-4abd-95a7-38055a73c9b1-attachment.png",
+      "type": "image/png"
+    },
+    {
+      "name": "TC-PLAN-GROUP-UI-005 — Електроніка — вибраний workspace та вкладки",
+      "source": "3ed0fb8d-9d76-4836-b19e-1c4d0fee3db6-attachment.png",
+      "type": "image/png"
+    },
+    {
+      "name": "TC-PLAN-GROUP-UI-005 - failure",
+      "source": "59060f12-98e1-461b-86a3-33edec975bc4-attachment.png",
+      "type": "image/png"
+    },
+    {
+      "name": "TC-PLAN-GROUP-UI-005 — виробнича до груп — execution response",
+      "source": "6180e989-d946-4ffc-a987-a1022f20762f-attachment.txt",
+      "type": "text/plain"
+    },
+    {
+      "name": "HTTP Request",
+      "source": "19e4ac2f-e750-45de-b5cd-5be4fa267226-attachment.txt",
+      "type": "text/plain"
+    },
+    {
+      "name": "HTTP Response",
+      "source": "14e507da-82c8-4692-9077-7c72d528b9a1-attachment.txt",
+      "type": "text/plain"
+    },
+    {
+      "name": "HTTP Request",
+      "source": "bfb352e3-dc78-4d17-acdf-31e7494a4794-attachment.txt",
+      "type": "text/plain"
+    },
+    {
+      "name": "HTTP Response",
+      "source": "8bc2f7d3-6298-464f-a725-ac9508a25b3e-attachment.txt",
+      "type": "text/plain"
+    },
+    {
+      "name": "HTTP Request",
+      "source": "439792c0-eeff-4fcd-b0bc-2c40a679080d-attachment.txt",
+      "type": "text/plain"
+    },
+    {
+      "name": "HTTP Response",
+      "source": "fc9498d2-204e-4021-82cf-1b5b31d52ee0-attachment.txt",
+      "type": "text/plain"
+    },
+    {
+      "name": "HTTP Request",
+      "source": "be813dcb-2fd7-459e-97e6-c32de36f7b20-attachment.txt",
+      "type": "text/plain"
+    },
+    {
+      "name": "HTTP Response",
+      "source": "a3981d8d-4f5c-4497-b26c-97873e3e69ed-attachment.txt",
+      "type": "text/plain"
+    },
+    {
+      "name": "HTTP Request",
+      "source": "86dc800e-69b5-43ce-acbe-d9f2f341a136-attachment.txt",
+      "type": "text/plain"
+    },
+    {
+      "name": "HTTP Response",
+      "source": "e9b874c3-8dcb-40f8-85a3-52611ce9254c-attachment.txt",
+      "type": "text/plain"
+    },
+    {
+      "name": "HTTP Request",
+      "source": "54d3ffc1-b9ce-4b86-bd96-13bc877b991a-attachment.txt",
+      "type": "text/plain"
+    },
+    {
+      "name": "HTTP Response",
+      "source": "efa9a018-7818-4bc3-b0fb-07caf6a37767-attachment.txt",
+      "type": "text/plain"
+    },
+    {
+      "name": "Власні локації прогону",
+      "source": "3973bdde-6c68-4da1-9938-684785c82a0f-attachment.txt",
+      "type": "text/plain"
+    },
+    {
+      "name": "HTTP Request",
+      "source": "5bcd8a48-2baa-4dea-a1f1-78ab2152231a-attachment.txt",
+      "type": "text/plain"
+    },
+    {
+      "name": "HTTP Response",
+      "source": "97d51022-bc21-48fb-88a0-31e0e840e6fd-attachment.txt",
+      "type": "text/plain"
+    },
+    {
+      "name": "HTTP Request",
+      "source": "295e6035-89a6-4631-93e6-51ccd0be244e-attachment.txt",
+      "type": "text/plain"
+    },
+    {
+      "name": "HTTP Response",
+      "source": "332168a0-a130-4f05-8dbb-b43e45208f77-attachment.txt",
+      "type": "text/plain"
+    },
+    {
+      "name": "HTTP Request",
+      "source": "1b54a98e-bb3d-4a08-8439-8ab9b7137c26-attachment.txt",
+      "type": "text/plain"
+    },
+    {
+      "name": "HTTP Response",
+      "source": "67c262bf-cd01-45b8-aca2-73438e99b9aa-attachment.txt",
+      "type": "text/plain"
+    },
+    {
+      "name": "HTTP Request",
+      "source": "edf2b010-98b8-409b-bd1a-d2e9dd1b0c29-attachment.txt",
+      "type": "text/plain"
+    },
+    {
+      "name": "HTTP Response",
+      "source": "dd48c408-e452-4bb5-89cd-5f1c3308efa9-attachment.txt",
+      "type": "text/plain"
+    },
+    {
+      "name": "HTTP Request",
+      "source": "edd3fce0-dba3-4063-bcc1-1867015b23ff-attachment.txt",
+      "type": "text/plain"
+    },
+    {
+      "name": "HTTP Response",
+      "source": "cdc8b0bd-bd73-4ceb-9cdf-c6dd8227a9a8-attachment.txt",
+      "type": "text/plain"
+    },
+    {
+      "name": "HTTP Request",
+      "source": "faf560c3-f69f-4249-b84f-5b75eb848640-attachment.txt",
+      "type": "text/plain"
+    },
+    {
+      "name": "HTTP Response",
+      "source": "fcdd2c0c-95e5-49a5-80f5-97c02591799f-attachment.txt",
+      "type": "text/plain"
+    },
+    {
+      "name": "Cleanup підтверджено GET",
+      "source": "c3b03775-9f9b-4edc-8179-f597442a075f-attachment.txt",
+      "type": "text/plain"
+    },
+    {
+      "name": "HTTP Request",
+      "source": "5936cfc7-bed7-4c6e-934c-36bc5d591a51-attachment.txt",
+      "type": "text/plain"
+    },
+    {
+      "name": "HTTP Response",
+      "source": "f215efff-b7c4-4c57-8baa-6557b27d7c6c-attachment.txt",
+      "type": "text/plain"
+    },
+    {
+      "name": "HTTP Request",
+      "source": "f9a83281-c542-4d37-8b7b-a08868e2ced0-attachment.txt",
+      "type": "text/plain"
+    },
+    {
+      "name": "HTTP Response",
+      "source": "63ac5a0b-0fae-4c87-a3b8-187a7ae3bb12-attachment.txt",
+      "type": "text/plain"
+    },
+    {
+      "name": "HTTP Request",
+      "source": "3c8c0578-8d2b-4687-8e05-e0a3590951d4-attachment.txt",
+      "type": "text/plain"
+    },
+    {
+      "name": "HTTP Response",
+      "source": "fa8fe7f8-21c4-4594-92e9-7d8c72d1a0d2-attachment.txt",
+      "type": "text/plain"
+    },
+    {
+      "name": "HTTP Request",
+      "source": "8fd251d7-8cc7-4818-946d-233ae7c9f0aa-attachment.txt",
+      "type": "text/plain"
+    },
+    {
+      "name": "HTTP Response",
+      "source": "fec9fb7f-357c-4583-8371-c416bf88bd4f-attachment.txt",
+      "type": "text/plain"
+    },
+    {
+      "name": "HTTP Request",
+      "source": "268a15f9-fcba-4078-94fd-8c8476307de9-attachment.txt",
+      "type": "text/plain"
+    },
+    {
+      "name": "HTTP Response",
+      "source": "3d5ffdb5-aed6-47e1-a641-e8fb65a01d8f-attachment.txt",
+      "type": "text/plain"
+    },
+    {
+      "name": "HTTP Request",
+      "source": "d7ce657f-a6b6-4d75-96ea-823d0644f472-attachment.txt",
+      "type": "text/plain"
+    },
+    {
+      "name": "HTTP Response",
+      "source": "e0bbba52-b5bd-4147-82e4-fe8498e6cbae-attachment.txt",
+      "type": "text/plain"
+    },
+    {
+      "name": "HTTP Request",
+      "source": "c7ebe56b-bdf4-4562-8451-c013d72e26a3-attachment.txt",
+      "type": "text/plain"
+    },
+    {
+      "name": "HTTP Response",
+      "source": "d57c3d2e-62db-4ae3-89fe-7af8e0dc435e-attachment.txt",
+      "type": "text/plain"
+    },
+    {
+      "name": "HTTP Request",
+      "source": "da6ff57f-c36d-4d0a-b6a1-afdb53b145d1-attachment.txt",
+      "type": "text/plain"
+    },
+    {
+      "name": "HTTP Response",
+      "source": "90498a69-fd2e-44c5-9631-08b21b1c9c5d-attachment.txt",
+      "type": "text/plain"
+    },
+    {
+      "name": "HTTP Request",
+      "source": "32f8c45b-6c0a-4cbd-9362-ab086e9f7cde-attachment.txt",
+      "type": "text/plain"
+    },
+    {
+      "name": "HTTP Response",
+      "source": "fedf2692-ef1b-480a-bab0-e3a540ddb3f2-attachment.txt",
+      "type": "text/plain"
+    },
+    {
+      "name": "HTTP Request",
+      "source": "cd821969-5bb8-43bb-9eee-26039cc7d937-attachment.txt",
+      "type": "text/plain"
+    },
+    {
+      "name": "HTTP Response",
+      "source": "3f234333-60ae-4488-a165-fe2fcd8602a4-attachment.txt",
+      "type": "text/plain"
+    },
+    {
+      "name": "HTTP Request",
+      "source": "0ff18a74-74ee-4205-9228-e082fd93b249-attachment.txt",
+      "type": "text/plain"
+    },
+    {
+      "name": "HTTP Response",
+      "source": "1fd7fecd-8d36-4c4f-ba97-655bfdab4b5c-attachment.txt",
+      "type": "text/plain"
+    },
+    {
+      "name": "HTTP Request",
+      "source": "6371a0fb-80f4-4601-bd73-1f1a199bcc05-attachment.txt",
+      "type": "text/plain"
+    },
+    {
+      "name": "HTTP Response",
+      "source": "354487de-1d7e-4d38-bf39-8fb54cac54bb-attachment.txt",
+      "type": "text/plain"
+    },
+    {
+      "name": "HTTP Request",
+      "source": "95cb38ec-5f07-4b22-b370-30882656c40c-attachment.txt",
+      "type": "text/plain"
+    },
+    {
+      "name": "HTTP Response",
+      "source": "7f8896f4-64b3-439b-96da-08f3e5190d01-attachment.txt",
+      "type": "text/plain"
+    },
+    {
+      "name": "HTTP Request",
+      "source": "1a72353f-09d1-404e-b246-db5bdbc025a6-attachment.txt",
+      "type": "text/plain"
+    },
+    {
+      "name": "HTTP Response",
+      "source": "3ae83347-5717-401d-be58-24871ab2e74b-attachment.txt",
+      "type": "text/plain"
+    },
+    {
+      "name": "HTTP Request",
+      "source": "6c9dcf22-385d-4f59-9710-045d30c772c0-attachment.txt",
+      "type": "text/plain"
+    },
+    {
+      "name": "HTTP Response",
+      "source": "df0ca2a4-2bcd-45b2-8cc4-3dc5c3a1c335-attachment.txt",
+      "type": "text/plain"
+    },
+    {
+      "name": "HTTP Request",
+      "source": "11ca62da-2ba7-4c4b-a1d3-44fa99ef7078-attachment.txt",
+      "type": "text/plain"
+    },
+    {
+      "name": "HTTP Response",
+      "source": "8bfb7db5-8f03-40b0-a7b7-a309f620d3b5-attachment.txt",
+      "type": "text/plain"
+    },
+    {
+      "name": "HTTP Request",
+      "source": "4e22f7de-31ea-4769-a8bc-4824340ebdce-attachment.txt",
+      "type": "text/plain"
+    },
+    {
+      "name": "HTTP Response",
+      "source": "221eab7b-2fbc-4297-8f50-39703c6b805f-attachment.txt",
+      "type": "text/plain"
+    },
+    {
+      "name": "HTTP Request",
+      "source": "ab36ea70-8464-405e-b4e2-61ac6e86f9ed-attachment.txt",
+      "type": "text/plain"
+    },
+    {
+      "name": "HTTP Response",
+      "source": "32be0d34-e46d-4773-ae61-579befe7bba6-attachment.txt",
+      "type": "text/plain"
+    },
+    {
+      "name": "HTTP Request",
+      "source": "26774120-7ed1-4558-a8c7-3af13e255d2a-attachment.txt",
+      "type": "text/plain"
+    },
+    {
+      "name": "HTTP Response",
+      "source": "772571a1-2fe7-4ae8-8000-0c3fbcec88e8-attachment.txt",
+      "type": "text/plain"
+    },
+    {
+      "name": "HTTP Request",
+      "source": "1b2fc8a4-72c9-4d52-a50b-bb016b4b780c-attachment.txt",
+      "type": "text/plain"
+    },
+    {
+      "name": "HTTP Response",
+      "source": "60614a5d-277f-449a-ad76-06ec91eaa173-attachment.txt",
+      "type": "text/plain"
+    },
+    {
+      "name": "HTTP Request",
+      "source": "859fc32e-2373-427c-9e0e-65a4afcdf2ae-attachment.txt",
+      "type": "text/plain"
+    },
+    {
+      "name": "HTTP Response",
+      "source": "4f6bb70b-ed7a-402e-afe1-7a2c32081c64-attachment.txt",
+      "type": "text/plain"
+    },
+    {
+      "name": "HTTP Request",
+      "source": "b04ab8e8-c8e4-4714-b4e6-baef172517a2-attachment.txt",
+      "type": "text/plain"
+    },
+    {
+      "name": "HTTP Response",
+      "source": "0815e2f1-c7cc-4f23-b1b2-3f07d151178c-attachment.txt",
+      "type": "text/plain"
+    },
+    {
+      "name": "HTTP Request",
+      "source": "8f643f0f-048a-4e93-9094-a75cb1e81d3c-attachment.txt",
+      "type": "text/plain"
+    },
+    {
+      "name": "HTTP Response",
+      "source": "0da34597-bb32-4671-8bec-554a49b42405-attachment.txt",
+      "type": "text/plain"
+    },
+    {
+      "name": "HTTP Request",
+      "source": "6d1eaa45-720a-4bf1-989c-a57cf2b338f7-attachment.txt",
+      "type": "text/plain"
+    },
+    {
+      "name": "HTTP Response",
+      "source": "1777066c-3333-45ac-b6b9-0e760f6b2a83-attachment.txt",
+      "type": "text/plain"
+    },
+    {
+      "name": "HTTP Request",
+      "source": "84e2edf4-77c4-4566-a9f1-1144bc5359aa-attachment.txt",
+      "type": "text/plain"
+    },
+    {
+      "name": "HTTP Response",
+      "source": "21e009f7-5675-4d5f-aed1-0cdc1afb96ee-attachment.txt",
+      "type": "text/plain"
+    },
+    {
+      "name": "HTTP Request",
+      "source": "a24c11d0-7037-4c0b-b2c9-31154c849555-attachment.txt",
+      "type": "text/plain"
+    },
+    {
+      "name": "HTTP Response",
+      "source": "b841f325-efa0-40f6-b4b2-bae56fead23a-attachment.txt",
+      "type": "text/plain"
+    },
+    {
+      "name": "HTTP Request",
+      "source": "968360d1-5ded-4647-b26b-1999017ea454-attachment.txt",
+      "type": "text/plain"
+    },
+    {
+      "name": "HTTP Response",
+      "source": "73799ea8-1a41-4c16-aa2a-913e901e125a-attachment.txt",
+      "type": "text/plain"
+    },
+    {
+      "name": "HTTP Request",
+      "source": "2a0afa6d-7017-48d2-9aaf-b718d8131990-attachment.txt",
+      "type": "text/plain"
+    },
+    {
+      "name": "HTTP Response",
+      "source": "3e67b070-87a1-4350-bc9b-13cdc24f2d64-attachment.txt",
+      "type": "text/plain"
+    },
+    {
+      "name": "HTTP Request",
+      "source": "fc4255ca-4f15-4fec-9d19-981dd88ce768-attachment.txt",
+      "type": "text/plain"
+    },
+    {
+      "name": "HTTP Response",
+      "source": "cfc0a2ef-6d77-4a15-b95a-e2c053ccd578-attachment.txt",
+      "type": "text/plain"
+    },
+    {
+      "name": "TC-PLAN-GROUP-UI-003 — вибраний workspace та вкладки",
+      "source": "5c06ead0-e640-44c2-971f-57c02303ae18-attachment.png",
+      "type": "image/png"
+    },
+    {
+      "name": "TC-PLAN-GROUP-UI-003 — виконання плану вибраної локації",
+      "source": "36d43f80-d0ff-4897-9fb0-db98db1975f5-attachment.png",
+      "type": "image/png"
+    },
+    {
+      "name": "TC-PLAN-GROUP-UI-003 - final state",
+      "source": "3e0191d9-5f71-4172-8a47-de184e45dc16-attachment.png",
+      "type": "image/png"
+    },
+    {
+      "name": "Фактична група «Електроніка» — лише читання",
+      "source": "1e7deeaa-9e8c-4121-83a3-c664ead1f00f-attachment.txt",
+      "type": "text/plain"
+    },
+    {
+      "name": "HTTP Request",
+      "source": "c500bcc8-9852-4b8a-81dd-b9288ba3ac66-attachment.txt",
+      "type": "text/plain"
+    },
+    {
+      "name": "HTTP Response",
+      "source": "b7e17422-2786-4689-96eb-5664f7ebdeed-attachment.txt",
+      "type": "text/plain"
+    },
+    {
+      "name": "HTTP Request",
+      "source": "6f6bd352-5c12-426a-bab5-bce493fd3a98-attachment.txt",
+      "type": "text/plain"
+    },
+    {
+      "name": "HTTP Response",
+      "source": "24ef0b43-0de5-4c00-9f43-863672ac72bb-attachment.txt",
+      "type": "text/plain"
+    },
+    {
+      "name": "TC-PLAN-GROUP-UI-003 — execution response",
+      "source": "ea1ef096-6004-45fd-b02d-e14b0eea10a5-attachment.txt",
+      "type": "text/plain"
+    },
+    {
+      "name": "TC-PLAN-GROUP-UI-001 — вибраний workspace та вкладки",
+      "source": "5f2110b0-9133-4302-b09b-23db92b38e71-attachment.png",
+      "type": "image/png"
+    },
+    {
+      "name": "TC-PLAN-GROUP-UI-001 - failure",
+      "source": "713eca85-273a-4b92-8b44-f94ed5d476b8-attachment.png",
+      "type": "image/png"
+    },
+    {
+      "name": "TC-PLAN-GROUP-UI-006 — контроль без виробництва й групи",
+      "source": "611dbbc2-a8a7-4538-b67f-d1c19242d683-attachment.png",
+      "type": "image/png"
+    },
+    {
+      "name": "TC-PLAN-GROUP-UI-006 - final state",
+      "source": "1d0b8d98-dbf4-4ef8-8401-3608ff517c87-attachment.png",
+      "type": "image/png"
+    },
+    {
+      "name": "HTTP Request",
+      "source": "9f70af9d-1288-4b83-8e02-49a16cb999b8-attachment.txt",
+      "type": "text/plain"
+    },
+    {
+      "name": "HTTP Response",
+      "source": "10a9b323-5c0f-46a6-b53c-3110d0eeb8f1-attachment.txt",
+      "type": "text/plain"
+    },
+    {
+      "name": "HTTP Request",
+      "source": "f500ebb6-e8ab-494e-baab-e8604796809c-attachment.txt",
+      "type": "text/plain"
+    },
+    {
+      "name": "HTTP Response",
+      "source": "5fa8bed4-d7e4-4b2a-88c1-5acc1b8cb639-attachment.txt",
+      "type": "text/plain"
+    },
+    {
+      "name": "HTTP Request",
+      "source": "49630756-92a6-4909-9cd5-7e2af47b60c3-attachment.txt",
+      "type": "text/plain"
+    },
+    {
+      "name": "HTTP Response",
+      "source": "823ecf39-cc75-44b1-9900-9631f804850d-attachment.txt",
+      "type": "text/plain"
+    },
+    {
+      "name": "HTTP Request",
+      "source": "dd4dae55-4e15-4b75-8e9b-c6fe0a6ce0c0-attachment.txt",
+      "type": "text/plain"
+    },
+    {
+      "name": "HTTP Response",
+      "source": "09e6fd97-d845-4082-9bd4-68ab960f25a6-attachment.txt",
+      "type": "text/plain"
+    },
+    {
+      "name": "HTTP Request",
+      "source": "6ac115f8-f0dc-4522-88bc-94e52373e4db-attachment.txt",
+      "type": "text/plain"
+    },
+    {
+      "name": "HTTP Response",
+      "source": "949e33e6-c0b3-422d-b35d-6adab8577414-attachment.txt",
+      "type": "text/plain"
+    },
+    {
+      "name": "HTTP Request",
+      "source": "9cfe9b73-5a10-43eb-b780-fb132f4c633e-attachment.txt",
+      "type": "text/plain"
+    },
+    {
+      "name": "HTTP Response",
+      "source": "56f439e3-debc-4a81-8534-344f7b452db9-attachment.txt",
+      "type": "text/plain"
+    },
+    {
+      "name": "TC-PLAN-GROUP-UI-002 — вибраний workspace та вкладки",
+      "source": "6fb88275-7ec1-4de2-b4c5-0f1ba753bcd5-attachment.png",
+      "type": "image/png"
+    },
+    {
+      "name": "TC-PLAN-GROUP-UI-002 - failure",
+      "source": "5eed7a3f-8ea2-40f5-b64d-74a1bb46e38d-attachment.png",
+      "type": "image/png"
+    },
+    {
+      "name": "HTTP Request",
+      "source": "9740ee40-b5d9-464b-aeef-c4cff8a1b3e4-attachment.txt",
+      "type": "text/plain"
+    },
+    {
+      "name": "HTTP Response",
+      "source": "7a11742b-1293-46d5-b5da-a2eb4fcb03b0-attachment.txt",
+      "type": "text/plain"
+    },
+    {
+      "name": "HTTP Request",
+      "source": "4836c84e-a521-4d0a-85a8-5cce609f2fff-attachment.txt",
+      "type": "text/plain"
+    },
+    {
+      "name": "HTTP Response",
+      "source": "56d0b724-3770-45b6-932e-0399dd1c0bfa-attachment.txt",
+      "type": "text/plain"
+    },
+    {
+      "name": "HTTP Request",
+      "source": "ef611db7-46ef-4f9c-a837-ad3bb91f784e-attachment.txt",
+      "type": "text/plain"
+    },
+    {
+      "name": "HTTP Response",
+      "source": "829c4a22-71f4-4367-b17a-a2a0ba280664-attachment.txt",
+      "type": "text/plain"
+    },
+    {
+      "name": "HTTP Request",
+      "source": "cfe57ba6-4646-4873-b15a-30152b5a4af9-attachment.txt",
+      "type": "text/plain"
+    },
+    {
+      "name": "HTTP Response",
+      "source": "dfed2e12-c1e4-4be6-8f47-eab5d59059f7-attachment.txt",
+      "type": "text/plain"
+    },
+    {
+      "name": "HTTP Request",
+      "source": "2e1dee29-07be-4b2d-a6af-f1c5cec6bfe9-attachment.txt",
+      "type": "text/plain"
+    },
+    {
+      "name": "HTTP Response",
+      "source": "f7ff5c91-d1fc-4352-b3fd-ddd6a9e57495-attachment.txt",
+      "type": "text/plain"
+    },
+    {
+      "name": "HTTP Request",
+      "source": "0153ced7-9f13-4e46-9962-c1c8f30de406-attachment.txt",
+      "type": "text/plain"
+    },
+    {
+      "name": "HTTP Response",
+      "source": "d0822954-b979-485c-93b8-51ef6be31790-attachment.txt",
+      "type": "text/plain"
+    },
+    {
+      "name": "TC-PLAN-GROUP-UI-004 - failure",
+      "source": "763644c2-5e88-4132-a031-7943e655bfcf-attachment.png",
+      "type": "image/png"
+    },
+    {
+      "name": "HTTP Request",
+      "source": "86e40a8b-784b-4687-80e2-47681b5dd406-attachment.txt",
+      "type": "text/plain"
+    },
+    {
+      "name": "HTTP Response",
+      "source": "9e0c8e13-61bf-4382-8f9e-ba464f617a6b-attachment.txt",
+      "type": "text/plain"
+    }
+  ]
+}

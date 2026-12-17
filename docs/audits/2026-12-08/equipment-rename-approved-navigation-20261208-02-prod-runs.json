@@ -1,0 +1,989 @@
+{
+  "baseUrl": "http://tcm.local",
+  "runs": [
+    {
+      "featureId": "REQ-EQU-NAME",
+      "featureDbId": 215,
+      "importResponse": {
+        "runId": 542,
+        "matched": 8,
+        "created": 8,
+        "updated": 0,
+        "skippedManual": 0,
+        "skippedOutOfScope": 0,
+        "unmatched": [],
+        "outOfScope": []
+      },
+      "run": {
+        "id": 542,
+        "name": "AUTO Майно: ретест 08.12.2026 — REQ-EQU-NAME",
+        "status": "COMPLETED",
+        "environment": "dev",
+        "version": null,
+        "assignee": "autotest",
+        "testPlanId": 112,
+        "testPlanName": "AUTO TP REQ-EQU-NAME",
+        "startedAt": "2026-12-08T15:56:13.228133",
+        "completedAt": "2026-12-08T15:56:13.620585",
+        "createdAt": "2026-12-08T15:56:13.2283",
+        "items": [
+          {
+            "id": 21427,
+            "testId": "TC-EQU-NAME-API-001",
+            "title": "Назви майна у канонічному каталозі прав",
+            "status": "PASS",
+            "actualResult": null,
+            "comment": null,
+            "defectId": null,
+            "automationTestId": "TC-EQU-NAME-API-001",
+            "executedAt": "2026-12-08T17:54:23.874"
+          },
+          {
+            "id": 21428,
+            "testId": "TC-EQU-NAME-UI-001",
+            "title": "Меню і список Майно",
+            "status": "PASS",
+            "actualResult": null,
+            "comment": null,
+            "defectId": null,
+            "automationTestId": "TC-EQU-NAME-UI-001",
+            "executedAt": "2026-12-08T17:54:07.465"
+          },
+          {
+            "id": 21429,
+            "testId": "TC-EQU-NAME-UI-002",
+            "title": "Форма нового майна, підказка і скасування",
+            "status": "PASS",
+            "actualResult": null,
+            "comment": null,
+            "defectId": null,
+            "automationTestId": "TC-EQU-NAME-UI-002",
+            "executedAt": "2026-12-08T17:53:42.466"
+          },
+          {
+            "id": 21430,
+            "testId": "TC-EQU-NAME-UI-003",
+            "title": "Вкладка Категорії майна",
+            "status": "PASS",
+            "actualResult": null,
+            "comment": null,
+            "defectId": null,
+            "automationTestId": "TC-EQU-NAME-UI-003",
+            "executedAt": "2026-12-08T17:53:36.371"
+          },
+          {
+            "id": 21431,
+            "testId": "TC-EQU-NAME-UI-004",
+            "title": "Моделі майна в групі Майно",
+            "status": "PASS",
+            "actualResult": null,
+            "comment": null,
+            "defectId": null,
+            "automationTestId": "TC-EQU-NAME-UI-004",
+            "executedAt": "2026-12-08T17:54:01.317"
+          },
+          {
+            "id": 21432,
+            "testId": "TC-EQU-NAME-UI-005",
+            "title": "Майно в історії операцій",
+            "status": "PASS",
+            "actualResult": null,
+            "comment": null,
+            "defectId": null,
+            "automationTestId": "TC-EQU-NAME-UI-005",
+            "executedAt": "2026-12-08T17:53:55.381"
+          },
+          {
+            "id": 21433,
+            "testId": "TC-EQU-NAME-UI-006",
+            "title": "Назви діалогів закріплення, передавання й повернення",
+            "status": "PASS",
+            "actualResult": null,
+            "comment": null,
+            "defectId": null,
+            "automationTestId": "TC-EQU-NAME-UI-006",
+            "executedAt": "2026-12-08T17:53:26.143"
+          },
+          {
+            "id": 21434,
+            "testId": "TC-EQU-NAME-UI-007",
+            "title": "Назва майна у вмісті експорту історії",
+            "status": "PASS",
+            "actualResult": null,
+            "comment": null,
+            "defectId": null,
+            "automationTestId": "TC-EQU-NAME-UI-007",
+            "executedAt": "2026-12-08T17:53:49.254"
+          }
+        ]
+      },
+      "cases": [
+        {
+          "id": 2681,
+          "testId": "TC-EQU-NAME-API-001",
+          "title": "Назви майна у канонічному каталозі прав",
+          "description": "src/test/java/com/erp/tests/functional/equipment/EquipmentTerminologyApiTest.java#accessCatalogUsesPropertyNameForEquipmentPermissions",
+          "priority": "HIGH",
+          "severity": "MINOR",
+          "status": "ACTIVE",
+          "testType": "FUNCTIONAL",
+          "preconditions": "ADMIN; читання каталогу без зміни даних.",
+          "testData": null,
+          "expectedResult": "Права equipment.read/create/update/assign та equipment-category.read/manage присутні й унікальні; module=Майно, equipment.read.name=Переглядати майно; name/description без старого терміна.",
+          "tags": "equipment,property,terminology,automated",
+          "author": "ai-mcp",
+          "jiraIssueKey": null,
+          "dependencies": null,
+          "automation": true,
+          "apiAutomationIds": [
+            "TC-EQU-NAME-API-001"
+          ],
+          "uiAutomationIds": [],
+          "parameterized": false,
+          "executionStatus": "PASS",
+          "executionStatusSource": "AUTO",
+          "executionStatusAt": "2026-12-08T17:54:23.874",
+          "executionStatusComment": null,
+          "acceptanceCriterionId": 1148,
+          "acId": "AC-07",
+          "featureDbId": 215,
+          "featureId": "REQ-EQU-NAME",
+          "featureTitle": "Перейменувати Обладнання на Майно",
+          "steps": [
+            {
+              "stepOrder": 1,
+              "actionText": "GET канонічного каталогу прав і вибрати лише ключі equipment.* та equipment-category.*.",
+              "expectedText": "HTTP 200; модуль Майно, новий термін у назвах і описах; технічні ключі збережені."
+            }
+          ],
+          "createdAt": "2026-12-07T14:14:59.160956",
+          "updatedAt": "2026-12-08T15:56:13.322859"
+        },
+        {
+          "id": 2674,
+          "testId": "TC-EQU-NAME-UI-001",
+          "title": "Меню і список Майно",
+          "description": "Автотест src/test/java/com/erp/tests/ui/EquipmentTerminologyUiTest.java#sidebarAndListUsePropertyNameAndKeepRoute; suite equipment-terminology.",
+          "priority": "HIGH",
+          "severity": "MINOR",
+          "status": "ACTIVE",
+          "testType": "UI",
+          "preconditions": "Dev ERP; ADMIN; EquipmentCommentFixture створює власні root/source/target/supplier, категорію, співробітника і три одиниці; одна закріплена. Cleanup з GET-підтвердженням.",
+          "testData": null,
+          "expectedResult": "Відкрито /equipment; вкладка Майно й кнопка Додати майно видимі.",
+          "tags": "equipment,property,terminology,automated",
+          "author": "ai-mcp",
+          "jiraIssueKey": null,
+          "dependencies": null,
+          "automation": true,
+          "apiAutomationIds": [],
+          "uiAutomationIds": [
+            "TC-EQU-NAME-UI-001"
+          ],
+          "parameterized": false,
+          "executionStatus": "PASS",
+          "executionStatusSource": "AUTO",
+          "executionStatusAt": "2026-12-08T17:54:07.465",
+          "executionStatusComment": null,
+          "acceptanceCriterionId": 1142,
+          "acId": "AC-01",
+          "featureDbId": 215,
+          "featureId": "REQ-EQU-NAME",
+          "featureTitle": "Перейменувати Обладнання на Майно",
+          "steps": [
+            {
+              "stepOrder": 1,
+              "actionText": "З довідників ресурсів натиснути Майно в меню.",
+              "expectedText": "Відкрито /equipment; вкладка Майно й кнопка Додати майно видимі."
+            },
+            {
+              "stepOrder": 2,
+              "actionText": "Перевірити відсутність UI-записів і повторно прочитати основні та контрольну одиниці.",
+              "expectedText": "GET-поля всіх трьох одиниць незмінні; бізнес-запитів POST/PUT/PATCH/DELETE немає."
+            }
+          ],
+          "createdAt": "2026-12-07T14:14:57.863989",
+          "updatedAt": "2026-12-08T15:56:13.37167"
+        },
+        {
+          "id": 2675,
+          "testId": "TC-EQU-NAME-UI-002",
+          "title": "Форма нового майна, підказка і скасування",
+          "description": "Автотест src/test/java/com/erp/tests/ui/EquipmentTerminologyUiTest.java#createFormAdviceAndCancellationUsePropertyName; suite equipment-terminology.",
+          "priority": "HIGH",
+          "severity": "MINOR",
+          "status": "ACTIVE",
+          "testType": "UI",
+          "preconditions": "Dev ERP; ADMIN; EquipmentCommentFixture створює власні root/source/target/supplier, категорію, співробітника і три одиниці; одна закріплена. Cleanup з GET-підтвердженням.",
+          "testData": null,
+          "expectedResult": "Нове майно, приклади з терміном Майно, дві позиції; повернення до списку без POST.",
+          "tags": "equipment,property,terminology,automated",
+          "author": "ai-mcp",
+          "jiraIssueKey": null,
+          "dependencies": null,
+          "automation": true,
+          "apiAutomationIds": [],
+          "uiAutomationIds": [
+            "TC-EQU-NAME-UI-002"
+          ],
+          "parameterized": false,
+          "executionStatus": "PASS",
+          "executionStatusSource": "AUTO",
+          "executionStatusAt": "2026-12-08T17:53:42.466",
+          "executionStatusComment": null,
+          "acceptanceCriterionId": 1143,
+          "acId": "AC-02",
+          "featureDbId": 215,
+          "featureId": "REQ-EQU-NAME",
+          "featureTitle": "Перейменувати Обладнання на Майно",
+          "steps": [
+            {
+              "stepOrder": 1,
+              "actionText": "Натиснути Додати майно; розгорнути підказку, додати другу позицію й скасувати.",
+              "expectedText": "Нове майно, приклади з терміном Майно, дві позиції; повернення до списку без POST."
+            },
+            {
+              "stepOrder": 2,
+              "actionText": "Перевірити відсутність UI-записів і повторно прочитати основні та контрольну одиниці.",
+              "expectedText": "GET-поля всіх трьох одиниць незмінні; бізнес-запитів POST/PUT/PATCH/DELETE немає."
+            }
+          ],
+          "createdAt": "2026-12-07T14:14:58.059736",
+          "updatedAt": "2026-12-08T15:56:13.420944"
+        },
+        {
+          "id": 2676,
+          "testId": "TC-EQU-NAME-UI-003",
+          "title": "Вкладка Категорії майна",
+          "description": "Автотест src/test/java/com/erp/tests/ui/EquipmentTerminologyUiTest.java#categoriesTabUsesPropertyName; suite equipment-terminology.",
+          "priority": "HIGH",
+          "severity": "MINOR",
+          "status": "ACTIVE",
+          "testType": "UI",
+          "preconditions": "Dev ERP; ADMIN; EquipmentCommentFixture створює власні root/source/target/supplier, категорію, співробітника і три одиниці; одна закріплена. Cleanup з GET-підтвердженням.",
+          "testData": null,
+          "expectedResult": "Маршрут /equipment-categories і нова назва; старий термін у видимій системній копії відсутній.",
+          "tags": "equipment,property,terminology,automated",
+          "author": "ai-mcp",
+          "jiraIssueKey": null,
+          "dependencies": null,
+          "automation": true,
+          "apiAutomationIds": [],
+          "uiAutomationIds": [
+            "TC-EQU-NAME-UI-003"
+          ],
+          "parameterized": false,
+          "executionStatus": "PASS",
+          "executionStatusSource": "AUTO",
+          "executionStatusAt": "2026-12-08T17:53:36.371",
+          "executionStatusComment": null,
+          "acceptanceCriterionId": 1144,
+          "acId": "AC-03",
+          "featureDbId": 215,
+          "featureId": "REQ-EQU-NAME",
+          "featureTitle": "Перейменувати Обладнання на Майно",
+          "steps": [
+            {
+              "stepOrder": 1,
+              "actionText": "Зі списку перейти до Категорій майна штатною вкладкою.",
+              "expectedText": "Маршрут /equipment-categories і нова назва; старий термін у видимій системній копії відсутній."
+            },
+            {
+              "stepOrder": 2,
+              "actionText": "Перевірити відсутність UI-записів і повторно прочитати основні та контрольну одиниці.",
+              "expectedText": "GET-поля всіх трьох одиниць незмінні; бізнес-запитів POST/PUT/PATCH/DELETE немає."
+            }
+          ],
+          "createdAt": "2026-12-07T14:14:58.229101",
+          "updatedAt": "2026-12-08T15:56:13.485115"
+        },
+        {
+          "id": 2677,
+          "testId": "TC-EQU-NAME-UI-004",
+          "title": "Моделі майна в групі Майно",
+          "description": "Автотест src/test/java/com/erp/tests/ui/EquipmentTerminologyUiTest.java#propertyGroupModelsTabKeepsModelRoute; suite equipment-terminology.",
+          "priority": "HIGH",
+          "severity": "MINOR",
+          "status": "ACTIVE",
+          "testType": "UI",
+          "preconditions": "Dev ERP; ADMIN; EquipmentCommentFixture створює власні root/source/target/supplier, категорію, співробітника і три одиниці; одна закріплена. Cleanup з GET-підтвердженням.",
+          "testData": null,
+          "expectedResult": "Відкрито /equipment-models; вкладка Моделі майна та фільтр моделей видимі, системні назви оновлені. Вкладка Майно на /resources не вимагається; погоджено 08.12.2026.",
+          "tags": "equipment,property,terminology,automated",
+          "author": "ai-mcp",
+          "jiraIssueKey": null,
+          "dependencies": null,
+          "automation": true,
+          "apiAutomationIds": [],
+          "uiAutomationIds": [
+            "TC-EQU-NAME-UI-004"
+          ],
+          "parameterized": false,
+          "executionStatus": "PASS",
+          "executionStatusSource": "AUTO",
+          "executionStatusAt": "2026-12-08T17:54:01.317",
+          "executionStatusComment": null,
+          "acceptanceCriterionId": 1144,
+          "acId": "AC-03",
+          "featureDbId": 215,
+          "featureId": "REQ-EQU-NAME",
+          "featureTitle": "Перейменувати Обладнання на Майно",
+          "steps": [
+            {
+              "stepOrder": 1,
+              "actionText": "З довідників ресурсів відкрити Майно в бічному меню, потім вкладку Моделі майна.",
+              "expectedText": "Відкрито /equipment-models; вкладка Моделі майна та фільтр моделей видимі, системні назви оновлені. Вкладка Майно на /resources не вимагається; погоджено 08.12.2026."
+            },
+            {
+              "stepOrder": 2,
+              "actionText": "Перевірити відсутність UI-записів і повторно прочитати основні та контрольну одиниці.",
+              "expectedText": "GET-поля всіх трьох одиниць незмінні; бізнес-запитів POST/PUT/PATCH/DELETE немає."
+            }
+          ],
+          "createdAt": "2026-12-07T14:14:58.38554",
+          "updatedAt": "2026-12-08T15:56:13.521458"
+        },
+        {
+          "id": 2678,
+          "testId": "TC-EQU-NAME-UI-005",
+          "title": "Майно в історії операцій",
+          "description": "Автотест src/test/java/com/erp/tests/ui/EquipmentTerminologyUiTest.java#operationHistoryUsesPropertyTabAndPreservesData; suite equipment-terminology.",
+          "priority": "HIGH",
+          "severity": "MINOR",
+          "status": "ACTIVE",
+          "testType": "UI",
+          "preconditions": "Dev ERP; ADMIN; EquipmentCommentFixture створює власні root/source/target/supplier, категорію, співробітника і три одиниці; одна закріплена. Cleanup з GET-підтвердженням.",
+          "testData": null,
+          "expectedResult": "Власне отримання видиме, старої системної назви немає.",
+          "tags": "equipment,property,terminology,automated",
+          "author": "ai-mcp",
+          "jiraIssueKey": null,
+          "dependencies": null,
+          "automation": true,
+          "apiAutomationIds": [],
+          "uiAutomationIds": [
+            "TC-EQU-NAME-UI-005"
+          ],
+          "parameterized": false,
+          "executionStatus": "PASS",
+          "executionStatusSource": "AUTO",
+          "executionStatusAt": "2026-12-08T17:53:55.381",
+          "executionStatusComment": null,
+          "acceptanceCriterionId": 1145,
+          "acId": "AC-04",
+          "featureDbId": 215,
+          "featureId": "REQ-EQU-NAME",
+          "featureTitle": "Перейменувати Обладнання на Майно",
+          "steps": [
+            {
+              "stepOrder": 1,
+              "actionText": "Відкрити історію операцій, вкладку Майно та знайти власне отримання.",
+              "expectedText": "Власне отримання видиме, старої системної назви немає."
+            },
+            {
+              "stepOrder": 2,
+              "actionText": "Перевірити відсутність UI-записів і повторно прочитати основні та контрольну одиниці.",
+              "expectedText": "GET-поля всіх трьох одиниць незмінні; бізнес-запитів POST/PUT/PATCH/DELETE немає."
+            }
+          ],
+          "createdAt": "2026-12-07T14:14:58.573746",
+          "updatedAt": "2026-12-08T15:56:13.554686"
+        },
+        {
+          "id": 2679,
+          "testId": "TC-EQU-NAME-UI-006",
+          "title": "Назви діалогів закріплення, передавання й повернення",
+          "description": "Автотест src/test/java/com/erp/tests/ui/EquipmentTerminologyUiTest.java#assignmentSendAndReturnDialogsUsePropertyNameWithoutSaving; suite equipment-terminology.",
+          "priority": "HIGH",
+          "severity": "MINOR",
+          "status": "ACTIVE",
+          "testType": "UI",
+          "preconditions": "Dev ERP; ADMIN; EquipmentCommentFixture створює власні root/source/target/supplier, категорію, співробітника і три одиниці; одна закріплена. Cleanup з GET-підтвердженням.",
+          "testData": null,
+          "expectedResult": "Заголовки Закріпити майно, Передати майно, Повернути майно. Бізнес-записів немає; GET трьох одиниць без змін.",
+          "tags": "equipment,property,terminology,automated",
+          "author": "ai-mcp",
+          "jiraIssueKey": null,
+          "dependencies": null,
+          "automation": true,
+          "apiAutomationIds": [],
+          "uiAutomationIds": [
+            "TC-EQU-NAME-UI-006"
+          ],
+          "parameterized": false,
+          "executionStatus": "PASS",
+          "executionStatusSource": "AUTO",
+          "executionStatusAt": "2026-12-08T17:53:26.143",
+          "executionStatusComment": null,
+          "acceptanceCriterionId": 1146,
+          "acId": "AC-05",
+          "featureDbId": 215,
+          "featureId": "REQ-EQU-NAME",
+          "featureTitle": "Перейменувати Обладнання на Майно",
+          "steps": [
+            {
+              "stepOrder": 1,
+              "actionText": "Відкрити і скасувати закріплення вільної одиниці, передавання вибраного й повернення закріпленої одиниці.",
+              "expectedText": "Заголовки Закріпити майно, Передати майно, Повернути майно. Бізнес-записів немає; GET трьох одиниць без змін."
+            },
+            {
+              "stepOrder": 2,
+              "actionText": "Перевірити відсутність UI-записів і повторно прочитати основні та контрольну одиниці.",
+              "expectedText": "GET-поля всіх трьох одиниць незмінні; бізнес-запитів POST/PUT/PATCH/DELETE немає."
+            }
+          ],
+          "createdAt": "2026-12-07T14:14:58.802741",
+          "updatedAt": "2026-12-08T15:56:13.592062"
+        },
+        {
+          "id": 2680,
+          "testId": "TC-EQU-NAME-UI-007",
+          "title": "Назва майна у вмісті експорту історії",
+          "description": "Автотест src/test/java/com/erp/tests/ui/EquipmentTerminologyUiTest.java#historyExportUsesPropertyColumnAndPreservesOwnRecord; suite equipment-terminology.",
+          "priority": "HIGH",
+          "severity": "MINOR",
+          "status": "ACTIVE",
+          "testType": "UI",
+          "preconditions": "Dev ERP; ADMIN; EquipmentCommentFixture створює власні root/source/target/supplier, категорію, співробітника і три одиниці; одна закріплена. Cleanup з GET-підтвердженням.",
+          "testData": null,
+          "expectedResult": "Файл містить власне отримання та заголовок Майно замість Обладнання.",
+          "tags": "equipment,property,terminology,automated",
+          "author": "ai-mcp",
+          "jiraIssueKey": null,
+          "dependencies": null,
+          "automation": true,
+          "apiAutomationIds": [],
+          "uiAutomationIds": [
+            "TC-EQU-NAME-UI-007"
+          ],
+          "parameterized": false,
+          "executionStatus": "PASS",
+          "executionStatusSource": "AUTO",
+          "executionStatusAt": "2026-12-08T17:53:49.254",
+          "executionStatusComment": null,
+          "acceptanceCriterionId": 1147,
+          "acId": "AC-06",
+          "featureDbId": 215,
+          "featureId": "REQ-EQU-NAME",
+          "featureTitle": "Перейменувати Обладнання на Майно",
+          "steps": [
+            {
+              "stepOrder": 1,
+              "actionText": "В історії на вкладці Майно натиснути Експорт і прочитати отриманий XLSX.",
+              "expectedText": "Файл містить власне отримання та заголовок Майно замість Обладнання."
+            },
+            {
+              "stepOrder": 2,
+              "actionText": "Перевірити відсутність UI-записів і повторно прочитати основні та контрольну одиниці.",
+              "expectedText": "GET-поля всіх трьох одиниць незмінні; бізнес-запитів POST/PUT/PATCH/DELETE немає."
+            }
+          ],
+          "createdAt": "2026-12-07T14:14:58.994283",
+          "updatedAt": "2026-12-08T15:56:13.627273"
+        }
+      ]
+    },
+    {
+      "featureId": "REQ-EQU-HINT",
+      "featureDbId": 165,
+      "importResponse": {
+        "runId": 543,
+        "matched": 8,
+        "created": 8,
+        "updated": 0,
+        "skippedManual": 0,
+        "skippedOutOfScope": 0,
+        "unmatched": [],
+        "outOfScope": []
+      },
+      "run": {
+        "id": 543,
+        "name": "AUTO Майно: ретест 08.12.2026 — REQ-EQU-HINT",
+        "status": "COMPLETED",
+        "environment": "dev",
+        "version": null,
+        "assignee": "autotest",
+        "testPlanId": 30,
+        "testPlanName": "AUTO TP REQ-EQU-HINT",
+        "startedAt": "2026-12-08T15:56:28.398838",
+        "completedAt": "2026-12-08T15:56:28.784004",
+        "createdAt": "2026-12-08T15:56:28.398951",
+        "items": [
+          {
+            "id": 21435,
+            "testId": "TC-EQ-HINT-UI-001",
+            "title": "Відповідальний бачить підказку до введення даних",
+            "status": "PASS",
+            "actualResult": null,
+            "comment": null,
+            "defectId": null,
+            "automationTestId": "TC-EQ-HINT-UI-001",
+            "executedAt": "2026-12-08T17:55:04.108"
+          },
+          {
+            "id": 21436,
+            "testId": "TC-EQ-HINT-UI-002",
+            "title": "Адміністратор читає повні приклади та контакт",
+            "status": "PASS",
+            "actualResult": null,
+            "comment": null,
+            "defectId": null,
+            "automationTestId": "TC-EQ-HINT-UI-002",
+            "executedAt": "2026-12-08T17:54:27.658"
+          },
+          {
+            "id": 21437,
+            "testId": "TC-EQ-HINT-UI-003",
+            "title": "Відповідальний читає погоджений текст підказки",
+            "status": "PASS",
+            "actualResult": null,
+            "comment": null,
+            "defectId": null,
+            "automationTestId": "TC-EQ-HINT-UI-003",
+            "executedAt": "2026-12-08T17:54:59.758"
+          },
+          {
+            "id": 21438,
+            "testId": "TC-EQ-HINT-UI-004",
+            "title": "Повторні перемикання зберігають поля та не записують дані",
+            "status": "PASS",
+            "actualResult": null,
+            "comment": null,
+            "defectId": null,
+            "automationTestId": "TC-EQ-HINT-UI-004",
+            "executedAt": "2026-12-08T17:55:08.515"
+          },
+          {
+            "id": 21439,
+            "testId": "TC-EQ-HINT-UI-005",
+            "title": "Незалежні підказки при пакетному внесенні",
+            "status": "PASS",
+            "actualResult": null,
+            "comment": null,
+            "defectId": null,
+            "automationTestId": "TC-EQ-HINT-UI-005",
+            "executedAt": "2026-12-08T17:54:36.426"
+          },
+          {
+            "id": 21440,
+            "testId": "TC-EQ-HINT-UI-006",
+            "title": "Клавіатурне керування підказкою",
+            "status": "PASS",
+            "actualResult": null,
+            "comment": null,
+            "defectId": null,
+            "automationTestId": "TC-EQ-HINT-UI-006",
+            "executedAt": "2026-12-08T17:54:56.954"
+          },
+          {
+            "id": 21441,
+            "testId": "TC-EQ-HINT-UI-007",
+            "title": "Читабельність повного тексту на 1280 та 390 px",
+            "status": "PASS",
+            "actualResult": null,
+            "comment": null,
+            "defectId": null,
+            "automationTestId": "TC-EQ-HINT-UI-007",
+            "executedAt": "2026-12-08T17:54:54.66"
+          },
+          {
+            "id": 21442,
+            "testId": "TC-EQ-HINT-UI-008",
+            "title": "Скасування без створення та повторне відкриття",
+            "status": "PASS",
+            "actualResult": null,
+            "comment": null,
+            "defectId": null,
+            "automationTestId": "TC-EQ-HINT-UI-008",
+            "executedAt": "2026-12-08T17:54:50.532"
+          }
+        ]
+      },
+      "cases": [
+        {
+          "id": 1952,
+          "testId": "TC-EQ-HINT-UI-001",
+          "title": "Відповідальний бачить підказку до введення даних",
+          "description": "EquipmentKindHintUiTest#ownerSeesAdviceBeforeEnteringEquipment. План: docs/REQ-EQU-HINT.md. Перевіряє dev ERP; підказка інформаційна.",
+          "priority": "HIGH",
+          "severity": "MAJOR",
+          "status": "ACTIVE",
+          "testType": "UI",
+          "preconditions": "Dev ERP і Chromium з use.database=false. ADMIN створює тестову локацію й тимчасового відповідального з правом внесення обладнання на ній.",
+          "testData": "Тимчасовий відповідальний, створена локація та порожня форма.",
+          "expectedResult": "Кнопка «Більше...» видима, aria-expanded=false; обидва приклади та контакт приховані.",
+          "tags": "equipment,classification,hint,automated,dev",
+          "author": "ai-mcp",
+          "jiraIssueKey": null,
+          "dependencies": null,
+          "automation": true,
+          "apiAutomationIds": [],
+          "uiAutomationIds": [
+            "TC-EQ-HINT-UI-001"
+          ],
+          "parameterized": false,
+          "executionStatus": "PASS",
+          "executionStatusSource": "AUTO",
+          "executionStatusAt": "2026-12-08T17:55:04.108",
+          "executionStatusComment": null,
+          "acceptanceCriterionId": 787,
+          "acId": "AC-01",
+          "featureDbId": 165,
+          "featureId": "REQ-EQU-HINT",
+          "featureTitle": "Майно — підказка при внесенні для основних засобів",
+          "steps": [
+            {
+              "stepOrder": 1,
+              "actionText": "Відкрити /equipment/create у робочій локації.",
+              "expectedText": "Видно «Нове обладнання», першу картку та правило виключення засобів захисту, побутових засобів і пакування."
+            },
+            {
+              "stepOrder": 2,
+              "actionText": "Перевірити початковий стан підказки.",
+              "expectedText": "Кнопка «Більше...» видима, aria-expanded=false; обидва приклади та контакт приховані."
+            }
+          ],
+          "createdAt": "2026-10-19T09:17:40.828342",
+          "updatedAt": "2026-12-08T15:56:28.476116"
+        },
+        {
+          "id": 1953,
+          "testId": "TC-EQ-HINT-UI-002",
+          "title": "Адміністратор читає повні приклади та контакт",
+          "description": "EquipmentKindHintUiTest#adminCanReadExamplesAndContact. План: docs/REQ-EQU-HINT.md. Перевіряє dev ERP; підказка інформаційна.",
+          "priority": "HIGH",
+          "severity": "MAJOR",
+          "status": "ACTIVE",
+          "testType": "UI",
+          "preconditions": "Dev ERP і Chromium з use.database=false. ADMIN створює тестову локацію й тимчасового відповідального з правом внесення обладнання на ній.",
+          "testData": "ADMIN, створена тестова локація та порожня форма.",
+          "expectedResult": "Видно правило; «Захисні окуляри - Засоби захисту, не майно»; «Ноутбук HP ZBook Power G7 - Майно»; «У разі сумнівів або неясності зверніться до адміністратора Цукерочки.»; «Згорнути» має aria-expanded=true.",
+          "tags": "equipment,classification,hint,automated,dev",
+          "author": "ai-mcp",
+          "jiraIssueKey": null,
+          "dependencies": null,
+          "automation": true,
+          "apiAutomationIds": [],
+          "uiAutomationIds": [
+            "TC-EQ-HINT-UI-002"
+          ],
+          "parameterized": false,
+          "executionStatus": "PASS",
+          "executionStatusSource": "AUTO",
+          "executionStatusAt": "2026-12-08T17:54:27.658",
+          "executionStatusComment": null,
+          "acceptanceCriterionId": 787,
+          "acId": "AC-01",
+          "featureDbId": 165,
+          "featureId": "REQ-EQU-HINT",
+          "featureTitle": "Майно — підказка при внесенні для основних засобів",
+          "steps": [
+            {
+              "stepOrder": 1,
+              "actionText": "Відкрити форму і перевірити початкову згорнуту підказку.",
+              "expectedText": "Видно правило та «Більше...», aria-expanded=false."
+            },
+            {
+              "stepOrder": 2,
+              "actionText": "Натиснути «Більше...».",
+              "expectedText": "Видно правило; «Захисні окуляри - Засоби захисту, не майно»; «Ноутбук HP ZBook Power G7 - Майно»; «У разі сумнівів або неясності зверніться до адміністратора Цукерочки.»; «Згорнути» має aria-expanded=true."
+            }
+          ],
+          "createdAt": "2026-10-19T09:17:43.038909",
+          "updatedAt": "2026-12-08T15:56:28.523982"
+        },
+        {
+          "id": 1954,
+          "testId": "TC-EQ-HINT-UI-003",
+          "title": "Відповідальний читає погоджений текст підказки",
+          "description": "EquipmentKindHintUiTest#ownerReadsApprovedClassificationText. План: docs/REQ-EQU-HINT.md. Перевіряє dev ERP; підказка інформаційна.",
+          "priority": "HIGH",
+          "severity": "MAJOR",
+          "status": "ACTIVE",
+          "testType": "UI",
+          "preconditions": "Dev ERP і Chromium з use.database=false. ADMIN створює тестову локацію й тимчасового відповідального з правом внесення обладнання на ній.",
+          "testData": "Тимчасовий відповідальний. повний текст підказки, погоджений користувачем 19.10.2026.",
+          "expectedResult": "Рівно три пункти: «Засоби захисту та засоби побутового користування, пакування і т.д. не входять в майно», «Захисні окуляри - Засоби захисту, не майно», «Ноутбук HP ZBook Power G7 - Майно». Абзаци: «Приклад:» та «У разі сумнівів або неясності зверніться до адміністратора Цукерочки.». Кнопка «Згорнути». Додаткове пояснення внесення в ресурси не вимагається.",
+          "tags": "equipment,classification,hint,automated,dev",
+          "author": "ai-mcp",
+          "jiraIssueKey": null,
+          "dependencies": null,
+          "automation": true,
+          "apiAutomationIds": [],
+          "uiAutomationIds": [
+            "TC-EQ-HINT-UI-003"
+          ],
+          "parameterized": false,
+          "executionStatus": "PASS",
+          "executionStatusSource": "AUTO",
+          "executionStatusAt": "2026-12-08T17:54:59.758",
+          "executionStatusComment": null,
+          "acceptanceCriterionId": 788,
+          "acId": "AC-02",
+          "featureDbId": 165,
+          "featureId": "REQ-EQU-HINT",
+          "featureTitle": "Майно — підказка при внесенні для основних засобів",
+          "steps": [
+            {
+              "stepOrder": 1,
+              "actionText": "Відкрити форму, розгорнути підказку та прочитати весь текст.",
+              "expectedText": "Присутні правило, приклади та контакт."
+            },
+            {
+              "stepOrder": 2,
+              "actionText": "Звірити всі пункти списків і абзаци з погодженим текстом.",
+              "expectedText": "Рівно три пункти: «Засоби захисту та засоби побутового користування, пакування і т.д. не входять в майно», «Захисні окуляри - Засоби захисту, не майно», «Ноутбук HP ZBook Power G7 - Майно». Абзаци: «Приклад:» та «У разі сумнівів або неясності зверніться до адміністратора Цукерочки.». Кнопка «Згорнути». Додаткове пояснення внесення в ресурси не вимагається."
+            }
+          ],
+          "createdAt": "2026-10-19T09:17:48.223232",
+          "updatedAt": "2026-12-08T15:56:28.565803"
+        },
+        {
+          "id": 1955,
+          "testId": "TC-EQ-HINT-UI-004",
+          "title": "Повторні перемикання зберігають поля та не записують дані",
+          "description": "EquipmentKindHintUiTest#repeatedTogglingPreservesInputAndDoesNotSubmit. План: docs/REQ-EQU-HINT.md. Перевіряє dev ERP; підказка інформаційна.",
+          "priority": "HIGH",
+          "severity": "MAJOR",
+          "status": "ACTIVE",
+          "testType": "UI",
+          "preconditions": "Dev ERP і Chromium з use.database=false. ADMIN створює тестову локацію й тимчасового відповідального з правом внесення обладнання на ній.",
+          "testData": "Тимчасовий відповідальний. назва Ноутбук HP ZBook Power G7 — перевірка без збереження; інвентарний HINT-UNSAVED-001; Без серійного номера.",
+          "expectedResult": "Назва, інвентарний номер та checkbox незмінні; позиція одна; URL /equipment/create; жодного запиту запису.",
+          "tags": "equipment,classification,hint,automated,dev",
+          "author": "ai-mcp",
+          "jiraIssueKey": null,
+          "dependencies": null,
+          "automation": true,
+          "apiAutomationIds": [],
+          "uiAutomationIds": [
+            "TC-EQ-HINT-UI-004"
+          ],
+          "parameterized": false,
+          "executionStatus": "PASS",
+          "executionStatusSource": "AUTO",
+          "executionStatusAt": "2026-12-08T17:55:08.515",
+          "executionStatusComment": null,
+          "acceptanceCriterionId": 789,
+          "acId": "AC-03",
+          "featureDbId": 165,
+          "featureId": "REQ-EQU-HINT",
+          "featureTitle": "Майно — підказка при внесенні для основних засобів",
+          "steps": [
+            {
+              "stepOrder": 1,
+              "actionText": "Заповнити назву, інвентарний номер і відмітити відсутність серійного номера. Почати запис POST/PUT/PATCH/DELETE до equipment, resources та relocations API.",
+              "expectedText": "Дані введено; форма не збережена. Телеметрія analytics/page-view не є записом обладнання."
+            },
+            {
+              "stepOrder": 2,
+              "actionText": "Тричі розгорнути і згорнути підказку, перевіряючи текст та aria-expanded.",
+              "expectedText": "Кожен перехід показує правильний стан."
+            },
+            {
+              "stepOrder": 3,
+              "actionText": "Перевірити поля, кількість позицій, URL і мережеві записи.",
+              "expectedText": "Назва, інвентарний номер та checkbox незмінні; позиція одна; URL /equipment/create; жодного запиту запису."
+            }
+          ],
+          "createdAt": "2026-10-19T09:17:51.416527",
+          "updatedAt": "2026-12-08T15:56:28.607748"
+        },
+        {
+          "id": 1956,
+          "testId": "TC-EQ-HINT-UI-005",
+          "title": "Незалежні підказки при пакетному внесенні",
+          "description": "EquipmentKindHintUiTest#batchItemsHaveIndependentAdvice. План: docs/REQ-EQU-HINT.md. Перевіряє dev ERP; підказка інформаційна.",
+          "priority": "MEDIUM",
+          "severity": "MINOR",
+          "status": "ACTIVE",
+          "testType": "UI",
+          "preconditions": "Dev ERP і Chromium з use.database=false. ADMIN створює тестову локацію й тимчасового відповідального з правом внесення обладнання на ній.",
+          "testData": "Тимчасовий відповідальний. дві порожні картки.",
+          "expectedResult": "Перша згорнута, друга залишається розгорнутою; кількість позицій 2.",
+          "tags": "equipment,classification,hint,automated,dev",
+          "author": "ai-mcp",
+          "jiraIssueKey": null,
+          "dependencies": null,
+          "automation": true,
+          "apiAutomationIds": [],
+          "uiAutomationIds": [
+            "TC-EQ-HINT-UI-005"
+          ],
+          "parameterized": false,
+          "executionStatus": "PASS",
+          "executionStatusSource": "AUTO",
+          "executionStatusAt": "2026-12-08T17:54:36.426",
+          "executionStatusComment": null,
+          "acceptanceCriterionId": 789,
+          "acId": "AC-03",
+          "featureDbId": 165,
+          "featureId": "REQ-EQU-HINT",
+          "featureTitle": "Майно — підказка при внесенні для основних засобів",
+          "steps": [
+            {
+              "stepOrder": 1,
+              "actionText": "Розгорнути підказку першої картки, додати ще одну позицію.",
+              "expectedText": "Нова картка має власну згорнуту підказку."
+            },
+            {
+              "stepOrder": 2,
+              "actionText": "За потреби відкрити першу картку; розгорнути обидві підказки.",
+              "expectedText": "Обидві містять повний правильний текст. Після перемонтування картки стан її підказки дозволено скинути."
+            },
+            {
+              "stepOrder": 3,
+              "actionText": "Згорнути першу підказку.",
+              "expectedText": "Перша згорнута, друга залишається розгорнутою; кількість позицій 2."
+            }
+          ],
+          "createdAt": "2026-10-19T09:17:55.28728",
+          "updatedAt": "2026-12-08T15:56:28.655585"
+        },
+        {
+          "id": 1957,
+          "testId": "TC-EQ-HINT-UI-006",
+          "title": "Клавіатурне керування підказкою",
+          "description": "EquipmentKindHintUiTest#keyboardActivatesBothAdviceControls. План: docs/REQ-EQU-HINT.md. Перевіряє dev ERP; підказка інформаційна.",
+          "priority": "MEDIUM",
+          "severity": "MINOR",
+          "status": "ACTIVE",
+          "testType": "UI",
+          "preconditions": "Dev ERP і Chromium з use.database=false. ADMIN створює тестову локацію й тимчасового відповідального з правом внесення обладнання на ній.",
+          "testData": "Тимчасовий відповідальний. клавіатура Enter та Space.",
+          "expectedResult": "Підказка згорнута, aria-expanded=false; запитів запису немає.",
+          "tags": "equipment,classification,hint,automated,dev",
+          "author": "ai-mcp",
+          "jiraIssueKey": null,
+          "dependencies": null,
+          "automation": true,
+          "apiAutomationIds": [],
+          "uiAutomationIds": [
+            "TC-EQ-HINT-UI-006"
+          ],
+          "parameterized": false,
+          "executionStatus": "PASS",
+          "executionStatusSource": "AUTO",
+          "executionStatusAt": "2026-12-08T17:54:56.954",
+          "executionStatusComment": null,
+          "acceptanceCriterionId": 789,
+          "acId": "AC-03",
+          "featureDbId": 165,
+          "featureId": "REQ-EQU-HINT",
+          "featureTitle": "Майно — підказка при внесенні для основних засобів",
+          "steps": [
+            {
+              "stepOrder": 1,
+              "actionText": "Встановити фокус на «Більше...» та натиснути Enter.",
+              "expectedText": "Кнопка фокусується; підказка розгорнута, aria-expanded=true, повний текст видимий."
+            },
+            {
+              "stepOrder": 2,
+              "actionText": "Встановити фокус на «Згорнути» та натиснути Space.",
+              "expectedText": "Підказка згорнута, aria-expanded=false; запитів запису немає."
+            }
+          ],
+          "createdAt": "2026-10-19T09:17:59.309339",
+          "updatedAt": "2026-12-08T15:56:28.701956"
+        },
+        {
+          "id": 1958,
+          "testId": "TC-EQ-HINT-UI-007",
+          "title": "Читабельність повного тексту на 1280 та 390 px",
+          "description": "EquipmentKindHintUiTest#expandedAdviceIsReadableAtDesktopAndNarrowViewport. План: docs/REQ-EQU-HINT.md. Перевіряє dev ERP; підказка інформаційна.",
+          "priority": "MEDIUM",
+          "severity": "MINOR",
+          "status": "ACTIVE",
+          "testType": "UI",
+          "preconditions": "Dev ERP і Chromium з use.database=false. ADMIN створює тестову локацію й тимчасового відповідального з правом внесення обладнання на ній.",
+          "testData": "Тимчасовий відповідальний. Chromium; viewport 1280×844 та 390×844.",
+          "expectedResult": "Кнопка знову доступна; форма залишається придатною до роботи.",
+          "tags": "equipment,classification,hint,automated,dev",
+          "author": "ai-mcp",
+          "jiraIssueKey": null,
+          "dependencies": null,
+          "automation": true,
+          "apiAutomationIds": [],
+          "uiAutomationIds": [
+            "TC-EQ-HINT-UI-007"
+          ],
+          "parameterized": false,
+          "executionStatus": "PASS",
+          "executionStatusSource": "AUTO",
+          "executionStatusAt": "2026-12-08T17:54:54.66",
+          "executionStatusComment": null,
+          "acceptanceCriterionId": 790,
+          "acId": "AC-04",
+          "featureDbId": 165,
+          "featureId": "REQ-EQU-HINT",
+          "featureTitle": "Майно — підказка при внесенні для основних засобів",
+          "steps": [
+            {
+              "stepOrder": 1,
+              "actionText": "Для кожного viewport розгорнути підказку.",
+              "expectedText": "Правило, обидва приклади та контакт видимі."
+            },
+            {
+              "stepOrder": 2,
+              "actionText": "Перевірити геометрію блоку та переповнення кожного текстового елемента; зробити скріншот.",
+              "expectedText": "Блок у межах ширини viewport; scrollWidth не перевищує clientWidth більш ніж на 1 px; весь текст можна прочитати."
+            },
+            {
+              "stepOrder": 3,
+              "actionText": "Згорнути підказку.",
+              "expectedText": "Кнопка знову доступна; форма залишається придатною до роботи."
+            }
+          ],
+          "createdAt": "2026-10-19T09:18:02.052023",
+          "updatedAt": "2026-12-08T15:56:28.747475"
+        },
+        {
+          "id": 1959,
+          "testId": "TC-EQ-HINT-UI-008",
+          "title": "Скасування без створення та повторне відкриття",
+          "description": "EquipmentKindHintUiTest#cancellationDoesNotCreateEquipmentAndReopenRestoresAdvice. План: docs/REQ-EQU-HINT.md. Перевіряє dev ERP; підказка інформаційна.",
+          "priority": "MEDIUM",
+          "severity": "MINOR",
+          "status": "ACTIVE",
+          "testType": "UI",
+          "preconditions": "Dev ERP і Chromium з use.database=false. ADMIN створює тестову локацію й тимчасового відповідального з правом внесення обладнання на ній.",
+          "testData": "Тимчасовий відповідальний. порожня форма; підказка розгорнута.",
+          "expectedResult": "Підказка повернулась у початковий згорнутий стан із правильним правилом.",
+          "tags": "equipment,classification,hint,automated,dev",
+          "author": "ai-mcp",
+          "jiraIssueKey": null,
+          "dependencies": null,
+          "automation": true,
+          "apiAutomationIds": [],
+          "uiAutomationIds": [
+            "TC-EQ-HINT-UI-008"
+          ],
+          "parameterized": false,
+          "executionStatus": "PASS",
+          "executionStatusSource": "AUTO",
+          "executionStatusAt": "2026-12-08T17:54:50.532",
+          "executionStatusComment": null,
+          "acceptanceCriterionId": 789,
+          "acId": "AC-03",
+          "featureDbId": 165,
+          "featureId": "REQ-EQU-HINT",
+          "featureTitle": "Майно — підказка при внесенні для основних засобів",
+          "steps": [
+            {
+              "stepOrder": 1,
+              "actionText": "Розгорнути підказку, перевірити повний текст і натиснути «Скасувати».",
+              "expectedText": "Відкрито /equipment; POST/PUT/PATCH/DELETE до API не надсилались."
+            },
+            {
+              "stepOrder": 2,
+              "actionText": "Знову відкрити /equipment/create.",
+              "expectedText": "Підказка повернулась у початковий згорнутий стан із правильним правилом."
+            }
+          ],
+          "createdAt": "2026-10-19T09:18:04.288358",
+          "updatedAt": "2026-12-08T15:56:28.791352"
+        }
+      ]
+    }
+  ]
+}

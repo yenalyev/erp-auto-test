@@ -1,0 +1,257 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testng-results ignored="0" total="4" passed="2" failed="2" skipped="0">
+  <reporter-output>
+  </reporter-output>
+  <suite started-at="2026-12-08T14:53:19 EET" name="Inventory sorting" finished-at="2026-12-08T14:54:38 EET" duration-ms="78836">
+    <groups>
+    </groups>
+    <test started-at="2026-12-08T14:53:19 EET" name="Resource and Total sorting" finished-at="2026-12-08T14:54:38 EET" duration-ms="78836">
+      <class name="com.erp.tests.ui.InventorySortingUiTest">
+        <test-method is-config="true" signature="globalSetup()[pri:0, instance:com.erp.tests.ui.InventorySortingUiTest@69364b2d]" started-at="2026-12-08T14:53:13 EET" name="globalSetup" finished-at="2026-12-08T14:53:19 EET" duration-ms="6852" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- globalSetup -->
+        <test-method is-config="true" signature="baseTestClassSetup()[pri:0, instance:com.erp.tests.ui.InventorySortingUiTest@69364b2d]" started-at="2026-12-08T14:53:19 EET" name="baseTestClassSetup" finished-at="2026-12-08T14:53:20 EET" duration-ms="66" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- baseTestClassSetup -->
+        <test-method is-config="true" signature="prepareSorting()[pri:0, instance:com.erp.tests.ui.InventorySortingUiTest@69364b2d]" started-at="2026-12-08T14:53:20 EET" name="prepareSorting" finished-at="2026-12-08T14:53:40 EET" duration-ms="20619" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- prepareSorting -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.InventorySortingUiTest@69364b2d]" started-at="2026-12-08T14:53:40 EET" name="testSetup" finished-at="2026-12-08T14:53:40 EET" duration-ms="204" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="defaultResourceAscending()[pri:0, instance:com.erp.tests.ui.InventorySortingUiTest@69364b2d]" started-at="2026-12-08T14:53:41 EET" name="defaultResourceAscending" finished-at="2026-12-08T14:53:46 EET" duration-ms="5274" status="FAIL">
+          <exception class="org.opentest4j.AssertionFailedError">
+            <message>
+              <![CDATA[
+Expecting actual:
+  ["Z-sort-2d505563-_1796734415870_T1",
+    "A-sort-2d505563-_1796734413463_T1",
+    "M-sort-2d505563-_1796734414793_T1"]
+to contain exactly (and in same order):
+  ["A-sort-2d505563-_1796734413463_T1",
+    "M-sort-2d505563-_1796734414793_T1",
+    "Z-sort-2d505563-_1796734415870_T1"]
+but there were differences at these indexes:
+  - element at index 0: expected "A-sort-2d505563-_1796734413463_T1" but was "Z-sort-2d505563-_1796734415870_T1"
+  - element at index 1: expected "M-sort-2d505563-_1796734414793_T1" but was "A-sort-2d505563-_1796734413463_T1"
+  - element at index 2: expected "Z-sort-2d505563-_1796734415870_T1" but was "M-sort-2d505563-_1796734414793_T1"
+]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[org.opentest4j.AssertionFailedError: 
+Expecting actual:
+  ["Z-sort-2d505563-_1796734415870_T1",
+    "A-sort-2d505563-_1796734413463_T1",
+    "M-sort-2d505563-_1796734414793_T1"]
+to contain exactly (and in same order):
+  ["A-sort-2d505563-_1796734413463_T1",
+    "M-sort-2d505563-_1796734414793_T1",
+    "Z-sort-2d505563-_1796734415870_T1"]
+but there were differences at these indexes:
+  - element at index 0: expected "A-sort-2d505563-_1796734413463_T1" but was "Z-sort-2d505563-_1796734415870_T1"
+  - element at index 1: expected "M-sort-2d505563-_1796734414793_T1" but was "A-sort-2d505563-_1796734413463_T1"
+  - element at index 2: expected "Z-sort-2d505563-_1796734415870_T1" but was "M-sort-2d505563-_1796734414793_T1"
+
+at com.erp.tests.ui.InventorySortingUiTest.lambda$defaultResourceAscending$0(InventorySortingUiTest.java:44)
+at io.qameta.allure.Allure.lambda$step$1(Allure.java:127)
+at io.qameta.allure.Allure.step(Allure.java:181)
+at io.qameta.allure.Allure.step(Allure.java:125)
+at com.erp.tests.ui.InventorySortingUiTest.defaultResourceAscending(InventorySortingUiTest.java:43)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:686)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
+at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
+at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:992)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)
+at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)
+at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+at org.testng.TestRunner.privateRun(TestRunner.java:739)
+at org.testng.TestRunner.run(TestRunner.java:614)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+at org.testng.TestNG.runSuites(TestNG.java:1112)
+at org.testng.TestNG.run(TestNG.java:1079)
+at org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:308)
+at org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:71)
+at org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:113)
+at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+]]>
+            </full-stacktrace>
+          </exception> <!-- org.opentest4j.AssertionFailedError -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- defaultResourceAscending -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.InventorySortingUiTest@69364b2d]" started-at="2026-12-08T14:53:47 EET" name="uiTestTeardown" finished-at="2026-12-08T14:53:47 EET" duration-ms="8" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.InventorySortingUiTest@69364b2d]" started-at="2026-12-08T14:53:47 EET" name="testTeardown" finished-at="2026-12-08T14:53:47 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.InventorySortingUiTest@69364b2d]" started-at="2026-12-08T14:53:47 EET" name="testSetup" finished-at="2026-12-08T14:53:47 EET" duration-ms="124" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="firstTotalClickDescending()[pri:0, instance:com.erp.tests.ui.InventorySortingUiTest@69364b2d]" started-at="2026-12-08T14:53:47 EET" name="firstTotalClickDescending" finished-at="2026-12-08T14:53:56 EET" duration-ms="9232" status="FAIL">
+          <exception class="org.assertj.core.error.AssertJMultipleFailuresError">
+            <message>
+              <![CDATA[
+Multiple Failures (2 failures)
+-- failure 1 --
+Expecting actual:
+  "https://dev.cukerochka.sbs/server/api/v1/storages/inventory?parentStorageId=15766&searchTerm=&page=0&size=100&sort=total,asc&showZeroStock=false"
+to contain:
+  "total,desc" 
+at InventorySortingUiTest.lambda$firstTotalClickDescending$1(InventorySortingUiTest.java:70)
+-- failure 2 --
+Expecting actual:
+  ["A-sort-2d505563-_1796734413463_T1",
+    "Z-sort-2d505563-_1796734415870_T1",
+    "M-sort-2d505563-_1796734414793_T1"]
+to contain exactly (and in same order):
+  ["M-sort-2d505563-_1796734414793_T1",
+    "Z-sort-2d505563-_1796734415870_T1",
+    "A-sort-2d505563-_1796734413463_T1"]
+but there were differences at these indexes:
+  - element at index 0: expected "M-sort-2d505563-_1796734414793_T1" but was "A-sort-2d505563-_1796734413463_T1"
+  - element at index 2: expected "A-sort-2d505563-_1796734413463_T1" but was "M-sort-2d505563-_1796734414793_T1"
+at InventorySortingUiTest.lambda$firstTotalClickDescending$1(InventorySortingUiTest.java:71)]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[org.assertj.core.error.AssertJMultipleFailuresError: 
+Multiple Failures (2 failures)
+-- failure 1 --
+Expecting actual:
+  "https://dev.cukerochka.sbs/server/api/v1/storages/inventory?parentStorageId=15766&searchTerm=&page=0&size=100&sort=total,asc&showZeroStock=false"
+to contain:
+  "total,desc" 
+at InventorySortingUiTest.lambda$firstTotalClickDescending$1(InventorySortingUiTest.java:70)
+-- failure 2 --
+Expecting actual:
+  ["A-sort-2d505563-_1796734413463_T1",
+    "Z-sort-2d505563-_1796734415870_T1",
+    "M-sort-2d505563-_1796734414793_T1"]
+to contain exactly (and in same order):
+  ["M-sort-2d505563-_1796734414793_T1",
+    "Z-sort-2d505563-_1796734415870_T1",
+    "A-sort-2d505563-_1796734413463_T1"]
+but there were differences at these indexes:
+  - element at index 0: expected "M-sort-2d505563-_1796734414793_T1" but was "A-sort-2d505563-_1796734413463_T1"
+  - element at index 2: expected "A-sort-2d505563-_1796734413463_T1" but was "M-sort-2d505563-_1796734414793_T1"
+at InventorySortingUiTest.lambda$firstTotalClickDescending$1(InventorySortingUiTest.java:71)
+at com.erp.tests.ui.InventorySortingUiTest.lambda$firstTotalClickDescending$1(InventorySortingUiTest.java:72)
+at io.qameta.allure.Allure.lambda$step$0(Allure.java:113)
+at io.qameta.allure.Allure.lambda$step$1(Allure.java:127)
+at io.qameta.allure.Allure.step(Allure.java:181)
+at io.qameta.allure.Allure.step(Allure.java:125)
+at io.qameta.allure.Allure.step(Allure.java:112)
+at com.erp.tests.ui.InventorySortingUiTest.firstTotalClickDescending(InventorySortingUiTest.java:68)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:686)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
+at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
+at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:992)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)
+at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)
+at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+at org.testng.TestRunner.privateRun(TestRunner.java:739)
+at org.testng.TestRunner.run(TestRunner.java:614)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+at org.testng.TestNG.runSuites(TestNG.java:1112)
+at org.testng.TestNG.run(TestNG.java:1079)
+at org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:308)
+at org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:71)
+at org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:113)
+at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+]]>
+            </full-stacktrace>
+          </exception> <!-- org.assertj.core.error.AssertJMultipleFailuresError -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- firstTotalClickDescending -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.InventorySortingUiTest@69364b2d]" started-at="2026-12-08T14:53:57 EET" name="uiTestTeardown" finished-at="2026-12-08T14:53:57 EET" duration-ms="5" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.InventorySortingUiTest@69364b2d]" started-at="2026-12-08T14:53:57 EET" name="testTeardown" finished-at="2026-12-08T14:53:57 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.InventorySortingUiTest@69364b2d]" started-at="2026-12-08T14:53:58 EET" name="testSetup" finished-at="2026-12-08T14:53:58 EET" duration-ms="107" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="resourceBothDirections()[pri:0, instance:com.erp.tests.ui.InventorySortingUiTest@69364b2d]" started-at="2026-12-08T14:53:58 EET" name="resourceBothDirections" finished-at="2026-12-08T14:54:06 EET" duration-ms="7944" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- resourceBothDirections -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.InventorySortingUiTest@69364b2d]" started-at="2026-12-08T14:54:07 EET" name="testTeardown" finished-at="2026-12-08T14:54:07 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.InventorySortingUiTest@69364b2d]" started-at="2026-12-08T14:54:07 EET" name="uiTestTeardown" finished-at="2026-12-08T14:54:07 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.InventorySortingUiTest@69364b2d]" started-at="2026-12-08T14:54:07 EET" name="testSetup" finished-at="2026-12-08T14:54:07 EET" duration-ms="117" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="totalBothDirectionsAndSearch()[pri:0, instance:com.erp.tests.ui.InventorySortingUiTest@69364b2d]" started-at="2026-12-08T14:54:07 EET" name="totalBothDirectionsAndSearch" finished-at="2026-12-08T14:54:18 EET" duration-ms="11668" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- totalBothDirectionsAndSearch -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.InventorySortingUiTest@69364b2d]" started-at="2026-12-08T14:54:19 EET" name="uiTestTeardown" finished-at="2026-12-08T14:54:19 EET" duration-ms="6" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.InventorySortingUiTest@69364b2d]" started-at="2026-12-08T14:54:19 EET" name="testTeardown" finished-at="2026-12-08T14:54:19 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="cleanupSorting()[pri:0, instance:com.erp.tests.ui.InventorySortingUiTest@69364b2d]" started-at="2026-12-08T14:54:19 EET" name="cleanupSorting" finished-at="2026-12-08T14:54:38 EET" duration-ms="19225" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupSorting -->
+        <test-method is-config="true" signature="classTeardown()[pri:0, instance:com.erp.tests.ui.InventorySortingUiTest@69364b2d]" started-at="2026-12-08T14:54:38 EET" name="classTeardown" finished-at="2026-12-08T14:54:38 EET" duration-ms="8" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- classTeardown -->
+        <test-method is-config="true" signature="globalTeardown()[pri:0, instance:com.erp.tests.ui.InventorySortingUiTest@69364b2d]" started-at="2026-12-08T14:54:38 EET" name="globalTeardown" finished-at="2026-12-08T14:54:39 EET" duration-ms="195" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- globalTeardown -->
+      </class> <!-- com.erp.tests.ui.InventorySortingUiTest -->
+    </test> <!-- Resource and Total sorting -->
+  </suite> <!-- Inventory sorting -->
+</testng-results>

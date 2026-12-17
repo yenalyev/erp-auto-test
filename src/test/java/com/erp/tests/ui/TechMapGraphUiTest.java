@@ -100,6 +100,75 @@ public class TechMapGraphUiTest extends BaseUITest {
         data.assertUnchanged();
     }
 
+    @Test @TestCaseId("TC-TM-GRAPH-UI-006")
+    @Description("CPMA-1237: кнопка в рядку відкриває обидва рівнозначні виходи з окремими нормами, спільними входами й вкладеною гілкою. Повторне відкриття зберігає їх, незалежна карта ізольована.")
+    public void listedMultiOutputGraphShowsSharedRecipe() {
+        var map = data.createMultiOutputGraph(2);
+        var graph = new TechMapGraphPage(page);
+        try {
+            graph.openGraphFromList(map, data.location.getId());
+            assertMultiOutputGraph(graph, map, 2, "TC-TM-GRAPH-UI-006");
+            graph.close();
+            page.getByTestId("tech-map-graph-open-" + map.getId()).click();
+            assertMultiOutputGraph(graph, map, 2, "TC-TM-GRAPH-UI-006 — повторне відкриття");
+            graph.close();
+
+            graph.openGraphFromList(data.sibling, data.location.getId());
+            graph.attachScreenshot("TC-TM-GRAPH-UI-006 — незалежна одновихідна карта");
+            graph.assertNodes(data.otherProduct, data.otherRaw);
+            assertThat(graph.edges()).hasCount(1);
+            graph.close();
+        } finally {
+            data.assertUnchanged();
+        }
+    }
+
+    @Test @TestCaseId("TC-TM-GRAPH-UI-007")
+    @Description("CPMA-1237: граф з історії версій показує всі десять виходів, окремі норми й зв’язки з єдиним спільним рецептом. Відомий дефект: легенда перекриває назву верхнього виходу після відкриття.")
+    public void versionsGraphShowsAllTenOutputs() {
+        var map = data.createMultiOutputGraph(10);
+        try {
+            var graph = new TechMapGraphPage(page).openVersionsGraph(map);
+            assertMultiOutputGraph(graph, map, 10, "TC-TM-GRAPH-UI-007");
+            graph.attachScreenshot("TC-TM-GRAPH-UI-007 — розміщення легенди після завантаження графа");
+            graph.assertOutputLabelsClearOfLegend(map);
+            graph.close();
+        } finally {
+            data.assertUnchanged();
+        }
+    }
+
+    private void assertMultiOutputGraph(TechMapGraphPage graph, TechnologicalMapResponse map, int count,
+                                        String label) {
+        graph.attachScreenshot(label + " — граф техкарти");
+        graph.attachStructure(label);
+
+        // Shared nodes: direct raw input, one alternative group, its two members, C, and nested raw.
+        assertThat(graph.nodes()).hasCount(count + 6);
+        assertThat(graph.edges()).hasCount(count * 2 + 2);
+        String raw = "root/" + data.raw.getId();
+        String group = "root/g" + map.getGroups().getFirst().getId();
+        String middle = group + "/" + data.middleProduct.getId();
+        String bottom = middle + "/" + data.bottomProduct.getId();
+        String nestedRaw = bottom + "/" + data.raw.getId();
+
+        graph.assertResourceAmount(raw, data.raw, "2");
+        graph.assertResourceAmount(middle, data.middleProduct, "1");
+        graph.assertResourceAmount(group + "/" + data.alternative.getId(), data.alternative, "1");
+        graph.assertResourceAmount(bottom, data.bottomProduct, "2");
+        graph.assertResourceAmount(nestedRaw, data.raw, "2");
+        graph.assertEdge(bottom, middle);
+        graph.assertEdge(nestedRaw, bottom);
+        for (var output : map.getOutput()) {
+            var resource = output.getResource();
+            String id = resource.getId().toString();
+            String amount = java.math.BigDecimal.valueOf(output.getAmount()).stripTrailingZeros().toPlainString();
+            graph.assertResourceAmount(id, resource, amount);
+            graph.assertEdge(raw, id);
+            graph.assertEdge(group, id);
+        }
+    }
+
     @Test @TestCaseId("TC-TM-GRAPH-UI-004")
     @Description("Список → пошук P → історія версій → граф. Шість ресурсних вузлів, контейнер групи B(default)/X та чотири ребра. Вкладена гілка B→C→R зберігається.")
     public void defaultAlternativeGraphExpandsNestedRecipe() {

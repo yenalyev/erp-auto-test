@@ -1,0 +1,175 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testng-results ignored="0" total="8" passed="8" failed="0" skipped="0">
+  <reporter-output>
+  </reporter-output>
+  <suite started-at="2026-12-14T13:26:34 EET" name="Resource invoice names" finished-at="2026-12-14T13:28:19 EET" duration-ms="105728">
+    <groups>
+    </groups>
+    <test started-at="2026-12-14T13:26:34 EET" name="Invoice aliases API contract and real dictionary UI" finished-at="2026-12-14T13:28:19 EET" duration-ms="105728">
+      <class name="com.erp.tests.ui.ResourceInvoiceNamesUiTest">
+        <test-method is-config="true" signature="baseTestClassSetup()[pri:0, instance:com.erp.tests.ui.ResourceInvoiceNamesUiTest@5042e3d0]" started-at="2026-12-14T13:27:19 EET" name="baseTestClassSetup" finished-at="2026-12-14T13:27:19 EET" duration-ms="8" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- baseTestClassSetup -->
+        <test-method is-config="true" signature="prepareInvoiceNames()[pri:0, instance:com.erp.tests.ui.ResourceInvoiceNamesUiTest@5042e3d0]" started-at="2026-12-14T13:27:19 EET" name="prepareInvoiceNames" finished-at="2026-12-14T13:27:29 EET" depends-on-methods="com.erp.tests.ui.BaseUITest.baseTestClassSetup" duration-ms="10287" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- prepareInvoiceNames -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.ResourceInvoiceNamesUiTest@5042e3d0]" started-at="2026-12-14T13:27:29 EET" name="testSetup" finished-at="2026-12-14T13:27:29 EET" duration-ms="73" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="aliasOnlySearchShowsSmallHighlightedSubtitle()[pri:0, instance:com.erp.tests.ui.ResourceInvoiceNamesUiTest@5042e3d0]" started-at="2026-12-14T13:27:29 EET" name="aliasOnlySearchShowsSmallHighlightedSubtitle" finished-at="2026-12-14T13:27:37 EET" duration-ms="7619" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- aliasOnlySearchShowsSmallHighlightedSubtitle -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.ResourceInvoiceNamesUiTest@5042e3d0]" started-at="2026-12-14T13:27:37 EET" name="uiTestTeardown" finished-at="2026-12-14T13:27:37 EET" duration-ms="11" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.ResourceInvoiceNamesUiTest@5042e3d0]" started-at="2026-12-14T13:27:37 EET" name="testTeardown" finished-at="2026-12-14T13:27:37 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.ResourceInvoiceNamesUiTest@5042e3d0]" started-at="2026-12-14T13:27:37 EET" name="testSetup" finished-at="2026-12-14T13:27:37 EET" duration-ms="79" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="aliasSubtitleShowsMatchingInvoiceNames()[pri:0, instance:com.erp.tests.ui.ResourceInvoiceNamesUiTest@5042e3d0]" started-at="2026-12-14T13:27:37 EET" name="aliasSubtitleShowsMatchingInvoiceNames" finished-at="2026-12-14T13:27:43 EET" duration-ms="5944" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- aliasSubtitleShowsMatchingInvoiceNames -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.ResourceInvoiceNamesUiTest@5042e3d0]" started-at="2026-12-14T13:27:43 EET" name="uiTestTeardown" finished-at="2026-12-14T13:27:43 EET" duration-ms="6" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.ResourceInvoiceNamesUiTest@5042e3d0]" started-at="2026-12-14T13:27:43 EET" name="testTeardown" finished-at="2026-12-14T13:27:43 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.ResourceInvoiceNamesUiTest@5042e3d0]" started-at="2026-12-14T13:27:43 EET" name="testSetup" finished-at="2026-12-14T13:27:43 EET" duration-ms="82" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="canonicalNameMatchSuppressesInvoiceSubtitle()[pri:0, instance:com.erp.tests.ui.ResourceInvoiceNamesUiTest@5042e3d0]" started-at="2026-12-14T13:27:43 EET" name="canonicalNameMatchSuppressesInvoiceSubtitle" finished-at="2026-12-14T13:27:51 EET" duration-ms="7668" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- canonicalNameMatchSuppressesInvoiceSubtitle -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.ResourceInvoiceNamesUiTest@5042e3d0]" started-at="2026-12-14T13:27:51 EET" name="uiTestTeardown" finished-at="2026-12-14T13:27:51 EET" duration-ms="4" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.ResourceInvoiceNamesUiTest@5042e3d0]" started-at="2026-12-14T13:27:51 EET" name="testTeardown" finished-at="2026-12-14T13:27:51 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.ResourceInvoiceNamesUiTest@5042e3d0]" started-at="2026-12-14T13:27:51 EET" name="testSetup" finished-at="2026-12-14T13:27:51 EET" duration-ms="81" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="namesHaveDottedUnderlineAndCompleteTooltip()[pri:0, instance:com.erp.tests.ui.ResourceInvoiceNamesUiTest@5042e3d0]" started-at="2026-12-14T13:27:51 EET" name="namesHaveDottedUnderlineAndCompleteTooltip" finished-at="2026-12-14T13:27:57 EET" duration-ms="5681" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- namesHaveDottedUnderlineAndCompleteTooltip -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.ResourceInvoiceNamesUiTest@5042e3d0]" started-at="2026-12-14T13:27:57 EET" name="uiTestTeardown" finished-at="2026-12-14T13:27:57 EET" duration-ms="4" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.ResourceInvoiceNamesUiTest@5042e3d0]" started-at="2026-12-14T13:27:57 EET" name="testTeardown" finished-at="2026-12-14T13:27:57 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.ResourceInvoiceNamesUiTest@5042e3d0]" started-at="2026-12-14T13:27:57 EET" name="testSetup" finished-at="2026-12-14T13:27:57 EET" duration-ms="72" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="resourceCardDisplaysInvoiceNamesAfterReload()[pri:0, instance:com.erp.tests.ui.ResourceInvoiceNamesUiTest@5042e3d0]" started-at="2026-12-14T13:27:57 EET" name="resourceCardDisplaysInvoiceNamesAfterReload" finished-at="2026-12-14T13:28:09 EET" duration-ms="11764" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- resourceCardDisplaysInvoiceNamesAfterReload -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.ResourceInvoiceNamesUiTest@5042e3d0]" started-at="2026-12-14T13:28:09 EET" name="uiTestTeardown" finished-at="2026-12-14T13:28:09 EET" duration-ms="5" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.ResourceInvoiceNamesUiTest@5042e3d0]" started-at="2026-12-14T13:28:09 EET" name="testTeardown" finished-at="2026-12-14T13:28:09 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="cleanupInvoiceNames()[pri:0, instance:com.erp.tests.ui.ResourceInvoiceNamesUiTest@5042e3d0]" started-at="2026-12-14T13:28:09 EET" name="cleanupInvoiceNames" finished-at="2026-12-14T13:28:19 EET" duration-ms="10212" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupInvoiceNames -->
+        <test-method is-config="true" signature="classTeardown()[pri:0, instance:com.erp.tests.ui.ResourceInvoiceNamesUiTest@5042e3d0]" started-at="2026-12-14T13:28:19 EET" name="classTeardown" finished-at="2026-12-14T13:28:19 EET" duration-ms="5" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- classTeardown -->
+      </class> <!-- com.erp.tests.ui.ResourceInvoiceNamesUiTest -->
+      <class name="com.erp.tests.functional.resource.ResourceInvoiceNamesApiTest">
+        <test-method is-config="true" signature="globalSetup()[pri:0, instance:com.erp.tests.functional.resource.ResourceInvoiceNamesApiTest@75fe1619]" started-at="2026-12-14T13:26:25 EET" name="globalSetup" finished-at="2026-12-14T13:26:34 EET" duration-ms="8686" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- globalSetup -->
+        <test-method is-config="true" signature="baseTestClassSetup()[pri:0, instance:com.erp.tests.functional.resource.ResourceInvoiceNamesApiTest@75fe1619]" started-at="2026-12-14T13:26:34 EET" name="baseTestClassSetup" finished-at="2026-12-14T13:26:34 EET" duration-ms="5" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- baseTestClassSetup -->
+        <test-method is-config="true" signature="setupFunctionalContext()[pri:0, instance:com.erp.tests.functional.resource.ResourceInvoiceNamesApiTest@75fe1619]" started-at="2026-12-14T13:26:34 EET" name="setupFunctionalContext" finished-at="2026-12-14T13:26:34 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- setupFunctionalContext -->
+        <test-method is-config="true" signature="prepareInvoiceNames()[pri:0, instance:com.erp.tests.functional.resource.ResourceInvoiceNamesApiTest@75fe1619]" started-at="2026-12-14T13:26:34 EET" name="prepareInvoiceNames" finished-at="2026-12-14T13:26:56 EET" depends-on-methods="com.erp.tests.BaseTest.baseTestClassSetup" duration-ms="22245" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- prepareInvoiceNames -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.resource.ResourceInvoiceNamesApiTest@75fe1619]" started-at="2026-12-14T13:26:56 EET" name="testSetup" finished-at="2026-12-14T13:26:56 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="anonymousCannotReadInvoiceAliases()[pri:0, instance:com.erp.tests.functional.resource.ResourceInvoiceNamesApiTest@75fe1619]" started-at="2026-12-14T13:26:56 EET" name="anonymousCannotReadInvoiceAliases" finished-at="2026-12-14T13:26:58 EET" duration-ms="2413" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- anonymousCannotReadInvoiceAliases -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.resource.ResourceInvoiceNamesApiTest@75fe1619]" started-at="2026-12-14T13:26:58 EET" name="testTeardown" finished-at="2026-12-14T13:26:58 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.resource.ResourceInvoiceNamesApiTest@75fe1619]" started-at="2026-12-14T13:26:58 EET" name="testSetup" finished-at="2026-12-14T13:26:58 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="globalSearchReturnsCanonicalAndAccountingMatches()[pri:0, instance:com.erp.tests.functional.resource.ResourceInvoiceNamesApiTest@75fe1619]" started-at="2026-12-14T13:26:58 EET" name="globalSearchReturnsCanonicalAndAccountingMatches" finished-at="2026-12-14T13:27:03 EET" duration-ms="4473" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- globalSearchReturnsCanonicalAndAccountingMatches -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.resource.ResourceInvoiceNamesApiTest@75fe1619]" started-at="2026-12-14T13:27:03 EET" name="testTeardown" finished-at="2026-12-14T13:27:03 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.resource.ResourceInvoiceNamesApiTest@75fe1619]" started-at="2026-12-14T13:27:03 EET" name="testSetup" finished-at="2026-12-14T13:27:03 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="scopedSearchPreservesVisibilityAndPagination()[pri:0, instance:com.erp.tests.functional.resource.ResourceInvoiceNamesApiTest@75fe1619]" started-at="2026-12-14T13:27:03 EET" name="scopedSearchPreservesVisibilityAndPagination" finished-at="2026-12-14T13:27:07 EET" duration-ms="4522" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- scopedSearchPreservesVisibilityAndPagination -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.resource.ResourceInvoiceNamesApiTest@75fe1619]" started-at="2026-12-14T13:27:07 EET" name="testTeardown" finished-at="2026-12-14T13:27:07 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="cleanupInvoiceNames()[pri:0, instance:com.erp.tests.functional.resource.ResourceInvoiceNamesApiTest@75fe1619]" started-at="2026-12-14T13:27:07 EET" name="cleanupInvoiceNames" finished-at="2026-12-14T13:27:19 EET" duration-ms="11426" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupInvoiceNames -->
+        <test-method is-config="true" signature="classTeardown()[pri:0, instance:com.erp.tests.functional.resource.ResourceInvoiceNamesApiTest@75fe1619]" started-at="2026-12-14T13:27:19 EET" name="classTeardown" finished-at="2026-12-14T13:27:19 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- classTeardown -->
+        <test-method is-config="true" signature="globalTeardown()[pri:0, instance:com.erp.tests.functional.resource.ResourceInvoiceNamesApiTest@75fe1619]" started-at="2026-12-14T13:28:19 EET" name="globalTeardown" finished-at="2026-12-14T13:28:19 EET" duration-ms="68" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- globalTeardown -->
+      </class> <!-- com.erp.tests.functional.resource.ResourceInvoiceNamesApiTest -->
+    </test> <!-- Invoice aliases API contract and real dictionary UI -->
+  </suite> <!-- Resource invoice names -->
+</testng-results>

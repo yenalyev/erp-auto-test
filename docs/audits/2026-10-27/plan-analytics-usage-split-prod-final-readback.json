@@ -1,0 +1,38 @@
+{
+  "featureDbId": 115,
+  "acDbId": 903,
+  "cases": [
+    {
+      "testId": "TC-PLAN-ANL-SPLIT-API-001",
+      "status": "PASS",
+      "id": 2202
+    },
+    {
+      "testId": "TC-PLAN-ANL-SPLIT-API-002",
+      "status": "PASS",
+      "id": 2203
+    },
+    {
+      "testId": "TC-PLAN-ANL-SPLIT-API-003",
+      "status": "PASS",
+      "id": 2204
+    },
+    {
+      "testId": "TC-PLAN-ANL-SPLIT-UI-001",
+      "status": "PASS",
+      "id": 2205
+    },
+    {
+      "testId": "TC-PLAN-ANL-SPLIT-UI-002",
+      "status": "PASS",
+      "id": 2206
+    }
+  ],
+  "runs": {
+    "partial": 182,
+    "full": 186,
+    "excel": 187,
+    "uiRetest": 188
+  },
+  "environment": "dev"
+}

@@ -1,0 +1,276 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testng-results ignored="0" total="5" passed="2" failed="3" skipped="0">
+  <reporter-output>
+  </reporter-output>
+  <suite started-at="2026-10-29T11:03:00 EET" name="Surefire suite" finished-at="2026-10-29T11:08:18 EET" duration-ms="317459">
+    <groups>
+    </groups>
+    <test started-at="2026-10-29T11:03:00 EET" name="Surefire test" finished-at="2026-10-29T11:08:18 EET" duration-ms="317459">
+      <class name="com.erp.tests.ui.NonSeriesExcelExportUiTest">
+        <test-method is-config="true" signature="globalSetup()[pri:0, instance:com.erp.tests.ui.NonSeriesExcelExportUiTest@5ed4bc]" started-at="2026-10-29T11:02:49 EET" name="globalSetup" finished-at="2026-10-29T11:03:00 EET" duration-ms="10966" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- globalSetup -->
+        <test-method is-config="true" signature="baseTestClassSetup()[pri:0, instance:com.erp.tests.ui.NonSeriesExcelExportUiTest@5ed4bc]" started-at="2026-10-29T11:03:00 EET" name="baseTestClassSetup" finished-at="2026-10-29T11:03:00 EET" duration-ms="92" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- baseTestClassSetup -->
+        <test-method is-config="true" signature="prepareExportData()[pri:0, instance:com.erp.tests.ui.NonSeriesExcelExportUiTest@5ed4bc]" started-at="2026-10-29T11:03:00 EET" name="prepareExportData" finished-at="2026-10-29T11:03:25 EET" depends-on-methods="com.erp.tests.ui.BaseUITest.baseTestClassSetup" duration-ms="25094" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- prepareExportData -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.NonSeriesExcelExportUiTest@5ed4bc]" started-at="2026-10-29T11:03:26 EET" name="testSetup" finished-at="2026-10-29T11:03:26 EET" duration-ms="391" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="exportsCombinedChangedAndClearedFilters()[pri:0, instance:com.erp.tests.ui.NonSeriesExcelExportUiTest@5ed4bc]" started-at="2026-10-29T11:03:26 EET" name="exportsCombinedChangedAndClearedFilters" finished-at="2026-10-29T11:04:01 EET" duration-ms="34883" status="FAIL">
+          <exception class="com.microsoft.playwright.TimeoutError">
+            <message>
+              <![CDATA[Timeout 30000ms exceeded]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[com.microsoft.playwright.TimeoutError: Timeout 30000ms exceeded
+at com.microsoft.playwright.impl.WaitableTimeout.get(WaitableTimeout.java:41)
+at com.microsoft.playwright.impl.WaitableRace.get(WaitableRace.java:46)
+at com.microsoft.playwright.impl.ChannelOwner.runUntil(ChannelOwner.java:132)
+at com.microsoft.playwright.impl.PageImpl.waitForEventWithTimeout(PageImpl.java:535)
+at com.microsoft.playwright.impl.PageImpl.waitForResponseImpl(PageImpl.java:1584)
+at com.microsoft.playwright.impl.PageImpl.lambda$waitForResponse$94(PageImpl.java:1576)
+at com.microsoft.playwright.impl.WaitForEventLogger.lambda$get$0(WaitForEventLogger.java:50)
+at com.microsoft.playwright.impl.LoggingSupport.withLogging(LoggingSupport.java:47)
+at com.microsoft.playwright.impl.ChannelOwner.withLogging(ChannelOwner.java:97)
+at com.microsoft.playwright.impl.WaitForEventLogger.get(WaitForEventLogger.java:41)
+at com.microsoft.playwright.impl.ChannelOwner.withWaitLogging(ChannelOwner.java:87)
+at com.microsoft.playwright.impl.PageImpl.waitForResponse(PageImpl.java:1570)
+at com.microsoft.playwright.impl.PageImpl.waitForResponse(PageImpl.java:1566)
+at com.microsoft.playwright.Page.waitForResponse(Page.java:8220)
+at com.erp.pages.NonSeriesExcelExportPage.changeFilters(NonSeriesExcelExportPage.java:25)
+at com.erp.tests.ui.NonSeriesExcelExportUiTest.exportsCombinedChangedAndClearedFilters(NonSeriesExcelExportUiTest.java:84)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:686)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
+at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
+at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:992)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)
+at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)
+at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+at org.testng.TestRunner.privateRun(TestRunner.java:739)
+at org.testng.TestRunner.run(TestRunner.java:614)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+at org.testng.TestNG.runSuites(TestNG.java:1112)
+at org.testng.TestNG.run(TestNG.java:1079)
+at org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:155)
+at org.apache.maven.surefire.testng.TestNGDirectoryTestSuite.executeSingleClass(TestNGDirectoryTestSuite.java:102)
+at org.apache.maven.surefire.testng.TestNGDirectoryTestSuite.execute(TestNGDirectoryTestSuite.java:91)
+at org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:137)
+at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+]]>
+            </full-stacktrace>
+          </exception> <!-- com.microsoft.playwright.TimeoutError -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- exportsCombinedChangedAndClearedFilters -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.NonSeriesExcelExportUiTest@5ed4bc]" started-at="2026-10-29T11:04:01 EET" name="uiTestTeardown" finished-at="2026-10-29T11:04:01 EET" duration-ms="11" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.NonSeriesExcelExportUiTest@5ed4bc]" started-at="2026-10-29T11:04:01 EET" name="testTeardown" finished-at="2026-10-29T11:04:01 EET" duration-ms="6" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.NonSeriesExcelExportUiTest@5ed4bc]" started-at="2026-10-29T11:04:01 EET" name="testSetup" finished-at="2026-10-29T11:04:02 EET" duration-ms="181" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="exportsEachActiveFilter()[pri:0, instance:com.erp.tests.ui.NonSeriesExcelExportUiTest@5ed4bc]" started-at="2026-10-29T11:04:02 EET" name="exportsEachActiveFilter" finished-at="2026-10-29T11:04:48 EET" duration-ms="46567" status="FAIL">
+          <exception class="com.microsoft.playwright.TimeoutError">
+            <message>
+              <![CDATA[Timeout 30000ms exceeded]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[com.microsoft.playwright.TimeoutError: Timeout 30000ms exceeded
+at com.microsoft.playwright.impl.WaitableTimeout.get(WaitableTimeout.java:41)
+at com.microsoft.playwright.impl.WaitableRace.get(WaitableRace.java:46)
+at com.microsoft.playwright.impl.ChannelOwner.runUntil(ChannelOwner.java:132)
+at com.microsoft.playwright.impl.PageImpl.waitForEventWithTimeout(PageImpl.java:535)
+at com.microsoft.playwright.impl.PageImpl.waitForResponseImpl(PageImpl.java:1584)
+at com.microsoft.playwright.impl.PageImpl.lambda$waitForResponse$94(PageImpl.java:1576)
+at com.microsoft.playwright.impl.WaitForEventLogger.lambda$get$0(WaitForEventLogger.java:50)
+at com.microsoft.playwright.impl.LoggingSupport.withLogging(LoggingSupport.java:47)
+at com.microsoft.playwright.impl.ChannelOwner.withLogging(ChannelOwner.java:97)
+at com.microsoft.playwright.impl.WaitForEventLogger.get(WaitForEventLogger.java:41)
+at com.microsoft.playwright.impl.ChannelOwner.withWaitLogging(ChannelOwner.java:87)
+at com.microsoft.playwright.impl.PageImpl.waitForResponse(PageImpl.java:1570)
+at com.microsoft.playwright.impl.PageImpl.waitForResponse(PageImpl.java:1566)
+at com.microsoft.playwright.Page.waitForResponse(Page.java:8220)
+at com.erp.pages.NonSeriesExcelExportPage.changeFilters(NonSeriesExcelExportPage.java:25)
+at com.erp.tests.ui.NonSeriesExcelExportUiTest.exportsEachActiveFilter(NonSeriesExcelExportUiTest.java:68)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:686)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
+at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
+at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:992)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)
+at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)
+at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+at org.testng.TestRunner.privateRun(TestRunner.java:739)
+at org.testng.TestRunner.run(TestRunner.java:614)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+at org.testng.TestNG.runSuites(TestNG.java:1112)
+at org.testng.TestNG.run(TestNG.java:1079)
+at org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:155)
+at org.apache.maven.surefire.testng.TestNGDirectoryTestSuite.executeSingleClass(TestNGDirectoryTestSuite.java:102)
+at org.apache.maven.surefire.testng.TestNGDirectoryTestSuite.execute(TestNGDirectoryTestSuite.java:91)
+at org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:137)
+at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+]]>
+            </full-stacktrace>
+          </exception> <!-- com.microsoft.playwright.TimeoutError -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- exportsEachActiveFilter -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.NonSeriesExcelExportUiTest@5ed4bc]" started-at="2026-10-29T11:04:49 EET" name="uiTestTeardown" finished-at="2026-10-29T11:04:49 EET" duration-ms="26" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.NonSeriesExcelExportUiTest@5ed4bc]" started-at="2026-10-29T11:04:49 EET" name="testTeardown" finished-at="2026-10-29T11:04:49 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.NonSeriesExcelExportUiTest@5ed4bc]" started-at="2026-10-29T11:04:49 EET" name="testSetup" finished-at="2026-10-29T11:04:49 EET" duration-ms="471" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="exportsEmptySelection()[pri:0, instance:com.erp.tests.ui.NonSeriesExcelExportUiTest@5ed4bc]" started-at="2026-10-29T11:04:49 EET" name="exportsEmptySelection" finished-at="2026-10-29T11:05:24 EET" duration-ms="35111" status="FAIL">
+          <exception class="com.microsoft.playwright.TimeoutError">
+            <message>
+              <![CDATA[Timeout 30000ms exceeded]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[com.microsoft.playwright.TimeoutError: Timeout 30000ms exceeded
+at com.microsoft.playwright.impl.WaitableTimeout.get(WaitableTimeout.java:41)
+at com.microsoft.playwright.impl.WaitableRace.get(WaitableRace.java:46)
+at com.microsoft.playwright.impl.ChannelOwner.runUntil(ChannelOwner.java:132)
+at com.microsoft.playwright.impl.PageImpl.waitForCondition(PageImpl.java:1599)
+at com.erp.pages.NonSeriesProductionListPage.expectProducts(NonSeriesProductionListPage.java:120)
+at com.erp.tests.ui.NonSeriesExcelExportUiTest.verify(NonSeriesExcelExportUiTest.java:49)
+at com.erp.tests.ui.NonSeriesExcelExportUiTest.exportsEmptySelection(NonSeriesExcelExportUiTest.java:104)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:686)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
+at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
+at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:992)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)
+at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)
+at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+at org.testng.TestRunner.privateRun(TestRunner.java:739)
+at org.testng.TestRunner.run(TestRunner.java:614)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+at org.testng.TestNG.runSuites(TestNG.java:1112)
+at org.testng.TestNG.run(TestNG.java:1079)
+at org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:155)
+at org.apache.maven.surefire.testng.TestNGDirectoryTestSuite.executeSingleClass(TestNGDirectoryTestSuite.java:102)
+at org.apache.maven.surefire.testng.TestNGDirectoryTestSuite.execute(TestNGDirectoryTestSuite.java:91)
+at org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:137)
+at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+]]>
+            </full-stacktrace>
+          </exception> <!-- com.microsoft.playwright.TimeoutError -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- exportsEmptySelection -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.NonSeriesExcelExportUiTest@5ed4bc]" started-at="2026-10-29T11:05:24 EET" name="uiTestTeardown" finished-at="2026-10-29T11:05:24 EET" duration-ms="22" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.NonSeriesExcelExportUiTest@5ed4bc]" started-at="2026-10-29T11:05:24 EET" name="testTeardown" finished-at="2026-10-29T11:05:24 EET" duration-ms="4" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.NonSeriesExcelExportUiTest@5ed4bc]" started-at="2026-10-29T11:05:25 EET" name="testSetup" finished-at="2026-10-29T11:05:25 EET" duration-ms="314" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="downloadsQuantityAndDescriptionColumns()[pri:90, instance:com.erp.tests.ui.NonSeriesExcelExportUiTest@5ed4bc]" started-at="2026-10-29T11:05:25 EET" name="downloadsQuantityAndDescriptionColumns" finished-at="2026-10-29T11:05:31 EET" duration-ms="6003" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- downloadsQuantityAndDescriptionColumns -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.NonSeriesExcelExportUiTest@5ed4bc]" started-at="2026-10-29T11:05:31 EET" name="uiTestTeardown" finished-at="2026-10-29T11:05:31 EET" duration-ms="9" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.NonSeriesExcelExportUiTest@5ed4bc]" started-at="2026-10-29T11:05:31 EET" name="testTeardown" finished-at="2026-10-29T11:05:31 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.NonSeriesExcelExportUiTest@5ed4bc]" started-at="2026-10-29T11:05:31 EET" name="testSetup" finished-at="2026-10-29T11:05:31 EET" duration-ms="247" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="exportsEveryPageFromSecondUiPage()[pri:100, instance:com.erp.tests.ui.NonSeriesExcelExportUiTest@5ed4bc]" started-at="2026-10-29T11:05:31 EET" name="exportsEveryPageFromSecondUiPage" finished-at="2026-10-29T11:05:58 EET" duration-ms="27156" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- exportsEveryPageFromSecondUiPage -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.NonSeriesExcelExportUiTest@5ed4bc]" started-at="2026-10-29T11:05:59 EET" name="uiTestTeardown" finished-at="2026-10-29T11:05:59 EET" duration-ms="16" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.NonSeriesExcelExportUiTest@5ed4bc]" started-at="2026-10-29T11:05:59 EET" name="testTeardown" finished-at="2026-10-29T11:05:59 EET" duration-ms="5" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="cleanupExportData()[pri:0, instance:com.erp.tests.ui.NonSeriesExcelExportUiTest@5ed4bc]" started-at="2026-10-29T11:05:59 EET" name="cleanupExportData" finished-at="2026-10-29T11:08:18 EET" duration-ms="139032" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupExportData -->
+        <test-method is-config="true" signature="classTeardown()[pri:0, instance:com.erp.tests.ui.NonSeriesExcelExportUiTest@5ed4bc]" started-at="2026-10-29T11:08:18 EET" name="classTeardown" finished-at="2026-10-29T11:08:18 EET" duration-ms="16" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- classTeardown -->
+        <test-method is-config="true" signature="globalTeardown()[pri:0, instance:com.erp.tests.ui.NonSeriesExcelExportUiTest@5ed4bc]" started-at="2026-10-29T11:08:18 EET" name="globalTeardown" finished-at="2026-10-29T11:08:18 EET" duration-ms="337" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- globalTeardown -->
+      </class> <!-- com.erp.tests.ui.NonSeriesExcelExportUiTest -->
+    </test> <!-- Surefire test -->
+  </suite> <!-- Surefire suite -->
+</testng-results>

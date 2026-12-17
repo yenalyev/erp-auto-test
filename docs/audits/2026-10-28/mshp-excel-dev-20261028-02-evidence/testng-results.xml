@@ -1,0 +1,707 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testng-results ignored="0" total="11" passed="3" failed="8" skipped="0">
+  <reporter-output>
+  </reporter-output>
+  <suite started-at="2026-10-28T11:04:36 EET" name="Low-value write-off Excel export" finished-at="2026-10-28T11:09:00 EET" duration-ms="263186">
+    <groups>
+    </groups>
+    <test started-at="2026-10-28T11:04:36 EET" name="Isolated МШП Excel and real filters" finished-at="2026-10-28T11:07:49 EET" duration-ms="192443">
+      <class name="com.erp.tests.ui.LowValueWriteOffExportUiTest">
+        <test-method is-config="true" signature="baseTestClassSetup()[pri:0, instance:com.erp.tests.ui.LowValueWriteOffExportUiTest@70b2fa10]" started-at="2026-10-28T11:04:36 EET" name="baseTestClassSetup" finished-at="2026-10-28T11:04:37 EET" duration-ms="110" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- baseTestClassSetup -->
+        <test-method is-config="true" signature="prepareExportData()[pri:0, instance:com.erp.tests.ui.LowValueWriteOffExportUiTest@70b2fa10]" started-at="2026-10-28T11:04:37 EET" name="prepareExportData" finished-at="2026-10-28T11:05:33 EET" depends-on-methods="com.erp.tests.ui.BaseUITest.baseTestClassSetup" duration-ms="56357" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- prepareExportData -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.LowValueWriteOffExportUiTest@70b2fa10]" started-at="2026-10-28T11:05:33 EET" name="testSetup" finished-at="2026-10-28T11:05:33 EET" duration-ms="206" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="enforcesHistoryReadPermission()[pri:0, instance:com.erp.tests.ui.LowValueWriteOffExportUiTest@70b2fa10]" started-at="2026-10-28T11:05:33 EET" name="enforcesHistoryReadPermission" finished-at="2026-10-28T11:05:42 EET" duration-ms="8368" status="FAIL">
+          <exception class="com.microsoft.playwright.PlaywrightException">
+            <message>
+              <![CDATA[Unexpected RegEx flag, only CASE_INSENSITIVE, DOTALL and MULTILINE are supported.]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[com.microsoft.playwright.PlaywrightException: Unexpected RegEx flag, only CASE_INSENSITIVE, DOTALL and MULTILINE are supported.
+at com.microsoft.playwright.impl.Utils.toJsRegexFlags(Utils.java:395)
+at com.microsoft.playwright.impl.LocatorUtils.toJsRegExp(LocatorUtils.java:122)
+at com.microsoft.playwright.impl.LocatorUtils.escapeRegexForSelector(LocatorUtils.java:94)
+at com.microsoft.playwright.impl.LocatorUtils.escapeForAttributeSelector(LocatorUtils.java:109)
+at com.microsoft.playwright.impl.LocatorUtils.getByRoleSelector(LocatorUtils.java:83)
+at com.microsoft.playwright.impl.FrameImpl.getByRole(FrameImpl.java:405)
+at com.microsoft.playwright.impl.PageImpl.lambda$getByRole$37(PageImpl.java:865)
+at com.microsoft.playwright.impl.LoggingSupport.withLogging(LoggingSupport.java:47)
+at com.microsoft.playwright.impl.ChannelOwner.withLogging(ChannelOwner.java:97)
+at com.microsoft.playwright.impl.PageImpl.getByRole(PageImpl.java:864)
+at com.erp.pages.LowValueWriteOffExportPage.exportButton(LowValueWriteOffExportPage.java:32)
+at com.erp.tests.ui.LowValueWriteOffExportUiTest.enforcesHistoryReadPermission(LowValueWriteOffExportUiTest.java:164)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:686)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
+at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
+at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:992)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)
+at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)
+at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+at org.testng.TestRunner.privateRun(TestRunner.java:739)
+at org.testng.TestRunner.run(TestRunner.java:614)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+at org.testng.TestNG.runSuites(TestNG.java:1112)
+at org.testng.TestNG.run(TestNG.java:1079)
+at org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:308)
+at org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:71)
+at org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:113)
+at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+]]>
+            </full-stacktrace>
+          </exception> <!-- com.microsoft.playwright.PlaywrightException -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- enforcesHistoryReadPermission -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.LowValueWriteOffExportUiTest@70b2fa10]" started-at="2026-10-28T11:05:42 EET" name="uiTestTeardown" finished-at="2026-10-28T11:05:42 EET" duration-ms="9" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.LowValueWriteOffExportUiTest@70b2fa10]" started-at="2026-10-28T11:05:42 EET" name="testTeardown" finished-at="2026-10-28T11:05:42 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.LowValueWriteOffExportUiTest@70b2fa10]" started-at="2026-10-28T11:05:42 EET" name="testSetup" finished-at="2026-10-28T11:05:42 EET" duration-ms="268" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="exportsCategoriesAndLocations()[pri:0, instance:com.erp.tests.ui.LowValueWriteOffExportUiTest@70b2fa10]" started-at="2026-10-28T11:05:42 EET" name="exportsCategoriesAndLocations" finished-at="2026-10-28T11:05:47 EET" duration-ms="4758" status="FAIL">
+          <exception class="com.microsoft.playwright.PlaywrightException">
+            <message>
+              <![CDATA[Unexpected RegEx flag, only CASE_INSENSITIVE, DOTALL and MULTILINE are supported.]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[com.microsoft.playwright.PlaywrightException: Unexpected RegEx flag, only CASE_INSENSITIVE, DOTALL and MULTILINE are supported.
+at com.microsoft.playwright.impl.Utils.toJsRegexFlags(Utils.java:395)
+at com.microsoft.playwright.impl.LocatorUtils.toJsRegExp(LocatorUtils.java:122)
+at com.microsoft.playwright.impl.LocatorUtils.escapeRegexForSelector(LocatorUtils.java:94)
+at com.microsoft.playwright.impl.LocatorUtils.escapeForAttributeSelector(LocatorUtils.java:109)
+at com.microsoft.playwright.impl.LocatorUtils.getByRoleSelector(LocatorUtils.java:83)
+at com.microsoft.playwright.impl.FrameImpl.getByRole(FrameImpl.java:405)
+at com.microsoft.playwright.impl.PageImpl.lambda$getByRole$37(PageImpl.java:865)
+at com.microsoft.playwright.impl.LoggingSupport.withLogging(LoggingSupport.java:47)
+at com.microsoft.playwright.impl.ChannelOwner.withLogging(ChannelOwner.java:97)
+at com.microsoft.playwright.impl.PageImpl.getByRole(PageImpl.java:864)
+at com.erp.pages.LowValueWriteOffExportPage.exportButton(LowValueWriteOffExportPage.java:32)
+at com.erp.pages.LowValueWriteOffExportPage.download(LowValueWriteOffExportPage.java:100)
+at com.erp.tests.ui.LowValueWriteOffExportUiTest.verify(LowValueWriteOffExportUiTest.java:79)
+at com.erp.tests.ui.LowValueWriteOffExportUiTest.exportsCategoriesAndLocations(LowValueWriteOffExportUiTest.java:103)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:686)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
+at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
+at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:992)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)
+at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)
+at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+at org.testng.TestRunner.privateRun(TestRunner.java:739)
+at org.testng.TestRunner.run(TestRunner.java:614)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+at org.testng.TestNG.runSuites(TestNG.java:1112)
+at org.testng.TestNG.run(TestNG.java:1079)
+at org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:308)
+at org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:71)
+at org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:113)
+at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+]]>
+            </full-stacktrace>
+          </exception> <!-- com.microsoft.playwright.PlaywrightException -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- exportsCategoriesAndLocations -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.LowValueWriteOffExportUiTest@70b2fa10]" started-at="2026-10-28T11:05:47 EET" name="uiTestTeardown" finished-at="2026-10-28T11:05:47 EET" duration-ms="7" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.LowValueWriteOffExportUiTest@70b2fa10]" started-at="2026-10-28T11:05:47 EET" name="testTeardown" finished-at="2026-10-28T11:05:47 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.LowValueWriteOffExportUiTest@70b2fa10]" started-at="2026-10-28T11:05:47 EET" name="testSetup" finished-at="2026-10-28T11:05:47 EET" duration-ms="172" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="exportsCombinedAndResetFilters()[pri:0, instance:com.erp.tests.ui.LowValueWriteOffExportUiTest@70b2fa10]" started-at="2026-10-28T11:05:47 EET" name="exportsCombinedAndResetFilters" finished-at="2026-10-28T11:05:52 EET" duration-ms="4224" status="FAIL">
+          <exception class="com.microsoft.playwright.PlaywrightException">
+            <message>
+              <![CDATA[Unexpected RegEx flag, only CASE_INSENSITIVE, DOTALL and MULTILINE are supported.]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[com.microsoft.playwright.PlaywrightException: Unexpected RegEx flag, only CASE_INSENSITIVE, DOTALL and MULTILINE are supported.
+at com.microsoft.playwright.impl.Utils.toJsRegexFlags(Utils.java:395)
+at com.microsoft.playwright.impl.LocatorUtils.toJsRegExp(LocatorUtils.java:122)
+at com.microsoft.playwright.impl.LocatorUtils.escapeRegexForSelector(LocatorUtils.java:94)
+at com.microsoft.playwright.impl.LocatorUtils.escapeForAttributeSelector(LocatorUtils.java:109)
+at com.microsoft.playwright.impl.LocatorUtils.getByRoleSelector(LocatorUtils.java:83)
+at com.microsoft.playwright.impl.FrameImpl.getByRole(FrameImpl.java:405)
+at com.microsoft.playwright.impl.PageImpl.lambda$getByRole$37(PageImpl.java:865)
+at com.microsoft.playwright.impl.LoggingSupport.withLogging(LoggingSupport.java:47)
+at com.microsoft.playwright.impl.ChannelOwner.withLogging(ChannelOwner.java:97)
+at com.microsoft.playwright.impl.PageImpl.getByRole(PageImpl.java:864)
+at com.erp.pages.LowValueWriteOffExportPage.exportButton(LowValueWriteOffExportPage.java:32)
+at com.erp.pages.LowValueWriteOffExportPage.download(LowValueWriteOffExportPage.java:100)
+at com.erp.tests.ui.LowValueWriteOffExportUiTest.verify(LowValueWriteOffExportUiTest.java:79)
+at com.erp.tests.ui.LowValueWriteOffExportUiTest.exportsCombinedAndResetFilters(LowValueWriteOffExportUiTest.java:126)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:686)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
+at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
+at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:992)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)
+at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)
+at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+at org.testng.TestRunner.privateRun(TestRunner.java:739)
+at org.testng.TestRunner.run(TestRunner.java:614)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+at org.testng.TestNG.runSuites(TestNG.java:1112)
+at org.testng.TestNG.run(TestNG.java:1079)
+at org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:308)
+at org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:71)
+at org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:113)
+at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+]]>
+            </full-stacktrace>
+          </exception> <!-- com.microsoft.playwright.PlaywrightException -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- exportsCombinedAndResetFilters -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.LowValueWriteOffExportUiTest@70b2fa10]" started-at="2026-10-28T11:05:52 EET" name="uiTestTeardown" finished-at="2026-10-28T11:05:52 EET" duration-ms="5" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.LowValueWriteOffExportUiTest@70b2fa10]" started-at="2026-10-28T11:05:52 EET" name="testTeardown" finished-at="2026-10-28T11:05:52 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.LowValueWriteOffExportUiTest@70b2fa10]" started-at="2026-10-28T11:05:52 EET" name="testSetup" finished-at="2026-10-28T11:05:52 EET" duration-ms="149" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="exportsCurrentHistory()[pri:0, instance:com.erp.tests.ui.LowValueWriteOffExportUiTest@70b2fa10]" started-at="2026-10-28T11:05:52 EET" name="exportsCurrentHistory" finished-at="2026-10-28T11:06:00 EET" duration-ms="8210" status="FAIL">
+          <exception class="com.microsoft.playwright.PlaywrightException">
+            <message>
+              <![CDATA[Unexpected RegEx flag, only CASE_INSENSITIVE, DOTALL and MULTILINE are supported.]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[com.microsoft.playwright.PlaywrightException: Unexpected RegEx flag, only CASE_INSENSITIVE, DOTALL and MULTILINE are supported.
+at com.microsoft.playwright.impl.Utils.toJsRegexFlags(Utils.java:395)
+at com.microsoft.playwright.impl.LocatorUtils.toJsRegExp(LocatorUtils.java:122)
+at com.microsoft.playwright.impl.LocatorUtils.escapeRegexForSelector(LocatorUtils.java:94)
+at com.microsoft.playwright.impl.LocatorUtils.escapeForAttributeSelector(LocatorUtils.java:109)
+at com.microsoft.playwright.impl.LocatorUtils.getByRoleSelector(LocatorUtils.java:83)
+at com.microsoft.playwright.impl.FrameImpl.getByRole(FrameImpl.java:405)
+at com.microsoft.playwright.impl.PageImpl.lambda$getByRole$37(PageImpl.java:865)
+at com.microsoft.playwright.impl.LoggingSupport.withLogging(LoggingSupport.java:47)
+at com.microsoft.playwright.impl.ChannelOwner.withLogging(ChannelOwner.java:97)
+at com.microsoft.playwright.impl.PageImpl.getByRole(PageImpl.java:864)
+at com.erp.pages.LowValueWriteOffExportPage.exportButton(LowValueWriteOffExportPage.java:32)
+at com.erp.pages.LowValueWriteOffExportPage.download(LowValueWriteOffExportPage.java:100)
+at com.erp.tests.ui.LowValueWriteOffExportUiTest.verify(LowValueWriteOffExportUiTest.java:79)
+at com.erp.tests.ui.LowValueWriteOffExportUiTest.exportsCurrentHistory(LowValueWriteOffExportUiTest.java:86)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:686)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
+at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
+at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:992)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)
+at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)
+at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+at org.testng.TestRunner.privateRun(TestRunner.java:739)
+at org.testng.TestRunner.run(TestRunner.java:614)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+at org.testng.TestNG.runSuites(TestNG.java:1112)
+at org.testng.TestNG.run(TestNG.java:1079)
+at org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:308)
+at org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:71)
+at org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:113)
+at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+]]>
+            </full-stacktrace>
+          </exception> <!-- com.microsoft.playwright.PlaywrightException -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- exportsCurrentHistory -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.LowValueWriteOffExportUiTest@70b2fa10]" started-at="2026-10-28T11:06:00 EET" name="uiTestTeardown" finished-at="2026-10-28T11:06:00 EET" duration-ms="16" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.LowValueWriteOffExportUiTest@70b2fa10]" started-at="2026-10-28T11:06:00 EET" name="testTeardown" finished-at="2026-10-28T11:06:00 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.LowValueWriteOffExportUiTest@70b2fa10]" started-at="2026-10-28T11:06:00 EET" name="testSetup" finished-at="2026-10-28T11:06:01 EET" duration-ms="358" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="exportsEmptySearch()[pri:0, instance:com.erp.tests.ui.LowValueWriteOffExportUiTest@70b2fa10]" started-at="2026-10-28T11:06:01 EET" name="exportsEmptySearch" finished-at="2026-10-28T11:06:08 EET" duration-ms="7514" status="FAIL">
+          <exception class="org.opentest4j.AssertionFailedError">
+            <message>
+              <![CDATA[Locator expected to be visible
+Call log:
+  - Locator.expect with timeout 5000ms
+  - waiting for getByText("Записів не знайдено", new Page.GetByTextOptions().setExact(true))]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[org.opentest4j.AssertionFailedError: Locator expected to be visible
+Call log:
+  - Locator.expect with timeout 5000ms
+  - waiting for getByText("Записів не знайдено", new Page.GetByTextOptions().setExact(true))
+at com.microsoft.playwright.impl.AssertionsBase.expectImpl(AssertionsBase.java:69)
+at com.microsoft.playwright.impl.AssertionsBase.expectImpl(AssertionsBase.java:50)
+at com.microsoft.playwright.impl.LocatorAssertionsImpl.expectTrue(LocatorAssertionsImpl.java:445)
+at com.microsoft.playwright.impl.LocatorAssertionsImpl.isVisible(LocatorAssertionsImpl.java:440)
+at com.microsoft.playwright.assertions.LocatorAssertions.isVisible(LocatorAssertions.java:830)
+at com.erp.pages.LowValueWriteOffExportPage.expectRows(LowValueWriteOffExportPage.java:76)
+at com.erp.tests.ui.LowValueWriteOffExportUiTest.verify(LowValueWriteOffExportUiTest.java:77)
+at com.erp.tests.ui.LowValueWriteOffExportUiTest.exportsEmptySearch(LowValueWriteOffExportUiTest.java:134)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:686)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
+at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
+at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:992)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)
+at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)
+at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+at org.testng.TestRunner.privateRun(TestRunner.java:739)
+at org.testng.TestRunner.run(TestRunner.java:614)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+at org.testng.TestNG.runSuites(TestNG.java:1112)
+at org.testng.TestNG.run(TestNG.java:1079)
+at org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:308)
+at org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:71)
+at org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:113)
+at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+]]>
+            </full-stacktrace>
+          </exception> <!-- org.opentest4j.AssertionFailedError -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- exportsEmptySearch -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.LowValueWriteOffExportUiTest@70b2fa10]" started-at="2026-10-28T11:06:08 EET" name="uiTestTeardown" finished-at="2026-10-28T11:06:08 EET" duration-ms="6" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.LowValueWriteOffExportUiTest@70b2fa10]" started-at="2026-10-28T11:06:08 EET" name="testTeardown" finished-at="2026-10-28T11:06:08 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.LowValueWriteOffExportUiTest@70b2fa10]" started-at="2026-10-28T11:06:08 EET" name="testSetup" finished-at="2026-10-28T11:06:09 EET" duration-ms="169" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="exportsPeriod()[pri:0, instance:com.erp.tests.ui.LowValueWriteOffExportUiTest@70b2fa10]" started-at="2026-10-28T11:06:09 EET" name="exportsPeriod" finished-at="2026-10-28T11:06:12 EET" duration-ms="3161" status="FAIL">
+          <exception class="com.microsoft.playwright.PlaywrightException">
+            <message>
+              <![CDATA[Unexpected RegEx flag, only CASE_INSENSITIVE, DOTALL and MULTILINE are supported.]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[com.microsoft.playwright.PlaywrightException: Unexpected RegEx flag, only CASE_INSENSITIVE, DOTALL and MULTILINE are supported.
+at com.microsoft.playwright.impl.Utils.toJsRegexFlags(Utils.java:395)
+at com.microsoft.playwright.impl.LocatorUtils.toJsRegExp(LocatorUtils.java:122)
+at com.microsoft.playwright.impl.LocatorUtils.escapeRegexForSelector(LocatorUtils.java:94)
+at com.microsoft.playwright.impl.LocatorUtils.escapeForAttributeSelector(LocatorUtils.java:109)
+at com.microsoft.playwright.impl.LocatorUtils.getByRoleSelector(LocatorUtils.java:83)
+at com.microsoft.playwright.impl.FrameImpl.getByRole(FrameImpl.java:405)
+at com.microsoft.playwright.impl.PageImpl.lambda$getByRole$37(PageImpl.java:865)
+at com.microsoft.playwright.impl.LoggingSupport.withLogging(LoggingSupport.java:47)
+at com.microsoft.playwright.impl.ChannelOwner.withLogging(ChannelOwner.java:97)
+at com.microsoft.playwright.impl.PageImpl.getByRole(PageImpl.java:864)
+at com.erp.pages.LowValueWriteOffExportPage.exportButton(LowValueWriteOffExportPage.java:32)
+at com.erp.pages.LowValueWriteOffExportPage.download(LowValueWriteOffExportPage.java:100)
+at com.erp.tests.ui.LowValueWriteOffExportUiTest.verify(LowValueWriteOffExportUiTest.java:79)
+at com.erp.tests.ui.LowValueWriteOffExportUiTest.exportsPeriod(LowValueWriteOffExportUiTest.java:115)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:686)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
+at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
+at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:992)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)
+at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)
+at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+at org.testng.TestRunner.privateRun(TestRunner.java:739)
+at org.testng.TestRunner.run(TestRunner.java:614)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+at org.testng.TestNG.runSuites(TestNG.java:1112)
+at org.testng.TestNG.run(TestNG.java:1079)
+at org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:308)
+at org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:71)
+at org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:113)
+at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+]]>
+            </full-stacktrace>
+          </exception> <!-- com.microsoft.playwright.PlaywrightException -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- exportsPeriod -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.LowValueWriteOffExportUiTest@70b2fa10]" started-at="2026-10-28T11:06:12 EET" name="uiTestTeardown" finished-at="2026-10-28T11:06:12 EET" duration-ms="7" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.LowValueWriteOffExportUiTest@70b2fa10]" started-at="2026-10-28T11:06:12 EET" name="testTeardown" finished-at="2026-10-28T11:06:12 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.LowValueWriteOffExportUiTest@70b2fa10]" started-at="2026-10-28T11:06:12 EET" name="testSetup" finished-at="2026-10-28T11:06:12 EET" duration-ms="172" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="exportsResourceSearch()[pri:0, instance:com.erp.tests.ui.LowValueWriteOffExportUiTest@70b2fa10]" started-at="2026-10-28T11:06:12 EET" name="exportsResourceSearch" finished-at="2026-10-28T11:06:16 EET" duration-ms="3785" status="FAIL">
+          <exception class="com.microsoft.playwright.PlaywrightException">
+            <message>
+              <![CDATA[Unexpected RegEx flag, only CASE_INSENSITIVE, DOTALL and MULTILINE are supported.]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[com.microsoft.playwright.PlaywrightException: Unexpected RegEx flag, only CASE_INSENSITIVE, DOTALL and MULTILINE are supported.
+at com.microsoft.playwright.impl.Utils.toJsRegexFlags(Utils.java:395)
+at com.microsoft.playwright.impl.LocatorUtils.toJsRegExp(LocatorUtils.java:122)
+at com.microsoft.playwright.impl.LocatorUtils.escapeRegexForSelector(LocatorUtils.java:94)
+at com.microsoft.playwright.impl.LocatorUtils.escapeForAttributeSelector(LocatorUtils.java:109)
+at com.microsoft.playwright.impl.LocatorUtils.getByRoleSelector(LocatorUtils.java:83)
+at com.microsoft.playwright.impl.FrameImpl.getByRole(FrameImpl.java:405)
+at com.microsoft.playwright.impl.PageImpl.lambda$getByRole$37(PageImpl.java:865)
+at com.microsoft.playwright.impl.LoggingSupport.withLogging(LoggingSupport.java:47)
+at com.microsoft.playwright.impl.ChannelOwner.withLogging(ChannelOwner.java:97)
+at com.microsoft.playwright.impl.PageImpl.getByRole(PageImpl.java:864)
+at com.erp.pages.LowValueWriteOffExportPage.exportButton(LowValueWriteOffExportPage.java:32)
+at com.erp.pages.LowValueWriteOffExportPage.download(LowValueWriteOffExportPage.java:100)
+at com.erp.tests.ui.LowValueWriteOffExportUiTest.verify(LowValueWriteOffExportUiTest.java:79)
+at com.erp.tests.ui.LowValueWriteOffExportUiTest.exportsResourceSearch(LowValueWriteOffExportUiTest.java:94)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:686)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
+at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
+at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:992)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)
+at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)
+at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+at org.testng.TestRunner.privateRun(TestRunner.java:739)
+at org.testng.TestRunner.run(TestRunner.java:614)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+at org.testng.TestNG.runSuites(TestNG.java:1112)
+at org.testng.TestNG.run(TestNG.java:1079)
+at org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:308)
+at org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:71)
+at org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:113)
+at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+]]>
+            </full-stacktrace>
+          </exception> <!-- com.microsoft.playwright.PlaywrightException -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- exportsResourceSearch -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.LowValueWriteOffExportUiTest@70b2fa10]" started-at="2026-10-28T11:06:16 EET" name="uiTestTeardown" finished-at="2026-10-28T11:06:16 EET" duration-ms="7" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.LowValueWriteOffExportUiTest@70b2fa10]" started-at="2026-10-28T11:06:16 EET" name="testTeardown" finished-at="2026-10-28T11:06:16 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.LowValueWriteOffExportUiTest@70b2fa10]" started-at="2026-10-28T11:06:16 EET" name="testSetup" finished-at="2026-10-28T11:06:16 EET" duration-ms="173" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="exportsAllPages()[pri:100, instance:com.erp.tests.ui.LowValueWriteOffExportUiTest@70b2fa10]" started-at="2026-10-28T11:06:16 EET" name="exportsAllPages" finished-at="2026-10-28T11:07:16 EET" duration-ms="59948" status="FAIL">
+          <exception class="com.microsoft.playwright.TimeoutError">
+            <message>
+              <![CDATA[Error {
+  message='Timeout 30000ms exceeded.
+  name='TimeoutError
+  stack='TimeoutError: Timeout 30000ms exceeded.
+    at ProgressController.run (C:\Users\gigam\AppData\Local\Temp\playwright-java-5490237529725021432\package\lib\server\progress.js:75:26)
+    at Frame.click (C:\Users\gigam\AppData\Local\Temp\playwright-java-5490237529725021432\package\lib\server\frames.js:1021:23)
+    at FrameDispatcher.click (C:\Users\gigam\AppData\Local\Temp\playwright-java-5490237529725021432\package\lib\server\dispatchers\frameDispatcher.js:159:30)
+    at FrameDispatcher._handleCommand (C:\Users\gigam\AppData\Local\Temp\playwright-java-5490237529725021432\package\lib\server\dispatchers\dispatcher.js:94:40)
+    at DispatcherConnection.dispatch (C:\Users\gigam\AppData\Local\Temp\playwright-java-5490237529725021432\package\lib\server\dispatchers\dispatcher.js:361:39)
+}
+Call log:
+-   - waiting for getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName("Далі").setExact(true))
+]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[com.microsoft.playwright.TimeoutError: Error {
+  message='Timeout 30000ms exceeded.
+  name='TimeoutError
+  stack='TimeoutError: Timeout 30000ms exceeded.
+    at ProgressController.run (C:\Users\gigam\AppData\Local\Temp\playwright-java-5490237529725021432\package\lib\server\progress.js:75:26)
+    at Frame.click (C:\Users\gigam\AppData\Local\Temp\playwright-java-5490237529725021432\package\lib\server\frames.js:1021:23)
+    at FrameDispatcher.click (C:\Users\gigam\AppData\Local\Temp\playwright-java-5490237529725021432\package\lib\server\dispatchers\frameDispatcher.js:159:30)
+    at FrameDispatcher._handleCommand (C:\Users\gigam\AppData\Local\Temp\playwright-java-5490237529725021432\package\lib\server\dispatchers\dispatcher.js:94:40)
+    at DispatcherConnection.dispatch (C:\Users\gigam\AppData\Local\Temp\playwright-java-5490237529725021432\package\lib\server\dispatchers\dispatcher.js:361:39)
+}
+Call log:
+-   - waiting for getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName("Далі").setExact(true))
+
+at com.microsoft.playwright.impl.WaitableResult.get(WaitableResult.java:52)
+at com.microsoft.playwright.impl.ChannelOwner.runUntil(ChannelOwner.java:132)
+at com.microsoft.playwright.impl.Connection.sendMessage(Connection.java:130)
+at com.microsoft.playwright.impl.ChannelOwner.sendMessage(ChannelOwner.java:118)
+at com.microsoft.playwright.impl.FrameImpl.clickImpl(FrameImpl.java:252)
+at com.microsoft.playwright.impl.FrameImpl.lambda$click$8(FrameImpl.java:243)
+at com.microsoft.playwright.impl.LoggingSupport.lambda$withLogging$0(LoggingSupport.java:36)
+at com.microsoft.playwright.impl.LoggingSupport.withLogging(LoggingSupport.java:47)
+at com.microsoft.playwright.impl.ChannelOwner.withLogging(ChannelOwner.java:97)
+at com.microsoft.playwright.impl.LoggingSupport.withLogging(LoggingSupport.java:35)
+at com.microsoft.playwright.impl.FrameImpl.click(FrameImpl.java:243)
+at com.microsoft.playwright.impl.LocatorImpl.click(LocatorImpl.java:175)
+at com.microsoft.playwright.Locator.click(Locator.java:2493)
+at com.erp.pages.LowValueWriteOffExportPage.lambda$secondPage$7(LowValueWriteOffExportPage.java:92)
+at com.microsoft.playwright.impl.ChannelOwner.runUntil(ChannelOwner.java:128)
+at com.microsoft.playwright.impl.PageImpl.waitForEventWithTimeout(PageImpl.java:535)
+at com.microsoft.playwright.impl.PageImpl.waitForResponseImpl(PageImpl.java:1584)
+at com.microsoft.playwright.impl.PageImpl.lambda$waitForResponse$94(PageImpl.java:1576)
+at com.microsoft.playwright.impl.WaitForEventLogger.lambda$get$0(WaitForEventLogger.java:50)
+at com.microsoft.playwright.impl.LoggingSupport.withLogging(LoggingSupport.java:47)
+at com.microsoft.playwright.impl.ChannelOwner.withLogging(ChannelOwner.java:97)
+at com.microsoft.playwright.impl.WaitForEventLogger.get(WaitForEventLogger.java:41)
+at com.microsoft.playwright.impl.ChannelOwner.withWaitLogging(ChannelOwner.java:87)
+at com.microsoft.playwright.impl.PageImpl.waitForResponse(PageImpl.java:1570)
+at com.microsoft.playwright.impl.PageImpl.waitForResponse(PageImpl.java:1566)
+at com.microsoft.playwright.Page.waitForResponse(Page.java:8220)
+at com.erp.pages.LowValueWriteOffExportPage.reload(LowValueWriteOffExportPage.java:114)
+at com.erp.pages.LowValueWriteOffExportPage.secondPage(LowValueWriteOffExportPage.java:92)
+at com.erp.tests.ui.LowValueWriteOffExportUiTest.exportsAllPages(LowValueWriteOffExportUiTest.java:145)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:686)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
+at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
+at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:992)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)
+at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)
+at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+at org.testng.TestRunner.privateRun(TestRunner.java:739)
+at org.testng.TestRunner.run(TestRunner.java:614)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+at org.testng.TestNG.runSuites(TestNG.java:1112)
+at org.testng.TestNG.run(TestNG.java:1079)
+at org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:308)
+at org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:71)
+at org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:113)
+at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+Caused by: com.microsoft.playwright.TimeoutError: Error {
+  message='Timeout 30000ms exceeded.
+  name='TimeoutError
+  stack='TimeoutError: Timeout 30000ms exceeded.
+    at ProgressController.run (C:\Users\gigam\AppData\Local\Temp\playwright-java-5490237529725021432\package\lib\server\progress.js:75:26)
+    at Frame.click (C:\Users\gigam\AppData\Local\Temp\playwright-java-5490237529725021432\package\lib\server\frames.js:1021:23)
+    at FrameDispatcher.click (C:\Users\gigam\AppData\Local\Temp\playwright-java-5490237529725021432\package\lib\server\dispatchers\frameDispatcher.js:159:30)
+    at FrameDispatcher._handleCommand (C:\Users\gigam\AppData\Local\Temp\playwright-java-5490237529725021432\package\lib\server\dispatchers\dispatcher.js:94:40)
+    at DispatcherConnection.dispatch (C:\Users\gigam\AppData\Local\Temp\playwright-java-5490237529725021432\package\lib\server\dispatchers\dispatcher.js:361:39)
+}
+Call log:
+-   - waiting for getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName("Далі").setExact(true))
+
+at com.microsoft.playwright.impl.Connection.dispatch(Connection.java:254)
+at com.microsoft.playwright.impl.Connection.processOneMessage(Connection.java:211)
+at com.microsoft.playwright.impl.ChannelOwner.runUntil(ChannelOwner.java:130)
+... 57 more
+]]>
+            </full-stacktrace>
+          </exception> <!-- com.microsoft.playwright.TimeoutError -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- exportsAllPages -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.LowValueWriteOffExportUiTest@70b2fa10]" started-at="2026-10-28T11:07:16 EET" name="uiTestTeardown" finished-at="2026-10-28T11:07:16 EET" duration-ms="7" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.LowValueWriteOffExportUiTest@70b2fa10]" started-at="2026-10-28T11:07:16 EET" name="testTeardown" finished-at="2026-10-28T11:07:16 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="cleanupExportData()[pri:0, instance:com.erp.tests.ui.LowValueWriteOffExportUiTest@70b2fa10]" started-at="2026-10-28T11:07:16 EET" name="cleanupExportData" finished-at="2026-10-28T11:07:49 EET" duration-ms="32470" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupExportData -->
+        <test-method is-config="true" signature="classTeardown()[pri:0, instance:com.erp.tests.ui.LowValueWriteOffExportUiTest@70b2fa10]" started-at="2026-10-28T11:07:49 EET" name="classTeardown" finished-at="2026-10-28T11:07:49 EET" duration-ms="9" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- classTeardown -->
+      </class> <!-- com.erp.tests.ui.LowValueWriteOffExportUiTest -->
+    </test> <!-- Isolated МШП Excel and real filters -->
+    <test started-at="2026-10-28T11:07:49 EET" name="Write-off journal adjacent regression" finished-at="2026-10-28T11:09:00 EET" duration-ms="70653">
+      <class name="com.erp.tests.ui.LowValueWriteOffTest">
+        <test-method is-config="true" signature="globalSetup()[pri:0, instance:com.erp.tests.ui.LowValueWriteOffTest@4776e209]" started-at="2026-10-28T11:04:17 EET" name="globalSetup" finished-at="2026-10-28T11:04:36 EET" duration-ms="19567" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- globalSetup -->
+        <test-method is-config="true" signature="baseTestClassSetup()[pri:0, instance:com.erp.tests.ui.LowValueWriteOffTest@4776e209]" started-at="2026-10-28T11:07:49 EET" name="baseTestClassSetup" finished-at="2026-10-28T11:08:17 EET" duration-ms="28058" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- baseTestClassSetup -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.LowValueWriteOffTest@4776e209]" started-at="2026-10-28T11:08:17 EET" name="testSetup" finished-at="2026-10-28T11:08:17 EET" duration-ms="245" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="journalFiltersAndPagination()[pri:0, instance:com.erp.tests.ui.LowValueWriteOffTest@4776e209]" started-at="2026-10-28T11:08:17 EET" name="journalFiltersAndPagination" finished-at="2026-10-28T11:08:20 EET" duration-ms="2977" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- journalFiltersAndPagination -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.LowValueWriteOffTest@4776e209]" started-at="2026-10-28T11:08:20 EET" name="uiTestTeardown" finished-at="2026-10-28T11:08:20 EET" duration-ms="15" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.LowValueWriteOffTest@4776e209]" started-at="2026-10-28T11:08:20 EET" name="testTeardown" finished-at="2026-10-28T11:08:20 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.LowValueWriteOffTest@4776e209]" started-at="2026-10-28T11:08:20 EET" name="testSetup" finished-at="2026-10-28T11:08:21 EET" duration-ms="209" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="journalRbac()[pri:0, instance:com.erp.tests.ui.LowValueWriteOffTest@4776e209]" started-at="2026-10-28T11:08:21 EET" name="journalRbac" finished-at="2026-10-28T11:08:28 EET" duration-ms="7913" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- journalRbac -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.LowValueWriteOffTest@4776e209]" started-at="2026-10-28T11:08:29 EET" name="uiTestTeardown" finished-at="2026-10-28T11:08:29 EET" duration-ms="8" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.LowValueWriteOffTest@4776e209]" started-at="2026-10-28T11:08:29 EET" name="testTeardown" finished-at="2026-10-28T11:08:29 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.LowValueWriteOffTest@4776e209]" started-at="2026-10-28T11:08:29 EET" name="testSetup" finished-at="2026-10-28T11:08:29 EET" duration-ms="308" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="journalLocationAndPeriodFilters()[pri:0, instance:com.erp.tests.ui.LowValueWriteOffTest@4776e209]" started-at="2026-10-28T11:08:29 EET" name="journalLocationAndPeriodFilters" finished-at="2026-10-28T11:08:35 EET" duration-ms="5792" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- journalLocationAndPeriodFilters -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.LowValueWriteOffTest@4776e209]" started-at="2026-10-28T11:08:35 EET" name="uiTestTeardown" finished-at="2026-10-28T11:08:35 EET" duration-ms="13" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.LowValueWriteOffTest@4776e209]" started-at="2026-10-28T11:08:35 EET" name="testTeardown" finished-at="2026-10-28T11:08:35 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="cleanup()[pri:0, instance:com.erp.tests.ui.LowValueWriteOffTest@4776e209]" started-at="2026-10-28T11:08:35 EET" name="cleanup" finished-at="2026-10-28T11:09:00 EET" duration-ms="24668" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanup -->
+        <test-method is-config="true" signature="classTeardown()[pri:0, instance:com.erp.tests.ui.LowValueWriteOffTest@4776e209]" started-at="2026-10-28T11:09:00 EET" name="classTeardown" finished-at="2026-10-28T11:09:00 EET" duration-ms="15" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- classTeardown -->
+        <test-method is-config="true" signature="globalTeardown()[pri:0, instance:com.erp.tests.ui.LowValueWriteOffTest@4776e209]" started-at="2026-10-28T11:09:00 EET" name="globalTeardown" finished-at="2026-10-28T11:09:00 EET" duration-ms="576" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- globalTeardown -->
+      </class> <!-- com.erp.tests.ui.LowValueWriteOffTest -->
+    </test> <!-- Write-off journal adjacent regression -->
+  </suite> <!-- Low-value write-off Excel export -->
+</testng-results>

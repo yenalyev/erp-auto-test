@@ -1,0 +1,5 @@
+# EQUIPMENT_KIT_UNGROUP
+
+```
+{"category":null,"complete":false,"currentAssignee":null,"debts":[],"description":"","id":3752,"imagePath":null,"inventoryNumber":"KIT-2026-0022","items":[{"name":"Антена","itemType":"EQUIPMENT","consumable":false,"required":1,"present":0,"missing":1,"equipment":[],"resources":[]},{"name":"Кабель","itemType":"EQUIPMENT","consumable":false,"required":2,"present":0,"missing":2,"equipment":[],"resources":[]}],"kind":"KIT","kit":null,"kitId":null,"kitItemName":null,"lastRejection":null,"modelId":1931,"modelName":"IPa29233329c63 template","name":"IPa29233329c63 template","nonSeries":false,"outOfSpecificationEquipment":[],"outOfSpecificationResources":[],"parameters":{},"pendingParts":[],"provider":"VOLUNTEER","responsiblePerson":null,"route":null,"serialNumber":null,"service":null,"serviceCategory":null,"serviceRequest":null,"specification":{"id":15,"version":1,"latestVersion":1,"name":"IPa29233329c63 template","status":"ACTIVE","equipmentModelId":1931,"equipmentModelName":"IPa29233329c63 template"},"state":"RETIRED","status":"RETIRED","storage":{"id":16820,"name":"invoice-import-recipient-loc_1797345180589_T1"}}
+```

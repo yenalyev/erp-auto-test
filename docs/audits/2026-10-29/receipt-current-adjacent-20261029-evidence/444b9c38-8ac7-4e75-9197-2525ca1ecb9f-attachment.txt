@@ -1,0 +1,16 @@
+HTTP/1.1 200 OK
+Cache-Control=no-cache, no-store, max-age=0, must-revalidate
+Content-Length=1479
+Content-Type=application/json
+Date=Thu, 29 Oct 2026 12:59:20 GMT
+Expires=0
+Pragma=no-cache
+Strict-Transport-Security=max-age=31536000 ; includeSubDomains
+Vary=Origin
+Vary=Access-Control-Request-Method
+Vary=Access-Control-Request-Headers
+X-Content-Type-Options=nosniff
+X-Frame-Options=DENY
+X-Xss-Protection=0
+
+{"id":27478,"version":0,"type":"RESOURCE","state":"CREATED","description":"receipt-1fec9cf4-send-50a77d1d-ed34-4074-a114-ee4a086c9e7f","invoiceNumber":null,"items":[{"resource":{"active":true,"assetCategory":"REGULAR","category":{"id":1,"name":"Ресурс"},"id":6759,"imagePath":null,"name":"receipt-1fec9cf4-product_1793278758456_T1","nonSeries":false,"notes":null,"properties":null,"resourceFaitaAlias":null,"unit":{"id":1,"name":"штуки","shortName":"шт","active":true},"updatedAt":null},"amount":1.0,"batches":[{"id":50839,"amount":1.0,"batchUuid":"db2e3d9c-cebc-4119-bc29-ad8649d51c04","batchNumber":"receipt-1fec9cf4-seed","isProduced":false,"paidAmount":null,"accResourceId":null}]}],"equipmentItems":[],"sender":{"id":6663,"name":"receipt-1fec9cf4-sender-loc_1793278756354_T1","kind":"LOCATION","features":["RELOCATIONS","EQUIPMENT"],"parentId":6662},"recipient":{"id":6664,"name":"receipt-1fec9cf4-recipient-loc_1793278756861_T1","kind":"LOCATION","features":["RELOCATIONS","EQUIPMENT"],"parentId":6662},"orderId":null,"parcelId":null,"relocationTaskId":null,"relocationTaskOrderId":null,"date":"2026-10-25","receivedAt":null,"canGenerateInvoice":true,"hasExternalInvoicePhoto":null,"isPaidByCash":null,"paidAmount":null,"sendingPersonName":null,"sendingPersonRank":null,"receivingPersonName":null,"receivingPersonRank":null,"sendName":null,"receiveName":null,"files":[],"createdAt":"2026-10-29T12:59:20.795628697Z","updatedAt":"2026-10-29T12:59:20.795628697Z"}

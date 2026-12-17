@@ -1,0 +1,83 @@
+{
+  "endpoint": "http://localhost:18100",
+  "imported": {
+    "runId": 228,
+    "matched": 1,
+    "created": 1,
+    "updated": 0,
+    "skippedManual": 0,
+    "skippedOutOfScope": 0,
+    "unmatched": [],
+    "outOfScope": []
+  },
+  "run": {
+    "id": 228,
+    "name": "AUTO supplier-invoice-flow-dev-20261208-r6",
+    "status": "COMPLETED",
+    "environment": "dev",
+    "version": null,
+    "assignee": "autotest",
+    "testPlanId": 54,
+    "testPlanName": "AUTO TP REQ-SUPPLIER-INVOICE-FLOW",
+    "startedAt": "2026-12-08T08:52:29.995881",
+    "completedAt": "2026-12-08T08:52:30.040953",
+    "createdAt": "2026-12-08T08:52:29.995997",
+    "items": [
+      {
+        "id": 17469,
+        "testId": "TC-SIF-UI-008",
+        "title": "Склад комплекту й пізня складова в попапах із поверненням",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-SIF-UI-008",
+        "executedAt": "2026-12-08T10:50:45"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": 1652,
+      "testId": "TC-SIF-UI-008",
+      "title": "Склад комплекту й пізня складова в попапах із поверненням",
+      "description": "src/test/java/com/erp/tests/ui/SupplierInvoiceFlowUiTest.java#kitCompositionPopupReturnsAndLatePartClosesInvoice",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "UI",
+      "preconditions": "ERP dev; ADMIN; власні динамічні supplier/recipient/service/root та ресурси. Рольовий користувач створений у тесті.",
+      "testData": null,
+      "expectedResult": "Видно обидві складові; cancel зберігає поточний попап; UI submit додає складову в той самий kit; invoice CLOSED.",
+      "tags": "supplier-invoice,document-flow,dev,automated",
+      "author": "ai-mcp",
+      "jiraIssueKey": null,
+      "dependencies": null,
+      "automation": true,
+      "apiAutomationIds": [],
+      "uiAutomationIds": [
+        "TC-SIF-UI-008"
+      ],
+      "parameterized": false,
+      "executionStatus": "PASS",
+      "executionStatusSource": "AUTO",
+      "executionStatusAt": "2026-12-08T10:50:45",
+      "executionStatusComment": null,
+      "acceptanceCriterionId": 706,
+      "acId": "AC-05",
+      "featureDbId": 149,
+      "featureId": "REQ-SUPPLIER-INVOICE-FLOW",
+      "featureTitle": "Improvement — документообіг накладних",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Прийняти комплект за v1 з однією відкладеною складовою; картка → надходження → попап складу → пізня складова → cancel → повторити й submit.",
+          "expectedText": "Видно обидві складові; cancel зберігає поточний попап; UI submit додає складову в той самий kit; invoice CLOSED."
+        }
+      ],
+      "createdAt": "2026-12-08T08:49:41.301187",
+      "updatedAt": "2026-12-08T08:52:30.045062"
+    }
+  ],
+  "readbackVerified": true
+}

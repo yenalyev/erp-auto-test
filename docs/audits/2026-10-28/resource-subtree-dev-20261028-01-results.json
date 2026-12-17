@@ -1,0 +1,116 @@
+{
+  "featureId": "REQ-OPER-HIST-TABS",
+  "runDirectory": "target\\resource-subtree-dev-20261028-01",
+  "counts": {
+    "PASS": 3,
+    "FAIL": 0,
+    "SKIPPED": 0
+  },
+  "results": [
+    {
+      "testCaseId": "TC-HIST-TABS-UI-019",
+      "status": "PASS",
+      "durationMs": 23025,
+      "executedAt": "2026-10-28T13:13:01",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-HIST-TABS-UI-021",
+      "status": "PASS",
+      "durationMs": 32967,
+      "executedAt": "2026-10-28T13:13:24",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-HIST-TABS-UI-022",
+      "status": "PASS",
+      "durationMs": 30735,
+      "executedAt": "2026-10-28T13:13:58",
+      "errorMessage": null
+    }
+  ],
+  "configurationFailures": [],
+  "cleanupRecovery": null,
+  "screenshots": [
+    {
+      "test": "[TC-HIST-TABS-UI-022] parentSubtreeExcelExportMatchesHistoryIncludingDescendants",
+      "name": "TC-HIST-TABS-UI-022 — initial workspace/session",
+      "path": "C:\\Users\\gigam\\IdeaProjects\\erp-auto-test\\docs\\audits\\2026-10-28\\resource-subtree-dev-20261028-01-evidence\\b6aa1b6f-fc28-4cdc-b847-7e778b1c85e1-attachment.png"
+    },
+    {
+      "test": "[TC-HIST-TABS-UI-022] parentSubtreeExcelExportMatchesHistoryIncludingDescendants",
+      "name": "TC-HIST-TABS-UI-022 — SUBTREE parent table includes P+A+B+D",
+      "path": "C:\\Users\\gigam\\IdeaProjects\\erp-auto-test\\docs\\audits\\2026-10-28\\resource-subtree-dev-20261028-01-evidence\\a0d07d94-fe89-4fb8-95dc-47336d2b5ffc-attachment.png"
+    },
+    {
+      "test": "[TC-HIST-TABS-UI-022] parentSubtreeExcelExportMatchesHistoryIncludingDescendants",
+      "name": "TC-HIST-TABS-UI-022 — SUBTREE parent Excel downloaded",
+      "path": "C:\\Users\\gigam\\IdeaProjects\\erp-auto-test\\docs\\audits\\2026-10-28\\resource-subtree-dev-20261028-01-evidence\\3d5cefb7-1f7d-44db-9a92-6e0688b361a3-attachment.png"
+    },
+    {
+      "test": "[TC-HIST-TABS-UI-022] parentSubtreeExcelExportMatchesHistoryIncludingDescendants",
+      "name": "TC-HIST-TABS-UI-022 - final state",
+      "path": "C:\\Users\\gigam\\IdeaProjects\\erp-auto-test\\docs\\audits\\2026-10-28\\resource-subtree-dev-20261028-01-evidence\\b5732522-7c7b-4bcb-ad1a-41ef52bed57a-attachment.png"
+    },
+    {
+      "test": "[TC-HIST-TABS-UI-021] parentLocationExcelExportDoesNotLeakUngrantedChildren",
+      "name": "TC-HIST-TABS-UI-021 — initial workspace/session",
+      "path": "C:\\Users\\gigam\\IdeaProjects\\erp-auto-test\\docs\\audits\\2026-10-28\\resource-subtree-dev-20261028-01-evidence\\5033db0d-57a1-4b55-869f-d978b515f499-attachment.png"
+    },
+    {
+      "test": "[TC-HIST-TABS-UI-021] parentLocationExcelExportDoesNotLeakUngrantedChildren",
+      "name": "TC-HIST-TABS-UI-021 — LOCATION parent export downloaded",
+      "path": "C:\\Users\\gigam\\IdeaProjects\\erp-auto-test\\docs\\audits\\2026-10-28\\resource-subtree-dev-20261028-01-evidence\\49a708a9-5950-488e-810a-b79ccd75d934-attachment.png"
+    },
+    {
+      "test": "[TC-HIST-TABS-UI-021] parentLocationExcelExportDoesNotLeakUngrantedChildren",
+      "name": "TC-HIST-TABS-UI-021 - final state",
+      "path": "C:\\Users\\gigam\\IdeaProjects\\erp-auto-test\\docs\\audits\\2026-10-28\\resource-subtree-dev-20261028-01-evidence\\8c8cc9b2-2ee4-4572-bbfc-4e93a86bd530-attachment.png"
+    },
+    {
+      "test": "[TC-HIST-TABS-UI-019] subtreeGrantsIncludeChildrenButExcludeForeignLocation",
+      "name": "TC-HIST-TABS-UI-019 — initial workspace/session",
+      "path": "C:\\Users\\gigam\\IdeaProjects\\erp-auto-test\\docs\\audits\\2026-10-28\\resource-subtree-dev-20261028-01-evidence\\433bbd4f-ddf5-462d-9383-9d5f68aae5f7-attachment.png"
+    },
+    {
+      "test": "[TC-HIST-TABS-UI-019] subtreeGrantsIncludeChildrenButExcludeForeignLocation",
+      "name": "TC-HIST-TABS-UI-019 — SUBTREE includes A+B, excludes C",
+      "path": "C:\\Users\\gigam\\IdeaProjects\\erp-auto-test\\docs\\audits\\2026-10-28\\resource-subtree-dev-20261028-01-evidence\\149483b2-a205-4283-a88e-81e58b8ac3ae-attachment.png"
+    },
+    {
+      "test": "[TC-HIST-TABS-UI-019] subtreeGrantsIncludeChildrenButExcludeForeignLocation",
+      "name": "TC-HIST-TABS-UI-019 - final state",
+      "path": "C:\\Users\\gigam\\IdeaProjects\\erp-auto-test\\docs\\audits\\2026-10-28\\resource-subtree-dev-20261028-01-evidence\\36b9cb73-c009-463c-b933-5da36505a0f8-attachment.png"
+    }
+  ],
+  "tcmImport": {
+    "projectId": 1,
+    "remoteRunId": "resource-subtree-dev-20261028-01",
+    "environment": "dev",
+    "runName": "Історія операцій — таби — dev",
+    "suite": "operation-history-resource-export",
+    "results": [
+      {
+        "testCaseId": "TC-HIST-TABS-UI-019",
+        "status": "PASS",
+        "durationMs": 23025,
+        "executedAt": "2026-10-28T13:13:01",
+        "errorMessage": null
+      },
+      {
+        "testCaseId": "TC-HIST-TABS-UI-021",
+        "status": "PASS",
+        "durationMs": 32967,
+        "executedAt": "2026-10-28T13:13:24",
+        "errorMessage": null
+      },
+      {
+        "testCaseId": "TC-HIST-TABS-UI-022",
+        "status": "PASS",
+        "durationMs": 30735,
+        "executedAt": "2026-10-28T13:13:58",
+        "errorMessage": null
+      }
+    ]
+  }
+}

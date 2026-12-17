@@ -1,0 +1,546 @@
+{
+  "run": "equipment-rename-dev-20261207-03",
+  "testng": {
+    "ignored": "0",
+    "total": "14",
+    "passed": "12",
+    "failed": "2",
+    "skipped": "0"
+  },
+  "tests": [
+    {
+      "class": "com.erp.tests.ui.EquipmentKindHintUiTest",
+      "method": "adminCanReadExamplesAndContact",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:05:42 EET",
+      "durationMs": "5159"
+    },
+    {
+      "class": "com.erp.tests.ui.EquipmentKindHintUiTest",
+      "method": "batchItemsHaveIndependentAdvice",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:05:50 EET",
+      "durationMs": "11682"
+    },
+    {
+      "class": "com.erp.tests.ui.EquipmentKindHintUiTest",
+      "method": "cancellationDoesNotCreateEquipmentAndReopenRestoresAdvice",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:06:03 EET",
+      "durationMs": "2763"
+    },
+    {
+      "class": "com.erp.tests.ui.EquipmentKindHintUiTest",
+      "method": "expandedAdviceIsReadableAtDesktopAndNarrowViewport",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:06:07 EET",
+      "durationMs": "2283"
+    },
+    {
+      "class": "com.erp.tests.ui.EquipmentKindHintUiTest",
+      "method": "keyboardActivatesBothAdviceControls",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:06:10 EET",
+      "durationMs": "1471"
+    },
+    {
+      "class": "com.erp.tests.ui.EquipmentKindHintUiTest",
+      "method": "ownerReadsApprovedClassificationText",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:06:13 EET",
+      "durationMs": "2647"
+    },
+    {
+      "class": "com.erp.tests.ui.EquipmentKindHintUiTest",
+      "method": "ownerSeesAdviceBeforeEnteringEquipment",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:06:17 EET",
+      "durationMs": "2897"
+    },
+    {
+      "class": "com.erp.tests.ui.EquipmentKindHintUiTest",
+      "method": "repeatedTogglingPreservesInputAndDoesNotSubmit",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:06:21 EET",
+      "durationMs": "2017"
+    },
+    {
+      "class": "com.erp.tests.ui.EquipmentTerminologyUiTest",
+      "method": "assignmentSendAndReturnDialogsUsePropertyNameWithoutSaving",
+      "status": "FAIL",
+      "startedAt": "2026-12-07T16:04:32 EET",
+      "durationMs": "33588"
+    },
+    {
+      "class": "com.erp.tests.ui.EquipmentTerminologyUiTest",
+      "method": "categoriesTabUsesPropertyName",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:05:08 EET",
+      "durationMs": "1805"
+    },
+    {
+      "class": "com.erp.tests.ui.EquipmentTerminologyUiTest",
+      "method": "createFormAdviceAndCancellationUsePropertyName",
+      "status": "FAIL",
+      "startedAt": "2026-12-07T16:05:12 EET",
+      "durationMs": "3026"
+    },
+    {
+      "class": "com.erp.tests.ui.EquipmentTerminologyUiTest",
+      "method": "operationHistoryUsesPropertyTabAndPreservesData",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:05:18 EET",
+      "durationMs": "1835"
+    },
+    {
+      "class": "com.erp.tests.ui.EquipmentTerminologyUiTest",
+      "method": "resourceDictionaryPropertyTabKeepsModelRoute",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:05:22 EET",
+      "durationMs": "1753"
+    },
+    {
+      "class": "com.erp.tests.ui.EquipmentTerminologyUiTest",
+      "method": "sidebarAndListUsePropertyNameAndKeepRoute",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:05:26 EET",
+      "durationMs": "2035"
+    }
+  ],
+  "configuration": [
+    {
+      "class": "com.erp.tests.ui.EquipmentKindHintUiTest",
+      "method": "baseTestClassSetup",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:05:42 EET",
+      "durationMs": "10"
+    },
+    {
+      "class": "com.erp.tests.ui.EquipmentKindHintUiTest",
+      "method": "testSetup",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:05:42 EET",
+      "durationMs": "157"
+    },
+    {
+      "class": "com.erp.tests.ui.EquipmentKindHintUiTest",
+      "method": "uiTestTeardown",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:05:50 EET",
+      "durationMs": "7"
+    },
+    {
+      "class": "com.erp.tests.ui.EquipmentKindHintUiTest",
+      "method": "testTeardown",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:05:50 EET",
+      "durationMs": "1"
+    },
+    {
+      "class": "com.erp.tests.ui.EquipmentKindHintUiTest",
+      "method": "testSetup",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:05:50 EET",
+      "durationMs": "159"
+    },
+    {
+      "class": "com.erp.tests.ui.EquipmentKindHintUiTest",
+      "method": "uiTestTeardown",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:06:03 EET",
+      "durationMs": "6"
+    },
+    {
+      "class": "com.erp.tests.ui.EquipmentKindHintUiTest",
+      "method": "testTeardown",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:06:03 EET",
+      "durationMs": "1"
+    },
+    {
+      "class": "com.erp.tests.ui.EquipmentKindHintUiTest",
+      "method": "testSetup",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:06:03 EET",
+      "durationMs": "91"
+    },
+    {
+      "class": "com.erp.tests.ui.EquipmentKindHintUiTest",
+      "method": "uiTestTeardown",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:06:07 EET",
+      "durationMs": "7"
+    },
+    {
+      "class": "com.erp.tests.ui.EquipmentKindHintUiTest",
+      "method": "testTeardown",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:06:07 EET",
+      "durationMs": "1"
+    },
+    {
+      "class": "com.erp.tests.ui.EquipmentKindHintUiTest",
+      "method": "testSetup",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:06:07 EET",
+      "durationMs": "113"
+    },
+    {
+      "class": "com.erp.tests.ui.EquipmentKindHintUiTest",
+      "method": "uiTestTeardown",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:06:10 EET",
+      "durationMs": "5"
+    },
+    {
+      "class": "com.erp.tests.ui.EquipmentKindHintUiTest",
+      "method": "testTeardown",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:06:10 EET",
+      "durationMs": "1"
+    },
+    {
+      "class": "com.erp.tests.ui.EquipmentKindHintUiTest",
+      "method": "testSetup",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:06:10 EET",
+      "durationMs": "114"
+    },
+    {
+      "class": "com.erp.tests.ui.EquipmentKindHintUiTest",
+      "method": "uiTestTeardown",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:06:12 EET",
+      "durationMs": "3"
+    },
+    {
+      "class": "com.erp.tests.ui.EquipmentKindHintUiTest",
+      "method": "testTeardown",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:06:12 EET",
+      "durationMs": "0"
+    },
+    {
+      "class": "com.erp.tests.ui.EquipmentKindHintUiTest",
+      "method": "testSetup",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:06:12 EET",
+      "durationMs": "113"
+    },
+    {
+      "class": "com.erp.tests.ui.EquipmentKindHintUiTest",
+      "method": "uiTestTeardown",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:06:17 EET",
+      "durationMs": "6"
+    },
+    {
+      "class": "com.erp.tests.ui.EquipmentKindHintUiTest",
+      "method": "testTeardown",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:06:17 EET",
+      "durationMs": "1"
+    },
+    {
+      "class": "com.erp.tests.ui.EquipmentKindHintUiTest",
+      "method": "testSetup",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:06:17 EET",
+      "durationMs": "106"
+    },
+    {
+      "class": "com.erp.tests.ui.EquipmentKindHintUiTest",
+      "method": "uiTestTeardown",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:06:21 EET",
+      "durationMs": "6"
+    },
+    {
+      "class": "com.erp.tests.ui.EquipmentKindHintUiTest",
+      "method": "testTeardown",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:06:21 EET",
+      "durationMs": "1"
+    },
+    {
+      "class": "com.erp.tests.ui.EquipmentKindHintUiTest",
+      "method": "testSetup",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:06:21 EET",
+      "durationMs": "116"
+    },
+    {
+      "class": "com.erp.tests.ui.EquipmentKindHintUiTest",
+      "method": "uiTestTeardown",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:06:24 EET",
+      "durationMs": "5"
+    },
+    {
+      "class": "com.erp.tests.ui.EquipmentKindHintUiTest",
+      "method": "testTeardown",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:06:24 EET",
+      "durationMs": "0"
+    },
+    {
+      "class": "com.erp.tests.ui.EquipmentKindHintUiTest",
+      "method": "classTeardown",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:06:24 EET",
+      "durationMs": "22"
+    },
+    {
+      "class": "com.erp.tests.ui.EquipmentTerminologyUiTest",
+      "method": "globalSetup",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:04:07 EET",
+      "durationMs": "6963"
+    },
+    {
+      "class": "com.erp.tests.ui.EquipmentTerminologyUiTest",
+      "method": "baseTestClassSetup",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:04:14 EET",
+      "durationMs": "65"
+    },
+    {
+      "class": "com.erp.tests.ui.EquipmentTerminologyUiTest",
+      "method": "prepareOwnedWorkspace",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:04:14 EET",
+      "durationMs": "17276"
+    },
+    {
+      "class": "com.erp.tests.ui.EquipmentTerminologyUiTest",
+      "method": "testSetup",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:04:32 EET",
+      "durationMs": "172"
+    },
+    {
+      "class": "com.erp.tests.ui.EquipmentTerminologyUiTest",
+      "method": "authenticateInOwnedWorkspace",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:04:32 EET",
+      "durationMs": "19"
+    },
+    {
+      "class": "com.erp.tests.ui.EquipmentTerminologyUiTest",
+      "method": "verifyNoBusinessMutation",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:05:07 EET",
+      "durationMs": "1022"
+    },
+    {
+      "class": "com.erp.tests.ui.EquipmentTerminologyUiTest",
+      "method": "uiTestTeardown",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:05:08 EET",
+      "durationMs": "9"
+    },
+    {
+      "class": "com.erp.tests.ui.EquipmentTerminologyUiTest",
+      "method": "testTeardown",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:05:08 EET",
+      "durationMs": "1"
+    },
+    {
+      "class": "com.erp.tests.ui.EquipmentTerminologyUiTest",
+      "method": "testSetup",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:05:08 EET",
+      "durationMs": "99"
+    },
+    {
+      "class": "com.erp.tests.ui.EquipmentTerminologyUiTest",
+      "method": "authenticateInOwnedWorkspace",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:05:08 EET",
+      "durationMs": "20"
+    },
+    {
+      "class": "com.erp.tests.ui.EquipmentTerminologyUiTest",
+      "method": "verifyNoBusinessMutation",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:05:11 EET",
+      "durationMs": "921"
+    },
+    {
+      "class": "com.erp.tests.ui.EquipmentTerminologyUiTest",
+      "method": "uiTestTeardown",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:05:12 EET",
+      "durationMs": "7"
+    },
+    {
+      "class": "com.erp.tests.ui.EquipmentTerminologyUiTest",
+      "method": "testTeardown",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:05:12 EET",
+      "durationMs": "1"
+    },
+    {
+      "class": "com.erp.tests.ui.EquipmentTerminologyUiTest",
+      "method": "testSetup",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:05:12 EET",
+      "durationMs": "107"
+    },
+    {
+      "class": "com.erp.tests.ui.EquipmentTerminologyUiTest",
+      "method": "authenticateInOwnedWorkspace",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:05:12 EET",
+      "durationMs": "14"
+    },
+    {
+      "class": "com.erp.tests.ui.EquipmentTerminologyUiTest",
+      "method": "verifyNoBusinessMutation",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:05:17 EET",
+      "durationMs": "1123"
+    },
+    {
+      "class": "com.erp.tests.ui.EquipmentTerminologyUiTest",
+      "method": "uiTestTeardown",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:05:18 EET",
+      "durationMs": "5"
+    },
+    {
+      "class": "com.erp.tests.ui.EquipmentTerminologyUiTest",
+      "method": "testTeardown",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:05:18 EET",
+      "durationMs": "0"
+    },
+    {
+      "class": "com.erp.tests.ui.EquipmentTerminologyUiTest",
+      "method": "testSetup",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:05:18 EET",
+      "durationMs": "105"
+    },
+    {
+      "class": "com.erp.tests.ui.EquipmentTerminologyUiTest",
+      "method": "authenticateInOwnedWorkspace",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:05:18 EET",
+      "durationMs": "24"
+    },
+    {
+      "class": "com.erp.tests.ui.EquipmentTerminologyUiTest",
+      "method": "verifyNoBusinessMutation",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:05:21 EET",
+      "durationMs": "885"
+    },
+    {
+      "class": "com.erp.tests.ui.EquipmentTerminologyUiTest",
+      "method": "uiTestTeardown",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:05:22 EET",
+      "durationMs": "15"
+    },
+    {
+      "class": "com.erp.tests.ui.EquipmentTerminologyUiTest",
+      "method": "testSetup",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:05:22 EET",
+      "durationMs": "102"
+    },
+    {
+      "class": "com.erp.tests.ui.EquipmentTerminologyUiTest",
+      "method": "testTeardown",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:05:22 EET",
+      "durationMs": "0"
+    },
+    {
+      "class": "com.erp.tests.ui.EquipmentTerminologyUiTest",
+      "method": "authenticateInOwnedWorkspace",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:05:22 EET",
+      "durationMs": "17"
+    },
+    {
+      "class": "com.erp.tests.ui.EquipmentTerminologyUiTest",
+      "method": "verifyNoBusinessMutation",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:05:24 EET",
+      "durationMs": "978"
+    },
+    {
+      "class": "com.erp.tests.ui.EquipmentTerminologyUiTest",
+      "method": "uiTestTeardown",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:05:25 EET",
+      "durationMs": "10"
+    },
+    {
+      "class": "com.erp.tests.ui.EquipmentTerminologyUiTest",
+      "method": "testTeardown",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:05:25 EET",
+      "durationMs": "1"
+    },
+    {
+      "class": "com.erp.tests.ui.EquipmentTerminologyUiTest",
+      "method": "testSetup",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:05:25 EET",
+      "durationMs": "135"
+    },
+    {
+      "class": "com.erp.tests.ui.EquipmentTerminologyUiTest",
+      "method": "authenticateInOwnedWorkspace",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:05:26 EET",
+      "durationMs": "22"
+    },
+    {
+      "class": "com.erp.tests.ui.EquipmentTerminologyUiTest",
+      "method": "verifyNoBusinessMutation",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:05:28 EET",
+      "durationMs": "958"
+    },
+    {
+      "class": "com.erp.tests.ui.EquipmentTerminologyUiTest",
+      "method": "uiTestTeardown",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:05:29 EET",
+      "durationMs": "13"
+    },
+    {
+      "class": "com.erp.tests.ui.EquipmentTerminologyUiTest",
+      "method": "testTeardown",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:05:29 EET",
+      "durationMs": "0"
+    },
+    {
+      "class": "com.erp.tests.ui.EquipmentTerminologyUiTest",
+      "method": "cleanupOwnedWorkspace",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:05:29 EET",
+      "durationMs": "13433"
+    },
+    {
+      "class": "com.erp.tests.ui.EquipmentTerminologyUiTest",
+      "method": "classTeardown",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:05:42 EET",
+      "durationMs": "8"
+    },
+    {
+      "class": "com.erp.tests.ui.EquipmentTerminologyUiTest",
+      "method": "globalTeardown",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:06:25 EET",
+      "durationMs": "2316"
+    }
+  ]
+}

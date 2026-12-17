@@ -25,14 +25,15 @@ public class EquipmentCreateContractTest {
     @DataProvider
     public Object[][] kitSpecifications() {
         return new Object[][] {
-                {"[]"},
-                {"[{\"id\":31,\"version\":2,\"equipmentModelId\":41,\"stats\":null}]"}
+                {""},
+                {",\"kitSpecifications\":[]"},
+                {",\"kitSpecifications\":[{\"id\":31,\"version\":2,\"equipmentModelId\":41,\"stats\":null}]"}
         };
     }
 
     @Test(dataProvider = "kitSpecifications")
     public void groupFixtureReadsUnitsFromTheCreationEnvelope(String kits) {
-        var response = response("{\"equipments\":" + UNITS + ",\"kitSpecifications\":" + kits + "}");
+        var response = response("{\"equipments\":" + UNITS + kits + "}");
         var created = fixture(response).createEquipmentGroup(UserRole.ADMIN, 1L, 2L,
                 "group", List.of("INV-1", "INV-2"));
 
@@ -42,7 +43,7 @@ public class EquipmentCreateContractTest {
 
     @Test
     public void singleFixtureReadsTheCreatedUnit() {
-        var response = response("{\"equipments\":[{\"id\":11,\"name\":\"unit\"}],\"kitSpecifications\":[]}");
+        var response = response("{\"equipments\":[{\"id\":11,\"name\":\"unit\"}]}");
         var created = fixture(response).createEquipmentOnStorage(UserRole.ADMIN, 1L, 2L);
         assertThat(created.getId()).isEqualTo(11L);
         assertThat(created.getName()).isEqualTo("unit");
@@ -79,7 +80,6 @@ public class EquipmentCreateContractTest {
                 {"{\"equipments\":[],\"kitSpecifications\":[]}"},
                 {"{\"equipments\":null,\"kitSpecifications\":[]}"},
                 {"{\"equipments\":[{}],\"kitSpecifications\":[]}"},
-                {"{\"equipments\":" + UNITS + "}"},
                 {"{\"equipments\":" + UNITS + ",\"kitSpecifications\":null}"},
                 {"{\"equipments\":" + UNITS + ",\"kitSpecifications\":{}}"},
                 {"{\"equipments\":" + UNITS + ",\"kitSpecifications\":[{\"id\":31}]}"}

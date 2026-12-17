@@ -1,0 +1,120 @@
+{
+  "endpoint": "http://tcm.local",
+  "run": {
+    "id": 486,
+    "name": "AUTO Історія операцій точки — dev — fp-history-dev-20261207-r2",
+    "status": "COMPLETED",
+    "environment": "dev",
+    "version": null,
+    "assignee": "autotest",
+    "testPlanId": 110,
+    "testPlanName": "AUTO TP REQ-FLY-POINT-HISTORY",
+    "startedAt": "2026-12-07T07:57:13.492732",
+    "completedAt": "2026-12-07T07:57:13.773842",
+    "createdAt": "2026-12-07T07:57:13.492872",
+    "items": [
+      {
+        "id": 21025,
+        "testId": "TC-FP-HIST-API-001",
+        "title": "Надходження, видача, надзвичайна подія та інвентаризація в історії точки",
+        "status": "FAIL",
+        "actualResult": "Multiple Failures (1 failure)\n-- failure 1 --\n[List check single element] (1 failure)\n-- failure 1 --\n[Залишок після операції 32197] \nExpecting actual not to be null\nat FlyPointOperationHistoryApiTest.assertMovement(FlyPointOperationHistoryApiTest.java:279)",
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-FP-HIST-API-001",
+        "executedAt": "2026-12-07T09:51:37"
+      },
+      {
+        "id": 21026,
+        "testId": "TC-FP-HIST-API-002",
+        "title": "Надходження заднім числом перераховує наступні залишки",
+        "status": "FAIL",
+        "actualResult": "Multiple Failures (2 failures)\n-- failure 1 --\nexpected: 22\n but was: 17.00000\nat FlyPointOperationHistoryApiTest.assertOperationSequence(FlyPointOperationHistoryApiTest.java:287)\n-- failure 2 --\nexpected: 22\n but was: 17.00000\nat FlyPointOperationHistoryApiTest.assertOperationSequence(FlyPointOperationHistoryApiTest.java:287)",
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-FP-HIST-API-002",
+        "executedAt": "2026-12-07T09:51:23"
+      },
+      {
+        "id": 21027,
+        "testId": "TC-FP-HIST-API-003",
+        "title": "Відбір ресурсу, контрагента, періоду, категорії, постачальника й типу",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-FP-HIST-API-003",
+        "executedAt": "2026-12-07T09:51:31"
+      },
+      {
+        "id": 21028,
+        "testId": "TC-FP-HIST-API-004",
+        "title": "Паралельні отримання зі спільним ресурсом і різними датами",
+        "status": "FAIL",
+        "actualResult": "Multiple Failures (1 failure)\n-- failure 1 --\n[Залишок після операції 32200] \nexpected: 3\n but was: 13.00000\nat FlyPointOperationHistoryApiTest.assertMovement(FlyPointOperationHistoryApiTest.java:279)",
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-FP-HIST-API-004",
+        "executedAt": "2026-12-07T09:51:43"
+      },
+      {
+        "id": 21029,
+        "testId": "TC-FP-HIST-UI-002",
+        "title": "Колонки операцій і сортування за операцією",
+        "status": "FAIL",
+        "actualResult": "Multiple Failures (2 failures)\n-- failure 1 --\n[Колонки операцій] \nExpecting actual:\n  []\nto contain exactly (and in same order):\n  [\"Дата операції\",\n    \"Ресурс\",\n    \"Операція\",\n    \"Кількість по операції\",\n    \"Залишок після операції\"]\nbut could not find the following elements:\n  [\"Дата операції\",\n    \"Ресурс\",\n    \"Операція\",\n    \"Кількість по операції\",\n    \"Залишок після операції\"]\nat FlyPointsUiTest.lambda$operationHistoryTableExposesRequestedColumnsFiltersAndSort$0(FlyPointsUiTest.java:297)\n-- failure 2 --\n[Доступне UI-сортування за операцією] \nexpected: 1\n but was: 0\nat FlyPointsUiTest.lambda$operationHistoryTableExposesRequestedColumnsFiltersAndSort$0(FlyPointsUiTest.java:300)",
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-FP-HIST-UI-002",
+        "executedAt": "2026-12-07T09:52:12"
+      },
+      {
+        "id": 21030,
+        "testId": "TC-FP-HIST-UI-003",
+        "title": "Знаки, кольори, сортування, фільтри й залишок у UI",
+        "status": "FAIL",
+        "actualResult": "Error {\n  message='Timeout 30000ms exceeded.\n  name='TimeoutError\n  stack='TimeoutError: Timeout 30000ms exceeded.\n    at ProgressController.run (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-9935783525424266732\\package\\lib\\server\\progress.js:75:26)\n    at Frame.click (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-9935783525424266732\\package\\lib\\server\\frames.js:1021:23)\n    at FrameDispatcher.click (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-9935783525424266732\\package\\lib\\server\\dispatchers\\frameDispatcher.js:159:30)\n    at FrameDispatcher._handleCommand (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-9935783525424266732\\package\\lib\\server\\dispatchers\\dispatcher.js:94:40)\n    at DispatcherConnection.dispatch (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-9935783525424266732\\package\\lib\\server\\dispatchers\\dispatcher.js:361:39)\n}\nCall log:\n-   - waiting for getByRole(AriaRole.COLUMNHEADER).filter(new Locator.FilterOptions().setHasText(\"Ресурс\")).getByRole(AriaRole.BUTTON)",
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-FP-HIST-UI-003",
+        "executedAt": "2026-12-07T09:52:17"
+      }
+    ]
+  },
+  "importResponse": {
+    "runId": 486,
+    "matched": 6,
+    "created": 6,
+    "updated": 0,
+    "skippedManual": 0,
+    "skippedOutOfScope": 0,
+    "unmatched": [],
+    "outOfScope": []
+  },
+  "caseStatuses": [
+    {
+      "testId": "TC-FP-HIST-API-002",
+      "executionStatus": "FAIL"
+    },
+    {
+      "testId": "TC-FP-HIST-API-003",
+      "executionStatus": "PASS"
+    },
+    {
+      "testId": "TC-FP-HIST-API-001",
+      "executionStatus": "FAIL"
+    },
+    {
+      "testId": "TC-FP-HIST-API-004",
+      "executionStatus": "FAIL"
+    },
+    {
+      "testId": "TC-FP-HIST-UI-002",
+      "executionStatus": "FAIL"
+    },
+    {
+      "testId": "TC-FP-HIST-UI-003",
+      "executionStatus": "FAIL"
+    }
+  ]
+}

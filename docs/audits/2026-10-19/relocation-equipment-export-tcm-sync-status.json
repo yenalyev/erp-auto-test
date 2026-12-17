@@ -1,0 +1,42 @@
+{
+  "production": {
+    "verified": true,
+    "runId": 134,
+    "environment": "dev",
+    "cases": [
+      "TC-REL-FLT-API-005",
+      "TC-REL-FLT-UI-003"
+    ],
+    "executionStatus": "PASS",
+    "details": "relocation-equipment-export-tcm-prod-sync.json"
+  },
+  "development": {
+    "baseUrl": "http://localhost:18100",
+    "available": true,
+    "verified": true,
+    "status": "COMPLETED",
+    "writesExecuted": true,
+    "featureId": "REQ-REL-FILTERS",
+    "featureDbId": 162,
+    "criteria": [
+      "AC-01"
+    ],
+    "created": [
+      "REQ-REL-FILTERS",
+      "REQ-REL-FILTERS/AC-01",
+      "TC-REL-FLT-API-005",
+      "TC-REL-FLT-UI-003"
+    ],
+    "runId": 205,
+    "environment": "dev",
+    "executionStatus": "PASS",
+    "caseStatuses": {
+      "TC-REL-FLT-API-005": "PASS",
+      "TC-REL-FLT-UI-003": "PASS"
+    },
+    "details": "relocation-equipment-export-tcm-dev-sync.json",
+    "importEndpoint": "/api/autotest/runs",
+    "remoteRunId": "rel-equipment-export-dev-20261019-141115",
+    "explicitCreationApprovalReceived": true
+  }
+}

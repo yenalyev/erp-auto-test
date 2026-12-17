@@ -1,0 +1,324 @@
+{
+  "identity" : [ {
+    "database" : "cukerochka",
+    "read_only" : "on",
+    "timezone" : "Europe/Kiev",
+    "captured_at" : "2026-10-27 14:47:02.23688+02"
+  } ],
+  "columns" : [ {
+    "table_schema" : "faita",
+    "table_name" : "ammo_agg_v3",
+    "column_name" : "event_id",
+    "data_type" : "bigint"
+  }, {
+    "table_schema" : "faita",
+    "table_name" : "ammo_agg_v3",
+    "column_name" : "event_date_time",
+    "data_type" : "timestamp without time zone"
+  }, {
+    "table_schema" : "faita",
+    "table_name" : "ammo_agg_v3",
+    "column_name" : "modified_at",
+    "data_type" : "timestamp without time zone"
+  }, {
+    "table_schema" : "faita",
+    "table_name" : "ammo_agg_v3",
+    "column_name" : "unit_name",
+    "data_type" : "text"
+  }, {
+    "table_schema" : "faita",
+    "table_name" : "ammo_agg_v3",
+    "column_name" : "struct_unit_name",
+    "data_type" : "text"
+  }, {
+    "table_schema" : "faita",
+    "table_name" : "ammo_agg_v3",
+    "column_name" : "call_sign",
+    "data_type" : "text"
+  }, {
+    "table_schema" : "faita",
+    "table_name" : "ammo_agg_v3",
+    "column_name" : "team_name",
+    "data_type" : "text"
+  }, {
+    "table_schema" : "faita",
+    "table_name" : "ammo_agg_v3",
+    "column_name" : "team_id",
+    "data_type" : "integer"
+  }, {
+    "table_schema" : "faita",
+    "table_name" : "ammo_agg_v3",
+    "column_name" : "spotter_team_id",
+    "data_type" : "ARRAY"
+  }, {
+    "table_schema" : "faita",
+    "table_name" : "ammo_agg_v3",
+    "column_name" : "equipment_type_name",
+    "data_type" : "text"
+  }, {
+    "table_schema" : "faita",
+    "table_name" : "ammo_agg_v3",
+    "column_name" : "equipment_id",
+    "data_type" : "integer"
+  }, {
+    "table_schema" : "faita",
+    "table_name" : "ammo_agg_v3",
+    "column_name" : "ammo_name",
+    "data_type" : "text"
+  }, {
+    "table_schema" : "faita",
+    "table_name" : "ammo_agg_v3",
+    "column_name" : "ammo_qty",
+    "data_type" : "integer"
+  }, {
+    "table_schema" : "faita",
+    "table_name" : "ammo_agg_v3",
+    "column_name" : "ammo_type",
+    "data_type" : "text"
+  }, {
+    "table_schema" : "faita",
+    "table_name" : "ammo_agg_v3",
+    "column_name" : "ammo_id",
+    "data_type" : "integer"
+  }, {
+    "table_schema" : "faita",
+    "table_name" : "ammo_agg_v3",
+    "column_name" : "event_result_name",
+    "data_type" : "text"
+  }, {
+    "table_schema" : "faita",
+    "table_name" : "ammo_agg_v3",
+    "column_name" : "qty_200",
+    "data_type" : "integer"
+  }, {
+    "table_schema" : "faita",
+    "table_name" : "ammo_agg_v3",
+    "column_name" : "qty_300",
+    "data_type" : "integer"
+  }, {
+    "table_schema" : "faita",
+    "table_name" : "ammo_agg_v3",
+    "column_name" : "target_class_v2_name",
+    "data_type" : "text"
+  }, {
+    "table_schema" : "faita",
+    "table_name" : "ammo_agg_v3",
+    "column_name" : "target_class_v2_id",
+    "data_type" : "integer"
+  }, {
+    "table_schema" : "faita",
+    "table_name" : "ammo_agg_v3",
+    "column_name" : "initiator_name",
+    "data_type" : "text"
+  }, {
+    "table_schema" : "faita",
+    "table_name" : "ammo_agg_v3",
+    "column_name" : "initiator_id",
+    "data_type" : "integer"
+  }, {
+    "table_schema" : "faita",
+    "table_name" : "ammo_agg_v3",
+    "column_name" : "zone_name",
+    "data_type" : "text"
+  }, {
+    "table_schema" : "faita",
+    "table_name" : "ammo_agg_v3",
+    "column_name" : "mission_id",
+    "data_type" : "integer"
+  }, {
+    "table_schema" : "faita",
+    "table_name" : "ammunition",
+    "column_name" : "ammunition_id",
+    "data_type" : "integer"
+  }, {
+    "table_schema" : "faita",
+    "table_name" : "ammunition",
+    "column_name" : "ammunition_name",
+    "data_type" : "text"
+  }, {
+    "table_schema" : "faita",
+    "table_name" : "ammunition",
+    "column_name" : "effect",
+    "data_type" : "text"
+  }, {
+    "table_schema" : "faita",
+    "table_name" : "ammunition",
+    "column_name" : "unit_id",
+    "data_type" : "integer"
+  }, {
+    "table_schema" : "faita",
+    "table_name" : "ammunition",
+    "column_name" : "manufacturer_name",
+    "data_type" : "text"
+  }, {
+    "table_schema" : "faita",
+    "table_name" : "ammunition",
+    "column_name" : "created_at",
+    "data_type" : "timestamp without time zone"
+  }, {
+    "table_schema" : "faita",
+    "table_name" : "ammunition",
+    "column_name" : "modified_at",
+    "data_type" : "timestamp without time zone"
+  }, {
+    "table_schema" : "faita",
+    "table_name" : "resource_alias_with_ammo",
+    "column_name" : "id",
+    "data_type" : "bigint"
+  }, {
+    "table_schema" : "faita",
+    "table_name" : "resource_alias_with_ammo",
+    "column_name" : "name",
+    "data_type" : "text"
+  }, {
+    "table_schema" : "faita",
+    "table_name" : "resource_alias_with_ammo",
+    "column_name" : "resource_id",
+    "data_type" : "bigint"
+  }, {
+    "table_schema" : "faita",
+    "table_name" : "resource_alias_with_ammo",
+    "column_name" : "ammunition_id",
+    "data_type" : "bigint"
+  }, {
+    "table_schema" : "faita",
+    "table_name" : "resource_alias_with_ammo",
+    "column_name" : "multiplier",
+    "data_type" : "numeric"
+  }, {
+    "table_schema" : "faita",
+    "table_name" : "resource_alias_with_ammo",
+    "column_name" : "match_by_name",
+    "data_type" : "boolean"
+  }, {
+    "table_schema" : "faita",
+    "table_name" : "resource_alias_with_ammo",
+    "column_name" : "created_at",
+    "data_type" : "timestamp with time zone"
+  }, {
+    "table_schema" : "faita",
+    "table_name" : "resource_alias_with_ammo",
+    "column_name" : "updated_at",
+    "data_type" : "timestamp with time zone"
+  }, {
+    "table_schema" : "faita",
+    "table_name" : "resource_alias_with_ammo",
+    "column_name" : "created_by",
+    "data_type" : "text"
+  }, {
+    "table_schema" : "faita",
+    "table_name" : "resource_alias_with_ammo",
+    "column_name" : "updated_by",
+    "data_type" : "text"
+  }, {
+    "table_schema" : "faita",
+    "table_name" : "resource_alias_with_initiators",
+    "column_name" : "id",
+    "data_type" : "bigint"
+  }, {
+    "table_schema" : "faita",
+    "table_name" : "resource_alias_with_initiators",
+    "column_name" : "name",
+    "data_type" : "text"
+  }, {
+    "table_schema" : "faita",
+    "table_name" : "resource_alias_with_initiators",
+    "column_name" : "resource_id",
+    "data_type" : "bigint"
+  }, {
+    "table_schema" : "faita",
+    "table_name" : "resource_alias_with_initiators",
+    "column_name" : "initiator_id",
+    "data_type" : "bigint"
+  }, {
+    "table_schema" : "faita",
+    "table_name" : "resource_alias_with_initiators",
+    "column_name" : "created_at",
+    "data_type" : "timestamp with time zone"
+  }, {
+    "table_schema" : "faita",
+    "table_name" : "resource_alias_with_initiators",
+    "column_name" : "updated_at",
+    "data_type" : "timestamp with time zone"
+  }, {
+    "table_schema" : "faita",
+    "table_name" : "resource_alias_with_initiators",
+    "column_name" : "created_by",
+    "data_type" : "text"
+  }, {
+    "table_schema" : "faita",
+    "table_name" : "resource_alias_with_initiators",
+    "column_name" : "updated_by",
+    "data_type" : "text"
+  }, {
+    "table_schema" : "faita",
+    "table_name" : "storage_alias",
+    "column_name" : "id",
+    "data_type" : "bigint"
+  }, {
+    "table_schema" : "faita",
+    "table_name" : "storage_alias",
+    "column_name" : "faita_name",
+    "data_type" : "text"
+  }, {
+    "table_schema" : "faita",
+    "table_name" : "storage_alias",
+    "column_name" : "storage_id",
+    "data_type" : "bigint"
+  }, {
+    "table_schema" : "faita",
+    "table_name" : "storage_alias",
+    "column_name" : "commander_index",
+    "data_type" : "integer"
+  }, {
+    "table_schema" : "public",
+    "table_name" : "business_unit_filter",
+    "column_name" : "id",
+    "data_type" : "bigint"
+  }, {
+    "table_schema" : "public",
+    "table_name" : "business_unit_filter",
+    "column_name" : "name",
+    "data_type" : "text"
+  }, {
+    "table_schema" : "public",
+    "table_name" : "business_unit_filter",
+    "column_name" : "include_ids",
+    "data_type" : "text"
+  }, {
+    "table_schema" : "public",
+    "table_name" : "business_unit_filter",
+    "column_name" : "exclude_ids",
+    "data_type" : "text"
+  }, {
+    "table_schema" : "public",
+    "table_name" : "business_unit_filter",
+    "column_name" : "usage_type",
+    "data_type" : "text"
+  } ],
+  "viewDefinitions" : [ {
+    "schemaname" : "analytics",
+    "matviewname" : "vw_faita_by_day",
+    "definition" : " WITH root AS (\n         SELECT f.name,\n            (TRIM(BOTH FROM item.raw))::bigint AS id\n           FROM (business_unit_filter f\n             CROSS JOIN LATERAL unnest(string_to_array(f.include_ids, ','::text)) item(raw))\n          WHERE ((f.name = ANY (ARRAY['ПМ 414'::text, 'СБС без ПМ 414'::text])) AND (TRIM(BOTH FROM item.raw) ~ '^[0-9]+$'::text))\n        )\n SELECT usage.event_date AS date,\n    usage.batalion_id AS batalionid,\n    usage.storage_id AS storageid,\n        CASE\n            WHEN (EXISTS ( SELECT 1\n               FROM root\n              WHERE ((root.name = 'ПМ 414'::text) AND (root.id = usage.storage_id)))) THEN 'PM'::text\n            WHEN (EXISTS ( SELECT 1\n               FROM root\n              WHERE ((root.name = 'СБС без ПМ 414'::text) AND (root.id = storage.parent_id)))) THEN 'SBS'::text\n            ELSE 'OTHER'::text\n        END AS unitgroup,\n    resource.id AS resourceid,\n    max(resource.category_id) AS resourcecategoryid,\n    supplier.value AS supplier,\n    sum(usage.amount) AS amount\n   FROM (((( SELECT vw_ammo_usage.event_date,\n            vw_ammo_usage.batalion_id,\n            vw_ammo_usage.storage_id,\n            vw_ammo_usage.resource_id,\n            vw_ammo_usage.resource_amount AS amount\n           FROM faita.vw_ammo_usage\n          WHERE (vw_ammo_usage.resource_id IS NOT NULL)\n        UNION ALL\n         SELECT vw_ammo_usage.event_date,\n            vw_ammo_usage.batalion_id,\n            vw_ammo_usage.storage_id,\n            vw_ammo_usage.initiator_resource_id,\n            vw_ammo_usage.ammo_qty\n           FROM faita.vw_ammo_usage\n          WHERE (vw_ammo_usage.initiator_resource_id IS NOT NULL)) usage\n     JOIN resource ON ((resource.id = usage.resource_id)))\n     LEFT JOIN storage ON ((storage.id = usage.storage_id)))\n     LEFT JOIN resource_property supplier ON ((((supplier.name)::text = 'Постачальник'::text) AND (supplier.resource_id = resource.id))))\n  GROUP BY usage.event_date, usage.batalion_id, usage.storage_id, storage.parent_id, resource.id, supplier.value;"
+  }, {
+    "schemaname" : "faita",
+    "matviewname" : "vw_ammo_usage",
+    "definition" : " SELECT v.event_id,\n    COALESCE(p.part_no, 1) AS part_no,\n    v.event_date_time AS event_date_time_utc,\n    (((v.event_date_time AT TIME ZONE 'UTC'::text) AT TIME ZONE 'Europe/Kyiv'::text))::date AS event_date,\n    v.modified_at,\n    v.unit_name,\n    NULLIF(su.storage_id, 0) AS storage_id,\n    v.struct_unit_name,\n    NULLIF(sb.storage_id, 0) AS batalion_id,\n    v.call_sign,\n    v.team_name,\n    v.team_id,\n    v.spotter_team_id,\n    v.equipment_type_name,\n    v.equipment_id,\n    v.ammo_id,\n    v.ammo_type,\n    COALESCE(p.part_name, a.ammunition_name, v.ammo_name) AS ammo_name,\n    v.ammo_qty,\n    ((v.ammo_qty)::numeric * COALESCE(ra_id.multiplier, ra_name.multiplier, (1)::numeric)) AS resource_amount,\n    NULLIF(COALESCE(ra_id.resource_id, ra_name.resource_id), 0) AS resource_id,\n        CASE\n            WHEN ((p.part_no IS NULL) OR (p.part_no = 1)) THEN v.initiator_id\n            ELSE NULL::integer\n        END AS initiator_id,\n        CASE\n            WHEN ((p.part_no IS NULL) OR (p.part_no = 1)) THEN v.initiator_name\n            ELSE NULL::text\n        END AS initiator_name,\n    NULLIF(ri.resource_id, 0) AS initiator_resource_id,\n        CASE\n            WHEN ((p.part_no IS NULL) OR (p.part_no = 1)) THEN v.event_result_name\n            ELSE NULL::text\n        END AS event_result_name,\n        CASE\n            WHEN ((p.part_no IS NULL) OR (p.part_no = 1)) THEN v.qty_200\n            ELSE NULL::integer\n        END AS qty_200,\n        CASE\n            WHEN ((p.part_no IS NULL) OR (p.part_no = 1)) THEN v.qty_300\n            ELSE NULL::integer\n        END AS qty_300,\n    v.target_class_v2_id,\n    v.target_class_v2_name,\n    v.zone_name,\n    v.mission_id\n   FROM (((((((faita.ammo_agg_v3 v\n     LEFT JOIN faita.ammunition a ON ((a.ammunition_id = v.ammo_id)))\n     LEFT JOIN ( SELECT am.ammunition_id,\n            TRIM(BOTH FROM t.part) AS part_name,\n            (t.ord)::integer AS part_no\n           FROM (faita.ammunition am\n             CROSS JOIN LATERAL unnest(string_to_array(am.ammunition_name, '+'::text)) WITH ORDINALITY t(part, ord))\n          WHERE ((strpos(am.ammunition_name, '+'::text) > 0) AND (TRIM(BOTH FROM t.part) <> ''::text))) p ON ((p.ammunition_id = v.ammo_id)))\n     LEFT JOIN faita.resource_alias_with_ammo ra_id ON (((p.part_name IS NULL) AND (ra_id.ammunition_id = v.ammo_id))))\n     LEFT JOIN faita.resource_alias_with_ammo ra_name ON ((ra_name.match_by_name AND (lower(TRIM(BOTH FROM ra_name.name)) = lower(p.part_name)))))\n     LEFT JOIN faita.resource_alias_with_initiators ri ON ((((p.part_no IS NULL) OR (p.part_no = 1)) AND (ri.initiator_id = v.initiator_id))))\n     LEFT JOIN faita.storage_alias su ON ((su.faita_name = v.unit_name)))\n     LEFT JOIN faita.storage_alias sb ON ((sb.faita_name = v.struct_unit_name)));"
+  } ],
+  "filters" : [ {
+    "name" : "СБС без ПМ 414",
+    "include_ids" : "157",
+    "exclude_ids" : "156",
+    "usage_type" : "CHILDREN"
+  }, {
+    "name" : "ПМ 414",
+    "include_ids" : "156",
+    "exclude_ids" : "",
+    "usage_type" : "CHILDREN"
+  } ],
+  "sourceCounts" : [ {
+    "events" : 567867,
+    "first_event" : "2026-06-30 00:00:00",
+    "last_event" : "2026-10-01 23:59:00"
+  } ]
+}

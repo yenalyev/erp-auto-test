@@ -1,0 +1,680 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testng-results ignored="0" total="21" passed="17" failed="4" skipped="0">
+  <reporter-output>
+  </reporter-output>
+  <suite started-at="2026-12-16T14:24:36 EET" name="Fly Point Operation History" finished-at="2026-12-16T14:38:08 EET" duration-ms="811956">
+    <groups>
+    </groups>
+    <test started-at="2026-12-16T14:24:36 EET" name="Fly point history API" finished-at="2026-12-16T14:32:57 EET" duration-ms="500508">
+      <class name="com.erp.tests.functional.storage.FlyPointOperationHistoryApiTest">
+        <test-method is-config="true" signature="baseTestClassSetup()[pri:0, instance:com.erp.tests.functional.storage.FlyPointOperationHistoryApiTest@64b0d1fa]" started-at="2026-12-16T14:24:36 EET" name="baseTestClassSetup" finished-at="2026-12-16T14:24:49 EET" duration-ms="12709" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- baseTestClassSetup -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.storage.FlyPointOperationHistoryApiTest@64b0d1fa]" started-at="2026-12-16T14:24:49 EET" name="testSetup" finished-at="2026-12-16T14:24:49 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="attachedCrewWriteOffKeepsPointDailyFormulaAndHistoryComplete()[pri:0, instance:com.erp.tests.functional.storage.FlyPointOperationHistoryApiTest@64b0d1fa]" started-at="2026-12-16T14:24:49 EET" name="attachedCrewWriteOffKeepsPointDailyFormulaAndHistoryComplete" finished-at="2026-12-16T14:25:05 EET" duration-ms="15563" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- attachedCrewWriteOffKeepsPointDailyFormulaAndHistoryComplete -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.storage.FlyPointOperationHistoryApiTest@64b0d1fa]" started-at="2026-12-16T14:25:05 EET" name="testTeardown" finished-at="2026-12-16T14:25:05 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.storage.FlyPointOperationHistoryApiTest@64b0d1fa]" started-at="2026-12-16T14:25:05 EET" name="testSetup" finished-at="2026-12-16T14:25:05 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="backdatedIssueRecalculatesLaterBalancesAndPreservesRecipientStock()[pri:0, instance:com.erp.tests.functional.storage.FlyPointOperationHistoryApiTest@64b0d1fa]" started-at="2026-12-16T14:25:05 EET" name="backdatedIssueRecalculatesLaterBalancesAndPreservesRecipientStock" finished-at="2026-12-16T14:26:04 EET" duration-ms="59540" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- backdatedIssueRecalculatesLaterBalancesAndPreservesRecipientStock -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.storage.FlyPointOperationHistoryApiTest@64b0d1fa]" started-at="2026-12-16T14:26:04 EET" name="testTeardown" finished-at="2026-12-16T14:26:04 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.storage.FlyPointOperationHistoryApiTest@64b0d1fa]" started-at="2026-12-16T14:26:04 EET" name="testSetup" finished-at="2026-12-16T14:26:04 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="backdatedReceiptRecalculatesLaterBalancesInOperationDateOrder()[pri:0, instance:com.erp.tests.functional.storage.FlyPointOperationHistoryApiTest@64b0d1fa]" started-at="2026-12-16T14:26:04 EET" name="backdatedReceiptRecalculatesLaterBalancesInOperationDateOrder" finished-at="2026-12-16T14:27:02 EET" duration-ms="57769" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- backdatedReceiptRecalculatesLaterBalancesInOperationDateOrder -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.storage.FlyPointOperationHistoryApiTest@64b0d1fa]" started-at="2026-12-16T14:27:02 EET" name="testTeardown" finished-at="2026-12-16T14:27:02 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.storage.FlyPointOperationHistoryApiTest@64b0d1fa]" started-at="2026-12-16T14:27:02 EET" name="testSetup" finished-at="2026-12-16T14:27:02 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="completedFlightWriteOffAppearsExactlyOnceInPointHistory()[pri:0, instance:com.erp.tests.functional.storage.FlyPointOperationHistoryApiTest@64b0d1fa]" started-at="2026-12-16T14:27:02 EET" name="completedFlightWriteOffAppearsExactlyOnceInPointHistory" finished-at="2026-12-16T14:27:10 EET" duration-ms="7607" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- completedFlightWriteOffAppearsExactlyOnceInPointHistory -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.storage.FlyPointOperationHistoryApiTest@64b0d1fa]" started-at="2026-12-16T14:27:10 EET" name="testTeardown" finished-at="2026-12-16T14:27:10 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.storage.FlyPointOperationHistoryApiTest@64b0d1fa]" started-at="2026-12-16T14:27:10 EET" name="testSetup" finished-at="2026-12-16T14:27:10 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="conflictingIssuesCannotDoubleSpendStockOrDoubleRecordHistory()[pri:0, instance:com.erp.tests.functional.storage.FlyPointOperationHistoryApiTest@64b0d1fa]" started-at="2026-12-16T14:27:10 EET" name="conflictingIssuesCannotDoubleSpendStockOrDoubleRecordHistory" finished-at="2026-12-16T14:27:18 EET" duration-ms="8635" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- conflictingIssuesCannotDoubleSpendStockOrDoubleRecordHistory -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.storage.FlyPointOperationHistoryApiTest@64b0d1fa]" started-at="2026-12-16T14:27:18 EET" name="testTeardown" finished-at="2026-12-16T14:27:18 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.storage.FlyPointOperationHistoryApiTest@64b0d1fa]" started-at="2026-12-16T14:27:18 EET" name="testSetup" finished-at="2026-12-16T14:27:18 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="dailyBalancesFollowFormulaAndCarryForwardAfterBackdatedMovements()[pri:0, instance:com.erp.tests.functional.storage.FlyPointOperationHistoryApiTest@64b0d1fa]" started-at="2026-12-16T14:27:18 EET" name="dailyBalancesFollowFormulaAndCarryForwardAfterBackdatedMovements" finished-at="2026-12-16T14:28:04 EET" duration-ms="45461" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- dailyBalancesFollowFormulaAndCarryForwardAfterBackdatedMovements -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.storage.FlyPointOperationHistoryApiTest@64b0d1fa]" started-at="2026-12-16T14:28:04 EET" name="testTeardown" finished-at="2026-12-16T14:28:04 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.storage.FlyPointOperationHistoryApiTest@64b0d1fa]" started-at="2026-12-16T14:28:04 EET" name="testSetup" finished-at="2026-12-16T14:28:04 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="historyFiltersResourcePeriodCounterpartySupplierAndType()[pri:0, instance:com.erp.tests.functional.storage.FlyPointOperationHistoryApiTest@64b0d1fa]" started-at="2026-12-16T14:28:04 EET" name="historyFiltersResourcePeriodCounterpartySupplierAndType" finished-at="2026-12-16T14:28:11 EET" duration-ms="7316" status="FAIL">
+          <exception class="org.assertj.core.error.AssertJMultipleFailuresError">
+            <message>
+              <![CDATA[
+Multiple Failures (1 failure)
+-- failure 1 --
+Expecting actual:
+  [18463L, 18461L, 18462L, 18465L, 18467L, 18468L, 18464L]
+to contain exactly in any order:
+  [18467L, 18468L]
+but the following elements were unexpected:
+  [18463L, 18461L, 18462L, 18465L, 18464L]
+at FlyPointOperationHistoryApiTest.lambda$historyFiltersResourcePeriodCounterpartySupplierAndType$9(FlyPointOperationHistoryApiTest.java:470)]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[org.assertj.core.error.AssertJMultipleFailuresError: 
+Multiple Failures (1 failure)
+-- failure 1 --
+Expecting actual:
+  [18463L, 18461L, 18462L, 18465L, 18467L, 18468L, 18464L]
+to contain exactly in any order:
+  [18467L, 18468L]
+but the following elements were unexpected:
+  [18463L, 18461L, 18462L, 18465L, 18464L]
+at FlyPointOperationHistoryApiTest.lambda$historyFiltersResourcePeriodCounterpartySupplierAndType$9(FlyPointOperationHistoryApiTest.java:470)
+at com.erp.tests.functional.storage.FlyPointOperationHistoryApiTest.historyFiltersResourcePeriodCounterpartySupplierAndType(FlyPointOperationHistoryApiTest.java:451)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)
+at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:686)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
+at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
+at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:992)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)
+at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)
+at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+at org.testng.TestRunner.privateRun(TestRunner.java:739)
+at org.testng.TestRunner.run(TestRunner.java:614)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+at org.testng.TestNG.runSuites(TestNG.java:1112)
+at org.testng.TestNG.run(TestNG.java:1079)
+at org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:308)
+at org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:71)
+at org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:113)
+at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+]]>
+            </full-stacktrace>
+          </exception> <!-- org.assertj.core.error.AssertJMultipleFailuresError -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- historyFiltersResourcePeriodCounterpartySupplierAndType -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.storage.FlyPointOperationHistoryApiTest@64b0d1fa]" started-at="2026-12-16T14:28:11 EET" name="testTeardown" finished-at="2026-12-16T14:28:11 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.storage.FlyPointOperationHistoryApiTest@64b0d1fa]" started-at="2026-12-16T14:28:11 EET" name="testSetup" finished-at="2026-12-16T14:28:11 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="historyIncludesIncomingIssueIncidentAndInventoryAtSelectedPoint()[pri:0, instance:com.erp.tests.functional.storage.FlyPointOperationHistoryApiTest@64b0d1fa]" started-at="2026-12-16T14:28:11 EET" name="historyIncludesIncomingIssueIncidentAndInventoryAtSelectedPoint" finished-at="2026-12-16T14:28:19 EET" duration-ms="7681" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- historyIncludesIncomingIssueIncidentAndInventoryAtSelectedPoint -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.storage.FlyPointOperationHistoryApiTest@64b0d1fa]" started-at="2026-12-16T14:28:19 EET" name="testTeardown" finished-at="2026-12-16T14:28:19 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.storage.FlyPointOperationHistoryApiTest@64b0d1fa]" started-at="2026-12-16T14:28:19 EET" name="testSetup" finished-at="2026-12-16T14:28:19 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="incidentAtPointDebitsStockOnceAndCancellationRestoresHistory()[pri:0, instance:com.erp.tests.functional.storage.FlyPointOperationHistoryApiTest@64b0d1fa]" started-at="2026-12-16T14:28:19 EET" name="incidentAtPointDebitsStockOnceAndCancellationRestoresHistory" finished-at="2026-12-16T14:28:24 EET" duration-ms="5503" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- incidentAtPointDebitsStockOnceAndCancellationRestoresHistory -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.storage.FlyPointOperationHistoryApiTest@64b0d1fa]" started-at="2026-12-16T14:28:24 EET" name="testTeardown" finished-at="2026-12-16T14:28:24 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.storage.FlyPointOperationHistoryApiTest@64b0d1fa]" started-at="2026-12-16T14:28:24 EET" name="testSetup" finished-at="2026-12-16T14:28:24 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="keeperCanReadOwnedPointHistoryAndIsDeniedOnAnotherUnit()[pri:0, instance:com.erp.tests.functional.storage.FlyPointOperationHistoryApiTest@64b0d1fa]" started-at="2026-12-16T14:28:24 EET" name="keeperCanReadOwnedPointHistoryAndIsDeniedOnAnotherUnit" finished-at="2026-12-16T14:28:42 EET" duration-ms="17414" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- keeperCanReadOwnedPointHistoryAndIsDeniedOnAnotherUnit -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.storage.FlyPointOperationHistoryApiTest@64b0d1fa]" started-at="2026-12-16T14:28:42 EET" name="testTeardown" finished-at="2026-12-16T14:28:42 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.storage.FlyPointOperationHistoryApiTest@64b0d1fa]" started-at="2026-12-16T14:28:42 EET" name="testSetup" finished-at="2026-12-16T14:28:42 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="lowValueWriteOffAppearsOnceAndCancellationRestoresPointHistory()[pri:0, instance:com.erp.tests.functional.storage.FlyPointOperationHistoryApiTest@64b0d1fa]" started-at="2026-12-16T14:28:42 EET" name="lowValueWriteOffAppearsOnceAndCancellationRestoresPointHistory" finished-at="2026-12-16T14:28:48 EET" duration-ms="5910" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- lowValueWriteOffAppearsOnceAndCancellationRestoresPointHistory -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.storage.FlyPointOperationHistoryApiTest@64b0d1fa]" started-at="2026-12-16T14:28:48 EET" name="testTeardown" finished-at="2026-12-16T14:28:48 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.storage.FlyPointOperationHistoryApiTest@64b0d1fa]" started-at="2026-12-16T14:28:48 EET" name="testSetup" finished-at="2026-12-16T14:28:48 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="multipleEarliestDayMovementsKeepFullBalancesUnderCounterpartyAndPeriodFilters()[pri:0, instance:com.erp.tests.functional.storage.FlyPointOperationHistoryApiTest@64b0d1fa]" started-at="2026-12-16T14:28:48 EET" name="multipleEarliestDayMovementsKeepFullBalancesUnderCounterpartyAndPeriodFilters" finished-at="2026-12-16T14:29:04 EET" duration-ms="16426" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- multipleEarliestDayMovementsKeepFullBalancesUnderCounterpartyAndPeriodFilters -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.storage.FlyPointOperationHistoryApiTest@64b0d1fa]" started-at="2026-12-16T14:29:04 EET" name="testTeardown" finished-at="2026-12-16T14:29:04 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.storage.FlyPointOperationHistoryApiTest@64b0d1fa]" started-at="2026-12-16T14:29:04 EET" name="testSetup" finished-at="2026-12-16T14:29:04 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="openingSnapshotKeepsMultipleBackdatedMovementsAndFilteredBalancesConsistent()[pri:0, instance:com.erp.tests.functional.storage.FlyPointOperationHistoryApiTest@64b0d1fa]" started-at="2026-12-16T14:29:04 EET" name="openingSnapshotKeepsMultipleBackdatedMovementsAndFilteredBalancesConsistent" finished-at="2026-12-16T14:30:06 EET" duration-ms="61475" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- openingSnapshotKeepsMultipleBackdatedMovementsAndFilteredBalancesConsistent -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.storage.FlyPointOperationHistoryApiTest@64b0d1fa]" started-at="2026-12-16T14:30:06 EET" name="testTeardown" finished-at="2026-12-16T14:30:06 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.storage.FlyPointOperationHistoryApiTest@64b0d1fa]" started-at="2026-12-16T14:30:06 EET" name="testSetup" finished-at="2026-12-16T14:30:06 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="sequentialEarliestBackdatedReceiptMatchesDailyEndWithoutSnapshot()[pri:0, instance:com.erp.tests.functional.storage.FlyPointOperationHistoryApiTest@64b0d1fa]" started-at="2026-12-16T14:30:06 EET" name="sequentialEarliestBackdatedReceiptMatchesDailyEndWithoutSnapshot" finished-at="2026-12-16T14:31:05 EET" duration-ms="59337" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- sequentialEarliestBackdatedReceiptMatchesDailyEndWithoutSnapshot -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.storage.FlyPointOperationHistoryApiTest@64b0d1fa]" started-at="2026-12-16T14:31:05 EET" name="testTeardown" finished-at="2026-12-16T14:31:05 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.storage.FlyPointOperationHistoryApiTest@64b0d1fa]" started-at="2026-12-16T14:31:05 EET" name="testSetup" finished-at="2026-12-16T14:31:05 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="simultaneousReceiptsKeepOneHistoryRowPerMovementAndPreserveStock()[pri:0, instance:com.erp.tests.functional.storage.FlyPointOperationHistoryApiTest@64b0d1fa]" started-at="2026-12-16T14:31:05 EET" name="simultaneousReceiptsKeepOneHistoryRowPerMovementAndPreserveStock" finished-at="2026-12-16T14:32:03 EET" duration-ms="58426" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- simultaneousReceiptsKeepOneHistoryRowPerMovementAndPreserveStock -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.storage.FlyPointOperationHistoryApiTest@64b0d1fa]" started-at="2026-12-16T14:32:03 EET" name="testTeardown" finished-at="2026-12-16T14:32:03 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="cleanUpHistoryFixtures()[pri:0, instance:com.erp.tests.functional.storage.FlyPointOperationHistoryApiTest@64b0d1fa]" started-at="2026-12-16T14:32:03 EET" name="cleanUpHistoryFixtures" finished-at="2026-12-16T14:32:57 EET" duration-ms="53325" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanUpHistoryFixtures -->
+        <test-method is-config="true" signature="classTeardown()[pri:0, instance:com.erp.tests.functional.storage.FlyPointOperationHistoryApiTest@64b0d1fa]" started-at="2026-12-16T14:32:57 EET" name="classTeardown" finished-at="2026-12-16T14:32:57 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- classTeardown -->
+      </class> <!-- com.erp.tests.functional.storage.FlyPointOperationHistoryApiTest -->
+    </test> <!-- Fly point history API -->
+    <test started-at="2026-12-16T14:32:57 EET" name="Fly point history and stocks UI" finished-at="2026-12-16T14:38:08 EET" duration-ms="311388">
+      <class name="com.erp.tests.ui.FlyPointsUiTest">
+        <test-method is-config="true" signature="globalSetup()[pri:0, instance:com.erp.tests.ui.FlyPointsUiTest@2b44d6d0]" started-at="2026-12-16T14:24:30 EET" name="globalSetup" finished-at="2026-12-16T14:24:36 EET" duration-ms="6704" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- globalSetup -->
+        <test-method is-config="true" signature="baseTestClassSetup()[pri:0, instance:com.erp.tests.ui.FlyPointsUiTest@2b44d6d0]" started-at="2026-12-16T14:32:57 EET" name="baseTestClassSetup" finished-at="2026-12-16T14:33:11 EET" duration-ms="13730" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- baseTestClassSetup -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.FlyPointsUiTest@2b44d6d0]" started-at="2026-12-16T14:33:11 EET" name="testSetup" finished-at="2026-12-16T14:33:11 EET" duration-ms="124" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="operationHistoryTableExposesRequestedColumnsAndFilters()[pri:0, instance:com.erp.tests.ui.FlyPointsUiTest@2b44d6d0]" started-at="2026-12-16T14:33:11 EET" name="operationHistoryTableExposesRequestedColumnsAndFilters" finished-at="2026-12-16T14:33:17 EET" duration-ms="6825" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- operationHistoryTableExposesRequestedColumnsAndFilters -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.FlyPointsUiTest@2b44d6d0]" started-at="2026-12-16T14:33:18 EET" name="uiTestTeardown" finished-at="2026-12-16T14:33:18 EET" duration-ms="7" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.FlyPointsUiTest@2b44d6d0]" started-at="2026-12-16T14:33:18 EET" name="testTeardown" finished-at="2026-12-16T14:33:18 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.FlyPointsUiTest@2b44d6d0]" started-at="2026-12-16T14:33:18 EET" name="testSetup" finished-at="2026-12-16T14:33:18 EET" duration-ms="149" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="historyFiltersRealMovementsAndShowsSignedAmounts()[pri:0, instance:com.erp.tests.ui.FlyPointsUiTest@2b44d6d0]" started-at="2026-12-16T14:33:18 EET" name="historyFiltersRealMovementsAndShowsSignedAmounts" finished-at="2026-12-16T14:34:00 EET" duration-ms="41894" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- historyFiltersRealMovementsAndShowsSignedAmounts -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.FlyPointsUiTest@2b44d6d0]" started-at="2026-12-16T14:34:00 EET" name="uiTestTeardown" finished-at="2026-12-16T14:34:00 EET" duration-ms="7" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.FlyPointsUiTest@2b44d6d0]" started-at="2026-12-16T14:34:00 EET" name="testTeardown" finished-at="2026-12-16T14:34:00 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.FlyPointsUiTest@2b44d6d0]" started-at="2026-12-16T14:34:00 EET" name="testSetup" finished-at="2026-12-16T14:34:00 EET" duration-ms="166" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="dailySummaryMatchesExpandedMovementsAndCurrentStock()[pri:0, instance:com.erp.tests.ui.FlyPointsUiTest@2b44d6d0]" started-at="2026-12-16T14:34:00 EET" name="dailySummaryMatchesExpandedMovementsAndCurrentStock" finished-at="2026-12-16T14:35:14 EET" duration-ms="73795" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- dailySummaryMatchesExpandedMovementsAndCurrentStock -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.FlyPointsUiTest@2b44d6d0]" started-at="2026-12-16T14:35:14 EET" name="uiTestTeardown" finished-at="2026-12-16T14:35:14 EET" duration-ms="5" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.FlyPointsUiTest@2b44d6d0]" started-at="2026-12-16T14:35:14 EET" name="testTeardown" finished-at="2026-12-16T14:35:14 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.FlyPointsUiTest@2b44d6d0]" started-at="2026-12-16T14:35:14 EET" name="testSetup" finished-at="2026-12-16T14:35:14 EET" duration-ms="106" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="earliestBackdatedDetailsMatchDailyEndsAndStayCorrectUnderUiFilters()[pri:0, instance:com.erp.tests.ui.FlyPointsUiTest@2b44d6d0]" started-at="2026-12-16T14:35:14 EET" name="earliestBackdatedDetailsMatchDailyEndsAndStayCorrectUnderUiFilters" finished-at="2026-12-16T14:36:33 EET" duration-ms="79415" status="FAIL">
+          <exception class="com.microsoft.playwright.TimeoutError">
+            <message>
+              <![CDATA[Error {
+  message='Timeout 30000ms exceeded.
+  name='TimeoutError
+  stack='TimeoutError: Timeout 30000ms exceeded.
+    at ProgressController.run (C:\Users\gigam\AppData\Local\Temp\playwright-java-15388942042358550738\package\lib\server\progress.js:75:26)
+    at Frame.waitForSelector (C:\Users\gigam\AppData\Local\Temp\playwright-java-15388942042358550738\package\lib\server\frames.js:628:23)
+    at FrameDispatcher.waitForSelector (C:\Users\gigam\AppData\Local\Temp\playwright-java-15388942042358550738\package\lib\server\dispatchers\frameDispatcher.js:107:103)
+    at FrameDispatcher._handleCommand (C:\Users\gigam\AppData\Local\Temp\playwright-java-15388942042358550738\package\lib\server\dispatchers\dispatcher.js:94:40)
+    at DispatcherConnection.dispatch (C:\Users\gigam\AppData\Local\Temp\playwright-java-15388942042358550738\package\lib\server\dispatchers\dispatcher.js:361:39)
+}
+Call log:
+-   - waiting for getByRole(AriaRole.HEADING, new Page.GetByRoleOptions().setName("Точки вильоту")).first() to be visible
+-     - waiting for" https://dev.cukerochka.sbs/server/login?redirect=%2Ffly-points" navigation to finish...
+-     - navigated to "https://auth.dev.faita.army/realms/cukerochka/protocol/openid-connect/auth?response_type=code&client_id=cukerochka-backend&scope=openid%20profile&state=GURRdwMnu_ubMNzQYt0eZ2BTICKD-6aKR7VsIZmaDz8%3D&…"
+]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[com.microsoft.playwright.TimeoutError: Error {
+  message='Timeout 30000ms exceeded.
+  name='TimeoutError
+  stack='TimeoutError: Timeout 30000ms exceeded.
+    at ProgressController.run (C:\Users\gigam\AppData\Local\Temp\playwright-java-15388942042358550738\package\lib\server\progress.js:75:26)
+    at Frame.waitForSelector (C:\Users\gigam\AppData\Local\Temp\playwright-java-15388942042358550738\package\lib\server\frames.js:628:23)
+    at FrameDispatcher.waitForSelector (C:\Users\gigam\AppData\Local\Temp\playwright-java-15388942042358550738\package\lib\server\dispatchers\frameDispatcher.js:107:103)
+    at FrameDispatcher._handleCommand (C:\Users\gigam\AppData\Local\Temp\playwright-java-15388942042358550738\package\lib\server\dispatchers\dispatcher.js:94:40)
+    at DispatcherConnection.dispatch (C:\Users\gigam\AppData\Local\Temp\playwright-java-15388942042358550738\package\lib\server\dispatchers\dispatcher.js:361:39)
+}
+Call log:
+-   - waiting for getByRole(AriaRole.HEADING, new Page.GetByRoleOptions().setName("Точки вильоту")).first() to be visible
+-     - waiting for" https://dev.cukerochka.sbs/server/login?redirect=%2Ffly-points" navigation to finish...
+-     - navigated to "https://auth.dev.faita.army/realms/cukerochka/protocol/openid-connect/auth?response_type=code&client_id=cukerochka-backend&scope=openid%20profile&state=GURRdwMnu_ubMNzQYt0eZ2BTICKD-6aKR7VsIZmaDz8%3D&…"
+
+at com.microsoft.playwright.impl.WaitableResult.get(WaitableResult.java:52)
+at com.microsoft.playwright.impl.ChannelOwner.runUntil(ChannelOwner.java:132)
+at com.microsoft.playwright.impl.Connection.sendMessage(Connection.java:130)
+at com.microsoft.playwright.impl.ChannelOwner.sendMessage(ChannelOwner.java:118)
+at com.microsoft.playwright.impl.FrameImpl.waitForSelectorImpl(FrameImpl.java:1060)
+at com.microsoft.playwright.impl.LocatorImpl.lambda$waitForImpl$8(LocatorImpl.java:634)
+at com.microsoft.playwright.impl.LoggingSupport.withLogging(LoggingSupport.java:47)
+at com.microsoft.playwright.impl.ChannelOwner.withLogging(ChannelOwner.java:97)
+at com.microsoft.playwright.impl.LocatorImpl.waitForImpl(LocatorImpl.java:634)
+at com.microsoft.playwright.impl.LocatorImpl.waitFor(LocatorImpl.java:630)
+at com.erp.pages.FlyPointsPage.waitForLoaded(FlyPointsPage.java:54)
+at com.erp.pages.FlyPointsPage.open(FlyPointsPage.java:46)
+at com.erp.tests.ui.FlyPointsUiTest.earliestBackdatedDetailsMatchDailyEndsAndStayCorrectUnderUiFilters(FlyPointsUiTest.java:496)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)
+at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:686)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
+at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
+at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:992)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)
+at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)
+at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+at org.testng.TestRunner.privateRun(TestRunner.java:739)
+at org.testng.TestRunner.run(TestRunner.java:614)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+at org.testng.TestNG.runSuites(TestNG.java:1112)
+at org.testng.TestNG.run(TestNG.java:1079)
+at org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:308)
+at org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:71)
+at org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:113)
+at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+Caused by: com.microsoft.playwright.TimeoutError: Error {
+  message='Timeout 30000ms exceeded.
+  name='TimeoutError
+  stack='TimeoutError: Timeout 30000ms exceeded.
+    at ProgressController.run (C:\Users\gigam\AppData\Local\Temp\playwright-java-15388942042358550738\package\lib\server\progress.js:75:26)
+    at Frame.waitForSelector (C:\Users\gigam\AppData\Local\Temp\playwright-java-15388942042358550738\package\lib\server\frames.js:628:23)
+    at FrameDispatcher.waitForSelector (C:\Users\gigam\AppData\Local\Temp\playwright-java-15388942042358550738\package\lib\server\dispatchers\frameDispatcher.js:107:103)
+    at FrameDispatcher._handleCommand (C:\Users\gigam\AppData\Local\Temp\playwright-java-15388942042358550738\package\lib\server\dispatchers\dispatcher.js:94:40)
+    at DispatcherConnection.dispatch (C:\Users\gigam\AppData\Local\Temp\playwright-java-15388942042358550738\package\lib\server\dispatchers\dispatcher.js:361:39)
+}
+Call log:
+-   - waiting for getByRole(AriaRole.HEADING, new Page.GetByRoleOptions().setName("Точки вильоту")).first() to be visible
+-     - waiting for" https://dev.cukerochka.sbs/server/login?redirect=%2Ffly-points" navigation to finish...
+-     - navigated to "https://auth.dev.faita.army/realms/cukerochka/protocol/openid-connect/auth?response_type=code&client_id=cukerochka-backend&scope=openid%20profile&state=GURRdwMnu_ubMNzQYt0eZ2BTICKD-6aKR7VsIZmaDz8%3D&…"
+
+at com.microsoft.playwright.impl.Connection.dispatch(Connection.java:254)
+at com.microsoft.playwright.impl.Connection.processOneMessage(Connection.java:211)
+at com.microsoft.playwright.impl.ChannelOwner.runUntil(ChannelOwner.java:130)
+... 41 more
+]]>
+            </full-stacktrace>
+          </exception> <!-- com.microsoft.playwright.TimeoutError -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- earliestBackdatedDetailsMatchDailyEndsAndStayCorrectUnderUiFilters -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.FlyPointsUiTest@2b44d6d0]" started-at="2026-12-16T14:36:34 EET" name="uiTestTeardown" finished-at="2026-12-16T14:36:34 EET" duration-ms="4" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.FlyPointsUiTest@2b44d6d0]" started-at="2026-12-16T14:36:34 EET" name="testTeardown" finished-at="2026-12-16T14:36:34 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.FlyPointsUiTest@2b44d6d0]" started-at="2026-12-16T14:36:34 EET" name="testSetup" finished-at="2026-12-16T14:36:34 EET" duration-ms="91" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="pointCardOpensDetailWithStocksAsDefaultTab()[pri:50, instance:com.erp.tests.ui.FlyPointsUiTest@2b44d6d0]" started-at="2026-12-16T14:36:34 EET" name="pointCardOpensDetailWithStocksAsDefaultTab" finished-at="2026-12-16T14:37:04 EET" duration-ms="30463" status="FAIL">
+          <exception class="com.microsoft.playwright.TimeoutError">
+            <message>
+              <![CDATA[Error {
+  message='Timeout 30000ms exceeded.
+  name='TimeoutError
+  stack='TimeoutError: Timeout 30000ms exceeded.
+    at ProgressController.run (C:\Users\gigam\AppData\Local\Temp\playwright-java-15388942042358550738\package\lib\server\progress.js:75:26)
+    at Frame.waitForSelector (C:\Users\gigam\AppData\Local\Temp\playwright-java-15388942042358550738\package\lib\server\frames.js:628:23)
+    at FrameDispatcher.waitForSelector (C:\Users\gigam\AppData\Local\Temp\playwright-java-15388942042358550738\package\lib\server\dispatchers\frameDispatcher.js:107:103)
+    at FrameDispatcher._handleCommand (C:\Users\gigam\AppData\Local\Temp\playwright-java-15388942042358550738\package\lib\server\dispatchers\dispatcher.js:94:40)
+    at DispatcherConnection.dispatch (C:\Users\gigam\AppData\Local\Temp\playwright-java-15388942042358550738\package\lib\server\dispatchers\dispatcher.js:361:39)
+}
+Call log:
+-   - waiting for getByRole(AriaRole.HEADING, new Page.GetByRoleOptions().setName("Точки вильоту")).first() to be visible
+-     - waiting for" https://dev.cukerochka.sbs/server/login?redirect=%2Ffly-points" navigation to finish...
+-     - navigated to "https://auth.dev.faita.army/realms/cukerochka/protocol/openid-connect/auth?response_type=code&client_id=cukerochka-backend&scope=openid%20profile&state=7DiVSZSsnwHNg-9smSfeq9WYRnVrM5VO1j2-jX3w5GQ%3D&…"
+]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[com.microsoft.playwright.TimeoutError: Error {
+  message='Timeout 30000ms exceeded.
+  name='TimeoutError
+  stack='TimeoutError: Timeout 30000ms exceeded.
+    at ProgressController.run (C:\Users\gigam\AppData\Local\Temp\playwright-java-15388942042358550738\package\lib\server\progress.js:75:26)
+    at Frame.waitForSelector (C:\Users\gigam\AppData\Local\Temp\playwright-java-15388942042358550738\package\lib\server\frames.js:628:23)
+    at FrameDispatcher.waitForSelector (C:\Users\gigam\AppData\Local\Temp\playwright-java-15388942042358550738\package\lib\server\dispatchers\frameDispatcher.js:107:103)
+    at FrameDispatcher._handleCommand (C:\Users\gigam\AppData\Local\Temp\playwright-java-15388942042358550738\package\lib\server\dispatchers\dispatcher.js:94:40)
+    at DispatcherConnection.dispatch (C:\Users\gigam\AppData\Local\Temp\playwright-java-15388942042358550738\package\lib\server\dispatchers\dispatcher.js:361:39)
+}
+Call log:
+-   - waiting for getByRole(AriaRole.HEADING, new Page.GetByRoleOptions().setName("Точки вильоту")).first() to be visible
+-     - waiting for" https://dev.cukerochka.sbs/server/login?redirect=%2Ffly-points" navigation to finish...
+-     - navigated to "https://auth.dev.faita.army/realms/cukerochka/protocol/openid-connect/auth?response_type=code&client_id=cukerochka-backend&scope=openid%20profile&state=7DiVSZSsnwHNg-9smSfeq9WYRnVrM5VO1j2-jX3w5GQ%3D&…"
+
+at com.microsoft.playwright.impl.WaitableResult.get(WaitableResult.java:52)
+at com.microsoft.playwright.impl.ChannelOwner.runUntil(ChannelOwner.java:132)
+at com.microsoft.playwright.impl.Connection.sendMessage(Connection.java:130)
+at com.microsoft.playwright.impl.ChannelOwner.sendMessage(ChannelOwner.java:118)
+at com.microsoft.playwright.impl.FrameImpl.waitForSelectorImpl(FrameImpl.java:1060)
+at com.microsoft.playwright.impl.LocatorImpl.lambda$waitForImpl$8(LocatorImpl.java:634)
+at com.microsoft.playwright.impl.LoggingSupport.withLogging(LoggingSupport.java:47)
+at com.microsoft.playwright.impl.ChannelOwner.withLogging(ChannelOwner.java:97)
+at com.microsoft.playwright.impl.LocatorImpl.waitForImpl(LocatorImpl.java:634)
+at com.microsoft.playwright.impl.LocatorImpl.waitFor(LocatorImpl.java:630)
+at com.erp.pages.FlyPointsPage.waitForLoaded(FlyPointsPage.java:54)
+at com.erp.pages.FlyPointsPage.open(FlyPointsPage.java:46)
+at com.erp.tests.ui.FlyPointsUiTest.pointCardOpensDetailWithStocksAsDefaultTab(FlyPointsUiTest.java:232)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)
+at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:686)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
+at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
+at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:992)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)
+at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)
+at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+at org.testng.TestRunner.privateRun(TestRunner.java:739)
+at org.testng.TestRunner.run(TestRunner.java:614)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+at org.testng.TestNG.runSuites(TestNG.java:1112)
+at org.testng.TestNG.run(TestNG.java:1079)
+at org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:308)
+at org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:71)
+at org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:113)
+at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+Caused by: com.microsoft.playwright.TimeoutError: Error {
+  message='Timeout 30000ms exceeded.
+  name='TimeoutError
+  stack='TimeoutError: Timeout 30000ms exceeded.
+    at ProgressController.run (C:\Users\gigam\AppData\Local\Temp\playwright-java-15388942042358550738\package\lib\server\progress.js:75:26)
+    at Frame.waitForSelector (C:\Users\gigam\AppData\Local\Temp\playwright-java-15388942042358550738\package\lib\server\frames.js:628:23)
+    at FrameDispatcher.waitForSelector (C:\Users\gigam\AppData\Local\Temp\playwright-java-15388942042358550738\package\lib\server\dispatchers\frameDispatcher.js:107:103)
+    at FrameDispatcher._handleCommand (C:\Users\gigam\AppData\Local\Temp\playwright-java-15388942042358550738\package\lib\server\dispatchers\dispatcher.js:94:40)
+    at DispatcherConnection.dispatch (C:\Users\gigam\AppData\Local\Temp\playwright-java-15388942042358550738\package\lib\server\dispatchers\dispatcher.js:361:39)
+}
+Call log:
+-   - waiting for getByRole(AriaRole.HEADING, new Page.GetByRoleOptions().setName("Точки вильоту")).first() to be visible
+-     - waiting for" https://dev.cukerochka.sbs/server/login?redirect=%2Ffly-points" navigation to finish...
+-     - navigated to "https://auth.dev.faita.army/realms/cukerochka/protocol/openid-connect/auth?response_type=code&client_id=cukerochka-backend&scope=openid%20profile&state=7DiVSZSsnwHNg-9smSfeq9WYRnVrM5VO1j2-jX3w5GQ%3D&…"
+
+at com.microsoft.playwright.impl.Connection.dispatch(Connection.java:254)
+at com.microsoft.playwright.impl.Connection.processOneMessage(Connection.java:211)
+at com.microsoft.playwright.impl.ChannelOwner.runUntil(ChannelOwner.java:130)
+... 41 more
+]]>
+            </full-stacktrace>
+          </exception> <!-- com.microsoft.playwright.TimeoutError -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- pointCardOpensDetailWithStocksAsDefaultTab -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.FlyPointsUiTest@2b44d6d0]" started-at="2026-12-16T14:37:04 EET" name="uiTestTeardown" finished-at="2026-12-16T14:37:04 EET" duration-ms="3" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.FlyPointsUiTest@2b44d6d0]" started-at="2026-12-16T14:37:04 EET" name="testTeardown" finished-at="2026-12-16T14:37:04 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.FlyPointsUiTest@2b44d6d0]" started-at="2026-12-16T14:37:04 EET" name="testSetup" finished-at="2026-12-16T14:37:04 EET" duration-ms="101" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="stocksTabShowsInventoryScopedToFlyPoint()[pri:60, instance:com.erp.tests.ui.FlyPointsUiTest@2b44d6d0]" started-at="2026-12-16T14:37:04 EET" name="stocksTabShowsInventoryScopedToFlyPoint" finished-at="2026-12-16T14:37:35 EET" duration-ms="30881" status="FAIL">
+          <exception class="com.microsoft.playwright.TimeoutError">
+            <message>
+              <![CDATA[Error {
+  message='Timeout 30000ms exceeded.
+  name='TimeoutError
+  stack='TimeoutError: Timeout 30000ms exceeded.
+    at ProgressController.run (C:\Users\gigam\AppData\Local\Temp\playwright-java-15388942042358550738\package\lib\server\progress.js:75:26)
+    at Frame.waitForSelector (C:\Users\gigam\AppData\Local\Temp\playwright-java-15388942042358550738\package\lib\server\frames.js:628:23)
+    at FrameDispatcher.waitForSelector (C:\Users\gigam\AppData\Local\Temp\playwright-java-15388942042358550738\package\lib\server\dispatchers\frameDispatcher.js:107:103)
+    at FrameDispatcher._handleCommand (C:\Users\gigam\AppData\Local\Temp\playwright-java-15388942042358550738\package\lib\server\dispatchers\dispatcher.js:94:40)
+    at DispatcherConnection.dispatch (C:\Users\gigam\AppData\Local\Temp\playwright-java-15388942042358550738\package\lib\server\dispatchers\dispatcher.js:361:39)
+}
+Call log:
+-   - waiting for getByRole(AriaRole.HEADING, new Page.GetByRoleOptions().setName("Точки вильоту")).first() to be visible
+-     - waiting for" https://dev.cukerochka.sbs/server/login?redirect=%2Ffly-points" navigation to finish...
+-     - navigated to "https://auth.dev.faita.army/realms/cukerochka/protocol/openid-connect/auth?response_type=code&client_id=cukerochka-backend&scope=openid%20profile&state=5VWTPPjUHzpbzZHIdaOFuYS4KvE9L2bjqc86NEGYtDU%3D&…"
+]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[com.microsoft.playwright.TimeoutError: Error {
+  message='Timeout 30000ms exceeded.
+  name='TimeoutError
+  stack='TimeoutError: Timeout 30000ms exceeded.
+    at ProgressController.run (C:\Users\gigam\AppData\Local\Temp\playwright-java-15388942042358550738\package\lib\server\progress.js:75:26)
+    at Frame.waitForSelector (C:\Users\gigam\AppData\Local\Temp\playwright-java-15388942042358550738\package\lib\server\frames.js:628:23)
+    at FrameDispatcher.waitForSelector (C:\Users\gigam\AppData\Local\Temp\playwright-java-15388942042358550738\package\lib\server\dispatchers\frameDispatcher.js:107:103)
+    at FrameDispatcher._handleCommand (C:\Users\gigam\AppData\Local\Temp\playwright-java-15388942042358550738\package\lib\server\dispatchers\dispatcher.js:94:40)
+    at DispatcherConnection.dispatch (C:\Users\gigam\AppData\Local\Temp\playwright-java-15388942042358550738\package\lib\server\dispatchers\dispatcher.js:361:39)
+}
+Call log:
+-   - waiting for getByRole(AriaRole.HEADING, new Page.GetByRoleOptions().setName("Точки вильоту")).first() to be visible
+-     - waiting for" https://dev.cukerochka.sbs/server/login?redirect=%2Ffly-points" navigation to finish...
+-     - navigated to "https://auth.dev.faita.army/realms/cukerochka/protocol/openid-connect/auth?response_type=code&client_id=cukerochka-backend&scope=openid%20profile&state=5VWTPPjUHzpbzZHIdaOFuYS4KvE9L2bjqc86NEGYtDU%3D&…"
+
+at com.microsoft.playwright.impl.WaitableResult.get(WaitableResult.java:52)
+at com.microsoft.playwright.impl.ChannelOwner.runUntil(ChannelOwner.java:132)
+at com.microsoft.playwright.impl.Connection.sendMessage(Connection.java:130)
+at com.microsoft.playwright.impl.ChannelOwner.sendMessage(ChannelOwner.java:118)
+at com.microsoft.playwright.impl.FrameImpl.waitForSelectorImpl(FrameImpl.java:1060)
+at com.microsoft.playwright.impl.LocatorImpl.lambda$waitForImpl$8(LocatorImpl.java:634)
+at com.microsoft.playwright.impl.LoggingSupport.withLogging(LoggingSupport.java:47)
+at com.microsoft.playwright.impl.ChannelOwner.withLogging(ChannelOwner.java:97)
+at com.microsoft.playwright.impl.LocatorImpl.waitForImpl(LocatorImpl.java:634)
+at com.microsoft.playwright.impl.LocatorImpl.waitFor(LocatorImpl.java:630)
+at com.erp.pages.FlyPointsPage.waitForLoaded(FlyPointsPage.java:54)
+at com.erp.pages.FlyPointsPage.open(FlyPointsPage.java:46)
+at com.erp.tests.ui.FlyPointsUiTest.stocksTabShowsInventoryScopedToFlyPoint(FlyPointsUiTest.java:259)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)
+at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:686)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
+at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
+at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:992)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)
+at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)
+at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+at org.testng.TestRunner.privateRun(TestRunner.java:739)
+at org.testng.TestRunner.run(TestRunner.java:614)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+at org.testng.TestNG.runSuites(TestNG.java:1112)
+at org.testng.TestNG.run(TestNG.java:1079)
+at org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:308)
+at org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:71)
+at org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:113)
+at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+Caused by: com.microsoft.playwright.TimeoutError: Error {
+  message='Timeout 30000ms exceeded.
+  name='TimeoutError
+  stack='TimeoutError: Timeout 30000ms exceeded.
+    at ProgressController.run (C:\Users\gigam\AppData\Local\Temp\playwright-java-15388942042358550738\package\lib\server\progress.js:75:26)
+    at Frame.waitForSelector (C:\Users\gigam\AppData\Local\Temp\playwright-java-15388942042358550738\package\lib\server\frames.js:628:23)
+    at FrameDispatcher.waitForSelector (C:\Users\gigam\AppData\Local\Temp\playwright-java-15388942042358550738\package\lib\server\dispatchers\frameDispatcher.js:107:103)
+    at FrameDispatcher._handleCommand (C:\Users\gigam\AppData\Local\Temp\playwright-java-15388942042358550738\package\lib\server\dispatchers\dispatcher.js:94:40)
+    at DispatcherConnection.dispatch (C:\Users\gigam\AppData\Local\Temp\playwright-java-15388942042358550738\package\lib\server\dispatchers\dispatcher.js:361:39)
+}
+Call log:
+-   - waiting for getByRole(AriaRole.HEADING, new Page.GetByRoleOptions().setName("Точки вильоту")).first() to be visible
+-     - waiting for" https://dev.cukerochka.sbs/server/login?redirect=%2Ffly-points" navigation to finish...
+-     - navigated to "https://auth.dev.faita.army/realms/cukerochka/protocol/openid-connect/auth?response_type=code&client_id=cukerochka-backend&scope=openid%20profile&state=5VWTPPjUHzpbzZHIdaOFuYS4KvE9L2bjqc86NEGYtDU%3D&…"
+
+at com.microsoft.playwright.impl.Connection.dispatch(Connection.java:254)
+at com.microsoft.playwright.impl.Connection.processOneMessage(Connection.java:211)
+at com.microsoft.playwright.impl.ChannelOwner.runUntil(ChannelOwner.java:130)
+... 41 more
+]]>
+            </full-stacktrace>
+          </exception> <!-- com.microsoft.playwright.TimeoutError -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- stocksTabShowsInventoryScopedToFlyPoint -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.FlyPointsUiTest@2b44d6d0]" started-at="2026-12-16T14:37:35 EET" name="uiTestTeardown" finished-at="2026-12-16T14:37:35 EET" duration-ms="7" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.FlyPointsUiTest@2b44d6d0]" started-at="2026-12-16T14:37:35 EET" name="testTeardown" finished-at="2026-12-16T14:37:35 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="cleanupFlyPointsScenario()[pri:0, instance:com.erp.tests.ui.FlyPointsUiTest@2b44d6d0]" started-at="2026-12-16T14:37:35 EET" name="cleanupFlyPointsScenario" finished-at="2026-12-16T14:38:08 EET" duration-ms="32898" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupFlyPointsScenario -->
+        <test-method is-config="true" signature="classTeardown()[pri:0, instance:com.erp.tests.ui.FlyPointsUiTest@2b44d6d0]" started-at="2026-12-16T14:38:08 EET" name="classTeardown" finished-at="2026-12-16T14:38:08 EET" duration-ms="5" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- classTeardown -->
+        <test-method is-config="true" signature="globalTeardown()[pri:0, instance:com.erp.tests.ui.FlyPointsUiTest@2b44d6d0]" started-at="2026-12-16T14:38:08 EET" name="globalTeardown" finished-at="2026-12-16T14:38:08 EET" duration-ms="125" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- globalTeardown -->
+      </class> <!-- com.erp.tests.ui.FlyPointsUiTest -->
+    </test> <!-- Fly point history and stocks UI -->
+  </suite> <!-- Fly Point Operation History -->
+</testng-results>

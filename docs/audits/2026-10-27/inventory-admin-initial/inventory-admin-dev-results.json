@@ -1,0 +1,130 @@
+{
+  "environment": "dev",
+  "timezone": "Europe/Kyiv",
+  "utcOffset": "+02:00",
+  "runDirectory": "target\\inventory-admin-dev-20261027-verified",
+  "counts": {
+    "PASS": 5,
+    "FAIL": 3
+  },
+  "configurationFailures": [],
+  "screenshots": [
+    {
+      "testId": "TC-INV-ADMIN-API-001",
+      "path": "docs\\audits\\2026-10-27\\inventory-admin-initial\\inventory-admin-evidence\\TC-INV-ADMIN-API-001-0.png"
+    },
+    {
+      "testId": "TC-INV-ADMIN-API-002",
+      "path": "docs\\audits\\2026-10-27\\inventory-admin-initial\\inventory-admin-evidence\\TC-INV-ADMIN-API-002-0.png"
+    },
+    {
+      "testId": "TC-INV-ADMIN-UI-001",
+      "path": "docs\\audits\\2026-10-27\\inventory-admin-initial\\inventory-admin-evidence\\TC-INV-ADMIN-UI-001-0.png"
+    },
+    {
+      "testId": "TC-INV-ADMIN-UI-001",
+      "path": "docs\\audits\\2026-10-27\\inventory-admin-initial\\inventory-admin-evidence\\TC-INV-ADMIN-UI-001-1.png"
+    },
+    {
+      "testId": "TC-INV-ADMIN-UI-002",
+      "path": "docs\\audits\\2026-10-27\\inventory-admin-initial\\inventory-admin-evidence\\TC-INV-ADMIN-UI-002-0.png"
+    },
+    {
+      "testId": "TC-INV-ADMIN-UI-002",
+      "path": "docs\\audits\\2026-10-27\\inventory-admin-initial\\inventory-admin-evidence\\TC-INV-ADMIN-UI-002-1.png"
+    },
+    {
+      "testId": "TC-INV-ADMIN-UI-003",
+      "path": "docs\\audits\\2026-10-27\\inventory-admin-initial\\inventory-admin-evidence\\TC-INV-ADMIN-UI-003-0.png"
+    },
+    {
+      "testId": "TC-INV-ADMIN-UI-003",
+      "path": "docs\\audits\\2026-10-27\\inventory-admin-initial\\inventory-admin-evidence\\TC-INV-ADMIN-UI-003-1.png"
+    },
+    {
+      "testId": "TC-INV-ADMIN-UI-004",
+      "path": "docs\\audits\\2026-10-27\\inventory-admin-initial\\inventory-admin-evidence\\TC-INV-ADMIN-UI-004-0.png"
+    },
+    {
+      "testId": "TC-INV-ADMIN-UI-004",
+      "path": "docs\\audits\\2026-10-27\\inventory-admin-initial\\inventory-admin-evidence\\TC-INV-ADMIN-UI-004-1.png"
+    },
+    {
+      "testId": "TC-INV-ADMIN-UI-005",
+      "path": "docs\\audits\\2026-10-27\\inventory-admin-initial\\inventory-admin-evidence\\TC-INV-ADMIN-UI-005-0.png"
+    },
+    {
+      "testId": "TC-INV-ADMIN-UI-006",
+      "path": "docs\\audits\\2026-10-27\\inventory-admin-initial\\inventory-admin-evidence\\TC-INV-ADMIN-UI-006-0.png"
+    },
+    {
+      "testId": "TC-INV-ADMIN-UI-006",
+      "path": "docs\\audits\\2026-10-27\\inventory-admin-initial\\inventory-admin-evidence\\TC-INV-ADMIN-UI-006-1.png"
+    }
+  ],
+  "tcmImport": {
+    "projectId": 1,
+    "remoteRunId": "inventory-admin-dev-20261027-verified",
+    "environment": "dev",
+    "suite": "inventory-admin",
+    "runName": "Інвентаризація для адміна / dev",
+    "results": [
+      {
+        "testCaseId": "TC-INV-ADMIN-API-001",
+        "status": "PASS",
+        "durationMs": 9002,
+        "executedAt": "2026-10-27T11:06:55.811000",
+        "errorMessage": null
+      },
+      {
+        "testCaseId": "TC-INV-ADMIN-API-002",
+        "status": "PASS",
+        "durationMs": 8344,
+        "executedAt": "2026-10-27T11:07:24.196000",
+        "errorMessage": null
+      },
+      {
+        "testCaseId": "TC-INV-ADMIN-UI-001",
+        "status": "PASS",
+        "durationMs": 5949,
+        "executedAt": "2026-10-27T11:07:17.964000",
+        "errorMessage": null
+      },
+      {
+        "testCaseId": "TC-INV-ADMIN-UI-002",
+        "status": "PASS",
+        "durationMs": 6141,
+        "executedAt": "2026-10-27T11:07:51.962000",
+        "errorMessage": null
+      },
+      {
+        "testCaseId": "TC-INV-ADMIN-UI-003",
+        "status": "FAIL",
+        "durationMs": 4277,
+        "executedAt": "2026-10-27T11:07:13.446000",
+        "errorMessage": "Expecting CharSequence elements not to be null but found one at index 0"
+      },
+      {
+        "testCaseId": "TC-INV-ADMIN-UI-004",
+        "status": "FAIL",
+        "durationMs": 4054,
+        "executedAt": "2026-10-27T11:07:47.631000",
+        "errorMessage": "Expecting CharSequence elements not to be null but found one at index 0"
+      },
+      {
+        "testCaseId": "TC-INV-ADMIN-UI-005",
+        "status": "FAIL",
+        "durationMs": 8185,
+        "executedAt": "2026-10-27T11:07:05.040000",
+        "errorMessage": "\r\nExpecting actual:\r\n  [2416L, 2415L, 2414L, 765L, 615L]\r\nto contain exactly in any order:\r\n  [2414L, 2415L]\r\nbut the following elements were unexpected:\r\n  [2416L, 765L, 615L]\r\n"
+      },
+      {
+        "testCaseId": "TC-INV-ADMIN-UI-006",
+        "status": "PASS",
+        "durationMs": 14520,
+        "executedAt": "2026-10-27T11:07:32.800000",
+        "errorMessage": null
+      }
+    ]
+  }
+}

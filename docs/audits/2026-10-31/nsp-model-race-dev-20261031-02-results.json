@@ -1,0 +1,69 @@
+{
+  "runDirectory": "C:\\Users\\gigam\\IdeaProjects\\erp-auto-test\\target\\nsp-model-race-dev-20261031-02",
+  "counts": {
+    "PASS": 4,
+    "FAIL": 0,
+    "SKIPPED": 0
+  },
+  "configurationFailures": [],
+  "cleanup": [
+    {
+      "status": "passed",
+      "statusDetails": null,
+      "attachments": []
+    },
+    {
+      "status": "passed",
+      "statusDetails": null,
+      "attachments": []
+    },
+    {
+      "status": "passed",
+      "statusDetails": null,
+      "attachments": []
+    },
+    {
+      "status": "passed",
+      "statusDetails": null,
+      "attachments": []
+    }
+  ],
+  "tcmImport": {
+    "projectId": 1,
+    "featureId": 193,
+    "remoteRunId": "nsp-model-race-dev-20261031-02",
+    "environment": "dev",
+    "suite": "non-series-output",
+    "runName": "Несерійне виробництво — залишки / обладнання / без збереження — dev",
+    "results": [
+      {
+        "testCaseId": "TC-NSP-OUT-API-002",
+        "status": "PASS",
+        "durationMs": 17115,
+        "executedAt": "2026-10-31T09:45:45",
+        "errorMessage": null
+      },
+      {
+        "testCaseId": "TC-NSP-OUT-API-004",
+        "status": "PASS",
+        "durationMs": 20837,
+        "executedAt": "2026-10-31T09:46:22",
+        "errorMessage": null
+      },
+      {
+        "testCaseId": "TC-NSP-OUT-API-005",
+        "status": "PASS",
+        "durationMs": 23206,
+        "executedAt": "2026-10-31T09:45:08",
+        "errorMessage": null
+      },
+      {
+        "testCaseId": "TC-NSP-OUT-API-006",
+        "status": "PASS",
+        "durationMs": 40620,
+        "executedAt": "2026-10-31T09:44:08",
+        "errorMessage": null
+      }
+    ]
+  }
+}

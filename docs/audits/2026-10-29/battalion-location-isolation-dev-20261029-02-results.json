@@ -1,0 +1,882 @@
+{
+  "runDirectory": "target\\battalion-location-isolation-dev-20261029-02",
+  "counts": {
+    "PASS": 4,
+    "FAIL": 0,
+    "SKIPPED": 0
+  },
+  "configurationFailures": [],
+  "screenshots": [
+    {
+      "case": "[TC-BAT-REL-001] keeperLocationOpensBattalion",
+      "name": "TC-BAT-REL-001 — В дорозі",
+      "file": "9f97a59a-67f3-421a-a3c9-0654f3a7f212-attachment.png"
+    },
+    {
+      "case": "[TC-BAT-REL-001] keeperLocationOpensBattalion",
+      "name": "TC-BAT-REL-001 — Отримано",
+      "file": "b4faa064-d9e4-41a6-9bfe-e9daf73cdb65-attachment.png"
+    },
+    {
+      "case": "[TC-BAT-REL-001] keeperLocationOpensBattalion",
+      "name": "TC-BAT-REL-001 — Видано",
+      "file": "e8733e6e-668e-4aaa-b8f1-cd35c62767ac-attachment.png"
+    },
+    {
+      "case": "[TC-BAT-REL-001] keeperLocationOpensBattalion",
+      "name": "TC-BAT-REL-001 - final state",
+      "file": "67feacde-a832-41db-9d3b-c35f71646041-attachment.png"
+    },
+    {
+      "case": "[TC-BAT-REL-004] keeperExplicitChildLocationOpensBattalion",
+      "name": "TC-BAT-REL-004 — В дорозі",
+      "file": "138fc9f0-7f2a-4a70-a1a8-3e205a295eaf-attachment.png"
+    },
+    {
+      "case": "[TC-BAT-REL-004] keeperExplicitChildLocationOpensBattalion",
+      "name": "TC-BAT-REL-004 — Отримано",
+      "file": "d34da5f6-2a16-455a-9538-be4e60f91b49-attachment.png"
+    },
+    {
+      "case": "[TC-BAT-REL-004] keeperExplicitChildLocationOpensBattalion",
+      "name": "TC-BAT-REL-004 — Видано",
+      "file": "09286c34-f346-4f7d-9525-4832b25fc4b4-attachment.png"
+    },
+    {
+      "case": "[TC-BAT-REL-004] keeperExplicitChildLocationOpensBattalion",
+      "name": "TC-BAT-REL-004 - final state",
+      "file": "b7f4a2d8-f713-45d1-b525-74df93efd31e-attachment.png"
+    },
+    {
+      "case": "[TC-BAT-REL-003] keeperFullSubtreeOpensBattalion",
+      "name": "TC-BAT-REL-003 — В дорозі",
+      "file": "5ae24b1f-0a62-48b2-a43e-7862b8d480e8-attachment.png"
+    },
+    {
+      "case": "[TC-BAT-REL-003] keeperFullSubtreeOpensBattalion",
+      "name": "TC-BAT-REL-003 — Отримано",
+      "file": "039af85a-62e3-46ed-89a2-96d2e3fe5900-attachment.png"
+    },
+    {
+      "case": "[TC-BAT-REL-003] keeperFullSubtreeOpensBattalion",
+      "name": "TC-BAT-REL-003 — Видано",
+      "file": "3eed5071-c2b3-45f9-a1f4-dbe6fea34c08-attachment.png"
+    },
+    {
+      "case": "[TC-BAT-REL-003] keeperFullSubtreeOpensBattalion",
+      "name": "TC-BAT-REL-003 - final state",
+      "file": "01944e5b-fb00-4128-9fc8-7a445dc26490-attachment.png"
+    },
+    {
+      "case": "[TC-BAT-REL-002] keeperLocationSubtreeOpensBattalion",
+      "name": "TC-BAT-REL-002 — В дорозі",
+      "file": "56b11b6f-3af9-408e-97bf-6b1127e64807-attachment.png"
+    },
+    {
+      "case": "[TC-BAT-REL-002] keeperLocationSubtreeOpensBattalion",
+      "name": "TC-BAT-REL-002 — Отримано",
+      "file": "9086295d-0a55-4589-b642-4123a0c9294f-attachment.png"
+    },
+    {
+      "case": "[TC-BAT-REL-002] keeperLocationSubtreeOpensBattalion",
+      "name": "TC-BAT-REL-002 — Видано",
+      "file": "c5202134-709f-4ea1-826a-c771620b356d-attachment.png"
+    },
+    {
+      "case": "[TC-BAT-REL-002] keeperLocationSubtreeOpensBattalion",
+      "name": "TC-BAT-REL-002 - final state",
+      "file": "f0f2f65d-518b-463b-8bbb-bac69c5414fa-attachment.png"
+    }
+  ],
+  "proofs": [
+    {
+      "case": "[TC-BAT-REL-001] keeperLocationOpensBattalion",
+      "name": "TC-BAT-REL-001 — scenario IDs",
+      "file": "665bf6fa-be0b-41f2-bc44-8431f689b164-attachment.md"
+    },
+    {
+      "case": "[TC-BAT-REL-001] keeperLocationOpensBattalion",
+      "name": "TC-BAT-REL-001 — HTTP status and URL",
+      "file": "1fc48f70-2423-4b7b-bca1-25c7deb54c0b-attachment.md"
+    },
+    {
+      "case": "[TC-BAT-REL-001] keeperLocationOpensBattalion",
+      "name": "TC-BAT-REL-001 — scope proof",
+      "file": "50736644-9ff3-4479-879b-7a906674cb9e-attachment.md"
+    },
+    {
+      "case": "[TC-BAT-REL-001] keeperLocationOpensBattalion",
+      "name": "API proof — В дорозі — [6551]",
+      "file": "5d52bb7a-e91a-45fe-80f8-4ddb152acd40-attachment.md"
+    },
+    {
+      "case": "[TC-BAT-REL-001] keeperLocationOpensBattalion",
+      "name": "API proof totals — В дорозі — [6551]",
+      "file": "07a032d4-7951-4dec-806d-af4227175229-attachment.md"
+    },
+    {
+      "case": "[TC-BAT-REL-001] keeperLocationOpensBattalion",
+      "name": "API proof — Видано — [6551]",
+      "file": "7f46e417-37e4-49b7-9969-855a45f17e14-attachment.md"
+    },
+    {
+      "case": "[TC-BAT-REL-001] keeperLocationOpensBattalion",
+      "name": "API proof totals — Видано — [6551]",
+      "file": "19d2d49b-8de6-4521-b0aa-92e2e3c14db2-attachment.md"
+    },
+    {
+      "case": "[TC-BAT-REL-001] keeperLocationOpensBattalion",
+      "name": "API proof — Отримано — [6551]",
+      "file": "b570a763-73c3-4673-a707-fcd5874a3bce-attachment.md"
+    },
+    {
+      "case": "[TC-BAT-REL-001] keeperLocationOpensBattalion",
+      "name": "API proof totals — Отримано — [6551]",
+      "file": "c03ce73e-69bd-48d8-ae47-b55852b786b7-attachment.md"
+    },
+    {
+      "case": "[TC-BAT-REL-001] keeperLocationOpensBattalion",
+      "name": "API scope https://dev.cukerochka.sbs/server/api/v1/relocations?states=CREATED&states=CANCELLED&senderIds=6551&receiverIds=6551&size=100",
+      "file": "60f3e31a-e9dd-461a-af17-76c9c68cde71-attachment.md"
+    },
+    {
+      "case": "[TC-BAT-REL-001] keeperLocationOpensBattalion",
+      "name": "API scope https://dev.cukerochka.sbs/server/api/v1/relocations/totals?states=CREATED&states=CANCELLED&senderIds=6551&receiverIds=6551&size=100",
+      "file": "68debec9-5b2e-46a9-ae9d-08032eb12d20-attachment.md"
+    },
+    {
+      "case": "[TC-BAT-REL-001] keeperLocationOpensBattalion",
+      "name": "API scope https://dev.cukerochka.sbs/server/api/v1/relocations?states=FINISHED&states=AUTO_FINISHED&states=RETURNED&senderIds=6551&size=100",
+      "file": "cfa662c4-fee6-474d-b1b3-45410ff94463-attachment.md"
+    },
+    {
+      "case": "[TC-BAT-REL-001] keeperLocationOpensBattalion",
+      "name": "API scope https://dev.cukerochka.sbs/server/api/v1/relocations/totals?states=FINISHED&states=AUTO_FINISHED&states=RETURNED&senderIds=6551&size=100",
+      "file": "6f54d4a1-17fc-4468-8c65-6903cdff6dc6-attachment.md"
+    },
+    {
+      "case": "[TC-BAT-REL-001] keeperLocationOpensBattalion",
+      "name": "API scope https://dev.cukerochka.sbs/server/api/v1/relocations?states=FINISHED&states=AUTO_FINISHED&states=RETURNED&receiverIds=6551&size=100",
+      "file": "28472840-942c-4822-baef-e3deeb822b21-attachment.md"
+    },
+    {
+      "case": "[TC-BAT-REL-001] keeperLocationOpensBattalion",
+      "name": "API scope https://dev.cukerochka.sbs/server/api/v1/relocations/totals?states=FINISHED&states=AUTO_FINISHED&states=RETURNED&receiverIds=6551&size=100",
+      "file": "18f622c0-78c3-4895-9ea4-be3c4b3e9aa3-attachment.md"
+    },
+    {
+      "case": "[TC-BAT-REL-001] keeperLocationOpensBattalion",
+      "name": "API scope https://dev.cukerochka.sbs/server/api/v1/relocations?senderIds=6552&receiverIds=6552",
+      "file": "436e39f8-87c4-4f17-8203-93e1d0296b4b-attachment.md"
+    },
+    {
+      "case": "[TC-BAT-REL-001] keeperLocationOpensBattalion",
+      "name": "API scope https://dev.cukerochka.sbs/server/api/v1/relocations/totals?senderIds=6552&receiverIds=6552",
+      "file": "fa5cdfe1-4475-4488-b5ab-952a6a7449c5-attachment.md"
+    },
+    {
+      "case": "[TC-BAT-REL-001] keeperLocationOpensBattalion",
+      "name": "API scope https://dev.cukerochka.sbs/server/api/v1/relocations?senderIds=6557&receiverIds=6557",
+      "file": "a8df18ac-cab5-45f9-ad9f-74f9f0b84026-attachment.md"
+    },
+    {
+      "case": "[TC-BAT-REL-001] keeperLocationOpensBattalion",
+      "name": "API scope https://dev.cukerochka.sbs/server/api/v1/relocations/totals?senderIds=6557&receiverIds=6557",
+      "file": "d6a39957-e875-4d42-b23b-23e8519b989e-attachment.md"
+    },
+    {
+      "case": "[TC-BAT-REL-004] keeperExplicitChildLocationOpensBattalion",
+      "name": "TC-BAT-REL-004 — scenario IDs",
+      "file": "b2314886-723f-4350-97bb-0564965a66b2-attachment.md"
+    },
+    {
+      "case": "[TC-BAT-REL-004] keeperExplicitChildLocationOpensBattalion",
+      "name": "TC-BAT-REL-004 — HTTP status and URL",
+      "file": "96d5f97f-94d3-42f6-b6fa-fb742d78fda5-attachment.md"
+    },
+    {
+      "case": "[TC-BAT-REL-004] keeperExplicitChildLocationOpensBattalion",
+      "name": "TC-BAT-REL-004 — scope proof",
+      "file": "ba20b12c-301f-4771-b017-3132e2d4b678-attachment.md"
+    },
+    {
+      "case": "[TC-BAT-REL-004] keeperExplicitChildLocationOpensBattalion",
+      "name": "API proof — В дорозі — [6530]",
+      "file": "44dc1a53-2ed3-47a7-aa58-0cd81b0cded3-attachment.md"
+    },
+    {
+      "case": "[TC-BAT-REL-004] keeperExplicitChildLocationOpensBattalion",
+      "name": "API proof totals — В дорозі — [6530]",
+      "file": "4f8e687c-26cc-4141-81e5-8ffed1ec2fda-attachment.md"
+    },
+    {
+      "case": "[TC-BAT-REL-004] keeperExplicitChildLocationOpensBattalion",
+      "name": "API proof — Видано — [6530]",
+      "file": "6ac606cf-eaf5-447a-8772-95133acee60a-attachment.md"
+    },
+    {
+      "case": "[TC-BAT-REL-004] keeperExplicitChildLocationOpensBattalion",
+      "name": "API proof totals — Видано — [6530]",
+      "file": "99a855fd-37f3-4bf2-bb6e-d2e4a52421d1-attachment.md"
+    },
+    {
+      "case": "[TC-BAT-REL-004] keeperExplicitChildLocationOpensBattalion",
+      "name": "API proof — Отримано — [6530]",
+      "file": "c418a080-6266-4853-87e7-d77a0dfcbb28-attachment.md"
+    },
+    {
+      "case": "[TC-BAT-REL-004] keeperExplicitChildLocationOpensBattalion",
+      "name": "API proof totals — Отримано — [6530]",
+      "file": "2e9830d1-6dd1-4990-b1ef-367b5b9abdb8-attachment.md"
+    },
+    {
+      "case": "[TC-BAT-REL-004] keeperExplicitChildLocationOpensBattalion",
+      "name": "API proof — В дорозі — [6532]",
+      "file": "82277478-0de2-4c4b-b866-3a1b44cf3b32-attachment.md"
+    },
+    {
+      "case": "[TC-BAT-REL-004] keeperExplicitChildLocationOpensBattalion",
+      "name": "API proof totals — В дорозі — [6532]",
+      "file": "fabc874e-0e32-4120-a752-cf795a481fdc-attachment.md"
+    },
+    {
+      "case": "[TC-BAT-REL-004] keeperExplicitChildLocationOpensBattalion",
+      "name": "API scope https://dev.cukerochka.sbs/server/api/v1/relocations?states=CREATED&states=CANCELLED&senderIds=6530&receiverIds=6530&size=100",
+      "file": "5c10a3de-6362-4976-a1a6-3261bfce5d00-attachment.md"
+    },
+    {
+      "case": "[TC-BAT-REL-004] keeperExplicitChildLocationOpensBattalion",
+      "name": "API scope https://dev.cukerochka.sbs/server/api/v1/relocations/totals?states=CREATED&states=CANCELLED&senderIds=6530&receiverIds=6530&size=100",
+      "file": "83385a69-a3e5-4703-ad0a-35946e42d0b3-attachment.md"
+    },
+    {
+      "case": "[TC-BAT-REL-004] keeperExplicitChildLocationOpensBattalion",
+      "name": "API scope https://dev.cukerochka.sbs/server/api/v1/relocations?states=FINISHED&states=AUTO_FINISHED&states=RETURNED&senderIds=6530&size=100",
+      "file": "abf98fe2-ab26-45c1-abca-a95dbb252795-attachment.md"
+    },
+    {
+      "case": "[TC-BAT-REL-004] keeperExplicitChildLocationOpensBattalion",
+      "name": "API scope https://dev.cukerochka.sbs/server/api/v1/relocations/totals?states=FINISHED&states=AUTO_FINISHED&states=RETURNED&senderIds=6530&size=100",
+      "file": "18a4b024-dbe5-4e56-a97b-91ac4bbd8704-attachment.md"
+    },
+    {
+      "case": "[TC-BAT-REL-004] keeperExplicitChildLocationOpensBattalion",
+      "name": "API scope https://dev.cukerochka.sbs/server/api/v1/relocations?states=FINISHED&states=AUTO_FINISHED&states=RETURNED&receiverIds=6530&size=100",
+      "file": "bc52b2c2-f813-4caa-891f-64a8c796fc02-attachment.md"
+    },
+    {
+      "case": "[TC-BAT-REL-004] keeperExplicitChildLocationOpensBattalion",
+      "name": "API scope https://dev.cukerochka.sbs/server/api/v1/relocations/totals?states=FINISHED&states=AUTO_FINISHED&states=RETURNED&receiverIds=6530&size=100",
+      "file": "bbc456db-3924-4191-b6f8-f666d81975aa-attachment.md"
+    },
+    {
+      "case": "[TC-BAT-REL-004] keeperExplicitChildLocationOpensBattalion",
+      "name": "API scope https://dev.cukerochka.sbs/server/api/v1/relocations?states=CREATED&states=CANCELLED&senderIds=6532&receiverIds=6532&size=100",
+      "file": "4ba393d3-9e7f-4901-b39b-0b84b6c8861e-attachment.md"
+    },
+    {
+      "case": "[TC-BAT-REL-004] keeperExplicitChildLocationOpensBattalion",
+      "name": "API scope https://dev.cukerochka.sbs/server/api/v1/relocations/totals?states=CREATED&states=CANCELLED&senderIds=6532&receiverIds=6532&size=100",
+      "file": "97e85330-d172-45af-b5de-695f0d3d8c9b-attachment.md"
+    },
+    {
+      "case": "[TC-BAT-REL-004] keeperExplicitChildLocationOpensBattalion",
+      "name": "API scope https://dev.cukerochka.sbs/server/api/v1/relocations?senderIds=6535&receiverIds=6535",
+      "file": "2a873940-ba6a-42b4-8b5c-718e836a8a93-attachment.md"
+    },
+    {
+      "case": "[TC-BAT-REL-004] keeperExplicitChildLocationOpensBattalion",
+      "name": "API scope https://dev.cukerochka.sbs/server/api/v1/relocations/totals?senderIds=6535&receiverIds=6535",
+      "file": "c87db7ed-1045-4036-a261-5d97abbb57e4-attachment.md"
+    },
+    {
+      "case": "[TC-BAT-REL-003] keeperFullSubtreeOpensBattalion",
+      "name": "TC-BAT-REL-003 — scenario IDs",
+      "file": "2d574bb8-c430-4c6c-933d-d7a4eeb2c133-attachment.md"
+    },
+    {
+      "case": "[TC-BAT-REL-003] keeperFullSubtreeOpensBattalion",
+      "name": "TC-BAT-REL-003 — HTTP status and URL",
+      "file": "42553650-f9a1-442b-877b-0ae2565b5994-attachment.md"
+    },
+    {
+      "case": "[TC-BAT-REL-003] keeperFullSubtreeOpensBattalion",
+      "name": "TC-BAT-REL-003 — scope proof",
+      "file": "7a101749-154b-4ab0-9a70-f5be2f15cc69-attachment.md"
+    },
+    {
+      "case": "[TC-BAT-REL-003] keeperFullSubtreeOpensBattalion",
+      "name": "API proof — В дорозі — [6540]",
+      "file": "a41db130-5c42-4281-96c4-14fd2def6009-attachment.md"
+    },
+    {
+      "case": "[TC-BAT-REL-003] keeperFullSubtreeOpensBattalion",
+      "name": "API proof totals — В дорозі — [6540]",
+      "file": "568f168e-4e8a-44c1-8a26-d559b390a596-attachment.md"
+    },
+    {
+      "case": "[TC-BAT-REL-003] keeperFullSubtreeOpensBattalion",
+      "name": "API proof — Видано — [6540]",
+      "file": "911de10b-3bf5-4aa4-9ee2-cc4c6e604477-attachment.md"
+    },
+    {
+      "case": "[TC-BAT-REL-003] keeperFullSubtreeOpensBattalion",
+      "name": "API proof totals — Видано — [6540]",
+      "file": "a9314b5a-7dd7-407b-bea6-da4936768b27-attachment.md"
+    },
+    {
+      "case": "[TC-BAT-REL-003] keeperFullSubtreeOpensBattalion",
+      "name": "API proof — Отримано — [6540]",
+      "file": "cf815a60-8407-46b7-a1f3-94be1782b294-attachment.md"
+    },
+    {
+      "case": "[TC-BAT-REL-003] keeperFullSubtreeOpensBattalion",
+      "name": "API proof totals — Отримано — [6540]",
+      "file": "afec7e3e-258e-49c5-b75d-e57232c1075f-attachment.md"
+    },
+    {
+      "case": "[TC-BAT-REL-003] keeperFullSubtreeOpensBattalion",
+      "name": "API proof — В дорозі — [6541]",
+      "file": "b5aac0ed-a132-4763-a48d-3ec6f2bb9683-attachment.md"
+    },
+    {
+      "case": "[TC-BAT-REL-003] keeperFullSubtreeOpensBattalion",
+      "name": "API proof totals — В дорозі — [6541]",
+      "file": "ba3ece90-1bce-41b6-8661-0891822792eb-attachment.md"
+    },
+    {
+      "case": "[TC-BAT-REL-003] keeperFullSubtreeOpensBattalion",
+      "name": "API scope https://dev.cukerochka.sbs/server/api/v1/relocations?states=CREATED&states=CANCELLED&senderIds=6540&receiverIds=6540&size=100",
+      "file": "4701670f-ed0a-4a28-91ac-5b29143c5edb-attachment.md"
+    },
+    {
+      "case": "[TC-BAT-REL-003] keeperFullSubtreeOpensBattalion",
+      "name": "API scope https://dev.cukerochka.sbs/server/api/v1/relocations/totals?states=CREATED&states=CANCELLED&senderIds=6540&receiverIds=6540&size=100",
+      "file": "0c50ac5c-1fb4-4600-9035-9a89f8f27ba0-attachment.md"
+    },
+    {
+      "case": "[TC-BAT-REL-003] keeperFullSubtreeOpensBattalion",
+      "name": "API scope https://dev.cukerochka.sbs/server/api/v1/relocations?states=FINISHED&states=AUTO_FINISHED&states=RETURNED&senderIds=6540&size=100",
+      "file": "5fa3dc65-d831-472e-8df1-1361f92c359b-attachment.md"
+    },
+    {
+      "case": "[TC-BAT-REL-003] keeperFullSubtreeOpensBattalion",
+      "name": "API scope https://dev.cukerochka.sbs/server/api/v1/relocations/totals?states=FINISHED&states=AUTO_FINISHED&states=RETURNED&senderIds=6540&size=100",
+      "file": "aeee48c3-d813-42bc-bfd3-4480fc1c8de1-attachment.md"
+    },
+    {
+      "case": "[TC-BAT-REL-003] keeperFullSubtreeOpensBattalion",
+      "name": "API scope https://dev.cukerochka.sbs/server/api/v1/relocations?states=FINISHED&states=AUTO_FINISHED&states=RETURNED&receiverIds=6540&size=100",
+      "file": "50f1a26d-6516-4f16-9979-27adf58ba349-attachment.md"
+    },
+    {
+      "case": "[TC-BAT-REL-003] keeperFullSubtreeOpensBattalion",
+      "name": "API scope https://dev.cukerochka.sbs/server/api/v1/relocations/totals?states=FINISHED&states=AUTO_FINISHED&states=RETURNED&receiverIds=6540&size=100",
+      "file": "705555f1-ed2c-4671-b7e3-0abbf4419303-attachment.md"
+    },
+    {
+      "case": "[TC-BAT-REL-003] keeperFullSubtreeOpensBattalion",
+      "name": "API scope https://dev.cukerochka.sbs/server/api/v1/relocations?states=CREATED&states=CANCELLED&senderIds=6541&receiverIds=6541&size=100",
+      "file": "8d007410-5433-4b13-af45-fa8ea1664568-attachment.md"
+    },
+    {
+      "case": "[TC-BAT-REL-003] keeperFullSubtreeOpensBattalion",
+      "name": "API scope https://dev.cukerochka.sbs/server/api/v1/relocations/totals?states=CREATED&states=CANCELLED&senderIds=6541&receiverIds=6541&size=100",
+      "file": "39c89db0-ab04-4ce1-ba90-c344bc668f65-attachment.md"
+    },
+    {
+      "case": "[TC-BAT-REL-003] keeperFullSubtreeOpensBattalion",
+      "name": "API scope https://dev.cukerochka.sbs/server/api/v1/relocations?senderIds=6544&receiverIds=6544",
+      "file": "0a2fef35-e221-42da-b614-e138d2b89c83-attachment.md"
+    },
+    {
+      "case": "[TC-BAT-REL-003] keeperFullSubtreeOpensBattalion",
+      "name": "API scope https://dev.cukerochka.sbs/server/api/v1/relocations/totals?senderIds=6544&receiverIds=6544",
+      "file": "50884ce6-c480-48aa-b6c4-c2dd08b10912-attachment.md"
+    },
+    {
+      "case": "[TC-BAT-REL-002] keeperLocationSubtreeOpensBattalion",
+      "name": "TC-BAT-REL-002 — scenario IDs",
+      "file": "a8f86789-029b-45f3-8350-4b19c59a078e-attachment.md"
+    },
+    {
+      "case": "[TC-BAT-REL-002] keeperLocationSubtreeOpensBattalion",
+      "name": "TC-BAT-REL-002 — HTTP status and URL",
+      "file": "fd1e46e0-60f5-4a44-8989-6d927c15874c-attachment.md"
+    },
+    {
+      "case": "[TC-BAT-REL-002] keeperLocationSubtreeOpensBattalion",
+      "name": "TC-BAT-REL-002 — scope proof",
+      "file": "d4e56268-156e-48af-88b0-2cdf1f3908e4-attachment.md"
+    },
+    {
+      "case": "[TC-BAT-REL-002] keeperLocationSubtreeOpensBattalion",
+      "name": "API proof — В дорозі — [6565]",
+      "file": "6a4abae8-741d-4878-8cb9-6c32e8a783b1-attachment.md"
+    },
+    {
+      "case": "[TC-BAT-REL-002] keeperLocationSubtreeOpensBattalion",
+      "name": "API proof totals — В дорозі — [6565]",
+      "file": "a50b8237-f4ed-447f-af03-0badf68d7c0c-attachment.md"
+    },
+    {
+      "case": "[TC-BAT-REL-002] keeperLocationSubtreeOpensBattalion",
+      "name": "API proof — Видано — [6565]",
+      "file": "a6bdfb88-56a9-457e-8812-a70748649eb3-attachment.md"
+    },
+    {
+      "case": "[TC-BAT-REL-002] keeperLocationSubtreeOpensBattalion",
+      "name": "API proof totals — Видано — [6565]",
+      "file": "3678558c-ed77-44fc-a1eb-77f5ee5c88dd-attachment.md"
+    },
+    {
+      "case": "[TC-BAT-REL-002] keeperLocationSubtreeOpensBattalion",
+      "name": "API proof — Отримано — [6565]",
+      "file": "1095b45c-ca9f-4615-a161-59c8d9dcaf05-attachment.md"
+    },
+    {
+      "case": "[TC-BAT-REL-002] keeperLocationSubtreeOpensBattalion",
+      "name": "API proof totals — Отримано — [6565]",
+      "file": "6aaa7758-ed1b-4557-8ab5-c5276d3559b4-attachment.md"
+    },
+    {
+      "case": "[TC-BAT-REL-002] keeperLocationSubtreeOpensBattalion",
+      "name": "API proof — В дорозі — [6566]",
+      "file": "32b145d9-c9ea-4dfe-b422-ee3bc911d62f-attachment.md"
+    },
+    {
+      "case": "[TC-BAT-REL-002] keeperLocationSubtreeOpensBattalion",
+      "name": "API proof totals — В дорозі — [6566]",
+      "file": "4997dd4b-272b-497b-8c69-127a96d01182-attachment.md"
+    },
+    {
+      "case": "[TC-BAT-REL-002] keeperLocationSubtreeOpensBattalion",
+      "name": "API scope https://dev.cukerochka.sbs/server/api/v1/relocations?states=CREATED&states=CANCELLED&senderIds=6565&receiverIds=6565&size=100",
+      "file": "130124c7-32c3-430d-914b-4d1a2537b4c5-attachment.md"
+    },
+    {
+      "case": "[TC-BAT-REL-002] keeperLocationSubtreeOpensBattalion",
+      "name": "API scope https://dev.cukerochka.sbs/server/api/v1/relocations/totals?states=CREATED&states=CANCELLED&senderIds=6565&receiverIds=6565&size=100",
+      "file": "8c96ce1a-cc43-4c96-a30f-1c4a1b90e88f-attachment.md"
+    },
+    {
+      "case": "[TC-BAT-REL-002] keeperLocationSubtreeOpensBattalion",
+      "name": "API scope https://dev.cukerochka.sbs/server/api/v1/relocations?states=FINISHED&states=AUTO_FINISHED&states=RETURNED&senderIds=6565&size=100",
+      "file": "e575bc81-67f3-4cad-8e5a-39640978a172-attachment.md"
+    },
+    {
+      "case": "[TC-BAT-REL-002] keeperLocationSubtreeOpensBattalion",
+      "name": "API scope https://dev.cukerochka.sbs/server/api/v1/relocations/totals?states=FINISHED&states=AUTO_FINISHED&states=RETURNED&senderIds=6565&size=100",
+      "file": "d0280cca-d3c7-4bdd-83a1-94cede4564ec-attachment.md"
+    },
+    {
+      "case": "[TC-BAT-REL-002] keeperLocationSubtreeOpensBattalion",
+      "name": "API scope https://dev.cukerochka.sbs/server/api/v1/relocations?states=FINISHED&states=AUTO_FINISHED&states=RETURNED&receiverIds=6565&size=100",
+      "file": "8168e887-de76-4350-ac2e-a44ac7248406-attachment.md"
+    },
+    {
+      "case": "[TC-BAT-REL-002] keeperLocationSubtreeOpensBattalion",
+      "name": "API scope https://dev.cukerochka.sbs/server/api/v1/relocations/totals?states=FINISHED&states=AUTO_FINISHED&states=RETURNED&receiverIds=6565&size=100",
+      "file": "c7548880-ea77-43df-98a0-c1b351b9a7fb-attachment.md"
+    },
+    {
+      "case": "[TC-BAT-REL-002] keeperLocationSubtreeOpensBattalion",
+      "name": "API scope https://dev.cukerochka.sbs/server/api/v1/relocations?states=CREATED&states=CANCELLED&senderIds=6566&receiverIds=6566&size=100",
+      "file": "dce4860a-2751-4091-a0cb-764389555c4e-attachment.md"
+    },
+    {
+      "case": "[TC-BAT-REL-002] keeperLocationSubtreeOpensBattalion",
+      "name": "API scope https://dev.cukerochka.sbs/server/api/v1/relocations/totals?states=CREATED&states=CANCELLED&senderIds=6566&receiverIds=6566&size=100",
+      "file": "c4a958b2-ca40-4fe7-b48e-de8d9dcf8833-attachment.md"
+    },
+    {
+      "case": "[TC-BAT-REL-002] keeperLocationSubtreeOpensBattalion",
+      "name": "API scope https://dev.cukerochka.sbs/server/api/v1/relocations?senderIds=6569&receiverIds=6569",
+      "file": "adf7ff2d-2acd-4e2c-9e19-616afc1aee30-attachment.md"
+    },
+    {
+      "case": "[TC-BAT-REL-002] keeperLocationSubtreeOpensBattalion",
+      "name": "API scope https://dev.cukerochka.sbs/server/api/v1/relocations/totals?senderIds=6569&receiverIds=6569",
+      "file": "7e66cf62-373b-454e-8194-9d571e7b21c4-attachment.md"
+    },
+    {
+      "case": "cleanup",
+      "name": "cleanup proof — actor 71fb1e11-83b2-4ea0-9eb7-6d51ab7663c6",
+      "file": "7bbefad4-94f1-476f-93d6-aa1283eac16f-attachment.md"
+    },
+    {
+      "case": "cleanup",
+      "name": "cleanup proof — location 6536",
+      "file": "33b6674b-2fd5-4be1-b98d-1406bf242e65-attachment.md"
+    },
+    {
+      "case": "cleanup",
+      "name": "cleanup proof — location 6535",
+      "file": "41e9c511-241b-4c20-a657-c5434aefb780-attachment.md"
+    },
+    {
+      "case": "cleanup",
+      "name": "cleanup proof — location 6534",
+      "file": "4ed8b189-ab68-4a97-b065-87c316c52ec1-attachment.md"
+    },
+    {
+      "case": "cleanup",
+      "name": "cleanup proof — location 6533",
+      "file": "41ae61fc-fa3a-4337-917e-5dc8259e9e1e-attachment.md"
+    },
+    {
+      "case": "cleanup",
+      "name": "cleanup proof — location 6532",
+      "file": "b6bbd92c-849f-4624-81de-89b4c0b4812a-attachment.md"
+    },
+    {
+      "case": "cleanup",
+      "name": "cleanup proof — location 6530",
+      "file": "15b99b2b-e252-4c93-a00d-bc9f49a44d7e-attachment.md"
+    },
+    {
+      "case": "cleanup",
+      "name": "cleanup proof — location 6529",
+      "file": "834baa9c-9228-4998-9a28-4df677ba9af1-attachment.md"
+    },
+    {
+      "case": "cleanup",
+      "name": "cleanup proof — resource 6685",
+      "file": "385f010f-046c-4250-aefd-7e8e604f623f-attachment.md"
+    },
+    {
+      "case": "cleanup",
+      "name": "cleanup proof — actor 2e9c09d1-02b0-4b7b-ae7f-a07cbd8fd957",
+      "file": "451d75b7-7bc6-43f6-a764-ba72924cb2cd-attachment.md"
+    },
+    {
+      "case": "cleanup",
+      "name": "cleanup proof — location 6570",
+      "file": "c53729d2-c4ba-4967-bdcf-9c331d1d8d5e-attachment.md"
+    },
+    {
+      "case": "cleanup",
+      "name": "cleanup proof — location 6569",
+      "file": "ee16b631-a191-47a5-9cf0-4378e42fb867-attachment.md"
+    },
+    {
+      "case": "cleanup",
+      "name": "cleanup proof — location 6568",
+      "file": "12cf255c-487b-41f2-9e2d-fc26a9c626fe-attachment.md"
+    },
+    {
+      "case": "cleanup",
+      "name": "cleanup proof — location 6567",
+      "file": "8873fe23-cdc9-4ef4-8ed3-bb56a91b9e2c-attachment.md"
+    },
+    {
+      "case": "cleanup",
+      "name": "cleanup proof — location 6566",
+      "file": "8e535ba1-eeb2-4567-aa73-b2ae23b5419f-attachment.md"
+    },
+    {
+      "case": "cleanup",
+      "name": "cleanup proof — location 6565",
+      "file": "889b87ac-f1c3-45b5-aafd-39cf00be507f-attachment.md"
+    },
+    {
+      "case": "cleanup",
+      "name": "cleanup proof — location 6564",
+      "file": "248376a5-619d-44da-934f-528119c25c3f-attachment.md"
+    },
+    {
+      "case": "cleanup",
+      "name": "cleanup proof — resource 6706",
+      "file": "b8671031-77b7-4b48-a627-ba548116644a-attachment.md"
+    },
+    {
+      "case": "cleanup",
+      "name": "cleanup proof — actor 913de750-5bc1-4d65-bc43-c10e49f76e35",
+      "file": "205c63bc-957c-402a-be59-8c6c1cebc017-attachment.md"
+    },
+    {
+      "case": "cleanup",
+      "name": "cleanup proof — location 6545",
+      "file": "28fe8109-1b7a-45b0-89aa-1a644ea956d6-attachment.md"
+    },
+    {
+      "case": "cleanup",
+      "name": "cleanup proof — location 6544",
+      "file": "f449dfbb-d37d-4949-bfe8-2705e227eefd-attachment.md"
+    },
+    {
+      "case": "cleanup",
+      "name": "cleanup proof — location 6543",
+      "file": "8dda6f13-bfa5-46be-8531-a9ef31ae85ad-attachment.md"
+    },
+    {
+      "case": "cleanup",
+      "name": "cleanup proof — location 6542",
+      "file": "da752f63-6f27-44ae-8329-6d11d4ab313b-attachment.md"
+    },
+    {
+      "case": "cleanup",
+      "name": "cleanup proof — location 6541",
+      "file": "ffbf9509-00ac-493b-9e0c-a614d03cf7ee-attachment.md"
+    },
+    {
+      "case": "cleanup",
+      "name": "cleanup proof — location 6540",
+      "file": "563a909d-be6c-47b0-a6b0-431a78bf3b16-attachment.md"
+    },
+    {
+      "case": "cleanup",
+      "name": "cleanup proof — location 6539",
+      "file": "d8a28d9c-595c-462c-a996-1e3f35a9125f-attachment.md"
+    },
+    {
+      "case": "cleanup",
+      "name": "cleanup proof — resource 6691",
+      "file": "c529f289-b350-47c9-8ac8-ecd94c2f3abf-attachment.md"
+    },
+    {
+      "case": "cleanup",
+      "name": "cleanup proof — actor 149e7cc4-7b57-4038-967e-4c906a6dec62",
+      "file": "68e79575-9322-499b-874d-5163c6c8cbd6-attachment.md"
+    },
+    {
+      "case": "cleanup",
+      "name": "cleanup proof — location 6558",
+      "file": "734958b2-3b94-498e-b9f9-05a5a75935ec-attachment.md"
+    },
+    {
+      "case": "cleanup",
+      "name": "cleanup proof — location 6557",
+      "file": "4483739e-51d5-4c83-83f2-07b4b93bbd18-attachment.md"
+    },
+    {
+      "case": "cleanup",
+      "name": "cleanup proof — location 6555",
+      "file": "fe441b41-ba3d-43a8-bda2-b9e3f3ae52e4-attachment.md"
+    },
+    {
+      "case": "cleanup",
+      "name": "cleanup proof — location 6553",
+      "file": "c23288d2-7340-4316-8ba2-3ce4105f4973-attachment.md"
+    },
+    {
+      "case": "cleanup",
+      "name": "cleanup proof — location 6552",
+      "file": "dd16346b-da80-488b-8505-eed8cd507f98-attachment.md"
+    },
+    {
+      "case": "cleanup",
+      "name": "cleanup proof — location 6551",
+      "file": "d81fce44-52cd-4eea-8242-461a8fdc3baf-attachment.md"
+    },
+    {
+      "case": "cleanup",
+      "name": "cleanup proof — location 6550",
+      "file": "4c625ad6-5233-4877-9408-04af1f1fc50d-attachment.md"
+    },
+    {
+      "case": "cleanup",
+      "name": "cleanup proof — resource 6696",
+      "file": "dd8b2130-b923-4389-b21e-e41d1b569568-attachment.md"
+    }
+  ],
+  "createdRelocations": [
+    {
+      "case": "[TC-BAT-REL-001] keeperLocationOpensBattalion",
+      "id": 27384,
+      "state": "CREATED",
+      "senderId": 6551,
+      "recipientId": 6558,
+      "description": "TC-BAT-REL-001-active"
+    },
+    {
+      "case": "[TC-BAT-REL-001] keeperLocationOpensBattalion",
+      "id": 27385,
+      "state": "CREATED",
+      "senderId": 6551,
+      "recipientId": 6558,
+      "description": "TC-BAT-REL-001-sent"
+    },
+    {
+      "case": "[TC-BAT-REL-001] keeperLocationOpensBattalion",
+      "id": 27386,
+      "state": "CREATED",
+      "senderId": 6558,
+      "recipientId": 6551,
+      "description": "TC-BAT-REL-001-received"
+    },
+    {
+      "case": "[TC-BAT-REL-001] keeperLocationOpensBattalion",
+      "id": 27387,
+      "state": "CREATED",
+      "senderId": 6552,
+      "recipientId": 6558,
+      "description": "TC-BAT-REL-001-child"
+    },
+    {
+      "case": "[TC-BAT-REL-001] keeperLocationOpensBattalion",
+      "id": 27388,
+      "state": "CREATED",
+      "senderId": 6557,
+      "recipientId": 6558,
+      "description": "TC-BAT-REL-001-foreign"
+    },
+    {
+      "case": "[TC-BAT-REL-004] keeperExplicitChildLocationOpensBattalion",
+      "id": 27362,
+      "state": "CREATED",
+      "senderId": 6530,
+      "recipientId": 6536,
+      "description": "TC-BAT-REL-004-active"
+    },
+    {
+      "case": "[TC-BAT-REL-004] keeperExplicitChildLocationOpensBattalion",
+      "id": 27363,
+      "state": "CREATED",
+      "senderId": 6530,
+      "recipientId": 6536,
+      "description": "TC-BAT-REL-004-sent"
+    },
+    {
+      "case": "[TC-BAT-REL-004] keeperExplicitChildLocationOpensBattalion",
+      "id": 27364,
+      "state": "CREATED",
+      "senderId": 6536,
+      "recipientId": 6530,
+      "description": "TC-BAT-REL-004-received"
+    },
+    {
+      "case": "[TC-BAT-REL-004] keeperExplicitChildLocationOpensBattalion",
+      "id": 27365,
+      "state": "CREATED",
+      "senderId": 6532,
+      "recipientId": 6536,
+      "description": "TC-BAT-REL-004-child"
+    },
+    {
+      "case": "[TC-BAT-REL-004] keeperExplicitChildLocationOpensBattalion",
+      "id": 27366,
+      "state": "CREATED",
+      "senderId": 6535,
+      "recipientId": 6536,
+      "description": "TC-BAT-REL-004-foreign"
+    },
+    {
+      "case": "[TC-BAT-REL-003] keeperFullSubtreeOpensBattalion",
+      "id": 27367,
+      "state": "CREATED",
+      "senderId": 6540,
+      "recipientId": 6545,
+      "description": "TC-BAT-REL-003-active"
+    },
+    {
+      "case": "[TC-BAT-REL-003] keeperFullSubtreeOpensBattalion",
+      "id": 27368,
+      "state": "CREATED",
+      "senderId": 6540,
+      "recipientId": 6545,
+      "description": "TC-BAT-REL-003-sent"
+    },
+    {
+      "case": "[TC-BAT-REL-003] keeperFullSubtreeOpensBattalion",
+      "id": 27369,
+      "state": "CREATED",
+      "senderId": 6545,
+      "recipientId": 6540,
+      "description": "TC-BAT-REL-003-received"
+    },
+    {
+      "case": "[TC-BAT-REL-003] keeperFullSubtreeOpensBattalion",
+      "id": 27370,
+      "state": "CREATED",
+      "senderId": 6541,
+      "recipientId": 6545,
+      "description": "TC-BAT-REL-003-child"
+    },
+    {
+      "case": "[TC-BAT-REL-003] keeperFullSubtreeOpensBattalion",
+      "id": 27371,
+      "state": "CREATED",
+      "senderId": 6544,
+      "recipientId": 6545,
+      "description": "TC-BAT-REL-003-foreign"
+    },
+    {
+      "case": "[TC-BAT-REL-002] keeperLocationSubtreeOpensBattalion",
+      "id": 27393,
+      "state": "CREATED",
+      "senderId": 6565,
+      "recipientId": 6570,
+      "description": "TC-BAT-REL-002-active"
+    },
+    {
+      "case": "[TC-BAT-REL-002] keeperLocationSubtreeOpensBattalion",
+      "id": 27394,
+      "state": "CREATED",
+      "senderId": 6565,
+      "recipientId": 6570,
+      "description": "TC-BAT-REL-002-sent"
+    },
+    {
+      "case": "[TC-BAT-REL-002] keeperLocationSubtreeOpensBattalion",
+      "id": 27395,
+      "state": "CREATED",
+      "senderId": 6570,
+      "recipientId": 6565,
+      "description": "TC-BAT-REL-002-received"
+    },
+    {
+      "case": "[TC-BAT-REL-002] keeperLocationSubtreeOpensBattalion",
+      "id": 27396,
+      "state": "CREATED",
+      "senderId": 6566,
+      "recipientId": 6570,
+      "description": "TC-BAT-REL-002-child"
+    },
+    {
+      "case": "[TC-BAT-REL-002] keeperLocationSubtreeOpensBattalion",
+      "id": 27397,
+      "state": "CREATED",
+      "senderId": 6569,
+      "recipientId": 6570,
+      "description": "TC-BAT-REL-002-foreign"
+    }
+  ],
+  "tcmImport": {
+    "projectId": 1,
+    "remoteRunId": "battalion-location-isolation-dev-20261029-02",
+    "environment": "dev",
+    "runName": "Комірник LOCATION батальйону — ізоляція дочірніх переміщень — dev",
+    "suite": "battalion-relocation-access",
+    "results": [
+      {
+        "testCaseId": "TC-BAT-REL-001",
+        "status": "PASS",
+        "durationMs": 37168,
+        "executedAt": "2026-10-29T12:07:04",
+        "errorMessage": null
+      },
+      {
+        "testCaseId": "TC-BAT-REL-002",
+        "status": "PASS",
+        "durationMs": 37826,
+        "executedAt": "2026-10-29T12:08:08",
+        "errorMessage": null
+      },
+      {
+        "testCaseId": "TC-BAT-REL-003",
+        "status": "PASS",
+        "durationMs": 57214,
+        "executedAt": "2026-10-29T12:05:38",
+        "errorMessage": null
+      },
+      {
+        "testCaseId": "TC-BAT-REL-004",
+        "status": "PASS",
+        "durationMs": 78865,
+        "executedAt": "2026-10-29T12:03:44",
+        "errorMessage": null
+      }
+    ]
+  }
+}

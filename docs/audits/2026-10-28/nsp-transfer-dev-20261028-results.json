@@ -1,0 +1,130 @@
+{
+  "runId": "nsp-transfer-dev-20261028",
+  "counts": {
+    "PASS": 0,
+    "FAIL": 2,
+    "SKIPPED": 11
+  },
+  "configurationFailures": [
+    {
+      "method": "cleanupTransferData",
+      "status": "FAIL",
+      "message": "[Cleanup nsp-transfer-4c075363-b7a9-4030-9e8e-7b31782ed2a8] \nExpecting empty but was: [\"java.lang.RuntimeException: Delete relocation failed: 400 {\"errors\":[{\"field\":\"state\",\"messages\":[\"Це переміщення вже не можна редагувати чи видалити\"]},{\"field\":\"items[0].amount\",\"messages\":[\"Недостатньо залишку ресурсу 'nsp-transfer-4c075363-b7a9-4030-9e8e-7b31782ed2a8-product' у отримувача для скасування переміщення\"]}]}\",\n    \"java.lang.RuntimeException: Fixture setup critical failure: Delete non-series production (status=400, body={\"errors\":[{\"field\":null,\"messages\":[\"Неможливо відмінити виробництво — продукт \\\"nsp-transfer-4c075363-b7a9-4030-9e8e-7b31782ed2a8-product\\\" вже було частково або повністю використано з цієї партії\"]}]}, request=Request method: DELETE Request URI: https://dev.cukerochka.sbs/server/api/v1/non-series-production/1119?storageId=5814 Proxy: <none> Request params: <none> Query params: <none> Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=application/json Cookies: <redacted> Multiparts: <none> Body: <none>)\",\n    \"java.lang.RuntimeException: Delete relocation failed: 400 {\"errors\":[{\"field\":\"items[0].amount\",\"messages\":[\"Недостатньо залишку ресурсу 'nsp-transfer-4c075363-b7a9-4030-9e8e-7b31782ed2a8-raw-_1793199029589_T1' у отримувача для скасування переміщення\"]}]}\",\n    \"org.opentest4j.AssertionFailedError: \nexpected: 200\n but was: 400\"]"
+    },
+    {
+      "method": "cleanupTransferData",
+      "status": "FAIL",
+      "message": "[Cleanup nsp-transfer-836b3757-639f-4a4c-9d88-1320a2db5c9f] \nExpecting empty but was: [\"org.opentest4j.AssertionFailedError: \nexpected: 200\n but was: 400\",\n    \"org.opentest4j.AssertionFailedError: \nexpected: 200\n but was: 400\"]"
+    }
+  ],
+  "results": [
+    {
+      "testCaseId": "TC-NSP-MOVE-API-006",
+      "status": "FAIL",
+      "durationMs": 53773,
+      "executedAt": null,
+      "errorMessage": "Expecting all elements of:\n  [io.restassured.internal.RestAssuredResponseImpl@7d9082ec,\n    io.restassured.internal.RestAssuredResponseImpl@7de669f5]\nto satisfy given requirements, but these elements did not:\n\nio.restassured.internal.RestAssuredResponseImpl@7de669f5\nerror: org.opentest4j.AssertionFailedError: [{\"errors\":[{\"field\":null,\"messages\":[\"Дані змінив інший користувач. Оновіть сторінку та повторіть дію\"]}]}] \nexpected: 200\n but was: 409\nat com.erp.tests.functional.non_series_production.NonSeriesTransferApiTest.lambda$compatibleTransfersDoNotLoseStockUpdates$10(NonSeriesTransferApiTest.java:139)\nat com.erp.tests.functional.non_series_production.NonSeriesTransferApiTest.compatibleTransfersDoNotLoseStockUpdates(NonSeriesTransferApiTest.java:139)\nat java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)\n...(29 remaining lines not displayed - this can be changed with Assertions.setMaxStackTraceElementsDisplayed)"
+    },
+    {
+      "testCaseId": "TC-NSP-MOVE-API-005",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "executedAt": null,
+      "errorMessage": "[Cleanup nsp-transfer-4c075363-b7a9-4030-9e8e-7b31782ed2a8] \nExpecting empty but was: [\"java.lang.RuntimeException: Delete relocation failed: 400 {\"errors\":[{\"field\":\"state\",\"messages\":[\"Це переміщення вже не можна редагувати чи видалити\"]},{\"field\":\"items[0].amount\",\"messages\":[\"Недостатньо залишку ресурсу 'nsp-transfer-4c075363-b7a9-4030-9e8e-7b31782ed2a8-product' у отримувача для скасування переміщення\"]}]}\",\n    \"java.lang.RuntimeException: Fixture setup critical failure: Delete non-series production (status=400, body={\"errors\":[{\"field\":null,\"messages\":[\"Неможливо відмінити виробництво — продукт \\\"nsp-transfer-4c075363-b7a9-4030-9e8e-7b31782ed2a8-product\\\" вже було частково або повністю використано з цієї партії\"]}]}, request=Request method: DELETE Request URI: https://dev.cukerochka.sbs/server/api/v1/non-series-production/1119?storageId=5814 Proxy: <none> Request params: <none> Query params: <none> Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=application/json Cookies: <redacted> Multiparts: <none> Body: <none>)\",\n    \"java.lang.RuntimeException: Delete relocation failed: 400 {\"errors\":[{\"field\":\"items[0].amount\",\"messages\":[\"Недостатньо залишку ресурсу 'nsp-transfer-4c075363-b7a9-4030-9e8e-7b31782ed2a8-raw-_1793199029589_T1' у отримувача для скасування переміщення\"]}]}\",\n    \"org.opentest4j.AssertionFailedError: \nexpected: 200\n but was: 400\"]"
+    },
+    {
+      "testCaseId": "TC-NSP-MOVE-API-010",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "executedAt": null,
+      "errorMessage": "[Cleanup nsp-transfer-4c075363-b7a9-4030-9e8e-7b31782ed2a8] \nExpecting empty but was: [\"java.lang.RuntimeException: Delete relocation failed: 400 {\"errors\":[{\"field\":\"state\",\"messages\":[\"Це переміщення вже не можна редагувати чи видалити\"]},{\"field\":\"items[0].amount\",\"messages\":[\"Недостатньо залишку ресурсу 'nsp-transfer-4c075363-b7a9-4030-9e8e-7b31782ed2a8-product' у отримувача для скасування переміщення\"]}]}\",\n    \"java.lang.RuntimeException: Fixture setup critical failure: Delete non-series production (status=400, body={\"errors\":[{\"field\":null,\"messages\":[\"Неможливо відмінити виробництво — продукт \\\"nsp-transfer-4c075363-b7a9-4030-9e8e-7b31782ed2a8-product\\\" вже було частково або повністю використано з цієї партії\"]}]}, request=Request method: DELETE Request URI: https://dev.cukerochka.sbs/server/api/v1/non-series-production/1119?storageId=5814 Proxy: <none> Request params: <none> Query params: <none> Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=application/json Cookies: <redacted> Multiparts: <none> Body: <none>)\",\n    \"java.lang.RuntimeException: Delete relocation failed: 400 {\"errors\":[{\"field\":\"items[0].amount\",\"messages\":[\"Недостатньо залишку ресурсу 'nsp-transfer-4c075363-b7a9-4030-9e8e-7b31782ed2a8-raw-_1793199029589_T1' у отримувача для скасування переміщення\"]}]}\",\n    \"org.opentest4j.AssertionFailedError: \nexpected: 200\n but was: 400\"]"
+    },
+    {
+      "testCaseId": "TC-NSP-MOVE-API-011",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "executedAt": null,
+      "errorMessage": "[Cleanup nsp-transfer-4c075363-b7a9-4030-9e8e-7b31782ed2a8] \nExpecting empty but was: [\"java.lang.RuntimeException: Delete relocation failed: 400 {\"errors\":[{\"field\":\"state\",\"messages\":[\"Це переміщення вже не можна редагувати чи видалити\"]},{\"field\":\"items[0].amount\",\"messages\":[\"Недостатньо залишку ресурсу 'nsp-transfer-4c075363-b7a9-4030-9e8e-7b31782ed2a8-product' у отримувача для скасування переміщення\"]}]}\",\n    \"java.lang.RuntimeException: Fixture setup critical failure: Delete non-series production (status=400, body={\"errors\":[{\"field\":null,\"messages\":[\"Неможливо відмінити виробництво — продукт \\\"nsp-transfer-4c075363-b7a9-4030-9e8e-7b31782ed2a8-product\\\" вже було частково або повністю використано з цієї партії\"]}]}, request=Request method: DELETE Request URI: https://dev.cukerochka.sbs/server/api/v1/non-series-production/1119?storageId=5814 Proxy: <none> Request params: <none> Query params: <none> Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=application/json Cookies: <redacted> Multiparts: <none> Body: <none>)\",\n    \"java.lang.RuntimeException: Delete relocation failed: 400 {\"errors\":[{\"field\":\"items[0].amount\",\"messages\":[\"Недостатньо залишку ресурсу 'nsp-transfer-4c075363-b7a9-4030-9e8e-7b31782ed2a8-raw-_1793199029589_T1' у отримувача для скасування переміщення\"]}]}\",\n    \"org.opentest4j.AssertionFailedError: \nexpected: 200\n but was: 400\"]"
+    },
+    {
+      "testCaseId": "TC-NSP-MOVE-API-001",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "executedAt": null,
+      "errorMessage": "[Cleanup nsp-transfer-4c075363-b7a9-4030-9e8e-7b31782ed2a8] \nExpecting empty but was: [\"java.lang.RuntimeException: Delete relocation failed: 400 {\"errors\":[{\"field\":\"state\",\"messages\":[\"Це переміщення вже не можна редагувати чи видалити\"]},{\"field\":\"items[0].amount\",\"messages\":[\"Недостатньо залишку ресурсу 'nsp-transfer-4c075363-b7a9-4030-9e8e-7b31782ed2a8-product' у отримувача для скасування переміщення\"]}]}\",\n    \"java.lang.RuntimeException: Fixture setup critical failure: Delete non-series production (status=400, body={\"errors\":[{\"field\":null,\"messages\":[\"Неможливо відмінити виробництво — продукт \\\"nsp-transfer-4c075363-b7a9-4030-9e8e-7b31782ed2a8-product\\\" вже було частково або повністю використано з цієї партії\"]}]}, request=Request method: DELETE Request URI: https://dev.cukerochka.sbs/server/api/v1/non-series-production/1119?storageId=5814 Proxy: <none> Request params: <none> Query params: <none> Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=application/json Cookies: <redacted> Multiparts: <none> Body: <none>)\",\n    \"java.lang.RuntimeException: Delete relocation failed: 400 {\"errors\":[{\"field\":\"items[0].amount\",\"messages\":[\"Недостатньо залишку ресурсу 'nsp-transfer-4c075363-b7a9-4030-9e8e-7b31782ed2a8-raw-_1793199029589_T1' у отримувача для скасування переміщення\"]}]}\",\n    \"org.opentest4j.AssertionFailedError: \nexpected: 200\n but was: 400\"]"
+    },
+    {
+      "testCaseId": "TC-NSP-MOVE-API-003",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "executedAt": null,
+      "errorMessage": "[Cleanup nsp-transfer-4c075363-b7a9-4030-9e8e-7b31782ed2a8] \nExpecting empty but was: [\"java.lang.RuntimeException: Delete relocation failed: 400 {\"errors\":[{\"field\":\"state\",\"messages\":[\"Це переміщення вже не можна редагувати чи видалити\"]},{\"field\":\"items[0].amount\",\"messages\":[\"Недостатньо залишку ресурсу 'nsp-transfer-4c075363-b7a9-4030-9e8e-7b31782ed2a8-product' у отримувача для скасування переміщення\"]}]}\",\n    \"java.lang.RuntimeException: Fixture setup critical failure: Delete non-series production (status=400, body={\"errors\":[{\"field\":null,\"messages\":[\"Неможливо відмінити виробництво — продукт \\\"nsp-transfer-4c075363-b7a9-4030-9e8e-7b31782ed2a8-product\\\" вже було частково або повністю використано з цієї партії\"]}]}, request=Request method: DELETE Request URI: https://dev.cukerochka.sbs/server/api/v1/non-series-production/1119?storageId=5814 Proxy: <none> Request params: <none> Query params: <none> Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=application/json Cookies: <redacted> Multiparts: <none> Body: <none>)\",\n    \"java.lang.RuntimeException: Delete relocation failed: 400 {\"errors\":[{\"field\":\"items[0].amount\",\"messages\":[\"Недостатньо залишку ресурсу 'nsp-transfer-4c075363-b7a9-4030-9e8e-7b31782ed2a8-raw-_1793199029589_T1' у отримувача для скасування переміщення\"]}]}\",\n    \"org.opentest4j.AssertionFailedError: \nexpected: 200\n but was: 400\"]"
+    },
+    {
+      "testCaseId": "TC-NSP-MOVE-API-009",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "executedAt": null,
+      "errorMessage": "[Cleanup nsp-transfer-4c075363-b7a9-4030-9e8e-7b31782ed2a8] \nExpecting empty but was: [\"java.lang.RuntimeException: Delete relocation failed: 400 {\"errors\":[{\"field\":\"state\",\"messages\":[\"Це переміщення вже не можна редагувати чи видалити\"]},{\"field\":\"items[0].amount\",\"messages\":[\"Недостатньо залишку ресурсу 'nsp-transfer-4c075363-b7a9-4030-9e8e-7b31782ed2a8-product' у отримувача для скасування переміщення\"]}]}\",\n    \"java.lang.RuntimeException: Fixture setup critical failure: Delete non-series production (status=400, body={\"errors\":[{\"field\":null,\"messages\":[\"Неможливо відмінити виробництво — продукт \\\"nsp-transfer-4c075363-b7a9-4030-9e8e-7b31782ed2a8-product\\\" вже було частково або повністю використано з цієї партії\"]}]}, request=Request method: DELETE Request URI: https://dev.cukerochka.sbs/server/api/v1/non-series-production/1119?storageId=5814 Proxy: <none> Request params: <none> Query params: <none> Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=application/json Cookies: <redacted> Multiparts: <none> Body: <none>)\",\n    \"java.lang.RuntimeException: Delete relocation failed: 400 {\"errors\":[{\"field\":\"items[0].amount\",\"messages\":[\"Недостатньо залишку ресурсу 'nsp-transfer-4c075363-b7a9-4030-9e8e-7b31782ed2a8-raw-_1793199029589_T1' у отримувача для скасування переміщення\"]}]}\",\n    \"org.opentest4j.AssertionFailedError: \nexpected: 200\n but was: 400\"]"
+    },
+    {
+      "testCaseId": "TC-NSP-MOVE-API-002",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "executedAt": null,
+      "errorMessage": "[Cleanup nsp-transfer-4c075363-b7a9-4030-9e8e-7b31782ed2a8] \nExpecting empty but was: [\"java.lang.RuntimeException: Delete relocation failed: 400 {\"errors\":[{\"field\":\"state\",\"messages\":[\"Це переміщення вже не можна редагувати чи видалити\"]},{\"field\":\"items[0].amount\",\"messages\":[\"Недостатньо залишку ресурсу 'nsp-transfer-4c075363-b7a9-4030-9e8e-7b31782ed2a8-product' у отримувача для скасування переміщення\"]}]}\",\n    \"java.lang.RuntimeException: Fixture setup critical failure: Delete non-series production (status=400, body={\"errors\":[{\"field\":null,\"messages\":[\"Неможливо відмінити виробництво — продукт \\\"nsp-transfer-4c075363-b7a9-4030-9e8e-7b31782ed2a8-product\\\" вже було частково або повністю використано з цієї партії\"]}]}, request=Request method: DELETE Request URI: https://dev.cukerochka.sbs/server/api/v1/non-series-production/1119?storageId=5814 Proxy: <none> Request params: <none> Query params: <none> Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=application/json Cookies: <redacted> Multiparts: <none> Body: <none>)\",\n    \"java.lang.RuntimeException: Delete relocation failed: 400 {\"errors\":[{\"field\":\"items[0].amount\",\"messages\":[\"Недостатньо залишку ресурсу 'nsp-transfer-4c075363-b7a9-4030-9e8e-7b31782ed2a8-raw-_1793199029589_T1' у отримувача для скасування переміщення\"]}]}\",\n    \"org.opentest4j.AssertionFailedError: \nexpected: 200\n but was: 400\"]"
+    },
+    {
+      "testCaseId": "TC-NSP-MOVE-API-004",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "executedAt": null,
+      "errorMessage": "[Cleanup nsp-transfer-4c075363-b7a9-4030-9e8e-7b31782ed2a8] \nExpecting empty but was: [\"java.lang.RuntimeException: Delete relocation failed: 400 {\"errors\":[{\"field\":\"state\",\"messages\":[\"Це переміщення вже не можна редагувати чи видалити\"]},{\"field\":\"items[0].amount\",\"messages\":[\"Недостатньо залишку ресурсу 'nsp-transfer-4c075363-b7a9-4030-9e8e-7b31782ed2a8-product' у отримувача для скасування переміщення\"]}]}\",\n    \"java.lang.RuntimeException: Fixture setup critical failure: Delete non-series production (status=400, body={\"errors\":[{\"field\":null,\"messages\":[\"Неможливо відмінити виробництво — продукт \\\"nsp-transfer-4c075363-b7a9-4030-9e8e-7b31782ed2a8-product\\\" вже було частково або повністю використано з цієї партії\"]}]}, request=Request method: DELETE Request URI: https://dev.cukerochka.sbs/server/api/v1/non-series-production/1119?storageId=5814 Proxy: <none> Request params: <none> Query params: <none> Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=application/json Cookies: <redacted> Multiparts: <none> Body: <none>)\",\n    \"java.lang.RuntimeException: Delete relocation failed: 400 {\"errors\":[{\"field\":\"items[0].amount\",\"messages\":[\"Недостатньо залишку ресурсу 'nsp-transfer-4c075363-b7a9-4030-9e8e-7b31782ed2a8-raw-_1793199029589_T1' у отримувача для скасування переміщення\"]}]}\",\n    \"org.opentest4j.AssertionFailedError: \nexpected: 200\n but was: 400\"]"
+    },
+    {
+      "testCaseId": "TC-NSP-MOVE-API-007",
+      "status": "SKIPPED",
+      "durationMs": 1,
+      "executedAt": null,
+      "errorMessage": "[Cleanup nsp-transfer-4c075363-b7a9-4030-9e8e-7b31782ed2a8] \nExpecting empty but was: [\"java.lang.RuntimeException: Delete relocation failed: 400 {\"errors\":[{\"field\":\"state\",\"messages\":[\"Це переміщення вже не можна редагувати чи видалити\"]},{\"field\":\"items[0].amount\",\"messages\":[\"Недостатньо залишку ресурсу 'nsp-transfer-4c075363-b7a9-4030-9e8e-7b31782ed2a8-product' у отримувача для скасування переміщення\"]}]}\",\n    \"java.lang.RuntimeException: Fixture setup critical failure: Delete non-series production (status=400, body={\"errors\":[{\"field\":null,\"messages\":[\"Неможливо відмінити виробництво — продукт \\\"nsp-transfer-4c075363-b7a9-4030-9e8e-7b31782ed2a8-product\\\" вже було частково або повністю використано з цієї партії\"]}]}, request=Request method: DELETE Request URI: https://dev.cukerochka.sbs/server/api/v1/non-series-production/1119?storageId=5814 Proxy: <none> Request params: <none> Query params: <none> Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=application/json Cookies: <redacted> Multiparts: <none> Body: <none>)\",\n    \"java.lang.RuntimeException: Delete relocation failed: 400 {\"errors\":[{\"field\":\"items[0].amount\",\"messages\":[\"Недостатньо залишку ресурсу 'nsp-transfer-4c075363-b7a9-4030-9e8e-7b31782ed2a8-raw-_1793199029589_T1' у отримувача для скасування переміщення\"]}]}\",\n    \"org.opentest4j.AssertionFailedError: \nexpected: 200\n but was: 400\"]"
+    },
+    {
+      "testCaseId": "TC-NSP-MOVE-API-008",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "executedAt": null,
+      "errorMessage": "[Cleanup nsp-transfer-4c075363-b7a9-4030-9e8e-7b31782ed2a8] \nExpecting empty but was: [\"java.lang.RuntimeException: Delete relocation failed: 400 {\"errors\":[{\"field\":\"state\",\"messages\":[\"Це переміщення вже не можна редагувати чи видалити\"]},{\"field\":\"items[0].amount\",\"messages\":[\"Недостатньо залишку ресурсу 'nsp-transfer-4c075363-b7a9-4030-9e8e-7b31782ed2a8-product' у отримувача для скасування переміщення\"]}]}\",\n    \"java.lang.RuntimeException: Fixture setup critical failure: Delete non-series production (status=400, body={\"errors\":[{\"field\":null,\"messages\":[\"Неможливо відмінити виробництво — продукт \\\"nsp-transfer-4c075363-b7a9-4030-9e8e-7b31782ed2a8-product\\\" вже було частково або повністю використано з цієї партії\"]}]}, request=Request method: DELETE Request URI: https://dev.cukerochka.sbs/server/api/v1/non-series-production/1119?storageId=5814 Proxy: <none> Request params: <none> Query params: <none> Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=application/json Cookies: <redacted> Multiparts: <none> Body: <none>)\",\n    \"java.lang.RuntimeException: Delete relocation failed: 400 {\"errors\":[{\"field\":\"items[0].amount\",\"messages\":[\"Недостатньо залишку ресурсу 'nsp-transfer-4c075363-b7a9-4030-9e8e-7b31782ed2a8-raw-_1793199029589_T1' у отримувача для скасування переміщення\"]}]}\",\n    \"org.opentest4j.AssertionFailedError: \nexpected: 200\n but was: 400\"]"
+    },
+    {
+      "testCaseId": "TC-NSP-MOVE-UI-001",
+      "status": "FAIL",
+      "durationMs": 47004,
+      "executedAt": null,
+      "errorMessage": "Error {\n  message='Timeout 30000ms exceeded.\n  name='TimeoutError\n  stack='TimeoutError: Timeout 30000ms exceeded.\n    at ProgressController.run (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-10434822213537657850\\package\\lib\\server\\progress.js:75:26)\n    at Frame.click (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-10434822213537657850\\package\\lib\\server\\frames.js:1021:23)\n    at FrameDispatcher.click (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-10434822213537657850\\package\\lib\\server\\dispatchers\\frameDispatcher.js:159:30)\n    at FrameDispatcher._handleCommand (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-10434822213537657850\\package\\lib\\server\\dispatchers\\dispatcher.js:94:40)\n    at DispatcherConnection.dispatch (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-10434822213537657850\\package\\lib\\server\\dispatchers\\dispatcher.js:361:39)\n}\nCall log:\n-   - waiting for getByRole(AriaRole.COMBOBOX, new Page.GetByRoleOptions().setName(\"Оберіть несерійний виріб...\"))"
+    },
+    {
+      "testCaseId": "TC-NSP-MOVE-UI-002",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "executedAt": null,
+      "errorMessage": "[Cleanup nsp-transfer-836b3757-639f-4a4c-9d88-1320a2db5c9f] \nExpecting empty but was: [\"org.opentest4j.AssertionFailedError: \nexpected: 200\n but was: 400\",\n    \"org.opentest4j.AssertionFailedError: \nexpected: 200\n but was: 400\"]"
+    }
+  ],
+  "evidence": [
+    {
+      "test": "[TC-NSP-MOVE-UI-002] nonSeriesCheckboxOffersProductAndSendsItsBatch",
+      "name": "TC-NSP-MOVE-UI-002 - failure",
+      "file": "nsp-transfer-dev-20261028-evidence\\75b0fb04-d639-4866-b638-1dfab9a1bcde-attachment.png"
+    },
+    {
+      "test": "[TC-NSP-MOVE-UI-001] existingProductCanBeProducedThroughFormWithoutStatus",
+      "name": "TC-NSP-MOVE-UI-001 - failure",
+      "file": "nsp-transfer-dev-20261028-evidence\\d4ae4afe-59c1-4965-9efe-1c01f055af60-attachment.png"
+    },
+    {
+      "test": "[TC-NSP-MOVE-API-006] compatibleTransfersDoNotLoseStockUpdates",
+      "name": "Concurrent request intervals",
+      "file": "nsp-transfer-dev-20261028-evidence\\4c1c7b85-5933-4b87-9180-b7814abcdb25-attachment.txt"
+    }
+  ]
+}

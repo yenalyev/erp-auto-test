@@ -23,7 +23,7 @@
     },
     "type": {
       "type": "string",
-      "enum": ["PRODUCTION", "DISASSEMBLE"]
+      "enum": ["PRODUCTION", "DISASSEMBLE", "CUTTING"]
     },
     "version": {
       "type": "integer",

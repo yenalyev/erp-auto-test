@@ -1,0 +1,5 @@
+# SUPPLIER_INVOICE_GET
+
+```
+{"id":117,"supplier":{"id":16300,"name":"invoice-import-control-loc_1797262449167_T1"},"number":"IP6ac46748e29c-auto-sum","documentDate":"2026-12-14","status":"DRAFT","comment":null,"services":[{"id":16301,"name":"IP6ac46748e29c-service-loc_1797262453770_T1"},{"id":14895,"name":"Служба зв'язку"}],"lines":[{"id":136,"position":0,"kind":"UNKNOWN","resourceId":null,"equipmentModelId":null,"itemName":"IP6ac46748e29c документарна назва","unit":"шт.","accResourceId":"IP6ac46748e29c документарна назва","amount":4.00000,"unitPrice":10.25000,"nomenclatureCode":null,"documentUnit":null,"grade":null,"sum":41.00,"manualSum":null,"matched":0,"matches":[],"units":[]}],"files":[],"declared":4.00000,"matched":0,"unit":"шт.","awaitingGoods":false,"closedAt":null,"closedBy":null,"cancelledAt":null,"cancelledBy":null,"createdAt":"2026-12-14T15:34:17.773556Z","createdBy":"vector","version":2,"operations":["EDIT","IDENTIFY","DELETE","ENTER","MATCH","CANCEL"],"closeBlockedBy":"FORBIDDEN","reopened":false,"sourceReceipt":null,"review":{"ready":false,"attention":[],"incompleteKits":[]}}
+```

@@ -1,0 +1,52 @@
+{
+  "remoteRunId": "eqqty-20261126-r1",
+  "runName": "Обладнання — поле «Кількість» (eqqty-20261126-r1)",
+  "environment": "dev",
+  "suite": "equipment-quantity",
+  "results": [
+    {
+      "testCaseId": "TC-EQU-QTY-API-001",
+      "status": "PASS",
+      "durationMs": 5310,
+      "executedAt": "2026-11-26T11:13:57"
+    },
+    {
+      "testCaseId": "TC-EQU-QTY-API-002",
+      "status": "PASS",
+      "durationMs": 9062,
+      "executedAt": "2026-11-26T11:14:08"
+    },
+    {
+      "testCaseId": "TC-EQU-QTY-API-003",
+      "status": "PASS",
+      "durationMs": 4982,
+      "executedAt": "2026-11-26T11:14:03"
+    },
+    {
+      "testCaseId": "TC-EQU-QTY-UI-001",
+      "status": "PASS",
+      "durationMs": 4238,
+      "executedAt": "2026-11-26T11:14:36"
+    },
+    {
+      "testCaseId": "TC-EQU-QTY-UI-002",
+      "status": "FAIL",
+      "durationMs": 8721,
+      "executedAt": "2026-11-26T11:15:03",
+      "errorMessage": "На ERP dev немає видимого інфозначка біля поля «Кількість». Точний текст тултіпа з'являється при наведенні на саме поле."
+    },
+    {
+      "testCaseId": "TC-EQU-QTY-UI-003",
+      "status": "FAIL",
+      "durationMs": 9497,
+      "executedAt": "2026-11-26T11:14:40",
+      "errorMessage": "Початковий автотест вимагав disabled для кнопки «Зберегти» при значенні 0. Це обмеження реалізації не задане вимогою. Результат цього виконання потребує ретесту перевірки відправлення."
+    },
+    {
+      "testCaseId": "TC-EQU-QTY-UI-004",
+      "status": "PASS",
+      "durationMs": 12336,
+      "executedAt": "2026-11-26T11:14:50"
+    }
+  ]
+}

@@ -1,0 +1,102 @@
+{
+  "environment": "dev",
+  "baseUrl": "https://dev.cukerochka.sbs",
+  "backendUrl": "https://dev.cukerochka.sbs/server",
+  "run": "expense-tooltip-dev-20261216-r3",
+  "counts": {
+    "FAIL": 4
+  },
+  "configurationFailures": [],
+  "results": [
+    {
+      "testCaseId": "TC-EXP-UI-004",
+      "status": "FAIL",
+      "durationMs": 20661,
+      "errorMessage": "Locator expected to be visible\nCall log:\n  - Locator.expect with timeout 5000ms\n  - waiting for getByText(\"Пошук за описом\", new Page.GetByTextOptions().setExact(true))",
+      "executedAt": "2026-12-16T10:06:49"
+    },
+    {
+      "testCaseId": "TC-EXP-UI-009",
+      "status": "FAIL",
+      "durationMs": 18659,
+      "errorMessage": "Locator expected to have count: 0\nReceived: 1\n\nCall log:\n  - Locator.expect with timeout 5000ms\n  - waiting for locator(\"[data-slot='tooltip-content']:visible\")\n    9 × locator resolved to 1 element\n      - unexpected value \"1\"",
+      "executedAt": "2026-12-16T10:07:11"
+    },
+    {
+      "testCaseId": "TC-EXP-UI-007",
+      "status": "FAIL",
+      "durationMs": 16294,
+      "errorMessage": "Locator expected to have count: 0\nReceived: 1\n\nCall log:\n  - Locator.expect with timeout 5000ms\n  - waiting for locator(\"[data-slot='tooltip-content']:visible\")\n    9 × locator resolved to 1 element\n      - unexpected value \"1\"",
+      "executedAt": "2026-12-16T10:07:30"
+    },
+    {
+      "testCaseId": "TC-EXP-UI-008",
+      "status": "FAIL",
+      "durationMs": 17280,
+      "errorMessage": "Locator expected to have count: 0\nReceived: 1\n\nCall log:\n  - Locator.expect with timeout 5000ms\n  - waiting for locator(\"[data-slot='tooltip-content']:visible\")\n    9 × locator resolved to 1 element\n      - unexpected value \"1\"",
+      "executedAt": "2026-12-16T10:07:47"
+    }
+  ],
+  "missing": [
+    "TC-EXP-API-001",
+    "TC-EXP-API-002",
+    "TC-EXP-API-003",
+    "TC-EXP-API-004",
+    "TC-EXP-API-005",
+    "TC-EXP-API-006",
+    "TC-EXP-API-007",
+    "TC-EXP-UI-001",
+    "TC-EXP-UI-002",
+    "TC-EXP-UI-003",
+    "TC-EXP-UI-005",
+    "TC-EXP-UI-006"
+  ],
+  "screenshots": [
+    "docs\\audits\\2026-12-16\\expense-description-tooltip-r1\\expense-tooltip-dev-20261216-r3\\1b68da5d-b5f2-49d7-a82d-3cbe5df0be0e-attachment.png",
+    "docs\\audits\\2026-12-16\\expense-description-tooltip-r1\\expense-tooltip-dev-20261216-r3\\53bf777f-04b9-404f-bcb3-fcb905096998-attachment.png",
+    "docs\\audits\\2026-12-16\\expense-description-tooltip-r1\\expense-tooltip-dev-20261216-r3\\a76822ec-fa08-45a6-a569-61e83e43d28d-attachment.png",
+    "docs\\audits\\2026-12-16\\expense-description-tooltip-r1\\expense-tooltip-dev-20261216-r3\\918836b7-a347-45a7-b530-c2578b69de04-attachment.png",
+    "docs\\audits\\2026-12-16\\expense-description-tooltip-r1\\expense-tooltip-dev-20261216-r3\\2a0a74b9-7385-48a9-96a9-4c33327b5ca4-attachment.png",
+    "docs\\audits\\2026-12-16\\expense-description-tooltip-r1\\expense-tooltip-dev-20261216-r3\\99ba6ebd-07cc-4e7d-817f-6b40461929b0-attachment.png",
+    "docs\\audits\\2026-12-16\\expense-description-tooltip-r1\\expense-tooltip-dev-20261216-r3\\e47184ce-ef77-4ec9-b5d3-5be03f5d3080-attachment.png",
+    "docs\\audits\\2026-12-16\\expense-description-tooltip-r1\\expense-tooltip-dev-20261216-r3\\4d0f5186-5c77-49f4-92af-5174cc5ee687-attachment.png",
+    "docs\\audits\\2026-12-16\\expense-description-tooltip-r1\\expense-tooltip-dev-20261216-r3\\4c73a8bb-eedd-4b0c-8a1f-2d65c0c5ed30-attachment.png"
+  ],
+  "tcmImport": {
+    "projectId": 1,
+    "remoteRunId": "expense-tooltip-dev-20261216-r3",
+    "environment": "dev",
+    "suite": "expense-write-off",
+    "runName": "Списання витрат — expense-tooltip-dev-20261216-r3",
+    "results": [
+      {
+        "testCaseId": "TC-EXP-UI-004",
+        "status": "FAIL",
+        "durationMs": 20661,
+        "errorMessage": "Locator expected to be visible\nCall log:\n  - Locator.expect with timeout 5000ms\n  - waiting for getByText(\"Пошук за описом\", new Page.GetByTextOptions().setExact(true))",
+        "executedAt": "2026-12-16T10:06:49"
+      },
+      {
+        "testCaseId": "TC-EXP-UI-009",
+        "status": "FAIL",
+        "durationMs": 18659,
+        "errorMessage": "Locator expected to have count: 0\nReceived: 1\n\nCall log:\n  - Locator.expect with timeout 5000ms\n  - waiting for locator(\"[data-slot='tooltip-content']:visible\")\n    9 × locator resolved to 1 element\n      - unexpected value \"1\"",
+        "executedAt": "2026-12-16T10:07:11"
+      },
+      {
+        "testCaseId": "TC-EXP-UI-007",
+        "status": "FAIL",
+        "durationMs": 16294,
+        "errorMessage": "Locator expected to have count: 0\nReceived: 1\n\nCall log:\n  - Locator.expect with timeout 5000ms\n  - waiting for locator(\"[data-slot='tooltip-content']:visible\")\n    9 × locator resolved to 1 element\n      - unexpected value \"1\"",
+        "executedAt": "2026-12-16T10:07:30"
+      },
+      {
+        "testCaseId": "TC-EXP-UI-008",
+        "status": "FAIL",
+        "durationMs": 17280,
+        "errorMessage": "Locator expected to have count: 0\nReceived: 1\n\nCall log:\n  - Locator.expect with timeout 5000ms\n  - waiting for locator(\"[data-slot='tooltip-content']:visible\")\n    9 × locator resolved to 1 element\n      - unexpected value \"1\"",
+        "executedAt": "2026-12-16T10:07:47"
+      }
+    ]
+  }
+}

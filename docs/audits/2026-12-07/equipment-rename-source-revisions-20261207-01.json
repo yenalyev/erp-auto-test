@@ -1,0 +1,30 @@
+{
+  "backend": {
+    "url": "https://forgejo.faita.army/CandyShop/candyshop-backend.git",
+    "workingBranch": "codex/planerka",
+    "workingSha": "6a68b563ff5365ac38b79e34ad2c56f1e898ae7b",
+    "cachedDevelopSha": "d500957702f88c62ecb43fce12e7dceef644abf3",
+    "fetch": "FAILED authentication; no checkout update; dirty working tree",
+    "readRevision": "d500957702f88c62ecb43fce12e7dceef644abf3",
+    "freshnessConfirmed": false,
+    "readFiles": [
+      "EquipmentProvider.java",
+      "EquipmentCreateRequest.java",
+      "EquipmentRequest.java",
+      "EquipmentValidator.java",
+      "PermissionCatalog.java",
+      "EquipmentExportService.java",
+      "EquipmentHistoryExportService.java",
+      "AuditLogFacade.java"
+    ]
+  },
+  "frontend": {
+    "url": "https://forgejo.faita.army/CandyShop/candyshop-frontend.git",
+    "workingBranch": "codex/planerka",
+    "workingSha": "06a511c0d797c26fc0a7dc6f9188ea3a9f1a00e9",
+    "cachedDevelopSha": "c77c841877311e6c279a0a268de9383c8d90e887",
+    "fetch": "FAILED authentication, interactive prompt disabled; no checkout update; dirty working tree",
+    "readRevision": "c77c841877311e6c279a0a268de9383c8d90e887",
+    "freshnessConfirmed": false
+  }
+}

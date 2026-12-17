@@ -1,0 +1,210 @@
+{
+  "environment": "dev",
+  "sourceBuild": "C:\\Users\\gigam\\IdeaProjects\\erp-auto-test\\target\\battalion-relocation-access-dev-20261027-03",
+  "storages": [
+    {
+      "id": 5439,
+      "name": "bat-rel-parent-loc_1793107757895_T1"
+    },
+    {
+      "id": 5440,
+      "name": "bat-rel-root-loc_1793107758265_T1"
+    },
+    {
+      "id": 5441,
+      "name": "bat-rel-child-loc_1793107758770_T1"
+    },
+    {
+      "id": 5442,
+      "name": "bat-rel-crew-loc_1793107759073_T1"
+    },
+    {
+      "id": 5443,
+      "name": "bat-rel-point-loc_1793107759396_T1"
+    },
+    {
+      "id": 5444,
+      "name": "bat-rel-foreign-loc_1793107759702_T1"
+    },
+    {
+      "id": 5445,
+      "name": "bat-rel-counterparty-loc_1793107760069_T1"
+    },
+    {
+      "id": 5429,
+      "name": "bat-rel-parent-loc_1793107696241_T1"
+    },
+    {
+      "id": 5430,
+      "name": "bat-rel-root-loc_1793107696736_T1"
+    },
+    {
+      "id": 5431,
+      "name": "bat-rel-child-loc_1793107697229_T1"
+    },
+    {
+      "id": 5432,
+      "name": "bat-rel-crew-loc_1793107697692_T1"
+    },
+    {
+      "id": 5433,
+      "name": "bat-rel-point-loc_1793107698118_T1"
+    },
+    {
+      "id": 5434,
+      "name": "bat-rel-foreign-loc_1793107698624_T1"
+    },
+    {
+      "id": 5435,
+      "name": "bat-rel-counterparty-loc_1793107699095_T1"
+    },
+    {
+      "id": 5418,
+      "name": "bat-rel-parent-loc_1793107595595_T1"
+    },
+    {
+      "id": 5419,
+      "name": "bat-rel-root-loc_1793107599861_T1"
+    },
+    {
+      "id": 5420,
+      "name": "bat-rel-child-loc_1793107601240_T1"
+    },
+    {
+      "id": 5421,
+      "name": "bat-rel-crew-loc_1793107601803_T1"
+    },
+    {
+      "id": 5422,
+      "name": "bat-rel-point-loc_1793107602340_T1"
+    },
+    {
+      "id": 5423,
+      "name": "bat-rel-foreign-loc_1793107602782_T1"
+    },
+    {
+      "id": 5424,
+      "name": "bat-rel-counterparty-loc_1793107603206_T1"
+    }
+  ],
+  "resources": [
+    {
+      "id": 6111,
+      "name": "bat-rel-resource_1793107760430_T1"
+    },
+    {
+      "id": 6110,
+      "name": "bat-rel-resource_1793107699535_T1"
+    },
+    {
+      "id": 6103,
+      "name": "bat-rel-resource_1793107603762_T1"
+    }
+  ],
+  "relocations": [
+    {
+      "id": 26400,
+      "description": "TC-BAT-REL-002-active",
+      "senderId": 5440,
+      "recipientId": 5445
+    },
+    {
+      "id": 26401,
+      "description": "TC-BAT-REL-002-sent",
+      "senderId": 5440,
+      "recipientId": 5445
+    },
+    {
+      "id": 26402,
+      "description": "TC-BAT-REL-002-received",
+      "senderId": 5445,
+      "recipientId": 5440
+    },
+    {
+      "id": 26403,
+      "description": "TC-BAT-REL-002-child",
+      "senderId": 5441,
+      "recipientId": 5445
+    },
+    {
+      "id": 26404,
+      "description": "TC-BAT-REL-002-foreign",
+      "senderId": 5444,
+      "recipientId": 5445
+    },
+    {
+      "id": 26395,
+      "description": "TC-BAT-REL-001-active",
+      "senderId": 5430,
+      "recipientId": 5435
+    },
+    {
+      "id": 26396,
+      "description": "TC-BAT-REL-001-sent",
+      "senderId": 5430,
+      "recipientId": 5435
+    },
+    {
+      "id": 26397,
+      "description": "TC-BAT-REL-001-received",
+      "senderId": 5435,
+      "recipientId": 5430
+    },
+    {
+      "id": 26398,
+      "description": "TC-BAT-REL-001-child",
+      "senderId": 5431,
+      "recipientId": 5435
+    },
+    {
+      "id": 26399,
+      "description": "TC-BAT-REL-001-foreign",
+      "senderId": 5434,
+      "recipientId": 5435
+    },
+    {
+      "id": 26380,
+      "description": "TC-BAT-REL-003-active",
+      "senderId": 5419,
+      "recipientId": 5424
+    },
+    {
+      "id": 26381,
+      "description": "TC-BAT-REL-003-sent",
+      "senderId": 5419,
+      "recipientId": 5424
+    },
+    {
+      "id": 26382,
+      "description": "TC-BAT-REL-003-received",
+      "senderId": 5424,
+      "recipientId": 5419
+    },
+    {
+      "id": 26383,
+      "description": "TC-BAT-REL-003-child",
+      "senderId": 5420,
+      "recipientId": 5424
+    },
+    {
+      "id": 26384,
+      "description": "TC-BAT-REL-003-foreign",
+      "senderId": 5423,
+      "recipientId": 5424
+    }
+  ],
+  "users": [
+    {
+      "id": "b8d7254a-50f6-4f36-a549-b63225edf720",
+      "username": "autotest-unit-komirnik-8fcace820595"
+    },
+    {
+      "id": "2530bac4-86f0-4a3e-a463-3e160faa80b4",
+      "username": "autotest-unit-komirnik-a7b72579ab4b"
+    },
+    {
+      "id": "1d82a9fa-64b0-455c-994d-5cf43b6445d0",
+      "username": "autotest-unit-komirnik-68febc320f4a"
+    }
+  ]
+}

@@ -36,7 +36,7 @@ for test_id, title, ac, body in re.findall(
         status='ACTIVE', testType='UI' if ui else 'FUNCTIONAL',
         tags='export-analytics,relocation,excel,columns,duplicates,automated,dev',
         apiAutomationIds=[] if ui else [test_id], uiAutomationIds=[test_id] if ui else []))
-assert len(core.ACCEPTANCE_CRITERIA) == 6 and len(core.CASES) == 8
+assert len(core.ACCEPTANCE_CRITERIA) == 6 and len(core.CASES) == 9
 
 def payload():
     return dict(feature=dict(featureId=core.FEATURE_ID, parentFeatureId=core.FEATURE_PARENT_ID,
@@ -83,7 +83,7 @@ def import_run(client, path):
             data=json.dumps(body,ensure_ascii=False).encode(),
             headers=headers)
         with urllib.request.urlopen(req,timeout=60) as response: imported=json.load(response)
-    assert imported['matched']==8 and not imported['unmatched'] and not imported['outOfScope']
+    assert imported['matched']==len(body['results']) and not imported['unmatched'] and not imported['outOfScope']
     run=client.request('GET',f"/api/ai/projects/1/test-runs/{imported['runId']}")
     assert run['environment']=='dev' and run['status']=='COMPLETED'
     assert {r['testId']:r['status'] for r in run['items']}=={r['testCaseId']:r['status'] for r in body['results']}
@@ -100,27 +100,27 @@ if __name__=='__main__':
     AUDIT=args.audit_dir.resolve()
     AUDIT.mkdir(parents=True,exist_ok=True)
     (AUDIT/'relocation-export-columns-tcm-payload.json').write_text(json.dumps(payload(),ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
-    print('Prepared 6 AC / 8 automated cases')
+    print(f'Prepared {len(core.ACCEPTANCE_CRITERIA)} AC / {len(core.CASES)} automated cases')
     if args.sync_stage or args.import_stage or args.verify_prod or args.docs_stage:
         config=tomllib.loads((Path.home()/'.codex/config.toml').read_text(encoding='utf-8'))
         env=config['mcp_servers']['tcm-ai-prod' if args.verify_prod else 'tcm-ai']['env']
-        client=core.TcmClient('http://tcm.lab' if args.verify_prod else 'http://localhost:18100',env['TCM_AI_TOKEN'])
+        client=core.TcmClient('http://tcm.local' if args.verify_prod else 'http://localhost:18100',env['TCM_AI_TOKEN'])
         if args.docs_stage:
             client.request('PUT','/api/ai/projects/1/features/'+core.FEATURE_ID,dict(documentation=document))
             feature=verify(client)
-            report=dict(result='SUCCESS',featureDbId=feature['id'],casesVerified=8,criteriaVerified=6)
+            report=dict(result='SUCCESS',featureDbId=feature['id'],casesVerified=len(core.CASES),criteriaVerified=6)
             suffix='stage-documentation'
         elif args.import_stage:
             report=import_run(client,args.import_stage)
             suffix='stage-run'
         elif args.verify_prod:
             feature=verify(client)
-            report=dict(result='SUCCESS',featureDbId=feature['id'],casesVerified=8,criteriaVerified=6)
+            report=dict(result='SUCCESS',featureDbId=feature['id'],casesVerified=len(core.CASES),criteriaVerified=6)
             suffix='prod-readback'
         else:
             report=core.sync(client)
             feature=verify(client)
-            report.update(result='SUCCESS',featureDbId=feature['id'],casesVerified=8,criteriaVerified=6)
+            report.update(result='SUCCESS',featureDbId=feature['id'],casesVerified=len(core.CASES),criteriaVerified=6)
             suffix='stage-sync'
         (AUDIT/f'relocation-export-columns-tcm-{suffix}.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
         print(json.dumps({k:v for k,v in report.items() if k not in ('run','verification')},ensure_ascii=True))

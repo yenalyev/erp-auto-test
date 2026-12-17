@@ -1,0 +1,37 @@
+{
+  "remoteRunId": "disassemble-export-scope-dev-20261124-02",
+  "runName": "Розбір — Excel — dev — disassemble-export-scope-dev-20261124-02",
+  "environment": "dev",
+  "suite": "disassemble-excel-export",
+  "buildName": "disassemble-export-scope-dev-20261124-02",
+  "results": [
+    {
+      "testCaseId": "TC-DIS-XLSX-UI-002",
+      "status": "PASS",
+      "durationMs": 11225,
+      "executedAt": "2026-11-24T16:17:06",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-DIS-XLSX-API-002",
+      "status": "PASS",
+      "durationMs": 16337,
+      "executedAt": "2026-11-24T16:16:15",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-DIS-XLSX-API-001",
+      "status": "PASS",
+      "durationMs": 7522,
+      "executedAt": "2026-11-24T16:16:32",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-DIS-XLSX-UI-001",
+      "status": "PASS",
+      "durationMs": 4304,
+      "executedAt": "2026-11-24T16:17:17",
+      "errorMessage": null
+    }
+  ]
+}

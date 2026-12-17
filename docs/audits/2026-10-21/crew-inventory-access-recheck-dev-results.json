@@ -1,0 +1,219 @@
+{
+  "environment": "dev",
+  "timezone": "Europe/Kiev",
+  "utcOffset": "+03:00",
+  "configurationFailures": [],
+  "counts": {
+    "FAIL": 3,
+    "PASS": 4
+  },
+  "evidence": [
+    {
+      "testId": "TC-CREW-INV-ACCESS-001",
+      "label": "TC-CREW-INV-ACCESS-001 - failure",
+      "path": "docs\\audits\\2026-10-21\\crew-inventory-access-recheck-evidence\\TC-CREW-INV-ACCESS-001-00.png"
+    },
+    {
+      "testId": "TC-CREW-INV-ACCESS-001",
+      "label": "API permission confirmed",
+      "path": "docs\\audits\\2026-10-21\\crew-inventory-access-recheck-evidence\\TC-CREW-INV-ACCESS-001-api-permission.md"
+    },
+    {
+      "testId": "TC-CREW-INV-ACCESS-002",
+      "label": "TC-CREW-INV-ACCESS-002 - failure",
+      "path": "docs\\audits\\2026-10-21\\crew-inventory-access-recheck-evidence\\TC-CREW-INV-ACCESS-002-00.png"
+    },
+    {
+      "testId": "TC-CREW-INV-ACCESS-002",
+      "label": "API permission confirmed",
+      "path": "docs\\audits\\2026-10-21\\crew-inventory-access-recheck-evidence\\TC-CREW-INV-ACCESS-002-api-permission.md"
+    },
+    {
+      "testId": "TC-CREW-INV-ACCESS-003",
+      "label": "Combined roles — inventory action available",
+      "path": "docs\\audits\\2026-10-21\\crew-inventory-access-recheck-evidence\\TC-CREW-INV-ACCESS-003-00.png"
+    },
+    {
+      "testId": "TC-CREW-INV-ACCESS-003",
+      "label": "Combined roles — inventory ready to save",
+      "path": "docs\\audits\\2026-10-21\\crew-inventory-access-recheck-evidence\\TC-CREW-INV-ACCESS-003-01.png"
+    },
+    {
+      "testId": "TC-CREW-INV-ACCESS-003",
+      "label": "Combined roles — process closed after conduct",
+      "path": "docs\\audits\\2026-10-21\\crew-inventory-access-recheck-evidence\\TC-CREW-INV-ACCESS-003-02.png"
+    },
+    {
+      "testId": "TC-CREW-INV-ACCESS-003",
+      "label": "TC-CREW-INV-ACCESS-003 - final state",
+      "path": "docs\\audits\\2026-10-21\\crew-inventory-access-recheck-evidence\\TC-CREW-INV-ACCESS-003-03.png"
+    },
+    {
+      "testId": "TC-CREW-INV-ACCESS-003",
+      "label": "API permission confirmed",
+      "path": "docs\\audits\\2026-10-21\\crew-inventory-access-recheck-evidence\\TC-CREW-INV-ACCESS-003-api-permission.md"
+    },
+    {
+      "testId": "TC-CREW-INV-ACCESS-003",
+      "label": "UI inventory submit",
+      "path": "docs\\audits\\2026-10-21\\crew-inventory-access-recheck-evidence\\TC-CREW-INV-ACCESS-003-ui-submit.md"
+    },
+    {
+      "testId": "TC-CREW-INV-ACCESS-004",
+      "label": "Combined roles — inventory action available",
+      "path": "docs\\audits\\2026-10-21\\crew-inventory-access-recheck-evidence\\TC-CREW-INV-ACCESS-004-00.png"
+    },
+    {
+      "testId": "TC-CREW-INV-ACCESS-004",
+      "label": "Combined roles — inventory ready to save",
+      "path": "docs\\audits\\2026-10-21\\crew-inventory-access-recheck-evidence\\TC-CREW-INV-ACCESS-004-01.png"
+    },
+    {
+      "testId": "TC-CREW-INV-ACCESS-004",
+      "label": "Combined roles — process closed after conduct",
+      "path": "docs\\audits\\2026-10-21\\crew-inventory-access-recheck-evidence\\TC-CREW-INV-ACCESS-004-02.png"
+    },
+    {
+      "testId": "TC-CREW-INV-ACCESS-004",
+      "label": "TC-CREW-INV-ACCESS-004 - final state",
+      "path": "docs\\audits\\2026-10-21\\crew-inventory-access-recheck-evidence\\TC-CREW-INV-ACCESS-004-03.png"
+    },
+    {
+      "testId": "TC-CREW-INV-ACCESS-004",
+      "label": "API permission confirmed",
+      "path": "docs\\audits\\2026-10-21\\crew-inventory-access-recheck-evidence\\TC-CREW-INV-ACCESS-004-api-permission.md"
+    },
+    {
+      "testId": "TC-CREW-INV-ACCESS-004",
+      "label": "UI inventory submit",
+      "path": "docs\\audits\\2026-10-21\\crew-inventory-access-recheck-evidence\\TC-CREW-INV-ACCESS-004-ui-submit.md"
+    },
+    {
+      "testId": "TC-CREW-INV-ACCESS-005",
+      "label": "Combined roles — descendant editor forbidden",
+      "path": "docs\\audits\\2026-10-21\\crew-inventory-access-recheck-evidence\\TC-CREW-INV-ACCESS-005-00.png"
+    },
+    {
+      "testId": "TC-CREW-INV-ACCESS-005",
+      "label": "TC-CREW-INV-ACCESS-005 - final state",
+      "path": "docs\\audits\\2026-10-21\\crew-inventory-access-recheck-evidence\\TC-CREW-INV-ACCESS-005-01.png"
+    },
+    {
+      "testId": "TC-CREW-INV-ACCESS-006",
+      "label": "Combined roles — descendant editor forbidden",
+      "path": "docs\\audits\\2026-10-21\\crew-inventory-access-recheck-evidence\\TC-CREW-INV-ACCESS-006-00.png"
+    },
+    {
+      "testId": "TC-CREW-INV-ACCESS-006",
+      "label": "TC-CREW-INV-ACCESS-006 - final state",
+      "path": "docs\\audits\\2026-10-21\\crew-inventory-access-recheck-evidence\\TC-CREW-INV-ACCESS-006-01.png"
+    },
+    {
+      "testId": "TC-CREW-INV-ACCESS-007",
+      "label": "TC-CREW-INV-ACCESS-007 - failure",
+      "path": "docs\\audits\\2026-10-21\\crew-inventory-access-recheck-evidence\\TC-CREW-INV-ACCESS-007-00.png"
+    }
+  ],
+  "executions": [
+    {
+      "testId": "TC-CREW-INV-ACCESS-001",
+      "status": "failed",
+      "source": "target\\crew-inventory-access-dev-20261021-recheck\\retry-allure-results\\4c736fd3-ea7b-44e4-ae32-edbf4da0f498-result.json",
+      "method": "com.erp.tests.ui.CrewInventoryAccessUiTest.flyPointWithDirectCombinedRoles"
+    },
+    {
+      "testId": "TC-CREW-INV-ACCESS-002",
+      "status": "failed",
+      "source": "target\\crew-inventory-access-dev-20261021-recheck\\retry-allure-results\\288c113f-2fa0-4d5d-bbef-4cfcdc049721-result.json",
+      "method": "com.erp.tests.ui.CrewInventoryAccessUiTest.crewWithDirectCombinedRoles"
+    },
+    {
+      "testId": "TC-CREW-INV-ACCESS-003",
+      "status": "passed",
+      "source": "target\\crew-inventory-access-dev-20261021-recheck\\retry-allure-results\\22e10757-3c11-46d0-a928-d5b1031d5b4a-result.json",
+      "method": "com.erp.tests.ui.CrewInventoryAccessUiTest.flyPointWithInheritedCombinedRoles"
+    },
+    {
+      "testId": "TC-CREW-INV-ACCESS-004",
+      "status": "passed",
+      "source": "target\\crew-inventory-access-dev-20261021-recheck\\retry-allure-results\\e1976aa7-8c84-43e2-8ce9-dadba5423687-result.json",
+      "method": "com.erp.tests.ui.CrewInventoryAccessUiTest.crewWithInheritedCombinedRoles"
+    },
+    {
+      "testId": "TC-CREW-INV-ACCESS-005",
+      "status": "passed",
+      "source": "target\\crew-inventory-access-dev-20261021-recheck\\retry-allure-results\\f7df45a6-709b-4084-b683-9163932ccc99-result.json",
+      "method": "com.erp.tests.ui.CrewInventoryAccessUiTest.flyPointDeniedWhenBothRolesExcludeDescendants"
+    },
+    {
+      "testId": "TC-CREW-INV-ACCESS-006",
+      "status": "passed",
+      "source": "target\\crew-inventory-access-dev-20261021-recheck\\retry-allure-results\\98f1dbbf-56e9-4f8c-9bbc-e02a82f6da91-result.json",
+      "method": "com.erp.tests.ui.CrewInventoryAccessUiTest.crewDeniedWhenBothRolesExcludeDescendants"
+    },
+    {
+      "testId": "TC-CREW-INV-ACCESS-007",
+      "status": "failed",
+      "source": "target\\crew-inventory-access-dev-20261021-recheck\\retry-allure-results\\d135315b-1e63-46ee-8823-f2356f4273e0-result.json",
+      "method": "com.erp.tests.ui.CrewInventoryAccessUiTest.ordinaryLocationWithDirectCombinedRoles"
+    }
+  ],
+  "tcmImport": {
+    "projectId": 1,
+    "remoteRunId": "crew-inventory-access-dev-20261021-recheck",
+    "environment": "dev",
+    "suite": "crew-inventory-access",
+    "runName": "Інвентаризація — обидві ролі та 403 / dev",
+    "results": [
+      {
+        "testCaseId": "TC-CREW-INV-ACCESS-001",
+        "status": "FAIL",
+        "durationMs": 38652,
+        "executedAt": "2026-10-21T18:00:52.376000",
+        "errorMessage": "[Authorized inventory deep link must not redirect to an unrelated page] \r\nExpecting actual:\r\n  \"https://dev.cukerochka.sbs/analytics/production\"\r\nto contain:\r\n  \"/inventory\" "
+      },
+      {
+        "testCaseId": "TC-CREW-INV-ACCESS-002",
+        "status": "FAIL",
+        "durationMs": 38555,
+        "executedAt": "2026-10-21T17:57:33.193000",
+        "errorMessage": "[Authorized inventory deep link must not redirect to an unrelated page] \r\nExpecting actual:\r\n  \"https://dev.cukerochka.sbs/analytics/production\"\r\nto contain:\r\n  \"/inventory\" "
+      },
+      {
+        "testCaseId": "TC-CREW-INV-ACCESS-003",
+        "status": "PASS",
+        "durationMs": 51102,
+        "executedAt": "2026-10-21T18:01:52.472000",
+        "errorMessage": null
+      },
+      {
+        "testCaseId": "TC-CREW-INV-ACCESS-004",
+        "status": "PASS",
+        "durationMs": 49992,
+        "executedAt": "2026-10-21T17:58:35.126000",
+        "errorMessage": null
+      },
+      {
+        "testCaseId": "TC-CREW-INV-ACCESS-005",
+        "status": "PASS",
+        "durationMs": 39622,
+        "executedAt": "2026-10-21T17:59:48.096000",
+        "errorMessage": null
+      },
+      {
+        "testCaseId": "TC-CREW-INV-ACCESS-006",
+        "status": "PASS",
+        "durationMs": 48671,
+        "executedAt": "2026-10-21T17:56:17.350000",
+        "errorMessage": null
+      },
+      {
+        "testCaseId": "TC-CREW-INV-ACCESS-007",
+        "status": "FAIL",
+        "durationMs": 34531,
+        "executedAt": "2026-10-21T18:03:05.200000",
+        "errorMessage": "[Repeated API conduct is forbidden after close] \r\nexpected: 403\r\n but was: 502"
+      }
+    ]
+  }
+}

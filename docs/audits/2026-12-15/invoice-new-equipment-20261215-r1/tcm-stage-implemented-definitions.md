@@ -1,0 +1,585 @@
+# TCM readback
+
+```json
+{
+  "endpoint": "http://localhost:18100",
+  "feature": {
+    "id": 149,
+    "featureId": "REQ-SUPPLIER-INVOICE-FLOW",
+    "title": "Improvement — документообіг накладних",
+    "description": "Погоджений контракт 2026-12-08: будь-який порядок документа й товару, часткове покриття, комплекти, окреме закриття та виправлення. Доповнення 2026-12-11: реквізити рядків та сума, що вводиться вручну.",
+    "documentation": "# REQ-SUPPLIER-INVOICE-FLOW — Документообіг накладних\n\nПогоджений контракт користувача від 2026-12-08. Середовище перевірки ERP: dev.\n\nМета: комірник приймає ресурси й обладнання та прив’язує накладну незалежно від порядку їх надходження. Одна накладна покриває кілька надходжень у різні дні; користувач бачить зіставлення та наступні дії.\n\n## Критерії приймання\n\n- **AC-01. Разом.** У формах приймання ресурсів і обладнання є Excel-імпорт із preview. Заповнюються реквізити, позиції, кількості й серійні номери за наявності. Назва документа зберігається як бухгалтерська назва; позиція зіставляється з довідником. Одна дія зберігає накладну, надходження й однозначні зіставлення.\n- **AC-02. Товар перший.** «Внести накладну» доступне з картки надходження та «Контроль → Прийнято без документів». Дубль визначається парою постачальник + номер незалежно від дати; створення блокується з переглядом наявної. «Внести й зіставити» атомарно зберігає новий документ і зв’язки. Решта кандидатів — того самого постачальника; serial допомагає вибрати одиницю, неоднозначність підтверджує користувач.\n- **AC-03. Документ перший.** Накладну можна внести або зберегти чернеткою та відкрити з реєстру. Приймання за нею підставляє реквізити й непокритий залишок; підтвердження прив’язує прийняті позиції до наявної накладної, зокрема в різні дні.\n- **AC-04. Розбіжності.** Невідомий рядок зберігає оригінальну назву й ознаку «Потрібна ідентифікація». Можна вибрати/змінити позицію довідника та зняти неправильний зв’язок; звільнена кількість повторно доступна. Часткове покриття видно з обох сторін.\n- **AC-05. Комплекти.** Комплект є обладнанням; рядок прив’язується до конкретного прийнятого комплекту. Закриття звіряє фактичний склад із зафіксованою під час приймання версією шаблону або погодженим складом без шаблону. Пізніша складова додається до того самого комплекту. До повноти документ відкритий.\n- **AC-06. Окреме закриття.** Надходження «Закрито за документами», коли покрито всі фактично прийняті кількості. Накладна закрита лише після зіставлення всіх рядків і повної комплектації. При внесенні з надходження обидві перевірки виконуються під час збереження.\n- **AC-07. Перевідкриття.** На картці є «Додати позицію» та «Редагувати позиції» для видалення. Збереження звільняє лише кількість видаленого рядка. Причина перевідкриття, додавання, видалення й зняття зв’язків є в історії.\n- **AC-08. Інтерфейс.** Стиль чинних форм ERP; «Відкрити накладну» в кожному рядку реєстру. Деталі надходження, складу комплекту й уточнення — попапи з поверненням. Статуси: Чернетка, Внесено, Закрито, Скасовано; для внесеної показана причина уваги.\n- **AC-09. Поля рядка накладної.** На `/supplier-invoices` можна ввести та побачити після повторного відкриття код номенклатури, одиницю виміру за документом, категорію (сорт), вартість за одиницю та суму. Код, одиниця, сорт і ціна необов'язкові. Код з початковими нулями та український текст зберігаються; документарна одиниця не змінює одиницю довідника. Після редагування документарних полів зберігаються зіставлення, покриття й залишки та дані сусідніх рядків/накладних.\n- **AC-10. Ручна сума.** Погоджений контракт 2026-12-14: під час створення та редагування можна вручну ввести суму позиції, зокрема `99.99` без ціни за одиницю. Ціна необов’язкова й залишається порожньою після збереження. До ручного введення діє автоматичний розрахунок кількість × ціна: `2 × 10.25 = 20.50`, після зміни кількості на `3` — `30.75`. Ручна сума `99.99` замінює автоматичну й має пріоритет над подальшими змінами кількості та ціни, включно з першим введенням ціни. Після збереження та повторного відкриття картка, форма редагування й API повертають ту саму суму та порожню ціну за її відсутності; пріоритет ручної суми зберігається. Цей контракт замінює формулювання AC-10 від 2026-12-11.\n\nДля AC-09 контракт доповнено 2026-12-11, для AC-10 — 2026-12-14. Приклади: код `00070196896`, од. `ящ.`, сорт `ІІ / А`, кількість `2`, ціна `10.25`, ручна сума `99.99`. Точні правила округлення, максимальна сума та обов'язковість суми окремо не задані; їх не вважаємо підтвердженими AC.\n\n### Деталізація AC-10 від 2026-12-14\n\n1. Створення й редагування без ціни: ручна сума `99.99` зберігається, ціна залишається порожньою.\n2. Без ручного вводу зміна кількості `2 → 3` за ціни `10.25` оновлює суму `20.50 → 30.75`.\n3. Ручне введення `99.99` замінює автоматичні `20.50`.\n4. Зміна кількості, перше введення та зміна ціни не перезаписують ручні `99.99`.\n5. Повторне відкриття картки/редактора й API підтверджують суму, порожню ціну та подальший пріоритет ручного вводу.\n\nAPI-контракт отриманого Forgejo develop використовує `manualSum` у запиті й відповіді та `sum` як підсумкову суму. Це технічне зіставлення полів, а не зміна бізнес-очікувань.\n\n## Ризики та перевірки\n\n### AC-11. Нова модель майна з рядка накладної\n\nScope підтверджено користувачем 2026-12-15: `/supplier-invoices`, нова модель майна, ERP dev. У рядку виду «Майно» можна ввести відсутню модель і вибрати «Створити модель», зберегти накладну та після повторного відкриття побачити ту саму модель у рядку й довіднику. Це створення моделі довідника; фізичне приймання майна залишається окремою дією. До збереження та після скасування форми модель не створюється. Чернетка та внесена накладна підтримують цей сценарій; чинний вибір наявної моделі працює.\n\nПеревірки цілісності чинного каталогу: збереження не створює дубль активної моделі з тією самою назвою (включно з крайніми пробілами й регістром); порожня назва та архівна модель не дають створити валідну позицію. Відхилений запит не залишає нових моделей/накладних. Повторні збереження, редагування й ідентифікація невідомого рядка зберігають коректний зв'язок моделі та бухгалтерську назву. Сусідні рядки, документи й запаси не змінюються. Чинні права накладних не обходяться через `equipmentModelName`. Одночасні незалежні накладні з однаковою новою назвою посилаються на одну модель; різні назви не змішуються. Ці перевірки захищають інваріанти каталогу; конкретний текст помилок і HTTP-протокол конкурентної відмови не є новими UX-вимогами.\n\nАвтоматизація AC-11: `TC-SIF-API-024…029`, `TC-SIF-UI-015…018` у чинних `SupplierInvoiceFlowApiTest` / `SupplierInvoiceFlowUiTest`. Ідентифікація виділена в окремі API/UI кейси, щоб дефект редактора не блокував її перевірку. План і фактичні докази: `docs/audits/2026-12-15/invoice-new-equipment-20261215-r1/`. Конкурентний сценарій обов'язковий через спільну унікальну назву; HTTP overlap не доводить перекриття транзакцій БД.\n\nОбов’язкові перегони: подвійне зіставлення спільного залишку, сумісні зіставлення, створення однакового supplier + number. HTTP-перекриття фіксується; воно не доводить одночасність транзакцій БД.\n\nПрава: ADMIN для arrange, окремий користувач з правами лише на створену локацію, anonymous. Дані мають унікальний маркер; cleanup скасовує власні внесені документи, видаляє чернетки й надходження, архівує власні довідники/локації та перевіряє GET. Скасовані накладні залишаються як історія тесту.\n\nКод ERP є доказом реалізації, не джерелом очікувань; розгорнута ревізія dev невідома. Зміни SUT не дозволені.\n",
+    "module": "SUPPLIER",
+    "priority": "HIGH",
+    "status": "ACTIVE",
+    "treeDepth": 0,
+    "parentFeatureId": null,
+    "acceptanceCriteria": [
+      {
+        "id": 702,
+        "acId": "AC-01",
+        "text": "У формах приймання ресурсів і обладнання є Excel-імпорт із preview. Заповнюються реквізити, позиції, кількості й серійні номери за наявності. Назва документа зберігається як бухгалтерська назва; позиція зіставляється з довідником. Одна дія зберігає накладну, надходження й однозначні зіставлення.",
+        "featureDbId": 149,
+        "featureId": "REQ-SUPPLIER-INVOICE-FLOW",
+        "featureTitle": "Improvement — документообіг накладних",
+        "testIds": [
+          "TC-SIF-API-001",
+          "TC-SIF-API-010",
+          "TC-SIF-UI-002",
+          "TC-SIF-UI-004"
+        ]
+      },
+      {
+        "id": 703,
+        "acId": "AC-02",
+        "text": "«Внести накладну» доступне з картки надходження та «Контроль → Прийнято без документів». Дубль визначається парою постачальник + номер незалежно від дати; створення блокується з переглядом наявної. «Внести й зіставити» атомарно зберігає новий документ і зв’язки. Решта кандидатів — того самого постачальника; serial допомагає вибрати одиницю, неоднозначність підтверджує користувач.",
+        "featureDbId": 149,
+        "featureId": "REQ-SUPPLIER-INVOICE-FLOW",
+        "featureTitle": "Improvement — документообіг накладних",
+        "testIds": [
+          "TC-SIF-API-002",
+          "TC-SIF-API-004",
+          "TC-SIF-API-009",
+          "TC-SIF-API-013",
+          "TC-SIF-API-014",
+          "TC-SIF-API-015",
+          "TC-SIF-UI-006"
+        ]
+      },
+      {
+        "id": 704,
+        "acId": "AC-03",
+        "text": "Накладну можна внести або зберегти чернеткою та відкрити з реєстру. Приймання за нею підставляє реквізити й непокритий залишок; підтвердження прив’язує прийняті позиції до наявної накладної, зокрема в різні дні.",
+        "featureDbId": 149,
+        "featureId": "REQ-SUPPLIER-INVOICE-FLOW",
+        "featureTitle": "Improvement — документообіг накладних",
+        "testIds": [
+          "TC-SIF-API-003",
+          "TC-SIF-UI-001",
+          "TC-SIF-UI-005"
+        ]
+      },
+      {
+        "id": 705,
+        "acId": "AC-04",
+        "text": "Невідомий рядок зберігає оригінальну назву й ознаку «Потрібна ідентифікація». Можна вибрати/змінити позицію довідника та зняти неправильний зв’язок; звільнена кількість повторно доступна. Часткове покриття видно з обох сторін.",
+        "featureDbId": 149,
+        "featureId": "REQ-SUPPLIER-INVOICE-FLOW",
+        "featureTitle": "Improvement — документообіг накладних",
+        "testIds": [
+          "TC-SIF-API-005"
+        ]
+      },
+      {
+        "id": 706,
+        "acId": "AC-05",
+        "text": "Комплект є обладнанням; рядок прив’язується до конкретного прийнятого комплекту. Закриття звіряє фактичний склад із зафіксованою під час приймання версією шаблону або погодженим складом без шаблону. Пізніша складова додається до того самого комплекту. До повноти документ відкритий.",
+        "featureDbId": 149,
+        "featureId": "REQ-SUPPLIER-INVOICE-FLOW",
+        "featureTitle": "Improvement — документообіг накладних",
+        "testIds": [
+          "TC-SIF-API-011",
+          "TC-SIF-API-012",
+          "TC-SIF-UI-008"
+        ]
+      },
+      {
+        "id": 707,
+        "acId": "AC-06",
+        "text": "Надходження «Закрито за документами», коли покрито всі фактично прийняті кількості. Накладна закрита лише після зіставлення всіх рядків і повної комплектації. При внесенні з надходження обидві перевірки виконуються під час збереження.",
+        "featureDbId": 149,
+        "featureId": "REQ-SUPPLIER-INVOICE-FLOW",
+        "featureTitle": "Improvement — документообіг накладних",
+        "testIds": [
+          "TC-SIF-API-006"
+        ]
+      },
+      {
+        "id": 708,
+        "acId": "AC-07",
+        "text": "На картці є «Додати позицію» та «Редагувати позиції» для видалення. Збереження звільняє лише кількість видаленого рядка. Причина перевідкриття, додавання, видалення й зняття зв’язків є в історії.",
+        "featureDbId": 149,
+        "featureId": "REQ-SUPPLIER-INVOICE-FLOW",
+        "featureTitle": "Improvement — документообіг накладних",
+        "testIds": [
+          "TC-SIF-API-007",
+          "TC-SIF-UI-003"
+        ]
+      },
+      {
+        "id": 709,
+        "acId": "AC-08",
+        "text": "Стиль чинних форм ERP; «Відкрити накладну» в кожному рядку реєстру. Деталі надходження, складу комплекту й уточнення — попапи з поверненням. Статуси: Чернетка, Внесено, Закрито, Скасовано; для внесеної показана причина уваги.",
+        "featureDbId": 149,
+        "featureId": "REQ-SUPPLIER-INVOICE-FLOW",
+        "featureTitle": "Improvement — документообіг накладних",
+        "testIds": [
+          "TC-SIF-API-008",
+          "TC-SIF-UI-007"
+        ]
+      },
+      {
+        "id": 729,
+        "acId": "AC-09",
+        "text": "На `/supplier-invoices` можна ввести та побачити після повторного відкриття код номенклатури, одиницю виміру за документом, категорію (сорт), вартість за одиницю та суму. Код, одиниця, сорт і ціна необов'язкові. Код з початковими нулями та український текст зберігаються; документарна одиниця не змінює одиницю довідника. Після редагування документарних полів зберігаються зіставлення, покриття й залишки та дані сусідніх рядків/накладних.",
+        "featureDbId": 149,
+        "featureId": "REQ-SUPPLIER-INVOICE-FLOW",
+        "featureTitle": "Improvement — документообіг накладних",
+        "testIds": [
+          "TC-SIF-API-016",
+          "TC-SIF-API-018",
+          "TC-SIF-API-019",
+          "TC-SIF-API-020",
+          "TC-SIF-UI-010",
+          "TC-SIF-UI-011"
+        ]
+      },
+      {
+        "id": 730,
+        "acId": "AC-10",
+        "text": "Останнє явне уточнення користувача 2026-12-11: «сума має вводитися вручну». Сума рядка доступна для введення; після збереження та повторного відкриття зберігається введене значення, зокрема відмінне від кількість × ціна. Зміна кількості або ціни не повинна підміняти вже введену суму. Попереднє погодження автоматичного розрахунку скасовано цим уточненням.",
+        "featureDbId": 149,
+        "featureId": "REQ-SUPPLIER-INVOICE-FLOW",
+        "featureTitle": "Improvement — документообіг накладних",
+        "testIds": [
+          "TC-SIF-API-017",
+          "TC-SIF-UI-009"
+        ]
+      },
+      {
+        "id": 763,
+        "acId": "AC-11",
+        "text": "Scope підтверджено користувачем 2026-12-15: `/supplier-invoices`, нова модель майна, ERP dev. У рядку виду «Майно» можна ввести відсутню модель і вибрати «Створити модель», зберегти накладну та після повторного відкриття побачити ту саму модель у рядку й довіднику. Це створення моделі довідника; фізичне приймання майна залишається окремою дією. До збереження та після скасування форми модель не створюється. Чернетка та внесена накладна підтримують цей сценарій; чинний вибір наявної моделі працює.\n\nПеревірки цілісності чинного каталогу: збереження не створює дубль активної моделі з тією самою назвою (включно з крайніми пробілами й регістром); порожня назва та архівна модель не дають створити валідну позицію. Відхилений запит не залишає нових моделей/накладних. Повторні збереження, редагування й ідентифікація невідомого рядка зберігають коректний зв'язок моделі та бухгалтерську назву. Сусідні рядки, документи й запаси не змінюються. Чинні права накладних не обходяться через `equipmentModelName`. Одночасні незалежні накладні з однаковою новою назвою посилаються на одну модель; різні назви не змішуються. Ці перевірки захищають інваріанти каталогу; конкретний текст помилок і HTTP-протокол конкурентної відмови не є новими UX-вимогами.",
+        "featureDbId": 149,
+        "featureId": "REQ-SUPPLIER-INVOICE-FLOW",
+        "featureTitle": "Improvement — документообіг накладних",
+        "testIds": [
+          "TC-SIF-API-024",
+          "TC-SIF-API-025",
+          "TC-SIF-API-026",
+          "TC-SIF-API-027",
+          "TC-SIF-API-028",
+          "TC-SIF-API-029",
+          "TC-SIF-UI-015",
+          "TC-SIF-UI-016",
+          "TC-SIF-UI-017",
+          "TC-SIF-UI-018"
+        ]
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": 1772,
+      "testId": "TC-SIF-API-024",
+      "title": "Нова модель зберігається, наявна назва повторно використовується",
+      "description": "src/test/java/com/erp/tests/functional/invoice/SupplierInvoiceFlowApiTest.java#newModelPersistsAndExistingNameIsReused",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "FUNCTIONAL",
+      "preconditions": "ERP dev; ADMIN arrange; власні динамічні root/supplier/recipient/service локації, ресурси й маркер; GET cleanup моделей та локацій.",
+      "testData": null,
+      "expectedResult": "Одна ACTIVE модель; обидві накладні посилаються на її ID; назва документа, serial та контрольний рядок збережені; запаси незмінні.",
+      "tags": "supplier-invoice,new-model,dev,automated",
+      "author": "ai-mcp",
+      "jiraIssueKey": null,
+      "dependencies": null,
+      "automation": true,
+      "apiAutomationIds": [
+        "TC-SIF-API-024"
+      ],
+      "uiAutomationIds": [],
+      "parameterized": false,
+      "executionStatus": "NOT_RUN",
+      "executionStatusSource": "AUTO",
+      "executionStatusAt": null,
+      "executionStatusComment": null,
+      "acceptanceCriterionId": 763,
+      "acId": "AC-11",
+      "featureDbId": 149,
+      "featureId": "REQ-SUPPLIER-INVOICE-FLOW",
+      "featureTitle": "Improvement — документообіг накладних",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Multipart draft із equipmentModelName і контрольним рядком; GET моделі й накладної; entered накладна з назвою в іншому регістрі та пробілами.",
+          "expectedText": "Одна ACTIVE модель; обидві накладні посилаються на її ID; назва документа, serial та контрольний рядок збережені; запаси незмінні."
+        }
+      ],
+      "createdAt": "2026-12-15T13:47:09.622968",
+      "updatedAt": "2026-12-15T13:51:28.062785"
+    },
+    {
+      "id": 1773,
+      "testId": "TC-SIF-API-025",
+      "title": "Невалідні рядки не залишають моделей чи накладних",
+      "description": "src/test/java/com/erp/tests/functional/invoice/SupplierInvoiceFlowApiTest.java#invalidNewModelRequestsAreAtomic",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "FUNCTIONAL",
+      "preconditions": "ERP dev; ADMIN arrange; власні динамічні root/supplier/recipient/service локації, ресурси й маркер; GET cleanup моделей та локацій.",
+      "testData": null,
+      "expectedResult": "Запити відхилені 4xx; нових моделей/накладних немає; архівний запис і контрольні дані незмінні.",
+      "tags": "supplier-invoice,new-model,dev,automated",
+      "author": "ai-mcp",
+      "jiraIssueKey": null,
+      "dependencies": null,
+      "automation": true,
+      "apiAutomationIds": [
+        "TC-SIF-API-025"
+      ],
+      "uiAutomationIds": [],
+      "parameterized": false,
+      "executionStatus": "NOT_RUN",
+      "executionStatusSource": "AUTO",
+      "executionStatusAt": null,
+      "executionStatusComment": null,
+      "acceptanceCriterionId": 763,
+      "acId": "AC-11",
+      "featureDbId": 149,
+      "featureId": "REQ-SUPPLIER-INVOICE-FLOW",
+      "featureTitle": "Improvement — документообіг накладних",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Порожня назва; архівна власна модель; нова назва разом із невалідним другим рядком; після кожного GET каталогу/реєстру/контрольної накладної.",
+          "expectedText": "Запити відхилені 4xx; нових моделей/накладних немає; архівний запис і контрольні дані незмінні."
+        }
+      ],
+      "createdAt": "2026-12-15T13:47:11.7244",
+      "updatedAt": "2026-12-15T13:51:30.518076"
+    },
+    {
+      "id": 1774,
+      "testId": "TC-SIF-API-026",
+      "title": "Редагування рядка прив’язує нову модель",
+      "description": "src/test/java/com/erp/tests/functional/invoice/SupplierInvoiceFlowApiTest.java#editCreatesNewModelWithoutChangingSiblings",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "FUNCTIONAL",
+      "preconditions": "ERP dev; ADMIN arrange; власні динамічні root/supplier/recipient/service локації, ресурси й маркер; GET cleanup моделей та локацій.",
+      "testData": null,
+      "expectedResult": "Збережена нова ACTIVE модель і правильний зв’язок; ті самі ID накладної/рядка, оригінальна назва й сусідній рядок незмінні. На дефекті HTTP 500 кейс має FAIL.",
+      "tags": "supplier-invoice,new-model,dev,automated",
+      "author": "ai-mcp",
+      "jiraIssueKey": null,
+      "dependencies": null,
+      "automation": true,
+      "apiAutomationIds": [
+        "TC-SIF-API-026"
+      ],
+      "uiAutomationIds": [],
+      "parameterized": false,
+      "executionStatus": "NOT_RUN",
+      "executionStatusSource": "AUTO",
+      "executionStatusAt": null,
+      "executionStatusComment": null,
+      "acceptanceCriterionId": 763,
+      "acId": "AC-11",
+      "featureDbId": 149,
+      "featureId": "REQ-SUPPLIER-INVOICE-FLOW",
+      "featureTitle": "Improvement — документообіг накладних",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "UNKNOWN із контрольним рядком → повний GET snapshot → заміна першого рядка новим equipmentModelName → PUT → GET.",
+          "expectedText": "Збережена нова ACTIVE модель і правильний зв’язок; ті самі ID накладної/рядка, оригінальна назва й сусідній рядок незмінні. На дефекті HTTP 500 кейс має FAIL."
+        }
+      ],
+      "createdAt": "2026-12-15T13:47:13.822043",
+      "updatedAt": "2026-12-15T13:59:48.149277"
+    },
+    {
+      "id": 1775,
+      "testId": "TC-SIF-API-027",
+      "title": "Конкурентні накладні не дублюють і не змішують моделі",
+      "description": "src/test/java/com/erp/tests/functional/invoice/SupplierInvoiceFlowApiTest.java#concurrentNewModelNamesRemainUniqueAndIsolated",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "FUNCTIONAL",
+      "preconditions": "ERP dev; ADMIN arrange; власні динамічні root/supplier/recipient/service локації, ресурси й маркер; GET cleanup моделей та локацій.",
+      "testData": null,
+      "expectedResult": "Обидві незалежні накладні збережені; спільна назва має один ID, різні — різні ID; payload не змішані; позитивний overlap у кожній фазі, контроль незмінний.",
+      "tags": "supplier-invoice,new-model,dev,automated",
+      "author": "ai-mcp",
+      "jiraIssueKey": null,
+      "dependencies": null,
+      "automation": true,
+      "apiAutomationIds": [
+        "TC-SIF-API-027"
+      ],
+      "uiAutomationIds": [],
+      "parameterized": false,
+      "executionStatus": "NOT_RUN",
+      "executionStatusSource": "AUTO",
+      "executionStatusAt": null,
+      "executionStatusComment": null,
+      "acceptanceCriterionId": 763,
+      "acId": "AC-11",
+      "featureDbId": 149,
+      "featureId": "REQ-SUPPLIER-INVOICE-FLOW",
+      "featureTitle": "Improvement — документообіг накладних",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Прогріти два API клієнти; barrier create двох різних накладних із однією новою назвою; повторити з двома різними назвами; зберегти інтервали HTTP, GET усіх успіхів та моделей.",
+          "expectedText": "Обидві незалежні накладні збережені; спільна назва має один ID, різні — різні ID; payload не змішані; позитивний overlap у кожній фазі, контроль незмінний."
+        }
+      ],
+      "createdAt": "2026-12-15T13:47:15.945016",
+      "updatedAt": "2026-12-15T13:51:35.347511"
+    },
+    {
+      "id": 1776,
+      "testId": "TC-SIF-API-028",
+      "title": "Нова назва не обходить права накладної",
+      "description": "src/test/java/com/erp/tests/functional/invoice/SupplierInvoiceFlowApiTest.java#newModelNameCannotBypassInvoicePermissions",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "FUNCTIONAL",
+      "preconditions": "ERP dev; ADMIN arrange; власні динамічні root/supplier/recipient/service локації, ресурси й маркер; GET cleanup моделей та локацій.",
+      "testData": null,
+      "expectedResult": "401/403/404; жодної нової моделі чи накладної, контрольний snapshot і каталог/запаси незмінні.",
+      "tags": "supplier-invoice,new-model,dev,automated",
+      "author": "ai-mcp",
+      "jiraIssueKey": null,
+      "dependencies": null,
+      "automation": true,
+      "apiAutomationIds": [
+        "TC-SIF-API-028"
+      ],
+      "uiAutomationIds": [],
+      "parameterized": false,
+      "executionStatus": "NOT_RUN",
+      "executionStatusSource": "AUTO",
+      "executionStatusAt": null,
+      "executionStatusComment": null,
+      "acceptanceCriterionId": 763,
+      "acId": "AC-11",
+      "featureDbId": 149,
+      "featureId": "REQ-SUPPLIER-INVOICE-FLOW",
+      "featureTitle": "Improvement — документообіг накладних",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "ADMIN створює динамічні локації та контрольну накладну; anonymous і створений owner тільки recipient надсилають create з новою моделлю та update чужої накладної.",
+          "expectedText": "401/403/404; жодної нової моделі чи накладної, контрольний snapshot і каталог/запаси незмінні."
+        }
+      ],
+      "createdAt": "2026-12-15T13:47:18.047397",
+      "updatedAt": "2026-12-15T13:51:37.672401"
+    },
+    {
+      "id": 1777,
+      "testId": "TC-SIF-UI-015",
+      "title": "Модель створюється у формі накладної й відкривається повторно",
+      "description": "src/test/java/com/erp/tests/ui/SupplierInvoiceFlowUiTest.java#newModelCanBeCreatedAndReopenedThroughInvoiceUi",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "UI",
+      "preconditions": "ERP dev; ADMIN arrange; власні динамічні root/supplier/recipient/service локації, ресурси й маркер; GET cleanup моделей та локацій.",
+      "testData": null,
+      "expectedResult": "Одна ACTIVE модель після save; ENTERED; та сама назва/ID, бухгалтерська назва, serial і кількість після повторного відкриття; до save моделі немає.",
+      "tags": "supplier-invoice,new-model,dev,automated",
+      "author": "ai-mcp",
+      "jiraIssueKey": null,
+      "dependencies": null,
+      "automation": true,
+      "apiAutomationIds": [],
+      "uiAutomationIds": [
+        "TC-SIF-UI-015"
+      ],
+      "parameterized": false,
+      "executionStatus": "NOT_RUN",
+      "executionStatusSource": "AUTO",
+      "executionStatusAt": null,
+      "executionStatusComment": null,
+      "acceptanceCriterionId": 763,
+      "acId": "AC-11",
+      "featureDbId": 149,
+      "featureId": "REQ-SUPPLIER-INVOICE-FLOW",
+      "featureTitle": "Improvement — документообіг накладних",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Реєстр → нова накладна → Майно → пошук унікальної назви → Створити модель → badge нова; до save перевірити відсутність моделі; прикріпити PNG → Внести → реєстр → картка → редактор.",
+          "expectedText": "Одна ACTIVE модель після save; ENTERED; та сама назва/ID, бухгалтерська назва, serial і кількість після повторного відкриття; до save моделі немає."
+        }
+      ],
+      "createdAt": "2026-12-15T13:47:20.169371",
+      "updatedAt": "2026-12-15T13:51:39.902633"
+    },
+    {
+      "id": 1778,
+      "testId": "TC-SIF-UI-016",
+      "title": "Скасування нової моделі не створює записів; наявний вибір працює",
+      "description": "src/test/java/com/erp/tests/ui/SupplierInvoiceFlowUiTest.java#cancelNewModelDoesNotPersistAndExistingModelRemainsSelectable",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "UI",
+      "preconditions": "ERP dev; ADMIN arrange; власні динамічні root/supplier/recipient/service локації, ресурси й маркер; GET cleanup моделей та локацій.",
+      "testData": null,
+      "expectedResult": "Скасована назва не збережена, накладна не створена; опція створення для точного активного збігу відсутня; DRAFT використовує наявний ID без дубля.",
+      "tags": "supplier-invoice,new-model,dev,automated",
+      "author": "ai-mcp",
+      "jiraIssueKey": null,
+      "dependencies": null,
+      "automation": true,
+      "apiAutomationIds": [],
+      "uiAutomationIds": [
+        "TC-SIF-UI-016"
+      ],
+      "parameterized": false,
+      "executionStatus": "NOT_RUN",
+      "executionStatusSource": "AUTO",
+      "executionStatusAt": null,
+      "executionStatusComment": null,
+      "acceptanceCriterionId": 763,
+      "acId": "AC-11",
+      "featureDbId": 149,
+      "featureId": "REQ-SUPPLIER-INVOICE-FLOW",
+      "featureTitle": "Improvement — документообіг накладних",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Власна наявна модель; форма з другою новою назвою → Створити → Скасувати → GET; нова форма → пошук наявної → вибір → save draft → повторне відкриття.",
+          "expectedText": "Скасована назва не збережена, накладна не створена; опція створення для точного активного збігу відсутня; DRAFT використовує наявний ID без дубля."
+        }
+      ],
+      "createdAt": "2026-12-15T13:47:22.254784",
+      "updatedAt": "2026-12-15T13:51:42.216324"
+    },
+    {
+      "id": 1779,
+      "testId": "TC-SIF-UI-017",
+      "title": "Редагування створює модель реальними UI діями",
+      "description": "src/test/java/com/erp/tests/ui/SupplierInvoiceFlowUiTest.java#editNewModelThroughInvoiceUi",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "UI",
+      "preconditions": "ERP dev; ADMIN arrange; власні динамічні root/supplier/recipient/service локації, ресурси й маркер; GET cleanup моделей та локацій.",
+      "testData": null,
+      "expectedResult": "Нова ACTIVE модель збережена; оригінальна документарна назва, ID рядка та контрольний рядок незмінні. На дефекті HTTP 500 кейс має FAIL.",
+      "tags": "supplier-invoice,new-model,dev,automated",
+      "author": "ai-mcp",
+      "jiraIssueKey": null,
+      "dependencies": null,
+      "automation": true,
+      "apiAutomationIds": [],
+      "uiAutomationIds": [
+        "TC-SIF-UI-017"
+      ],
+      "parameterized": false,
+      "executionStatus": "NOT_RUN",
+      "executionStatusSource": "AUTO",
+      "executionStatusAt": null,
+      "executionStatusComment": null,
+      "acceptanceCriterionId": 763,
+      "acId": "AC-11",
+      "featureDbId": 149,
+      "featureId": "REQ-SUPPLIER-INVOICE-FLOW",
+      "featureTitle": "Improvement — документообіг накладних",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Чернетка UNKNOWN із контрольним рядком → картка → редагування → Майно → Створити модель → save/reopen.",
+          "expectedText": "Нова ACTIVE модель збережена; оригінальна документарна назва, ID рядка та контрольний рядок незмінні. На дефекті HTTP 500 кейс має FAIL."
+        }
+      ],
+      "createdAt": "2026-12-15T13:47:24.349612",
+      "updatedAt": "2026-12-15T13:59:50.289083"
+    },
+    {
+      "id": 1780,
+      "testId": "TC-SIF-API-029",
+      "title": "Ідентифікація UNKNOWN створює нову модель",
+      "description": "src/test/java/com/erp/tests/functional/invoice/SupplierInvoiceFlowApiTest.java#identifyCreatesNewModelWithoutChangingControlInvoice",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "FUNCTIONAL",
+      "preconditions": "ERP dev; ADMIN arrange; власні динамічні root/supplier/recipient/service локації, ресурси й маркер; GET cleanup моделей та локацій.",
+      "testData": null,
+      "expectedResult": "Нова ACTIVE модель з правильним зв’язком; ті самі ID накладної/рядка та бухгалтерська назва; контрольний документ і запаси незмінні.",
+      "tags": "supplier-invoice,new-model,dev,automated",
+      "author": "ai-mcp",
+      "jiraIssueKey": null,
+      "dependencies": null,
+      "automation": true,
+      "apiAutomationIds": [
+        "TC-SIF-API-029"
+      ],
+      "uiAutomationIds": [],
+      "parameterized": false,
+      "executionStatus": "NOT_RUN",
+      "executionStatusSource": "AUTO",
+      "executionStatusAt": null,
+      "executionStatusComment": null,
+      "acceptanceCriterionId": 763,
+      "acId": "AC-11",
+      "featureDbId": 149,
+      "featureId": "REQ-SUPPLIER-INVOICE-FLOW",
+      "featureTitle": "Improvement — документообіг накладних",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Власна контрольна накладна; UNKNOWN з бухгалтерською назвою → identify EQUIPMENT з новим equipmentModelName → повторний GET.",
+          "expectedText": "Нова ACTIVE модель з правильним зв’язком; ті самі ID накладної/рядка та бухгалтерська назва; контрольний документ і запаси незмінні."
+        }
+      ],
+      "createdAt": "2026-12-15T13:59:52.410514",
+      "updatedAt": "2026-12-15T13:59:52.449617"
+    },
+    {
+      "id": 1781,
+      "testId": "TC-SIF-UI-018",
+      "title": "Ідентифікація створює модель реальними UI діями",
+      "description": "src/test/java/com/erp/tests/ui/SupplierInvoiceFlowUiTest.java#identifyNewModelThroughInvoiceUi",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "UI",
+      "preconditions": "ERP dev; ADMIN arrange; власні динамічні root/supplier/recipient/service локації, ресурси й маркер; GET cleanup моделей та локацій.",
+      "testData": null,
+      "expectedResult": "Зв’язок із новою ACTIVE моделлю збережений; бухгалтерська назва та ID рядка незмінні; контрольна накладна й запаси незмінні.",
+      "tags": "supplier-invoice,new-model,dev,automated",
+      "author": "ai-mcp",
+      "jiraIssueKey": null,
+      "dependencies": null,
+      "automation": true,
+      "apiAutomationIds": [],
+      "uiAutomationIds": [
+        "TC-SIF-UI-018"
+      ],
+      "parameterized": false,
+      "executionStatus": "NOT_RUN",
+      "executionStatusSource": "AUTO",
+      "executionStatusAt": null,
+      "executionStatusComment": null,
+      "acceptanceCriterionId": 763,
+      "acId": "AC-11",
+      "featureDbId": 149,
+      "featureId": "REQ-SUPPLIER-INVOICE-FLOW",
+      "featureTitle": "Improvement — документообіг накладних",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "UNKNOWN → картка → Визначити → Майно → пошук нової назви → Створити модель → submit/reload.",
+          "expectedText": "Зв’язок із новою ACTIVE моделлю збережений; бухгалтерська назва та ID рядка незмінні; контрольна накладна й запаси незмінні."
+        }
+      ],
+      "createdAt": "2026-12-15T13:59:54.567742",
+      "updatedAt": "2026-12-15T13:59:54.608454"
+    }
+  ],
+  "verified": true
+}
+```

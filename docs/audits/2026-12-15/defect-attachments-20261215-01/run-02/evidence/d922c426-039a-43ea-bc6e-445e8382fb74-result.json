@@ -1,0 +1,386 @@
+{
+  "uuid": "d922c426-039a-43ea-bc6e-445e8382fb74",
+  "historyId": "5d8d8427b7249ea6e607811083802f42",
+  "fullName": "com.erp.tests.functional.defect.DefectAttachmentsApiTest.concurrentAppendCannotExceedFive",
+  "labels": [
+    {
+      "name": "package",
+      "value": "com.erp.tests.functional.defect.DefectAttachmentsApiTest"
+    },
+    {
+      "name": "testClass",
+      "value": "com.erp.tests.functional.defect.DefectAttachmentsApiTest"
+    },
+    {
+      "name": "testMethod",
+      "value": "concurrentAppendCannotExceedFive"
+    },
+    {
+      "name": "parentSuite",
+      "value": "Surefire suite"
+    },
+    {
+      "name": "suite",
+      "value": "Surefire test"
+    },
+    {
+      "name": "subSuite",
+      "value": "com.erp.tests.functional.defect.DefectAttachmentsApiTest"
+    },
+    {
+      "name": "host",
+      "value": "Laptop"
+    },
+    {
+      "name": "thread",
+      "value": "20392@Laptop.main(3)"
+    },
+    {
+      "name": "framework",
+      "value": "testng"
+    },
+    {
+      "name": "language",
+      "value": "java"
+    },
+    {
+      "name": "feature",
+      "value": "REQ-DEF-ATT: Multiple attachments"
+    },
+    {
+      "name": "epic",
+      "value": "Defects"
+    },
+    {
+      "name": "testCaseId",
+      "value": "TC-DEF-ATT-API-08"
+    }
+  ],
+  "links": [
+    {
+      "name": "TestCase",
+      "url": "TC-DEF-ATT-API-08",
+      "type": "tms"
+    }
+  ],
+  "name": "[TC-DEF-ATT-API-08] concurrentAppendCannotExceedFive",
+  "status": "passed",
+  "statusDetails": {
+    "known": false,
+    "muted": false,
+    "flaky": false
+  },
+  "stage": "finished",
+  "steps": [
+    {
+      "name": "Multipart request + повторне читання створеного браку",
+      "status": "passed",
+      "stage": "finished",
+      "steps": [
+        {
+          "name": "API: save defect null with ordered attachments as ADMIN",
+          "status": "passed",
+          "stage": "finished",
+          "steps": [],
+          "attachments": [
+            {
+              "name": "HTTP Request",
+              "source": "8384f060-abb5-43aa-ba91-155113f968ef-attachment.txt.md",
+              "type": "text/plain"
+            },
+            {
+              "name": "HTTP Response",
+              "source": "2cebf017-dea0-4992-9ca4-6963b89e77ad-attachment.txt.md",
+              "type": "text/plain"
+            }
+          ],
+          "parameters": [
+            {
+              "name": "defectId",
+              "value": "null"
+            },
+            {
+              "name": "request",
+              "value": "DefectRequest(date=2026-12-15, storageId=16698, resourceId=18123, description=def-att-3265ad7f, amount=1.0, type=STORAGE, relocationId=null, productionProcessId=null, isProduced=false, defectBatches=null)"
+            },
+            {
+              "name": "role",
+              "value": "ADMIN"
+            },
+            {
+              "name": "files",
+              "value": "[UploadFile[name=акт-0.pdf, mimeType=application/pdf, bytes=[B@6df723a7], UploadFile[name=акт-1.pdf, mimeType=application/pdf, bytes=[B@5b724a76], UploadFile[name=акт-2.pdf, mimeType=application/pdf, bytes=[B@2310ad09], UploadFile[name=акт-3.pdf, mimeType=application/pdf, bytes=[B@90c4b53]]"
+            }
+          ],
+          "start": 1797336967461,
+          "stop": 1797336968140
+        }
+      ],
+      "attachments": [],
+      "parameters": [
+        {
+          "name": "id",
+          "value": "null"
+        },
+        {
+          "name": "request",
+          "value": "DefectRequest(date=2026-12-15, storageId=16698, resourceId=18123, description=def-att-3265ad7f, amount=1.0, type=STORAGE, relocationId=null, productionProcessId=null, isProduced=false, defectBatches=null)"
+        },
+        {
+          "name": "files",
+          "value": "[UploadFile[name=акт-0.pdf, mimeType=application/pdf, bytes=[B@6df723a7], UploadFile[name=акт-1.pdf, mimeType=application/pdf, bytes=[B@5b724a76], UploadFile[name=акт-2.pdf, mimeType=application/pdf, bytes=[B@2310ad09], UploadFile[name=акт-3.pdf, mimeType=application/pdf, bytes=[B@90c4b53]]"
+        }
+      ],
+      "start": 1797336967460,
+      "stop": 1797336968180
+    },
+    {
+      "name": "API Request: GET /api/v1/storages/{id}/inventory?size=500 [default] → List<StorageItemResponse> as ADMIN",
+      "status": "passed",
+      "stage": "finished",
+      "steps": [],
+      "attachments": [
+        {
+          "name": "HTTP Request",
+          "source": "1076b9b9-1fde-4293-90d0-20735d33f506-attachment.txt.md",
+          "type": "text/plain"
+        },
+        {
+          "name": "HTTP Response",
+          "source": "31c21d2b-9d24-4bcb-85d4-005f65382d13-attachment.txt.md",
+          "type": "text/plain"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "endpoint",
+          "value": "GET /api/v1/storages/{id}/inventory?size=500 [default] → List<StorageItemResponse>"
+        },
+        {
+          "name": "role",
+          "value": "ADMIN"
+        },
+        {
+          "name": "requestBody",
+          "value": "null"
+        },
+        {
+          "name": "pathParams",
+          "value": "[16698]"
+        }
+      ],
+      "start": 1797336968217,
+      "stop": 1797336968530
+    },
+    {
+      "name": "Multipart request + повторне читання створеного браку",
+      "status": "passed",
+      "stage": "finished",
+      "steps": [
+        {
+          "name": "API: save defect 797 with ordered attachments as ADMIN",
+          "status": "passed",
+          "stage": "finished",
+          "steps": [],
+          "attachments": [
+            {
+              "name": "HTTP Request",
+              "source": "7a652d42-f79e-49ef-ae82-a60ef92b8a55-attachment.txt.md",
+              "type": "text/plain"
+            },
+            {
+              "name": "HTTP Response",
+              "source": "c76248a6-98e5-40cb-84ca-bd305b8290fc-attachment.txt.md",
+              "type": "text/plain"
+            }
+          ],
+          "parameters": [
+            {
+              "name": "defectId",
+              "value": "797"
+            },
+            {
+              "name": "request",
+              "value": "DefectRequest(date=2026-12-15, storageId=16698, resourceId=18123, description=def-att-3265ad7f, amount=1.0, type=STORAGE, relocationId=null, productionProcessId=null, isProduced=false, defectBatches=null)"
+            },
+            {
+              "name": "role",
+              "value": "ADMIN"
+            },
+            {
+              "name": "files",
+              "value": "[UploadFile[name=race-0.pdf, mimeType=application/pdf, bytes=[B@2250de05]]"
+            }
+          ],
+          "start": 1797336968547,
+          "stop": 1797336969009
+        }
+      ],
+      "attachments": [],
+      "parameters": [
+        {
+          "name": "id",
+          "value": "797"
+        },
+        {
+          "name": "request",
+          "value": "DefectRequest(date=2026-12-15, storageId=16698, resourceId=18123, description=def-att-3265ad7f, amount=1.0, type=STORAGE, relocationId=null, productionProcessId=null, isProduced=false, defectBatches=null)"
+        },
+        {
+          "name": "files",
+          "value": "[UploadFile[name=race-0.pdf, mimeType=application/pdf, bytes=[B@2250de05]]"
+        }
+      ],
+      "start": 1797336968546,
+      "stop": 1797336969009
+    },
+    {
+      "name": "Multipart request + повторне читання створеного браку",
+      "status": "passed",
+      "stage": "finished",
+      "steps": [
+        {
+          "name": "API: save defect 797 with ordered attachments as ADMIN",
+          "status": "passed",
+          "stage": "finished",
+          "steps": [],
+          "attachments": [
+            {
+              "name": "HTTP Request",
+              "source": "be50dbb3-d0bf-41e3-8223-f8cf8004c424-attachment.txt.md",
+              "type": "text/plain"
+            },
+            {
+              "name": "HTTP Response",
+              "source": "6658edb0-0181-4f36-8507-2fa1d693eb8e-attachment.txt.md",
+              "type": "text/plain"
+            }
+          ],
+          "parameters": [
+            {
+              "name": "defectId",
+              "value": "797"
+            },
+            {
+              "name": "request",
+              "value": "DefectRequest(date=2026-12-15, storageId=16698, resourceId=18123, description=def-att-3265ad7f, amount=1.0, type=STORAGE, relocationId=null, productionProcessId=null, isProduced=false, defectBatches=null)"
+            },
+            {
+              "name": "role",
+              "value": "ADMIN"
+            },
+            {
+              "name": "files",
+              "value": "[UploadFile[name=race-1.pdf, mimeType=application/pdf, bytes=[B@6a7c6235]]"
+            }
+          ],
+          "start": 1797336968547,
+          "stop": 1797336968927
+        }
+      ],
+      "attachments": [],
+      "parameters": [
+        {
+          "name": "id",
+          "value": "797"
+        },
+        {
+          "name": "request",
+          "value": "DefectRequest(date=2026-12-15, storageId=16698, resourceId=18123, description=def-att-3265ad7f, amount=1.0, type=STORAGE, relocationId=null, productionProcessId=null, isProduced=false, defectBatches=null)"
+        },
+        {
+          "name": "files",
+          "value": "[UploadFile[name=race-1.pdf, mimeType=application/pdf, bytes=[B@6a7c6235]]"
+        }
+      ],
+      "start": 1797336968546,
+      "stop": 1797336968927
+    },
+    {
+      "name": "API Request: GET /api/v1/defects/{id}?storageId={storageId} [default] → DefectResponse as ADMIN",
+      "status": "passed",
+      "stage": "finished",
+      "steps": [],
+      "attachments": [
+        {
+          "name": "HTTP Request",
+          "source": "bb6fe6b4-0e1a-4ac3-80f7-6662fc27f8e6-attachment.txt.md",
+          "type": "text/plain"
+        },
+        {
+          "name": "HTTP Response",
+          "source": "e0ffb042-3748-43e7-a79e-cf159dbb0110-attachment.txt.md",
+          "type": "text/plain"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "endpoint",
+          "value": "GET /api/v1/defects/{id}?storageId={storageId} [default] → DefectResponse"
+        },
+        {
+          "name": "role",
+          "value": "ADMIN"
+        },
+        {
+          "name": "requestBody",
+          "value": "null"
+        },
+        {
+          "name": "pathParams",
+          "value": "[797, 16698]"
+        }
+      ],
+      "start": 1797336969386,
+      "stop": 1797336969695
+    },
+    {
+      "name": "API Request: GET /api/v1/storages/{id}/inventory?size=500 [default] → List<StorageItemResponse> as ADMIN",
+      "status": "passed",
+      "stage": "finished",
+      "steps": [],
+      "attachments": [
+        {
+          "name": "HTTP Request",
+          "source": "32842007-20f4-4815-9138-1704e72c2aa0-attachment.txt.md",
+          "type": "text/plain"
+        },
+        {
+          "name": "HTTP Response",
+          "source": "92b3be0b-49cd-404b-8d27-282cb661b9e5-attachment.txt.md",
+          "type": "text/plain"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "endpoint",
+          "value": "GET /api/v1/storages/{id}/inventory?size=500 [default] → List<StorageItemResponse>"
+        },
+        {
+          "name": "role",
+          "value": "ADMIN"
+        },
+        {
+          "name": "requestBody",
+          "value": "null"
+        },
+        {
+          "name": "pathParams",
+          "value": "[16698]"
+        }
+      ],
+      "start": 1797336971068,
+      "stop": 1797336971385
+    }
+  ],
+  "attachments": [
+    {
+      "name": "Concurrent append intervals (client overlap only)",
+      "source": "b0b30f17-0b95-42d0-a9c3-ff16b2e93339-attachment.txt.md",
+      "type": "text/plain"
+    }
+  ],
+  "parameters": [],
+  "start": 1797336967443,
+  "stop": 1797336971410
+}

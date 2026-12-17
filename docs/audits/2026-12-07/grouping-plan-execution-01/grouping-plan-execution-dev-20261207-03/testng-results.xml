@@ -1,0 +1,412 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testng-results ignored="0" total="6" passed="1" failed="5" skipped="0">
+  <reporter-output>
+  </reporter-output>
+  <suite started-at="2026-12-07T17:25:52 EET" name="Виконання плану по групуючій локації" finished-at="2026-12-07T17:27:24 EET" duration-ms="92704">
+    <groups>
+    </groups>
+    <test started-at="2026-12-07T17:25:52 EET" name="Grouping location plan execution UI" finished-at="2026-12-07T17:27:24 EET" duration-ms="92704">
+      <class name="com.erp.tests.ui.GroupingPlanExecutionUiTest">
+        <test-method is-config="true" signature="globalSetup()[pri:0, instance:com.erp.tests.ui.GroupingPlanExecutionUiTest@68b11545]" started-at="2026-12-07T17:25:44 EET" name="globalSetup" finished-at="2026-12-07T17:25:52 EET" duration-ms="7853" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- globalSetup -->
+        <test-method is-config="true" signature="baseTestClassSetup()[pri:0, instance:com.erp.tests.ui.GroupingPlanExecutionUiTest@68b11545]" started-at="2026-12-07T17:25:52 EET" name="baseTestClassSetup" finished-at="2026-12-07T17:25:52 EET" duration-ms="151" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- baseTestClassSetup -->
+        <test-method is-config="true" signature="prepareGroups()[pri:0, instance:com.erp.tests.ui.GroupingPlanExecutionUiTest@68b11545]" started-at="2026-12-07T17:25:52 EET" name="prepareGroups" finished-at="2026-12-07T17:26:07 EET" depends-on-methods="com.erp.tests.ui.BaseUITest.baseTestClassSetup" duration-ms="14897" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- prepareGroups -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.GroupingPlanExecutionUiTest@68b11545]" started-at="2026-12-07T17:26:07 EET" name="testSetup" finished-at="2026-12-07T17:26:07 EET" duration-ms="185" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="deployedElectronicsShowsExecution()[pri:0, instance:com.erp.tests.ui.GroupingPlanExecutionUiTest@68b11545]" started-at="2026-12-07T17:26:07 EET" name="deployedElectronicsShowsExecution" finished-at="2026-12-07T17:26:18 EET" duration-ms="10902" status="FAIL">
+          <exception class="java.lang.AssertionError">
+            <message>
+              <![CDATA[
+Expecting HashSet:
+  []
+to contain:
+  [PRODUCTION_GROUP]
+but could not find the following element(s):
+  [PRODUCTION_GROUP]
+]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[java.lang.AssertionError: 
+Expecting HashSet:
+  []
+to contain:
+  [PRODUCTION_GROUP]
+but could not find the following element(s):
+  [PRODUCTION_GROUP]
+
+at com.erp.tests.ui.GroupingPlanExecutionUiTest.expectGroup(GroupingPlanExecutionUiTest.java:89)
+at com.erp.tests.ui.GroupingPlanExecutionUiTest.deployedElectronicsShowsExecution(GroupingPlanExecutionUiTest.java:55)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:686)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
+at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
+at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:992)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)
+at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)
+at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+at org.testng.TestRunner.privateRun(TestRunner.java:739)
+at org.testng.TestRunner.run(TestRunner.java:614)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+at org.testng.TestNG.runSuites(TestNG.java:1112)
+at org.testng.TestNG.run(TestNG.java:1079)
+at org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:308)
+at org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:71)
+at org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:113)
+at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+]]>
+            </full-stacktrace>
+          </exception> <!-- java.lang.AssertionError -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- deployedElectronicsShowsExecution -->
+        <test-method is-config="true" signature="verifyNavigationDidNotMutateLocations()[pri:0, instance:com.erp.tests.ui.GroupingPlanExecutionUiTest@68b11545]" started-at="2026-12-07T17:26:19 EET" name="verifyNavigationDidNotMutateLocations" finished-at="2026-12-07T17:26:22 EET" duration-ms="2640" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- verifyNavigationDidNotMutateLocations -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.GroupingPlanExecutionUiTest@68b11545]" started-at="2026-12-07T17:26:22 EET" name="uiTestTeardown" finished-at="2026-12-07T17:26:22 EET" duration-ms="13" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.GroupingPlanExecutionUiTest@68b11545]" started-at="2026-12-07T17:26:22 EET" name="testTeardown" finished-at="2026-12-07T17:26:22 EET" duration-ms="3" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.GroupingPlanExecutionUiTest@68b11545]" started-at="2026-12-07T17:26:22 EET" name="testSetup" finished-at="2026-12-07T17:26:22 EET" duration-ms="161" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="deployedNonmetalsShowsExecution()[pri:0, instance:com.erp.tests.ui.GroupingPlanExecutionUiTest@68b11545]" started-at="2026-12-07T17:26:22 EET" name="deployedNonmetalsShowsExecution" finished-at="2026-12-07T17:26:25 EET" duration-ms="3100" status="FAIL">
+          <exception class="java.lang.IllegalStateException">
+            <message>
+              <![CDATA[Середовище не містить активної локації з точною назвою «Неметали»]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[java.lang.IllegalStateException: Середовище не містить активної локації з точною назвою «Неметали»
+at com.erp.fixtures.GroupingPlanExecutionFixture.namedGroup(GroupingPlanExecutionFixture.java:50)
+at com.erp.tests.ui.GroupingPlanExecutionUiTest.deployedNonmetalsShowsExecution(GroupingPlanExecutionUiTest.java:60)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:686)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
+at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
+at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:992)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)
+at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)
+at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+at org.testng.TestRunner.privateRun(TestRunner.java:739)
+at org.testng.TestRunner.run(TestRunner.java:614)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+at org.testng.TestNG.runSuites(TestNG.java:1112)
+at org.testng.TestNG.run(TestNG.java:1079)
+at org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:308)
+at org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:71)
+at org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:113)
+at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+]]>
+            </full-stacktrace>
+          </exception> <!-- java.lang.IllegalStateException -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- deployedNonmetalsShowsExecution -->
+        <test-method is-config="true" signature="verifyNavigationDidNotMutateLocations()[pri:0, instance:com.erp.tests.ui.GroupingPlanExecutionUiTest@68b11545]" started-at="2026-12-07T17:26:26 EET" name="verifyNavigationDidNotMutateLocations" finished-at="2026-12-07T17:26:28 EET" duration-ms="2702" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- verifyNavigationDidNotMutateLocations -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.GroupingPlanExecutionUiTest@68b11545]" started-at="2026-12-07T17:26:28 EET" name="uiTestTeardown" finished-at="2026-12-07T17:26:28 EET" duration-ms="8" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.GroupingPlanExecutionUiTest@68b11545]" started-at="2026-12-07T17:26:28 EET" name="testTeardown" finished-at="2026-12-07T17:26:28 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.GroupingPlanExecutionUiTest@68b11545]" started-at="2026-12-07T17:26:28 EET" name="testSetup" finished-at="2026-12-07T17:26:29 EET" duration-ms="97" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="electronicsGroupShowsExecution()[pri:0, instance:com.erp.tests.ui.GroupingPlanExecutionUiTest@68b11545]" started-at="2026-12-07T17:26:29 EET" name="electronicsGroupShowsExecution" finished-at="2026-12-07T17:26:36 EET" duration-ms="7735" status="FAIL">
+          <exception class="org.opentest4j.AssertionFailedError">
+            <message>
+              <![CDATA[Locator expected to be visible
+Call log:
+  - Locator.expect with timeout 5000ms
+  - waiting for getByRole(AriaRole.TAB, new Page.GetByRoleOptions().setName("Виконання плану").setExact(true))]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[org.opentest4j.AssertionFailedError: Locator expected to be visible
+Call log:
+  - Locator.expect with timeout 5000ms
+  - waiting for getByRole(AriaRole.TAB, new Page.GetByRoleOptions().setName("Виконання плану").setExact(true))
+at com.microsoft.playwright.impl.AssertionsBase.expectImpl(AssertionsBase.java:69)
+at com.microsoft.playwright.impl.AssertionsBase.expectImpl(AssertionsBase.java:50)
+at com.microsoft.playwright.impl.LocatorAssertionsImpl.expectTrue(LocatorAssertionsImpl.java:445)
+at com.microsoft.playwright.impl.LocatorAssertionsImpl.isVisible(LocatorAssertionsImpl.java:440)
+at com.microsoft.playwright.assertions.LocatorAssertions.isVisible(LocatorAssertions.java:830)
+at com.erp.tests.ui.GroupingPlanExecutionUiTest.expectExecution(GroupingPlanExecutionUiTest.java:97)
+at com.erp.tests.ui.GroupingPlanExecutionUiTest.expectGroup(GroupingPlanExecutionUiTest.java:90)
+at com.erp.tests.ui.GroupingPlanExecutionUiTest.electronicsGroupShowsExecution(GroupingPlanExecutionUiTest.java:42)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:686)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
+at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
+at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:992)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)
+at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)
+at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+at org.testng.TestRunner.privateRun(TestRunner.java:739)
+at org.testng.TestRunner.run(TestRunner.java:614)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+at org.testng.TestNG.runSuites(TestNG.java:1112)
+at org.testng.TestNG.run(TestNG.java:1079)
+at org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:308)
+at org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:71)
+at org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:113)
+at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+]]>
+            </full-stacktrace>
+          </exception> <!-- org.opentest4j.AssertionFailedError -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- electronicsGroupShowsExecution -->
+        <test-method is-config="true" signature="verifyNavigationDidNotMutateLocations()[pri:0, instance:com.erp.tests.ui.GroupingPlanExecutionUiTest@68b11545]" started-at="2026-12-07T17:26:38 EET" name="verifyNavigationDidNotMutateLocations" finished-at="2026-12-07T17:26:41 EET" duration-ms="2691" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- verifyNavigationDidNotMutateLocations -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.GroupingPlanExecutionUiTest@68b11545]" started-at="2026-12-07T17:26:41 EET" name="uiTestTeardown" finished-at="2026-12-07T17:26:41 EET" duration-ms="9" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.GroupingPlanExecutionUiTest@68b11545]" started-at="2026-12-07T17:26:41 EET" name="testTeardown" finished-at="2026-12-07T17:26:41 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.GroupingPlanExecutionUiTest@68b11545]" started-at="2026-12-07T17:26:41 EET" name="testSetup" finished-at="2026-12-07T17:26:41 EET" duration-ms="143" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="nonProducingControlHidesExecution()[pri:0, instance:com.erp.tests.ui.GroupingPlanExecutionUiTest@68b11545]" started-at="2026-12-07T17:26:41 EET" name="nonProducingControlHidesExecution" finished-at="2026-12-07T17:26:45 EET" duration-ms="4769" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- nonProducingControlHidesExecution -->
+        <test-method is-config="true" signature="verifyNavigationDidNotMutateLocations()[pri:0, instance:com.erp.tests.ui.GroupingPlanExecutionUiTest@68b11545]" started-at="2026-12-07T17:26:47 EET" name="verifyNavigationDidNotMutateLocations" finished-at="2026-12-07T17:26:50 EET" duration-ms="2724" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- verifyNavigationDidNotMutateLocations -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.GroupingPlanExecutionUiTest@68b11545]" started-at="2026-12-07T17:26:50 EET" name="uiTestTeardown" finished-at="2026-12-07T17:26:50 EET" duration-ms="13" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.GroupingPlanExecutionUiTest@68b11545]" started-at="2026-12-07T17:26:50 EET" name="testTeardown" finished-at="2026-12-07T17:26:50 EET" duration-ms="3" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.GroupingPlanExecutionUiTest@68b11545]" started-at="2026-12-07T17:26:50 EET" name="testSetup" finished-at="2026-12-07T17:26:50 EET" duration-ms="119" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="nonmetalsGroupShowsExecution()[pri:0, instance:com.erp.tests.ui.GroupingPlanExecutionUiTest@68b11545]" started-at="2026-12-07T17:26:50 EET" name="nonmetalsGroupShowsExecution" finished-at="2026-12-07T17:26:59 EET" duration-ms="9662" status="FAIL">
+          <exception class="org.opentest4j.AssertionFailedError">
+            <message>
+              <![CDATA[Locator expected to be visible
+Call log:
+  - Locator.expect with timeout 5000ms
+  - waiting for getByRole(AriaRole.TAB, new Page.GetByRoleOptions().setName("Виконання плану").setExact(true))]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[org.opentest4j.AssertionFailedError: Locator expected to be visible
+Call log:
+  - Locator.expect with timeout 5000ms
+  - waiting for getByRole(AriaRole.TAB, new Page.GetByRoleOptions().setName("Виконання плану").setExact(true))
+at com.microsoft.playwright.impl.AssertionsBase.expectImpl(AssertionsBase.java:69)
+at com.microsoft.playwright.impl.AssertionsBase.expectImpl(AssertionsBase.java:50)
+at com.microsoft.playwright.impl.LocatorAssertionsImpl.expectTrue(LocatorAssertionsImpl.java:445)
+at com.microsoft.playwright.impl.LocatorAssertionsImpl.isVisible(LocatorAssertionsImpl.java:440)
+at com.microsoft.playwright.assertions.LocatorAssertions.isVisible(LocatorAssertions.java:830)
+at com.erp.tests.ui.GroupingPlanExecutionUiTest.expectExecution(GroupingPlanExecutionUiTest.java:97)
+at com.erp.tests.ui.GroupingPlanExecutionUiTest.expectGroup(GroupingPlanExecutionUiTest.java:90)
+at com.erp.tests.ui.GroupingPlanExecutionUiTest.nonmetalsGroupShowsExecution(GroupingPlanExecutionUiTest.java:48)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:686)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
+at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
+at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:992)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)
+at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)
+at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+at org.testng.TestRunner.privateRun(TestRunner.java:739)
+at org.testng.TestRunner.run(TestRunner.java:614)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+at org.testng.TestNG.runSuites(TestNG.java:1112)
+at org.testng.TestNG.run(TestNG.java:1079)
+at org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:308)
+at org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:71)
+at org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:113)
+at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+]]>
+            </full-stacktrace>
+          </exception> <!-- org.opentest4j.AssertionFailedError -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- nonmetalsGroupShowsExecution -->
+        <test-method is-config="true" signature="verifyNavigationDidNotMutateLocations()[pri:0, instance:com.erp.tests.ui.GroupingPlanExecutionUiTest@68b11545]" started-at="2026-12-07T17:27:01 EET" name="verifyNavigationDidNotMutateLocations" finished-at="2026-12-07T17:27:03 EET" duration-ms="1835" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- verifyNavigationDidNotMutateLocations -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.GroupingPlanExecutionUiTest@68b11545]" started-at="2026-12-07T17:27:03 EET" name="uiTestTeardown" finished-at="2026-12-07T17:27:03 EET" duration-ms="11" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.GroupingPlanExecutionUiTest@68b11545]" started-at="2026-12-07T17:27:03 EET" name="testSetup" finished-at="2026-12-07T17:27:03 EET" duration-ms="88" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.GroupingPlanExecutionUiTest@68b11545]" started-at="2026-12-07T17:27:03 EET" name="testTeardown" finished-at="2026-12-07T17:27:03 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method signature="switchingProductionAndGroupsKeepsNavigation()[pri:0, instance:com.erp.tests.ui.GroupingPlanExecutionUiTest@68b11545]" started-at="2026-12-07T17:27:03 EET" name="switchingProductionAndGroupsKeepsNavigation" finished-at="2026-12-07T17:27:14 EET" duration-ms="11074" status="FAIL">
+          <exception class="org.opentest4j.AssertionFailedError">
+            <message>
+              <![CDATA[Locator expected to be visible
+Call log:
+  - Locator.expect with timeout 5000ms
+  - waiting for getByRole(AriaRole.TAB, new Page.GetByRoleOptions().setName("Виконання плану").setExact(true))]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[org.opentest4j.AssertionFailedError: Locator expected to be visible
+Call log:
+  - Locator.expect with timeout 5000ms
+  - waiting for getByRole(AriaRole.TAB, new Page.GetByRoleOptions().setName("Виконання плану").setExact(true))
+at com.microsoft.playwright.impl.AssertionsBase.expectImpl(AssertionsBase.java:69)
+at com.microsoft.playwright.impl.AssertionsBase.expectImpl(AssertionsBase.java:50)
+at com.microsoft.playwright.impl.LocatorAssertionsImpl.expectTrue(LocatorAssertionsImpl.java:445)
+at com.microsoft.playwright.impl.LocatorAssertionsImpl.isVisible(LocatorAssertionsImpl.java:440)
+at com.microsoft.playwright.assertions.LocatorAssertions.isVisible(LocatorAssertions.java:830)
+at com.erp.tests.ui.GroupingPlanExecutionUiTest.expectExecution(GroupingPlanExecutionUiTest.java:97)
+at com.erp.tests.ui.GroupingPlanExecutionUiTest.expectGroup(GroupingPlanExecutionUiTest.java:90)
+at com.erp.tests.ui.GroupingPlanExecutionUiTest.switchingProductionAndGroupsKeepsNavigation(GroupingPlanExecutionUiTest.java:69)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:686)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
+at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
+at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:992)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)
+at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)
+at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+at org.testng.TestRunner.privateRun(TestRunner.java:739)
+at org.testng.TestRunner.run(TestRunner.java:614)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+at org.testng.TestNG.runSuites(TestNG.java:1112)
+at org.testng.TestNG.run(TestNG.java:1079)
+at org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:308)
+at org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:71)
+at org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:113)
+at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+]]>
+            </full-stacktrace>
+          </exception> <!-- org.opentest4j.AssertionFailedError -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- switchingProductionAndGroupsKeepsNavigation -->
+        <test-method is-config="true" signature="verifyNavigationDidNotMutateLocations()[pri:0, instance:com.erp.tests.ui.GroupingPlanExecutionUiTest@68b11545]" started-at="2026-12-07T17:27:16 EET" name="verifyNavigationDidNotMutateLocations" finished-at="2026-12-07T17:27:17 EET" duration-ms="1799" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- verifyNavigationDidNotMutateLocations -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.GroupingPlanExecutionUiTest@68b11545]" started-at="2026-12-07T17:27:17 EET" name="uiTestTeardown" finished-at="2026-12-07T17:27:17 EET" duration-ms="8" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.GroupingPlanExecutionUiTest@68b11545]" started-at="2026-12-07T17:27:17 EET" name="testTeardown" finished-at="2026-12-07T17:27:17 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="cleanupGroups()[pri:0, instance:com.erp.tests.ui.GroupingPlanExecutionUiTest@68b11545]" started-at="2026-12-07T17:27:17 EET" name="cleanupGroups" finished-at="2026-12-07T17:27:24 EET" duration-ms="6816" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupGroups -->
+        <test-method is-config="true" signature="classTeardown()[pri:0, instance:com.erp.tests.ui.GroupingPlanExecutionUiTest@68b11545]" started-at="2026-12-07T17:27:24 EET" name="classTeardown" finished-at="2026-12-07T17:27:24 EET" duration-ms="11" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- classTeardown -->
+        <test-method is-config="true" signature="globalTeardown()[pri:0, instance:com.erp.tests.ui.GroupingPlanExecutionUiTest@68b11545]" started-at="2026-12-07T17:27:24 EET" name="globalTeardown" finished-at="2026-12-07T17:27:25 EET" duration-ms="258" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- globalTeardown -->
+      </class> <!-- com.erp.tests.ui.GroupingPlanExecutionUiTest -->
+    </test> <!-- Grouping location plan execution UI -->
+  </suite> <!-- Виконання плану по групуючій локації -->
+</testng-results>

@@ -1,0 +1,153 @@
+{
+  "runId": "nsp-excel-columns-dev-retest-20261029",
+  "counts": {
+    "SKIPPED": 15
+  },
+  "configurationFailures": [
+    {
+      "method": "prepareExportData",
+      "status": "FAIL",
+      "message": "Fixture setup critical failure: Create filter fixture record (status=500, body=Something went wrong, request=Request method: POST Request URI: https://dev.cukerochka.sbs/server/api/v1/non-series-production Proxy: <none> Request params: <none> Query params: <none> Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=application/json Cookies: <redacted> Multiparts: <none> Body: { \"start\": [ 2026, 10, 19 ], \"end\": [ 2026, 10, 29 ], \"workerQty\": 2, \"product\": null, \"productResourceId\": null, \"newProduct\": { \"name\": \"Раніше nspfilter-6d498d4e\", \"measurementUnitId\": 1, \"categoryId\": 1 }, \"amount\": 11.0, \"description\": null, \"status\": null, \"storageId\": 6313, \"resourceUsageList\": [ { \"resourceId\": 6485, \"amount\": 1.25, \"batchUuid\": null } ] })"
+    },
+    {
+      "method": "prepareExportData",
+      "status": "FAIL",
+      "message": "Fixture setup critical failure: Create filter fixture record (status=500, body=Something went wrong, request=Request method: POST Request URI: https://dev.cukerochka.sbs/server/api/v1/non-series-production Proxy: <none> Request params: <none> Query params: <none> Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=application/json Cookies: <redacted> Multiparts: <none> Body: { \"start\": [ 2026, 10, 19 ], \"end\": [ 2026, 10, 29 ], \"workerQty\": 2, \"product\": null, \"productResourceId\": null, \"newProduct\": { \"name\": \"Раніше nspfilter-6fb5a19d\", \"measurementUnitId\": 1, \"categoryId\": 1 }, \"amount\": 11.0, \"description\": null, \"status\": null, \"storageId\": 6303, \"resourceUsageList\": [ { \"resourceId\": 6473, \"amount\": 1.25, \"batchUuid\": null } ] })"
+    }
+  ],
+  "results": [
+    {
+      "testCaseId": "TC-NSP-XLSX-UI-002",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "executedAt": "2026-10-29T10:48:00",
+      "errorMessage": "Fixture setup critical failure: Create filter fixture record (status=500, body=Something went wrong, request=Request method: POST Request URI: https://dev.cukerochka.sbs/server/api/v1/non-series-production Proxy: <none> Request params: <none> Query params: <none> Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=application/json Cookies: <redacted> Multiparts: <none> Body: { \"start\": [ 2026, 10, 19 ], \"end\": [ 2026, 10, 29 ], \"workerQty\": 2, \"product\": null, \"productResourceId\": null, \"newProduct\": { \"name\": \"Раніше nspfilter-6d498d4e\", \"measurementUnitId\": 1, \"categoryId\": 1 }, \"amount\": 11.0, \"description\": null, \"status\": null, \"storageId\": 6313, \"resourceUsageList\": [ { \"resourceId\": 6485, \"amount\": 1.25, \"batchUuid\": null } ] })"
+    },
+    {
+      "testCaseId": "TC-NSP-XLSX-UI-001",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "executedAt": "2026-10-29T10:48:00",
+      "errorMessage": "Fixture setup critical failure: Create filter fixture record (status=500, body=Something went wrong, request=Request method: POST Request URI: https://dev.cukerochka.sbs/server/api/v1/non-series-production Proxy: <none> Request params: <none> Query params: <none> Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=application/json Cookies: <redacted> Multiparts: <none> Body: { \"start\": [ 2026, 10, 19 ], \"end\": [ 2026, 10, 29 ], \"workerQty\": 2, \"product\": null, \"productResourceId\": null, \"newProduct\": { \"name\": \"Раніше nspfilter-6d498d4e\", \"measurementUnitId\": 1, \"categoryId\": 1 }, \"amount\": 11.0, \"description\": null, \"status\": null, \"storageId\": 6313, \"resourceUsageList\": [ { \"resourceId\": 6485, \"amount\": 1.25, \"batchUuid\": null } ] })"
+    },
+    {
+      "testCaseId": "TC-NSP-XLSX-UI-003",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "executedAt": "2026-10-29T10:48:00",
+      "errorMessage": "Fixture setup critical failure: Create filter fixture record (status=500, body=Something went wrong, request=Request method: POST Request URI: https://dev.cukerochka.sbs/server/api/v1/non-series-production Proxy: <none> Request params: <none> Query params: <none> Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=application/json Cookies: <redacted> Multiparts: <none> Body: { \"start\": [ 2026, 10, 19 ], \"end\": [ 2026, 10, 29 ], \"workerQty\": 2, \"product\": null, \"productResourceId\": null, \"newProduct\": { \"name\": \"Раніше nspfilter-6d498d4e\", \"measurementUnitId\": 1, \"categoryId\": 1 }, \"amount\": 11.0, \"description\": null, \"status\": null, \"storageId\": 6313, \"resourceUsageList\": [ { \"resourceId\": 6485, \"amount\": 1.25, \"batchUuid\": null } ] })"
+    },
+    {
+      "testCaseId": "TC-NSP-XLSX-UI-005",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "executedAt": "2026-10-29T10:48:01",
+      "errorMessage": "Fixture setup critical failure: Create filter fixture record (status=500, body=Something went wrong, request=Request method: POST Request URI: https://dev.cukerochka.sbs/server/api/v1/non-series-production Proxy: <none> Request params: <none> Query params: <none> Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=application/json Cookies: <redacted> Multiparts: <none> Body: { \"start\": [ 2026, 10, 19 ], \"end\": [ 2026, 10, 29 ], \"workerQty\": 2, \"product\": null, \"productResourceId\": null, \"newProduct\": { \"name\": \"Раніше nspfilter-6d498d4e\", \"measurementUnitId\": 1, \"categoryId\": 1 }, \"amount\": 11.0, \"description\": null, \"status\": null, \"storageId\": 6313, \"resourceUsageList\": [ { \"resourceId\": 6485, \"amount\": 1.25, \"batchUuid\": null } ] })"
+    },
+    {
+      "testCaseId": "TC-NSP-XLSX-UI-004",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "executedAt": "2026-10-29T10:48:01",
+      "errorMessage": "Fixture setup critical failure: Create filter fixture record (status=500, body=Something went wrong, request=Request method: POST Request URI: https://dev.cukerochka.sbs/server/api/v1/non-series-production Proxy: <none> Request params: <none> Query params: <none> Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=application/json Cookies: <redacted> Multiparts: <none> Body: { \"start\": [ 2026, 10, 19 ], \"end\": [ 2026, 10, 29 ], \"workerQty\": 2, \"product\": null, \"productResourceId\": null, \"newProduct\": { \"name\": \"Раніше nspfilter-6d498d4e\", \"measurementUnitId\": 1, \"categoryId\": 1 }, \"amount\": 11.0, \"description\": null, \"status\": null, \"storageId\": 6313, \"resourceUsageList\": [ { \"resourceId\": 6485, \"amount\": 1.25, \"batchUuid\": null } ] })"
+    },
+    {
+      "testCaseId": "TC-NSP-XLSX-API-007",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "executedAt": "2026-10-29T10:47:12",
+      "errorMessage": "Fixture setup critical failure: Create filter fixture record (status=500, body=Something went wrong, request=Request method: POST Request URI: https://dev.cukerochka.sbs/server/api/v1/non-series-production Proxy: <none> Request params: <none> Query params: <none> Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=application/json Cookies: <redacted> Multiparts: <none> Body: { \"start\": [ 2026, 10, 19 ], \"end\": [ 2026, 10, 29 ], \"workerQty\": 2, \"product\": null, \"productResourceId\": null, \"newProduct\": { \"name\": \"Раніше nspfilter-6fb5a19d\", \"measurementUnitId\": 1, \"categoryId\": 1 }, \"amount\": 11.0, \"description\": null, \"status\": null, \"storageId\": 6303, \"resourceUsageList\": [ { \"resourceId\": 6473, \"amount\": 1.25, \"batchUuid\": null } ] })"
+    },
+    {
+      "testCaseId": "TC-NSP-XLSX-API-010",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "executedAt": "2026-10-29T10:47:12",
+      "errorMessage": "Fixture setup critical failure: Create filter fixture record (status=500, body=Something went wrong, request=Request method: POST Request URI: https://dev.cukerochka.sbs/server/api/v1/non-series-production Proxy: <none> Request params: <none> Query params: <none> Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=application/json Cookies: <redacted> Multiparts: <none> Body: { \"start\": [ 2026, 10, 19 ], \"end\": [ 2026, 10, 29 ], \"workerQty\": 2, \"product\": null, \"productResourceId\": null, \"newProduct\": { \"name\": \"Раніше nspfilter-6fb5a19d\", \"measurementUnitId\": 1, \"categoryId\": 1 }, \"amount\": 11.0, \"description\": null, \"status\": null, \"storageId\": 6303, \"resourceUsageList\": [ { \"resourceId\": 6473, \"amount\": 1.25, \"batchUuid\": null } ] })"
+    },
+    {
+      "testCaseId": "TC-NSP-XLSX-API-008",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "executedAt": "2026-10-29T10:47:12",
+      "errorMessage": "Fixture setup critical failure: Create filter fixture record (status=500, body=Something went wrong, request=Request method: POST Request URI: https://dev.cukerochka.sbs/server/api/v1/non-series-production Proxy: <none> Request params: <none> Query params: <none> Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=application/json Cookies: <redacted> Multiparts: <none> Body: { \"start\": [ 2026, 10, 19 ], \"end\": [ 2026, 10, 29 ], \"workerQty\": 2, \"product\": null, \"productResourceId\": null, \"newProduct\": { \"name\": \"Раніше nspfilter-6fb5a19d\", \"measurementUnitId\": 1, \"categoryId\": 1 }, \"amount\": 11.0, \"description\": null, \"status\": null, \"storageId\": 6303, \"resourceUsageList\": [ { \"resourceId\": 6473, \"amount\": 1.25, \"batchUuid\": null } ] })"
+    },
+    {
+      "testCaseId": "TC-NSP-XLSX-API-003",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "executedAt": "2026-10-29T10:47:12",
+      "errorMessage": "Fixture setup critical failure: Create filter fixture record (status=500, body=Something went wrong, request=Request method: POST Request URI: https://dev.cukerochka.sbs/server/api/v1/non-series-production Proxy: <none> Request params: <none> Query params: <none> Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=application/json Cookies: <redacted> Multiparts: <none> Body: { \"start\": [ 2026, 10, 19 ], \"end\": [ 2026, 10, 29 ], \"workerQty\": 2, \"product\": null, \"productResourceId\": null, \"newProduct\": { \"name\": \"Раніше nspfilter-6fb5a19d\", \"measurementUnitId\": 1, \"categoryId\": 1 }, \"amount\": 11.0, \"description\": null, \"status\": null, \"storageId\": 6303, \"resourceUsageList\": [ { \"resourceId\": 6473, \"amount\": 1.25, \"batchUuid\": null } ] })"
+    },
+    {
+      "testCaseId": "TC-NSP-XLSX-API-001",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "executedAt": "2026-10-29T10:47:12",
+      "errorMessage": "Fixture setup critical failure: Create filter fixture record (status=500, body=Something went wrong, request=Request method: POST Request URI: https://dev.cukerochka.sbs/server/api/v1/non-series-production Proxy: <none> Request params: <none> Query params: <none> Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=application/json Cookies: <redacted> Multiparts: <none> Body: { \"start\": [ 2026, 10, 19 ], \"end\": [ 2026, 10, 29 ], \"workerQty\": 2, \"product\": null, \"productResourceId\": null, \"newProduct\": { \"name\": \"Раніше nspfilter-6fb5a19d\", \"measurementUnitId\": 1, \"categoryId\": 1 }, \"amount\": 11.0, \"description\": null, \"status\": null, \"storageId\": 6303, \"resourceUsageList\": [ { \"resourceId\": 6473, \"amount\": 1.25, \"batchUuid\": null } ] })"
+    },
+    {
+      "testCaseId": "TC-NSP-XLSX-API-004",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "executedAt": "2026-10-29T10:47:12",
+      "errorMessage": "Fixture setup critical failure: Create filter fixture record (status=500, body=Something went wrong, request=Request method: POST Request URI: https://dev.cukerochka.sbs/server/api/v1/non-series-production Proxy: <none> Request params: <none> Query params: <none> Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=application/json Cookies: <redacted> Multiparts: <none> Body: { \"start\": [ 2026, 10, 19 ], \"end\": [ 2026, 10, 29 ], \"workerQty\": 2, \"product\": null, \"productResourceId\": null, \"newProduct\": { \"name\": \"Раніше nspfilter-6fb5a19d\", \"measurementUnitId\": 1, \"categoryId\": 1 }, \"amount\": 11.0, \"description\": null, \"status\": null, \"storageId\": 6303, \"resourceUsageList\": [ { \"resourceId\": 6473, \"amount\": 1.25, \"batchUuid\": null } ] })"
+    },
+    {
+      "testCaseId": "TC-NSP-XLSX-API-002",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "executedAt": "2026-10-29T10:47:12",
+      "errorMessage": "Fixture setup critical failure: Create filter fixture record (status=500, body=Something went wrong, request=Request method: POST Request URI: https://dev.cukerochka.sbs/server/api/v1/non-series-production Proxy: <none> Request params: <none> Query params: <none> Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=application/json Cookies: <redacted> Multiparts: <none> Body: { \"start\": [ 2026, 10, 19 ], \"end\": [ 2026, 10, 29 ], \"workerQty\": 2, \"product\": null, \"productResourceId\": null, \"newProduct\": { \"name\": \"Раніше nspfilter-6fb5a19d\", \"measurementUnitId\": 1, \"categoryId\": 1 }, \"amount\": 11.0, \"description\": null, \"status\": null, \"storageId\": 6303, \"resourceUsageList\": [ { \"resourceId\": 6473, \"amount\": 1.25, \"batchUuid\": null } ] })"
+    },
+    {
+      "testCaseId": "TC-NSP-XLSX-API-006",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "executedAt": "2026-10-29T10:47:12",
+      "errorMessage": "Fixture setup critical failure: Create filter fixture record (status=500, body=Something went wrong, request=Request method: POST Request URI: https://dev.cukerochka.sbs/server/api/v1/non-series-production Proxy: <none> Request params: <none> Query params: <none> Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=application/json Cookies: <redacted> Multiparts: <none> Body: { \"start\": [ 2026, 10, 19 ], \"end\": [ 2026, 10, 29 ], \"workerQty\": 2, \"product\": null, \"productResourceId\": null, \"newProduct\": { \"name\": \"Раніше nspfilter-6fb5a19d\", \"measurementUnitId\": 1, \"categoryId\": 1 }, \"amount\": 11.0, \"description\": null, \"status\": null, \"storageId\": 6303, \"resourceUsageList\": [ { \"resourceId\": 6473, \"amount\": 1.25, \"batchUuid\": null } ] })"
+    },
+    {
+      "testCaseId": "TC-NSP-XLSX-API-005",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "executedAt": "2026-10-29T10:47:12",
+      "errorMessage": "Fixture setup critical failure: Create filter fixture record (status=500, body=Something went wrong, request=Request method: POST Request URI: https://dev.cukerochka.sbs/server/api/v1/non-series-production Proxy: <none> Request params: <none> Query params: <none> Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=application/json Cookies: <redacted> Multiparts: <none> Body: { \"start\": [ 2026, 10, 19 ], \"end\": [ 2026, 10, 29 ], \"workerQty\": 2, \"product\": null, \"productResourceId\": null, \"newProduct\": { \"name\": \"Раніше nspfilter-6fb5a19d\", \"measurementUnitId\": 1, \"categoryId\": 1 }, \"amount\": 11.0, \"description\": null, \"status\": null, \"storageId\": 6303, \"resourceUsageList\": [ { \"resourceId\": 6473, \"amount\": 1.25, \"batchUuid\": null } ] })"
+    },
+    {
+      "testCaseId": "TC-NSP-XLSX-API-009",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "executedAt": "2026-10-29T10:47:12",
+      "errorMessage": "Fixture setup critical failure: Create filter fixture record (status=500, body=Something went wrong, request=Request method: POST Request URI: https://dev.cukerochka.sbs/server/api/v1/non-series-production Proxy: <none> Request params: <none> Query params: <none> Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=application/json Cookies: <redacted> Multiparts: <none> Body: { \"start\": [ 2026, 10, 19 ], \"end\": [ 2026, 10, 29 ], \"workerQty\": 2, \"product\": null, \"productResourceId\": null, \"newProduct\": { \"name\": \"Раніше nspfilter-6fb5a19d\", \"measurementUnitId\": 1, \"categoryId\": 1 }, \"amount\": 11.0, \"description\": null, \"status\": null, \"storageId\": 6303, \"resourceUsageList\": [ { \"resourceId\": 6473, \"amount\": 1.25, \"batchUuid\": null } ] })"
+    }
+  ],
+  "evidence": [
+    {
+      "testCaseId": "TC-NSP-XLSX-UI-003",
+      "label": "TC-NSP-XLSX-UI-003 - failure",
+      "file": "nsp-excel-columns-dev-retest-20261029-evidence\\TC-NSP-XLSX-UI-003-4127461f-d554-4391-b2a7-a9f6501932a6-attachment.png"
+    },
+    {
+      "testCaseId": "TC-NSP-XLSX-UI-004",
+      "label": "TC-NSP-XLSX-UI-004 - failure",
+      "file": "nsp-excel-columns-dev-retest-20261029-evidence\\TC-NSP-XLSX-UI-004-4e94acc5-d0cb-4424-add4-137ee95b56ca-attachment.png"
+    },
+    {
+      "testCaseId": "TC-NSP-XLSX-UI-001",
+      "label": "TC-NSP-XLSX-UI-001 - failure",
+      "file": "nsp-excel-columns-dev-retest-20261029-evidence\\TC-NSP-XLSX-UI-001-606967de-c71f-4ae7-89ea-2eb0a353ef19-attachment.png"
+    },
+    {
+      "testCaseId": "TC-NSP-XLSX-UI-002",
+      "label": "TC-NSP-XLSX-UI-002 - failure",
+      "file": "nsp-excel-columns-dev-retest-20261029-evidence\\TC-NSP-XLSX-UI-002-4920821f-0cfd-429e-84a0-699f6d9c241d-attachment.png"
+    },
+    {
+      "testCaseId": "TC-NSP-XLSX-UI-005",
+      "label": "TC-NSP-XLSX-UI-005 - failure",
+      "file": "nsp-excel-columns-dev-retest-20261029-evidence\\TC-NSP-XLSX-UI-005-9423c3ef-8925-4ed0-a795-5c28004156c5-attachment.png"
+    }
+  ],
+  "coverageLimit": "AC-10 legacy-null export not executed: create description=null returns HTTP 500; UI empty-string flow covered"
+}

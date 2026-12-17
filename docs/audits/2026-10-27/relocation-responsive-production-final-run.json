@@ -1,0 +1,125 @@
+{
+  "id": 227,
+  "name": "AUTO Адаптивна таблиця — dev — проміжний прогін: 2 кейси PASS, 8 помилка селектора",
+  "status": "COMPLETED",
+  "environment": "dev",
+  "version": null,
+  "assignee": "autotest",
+  "testPlanId": 59,
+  "testPlanName": "AUTO TP REQ-REL-RESP",
+  "startedAt": "2026-10-27T16:32:04.803628",
+  "completedAt": "2026-10-27T16:32:05.175749",
+  "createdAt": "2026-10-27T16:32:04.803719",
+  "items": [
+    {
+      "id": 19520,
+      "testId": "TC-REL-RESP-UI-001",
+      "title": "Повна таблиця ≥1920",
+      "status": "FAIL",
+      "actualResult": "TEST HARNESS ERROR: invalid regex serialization / leaked hidden-column preference; corrected in following execution.\n['\\n                1920\\n              ']: Error {\n  message='InvalidSelectorError: Error while parsing selector `columnheader[name=/^№ накладної(?: / Надіслано)?$/]`: Invalid regular expression: /^№ накладної(?: /: Unterminated group\n    at readRegularExpression (<anonymous>:2600:13)\n    at readAttribute (<anonymous>:2646:15)\n    at parseAttributeSelector (<anonymous>:2688:28)\n    at Object.queryAll (<anonymous>:3167:22)\n    at InjectedScript._queryEngineAll (<anonymous>:5916:49)\n    at InjectedScript.querySelectorAll (<anonymous>:5903:30)\n    at InjectedScript.querySelector (<anonymous>:5821:25)\n    at eval (eval at evaluate (:234:30), <anonymous>:5:34)\n    at UtilityScript.evaluate (<anonymous>:236:17)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)\n  name='Error\n  stack='Error: InvalidSelectorError: Error while parsing selector `columnheader[name=/^№ накладної(?: / Надіслано)?$/]`: Invalid regular expression: /^№ накладної(?: /: Unterminated group\n    at readRegularExpression (<anonymous>:2600:13)\n    at readAttribute (<anonymous>:2646:15)\n    at parseAttributeSelector (<anonymous>:2688:28)\n    at Object.queryAll (<anonymous>:3167:22)\n    at InjectedScript._queryEngineAll (<anonymous>:5916:49)\n    at InjectedScript.querySelectorAll (<anonymous>:5903:30)\n    at InjectedScript.querySelector (<anonymous>:5821:25)\n    at eval (eval at evaluate (:234:30), <anonymous>:5:34)\n    at UtilityScript.evaluate (<anonymous>:236:17)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)\n    at CRExecutionContext.evaluateWithArguments (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-16521628008890655820\\package\\lib\\server\\chromium\\crExecutionContext.js:79:33)\n    at async LongStandingScope._race (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-16521628008890655820\\package\\lib\\utils\\manualPromise.js:96:14)\n    at async evaluateExpression (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-16521628008890655820\\package\\lib\\server\\javascript.js:229:12)\n    at async Frame.isVisibleInternal (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-16521628008890655820\\package\\lib\\server\\frames.js:1151:14)\n    at async C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-16521628008890655820\\package\\lib\\server\\frames.js:1144:14\n    at async ProgressController.run (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-16521628008890655820\\package\\lib\\server\\progress.js:79:22)\n    at async FrameDispatcher.isVisible (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-16521628008890655820\nFull evidence: docs/audits/2026-10-27/relocation-responsive-dev-final-results.json",
+      "comment": null,
+      "defectId": null,
+      "automationTestId": "TC-REL-RESP-UI-001",
+      "executedAt": "2026-10-27T16:32:04.85153"
+    },
+    {
+      "id": 19521,
+      "testId": "TC-REL-RESP-UI-002",
+      "title": "Компактні дії 1536–1919",
+      "status": "FAIL",
+      "actualResult": "TEST HARNESS ERROR: invalid regex serialization / leaked hidden-column preference; corrected in following execution.\n['\\n                1536\\n              ']: Error {\n  message='InvalidSelectorError: Error while parsing selector `columnheader[name=/^№ накладної(?: / Надіслано)?$/]`: Invalid regular expression: /^№ накладної(?: /: Unterminated group\n    at readRegularExpression (<anonymous>:2600:13)\n    at readAttribute (<anonymous>:2646:15)\n    at parseAttributeSelector (<anonymous>:2688:28)\n    at Object.queryAll (<anonymous>:3167:22)\n    at InjectedScript._queryEngineAll (<anonymous>:5916:49)\n    at InjectedScript.querySelectorAll (<anonymous>:5903:30)\n    at InjectedScript.querySelector (<anonymous>:5821:25)\n    at eval (eval at evaluate (:234:30), <anonymous>:5:34)\n    at UtilityScript.evaluate (<anonymous>:236:17)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)\n  name='Error\n  stack='Error: InvalidSelectorError: Error while parsing selector `columnheader[name=/^№ накладної(?: / Надіслано)?$/]`: Invalid regular expression: /^№ накладної(?: /: Unterminated group\n    at readRegularExpression (<anonymous>:2600:13)\n    at readAttribute (<anonymous>:2646:15)\n    at parseAttributeSelector (<anonymous>:2688:28)\n    at Object.queryAll (<anonymous>:3167:22)\n    at InjectedScript._queryEngineAll (<anonymous>:5916:49)\n    at InjectedScript.querySelectorAll (<anonymous>:5903:30)\n    at InjectedScript.querySelector (<anonymous>:5821:25)\n    at eval (eval at evaluate (:234:30), <anonymous>:5:34)\n    at UtilityScript.evaluate (<anonymous>:236:17)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)\n    at CRExecutionContext.evaluateWithArguments (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-16521628008890655820\\package\\lib\\server\\chromium\\crExecutionContext.js:79:33)\n    at async LongStandingScope._race (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-16521628008890655820\\package\\lib\\utils\\manualPromise.js:96:14)\n    at async evaluateExpression (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-16521628008890655820\\package\\lib\\server\\javascript.js:229:12)\n    at async Frame.isVisibleInternal (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-16521628008890655820\\package\\lib\\server\\frames.js:1151:14)\n    at async C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-16521628008890655820\\package\\lib\\server\\frames.js:1144:14\n    at async ProgressController.run (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-16521628008890655820\\package\\lib\\server\\progress.js:79:22)\n    at async FrameDispatcher.isVisible (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-16521628008890655820\nFull evidence: docs/audits/2026-10-27/relocation-responsive-dev-final-results.json",
+      "comment": null,
+      "defectId": null,
+      "automationTestId": "TC-REL-RESP-UI-002",
+      "executedAt": "2026-10-27T16:32:04.891735"
+    },
+    {
+      "id": 19522,
+      "testId": "TC-REL-RESP-UI-003",
+      "title": "Маршрут 1280–1535",
+      "status": "FAIL",
+      "actualResult": "TEST HARNESS ERROR: invalid regex serialization / leaked hidden-column preference; corrected in following execution.\n['\\n                1280\\n              ']: Error {\n  message='InvalidSelectorError: Error while parsing selector `columnheader[name=/^№ накладної(?: / Надіслано)?$/]`: Invalid regular expression: /^№ накладної(?: /: Unterminated group\n    at readRegularExpression (<anonymous>:2600:13)\n    at readAttribute (<anonymous>:2646:15)\n    at parseAttributeSelector (<anonymous>:2688:28)\n    at Object.queryAll (<anonymous>:3167:22)\n    at InjectedScript._queryEngineAll (<anonymous>:5916:49)\n    at InjectedScript.querySelectorAll (<anonymous>:5903:30)\n    at InjectedScript.querySelector (<anonymous>:5821:25)\n    at eval (eval at evaluate (:234:30), <anonymous>:5:34)\n    at UtilityScript.evaluate (<anonymous>:236:17)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)\n  name='Error\n  stack='Error: InvalidSelectorError: Error while parsing selector `columnheader[name=/^№ накладної(?: / Надіслано)?$/]`: Invalid regular expression: /^№ накладної(?: /: Unterminated group\n    at readRegularExpression (<anonymous>:2600:13)\n    at readAttribute (<anonymous>:2646:15)\n    at parseAttributeSelector (<anonymous>:2688:28)\n    at Object.queryAll (<anonymous>:3167:22)\n    at InjectedScript._queryEngineAll (<anonymous>:5916:49)\n    at InjectedScript.querySelectorAll (<anonymous>:5903:30)\n    at InjectedScript.querySelector (<anonymous>:5821:25)\n    at eval (eval at evaluate (:234:30), <anonymous>:5:34)\n    at UtilityScript.evaluate (<anonymous>:236:17)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)\n    at CRExecutionContext.evaluateWithArguments (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-16521628008890655820\\package\\lib\\server\\chromium\\crExecutionContext.js:79:33)\n    at async LongStandingScope._race (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-16521628008890655820\\package\\lib\\utils\\manualPromise.js:96:14)\n    at async evaluateExpression (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-16521628008890655820\\package\\lib\\server\\javascript.js:229:12)\n    at async Frame.isVisibleInternal (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-16521628008890655820\\package\\lib\\server\\frames.js:1151:14)\n    at async C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-16521628008890655820\\package\\lib\\server\\frames.js:1144:14\n    at async ProgressController.run (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-16521628008890655820\\package\\lib\\server\\progress.js:79:22)\n    at async FrameDispatcher.isVisible (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-16521628008890655820\nFull evidence: docs/audits/2026-10-27/relocation-responsive-dev-final-results.json",
+      "comment": null,
+      "defectId": null,
+      "automationTestId": "TC-REL-RESP-UI-003",
+      "executedAt": "2026-10-27T16:32:04.922959"
+    },
+    {
+      "id": 19523,
+      "testId": "TC-REL-RESP-UI-004",
+      "title": "Маршрут без приміток 1024–1279",
+      "status": "FAIL",
+      "actualResult": "TEST HARNESS ERROR: invalid regex serialization / leaked hidden-column preference; corrected in following execution.\n['\\n                1024\\n              ']: Error {\n  message='InvalidSelectorError: Error while parsing selector `columnheader[name=/^№ накладної(?: / Надіслано)?$/]`: Invalid regular expression: /^№ накладної(?: /: Unterminated group\n    at readRegularExpression (<anonymous>:2600:13)\n    at readAttribute (<anonymous>:2646:15)\n    at parseAttributeSelector (<anonymous>:2688:28)\n    at Object.queryAll (<anonymous>:3167:22)\n    at InjectedScript._queryEngineAll (<anonymous>:5916:49)\n    at InjectedScript.querySelectorAll (<anonymous>:5903:30)\n    at InjectedScript.querySelector (<anonymous>:5821:25)\n    at eval (eval at evaluate (:234:30), <anonymous>:5:34)\n    at UtilityScript.evaluate (<anonymous>:236:17)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)\n  name='Error\n  stack='Error: InvalidSelectorError: Error while parsing selector `columnheader[name=/^№ накладної(?: / Надіслано)?$/]`: Invalid regular expression: /^№ накладної(?: /: Unterminated group\n    at readRegularExpression (<anonymous>:2600:13)\n    at readAttribute (<anonymous>:2646:15)\n    at parseAttributeSelector (<anonymous>:2688:28)\n    at Object.queryAll (<anonymous>:3167:22)\n    at InjectedScript._queryEngineAll (<anonymous>:5916:49)\n    at InjectedScript.querySelectorAll (<anonymous>:5903:30)\n    at InjectedScript.querySelector (<anonymous>:5821:25)\n    at eval (eval at evaluate (:234:30), <anonymous>:5:34)\n    at UtilityScript.evaluate (<anonymous>:236:17)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)\n    at CRExecutionContext.evaluateWithArguments (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-16521628008890655820\\package\\lib\\server\\chromium\\crExecutionContext.js:79:33)\n    at async LongStandingScope._race (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-16521628008890655820\\package\\lib\\utils\\manualPromise.js:96:14)\n    at async evaluateExpression (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-16521628008890655820\\package\\lib\\server\\javascript.js:229:12)\n    at async Frame.isVisibleInternal (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-16521628008890655820\\package\\lib\\server\\frames.js:1151:14)\n    at async C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-16521628008890655820\\package\\lib\\server\\frames.js:1144:14\n    at async ProgressController.run (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-16521628008890655820\\package\\lib\\server\\progress.js:79:22)\n    at async FrameDispatcher.isVisible (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-16521628008890655820\nFull evidence: docs/audits/2026-10-27/relocation-responsive-dev-final-results.json",
+      "comment": null,
+      "defectId": null,
+      "automationTestId": "TC-REL-RESP-UI-004",
+      "executedAt": "2026-10-27T16:32:04.953846"
+    },
+    {
+      "id": 19524,
+      "testId": "TC-REL-RESP-UI-005",
+      "title": "Картки нижче 1024",
+      "status": "FAIL",
+      "actualResult": "TEST HARNESS ERROR: invalid regex serialization / leaked hidden-column preference; corrected in following execution.\n['\\n                375\\n              ']: Error {\n  message='Timeout 30000ms exceeded.\n  name='TimeoutError\n  stack='TimeoutError: Timeout 30000ms exceeded.\n    at ProgressController.run (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-16521628008890655820\\package\\lib\\server\\progress.js:75:26)\n    at Frame.waitForSelector (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-16521628008890655820\\package\\lib\\server\\frames.js:628:23)\n    at FrameDispatcher.waitForSelector (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-16521628008890655820\\package\\lib\\server\\dispatchers\\frameDispatcher.js:107:103)\n    at FrameDispatcher._handleCommand (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-16521628008890655820\\package\\lib\\server\\dispatchers\\dispatcher.js:94:40)\n    at DispatcherConnection.dispatch (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-16521628008890655820\\package\\lib\\server\\dispatchers\\dispatcher.js:361:39)\n}\nCall log:\n-   - waiting for getByRole(AriaRole.TABPANEL).getByText(\"55781\", new Locator.GetByTextOptions().setExact(true)).first() to be visible\n\n['\\n                768\\n              ']: Error {\n  message='Timeout 30000ms exceeded.\n  name='TimeoutError\n  stack='TimeoutError: Timeout 30000ms exceeded.\n    at ProgressController.run (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-16521628008890655820\\package\\lib\\server\\progress.js:75:26)\n    at Frame.waitForSelector (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-16521628008890655820\\package\\lib\\server\\frames.js:628:23)\n    at FrameDispatcher.waitForSelector (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-16521628008890655820\\package\\lib\\server\\dispatchers\\frameDispatcher.js:107:103)\n    at FrameDispatcher._handleCommand (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-16521628008890655820\\package\\lib\\server\\dispatchers\\dispatcher.js:94:40)\n    at DispatcherConnection.dispatch (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-16521628008890655820\\package\\lib\\server\\dispatchers\\dispatcher.js:361:39)\n}\nCall log:\n-   - waiting for getByRole(AriaRole.TABPANEL).getByText(\"55781\", new Locator.GetByTextOptions().setExact(true)).first() to be visible\n\n['\\n                1023\\n              ']: Error {\n  message='Timeout 30000ms exceeded.\n  name='TimeoutError\n  stack='TimeoutError: Timeout 30000ms exceeded.\n    at ProgressController.run (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-16521628008890655820\\package\\lib\\server\\progress.js:75:26)\n    at Frame.waitForSelector (C:\\Users\\gigam\\\nFull evidence: docs/audits/2026-10-27/relocation-responsive-dev-final-results.json",
+      "comment": null,
+      "defectId": null,
+      "automationTestId": "TC-REL-RESP-UI-005",
+      "executedAt": "2026-10-27T16:32:04.98834"
+    },
+    {
+      "id": 19525,
+      "testId": "TC-REL-RESP-UI-006",
+      "title": "Повні деталі та індикатор примітки",
+      "status": "FAIL",
+      "actualResult": "TEST HARNESS ERROR: invalid regex serialization / leaked hidden-column preference; corrected in following execution.\n[]: Error {\n  message='Timeout 30000ms exceeded.\n  name='TimeoutError\n  stack='TimeoutError: Timeout 30000ms exceeded.\n    at ProgressController.run (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-16521628008890655820\\package\\lib\\server\\progress.js:75:26)\n    at Frame.waitForSelector (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-16521628008890655820\\package\\lib\\server\\frames.js:628:23)\n    at FrameDispatcher.waitForSelector (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-16521628008890655820\\package\\lib\\server\\dispatchers\\frameDispatcher.js:107:103)\n    at FrameDispatcher._handleCommand (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-16521628008890655820\\package\\lib\\server\\dispatchers\\dispatcher.js:94:40)\n    at DispatcherConnection.dispatch (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-16521628008890655820\\package\\lib\\server\\dispatchers\\dispatcher.js:361:39)\n}\nCall log:\n-   - waiting for getByRole(AriaRole.TABPANEL).getByText(\"55781\", new Locator.GetByTextOptions().setExact(true)).first() to be visible\nFull evidence: docs/audits/2026-10-27/relocation-responsive-dev-final-results.json",
+      "comment": null,
+      "defectId": null,
+      "automationTestId": "TC-REL-RESP-UI-006",
+      "executedAt": "2026-10-27T16:32:05.021828"
+    },
+    {
+      "id": 19526,
+      "testId": "TC-REL-RESP-UI-007",
+      "title": "Довільні стовпці й збереження вибору",
+      "status": "FAIL",
+      "actualResult": "TEST HARNESS ERROR: invalid regex serialization / leaked hidden-column preference; corrected in following execution.\n[]: Error {\n  message='InvalidSelectorError: Error while parsing selector `columnheader[name=/^№ накладної(?: / Надіслано)?$/]`: Invalid regular expression: /^№ накладної(?: /: Unterminated group\n    at readRegularExpression (<anonymous>:2600:13)\n    at readAttribute (<anonymous>:2646:15)\n    at parseAttributeSelector (<anonymous>:2688:28)\n    at Object.queryAll (<anonymous>:3167:22)\n    at InjectedScript._queryEngineAll (<anonymous>:5916:49)\n    at InjectedScript.querySelectorAll (<anonymous>:5903:30)\n    at InjectedScript.querySelector (<anonymous>:5821:25)\n    at eval (eval at evaluate (:234:30), <anonymous>:5:34)\n    at UtilityScript.evaluate (<anonymous>:236:17)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)\n  name='Error\n  stack='Error: InvalidSelectorError: Error while parsing selector `columnheader[name=/^№ накладної(?: / Надіслано)?$/]`: Invalid regular expression: /^№ накладної(?: /: Unterminated group\n    at readRegularExpression (<anonymous>:2600:13)\n    at readAttribute (<anonymous>:2646:15)\n    at parseAttributeSelector (<anonymous>:2688:28)\n    at Object.queryAll (<anonymous>:3167:22)\n    at InjectedScript._queryEngineAll (<anonymous>:5916:49)\n    at InjectedScript.querySelectorAll (<anonymous>:5903:30)\n    at InjectedScript.querySelector (<anonymous>:5821:25)\n    at eval (eval at evaluate (:234:30), <anonymous>:5:34)\n    at UtilityScript.evaluate (<anonymous>:236:17)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)\n    at CRExecutionContext.evaluateWithArguments (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-16521628008890655820\\package\\lib\\server\\chromium\\crExecutionContext.js:79:33)\n    at async LongStandingScope._race (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-16521628008890655820\\package\\lib\\utils\\manualPromise.js:96:14)\n    at async evaluateExpression (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-16521628008890655820\\package\\lib\\server\\javascript.js:229:12)\n    at async Frame.isVisibleInternal (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-16521628008890655820\\package\\lib\\server\\frames.js:1151:14)\n    at async C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-16521628008890655820\\package\\lib\\server\\frames.js:1144:14\n    at async ProgressController.run (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-16521628008890655820\\package\\lib\\server\\progress.js:79:22)\n    at async FrameDispatcher.isVisible (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-16521628008890655820\\package\\lib\\server\\dispatchers\\frameDis\nFull evidence: docs/audits/2026-10-27/relocation-responsive-dev-final-results.json",
+      "comment": null,
+      "defectId": null,
+      "automationTestId": "TC-REL-RESP-UI-007",
+      "executedAt": "2026-10-27T16:32:05.054957"
+    },
+    {
+      "id": 19527,
+      "testId": "TC-REL-RESP-UI-008",
+      "title": "Меню ⋯: Esc, клік, scroll та край екрана",
+      "status": "PASS",
+      "actualResult": null,
+      "comment": null,
+      "defectId": null,
+      "automationTestId": "TC-REL-RESP-UI-008",
+      "executedAt": "2026-10-27T16:32:05.08852"
+    },
+    {
+      "id": 19528,
+      "testId": "TC-REL-RESP-UI-009",
+      "title": "Бізнес-регресія дій",
+      "status": "PASS",
+      "actualResult": null,
+      "comment": null,
+      "defectId": null,
+      "automationTestId": "TC-REL-RESP-UI-009",
+      "executedAt": "2026-10-27T16:32:05.12323"
+    },
+    {
+      "id": 19529,
+      "testId": "TC-REL-RESP-UI-010",
+      "title": "Кнопка деталей лише за прихованого вмісту",
+      "status": "FAIL",
+      "actualResult": "TEST HARNESS ERROR: invalid regex serialization / leaked hidden-column preference; corrected in following execution.\n[]: Error {\n  message='Timeout 30000ms exceeded.\n  name='TimeoutError\n  stack='TimeoutError: Timeout 30000ms exceeded.\n    at ProgressController.run (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-16521628008890655820\\package\\lib\\server\\progress.js:75:26)\n    at Frame.waitForSelector (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-16521628008890655820\\package\\lib\\server\\frames.js:628:23)\n    at FrameDispatcher.waitForSelector (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-16521628008890655820\\package\\lib\\server\\dispatchers\\frameDispatcher.js:107:103)\n    at FrameDispatcher._handleCommand (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-16521628008890655820\\package\\lib\\server\\dispatchers\\dispatcher.js:94:40)\n    at DispatcherConnection.dispatch (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-16521628008890655820\\package\\lib\\server\\dispatchers\\dispatcher.js:361:39)\n}\nCall log:\n-   - waiting for getByRole(AriaRole.TABPANEL).getByText(\"55781\", new Locator.GetByTextOptions().setExact(true)).first() to be visible\nFull evidence: docs/audits/2026-10-27/relocation-responsive-dev-final-results.json",
+      "comment": null,
+      "defectId": null,
+      "automationTestId": "TC-REL-RESP-UI-010",
+      "executedAt": "2026-10-27T16:32:05.153032"
+    }
+  ]
+}

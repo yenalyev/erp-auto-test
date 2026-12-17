@@ -1,0 +1,38 @@
+{
+  "importResponse": {
+    "runId": 337,
+    "matched": 1,
+    "created": 1,
+    "updated": 0,
+    "skippedManual": 0,
+    "skippedOutOfScope": 0,
+    "unmatched": [],
+    "outOfScope": []
+  },
+  "readback": {
+    "id": 337,
+    "name": "AUTO Обладнання: коментарі — receive — 28.10.2026",
+    "status": "COMPLETED",
+    "environment": "dev",
+    "version": null,
+    "assignee": "autotest",
+    "testPlanId": 80,
+    "testPlanName": "AUTO TP REQ-EQU-COMMENT",
+    "startedAt": "2026-10-28T15:26:13.542242",
+    "completedAt": "2026-10-28T15:26:13.596288",
+    "createdAt": "2026-10-28T15:26:13.542462",
+    "items": [
+      {
+        "id": 21681,
+        "testId": "TC-EQC-UI-007",
+        "title": "Опціональний коментар у формі приймання обладнання",
+        "status": "FAIL",
+        "actualResult": "[]: Locator expected to be visible\nCall log:\n  - Locator.expect with timeout 5000ms\n  - waiting for getByRole(AriaRole.ALERTDIALOG).or(getByRole(AriaRole.DIALOG)).last().locator(\"textarea\")",
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-EQC-UI-007",
+        "executedAt": "2026-10-28T17:24:26"
+      }
+    ]
+  }
+}

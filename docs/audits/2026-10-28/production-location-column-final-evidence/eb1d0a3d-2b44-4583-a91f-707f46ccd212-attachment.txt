@@ -1,0 +1,16 @@
+HTTP/1.1 200 OK
+Cache-Control=no-cache, no-store, max-age=0, must-revalidate
+Content-Length=1708
+Content-Type=application/json
+Date=Wed, 28 Oct 2026 12:51:34 GMT
+Expires=0
+Pragma=no-cache
+Strict-Transport-Security=max-age=31536000 ; includeSubDomains
+Vary=Origin
+Vary=Access-Control-Request-Method
+Vary=Access-Control-Request-Headers
+X-Content-Type-Options=nosniff
+X-Frame-Options=DENY
+X-Xss-Protection=0
+
+{"content":[{"id":17064,"resource":{"active":true,"assetCategory":"REGULAR","category":{"id":1,"name":"Ресурс"},"id":6361,"imagePath":null,"name":"prod-loc-358f76d1-output_1793191780350_T1","notes":null,"outputOfTechMaps":[{"id":2894,"groupId":"79cc58f9-192b-4a42-b116-178bbe1f250f","name":"prod-loc-358f76d1-map"}],"properties":[],"resourceFaitaAlias":null,"unit":{"id":1,"name":"штуки","shortName":"шт","active":true},"updatedAt":"2026-10-28T12:49:41.122350Z"},"amount":0.00000,"bookedAmount":0,"weight":0,"alertLimit":null,"version":2},{"id":17062,"resource":{"active":true,"assetCategory":"REGULAR","category":{"id":1,"name":"Ресурс"},"id":6360,"imagePath":null,"ingredientOfTechMaps":[{"id":2894,"groupId":"79cc58f9-192b-4a42-b116-178bbe1f250f","name":"prod-loc-358f76d1-map"}],"name":"prod-loc-358f76d1-input2_1793191779985_T1","notes":null,"properties":[],"resourceFaitaAlias":null,"unit":{"id":1,"name":"штуки","shortName":"шт","active":true},"updatedAt":"2026-10-28T12:49:40.739442Z"},"amount":20.00000,"bookedAmount":0,"weight":0,"alertLimit":null,"version":3},{"id":17063,"resource":{"active":true,"assetCategory":"REGULAR","category":{"id":1,"name":"Ресурс"},"id":6359,"imagePath":null,"ingredientOfTechMaps":[{"id":2894,"groupId":"79cc58f9-192b-4a42-b116-178bbe1f250f","name":"prod-loc-358f76d1-map"}],"name":"prod-loc-358f76d1-input1_1793191779570_T1","notes":null,"properties":[],"resourceFaitaAlias":null,"unit":{"id":1,"name":"штуки","shortName":"шт","active":true},"updatedAt":"2026-10-28T12:49:40.385361Z"},"amount":30.00000,"bookedAmount":0,"weight":0,"alertLimit":null,"version":3}],"page":{"size":1000,"number":0,"totalElements":3,"totalPages":1}}

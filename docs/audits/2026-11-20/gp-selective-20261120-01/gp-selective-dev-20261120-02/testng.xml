@@ -1,0 +1,221 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testng-results ignored="0" total="8" passed="8" failed="0" skipped="0">
+  <reporter-output>
+  </reporter-output>
+  <suite started-at="2026-11-20T17:33:59 EET" name="Global-plan selective regeneration" finished-at="2026-11-20T17:39:38 EET" duration-ms="339129">
+    <groups>
+    </groups>
+    <test started-at="2026-11-20T17:33:59 EET" name="Manual local plans survive recalculation" finished-at="2026-11-20T17:39:38 EET" duration-ms="339129">
+      <class name="com.erp.tests.ui.GlobalPlanSelectiveRegenerationTest">
+        <test-method is-config="true" signature="globalSetup()[pri:0, instance:com.erp.tests.ui.GlobalPlanSelectiveRegenerationTest@7d66a126]" started-at="2026-11-20T17:33:49 EET" name="globalSetup" finished-at="2026-11-20T17:33:59 EET" duration-ms="9571" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- globalSetup -->
+        <test-method is-config="true" signature="baseTestClassSetup()[pri:0, instance:com.erp.tests.ui.GlobalPlanSelectiveRegenerationTest@7d66a126]" started-at="2026-11-20T17:33:59 EET" name="baseTestClassSetup" finished-at="2026-11-20T17:33:59 EET" duration-ms="98" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- baseTestClassSetup -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.GlobalPlanSelectiveRegenerationTest@7d66a126]" started-at="2026-11-20T17:33:59 EET" name="testSetup" finished-at="2026-11-20T17:34:00 EET" duration-ms="269" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method is-config="true" signature="prepareSelective()[pri:0, instance:com.erp.tests.ui.GlobalPlanSelectiveRegenerationTest@7d66a126]" started-at="2026-11-20T17:34:00 EET" name="prepareSelective" finished-at="2026-11-20T17:34:25 EET" duration-ms="24983" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- prepareSelective -->
+        <test-method signature="concurrentRegenerationReplayIsIdempotent()[pri:0, instance:com.erp.tests.ui.GlobalPlanSelectiveRegenerationTest@7d66a126]" started-at="2026-11-20T17:34:25 EET" name="concurrentRegenerationReplayIsIdempotent" finished-at="2026-11-20T17:34:32 EET" duration-ms="7043" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- concurrentRegenerationReplayIsIdempotent -->
+        <test-method is-config="true" signature="cleanupSelective()[pri:0, instance:com.erp.tests.ui.GlobalPlanSelectiveRegenerationTest@7d66a126]" started-at="2026-11-20T17:34:32 EET" name="cleanupSelective" finished-at="2026-11-20T17:34:50 EET" duration-ms="18261" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupSelective -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.GlobalPlanSelectiveRegenerationTest@7d66a126]" started-at="2026-11-20T17:34:50 EET" name="uiTestTeardown" finished-at="2026-11-20T17:34:50 EET" duration-ms="14" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.GlobalPlanSelectiveRegenerationTest@7d66a126]" started-at="2026-11-20T17:34:50 EET" name="testTeardown" finished-at="2026-11-20T17:34:50 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.GlobalPlanSelectiveRegenerationTest@7d66a126]" started-at="2026-11-20T17:34:50 EET" name="testSetup" finished-at="2026-11-20T17:34:51 EET" duration-ms="238" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method is-config="true" signature="prepareSelective()[pri:0, instance:com.erp.tests.ui.GlobalPlanSelectiveRegenerationTest@7d66a126]" started-at="2026-11-20T17:34:51 EET" name="prepareSelective" finished-at="2026-11-20T17:35:03 EET" duration-ms="12354" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- prepareSelective -->
+        <test-method signature="concurrentUnrelatedManualEditIsPreserved()[pri:0, instance:com.erp.tests.ui.GlobalPlanSelectiveRegenerationTest@7d66a126]" started-at="2026-11-20T17:35:03 EET" name="concurrentUnrelatedManualEditIsPreserved" finished-at="2026-11-20T17:35:10 EET" duration-ms="6750" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- concurrentUnrelatedManualEditIsPreserved -->
+        <test-method is-config="true" signature="cleanupSelective()[pri:0, instance:com.erp.tests.ui.GlobalPlanSelectiveRegenerationTest@7d66a126]" started-at="2026-11-20T17:35:10 EET" name="cleanupSelective" finished-at="2026-11-20T17:35:25 EET" duration-ms="15423" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupSelective -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.GlobalPlanSelectiveRegenerationTest@7d66a126]" started-at="2026-11-20T17:35:25 EET" name="uiTestTeardown" finished-at="2026-11-20T17:35:25 EET" duration-ms="13" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.GlobalPlanSelectiveRegenerationTest@7d66a126]" started-at="2026-11-20T17:35:25 EET" name="testTeardown" finished-at="2026-11-20T17:35:25 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.GlobalPlanSelectiveRegenerationTest@7d66a126]" started-at="2026-11-20T17:35:25 EET" name="testSetup" finished-at="2026-11-20T17:35:25 EET" duration-ms="252" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method is-config="true" signature="prepareSelective()[pri:0, instance:com.erp.tests.ui.GlobalPlanSelectiveRegenerationTest@7d66a126]" started-at="2026-11-20T17:35:25 EET" name="prepareSelective" finished-at="2026-11-20T17:35:38 EET" duration-ms="12579" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- prepareSelective -->
+        <test-method signature="explicitConflictChoiceUpdatesAffectedLocationOnly()[pri:0, instance:com.erp.tests.ui.GlobalPlanSelectiveRegenerationTest@7d66a126]" started-at="2026-11-20T17:35:38 EET" name="explicitConflictChoiceUpdatesAffectedLocationOnly" finished-at="2026-11-20T17:35:46 EET" duration-ms="8180" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- explicitConflictChoiceUpdatesAffectedLocationOnly -->
+        <test-method is-config="true" signature="cleanupSelective()[pri:0, instance:com.erp.tests.ui.GlobalPlanSelectiveRegenerationTest@7d66a126]" started-at="2026-11-20T17:35:46 EET" name="cleanupSelective" finished-at="2026-11-20T17:36:03 EET" duration-ms="16480" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupSelective -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.GlobalPlanSelectiveRegenerationTest@7d66a126]" started-at="2026-11-20T17:36:03 EET" name="uiTestTeardown" finished-at="2026-11-20T17:36:03 EET" duration-ms="10" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.GlobalPlanSelectiveRegenerationTest@7d66a126]" started-at="2026-11-20T17:36:03 EET" name="testTeardown" finished-at="2026-11-20T17:36:03 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.GlobalPlanSelectiveRegenerationTest@7d66a126]" started-at="2026-11-20T17:36:03 EET" name="testSetup" finished-at="2026-11-20T17:36:03 EET" duration-ms="133" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method is-config="true" signature="prepareSelective()[pri:0, instance:com.erp.tests.ui.GlobalPlanSelectiveRegenerationTest@7d66a126]" started-at="2026-11-20T17:36:03 EET" name="prepareSelective" finished-at="2026-11-20T17:36:14 EET" duration-ms="10916" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- prepareSelective -->
+        <test-method signature="explicitUiChoicePreservesOtherLocations()[pri:0, instance:com.erp.tests.ui.GlobalPlanSelectiveRegenerationTest@7d66a126]" started-at="2026-11-20T17:36:14 EET" name="explicitUiChoicePreservesOtherLocations" finished-at="2026-11-20T17:36:30 EET" duration-ms="15910" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- explicitUiChoicePreservesOtherLocations -->
+        <test-method is-config="true" signature="cleanupSelective()[pri:0, instance:com.erp.tests.ui.GlobalPlanSelectiveRegenerationTest@7d66a126]" started-at="2026-11-20T17:36:30 EET" name="cleanupSelective" finished-at="2026-11-20T17:36:45 EET" duration-ms="14720" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupSelective -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.GlobalPlanSelectiveRegenerationTest@7d66a126]" started-at="2026-11-20T17:36:45 EET" name="uiTestTeardown" finished-at="2026-11-20T17:36:45 EET" duration-ms="7" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.GlobalPlanSelectiveRegenerationTest@7d66a126]" started-at="2026-11-20T17:36:45 EET" name="testTeardown" finished-at="2026-11-20T17:36:45 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.GlobalPlanSelectiveRegenerationTest@7d66a126]" started-at="2026-11-20T17:36:45 EET" name="testSetup" finished-at="2026-11-20T17:36:45 EET" duration-ms="173" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method is-config="true" signature="prepareSelective()[pri:0, instance:com.erp.tests.ui.GlobalPlanSelectiveRegenerationTest@7d66a126]" started-at="2026-11-20T17:36:45 EET" name="prepareSelective" finished-at="2026-11-20T17:36:57 EET" duration-ms="12020" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- prepareSelective -->
+        <test-method signature="previewCancellationPreservesAllManualPlans()[pri:0, instance:com.erp.tests.ui.GlobalPlanSelectiveRegenerationTest@7d66a126]" started-at="2026-11-20T17:36:57 EET" name="previewCancellationPreservesAllManualPlans" finished-at="2026-11-20T17:37:11 EET" duration-ms="13888" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- previewCancellationPreservesAllManualPlans -->
+        <test-method is-config="true" signature="cleanupSelective()[pri:0, instance:com.erp.tests.ui.GlobalPlanSelectiveRegenerationTest@7d66a126]" started-at="2026-11-20T17:37:11 EET" name="cleanupSelective" finished-at="2026-11-20T17:37:27 EET" duration-ms="15670" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupSelective -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.GlobalPlanSelectiveRegenerationTest@7d66a126]" started-at="2026-11-20T17:37:27 EET" name="uiTestTeardown" finished-at="2026-11-20T17:37:27 EET" duration-ms="11" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.GlobalPlanSelectiveRegenerationTest@7d66a126]" started-at="2026-11-20T17:37:27 EET" name="testTeardown" finished-at="2026-11-20T17:37:27 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.GlobalPlanSelectiveRegenerationTest@7d66a126]" started-at="2026-11-20T17:37:27 EET" name="testSetup" finished-at="2026-11-20T17:37:27 EET" duration-ms="124" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method is-config="true" signature="prepareSelective()[pri:0, instance:com.erp.tests.ui.GlobalPlanSelectiveRegenerationTest@7d66a126]" started-at="2026-11-20T17:37:27 EET" name="prepareSelective" finished-at="2026-11-20T17:37:39 EET" duration-ms="11852" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- prepareSelective -->
+        <test-method signature="readerCannotRegeneratePlans()[pri:0, instance:com.erp.tests.ui.GlobalPlanSelectiveRegenerationTest@7d66a126]" started-at="2026-11-20T17:37:39 EET" name="readerCannotRegeneratePlans" finished-at="2026-11-20T17:37:57 EET" duration-ms="18371" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- readerCannotRegeneratePlans -->
+        <test-method is-config="true" signature="cleanupSelective()[pri:0, instance:com.erp.tests.ui.GlobalPlanSelectiveRegenerationTest@7d66a126]" started-at="2026-11-20T17:37:57 EET" name="cleanupSelective" finished-at="2026-11-20T17:38:19 EET" duration-ms="22124" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupSelective -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.GlobalPlanSelectiveRegenerationTest@7d66a126]" started-at="2026-11-20T17:38:19 EET" name="uiTestTeardown" finished-at="2026-11-20T17:38:19 EET" duration-ms="9" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.GlobalPlanSelectiveRegenerationTest@7d66a126]" started-at="2026-11-20T17:38:19 EET" name="testTeardown" finished-at="2026-11-20T17:38:19 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.GlobalPlanSelectiveRegenerationTest@7d66a126]" started-at="2026-11-20T17:38:19 EET" name="testSetup" finished-at="2026-11-20T17:38:19 EET" duration-ms="163" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method is-config="true" signature="prepareSelective()[pri:0, instance:com.erp.tests.ui.GlobalPlanSelectiveRegenerationTest@7d66a126]" started-at="2026-11-20T17:38:19 EET" name="prepareSelective" finished-at="2026-11-20T17:38:35 EET" duration-ms="15546" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- prepareSelective -->
+        <test-method signature="staleSnapshotDoesNotDestroyManualPlans()[pri:0, instance:com.erp.tests.ui.GlobalPlanSelectiveRegenerationTest@7d66a126]" started-at="2026-11-20T17:38:35 EET" name="staleSnapshotDoesNotDestroyManualPlans" finished-at="2026-11-20T17:38:42 EET" duration-ms="6942" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- staleSnapshotDoesNotDestroyManualPlans -->
+        <test-method is-config="true" signature="cleanupSelective()[pri:0, instance:com.erp.tests.ui.GlobalPlanSelectiveRegenerationTest@7d66a126]" started-at="2026-11-20T17:38:42 EET" name="cleanupSelective" finished-at="2026-11-20T17:39:00 EET" duration-ms="18171" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupSelective -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.GlobalPlanSelectiveRegenerationTest@7d66a126]" started-at="2026-11-20T17:39:00 EET" name="uiTestTeardown" finished-at="2026-11-20T17:39:00 EET" duration-ms="11" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.GlobalPlanSelectiveRegenerationTest@7d66a126]" started-at="2026-11-20T17:39:00 EET" name="testTeardown" finished-at="2026-11-20T17:39:00 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.GlobalPlanSelectiveRegenerationTest@7d66a126]" started-at="2026-11-20T17:39:00 EET" name="testSetup" finished-at="2026-11-20T17:39:00 EET" duration-ms="137" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method is-config="true" signature="prepareSelective()[pri:0, instance:com.erp.tests.ui.GlobalPlanSelectiveRegenerationTest@7d66a126]" started-at="2026-11-20T17:39:00 EET" name="prepareSelective" finished-at="2026-11-20T17:39:12 EET" duration-ms="11692" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- prepareSelective -->
+        <test-method signature="unaffectedManualChangesSurviveRecalculationAndReplay()[pri:0, instance:com.erp.tests.ui.GlobalPlanSelectiveRegenerationTest@7d66a126]" started-at="2026-11-20T17:39:12 EET" name="unaffectedManualChangesSurviveRecalculationAndReplay" finished-at="2026-11-20T17:39:24 EET" duration-ms="11587" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- unaffectedManualChangesSurviveRecalculationAndReplay -->
+        <test-method is-config="true" signature="cleanupSelective()[pri:0, instance:com.erp.tests.ui.GlobalPlanSelectiveRegenerationTest@7d66a126]" started-at="2026-11-20T17:39:24 EET" name="cleanupSelective" finished-at="2026-11-20T17:39:38 EET" duration-ms="14410" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupSelective -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.GlobalPlanSelectiveRegenerationTest@7d66a126]" started-at="2026-11-20T17:39:38 EET" name="uiTestTeardown" finished-at="2026-11-20T17:39:38 EET" duration-ms="10" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.GlobalPlanSelectiveRegenerationTest@7d66a126]" started-at="2026-11-20T17:39:38 EET" name="testTeardown" finished-at="2026-11-20T17:39:38 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="classTeardown()[pri:0, instance:com.erp.tests.ui.GlobalPlanSelectiveRegenerationTest@7d66a126]" started-at="2026-11-20T17:39:38 EET" name="classTeardown" finished-at="2026-11-20T17:39:38 EET" duration-ms="24" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- classTeardown -->
+        <test-method is-config="true" signature="globalTeardown()[pri:0, instance:com.erp.tests.ui.GlobalPlanSelectiveRegenerationTest@7d66a126]" started-at="2026-11-20T17:39:38 EET" name="globalTeardown" finished-at="2026-11-20T17:39:39 EET" duration-ms="345" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- globalTeardown -->
+      </class> <!-- com.erp.tests.ui.GlobalPlanSelectiveRegenerationTest -->
+    </test> <!-- Manual local plans survive recalculation -->
+  </suite> <!-- Global-plan selective regeneration -->
+</testng-results>

@@ -1,0 +1,32 @@
+{
+  "projectId": 1,
+  "featureId": 193,
+  "remoteRunId": "nsp-equipment-race-retest-20261030-01",
+  "environment": "dev",
+  "suite": "non-series-output",
+  "runName": "Ретест гонки створення обладнання — dev — 2026-10-30",
+  "results": [
+    {
+      "testCaseId": "TC-NSP-OUT-API-002",
+      "status": "PASS",
+      "durationMs": 15904,
+      "executedAt": "2026-10-30T13:36:44",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-NSP-OUT-API-005",
+      "status": "PASS",
+      "durationMs": 11239,
+      "executedAt": "2026-10-30T13:36:20",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-NSP-OUT-API-006",
+      "status": "FAIL",
+      "durationMs": 26969,
+      "executedAt": "2026-10-30T13:35:41",
+      "errorMessage": "[Something went wrong] \nExpecting actual:\n  500\nto be in:\n  [200, 400, 409]"
+    }
+  ],
+  "buildName": "TC-NSP-OUT-API-006; 2PASS/1FAIL; cleanup3PASS; docs/audits/2026-10-30/nsp-equipment-race-retest-20261030-report.md"
+}

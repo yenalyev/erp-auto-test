@@ -1,0 +1,81 @@
+{
+  "runDirectory": "C:\\Users\\gigam\\IdeaProjects\\erp-auto-test\\target\\order-merge-dev-20261126-02",
+  "counts": {
+    "PASS": 1,
+    "FAIL": 1
+  },
+  "invocations": [
+    {
+      "className": "com.erp.tests.ui.OrderMergeTest",
+      "method": "deliveryStartedCannotMergeThroughApiOrUi",
+      "status": "PASS",
+      "durationMs": 36120,
+      "executedAt": "2026-11-26T17:14:50 EET",
+      "errorMessage": null,
+      "testCaseId": "TC-ORD-MERGE-UI-008"
+    },
+    {
+      "className": "com.erp.tests.ui.OrderMergeTest",
+      "method": "helpDoesNotExcludeAuthorizedHandlerHead",
+      "status": "FAIL",
+      "durationMs": 9853,
+      "executedAt": "2026-11-26T17:15:49 EET",
+      "errorMessage": "Test assertion matched only nominative role names. The displayed merge guidance names the order administrator and the gathering-location manager in dative forms and lists all three eligible statuses. The screenshot and relevant text show the actual UI.",
+      "testCaseId": "TC-ORD-MERGE-UI-007"
+    }
+  ],
+  "configurationFailures": [
+    {
+      "className": "com.erp.tests.ui.OrderMergeTest",
+      "method": "cleanupMergeContext",
+      "status": "FAIL",
+      "durationMs": 18126,
+      "executedAt": "2026-11-26T17:16:06 EET",
+      "errorMessage": "Fixture setup critical failure: PUT conduct inventory (status=400, body={\"errors\":[{\"field\":null,\"messages\":[\"Поступлення не звірене з документом: ресурс 'order-merge-6d9dab37-6826-49af-848e-7e1cdbe145d8-r1-_1795706033525_T1' — 29 із залишку чекає звірки накладної, списати можна не більше 0\"]}]}, request=Request method: PUT Request URI: https://dev.cukerochka.sbs/server/api/v1/storages/12551/inventory Proxy: <none> Request params: <none> Query params: <none> Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=application/json Cookies: <redacted> Multiparts: <none> Body: { \"resources\": [ { \"resourceId\": 14460, \"amount\": 0.0, \"batchUuid\": null, \"version\": null, \"batches\": null } ], \"comment\": null, \"knownResourceIds\": null })"
+    }
+  ],
+  "cleanup": [
+    {
+      "className": "com.erp.tests.ui.OrderMergeTest",
+      "method": "cleanupMergeOrders",
+      "status": "PASS",
+      "durationMs": 7729,
+      "executedAt": "2026-11-26T17:15:28 EET",
+      "errorMessage": null
+    },
+    {
+      "className": "com.erp.tests.ui.OrderMergeTest",
+      "method": "cleanupMergeOrders",
+      "status": "PASS",
+      "durationMs": 5682,
+      "executedAt": "2026-11-26T17:16:00 EET",
+      "errorMessage": null
+    },
+    {
+      "className": "com.erp.tests.ui.OrderMergeTest",
+      "method": "cleanupMergeContext",
+      "status": "FAIL",
+      "durationMs": 18126,
+      "executedAt": "2026-11-26T17:16:06 EET",
+      "errorMessage": "Fixture setup critical failure: PUT conduct inventory (status=400, body={\"errors\":[{\"field\":null,\"messages\":[\"Поступлення не звірене з документом: ресурс 'order-merge-6d9dab37-6826-49af-848e-7e1cdbe145d8-r1-_1795706033525_T1' — 29 із залишку чекає звірки накладної, списати можна не більше 0\"]}]}, request=Request method: PUT Request URI: https://dev.cukerochka.sbs/server/api/v1/storages/12551/inventory Proxy: <none> Request params: <none> Query params: <none> Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=application/json Cookies: <redacted> Multiparts: <none> Body: { \"resources\": [ { \"resourceId\": 14460, \"amount\": 0.0, \"batchUuid\": null, \"version\": null, \"batches\": null } ], \"comment\": null, \"knownResourceIds\": null })"
+    }
+  ],
+  "screenshots": [
+    {
+      "name": "TC-ORD-MERGE-UI-007 — merge roles and states",
+      "file": "940e125a-aec5-4578-876e-5311875337fc-attachment.png"
+    },
+    {
+      "name": "TC-ORD-MERGE-UI-007 - failure",
+      "file": "a8f45967-a898-4bf4-96f8-88e59ec9fc9c-attachment.png"
+    },
+    {
+      "name": "TC-ORD-MERGE-UI-008 — delivery started, selection forbidden",
+      "file": "4126f175-cd50-413c-a865-953f6b15bf47-attachment.png"
+    },
+    {
+      "name": "TC-ORD-MERGE-UI-008 - final state",
+      "file": "bf591ad2-8c40-4370-9e1f-58d43efd6b06-attachment.png"
+    }
+  ]
+}

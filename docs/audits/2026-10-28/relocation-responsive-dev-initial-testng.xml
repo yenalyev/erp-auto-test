@@ -1,0 +1,1316 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testng-results ignored="0" total="18" passed="11" failed="7" skipped="0">
+  <reporter-output>
+  </reporter-output>
+  <suite started-at="2026-10-28T12:52:36 EET" name="Relocation Test Suite" finished-at="2026-10-28T12:59:34 EET" duration-ms="418436">
+    <groups>
+      <group name="relocation-responsive-details">
+        <method signature="RelocationResponsiveUiTest.everyInformationColumnCanBeHiddenAndChoiceSurvivesReload()[pri:0, instance:com.erp.tests.ui.RelocationResponsiveUiTest@3404e5c4]" name="everyInformationColumnCanBeHiddenAndChoiceSurvivesReload" class="com.erp.tests.ui.RelocationResponsiveUiTest"/>
+        <method signature="RelocationResponsiveUiTest.expandedRowPreservesHiddenContentsAndNoteIndicator()[pri:0, instance:com.erp.tests.ui.RelocationResponsiveUiTest@3404e5c4]" name="expandedRowPreservesHiddenContentsAndNoteIndicator" class="com.erp.tests.ui.RelocationResponsiveUiTest"/>
+        <method signature="RelocationResponsiveUiTest.expanderAppearsOnlyForHiddenContent()[pri:0, instance:com.erp.tests.ui.RelocationResponsiveUiTest@3404e5c4]" name="expanderAppearsOnlyForHiddenContent" class="com.erp.tests.ui.RelocationResponsiveUiTest"/>
+      </group> <!-- relocation-responsive-details -->
+      <group name="relocation-responsive-notes">
+        <method signature="RelocationResponsiveUiTest.fullTable(int)[pri:0, instance:com.erp.tests.ui.RelocationResponsiveUiTest@3404e5c4]" name="fullTable" class="com.erp.tests.ui.RelocationResponsiveUiTest"/>
+      </group> <!-- relocation-responsive-notes -->
+      <group name="relocation-responsive">
+        <method signature="RelocationResponsiveUiTest.actionMenuDismissesAndStaysInsideViewport()[pri:0, instance:com.erp.tests.ui.RelocationResponsiveUiTest@3404e5c4]" name="actionMenuDismissesAndStaysInsideViewport" class="com.erp.tests.ui.RelocationResponsiveUiTest"/>
+        <method signature="RelocationResponsiveUiTest.actionsRetainBusinessBehaviour(int)[pri:0, instance:com.erp.tests.ui.RelocationResponsiveUiTest@3404e5c4]" name="actionsRetainBusinessBehaviour" class="com.erp.tests.ui.RelocationResponsiveUiTest"/>
+        <method signature="RelocationResponsiveUiTest.combinedRoute(int)[pri:0, instance:com.erp.tests.ui.RelocationResponsiveUiTest@3404e5c4]" name="combinedRoute" class="com.erp.tests.ui.RelocationResponsiveUiTest"/>
+        <method signature="RelocationResponsiveUiTest.compactActions(int)[pri:0, instance:com.erp.tests.ui.RelocationResponsiveUiTest@3404e5c4]" name="compactActions" class="com.erp.tests.ui.RelocationResponsiveUiTest"/>
+        <method signature="RelocationResponsiveUiTest.everyInformationColumnCanBeHiddenAndChoiceSurvivesReload()[pri:0, instance:com.erp.tests.ui.RelocationResponsiveUiTest@3404e5c4]" name="everyInformationColumnCanBeHiddenAndChoiceSurvivesReload" class="com.erp.tests.ui.RelocationResponsiveUiTest"/>
+        <method signature="RelocationResponsiveUiTest.expandedRowPreservesHiddenContentsAndNoteIndicator()[pri:0, instance:com.erp.tests.ui.RelocationResponsiveUiTest@3404e5c4]" name="expandedRowPreservesHiddenContentsAndNoteIndicator" class="com.erp.tests.ui.RelocationResponsiveUiTest"/>
+        <method signature="RelocationResponsiveUiTest.expanderAppearsOnlyForHiddenContent()[pri:0, instance:com.erp.tests.ui.RelocationResponsiveUiTest@3404e5c4]" name="expanderAppearsOnlyForHiddenContent" class="com.erp.tests.ui.RelocationResponsiveUiTest"/>
+        <method signature="RelocationResponsiveUiTest.fullTable(int)[pri:0, instance:com.erp.tests.ui.RelocationResponsiveUiTest@3404e5c4]" name="fullTable" class="com.erp.tests.ui.RelocationResponsiveUiTest"/>
+        <method signature="RelocationResponsiveUiTest.mobileCards(int)[pri:0, instance:com.erp.tests.ui.RelocationResponsiveUiTest@3404e5c4]" name="mobileCards" class="com.erp.tests.ui.RelocationResponsiveUiTest"/>
+        <method signature="RelocationResponsiveUiTest.routeWithoutNotes(int)[pri:0, instance:com.erp.tests.ui.RelocationResponsiveUiTest@3404e5c4]" name="routeWithoutNotes" class="com.erp.tests.ui.RelocationResponsiveUiTest"/>
+      </group> <!-- relocation-responsive -->
+    </groups>
+    <test started-at="2026-10-28T12:52:36 EET" name="Relocation API" finished-at="2026-10-28T12:52:36 EET" duration-ms="43">
+    </test> <!-- Relocation API -->
+    <test started-at="2026-10-28T12:52:36 EET" name="Relocation UI" finished-at="2026-10-28T12:59:34 EET" duration-ms="418052">
+      <class name="com.erp.tests.ui.RelocationResponsiveUiTest">
+        <test-method is-config="true" signature="baseTestClassSetup()[pri:0, instance:com.erp.tests.ui.RelocationResponsiveUiTest@3404e5c4]" started-at="2026-10-28T12:52:36 EET" name="baseTestClassSetup" finished-at="2026-10-28T12:53:13 EET" duration-ms="36625" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- baseTestClassSetup -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.RelocationResponsiveUiTest@3404e5c4]" started-at="2026-10-28T12:53:13 EET" name="testSetup" finished-at="2026-10-28T12:53:13 EET" duration-ms="361" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="actionMenuDismissesAndStaysInsideViewport()[pri:0, instance:com.erp.tests.ui.RelocationResponsiveUiTest@3404e5c4]" started-at="2026-10-28T12:53:13 EET" name="actionMenuDismissesAndStaysInsideViewport" finished-at="2026-10-28T12:53:24 EET" duration-ms="10606" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- actionMenuDismissesAndStaysInsideViewport -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.RelocationResponsiveUiTest@3404e5c4]" started-at="2026-10-28T12:53:24 EET" name="uiTestTeardown" finished-at="2026-10-28T12:53:24 EET" duration-ms="13" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.RelocationResponsiveUiTest@3404e5c4]" started-at="2026-10-28T12:53:24 EET" name="testTeardown" finished-at="2026-10-28T12:53:24 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.RelocationResponsiveUiTest@3404e5c4]" started-at="2026-10-28T12:53:24 EET" name="testSetup" finished-at="2026-10-28T12:53:25 EET" duration-ms="960" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="actionsRetainBusinessBehaviour(int)[pri:0, instance:com.erp.tests.ui.RelocationResponsiveUiTest@3404e5c4]" started-at="2026-10-28T12:53:25 EET" name="actionsRetainBusinessBehaviour" data-provider="actions" finished-at="2026-10-28T12:53:53 EET" duration-ms="28509" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[1920]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- actionsRetainBusinessBehaviour -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.RelocationResponsiveUiTest@3404e5c4]" started-at="2026-10-28T12:53:54 EET" name="uiTestTeardown" finished-at="2026-10-28T12:53:54 EET" duration-ms="6" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.RelocationResponsiveUiTest@3404e5c4]" started-at="2026-10-28T12:53:54 EET" name="testTeardown" finished-at="2026-10-28T12:53:54 EET" duration-ms="3" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.RelocationResponsiveUiTest@3404e5c4]" started-at="2026-10-28T12:53:54 EET" name="testSetup" finished-at="2026-10-28T12:53:54 EET" duration-ms="707" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="actionsRetainBusinessBehaviour(int)[pri:0, instance:com.erp.tests.ui.RelocationResponsiveUiTest@3404e5c4]" started-at="2026-10-28T12:53:54 EET" name="actionsRetainBusinessBehaviour" data-provider="actions" finished-at="2026-10-28T12:54:20 EET" duration-ms="25986" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[1536]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- actionsRetainBusinessBehaviour -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.RelocationResponsiveUiTest@3404e5c4]" started-at="2026-10-28T12:54:21 EET" name="uiTestTeardown" finished-at="2026-10-28T12:54:21 EET" duration-ms="4" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.RelocationResponsiveUiTest@3404e5c4]" started-at="2026-10-28T12:54:21 EET" name="testTeardown" finished-at="2026-10-28T12:54:21 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.RelocationResponsiveUiTest@3404e5c4]" started-at="2026-10-28T12:54:21 EET" name="testSetup" finished-at="2026-10-28T12:54:21 EET" duration-ms="669" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="actionsRetainBusinessBehaviour(int)[pri:0, instance:com.erp.tests.ui.RelocationResponsiveUiTest@3404e5c4]" started-at="2026-10-28T12:54:21 EET" name="actionsRetainBusinessBehaviour" data-provider="actions" finished-at="2026-10-28T12:54:49 EET" duration-ms="27823" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[768]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- actionsRetainBusinessBehaviour -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.RelocationResponsiveUiTest@3404e5c4]" started-at="2026-10-28T12:54:50 EET" name="uiTestTeardown" finished-at="2026-10-28T12:54:50 EET" duration-ms="23" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.RelocationResponsiveUiTest@3404e5c4]" started-at="2026-10-28T12:54:50 EET" name="testTeardown" finished-at="2026-10-28T12:54:50 EET" duration-ms="12" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.RelocationResponsiveUiTest@3404e5c4]" started-at="2026-10-28T12:54:50 EET" name="testSetup" finished-at="2026-10-28T12:54:51 EET" duration-ms="1184" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="combinedRoute(int)[pri:0, instance:com.erp.tests.ui.RelocationResponsiveUiTest@3404e5c4]" started-at="2026-10-28T12:54:51 EET" name="combinedRoute" data-provider="route" finished-at="2026-10-28T12:55:20 EET" duration-ms="28963" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[1280]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- combinedRoute -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.RelocationResponsiveUiTest@3404e5c4]" started-at="2026-10-28T12:55:20 EET" name="uiTestTeardown" finished-at="2026-10-28T12:55:20 EET" duration-ms="23" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.RelocationResponsiveUiTest@3404e5c4]" started-at="2026-10-28T12:55:20 EET" name="testTeardown" finished-at="2026-10-28T12:55:20 EET" duration-ms="3" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.RelocationResponsiveUiTest@3404e5c4]" started-at="2026-10-28T12:55:20 EET" name="testSetup" finished-at="2026-10-28T12:55:21 EET" duration-ms="695" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="combinedRoute(int)[pri:0, instance:com.erp.tests.ui.RelocationResponsiveUiTest@3404e5c4]" started-at="2026-10-28T12:55:21 EET" name="combinedRoute" data-provider="route" finished-at="2026-10-28T12:55:43 EET" duration-ms="22452" status="FAIL">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[1535]]>
+              </value>
+            </param>
+          </params>
+          <exception class="org.assertj.core.error.AssertJMultipleFailuresError">
+            <message>
+              <![CDATA[
+Multiple Failures (21 failures)
+-- failure 1 --
+[Стовпець Маршрут на 1535] 
+Expecting value to be true but was false
+at RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:130)
+-- failure 2 --
+Expecting value to be false but was true
+at RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:132)
+-- failure 3 --
+Expecting value to be false but was true
+at RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:132)
+-- failure 4 --
+[Дата перенесена під номер] 
+Expecting value to be false but was true
+at RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:133)
+-- failure 5 --
+[Дата разом із номером накладної] 
+Expecting actual:
+  "56423"
+to contain pattern:
+  "\d{2}\.\d{2}\.\d{4}"
+at RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:137)
+-- failure 6 --
+[Ресурс 2; ліміт 2] 
+expected: false
+ but was: true
+at RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:151)
+-- failure 7 --
+[Лічильник решти] 
+Expecting actual:
+  "rel-resp-be906016-resource-0-_1793184778369_T3:
+1 шт
+rel-resp-be906016-resource-1-_1793184779856_T3:
+1 шт
+rel-resp-be906016-resource-2-_1793184780668_T3:
+1 шт
+Ще 2 позиції..."
+to contain:
+  "ще 3"
+ (ignoring case)
+at RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:152)
+-- failure 8 --
+[Стовпець Маршрут на 1535] 
+Expecting value to be true but was false
+at RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:130)
+-- failure 9 --
+Expecting value to be false but was true
+at RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:132)
+-- failure 10 --
+Expecting value to be false but was true
+at RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:132)
+-- failure 11 --
+[Дата перенесена під номер] 
+Expecting value to be false but was true
+at RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:133)
+-- failure 12 --
+[Дата разом із номером накладної] 
+Expecting actual:
+  "56423"
+to contain pattern:
+  "\d{2}\.\d{2}\.\d{4}"
+at RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:137)
+-- failure 13 --
+[Ресурс 2; ліміт 2] 
+expected: false
+ but was: true
+at RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:151)
+-- failure 14 --
+[Лічильник решти] 
+Expecting actual:
+  "rel-resp-be906016-resource-0-_1793184778369_T3:
+1 шт
+rel-resp-be906016-resource-1-_1793184779856_T3:
+1 шт
+rel-resp-be906016-resource-2-_1793184780668_T3:
+1 шт
+Ще 2 позиції..."
+to contain:
+  "ще 3"
+ (ignoring case)
+at RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:152)
+-- failure 15 --
+[Стовпець Маршрут на 1535] 
+Expecting value to be true but was false
+at RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:130)
+-- failure 16 --
+Expecting value to be false but was true
+at RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:132)
+-- failure 17 --
+Expecting value to be false but was true
+at RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:132)
+-- failure 18 --
+[Дата перенесена під номер] 
+Expecting value to be false but was true
+at RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:133)
+-- failure 19 --
+[Дата разом із номером накладної] 
+Expecting actual:
+  "56421"
+to contain pattern:
+  "\d{2}\.\d{2}\.\d{4}"
+at RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:137)
+-- failure 20 --
+[Ресурс 2; ліміт 2] 
+expected: false
+ but was: true
+at RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:151)
+-- failure 21 --
+[Лічильник решти] 
+Expecting actual:
+  "rel-resp-be906016-resource-0-_1793184778369_T3:
+1 шт
+rel-resp-be906016-resource-1-_1793184779856_T3:
+1 шт
+rel-resp-be906016-resource-2-_1793184780668_T3:
+1 шт
+Ще 2 позиції..."
+to contain:
+  "ще 3"
+ (ignoring case)
+at RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:152)]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[org.assertj.core.error.AssertJMultipleFailuresError: 
+Multiple Failures (21 failures)
+-- failure 1 --
+[Стовпець Маршрут на 1535] 
+Expecting value to be true but was false
+at RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:130)
+-- failure 2 --
+Expecting value to be false but was true
+at RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:132)
+-- failure 3 --
+Expecting value to be false but was true
+at RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:132)
+-- failure 4 --
+[Дата перенесена під номер] 
+Expecting value to be false but was true
+at RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:133)
+-- failure 5 --
+[Дата разом із номером накладної] 
+Expecting actual:
+  "56423"
+to contain pattern:
+  "\d{2}\.\d{2}\.\d{4}"
+at RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:137)
+-- failure 6 --
+[Ресурс 2; ліміт 2] 
+expected: false
+ but was: true
+at RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:151)
+-- failure 7 --
+[Лічильник решти] 
+Expecting actual:
+  "rel-resp-be906016-resource-0-_1793184778369_T3:
+1 шт
+rel-resp-be906016-resource-1-_1793184779856_T3:
+1 шт
+rel-resp-be906016-resource-2-_1793184780668_T3:
+1 шт
+Ще 2 позиції..."
+to contain:
+  "ще 3"
+ (ignoring case)
+at RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:152)
+-- failure 8 --
+[Стовпець Маршрут на 1535] 
+Expecting value to be true but was false
+at RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:130)
+-- failure 9 --
+Expecting value to be false but was true
+at RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:132)
+-- failure 10 --
+Expecting value to be false but was true
+at RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:132)
+-- failure 11 --
+[Дата перенесена під номер] 
+Expecting value to be false but was true
+at RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:133)
+-- failure 12 --
+[Дата разом із номером накладної] 
+Expecting actual:
+  "56423"
+to contain pattern:
+  "\d{2}\.\d{2}\.\d{4}"
+at RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:137)
+-- failure 13 --
+[Ресурс 2; ліміт 2] 
+expected: false
+ but was: true
+at RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:151)
+-- failure 14 --
+[Лічильник решти] 
+Expecting actual:
+  "rel-resp-be906016-resource-0-_1793184778369_T3:
+1 шт
+rel-resp-be906016-resource-1-_1793184779856_T3:
+1 шт
+rel-resp-be906016-resource-2-_1793184780668_T3:
+1 шт
+Ще 2 позиції..."
+to contain:
+  "ще 3"
+ (ignoring case)
+at RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:152)
+-- failure 15 --
+[Стовпець Маршрут на 1535] 
+Expecting value to be true but was false
+at RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:130)
+-- failure 16 --
+Expecting value to be false but was true
+at RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:132)
+-- failure 17 --
+Expecting value to be false but was true
+at RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:132)
+-- failure 18 --
+[Дата перенесена під номер] 
+Expecting value to be false but was true
+at RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:133)
+-- failure 19 --
+[Дата разом із номером накладної] 
+Expecting actual:
+  "56421"
+to contain pattern:
+  "\d{2}\.\d{2}\.\d{4}"
+at RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:137)
+-- failure 20 --
+[Ресурс 2; ліміт 2] 
+expected: false
+ but was: true
+at RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:151)
+-- failure 21 --
+[Лічильник решти] 
+Expecting actual:
+  "rel-resp-be906016-resource-0-_1793184778369_T3:
+1 шт
+rel-resp-be906016-resource-1-_1793184779856_T3:
+1 шт
+rel-resp-be906016-resource-2-_1793184780668_T3:
+1 шт
+Ще 2 позиції..."
+to contain:
+  "ще 3"
+ (ignoring case)
+at RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:152)
+at com.erp.tests.ui.RelocationResponsiveUiTest.modes(RelocationResponsiveUiTest.java:65)
+at com.erp.tests.ui.RelocationResponsiveUiTest.combinedRoute(RelocationResponsiveUiTest.java:52)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)
+at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:686)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
+at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
+at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:992)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)
+at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)
+at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+at org.testng.TestRunner.privateRun(TestRunner.java:739)
+at org.testng.TestRunner.run(TestRunner.java:614)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+at org.testng.TestNG.runSuites(TestNG.java:1112)
+at org.testng.TestNG.run(TestNG.java:1079)
+at org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:308)
+at org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:71)
+at org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:113)
+at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+]]>
+            </full-stacktrace>
+          </exception> <!-- org.assertj.core.error.AssertJMultipleFailuresError -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- combinedRoute -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.RelocationResponsiveUiTest@3404e5c4]" started-at="2026-10-28T12:55:44 EET" name="uiTestTeardown" finished-at="2026-10-28T12:55:44 EET" duration-ms="9" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.RelocationResponsiveUiTest@3404e5c4]" started-at="2026-10-28T12:55:44 EET" name="testTeardown" finished-at="2026-10-28T12:55:44 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.RelocationResponsiveUiTest@3404e5c4]" started-at="2026-10-28T12:55:44 EET" name="testSetup" finished-at="2026-10-28T12:55:45 EET" duration-ms="732" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="compactActions(int)[pri:0, instance:com.erp.tests.ui.RelocationResponsiveUiTest@3404e5c4]" started-at="2026-10-28T12:55:45 EET" name="compactActions" data-provider="compact" finished-at="2026-10-28T12:56:09 EET" duration-ms="24100" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[1536]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- compactActions -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.RelocationResponsiveUiTest@3404e5c4]" started-at="2026-10-28T12:56:09 EET" name="uiTestTeardown" finished-at="2026-10-28T12:56:09 EET" duration-ms="10" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.RelocationResponsiveUiTest@3404e5c4]" started-at="2026-10-28T12:56:09 EET" name="testTeardown" finished-at="2026-10-28T12:56:09 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.RelocationResponsiveUiTest@3404e5c4]" started-at="2026-10-28T12:56:09 EET" name="testSetup" finished-at="2026-10-28T12:56:10 EET" duration-ms="817" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="compactActions(int)[pri:0, instance:com.erp.tests.ui.RelocationResponsiveUiTest@3404e5c4]" started-at="2026-10-28T12:56:10 EET" name="compactActions" data-provider="compact" finished-at="2026-10-28T12:56:29 EET" duration-ms="18748" status="FAIL">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[1919]]>
+              </value>
+            </param>
+          </params>
+          <exception class="org.assertj.core.error.AssertJMultipleFailuresError">
+            <message>
+              <![CDATA[
+Multiple Failures (6 failures)
+-- failure 1 --
+[Максимум рядків примітки] 
+Expecting actual:
+  3.0
+to be less than or equal to:
+  2.1 
+at RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:160)
+-- failure 2 --
+[Максимум рядків примітки] 
+Expecting actual:
+  3.0
+to be less than or equal to:
+  2.1 
+at RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:160)
+-- failure 3 --
+[Максимум рядків примітки] 
+Expecting actual:
+  3.0
+to be less than or equal to:
+  2.1 
+at RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:160)
+-- failure 4 --
+[Розміщення Інцидент] 
+expected: false
+ but was: true
+at RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:178)
+-- failure 5 --
+[Розміщення Скасувати] 
+expected: false
+ but was: true
+at RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:178)
+-- failure 6 --
+[Меню ⋯] 
+Expecting value to be true but was false
+at RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:179)]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[org.assertj.core.error.AssertJMultipleFailuresError: 
+Multiple Failures (6 failures)
+-- failure 1 --
+[Максимум рядків примітки] 
+Expecting actual:
+  3.0
+to be less than or equal to:
+  2.1 
+at RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:160)
+-- failure 2 --
+[Максимум рядків примітки] 
+Expecting actual:
+  3.0
+to be less than or equal to:
+  2.1 
+at RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:160)
+-- failure 3 --
+[Максимум рядків примітки] 
+Expecting actual:
+  3.0
+to be less than or equal to:
+  2.1 
+at RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:160)
+-- failure 4 --
+[Розміщення Інцидент] 
+expected: false
+ but was: true
+at RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:178)
+-- failure 5 --
+[Розміщення Скасувати] 
+expected: false
+ but was: true
+at RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:178)
+-- failure 6 --
+[Меню ⋯] 
+Expecting value to be true but was false
+at RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:179)
+at com.erp.tests.ui.RelocationResponsiveUiTest.modes(RelocationResponsiveUiTest.java:65)
+at com.erp.tests.ui.RelocationResponsiveUiTest.compactActions(RelocationResponsiveUiTest.java:50)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)
+at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:686)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
+at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
+at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:992)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)
+at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)
+at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+at org.testng.TestRunner.privateRun(TestRunner.java:739)
+at org.testng.TestRunner.run(TestRunner.java:614)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+at org.testng.TestNG.runSuites(TestNG.java:1112)
+at org.testng.TestNG.run(TestNG.java:1079)
+at org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:308)
+at org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:71)
+at org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:113)
+at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+]]>
+            </full-stacktrace>
+          </exception> <!-- org.assertj.core.error.AssertJMultipleFailuresError -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- compactActions -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.RelocationResponsiveUiTest@3404e5c4]" started-at="2026-10-28T12:56:29 EET" name="uiTestTeardown" finished-at="2026-10-28T12:56:29 EET" duration-ms="7" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.RelocationResponsiveUiTest@3404e5c4]" started-at="2026-10-28T12:56:29 EET" name="testTeardown" finished-at="2026-10-28T12:56:29 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.RelocationResponsiveUiTest@3404e5c4]" started-at="2026-10-28T12:56:29 EET" name="testSetup" finished-at="2026-10-28T12:56:29 EET" duration-ms="533" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="everyInformationColumnCanBeHiddenAndChoiceSurvivesReload()[pri:0, instance:com.erp.tests.ui.RelocationResponsiveUiTest@3404e5c4]" started-at="2026-10-28T12:56:29 EET" name="everyInformationColumnCanBeHiddenAndChoiceSurvivesReload" finished-at="2026-10-28T12:56:53 EET" duration-ms="23811" status="FAIL">
+          <exception class="org.assertj.core.error.AssertJMultipleFailuresError">
+            <message>
+              <![CDATA[
+Multiple Failures (1 failure)
+-- failure 1 --
+[Меню Стовпці] 
+Expecting value to be true but was false
+at RelocationResponsiveUiTest.everyInformationColumnCanBeHiddenAndChoiceSurvivesReload(RelocationResponsiveUiTest.java:95)]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[org.assertj.core.error.AssertJMultipleFailuresError: 
+Multiple Failures (1 failure)
+-- failure 1 --
+[Меню Стовпці] 
+Expecting value to be true but was false
+at RelocationResponsiveUiTest.everyInformationColumnCanBeHiddenAndChoiceSurvivesReload(RelocationResponsiveUiTest.java:95)
+at com.erp.tests.ui.RelocationResponsiveUiTest.everyInformationColumnCanBeHiddenAndChoiceSurvivesReload(RelocationResponsiveUiTest.java:131)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)
+at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:686)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
+at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
+at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:992)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)
+at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)
+at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+at org.testng.TestRunner.privateRun(TestRunner.java:739)
+at org.testng.TestRunner.run(TestRunner.java:614)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+at org.testng.TestNG.runSuites(TestNG.java:1112)
+at org.testng.TestNG.run(TestNG.java:1079)
+at org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:308)
+at org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:71)
+at org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:113)
+at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+]]>
+            </full-stacktrace>
+          </exception> <!-- org.assertj.core.error.AssertJMultipleFailuresError -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- everyInformationColumnCanBeHiddenAndChoiceSurvivesReload -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.RelocationResponsiveUiTest@3404e5c4]" started-at="2026-10-28T12:56:53 EET" name="uiTestTeardown" finished-at="2026-10-28T12:56:53 EET" duration-ms="6" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.RelocationResponsiveUiTest@3404e5c4]" started-at="2026-10-28T12:56:53 EET" name="testTeardown" finished-at="2026-10-28T12:56:53 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.RelocationResponsiveUiTest@3404e5c4]" started-at="2026-10-28T12:56:53 EET" name="testSetup" finished-at="2026-10-28T12:56:54 EET" duration-ms="918" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="expandedRowPreservesHiddenContentsAndNoteIndicator()[pri:0, instance:com.erp.tests.ui.RelocationResponsiveUiTest@3404e5c4]" started-at="2026-10-28T12:56:54 EET" name="expandedRowPreservesHiddenContentsAndNoteIndicator" finished-at="2026-10-28T12:57:02 EET" duration-ms="7499" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- expandedRowPreservesHiddenContentsAndNoteIndicator -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.RelocationResponsiveUiTest@3404e5c4]" started-at="2026-10-28T12:57:02 EET" name="uiTestTeardown" finished-at="2026-10-28T12:57:02 EET" duration-ms="6" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.RelocationResponsiveUiTest@3404e5c4]" started-at="2026-10-28T12:57:02 EET" name="testTeardown" finished-at="2026-10-28T12:57:02 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.RelocationResponsiveUiTest@3404e5c4]" started-at="2026-10-28T12:57:02 EET" name="testSetup" finished-at="2026-10-28T12:57:03 EET" duration-ms="673" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="expanderAppearsOnlyForHiddenContent()[pri:0, instance:com.erp.tests.ui.RelocationResponsiveUiTest@3404e5c4]" started-at="2026-10-28T12:57:03 EET" name="expanderAppearsOnlyForHiddenContent" finished-at="2026-10-28T12:57:11 EET" duration-ms="8277" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- expanderAppearsOnlyForHiddenContent -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.RelocationResponsiveUiTest@3404e5c4]" started-at="2026-10-28T12:57:11 EET" name="uiTestTeardown" finished-at="2026-10-28T12:57:11 EET" duration-ms="3" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.RelocationResponsiveUiTest@3404e5c4]" started-at="2026-10-28T12:57:11 EET" name="testTeardown" finished-at="2026-10-28T12:57:11 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.RelocationResponsiveUiTest@3404e5c4]" started-at="2026-10-28T12:57:11 EET" name="testSetup" finished-at="2026-10-28T12:57:12 EET" duration-ms="649" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="fullTable(int)[pri:0, instance:com.erp.tests.ui.RelocationResponsiveUiTest@3404e5c4]" started-at="2026-10-28T12:57:12 EET" name="fullTable" data-provider="full" finished-at="2026-10-28T12:57:25 EET" duration-ms="13257" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[1920]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- fullTable -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.RelocationResponsiveUiTest@3404e5c4]" started-at="2026-10-28T12:57:25 EET" name="uiTestTeardown" finished-at="2026-10-28T12:57:25 EET" duration-ms="4" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.RelocationResponsiveUiTest@3404e5c4]" started-at="2026-10-28T12:57:25 EET" name="testTeardown" finished-at="2026-10-28T12:57:25 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.RelocationResponsiveUiTest@3404e5c4]" started-at="2026-10-28T12:57:25 EET" name="testSetup" finished-at="2026-10-28T12:57:26 EET" duration-ms="576" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="fullTable(int)[pri:0, instance:com.erp.tests.ui.RelocationResponsiveUiTest@3404e5c4]" started-at="2026-10-28T12:57:26 EET" name="fullTable" data-provider="full" finished-at="2026-10-28T12:57:40 EET" duration-ms="13822" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[2048]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- fullTable -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.RelocationResponsiveUiTest@3404e5c4]" started-at="2026-10-28T12:57:40 EET" name="uiTestTeardown" finished-at="2026-10-28T12:57:40 EET" duration-ms="5" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.RelocationResponsiveUiTest@3404e5c4]" started-at="2026-10-28T12:57:40 EET" name="testTeardown" finished-at="2026-10-28T12:57:40 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.RelocationResponsiveUiTest@3404e5c4]" started-at="2026-10-28T12:57:40 EET" name="testSetup" finished-at="2026-10-28T12:57:41 EET" duration-ms="580" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="mobileCards(int)[pri:0, instance:com.erp.tests.ui.RelocationResponsiveUiTest@3404e5c4]" started-at="2026-10-28T12:57:41 EET" name="mobileCards" data-provider="cards" finished-at="2026-10-28T12:57:59 EET" duration-ms="17867" status="FAIL">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[375]]>
+              </value>
+            </param>
+          </params>
+          <exception class="com.microsoft.playwright.PlaywrightException">
+            <message>
+              <![CDATA[Error {
+  message='TypeError: Cannot read properties of null (reading 'contains')
+    at eval (eval at evaluate (:234:30), <anonymous>:1:109)
+    at UtilityScript.evaluate (<anonymous>:241:19)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)
+  name='Error
+  stack='Error: TypeError: Cannot read properties of null (reading 'contains')
+    at eval (eval at evaluate (:234:30), <anonymous>:1:109)
+    at UtilityScript.evaluate (<anonymous>:241:19)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)
+    at CRExecutionContext.evaluateWithArguments (C:\Users\gigam\AppData\Local\Temp\playwright-java-3761112225654295147\package\lib\server\chromium\crExecutionContext.js:79:33)
+    at async LongStandingScope._race (C:\Users\gigam\AppData\Local\Temp\playwright-java-3761112225654295147\package\lib\utils\manualPromise.js:96:14)
+    at async evaluateExpression (C:\Users\gigam\AppData\Local\Temp\playwright-java-3761112225654295147\package\lib\server\javascript.js:229:12)
+    at async ElementHandle.evaluateExpression (C:\Users\gigam\AppData\Local\Temp\playwright-java-3761112225654295147\package\lib\server\javascript.js:115:19)
+    at async ElementHandleDispatcher.evaluateExpression (C:\Users\gigam\AppData\Local\Temp\playwright-java-3761112225654295147\package\lib\server\dispatchers\jsHandleDispatcher.js:42:30)
+    at async LongStandingScope._race (C:\Users\gigam\AppData\Local\Temp\playwright-java-3761112225654295147\package\lib\utils\manualPromise.js:96:14)
+    at async ElementHandleDispatcher._handleCommand (C:\Users\gigam\AppData\Local\Temp\playwright-java-3761112225654295147\package\lib\server\dispatchers\dispatcher.js:96:14)
+    at async DispatcherConnection.dispatch (C:\Users\gigam\AppData\Local\Temp\playwright-java-3761112225654295147\package\lib\server\dispatchers\dispatcher.js:361:22)
+}]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[com.microsoft.playwright.PlaywrightException: Error {
+  message='TypeError: Cannot read properties of null (reading 'contains')
+    at eval (eval at evaluate (:234:30), <anonymous>:1:109)
+    at UtilityScript.evaluate (<anonymous>:241:19)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)
+  name='Error
+  stack='Error: TypeError: Cannot read properties of null (reading 'contains')
+    at eval (eval at evaluate (:234:30), <anonymous>:1:109)
+    at UtilityScript.evaluate (<anonymous>:241:19)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)
+    at CRExecutionContext.evaluateWithArguments (C:\Users\gigam\AppData\Local\Temp\playwright-java-3761112225654295147\package\lib\server\chromium\crExecutionContext.js:79:33)
+    at async LongStandingScope._race (C:\Users\gigam\AppData\Local\Temp\playwright-java-3761112225654295147\package\lib\utils\manualPromise.js:96:14)
+    at async evaluateExpression (C:\Users\gigam\AppData\Local\Temp\playwright-java-3761112225654295147\package\lib\server\javascript.js:229:12)
+    at async ElementHandle.evaluateExpression (C:\Users\gigam\AppData\Local\Temp\playwright-java-3761112225654295147\package\lib\server\javascript.js:115:19)
+    at async ElementHandleDispatcher.evaluateExpression (C:\Users\gigam\AppData\Local\Temp\playwright-java-3761112225654295147\package\lib\server\dispatchers\jsHandleDispatcher.js:42:30)
+    at async LongStandingScope._race (C:\Users\gigam\AppData\Local\Temp\playwright-java-3761112225654295147\package\lib\utils\manualPromise.js:96:14)
+    at async ElementHandleDispatcher._handleCommand (C:\Users\gigam\AppData\Local\Temp\playwright-java-3761112225654295147\package\lib\server\dispatchers\dispatcher.js:96:14)
+    at async DispatcherConnection.dispatch (C:\Users\gigam\AppData\Local\Temp\playwright-java-3761112225654295147\package\lib\server\dispatchers\dispatcher.js:361:22)
+}
+at com.microsoft.playwright.impl.WaitableResult.get(WaitableResult.java:56)
+at com.microsoft.playwright.impl.ChannelOwner.runUntil(ChannelOwner.java:132)
+at com.microsoft.playwright.impl.Connection.sendMessage(Connection.java:130)
+at com.microsoft.playwright.impl.ChannelOwner.sendMessage(ChannelOwner.java:118)
+at com.microsoft.playwright.impl.JSHandleImpl.lambda$evaluate$1(JSHandleImpl.java:59)
+at com.microsoft.playwright.impl.LoggingSupport.withLogging(LoggingSupport.java:47)
+at com.microsoft.playwright.impl.ChannelOwner.withLogging(ChannelOwner.java:97)
+at com.microsoft.playwright.impl.JSHandleImpl.evaluate(JSHandleImpl.java:54)
+at com.microsoft.playwright.impl.LocatorImpl.lambda$evaluate$3(LocatorImpl.java:232)
+at com.microsoft.playwright.impl.LocatorImpl.withElement(LocatorImpl.java:86)
+at com.microsoft.playwright.impl.LocatorImpl.evaluate(LocatorImpl.java:232)
+at com.microsoft.playwright.Locator.evaluate(Locator.java:2854)
+at com.microsoft.playwright.Locator.evaluate(Locator.java:2881)
+at com.erp.pages.RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:121)
+at com.erp.tests.ui.RelocationResponsiveUiTest.lambda$modes$0(RelocationResponsiveUiTest.java:63)
+at io.qameta.allure.Allure.lambda$step$0(Allure.java:113)
+at io.qameta.allure.Allure.lambda$step$1(Allure.java:127)
+at io.qameta.allure.Allure.step(Allure.java:181)
+at io.qameta.allure.Allure.step(Allure.java:125)
+at io.qameta.allure.Allure.step(Allure.java:112)
+at com.erp.tests.ui.RelocationResponsiveUiTest.modes(RelocationResponsiveUiTest.java:60)
+at com.erp.tests.ui.RelocationResponsiveUiTest.mobileCards(RelocationResponsiveUiTest.java:56)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)
+at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:686)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
+at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
+at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:992)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)
+at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)
+at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+at org.testng.TestRunner.privateRun(TestRunner.java:739)
+at org.testng.TestRunner.run(TestRunner.java:614)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+at org.testng.TestNG.runSuites(TestNG.java:1112)
+at org.testng.TestNG.run(TestNG.java:1079)
+at org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:308)
+at org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:71)
+at org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:113)
+at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+Caused by: com.microsoft.playwright.impl.DriverException: Error {
+  message='TypeError: Cannot read properties of null (reading 'contains')
+    at eval (eval at evaluate (:234:30), <anonymous>:1:109)
+    at UtilityScript.evaluate (<anonymous>:241:19)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)
+  name='Error
+  stack='Error: TypeError: Cannot read properties of null (reading 'contains')
+    at eval (eval at evaluate (:234:30), <anonymous>:1:109)
+    at UtilityScript.evaluate (<anonymous>:241:19)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)
+    at CRExecutionContext.evaluateWithArguments (C:\Users\gigam\AppData\Local\Temp\playwright-java-3761112225654295147\package\lib\server\chromium\crExecutionContext.js:79:33)
+    at async LongStandingScope._race (C:\Users\gigam\AppData\Local\Temp\playwright-java-3761112225654295147\package\lib\utils\manualPromise.js:96:14)
+    at async evaluateExpression (C:\Users\gigam\AppData\Local\Temp\playwright-java-3761112225654295147\package\lib\server\javascript.js:229:12)
+    at async ElementHandle.evaluateExpression (C:\Users\gigam\AppData\Local\Temp\playwright-java-3761112225654295147\package\lib\server\javascript.js:115:19)
+    at async ElementHandleDispatcher.evaluateExpression (C:\Users\gigam\AppData\Local\Temp\playwright-java-3761112225654295147\package\lib\server\dispatchers\jsHandleDispatcher.js:42:30)
+    at async LongStandingScope._race (C:\Users\gigam\AppData\Local\Temp\playwright-java-3761112225654295147\package\lib\utils\manualPromise.js:96:14)
+    at async ElementHandleDispatcher._handleCommand (C:\Users\gigam\AppData\Local\Temp\playwright-java-3761112225654295147\package\lib\server\dispatchers\dispatcher.js:96:14)
+    at async DispatcherConnection.dispatch (C:\Users\gigam\AppData\Local\Temp\playwright-java-3761112225654295147\package\lib\server\dispatchers\dispatcher.js:361:22)
+}
+at com.microsoft.playwright.impl.Connection.dispatch(Connection.java:259)
+at com.microsoft.playwright.impl.Connection.processOneMessage(Connection.java:211)
+at com.microsoft.playwright.impl.ChannelOwner.runUntil(ChannelOwner.java:130)
+... 50 more
+]]>
+            </full-stacktrace>
+          </exception> <!-- com.microsoft.playwright.PlaywrightException -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- mobileCards -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.RelocationResponsiveUiTest@3404e5c4]" started-at="2026-10-28T12:57:59 EET" name="uiTestTeardown" finished-at="2026-10-28T12:57:59 EET" duration-ms="4" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.RelocationResponsiveUiTest@3404e5c4]" started-at="2026-10-28T12:57:59 EET" name="testTeardown" finished-at="2026-10-28T12:57:59 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.RelocationResponsiveUiTest@3404e5c4]" started-at="2026-10-28T12:57:59 EET" name="testSetup" finished-at="2026-10-28T12:57:59 EET" duration-ms="523" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="mobileCards(int)[pri:0, instance:com.erp.tests.ui.RelocationResponsiveUiTest@3404e5c4]" started-at="2026-10-28T12:57:59 EET" name="mobileCards" data-provider="cards" finished-at="2026-10-28T12:58:14 EET" duration-ms="14426" status="FAIL">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[768]]>
+              </value>
+            </param>
+          </params>
+          <exception class="com.microsoft.playwright.PlaywrightException">
+            <message>
+              <![CDATA[Error {
+  message='TypeError: Cannot read properties of null (reading 'contains')
+    at eval (eval at evaluate (:234:30), <anonymous>:1:109)
+    at UtilityScript.evaluate (<anonymous>:241:19)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)
+  name='Error
+  stack='Error: TypeError: Cannot read properties of null (reading 'contains')
+    at eval (eval at evaluate (:234:30), <anonymous>:1:109)
+    at UtilityScript.evaluate (<anonymous>:241:19)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)
+    at CRExecutionContext.evaluateWithArguments (C:\Users\gigam\AppData\Local\Temp\playwright-java-3761112225654295147\package\lib\server\chromium\crExecutionContext.js:79:33)
+    at async LongStandingScope._race (C:\Users\gigam\AppData\Local\Temp\playwright-java-3761112225654295147\package\lib\utils\manualPromise.js:96:14)
+    at async evaluateExpression (C:\Users\gigam\AppData\Local\Temp\playwright-java-3761112225654295147\package\lib\server\javascript.js:229:12)
+    at async ElementHandle.evaluateExpression (C:\Users\gigam\AppData\Local\Temp\playwright-java-3761112225654295147\package\lib\server\javascript.js:115:19)
+    at async ElementHandleDispatcher.evaluateExpression (C:\Users\gigam\AppData\Local\Temp\playwright-java-3761112225654295147\package\lib\server\dispatchers\jsHandleDispatcher.js:42:30)
+    at async LongStandingScope._race (C:\Users\gigam\AppData\Local\Temp\playwright-java-3761112225654295147\package\lib\utils\manualPromise.js:96:14)
+    at async ElementHandleDispatcher._handleCommand (C:\Users\gigam\AppData\Local\Temp\playwright-java-3761112225654295147\package\lib\server\dispatchers\dispatcher.js:96:14)
+    at async DispatcherConnection.dispatch (C:\Users\gigam\AppData\Local\Temp\playwright-java-3761112225654295147\package\lib\server\dispatchers\dispatcher.js:361:22)
+}]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[com.microsoft.playwright.PlaywrightException: Error {
+  message='TypeError: Cannot read properties of null (reading 'contains')
+    at eval (eval at evaluate (:234:30), <anonymous>:1:109)
+    at UtilityScript.evaluate (<anonymous>:241:19)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)
+  name='Error
+  stack='Error: TypeError: Cannot read properties of null (reading 'contains')
+    at eval (eval at evaluate (:234:30), <anonymous>:1:109)
+    at UtilityScript.evaluate (<anonymous>:241:19)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)
+    at CRExecutionContext.evaluateWithArguments (C:\Users\gigam\AppData\Local\Temp\playwright-java-3761112225654295147\package\lib\server\chromium\crExecutionContext.js:79:33)
+    at async LongStandingScope._race (C:\Users\gigam\AppData\Local\Temp\playwright-java-3761112225654295147\package\lib\utils\manualPromise.js:96:14)
+    at async evaluateExpression (C:\Users\gigam\AppData\Local\Temp\playwright-java-3761112225654295147\package\lib\server\javascript.js:229:12)
+    at async ElementHandle.evaluateExpression (C:\Users\gigam\AppData\Local\Temp\playwright-java-3761112225654295147\package\lib\server\javascript.js:115:19)
+    at async ElementHandleDispatcher.evaluateExpression (C:\Users\gigam\AppData\Local\Temp\playwright-java-3761112225654295147\package\lib\server\dispatchers\jsHandleDispatcher.js:42:30)
+    at async LongStandingScope._race (C:\Users\gigam\AppData\Local\Temp\playwright-java-3761112225654295147\package\lib\utils\manualPromise.js:96:14)
+    at async ElementHandleDispatcher._handleCommand (C:\Users\gigam\AppData\Local\Temp\playwright-java-3761112225654295147\package\lib\server\dispatchers\dispatcher.js:96:14)
+    at async DispatcherConnection.dispatch (C:\Users\gigam\AppData\Local\Temp\playwright-java-3761112225654295147\package\lib\server\dispatchers\dispatcher.js:361:22)
+}
+at com.microsoft.playwright.impl.WaitableResult.get(WaitableResult.java:56)
+at com.microsoft.playwright.impl.ChannelOwner.runUntil(ChannelOwner.java:132)
+at com.microsoft.playwright.impl.Connection.sendMessage(Connection.java:130)
+at com.microsoft.playwright.impl.ChannelOwner.sendMessage(ChannelOwner.java:118)
+at com.microsoft.playwright.impl.JSHandleImpl.lambda$evaluate$1(JSHandleImpl.java:59)
+at com.microsoft.playwright.impl.LoggingSupport.withLogging(LoggingSupport.java:47)
+at com.microsoft.playwright.impl.ChannelOwner.withLogging(ChannelOwner.java:97)
+at com.microsoft.playwright.impl.JSHandleImpl.evaluate(JSHandleImpl.java:54)
+at com.microsoft.playwright.impl.LocatorImpl.lambda$evaluate$3(LocatorImpl.java:232)
+at com.microsoft.playwright.impl.LocatorImpl.withElement(LocatorImpl.java:86)
+at com.microsoft.playwright.impl.LocatorImpl.evaluate(LocatorImpl.java:232)
+at com.microsoft.playwright.Locator.evaluate(Locator.java:2854)
+at com.microsoft.playwright.Locator.evaluate(Locator.java:2881)
+at com.erp.pages.RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:121)
+at com.erp.tests.ui.RelocationResponsiveUiTest.lambda$modes$0(RelocationResponsiveUiTest.java:63)
+at io.qameta.allure.Allure.lambda$step$0(Allure.java:113)
+at io.qameta.allure.Allure.lambda$step$1(Allure.java:127)
+at io.qameta.allure.Allure.step(Allure.java:181)
+at io.qameta.allure.Allure.step(Allure.java:125)
+at io.qameta.allure.Allure.step(Allure.java:112)
+at com.erp.tests.ui.RelocationResponsiveUiTest.modes(RelocationResponsiveUiTest.java:60)
+at com.erp.tests.ui.RelocationResponsiveUiTest.mobileCards(RelocationResponsiveUiTest.java:56)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)
+at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:686)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
+at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
+at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:992)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)
+at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)
+at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+at org.testng.TestRunner.privateRun(TestRunner.java:739)
+at org.testng.TestRunner.run(TestRunner.java:614)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+at org.testng.TestNG.runSuites(TestNG.java:1112)
+at org.testng.TestNG.run(TestNG.java:1079)
+at org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:308)
+at org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:71)
+at org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:113)
+at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+Caused by: com.microsoft.playwright.impl.DriverException: Error {
+  message='TypeError: Cannot read properties of null (reading 'contains')
+    at eval (eval at evaluate (:234:30), <anonymous>:1:109)
+    at UtilityScript.evaluate (<anonymous>:241:19)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)
+  name='Error
+  stack='Error: TypeError: Cannot read properties of null (reading 'contains')
+    at eval (eval at evaluate (:234:30), <anonymous>:1:109)
+    at UtilityScript.evaluate (<anonymous>:241:19)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)
+    at CRExecutionContext.evaluateWithArguments (C:\Users\gigam\AppData\Local\Temp\playwright-java-3761112225654295147\package\lib\server\chromium\crExecutionContext.js:79:33)
+    at async LongStandingScope._race (C:\Users\gigam\AppData\Local\Temp\playwright-java-3761112225654295147\package\lib\utils\manualPromise.js:96:14)
+    at async evaluateExpression (C:\Users\gigam\AppData\Local\Temp\playwright-java-3761112225654295147\package\lib\server\javascript.js:229:12)
+    at async ElementHandle.evaluateExpression (C:\Users\gigam\AppData\Local\Temp\playwright-java-3761112225654295147\package\lib\server\javascript.js:115:19)
+    at async ElementHandleDispatcher.evaluateExpression (C:\Users\gigam\AppData\Local\Temp\playwright-java-3761112225654295147\package\lib\server\dispatchers\jsHandleDispatcher.js:42:30)
+    at async LongStandingScope._race (C:\Users\gigam\AppData\Local\Temp\playwright-java-3761112225654295147\package\lib\utils\manualPromise.js:96:14)
+    at async ElementHandleDispatcher._handleCommand (C:\Users\gigam\AppData\Local\Temp\playwright-java-3761112225654295147\package\lib\server\dispatchers\dispatcher.js:96:14)
+    at async DispatcherConnection.dispatch (C:\Users\gigam\AppData\Local\Temp\playwright-java-3761112225654295147\package\lib\server\dispatchers\dispatcher.js:361:22)
+}
+at com.microsoft.playwright.impl.Connection.dispatch(Connection.java:259)
+at com.microsoft.playwright.impl.Connection.processOneMessage(Connection.java:211)
+at com.microsoft.playwright.impl.ChannelOwner.runUntil(ChannelOwner.java:130)
+... 50 more
+]]>
+            </full-stacktrace>
+          </exception> <!-- com.microsoft.playwright.PlaywrightException -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- mobileCards -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.RelocationResponsiveUiTest@3404e5c4]" started-at="2026-10-28T12:58:14 EET" name="uiTestTeardown" finished-at="2026-10-28T12:58:14 EET" duration-ms="3" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.RelocationResponsiveUiTest@3404e5c4]" started-at="2026-10-28T12:58:14 EET" name="testTeardown" finished-at="2026-10-28T12:58:14 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.RelocationResponsiveUiTest@3404e5c4]" started-at="2026-10-28T12:58:14 EET" name="testSetup" finished-at="2026-10-28T12:58:14 EET" duration-ms="577" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="mobileCards(int)[pri:0, instance:com.erp.tests.ui.RelocationResponsiveUiTest@3404e5c4]" started-at="2026-10-28T12:58:14 EET" name="mobileCards" data-provider="cards" finished-at="2026-10-28T12:58:29 EET" duration-ms="14248" status="FAIL">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[1023]]>
+              </value>
+            </param>
+          </params>
+          <exception class="com.microsoft.playwright.PlaywrightException">
+            <message>
+              <![CDATA[Error {
+  message='TypeError: Cannot read properties of null (reading 'contains')
+    at eval (eval at evaluate (:234:30), <anonymous>:1:109)
+    at UtilityScript.evaluate (<anonymous>:241:19)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)
+  name='Error
+  stack='Error: TypeError: Cannot read properties of null (reading 'contains')
+    at eval (eval at evaluate (:234:30), <anonymous>:1:109)
+    at UtilityScript.evaluate (<anonymous>:241:19)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)
+    at CRExecutionContext.evaluateWithArguments (C:\Users\gigam\AppData\Local\Temp\playwright-java-3761112225654295147\package\lib\server\chromium\crExecutionContext.js:79:33)
+    at async LongStandingScope._race (C:\Users\gigam\AppData\Local\Temp\playwright-java-3761112225654295147\package\lib\utils\manualPromise.js:96:14)
+    at async evaluateExpression (C:\Users\gigam\AppData\Local\Temp\playwright-java-3761112225654295147\package\lib\server\javascript.js:229:12)
+    at async ElementHandle.evaluateExpression (C:\Users\gigam\AppData\Local\Temp\playwright-java-3761112225654295147\package\lib\server\javascript.js:115:19)
+    at async ElementHandleDispatcher.evaluateExpression (C:\Users\gigam\AppData\Local\Temp\playwright-java-3761112225654295147\package\lib\server\dispatchers\jsHandleDispatcher.js:42:30)
+    at async LongStandingScope._race (C:\Users\gigam\AppData\Local\Temp\playwright-java-3761112225654295147\package\lib\utils\manualPromise.js:96:14)
+    at async ElementHandleDispatcher._handleCommand (C:\Users\gigam\AppData\Local\Temp\playwright-java-3761112225654295147\package\lib\server\dispatchers\dispatcher.js:96:14)
+    at async DispatcherConnection.dispatch (C:\Users\gigam\AppData\Local\Temp\playwright-java-3761112225654295147\package\lib\server\dispatchers\dispatcher.js:361:22)
+}]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[com.microsoft.playwright.PlaywrightException: Error {
+  message='TypeError: Cannot read properties of null (reading 'contains')
+    at eval (eval at evaluate (:234:30), <anonymous>:1:109)
+    at UtilityScript.evaluate (<anonymous>:241:19)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)
+  name='Error
+  stack='Error: TypeError: Cannot read properties of null (reading 'contains')
+    at eval (eval at evaluate (:234:30), <anonymous>:1:109)
+    at UtilityScript.evaluate (<anonymous>:241:19)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)
+    at CRExecutionContext.evaluateWithArguments (C:\Users\gigam\AppData\Local\Temp\playwright-java-3761112225654295147\package\lib\server\chromium\crExecutionContext.js:79:33)
+    at async LongStandingScope._race (C:\Users\gigam\AppData\Local\Temp\playwright-java-3761112225654295147\package\lib\utils\manualPromise.js:96:14)
+    at async evaluateExpression (C:\Users\gigam\AppData\Local\Temp\playwright-java-3761112225654295147\package\lib\server\javascript.js:229:12)
+    at async ElementHandle.evaluateExpression (C:\Users\gigam\AppData\Local\Temp\playwright-java-3761112225654295147\package\lib\server\javascript.js:115:19)
+    at async ElementHandleDispatcher.evaluateExpression (C:\Users\gigam\AppData\Local\Temp\playwright-java-3761112225654295147\package\lib\server\dispatchers\jsHandleDispatcher.js:42:30)
+    at async LongStandingScope._race (C:\Users\gigam\AppData\Local\Temp\playwright-java-3761112225654295147\package\lib\utils\manualPromise.js:96:14)
+    at async ElementHandleDispatcher._handleCommand (C:\Users\gigam\AppData\Local\Temp\playwright-java-3761112225654295147\package\lib\server\dispatchers\dispatcher.js:96:14)
+    at async DispatcherConnection.dispatch (C:\Users\gigam\AppData\Local\Temp\playwright-java-3761112225654295147\package\lib\server\dispatchers\dispatcher.js:361:22)
+}
+at com.microsoft.playwright.impl.WaitableResult.get(WaitableResult.java:56)
+at com.microsoft.playwright.impl.ChannelOwner.runUntil(ChannelOwner.java:132)
+at com.microsoft.playwright.impl.Connection.sendMessage(Connection.java:130)
+at com.microsoft.playwright.impl.ChannelOwner.sendMessage(ChannelOwner.java:118)
+at com.microsoft.playwright.impl.JSHandleImpl.lambda$evaluate$1(JSHandleImpl.java:59)
+at com.microsoft.playwright.impl.LoggingSupport.withLogging(LoggingSupport.java:47)
+at com.microsoft.playwright.impl.ChannelOwner.withLogging(ChannelOwner.java:97)
+at com.microsoft.playwright.impl.JSHandleImpl.evaluate(JSHandleImpl.java:54)
+at com.microsoft.playwright.impl.LocatorImpl.lambda$evaluate$3(LocatorImpl.java:232)
+at com.microsoft.playwright.impl.LocatorImpl.withElement(LocatorImpl.java:86)
+at com.microsoft.playwright.impl.LocatorImpl.evaluate(LocatorImpl.java:232)
+at com.microsoft.playwright.Locator.evaluate(Locator.java:2854)
+at com.microsoft.playwright.Locator.evaluate(Locator.java:2881)
+at com.erp.pages.RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:121)
+at com.erp.tests.ui.RelocationResponsiveUiTest.lambda$modes$0(RelocationResponsiveUiTest.java:63)
+at io.qameta.allure.Allure.lambda$step$0(Allure.java:113)
+at io.qameta.allure.Allure.lambda$step$1(Allure.java:127)
+at io.qameta.allure.Allure.step(Allure.java:181)
+at io.qameta.allure.Allure.step(Allure.java:125)
+at io.qameta.allure.Allure.step(Allure.java:112)
+at com.erp.tests.ui.RelocationResponsiveUiTest.modes(RelocationResponsiveUiTest.java:60)
+at com.erp.tests.ui.RelocationResponsiveUiTest.mobileCards(RelocationResponsiveUiTest.java:56)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)
+at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:686)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
+at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
+at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:992)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)
+at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)
+at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+at org.testng.TestRunner.privateRun(TestRunner.java:739)
+at org.testng.TestRunner.run(TestRunner.java:614)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+at org.testng.TestNG.runSuites(TestNG.java:1112)
+at org.testng.TestNG.run(TestNG.java:1079)
+at org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:308)
+at org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:71)
+at org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:113)
+at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+Caused by: com.microsoft.playwright.impl.DriverException: Error {
+  message='TypeError: Cannot read properties of null (reading 'contains')
+    at eval (eval at evaluate (:234:30), <anonymous>:1:109)
+    at UtilityScript.evaluate (<anonymous>:241:19)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)
+  name='Error
+  stack='Error: TypeError: Cannot read properties of null (reading 'contains')
+    at eval (eval at evaluate (:234:30), <anonymous>:1:109)
+    at UtilityScript.evaluate (<anonymous>:241:19)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)
+    at CRExecutionContext.evaluateWithArguments (C:\Users\gigam\AppData\Local\Temp\playwright-java-3761112225654295147\package\lib\server\chromium\crExecutionContext.js:79:33)
+    at async LongStandingScope._race (C:\Users\gigam\AppData\Local\Temp\playwright-java-3761112225654295147\package\lib\utils\manualPromise.js:96:14)
+    at async evaluateExpression (C:\Users\gigam\AppData\Local\Temp\playwright-java-3761112225654295147\package\lib\server\javascript.js:229:12)
+    at async ElementHandle.evaluateExpression (C:\Users\gigam\AppData\Local\Temp\playwright-java-3761112225654295147\package\lib\server\javascript.js:115:19)
+    at async ElementHandleDispatcher.evaluateExpression (C:\Users\gigam\AppData\Local\Temp\playwright-java-3761112225654295147\package\lib\server\dispatchers\jsHandleDispatcher.js:42:30)
+    at async LongStandingScope._race (C:\Users\gigam\AppData\Local\Temp\playwright-java-3761112225654295147\package\lib\utils\manualPromise.js:96:14)
+    at async ElementHandleDispatcher._handleCommand (C:\Users\gigam\AppData\Local\Temp\playwright-java-3761112225654295147\package\lib\server\dispatchers\dispatcher.js:96:14)
+    at async DispatcherConnection.dispatch (C:\Users\gigam\AppData\Local\Temp\playwright-java-3761112225654295147\package\lib\server\dispatchers\dispatcher.js:361:22)
+}
+at com.microsoft.playwright.impl.Connection.dispatch(Connection.java:259)
+at com.microsoft.playwright.impl.Connection.processOneMessage(Connection.java:211)
+at com.microsoft.playwright.impl.ChannelOwner.runUntil(ChannelOwner.java:130)
+... 50 more
+]]>
+            </full-stacktrace>
+          </exception> <!-- com.microsoft.playwright.PlaywrightException -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- mobileCards -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.RelocationResponsiveUiTest@3404e5c4]" started-at="2026-10-28T12:58:29 EET" name="uiTestTeardown" finished-at="2026-10-28T12:58:29 EET" duration-ms="4" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.RelocationResponsiveUiTest@3404e5c4]" started-at="2026-10-28T12:58:29 EET" name="testTeardown" finished-at="2026-10-28T12:58:29 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.RelocationResponsiveUiTest@3404e5c4]" started-at="2026-10-28T12:58:29 EET" name="testSetup" finished-at="2026-10-28T12:58:29 EET" duration-ms="561" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="routeWithoutNotes(int)[pri:0, instance:com.erp.tests.ui.RelocationResponsiveUiTest@3404e5c4]" started-at="2026-10-28T12:58:29 EET" name="routeWithoutNotes" data-provider="narrow" finished-at="2026-10-28T12:58:42 EET" duration-ms="13075" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[1024]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- routeWithoutNotes -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.RelocationResponsiveUiTest@3404e5c4]" started-at="2026-10-28T12:58:43 EET" name="uiTestTeardown" finished-at="2026-10-28T12:58:43 EET" duration-ms="3" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.RelocationResponsiveUiTest@3404e5c4]" started-at="2026-10-28T12:58:43 EET" name="testTeardown" finished-at="2026-10-28T12:58:43 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.RelocationResponsiveUiTest@3404e5c4]" started-at="2026-10-28T12:58:43 EET" name="testSetup" finished-at="2026-10-28T12:58:43 EET" duration-ms="463" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="routeWithoutNotes(int)[pri:0, instance:com.erp.tests.ui.RelocationResponsiveUiTest@3404e5c4]" started-at="2026-10-28T12:58:43 EET" name="routeWithoutNotes" data-provider="narrow" finished-at="2026-10-28T12:58:55 EET" duration-ms="11614" status="FAIL">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[1279]]>
+              </value>
+            </param>
+          </params>
+          <exception class="org.assertj.core.error.AssertJMultipleFailuresError">
+            <message>
+              <![CDATA[
+Multiple Failures (3 failures)
+-- failure 1 --
+[Прихована колонка примітки] 
+Expecting value to be false but was true
+at RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:154)
+-- failure 2 --
+[Прихована колонка примітки] 
+Expecting value to be false but was true
+at RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:154)
+-- failure 3 --
+[Прихована колонка примітки] 
+Expecting value to be false but was true
+at RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:154)]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[org.assertj.core.error.AssertJMultipleFailuresError: 
+Multiple Failures (3 failures)
+-- failure 1 --
+[Прихована колонка примітки] 
+Expecting value to be false but was true
+at RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:154)
+-- failure 2 --
+[Прихована колонка примітки] 
+Expecting value to be false but was true
+at RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:154)
+-- failure 3 --
+[Прихована колонка примітки] 
+Expecting value to be false but was true
+at RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:154)
+at com.erp.tests.ui.RelocationResponsiveUiTest.modes(RelocationResponsiveUiTest.java:65)
+at com.erp.tests.ui.RelocationResponsiveUiTest.routeWithoutNotes(RelocationResponsiveUiTest.java:54)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)
+at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:686)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
+at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
+at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:992)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)
+at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)
+at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+at org.testng.TestRunner.privateRun(TestRunner.java:739)
+at org.testng.TestRunner.run(TestRunner.java:614)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+at org.testng.TestNG.runSuites(TestNG.java:1112)
+at org.testng.TestNG.run(TestNG.java:1079)
+at org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:308)
+at org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:71)
+at org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:113)
+at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+]]>
+            </full-stacktrace>
+          </exception> <!-- org.assertj.core.error.AssertJMultipleFailuresError -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- routeWithoutNotes -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.RelocationResponsiveUiTest@3404e5c4]" started-at="2026-10-28T12:58:55 EET" name="uiTestTeardown" finished-at="2026-10-28T12:58:55 EET" duration-ms="3" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.RelocationResponsiveUiTest@3404e5c4]" started-at="2026-10-28T12:58:55 EET" name="testTeardown" finished-at="2026-10-28T12:58:55 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="cleanupResponsiveData()[pri:0, instance:com.erp.tests.ui.RelocationResponsiveUiTest@3404e5c4]" started-at="2026-10-28T12:58:55 EET" name="cleanupResponsiveData" finished-at="2026-10-28T12:59:34 EET" duration-ms="39022" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupResponsiveData -->
+        <test-method is-config="true" signature="classTeardown()[pri:0, instance:com.erp.tests.ui.RelocationResponsiveUiTest@3404e5c4]" started-at="2026-10-28T12:59:34 EET" name="classTeardown" finished-at="2026-10-28T12:59:34 EET" duration-ms="7" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- classTeardown -->
+      </class> <!-- com.erp.tests.ui.RelocationResponsiveUiTest -->
+      <class name="com.erp.tests.ui.RelocationUITest">
+        <test-method is-config="true" signature="globalSetup()[pri:0, instance:com.erp.tests.ui.RelocationUITest@5bec3e0]" started-at="2026-10-28T12:52:25 EET" name="globalSetup" finished-at="2026-10-28T12:52:35 EET" duration-ms="10617" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- globalSetup -->
+        <test-method is-config="true" signature="globalTeardown()[pri:0, instance:com.erp.tests.ui.RelocationUITest@5bec3e0]" started-at="2026-10-28T12:59:34 EET" name="globalTeardown" finished-at="2026-10-28T12:59:34 EET" duration-ms="111" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- globalTeardown -->
+      </class> <!-- com.erp.tests.ui.RelocationUITest -->
+    </test> <!-- Relocation UI -->
+  </suite> <!-- Relocation Test Suite -->
+</testng-results>

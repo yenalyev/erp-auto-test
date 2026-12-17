@@ -1,0 +1,1311 @@
+{
+  "runId": "category-flat-20261029-framework-verified",
+  "tests": [
+    {
+      "method": "explicitActorBindingSurvives401WithoutProvisioningDefaultUsers",
+      "status": "PASS",
+      "durationMs": 47,
+      "startedAt": "2026-10-29T12:11:28 EET",
+      "parameters": [],
+      "testId": null
+    },
+    {
+      "method": "failedCreationIsNotCachedAsAUsableIdentity",
+      "status": "PASS",
+      "durationMs": 18,
+      "startedAt": "2026-10-29T12:11:28 EET",
+      "parameters": [],
+      "testId": null
+    },
+    {
+      "method": "legacyOverridesCannotSelectStandUsersOrLocations",
+      "status": "PASS",
+      "durationMs": 50,
+      "startedAt": "2026-10-29T12:11:28 EET",
+      "parameters": [],
+      "testId": null
+    },
+    {
+      "method": "locationProvisioningUsesAdminResponsesAndTracksEveryCreatedLocation",
+      "status": "PASS",
+      "durationMs": 1746,
+      "startedAt": "2026-10-29T12:11:28 EET",
+      "parameters": [],
+      "testId": null
+    },
+    {
+      "method": "missingSetupFailsBeforeAnyStandFallback",
+      "status": "PASS",
+      "durationMs": 7,
+      "startedAt": "2026-10-29T12:11:30 EET",
+      "parameters": [],
+      "testId": null
+    },
+    {
+      "method": "newSuiteDoesNotReusePreviousUsersOrLocationIds",
+      "status": "PASS",
+      "durationMs": 5,
+      "startedAt": "2026-10-29T12:11:30 EET",
+      "parameters": [],
+      "testId": null
+    },
+    {
+      "method": "packagedProfilesContainOnlyAdminApplicationCredentials",
+      "status": "PASS",
+      "durationMs": 24,
+      "startedAt": "2026-10-29T12:11:30 EET",
+      "parameters": [],
+      "testId": null
+    },
+    {
+      "method": "repeatedAndConcurrentAccessCreatesOneIdentityPerSlot",
+      "status": "PASS",
+      "durationMs": 17,
+      "startedAt": "2026-10-29T12:11:30 EET",
+      "parameters": [],
+      "testId": null
+    },
+    {
+      "method": "acceptsExactWorkbook",
+      "status": "PASS",
+      "durationMs": 281,
+      "startedAt": "2026-10-29T12:11:59 EET",
+      "parameters": [],
+      "testId": null
+    },
+    {
+      "method": "rejectsForeignMaterials",
+      "status": "PASS",
+      "durationMs": 74,
+      "startedAt": "2026-10-29T12:11:59 EET",
+      "parameters": [],
+      "testId": null
+    },
+    {
+      "method": "rejectsForeignProducts",
+      "status": "PASS",
+      "durationMs": 66,
+      "startedAt": "2026-10-29T12:11:59 EET",
+      "parameters": [],
+      "testId": null
+    },
+    {
+      "method": "rejectsMissingPerUnitHeader",
+      "status": "PASS",
+      "durationMs": 60,
+      "startedAt": "2026-10-29T12:11:59 EET",
+      "parameters": [],
+      "testId": null
+    },
+    {
+      "method": "rejectsTextInsteadOfNumber",
+      "status": "PASS",
+      "durationMs": 101,
+      "startedAt": "2026-10-29T12:11:59 EET",
+      "parameters": [],
+      "testId": null
+    },
+    {
+      "method": "rejectsUnmultipliedQuantity",
+      "status": "PASS",
+      "durationMs": 178,
+      "startedAt": "2026-10-29T12:12:00 EET",
+      "parameters": [],
+      "testId": null
+    },
+    {
+      "method": "rejectsWrongDescription",
+      "status": "PASS",
+      "durationMs": 190,
+      "startedAt": "2026-10-29T12:12:00 EET",
+      "parameters": [],
+      "testId": null
+    },
+    {
+      "method": "battalionParentPoolUsesGeneratedLocations",
+      "status": "PASS",
+      "durationMs": 116,
+      "startedAt": "2026-10-29T12:11:21 EET",
+      "parameters": [],
+      "testId": null
+    },
+    {
+      "method": "battalionUnitProfileDefinesLocationWithoutMilitaryType",
+      "status": "PASS",
+      "durationMs": 56,
+      "startedAt": "2026-10-29T12:11:22 EET",
+      "parameters": [],
+      "testId": null
+    },
+    {
+      "method": "tsukProfilesUseSharedParentPool",
+      "status": "PASS",
+      "durationMs": 5,
+      "startedAt": "2026-10-29T12:11:22 EET",
+      "parameters": [],
+      "testId": null
+    },
+    {
+      "method": "allRunnableErpTestsAreRegisteredInRegressionSuite",
+      "status": "PASS",
+      "durationMs": 906,
+      "startedAt": "2026-10-29T12:11:31 EET",
+      "parameters": [],
+      "testId": null
+    },
+    {
+      "method": "emptyNewSuiteDoesNotImportOldPass",
+      "status": "PASS",
+      "durationMs": 37,
+      "startedAt": "2026-10-29T12:11:22 EET",
+      "parameters": [
+        "\n                org.testng.TestRunner@43a65f56\n              "
+      ],
+      "testId": null
+    },
+    {
+      "method": "preservesExplicitRunnerId",
+      "status": "PASS",
+      "durationMs": 247,
+      "startedAt": "2026-10-29T12:11:22 EET",
+      "parameters": [
+        "\n                org.testng.TestRunner@43a65f56\n              "
+      ],
+      "testId": null
+    },
+    {
+      "method": "scopedEmptySuiteStillFailsEvenWithForeignOutbox",
+      "status": "PASS",
+      "durationMs": 22,
+      "startedAt": "2026-10-29T12:11:22 EET",
+      "parameters": [
+        "\n                org.testng.TestRunner@43a65f56\n              "
+      ],
+      "testId": null
+    },
+    {
+      "method": "sequentialSuitesUseDistinctIdsAndOnlyCurrentResults",
+      "status": "PASS",
+      "durationMs": 133,
+      "startedAt": "2026-10-29T12:11:22 EET",
+      "parameters": [
+        "\n                org.testng.TestRunner@43a65f56\n              "
+      ],
+      "testId": null
+    },
+    {
+      "method": "businessUnitOwnerNeedsNoAdditionalGrant",
+      "status": "PASS",
+      "durationMs": 456,
+      "startedAt": "2026-10-29T12:11:21 EET",
+      "parameters": [],
+      "testId": null
+    },
+    {
+      "method": "catalogDefinesEveryBusinessRole",
+      "status": "PASS",
+      "durationMs": 35,
+      "startedAt": "2026-10-29T12:11:21 EET",
+      "parameters": [],
+      "testId": null
+    },
+    {
+      "method": "orderAdminMappingUsesExactDevRoleName",
+      "status": "PASS",
+      "durationMs": 8,
+      "startedAt": "2026-10-29T12:11:21 EET",
+      "parameters": [],
+      "testId": null
+    },
+    {
+      "method": "productionGroupDirectorUsesExactRole",
+      "status": "PASS",
+      "durationMs": 4,
+      "startedAt": "2026-10-29T12:11:21 EET",
+      "parameters": [],
+      "testId": null
+    },
+    {
+      "method": "projectOwnerMappingUsesGranularPermissions",
+      "status": "PASS",
+      "durationMs": 9,
+      "startedAt": "2026-10-29T12:11:21 EET",
+      "parameters": [],
+      "testId": null
+    },
+    {
+      "method": "regularActorsReceiveLocationHeadBeforeAdditionalRoles",
+      "status": "PASS",
+      "durationMs": 5,
+      "startedAt": "2026-10-29T12:11:21 EET",
+      "parameters": [],
+      "testId": null
+    },
+    {
+      "method": "resourceViewerMappingUsesGlobalTrackerRoleOnly",
+      "status": "PASS",
+      "durationMs": 3,
+      "startedAt": "2026-10-29T12:11:21 EET",
+      "parameters": [],
+      "testId": null
+    },
+    {
+      "method": "testCaseMetadataCarriesBusinessRoles",
+      "status": "PASS",
+      "durationMs": 46,
+      "startedAt": "2026-10-29T12:11:21 EET",
+      "parameters": [],
+      "testId": null
+    },
+    {
+      "method": "unitKomirnikMappingIsCentralized",
+      "status": "PASS",
+      "durationMs": 6,
+      "startedAt": "2026-10-29T12:11:21 EET",
+      "parameters": [],
+      "testId": null
+    },
+    {
+      "method": "compositeUsesEachPartMultiplierAndOneInitiator",
+      "status": "PASS",
+      "durationMs": 63,
+      "startedAt": "2026-10-29T12:11:51 EET",
+      "parameters": [],
+      "testId": null
+    },
+    {
+      "method": "pmTakesPriorityOverItsSbsParent",
+      "status": "PASS",
+      "durationMs": 5,
+      "startedAt": "2026-10-29T12:11:51 EET",
+      "parameters": [],
+      "testId": null
+    },
+    {
+      "method": "sbsIncludesDirectChildrenAndLeavesGrandchildrenAndUnknownOutside",
+      "status": "PASS",
+      "durationMs": 8,
+      "startedAt": "2026-10-29T12:11:51 EET",
+      "parameters": [],
+      "testId": null
+    },
+    {
+      "method": "simpleUsesIdMappingAndIgnoresNameOnlyAliases",
+      "status": "PASS",
+      "durationMs": 6,
+      "startedAt": "2026-10-29T12:11:51 EET",
+      "parameters": [],
+      "testId": null
+    },
+    {
+      "method": "utcBoundaryUsesKyivCalendarDateInSummerAndWinter",
+      "status": "PASS",
+      "durationMs": 9,
+      "startedAt": "2026-10-29T12:11:51 EET",
+      "parameters": [],
+      "testId": null
+    },
+    {
+      "method": "zeroAndNullResourceMappingsDoNotCreatePhantomUsage",
+      "status": "PASS",
+      "durationMs": 5,
+      "startedAt": "2026-10-29T12:11:51 EET",
+      "parameters": [],
+      "testId": null
+    },
+    {
+      "method": "deltaRejectsCancelledContributionAndChangesToUnrelatedGroups",
+      "status": "PASS",
+      "durationMs": 6004,
+      "startedAt": "2026-10-29T12:11:51 EET",
+      "parameters": [],
+      "testId": null
+    },
+    {
+      "method": "excelReadsIndependentBlocksAndRejectsCancelledAmountsInFormulas",
+      "status": "PASS",
+      "durationMs": 1309,
+      "startedAt": "2026-10-29T12:11:58 EET",
+      "parameters": [],
+      "testId": null
+    },
+    {
+      "method": "snapshotsRejectMissingFieldsAndDuplicateRowsInsteadOfTreatingThemAsZero",
+      "status": "PASS",
+      "durationMs": 70,
+      "startedAt": "2026-10-29T12:11:59 EET",
+      "parameters": [],
+      "testId": null
+    },
+    {
+      "method": "allRequestTypesRespectTheConfiguredTimeout",
+      "status": "PASS",
+      "durationMs": 11043,
+      "startedAt": "2026-10-29T12:10:59 EET",
+      "parameters": [
+        "\n                JSON\n              "
+      ],
+      "testId": null
+    },
+    {
+      "method": "allRequestTypesRespectTheConfiguredTimeout",
+      "status": "PASS",
+      "durationMs": 1891,
+      "startedAt": "2026-10-29T12:11:10 EET",
+      "parameters": [
+        "\n                POST\n              "
+      ],
+      "testId": null
+    },
+    {
+      "method": "allRequestTypesRespectTheConfiguredTimeout",
+      "status": "PASS",
+      "durationMs": 1214,
+      "startedAt": "2026-10-29T12:11:12 EET",
+      "parameters": [
+        "\n                PUT\n              "
+      ],
+      "testId": null
+    },
+    {
+      "method": "allRequestTypesRespectTheConfiguredTimeout",
+      "status": "PASS",
+      "durationMs": 1197,
+      "startedAt": "2026-10-29T12:11:13 EET",
+      "parameters": [
+        "\n                FILE\n              "
+      ],
+      "testId": null
+    },
+    {
+      "method": "allRequestTypesRespectTheConfiguredTimeout",
+      "status": "PASS",
+      "durationMs": 1185,
+      "startedAt": "2026-10-29T12:11:14 EET",
+      "parameters": [
+        "\n                JSON_FILE\n              "
+      ],
+      "testId": null
+    },
+    {
+      "method": "masksEscapedJsonAndCaseInsensitiveHeaders",
+      "status": "PASS",
+      "durationMs": 11,
+      "startedAt": "2026-10-29T12:11:15 EET",
+      "parameters": [],
+      "testId": null
+    },
+    {
+      "method": "preservesJsonAndMultipartPayloads",
+      "status": "PASS",
+      "durationMs": 76,
+      "startedAt": "2026-10-29T12:11:15 EET",
+      "parameters": [
+        "\n                JSON\n              "
+      ],
+      "testId": null
+    },
+    {
+      "method": "preservesJsonAndMultipartPayloads",
+      "status": "PASS",
+      "durationMs": 55,
+      "startedAt": "2026-10-29T12:11:15 EET",
+      "parameters": [
+        "\n                POST\n              "
+      ],
+      "testId": null
+    },
+    {
+      "method": "preservesJsonAndMultipartPayloads",
+      "status": "PASS",
+      "durationMs": 64,
+      "startedAt": "2026-10-29T12:11:15 EET",
+      "parameters": [
+        "\n                PUT\n              "
+      ],
+      "testId": null
+    },
+    {
+      "method": "preservesJsonAndMultipartPayloads",
+      "status": "PASS",
+      "durationMs": 78,
+      "startedAt": "2026-10-29T12:11:15 EET",
+      "parameters": [
+        "\n                FILE\n              "
+      ],
+      "testId": null
+    },
+    {
+      "method": "preservesJsonAndMultipartPayloads",
+      "status": "PASS",
+      "durationMs": 93,
+      "startedAt": "2026-10-29T12:11:15 EET",
+      "parameters": [
+        "\n                JSON_FILE\n              "
+      ],
+      "testId": null
+    },
+    {
+      "method": "redactsArtifactsAndLogsWithoutChangingTheWire",
+      "status": "PASS",
+      "durationMs": 4905,
+      "startedAt": "2026-10-29T12:11:16 EET",
+      "parameters": [
+        "\n                false\n              "
+      ],
+      "testId": null
+    },
+    {
+      "method": "redactsArtifactsAndLogsWithoutChangingTheWire",
+      "status": "PASS",
+      "durationMs": 175,
+      "startedAt": "2026-10-29T12:11:20 EET",
+      "parameters": [
+        "\n                true\n              "
+      ],
+      "testId": null
+    },
+    {
+      "method": "connectionFailureKeepsItsOriginalCause",
+      "status": "PASS",
+      "durationMs": 18,
+      "startedAt": "2026-10-29T12:11:30 EET",
+      "parameters": [],
+      "testId": null
+    },
+    {
+      "method": "enabledHealthyIntegrationRuns",
+      "status": "PASS",
+      "durationMs": 17,
+      "startedAt": "2026-10-29T12:11:30 EET",
+      "parameters": [],
+      "testId": null
+    },
+    {
+      "method": "enabledIntegrationFailuresNeverBecomeSkips",
+      "status": "PASS",
+      "durationMs": 32,
+      "startedAt": "2026-10-29T12:11:30 EET",
+      "parameters": [
+        "\n                403\n              ",
+        "\n                {}\n              "
+      ],
+      "testId": null
+    },
+    {
+      "method": "enabledIntegrationFailuresNeverBecomeSkips",
+      "status": "PASS",
+      "durationMs": 14,
+      "startedAt": "2026-10-29T12:11:30 EET",
+      "parameters": [
+        "\n                404\n              ",
+        "\n                {}\n              "
+      ],
+      "testId": null
+    },
+    {
+      "method": "enabledIntegrationFailuresNeverBecomeSkips",
+      "status": "PASS",
+      "durationMs": 8,
+      "startedAt": "2026-10-29T12:11:30 EET",
+      "parameters": [
+        "\n                500\n              ",
+        "\n                {}\n              "
+      ],
+      "testId": null
+    },
+    {
+      "method": "enabledIntegrationFailuresNeverBecomeSkips",
+      "status": "PASS",
+      "durationMs": 26,
+      "startedAt": "2026-10-29T12:11:30 EET",
+      "parameters": [
+        "\n                201\n              ",
+        "\n                {}\n              "
+      ],
+      "testId": null
+    },
+    {
+      "method": "enabledIntegrationFailuresNeverBecomeSkips",
+      "status": "PASS",
+      "durationMs": 7,
+      "startedAt": "2026-10-29T12:11:30 EET",
+      "parameters": [
+        "\n                200\n              ",
+        "\n                <html>login</html>\n              "
+      ],
+      "testId": null
+    },
+    {
+      "method": "enabledIntegrationFailuresNeverBecomeSkips",
+      "status": "PASS",
+      "durationMs": 16,
+      "startedAt": "2026-10-29T12:11:30 EET",
+      "parameters": [
+        "\n                200\n              ",
+        "\n                not json\n              "
+      ],
+      "testId": null
+    },
+    {
+      "method": "enabledIntegrationFailuresNeverBecomeSkips",
+      "status": "PASS",
+      "durationMs": 15,
+      "startedAt": "2026-10-29T12:11:31 EET",
+      "parameters": [
+        "\n                200\n              ",
+        "\n                \n              "
+      ],
+      "testId": null
+    },
+    {
+      "method": "explicitlyDisabledIntegrationDoesNotProbe",
+      "status": "PASS",
+      "durationMs": 8,
+      "startedAt": "2026-10-29T12:11:31 EET",
+      "parameters": [],
+      "testId": null
+    },
+    {
+      "method": "htmlLoginPageIsAFailureForEveryJsonConsumer",
+      "status": "PASS",
+      "durationMs": 25,
+      "startedAt": "2026-10-29T12:11:31 EET",
+      "parameters": [],
+      "testId": null
+    },
+    {
+      "method": "acceptsDecimalsZeroesAndSeparateUnits",
+      "status": "PASS",
+      "durationMs": 579,
+      "startedAt": "2026-10-29T12:11:43 EET",
+      "parameters": [],
+      "testId": null
+    },
+    {
+      "method": "primaryUsageIsIndependentOfLiveStock",
+      "status": "PASS",
+      "durationMs": 682,
+      "startedAt": "2026-10-29T12:11:44 EET",
+      "parameters": [],
+      "testId": null
+    },
+    {
+      "method": "primaryUsageRejectsIncorrectCells",
+      "status": "PASS",
+      "durationMs": 485,
+      "startedAt": "2026-10-29T12:11:44 EET",
+      "parameters": [
+        "\n                missing row\n              "
+      ],
+      "testId": null
+    },
+    {
+      "method": "primaryUsageRejectsIncorrectCells",
+      "status": "PASS",
+      "durationMs": 648,
+      "startedAt": "2026-10-29T12:11:45 EET",
+      "parameters": [
+        "\n                extra row\n              "
+      ],
+      "testId": null
+    },
+    {
+      "method": "primaryUsageRejectsIncorrectCells",
+      "status": "PASS",
+      "durationMs": 629,
+      "startedAt": "2026-10-29T12:11:46 EET",
+      "parameters": [
+        "\n                wrong usage total\n              "
+      ],
+      "testId": null
+    },
+    {
+      "method": "primaryUsageRejectsIncorrectCells",
+      "status": "PASS",
+      "durationMs": 507,
+      "startedAt": "2026-10-29T12:11:46 EET",
+      "parameters": [
+        "\n                text SBS number\n              "
+      ],
+      "testId": null
+    },
+    {
+      "method": "primaryUsageRejectsIncorrectCells",
+      "status": "PASS",
+      "durationMs": 1192,
+      "startedAt": "2026-10-29T12:11:47 EET",
+      "parameters": [
+        "\n                swapped usage groups\n              "
+      ],
+      "testId": null
+    },
+    {
+      "method": "primaryUsageRejectsIncorrectCells",
+      "status": "PASS",
+      "durationMs": 283,
+      "startedAt": "2026-10-29T12:11:48 EET",
+      "parameters": [
+        "\n                wrong PM total\n              "
+      ],
+      "testId": null
+    },
+    {
+      "method": "primaryUsageRejectsIncorrectCells",
+      "status": "PASS",
+      "durationMs": 432,
+      "startedAt": "2026-10-29T12:11:48 EET",
+      "parameters": [
+        "\n                wrong category\n              "
+      ],
+      "testId": null
+    },
+    {
+      "method": "rejectsBrokenExport",
+      "status": "PASS",
+      "durationMs": 256,
+      "startedAt": "2026-10-29T12:11:49 EET",
+      "parameters": [
+        "\n                missing row\n              "
+      ],
+      "testId": null
+    },
+    {
+      "method": "rejectsBrokenExport",
+      "status": "PASS",
+      "durationMs": 201,
+      "startedAt": "2026-10-29T12:11:49 EET",
+      "parameters": [
+        "\n                extra row\n              "
+      ],
+      "testId": null
+    },
+    {
+      "method": "rejectsBrokenExport",
+      "status": "PASS",
+      "durationMs": 366,
+      "startedAt": "2026-10-29T12:11:49 EET",
+      "parameters": [
+        "\n                wrong total\n              "
+      ],
+      "testId": null
+    },
+    {
+      "method": "rejectsBrokenExport",
+      "status": "PASS",
+      "durationMs": 488,
+      "startedAt": "2026-10-29T12:11:49 EET",
+      "parameters": [
+        "\n                text number\n              "
+      ],
+      "testId": null
+    },
+    {
+      "method": "rejectsBrokenExport",
+      "status": "PASS",
+      "durationMs": 157,
+      "startedAt": "2026-10-29T12:11:50 EET",
+      "parameters": [
+        "\n                swapped sheets\n              "
+      ],
+      "testId": null
+    },
+    {
+      "method": "rejectsBrokenExport",
+      "status": "PASS",
+      "durationMs": 249,
+      "startedAt": "2026-10-29T12:11:50 EET",
+      "parameters": [
+        "\n                wrong category\n              "
+      ],
+      "testId": null
+    },
+    {
+      "method": "rejectsBrokenExport",
+      "status": "PASS",
+      "durationMs": 207,
+      "startedAt": "2026-10-29T12:11:50 EET",
+      "parameters": [
+        "\n                wrong resource amount\n              "
+      ],
+      "testId": null
+    },
+    {
+      "method": "rejectsBrokenExport",
+      "status": "PASS",
+      "durationMs": 313,
+      "startedAt": "2026-10-29T12:11:51 EET",
+      "parameters": [
+        "\n                swapped usage groups\n              "
+      ],
+      "testId": null
+    },
+    {
+      "method": "rejectsBrokenExport",
+      "status": "PASS",
+      "durationMs": 247,
+      "startedAt": "2026-10-29T12:11:51 EET",
+      "parameters": [
+        "\n                wrong PM total\n              "
+      ],
+      "testId": null
+    },
+    {
+      "method": "rejectsBrokenExport",
+      "status": "PASS",
+      "durationMs": 198,
+      "startedAt": "2026-10-29T12:11:51 EET",
+      "parameters": [
+        "\n                text SBS number\n              "
+      ],
+      "testId": null
+    },
+    {
+      "method": "acceptsCorrectRowsWithReorderedColumns",
+      "status": "PASS",
+      "durationMs": 1865,
+      "startedAt": "2026-10-29T12:12:02 EET",
+      "parameters": [],
+      "testId": null
+    },
+    {
+      "method": "rejectsCorruptedExport",
+      "status": "PASS",
+      "durationMs": 100,
+      "startedAt": "2026-10-29T12:12:04 EET",
+      "parameters": [
+        "\n                missing-header\n              "
+      ],
+      "testId": null
+    },
+    {
+      "method": "rejectsCorruptedExport",
+      "status": "PASS",
+      "durationMs": 100,
+      "startedAt": "2026-10-29T12:12:04 EET",
+      "parameters": [
+        "\n                duplicate-header\n              "
+      ],
+      "testId": null
+    },
+    {
+      "method": "rejectsCorruptedExport",
+      "status": "PASS",
+      "durationMs": 290,
+      "startedAt": "2026-10-29T12:12:05 EET",
+      "parameters": [
+        "\n                swapped-kind\n              "
+      ],
+      "testId": null
+    },
+    {
+      "method": "rejectsCorruptedExport",
+      "status": "PASS",
+      "durationMs": 153,
+      "startedAt": "2026-10-29T12:12:05 EET",
+      "parameters": [
+        "\n                swapped-affiliation\n              "
+      ],
+      "testId": null
+    },
+    {
+      "method": "rejectsCorruptedExport",
+      "status": "PASS",
+      "durationMs": 383,
+      "startedAt": "2026-10-29T12:12:05 EET",
+      "parameters": [
+        "\n                duplicate-row\n              "
+      ],
+      "testId": null
+    },
+    {
+      "method": "rejectsCorruptedExport",
+      "status": "PASS",
+      "durationMs": 311,
+      "startedAt": "2026-10-29T12:12:05 EET",
+      "parameters": [
+        "\n                foreign-row\n              "
+      ],
+      "testId": null
+    },
+    {
+      "method": "rejectsCorruptedExport",
+      "status": "PASS",
+      "durationMs": 204,
+      "startedAt": "2026-10-29T12:12:06 EET",
+      "parameters": [
+        "\n                missing-row\n              "
+      ],
+      "testId": null
+    },
+    {
+      "method": "rejectsCorruptedExport",
+      "status": "PASS",
+      "durationMs": 150,
+      "startedAt": "2026-10-29T12:12:06 EET",
+      "parameters": [
+        "\n                text-amount\n              "
+      ],
+      "testId": null
+    },
+    {
+      "method": "rejectsCorruptedExport",
+      "status": "PASS",
+      "durationMs": 100,
+      "startedAt": "2026-10-29T12:12:06 EET",
+      "parameters": [
+        "\n                wrong-amount\n              "
+      ],
+      "testId": null
+    },
+    {
+      "method": "acceptsDecimalsAndHeaderOnlyEmptyResult",
+      "status": "PASS",
+      "durationMs": 357,
+      "startedAt": "2026-10-29T12:12:00 EET",
+      "parameters": [],
+      "testId": null
+    },
+    {
+      "method": "acceptsGlobalExportAndChecksOwnedSubset",
+      "status": "PASS",
+      "durationMs": 226,
+      "startedAt": "2026-10-29T12:12:00 EET",
+      "parameters": [],
+      "testId": null
+    },
+    {
+      "method": "rejectsGlobalRowsOutsidePeriodEvenIfTheyAreNotOwned",
+      "status": "PASS",
+      "durationMs": 104,
+      "startedAt": "2026-10-29T12:12:01 EET",
+      "parameters": [],
+      "testId": null
+    },
+    {
+      "method": "rejectsMissingDuplicateForeignOrStaleRows",
+      "status": "PASS",
+      "durationMs": 899,
+      "startedAt": "2026-10-29T12:12:01 EET",
+      "parameters": [],
+      "testId": null
+    },
+    {
+      "method": "rejectsUnfilteredRowsInEmptyExport",
+      "status": "PASS",
+      "durationMs": 146,
+      "startedAt": "2026-10-29T12:12:02 EET",
+      "parameters": [],
+      "testId": null
+    },
+    {
+      "method": "aggregatePermissionsUseGrantScopeToSeparateFullAndReadOnlyLocations",
+      "status": "PASS",
+      "durationMs": 38,
+      "startedAt": "2026-10-29T12:11:21 EET",
+      "parameters": [],
+      "testId": null
+    },
+    {
+      "method": "explicitLocationGrantIsAuthoritativeWhenAllowedStorageIdsLagsBehind",
+      "status": "PASS",
+      "durationMs": 4,
+      "startedAt": "2026-10-29T12:11:21 EET",
+      "parameters": [],
+      "testId": null
+    },
+    {
+      "method": "legacyPerLocationPermissionsRemainSupported",
+      "status": "PASS",
+      "durationMs": 5,
+      "startedAt": "2026-10-29T12:11:21 EET",
+      "parameters": [],
+      "testId": null
+    },
+    {
+      "method": "failuresCannotBecomeZeroStock",
+      "status": "PASS",
+      "durationMs": 24,
+      "startedAt": "2026-10-29T12:12:06 EET",
+      "parameters": [
+        "\n                403\n              ",
+        "\n                text/plain\n              ",
+        "\n                Forbidden\n              "
+      ],
+      "testId": null
+    },
+    {
+      "method": "failuresCannotBecomeZeroStock",
+      "status": "PASS",
+      "durationMs": 8,
+      "startedAt": "2026-10-29T12:12:06 EET",
+      "parameters": [
+        "\n                404\n              ",
+        "\n                application/json\n              ",
+        "\n                {\"content\":[]}\n              "
+      ],
+      "testId": null
+    },
+    {
+      "method": "failuresCannotBecomeZeroStock",
+      "status": "PASS",
+      "durationMs": 15,
+      "startedAt": "2026-10-29T12:12:06 EET",
+      "parameters": [
+        "\n                500\n              ",
+        "\n                text/html\n              ",
+        "\n                <html>Unavailable</html>\n              "
+      ],
+      "testId": null
+    },
+    {
+      "method": "failuresCannotBecomeZeroStock",
+      "status": "PASS",
+      "durationMs": 17,
+      "startedAt": "2026-10-29T12:12:06 EET",
+      "parameters": [
+        "\n                500\n              ",
+        "\n                application/json\n              ",
+        "\n                {\"content\":[]}\n              "
+      ],
+      "testId": null
+    },
+    {
+      "method": "failuresCannotBecomeZeroStock",
+      "status": "PASS",
+      "durationMs": 12,
+      "startedAt": "2026-10-29T12:12:06 EET",
+      "parameters": [
+        "\n                200\n              ",
+        "\n                text/html\n              ",
+        "\n                <html>Login</html>\n              "
+      ],
+      "testId": null
+    },
+    {
+      "method": "failuresCannotBecomeZeroStock",
+      "status": "PASS",
+      "durationMs": 157,
+      "startedAt": "2026-10-29T12:12:06 EET",
+      "parameters": [
+        "\n                200\n              ",
+        "\n                application/json\n              ",
+        "\n                {}\n              "
+      ],
+      "testId": null
+    },
+    {
+      "method": "failuresCannotBecomeZeroStock",
+      "status": "PASS",
+      "durationMs": 240,
+      "startedAt": "2026-10-29T12:12:07 EET",
+      "parameters": [
+        "\n                200\n              ",
+        "\n                application/json\n              ",
+        "\n                {\"content\":null}\n              "
+      ],
+      "testId": null
+    },
+    {
+      "method": "missingResponseIsAnError",
+      "status": "PASS",
+      "durationMs": 8,
+      "startedAt": "2026-10-29T12:12:07 EET",
+      "parameters": [],
+      "testId": null
+    },
+    {
+      "method": "validEmptyPageRepresentsZeroStock",
+      "status": "PASS",
+      "durationMs": 174,
+      "startedAt": "2026-10-29T12:12:07 EET",
+      "parameters": [],
+      "testId": null
+    },
+    {
+      "method": "numericCountCannotHideTextAmountInAnyRow",
+      "status": "PASS",
+      "durationMs": 6297,
+      "startedAt": "2026-10-29T12:11:37 EET",
+      "parameters": [],
+      "testId": null
+    },
+    {
+      "method": "selectsNamedColumnAndChecksEveryAmount",
+      "status": "PASS",
+      "durationMs": 138,
+      "startedAt": "2026-10-29T12:11:43 EET",
+      "parameters": [],
+      "testId": null
+    },
+    {
+      "method": "mapsContainerEnvironmentWithoutOverridingCliProperties",
+      "status": "PASS",
+      "durationMs": 5,
+      "startedAt": "2026-10-29T12:11:31 EET",
+      "parameters": [],
+      "testId": null
+    },
+    {
+      "method": "sendPreservesExistingBatchUuidAndRejectsMissingIdentity",
+      "status": "PASS",
+      "durationMs": 155,
+      "startedAt": "2026-10-29T12:11:36 EET",
+      "parameters": [],
+      "testId": null
+    },
+    {
+      "method": "writeOffPreservesDistinctUuidsForBatchesWithTheSameName",
+      "status": "PASS",
+      "durationMs": 225,
+      "startedAt": "2026-10-29T12:11:36 EET",
+      "parameters": [],
+      "testId": null
+    },
+    {
+      "method": "writeOffRejectsResponseThatLostBatchIdentity",
+      "status": "PASS",
+      "durationMs": 37,
+      "startedAt": "2026-10-29T12:11:37 EET",
+      "parameters": [],
+      "testId": null
+    },
+    {
+      "method": "cleanupCannotClaimAnExistingStorageOrTouchItsStock",
+      "status": "PASS",
+      "durationMs": 155,
+      "startedAt": "2026-10-29T12:11:22 EET",
+      "parameters": [],
+      "testId": null
+    },
+    {
+      "method": "concurrentRegistrationsAreRetainedAndMalformedCreatesCannotClaimOwnership",
+      "status": "PASS",
+      "durationMs": 3812,
+      "startedAt": "2026-10-29T12:11:22 EET",
+      "parameters": [],
+      "testId": null
+    },
+    {
+      "method": "holdCleanupSkipsForeignOrdersAndFindsOwnedOrdersBeyondFirstPage",
+      "status": "PASS",
+      "durationMs": 707,
+      "startedAt": "2026-10-29T12:11:26 EET",
+      "parameters": [],
+      "testId": null
+    },
+    {
+      "method": "onlySuccessfulCreatesConferOwnershipAcrossExecutors",
+      "status": "PASS",
+      "durationMs": 90,
+      "startedAt": "2026-10-29T12:11:27 EET",
+      "parameters": [],
+      "testId": null
+    },
+    {
+      "method": "prefixPurgeCannotDeleteOtherRunsIdenticallyNamedRegions",
+      "status": "PASS",
+      "durationMs": 106,
+      "startedAt": "2026-10-29T12:11:27 EET",
+      "parameters": [],
+      "testId": null
+    },
+    {
+      "method": "queryParameterExecutionAlsoTracksSuccessfulCreates",
+      "status": "PASS",
+      "durationMs": 75,
+      "startedAt": "2026-10-29T12:11:27 EET",
+      "parameters": [],
+      "testId": null
+    },
+    {
+      "method": "rawDeleteAndUnarchiveUpdatePendingCleanupWithoutLosingOwnership",
+      "status": "PASS",
+      "durationMs": 82,
+      "startedAt": "2026-10-29T12:11:27 EET",
+      "parameters": [],
+      "testId": null
+    },
+    {
+      "method": "regionCleanupRetainsFailuresAndDoesNotNeedCatalogSearch",
+      "status": "PASS",
+      "durationMs": 163,
+      "startedAt": "2026-10-29T12:11:27 EET",
+      "parameters": [],
+      "testId": null
+    },
+    {
+      "method": "storageSweepUsesRegisteredIdsAndRetriesFailures",
+      "status": "PASS",
+      "durationMs": 124,
+      "startedAt": "2026-10-29T12:11:27 EET",
+      "parameters": [],
+      "testId": null
+    },
+    {
+      "method": "trackedCleanupArchivesChildBeforeItsParent",
+      "status": "PASS",
+      "durationMs": 151,
+      "startedAt": "2026-10-29T12:11:27 EET",
+      "parameters": [],
+      "testId": null
+    },
+    {
+      "method": "visibilityPurgeLeavesForeignMembershipsAndGrantsUntouched",
+      "status": "PASS",
+      "durationMs": 385,
+      "startedAt": "2026-10-29T12:11:28 EET",
+      "parameters": [],
+      "testId": null
+    },
+    {
+      "method": "concurrentAppendsProduceCompleteRecords",
+      "status": "PASS",
+      "durationMs": 2040,
+      "startedAt": "2026-10-29T12:10:50 EET",
+      "parameters": [],
+      "testId": null
+    },
+    {
+      "method": "defaultPathsAreIsolatedByRunId",
+      "status": "PASS",
+      "durationMs": 53,
+      "startedAt": "2026-10-29T12:10:53 EET",
+      "parameters": [],
+      "testId": null
+    },
+    {
+      "method": "deliveryMarkerBelongsToItsRun",
+      "status": "PASS",
+      "durationMs": 91,
+      "startedAt": "2026-10-29T12:10:53 EET",
+      "parameters": [],
+      "testId": null
+    },
+    {
+      "method": "filtersForeignAndLegacyResultsWhenAnExplicitPathIsReused",
+      "status": "PASS",
+      "durationMs": 90,
+      "startedAt": "2026-10-29T12:10:53 EET",
+      "parameters": [],
+      "testId": null
+    },
+    {
+      "method": "roundTripsControlCharactersAndRecoversCompleteRecords",
+      "status": "PASS",
+      "durationMs": 81,
+      "startedAt": "2026-10-29T12:10:53 EET",
+      "parameters": [],
+      "testId": null
+    },
+    {
+      "method": "runnerCanForwardResultRowsToStrictTcmDto",
+      "status": "PASS",
+      "durationMs": 298,
+      "startedAt": "2026-10-29T12:10:53 EET",
+      "parameters": [],
+      "testId": null
+    },
+    {
+      "method": "formPayloadOmitsDatabaseRowIdsAndKeepsBusinessValues",
+      "status": "PASS",
+      "durationMs": 158,
+      "startedAt": "2026-10-29T12:11:32 EET",
+      "parameters": [],
+      "testId": null
+    },
+    {
+      "method": "mutationStillRejectsBrokenBusinessFields",
+      "status": "PASS",
+      "durationMs": 3057,
+      "startedAt": "2026-10-29T12:11:32 EET",
+      "parameters": [
+        "\n                resourceId\n              "
+      ],
+      "testId": null
+    },
+    {
+      "method": "mutationStillRejectsBrokenBusinessFields",
+      "status": "PASS",
+      "durationMs": 624,
+      "startedAt": "2026-10-29T12:11:35 EET",
+      "parameters": [
+        "\n                amount\n              "
+      ],
+      "testId": null
+    },
+    {
+      "method": "mutationStillRejectsBrokenBusinessFields",
+      "status": "PASS",
+      "durationMs": 73,
+      "startedAt": "2026-10-29T12:11:35 EET",
+      "parameters": [
+        "\n                defaultFlag\n              "
+      ],
+      "testId": null
+    },
+    {
+      "method": "mutationStillRejectsBrokenBusinessFields",
+      "status": "PASS",
+      "durationMs": 131,
+      "startedAt": "2026-10-29T12:11:36 EET",
+      "parameters": [
+        "\n                version\n              "
+      ],
+      "testId": null
+    },
+    {
+      "method": "readsStillRequirePopulatedMetadata",
+      "status": "PASS",
+      "durationMs": 136,
+      "startedAt": "2026-10-29T12:11:36 EET",
+      "parameters": [],
+      "testId": null
+    },
+    {
+      "method": "updateAcceptsResourceReferences",
+      "status": "PASS",
+      "durationMs": 331,
+      "startedAt": "2026-10-29T12:11:36 EET",
+      "parameters": [],
+      "testId": null
+    },
+    {
+      "method": "acceptsExactDecimalAndEmptyWorkbooks",
+      "status": "PASS",
+      "durationMs": 218,
+      "startedAt": "2026-10-29T12:12:02 EET",
+      "parameters": [],
+      "testId": null
+    },
+    {
+      "method": "rejectsMissingAndDuplicateOperations",
+      "status": "PASS",
+      "durationMs": 176,
+      "startedAt": "2026-10-29T12:12:02 EET",
+      "parameters": [],
+      "testId": null
+    },
+    {
+      "method": "rejectsTextInsteadOfNumericAmount",
+      "status": "PASS",
+      "durationMs": 84,
+      "startedAt": "2026-10-29T12:12:02 EET",
+      "parameters": [],
+      "testId": null
+    },
+    {
+      "method": "rejectsWrongDecimalAndForeignResource",
+      "status": "PASS",
+      "durationMs": 166,
+      "startedAt": "2026-10-29T12:12:02 EET",
+      "parameters": [],
+      "testId": null
+    }
+  ],
+  "counts": {
+    "PASS": 145
+  },
+  "configurationFailures": [],
+  "evidence": []
+}

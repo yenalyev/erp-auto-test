@@ -1,0 +1,15 @@
+HTTP/1.1 200 OK
+Cache-Control=no-cache, no-store, max-age=0, must-revalidate
+Content-Encoding=gzip
+Content-Type=application/json
+Date=Thu, 29 Oct 2026 10:07:20 GMT
+Expires=0
+Pragma=no-cache
+Strict-Transport-Security=max-age=31536000 ; includeSubDomains
+Vary=origin,access-control-request-method,access-control-request-headers,accept-encoding
+X-Content-Type-Options=nosniff
+X-Frame-Options=DENY
+X-Xss-Protection=0
+Transfer-Encoding=chunked
+
+[{"id":4401,"userId":"3f9e9ca7-c6fe-414f-b4b2-cd233067dc80","username":"autotest-permission-42f831f1a9a7","role":null,"permissionKey":"location.read","name":"Локації: Бачити локацію","targetScopeKind":"LOCATION","scopeKind":"LOCATION","storage":{"id":6554,"name":"hist-tabs-access-parent--loc_1793268426043_T1"},"storageKinds":null,"storagePath":"","coveredCount":1,"comment":"Automated test fixture","createdBy":"vector","createdAt":"2026-10-29T10:07:20.226912376Z","revokedAt":null,"revokedBy":null},{"id":4402,"userId":"3f9e9ca7-c6fe-414f-b4b2-cd233067dc80","username":"autotest-permission-42f831f1a9a7","role":null,"permissionKey":"inventory.history.read","name":"Залишки: Історія операцій: переглядати","targetScopeKind":"LOCATION","scopeKind":"LOCATION","storage":{"id":6554,"name":"hist-tabs-access-parent--loc_1793268426043_T1"},"storageKinds":null,"storagePath":"","coveredCount":1,"comment":"Automated test fixture","createdBy":"vector","createdAt":"2026-10-29T10:07:20.231360198Z","revokedAt":null,"revokedBy":null},{"id":4403,"userId":"3f9e9ca7-c6fe-414f-b4b2-cd233067dc80","username":"autotest-permission-42f831f1a9a7","role":null,"permissionKey":"relocation.read","name":"Переміщення: Переглядати переміщення","targetScopeKind":"LOCATION","scopeKind":"LOCATION","storage":{"id":6554,"name":"hist-tabs-access-parent--loc_1793268426043_T1"},"storageKinds":null,"storagePath":"","coveredCount":1,"comment":"Automated test fixture","createdBy":"vector","createdAt":"2026-10-29T10:07:20.234232701Z","revokedAt":null,"revokedBy":null},{"id":4404,"userId":"3f9e9ca7-c6fe-414f-b4b2-cd233067dc80","username":"autotest-permission-42f831f1a9a7","role":null,"permissionKey":"resource.read","name":"Довідники: Ресурси: переглядати","targetScopeKind":"LOCATION","scopeKind":"LOCATION","storage":{"id":6554,"name":"hist-tabs-access-parent--loc_1793268426043_T1"},"storageKinds":null,"storagePath":"","coveredCount":1,"comment":"Automated test fixture","createdBy":"vector","createdAt":"2026-10-29T10:07:20.236718172Z","revokedAt":null,"revokedBy":null},{"id":4405,"userId":"3f9e9ca7-c6fe-414f-b4b2-cd233067dc80","username":"autotest-permission-42f831f1a9a7","role":null,"permissionKey":"equipment.read","name":"Обладнання: Переглядати обладнання","targetScopeKind":"LOCATION","scopeKind":"LOCATION","storage":{"id":6554,"name":"hist-tabs-access-parent--loc_1793268426043_T1"},"storageKinds":null,"storagePath":"","coveredCount":1,"comment":"Automated test fixture","createdBy":"vector","createdAt":"2026-10-29T10:07:20.239253234Z","revokedAt":null,"revokedBy":null}]

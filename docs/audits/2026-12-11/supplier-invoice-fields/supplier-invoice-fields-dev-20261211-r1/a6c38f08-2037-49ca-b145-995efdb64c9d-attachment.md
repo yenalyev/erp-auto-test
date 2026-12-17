@@ -1,0 +1,5 @@
+# SUPPLIER_INVOICE_GET
+
+```
+{"id":78,"supplier":{"id":15970,"name":"invoice-import-control-loc_1797001864584_T3"},"number":"IP003a33cf8844-blank-ui","documentDate":"2026-12-11","status":"DRAFT","comment":null,"services":[{"id":15971,"name":"IP003a33cf8844-service-loc_1797001870194_T3"},{"id":14895,"name":"Служба зв'язку"}],"lines":[{"id":86,"position":0,"kind":"UNKNOWN","resourceId":null,"equipmentModelId":null,"itemName":"IP003a33cf8844 документарна назва","unit":"шт.","accResourceId":"IP003a33cf8844 документарна назва","amount":1.00000,"unitPrice":null,"nomenclatureCode":null,"documentUnit":null,"grade":null,"sum":null,"matched":0,"matches":[],"units":[]}],"files":[],"declared":1.00000,"matched":0,"unit":"шт.","awaitingGoods":false,"closedAt":null,"closedBy":null,"cancelledAt":null,"cancelledBy":null,"createdAt":"2026-12-11T15:11:16.918512Z","createdBy":"vector","version":1,"operations":["EDIT","IDENTIFY","DELETE","ENTER","MATCH","CANCEL"],"closeBlockedBy":"FORBIDDEN","reopened":false,"sourceReceipt":null,"review":{"ready":false,"attention":[],"incompleteKits":[]}}
+```

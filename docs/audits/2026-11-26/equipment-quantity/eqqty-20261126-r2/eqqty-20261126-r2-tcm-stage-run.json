@@ -1,0 +1,395 @@
+{
+  "endpoint": "http://localhost:18100",
+  "imported": {
+    "runId": 492,
+    "matched": 7,
+    "created": 7,
+    "updated": 0,
+    "skippedManual": 0,
+    "skippedOutOfScope": 0,
+    "unmatched": [],
+    "outOfScope": []
+  },
+  "run": {
+    "id": 492,
+    "name": "AUTO Обладнання — поле «Кількість» (eqqty-20261126-r2)",
+    "status": "COMPLETED",
+    "environment": "dev",
+    "version": null,
+    "assignee": "autotest",
+    "testPlanId": 32,
+    "testPlanName": "AUTO TP REQ-EQU-002",
+    "startedAt": "2026-11-26T09:21:08.076573",
+    "completedAt": "2026-11-26T09:21:08.570389",
+    "createdAt": "2026-11-26T09:21:08.077256",
+    "items": [
+      {
+        "id": 22673,
+        "testId": "TC-EQU-QTY-API-001",
+        "title": "Задані три одиниці з унікальними номерами",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-EQU-QTY-API-001",
+        "executedAt": "2026-11-26T11:18:46"
+      },
+      {
+        "id": 22674,
+        "testId": "TC-EQU-QTY-API-002",
+        "title": "Відхилення невалідної кількості без часткового запису",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-EQU-QTY-API-002",
+        "executedAt": "2026-11-26T11:18:59"
+      },
+      {
+        "id": 22675,
+        "testId": "TC-EQU-QTY-API-003",
+        "title": "Унікальність інвентарних номерів при одночасному створенні",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-EQU-QTY-API-003",
+        "executedAt": "2026-11-26T11:18:53"
+      },
+      {
+        "id": 22676,
+        "testId": "TC-EQU-QTY-UI-001",
+        "title": "Початковий стан і розміщення поля «Кількість»",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-EQU-QTY-UI-001",
+        "executedAt": "2026-11-26T11:19:32"
+      },
+      {
+        "id": 22677,
+        "testId": "TC-EQU-QTY-UI-002",
+        "title": "Тултіп інфозначка біля поля «Кількість»",
+        "status": "FAIL",
+        "actualResult": "На ERP dev немає видимого інфозначка біля поля «Кількість». Точний текст тултіпа з'являється при наведенні на саме поле.",
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-EQU-QTY-UI-002",
+        "executedAt": "2026-11-26T11:19:52"
+      },
+      {
+        "id": 22678,
+        "testId": "TC-EQU-QTY-UI-003",
+        "title": "Доступність кількості та мінімум 1",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-EQU-QTY-UI-003",
+        "executedAt": "2026-11-26T11:19:35"
+      },
+      {
+        "id": 22679,
+        "testId": "TC-EQU-QTY-UI-004",
+        "title": "Три одиниці та одна серійна позиція в одному отриманні",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-EQU-QTY-UI-004",
+        "executedAt": "2026-11-26T11:19:42"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": 2502,
+      "testId": "TC-EQU-QTY-API-001",
+      "title": "Задані три одиниці з унікальними номерами",
+      "description": "src/test/java/com/erp/tests/functional/equipment/EquipmentQuantityApiTest.java#createsExactlyTheRequestedUnits",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "FUNCTIONAL",
+      "preconditions": "ERP dev. ADMIN. Власні локації, зовнішній постачальник та категорія з маркером прогону.",
+      "testData": null,
+      "expectedResult": "Створено рівно три одиниці з однаковими даними, без серійних номерів і з унікальними інвентарними номерами. Контрольна локація збережена.",
+      "tags": "equipment,quantity,automated",
+      "author": "ai-mcp",
+      "jiraIssueKey": null,
+      "dependencies": null,
+      "automation": true,
+      "apiAutomationIds": [
+        "TC-EQU-QTY-API-001"
+      ],
+      "uiAutomationIds": [],
+      "parameterized": false,
+      "executionStatus": "PASS",
+      "executionStatusSource": "AUTO",
+      "executionStatusAt": "2026-11-26T11:18:46",
+      "executionStatusComment": null,
+      "acceptanceCriterionId": 1052,
+      "acId": "AC-06",
+      "featureDbId": 96,
+      "featureId": "REQ-EQU-002",
+      "featureTitle": "Створення та журнал обладнання",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Надіслати multipart із count=3 і порожніми серійним та інвентарним номерами. Повторно прочитати отримання та всі одиниці.",
+          "expectedText": "Створено рівно три одиниці з однаковими даними, без серійних номерів і з унікальними інвентарними номерами. Контрольна локація збережена."
+        }
+      ],
+      "createdAt": "2026-11-26T09:14:16.150313",
+      "updatedAt": "2026-11-26T09:21:08.178774"
+    },
+    {
+      "id": 2503,
+      "testId": "TC-EQU-QTY-API-002",
+      "title": "Відхилення невалідної кількості без часткового запису",
+      "description": "src/test/java/com/erp/tests/functional/equipment/EquipmentQuantityApiTest.java#rejectsInvalidCountWithoutCreatingEquipment",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "FUNCTIONAL",
+      "preconditions": "ERP dev. ADMIN. Власні локації, зовнішній постачальник та категорія з маркером прогону.",
+      "testData": null,
+      "expectedResult": "Усі запити отримують HTTP 400 із помилкою count. Отримання й обладнання не створюються.",
+      "tags": "equipment,quantity,automated",
+      "author": "ai-mcp",
+      "jiraIssueKey": null,
+      "dependencies": null,
+      "automation": true,
+      "apiAutomationIds": [
+        "TC-EQU-QTY-API-002"
+      ],
+      "uiAutomationIds": [],
+      "parameterized": false,
+      "executionStatus": "PASS",
+      "executionStatusSource": "AUTO",
+      "executionStatusAt": "2026-11-26T11:18:59",
+      "executionStatusComment": null,
+      "acceptanceCriterionId": 1051,
+      "acId": "AC-05",
+      "featureDbId": 96,
+      "featureId": "REQ-EQU-002",
+      "featureTitle": "Створення та журнал обладнання",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Надіслати окремі multipart для count=0, count=-1 і count=2 із серійним номером. У кожному запиті додати валідну позицію.",
+          "expectedText": "Усі запити отримують HTTP 400 із помилкою count. Отримання й обладнання не створюються."
+        }
+      ],
+      "createdAt": "2026-11-26T09:14:22.663603",
+      "updatedAt": "2026-11-26T09:21:08.251622"
+    },
+    {
+      "id": 2504,
+      "testId": "TC-EQU-QTY-API-003",
+      "title": "Унікальність інвентарних номерів при одночасному створенні",
+      "description": "src/test/java/com/erp/tests/functional/equipment/EquipmentQuantityApiTest.java#generatesDistinctNumbersAcrossConcurrentBatches",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "FUNCTIONAL",
+      "preconditions": "ERP dev. ADMIN. Власні локації, зовнішній постачальник та категорія з маркером прогону.",
+      "testData": null,
+      "expectedResult": "Два успішні окремі отримання з двома одиницями кожне. Усі чотири інвентарні номери унікальні. Контрольна локація збережена.",
+      "tags": "equipment,quantity,automated",
+      "author": "ai-mcp",
+      "jiraIssueKey": null,
+      "dependencies": null,
+      "automation": true,
+      "apiAutomationIds": [
+        "TC-EQU-QTY-API-003"
+      ],
+      "uiAutomationIds": [],
+      "parameterized": false,
+      "executionStatus": "PASS",
+      "executionStatusSource": "AUTO",
+      "executionStatusAt": "2026-11-26T11:18:53",
+      "executionStatusComment": null,
+      "acceptanceCriterionId": 1052,
+      "acId": "AC-06",
+      "featureDbId": 96,
+      "featureId": "REQ-EQU-002",
+      "featureTitle": "Створення та журнал обладнання",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Після прогріву сесії одночасно надіслати два запити із count=2 на одну локацію. Повторно прочитати обидва отримання та чотири одиниці.",
+          "expectedText": "Два успішні окремі отримання з двома одиницями кожне. Усі чотири інвентарні номери унікальні. Контрольна локація збережена."
+        }
+      ],
+      "createdAt": "2026-11-26T09:14:29.089368",
+      "updatedAt": "2026-11-26T09:21:08.332113"
+    },
+    {
+      "id": 2498,
+      "testId": "TC-EQU-QTY-UI-001",
+      "title": "Початковий стан і розміщення поля «Кількість»",
+      "description": "src/test/java/com/erp/tests/ui/EquipmentQuantityUiTest.java#defaultsToOneAndIsDisabledBesideSerialNumber",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "UI",
+      "preconditions": "ERP dev. ADMIN. Власні локації, зовнішній постачальник та категорія з маркером прогону.",
+      "testData": null,
+      "expectedResult": "Поруч із серійним номером числове поле «Кількість» заблоковане і містить 1.",
+      "tags": "equipment,quantity,automated",
+      "author": "ai-mcp",
+      "jiraIssueKey": null,
+      "dependencies": null,
+      "automation": true,
+      "apiAutomationIds": [],
+      "uiAutomationIds": [
+        "TC-EQU-QTY-UI-001"
+      ],
+      "parameterized": false,
+      "executionStatus": "PASS",
+      "executionStatusSource": "AUTO",
+      "executionStatusAt": "2026-11-26T11:19:32",
+      "executionStatusComment": null,
+      "acceptanceCriterionId": 1050,
+      "acId": "AC-04",
+      "featureDbId": 96,
+      "featureId": "REQ-EQU-002",
+      "featureTitle": "Створення та журнал обладнання",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Відкрити форму «Нове обладнання».",
+          "expectedText": "Поруч із серійним номером числове поле «Кількість» заблоковане і містить 1."
+        }
+      ],
+      "createdAt": "2026-11-26T09:13:50.338759",
+      "updatedAt": "2026-11-26T09:21:08.389939"
+    },
+    {
+      "id": 2499,
+      "testId": "TC-EQU-QTY-UI-002",
+      "title": "Тултіп інфозначка біля поля «Кількість»",
+      "description": "src/test/java/com/erp/tests/ui/EquipmentQuantityUiTest.java#showsAvailabilityTooltipFromInfoIcon",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "UI",
+      "preconditions": "ERP dev. ADMIN. Власні локації, зовнішній постачальник та категорія з маркером прогону.",
+      "testData": null,
+      "expectedResult": "Є видимий інфозначок. При наведенні показано «Доступно при внесенні без серійного номера».",
+      "tags": "equipment,quantity,automated",
+      "author": "ai-mcp",
+      "jiraIssueKey": null,
+      "dependencies": null,
+      "automation": true,
+      "apiAutomationIds": [],
+      "uiAutomationIds": [
+        "TC-EQU-QTY-UI-002"
+      ],
+      "parameterized": false,
+      "executionStatus": "FAIL",
+      "executionStatusSource": "AUTO",
+      "executionStatusAt": "2026-11-26T11:19:52",
+      "executionStatusComment": null,
+      "acceptanceCriterionId": 1050,
+      "acId": "AC-04",
+      "featureDbId": 96,
+      "featureId": "REQ-EQU-002",
+      "featureTitle": "Створення та журнал обладнання",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "У початковому стані навести курсор на інфозначок біля поля.",
+          "expectedText": "Є видимий інфозначок. При наведенні показано «Доступно при внесенні без серійного номера»."
+        }
+      ],
+      "createdAt": "2026-11-26T09:13:56.756576",
+      "updatedAt": "2026-11-26T09:21:08.444638"
+    },
+    {
+      "id": 2500,
+      "testId": "TC-EQU-QTY-UI-003",
+      "title": "Доступність кількості та мінімум 1",
+      "description": "src/test/java/com/erp/tests/ui/EquipmentQuantityUiTest.java#enablesCountWithoutSerialAndEnforcesMinimum",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "UI",
+      "preconditions": "ERP dev. ADMIN. Власні локації, зовнішній постачальник та категорія з маркером прогону.",
+      "testData": null,
+      "expectedResult": "Кількість доступна в режимі без серійного номера. Форма блокує збереження значень нижче 1. Після зняття чекбокса поле знову заблоковане зі значенням 1.",
+      "tags": "equipment,quantity,automated",
+      "author": "ai-mcp",
+      "jiraIssueKey": null,
+      "dependencies": null,
+      "automation": true,
+      "apiAutomationIds": [],
+      "uiAutomationIds": [
+        "TC-EQU-QTY-UI-003"
+      ],
+      "parameterized": false,
+      "executionStatus": "PASS",
+      "executionStatusSource": "AUTO",
+      "executionStatusAt": "2026-11-26T11:19:35",
+      "executionStatusComment": null,
+      "acceptanceCriterionId": 1051,
+      "acId": "AC-05",
+      "featureDbId": 96,
+      "featureId": "REQ-EQU-002",
+      "featureTitle": "Створення та журнал обладнання",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Позначити «Без серійного номера», ввести 0 та -1. Ввести 2 і зняти чекбокс.",
+          "expectedText": "Кількість доступна в режимі без серійного номера. Форма блокує збереження значень нижче 1. Після зняття чекбокса поле знову заблоковане зі значенням 1."
+        }
+      ],
+      "createdAt": "2026-11-26T09:14:03.14421",
+      "updatedAt": "2026-11-26T09:21:08.513891"
+    },
+    {
+      "id": 2501,
+      "testId": "TC-EQU-QTY-UI-004",
+      "title": "Три одиниці та одна серійна позиція в одному отриманні",
+      "description": "src/test/java/com/erp/tests/ui/EquipmentQuantityUiTest.java#savesQuantityAndSerialCardsInTheSameReceipt",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "UI",
+      "preconditions": "ERP dev. ADMIN. Власні локації, зовнішній постачальник та категорія з маркером прогону.",
+      "testData": null,
+      "expectedResult": "Інвентарний номер першої позиції заблокований і тултіп пояснює автоматичну генерацію. В одному отриманні збережено три аналогічні одиниці з різними номерами й одну серійну одиницю з ручним номером.",
+      "tags": "equipment,quantity,automated",
+      "author": "ai-mcp",
+      "jiraIssueKey": null,
+      "dependencies": null,
+      "automation": true,
+      "apiAutomationIds": [],
+      "uiAutomationIds": [
+        "TC-EQU-QTY-UI-004"
+      ],
+      "parameterized": false,
+      "executionStatus": "PASS",
+      "executionStatusSource": "AUTO",
+      "executionStatusAt": "2026-11-26T11:19:42",
+      "executionStatusComment": null,
+      "acceptanceCriterionId": 1052,
+      "acId": "AC-06",
+      "featureDbId": 96,
+      "featureId": "REQ-EQU-002",
+      "featureTitle": "Створення та журнал обладнання",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "У першій позиції ввести інвентарний номер і змінити кількість на 3. Навести на поле номера. Додати серійну позицію з власним номером і зберегти дві позиції.",
+          "expectedText": "Інвентарний номер першої позиції заблокований і тултіп пояснює автоматичну генерацію. В одному отриманні збережено три аналогічні одиниці з різними номерами й одну серійну одиницю з ручним номером."
+        }
+      ],
+      "createdAt": "2026-11-26T09:14:09.546671",
+      "updatedAt": "2026-11-26T09:21:08.575989"
+    }
+  ],
+  "readbackVerified": true
+}

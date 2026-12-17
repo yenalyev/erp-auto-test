@@ -1,0 +1,63 @@
+[
+  {
+    "featureId": "REQ-PLAN-ANL-EXCEL",
+    "importResponse": {
+      "runId": 255,
+      "matched": 3,
+      "created": 0,
+      "updated": 3,
+      "skippedManual": 0,
+      "skippedOutOfScope": 0,
+      "unmatched": [],
+      "outOfScope": []
+    },
+    "run": {
+      "id": 255,
+      "name": "AUTO Аналітика для плану — Excel ретест на стабільній вибірці — dev",
+      "status": "COMPLETED",
+      "environment": "dev",
+      "version": null,
+      "assignee": "autotest",
+      "testPlanId": 63,
+      "testPlanName": "AUTO TP REQ-PLAN-ANL-EXCEL",
+      "startedAt": "2026-10-27T12:17:51.527317",
+      "completedAt": "2026-10-27T12:19:16.831736",
+      "createdAt": "2026-10-27T12:17:51.527542",
+      "items": [
+        {
+          "id": 21251,
+          "testId": "TC-PLAN-ANL-XLSX-API-001",
+          "title": "Excel містить усі сторінки ресурсів і підсумки за одиницями",
+          "status": "PASS",
+          "actualResult": null,
+          "comment": null,
+          "defectId": null,
+          "automationTestId": "TC-PLAN-ANL-XLSX-API-001",
+          "executedAt": "2026-10-27T14:16:14"
+        },
+        {
+          "id": 21252,
+          "testId": "TC-PLAN-ANL-XLSX-API-002",
+          "title": "Excel застосовує бізнес-фільтри аналітики для плану",
+          "status": "PASS",
+          "actualResult": null,
+          "comment": null,
+          "defectId": null,
+          "automationTestId": "TC-PLAN-ANL-XLSX-API-002",
+          "executedAt": "2026-10-27T14:15:22"
+        },
+        {
+          "id": 21253,
+          "testId": "TC-PLAN-ANL-XLSX-API-003",
+          "title": "Прямий Excel-експорт без вибору повертає весь каталог",
+          "status": "FAIL",
+          "actualResult": "Dataset stability guard failed: Stable dataset — export without selection; beforeRows=1956, afterRows=1958. Evidence: docs/audits/2026-10-27/plan-analytics-excel-stable-dev-20261027-01-evidence/d7ca0f86-81e6-4e2c-93ef-7962d67f9c64-attachment.txt. [Незмінні resource IDs, метадані й сім показників: export without selection] \nExpecting actual:\n  [{\"produced\"=0, \"relocated\"=0, \"resourceCategoryId\"=31, \"resourceCategoryName\"=\"Техніка\", \"resourceId\"=1600, \"resourceName\"=\" Ваги підлогові промислові \", \"stockInRoot\"=309.00000, \"stockTotal\"=309.00000, \"unit\"=\"штуки\", \"used\"=0, \"usedPm\"=0, \"usedSbs\"=0},\n    {\"produced\"=0, \"relocated\"=0, \"resourceCategoryId\"=27, \"resourceCategoryName\"=\"Основні засоби\", \"resourceId\"=1593, \"resourceName\"=\" Верстат токарний Craft DBL-290\", \"stockInRoot\"=250.00000, \"stockTotal\"=250.00000, \"unit\"=\"штуки\", \"used\"=0, \"usedPm\"=0, \"usedSbs\"=0},\n    {\"produced\"=0, \"relocated\"=0, \"resourceCategoryId\"=31, \"resourceCategoryName\"=\"Техніка\", \"resourceId\"=1586, \"resourceName\"=\" Маслостанція 3 фази \", \"stockInRoot\"=5.00000, \"stockTotal\"=5.00000, \"unit\"=\"штуки\", \"used\"=0, \"usedPm\"=0, \"usedSbs\"=0},\n    {\"produced\"=0, \"relocated\"=0, \"resourceCategoryId\"=18, \"resourceCategoryName\"=\"Електроніка\", \"resourceId\"=3442, \"resourceName\"=\"1 kOhm 5% 0.125W 150V 0805 (RC0805JR-071KL-Yageo) резистор SMD\", \"stockInRoot\"=2.00000, \"stockTotal\"=2.00000, \"unit\"=\"штуки\", \"used\"=0, \"usedPm\"=0, \"usedSbs\"=0},\n    {\"produced\"=0, \"relocated\"=0, \"resourceCategoryId\"=18, \"resourceCategoryName\"=\"Електроніка\", \"resourceId\"=3437, \"resourceName\"=\"1 MOhm 5% 0.125W 150V 0805 (RC0805FR-1M-Hitano) резистор SMD\", \"stockInRoot\"=2.00000, \"stockTotal\"=2.00000, \"unit\"=\"штуки\", \"used\"=0, \"usedPm\"=0, \"usedSbs\"=0},\n    {\"produced\"=0, \"relocated\"=0, \"resourceCategoryId\"=18, \"resourceCategoryName\"=\"Електроніка\", \"resourceId\"=3436, \"resourceName\"=\"1 Ohm 5% 0,125W 150V 0805 (RC0805JR-1R-Hitano) резистор SMD\", \"stockInRoot\"=2.00000, \"stockTotal\"=2.00000, \"unit\"=\"штуки\", \"used\"=0, \"usedPm\"=0, \"usedSbs\"=0},\n    {\"produced\"=0, \"relocated\"=0, \"resourceCategoryId\"=18, \"resourceCategoryName\"=\"Електроніка\", \"resourceId\"=3439, \"resourceName\"=\"10 kOhm 5% 0.125W 150V 0805 (RC0805JR-10KR) резистор SMD\", \"stockInRoot\"=4.00000, \"stockTotal\"=4.00000, \"unit\"=\"штуки\", \"used\"=0, \"usedPm\"=0, \"usedSbs\"=0},\n    {\"produced\"=0, \"relocated\"=0, \"resourceCategoryId\"=18, \"resourceCategoryName\"=\"Електроніка\", \"resourceId\"=3431, \"resourceName\"=\"100nF 50V X7R 10% 0805 (CL21B104KBCNNNC) конденсатор керамічний\", \"stockInRoot\"=4.00000, \"stockTotal\"=4.00000, \"unit\"=\"штуки\", \"used\"=0, \"usedPm\"=0, \"usedSbs\"=0},\n    {\"produced\"=0, \"relocated\"=0, \"resourceCategoryId\"=18, \"resourceCategoryName\"=\"Електроніка\", \"resourceId\"=3429, \"resourceName\"=\"10uF 10V X7R 10% 0805 (CL21B106KPQNNNE) конденсатор\", \"stockInRoot\"=2.00000, \"stockTotal\"=2.00000, \"unit\"=\"штуки\", \"used\"=0, \"usedPm\"=0, \"usedSbs\"=0},\n    {\"produced\"=0, \"relocated\"=0, \"resourceCategoryId\"=6, \"resourceCategoryName\"=\"Боєприпас\", \"resourceId\"=2898, \"resourceName\"=\"120 мм міна інд. ОФ-36\", \"stockInRoot\"=142.00000, \"stockTotal\"=142.00000, \"unit\"=\"штуки\", \"used\"=0, \"usedPm\"=0, \"usedSbs\"=0},\n    {\"produced\"=0, \"relocated\"=0, \"resourceCategoryId\"=6, \"resourceCategoryName\"=\"Боєприпас\", \"resourceId\"=2494, \"resourceName\"=\"120мм (НЕ) ВОФ 843Б з/сп\", \"stockInRoot\"=336.00000, \"stockTotal\"=336.00000, \"unit\"=\"штуки\", \"used\"=0, \"usedPm\"=0, \"usedSbs\"=0},\n    {\"produced\"=0, \"relocated\"=0, \"resourceCategoryId\"=6, \"resourceCategoryName\"=\"Боєприпас\", \"resourceId\"=2495, \"resourceName\"=\"120мм ОФ НЕ-120С з під. М12\", \"stockInRoot\"=30.00000, \"stockTotal\"=30.00000, \"unit\"=\"штуки\", \"used\"=0, \"usedPm\"=0, \"usedSbs\"=0},\n    {\"produced\"=0, \"relocated\"=0, \"resourceCategoryId\"=18, \"resourceCategoryName\"=\"Електроніка\", \"resourceId\"=3441, \"resourceName\"=\"15 kOhm 5% 0,125W 150V 0805 (RC0805JR-15KR-Hitano) резистор SMD\", \"stockInRoot\"=2.00000, \"stockTotal\"=2.00000, \"unit\"=\"штуки\", \"used\"=0, \"usedPm\"=0, \"usedSbs\"=0},\n    {\"produced\"=0, \"relocated\"=0, \"resourceCategoryId\"=18, \"resourceCate",
+          "comment": null,
+          "defectId": null,
+          "automationTestId": "TC-PLAN-ANL-XLSX-API-003",
+          "executedAt": "2026-10-27T14:16:09"
+        }
+      ]
+    }
+  }
+]

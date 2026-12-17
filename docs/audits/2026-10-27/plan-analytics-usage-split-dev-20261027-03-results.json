@@ -1,0 +1,341 @@
+{
+  "runId": "plan-analytics-usage-split-dev-20261027-03",
+  "erpFrontend": "https://dev.cukerochka.sbs",
+  "erpBackend": "https://dev.cukerochka.sbs/server",
+  "counts": {
+    "PASS": 16,
+    "FAIL": 5,
+    "SKIPPED": 0
+  },
+  "configurationFailures": [],
+  "invocations": [
+    {
+      "className": "com.erp.tests.ui.PlanAnalyticsUiTest",
+      "method": "totalsDoNotAddDifferentMeasurementUnits",
+      "testIds": [
+        "TC-PLAN-ANL-UI-003"
+      ],
+      "status": "PASS",
+      "durationMs": 5512,
+      "executedAt": "2026-10-27T13:50:41",
+      "errorMessage": null
+    },
+    {
+      "className": "com.erp.tests.functional.analytics.PlanAnalyticsUsageSplitApiTest",
+      "method": "allRowsAndUnitTotalsSplitUsage",
+      "testIds": [
+        "TC-PLAN-ANL-SPLIT-API-001"
+      ],
+      "status": "PASS",
+      "durationMs": 2652,
+      "executedAt": "2026-10-27T13:49:18",
+      "errorMessage": null
+    },
+    {
+      "className": "com.erp.tests.functional.analytics.PlanAnalyticsUsageSplitApiTest",
+      "method": "periodZeroUsageEmptySelectionAndAnonymousAccess",
+      "testIds": [
+        "TC-PLAN-ANL-SPLIT-API-003"
+      ],
+      "status": "PASS",
+      "durationMs": 32776,
+      "executedAt": "2026-10-27T13:49:21",
+      "errorMessage": null
+    },
+    {
+      "className": "com.erp.tests.functional.analytics.PlanAnalyticsUsageSplitApiTest",
+      "method": "selectionPaginationAndSortingPreserveSplit",
+      "testIds": [
+        "TC-PLAN-ANL-SPLIT-API-002"
+      ],
+      "status": "PASS",
+      "durationMs": 29990,
+      "executedAt": "2026-10-27T13:49:54",
+      "errorMessage": null
+    },
+    {
+      "className": "com.erp.tests.functional.analytics.PlanAnalyticsExcelExportApiTest",
+      "method": "exportMatchesFilteredRows",
+      "testIds": [
+        "TC-PLAN-ANL-XLSX-API-002"
+      ],
+      "status": "PASS",
+      "durationMs": 6504,
+      "executedAt": "2026-10-27T13:51:00",
+      "errorMessage": null
+    },
+    {
+      "className": "com.erp.tests.functional.analytics.PlanAnalyticsExcelExportApiTest",
+      "method": "exportMatchesFilteredRows",
+      "testIds": [
+        "TC-PLAN-ANL-XLSX-API-002"
+      ],
+      "status": "PASS",
+      "durationMs": 1148,
+      "executedAt": "2026-10-27T13:51:06",
+      "errorMessage": null
+    },
+    {
+      "className": "com.erp.tests.functional.analytics.PlanAnalyticsExcelExportApiTest",
+      "method": "exportMatchesFilteredRows",
+      "testIds": [
+        "TC-PLAN-ANL-XLSX-API-002"
+      ],
+      "status": "PASS",
+      "durationMs": 1261,
+      "executedAt": "2026-10-27T13:51:07",
+      "errorMessage": null
+    },
+    {
+      "className": "com.erp.tests.functional.analytics.PlanAnalyticsExcelExportApiTest",
+      "method": "exportMatchesFilteredRows",
+      "testIds": [
+        "TC-PLAN-ANL-XLSX-API-002"
+      ],
+      "status": "PASS",
+      "durationMs": 1216,
+      "executedAt": "2026-10-27T13:51:09",
+      "errorMessage": null
+    },
+    {
+      "className": "com.erp.tests.functional.analytics.PlanAnalyticsExcelExportApiTest",
+      "method": "exportMatchesFilteredRows",
+      "testIds": [
+        "TC-PLAN-ANL-XLSX-API-002"
+      ],
+      "status": "PASS",
+      "durationMs": 2891,
+      "executedAt": "2026-10-27T13:51:10",
+      "errorMessage": null
+    },
+    {
+      "className": "com.erp.tests.functional.analytics.PlanAnalyticsExcelExportApiTest",
+      "method": "exportMatchesFilteredRows",
+      "testIds": [
+        "TC-PLAN-ANL-XLSX-API-002"
+      ],
+      "status": "PASS",
+      "durationMs": 13305,
+      "executedAt": "2026-10-27T13:51:13",
+      "errorMessage": null
+    },
+    {
+      "className": "com.erp.tests.functional.analytics.PlanAnalyticsExcelExportApiTest",
+      "method": "exportMatchesFilteredRows",
+      "testIds": [
+        "TC-PLAN-ANL-XLSX-API-002"
+      ],
+      "status": "PASS",
+      "durationMs": 1525,
+      "executedAt": "2026-10-27T13:51:26",
+      "errorMessage": null
+    },
+    {
+      "className": "com.erp.tests.functional.analytics.PlanAnalyticsExcelExportApiTest",
+      "method": "exportMatchesFilteredRows",
+      "testIds": [
+        "TC-PLAN-ANL-XLSX-API-002"
+      ],
+      "status": "PASS",
+      "durationMs": 1141,
+      "executedAt": "2026-10-27T13:51:28",
+      "errorMessage": null
+    },
+    {
+      "className": "com.erp.tests.functional.analytics.PlanAnalyticsExcelExportApiTest",
+      "method": "exportMatchesFilteredRows",
+      "testIds": [
+        "TC-PLAN-ANL-XLSX-API-002"
+      ],
+      "status": "FAIL",
+      "durationMs": 10550,
+      "executedAt": "2026-10-27T13:51:29",
+      "errorMessage": "[Стабільна вибірка під час читання] \nexpected: 2053\n but was: 2054"
+    },
+    {
+      "className": "com.erp.tests.functional.analytics.PlanAnalyticsExcelExportApiTest",
+      "method": "exportWithoutSelectionContainsWholeCatalog",
+      "testIds": [
+        "TC-PLAN-ANL-XLSX-API-003"
+      ],
+      "status": "FAIL",
+      "durationMs": 2631,
+      "executedAt": "2026-10-27T13:51:39",
+      "errorMessage": "[Стабільна вибірка під час читання] \nexpected: 1957\n but was: 1958"
+    },
+    {
+      "className": "com.erp.tests.functional.analytics.PlanAnalyticsExcelExportApiTest",
+      "method": "factoryExportIncludesMatchingResourcesAndExcludesOthers",
+      "testIds": [
+        "TC-PLAN-ANL-XLSX-API-004"
+      ],
+      "status": "PASS",
+      "durationMs": 14421,
+      "executedAt": "2026-10-27T13:51:42",
+      "errorMessage": null
+    },
+    {
+      "className": "com.erp.tests.functional.analytics.PlanAnalyticsExcelExportApiTest",
+      "method": "workbookIncludesAllPagesAndTotalsByUnit",
+      "testIds": [
+        "TC-PLAN-ANL-XLSX-API-001"
+      ],
+      "status": "FAIL",
+      "durationMs": 2877,
+      "executedAt": "2026-10-27T13:51:56",
+      "errorMessage": "[Кількість ресурсів у файлі дорівнює повній відфільтрованій вибірці] \nexpected: 1956\n but was: 1958"
+    },
+    {
+      "className": "com.erp.tests.ui.PlanAnalyticsUsageSplitUiTest",
+      "method": "controlledUsageValuesRenderWithoutMixing",
+      "testIds": [
+        "TC-PLAN-ANL-SPLIT-UI-002"
+      ],
+      "status": "FAIL",
+      "durationMs": 6535,
+      "executedAt": "2026-10-27T13:50:24",
+      "errorMessage": "Expecting actual:\n  []\nto contain exactly (and in same order):\n  [\"Ресурс\",\n    \"Категорія\",\n    \"Од.\",\n    \"Вироблено\",\n    \"Відвантажено\",\n    \"Використано\",\n    \"Використано ПМ\",\n    \"Використано СБС\",\n    \"Залишок усього\",\n    \"Залишок (Цукрарня)\"]\nbut could not find the following elements:\n  [\"Ресурс\",\n    \"Категорія\",\n    \"Од.\",\n    \"Вироблено\",\n    \"Відвантажено\",\n    \"Використано\",\n    \"Використано ПМ\",\n    \"Використано СБС\",\n    \"Залишок усього\",\n    \"Залишок (Цукрарня)\"]"
+    },
+    {
+      "className": "com.erp.tests.ui.PlanAnalyticsUsageSplitUiTest",
+      "method": "livePageShowsSplitAndRefreshesAfterUserActions",
+      "testIds": [
+        "TC-PLAN-ANL-SPLIT-UI-001"
+      ],
+      "status": "FAIL",
+      "durationMs": 8526,
+      "executedAt": "2026-10-27T13:50:31",
+      "errorMessage": "Expecting actual:\n  []\nto contain exactly (and in same order):\n  [\"Ресурс\",\n    \"Категорія\",\n    \"Од.\",\n    \"Вироблено\",\n    \"Відвантажено\",\n    \"Використано\",\n    \"Використано ПМ\",\n    \"Використано СБС\",\n    \"Залишок усього\",\n    \"Залишок (Цукрарня)\"]\nbut could not find the following elements:\n  [\"Ресурс\",\n    \"Категорія\",\n    \"Од.\",\n    \"Вироблено\",\n    \"Відвантажено\",\n    \"Використано\",\n    \"Використано ПМ\",\n    \"Використано СБС\",\n    \"Залишок усього\",\n    \"Залишок (Цукрарня)\"]"
+    },
+    {
+      "className": "com.erp.tests.ui.PlanAnalyticsExcelExportUiTest",
+      "method": "defaultAmmunitionExportMatchesAllFilteredRows",
+      "testIds": [
+        "TC-PLAN-ANL-XLSX-UI-003"
+      ],
+      "status": "PASS",
+      "durationMs": 12735,
+      "executedAt": "2026-10-27T13:52:00",
+      "errorMessage": null
+    },
+    {
+      "className": "com.erp.tests.ui.PlanAnalyticsExcelExportUiTest",
+      "method": "downloadedWorkbookMatchesUiFiltersAndAllPages",
+      "testIds": [
+        "TC-PLAN-ANL-XLSX-UI-002"
+      ],
+      "status": "PASS",
+      "durationMs": 26357,
+      "executedAt": "2026-10-27T13:52:13",
+      "errorMessage": null
+    },
+    {
+      "className": "com.erp.tests.ui.PlanAnalyticsExcelExportUiTest",
+      "method": "exportIsUnavailableWithoutSelection",
+      "testIds": [
+        "TC-PLAN-ANL-XLSX-UI-001"
+      ],
+      "status": "PASS",
+      "durationMs": 2466,
+      "executedAt": "2026-10-27T13:52:41",
+      "errorMessage": null
+    }
+  ],
+  "records": [
+    {
+      "testCaseId": "TC-PLAN-ANL-SPLIT-API-001",
+      "status": "PASS",
+      "durationMs": 2652,
+      "executedAt": "2026-10-27T13:49:18",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-PLAN-ANL-SPLIT-API-002",
+      "status": "PASS",
+      "durationMs": 29990,
+      "executedAt": "2026-10-27T13:49:54",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-PLAN-ANL-SPLIT-API-003",
+      "status": "PASS",
+      "durationMs": 32776,
+      "executedAt": "2026-10-27T13:49:21",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-PLAN-ANL-SPLIT-UI-001",
+      "status": "FAIL",
+      "durationMs": 8526,
+      "executedAt": "2026-10-27T13:50:31",
+      "errorMessage": "Expecting actual:\n  []\nto contain exactly (and in same order):\n  [\"Ресурс\",\n    \"Категорія\",\n    \"Од.\",\n    \"Вироблено\",\n    \"Відвантажено\",\n    \"Використано\",\n    \"Використано ПМ\",\n    \"Використано СБС\",\n    \"Залишок усього\",\n    \"Залишок (Цукрарня)\"]\nbut could not find the following elements:\n  [\"Ресурс\",\n    \"Категорія\",\n    \"Од.\",\n    \"Вироблено\",\n    \"Відвантажено\",\n    \"Використано\",\n    \"Використано ПМ\",\n    \"Використано СБС\",\n    \"Залишок усього\",\n    \"Залишок (Цукрарня)\"]"
+    },
+    {
+      "testCaseId": "TC-PLAN-ANL-SPLIT-UI-002",
+      "status": "FAIL",
+      "durationMs": 6535,
+      "executedAt": "2026-10-27T13:50:24",
+      "errorMessage": "Expecting actual:\n  []\nto contain exactly (and in same order):\n  [\"Ресурс\",\n    \"Категорія\",\n    \"Од.\",\n    \"Вироблено\",\n    \"Відвантажено\",\n    \"Використано\",\n    \"Використано ПМ\",\n    \"Використано СБС\",\n    \"Залишок усього\",\n    \"Залишок (Цукрарня)\"]\nbut could not find the following elements:\n  [\"Ресурс\",\n    \"Категорія\",\n    \"Од.\",\n    \"Вироблено\",\n    \"Відвантажено\",\n    \"Використано\",\n    \"Використано ПМ\",\n    \"Використано СБС\",\n    \"Залишок усього\",\n    \"Залишок (Цукрарня)\"]"
+    },
+    {
+      "testCaseId": "TC-PLAN-ANL-UI-003",
+      "status": "PASS",
+      "durationMs": 5512,
+      "executedAt": "2026-10-27T13:50:41",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-PLAN-ANL-XLSX-API-001",
+      "status": "FAIL",
+      "durationMs": 2877,
+      "executedAt": "2026-10-27T13:51:56",
+      "errorMessage": "[Кількість ресурсів у файлі дорівнює повній відфільтрованій вибірці] \nexpected: 1956\n but was: 1958"
+    },
+    {
+      "testCaseId": "TC-PLAN-ANL-XLSX-API-002",
+      "status": "FAIL",
+      "durationMs": 39541,
+      "executedAt": "2026-10-27T13:51:00",
+      "errorMessage": "[Стабільна вибірка під час читання] \nexpected: 2053\n but was: 2054"
+    },
+    {
+      "testCaseId": "TC-PLAN-ANL-XLSX-API-003",
+      "status": "FAIL",
+      "durationMs": 2631,
+      "executedAt": "2026-10-27T13:51:39",
+      "errorMessage": "[Стабільна вибірка під час читання] \nexpected: 1957\n but was: 1958"
+    },
+    {
+      "testCaseId": "TC-PLAN-ANL-XLSX-API-004",
+      "status": "PASS",
+      "durationMs": 14421,
+      "executedAt": "2026-10-27T13:51:42",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-PLAN-ANL-XLSX-UI-001",
+      "status": "PASS",
+      "durationMs": 2466,
+      "executedAt": "2026-10-27T13:52:41",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-PLAN-ANL-XLSX-UI-002",
+      "status": "PASS",
+      "durationMs": 26357,
+      "executedAt": "2026-10-27T13:52:13",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-PLAN-ANL-XLSX-UI-003",
+      "status": "PASS",
+      "durationMs": 12735,
+      "executedAt": "2026-10-27T13:52:00",
+      "errorMessage": null
+    }
+  ],
+  "cleanup": "Read-only ERP: no created entities; suite artifact sweep disabled.",
+  "limitations": [
+    "Primary FAITA event classification has no independent source oracle."
+  ]
+}

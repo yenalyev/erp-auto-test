@@ -1,0 +1,169 @@
+{
+  "remoteRunId": "defect-attachments-dev-20261215-run-01",
+  "environment": "dev",
+  "runName": "Брак: вкладення — run-01",
+  "suite": "defect-attachments",
+  "results": [
+    {
+      "testCaseId": "TC-DEF-ATT-API-06",
+      "status": "FAIL",
+      "durationMs": 77838,
+      "executedAt": "2026-12-15T14:06:32.885000",
+      "errorMessage": "\r\nMultiple Failures (3 failures)\r\n-- failure 1 --\r\n[{\"id\":782,\"date\":\"2026-12-15\",\"storage\":{\"id\":16692,\"name\":\"def-att-2f2f18dc-loc_1797336304649_T3\"},\"resource\":{\"id\":18121,\"name\":\"def-att-2f2f18dc_1797336306423_T3\"},\"resourceNonSeries\":false,\"description\":\"def-att-2f2f18dc\",\"amount\":1.0,\"type\":\"STORAGE\",\"relocationId\":null,\"productionProcessId\":null,\"sender\":null,\"isProduced\":false,\"defectBatches\":[{\"batchUuid\":\"450e4659-2886-43fb-8531-a525f886b579\",\"batchNumber\":\"Партія невідомого походження\",\"isProduced\":false,\"amount\":1.0}],\"writeOffAmount\":0,\"writeOffs\":[],\"attachments\":[{\"url\":\"/defects/782/attachments/782-2a514776-aa4f-44be-a6cd-d404e0c88d92.pdf\",\"name\":\"stored.pdf\"},{\"url\":\"/defects/782/attachments/782-af959ff9-87d3-4c07-8690-035ed830fd97.pdf\",\"name\":\"new.pdf\"}]}] \r\nExpecting actual:\r\n  200\r\nto be in:\r\n  [400, 413, 422]\r\nat DefectAttachmentsApiTest.lambda$rejectUpdate$1(DefectAttachmentsApiTest.java:185)\r\n-- failure 2 --\r\nexpected: \"{\"id\":782,\"date\":\"2026-12-15\",\"storage\":{\"id\":16692,\"name\":\"def-att-2f2f18dc-loc_1797336304649_T3\"},\"resource\":{\"id\":18121,\"name\":\"def-att-2f2f18dc_1797336306423_T3\"},\"resourceNonSeries\":false,\"description\":\"def-att-2f2f18dc\",\"amount\":1.00000,\"type\":\"STORAGE\",\"relocationId\":null,\"productionProcessId\":null,\"sender\":null,\"isProduced\":false,\"defectBatches\":[{\"batchUuid\":\"450e4659-2886-43fb-8531-a525f886b579\",\"batchNumber\":\"Партія невідомого походження\",\"isProduced\":false,\"amount\":1.00000}],\"writeOffAmount\":0,\"writeOffs\":[],\"attachments\":[{\"url\":\"/defects/782/attachments/782-2a514776-aa4f-44be-a6cd-d404e0c88d92.pdf\",\"name\":\"stored.pdf\"}]}\"\r\n but was: \"{\"id\":782,\"date\":\"2026-12-15\",\"storage\":{\"id\":16692,\"name\":\"def-att-2f2f18dc-loc_1797336304649_T3\"},\"resource\":{\"id\":18121,\"name\":\"def-att-2f2f18dc_1797336306423_T3\"},\"resourceNonSeries\":false,\"description\":\"def-att-2f2f18dc\",\"amount\":1.00000,\"type\":\"STORAGE\",\"relocationId\":null,\"productionProcessId\":null,\"sender\":null,\"isProduced\":false,\"defectBatches\":[{\"batchUuid\":\"450e4659-2886-43fb-8531-a525f886b579\",\"batchNumber\":\"Партія невідомого походження\",\"isProduced\":false,\"amount\":1.00000}],\"writeOffAmount\":0,\"writeOffs\":[],\"attachments\":[{\"url\":\"/defects/782/attachments/782-2a514776-aa4f-44be-a6cd-d404e0c88d92.pdf\",\"name\":\"stored.pdf\"},{\"url\":\"/defects/782/attachments/782-af959ff9-87d3-4c07-8690-035ed830fd97.pdf\",\"name\":\"new.pdf\"}]}\"\r\nat DefectAttachmentsApiTest.lambda$rejectUpdate$1(DefectAttachmentsApiTest.java:186)\r\n-- failure 3 --\r\nexpected: \"{\"content\":[{\"id\":23246,\"resource\":{\"accountingReconciliations\":null,\"active\":true,\"assetCategory\":\"REGULAR\",\"category\":{\"id\":1,\"name\":\"Ресурс\"},\"id\":18121,\"imagePath\":null,\"name\":\"def-att-2f2f18dc_1797336306423_T3\",\"nonSeries\":false,\"notes\":null,\"properties\":[],\"resourceFaitaAlias\":null,\"responsibleUnit\":\"NONE\",\"unit\":{\"id\":1,\"name\":\"штуки\",\"shortName\":\"шт\",\"active\":true},\"updatedAt\":\"2026-12-15T12:05:06.304034Z\"},\"amount\":96.00000,\"bookedAmount\":0,\"weight\":0,\"alertLimit\":null,\"version\":11}],\"page\":{\"size\":500,\"number\":0,\"totalElements\":1,\"totalPages\":1}}\"\r\n but was: \"{\"content\":[{\"id\":23246,\"resource\":{\"accountingReconciliations\":null,\"active\":true,\"assetCategory\":\"REGULAR\",\"category\":{\"id\":1,\"name\":\"Ресурс\"},\"id\":18121,\"imagePath\":null,\"name\":\"def-att-2f2f18dc_1797336306423_T3\",\"nonSeries\":false,\"notes\":null,\"properties\":[],\"resourceFaitaAlias\":null,\"responsibleUnit\":\"NONE\",\"unit\":{\"id\":1,\"name\":\"штуки\",\"shortName\":\"шт\",\"active\":true},\"updatedAt\":\"2026-12-15T12:05:06.304034Z\"},\"amount\":96.00000,\"bookedAmount\":0,\"weight\":0,\"alertLimit\":null,\"version\":13}],\"page\":{\"size\":500,\"number\":0,\"totalElements\":1,\"totalPages\":1}}\"\r\nat DefectAttachmentsApiTest.lambda$rejectUpdate$1(DefectAttachmentsApiTest.java:187)"
+    },
+    {
+      "testCaseId": "TC-DEF-ATT-UI-04",
+      "status": "FAIL",
+      "durationMs": 2226,
+      "executedAt": "2026-12-15T14:12:00.507000",
+      "errorMessage": "\r\nMultiple Failures (2 failures)\r\n-- failure 1 --\r\nexpected: 0\r\n but was: 1\r\nat DefectAttachmentsUiTest.lambda$unsupportedFilesAreNotAdded$0(DefectAttachmentsUiTest.java:86)\r\n-- failure 2 --\r\nExpecting actual:\r\n  \"Цукерочка\nToggle Sidebar\nDEV\nРобочий простір\nЗавантаження…\nВиробництво\nПроєктне виробництво\nВидати/Отримати\nГенерація накладних\nЛогістика\nМої заявки на транспорт\nЗаявки на транспорт\nВідстеження ресурсів\nЗамовлення\n118\n!\nЗавдання\nЗалишки\nМайно\nПерсонал\nІнвентаризація\nБрак\nСписання\nІсторія операцій\nМої посилки\nПосилки до отримання\nВиробничі плани\nТочки вильоту\nЕкспорт даних\nАналітика\nПланування\nОблік МО\nАрсенал\nДокументарний облік\nСловники\nТехкарти\nЛокації/Організми\nРесурси\nСловники Файти\n3148\nДоступ\ndef-att-0dfdb670-loc_1797336676051_T3\nMax dfdsfdsfs\nНовий запис браку\nРЕСУРС\nОберіть ресурс...\nТИП БРАКУ\nВиробництво\nВиробництво\nПереміщення\nПереміщення з підрозділів\nСклад\nДАТА БРАКУ\nКІЛЬКІСТЬ\nОПИС\nДокументи\nunsupported.xlsx\nДодати файли\nабо перетягніть\nРазом: 0 МБ з 50 МБ\nФормат не підтримується: unsupported.txt\nВиробництво за 15.12.2026\n\nОберіть ресурс, щоб побачити виробничі записи\n\nСкасувати\nЗберегти\"\r\nto contain:\r\n  [\"Формат не підтримується: unsupported.txt\",\r\n    \"Формат не підтримується: unsupported.xlsx\"]\r\nbut could not find:\r\n  [\"Формат не підтримується: unsupported.xlsx\"]\r\n \r\nat DefectAttachmentsUiTest.lambda$unsupportedFilesAreNotAdded$0(DefectAttachmentsUiTest.java:87)"
+    },
+    {
+      "testCaseId": "TC-DEF-ATT-API-11",
+      "status": "PASS",
+      "durationMs": 11369,
+      "executedAt": "2026-12-15T14:10:42.220000",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-DEF-ATT-UI-02",
+      "status": "PASS",
+      "durationMs": 2716,
+      "executedAt": "2026-12-15T14:11:48.375000",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-DEF-ATT-API-05",
+      "status": "FAIL",
+      "durationMs": 2028,
+      "executedAt": "2026-12-15T14:07:50.742000",
+      "errorMessage": "\r\nMultiple Failures (3 failures)\r\n-- failure 1 --\r\n[{\"id\":783,\"date\":\"2026-12-15\",\"storage\":{\"id\":16692,\"name\":\"def-att-2f2f18dc-loc_1797336304649_T3\"},\"resource\":{\"id\":18121,\"name\":\"def-att-2f2f18dc_1797336306423_T3\"},\"resourceNonSeries\":false,\"description\":\"def-att-2f2f18dc\",\"amount\":1.0,\"type\":\"STORAGE\",\"relocationId\":null,\"productionProcessId\":null,\"sender\":null,\"isProduced\":false,\"defectBatches\":[{\"batchUuid\":\"450e4659-2886-43fb-8531-a525f886b579\",\"batchNumber\":\"Партія невідомого походження\",\"isProduced\":false,\"amount\":1.0}],\"writeOffAmount\":0,\"writeOffs\":[],\"attachments\":[{\"url\":\"/defects/783/attachments/783-83790864-ac35-4516-b39e-152f367eaf5f.pdf\",\"name\":\"???-0.pdf\"},{\"url\":\"/defects/783/attachments/783-b2961539-ae1e-4a2d-b713-d6aaa5a4d210.pdf\",\"name\":\"???-1.pdf\"},{\"url\":\"/defects/783/attachments/783-e3929d54-3c80-48cd-9b7d-8279ead54100.pdf\",\"name\":\"???-2.pdf\"},{\"url\":\"/defects/783/attachments/783-6dfcf785-187c-44ef-9054-ade555b4374a.pdf\",\"name\":\"???-3.pdf\"},{\"url\":\"/defects/783/attachments/783-cd04fcc9-ceff-4dc6-8b84-574ce2e3248b.pdf\",\"name\":\"fifth.pdf\"},{\"url\":\"/defects/783/attachments/783-fdb0f8ee-5a20-4ec1-91c5-d06eca01aefe.pdf\",\"name\":\"sixth.pdf\"}]}] \r\nExpecting actual:\r\n  200\r\nto be in:\r\n  [400, 413, 422]\r\nat DefectAttachmentsApiTest.lambda$rejectUpdate$1(DefectAttachmentsApiTest.java:185)\r\n-- failure 2 --\r\nexpected: \"{\"id\":783,\"date\":\"2026-12-15\",\"storage\":{\"id\":16692,\"name\":\"def-att-2f2f18dc-loc_1797336304649_T3\"},\"resource\":{\"id\":18121,\"name\":\"def-att-2f2f18dc_1797336306423_T3\"},\"resourceNonSeries\":false,\"description\":\"def-att-2f2f18dc\",\"amount\":1.00000,\"type\":\"STORAGE\",\"relocationId\":null,\"productionProcessId\":null,\"sender\":null,\"isProduced\":false,\"defectBatches\":[{\"batchUuid\":\"450e4659-2886-43fb-8531-a525f886b579\",\"batchNumber\":\"Партія невідомого походження\",\"isProduced\":false,\"amount\":1.00000}],\"writeOffAmount\":0,\"writeOffs\":[],\"attachments\":[{\"url\":\"/defects/783/attachments/783-83790864-ac35-4516-b39e-152f367eaf5f.pdf\",\"name\":\"???-0.pdf\"},{\"url\":\"/defects/783/attachments/783-b2961539-ae1e-4a2d-b713-d6aaa5a4d210.pdf\",\"name\":\"???-1.pdf\"},{\"url\":\"/defects/783/attachments/783-e3929d54-3c80-48cd-9b7d-8279ead54100.pdf\",\"name\":\"???-2.pdf\"},{\"url\":\"/defects/783/attachments/783-6dfcf785-187c-44ef-9054-ade555b4374a.pdf\",\"name\":\"???-3.pdf\"}]}\"\r\n but was: \"{\"id\":783,\"date\":\"2026-12-15\",\"storage\":{\"id\":16692,\"name\":\"def-att-2f2f18dc-loc_1797336304649_T3\"},\"resource\":{\"id\":18121,\"name\":\"def-att-2f2f18dc_1797336306423_T3\"},\"resourceNonSeries\":false,\"description\":\"def-att-2f2f18dc\",\"amount\":1.00000,\"type\":\"STORAGE\",\"relocationId\":null,\"productionProcessId\":null,\"sender\":null,\"isProduced\":false,\"defectBatches\":[{\"batchUuid\":\"450e4659-2886-43fb-8531-a525f886b579\",\"batchNumber\":\"Партія невідомого походження\",\"isProduced\":false,\"amount\":1.00000}],\"writeOffAmount\":0,\"writeOffs\":[],\"attachments\":[{\"url\":\"/defects/783/attachments/783-83790864-ac35-4516-b39e-152f367eaf5f.pdf\",\"name\":\"???-0.pdf\"},{\"url\":\"/defects/783/attachments/783-b2961539-ae1e-4a2d-b713-d6aaa5a4d210.pdf\",\"name\":\"???-1.pdf\"},{\"url\":\"/defects/783/attachments/783-e3929d54-3c80-48cd-9b7d-8279ead54100.pdf\",\"name\":\"???-2.pdf\"},{\"url\":\"/defects/783/attachments/783-6dfcf785-187c-44ef-9054-ade555b4374a.pdf\",\"name\":\"???-3.pdf\"},{\"url\":\"/defects/783/attachments/783-cd04fcc9-ceff-4dc6-8b84-574ce2e3248b.pdf\",\"name\":\"fifth.pdf\"},{\"url\":\"/defects/783/attachments/783-fdb0f8ee-5a20-4ec1-91c5-d06eca01aefe.pdf\",\"name\":\"sixth.pdf\"}]}\"\r\nat DefectAttachmentsApiTest.lambda$rejectUpdate$1(DefectAttachmentsApiTest.java:186)\r\n-- failure 3 --\r\nexpected: \"{\"content\":[{\"id\":23246,\"resource\":{\"accountingReconciliations\":null,\"active\":true,\"assetCategory\":\"REGULAR\",\"category\":{\"id\":1,\"name\":\"Ресурс\"},\"id\":18121,\"imagePath\":null,\"name\":\"def-att-2f2f18dc_1797336306423_T3\",\"nonSeries\":false,\"notes\":null,\"properties\":[],\"resourceFaitaAlias\":null,\"responsibleUnit\":\"NONE\",\"unit\":{\"id\":1,\"name\":\"штуки\",\"shortName\":\"шт\",\"active\":true},\"updatedAt\":\"2026-12-15T12:05:06.304034Z\"},\"amount\":95.00000,\"boo"
+    },
+    {
+      "testCaseId": "TC-DEF-ATT-API-01",
+      "status": "FAIL",
+      "durationMs": 1128,
+      "executedAt": "2026-12-15T14:09:14.621000",
+      "errorMessage": "\r\nExpecting actual:\r\n  [\"???-0.pdf\", \"???-1.pdf\", \"???-2.pdf\", \"???-3.pdf\", \"???-4.pdf\"]\r\nto contain exactly (and in same order):\r\n  [\"акт-0.pdf\", \"акт-1.pdf\", \"акт-2.pdf\", \"акт-3.pdf\", \"акт-4.pdf\"]\r\nbut some elements were not found:\r\n  [\"акт-0.pdf\", \"акт-1.pdf\", \"акт-2.pdf\", \"акт-3.pdf\", \"акт-4.pdf\"]\r\nand others were not expected:\r\n  [\"???-0.pdf\", \"???-1.pdf\", \"???-2.pdf\", \"???-3.pdf\", \"???-4.pdf\"]\r\n"
+    },
+    {
+      "testCaseId": "TC-DEF-ATT-API-09",
+      "status": "PASS",
+      "durationMs": 84054,
+      "executedAt": "2026-12-15T14:09:15.767000",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-DEF-ATT-UI-07",
+      "status": "FAIL",
+      "durationMs": 600,
+      "executedAt": "2026-12-15T14:11:59.718000",
+      "errorMessage": "com/erp/pages/DefectsPage"
+    },
+    {
+      "testCaseId": "TC-DEF-ATT-API-04",
+      "status": "FAIL",
+      "durationMs": 3767,
+      "executedAt": "2026-12-15T14:10:53.605000",
+      "errorMessage": "\r\nMultiple Failures (3 failures)\r\n-- failure 1 --\r\n[{\"id\":789,\"date\":\"2026-12-15\",\"storage\":{\"id\":16692,\"name\":null},\"resource\":{\"id\":18121,\"name\":null},\"resourceNonSeries\":false,\"description\":\"def-att-2f2f18dc\",\"amount\":1.0,\"type\":\"STORAGE\",\"relocationId\":null,\"productionProcessId\":null,\"sender\":null,\"isProduced\":false,\"defectBatches\":[{\"batchUuid\":\"450e4659-2886-43fb-8531-a525f886b579\",\"batchNumber\":\"Партія невідомого походження\",\"isProduced\":false,\"amount\":1.0}],\"writeOffAmount\":0,\"writeOffs\":[],\"attachments\":[{\"url\":\"/defects/789/attachments/789-7002eddd-c792-4d40-8220-6a2263eb2652.xlsx\",\"name\":\"unsupported.xlsx\"}]}] \r\nExpecting actual:\r\n  200\r\nto be in:\r\n  [400, 413, 422]\r\nat DefectAttachmentsApiTest.lambda$rejectCreate$1(DefectAttachmentsApiTest.java:171)\r\n-- failure 2 --\r\nexpected: [788L, 787L, 786L, 785L, 784L, 783L, 782L, 781L, 780L, 779L]\r\n but was: [789L, 788L, 787L, 786L, 785L, 784L, 783L, 782L, 781L, 780L, 779L]\r\nat DefectAttachmentsApiTest.lambda$rejectCreate$1(DefectAttachmentsApiTest.java:172)\r\n-- failure 3 --\r\nexpected: \"{\"content\":[{\"id\":23246,\"resource\":{\"accountingReconciliations\":null,\"active\":true,\"assetCategory\":\"REGULAR\",\"category\":{\"id\":1,\"name\":\"Ресурс\"},\"id\":18121,\"imagePath\":null,\"name\":\"def-att-2f2f18dc_1797336306423_T3\",\"nonSeries\":false,\"notes\":null,\"properties\":[],\"resourceFaitaAlias\":null,\"responsibleUnit\":\"NONE\",\"unit\":{\"id\":1,\"name\":\"штуки\",\"shortName\":\"шт\",\"active\":true},\"updatedAt\":\"2026-12-15T12:05:06.304034Z\"},\"amount\":90.00000,\"bookedAmount\":0,\"weight\":0,\"alertLimit\":null,\"version\":21}],\"page\":{\"size\":500,\"number\":0,\"totalElements\":1,\"totalPages\":1}}\"\r\n but was: \"{\"content\":[{\"id\":23246,\"resource\":{\"accountingReconciliations\":null,\"active\":true,\"assetCategory\":\"REGULAR\",\"category\":{\"id\":1,\"name\":\"Ресурс\"},\"id\":18121,\"imagePath\":null,\"name\":\"def-att-2f2f18dc_1797336306423_T3\",\"nonSeries\":false,\"notes\":null,\"properties\":[],\"resourceFaitaAlias\":null,\"responsibleUnit\":\"NONE\",\"unit\":{\"id\":1,\"name\":\"штуки\",\"shortName\":\"шт\",\"active\":true},\"updatedAt\":\"2026-12-15T12:05:06.304034Z\"},\"amount\":89.00000,\"bookedAmount\":0,\"weight\":0,\"alertLimit\":null,\"version\":22}],\"page\":{\"size\":500,\"number\":0,\"totalElements\":1,\"totalPages\":1}}\"\r\nat DefectAttachmentsApiTest.lambda$rejectCreate$1(DefectAttachmentsApiTest.java:173)"
+    },
+    {
+      "testCaseId": "TC-DEF-ATT-UI-09",
+      "status": "FAIL",
+      "durationMs": 7928,
+      "executedAt": "2026-12-15T14:11:34.383000",
+      "errorMessage": "Locator expected to be visible\nCall log:\n  - Locator.expect with timeout 5000ms\n  - waiting for getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName(\"Прибрати акт-0.pdf\").setExact(true))"
+    },
+    {
+      "testCaseId": "TC-DEF-ATT-API-03",
+      "status": "PASS",
+      "durationMs": 75876,
+      "executedAt": "2026-12-15T14:05:13.181000",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-DEF-ATT-UI-12",
+      "status": "FAIL",
+      "durationMs": 2884,
+      "executedAt": "2026-12-15T14:11:42.442000",
+      "errorMessage": "\r\nMultiple Failures (2 failures)\r\n-- failure 1 --\r\nExpecting value to be true but was false\r\nat DefectAttachmentsUiTest.lambda$editCountsStoredFilesTowardCapacity$0(DefectAttachmentsUiTest.java:212)\r\n-- failure 2 --\r\nExpecting actual:\r\n  \"Цукерочка\nToggle Sidebar\nDEV\nРобочий простір\ndef-att-0dfdb670-loc_1797336676051_T3\nВиробництво\nПроєктне виробництво\nВидати/Отримати\nЛогістика\nМої заявки на транспорт\nЗаявки на транспорт\nВідстеження ресурсів\nЗамовлення\nЗалишки\nМайно\nПерсонал\nІнвентаризація\nБрак\nСписання\nІсторія операцій\nМої посилки\nПосилки до отримання\nВиробничі плани\nЕкспорт даних\nАналітика\nПланування\nОблік МО\nАрсенал\nДокументарний облік\nСловники\nТехкарти\nЛокації/Організми\nРесурси\nСловники Файти\n3148\nДоступ\ndef-att-0dfdb670-loc_1797336676051_T3\nMax dfdsfdsfs\nРедагування запису браку\nРЕСУРС\nТИП БРАКУ\nСклад\nВиробництво\nПереміщення\nПереміщення з підрозділів\nСклад\nДАТА БРАКУ\nКІЛЬКІСТЬ\n\nЗалишок на складі: 97 шт\n\nОПИС\nЗБЕРЕЖЕНІ ВКЛАДЕННЯ\n???-0.pdf\n???-1.pdf\n???-2.pdf\n???-3.pdf\n???-4.pdf\nДокументи\nДодати файли\nабо перетягніть\nРазом: 0 МБ з 50 МБ\nСкасувати\nЗберегти зміни\"\r\nto contain:\r\n  \"Файлів: 5 з 5\" \r\nat DefectAttachmentsUiTest.lambda$editCountsStoredFilesTowardCapacity$0(DefectAttachmentsUiTest.java:213)"
+    },
+    {
+      "testCaseId": "TC-DEF-ATT-UI-05",
+      "status": "FAIL",
+      "durationMs": 7624,
+      "executedAt": "2026-12-15T14:11:51.245000",
+      "errorMessage": "Locator expected to be enabled\nCall log:\n  - Locator.expect with timeout 5000ms\n  - waiting for getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName(\"Зберегти\").setExact(true))"
+    },
+    {
+      "testCaseId": "TC-DEF-ATT-API-07",
+      "status": "FAIL",
+      "durationMs": 2089,
+      "executedAt": "2026-12-15T14:06:30.779000",
+      "errorMessage": "\r\nExpecting actual:\r\n  [\"???-0.pdf\", \"added.pdf\"]\r\nto contain exactly (and in same order):\r\n  [\"акт-0.pdf\", \"added.pdf\"]\r\nbut some elements were not found:\r\n  [\"акт-0.pdf\"]\r\nand others were not expected:\r\n  [\"???-0.pdf\"]\r\n"
+    },
+    {
+      "testCaseId": "TC-DEF-ATT-API-10",
+      "status": "PASS",
+      "durationMs": 81815,
+      "executedAt": "2026-12-15T14:07:52.791000",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-DEF-ATT-API-02",
+      "status": "FAIL",
+      "durationMs": 2377,
+      "executedAt": "2026-12-15T14:10:39.830000",
+      "errorMessage": "\r\nMultiple Failures (3 failures)\r\n-- failure 1 --\r\n[{\"id\":787,\"date\":\"2026-12-15\",\"storage\":{\"id\":16692,\"name\":null},\"resource\":{\"id\":18121,\"name\":null},\"resourceNonSeries\":false,\"description\":\"def-att-2f2f18dc\",\"amount\":1.0,\"type\":\"STORAGE\",\"relocationId\":null,\"productionProcessId\":null,\"sender\":null,\"isProduced\":false,\"defectBatches\":[{\"batchUuid\":\"450e4659-2886-43fb-8531-a525f886b579\",\"batchNumber\":\"Партія невідомого походження\",\"isProduced\":false,\"amount\":1.0}],\"writeOffAmount\":0,\"writeOffs\":[],\"attachments\":[{\"url\":\"/defects/787/attachments/787-799ab00b-cb45-47ca-9917-db013525e54b.pdf\",\"name\":\"???-0.pdf\"},{\"url\":\"/defects/787/attachments/787-111b53ab-ca6b-44ce-9fde-e1eb6c4117b8.pdf\",\"name\":\"???-1.pdf\"},{\"url\":\"/defects/787/attachments/787-b752c1fa-8ebe-47b0-b395-9bf281836b25.pdf\",\"name\":\"???-2.pdf\"},{\"url\":\"/defects/787/attachments/787-2ce17ca5-9ffd-439d-955c-7f51dde0f2c8.pdf\",\"name\":\"???-3.pdf\"},{\"url\":\"/defects/787/attachments/787-46f30248-e983-4673-8d8a-86e773921942.pdf\",\"name\":\"???-4.pdf\"},{\"url\":\"/defects/787/attachments/787-8ec18382-4d36-4ce9-859d-677eb9126902.pdf\",\"name\":\"???-5.pdf\"}]}] \r\nExpecting actual:\r\n  200\r\nto be in:\r\n  [400, 413, 422]\r\nat DefectAttachmentsApiTest.lambda$rejectCreate$1(DefectAttachmentsApiTest.java:171)\r\n-- failure 2 --\r\nexpected: [786L, 785L, 784L, 783L, 782L, 781L, 780L, 779L]\r\n but was: [787L, 786L, 785L, 784L, 783L, 782L, 781L, 780L, 779L]\r\nat DefectAttachmentsApiTest.lambda$rejectCreate$1(DefectAttachmentsApiTest.java:172)\r\n-- failure 3 --\r\nexpected: \"{\"content\":[{\"id\":23246,\"resource\":{\"accountingReconciliations\":null,\"active\":true,\"assetCategory\":\"REGULAR\",\"category\":{\"id\":1,\"name\":\"Ресурс\"},\"id\":18121,\"imagePath\":null,\"name\":\"def-att-2f2f18dc_1797336306423_T3\",\"nonSeries\":false,\"notes\":null,\"properties\":[],\"resourceFaitaAlias\":null,\"responsibleUnit\":\"NONE\",\"unit\":{\"id\":1,\"name\":\"штуки\",\"shortName\":\"шт\",\"active\":true},\"updatedAt\":\"2026-12-15T12:05:06.304034Z\"},\"amount\":92.00000,\"bookedAmount\":0,\"weight\":0,\"alertLimit\":null,\"version\":19}],\"page\":{\"size\":500,\"number\":0,\"totalElements\":1,\"totalPages\":1}}\"\r\n but was: \"{\"content\":[{\"id\":23246,\"resource\":{\"accountingReconciliations\":null,\"active\":true,\"assetCategory\":\"REGULAR\",\"category\":{\"id\":1,\"name\":\"Ресурс\"},\"id\":18121,\"imagePath\":null,\"name\":\"def-att-2f2f18dc_1797336306423_T3\",\"nonSeries\":false,\"notes\":null,\"properties\":[],\"resourceFaitaAlias\":null,\"responsibleUnit\":\"NONE\",\"unit\":{\"id\":1,\"name\":\"штуки\",\"shortName\":\"шт\",\"active\":true},\"updatedAt\":\"2026-12-15T12:05:06.304034Z\"},\"amount\":91.00000,\"bookedAmount\":0,\"weight\":0,\"alertLimit\":null,\"version\":20}],\"page\":{\"size\":500,\"number\":0,\"totalElements\":1,\"totalPages\":1}}\"\r\nat DefectAttachmentsApiTest.lambda$rejectCreate$1(DefectAttachmentsApiTest.java:173)"
+    },
+    {
+      "testCaseId": "TC-DEF-ATT-UI-01",
+      "status": "FAIL",
+      "durationMs": 1984,
+      "executedAt": "2026-12-15T14:11:45.458000",
+      "errorMessage": "\r\nMultiple Failures (2 failures)\r\n-- failure 1 --\r\nExpecting actual:\r\n  \"Цукерочка\nToggle Sidebar\nDEV\nРобочий простір\nЗавантаження…\nВиробництво\nПроєктне виробництво\nВидати/Отримати\nГенерація накладних\nЛогістика\nМої заявки на транспорт\nЗаявки на транспорт\nВідстеження ресурсів\nЗамовлення\nЗавдання\nЗалишки\nМайно\nПерсонал\nІнвентаризація\nБрак\nСписання\nІсторія операцій\nМої посилки\nПосилки до отримання\nВиробничі плани\nТочки вильоту\nЕкспорт даних\nАналітика\nПланування\nОблік МО\nАрсенал\nДокументарний облік\nСловники\nТехкарти\nЛокації/Організми\nРесурси\nСловники Файти\nДоступ\ndef-att-0dfdb670-loc_1797336676051_T3\nMax dfdsfdsfs\nНовий запис браку\nРЕСУРС\nОберіть ресурс...\nТИП БРАКУ\nВиробництво\nВиробництво\nПереміщення\nПереміщення з підрозділів\nСклад\nДАТА БРАКУ\nКІЛЬКІСТЬ\nОПИС\nДокументи\nДодати файли\nабо перетягніть\nРазом: 0 МБ з 50 МБ\nВиробництво за 15.12.2026\n\nОберіть ресурс, щоб побачити виробничі записи\n\nСкасувати\nЗберегти\"\r\nto contain:\r\n  [\"Файлів: 0 з 5\", \"Разом: 0 з 50 МБ\"]\r\nbut could not find:\r\n  [\"Файлів: 0 з 5\", \"Разом: 0 з 50 МБ\"]\r\n \r\nat DefectAttachmentsUiTest.lambda$emptyCounterAndLimitHintAreAlwaysVisible$0(DefectAttachmentsUiTest.java:45)\r\n-- failure 2 --\r\nExpecting actual:\r\n  \"[]\"\r\nto contain:\r\n  [\"5\", \"50\", \"PDF\", \"JPG\", \"PNG\"]\r\nbut could not find:\r\n  [\"5\", \"50\", \"PDF\", \"JPG\", \"PNG\"]\r\n \r\nat DefectAttachmentsUiTest.lambda$emptyCounterAndLimitHintAreAlwaysVisible$0(DefectAttachmentsUiTest.java:49)"
+    },
+    {
+      "testCaseId": "TC-DEF-ATT-UI-10",
+      "status": "FAIL",
+      "durationMs": 2787,
+      "executedAt": "2026-12-15T14:11:23.652000",
+      "errorMessage": "\r\nMultiple Failures (1 failure)\r\n-- failure 1 --\r\nExpecting actual:\r\n  \"дуже-довга-назва-документа-для-перевірки-обрізання-дуже-довга-назва-документа-для-перевірки-обрізання-.pdf\"\r\nto contain:\r\n  \"PDF\" \r\nat DefectAttachmentsUiTest.lambda$badgesShowTypeAndFullNameWithoutProgress$0(DefectAttachmentsUiTest.java:187)"
+    },
+    {
+      "testCaseId": "TC-DEF-ATT-UI-11",
+      "status": "FAIL",
+      "durationMs": 532,
+      "executedAt": "2026-12-15T14:11:59.028000",
+      "errorMessage": "com/erp/pages/DefectsPage"
+    },
+    {
+      "testCaseId": "TC-DEF-ATT-UI-03",
+      "status": "PASS",
+      "durationMs": 1987,
+      "executedAt": "2026-12-15T14:11:32.251000",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-DEF-ATT-UI-06",
+      "status": "PASS",
+      "durationMs": 5490,
+      "executedAt": "2026-12-15T14:11:26.563000",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-DEF-ATT-API-08",
+      "status": "FAIL",
+      "durationMs": 1665,
+      "executedAt": "2026-12-15T14:06:29.086000",
+      "errorMessage": "\r\nExpected size: 5 but was: 6 in:\r\n[{\"name\"=\"???-0.pdf\", \"url\"=\"/defects/779/attachments/779-96389d03-72a2-4c63-b1bf-fae133d02b91.pdf\"},\r\n    {\"name\"=\"???-1.pdf\", \"url\"=\"/defects/779/attachments/779-7e112f9b-c25c-4dcd-aa6f-845197059c1e.pdf\"},\r\n    {\"name\"=\"???-2.pdf\", \"url\"=\"/defects/779/attachments/779-9f484ef6-1c1a-4e79-b1ef-edebbfc93a4b.pdf\"},\r\n    {\"name\"=\"???-3.pdf\", \"url\"=\"/defects/779/attachments/779-efd566b5-3905-4786-8e9d-a1bae56def27.pdf\"},\r\n    {\"name\"=\"race-0.pdf\", \"url\"=\"/defects/779/attachments/779-1ce29a22-62a0-435e-b04a-a3639dfc238e.pdf\"},\r\n    {\"name\"=\"race-1.pdf\", \"url\"=\"/defects/779/attachments/779-25264a66-0653-4a8e-9951-1d70b86f5fd0.pdf\"}]"
+    },
+    {
+      "testCaseId": "TC-DEF-ATT-UI-08",
+      "status": "FAIL",
+      "durationMs": 580,
+      "executedAt": "2026-12-15T14:11:47.587000",
+      "errorMessage": "com/erp/pages/DefectsPage"
+    }
+  ]
+}

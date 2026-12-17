@@ -1,0 +1,104 @@
+{
+  "environment": "dev",
+  "baseUrl": "https://dev.cukerochka.sbs",
+  "source": "target/tech-map-pdf-bugfix-dev-20261016113153/surefire-reports/testng-results.xml",
+  "configurationFailures": 0,
+  "results": [
+    {
+      "testCaseId": "TC-TM-PDF-UI-003",
+      "method": "listShowsDownloadLinkUnderMapName",
+      "status": "FAIL",
+      "durationMs": 25955,
+      "executedAt": "2026-10-16T14:33:11",
+      "errorMessage": "Locator expected to be visible\nCall log:\n  - Locator.expect with timeout 5000ms\n  - waiting for locator(\"table tbody tr\").filter(new Locator.FilterOptions().setHas(getByText(\"PDF-4c96ef26-9cd2-4ff6-87b3-4ab1b2867de3\", new Page.GetByTextOptions().setExact(true)))).getByText(\"PDF-4c96ef26-9cd2-4ff6-87b3-4ab1b2867de3\", new Locator.GetByTextOptions().setExact(true)).locator(\"xpath=ancestor::td[1]\").locator(\"a[href$='/api/v1/technological-maps/attachments/7096f686-e629-40a9-a638-4447dc869191/file']\")",
+      "screenshot": "docs/audits/2026-10-16/tech-map-pdf-bugfix-dev-20261016113153-evidence/TC-TM-PDF-UI-003.png"
+    },
+    {
+      "testCaseId": "TC-TM-PDF-UI-007",
+      "method": "qualityDepartmentCanUploadThroughUi",
+      "status": "FAIL",
+      "durationMs": 19926,
+      "executedAt": "2026-10-16T14:33:38",
+      "errorMessage": "Locator expected to be visible\nCall log:\n  - Locator.expect with timeout 5000ms\n  - waiting for getByRole(AriaRole.HEADING, new Page.GetByRoleOptions().setName(Pattern.compile(\"Історія версій:\")))",
+      "screenshot": "docs/audits/2026-10-16/tech-map-pdf-bugfix-dev-20261016113153-evidence/TC-TM-PDF-UI-007.png"
+    }
+  ],
+  "remoteRunId": "tech-map-pdf-bugfix-dev-20261016113153",
+  "import": {
+    "runId": 117,
+    "matched": 2,
+    "created": 2,
+    "updated": 0,
+    "skippedManual": 0,
+    "skippedOutOfScope": 0,
+    "unmatched": [],
+    "outOfScope": []
+  },
+  "verifiedRun": {
+    "id": 117,
+    "name": "AUTO Повторна перевірка PDF: список і Відділ якості — 2026-10-16",
+    "status": "COMPLETED",
+    "environment": "dev",
+    "version": null,
+    "assignee": "autotest",
+    "testPlanId": 22,
+    "testPlanName": "AUTO TP REQ-MFG-PDF",
+    "startedAt": "2026-10-16T11:34:45.346359",
+    "completedAt": "2026-10-16T11:34:45.51693",
+    "createdAt": "2026-10-16T11:34:45.346631",
+    "items": [
+      {
+        "id": 18738,
+        "testId": "TC-TM-PDF-UI-003",
+        "title": "PDF-лінк під назвою у списку техкарт",
+        "status": "FAIL",
+        "actualResult": "Locator expected to be visible\nCall log:\n  - Locator.expect with timeout 5000ms\n  - waiting for locator(\"table tbody tr\").filter(new Locator.FilterOptions().setHas(getByText(\"PDF-4c96ef26-9cd2-4ff6-87b3-4ab1b2867de3\", new Page.GetByTextOptions().setExact(true)))).getByText(\"PDF-4c96ef26-9cd2-4ff6-87b3-4ab1b2867de3\", new Locator.GetByTextOptions().setExact(true)).locator(\"xpath=ancestor::td[1]\").locator(\"a[href$='/api/v1/technological-maps/attachments/7096f686-e629-40a9-a638-4447dc869191/file']\")",
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-TM-PDF-UI-003",
+        "executedAt": "2026-10-16T14:33:11"
+      },
+      {
+        "id": 18739,
+        "testId": "TC-TM-PDF-UI-007",
+        "title": "Відділ якості завантажує PDF через інтерфейс",
+        "status": "FAIL",
+        "actualResult": "Locator expected to be visible\nCall log:\n  - Locator.expect with timeout 5000ms\n  - waiting for getByRole(AriaRole.HEADING, new Page.GetByRoleOptions().setName(Pattern.compile(\"Історія версій:\")))",
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-TM-PDF-UI-007",
+        "executedAt": "2026-10-16T14:33:38"
+      }
+    ]
+  },
+  "verifiedCases": [
+    {
+      "testId": "TC-TM-PDF-UI-003",
+      "executionStatus": "FAIL",
+      "executionStatusAt": "2026-10-16T14:33:11",
+      "uiAutomationIds": [
+        "TC-TM-PDF-UI-003"
+      ]
+    },
+    {
+      "testId": "TC-TM-PDF-UI-007",
+      "executionStatus": "FAIL",
+      "executionStatusAt": "2026-10-16T14:33:38",
+      "uiAutomationIds": [
+        "TC-TM-PDF-UI-007"
+      ]
+    }
+  ],
+  "beforeCases": [
+    {
+      "testId": "TC-TM-PDF-UI-003",
+      "executionStatus": "FAIL",
+      "executionStatusAt": "2026-10-16T13:13:48"
+    },
+    {
+      "testId": "TC-TM-PDF-UI-007",
+      "executionStatus": "FAIL",
+      "executionStatusAt": "2026-10-16T13:14:07"
+    }
+  ]
+}

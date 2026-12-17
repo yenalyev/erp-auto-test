@@ -1,0 +1,18 @@
+{
+  "importResponse": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"runId\": 323,\n  \"matched\": 3,\n  \"created\": 3,\n  \"updated\": 0,\n  \"skippedManual\": 0,\n  \"skippedOutOfScope\": 0,\n  \"unmatched\": [],\n  \"outOfScope\": []\n}"
+      }
+    ]
+  },
+  "run": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"id\": 323,\n  \"name\": \"AUTO Ретест гонки створення обладнання — dev — 2026-10-30\",\n  \"status\": \"COMPLETED\",\n  \"environment\": \"dev\",\n  \"version\": null,\n  \"assignee\": \"autotest\",\n  \"testPlanId\": 73,\n  \"testPlanName\": \"AUTO TP REQ-NSP-OUTPUT\",\n  \"startedAt\": \"2026-10-30T11:37:39.878604\",\n  \"completedAt\": \"2026-10-30T11:37:40.068772\",\n  \"createdAt\": \"2026-10-30T11:37:39.878692\",\n  \"items\": [\n    {\n      \"id\": 20133,\n      \"testId\": \"TC-NSP-OUT-API-002\",\n      \"title\": \"Обладнання: дві одиниці й точні номери\",\n      \"status\": \"PASS\",\n      \"actualResult\": null,\n      \"comment\": null,\n      \"defectId\": null,\n      \"automationTestId\": \"TC-NSP-OUT-API-002\",\n      \"executedAt\": \"2026-10-30T13:36:44\"\n    },\n    {\n      \"id\": 20134,\n      \"testId\": \"TC-NSP-OUT-API-005\",\n      \"title\": \"Конфліктні одночасні NONE та EQUIPMENT\",\n      \"status\": \"PASS\",\n      \"actualResult\": null,\n      \"comment\": null,\n      \"defectId\": null,\n      \"automationTestId\": \"TC-NSP-OUT-API-005\",\n      \"executedAt\": \"2026-10-30T13:36:20\"\n    },\n    {\n      \"id\": 20135,\n      \"testId\": \"TC-NSP-OUT-API-006\",\n      \"title\": \"Сумісні одночасні виробництва обладнання\",\n      \"status\": \"FAIL\",\n      \"actualResult\": \"[Something went wrong] \\nExpecting actual:\\n  500\\nto be in:\\n  [200, 400, 409]\",\n      \"comment\": null,\n      \"defectId\": null,\n      \"automationTestId\": \"TC-NSP-OUT-API-006\",\n      \"executedAt\": \"2026-10-30T13:35:41\"\n    }\n  ]\n}"
+      }
+    ]
+  }
+}

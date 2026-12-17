@@ -115,6 +115,17 @@ public class ResourceEditPage extends BasePage {
         return page.getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName(DELETE_PHOTO));
     }
 
+    public Locator responsibleUnit() {
+        return page.getByTestId("resource-form-responsible-unit");
+    }
+
+    @Step("UI: обрати відповідальну службу {value}")
+    public ResourceEditPage selectResponsibleUnit(String value) {
+        responsibleUnit().click();
+        page.getByTestId("resource-form-responsible-unit-option-" + value).click();
+        return this;
+    }
+
     private Locator saveButton() {
         return page.getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName(SAVE));
     }

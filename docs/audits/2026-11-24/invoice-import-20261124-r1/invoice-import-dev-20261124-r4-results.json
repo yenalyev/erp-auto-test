@@ -1,0 +1,778 @@
+{
+  "runId": "invoice-import-dev-20261124-r4",
+  "environment": "dev",
+  "results": [
+    {
+      "testCaseId": "TC-REL-IP-UI-003",
+      "method": "invalidUploadDoesNotCallParser",
+      "className": "com.erp.tests.ui.InvoiceImportUiTest",
+      "status": "PASS",
+      "durationMs": 18766,
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-REL-IP-UI-004",
+      "method": "rememberedMappingAndReceiptPersist",
+      "className": "com.erp.tests.ui.InvoiceImportUiTest",
+      "status": "FAIL",
+      "durationMs": 14626,
+      "errorMessage": "Fixture setup critical failure: Download invoice (status=404, body={\"field\":null,\"messages\":[\"File not found\"]}, request=Request method: GET Request URI: https://dev.cukerochka.sbs/server/api/v1/invoice/27767?senderId=7372&receiverId=7371 Proxy: <none> Request params: <none> Query params: senderId=7372 receiverId=7371 Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=application/json Cookies: <redacted> Multiparts: <none> Body: <none>)"
+    },
+    {
+      "testCaseId": "TC-REL-IP-UI-002",
+      "method": "resolveRowsAndApplyToForm",
+      "className": "com.erp.tests.ui.InvoiceImportUiTest",
+      "status": "PASS",
+      "durationMs": 10334,
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-REL-IP-UI-005",
+      "method": "unknownTemplateHasNoApplicableRows",
+      "className": "com.erp.tests.ui.InvoiceImportUiTest",
+      "status": "PASS",
+      "durationMs": 11549,
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-REL-IP-UI-001",
+      "method": "uploadPreviewAndCancel",
+      "className": "com.erp.tests.ui.InvoiceImportUiTest",
+      "status": "PASS",
+      "durationMs": 13019,
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-REL-IP-API-008",
+      "method": "accountingAliasOverridesNameSuggestions",
+      "className": "com.erp.tests.functional.invoice.InvoiceImportApiTest",
+      "status": "PASS",
+      "durationMs": 12124,
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-REL-IP-API-005",
+      "method": "brokenWorkbookIsRejected",
+      "className": "com.erp.tests.functional.invoice.InvoiceImportApiTest",
+      "status": "PASS",
+      "durationMs": 4655,
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-REL-IP-API-010",
+      "method": "concurrentAccountingMappingsStayUnique",
+      "className": "com.erp.tests.functional.invoice.InvoiceImportApiTest",
+      "status": "FAIL",
+      "durationMs": 11044,
+      "errorMessage": "Multiple Failures (1 failure) -- failure 1 -- Expecting actual: 500L to be between: [200L, 299L] at InvoiceImportApiTest.race(InvoiceImportApiTest.java:158)"
+    },
+    {
+      "testCaseId": "TC-REL-IP-API-006",
+      "method": "emptyWorkbookIsRejected",
+      "className": "com.erp.tests.functional.invoice.InvoiceImportApiTest",
+      "status": "PASS",
+      "durationMs": 4477,
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-REL-IP-API-003",
+      "method": "partialRowsRemainAvailable",
+      "className": "com.erp.tests.functional.invoice.InvoiceImportApiTest",
+      "status": "PASS",
+      "durationMs": 5620,
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-REL-IP-API-007",
+      "method": "recipientPermissionIsEnforced",
+      "className": "com.erp.tests.functional.invoice.InvoiceImportApiTest",
+      "status": "PASS",
+      "durationMs": 16594,
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-REL-IP-API-009",
+      "method": "unknownTemplateReturnsUnrecognizedRows",
+      "className": "com.erp.tests.functional.invoice.InvoiceImportApiTest",
+      "status": "PASS",
+      "durationMs": 3248,
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-REL-IP-API-004",
+      "method": "unsupportedFileIsRejected",
+      "className": "com.erp.tests.functional.invoice.InvoiceImportApiTest",
+      "status": "PASS",
+      "durationMs": 3051,
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-REL-IP-API-002",
+      "method": "xlsPreservesInvoiceValues",
+      "className": "com.erp.tests.functional.invoice.InvoiceImportApiTest",
+      "status": "PASS",
+      "durationMs": 3292,
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-REL-IP-API-001",
+      "method": "xlsxPreservesInvoiceValues",
+      "className": "com.erp.tests.functional.invoice.InvoiceImportApiTest",
+      "status": "PASS",
+      "durationMs": 3248,
+      "errorMessage": null
+    }
+  ],
+  "counts": {
+    "PASS": 13,
+    "FAIL": 2
+  },
+  "configurationFailures": [],
+  "attachments": [
+    {
+      "test": "com.erp.tests.ui.InvoiceImportUiTest.rememberedMappingAndReceiptPersist",
+      "name": "TC-REL-IP-UI-004 — manual candidate and remember",
+      "file": "docs\\audits\\2026-11-24\\invoice-import-20261124-r1\\invoice-import-dev-20261124-r4\\4cca5b96-627c-43fa-9c49-ef8bb94ff507-attachment.png"
+    },
+    {
+      "test": "com.erp.tests.ui.InvoiceImportUiTest.rememberedMappingAndReceiptPersist",
+      "name": "UI receive response",
+      "file": "docs\\audits\\2026-11-24\\invoice-import-20261124-r1\\invoice-import-dev-20261124-r4\\a6aab893-6c80-4941-8b33-216178676c89-attachment.json"
+    },
+    {
+      "test": "com.erp.tests.ui.InvoiceImportUiTest.rememberedMappingAndReceiptPersist",
+      "name": "GET saved receipt",
+      "file": "docs\\audits\\2026-11-24\\invoice-import-20261124-r1\\invoice-import-dev-20261124-r4\\57a366c9-657d-4974-a733-21101aa224d0-attachment.json"
+    },
+    {
+      "test": "com.erp.tests.ui.InvoiceImportUiTest.rememberedMappingAndReceiptPersist",
+      "name": "TC-REL-IP-UI-004 - failure",
+      "file": "docs\\audits\\2026-11-24\\invoice-import-20261124-r1\\invoice-import-dev-20261124-r4\\92deb111-b3c0-4343-8565-b59f5df00364-attachment.png"
+    },
+    {
+      "test": "com.erp.tests.functional.invoice.InvoiceImportApiTest.unsupportedFileIsRejected",
+      "name": "Invalid invoice response",
+      "file": "docs\\audits\\2026-11-24\\invoice-import-20261124-r1\\invoice-import-dev-20261124-r4\\d23ff5a9-f1b1-402c-ae61-3722cb1e7adb-attachment.json"
+    },
+    {
+      "test": "com.erp.tests.ui.InvoiceImportUiTest.resolveRowsAndApplyToForm",
+      "name": "TC-REL-IP-UI-002 — unknown and unrecognized rows",
+      "file": "docs\\audits\\2026-11-24\\invoice-import-20261124-r1\\invoice-import-dev-20261124-r4\\01378529-50be-456f-ae1e-dd16ca2027a6-attachment.png"
+    },
+    {
+      "test": "com.erp.tests.ui.InvoiceImportUiTest.resolveRowsAndApplyToForm",
+      "name": "TC-REL-IP-UI-002 — imported values in receive form",
+      "file": "docs\\audits\\2026-11-24\\invoice-import-20261124-r1\\invoice-import-dev-20261124-r4\\fd673f0a-1a43-4a74-8f28-6a1705128e62-attachment.png"
+    },
+    {
+      "test": "com.erp.tests.ui.InvoiceImportUiTest.resolveRowsAndApplyToForm",
+      "name": "TC-REL-IP-UI-002 - final state",
+      "file": "docs\\audits\\2026-11-24\\invoice-import-20261124-r1\\invoice-import-dev-20261124-r4\\ad7069eb-2fe8-471d-8b05-ee5d84e83db2-attachment.png"
+    },
+    {
+      "test": "com.erp.tests.functional.invoice.InvoiceImportApiTest.xlsxPreservesInvoiceValues",
+      "name": "Invoice parse response",
+      "file": "docs\\audits\\2026-11-24\\invoice-import-20261124-r1\\invoice-import-dev-20261124-r4\\1c7db7af-df92-4834-b366-7bff4e82f47b-attachment.json"
+    },
+    {
+      "test": "com.erp.tests.functional.invoice.InvoiceImportApiTest.xlsPreservesInvoiceValues",
+      "name": "Invoice parse response",
+      "file": "docs\\audits\\2026-11-24\\invoice-import-20261124-r1\\invoice-import-dev-20261124-r4\\b1e5b124-0294-4d50-9da9-a9fafd0f0440-attachment.json"
+    },
+    {
+      "test": "com.erp.tests.functional.invoice.InvoiceImportApiTest.emptyWorkbookIsRejected",
+      "name": "Invalid invoice response",
+      "file": "docs\\audits\\2026-11-24\\invoice-import-20261124-r1\\invoice-import-dev-20261124-r4\\ceccbac8-fa52-4329-ab9a-74450f0bf849-attachment.json"
+    },
+    {
+      "test": "com.erp.tests.ui.InvoiceImportUiTest.unknownTemplateHasNoApplicableRows",
+      "name": "TC-REL-IP-UI-005 — unknown template preview",
+      "file": "docs\\audits\\2026-11-24\\invoice-import-20261124-r1\\invoice-import-dev-20261124-r4\\5ccb9309-5979-469e-b0b5-a71f8be08a2b-attachment.png"
+    },
+    {
+      "test": "com.erp.tests.ui.InvoiceImportUiTest.unknownTemplateHasNoApplicableRows",
+      "name": "TC-REL-IP-UI-005 - final state",
+      "file": "docs\\audits\\2026-11-24\\invoice-import-20261124-r1\\invoice-import-dev-20261124-r4\\4f0cdb67-e6b6-4db2-b08f-d5e2057a41ae-attachment.png"
+    },
+    {
+      "test": "com.erp.tests.ui.InvoiceImportUiTest.uploadPreviewAndCancel",
+      "name": "TC-REL-IP-UI-001 — Excel preview",
+      "file": "docs\\audits\\2026-11-24\\invoice-import-20261124-r1\\invoice-import-dev-20261124-r4\\562ae2e2-7eff-42c6-94b6-36afa728c9bd-attachment.png"
+    },
+    {
+      "test": "com.erp.tests.ui.InvoiceImportUiTest.uploadPreviewAndCancel",
+      "name": "TC-REL-IP-UI-001 - final state",
+      "file": "docs\\audits\\2026-11-24\\invoice-import-20261124-r1\\invoice-import-dev-20261124-r4\\23b134c2-9558-4e81-83f8-e2e0abd19483-attachment.png"
+    },
+    {
+      "test": "com.erp.tests.functional.invoice.InvoiceImportApiTest.concurrentAccountingMappingsStayUnique",
+      "name": "Accounting mapping race IP56266feec439-same",
+      "file": "docs\\audits\\2026-11-24\\invoice-import-20261124-r1\\invoice-import-dev-20261124-r4\\99dbdec6-7a24-4c45-be36-f8a725b1c22d-attachment.txt"
+    },
+    {
+      "test": "com.erp.tests.functional.invoice.InvoiceImportApiTest.concurrentAccountingMappingsStayUnique",
+      "name": "Accounting mapping race IP56266feec439-shared",
+      "file": "docs\\audits\\2026-11-24\\invoice-import-20261124-r1\\invoice-import-dev-20261124-r4\\6417cee1-9c06-4c13-b698-2a570dc98551-attachment.txt"
+    },
+    {
+      "test": "com.erp.tests.functional.invoice.InvoiceImportApiTest.concurrentAccountingMappingsStayUnique",
+      "name": "HTTP Request",
+      "file": "docs\\audits\\2026-11-24\\invoice-import-20261124-r1\\invoice-import-dev-20261124-r4\\40f2b1f0-0185-4736-ad7c-b42ee093908e-attachment.txt"
+    },
+    {
+      "test": "com.erp.tests.functional.invoice.InvoiceImportApiTest.concurrentAccountingMappingsStayUnique",
+      "name": "HTTP Response",
+      "file": "docs\\audits\\2026-11-24\\invoice-import-20261124-r1\\invoice-import-dev-20261124-r4\\cbffe5ed-2c16-43f1-93bb-01266af1b2c7-attachment.txt"
+    },
+    {
+      "test": "com.erp.tests.functional.invoice.InvoiceImportApiTest.concurrentAccountingMappingsStayUnique",
+      "name": "HTTP Request",
+      "file": "docs\\audits\\2026-11-24\\invoice-import-20261124-r1\\invoice-import-dev-20261124-r4\\534f84dc-7546-4b45-b0b8-645ed7523d68-attachment.txt"
+    },
+    {
+      "test": "com.erp.tests.functional.invoice.InvoiceImportApiTest.concurrentAccountingMappingsStayUnique",
+      "name": "HTTP Response",
+      "file": "docs\\audits\\2026-11-24\\invoice-import-20261124-r1\\invoice-import-dev-20261124-r4\\b6bf13ed-e033-496f-af6e-a601e483e4e8-attachment.txt"
+    },
+    {
+      "test": "com.erp.tests.functional.invoice.InvoiceImportApiTest.concurrentAccountingMappingsStayUnique",
+      "name": "HTTP Request",
+      "file": "docs\\audits\\2026-11-24\\invoice-import-20261124-r1\\invoice-import-dev-20261124-r4\\e9122b19-f78b-461b-8193-d751f65cf9e9-attachment.txt"
+    },
+    {
+      "test": "com.erp.tests.functional.invoice.InvoiceImportApiTest.concurrentAccountingMappingsStayUnique",
+      "name": "HTTP Response",
+      "file": "docs\\audits\\2026-11-24\\invoice-import-20261124-r1\\invoice-import-dev-20261124-r4\\45ab994a-3a07-4e38-9477-970ce608ba18-attachment.txt"
+    },
+    {
+      "test": "com.erp.tests.functional.invoice.InvoiceImportApiTest.concurrentAccountingMappingsStayUnique",
+      "name": "HTTP Request",
+      "file": "docs\\audits\\2026-11-24\\invoice-import-20261124-r1\\invoice-import-dev-20261124-r4\\65e0566d-771e-4eff-b559-fd15a5810593-attachment.txt"
+    },
+    {
+      "test": "com.erp.tests.functional.invoice.InvoiceImportApiTest.concurrentAccountingMappingsStayUnique",
+      "name": "HTTP Response",
+      "file": "docs\\audits\\2026-11-24\\invoice-import-20261124-r1\\invoice-import-dev-20261124-r4\\3d0f8194-be98-4835-9df2-f6154212e40b-attachment.txt"
+    },
+    {
+      "test": "com.erp.tests.functional.invoice.InvoiceImportApiTest.concurrentAccountingMappingsStayUnique",
+      "name": "HTTP Request",
+      "file": "docs\\audits\\2026-11-24\\invoice-import-20261124-r1\\invoice-import-dev-20261124-r4\\b81348d9-54fa-481c-b77c-b481e7e7fb18-attachment.txt"
+    },
+    {
+      "test": "com.erp.tests.functional.invoice.InvoiceImportApiTest.concurrentAccountingMappingsStayUnique",
+      "name": "HTTP Response",
+      "file": "docs\\audits\\2026-11-24\\invoice-import-20261124-r1\\invoice-import-dev-20261124-r4\\6bef769d-3982-4706-b9c9-0cc7b984e3f7-attachment.txt"
+    },
+    {
+      "test": "com.erp.tests.functional.invoice.InvoiceImportApiTest.concurrentAccountingMappingsStayUnique",
+      "name": "HTTP Request",
+      "file": "docs\\audits\\2026-11-24\\invoice-import-20261124-r1\\invoice-import-dev-20261124-r4\\62ece205-b605-4537-a595-6a568feda777-attachment.txt"
+    },
+    {
+      "test": "com.erp.tests.functional.invoice.InvoiceImportApiTest.concurrentAccountingMappingsStayUnique",
+      "name": "HTTP Response",
+      "file": "docs\\audits\\2026-11-24\\invoice-import-20261124-r1\\invoice-import-dev-20261124-r4\\34400a32-5a30-4065-b62a-d8ef5574aa21-attachment.txt"
+    },
+    {
+      "test": "com.erp.tests.functional.invoice.InvoiceImportApiTest.concurrentAccountingMappingsStayUnique",
+      "name": "HTTP Request",
+      "file": "docs\\audits\\2026-11-24\\invoice-import-20261124-r1\\invoice-import-dev-20261124-r4\\0bb3e5e2-e645-4e28-9cd6-3b7dcf547991-attachment.txt"
+    },
+    {
+      "test": "com.erp.tests.functional.invoice.InvoiceImportApiTest.concurrentAccountingMappingsStayUnique",
+      "name": "HTTP Response",
+      "file": "docs\\audits\\2026-11-24\\invoice-import-20261124-r1\\invoice-import-dev-20261124-r4\\db5e16af-c251-4b27-8420-cd865401cbbb-attachment.txt"
+    },
+    {
+      "test": "com.erp.tests.functional.invoice.InvoiceImportApiTest.concurrentAccountingMappingsStayUnique",
+      "name": "HTTP Request",
+      "file": "docs\\audits\\2026-11-24\\invoice-import-20261124-r1\\invoice-import-dev-20261124-r4\\80ac5383-37a6-42be-b198-15014738f0ca-attachment.txt"
+    },
+    {
+      "test": "com.erp.tests.functional.invoice.InvoiceImportApiTest.concurrentAccountingMappingsStayUnique",
+      "name": "HTTP Response",
+      "file": "docs\\audits\\2026-11-24\\invoice-import-20261124-r1\\invoice-import-dev-20261124-r4\\a018992d-3425-4d78-a68f-4f1a773e5975-attachment.txt"
+    },
+    {
+      "test": "com.erp.tests.functional.invoice.InvoiceImportApiTest.concurrentAccountingMappingsStayUnique",
+      "name": "HTTP Request",
+      "file": "docs\\audits\\2026-11-24\\invoice-import-20261124-r1\\invoice-import-dev-20261124-r4\\33d1f770-0da8-482b-8734-3d985ab5fe34-attachment.txt"
+    },
+    {
+      "test": "com.erp.tests.functional.invoice.InvoiceImportApiTest.concurrentAccountingMappingsStayUnique",
+      "name": "HTTP Response",
+      "file": "docs\\audits\\2026-11-24\\invoice-import-20261124-r1\\invoice-import-dev-20261124-r4\\6afafd1b-5075-4c0d-b2c2-e94dcf8cc2d3-attachment.txt"
+    },
+    {
+      "test": "com.erp.tests.functional.invoice.InvoiceImportApiTest.concurrentAccountingMappingsStayUnique",
+      "name": "HTTP Request",
+      "file": "docs\\audits\\2026-11-24\\invoice-import-20261124-r1\\invoice-import-dev-20261124-r4\\254f577c-449a-48ea-acdc-26d6f158889d-attachment.txt"
+    },
+    {
+      "test": "com.erp.tests.functional.invoice.InvoiceImportApiTest.concurrentAccountingMappingsStayUnique",
+      "name": "HTTP Response",
+      "file": "docs\\audits\\2026-11-24\\invoice-import-20261124-r1\\invoice-import-dev-20261124-r4\\f8694265-c2db-4665-8b46-177fa1cd5f58-attachment.txt"
+    },
+    {
+      "test": "com.erp.tests.functional.invoice.InvoiceImportApiTest.concurrentAccountingMappingsStayUnique",
+      "name": "HTTP Request",
+      "file": "docs\\audits\\2026-11-24\\invoice-import-20261124-r1\\invoice-import-dev-20261124-r4\\30ad5af1-5397-4231-b8e6-340096a6b72b-attachment.txt"
+    },
+    {
+      "test": "com.erp.tests.functional.invoice.InvoiceImportApiTest.concurrentAccountingMappingsStayUnique",
+      "name": "HTTP Response",
+      "file": "docs\\audits\\2026-11-24\\invoice-import-20261124-r1\\invoice-import-dev-20261124-r4\\a5e0f173-47cb-43c6-9773-750478e115e9-attachment.txt"
+    },
+    {
+      "test": "com.erp.tests.functional.invoice.InvoiceImportApiTest.concurrentAccountingMappingsStayUnique",
+      "name": "HTTP Request",
+      "file": "docs\\audits\\2026-11-24\\invoice-import-20261124-r1\\invoice-import-dev-20261124-r4\\efe25290-f691-49a4-a29e-c10ce5ea7e08-attachment.txt"
+    },
+    {
+      "test": "com.erp.tests.functional.invoice.InvoiceImportApiTest.concurrentAccountingMappingsStayUnique",
+      "name": "HTTP Response",
+      "file": "docs\\audits\\2026-11-24\\invoice-import-20261124-r1\\invoice-import-dev-20261124-r4\\542a242f-74e3-4b7a-a7d0-5c9143af16a6-attachment.txt"
+    },
+    {
+      "test": "com.erp.tests.functional.invoice.InvoiceImportApiTest.concurrentAccountingMappingsStayUnique",
+      "name": "HTTP Request",
+      "file": "docs\\audits\\2026-11-24\\invoice-import-20261124-r1\\invoice-import-dev-20261124-r4\\640c785e-d749-4bd5-bc4a-6b74fecbc9ae-attachment.txt"
+    },
+    {
+      "test": "com.erp.tests.functional.invoice.InvoiceImportApiTest.concurrentAccountingMappingsStayUnique",
+      "name": "HTTP Response",
+      "file": "docs\\audits\\2026-11-24\\invoice-import-20261124-r1\\invoice-import-dev-20261124-r4\\64531c34-a12c-46ac-961b-78447e395573-attachment.txt"
+    },
+    {
+      "test": "com.erp.tests.functional.invoice.InvoiceImportApiTest.concurrentAccountingMappingsStayUnique",
+      "name": "HTTP Request",
+      "file": "docs\\audits\\2026-11-24\\invoice-import-20261124-r1\\invoice-import-dev-20261124-r4\\fd253749-2464-4099-8213-2fddfdd55712-attachment.txt"
+    },
+    {
+      "test": "com.erp.tests.functional.invoice.InvoiceImportApiTest.concurrentAccountingMappingsStayUnique",
+      "name": "HTTP Response",
+      "file": "docs\\audits\\2026-11-24\\invoice-import-20261124-r1\\invoice-import-dev-20261124-r4\\6f1c3fdc-8bd5-479a-b96f-45b510cd714b-attachment.txt"
+    },
+    {
+      "test": "com.erp.tests.functional.invoice.InvoiceImportApiTest.concurrentAccountingMappingsStayUnique",
+      "name": "HTTP Request",
+      "file": "docs\\audits\\2026-11-24\\invoice-import-20261124-r1\\invoice-import-dev-20261124-r4\\64a754e9-4f72-4ba1-b34b-be6dba5bea81-attachment.txt"
+    },
+    {
+      "test": "com.erp.tests.functional.invoice.InvoiceImportApiTest.concurrentAccountingMappingsStayUnique",
+      "name": "HTTP Response",
+      "file": "docs\\audits\\2026-11-24\\invoice-import-20261124-r1\\invoice-import-dev-20261124-r4\\05cc2cba-172a-4560-808f-cce289b755cc-attachment.txt"
+    },
+    {
+      "test": "com.erp.tests.functional.invoice.InvoiceImportApiTest.concurrentAccountingMappingsStayUnique",
+      "name": "HTTP Request",
+      "file": "docs\\audits\\2026-11-24\\invoice-import-20261124-r1\\invoice-import-dev-20261124-r4\\ad23f61b-afd9-40d0-aa00-8b37c497d279-attachment.txt"
+    },
+    {
+      "test": "com.erp.tests.functional.invoice.InvoiceImportApiTest.concurrentAccountingMappingsStayUnique",
+      "name": "HTTP Response",
+      "file": "docs\\audits\\2026-11-24\\invoice-import-20261124-r1\\invoice-import-dev-20261124-r4\\89f23ba7-ae08-4f42-a880-095c70828039-attachment.txt"
+    },
+    {
+      "test": "com.erp.tests.ui.InvoiceImportUiTest.invalidUploadDoesNotCallParser",
+      "name": "TC-REL-IP-UI-003 — invalid file rejected locally",
+      "file": "docs\\audits\\2026-11-24\\invoice-import-20261124-r1\\invoice-import-dev-20261124-r4\\2051f2ed-6972-4c93-9a31-79ae225fc9e4-attachment.png"
+    },
+    {
+      "test": "com.erp.tests.ui.InvoiceImportUiTest.invalidUploadDoesNotCallParser",
+      "name": "TC-REL-IP-UI-003 - final state",
+      "file": "docs\\audits\\2026-11-24\\invoice-import-20261124-r1\\invoice-import-dev-20261124-r4\\0f734435-6117-4b5d-87ec-a6d9091ac5db-attachment.png"
+    },
+    {
+      "test": "com.erp.tests.functional.invoice.InvoiceImportApiTest.brokenWorkbookIsRejected",
+      "name": "Invalid invoice response",
+      "file": "docs\\audits\\2026-11-24\\invoice-import-20261124-r1\\invoice-import-dev-20261124-r4\\fc4e71fd-94db-4a94-b42e-de75b0bede36-attachment.json"
+    },
+    {
+      "test": "com.erp.tests.functional.invoice.InvoiceImportApiTest.partialRowsRemainAvailable",
+      "name": "Invoice parse response",
+      "file": "docs\\audits\\2026-11-24\\invoice-import-20261124-r1\\invoice-import-dev-20261124-r4\\e55ca06c-091e-4d74-bfbf-9cfb0d966a86-attachment.json"
+    },
+    {
+      "test": "cleanupImport",
+      "name": "Cleanup resource 7208",
+      "file": "docs\\audits\\2026-11-24\\invoice-import-20261124-r1\\invoice-import-dev-20261124-r4\\4294afcb-7cd2-48e5-aa51-8f3ab7a3075a-attachment.txt"
+    },
+    {
+      "test": "cleanupImport",
+      "name": "Cleanup resource 7209",
+      "file": "docs\\audits\\2026-11-24\\invoice-import-20261124-r1\\invoice-import-dev-20261124-r4\\8de70ca9-e09a-494c-8f10-9b2704abadc5-attachment.txt"
+    },
+    {
+      "test": "cleanupImport",
+      "name": "Cleanup storage 7355",
+      "file": "docs\\audits\\2026-11-24\\invoice-import-20261124-r1\\invoice-import-dev-20261124-r4\\81311320-606c-4803-a7c1-dbd1a90ad854-attachment.txt"
+    },
+    {
+      "test": "cleanupImport",
+      "name": "Cleanup storage 7356",
+      "file": "docs\\audits\\2026-11-24\\invoice-import-20261124-r1\\invoice-import-dev-20261124-r4\\4d972640-f0b1-44a2-b744-455997dbb9e6-attachment.txt"
+    },
+    {
+      "test": "cleanupImport",
+      "name": "Cleanup storage 7357",
+      "file": "docs\\audits\\2026-11-24\\invoice-import-20261124-r1\\invoice-import-dev-20261124-r4\\dcd0350d-4bc7-4a35-b12e-bcfe8d2c3d48-attachment.txt"
+    },
+    {
+      "test": "cleanupImport",
+      "name": "Cleanup resource 7203",
+      "file": "docs\\audits\\2026-11-24\\invoice-import-20261124-r1\\invoice-import-dev-20261124-r4\\21d01a63-65d3-4c67-92d7-22961cfee8ac-attachment.txt"
+    },
+    {
+      "test": "cleanupImport",
+      "name": "Cleanup resource 7204",
+      "file": "docs\\audits\\2026-11-24\\invoice-import-20261124-r1\\invoice-import-dev-20261124-r4\\e1b1df25-59d6-42f2-8c79-0b11d15aa9e6-attachment.txt"
+    },
+    {
+      "test": "cleanupImport",
+      "name": "Cleanup storage 7350",
+      "file": "docs\\audits\\2026-11-24\\invoice-import-20261124-r1\\invoice-import-dev-20261124-r4\\89dedb80-244f-4c69-b7af-5d17f157aa11-attachment.txt"
+    },
+    {
+      "test": "cleanupImport",
+      "name": "Cleanup storage 7351",
+      "file": "docs\\audits\\2026-11-24\\invoice-import-20261124-r1\\invoice-import-dev-20261124-r4\\c5d6529b-167b-4b6a-95b7-e4ba0505d554-attachment.txt"
+    },
+    {
+      "test": "cleanupImport",
+      "name": "Cleanup storage 7352",
+      "file": "docs\\audits\\2026-11-24\\invoice-import-20261124-r1\\invoice-import-dev-20261124-r4\\a0e84696-8ec5-416d-af31-b3d3fd11921e-attachment.txt"
+    },
+    {
+      "test": "cleanupImport",
+      "name": "Cleanup resource 7218",
+      "file": "docs\\audits\\2026-11-24\\invoice-import-20261124-r1\\invoice-import-dev-20261124-r4\\2e013fc6-6299-4473-bda9-31039aea59eb-attachment.txt"
+    },
+    {
+      "test": "cleanupImport",
+      "name": "Cleanup resource 7219",
+      "file": "docs\\audits\\2026-11-24\\invoice-import-20261124-r1\\invoice-import-dev-20261124-r4\\d8cce8a1-2249-40eb-a6da-81d9bde993bf-attachment.txt"
+    },
+    {
+      "test": "cleanupImport",
+      "name": "Cleanup storage 7365",
+      "file": "docs\\audits\\2026-11-24\\invoice-import-20261124-r1\\invoice-import-dev-20261124-r4\\11988dc5-845a-44db-b034-4a183f3723ae-attachment.txt"
+    },
+    {
+      "test": "cleanupImport",
+      "name": "Cleanup storage 7366",
+      "file": "docs\\audits\\2026-11-24\\invoice-import-20261124-r1\\invoice-import-dev-20261124-r4\\116a4dca-6972-40af-b03a-f447168075c7-attachment.txt"
+    },
+    {
+      "test": "cleanupImport",
+      "name": "Cleanup storage 7367",
+      "file": "docs\\audits\\2026-11-24\\invoice-import-20261124-r1\\invoice-import-dev-20261124-r4\\54e158c9-9b47-4f8c-8932-e54000644655-attachment.txt"
+    },
+    {
+      "test": "cleanupImport",
+      "name": "Cleanup resource 7179",
+      "file": "docs\\audits\\2026-11-24\\invoice-import-20261124-r1\\invoice-import-dev-20261124-r4\\1b1d45da-85ed-4e1b-b106-d588d74c1aea-attachment.txt"
+    },
+    {
+      "test": "cleanupImport",
+      "name": "Cleanup resource 7180",
+      "file": "docs\\audits\\2026-11-24\\invoice-import-20261124-r1\\invoice-import-dev-20261124-r4\\b3562ec6-ec82-48b0-8d08-1366f0d6825a-attachment.txt"
+    },
+    {
+      "test": "cleanupImport",
+      "name": "Cleanup storage 7322",
+      "file": "docs\\audits\\2026-11-24\\invoice-import-20261124-r1\\invoice-import-dev-20261124-r4\\acd6fc43-4c16-446e-b5d2-31349da9ba6e-attachment.txt"
+    },
+    {
+      "test": "cleanupImport",
+      "name": "Cleanup storage 7323",
+      "file": "docs\\audits\\2026-11-24\\invoice-import-20261124-r1\\invoice-import-dev-20261124-r4\\1a549601-3f99-45e8-a437-cc3bf6bd3281-attachment.txt"
+    },
+    {
+      "test": "cleanupImport",
+      "name": "Cleanup storage 7324",
+      "file": "docs\\audits\\2026-11-24\\invoice-import-20261124-r1\\invoice-import-dev-20261124-r4\\ee6173c3-16eb-45f3-a316-86680c95de87-attachment.txt"
+    },
+    {
+      "test": "cleanupImport",
+      "name": "Cleanup resource 7183",
+      "file": "docs\\audits\\2026-11-24\\invoice-import-20261124-r1\\invoice-import-dev-20261124-r4\\d05dab37-a419-48fe-b5c8-68ef0a600605-attachment.txt"
+    },
+    {
+      "test": "cleanupImport",
+      "name": "Cleanup resource 7184",
+      "file": "docs\\audits\\2026-11-24\\invoice-import-20261124-r1\\invoice-import-dev-20261124-r4\\1c4e9d7e-933c-4193-a756-dd696f155b6e-attachment.txt"
+    },
+    {
+      "test": "cleanupImport",
+      "name": "Cleanup storage 7327",
+      "file": "docs\\audits\\2026-11-24\\invoice-import-20261124-r1\\invoice-import-dev-20261124-r4\\8ba62b3f-2da4-4de4-b3ad-039cf66bf54a-attachment.txt"
+    },
+    {
+      "test": "cleanupImport",
+      "name": "Cleanup storage 7328",
+      "file": "docs\\audits\\2026-11-24\\invoice-import-20261124-r1\\invoice-import-dev-20261124-r4\\58891094-d998-4ff4-ac70-02c44e828a5b-attachment.txt"
+    },
+    {
+      "test": "cleanupImport",
+      "name": "Cleanup storage 7329",
+      "file": "docs\\audits\\2026-11-24\\invoice-import-20261124-r1\\invoice-import-dev-20261124-r4\\1ea91986-8348-4f01-8668-e88c8d41e6f9-attachment.txt"
+    },
+    {
+      "test": "cleanupImport",
+      "name": "Cleanup resource 7171",
+      "file": "docs\\audits\\2026-11-24\\invoice-import-20261124-r1\\invoice-import-dev-20261124-r4\\5707151f-e901-4cc0-8a8b-1e7df241815a-attachment.txt"
+    },
+    {
+      "test": "cleanupImport",
+      "name": "Cleanup resource 7172",
+      "file": "docs\\audits\\2026-11-24\\invoice-import-20261124-r1\\invoice-import-dev-20261124-r4\\ae2add75-b9ec-45f2-9105-e3bb08669739-attachment.txt"
+    },
+    {
+      "test": "cleanupImport",
+      "name": "Cleanup storage 7311",
+      "file": "docs\\audits\\2026-11-24\\invoice-import-20261124-r1\\invoice-import-dev-20261124-r4\\d5fc79dc-6aa3-457d-830f-b4f2a064d30a-attachment.txt"
+    },
+    {
+      "test": "cleanupImport",
+      "name": "Cleanup storage 7312",
+      "file": "docs\\audits\\2026-11-24\\invoice-import-20261124-r1\\invoice-import-dev-20261124-r4\\8e0c0e1f-29f0-438f-84fe-d2639be7efd9-attachment.txt"
+    },
+    {
+      "test": "cleanupImport",
+      "name": "Cleanup storage 7313",
+      "file": "docs\\audits\\2026-11-24\\invoice-import-20261124-r1\\invoice-import-dev-20261124-r4\\3eed9a98-b923-4f67-bfa4-c150e4467e7e-attachment.txt"
+    },
+    {
+      "test": "cleanupImport",
+      "name": "Cleanup resource 7244",
+      "file": "docs\\audits\\2026-11-24\\invoice-import-20261124-r1\\invoice-import-dev-20261124-r4\\f7dd93b0-ffa6-4edc-bba7-09054b912ed5-attachment.txt"
+    },
+    {
+      "test": "cleanupImport",
+      "name": "Cleanup resource 7245",
+      "file": "docs\\audits\\2026-11-24\\invoice-import-20261124-r1\\invoice-import-dev-20261124-r4\\3499c4b2-54a0-4fcf-90e5-4ece9feeee57-attachment.txt"
+    },
+    {
+      "test": "cleanupImport",
+      "name": "Cleanup storage 7389",
+      "file": "docs\\audits\\2026-11-24\\invoice-import-20261124-r1\\invoice-import-dev-20261124-r4\\7c8e8b58-569c-4f31-87f3-ff1bb97f34f2-attachment.txt"
+    },
+    {
+      "test": "cleanupImport",
+      "name": "Cleanup storage 7390",
+      "file": "docs\\audits\\2026-11-24\\invoice-import-20261124-r1\\invoice-import-dev-20261124-r4\\f159035d-4506-494a-a803-c8e01630c70e-attachment.txt"
+    },
+    {
+      "test": "cleanupImport",
+      "name": "Cleanup storage 7391",
+      "file": "docs\\audits\\2026-11-24\\invoice-import-20261124-r1\\invoice-import-dev-20261124-r4\\5b9d5a69-e863-475b-a8f3-4ea1624205c3-attachment.txt"
+    },
+    {
+      "test": "cleanupImport",
+      "name": "Cleanup resource 7239",
+      "file": "docs\\audits\\2026-11-24\\invoice-import-20261124-r1\\invoice-import-dev-20261124-r4\\d9166847-4024-4d1a-b239-19c456464104-attachment.txt"
+    },
+    {
+      "test": "cleanupImport",
+      "name": "Cleanup resource 7240",
+      "file": "docs\\audits\\2026-11-24\\invoice-import-20261124-r1\\invoice-import-dev-20261124-r4\\fb66e605-be84-4fef-b00e-28293785e675-attachment.txt"
+    },
+    {
+      "test": "cleanupImport",
+      "name": "Cleanup storage 7384",
+      "file": "docs\\audits\\2026-11-24\\invoice-import-20261124-r1\\invoice-import-dev-20261124-r4\\0b5b1a2b-a75a-4aa0-94ce-c1d33ee234f5-attachment.txt"
+    },
+    {
+      "test": "cleanupImport",
+      "name": "Cleanup storage 7385",
+      "file": "docs\\audits\\2026-11-24\\invoice-import-20261124-r1\\invoice-import-dev-20261124-r4\\04901355-e2ef-4e3d-bce4-76eb1fc094db-attachment.txt"
+    },
+    {
+      "test": "cleanupImport",
+      "name": "Cleanup storage 7386",
+      "file": "docs\\audits\\2026-11-24\\invoice-import-20261124-r1\\invoice-import-dev-20261124-r4\\bb39d175-4834-421d-a3a7-95e234c39618-attachment.txt"
+    },
+    {
+      "test": "cleanupImport",
+      "name": "Cleanup resource 7223",
+      "file": "docs\\audits\\2026-11-24\\invoice-import-20261124-r1\\invoice-import-dev-20261124-r4\\f4b4a94b-d2e0-4351-a991-c3ac57437383-attachment.txt"
+    },
+    {
+      "test": "cleanupImport",
+      "name": "Cleanup resource 7224",
+      "file": "docs\\audits\\2026-11-24\\invoice-import-20261124-r1\\invoice-import-dev-20261124-r4\\588bc526-cda8-4e34-90ec-eab5b54ba5b8-attachment.txt"
+    },
+    {
+      "test": "cleanupImport",
+      "name": "Cleanup storage 7370",
+      "file": "docs\\audits\\2026-11-24\\invoice-import-20261124-r1\\invoice-import-dev-20261124-r4\\47f8aa65-c1ce-4b1b-8996-43d5abf6fd3d-attachment.txt"
+    },
+    {
+      "test": "cleanupImport",
+      "name": "Cleanup storage 7371",
+      "file": "docs\\audits\\2026-11-24\\invoice-import-20261124-r1\\invoice-import-dev-20261124-r4\\010cf0ed-5c95-4a4d-8e22-7c5d3bb180b1-attachment.txt"
+    },
+    {
+      "test": "cleanupImport",
+      "name": "Cleanup storage 7372",
+      "file": "docs\\audits\\2026-11-24\\invoice-import-20261124-r1\\invoice-import-dev-20261124-r4\\6656d11a-33f8-4f0b-ab0d-529d8cbb6ba9-attachment.txt"
+    },
+    {
+      "test": "cleanupImport",
+      "name": "Cleanup resource 7173",
+      "file": "docs\\audits\\2026-11-24\\invoice-import-20261124-r1\\invoice-import-dev-20261124-r4\\c7143476-ae50-4169-b829-8dc2b1badba8-attachment.txt"
+    },
+    {
+      "test": "cleanupImport",
+      "name": "Cleanup resource 7174",
+      "file": "docs\\audits\\2026-11-24\\invoice-import-20261124-r1\\invoice-import-dev-20261124-r4\\7c0ea022-a884-4c52-8a42-80d4f793dfb5-attachment.txt"
+    },
+    {
+      "test": "cleanupImport",
+      "name": "Cleanup storage 7314",
+      "file": "docs\\audits\\2026-11-24\\invoice-import-20261124-r1\\invoice-import-dev-20261124-r4\\0016b2d9-5241-4829-9a8b-2c0c46db6bb0-attachment.txt"
+    },
+    {
+      "test": "cleanupImport",
+      "name": "Cleanup storage 7315",
+      "file": "docs\\audits\\2026-11-24\\invoice-import-20261124-r1\\invoice-import-dev-20261124-r4\\011418a6-263c-488a-9793-be2c68fe691f-attachment.txt"
+    },
+    {
+      "test": "cleanupImport",
+      "name": "Cleanup storage 7316",
+      "file": "docs\\audits\\2026-11-24\\invoice-import-20261124-r1\\invoice-import-dev-20261124-r4\\29f28022-209c-408f-875d-1b5e96808c98-attachment.txt"
+    },
+    {
+      "test": "cleanupImport",
+      "name": "Cleanup resource 7213",
+      "file": "docs\\audits\\2026-11-24\\invoice-import-20261124-r1\\invoice-import-dev-20261124-r4\\fcd902e4-770c-43c4-a79b-7311e32b4f23-attachment.txt"
+    },
+    {
+      "test": "cleanupImport",
+      "name": "Cleanup resource 7214",
+      "file": "docs\\audits\\2026-11-24\\invoice-import-20261124-r1\\invoice-import-dev-20261124-r4\\8e27b248-b37c-4cb1-af3e-efdb27f2b330-attachment.txt"
+    },
+    {
+      "test": "cleanupImport",
+      "name": "Cleanup storage 7360",
+      "file": "docs\\audits\\2026-11-24\\invoice-import-20261124-r1\\invoice-import-dev-20261124-r4\\696b5400-11ab-4659-b306-2865025aae56-attachment.txt"
+    },
+    {
+      "test": "cleanupImport",
+      "name": "Cleanup storage 7361",
+      "file": "docs\\audits\\2026-11-24\\invoice-import-20261124-r1\\invoice-import-dev-20261124-r4\\3aa6f58d-bb34-4db7-ab70-622c2e46993b-attachment.txt"
+    },
+    {
+      "test": "cleanupImport",
+      "name": "Cleanup storage 7362",
+      "file": "docs\\audits\\2026-11-24\\invoice-import-20261124-r1\\invoice-import-dev-20261124-r4\\a031f9df-df4b-4ae9-b835-75efbf8d8492-attachment.txt"
+    },
+    {
+      "test": "cleanupImport",
+      "name": "Cleanup actor 6904177d-dafc-4700-9e52-d6a822c25f81",
+      "file": "docs\\audits\\2026-11-24\\invoice-import-20261124-r1\\invoice-import-dev-20261124-r4\\d6bc080b-9a27-4eea-a9d6-171851429997-attachment.txt"
+    },
+    {
+      "test": "cleanupImport",
+      "name": "Cleanup resource 7189",
+      "file": "docs\\audits\\2026-11-24\\invoice-import-20261124-r1\\invoice-import-dev-20261124-r4\\0b1f5eed-633c-49a5-9f1d-1191bff34510-attachment.txt"
+    },
+    {
+      "test": "cleanupImport",
+      "name": "Cleanup resource 7190",
+      "file": "docs\\audits\\2026-11-24\\invoice-import-20261124-r1\\invoice-import-dev-20261124-r4\\2aff673c-968b-4138-ab47-4554ffc58aba-attachment.txt"
+    },
+    {
+      "test": "cleanupImport",
+      "name": "Cleanup storage 7334",
+      "file": "docs\\audits\\2026-11-24\\invoice-import-20261124-r1\\invoice-import-dev-20261124-r4\\cf738b59-2725-4285-a99a-dded8900c8f8-attachment.txt"
+    },
+    {
+      "test": "cleanupImport",
+      "name": "Cleanup storage 7335",
+      "file": "docs\\audits\\2026-11-24\\invoice-import-20261124-r1\\invoice-import-dev-20261124-r4\\aaf8aa8c-5ce8-4ae8-a757-98ebb6c8502d-attachment.txt"
+    },
+    {
+      "test": "cleanupImport",
+      "name": "Cleanup storage 7336",
+      "file": "docs\\audits\\2026-11-24\\invoice-import-20261124-r1\\invoice-import-dev-20261124-r4\\d70e58fa-3fb8-40c5-9970-c432065379bc-attachment.txt"
+    },
+    {
+      "test": "cleanupImport",
+      "name": "Cleanup resource 7175",
+      "file": "docs\\audits\\2026-11-24\\invoice-import-20261124-r1\\invoice-import-dev-20261124-r4\\c52a8240-ec7b-4889-a0cf-efb33de7e1c7-attachment.txt"
+    },
+    {
+      "test": "cleanupImport",
+      "name": "Cleanup resource 7176",
+      "file": "docs\\audits\\2026-11-24\\invoice-import-20261124-r1\\invoice-import-dev-20261124-r4\\8262e60e-8219-4b12-82e7-4a66de67faf5-attachment.txt"
+    },
+    {
+      "test": "cleanupImport",
+      "name": "Cleanup storage 7317",
+      "file": "docs\\audits\\2026-11-24\\invoice-import-20261124-r1\\invoice-import-dev-20261124-r4\\eca471da-f9e4-4d7f-b53f-943c269dddd7-attachment.txt"
+    },
+    {
+      "test": "cleanupImport",
+      "name": "Cleanup storage 7318",
+      "file": "docs\\audits\\2026-11-24\\invoice-import-20261124-r1\\invoice-import-dev-20261124-r4\\fa8d66f8-b2e5-4de4-b7b2-2b231bdaf92e-attachment.txt"
+    },
+    {
+      "test": "cleanupImport",
+      "name": "Cleanup storage 7319",
+      "file": "docs\\audits\\2026-11-24\\invoice-import-20261124-r1\\invoice-import-dev-20261124-r4\\8cb04a58-dcba-490b-b6c2-6cc8f141bb65-attachment.txt"
+    },
+    {
+      "test": "cleanupImport",
+      "name": "Cleanup resource 7197",
+      "file": "docs\\audits\\2026-11-24\\invoice-import-20261124-r1\\invoice-import-dev-20261124-r4\\d8d2c80d-9c08-4679-af25-a2fa4085cd96-attachment.txt"
+    },
+    {
+      "test": "cleanupImport",
+      "name": "Cleanup resource 7198",
+      "file": "docs\\audits\\2026-11-24\\invoice-import-20261124-r1\\invoice-import-dev-20261124-r4\\ab88b26a-3af4-4341-925c-1244bb1d0405-attachment.txt"
+    },
+    {
+      "test": "cleanupImport",
+      "name": "Cleanup storage 7343",
+      "file": "docs\\audits\\2026-11-24\\invoice-import-20261124-r1\\invoice-import-dev-20261124-r4\\f4c27870-d5fe-41aa-b89c-bb745ea66935-attachment.txt"
+    },
+    {
+      "test": "cleanupImport",
+      "name": "Cleanup storage 7344",
+      "file": "docs\\audits\\2026-11-24\\invoice-import-20261124-r1\\invoice-import-dev-20261124-r4\\476d521c-b3f6-4e78-9143-2b18dade2bfa-attachment.txt"
+    },
+    {
+      "test": "cleanupImport",
+      "name": "Cleanup storage 7345",
+      "file": "docs\\audits\\2026-11-24\\invoice-import-20261124-r1\\invoice-import-dev-20261124-r4\\b4a3e74b-fa4f-4bc5-ad15-3c01163446fe-attachment.txt"
+    },
+    {
+      "test": "cleanupImport",
+      "name": "Cleanup resource 7231",
+      "file": "docs\\audits\\2026-11-24\\invoice-import-20261124-r1\\invoice-import-dev-20261124-r4\\22882250-a9bf-44ae-b970-cdc785f26801-attachment.txt"
+    },
+    {
+      "test": "cleanupImport",
+      "name": "Cleanup resource 7232",
+      "file": "docs\\audits\\2026-11-24\\invoice-import-20261124-r1\\invoice-import-dev-20261124-r4\\001139e6-2459-419c-8784-cbba1c123311-attachment.txt"
+    },
+    {
+      "test": "cleanupImport",
+      "name": "Cleanup storage 7377",
+      "file": "docs\\audits\\2026-11-24\\invoice-import-20261124-r1\\invoice-import-dev-20261124-r4\\a3485e1b-696c-46de-9b12-92b260996405-attachment.txt"
+    },
+    {
+      "test": "cleanupImport",
+      "name": "Cleanup storage 7378",
+      "file": "docs\\audits\\2026-11-24\\invoice-import-20261124-r1\\invoice-import-dev-20261124-r4\\4c050bda-8534-4d26-9917-0bd4ac53f513-attachment.txt"
+    },
+    {
+      "test": "cleanupImport",
+      "name": "Cleanup storage 7379",
+      "file": "docs\\audits\\2026-11-24\\invoice-import-20261124-r1\\invoice-import-dev-20261124-r4\\29d6a40a-a58f-43f4-bd46-21eec3a56c8f-attachment.txt"
+    }
+  ]
+}

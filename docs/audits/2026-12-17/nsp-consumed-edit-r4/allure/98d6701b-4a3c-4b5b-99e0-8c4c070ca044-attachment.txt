@@ -1,0 +1,50 @@
+Request method:	PUT
+Request URI:	https://dev.cukerochka.sbs/server/api/v1/storages/18103/inventory
+Proxy:			<none>
+Request params:	<none>
+Query params:	<none>
+Form params:	<none>
+Path params:	<none>
+Headers:		Accept=application/json, application/javascript, text/javascript, text/json
+				Content-Type=application/json
+Cookies: <redacted>
+Multiparts:		<none>
+Body:
+{
+    "resources": [
+        {
+            "resourceId": 18610,
+            "amount": 0.0,
+            "batchUuid": null,
+            "version": 2,
+            "batches": [
+                
+            ]
+        },
+        {
+            "resourceId": 18608,
+            "amount": 0,
+            "batchUuid": null,
+            "version": 2,
+            "removed": true,
+            "batches": [
+                
+            ]
+        },
+        {
+            "resourceId": 18609,
+            "amount": 0.0,
+            "batchUuid": null,
+            "version": 2,
+            "batches": [
+                
+            ]
+        }
+    ],
+    "comment": null,
+    "knownResourceIds": [
+        18610,
+        18608,
+        18609
+    ]
+}

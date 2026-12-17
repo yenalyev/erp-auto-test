@@ -1,0 +1,16 @@
+HTTP/1.1 200 OK
+Cache-Control=no-cache, no-store, max-age=0, must-revalidate
+Content-Length=890
+Content-Type=application/json
+Date=Thu, 17 Dec 2026 08:30:44 GMT
+Expires=0
+Pragma=no-cache
+Strict-Transport-Security=max-age=31536000 ; includeSubDomains
+Vary=Origin
+Vary=Access-Control-Request-Method
+Vary=Access-Control-Request-Headers
+X-Content-Type-Options=nosniff
+X-Frame-Options=DENY
+X-Xss-Protection=0
+
+{"content":[{"amount":2.00000,"batches":[{"id":"dfec41f0-bb5e-4eea-bd40-b1a0a565e768","name":"AT-d22e404f"}],"date":"2026-12-17","disassembledFrom":[],"hasInvoice":true,"ingredients":[{"groupedFrom":[],"name":"RVW-INV-RAW_1797496216845_T3","parts":[],"resourceId":18565,"sharedWith":[],"totallyUsage":4.00000,"unit":"шт","usage":2}],"invoiceNumber":"179931","isProduct":true,"itemAmount":2.00000,"product":{"id":18566,"name":"RVW-INV-PRODUCT_1797496217244_T3"},"recipient":{"id":17994,"name":"rvw-invoice-recipient-loc_1797496215472_T3"},"relocationId":33607,"sender":{"id":17993,"name":"rvw-invoice-production-loc_1797496215104_T3"},"state":"CREATED","unit":"шт"}],"page":{"number":0,"size":100,"totalElements":1,"totalPages":1},"sums":[{"amount":4.00000,"groupedFrom":[],"parts":[],"resourceId":18565,"resourceName":"RVW-INV-RAW_1797496216845_T3","sharedWith":[],"shortName":"шт"}]}

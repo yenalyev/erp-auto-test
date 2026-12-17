@@ -1,0 +1,638 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testng-results ignored="0" total="14" passed="10" failed="4" skipped="0">
+  <reporter-output>
+  </reporter-output>
+  <suite started-at="2026-10-22T10:30:08 EEST" name="Equipment Model Archive" finished-at="2026-10-22T10:32:03 EEST" duration-ms="114663">
+    <groups>
+    </groups>
+    <test started-at="2026-10-22T10:30:08 EEST" name="Archive model API and UI" finished-at="2026-10-22T10:32:03 EEST" duration-ms="114663">
+      <class name="com.erp.tests.functional.equipment.EquipmentModelArchiveApiTest">
+        <test-method is-config="true" signature="globalSetup()[pri:0, instance:com.erp.tests.functional.equipment.EquipmentModelArchiveApiTest@61cda923]" started-at="2026-10-22T10:29:59 EEST" name="globalSetup" finished-at="2026-10-22T10:30:08 EEST" duration-ms="8868" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- globalSetup -->
+        <test-method is-config="true" signature="baseTestClassSetup()[pri:0, instance:com.erp.tests.functional.equipment.EquipmentModelArchiveApiTest@61cda923]" started-at="2026-10-22T10:30:08 EEST" name="baseTestClassSetup" finished-at="2026-10-22T10:30:08 EEST" duration-ms="21" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- baseTestClassSetup -->
+        <test-method is-config="true" signature="setupFunctionalContext()[pri:0, instance:com.erp.tests.functional.equipment.EquipmentModelArchiveApiTest@61cda923]" started-at="2026-10-22T10:30:08 EEST" name="setupFunctionalContext" finished-at="2026-10-22T10:30:08 EEST" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- setupFunctionalContext -->
+        <test-method is-config="true" signature="prepareArchive()[pri:0, instance:com.erp.tests.functional.equipment.EquipmentModelArchiveApiTest@61cda923]" started-at="2026-10-22T10:30:08 EEST" name="prepareArchive" finished-at="2026-10-22T10:30:31 EEST" depends-on-methods="com.erp.tests.BaseTest.baseTestClassSetup" duration-ms="22622" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- prepareArchive -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.equipment.EquipmentModelArchiveApiTest@61cda923]" started-at="2026-10-22T10:30:31 EEST" name="testSetup" finished-at="2026-10-22T10:30:31 EEST" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="activeRelocationBlocksArchive()[pri:0, instance:com.erp.tests.functional.equipment.EquipmentModelArchiveApiTest@61cda923]" started-at="2026-10-22T10:30:31 EEST" name="activeRelocationBlocksArchive" finished-at="2026-10-22T10:30:39 EEST" duration-ms="8138" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- activeRelocationBlocksArchive -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.equipment.EquipmentModelArchiveApiTest@61cda923]" started-at="2026-10-22T10:30:39 EEST" name="testTeardown" finished-at="2026-10-22T10:30:39 EEST" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.equipment.EquipmentModelArchiveApiTest@61cda923]" started-at="2026-10-22T10:30:39 EEST" name="testSetup" finished-at="2026-10-22T10:30:39 EEST" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="archivesRetiredModelAndPreservesHistory()[pri:0, instance:com.erp.tests.functional.equipment.EquipmentModelArchiveApiTest@61cda923]" started-at="2026-10-22T10:30:39 EEST" name="archivesRetiredModelAndPreservesHistory" finished-at="2026-10-22T10:30:43 EEST" duration-ms="3938" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- archivesRetiredModelAndPreservesHistory -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.equipment.EquipmentModelArchiveApiTest@61cda923]" started-at="2026-10-22T10:30:43 EEST" name="testTeardown" finished-at="2026-10-22T10:30:43 EEST" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.equipment.EquipmentModelArchiveApiTest@61cda923]" started-at="2026-10-22T10:30:43 EEST" name="testSetup" finished-at="2026-10-22T10:30:43 EEST" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="clearingLastBlockerAllowsArchiveAndRepeatIsRejected()[pri:0, instance:com.erp.tests.functional.equipment.EquipmentModelArchiveApiTest@61cda923]" started-at="2026-10-22T10:30:43 EEST" name="clearingLastBlockerAllowsArchiveAndRepeatIsRejected" finished-at="2026-10-22T10:30:49 EEST" duration-ms="5689" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- clearingLastBlockerAllowsArchiveAndRepeatIsRejected -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.equipment.EquipmentModelArchiveApiTest@61cda923]" started-at="2026-10-22T10:30:49 EEST" name="testTeardown" finished-at="2026-10-22T10:30:49 EEST" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.equipment.EquipmentModelArchiveApiTest@61cda923]" started-at="2026-10-22T10:30:49 EEST" name="testSetup" finished-at="2026-10-22T10:30:49 EEST" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="filtersStatusWithNameCategoryAndPagination()[pri:0, instance:com.erp.tests.functional.equipment.EquipmentModelArchiveApiTest@61cda923]" started-at="2026-10-22T10:30:49 EEST" name="filtersStatusWithNameCategoryAndPagination" finished-at="2026-10-22T10:30:55 EEST" duration-ms="6491" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- filtersStatusWithNameCategoryAndPagination -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.equipment.EquipmentModelArchiveApiTest@61cda923]" started-at="2026-10-22T10:30:55 EEST" name="testTeardown" finished-at="2026-10-22T10:30:55 EEST" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.equipment.EquipmentModelArchiveApiTest@61cda923]" started-at="2026-10-22T10:30:55 EEST" name="testSetup" finished-at="2026-10-22T10:30:55 EEST" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="nonRetiredStockBlocksArchive(com.erp.enums.EquipmentStatus)[pri:0, instance:com.erp.tests.functional.equipment.EquipmentModelArchiveApiTest@61cda923]" started-at="2026-10-22T10:30:55 EEST" name="nonRetiredStockBlocksArchive" data-provider="stockStatuses" finished-at="2026-10-22T10:30:59 EEST" duration-ms="3425" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[AVAILABLE]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- nonRetiredStockBlocksArchive -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.equipment.EquipmentModelArchiveApiTest@61cda923]" started-at="2026-10-22T10:30:59 EEST" name="testTeardown" finished-at="2026-10-22T10:30:59 EEST" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.equipment.EquipmentModelArchiveApiTest@61cda923]" started-at="2026-10-22T10:30:59 EEST" name="testSetup" finished-at="2026-10-22T10:30:59 EEST" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="nonRetiredStockBlocksArchive(com.erp.enums.EquipmentStatus)[pri:0, instance:com.erp.tests.functional.equipment.EquipmentModelArchiveApiTest@61cda923]" started-at="2026-10-22T10:30:59 EEST" name="nonRetiredStockBlocksArchive" data-provider="stockStatuses" finished-at="2026-10-22T10:31:02 EEST" duration-ms="3803" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[IN_REPAIR]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- nonRetiredStockBlocksArchive -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.equipment.EquipmentModelArchiveApiTest@61cda923]" started-at="2026-10-22T10:31:02 EEST" name="testTeardown" finished-at="2026-10-22T10:31:02 EEST" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method signature="suggestionsExcludeArchivedModels()[pri:0, instance:com.erp.tests.functional.equipment.EquipmentModelArchiveApiTest@61cda923]" started-at="2026-10-22T10:31:02 EEST" name="suggestionsExcludeArchivedModels" finished-at="2026-10-22T10:31:07 EEST" duration-ms="4262" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- suggestionsExcludeArchivedModels -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.equipment.EquipmentModelArchiveApiTest@61cda923]" started-at="2026-10-22T10:31:02 EEST" name="testSetup" finished-at="2026-10-22T10:31:02 EEST" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.equipment.EquipmentModelArchiveApiTest@61cda923]" started-at="2026-10-22T10:31:07 EEST" name="testTeardown" finished-at="2026-10-22T10:31:07 EEST" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="cleanupArchive()[pri:0, instance:com.erp.tests.functional.equipment.EquipmentModelArchiveApiTest@61cda923]" started-at="2026-10-22T10:31:07 EEST" name="cleanupArchive" finished-at="2026-10-22T10:31:29 EEST" duration-ms="22334" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupArchive -->
+        <test-method is-config="true" signature="classTeardown()[pri:0, instance:com.erp.tests.functional.equipment.EquipmentModelArchiveApiTest@61cda923]" started-at="2026-10-22T10:31:29 EEST" name="classTeardown" finished-at="2026-10-22T10:31:29 EEST" duration-ms="7" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- classTeardown -->
+        <test-method is-config="true" signature="globalTeardown()[pri:0, instance:com.erp.tests.functional.equipment.EquipmentModelArchiveApiTest@61cda923]" started-at="2026-10-22T10:32:03 EEST" name="globalTeardown" finished-at="2026-10-22T10:32:03 EEST" duration-ms="391" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- globalTeardown -->
+      </class> <!-- com.erp.tests.functional.equipment.EquipmentModelArchiveApiTest -->
+      <class name="com.erp.tests.ui.EquipmentModelArchiveUiTest">
+        <test-method is-config="true" signature="baseTestClassSetup()[pri:0, instance:com.erp.tests.ui.EquipmentModelArchiveUiTest@6f25bf88]" started-at="2026-10-22T10:31:29 EEST" name="baseTestClassSetup" finished-at="2026-10-22T10:31:29 EEST" duration-ms="11" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- baseTestClassSetup -->
+        <test-method is-config="true" signature="prepareArchive()[pri:0, instance:com.erp.tests.ui.EquipmentModelArchiveUiTest@6f25bf88]" started-at="2026-10-22T10:31:29 EEST" name="prepareArchive" finished-at="2026-10-22T10:31:33 EEST" depends-on-methods="com.erp.tests.ui.BaseUITest.baseTestClassSetup" duration-ms="3540" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- prepareArchive -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.EquipmentModelArchiveUiTest@6f25bf88]" started-at="2026-10-22T10:31:33 EEST" name="testSetup" finished-at="2026-10-22T10:31:33 EEST" duration-ms="270" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="autocompleteExcludesArchivedModels()[pri:0, instance:com.erp.tests.ui.EquipmentModelArchiveUiTest@6f25bf88]" started-at="2026-10-22T10:31:33 EEST" name="autocompleteExcludesArchivedModels" finished-at="2026-10-22T10:31:40 EEST" duration-ms="6763" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- autocompleteExcludesArchivedModels -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.EquipmentModelArchiveUiTest@6f25bf88]" started-at="2026-10-22T10:31:40 EEST" name="uiTestTeardown" finished-at="2026-10-22T10:31:40 EEST" duration-ms="10" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.EquipmentModelArchiveUiTest@6f25bf88]" started-at="2026-10-22T10:31:40 EEST" name="testTeardown" finished-at="2026-10-22T10:31:40 EEST" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.EquipmentModelArchiveUiTest@6f25bf88]" started-at="2026-10-22T10:31:40 EEST" name="testSetup" finished-at="2026-10-22T10:31:40 EEST" duration-ms="190" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="cancelsArchiveWithoutMutation()[pri:0, instance:com.erp.tests.ui.EquipmentModelArchiveUiTest@6f25bf88]" started-at="2026-10-22T10:31:40 EEST" name="cancelsArchiveWithoutMutation" finished-at="2026-10-22T10:31:45 EEST" duration-ms="4485" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cancelsArchiveWithoutMutation -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.EquipmentModelArchiveUiTest@6f25bf88]" started-at="2026-10-22T10:31:45 EEST" name="uiTestTeardown" finished-at="2026-10-22T10:31:45 EEST" duration-ms="17" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.EquipmentModelArchiveUiTest@6f25bf88]" started-at="2026-10-22T10:31:45 EEST" name="testTeardown" finished-at="2026-10-22T10:31:45 EEST" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.EquipmentModelArchiveUiTest@6f25bf88]" started-at="2026-10-22T10:31:45 EEST" name="testSetup" finished-at="2026-10-22T10:31:45 EEST" duration-ms="236" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="confirmsArchiveAndPersistsIt()[pri:0, instance:com.erp.tests.ui.EquipmentModelArchiveUiTest@6f25bf88]" started-at="2026-10-22T10:31:45 EEST" name="confirmsArchiveAndPersistsIt" finished-at="2026-10-22T10:31:52 EEST" duration-ms="7126" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- confirmsArchiveAndPersistsIt -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.EquipmentModelArchiveUiTest@6f25bf88]" started-at="2026-10-22T10:31:52 EEST" name="uiTestTeardown" finished-at="2026-10-22T10:31:52 EEST" duration-ms="10" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.EquipmentModelArchiveUiTest@6f25bf88]" started-at="2026-10-22T10:31:52 EEST" name="testTeardown" finished-at="2026-10-22T10:31:52 EEST" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.EquipmentModelArchiveUiTest@6f25bf88]" started-at="2026-10-22T10:31:52 EEST" name="testSetup" finished-at="2026-10-22T10:31:53 EEST" duration-ms="186" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="defaultsToActiveModels()[pri:0, instance:com.erp.tests.ui.EquipmentModelArchiveUiTest@6f25bf88]" started-at="2026-10-22T10:31:53 EEST" name="defaultsToActiveModels" finished-at="2026-10-22T10:31:55 EEST" duration-ms="2617" status="FAIL">
+          <exception class="java.lang.RuntimeException">
+            <message>
+              <![CDATA[Fixture setup critical failure: Change equipment status (status=503, body=no available server, request=Request method: PUT Request URI: https://dev.cukerochka.sbs/server/api/v1/equipment/2291/status Proxy: <none> Request params: <none> Query params: <none> Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=application/json Cookies: <redacted> Multiparts: <none> Body: { "status": "RETIRED" })]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[java.lang.RuntimeException: Fixture setup critical failure: Change equipment status (status=503, body=no available server, request=Request method: PUT Request URI: https://dev.cukerochka.sbs/server/api/v1/equipment/2291/status Proxy: <none> Request params: <none> Query params: <none> Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=application/json Cookies: <redacted> Multiparts: <none> Body: { "status": "RETIRED" })
+at com.erp.fixtures.BaseFixture.validateSuccess(BaseFixture.java:353)
+at com.erp.fixtures.EquipmentFixture.changeEquipmentStatus(EquipmentFixture.java:315)
+at com.erp.fixtures.EquipmentModelArchiveFixture.retireOrChange(EquipmentModelArchiveFixture.java:55)
+at com.erp.fixtures.EquipmentModelArchiveFixture.create(EquipmentModelArchiveFixture.java:50)
+at com.erp.tests.ui.EquipmentModelArchiveUiTest.defaultsToActiveModels(EquipmentModelArchiveUiTest.java:34)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:686)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
+at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
+at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:992)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)
+at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)
+at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+at org.testng.TestRunner.privateRun(TestRunner.java:739)
+at org.testng.TestRunner.run(TestRunner.java:614)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+at org.testng.TestNG.runSuites(TestNG.java:1112)
+at org.testng.TestNG.run(TestNG.java:1079)
+at org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:308)
+at org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:71)
+at org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:113)
+at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+]]>
+            </full-stacktrace>
+          </exception> <!-- java.lang.RuntimeException -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- defaultsToActiveModels -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.EquipmentModelArchiveUiTest@6f25bf88]" started-at="2026-10-22T10:31:55 EEST" name="uiTestTeardown" finished-at="2026-10-22T10:31:55 EEST" duration-ms="11" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.EquipmentModelArchiveUiTest@6f25bf88]" started-at="2026-10-22T10:31:55 EEST" name="testTeardown" finished-at="2026-10-22T10:31:55 EEST" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.EquipmentModelArchiveUiTest@6f25bf88]" started-at="2026-10-22T10:31:55 EEST" name="testSetup" finished-at="2026-10-22T10:31:55 EEST" duration-ms="212" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="revalidatesStockAtConfirmation()[pri:0, instance:com.erp.tests.ui.EquipmentModelArchiveUiTest@6f25bf88]" started-at="2026-10-22T10:31:56 EEST" name="revalidatesStockAtConfirmation" finished-at="2026-10-22T10:31:56 EEST" duration-ms="281" status="FAIL">
+          <exception class="java.lang.RuntimeException">
+            <message>
+              <![CDATA[Fixture setup critical failure: Create equipment group (status=503, body=no available server, request=Request method: POST Request URI: https://dev.cukerochka.sbs/server/api/v1/equipment Proxy: <none> Request params: <none> Query params: <none> Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=multipart/form-data Cookies: <redacted> Multiparts: ------------ Content-Disposition: form-data; name = request; filename = file Content-Type: application/json { "storageId": 4840, "senderStorageId": 2151, "invoiceNumber": "INV-EQ-GRP-316013", "isPaidByCash": false, "paidAmount": null, "items": [ { "name": "eqarchive-59c7ee34 race", "inventoryNumber": "EA-4e44b403-8778-4e3f-80ab-7717ed6363e3", "serialNumber": "SN-EA-4e44b403-8778-4e3f-80ab-7717ed6363e3", "description": "erp-auto-test equipment group item", "categoryId": 39, "storageId": null, "senderStorageId": null, "invoiceNumber": null, "isPaidByCash": null, "paidAmount": null, "assigneeId": null, "parameters": { } } ] } Body: <none>)]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[java.lang.RuntimeException: Fixture setup critical failure: Create equipment group (status=503, body=no available server, request=Request method: POST Request URI: https://dev.cukerochka.sbs/server/api/v1/equipment Proxy: <none> Request params: <none> Query params: <none> Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=multipart/form-data Cookies: <redacted> Multiparts: ------------ Content-Disposition: form-data; name = request; filename = file Content-Type: application/json { "storageId": 4840, "senderStorageId": 2151, "invoiceNumber": "INV-EQ-GRP-316013", "isPaidByCash": false, "paidAmount": null, "items": [ { "name": "eqarchive-59c7ee34 race", "inventoryNumber": "EA-4e44b403-8778-4e3f-80ab-7717ed6363e3", "serialNumber": "SN-EA-4e44b403-8778-4e3f-80ab-7717ed6363e3", "description": "erp-auto-test equipment group item", "categoryId": 39, "storageId": null, "senderStorageId": null, "invoiceNumber": null, "isPaidByCash": null, "paidAmount": null, "assigneeId": null, "parameters": { } } ] } Body: <none>)
+at com.erp.fixtures.BaseFixture.validateSuccess(BaseFixture.java:353)
+at com.erp.fixtures.EquipmentFixture.createEquipmentGroup(EquipmentFixture.java:113)
+at com.erp.fixtures.EquipmentModelArchiveFixture.create(EquipmentModelArchiveFixture.java:43)
+at com.erp.tests.ui.EquipmentModelArchiveUiTest.revalidatesStockAtConfirmation(EquipmentModelArchiveUiTest.java:142)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:686)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
+at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
+at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:992)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)
+at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)
+at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+at org.testng.TestRunner.privateRun(TestRunner.java:739)
+at org.testng.TestRunner.run(TestRunner.java:614)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+at org.testng.TestNG.runSuites(TestNG.java:1112)
+at org.testng.TestNG.run(TestNG.java:1079)
+at org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:308)
+at org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:71)
+at org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:113)
+at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+]]>
+            </full-stacktrace>
+          </exception> <!-- java.lang.RuntimeException -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- revalidatesStockAtConfirmation -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.EquipmentModelArchiveUiTest@6f25bf88]" started-at="2026-10-22T10:31:56 EEST" name="uiTestTeardown" finished-at="2026-10-22T10:31:56 EEST" duration-ms="13" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.EquipmentModelArchiveUiTest@6f25bf88]" started-at="2026-10-22T10:31:56 EEST" name="testTeardown" finished-at="2026-10-22T10:31:56 EEST" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.EquipmentModelArchiveUiTest@6f25bf88]" started-at="2026-10-22T10:31:56 EEST" name="testSetup" finished-at="2026-10-22T10:31:56 EEST" duration-ms="213" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="stockAndTransitDisableArchive()[pri:0, instance:com.erp.tests.ui.EquipmentModelArchiveUiTest@6f25bf88]" started-at="2026-10-22T10:31:56 EEST" name="stockAndTransitDisableArchive" finished-at="2026-10-22T10:31:56 EEST" duration-ms="289" status="FAIL">
+          <exception class="java.lang.RuntimeException">
+            <message>
+              <![CDATA[Fixture setup critical failure: Create equipment group (status=503, body=no available server, request=Request method: POST Request URI: https://dev.cukerochka.sbs/server/api/v1/equipment Proxy: <none> Request params: <none> Query params: <none> Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=multipart/form-data Cookies: <redacted> Multiparts: ------------ Content-Disposition: form-data; name = request; filename = file Content-Type: application/json { "storageId": 4840, "senderStorageId": 2151, "invoiceNumber": "INV-EQ-GRP-316663", "isPaidByCash": false, "paidAmount": null, "items": [ { "name": "eqarchive-59c7ee34 disabled-stock", "inventoryNumber": "EA-a2e2ed3b-e3ba-45ec-9b86-9242b0d62676", "serialNumber": "SN-EA-a2e2ed3b-e3ba-45ec-9b86-9242b0d62676", "description": "erp-auto-test equipment group item", "categoryId": 39, "storageId": null, "senderStorageId": null, "invoiceNumber": null, "isPaidByCash": null, "paidAmount": null, "assigneeId": null, "parameters": { } } ] } Body: <none>)]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[java.lang.RuntimeException: Fixture setup critical failure: Create equipment group (status=503, body=no available server, request=Request method: POST Request URI: https://dev.cukerochka.sbs/server/api/v1/equipment Proxy: <none> Request params: <none> Query params: <none> Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=multipart/form-data Cookies: <redacted> Multiparts: ------------ Content-Disposition: form-data; name = request; filename = file Content-Type: application/json { "storageId": 4840, "senderStorageId": 2151, "invoiceNumber": "INV-EQ-GRP-316663", "isPaidByCash": false, "paidAmount": null, "items": [ { "name": "eqarchive-59c7ee34 disabled-stock", "inventoryNumber": "EA-a2e2ed3b-e3ba-45ec-9b86-9242b0d62676", "serialNumber": "SN-EA-a2e2ed3b-e3ba-45ec-9b86-9242b0d62676", "description": "erp-auto-test equipment group item", "categoryId": 39, "storageId": null, "senderStorageId": null, "invoiceNumber": null, "isPaidByCash": null, "paidAmount": null, "assigneeId": null, "parameters": { } } ] } Body: <none>)
+at com.erp.fixtures.BaseFixture.validateSuccess(BaseFixture.java:353)
+at com.erp.fixtures.EquipmentFixture.createEquipmentGroup(EquipmentFixture.java:113)
+at com.erp.fixtures.EquipmentModelArchiveFixture.create(EquipmentModelArchiveFixture.java:43)
+at com.erp.tests.ui.EquipmentModelArchiveUiTest.stockAndTransitDisableArchive(EquipmentModelArchiveUiTest.java:100)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:686)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
+at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
+at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:992)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)
+at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)
+at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+at org.testng.TestRunner.privateRun(TestRunner.java:739)
+at org.testng.TestRunner.run(TestRunner.java:614)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+at org.testng.TestNG.runSuites(TestNG.java:1112)
+at org.testng.TestNG.run(TestNG.java:1079)
+at org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:308)
+at org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:71)
+at org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:113)
+at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+]]>
+            </full-stacktrace>
+          </exception> <!-- java.lang.RuntimeException -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- stockAndTransitDisableArchive -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.EquipmentModelArchiveUiTest@6f25bf88]" started-at="2026-10-22T10:31:57 EEST" name="uiTestTeardown" finished-at="2026-10-22T10:31:57 EEST" duration-ms="11" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.EquipmentModelArchiveUiTest@6f25bf88]" started-at="2026-10-22T10:31:57 EEST" name="testTeardown" finished-at="2026-10-22T10:31:57 EEST" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.EquipmentModelArchiveUiTest@6f25bf88]" started-at="2026-10-22T10:31:57 EEST" name="testSetup" finished-at="2026-10-22T10:31:57 EEST" duration-ms="203" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="switchesStatusAndCombinesFilters()[pri:0, instance:com.erp.tests.ui.EquipmentModelArchiveUiTest@6f25bf88]" started-at="2026-10-22T10:31:57 EEST" name="switchesStatusAndCombinesFilters" finished-at="2026-10-22T10:31:57 EEST" duration-ms="278" status="FAIL">
+          <exception class="java.lang.RuntimeException">
+            <message>
+              <![CDATA[Fixture setup critical failure: Create equipment group (status=503, body=no available server, request=Request method: POST Request URI: https://dev.cukerochka.sbs/server/api/v1/equipment Proxy: <none> Request params: <none> Query params: <none> Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=multipart/form-data Cookies: <redacted> Multiparts: ------------ Content-Disposition: form-data; name = request; filename = file Content-Type: application/json { "storageId": 4840, "senderStorageId": 2151, "invoiceNumber": "INV-EQ-GRP-317294", "isPaidByCash": false, "paidAmount": null, "items": [ { "name": "eqarchive-59c7ee34 switch-active", "inventoryNumber": "EA-cbd9dbb1-99fd-4e39-93a5-7d783631c47f", "serialNumber": "SN-EA-cbd9dbb1-99fd-4e39-93a5-7d783631c47f", "description": "erp-auto-test equipment group item", "categoryId": 39, "storageId": null, "senderStorageId": null, "invoiceNumber": null, "isPaidByCash": null, "paidAmount": null, "assigneeId": null, "parameters": { } } ] } Body: <none>)]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[java.lang.RuntimeException: Fixture setup critical failure: Create equipment group (status=503, body=no available server, request=Request method: POST Request URI: https://dev.cukerochka.sbs/server/api/v1/equipment Proxy: <none> Request params: <none> Query params: <none> Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=multipart/form-data Cookies: <redacted> Multiparts: ------------ Content-Disposition: form-data; name = request; filename = file Content-Type: application/json { "storageId": 4840, "senderStorageId": 2151, "invoiceNumber": "INV-EQ-GRP-317294", "isPaidByCash": false, "paidAmount": null, "items": [ { "name": "eqarchive-59c7ee34 switch-active", "inventoryNumber": "EA-cbd9dbb1-99fd-4e39-93a5-7d783631c47f", "serialNumber": "SN-EA-cbd9dbb1-99fd-4e39-93a5-7d783631c47f", "description": "erp-auto-test equipment group item", "categoryId": 39, "storageId": null, "senderStorageId": null, "invoiceNumber": null, "isPaidByCash": null, "paidAmount": null, "assigneeId": null, "parameters": { } } ] } Body: <none>)
+at com.erp.fixtures.BaseFixture.validateSuccess(BaseFixture.java:353)
+at com.erp.fixtures.EquipmentFixture.createEquipmentGroup(EquipmentFixture.java:113)
+at com.erp.fixtures.EquipmentModelArchiveFixture.create(EquipmentModelArchiveFixture.java:43)
+at com.erp.tests.ui.EquipmentModelArchiveUiTest.switchesStatusAndCombinesFilters(EquipmentModelArchiveUiTest.java:48)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:686)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
+at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
+at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:992)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)
+at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)
+at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+at org.testng.TestRunner.privateRun(TestRunner.java:739)
+at org.testng.TestRunner.run(TestRunner.java:614)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+at org.testng.TestNG.runSuites(TestNG.java:1112)
+at org.testng.TestNG.run(TestNG.java:1079)
+at org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:308)
+at org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:71)
+at org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:113)
+at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+]]>
+            </full-stacktrace>
+          </exception> <!-- java.lang.RuntimeException -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- switchesStatusAndCombinesFilters -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.EquipmentModelArchiveUiTest@6f25bf88]" started-at="2026-10-22T10:31:57 EEST" name="uiTestTeardown" finished-at="2026-10-22T10:31:57 EEST" duration-ms="10" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.EquipmentModelArchiveUiTest@6f25bf88]" started-at="2026-10-22T10:31:57 EEST" name="testTeardown" finished-at="2026-10-22T10:31:57 EEST" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="cleanupArchive()[pri:0, instance:com.erp.tests.ui.EquipmentModelArchiveUiTest@6f25bf88]" started-at="2026-10-22T10:31:57 EEST" name="cleanupArchive" finished-at="2026-10-22T10:32:03 EEST" duration-ms="5429" status="FAIL">
+          <exception class="java.lang.AssertionError">
+            <message>
+              <![CDATA[Equipment archive cleanup failed; marker=eqarchive-59c7ee34]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[java.lang.AssertionError: Equipment archive cleanup failed; marker=eqarchive-59c7ee34
+at com.erp.fixtures.EquipmentModelArchiveFixture.cleanup(EquipmentModelArchiveFixture.java:129)
+at com.erp.tests.ui.EquipmentModelArchiveUiTest.cleanupArchive(EquipmentModelArchiveUiTest.java:28)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethodConsideringTimeout(MethodInvocationHelper.java:71)
+at org.testng.internal.invokers.ConfigInvoker.invokeConfigurationMethod(ConfigInvoker.java:400)
+at org.testng.internal.invokers.ConfigInvoker.invokeConfigurations(ConfigInvoker.java:333)
+at org.testng.internal.invokers.TestMethodWorker.invokeAfterClassConfigurations(TestMethodWorker.java:238)
+at org.testng.internal.invokers.TestMethodWorker.invokeAfterClassMethods(TestMethodWorker.java:223)
+at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:137)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+at org.testng.TestRunner.privateRun(TestRunner.java:739)
+at org.testng.TestRunner.run(TestRunner.java:614)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+at org.testng.TestNG.runSuites(TestNG.java:1112)
+at org.testng.TestNG.run(TestNG.java:1079)
+at org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:308)
+at org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:71)
+at org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:113)
+at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+Suppressed: org.opentest4j.AssertionFailedError: 
+expected: 200
+ but was: 503
+at com.erp.fixtures.EquipmentModelArchiveFixture.equipment(EquipmentModelArchiveFixture.java:95)
+at com.erp.fixtures.EquipmentModelArchiveFixture.lambda$cleanup$3(EquipmentModelArchiveFixture.java:105)
+at com.erp.fixtures.EquipmentModelArchiveFixture.attempt(EquipmentModelArchiveFixture.java:187)
+at com.erp.fixtures.EquipmentModelArchiveFixture.cleanup(EquipmentModelArchiveFixture.java:104)
+... 30 more
+Suppressed: org.opentest4j.AssertionFailedError: 
+expected: 200
+ but was: 503
+at com.erp.fixtures.EquipmentModelArchiveFixture.equipment(EquipmentModelArchiveFixture.java:95)
+at com.erp.fixtures.EquipmentModelArchiveFixture.lambda$cleanup$3(EquipmentModelArchiveFixture.java:105)
+at com.erp.fixtures.EquipmentModelArchiveFixture.attempt(EquipmentModelArchiveFixture.java:187)
+at com.erp.fixtures.EquipmentModelArchiveFixture.cleanup(EquipmentModelArchiveFixture.java:104)
+... 30 more
+Suppressed: org.opentest4j.AssertionFailedError: 
+expected: 200
+ but was: 503
+at com.erp.fixtures.EquipmentModelArchiveFixture.equipment(EquipmentModelArchiveFixture.java:95)
+at com.erp.fixtures.EquipmentModelArchiveFixture.lambda$cleanup$3(EquipmentModelArchiveFixture.java:105)
+at com.erp.fixtures.EquipmentModelArchiveFixture.attempt(EquipmentModelArchiveFixture.java:187)
+at com.erp.fixtures.EquipmentModelArchiveFixture.cleanup(EquipmentModelArchiveFixture.java:104)
+... 30 more
+Suppressed: org.opentest4j.AssertionFailedError: 
+expected: 200
+ but was: 503
+at com.erp.fixtures.EquipmentModelArchiveFixture.equipment(EquipmentModelArchiveFixture.java:95)
+at com.erp.fixtures.EquipmentModelArchiveFixture.lambda$cleanup$3(EquipmentModelArchiveFixture.java:105)
+at com.erp.fixtures.EquipmentModelArchiveFixture.attempt(EquipmentModelArchiveFixture.java:187)
+at com.erp.fixtures.EquipmentModelArchiveFixture.cleanup(EquipmentModelArchiveFixture.java:104)
+... 30 more
+Suppressed: org.opentest4j.AssertionFailedError: 
+expected: 200
+ but was: 503
+at com.erp.fixtures.EquipmentModelArchiveFixture.equipment(EquipmentModelArchiveFixture.java:95)
+at com.erp.fixtures.EquipmentModelArchiveFixture.lambda$cleanup$3(EquipmentModelArchiveFixture.java:105)
+at com.erp.fixtures.EquipmentModelArchiveFixture.attempt(EquipmentModelArchiveFixture.java:187)
+at com.erp.fixtures.EquipmentModelArchiveFixture.cleanup(EquipmentModelArchiveFixture.java:104)
+... 30 more
+Suppressed: org.opentest4j.AssertionFailedError: 
+expected: 200
+ but was: 503
+at com.erp.fixtures.EquipmentModelArchiveFixture.equipment(EquipmentModelArchiveFixture.java:95)
+at com.erp.fixtures.EquipmentModelArchiveFixture.lambda$cleanup$3(EquipmentModelArchiveFixture.java:105)
+at com.erp.fixtures.EquipmentModelArchiveFixture.attempt(EquipmentModelArchiveFixture.java:187)
+at com.erp.fixtures.EquipmentModelArchiveFixture.cleanup(EquipmentModelArchiveFixture.java:104)
+... 30 more
+Suppressed: java.lang.RuntimeException: Delete equipment relocation failed: 503 no available server
+
+at com.erp.fixtures.EquipmentFixture.deleteRelocation(EquipmentFixture.java:380)
+at com.erp.fixtures.EquipmentModelArchiveFixture.lambda$cleanup$4(EquipmentModelArchiveFixture.java:112)
+at com.erp.fixtures.EquipmentModelArchiveFixture.attempt(EquipmentModelArchiveFixture.java:187)
+at com.erp.fixtures.EquipmentModelArchiveFixture.cleanup(EquipmentModelArchiveFixture.java:112)
+... 30 more
+Suppressed: java.lang.RuntimeException: Delete equipment relocation failed: 503 no available server
+
+at com.erp.fixtures.EquipmentFixture.deleteRelocation(EquipmentFixture.java:380)
+at com.erp.fixtures.EquipmentModelArchiveFixture.lambda$cleanup$4(EquipmentModelArchiveFixture.java:112)
+at com.erp.fixtures.EquipmentModelArchiveFixture.attempt(EquipmentModelArchiveFixture.java:187)
+at com.erp.fixtures.EquipmentModelArchiveFixture.cleanup(EquipmentModelArchiveFixture.java:112)
+... 30 more
+Suppressed: java.lang.RuntimeException: Delete equipment relocation failed: 503 no available server
+
+at com.erp.fixtures.EquipmentFixture.deleteRelocation(EquipmentFixture.java:380)
+at com.erp.fixtures.EquipmentModelArchiveFixture.lambda$cleanup$4(EquipmentModelArchiveFixture.java:112)
+at com.erp.fixtures.EquipmentModelArchiveFixture.attempt(EquipmentModelArchiveFixture.java:187)
+at com.erp.fixtures.EquipmentModelArchiveFixture.cleanup(EquipmentModelArchiveFixture.java:112)
+... 30 more
+Suppressed: java.lang.RuntimeException: Delete equipment relocation failed: 503 no available server
+
+at com.erp.fixtures.EquipmentFixture.deleteRelocation(EquipmentFixture.java:380)
+at com.erp.fixtures.EquipmentModelArchiveFixture.lambda$cleanup$4(EquipmentModelArchiveFixture.java:112)
+at com.erp.fixtures.EquipmentModelArchiveFixture.attempt(EquipmentModelArchiveFixture.java:187)
+at com.erp.fixtures.EquipmentModelArchiveFixture.cleanup(EquipmentModelArchiveFixture.java:112)
+... 30 more
+Suppressed: java.lang.RuntimeException: Delete equipment relocation failed: 503 no available server
+
+at com.erp.fixtures.EquipmentFixture.deleteRelocation(EquipmentFixture.java:380)
+at com.erp.fixtures.EquipmentModelArchiveFixture.lambda$cleanup$4(EquipmentModelArchiveFixture.java:112)
+at com.erp.fixtures.EquipmentModelArchiveFixture.attempt(EquipmentModelArchiveFixture.java:187)
+at com.erp.fixtures.EquipmentModelArchiveFixture.cleanup(EquipmentModelArchiveFixture.java:112)
+... 30 more
+Suppressed: java.lang.RuntimeException: Delete equipment relocation failed: 503 no available server
+
+at com.erp.fixtures.EquipmentFixture.deleteRelocation(EquipmentFixture.java:380)
+at com.erp.fixtures.EquipmentModelArchiveFixture.lambda$cleanup$4(EquipmentModelArchiveFixture.java:112)
+at com.erp.fixtures.EquipmentModelArchiveFixture.attempt(EquipmentModelArchiveFixture.java:187)
+at com.erp.fixtures.EquipmentModelArchiveFixture.cleanup(EquipmentModelArchiveFixture.java:112)
+... 30 more
+Suppressed: org.opentest4j.AssertionFailedError: [Dictionary response: no available server
+] 
+expected: 200
+ but was: 503
+at com.erp.fixtures.EquipmentModelArchiveFixture.list(EquipmentModelArchiveFixture.java:76)
+at com.erp.fixtures.EquipmentModelArchiveFixture.model(EquipmentModelArchiveFixture.java:81)
+at com.erp.fixtures.EquipmentModelArchiveFixture.lambda$cleanup$5(EquipmentModelArchiveFixture.java:117)
+at com.erp.fixtures.EquipmentModelArchiveFixture.attempt(EquipmentModelArchiveFixture.java:187)
+at com.erp.fixtures.EquipmentModelArchiveFixture.cleanup(EquipmentModelArchiveFixture.java:116)
+... 30 more
+Suppressed: org.opentest4j.AssertionFailedError: [Dictionary response: no available server
+] 
+expected: 200
+ but was: 503
+at com.erp.fixtures.EquipmentModelArchiveFixture.list(EquipmentModelArchiveFixture.java:76)
+at com.erp.fixtures.EquipmentModelArchiveFixture.model(EquipmentModelArchiveFixture.java:81)
+at com.erp.fixtures.EquipmentModelArchiveFixture.lambda$cleanup$5(EquipmentModelArchiveFixture.java:117)
+at com.erp.fixtures.EquipmentModelArchiveFixture.attempt(EquipmentModelArchiveFixture.java:187)
+at com.erp.fixtures.EquipmentModelArchiveFixture.cleanup(EquipmentModelArchiveFixture.java:116)
+... 30 more
+Suppressed: org.opentest4j.AssertionFailedError: [Dictionary response: no available server
+] 
+expected: 200
+ but was: 503
+at com.erp.fixtures.EquipmentModelArchiveFixture.list(EquipmentModelArchiveFixture.java:76)
+at com.erp.fixtures.EquipmentModelArchiveFixture.model(EquipmentModelArchiveFixture.java:81)
+at com.erp.fixtures.EquipmentModelArchiveFixture.lambda$cleanup$5(EquipmentModelArchiveFixture.java:117)
+at com.erp.fixtures.EquipmentModelArchiveFixture.attempt(EquipmentModelArchiveFixture.java:187)
+at com.erp.fixtures.EquipmentModelArchiveFixture.cleanup(EquipmentModelArchiveFixture.java:116)
+... 30 more
+Suppressed: org.opentest4j.AssertionFailedError: [Dictionary response: no available server
+] 
+expected: 200
+ but was: 503
+at com.erp.fixtures.EquipmentModelArchiveFixture.list(EquipmentModelArchiveFixture.java:76)
+at com.erp.fixtures.EquipmentModelArchiveFixture.model(EquipmentModelArchiveFixture.java:81)
+at com.erp.fixtures.EquipmentModelArchiveFixture.lambda$cleanup$5(EquipmentModelArchiveFixture.java:117)
+at com.erp.fixtures.EquipmentModelArchiveFixture.attempt(EquipmentModelArchiveFixture.java:187)
+at com.erp.fixtures.EquipmentModelArchiveFixture.cleanup(EquipmentModelArchiveFixture.java:116)
+... 30 more
+Suppressed: org.opentest4j.AssertionFailedError: [Dictionary response: no available server
+] 
+expected: 200
+ but was: 503
+at com.erp.fixtures.EquipmentModelArchiveFixture.list(EquipmentModelArchiveFixture.java:76)
+at com.erp.fixtures.EquipmentModelArchiveFixture.model(EquipmentModelArchiveFixture.java:81)
+at com.erp.fixtures.EquipmentModelArchiveFixture.lambda$cleanup$5(EquipmentModelArchiveFixture.java:117)
+at com.erp.fixtures.EquipmentModelArchiveFixture.attempt(EquipmentModelArchiveFixture.java:187)
+at com.erp.fixtures.EquipmentModelArchiveFixture.cleanup(EquipmentModelArchiveFixture.java:116)
+... 30 more
+Suppressed: org.opentest4j.AssertionFailedError: [Dictionary response: no available server
+] 
+expected: 200
+ but was: 503
+at com.erp.fixtures.EquipmentModelArchiveFixture.list(EquipmentModelArchiveFixture.java:76)
+at com.erp.fixtures.EquipmentModelArchiveFixture.model(EquipmentModelArchiveFixture.java:81)
+at com.erp.fixtures.EquipmentModelArchiveFixture.lambda$cleanup$5(EquipmentModelArchiveFixture.java:117)
+at com.erp.fixtures.EquipmentModelArchiveFixture.attempt(EquipmentModelArchiveFixture.java:187)
+at com.erp.fixtures.EquipmentModelArchiveFixture.cleanup(EquipmentModelArchiveFixture.java:116)
+... 30 more
+Suppressed: java.lang.RuntimeException: Fixture setup critical failure: Delete owned category (status=503, body=no available server, request=Request method: DELETE Request URI: https://dev.cukerochka.sbs/server/api/v1/equipment-categories/39 Proxy: <none> Request params: <none> Query params: <none> Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=application/json Cookies: <redacted> Multiparts: <none> Body: <none>)
+at com.erp.fixtures.BaseFixture.validateSuccess(BaseFixture.java:353)
+at com.erp.fixtures.EquipmentModelArchiveFixture.lambda$cleanup$6(EquipmentModelArchiveFixture.java:121)
+at com.erp.fixtures.EquipmentModelArchiveFixture.attempt(EquipmentModelArchiveFixture.java:187)
+at com.erp.fixtures.EquipmentModelArchiveFixture.cleanup(EquipmentModelArchiveFixture.java:121)
+... 30 more
+]]>
+            </full-stacktrace>
+          </exception> <!-- java.lang.AssertionError -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupArchive -->
+        <test-method is-config="true" signature="classTeardown()[pri:0, instance:com.erp.tests.ui.EquipmentModelArchiveUiTest@6f25bf88]" started-at="2026-10-22T10:32:03 EEST" name="classTeardown" finished-at="2026-10-22T10:32:03 EEST" duration-ms="11" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- classTeardown -->
+      </class> <!-- com.erp.tests.ui.EquipmentModelArchiveUiTest -->
+    </test> <!-- Archive model API and UI -->
+  </suite> <!-- Equipment Model Archive -->
+</testng-results>

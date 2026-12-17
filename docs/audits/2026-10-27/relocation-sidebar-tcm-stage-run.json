@@ -1,0 +1,82 @@
+{
+  "import": {
+    "runId": 232,
+    "matched": 5,
+    "created": 5,
+    "updated": 0,
+    "skippedManual": 0,
+    "skippedOutOfScope": 0,
+    "unmatched": [],
+    "outOfScope": []
+  },
+  "run": {
+    "id": 232,
+    "name": "AUTO Локація сайдбара адміна у Від кого / Кому — dev — 27.10.2026",
+    "status": "COMPLETED",
+    "environment": "dev",
+    "version": null,
+    "assignee": "autotest",
+    "testPlanId": 51,
+    "testPlanName": "AUTO TP REQ-REL-SIDEBAR",
+    "startedAt": "2026-10-27T07:39:26.033674",
+    "completedAt": "2026-10-27T07:39:26.196769",
+    "createdAt": "2026-10-27T07:39:26.034691",
+    "items": [
+      {
+        "id": 21104,
+        "testId": "TC-REL-SIDEBAR-UI-001",
+        "title": "Початкове перенесення локації",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-REL-SIDEBAR-UI-001",
+        "executedAt": "2026-10-27T09:35:53"
+      },
+      {
+        "id": 21105,
+        "testId": "TC-REL-SIDEBAR-UI-002",
+        "title": "Перемикання A на B",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-REL-SIDEBAR-UI-002",
+        "executedAt": "2026-10-27T09:36:16"
+      },
+      {
+        "id": 21106,
+        "testId": "TC-REL-SIDEBAR-UI-003",
+        "title": "Повернення до всіх локацій",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-REL-SIDEBAR-UI-003",
+        "executedAt": "2026-10-27T09:35:02"
+      },
+      {
+        "id": 21107,
+        "testId": "TC-REL-SIDEBAR-UI-004",
+        "title": "Відкриття з усіма локаціями",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-REL-SIDEBAR-UI-004",
+        "executedAt": "2026-10-27T09:35:41"
+      },
+      {
+        "id": 21108,
+        "testId": "TC-REL-SIDEBAR-UI-005",
+        "title": "Ручний вибір і reload",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-REL-SIDEBAR-UI-005",
+        "executedAt": "2026-10-27T09:35:27"
+      }
+    ]
+  }
+}

@@ -31,6 +31,36 @@ public class IncidentFixture extends BaseFixture {
         return relocationFixture;
     }
 
+    @Step("API: надзвичайна подія на точці {storageId} на {amount}")
+    public int createStorageIncident(UserRole role, long storageId, long resourceId, int amount,
+                                     java.util.UUID batchUuid, String marker) {
+        var body = Map.of("storageId", storageId, "dateTime", java.time.Instant.now().toString(),
+                "description", marker, "resources", List.of(Map.of("resourceId", resourceId,
+                        "amount", amount, "batches", List.of(Map.of("batchUuid", batchUuid,
+                                "amount", amount, "isProduced", false)))));
+        var response = apiExecutor.execute(ApiEndpointDefinition.INCIDENT_STORAGE_CREATE, role, body);
+        validateSuccess(response, "Create storage incident");
+        var saved = storageIncidents(role, storageId).stream()
+                .filter(row -> marker.equals(row.get("description"))).toList();
+        org.assertj.core.api.Assertions.assertThat(saved).hasSize(1);
+        return ((Number) saved.getFirst().get("id")).intValue();
+    }
+
+    @Step("API: перечитати надзвичайні події точки {storageId}")
+    public List<Map<String, Object>> storageIncidents(UserRole role, long storageId) {
+        var response = apiExecutor.execute(ApiEndpointDefinition.INCIDENT_STORAGE_LIST, role, null, storageId);
+        validateSuccess(response, "List storage incidents");
+        return response.jsonPath().getList("$");
+    }
+
+    @Step("API: скасувати власну подію {incidentId} та перевірити видалення")
+    public void deleteStorageIncident(UserRole role, long storageId, int incidentId) {
+        validateSuccess(apiExecutor.execute(ApiEndpointDefinition.INCIDENT_STORAGE_DELETE,
+                role, null, incidentId), "Delete storage incident");
+        org.assertj.core.api.Assertions.assertThat(storageIncidents(role, storageId))
+                .noneMatch(row -> ((Number) row.get("id")).intValue() == incidentId);
+    }
+
     @Step("Prepare shared context for incident tests")
     public void prepareContext() {
         relocationFixture.prepareContext();

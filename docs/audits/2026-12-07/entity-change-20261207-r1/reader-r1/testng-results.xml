@@ -1,0 +1,299 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testng-results ignored="0" total="4" passed="2" failed="2" skipped="0">
+  <reporter-output>
+  </reporter-output>
+  <suite started-at="2026-12-07T11:18:04 EET" name="Entity change requests" finished-at="2026-12-07T11:20:38 EET" duration-ms="153973">
+    <groups>
+      <group name="entity-change-reader">
+        <method signature="EntityChangeRequestApiTest.resourceScopedReaderCannotDecide(com.erp.models.access.GrantScopeKind)[pri:0, instance:com.erp.tests.functional.change_request.EntityChangeRequestApiTest@22048bd6]" name="resourceScopedReaderCannotDecide" class="com.erp.tests.functional.change_request.EntityChangeRequestApiTest"/>
+        <method signature="EntityChangeRequestApiTest.techMapScopedReaderCannotDecide(com.erp.models.access.GrantScopeKind)[pri:0, instance:com.erp.tests.functional.change_request.EntityChangeRequestApiTest@22048bd6]" name="techMapScopedReaderCannotDecide" class="com.erp.tests.functional.change_request.EntityChangeRequestApiTest"/>
+      </group> <!-- entity-change-reader -->
+    </groups>
+    <test started-at="2026-12-07T11:18:04 EET" name="Resource and tech map request API" finished-at="2026-12-07T11:20:38 EET" duration-ms="153893">
+      <class name="com.erp.tests.functional.change_request.EntityChangeRequestApiTest">
+        <test-method is-config="true" signature="baseTestClassSetup()[pri:0, instance:com.erp.tests.functional.change_request.EntityChangeRequestApiTest@22048bd6]" started-at="2026-12-07T11:18:05 EET" name="baseTestClassSetup" finished-at="2026-12-07T11:18:05 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- baseTestClassSetup -->
+        <test-method is-config="true" signature="setupFunctionalContext()[pri:0, instance:com.erp.tests.functional.change_request.EntityChangeRequestApiTest@22048bd6]" started-at="2026-12-07T11:18:05 EET" name="setupFunctionalContext" finished-at="2026-12-07T11:18:05 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- setupFunctionalContext -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.change_request.EntityChangeRequestApiTest@22048bd6]" started-at="2026-12-07T11:18:05 EET" name="testSetup" finished-at="2026-12-07T11:18:05 EET" duration-ms="10" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method is-config="true" signature="arrange(java.lang.reflect.Method)[pri:0, instance:com.erp.tests.functional.change_request.EntityChangeRequestApiTest@22048bd6]" started-at="2026-12-07T11:18:05 EET" name="arrange" finished-at="2026-12-07T11:18:19 EET" duration-ms="14058" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[public void com.erp.tests.functional.change_request.EntityChangeRequestApiTest.resourceScopedReaderCannotDecide(com.erp.models.access.GrantScopeKind)]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- arrange -->
+        <test-method signature="resourceScopedReaderCannotDecide(com.erp.models.access.GrantScopeKind)[pri:0, instance:com.erp.tests.functional.change_request.EntityChangeRequestApiTest@22048bd6]" started-at="2026-12-07T11:18:19 EET" name="resourceScopedReaderCannotDecide" data-provider="readerScopes" finished-at="2026-12-07T11:18:42 EET" duration-ms="23320" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[LOCATION]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- resourceScopedReaderCannotDecide -->
+        <test-method is-config="true" signature="cleanup()[pri:0, instance:com.erp.tests.functional.change_request.EntityChangeRequestApiTest@22048bd6]" started-at="2026-12-07T11:18:42 EET" name="cleanup" finished-at="2026-12-07T11:18:54 EET" duration-ms="11433" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanup -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.change_request.EntityChangeRequestApiTest@22048bd6]" started-at="2026-12-07T11:18:54 EET" name="testTeardown" finished-at="2026-12-07T11:18:54 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.change_request.EntityChangeRequestApiTest@22048bd6]" started-at="2026-12-07T11:18:54 EET" name="testSetup" finished-at="2026-12-07T11:18:54 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method is-config="true" signature="arrange(java.lang.reflect.Method)[pri:0, instance:com.erp.tests.functional.change_request.EntityChangeRequestApiTest@22048bd6]" started-at="2026-12-07T11:18:54 EET" name="arrange" finished-at="2026-12-07T11:18:56 EET" duration-ms="2272" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[public void com.erp.tests.functional.change_request.EntityChangeRequestApiTest.resourceScopedReaderCannotDecide(com.erp.models.access.GrantScopeKind)]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- arrange -->
+        <test-method signature="resourceScopedReaderCannotDecide(com.erp.models.access.GrantScopeKind)[pri:0, instance:com.erp.tests.functional.change_request.EntityChangeRequestApiTest@22048bd6]" started-at="2026-12-07T11:18:56 EET" name="resourceScopedReaderCannotDecide" data-provider="readerScopes" finished-at="2026-12-07T11:19:14 EET" duration-ms="18288" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[SUBTREE]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- resourceScopedReaderCannotDecide -->
+        <test-method is-config="true" signature="cleanup()[pri:0, instance:com.erp.tests.functional.change_request.EntityChangeRequestApiTest@22048bd6]" started-at="2026-12-07T11:19:14 EET" name="cleanup" finished-at="2026-12-07T11:19:25 EET" duration-ms="11098" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanup -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.change_request.EntityChangeRequestApiTest@22048bd6]" started-at="2026-12-07T11:19:25 EET" name="testTeardown" finished-at="2026-12-07T11:19:25 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.change_request.EntityChangeRequestApiTest@22048bd6]" started-at="2026-12-07T11:19:25 EET" name="testSetup" finished-at="2026-12-07T11:19:25 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method is-config="true" signature="arrange(java.lang.reflect.Method)[pri:0, instance:com.erp.tests.functional.change_request.EntityChangeRequestApiTest@22048bd6]" started-at="2026-12-07T11:19:25 EET" name="arrange" finished-at="2026-12-07T11:19:29 EET" duration-ms="3823" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[public void com.erp.tests.functional.change_request.EntityChangeRequestApiTest.techMapScopedReaderCannotDecide(com.erp.models.access.GrantScopeKind)]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- arrange -->
+        <test-method signature="techMapScopedReaderCannotDecide(com.erp.models.access.GrantScopeKind)[pri:0, instance:com.erp.tests.functional.change_request.EntityChangeRequestApiTest@22048bd6]" started-at="2026-12-07T11:19:29 EET" name="techMapScopedReaderCannotDecide" data-provider="readerScopes" finished-at="2026-12-07T11:19:44 EET" duration-ms="15042" status="FAIL">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[LOCATION]]>
+              </value>
+            </param>
+          </params>
+          <exception class="org.opentest4j.AssertionFailedError">
+            <message>
+              <![CDATA[
+expected: 
+  {"applied"=null, "authorName"="Max dfdsfdsfs", "base"={"groups"=[], "input"=[{"adjustableAmount"=false, "amount"=10.0f, "resource"={"id"=17411, "name"="ecr-98792b4d-r0_1796635167226_T1", "unit"={"id"=1, "name"="штуки", "shortName"="шт"}}, "weightSpec"=null},
+      {"adjustableAmount"=false, "amount"=5.0f, "resource"={"id"=17412, "name"="ecr-98792b4d-r1_1796635167562_T1", "unit"={"id"=1, "name"="штуки", "shortName"="шт"}}, "weightSpec"=null}], "name"="ecr-98792b4d-source", "output"=[{"adjustableAmount"=false, "amount"=1.0f, "resource"={"id"=17413, "name"="ecr-98792b4d-r2_1796635167891_T1", "unit"={"id"=1, "name"="штуки", "shortName"="шт"}}, "weightSpec"=null}], "type"="PRODUCTION"}, "canDecide"=true, "changedSections"=["name"], "conflicts"=[], "createdAt"="2026-12-07T09:19:29.933635Z", "createdBy"="vector", "current"={"groups"=[], "input"=[{"adjustableAmount"=false, "amount"=10.0f, "resource"={"id"=17411, "name"="ecr-98792b4d-r0_1796635167226_T1", "unit"={"id"=1, "name"="штуки", "shortName"="шт"}}, "weightSpec"=null},
+      {"adjustableAmount"=false, "amount"=5.0f, "resource"={"id"=17412, "name"="ecr-98792b4d-r1_1796635167562_T1", "unit"={"id"=1, "name"="штуки", "shortName"="шт"}}, "weightSpec"=null}], "name"="ecr-98792b4d-source", "output"=[{"adjustableAmount"=false, "amount"=1.0f, "resource"={"id"=17413, "name"="ecr-98792b4d-r2_1796635167891_T1", "unit"={"id"=1, "name"="штуки", "shortName"="шт"}}, "weightSpec"=null}], "type"="PRODUCTION"}, "currentTechMapId"=6017, "currentVersion"=1, "decidedAt"=null, "decidedByName"=null, "decisionComment"=null, "groupId"="a7f251ca-86f9-4d77-9b25-3bfc93f6bca1", "hints"={"openRequests"=[], "similarTechMaps"=[]}, "id"=50, "linkedStorages"=[{"id"=15206, "name"="ecr-98792b4d-production-loc_1796635166311_T1"}], "liveGlobalPlans"=null, "proposed"={"groups"=[], "input"=[{"adjustableAmount"=false, "amount"=10.0f, "resource"={"id"=17411, "name"="ecr-98792b4d-r0_1796635167226_T1", "unit"={"id"=1, "name"="штуки", "shortName"="шт"}}, "weightSpec"=null},
+      {"adjustableAmount"=false, "amount"=5.0f, "resource"={"id"=17412, "name"="ecr-98792b4d-r1_1796635167562_T1", "unit"={"id"=1, "name"="штуки", "shortName"="шт"}}, "weightSpec"=null}], "name"="ecr-98792b4d-proposed", "output"=[{"adjustableAmount"=false, "amount"=1.0f, "resource"={"id"=17413, "name"="ecr-98792b4d-r2_1796635167891_T1", "unit"={"id"=1, "name"="штуки", "shortName"="шт"}}, "weightSpec"=null}], "type"="PRODUCTION"}, "reason"="ecr-98792b4d reason", "stale"=false, "status"="NEW", "storage"={"id"=15206, "name"="ecr-98792b4d-production-loc_1796635166311_T1"}, "structural"=false, "techMapId"=6017, "techMapName"="ecr-98792b4d-source", "techMapVersion"=1, "type"="UPDATE"}
+ but was: 
+  {"applied"=null, "authorName"="Max dfdsfdsfs", "base"={"groups"=[], "input"=[{"adjustableAmount"=false, "amount"=10.0f, "resource"={"id"=17411, "name"="ecr-98792b4d-r0_1796635167226_T1", "unit"={"id"=1, "name"="штуки", "shortName"="шт"}}, "weightSpec"=null},
+      {"adjustableAmount"=false, "amount"=5.0f, "resource"={"id"=17412, "name"="ecr-98792b4d-r1_1796635167562_T1", "unit"={"id"=1, "name"="штуки", "shortName"="шт"}}, "weightSpec"=null}], "name"="ecr-98792b4d-source", "output"=[{"adjustableAmount"=false, "amount"=1.0f, "resource"={"id"=17413, "name"="ecr-98792b4d-r2_1796635167891_T1", "unit"={"id"=1, "name"="штуки", "shortName"="шт"}}, "weightSpec"=null}], "type"="PRODUCTION"}, "canDecide"=false, "changedSections"=["name"], "conflicts"=[], "createdAt"="2026-12-07T09:19:29.933635Z", "createdBy"="vector", "current"={"groups"=[], "input"=[{"adjustableAmount"=false, "amount"=10.0f, "resource"={"id"=17411, "name"="ecr-98792b4d-r0_1796635167226_T1", "unit"={"id"=1, "name"="штуки", "shortName"="шт"}}, "weightSpec"=null},
+      {"adjustableAmount"=false, "amount"=5.0f, "resource"={"id"=17412, "name"="ecr-98792b4d-r1_1796635167562_T1", "unit"={"id"=1, "name"="штуки", "shortName"="шт"}}, "weightSpec"=null}], "name"="ecr-98792b4d-source", "output"=[{"adjustableAmount"=false, "amount"=1.0f, "resource"={"id"=17413, "name"="ecr-98792b4d-r2_1796635167891_T1", "unit"={"id"=1, "name"="штуки", "shortName"="шт"}}, "weightSpec"=null}], "type"="PRODUCTION"}, "currentTechMapId"=6017, "currentVersion"=1, "decidedAt"=null, "decidedByName"=null, "decisionComment"=null, "groupId"="a7f251ca-86f9-4d77-9b25-3bfc93f6bca1", "hints"={"openRequests"=[], "similarTechMaps"=[]}, "id"=50, "linkedStorages"=[{"id"=15206, "name"="ecr-98792b4d-production-loc_1796635166311_T1"}], "liveGlobalPlans"=null, "proposed"={"groups"=[], "input"=[{"adjustableAmount"=false, "amount"=10.0f, "resource"={"id"=17411, "name"="ecr-98792b4d-r0_1796635167226_T1", "unit"={"id"=1, "name"="штуки", "shortName"="шт"}}, "weightSpec"=null},
+      {"adjustableAmount"=false, "amount"=5.0f, "resource"={"id"=17412, "name"="ecr-98792b4d-r1_1796635167562_T1", "unit"={"id"=1, "name"="штуки", "shortName"="шт"}}, "weightSpec"=null}], "name"="ecr-98792b4d-proposed", "output"=[{"adjustableAmount"=false, "amount"=1.0f, "resource"={"id"=17413, "name"="ecr-98792b4d-r2_1796635167891_T1", "unit"={"id"=1, "name"="штуки", "shortName"="шт"}}, "weightSpec"=null}], "type"="PRODUCTION"}, "reason"="ecr-98792b4d reason", "stale"=false, "status"="NEW", "storage"={"id"=15206, "name"="ecr-98792b4d-production-loc_1796635166311_T1"}, "structural"=false, "techMapId"=6017, "techMapName"="ecr-98792b4d-source", "techMapVersion"=1, "type"="UPDATE"}]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[org.opentest4j.AssertionFailedError: 
+expected: 
+  {"applied"=null, "authorName"="Max dfdsfdsfs", "base"={"groups"=[], "input"=[{"adjustableAmount"=false, "amount"=10.0f, "resource"={"id"=17411, "name"="ecr-98792b4d-r0_1796635167226_T1", "unit"={"id"=1, "name"="штуки", "shortName"="шт"}}, "weightSpec"=null},
+      {"adjustableAmount"=false, "amount"=5.0f, "resource"={"id"=17412, "name"="ecr-98792b4d-r1_1796635167562_T1", "unit"={"id"=1, "name"="штуки", "shortName"="шт"}}, "weightSpec"=null}], "name"="ecr-98792b4d-source", "output"=[{"adjustableAmount"=false, "amount"=1.0f, "resource"={"id"=17413, "name"="ecr-98792b4d-r2_1796635167891_T1", "unit"={"id"=1, "name"="штуки", "shortName"="шт"}}, "weightSpec"=null}], "type"="PRODUCTION"}, "canDecide"=true, "changedSections"=["name"], "conflicts"=[], "createdAt"="2026-12-07T09:19:29.933635Z", "createdBy"="vector", "current"={"groups"=[], "input"=[{"adjustableAmount"=false, "amount"=10.0f, "resource"={"id"=17411, "name"="ecr-98792b4d-r0_1796635167226_T1", "unit"={"id"=1, "name"="штуки", "shortName"="шт"}}, "weightSpec"=null},
+      {"adjustableAmount"=false, "amount"=5.0f, "resource"={"id"=17412, "name"="ecr-98792b4d-r1_1796635167562_T1", "unit"={"id"=1, "name"="штуки", "shortName"="шт"}}, "weightSpec"=null}], "name"="ecr-98792b4d-source", "output"=[{"adjustableAmount"=false, "amount"=1.0f, "resource"={"id"=17413, "name"="ecr-98792b4d-r2_1796635167891_T1", "unit"={"id"=1, "name"="штуки", "shortName"="шт"}}, "weightSpec"=null}], "type"="PRODUCTION"}, "currentTechMapId"=6017, "currentVersion"=1, "decidedAt"=null, "decidedByName"=null, "decisionComment"=null, "groupId"="a7f251ca-86f9-4d77-9b25-3bfc93f6bca1", "hints"={"openRequests"=[], "similarTechMaps"=[]}, "id"=50, "linkedStorages"=[{"id"=15206, "name"="ecr-98792b4d-production-loc_1796635166311_T1"}], "liveGlobalPlans"=null, "proposed"={"groups"=[], "input"=[{"adjustableAmount"=false, "amount"=10.0f, "resource"={"id"=17411, "name"="ecr-98792b4d-r0_1796635167226_T1", "unit"={"id"=1, "name"="штуки", "shortName"="шт"}}, "weightSpec"=null},
+      {"adjustableAmount"=false, "amount"=5.0f, "resource"={"id"=17412, "name"="ecr-98792b4d-r1_1796635167562_T1", "unit"={"id"=1, "name"="штуки", "shortName"="шт"}}, "weightSpec"=null}], "name"="ecr-98792b4d-proposed", "output"=[{"adjustableAmount"=false, "amount"=1.0f, "resource"={"id"=17413, "name"="ecr-98792b4d-r2_1796635167891_T1", "unit"={"id"=1, "name"="штуки", "shortName"="шт"}}, "weightSpec"=null}], "type"="PRODUCTION"}, "reason"="ecr-98792b4d reason", "stale"=false, "status"="NEW", "storage"={"id"=15206, "name"="ecr-98792b4d-production-loc_1796635166311_T1"}, "structural"=false, "techMapId"=6017, "techMapName"="ecr-98792b4d-source", "techMapVersion"=1, "type"="UPDATE"}
+ but was: 
+  {"applied"=null, "authorName"="Max dfdsfdsfs", "base"={"groups"=[], "input"=[{"adjustableAmount"=false, "amount"=10.0f, "resource"={"id"=17411, "name"="ecr-98792b4d-r0_1796635167226_T1", "unit"={"id"=1, "name"="штуки", "shortName"="шт"}}, "weightSpec"=null},
+      {"adjustableAmount"=false, "amount"=5.0f, "resource"={"id"=17412, "name"="ecr-98792b4d-r1_1796635167562_T1", "unit"={"id"=1, "name"="штуки", "shortName"="шт"}}, "weightSpec"=null}], "name"="ecr-98792b4d-source", "output"=[{"adjustableAmount"=false, "amount"=1.0f, "resource"={"id"=17413, "name"="ecr-98792b4d-r2_1796635167891_T1", "unit"={"id"=1, "name"="штуки", "shortName"="шт"}}, "weightSpec"=null}], "type"="PRODUCTION"}, "canDecide"=false, "changedSections"=["name"], "conflicts"=[], "createdAt"="2026-12-07T09:19:29.933635Z", "createdBy"="vector", "current"={"groups"=[], "input"=[{"adjustableAmount"=false, "amount"=10.0f, "resource"={"id"=17411, "name"="ecr-98792b4d-r0_1796635167226_T1", "unit"={"id"=1, "name"="штуки", "shortName"="шт"}}, "weightSpec"=null},
+      {"adjustableAmount"=false, "amount"=5.0f, "resource"={"id"=17412, "name"="ecr-98792b4d-r1_1796635167562_T1", "unit"={"id"=1, "name"="штуки", "shortName"="шт"}}, "weightSpec"=null}], "name"="ecr-98792b4d-source", "output"=[{"adjustableAmount"=false, "amount"=1.0f, "resource"={"id"=17413, "name"="ecr-98792b4d-r2_1796635167891_T1", "unit"={"id"=1, "name"="штуки", "shortName"="шт"}}, "weightSpec"=null}], "type"="PRODUCTION"}, "currentTechMapId"=6017, "currentVersion"=1, "decidedAt"=null, "decidedByName"=null, "decisionComment"=null, "groupId"="a7f251ca-86f9-4d77-9b25-3bfc93f6bca1", "hints"={"openRequests"=[], "similarTechMaps"=[]}, "id"=50, "linkedStorages"=[{"id"=15206, "name"="ecr-98792b4d-production-loc_1796635166311_T1"}], "liveGlobalPlans"=null, "proposed"={"groups"=[], "input"=[{"adjustableAmount"=false, "amount"=10.0f, "resource"={"id"=17411, "name"="ecr-98792b4d-r0_1796635167226_T1", "unit"={"id"=1, "name"="штуки", "shortName"="шт"}}, "weightSpec"=null},
+      {"adjustableAmount"=false, "amount"=5.0f, "resource"={"id"=17412, "name"="ecr-98792b4d-r1_1796635167562_T1", "unit"={"id"=1, "name"="штуки", "shortName"="шт"}}, "weightSpec"=null}], "name"="ecr-98792b4d-proposed", "output"=[{"adjustableAmount"=false, "amount"=1.0f, "resource"={"id"=17413, "name"="ecr-98792b4d-r2_1796635167891_T1", "unit"={"id"=1, "name"="штуки", "shortName"="шт"}}, "weightSpec"=null}], "type"="PRODUCTION"}, "reason"="ecr-98792b4d reason", "stale"=false, "status"="NEW", "storage"={"id"=15206, "name"="ecr-98792b4d-production-loc_1796635166311_T1"}, "structural"=false, "techMapId"=6017, "techMapName"="ecr-98792b4d-source", "techMapVersion"=1, "type"="UPDATE"}
+at com.erp.tests.functional.change_request.EntityChangeRequestApiTest.scopedReaderCannotDecide(EntityChangeRequestApiTest.java:226)
+at com.erp.tests.functional.change_request.EntityChangeRequestApiTest.techMapScopedReaderCannotDecide(EntityChangeRequestApiTest.java:61)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:686)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
+at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
+at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:992)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)
+at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)
+at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+at org.testng.TestRunner.privateRun(TestRunner.java:739)
+at org.testng.TestRunner.run(TestRunner.java:614)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+at org.testng.TestNG.runSuites(TestNG.java:1112)
+at org.testng.TestNG.run(TestNG.java:1079)
+at org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:308)
+at org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:71)
+at org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:113)
+at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+]]>
+            </full-stacktrace>
+          </exception> <!-- org.opentest4j.AssertionFailedError -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- techMapScopedReaderCannotDecide -->
+        <test-method is-config="true" signature="cleanup()[pri:0, instance:com.erp.tests.functional.change_request.EntityChangeRequestApiTest@22048bd6]" started-at="2026-12-07T11:19:44 EET" name="cleanup" finished-at="2026-12-07T11:20:02 EET" duration-ms="17517" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanup -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.change_request.EntityChangeRequestApiTest@22048bd6]" started-at="2026-12-07T11:20:02 EET" name="testTeardown" finished-at="2026-12-07T11:20:02 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.change_request.EntityChangeRequestApiTest@22048bd6]" started-at="2026-12-07T11:20:02 EET" name="testSetup" finished-at="2026-12-07T11:20:02 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method is-config="true" signature="arrange(java.lang.reflect.Method)[pri:0, instance:com.erp.tests.functional.change_request.EntityChangeRequestApiTest@22048bd6]" started-at="2026-12-07T11:20:02 EET" name="arrange" finished-at="2026-12-07T11:20:05 EET" duration-ms="3539" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[public void com.erp.tests.functional.change_request.EntityChangeRequestApiTest.techMapScopedReaderCannotDecide(com.erp.models.access.GrantScopeKind)]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- arrange -->
+        <test-method signature="techMapScopedReaderCannotDecide(com.erp.models.access.GrantScopeKind)[pri:0, instance:com.erp.tests.functional.change_request.EntityChangeRequestApiTest@22048bd6]" started-at="2026-12-07T11:20:05 EET" name="techMapScopedReaderCannotDecide" data-provider="readerScopes" finished-at="2026-12-07T11:20:21 EET" duration-ms="16060" status="FAIL">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[SUBTREE]]>
+              </value>
+            </param>
+          </params>
+          <exception class="org.opentest4j.AssertionFailedError">
+            <message>
+              <![CDATA[
+expected: 
+  {"applied"=null, "authorName"="Max dfdsfdsfs", "base"={"groups"=[], "input"=[{"adjustableAmount"=false, "amount"=10.0f, "resource"={"id"=17420, "name"="ecr-61dfa7dd-r0_1796635203521_T1", "unit"={"id"=1, "name"="штуки", "shortName"="шт"}}, "weightSpec"=null},
+      {"adjustableAmount"=false, "amount"=5.0f, "resource"={"id"=17421, "name"="ecr-61dfa7dd-r1_1796635203790_T1", "unit"={"id"=1, "name"="штуки", "shortName"="шт"}}, "weightSpec"=null}], "name"="ecr-61dfa7dd-source", "output"=[{"adjustableAmount"=false, "amount"=1.0f, "resource"={"id"=17422, "name"="ecr-61dfa7dd-r2_1796635204056_T1", "unit"={"id"=1, "name"="штуки", "shortName"="шт"}}, "weightSpec"=null}], "type"="PRODUCTION"}, "canDecide"=true, "changedSections"=["name"], "conflicts"=[], "createdAt"="2026-12-07T09:20:06.178195Z", "createdBy"="vector", "current"={"groups"=[], "input"=[{"adjustableAmount"=false, "amount"=10.0f, "resource"={"id"=17420, "name"="ecr-61dfa7dd-r0_1796635203521_T1", "unit"={"id"=1, "name"="штуки", "shortName"="шт"}}, "weightSpec"=null},
+      {"adjustableAmount"=false, "amount"=5.0f, "resource"={"id"=17421, "name"="ecr-61dfa7dd-r1_1796635203790_T1", "unit"={"id"=1, "name"="штуки", "shortName"="шт"}}, "weightSpec"=null}], "name"="ecr-61dfa7dd-source", "output"=[{"adjustableAmount"=false, "amount"=1.0f, "resource"={"id"=17422, "name"="ecr-61dfa7dd-r2_1796635204056_T1", "unit"={"id"=1, "name"="штуки", "shortName"="шт"}}, "weightSpec"=null}], "type"="PRODUCTION"}, "currentTechMapId"=6023, "currentVersion"=1, "decidedAt"=null, "decidedByName"=null, "decisionComment"=null, "groupId"="79597e40-2695-4dfd-a3d4-d714d2dff322", "hints"={"openRequests"=[], "similarTechMaps"=[]}, "id"=53, "linkedStorages"=[{"id"=15212, "name"="ecr-61dfa7dd-production-loc_1796635202637_T1"}], "liveGlobalPlans"=null, "proposed"={"groups"=[], "input"=[{"adjustableAmount"=false, "amount"=10.0f, "resource"={"id"=17420, "name"="ecr-61dfa7dd-r0_1796635203521_T1", "unit"={"id"=1, "name"="штуки", "shortName"="шт"}}, "weightSpec"=null},
+      {"adjustableAmount"=false, "amount"=5.0f, "resource"={"id"=17421, "name"="ecr-61dfa7dd-r1_1796635203790_T1", "unit"={"id"=1, "name"="штуки", "shortName"="шт"}}, "weightSpec"=null}], "name"="ecr-61dfa7dd-proposed", "output"=[{"adjustableAmount"=false, "amount"=1.0f, "resource"={"id"=17422, "name"="ecr-61dfa7dd-r2_1796635204056_T1", "unit"={"id"=1, "name"="штуки", "shortName"="шт"}}, "weightSpec"=null}], "type"="PRODUCTION"}, "reason"="ecr-61dfa7dd reason", "stale"=false, "status"="NEW", "storage"={"id"=15212, "name"="ecr-61dfa7dd-production-loc_1796635202637_T1"}, "structural"=false, "techMapId"=6023, "techMapName"="ecr-61dfa7dd-source", "techMapVersion"=1, "type"="UPDATE"}
+ but was: 
+  {"applied"=null, "authorName"="Max dfdsfdsfs", "base"={"groups"=[], "input"=[{"adjustableAmount"=false, "amount"=10.0f, "resource"={"id"=17420, "name"="ecr-61dfa7dd-r0_1796635203521_T1", "unit"={"id"=1, "name"="штуки", "shortName"="шт"}}, "weightSpec"=null},
+      {"adjustableAmount"=false, "amount"=5.0f, "resource"={"id"=17421, "name"="ecr-61dfa7dd-r1_1796635203790_T1", "unit"={"id"=1, "name"="штуки", "shortName"="шт"}}, "weightSpec"=null}], "name"="ecr-61dfa7dd-source", "output"=[{"adjustableAmount"=false, "amount"=1.0f, "resource"={"id"=17422, "name"="ecr-61dfa7dd-r2_1796635204056_T1", "unit"={"id"=1, "name"="штуки", "shortName"="шт"}}, "weightSpec"=null}], "type"="PRODUCTION"}, "canDecide"=false, "changedSections"=["name"], "conflicts"=[], "createdAt"="2026-12-07T09:20:06.178195Z", "createdBy"="vector", "current"={"groups"=[], "input"=[{"adjustableAmount"=false, "amount"=10.0f, "resource"={"id"=17420, "name"="ecr-61dfa7dd-r0_1796635203521_T1", "unit"={"id"=1, "name"="штуки", "shortName"="шт"}}, "weightSpec"=null},
+      {"adjustableAmount"=false, "amount"=5.0f, "resource"={"id"=17421, "name"="ecr-61dfa7dd-r1_1796635203790_T1", "unit"={"id"=1, "name"="штуки", "shortName"="шт"}}, "weightSpec"=null}], "name"="ecr-61dfa7dd-source", "output"=[{"adjustableAmount"=false, "amount"=1.0f, "resource"={"id"=17422, "name"="ecr-61dfa7dd-r2_1796635204056_T1", "unit"={"id"=1, "name"="штуки", "shortName"="шт"}}, "weightSpec"=null}], "type"="PRODUCTION"}, "currentTechMapId"=6023, "currentVersion"=1, "decidedAt"=null, "decidedByName"=null, "decisionComment"=null, "groupId"="79597e40-2695-4dfd-a3d4-d714d2dff322", "hints"={"openRequests"=[], "similarTechMaps"=[]}, "id"=53, "linkedStorages"=[{"id"=15212, "name"="ecr-61dfa7dd-production-loc_1796635202637_T1"}], "liveGlobalPlans"=null, "proposed"={"groups"=[], "input"=[{"adjustableAmount"=false, "amount"=10.0f, "resource"={"id"=17420, "name"="ecr-61dfa7dd-r0_1796635203521_T1", "unit"={"id"=1, "name"="штуки", "shortName"="шт"}}, "weightSpec"=null},
+      {"adjustableAmount"=false, "amount"=5.0f, "resource"={"id"=17421, "name"="ecr-61dfa7dd-r1_1796635203790_T1", "unit"={"id"=1, "name"="штуки", "shortName"="шт"}}, "weightSpec"=null}], "name"="ecr-61dfa7dd-proposed", "output"=[{"adjustableAmount"=false, "amount"=1.0f, "resource"={"id"=17422, "name"="ecr-61dfa7dd-r2_1796635204056_T1", "unit"={"id"=1, "name"="штуки", "shortName"="шт"}}, "weightSpec"=null}], "type"="PRODUCTION"}, "reason"="ecr-61dfa7dd reason", "stale"=false, "status"="NEW", "storage"={"id"=15212, "name"="ecr-61dfa7dd-production-loc_1796635202637_T1"}, "structural"=false, "techMapId"=6023, "techMapName"="ecr-61dfa7dd-source", "techMapVersion"=1, "type"="UPDATE"}]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[org.opentest4j.AssertionFailedError: 
+expected: 
+  {"applied"=null, "authorName"="Max dfdsfdsfs", "base"={"groups"=[], "input"=[{"adjustableAmount"=false, "amount"=10.0f, "resource"={"id"=17420, "name"="ecr-61dfa7dd-r0_1796635203521_T1", "unit"={"id"=1, "name"="штуки", "shortName"="шт"}}, "weightSpec"=null},
+      {"adjustableAmount"=false, "amount"=5.0f, "resource"={"id"=17421, "name"="ecr-61dfa7dd-r1_1796635203790_T1", "unit"={"id"=1, "name"="штуки", "shortName"="шт"}}, "weightSpec"=null}], "name"="ecr-61dfa7dd-source", "output"=[{"adjustableAmount"=false, "amount"=1.0f, "resource"={"id"=17422, "name"="ecr-61dfa7dd-r2_1796635204056_T1", "unit"={"id"=1, "name"="штуки", "shortName"="шт"}}, "weightSpec"=null}], "type"="PRODUCTION"}, "canDecide"=true, "changedSections"=["name"], "conflicts"=[], "createdAt"="2026-12-07T09:20:06.178195Z", "createdBy"="vector", "current"={"groups"=[], "input"=[{"adjustableAmount"=false, "amount"=10.0f, "resource"={"id"=17420, "name"="ecr-61dfa7dd-r0_1796635203521_T1", "unit"={"id"=1, "name"="штуки", "shortName"="шт"}}, "weightSpec"=null},
+      {"adjustableAmount"=false, "amount"=5.0f, "resource"={"id"=17421, "name"="ecr-61dfa7dd-r1_1796635203790_T1", "unit"={"id"=1, "name"="штуки", "shortName"="шт"}}, "weightSpec"=null}], "name"="ecr-61dfa7dd-source", "output"=[{"adjustableAmount"=false, "amount"=1.0f, "resource"={"id"=17422, "name"="ecr-61dfa7dd-r2_1796635204056_T1", "unit"={"id"=1, "name"="штуки", "shortName"="шт"}}, "weightSpec"=null}], "type"="PRODUCTION"}, "currentTechMapId"=6023, "currentVersion"=1, "decidedAt"=null, "decidedByName"=null, "decisionComment"=null, "groupId"="79597e40-2695-4dfd-a3d4-d714d2dff322", "hints"={"openRequests"=[], "similarTechMaps"=[]}, "id"=53, "linkedStorages"=[{"id"=15212, "name"="ecr-61dfa7dd-production-loc_1796635202637_T1"}], "liveGlobalPlans"=null, "proposed"={"groups"=[], "input"=[{"adjustableAmount"=false, "amount"=10.0f, "resource"={"id"=17420, "name"="ecr-61dfa7dd-r0_1796635203521_T1", "unit"={"id"=1, "name"="штуки", "shortName"="шт"}}, "weightSpec"=null},
+      {"adjustableAmount"=false, "amount"=5.0f, "resource"={"id"=17421, "name"="ecr-61dfa7dd-r1_1796635203790_T1", "unit"={"id"=1, "name"="штуки", "shortName"="шт"}}, "weightSpec"=null}], "name"="ecr-61dfa7dd-proposed", "output"=[{"adjustableAmount"=false, "amount"=1.0f, "resource"={"id"=17422, "name"="ecr-61dfa7dd-r2_1796635204056_T1", "unit"={"id"=1, "name"="штуки", "shortName"="шт"}}, "weightSpec"=null}], "type"="PRODUCTION"}, "reason"="ecr-61dfa7dd reason", "stale"=false, "status"="NEW", "storage"={"id"=15212, "name"="ecr-61dfa7dd-production-loc_1796635202637_T1"}, "structural"=false, "techMapId"=6023, "techMapName"="ecr-61dfa7dd-source", "techMapVersion"=1, "type"="UPDATE"}
+ but was: 
+  {"applied"=null, "authorName"="Max dfdsfdsfs", "base"={"groups"=[], "input"=[{"adjustableAmount"=false, "amount"=10.0f, "resource"={"id"=17420, "name"="ecr-61dfa7dd-r0_1796635203521_T1", "unit"={"id"=1, "name"="штуки", "shortName"="шт"}}, "weightSpec"=null},
+      {"adjustableAmount"=false, "amount"=5.0f, "resource"={"id"=17421, "name"="ecr-61dfa7dd-r1_1796635203790_T1", "unit"={"id"=1, "name"="штуки", "shortName"="шт"}}, "weightSpec"=null}], "name"="ecr-61dfa7dd-source", "output"=[{"adjustableAmount"=false, "amount"=1.0f, "resource"={"id"=17422, "name"="ecr-61dfa7dd-r2_1796635204056_T1", "unit"={"id"=1, "name"="штуки", "shortName"="шт"}}, "weightSpec"=null}], "type"="PRODUCTION"}, "canDecide"=false, "changedSections"=["name"], "conflicts"=[], "createdAt"="2026-12-07T09:20:06.178195Z", "createdBy"="vector", "current"={"groups"=[], "input"=[{"adjustableAmount"=false, "amount"=10.0f, "resource"={"id"=17420, "name"="ecr-61dfa7dd-r0_1796635203521_T1", "unit"={"id"=1, "name"="штуки", "shortName"="шт"}}, "weightSpec"=null},
+      {"adjustableAmount"=false, "amount"=5.0f, "resource"={"id"=17421, "name"="ecr-61dfa7dd-r1_1796635203790_T1", "unit"={"id"=1, "name"="штуки", "shortName"="шт"}}, "weightSpec"=null}], "name"="ecr-61dfa7dd-source", "output"=[{"adjustableAmount"=false, "amount"=1.0f, "resource"={"id"=17422, "name"="ecr-61dfa7dd-r2_1796635204056_T1", "unit"={"id"=1, "name"="штуки", "shortName"="шт"}}, "weightSpec"=null}], "type"="PRODUCTION"}, "currentTechMapId"=6023, "currentVersion"=1, "decidedAt"=null, "decidedByName"=null, "decisionComment"=null, "groupId"="79597e40-2695-4dfd-a3d4-d714d2dff322", "hints"={"openRequests"=[], "similarTechMaps"=[]}, "id"=53, "linkedStorages"=[{"id"=15212, "name"="ecr-61dfa7dd-production-loc_1796635202637_T1"}], "liveGlobalPlans"=null, "proposed"={"groups"=[], "input"=[{"adjustableAmount"=false, "amount"=10.0f, "resource"={"id"=17420, "name"="ecr-61dfa7dd-r0_1796635203521_T1", "unit"={"id"=1, "name"="штуки", "shortName"="шт"}}, "weightSpec"=null},
+      {"adjustableAmount"=false, "amount"=5.0f, "resource"={"id"=17421, "name"="ecr-61dfa7dd-r1_1796635203790_T1", "unit"={"id"=1, "name"="штуки", "shortName"="шт"}}, "weightSpec"=null}], "name"="ecr-61dfa7dd-proposed", "output"=[{"adjustableAmount"=false, "amount"=1.0f, "resource"={"id"=17422, "name"="ecr-61dfa7dd-r2_1796635204056_T1", "unit"={"id"=1, "name"="штуки", "shortName"="шт"}}, "weightSpec"=null}], "type"="PRODUCTION"}, "reason"="ecr-61dfa7dd reason", "stale"=false, "status"="NEW", "storage"={"id"=15212, "name"="ecr-61dfa7dd-production-loc_1796635202637_T1"}, "structural"=false, "techMapId"=6023, "techMapName"="ecr-61dfa7dd-source", "techMapVersion"=1, "type"="UPDATE"}
+at com.erp.tests.functional.change_request.EntityChangeRequestApiTest.scopedReaderCannotDecide(EntityChangeRequestApiTest.java:226)
+at com.erp.tests.functional.change_request.EntityChangeRequestApiTest.techMapScopedReaderCannotDecide(EntityChangeRequestApiTest.java:61)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:686)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
+at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
+at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:992)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)
+at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)
+at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+at org.testng.TestRunner.privateRun(TestRunner.java:739)
+at org.testng.TestRunner.run(TestRunner.java:614)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+at org.testng.TestNG.runSuites(TestNG.java:1112)
+at org.testng.TestNG.run(TestNG.java:1079)
+at org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:308)
+at org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:71)
+at org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:113)
+at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+]]>
+            </full-stacktrace>
+          </exception> <!-- org.opentest4j.AssertionFailedError -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- techMapScopedReaderCannotDecide -->
+        <test-method is-config="true" signature="cleanup()[pri:0, instance:com.erp.tests.functional.change_request.EntityChangeRequestApiTest@22048bd6]" started-at="2026-12-07T11:20:21 EET" name="cleanup" finished-at="2026-12-07T11:20:38 EET" duration-ms="16966" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanup -->
+        <test-method is-config="true" signature="classTeardown()[pri:0, instance:com.erp.tests.functional.change_request.EntityChangeRequestApiTest@22048bd6]" started-at="2026-12-07T11:20:38 EET" name="classTeardown" finished-at="2026-12-07T11:20:38 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- classTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.change_request.EntityChangeRequestApiTest@22048bd6]" started-at="2026-12-07T11:20:38 EET" name="testTeardown" finished-at="2026-12-07T11:20:38 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+      </class> <!-- com.erp.tests.functional.change_request.EntityChangeRequestApiTest -->
+    </test> <!-- Resource and tech map request API -->
+    <test started-at="2026-12-07T11:20:38 EET" name="Request comparison and decisions UI" finished-at="2026-12-07T11:20:38 EET" duration-ms="0">
+      <class name="com.erp.tests.ui.EntityChangeRequestUiTest">
+        <test-method is-config="true" signature="globalSetup()[pri:0, instance:com.erp.tests.ui.EntityChangeRequestUiTest@44641d6c]" started-at="2026-12-07T11:17:58 EET" name="globalSetup" finished-at="2026-12-07T11:18:04 EET" duration-ms="6303" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- globalSetup -->
+        <test-method is-config="true" signature="globalTeardown()[pri:0, instance:com.erp.tests.ui.EntityChangeRequestUiTest@44641d6c]" started-at="2026-12-07T11:20:38 EET" name="globalTeardown" finished-at="2026-12-07T11:20:39 EET" duration-ms="194" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- globalTeardown -->
+      </class> <!-- com.erp.tests.ui.EntityChangeRequestUiTest -->
+    </test> <!-- Request comparison and decisions UI -->
+  </suite> <!-- Entity change requests -->
+</testng-results>

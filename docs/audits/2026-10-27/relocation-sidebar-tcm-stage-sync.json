@@ -1,0 +1,95 @@
+{
+  "baseUrl": "http://localhost:18100",
+  "feature": {
+    "created": false,
+    "updated": true
+  },
+  "acceptanceCriteria": {
+    "created": [],
+    "updated": [
+      "AC-01",
+      "AC-02",
+      "AC-03",
+      "AC-04",
+      "AC-05"
+    ]
+  },
+  "testCases": {
+    "created": [],
+    "updated": [
+      "TC-REL-SIDEBAR-UI-001",
+      "TC-REL-SIDEBAR-UI-002",
+      "TC-REL-SIDEBAR-UI-003",
+      "TC-REL-SIDEBAR-UI-004",
+      "TC-REL-SIDEBAR-UI-005"
+    ]
+  },
+  "verification": {
+    "featureId": "REQ-REL-SIDEBAR",
+    "parentFeatureId": "REQ-WMS-006",
+    "status": "ACTIVE",
+    "documentationLength": 5422,
+    "documentationSha256": "94012a1578328ab79b7e9e61e104d9fe3cc933528ae5c5fc3df2f55c79f6a17c",
+    "sourceDocumentationSha256": "94012a1578328ab79b7e9e61e104d9fe3cc933528ae5c5fc3df2f55c79f6a17c",
+    "requiredAcPresent": true,
+    "managedAcCount": 5,
+    "managedCaseCount": 5,
+    "automatedCaseCount": 5,
+    "manualCaseCount": 0,
+    "allCasesPresent": true,
+    "documentationMatchesSource": true,
+    "testCases": {
+      "TC-REL-SIDEBAR-UI-001": {
+        "featureId": "REQ-REL-SIDEBAR",
+        "acId": "AC-01",
+        "status": "ACTIVE",
+        "apiAutomationIds": [],
+        "uiAutomationIds": [
+          "TC-REL-SIDEBAR-UI-001"
+        ],
+        "stepCount": 3
+      },
+      "TC-REL-SIDEBAR-UI-002": {
+        "featureId": "REQ-REL-SIDEBAR",
+        "acId": "AC-02",
+        "status": "ACTIVE",
+        "apiAutomationIds": [],
+        "uiAutomationIds": [
+          "TC-REL-SIDEBAR-UI-002"
+        ],
+        "stepCount": 3
+      },
+      "TC-REL-SIDEBAR-UI-003": {
+        "featureId": "REQ-REL-SIDEBAR",
+        "acId": "AC-03",
+        "status": "ACTIVE",
+        "apiAutomationIds": [],
+        "uiAutomationIds": [
+          "TC-REL-SIDEBAR-UI-003"
+        ],
+        "stepCount": 3
+      },
+      "TC-REL-SIDEBAR-UI-004": {
+        "featureId": "REQ-REL-SIDEBAR",
+        "acId": "AC-04",
+        "status": "ACTIVE",
+        "apiAutomationIds": [],
+        "uiAutomationIds": [
+          "TC-REL-SIDEBAR-UI-004"
+        ],
+        "stepCount": 3
+      },
+      "TC-REL-SIDEBAR-UI-005": {
+        "featureId": "REQ-REL-SIDEBAR",
+        "acId": "AC-05",
+        "status": "ACTIVE",
+        "apiAutomationIds": [],
+        "uiAutomationIds": [
+          "TC-REL-SIDEBAR-UI-005"
+        ],
+        "stepCount": 4
+      }
+    }
+  },
+  "featureDbId": 176
+}

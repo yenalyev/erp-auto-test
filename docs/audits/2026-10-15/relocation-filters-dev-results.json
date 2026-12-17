@@ -1,0 +1,626 @@
+{
+  "source": "target\\relocation-filters-validated\\surefire-reports\\testng-results.xml",
+  "generatedAt": "2026-10-15T17:34:05.475676+03:00",
+  "counts": {
+    "PASS": 41,
+    "FAIL": 6
+  },
+  "configurationFailures": [],
+  "executions": [
+    {
+      "method": "categoryTrimsMixedCargo",
+      "status": "PASS",
+      "durationMs": 2131,
+      "startedAt": "2026-10-15T17:28:00 EEST",
+      "parameters": [
+        "active"
+      ],
+      "message": "",
+      "testId": "TC-REL-FLT-API-001"
+    },
+    {
+      "method": "categoryTrimsMixedCargo",
+      "status": "PASS",
+      "durationMs": 2078,
+      "startedAt": "2026-10-15T17:28:02 EEST",
+      "parameters": [
+        "sent"
+      ],
+      "message": "",
+      "testId": "TC-REL-FLT-API-001"
+    },
+    {
+      "method": "categoryTrimsMixedCargo",
+      "status": "PASS",
+      "durationMs": 1669,
+      "startedAt": "2026-10-15T17:28:04 EEST",
+      "parameters": [
+        "received"
+      ],
+      "message": "",
+      "testId": "TC-REL-FLT-API-001"
+    },
+    {
+      "method": "categoryTrimsMixedCargo",
+      "status": "PASS",
+      "durationMs": 1501,
+      "startedAt": "2026-10-15T17:28:06 EEST",
+      "parameters": [
+        "lost"
+      ],
+      "message": "",
+      "testId": "TC-REL-FLT-API-001"
+    },
+    {
+      "method": "equipmentTypeAndModelTrimMixedEquipment",
+      "status": "FAIL",
+      "durationMs": 2787,
+      "startedAt": "2026-10-15T17:28:07 EEST",
+      "parameters": [
+        "active"
+      ],
+      "message": "[Excel must include model rel-filter-4a394408-model-A; workbook=[[ID, Дата, Отримано, Від, До, Назва, Кількість, Одиниця виміру, Категорія, Партія, Тех карта, № накладної, Статус, Примітки]]] \nExpected size: 2 but was: 0 in:\n[]",
+      "testId": "TC-REL-FLT-API-005"
+    },
+    {
+      "method": "equipmentTypeAndModelTrimMixedEquipment",
+      "status": "FAIL",
+      "durationMs": 1501,
+      "startedAt": "2026-10-15T17:28:10 EEST",
+      "parameters": [
+        "sent"
+      ],
+      "message": "[Excel must include model rel-filter-4a394408-model-A; workbook=[[ID, Дата, Отримано, Від, До, Назва, Кількість, Одиниця виміру, Категорія, Партія, Тех карта, № накладної, Статус, Примітки]]] \nExpected size: 1 but was: 0 in:\n[]",
+      "testId": "TC-REL-FLT-API-005"
+    },
+    {
+      "method": "equipmentTypeAndModelTrimMixedEquipment",
+      "status": "FAIL",
+      "durationMs": 1458,
+      "startedAt": "2026-10-15T17:28:12 EEST",
+      "parameters": [
+        "received"
+      ],
+      "message": "[Excel must include model rel-filter-4a394408-model-A; workbook=[[ID, Дата, Отримано, Від, До, Назва, Кількість, Одиниця виміру, Категорія, Партія, Тех карта, № накладної, Статус, Примітки]]] \nExpected size: 1 but was: 0 in:\n[]",
+      "testId": "TC-REL-FLT-API-005"
+    },
+    {
+      "method": "equipmentTypeAndModelTrimMixedEquipment",
+      "status": "PASS",
+      "durationMs": 2355,
+      "startedAt": "2026-10-15T17:28:13 EEST",
+      "parameters": [
+        "lost"
+      ],
+      "message": "",
+      "testId": "TC-REL-FLT-API-005"
+    },
+    {
+      "method": "excelUsesFullFilteredItemSetAndEmptyResult",
+      "status": "PASS",
+      "durationMs": 1609,
+      "startedAt": "2026-10-15T17:28:16 EEST",
+      "parameters": [
+        "active"
+      ],
+      "message": "",
+      "testId": "TC-REL-FLT-API-006"
+    },
+    {
+      "method": "excelUsesFullFilteredItemSetAndEmptyResult",
+      "status": "PASS",
+      "durationMs": 1585,
+      "startedAt": "2026-10-15T17:28:17 EEST",
+      "parameters": [
+        "sent"
+      ],
+      "message": "",
+      "testId": "TC-REL-FLT-API-006"
+    },
+    {
+      "method": "excelUsesFullFilteredItemSetAndEmptyResult",
+      "status": "PASS",
+      "durationMs": 1648,
+      "startedAt": "2026-10-15T17:28:19 EEST",
+      "parameters": [
+        "received"
+      ],
+      "message": "",
+      "testId": "TC-REL-FLT-API-006"
+    },
+    {
+      "method": "excelUsesFullFilteredItemSetAndEmptyResult",
+      "status": "PASS",
+      "durationMs": 1782,
+      "startedAt": "2026-10-15T17:28:20 EEST",
+      "parameters": [
+        "lost"
+      ],
+      "message": "",
+      "testId": "TC-REL-FLT-API-006"
+    },
+    {
+      "method": "locationParentsAndBothDirectionsAreAnd",
+      "status": "PASS",
+      "durationMs": 1811,
+      "startedAt": "2026-10-15T17:28:22 EEST",
+      "parameters": [
+        "active"
+      ],
+      "message": "",
+      "testId": "TC-REL-FLT-API-003"
+    },
+    {
+      "method": "locationParentsAndBothDirectionsAreAnd",
+      "status": "PASS",
+      "durationMs": 1932,
+      "startedAt": "2026-10-15T17:28:24 EEST",
+      "parameters": [
+        "sent"
+      ],
+      "message": "",
+      "testId": "TC-REL-FLT-API-003"
+    },
+    {
+      "method": "locationParentsAndBothDirectionsAreAnd",
+      "status": "PASS",
+      "durationMs": 1904,
+      "startedAt": "2026-10-15T17:28:26 EEST",
+      "parameters": [
+        "received"
+      ],
+      "message": "",
+      "testId": "TC-REL-FLT-API-003"
+    },
+    {
+      "method": "locationParentsAndBothDirectionsAreAnd",
+      "status": "PASS",
+      "durationMs": 1739,
+      "startedAt": "2026-10-15T17:28:28 EEST",
+      "parameters": [
+        "lost"
+      ],
+      "message": "",
+      "testId": "TC-REL-FLT-API-003"
+    },
+    {
+      "method": "productsUseOrAndIntersectCategory",
+      "status": "PASS",
+      "durationMs": 2582,
+      "startedAt": "2026-10-15T17:28:30 EEST",
+      "parameters": [
+        "active"
+      ],
+      "message": "",
+      "testId": "TC-REL-FLT-API-002"
+    },
+    {
+      "method": "productsUseOrAndIntersectCategory",
+      "status": "PASS",
+      "durationMs": 2616,
+      "startedAt": "2026-10-15T17:28:32 EEST",
+      "parameters": [
+        "sent"
+      ],
+      "message": "",
+      "testId": "TC-REL-FLT-API-002"
+    },
+    {
+      "method": "productsUseOrAndIntersectCategory",
+      "status": "PASS",
+      "durationMs": 2505,
+      "startedAt": "2026-10-15T17:28:35 EEST",
+      "parameters": [
+        "received"
+      ],
+      "message": "",
+      "testId": "TC-REL-FLT-API-002"
+    },
+    {
+      "method": "productsUseOrAndIntersectCategory",
+      "status": "PASS",
+      "durationMs": 2229,
+      "startedAt": "2026-10-15T17:28:37 EEST",
+      "parameters": [
+        "lost"
+      ],
+      "message": "",
+      "testId": "TC-REL-FLT-API-002"
+    },
+    {
+      "method": "recipientSubtreeFollowsReparentedLocation",
+      "status": "PASS",
+      "durationMs": 12114,
+      "startedAt": "2026-10-15T17:28:40 EEST",
+      "parameters": [],
+      "message": "",
+      "testId": "TC-REL-FLT-API-008"
+    },
+    {
+      "method": "resourceCategoryChangeMovesOnlyMatchingItemAcrossAllTabs",
+      "status": "PASS",
+      "durationMs": 11096,
+      "startedAt": "2026-10-15T17:28:52 EEST",
+      "parameters": [],
+      "message": "",
+      "testId": "TC-REL-FLT-API-010"
+    },
+    {
+      "method": "resourceRenameKeepsIdentityAndRefreshesListAndExcel",
+      "status": "PASS",
+      "durationMs": 6781,
+      "startedAt": "2026-10-15T17:29:03 EEST",
+      "parameters": [],
+      "message": "",
+      "testId": "TC-REL-FLT-API-009"
+    },
+    {
+      "method": "senderSubtreeFollowsReparentedLocation",
+      "status": "PASS",
+      "durationMs": 13143,
+      "startedAt": "2026-10-15T17:29:10 EEST",
+      "parameters": [],
+      "message": "",
+      "testId": "TC-REL-FLT-API-007"
+    },
+    {
+      "method": "shippingDateBoundsAreInclusive",
+      "status": "PASS",
+      "durationMs": 1402,
+      "startedAt": "2026-10-15T17:29:23 EEST",
+      "parameters": [
+        "active"
+      ],
+      "message": "",
+      "testId": "TC-REL-FLT-API-004"
+    },
+    {
+      "method": "shippingDateBoundsAreInclusive",
+      "status": "PASS",
+      "durationMs": 1319,
+      "startedAt": "2026-10-15T17:29:24 EEST",
+      "parameters": [
+        "sent"
+      ],
+      "message": "",
+      "testId": "TC-REL-FLT-API-004"
+    },
+    {
+      "method": "shippingDateBoundsAreInclusive",
+      "status": "PASS",
+      "durationMs": 1347,
+      "startedAt": "2026-10-15T17:29:26 EEST",
+      "parameters": [
+        "received"
+      ],
+      "message": "",
+      "testId": "TC-REL-FLT-API-004"
+    },
+    {
+      "method": "shippingDateBoundsAreInclusive",
+      "status": "PASS",
+      "durationMs": 1323,
+      "startedAt": "2026-10-15T17:29:27 EEST",
+      "parameters": [
+        "lost"
+      ],
+      "message": "",
+      "testId": "TC-REL-FLT-API-004"
+    },
+    {
+      "method": "productAndCategoryIntersectionAndEmptyExport",
+      "status": "PASS",
+      "durationMs": 11502,
+      "startedAt": "2026-10-15T17:30:17 EEST",
+      "parameters": [
+        "active"
+      ],
+      "message": "",
+      "testId": "TC-REL-FLT-UI-002"
+    },
+    {
+      "method": "productAndCategoryIntersectionAndEmptyExport",
+      "status": "PASS",
+      "durationMs": 7307,
+      "startedAt": "2026-10-15T17:30:29 EEST",
+      "parameters": [
+        "sent"
+      ],
+      "message": "",
+      "testId": "TC-REL-FLT-UI-002"
+    },
+    {
+      "method": "productAndCategoryIntersectionAndEmptyExport",
+      "status": "PASS",
+      "durationMs": 6978,
+      "startedAt": "2026-10-15T17:30:36 EEST",
+      "parameters": [
+        "received"
+      ],
+      "message": "",
+      "testId": "TC-REL-FLT-UI-002"
+    },
+    {
+      "method": "productAndCategoryIntersectionAndEmptyExport",
+      "status": "PASS",
+      "durationMs": 6900,
+      "startedAt": "2026-10-15T17:30:43 EEST",
+      "parameters": [
+        "lost"
+      ],
+      "message": "",
+      "testId": "TC-REL-FLT-UI-002"
+    },
+    {
+      "method": "refreshedLocationTreeFollowsReparentingBothSides",
+      "status": "PASS",
+      "durationMs": 25001,
+      "startedAt": "2026-10-15T17:30:50 EEST",
+      "parameters": [],
+      "message": "",
+      "testId": "TC-REL-FLT-UI-005"
+    },
+    {
+      "method": "refreshedProductSearchUsesRenamedResource",
+      "status": "PASS",
+      "durationMs": 13572,
+      "startedAt": "2026-10-15T17:31:16 EEST",
+      "parameters": [],
+      "message": "",
+      "testId": "TC-REL-FLT-UI-006"
+    },
+    {
+      "method": "reopeningJournalUsesCurrentResourceCategory",
+      "status": "PASS",
+      "durationMs": 15036,
+      "startedAt": "2026-10-15T17:31:29 EEST",
+      "parameters": [],
+      "message": "",
+      "testId": "TC-REL-FLT-UI-007"
+    },
+    {
+      "method": "sharedFiltersAndCategoryTrimTableAndDownload",
+      "status": "PASS",
+      "durationMs": 6870,
+      "startedAt": "2026-10-15T17:31:45 EEST",
+      "parameters": [
+        "active"
+      ],
+      "message": "",
+      "testId": "TC-REL-FLT-UI-001"
+    },
+    {
+      "method": "sharedFiltersAndCategoryTrimTableAndDownload",
+      "status": "PASS",
+      "durationMs": 7763,
+      "startedAt": "2026-10-15T17:31:52 EEST",
+      "parameters": [
+        "sent"
+      ],
+      "message": "",
+      "testId": "TC-REL-FLT-UI-001"
+    },
+    {
+      "method": "sharedFiltersAndCategoryTrimTableAndDownload",
+      "status": "PASS",
+      "durationMs": 8559,
+      "startedAt": "2026-10-15T17:32:00 EEST",
+      "parameters": [
+        "received"
+      ],
+      "message": "",
+      "testId": "TC-REL-FLT-UI-001"
+    },
+    {
+      "method": "sharedFiltersAndCategoryTrimTableAndDownload",
+      "status": "PASS",
+      "durationMs": 6332,
+      "startedAt": "2026-10-15T17:32:09 EEST",
+      "parameters": [
+        "lost"
+      ],
+      "message": "",
+      "testId": "TC-REL-FLT-UI-001"
+    },
+    {
+      "method": "shippingDateChangesResultAndExport",
+      "status": "PASS",
+      "durationMs": 9639,
+      "startedAt": "2026-10-15T17:32:15 EEST",
+      "parameters": [
+        "active"
+      ],
+      "message": "",
+      "testId": "TC-REL-FLT-UI-004"
+    },
+    {
+      "method": "shippingDateChangesResultAndExport",
+      "status": "PASS",
+      "durationMs": 8597,
+      "startedAt": "2026-10-15T17:32:25 EEST",
+      "parameters": [
+        "sent"
+      ],
+      "message": "",
+      "testId": "TC-REL-FLT-UI-004"
+    },
+    {
+      "method": "shippingDateChangesResultAndExport",
+      "status": "PASS",
+      "durationMs": 8706,
+      "startedAt": "2026-10-15T17:32:34 EEST",
+      "parameters": [
+        "received"
+      ],
+      "message": "",
+      "testId": "TC-REL-FLT-UI-004"
+    },
+    {
+      "method": "shippingDateChangesResultAndExport",
+      "status": "PASS",
+      "durationMs": 8719,
+      "startedAt": "2026-10-15T17:32:43 EEST",
+      "parameters": [
+        "lost"
+      ],
+      "message": "",
+      "testId": "TC-REL-FLT-UI-004"
+    },
+    {
+      "method": "toggleSwitchesFieldsAndExcludesInactiveFilterParameters",
+      "status": "FAIL",
+      "durationMs": 10033,
+      "startedAt": "2026-10-15T17:32:52 EEST",
+      "parameters": [
+        "active"
+      ],
+      "message": "Expected size: 2 but was: 0 in:\n[]",
+      "testId": "TC-REL-FLT-UI-003"
+    },
+    {
+      "method": "toggleSwitchesFieldsAndExcludesInactiveFilterParameters",
+      "status": "FAIL",
+      "durationMs": 9345,
+      "startedAt": "2026-10-15T17:33:02 EEST",
+      "parameters": [
+        "sent"
+      ],
+      "message": "Expected size: 1 but was: 0 in:\n[]",
+      "testId": "TC-REL-FLT-UI-003"
+    },
+    {
+      "method": "toggleSwitchesFieldsAndExcludesInactiveFilterParameters",
+      "status": "FAIL",
+      "durationMs": 10004,
+      "startedAt": "2026-10-15T17:33:12 EEST",
+      "parameters": [
+        "received"
+      ],
+      "message": "Expected size: 1 but was: 0 in:\n[]",
+      "testId": "TC-REL-FLT-UI-003"
+    },
+    {
+      "method": "toggleSwitchesFieldsAndExcludesInactiveFilterParameters",
+      "status": "PASS",
+      "durationMs": 10317,
+      "startedAt": "2026-10-15T17:33:22 EEST",
+      "parameters": [
+        "lost"
+      ],
+      "message": "",
+      "testId": "TC-REL-FLT-UI-003"
+    }
+  ],
+  "tcmImport": {
+    "projectId": 1,
+    "featureId": 156,
+    "environment": "dev",
+    "runName": "Relocation filters — ERP dev",
+    "suite": "relocation-filters",
+    "remoteRunId": "rel-filters-dev-20261015-validated",
+    "results": [
+      {
+        "testCaseId": "TC-REL-FLT-API-001",
+        "status": "PASS",
+        "durationMs": 7379,
+        "errorMessage": null
+      },
+      {
+        "testCaseId": "TC-REL-FLT-API-002",
+        "status": "PASS",
+        "durationMs": 9932,
+        "errorMessage": null
+      },
+      {
+        "testCaseId": "TC-REL-FLT-API-003",
+        "status": "PASS",
+        "durationMs": 7386,
+        "errorMessage": null
+      },
+      {
+        "testCaseId": "TC-REL-FLT-API-004",
+        "status": "PASS",
+        "durationMs": 5391,
+        "errorMessage": null
+      },
+      {
+        "testCaseId": "TC-REL-FLT-API-005",
+        "status": "FAIL",
+        "durationMs": 8101,
+        "errorMessage": "['active']: [Excel must include model rel-filter-4a394408-model-A; workbook=[[ID, Дата, Отримано, Від, До, Назва, Кількість, Одиниця виміру, Категорія, Партія, Тех карта, № накладної, Статус, Примітки]]] \nExpected size: 2 but was: 0 in:\n[]\n['sent']: [Excel must include model rel-filter-4a394408-model-A; workbook=[[ID, Дата, Отримано, Від, До, Назва, Кількість, Одиниця виміру, Категорія, Партія, Тех карта, № накладної, Статус, Примітки]]] \nExpected size: 1 but was: 0 in:\n[]\n['received']: [Excel must include model rel-filter-4a394408-model-A; workbook=[[ID, Дата, Отримано, Від, До, Назва, Кількість, Одиниця виміру, Категорія, Партія, Тех карта, № накладної, Статус, Примітки]]] \nExpected size: 1 but was: 0 in:\n[]"
+      },
+      {
+        "testCaseId": "TC-REL-FLT-API-006",
+        "status": "PASS",
+        "durationMs": 6624,
+        "errorMessage": null
+      },
+      {
+        "testCaseId": "TC-REL-FLT-API-007",
+        "status": "PASS",
+        "durationMs": 13143,
+        "errorMessage": null
+      },
+      {
+        "testCaseId": "TC-REL-FLT-API-008",
+        "status": "PASS",
+        "durationMs": 12114,
+        "errorMessage": null
+      },
+      {
+        "testCaseId": "TC-REL-FLT-API-009",
+        "status": "PASS",
+        "durationMs": 6781,
+        "errorMessage": null
+      },
+      {
+        "testCaseId": "TC-REL-FLT-API-010",
+        "status": "PASS",
+        "durationMs": 11096,
+        "errorMessage": null
+      },
+      {
+        "testCaseId": "TC-REL-FLT-UI-001",
+        "status": "PASS",
+        "durationMs": 29524,
+        "errorMessage": null
+      },
+      {
+        "testCaseId": "TC-REL-FLT-UI-002",
+        "status": "PASS",
+        "durationMs": 32687,
+        "errorMessage": null
+      },
+      {
+        "testCaseId": "TC-REL-FLT-UI-003",
+        "status": "FAIL",
+        "durationMs": 39699,
+        "errorMessage": "['active']: Expected size: 2 but was: 0 in:\n[]\n['sent']: Expected size: 1 but was: 0 in:\n[]\n['received']: Expected size: 1 but was: 0 in:\n[]"
+      },
+      {
+        "testCaseId": "TC-REL-FLT-UI-004",
+        "status": "PASS",
+        "durationMs": 35661,
+        "errorMessage": null
+      },
+      {
+        "testCaseId": "TC-REL-FLT-UI-005",
+        "status": "PASS",
+        "durationMs": 25001,
+        "errorMessage": null
+      },
+      {
+        "testCaseId": "TC-REL-FLT-UI-006",
+        "status": "PASS",
+        "durationMs": 13572,
+        "errorMessage": null
+      },
+      {
+        "testCaseId": "TC-REL-FLT-UI-007",
+        "status": "PASS",
+        "durationMs": 15036,
+        "errorMessage": null
+      }
+    ]
+  }
+}

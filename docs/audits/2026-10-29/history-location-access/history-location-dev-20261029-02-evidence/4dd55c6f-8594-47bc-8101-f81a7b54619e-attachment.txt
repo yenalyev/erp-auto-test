@@ -1,0 +1,16 @@
+HTTP/1.1 200 OK
+Cache-Control=no-cache, no-store, max-age=0, must-revalidate
+Content-Length=570
+Content-Type=application/json
+Date=Thu, 29 Oct 2026 10:08:55 GMT
+Expires=0
+Pragma=no-cache
+Strict-Transport-Security=max-age=31536000 ; includeSubDomains
+Vary=Origin
+Vary=Access-Control-Request-Method
+Vary=Access-Control-Request-Headers
+X-Content-Type-Options=nosniff
+X-Frame-Options=DENY
+X-Xss-Protection=0
+
+{"id":4404,"userId":"3f9e9ca7-c6fe-414f-b4b2-cd233067dc80","username":"autotest-permission-42f831f1a9a7","role":null,"permissionKey":"resource.read","name":"Довідники: Ресурси: переглядати","targetScopeKind":"LOCATION","scopeKind":"LOCATION","storage":{"id":6554,"name":"hist-tabs-access-parent--loc_1793268426043_T1"},"storageKinds":null,"storagePath":"","coveredCount":1,"comment":"Automated test fixture reset","createdBy":"vector","createdAt":"2026-10-29T10:07:20.236718Z","revokedAt":"2026-10-29T10:08:55.842740161Z","revokedBy":"vector"}

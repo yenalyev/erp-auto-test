@@ -1,0 +1,142 @@
+[
+  {
+    "featureId": "REQ-GLOBAL-PLAN",
+    "importResponse": {
+      "runId": 323,
+      "matched": 2,
+      "created": 2,
+      "updated": 0,
+      "skippedManual": 0,
+      "skippedOutOfScope": 0,
+      "unmatched": [],
+      "outOfScope": []
+    },
+    "run": {
+      "id": 323,
+      "name": "AUTO Глобальні плани — покращення / dev / gp-improvements-20261028-r4 / global",
+      "status": "COMPLETED",
+      "environment": "dev",
+      "version": null,
+      "assignee": "autotest",
+      "testPlanId": 5,
+      "testPlanName": "AUTO TP REQ-GLOBAL-PLAN",
+      "startedAt": "2026-10-28T14:54:22.262269",
+      "completedAt": "2026-10-28T14:54:22.728049",
+      "createdAt": "2026-10-28T14:54:22.267546",
+      "items": [
+        {
+          "id": 21571,
+          "testId": "TC-GP-PREV-UI-001",
+          "title": "Майбутній жовтневий план: останній завершений місяць на дату перегляду",
+          "status": "PASS",
+          "actualResult": null,
+          "comment": null,
+          "defectId": null,
+          "automationTestId": "TC-GP-PREV-UI-001",
+          "executedAt": "2026-10-28T16:53:15.721"
+        },
+        {
+          "id": 21572,
+          "testId": "TC-GP-PREV-UI-002",
+          "title": "Майбутній січневий план: доступний минулий період без майбутніх дат",
+          "status": "PASS",
+          "actualResult": null,
+          "comment": null,
+          "defectId": null,
+          "automationTestId": "TC-GP-PREV-UI-002",
+          "executedAt": "2026-10-28T16:53:00.823"
+        }
+      ]
+    },
+    "caseStatuses": [
+      {
+        "testId": "TC-GP-PREV-UI-001",
+        "status": "PASS",
+        "automation": true
+      },
+      {
+        "testId": "TC-GP-PREV-UI-002",
+        "status": "PASS",
+        "automation": true
+      }
+    ]
+  },
+  {
+    "featureId": "REQ-PLN-002",
+    "importResponse": {
+      "runId": 325,
+      "matched": 3,
+      "created": 3,
+      "updated": 0,
+      "skippedManual": 0,
+      "skippedOutOfScope": 0,
+      "unmatched": [],
+      "outOfScope": []
+    },
+    "run": {
+      "id": 325,
+      "name": "AUTO Глобальні плани — покращення / dev / gp-improvements-20261028-r4 / selection",
+      "status": "COMPLETED",
+      "environment": "dev",
+      "version": null,
+      "assignee": "autotest",
+      "testPlanId": 11,
+      "testPlanName": "AUTO TP REQ-PLN-002",
+      "startedAt": "2026-10-28T14:54:38.239948",
+      "completedAt": "2026-10-28T14:54:38.618068",
+      "createdAt": "2026-10-28T14:54:38.240151",
+      "items": [
+        {
+          "id": 21574,
+          "testId": "TC-PLN-SELECT-API-001",
+          "title": "Один, кілька й усі вироби: точні потреби та ізоляція",
+          "status": "PASS",
+          "actualResult": null,
+          "comment": null,
+          "defectId": null,
+          "automationTestId": "TC-PLN-SELECT-API-001",
+          "executedAt": "2026-10-28T16:52:26.535"
+        },
+        {
+          "id": 21575,
+          "testId": "TC-PLN-SELECT-API-002",
+          "title": "Невиріб не додає потреби; немає доступу до локації — 403",
+          "status": "PASS",
+          "actualResult": null,
+          "comment": null,
+          "defectId": null,
+          "automationTestId": "TC-PLN-SELECT-API-002",
+          "executedAt": "2026-10-28T16:52:13.085"
+        },
+        {
+          "id": 21576,
+          "testId": "TC-PLN-SELECT-UI-001",
+          "title": "UI: вибір виробу, додавання другого й повернення до всього плану",
+          "status": "PASS",
+          "actualResult": null,
+          "comment": null,
+          "defectId": null,
+          "automationTestId": "TC-PLN-SELECT-UI-001",
+          "executedAt": "2026-10-28T16:53:22.49"
+        }
+      ]
+    },
+    "caseStatuses": [
+      {
+        "testId": "TC-PLN-SELECT-API-001",
+        "status": "PASS",
+        "automation": true
+      },
+      {
+        "testId": "TC-PLN-SELECT-API-002",
+        "status": "PASS",
+        "automation": true
+      },
+      {
+        "testId": "TC-PLN-SELECT-UI-001",
+        "status": "PASS",
+        "automation": true
+      }
+    ]
+  }
+]

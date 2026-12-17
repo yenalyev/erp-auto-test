@@ -1,0 +1,313 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testng-results ignored="0" total="10" passed="10" failed="0" skipped="0">
+  <reporter-output>
+  </reporter-output>
+  <suite started-at="2026-10-27T09:34:19 EET" name="Admin sidebar location in relocation history" finished-at="2026-10-27T09:36:41 EET" duration-ms="141911">
+    <groups>
+    </groups>
+    <test started-at="2026-10-27T09:34:19 EET" name="Real sidebar to sender and recipient filters" finished-at="2026-10-27T09:36:41 EET" duration-ms="141911">
+      <class name="com.erp.tests.ui.RelocationSidebarLocationUiTest">
+        <test-method is-config="true" signature="globalSetup()[pri:0, instance:com.erp.tests.ui.RelocationSidebarLocationUiTest@4872669f]" started-at="2026-10-27T09:34:10 EET" name="globalSetup" finished-at="2026-10-27T09:34:19 EET" duration-ms="8892" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- globalSetup -->
+        <test-method is-config="true" signature="baseTestClassSetup()[pri:0, instance:com.erp.tests.ui.RelocationSidebarLocationUiTest@4872669f]" started-at="2026-10-27T09:34:19 EET" name="baseTestClassSetup" finished-at="2026-10-27T09:34:44 EET" duration-ms="24730" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- baseTestClassSetup -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.RelocationSidebarLocationUiTest@4872669f]" started-at="2026-10-27T09:34:44 EET" name="testSetup" finished-at="2026-10-27T09:34:44 EET" duration-ms="182" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="allLocationsClearsTransferredScope(java.lang.String,java.lang.String)[pri:0, instance:com.erp.tests.ui.RelocationSidebarLocationUiTest@4872669f]" started-at="2026-10-27T09:34:44 EET" name="allLocationsClearsTransferredScope" data-provider="historySides" finished-at="2026-10-27T09:35:01 EET" duration-ms="16431" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[Видано]]>
+              </value>
+            </param>
+            <param index="1">
+              <value>
+                <![CDATA[Від кого]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- allLocationsClearsTransferredScope -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.RelocationSidebarLocationUiTest@4872669f]" started-at="2026-10-27T09:35:02 EET" name="uiTestTeardown" finished-at="2026-10-27T09:35:02 EET" duration-ms="23" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.RelocationSidebarLocationUiTest@4872669f]" started-at="2026-10-27T09:35:02 EET" name="testTeardown" finished-at="2026-10-27T09:35:02 EET" duration-ms="6" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.RelocationSidebarLocationUiTest@4872669f]" started-at="2026-10-27T09:35:02 EET" name="testSetup" finished-at="2026-10-27T09:35:02 EET" duration-ms="354" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="allLocationsClearsTransferredScope(java.lang.String,java.lang.String)[pri:0, instance:com.erp.tests.ui.RelocationSidebarLocationUiTest@4872669f]" started-at="2026-10-27T09:35:02 EET" name="allLocationsClearsTransferredScope" data-provider="historySides" finished-at="2026-10-27T09:35:16 EET" duration-ms="13747" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[Отримано]]>
+              </value>
+            </param>
+            <param index="1">
+              <value>
+                <![CDATA[Кому]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- allLocationsClearsTransferredScope -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.RelocationSidebarLocationUiTest@4872669f]" started-at="2026-10-27T09:35:16 EET" name="uiTestTeardown" finished-at="2026-10-27T09:35:16 EET" duration-ms="7" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.RelocationSidebarLocationUiTest@4872669f]" started-at="2026-10-27T09:35:16 EET" name="testTeardown" finished-at="2026-10-27T09:35:16 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.RelocationSidebarLocationUiTest@4872669f]" started-at="2026-10-27T09:35:16 EET" name="testSetup" finished-at="2026-10-27T09:35:17 EET" duration-ms="141" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="explicitFilterSurvivesReloadWithoutChangingWorkspace(java.lang.String,java.lang.String)[pri:0, instance:com.erp.tests.ui.RelocationSidebarLocationUiTest@4872669f]" started-at="2026-10-27T09:35:17 EET" name="explicitFilterSurvivesReloadWithoutChangingWorkspace" data-provider="historySides" finished-at="2026-10-27T09:35:26 EET" duration-ms="9772" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[Видано]]>
+              </value>
+            </param>
+            <param index="1">
+              <value>
+                <![CDATA[Від кого]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- explicitFilterSurvivesReloadWithoutChangingWorkspace -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.RelocationSidebarLocationUiTest@4872669f]" started-at="2026-10-27T09:35:26 EET" name="uiTestTeardown" finished-at="2026-10-27T09:35:27 EET" duration-ms="9" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.RelocationSidebarLocationUiTest@4872669f]" started-at="2026-10-27T09:35:27 EET" name="testTeardown" finished-at="2026-10-27T09:35:27 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.RelocationSidebarLocationUiTest@4872669f]" started-at="2026-10-27T09:35:27 EET" name="testSetup" finished-at="2026-10-27T09:35:27 EET" duration-ms="177" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="explicitFilterSurvivesReloadWithoutChangingWorkspace(java.lang.String,java.lang.String)[pri:0, instance:com.erp.tests.ui.RelocationSidebarLocationUiTest@4872669f]" started-at="2026-10-27T09:35:27 EET" name="explicitFilterSurvivesReloadWithoutChangingWorkspace" data-provider="historySides" finished-at="2026-10-27T09:35:36 EET" duration-ms="9219" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[Отримано]]>
+              </value>
+            </param>
+            <param index="1">
+              <value>
+                <![CDATA[Кому]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- explicitFilterSurvivesReloadWithoutChangingWorkspace -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.RelocationSidebarLocationUiTest@4872669f]" started-at="2026-10-27T09:35:36 EET" name="uiTestTeardown" finished-at="2026-10-27T09:35:36 EET" duration-ms="12" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.RelocationSidebarLocationUiTest@4872669f]" started-at="2026-10-27T09:35:36 EET" name="testTeardown" finished-at="2026-10-27T09:35:36 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.RelocationSidebarLocationUiTest@4872669f]" started-at="2026-10-27T09:35:36 EET" name="testSetup" finished-at="2026-10-27T09:35:36 EET" duration-ms="252" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="globalWorkspaceStartsWithoutLocationFilter(java.lang.String,java.lang.String)[pri:0, instance:com.erp.tests.ui.RelocationSidebarLocationUiTest@4872669f]" started-at="2026-10-27T09:35:36 EET" name="globalWorkspaceStartsWithoutLocationFilter" data-provider="historySides" finished-at="2026-10-27T09:35:41 EET" duration-ms="4408" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[Видано]]>
+              </value>
+            </param>
+            <param index="1">
+              <value>
+                <![CDATA[Від кого]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- globalWorkspaceStartsWithoutLocationFilter -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.RelocationSidebarLocationUiTest@4872669f]" started-at="2026-10-27T09:35:41 EET" name="uiTestTeardown" finished-at="2026-10-27T09:35:41 EET" duration-ms="9" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.RelocationSidebarLocationUiTest@4872669f]" started-at="2026-10-27T09:35:41 EET" name="testTeardown" finished-at="2026-10-27T09:35:41 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.RelocationSidebarLocationUiTest@4872669f]" started-at="2026-10-27T09:35:41 EET" name="testSetup" finished-at="2026-10-27T09:35:41 EET" duration-ms="118" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="globalWorkspaceStartsWithoutLocationFilter(java.lang.String,java.lang.String)[pri:0, instance:com.erp.tests.ui.RelocationSidebarLocationUiTest@4872669f]" started-at="2026-10-27T09:35:41 EET" name="globalWorkspaceStartsWithoutLocationFilter" data-provider="historySides" finished-at="2026-10-27T09:35:45 EET" duration-ms="4216" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[Отримано]]>
+              </value>
+            </param>
+            <param index="1">
+              <value>
+                <![CDATA[Кому]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- globalWorkspaceStartsWithoutLocationFilter -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.RelocationSidebarLocationUiTest@4872669f]" started-at="2026-10-27T09:35:46 EET" name="uiTestTeardown" finished-at="2026-10-27T09:35:46 EET" duration-ms="7" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.RelocationSidebarLocationUiTest@4872669f]" started-at="2026-10-27T09:35:46 EET" name="testTeardown" finished-at="2026-10-27T09:35:46 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.RelocationSidebarLocationUiTest@4872669f]" started-at="2026-10-27T09:35:46 EET" name="testSetup" finished-at="2026-10-27T09:35:46 EET" duration-ms="127" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="selectedWorkspacePrefillsHistorySide(java.lang.String,java.lang.String)[pri:0, instance:com.erp.tests.ui.RelocationSidebarLocationUiTest@4872669f]" started-at="2026-10-27T09:35:46 EET" name="selectedWorkspacePrefillsHistorySide" data-provider="historySides" finished-at="2026-10-27T09:35:53 EET" duration-ms="7318" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[Видано]]>
+              </value>
+            </param>
+            <param index="1">
+              <value>
+                <![CDATA[Від кого]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- selectedWorkspacePrefillsHistorySide -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.RelocationSidebarLocationUiTest@4872669f]" started-at="2026-10-27T09:35:53 EET" name="uiTestTeardown" finished-at="2026-10-27T09:35:53 EET" duration-ms="13" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.RelocationSidebarLocationUiTest@4872669f]" started-at="2026-10-27T09:35:53 EET" name="testTeardown" finished-at="2026-10-27T09:35:53 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.RelocationSidebarLocationUiTest@4872669f]" started-at="2026-10-27T09:35:53 EET" name="testSetup" finished-at="2026-10-27T09:35:53 EET" duration-ms="135" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="selectedWorkspacePrefillsHistorySide(java.lang.String,java.lang.String)[pri:0, instance:com.erp.tests.ui.RelocationSidebarLocationUiTest@4872669f]" started-at="2026-10-27T09:35:53 EET" name="selectedWorkspacePrefillsHistorySide" data-provider="historySides" finished-at="2026-10-27T09:35:59 EET" duration-ms="6002" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[Отримано]]>
+              </value>
+            </param>
+            <param index="1">
+              <value>
+                <![CDATA[Кому]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- selectedWorkspacePrefillsHistorySide -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.RelocationSidebarLocationUiTest@4872669f]" started-at="2026-10-27T09:36:00 EET" name="uiTestTeardown" finished-at="2026-10-27T09:36:00 EET" duration-ms="9" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.RelocationSidebarLocationUiTest@4872669f]" started-at="2026-10-27T09:36:00 EET" name="testTeardown" finished-at="2026-10-27T09:36:00 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.RelocationSidebarLocationUiTest@4872669f]" started-at="2026-10-27T09:36:00 EET" name="testSetup" finished-at="2026-10-27T09:36:00 EET" duration-ms="299" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="workspaceChangeReplacesPreviousLocation(java.lang.String,java.lang.String)[pri:0, instance:com.erp.tests.ui.RelocationSidebarLocationUiTest@4872669f]" started-at="2026-10-27T09:36:00 EET" name="workspaceChangeReplacesPreviousLocation" data-provider="historySides" finished-at="2026-10-27T09:36:16 EET" duration-ms="15888" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[Видано]]>
+              </value>
+            </param>
+            <param index="1">
+              <value>
+                <![CDATA[Від кого]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- workspaceChangeReplacesPreviousLocation -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.RelocationSidebarLocationUiTest@4872669f]" started-at="2026-10-27T09:36:16 EET" name="uiTestTeardown" finished-at="2026-10-27T09:36:16 EET" duration-ms="11" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.RelocationSidebarLocationUiTest@4872669f]" started-at="2026-10-27T09:36:16 EET" name="testTeardown" finished-at="2026-10-27T09:36:16 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.RelocationSidebarLocationUiTest@4872669f]" started-at="2026-10-27T09:36:16 EET" name="testSetup" finished-at="2026-10-27T09:36:16 EET" duration-ms="177" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="workspaceChangeReplacesPreviousLocation(java.lang.String,java.lang.String)[pri:0, instance:com.erp.tests.ui.RelocationSidebarLocationUiTest@4872669f]" started-at="2026-10-27T09:36:16 EET" name="workspaceChangeReplacesPreviousLocation" data-provider="historySides" finished-at="2026-10-27T09:36:31 EET" duration-ms="14859" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[Отримано]]>
+              </value>
+            </param>
+            <param index="1">
+              <value>
+                <![CDATA[Кому]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- workspaceChangeReplacesPreviousLocation -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.RelocationSidebarLocationUiTest@4872669f]" started-at="2026-10-27T09:36:31 EET" name="uiTestTeardown" finished-at="2026-10-27T09:36:31 EET" duration-ms="6" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.RelocationSidebarLocationUiTest@4872669f]" started-at="2026-10-27T09:36:31 EET" name="testTeardown" finished-at="2026-10-27T09:36:31 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="cleanupSidebarData()[pri:0, instance:com.erp.tests.ui.RelocationSidebarLocationUiTest@4872669f]" started-at="2026-10-27T09:36:31 EET" name="cleanupSidebarData" finished-at="2026-10-27T09:36:41 EET" duration-ms="9812" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupSidebarData -->
+        <test-method is-config="true" signature="classTeardown()[pri:0, instance:com.erp.tests.ui.RelocationSidebarLocationUiTest@4872669f]" started-at="2026-10-27T09:36:41 EET" name="classTeardown" finished-at="2026-10-27T09:36:41 EET" duration-ms="7" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- classTeardown -->
+        <test-method is-config="true" signature="globalTeardown()[pri:0, instance:com.erp.tests.ui.RelocationSidebarLocationUiTest@4872669f]" started-at="2026-10-27T09:36:41 EET" name="globalTeardown" finished-at="2026-10-27T09:36:41 EET" duration-ms="261" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- globalTeardown -->
+      </class> <!-- com.erp.tests.ui.RelocationSidebarLocationUiTest -->
+    </test> <!-- Real sidebar to sender and recipient filters -->
+  </suite> <!-- Admin sidebar location in relocation history -->
+</testng-results>

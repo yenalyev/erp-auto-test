@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testng-results ignored="0" total="4" passed="4" failed="0" skipped="0">
+  <reporter-output>
+  </reporter-output>
+  <suite started-at="2026-10-31T10:48:41 EET" name="Surefire suite" finished-at="2026-10-31T10:50:01 EET" duration-ms="80286">
+    <groups>
+    </groups>
+    <test started-at="2026-10-31T10:48:41 EET" name="Surefire test" finished-at="2026-10-31T10:50:01 EET" duration-ms="80286">
+      <class name="com.erp.tests.functional.relocation.RelocationReceivedDateTest">
+        <test-method is-config="true" signature="globalSetup()[pri:0, instance:com.erp.tests.functional.relocation.RelocationReceivedDateTest@7f6b57f2]" started-at="2026-10-31T10:48:34 EET" name="globalSetup" finished-at="2026-10-31T10:48:41 EET" duration-ms="6851" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- globalSetup -->
+        <test-method is-config="true" signature="baseTestClassSetup()[pri:0, instance:com.erp.tests.functional.relocation.RelocationReceivedDateTest@7f6b57f2]" started-at="2026-10-31T10:48:41 EET" name="baseTestClassSetup" finished-at="2026-10-31T10:48:41 EET" duration-ms="5" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- baseTestClassSetup -->
+        <test-method is-config="true" signature="setupFunctionalContext()[pri:0, instance:com.erp.tests.functional.relocation.RelocationReceivedDateTest@7f6b57f2]" started-at="2026-10-31T10:48:41 EET" name="setupFunctionalContext" finished-at="2026-10-31T10:48:41 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- setupFunctionalContext -->
+        <test-method is-config="true" signature="prepareRelocations()[pri:0, instance:com.erp.tests.functional.relocation.RelocationReceivedDateTest@7f6b57f2]" started-at="2026-10-31T10:48:41 EET" name="prepareRelocations" finished-at="2026-10-31T10:48:59 EET" depends-on-methods="com.erp.tests.BaseTest.baseTestClassSetup" duration-ms="17809" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- prepareRelocations -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.relocation.RelocationReceivedDateTest@7f6b57f2]" started-at="2026-10-31T10:48:59 EET" name="testSetup" finished-at="2026-10-31T10:48:59 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="concurrentDifferentTransfersBothPersist()[pri:0, instance:com.erp.tests.functional.relocation.RelocationReceivedDateTest@7f6b57f2]" started-at="2026-10-31T10:48:59 EET" name="concurrentDifferentTransfersBothPersist" finished-at="2026-10-31T10:49:17 EET" duration-ms="17977" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- concurrentDifferentTransfersBothPersist -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.relocation.RelocationReceivedDateTest@7f6b57f2]" started-at="2026-10-31T10:49:17 EET" name="testTeardown" finished-at="2026-10-31T10:49:17 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.relocation.RelocationReceivedDateTest@7f6b57f2]" started-at="2026-10-31T10:49:17 EET" name="testSetup" finished-at="2026-10-31T10:49:17 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="concurrentSameTransferCreditsOnce()[pri:0, instance:com.erp.tests.functional.relocation.RelocationReceivedDateTest@7f6b57f2]" started-at="2026-10-31T10:49:17 EET" name="concurrentSameTransferCreditsOnce" finished-at="2026-10-31T10:49:26 EET" duration-ms="9337" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- concurrentSameTransferCreditsOnce -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.relocation.RelocationReceivedDateTest@7f6b57f2]" started-at="2026-10-31T10:49:26 EET" name="testTeardown" finished-at="2026-10-31T10:49:26 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.relocation.RelocationReceivedDateTest@7f6b57f2]" started-at="2026-10-31T10:49:26 EET" name="testSetup" finished-at="2026-10-31T10:49:26 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="internalAcceptanceUsesCurrentDateWithoutChangingSendDate()[pri:0, instance:com.erp.tests.functional.relocation.RelocationReceivedDateTest@7f6b57f2]" started-at="2026-10-31T10:49:26 EET" name="internalAcceptanceUsesCurrentDateWithoutChangingSendDate" finished-at="2026-10-31T10:49:32 EET" duration-ms="5297" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- internalAcceptanceUsesCurrentDateWithoutChangingSendDate -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.relocation.RelocationReceivedDateTest@7f6b57f2]" started-at="2026-10-31T10:49:32 EET" name="testTeardown" finished-at="2026-10-31T10:49:32 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.relocation.RelocationReceivedDateTest@7f6b57f2]" started-at="2026-10-31T10:49:32 EET" name="testSetup" finished-at="2026-10-31T10:49:32 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="replayDoesNotCreditTwice()[pri:0, instance:com.erp.tests.functional.relocation.RelocationReceivedDateTest@7f6b57f2]" started-at="2026-10-31T10:49:32 EET" name="replayDoesNotCreditTwice" finished-at="2026-10-31T10:49:37 EET" duration-ms="5419" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- replayDoesNotCreditTwice -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.relocation.RelocationReceivedDateTest@7f6b57f2]" started-at="2026-10-31T10:49:37 EET" name="testTeardown" finished-at="2026-10-31T10:49:37 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="cleanupReceivedDateStorages()[pri:0, instance:com.erp.tests.functional.relocation.RelocationReceivedDateTest@7f6b57f2]" started-at="2026-10-31T10:49:37 EET" name="cleanupReceivedDateStorages" finished-at="2026-10-31T10:50:01 EET" duration-ms="24176" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupReceivedDateStorages -->
+        <test-method is-config="true" signature="classTeardown()[pri:0, instance:com.erp.tests.functional.relocation.RelocationReceivedDateTest@7f6b57f2]" started-at="2026-10-31T10:50:01 EET" name="classTeardown" finished-at="2026-10-31T10:50:01 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- classTeardown -->
+        <test-method is-config="true" signature="globalTeardown()[pri:0, instance:com.erp.tests.functional.relocation.RelocationReceivedDateTest@7f6b57f2]" started-at="2026-10-31T10:50:01 EET" name="globalTeardown" finished-at="2026-10-31T10:50:02 EET" duration-ms="90" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- globalTeardown -->
+      </class> <!-- com.erp.tests.functional.relocation.RelocationReceivedDateTest -->
+    </test> <!-- Surefire test -->
+  </suite> <!-- Surefire suite -->
+</testng-results>

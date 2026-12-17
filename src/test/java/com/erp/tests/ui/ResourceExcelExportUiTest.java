@@ -28,12 +28,19 @@ public class ResourceExcelExportUiTest extends BaseUITest {
     public void resourcesDownloadHasIdAsFirstColumn() throws Exception {
         data = new ResourceExportFixture(testContext, apiExecutor);
         data.arrange();
+        var before = data.stableCatalogueIds();
         var exportPage = new ExportAnalyticsPage(page).open().selectResourcesExport();
         exportPage.attachScreenshot("TC-RES-XLS-ID-UI-001 — вибрано Ресурси (Довідник)");
         byte[] bytes = exportPage.downloadResourcesWorkbook();
         data.assertUnchanged();
         ResourceExportAssertions.assertHeaders(bytes);
         ResourceExportAssertions.assertResourceRows(bytes, data.expectedRows());
+        var after = data.stableCatalogueIds();
+        if (before.isEmpty() || after.isEmpty() || !before.equals(after)) {
+            throw new org.testng.SkipException("Full ID comparison blocked: control catalogue changed or was unavailable; "
+                    + "UI download, uniqueness and exact active/archived metadata assertions already passed");
+        }
+        ResourceExportAssertions.assertCompleteIds(bytes, before.orElseThrow());
     }
 
     @AfterMethod(alwaysRun = true)

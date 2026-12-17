@@ -1,0 +1,18 @@
+{
+  "run": "C:\\Users\\gigam\\IdeaProjects\\erp-auto-test\\target\\nsp-output-framework-20261031-01",
+  "counts": {
+    "total": "145",
+    "passed": "145",
+    "failed": "0",
+    "skipped": "0",
+    "ignored": "0"
+  },
+  "configurationFailures": [],
+  "registration": [
+    {
+      "name": "allRunnableErpTestsAreRegisteredInRegressionSuite",
+      "status": "PASS"
+    }
+  ],
+  "execution": "mvn -o surefire:test -Dsuite=framework; exact compiled classes copied from feature run02"
+}

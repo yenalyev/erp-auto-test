@@ -1,0 +1,127 @@
+{
+  "environment": "dev",
+  "timezone": "Europe/Kiev",
+  "utcOffset": "+03:00",
+  "configurationFailures": [],
+  "counts": {
+    "PASS": 6
+  },
+  "executions": [
+    {
+      "testId": "TC-INV-COMMENTS-UI-001",
+      "status": "passed",
+      "source": "target\\inventory-expanded-comments-dev-20261022-final\\allure-results\\9e937d1e-888d-452b-af72-f2ad371f6335-result.json",
+      "method": "com.erp.tests.ui.InventoryExpandedCommentsUiTest.completedCommentsAreVisibleWithoutHover"
+    },
+    {
+      "testId": "TC-INV-COMMENTS-UI-002",
+      "status": "passed",
+      "source": "target\\inventory-expanded-comments-dev-20261022-final\\allure-results\\45183f59-9655-4136-bae0-7a46d0f38b8f-result.json",
+      "method": "com.erp.tests.ui.InventoryExpandedCommentsUiTest.rejectedReasonIsVisibleWithoutHover"
+    },
+    {
+      "testId": "TC-INV-COMMENTS-UI-003",
+      "status": "passed",
+      "source": "target\\inventory-expanded-comments-dev-20261022-final\\allure-results\\e42f4f0a-e0ba-413b-bd5c-ff05cbb8c768-result.json",
+      "method": "com.erp.tests.ui.InventoryExpandedCommentsUiTest.manualClosureShowsOnlyItsOwnComments"
+    },
+    {
+      "testId": "TC-INV-COMMENTS-UI-004",
+      "status": "passed",
+      "source": "target\\inventory-expanded-comments-dev-20261022-final\\allure-results\\dbe2d35a-afff-4ca5-940c-7da60025a298-result.json",
+      "method": "com.erp.tests.ui.InventoryExpandedCommentsUiTest.missingOptionalCommentsLeaveNoStaleText"
+    },
+    {
+      "testId": "TC-INV-COMMENTS-UI-005",
+      "status": "passed",
+      "source": "target\\inventory-expanded-comments-dev-20261022-final\\allure-results\\6e290e66-8063-497a-8537-ab13f066de87-result.json",
+      "method": "com.erp.tests.ui.InventoryExpandedCommentsUiTest.longMultilineCommentsAreFullyExpanded"
+    },
+    {
+      "testId": "TC-INV-COMMENTS-UI-006",
+      "status": "passed",
+      "source": "target\\inventory-expanded-comments-dev-20261022-final\\allure-results\\c4b41e4d-1bd0-4996-ae7e-ca91ac0026fb-result.json",
+      "method": "com.erp.tests.ui.InventoryExpandedCommentsUiTest.filteringAndReloadKeepCommentsWithTheirProcess"
+    }
+  ],
+  "tcmImport": {
+    "projectId": 1,
+    "remoteRunId": "inventory-expanded-comments-dev-20261022-final",
+    "environment": "dev",
+    "suite": "inventory-expanded-comments",
+    "runName": "Інвентаризація — розгорнуті коментарі / dev",
+    "results": [
+      {
+        "testCaseId": "TC-INV-COMMENTS-UI-001",
+        "status": "PASS",
+        "durationMs": 2941,
+        "executedAt": "2026-10-22T13:00:36.183000",
+        "errorMessage": null
+      },
+      {
+        "testCaseId": "TC-INV-COMMENTS-UI-002",
+        "status": "PASS",
+        "durationMs": 2769,
+        "executedAt": "2026-10-22T13:01:07.604000",
+        "errorMessage": null
+      },
+      {
+        "testCaseId": "TC-INV-COMMENTS-UI-003",
+        "status": "PASS",
+        "durationMs": 3077,
+        "executedAt": "2026-10-22T13:00:56.643000",
+        "errorMessage": null
+      },
+      {
+        "testCaseId": "TC-INV-COMMENTS-UI-004",
+        "status": "PASS",
+        "durationMs": 3075,
+        "executedAt": "2026-10-22T13:01:02.226000",
+        "errorMessage": null
+      },
+      {
+        "testCaseId": "TC-INV-COMMENTS-UI-005",
+        "status": "PASS",
+        "durationMs": 3622,
+        "executedAt": "2026-10-22T13:00:50.669000",
+        "errorMessage": null
+      },
+      {
+        "testCaseId": "TC-INV-COMMENTS-UI-006",
+        "status": "PASS",
+        "durationMs": 6334,
+        "executedAt": "2026-10-22T13:00:41.855000",
+        "errorMessage": null
+      }
+    ]
+  },
+  "evidence": {
+    "testng": "docs\\audits\\2026-10-22\\inventory-expanded-comments-dev-evidence\\testng-results.xml",
+    "screenshots": [
+      {
+        "testId": "TC-INV-COMMENTS-UI-001",
+        "path": "docs\\audits\\2026-10-22\\inventory-expanded-comments-dev-evidence\\TC-INV-COMMENTS-UI-001.png"
+      },
+      {
+        "testId": "TC-INV-COMMENTS-UI-002",
+        "path": "docs\\audits\\2026-10-22\\inventory-expanded-comments-dev-evidence\\TC-INV-COMMENTS-UI-002.png"
+      },
+      {
+        "testId": "TC-INV-COMMENTS-UI-003",
+        "path": "docs\\audits\\2026-10-22\\inventory-expanded-comments-dev-evidence\\TC-INV-COMMENTS-UI-003.png"
+      },
+      {
+        "testId": "TC-INV-COMMENTS-UI-004",
+        "path": "docs\\audits\\2026-10-22\\inventory-expanded-comments-dev-evidence\\TC-INV-COMMENTS-UI-004.png"
+      },
+      {
+        "testId": "TC-INV-COMMENTS-UI-005",
+        "path": "docs\\audits\\2026-10-22\\inventory-expanded-comments-dev-evidence\\TC-INV-COMMENTS-UI-005.png"
+      },
+      {
+        "testId": "TC-INV-COMMENTS-UI-006",
+        "path": "docs\\audits\\2026-10-22\\inventory-expanded-comments-dev-evidence\\TC-INV-COMMENTS-UI-006.png"
+      }
+    ]
+  }
+}

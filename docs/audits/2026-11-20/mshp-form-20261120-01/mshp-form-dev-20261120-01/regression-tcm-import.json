@@ -1,0 +1,58 @@
+{
+  "projectId": 1,
+  "remoteRunId": "mshp-form-dev-20261120-01-regression",
+  "environment": "dev",
+  "suite": "low-value-write-off-form",
+  "runName": "МШП — зміни форми — regression",
+  "results": [
+    {
+      "testCaseId": "TC-MSHP-API-003",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "executedAt": "2026-11-20T16:42:46",
+      "errorMessage": "TEST_SETUP_ERROR: stale write-off and inventory fixtures omitted newly required reasons; no product test executed. [Create: {\"errors\":[{\"field\":\"reason\",\"messages\":[\"must not be blank\"]}]}] \nexpected: 200\n but was: 400"
+    },
+    {
+      "testCaseId": "TC-MSHP-API-005",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "executedAt": "2026-11-20T16:42:46",
+      "errorMessage": "TEST_SETUP_ERROR: stale write-off and inventory fixtures omitted newly required reasons; no product test executed. [Create: {\"errors\":[{\"field\":\"reason\",\"messages\":[\"must not be blank\"]}]}] \nexpected: 200\n but was: 400"
+    },
+    {
+      "testCaseId": "TC-MSHP-API-008",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "executedAt": "2026-11-20T16:42:48",
+      "errorMessage": "TEST_SETUP_ERROR: stale write-off and inventory fixtures omitted newly required reasons; no product test executed. [Create: {\"errors\":[{\"field\":\"reason\",\"messages\":[\"must not be blank\"]}]}] \nexpected: 200\n but was: 400"
+    },
+    {
+      "testCaseId": "TC-MSHP-API-009",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "executedAt": "2026-11-20T16:42:47",
+      "errorMessage": "TEST_SETUP_ERROR: stale write-off and inventory fixtures omitted newly required reasons; no product test executed. [Create: {\"errors\":[{\"field\":\"reason\",\"messages\":[\"must not be blank\"]}]}] \nexpected: 200\n but was: 400"
+    },
+    {
+      "testCaseId": "TC-MSHP-API-010",
+      "status": "SKIPPED",
+      "durationMs": 1,
+      "executedAt": "2026-11-20T16:43:11",
+      "errorMessage": "TEST_SETUP_ERROR: stale write-off and inventory fixtures omitted newly required reasons; no product test executed. [Create: {\"errors\":[{\"field\":\"reason\",\"messages\":[\"must not be blank\"]}]}] \nexpected: 200\n but was: 400"
+    },
+    {
+      "testCaseId": "TC-MSHP-UI-011",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "executedAt": "2026-11-20T16:43:13",
+      "errorMessage": "TEST_SETUP_ERROR: stale write-off and inventory fixtures omitted newly required reasons; no product test executed. [Create: {\"errors\":[{\"field\":\"reason\",\"messages\":[\"must not be blank\"]}]}] \nexpected: 200\n but was: 400"
+    },
+    {
+      "testCaseId": "TC-MSHP-UI-012",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "executedAt": "2026-11-20T16:43:11",
+      "errorMessage": "TEST_SETUP_ERROR: stale write-off and inventory fixtures omitted newly required reasons; no product test executed. [Create: {\"errors\":[{\"field\":\"reason\",\"messages\":[\"must not be blank\"]}]}] \nexpected: 200\n but was: 400"
+    }
+  ]
+}

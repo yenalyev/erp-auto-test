@@ -1,0 +1,811 @@
+{
+  "endpoint": "http://localhost:18100",
+  "imported": {
+    "runId": 430,
+    "matched": 15,
+    "created": 15,
+    "updated": 0,
+    "skippedManual": 0,
+    "skippedOutOfScope": 0,
+    "unmatched": [],
+    "outOfScope": []
+  },
+  "run": {
+    "id": 430,
+    "name": "AUTO suite dev 2026-11-24T08:05:24.367039798",
+    "status": "COMPLETED",
+    "environment": "dev",
+    "version": null,
+    "assignee": "autotest",
+    "testPlanId": 96,
+    "testPlanName": "AUTO TP REQ-REL-INVOICE-IMPORT",
+    "startedAt": "2026-11-24T08:05:24.476192",
+    "completedAt": "2026-11-24T08:05:26.025465",
+    "createdAt": "2026-11-24T08:05:24.477176",
+    "items": [
+      {
+        "id": 22244,
+        "testId": "TC-REL-IP-API-001",
+        "title": "Парсинг справжнього XLSX та точні значення",
+        "status": "SKIPPED",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-REL-IP-API-001",
+        "executedAt": "2026-11-24T08:05:25.144948"
+      },
+      {
+        "id": 22245,
+        "testId": "TC-REL-IP-API-002",
+        "title": "Парсинг справжнього legacy XLS",
+        "status": "SKIPPED",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-REL-IP-API-002",
+        "executedAt": "2026-11-24T08:05:25.263783"
+      },
+      {
+        "id": 22246,
+        "testId": "TC-REL-IP-API-003",
+        "title": "Коректні, невідомі та нерозпізнані рядки",
+        "status": "SKIPPED",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-REL-IP-API-003",
+        "executedAt": "2026-11-24T08:05:25.320513"
+      },
+      {
+        "id": 22247,
+        "testId": "TC-REL-IP-API-004",
+        "title": "Інший формат відхиляється",
+        "status": "SKIPPED",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-REL-IP-API-004",
+        "executedAt": "2026-11-24T08:05:25.370263"
+      },
+      {
+        "id": 22248,
+        "testId": "TC-REL-IP-API-005",
+        "title": "Пошкоджений XLSX відхиляється",
+        "status": "SKIPPED",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-REL-IP-API-005",
+        "executedAt": "2026-11-24T08:05:25.428881"
+      },
+      {
+        "id": 22249,
+        "testId": "TC-REL-IP-API-006",
+        "title": "Порожній файл відхиляється",
+        "status": "SKIPPED",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-REL-IP-API-006",
+        "executedAt": "2026-11-24T08:05:25.4907"
+      },
+      {
+        "id": 22250,
+        "testId": "TC-REL-IP-API-007",
+        "title": "Право власної локації не дозволяє парсинг для чужої",
+        "status": "SKIPPED",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-REL-IP-API-007",
+        "executedAt": "2026-11-24T08:05:25.54706"
+      },
+      {
+        "id": 22251,
+        "testId": "TC-REL-IP-API-008",
+        "title": "ACCOUNTING alias має пріоритет над схожою назвою",
+        "status": "SKIPPED",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-REL-IP-API-008",
+        "executedAt": "2026-11-24T08:05:25.603877"
+      },
+      {
+        "id": 22252,
+        "testId": "TC-REL-IP-API-009",
+        "title": "Невідомий шаблон повертає нерозпізнані рядки",
+        "status": "SKIPPED",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-REL-IP-API-009",
+        "executedAt": "2026-11-24T08:05:25.659709"
+      },
+      {
+        "id": 22253,
+        "testId": "TC-REL-IP-API-010",
+        "title": "Конкурентне збереження ACCOUNTING mappings без дублів",
+        "status": "SKIPPED",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-REL-IP-API-010",
+        "executedAt": "2026-11-24T08:05:25.714689"
+      },
+      {
+        "id": 22254,
+        "testId": "TC-REL-IP-UI-001",
+        "title": "Реальне завантаження та скасування імпорту",
+        "status": "FAIL",
+        "actualResult": "Помилка тестової підготовки: використано непідтримуваний storageId замість receiverIds у фільтрі журналу. Бізнес-перевірка парсингу не виконана. Виправлено перед наступним прогоном.",
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-REL-IP-UI-001",
+        "executedAt": "2026-11-24T08:05:25.77074"
+      },
+      {
+        "id": 22255,
+        "testId": "TC-REL-IP-UI-002",
+        "title": "Невідомий рядок, кількість і перенесення в форму",
+        "status": "FAIL",
+        "actualResult": "Помилка тестової підготовки: використано непідтримуваний storageId замість receiverIds у фільтрі журналу. Бізнес-перевірка парсингу не виконана. Виправлено перед наступним прогоном.",
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-REL-IP-UI-002",
+        "executedAt": "2026-11-24T08:05:25.829405"
+      },
+      {
+        "id": 22256,
+        "testId": "TC-REL-IP-UI-003",
+        "title": "Неправильний формат і розмір не викликають парсинг",
+        "status": "FAIL",
+        "actualResult": "Помилка тестової підготовки: використано непідтримуваний storageId замість receiverIds у фільтрі журналу. Бізнес-перевірка парсингу не виконана. Виправлено перед наступним прогоном.",
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-REL-IP-UI-003",
+        "executedAt": "2026-11-24T08:05:25.875194"
+      },
+      {
+        "id": 22257,
+        "testId": "TC-REL-IP-UI-004",
+        "title": "Ручне зіставлення та отримання з файлом зберігаються",
+        "status": "FAIL",
+        "actualResult": "Помилка тестової підготовки: використано непідтримуваний storageId замість receiverIds у фільтрі журналу. Бізнес-перевірка парсингу не виконана. Виправлено перед наступним прогоном.",
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-REL-IP-UI-004",
+        "executedAt": "2026-11-24T08:05:25.926351"
+      },
+      {
+        "id": 22258,
+        "testId": "TC-REL-IP-UI-005",
+        "title": "UI показує невідомий шаблон без apply",
+        "status": "FAIL",
+        "actualResult": "Помилка тестової підготовки: використано непідтримуваний storageId замість receiverIds у фільтрі журналу. Бізнес-перевірка парсингу не виконана. Виправлено перед наступним прогоном.",
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-REL-IP-UI-005",
+        "executedAt": "2026-11-24T08:05:25.978305"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": 2347,
+      "testId": "TC-REL-IP-UI-003",
+      "title": "Неправильний формат і розмір не викликають парсинг",
+      "description": "src/test/java/com/erp/tests/ui/InvoiceImportUiTest.java#invalidUploadDoesNotCallParser",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "UI",
+      "preconditions": "ERP dev; ізольовані parent/recipient/control; власні ресурси. ADMIN для arrange; власний owner для RBAC.",
+      "testData": "Справжні POI XLSX/XLS; UUID marker; cleanup архівує лише власні сутності та перевіряє GET.",
+      "expectedResult": "Повідомлення формату/розміру; діалог не відкрито; запитів invoice-parse немає; дані незмінні.",
+      "tags": "relocation,invoice,excel,automated,dev",
+      "author": "ai-mcp",
+      "jiraIssueKey": null,
+      "dependencies": null,
+      "automation": true,
+      "apiAutomationIds": [],
+      "uiAutomationIds": [
+        "TC-REL-IP-UI-003"
+      ],
+      "parameterized": false,
+      "executionStatus": "FAIL",
+      "executionStatusSource": "AUTO",
+      "executionStatusAt": "2026-11-24T08:05:25.875194",
+      "executionStatusComment": null,
+      "acceptanceCriterionId": 983,
+      "acId": "AC-07",
+      "featureDbId": 194,
+      "featureId": "REQ-REL-INVOICE-IMPORT",
+      "featureTitle": "Парсинг Excel накладних по шаблону",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Спробувати PDF та XLSX >25MiB через реальний input.",
+          "expectedText": "Повідомлення формату/розміру; діалог не відкрито; запитів invoice-parse немає; дані незмінні."
+        }
+      ],
+      "createdAt": "2026-11-24T07:53:37.911517",
+      "updatedAt": "2026-11-24T08:05:25.916759"
+    },
+    {
+      "id": 2376,
+      "testId": "TC-REL-IP-UI-004",
+      "title": "Ручне зіставлення та отримання з файлом зберігаються",
+      "description": "src/test/java/com/erp/tests/ui/InvoiceImportUiTest.java#rememberedMappingAndReceiptPersist",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "UI",
+      "preconditions": "ERP dev; ізольовані parent/recipient/control; власні ресурси. ADMIN для arrange; власний owner для RBAC.",
+      "testData": "Справжні POI XLSX/XLS; UUID marker; cleanup архівує лише власні сутності та перевіряє GET.",
+      "expectedResult": "Повторний parse MATCHED; отримання з номером/датою/кількістю та файлом; stock +1234.5; контроль 0; cleanup видаляє отримання/mappings.",
+      "tags": "relocation,invoice,excel,automated,dev",
+      "author": "ai-mcp",
+      "jiraIssueKey": null,
+      "dependencies": null,
+      "automation": true,
+      "apiAutomationIds": [],
+      "uiAutomationIds": [
+        "TC-REL-IP-UI-004"
+      ],
+      "parameterized": false,
+      "executionStatus": "FAIL",
+      "executionStatusSource": "AUTO",
+      "executionStatusAt": "2026-11-24T08:05:25.926351",
+      "executionStatusComment": null,
+      "acceptanceCriterionId": 982,
+      "acId": "AC-06",
+      "featureDbId": 194,
+      "featureId": "REQ-REL-INVOICE-IMPORT",
+      "featureTitle": "Парсинг Excel накладних по шаблону",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Upload XLSX; manual candidate; remember; apply; replay parse; UI submit receive; GET journal/stock.",
+          "expectedText": "Повторний parse MATCHED; отримання з номером/датою/кількістю та файлом; stock +1234.5; контроль 0; cleanup видаляє отримання/mappings."
+        }
+      ],
+      "createdAt": "2026-11-24T07:58:41.263634",
+      "updatedAt": "2026-11-24T08:05:25.969942"
+    },
+    {
+      "id": 2346,
+      "testId": "TC-REL-IP-UI-002",
+      "title": "Невідомий рядок, кількість і перенесення в форму",
+      "description": "src/test/java/com/erp/tests/ui/InvoiceImportUiTest.java#resolveRowsAndApplyToForm",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "UI",
+      "preconditions": "ERP dev; ізольовані parent/recipient/control; власні ресурси. ADMIN для arrange; власний owner для RBAC.",
+      "testData": "Справжні POI XLSX/XLS; UUID marker; cleanup архівує лише власні сутності та перевіряє GET.",
+      "expectedResult": "Apply блокується на unknown/0; форма містить ресурс, кількість, суму й номер; ERP до submit незмінна.",
+      "tags": "relocation,invoice,excel,automated,dev",
+      "author": "ai-mcp",
+      "jiraIssueKey": null,
+      "dependencies": null,
+      "automation": true,
+      "apiAutomationIds": [],
+      "uiAutomationIds": [
+        "TC-REL-IP-UI-002"
+      ],
+      "parameterized": false,
+      "executionStatus": "FAIL",
+      "executionStatusSource": "AUTO",
+      "executionStatusAt": "2026-11-24T08:05:25.829405",
+      "executionStatusComment": null,
+      "acceptanceCriterionId": 981,
+      "acId": "AC-05",
+      "featureDbId": 194,
+      "featureId": "REQ-REL-INVOICE-IMPORT",
+      "featureTitle": "Парсинг Excel накладних по шаблону",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Завантажити partial XLSX; обрати own source; видалити unknown; quantity=0, потім 1234.5; apply без remember.",
+          "expectedText": "Apply блокується на unknown/0; форма містить ресурс, кількість, суму й номер; ERP до submit незмінна."
+        }
+      ],
+      "createdAt": "2026-11-24T07:53:33.209414",
+      "updatedAt": "2026-11-24T08:05:25.868221"
+    },
+    {
+      "id": 2377,
+      "testId": "TC-REL-IP-UI-005",
+      "title": "UI показує невідомий шаблон без apply",
+      "description": "src/test/java/com/erp/tests/ui/InvoiceImportUiTest.java#unknownTemplateHasNoApplicableRows",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "UI",
+      "preconditions": "ERP dev; ізольовані parent/recipient/control; власні ресурси. ADMIN для arrange; власний owner для RBAC.",
+      "testData": "Справжні POI XLSX/XLS; UUID marker; cleanup архівує лише власні сутності та перевіряє GET.",
+      "expectedResult": "Два unrecognized; рядків немає; apply disabled; ERP незмінна.",
+      "tags": "relocation,invoice,excel,automated,dev",
+      "author": "ai-mcp",
+      "jiraIssueKey": null,
+      "dependencies": null,
+      "automation": true,
+      "apiAutomationIds": [],
+      "uiAutomationIds": [
+        "TC-REL-IP-UI-005"
+      ],
+      "parameterized": false,
+      "executionStatus": "FAIL",
+      "executionStatusSource": "AUTO",
+      "executionStatusAt": "2026-11-24T08:05:25.978305",
+      "executionStatusComment": null,
+      "acceptanceCriterionId": 983,
+      "acId": "AC-07",
+      "featureDbId": 194,
+      "featureId": "REQ-REL-INVOICE-IMPORT",
+      "featureTitle": "Парсинг Excel накладних по шаблону",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Upload XLSX без заголовків; переглянути unrecognized; cancel.",
+          "expectedText": "Два unrecognized; рядків немає; apply disabled; ERP незмінна."
+        }
+      ],
+      "createdAt": "2026-11-24T07:58:45.700562",
+      "updatedAt": "2026-11-24T08:05:26.032222"
+    },
+    {
+      "id": 2345,
+      "testId": "TC-REL-IP-UI-001",
+      "title": "Реальне завантаження та скасування імпорту",
+      "description": "src/test/java/com/erp/tests/ui/InvoiceImportUiTest.java#uploadPreviewAndCancel",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "UI",
+      "preconditions": "ERP dev; ізольовані parent/recipient/control; власні ресурси. ADMIN для arrange; власний owner для RBAC.",
+      "testData": "Справжні POI XLSX/XLS; UUID marker; cleanup архівує лише власні сутності та перевіряє GET.",
+      "expectedResult": "Реквізити/рядок/числа відображено; після cancel форма та ERP незмінні.",
+      "tags": "relocation,invoice,excel,automated,dev",
+      "author": "ai-mcp",
+      "jiraIssueKey": null,
+      "dependencies": null,
+      "automation": true,
+      "apiAutomationIds": [],
+      "uiAutomationIds": [
+        "TC-REL-IP-UI-001"
+      ],
+      "parameterized": false,
+      "executionStatus": "FAIL",
+      "executionStatusSource": "AUTO",
+      "executionStatusAt": "2026-11-24T08:05:25.77074",
+      "executionStatusComment": null,
+      "acceptanceCriterionId": 981,
+      "acId": "AC-05",
+      "featureDbId": 194,
+      "featureId": "REQ-REL-INVOICE-IMPORT",
+      "featureTitle": "Парсинг Excel накладних по шаблону",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "ADMIN: own workspace; XLSX через input file; перегляд і cancel.",
+          "expectedText": "Реквізити/рядок/числа відображено; після cancel форма та ERP незмінні."
+        }
+      ],
+      "createdAt": "2026-11-24T07:53:28.67258",
+      "updatedAt": "2026-11-24T08:05:25.822768"
+    },
+    {
+      "id": 2373,
+      "testId": "TC-REL-IP-API-008",
+      "title": "ACCOUNTING alias має пріоритет над схожою назвою",
+      "description": "src/test/java/com/erp/tests/functional/invoice/InvoiceImportApiTest.java#accountingAliasOverridesNameSuggestions",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "FUNCTIONAL",
+      "preconditions": "ERP dev; ізольовані parent/recipient/control; власні ресурси. ADMIN для arrange; власний owner для RBAC.",
+      "testData": "Справжні POI XLSX/XLS; UUID marker; cleanup архівує лише власні сутності та перевіряє GET.",
+      "expectedResult": "Спочатку SUGGESTED, після alias MATCHED на sibling; stock і journal незмінні.",
+      "tags": "relocation,invoice,excel,automated,dev",
+      "author": "ai-mcp",
+      "jiraIssueKey": null,
+      "dependencies": null,
+      "automation": true,
+      "apiAutomationIds": [
+        "TC-REL-IP-API-008"
+      ],
+      "uiAutomationIds": [],
+      "parameterized": false,
+      "executionStatus": "SKIPPED",
+      "executionStatusSource": "AUTO",
+      "executionStatusAt": "2026-11-24T08:05:25.603877",
+      "executionStatusComment": null,
+      "acceptanceCriterionId": 978,
+      "acId": "AC-02",
+      "featureDbId": 194,
+      "featureId": "REQ-REL-INVOICE-IMPORT",
+      "featureTitle": "Парсинг Excel накладних по шаблону",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Parse схожої назви; створити alias articleCode на sibling; replay того самого файлу.",
+          "expectedText": "Спочатку SUGGESTED, після alias MATCHED на sibling; stock і journal незмінні."
+        }
+      ],
+      "createdAt": "2026-11-24T07:58:13.039617",
+      "updatedAt": "2026-11-24T08:05:25.649925"
+    },
+    {
+      "id": 2342,
+      "testId": "TC-REL-IP-API-005",
+      "title": "Пошкоджений XLSX відхиляється",
+      "description": "src/test/java/com/erp/tests/functional/invoice/InvoiceImportApiTest.java#brokenWorkbookIsRejected",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "FUNCTIONAL",
+      "preconditions": "ERP dev; ізольовані parent/recipient/control; власні ресурси. ADMIN для arrange; власний owner для RBAC.",
+      "testData": "Справжні POI XLSX/XLS; UUID marker; cleanup архівує лише власні сутності та перевіряє GET.",
+      "expectedResult": "400; errors містить file; стан незмінний.",
+      "tags": "relocation,invoice,excel,automated,dev",
+      "author": "ai-mcp",
+      "jiraIssueKey": null,
+      "dependencies": null,
+      "automation": true,
+      "apiAutomationIds": [
+        "TC-REL-IP-API-005"
+      ],
+      "uiAutomationIds": [],
+      "parameterized": false,
+      "executionStatus": "SKIPPED",
+      "executionStatusSource": "AUTO",
+      "executionStatusAt": "2026-11-24T08:05:25.428881",
+      "executionStatusComment": null,
+      "acceptanceCriterionId": 979,
+      "acId": "AC-03",
+      "featureDbId": 194,
+      "featureId": "REQ-REL-INVOICE-IMPORT",
+      "featureTitle": "Парсинг Excel накладних по шаблону",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Файл invoice.xlsx із байтами 1,2,3.",
+          "expectedText": "400; errors містить file; стан незмінний."
+        }
+      ],
+      "createdAt": "2026-11-24T07:53:14.984621",
+      "updatedAt": "2026-11-24T08:05:25.482394"
+    },
+    {
+      "id": 2375,
+      "testId": "TC-REL-IP-API-010",
+      "title": "Конкурентне збереження ACCOUNTING mappings без дублів",
+      "description": "src/test/java/com/erp/tests/functional/invoice/InvoiceImportApiTest.java#concurrentAccountingMappingsStayUnique",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "FUNCTIONAL",
+      "preconditions": "ERP dev; ізольовані parent/recipient/control; власні ресурси. ADMIN для arrange; власний owner для RBAC.",
+      "testData": "Справжні POI XLSX/XLS; UUID marker; cleanup архівує лише власні сутності та перевіряє GET.",
+      "expectedResult": "Запити перекриваються; обидва 2xx; один запис на унікальну трійку source/externalId/resourceId; контроль незмінний.",
+      "tags": "relocation,invoice,excel,automated,dev",
+      "author": "ai-mcp",
+      "jiraIssueKey": null,
+      "dependencies": null,
+      "automation": true,
+      "apiAutomationIds": [
+        "TC-REL-IP-API-010"
+      ],
+      "uiAutomationIds": [],
+      "parameterized": false,
+      "executionStatus": "SKIPPED",
+      "executionStatusSource": "AUTO",
+      "executionStatusAt": "2026-11-24T08:05:25.714689",
+      "executionStatusComment": null,
+      "acceptanceCriterionId": 982,
+      "acId": "AC-06",
+      "featureDbId": 194,
+      "featureId": "REQ-REL-INVOICE-IMPORT",
+      "featureTitle": "Парсинг Excel накладних по шаблону",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Прогріти сесію; barrier: однаковий mapping двічі, потім сумісні mappings двох ресурсів одного externalId; GET.",
+          "expectedText": "Запити перекриваються; обидва 2xx; один запис на унікальну трійку source/externalId/resourceId; контроль незмінний."
+        }
+      ],
+      "createdAt": "2026-11-24T07:58:22.571261",
+      "updatedAt": "2026-11-24T08:05:25.761365"
+    },
+    {
+      "id": 2343,
+      "testId": "TC-REL-IP-API-006",
+      "title": "Порожній файл відхиляється",
+      "description": "src/test/java/com/erp/tests/functional/invoice/InvoiceImportApiTest.java#emptyWorkbookIsRejected",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "FUNCTIONAL",
+      "preconditions": "ERP dev; ізольовані parent/recipient/control; власні ресурси. ADMIN для arrange; власний owner для RBAC.",
+      "testData": "Справжні POI XLSX/XLS; UUID marker; cleanup архівує лише власні сутності та перевіряє GET.",
+      "expectedResult": "400; errors містить file; стан незмінний.",
+      "tags": "relocation,invoice,excel,automated,dev",
+      "author": "ai-mcp",
+      "jiraIssueKey": null,
+      "dependencies": null,
+      "automation": true,
+      "apiAutomationIds": [
+        "TC-REL-IP-API-006"
+      ],
+      "uiAutomationIds": [],
+      "parameterized": false,
+      "executionStatus": "SKIPPED",
+      "executionStatusSource": "AUTO",
+      "executionStatusAt": "2026-11-24T08:05:25.4907",
+      "executionStatusComment": null,
+      "acceptanceCriterionId": 979,
+      "acId": "AC-03",
+      "featureDbId": 194,
+      "featureId": "REQ-REL-INVOICE-IMPORT",
+      "featureTitle": "Парсинг Excel накладних по шаблону",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Порожній invoice.xlsx.",
+          "expectedText": "400; errors містить file; стан незмінний."
+        }
+      ],
+      "createdAt": "2026-11-24T07:53:19.572224",
+      "updatedAt": "2026-11-24T08:05:25.539263"
+    },
+    {
+      "id": 2340,
+      "testId": "TC-REL-IP-API-003",
+      "title": "Коректні, невідомі та нерозпізнані рядки",
+      "description": "src/test/java/com/erp/tests/functional/invoice/InvoiceImportApiTest.java#partialRowsRemainAvailable",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "FUNCTIONAL",
+      "preconditions": "ERP dev; ізольовані parent/recipient/control; власні ресурси. ADMIN для arrange; власний owner для RBAC.",
+      "testData": "Справжні POI XLSX/XLS; UUID marker; cleanup архівує лише власні сутності та перевіряє GET.",
+      "expectedResult": "Два рядки; MATCHED/UNMATCHED; один unrecognized; підсумок виключено; дані незмінні.",
+      "tags": "relocation,invoice,excel,automated,dev",
+      "author": "ai-mcp",
+      "jiraIssueKey": null,
+      "dependencies": null,
+      "automation": true,
+      "apiAutomationIds": [
+        "TC-REL-IP-API-003"
+      ],
+      "uiAutomationIds": [],
+      "parameterized": false,
+      "executionStatus": "SKIPPED",
+      "executionStatusSource": "AUTO",
+      "executionStatusAt": "2026-11-24T08:05:25.320513",
+      "executionStatusComment": null,
+      "acceptanceCriterionId": 978,
+      "acId": "AC-02",
+      "featureDbId": 194,
+      "featureId": "REQ-REL-INVOICE-IMPORT",
+      "featureTitle": "Парсинг Excel накладних по шаблону",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Відомий ресурс, нечислова кількість, невідомий товар.",
+          "expectedText": "Два рядки; MATCHED/UNMATCHED; один unrecognized; підсумок виключено; дані незмінні."
+        }
+      ],
+      "createdAt": "2026-11-24T07:53:05.736634",
+      "updatedAt": "2026-11-24T08:05:25.361197"
+    },
+    {
+      "id": 2344,
+      "testId": "TC-REL-IP-API-007",
+      "title": "Право власної локації не дозволяє парсинг для чужої",
+      "description": "src/test/java/com/erp/tests/functional/invoice/InvoiceImportApiTest.java#recipientPermissionIsEnforced",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "FUNCTIONAL",
+      "preconditions": "ERP dev; ізольовані parent/recipient/control; власні ресурси. ADMIN для arrange; власний owner для RBAC.",
+      "testData": "Справжні POI XLSX/XLS; UUID marker; cleanup архівує лише власні сутності та перевіряє GET.",
+      "expectedResult": "200 для дозволеної, 403 для контрольної; обидві локації та каталог незмінні.",
+      "tags": "relocation,invoice,excel,automated,dev",
+      "author": "ai-mcp",
+      "jiraIssueKey": null,
+      "dependencies": null,
+      "automation": true,
+      "apiAutomationIds": [
+        "TC-REL-IP-API-007"
+      ],
+      "uiAutomationIds": [],
+      "parameterized": false,
+      "executionStatus": "SKIPPED",
+      "executionStatusSource": "AUTO",
+      "executionStatusAt": "2026-11-24T08:05:25.54706",
+      "executionStatusComment": null,
+      "acceptanceCriterionId": 980,
+      "acId": "AC-04",
+      "featureDbId": 194,
+      "featureId": "REQ-REL-INVOICE-IMPORT",
+      "featureTitle": "Парсинг Excel накладних по шаблону",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Новий location owner на recipient; той самий XLSX на recipient/control.",
+          "expectedText": "200 для дозволеної, 403 для контрольної; обидві локації та каталог незмінні."
+        }
+      ],
+      "createdAt": "2026-11-24T07:53:24.152166",
+      "updatedAt": "2026-11-24T08:05:25.595825"
+    },
+    {
+      "id": 2374,
+      "testId": "TC-REL-IP-API-009",
+      "title": "Невідомий шаблон повертає нерозпізнані рядки",
+      "description": "src/test/java/com/erp/tests/functional/invoice/InvoiceImportApiTest.java#unknownTemplateReturnsUnrecognizedRows",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "FUNCTIONAL",
+      "preconditions": "ERP dev; ізольовані parent/recipient/control; власні ресурси. ADMIN для arrange; власний owner для RBAC.",
+      "testData": "Справжні POI XLSX/XLS; UUID marker; cleanup архівує лише власні сутності та перевіряє GET.",
+      "expectedResult": "200; lines порожній; 2 unrecognizedRows; стан незмінний.",
+      "tags": "relocation,invoice,excel,automated,dev",
+      "author": "ai-mcp",
+      "jiraIssueKey": null,
+      "dependencies": null,
+      "automation": true,
+      "apiAutomationIds": [
+        "TC-REL-IP-API-009"
+      ],
+      "uiAutomationIds": [],
+      "parameterized": false,
+      "executionStatus": "SKIPPED",
+      "executionStatusSource": "AUTO",
+      "executionStatusAt": "2026-11-24T08:05:25.659709",
+      "executionStatusComment": null,
+      "acceptanceCriterionId": 983,
+      "acId": "AC-07",
+      "featureDbId": 194,
+      "featureId": "REQ-REL-INVOICE-IMPORT",
+      "featureTitle": "Парсинг Excel накладних по шаблону",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Справжній XLSX без заголовків таблиці.",
+          "expectedText": "200; lines порожній; 2 unrecognizedRows; стан незмінний."
+        }
+      ],
+      "createdAt": "2026-11-24T07:58:17.868634",
+      "updatedAt": "2026-11-24T08:05:25.70578"
+    },
+    {
+      "id": 2341,
+      "testId": "TC-REL-IP-API-004",
+      "title": "Інший формат відхиляється",
+      "description": "src/test/java/com/erp/tests/functional/invoice/InvoiceImportApiTest.java#unsupportedFileIsRejected",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "FUNCTIONAL",
+      "preconditions": "ERP dev; ізольовані parent/recipient/control; власні ресурси. ADMIN для arrange; власний owner для RBAC.",
+      "testData": "Справжні POI XLSX/XLS; UUID marker; cleanup архівує лише власні сутності та перевіряє GET.",
+      "expectedResult": "400; errors містить file; стан незмінний.",
+      "tags": "relocation,invoice,excel,automated,dev",
+      "author": "ai-mcp",
+      "jiraIssueKey": null,
+      "dependencies": null,
+      "automation": true,
+      "apiAutomationIds": [
+        "TC-REL-IP-API-004"
+      ],
+      "uiAutomationIds": [],
+      "parameterized": false,
+      "executionStatus": "SKIPPED",
+      "executionStatusSource": "AUTO",
+      "executionStatusAt": "2026-11-24T08:05:25.370263",
+      "executionStatusComment": null,
+      "acceptanceCriterionId": 979,
+      "acId": "AC-03",
+      "featureDbId": 194,
+      "featureId": "REQ-REL-INVOICE-IMPORT",
+      "featureTitle": "Парсинг Excel накладних по шаблону",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Файл invoice.pdf із довільними байтами.",
+          "expectedText": "400; errors містить file; стан незмінний."
+        }
+      ],
+      "createdAt": "2026-11-24T07:53:10.383195",
+      "updatedAt": "2026-11-24T08:05:25.415969"
+    },
+    {
+      "id": 2339,
+      "testId": "TC-REL-IP-API-002",
+      "title": "Парсинг справжнього legacy XLS",
+      "description": "src/test/java/com/erp/tests/functional/invoice/InvoiceImportApiTest.java#xlsPreservesInvoiceValues",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "FUNCTIONAL",
+      "preconditions": "ERP dev; ізольовані parent/recipient/control; власні ресурси. ADMIN для arrange; власний owner для RBAC.",
+      "testData": "Справжні POI XLSX/XLS; UUID marker; cleanup архівує лише власні сутності та перевіряє GET.",
+      "expectedResult": "Ті самі значення й зіставлення; ізоляція.",
+      "tags": "relocation,invoice,excel,automated,dev",
+      "author": "ai-mcp",
+      "jiraIssueKey": null,
+      "dependencies": null,
+      "automation": true,
+      "apiAutomationIds": [
+        "TC-REL-IP-API-002"
+      ],
+      "uiAutomationIds": [],
+      "parameterized": false,
+      "executionStatus": "SKIPPED",
+      "executionStatusSource": "AUTO",
+      "executionStatusAt": "2026-11-24T08:05:25.263783",
+      "executionStatusComment": null,
+      "acceptanceCriterionId": 977,
+      "acId": "AC-01",
+      "featureDbId": 194,
+      "featureId": "REQ-REL-INVOICE-IMPORT",
+      "featureTitle": "Парсинг Excel накладних по шаблону",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Той самий шаблон у HSSF XLS.",
+          "expectedText": "Ті самі значення й зіставлення; ізоляція."
+        }
+      ],
+      "createdAt": "2026-11-24T07:53:00.942653",
+      "updatedAt": "2026-11-24T08:05:25.312015"
+    },
+    {
+      "id": 2338,
+      "testId": "TC-REL-IP-API-001",
+      "title": "Парсинг справжнього XLSX та точні значення",
+      "description": "src/test/java/com/erp/tests/functional/invoice/InvoiceImportApiTest.java#xlsxPreservesInvoiceValues",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "FUNCTIONAL",
+      "preconditions": "ERP dev; ізольовані parent/recipient/control; власні ресурси. ADMIN для arrange; власний owner для RBAC.",
+      "testData": "Справжні POI XLSX/XLS; UUID marker; cleanup архівує лише власні сутності та перевіряє GET.",
+      "expectedResult": "200; номер/дата/сторони/одиниця; MATCHED, один рядок; каталог, journal та залишки незмінні.",
+      "tags": "relocation,invoice,excel,automated,dev",
+      "author": "ai-mcp",
+      "jiraIssueKey": null,
+      "dependencies": null,
+      "automation": true,
+      "apiAutomationIds": [
+        "TC-REL-IP-API-001"
+      ],
+      "uiAutomationIds": [],
+      "parameterized": false,
+      "executionStatus": "SKIPPED",
+      "executionStatusSource": "AUTO",
+      "executionStatusAt": "2026-11-24T08:05:25.144948",
+      "executionStatusComment": null,
+      "acceptanceCriterionId": 977,
+      "acId": "AC-01",
+      "featureDbId": 194,
+      "featureId": "REQ-REL-INVOICE-IMPORT",
+      "featureTitle": "Парсинг Excel накладних по шаблону",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "XLSX: 1234,5 × 2,50; сума 3086,25; точна назва ресурсу.",
+          "expectedText": "200; номер/дата/сторони/одиниця; MATCHED, один рядок; каталог, journal та залишки незмінні."
+        }
+      ],
+      "createdAt": "2026-11-24T07:52:56.339016",
+      "updatedAt": "2026-11-24T08:05:25.251386"
+    }
+  ],
+  "readbackVerified": true
+}

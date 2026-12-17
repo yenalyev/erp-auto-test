@@ -1,0 +1,285 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testng-results ignored="0" total="6" passed="4" failed="2" skipped="0">
+  <reporter-output>
+  </reporter-output>
+  <suite started-at="2026-10-27T15:40:40 EET" name="Production alternative batch numbering" finished-at="2026-10-27T15:45:00 EET" duration-ms="260249">
+    <groups>
+    </groups>
+    <test started-at="2026-10-27T15:40:40 EET" name="Same-day alternative recipe API and UI" finished-at="2026-10-27T15:45:00 EET" duration-ms="260249">
+      <class name="com.erp.tests.functional.production.ProductionAlternativeBatchApiTest">
+        <test-method is-config="true" signature="globalSetup()[pri:0, instance:com.erp.tests.functional.production.ProductionAlternativeBatchApiTest@6367a688]" started-at="2026-10-27T15:40:32 EET" name="globalSetup" finished-at="2026-10-27T15:40:40 EET" duration-ms="7936" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- globalSetup -->
+        <test-method is-config="true" signature="baseTestClassSetup()[pri:0, instance:com.erp.tests.functional.production.ProductionAlternativeBatchApiTest@6367a688]" started-at="2026-10-27T15:40:40 EET" name="baseTestClassSetup" finished-at="2026-10-27T15:40:40 EET" duration-ms="19" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- baseTestClassSetup -->
+        <test-method is-config="true" signature="setupFunctionalContext()[pri:0, instance:com.erp.tests.functional.production.ProductionAlternativeBatchApiTest@6367a688]" started-at="2026-10-27T15:40:40 EET" name="setupFunctionalContext" finished-at="2026-10-27T15:40:40 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- setupFunctionalContext -->
+        <test-method is-config="true" signature="prepareAlternativeRecipes()[pri:0, instance:com.erp.tests.functional.production.ProductionAlternativeBatchApiTest@6367a688]" started-at="2026-10-27T15:40:40 EET" name="prepareAlternativeRecipes" finished-at="2026-10-27T15:41:12 EET" depends-on-methods="com.erp.tests.BaseTest.baseTestClassSetup" duration-ms="32092" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- prepareAlternativeRecipes -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.production.ProductionAlternativeBatchApiTest@6367a688]" started-at="2026-10-27T15:41:12 EET" name="testSetup" finished-at="2026-10-27T15:41:12 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="conflictingBulkIsAtomic()[pri:0, instance:com.erp.tests.functional.production.ProductionAlternativeBatchApiTest@6367a688]" started-at="2026-10-27T15:41:13 EET" name="conflictingBulkIsAtomic" finished-at="2026-10-27T15:41:26 EET" duration-ms="13866" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- conflictingBulkIsAtomic -->
+        <test-method is-config="true" signature="cleanupRecords()[pri:0, instance:com.erp.tests.functional.production.ProductionAlternativeBatchApiTest@6367a688]" started-at="2026-10-27T15:41:26 EET" name="cleanupRecords" finished-at="2026-10-27T15:41:28 EET" duration-ms="1116" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupRecords -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.production.ProductionAlternativeBatchApiTest@6367a688]" started-at="2026-10-27T15:41:28 EET" name="testTeardown" finished-at="2026-10-27T15:41:28 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.production.ProductionAlternativeBatchApiTest@6367a688]" started-at="2026-10-27T15:41:28 EET" name="testSetup" finished-at="2026-10-27T15:41:28 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="differentRecipesAndRepeatOnSameDay()[pri:0, instance:com.erp.tests.functional.production.ProductionAlternativeBatchApiTest@6367a688]" started-at="2026-10-27T15:41:28 EET" name="differentRecipesAndRepeatOnSameDay" finished-at="2026-10-27T15:41:49 EET" duration-ms="21025" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- differentRecipesAndRepeatOnSameDay -->
+        <test-method is-config="true" signature="cleanupRecords()[pri:0, instance:com.erp.tests.functional.production.ProductionAlternativeBatchApiTest@6367a688]" started-at="2026-10-27T15:41:49 EET" name="cleanupRecords" finished-at="2026-10-27T15:41:52 EET" duration-ms="3494" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupRecords -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.production.ProductionAlternativeBatchApiTest@6367a688]" started-at="2026-10-27T15:41:52 EET" name="testTeardown" finished-at="2026-10-27T15:41:52 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.production.ProductionAlternativeBatchApiTest@6367a688]" started-at="2026-10-27T15:41:52 EET" name="testSetup" finished-at="2026-10-27T15:41:52 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="foreignLocationIsForbidden()[pri:0, instance:com.erp.tests.functional.production.ProductionAlternativeBatchApiTest@6367a688]" started-at="2026-10-27T15:41:52 EET" name="foreignLocationIsForbidden" finished-at="2026-10-27T15:42:04 EET" duration-ms="11539" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- foreignLocationIsForbidden -->
+        <test-method is-config="true" signature="cleanupRecords()[pri:0, instance:com.erp.tests.functional.production.ProductionAlternativeBatchApiTest@6367a688]" started-at="2026-10-27T15:42:04 EET" name="cleanupRecords" finished-at="2026-10-27T15:42:04 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupRecords -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.production.ProductionAlternativeBatchApiTest@6367a688]" started-at="2026-10-27T15:42:04 EET" name="testTeardown" finished-at="2026-10-27T15:42:04 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="cleanupFixture()[pri:0, instance:com.erp.tests.functional.production.ProductionAlternativeBatchApiTest@6367a688]" started-at="2026-10-27T15:42:04 EET" name="cleanupFixture" finished-at="2026-10-27T15:42:24 EET" duration-ms="19823" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupFixture -->
+        <test-method is-config="true" signature="classTeardown()[pri:0, instance:com.erp.tests.functional.production.ProductionAlternativeBatchApiTest@6367a688]" started-at="2026-10-27T15:42:24 EET" name="classTeardown" finished-at="2026-10-27T15:42:24 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- classTeardown -->
+        <test-method is-config="true" signature="globalTeardown()[pri:0, instance:com.erp.tests.functional.production.ProductionAlternativeBatchApiTest@6367a688]" started-at="2026-10-27T15:45:01 EET" name="globalTeardown" finished-at="2026-10-27T15:45:01 EET" duration-ms="126" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- globalTeardown -->
+      </class> <!-- com.erp.tests.functional.production.ProductionAlternativeBatchApiTest -->
+      <class name="com.erp.tests.ui.ProductionAlternativeBatchUiTest">
+        <test-method is-config="true" signature="baseTestClassSetup()[pri:0, instance:com.erp.tests.ui.ProductionAlternativeBatchUiTest@4ea17147]" started-at="2026-10-27T15:42:24 EET" name="baseTestClassSetup" finished-at="2026-10-27T15:42:48 EET" duration-ms="24052" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- baseTestClassSetup -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.ProductionAlternativeBatchUiTest@4ea17147]" started-at="2026-10-27T15:42:48 EET" name="testSetup" finished-at="2026-10-27T15:42:48 EET" duration-ms="186" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method is-config="true" signature="useIsolatedOwner()[pri:0, instance:com.erp.tests.ui.ProductionAlternativeBatchUiTest@4ea17147]" started-at="2026-10-27T15:42:48 EET" name="useIsolatedOwner" finished-at="2026-10-27T15:42:48 EET" duration-ms="47" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- useIsolatedOwner -->
+        <test-method signature="changingAlternativeChangesAutomaticBatch()[pri:0, instance:com.erp.tests.ui.ProductionAlternativeBatchUiTest@4ea17147]" started-at="2026-10-27T15:42:48 EET" name="changingAlternativeChangesAutomaticBatch" finished-at="2026-10-27T15:43:23 EET" duration-ms="35099" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- changingAlternativeChangesAutomaticBatch -->
+        <test-method is-config="true" signature="cleanupRecords()[pri:0, instance:com.erp.tests.ui.ProductionAlternativeBatchUiTest@4ea17147]" started-at="2026-10-27T15:43:23 EET" name="cleanupRecords" finished-at="2026-10-27T15:43:25 EET" duration-ms="2108" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupRecords -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.ProductionAlternativeBatchUiTest@4ea17147]" started-at="2026-10-27T15:43:25 EET" name="uiTestTeardown" finished-at="2026-10-27T15:43:25 EET" duration-ms="25" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.ProductionAlternativeBatchUiTest@4ea17147]" started-at="2026-10-27T15:43:25 EET" name="testTeardown" finished-at="2026-10-27T15:43:25 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.ProductionAlternativeBatchUiTest@4ea17147]" started-at="2026-10-27T15:43:25 EET" name="testSetup" finished-at="2026-10-27T15:43:25 EET" duration-ms="242" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method is-config="true" signature="useIsolatedOwner()[pri:0, instance:com.erp.tests.ui.ProductionAlternativeBatchUiTest@4ea17147]" started-at="2026-10-27T15:43:25 EET" name="useIsolatedOwner" finished-at="2026-10-27T15:43:26 EET" duration-ms="519" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- useIsolatedOwner -->
+        <test-method signature="eitherGroupChangesAutomaticBatch()[pri:0, instance:com.erp.tests.ui.ProductionAlternativeBatchUiTest@4ea17147]" started-at="2026-10-27T15:43:26 EET" name="eitherGroupChangesAutomaticBatch" finished-at="2026-10-27T15:44:10 EET" duration-ms="43561" status="FAIL">
+          <exception class="java.lang.AssertionError">
+            <message>
+              <![CDATA[[A new recipe must use a different automatic batch] 
+Expecting
+  ["27.10.2026-6135-3", "27.10.2026-6135-4"]
+not to contain
+  ["27.10.2026-6135-4"]
+but found
+  ["27.10.2026-6135-4"]
+]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[java.lang.AssertionError: [A new recipe must use a different automatic batch] 
+Expecting
+  ["27.10.2026-6135-3", "27.10.2026-6135-4"]
+not to contain
+  ["27.10.2026-6135-4"]
+but found
+  ["27.10.2026-6135-4"]
+
+at com.erp.tests.ui.ProductionAlternativeBatchUiTest.runRecipes(ProductionAlternativeBatchUiTest.java:84)
+at com.erp.tests.ui.ProductionAlternativeBatchUiTest.eitherGroupChangesAutomaticBatch(ProductionAlternativeBatchUiTest.java:60)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)
+at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:686)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
+at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
+at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:992)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)
+at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)
+at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+at org.testng.TestRunner.privateRun(TestRunner.java:739)
+at org.testng.TestRunner.run(TestRunner.java:614)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+at org.testng.TestNG.runSuites(TestNG.java:1112)
+at org.testng.TestNG.run(TestNG.java:1079)
+at org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:308)
+at org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:71)
+at org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:113)
+at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+]]>
+            </full-stacktrace>
+          </exception> <!-- java.lang.AssertionError -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- eitherGroupChangesAutomaticBatch -->
+        <test-method is-config="true" signature="cleanupRecords()[pri:0, instance:com.erp.tests.ui.ProductionAlternativeBatchUiTest@4ea17147]" started-at="2026-10-27T15:44:10 EET" name="cleanupRecords" finished-at="2026-10-27T15:44:12 EET" duration-ms="2055" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupRecords -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.ProductionAlternativeBatchUiTest@4ea17147]" started-at="2026-10-27T15:44:12 EET" name="uiTestTeardown" finished-at="2026-10-27T15:44:12 EET" duration-ms="3" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.ProductionAlternativeBatchUiTest@4ea17147]" started-at="2026-10-27T15:44:12 EET" name="testTeardown" finished-at="2026-10-27T15:44:12 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.ProductionAlternativeBatchUiTest@4ea17147]" started-at="2026-10-27T15:44:12 EET" name="testSetup" finished-at="2026-10-27T15:44:12 EET" duration-ms="111" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method is-config="true" signature="useIsolatedOwner()[pri:0, instance:com.erp.tests.ui.ProductionAlternativeBatchUiTest@4ea17147]" started-at="2026-10-27T15:44:12 EET" name="useIsolatedOwner" finished-at="2026-10-27T15:44:12 EET" duration-ms="250" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- useIsolatedOwner -->
+        <test-method signature="secondProductionAllowsAnotherAlternative()[pri:0, instance:com.erp.tests.ui.ProductionAlternativeBatchUiTest@4ea17147]" started-at="2026-10-27T15:44:12 EET" name="secondProductionAllowsAnotherAlternative" finished-at="2026-10-27T15:44:39 EET" duration-ms="27185" status="FAIL">
+          <exception class="java.lang.AssertionError">
+            <message>
+              <![CDATA[[A new recipe must use a different automatic batch] 
+Expecting
+  ["27.10.2026-6135-5"]
+not to contain
+  ["27.10.2026-6135-5"]
+but found
+  ["27.10.2026-6135-5"]
+]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[java.lang.AssertionError: [A new recipe must use a different automatic batch] 
+Expecting
+  ["27.10.2026-6135-5"]
+not to contain
+  ["27.10.2026-6135-5"]
+but found
+  ["27.10.2026-6135-5"]
+
+at com.erp.tests.ui.ProductionAlternativeBatchUiTest.runRecipes(ProductionAlternativeBatchUiTest.java:84)
+at com.erp.tests.ui.ProductionAlternativeBatchUiTest.secondProductionAllowsAnotherAlternative(ProductionAlternativeBatchUiTest.java:53)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)
+at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:686)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
+at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
+at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:992)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)
+at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)
+at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+at org.testng.TestRunner.privateRun(TestRunner.java:739)
+at org.testng.TestRunner.run(TestRunner.java:614)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+at org.testng.TestNG.runSuites(TestNG.java:1112)
+at org.testng.TestNG.run(TestNG.java:1079)
+at org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:308)
+at org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:71)
+at org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:113)
+at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+]]>
+            </full-stacktrace>
+          </exception> <!-- java.lang.AssertionError -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- secondProductionAllowsAnotherAlternative -->
+        <test-method is-config="true" signature="cleanupRecords()[pri:0, instance:com.erp.tests.ui.ProductionAlternativeBatchUiTest@4ea17147]" started-at="2026-10-27T15:44:40 EET" name="cleanupRecords" finished-at="2026-10-27T15:44:41 EET" duration-ms="1046" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupRecords -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.ProductionAlternativeBatchUiTest@4ea17147]" started-at="2026-10-27T15:44:41 EET" name="uiTestTeardown" finished-at="2026-10-27T15:44:41 EET" duration-ms="3" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.ProductionAlternativeBatchUiTest@4ea17147]" started-at="2026-10-27T15:44:41 EET" name="testTeardown" finished-at="2026-10-27T15:44:41 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="cleanupFixture()[pri:0, instance:com.erp.tests.ui.ProductionAlternativeBatchUiTest@4ea17147]" started-at="2026-10-27T15:44:41 EET" name="cleanupFixture" finished-at="2026-10-27T15:45:00 EET" duration-ms="19744" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupFixture -->
+        <test-method is-config="true" signature="classTeardown()[pri:0, instance:com.erp.tests.ui.ProductionAlternativeBatchUiTest@4ea17147]" started-at="2026-10-27T15:45:00 EET" name="classTeardown" finished-at="2026-10-27T15:45:00 EET" duration-ms="5" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- classTeardown -->
+      </class> <!-- com.erp.tests.ui.ProductionAlternativeBatchUiTest -->
+    </test> <!-- Same-day alternative recipe API and UI -->
+  </suite> <!-- Production alternative batch numbering -->
+</testng-results>

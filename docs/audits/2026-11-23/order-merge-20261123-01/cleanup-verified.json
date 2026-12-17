@@ -1,0 +1,61 @@
+{
+  "environment" : "dev",
+  "proofs" : [ {
+    "activeBookings" : 0,
+    "states" : {
+      "MERGED" : 10,
+      "CANCELLED" : 58
+    },
+    "archivedResources" : 2,
+    "archivedLocations" : 7,
+    "manifest" : "C:\\Users\\gigam\\IdeaProjects\\erp-auto-test\\target\\order-merge-dev-20261123-01\\order-merge-f04d85cc-ae42-4f1e-8ec8-2cadbc2eef5b-owned.json",
+    "verified" : true,
+    "inventoryZero" : true,
+    "marker" : "order-merge-f04d85cc-ae42-4f1e-8ec8-2cadbc2eef5b",
+    "closedOrders" : 68,
+    "disabledUsers" : 3
+  }, {
+    "activeBookings" : 0,
+    "states" : {
+      "DONE" : 1,
+      "CANCELLED" : 2
+    },
+    "archivedResources" : 2,
+    "archivedLocations" : 7,
+    "manifest" : "C:\\Users\\gigam\\IdeaProjects\\erp-auto-test\\target\\order-merge-delivery-dev-20261123-02\\order-merge-5a02d76b-a78d-49ac-be88-b2805edbc28a-owned.json",
+    "verified" : true,
+    "inventoryZero" : true,
+    "marker" : "order-merge-5a02d76b-a78d-49ac-be88-b2805edbc28a",
+    "closedOrders" : 3,
+    "disabledUsers" : 3
+  }, {
+    "activeBookings" : 0,
+    "states" : {
+      "DONE" : 1,
+      "CANCELLED" : 2
+    },
+    "archivedResources" : 2,
+    "archivedLocations" : 7,
+    "manifest" : "C:\\Users\\gigam\\IdeaProjects\\erp-auto-test\\target\\order-merge-delivery-dev-20261123-03\\order-merge-d0c06b06-710f-4f4d-b782-1072d6c7b4ad-owned.json",
+    "verified" : true,
+    "inventoryZero" : true,
+    "marker" : "order-merge-d0c06b06-710f-4f4d-b782-1072d6c7b4ad",
+    "closedOrders" : 3,
+    "disabledUsers" : 3
+  }, {
+    "activeBookings" : 0,
+    "states" : {
+      "DONE" : 1,
+      "CANCELLED" : 2
+    },
+    "archivedResources" : 2,
+    "archivedLocations" : 7,
+    "manifest" : "C:\\Users\\gigam\\IdeaProjects\\erp-auto-test\\target\\order-merge-delivery-dev-20261123-04\\order-merge-32a18311-d505-4c52-b092-6a3d799ef761-owned.json",
+    "verified" : true,
+    "inventoryZero" : true,
+    "marker" : "order-merge-32a18311-d505-4c52-b092-6a3d799ef761",
+    "closedOrders" : 3,
+    "disabledUsers" : 3
+  } ],
+  "readOnly" : true
+}

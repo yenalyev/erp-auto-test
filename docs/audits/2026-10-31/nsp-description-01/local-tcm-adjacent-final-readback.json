@@ -1,0 +1,84 @@
+[
+  {
+    "id": 2232,
+    "testId": "TC-NSP-ADJ-API-010",
+    "title": "Конкурентні брак і видача не витрачають результат двічі",
+    "description": "src/test/java/com/erp/tests/functional/non_series_production/NonSeriesAdjacentApiTest.java#concurrentDefectAndSendCannotSpendSameOutputTwice\nОдночасні send7 і STORAGE defect7 з однієї NSP партії10: прогріта сесія, latch, перекриття. Один успіх, інший контрольований4xx, goodA=3 і відсутнє подвійне списання; усі успіхи tracked для rollback.",
+    "priority": "HIGH",
+    "severity": "MAJOR",
+    "status": "ACTIVE",
+    "testType": "FUNCTIONAL",
+    "preconditions": "ERP dev. ADMIN, власні динамічні A/B/C, raw100→80, справжній NSP10 з UUID. Немає fixed storage IDs/OWNER_1.",
+    "testData": "Маркер nsp-transfer-UUID; tracking усіх успіхів; cleanup write-off→defect→reverse transfer→production→receipt→archive із GET.",
+    "expectedResult": "Одночасні send7 і STORAGE defect7 з однієї NSP партії10: прогріта сесія, latch, перекриття. Один успіх, інший контрольований4xx, goodA=3 і відсутнє подвійне списання; усі успіхи tracked для rollback.",
+    "tags": "non-series,adjacent,CPMA-1066,automated,dev",
+    "author": "ai-mcp",
+    "jiraIssueKey": null,
+    "dependencies": null,
+    "automation": true,
+    "apiAutomationIds": [
+      "TC-NSP-ADJ-API-010"
+    ],
+    "uiAutomationIds": [],
+    "parameterized": false,
+    "executionStatus": "PASS",
+    "executionStatusSource": "AUTO",
+    "executionStatusAt": "2026-10-31T11:01:39",
+    "executionStatusComment": null,
+    "acceptanceCriterionId": 916,
+    "acId": "AC-15",
+    "featureDbId": 32,
+    "featureId": "REQ-NON-SER-MAN",
+    "featureTitle": "Несерійне виробництво",
+    "steps": [
+      {
+        "stepOrder": 1,
+        "actionText": "Одночасні send7 і STORAGE defect7 з однієї NSP партії10: прогріта сесія, latch, перекриття. Один успіх, інший контрольований4xx, goodA=3 і відсутнє подвійне списання; усі успіхи tracked для rollback.",
+        "expectedText": "Одночасні send7 і STORAGE defect7 з однієї NSP партії10: прогріта сесія, latch, перекриття. Один успіх, інший контрольований4xx, goodA=3 і відсутнє подвійне списання; усі успіхи tracked для rollback."
+      }
+    ],
+    "createdAt": "2026-10-29T08:50:36.459719",
+    "updatedAt": "2026-10-31T09:14:16.652639"
+  },
+  {
+    "id": 2207,
+    "testId": "TC-NSP-MOVE-API-004",
+    "title": "Зменшення й видалення вже переданого результату атомарно відхилені",
+    "description": "src/test/java/com/erp/tests/functional/non_series_production/NonSeriesTransferApiTest.java#reductionAndDeletionCannotInvalidateMovedOutput",
+    "priority": "HIGH",
+    "severity": "MAJOR",
+    "status": "ACTIVE",
+    "testType": "FUNCTIONAL",
+    "preconditions": "ERP dev. ADMIN створює власні динамічні A/B/C, raw=100 і результат=10. Owner — новий актор з правами лише A; фіксованих ID/OWNER_1 немає.",
+    "testData": "Маркер nsp-transfer-UUID. Усі успішні операції tracked; cleanup передач→виробництв→надходжень, архівація ресурсів/локацій з GET.",
+    "expectedResult": "Обидві дії відхилені; A=3/B=7, raw=80, C=0 та виробничий запис незмінні.",
+    "tags": "non-series,transfer,CPMA-1066,automated,dev",
+    "author": "ai-mcp",
+    "jiraIssueKey": null,
+    "dependencies": null,
+    "automation": true,
+    "apiAutomationIds": [
+      "TC-NSP-MOVE-API-004"
+    ],
+    "uiAutomationIds": [],
+    "parameterized": false,
+    "executionStatus": "PASS",
+    "executionStatusSource": "AUTO",
+    "executionStatusAt": "2026-10-31T11:00:35",
+    "executionStatusComment": null,
+    "acceptanceCriterionId": 908,
+    "acId": "AC-11",
+    "featureDbId": 32,
+    "featureId": "REQ-NON-SER-MAN",
+    "featureTitle": "Несерійне виробництво",
+    "steps": [
+      {
+        "stepOrder": 1,
+        "actionText": "Передати 7; replay PUT snapshot amount=6; DELETE виробництва.",
+        "expectedText": "Обидві дії відхилені; A=3/B=7, raw=80, C=0 та виробничий запис незмінні."
+      }
+    ],
+    "createdAt": "2026-10-28T14:44:30.127958",
+    "updatedAt": "2026-10-31T09:14:17.06861"
+  }
+]

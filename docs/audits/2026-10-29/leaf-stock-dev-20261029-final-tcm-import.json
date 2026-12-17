@@ -1,0 +1,34 @@
+{
+  "remoteRunId": "leaf-stock-dev-20261029-final",
+  "environment": "dev",
+  "suite": "inventory-leaf-stock",
+  "runName": "leaf-stock-dev-20261029-final — leaf location stock",
+  "buildName": "erp-auto-test; docs/audits/2026-10-29/leaf-stock-evidence/leaf-stock-dev-20261029-final",
+  "featureId": 62,
+  "results": [
+    {
+      "testCaseId": "TC-INV-LEAF-UI-003",
+      "status": "PASS",
+      "durationMs": 22085,
+      "executedAt": "2026-10-29T16:03:40"
+    },
+    {
+      "testCaseId": "TC-INV-LEAF-UI-001",
+      "status": "PASS",
+      "durationMs": 8891,
+      "executedAt": "2026-10-29T16:04:16"
+    },
+    {
+      "testCaseId": "TC-INV-LEAF-UI-004",
+      "status": "PASS",
+      "durationMs": 15383,
+      "executedAt": "2026-10-29T16:04:35"
+    },
+    {
+      "testCaseId": "TC-INV-LEAF-UI-002",
+      "status": "PASS",
+      "durationMs": 13134,
+      "executedAt": "2026-10-29T16:05:02"
+    }
+  ]
+}

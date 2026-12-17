@@ -1,0 +1,80 @@
+{
+  "environment": "staging",
+  "baseUrl": "https://stage.cukerochka.sbs",
+  "timezone": "Europe/Kyiv",
+  "utcOffset": "+03:00",
+  "testng": "target\\inventory-process-export-staging-final-20261021\\surefire-reports\\testng-results.xml",
+  "configurationFailures": [],
+  "counts": {
+    "FAIL": 7
+  },
+  "evidence": [
+    {
+      "file": "docs\\audits\\2026-10-21\\inventory-process-export-staging-attempt2-evidence\\960d5cc7-1bc0-4133-b68e-0b098137f908-attachment.png",
+      "sha256": "5b938ed188af0b9c29232e57d8a3d702450d70a80a42f9ce57edfcde353351fe"
+    },
+    {
+      "file": "docs\\audits\\2026-10-21\\inventory-process-export-staging-attempt2-evidence\\d261a132-bbf6-4f04-93ab-6628f6e76f31-attachment.png",
+      "sha256": "5b938ed188af0b9c29232e57d8a3d702450d70a80a42f9ce57edfcde353351fe"
+    }
+  ],
+  "tcmImport": {
+    "projectId": 1,
+    "featureId": 172,
+    "remoteRunId": "inventory-process-export-staging-attempt2-20261021",
+    "environment": "staging",
+    "suite": "inventory-process-export",
+    "runName": "Інвентаризація — експорт в Excel / staging",
+    "results": [
+      {
+        "testCaseId": "TC-INV-EXPORT-API-001",
+        "status": "FAIL",
+        "durationMs": 419,
+        "executedAt": "2026-10-21T10:13:53",
+        "errorMessage": "expected: 200\n but was: 404"
+      },
+      {
+        "testCaseId": "TC-INV-EXPORT-API-002",
+        "status": "FAIL",
+        "durationMs": 624,
+        "executedAt": "2026-10-21T10:13:51",
+        "errorMessage": "expected: 200\n but was: 404"
+      },
+      {
+        "testCaseId": "TC-INV-EXPORT-API-003",
+        "status": "FAIL",
+        "durationMs": 423,
+        "executedAt": "2026-10-21T10:13:55",
+        "errorMessage": "expected: 200\n but was: 404"
+      },
+      {
+        "testCaseId": "TC-INV-EXPORT-API-004",
+        "status": "FAIL",
+        "durationMs": 939,
+        "executedAt": "2026-10-21T10:13:58",
+        "errorMessage": "expected: 200\n but was: 404"
+      },
+      {
+        "testCaseId": "TC-INV-EXPORT-API-005",
+        "status": "FAIL",
+        "durationMs": 438,
+        "executedAt": "2026-10-21T10:13:56",
+        "errorMessage": "expected: 200\n but was: 404"
+      },
+      {
+        "testCaseId": "TC-INV-EXPORT-UI-001",
+        "status": "FAIL",
+        "durationMs": 7433,
+        "executedAt": "2026-10-21T10:14:33",
+        "errorMessage": "Locator expected to be visible\nCall log:\n  - Locator.expect with timeout 5000ms\n  - waiting for locator(\"internal:attr=[data-testid=\\\"inventory-processes-filter-resource-name\\\"]\")"
+      },
+      {
+        "testCaseId": "TC-INV-EXPORT-UI-002",
+        "status": "FAIL",
+        "durationMs": 6906,
+        "executedAt": "2026-10-21T10:14:42",
+        "errorMessage": "Locator expected to be visible\nCall log:\n  - Locator.expect with timeout 5000ms\n  - waiting for locator(\"internal:attr=[data-testid=\\\"inventory-processes-filter-resource-name\\\"]\")"
+      }
+    ]
+  }
+}

@@ -12,6 +12,7 @@ import lombok.extern.slf4j.Slf4j;
 import org.testng.annotations.DataProvider;
 import org.testng.annotations.Test;
 
+import static com.erp.models.response.InventoryEventResponse.Type.*;
 import static org.assertj.core.api.Assertions.assertThat;
 
 @Slf4j
@@ -69,7 +70,7 @@ public class InventorySessionApiTest extends InventoryApiTestBase {
         assertThat(opened.getId()).isEqualTo(requested.getId());
         assertThat(opened.getOpenedAt()).isNotNull();
         assertThat(opened.getResolutionBy()).isNotBlank();
-        assertThat(opened.getResolutionComment()).isEqualTo("Погоджено адміністратором");
+        assertThat(opened.lastEvent(OPENED).comment()).isEqualTo("Погоджено адміністратором");
         assertThat(inventoryFixture.getInventoryState(primaryTestLocationId, UserRole.PRIMARY_LOCATION_OWNER).getState())
                 .isEqualTo("OPEN");
     }
@@ -109,10 +110,10 @@ public class InventorySessionApiTest extends InventoryApiTestBase {
         assertThat(rejected.getId()).isEqualTo(requested.getId());
         assertThat(rejected.getState()).isEqualTo("REJECTED");
         assertThat(rejected.getResolutionBy()).isNotBlank();
-        assertThat(rejected.getResolutionComment()).isEqualTo(explanation);
+        assertThat(rejected.lastEvent(REJECTED).comment()).isEqualTo(explanation);
         InventoryStateResponse state = inventoryFixture.getInventoryState(primaryTestLocationId, UserRole.PRIMARY_LOCATION_OWNER);
         assertThat(state.getState()).isEqualTo("REJECTED");
-        assertThat(state.getComment()).isEqualTo(explanation);
+        assertThat(state.getEvents().getLast().comment()).isEqualTo(explanation);
     }
 
     @Test(priority = 40)

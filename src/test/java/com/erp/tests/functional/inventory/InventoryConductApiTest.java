@@ -24,6 +24,7 @@ import org.testng.annotations.DataProvider;
 import java.util.List;
 import java.util.Map;
 
+import static com.erp.models.response.InventoryEventResponse.Type.*;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.within;
 
@@ -187,12 +188,12 @@ public class InventoryConductApiTest extends InventoryApiTestBase {
                         .toBuilder().comment(comment).build());
 
         InventoryProcessResponse completed = closedProcess(first.getId());
-        assertThat(completed.getCompletedComment()).isEqualTo(expected);
+        assertThat(completed.lastEvent(COMPLETED).comment()).isEqualTo(expected);
         assertThat(completed.getCompletedBy()).isEqualTo(
                 role == UserRole.PRIMARY_LOCATION_OWNER ? inventoryOwner.username() : UserRole.ADMIN.getUsername());
         assertThat(completed.getRequestedComment()).isEqualTo(first.getRequestedComment());
         assertThat(completed.getRequestedBy()).isEqualTo(first.getRequestedBy());
-        assertThat(completed.getResolutionComment()).isEqualTo(approved.getResolutionComment());
+        assertThat(completed.lastEvent(OPENED).comment()).isEqualTo(approved.lastEvent(OPENED).comment());
         assertThat(completed.getResolutionBy()).isEqualTo(approved.getResolutionBy());
         assertThat(inventoryFixture.getResourceStock(primaryTestLocationId, anchorResourceId, UserRole.ADMIN))
                 .isCloseTo(amount + 1, within(0.01));
@@ -212,7 +213,7 @@ public class InventoryConductApiTest extends InventoryApiTestBase {
                         inventoryFixture.listItems(primaryTestLocationId, UserRole.ADMIN),
                         Map.of(anchorResourceId, amount + 2))
                         .toBuilder().comment("Інший коментар").build());
-        assertThat(closedProcess(second.getId()).getCompletedComment()).isEqualTo("Інший коментар");
+        assertThat(closedProcess(second.getId()).lastEvent(COMPLETED).comment()).isEqualTo("Інший коментар");
         assertThat(closedProcess(first.getId())).usingRecursiveComparison().isEqualTo(completed);
     }
 
@@ -226,18 +227,18 @@ public class InventoryConductApiTest extends InventoryApiTestBase {
         inventoryFixture.rejectInventory(primaryTestLocationId, UserRole.ADMIN, "Пояснення відхилення");
         InventoryProcessResponse rejectedAfter = inventoryFixture.requireInventoryProcess(rejected.getId(), UserRole.ADMIN);
         assertThat(rejectedAfter.getState()).isEqualTo("REJECTED");
-        assertThat(rejectedAfter.getCompletedComment()).isNull();
+        assertThat(rejectedAfter.getEvents()).noneMatch(event -> event.type() == COMPLETED);
         assertThat(rejectedAfter.getCompletedBy()).isNull();
-        assertThat(rejectedAfter.getResolutionComment()).isEqualTo("Пояснення відхилення");
+        assertThat(rejectedAfter.lastEvent(REJECTED).comment()).isEqualTo("Пояснення відхилення");
 
         InventoryProcessResponse manual = inventoryFixture.requestInventory(
                 primaryTestLocationId, UserRole.PRIMARY_LOCATION_OWNER, "Запит для ручного закриття");
         inventoryFixture.approveInventory(primaryTestLocationId, UserRole.ADMIN, "Рішення адміністратора");
         inventoryFixture.closeSession(primaryTestLocationId);
         InventoryProcessResponse closed = closedProcess(manual.getId());
-        assertThat(closed.getCompletedComment()).isNull();
+        assertThat(closed.getEvents()).noneMatch(event -> event.type() == COMPLETED);
         assertThat(closed.getCompletedBy()).isNull();
-        assertThat(closed.getResolutionComment()).isEqualTo("Рішення адміністратора");
+        assertThat(closed.lastEvent(OPENED).comment()).isEqualTo("Рішення адміністратора");
         assertThat(inventoryFixture.requireInventoryProcess(rejected.getId(), UserRole.ADMIN))
                 .usingRecursiveComparison().isEqualTo(rejectedAfter);
     }

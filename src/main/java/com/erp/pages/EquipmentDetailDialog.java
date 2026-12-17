@@ -25,7 +25,7 @@ public class EquipmentDetailDialog extends BasePage {
     public static final String OP_RETURNED = "Повернено";
 
     private static final String RETURN_ACTION = "Повернути";
-    private static final String RETURN_DIALOG_TITLE = "Повернути обладнання";
+    private static final String RETURN_DIALOG_TITLE = "Повернути майно";
     private static final String ASSIGNEE_PICKER = "equipment-assign-person";
 
     public EquipmentDetailDialog(Page page) {
@@ -53,6 +53,14 @@ public class EquipmentDetailDialog extends BasePage {
     public boolean isHistorySectionVisible() {
         Locator label = historyLabel();
         return label.count() > 0 && label.first().isVisible();
+    }
+
+    public Locator historyTable() {
+        return historySection().getByRole(AriaRole.TABLE);
+    }
+
+    public Locator legacyAssignmentHistoryLabel() {
+        return dialog().getByText("Історія закріплень", new Locator.GetByTextOptions().setExact(true));
     }
 
     public boolean hasOperation(String operationLabel) {
@@ -94,7 +102,7 @@ public class EquipmentDetailDialog extends BasePage {
         Locator assignDialog = page.getByRole(AriaRole.DIALOG)
                 .filter(new Locator.FilterOptions().setHas(
                         page.getByRole(AriaRole.HEADING,
-                                new Page.GetByRoleOptions().setName("Закріпити обладнання"))));
+                                new Page.GetByRoleOptions().setName("Закріпити майно"))));
         assignDialog.waitFor(new Locator.WaitForOptions()
                 .setState(WaitForSelectorState.VISIBLE)
                 .setTimeout(uiTimeoutMs()));
@@ -150,7 +158,7 @@ public class EquipmentDetailDialog extends BasePage {
                 r -> r.url().contains("/assignments/return")
                         && "PUT".equals(r.request().method()),
                 new Page.WaitForResponseOptions().setTimeout(uiTimeoutMs()),
-                () -> confirm.click(new Locator.ClickOptions().setForce(true)));
+                confirm::click);
         if (response.status() < 200 || response.status() >= 300) {
             attachScreenshot("PUT return failed — status " + response.status());
             throw new IllegalStateException(
@@ -164,7 +172,7 @@ public class EquipmentDetailDialog extends BasePage {
     }
 
     /**
-     * The unit dialog renders nested dialogs («Закріпити обладнання», «Повернути», image zoom) as
+     * The unit dialog renders nested dialogs («Закріпити майно», «Повернути», image zoom) as
      * siblings in the portal, so {@code getByRole(DIALOG).first()} can resolve to a child dialog and
      * hide the history card. Prefer the one that actually owns «Історія».
      */

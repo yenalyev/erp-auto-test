@@ -1,0 +1,211 @@
+{
+  "result": "SUCCESS",
+  "baseUrl": "http://localhost:18100",
+  "featureId": "REQ-CREW-005",
+  "featureDbId": 150,
+  "managedAcCount": 8,
+  "managedCaseCount": 22,
+  "automatedCaseCount": 22,
+  "parentIndexVerified": true,
+  "cases": [
+    {
+      "testId": "TC-CMOV-API-001",
+      "id": 1769,
+      "acId": "AC-01",
+      "apiAutomationIds": [
+        "TC-CMOV-API-001"
+      ],
+      "uiAutomationIds": []
+    },
+    {
+      "testId": "TC-CMOV-API-002",
+      "id": 1770,
+      "acId": "AC-02",
+      "apiAutomationIds": [
+        "TC-CMOV-API-002"
+      ],
+      "uiAutomationIds": []
+    },
+    {
+      "testId": "TC-CMOV-API-003",
+      "id": 1771,
+      "acId": "AC-02",
+      "apiAutomationIds": [
+        "TC-CMOV-API-003"
+      ],
+      "uiAutomationIds": []
+    },
+    {
+      "testId": "TC-CMOV-API-004",
+      "id": 1772,
+      "acId": "AC-01",
+      "apiAutomationIds": [
+        "TC-CMOV-API-004"
+      ],
+      "uiAutomationIds": []
+    },
+    {
+      "testId": "TC-CMOV-API-005",
+      "id": 1773,
+      "acId": "AC-05",
+      "apiAutomationIds": [
+        "TC-CMOV-API-005"
+      ],
+      "uiAutomationIds": []
+    },
+    {
+      "testId": "TC-CMOV-API-006",
+      "id": 1774,
+      "acId": "AC-05",
+      "apiAutomationIds": [
+        "TC-CMOV-API-006"
+      ],
+      "uiAutomationIds": []
+    },
+    {
+      "testId": "TC-CMOV-API-007",
+      "id": 1775,
+      "acId": "AC-05",
+      "apiAutomationIds": [
+        "TC-CMOV-API-007"
+      ],
+      "uiAutomationIds": []
+    },
+    {
+      "testId": "TC-CMOV-API-008",
+      "id": 1776,
+      "acId": "AC-08",
+      "apiAutomationIds": [
+        "TC-CMOV-API-008"
+      ],
+      "uiAutomationIds": []
+    },
+    {
+      "testId": "TC-CMOV-API-009",
+      "id": 1777,
+      "acId": "AC-01",
+      "apiAutomationIds": [
+        "TC-CMOV-API-009"
+      ],
+      "uiAutomationIds": []
+    },
+    {
+      "testId": "TC-CMOV-API-010",
+      "id": 1778,
+      "acId": "AC-07",
+      "apiAutomationIds": [
+        "TC-CMOV-API-010"
+      ],
+      "uiAutomationIds": []
+    },
+    {
+      "testId": "TC-CMOV-API-011",
+      "id": 1779,
+      "acId": "AC-02",
+      "apiAutomationIds": [
+        "TC-CMOV-API-011"
+      ],
+      "uiAutomationIds": []
+    },
+    {
+      "testId": "TC-CMOV-API-012",
+      "id": 1780,
+      "acId": "AC-08",
+      "apiAutomationIds": [
+        "TC-CMOV-API-012"
+      ],
+      "uiAutomationIds": []
+    },
+    {
+      "testId": "TC-CMOV-UI-001",
+      "id": 1781,
+      "acId": "AC-01",
+      "apiAutomationIds": [],
+      "uiAutomationIds": [
+        "TC-CMOV-UI-001"
+      ]
+    },
+    {
+      "testId": "TC-CMOV-UI-002",
+      "id": 1782,
+      "acId": "AC-02",
+      "apiAutomationIds": [],
+      "uiAutomationIds": [
+        "TC-CMOV-UI-002"
+      ]
+    },
+    {
+      "testId": "TC-CMOV-UI-003",
+      "id": 1783,
+      "acId": "AC-05",
+      "apiAutomationIds": [],
+      "uiAutomationIds": [
+        "TC-CMOV-UI-003"
+      ]
+    },
+    {
+      "testId": "TC-CMOV-UI-004",
+      "id": 1784,
+      "acId": "AC-06",
+      "apiAutomationIds": [],
+      "uiAutomationIds": [
+        "TC-CMOV-UI-004"
+      ]
+    },
+    {
+      "testId": "TC-CMOV-UI-005",
+      "id": 1785,
+      "acId": "AC-06",
+      "apiAutomationIds": [],
+      "uiAutomationIds": [
+        "TC-CMOV-UI-005"
+      ]
+    },
+    {
+      "testId": "TC-CMOV-UI-006",
+      "id": 1786,
+      "acId": "AC-07",
+      "apiAutomationIds": [],
+      "uiAutomationIds": [
+        "TC-CMOV-UI-006"
+      ]
+    },
+    {
+      "testId": "TC-CMOV-UI-007",
+      "id": 1787,
+      "acId": "AC-05",
+      "apiAutomationIds": [],
+      "uiAutomationIds": [
+        "TC-CMOV-UI-007"
+      ]
+    },
+    {
+      "testId": "TC-CMOV-UI-008",
+      "id": 1790,
+      "acId": "AC-01",
+      "apiAutomationIds": [],
+      "uiAutomationIds": [
+        "TC-CMOV-UI-008"
+      ]
+    },
+    {
+      "testId": "TC-CMOV-SRC-001",
+      "id": 1788,
+      "acId": "AC-03",
+      "apiAutomationIds": [
+        "TC-CMOV-SRC-001"
+      ],
+      "uiAutomationIds": []
+    },
+    {
+      "testId": "TC-CMOV-SRC-002",
+      "id": 1789,
+      "acId": "AC-04",
+      "apiAutomationIds": [
+        "TC-CMOV-SRC-002"
+      ],
+      "uiAutomationIds": []
+    }
+  ],
+  "completedAt": "2026-10-15T07:28:31.388915+00:00"
+}

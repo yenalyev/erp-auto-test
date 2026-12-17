@@ -1,0 +1,249 @@
+{
+  "runId": "nsp-excel-columns-dev-final-20261029",
+  "counts": {
+    "PASS": 10,
+    "BLOCKED": 5
+  },
+  "configurationFailures": [
+    {
+      "method": "cleanupExportData / UI setup",
+      "status": "INCOMPLETE",
+      "message": "ERP dev returned HTTP 502/503 during API cleanup and UI authentication; run stopped after confirmed outage. UI not executed; cleanup incomplete."
+    }
+  ],
+  "results": [
+    {
+      "testCaseId": "TC-NSP-XLSX-API-010",
+      "status": "PASS",
+      "durationMs": 370,
+      "executedAt": "2026-10-29T10:52:02.259000",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-NSP-XLSX-API-007",
+      "status": "PASS",
+      "durationMs": 12718,
+      "executedAt": "2026-10-29T10:51:49.484000",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-NSP-XLSX-API-003",
+      "status": "PASS",
+      "durationMs": 991,
+      "executedAt": "2026-10-29T10:52:03.117000",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-NSP-XLSX-API-005",
+      "status": "PASS",
+      "durationMs": 3158,
+      "executedAt": "2026-10-29T10:52:17.411000",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-NSP-XLSX-API-004",
+      "status": "PASS",
+      "durationMs": 4992,
+      "executedAt": "2026-10-29T10:52:05.402000",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-NSP-XLSX-API-002",
+      "status": "PASS",
+      "durationMs": 2579,
+      "executedAt": "2026-10-29T10:52:10.459000",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-NSP-XLSX-API-009",
+      "status": "PASS",
+      "durationMs": 3977,
+      "executedAt": "2026-10-29T10:52:20.599000",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-NSP-XLSX-API-008",
+      "status": "PASS",
+      "durationMs": 444,
+      "executedAt": "2026-10-29T10:52:02.652000",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-NSP-XLSX-API-001",
+      "status": "PASS",
+      "durationMs": 1154,
+      "executedAt": "2026-10-29T10:52:04.228000",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-NSP-XLSX-API-006",
+      "status": "PASS",
+      "durationMs": 4304,
+      "executedAt": "2026-10-29T10:52:13.079000",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-NSP-XLSX-UI-001",
+      "status": "BLOCKED",
+      "errorMessage": "ERP dev returned HTTP 502/503 during API cleanup and UI authentication; run stopped after confirmed outage. UI not executed; cleanup incomplete."
+    },
+    {
+      "testCaseId": "TC-NSP-XLSX-UI-002",
+      "status": "BLOCKED",
+      "errorMessage": "ERP dev returned HTTP 502/503 during API cleanup and UI authentication; run stopped after confirmed outage. UI not executed; cleanup incomplete."
+    },
+    {
+      "testCaseId": "TC-NSP-XLSX-UI-003",
+      "status": "BLOCKED",
+      "errorMessage": "ERP dev returned HTTP 502/503 during API cleanup and UI authentication; run stopped after confirmed outage. UI not executed; cleanup incomplete."
+    },
+    {
+      "testCaseId": "TC-NSP-XLSX-UI-004",
+      "status": "BLOCKED",
+      "errorMessage": "ERP dev returned HTTP 502/503 during API cleanup and UI authentication; run stopped after confirmed outage. UI not executed; cleanup incomplete."
+    },
+    {
+      "testCaseId": "TC-NSP-XLSX-UI-005",
+      "status": "BLOCKED",
+      "errorMessage": "ERP dev returned HTTP 502/503 during API cleanup and UI authentication; run stopped after confirmed outage. UI not executed; cleanup incomplete."
+    }
+  ],
+  "evidence": [
+    {
+      "testCaseId": "TC-NSP-XLSX-API-010",
+      "label": "Несерійне виробництво.xlsx",
+      "file": "nsp-excel-columns-dev-final-20261029-evidence\\TC-NSP-XLSX-API-010-30d8e60b-3570-468d-8933-e784038558b5-attachment.xlsx"
+    },
+    {
+      "testCaseId": "TC-NSP-XLSX-API-007",
+      "label": "Несерійне виробництво.xlsx",
+      "file": "nsp-excel-columns-dev-final-20261029-evidence\\TC-NSP-XLSX-API-007-f441f12a-587f-411a-91dc-a102eb93ce68-attachment.xlsx"
+    },
+    {
+      "testCaseId": "TC-NSP-XLSX-API-007",
+      "label": "Несерійне виробництво.xlsx",
+      "file": "nsp-excel-columns-dev-final-20261029-evidence\\TC-NSP-XLSX-API-007-c4dd901b-d758-4ac9-8fe3-5551336e9942-attachment.xlsx"
+    },
+    {
+      "testCaseId": "TC-NSP-XLSX-API-007",
+      "label": "Несерійне виробництво.xlsx",
+      "file": "nsp-excel-columns-dev-final-20261029-evidence\\TC-NSP-XLSX-API-007-5072bc91-7104-4ffe-add2-0c54ab845110-attachment.xlsx"
+    },
+    {
+      "testCaseId": "TC-NSP-XLSX-API-003",
+      "label": "Несерійне виробництво.xlsx",
+      "file": "nsp-excel-columns-dev-final-20261029-evidence\\TC-NSP-XLSX-API-003-97d224a3-380d-4fb3-9055-b3d7b2733e89-attachment.xlsx"
+    },
+    {
+      "testCaseId": "TC-NSP-XLSX-API-005",
+      "label": "Несерійне виробництво.xlsx",
+      "file": "nsp-excel-columns-dev-final-20261029-evidence\\TC-NSP-XLSX-API-005-3752a9c8-044d-4e85-8e05-a88f1743ea0d-attachment.xlsx"
+    },
+    {
+      "testCaseId": "TC-NSP-XLSX-API-005",
+      "label": "Несерійне виробництво.xlsx",
+      "file": "nsp-excel-columns-dev-final-20261029-evidence\\TC-NSP-XLSX-API-005-025580ff-712c-449a-ac20-4930ca397663-attachment.xlsx"
+    },
+    {
+      "testCaseId": "TC-NSP-XLSX-API-005",
+      "label": "Несерійне виробництво.xlsx",
+      "file": "nsp-excel-columns-dev-final-20261029-evidence\\TC-NSP-XLSX-API-005-30a4b9e6-fe84-4bab-9008-6fe5b5a22311-attachment.xlsx"
+    },
+    {
+      "testCaseId": "TC-NSP-XLSX-API-004",
+      "label": "Несерійне виробництво.xlsx",
+      "file": "nsp-excel-columns-dev-final-20261029-evidence\\TC-NSP-XLSX-API-004-1f7a71a5-d77f-465d-ae73-7d033bc953f1-attachment.xlsx"
+    },
+    {
+      "testCaseId": "TC-NSP-XLSX-API-004",
+      "label": "Несерійне виробництво.xlsx",
+      "file": "nsp-excel-columns-dev-final-20261029-evidence\\TC-NSP-XLSX-API-004-fcdb97c5-a6cf-4882-a409-0a21d4c0b94d-attachment.xlsx"
+    },
+    {
+      "testCaseId": "TC-NSP-XLSX-API-004",
+      "label": "Несерійне виробництво.xlsx",
+      "file": "nsp-excel-columns-dev-final-20261029-evidence\\TC-NSP-XLSX-API-004-7b1fc07c-9a82-40f0-9d06-77caeae133a7-attachment.xlsx"
+    },
+    {
+      "testCaseId": "TC-NSP-XLSX-API-004",
+      "label": "Несерійне виробництво.xlsx",
+      "file": "nsp-excel-columns-dev-final-20261029-evidence\\TC-NSP-XLSX-API-004-9b3ae124-f791-4428-ad75-c2d7aa21bd6f-attachment.xlsx"
+    },
+    {
+      "testCaseId": "TC-NSP-XLSX-API-004",
+      "label": "Несерійне виробництво.xlsx",
+      "file": "nsp-excel-columns-dev-final-20261029-evidence\\TC-NSP-XLSX-API-004-07d73fd2-4aaa-4f68-8f02-04a1f32bfcd7-attachment.xlsx"
+    },
+    {
+      "testCaseId": "TC-NSP-XLSX-API-002",
+      "label": "Несерійне виробництво.xlsx",
+      "file": "nsp-excel-columns-dev-final-20261029-evidence\\TC-NSP-XLSX-API-002-a6be6e31-f3bc-4dd6-8016-1079b098c953-attachment.xlsx"
+    },
+    {
+      "testCaseId": "TC-NSP-XLSX-API-002",
+      "label": "Несерійне виробництво.xlsx",
+      "file": "nsp-excel-columns-dev-final-20261029-evidence\\TC-NSP-XLSX-API-002-4d24c0d3-f713-422e-b64d-c009d17e03a3-attachment.xlsx"
+    },
+    {
+      "testCaseId": "TC-NSP-XLSX-API-002",
+      "label": "Несерійне виробництво.xlsx",
+      "file": "nsp-excel-columns-dev-final-20261029-evidence\\TC-NSP-XLSX-API-002-18695415-b520-4760-ad30-99011e6d9643-attachment.xlsx"
+    },
+    {
+      "testCaseId": "TC-NSP-XLSX-API-009",
+      "label": "Несерійне виробництво.xlsx",
+      "file": "nsp-excel-columns-dev-final-20261029-evidence\\TC-NSP-XLSX-API-009-d52beb19-c74f-4f4e-9589-a5b64fd1f0e3-attachment.xlsx"
+    },
+    {
+      "testCaseId": "TC-NSP-XLSX-API-009",
+      "label": "Несерійне виробництво.xlsx",
+      "file": "nsp-excel-columns-dev-final-20261029-evidence\\TC-NSP-XLSX-API-009-f850ac72-c55f-465a-a368-3c4f2acbc132-attachment.xlsx"
+    },
+    {
+      "testCaseId": "TC-NSP-XLSX-API-009",
+      "label": "Несерійне виробництво.xlsx",
+      "file": "nsp-excel-columns-dev-final-20261029-evidence\\TC-NSP-XLSX-API-009-6e4fec7b-5f34-4693-99a1-f4139fc24687-attachment.xlsx"
+    },
+    {
+      "testCaseId": "TC-NSP-XLSX-API-009",
+      "label": "Несерійне виробництво.xlsx",
+      "file": "nsp-excel-columns-dev-final-20261029-evidence\\TC-NSP-XLSX-API-009-a2603850-aad7-404e-90cb-9b70fd84eb4d-attachment.xlsx"
+    },
+    {
+      "testCaseId": "TC-NSP-XLSX-API-008",
+      "label": "Несерійне виробництво.xlsx",
+      "file": "nsp-excel-columns-dev-final-20261029-evidence\\TC-NSP-XLSX-API-008-d67ecaf4-ca25-4de9-b978-3b00d5c553a5-attachment.xlsx"
+    },
+    {
+      "testCaseId": "TC-NSP-XLSX-API-001",
+      "label": "Несерійне виробництво.xlsx",
+      "file": "nsp-excel-columns-dev-final-20261029-evidence\\TC-NSP-XLSX-API-001-b374d3ea-1292-4f95-8151-224b58a42fe7-attachment.xlsx"
+    },
+    {
+      "testCaseId": "TC-NSP-XLSX-API-006",
+      "label": "Несерійне виробництво.xlsx",
+      "file": "nsp-excel-columns-dev-final-20261029-evidence\\TC-NSP-XLSX-API-006-6af426be-454b-4f9e-9542-31d59cf6bd9c-attachment.xlsx"
+    },
+    {
+      "testCaseId": "TC-NSP-XLSX-API-006",
+      "label": "Несерійне виробництво.xlsx",
+      "file": "nsp-excel-columns-dev-final-20261029-evidence\\TC-NSP-XLSX-API-006-5842edfb-3dac-44bb-b98d-8fe15b7f7f0e-attachment.xlsx"
+    },
+    {
+      "testCaseId": "TC-NSP-XLSX-API-006",
+      "label": "Несерійне виробництво.xlsx",
+      "file": "nsp-excel-columns-dev-final-20261029-evidence\\TC-NSP-XLSX-API-006-a0a8ec0d-a43f-4421-b4fa-0e296c36e5cc-attachment.xlsx"
+    },
+    {
+      "testCaseId": "TC-NSP-XLSX-API-006",
+      "label": "Несерійне виробництво.xlsx",
+      "file": "nsp-excel-columns-dev-final-20261029-evidence\\TC-NSP-XLSX-API-006-b24e0aef-a1b5-472d-95ae-d086535c352c-attachment.xlsx"
+    },
+    {
+      "testCaseId": "TC-NSP-XLSX-API-006",
+      "label": "Несерійне виробництво.xlsx",
+      "file": "nsp-excel-columns-dev-final-20261029-evidence\\TC-NSP-XLSX-API-006-b56e2332-6793-4301-b13c-247ab221d3de-attachment.xlsx"
+    }
+  ],
+  "coverageLimit": "AC-10 legacy-null export not executed: create description=null returns HTTP 500; UI empty-string flow covered"
+}

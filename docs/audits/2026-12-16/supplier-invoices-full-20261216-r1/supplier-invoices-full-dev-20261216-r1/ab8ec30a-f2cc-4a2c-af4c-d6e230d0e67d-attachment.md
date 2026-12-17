@@ -1,0 +1,5 @@
+# SUPPLIER_INVOICE_CANCEL
+
+```
+{"id":227,"supplier":{"id":17342,"name":"invoice-import-control-loc_1797417801814_T3"},"number":"IP9495bcc8c51d-card-fields","documentDate":"2026-12-16","status":"CANCELLED","comment":null,"services":[{"id":17343,"name":"IP9495bcc8c51d-service-loc_1797417806949_T3"}],"lines":[{"id":268,"position":0,"kind":"RESOURCE","resourceId":18427,"equipmentModelId":null,"itemName":"IP9495bcc8c51d Alpha","unit":"шт","accResourceId":null,"amount":2.00000,"unitPrice":10.25000,"nomenclatureCode":"00000002","documentUnit":"компл.","grade":null,"sum":20.50,"manualSum":null,"matched":0,"matches":[],"units":[]}],"files":[],"declared":2.00000,"matched":0,"unit":"шт","awaitingGoods":false,"closedAt":null,"closedBy":null,"cancelledAt":"2026-12-16T10:43:40.390319650Z","cancelledBy":"vector","createdAt":"2026-12-16T10:43:29.167024Z","createdBy":"vector","version":6,"operations":[],"closeBlockedBy":"FORBIDDEN","reopened":true,"sourceReceipt":{"relocationId":33289,"date":"2026-12-16","documentStatus":"OPTIONAL"},"review":{"ready":false,"attention":[],"incompleteKits":[]}}
+```

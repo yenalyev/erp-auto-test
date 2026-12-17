@@ -1,0 +1,238 @@
+{
+  "featureId": "REQ-REL-RESP",
+  "acs": [
+    [
+      "AC-01",
+      "Усі стовпці; примітка ≤3 рядків та Показати повністю; без горизонтального скролу."
+    ],
+    [
+      "AC-02",
+      "Три ресурси + ще 2, примітка ≤2 рядків, Прийняти у рядку та дві дії у ⋯; без скролу."
+    ],
+    [
+      "AC-03",
+      "Маршрут Від → До, дата під номером, два ресурси + ще 3, примітка ≤2 рядків; без скролу."
+    ],
+    [
+      "AC-04",
+      "Маршрут, дата під номером, два ресурси + ще 3; примітка лише у деталях; без скролу."
+    ],
+    [
+      "AC-05",
+      "Одна накладна = одна картка, великі дії внизу, select змінює сортування, скролу немає."
+    ],
+    [
+      "AC-07",
+      "Кнопка розгортання лише за наявності прихованого вмісту; повний перелік ресурсів, приховані поля та примітка у деталях; індикатор на кнопці й мітка Примітка біля номера для прихованої непорожньої примітки."
+    ],
+    [
+      "AC-08",
+      "Кожен інформаційний стовпець доступний у меню; приховані дані є у деталях; вибір зберігається."
+    ],
+    [
+      "AC-09",
+      "Інцидент і Скасувати доступні; меню цілком у viewport; усі три способи закриття працюють."
+    ],
+    [
+      "AC-10",
+      "Правильна форма інциденту; FINISHED/CANCELLED, точні залишки, контрольна передача й ресурс незмінні."
+    ],
+    [
+      "AC-06",
+      "Жодного горизонтального скролу на ширинах 375/768/1023/1024/1279/1280/1535/1536/1919/1920/2048 px з відкритим бічним меню. Спільне покриття: TC-REL-RESP-UI-001…005, assertNoOverflow на кожній вкладці."
+    ]
+  ],
+  "cases": [
+    {
+      "testId": "TC-REL-RESP-UI-001",
+      "acKey": "AC-01",
+      "title": "Повна таблиця ≥1920",
+      "description": "Java: src/test/java/com/erp/tests/ui/RelocationResponsiveUiTest.java",
+      "preconditions": "ERP dev; ADMIN, власні динамічні локації; sidebar відкритий.",
+      "expectedResult": "Усі стовпці; примітка ≤3 рядків та Показати повністю; без горизонтального скролу.",
+      "testType": "UI",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Відкрити Видано й Отримано на 1920 і 2048 px з відкритим сайдбаром.",
+          "expectedText": "Усі стовпці; примітка ≤3 рядків та Показати повністю; без горизонтального скролу."
+        }
+      ]
+    },
+    {
+      "testId": "TC-REL-RESP-UI-002",
+      "acKey": "AC-02",
+      "title": "Компактні дії 1536–1919",
+      "description": "Java: src/test/java/com/erp/tests/ui/RelocationResponsiveUiTest.java",
+      "preconditions": "ERP dev; ADMIN, власні динамічні локації; sidebar відкритий.",
+      "expectedResult": "Три ресурси + ще 2, примітка ≤2 рядків, Прийняти у рядку та дві дії у ⋯; без скролу.",
+      "testType": "UI",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Відкрити журнал на 1536 і 1919 px.",
+          "expectedText": "Три ресурси + ще 2, примітка ≤2 рядків, Прийняти у рядку та дві дії у ⋯; без скролу."
+        }
+      ]
+    },
+    {
+      "testId": "TC-REL-RESP-UI-003",
+      "acKey": "AC-03",
+      "title": "Маршрут 1280–1535",
+      "description": "Java: src/test/java/com/erp/tests/ui/RelocationResponsiveUiTest.java",
+      "preconditions": "ERP dev; ADMIN, власні динамічні локації; sidebar відкритий.",
+      "expectedResult": "Маршрут Від → До, дата під номером, два ресурси + ще 3, примітка ≤2 рядків; без скролу.",
+      "testType": "UI",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Відкрити журнал на 1280 і 1535 px.",
+          "expectedText": "Маршрут Від → До, дата під номером, два ресурси + ще 3, примітка ≤2 рядків; без скролу."
+        }
+      ]
+    },
+    {
+      "testId": "TC-REL-RESP-UI-004",
+      "acKey": "AC-04",
+      "title": "Маршрут без приміток 1024–1279",
+      "description": "Java: src/test/java/com/erp/tests/ui/RelocationResponsiveUiTest.java",
+      "preconditions": "ERP dev; ADMIN, власні динамічні локації; sidebar відкритий.",
+      "expectedResult": "Маршрут, дата під номером, два ресурси + ще 3; примітка лише у деталях; без скролу.",
+      "testType": "UI",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Відкрити журнал на 1024 і 1279 px.",
+          "expectedText": "Маршрут, дата під номером, два ресурси + ще 3; примітка лише у деталях; без скролу."
+        }
+      ]
+    },
+    {
+      "testId": "TC-REL-RESP-UI-005",
+      "acKey": "AC-05",
+      "title": "Картки нижче 1024",
+      "description": "Java: src/test/java/com/erp/tests/ui/RelocationResponsiveUiTest.java",
+      "preconditions": "ERP dev; ADMIN, власні динамічні локації; sidebar відкритий.",
+      "expectedResult": "Одна накладна = одна картка, великі дії внизу, select змінює сортування, скролу немає.",
+      "testType": "UI",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Відкрити журнал на 375, 768 і 1023 px; змінити select сортування.",
+          "expectedText": "Одна накладна = одна картка, великі дії внизу, select змінює сортування, скролу немає."
+        }
+      ],
+      "testData": "Мінімум висоти дій 40 px — робоче припущення, запитано уточнення у користувача. На dev виміряно 32 px; не вважати поріг затвердженим контрактом."
+    },
+    {
+      "testId": "TC-REL-RESP-UI-006",
+      "acKey": "AC-07",
+      "title": "Повні деталі та індикатор примітки",
+      "description": "Java: src/test/java/com/erp/tests/ui/RelocationResponsiveUiTest.java",
+      "preconditions": "ERP dev; ADMIN, власні динамічні локації; sidebar відкритий.",
+      "expectedResult": "Мітка Примітка біля номера, індикатор на кнопці; всі ресурси, приховані поля та повний текст у деталях.",
+      "testType": "UI",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "На 1024 px відкрити накладну з п'ятьма ресурсами й прихованою непорожньою приміткою; розгорнути й згорнути.",
+          "expectedText": "Мітка Примітка біля номера, індикатор на кнопці; всі ресурси, приховані поля та повний текст у деталях."
+        }
+      ]
+    },
+    {
+      "testId": "TC-REL-RESP-UI-007",
+      "acKey": "AC-08",
+      "title": "Довільні стовпці й збереження вибору",
+      "description": "Java: src/test/java/com/erp/tests/ui/RelocationResponsiveUiTest.java",
+      "preconditions": "ERP dev; ADMIN, власні динамічні локації; sidebar відкритий.",
+      "expectedResult": "Кожен інформаційний стовпець доступний у меню; приховані дані є у деталях; вибір зберігається.",
+      "testType": "UI",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Через Стовпці по черзі приховати кожен інформаційний стовпець, прочитати деталі, reload, перевірити вибір.",
+          "expectedText": "Кожен інформаційний стовпець доступний у меню; приховані дані є у деталях; вибір зберігається."
+        }
+      ]
+    },
+    {
+      "testId": "TC-REL-RESP-UI-008",
+      "acKey": "AC-09",
+      "title": "Меню ⋯: Esc, клік, scroll та край екрана",
+      "description": "Java: src/test/java/com/erp/tests/ui/RelocationResponsiveUiTest.java",
+      "preconditions": "ERP dev; ADMIN, власні динамічні локації; sidebar відкритий.",
+      "expectedResult": "Інцидент і Скасувати доступні; меню цілком у viewport; усі три способи закриття працюють.",
+      "testType": "UI",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "На 1536 px відкрити ⋯; перевірити bounding box; закрити Esc, зовнішнім кліком і прокруткою.",
+          "expectedText": "Інцидент і Скасувати доступні; меню цілком у viewport; усі три способи закриття працюють."
+        }
+      ]
+    },
+    {
+      "testId": "TC-REL-RESP-UI-009",
+      "acKey": "AC-10",
+      "title": "Бізнес-регресія дій",
+      "description": "Java: src/test/java/com/erp/tests/ui/RelocationResponsiveUiTest.java",
+      "preconditions": "ERP dev; ADMIN, власні динамічні локації; sidebar відкритий.",
+      "expectedResult": "Правильна форма інциденту; FINISHED/CANCELLED, точні залишки, контрольна передача й ресурс незмінні.",
+      "testType": "UI",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "На desktop і mobile відкрити Інцидент без збереження; окремі власні передачі прийняти й скасувати через UI; повторно GET і залишки.",
+          "expectedText": "Правильна форма інциденту; FINISHED/CANCELLED, точні залишки, контрольна передача й ресурс незмінні."
+        }
+      ]
+    },
+    {
+      "testId": "TC-REL-RESP-UI-010",
+      "acKey": "AC-07",
+      "title": "Кнопка деталей лише за прихованого вмісту",
+      "description": "Java: src/test/java/com/erp/tests/ui/RelocationResponsiveUiTest.java",
+      "preconditions": "ERP dev; ADMIN, власні динамічні локації; sidebar відкритий.",
+      "expectedResult": "Зайвого розгортання немає; повна накладна з прихованим вмістом має розгортання.",
+      "testType": "UI",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "На 1920 px зі всіма стовпцями знайти коротку накладну з одним ресурсом без примітки.",
+          "expectedText": "Зайвого розгортання немає; повна накладна з прихованим вмістом має розгортання."
+        }
+      ]
+    }
+  ]
+}

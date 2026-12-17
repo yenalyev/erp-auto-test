@@ -1,0 +1,124 @@
+{
+  "environment": "dev",
+  "baseUrl": "https://dev.cukerochka.sbs",
+  "timezone": "Europe/Kyiv",
+  "utcOffset": "+03:00",
+  "testng": "target\\inventory-process-export-dev-20261021\\surefire-reports\\testng-results.xml",
+  "configurationFailures": [],
+  "counts": {
+    "FAIL": 7
+  },
+  "evidence": [
+    {
+      "file": "docs\\audits\\2026-10-21\\inventory-process-export-dev-initial-evidence\\242248d6-899e-41f2-8b80-84d2089d7a1e-attachment.xlsx",
+      "sha256": "9dd7444c4a96b7dc62afd88aabb437abbf2d4a6883f8df589bc933a0be5199c0"
+    },
+    {
+      "file": "docs\\audits\\2026-10-21\\inventory-process-export-dev-initial-evidence\\26f1baba-d2a2-429e-9e98-8504a7fb9670-attachment.xlsx",
+      "sha256": "da82bc35cc6e20f345587e0c4dfe8f374470d21bb85db8304512f6e37569fd7e"
+    },
+    {
+      "file": "docs\\audits\\2026-10-21\\inventory-process-export-dev-initial-evidence\\2baa5ae0-11ce-4289-bb0d-a3fa3066c631-attachment.xlsx",
+      "sha256": "2fc998e3b8186fce047ea9625b5e65947a91e76150b6bd8e346cf99957a5b459"
+    },
+    {
+      "file": "docs\\audits\\2026-10-21\\inventory-process-export-dev-initial-evidence\\305b6b09-3a85-444f-8195-29ad8eb9eb2f-attachment.xlsx",
+      "sha256": "4bc94ae0c46c5466b0b3cbc6389b46df66e1ac4c665fb65aa60484a1b51e9f7e"
+    },
+    {
+      "file": "docs\\audits\\2026-10-21\\inventory-process-export-dev-initial-evidence\\6d8d4bad-7a67-4bf0-b77b-d7a62b71080f-attachment.xlsx",
+      "sha256": "d2166b704038d91f98bec5d5a6cbc307f83acf35a20a1d0730e72d82917e4dab"
+    },
+    {
+      "file": "docs\\audits\\2026-10-21\\inventory-process-export-dev-initial-evidence\\70c7eda4-eb58-4c2c-a8aa-86133ecd02f3-attachment.xlsx",
+      "sha256": "8a5839fb88b8306e692a796d68650e4d5ddb2272f46977e84d50052b7395277c"
+    },
+    {
+      "file": "docs\\audits\\2026-10-21\\inventory-process-export-dev-initial-evidence\\7a25c26c-1e9f-41e1-aa39-59af9d5a8383-attachment.xlsx",
+      "sha256": "435bccbbf167b0091eafd5bd59b37457e126fd1c8ef7c26b778fd0f40abad325"
+    },
+    {
+      "file": "docs\\audits\\2026-10-21\\inventory-process-export-dev-initial-evidence\\7ff36181-b842-4db5-be88-67a27c6045d2-attachment.png",
+      "sha256": "da23bf4a5e37f05b3d7082088041f701adf0198bfc6d6b69dc46dd126565ba7b"
+    },
+    {
+      "file": "docs\\audits\\2026-10-21\\inventory-process-export-dev-initial-evidence\\8d2fd996-ac70-4d6e-84ec-b2fd8b9345b4-attachment.xlsx",
+      "sha256": "36f3724b13f8ae66584bd28955ba24ffcea430a33c0b766f230de44dab9d6de4"
+    },
+    {
+      "file": "docs\\audits\\2026-10-21\\inventory-process-export-dev-initial-evidence\\919bc555-2b27-420c-a227-005b63506934-attachment.xlsx",
+      "sha256": "248e1be9d1be3f36c4bd44cc6af91accfe2d6945d2237f84a3c1643973739965"
+    },
+    {
+      "file": "docs\\audits\\2026-10-21\\inventory-process-export-dev-initial-evidence\\92aba865-2df5-4d08-afc5-b53af93c3bc5-attachment.xlsx",
+      "sha256": "bea2f4e63ce724d43527d7cfe78e76d48c9f92e05d5b9ad969896a9f1e44f899"
+    },
+    {
+      "file": "docs\\audits\\2026-10-21\\inventory-process-export-dev-initial-evidence\\d6afb5a5-da5c-4c4a-be2d-9847b8ae438e-attachment.png",
+      "sha256": "da23bf4a5e37f05b3d7082088041f701adf0198bfc6d6b69dc46dd126565ba7b"
+    },
+    {
+      "file": "docs\\audits\\2026-10-21\\inventory-process-export-dev-initial-evidence\\e979b605-9d1d-49c5-bbc6-760dc48d40cb-attachment.xlsx",
+      "sha256": "3699816e0a15b19fc0a31e14b536917affdbdf0d5e163b50081c8b38e1435859"
+    }
+  ],
+  "tcmImport": {
+    "projectId": 1,
+    "featureId": 172,
+    "remoteRunId": "inventory-process-export-dev-initial-20261021",
+    "environment": "dev",
+    "suite": "inventory-process-export",
+    "runName": "Інвентаризація — експорт в Excel / dev",
+    "results": [
+      {
+        "testCaseId": "TC-INV-EXPORT-API-001",
+        "status": "FAIL",
+        "durationMs": 3591,
+        "executedAt": "2026-10-21T10:20:24",
+        "errorMessage": "[Exact process/resource/delta rows, including merged process cells] \nExpecting actual:\n  [Difference[processId=1439, resource=, delta=null],\n    Difference[processId=1438, resource=, delta=null],\n    Difference[processId=1437, resource=inv-name-ebbda47e Кабель-_1792567201235_T1, delta=1.0],\n    Difference[processId=1436, resource=inv-name-ebbda47e Акумулятор А-_1792567200271_T1, delta=2.25],\n    Difference[processId=1436, resource=inv-name-ebbda47e Кабель-_1792567201235_T1, delta=4.0],\n    Difference[processId=1436, resource=inv-name-ebbda47e Акумулятор Б-_1792567200745_T1, delta=-3.5]]\nto contain exactly in any order:\n  [Difference[processId=1436, resource=inv-name-ebbda47e Акумулятор А-_1792567200271_T1, delta=2.25],\n    Difference[processId=1436, resource=inv-name-ebbda47e Кабель-_1792567201235_T1, delta=4.0],\n    Difference[processId=1436, resource=inv-name-ebbda47e Акумулятор Б-_1792567200745_T1, delta=-3.5],\n    Difference[processId=1437, resource=inv-name-ebbda47e Кабель-_1792567201235_T1, delta=1.0],\n    Difference[processId=1438, resource=null, delta=0.0],\n    Difference[processId=1439, resource=null, delta=0.0]]\nelements not found:\n  [Difference[processId=1438, resource=null, delta=0.0],\n    Difference[processId=1439, resource=null, delta=0.0]]\nand elements not expected:\n  [Difference[processId=1439, resource=, delta=null],\n    Difference[processId=1438, resource=, delta=null]]"
+      },
+      {
+        "testCaseId": "TC-INV-EXPORT-API-002",
+        "status": "FAIL",
+        "durationMs": 3656,
+        "executedAt": "2026-10-21T10:20:19",
+        "errorMessage": "[Exact process/resource/delta rows, including merged process cells] \nExpecting actual:\n  [Difference[processId=1438, resource=, delta=null],\n    Difference[processId=1437, resource=inv-name-ebbda47e Кабель-_1792567201235_T1, delta=1.0],\n    Difference[processId=1436, resource=inv-name-ebbda47e Акумулятор А-_1792567200271_T1, delta=2.25],\n    Difference[processId=1436, resource=inv-name-ebbda47e Кабель-_1792567201235_T1, delta=4.0],\n    Difference[processId=1436, resource=inv-name-ebbda47e Акумулятор Б-_1792567200745_T1, delta=-3.5]]\nto contain exactly in any order:\n  [Difference[processId=1436, resource=inv-name-ebbda47e Акумулятор А-_1792567200271_T1, delta=2.25],\n    Difference[processId=1436, resource=inv-name-ebbda47e Кабель-_1792567201235_T1, delta=4.0],\n    Difference[processId=1436, resource=inv-name-ebbda47e Акумулятор Б-_1792567200745_T1, delta=-3.5],\n    Difference[processId=1437, resource=inv-name-ebbda47e Кабель-_1792567201235_T1, delta=1.0],\n    Difference[processId=1438, resource=null, delta=0.0]]\nelements not found:\n  [Difference[processId=1438, resource=null, delta=0.0]]\nand elements not expected:\n  [Difference[processId=1438, resource=, delta=null]]"
+      },
+      {
+        "testCaseId": "TC-INV-EXPORT-API-003",
+        "status": "FAIL",
+        "durationMs": 3354,
+        "executedAt": "2026-10-21T10:20:30",
+        "errorMessage": "[Exact process/resource/delta rows, including merged process cells] \nExpecting actual:\n  [Difference[processId=1439, resource=, delta=null],\n    Difference[processId=1438, resource=, delta=null],\n    Difference[processId=1437, resource=inv-name-ebbda47e Кабель-_1792567201235_T1, delta=1.0],\n    Difference[processId=1436, resource=inv-name-ebbda47e Акумулятор А-_1792567200271_T1, delta=2.25],\n    Difference[processId=1436, resource=inv-name-ebbda47e Кабель-_1792567201235_T1, delta=4.0],\n    Difference[processId=1436, resource=inv-name-ebbda47e Акумулятор Б-_1792567200745_T1, delta=-3.5]]\nto contain exactly in any order:\n  [Difference[processId=1436, resource=inv-name-ebbda47e Акумулятор А-_1792567200271_T1, delta=2.25],\n    Difference[processId=1436, resource=inv-name-ebbda47e Кабель-_1792567201235_T1, delta=4.0],\n    Difference[processId=1436, resource=inv-name-ebbda47e Акумулятор Б-_1792567200745_T1, delta=-3.5],\n    Difference[processId=1437, resource=inv-name-ebbda47e Кабель-_1792567201235_T1, delta=1.0],\n    Difference[processId=1438, resource=null, delta=0.0],\n    Difference[processId=1439, resource=null, delta=0.0]]\nelements not found:\n  [Difference[processId=1438, resource=null, delta=0.0],\n    Difference[processId=1439, resource=null, delta=0.0]]\nand elements not expected:\n  [Difference[processId=1439, resource=, delta=null],\n    Difference[processId=1438, resource=, delta=null]]"
+      },
+      {
+        "testCaseId": "TC-INV-EXPORT-API-004",
+        "status": "FAIL",
+        "durationMs": 3551,
+        "executedAt": "2026-10-21T10:20:47",
+        "errorMessage": "[Exact process/resource/delta rows, including merged process cells] \nExpecting actual:\n  [Difference[processId=1439, resource=, delta=null],\n    Difference[processId=1438, resource=, delta=null],\n    Difference[processId=1437, resource=inv-name-ebbda47e Кабель-_1792567201235_T1, delta=1.0],\n    Difference[processId=1436, resource=inv-name-ebbda47e Акумулятор А-_1792567200271_T1, delta=2.25],\n    Difference[processId=1436, resource=inv-name-ebbda47e Кабель-_1792567201235_T1, delta=4.0],\n    Difference[processId=1436, resource=inv-name-ebbda47e Акумулятор Б-_1792567200745_T1, delta=-3.5]]\nto contain exactly in any order:\n  [Difference[processId=1436, resource=inv-name-ebbda47e Акумулятор А-_1792567200271_T1, delta=2.25],\n    Difference[processId=1436, resource=inv-name-ebbda47e Кабель-_1792567201235_T1, delta=4.0],\n    Difference[processId=1436, resource=inv-name-ebbda47e Акумулятор Б-_1792567200745_T1, delta=-3.5],\n    Difference[processId=1437, resource=inv-name-ebbda47e Кабель-_1792567201235_T1, delta=1.0],\n    Difference[processId=1438, resource=null, delta=0.0],\n    Difference[processId=1439, resource=null, delta=0.0]]\nelements not found:\n  [Difference[processId=1438, resource=null, delta=0.0],\n    Difference[processId=1439, resource=null, delta=0.0]]\nand elements not expected:\n  [Difference[processId=1439, resource=, delta=null],\n    Difference[processId=1438, resource=, delta=null]]"
+      },
+      {
+        "testCaseId": "TC-INV-EXPORT-API-005",
+        "status": "FAIL",
+        "durationMs": 9891,
+        "executedAt": "2026-10-21T10:20:35",
+        "errorMessage": "[Exact process/resource/delta rows, including merged process cells] \nExpecting actual:\n  [Difference[processId=1439, resource=, delta=null],\n    Difference[processId=1438, resource=, delta=null],\n    Difference[processId=1437, resource=inv-name-ebbda47e Кабель-_1792567201235_T1, delta=1.0],\n    Difference[processId=1436, resource=inv-name-ebbda47e Акумулятор А-_1792567200271_T1, delta=2.25],\n    Difference[processId=1436, resource=inv-name-ebbda47e Кабель-_1792567201235_T1, delta=4.0],\n    Difference[processId=1436, resource=inv-name-ebbda47e Акумулятор Б-_1792567200745_T1, delta=-3.5]]\nto contain exactly in any order:\n  [Difference[processId=1436, resource=inv-name-ebbda47e Акумулятор А-_1792567200271_T1, delta=2.25],\n    Difference[processId=1436, resource=inv-name-ebbda47e Кабель-_1792567201235_T1, delta=4.0],\n    Difference[processId=1436, resource=inv-name-ebbda47e Акумулятор Б-_1792567200745_T1, delta=-3.5],\n    Difference[processId=1437, resource=inv-name-ebbda47e Кабель-_1792567201235_T1, delta=1.0],\n    Difference[processId=1438, resource=null, delta=0.0],\n    Difference[processId=1439, resource=null, delta=0.0]]\nelements not found:\n  [Difference[processId=1438, resource=null, delta=0.0],\n    Difference[processId=1439, resource=null, delta=0.0]]\nand elements not expected:\n  [Difference[processId=1439, resource=, delta=null],\n    Difference[processId=1438, resource=, delta=null]]"
+      },
+      {
+        "testCaseId": "TC-INV-EXPORT-UI-001",
+        "status": "FAIL",
+        "durationMs": 7079,
+        "executedAt": "2026-10-21T10:21:40",
+        "errorMessage": "[Exact process/resource/delta rows, including merged process cells] \nExpecting actual:\n  [Difference[processId=1446, resource=, delta=null],\n    Difference[processId=1445, resource=, delta=null],\n    Difference[processId=1444, resource=inv-name-15bcab1c Кабель-_1792567278516_T1, delta=1.0],\n    Difference[processId=1443, resource=inv-name-15bcab1c Акумулятор Б-_1792567277867_T1, delta=-3.5],\n    Difference[processId=1443, resource=inv-name-15bcab1c Кабель-_1792567278516_T1, delta=4.0],\n    Difference[processId=1443, resource=inv-name-15bcab1c Акумулятор А-_1792567277222_T1, delta=2.25]]\nto contain exactly in any order:\n  [Difference[processId=1443, resource=inv-name-15bcab1c Акумулятор Б-_1792567277867_T1, delta=-3.5],\n    Difference[processId=1443, resource=inv-name-15bcab1c Кабель-_1792567278516_T1, delta=4.0],\n    Difference[processId=1443, resource=inv-name-15bcab1c Акумулятор А-_1792567277222_T1, delta=2.25],\n    Difference[processId=1444, resource=inv-name-15bcab1c Кабель-_1792567278516_T1, delta=1.0],\n    Difference[processId=1445, resource=null, delta=0.0],\n    Difference[processId=1446, resource=null, delta=0.0]]\nelements not found:\n  [Difference[processId=1445, resource=null, delta=0.0],\n    Difference[processId=1446, resource=null, delta=0.0]]\nand elements not expected:\n  [Difference[processId=1446, resource=, delta=null],\n    Difference[processId=1445, resource=, delta=null]]"
+      },
+      {
+        "testCaseId": "TC-INV-EXPORT-UI-002",
+        "status": "FAIL",
+        "durationMs": 10058,
+        "executedAt": "2026-10-21T10:21:49",
+        "errorMessage": "[Exact process/resource/delta rows, including merged process cells] \nExpecting actual:\n  [Difference[processId=1446, resource=, delta=null],\n    Difference[processId=1445, resource=, delta=null],\n    Difference[processId=1444, resource=inv-name-15bcab1c Кабель-_1792567278516_T1, delta=1.0],\n    Difference[processId=1443, resource=inv-name-15bcab1c Акумулятор Б-_1792567277867_T1, delta=-3.5],\n    Difference[processId=1443, resource=inv-name-15bcab1c Кабель-_1792567278516_T1, delta=4.0],\n    Difference[processId=1443, resource=inv-name-15bcab1c Акумулятор А-_1792567277222_T1, delta=2.25]]\nto contain exactly in any order:\n  [Difference[processId=1443, resource=inv-name-15bcab1c Акумулятор Б-_1792567277867_T1, delta=-3.5],\n    Difference[processId=1443, resource=inv-name-15bcab1c Кабель-_1792567278516_T1, delta=4.0],\n    Difference[processId=1443, resource=inv-name-15bcab1c Акумулятор А-_1792567277222_T1, delta=2.25],\n    Difference[processId=1444, resource=inv-name-15bcab1c Кабель-_1792567278516_T1, delta=1.0],\n    Difference[processId=1445, resource=null, delta=0.0],\n    Difference[processId=1446, resource=null, delta=0.0]]\nelements not found:\n  [Difference[processId=1445, resource=null, delta=0.0],\n    Difference[processId=1446, resource=null, delta=0.0]]\nand elements not expected:\n  [Difference[processId=1446, resource=, delta=null],\n    Difference[processId=1445, resource=, delta=null]]"
+      }
+    ]
+  }
+}

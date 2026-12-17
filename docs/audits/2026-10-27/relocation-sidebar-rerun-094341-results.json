@@ -1,0 +1,354 @@
+{
+  "environment": "dev",
+  "featureId": "REQ-REL-SIDEBAR",
+  "invocationCounts": {
+    "PASS": 10
+  },
+  "caseCounts": {
+    "PASS": 5
+  },
+  "configurationResults": [
+    {
+      "method": "globalSetup",
+      "status": "PASS"
+    },
+    {
+      "method": "baseTestClassSetup",
+      "status": "PASS"
+    },
+    {
+      "method": "testSetup",
+      "status": "PASS"
+    },
+    {
+      "method": "uiTestTeardown",
+      "status": "PASS"
+    },
+    {
+      "method": "testTeardown",
+      "status": "PASS"
+    },
+    {
+      "method": "testSetup",
+      "status": "PASS"
+    },
+    {
+      "method": "uiTestTeardown",
+      "status": "PASS"
+    },
+    {
+      "method": "testTeardown",
+      "status": "PASS"
+    },
+    {
+      "method": "testSetup",
+      "status": "PASS"
+    },
+    {
+      "method": "uiTestTeardown",
+      "status": "PASS"
+    },
+    {
+      "method": "testTeardown",
+      "status": "PASS"
+    },
+    {
+      "method": "testSetup",
+      "status": "PASS"
+    },
+    {
+      "method": "uiTestTeardown",
+      "status": "PASS"
+    },
+    {
+      "method": "testTeardown",
+      "status": "PASS"
+    },
+    {
+      "method": "testSetup",
+      "status": "PASS"
+    },
+    {
+      "method": "uiTestTeardown",
+      "status": "PASS"
+    },
+    {
+      "method": "testTeardown",
+      "status": "PASS"
+    },
+    {
+      "method": "testSetup",
+      "status": "PASS"
+    },
+    {
+      "method": "uiTestTeardown",
+      "status": "PASS"
+    },
+    {
+      "method": "testTeardown",
+      "status": "PASS"
+    },
+    {
+      "method": "testSetup",
+      "status": "PASS"
+    },
+    {
+      "method": "uiTestTeardown",
+      "status": "PASS"
+    },
+    {
+      "method": "testTeardown",
+      "status": "PASS"
+    },
+    {
+      "method": "testSetup",
+      "status": "PASS"
+    },
+    {
+      "method": "uiTestTeardown",
+      "status": "PASS"
+    },
+    {
+      "method": "testTeardown",
+      "status": "PASS"
+    },
+    {
+      "method": "testSetup",
+      "status": "PASS"
+    },
+    {
+      "method": "uiTestTeardown",
+      "status": "PASS"
+    },
+    {
+      "method": "testTeardown",
+      "status": "PASS"
+    },
+    {
+      "method": "testSetup",
+      "status": "PASS"
+    },
+    {
+      "method": "uiTestTeardown",
+      "status": "PASS"
+    },
+    {
+      "method": "testTeardown",
+      "status": "PASS"
+    },
+    {
+      "method": "cleanupSidebarData",
+      "status": "PASS"
+    },
+    {
+      "method": "classTeardown",
+      "status": "PASS"
+    },
+    {
+      "method": "globalTeardown",
+      "status": "PASS"
+    }
+  ],
+  "invocations": [
+    {
+      "testCaseId": "TC-REL-SIDEBAR-UI-003",
+      "tab": "Видано",
+      "side": "Від кого",
+      "status": "PASS",
+      "durationMs": 16135,
+      "executedAt": "2026-10-27T09:45:31",
+      "errorMessage": null,
+      "evidence": [
+        "docs\\audits\\2026-10-27\\relocation-sidebar-rerun-094341-evidence\\269d2381-6f6f-4fad-83b4-b0695285df69-attachment.png",
+        "docs\\audits\\2026-10-27\\relocation-sidebar-rerun-094341-evidence\\ef671bf1-86a0-43bc-a431-f5349b7bd9a4-attachment.txt",
+        "docs\\audits\\2026-10-27\\relocation-sidebar-rerun-094341-evidence\\69044dbd-95c9-45e1-8b95-30eb02fca0ea-attachment.png",
+        "docs\\audits\\2026-10-27\\relocation-sidebar-rerun-094341-evidence\\4164a2d0-d2ba-4659-a8a3-f103508d599b-attachment.png"
+      ]
+    },
+    {
+      "testCaseId": "TC-REL-SIDEBAR-UI-003",
+      "tab": "Отримано",
+      "side": "Кому",
+      "status": "PASS",
+      "durationMs": 16597,
+      "executedAt": "2026-10-27T09:45:49",
+      "errorMessage": null,
+      "evidence": [
+        "docs\\audits\\2026-10-27\\relocation-sidebar-rerun-094341-evidence\\9d68671f-ddce-458c-889c-c7a878c055de-attachment.png",
+        "docs\\audits\\2026-10-27\\relocation-sidebar-rerun-094341-evidence\\96a256bf-698d-4983-b3f5-8e4e9e779859-attachment.txt",
+        "docs\\audits\\2026-10-27\\relocation-sidebar-rerun-094341-evidence\\ab55b8bc-5ba5-4775-8254-4030d856db5d-attachment.png",
+        "docs\\audits\\2026-10-27\\relocation-sidebar-rerun-094341-evidence\\3f52ddd3-7a5a-4daa-9861-945c3e090330-attachment.png"
+      ]
+    },
+    {
+      "testCaseId": "TC-REL-SIDEBAR-UI-005",
+      "tab": "Видано",
+      "side": "Від кого",
+      "status": "PASS",
+      "durationMs": 14388,
+      "executedAt": "2026-10-27T09:46:06",
+      "errorMessage": null,
+      "evidence": [
+        "docs\\audits\\2026-10-27\\relocation-sidebar-rerun-094341-evidence\\5a2a4501-383f-4f89-a611-2fd35e2c55f0-attachment.png",
+        "docs\\audits\\2026-10-27\\relocation-sidebar-rerun-094341-evidence\\19efe61b-3d19-4598-9a1e-fa35c0d05cbb-attachment.txt",
+        "docs\\audits\\2026-10-27\\relocation-sidebar-rerun-094341-evidence\\00ae2adf-0008-4403-9853-22e14b94b28d-attachment.png",
+        "docs\\audits\\2026-10-27\\relocation-sidebar-rerun-094341-evidence\\a481a48e-002f-4363-8fb4-86fb881a2e19-attachment.png",
+        "docs\\audits\\2026-10-27\\relocation-sidebar-rerun-094341-evidence\\918b107c-d4e5-41d3-aa1a-05652d0fc7a0-attachment.txt",
+        "docs\\audits\\2026-10-27\\relocation-sidebar-rerun-094341-evidence\\798abb55-d2be-468b-950c-5f1c13c28352-attachment.png",
+        "docs\\audits\\2026-10-27\\relocation-sidebar-rerun-094341-evidence\\69d0c35c-0929-413f-a86e-879346915701-attachment.png"
+      ]
+    },
+    {
+      "testCaseId": "TC-REL-SIDEBAR-UI-005",
+      "tab": "Отримано",
+      "side": "Кому",
+      "status": "PASS",
+      "durationMs": 11133,
+      "executedAt": "2026-10-27T09:46:21",
+      "errorMessage": null,
+      "evidence": [
+        "docs\\audits\\2026-10-27\\relocation-sidebar-rerun-094341-evidence\\95c115ba-e1e4-4664-b818-727827ae7b5c-attachment.png",
+        "docs\\audits\\2026-10-27\\relocation-sidebar-rerun-094341-evidence\\ec1b405d-9eee-45f0-b2ed-fcddc871973c-attachment.txt",
+        "docs\\audits\\2026-10-27\\relocation-sidebar-rerun-094341-evidence\\11ad4e48-827f-47e6-a56d-a50bcfd443a9-attachment.png",
+        "docs\\audits\\2026-10-27\\relocation-sidebar-rerun-094341-evidence\\62db5ffb-2c4f-4f98-bfbd-92b54253510c-attachment.png",
+        "docs\\audits\\2026-10-27\\relocation-sidebar-rerun-094341-evidence\\f1552f3d-bd35-4bb6-b747-67a6ddedfd5a-attachment.txt",
+        "docs\\audits\\2026-10-27\\relocation-sidebar-rerun-094341-evidence\\ec1678e2-e6c0-45c7-ba6a-fe99af46a8e6-attachment.png",
+        "docs\\audits\\2026-10-27\\relocation-sidebar-rerun-094341-evidence\\ef459c6c-62ff-4394-88e3-4c4ba93d227d-attachment.png"
+      ]
+    },
+    {
+      "testCaseId": "TC-REL-SIDEBAR-UI-004",
+      "tab": "Видано",
+      "side": "Від кого",
+      "status": "PASS",
+      "durationMs": 5271,
+      "executedAt": "2026-10-27T09:46:32",
+      "errorMessage": null,
+      "evidence": [
+        "docs\\audits\\2026-10-27\\relocation-sidebar-rerun-094341-evidence\\3580c8f7-c53a-4a13-8d2d-6f6e9d0a5551-attachment.png",
+        "docs\\audits\\2026-10-27\\relocation-sidebar-rerun-094341-evidence\\da3f5eec-7f8f-4b5c-9f3f-f82b47102c31-attachment.txt",
+        "docs\\audits\\2026-10-27\\relocation-sidebar-rerun-094341-evidence\\8ce4f77f-1b64-495d-b6cc-cc6e77a3ac67-attachment.png",
+        "docs\\audits\\2026-10-27\\relocation-sidebar-rerun-094341-evidence\\4903de8d-cebb-426c-a5bd-903ac513d584-attachment.png"
+      ]
+    },
+    {
+      "testCaseId": "TC-REL-SIDEBAR-UI-004",
+      "tab": "Отримано",
+      "side": "Кому",
+      "status": "PASS",
+      "durationMs": 5621,
+      "executedAt": "2026-10-27T09:46:38",
+      "errorMessage": null,
+      "evidence": [
+        "docs\\audits\\2026-10-27\\relocation-sidebar-rerun-094341-evidence\\04c33f62-43b2-4eda-9ca2-02ec454a43c8-attachment.png",
+        "docs\\audits\\2026-10-27\\relocation-sidebar-rerun-094341-evidence\\97974b1a-69cd-41f8-93ec-0761e98ff7d2-attachment.txt",
+        "docs\\audits\\2026-10-27\\relocation-sidebar-rerun-094341-evidence\\3f51e726-6f29-46d3-83e7-1e67cb7a8e20-attachment.png",
+        "docs\\audits\\2026-10-27\\relocation-sidebar-rerun-094341-evidence\\0a2da0d7-ee20-4c7c-99c4-3f0b15cc76fc-attachment.png"
+      ]
+    },
+    {
+      "testCaseId": "TC-REL-SIDEBAR-UI-001",
+      "tab": "Видано",
+      "side": "Від кого",
+      "status": "PASS",
+      "durationMs": 7256,
+      "executedAt": "2026-10-27T09:46:45",
+      "errorMessage": null,
+      "evidence": [
+        "docs\\audits\\2026-10-27\\relocation-sidebar-rerun-094341-evidence\\0b595bfe-8d4e-4d9f-a528-e51818e9bf69-attachment.png",
+        "docs\\audits\\2026-10-27\\relocation-sidebar-rerun-094341-evidence\\94ce3781-afb0-4763-b820-76908faaae15-attachment.txt",
+        "docs\\audits\\2026-10-27\\relocation-sidebar-rerun-094341-evidence\\f54c9c19-e20b-45db-a4a8-90079f54865f-attachment.png",
+        "docs\\audits\\2026-10-27\\relocation-sidebar-rerun-094341-evidence\\e2672f1d-c07e-431d-9647-48a4099f3283-attachment.png"
+      ]
+    },
+    {
+      "testCaseId": "TC-REL-SIDEBAR-UI-001",
+      "tab": "Отримано",
+      "side": "Кому",
+      "status": "PASS",
+      "durationMs": 8266,
+      "executedAt": "2026-10-27T09:46:53",
+      "errorMessage": null,
+      "evidence": [
+        "docs\\audits\\2026-10-27\\relocation-sidebar-rerun-094341-evidence\\9f718d41-78d3-4ca8-9876-b7d8f4b03e49-attachment.png",
+        "docs\\audits\\2026-10-27\\relocation-sidebar-rerun-094341-evidence\\77179c9d-dd4a-4a9f-8931-9d12a3a77993-attachment.txt",
+        "docs\\audits\\2026-10-27\\relocation-sidebar-rerun-094341-evidence\\6d1bfade-a26d-442e-86fb-b7aead412be1-attachment.png",
+        "docs\\audits\\2026-10-27\\relocation-sidebar-rerun-094341-evidence\\d825de22-a586-4795-b0d3-4e35ace01a7e-attachment.png"
+      ]
+    },
+    {
+      "testCaseId": "TC-REL-SIDEBAR-UI-002",
+      "tab": "Видано",
+      "side": "Від кого",
+      "status": "PASS",
+      "durationMs": 24362,
+      "executedAt": "2026-10-27T09:47:01",
+      "errorMessage": null,
+      "evidence": [
+        "docs\\audits\\2026-10-27\\relocation-sidebar-rerun-094341-evidence\\22533b09-5016-4959-bdc8-102426670a24-attachment.png",
+        "docs\\audits\\2026-10-27\\relocation-sidebar-rerun-094341-evidence\\53286b4f-10b9-491c-8990-0d5647b48f1d-attachment.txt",
+        "docs\\audits\\2026-10-27\\relocation-sidebar-rerun-094341-evidence\\b9496c71-77e1-4c63-b2a8-0bc8b790d4c3-attachment.png",
+        "docs\\audits\\2026-10-27\\relocation-sidebar-rerun-094341-evidence\\713f4cb9-d391-480d-a5de-30c4a57c0f33-attachment.png"
+      ]
+    },
+    {
+      "testCaseId": "TC-REL-SIDEBAR-UI-002",
+      "tab": "Отримано",
+      "side": "Кому",
+      "status": "PASS",
+      "durationMs": 16000,
+      "executedAt": "2026-10-27T09:47:26",
+      "errorMessage": null,
+      "evidence": [
+        "docs\\audits\\2026-10-27\\relocation-sidebar-rerun-094341-evidence\\0989fd5f-fd29-45e2-a949-8b54896bd29d-attachment.png",
+        "docs\\audits\\2026-10-27\\relocation-sidebar-rerun-094341-evidence\\f8cc9441-5c4a-4a90-97fa-9a8f27d049f6-attachment.txt",
+        "docs\\audits\\2026-10-27\\relocation-sidebar-rerun-094341-evidence\\4e85b624-c65d-439b-b6ea-51e2a08a4b4a-attachment.png",
+        "docs\\audits\\2026-10-27\\relocation-sidebar-rerun-094341-evidence\\29af7e46-c776-4e87-b2fc-ce06d55c7532-attachment.png"
+      ]
+    }
+  ],
+  "tcmImport": {
+    "projectId": 1,
+    "remoteRunId": "relocation-sidebar-location-dev-20261027-094341",
+    "runName": "Локація сайдбара адміна у Від кого / Кому — dev — 27.10.2026",
+    "environment": "dev",
+    "suite": "relocation-sidebar-location",
+    "results": [
+      {
+        "testCaseId": "TC-REL-SIDEBAR-UI-001",
+        "status": "PASS",
+        "durationMs": 15522,
+        "executedAt": "2026-10-27T09:46:53",
+        "errorMessage": null
+      },
+      {
+        "testCaseId": "TC-REL-SIDEBAR-UI-002",
+        "status": "PASS",
+        "durationMs": 40362,
+        "executedAt": "2026-10-27T09:47:26",
+        "errorMessage": null
+      },
+      {
+        "testCaseId": "TC-REL-SIDEBAR-UI-003",
+        "status": "PASS",
+        "durationMs": 32732,
+        "executedAt": "2026-10-27T09:45:49",
+        "errorMessage": null
+      },
+      {
+        "testCaseId": "TC-REL-SIDEBAR-UI-004",
+        "status": "PASS",
+        "durationMs": 10892,
+        "executedAt": "2026-10-27T09:46:38",
+        "errorMessage": null
+      },
+      {
+        "testCaseId": "TC-REL-SIDEBAR-UI-005",
+        "status": "PASS",
+        "durationMs": 25521,
+        "executedAt": "2026-10-27T09:46:21",
+        "errorMessage": null
+      }
+    ]
+  }
+}

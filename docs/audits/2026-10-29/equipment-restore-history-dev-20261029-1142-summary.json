@@ -1,0 +1,444 @@
+{
+  "run": "equipment-restore-history-dev-20261029-1142",
+  "totals": {
+    "PASS": 6,
+    "FAIL": 1
+  },
+  "configurationFailures": [],
+  "methods": [
+    {
+      "className": "com.erp.tests.functional.equipment.EquipmentRestoreHistoryApiTest",
+      "method": "baseTestClassSetup",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 7,
+      "startedAt": "2026-10-29T11:41:31 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.functional.equipment.EquipmentRestoreHistoryApiTest",
+      "method": "setupFunctionalContext",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 3,
+      "startedAt": "2026-10-29T11:41:31 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.functional.equipment.EquipmentRestoreHistoryApiTest",
+      "method": "testSetup",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 2,
+      "startedAt": "2026-10-29T11:41:31 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.functional.equipment.EquipmentRestoreHistoryApiTest",
+      "method": "prepareRestore",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 15171,
+      "startedAt": "2026-10-29T11:41:32 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.functional.equipment.EquipmentRestoreHistoryApiTest",
+      "method": "anonymousRestoreCannotMutate",
+      "status": "PASS",
+      "config": false,
+      "durationMs": 8423,
+      "startedAt": "2026-10-29T11:41:47 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.functional.equipment.EquipmentRestoreHistoryApiTest",
+      "method": "cleanupRestore",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 7043,
+      "startedAt": "2026-10-29T11:41:55 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.functional.equipment.EquipmentRestoreHistoryApiTest",
+      "method": "testTeardown",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 2,
+      "startedAt": "2026-10-29T11:42:02 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.functional.equipment.EquipmentRestoreHistoryApiTest",
+      "method": "testSetup",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 0,
+      "startedAt": "2026-10-29T11:42:02 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.functional.equipment.EquipmentRestoreHistoryApiTest",
+      "method": "prepareRestore",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 2080,
+      "startedAt": "2026-10-29T11:42:02 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.functional.equipment.EquipmentRestoreHistoryApiTest",
+      "method": "concurrentRestoreHasOneTransition",
+      "status": "FAIL",
+      "config": false,
+      "durationMs": 6420,
+      "startedAt": "2026-10-29T11:42:04 EET",
+      "parameters": [],
+      "error": "Multiple Failures (2 failures)\n-- failure 1 --\n[Previous history is preserved] \nExpected size: 3 but was: 4 in:\n[EquipmentHistoryResponse(dateTime=2026-10-29T09:42:09.685Z, equipment=SimpleEntityResponse(id=2625, name=eqcomment-908285e6 race, notes=null), storage=SimpleEntityResponse(id=6505, name=eqcomment-908285e6-source-loc_1793266923134_T1, notes=null), operation=ADDED, message=Основний засіб eqcomment-908285e6 race інв.номер INV-59364f38-ebf2-4ae8-ad33-661bee0c67bb повернено після списання, invoiceNumber=null, invoiceDownloadUrl=null, comment=eqcomment-908285e6),\n    EquipmentHistoryResponse(dateTime=2026-10-29T09:42:09.675Z, equipment=SimpleEntityResponse(id=2625, name=eqcomment-908285e6 race, notes=null), storage=SimpleEntityResponse(id=6505, name=eqcomment-908285e6-source-loc_1793266923134_T1, notes=null), operation=ADDED, message=Основний засіб eqcomment-908285e6 race інв.номер INV-59364f38-ebf2-4ae8-ad33-661bee0c67bb повернено після списання, invoiceNumber=null, invoiceDownloadUrl=null, comment=eqcomment-908285e6),\n    EquipmentHistoryResponse(dateTime=2026-10-29T09:42:07.569Z, equipment=SimpleEntityResponse(id=2625, name=eqcomment-908285e6 race, notes=null), storage=SimpleEntityResponse(id=6505, name=eqcomment-908285e6-source-loc_1793266923134_T1, notes=null), operation=WRITE_OFF, message=Основний засіб eqcomment-908285e6 race інв.номер INV-59364f38-ebf2-4ae8-ad33-661bee0c67bb списано, invoiceNumber=null, invoiceDownloadUrl=null, comment=eqcomment-908285e6 write-off),\n    EquipmentHistoryResponse(dateTime=2026-10-29T09:42:05.636Z, equipment=SimpleEntityResponse(id=2625, name=eqcomment-908285e6 race, notes=null), storage=SimpleEntityResponse(id=6505, name=eqcomment-908285e6-source-loc_1793266923134_T1, notes=null), operation=ADDED, message=Додано основний засіб eqcomment-908285e6 race, інв.номер INV-59364f38-ebf2-4ae8-ad33-661bee0c67bb, invoiceNumber=null, invoiceDownloadUrl=null, comment=null)]\nat EquipmentRestoreHistoryAssertions.assertOneRestore(EquipmentRestoreHistoryAssertions.java:16)\n-- failure 2 --\n[Previous history is preserved] \nExpected size: 4 but was: 5 in:\n[EquipmentHistoryResponse(dateTime=2026-10-29T09:42:09.685Z, equipment=SimpleEntityResponse(id=2625, name=eqcomment-908285e6 race, notes=null), storage=SimpleEntityResponse(id=6505, name=eqcomment-908285e6-source-loc_1793266923134_T1, notes=null), operation=ADDED, message=Основний засіб eqcomment-908285e6 race інв.номер INV-59364f38-ebf2-4ae8-ad33-661bee0c67bb повернено після списання, invoiceNumber=null, invoiceDownloadUrl=null, comment=eqcomment-908285e6),\n    EquipmentHistoryResponse(dateTime=2026-10-29T09:42:09.675Z, equipment=SimpleEntityResponse(id=2625, name=eqcomment-908285e6 race, notes=null), storage=SimpleEntityResponse(id=6505, name=eqcomment-908285e6-source-loc_1793266923134_T1, notes=null), operation=ADDED, message=Основний засіб eqcomment-908285e6 race інв.номер INV-59364f38-ebf2-4ae8-ad33-661bee0c67bb повернено після списання, invoiceNumber=null, invoiceDownloadUrl=null, comment=eqcomment-908285e6),\n    EquipmentHistoryResponse(dateTime=2026-10-29T09:42:07.569Z, equipment=SimpleEntityResponse(id=2625, name=eqcomment-908285e6 race, notes=null), storage=SimpleEntityResponse(id=6505, name=eqcomment-908285e6-source-loc_1793266923134_T1, notes=null), operation=WRITE_OFF, message=Основний засіб eqcomment-908285e6 race інв.номер INV-59364f38-ebf2-4ae8-ad33-661bee0c67bb списано, invoiceNumber=null, invoiceDownloadUrl=null, comment=eqcomment-908285e6 write-off),\n    EquipmentHistoryResponse(dateTime=2026-10-29T09:42:06.351Z, equipment=SimpleEntityResponse(id=2626, name=eqcomment-908285e6 control, notes=null), storage=SimpleEntityResponse(id=6505, name=eqcomment-908285e6-source-loc_1793266923134_T1, notes=null), operation=ADDED, message=Додано основний засіб eqcomment-908285e6 control, інв.номер INV-bad84038-1fc5-49dc-9c29-18ed8618275c, invoiceNumber=null, invoiceDownloadUrl=null, comment=null),\n    EquipmentHistoryResponse(dateTime=2026-10-29T09:42:05.636Z, equipment=SimpleEntityResponse(id=2625, name=eqcomment-908285e6 race, notes=null), storage=SimpleEntityResponse(id=6505, name=eqcomment-908285e6-source-loc_1793266923134_T1, notes=null), operation=ADDED, message=Додано основний засіб eqcomment-908285e6 race, інв.номер INV-59364f38-ebf2-4ae8-ad33-661bee0c67bb, invoiceNumber=null, invoiceDownloadUrl=null, comment=null)]\nat EquipmentRestoreHistoryAssertions.assertOneRestore(EquipmentRestoreHistoryAssertions.java:16)"
+    },
+    {
+      "className": "com.erp.tests.functional.equipment.EquipmentRestoreHistoryApiTest",
+      "method": "cleanupRestore",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 9354,
+      "startedAt": "2026-10-29T11:42:11 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.functional.equipment.EquipmentRestoreHistoryApiTest",
+      "method": "testTeardown",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 0,
+      "startedAt": "2026-10-29T11:42:20 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.functional.equipment.EquipmentRestoreHistoryApiTest",
+      "method": "testSetup",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 1,
+      "startedAt": "2026-10-29T11:42:20 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.functional.equipment.EquipmentRestoreHistoryApiTest",
+      "method": "prepareRestore",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 2293,
+      "startedAt": "2026-10-29T11:42:20 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.functional.equipment.EquipmentRestoreHistoryApiTest",
+      "method": "repeatedCyclesPreserveHistory",
+      "status": "PASS",
+      "config": false,
+      "durationMs": 8836,
+      "startedAt": "2026-10-29T11:42:22 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.functional.equipment.EquipmentRestoreHistoryApiTest",
+      "method": "cleanupRestore",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 8109,
+      "startedAt": "2026-10-29T11:42:31 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.functional.equipment.EquipmentRestoreHistoryApiTest",
+      "method": "testTeardown",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 1,
+      "startedAt": "2026-10-29T11:42:39 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.functional.equipment.EquipmentRestoreHistoryApiTest",
+      "method": "testSetup",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 0,
+      "startedAt": "2026-10-29T11:42:39 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.functional.equipment.EquipmentRestoreHistoryApiTest",
+      "method": "prepareRestore",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 2318,
+      "startedAt": "2026-10-29T11:42:39 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.functional.equipment.EquipmentRestoreHistoryApiTest",
+      "method": "restoreDoesNotLeakAcrossLocations",
+      "status": "PASS",
+      "config": false,
+      "durationMs": 8564,
+      "startedAt": "2026-10-29T11:42:42 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.functional.equipment.EquipmentRestoreHistoryApiTest",
+      "method": "cleanupRestore",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 9180,
+      "startedAt": "2026-10-29T11:42:50 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.functional.equipment.EquipmentRestoreHistoryApiTest",
+      "method": "testTeardown",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 1,
+      "startedAt": "2026-10-29T11:43:00 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.functional.equipment.EquipmentRestoreHistoryApiTest",
+      "method": "testSetup",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 1,
+      "startedAt": "2026-10-29T11:43:00 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.functional.equipment.EquipmentRestoreHistoryApiTest",
+      "method": "prepareRestore",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 2283,
+      "startedAt": "2026-10-29T11:43:00 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.functional.equipment.EquipmentRestoreHistoryApiTest",
+      "method": "restorePersistsInBothHistories",
+      "status": "PASS",
+      "config": false,
+      "durationMs": 6650,
+      "startedAt": "2026-10-29T11:43:02 EET",
+      "parameters": [
+        ""
+      ],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.functional.equipment.EquipmentRestoreHistoryApiTest",
+      "method": "cleanupRestore",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 9306,
+      "startedAt": "2026-10-29T11:43:08 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.functional.equipment.EquipmentRestoreHistoryApiTest",
+      "method": "testTeardown",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 1,
+      "startedAt": "2026-10-29T11:43:18 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.functional.equipment.EquipmentRestoreHistoryApiTest",
+      "method": "testSetup",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 0,
+      "startedAt": "2026-10-29T11:43:18 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.functional.equipment.EquipmentRestoreHistoryApiTest",
+      "method": "prepareRestore",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 2197,
+      "startedAt": "2026-10-29T11:43:18 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.functional.equipment.EquipmentRestoreHistoryApiTest",
+      "method": "restorePersistsInBothHistories",
+      "status": "PASS",
+      "config": false,
+      "durationMs": 6702,
+      "startedAt": "2026-10-29T11:43:20 EET",
+      "parameters": [
+        "\n                Повернено №7 — придатне\nПеревірено ✓\n              "
+      ],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.functional.equipment.EquipmentRestoreHistoryApiTest",
+      "method": "cleanupRestore",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 10347,
+      "startedAt": "2026-10-29T11:43:27 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.functional.equipment.EquipmentRestoreHistoryApiTest",
+      "method": "testTeardown",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 1,
+      "startedAt": "2026-10-29T11:43:37 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.functional.equipment.EquipmentRestoreHistoryApiTest",
+      "method": "classTeardown",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 1,
+      "startedAt": "2026-10-29T11:43:37 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.ui.EquipmentRestoreHistoryUiTest",
+      "method": "globalSetup",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 10272,
+      "startedAt": "2026-10-29T11:41:21 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.ui.EquipmentRestoreHistoryUiTest",
+      "method": "baseTestClassSetup",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 10,
+      "startedAt": "2026-10-29T11:43:37 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.ui.EquipmentRestoreHistoryUiTest",
+      "method": "testSetup",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 208,
+      "startedAt": "2026-10-29T11:43:37 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.ui.EquipmentRestoreHistoryUiTest",
+      "method": "prepareRestore",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 3444,
+      "startedAt": "2026-10-29T11:43:37 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.ui.EquipmentRestoreHistoryUiTest",
+      "method": "restoreVisibleAfterReopen",
+      "status": "PASS",
+      "config": false,
+      "durationMs": 18452,
+      "startedAt": "2026-10-29T11:43:41 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.ui.EquipmentRestoreHistoryUiTest",
+      "method": "cleanupRestore",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 11674,
+      "startedAt": "2026-10-29T11:43:59 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.ui.EquipmentRestoreHistoryUiTest",
+      "method": "uiTestTeardown",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 16,
+      "startedAt": "2026-10-29T11:44:11 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.ui.EquipmentRestoreHistoryUiTest",
+      "method": "testTeardown",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 1,
+      "startedAt": "2026-10-29T11:44:11 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.ui.EquipmentRestoreHistoryUiTest",
+      "method": "classTeardown",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 73,
+      "startedAt": "2026-10-29T11:44:11 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.ui.EquipmentRestoreHistoryUiTest",
+      "method": "globalTeardown",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 1116,
+      "startedAt": "2026-10-29T11:44:11 EET",
+      "parameters": [],
+      "error": ""
+    }
+  ]
+}

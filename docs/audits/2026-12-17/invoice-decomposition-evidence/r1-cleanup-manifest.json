@@ -1,0 +1,109 @@
+{
+  "run": "rvw-invoice-dev-r1",
+  "locations": [
+    {
+      "id": 17992,
+      "name": "rvw-invoice-parent-loc_1797496213991_T3",
+      "parentId": null
+    },
+    {
+      "id": 17993,
+      "name": "rvw-invoice-production-loc_1797496215104_T3",
+      "parentId": null
+    },
+    {
+      "id": 17994,
+      "name": "rvw-invoice-recipient-loc_1797496215472_T3",
+      "parentId": null
+    },
+    {
+      "id": 17995,
+      "name": "rvw-invoice-control-loc_1797496215827_T3",
+      "parentId": null
+    },
+    {
+      "id": 17996,
+      "name": "rvw-invoice-parent-loc_1797496257566_T3",
+      "parentId": null
+    },
+    {
+      "id": 17997,
+      "name": "rvw-invoice-production-loc_1797496258715_T3",
+      "parentId": null
+    },
+    {
+      "id": 17998,
+      "name": "rvw-invoice-recipient-loc_1797496259047_T3",
+      "parentId": null
+    },
+    {
+      "id": 17999,
+      "name": "rvw-invoice-control-loc_1797496259397_T3",
+      "parentId": null
+    }
+  ],
+  "resources": [
+    {
+      "id": 18570,
+      "name": "RVW-INV-UNRELATED_1797496261063_T3"
+    },
+    {
+      "id": 18567,
+      "name": "RVW-INV-UNRELATED_1797496217588_T3"
+    },
+    {
+      "id": 18569,
+      "name": "RVW-INV-PRODUCT_1797496260718_T3"
+    },
+    {
+      "id": 18568,
+      "name": "RVW-INV-RAW_1797496260380_T3"
+    },
+    {
+      "id": 18565,
+      "name": "RVW-INV-RAW_1797496216845_T3"
+    },
+    {
+      "id": 18566,
+      "name": "RVW-INV-PRODUCT_1797496217244_T3"
+    }
+  ],
+  "relocations": [
+    {
+      "id": 33610,
+      "description": "rvw-invoice-first-464447049334800",
+      "senderId": 17997,
+      "recipientId": 17998
+    },
+    {
+      "id": 33608,
+      "description": "rvw-invoice-second-464406038104000",
+      "senderId": 17993,
+      "recipientId": 17994
+    },
+    {
+      "id": 33607,
+      "description": "rvw-invoice-first-464404659682300",
+      "senderId": 17993,
+      "recipientId": 17994
+    },
+    {
+      "id": 33611,
+      "description": "rvw-invoice-second-464448318994600",
+      "senderId": 17997,
+      "recipientId": 17998
+    },
+    {
+      "id": 33609,
+      "description": "rvw-invoice-control-464407249948200",
+      "senderId": 17993,
+      "recipientId": 17994
+    },
+    {
+      "id": 33612,
+      "description": "rvw-invoice-control-464449655195800",
+      "senderId": 17997,
+      "recipientId": 17998
+    }
+  ]
+}

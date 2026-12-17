@@ -75,6 +75,52 @@ public class ResourceRelocationViewerPage extends BasePage {
         return page.getByRole(AriaRole.HEADING, new Page.GetByRoleOptions().setName(PAGE_TITLE)).isVisible();
     }
 
+    public ResourceRelocationViewerPage openInvoiceSearch() {
+        page.getByTestId("resource-viewer-invoice-search-open").click();
+        page.getByTestId("resource-viewer-invoice-search-input").waitFor();
+        return this;
+    }
+
+    public ResourceRelocationViewerPage addInvoice(String number) {
+        page.getByTestId("resource-viewer-invoice-search-input").fill(number);
+        page.waitForResponse(r -> r.url().contains(ApiEndpointDefinition.RESOURCE_VIEWER_INVOICES_GET.getPath())
+                        && r.status() == 200,
+                () -> page.getByTestId("resource-viewer-invoice-search-add").click());
+        return this;
+    }
+
+    public ResourceRelocationViewerPage removeInvoice(String number) {
+        page.getByTestId("resource-viewer-invoice-search-row-" + number + "-remove").click();
+        return this;
+    }
+
+    public boolean canApplyInvoices() {
+        return page.getByTestId("resource-viewer-invoice-search-submit").isEnabled();
+    }
+
+    public boolean hasMissingInvoice(String number) {
+        return page.getByTestId("resource-viewer-invoice-search-row-" + number)
+                .getByText("Накладну не знайдено", new Locator.GetByTextOptions().setExact(true)).isVisible();
+    }
+
+    public int invoiceRowCount(String number) {
+        return page.getByTestId("resource-viewer-invoice-search-row-" + number).count();
+    }
+
+    public ResourceRelocationViewerPage applyInvoices() {
+        page.waitForResponse(r -> r.url().contains(ApiEndpointDefinition.RESOURCE_VIEWER_RELOCATIONS_GET.getPath())
+                        && r.status() == 200,
+                () -> page.getByTestId("resource-viewer-invoice-search-submit").click());
+        return this;
+    }
+
+    public ResourceRelocationViewerPage resetInvoices() {
+        page.getByTestId("resource-viewer-invoice-search-reset").click();
+        page.getByTestId("resource-viewer-invoice-search-reset").waitFor(
+                new Locator.WaitForOptions().setState(com.microsoft.playwright.options.WaitForSelectorState.HIDDEN));
+        return this;
+    }
+
     public boolean areSearchControlsVisible() {
         return categoryFilterTrigger().isVisible()
                 && resourceAutocompleteTrigger().isVisible()

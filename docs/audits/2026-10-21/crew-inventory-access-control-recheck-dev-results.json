@@ -1,0 +1,65 @@
+{
+  "environment": "dev",
+  "timezone": "Europe/Kiev",
+  "utcOffset": "+03:00",
+  "configurationFailures": [],
+  "counts": {
+    "PASS": 1
+  },
+  "evidence": [
+    {
+      "testId": "TC-CREW-INV-ACCESS-007",
+      "label": "Combined roles — inventory action available",
+      "path": "docs\\audits\\2026-10-21\\crew-inventory-access-control-recheck-evidence\\TC-CREW-INV-ACCESS-007-00.png"
+    },
+    {
+      "testId": "TC-CREW-INV-ACCESS-007",
+      "label": "Combined roles — inventory ready to save",
+      "path": "docs\\audits\\2026-10-21\\crew-inventory-access-control-recheck-evidence\\TC-CREW-INV-ACCESS-007-01.png"
+    },
+    {
+      "testId": "TC-CREW-INV-ACCESS-007",
+      "label": "Combined roles — process closed after conduct",
+      "path": "docs\\audits\\2026-10-21\\crew-inventory-access-control-recheck-evidence\\TC-CREW-INV-ACCESS-007-02.png"
+    },
+    {
+      "testId": "TC-CREW-INV-ACCESS-007",
+      "label": "TC-CREW-INV-ACCESS-007 - final state",
+      "path": "docs\\audits\\2026-10-21\\crew-inventory-access-control-recheck-evidence\\TC-CREW-INV-ACCESS-007-03.png"
+    },
+    {
+      "testId": "TC-CREW-INV-ACCESS-007",
+      "label": "API permission confirmed",
+      "path": "docs\\audits\\2026-10-21\\crew-inventory-access-control-recheck-evidence\\TC-CREW-INV-ACCESS-007-api-permission.md"
+    },
+    {
+      "testId": "TC-CREW-INV-ACCESS-007",
+      "label": "UI inventory submit",
+      "path": "docs\\audits\\2026-10-21\\crew-inventory-access-control-recheck-evidence\\TC-CREW-INV-ACCESS-007-ui-submit.md"
+    }
+  ],
+  "executions": [
+    {
+      "testId": "TC-CREW-INV-ACCESS-007",
+      "status": "passed",
+      "source": "target\\crew-inventory-access-dev-20261021-recheck\\control-allure-results\\e6d53206-5086-452a-bcf6-5a143b690e49-result.json",
+      "method": "com.erp.tests.ui.CrewInventoryAccessUiTest.ordinaryLocationWithDirectCombinedRoles"
+    }
+  ],
+  "tcmImport": {
+    "projectId": 1,
+    "remoteRunId": "crew-inventory-access-control-dev-20261021-recheck",
+    "environment": "dev",
+    "suite": "crew-inventory-access",
+    "runName": "Інвентаризація — обидві ролі та 403 / dev",
+    "results": [
+      {
+        "testCaseId": "TC-CREW-INV-ACCESS-007",
+        "status": "PASS",
+        "durationMs": 66414,
+        "executedAt": "2026-10-21T18:05:57.919000",
+        "errorMessage": null
+      }
+    ]
+  }
+}

@@ -1,0 +1,676 @@
+{
+  "prefix": "unit-analytics-cleanup-retry-20261027T133827",
+  "environment": "dev",
+  "endpoint": "https://dev.cukerochka.sbs/server",
+  "totals": {
+    "ignored": "0",
+    "total": "6",
+    "passed": "3",
+    "failed": "0",
+    "skipped": "3"
+  },
+  "invocations": [
+    {
+      "name": "periodHeadingExplainsCukrarniaSource",
+      "status": "PASS",
+      "durationMs": 12614,
+      "executedAt": "2026-10-27T13:39:09 EET",
+      "errorMessage": "",
+      "parameters": [],
+      "testCaseId": "TC-UI-UA-005"
+    },
+    {
+      "name": "periodBattalionsSortNumerically",
+      "status": "PASS",
+      "durationMs": 11264,
+      "executedAt": "2026-10-27T13:39:23 EET",
+      "errorMessage": "",
+      "parameters": [],
+      "testCaseId": "TC-UI-UA-006"
+    },
+    {
+      "name": "stockBattalionsSortNumerically",
+      "status": "PASS",
+      "durationMs": 7871,
+      "executedAt": "2026-10-27T13:39:35 EET",
+      "errorMessage": "",
+      "parameters": [],
+      "testCaseId": "TC-UI-UA-007"
+    },
+    {
+      "name": "receivedAmountsExcludeForeignSenders",
+      "status": "SKIP",
+      "durationMs": 1020,
+      "executedAt": "2026-10-27T13:38:57 EET",
+      "errorMessage": "Позитивне отримання 7 од. ще не видиме в analytics view; перевірка джерела заблокована not satisfied within 1ms (last=0)",
+      "parameters": [
+        "\n                GET /api/v1/unit-analytics [default] → void\n              "
+      ],
+      "testCaseId": "TC-UA-API-001"
+    },
+    {
+      "name": "receivedAmountsExcludeForeignSenders",
+      "status": "SKIP",
+      "durationMs": 15,
+      "executedAt": "2026-10-27T13:38:59 EET",
+      "errorMessage": "Позитивне отримання 7 од. ще не видиме в analytics view; перевірка джерела заблокована not satisfied within 1ms (last=0)",
+      "parameters": [
+        "\n                GET /api/v1/unit-analytics/by-month [default] → void\n              "
+      ],
+      "testCaseId": "TC-UA-API-001"
+    },
+    {
+      "name": "receivedAmountsExcludeForeignSenders",
+      "status": "SKIP",
+      "durationMs": 11,
+      "executedAt": "2026-10-27T13:38:59 EET",
+      "errorMessage": "Позитивне отримання 7 од. ще не видиме в analytics view; перевірка джерела заблокована not satisfied within 1ms (last=0)",
+      "parameters": [
+        "\n                GET /api/v1/unit-analytics/by-resource [default] → void\n              "
+      ],
+      "testCaseId": "TC-UA-API-001"
+    }
+  ],
+  "configurationFailures": [
+    {
+      "name": "cleanupOwnMovements",
+      "status": "FAIL",
+      "durationMs": 9982,
+      "executedAt": "2026-10-27T13:38:59 EET",
+      "errorMessage": "Expecting actual:\n  400\nto be between:\n  [200, 299]",
+      "parameters": []
+    }
+  ],
+  "invocationCounts": {
+    "PASS": 3,
+    "SKIP": 3
+  },
+  "tcmCaseCount": 4,
+  "evidence": [
+    {
+      "name": "TC-UI-UA-006 — own battalions in rendered order",
+      "path": "docs/audits/2026-10-27/unit-analytics-cleanup-retry-20261027T133827-evidence/074729aa-fde9-4041-921a-d2af37cfac6b-attachment.png"
+    },
+    {
+      "name": "Expected/actual battalion order",
+      "path": "docs/audits/2026-10-27/unit-analytics-cleanup-retry-20261027T133827-evidence/7a0fe78a-d495-422c-8fcd-910e4b21654c-attachment.txt"
+    },
+    {
+      "name": "TC-UI-UA-006 - final state",
+      "path": "docs/audits/2026-10-27/unit-analytics-cleanup-retry-20261027T133827-evidence/085dc99e-5814-4603-98c6-fdaf5f4ad936-attachment.png"
+    },
+    {
+      "name": "Own battalions",
+      "path": "docs/audits/2026-10-27/unit-analytics-cleanup-retry-20261027T133827-evidence/e6af0365-7d31-40c1-8c15-197fbd92311e-attachment.txt"
+    },
+    {
+      "name": "HTTP Request",
+      "path": "docs/audits/2026-10-27/unit-analytics-cleanup-retry-20261027T133827-evidence/eaab4aaa-254e-4e71-9157-14dfd9cff94d-attachment.txt"
+    },
+    {
+      "name": "HTTP Response",
+      "path": "docs/audits/2026-10-27/unit-analytics-cleanup-retry-20261027T133827-evidence/ed251d2e-22f9-4201-a907-05928dd7f98c-attachment.txt"
+    },
+    {
+      "name": "HTTP Request",
+      "path": "docs/audits/2026-10-27/unit-analytics-cleanup-retry-20261027T133827-evidence/b9b08526-706d-4ef6-b8a9-f71f6695cdef-attachment.txt"
+    },
+    {
+      "name": "HTTP Response",
+      "path": "docs/audits/2026-10-27/unit-analytics-cleanup-retry-20261027T133827-evidence/860b77b8-f7d7-4223-816f-ad000a8a791e-attachment.txt"
+    },
+    {
+      "name": "HTTP Request",
+      "path": "docs/audits/2026-10-27/unit-analytics-cleanup-retry-20261027T133827-evidence/4ac83082-92bc-4797-b35a-4afc459cf69e-attachment.txt"
+    },
+    {
+      "name": "HTTP Response",
+      "path": "docs/audits/2026-10-27/unit-analytics-cleanup-retry-20261027T133827-evidence/68f383a5-2535-4243-af6e-5b6f6bb178d9-attachment.txt"
+    },
+    {
+      "name": "Cleanup result",
+      "path": "docs/audits/2026-10-27/unit-analytics-cleanup-retry-20261027T133827-evidence/b6368988-ecd0-4bfe-b74e-470a9b18e086-attachment.txt"
+    },
+    {
+      "name": "HTTP Request",
+      "path": "docs/audits/2026-10-27/unit-analytics-cleanup-retry-20261027T133827-evidence/949b963c-b15e-40e5-9a06-42974af20264-attachment.txt"
+    },
+    {
+      "name": "HTTP Response",
+      "path": "docs/audits/2026-10-27/unit-analytics-cleanup-retry-20261027T133827-evidence/2121c254-dcb8-4de7-9f5d-5aebfe17117d-attachment.txt"
+    },
+    {
+      "name": "HTTP Request",
+      "path": "docs/audits/2026-10-27/unit-analytics-cleanup-retry-20261027T133827-evidence/272ed5ea-3a61-4785-a18b-452d1076be2a-attachment.txt"
+    },
+    {
+      "name": "HTTP Response",
+      "path": "docs/audits/2026-10-27/unit-analytics-cleanup-retry-20261027T133827-evidence/56600147-fe4c-497e-9dd7-9a378ce844e0-attachment.txt"
+    },
+    {
+      "name": "HTTP Request",
+      "path": "docs/audits/2026-10-27/unit-analytics-cleanup-retry-20261027T133827-evidence/31ce3fbe-0343-439f-bf47-a2d6ed831b6b-attachment.txt"
+    },
+    {
+      "name": "HTTP Response",
+      "path": "docs/audits/2026-10-27/unit-analytics-cleanup-retry-20261027T133827-evidence/7c7cb19f-4da3-4011-9c9d-a10cbf7ef90e-attachment.txt"
+    },
+    {
+      "name": "HTTP Request",
+      "path": "docs/audits/2026-10-27/unit-analytics-cleanup-retry-20261027T133827-evidence/e3444024-1255-425e-929b-8b51fa21bf5c-attachment.txt"
+    },
+    {
+      "name": "HTTP Response",
+      "path": "docs/audits/2026-10-27/unit-analytics-cleanup-retry-20261027T133827-evidence/305a9908-722a-4d33-bebb-aa67125b31af-attachment.txt"
+    },
+    {
+      "name": "HTTP Request",
+      "path": "docs/audits/2026-10-27/unit-analytics-cleanup-retry-20261027T133827-evidence/4c038020-bd9b-4840-b39b-0e941d9e2b79-attachment.txt"
+    },
+    {
+      "name": "HTTP Response",
+      "path": "docs/audits/2026-10-27/unit-analytics-cleanup-retry-20261027T133827-evidence/150596b7-4f2c-4139-9ebd-7ca8d13a2e1d-attachment.txt"
+    },
+    {
+      "name": "HTTP Request",
+      "path": "docs/audits/2026-10-27/unit-analytics-cleanup-retry-20261027T133827-evidence/4c4429bf-ed00-4d28-ae93-93e1b7c976b3-attachment.txt"
+    },
+    {
+      "name": "HTTP Response",
+      "path": "docs/audits/2026-10-27/unit-analytics-cleanup-retry-20261027T133827-evidence/a242efd0-624d-4d88-baba-150de3dd0f5c-attachment.txt"
+    },
+    {
+      "name": "HTTP Request",
+      "path": "docs/audits/2026-10-27/unit-analytics-cleanup-retry-20261027T133827-evidence/ceacf528-e203-4140-930d-1900a788e9fc-attachment.txt"
+    },
+    {
+      "name": "HTTP Response",
+      "path": "docs/audits/2026-10-27/unit-analytics-cleanup-retry-20261027T133827-evidence/4ee553fe-bee2-4b82-9ae2-cb728e4bae53-attachment.txt"
+    },
+    {
+      "name": "HTTP Request",
+      "path": "docs/audits/2026-10-27/unit-analytics-cleanup-retry-20261027T133827-evidence/81037019-c4da-4832-8290-5464fbd1554f-attachment.txt"
+    },
+    {
+      "name": "HTTP Response",
+      "path": "docs/audits/2026-10-27/unit-analytics-cleanup-retry-20261027T133827-evidence/851799e5-021a-4c81-ad20-468e413eb851-attachment.txt"
+    },
+    {
+      "name": "HTTP Request",
+      "path": "docs/audits/2026-10-27/unit-analytics-cleanup-retry-20261027T133827-evidence/de1460a3-9329-4c67-abff-00a2bb0c4d6d-attachment.txt"
+    },
+    {
+      "name": "HTTP Response",
+      "path": "docs/audits/2026-10-27/unit-analytics-cleanup-retry-20261027T133827-evidence/d75d4fe6-07b2-4be6-a3df-8915400137b1-attachment.txt"
+    },
+    {
+      "name": "TC-UI-UA-005 — heading with categories",
+      "path": "docs/audits/2026-10-27/unit-analytics-cleanup-retry-20261027T133827-evidence/fb2c8b22-04d2-4abb-9da3-e20516e71b28-attachment.png"
+    },
+    {
+      "name": "TC-UI-UA-005 — heading without categories",
+      "path": "docs/audits/2026-10-27/unit-analytics-cleanup-retry-20261027T133827-evidence/ae6d604b-8a1a-479c-8727-4466331759f4-attachment.png"
+    },
+    {
+      "name": "TC-UI-UA-005 - final state",
+      "path": "docs/audits/2026-10-27/unit-analytics-cleanup-retry-20261027T133827-evidence/413d6d6a-5647-4240-9ca9-b72855dd08f7-attachment.png"
+    },
+    {
+      "name": "TC-UI-UA-007 — own battalions in rendered order",
+      "path": "docs/audits/2026-10-27/unit-analytics-cleanup-retry-20261027T133827-evidence/bb1ff50d-e4f0-4f2d-9936-29b0ff59975e-attachment.png"
+    },
+    {
+      "name": "Expected/actual battalion order",
+      "path": "docs/audits/2026-10-27/unit-analytics-cleanup-retry-20261027T133827-evidence/0151ccef-4c6a-459f-b120-6a82358dc4a4-attachment.txt"
+    },
+    {
+      "name": "TC-UI-UA-007 - final state",
+      "path": "docs/audits/2026-10-27/unit-analytics-cleanup-retry-20261027T133827-evidence/135dc64d-dd44-4aae-9e62-3db23fe75b67-attachment.png"
+    },
+    {
+      "name": "Own battalions",
+      "path": "docs/audits/2026-10-27/unit-analytics-cleanup-retry-20261027T133827-evidence/c2f18c51-87a8-4801-b96a-49135b54e884-attachment.txt"
+    },
+    {
+      "name": "HTTP Request",
+      "path": "docs/audits/2026-10-27/unit-analytics-cleanup-retry-20261027T133827-evidence/6d2b160b-55ff-4ff5-9858-43e921983966-attachment.txt"
+    },
+    {
+      "name": "HTTP Response",
+      "path": "docs/audits/2026-10-27/unit-analytics-cleanup-retry-20261027T133827-evidence/d4f26903-6694-4e2a-a408-937867e5341e-attachment.txt"
+    },
+    {
+      "name": "HTTP Request",
+      "path": "docs/audits/2026-10-27/unit-analytics-cleanup-retry-20261027T133827-evidence/06f6cba1-186c-42ee-b7f1-0d30fafd90f7-attachment.txt"
+    },
+    {
+      "name": "HTTP Response",
+      "path": "docs/audits/2026-10-27/unit-analytics-cleanup-retry-20261027T133827-evidence/f8a8929b-4849-4c9f-9372-3dd1d79f55bb-attachment.txt"
+    },
+    {
+      "name": "HTTP Request",
+      "path": "docs/audits/2026-10-27/unit-analytics-cleanup-retry-20261027T133827-evidence/2c9a2a8a-635a-4c33-9e99-bdd2348389e3-attachment.txt"
+    },
+    {
+      "name": "HTTP Response",
+      "path": "docs/audits/2026-10-27/unit-analytics-cleanup-retry-20261027T133827-evidence/f57553f5-6e5e-47f6-88e6-5eca69ba0448-attachment.txt"
+    },
+    {
+      "name": "Cleanup result",
+      "path": "docs/audits/2026-10-27/unit-analytics-cleanup-retry-20261027T133827-evidence/7b846b2d-6af2-447f-993d-212f045139a4-attachment.txt"
+    },
+    {
+      "name": "HTTP Request",
+      "path": "docs/audits/2026-10-27/unit-analytics-cleanup-retry-20261027T133827-evidence/31229a02-2c42-4d7c-9b36-308d1766a2fb-attachment.txt"
+    },
+    {
+      "name": "HTTP Response",
+      "path": "docs/audits/2026-10-27/unit-analytics-cleanup-retry-20261027T133827-evidence/c3d8aa39-3162-48cb-a73f-b6ca20520351-attachment.txt"
+    },
+    {
+      "name": "HTTP Request",
+      "path": "docs/audits/2026-10-27/unit-analytics-cleanup-retry-20261027T133827-evidence/6a7cb0c8-f9cb-4cd2-a07c-01e72519a1e5-attachment.txt"
+    },
+    {
+      "name": "HTTP Response",
+      "path": "docs/audits/2026-10-27/unit-analytics-cleanup-retry-20261027T133827-evidence/8288402a-61be-4d51-875e-c3ee063ab1d7-attachment.txt"
+    },
+    {
+      "name": "HTTP Request",
+      "path": "docs/audits/2026-10-27/unit-analytics-cleanup-retry-20261027T133827-evidence/c2e91a7a-9923-4392-b8f0-3ca71bf661c5-attachment.txt"
+    },
+    {
+      "name": "HTTP Response",
+      "path": "docs/audits/2026-10-27/unit-analytics-cleanup-retry-20261027T133827-evidence/9ca3f432-4a2b-4c45-9093-4f62c7986027-attachment.txt"
+    },
+    {
+      "name": "HTTP Request",
+      "path": "docs/audits/2026-10-27/unit-analytics-cleanup-retry-20261027T133827-evidence/2945662d-ef97-4a38-87ae-7a8cfdfb94d9-attachment.txt"
+    },
+    {
+      "name": "HTTP Response",
+      "path": "docs/audits/2026-10-27/unit-analytics-cleanup-retry-20261027T133827-evidence/3cb067ed-24b4-44a3-8011-8d08ac2f685e-attachment.txt"
+    },
+    {
+      "name": "HTTP Request",
+      "path": "docs/audits/2026-10-27/unit-analytics-cleanup-retry-20261027T133827-evidence/a365f27e-4380-4fa4-af80-0206b4619e39-attachment.txt"
+    },
+    {
+      "name": "HTTP Response",
+      "path": "docs/audits/2026-10-27/unit-analytics-cleanup-retry-20261027T133827-evidence/74cb65bc-1111-4c0c-bb88-d3b0e9e226be-attachment.txt"
+    },
+    {
+      "name": "HTTP Request",
+      "path": "docs/audits/2026-10-27/unit-analytics-cleanup-retry-20261027T133827-evidence/852b2200-d580-4c7c-8b60-2faff910a90d-attachment.txt"
+    },
+    {
+      "name": "HTTP Response",
+      "path": "docs/audits/2026-10-27/unit-analytics-cleanup-retry-20261027T133827-evidence/47bb93a4-4578-4fd3-bc2d-225c646cc691-attachment.txt"
+    },
+    {
+      "name": "HTTP Request",
+      "path": "docs/audits/2026-10-27/unit-analytics-cleanup-retry-20261027T133827-evidence/78cb73a6-4e0e-490b-bd7a-48c4cea4f2fe-attachment.txt"
+    },
+    {
+      "name": "HTTP Response",
+      "path": "docs/audits/2026-10-27/unit-analytics-cleanup-retry-20261027T133827-evidence/524c1ca3-d9a5-4247-b1c4-c7ca7e765e1c-attachment.txt"
+    },
+    {
+      "name": "HTTP Request",
+      "path": "docs/audits/2026-10-27/unit-analytics-cleanup-retry-20261027T133827-evidence/2421f383-db5b-4e96-8a80-7370ef8eb775-attachment.txt"
+    },
+    {
+      "name": "HTTP Response",
+      "path": "docs/audits/2026-10-27/unit-analytics-cleanup-retry-20261027T133827-evidence/7adb31c7-3ef2-4096-8a9e-495756032a96-attachment.txt"
+    },
+    {
+      "name": "HTTP Request",
+      "path": "docs/audits/2026-10-27/unit-analytics-cleanup-retry-20261027T133827-evidence/574d163e-fca0-40d2-8eda-bf51d23d29f6-attachment.txt"
+    },
+    {
+      "name": "HTTP Response",
+      "path": "docs/audits/2026-10-27/unit-analytics-cleanup-retry-20261027T133827-evidence/d63693e6-e713-4bcd-a9e1-791c0b0b40bb-attachment.txt"
+    },
+    {
+      "name": "UNIT_ANALYTICS_GET",
+      "path": "docs/audits/2026-10-27/unit-analytics-cleanup-retry-20261027T133827-evidence/98232f8f-94e7-4ded-be1c-f301e875126e-attachment.json"
+    },
+    {
+      "name": "HTTP Request",
+      "path": "docs/audits/2026-10-27/unit-analytics-cleanup-retry-20261027T133827-evidence/dd0bf5e2-1810-402d-a75b-e6fc2c1abed8-attachment.txt"
+    },
+    {
+      "name": "HTTP Response",
+      "path": "docs/audits/2026-10-27/unit-analytics-cleanup-retry-20261027T133827-evidence/95e23560-db52-4eb7-a532-140abbbbcbc0-attachment.txt"
+    },
+    {
+      "name": "Own source-filter data",
+      "path": "docs/audits/2026-10-27/unit-analytics-cleanup-retry-20261027T133827-evidence/bac2af6c-85d8-461e-8118-b0ed646a37f2-attachment.txt"
+    },
+    {
+      "name": "Own battalions",
+      "path": "docs/audits/2026-10-27/unit-analytics-cleanup-retry-20261027T133827-evidence/2c3bae45-c477-493f-a796-efa88dc61c4f-attachment.txt"
+    },
+    {
+      "name": "HTTP Request",
+      "path": "docs/audits/2026-10-27/unit-analytics-cleanup-retry-20261027T133827-evidence/69d93f9f-540b-4915-aa82-bebb870fb840-attachment.txt"
+    },
+    {
+      "name": "HTTP Response",
+      "path": "docs/audits/2026-10-27/unit-analytics-cleanup-retry-20261027T133827-evidence/cd758f23-24b5-4d9c-96c1-8a318f45c771-attachment.txt"
+    },
+    {
+      "name": "HTTP Request",
+      "path": "docs/audits/2026-10-27/unit-analytics-cleanup-retry-20261027T133827-evidence/3a244b12-a04f-4483-b50d-e06e01a32b58-attachment.txt"
+    },
+    {
+      "name": "HTTP Response",
+      "path": "docs/audits/2026-10-27/unit-analytics-cleanup-retry-20261027T133827-evidence/6c3853ab-d711-4df5-828a-26ee07bad5d6-attachment.txt"
+    },
+    {
+      "name": "HTTP Request",
+      "path": "docs/audits/2026-10-27/unit-analytics-cleanup-retry-20261027T133827-evidence/7dac98d8-b3f7-49ee-be1e-ed44f0a8b207-attachment.txt"
+    },
+    {
+      "name": "HTTP Response",
+      "path": "docs/audits/2026-10-27/unit-analytics-cleanup-retry-20261027T133827-evidence/e862a32b-5a82-452e-bfd3-b64664c8726b-attachment.txt"
+    },
+    {
+      "name": "HTTP Request",
+      "path": "docs/audits/2026-10-27/unit-analytics-cleanup-retry-20261027T133827-evidence/24f11630-f65f-4143-ab8d-f00c36b0d0e6-attachment.txt"
+    },
+    {
+      "name": "HTTP Response",
+      "path": "docs/audits/2026-10-27/unit-analytics-cleanup-retry-20261027T133827-evidence/a228acb1-9170-4fba-b7b3-1e35a29ad7a3-attachment.txt"
+    },
+    {
+      "name": "HTTP Request",
+      "path": "docs/audits/2026-10-27/unit-analytics-cleanup-retry-20261027T133827-evidence/a2c52b51-4b5f-4a6e-9925-9613a5b795b4-attachment.txt"
+    },
+    {
+      "name": "HTTP Response",
+      "path": "docs/audits/2026-10-27/unit-analytics-cleanup-retry-20261027T133827-evidence/6fa82894-cbba-4d91-b6b8-c050cfbe212a-attachment.txt"
+    },
+    {
+      "name": "HTTP Request",
+      "path": "docs/audits/2026-10-27/unit-analytics-cleanup-retry-20261027T133827-evidence/548d067a-7863-49ca-b63b-a22bbdb9b500-attachment.txt"
+    },
+    {
+      "name": "HTTP Response",
+      "path": "docs/audits/2026-10-27/unit-analytics-cleanup-retry-20261027T133827-evidence/9f58770d-1563-48de-b2e7-8d02bc4a0009-attachment.txt"
+    },
+    {
+      "name": "HTTP Request",
+      "path": "docs/audits/2026-10-27/unit-analytics-cleanup-retry-20261027T133827-evidence/6895b708-b1c6-435c-b4e6-403e61bd6788-attachment.txt"
+    },
+    {
+      "name": "HTTP Response",
+      "path": "docs/audits/2026-10-27/unit-analytics-cleanup-retry-20261027T133827-evidence/7eb501d9-d9fa-45c4-b5ea-fb7969746826-attachment.txt"
+    },
+    {
+      "name": "HTTP Request",
+      "path": "docs/audits/2026-10-27/unit-analytics-cleanup-retry-20261027T133827-evidence/6a8d032a-5c3a-4f3f-b437-4c7160bc1a7c-attachment.txt"
+    },
+    {
+      "name": "HTTP Response",
+      "path": "docs/audits/2026-10-27/unit-analytics-cleanup-retry-20261027T133827-evidence/8466bcbc-11dc-49d3-b3da-247521e1ee4b-attachment.txt"
+    },
+    {
+      "name": "HTTP Request",
+      "path": "docs/audits/2026-10-27/unit-analytics-cleanup-retry-20261027T133827-evidence/6d72aeec-adea-4e04-bdf6-576841ad6948-attachment.txt"
+    },
+    {
+      "name": "HTTP Response",
+      "path": "docs/audits/2026-10-27/unit-analytics-cleanup-retry-20261027T133827-evidence/c3f84967-502f-48b8-9015-cee06be5abc0-attachment.txt"
+    },
+    {
+      "name": "HTTP Request",
+      "path": "docs/audits/2026-10-27/unit-analytics-cleanup-retry-20261027T133827-evidence/015e4b84-2463-4646-accf-451b744da5ef-attachment.txt"
+    },
+    {
+      "name": "HTTP Response",
+      "path": "docs/audits/2026-10-27/unit-analytics-cleanup-retry-20261027T133827-evidence/c8945632-d557-4759-b8b4-023083cc2061-attachment.txt"
+    },
+    {
+      "name": "HTTP Request",
+      "path": "docs/audits/2026-10-27/unit-analytics-cleanup-retry-20261027T133827-evidence/28e8e75f-7df0-4e58-a02a-ad83773a097e-attachment.txt"
+    },
+    {
+      "name": "HTTP Response",
+      "path": "docs/audits/2026-10-27/unit-analytics-cleanup-retry-20261027T133827-evidence/001a496f-b51a-44d6-8d0e-54328a401ee7-attachment.txt"
+    },
+    {
+      "name": "HTTP Request",
+      "path": "docs/audits/2026-10-27/unit-analytics-cleanup-retry-20261027T133827-evidence/4dd8d288-a63a-4cbb-8a01-3cf1fea420f0-attachment.txt"
+    },
+    {
+      "name": "HTTP Response",
+      "path": "docs/audits/2026-10-27/unit-analytics-cleanup-retry-20261027T133827-evidence/bce56251-62c3-431b-957c-7c0fb4130182-attachment.txt"
+    },
+    {
+      "name": "HTTP Request",
+      "path": "docs/audits/2026-10-27/unit-analytics-cleanup-retry-20261027T133827-evidence/1314dd79-6101-4dd9-bbfb-a1ba722c3a9b-attachment.txt"
+    },
+    {
+      "name": "HTTP Response",
+      "path": "docs/audits/2026-10-27/unit-analytics-cleanup-retry-20261027T133827-evidence/e8fb67cc-e4bd-4fa8-ad55-4955b4e37f48-attachment.txt"
+    },
+    {
+      "name": "HTTP Request",
+      "path": "docs/audits/2026-10-27/unit-analytics-cleanup-retry-20261027T133827-evidence/566e02c3-822e-4a38-8ef5-d7640137d67a-attachment.txt"
+    },
+    {
+      "name": "HTTP Response",
+      "path": "docs/audits/2026-10-27/unit-analytics-cleanup-retry-20261027T133827-evidence/30bcac65-9060-4776-b1a4-5510cd8d7a3f-attachment.txt"
+    },
+    {
+      "name": "HTTP Request",
+      "path": "docs/audits/2026-10-27/unit-analytics-cleanup-retry-20261027T133827-evidence/96f30dbb-471e-42cf-bd28-a01043d192bf-attachment.txt"
+    },
+    {
+      "name": "HTTP Response",
+      "path": "docs/audits/2026-10-27/unit-analytics-cleanup-retry-20261027T133827-evidence/83e5992d-5fe1-4aba-808c-b60d1ad31bbd-attachment.txt"
+    },
+    {
+      "name": "HTTP Request",
+      "path": "docs/audits/2026-10-27/unit-analytics-cleanup-retry-20261027T133827-evidence/4935cbac-56ff-4644-8531-ddfc721f29c2-attachment.txt"
+    },
+    {
+      "name": "HTTP Response",
+      "path": "docs/audits/2026-10-27/unit-analytics-cleanup-retry-20261027T133827-evidence/e9d261ce-ab5e-4a72-bfee-8f0551e591b2-attachment.txt"
+    },
+    {
+      "name": "HTTP Request",
+      "path": "docs/audits/2026-10-27/unit-analytics-cleanup-retry-20261027T133827-evidence/e3fdedb1-2dc9-496c-8312-4fc60b29bbf4-attachment.txt"
+    },
+    {
+      "name": "HTTP Response",
+      "path": "docs/audits/2026-10-27/unit-analytics-cleanup-retry-20261027T133827-evidence/8a03dfdc-2a91-4927-a3d2-d6bd76946309-attachment.txt"
+    },
+    {
+      "name": "HTTP Request",
+      "path": "docs/audits/2026-10-27/unit-analytics-cleanup-retry-20261027T133827-evidence/5404aaa1-2404-4e66-9ea8-9ff2048e43be-attachment.txt"
+    },
+    {
+      "name": "HTTP Response",
+      "path": "docs/audits/2026-10-27/unit-analytics-cleanup-retry-20261027T133827-evidence/e98c13db-39bf-456b-9416-5d80d58ea01e-attachment.txt"
+    },
+    {
+      "name": "HTTP Request",
+      "path": "docs/audits/2026-10-27/unit-analytics-cleanup-retry-20261027T133827-evidence/92c44319-1841-4f7b-b3cc-eb6b7740cd15-attachment.txt"
+    },
+    {
+      "name": "HTTP Response",
+      "path": "docs/audits/2026-10-27/unit-analytics-cleanup-retry-20261027T133827-evidence/22ec1cf7-bede-4e69-841e-ca747e8c043d-attachment.txt"
+    },
+    {
+      "name": "HTTP Request",
+      "path": "docs/audits/2026-10-27/unit-analytics-cleanup-retry-20261027T133827-evidence/db458614-1685-41b9-b763-9db5e916b1ee-attachment.txt"
+    },
+    {
+      "name": "HTTP Response",
+      "path": "docs/audits/2026-10-27/unit-analytics-cleanup-retry-20261027T133827-evidence/2bd6f3bd-1335-43af-b43c-bb99aac754e3-attachment.txt"
+    },
+    {
+      "name": "HTTP Request",
+      "path": "docs/audits/2026-10-27/unit-analytics-cleanup-retry-20261027T133827-evidence/25aeb068-e730-4f4a-b53d-d38f9b521e7f-attachment.txt"
+    },
+    {
+      "name": "HTTP Response",
+      "path": "docs/audits/2026-10-27/unit-analytics-cleanup-retry-20261027T133827-evidence/17bfed90-dd2c-48a6-85d5-d5c4be752b97-attachment.txt"
+    },
+    {
+      "name": "HTTP Request",
+      "path": "docs/audits/2026-10-27/unit-analytics-cleanup-retry-20261027T133827-evidence/6ca6c680-5875-470c-8253-3fd6d7605ff7-attachment.txt"
+    },
+    {
+      "name": "HTTP Response",
+      "path": "docs/audits/2026-10-27/unit-analytics-cleanup-retry-20261027T133827-evidence/8f55c4ef-2fb0-41cd-a7d3-a0cf4550c606-attachment.txt"
+    },
+    {
+      "name": "HTTP Request",
+      "path": "docs/audits/2026-10-27/unit-analytics-cleanup-retry-20261027T133827-evidence/97c602d6-5c05-4564-b08a-455f5a4e4178-attachment.txt"
+    },
+    {
+      "name": "HTTP Response",
+      "path": "docs/audits/2026-10-27/unit-analytics-cleanup-retry-20261027T133827-evidence/1928f7af-0c27-42b0-ac70-0c0acd69948a-attachment.txt"
+    },
+    {
+      "name": "HTTP Request",
+      "path": "docs/audits/2026-10-27/unit-analytics-cleanup-retry-20261027T133827-evidence/622edc91-85a9-44fb-9b1f-ecf22296681b-attachment.txt"
+    },
+    {
+      "name": "HTTP Response",
+      "path": "docs/audits/2026-10-27/unit-analytics-cleanup-retry-20261027T133827-evidence/01ba26cd-e610-4670-9fd7-161ae44bc065-attachment.txt"
+    },
+    {
+      "name": "HTTP Request",
+      "path": "docs/audits/2026-10-27/unit-analytics-cleanup-retry-20261027T133827-evidence/e501de2c-6a1e-46db-af59-5dfd061a512e-attachment.txt"
+    },
+    {
+      "name": "HTTP Response",
+      "path": "docs/audits/2026-10-27/unit-analytics-cleanup-retry-20261027T133827-evidence/17bb6285-4412-493e-a540-2ab93de0e451-attachment.txt"
+    },
+    {
+      "name": "HTTP Request",
+      "path": "docs/audits/2026-10-27/unit-analytics-cleanup-retry-20261027T133827-evidence/fb444dc2-d9de-41e0-9891-18abade3d4eb-attachment.txt"
+    },
+    {
+      "name": "HTTP Response",
+      "path": "docs/audits/2026-10-27/unit-analytics-cleanup-retry-20261027T133827-evidence/06a37e43-9f75-4acc-8a69-7dcdfb2bf72f-attachment.txt"
+    },
+    {
+      "name": "HTTP Request",
+      "path": "docs/audits/2026-10-27/unit-analytics-cleanup-retry-20261027T133827-evidence/18b045cb-3413-4221-ab68-5874def59502-attachment.txt"
+    },
+    {
+      "name": "HTTP Response",
+      "path": "docs/audits/2026-10-27/unit-analytics-cleanup-retry-20261027T133827-evidence/93a2f967-9280-47e7-8bbb-944b362d4bd6-attachment.txt"
+    },
+    {
+      "name": "HTTP Request",
+      "path": "docs/audits/2026-10-27/unit-analytics-cleanup-retry-20261027T133827-evidence/3adeb492-75ea-4ad0-b20e-65ebd970f698-attachment.txt"
+    },
+    {
+      "name": "HTTP Response",
+      "path": "docs/audits/2026-10-27/unit-analytics-cleanup-retry-20261027T133827-evidence/126d0000-59d2-4608-9695-2adadc82a9d7-attachment.txt"
+    },
+    {
+      "name": "HTTP Request",
+      "path": "docs/audits/2026-10-27/unit-analytics-cleanup-retry-20261027T133827-evidence/d2e30714-bdc8-44c2-a636-15202c1c00cc-attachment.txt"
+    },
+    {
+      "name": "HTTP Response",
+      "path": "docs/audits/2026-10-27/unit-analytics-cleanup-retry-20261027T133827-evidence/62f4dac2-c7e4-476f-8a64-4a2ea18e539e-attachment.txt"
+    },
+    {
+      "name": "HTTP Request",
+      "path": "docs/audits/2026-10-27/unit-analytics-cleanup-retry-20261027T133827-evidence/28491892-90fb-44e5-9768-1c4667ee6fd0-attachment.txt"
+    },
+    {
+      "name": "HTTP Response",
+      "path": "docs/audits/2026-10-27/unit-analytics-cleanup-retry-20261027T133827-evidence/4955f771-73ac-4ae5-9b1f-701298020d11-attachment.txt"
+    },
+    {
+      "name": "HTTP Request",
+      "path": "docs/audits/2026-10-27/unit-analytics-cleanup-retry-20261027T133827-evidence/b41b51d9-3063-4dd5-b2c8-dcffe9e9b54a-attachment.txt"
+    },
+    {
+      "name": "HTTP Response",
+      "path": "docs/audits/2026-10-27/unit-analytics-cleanup-retry-20261027T133827-evidence/fb2f6070-60ac-4e12-9f54-6ce4e41dafa6-attachment.txt"
+    },
+    {
+      "name": "HTTP Request",
+      "path": "docs/audits/2026-10-27/unit-analytics-cleanup-retry-20261027T133827-evidence/9d08e1f7-eca3-47e9-9b47-6b19f97bcb1d-attachment.txt"
+    },
+    {
+      "name": "HTTP Response",
+      "path": "docs/audits/2026-10-27/unit-analytics-cleanup-retry-20261027T133827-evidence/c1a7a6c8-6cd1-4615-9360-5824fe803f13-attachment.txt"
+    },
+    {
+      "name": "HTTP Request",
+      "path": "docs/audits/2026-10-27/unit-analytics-cleanup-retry-20261027T133827-evidence/7baa0c75-e334-4edf-800a-90e776ce84da-attachment.txt"
+    },
+    {
+      "name": "HTTP Response",
+      "path": "docs/audits/2026-10-27/unit-analytics-cleanup-retry-20261027T133827-evidence/74f80bcd-a667-4f89-b893-bd7fff0b260e-attachment.txt"
+    },
+    {
+      "name": "HTTP Request",
+      "path": "docs/audits/2026-10-27/unit-analytics-cleanup-retry-20261027T133827-evidence/2cfcf3dd-c9b0-4ae2-b59b-0f341b95a1b6-attachment.txt"
+    },
+    {
+      "name": "HTTP Response",
+      "path": "docs/audits/2026-10-27/unit-analytics-cleanup-retry-20261027T133827-evidence/cf75e781-7222-4124-a10f-2797b26a099a-attachment.txt"
+    },
+    {
+      "name": "HTTP Request",
+      "path": "docs/audits/2026-10-27/unit-analytics-cleanup-retry-20261027T133827-evidence/ec31f08b-0cf1-43b8-a7eb-8f161ed0aa68-attachment.txt"
+    },
+    {
+      "name": "HTTP Response",
+      "path": "docs/audits/2026-10-27/unit-analytics-cleanup-retry-20261027T133827-evidence/5b531da0-81f2-49ff-9222-f1acf1d103b7-attachment.txt"
+    },
+    {
+      "name": "HTTP Request",
+      "path": "docs/audits/2026-10-27/unit-analytics-cleanup-retry-20261027T133827-evidence/37a5b131-480d-42d4-ad3a-af7ba6d8391a-attachment.txt"
+    },
+    {
+      "name": "HTTP Response",
+      "path": "docs/audits/2026-10-27/unit-analytics-cleanup-retry-20261027T133827-evidence/714a550e-8afe-4151-85da-4ee0d5b7a183-attachment.txt"
+    },
+    {
+      "name": "HTTP Request",
+      "path": "docs/audits/2026-10-27/unit-analytics-cleanup-retry-20261027T133827-evidence/11588352-f5e6-4f09-aeb5-a22e9df36815-attachment.txt"
+    },
+    {
+      "name": "HTTP Response",
+      "path": "docs/audits/2026-10-27/unit-analytics-cleanup-retry-20261027T133827-evidence/913a15d6-f886-46e1-828d-ad140cd5ff9c-attachment.txt"
+    },
+    {
+      "name": "HTTP Request",
+      "path": "docs/audits/2026-10-27/unit-analytics-cleanup-retry-20261027T133827-evidence/00dbea10-9087-46bd-8eb0-b21a27dbd834-attachment.txt"
+    },
+    {
+      "name": "HTTP Response",
+      "path": "docs/audits/2026-10-27/unit-analytics-cleanup-retry-20261027T133827-evidence/45813ec6-4c91-4f65-a5ae-24b9c133849e-attachment.txt"
+    },
+    {
+      "name": "HTTP Request",
+      "path": "docs/audits/2026-10-27/unit-analytics-cleanup-retry-20261027T133827-evidence/80571c2f-7536-4e8b-8c1e-d774ccf41b93-attachment.txt"
+    },
+    {
+      "name": "HTTP Response",
+      "path": "docs/audits/2026-10-27/unit-analytics-cleanup-retry-20261027T133827-evidence/04d10e02-ce7e-4c81-9807-89678a89f76b-attachment.txt"
+    },
+    {
+      "name": "HTTP Request",
+      "path": "docs/audits/2026-10-27/unit-analytics-cleanup-retry-20261027T133827-evidence/e47cff9f-b716-46b9-ac64-30d29bdcc6b0-attachment.txt"
+    },
+    {
+      "name": "HTTP Response",
+      "path": "docs/audits/2026-10-27/unit-analytics-cleanup-retry-20261027T133827-evidence/86543013-ac5a-4802-a163-9949ecbf2db1-attachment.txt"
+    }
+  ],
+  "tcmPayload": "unit-analytics-cleanup-retry-20261027T133827-tcm-import.json"
+}

@@ -1,0 +1,16 @@
+HTTP/1.1 200 OK
+Cache-Control=no-cache, no-store, max-age=0, must-revalidate
+Content-Length=822
+Content-Type=application/json
+Date=Sat, 31 Oct 2026 09:32:09 GMT
+Expires=0
+Pragma=no-cache
+Strict-Transport-Security=max-age=31536000 ; includeSubDomains
+Vary=Origin
+Vary=Access-Control-Request-Method
+Vary=Access-Control-Request-Headers
+X-Content-Type-Options=nosniff
+X-Frame-Options=DENY
+X-Xss-Protection=0
+
+{"id":7044,"name":"nsp-output-3a3929ed-b2eb-4736-a4fc-da7e3ca7cc34-main--loc_1793439107801_T1","alias":null,"items":[{"id":17674,"resource":{"active":true,"assetCategory":"REGULAR","category":{"id":1,"name":"Ресурс"},"id":6920,"imagePath":null,"name":"nsp-output-3a3929ed-b2eb-4736-a4fc-da7e3ca7cc34-raw-_1793439125506_T1","nonSeries":false,"notes":null,"properties":[],"resourceFaitaAlias":null,"unit":{"id":1,"name":"штуки","shortName":"шт","active":true},"updatedAt":"2026-10-31T09:32:05.050155Z"},"amount":20.0,"bookedAmount":null,"weight":0,"alertLimit":null,"version":0}],"parent":null,"kind":"LOCATION","features":["RELOCATIONS","EQUIPMENT","PRODUCE"],"milUnitType":null,"milUnitNumber":null,"relation":"INTERNAL","active":true,"identifierNumber":null,"accessMode":"FULL_ACCESS","nameForInvoices":null}

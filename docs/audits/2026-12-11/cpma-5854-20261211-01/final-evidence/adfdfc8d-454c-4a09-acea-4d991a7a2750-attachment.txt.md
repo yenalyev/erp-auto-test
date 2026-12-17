@@ -1,0 +1,18 @@
+```text
+HTTP/1.1 200 OK
+Cache-Control=no-cache, no-store, max-age=0, must-revalidate
+Content-Length=536
+Content-Type=application/json
+Date=Fri, 11 Dec 2026 15:32:51 GMT
+Expires=0
+Pragma=no-cache
+Strict-Transport-Security=max-age=31536000 ; includeSubDomains
+Vary=Origin
+Vary=Access-Control-Request-Method
+Vary=Access-Control-Request-Headers
+X-Content-Type-Options=nosniff
+X-Frame-Options=DENY
+X-Xss-Protection=0
+
+{"id":3510,"name":"eqqty-146e007a-failure","modelId":1752,"modelName":"eqqty-146e007a-failure","kind":"UNIT","inventoryNumber":"EQ-2026-1927","serialNumber":null,"imagePath":null,"category":{"id":473,"name":"eqqty-146e007a"},"status":"AVAILABLE","provider":"VOLUNTEER","storage":{"id":16117,"name":"eqqty-146e007a-target-loc_1797003162894_T3"},"service":null,"currentAssignee":null,"nonSeries":false,"kitId":null,"kit":null,"hasKitDebt":false,"kitDebtId":null,"parameters":{},"description":"eqqty-146e007a description","assignments":[]}
+```

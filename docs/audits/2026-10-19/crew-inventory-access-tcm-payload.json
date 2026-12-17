@@ -1,0 +1,53 @@
+{
+  "projectId": 1,
+  "featureId": 146,
+  "remoteRunId": "crew-inventory-access-dev-20261019-173124",
+  "runName": "Інвентаризація екіпажів і точок: обидві ролі, LOCATION/SUBTREE — dev",
+  "environment": "dev",
+  "suite": "crew-inventory-access",
+  "buildName": "erp-auto-test / CrewInventoryAccessUiTest",
+  "results": [
+    {
+      "testCaseId": "TC-CREW-INV-ACCESS-001",
+      "status": "FAIL",
+      "durationMs": 47329,
+      "executedAt": "2026-10-19T17:34:47",
+      "errorMessage": "[Authorized inventory deep link must not redirect to an unrelated page] \r\nExpecting actual:\r\n  \"https://dev.cukerochka.sbs/\"\r\nto contain:\r\n  \"/inventory\" "
+    },
+    {
+      "testCaseId": "TC-CREW-INV-ACCESS-002",
+      "status": "FAIL",
+      "durationMs": 32237,
+      "executedAt": "2026-10-19T17:32:14",
+      "errorMessage": "[Authorized inventory deep link must not redirect to an unrelated page] \r\nExpecting actual:\r\n  \"https://dev.cukerochka.sbs/analytics/production\"\r\nto contain:\r\n  \"/inventory\" "
+    },
+    {
+      "testCaseId": "TC-CREW-INV-ACCESS-003",
+      "status": "PASS",
+      "durationMs": 47105,
+      "executedAt": "2026-10-19T17:35:47",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-CREW-INV-ACCESS-004",
+      "status": "PASS",
+      "durationMs": 51514,
+      "executedAt": "2026-10-19T17:33:01",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-CREW-INV-ACCESS-005",
+      "status": "FAIL",
+      "durationMs": 27581,
+      "executedAt": "2026-10-19T17:34:05",
+      "errorMessage": "[Load error is an access denial, not an infrastructure error] \r\nExpecting ArrayList:\r\n  []\r\nto contain:\r\n  [403]\r\nbut could not find the following element(s):\r\n  [403]\r\n"
+    },
+    {
+      "testCaseId": "TC-CREW-INV-ACCESS-006",
+      "status": "PASS",
+      "durationMs": 36121,
+      "executedAt": "2026-10-19T17:31:24",
+      "errorMessage": null
+    }
+  ]
+}

@@ -1,0 +1,252 @@
+{
+  "feature": {
+    "projectId": 1,
+    "featureId": "REQ-INV-EXPORT",
+    "parentFeatureId": "REQ-WMS-003",
+    "module": "WMS",
+    "title": "Інвентаризація — експорт в Excel",
+    "priority": "HIGH",
+    "description": "Історія інвентаризацій у XLSX: метадані, розбіжності, фільтри, об’єднання комірок, повнота вибірки та реальна кнопка Excel.",
+    "documentation": "# Інвентаризація — експорт в Excel\n\nСтан контракту: 21.10.2026. TCM: `REQ-INV-EXPORT`, parent `REQ-WMS-003`.\nСторінка `/inventory-processes`, вкладка «Закриті», кнопка Excel.\nЦе історія процесів інвентаризації. Експорт поточних залишків `/inventory`\nописано окремо в `INVENTORY_EXCEL_EXPORT_TEST_PLAN.md`.\n\n## Поведінка\n\n`GET /api/v1/storages/inventory/processes/export` повертає завантажуваний XLSX\nз одним аркушем «Інвентаризації». Порядок 14 колонок:\n«№», «Організм», «Статус», «Запит створено», «Запит створив»,\n«Коментар до запиту», «Розпочато», «Закрито», «Рішення ухвалив»,\n«Коментар до рішення», «Інвентаризацію виконав», «Коментар до виконання»,\n«Ресурс», «Різниця».\n\nОдин ресурс із ненульовою розбіжністю — один рядок; ID процесу та різниця —\nчисла Excel. Додатні й від’ємні дробові дельти збережені точно.\nЯкщо процес має кілька розбіжностей, перші 12 колонок об’єднані вертикально\nлише в межах цього процесу. Процес без розбіжностей займає один рядок,\n«Ресурс»/«Різниця» порожні. Не змінені ресурси не додаються до diff.\nУ JSON списку процес без розбіжностей може мати один diff-об’єкт із null-полями;\nперевірка Excel трактує його як відсутність ресурсної розбіжності.\n\nАвтори й коментарі запиту, рішення та проведення незалежні. Після ручного\nзакриття й відхилення дані проведення порожні. Unicode, лапки, переноси рядків\nі текст, що починається зі знака `=`, зберігаються як текст, без Excel-формул.\nПідтримуваний коментар проведення довжиною 1000 символів не обрізається.\nДати — `dd.MM.yyyy HH:mm`, часовий пояс `Europe/Kyiv`; відсутня дата порожня.\nСтатуси: `REQUESTED` → «Запит», `OPEN` → «Відкрита», `CLOSED` → «Закрита»,\n`REJECTED` → «Відхилена». Цей набір перевіряє CLOSED/REJECTED.\n\nФільтри: `parentStorageId`, `states`, `fromDate`, `toDate`, `requestedBy`,\n`resourceName`, `categoryIds`. Межі дати запиту включні, фільтри перетинаються.\nПошук назви фільтрує також ресурси всередині diff; детальний регресійний набір —\n`REQ-INV-NAME.md`. Порядок експорту: дата запиту за спаданням, потім ID за спаданням.\nПараметри сторінки таблиці не обмежують експорт; без збігів залишається рядок заголовків.\nКожне завантаження використовує поточні фільтри й не змінює процеси чи залишки.\n\n## Критерії приймання\n\n- **AC-01:** Excel містить точні 14 колонок, метадані процесів, текстові коментарі без обрізання чи виконуваних формул, дати Kyiv, числові ID/дельти та правильні об’єднання комірок.\n- **AC-02:** Фільтри статусу, дати, автора, ресурсу й категорії перетинаються; порожня вибірка дає заголовки; очищення відновлює всі відповідні процеси та ресурси.\n- **AC-03:** Excel містить всю вибірку незалежно від сторінки таблиці, має стабільний порядок; повторне завантаження та reload використовують актуальний стан без зміни даних ERP.\n\n## Ізольовані дані та автоматизація\n\n`InventoryNameFilterFixture`: власна локація й три ресурси. Із початкових 10/10/10\nстворено mixed (+2.25/-3.5/+4), cableOnly (+1), ручне закриття й відхилення без diff.\nРазом 4 процеси / 6 Excel-рядків. Новий необов’язковий аргумент fixture передає\n1000-символьний коментар проведення; початкові тести зберігають попередній null.\nОчікування метаданих беруться зі snapshot API до експорту, дельти перевіряються\nтакож за незалежними від API числовими значеннями fixture.\nПісля кожного тесту звіряються всі процеси й залишки. Cleanup обнуляє власні залишки,\nдеактивує ресурси та архівує власну локацію; помилки cleanup провалюють прогін.\nІсторичні процеси залишаються в архівованій тестовій локації.\n\n### TC-INV-EXPORT-API-001 — Повна структура й метадані книги [AC-01]\n\nАвтотест: `InventoryProcessExportApiTest#completeWorkbookPreservesMetadataAndMergedDifferences`\n1. Експортувати всі 4 процеси власної локації.\n2. Зіставити заголовки, 6 рядків, ID, дельти, 12 об’єднань mixed, авторів, коментарі й дати зі snapshot.\n3. Перевірити 1000-символьний Unicode-коментар з переносом рядка та `=SUM(1,2)` як текст.\nОчікування: один аркуш; усі значення точні, коментар не обрізаний, формули відсутні.\n\n### TC-INV-EXPORT-API-002 — Статуси та порожні дані проведення [AC-02]\n\nАвтотест: `InventoryProcessExportApiTest#closedAndRejectedSelectionsPreserveEmptyCompletionFields`\n1. Експортувати CLOSED, потім REJECTED.\n2. Зіставити точні процеси й усі поля; ручне закриття та відхилення мають порожні дані проведення й diff.\nОчікування: CLOSED містить 3 процеси / 5 рядків, REJECTED — 1 процес / 1 рядок; зайвих даних немає.\n\n### TC-INV-EXPORT-API-003 — Межі дати та автор запиту [AC-02]\n\nАвтотест: `InventoryProcessExportApiTest#dateBoundsAndRequesterIntersectWithoutStaleResults`\n1. Експортувати день запиту з однаковими fromDate/toDate та правильним requestedBy.\n2. Окремо застосувати майбутню нижню межу, минулу верхню межу та невідомого автора разом із датою.\nОчікування: включні межі повертають точні процеси, три негативні вибірки — тільки заголовки.\n\n### TC-INV-EXPORT-API-004 — Пагінація та повторний експорт [AC-03]\n\nАвтотест: `InventoryProcessExportApiTest#tablePaginationDoesNotTruncateExportAndOrderIsStable`\n1. Отримати сторінку таблиці size=1/page=1 й переконатися, що там один процес.\n2. Експортувати з тими самими параметрами й sort=id,asc; повторити без них.\nОчікування: обидві книги містять всі 4 процеси / 6 рядків у порядку requestedAt DESC, id DESC.\n\n### TC-INV-EXPORT-API-005 — Ресурс, категорія, порожня вибірка й скидання [AC-02]\n\nАвтотест: `InventoryProcessExportApiTest#resourceCategoryEmptyAndResetRebuildRowsAndMerges`\n1. Експортувати точну назву alpha разом із його категорією.\n2. Експортувати назву без збігів, потім прибрати фільтри.\nОчікування: спочатку лише alpha:+2.25 без merges, потім заголовки, потім повні 6 рядків і 12 merges.\n\n### TC-INV-EXPORT-UI-001 — Кнопка Excel та reload [AC-03]\n\nАвтотест: `InventoryProcessExportUiTest#downloadFullHistoryAndRepeatAfterReload`\n1. Відкрити «Інвентаризація → Закриті» для власної локації; перевірити точні 4 process ID.\n2. Завантажити Excel реальною кнопкою, перевірити всю книгу; перезавантажити сторінку й повторити.\nОчікування: два успішні XLSX містять всі 6 рядків, повні метадані, дати Kyiv й правильні merges; запит експорту без resourceName.\n\n### TC-INV-EXPORT-UI-002 — Порожня, відфільтрована та відновлена книга [AC-02]\n\nАвтотест: `InventoryProcessExportUiTest#emptyFilteredAndResetDownloadsMatchCurrentTable`\n1. Увести назву без збігів і завантажити Excel.\n2. Змінити пошук на alpha, завантажити файл, потім очистити пошук і завантажити знову.\nОчікування: точний resourceName у кожному мережевому запиті; заголовки → один ресурс:+2.25 → всі 6 рядків; metadata та merges відповідають поточній вибірці.\n\n## Запуск на стейджі\n\nПовторюваний Windows-запуск із JDK 21 та встановленим Chrome без завантаження браузера з CDN:\n\n```powershell\npowershell -NoProfile -ExecutionPolicy Bypass -File scripts/run_inventory_process_export_staging.ps1\n```\n\nDev: той самий скрипт з параметром `-Environment dev`; результати різних середовищ\nзберігаються в окремих каталогах і прогонах TCM.\n\nАбо запуск Maven (для встановленого браузера додатково `PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1`):\n\n```powershell\nmvn test '-Denv=staging' '-Dsuite=inventory-process-export' '-Duse.database=false' '-Dssh.enabled=false' '-Dframework.browser.channel=chrome' '-Dtcm.enabled=false' '-Dgoogle.sheets.enabled=false'\n```\n\n7 нових автотестів: 5 API + 2 UI. Класи включені до `inventory-process`, `inventory`,\n`regression` (UI також до `ui`). JDBC не потрібний. Докази XLSX/PNG — в Allure.\nФактичний результат запуску публікується окремо; контракт сам по собі не означає PASS.\nПонад 500 процесів, REQUESTED/OPEN та окремий RBAC цим набором не перевіряються.\n"
+  },
+  "criteria": [
+    {
+      "featureId": "REQ-INV-EXPORT",
+      "acKey": "AC-01",
+      "text": "Excel містить точні 14 колонок, метадані процесів, текстові коментарі без обрізання чи виконуваних формул, дати Kyiv, числові ID/дельти та правильні об’єднання комірок."
+    },
+    {
+      "featureId": "REQ-INV-EXPORT",
+      "acKey": "AC-02",
+      "text": "Фільтри статусу, дати, автора, ресурсу й категорії перетинаються; порожня вибірка дає заголовки; очищення відновлює всі відповідні процеси та ресурси."
+    },
+    {
+      "featureId": "REQ-INV-EXPORT",
+      "acKey": "AC-03",
+      "text": "Excel містить всю вибірку незалежно від сторінки таблиці, має стабільний порядок; повторне завантаження та reload використовують актуальний стан без зміни даних ERP."
+    }
+  ],
+  "cases": [
+    {
+      "projectId": 1,
+      "featureId": "REQ-INV-EXPORT",
+      "acKey": "AC-01",
+      "testId": "TC-INV-EXPORT-API-001",
+      "title": "Повна структура й метадані книги",
+      "description": "InventoryProcessExportApiTest#completeWorkbookPreservesMetadataAndMergedDifferences; suite inventory-process-export.\nАвтотест: `InventoryProcessExportApiTest#completeWorkbookPreservesMetadataAndMergedDifferences`\n1. Експортувати всі 4 процеси власної локації.\n2. Зіставити заголовки, 6 рядків, ID, дельти, 12 об’єднань mixed, авторів, коментарі й дати зі snapshot.\n3. Перевірити 1000-символьний Unicode-коментар з переносом рядка та `=SUM(1,2)` як текст.\nОчікування: один аркуш; усі значення точні, коментар не обрізаний, формули відсутні.",
+      "preconditions": "ERP dev або staging; ADMIN; ізольована локація, 3 ресурси, 4 історичні процеси. UI: Chrome. JDBC/SSH не потрібні.",
+      "testData": "InventoryNameFilterFixture з 1000-символьним коментарем: mixed +2.25/-3.5/+4, cableOnly +1, manual/rejected без diff. Власні залишки 12.25/6.5/15; cleanup ресурсів та локації.",
+      "expectedResult": "один аркуш; усі значення точні, коментар не обрізаний, формули відсутні.",
+      "status": "ACTIVE",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "testType": "FUNCTIONAL",
+      "tags": "inventory,history,excel,automated,dev,staging",
+      "apiAutomationIds": [
+        "TC-INV-EXPORT-API-001"
+      ],
+      "uiAutomationIds": [],
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Експортувати всі 4 процеси власної локації."
+        },
+        {
+          "stepOrder": 2,
+          "actionText": "Зіставити заголовки, 6 рядків, ID, дельти, 12 об’єднань mixed, авторів, коментарі й дати зі snapshot."
+        },
+        {
+          "stepOrder": 3,
+          "actionText": "Перевірити 1000-символьний Unicode-коментар з переносом рядка та `=SUM(1,2)` як текст.",
+          "expectedText": "один аркуш; усі значення точні, коментар не обрізаний, формули відсутні."
+        }
+      ]
+    },
+    {
+      "projectId": 1,
+      "featureId": "REQ-INV-EXPORT",
+      "acKey": "AC-02",
+      "testId": "TC-INV-EXPORT-API-002",
+      "title": "Статуси та порожні дані проведення",
+      "description": "InventoryProcessExportApiTest#closedAndRejectedSelectionsPreserveEmptyCompletionFields; suite inventory-process-export.\nАвтотест: `InventoryProcessExportApiTest#closedAndRejectedSelectionsPreserveEmptyCompletionFields`\n1. Експортувати CLOSED, потім REJECTED.\n2. Зіставити точні процеси й усі поля; ручне закриття та відхилення мають порожні дані проведення й diff.\nОчікування: CLOSED містить 3 процеси / 5 рядків, REJECTED — 1 процес / 1 рядок; зайвих даних немає.",
+      "preconditions": "ERP dev або staging; ADMIN; ізольована локація, 3 ресурси, 4 історичні процеси. UI: Chrome. JDBC/SSH не потрібні.",
+      "testData": "InventoryNameFilterFixture з 1000-символьним коментарем: mixed +2.25/-3.5/+4, cableOnly +1, manual/rejected без diff. Власні залишки 12.25/6.5/15; cleanup ресурсів та локації.",
+      "expectedResult": "CLOSED містить 3 процеси / 5 рядків, REJECTED — 1 процес / 1 рядок; зайвих даних немає.",
+      "status": "ACTIVE",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "testType": "FUNCTIONAL",
+      "tags": "inventory,history,excel,automated,dev,staging",
+      "apiAutomationIds": [
+        "TC-INV-EXPORT-API-002"
+      ],
+      "uiAutomationIds": [],
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Експортувати CLOSED, потім REJECTED."
+        },
+        {
+          "stepOrder": 2,
+          "actionText": "Зіставити точні процеси й усі поля; ручне закриття та відхилення мають порожні дані проведення й diff.",
+          "expectedText": "CLOSED містить 3 процеси / 5 рядків, REJECTED — 1 процес / 1 рядок; зайвих даних немає."
+        }
+      ]
+    },
+    {
+      "projectId": 1,
+      "featureId": "REQ-INV-EXPORT",
+      "acKey": "AC-02",
+      "testId": "TC-INV-EXPORT-API-003",
+      "title": "Межі дати та автор запиту",
+      "description": "InventoryProcessExportApiTest#dateBoundsAndRequesterIntersectWithoutStaleResults; suite inventory-process-export.\nАвтотест: `InventoryProcessExportApiTest#dateBoundsAndRequesterIntersectWithoutStaleResults`\n1. Експортувати день запиту з однаковими fromDate/toDate та правильним requestedBy.\n2. Окремо застосувати майбутню нижню межу, минулу верхню межу та невідомого автора разом із датою.\nОчікування: включні межі повертають точні процеси, три негативні вибірки — тільки заголовки.",
+      "preconditions": "ERP dev або staging; ADMIN; ізольована локація, 3 ресурси, 4 історичні процеси. UI: Chrome. JDBC/SSH не потрібні.",
+      "testData": "InventoryNameFilterFixture з 1000-символьним коментарем: mixed +2.25/-3.5/+4, cableOnly +1, manual/rejected без diff. Власні залишки 12.25/6.5/15; cleanup ресурсів та локації.",
+      "expectedResult": "включні межі повертають точні процеси, три негативні вибірки — тільки заголовки.",
+      "status": "ACTIVE",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "testType": "FUNCTIONAL",
+      "tags": "inventory,history,excel,automated,dev,staging",
+      "apiAutomationIds": [
+        "TC-INV-EXPORT-API-003"
+      ],
+      "uiAutomationIds": [],
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Експортувати день запиту з однаковими fromDate/toDate та правильним requestedBy."
+        },
+        {
+          "stepOrder": 2,
+          "actionText": "Окремо застосувати майбутню нижню межу, минулу верхню межу та невідомого автора разом із датою.",
+          "expectedText": "включні межі повертають точні процеси, три негативні вибірки — тільки заголовки."
+        }
+      ]
+    },
+    {
+      "projectId": 1,
+      "featureId": "REQ-INV-EXPORT",
+      "acKey": "AC-03",
+      "testId": "TC-INV-EXPORT-API-004",
+      "title": "Пагінація та повторний експорт",
+      "description": "InventoryProcessExportApiTest#tablePaginationDoesNotTruncateExportAndOrderIsStable; suite inventory-process-export.\nАвтотест: `InventoryProcessExportApiTest#tablePaginationDoesNotTruncateExportAndOrderIsStable`\n1. Отримати сторінку таблиці size=1/page=1 й переконатися, що там один процес.\n2. Експортувати з тими самими параметрами й sort=id,asc; повторити без них.\nОчікування: обидві книги містять всі 4 процеси / 6 рядків у порядку requestedAt DESC, id DESC.",
+      "preconditions": "ERP dev або staging; ADMIN; ізольована локація, 3 ресурси, 4 історичні процеси. UI: Chrome. JDBC/SSH не потрібні.",
+      "testData": "InventoryNameFilterFixture з 1000-символьним коментарем: mixed +2.25/-3.5/+4, cableOnly +1, manual/rejected без diff. Власні залишки 12.25/6.5/15; cleanup ресурсів та локації.",
+      "expectedResult": "обидві книги містять всі 4 процеси / 6 рядків у порядку requestedAt DESC, id DESC.",
+      "status": "ACTIVE",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "testType": "FUNCTIONAL",
+      "tags": "inventory,history,excel,automated,dev,staging",
+      "apiAutomationIds": [
+        "TC-INV-EXPORT-API-004"
+      ],
+      "uiAutomationIds": [],
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Отримати сторінку таблиці size=1/page=1 й переконатися, що там один процес."
+        },
+        {
+          "stepOrder": 2,
+          "actionText": "Експортувати з тими самими параметрами й sort=id,asc; повторити без них.",
+          "expectedText": "обидві книги містять всі 4 процеси / 6 рядків у порядку requestedAt DESC, id DESC."
+        }
+      ]
+    },
+    {
+      "projectId": 1,
+      "featureId": "REQ-INV-EXPORT",
+      "acKey": "AC-02",
+      "testId": "TC-INV-EXPORT-API-005",
+      "title": "Ресурс, категорія, порожня вибірка й скидання",
+      "description": "InventoryProcessExportApiTest#resourceCategoryEmptyAndResetRebuildRowsAndMerges; suite inventory-process-export.\nАвтотест: `InventoryProcessExportApiTest#resourceCategoryEmptyAndResetRebuildRowsAndMerges`\n1. Експортувати точну назву alpha разом із його категорією.\n2. Експортувати назву без збігів, потім прибрати фільтри.\nОчікування: спочатку лише alpha:+2.25 без merges, потім заголовки, потім повні 6 рядків і 12 merges.",
+      "preconditions": "ERP dev або staging; ADMIN; ізольована локація, 3 ресурси, 4 історичні процеси. UI: Chrome. JDBC/SSH не потрібні.",
+      "testData": "InventoryNameFilterFixture з 1000-символьним коментарем: mixed +2.25/-3.5/+4, cableOnly +1, manual/rejected без diff. Власні залишки 12.25/6.5/15; cleanup ресурсів та локації.",
+      "expectedResult": "спочатку лише alpha:+2.25 без merges, потім заголовки, потім повні 6 рядків і 12 merges.",
+      "status": "ACTIVE",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "testType": "FUNCTIONAL",
+      "tags": "inventory,history,excel,automated,dev,staging",
+      "apiAutomationIds": [
+        "TC-INV-EXPORT-API-005"
+      ],
+      "uiAutomationIds": [],
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Експортувати точну назву alpha разом із його категорією."
+        },
+        {
+          "stepOrder": 2,
+          "actionText": "Експортувати назву без збігів, потім прибрати фільтри.",
+          "expectedText": "спочатку лише alpha:+2.25 без merges, потім заголовки, потім повні 6 рядків і 12 merges."
+        }
+      ]
+    },
+    {
+      "projectId": 1,
+      "featureId": "REQ-INV-EXPORT",
+      "acKey": "AC-03",
+      "testId": "TC-INV-EXPORT-UI-001",
+      "title": "Кнопка Excel та reload",
+      "description": "InventoryProcessExportUiTest#downloadFullHistoryAndRepeatAfterReload; suite inventory-process-export.\nАвтотест: `InventoryProcessExportUiTest#downloadFullHistoryAndRepeatAfterReload`\n1. Відкрити «Інвентаризація → Закриті» для власної локації; перевірити точні 4 process ID.\n2. Завантажити Excel реальною кнопкою, перевірити всю книгу; перезавантажити сторінку й повторити.\nОчікування: два успішні XLSX містять всі 6 рядків, повні метадані, дати Kyiv й правильні merges; запит експорту без resourceName.",
+      "preconditions": "ERP dev або staging; ADMIN; ізольована локація, 3 ресурси, 4 історичні процеси. UI: Chrome. JDBC/SSH не потрібні.",
+      "testData": "InventoryNameFilterFixture з 1000-символьним коментарем: mixed +2.25/-3.5/+4, cableOnly +1, manual/rejected без diff. Власні залишки 12.25/6.5/15; cleanup ресурсів та локації.",
+      "expectedResult": "два успішні XLSX містять всі 6 рядків, повні метадані, дати Kyiv й правильні merges; запит експорту без resourceName.",
+      "status": "ACTIVE",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "testType": "UI",
+      "tags": "inventory,history,excel,automated,dev,staging",
+      "apiAutomationIds": [],
+      "uiAutomationIds": [
+        "TC-INV-EXPORT-UI-001"
+      ],
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Відкрити «Інвентаризація → Закриті» для власної локації; перевірити точні 4 process ID."
+        },
+        {
+          "stepOrder": 2,
+          "actionText": "Завантажити Excel реальною кнопкою, перевірити всю книгу; перезавантажити сторінку й повторити.",
+          "expectedText": "два успішні XLSX містять всі 6 рядків, повні метадані, дати Kyiv й правильні merges; запит експорту без resourceName."
+        }
+      ]
+    },
+    {
+      "projectId": 1,
+      "featureId": "REQ-INV-EXPORT",
+      "acKey": "AC-02",
+      "testId": "TC-INV-EXPORT-UI-002",
+      "title": "Порожня, відфільтрована та відновлена книга",
+      "description": "InventoryProcessExportUiTest#emptyFilteredAndResetDownloadsMatchCurrentTable; suite inventory-process-export.\nАвтотест: `InventoryProcessExportUiTest#emptyFilteredAndResetDownloadsMatchCurrentTable`\n1. Увести назву без збігів і завантажити Excel.\n2. Змінити пошук на alpha, завантажити файл, потім очистити пошук і завантажити знову.\nОчікування: точний resourceName у кожному мережевому запиті; заголовки → один ресурс:+2.25 → всі 6 рядків; metadata та merges відповідають поточній вибірці.",
+      "preconditions": "ERP dev або staging; ADMIN; ізольована локація, 3 ресурси, 4 історичні процеси. UI: Chrome. JDBC/SSH не потрібні.",
+      "testData": "InventoryNameFilterFixture з 1000-символьним коментарем: mixed +2.25/-3.5/+4, cableOnly +1, manual/rejected без diff. Власні залишки 12.25/6.5/15; cleanup ресурсів та локації.",
+      "expectedResult": "точний resourceName у кожному мережевому запиті; заголовки → один ресурс:+2.25 → всі 6 рядків; metadata та merges відповідають поточній вибірці.",
+      "status": "ACTIVE",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "testType": "UI",
+      "tags": "inventory,history,excel,automated,dev,staging",
+      "apiAutomationIds": [],
+      "uiAutomationIds": [
+        "TC-INV-EXPORT-UI-002"
+      ],
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Увести назву без збігів і завантажити Excel."
+        },
+        {
+          "stepOrder": 2,
+          "actionText": "Змінити пошук на alpha, завантажити файл, потім очистити пошук і завантажити знову.",
+          "expectedText": "точний resourceName у кожному мережевому запиті; заголовки → один ресурс:+2.25 → всі 6 рядків; metadata та merges відповідають поточній вибірці."
+        }
+      ]
+    }
+  ]
+}

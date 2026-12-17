@@ -1,0 +1,215 @@
+{
+  "feature": {
+    "id": 188,
+    "featureId": "REQ-MFG-GRAPH",
+    "title": "Техкарти — перегляд графа/дерева",
+    "description": "Кнопка графа у кожному рядку списку та рекурсивне розгортання складу виробів. Ретест входу зі списку 28.10.2026: вибір локації, пошук за назвою, відкриття графа вибраної карти; історія версій залишається суміжною регресією.",
+    "documentation": "# REQ-MFG-GRAPH — Техкарти: перегляд графа/дерева\n\nДжерело контракту: запит користувача 28.10.2026. Батьківська вимога: REQ-MFG-001-03.\n\n## Погоджені критерії\n\n- **AC-01:** на сторінці техкарт у рядку кожної техкарти доступна кнопка перегляду графа. Кнопка відкриває граф саме вибраної карти в модальному вікні або на окремій сторінці.\n- **AC-02:** граф відображає зв’язки вибраної техкарти з виробами та складовими. Якщо складова має техкарту, її склад також розгортається рекурсивно. Сировина без техкарти залишається листком; незалежні карти не додаються до дерева вибраного виробу.\n\n- **AC-03 (уточнення 29.10.2026 за підтвердженим скріншотом):** альтернативні групи мають різні кольори; рамки default/non-default відповідають своїй легенді, default позначено *. Звичайні вузли зберігають оформлення.\n\nAC-03 → TC-TM-GRAPH-UI-005 → TechMapGraphUiTest.alternativeGroupElementsHaveIndigoBorder. Перевіряються фактичні кольори всіх сторін рамки, повторне відкриття та контрольна карта; окремий прогін tech-map-indigo-dev-20261028-01.\n\n## Перевірки та межі\n\nПлан: API — звичайний вкладений ланцюжок, складова з default альтернативної групи, відмова без права читання, ізоляція прав на динамічні локації. UI — кнопки в рядках, вкладене дерево через наявний екран версій, листок і перемикання карти, default альтернативна група. Доступ перевіряється за наявним permission tech-map.read. Перегляд не змінює карту чи її версії.\n\nAPI-перевірка chain та прямий UI-перехід в історію версій покривають частину AC-02; вони не замінюють кнопку зі списку AC-01. Неоднозначні правила вибору серед кількох техкарт одного виробу, архівних версій, розбирання та відображення циклів не закріплюються новими бізнес-assert без окремого погодження.\n\nПерегони: фіча виконує читання; вона не резервує залишки, не генерує номери й не редагує спільний стан. Конкурентний сценарій не потрібний для заявленого контракту.\n\n## Тестові дані та очищення\n\nADMIN створює власні root та production-локації, ресурси й карти з унікальним маркером. Локації не беруться з конфігураційних ID. Cleanup архівує тільки створені карти, ресурси й локації; повторний GET перевіряє архівацію. Тестові користувачі й grants також прибираються. SUT не редагується.\n\n## Запуск\n\nПідтримуваний suite: `tech-map-graph`; класи також у `technological-maps`, `ui` та `regression`. ERP-середовище — dev, https://dev.cukerochka.sbs/server. Результати, докази, SHA та покриття: `docs/audits/2026-10-28/tech-map-graph-dev-report.md`.\n\n## Повторна перевірка кнопки в рядку — 28.10.2026\n\nПоточний запит про відсутню кнопку перевіряється існуючим TC-TM-GRAPH-UI-001: власна локація, пошук за повною назвою активної карти, кнопка рядка, граф вибраної карти й закриття. Перед assert зберігаються скріншот і перелік дій; незмінність карт перевіряється також при FAIL. Суміжна регресія: TC-TM-GRAPH-UI-002/003. Це вузький ретест AC-01; повні API/RBAC, альтернативні групи та оформлення вузлів не перевіряються цим виконанням. Звіт: docs/audits/2026-10-28/tech-map-row-graph-20261028-1625-report.md.\n\nРетест кнопки 28.10.2026 16:30–16:32 Europe/Kyiv: TC-TM-GRAPH-UI-001/002/003 — 3 PASS, 0 FAIL, 0 SKIP; cleanup PASS, framework 142 PASS. На dev початковий дефект не відтворюється для активних PRODUCTION-карт. Повна перевірка всіх AC не заявляється. Production TCM run 260; local TCM run 321. Докладний звіт і докази: docs/audits/2026-10-28/tech-map-row-graph-20261028-1625-report.md.\n\n## Перевірка рамки 28.10.2026\n\nЗвіт: docs/audits/2026-10-28/tech-map-indigo-dev-report.md. AC-03 → TC-TM-GRAPH-UI-005 → TechMapGraphUiTest.alternativeGroupElementsHaveIndigoBorder. Окреме виконання tech-map-indigo-dev-20261028-01: dev, 7 PASS / 2 FAIL / 0 SKIP; AC-03 PASS, суміжна рекурсивна альтернативна гілка FAIL. Історичні прогони збережено. Докладні докази кольорів: tech-map-indigo-dev-20261028-01/borders.md.\n\n\n## Ретест альтернативної рекурсії — 29.10.2026\n\nAC-02: default складова B з власною активною техкартою має розгортатися в C та сировину R. P також має прямий R і іншу альтернативу X. API-002 перевіряє рівно рецепти P/B/C; UI-004 відтворює список → пошук карти → історія версій → граф. Зберігаються скріншоти та фактичні node/edge paths, незмінність карт перевіряється також при FAIL. Суміжна регресія — suite tech-map-graph. Звіт і докази: docs/audits/2026-10-29/tech-map-alternative-20261029-report.md. Нове формулювання AC про кількість вузлів не записується: автоматична перевірка відхилила таку зміну як непогоджену. Попередні AC та історичні результати збережені.\n\n\n29.10.2026: користувач підтвердив скріншот Анлакі-2(C4) як очікуваний вигляд після фіксу. AC-03 та UI-005 оновлено за цим зразком; колір усіх сторін рамки порівнюється з реальною легендою двох груп. Метод alternativeGroupColorsMatchLegend. Числове формулювання AC-02 збережено без змін.\n",
+    "module": "MFG",
+    "priority": "HIGH",
+    "status": "ACTIVE",
+    "treeDepth": 3,
+    "parentFeatureId": "REQ-MFG-001-03",
+    "acceptanceCriteria": [
+      {
+        "id": 933,
+        "acId": "AC-01",
+        "text": "На сторінці техкарт у рядку кожної техкарти доступна кнопка перегляду графа. Вона відкриває граф вибраної карти в модальному вікні або на сторінці перегляду.",
+        "featureDbId": 188,
+        "featureId": "REQ-MFG-GRAPH",
+        "featureTitle": "Техкарти — перегляд графа/дерева",
+        "testIds": [
+          "TC-TM-GRAPH-UI-001"
+        ]
+      },
+      {
+        "id": 934,
+        "acId": "AC-02",
+        "text": "Граф показує зв’язки вибраної техкарти з виробами та складовими. Якщо складова має техкарту, її склад також розгортається рекурсивно. Сировина без техкарти залишається листком; незалежні карти не домішуються.",
+        "featureDbId": 188,
+        "featureId": "REQ-MFG-GRAPH",
+        "featureTitle": "Техкарти — перегляд графа/дерева",
+        "testIds": [
+          "TC-TM-GRAPH-API-001",
+          "TC-TM-GRAPH-API-002",
+          "TC-TM-GRAPH-API-003",
+          "TC-TM-GRAPH-API-004",
+          "TC-TM-GRAPH-UI-002",
+          "TC-TM-GRAPH-UI-003",
+          "TC-TM-GRAPH-UI-004"
+        ]
+      },
+      {
+        "id": 939,
+        "acId": "AC-03",
+        "text": "Елементи кожної альтернативної групи у графі мають видиму кольорову рамку, узгоджену з кольором групи у легенді. Різні групи мають різні кольори; default і non-default елементи однієї групи мають спільний колір. Default позначений *. Звичайні вузли зберігають власне оформлення. Джерело останнього уточнення: 29.10.2026 користувач надав скріншот Анлакі-2(C4) та підтвердив «Очікуваний вигляд після фіксу»; це замінює попередню єдину рамку indigo-600.",
+        "featureDbId": 188,
+        "featureId": "REQ-MFG-GRAPH",
+        "featureTitle": "Техкарти — перегляд графа/дерева",
+        "testIds": [
+          "TC-TM-GRAPH-UI-005"
+        ]
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": 2260,
+      "testId": "TC-TM-GRAPH-API-002",
+      "title": "API: розгортання default складової альтернативної групи",
+      "description": "29.10.2026: уточнено точний API-контракт для дефекту альтернативної рекурсії. TechMapGraphApiTest.defaultAlternativeExpandsItsRecipe; docs/audits/2026-10-29/tech-map-alternative-20261029-report.md.",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "FUNCTIONAL",
+      "preconditions": "ERP dev; власні динамічні локації, ресурси й техкарти; ADMIN для arrange.",
+      "testData": null,
+      "expectedResult": "Chain містить рівно техкарти P, B та C; незалежна карта відсутня. B виготовляється з C, C із R. Повторний GET усіх створених карт і їх версій підтверджує незмінність навіть при FAIL.",
+      "tags": "tech-map,graph,dev,automated",
+      "author": "ai-mcp",
+      "jiraIssueKey": null,
+      "dependencies": null,
+      "automation": true,
+      "apiAutomationIds": [
+        "TC-TM-GRAPH-API-002"
+      ],
+      "uiAutomationIds": [],
+      "parameterized": false,
+      "executionStatus": "FAIL",
+      "executionStatusSource": "AUTO",
+      "executionStatusAt": "2026-10-29T11:37:37",
+      "executionStatusComment": null,
+      "acceptanceCriterionId": 934,
+      "acId": "AC-02",
+      "featureDbId": 188,
+      "featureId": "REQ-MFG-GRAPH",
+      "featureTitle": "Техкарти — перегляд графа/дерева",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "ADMIN створює динамічні main/control локації та активні карти C←R, B←C, P←R + група B(default)/X; незалежну контрольну карту.",
+          "expectedText": "Дані ізольовані унікальним маркером; B і C активні."
+        },
+        {
+          "stepOrder": 2,
+          "actionText": "GET chain для P без body як ADMIN.",
+          "expectedText": "Рівно P, B, C у elements; незалежна карта відсутня."
+        },
+        {
+          "stepOrder": 3,
+          "actionText": "Повторити GET карт і версій, потім cleanup власних сутностей.",
+          "expectedText": "Перегляд не змінив рецепти чи версії; локації архівовані з перевіркою GET."
+        }
+      ],
+      "createdAt": "2026-10-28T11:12:50.280449",
+      "updatedAt": "2026-10-29T10:27:32.523996"
+    },
+    {
+      "id": 2266,
+      "testId": "TC-TM-GRAPH-UI-004",
+      "title": "Граф розгортає default складову альтернативної групи",
+      "description": "Автотест: src/test/java/com/erp/tests/ui/TechMapGraphUiTest.java. Покриття AC і результати: docs/audits/2026-10-28/tech-map-graph-dev-report.md. Уточнення 28.10.2026: враховано окремий non-default вузол групи; метод defaultAlternativeGraphExpandsNestedRecipe. Звіт tech-map-indigo-dev-report.md.\nРетест 29.10.2026: метод defaultAlternativeGraphExpandsNestedRecipe проходить реальний список → пошук за назвою → історія версій → граф. Перед assert зберігаються скріншоти та DOM paths; GET незмінності виконується також при FAIL. Звіт docs/audits/2026-10-29/tech-map-alternative-20261029-report.md.",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "UI",
+      "preconditions": "ERP dev; власні динамічні локації, ресурси й техкарти; ADMIN для arrange.",
+      "testData": null,
+      "expectedResult": "6 вузлів: корінь, fixed raw, default B, non-default альтернатива, вкладений C та raw під C; 5 точних ребер. Raw присутній двічі в різних гілках. GET карт і версій без змін.",
+      "tags": "tech-map,graph,dev,automated",
+      "author": "ai-mcp",
+      "jiraIssueKey": null,
+      "dependencies": null,
+      "automation": true,
+      "apiAutomationIds": [],
+      "uiAutomationIds": [
+        "TC-TM-GRAPH-UI-004"
+      ],
+      "parameterized": false,
+      "executionStatus": "FAIL",
+      "executionStatusSource": "AUTO",
+      "executionStatusAt": "2026-10-29T11:39:05",
+      "executionStatusComment": null,
+      "acceptanceCriterionId": 934,
+      "acId": "AC-02",
+      "featureDbId": 188,
+      "featureId": "REQ-MFG-GRAPH",
+      "featureTitle": "Техкарти — перегляд графа/дерева",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "ADMIN готує динамічні локації та P←R + B(default)/X, B←C, C←R; незалежну контрольну карту.",
+          "expectedText": "Власні активні карти та унікальні ресурси."
+        },
+        {
+          "stepOrder": 2,
+          "actionText": "Відкрити Техкарти, знайти P, перейти до історії версій, натиснути Показати як граф.",
+          "expectedText": "Відкрито граф P."
+        },
+        {
+          "stepOrder": 3,
+          "actionText": "Зберегти скріншот і node/edge paths; перевірити default гілку B.",
+          "expectedText": "B рекурсивно розгортається в C і R; прямий та вкладений R — різні вузли. Чинний expectedResult збережено."
+        },
+        {
+          "stepOrder": 4,
+          "actionText": "Повторним GET перевірити незмінність карт і версій; архівувати власні дані.",
+          "expectedText": "Перегляд не змінює дані; cleanup підтверджений повторним GET."
+        }
+      ],
+      "createdAt": "2026-10-28T11:13:03.883319",
+      "updatedAt": "2026-10-29T10:27:32.728855"
+    },
+    {
+      "id": 2277,
+      "testId": "TC-TM-GRAPH-UI-005",
+      "title": "Кольори альтернативних груп відповідають легенді, default позначено зірочкою",
+      "description": "29.10.2026 користувач явно підтвердив скріншот Анлакі-2(C4) як очікуваний вигляд після фіксу. Замість єдиної indigo рамки перевіряються різні кольори двох груп, збіг рамок із легендою і *. Автотест TechMapGraphUiTest.alternativeGroupColorsMatchLegend; звіт docs/audits/2026-10-29/tech-map-alternative-20261029-report.md.",
+      "priority": "HIGH",
+      "severity": "MINOR",
+      "status": "ACTIVE",
+      "testType": "UI",
+      "preconditions": "ADMIN створює динамічні локації та окрему карту palette з двома альтернативними групами; реальні UI-дії в історії версій.",
+      "testData": null,
+      "expectedResult": "Кольори двох груп різні й непрозорі; усі 4 сторони рамок default/non-default вузлів відповідають кольору своєї легенди. Default має видиму *, non-default — без *. Звичайні вузли не отримують колір групи. Після перемикання на іншу карту та повторного відкриття кольори сталі; карти й версії без змін.",
+      "tags": "tech-map,graph,alternative,indigo,automated",
+      "author": "ai-mcp",
+      "jiraIssueKey": null,
+      "dependencies": null,
+      "automation": true,
+      "apiAutomationIds": [],
+      "uiAutomationIds": [
+        "TC-TM-GRAPH-UI-005"
+      ],
+      "parameterized": false,
+      "executionStatus": "PASS",
+      "executionStatusSource": "AUTO",
+      "executionStatusAt": "2026-10-29T12:27:46",
+      "executionStatusComment": null,
+      "acceptanceCriterionId": 939,
+      "acId": "AC-03",
+      "featureDbId": 188,
+      "featureId": "REQ-MFG-GRAPH",
+      "featureTitle": "Техкарти — перегляд графа/дерева",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Відкрити граф карти з двома групами; зберегти скріншот, node/edge paths і RGBA легенди.",
+          "expectedText": "Два видимі різні кольори груп."
+        },
+        {
+          "stepOrder": 2,
+          "actionText": "Перевірити всі сторони рамок default/non-default обох груп і default-позначки.",
+          "expectedText": "Рамки збігаються зі своєю легендою, * лише на default."
+        },
+        {
+          "stepOrder": 3,
+          "actionText": "Переключитися на незалежну звичайну карту, потім знову відкрити palette; GET карт/версій.",
+          "expectedText": "Звичайні рамки не забарвлені кольором груп; кольори сталі, дані незмінні."
+        }
+      ],
+      "createdAt": "2026-10-28T14:24:38.969327",
+      "updatedAt": "2026-10-29T10:29:14.265252"
+    }
+  ]
+}

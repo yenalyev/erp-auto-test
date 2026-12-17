@@ -1,0 +1,60 @@
+{
+  "counts": {
+    "PASS": 2,
+    "FAIL": 2
+  },
+  "results": [
+    {
+      "className": "com.erp.tests.ui.OrderMergeTest",
+      "method": "deliveryStartedCannotMergeThroughApiOrUi",
+      "status": "PASS",
+      "durationMs": 24050,
+      "executedAt": "2026-11-23T17:25:33 EET",
+      "errorMessage": null,
+      "testCaseId": "TC-ORD-MERGE-UI-008",
+      "run": "order-merge-handler-dev-20261123-05",
+      "evidence": [
+        "order-merge-handler-dev-20261123-05/evidence/1b4d9f77-e8e4-4269-b0e2-881cd14436ce-result.json"
+      ]
+    },
+    {
+      "className": "com.erp.tests.ui.OrderMergeTest",
+      "method": "handlerHeadCannotMergeOutsideGrantedLocation",
+      "status": "PASS",
+      "durationMs": 16265,
+      "executedAt": "2026-11-23T17:26:15 EET",
+      "errorMessage": null,
+      "testCaseId": "TC-ORD-MERGE-API-011",
+      "run": "order-merge-handler-dev-20261123-05",
+      "evidence": [
+        "order-merge-handler-dev-20261123-05/evidence/b333ce15-9bec-402d-b66c-f9faf0b024f5-result.json"
+      ]
+    },
+    {
+      "className": "com.erp.tests.ui.OrderMergeTest",
+      "method": "handlerHeadSeesMergeControls",
+      "status": "FAIL",
+      "durationMs": 27030,
+      "executedAt": "2026-11-23T17:26:46 EET",
+      "errorMessage": "Locator expected to be visible\nCall log:\n  - Locator.expect with timeout 5000ms\n  - waiting for locator(\"internal:attr=[data-testid=\\\"order-list-merge\\\"]\")",
+      "testCaseId": "TC-ORD-MERGE-UI-004",
+      "run": "order-merge-handler-dev-20261123-05",
+      "evidence": [
+        "order-merge-handler-dev-20261123-05/evidence/dbac2b31-89c0-4f91-91c7-54f2c303f293-result.json"
+      ]
+    },
+    {
+      "className": "com.erp.tests.ui.OrderMergeTest",
+      "method": "handlerLocationHeadCanMerge",
+      "status": "FAIL",
+      "durationMs": 23960,
+      "executedAt": "2026-11-23T17:27:31 EET",
+      "errorMessage": "[Access Denied] \nexpected: 200\n but was: 403",
+      "testCaseId": "TC-ORD-MERGE-API-002",
+      "run": "order-merge-handler-dev-20261123-05",
+      "evidence": [
+        "order-merge-handler-dev-20261123-05/evidence/a3f293b4-6cd5-409e-bfea-07d981472b7d-result.json"
+      ]
+    }
+  ]
+}

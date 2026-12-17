@@ -1,0 +1,5 @@
+# SUPPLIER_INVOICE_CANCEL
+
+```
+{"id":186,"supplier":{"id":17197,"name":"invoice-import-control-loc_1797417041465_T3"},"number":"IP95c4bd1534bf-race-b","documentDate":"2026-12-16","status":"CANCELLED","comment":null,"services":[{"id":17198,"name":"IP95c4bd1534bf-service-loc_1797417046224_T3"}],"lines":[{"id":220,"position":0,"kind":"RESOURCE","resourceId":18360,"equipmentModelId":null,"itemName":"IP95c4bd1534bf Alpha","unit":"шт","accResourceId":null,"amount":5.00000,"unitPrice":null,"nomenclatureCode":null,"documentUnit":null,"grade":null,"sum":null,"manualSum":null,"matched":0,"matches":[],"units":[]}],"files":[{"id":97,"name":"invoice.png","contentType":"image/png","createdAt":"2026-12-16T10:30:48.220275Z","createdBy":"vector"}],"declared":5.00000,"matched":0,"unit":"шт","awaitingGoods":false,"closedAt":null,"closedBy":null,"cancelledAt":"2026-12-16T10:30:58.781002101Z","cancelledBy":"vector","createdAt":"2026-12-16T10:30:48.132Z","createdBy":"vector","version":4,"operations":[],"closeBlockedBy":"FORBIDDEN","reopened":false,"sourceReceipt":null,"review":{"ready":false,"attention":[],"incompleteKits":[]}}
+```

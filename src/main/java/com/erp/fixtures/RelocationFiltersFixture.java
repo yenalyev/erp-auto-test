@@ -58,12 +58,22 @@ public class RelocationFiltersFixture extends BaseFixture {
 
     @Step("Arrange: піддерева локацій, змішані ресурси й переміщення всіх станів")
     public void prepare() {
+        prepare(false, 0);
+    }
+
+    /** Count scenarios own every ancestor and cross the smallest UI page size (25). */
+    @Step("Arrange isolated journal with 26 history movements and control records")
+    public void prepareRecordCount() {
+        prepare(true, 24);
+    }
+
+    private void prepare(boolean isolatedParents, int additionalHistoryRows) {
         resources.fetchSharedUnit(1);
         resources.fetchSharedResourceCategory();
         cleanupCategory = testContext.get(ContextKey.SHARED_RESOURCE_CATEGORY_ID);
-        fromParent = storages.createChildStorage(marker + "-from-");
-        toParent = storages.createChildStorage(marker + "-to-");
-        alternateParent = storages.createChildStorage(marker + "-alt-");
+        fromParent = isolatedParents ? storages.createRootStorage(marker + "-from-") : storages.createChildStorage(marker + "-from-");
+        toParent = isolatedParents ? storages.createRootStorage(marker + "-to-") : storages.createChildStorage(marker + "-to-");
+        alternateParent = isolatedParents ? storages.createRootStorage(marker + "-alt-") : storages.createChildStorage(marker + "-alt-");
         source = storages.createChildStorage(fromParent.getId(), marker + "-src-");
         destination = storages.createChildStorage(toParent.getId(), marker + "-dst-");
         sibling = storages.createChildStorage(toParent.getId(), marker + "-sibling-");
@@ -72,7 +82,7 @@ public class RelocationFiltersFixture extends BaseFixture {
         first = resource("first", categoryA);
         sameCategory = resource("same", categoryA);
         otherCategory = resource("other", categoryB);
-        seedOwnedStock();
+        seedOwnedStock(additionalHistoryRows == 0 ? 100 : 300);
         for (RelocationState state : List.of(RelocationState.CREATED, RelocationState.CANCELLED,
                 RelocationState.FINISHED, RelocationState.RETURNED, RelocationState.LOST)) {
             RelocationResponse sent = sendMixed(destination.getId(), today, state.name());
@@ -95,12 +105,17 @@ public class RelocationFiltersFixture extends BaseFixture {
         RelocationResponse old = sendMixed(destination.getId(), today.minusDays(2), "old");
         oldRelocationId = old.getId();
         resolve(old, RelocationState.FINISHED);
+        for (int i = 0; i < additionalHistoryRows; i++) {
+            RelocationResponse row = sendMixed(destination.getId(), today, "count-" + i);
+            resolve(row, RelocationState.FINISHED);
+            ids.get("history").add(row.getId());
+        }
     }
 
     @Step("Поповнити запас тестового складу інвентаризацією")
-    private void seedOwnedStock() {
+    private void seedOwnedStock(double amount) {
         Map<Long, Double> amounts = new LinkedHashMap<>();
-        ownedResources.forEach(resource -> amounts.put(resource.getId(), 100.0));
+        ownedResources.forEach(resource -> amounts.put(resource.getId(), amount));
         inventory.openSession(source.getId());
         try {
             inventory.conductInventory(source.getId(), UserRole.ADMIN, InventoryDataFactory.seedAmounts(amounts));

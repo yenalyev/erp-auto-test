@@ -1,0 +1,211 @@
+{
+  "uuid": "9b00db7e-443f-4d37-93f0-b0b6a3474923",
+  "historyId": "4dc623275cd86a8e8bda50bdc38f6857",
+  "fullName": "com.erp.tests.ui.UsersAdminUiTest.viewUserDetail",
+  "labels": [
+    {
+      "name": "package",
+      "value": "com.erp.tests.ui.UsersAdminUiTest"
+    },
+    {
+      "name": "testClass",
+      "value": "com.erp.tests.ui.UsersAdminUiTest"
+    },
+    {
+      "name": "testMethod",
+      "value": "viewUserDetail"
+    },
+    {
+      "name": "parentSuite",
+      "value": "Surefire suite"
+    },
+    {
+      "name": "suite",
+      "value": "Surefire test"
+    },
+    {
+      "name": "subSuite",
+      "value": "com.erp.tests.ui.UsersAdminUiTest"
+    },
+    {
+      "name": "host",
+      "value": "Laptop"
+    },
+    {
+      "name": "thread",
+      "value": "16892@Laptop.main(1)"
+    },
+    {
+      "name": "framework",
+      "value": "testng"
+    },
+    {
+      "name": "language",
+      "value": "java"
+    },
+    {
+      "name": "feature",
+      "value": "User management"
+    },
+    {
+      "name": "story",
+      "value": "Happy path"
+    },
+    {
+      "name": "epic",
+      "value": "Administration"
+    },
+    {
+      "name": "severity",
+      "value": "normal"
+    },
+    {
+      "name": "testCaseId",
+      "value": "TC-UI-USR-005"
+    }
+  ],
+  "links": [
+    {
+      "name": "TestCase",
+      "url": "TC-UI-USR-005",
+      "type": "tms"
+    },
+    {
+      "name": "Користувачі та ролі (/users)",
+      "url": "https://dev.cukerochka.sbs/users"
+    }
+  ],
+  "name": "[TC-UI-USR-005] viewUserDetail",
+  "status": "passed",
+  "statusDetails": {
+    "known": false,
+    "muted": false,
+    "flaky": false
+  },
+  "stage": "finished",
+  "description": "ADMIN: перегляд користувача — форма з заповненими полями",
+  "steps": [
+    {
+      "name": "API: створити тестового користувача «ui-usr-view-»",
+      "status": "passed",
+      "stage": "finished",
+      "steps": [
+        {
+          "name": "API Request: POST /api/v1/users [CREATE] → OneTimeUserCredentialsResponse as ADMIN",
+          "status": "passed",
+          "stage": "finished",
+          "steps": [],
+          "attachments": [
+            {
+              "name": "HTTP Request",
+              "source": "3f72d235-4806-450d-bca3-45be037b45fd-attachment.txt.md",
+              "type": "text/plain"
+            },
+            {
+              "name": "HTTP Response",
+              "source": "75c1ace9-63d9-4697-89a5-d068ad9107b0-attachment.txt.md",
+              "type": "text/plain"
+            }
+          ],
+          "parameters": [
+            {
+              "name": "endpoint",
+              "value": "POST /api/v1/users [CREATE] → OneTimeUserCredentialsResponse"
+            },
+            {
+              "name": "role",
+              "value": "ADMIN"
+            },
+            {
+              "name": "requestBody",
+              "value": "UserRequest(username=ui-usr-view-1797343754837, firstName=Auto, lastName=Test, rank=, businessUnit=Тестовий підрозділ, notes=Тестовий профіль, enabled=true)"
+            },
+            {
+              "name": "pathParams",
+              "value": "[]"
+            }
+          ],
+          "start": 1797343754837,
+          "stop": 1797343755369
+        },
+        {
+          "name": "API Request: GET /api/v1/users/{id} [default] → UserModelResponse as ADMIN",
+          "status": "passed",
+          "stage": "finished",
+          "steps": [],
+          "attachments": [
+            {
+              "name": "HTTP Request",
+              "source": "b46f2c2a-8289-4e99-96f6-516f82eceecd-attachment.txt.md",
+              "type": "text/plain"
+            },
+            {
+              "name": "HTTP Response",
+              "source": "09c4faa4-111f-45c2-b015-9a58bb7058db-attachment.txt.md",
+              "type": "text/plain"
+            }
+          ],
+          "parameters": [
+            {
+              "name": "endpoint",
+              "value": "GET /api/v1/users/{id} [default] → UserModelResponse"
+            },
+            {
+              "name": "role",
+              "value": "ADMIN"
+            },
+            {
+              "name": "requestBody",
+              "value": "null"
+            },
+            {
+              "name": "pathParams",
+              "value": "[f70f91f6-f4dc-49e1-b82d-f1f1dee114e9]"
+            }
+          ],
+          "start": 1797343755378,
+          "stop": 1797343755819
+        }
+      ],
+      "attachments": [],
+      "parameters": [
+        {
+          "name": "prefix",
+          "value": "ui-usr-view-"
+        }
+      ],
+      "start": 1797343754837,
+      "stop": 1797343755830
+    },
+    {
+      "name": "Перехід: Користувачі та ролі (/users)",
+      "status": "passed",
+      "stage": "finished",
+      "steps": [],
+      "attachments": [],
+      "parameters": [],
+      "start": 1797343759326,
+      "stop": 1797343759682
+    }
+  ],
+  "attachments": [
+    {
+      "name": "TC-UI-USR-005 — view user",
+      "source": "554c40c9-75d7-45b2-8123-e406c682185b-attachment.png",
+      "type": "image/png"
+    },
+    {
+      "name": "TC-UI-USR-005 - final state",
+      "source": "f1a2f408-0bce-40b5-a563-b88a7051b4ef-attachment.png",
+      "type": "image/png"
+    }
+  ],
+  "parameters": [
+    {
+      "name": "URL",
+      "value": "https://dev.cukerochka.sbs/users"
+    }
+  ],
+  "start": 1797343754835,
+  "stop": 1797343763821
+}

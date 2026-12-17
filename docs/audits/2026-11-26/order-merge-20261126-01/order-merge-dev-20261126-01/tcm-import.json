@@ -1,0 +1,142 @@
+{
+  "projectId": 1,
+  "remoteRunId": "order-merge-dev-20261126-01",
+  "environment": "dev",
+  "suite": "order-merge",
+  "runName": "Об’єднання замовлень — order-merge-dev-20261126-01",
+  "results": [
+    {
+      "testCaseId": "TC-ORD-MERGE-API-001",
+      "status": "PASS",
+      "durationMs": 19175,
+      "executedAt": "2026-11-26T16:59:45",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-ORD-MERGE-API-007",
+      "status": "PASS",
+      "durationMs": 21392,
+      "executedAt": "2026-11-26T17:00:23",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-ORD-MERGE-API-006",
+      "status": "PASS",
+      "durationMs": 9707,
+      "executedAt": "2026-11-26T17:01:16",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-ORD-MERGE-UI-008",
+      "status": "FAIL",
+      "durationMs": 50168,
+      "executedAt": "2026-11-26T17:02:00",
+      "errorMessage": "Test assertion compared a live list of receivable storages (expected 1239, actual 1242). The only recursive comparison difference was receivableStorages. Persisted parcel fields were equal. The full assertion dump is omitted to protect pickup codes and unrelated shared-location details."
+    },
+    {
+      "testCaseId": "TC-ORD-MERGE-API-008",
+      "status": "PASS",
+      "durationMs": 45065,
+      "executedAt": "2026-11-26T17:03:26",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-ORD-MERGE-API-003",
+      "status": "PASS",
+      "durationMs": 52843,
+      "executedAt": "2026-11-26T17:04:53",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-ORD-MERGE-API-004",
+      "status": "PASS",
+      "durationMs": 83759,
+      "executedAt": "2026-11-26T17:06:25",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-ORD-MERGE-API-011",
+      "status": "PASS",
+      "durationMs": 60153,
+      "executedAt": "2026-11-26T17:08:31",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-ORD-MERGE-UI-004",
+      "status": "PASS",
+      "durationMs": 92429,
+      "executedAt": "2026-11-26T17:10:17",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-ORD-MERGE-API-002",
+      "status": "PASS",
+      "durationMs": 44423,
+      "executedAt": "2026-11-26T17:12:33",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-ORD-MERGE-UI-007",
+      "status": "FAIL",
+      "durationMs": 3976,
+      "executedAt": "2026-11-26T17:14:09",
+      "errorMessage": "Test assertion matched only nominative role names. The displayed merge guidance names the order administrator and the gathering-location manager in dative forms and lists all three eligible statuses. The screenshot and relevant text show the actual UI."
+    },
+    {
+      "testCaseId": "TC-ORD-MERGE-API-009",
+      "status": "PASS",
+      "durationMs": 52092,
+      "executedAt": "2026-11-26T17:15:08",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-ORD-MERGE-UI-005",
+      "status": "PASS",
+      "durationMs": 56838,
+      "executedAt": "2026-11-26T17:17:06",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-ORD-MERGE-API-005",
+      "status": "PASS",
+      "durationMs": 45919,
+      "executedAt": "2026-11-26T17:19:01",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-ORD-MERGE-API-010",
+      "status": "PASS",
+      "durationMs": 74472,
+      "executedAt": "2026-11-26T17:20:49",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-ORD-MERGE-UI-006",
+      "status": "PASS",
+      "durationMs": 73511,
+      "executedAt": "2026-11-26T17:23:13",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-ORD-MERGE-UI-001",
+      "status": "PASS",
+      "durationMs": 58321,
+      "executedAt": "2026-11-26T17:25:28",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-ORD-MERGE-UI-003",
+      "status": "PASS",
+      "durationMs": 153616,
+      "executedAt": "2026-11-26T17:27:37",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-ORD-MERGE-UI-002",
+      "status": "PASS",
+      "durationMs": 11465,
+      "executedAt": "2026-11-26T17:31:39",
+      "errorMessage": null
+    }
+  ]
+}

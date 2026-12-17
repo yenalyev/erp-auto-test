@@ -1,0 +1,16 @@
+HTTP/1.1 200 OK
+Cache-Control=no-cache, no-store, max-age=0, must-revalidate
+Content-Length=731
+Content-Type=application/json
+Date=Tue, 27 Oct 2026 12:17:55 GMT
+Expires=0
+Pragma=no-cache
+Strict-Transport-Security=max-age=31536000 ; includeSubDomains
+Vary=Origin
+Vary=Access-Control-Request-Method
+Vary=Access-Control-Request-Headers
+X-Content-Type-Options=nosniff
+X-Frame-Options=DENY
+X-Xss-Protection=0
+
+{"id":5382,"name":"nsp-hist-comment-main--loc_1793103457284_T1","alias":null,"items":[{"id":16614,"resource":{"active":true,"assetCategory":"REGULAR","category":{"id":1,"name":"Ресурс"},"id":6084,"imagePath":null,"name":"nsp-hist-comment-1-_1793103460480_T1","notes":null,"properties":[],"resourceFaitaAlias":null,"unit":{"id":1,"name":"штуки","shortName":"шт","active":true},"updatedAt":"2026-10-27T12:17:40.474055Z"},"amount":0.00000,"bookedAmount":null,"weight":0,"alertLimit":null,"version":6}],"parent":null,"kind":"LOCATION","features":["PRODUCE","RELOCATIONS"],"milUnitType":null,"milUnitNumber":null,"relation":"INTERNAL","active":true,"identifierNumber":null,"accessMode":"FULL_ACCESS","nameForInvoices":null}

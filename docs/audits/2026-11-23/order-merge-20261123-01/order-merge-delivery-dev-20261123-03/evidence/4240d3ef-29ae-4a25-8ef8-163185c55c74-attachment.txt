@@ -1,0 +1,16 @@
+HTTP/1.1 200 OK
+Cache-Control=no-cache, no-store, max-age=0, must-revalidate
+Content-Length=120
+Content-Type=application/json
+Date=Mon, 23 Nov 2026 14:45:22 GMT
+Expires=0
+Pragma=no-cache
+Strict-Transport-Security=max-age=31536000 ; includeSubDomains
+Vary=Origin
+Vary=Access-Control-Request-Method
+Vary=Access-Control-Request-Headers
+X-Content-Type-Options=nosniff
+X-Frame-Options=DENY
+X-Xss-Protection=0
+
+{"userId":"8ed224a4-b990-4773-909b-58dc831da53d","username":"autotest-order-admin-551e10f1e5f6","password":"<redacted>"}

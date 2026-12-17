@@ -1,0 +1,5 @@
+# Create invoice
+
+```
+{"id":56,"supplier":{"id":15698,"name":"invoice-import-control-loc_1796719405055_T1"},"number":"IPf931f8712f43-unknown","documentDate":"2026-12-08","status":"ENTERED","comment":null,"services":[{"id":15699,"name":"IPf931f8712f43-service-loc_1796719410117_T1"}],"lines":[{"id":62,"position":0,"kind":"UNKNOWN","resourceId":null,"equipmentModelId":null,"itemName":"Оригінальна назва № IPf931f8712f43","unit":"шт.","accResourceId":"Оригінальна назва № IPf931f8712f43","amount":4,"unitPrice":null,"matched":0,"matches":[],"units":[]}],"files":[{"id":23,"name":"invoice.png","contentType":"image/png","createdAt":"2026-12-08T08:43:31.020446460Z","createdBy":"vector"}],"declared":4,"matched":0,"unit":"шт.","awaitingGoods":true,"closedAt":null,"closedBy":null,"cancelledAt":null,"cancelledBy":null,"createdAt":"2026-12-08T08:43:31.012252750Z","createdBy":"vector","version":2,"operations":["EDIT","IDENTIFY","MATCH","CANCEL"],"closeBlockedBy":"NOT_READY","reopened":false,"sourceReceipt":null,"review":{"ready":false,"attention":[{"kind":"NEEDS_IDENTIFICATION","lineIds":[62]}],"incompleteKits":[]}}
+```

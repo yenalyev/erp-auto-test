@@ -1,0 +1,89 @@
+{
+  "runId": "nsp-adjacent-ui-20261029",
+  "counts": {
+    "PASS": 0,
+    "FAIL": 1,
+    "SKIPPED": 4
+  },
+  "configurationFailures": [
+    {
+      "method": "cleanupTransferData",
+      "status": "FAIL",
+      "message": "[Cleanup nsp-transfer-81db58dd-1e57-4345-bae1-f2ea982491bf] \nExpecting empty but was: [\"java.lang.RuntimeException: Fixture setup critical failure: Get storage by id 6346 (status=503, body=no available server, request=Request method: GET Request URI: https://dev.cukerochka.sbs/server/api/v1/storages/6346 Proxy: <none> Request params: <none> Query params: <none> Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=application/json Cookies: <redacted> Multiparts: <none> Body: <none>)\"]"
+    }
+  ],
+  "results": [
+    {
+      "testCaseId": "TC-NSP-ADJ-UI-003",
+      "status": "FAIL",
+      "durationMs": 23092,
+      "executedAt": "2026-10-29T10:52:44",
+      "errorMessage": "Fixture setup critical failure: Create storage (status=503, body=no available server, request=Request method: POST Request URI: https://dev.cukerochka.sbs/server/api/v1/storages Proxy: <none> Request params: <none> Query params: <none> Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=application/json Cookies: <redacted> Multiparts: <none> Body: { \"name\": \"nsp-transfer-81db58dd-1e57-4345-bae1-f2ea982491bf-b--loc_1793263986987_T1\", \"alias\": null, \"parentId\": null, \"kind\": \"LOCATION\", \"features\": [ \"RELOCATIONS\", \"PRODUCE\" ], \"milUnitType\": null, \"milUnitNumber\": null, \"relation\": \"INTERNAL\", \"identifierNumber\": null, \"accessMode\": \"FULL_ACCESS\", \"nameForInvoices\": null, \"orderHub\": false, \"productionGroup\": false })"
+    },
+    {
+      "testCaseId": "TC-NSP-ADJ-UI-001",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "executedAt": "2026-10-29T10:53:10",
+      "errorMessage": "[Cleanup nsp-transfer-81db58dd-1e57-4345-bae1-f2ea982491bf] \nExpecting empty but was: [\"java.lang.RuntimeException: Fixture setup critical failure: Get storage by id 6346 (status=503, body=no available server, request=Request method: GET Request URI: https://dev.cukerochka.sbs/server/api/v1/storages/6346 Proxy: <none> Request params: <none> Query params: <none> Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=application/json Cookies: <redacted> Multiparts: <none> Body: <none>)\"]"
+    },
+    {
+      "testCaseId": "TC-NSP-MOVE-UI-001",
+      "status": "SKIPPED",
+      "durationMs": 1,
+      "executedAt": "2026-10-29T10:53:11",
+      "errorMessage": "[Cleanup nsp-transfer-81db58dd-1e57-4345-bae1-f2ea982491bf] \nExpecting empty but was: [\"java.lang.RuntimeException: Fixture setup critical failure: Get storage by id 6346 (status=503, body=no available server, request=Request method: GET Request URI: https://dev.cukerochka.sbs/server/api/v1/storages/6346 Proxy: <none> Request params: <none> Query params: <none> Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=application/json Cookies: <redacted> Multiparts: <none> Body: <none>)\"]"
+    },
+    {
+      "testCaseId": "TC-NSP-MOVE-UI-002",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "executedAt": "2026-10-29T10:53:11",
+      "errorMessage": "[Cleanup nsp-transfer-81db58dd-1e57-4345-bae1-f2ea982491bf] \nExpecting empty but was: [\"java.lang.RuntimeException: Fixture setup critical failure: Get storage by id 6346 (status=503, body=no available server, request=Request method: GET Request URI: https://dev.cukerochka.sbs/server/api/v1/storages/6346 Proxy: <none> Request params: <none> Query params: <none> Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=application/json Cookies: <redacted> Multiparts: <none> Body: <none>)\"]"
+    },
+    {
+      "testCaseId": "TC-NSP-ADJ-UI-002",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "executedAt": "2026-10-29T10:53:12",
+      "errorMessage": "[Cleanup nsp-transfer-81db58dd-1e57-4345-bae1-f2ea982491bf] \nExpecting empty but was: [\"java.lang.RuntimeException: Fixture setup critical failure: Get storage by id 6346 (status=503, body=no available server, request=Request method: GET Request URI: https://dev.cukerochka.sbs/server/api/v1/storages/6346 Proxy: <none> Request params: <none> Query params: <none> Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=application/json Cookies: <redacted> Multiparts: <none> Body: <none>)\"]"
+    }
+  ],
+  "evidence": [
+    {
+      "test": "[TC-NSP-MOVE-UI-001] existingProductCanBeProducedThroughFormWithoutStatus",
+      "name": "TC-NSP-MOVE-UI-001 - failure",
+      "file": "nsp-adjacent-ui-20261029-evidence\\256f2a3e-a355-4475-8b5f-4b636d520a16-attachment.png"
+    },
+    {
+      "test": "[TC-NSP-MOVE-UI-002] nonSeriesCheckboxOffersProductAndSendsItsBatch",
+      "name": "TC-NSP-MOVE-UI-002 - failure",
+      "file": "nsp-adjacent-ui-20261029-evidence\\ca08d9f1-962f-4416-be6b-e6dbd4ef12cb-attachment.png"
+    },
+    {
+      "test": "[TC-NSP-ADJ-UI-002] receivedNonSeriesProductCanBeDefectedThroughRealForm",
+      "name": "TC-NSP-ADJ-UI-002 - failure",
+      "file": "nsp-adjacent-ui-20261029-evidence\\1cf5277f-1950-4fa8-9b87-121ebbe5d2cf-attachment.png"
+    },
+    {
+      "test": "[TC-NSP-ADJ-UI-001] editingNonSeriesSendKeepsSelectedRowAcrossKindToggle",
+      "name": "TC-NSP-ADJ-UI-001 - failure",
+      "file": "nsp-adjacent-ui-20261029-evidence\\5c606dbc-ff6e-42bb-9585-d55bc08da943-attachment.png"
+    },
+    {
+      "test": "[TC-NSP-ADJ-UI-003] batchInspectorRendersNonSeriesProductionAndIngredients",
+      "name": "TC-NSP-ADJ-UI-003 - failure",
+      "file": "nsp-adjacent-ui-20261029-evidence\\f5b0f4ef-9f85-4ecf-a0ab-833039b18cdb-attachment.png"
+    },
+    {
+      "test": "configuration cleanup",
+      "name": "NSP adjacent dependency cleanup",
+      "file": "nsp-adjacent-ui-20261029-evidence\\152be57a-a5cf-4602-91b8-4a4056799de6-attachment.txt"
+    },
+    {
+      "test": "configuration cleanup",
+      "name": "NSP transfer cleanup",
+      "file": "nsp-adjacent-ui-20261029-evidence\\48c5cbad-5fa6-4aab-b6e7-bf9eeb14293c-attachment.txt"
+    }
+  ]
+}

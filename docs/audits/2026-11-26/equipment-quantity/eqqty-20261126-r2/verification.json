@@ -1,0 +1,193 @@
+{
+  "testng": {
+    "ignored": "0",
+    "total": "9",
+    "passed": "8",
+    "failed": "1",
+    "skipped": "0"
+  },
+  "instances": [
+    {
+      "testCaseId": "TC-EQU-QTY-UI-002",
+      "method": "com.erp.tests.ui.EquipmentQuantityUiTest.showsAvailabilityTooltipFromInfoIcon",
+      "status": "FAIL",
+      "start": 1795684792244,
+      "durationMs": 7981,
+      "parameters": [],
+      "evidence": [
+        {
+          "name": "TC-EQU-QTY-UI-002 — тултіп на полі «Кількість»",
+          "file": "TC-EQU-QTY-UI-002-1.png"
+        },
+        {
+          "name": "TC-EQU-QTY-UI-002 - failure",
+          "file": "TC-EQU-QTY-UI-002-2.png"
+        }
+      ],
+      "assertion": "Locator expected to be visible\nCall log:\n  - Locator.expect with timeout 5000ms\n  - waiting for locator(\"[data-slot='card']\").first().locator(\"label\").filter(new Locator.FilterOptions().setHasText(\"Кількість\")).locator(\"..\").locator(\"button, [role='button'], svg.lucide-info, svg.lucide-circle-help\").first()"
+    },
+    {
+      "testCaseId": "TC-EQU-QTY-API-003",
+      "method": "com.erp.tests.functional.equipment.EquipmentQuantityApiTest.generatesDistinctNumbersAcrossConcurrentBatches",
+      "status": "PASS",
+      "start": 1795684733640,
+      "durationMs": 6083,
+      "parameters": [],
+      "evidence": [
+        {
+          "name": "Client HTTP intervals",
+          "file": "TC-EQU-QTY-API-003-1.txt"
+        }
+      ]
+    },
+    {
+      "testCaseId": "TC-EQU-QTY-API-002",
+      "method": "com.erp.tests.functional.equipment.EquipmentQuantityApiTest.rejectsInvalidCountWithoutCreatingEquipment",
+      "status": "PASS",
+      "start": 1795684746701,
+      "durationMs": 3473,
+      "parameters": [
+        {
+          "name": "count",
+          "value": "2"
+        },
+        {
+          "name": "suffix",
+          "value": "serial"
+        },
+        {
+          "name": "serialPrefix",
+          "value": "SN-"
+        }
+      ],
+      "evidence": []
+    },
+    {
+      "testCaseId": "TC-EQU-QTY-UI-004",
+      "method": "com.erp.tests.ui.EquipmentQuantityUiTest.savesQuantityAndSerialCardsInTheSameReceipt",
+      "status": "PASS",
+      "start": 1795684782218,
+      "durationMs": 9692,
+      "parameters": [],
+      "evidence": [
+        {
+          "name": "TC-EQU-QTY-UI-004 — заблокований інвентарний номер і тултіп",
+          "file": "TC-EQU-QTY-UI-004-1.png"
+        },
+        {
+          "name": "TC-EQU-QTY-UI-004 — три копії та одна серійна одиниця",
+          "file": "TC-EQU-QTY-UI-004-2.png"
+        },
+        {
+          "name": "TC-EQU-QTY-UI-004 — журнал після створення",
+          "file": "TC-EQU-QTY-UI-004-3.png"
+        },
+        {
+          "name": "TC-EQU-QTY-UI-004 - final state",
+          "file": "TC-EQU-QTY-UI-004-4.png"
+        }
+      ]
+    },
+    {
+      "testCaseId": "TC-EQU-QTY-API-001",
+      "method": "com.erp.tests.functional.equipment.EquipmentQuantityApiTest.createsExactlyTheRequestedUnits",
+      "status": "PASS",
+      "start": 1795684726667,
+      "durationMs": 6904,
+      "parameters": [],
+      "evidence": []
+    },
+    {
+      "testCaseId": "TC-EQU-QTY-UI-003",
+      "method": "com.erp.tests.ui.EquipmentQuantityUiTest.enablesCountWithoutSerialAndEnforcesMinimum",
+      "status": "PASS",
+      "start": 1795684775509,
+      "durationMs": 6482,
+      "parameters": [],
+      "evidence": [
+        {
+          "name": "TC-EQU-QTY-UI-003 — кількість 0",
+          "file": "TC-EQU-QTY-UI-003-1.png"
+        },
+        {
+          "name": "TC-EQU-QTY-UI-003 — кількість -1",
+          "file": "TC-EQU-QTY-UI-003-2.png"
+        },
+        {
+          "name": "TC-EQU-QTY-UI-003 - final state",
+          "file": "TC-EQU-QTY-UI-003-3.png"
+        }
+      ]
+    },
+    {
+      "testCaseId": "TC-EQU-QTY-UI-001",
+      "method": "com.erp.tests.ui.EquipmentQuantityUiTest.defaultsToOneAndIsDisabledBesideSerialNumber",
+      "status": "PASS",
+      "start": 1795684772162,
+      "durationMs": 3140,
+      "parameters": [],
+      "evidence": [
+        {
+          "name": "TC-EQU-QTY-UI-001 — початковий стан форми",
+          "file": "TC-EQU-QTY-UI-001-1.png"
+        },
+        {
+          "name": "TC-EQU-QTY-UI-001 - final state",
+          "file": "TC-EQU-QTY-UI-001-2.png"
+        }
+      ]
+    },
+    {
+      "testCaseId": "TC-EQU-QTY-API-002",
+      "method": "com.erp.tests.functional.equipment.EquipmentQuantityApiTest.rejectsInvalidCountWithoutCreatingEquipment",
+      "status": "PASS",
+      "start": 1795684743427,
+      "durationMs": 3264,
+      "parameters": [
+        {
+          "name": "count",
+          "value": "-1"
+        },
+        {
+          "name": "suffix",
+          "value": "negative"
+        },
+        {
+          "name": "serialPrefix",
+          "value": ""
+        }
+      ],
+      "evidence": []
+    },
+    {
+      "testCaseId": "TC-EQU-QTY-API-002",
+      "method": "com.erp.tests.functional.equipment.EquipmentQuantityApiTest.rejectsInvalidCountWithoutCreatingEquipment",
+      "status": "PASS",
+      "start": 1795684739773,
+      "durationMs": 3625,
+      "parameters": [
+        {
+          "name": "count",
+          "value": "0"
+        },
+        {
+          "name": "suffix",
+          "value": "zero"
+        },
+        {
+          "name": "serialPrefix",
+          "value": ""
+        }
+      ],
+      "evidence": []
+    }
+  ],
+  "cleanup": [
+    "marker=eqqty-f4373175, locations=[10979, 10980, 10981, 10982], deleted equipment=[2995, 2996, 2997, 2998], errors=0",
+    "marker=eqqty-3f6b4315, locations=[10975, 10976, 10977, 10978], deleted equipment=[2993, 2994, 2991, 2992, 2988, 2989, 2990], errors=0"
+  ],
+  "configurationFailures": [],
+  "environment": "dev",
+  "frontend": "https://dev.cukerochka.sbs",
+  "backend": "https://dev.cukerochka.sbs/server"
+}

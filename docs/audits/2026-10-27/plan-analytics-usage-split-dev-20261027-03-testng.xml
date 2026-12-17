@@ -1,0 +1,787 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testng-results ignored="0" total="21" passed="16" failed="5" skipped="0">
+  <reporter-output>
+  </reporter-output>
+  <suite started-at="2026-10-27T13:48:51 EET" name="Plan analytics usage split" finished-at="2026-10-27T13:52:44 EET" duration-ms="232636">
+    <groups>
+    </groups>
+    <test started-at="2026-10-27T13:48:51 EET" name="Read-only usage split and adjacent export regression" finished-at="2026-10-27T13:52:44 EET" duration-ms="232636">
+      <class name="com.erp.tests.ui.PlanAnalyticsUiTest">
+        <test-method is-config="true" signature="baseTestClassSetup()[pri:0, instance:com.erp.tests.ui.PlanAnalyticsUiTest@10b67f54]" started-at="2026-10-27T13:50:40 EET" name="baseTestClassSetup" finished-at="2026-10-27T13:50:41 EET" duration-ms="465" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- baseTestClassSetup -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.PlanAnalyticsUiTest@10b67f54]" started-at="2026-10-27T13:50:41 EET" name="testSetup" finished-at="2026-10-27T13:50:41 EET" duration-ms="171" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="totalsDoNotAddDifferentMeasurementUnits()[pri:30, instance:com.erp.tests.ui.PlanAnalyticsUiTest@10b67f54]" started-at="2026-10-27T13:50:41 EET" name="totalsDoNotAddDifferentMeasurementUnits" finished-at="2026-10-27T13:50:46 EET" duration-ms="5512" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- totalsDoNotAddDifferentMeasurementUnits -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.PlanAnalyticsUiTest@10b67f54]" started-at="2026-10-27T13:50:47 EET" name="uiTestTeardown" finished-at="2026-10-27T13:50:47 EET" duration-ms="11" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.PlanAnalyticsUiTest@10b67f54]" started-at="2026-10-27T13:50:47 EET" name="testTeardown" finished-at="2026-10-27T13:50:47 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="classTeardown()[pri:0, instance:com.erp.tests.ui.PlanAnalyticsUiTest@10b67f54]" started-at="2026-10-27T13:50:47 EET" name="classTeardown" finished-at="2026-10-27T13:50:47 EET" duration-ms="34" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- classTeardown -->
+      </class> <!-- com.erp.tests.ui.PlanAnalyticsUiTest -->
+      <class name="com.erp.tests.functional.analytics.PlanAnalyticsUsageSplitApiTest">
+        <test-method is-config="true" signature="globalSetup()[pri:0, instance:com.erp.tests.functional.analytics.PlanAnalyticsUsageSplitApiTest@4b3ad7ca]" started-at="2026-10-27T13:48:43 EET" name="globalSetup" finished-at="2026-10-27T13:48:51 EET" duration-ms="8327" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- globalSetup -->
+        <test-method is-config="true" signature="baseTestClassSetup()[pri:0, instance:com.erp.tests.functional.analytics.PlanAnalyticsUsageSplitApiTest@4b3ad7ca]" started-at="2026-10-27T13:48:51 EET" name="baseTestClassSetup" finished-at="2026-10-27T13:48:51 EET" duration-ms="21" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- baseTestClassSetup -->
+        <test-method is-config="true" signature="setupFunctionalContext()[pri:0, instance:com.erp.tests.functional.analytics.PlanAnalyticsUsageSplitApiTest@4b3ad7ca]" started-at="2026-10-27T13:48:51 EET" name="setupFunctionalContext" finished-at="2026-10-27T13:48:51 EET" duration-ms="3" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- setupFunctionalContext -->
+        <test-method is-config="true" signature="readCatalogSelection()[pri:0, instance:com.erp.tests.functional.analytics.PlanAnalyticsUsageSplitApiTest@4b3ad7ca]" started-at="2026-10-27T13:48:51 EET" name="readCatalogSelection" finished-at="2026-10-27T13:49:18 EET" depends-on-methods="com.erp.tests.BaseTest.baseTestClassSetup" duration-ms="26464" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- readCatalogSelection -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.analytics.PlanAnalyticsUsageSplitApiTest@4b3ad7ca]" started-at="2026-10-27T13:49:18 EET" name="testSetup" finished-at="2026-10-27T13:49:18 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="allRowsAndUnitTotalsSplitUsage()[pri:0, instance:com.erp.tests.functional.analytics.PlanAnalyticsUsageSplitApiTest@4b3ad7ca]" started-at="2026-10-27T13:49:18 EET" name="allRowsAndUnitTotalsSplitUsage" finished-at="2026-10-27T13:49:21 EET" duration-ms="2652" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- allRowsAndUnitTotalsSplitUsage -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.analytics.PlanAnalyticsUsageSplitApiTest@4b3ad7ca]" started-at="2026-10-27T13:49:21 EET" name="testTeardown" finished-at="2026-10-27T13:49:21 EET" duration-ms="9" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.analytics.PlanAnalyticsUsageSplitApiTest@4b3ad7ca]" started-at="2026-10-27T13:49:21 EET" name="testSetup" finished-at="2026-10-27T13:49:21 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="periodZeroUsageEmptySelectionAndAnonymousAccess()[pri:0, instance:com.erp.tests.functional.analytics.PlanAnalyticsUsageSplitApiTest@4b3ad7ca]" started-at="2026-10-27T13:49:21 EET" name="periodZeroUsageEmptySelectionAndAnonymousAccess" finished-at="2026-10-27T13:49:54 EET" duration-ms="32776" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- periodZeroUsageEmptySelectionAndAnonymousAccess -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.analytics.PlanAnalyticsUsageSplitApiTest@4b3ad7ca]" started-at="2026-10-27T13:49:54 EET" name="testTeardown" finished-at="2026-10-27T13:49:54 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.analytics.PlanAnalyticsUsageSplitApiTest@4b3ad7ca]" started-at="2026-10-27T13:49:54 EET" name="testSetup" finished-at="2026-10-27T13:49:54 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="selectionPaginationAndSortingPreserveSplit()[pri:0, instance:com.erp.tests.functional.analytics.PlanAnalyticsUsageSplitApiTest@4b3ad7ca]" started-at="2026-10-27T13:49:54 EET" name="selectionPaginationAndSortingPreserveSplit" finished-at="2026-10-27T13:50:24 EET" duration-ms="29990" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- selectionPaginationAndSortingPreserveSplit -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.analytics.PlanAnalyticsUsageSplitApiTest@4b3ad7ca]" started-at="2026-10-27T13:50:24 EET" name="testTeardown" finished-at="2026-10-27T13:50:24 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="classTeardown()[pri:0, instance:com.erp.tests.functional.analytics.PlanAnalyticsUsageSplitApiTest@4b3ad7ca]" started-at="2026-10-27T13:50:24 EET" name="classTeardown" finished-at="2026-10-27T13:50:24 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- classTeardown -->
+        <test-method is-config="true" signature="globalTeardown()[pri:0, instance:com.erp.tests.functional.analytics.PlanAnalyticsUsageSplitApiTest@4b3ad7ca]" started-at="2026-10-27T13:52:44 EET" name="globalTeardown" finished-at="2026-10-27T13:52:46 EET" duration-ms="1477" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- globalTeardown -->
+      </class> <!-- com.erp.tests.functional.analytics.PlanAnalyticsUsageSplitApiTest -->
+      <class name="com.erp.tests.functional.analytics.PlanAnalyticsExcelExportApiTest">
+        <test-method is-config="true" signature="baseTestClassSetup()[pri:0, instance:com.erp.tests.functional.analytics.PlanAnalyticsExcelExportApiTest@30798137]" started-at="2026-10-27T13:50:47 EET" name="baseTestClassSetup" finished-at="2026-10-27T13:50:47 EET" duration-ms="5" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- baseTestClassSetup -->
+        <test-method is-config="true" signature="setupFunctionalContext()[pri:0, instance:com.erp.tests.functional.analytics.PlanAnalyticsExcelExportApiTest@30798137]" started-at="2026-10-27T13:50:47 EET" name="setupFunctionalContext" finished-at="2026-10-27T13:50:47 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- setupFunctionalContext -->
+        <test-method is-config="true" signature="prepareReadOnlySelection()[pri:0, instance:com.erp.tests.functional.analytics.PlanAnalyticsExcelExportApiTest@30798137]" started-at="2026-10-27T13:50:47 EET" name="prepareReadOnlySelection" finished-at="2026-10-27T13:51:00 EET" depends-on-methods="com.erp.tests.BaseTest.baseTestClassSetup" duration-ms="12987" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- prepareReadOnlySelection -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.analytics.PlanAnalyticsExcelExportApiTest@30798137]" started-at="2026-10-27T13:51:00 EET" name="testSetup" finished-at="2026-10-27T13:51:00 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="exportMatchesFilteredRows(java.lang.String,java.util.Map)[pri:0, instance:com.erp.tests.functional.analytics.PlanAnalyticsExcelExportApiTest@30798137]" started-at="2026-10-27T13:51:00 EET" name="exportMatchesFilteredRows" data-provider="filters" finished-at="2026-10-27T13:51:06 EET" duration-ms="6504" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[resource]]>
+              </value>
+            </param>
+            <param index="1">
+              <value>
+                <![CDATA[{resourceIds=[1600]}]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- exportMatchesFilteredRows -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.analytics.PlanAnalyticsExcelExportApiTest@30798137]" started-at="2026-10-27T13:51:06 EET" name="testTeardown" finished-at="2026-10-27T13:51:06 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.analytics.PlanAnalyticsExcelExportApiTest@30798137]" started-at="2026-10-27T13:51:06 EET" name="testSetup" finished-at="2026-10-27T13:51:06 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="exportMatchesFilteredRows(java.lang.String,java.util.Map)[pri:0, instance:com.erp.tests.functional.analytics.PlanAnalyticsExcelExportApiTest@30798137]" started-at="2026-10-27T13:51:06 EET" name="exportMatchesFilteredRows" data-provider="filters" finished-at="2026-10-27T13:51:07 EET" duration-ms="1148" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[resources]]>
+              </value>
+            </param>
+            <param index="1">
+              <value>
+                <![CDATA[{resourceIds=[1600, 1593]}]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- exportMatchesFilteredRows -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.analytics.PlanAnalyticsExcelExportApiTest@30798137]" started-at="2026-10-27T13:51:07 EET" name="testTeardown" finished-at="2026-10-27T13:51:07 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.analytics.PlanAnalyticsExcelExportApiTest@30798137]" started-at="2026-10-27T13:51:07 EET" name="testSetup" finished-at="2026-10-27T13:51:07 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="exportMatchesFilteredRows(java.lang.String,java.util.Map)[pri:0, instance:com.erp.tests.functional.analytics.PlanAnalyticsExcelExportApiTest@30798137]" started-at="2026-10-27T13:51:07 EET" name="exportMatchesFilteredRows" data-provider="filters" finished-at="2026-10-27T13:51:09 EET" duration-ms="1261" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[category]]>
+              </value>
+            </param>
+            <param index="1">
+              <value>
+                <![CDATA[{categoryIds=[31]}]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- exportMatchesFilteredRows -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.analytics.PlanAnalyticsExcelExportApiTest@30798137]" started-at="2026-10-27T13:51:09 EET" name="testTeardown" finished-at="2026-10-27T13:51:09 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.analytics.PlanAnalyticsExcelExportApiTest@30798137]" started-at="2026-10-27T13:51:09 EET" name="testSetup" finished-at="2026-10-27T13:51:09 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="exportMatchesFilteredRows(java.lang.String,java.util.Map)[pri:0, instance:com.erp.tests.functional.analytics.PlanAnalyticsExcelExportApiTest@30798137]" started-at="2026-10-27T13:51:09 EET" name="exportMatchesFilteredRows" data-provider="filters" finished-at="2026-10-27T13:51:10 EET" duration-ms="1216" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[resource AND category]]>
+              </value>
+            </param>
+            <param index="1">
+              <value>
+                <![CDATA[{categoryIds=[31], resourceIds=[1600]}]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- exportMatchesFilteredRows -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.analytics.PlanAnalyticsExcelExportApiTest@30798137]" started-at="2026-10-27T13:51:10 EET" name="testTeardown" finished-at="2026-10-27T13:51:10 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.analytics.PlanAnalyticsExcelExportApiTest@30798137]" started-at="2026-10-27T13:51:10 EET" name="testSetup" finished-at="2026-10-27T13:51:10 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="exportMatchesFilteredRows(java.lang.String,java.util.Map)[pri:0, instance:com.erp.tests.functional.analytics.PlanAnalyticsExcelExportApiTest@30798137]" started-at="2026-10-27T13:51:10 EET" name="exportMatchesFilteredRows" data-provider="filters" finished-at="2026-10-27T13:51:13 EET" duration-ms="2891" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[supplier]]>
+              </value>
+            </param>
+            <param index="1">
+              <value>
+                <![CDATA[{supplier=[МОУ]}]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- exportMatchesFilteredRows -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.analytics.PlanAnalyticsExcelExportApiTest@30798137]" started-at="2026-10-27T13:51:13 EET" name="testTeardown" finished-at="2026-10-27T13:51:13 EET" duration-ms="3" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.analytics.PlanAnalyticsExcelExportApiTest@30798137]" started-at="2026-10-27T13:51:13 EET" name="testSetup" finished-at="2026-10-27T13:51:13 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="exportMatchesFilteredRows(java.lang.String,java.util.Map)[pri:0, instance:com.erp.tests.functional.analytics.PlanAnalyticsExcelExportApiTest@30798137]" started-at="2026-10-27T13:51:13 EET" name="exportMatchesFilteredRows" data-provider="filters" finished-at="2026-10-27T13:51:26 EET" duration-ms="13305" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[suppliers OR]]>
+              </value>
+            </param>
+            <param index="1">
+              <value>
+                <![CDATA[{supplier=[МОУ, Інші]}]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- exportMatchesFilteredRows -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.analytics.PlanAnalyticsExcelExportApiTest@30798137]" started-at="2026-10-27T13:51:26 EET" name="testTeardown" finished-at="2026-10-27T13:51:26 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.analytics.PlanAnalyticsExcelExportApiTest@30798137]" started-at="2026-10-27T13:51:26 EET" name="testSetup" finished-at="2026-10-27T13:51:26 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="exportMatchesFilteredRows(java.lang.String,java.util.Map)[pri:0, instance:com.erp.tests.functional.analytics.PlanAnalyticsExcelExportApiTest@30798137]" started-at="2026-10-27T13:51:26 EET" name="exportMatchesFilteredRows" data-provider="filters" finished-at="2026-10-27T13:51:28 EET" duration-ms="1525" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[empty supplier]]>
+              </value>
+            </param>
+            <param index="1">
+              <value>
+                <![CDATA[{supplier=[autotest-no-supplier-710080781782600]}]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- exportMatchesFilteredRows -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.analytics.PlanAnalyticsExcelExportApiTest@30798137]" started-at="2026-10-27T13:51:28 EET" name="testTeardown" finished-at="2026-10-27T13:51:28 EET" duration-ms="4" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method signature="exportMatchesFilteredRows(java.lang.String,java.util.Map)[pri:0, instance:com.erp.tests.functional.analytics.PlanAnalyticsExcelExportApiTest@30798137]" started-at="2026-10-27T13:51:28 EET" name="exportMatchesFilteredRows" data-provider="filters" finished-at="2026-10-27T13:51:29 EET" duration-ms="1141" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[empty factory AND supplier]]>
+              </value>
+            </param>
+            <param index="1">
+              <value>
+                <![CDATA[{supplier=[МОУ, Інші], factory=[autotest-no-factory-710080781979000]}]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- exportMatchesFilteredRows -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.analytics.PlanAnalyticsExcelExportApiTest@30798137]" started-at="2026-10-27T13:51:28 EET" name="testSetup" finished-at="2026-10-27T13:51:28 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.analytics.PlanAnalyticsExcelExportApiTest@30798137]" started-at="2026-10-27T13:51:29 EET" name="testTeardown" finished-at="2026-10-27T13:51:29 EET" duration-ms="6" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.analytics.PlanAnalyticsExcelExportApiTest@30798137]" started-at="2026-10-27T13:51:29 EET" name="testSetup" finished-at="2026-10-27T13:51:29 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="exportMatchesFilteredRows(java.lang.String,java.util.Map)[pri:0, instance:com.erp.tests.functional.analytics.PlanAnalyticsExcelExportApiTest@30798137]" started-at="2026-10-27T13:51:29 EET" name="exportMatchesFilteredRows" data-provider="filters" finished-at="2026-10-27T13:51:39 EET" duration-ms="10550" status="FAIL">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[three months]]>
+              </value>
+            </param>
+            <param index="1">
+              <value>
+                <![CDATA[{fromDate=2026-07-01}]]>
+              </value>
+            </param>
+          </params>
+          <exception class="org.opentest4j.AssertionFailedError">
+            <message>
+              <![CDATA[[Стабільна вибірка під час читання] 
+expected: 2053
+ but was: 2054]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[org.opentest4j.AssertionFailedError: [Стабільна вибірка під час читання] 
+expected: 2053
+ but was: 2054
+at com.erp.utils.helpers.PlanAnalyticsRowsSnapshot.load(PlanAnalyticsRowsSnapshot.java:37)
+at com.erp.tests.functional.analytics.PlanAnalyticsExcelExportApiTest.exportMatchesFilteredRows(PlanAnalyticsExcelExportApiTest.java:84)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:686)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
+at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
+at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:992)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)
+at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)
+at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+at org.testng.TestRunner.privateRun(TestRunner.java:739)
+at org.testng.TestRunner.run(TestRunner.java:614)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+at org.testng.TestNG.runSuites(TestNG.java:1112)
+at org.testng.TestNG.run(TestNG.java:1079)
+at org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:308)
+at org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:71)
+at org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:113)
+at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+]]>
+            </full-stacktrace>
+          </exception> <!-- org.opentest4j.AssertionFailedError -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- exportMatchesFilteredRows -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.analytics.PlanAnalyticsExcelExportApiTest@30798137]" started-at="2026-10-27T13:51:39 EET" name="testTeardown" finished-at="2026-10-27T13:51:39 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method signature="exportWithoutSelectionContainsWholeCatalog()[pri:0, instance:com.erp.tests.functional.analytics.PlanAnalyticsExcelExportApiTest@30798137]" started-at="2026-10-27T13:51:39 EET" name="exportWithoutSelectionContainsWholeCatalog" finished-at="2026-10-27T13:51:42 EET" duration-ms="2631" status="FAIL">
+          <exception class="org.opentest4j.AssertionFailedError">
+            <message>
+              <![CDATA[[Стабільна вибірка під час читання] 
+expected: 1957
+ but was: 1958]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[org.opentest4j.AssertionFailedError: [Стабільна вибірка під час читання] 
+expected: 1957
+ but was: 1958
+at com.erp.utils.helpers.PlanAnalyticsRowsSnapshot.load(PlanAnalyticsRowsSnapshot.java:37)
+at com.erp.tests.functional.analytics.PlanAnalyticsExcelExportApiTest.exportWithoutSelectionContainsWholeCatalog(PlanAnalyticsExcelExportApiTest.java:100)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:686)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
+at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
+at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:992)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)
+at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)
+at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+at org.testng.TestRunner.privateRun(TestRunner.java:739)
+at org.testng.TestRunner.run(TestRunner.java:614)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+at org.testng.TestNG.runSuites(TestNG.java:1112)
+at org.testng.TestNG.run(TestNG.java:1079)
+at org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:308)
+at org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:71)
+at org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:113)
+at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+]]>
+            </full-stacktrace>
+          </exception> <!-- org.opentest4j.AssertionFailedError -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- exportWithoutSelectionContainsWholeCatalog -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.analytics.PlanAnalyticsExcelExportApiTest@30798137]" started-at="2026-10-27T13:51:39 EET" name="testSetup" finished-at="2026-10-27T13:51:39 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.analytics.PlanAnalyticsExcelExportApiTest@30798137]" started-at="2026-10-27T13:51:42 EET" name="testTeardown" finished-at="2026-10-27T13:51:42 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.analytics.PlanAnalyticsExcelExportApiTest@30798137]" started-at="2026-10-27T13:51:42 EET" name="testSetup" finished-at="2026-10-27T13:51:42 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="factoryExportIncludesMatchingResourcesAndExcludesOthers()[pri:0, instance:com.erp.tests.functional.analytics.PlanAnalyticsExcelExportApiTest@30798137]" started-at="2026-10-27T13:51:42 EET" name="factoryExportIncludesMatchingResourcesAndExcludesOthers" finished-at="2026-10-27T13:51:56 EET" duration-ms="14421" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- factoryExportIncludesMatchingResourcesAndExcludesOthers -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.analytics.PlanAnalyticsExcelExportApiTest@30798137]" started-at="2026-10-27T13:51:56 EET" name="testTeardown" finished-at="2026-10-27T13:51:56 EET" duration-ms="8" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.analytics.PlanAnalyticsExcelExportApiTest@30798137]" started-at="2026-10-27T13:51:56 EET" name="testSetup" finished-at="2026-10-27T13:51:56 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="workbookIncludesAllPagesAndTotalsByUnit()[pri:0, instance:com.erp.tests.functional.analytics.PlanAnalyticsExcelExportApiTest@30798137]" started-at="2026-10-27T13:51:56 EET" name="workbookIncludesAllPagesAndTotalsByUnit" finished-at="2026-10-27T13:51:59 EET" duration-ms="2877" status="FAIL">
+          <exception class="org.opentest4j.AssertionFailedError">
+            <message>
+              <![CDATA[[Кількість ресурсів у файлі дорівнює повній відфільтрованій вибірці] 
+expected: 1956
+ but was: 1958]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[org.opentest4j.AssertionFailedError: [Кількість ресурсів у файлі дорівнює повній відфільтрованій вибірці] 
+expected: 1956
+ but was: 1958
+at com.erp.utils.assertions.PlanAnalyticsExportAssertions.assertMatches(PlanAnalyticsExportAssertions.java:35)
+at com.erp.tests.functional.analytics.PlanAnalyticsExcelExportApiTest.workbookIncludesAllPagesAndTotalsByUnit(PlanAnalyticsExcelExportApiTest.java:52)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:686)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
+at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
+at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:992)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)
+at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)
+at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+at org.testng.TestRunner.privateRun(TestRunner.java:739)
+at org.testng.TestRunner.run(TestRunner.java:614)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+at org.testng.TestNG.runSuites(TestNG.java:1112)
+at org.testng.TestNG.run(TestNG.java:1079)
+at org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:308)
+at org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:71)
+at org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:113)
+at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+]]>
+            </full-stacktrace>
+          </exception> <!-- org.opentest4j.AssertionFailedError -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- workbookIncludesAllPagesAndTotalsByUnit -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.analytics.PlanAnalyticsExcelExportApiTest@30798137]" started-at="2026-10-27T13:51:59 EET" name="testTeardown" finished-at="2026-10-27T13:51:59 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="classTeardown()[pri:0, instance:com.erp.tests.functional.analytics.PlanAnalyticsExcelExportApiTest@30798137]" started-at="2026-10-27T13:51:59 EET" name="classTeardown" finished-at="2026-10-27T13:51:59 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- classTeardown -->
+      </class> <!-- com.erp.tests.functional.analytics.PlanAnalyticsExcelExportApiTest -->
+      <class name="com.erp.tests.ui.PlanAnalyticsUsageSplitUiTest">
+        <test-method is-config="true" signature="baseTestClassSetup()[pri:0, instance:com.erp.tests.ui.PlanAnalyticsUsageSplitUiTest@1f42366]" started-at="2026-10-27T13:50:24 EET" name="baseTestClassSetup" finished-at="2026-10-27T13:50:24 EET" duration-ms="508" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- baseTestClassSetup -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.PlanAnalyticsUsageSplitUiTest@1f42366]" started-at="2026-10-27T13:50:24 EET" name="testSetup" finished-at="2026-10-27T13:50:24 EET" duration-ms="216" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="controlledUsageValuesRenderWithoutMixing()[pri:0, instance:com.erp.tests.ui.PlanAnalyticsUsageSplitUiTest@1f42366]" started-at="2026-10-27T13:50:24 EET" name="controlledUsageValuesRenderWithoutMixing" finished-at="2026-10-27T13:50:31 EET" duration-ms="6535" status="FAIL">
+          <exception class="org.opentest4j.AssertionFailedError">
+            <message>
+              <![CDATA[
+Expecting actual:
+  []
+to contain exactly (and in same order):
+  ["Ресурс",
+    "Категорія",
+    "Од.",
+    "Вироблено",
+    "Відвантажено",
+    "Використано",
+    "Використано ПМ",
+    "Використано СБС",
+    "Залишок усього",
+    "Залишок (Цукрарня)"]
+but could not find the following elements:
+  ["Ресурс",
+    "Категорія",
+    "Од.",
+    "Вироблено",
+    "Відвантажено",
+    "Використано",
+    "Використано ПМ",
+    "Використано СБС",
+    "Залишок усього",
+    "Залишок (Цукрарня)"]
+]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[org.opentest4j.AssertionFailedError: 
+Expecting actual:
+  []
+to contain exactly (and in same order):
+  ["Ресурс",
+    "Категорія",
+    "Од.",
+    "Вироблено",
+    "Відвантажено",
+    "Використано",
+    "Використано ПМ",
+    "Використано СБС",
+    "Залишок усього",
+    "Залишок (Цукрарня)"]
+but could not find the following elements:
+  ["Ресурс",
+    "Категорія",
+    "Од.",
+    "Вироблено",
+    "Відвантажено",
+    "Використано",
+    "Використано ПМ",
+    "Використано СБС",
+    "Залишок усього",
+    "Залишок (Цукрарня)"]
+
+at com.erp.tests.ui.PlanAnalyticsUsageSplitUiTest.assertBody(PlanAnalyticsUsageSplitUiTest.java:111)
+at com.erp.tests.ui.PlanAnalyticsUsageSplitUiTest.controlledUsageValuesRenderWithoutMixing(PlanAnalyticsUsageSplitUiTest.java:89)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:686)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
+at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
+at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:992)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)
+at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)
+at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+at org.testng.TestRunner.privateRun(TestRunner.java:739)
+at org.testng.TestRunner.run(TestRunner.java:614)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+at org.testng.TestNG.runSuites(TestNG.java:1112)
+at org.testng.TestNG.run(TestNG.java:1079)
+at org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:308)
+at org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:71)
+at org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:113)
+at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+]]>
+            </full-stacktrace>
+          </exception> <!-- org.opentest4j.AssertionFailedError -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- controlledUsageValuesRenderWithoutMixing -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.PlanAnalyticsUsageSplitUiTest@1f42366]" started-at="2026-10-27T13:50:31 EET" name="uiTestTeardown" finished-at="2026-10-27T13:50:31 EET" duration-ms="11" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.PlanAnalyticsUsageSplitUiTest@1f42366]" started-at="2026-10-27T13:50:31 EET" name="testTeardown" finished-at="2026-10-27T13:50:31 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.PlanAnalyticsUsageSplitUiTest@1f42366]" started-at="2026-10-27T13:50:31 EET" name="testSetup" finished-at="2026-10-27T13:50:31 EET" duration-ms="208" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="livePageShowsSplitAndRefreshesAfterUserActions()[pri:0, instance:com.erp.tests.ui.PlanAnalyticsUsageSplitUiTest@1f42366]" started-at="2026-10-27T13:50:31 EET" name="livePageShowsSplitAndRefreshesAfterUserActions" finished-at="2026-10-27T13:50:40 EET" duration-ms="8526" status="FAIL">
+          <exception class="org.opentest4j.AssertionFailedError">
+            <message>
+              <![CDATA[
+Expecting actual:
+  []
+to contain exactly (and in same order):
+  ["Ресурс",
+    "Категорія",
+    "Од.",
+    "Вироблено",
+    "Відвантажено",
+    "Використано",
+    "Використано ПМ",
+    "Використано СБС",
+    "Залишок усього",
+    "Залишок (Цукрарня)"]
+but could not find the following elements:
+  ["Ресурс",
+    "Категорія",
+    "Од.",
+    "Вироблено",
+    "Відвантажено",
+    "Використано",
+    "Використано ПМ",
+    "Використано СБС",
+    "Залишок усього",
+    "Залишок (Цукрарня)"]
+]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[org.opentest4j.AssertionFailedError: 
+Expecting actual:
+  []
+to contain exactly (and in same order):
+  ["Ресурс",
+    "Категорія",
+    "Од.",
+    "Вироблено",
+    "Відвантажено",
+    "Використано",
+    "Використано ПМ",
+    "Використано СБС",
+    "Залишок усього",
+    "Залишок (Цукрарня)"]
+but could not find the following elements:
+  ["Ресурс",
+    "Категорія",
+    "Од.",
+    "Вироблено",
+    "Відвантажено",
+    "Використано",
+    "Використано ПМ",
+    "Використано СБС",
+    "Залишок усього",
+    "Залишок (Цукрарня)"]
+
+at com.erp.tests.ui.PlanAnalyticsUsageSplitUiTest.assertBody(PlanAnalyticsUsageSplitUiTest.java:111)
+at com.erp.tests.ui.PlanAnalyticsUsageSplitUiTest.assertResponse(PlanAnalyticsUsageSplitUiTest.java:98)
+at com.erp.tests.ui.PlanAnalyticsUsageSplitUiTest.livePageShowsSplitAndRefreshesAfterUserActions(PlanAnalyticsUsageSplitUiTest.java:51)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:686)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
+at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
+at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:992)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)
+at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)
+at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+at org.testng.TestRunner.privateRun(TestRunner.java:739)
+at org.testng.TestRunner.run(TestRunner.java:614)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+at org.testng.TestNG.runSuites(TestNG.java:1112)
+at org.testng.TestNG.run(TestNG.java:1079)
+at org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:308)
+at org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:71)
+at org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:113)
+at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+]]>
+            </full-stacktrace>
+          </exception> <!-- org.opentest4j.AssertionFailedError -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- livePageShowsSplitAndRefreshesAfterUserActions -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.PlanAnalyticsUsageSplitUiTest@1f42366]" started-at="2026-10-27T13:50:40 EET" name="uiTestTeardown" finished-at="2026-10-27T13:50:40 EET" duration-ms="9" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.PlanAnalyticsUsageSplitUiTest@1f42366]" started-at="2026-10-27T13:50:40 EET" name="testTeardown" finished-at="2026-10-27T13:50:40 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="classTeardown()[pri:0, instance:com.erp.tests.ui.PlanAnalyticsUsageSplitUiTest@1f42366]" started-at="2026-10-27T13:50:40 EET" name="classTeardown" finished-at="2026-10-27T13:50:40 EET" duration-ms="37" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- classTeardown -->
+      </class> <!-- com.erp.tests.ui.PlanAnalyticsUsageSplitUiTest -->
+      <class name="com.erp.tests.ui.PlanAnalyticsExcelExportUiTest">
+        <test-method is-config="true" signature="baseTestClassSetup()[pri:0, instance:com.erp.tests.ui.PlanAnalyticsExcelExportUiTest@455da438]" started-at="2026-10-27T13:51:59 EET" name="baseTestClassSetup" finished-at="2026-10-27T13:52:00 EET" duration-ms="503" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- baseTestClassSetup -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.PlanAnalyticsExcelExportUiTest@455da438]" started-at="2026-10-27T13:52:00 EET" name="testSetup" finished-at="2026-10-27T13:52:00 EET" duration-ms="192" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="defaultAmmunitionExportMatchesAllFilteredRows()[pri:0, instance:com.erp.tests.ui.PlanAnalyticsExcelExportUiTest@455da438]" started-at="2026-10-27T13:52:00 EET" name="defaultAmmunitionExportMatchesAllFilteredRows" finished-at="2026-10-27T13:52:13 EET" duration-ms="12735" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- defaultAmmunitionExportMatchesAllFilteredRows -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.PlanAnalyticsExcelExportUiTest@455da438]" started-at="2026-10-27T13:52:13 EET" name="uiTestTeardown" finished-at="2026-10-27T13:52:13 EET" duration-ms="14" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.PlanAnalyticsExcelExportUiTest@455da438]" started-at="2026-10-27T13:52:13 EET" name="testTeardown" finished-at="2026-10-27T13:52:13 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.PlanAnalyticsExcelExportUiTest@455da438]" started-at="2026-10-27T13:52:13 EET" name="testSetup" finished-at="2026-10-27T13:52:13 EET" duration-ms="259" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="downloadedWorkbookMatchesUiFiltersAndAllPages()[pri:0, instance:com.erp.tests.ui.PlanAnalyticsExcelExportUiTest@455da438]" started-at="2026-10-27T13:52:13 EET" name="downloadedWorkbookMatchesUiFiltersAndAllPages" finished-at="2026-10-27T13:52:40 EET" duration-ms="26357" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- downloadedWorkbookMatchesUiFiltersAndAllPages -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.PlanAnalyticsExcelExportUiTest@455da438]" started-at="2026-10-27T13:52:41 EET" name="uiTestTeardown" finished-at="2026-10-27T13:52:41 EET" duration-ms="11" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.PlanAnalyticsExcelExportUiTest@455da438]" started-at="2026-10-27T13:52:41 EET" name="testTeardown" finished-at="2026-10-27T13:52:41 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.PlanAnalyticsExcelExportUiTest@455da438]" started-at="2026-10-27T13:52:41 EET" name="testSetup" finished-at="2026-10-27T13:52:41 EET" duration-ms="249" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="exportIsUnavailableWithoutSelection()[pri:0, instance:com.erp.tests.ui.PlanAnalyticsExcelExportUiTest@455da438]" started-at="2026-10-27T13:52:41 EET" name="exportIsUnavailableWithoutSelection" finished-at="2026-10-27T13:52:44 EET" duration-ms="2466" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- exportIsUnavailableWithoutSelection -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.PlanAnalyticsExcelExportUiTest@455da438]" started-at="2026-10-27T13:52:44 EET" name="uiTestTeardown" finished-at="2026-10-27T13:52:44 EET" duration-ms="11" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.PlanAnalyticsExcelExportUiTest@455da438]" started-at="2026-10-27T13:52:44 EET" name="testTeardown" finished-at="2026-10-27T13:52:44 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="classTeardown()[pri:0, instance:com.erp.tests.ui.PlanAnalyticsExcelExportUiTest@455da438]" started-at="2026-10-27T13:52:44 EET" name="classTeardown" finished-at="2026-10-27T13:52:44 EET" duration-ms="70" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- classTeardown -->
+      </class> <!-- com.erp.tests.ui.PlanAnalyticsExcelExportUiTest -->
+    </test> <!-- Read-only usage split and adjacent export regression -->
+  </suite> <!-- Plan analytics usage split -->
+</testng-results>

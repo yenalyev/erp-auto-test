@@ -1,0 +1,59 @@
+{
+  "baseUrl": "http://tcm.lab",
+  "projectId": 1,
+  "featureId": "REQ-OPER-HIST-TABS",
+  "featureDbId": 183,
+  "criteriaUpdated": [
+    "AC-12",
+    "AC-13",
+    "AC-14",
+    "AC-15",
+    "AC-16"
+  ],
+  "documentationVerified": true,
+  "cases": [
+    {
+      "test": "TC-HIST-TABS-UI-023",
+      "id": 2208,
+      "match": true,
+      "automation": true,
+      "ac": "AC-12"
+    },
+    {
+      "test": "TC-HIST-TABS-UI-024",
+      "id": 2254,
+      "match": true,
+      "automation": true,
+      "ac": "AC-13"
+    },
+    {
+      "test": "TC-HIST-TABS-UI-025",
+      "id": 2255,
+      "match": true,
+      "automation": true,
+      "ac": "AC-14"
+    },
+    {
+      "test": "TC-HIST-TABS-UI-026",
+      "id": 2256,
+      "match": true,
+      "automation": true,
+      "ac": "AC-15"
+    },
+    {
+      "test": "TC-HIST-TABS-UI-027",
+      "id": 2257,
+      "match": true,
+      "automation": true,
+      "ac": "AC-16"
+    },
+    {
+      "test": "TC-HIST-TABS-UI-028",
+      "id": 2258,
+      "match": true,
+      "automation": true,
+      "ac": "AC-13"
+    }
+  ],
+  "result": "SUCCESS"
+}

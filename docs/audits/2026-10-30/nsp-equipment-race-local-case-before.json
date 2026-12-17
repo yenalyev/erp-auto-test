@@ -1,0 +1,46 @@
+{
+  "id": 2276,
+  "testId": "TC-NSP-OUT-API-006",
+  "title": "Сумісні одночасні виробництва обладнання",
+  "description": "Автотест NonSeriesOutputApiTest#compatibleOutputs. Вимога docs/REQ-NSP-OUTPUT.md; докази docs/audits/2026-10-29/nsp-output-20261029-report.md.",
+  "priority": "HIGH",
+  "severity": "MAJOR",
+  "status": "ACTIVE",
+  "testType": "FUNCTIONAL",
+  "preconditions": "ERP dev. ADMIN створює власні динамічні A/control з PRODUCE/EQUIPMENT, сировину20/9 та категорію. Cleanup лише власних ID з повторним GET.",
+  "testData": null,
+  "expectedResult": "Два збережені результати, raw=8, чотири різні інвентарні номери, контроль=9.",
+  "tags": null,
+  "author": "ai-mcp",
+  "jiraIssueKey": null,
+  "dependencies": null,
+  "automation": true,
+  "apiAutomationIds": [
+    "TC-NSP-OUT-API-006"
+  ],
+  "uiAutomationIds": [],
+  "parameterized": false,
+  "executionStatus": "FAIL",
+  "executionStatusSource": "AUTO",
+  "executionStatusAt": "2026-10-29T17:36:09",
+  "executionStatusComment": null,
+  "acceptanceCriterionId": 936,
+  "acId": "AC-06",
+  "featureDbId": 188,
+  "featureId": "REQ-NSP-OUTPUT",
+  "featureTitle": "Несерійне виробництво — місце збереження результату",
+  "steps": [
+    {
+      "stepOrder": 1,
+      "actionText": "З raw=20 одночасно два EQUIPMENT з витратою по6 та різними serialNumbers. За409 повтор після GET.",
+      "expectedText": "Два збережені результати, raw=8, чотири різні інвентарні номери, контроль=9."
+    },
+    {
+      "stepOrder": 2,
+      "actionText": "Виконати cleanup створених виробництв, ресурсів, обладнання та локацій; повторити GET.",
+      "expectedText": "Створені виробництва й обладнання видалені, залишки прибрані, ресурси та локації архівовані."
+    }
+  ],
+  "createdAt": "2026-10-29T15:24:44.224169",
+  "updatedAt": "2026-10-29T15:44:42.630268"
+}

@@ -1,0 +1,16 @@
+HTTP/1.1 200 OK
+Cache-Control=no-cache, no-store, max-age=0, must-revalidate
+Content-Length=1065
+Content-Type=application/json
+Date=Thu, 17 Dec 2026 10:08:11 GMT
+Expires=0
+Pragma=no-cache
+Strict-Transport-Security=max-age=31536000 ; includeSubDomains
+Vary=Origin
+Vary=Access-Control-Request-Method
+Vary=Access-Control-Request-Headers
+X-Content-Type-Options=nosniff
+X-Frame-Options=DENY
+X-Xss-Protection=0
+
+{"id":18114,"name":"nsp-stock-a406bb22-control-loc_1797501974685_T3","alias":null,"items":[{"id":23599,"resource":{"accountingReconciliations":null,"active":true,"assetCategory":"REGULAR","category":{"id":1,"name":"Ресурс"},"id":18616,"imagePath":null,"name":"nsp-stock-a406bb22-elsewhere_1797501976451_T3","nonSeries":false,"notes":null,"properties":[],"resourceFaitaAlias":null,"responsibleUnit":"NONE","unit":{"id":1,"name":"штуки","shortName":"шт","active":true},"updatedAt":"2026-12-17T10:06:16.469743Z"},"amount":0.00000,"bookedAmount":null,"weight":0,"alertLimit":null,"version":2}],"parent":{"id":18112,"name":"nsp-stock-a406bb22-root-loc_1797501973964_T3"},"kind":"LOCATION","features":["PRODUCE","RELOCATIONS","EQUIPMENT"],"milUnitType":null,"milUnitNumber":null,"milInfo":null,"relation":"INTERNAL","active":true,"identifierNumber":null,"accessMode":"FULL_ACCESS","provider":null,"nameForInvoices":null,"docsTracking":false,"docsTrackingFrom":null,"docsWriteOffUncovered":false,"updatedAt":"2026-12-17T10:06:14.669312Z","updatedBy":"vector"}

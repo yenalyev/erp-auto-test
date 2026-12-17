@@ -1,0 +1,515 @@
+{
+  "runDirectory": "C:\\Users\\gigam\\IdeaProjects\\erp-auto-test\\target\\order-merge-dev-20261121-03",
+  "counts": {
+    "SKIP": 17
+  },
+  "invocations": [
+    {
+      "className": "com.erp.tests.ui.OrderMergeTest",
+      "method": "adminMergesQuantitiesAndCommentsAndRejectsReplay",
+      "status": "SKIP",
+      "durationMs": 8,
+      "executedAt": "2026-11-21T09:11:23 EET",
+      "errorMessage": "[{\"errors\":[{\"field\":\"needBy\",\"messages\":[\"Вкажіть, до якої дати потрібне замовлення\"]}]}] \nexpected: 200\n but was: 400",
+      "testCaseId": "TC-ORD-MERGE-API-001"
+    },
+    {
+      "className": "com.erp.tests.ui.OrderMergeTest",
+      "method": "concurrentDisjointPairsRemainIsolated",
+      "status": "SKIP",
+      "durationMs": 0,
+      "executedAt": "2026-11-21T09:11:24 EET",
+      "errorMessage": "[{\"errors\":[{\"field\":\"needBy\",\"messages\":[\"Вкажіть, до якої дати потрібне замовлення\"]}]}] \nexpected: 200\n but was: 400",
+      "testCaseId": "TC-ORD-MERGE-API-007"
+    },
+    {
+      "className": "com.erp.tests.ui.OrderMergeTest",
+      "method": "concurrentSameSourcesCreateOneMergedOrder",
+      "status": "SKIP",
+      "durationMs": 0,
+      "executedAt": "2026-11-21T09:11:25 EET",
+      "errorMessage": "[{\"errors\":[{\"field\":\"needBy\",\"messages\":[\"Вкажіть, до якої дати потрібне замовлення\"]}]}] \nexpected: 200\n but was: 400",
+      "testCaseId": "TC-ORD-MERGE-API-006"
+    },
+    {
+      "className": "com.erp.tests.ui.OrderMergeTest",
+      "method": "differentDestinationsAreRejectedAtomically",
+      "status": "SKIP",
+      "durationMs": 0,
+      "executedAt": "2026-11-21T09:11:25 EET",
+      "errorMessage": "[{\"errors\":[{\"field\":\"needBy\",\"messages\":[\"Вкажіть, до якої дати потрібне замовлення\"]}]}] \nexpected: 200\n but was: 400",
+      "testCaseId": "TC-ORD-MERGE-API-008"
+    },
+    {
+      "className": "com.erp.tests.ui.OrderMergeTest",
+      "method": "differentRequestersAreRejectedAtomically",
+      "status": "SKIP",
+      "durationMs": 0,
+      "executedAt": "2026-11-21T09:11:26 EET",
+      "errorMessage": "[{\"errors\":[{\"field\":\"needBy\",\"messages\":[\"Вкажіть, до якої дати потрібне замовлення\"]}]}] \nexpected: 200\n but was: 400",
+      "testCaseId": "TC-ORD-MERGE-API-003"
+    },
+    {
+      "className": "com.erp.tests.ui.OrderMergeTest",
+      "method": "fewerThanTwoDistinctOrdersAreRejected",
+      "status": "SKIP",
+      "durationMs": 0,
+      "executedAt": "2026-11-21T09:11:26 EET",
+      "errorMessage": "[{\"errors\":[{\"field\":\"needBy\",\"messages\":[\"Вкажіть, до якої дати потрібне замовлення\"]}]}] \nexpected: 200\n but was: 400",
+      "testCaseId": "TC-ORD-MERGE-API-004"
+    },
+    {
+      "className": "com.erp.tests.ui.OrderMergeTest",
+      "method": "handlerHeadSeesMergeControls",
+      "status": "SKIP",
+      "durationMs": 0,
+      "executedAt": "2026-11-21T09:11:27 EET",
+      "errorMessage": "[{\"errors\":[{\"field\":\"needBy\",\"messages\":[\"Вкажіть, до якої дати потрібне замовлення\"]}]}] \nexpected: 200\n but was: 400",
+      "testCaseId": "TC-ORD-MERGE-UI-004"
+    },
+    {
+      "className": "com.erp.tests.ui.OrderMergeTest",
+      "method": "handlerLocationHeadCanMerge",
+      "status": "SKIP",
+      "durationMs": 0,
+      "executedAt": "2026-11-21T09:11:28 EET",
+      "errorMessage": "[{\"errors\":[{\"field\":\"needBy\",\"messages\":[\"Вкажіть, до якої дати потрібне замовлення\"]}]}] \nexpected: 200\n but was: 400",
+      "testCaseId": "TC-ORD-MERGE-API-002"
+    },
+    {
+      "className": "com.erp.tests.ui.OrderMergeTest",
+      "method": "helpDoesNotExcludeAuthorizedHandlerHead",
+      "status": "SKIP",
+      "durationMs": 0,
+      "executedAt": "2026-11-21T09:11:28 EET",
+      "errorMessage": "[{\"errors\":[{\"field\":\"needBy\",\"messages\":[\"Вкажіть, до якої дати потрібне замовлення\"]}]}] \nexpected: 200\n but was: 400",
+      "testCaseId": "TC-ORD-MERGE-UI-007"
+    },
+    {
+      "className": "com.erp.tests.ui.OrderMergeTest",
+      "method": "inProgressOrdersCanBeMerged",
+      "status": "SKIP",
+      "durationMs": 0,
+      "executedAt": "2026-11-21T09:11:29 EET",
+      "errorMessage": "[{\"errors\":[{\"field\":\"needBy\",\"messages\":[\"Вкажіть, до якої дати потрібне замовлення\"]}]}] \nexpected: 200\n but was: 400",
+      "testCaseId": "TC-ORD-MERGE-API-009"
+    },
+    {
+      "className": "com.erp.tests.ui.OrderMergeTest",
+      "method": "inProgressRowsRemainSelectable",
+      "status": "SKIP",
+      "durationMs": 0,
+      "executedAt": "2026-11-21T09:11:29 EET",
+      "errorMessage": "[{\"errors\":[{\"field\":\"needBy\",\"messages\":[\"Вкажіть, до якої дати потрібне замовлення\"]}]}] \nexpected: 200\n but was: 400",
+      "testCaseId": "TC-ORD-MERGE-UI-005"
+    },
+    {
+      "className": "com.erp.tests.ui.OrderMergeTest",
+      "method": "readOnlyActorCannotMerge",
+      "status": "SKIP",
+      "durationMs": 0,
+      "executedAt": "2026-11-21T09:11:30 EET",
+      "errorMessage": "[{\"errors\":[{\"field\":\"needBy\",\"messages\":[\"Вкажіть, до якої дати потрібне замовлення\"]}]}] \nexpected: 200\n but was: 400",
+      "testCaseId": "TC-ORD-MERGE-API-005"
+    },
+    {
+      "className": "com.erp.tests.ui.OrderMergeTest",
+      "method": "readyOrdersCanBeMerged",
+      "status": "SKIP",
+      "durationMs": 0,
+      "executedAt": "2026-11-21T09:11:31 EET",
+      "errorMessage": "[{\"errors\":[{\"field\":\"needBy\",\"messages\":[\"Вкажіть, до якої дати потрібне замовлення\"]}]}] \nexpected: 200\n but was: 400",
+      "testCaseId": "TC-ORD-MERGE-API-010"
+    },
+    {
+      "className": "com.erp.tests.ui.OrderMergeTest",
+      "method": "readyRowsRemainSelectable",
+      "status": "SKIP",
+      "durationMs": 0,
+      "executedAt": "2026-11-21T09:11:31 EET",
+      "errorMessage": "[{\"errors\":[{\"field\":\"needBy\",\"messages\":[\"Вкажіть, до якої дати потрібне замовлення\"]}]}] \nexpected: 200\n but was: 400",
+      "testCaseId": "TC-ORD-MERGE-UI-006"
+    },
+    {
+      "className": "com.erp.tests.ui.OrderMergeTest",
+      "method": "selectionThresholdTooltipAndHelp",
+      "status": "SKIP",
+      "durationMs": 0,
+      "executedAt": "2026-11-21T09:11:32 EET",
+      "errorMessage": "[{\"errors\":[{\"field\":\"needBy\",\"messages\":[\"Вкажіть, до якої дати потрібне замовлення\"]}]}] \nexpected: 200\n but was: 400",
+      "testCaseId": "TC-ORD-MERGE-UI-001"
+    },
+    {
+      "className": "com.erp.tests.ui.OrderMergeTest",
+      "method": "uiDifferentRequestersShowErrorWithoutMutation",
+      "status": "SKIP",
+      "durationMs": 0,
+      "executedAt": "2026-11-21T09:11:32 EET",
+      "errorMessage": "[{\"errors\":[{\"field\":\"needBy\",\"messages\":[\"Вкажіть, до якої дати потрібне замовлення\"]}]}] \nexpected: 200\n but was: 400",
+      "testCaseId": "TC-ORD-MERGE-UI-003"
+    },
+    {
+      "className": "com.erp.tests.ui.OrderMergeTest",
+      "method": "uiMergePersistsCommentsAndQuantities",
+      "status": "SKIP",
+      "durationMs": 0,
+      "executedAt": "2026-11-21T09:11:33 EET",
+      "errorMessage": "[{\"errors\":[{\"field\":\"needBy\",\"messages\":[\"Вкажіть, до якої дати потрібне замовлення\"]}]}] \nexpected: 200\n but was: 400",
+      "testCaseId": "TC-ORD-MERGE-UI-002"
+    }
+  ],
+  "configurationFailures": [
+    {
+      "className": "com.erp.tests.ui.OrderMergeTest",
+      "method": "arrangeMerge",
+      "status": "FAIL",
+      "durationMs": 445,
+      "executedAt": "2026-11-21T09:11:23 EET",
+      "errorMessage": "[{\"errors\":[{\"field\":\"needBy\",\"messages\":[\"Вкажіть, до якої дати потрібне замовлення\"]}]}] \nexpected: 200\n but was: 400"
+    },
+    {
+      "className": "com.erp.tests.ui.OrderMergeTest",
+      "method": "arrangeMerge",
+      "status": "FAIL",
+      "durationMs": 306,
+      "executedAt": "2026-11-21T09:11:24 EET",
+      "errorMessage": "[{\"errors\":[{\"field\":\"needBy\",\"messages\":[\"Вкажіть, до якої дати потрібне замовлення\"]}]}] \nexpected: 200\n but was: 400"
+    },
+    {
+      "className": "com.erp.tests.ui.OrderMergeTest",
+      "method": "arrangeMerge",
+      "status": "FAIL",
+      "durationMs": 354,
+      "executedAt": "2026-11-21T09:11:24 EET",
+      "errorMessage": "[{\"errors\":[{\"field\":\"needBy\",\"messages\":[\"Вкажіть, до якої дати потрібне замовлення\"]}]}] \nexpected: 200\n but was: 400"
+    },
+    {
+      "className": "com.erp.tests.ui.OrderMergeTest",
+      "method": "arrangeMerge",
+      "status": "FAIL",
+      "durationMs": 398,
+      "executedAt": "2026-11-21T09:11:25 EET",
+      "errorMessage": "[{\"errors\":[{\"field\":\"needBy\",\"messages\":[\"Вкажіть, до якої дати потрібне замовлення\"]}]}] \nexpected: 200\n but was: 400"
+    },
+    {
+      "className": "com.erp.tests.ui.OrderMergeTest",
+      "method": "arrangeMerge",
+      "status": "FAIL",
+      "durationMs": 388,
+      "executedAt": "2026-11-21T09:11:25 EET",
+      "errorMessage": "[{\"errors\":[{\"field\":\"needBy\",\"messages\":[\"Вкажіть, до якої дати потрібне замовлення\"]}]}] \nexpected: 200\n but was: 400"
+    },
+    {
+      "className": "com.erp.tests.ui.OrderMergeTest",
+      "method": "arrangeMerge",
+      "status": "FAIL",
+      "durationMs": 350,
+      "executedAt": "2026-11-21T09:11:26 EET",
+      "errorMessage": "[{\"errors\":[{\"field\":\"needBy\",\"messages\":[\"Вкажіть, до якої дати потрібне замовлення\"]}]}] \nexpected: 200\n but was: 400"
+    },
+    {
+      "className": "com.erp.tests.ui.OrderMergeTest",
+      "method": "arrangeMerge",
+      "status": "FAIL",
+      "durationMs": 355,
+      "executedAt": "2026-11-21T09:11:27 EET",
+      "errorMessage": "[{\"errors\":[{\"field\":\"needBy\",\"messages\":[\"Вкажіть, до якої дати потрібне замовлення\"]}]}] \nexpected: 200\n but was: 400"
+    },
+    {
+      "className": "com.erp.tests.ui.OrderMergeTest",
+      "method": "arrangeMerge",
+      "status": "FAIL",
+      "durationMs": 348,
+      "executedAt": "2026-11-21T09:11:27 EET",
+      "errorMessage": "[{\"errors\":[{\"field\":\"needBy\",\"messages\":[\"Вкажіть, до якої дати потрібне замовлення\"]}]}] \nexpected: 200\n but was: 400"
+    },
+    {
+      "className": "com.erp.tests.ui.OrderMergeTest",
+      "method": "arrangeMerge",
+      "status": "FAIL",
+      "durationMs": 367,
+      "executedAt": "2026-11-21T09:11:28 EET",
+      "errorMessage": "[{\"errors\":[{\"field\":\"needBy\",\"messages\":[\"Вкажіть, до якої дати потрібне замовлення\"]}]}] \nexpected: 200\n but was: 400"
+    },
+    {
+      "className": "com.erp.tests.ui.OrderMergeTest",
+      "method": "arrangeMerge",
+      "status": "FAIL",
+      "durationMs": 364,
+      "executedAt": "2026-11-21T09:11:28 EET",
+      "errorMessage": "[{\"errors\":[{\"field\":\"needBy\",\"messages\":[\"Вкажіть, до якої дати потрібне замовлення\"]}]}] \nexpected: 200\n but was: 400"
+    },
+    {
+      "className": "com.erp.tests.ui.OrderMergeTest",
+      "method": "arrangeMerge",
+      "status": "FAIL",
+      "durationMs": 324,
+      "executedAt": "2026-11-21T09:11:29 EET",
+      "errorMessage": "[{\"errors\":[{\"field\":\"needBy\",\"messages\":[\"Вкажіть, до якої дати потрібне замовлення\"]}]}] \nexpected: 200\n but was: 400"
+    },
+    {
+      "className": "com.erp.tests.ui.OrderMergeTest",
+      "method": "arrangeMerge",
+      "status": "FAIL",
+      "durationMs": 356,
+      "executedAt": "2026-11-21T09:11:30 EET",
+      "errorMessage": "[{\"errors\":[{\"field\":\"needBy\",\"messages\":[\"Вкажіть, до якої дати потрібне замовлення\"]}]}] \nexpected: 200\n but was: 400"
+    },
+    {
+      "className": "com.erp.tests.ui.OrderMergeTest",
+      "method": "arrangeMerge",
+      "status": "FAIL",
+      "durationMs": 384,
+      "executedAt": "2026-11-21T09:11:30 EET",
+      "errorMessage": "[{\"errors\":[{\"field\":\"needBy\",\"messages\":[\"Вкажіть, до якої дати потрібне замовлення\"]}]}] \nexpected: 200\n but was: 400"
+    },
+    {
+      "className": "com.erp.tests.ui.OrderMergeTest",
+      "method": "arrangeMerge",
+      "status": "FAIL",
+      "durationMs": 382,
+      "executedAt": "2026-11-21T09:11:31 EET",
+      "errorMessage": "[{\"errors\":[{\"field\":\"needBy\",\"messages\":[\"Вкажіть, до якої дати потрібне замовлення\"]}]}] \nexpected: 200\n but was: 400"
+    },
+    {
+      "className": "com.erp.tests.ui.OrderMergeTest",
+      "method": "arrangeMerge",
+      "status": "FAIL",
+      "durationMs": 355,
+      "executedAt": "2026-11-21T09:11:31 EET",
+      "errorMessage": "[{\"errors\":[{\"field\":\"needBy\",\"messages\":[\"Вкажіть, до якої дати потрібне замовлення\"]}]}] \nexpected: 200\n but was: 400"
+    },
+    {
+      "className": "com.erp.tests.ui.OrderMergeTest",
+      "method": "arrangeMerge",
+      "status": "FAIL",
+      "durationMs": 378,
+      "executedAt": "2026-11-21T09:11:32 EET",
+      "errorMessage": "[{\"errors\":[{\"field\":\"needBy\",\"messages\":[\"Вкажіть, до якої дати потрібне замовлення\"]}]}] \nexpected: 200\n but was: 400"
+    },
+    {
+      "className": "com.erp.tests.ui.OrderMergeTest",
+      "method": "arrangeMerge",
+      "status": "FAIL",
+      "durationMs": 379,
+      "executedAt": "2026-11-21T09:11:33 EET",
+      "errorMessage": "[{\"errors\":[{\"field\":\"needBy\",\"messages\":[\"Вкажіть, до якої дати потрібне замовлення\"]}]}] \nexpected: 200\n but was: 400"
+    }
+  ],
+  "cleanup": [
+    {
+      "className": "com.erp.tests.ui.OrderMergeTest",
+      "method": "cleanupMergeOrders",
+      "status": "PASS",
+      "durationMs": 3,
+      "executedAt": "2026-11-21T09:11:23 EET",
+      "errorMessage": null
+    },
+    {
+      "className": "com.erp.tests.ui.OrderMergeTest",
+      "method": "cleanupMergeOrders",
+      "status": "PASS",
+      "durationMs": 1,
+      "executedAt": "2026-11-21T09:11:24 EET",
+      "errorMessage": null
+    },
+    {
+      "className": "com.erp.tests.ui.OrderMergeTest",
+      "method": "cleanupMergeOrders",
+      "status": "PASS",
+      "durationMs": 0,
+      "executedAt": "2026-11-21T09:11:25 EET",
+      "errorMessage": null
+    },
+    {
+      "className": "com.erp.tests.ui.OrderMergeTest",
+      "method": "cleanupMergeOrders",
+      "status": "PASS",
+      "durationMs": 1,
+      "executedAt": "2026-11-21T09:11:25 EET",
+      "errorMessage": null
+    },
+    {
+      "className": "com.erp.tests.ui.OrderMergeTest",
+      "method": "cleanupMergeOrders",
+      "status": "PASS",
+      "durationMs": 1,
+      "executedAt": "2026-11-21T09:11:26 EET",
+      "errorMessage": null
+    },
+    {
+      "className": "com.erp.tests.ui.OrderMergeTest",
+      "method": "cleanupMergeOrders",
+      "status": "PASS",
+      "durationMs": 0,
+      "executedAt": "2026-11-21T09:11:27 EET",
+      "errorMessage": null
+    },
+    {
+      "className": "com.erp.tests.ui.OrderMergeTest",
+      "method": "cleanupMergeOrders",
+      "status": "PASS",
+      "durationMs": 1,
+      "executedAt": "2026-11-21T09:11:27 EET",
+      "errorMessage": null
+    },
+    {
+      "className": "com.erp.tests.ui.OrderMergeTest",
+      "method": "cleanupMergeOrders",
+      "status": "PASS",
+      "durationMs": 1,
+      "executedAt": "2026-11-21T09:11:28 EET",
+      "errorMessage": null
+    },
+    {
+      "className": "com.erp.tests.ui.OrderMergeTest",
+      "method": "cleanupMergeOrders",
+      "status": "PASS",
+      "durationMs": 0,
+      "executedAt": "2026-11-21T09:11:28 EET",
+      "errorMessage": null
+    },
+    {
+      "className": "com.erp.tests.ui.OrderMergeTest",
+      "method": "cleanupMergeOrders",
+      "status": "PASS",
+      "durationMs": 0,
+      "executedAt": "2026-11-21T09:11:29 EET",
+      "errorMessage": null
+    },
+    {
+      "className": "com.erp.tests.ui.OrderMergeTest",
+      "method": "cleanupMergeOrders",
+      "status": "PASS",
+      "durationMs": 0,
+      "executedAt": "2026-11-21T09:11:30 EET",
+      "errorMessage": null
+    },
+    {
+      "className": "com.erp.tests.ui.OrderMergeTest",
+      "method": "cleanupMergeOrders",
+      "status": "PASS",
+      "durationMs": 0,
+      "executedAt": "2026-11-21T09:11:30 EET",
+      "errorMessage": null
+    },
+    {
+      "className": "com.erp.tests.ui.OrderMergeTest",
+      "method": "cleanupMergeOrders",
+      "status": "PASS",
+      "durationMs": 0,
+      "executedAt": "2026-11-21T09:11:31 EET",
+      "errorMessage": null
+    },
+    {
+      "className": "com.erp.tests.ui.OrderMergeTest",
+      "method": "cleanupMergeOrders",
+      "status": "PASS",
+      "durationMs": 2,
+      "executedAt": "2026-11-21T09:11:31 EET",
+      "errorMessage": null
+    },
+    {
+      "className": "com.erp.tests.ui.OrderMergeTest",
+      "method": "cleanupMergeOrders",
+      "status": "PASS",
+      "durationMs": 2,
+      "executedAt": "2026-11-21T09:11:32 EET",
+      "errorMessage": null
+    },
+    {
+      "className": "com.erp.tests.ui.OrderMergeTest",
+      "method": "cleanupMergeOrders",
+      "status": "PASS",
+      "durationMs": 1,
+      "executedAt": "2026-11-21T09:11:33 EET",
+      "errorMessage": null
+    },
+    {
+      "className": "com.erp.tests.ui.OrderMergeTest",
+      "method": "cleanupMergeOrders",
+      "status": "PASS",
+      "durationMs": 1,
+      "executedAt": "2026-11-21T09:11:33 EET",
+      "errorMessage": null
+    },
+    {
+      "className": "com.erp.tests.ui.OrderMergeTest",
+      "method": "cleanupMergeContext",
+      "status": "PASS",
+      "durationMs": 16074,
+      "executedAt": "2026-11-21T09:11:33 EET",
+      "errorMessage": null
+    }
+  ],
+  "screenshots": [
+    {
+      "name": "TC-ORD-MERGE-API-010 - failure",
+      "file": "c32d23dc-a2bf-4227-a09f-a1cd934999b8-attachment.png"
+    },
+    {
+      "name": "TC-ORD-MERGE-UI-003 - failure",
+      "file": "4bef0f9b-d597-45f6-9461-82d2eae7f5ae-attachment.png"
+    },
+    {
+      "name": "TC-ORD-MERGE-API-005 - failure",
+      "file": "c6a322d3-8807-469b-b358-5b991a6fddf9-attachment.png"
+    },
+    {
+      "name": "TC-ORD-MERGE-API-006 - failure",
+      "file": "cb3b58e8-1d5e-4289-93e1-71076eb17c8f-attachment.png"
+    },
+    {
+      "name": "TC-ORD-MERGE-UI-002 - failure",
+      "file": "fe54b4be-a1e1-4ba4-9d34-f62d5e92e52a-attachment.png"
+    },
+    {
+      "name": "TC-ORD-MERGE-UI-001 - failure",
+      "file": "b8dd0224-d111-4ba4-a72d-c3d3142fea17-attachment.png"
+    },
+    {
+      "name": "TC-ORD-MERGE-API-007 - failure",
+      "file": "90f792a3-dba2-41e2-bc19-fb335c70d842-attachment.png"
+    },
+    {
+      "name": "TC-ORD-MERGE-API-003 - failure",
+      "file": "24e7ba03-5ac6-4495-b52c-36b9f6468c66-attachment.png"
+    },
+    {
+      "name": "TC-ORD-MERGE-API-004 - failure",
+      "file": "8f891316-5f95-4fbb-a985-bee6b6353b02-attachment.png"
+    },
+    {
+      "name": "TC-ORD-MERGE-UI-004 - failure",
+      "file": "83d52933-205a-44e6-b1fd-0a637ce7e861-attachment.png"
+    },
+    {
+      "name": "TC-ORD-MERGE-API-008 - failure",
+      "file": "f6a734c9-dc9c-4c94-b124-6d1df27c1e7e-attachment.png"
+    },
+    {
+      "name": "TC-ORD-MERGE-API-001 - failure",
+      "file": "f4bf58fe-9e60-4e60-aa8e-15baf61bd9d0-attachment.png"
+    },
+    {
+      "name": "TC-ORD-MERGE-UI-007 - failure",
+      "file": "0152ad6f-aeb6-45e5-97ee-2a4e2a88e774-attachment.png"
+    },
+    {
+      "name": "TC-ORD-MERGE-API-009 - failure",
+      "file": "765ac323-63c9-4b10-974d-9ff950d3dde4-attachment.png"
+    },
+    {
+      "name": "TC-ORD-MERGE-API-002 - failure",
+      "file": "54544bc1-a093-49a3-8b12-d69959680211-attachment.png"
+    },
+    {
+      "name": "TC-ORD-MERGE-UI-006 - failure",
+      "file": "3759c428-8bbb-4f8a-a881-20642f0ab04c-attachment.png"
+    },
+    {
+      "name": "TC-ORD-MERGE-UI-005 - failure",
+      "file": "437c83aa-19d8-4c28-849d-d4eb22edf31c-attachment.png"
+    }
+  ]
+}

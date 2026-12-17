@@ -1,0 +1,81 @@
+{
+  "id": 166,
+  "name": "AUTO Інвентаризація — розгорнуті коментарі / dev",
+  "status": "COMPLETED",
+  "environment": "dev",
+  "version": null,
+  "assignee": "autotest",
+  "testPlanId": 47,
+  "testPlanName": "AUTO TP REQ-INV-COMMENTS",
+  "startedAt": "2026-10-22T10:01:30.429311",
+  "completedAt": "2026-10-22T10:01:30.769907",
+  "createdAt": "2026-10-22T10:01:30.429461",
+  "items": [
+    {
+      "id": 19169,
+      "testId": "TC-INV-COMMENTS-UI-001",
+      "title": "Завершена інвентаризація: усі три коментарі без hover",
+      "status": "PASS",
+      "actualResult": null,
+      "comment": null,
+      "defectId": null,
+      "automationTestId": "TC-INV-COMMENTS-UI-001",
+      "executedAt": "2026-10-22T13:00:36.183"
+    },
+    {
+      "id": 19170,
+      "testId": "TC-INV-COMMENTS-UI-002",
+      "title": "Відхилення: розгорнута причина",
+      "status": "PASS",
+      "actualResult": null,
+      "comment": null,
+      "defectId": null,
+      "automationTestId": "TC-INV-COMMENTS-UI-002",
+      "executedAt": "2026-10-22T13:01:07.604"
+    },
+    {
+      "id": 19171,
+      "testId": "TC-INV-COMMENTS-UI-003",
+      "title": "Ручне закриття без даних проведення",
+      "status": "PASS",
+      "actualResult": null,
+      "comment": null,
+      "defectId": null,
+      "automationTestId": "TC-INV-COMMENTS-UI-003",
+      "executedAt": "2026-10-22T13:00:56.643"
+    },
+    {
+      "id": 19172,
+      "testId": "TC-INV-COMMENTS-UI-004",
+      "title": "Відсутні необов’язкові коментарі",
+      "status": "PASS",
+      "actualResult": null,
+      "comment": null,
+      "defectId": null,
+      "automationTestId": "TC-INV-COMMENTS-UI-004",
+      "executedAt": "2026-10-22T13:01:02.226"
+    },
+    {
+      "id": 19173,
+      "testId": "TC-INV-COMMENTS-UI-005",
+      "title": "Довгі багаторядкові коментарі",
+      "status": "PASS",
+      "actualResult": null,
+      "comment": null,
+      "defectId": null,
+      "automationTestId": "TC-INV-COMMENTS-UI-005",
+      "executedAt": "2026-10-22T13:00:50.669"
+    },
+    {
+      "id": 19174,
+      "testId": "TC-INV-COMMENTS-UI-006",
+      "title": "Фільтрація та reload зберігають прив’язку коментарів",
+      "status": "PASS",
+      "actualResult": null,
+      "comment": null,
+      "defectId": null,
+      "automationTestId": "TC-INV-COMMENTS-UI-006",
+      "executedAt": "2026-10-22T13:00:41.855"
+    }
+  ]
+}

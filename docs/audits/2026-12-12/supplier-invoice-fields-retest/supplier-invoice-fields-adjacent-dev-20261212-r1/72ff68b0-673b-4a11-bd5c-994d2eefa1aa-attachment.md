@@ -1,0 +1,5 @@
+# SUPPLIER_INVOICE_ENTER
+
+```
+{"id":100,"supplier":{"id":16191,"name":"invoice-import-control-loc_1797076219643_T3"},"number":"IP427d7ce4f638-before","documentDate":"2026-12-12","status":"ENTERED","comment":null,"services":[{"id":16192,"name":"IP427d7ce4f638-service-loc_1797076224337_T3"}],"lines":[{"id":112,"position":0,"kind":"RESOURCE","resourceId":17917,"equipmentModelId":null,"itemName":"IP427d7ce4f638 Alpha","unit":"шт","accResourceId":null,"amount":8.00000,"unitPrice":null,"nomenclatureCode":null,"documentUnit":null,"grade":null,"sum":null,"matched":0,"matches":[],"units":[]}],"files":[{"id":43,"name":"invoice.png","contentType":"image/png","createdAt":"2026-12-12T11:50:24.650047Z","createdBy":"vector"}],"declared":8.00000,"matched":0,"unit":"шт","awaitingGoods":true,"closedAt":null,"closedBy":null,"cancelledAt":null,"cancelledBy":null,"createdAt":"2026-12-12T11:50:24.638786Z","createdBy":"vector","version":2,"operations":["EDIT","IDENTIFY","MATCH","CANCEL"],"closeBlockedBy":"NOT_READY","reopened":false,"sourceReceipt":null,"review":{"ready":false,"attention":[{"kind":"AWAITING_GOODS","lineIds":[112]}],"incompleteKits":[]}}
+```

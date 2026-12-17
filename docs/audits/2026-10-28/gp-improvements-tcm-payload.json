@@ -1,0 +1,126 @@
+{
+  "documentation": "# Глобальні плани — покращення\n\nДжерело: запит користувача від 28.10.2026. ERP-середовище: `dev`.\n\n## Погоджений контракт\n\n- `REQ-GLOBAL-PLAN / AC-GP-18`, уточнено користувачем 28.10.2026: для майбутнього глобального плану виготовлено, видано й використано показуються за **останній завершений календарний місяць відносно дати перегляду (Europe/Kyiv)**. На 28.10.2026 для планів на жовтень 2028 і січень 2028 це 01–30.09.2026. Фактичних даних за майбутні вересень 2028 або грудень 2027 очікувати не можна. UI може називати метрики «Вироблено», «Відвантажено», «Використано». Поведінку історичних планів цим уточненням не перевизначено.\n- `REQ-PLN-002 / AC-02`: у «Виконання плану → Потрібні ресурси» користувач може вибрати один або кілька виробів плану. Розрахунок виконується лише для вибраних виробів, включно зі спільними складниками; невибрані вироби та плани іншої локації не додаються. Скидання вибору відновлює розрахунок для всього плану. Зберігаються чинні правила залишків, уже виготовленого, прав і доступних періодів.\n- Закреслені пункти 1–2 не є новими AC цього прогону. Вони залишаються контекстом регресії; цей виклик не змінює семантику статистики використання або підсумків.\n\n## Автоматизація та заплановані докази\n\n- `AC-GP-18 → TC-GP-PREV-UI-001 → GlobalPlanImprovementsUiTest#futureOctoberPlanUsesLatestCompletedMonth`: майбутній жовтневий план, реальний `/view`, останній завершений місяць від дати перегляду, три метрики та скріншот.\n- `AC-GP-18 → TC-GP-PREV-UI-002 → GlobalPlanImprovementsUiTest#futureJanuaryPlanUsesLatestCompletedMonth`: майбутній січневий план використовує той самий останній завершений місяць; майбутній грудень не запитується.\n- `AC-02 → TC-PLN-SELECT-API-001 → PlanProductSelectionApiTest#oneMultipleAndClearedSelectionRecalculateWithoutChangingPlans`: A → A+B → всі → C; точні кількості й джерела, повторне читання планів, контрольна локація.\n- `AC-02 → TC-PLN-SELECT-API-002 → PlanProductSelectionApiTest#nonProductSelectionIsEmptyAndLocationPermissionIsRequired`: сировина замість виробу → порожня потреба; динамічний власник контрольної локації отримує 200 на ній і 403 на основній; наступний дозволений ADMIN-розрахунок незмінний.\n- `AC-02 → TC-PLN-SELECT-UI-001 → GlobalPlanImprovementsUiTest#userSelectsOneThenMultipleProductsAndResetsCalculation`: реальні чекбокс у виконанні, перехід, мультивибір і скидання; точні потреби та POST resourceIds.\n\nПідтримуваний suite: `global-plan-improvements`. Класи включені також до `regression` та відповідних domain/UI suites. Для тестового коду обов’язковий `framework`, зокрема `RegressionSuiteCompletenessTest`.\n\n## Дані, ізоляція та межі\n\nДля кожного класу створюються власна батьківська локація, основна й контрольна виробничі локації, ресурси та техкарти. ADMIN готує дані. Немає конфігураційних ID локацій або OWNER_1. План: A=10, B=4, C=2. Спільна сировина: A×2+B×3+C×7 = 46; лише A — 20; A+B — 32. Окремий компонент B×5 = 20. Контрольний план A=100 потребує 200 й не входить до основної локації.\n\nКонкурентний тест не потрібен для нових AC: вибір і показники виконують читання та не змінюють залишки, резервування, нумерацію або спільний збережений план. Паралельні зміни початкових даних не є предметом цього контракту. Підготовка ізольована; глобальні плани створюються у вільному році заданого місяця без заміни наявних планів.\n\nНове покриття не доводить правильність джерел усіх трьох історичних метрик на ненульових записах: це окрема чинна аналітична регресія. Додатково звіряється фактична відповідь UI та правильність календарного запиту. Нульові значення показуються як тире.\n\nДля рольового сценарію створюється окремий актор лише на вже створеній контрольній локації; сесія прив’язана до `DYNAMIC_LOCATION_OWNER`. Cleanup виконується `alwaysRun`: цей користувач, власні глобальні/локальні плани, техкарти, ресурси, локації. Архівація ресурсів перевіряється списком неактивних з точним фільтром назви; локацій — повторним GET з active=false; користувача — GET enabled=false. Результат cleanup є окремою частиною звіту.\n",
+  "gpAc": "Уточнення користувача від 28.10.2026: у перегляді майбутнього глобального плану для кожного виробу показано виготовлено, видано та використано за останній завершений календарний місяць відносно дати перегляду (Europe/Kyiv). На 28.10.2026 плани на жовтень 2028 і січень 2028 показують 01–30.09.2026. Фактичних показників за майбутні вересень 2028 або грудень 2027 не очікують. Показники відповідають обраному виробу за цей завершений період; поведінку історичних планів цим уточненням не перевизначено.",
+  "cases": [
+    {
+      "featureId": "REQ-GLOBAL-PLAN",
+      "acKey": "AC-GP-18",
+      "testId": "TC-GP-PREV-UI-001",
+      "title": "Майбутній жовтневий план: останній завершений місяць на дату перегляду",
+      "status": "ACTIVE",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "testType": "UI",
+      "tags": "global-plans,product-selection,automated",
+      "description": "Автотест GlobalPlanImprovementsUiTest#futureOctoberPlanUsesLatestCompletedMonth; suite global-plan-improvements; docs/REQ-GP-IMPROVEMENTS.md. Реальний ERP dev без моків.",
+      "preconditions": "ERP dev; ADMIN; динамічні локації та контрольний план; tracked cleanup з перевіркою GET.",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Створити ізольований жовтневий план у вільному році; відкрити /view.",
+          "expectedText": "GET analytics містить останній завершений календарний місяць від дати перегляду (Europe/Kyiv), на 28.10.2026 — 01–30.09.2026. Лише виріб плану; три метрики відповідають API."
+        }
+      ],
+      "expectedResult": "GET analytics містить останній завершений календарний місяць від дати перегляду (Europe/Kyiv), на 28.10.2026 — 01–30.09.2026. Лише виріб плану; три метрики відповідають API.",
+      "uiAutomationIds": [
+        "TC-GP-PREV-UI-001"
+      ]
+    },
+    {
+      "featureId": "REQ-GLOBAL-PLAN",
+      "acKey": "AC-GP-18",
+      "testId": "TC-GP-PREV-UI-002",
+      "title": "Майбутній січневий план: доступний минулий період без майбутніх дат",
+      "status": "ACTIVE",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "testType": "UI",
+      "tags": "global-plans,product-selection,automated",
+      "description": "Автотест GlobalPlanImprovementsUiTest#futureJanuaryPlanUsesLatestCompletedMonth; suite global-plan-improvements; docs/REQ-GP-IMPROVEMENTS.md. Реальний ERP dev без моків.",
+      "preconditions": "ERP dev; ADMIN; динамічні локації та контрольний план; tracked cleanup з перевіркою GET.",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Створити ізольований січневий план у вільному році; відкрити /view.",
+          "expectedText": "GET analytics містить останній завершений календарний місяць від дати перегляду (Europe/Kyiv), на 28.10.2026 — 01–30.09.2026, а не майбутній грудень 2027. Три метрики відповідають API."
+        }
+      ],
+      "expectedResult": "GET analytics містить останній завершений календарний місяць від дати перегляду (Europe/Kyiv), на 28.10.2026 — 01–30.09.2026, а не майбутній грудень 2027. Три метрики відповідають API.",
+      "uiAutomationIds": [
+        "TC-GP-PREV-UI-002"
+      ]
+    },
+    {
+      "featureId": "REQ-PLN-002",
+      "acKey": "AC-02",
+      "testId": "TC-PLN-SELECT-API-001",
+      "title": "Один, кілька й усі вироби: точні потреби та ізоляція",
+      "status": "ACTIVE",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "testType": "FUNCTIONAL",
+      "tags": "global-plans,product-selection,automated",
+      "description": "Автотест PlanProductSelectionApiTest#oneMultipleAndClearedSelectionRecalculateWithoutChangingPlans; suite global-plan-improvements; docs/REQ-GP-IMPROVEMENTS.md. Реальний ERP dev без моків.",
+      "preconditions": "ERP dev; ADMIN; динамічні локації та контрольний план; tracked cleanup з перевіркою GET.",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "На власних локаціях створити A=10/B=4/C=2; розрахувати всі → A → A+B → всі → C.",
+          "expectedText": "Спільний компонент 46→20→32→46→14; onlyB=20 лише з B. Джерела не містять C для A+B. Плани незмінні, контрольна потреба=200."
+        }
+      ],
+      "expectedResult": "Спільний компонент 46→20→32→46→14; onlyB=20 лише з B. Джерела не містять C для A+B. Плани незмінні, контрольна потреба=200.",
+      "apiAutomationIds": [
+        "TC-PLN-SELECT-API-001"
+      ]
+    },
+    {
+      "featureId": "REQ-PLN-002",
+      "acKey": "AC-02",
+      "testId": "TC-PLN-SELECT-API-002",
+      "title": "Невиріб не додає потреби; немає доступу до локації — 403",
+      "status": "ACTIVE",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "testType": "FUNCTIONAL",
+      "tags": "global-plans,product-selection,automated",
+      "description": "Автотест PlanProductSelectionApiTest#nonProductSelectionIsEmptyAndLocationPermissionIsRequired; suite global-plan-improvements; docs/REQ-GP-IMPROVEMENTS.md. Реальний ERP dev без моків.",
+      "preconditions": "ERP dev; ADMIN; динамічні локації та контрольний план; tracked cleanup з перевіркою GET.",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Передати ID сировини у resourceIds; створити власника лише контрольної локації; запитати контрольну та основну локації; повторити A як ADMIN.",
+          "expectedText": "Сировина → порожня потреба; контрольна локація → 200 і потреба 200; основна без доступу → 403; ADMIN A=20; плани незмінні."
+        }
+      ],
+      "expectedResult": "Сировина → порожня потреба; контрольна локація → 200 і потреба 200; основна без доступу → 403; ADMIN A=20; плани незмінні.",
+      "apiAutomationIds": [
+        "TC-PLN-SELECT-API-002"
+      ]
+    },
+    {
+      "featureId": "REQ-PLN-002",
+      "acKey": "AC-02",
+      "testId": "TC-PLN-SELECT-UI-001",
+      "title": "UI: вибір виробу, додавання другого й повернення до всього плану",
+      "status": "ACTIVE",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "testType": "UI",
+      "tags": "global-plans,product-selection,automated",
+      "description": "Автотест GlobalPlanImprovementsUiTest#userSelectsOneThenMultipleProductsAndResetsCalculation; suite global-plan-improvements; docs/REQ-GP-IMPROVEMENTS.md. Реальний ERP dev без моків.",
+      "preconditions": "ERP dev; ADMIN; динамічні локації та контрольний план; tracked cleanup з перевіркою GET.",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "У Виконанні позначити A; відкрити потреби для обраних; додати B у Продукція плану; натиснути Скинути.",
+          "expectedText": "Фактичний POST містить A, потім A+B; спільна потреба 20→32→46; onlyB=20 лише з B; контрольний план незмінний."
+        }
+      ],
+      "expectedResult": "Фактичний POST містить A, потім A+B; спільна потреба 20→32→46; onlyB=20 лише з B; контрольний план незмінний.",
+      "uiAutomationIds": [
+        "TC-PLN-SELECT-UI-001"
+      ]
+    }
+  ]
+}

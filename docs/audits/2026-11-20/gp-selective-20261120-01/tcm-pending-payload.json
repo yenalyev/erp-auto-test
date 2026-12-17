@@ -1,0 +1,279 @@
+{
+  "feature": {
+    "featureId": "REQ-GP-SELECTIVE",
+    "parentFeatureId": "REQ-GLOBAL-PLAN",
+    "module": "GLOBAL",
+    "title": "Глобальний план — перерахунок без втрати ручних локальних правок",
+    "description": "Вибіркове переформування після зміни техкарти; збереження незачеплених локацій, явний вибір конфлікту та конкурентні правки.",
+    "documentation": "# REQ-GP-SELECTIVE — перерахунок без втрати ручних локальних планів\n\nДжерело: запит користувача 2026-11-20. Батьківська вимога REQ-GLOBAL-PLAN. ERP dev.\n\nЗміна техкарти повинна викликати потребу перерахувати глобальний план. Перерахунок не має безумовно переформовувати всі локальні плани: ручні додавання/видалення ресурсів і коригування кількості на незачеплених локаціях зберігаються. Прийнятні зазначені користувачем варіанти — явний вибір локацій для переформування або автоматичне оновлення тільки зачеплених техкартою. Для розгорнутого dev перевіряється наявний варіант preview та явного вибору конфліктного рядка; незачеплена локація захищена повністю. Вимоги не переписуються під фактичну реалізацію.\n\nДетальніший default для ручного конфлікту на зачепленому ресурсі запит не визначає. Тест явно обирає нове значення A/S; збереження незачеплених B/control обов'язкове за обома дозволеними варіантами. Збереження самого id A не вимагається; незачеплений B має ті самі id, опис, період і output.\n\n## AC і покриття\n\n- AC-01: перерахунок після зміни техкарти не змінює незачеплену B з ручним додаванням, видаленням та кількістю, а також контрольну C; повторний однаковий generate не губить правки. TC-GP-SELECT-API-001 → unaffectedManualChangesSurviveRecalculationAndReplay.\n- AC-02: structural edit створює нову версію техкарти; до reassignment snapshot/локальні плани незмінні, stale snapshot відхиляється400. Реальний replay з новою картою застосовує залежну потребу S20→30 та зберігає нові assignments. TC-GP-SELECT-API-003 → staleSnapshotDoesNotDestroyManualPlans; API-001 та обидва UI.\n- AC-03: UI-перерахунок проходить через реальні вкладки й assignments; preview не змінює локальних планів. Скасування не викликає generate і не оновлює snapshot. TC-GP-SELECT-UI-001 → previewCancellationPreservesAllManualPlans.\n- AC-04: явний вибір нового значення конфліктного A/S27→30 застосовує його без перезапису ручних B/control. TC-GP-SELECT-API-002 → explicitConflictChoiceUpdatesAffectedLocationOnly; UI-002 → explicitUiChoicePreservesOtherLocations.\n- AC-05: читач без global-plan.generate не може обійти право прямим generate; дані незмінні. TC-GP-SELECT-API-004 → readerCannotRegeneratePlans; динамічний користувач, власні локації.\n- AC-06: одночасна правка незачепленої B і перерахунок A зберігають обидві логічні зміни; конкурентний повтор generate не створює дублів і не губить ручні правки. Контрольовані409 допускають один replay лише після GET;500 неприпустимий. TC-GP-SELECT-API-005/006 → concurrentUnrelatedManualEditIsPreserved / concurrentRegenerationReplayIsIdempotent. Клієнтське перекриття доводиться, перекриття транзакцій БД — ні.\n\n## Сценарій і фактичний payload\n\nВласні root/A/B/C. GP: P10 на A, Q5/T6/V7 на B; P потребує S2, S виробляється на A. Перша генерація дає A=P10/S20 і B=Q5/T6/V7. Ручна B стає T99/V7/M4: Q прибрано, T змінено, M додано. C має окремий власний план M8. Structural edit карти P: S2→S3; повторні blocks взяті зі збереженого snapshot, замінено лише карту й залежну assignment S30 відповідно до UI rescale. Без порожніх assignments.\n\nРозгорнутий bundle GlobalPlanWizardPage-B4R5hywV.js підтверджує POST /global-plans/{id}/generate/preview з blocks і POST /generate з blocks,takeGenerated=[{storageId,resourceId}]. Preview: locations/lines, conflict choices. Прочитаний origin/develop відстає від розгорнутого dev. Endpoint preview додано до ApiEndpointDefinition; URL не дублюється в новому API-коді.\n\nПеревірено 2026-11-20 на dev: 8 PASS / 0 FAIL / 0 SKIP, configuration failures 0; cleanup 8 PASS. Framework suite: 145 PASS, включно з RegressionSuiteCompletenessTest. [Фактичний звіт](audits/2026-11-20/gp-selective-20261120-01/report.md). Автотест GlobalPlanSelectiveRegenerationTest, fixture GlobalPlanSelectiveFixture, підтримуваний suite global-plan-selective-regeneration; реєстрація в global-plans/ui/regression. Статус недоступної production TCM відокремлено від результатів ERP.\n\nCleanup лише власних GP/планів/карт/ресурсів/локацій з GET підтвердженням; успішні HTTP записуються до унікального manifest до assert. Масовий sweep вимкнений. Початкова генерація, stale guard, snapshot replay, повтор, права й конкуренція — суміжна регресія. Повна ERP-регресія, історичні періоди, експорти та виробничі замовлення не входять до цього scope.\n",
+    "priority": "HIGH"
+  },
+  "acceptanceCriteria": [
+    {
+      "acKey": "AC-01",
+      "text": "перерахунок після зміни техкарти не змінює незачеплену B з ручним додаванням, видаленням та кількістю, а також контрольну C; повторний однаковий generate не губить правки. TC-GP-SELECT-API-001 → unaffectedManualChangesSurviveRecalculationAndReplay."
+    },
+    {
+      "acKey": "AC-02",
+      "text": "structural edit створює нову версію техкарти; до reassignment snapshot/локальні плани незмінні, stale snapshot відхиляється400. Реальний replay з новою картою застосовує залежну потребу S20→30 та зберігає нові assignments. TC-GP-SELECT-API-003 → staleSnapshotDoesNotDestroyManualPlans; API-001 та обидва UI."
+    },
+    {
+      "acKey": "AC-03",
+      "text": "UI-перерахунок проходить через реальні вкладки й assignments; preview не змінює локальних планів. Скасування не викликає generate і не оновлює snapshot. TC-GP-SELECT-UI-001 → previewCancellationPreservesAllManualPlans."
+    },
+    {
+      "acKey": "AC-04",
+      "text": "явний вибір нового значення конфліктного A/S27→30 застосовує його без перезапису ручних B/control. TC-GP-SELECT-API-002 → explicitConflictChoiceUpdatesAffectedLocationOnly; UI-002 → explicitUiChoicePreservesOtherLocations."
+    },
+    {
+      "acKey": "AC-05",
+      "text": "читач без global-plan.generate не може обійти право прямим generate; дані незмінні. TC-GP-SELECT-API-004 → readerCannotRegeneratePlans; динамічний користувач, власні локації."
+    },
+    {
+      "acKey": "AC-06",
+      "text": "одночасна правка незачепленої B і перерахунок A зберігають обидві логічні зміни; конкурентний повтор generate не створює дублів і не губить ручні правки. Контрольовані409 допускають один replay лише після GET;500 неприпустимий. TC-GP-SELECT-API-005/006 → concurrentUnrelatedManualEditIsPreserved / concurrentRegenerationReplayIsIdempotent. Клієнтське перекриття доводиться, перекриття транзакцій БД — ні."
+    }
+  ],
+  "cases": [
+    {
+      "testId": "TC-GP-SELECT-API-001",
+      "featureId": "REQ-GP-SELECTIVE",
+      "acKey": "AC-01",
+      "title": "Ручні правки незачепленої локації зберігаються після перерахунку й повтору",
+      "description": "GlobalPlanSelectiveRegenerationTest#unaffectedManualChangesSurviveRecalculationAndReplay; docs/audits/2026-11-20/gp-selective-20261120-01/report.md",
+      "expectedResult": "A P10/S30; B T99/V7/M4 без Q, той самий id/опис/період/output; control незмінний; повтор без втрат і дублів.",
+      "preconditions": "ERP dev; ADMIN; власні root/A/B/control, ресурси/карти, GP з persisted assignments; B вручну add/remove/amount. Cleanup лише власних ID з GET.",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "FUNCTIONAL",
+      "apiAutomationIds": [
+        "TC-GP-SELECT-API-001"
+      ],
+      "uiAutomationIds": [],
+      "tags": "global-plan,selective,manual-edits,automated,dev",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Згенерувати GP A/B, змінити B add/remove/amount, оновити карту P S2→3, preview/GET, generate з replay snapshot, повторити generate.",
+          "expectedText": "A P10/S30; B T99/V7/M4 без Q, той самий id/опис/період/output; control незмінний; повтор без втрат і дублів."
+        },
+        {
+          "stepOrder": 2,
+          "actionText": "Cleanup власного GP/планів/карт/ресурсів/локацій; повторні GET.",
+          "expectedText": "GP404; порожні списки планів власних локацій (GET видаленого плану403/404); техкарти неактивні, ресурси й локації active=false."
+        }
+      ]
+    },
+    {
+      "testId": "TC-GP-SELECT-API-002",
+      "featureId": "REQ-GP-SELECTIVE",
+      "acKey": "AC-04",
+      "title": "Явний вибір нового значення зачіпає тільки потрібний ресурс",
+      "description": "GlobalPlanSelectiveRegenerationTest#explicitConflictChoiceUpdatesAffectedLocationOnly; docs/audits/2026-11-20/gp-selective-20261120-01/report.md",
+      "expectedResult": "Явно вибране A/S30 застосоване, незачеплена B і control повністю незмінні.",
+      "preconditions": "ERP dev; ADMIN; власні root/A/B/control, ресурси/карти, GP з persisted assignments; B вручну add/remove/amount. Cleanup лише власних ID з GET.",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "FUNCTIONAL",
+      "apiAutomationIds": [
+        "TC-GP-SELECT-API-002"
+      ],
+      "uiAutomationIds": [],
+      "tags": "global-plan,selective,manual-edits,automated,dev",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "A вручну S27; нова карта потребує S30; preview конфлікту, takeGenerated=[{storageId:A,resourceId:S}], GET.",
+          "expectedText": "Явно вибране A/S30 застосоване, незачеплена B і control повністю незмінні."
+        },
+        {
+          "stepOrder": 2,
+          "actionText": "Cleanup власного GP/планів/карт/ресурсів/локацій; повторні GET.",
+          "expectedText": "GP404; порожні списки планів власних локацій (GET видаленого плану403/404); техкарти неактивні, ресурси й локації active=false."
+        }
+      ]
+    },
+    {
+      "testId": "TC-GP-SELECT-API-003",
+      "featureId": "REQ-GP-SELECTIVE",
+      "acKey": "AC-02",
+      "title": "Старий snapshot відхиляється без переформування локальних планів",
+      "description": "GlobalPlanSelectiveRegenerationTest#staleSnapshotDoesNotDestroyManualPlans; docs/audits/2026-11-20/gp-selective-20261120-01/report.md",
+      "expectedResult": "HTTP400, локальні плани й ручні правки незмінні; persisted snapshot ще посилається на стару карту.",
+      "preconditions": "ERP dev; ADMIN; власні root/A/B/control, ресурси/карти, GP з persisted assignments; B вручну add/remove/amount. Cleanup лише власних ID з GET.",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "FUNCTIONAL",
+      "apiAutomationIds": [
+        "TC-GP-SELECT-API-003"
+      ],
+      "uiAutomationIds": [],
+      "tags": "global-plan,selective,manual-edits,automated,dev",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Після structural version+1 повторити саме збережені старі assignments, без підміни порожніми.",
+          "expectedText": "HTTP400, локальні плани й ручні правки незмінні; persisted snapshot ще посилається на стару карту."
+        },
+        {
+          "stepOrder": 2,
+          "actionText": "Cleanup власного GP/планів/карт/ресурсів/локацій; повторні GET.",
+          "expectedText": "GP404; порожні списки планів власних локацій (GET видаленого плану403/404); техкарти неактивні, ресурси й локації active=false."
+        }
+      ]
+    },
+    {
+      "testId": "TC-GP-SELECT-API-004",
+      "featureId": "REQ-GP-SELECTIVE",
+      "acKey": "AC-05",
+      "title": "Читач без generate не може перерахувати локальні плани",
+      "description": "GlobalPlanSelectiveRegenerationTest#readerCannotRegeneratePlans; docs/audits/2026-11-20/gp-selective-20261120-01/report.md",
+      "expectedResult": "GET200, generate403, локальні плани та ручні правки незмінні; actor прибраний.",
+      "preconditions": "ERP dev; ADMIN; власні root/A/B/control, ресурси/карти, GP з persisted assignments; B вручну add/remove/amount. Cleanup лише власних ID з GET.",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "FUNCTIONAL",
+      "apiAutomationIds": [
+        "TC-GP-SELECT-API-004"
+      ],
+      "uiAutomationIds": [],
+      "tags": "global-plan,selective,manual-edits,automated,dev",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Динамічний actor з global-plan.read: GET GP, прямий generate; повторний GET локальних планів.",
+          "expectedText": "GET200, generate403, локальні плани та ручні правки незмінні; actor прибраний."
+        },
+        {
+          "stepOrder": 2,
+          "actionText": "Cleanup власного GP/планів/карт/ресурсів/локацій; повторні GET.",
+          "expectedText": "GP404; порожні списки планів власних локацій (GET видаленого плану403/404); техкарти неактивні, ресурси й локації active=false."
+        }
+      ]
+    },
+    {
+      "testId": "TC-GP-SELECT-API-005",
+      "featureId": "REQ-GP-SELECTIVE",
+      "acKey": "AC-06",
+      "title": "Паралельна ручна правка B не губиться при перерахунку A",
+      "description": "GlobalPlanSelectiveRegenerationTest#concurrentUnrelatedManualEditIsPreserved; docs/audits/2026-11-20/gp-selective-20261120-01/report.md",
+      "expectedResult": "Обидві логічні зміни збережені: A S30, B T101/V7/M8 без Q з тим самим id, control незмінний.",
+      "preconditions": "ERP dev; ADMIN; власні root/A/B/control, ресурси/карти, GP з persisted assignments; B вручну add/remove/amount. Cleanup лише власних ID з GET.",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "FUNCTIONAL",
+      "apiAutomationIds": [
+        "TC-GP-SELECT-API-005"
+      ],
+      "uiAutomationIds": [],
+      "tags": "global-plan,selective,manual-edits,automated,dev",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Прогріти auth, barrier: generate та PUT B T101/M8; перевірити client overlap, контрольований409 перечитати й повторити лише відхилений запит.",
+          "expectedText": "Обидві логічні зміни збережені: A S30, B T101/V7/M8 без Q з тим самим id, control незмінний."
+        },
+        {
+          "stepOrder": 2,
+          "actionText": "Cleanup власного GP/планів/карт/ресурсів/локацій; повторні GET.",
+          "expectedText": "GP404; порожні списки планів власних локацій (GET видаленого плану403/404); техкарти неактивні, ресурси й локації active=false."
+        }
+      ]
+    },
+    {
+      "testId": "TC-GP-SELECT-API-006",
+      "featureId": "REQ-GP-SELECTIVE",
+      "acKey": "AC-06",
+      "title": "Два одночасні перерахунки не дублюють плани і не скидають B",
+      "description": "GlobalPlanSelectiveRegenerationTest#concurrentRegenerationReplayIsIdempotent; docs/audits/2026-11-20/gp-selective-20261120-01/report.md",
+      "expectedResult": "Фінально одна копія плану на кожній локації, A S30, ручні B/control незмінні, snapshot з новою картою.",
+      "preconditions": "ERP dev; ADMIN; власні root/A/B/control, ресурси/карти, GP з persisted assignments; B вручну add/remove/amount. Cleanup лише власних ID з GET.",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "FUNCTIONAL",
+      "apiAutomationIds": [
+        "TC-GP-SELECT-API-006"
+      ],
+      "uiAutomationIds": [],
+      "tags": "global-plan,selective,manual-edits,automated,dev",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Два generate зі спільного persisted replay через barrier, intervals, контрольований409 після GET повторити один раз.",
+          "expectedText": "Фінально одна копія плану на кожній локації, A S30, ручні B/control незмінні, snapshot з новою картою."
+        },
+        {
+          "stepOrder": 2,
+          "actionText": "Cleanup власного GP/планів/карт/ресурсів/локацій; повторні GET.",
+          "expectedText": "GP404; порожні списки планів власних локацій (GET видаленого плану403/404); техкарти неактивні, ресурси й локації active=false."
+        }
+      ]
+    },
+    {
+      "testId": "TC-GP-SELECT-UI-001",
+      "featureId": "REQ-GP-SELECTIVE",
+      "acKey": "AC-03",
+      "title": "Скасування preview не змінює локальні плани",
+      "description": "GlobalPlanSelectiveRegenerationTest#previewCancellationPreservesAllManualPlans; docs/audits/2026-11-20/gp-selective-20261120-01/report.md",
+      "expectedResult": "Preview видимий, generate POST відсутній; усі локальні плани, ручні правки й persisted snapshot незмінні.",
+      "preconditions": "ERP dev; ADMIN; власні root/A/B/control, ресурси/карти, GP з persisted assignments; B вручну add/remove/amount. Cleanup лише власних ID з GET.",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "UI",
+      "apiAutomationIds": [],
+      "uiAutomationIds": [
+        "TC-GP-SELECT-UI-001"
+      ],
+      "tags": "global-plan,selective,manual-edits,automated,dev",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "API arrange/mutate; UI re-open GP, reassign нову карту, decompose/distribute, preview, cancel.",
+          "expectedText": "Preview видимий, generate POST відсутній; усі локальні плани, ручні правки й persisted snapshot незмінні."
+        },
+        {
+          "stepOrder": 2,
+          "actionText": "Cleanup власного GP/планів/карт/ресурсів/локацій; повторні GET.",
+          "expectedText": "GP404; порожні списки планів власних локацій (GET видаленого плану403/404); техкарти неактивні, ресурси й локації active=false."
+        }
+      ]
+    },
+    {
+      "testId": "TC-GP-SELECT-UI-002",
+      "featureId": "REQ-GP-SELECTIVE",
+      "acKey": "AC-04",
+      "title": "UI вибір Нове для A/S зберігає ручні правки B",
+      "description": "GlobalPlanSelectiveRegenerationTest#explicitUiChoicePreservesOtherLocations; docs/audits/2026-11-20/gp-selective-20261120-01/report.md",
+      "expectedResult": "Фактичний takeGenerated містить один вибір A/S; A S30, B add/remove/amount і control незмінні, snapshot з новою картою.",
+      "preconditions": "ERP dev; ADMIN; власні root/A/B/control, ресурси/карти, GP з persisted assignments; B вручну add/remove/amount. Cleanup лише власних ID з GET.",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "UI",
+      "apiAutomationIds": [],
+      "uiAutomationIds": [
+        "TC-GP-SELECT-UI-002"
+      ],
+      "tags": "global-plan,selective,manual-edits,automated,dev",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Відкрити wizard після structural edit, перепризначити карту, preview конфлікту S27/30, натиснути Нове й підтвердити реальний POST.",
+          "expectedText": "Фактичний takeGenerated містить один вибір A/S; A S30, B add/remove/amount і control незмінні, snapshot з новою картою."
+        },
+        {
+          "stepOrder": 2,
+          "actionText": "Cleanup власного GP/планів/карт/ресурсів/локацій; повторні GET.",
+          "expectedText": "GP404; порожні списки планів власних локацій (GET видаленого плану403/404); техкарти неактивні, ресурси й локації active=false."
+        }
+      ]
+    }
+  ]
+}

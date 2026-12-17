@@ -1,0 +1,149 @@
+{
+  "endpoint": "http://localhost:18100",
+  "importResponse": {
+    "runId": 405,
+    "matched": 11,
+    "created": 11,
+    "updated": 0,
+    "skippedManual": 0,
+    "skippedOutOfScope": 0,
+    "unmatched": [],
+    "outOfScope": []
+  },
+  "run": {
+    "id": 405,
+    "name": "AUTO Несерійне виробництво — залишки / обладнання / без збереження — dev",
+    "status": "COMPLETED",
+    "environment": "dev",
+    "version": null,
+    "assignee": "autotest",
+    "testPlanId": 88,
+    "testPlanName": "AUTO TP REQ-NSP-OUTPUT",
+    "startedAt": "2026-10-31T09:40:02.028476",
+    "completedAt": "2026-10-31T09:40:02.700422",
+    "createdAt": "2026-10-31T09:40:02.028981",
+    "items": [
+      {
+        "id": 22079,
+        "testId": "TC-NSP-OUT-API-001",
+        "title": "Залишки: ресурс, партія, сировина й видалення",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-NSP-OUT-API-001",
+        "executedAt": "2026-10-31T11:36:09"
+      },
+      {
+        "id": 22080,
+        "testId": "TC-NSP-OUT-API-002",
+        "title": "Обладнання: дві одиниці й точні номери",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-NSP-OUT-API-002",
+        "executedAt": "2026-10-31T11:33:15"
+      },
+      {
+        "id": 22081,
+        "testId": "TC-NSP-OUT-API-003",
+        "title": "Без збереження: запис і витрати без ресурсу",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-NSP-OUT-API-003",
+        "executedAt": "2026-10-31T11:34:20"
+      },
+      {
+        "id": 22082,
+        "testId": "TC-NSP-OUT-API-004",
+        "title": "Невалідний результат і перевитрата атомарно відхилені",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-NSP-OUT-API-004",
+        "executedAt": "2026-10-31T11:33:46"
+      },
+      {
+        "id": 22083,
+        "testId": "TC-NSP-OUT-API-005",
+        "title": "Конфліктні одночасні NONE та EQUIPMENT",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-NSP-OUT-API-005",
+        "executedAt": "2026-10-31T11:32:43"
+      },
+      {
+        "id": 22084,
+        "testId": "TC-NSP-OUT-API-006",
+        "title": "Сумісні одночасні виробництва обладнання",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-NSP-OUT-API-006",
+        "executedAt": "2026-10-31T11:31:47"
+      },
+      {
+        "id": 22085,
+        "testId": "TC-NSP-OUT-API-007",
+        "title": "Підміна storageId не обходить права",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-NSP-OUT-API-007",
+        "executedAt": "2026-10-31T11:34:47"
+      },
+      {
+        "id": 22086,
+        "testId": "TC-NSP-OUT-UI-001",
+        "title": "Три взаємовиключні радіоопції",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-NSP-OUT-UI-001",
+        "executedAt": "2026-10-31T11:37:50"
+      },
+      {
+        "id": 22087,
+        "testId": "TC-NSP-OUT-UI-002",
+        "title": "Збереження в залишки через справжню форму",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-NSP-OUT-UI-002",
+        "executedAt": "2026-10-31T11:38:16"
+      },
+      {
+        "id": 22088,
+        "testId": "TC-NSP-OUT-UI-003",
+        "title": "Збереження в обладнання через справжню форму",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-NSP-OUT-UI-003",
+        "executedAt": "2026-10-31T11:36:42"
+      },
+      {
+        "id": 22089,
+        "testId": "TC-NSP-OUT-UI-004",
+        "title": "Не зберігати в залишки через справжню форму",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-NSP-OUT-UI-004",
+        "executedAt": "2026-10-31T11:37:21"
+      }
+    ]
+  }
+}

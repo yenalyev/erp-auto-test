@@ -1,0 +1,235 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testng-results ignored="0" total="11" passed="11" failed="0" skipped="0">
+  <reporter-output>
+  </reporter-output>
+  <suite started-at="2026-10-31T11:31:46 EET" name="Non-series output destinations" finished-at="2026-10-31T11:38:54 EET" duration-ms="427511">
+    <groups>
+    </groups>
+    <test started-at="2026-10-31T11:31:46 EET" name="Output API and UI" finished-at="2026-10-31T11:38:54 EET" duration-ms="427511">
+      <class name="com.erp.tests.functional.non_series_production.NonSeriesOutputApiTest">
+        <test-method is-config="true" signature="globalSetup()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesOutputApiTest@59a2388e]" started-at="2026-10-31T11:31:32 EET" name="globalSetup" finished-at="2026-10-31T11:31:46 EET" duration-ms="13824" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- globalSetup -->
+        <test-method is-config="true" signature="baseTestClassSetup()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesOutputApiTest@59a2388e]" started-at="2026-10-31T11:31:46 EET" name="baseTestClassSetup" finished-at="2026-10-31T11:31:46 EET" duration-ms="7" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- baseTestClassSetup -->
+        <test-method is-config="true" signature="setupFunctionalContext()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesOutputApiTest@59a2388e]" started-at="2026-10-31T11:31:46 EET" name="setupFunctionalContext" finished-at="2026-10-31T11:31:46 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- setupFunctionalContext -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesOutputApiTest@59a2388e]" started-at="2026-10-31T11:31:46 EET" name="testSetup" finished-at="2026-10-31T11:31:46 EET" duration-ms="4" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="compatibleOutputs()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesOutputApiTest@59a2388e]" started-at="2026-10-31T11:31:47 EET" name="compatibleOutputs" finished-at="2026-10-31T11:32:27 EET" duration-ms="39917" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- compatibleOutputs -->
+        <test-method is-config="true" signature="cleanupOutputs()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesOutputApiTest@59a2388e]" started-at="2026-10-31T11:32:27 EET" name="cleanupOutputs" finished-at="2026-10-31T11:32:43 EET" duration-ms="15873" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupOutputs -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesOutputApiTest@59a2388e]" started-at="2026-10-31T11:32:43 EET" name="testTeardown" finished-at="2026-10-31T11:32:43 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesOutputApiTest@59a2388e]" started-at="2026-10-31T11:32:43 EET" name="testSetup" finished-at="2026-10-31T11:32:43 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="conflictingOutputs()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesOutputApiTest@59a2388e]" started-at="2026-10-31T11:32:43 EET" name="conflictingOutputs" finished-at="2026-10-31T11:33:01 EET" duration-ms="17880" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- conflictingOutputs -->
+        <test-method is-config="true" signature="cleanupOutputs()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesOutputApiTest@59a2388e]" started-at="2026-10-31T11:33:01 EET" name="cleanupOutputs" finished-at="2026-10-31T11:33:15 EET" duration-ms="14362" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupOutputs -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesOutputApiTest@59a2388e]" started-at="2026-10-31T11:33:15 EET" name="testTeardown" finished-at="2026-10-31T11:33:15 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesOutputApiTest@59a2388e]" started-at="2026-10-31T11:33:15 EET" name="testSetup" finished-at="2026-10-31T11:33:15 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="equipmentOutput()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesOutputApiTest@59a2388e]" started-at="2026-10-31T11:33:15 EET" name="equipmentOutput" finished-at="2026-10-31T11:33:31 EET" duration-ms="16382" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- equipmentOutput -->
+        <test-method is-config="true" signature="cleanupOutputs()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesOutputApiTest@59a2388e]" started-at="2026-10-31T11:33:31 EET" name="cleanupOutputs" finished-at="2026-10-31T11:33:46 EET" duration-ms="14577" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupOutputs -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesOutputApiTest@59a2388e]" started-at="2026-10-31T11:33:46 EET" name="testTeardown" finished-at="2026-10-31T11:33:46 EET" duration-ms="3" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesOutputApiTest@59a2388e]" started-at="2026-10-31T11:33:46 EET" name="testSetup" finished-at="2026-10-31T11:33:46 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="invalidOutputIsAtomic()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesOutputApiTest@59a2388e]" started-at="2026-10-31T11:33:46 EET" name="invalidOutputIsAtomic" finished-at="2026-10-31T11:34:08 EET" duration-ms="22454" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- invalidOutputIsAtomic -->
+        <test-method is-config="true" signature="cleanupOutputs()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesOutputApiTest@59a2388e]" started-at="2026-10-31T11:34:08 EET" name="cleanupOutputs" finished-at="2026-10-31T11:34:20 EET" duration-ms="11806" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupOutputs -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesOutputApiTest@59a2388e]" started-at="2026-10-31T11:34:20 EET" name="testTeardown" finished-at="2026-10-31T11:34:20 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesOutputApiTest@59a2388e]" started-at="2026-10-31T11:34:20 EET" name="testSetup" finished-at="2026-10-31T11:34:20 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="noneOutput()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesOutputApiTest@59a2388e]" started-at="2026-10-31T11:34:20 EET" name="noneOutput" finished-at="2026-10-31T11:34:35 EET" duration-ms="14425" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- noneOutput -->
+        <test-method is-config="true" signature="cleanupOutputs()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesOutputApiTest@59a2388e]" started-at="2026-10-31T11:34:35 EET" name="cleanupOutputs" finished-at="2026-10-31T11:34:47 EET" duration-ms="12470" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupOutputs -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesOutputApiTest@59a2388e]" started-at="2026-10-31T11:34:47 EET" name="testTeardown" finished-at="2026-10-31T11:34:47 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesOutputApiTest@59a2388e]" started-at="2026-10-31T11:34:47 EET" name="testSetup" finished-at="2026-10-31T11:34:47 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="outputScope()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesOutputApiTest@59a2388e]" started-at="2026-10-31T11:34:47 EET" name="outputScope" finished-at="2026-10-31T11:35:31 EET" duration-ms="44236" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- outputScope -->
+        <test-method is-config="true" signature="cleanupOutputs()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesOutputApiTest@59a2388e]" started-at="2026-10-31T11:35:31 EET" name="cleanupOutputs" finished-at="2026-10-31T11:36:09 EET" duration-ms="37166" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupOutputs -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesOutputApiTest@59a2388e]" started-at="2026-10-31T11:36:09 EET" name="testTeardown" finished-at="2026-10-31T11:36:09 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesOutputApiTest@59a2388e]" started-at="2026-10-31T11:36:09 EET" name="testSetup" finished-at="2026-10-31T11:36:09 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="stockOutput()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesOutputApiTest@59a2388e]" started-at="2026-10-31T11:36:09 EET" name="stockOutput" finished-at="2026-10-31T11:36:24 EET" duration-ms="15348" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- stockOutput -->
+        <test-method is-config="true" signature="cleanupOutputs()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesOutputApiTest@59a2388e]" started-at="2026-10-31T11:36:24 EET" name="cleanupOutputs" finished-at="2026-10-31T11:36:42 EET" duration-ms="17887" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupOutputs -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesOutputApiTest@59a2388e]" started-at="2026-10-31T11:36:42 EET" name="testTeardown" finished-at="2026-10-31T11:36:42 EET" duration-ms="3" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="classTeardown()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesOutputApiTest@59a2388e]" started-at="2026-10-31T11:36:42 EET" name="classTeardown" finished-at="2026-10-31T11:36:42 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- classTeardown -->
+        <test-method is-config="true" signature="globalTeardown()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesOutputApiTest@59a2388e]" started-at="2026-10-31T11:38:54 EET" name="globalTeardown" finished-at="2026-10-31T11:38:54 EET" duration-ms="530" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- globalTeardown -->
+      </class> <!-- com.erp.tests.functional.non_series_production.NonSeriesOutputApiTest -->
+      <class name="com.erp.tests.ui.NonSeriesOutputUiTest">
+        <test-method is-config="true" signature="baseTestClassSetup()[pri:0, instance:com.erp.tests.ui.NonSeriesOutputUiTest@3592c1c4]" started-at="2026-10-31T11:36:42 EET" name="baseTestClassSetup" finished-at="2026-10-31T11:36:42 EET" duration-ms="45" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- baseTestClassSetup -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.NonSeriesOutputUiTest@3592c1c4]" started-at="2026-10-31T11:36:42 EET" name="testSetup" finished-at="2026-10-31T11:36:42 EET" duration-ms="383" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="equipmentThroughUi()[pri:0, instance:com.erp.tests.ui.NonSeriesOutputUiTest@3592c1c4]" started-at="2026-10-31T11:36:42 EET" name="equipmentThroughUi" finished-at="2026-10-31T11:37:07 EET" duration-ms="24564" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- equipmentThroughUi -->
+        <test-method is-config="true" signature="cleanupOutputs()[pri:0, instance:com.erp.tests.ui.NonSeriesOutputUiTest@3592c1c4]" started-at="2026-10-31T11:37:07 EET" name="cleanupOutputs" finished-at="2026-10-31T11:37:21 EET" duration-ms="13720" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupOutputs -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.NonSeriesOutputUiTest@3592c1c4]" started-at="2026-10-31T11:37:21 EET" name="uiTestTeardown" finished-at="2026-10-31T11:37:21 EET" duration-ms="17" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.NonSeriesOutputUiTest@3592c1c4]" started-at="2026-10-31T11:37:21 EET" name="testTeardown" finished-at="2026-10-31T11:37:21 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.NonSeriesOutputUiTest@3592c1c4]" started-at="2026-10-31T11:37:21 EET" name="testSetup" finished-at="2026-10-31T11:37:21 EET" duration-ms="287" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="noneThroughUi()[pri:0, instance:com.erp.tests.ui.NonSeriesOutputUiTest@3592c1c4]" started-at="2026-10-31T11:37:21 EET" name="noneThroughUi" finished-at="2026-10-31T11:37:37 EET" duration-ms="15447" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- noneThroughUi -->
+        <test-method is-config="true" signature="cleanupOutputs()[pri:0, instance:com.erp.tests.ui.NonSeriesOutputUiTest@3592c1c4]" started-at="2026-10-31T11:37:37 EET" name="cleanupOutputs" finished-at="2026-10-31T11:37:50 EET" duration-ms="13081" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupOutputs -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.NonSeriesOutputUiTest@3592c1c4]" started-at="2026-10-31T11:37:50 EET" name="uiTestTeardown" finished-at="2026-10-31T11:37:50 EET" duration-ms="11" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.NonSeriesOutputUiTest@3592c1c4]" started-at="2026-10-31T11:37:50 EET" name="testTeardown" finished-at="2026-10-31T11:37:50 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.NonSeriesOutputUiTest@3592c1c4]" started-at="2026-10-31T11:37:50 EET" name="testSetup" finished-at="2026-10-31T11:37:50 EET" duration-ms="313" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="radioOptionsAreExclusive()[pri:0, instance:com.erp.tests.ui.NonSeriesOutputUiTest@3592c1c4]" started-at="2026-10-31T11:37:50 EET" name="radioOptionsAreExclusive" finished-at="2026-10-31T11:38:01 EET" duration-ms="11253" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- radioOptionsAreExclusive -->
+        <test-method is-config="true" signature="cleanupOutputs()[pri:0, instance:com.erp.tests.ui.NonSeriesOutputUiTest@3592c1c4]" started-at="2026-10-31T11:38:02 EET" name="cleanupOutputs" finished-at="2026-10-31T11:38:15 EET" duration-ms="13717" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupOutputs -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.NonSeriesOutputUiTest@3592c1c4]" started-at="2026-10-31T11:38:15 EET" name="uiTestTeardown" finished-at="2026-10-31T11:38:15 EET" duration-ms="9" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.NonSeriesOutputUiTest@3592c1c4]" started-at="2026-10-31T11:38:15 EET" name="testTeardown" finished-at="2026-10-31T11:38:15 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.NonSeriesOutputUiTest@3592c1c4]" started-at="2026-10-31T11:38:15 EET" name="testSetup" finished-at="2026-10-31T11:38:16 EET" duration-ms="250" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="stockThroughUi()[pri:0, instance:com.erp.tests.ui.NonSeriesOutputUiTest@3592c1c4]" started-at="2026-10-31T11:38:16 EET" name="stockThroughUi" finished-at="2026-10-31T11:38:35 EET" duration-ms="18989" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- stockThroughUi -->
+        <test-method is-config="true" signature="cleanupOutputs()[pri:0, instance:com.erp.tests.ui.NonSeriesOutputUiTest@3592c1c4]" started-at="2026-10-31T11:38:35 EET" name="cleanupOutputs" finished-at="2026-10-31T11:38:54 EET" duration-ms="18768" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupOutputs -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.NonSeriesOutputUiTest@3592c1c4]" started-at="2026-10-31T11:38:54 EET" name="uiTestTeardown" finished-at="2026-10-31T11:38:54 EET" duration-ms="18" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.NonSeriesOutputUiTest@3592c1c4]" started-at="2026-10-31T11:38:54 EET" name="testTeardown" finished-at="2026-10-31T11:38:54 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="classTeardown()[pri:0, instance:com.erp.tests.ui.NonSeriesOutputUiTest@3592c1c4]" started-at="2026-10-31T11:38:54 EET" name="classTeardown" finished-at="2026-10-31T11:38:54 EET" duration-ms="69" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- classTeardown -->
+      </class> <!-- com.erp.tests.ui.NonSeriesOutputUiTest -->
+    </test> <!-- Output API and UI -->
+  </suite> <!-- Non-series output destinations -->
+</testng-results>

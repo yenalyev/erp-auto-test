@@ -1,0 +1,140 @@
+{
+  "environment": "dev",
+  "source": "target/tech-map-pdf-popup-dev-20261016130756/surefire-reports/testng-results.xml",
+  "configurationFailures": 0,
+  "framework": {
+    "total": 90,
+    "passed": 90,
+    "failed": 0,
+    "skipped": 0
+  },
+  "results": [
+    {
+      "testCaseId": "TC-TM-PDF-UI-003",
+      "method": "listAttachmentsPopupDownloadsOnlySelectedMapFiles",
+      "status": "PASS",
+      "durationMs": 26110,
+      "executedAt": "2026-10-16T16:09:16",
+      "errorMessage": null,
+      "screenshot": "docs/audits/2026-10-16/tech-map-pdf-popup-dev-20261016130756-evidence/TC-TM-PDF-UI-003.png"
+    },
+    {
+      "testCaseId": "TC-TM-PDF-UI-004",
+      "method": "listWithoutAttachmentsHasNoPopupButton",
+      "status": "PASS",
+      "durationMs": 6267,
+      "executedAt": "2026-10-16T16:09:45",
+      "errorMessage": null,
+      "screenshot": "docs/audits/2026-10-16/tech-map-pdf-popup-dev-20261016130756-evidence/TC-TM-PDF-UI-004.png"
+    }
+  ],
+  "remoteRunId": "tech-map-pdf-popup-dev-20261016130756",
+  "import": {
+    "runId": 118,
+    "matched": 2,
+    "created": 2,
+    "updated": 0,
+    "skippedManual": 0,
+    "skippedOutOfScope": 0,
+    "unmatched": [],
+    "outOfScope": []
+  },
+  "verifiedRun": {
+    "id": 118,
+    "name": "AUTO Попап вкладень у колонці Дії — 2026-10-16",
+    "status": "COMPLETED",
+    "environment": "dev",
+    "version": null,
+    "assignee": "autotest",
+    "testPlanId": 22,
+    "testPlanName": "AUTO TP REQ-MFG-PDF",
+    "startedAt": "2026-10-16T13:10:15.40131",
+    "completedAt": "2026-10-16T13:10:15.546978",
+    "createdAt": "2026-10-16T13:10:15.401652",
+    "items": [
+      {
+        "id": 18740,
+        "testId": "TC-TM-PDF-UI-003",
+        "title": "Попап вкладень із колонки Дії та скачування PDF",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-TM-PDF-UI-003",
+        "executedAt": "2026-10-16T16:09:16"
+      },
+      {
+        "id": 18741,
+        "testId": "TC-TM-PDF-UI-004",
+        "title": "Без вкладень немає кнопки відкриття попапа",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-TM-PDF-UI-004",
+        "executedAt": "2026-10-16T16:09:45"
+      }
+    ]
+  },
+  "documentationVerified": true,
+  "acceptanceCriterion": {
+    "id": 750,
+    "acId": "AC-06",
+    "text": "Кнопка Вкладення в колонці Дії відкриває попап з активними документами тільки вибраної карти без переходу зі списку; кожний документ скачується. Без активних вкладень кнопка відсутня.",
+    "featureDbId": 157,
+    "featureId": "REQ-MFG-PDF",
+    "featureTitle": "Завантаження PDF у техкарти",
+    "testIds": [
+      "TC-TM-PDF-UI-003",
+      "TC-TM-PDF-UI-004"
+    ]
+  },
+  "verifiedCases": [
+    {
+      "id": 1884,
+      "testId": "TC-TM-PDF-UI-003",
+      "title": "Попап вкладень із колонки Дії та скачування PDF",
+      "executionStatus": "PASS",
+      "uiAutomationIds": [
+        "TC-TM-PDF-UI-003"
+      ],
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Створити карту з двома PDF і сусідню карту з іншим PDF. У списку натиснути Вкладення в колонці Дії, скачати обидва документи, закрити попап. Відкрити вкладення сусідньої карти.",
+          "expectedText": "Попап має назву вибраної карти та тільки її активні документи. Обидва PDF скачуються з точними байтами; URL списку не змінений. Після перемикання на іншу карту в попапі лише її документ."
+        },
+        {
+          "stepOrder": 2,
+          "actionText": "Прибрати тільки створені тестом вкладення, карти й призначення користувачів.",
+          "expectedText": "Інші карти, документи та постійні користувачі не змінені."
+        }
+      ]
+    },
+    {
+      "id": 1885,
+      "testId": "TC-TM-PDF-UI-004",
+      "title": "Без вкладень немає кнопки відкриття попапа",
+      "executionStatus": "PASS",
+      "uiAutomationIds": [
+        "TC-TM-PDF-UI-004"
+      ],
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Відкрити список з новою картою без вкладень; перевірити її рядок і колонку Дії.",
+          "expectedText": "Рядок видимий, кнопка Вкладення відсутня, попап не відкритий; кнопка перегляду версій доступна."
+        },
+        {
+          "stepOrder": 2,
+          "actionText": "Прибрати тільки створені тестом вкладення, карти й призначення користувачів.",
+          "expectedText": "Інші карти, документи та постійні користувачі не змінені."
+        }
+      ]
+    }
+  ],
+  "previousCaseTitles": [
+    "PDF-лінк під назвою у списку техкарт",
+    "Без PDF немає download-лінка у списку"
+  ]
+}

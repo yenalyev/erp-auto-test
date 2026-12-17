@@ -1,0 +1,61 @@
+{
+  "documentationVerified": true,
+  "acceptanceCriteriaVerified": 2,
+  "automatedCasesVerified": 6,
+  "runsVerifiedPerTcm": 12,
+  "actualErpExecutions": 20,
+  "latestUniqueCaseCounts": {
+    "PASS": 3,
+    "FAIL": 6,
+    "SKIP": 0
+  },
+  "framework": {
+    "PASS": 145,
+    "FAIL": 0,
+    "SKIP": 0
+  },
+  "configurationFailures": 0,
+  "cleanup": {
+    "environment": "dev",
+    "ownedResourceIds": [
+      6852,
+      6853,
+      6854,
+      6855,
+      6856,
+      6857,
+      6858,
+      6859,
+      6860,
+      6861,
+      6862,
+      6863,
+      6864,
+      6865,
+      6866,
+      6867,
+      6868,
+      6869,
+      6870,
+      6871,
+      6872,
+      6873,
+      6874,
+      6875,
+      6876,
+      6877,
+      6878,
+      6879
+    ],
+    "ownedAliasMarkers": [
+      "fmap-2edd2d4a",
+      "fmap-3a78b52b"
+    ],
+    "allOwnedResourcesInactive": true,
+    "remainingOwnedAliases": 0,
+    "readOnly": true
+  },
+  "agentStatus": "complete_with_defects",
+  "productStatus": "not_accepted",
+  "unexecutedSteps": "Multiple categories, clear, cancellation readback and keyboard editing blocked by FCAT-03 during create flow"
+}

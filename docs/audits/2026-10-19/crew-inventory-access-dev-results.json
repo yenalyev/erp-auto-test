@@ -1,0 +1,216 @@
+{
+  "environment": "dev",
+  "timezone": "Europe/Kiev",
+  "sourceFile": "src/test/java/com/erp/tests/ui/CrewInventoryAccessUiTest.java",
+  "sourceSha256": "22DE7673E6C9A5441219723D0B6EDC8EAD718540C331BFC9E6A3707A8E9F845D",
+  "artifacts": "target/crew-inventory-access-verified",
+  "execution": "Isolated Java/TestNG runtime, because concurrent Maven builds overwrite shared target classes.",
+  "frameworkVerification": "RegressionSuiteCompletenessTest: PASS",
+  "remoteRunId": "crew-inventory-access-dev-20261019-173124",
+  "configurationFailures": [],
+  "counts": {
+    "total": 6,
+    "passed": 3,
+    "failed": 3,
+    "skipped": 0
+  },
+  "results": [
+    {
+      "testCaseId": "TC-CREW-INV-ACCESS-001",
+      "status": "FAIL",
+      "durationMs": 47329,
+      "executedAt": "2026-10-19T17:34:47",
+      "errorMessage": "[Authorized inventory deep link must not redirect to an unrelated page] \r\nExpecting actual:\r\n  \"https://dev.cukerochka.sbs/\"\r\nto contain:\r\n  \"/inventory\" ",
+      "method": "com.erp.tests.ui.CrewInventoryAccessUiTest.flyPointWithDirectCombinedRoles",
+      "apiPermissionConfirmed": true,
+      "parameters": [
+        {
+          "name": "targetStorageId",
+          "value": "4398"
+        },
+        {
+          "name": "actor",
+          "value": "autotest-crew-inventory-operator-d56968ad0269"
+        },
+        {
+          "name": "scope",
+          "value": "LOCATION"
+        },
+        {
+          "name": "grantLocationId",
+          "value": "4398"
+        }
+      ],
+      "screenshotFiles": [
+        "fc2f6880-c257-4659-b95c-b8c019347145-attachment.png"
+      ],
+      "allureResultFile": "05c29efc-ef7c-4afb-9fe5-9a02e04e9f63-result.json",
+      "startEpochMs": 1792420487459
+    },
+    {
+      "testCaseId": "TC-CREW-INV-ACCESS-002",
+      "status": "FAIL",
+      "durationMs": 32237,
+      "executedAt": "2026-10-19T17:32:14",
+      "errorMessage": "[Authorized inventory deep link must not redirect to an unrelated page] \r\nExpecting actual:\r\n  \"https://dev.cukerochka.sbs/analytics/production\"\r\nto contain:\r\n  \"/inventory\" ",
+      "method": "com.erp.tests.ui.CrewInventoryAccessUiTest.crewWithDirectCombinedRoles",
+      "apiPermissionConfirmed": true,
+      "parameters": [
+        {
+          "name": "targetStorageId",
+          "value": "4382"
+        },
+        {
+          "name": "actor",
+          "value": "autotest-crew-inventory-operator-aa611f1c2d09"
+        },
+        {
+          "name": "scope",
+          "value": "LOCATION"
+        },
+        {
+          "name": "grantLocationId",
+          "value": "4382"
+        }
+      ],
+      "screenshotFiles": [
+        "e7241af2-f3a1-42f2-b80e-92c2a2dff814-attachment.png"
+      ],
+      "allureResultFile": "baa94f68-1d45-44af-9d1b-fbe3bfbae9db-result.json",
+      "startEpochMs": 1792420334161
+    },
+    {
+      "testCaseId": "TC-CREW-INV-ACCESS-003",
+      "status": "PASS",
+      "durationMs": 47105,
+      "executedAt": "2026-10-19T17:35:47",
+      "errorMessage": null,
+      "method": "com.erp.tests.ui.CrewInventoryAccessUiTest.flyPointWithInheritedCombinedRoles",
+      "apiPermissionConfirmed": true,
+      "parameters": [
+        {
+          "name": "targetStorageId",
+          "value": "4402"
+        },
+        {
+          "name": "actor",
+          "value": "autotest-crew-inventory-operator-850beb72ff43"
+        },
+        {
+          "name": "scope",
+          "value": "SUBTREE"
+        },
+        {
+          "name": "grantLocationId",
+          "value": "4400"
+        }
+      ],
+      "screenshotFiles": [
+        "5b98ef04-ddee-460a-9dd0-463686bbbb21-attachment.png",
+        "00e939fe-f9ae-4ee7-b700-d093c7a15768-attachment.png",
+        "387b1ce7-f446-42d4-a20b-d061bc69a03e-attachment.png"
+      ],
+      "allureResultFile": "51033eb2-89ef-4c21-bffc-431a57d3fc16-result.json",
+      "startEpochMs": 1792420547550
+    },
+    {
+      "testCaseId": "TC-CREW-INV-ACCESS-004",
+      "status": "PASS",
+      "durationMs": 51514,
+      "executedAt": "2026-10-19T17:33:01",
+      "errorMessage": null,
+      "method": "com.erp.tests.ui.CrewInventoryAccessUiTest.crewWithInheritedCombinedRoles",
+      "apiPermissionConfirmed": true,
+      "parameters": [
+        {
+          "name": "targetStorageId",
+          "value": "4391"
+        },
+        {
+          "name": "actor",
+          "value": "autotest-crew-inventory-operator-08b05fb63fa4"
+        },
+        {
+          "name": "scope",
+          "value": "SUBTREE"
+        },
+        {
+          "name": "grantLocationId",
+          "value": "4389"
+        }
+      ],
+      "screenshotFiles": [
+        "fe253f78-e0cf-4968-8287-d56acf428a3c-attachment.png",
+        "92db2298-31ce-4456-be9a-cca71bc6215d-attachment.png",
+        "62738e49-eb69-4cd4-bbf6-4d5e3bb01057-attachment.png"
+      ],
+      "allureResultFile": "e5e599aa-424f-47fd-bee3-54e5268d4846-result.json",
+      "startEpochMs": 1792420381124
+    },
+    {
+      "testCaseId": "TC-CREW-INV-ACCESS-005",
+      "status": "FAIL",
+      "durationMs": 27581,
+      "executedAt": "2026-10-19T17:34:05",
+      "errorMessage": "[Load error is an access denial, not an infrastructure error] \r\nExpecting ArrayList:\r\n  []\r\nto contain:\r\n  [403]\r\nbut could not find the following element(s):\r\n  [403]\r\n",
+      "method": "com.erp.tests.ui.CrewInventoryAccessUiTest.flyPointDeniedWhenBothRolesExcludeDescendants",
+      "apiPermissionConfirmed": false,
+      "parameters": [
+        {
+          "name": "targetStorageId",
+          "value": "4395"
+        },
+        {
+          "name": "actor",
+          "value": "autotest-crew-inventory-operator-9bbabb153878"
+        },
+        {
+          "name": "scope",
+          "value": "LOCATION"
+        },
+        {
+          "name": "grantLocationId",
+          "value": "4393"
+        }
+      ],
+      "screenshotFiles": [
+        "88398bc1-9d20-433c-8166-b2c04db107b2-attachment.png"
+      ],
+      "allureResultFile": "31ecc462-0954-4f72-93dc-0702dfde01a5-result.json",
+      "startEpochMs": 1792420445153
+    },
+    {
+      "testCaseId": "TC-CREW-INV-ACCESS-006",
+      "status": "PASS",
+      "durationMs": 36121,
+      "executedAt": "2026-10-19T17:31:24",
+      "errorMessage": null,
+      "method": "com.erp.tests.ui.CrewInventoryAccessUiTest.crewDeniedWhenBothRolesExcludeDescendants",
+      "apiPermissionConfirmed": false,
+      "parameters": [
+        {
+          "name": "targetStorageId",
+          "value": "4377"
+        },
+        {
+          "name": "actor",
+          "value": "autotest-crew-inventory-operator-95ebf95471bb"
+        },
+        {
+          "name": "scope",
+          "value": "LOCATION"
+        },
+        {
+          "name": "grantLocationId",
+          "value": "4375"
+        }
+      ],
+      "screenshotFiles": [
+        "e47e52da-7c87-44d0-846d-3e7ed7ea2e80-attachment.png",
+        "bf7a6370-2628-4cd5-b545-0c003bc10b2d-attachment.png"
+      ],
+      "allureResultFile": "f2c0f90d-1cac-4507-9dcd-01341412449b-result.json",
+      "startEpochMs": 1792420284509
+    }
+  ]
+}

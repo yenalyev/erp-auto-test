@@ -1,0 +1,365 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testng-results ignored="0" total="16" passed="16" failed="0" skipped="0">
+  <reporter-output>
+  </reporter-output>
+  <suite started-at="2026-12-08T17:53:09 EET" name="Equipment terminology" finished-at="2026-12-08T17:55:11 EET" duration-ms="122204">
+    <groups>
+    </groups>
+    <test started-at="2026-12-08T17:53:09 EET" name="Property terminology UI" finished-at="2026-12-08T17:55:11 EET" duration-ms="122204">
+      <class name="com.erp.tests.ui.EquipmentKindHintUiTest">
+        <test-method is-config="true" signature="baseTestClassSetup()[pri:0, instance:com.erp.tests.ui.EquipmentKindHintUiTest@5c059a68]" started-at="2026-12-08T17:54:27 EET" name="baseTestClassSetup" finished-at="2026-12-08T17:54:27 EET" duration-ms="10" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- baseTestClassSetup -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.EquipmentKindHintUiTest@5c059a68]" started-at="2026-12-08T17:54:27 EET" name="testSetup" finished-at="2026-12-08T17:54:27 EET" duration-ms="178" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="adminCanReadExamplesAndContact()[pri:0, instance:com.erp.tests.ui.EquipmentKindHintUiTest@5c059a68]" started-at="2026-12-08T17:54:27 EET" name="adminCanReadExamplesAndContact" finished-at="2026-12-08T17:54:34 EET" duration-ms="6664" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- adminCanReadExamplesAndContact -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.EquipmentKindHintUiTest@5c059a68]" started-at="2026-12-08T17:54:36 EET" name="uiTestTeardown" finished-at="2026-12-08T17:54:36 EET" duration-ms="7" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.EquipmentKindHintUiTest@5c059a68]" started-at="2026-12-08T17:54:36 EET" name="testTeardown" finished-at="2026-12-08T17:54:36 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.EquipmentKindHintUiTest@5c059a68]" started-at="2026-12-08T17:54:36 EET" name="testSetup" finished-at="2026-12-08T17:54:36 EET" duration-ms="112" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="batchItemsHaveIndependentAdvice()[pri:0, instance:com.erp.tests.ui.EquipmentKindHintUiTest@5c059a68]" started-at="2026-12-08T17:54:36 EET" name="batchItemsHaveIndependentAdvice" finished-at="2026-12-08T17:54:48 EET" duration-ms="12378" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- batchItemsHaveIndependentAdvice -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.EquipmentKindHintUiTest@5c059a68]" started-at="2026-12-08T17:54:50 EET" name="uiTestTeardown" finished-at="2026-12-08T17:54:50 EET" duration-ms="5" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.EquipmentKindHintUiTest@5c059a68]" started-at="2026-12-08T17:54:50 EET" name="testTeardown" finished-at="2026-12-08T17:54:50 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.EquipmentKindHintUiTest@5c059a68]" started-at="2026-12-08T17:54:50 EET" name="testSetup" finished-at="2026-12-08T17:54:50 EET" duration-ms="109" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="cancellationDoesNotCreateEquipmentAndReopenRestoresAdvice()[pri:0, instance:com.erp.tests.ui.EquipmentKindHintUiTest@5c059a68]" started-at="2026-12-08T17:54:50 EET" name="cancellationDoesNotCreateEquipmentAndReopenRestoresAdvice" finished-at="2026-12-08T17:54:53 EET" duration-ms="2757" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cancellationDoesNotCreateEquipmentAndReopenRestoresAdvice -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.EquipmentKindHintUiTest@5c059a68]" started-at="2026-12-08T17:54:54 EET" name="uiTestTeardown" finished-at="2026-12-08T17:54:54 EET" duration-ms="6" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.EquipmentKindHintUiTest@5c059a68]" started-at="2026-12-08T17:54:54 EET" name="testTeardown" finished-at="2026-12-08T17:54:54 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.EquipmentKindHintUiTest@5c059a68]" started-at="2026-12-08T17:54:54 EET" name="testSetup" finished-at="2026-12-08T17:54:54 EET" duration-ms="100" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="expandedAdviceIsReadableAtDesktopAndNarrowViewport()[pri:0, instance:com.erp.tests.ui.EquipmentKindHintUiTest@5c059a68]" started-at="2026-12-08T17:54:54 EET" name="expandedAdviceIsReadableAtDesktopAndNarrowViewport" finished-at="2026-12-08T17:54:56 EET" duration-ms="2067" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- expandedAdviceIsReadableAtDesktopAndNarrowViewport -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.EquipmentKindHintUiTest@5c059a68]" started-at="2026-12-08T17:54:56 EET" name="uiTestTeardown" finished-at="2026-12-08T17:54:56 EET" duration-ms="5" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.EquipmentKindHintUiTest@5c059a68]" started-at="2026-12-08T17:54:56 EET" name="testTeardown" finished-at="2026-12-08T17:54:56 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.EquipmentKindHintUiTest@5c059a68]" started-at="2026-12-08T17:54:56 EET" name="testSetup" finished-at="2026-12-08T17:54:56 EET" duration-ms="108" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="keyboardActivatesBothAdviceControls()[pri:0, instance:com.erp.tests.ui.EquipmentKindHintUiTest@5c059a68]" started-at="2026-12-08T17:54:56 EET" name="keyboardActivatesBothAdviceControls" finished-at="2026-12-08T17:54:58 EET" duration-ms="1450" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- keyboardActivatesBothAdviceControls -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.EquipmentKindHintUiTest@5c059a68]" started-at="2026-12-08T17:54:59 EET" name="uiTestTeardown" finished-at="2026-12-08T17:54:59 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.EquipmentKindHintUiTest@5c059a68]" started-at="2026-12-08T17:54:59 EET" name="testTeardown" finished-at="2026-12-08T17:54:59 EET" duration-ms="16" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.EquipmentKindHintUiTest@5c059a68]" started-at="2026-12-08T17:54:59 EET" name="testSetup" finished-at="2026-12-08T17:54:59 EET" duration-ms="81" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="ownerReadsApprovedClassificationText()[pri:0, instance:com.erp.tests.ui.EquipmentKindHintUiTest@5c059a68]" started-at="2026-12-08T17:54:59 EET" name="ownerReadsApprovedClassificationText" finished-at="2026-12-08T17:55:02 EET" duration-ms="2703" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- ownerReadsApprovedClassificationText -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.EquipmentKindHintUiTest@5c059a68]" started-at="2026-12-08T17:55:03 EET" name="uiTestTeardown" finished-at="2026-12-08T17:55:03 EET" duration-ms="8" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.EquipmentKindHintUiTest@5c059a68]" started-at="2026-12-08T17:55:03 EET" name="testTeardown" finished-at="2026-12-08T17:55:03 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.EquipmentKindHintUiTest@5c059a68]" started-at="2026-12-08T17:55:03 EET" name="testSetup" finished-at="2026-12-08T17:55:04 EET" duration-ms="119" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="ownerSeesAdviceBeforeEnteringEquipment()[pri:0, instance:com.erp.tests.ui.EquipmentKindHintUiTest@5c059a68]" started-at="2026-12-08T17:55:04 EET" name="ownerSeesAdviceBeforeEnteringEquipment" finished-at="2026-12-08T17:55:07 EET" duration-ms="3020" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- ownerSeesAdviceBeforeEnteringEquipment -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.EquipmentKindHintUiTest@5c059a68]" started-at="2026-12-08T17:55:08 EET" name="uiTestTeardown" finished-at="2026-12-08T17:55:08 EET" duration-ms="7" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.EquipmentKindHintUiTest@5c059a68]" started-at="2026-12-08T17:55:08 EET" name="testTeardown" finished-at="2026-12-08T17:55:08 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.EquipmentKindHintUiTest@5c059a68]" started-at="2026-12-08T17:55:08 EET" name="testSetup" finished-at="2026-12-08T17:55:08 EET" duration-ms="144" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="repeatedTogglingPreservesInputAndDoesNotSubmit()[pri:0, instance:com.erp.tests.ui.EquipmentKindHintUiTest@5c059a68]" started-at="2026-12-08T17:55:08 EET" name="repeatedTogglingPreservesInputAndDoesNotSubmit" finished-at="2026-12-08T17:55:10 EET" duration-ms="2117" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- repeatedTogglingPreservesInputAndDoesNotSubmit -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.EquipmentKindHintUiTest@5c059a68]" started-at="2026-12-08T17:55:11 EET" name="uiTestTeardown" finished-at="2026-12-08T17:55:11 EET" duration-ms="7" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.EquipmentKindHintUiTest@5c059a68]" started-at="2026-12-08T17:55:11 EET" name="testTeardown" finished-at="2026-12-08T17:55:11 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="classTeardown()[pri:0, instance:com.erp.tests.ui.EquipmentKindHintUiTest@5c059a68]" started-at="2026-12-08T17:55:11 EET" name="classTeardown" finished-at="2026-12-08T17:55:11 EET" duration-ms="18" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- classTeardown -->
+      </class> <!-- com.erp.tests.ui.EquipmentKindHintUiTest -->
+      <class name="com.erp.tests.functional.equipment.EquipmentTerminologyApiTest">
+        <test-method is-config="true" signature="baseTestClassSetup()[pri:0, instance:com.erp.tests.functional.equipment.EquipmentTerminologyApiTest@796d33eb]" started-at="2026-12-08T17:54:23 EET" name="baseTestClassSetup" finished-at="2026-12-08T17:54:23 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- baseTestClassSetup -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.equipment.EquipmentTerminologyApiTest@796d33eb]" started-at="2026-12-08T17:54:23 EET" name="testSetup" finished-at="2026-12-08T17:54:23 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="accessCatalogUsesPropertyNameForEquipmentPermissions()[pri:0, instance:com.erp.tests.functional.equipment.EquipmentTerminologyApiTest@796d33eb]" started-at="2026-12-08T17:54:23 EET" name="accessCatalogUsesPropertyNameForEquipmentPermissions" finished-at="2026-12-08T17:54:27 EET" duration-ms="3586" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- accessCatalogUsesPropertyNameForEquipmentPermissions -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.equipment.EquipmentTerminologyApiTest@796d33eb]" started-at="2026-12-08T17:54:27 EET" name="testTeardown" finished-at="2026-12-08T17:54:27 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="classTeardown()[pri:0, instance:com.erp.tests.functional.equipment.EquipmentTerminologyApiTest@796d33eb]" started-at="2026-12-08T17:54:27 EET" name="classTeardown" finished-at="2026-12-08T17:54:27 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- classTeardown -->
+      </class> <!-- com.erp.tests.functional.equipment.EquipmentTerminologyApiTest -->
+      <class name="com.erp.tests.ui.EquipmentTerminologyUiTest">
+        <test-method is-config="true" signature="globalSetup()[pri:0, instance:com.erp.tests.ui.EquipmentTerminologyUiTest@28cd2c2]" started-at="2026-12-08T17:53:02 EET" name="globalSetup" finished-at="2026-12-08T17:53:09 EET" duration-ms="7210" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- globalSetup -->
+        <test-method is-config="true" signature="baseTestClassSetup()[pri:0, instance:com.erp.tests.ui.EquipmentTerminologyUiTest@28cd2c2]" started-at="2026-12-08T17:53:09 EET" name="baseTestClassSetup" finished-at="2026-12-08T17:53:09 EET" duration-ms="51" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- baseTestClassSetup -->
+        <test-method is-config="true" signature="prepareOwnedWorkspace()[pri:0, instance:com.erp.tests.ui.EquipmentTerminologyUiTest@28cd2c2]" started-at="2026-12-08T17:53:09 EET" name="prepareOwnedWorkspace" finished-at="2026-12-08T17:53:25 EET" duration-ms="16352" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- prepareOwnedWorkspace -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.EquipmentTerminologyUiTest@28cd2c2]" started-at="2026-12-08T17:53:25 EET" name="testSetup" finished-at="2026-12-08T17:53:25 EET" duration-ms="166" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method is-config="true" signature="authenticateInOwnedWorkspace()[pri:0, instance:com.erp.tests.ui.EquipmentTerminologyUiTest@28cd2c2]" started-at="2026-12-08T17:53:26 EET" name="authenticateInOwnedWorkspace" finished-at="2026-12-08T17:53:26 EET" duration-ms="17" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- authenticateInOwnedWorkspace -->
+        <test-method signature="assignmentSendAndReturnDialogsUsePropertyNameWithoutSaving()[pri:0, instance:com.erp.tests.ui.EquipmentTerminologyUiTest@28cd2c2]" started-at="2026-12-08T17:53:26 EET" name="assignmentSendAndReturnDialogsUsePropertyNameWithoutSaving" finished-at="2026-12-08T17:53:33 EET" duration-ms="7531" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- assignmentSendAndReturnDialogsUsePropertyNameWithoutSaving -->
+        <test-method is-config="true" signature="verifyNoBusinessMutation()[pri:0, instance:com.erp.tests.ui.EquipmentTerminologyUiTest@28cd2c2]" started-at="2026-12-08T17:53:35 EET" name="verifyNoBusinessMutation" finished-at="2026-12-08T17:53:36 EET" duration-ms="1074" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- verifyNoBusinessMutation -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.EquipmentTerminologyUiTest@28cd2c2]" started-at="2026-12-08T17:53:36 EET" name="uiTestTeardown" finished-at="2026-12-08T17:53:36 EET" duration-ms="11" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.EquipmentTerminologyUiTest@28cd2c2]" started-at="2026-12-08T17:53:36 EET" name="testTeardown" finished-at="2026-12-08T17:53:36 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.EquipmentTerminologyUiTest@28cd2c2]" started-at="2026-12-08T17:53:36 EET" name="testSetup" finished-at="2026-12-08T17:53:36 EET" duration-ms="151" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method is-config="true" signature="authenticateInOwnedWorkspace()[pri:0, instance:com.erp.tests.ui.EquipmentTerminologyUiTest@28cd2c2]" started-at="2026-12-08T17:53:36 EET" name="authenticateInOwnedWorkspace" finished-at="2026-12-08T17:53:36 EET" duration-ms="28" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- authenticateInOwnedWorkspace -->
+        <test-method signature="categoriesTabUsesPropertyName()[pri:0, instance:com.erp.tests.ui.EquipmentTerminologyUiTest@28cd2c2]" started-at="2026-12-08T17:53:36 EET" name="categoriesTabUsesPropertyName" finished-at="2026-12-08T17:53:39 EET" duration-ms="3245" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- categoriesTabUsesPropertyName -->
+        <test-method is-config="true" signature="verifyNoBusinessMutation()[pri:0, instance:com.erp.tests.ui.EquipmentTerminologyUiTest@28cd2c2]" started-at="2026-12-08T17:53:41 EET" name="verifyNoBusinessMutation" finished-at="2026-12-08T17:53:42 EET" duration-ms="981" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- verifyNoBusinessMutation -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.EquipmentTerminologyUiTest@28cd2c2]" started-at="2026-12-08T17:53:42 EET" name="uiTestTeardown" finished-at="2026-12-08T17:53:42 EET" duration-ms="10" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.EquipmentTerminologyUiTest@28cd2c2]" started-at="2026-12-08T17:53:42 EET" name="testTeardown" finished-at="2026-12-08T17:53:42 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.EquipmentTerminologyUiTest@28cd2c2]" started-at="2026-12-08T17:53:42 EET" name="testSetup" finished-at="2026-12-08T17:53:42 EET" duration-ms="163" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method is-config="true" signature="authenticateInOwnedWorkspace()[pri:0, instance:com.erp.tests.ui.EquipmentTerminologyUiTest@28cd2c2]" started-at="2026-12-08T17:53:42 EET" name="authenticateInOwnedWorkspace" finished-at="2026-12-08T17:53:42 EET" duration-ms="23" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- authenticateInOwnedWorkspace -->
+        <test-method signature="createFormAdviceAndCancellationUsePropertyName()[pri:0, instance:com.erp.tests.ui.EquipmentTerminologyUiTest@28cd2c2]" started-at="2026-12-08T17:53:42 EET" name="createFormAdviceAndCancellationUsePropertyName" finished-at="2026-12-08T17:53:46 EET" duration-ms="4330" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- createFormAdviceAndCancellationUsePropertyName -->
+        <test-method is-config="true" signature="verifyNoBusinessMutation()[pri:0, instance:com.erp.tests.ui.EquipmentTerminologyUiTest@28cd2c2]" started-at="2026-12-08T17:53:48 EET" name="verifyNoBusinessMutation" finished-at="2026-12-08T17:53:49 EET" duration-ms="950" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- verifyNoBusinessMutation -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.EquipmentTerminologyUiTest@28cd2c2]" started-at="2026-12-08T17:53:49 EET" name="uiTestTeardown" finished-at="2026-12-08T17:53:49 EET" duration-ms="6" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.EquipmentTerminologyUiTest@28cd2c2]" started-at="2026-12-08T17:53:49 EET" name="testTeardown" finished-at="2026-12-08T17:53:49 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.EquipmentTerminologyUiTest@28cd2c2]" started-at="2026-12-08T17:53:49 EET" name="testSetup" finished-at="2026-12-08T17:53:49 EET" duration-ms="103" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method is-config="true" signature="authenticateInOwnedWorkspace()[pri:0, instance:com.erp.tests.ui.EquipmentTerminologyUiTest@28cd2c2]" started-at="2026-12-08T17:53:49 EET" name="authenticateInOwnedWorkspace" finished-at="2026-12-08T17:53:49 EET" duration-ms="17" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- authenticateInOwnedWorkspace -->
+        <test-method signature="historyExportUsesPropertyColumnAndPreservesOwnRecord()[pri:0, instance:com.erp.tests.ui.EquipmentTerminologyUiTest@28cd2c2]" started-at="2026-12-08T17:53:49 EET" name="historyExportUsesPropertyColumnAndPreservesOwnRecord" finished-at="2026-12-08T17:53:52 EET" duration-ms="3603" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- historyExportUsesPropertyColumnAndPreservesOwnRecord -->
+        <test-method is-config="true" signature="verifyNoBusinessMutation()[pri:0, instance:com.erp.tests.ui.EquipmentTerminologyUiTest@28cd2c2]" started-at="2026-12-08T17:53:54 EET" name="verifyNoBusinessMutation" finished-at="2026-12-08T17:53:55 EET" duration-ms="959" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- verifyNoBusinessMutation -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.EquipmentTerminologyUiTest@28cd2c2]" started-at="2026-12-08T17:53:55 EET" name="uiTestTeardown" finished-at="2026-12-08T17:53:55 EET" duration-ms="11" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.EquipmentTerminologyUiTest@28cd2c2]" started-at="2026-12-08T17:53:55 EET" name="testTeardown" finished-at="2026-12-08T17:53:55 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.EquipmentTerminologyUiTest@28cd2c2]" started-at="2026-12-08T17:53:55 EET" name="testSetup" finished-at="2026-12-08T17:53:55 EET" duration-ms="137" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method is-config="true" signature="authenticateInOwnedWorkspace()[pri:0, instance:com.erp.tests.ui.EquipmentTerminologyUiTest@28cd2c2]" started-at="2026-12-08T17:53:55 EET" name="authenticateInOwnedWorkspace" finished-at="2026-12-08T17:53:55 EET" duration-ms="30" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- authenticateInOwnedWorkspace -->
+        <test-method signature="operationHistoryUsesPropertyTabAndPreservesData()[pri:0, instance:com.erp.tests.ui.EquipmentTerminologyUiTest@28cd2c2]" started-at="2026-12-08T17:53:55 EET" name="operationHistoryUsesPropertyTabAndPreservesData" finished-at="2026-12-08T17:53:58 EET" duration-ms="2976" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- operationHistoryUsesPropertyTabAndPreservesData -->
+        <test-method is-config="true" signature="verifyNoBusinessMutation()[pri:0, instance:com.erp.tests.ui.EquipmentTerminologyUiTest@28cd2c2]" started-at="2026-12-08T17:54:00 EET" name="verifyNoBusinessMutation" finished-at="2026-12-08T17:54:01 EET" duration-ms="910" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- verifyNoBusinessMutation -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.EquipmentTerminologyUiTest@28cd2c2]" started-at="2026-12-08T17:54:01 EET" name="uiTestTeardown" finished-at="2026-12-08T17:54:01 EET" duration-ms="6" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.EquipmentTerminologyUiTest@28cd2c2]" started-at="2026-12-08T17:54:01 EET" name="testTeardown" finished-at="2026-12-08T17:54:01 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.EquipmentTerminologyUiTest@28cd2c2]" started-at="2026-12-08T17:54:01 EET" name="testSetup" finished-at="2026-12-08T17:54:01 EET" duration-ms="100" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method is-config="true" signature="authenticateInOwnedWorkspace()[pri:0, instance:com.erp.tests.ui.EquipmentTerminologyUiTest@28cd2c2]" started-at="2026-12-08T17:54:01 EET" name="authenticateInOwnedWorkspace" finished-at="2026-12-08T17:54:01 EET" duration-ms="16" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- authenticateInOwnedWorkspace -->
+        <test-method signature="propertyGroupModelsTabKeepsModelRoute()[pri:0, instance:com.erp.tests.ui.EquipmentTerminologyUiTest@28cd2c2]" started-at="2026-12-08T17:54:01 EET" name="propertyGroupModelsTabKeepsModelRoute" finished-at="2026-12-08T17:54:04 EET" duration-ms="3248" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- propertyGroupModelsTabKeepsModelRoute -->
+        <test-method is-config="true" signature="verifyNoBusinessMutation()[pri:0, instance:com.erp.tests.ui.EquipmentTerminologyUiTest@28cd2c2]" started-at="2026-12-08T17:54:06 EET" name="verifyNoBusinessMutation" finished-at="2026-12-08T17:54:07 EET" duration-ms="903" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- verifyNoBusinessMutation -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.EquipmentTerminologyUiTest@28cd2c2]" started-at="2026-12-08T17:54:07 EET" name="uiTestTeardown" finished-at="2026-12-08T17:54:07 EET" duration-ms="14" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.EquipmentTerminologyUiTest@28cd2c2]" started-at="2026-12-08T17:54:07 EET" name="testSetup" finished-at="2026-12-08T17:54:07 EET" duration-ms="115" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.EquipmentTerminologyUiTest@28cd2c2]" started-at="2026-12-08T17:54:07 EET" name="testTeardown" finished-at="2026-12-08T17:54:07 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="authenticateInOwnedWorkspace()[pri:0, instance:com.erp.tests.ui.EquipmentTerminologyUiTest@28cd2c2]" started-at="2026-12-08T17:54:07 EET" name="authenticateInOwnedWorkspace" finished-at="2026-12-08T17:54:07 EET" duration-ms="18" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- authenticateInOwnedWorkspace -->
+        <test-method signature="sidebarAndListUsePropertyNameAndKeepRoute()[pri:0, instance:com.erp.tests.ui.EquipmentTerminologyUiTest@28cd2c2]" started-at="2026-12-08T17:54:07 EET" name="sidebarAndListUsePropertyNameAndKeepRoute" finished-at="2026-12-08T17:54:09 EET" duration-ms="1859" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- sidebarAndListUsePropertyNameAndKeepRoute -->
+        <test-method is-config="true" signature="verifyNoBusinessMutation()[pri:0, instance:com.erp.tests.ui.EquipmentTerminologyUiTest@28cd2c2]" started-at="2026-12-08T17:54:09 EET" name="verifyNoBusinessMutation" finished-at="2026-12-08T17:54:10 EET" duration-ms="880" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- verifyNoBusinessMutation -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.EquipmentTerminologyUiTest@28cd2c2]" started-at="2026-12-08T17:54:10 EET" name="uiTestTeardown" finished-at="2026-12-08T17:54:10 EET" duration-ms="6" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.EquipmentTerminologyUiTest@28cd2c2]" started-at="2026-12-08T17:54:10 EET" name="testTeardown" finished-at="2026-12-08T17:54:10 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="cleanupOwnedWorkspace()[pri:0, instance:com.erp.tests.ui.EquipmentTerminologyUiTest@28cd2c2]" started-at="2026-12-08T17:54:10 EET" name="cleanupOwnedWorkspace" finished-at="2026-12-08T17:54:23 EET" duration-ms="13475" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupOwnedWorkspace -->
+        <test-method is-config="true" signature="classTeardown()[pri:0, instance:com.erp.tests.ui.EquipmentTerminologyUiTest@28cd2c2]" started-at="2026-12-08T17:54:23 EET" name="classTeardown" finished-at="2026-12-08T17:54:23 EET" duration-ms="14" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- classTeardown -->
+        <test-method is-config="true" signature="globalTeardown()[pri:0, instance:com.erp.tests.ui.EquipmentTerminologyUiTest@28cd2c2]" started-at="2026-12-08T17:55:11 EET" name="globalTeardown" finished-at="2026-12-08T17:55:13 EET" duration-ms="2279" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- globalTeardown -->
+      </class> <!-- com.erp.tests.ui.EquipmentTerminologyUiTest -->
+    </test> <!-- Property terminology UI -->
+  </suite> <!-- Equipment terminology -->
+</testng-results>

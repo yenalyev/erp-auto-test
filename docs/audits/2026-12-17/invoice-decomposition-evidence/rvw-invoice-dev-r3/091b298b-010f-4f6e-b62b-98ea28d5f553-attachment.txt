@@ -1,0 +1,16 @@
+HTTP/1.1 200 OK
+Cache-Control=no-cache, no-store, max-age=0, must-revalidate
+Content-Length=637
+Content-Type=application/json
+Date=Thu, 17 Dec 2026 08:43:07 GMT
+Expires=0
+Pragma=no-cache
+Strict-Transport-Security=max-age=31536000 ; includeSubDomains
+Vary=Origin
+Vary=Access-Control-Request-Method
+Vary=Access-Control-Request-Headers
+X-Content-Type-Options=nosniff
+X-Frame-Options=DENY
+X-Xss-Protection=0
+
+{"id":6985,"userId":"2db42ccd-de64-4e1d-a3e6-a74b96592a52","username":"autotest-resource-viewer-612e349eedcd","role":{"id":16,"name":"Відстеження ресурсів"},"permissionKey":null,"name":"Відстеження ресурсів","targetScopeKind":"LOCATION","scopeKind":"LOCATION","storage":{"id":18025,"name":"rvw-invoice-production-loc_1797496935015_T3"},"storageKinds":null,"storagePath":"rvw-invoice-parent-loc_1797496933568_T3","coveredCount":1,"comment":"Automated test fixture reset","createdBy":"vector","createdAt":"2026-12-17T08:42:35.849208Z","revokedAt":"2026-12-17T08:43:07.770243504Z","revokedBy":"vector"}

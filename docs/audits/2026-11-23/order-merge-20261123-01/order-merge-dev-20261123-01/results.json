@@ -1,0 +1,440 @@
+{
+  "runDirectory": "C:\\Users\\gigam\\IdeaProjects\\erp-auto-test\\target\\order-merge-dev-20261123-01",
+  "counts": {
+    "PASS": 10,
+    "FAIL": 8
+  },
+  "invocations": [
+    {
+      "className": "com.erp.tests.ui.OrderMergeTest",
+      "method": "adminMergesQuantitiesAndCommentsAndRejectsReplay",
+      "status": "PASS",
+      "durationMs": 21073,
+      "executedAt": "2026-11-23T16:33:03 EET",
+      "errorMessage": null,
+      "testCaseId": "TC-ORD-MERGE-API-001"
+    },
+    {
+      "className": "com.erp.tests.ui.OrderMergeTest",
+      "method": "concurrentDisjointPairsRemainIsolated",
+      "status": "PASS",
+      "durationMs": 19096,
+      "executedAt": "2026-11-23T16:33:43 EET",
+      "errorMessage": null,
+      "testCaseId": "TC-ORD-MERGE-API-007"
+    },
+    {
+      "className": "com.erp.tests.ui.OrderMergeTest",
+      "method": "concurrentSameSourcesCreateOneMergedOrder",
+      "status": "FAIL",
+      "durationMs": 5322,
+      "executedAt": "2026-11-23T16:34:23 EET",
+      "errorMessage": "Expected size: 1 but was: 2 in:\n[Timed[response=io.restassured.internal.RestAssuredResponseImpl@12f190db, start=437526921327500, end=437527450011800],\n    Timed[response=io.restassured.internal.RestAssuredResponseImpl@58057b1f, start=437526921343500, end=437527344004400]]",
+      "testCaseId": "TC-ORD-MERGE-API-006"
+    },
+    {
+      "className": "com.erp.tests.ui.OrderMergeTest",
+      "method": "differentDestinationsAreRejectedAtomically",
+      "status": "PASS",
+      "durationMs": 31260,
+      "executedAt": "2026-11-23T16:34:50 EET",
+      "errorMessage": null,
+      "testCaseId": "TC-ORD-MERGE-API-008"
+    },
+    {
+      "className": "com.erp.tests.ui.OrderMergeTest",
+      "method": "differentRequestersAreRejectedAtomically",
+      "status": "PASS",
+      "durationMs": 37949,
+      "executedAt": "2026-11-23T16:35:45 EET",
+      "errorMessage": null,
+      "testCaseId": "TC-ORD-MERGE-API-003"
+    },
+    {
+      "className": "com.erp.tests.ui.OrderMergeTest",
+      "method": "fewerThanTwoDistinctOrdersAreRejected",
+      "status": "PASS",
+      "durationMs": 71124,
+      "executedAt": "2026-11-23T16:36:55 EET",
+      "errorMessage": null,
+      "testCaseId": "TC-ORD-MERGE-API-004"
+    },
+    {
+      "className": "com.erp.tests.ui.OrderMergeTest",
+      "method": "handlerHeadCannotMergeOutsideGrantedLocation",
+      "status": "PASS",
+      "durationMs": 48523,
+      "executedAt": "2026-11-23T16:38:37 EET",
+      "errorMessage": null,
+      "testCaseId": "TC-ORD-MERGE-API-011"
+    },
+    {
+      "className": "com.erp.tests.ui.OrderMergeTest",
+      "method": "handlerHeadSeesMergeControls",
+      "status": "FAIL",
+      "durationMs": 7448,
+      "executedAt": "2026-11-23T16:39:58 EET",
+      "errorMessage": "Locator expected to be visible\nCall log:\n  - Locator.expect with timeout 5000ms\n  - waiting for locator(\"internal:attr=[data-testid=\\\"order-list-merge\\\"]\")",
+      "testCaseId": "TC-ORD-MERGE-UI-004"
+    },
+    {
+      "className": "com.erp.tests.ui.OrderMergeTest",
+      "method": "handlerLocationHeadCanMerge",
+      "status": "FAIL",
+      "durationMs": 758,
+      "executedAt": "2026-11-23T16:40:37 EET",
+      "errorMessage": "[Access Denied] \nexpected: 200\n but was: 403",
+      "testCaseId": "TC-ORD-MERGE-API-002"
+    },
+    {
+      "className": "com.erp.tests.ui.OrderMergeTest",
+      "method": "helpDoesNotExcludeAuthorizedHandlerHead",
+      "status": "FAIL",
+      "durationMs": 2046,
+      "executedAt": "2026-11-23T16:41:13 EET",
+      "errorMessage": "Expecting actual:\n  \"Замовлення\n\nТут локації замовляють потрібні ресурси, а адміністратор замовлень збирає їх і відправляє. Натисніть рядок, щоб відкрити картку замовлення.\n\nПокроково\nЛокація натискає «Створити замовлення», обирає ресурси й кількості та вказує, до якої дати вони потрібні. Замовлення стає «Нове».\nАдміністратор замовлень відкриває картку й натискає «Взяти в роботу». Стан — «В роботі».\nУ блоці «Збір замовлення» він обирає локацію збору («Обрати локацію збору») і бронює на ній ресурси: «Забронювати» по рядку чи «Забронювати все». Чого не вистачає, можна «Замовити виробництво» чи «Замовити переміщення» з іншої локації.\nКомірник локації збору бачить у картці список, готує ресурси й позначає кожну позицію підготовленою.\nАдміністратор натискає «Готово до доставки».\nЛокація збору натискає «Відправити замовлення»: відкриється форма видачі з уже підставленими ресурсами й одержувачем. Після підтвердження замовлення закривається тим, що фактично відправлено.\nКартка замовлення\n«Потрібно до» — до якої дати потрібні ресурси. Дату можна змінити в картці, поки замовлення не закрите.\n«Ресурси» — склад замовлення. Локація, що замовила, може «Редагувати» його, поки замовлення «Нове».\n«Виробництво», «Запити на переміщення», «Доставка» — що замовлено для цього замовлення і де воно зараз.\n«Коментарі» — переписка щодо замовлення. Синя крапка в рядку — є непрочитані коментарі.\n«Позначити виконаним» чи «Скасувати» — закрити замовлення вручну.\nОб'єднання замовлень\nПозначте галочками зліва два чи більше замовлень у стані «Нове» від однієї локації і натисніть «Об'єднати замовлення».\nПідтвердьте. Створиться одне нове замовлення: однакові ресурси додаються, «Потрібно до» — найраніша з дат, усі коментарі переносяться в нього.\nОбрані замовлення отримують стан «Об'єднано» і більше не змінюються. Нове замовлення відкриється одразу.\nФільтри й позначки\nРесурси, період, «Статус». За замовчуванням видно незакриті: «Нове», «В роботі», «Готово до доставки», «В дорозі».\n«Непрочитані коментарі», «Прострочені», «Не взяті в роботу» — швидкі фільтри. Кнопка з лійкою скидає всі фільтри.\nЧервоний рядок — замовлення прострочене. Помаранчевий — ще не взяте в роботу. «Підготовлено 3/5» — скільки позицій уже готово.\nЗначок заводу — є пов’язане виробниче замовлення. Значок вантажівки — є активний запит на переміщення.\nЗверніть увагу\n«Відправити замовлення» недоступна, поки немає жодної броні, поки замовлення не позначили «Готово до доставки» або якщо у вас немає права видавати з локації збору. Підказка на кнопці пояснює, що саме заважає.\nЯкщо забронювали не все, локація збору зможе відправити лише заброньовані позиції.\nКнопки керування замовленням («Взяти в роботу», бронювання, «Готово до доставки», «Об'єднати замовлення») бачить лише адміністратор замовлень.\nОб'єднати можна лише замовлення однієї локації з тією самою точкою вильоту. Інакше після натискання кнопки з'явиться помилка.\"\nnot to contain:\n  \"бачить лише адміністратор замовлень\"",
+      "testCaseId": "TC-ORD-MERGE-UI-007"
+    },
+    {
+      "className": "com.erp.tests.ui.OrderMergeTest",
+      "method": "inProgressOrdersCanBeMerged",
+      "status": "FAIL",
+      "durationMs": 33205,
+      "executedAt": "2026-11-23T16:41:51 EET",
+      "errorMessage": "[{\"errors\":[{\"field\":\"orderIds\",\"messages\":[\"Об'єднати можна лише замовлення у статусі «Нове»\"]}]}] \nexpected: 200\n but was: 400",
+      "testCaseId": "TC-ORD-MERGE-API-009"
+    },
+    {
+      "className": "com.erp.tests.ui.OrderMergeTest",
+      "method": "inProgressRowsRemainSelectable",
+      "status": "FAIL",
+      "durationMs": 45154,
+      "executedAt": "2026-11-23T16:43:10 EET",
+      "errorMessage": "Locator expected to be visible\nCall log:\n  - Locator.expect with timeout 5000ms\n  - waiting for locator(\"internal:attr=[data-testid=\\\"order-row-147-select\\\"]\")",
+      "testCaseId": "TC-ORD-MERGE-UI-005"
+    },
+    {
+      "className": "com.erp.tests.ui.OrderMergeTest",
+      "method": "readOnlyActorCannotMerge",
+      "status": "PASS",
+      "durationMs": 34308,
+      "executedAt": "2026-11-23T16:44:53 EET",
+      "errorMessage": null,
+      "testCaseId": "TC-ORD-MERGE-API-005"
+    },
+    {
+      "className": "com.erp.tests.ui.OrderMergeTest",
+      "method": "readyOrdersCanBeMerged",
+      "status": "FAIL",
+      "durationMs": 41472,
+      "executedAt": "2026-11-23T16:46:10 EET",
+      "errorMessage": "[{\"errors\":[{\"field\":\"orderIds\",\"messages\":[\"Об'єднати можна лише замовлення у статусі «Нове»\"]}]}] \nexpected: 200\n but was: 400",
+      "testCaseId": "TC-ORD-MERGE-API-010"
+    },
+    {
+      "className": "com.erp.tests.ui.OrderMergeTest",
+      "method": "readyRowsRemainSelectable",
+      "status": "FAIL",
+      "durationMs": 56037,
+      "executedAt": "2026-11-23T16:47:51 EET",
+      "errorMessage": "Locator expected to be visible\nCall log:\n  - Locator.expect with timeout 5000ms\n  - waiting for locator(\"internal:attr=[data-testid=\\\"order-row-159-select\\\"]\")",
+      "testCaseId": "TC-ORD-MERGE-UI-006"
+    },
+    {
+      "className": "com.erp.tests.ui.OrderMergeTest",
+      "method": "selectionThresholdTooltipAndHelp",
+      "status": "PASS",
+      "durationMs": 55292,
+      "executedAt": "2026-11-23T16:49:36 EET",
+      "errorMessage": null,
+      "testCaseId": "TC-ORD-MERGE-UI-001"
+    },
+    {
+      "className": "com.erp.tests.ui.OrderMergeTest",
+      "method": "uiDifferentRequestersShowErrorWithoutMutation",
+      "status": "PASS",
+      "durationMs": 84810,
+      "executedAt": "2026-11-23T16:51:27 EET",
+      "errorMessage": null,
+      "testCaseId": "TC-ORD-MERGE-UI-003"
+    },
+    {
+      "className": "com.erp.tests.ui.OrderMergeTest",
+      "method": "uiMergePersistsCommentsAndQuantities",
+      "status": "PASS",
+      "durationMs": 7744,
+      "executedAt": "2026-11-23T16:53:44 EET",
+      "errorMessage": null,
+      "testCaseId": "TC-ORD-MERGE-UI-002"
+    }
+  ],
+  "configurationFailures": [],
+  "cleanup": [
+    {
+      "className": "com.erp.tests.ui.OrderMergeTest",
+      "method": "cleanupMergeOrders",
+      "status": "PASS",
+      "durationMs": 6129,
+      "executedAt": "2026-11-23T16:33:24 EET",
+      "errorMessage": null
+    },
+    {
+      "className": "com.erp.tests.ui.OrderMergeTest",
+      "method": "cleanupMergeOrders",
+      "status": "PASS",
+      "durationMs": 5838,
+      "executedAt": "2026-11-23T16:34:03 EET",
+      "errorMessage": null
+    },
+    {
+      "className": "com.erp.tests.ui.OrderMergeTest",
+      "method": "cleanupMergeOrders",
+      "status": "PASS",
+      "durationMs": 4994,
+      "executedAt": "2026-11-23T16:34:28 EET",
+      "errorMessage": null
+    },
+    {
+      "className": "com.erp.tests.ui.OrderMergeTest",
+      "method": "cleanupMergeOrders",
+      "status": "PASS",
+      "durationMs": 4354,
+      "executedAt": "2026-11-23T16:35:22 EET",
+      "errorMessage": null
+    },
+    {
+      "className": "com.erp.tests.ui.OrderMergeTest",
+      "method": "cleanupMergeOrders",
+      "status": "PASS",
+      "durationMs": 6658,
+      "executedAt": "2026-11-23T16:36:23 EET",
+      "errorMessage": null
+    },
+    {
+      "className": "com.erp.tests.ui.OrderMergeTest",
+      "method": "cleanupMergeOrders",
+      "status": "PASS",
+      "durationMs": 3808,
+      "executedAt": "2026-11-23T16:38:06 EET",
+      "errorMessage": null
+    },
+    {
+      "className": "com.erp.tests.ui.OrderMergeTest",
+      "method": "cleanupMergeOrders",
+      "status": "PASS",
+      "durationMs": 6168,
+      "executedAt": "2026-11-23T16:39:26 EET",
+      "errorMessage": null
+    },
+    {
+      "className": "com.erp.tests.ui.OrderMergeTest",
+      "method": "cleanupMergeOrders",
+      "status": "PASS",
+      "durationMs": 3515,
+      "executedAt": "2026-11-23T16:40:05 EET",
+      "errorMessage": null
+    },
+    {
+      "className": "com.erp.tests.ui.OrderMergeTest",
+      "method": "cleanupMergeOrders",
+      "status": "PASS",
+      "durationMs": 4032,
+      "executedAt": "2026-11-23T16:40:38 EET",
+      "errorMessage": null
+    },
+    {
+      "className": "com.erp.tests.ui.OrderMergeTest",
+      "method": "cleanupMergeOrders",
+      "status": "PASS",
+      "durationMs": 3468,
+      "executedAt": "2026-11-23T16:41:15 EET",
+      "errorMessage": null
+    },
+    {
+      "className": "com.erp.tests.ui.OrderMergeTest",
+      "method": "cleanupMergeOrders",
+      "status": "PASS",
+      "durationMs": 3568,
+      "executedAt": "2026-11-23T16:42:25 EET",
+      "errorMessage": null
+    },
+    {
+      "className": "com.erp.tests.ui.OrderMergeTest",
+      "method": "cleanupMergeOrders",
+      "status": "PASS",
+      "durationMs": 4570,
+      "executedAt": "2026-11-23T16:43:56 EET",
+      "errorMessage": null
+    },
+    {
+      "className": "com.erp.tests.ui.OrderMergeTest",
+      "method": "cleanupMergeOrders",
+      "status": "PASS",
+      "durationMs": 4064,
+      "executedAt": "2026-11-23T16:45:27 EET",
+      "errorMessage": null
+    },
+    {
+      "className": "com.erp.tests.ui.OrderMergeTest",
+      "method": "cleanupMergeOrders",
+      "status": "PASS",
+      "durationMs": 3634,
+      "executedAt": "2026-11-23T16:46:52 EET",
+      "errorMessage": null
+    },
+    {
+      "className": "com.erp.tests.ui.OrderMergeTest",
+      "method": "cleanupMergeOrders",
+      "status": "PASS",
+      "durationMs": 3637,
+      "executedAt": "2026-11-23T16:48:47 EET",
+      "errorMessage": null
+    },
+    {
+      "className": "com.erp.tests.ui.OrderMergeTest",
+      "method": "cleanupMergeOrders",
+      "status": "PASS",
+      "durationMs": 4984,
+      "executedAt": "2026-11-23T16:50:32 EET",
+      "errorMessage": null
+    },
+    {
+      "className": "com.erp.tests.ui.OrderMergeTest",
+      "method": "cleanupMergeOrders",
+      "status": "PASS",
+      "durationMs": 4266,
+      "executedAt": "2026-11-23T16:52:52 EET",
+      "errorMessage": null
+    },
+    {
+      "className": "com.erp.tests.ui.OrderMergeTest",
+      "method": "cleanupMergeOrders",
+      "status": "PASS",
+      "durationMs": 3693,
+      "executedAt": "2026-11-23T16:53:52 EET",
+      "errorMessage": null
+    },
+    {
+      "className": "com.erp.tests.ui.OrderMergeTest",
+      "method": "cleanupMergeContext",
+      "status": "PASS",
+      "durationMs": 22243,
+      "executedAt": "2026-11-23T16:53:56 EET",
+      "errorMessage": null
+    }
+  ],
+  "screenshots": [
+    {
+      "name": "TC-ORD-MERGE-API-002 - failure",
+      "file": "68ff6b51-37c5-4708-a86e-a2268fd46fdb-attachment.png"
+    },
+    {
+      "name": "TC-ORD-MERGE-API-009 - failure",
+      "file": "3bd22bf1-3880-4180-a40c-327c1689b286-attachment.png"
+    },
+    {
+      "name": "TC-ORD-MERGE-UI-004 — handler head controls",
+      "file": "1568a6a7-ad42-4580-a2b2-59328decd304-attachment.png"
+    },
+    {
+      "name": "TC-ORD-MERGE-UI-004 - failure",
+      "file": "cdf5d91d-ebca-4dce-8167-d5579ac2b433-attachment.png"
+    },
+    {
+      "name": "TC-ORD-MERGE-API-004 - final state",
+      "file": "0a12f314-dee5-4744-8e17-adb5163cd534-attachment.png"
+    },
+    {
+      "name": "TC-ORD-MERGE-API-006 - failure",
+      "file": "df6537b0-46d9-48b3-8199-720f92c805ce-attachment.png"
+    },
+    {
+      "name": "TC-ORD-MERGE-UI-006 — ready rows",
+      "file": "5bf869e0-1880-4cde-8ed6-7281dbdd0b8d-attachment.png"
+    },
+    {
+      "name": "TC-ORD-MERGE-UI-006 - failure",
+      "file": "af7f0d95-e5c7-4f22-b60a-09aa968676ee-attachment.png"
+    },
+    {
+      "name": "TC-ORD-MERGE-API-011 - final state",
+      "file": "54756116-7f07-42b8-a000-1df16d977257-attachment.png"
+    },
+    {
+      "name": "TC-ORD-MERGE-API-001 - final state",
+      "file": "b14c28ae-c659-4d59-8fe6-f038efaee5e9-attachment.png"
+    },
+    {
+      "name": "TC-ORD-MERGE-UI-007 — permission guidance",
+      "file": "9737e5ab-3e60-41a0-bf86-d7633b4d6762-attachment.png"
+    },
+    {
+      "name": "TC-ORD-MERGE-UI-007 - failure",
+      "file": "1ce30b06-dd07-4f69-a3b7-437da217cc3f-attachment.png"
+    },
+    {
+      "name": "TC-ORD-MERGE-API-003 - final state",
+      "file": "8b07e136-e8ec-4702-a116-a7d722214e24-attachment.png"
+    },
+    {
+      "name": "TC-ORD-MERGE-UI-003 — mixed requester error",
+      "file": "b0eabf7e-fa80-4715-a97e-6b04822b7024-attachment.png"
+    },
+    {
+      "name": "TC-ORD-MERGE-UI-003 - final state",
+      "file": "0b58b777-21cb-4ad2-baf8-06d00860293c-attachment.png"
+    },
+    {
+      "name": "TC-ORD-MERGE-API-010 - failure",
+      "file": "07be0a10-dce4-4c7b-b88c-1a170229d963-attachment.png"
+    },
+    {
+      "name": "TC-ORD-MERGE-API-007 - final state",
+      "file": "bd5e00eb-a87d-48e3-924b-ba132b55ab24-attachment.png"
+    },
+    {
+      "name": "TC-ORD-MERGE-UI-002 — confirmation",
+      "file": "18c816f4-6917-4d52-874e-3e6bb4125fb7-attachment.png"
+    },
+    {
+      "name": "TC-ORD-MERGE-UI-002 — persisted merged order and inherited comment",
+      "file": "35cca6bc-8718-4795-a654-6a01fb00117c-attachment.png"
+    },
+    {
+      "name": "TC-ORD-MERGE-UI-002 - final state",
+      "file": "6406d62a-1026-4e01-b401-e3056708203b-attachment.png"
+    },
+    {
+      "name": "TC-ORD-MERGE-API-005 - final state",
+      "file": "a315841f-550a-47e6-9341-04ba522843f2-attachment.png"
+    },
+    {
+      "name": "TC-ORD-MERGE-UI-001 — no selection before hover",
+      "file": "785e8a1b-960e-4de0-a738-4482a97603f8-attachment.png"
+    },
+    {
+      "name": "TC-ORD-MERGE-UI-001 — one selected and tooltip",
+      "file": "7bcd2c30-8a84-4be6-a67e-0c10e9accd17-attachment.png"
+    },
+    {
+      "name": "TC-ORD-MERGE-UI-001 — user help",
+      "file": "515c5d4f-f561-497c-9eba-700cadee7abb-attachment.png"
+    },
+    {
+      "name": "TC-ORD-MERGE-UI-001 - final state",
+      "file": "fbf1ed52-8bb2-441a-8681-1f1e940c7304-attachment.png"
+    },
+    {
+      "name": "TC-ORD-MERGE-UI-005 — in-work rows",
+      "file": "5ad8baf3-d47e-4308-9e1b-c8086e63c0b1-attachment.png"
+    },
+    {
+      "name": "TC-ORD-MERGE-UI-005 - failure",
+      "file": "19761566-4442-4eaf-a18b-57f09b2aa965-attachment.png"
+    },
+    {
+      "name": "TC-ORD-MERGE-API-008 - final state",
+      "file": "c3eb0dab-4497-4359-ad35-6f7c43855e04-attachment.png"
+    }
+  ]
+}

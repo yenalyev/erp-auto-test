@@ -1,0 +1,590 @@
+{
+  "uuid": "d39b7579-386b-487a-911f-28aba1d85045",
+  "historyId": "e2dfd63e7937c0832861cda035ef7b32",
+  "fullName": "com.erp.tests.ui.RelocationAmountSeparatorsUiTest.typeComma",
+  "labels": [
+    {
+      "name": "package",
+      "value": "com.erp.tests.ui.RelocationAmountSeparatorsUiTest"
+    },
+    {
+      "name": "testClass",
+      "value": "com.erp.tests.ui.RelocationAmountSeparatorsUiTest"
+    },
+    {
+      "name": "testMethod",
+      "value": "typeComma"
+    },
+    {
+      "name": "parentSuite",
+      "value": "Receipt amount separators"
+    },
+    {
+      "name": "suite",
+      "value": "Receipt amount keyboard and clipboard"
+    },
+    {
+      "name": "subSuite",
+      "value": "com.erp.tests.ui.RelocationAmountSeparatorsUiTest"
+    },
+    {
+      "name": "host",
+      "value": "Laptop"
+    },
+    {
+      "name": "thread",
+      "value": "24052@Laptop.main(3)"
+    },
+    {
+      "name": "framework",
+      "value": "testng"
+    },
+    {
+      "name": "language",
+      "value": "java"
+    },
+    {
+      "name": "feature",
+      "value": "Receipt amount decimal separators"
+    },
+    {
+      "name": "epic",
+      "value": "Relocation"
+    },
+    {
+      "name": "testCaseId",
+      "value": "TC-REL-AMOUNT-UI-002"
+    }
+  ],
+  "links": [
+    {
+      "name": "TestCase",
+      "url": "TC-REL-AMOUNT-UI-002",
+      "type": "tms"
+    },
+    {
+      "name": "Журнал переміщень",
+      "url": "https://dev.cukerochka.sbs/relocations"
+    },
+    {
+      "name": "Журнал переміщень",
+      "url": "https://dev.cukerochka.sbs/relocations"
+    }
+  ],
+  "name": "[TC-REL-AMOUNT-UI-002] typeComma",
+  "status": "passed",
+  "statusDetails": {
+    "known": false,
+    "muted": false,
+    "flaky": false
+  },
+  "stage": "finished",
+  "steps": [
+    {
+      "name": "API: Залишок ресурсу 11976 на складі 10193",
+      "status": "passed",
+      "stage": "finished",
+      "steps": [
+        {
+          "name": "API Request: GET /api/v1/storages/inventory [default] → List<MultiLocationStorageItemResponse> as ADMIN with query params",
+          "status": "passed",
+          "stage": "finished",
+          "steps": [],
+          "attachments": [
+            {
+              "name": "HTTP Request",
+              "source": "a25848d6-adc4-4e22-9ffa-5f042511298b-attachment.txt",
+              "type": "text/plain"
+            },
+            {
+              "name": "HTTP Response",
+              "source": "63cd0dcf-4d70-46c3-a038-11112771b4fb-attachment.txt",
+              "type": "text/plain"
+            }
+          ],
+          "parameters": [
+            {
+              "name": "endpoint",
+              "value": "GET /api/v1/storages/inventory [default] → List<MultiLocationStorageItemResponse>"
+            },
+            {
+              "name": "role",
+              "value": "ADMIN"
+            },
+            {
+              "name": "queryParams",
+              "value": "{size=1, locations=10193, resourceIds=11976}"
+            },
+            {
+              "name": "pathParams",
+              "value": "[]"
+            }
+          ],
+          "start": 1795617974687,
+          "stop": 1795617975232
+        }
+      ],
+      "attachments": [],
+      "parameters": [
+        {
+          "name": "storageId",
+          "value": "10193"
+        },
+        {
+          "name": "resourceId",
+          "value": "11976"
+        },
+        {
+          "name": "role",
+          "value": "ADMIN"
+        }
+      ],
+      "start": 1795617974687,
+      "stop": 1795617975338
+    },
+    {
+      "name": "Перехід: Журнал переміщень",
+      "status": "passed",
+      "stage": "finished",
+      "steps": [],
+      "attachments": [],
+      "parameters": [],
+      "start": 1795617975339,
+      "stop": 1795617976138
+    },
+    {
+      "name": "Перехід: Журнал переміщень",
+      "status": "passed",
+      "stage": "finished",
+      "steps": [],
+      "attachments": [],
+      "parameters": [],
+      "start": 1795617982831,
+      "stop": 1795617983014
+    },
+    {
+      "name": "Ввести суму 0,01 посимвольно",
+      "status": "passed",
+      "stage": "finished",
+      "steps": [],
+      "attachments": [],
+      "parameters": [],
+      "start": 1795617986150,
+      "stop": 1795617986239
+    },
+    {
+      "name": "Повторний GET: сума документа, партії та ізольовані залишки",
+      "status": "passed",
+      "stage": "finished",
+      "steps": [
+        {
+          "name": "API: GET totalElements журналу переміщень",
+          "status": "passed",
+          "stage": "finished",
+          "steps": [
+            {
+              "name": "API Request: GET /api/v1/relocations [default] → PagedRelocationResponse as ADMIN with query params",
+              "status": "passed",
+              "stage": "finished",
+              "steps": [],
+              "attachments": [
+                {
+                  "name": "HTTP Request",
+                  "source": "9d7a666d-8118-4832-b10b-6d09a7aa052b-attachment.txt",
+                  "type": "text/plain"
+                },
+                {
+                  "name": "HTTP Response",
+                  "source": "fe483efa-0ea5-4cc2-8d76-815cc9beb677-attachment.txt",
+                  "type": "text/plain"
+                }
+              ],
+              "parameters": [
+                {
+                  "name": "endpoint",
+                  "value": "GET /api/v1/relocations [default] → PagedRelocationResponse"
+                },
+                {
+                  "name": "role",
+                  "value": "ADMIN"
+                },
+                {
+                  "name": "queryParams",
+                  "value": "{page=0, size=100, states=[RETURNED, FINISHED, AUTO_FINISHED], receiverIds=10193, productIds=[11976]}"
+                },
+                {
+                  "name": "pathParams",
+                  "value": "[]"
+                }
+              ],
+              "start": 1795617986835,
+              "stop": 1795617987332
+            }
+          ],
+          "attachments": [],
+          "parameters": [
+            {
+              "name": "query",
+              "value": "RelocationJournalQuery(storageId=10193, perspective=RECEIVED, categoryId=null, productId=11976, relocationAgentId=null, startDate=null, endDate=null, sortField=null, sortDesc=false, page=0, pageSize=100)"
+            },
+            {
+              "name": "role",
+              "value": "ADMIN"
+            }
+          ],
+          "start": 1795617986835,
+          "stop": 1795617987351
+        },
+        {
+          "name": "API: GET журнал переміщень (сторінка 0, size=100)",
+          "status": "passed",
+          "stage": "finished",
+          "steps": [
+            {
+              "name": "API Request: GET /api/v1/relocations [default] → PagedRelocationResponse as ADMIN with query params",
+              "status": "passed",
+              "stage": "finished",
+              "steps": [],
+              "attachments": [
+                {
+                  "name": "HTTP Request",
+                  "source": "2d612f7b-1b46-46e0-8d22-092ee496e758-attachment.txt",
+                  "type": "text/plain"
+                },
+                {
+                  "name": "HTTP Response",
+                  "source": "fc6abf0f-71ae-4f15-b502-0774a6c656e0-attachment.txt",
+                  "type": "text/plain"
+                }
+              ],
+              "parameters": [
+                {
+                  "name": "endpoint",
+                  "value": "GET /api/v1/relocations [default] → PagedRelocationResponse"
+                },
+                {
+                  "name": "role",
+                  "value": "ADMIN"
+                },
+                {
+                  "name": "queryParams",
+                  "value": "{page=0, size=100, states=[RETURNED, FINISHED, AUTO_FINISHED], receiverIds=10193, productIds=[11976]}"
+                },
+                {
+                  "name": "pathParams",
+                  "value": "[]"
+                }
+              ],
+              "start": 1795617987357,
+              "stop": 1795617987768
+            }
+          ],
+          "attachments": [],
+          "parameters": [
+            {
+              "name": "query",
+              "value": "RelocationJournalQuery(storageId=10193, perspective=RECEIVED, categoryId=null, productId=11976, relocationAgentId=null, startDate=null, endDate=null, sortField=null, sortDesc=false, page=0, pageSize=100)"
+            },
+            {
+              "name": "role",
+              "value": "ADMIN"
+            }
+          ],
+          "start": 1795617987357,
+          "stop": 1795617987872
+        },
+        {
+          "name": "API: Залишок ресурсу 11976 на складі 10193",
+          "status": "passed",
+          "stage": "finished",
+          "steps": [
+            {
+              "name": "API Request: GET /api/v1/storages/inventory [default] → List<MultiLocationStorageItemResponse> as ADMIN with query params",
+              "status": "passed",
+              "stage": "finished",
+              "steps": [],
+              "attachments": [
+                {
+                  "name": "HTTP Request",
+                  "source": "7acf650b-e767-49fc-89af-f80e5565430f-attachment.txt",
+                  "type": "text/plain"
+                },
+                {
+                  "name": "HTTP Response",
+                  "source": "69b981c3-68ce-4fd6-8703-69bf411f9f18-attachment.txt",
+                  "type": "text/plain"
+                }
+              ],
+              "parameters": [
+                {
+                  "name": "endpoint",
+                  "value": "GET /api/v1/storages/inventory [default] → List<MultiLocationStorageItemResponse>"
+                },
+                {
+                  "name": "role",
+                  "value": "ADMIN"
+                },
+                {
+                  "name": "queryParams",
+                  "value": "{size=1, locations=10193, resourceIds=11976}"
+                },
+                {
+                  "name": "pathParams",
+                  "value": "[]"
+                }
+              ],
+              "start": 1795617987872,
+              "stop": 1795617988217
+            }
+          ],
+          "attachments": [],
+          "parameters": [
+            {
+              "name": "storageId",
+              "value": "10193"
+            },
+            {
+              "name": "resourceId",
+              "value": "11976"
+            },
+            {
+              "name": "role",
+              "value": "ADMIN"
+            }
+          ],
+          "start": 1795617987872,
+          "stop": 1795617988263
+        },
+        {
+          "name": "API: Залишок ресурсу 11976 на складі 10194",
+          "status": "passed",
+          "stage": "finished",
+          "steps": [
+            {
+              "name": "API Request: GET /api/v1/storages/inventory [default] → List<MultiLocationStorageItemResponse> as ADMIN with query params",
+              "status": "passed",
+              "stage": "finished",
+              "steps": [],
+              "attachments": [
+                {
+                  "name": "HTTP Request",
+                  "source": "f714807e-806a-46b6-b5e7-06326b692085-attachment.txt",
+                  "type": "text/plain"
+                },
+                {
+                  "name": "HTTP Response",
+                  "source": "9231e9fb-4f8c-4fe3-9e76-14b49fcd533e-attachment.txt",
+                  "type": "text/plain"
+                }
+              ],
+              "parameters": [
+                {
+                  "name": "endpoint",
+                  "value": "GET /api/v1/storages/inventory [default] → List<MultiLocationStorageItemResponse>"
+                },
+                {
+                  "name": "role",
+                  "value": "ADMIN"
+                },
+                {
+                  "name": "queryParams",
+                  "value": "{size=1, locations=10194, resourceIds=11976}"
+                },
+                {
+                  "name": "pathParams",
+                  "value": "[]"
+                }
+              ],
+              "start": 1795617988263,
+              "stop": 1795617988669
+            }
+          ],
+          "attachments": [],
+          "parameters": [
+            {
+              "name": "storageId",
+              "value": "10194"
+            },
+            {
+              "name": "resourceId",
+              "value": "11976"
+            },
+            {
+              "name": "role",
+              "value": "ADMIN"
+            }
+          ],
+          "start": 1795617988263,
+          "stop": 1795617988700
+        },
+        {
+          "name": "API: Залишок ресурсу 11976 на складі 10192",
+          "status": "passed",
+          "stage": "finished",
+          "steps": [
+            {
+              "name": "API Request: GET /api/v1/storages/inventory [default] → List<MultiLocationStorageItemResponse> as ADMIN with query params",
+              "status": "passed",
+              "stage": "finished",
+              "steps": [],
+              "attachments": [
+                {
+                  "name": "HTTP Request",
+                  "source": "f20f8f01-f02b-49b2-ab94-57474c61bdfc-attachment.txt",
+                  "type": "text/plain"
+                },
+                {
+                  "name": "HTTP Response",
+                  "source": "d698d2e3-4483-4182-aa72-760f5a45bb29-attachment.txt",
+                  "type": "text/plain"
+                }
+              ],
+              "parameters": [
+                {
+                  "name": "endpoint",
+                  "value": "GET /api/v1/storages/inventory [default] → List<MultiLocationStorageItemResponse>"
+                },
+                {
+                  "name": "role",
+                  "value": "ADMIN"
+                },
+                {
+                  "name": "queryParams",
+                  "value": "{size=1, locations=10192, resourceIds=11976}"
+                },
+                {
+                  "name": "pathParams",
+                  "value": "[]"
+                }
+              ],
+              "start": 1795617988704,
+              "stop": 1795617989157
+            }
+          ],
+          "attachments": [],
+          "parameters": [
+            {
+              "name": "storageId",
+              "value": "10192"
+            },
+            {
+              "name": "resourceId",
+              "value": "11976"
+            },
+            {
+              "name": "role",
+              "value": "ADMIN"
+            }
+          ],
+          "start": 1795617988704,
+          "stop": 1795617989186
+        },
+        {
+          "name": "API: Залишок ресурсу 11977 на складі 10193",
+          "status": "passed",
+          "stage": "finished",
+          "steps": [
+            {
+              "name": "API Request: GET /api/v1/storages/inventory [default] → List<MultiLocationStorageItemResponse> as ADMIN with query params",
+              "status": "passed",
+              "stage": "finished",
+              "steps": [],
+              "attachments": [
+                {
+                  "name": "HTTP Request",
+                  "source": "fa86cfc1-197b-4659-9757-5a60f984ea30-attachment.txt",
+                  "type": "text/plain"
+                },
+                {
+                  "name": "HTTP Response",
+                  "source": "56b3786b-53dc-43f0-9e12-5736a60823cf-attachment.txt",
+                  "type": "text/plain"
+                }
+              ],
+              "parameters": [
+                {
+                  "name": "endpoint",
+                  "value": "GET /api/v1/storages/inventory [default] → List<MultiLocationStorageItemResponse>"
+                },
+                {
+                  "name": "role",
+                  "value": "ADMIN"
+                },
+                {
+                  "name": "queryParams",
+                  "value": "{size=1, locations=10193, resourceIds=11977}"
+                },
+                {
+                  "name": "pathParams",
+                  "value": "[]"
+                }
+              ],
+              "start": 1795617989186,
+              "stop": 1795617989587
+            }
+          ],
+          "attachments": [],
+          "parameters": [
+            {
+              "name": "storageId",
+              "value": "10193"
+            },
+            {
+              "name": "resourceId",
+              "value": "11977"
+            },
+            {
+              "name": "role",
+              "value": "ADMIN"
+            }
+          ],
+          "start": 1795617989186,
+          "stop": 1795617989661
+        }
+      ],
+      "attachments": [
+        {
+          "name": "Saved receipt",
+          "source": "c09ae3bc-fbb1-4de5-b74f-2bd907d7d670-attachment.txt",
+          "type": "text/plain"
+        }
+      ],
+      "parameters": [],
+      "start": 1795617986835,
+      "stop": 1795617989664
+    }
+  ],
+  "attachments": [
+    {
+      "name": "TC-REL-AMOUNT-UI-002 — entered 0,01",
+      "source": "39bf31f5-abfd-4063-80f3-9e42a83ceb07-attachment.png",
+      "type": "image/png"
+    },
+    {
+      "name": "TC-REL-AMOUNT-UI-002 — saved and reread",
+      "source": "ee3b2895-0787-414d-a8ef-829406697a79-attachment.png",
+      "type": "image/png"
+    },
+    {
+      "name": "TC-REL-AMOUNT-UI-002 - final state",
+      "source": "bf38012a-6919-4c89-a42f-b822f1231654-attachment.png",
+      "type": "image/png"
+    }
+  ],
+  "parameters": [
+    {
+      "name": "value",
+      "value": "0.01"
+    },
+    {
+      "name": "URL",
+      "value": "https://dev.cukerochka.sbs/relocations"
+    },
+    {
+      "name": "URL",
+      "value": "https://dev.cukerochka.sbs/relocations"
+    }
+  ],
+  "start": 1795617974686,
+  "stop": 1795617989988
+}

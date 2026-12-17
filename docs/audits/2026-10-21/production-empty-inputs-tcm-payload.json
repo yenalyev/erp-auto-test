@@ -1,0 +1,343 @@
+{
+  "feature": {
+    "projectId": 1,
+    "featureId": "REQ-PROD-EMPTY",
+    "parentFeatureId": "REQ-MFG-002",
+    "module": "MFG",
+    "title": "Виробництво — валідація порожніх inputs",
+    "priority": "HIGH",
+    "description": "Порожня/неповна сировина, порожні поля, атомарність, точне списання, регресія редагування; Керівник локації та Екіпажі: облік.",
+    "documentation": "# Виробництво — валідація порожніх inputs\n\nДата: 21.10.2026. TCM: `REQ-MFG-002` → `REQ-PROD-EMPTY`.\n\n## Вимога та межі\n\nДодати перевірки, що створення виробництва не дозволяє випуск продукції без обов'язкової сировини або з порожніми значеннями. Негативний запит повинен повертати HTTP 400 з поясненням поля, не створювати записи журналу й готові партії, не змінювати залишки та кількості партій сировини.\n\nПеревіряються дві окремі персони без адміністративних прав: «Керівник локації» та «Керівник локації» + «Екіпажі: облік». Друга персона відповідає комбінації прав із запиту. Обидві отримують права лише на власну тестову виробничу локацію; UserFixture перевіряє збережені grants. Позитивні API/UI сценарії підтверджують, що негативний результат не спричинений відсутністю доступу.\n\n`inputs` означає список звичайної сировини в `items[i]`. Для тестової техкарти потрібні два компоненти. Порожній список, відсутнє поле, `null` і пропущений компонент не мають дозволяти безкоштовне виробництво. Вимога щодо карт, які за задумом узагалі не мають сировини, тут не встановлюється. Валідація альтернативних груп покрита окремим набором `ProductionAlternativeInputsTest`.\n\n## Контракт клієнта\n\nСтворення: `tk-ui/src/pages/production/create/useProductionCreate.ts`, `handleSubmit` надсилає `shift` і `items` із productId, techMapId, amount, date, batchNumber, outputs, inputs, alternativeInputs. Для кожного inputs передає resourceId, числову норму amount та batchUuid за ручного вибору партії. Норму звичайної сировини екран показує з техкарти; API-негативи навмисно змінюють цей payload для перевірки обходу UI.\n\nФорма `ProductionCreateProductMainPage` блокує порожню кількість/дату, невибраний продукт/техкарту та партію сировини. Номер готової партії перевіряється також нативним `required`. UI тести працюють із реальною формою, спостерігають POST і перевіряють залишки через API.\n\nРедагування: `tk-ui/src/pages/production/update/useProductionUpdate.ts` не надсилає inputs повторно. Збережені компоненти мають залишитися джерелом перерахунку після зміни кількості. Валідація створення не повинна забороняти такий PUT.\n\n## Критерії приймання\n\n- **AC-01:** Створення за техкартою з обов'язковою сировиною відхиляє inputs=[], null, відсутнє поле та неповний набір компонентів; повертає HTTP 400 з помилкою inputs без зміни журналу, запасів і партій.\n- **AC-02:** Порожній рядок сировини, порожній resourceId або amount, нульовий чи від'ємний amount відхиляються HTTP 400 з помилкою поля; пакет із валідним та невалідним item повністю відкочується.\n- **AC-03:** Обидві персони можуть створити валідне виробництво з точним списанням кожного компонента; редагування без повторного надсилання inputs зберігає склад сировини й коректно перераховує запаси.\n- **AC-04:** У формі для обох персон порожні кількість, дата, номер готової партії та невибрана партія попартійної сировини не дозволяють збереження; заповнення відновлює валідність, а валідний POST містить усю сировину.\n\n## Автоматизовані кейси\n\nКожен кейс виконується для обох персон. Параметри виконуються послідовно.\n\n### TC-PROD-EMPTY-API-001 — Порожній список сировини [AC-01]\nАвтотест: `ProductionEmptyInputsApiTest#emptyInputsAreRejected`.\n1. Створити валідний payload за техкартою з двома компонентами й валідною зміною.\n2. По черзі передати inputs=[], inputs=null або прибрати поле.\n3. Перевірити відповідь, журнал, залишки всіх трьох ресурсів та всі їх партії.\nОчікування: HTTP 400, поле inputs; повна незмінність знімка. 6 виконань.\n\n### TC-PROD-EMPTY-API-002 — Порожні поля рядка сировини [AC-02]\nАвтотест: `ProductionEmptyInputsApiTest#emptyInputFieldsAreRejected`.\n1. Зберегти валідні заголовок, другий компонент та outputs.\n2. У першому компоненті передати {}, resourceId=null, amount=null, amount=0, amount=-1.\n3. Перевірити помилку inputs і відсутність побічних змін.\nОчікування: HTTP 400, помилка поля, незмінні журнал/залишки/партії. 10 виконань.\n\n### TC-PROD-EMPTY-API-003 — Пропущений обов'язковий компонент [AC-01]\nАвтотест: `ProductionEmptyInputsApiTest#missingRequiredComponentIsRejected`.\n1. Прибрати другий із двох компонентів валідної техкарти.\n2. Відправити POST та порівняти повний знімок до/після.\nОчікування: HTTP 400 з inputs, жодного виробництва або списання. 2 виконання.\n\n### TC-PROD-EMPTY-API-004 — Атомарність пакетного створення [AC-02]\nАвтотест: `ProductionEmptyInputsApiTest#invalidBulkItemRollsBackValidItem`.\n1. Об'єднати валідний item та інший item з inputs=[] в один POST.\n2. Перевірити відповідь і знімки журналу, запасів, партій.\nОчікування: HTTP 400; жоден item не збережено. 2 виконання.\n\n### TC-PROD-EMPTY-API-005 — Валідна сировина та права [AC-03]\nАвтотест: `ProductionEmptyInputsApiTest#validInputsConsumeEveryComponent`.\n1. Створити одну одиницю з двома валідними компонентами.\n2. Прочитати запис через GET тією самою персоною.\n3. Перевірити +1 запис, +1 готової продукції й списання кожного компонента за нормою.\nОчікування: HTTP 200, збережена кількість 1 і точні дельти. 2 виконання.\n\n### TC-PROD-EMPTY-API-006 — Редагування без повторного inputs [AC-03]\nАвтотест: `ProductionEmptyInputsApiTest#editWithoutResendingInputsPreservesConsumption`.\n1. Створити валідний запис на одну одиницю.\n2. Відправити PUT на дві одиниці з тим самим номером партії, без поля inputs, як реальний клієнт.\n3. Прочитати GET; перевірити незмінну кількість записів і додаткове списання кожного компонента.\nОчікування: HTTP 200, кількість 2, +1 готової продукції та списання додаткової норми. 2 виконання.\n\n### TC-PROD-EMPTY-UI-001 — Порожні обов'язкові поля [AC-04]\nАвтотест: `ProductionEmptyInputsUiTest#blankRequiredFieldsPreventSubmission`.\n1. Відкрити й заповнити валідну форму у workspace власної локації.\n2. По черзі очистити кількість, дату й номер партії; перевірити disabled або нативне required.\n3. Перевірити відсутність POST/змін запасів і відновлення валідності після заповнення.\nОчікування: порожні поля блокують збереження; після заповнення кнопка доступна. 2 виконання.\n\n### TC-PROD-EMPTY-UI-002 — Порожній вибір партії сировини [AC-04]\nАвтотест: `ProductionEmptyInputsUiTest#missingRawBatchPreventsSubmission`.\n1. Увімкнути ручний вибір партії лише для власного компонента.\n2. Відкрити форму й дочекатися завантаження партій, залишити вибір порожнім.\n3. Перевірити блокування, вибрати партію A, перевірити відновлення валідності.\nОчікування: до вибору збереження недоступне; POST і зміни запасів відсутні. 2 виконання.\n\n### TC-PROD-EMPTY-UI-003 — Повний inputs у реальному POST [AC-04]\nАвтотест: `ProductionEmptyInputsUiTest#validFormSendsCompleteInputsAndConsumesStock`.\n1. Заповнити реальну форму й натиснути збереження.\n2. Перевірити фактичний POST: два inputs із додатними resourceId та amount.\n3. Дочекатися журналу; перевірити +1 запис/продукт і точне списання двох компонентів.\nОчікування: HTTP 200, повний inputs, точні дельти запасів. 2 виконання.\n\n## Запуск та очищення\n\nНабір `production-empty-inputs`: 9 кейсів, 30 параметризованих виконань (24 API + 6 UI). Класи включені також у production, regression та UI-клас у ui.\n\n```powershell\nmvn test '-Denv=dev' '-Dsuite=production-empty-inputs' '-Duse.database=false' '-Dssh.enabled=false' '-Dframework.browser.channel=chrome' '-Dtcm.enabled=false' '-Dgoogle.sheets.enabled=false' '-Dsuite.artifact.sweep=false'\n```\n\nІзольовані локація, три ресурси, техкарта, зміна, два користувачі й запаси. Після кожного виконання прибираються всі створені записи, включно з помилково прийнятими негативними POST. Після класу деактивуються користувачі, техкарта, ресурси, очищаються запаси, вимикається ручний облік партій та архівується локація; сесія OWNER_1 відновлюється. Продукт забороняє видалення останньої зміни: вона залишається прив'язаною до власної архівованої локації. Якщо є інша зміна, створена тестом зміна видаляється. Наявні дані інших користувачів не змінюються. БД та SSH не потрібні.\n\nДжерело правди про результат — звіт фактичного dev-прогону; наявність кейсу в TCM не означає PASS. ERP production/staging у цьому завданні не запускається: prod/stage стосуються сховищ TCM.\n\n## Спостереження на dev 21.10.2026\n\n- `inputs=null` та відсутнє поле inputs повертають HTTP 500 `Something went wrong` для обох персон. Очікування: HTTP 400 з поясненням поля, без зміни даних. Знімки запасів/партій/журналу залишилися незмінними.\n- Неповний inputs (один із двох обов'язкових компонентів) повертає HTTP 200 для обох персон: створюється одна одиниця продукції та списується лише переданий компонент. Очікування: HTTP 400 без створення/списання. Помилково створені записи видалено cleanup.\n- Усі шість UI-виконань пройшли: порожні поля, вибір партії сировини та валідне збереження для двох персон.\n- `framework`: 100 PASS, 0 FAIL, 0 SKIP, включно з `RegressionSuiteCompletenessTest`.\n\nДефекти перевіряються за очікуваною поведінкою; 500 і неповне списання не зараховуються як PASS. [Фактичні результати й докази](audits/2026-10-21/production-empty-inputs-dev-report.md).\n"
+  },
+  "criteria": [
+    {
+      "featureId": "REQ-PROD-EMPTY",
+      "acKey": "AC-01",
+      "text": "Створення за техкартою з обов'язковою сировиною відхиляє inputs=[], null, відсутнє поле та неповний набір компонентів; повертає HTTP 400 з помилкою inputs без зміни журналу, запасів і партій."
+    },
+    {
+      "featureId": "REQ-PROD-EMPTY",
+      "acKey": "AC-02",
+      "text": "Порожній рядок сировини, порожній resourceId або amount, нульовий чи від'ємний amount відхиляються HTTP 400 з помилкою поля; пакет із валідним та невалідним item повністю відкочується."
+    },
+    {
+      "featureId": "REQ-PROD-EMPTY",
+      "acKey": "AC-03",
+      "text": "Обидві персони можуть створити валідне виробництво з точним списанням кожного компонента; редагування без повторного надсилання inputs зберігає склад сировини й коректно перераховує запаси."
+    },
+    {
+      "featureId": "REQ-PROD-EMPTY",
+      "acKey": "AC-04",
+      "text": "У формі для обох персон порожні кількість, дата, номер готової партії та невибрана партія попартійної сировини не дозволяють збереження; заповнення відновлює валідність, а валідний POST містить усю сировину."
+    }
+  ],
+  "cases": [
+    {
+      "projectId": 1,
+      "featureId": "REQ-PROD-EMPTY",
+      "acKey": "AC-01",
+      "testId": "TC-PROD-EMPTY-API-001",
+      "title": "Порожній список сировини",
+      "description": "ProductionEmptyInputsApiTest#emptyInputsAreRejected; suite production-empty-inputs. Автотест: `ProductionEmptyInputsApiTest#emptyInputsAreRejected`.\n1. Створити валідний payload за техкартою з двома компонентами й валідною зміною.\n2. По черзі передати inputs=[], inputs=null або прибрати поле.\n3. Перевірити відповідь, журнал, залишки всіх трьох ресурсів та всі їх партії.\nОчікування: HTTP 400, поле inputs; повна незмінність знімка. 6 виконань.",
+      "preconditions": "ERP dev. Окремо: Керівник локації; Керівник локації + Екіпажі: облік. Права лише на власну виробничу локацію. Chrome; без БД/SSH.",
+      "testData": "ProductionEmptyInputsFixture: власні локація, 3 ресурси, техкарта з 2 inputs, зміна, 2 користувачі. Точні знімки журналу/запасів/партій. Cleanup після кожного виконання та класу.",
+      "expectedResult": "HTTP 400, поле inputs; повна незмінність знімка. 6 виконань.",
+      "status": "ACTIVE",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "testType": "FUNCTIONAL",
+      "tags": "production,empty-inputs,validation,rbac,automated,dev",
+      "apiAutomationIds": [
+        "TC-PROD-EMPTY-API-001"
+      ],
+      "uiAutomationIds": [],
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Створити валідний payload за техкартою з двома компонентами й валідною зміною."
+        },
+        {
+          "stepOrder": 2,
+          "actionText": "По черзі передати inputs=[], inputs=null або прибрати поле."
+        },
+        {
+          "stepOrder": 3,
+          "actionText": "Перевірити відповідь, журнал, залишки всіх трьох ресурсів та всі їх партії.",
+          "expectedText": "HTTP 400, поле inputs; повна незмінність знімка. 6 виконань."
+        }
+      ]
+    },
+    {
+      "projectId": 1,
+      "featureId": "REQ-PROD-EMPTY",
+      "acKey": "AC-02",
+      "testId": "TC-PROD-EMPTY-API-002",
+      "title": "Порожні поля рядка сировини",
+      "description": "ProductionEmptyInputsApiTest#emptyInputFieldsAreRejected; suite production-empty-inputs. Автотест: `ProductionEmptyInputsApiTest#emptyInputFieldsAreRejected`.\n1. Зберегти валідні заголовок, другий компонент та outputs.\n2. У першому компоненті передати {}, resourceId=null, amount=null, amount=0, amount=-1.\n3. Перевірити помилку inputs і відсутність побічних змін.\nОчікування: HTTP 400, помилка поля, незмінні журнал/залишки/партії. 10 виконань.",
+      "preconditions": "ERP dev. Окремо: Керівник локації; Керівник локації + Екіпажі: облік. Права лише на власну виробничу локацію. Chrome; без БД/SSH.",
+      "testData": "ProductionEmptyInputsFixture: власні локація, 3 ресурси, техкарта з 2 inputs, зміна, 2 користувачі. Точні знімки журналу/запасів/партій. Cleanup після кожного виконання та класу.",
+      "expectedResult": "HTTP 400, помилка поля, незмінні журнал/залишки/партії. 10 виконань.",
+      "status": "ACTIVE",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "testType": "FUNCTIONAL",
+      "tags": "production,empty-inputs,validation,rbac,automated,dev",
+      "apiAutomationIds": [
+        "TC-PROD-EMPTY-API-002"
+      ],
+      "uiAutomationIds": [],
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Зберегти валідні заголовок, другий компонент та outputs."
+        },
+        {
+          "stepOrder": 2,
+          "actionText": "У першому компоненті передати {}, resourceId=null, amount=null, amount=0, amount=-1."
+        },
+        {
+          "stepOrder": 3,
+          "actionText": "Перевірити помилку inputs і відсутність побічних змін.",
+          "expectedText": "HTTP 400, помилка поля, незмінні журнал/залишки/партії. 10 виконань."
+        }
+      ]
+    },
+    {
+      "projectId": 1,
+      "featureId": "REQ-PROD-EMPTY",
+      "acKey": "AC-01",
+      "testId": "TC-PROD-EMPTY-API-003",
+      "title": "Пропущений обов'язковий компонент",
+      "description": "ProductionEmptyInputsApiTest#missingRequiredComponentIsRejected; suite production-empty-inputs. Автотест: `ProductionEmptyInputsApiTest#missingRequiredComponentIsRejected`.\n1. Прибрати другий із двох компонентів валідної техкарти.\n2. Відправити POST та порівняти повний знімок до/після.\nОчікування: HTTP 400 з inputs, жодного виробництва або списання. 2 виконання.",
+      "preconditions": "ERP dev. Окремо: Керівник локації; Керівник локації + Екіпажі: облік. Права лише на власну виробничу локацію. Chrome; без БД/SSH.",
+      "testData": "ProductionEmptyInputsFixture: власні локація, 3 ресурси, техкарта з 2 inputs, зміна, 2 користувачі. Точні знімки журналу/запасів/партій. Cleanup після кожного виконання та класу.",
+      "expectedResult": "HTTP 400 з inputs, жодного виробництва або списання. 2 виконання.",
+      "status": "ACTIVE",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "testType": "FUNCTIONAL",
+      "tags": "production,empty-inputs,validation,rbac,automated,dev",
+      "apiAutomationIds": [
+        "TC-PROD-EMPTY-API-003"
+      ],
+      "uiAutomationIds": [],
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Прибрати другий із двох компонентів валідної техкарти."
+        },
+        {
+          "stepOrder": 2,
+          "actionText": "Відправити POST та порівняти повний знімок до/після.",
+          "expectedText": "HTTP 400 з inputs, жодного виробництва або списання. 2 виконання."
+        }
+      ]
+    },
+    {
+      "projectId": 1,
+      "featureId": "REQ-PROD-EMPTY",
+      "acKey": "AC-02",
+      "testId": "TC-PROD-EMPTY-API-004",
+      "title": "Атомарність пакетного створення",
+      "description": "ProductionEmptyInputsApiTest#invalidBulkItemRollsBackValidItem; suite production-empty-inputs. Автотест: `ProductionEmptyInputsApiTest#invalidBulkItemRollsBackValidItem`.\n1. Об'єднати валідний item та інший item з inputs=[] в один POST.\n2. Перевірити відповідь і знімки журналу, запасів, партій.\nОчікування: HTTP 400; жоден item не збережено. 2 виконання.",
+      "preconditions": "ERP dev. Окремо: Керівник локації; Керівник локації + Екіпажі: облік. Права лише на власну виробничу локацію. Chrome; без БД/SSH.",
+      "testData": "ProductionEmptyInputsFixture: власні локація, 3 ресурси, техкарта з 2 inputs, зміна, 2 користувачі. Точні знімки журналу/запасів/партій. Cleanup після кожного виконання та класу.",
+      "expectedResult": "HTTP 400; жоден item не збережено. 2 виконання.",
+      "status": "ACTIVE",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "testType": "FUNCTIONAL",
+      "tags": "production,empty-inputs,validation,rbac,automated,dev",
+      "apiAutomationIds": [
+        "TC-PROD-EMPTY-API-004"
+      ],
+      "uiAutomationIds": [],
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Об'єднати валідний item та інший item з inputs=[] в один POST."
+        },
+        {
+          "stepOrder": 2,
+          "actionText": "Перевірити відповідь і знімки журналу, запасів, партій.",
+          "expectedText": "HTTP 400; жоден item не збережено. 2 виконання."
+        }
+      ]
+    },
+    {
+      "projectId": 1,
+      "featureId": "REQ-PROD-EMPTY",
+      "acKey": "AC-03",
+      "testId": "TC-PROD-EMPTY-API-005",
+      "title": "Валідна сировина та права",
+      "description": "ProductionEmptyInputsApiTest#validInputsConsumeEveryComponent; suite production-empty-inputs. Автотест: `ProductionEmptyInputsApiTest#validInputsConsumeEveryComponent`.\n1. Створити одну одиницю з двома валідними компонентами.\n2. Прочитати запис через GET тією самою персоною.\n3. Перевірити +1 запис, +1 готової продукції й списання кожного компонента за нормою.\nОчікування: HTTP 200, збережена кількість 1 і точні дельти. 2 виконання.",
+      "preconditions": "ERP dev. Окремо: Керівник локації; Керівник локації + Екіпажі: облік. Права лише на власну виробничу локацію. Chrome; без БД/SSH.",
+      "testData": "ProductionEmptyInputsFixture: власні локація, 3 ресурси, техкарта з 2 inputs, зміна, 2 користувачі. Точні знімки журналу/запасів/партій. Cleanup після кожного виконання та класу.",
+      "expectedResult": "HTTP 200, збережена кількість 1 і точні дельти. 2 виконання.",
+      "status": "ACTIVE",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "testType": "FUNCTIONAL",
+      "tags": "production,empty-inputs,validation,rbac,automated,dev",
+      "apiAutomationIds": [
+        "TC-PROD-EMPTY-API-005"
+      ],
+      "uiAutomationIds": [],
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Створити одну одиницю з двома валідними компонентами."
+        },
+        {
+          "stepOrder": 2,
+          "actionText": "Прочитати запис через GET тією самою персоною."
+        },
+        {
+          "stepOrder": 3,
+          "actionText": "Перевірити +1 запис, +1 готової продукції й списання кожного компонента за нормою.",
+          "expectedText": "HTTP 200, збережена кількість 1 і точні дельти. 2 виконання."
+        }
+      ]
+    },
+    {
+      "projectId": 1,
+      "featureId": "REQ-PROD-EMPTY",
+      "acKey": "AC-03",
+      "testId": "TC-PROD-EMPTY-API-006",
+      "title": "Редагування без повторного inputs",
+      "description": "ProductionEmptyInputsApiTest#editWithoutResendingInputsPreservesConsumption; suite production-empty-inputs. Автотест: `ProductionEmptyInputsApiTest#editWithoutResendingInputsPreservesConsumption`.\n1. Створити валідний запис на одну одиницю.\n2. Відправити PUT на дві одиниці з тим самим номером партії, без поля inputs, як реальний клієнт.\n3. Прочитати GET; перевірити незмінну кількість записів і додаткове списання кожного компонента.\nОчікування: HTTP 200, кількість 2, +1 готової продукції та списання додаткової норми. 2 виконання.",
+      "preconditions": "ERP dev. Окремо: Керівник локації; Керівник локації + Екіпажі: облік. Права лише на власну виробничу локацію. Chrome; без БД/SSH.",
+      "testData": "ProductionEmptyInputsFixture: власні локація, 3 ресурси, техкарта з 2 inputs, зміна, 2 користувачі. Точні знімки журналу/запасів/партій. Cleanup після кожного виконання та класу.",
+      "expectedResult": "HTTP 200, кількість 2, +1 готової продукції та списання додаткової норми. 2 виконання.",
+      "status": "ACTIVE",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "testType": "FUNCTIONAL",
+      "tags": "production,empty-inputs,validation,rbac,automated,dev",
+      "apiAutomationIds": [
+        "TC-PROD-EMPTY-API-006"
+      ],
+      "uiAutomationIds": [],
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Створити валідний запис на одну одиницю."
+        },
+        {
+          "stepOrder": 2,
+          "actionText": "Відправити PUT на дві одиниці з тим самим номером партії, без поля inputs, як реальний клієнт."
+        },
+        {
+          "stepOrder": 3,
+          "actionText": "Прочитати GET; перевірити незмінну кількість записів і додаткове списання кожного компонента.",
+          "expectedText": "HTTP 200, кількість 2, +1 готової продукції та списання додаткової норми. 2 виконання."
+        }
+      ]
+    },
+    {
+      "projectId": 1,
+      "featureId": "REQ-PROD-EMPTY",
+      "acKey": "AC-04",
+      "testId": "TC-PROD-EMPTY-UI-001",
+      "title": "Порожні обов'язкові поля",
+      "description": "ProductionEmptyInputsUiTest#blankRequiredFieldsPreventSubmission; suite production-empty-inputs. Автотест: `ProductionEmptyInputsUiTest#blankRequiredFieldsPreventSubmission`.\n1. Відкрити й заповнити валідну форму у workspace власної локації.\n2. По черзі очистити кількість, дату й номер партії; перевірити disabled або нативне required.\n3. Перевірити відсутність POST/змін запасів і відновлення валідності після заповнення.\nОчікування: порожні поля блокують збереження; після заповнення кнопка доступна. 2 виконання.",
+      "preconditions": "ERP dev. Окремо: Керівник локації; Керівник локації + Екіпажі: облік. Права лише на власну виробничу локацію. Chrome; без БД/SSH.",
+      "testData": "ProductionEmptyInputsFixture: власні локація, 3 ресурси, техкарта з 2 inputs, зміна, 2 користувачі. Точні знімки журналу/запасів/партій. Cleanup після кожного виконання та класу.",
+      "expectedResult": "порожні поля блокують збереження; після заповнення кнопка доступна. 2 виконання.",
+      "status": "ACTIVE",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "testType": "UI",
+      "tags": "production,empty-inputs,validation,rbac,automated,dev",
+      "apiAutomationIds": [],
+      "uiAutomationIds": [
+        "TC-PROD-EMPTY-UI-001"
+      ],
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Відкрити й заповнити валідну форму у workspace власної локації."
+        },
+        {
+          "stepOrder": 2,
+          "actionText": "По черзі очистити кількість, дату й номер партії; перевірити disabled або нативне required."
+        },
+        {
+          "stepOrder": 3,
+          "actionText": "Перевірити відсутність POST/змін запасів і відновлення валідності після заповнення.",
+          "expectedText": "порожні поля блокують збереження; після заповнення кнопка доступна. 2 виконання."
+        }
+      ]
+    },
+    {
+      "projectId": 1,
+      "featureId": "REQ-PROD-EMPTY",
+      "acKey": "AC-04",
+      "testId": "TC-PROD-EMPTY-UI-002",
+      "title": "Порожній вибір партії сировини",
+      "description": "ProductionEmptyInputsUiTest#missingRawBatchPreventsSubmission; suite production-empty-inputs. Автотест: `ProductionEmptyInputsUiTest#missingRawBatchPreventsSubmission`.\n1. Увімкнути ручний вибір партії лише для власного компонента.\n2. Відкрити форму й дочекатися завантаження партій, залишити вибір порожнім.\n3. Перевірити блокування, вибрати партію A, перевірити відновлення валідності.\nОчікування: до вибору збереження недоступне; POST і зміни запасів відсутні. 2 виконання.",
+      "preconditions": "ERP dev. Окремо: Керівник локації; Керівник локації + Екіпажі: облік. Права лише на власну виробничу локацію. Chrome; без БД/SSH.",
+      "testData": "ProductionEmptyInputsFixture: власні локація, 3 ресурси, техкарта з 2 inputs, зміна, 2 користувачі. Точні знімки журналу/запасів/партій. Cleanup після кожного виконання та класу.",
+      "expectedResult": "до вибору збереження недоступне; POST і зміни запасів відсутні. 2 виконання.",
+      "status": "ACTIVE",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "testType": "UI",
+      "tags": "production,empty-inputs,validation,rbac,automated,dev",
+      "apiAutomationIds": [],
+      "uiAutomationIds": [
+        "TC-PROD-EMPTY-UI-002"
+      ],
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Увімкнути ручний вибір партії лише для власного компонента."
+        },
+        {
+          "stepOrder": 2,
+          "actionText": "Відкрити форму й дочекатися завантаження партій, залишити вибір порожнім."
+        },
+        {
+          "stepOrder": 3,
+          "actionText": "Перевірити блокування, вибрати партію A, перевірити відновлення валідності.",
+          "expectedText": "до вибору збереження недоступне; POST і зміни запасів відсутні. 2 виконання."
+        }
+      ]
+    },
+    {
+      "projectId": 1,
+      "featureId": "REQ-PROD-EMPTY",
+      "acKey": "AC-04",
+      "testId": "TC-PROD-EMPTY-UI-003",
+      "title": "Повний inputs у реальному POST",
+      "description": "ProductionEmptyInputsUiTest#validFormSendsCompleteInputsAndConsumesStock; suite production-empty-inputs. Автотест: `ProductionEmptyInputsUiTest#validFormSendsCompleteInputsAndConsumesStock`.\n1. Заповнити реальну форму й натиснути збереження.\n2. Перевірити фактичний POST: два inputs із додатними resourceId та amount.\n3. Дочекатися журналу; перевірити +1 запис/продукт і точне списання двох компонентів.\nОчікування: HTTP 200, повний inputs, точні дельти запасів. 2 виконання.",
+      "preconditions": "ERP dev. Окремо: Керівник локації; Керівник локації + Екіпажі: облік. Права лише на власну виробничу локацію. Chrome; без БД/SSH.",
+      "testData": "ProductionEmptyInputsFixture: власні локація, 3 ресурси, техкарта з 2 inputs, зміна, 2 користувачі. Точні знімки журналу/запасів/партій. Cleanup після кожного виконання та класу.",
+      "expectedResult": "HTTP 200, повний inputs, точні дельти запасів. 2 виконання.",
+      "status": "ACTIVE",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "testType": "UI",
+      "tags": "production,empty-inputs,validation,rbac,automated,dev",
+      "apiAutomationIds": [],
+      "uiAutomationIds": [
+        "TC-PROD-EMPTY-UI-003"
+      ],
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Заповнити реальну форму й натиснути збереження."
+        },
+        {
+          "stepOrder": 2,
+          "actionText": "Перевірити фактичний POST: два inputs із додатними resourceId та amount."
+        },
+        {
+          "stepOrder": 3,
+          "actionText": "Дочекатися журналу; перевірити +1 запис/продукт і точне списання двох компонентів.",
+          "expectedText": "HTTP 200, повний inputs, точні дельти запасів. 2 виконання."
+        }
+      ]
+    }
+  ]
+}

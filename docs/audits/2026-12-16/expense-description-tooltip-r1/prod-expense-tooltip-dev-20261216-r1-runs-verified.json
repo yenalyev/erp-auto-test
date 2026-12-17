@@ -1,0 +1,210 @@
+{
+  "endpoint": "http://tcm.local",
+  "runs": [
+    {
+      "featureId": "REQ-WMS-EXPENSE",
+      "imported": {
+        "runId": 640,
+        "matched": 16,
+        "created": 16,
+        "updated": 0,
+        "skippedManual": 0,
+        "skippedOutOfScope": 0,
+        "unmatched": [],
+        "outOfScope": []
+      },
+      "run": {
+        "id": 640,
+        "name": "AUTO Списання витрат — expense-tooltip-dev-20261216-r1",
+        "status": "COMPLETED",
+        "environment": "dev",
+        "version": null,
+        "assignee": "autotest",
+        "testPlanId": 125,
+        "testPlanName": "AUTO TP REQ-WMS-EXPENSE",
+        "startedAt": "2026-12-16T08:07:19.046162",
+        "completedAt": "2026-12-16T08:07:19.980148",
+        "createdAt": "2026-12-16T08:07:19.04645",
+        "items": [
+          {
+            "id": 22034,
+            "testId": "TC-EXP-API-001",
+            "title": "Збереження, точні залишки, редагування та видалення",
+            "status": "PASS",
+            "actualResult": null,
+            "comment": null,
+            "defectId": null,
+            "automationTestId": "TC-EXP-API-001",
+            "executedAt": "2026-12-16T09:55:26"
+          },
+          {
+            "id": 22035,
+            "testId": "TC-EXP-API-002",
+            "title": "Обов’язкові поля, кількості та атомарність відмови",
+            "status": "PASS",
+            "actualResult": null,
+            "comment": null,
+            "defectId": null,
+            "automationTestId": "TC-EXP-API-002",
+            "executedAt": "2026-12-16T09:54:41"
+          },
+          {
+            "id": 22036,
+            "testId": "TC-EXP-API-003",
+            "title": "FIFO та відновлення вихідних партій",
+            "status": "PASS",
+            "actualResult": null,
+            "comment": null,
+            "defectId": null,
+            "automationTestId": "TC-EXP-API-003",
+            "executedAt": "2026-12-16T09:54:37"
+          },
+          {
+            "id": 22037,
+            "testId": "TC-EXP-API-004",
+            "title": "Поєднані фільтри, підсумки, пагінація та вміст Excel",
+            "status": "PASS",
+            "actualResult": null,
+            "comment": null,
+            "defectId": null,
+            "automationTestId": "TC-EXP-API-004",
+            "executedAt": "2026-12-16T09:54:12"
+          },
+          {
+            "id": 22038,
+            "testId": "TC-EXP-API-005",
+            "title": "Ізоляція локацій і заборона без права",
+            "status": "PASS",
+            "actualResult": null,
+            "comment": null,
+            "defectId": null,
+            "automationTestId": "TC-EXP-API-005",
+            "executedAt": "2026-12-16T09:55:36"
+          },
+          {
+            "id": 22039,
+            "testId": "TC-EXP-API-006",
+            "title": "Конкурентні сумісні та конфліктні списання",
+            "status": "PASS",
+            "actualResult": null,
+            "comment": null,
+            "defectId": null,
+            "automationTestId": "TC-EXP-API-006",
+            "executedAt": "2026-12-16T09:54:22"
+          },
+          {
+            "id": 22040,
+            "testId": "TC-EXP-API-007",
+            "title": "Конкурентне редагування і видалення одного списання",
+            "status": "PASS",
+            "actualResult": null,
+            "comment": null,
+            "defectId": null,
+            "automationTestId": "TC-EXP-API-007",
+            "executedAt": "2026-12-16T09:54:32"
+          },
+          {
+            "id": 22041,
+            "testId": "TC-EXP-UI-001",
+            "title": "Сайдбар, доступність вкладки, кнопки та колонки",
+            "status": "PASS",
+            "actualResult": null,
+            "comment": null,
+            "defectId": null,
+            "automationTestId": "TC-EXP-UI-001",
+            "executedAt": "2026-12-16T09:58:01"
+          },
+          {
+            "id": 22042,
+            "testId": "TC-EXP-UI-002",
+            "title": "Люди, години, пресети, матеріали та валідація форми",
+            "status": "PASS",
+            "actualResult": null,
+            "comment": null,
+            "defectId": null,
+            "automationTestId": "TC-EXP-UI-002",
+            "executedAt": "2026-12-16T09:57:35"
+          },
+          {
+            "id": 22043,
+            "testId": "TC-EXP-UI-003",
+            "title": "Створення, перегляд, редагування, видалення й вкладення",
+            "status": "PASS",
+            "actualResult": null,
+            "comment": null,
+            "defectId": null,
+            "automationTestId": "TC-EXP-UI-003",
+            "executedAt": "2026-12-16T09:56:13"
+          },
+          {
+            "id": 22044,
+            "testId": "TC-EXP-UI-004",
+            "title": "UI-фільтри, підсумки, Excel та пошук опису МШП",
+            "status": "FAIL",
+            "actualResult": "Locator expected to be visible\nCall log:\n  - Locator.expect with timeout 5000ms\n  - waiting for getByText(\"Пошук за описом\", new Page.GetByTextOptions().setExact(true))",
+            "comment": null,
+            "defectId": null,
+            "automationTestId": "TC-EXP-UI-004",
+            "executedAt": "2026-12-16T09:56:50"
+          },
+          {
+            "id": 22045,
+            "testId": "TC-EXP-UI-005",
+            "title": "Попартійний вибір у формі й точне списання",
+            "status": "PASS",
+            "actualResult": null,
+            "comment": null,
+            "defectId": null,
+            "automationTestId": "TC-EXP-UI-005",
+            "executedAt": "2026-12-16T09:57:21"
+          },
+          {
+            "id": 22046,
+            "testId": "TC-EXP-UI-006",
+            "title": "Заборона сайдбара і прямого UI-маршруту без права",
+            "status": "PASS",
+            "actualResult": null,
+            "comment": null,
+            "defectId": null,
+            "automationTestId": "TC-EXP-UI-006",
+            "executedAt": "2026-12-16T09:56:34"
+          },
+          {
+            "id": 22047,
+            "testId": "TC-EXP-UI-007",
+            "title": "Повний довгий багаторядковий опис у tooltip",
+            "status": "FAIL",
+            "actualResult": "Locator expected to be visible\nCall log:\n  - Locator.expect with timeout 5000ms\n  - waiting for locator(\"[data-slot='tooltip-content']:visible\")",
+            "comment": null,
+            "defectId": null,
+            "automationTestId": "TC-EXP-UI-007",
+            "executedAt": "2026-12-16T09:57:46"
+          },
+          {
+            "id": 22048,
+            "testId": "TC-EXP-UI-008",
+            "title": "Короткий опис і незалежні tooltip сусідніх записів",
+            "status": "FAIL",
+            "actualResult": "Locator expected to be visible\nCall log:\n  - Locator.expect with timeout 5000ms\n  - waiting for locator(\"[data-slot='tooltip-content']:visible\")",
+            "comment": null,
+            "defectId": null,
+            "automationTestId": "TC-EXP-UI-008",
+            "executedAt": "2026-12-16T09:58:13"
+          },
+          {
+            "id": 22049,
+            "testId": "TC-EXP-UI-009",
+            "title": "Актуальний tooltip після UI-редагування опису",
+            "status": "FAIL",
+            "actualResult": "Locator expected to be visible\nCall log:\n  - Locator.expect with timeout 5000ms\n  - waiting for locator(\"[data-slot='tooltip-content']:visible\")",
+            "comment": null,
+            "defectId": null,
+            "automationTestId": "TC-EXP-UI-009",
+            "executedAt": "2026-12-16T09:57:07"
+          }
+        ]
+      }
+    }
+  ],
+  "missingCases": []
+}

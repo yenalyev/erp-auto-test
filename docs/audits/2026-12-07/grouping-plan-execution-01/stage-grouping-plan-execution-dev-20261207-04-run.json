@@ -1,0 +1,93 @@
+{
+  "result": {
+    "runId": 215,
+    "matched": 6,
+    "created": 6,
+    "updated": 0,
+    "skippedManual": 0,
+    "skippedOutOfScope": 0,
+    "unmatched": [],
+    "outOfScope": []
+  },
+  "run": {
+    "id": 215,
+    "name": "AUTO Виконання плану по групуючій локації — grouping-plan-execution-dev-20261207-04",
+    "status": "COMPLETED",
+    "environment": "dev",
+    "version": null,
+    "assignee": "autotest",
+    "testPlanId": 52,
+    "testPlanName": "AUTO TP REQ-PLAN-EXECUTION-GROUP",
+    "startedAt": "2026-12-07T15:33:02.696336",
+    "completedAt": "2026-12-07T15:33:02.953972",
+    "createdAt": "2026-12-07T15:33:02.696648",
+    "items": [
+      {
+        "id": 17375,
+        "testId": "TC-PLAN-GROUP-UI-001",
+        "title": "Електроніка: ізольована групуюча локація",
+        "status": "FAIL",
+        "actualResult": "Locator expected to be visible\nCall log:\n  - Locator.expect with timeout 5000ms\n  - waiting for getByRole(AriaRole.TAB, new Page.GetByRoleOptions().setName(\"Виконання плану\").setExact(true))",
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-PLAN-GROUP-UI-001",
+        "executedAt": "2026-12-07T17:29:49"
+      },
+      {
+        "id": 17376,
+        "testId": "TC-PLAN-GROUP-UI-002",
+        "title": "Неметали: ізольована групуюча локація",
+        "status": "FAIL",
+        "actualResult": "Locator expected to be visible\nCall log:\n  - Locator.expect with timeout 5000ms\n  - waiting for getByRole(AriaRole.TAB, new Page.GetByRoleOptions().setName(\"Виконання плану\").setExact(true))",
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-PLAN-GROUP-UI-002",
+        "executedAt": "2026-12-07T17:30:05"
+      },
+      {
+        "id": 17377,
+        "testId": "TC-PLAN-GROUP-UI-003",
+        "title": "Фактична Електроніка на dev: вибір у сайдбарі",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-PLAN-GROUP-UI-003",
+        "executedAt": "2026-12-07T17:29:23"
+      },
+      {
+        "id": 17378,
+        "testId": "TC-PLAN-GROUP-UI-004",
+        "title": "Фактичні Неметали на dev: вибір у сайдбарі",
+        "status": "BLOCKED",
+        "actualResult": "Середовище не містить активної локації з точною назвою «Неметали»",
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-PLAN-GROUP-UI-004",
+        "executedAt": "2026-12-07T17:29:43"
+      },
+      {
+        "id": 17379,
+        "testId": "TC-PLAN-GROUP-UI-005",
+        "title": "Перемикання виробничої локації й двох груп",
+        "status": "FAIL",
+        "actualResult": "Locator expected to be visible\nCall log:\n  - Locator.expect with timeout 5000ms\n  - waiting for getByRole(AriaRole.TAB, new Page.GetByRoleOptions().setName(\"Виконання плану\").setExact(true))",
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-PLAN-GROUP-UI-005",
+        "executedAt": "2026-12-07T17:30:15"
+      },
+      {
+        "id": 17380,
+        "testId": "TC-PLAN-GROUP-UI-006",
+        "title": "Контроль без PRODUCE/PRODUCTION_GROUP приховує вкладку",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-PLAN-GROUP-UI-006",
+        "executedAt": "2026-12-07T17:29:59"
+      }
+    ]
+  }
+}

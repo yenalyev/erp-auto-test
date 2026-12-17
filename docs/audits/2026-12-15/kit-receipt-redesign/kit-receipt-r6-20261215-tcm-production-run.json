@@ -1,0 +1,187 @@
+{
+  "endpoint": "http://tcm.local",
+  "imported": {
+    "runId": 628,
+    "matched": 3,
+    "created": 3,
+    "updated": 0,
+    "skippedManual": 0,
+    "skippedOutOfScope": 0,
+    "unmatched": [],
+    "outOfScope": []
+  },
+  "run": {
+    "id": 628,
+    "name": "AUTO Отримання комплектів — kit-receipt-r6",
+    "status": "COMPLETED",
+    "environment": "dev",
+    "version": null,
+    "assignee": "autotest",
+    "testPlanId": 124,
+    "testPlanName": "AUTO TP REQ-EQU-KIT-RECEIPT",
+    "startedAt": "2026-12-15T14:59:45.931182",
+    "completedAt": "2026-12-15T14:59:46.086957",
+    "createdAt": "2026-12-15T14:59:45.931286",
+    "items": [
+      {
+        "id": 21984,
+        "testId": "TC-KIT-RCV-UI-001",
+        "title": "Блоки, видалення й повернення складової та зміна назви",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-KIT-RCV-UI-001",
+        "executedAt": "2026-12-15T16:58:17"
+      },
+      {
+        "id": 21985,
+        "testId": "TC-KIT-RCV-UI-002",
+        "title": "Зберегти як шаблон увімкнено за замовчуванням",
+        "status": "FAIL",
+        "actualResult": "Locator expected to be visible\nCall log:\n  - Locator.expect with timeout 5000ms\n  - waiting for getByRole(AriaRole.CHECKBOX, new Page.GetByRoleOptions().setName(\"Зберегти як шаблон\"))",
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-KIT-RCV-UI-002",
+        "executedAt": "2026-12-15T16:57:27"
+      },
+      {
+        "id": 21986,
+        "testId": "TC-KIT-RCV-UI-005",
+        "title": "Повтор номера блокує submit, однаковий склад дає choice",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-KIT-RCV-UI-005",
+        "executedAt": "2026-12-15T16:57:53"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": 2853,
+      "testId": "TC-KIT-RCV-UI-005",
+      "title": "Повтор номера блокує submit, однаковий склад дає choice",
+      "description": "src/test/java/com/erp/tests/ui/KitReceiptUiTest.java#rejectsRepeatedManualInventoryAndShowsTemplateChoiceForUniformChanges",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "UI",
+      "preconditions": "ERP dev; ADMIN; створені parent/recipient/control/service та isolated catalog; scoped owner створюється окремо.",
+      "testData": "Унікальний IP marker; category/template/kit/parts створюються тестом. Cleanup: ungroup, retire, delete власні receipt, archive templates/models/locations; повторні GET.",
+      "expectedResult": "Помилка дубля, submit disabled; choice видимий; KEEP за замовчуванням.",
+      "tags": "kit,receipt,redesign,automated,dev",
+      "author": "ai-mcp",
+      "jiraIssueKey": null,
+      "dependencies": null,
+      "automation": true,
+      "apiAutomationIds": [],
+      "uiAutomationIds": [
+        "TC-KIT-RCV-UI-005"
+      ],
+      "parameterized": false,
+      "executionStatus": "PASS",
+      "executionStatusSource": "AUTO",
+      "executionStatusAt": "2026-12-15T16:57:53",
+      "executionStatusComment": null,
+      "acceptanceCriterionId": 1226,
+      "acId": "AC-08",
+      "featureDbId": 227,
+      "featureId": "REQ-EQU-KIT-RECEIPT",
+      "featureTitle": "Отримання комплектів обладнання з шаблонами (Редизайн)",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Два kit з однаковим manual номером; однаково прибрати складову.",
+          "expectedText": "Помилка дубля, submit disabled; choice видимий; KEEP за замовчуванням."
+        }
+      ],
+      "createdAt": "2026-12-15T14:38:18.57627",
+      "updatedAt": "2026-12-15T14:59:46.09425"
+    },
+    {
+      "id": 2850,
+      "testId": "TC-KIT-RCV-UI-002",
+      "title": "Зберегти як шаблон увімкнено за замовчуванням",
+      "description": "src/test/java/com/erp/tests/ui/KitReceiptUiTest.java#plainKitDefaultsToSavingTemplate",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "UI",
+      "preconditions": "ERP dev; ADMIN; створені parent/recipient/control/service та isolated catalog; scoped owner створюється окремо.",
+      "testData": "Унікальний IP marker; category/template/kit/parts створюються тестом. Cleanup: ungroup, retire, delete власні receipt, archive templates/models/locations; повторні GET.",
+      "expectedResult": "Видима й увімкнена опція Зберегти як шаблон. Подальше отримання й поява шаблону потребують окремої перевірки після доступності опції.",
+      "tags": "kit,receipt,redesign,automated,dev",
+      "author": "ai-mcp",
+      "jiraIssueKey": null,
+      "dependencies": null,
+      "automation": true,
+      "apiAutomationIds": [],
+      "uiAutomationIds": [
+        "TC-KIT-RCV-UI-002"
+      ],
+      "parameterized": false,
+      "executionStatus": "FAIL",
+      "executionStatusSource": "AUTO",
+      "executionStatusAt": "2026-12-15T16:57:27",
+      "executionStatusComment": null,
+      "acceptanceCriterionId": 1222,
+      "acId": "AC-04",
+      "featureDbId": 227,
+      "featureId": "REQ-EQU-KIT-RECEIPT",
+      "featureTitle": "Отримання комплектів обладнання з шаблонами (Редизайн)",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Комплект → Без шаблону.",
+          "expectedText": "Видима й увімкнена опція Зберегти як шаблон. Подальше отримання й поява шаблону потребують окремої перевірки після доступності опції."
+        }
+      ],
+      "createdAt": "2026-12-15T14:36:55.349124",
+      "updatedAt": "2026-12-15T14:59:46.046792"
+    },
+    {
+      "id": 2849,
+      "testId": "TC-KIT-RCV-UI-001",
+      "title": "Блоки, видалення й повернення складової та зміна назви",
+      "description": "src/test/java/com/erp/tests/ui/KitReceiptUiTest.java#togglesFormAndKeepsBlocksIndependent",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "UI",
+      "preconditions": "ERP dev; ADMIN; створені parent/recipient/control/service та isolated catalog; scoped owner створюється окремо.",
+      "testData": "Унікальний IP marker; category/template/kit/parts створюються тестом. Cleanup: ungroup, retire, delete власні receipt, archive templates/models/locations; повторні GET.",
+      "expectedResult": "Назва kit заблокована; 1 за замовчуванням; блоки незалежні; для різного складу немає choice; лише модель не дає deviation.",
+      "tags": "kit,receipt,redesign,automated,dev",
+      "author": "ai-mcp",
+      "jiraIssueKey": null,
+      "dependencies": null,
+      "automation": true,
+      "apiAutomationIds": [],
+      "uiAutomationIds": [
+        "TC-KIT-RCV-UI-001"
+      ],
+      "parameterized": false,
+      "executionStatus": "PASS",
+      "executionStatusSource": "AUTO",
+      "executionStatusAt": "2026-12-15T16:58:17",
+      "executionStatusComment": null,
+      "acceptanceCriterionId": 1224,
+      "acId": "AC-06",
+      "featureDbId": 227,
+      "featureId": "REQ-EQU-KIT-RECEIPT",
+      "featureTitle": "Отримання комплектів обладнання з шаблонами (Редизайн)",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Увімкнути комплект, шаблон, два блоки; видалити/повернути антену у першому; змінити лише модель.",
+          "expectedText": "Назва kit заблокована; 1 за замовчуванням; блоки незалежні; для різного складу немає choice; лише модель не дає deviation."
+        }
+      ],
+      "createdAt": "2026-12-15T14:36:27.62343",
+      "updatedAt": "2026-12-15T14:59:46.002268"
+    }
+  ],
+  "readbackVerified": true
+}

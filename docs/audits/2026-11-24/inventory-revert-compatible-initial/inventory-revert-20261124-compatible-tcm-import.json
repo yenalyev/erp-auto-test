@@ -1,0 +1,24 @@
+{
+  "projectId": 1,
+  "remoteRunId": "inventory-revert-20261124-compatible",
+  "runName": "Інвентаризація: скасування — inventory-revert-20261124-compatible",
+  "environment": "dev",
+  "suite": "inventory-revert",
+  "buildName": "inventory-revert-20261124-compatible",
+  "results": [
+    {
+      "testCaseId": "TC-INV-REVERT-API-008",
+      "status": "FAIL",
+      "durationMs": 8521,
+      "executedAt": "2026-11-24T10:42:32",
+      "errorMessage": "Delete relocation failed: 400 {\"errors\":[{\"field\":\"state\",\"messages\":[\"Це переміщення вже не можна редагувати чи видалити\"]}]}"
+    },
+    {
+      "testCaseId": "TC-INV-REVERT-API-007",
+      "status": "FAIL",
+      "durationMs": 11040,
+      "executedAt": "2026-11-24T10:43:00",
+      "errorMessage": "Delete relocation failed: 400 {\"errors\":[{\"field\":\"state\",\"messages\":[\"Це переміщення вже не можна редагувати чи видалити\"]}]}"
+    }
+  ]
+}

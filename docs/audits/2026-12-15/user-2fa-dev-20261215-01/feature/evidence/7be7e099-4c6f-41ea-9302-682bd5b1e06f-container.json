@@ -1,0 +1,72 @@
+{
+  "uuid": "7be7e099-4c6f-41ea-9302-682bd5b1e06f",
+  "name": "User two-factor reset",
+  "children": [
+    "5c9ab30c-cdb3-4d14-a2cd-eae5a715ebd1"
+  ],
+  "befores": [
+    {
+      "name": "globalSetup",
+      "status": "passed",
+      "stage": "finished",
+      "description": "",
+      "steps": [
+        {
+          "name": "Authenticate user and get access token",
+          "status": "passed",
+          "stage": "finished",
+          "steps": [],
+          "attachments": [],
+          "parameters": [],
+          "start": 1797343671775,
+          "stop": 1797343671781
+        }
+      ],
+      "attachments": [],
+      "parameters": [],
+      "start": 1797343665320,
+      "stop": 1797343672170
+    }
+  ],
+  "afters": [
+    {
+      "name": "globalTeardown",
+      "status": "passed",
+      "stage": "finished",
+      "description": "",
+      "steps": [
+        {
+          "name": "API: cleanup tracked test users",
+          "status": "passed",
+          "stage": "finished",
+          "steps": [],
+          "attachments": [],
+          "parameters": [],
+          "start": 1797343871282,
+          "stop": 1797343871282
+        },
+        {
+          "name": "FIXTURE: деактивувати тестові локації та повторити відкладене очищення",
+          "status": "passed",
+          "stage": "finished",
+          "steps": [],
+          "attachments": [],
+          "parameters": [
+            {
+              "name": "role",
+              "value": "ADMIN"
+            }
+          ],
+          "start": 1797343871284,
+          "stop": 1797343871286
+        }
+      ],
+      "attachments": [],
+      "parameters": [],
+      "start": 1797343871281,
+      "stop": 1797343871551
+    }
+  ],
+  "start": 1797343665099,
+  "stop": 1797343871551
+}

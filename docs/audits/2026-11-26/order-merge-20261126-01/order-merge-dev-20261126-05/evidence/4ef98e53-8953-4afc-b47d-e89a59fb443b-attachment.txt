@@ -1,0 +1,16 @@
+HTTP/1.1 200 OK
+Cache-Control=no-cache, no-store, max-age=0, must-revalidate
+Content-Length=1008
+Content-Type=application/json
+Date=Thu, 26 Nov 2026 15:25:20 GMT
+Expires=0
+Pragma=no-cache
+Strict-Transport-Security=max-age=31536000 ; includeSubDomains
+Vary=Origin
+Vary=Access-Control-Request-Method
+Vary=Access-Control-Request-Headers
+X-Content-Type-Options=nosniff
+X-Frame-Options=DENY
+X-Xss-Protection=0
+
+{"id":729,"state":"CANCELLED","storage":{"id":12567,"name":"order-merge-9a2150a0-b35b-4a5d-82cf-44cafbf99eda-requester-A--loc_1795706553090_T1"},"gatheringStorage":null,"destination":{"id":12569,"name":"order-merge-9a2150a0-b35b-4a5d-82cf-44cafbf99eda-point1--loc_1795706554644_T1"},"needBy":"2026-12-03","overdue":false,"dueSoon":false,"notTaken":false,"parcel":null,"activeBookings":null,"preparedBookings":null,"hasLinkedProductionOrder":null,"hasOpenRelocationTask":null,"createdBy":"vector","createdAt":"2026-11-26T15:24:23.982308Z","lines":[{"id":1078,"resource":{"id":14476,"name":"order-merge-9a2150a0-b35b-4a5d-82cf-44cafbf99eda-r2-_1795706558198_T1"},"unit":"шт","quantity":11.00000}],"comments":[{"id":936,"authorName":"Система","text":"Замовлення скасовано. Хто: Max dfdsfdsfs, коли: 26.11.2026 17:24. Коментар: order-merge-9a2150a0-b35b-4a5d-82cf-44cafbf99eda cleanup","createdAt":"2026-11-26T15:24:57.681546Z","unread":false}],"unreadCommentsCount":0}

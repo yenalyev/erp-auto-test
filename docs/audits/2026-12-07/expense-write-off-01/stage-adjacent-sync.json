@@ -1,0 +1,218 @@
+[
+  {
+    "featureId": "REQ-MSHP",
+    "featureDbId": 129,
+    "cases": 9,
+    "run": {
+      "id": 193,
+      "name": "AUTO Суміжна регресія списання витрат — REQ-MSHP",
+      "status": "COMPLETED",
+      "environment": "dev",
+      "version": null,
+      "assignee": "autotest",
+      "testPlanId": 34,
+      "testPlanName": "AUTO TP REQ-MSHP",
+      "startedAt": "2026-12-07T11:07:07.304914",
+      "completedAt": "2026-12-07T11:07:07.538309",
+      "createdAt": "2026-12-07T11:07:07.305019",
+      "items": [
+        {
+          "id": 17241,
+          "testId": "TC-MSHP-API-003",
+          "title": "Списання кількох ресурсів і дробових кількостей",
+          "status": "PASS",
+          "actualResult": null,
+          "comment": null,
+          "defectId": null,
+          "automationTestId": "TC-MSHP-API-003",
+          "executedAt": "2026-12-07T12:59:01.06"
+        },
+        {
+          "id": 17242,
+          "testId": "TC-MSHP-API-005",
+          "title": "Списання конкретної партії та повернення",
+          "status": "PASS",
+          "actualResult": null,
+          "comment": null,
+          "defectId": null,
+          "automationTestId": "TC-MSHP-API-005",
+          "executedAt": "2026-12-07T12:59:07.478"
+        },
+        {
+          "id": 17243,
+          "testId": "TC-MSHP-API-008",
+          "title": "RBAC журналу та прямого створення",
+          "status": "PASS",
+          "actualResult": null,
+          "comment": null,
+          "defectId": null,
+          "automationTestId": "TC-MSHP-API-008",
+          "executedAt": "2026-12-07T12:59:17.935"
+        },
+        {
+          "id": 17244,
+          "testId": "TC-MSHP-API-009",
+          "title": "Редагування дня створення й ізоляція локацій",
+          "status": "PASS",
+          "actualResult": null,
+          "comment": null,
+          "defectId": null,
+          "automationTestId": "TC-MSHP-API-009",
+          "executedAt": "2026-12-07T12:59:11.611"
+        },
+        {
+          "id": 17245,
+          "testId": "TC-MSHP-API-010",
+          "title": "API-контроль редагування FIFO: 6 із 10",
+          "status": "PASS",
+          "actualResult": null,
+          "comment": null,
+          "defectId": null,
+          "automationTestId": "TC-MSHP-API-010",
+          "executedAt": "2026-12-07T13:00:31.292"
+        },
+        {
+          "id": 17246,
+          "testId": "TC-MSHP-UI-005",
+          "title": "Кнопка залишків, валідація кількості та скасування",
+          "status": "PASS",
+          "actualResult": null,
+          "comment": null,
+          "defectId": null,
+          "automationTestId": "TC-MSHP-UI-005",
+          "executedAt": "2026-12-07T12:59:29.344"
+        },
+        {
+          "id": 17247,
+          "testId": "TC-MSHP-UI-007",
+          "title": "Наскрізне створення списання через UI",
+          "status": "PASS",
+          "actualResult": null,
+          "comment": null,
+          "defectId": null,
+          "automationTestId": "TC-MSHP-UI-007",
+          "executedAt": "2026-12-07T12:59:35.844"
+        },
+        {
+          "id": 17248,
+          "testId": "TC-MSHP-UI-011",
+          "title": "Регресія: FIFO-редагування не блокує кількість у доступних межах",
+          "status": "PASS",
+          "actualResult": null,
+          "comment": null,
+          "defectId": null,
+          "automationTestId": "TC-MSHP-UI-011",
+          "executedAt": "2026-12-07T13:00:43.93"
+        },
+        {
+          "id": 17249,
+          "testId": "TC-MSHP-UI-012",
+          "title": "UI-контроль редагування списання з явним вибором партії",
+          "status": "PASS",
+          "actualResult": null,
+          "comment": null,
+          "defectId": null,
+          "automationTestId": "TC-MSHP-UI-012",
+          "executedAt": "2026-12-07T13:00:23.123"
+        }
+      ]
+    }
+  },
+  {
+    "featureId": "REQ-MSHP-FORM",
+    "featureDbId": 142,
+    "cases": 7,
+    "run": {
+      "id": 194,
+      "name": "AUTO Суміжна регресія списання витрат — REQ-MSHP-FORM",
+      "status": "COMPLETED",
+      "environment": "dev",
+      "version": null,
+      "assignee": "autotest",
+      "testPlanId": 47,
+      "testPlanName": "AUTO TP REQ-MSHP-FORM",
+      "startedAt": "2026-12-07T11:08:17.142288",
+      "completedAt": "2026-12-07T11:08:17.541397",
+      "createdAt": "2026-12-07T11:08:17.142574",
+      "items": [
+        {
+          "id": 17250,
+          "testId": "TC-MSHP-FORM-API-001",
+          "title": "API не дозволяє списання без причини",
+          "status": "PASS",
+          "actualResult": null,
+          "comment": null,
+          "defectId": null,
+          "automationTestId": "TC-MSHP-FORM-API-001",
+          "executedAt": "2026-12-07T12:56:52.255"
+        },
+        {
+          "id": 17251,
+          "testId": "TC-MSHP-FORM-API-002",
+          "title": "Паралельні запити без причини не списують запаси",
+          "status": "PASS",
+          "actualResult": null,
+          "comment": null,
+          "defectId": null,
+          "automationTestId": "TC-MSHP-FORM-API-002",
+          "executedAt": "2026-12-07T12:57:46.063"
+        },
+        {
+          "id": 17252,
+          "testId": "TC-MSHP-FORM-API-003",
+          "title": "Валідні причини й баланс у сумісних та конфліктних списаннях",
+          "status": "PASS",
+          "actualResult": null,
+          "comment": null,
+          "defectId": null,
+          "automationTestId": "TC-MSHP-FORM-API-003",
+          "executedAt": "2026-12-07T12:57:52.837"
+        },
+        {
+          "id": 17253,
+          "testId": "TC-MSHP-FORM-UI-001",
+          "title": "Видав, Прийняв і Звання прибрані зі створення та редагування",
+          "status": "PASS",
+          "actualResult": null,
+          "comment": null,
+          "defectId": null,
+          "automationTestId": "TC-MSHP-FORM-UI-001",
+          "executedAt": "2026-12-07T12:57:39.531"
+        },
+        {
+          "id": 17254,
+          "testId": "TC-MSHP-FORM-UI-002",
+          "title": "Обов’язкова причина у створенні й редагуванні",
+          "status": "PASS",
+          "actualResult": null,
+          "comment": null,
+          "defectId": null,
+          "automationTestId": "TC-MSHP-FORM-UI-002",
+          "executedAt": "2026-12-07T12:57:08.619"
+        },
+        {
+          "id": 17255,
+          "testId": "TC-MSHP-FORM-UI-003",
+          "title": "Примітки замінюють підпис Коментар",
+          "status": "PASS",
+          "actualResult": null,
+          "comment": null,
+          "defectId": null,
+          "automationTestId": "TC-MSHP-FORM-UI-003",
+          "executedAt": "2026-12-07T12:58:06.88"
+        },
+        {
+          "id": 17256,
+          "testId": "TC-MSHP-FORM-UI-004",
+          "title": "Причина і примітки зберігаються окремо та редагуються",
+          "status": "PASS",
+          "actualResult": null,
+          "comment": null,
+          "defectId": null,
+          "automationTestId": "TC-MSHP-FORM-UI-004",
+          "executedAt": "2026-12-07T12:57:29.21"
+        }
+      ]
+    }
+  }
+]

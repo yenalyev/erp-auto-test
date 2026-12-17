@@ -1,0 +1,80 @@
+{
+  "remoteRunId": "receipt-current-dev-20261029",
+  "runName": "receipt-current-dev-20261029",
+  "buildName": "Current receipt without modal; Java21 Chrome",
+  "environment": "dev",
+  "suite": "received-date",
+  "featureId": 127,
+  "results": [
+    {
+      "testCaseId": "TC-REL-RECEIVED-DATE-006",
+      "status": "FAIL",
+      "durationMs": 3563,
+      "executedAt": "2026-10-29T14:52:00",
+      "errorMessage": "Expecting all elements of:\n  [TimedResult[start=886544022743700, end=886544560313200, status=200, body={\"id\":27453,\"version\":1,\"type\":\"RESOURCE\",\"state\":\"FINISHED\",\"description\":\"receipt-b2ccd678-send-35c6e7bf-245a-490c-bcb8-45484b8589cc\",\"invoiceNumber\":null,\"items\":[{\"resource\":{\"active\":true,\"assetCategory\":\"REGULAR\",\"category\":{\"id\":1,\"name\":\"Ресурс\"},\"id\":6755,\"imagePath\":null,\"name\":\"receipt-b2ccd678-product_1793278316877_T1\",\"nonSeries\":false,\"notes\":null,\"properties\":null,\"resourceFaitaAlias\":null,\"unit\":{\"id\":1,\"name\":\"штуки\",\"shortName\":\"шт\",\"active\":true},\"updatedAt\":null},\"amount\":1.00000,\"batches\":[{\"id\":50814,\"amount\":1.00000,\"batchUuid\":\"9239ef8a-014e-4be1-bd6b-aa041b51b3be\",\"batchNumber\":\"receipt-b2ccd678-seed\",\"isProduced\":false,\"paidAmount\":null,\"accResourceId\":null}]}],\"equipmentItems\":[],\"sender\":{\"id\":6636,\"name\":\"receipt-b2ccd678-sender-loc_1793278314067_T1\",\"kind\":\"LOCATION\",\"features\":[\"RELOCATIONS\",\"EQUIPMENT\"],\"parentId\":6635},\"recipient\":{\"id\":6637,\"name\":\"receipt-b2ccd678-recipient-loc_1793278314570_T1\",\"kind\":\"LOCATION\",\"features\":[\"RELOCATIONS\",\"EQUIPMENT\"],\"parentId\":6635},\"orderId\":null,\"parcelId\":null,\"relocationTaskId\":null,\"relocationTaskOrderId\":null,\"date\":\"2026-10-28\",\"receivedAt\":\"2026-10-29T10:52:03.442742680Z\",\"canGenerateInvoice\":true,\"hasExternalInvoicePhoto\":null,\"isPaidByCash\":null,\"paidAmount\":null,\"sendingPersonName\":null,\"sendingPersonRank\":null,\"receivingPersonName\":null,\"receivingPersonRank\":null,\"sendName\":null,\"receiveName\":null,\"files\":[],\"createdAt\":\"2026-10-29T12:52:00.894258Z\",\"updatedAt\":\"2026-10-29T12:52:03.459814986Z\"}],\n    TimedResult[start=886544022726700, end=886544705118500, status=500, body=Something went wrong]]\nto satisfy given requirements, but these elements did not:\n\nTimedResult[start=886544022726700, end=886544705118500, status=500, body=Something went wrong]\nerror: org.opentest4j.AssertionFailedError: [Something went wrong] \nexpected: 200\n but was: 500\nat com.erp.tests.functional.relocation.RelocationReceivedDateTest.lambda$concurrentDifferentTransfersBothPersist$2(RelocationReceivedDateTest.java:171)\nat com.erp.tests.functional.relocation.RelocationReceivedDateTest.concurrentDifferentTransfersBothPersist(RelocationReceivedDateTest.java:171)\nat java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)\n...(29 remaining lines not displayed - this can be changed with Assertions.setMaxStackTraceElementsDisplayed)"
+    },
+    {
+      "testCaseId": "TC-REL-RECEIVED-DATE-005",
+      "status": "PASS",
+      "durationMs": 6564,
+      "executedAt": "2026-10-29T14:52:03",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-REL-RECEIVED-DATE-001",
+      "status": "PASS",
+      "durationMs": 1662,
+      "executedAt": "2026-10-29T14:52:10",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-REL-RECEIVED-DATE-002",
+      "status": "PASS",
+      "durationMs": 1481,
+      "executedAt": "2026-10-29T14:52:12",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-REL-RECEIVED-DATE-003",
+      "status": "PASS",
+      "durationMs": 4792,
+      "executedAt": "2026-10-29T14:52:13",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-REL-RECEIVED-DATE-007",
+      "status": "PASS",
+      "durationMs": 32697,
+      "executedAt": "2026-10-29T14:52:18",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-REL-RECEIVED-DATE-004",
+      "status": "PASS",
+      "durationMs": 5008,
+      "executedAt": "2026-10-29T14:52:51",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-UI-REL-RECEIVED-DATE-003",
+      "status": "PASS",
+      "durationMs": 6149,
+      "executedAt": "2026-10-29T14:53:35",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-UI-REL-RECEIVED-DATE-002",
+      "status": "PASS",
+      "durationMs": 6230,
+      "executedAt": "2026-10-29T14:53:49",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-UI-REL-RECEIVED-DATE-001",
+      "status": "FAIL",
+      "durationMs": 3899,
+      "executedAt": "2026-10-29T14:54:01",
+      "errorMessage": "[Модалка прийому має бути відсутня] \nExpecting value to be false but was true"
+    }
+  ]
+}

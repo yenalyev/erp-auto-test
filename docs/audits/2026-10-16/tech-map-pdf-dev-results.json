@@ -1,0 +1,225 @@
+{
+  "environment": "dev",
+  "suite": "tech-map-pdf",
+  "total": 25,
+  "counts": {
+    "PASS": 23,
+    "FAIL": 2
+  },
+  "configurationFailures": 0,
+  "sources": [
+    "target/tech-map-pdf-dev-final",
+    "target/tech-map-pdf-formats-dev",
+    "target/tech-map-pdf-reader-dev"
+  ],
+  "results": [
+    {
+      "testCaseId": "TC-TM-PDF-API-002",
+      "method": "administratorReceivesUploadPermission",
+      "status": "PASS",
+      "durationMs": 11315,
+      "executedAt": "2026-10-16T13:11:10",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-TM-PDF-API-004",
+      "method": "administratorUploadsAndDownloadsOriginalPdf",
+      "status": "PASS",
+      "durationMs": 11749,
+      "executedAt": "2026-10-16T13:11:21",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-TM-PDF-API-010",
+      "method": "emptyPdfIsRejected",
+      "status": "PASS",
+      "durationMs": 4219,
+      "executedAt": "2026-10-16T13:11:34",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-TM-PDF-API-011",
+      "method": "forgedPdfIsRejected",
+      "status": "PASS",
+      "durationMs": 4491,
+      "executedAt": "2026-10-16T13:11:40",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-TM-PDF-API-008",
+      "method": "manageWithoutReadCannotDownload",
+      "status": "PASS",
+      "durationMs": 14723,
+      "executedAt": "2026-10-16T13:11:45",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-TM-PDF-API-013",
+      "method": "oversizedPdfIsRejected",
+      "status": "PASS",
+      "durationMs": 19283,
+      "executedAt": "2026-10-16T13:12:03",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-TM-PDF-API-005",
+      "method": "pdfSurvivesStructuralVersionChange",
+      "status": "PASS",
+      "durationMs": 3705,
+      "executedAt": "2026-10-16T13:12:23",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-TM-PDF-API-006",
+      "method": "qualityDepartmentCanUpload",
+      "status": "PASS",
+      "durationMs": 17786,
+      "executedAt": "2026-10-16T13:12:29",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-TM-PDF-API-003",
+      "method": "qualityRoleContainsRequiredPermissions",
+      "status": "PASS",
+      "durationMs": 407,
+      "executedAt": "2026-10-16T13:12:50",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-TM-PDF-API-007",
+      "method": "readerDownloadsButCannotUpload",
+      "status": "PASS",
+      "durationMs": 18368,
+      "executedAt": "2026-10-16T13:12:50",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-TM-PDF-API-014",
+      "method": "secondUploadPreservesFirstFile",
+      "status": "PASS",
+      "durationMs": 4499,
+      "executedAt": "2026-10-16T13:13:12",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-TM-PDF-API-009",
+      "method": "unprivilegedActorCannotAccessPdf",
+      "status": "PASS",
+      "durationMs": 14026,
+      "executedAt": "2026-10-16T13:13:18",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-TM-PDF-API-012",
+      "method": "unsupportedFileIsRejected",
+      "status": "PASS",
+      "durationMs": 3801,
+      "executedAt": "2026-10-16T13:13:35",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-TM-PDF-API-001",
+      "method": "uploadPermissionExists",
+      "status": "PASS",
+      "durationMs": 533,
+      "executedAt": "2026-10-16T13:13:40",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-TM-PDF-UI-005",
+      "method": "cancellingUploadDoesNotAttachFile",
+      "status": "PASS",
+      "durationMs": 6278,
+      "executedAt": "2026-10-16T13:13:41",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-TM-PDF-UI-003",
+      "method": "listShowsDownloadLinkUnderMapName",
+      "status": "FAIL",
+      "durationMs": 10996,
+      "executedAt": "2026-10-16T13:13:48",
+      "errorMessage": "Locator expected to be visible\nCall log:\n  - Locator.expect with timeout 5000ms\n  - waiting for locator(\"table tbody tr\").filter(new Locator.FilterOptions().setHas(getByText(\"PDF-e0769f1e-f87f-49af-bfb7-71c22b76da00\", new Page.GetByTextOptions().setExact(true)))).getByText(\"PDF-e0769f1e-f87f-49af-bfb7-71c22b76da00\", new Locator.GetByTextOptions().setExact(true)).locator(\"xpath=ancestor::td[1]\").locator(\"a[href$='/api/v1/technological-maps/attachments/b2265bfe-1871-4874-92f5-93d728afd5f0/file']\")",
+      "screenshot": "tech-map-pdf-evidence/TC-TM-PDF-UI-003.png"
+    },
+    {
+      "testCaseId": "TC-TM-PDF-UI-004",
+      "method": "listWithoutPdfHasNoDownloadLink",
+      "status": "PASS",
+      "durationMs": 5789,
+      "executedAt": "2026-10-16T13:14:00",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-TM-PDF-UI-007",
+      "method": "qualityDepartmentCanUploadThroughUi",
+      "status": "FAIL",
+      "durationMs": 17497,
+      "executedAt": "2026-10-16T13:14:07",
+      "errorMessage": "Locator expected to be visible\nCall log:\n  - Locator.expect with timeout 5000ms\n  - waiting for getByRole(AriaRole.HEADING, new Page.GetByRoleOptions().setName(Pattern.compile(\"Історія версій:\")))",
+      "screenshot": "tech-map-pdf-evidence/TC-TM-PDF-UI-007.png"
+    },
+    {
+      "testCaseId": "TC-TM-PDF-UI-002",
+      "method": "readerCanDownloadWithoutUploadControls",
+      "status": "PASS",
+      "durationMs": 23659,
+      "executedAt": "2026-10-16T13:18:53",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-TM-PDF-UI-001",
+      "method": "uploadAndDownloadThroughVersionsScreen",
+      "status": "PASS",
+      "durationMs": 6787,
+      "executedAt": "2026-10-16T13:14:48",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-TM-PDF-UI-006",
+      "method": "versionsScreenKeepsBothDocuments",
+      "status": "PASS",
+      "durationMs": 5593,
+      "executedAt": "2026-10-16T13:14:56",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-TM-PDF-API-018",
+      "method": "exactSizeLimitPdfIsAccepted",
+      "status": "PASS",
+      "durationMs": 25354,
+      "executedAt": "2026-10-16T13:16:32",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-TM-PDF-API-017",
+      "method": "jpegAttachmentPreservesPdf",
+      "status": "PASS",
+      "durationMs": 3820,
+      "executedAt": "2026-10-16T13:16:59",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-TM-PDF-API-016",
+      "method": "jpgAttachmentPreservesPdf",
+      "status": "PASS",
+      "durationMs": 3615,
+      "executedAt": "2026-10-16T13:17:04",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-TM-PDF-API-015",
+      "method": "pngAttachmentPreservesPdf",
+      "status": "PASS",
+      "durationMs": 4322,
+      "executedAt": "2026-10-16T13:17:09",
+      "errorMessage": null
+    }
+  ],
+  "framework": {
+    "total": 90,
+    "passed": 90,
+    "failed": 0,
+    "skipped": 0
+  }
+}

@@ -32,6 +32,22 @@ public class RequestBodyFactory {
             new EnumMap<>(ApiEndpointDefinition.class);
 
     static {
+        for (ApiEndpointDefinition endpoint : List.of(
+                ApiEndpointDefinition.EQUIPMENT_SERVICE_PREVIEW, ApiEndpointDefinition.EQUIPMENT_SERVICE_CREATE,
+                ApiEndpointDefinition.EQUIPMENT_SERVICE_DECIDE, ApiEndpointDefinition.EQUIPMENT_SERVICE_CANCEL,
+                ApiEndpointDefinition.EQUIPMENT_SERVICE_HIDE, ApiEndpointDefinition.EQUIPMENT_SERVICE_RESTORE,
+                ApiEndpointDefinition.EQUIPMENT_SERVICE_CLAIM, ApiEndpointDefinition.EQUIPMENT_UPDATE)) {
+            register(endpoint, context -> { throw new IllegalStateException(
+                    "Service requests require explicit scenario-owned equipment/service IDs and GET versions"); });
+        }
+        register(ApiEndpointDefinition.EQUIPMENT_UPDATE_PROVIDER, context -> {
+            throw new IllegalStateException("Provider update requires explicit scenario-owned ids and provider");
+        });
+        for (ApiEndpointDefinition endpoint : List.of(ApiEndpointDefinition.EXPENSE_WRITE_OFF_CREATE,
+                ApiEndpointDefinition.EXPENSE_WRITE_OFF_UPDATE)) {
+            register(endpoint, context -> { throw new IllegalStateException(
+                    "Expense write-offs require the scenario-owned payload from ExpenseWriteOffFixture"); });
+        }
         // Proposals must replay a scenario-owned full client snapshot, never global/shared data.
         for (ApiEndpointDefinition endpoint : List.of(
                 ApiEndpointDefinition.RESOURCE_CHANGE_CREATE, ApiEndpointDefinition.TECH_MAP_CHANGE_CREATE,

@@ -1,0 +1,1 @@
+GET /server/api/v1/export-analytics/equipment?statuses=AVAILABLE&statuses=ASSIGNED&statuses=IN_REPAIR&statuses=IN_MODIFICATION&storageIds=16145&nonSeries=false → 200

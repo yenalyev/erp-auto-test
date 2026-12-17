@@ -1,0 +1,23 @@
+{
+  "endpoint": "http://tcm.local",
+  "verified": {
+    "REQ-MSHP": {
+      "featureDbId": 180,
+      "runId": 468,
+      "remoteRunId": "mshp-workspace-20261204-journal-retest",
+      "results": {
+        "TC-MSHP-UI-010": "PASS"
+      },
+      "importResponse": {
+        "runId": 468,
+        "matched": 1,
+        "created": 1,
+        "updated": 0,
+        "skippedManual": 0,
+        "skippedOutOfScope": 0,
+        "unmatched": [],
+        "outOfScope": []
+      }
+    }
+  }
+}

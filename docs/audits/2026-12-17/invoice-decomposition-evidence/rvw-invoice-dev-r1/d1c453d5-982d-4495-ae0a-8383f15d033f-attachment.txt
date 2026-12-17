@@ -1,0 +1,16 @@
+HTTP/1.1 200 OK
+Cache-Control=no-cache, no-store, max-age=0, must-revalidate
+Content-Length=1767
+Content-Type=application/json
+Date=Thu, 17 Dec 2026 08:30:51 GMT
+Expires=0
+Pragma=no-cache
+Strict-Transport-Security=max-age=31536000 ; includeSubDomains
+Vary=Origin
+Vary=Access-Control-Request-Method
+Vary=Access-Control-Request-Headers
+X-Content-Type-Options=nosniff
+X-Frame-Options=DENY
+X-Xss-Protection=0
+
+{"id":17993,"name":"rvw-invoice-production-loc_1797496215104_T3","alias":null,"items":[{"id":23546,"resource":{"accountingReconciliations":null,"active":true,"assetCategory":"REGULAR","category":{"id":1,"name":"Ресурс"},"id":18565,"imagePath":null,"ingredientOfTechMaps":[{"id":6179,"groupId":"65453e90-282f-4544-aa5b-4ab44df657d2","name":"RVW-INV-BOM-1797496218257"}],"name":"RVW-INV-RAW_1797496216845_T3","nonSeries":false,"notes":null,"properties":[],"resourceFaitaAlias":null,"responsibleUnit":"NONE","unit":{"id":1,"name":"штуки","shortName":"шт","active":true},"updatedAt":"2026-12-17T08:30:16.825243Z"},"amount":0.0,"bookedAmount":null,"weight":0,"alertLimit":null,"version":3},{"id":23547,"resource":{"accountingReconciliations":null,"active":true,"assetCategory":"REGULAR","category":{"id":1,"name":"Ресурс"},"id":18566,"imagePath":null,"name":"RVW-INV-PRODUCT_1797496217244_T3","nonSeries":false,"notes":null,"outputOfTechMaps":[{"id":6179,"groupId":"65453e90-282f-4544-aa5b-4ab44df657d2","name":"RVW-INV-BOM-1797496218257"}],"properties":[],"resourceFaitaAlias":null,"responsibleUnit":"NONE","unit":{"id":1,"name":"штуки","shortName":"шт","active":true},"updatedAt":"2026-12-17T08:30:17.200831Z"},"amount":0.0,"bookedAmount":null,"weight":0,"alertLimit":null,"version":5}],"parent":{"id":17992,"name":"rvw-invoice-parent-loc_1797496213991_T3"},"kind":"LOCATION","features":["RELOCATIONS","PRODUCE","EQUIPMENT"],"milUnitType":null,"milUnitNumber":null,"milInfo":null,"relation":"INTERNAL","active":true,"identifierNumber":null,"accessMode":"FULL_ACCESS","provider":null,"nameForInvoices":null,"docsTracking":false,"docsTrackingFrom":null,"docsWriteOffUncovered":false,"updatedAt":"2026-12-17T08:30:15.054071Z","updatedBy":"vector"}

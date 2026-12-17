@@ -1,0 +1,29 @@
+Request method:	POST
+Request URI:	http://127.0.0.1:55131/echo
+Proxy:			<none>
+Request params:	<none>
+Query params:	<none>
+Form params:	<none>
+Path params:	<none>
+Headers:		Accept=*/*
+				Content-Type=multipart/form-data
+Cookies: <redacted>
+Multiparts:		------------
+				Content-Disposition: form-data; name = request; filename = file
+				Content-Type: application/json
+
+				{
+    "description": "брак",
+    "password": "<redacted>"
+}
+				------------
+				Content-Disposition: form-data; name = attachment; filename = акт.pdf
+				Content-Type: application/pdf
+
+				[37, 80, 68, 70, 45, 102, 105, 114, 115, 116]
+				------------
+				Content-Disposition: form-data; name = attachment; filename = фото.png
+				Content-Type: image/png
+
+				[11, 12, 13]
+Body:			<none>

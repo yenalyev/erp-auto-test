@@ -1,0 +1,50 @@
+{
+  "endpoint": "http://localhost:18100",
+  "verified": {
+    "REQ-MSHP": {
+      "featureDbId": 129,
+      "runId": 164,
+      "remoteRunId": "mshp-workspace-20261204-dev-01-journal-regression",
+      "results": {
+        "TC-MSHP-API-007": "PASS",
+        "TC-MSHP-API-008": "PASS",
+        "TC-MSHP-UI-010": "PASS"
+      },
+      "importResponse": {
+        "runId": 164,
+        "matched": 3,
+        "created": 3,
+        "updated": 0,
+        "skippedManual": 0,
+        "skippedOutOfScope": 0,
+        "unmatched": [],
+        "outOfScope": []
+      }
+    },
+    "REQ-MSHP-EXCEL": {
+      "featureDbId": 130,
+      "runId": 165,
+      "remoteRunId": "mshp-workspace-20261204-dev-01",
+      "results": {
+        "TC-MSHP-XLSX-UI-001": "PASS",
+        "TC-MSHP-XLSX-UI-002": "PASS",
+        "TC-MSHP-XLSX-UI-003": "PASS",
+        "TC-MSHP-XLSX-UI-004": "PASS",
+        "TC-MSHP-XLSX-UI-005": "PASS",
+        "TC-MSHP-XLSX-UI-006": "PASS",
+        "TC-MSHP-XLSX-UI-007": "PASS",
+        "TC-MSHP-XLSX-UI-008": "PASS"
+      },
+      "importResponse": {
+        "runId": 165,
+        "matched": 8,
+        "created": 8,
+        "updated": 0,
+        "skippedManual": 0,
+        "skippedOutOfScope": 0,
+        "unmatched": [],
+        "outOfScope": []
+      }
+    }
+  }
+}

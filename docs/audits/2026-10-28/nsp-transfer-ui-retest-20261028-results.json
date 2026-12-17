@@ -1,0 +1,57 @@
+{
+  "runId": "nsp-transfer-ui-retest-20261028",
+  "counts": {
+    "PASS": 2,
+    "FAIL": 0,
+    "SKIPPED": 0
+  },
+  "configurationFailures": [],
+  "results": [
+    {
+      "testCaseId": "TC-NSP-MOVE-UI-001",
+      "status": "PASS",
+      "durationMs": 41724,
+      "executedAt": null,
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-NSP-MOVE-UI-002",
+      "status": "PASS",
+      "durationMs": 17652,
+      "executedAt": null,
+      "errorMessage": null
+    }
+  ],
+  "evidence": [
+    {
+      "test": "[TC-NSP-MOVE-UI-001] existingProductCanBeProducedThroughFormWithoutStatus",
+      "name": "TC-NSP-MOVE-UI-001 — existing product and batch preview",
+      "file": "nsp-transfer-ui-retest-20261028-evidence\\a2219990-5b70-4ef0-9ee2-52d4cec83657-attachment.png"
+    },
+    {
+      "test": "[TC-NSP-MOVE-UI-001] existingProductCanBeProducedThroughFormWithoutStatus",
+      "name": "TC-NSP-MOVE-UI-001 — saved production journal",
+      "file": "nsp-transfer-ui-retest-20261028-evidence\\231834cb-6443-4223-b08a-d32ec03f9375-attachment.png"
+    },
+    {
+      "test": "[TC-NSP-MOVE-UI-001] existingProductCanBeProducedThroughFormWithoutStatus",
+      "name": "TC-NSP-MOVE-UI-001 - final state",
+      "file": "nsp-transfer-ui-retest-20261028-evidence\\8adaf378-d050-4d83-90d3-25d203c78e85-attachment.png"
+    },
+    {
+      "test": "[TC-NSP-MOVE-UI-002] nonSeriesCheckboxOffersProductAndSendsItsBatch",
+      "name": "TC-NSP-MOVE-UI-002 — non-series batch selected for transfer",
+      "file": "nsp-transfer-ui-retest-20261028-evidence\\0d1e41e8-eba7-46e0-8668-cb7256874838-attachment.png"
+    },
+    {
+      "test": "[TC-NSP-MOVE-UI-002] nonSeriesCheckboxOffersProductAndSendsItsBatch",
+      "name": "TC-NSP-MOVE-UI-002 — sent relocation",
+      "file": "nsp-transfer-ui-retest-20261028-evidence\\9ce5bd03-0b8b-455a-822d-c6a236e814de-attachment.png"
+    },
+    {
+      "test": "[TC-NSP-MOVE-UI-002] nonSeriesCheckboxOffersProductAndSendsItsBatch",
+      "name": "TC-NSP-MOVE-UI-002 - final state",
+      "file": "nsp-transfer-ui-retest-20261028-evidence\\7950ab21-549c-4bd8-8200-069dbd299d1f-attachment.png"
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "run": "inventory-revert-20261124-final",
+  "generatedAt": "2026-11-24T08:51:59.789573+00:00",
+  "environment": "dev",
+  "endpoint": "https://dev.cukerochka.sbs/server",
+  "totals": {
+    "PASS": 2
+  },
+  "configurations": [],
+  "executions": [
+    {
+      "testId": "TC-INV-REVERT-API-008",
+      "ac": "AC-05",
+      "method": "concurrentIssueAndRevertPreserveBothDeltas",
+      "status": "PASS",
+      "durationMs": 10794,
+      "executedAt": "2026-11-24T10:47:05 EET",
+      "error": ""
+    },
+    {
+      "testId": "TC-INV-REVERT-API-007",
+      "ac": "AC-05",
+      "method": "usedSurplusRejectsEntireRollback",
+      "status": "PASS",
+      "durationMs": 11573,
+      "executedAt": "2026-11-24T10:47:36 EET",
+      "error": ""
+    }
+  ],
+  "screenshots": [],
+  "verifiedArchivedLocations": [
+    "archived location 7495",
+    "archived location 7496",
+    "archived location 7497",
+    "archived location 7498",
+    "archived location 7499",
+    "archived location 7500"
+  ]
+}

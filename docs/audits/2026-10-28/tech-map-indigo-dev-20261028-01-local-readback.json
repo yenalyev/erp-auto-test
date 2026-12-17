@@ -1,0 +1,114 @@
+{
+  "id": 322,
+  "name": "AUTO Техкарти: граф/дерево — dev 28.10.2026",
+  "status": "COMPLETED",
+  "environment": "dev",
+  "version": null,
+  "assignee": "autotest",
+  "testPlanId": 76,
+  "testPlanName": "AUTO TP REQ-MFG-GRAPH",
+  "startedAt": "2026-10-28T14:41:47.580277",
+  "completedAt": "2026-10-28T14:41:48.611384",
+  "createdAt": "2026-10-28T14:41:47.581094",
+  "items": [
+    {
+      "id": 21562,
+      "testId": "TC-TM-GRAPH-API-001",
+      "title": "API: рекурсивний ланцюжок та ізоляція незалежної карти",
+      "status": "PASS",
+      "actualResult": null,
+      "comment": null,
+      "defectId": null,
+      "automationTestId": "TC-TM-GRAPH-API-001",
+      "executedAt": "2026-10-28T16:36:25"
+    },
+    {
+      "id": 21563,
+      "testId": "TC-TM-GRAPH-API-002",
+      "title": "API: розгортання default складової альтернативної групи",
+      "status": "FAIL",
+      "actualResult": "Expecting ArrayList:\n  [2910L]\nto contain:\n  [2907L, 2906L]\nbut could not find the following element(s):\n  [2907L, 2906L]",
+      "comment": null,
+      "defectId": null,
+      "automationTestId": "TC-TM-GRAPH-API-002",
+      "executedAt": "2026-10-28T16:36:25"
+    },
+    {
+      "id": 21564,
+      "testId": "TC-TM-GRAPH-API-003",
+      "title": "API: користувач без права читання не отримує chain",
+      "status": "PASS",
+      "actualResult": null,
+      "comment": null,
+      "defectId": null,
+      "automationTestId": "TC-TM-GRAPH-API-003",
+      "executedAt": "2026-10-28T16:35:56"
+    },
+    {
+      "id": 21565,
+      "testId": "TC-TM-GRAPH-API-004",
+      "title": "API: scoped читач не отримує карти чужої локації",
+      "status": "PASS",
+      "actualResult": null,
+      "comment": null,
+      "defectId": null,
+      "automationTestId": "TC-TM-GRAPH-API-004",
+      "executedAt": "2026-10-28T16:36:31"
+    },
+    {
+      "id": 21566,
+      "testId": "TC-TM-GRAPH-UI-001",
+      "title": "Кнопка графа у рядках списку відкриває вибрану карту",
+      "status": "PASS",
+      "actualResult": null,
+      "comment": null,
+      "defectId": null,
+      "automationTestId": "TC-TM-GRAPH-UI-001",
+      "executedAt": "2026-10-28T16:37:56"
+    },
+    {
+      "id": 21567,
+      "testId": "TC-TM-GRAPH-UI-002",
+      "title": "Вкладений граф показує точні вузли й ребра",
+      "status": "PASS",
+      "actualResult": null,
+      "comment": null,
+      "defectId": null,
+      "automationTestId": "TC-TM-GRAPH-UI-002",
+      "executedAt": "2026-10-28T16:38:27"
+    },
+    {
+      "id": 21568,
+      "testId": "TC-TM-GRAPH-UI-003",
+      "title": "Листок без техкарти та перемикання кореня",
+      "status": "PASS",
+      "actualResult": null,
+      "comment": null,
+      "defectId": null,
+      "automationTestId": "TC-TM-GRAPH-UI-003",
+      "executedAt": "2026-10-28T16:38:15"
+    },
+    {
+      "id": 21569,
+      "testId": "TC-TM-GRAPH-UI-004",
+      "title": "Граф розгортає default складову альтернативної групи",
+      "status": "FAIL",
+      "actualResult": "Locator expected to have count: 5\nReceived: 4\n\nCall log:\n  - Locator.expect with timeout 5000ms\n  - waiting for locator(\"internal:attr=[data-testid=\\\"tech-map-graph-dialog\\\"]\").locator(\".react-flow__node\")\n    9 × locator resolved to 4 elements\n      - unexpected value \"4\"",
+      "comment": null,
+      "defectId": null,
+      "automationTestId": "TC-TM-GRAPH-UI-004",
+      "executedAt": "2026-10-28T16:37:45"
+    },
+    {
+      "id": 21570,
+      "testId": "TC-TM-GRAPH-UI-005",
+      "title": "Елементи альтернативної групи мають рамку indigo-600",
+      "status": "PASS",
+      "actualResult": null,
+      "comment": null,
+      "defectId": null,
+      "automationTestId": "TC-TM-GRAPH-UI-005",
+      "executedAt": "2026-10-28T16:37:27"
+    }
+  ]
+}

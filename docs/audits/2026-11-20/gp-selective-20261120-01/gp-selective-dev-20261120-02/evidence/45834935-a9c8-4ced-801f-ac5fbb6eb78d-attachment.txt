@@ -1,0 +1,16 @@
+HTTP/1.1 200 OK
+Cache-Control=no-cache, no-store, max-age=0, must-revalidate
+Content-Length=1642
+Content-Type=application/json
+Date=Fri, 20 Nov 2026 15:38:32 GMT
+Expires=0
+Pragma=no-cache
+Strict-Transport-Security=max-age=31536000 ; includeSubDomains
+Vary=Origin
+Vary=Access-Control-Request-Method
+Vary=Access-Control-Request-Headers
+X-Content-Type-Options=nosniff
+X-Frame-Options=DENY
+X-Xss-Protection=0
+
+[{"id":238,"description":"Згенеровано з глобального плану №82","storage":{"id":7144,"name":"gp-selective-78c6c554-b836-4633-a6f7-7cd334f254f4-A--loc_1795189100357_T1"},"output":[{"resource":{"active":true,"assetCategory":"REGULAR","category":{"id":1,"name":"Ресурс"},"id":7070,"imagePath":null,"name":"gp-selective-78c6c554-b836-4633-a6f7-7cd334f254f4-P-_1795189102723_T1","nonSeries":false,"notes":null,"outputOfTechMaps":[{"id":3064,"groupId":"39d67d55-0c36-463a-aac4-53e77efe2ea9","name":"gp-selective-78c6c554-b836-4633-a6f7-7cd334f254f4-map-P-1795189105947"}],"properties":[],"resourceFaitaAlias":null,"unit":{"id":1,"name":"штуки","shortName":"шт","active":true},"updatedAt":"2026-11-20T15:38:22.883789Z"},"amount":10.00000,"totalAmount":null,"weightSpec":null},{"resource":{"active":true,"assetCategory":"REGULAR","category":{"id":1,"name":"Ресурс"},"id":7071,"imagePath":null,"ingredientOfTechMaps":[{"id":3064,"groupId":"39d67d55-0c36-463a-aac4-53e77efe2ea9","name":"gp-selective-78c6c554-b836-4633-a6f7-7cd334f254f4-map-P-1795189105947"}],"name":"gp-selective-78c6c554-b836-4633-a6f7-7cd334f254f4-S-_1795189103187_T1","nonSeries":false,"notes":null,"outputOfTechMaps":[{"id":3065,"groupId":"61196118-ad2e-4ea7-8abc-425e9d6a658e","name":"gp-selective-78c6c554-b836-4633-a6f7-7cd334f254f4-map-S-1795189106860"}],"properties":[],"resourceFaitaAlias":null,"unit":{"id":1,"name":"штуки","shortName":"шт","active":true},"updatedAt":"2026-11-20T15:38:23.349689Z"},"amount":20.00000,"totalAmount":null,"weightSpec":null}],"month":12,"year":2026,"from":"2026-12-01","to":"2026-12-31"}]

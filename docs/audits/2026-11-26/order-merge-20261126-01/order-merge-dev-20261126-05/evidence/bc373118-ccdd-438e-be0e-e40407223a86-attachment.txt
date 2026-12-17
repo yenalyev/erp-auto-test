@@ -1,0 +1,16 @@
+HTTP/1.1 200 OK
+Cache-Control=no-cache, no-store, max-age=0, must-revalidate
+Content-Length=225
+Content-Type=application/json
+Date=Thu, 26 Nov 2026 15:22:46 GMT
+Expires=0
+Pragma=no-cache
+Strict-Transport-Security=max-age=31536000 ; includeSubDomains
+Vary=Origin
+Vary=Access-Control-Request-Method
+Vary=Access-Control-Request-Headers
+X-Content-Type-Options=nosniff
+X-Frame-Options=DENY
+X-Xss-Protection=0
+
+{"id":"ac944a91-52eb-497e-9a41-b1fe02184d49","firstName":"Autotest","lastName":"ORDER_ADMIN","rank":null,"enabled":true,"username":"autotest-order-admin-d1aeaf85ef1e","createdTimestamp":"2026-11-26T15:22:39.132Z","grants":[]}

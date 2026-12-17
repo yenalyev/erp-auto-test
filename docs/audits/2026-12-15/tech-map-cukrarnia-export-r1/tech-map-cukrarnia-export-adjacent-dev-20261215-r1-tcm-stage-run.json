@@ -1,0 +1,239 @@
+{
+  "endpoint": "http://localhost:18100",
+  "imported": {
+    "runId": 282,
+    "matched": 4,
+    "created": 4,
+    "updated": 0,
+    "skippedManual": 0,
+    "skippedOutOfScope": 0,
+    "unmatched": [],
+    "outOfScope": []
+  },
+  "run": {
+    "id": 282,
+    "name": "AUTO tech-map-cukrarnia-export-adjacent-dev-20261215-r1",
+    "status": "COMPLETED",
+    "environment": "dev",
+    "version": null,
+    "assignee": "autotest",
+    "testPlanId": 58,
+    "testPlanName": "AUTO TP REQ-RES-EXPORT-ID",
+    "startedAt": "2026-12-15T11:21:48.25577",
+    "completedAt": "2026-12-15T11:21:48.372964",
+    "createdAt": "2026-12-15T11:21:48.256032",
+    "items": [
+      {
+        "id": 17857,
+        "testId": "TC-RES-XLS-ID-API-001",
+        "title": "Ідентифікатор — перша колонка, старі заголовки збережено",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-RES-XLS-ID-API-001",
+        "executedAt": "2026-12-15T13:13:38"
+      },
+      {
+        "id": 17858,
+        "testId": "TC-RES-XLS-ID-API-002",
+        "title": "ID відповідають ресурсам без зміщення метаданих",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-RES-XLS-ID-API-002",
+        "executedAt": "2026-12-15T13:13:53"
+      },
+      {
+        "id": 17859,
+        "testId": "TC-RES-XLS-ID-API-003",
+        "title": "Неавторизований користувач не завантажує ID",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-RES-XLS-ID-API-003",
+        "executedAt": "2026-12-15T13:13:37"
+      },
+      {
+        "id": 17860,
+        "testId": "TC-RES-XLS-ID-UI-001",
+        "title": "Реальний Excel ресурсів з UI містить Ідентифікатор першою колонкою",
+        "status": "FAIL",
+        "actualResult": "[No duplicated resource ID 6346] \nExpecting value to be true but was false",
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-RES-XLS-ID-UI-001",
+        "executedAt": "2026-12-15T13:14:10"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": 1686,
+      "testId": "TC-RES-XLS-ID-API-003",
+      "title": "Неавторизований користувач не завантажує ID",
+      "description": "ResourceExcelExportApiTest#anonymousCannotDownloadResourceIds\nGET /api/v1/export-analytics/export-resource без автентифікації; повторний GET власних ресурсів як ADMIN.",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "FUNCTIONAL",
+      "preconditions": "ERP dev; ADMIN; існуючі unit/category читаються. ResourceExportFixture створює лише два власні ресурси; локації/залишки не потрібні.",
+      "testData": "Унікальні RES-XLS-ACT/ARCH; cleanup завжди архівує лише власні ID та перевіряє GET active=false.",
+      "expectedResult": "HTTP 401/403, без Content-Disposition; контрольні ресурси незмінні.",
+      "tags": "resources,excel,id,automated,dev",
+      "author": "ai-mcp",
+      "jiraIssueKey": null,
+      "dependencies": null,
+      "automation": true,
+      "apiAutomationIds": [
+        "TC-RES-XLS-ID-API-003"
+      ],
+      "uiAutomationIds": [],
+      "parameterized": false,
+      "executionStatus": "PASS",
+      "executionStatusSource": "AUTO",
+      "executionStatusAt": "2026-12-15T13:13:37",
+      "executionStatusComment": null,
+      "acceptanceCriterionId": 724,
+      "acId": "AC-01",
+      "featureDbId": 152,
+      "featureId": "REQ-RES-EXPORT-ID",
+      "featureTitle": "Експорт даних — Ресурси: ідентифікатор першою колонкою Excel",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "GET /api/v1/export-analytics/export-resource без автентифікації; повторний GET власних ресурсів як ADMIN.",
+          "expectedText": "HTTP 401/403, без Content-Disposition; контрольні ресурси незмінні."
+        }
+      ],
+      "createdAt": "2026-12-11T13:07:36.517969",
+      "updatedAt": "2026-12-15T11:21:48.347062"
+    },
+    {
+      "id": 1684,
+      "testId": "TC-RES-XLS-ID-API-001",
+      "title": "Ідентифікатор — перша колонка, старі заголовки збережено",
+      "description": "ResourceExcelExportApiTest#idIsFirstColumnAndLegacyHeadersArePreserved\nВикликати GET /api/v1/export-analytics/export-resource без query/body як ADMIN.",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "FUNCTIONAL",
+      "preconditions": "ERP dev; ADMIN; існуючі unit/category читаються. ResourceExportFixture створює лише два власні ресурси; локації/залишки не потрібні.",
+      "testData": "Унікальні RES-XLS-ACT/ARCH; cleanup завжди архівує лише власні ID та перевіряє GET active=false.",
+      "expectedResult": "HTTP 200, XLSX, аркуш Словник ресурсів; заголовки Ідентифікатор, Назва, Одиниця виміру, Категорія, Тип дії, Тип носія, Завод, Вага, гр, Постачальник, Статус.",
+      "tags": "resources,excel,id,automated,dev",
+      "author": "ai-mcp",
+      "jiraIssueKey": null,
+      "dependencies": null,
+      "automation": true,
+      "apiAutomationIds": [
+        "TC-RES-XLS-ID-API-001"
+      ],
+      "uiAutomationIds": [],
+      "parameterized": false,
+      "executionStatus": "PASS",
+      "executionStatusSource": "AUTO",
+      "executionStatusAt": "2026-12-15T13:13:38",
+      "executionStatusComment": null,
+      "acceptanceCriterionId": 724,
+      "acId": "AC-01",
+      "featureDbId": 152,
+      "featureId": "REQ-RES-EXPORT-ID",
+      "featureTitle": "Експорт даних — Ресурси: ідентифікатор першою колонкою Excel",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Викликати GET /api/v1/export-analytics/export-resource без query/body як ADMIN.",
+          "expectedText": "HTTP 200, XLSX, аркуш Словник ресурсів; заголовки Ідентифікатор, Назва, Одиниця виміру, Категорія, Тип дії, Тип носія, Завод, Вага, гр, Постачальник, Статус."
+        }
+      ],
+      "createdAt": "2026-12-11T13:07:28.134677",
+      "updatedAt": "2026-12-15T11:21:48.297565"
+    },
+    {
+      "id": 1685,
+      "testId": "TC-RES-XLS-ID-API-002",
+      "title": "ID відповідають ресурсам без зміщення метаданих",
+      "description": "ResourceExcelExportApiTest#idsMatchResourcesAndDoNotShiftMetadata\nСтворити активний ресурс з п’ятьма властивостями й архівований без властивостей; експортувати як ADMIN; повторити GET обох.",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "FUNCTIONAL",
+      "preconditions": "ERP dev; ADMIN; існуючі unit/category читаються. ResourceExportFixture створює лише два власні ресурси; локації/залишки не потрібні.",
+      "testData": "Унікальні RES-XLS-ACT/ARCH; cleanup завжди архівує лише власні ID та перевіряє GET active=false.",
+      "expectedResult": "Усі ID позитивні, непорожні та унікальні; два власні рядки точно відповідають реальним ID, назвам, одиницям, категоріям, властивостям/порожнім клітинкам і статусам. Обидва ресурси незмінні.",
+      "tags": "resources,excel,id,automated,dev",
+      "author": "ai-mcp",
+      "jiraIssueKey": null,
+      "dependencies": null,
+      "automation": true,
+      "apiAutomationIds": [
+        "TC-RES-XLS-ID-API-002"
+      ],
+      "uiAutomationIds": [],
+      "parameterized": false,
+      "executionStatus": "PASS",
+      "executionStatusSource": "AUTO",
+      "executionStatusAt": "2026-12-15T13:13:53",
+      "executionStatusComment": null,
+      "acceptanceCriterionId": 724,
+      "acId": "AC-01",
+      "featureDbId": 152,
+      "featureId": "REQ-RES-EXPORT-ID",
+      "featureTitle": "Експорт даних — Ресурси: ідентифікатор першою колонкою Excel",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Створити активний ресурс з п’ятьма властивостями й архівований без властивостей; експортувати як ADMIN; повторити GET обох.",
+          "expectedText": "Усі ID позитивні, непорожні та унікальні; два власні рядки точно відповідають реальним ID, назвам, одиницям, категоріям, властивостям/порожнім клітинкам і статусам. Обидва ресурси незмінні."
+        }
+      ],
+      "createdAt": "2026-12-11T13:07:32.343785",
+      "updatedAt": "2026-12-15T11:21:48.323132"
+    },
+    {
+      "id": 1687,
+      "testId": "TC-RES-XLS-ID-UI-001",
+      "title": "Реальний Excel ресурсів з UI містить Ідентифікатор першою колонкою",
+      "description": "ResourceExcelExportUiTest#resourcesDownloadHasIdAsFirstColumn\nADMIN: Експорт даних → Ресурси (Довідник) → Експорт в Excel; дочекатися download, прочитати XLSX; повторний GET власних ресурсів.",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "UI",
+      "preconditions": "ERP dev; ADMIN; існуючі unit/category читаються. ResourceExportFixture створює лише два власні ресурси; локації/залишки не потрібні.",
+      "testData": "Унікальні RES-XLS-ACT/ARCH; cleanup завжди архівує лише власні ID та перевіряє GET active=false.",
+      "expectedResult": "GET без query/body, HTTP 200, XLSX; A1=Ідентифікатор, старі колонки зсунуті вправо без втрат; точні ID/метадані активного й архівованого ресурсів, унікальні непорожні ID; ресурси незмінні.",
+      "tags": "resources,excel,id,automated,dev",
+      "author": "ai-mcp",
+      "jiraIssueKey": null,
+      "dependencies": null,
+      "automation": true,
+      "apiAutomationIds": [],
+      "uiAutomationIds": [
+        "TC-RES-XLS-ID-UI-001"
+      ],
+      "parameterized": false,
+      "executionStatus": "FAIL",
+      "executionStatusSource": "AUTO",
+      "executionStatusAt": "2026-12-15T13:14:10",
+      "executionStatusComment": null,
+      "acceptanceCriterionId": 724,
+      "acId": "AC-01",
+      "featureDbId": 152,
+      "featureId": "REQ-RES-EXPORT-ID",
+      "featureTitle": "Експорт даних — Ресурси: ідентифікатор першою колонкою Excel",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "ADMIN: Експорт даних → Ресурси (Довідник) → Експорт в Excel; дочекатися download, прочитати XLSX; повторний GET власних ресурсів.",
+          "expectedText": "GET без query/body, HTTP 200, XLSX; A1=Ідентифікатор, старі колонки зсунуті вправо без втрат; точні ID/метадані активного й архівованого ресурсів, унікальні непорожні ID; ресурси незмінні."
+        }
+      ],
+      "createdAt": "2026-12-11T13:07:40.743525",
+      "updatedAt": "2026-12-15T11:21:48.378502"
+    }
+  ],
+  "readbackVerified": true
+}

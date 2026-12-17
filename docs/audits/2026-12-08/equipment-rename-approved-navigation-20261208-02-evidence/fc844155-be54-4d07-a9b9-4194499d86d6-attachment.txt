@@ -1,0 +1,16 @@
+HTTP/1.1 200 OK
+Cache-Control=no-cache, no-store, max-age=0, must-revalidate
+Content-Length=620
+Content-Type=application/json
+Date=Tue, 08 Dec 2026 15:54:18 GMT
+Expires=0
+Pragma=no-cache
+Strict-Transport-Security=max-age=31536000 ; includeSubDomains
+Vary=Origin
+Vary=Access-Control-Request-Method
+Vary=Access-Control-Request-Headers
+X-Content-Type-Options=nosniff
+X-Frame-Options=DENY
+X-Xss-Protection=0
+
+{"content":[{"id":1678,"name":"eqcomment-d1adb965 assigned","createdAt":"2026-12-08T15:53:21.922478Z","createdBy":"vector","status":"ARCHIVED","kind":"UNIT","equipmentCount":0,"categories":[]},{"id":1677,"name":"eqcomment-d1adb965 available","createdAt":"2026-12-08T15:53:20.829662Z","createdBy":"vector","status":"ARCHIVED","kind":"UNIT","equipmentCount":0,"categories":[]},{"id":1679,"name":"eqcomment-d1adb965 control","createdAt":"2026-12-08T15:53:22.706681Z","createdBy":"vector","status":"ARCHIVED","kind":"UNIT","equipmentCount":0,"categories":[]}],"page":{"size":100,"number":0,"totalElements":3,"totalPages":1}}

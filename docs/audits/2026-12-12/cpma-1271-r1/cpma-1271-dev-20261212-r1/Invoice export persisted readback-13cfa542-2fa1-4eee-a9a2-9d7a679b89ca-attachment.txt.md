@@ -1,0 +1,1 @@
+marker=iex-e6860d10; receipt IDs=[32720, 32722, 32724]; snapshot unchanged; invoice names unchanged; control empty

@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testng-results ignored="0" total="3" passed="3" failed="0" skipped="0">
+  <reporter-output>
+  </reporter-output>
+  <suite started-at="2026-12-15T16:08:44 EET" name="Surefire suite" finished-at="2026-12-15T16:09:25 EET" duration-ms="41180">
+    <groups>
+    </groups>
+    <test started-at="2026-12-15T16:08:44 EET" name="Surefire test" finished-at="2026-12-15T16:09:25 EET" duration-ms="41180">
+      <class name="com.erp.tests.ui.UsersAdminUiTest">
+        <test-method is-config="true" signature="globalSetup()[pri:0, instance:com.erp.tests.ui.UsersAdminUiTest@1e236278]" started-at="2026-12-15T16:08:35 EET" name="globalSetup" finished-at="2026-12-15T16:08:44 EET" duration-ms="8846" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- globalSetup -->
+        <test-method is-config="true" signature="baseTestClassSetup()[pri:0, instance:com.erp.tests.ui.UsersAdminUiTest@1e236278]" started-at="2026-12-15T16:08:44 EET" name="baseTestClassSetup" finished-at="2026-12-15T16:08:44 EET" duration-ms="76" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- baseTestClassSetup -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.UsersAdminUiTest@1e236278]" started-at="2026-12-15T16:08:44 EET" name="testSetup" finished-at="2026-12-15T16:08:44 EET" duration-ms="306" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="editUserFirstName()[pri:0, instance:com.erp.tests.ui.UsersAdminUiTest@1e236278]" started-at="2026-12-15T16:08:44 EET" name="editUserFirstName" finished-at="2026-12-15T16:09:03 EET" duration-ms="18161" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- editUserFirstName -->
+        <test-method is-config="true" signature="cleanupUsers()[pri:0, instance:com.erp.tests.ui.UsersAdminUiTest@1e236278]" started-at="2026-12-15T16:09:03 EET" name="cleanupUsers" finished-at="2026-12-15T16:09:05 EET" duration-ms="1629" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupUsers -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.UsersAdminUiTest@1e236278]" started-at="2026-12-15T16:09:05 EET" name="uiTestTeardown" finished-at="2026-12-15T16:09:05 EET" duration-ms="10" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.UsersAdminUiTest@1e236278]" started-at="2026-12-15T16:09:05 EET" name="testTeardown" finished-at="2026-12-15T16:09:05 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.UsersAdminUiTest@1e236278]" started-at="2026-12-15T16:09:05 EET" name="testSetup" finished-at="2026-12-15T16:09:05 EET" duration-ms="109" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="usersListLanding()[pri:0, instance:com.erp.tests.ui.UsersAdminUiTest@1e236278]" started-at="2026-12-15T16:09:05 EET" name="usersListLanding" finished-at="2026-12-15T16:09:12 EET" duration-ms="7279" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- usersListLanding -->
+        <test-method is-config="true" signature="cleanupUsers()[pri:0, instance:com.erp.tests.ui.UsersAdminUiTest@1e236278]" started-at="2026-12-15T16:09:14 EET" name="cleanupUsers" finished-at="2026-12-15T16:09:14 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupUsers -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.UsersAdminUiTest@1e236278]" started-at="2026-12-15T16:09:14 EET" name="uiTestTeardown" finished-at="2026-12-15T16:09:14 EET" duration-ms="5" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.UsersAdminUiTest@1e236278]" started-at="2026-12-15T16:09:14 EET" name="testTeardown" finished-at="2026-12-15T16:09:14 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.UsersAdminUiTest@1e236278]" started-at="2026-12-15T16:09:14 EET" name="testSetup" finished-at="2026-12-15T16:09:14 EET" duration-ms="105" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="viewUserDetail()[pri:0, instance:com.erp.tests.ui.UsersAdminUiTest@1e236278]" started-at="2026-12-15T16:09:14 EET" name="viewUserDetail" finished-at="2026-12-15T16:09:23 EET" duration-ms="8454" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- viewUserDetail -->
+        <test-method is-config="true" signature="cleanupUsers()[pri:0, instance:com.erp.tests.ui.UsersAdminUiTest@1e236278]" started-at="2026-12-15T16:09:23 EET" name="cleanupUsers" finished-at="2026-12-15T16:09:25 EET" duration-ms="1455" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupUsers -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.UsersAdminUiTest@1e236278]" started-at="2026-12-15T16:09:25 EET" name="uiTestTeardown" finished-at="2026-12-15T16:09:25 EET" duration-ms="10" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.UsersAdminUiTest@1e236278]" started-at="2026-12-15T16:09:25 EET" name="testTeardown" finished-at="2026-12-15T16:09:25 EET" duration-ms="3" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="classTeardown()[pri:0, instance:com.erp.tests.ui.UsersAdminUiTest@1e236278]" started-at="2026-12-15T16:09:25 EET" name="classTeardown" finished-at="2026-12-15T16:09:25 EET" duration-ms="28" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- classTeardown -->
+        <test-method is-config="true" signature="globalTeardown()[pri:0, instance:com.erp.tests.ui.UsersAdminUiTest@1e236278]" started-at="2026-12-15T16:09:25 EET" name="globalTeardown" finished-at="2026-12-15T16:09:25 EET" duration-ms="324" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- globalTeardown -->
+      </class> <!-- com.erp.tests.ui.UsersAdminUiTest -->
+    </test> <!-- Surefire test -->
+  </suite> <!-- Surefire suite -->
+</testng-results>

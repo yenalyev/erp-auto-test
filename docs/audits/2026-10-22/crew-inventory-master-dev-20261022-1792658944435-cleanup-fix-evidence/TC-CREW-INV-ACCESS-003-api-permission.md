@@ -1,0 +1,1 @@
+OPEN PUT=200; R=6, S=4, K/R=7; CLOSED; author=autotest-crew-inventory-operator-87a1aba3e864; repeat PUT=403

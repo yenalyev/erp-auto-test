@@ -1,0 +1,5 @@
+# SUPPLIER_INVOICE_GET
+
+```
+{"id":197,"supplier":{"id":17232,"name":"invoice-import-control-loc_1797417195913_T3"},"number":"IP24a8a919b3fc-before","documentDate":"2026-12-16","status":"CANCELLED","comment":null,"services":[{"id":17235,"name":"IP24a8a919b3fc-service-loc_1797417202039_T3"}],"lines":[{"id":231,"position":0,"kind":"RESOURCE","resourceId":18374,"equipmentModelId":null,"itemName":"IP24a8a919b3fc Alpha","unit":"шт","accResourceId":null,"amount":8.00000,"unitPrice":null,"nomenclatureCode":null,"documentUnit":null,"grade":null,"sum":null,"manualSum":null,"matched":0,"matches":[],"units":[]}],"files":[{"id":100,"name":"invoice.png","contentType":"image/png","createdAt":"2026-12-16T10:33:22.640218Z","createdBy":"vector"}],"declared":8.00000,"matched":0,"unit":"шт","awaitingGoods":false,"closedAt":null,"closedBy":null,"cancelledAt":"2026-12-16T10:33:28.411679Z","cancelledBy":"vector","createdAt":"2026-12-16T10:33:22.397879Z","createdBy":"vector","version":7,"operations":[],"closeBlockedBy":"FORBIDDEN","reopened":true,"sourceReceipt":null,"review":{"ready":false,"attention":[],"incompleteKits":[]}}
+```

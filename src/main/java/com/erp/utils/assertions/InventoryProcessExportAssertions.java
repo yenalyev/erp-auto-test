@@ -1,6 +1,7 @@
 package com.erp.utils.assertions;
 
 import com.erp.models.response.InventoryProcessResponse;
+import com.erp.models.response.InventoryEventResponse;
 import org.apache.poi.ss.usermodel.*;
 import org.apache.poi.ss.util.CellRangeAddress;
 import org.apache.poi.xssf.usermodel.XSSFWorkbook;
@@ -20,7 +21,7 @@ public final class InventoryProcessExportAssertions {
             + "я".repeat(950); // Exactly the supported 1000-character boundary.
     private static final List<String> HEADERS = List.of("№", "Організм", "Статус", "Причина", "Запит створено",
             "Запит створив", "Коментар до запиту", "Розпочато", "Закрито", "Рішення ухвалив",
-            "Коментар до рішення", "Інвентаризацію виконав", "Коментар до виконання", "Ресурс",
+            "Інвентаризацію виконав", "Історія", "Ресурс",
             "Залишок до", "Залишок після", "Різниця");
 
     public static void assertWorkbook(byte[] bytes, List<InventoryProcessResponse> processes) throws IOException {
@@ -52,7 +53,7 @@ public final class InventoryProcessExportAssertions {
                         reason(process.getReason()),
                         date(process.getRequestedAt()), text(process.getRequestedBy()), text(process.getRequestedComment()),
                         date(process.getOpenedAt()), date(process.getClosedAt()), text(process.getResolutionBy()),
-                        text(process.getResolutionComment()), text(process.getCompletedBy()), text(process.getCompletedComment()));
+                        text(process.getCompletedBy()), history(process.getEvents()));
                 int resourceColumn = InventoryProcessExcelAssertions.RESOURCE_COLUMN;
                 for (int col = 1; col < resourceColumn; col++) {
                     assertThat(row.getCell(col).getCellType()).as("Process %s column %s", process.getId(), col)
@@ -81,6 +82,42 @@ public final class InventoryProcessExportAssertions {
                 assertThat(cell.getCellType()).as("No executable formula in exported user text").isNotEqualTo(CellType.FORMULA);
             }
         }
+    }
+
+    private static String history(List<InventoryEventResponse> events) {
+        assertThat(events).isNotEmpty();
+        return String.join("\n", events.stream().map(event -> {
+            var label = switch (event.type()) {
+                case REQUESTED -> "Запит створено";
+                case CHANGES_EDITED -> "Зміни відредаговано";
+                case OPENED -> "Відкрито";
+                case REJECTED -> "Відхилено";
+                case APPLIED -> "Зміни застосовано";
+                case COMPLETED -> "Інвентаризацію проведено";
+                case CLOSED -> "Закрито без перерахунку";
+                case REVERTED -> "Скасовано";
+            };
+            var parts = new ArrayList<String>();
+            parts.add(date(event.createdAt()));
+            if (event.createdBy() != null) parts.add(event.createdBy());
+            parts.add(label);
+            var details = new ArrayList<String>();
+            if (event.changes() != null) {
+                event.changes().forEach(change -> {
+                    String name = "«" + text(change.resourceName()) + "»";
+                    if (change.before() == null) details.add(name + " додано " + amount(change.after()));
+                    else if (change.after() == null) details.add(name + " вилучено (" + amount(change.before()) + ")");
+                    else details.add(name + " " + amount(change.before()) + " → " + amount(change.after()));
+                });
+            }
+            if (event.comment() != null) details.add(event.comment());
+            return String.join(" · ", parts) + (details.isEmpty() ? "" : ": " + String.join("; ", details));
+        }).toList());
+    }
+
+    private static String amount(InventoryEventResponse.Amount amount) {
+        return (amount.delta().signum() > 0 ? "+" : "") + amount.delta().stripTrailingZeros().toPlainString()
+                + (Boolean.TRUE.equals(amount.newBatch()) ? " (нова партія)" : "");
     }
 
     private static String text(String value) { return value == null ? "" : value; }

@@ -1,0 +1,710 @@
+{
+  "runId": "plan-analytics-excel-stable-dev-20261027-01",
+  "erpFrontend": "https://dev.cukerochka.sbs",
+  "erpBackend": "https://dev.cukerochka.sbs/server",
+  "counts": {
+    "PASS": 10,
+    "FAIL": 1,
+    "SKIPPED": 0
+  },
+  "configurationFailures": [],
+  "invocations": [
+    {
+      "className": "com.erp.tests.functional.analytics.PlanAnalyticsExcelExportApiTest",
+      "method": "exportMatchesFilteredRows",
+      "testIds": [
+        "TC-PLAN-ANL-XLSX-API-002"
+      ],
+      "parameters": [
+        "resource",
+        "{resourceIds=[1600]}"
+      ],
+      "status": "PASS",
+      "durationMs": 9477,
+      "executedAt": "2026-10-27T14:15:22",
+      "errorMessage": null
+    },
+    {
+      "className": "com.erp.tests.functional.analytics.PlanAnalyticsExcelExportApiTest",
+      "method": "exportMatchesFilteredRows",
+      "testIds": [
+        "TC-PLAN-ANL-XLSX-API-002"
+      ],
+      "parameters": [
+        "resources",
+        "{resourceIds=[1600, 1593]}"
+      ],
+      "status": "PASS",
+      "durationMs": 3533,
+      "executedAt": "2026-10-27T14:15:32",
+      "errorMessage": null
+    },
+    {
+      "className": "com.erp.tests.functional.analytics.PlanAnalyticsExcelExportApiTest",
+      "method": "exportMatchesFilteredRows",
+      "testIds": [
+        "TC-PLAN-ANL-XLSX-API-002"
+      ],
+      "parameters": [
+        "category",
+        "{categoryIds=[31]}"
+      ],
+      "status": "PASS",
+      "durationMs": 3567,
+      "executedAt": "2026-10-27T14:15:35",
+      "errorMessage": null
+    },
+    {
+      "className": "com.erp.tests.functional.analytics.PlanAnalyticsExcelExportApiTest",
+      "method": "exportMatchesFilteredRows",
+      "testIds": [
+        "TC-PLAN-ANL-XLSX-API-002"
+      ],
+      "parameters": [
+        "resource AND category",
+        "{resourceIds=[1600], categoryIds=[31]}"
+      ],
+      "status": "PASS",
+      "durationMs": 3904,
+      "executedAt": "2026-10-27T14:15:39",
+      "errorMessage": null
+    },
+    {
+      "className": "com.erp.tests.functional.analytics.PlanAnalyticsExcelExportApiTest",
+      "method": "exportMatchesFilteredRows",
+      "testIds": [
+        "TC-PLAN-ANL-XLSX-API-002"
+      ],
+      "parameters": [
+        "supplier",
+        "{supplier=[МОУ]}"
+      ],
+      "status": "PASS",
+      "durationMs": 4979,
+      "executedAt": "2026-10-27T14:15:43",
+      "errorMessage": null
+    },
+    {
+      "className": "com.erp.tests.functional.analytics.PlanAnalyticsExcelExportApiTest",
+      "method": "exportMatchesFilteredRows",
+      "testIds": [
+        "TC-PLAN-ANL-XLSX-API-002"
+      ],
+      "parameters": [
+        "suppliers OR",
+        "{supplier=[МОУ, Інші]}"
+      ],
+      "status": "PASS",
+      "durationMs": 7237,
+      "executedAt": "2026-10-27T14:15:48",
+      "errorMessage": null
+    },
+    {
+      "className": "com.erp.tests.functional.analytics.PlanAnalyticsExcelExportApiTest",
+      "method": "exportMatchesFilteredRows",
+      "testIds": [
+        "TC-PLAN-ANL-XLSX-API-002"
+      ],
+      "parameters": [
+        "empty supplier",
+        "{supplier=[autotest-no-supplier-711542781834700]}"
+      ],
+      "status": "PASS",
+      "durationMs": 2601,
+      "executedAt": "2026-10-27T14:15:55",
+      "errorMessage": null
+    },
+    {
+      "className": "com.erp.tests.functional.analytics.PlanAnalyticsExcelExportApiTest",
+      "method": "exportMatchesFilteredRows",
+      "testIds": [
+        "TC-PLAN-ANL-XLSX-API-002"
+      ],
+      "parameters": [
+        "empty factory AND supplier",
+        "{supplier=[МОУ, Інші], factory=[autotest-no-factory-711542785863600]}"
+      ],
+      "status": "PASS",
+      "durationMs": 2515,
+      "executedAt": "2026-10-27T14:15:58",
+      "errorMessage": null
+    },
+    {
+      "className": "com.erp.tests.functional.analytics.PlanAnalyticsExcelExportApiTest",
+      "method": "exportMatchesFilteredRows",
+      "testIds": [
+        "TC-PLAN-ANL-XLSX-API-002"
+      ],
+      "parameters": [
+        "three months",
+        "{fromDate=2026-07-01}"
+      ],
+      "status": "PASS",
+      "durationMs": 8394,
+      "executedAt": "2026-10-27T14:16:00",
+      "errorMessage": null
+    },
+    {
+      "className": "com.erp.tests.functional.analytics.PlanAnalyticsExcelExportApiTest",
+      "method": "exportWithoutSelectionContainsWholeCatalog",
+      "testIds": [
+        "TC-PLAN-ANL-XLSX-API-003"
+      ],
+      "parameters": [],
+      "status": "FAIL",
+      "durationMs": 5584,
+      "executedAt": "2026-10-27T14:16:09",
+      "errorMessage": "[Незмінні resource IDs, метадані й сім показників: export without selection] \nExpecting actual:\n  [{\"produced\"=0, \"relocated\"=0, \"resourceCategoryId\"=31, \"resourceCategoryName\"=\"Техніка\", \"resourceId\"=1600, \"resourceName\"=\" Ваги підлогові промислові \", \"stockInRoot\"=309.00000, \"stockTotal\"=309.00000, \"unit\"=\"штуки\", \"used\"=0, \"usedPm\"=0, \"usedSbs\"=0},\n    {\"produced\"=0, \"relocated\"=0, \"resourceCategoryId\"=27, \"resourceCategoryName\"=\"Основні засоби\", \"resourceId\"=1593, \"resourceName\"=\" Верстат токарний Craft DBL-290\", \"stockInRoot\"=250.00000, \"stockTotal\"=250.00000, \"unit\"=\"штуки\", \"used\"=0, \"usedPm\"=0, \"usedSbs\"=0},\n    {\"produced\"=0, \"relocated\"=0, \"resourceCategoryId\"=31, \"resourceCategoryName\"=\"Техніка\", \"resourceId\"=1586, \"resourceName\"=\" Маслостанція 3 фази \", \"stockInRoot\"=5.00000, \"stockTotal\"=5.00000, \"unit\"=\"штуки\", \"used\"=0, \"usedPm\"=0, \"usedSbs\"=0},\n    {\"produced\"=0, \"relocated\"=0, \"resourceCategoryId\"=18, \"resourceCategoryName\"=\"Електроніка\", \"resourceId\"=3442, \"resourceName\"=\"1 kOhm 5% 0.125W 150V 0805 (RC0805JR-071KL-Yageo) резистор SMD\", \"stockInRoot\"=2.00000, \"stockTotal\"=2.00000, \"unit\"=\"штуки\", \"used\"=0, \"usedPm\"=0, \"usedSbs\"=0},\n    {\"produced\"=0, \"relocated\"=0, \"resourceCategoryId\"=18, \"resourceCategoryName\"=\"Електроніка\", \"resourceId\"=3437, \"resourceName\"=\"1 MOhm 5% 0.125W 150V 0805 (RC0805FR-1M-Hitano) резистор SMD\", \"stockInRoot\"=2.00000, \"stockTotal\"=2.00000, \"unit\"=\"штуки\", \"used\"=0, \"usedPm\"=0, \"usedSbs\"=0},\n    {\"produced\"=0, \"relocated\"=0, \"resourceCategoryId\"=18, \"resourceCategoryName\"=\"Електроніка\", \"resourceId\"=3436, \"resourceName\"=\"1 Ohm 5% 0,125W 150V 0805 (RC0805JR-1R-Hitano) резистор SMD\", \"stockInRoot\"=2.00000, \"stockTotal\"=2.00000, \"unit\"=\"штуки\", \"used\"=0, \"usedPm\"=0, \"usedSbs\"=0},\n    {\"produced\"=0, \"relocated\"=0, \"resourceCategoryId\"=18, \"resourceCategoryName\"=\"Електроніка\", \"resourceId\"=3439, \"resourceName\"=\"10 kOhm 5% 0.125W 150V 0805 (RC0805JR-10KR) резистор SMD\", \"stockInRoot\"=4.00000, \"stockTotal\"=4.00000, \"unit\"=\"штуки\", \"used\"=0, \"usedPm\"=0, \"usedSbs\"=0},\n    {\"produced\"=0, \"relocated\"=0, \"resourceCategoryId\"=18, \"resourceCategoryName\"=\"Електроніка\", \"resourceId\"=3431, \"resourceName\"=\"100nF 50V X7R 10% 0805 (CL21B104KBCNNNC) конденсатор керамічний\", \"stockInRoot\"=4.00000, \"stockTotal\"=4.00000, \"unit\"=\"штуки\", \"used\"=0, \"usedPm\"=0, \"usedSbs\"=0},\n    {\"produced\"=0, \"relocated\"=0, \"resourceCategoryId\"=18, \"resourceCategoryName\"=\"Електроніка\", \"resourceId\"=3429, \"resourceName\"=\"10uF 10V X7R 10% 0805 (CL21B106KPQNNNE) конденсатор\", \"stockInRoot\"=2.00000, \"stockTotal\"=2.00000, \"unit\"=\"штуки\", \"used\"=0, \"usedPm\"=0, \"usedSbs\"=0},\n    {\"produced\"=0, \"relocated\"=0, \"resourceCategoryId\"=6, \"resourceCategoryName\"=\"Боєприпас\", \"resourceId\"=2898, \"resourceName\"=\"120 мм міна інд. ОФ-36\", \"stockInRoot\"=142.00000, \"stockTotal\"=142.00000, \"unit\"=\"штуки\", \"used\"=0, \"usedPm\"=0, \"usedSbs\"=0},\n    {\"produced\"=0, \"relocated\"=0, \"resourceCategoryId\"=6, \"resourceCategoryName\"=\"Боєприпас\", \"resourceId\"=2494, \"resourceName\"=\"120мм (НЕ) ВОФ 843Б з/сп\", \"stockInRoot\"=336.00000, \"stockTotal\"=336.00000, \"unit\"=\"штуки\", \"used\"=0, \"usedPm\"=0, \"usedSbs\"=0},\n    {\"produced\"=0, \"relocated\"=0, \"resourceCategoryId\"=6, \"resourceCategoryName\"=\"Боєприпас\", \"resourceId\"=2495, \"resourceName\"=\"120мм ОФ НЕ-120С з під. М12\", \"stockInRoot\"=30.00000, \"stockTotal\"=30.00000, \"unit\"=\"штуки\", \"used\"=0, \"usedPm\"=0, \"usedSbs\"=0},\n    {\"produced\"=0, \"relocated\"=0, \"resourceCategoryId\"=18, \"resourceCategoryName\"=\"Електроніка\", \"resourceId\"=3441, \"resourceName\"=\"15 kOhm 5% 0,125W 150V 0805 (RC0805JR-15KR-Hitano) резистор SMD\", \"stockInRoot\"=2.00000, \"stockTotal\"=2.00000, \"unit\"=\"штуки\", \"used\"=0, \"usedPm\"=0, \"usedSbs\"=0},\n    {\"produced\"=0, \"relocated\"=0, \"resourceCategoryId\"=18, \"resourceCategoryName\"=\"Електроніка\", \"resourceId\"=3444, \"resourceName\"=\"220 Ohm 1% 0,125W 150V 0805 (RC0805FR-220R-Hitano) (резистор SMD)\", \"stockInRoot\"=2.00000, \"stockTotal\"=2.00000, \"unit\"=\"штуки\", \"used\"=0, \"usedPm\"=0, \"usedSbs\"=0},\n    {\"produced\"=0, \"re"
+    },
+    {
+      "className": "com.erp.tests.functional.analytics.PlanAnalyticsExcelExportApiTest",
+      "method": "workbookIncludesAllPagesAndTotalsByUnit",
+      "testIds": [
+        "TC-PLAN-ANL-XLSX-API-001"
+      ],
+      "parameters": [],
+      "status": "PASS",
+      "durationMs": 5588,
+      "executedAt": "2026-10-27T14:16:14",
+      "errorMessage": null
+    }
+  ],
+  "records": [
+    {
+      "testCaseId": "TC-PLAN-ANL-XLSX-API-001",
+      "status": "PASS",
+      "durationMs": 5588,
+      "executedAt": "2026-10-27T14:16:14",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-PLAN-ANL-XLSX-API-002",
+      "status": "PASS",
+      "durationMs": 46207,
+      "executedAt": "2026-10-27T14:15:22",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-PLAN-ANL-XLSX-API-003",
+      "status": "FAIL",
+      "durationMs": 5584,
+      "executedAt": "2026-10-27T14:16:09",
+      "errorMessage": "Dataset stability guard failed: Stable dataset — export without selection; beforeRows=1956, afterRows=1958. Evidence: docs/audits/2026-10-27/plan-analytics-excel-stable-dev-20261027-01-evidence/d7ca0f86-81e6-4e2c-93ef-7962d67f9c64-attachment.txt. [Незмінні resource IDs, метадані й сім показників: export without selection] \nExpecting actual:\n  [{\"produced\"=0, \"relocated\"=0, \"resourceCategoryId\"=31, \"resourceCategoryName\"=\"Техніка\", \"resourceId\"=1600, \"resourceName\"=\" Ваги підлогові промислові \", \"stockInRoot\"=309.00000, \"stockTotal\"=309.00000, \"unit\"=\"штуки\", \"used\"=0, \"usedPm\"=0, \"usedSbs\"=0},\n    {\"produced\"=0, \"relocated\"=0, \"resourceCategoryId\"=27, \"resourceCategoryName\"=\"Основні засоби\", \"resourceId\"=1593, \"resourceName\"=\" Верстат токарний Craft DBL-290\", \"stockInRoot\"=250.00000, \"stockTotal\"=250.00000, \"unit\"=\"штуки\", \"used\"=0, \"usedPm\"=0, \"usedSbs\"=0},\n    {\"produced\"=0, \"relocated\"=0, \"resourceCategoryId\"=31, \"resourceCategoryName\"=\"Техніка\", \"resourceId\"=1586, \"resourceName\"=\" Маслостанція 3 фази \", \"stockInRoot\"=5.00000, \"stockTotal\"=5.00000, \"unit\"=\"штуки\", \"used\"=0, \"usedPm\"=0, \"usedSbs\"=0},\n    {\"produced\"=0, \"relocated\"=0, \"resourceCategoryId\"=18, \"resourceCategoryName\"=\"Електроніка\", \"resourceId\"=3442, \"resourceName\"=\"1 kOhm 5% 0.125W 150V 0805 (RC0805JR-071KL-Yageo) резистор SMD\", \"stockInRoot\"=2.00000, \"stockTotal\"=2.00000, \"unit\"=\"штуки\", \"used\"=0, \"usedPm\"=0, \"usedSbs\"=0},\n    {\"produced\"=0, \"relocated\"=0, \"resourceCategoryId\"=18, \"resourceCategoryName\"=\"Електроніка\", \"resourceId\"=3437, \"resourceName\"=\"1 MOhm 5% 0.125W 150V 0805 (RC0805FR-1M-Hitano) резистор SMD\", \"stockInRoot\"=2.00000, \"stockTotal\"=2.00000, \"unit\"=\"штуки\", \"used\"=0, \"usedPm\"=0, \"usedSbs\"=0},\n    {\"produced\"=0, \"relocated\"=0, \"resourceCategoryId\"=18, \"resourceCategoryName\"=\"Електроніка\", \"resourceId\"=3436, \"resourceName\"=\"1 Ohm 5% 0,125W 150V 0805 (RC0805JR-1R-Hitano) резистор SMD\", \"stockInRoot\"=2.00000, \"stockTotal\"=2.00000, \"unit\"=\"штуки\", \"used\"=0, \"usedPm\"=0, \"usedSbs\"=0},\n    {\"produced\"=0, \"relocated\"=0, \"resourceCategoryId\"=18, \"resourceCategoryName\"=\"Електроніка\", \"resourceId\"=3439, \"resourceName\"=\"10 kOhm 5% 0.125W 150V 0805 (RC0805JR-10KR) резистор SMD\", \"stockInRoot\"=4.00000, \"stockTotal\"=4.00000, \"unit\"=\"штуки\", \"used\"=0, \"usedPm\"=0, \"usedSbs\"=0},\n    {\"produced\"=0, \"relocated\"=0, \"resourceCategoryId\"=18, \"resourceCategoryName\"=\"Електроніка\", \"resourceId\"=3431, \"resourceName\"=\"100nF 50V X7R 10% 0805 (CL21B104KBCNNNC) конденсатор керамічний\", \"stockInRoot\"=4.00000, \"stockTotal\"=4.00000, \"unit\"=\"штуки\", \"used\"=0, \"usedPm\"=0, \"usedSbs\"=0},\n    {\"produced\"=0, \"relocated\"=0, \"resourceCategoryId\"=18, \"resourceCategoryName\"=\"Електроніка\", \"resourceId\"=3429, \"resourceName\"=\"10uF 10V X7R 10% 0805 (CL21B106KPQNNNE) конденсатор\", \"stockInRoot\"=2.00000, \"stockTotal\"=2.00000, \"unit\"=\"штуки\", \"used\"=0, \"usedPm\"=0, \"usedSbs\"=0},\n    {\"produced\"=0, \"relocated\"=0, \"resourceCategoryId\"=6, \"resourceCategoryName\"=\"Боєприпас\", \"resourceId\"=2898, \"resourceName\"=\"120 мм міна інд. ОФ-36\", \"stockInRoot\"=142.00000, \"stockTotal\"=142.00000, \"unit\"=\"штуки\", \"used\"=0, \"usedPm\"=0, \"usedSbs\"=0},\n    {\"produced\"=0, \"relocated\"=0, \"resourceCategoryId\"=6, \"resourceCategoryName\"=\"Боєприпас\", \"resourceId\"=2494, \"resourceName\"=\"120мм (НЕ) ВОФ 843Б з/сп\", \"stockInRoot\"=336.00000, \"stockTotal\"=336.00000, \"unit\"=\"штуки\", \"used\"=0, \"usedPm\"=0, \"usedSbs\"=0},\n    {\"produced\"=0, \"relocated\"=0, \"resourceCategoryId\"=6, \"resourceCategoryName\"=\"Боєприпас\", \"resourceId\"=2495, \"resourceName\"=\"120мм ОФ НЕ-120С з під. М12\", \"stockInRoot\"=30.00000, \"stockTotal\"=30.00000, \"unit\"=\"штуки\", \"used\"=0, \"usedPm\"=0, \"usedSbs\"=0},\n    {\"produced\"=0, \"relocated\"=0, \"resourceCategoryId\"=18, \"resourceCategoryName\"=\"Електроніка\", \"resourceId\"=3441, \"resourceName\"=\"15 kOhm 5% 0,125W 150V 0805 (RC0805JR-15KR-Hitano) резистор SMD\", \"stockInRoot\"=2.00000, \"stockTotal\"=2.00000, \"unit\"=\"штуки\", \"used\"=0, \"usedPm\"=0, \"usedSbs\"=0},\n    {\"produced\"=0, \"relocated\"=0, \"resourceCategoryId\"=18, \"resourceCate"
+    }
+  ],
+  "cleanup": "Read-only ERP: no created entities; suite artifact sweep disabled.",
+  "limitations": [],
+  "stability": [
+    {
+      "label": "Stable dataset — empty factory AND supplier",
+      "source": "1494b6ec-397a-43e9-85e7-8d792b5eef4a-attachment.txt",
+      "filters": {
+        "fromDate": "2026-09-01",
+        "toDate": "2026-09-30",
+        "categoryIds": [
+          1,
+          2,
+          4,
+          5,
+          6,
+          8,
+          9,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          11,
+          10,
+          28,
+          29,
+          30,
+          31
+        ],
+        "supplier": [
+          "МОУ",
+          "Інші"
+        ],
+        "factory": [
+          "autotest-no-factory-711542785863600"
+        ]
+      },
+      "beforeRows": 0,
+      "afterRows": 0,
+      "units": 0,
+      "unchanged": true,
+      "beforeSha256": "2ef62ea6a126bd2d9c40b01b5d8f65fd25130e439253ae836fb06b57edc2b38d",
+      "afterSha256": "2ef62ea6a126bd2d9c40b01b5d8f65fd25130e439253ae836fb06b57edc2b38d"
+    },
+    {
+      "label": "Stable dataset — category",
+      "source": "14daed1b-cc9a-467b-a8d0-eeb1f593f193-attachment.txt",
+      "filters": {
+        "fromDate": "2026-09-01",
+        "toDate": "2026-09-30",
+        "categoryIds": [
+          31
+        ]
+      },
+      "beforeRows": 7,
+      "afterRows": 7,
+      "units": 1,
+      "unchanged": true,
+      "beforeSha256": "5dac30506f60b1953c5413e5c6b2d45fab593909ea57034e2fcf30bdf3e04b44",
+      "afterSha256": "5dac30506f60b1953c5413e5c6b2d45fab593909ea57034e2fcf30bdf3e04b44"
+    },
+    {
+      "label": "Stable dataset — three months",
+      "source": "3e193414-bf83-4d4a-9d3a-d69bf9c5f684-attachment.txt",
+      "filters": {
+        "fromDate": "2026-07-01",
+        "toDate": "2026-09-30",
+        "categoryIds": [
+          1,
+          2,
+          4,
+          5,
+          6,
+          8,
+          9,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          11,
+          10,
+          28,
+          29,
+          30,
+          31
+        ]
+      },
+      "beforeRows": 2053,
+      "afterRows": 2053,
+      "units": 18,
+      "unchanged": true,
+      "beforeSha256": "607095535315c08ec4dcd9fe7cbb23dfea3b0e7fc718618b310eec71b4bdf63d",
+      "afterSha256": "607095535315c08ec4dcd9fe7cbb23dfea3b0e7fc718618b310eec71b4bdf63d"
+    },
+    {
+      "label": "Stable dataset — empty supplier",
+      "source": "527b6cef-a2e0-49ad-9bda-e4af4a11c6e9-attachment.txt",
+      "filters": {
+        "fromDate": "2026-09-01",
+        "toDate": "2026-09-30",
+        "categoryIds": [
+          1,
+          2,
+          4,
+          5,
+          6,
+          8,
+          9,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          11,
+          10,
+          28,
+          29,
+          30,
+          31
+        ],
+        "supplier": [
+          "autotest-no-supplier-711542781834700"
+        ]
+      },
+      "beforeRows": 0,
+      "afterRows": 0,
+      "units": 0,
+      "unchanged": true,
+      "beforeSha256": "2ef62ea6a126bd2d9c40b01b5d8f65fd25130e439253ae836fb06b57edc2b38d",
+      "afterSha256": "2ef62ea6a126bd2d9c40b01b5d8f65fd25130e439253ae836fb06b57edc2b38d"
+    },
+    {
+      "label": "Stable dataset — supplier",
+      "source": "74126db4-7344-42cf-977d-e3d3358be9fa-attachment.txt",
+      "filters": {
+        "fromDate": "2026-09-01",
+        "toDate": "2026-09-30",
+        "categoryIds": [
+          1,
+          2,
+          4,
+          5,
+          6,
+          8,
+          9,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          11,
+          10,
+          28,
+          29,
+          30,
+          31
+        ],
+        "supplier": [
+          "МОУ"
+        ]
+      },
+      "beforeRows": 195,
+      "afterRows": 195,
+      "units": 3,
+      "unchanged": true,
+      "beforeSha256": "d778a94f687882b52640f9a08b59fdbfc59e49e8f09589d2d24fb8205c6dfe98",
+      "afterSha256": "d778a94f687882b52640f9a08b59fdbfc59e49e8f09589d2d24fb8205c6dfe98"
+    },
+    {
+      "label": "Stable dataset — resource AND category",
+      "source": "813f9ab4-60e9-45b7-8599-a9a4438f0192-attachment.txt",
+      "filters": {
+        "fromDate": "2026-09-01",
+        "toDate": "2026-09-30",
+        "categoryIds": [
+          31
+        ],
+        "resourceIds": [
+          1600
+        ]
+      },
+      "beforeRows": 1,
+      "afterRows": 1,
+      "units": 1,
+      "unchanged": true,
+      "beforeSha256": "e837c3ec95c51ebb1e97ae8721bd88eb53f2b7b290e95c9a9e1de19928eea7bd",
+      "afterSha256": "e837c3ec95c51ebb1e97ae8721bd88eb53f2b7b290e95c9a9e1de19928eea7bd"
+    },
+    {
+      "label": "Stable dataset — suppliers OR",
+      "source": "8f402e6b-8ce7-44e4-9831-fc22f7f65dd7-attachment.txt",
+      "filters": {
+        "fromDate": "2026-09-01",
+        "toDate": "2026-09-30",
+        "categoryIds": [
+          1,
+          2,
+          4,
+          5,
+          6,
+          8,
+          9,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          11,
+          10,
+          28,
+          29,
+          30,
+          31
+        ],
+        "supplier": [
+          "МОУ",
+          "Інші"
+        ]
+      },
+      "beforeRows": 1321,
+      "afterRows": 1321,
+      "units": 18,
+      "unchanged": true,
+      "beforeSha256": "81b785f141976564be7cbdc7c544d456801d1bdf2409f7301cc89462c0b86d54",
+      "afterSha256": "81b785f141976564be7cbdc7c544d456801d1bdf2409f7301cc89462c0b86d54"
+    },
+    {
+      "label": "Stable dataset — resource",
+      "source": "946048f6-8585-414a-bfff-1c94a63e4a88-attachment.txt",
+      "filters": {
+        "fromDate": "2026-09-01",
+        "toDate": "2026-09-30",
+        "categoryIds": [
+          1,
+          2,
+          4,
+          5,
+          6,
+          8,
+          9,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          11,
+          10,
+          28,
+          29,
+          30,
+          31
+        ],
+        "resourceIds": [
+          1600
+        ]
+      },
+      "beforeRows": 1,
+      "afterRows": 1,
+      "units": 1,
+      "unchanged": true,
+      "beforeSha256": "e837c3ec95c51ebb1e97ae8721bd88eb53f2b7b290e95c9a9e1de19928eea7bd",
+      "afterSha256": "e837c3ec95c51ebb1e97ae8721bd88eb53f2b7b290e95c9a9e1de19928eea7bd"
+    },
+    {
+      "label": "Stable dataset — export without selection",
+      "source": "d7ca0f86-81e6-4e2c-93ef-7962d67f9c64-attachment.txt",
+      "filters": {
+        "fromDate": "2026-09-01",
+        "toDate": "2026-09-30",
+        "categoryIds": [
+          1,
+          2,
+          4,
+          5,
+          6,
+          8,
+          9,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          11,
+          10,
+          28,
+          29,
+          30,
+          31
+        ]
+      },
+      "beforeRows": 1956,
+      "afterRows": 1958,
+      "units": 18,
+      "unchanged": false,
+      "beforeSha256": "0a80e67a613ad3b68a2de03bfa79665f23e9fd2fe431eab9d99b0c63f0f3b879",
+      "afterSha256": "96ccc6014cf41c51a660c2fe1a0f75039ffa60acf2e032ed21c511853af241b1"
+    },
+    {
+      "label": "Stable dataset — resources",
+      "source": "e42e7732-dd31-4dec-b14d-0a2b3652b6ab-attachment.txt",
+      "filters": {
+        "fromDate": "2026-09-01",
+        "toDate": "2026-09-30",
+        "categoryIds": [
+          1,
+          2,
+          4,
+          5,
+          6,
+          8,
+          9,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          11,
+          10,
+          28,
+          29,
+          30,
+          31
+        ],
+        "resourceIds": [
+          1600,
+          1593
+        ]
+      },
+      "beforeRows": 2,
+      "afterRows": 2,
+      "units": 1,
+      "unchanged": true,
+      "beforeSha256": "f9959420d746927f82e9d4a5a9b5593740b8c18f5cabd2270c4fb554f818af9e",
+      "afterSha256": "f9959420d746927f82e9d4a5a9b5593740b8c18f5cabd2270c4fb554f818af9e"
+    },
+    {
+      "label": "Stable dataset — preflight",
+      "source": "fb8e3f06-ac97-4a17-bc12-c1e84ddb32e0-attachment.txt",
+      "filters": {
+        "fromDate": "2026-09-01",
+        "toDate": "2026-09-30",
+        "categoryIds": [
+          1,
+          2,
+          4,
+          5,
+          6,
+          8,
+          9,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          11,
+          10,
+          28,
+          29,
+          30,
+          31
+        ]
+      },
+      "beforeRows": 1956,
+      "afterRows": 1956,
+      "units": 18,
+      "unchanged": true,
+      "beforeSha256": "0a80e67a613ad3b68a2de03bfa79665f23e9fd2fe431eab9d99b0c63f0f3b879",
+      "afterSha256": "0a80e67a613ad3b68a2de03bfa79665f23e9fd2fe431eab9d99b0c63f0f3b879"
+    },
+    {
+      "label": "Stable dataset — all pages export",
+      "source": "fba38dfa-b213-486c-a346-6ca8cadeed0e-attachment.txt",
+      "filters": {
+        "fromDate": "2026-09-01",
+        "toDate": "2026-09-30",
+        "categoryIds": [
+          1,
+          2,
+          4,
+          5,
+          6,
+          8,
+          9,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          11,
+          10,
+          28,
+          29,
+          30,
+          31
+        ]
+      },
+      "beforeRows": 1958,
+      "afterRows": 1958,
+      "units": 18,
+      "unchanged": true,
+      "beforeSha256": "d4db1b3b95724dd5d0a9ea2ff98f6e64599b1b800af4909034c136991a278b5e",
+      "afterSha256": "d4db1b3b95724dd5d0a9ea2ff98f6e64599b1b800af4909034c136991a278b5e"
+    }
+  ]
+}

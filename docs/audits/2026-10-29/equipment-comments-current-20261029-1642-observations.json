@@ -1,0 +1,173 @@
+[
+  {
+    "operation": "ADDED",
+    "status": "failed",
+    "resultFile": "645d0632-670d-40ee-aeac-7ffc564cb82d-result.json",
+    "error": "\r\nMultiple Failures (6 failures)\r\n-- failure 1 --\r\n[ADDED: unit API operation and exact comment] \r\nExpecting all elements of:\r\n  [EquipmentHistoryResponse(dateTime=2026-10-29T14:29:37.574Z, equipment=SimpleEntityResponse(id=2698, name=eqcomment-1747ca0c dual-added, notes=null), storage=SimpleEntityResponse(id=6764, name=eqcomment-1747ca0c-source-loc_1793284171968_T1, notes=null), operation=ADDED, message=Додано основний засіб eqcomment-1747ca0c dual-added, інв.номер INV-25c74bbf-43f4-43ab-bed8-da1b61b0ad2d, invoiceNumber=null, invoiceDownloadUrl=null, comment=null)]\r\nto satisfy given requirements, but these elements did not:\r\n\r\nEquipmentHistoryResponse(dateTime=2026-10-29T14:29:37.574Z, equipment=SimpleEntityResponse(id=2698, name=eqcomment-1747ca0c dual-added, notes=null), storage=SimpleEntityResponse(id=6764, name=eqcomment-1747ca0c-source-loc_1793284171968_T1, notes=null), operation=ADDED, message=Додано основний засіб eqcomment-1747ca0c dual-added, інв.номер INV-25c74bbf-43f4-43ab-bed8-da1b61b0ad2d, invoiceNumber=null, invoiceDownloadUrl=null, comment=null)\r\nerror: org.opentest4j.AssertionFailedError: \r\nexpected: \"eqcomment-1747ca0c коментар ADDED №29 ✓\"\r\n but was: null\r\n\tat com.erp.tests.ui.EquipmentCommentUiTest.lambda$operationCommentAppearsInBothHistories$22(EquipmentCommentUiTest.java:302)\r\n\tat com.erp.tests.ui.EquipmentCommentUiTest.operationCommentAppearsInBothHistories(EquipmentCommentUiTest.java:302)\r\n\tat java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)\r\n\t...(29 remaining lines not displayed - this can be changed with Assertions.setMaxStackTraceElementsDisplayed)\r\nat EquipmentCommentUiTest.operationCommentAppearsInBothHistories(EquipmentCommentUiTest.java:302)\r\n-- failure 2 --\r\n[ADDED: operation-history API operation and exact comment] \r\nExpecting all elements of:\r\n  [EquipmentHistoryResponse(dateTime=2026-10-29T14:29:37.574Z, equipment=SimpleEntityResponse(id=2698, name=eqcomment-1747ca0c dual-added, notes=null), storage=SimpleEntityResponse(id=6764, name=eqcomment-1747ca0c-source-loc_1793284171968_T1, notes=null), operation=ADDED, message=Додано основний засіб eqcomment-1747ca0c dual-added, інв.номер INV-25c74bbf-43f4-43ab-bed8-da1b61b0ad2d, invoiceNumber=null, invoiceDownloadUrl=null, comment=null)]\r\nto satisfy given requirements, but these elements did not:\r\n\r\nEquipmentHistoryResponse(dateTime=2026-10-29T14:29:37.574Z, equipment=SimpleEntityResponse(id=2698, name=eqcomment-1747ca0c dual-",
+    "observationFiles": [
+      "a8c5ce2f-fc1b-43dd-be49-b6dcb533a573-attachment.txt"
+    ],
+    "expected": "eqcomment-1747ca0c коментар ADDED №29 ✓",
+    "unitApiRows": "[EquipmentHistoryResponse(dateTime=2026-10-29T14:29:37.574Z, equipment=SimpleEntityResponse(id=2698, name=eqcomment-1747ca0c dual-added, notes=null), storage=SimpleEntityResponse(id=6764, name=eqcomment-1747ca0c-source-loc_1793284171968_T1, notes=null), operation=ADDED, message=Додано основний засіб eqcomment-1747ca0c dual-added, інв.номер INV-25c74bbf-43f4-43ab-bed8-da1b61b0ad2d, invoiceNumber=null, invoiceDownloadUrl=null, comment=null)]",
+    "globalApiRows": "[EquipmentHistoryResponse(dateTime=2026-10-29T14:29:37.574Z, equipment=SimpleEntityResponse(id=2698, name=eqcomment-1747ca0c dual-added, notes=null), storage=SimpleEntityResponse(id=6764, name=eqcomment-1747ca0c-source-loc_1793284171968_T1, notes=null), operation=ADDED, message=Додано основний засіб eqcomment-1747ca0c dual-added, інв.номер INV-25c74bbf-43f4-43ab-bed8-da1b61b0ad2d, invoiceNumber=null, invoiceDownloadUrl=null, comment=null)]",
+    "unitApiExact": false,
+    "globalApiExact": false,
+    "unitUI": false,
+    "unitReload": false,
+    "globalUI": false,
+    "globalReload": false,
+    "sourceObservation": "docs\\audits\\2026-10-29\\equipment-comments-main-20261029-1622-except-sent-observations.json"
+  },
+  {
+    "operation": "ASSIGNED",
+    "status": "passed",
+    "resultFile": "b49baf10-43e9-42df-ba8c-bd835e781bf5-result.json",
+    "error": "",
+    "observationFiles": [
+      "89661ba2-7bbf-4bfd-a42b-9fc7940b76bb-attachment.txt"
+    ],
+    "expected": "eqcomment-63fc765a коментар ASSIGNED №29 ✓",
+    "unitApiRows": "[EquipmentHistoryResponse(dateTime=2026-10-29T14:30:10.983Z, equipment=SimpleEntityResponse(id=2704, name=eqcomment-63fc765a dual-ASSIGNED, notes=null), storage=SimpleEntityResponse(id=6776, name=eqcomment-63fc765a-source-loc_1793284204436_T1, notes=null), operation=ASSIGNED, message=Основний засіб eqcomment-63fc765a dual-ASSIGNED інв.номер INV-6d978d2e-89ac-453f-b7b3-30530cf1bf21 закріплено за eqcomment-63fc765a-employee, invoiceNumber=null, invoiceDownloadUrl=null, comment=eqcomment-63fc765a коментар ASSIGNED №29 ✓)]",
+    "globalApiRows": "[EquipmentHistoryResponse(dateTime=2026-10-29T14:30:10.983Z, equipment=SimpleEntityResponse(id=2704, name=eqcomment-63fc765a dual-ASSIGNED, notes=null), storage=SimpleEntityResponse(id=6776, name=eqcomment-63fc765a-source-loc_1793284204436_T1, notes=null), operation=ASSIGNED, message=Основний засіб eqcomment-63fc765a dual-ASSIGNED інв.номер INV-6d978d2e-89ac-453f-b7b3-30530cf1bf21 закріплено за eqcomment-63fc765a-employee, invoiceNumber=null, invoiceDownloadUrl=null, comment=eqcomment-63fc765a коментар ASSIGNED №29 ✓)]",
+    "unitApiExact": true,
+    "globalApiExact": true,
+    "unitUI": true,
+    "unitReload": true,
+    "globalUI": true,
+    "globalReload": true,
+    "sourceObservation": "docs\\audits\\2026-10-29\\equipment-comments-main-20261029-1622-except-sent-observations.json"
+  },
+  {
+    "operation": "BROKEN",
+    "status": "passed",
+    "resultFile": "1551985e-954b-4392-9515-50dcfafda336-result.json",
+    "error": "",
+    "observationFiles": [
+      "50aad5ba-1a3f-4a23-8258-c0077b0481bd-attachment.txt"
+    ],
+    "expected": "eqcomment-1e631299 коментар BROKEN №29 ✓",
+    "unitApiRows": "[EquipmentHistoryResponse(dateTime=2026-10-29T14:31:19.286Z, equipment=SimpleEntityResponse(id=2710, name=eqcomment-1e631299 dual-BROKEN, notes=null), storage=SimpleEntityResponse(id=6788, name=eqcomment-1e631299-source-loc_1793284271836_T1, notes=null), operation=BROKEN, message=Основний засіб eqcomment-1e631299 dual-BROKEN інв.номер INV-5793520b-dfcd-45b6-8b4d-7d82b1f8ce8f передано в ремонт, invoiceNumber=null, invoiceDownloadUrl=null, comment=eqcomment-1e631299 коментар BROKEN №29 ✓)]",
+    "globalApiRows": "[EquipmentHistoryResponse(dateTime=2026-10-29T14:31:19.286Z, equipment=SimpleEntityResponse(id=2710, name=eqcomment-1e631299 dual-BROKEN, notes=null), storage=SimpleEntityResponse(id=6788, name=eqcomment-1e631299-source-loc_1793284271836_T1, notes=null), operation=BROKEN, message=Основний засіб eqcomment-1e631299 dual-BROKEN інв.номер INV-5793520b-dfcd-45b6-8b4d-7d82b1f8ce8f передано в ремонт, invoiceNumber=null, invoiceDownloadUrl=null, comment=eqcomment-1e631299 коментар BROKEN №29 ✓)]",
+    "unitApiExact": true,
+    "globalApiExact": true,
+    "unitUI": true,
+    "unitReload": true,
+    "globalUI": true,
+    "globalReload": true,
+    "sourceObservation": "docs\\audits\\2026-10-29\\equipment-comments-main-20261029-1622-except-sent-observations.json"
+  },
+  {
+    "operation": "RECEIVED",
+    "status": "failed",
+    "resultFile": "43ef0c35-8655-4b59-bbc2-5e39c8c8b074-result.json",
+    "error": "\r\nMultiple Failures (8 failures)\r\n-- failure 1 --\r\n[RECEIVED: unit API operation and exact comment] \r\nExpecting all elements of:\r\n  [EquipmentHistoryResponse(dateTime=2026-10-29T14:33:37.032604Z, equipment=SimpleEntityResponse(id=2720, name=eqcomment-7ad732d5 dual-RECEIVED, notes=null), storage=SimpleEntityResponse(id=6809, name=eqcomment-7ad732d5-target-loc_1793284411014_T1, notes=null), operation=RECEIVED, message=Основний засіб eqcomment-7ad732d5 dual-RECEIVED інв.номер INV-5a5babf1-002a-4aef-bcc5-53dcd05db591 отримано з локації eqcomment-7ad732d5-source-loc_1793284410670_T1, invoiceNumber=68081, invoiceDownloadUrl=/invoice/27552?senderId=6808&receiverId=6809, comment=eqcomment-7ad732d5 попередня операція eqcomment-7ad732d5 коментар RECEIVED №29 ✓)]\r\nto satisfy given requirements, but these elements did not:\r\n\r\nEquipmentHistoryResponse(dateTime=2026-10-29T14:33:37.032604Z, equipment=SimpleEntityResponse(id=2720, name=eqcomment-7ad732d5 dual-RECEIVED, notes=null), storage=SimpleEntityResponse(id=6809, name=eqcomment-7ad732d5-target-loc_1793284411014_T1, notes=null), operation=RECEIVED, message=Основний засіб eqcomment-7ad732d5 dual-RECEIVED інв.номер INV-5a5babf1-002a-4aef-bcc5-53dcd05db591 отримано з локації eqcomment-7ad732d5-source-loc_1793284410670_T1, invoiceNumber=68081, invoiceDownloadUrl=/invoice/27552?senderId=6808&receiverId=6809, comment=eqcomment-7ad732d5 попередня операція eqcomment-7ad732d5 коментар RECEIVED №29 ✓)\r\nerror: org.opentest4j.AssertionFailedError: \r\nexpected: \"eqcomment-7ad732d5 коментар RECEIVED №29 ✓\"\r\n but was: \"eqcomment-7ad732d5 попередня операція eqcomment-7ad732d5 коментар RECEIVED №29 ✓\"\r\n\tat com.erp.tests.ui.EquipmentCommentUiTest.lambda$operationCommentAppearsInBothHistories$22(EquipmentCommentUiTest.java:302)\r\n\tat com.erp.tests.ui.EquipmentCommentUiTest.operationCommentAppearsInBothHistories(EquipmentCommentUiTest.java:302)\r\n\tat java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)\r\n\t...(29 remaining lines not displayed - this can be changed with Assertions.setMaxStackTraceElementsDisplayed)\r\nat EquipmentCommentUiTest.operationCommentAppearsInBothHistories(EquipmentCommentUiTest.java:302)\r\n-- failure 2 --\r\n[RECEIVED: operation-history API operation and exact comment] \r\nExpecting all elements of:\r\n  [EquipmentHistoryResponse(dateTime=2026-10-29T14:33:37.032604Z, equipment=SimpleEntityResponse(id=2720, name=eqcomment-7ad732d5 dual-RECEIVED, notes=null), storage=SimpleEntit",
+    "observationFiles": [
+      "df3b9013-3338-49ed-8397-78fd8faef3d4-attachment.txt"
+    ],
+    "expected": "eqcomment-7ad732d5 коментар RECEIVED №29 ✓",
+    "unitApiRows": "[EquipmentHistoryResponse(dateTime=2026-10-29T14:33:37.032604Z, equipment=SimpleEntityResponse(id=2720, name=eqcomment-7ad732d5 dual-RECEIVED, notes=null), storage=SimpleEntityResponse(id=6809, name=eqcomment-7ad732d5-target-loc_1793284411014_T1, notes=null), operation=RECEIVED, message=Основний засіб eqcomment-7ad732d5 dual-RECEIVED інв.номер INV-5a5babf1-002a-4aef-bcc5-53dcd05db591 отримано з локації eqcomment-7ad732d5-source-loc_1793284410670_T1, invoiceNumber=68081, invoiceDownloadUrl=/invoice/27552?senderId=6808&receiverId=6809, comment=eqcomment-7ad732d5 попередня операція eqcomment-7ad732d5 коментар RECEIVED №29 ✓)]",
+    "globalApiRows": "[EquipmentHistoryResponse(dateTime=2026-10-29T14:33:37.032604Z, equipment=SimpleEntityResponse(id=2720, name=eqcomment-7ad732d5 dual-RECEIVED, notes=null), storage=SimpleEntityResponse(id=6809, name=eqcomment-7ad732d5-target-loc_1793284411014_T1, notes=null), operation=RECEIVED, message=Основний засіб eqcomment-7ad732d5 dual-RECEIVED інв.номер INV-5a5babf1-002a-4aef-bcc5-53dcd05db591 отримано з локації eqcomment-7ad732d5-source-loc_1793284410670_T1, invoiceNumber=68081, invoiceDownloadUrl=/invoice/27552?senderId=6808&receiverId=6809, comment=eqcomment-7ad732d5 попередня операція eqcomment-7ad732d5 коментар RECEIVED №29 ✓)]",
+    "unitApiExact": false,
+    "globalApiExact": false,
+    "unitUI": false,
+    "unitReload": false,
+    "globalUI": false,
+    "globalReload": false,
+    "sourceObservation": "docs\\audits\\2026-10-29\\equipment-comments-main-20261029-1622-except-sent-observations.json"
+  },
+  {
+    "operation": "REPAIRED",
+    "status": "passed",
+    "resultFile": "c65fd4c5-9a12-4aaf-88fb-c4bb271c1b62-result.json",
+    "error": "",
+    "observationFiles": [
+      "210ae494-d137-4ff7-874b-9b3766c75b40-attachment.txt"
+    ],
+    "expected": "eqcomment-69b9319e коментар REPAIRED №29 ✓",
+    "unitApiRows": "[EquipmentHistoryResponse(dateTime=2026-10-29T14:31:48.127Z, equipment=SimpleEntityResponse(id=2712, name=eqcomment-69b9319e dual-REPAIRED, notes=null), storage=SimpleEntityResponse(id=6792, name=eqcomment-69b9319e-source-loc_1793284302233_T1, notes=null), operation=REPAIRED, message=Основний засіб eqcomment-69b9319e dual-REPAIRED інв.номер INV-84af559d-77de-451a-9dd5-721b6b65037d повернено після ремонту, invoiceNumber=null, invoiceDownloadUrl=null, comment=eqcomment-69b9319e коментар REPAIRED №29 ✓)]",
+    "globalApiRows": "[EquipmentHistoryResponse(dateTime=2026-10-29T14:31:48.127Z, equipment=SimpleEntityResponse(id=2712, name=eqcomment-69b9319e dual-REPAIRED, notes=null), storage=SimpleEntityResponse(id=6792, name=eqcomment-69b9319e-source-loc_1793284302233_T1, notes=null), operation=REPAIRED, message=Основний засіб eqcomment-69b9319e dual-REPAIRED інв.номер INV-84af559d-77de-451a-9dd5-721b6b65037d повернено після ремонту, invoiceNumber=null, invoiceDownloadUrl=null, comment=eqcomment-69b9319e коментар REPAIRED №29 ✓)]",
+    "unitApiExact": true,
+    "globalApiExact": true,
+    "unitUI": true,
+    "unitReload": true,
+    "globalUI": true,
+    "globalReload": true,
+    "sourceObservation": "docs\\audits\\2026-10-29\\equipment-comments-main-20261029-1622-except-sent-observations.json"
+  },
+  {
+    "operation": "RESTORED",
+    "status": "passed",
+    "resultFile": "2027a988-3efa-465f-8759-6a56a7964741-result.json",
+    "error": "",
+    "observationFiles": [
+      "915b303d-8b71-41fd-86e0-3c624d59ec15-attachment.txt"
+    ],
+    "expected": "eqcomment-b615e851 коментар RESTORED №29 ✓",
+    "unitApiRows": "[EquipmentHistoryResponse(dateTime=2026-10-29T14:32:41.081Z, equipment=SimpleEntityResponse(id=2716, name=eqcomment-b615e851 dual-RESTORED, notes=null), storage=SimpleEntityResponse(id=6800, name=eqcomment-b615e851-source-loc_1793284355393_T1, notes=null), operation=ADDED, message=Основний засіб eqcomment-b615e851 dual-RESTORED інв.номер INV-df9d488b-f8b9-4253-89ab-ce806b4aca01 повернено після списання, invoiceNumber=null, invoiceDownloadUrl=null, comment=eqcomment-b615e851 коментар RESTORED №29 ✓)]",
+    "globalApiRows": "[EquipmentHistoryResponse(dateTime=2026-10-29T14:32:41.081Z, equipment=SimpleEntityResponse(id=2716, name=eqcomment-b615e851 dual-RESTORED, notes=null), storage=SimpleEntityResponse(id=6800, name=eqcomment-b615e851-source-loc_1793284355393_T1, notes=null), operation=ADDED, message=Основний засіб eqcomment-b615e851 dual-RESTORED інв.номер INV-df9d488b-f8b9-4253-89ab-ce806b4aca01 повернено після списання, invoiceNumber=null, invoiceDownloadUrl=null, comment=eqcomment-b615e851 коментар RESTORED №29 ✓)]",
+    "unitApiExact": true,
+    "globalApiExact": true,
+    "unitUI": true,
+    "unitReload": true,
+    "globalUI": true,
+    "globalReload": true,
+    "sourceObservation": "docs\\audits\\2026-10-29\\equipment-comments-main-20261029-1622-except-sent-observations.json"
+  },
+  {
+    "operation": "RETURNED",
+    "status": "passed",
+    "resultFile": "2c3df873-7143-4ae5-9c39-733ccfb2206a-result.json",
+    "error": "",
+    "observationFiles": [
+      "87ab8f05-557e-4bfe-9e57-fbe7a8034407-attachment.txt"
+    ],
+    "expected": "eqcomment-6957e823 коментар RETURNED №29 ✓",
+    "unitApiRows": "[EquipmentHistoryResponse(dateTime=2026-10-29T14:30:44.604Z, equipment=SimpleEntityResponse(id=2708, name=eqcomment-6957e823 dual-RETURNED, notes=null), storage=SimpleEntityResponse(id=6784, name=eqcomment-6957e823-source-loc_1793284236872_T1, notes=null), operation=RETURNED, message=Основний засіб eqcomment-6957e823 dual-RETURNED інв.номер INV-e48f4a2f-0f00-44db-9f00-daa96692736b повернуто, invoiceNumber=null, invoiceDownloadUrl=null, comment=eqcomment-6957e823 коментар RETURNED №29 ✓)]",
+    "globalApiRows": "[EquipmentHistoryResponse(dateTime=2026-10-29T14:30:44.604Z, equipment=SimpleEntityResponse(id=2708, name=eqcomment-6957e823 dual-RETURNED, notes=null), storage=SimpleEntityResponse(id=6784, name=eqcomment-6957e823-source-loc_1793284236872_T1, notes=null), operation=RETURNED, message=Основний засіб eqcomment-6957e823 dual-RETURNED інв.номер INV-e48f4a2f-0f00-44db-9f00-daa96692736b повернуто, invoiceNumber=null, invoiceDownloadUrl=null, comment=eqcomment-6957e823 коментар RETURNED №29 ✓)]",
+    "unitApiExact": true,
+    "globalApiExact": true,
+    "unitUI": true,
+    "unitReload": true,
+    "globalUI": true,
+    "globalReload": true,
+    "sourceObservation": "docs\\audits\\2026-10-29\\equipment-comments-main-20261029-1622-except-sent-observations.json"
+  },
+  {
+    "operation": "SENT",
+    "status": "passed",
+    "resultFile": "45a092c3-fc0b-43ce-a884-51381f0808f0-result.json",
+    "error": "",
+    "observationFiles": [
+      "acbc0036-3871-4924-b6dd-c8ae5edda9d2-attachment.txt"
+    ],
+    "expected": "eqcomment-0048d648 коментар SENT №29 ✓",
+    "unitApiRows": "[EquipmentHistoryResponse(dateTime=2026-10-29T14:40:51.908056Z, equipment=SimpleEntityResponse(id=2748, name=eqcomment-0048d648 dual-SENT, notes=null), storage=SimpleEntityResponse(id=6864, name=eqcomment-0048d648-source-loc_1793284844805_T1, notes=null), operation=SENT, message=Основний засіб eqcomment-0048d648 dual-SENT інв.номер INV-9a315528-e4e2-4ba8-bf8a-57ffb8f21465 відправлено на локацію eqcomment-0048d648-target-loc_1793284845191_T1, invoiceNumber=null, invoiceDownloadUrl=/invoice/27588?senderId=6864&receiverId=6865, comment=eqcomment-0048d648 коментар SENT №29 ✓)]",
+    "globalApiRows": "[EquipmentHistoryResponse(dateTime=2026-10-29T14:40:51.908056Z, equipment=SimpleEntityResponse(id=2748, name=eqcomment-0048d648 dual-SENT, notes=null), storage=SimpleEntityResponse(id=6864, name=eqcomment-0048d648-source-loc_1793284844805_T1, notes=null), operation=SENT, message=Основний засіб eqcomment-0048d648 dual-SENT інв.номер INV-9a315528-e4e2-4ba8-bf8a-57ffb8f21465 відправлено на локацію eqcomment-0048d648-target-loc_1793284845191_T1, invoiceNumber=null, invoiceDownloadUrl=/invoice/27588?senderId=6864&receiverId=6865, comment=eqcomment-0048d648 коментар SENT №29 ✓)]",
+    "unitApiExact": true,
+    "globalApiExact": true,
+    "unitUI": true,
+    "unitReload": true,
+    "globalUI": true,
+    "globalReload": true,
+    "sourceObservation": "docs\\audits\\2026-10-29\\equipment-comments-ui-verified-20261029-1640-observations.json"
+  },
+  {
+    "operation": "WRITE_OFF",
+    "status": "passed",
+    "resultFile": "47e3aec0-5f06-4847-8ae7-4cf18ef98938-result.json",
+    "error": "",
+    "observationFiles": [
+      "7bbc96b1-2d28-4887-9637-ff7c33782743-attachment.txt"
+    ],
+    "expected": "eqcomment-780c848b коментар WRITE_OFF №29 ✓",
+    "unitApiRows": "[EquipmentHistoryResponse(dateTime=2026-10-29T14:32:14.358Z, equipment=SimpleEntityResponse(id=2714, name=eqcomment-780c848b dual-WRITE_OFF, notes=null), storage=SimpleEntityResponse(id=6796, name=eqcomment-780c848b-source-loc_1793284328894_T1, notes=null), operation=WRITE_OFF, message=Основний засіб eqcomment-780c848b dual-WRITE_OFF інв.номер INV-da099241-726b-4631-8608-611a1d6a039d списано, invoiceNumber=null, invoiceDownloadUrl=null, comment=eqcomment-780c848b коментар WRITE_OFF №29 ✓)]",
+    "globalApiRows": "[EquipmentHistoryResponse(dateTime=2026-10-29T14:32:14.358Z, equipment=SimpleEntityResponse(id=2714, name=eqcomment-780c848b dual-WRITE_OFF, notes=null), storage=SimpleEntityResponse(id=6796, name=eqcomment-780c848b-source-loc_1793284328894_T1, notes=null), operation=WRITE_OFF, message=Основний засіб eqcomment-780c848b dual-WRITE_OFF інв.номер INV-da099241-726b-4631-8608-611a1d6a039d списано, invoiceNumber=null, invoiceDownloadUrl=null, comment=eqcomment-780c848b коментар WRITE_OFF №29 ✓)]",
+    "unitApiExact": true,
+    "globalApiExact": true,
+    "unitUI": true,
+    "unitReload": true,
+    "globalUI": true,
+    "globalReload": true,
+    "sourceObservation": "docs\\audits\\2026-10-29\\equipment-comments-main-20261029-1622-except-sent-observations.json"
+  }
+]

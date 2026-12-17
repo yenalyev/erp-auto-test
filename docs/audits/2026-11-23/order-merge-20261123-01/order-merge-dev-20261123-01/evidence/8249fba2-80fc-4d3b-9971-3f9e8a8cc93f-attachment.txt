@@ -1,0 +1,16 @@
+HTTP/1.1 200 OK
+Cache-Control=no-cache, no-store, max-age=0, must-revalidate
+Content-Length=510
+Content-Type=application/json
+Date=Mon, 23 Nov 2026 14:54:12 GMT
+Expires=0
+Pragma=no-cache
+Strict-Transport-Security=max-age=31536000 ; includeSubDomains
+Vary=Origin
+Vary=Access-Control-Request-Method
+Vary=Access-Control-Request-Headers
+X-Content-Type-Options=nosniff
+X-Frame-Options=DENY
+X-Xss-Protection=0
+
+{"id":7250,"name":"order-merge-f04d85cc-ae42-4f1e-8ec8-2cadbc2eef5b-ready-parent--loc_1795445171105_T1","alias":null,"items":[],"parent":{"id":7249,"name":"order-merge-d0c06b06-710f-4f4d-b782-1072d6c7b4ad-ready-hub--loc_1795445163966_T1"},"kind":"LOCATION","features":["RELOCATIONS","EQUIPMENT"],"milUnitType":null,"milUnitNumber":null,"relation":"INTERNAL","active":false,"identifierNumber":null,"accessMode":"FULL_ACCESS","nameForInvoices":null,"updatedAt":"2026-11-23T14:54:12.629578Z","updatedBy":"vector"}

@@ -1,0 +1,16 @@
+HTTP/1.1 200 OK
+Cache-Control=no-cache, no-store, max-age=0, must-revalidate
+Content-Length=736
+Content-Type=application/json
+Date=Tue, 27 Oct 2026 12:16:48 GMT
+Expires=0
+Pragma=no-cache
+Strict-Transport-Security=max-age=31536000 ; includeSubDomains
+Vary=Origin
+Vary=Access-Control-Request-Method
+Vary=Access-Control-Request-Headers
+X-Content-Type-Options=nosniff
+X-Frame-Options=DENY
+X-Xss-Protection=0
+
+{"id":1113,"start":"2026-10-27","end":"2026-10-27","workerQty":2,"product":"NSP-Enormous Wooden Bottle-0785ef","amount":2.0,"description":"Опис операції «виріб» <>& 4f2fa22a-7d54-4dfc-bc99-fd01a357cd1d","status":"IN_PROGRESS","storage":{"id":5374,"name":"nsp-hist-comment-main--loc_1793103399109_T1"},"resourceUsageList":[{"id":3384,"resource":{"id":6075,"name":"nsp-hist-comment-0-_1793103402398_T1"},"amount":2.0,"unit":{"id":1,"name":"штуки","shortName":"шт","active":true},"batchUuid":null,"batchName":null},{"id":3385,"resource":{"id":6076,"name":"nsp-hist-comment-1-_1793103405731_T1"},"amount":3.0,"unit":{"id":1,"name":"штуки","shortName":"шт","active":true},"batchUuid":null,"batchName":null}]}

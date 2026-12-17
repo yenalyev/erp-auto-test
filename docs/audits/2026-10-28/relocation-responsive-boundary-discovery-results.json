@@ -1,0 +1,79 @@
+{
+  "source": "target\\relocation-responsive-20261028-final\\surefire-reports\\testng-results.xml",
+  "environment": "dev",
+  "invocations": {
+    "PASS": 1
+  },
+  "cases": {
+    "PASS": 1
+  },
+  "configurationFailures": [],
+  "tests": [
+    {
+      "method": "exactModeSwitchWidths",
+      "status": "PASS",
+      "durationMs": 67839,
+      "startedAt": "2026-10-28T13:19:08 EET",
+      "parameters": [],
+      "error": "",
+      "stack": "",
+      "testCaseId": "TC-REL-RESP-UI-011"
+    }
+  ],
+  "configurations": [
+    {
+      "method": "baseTestClassSetup",
+      "status": "PASS",
+      "durationMs": 28417,
+      "startedAt": "2026-10-28T13:18:39 EET",
+      "parameters": [],
+      "error": "",
+      "stack": ""
+    },
+    {
+      "method": "testSetup",
+      "status": "PASS",
+      "durationMs": 230,
+      "startedAt": "2026-10-28T13:19:08 EET",
+      "parameters": [],
+      "error": "",
+      "stack": ""
+    },
+    {
+      "method": "uiTestTeardown",
+      "status": "PASS",
+      "durationMs": 8,
+      "startedAt": "2026-10-28T13:20:16 EET",
+      "parameters": [],
+      "error": "",
+      "stack": ""
+    },
+    {
+      "method": "testTeardown",
+      "status": "PASS",
+      "durationMs": 3,
+      "startedAt": "2026-10-28T13:20:16 EET",
+      "parameters": [],
+      "error": "",
+      "stack": ""
+    },
+    {
+      "method": "cleanupResponsiveData",
+      "status": "PASS",
+      "durationMs": 42836,
+      "startedAt": "2026-10-28T13:20:16 EET",
+      "parameters": [],
+      "error": "",
+      "stack": ""
+    },
+    {
+      "method": "classTeardown",
+      "status": "PASS",
+      "durationMs": 6,
+      "startedAt": "2026-10-28T13:20:59 EET",
+      "parameters": [],
+      "error": "",
+      "stack": ""
+    }
+  ]
+}

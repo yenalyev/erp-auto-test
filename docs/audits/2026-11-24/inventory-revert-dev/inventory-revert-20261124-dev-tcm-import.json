@@ -1,0 +1,80 @@
+{
+  "projectId": 1,
+  "remoteRunId": "inventory-revert-20261124-dev",
+  "runName": "Інвентаризація: скасування — inventory-revert-20261124-dev",
+  "environment": "dev",
+  "suite": "inventory-revert",
+  "buildName": "inventory-revert-20261124-dev",
+  "results": [
+    {
+      "testCaseId": "TC-INV-REVERT-UI-002",
+      "status": "PASS",
+      "durationMs": 18711,
+      "executedAt": "2026-11-24T10:37:21",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-INV-REVERT-UI-001",
+      "status": "PASS",
+      "durationMs": 16180,
+      "executedAt": "2026-11-24T10:38:02",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-INV-REVERT-UI-003",
+      "status": "PASS",
+      "durationMs": 8919,
+      "executedAt": "2026-11-24T10:38:42",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-INV-REVERT-API-006",
+      "status": "PASS",
+      "durationMs": 8208,
+      "executedAt": "2026-11-24T10:32:13",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-INV-REVERT-API-004",
+      "status": "PASS",
+      "durationMs": 11321,
+      "executedAt": "2026-11-24T10:32:40",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-INV-REVERT-API-003",
+      "status": "PASS",
+      "durationMs": 21255,
+      "executedAt": "2026-11-24T10:33:11",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-INV-REVERT-API-005",
+      "status": "PASS",
+      "durationMs": 24510,
+      "executedAt": "2026-11-24T10:34:45",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-INV-REVERT-API-001",
+      "status": "PASS",
+      "durationMs": 7193,
+      "executedAt": "2026-11-24T10:35:30",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-INV-REVERT-API-002",
+      "status": "PASS",
+      "durationMs": 19834,
+      "executedAt": "2026-11-24T10:35:55",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-INV-REVERT-API-007",
+      "status": "FAIL",
+      "durationMs": 13941,
+      "executedAt": "2026-11-24T10:36:42",
+      "errorMessage": "Delete relocation failed: 400 {\"errors\":[{\"field\":\"state\",\"messages\":[\"Це переміщення вже не можна редагувати чи видалити\"]},{\"field\":\"items[0].amount\",\"messages\":[\"Недостатньо залишку ресурсу 'inv-revert-8a1a5ed7-surplus_1795509392525_T1' у отримувача для скасування переміщення\"]}]}"
+    }
+  ]
+}

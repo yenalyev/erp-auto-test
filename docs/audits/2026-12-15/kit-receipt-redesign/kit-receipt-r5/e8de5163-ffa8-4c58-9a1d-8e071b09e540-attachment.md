@@ -1,0 +1,5 @@
+# Kit receipt request
+
+```
+{"senderStorageId":16961,"storageId":16960,"kits":[{"kits":[{"parts":[{"name":"IP4bf0a7da2b57 Антена","inventoryNumbers":[],"quantity":1,"categoryId":547,"role":"Антена","serialNumbers":[],"received":true},{"name":"IP4bf0a7da2b57 Кабель","inventoryNumbers":[],"quantity":2,"categoryId":547,"role":"Кабель","serialNumbers":[],"received":true}],"inventoryNumber":"IP4bf0a7da2b57-MANUAL","serialNumber":"IP4bf0a7da2b57-K1"},{"parts":[{"name":"IP4bf0a7da2b57 Антена","inventoryNumbers":[],"quantity":1,"categoryId":547,"role":"Антена","serialNumbers":[],"received":true},{"name":"IP4bf0a7da2b57 Кабель","inventoryNumbers":[],"quantity":1,"categoryId":547,"role":"Кабель","serialNumbers":[],"received":true},{"name":"IP4bf0a7da2b57 Роутер","inventoryNumbers":[],"quantity":1,"categoryId":547,"role":"Роутер","serialNumbers":[],"received":true}],"serialNumber":"IP4bf0a7da2b57-K2"}],"templateAction":"KEEP","provider":"VOLUNTEER","specificationId":40,"specificationVersion":1,"assigneeId":446,"description":"IP4bf0a7da2b57 description"}],"invoiceNumber":"IP4bf0a7da2b57","items":[]}
+```

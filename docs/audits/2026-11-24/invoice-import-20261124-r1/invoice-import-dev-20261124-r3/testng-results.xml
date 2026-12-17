@@ -1,0 +1,443 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testng-results ignored="0" total="15" passed="0" failed="5" skipped="10">
+  <reporter-output>
+  </reporter-output>
+  <suite started-at="2026-11-24T10:01:20 EET" name="Excel invoice import" finished-at="2026-11-24T10:04:14 EET" duration-ms="174048">
+    <groups>
+    </groups>
+    <test started-at="2026-11-24T10:01:20 EET" name="Excel invoice import API and UI" finished-at="2026-11-24T10:04:14 EET" duration-ms="174048">
+      <class name="com.erp.tests.ui.InvoiceImportUiTest">
+        <test-method is-config="true" signature="baseTestClassSetup()[pri:0, instance:com.erp.tests.ui.InvoiceImportUiTest@2de6f1bc]" started-at="2026-11-24T10:03:24 EET" name="baseTestClassSetup" finished-at="2026-11-24T10:03:25 EET" duration-ms="563" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> 
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.InvoiceImportUiTest@2de6f1bc]" started-at="2026-11-24T10:03:25 EET" name="testSetup" finished-at="2026-11-24T10:03:25 EET" duration-ms="135" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> 
+        <test-method signature="invalidUploadDoesNotCallParser()[pri:0, instance:com.erp.tests.ui.InvoiceImportUiTest@2de6f1bc]" started-at="2026-11-24T10:03:25 EET" name="invalidUploadDoesNotCallParser" finished-at="2026-11-24T10:03:30 EET" duration-ms="5013" status="FAIL">
+          <exception class="java.lang.AssertionError">
+            <message>Помилка тестової підготовки: використано непідтримуваний storageId замість receiverIds у фільтрі журналу. Бізнес-перевірка парсингу не виконана. Виправлено перед наступним прогоном.</message>
+            <full-stacktrace>Помилка тестової підготовки: використано непідтримуваний storageId замість receiverIds у фільтрі журналу. Бізнес-перевірка парсингу не виконана. Виправлено перед наступним прогоном.</full-stacktrace>
+          </exception> 
+          <reporter-output>
+          </reporter-output>
+        </test-method> 
+        <test-method is-config="true" signature="cleanupImport()[pri:0, instance:com.erp.tests.ui.InvoiceImportUiTest@2de6f1bc]" started-at="2026-11-24T10:03:30 EET" name="cleanupImport" finished-at="2026-11-24T10:03:35 EET" duration-ms="4991" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> 
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.InvoiceImportUiTest@2de6f1bc]" started-at="2026-11-24T10:03:35 EET" name="uiTestTeardown" finished-at="2026-11-24T10:03:35 EET" duration-ms="8" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> 
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.InvoiceImportUiTest@2de6f1bc]" started-at="2026-11-24T10:03:35 EET" name="testTeardown" finished-at="2026-11-24T10:03:35 EET" duration-ms="7" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> 
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.InvoiceImportUiTest@2de6f1bc]" started-at="2026-11-24T10:03:35 EET" name="testSetup" finished-at="2026-11-24T10:03:35 EET" duration-ms="107" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> 
+        <test-method signature="rememberedMappingAndReceiptPersist()[pri:0, instance:com.erp.tests.ui.InvoiceImportUiTest@2de6f1bc]" started-at="2026-11-24T10:03:35 EET" name="rememberedMappingAndReceiptPersist" finished-at="2026-11-24T10:03:40 EET" duration-ms="4349" status="FAIL">
+          <exception class="java.lang.AssertionError">
+            <message>Помилка тестової підготовки: використано непідтримуваний storageId замість receiverIds у фільтрі журналу. Бізнес-перевірка парсингу не виконана. Виправлено перед наступним прогоном.</message>
+            <full-stacktrace>Помилка тестової підготовки: використано непідтримуваний storageId замість receiverIds у фільтрі журналу. Бізнес-перевірка парсингу не виконана. Виправлено перед наступним прогоном.</full-stacktrace>
+          </exception> 
+          <reporter-output>
+          </reporter-output>
+        </test-method> 
+        <test-method is-config="true" signature="cleanupImport()[pri:0, instance:com.erp.tests.ui.InvoiceImportUiTest@2de6f1bc]" started-at="2026-11-24T10:03:40 EET" name="cleanupImport" finished-at="2026-11-24T10:03:45 EET" duration-ms="5056" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> 
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.InvoiceImportUiTest@2de6f1bc]" started-at="2026-11-24T10:03:45 EET" name="uiTestTeardown" finished-at="2026-11-24T10:03:45 EET" duration-ms="12" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> 
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.InvoiceImportUiTest@2de6f1bc]" started-at="2026-11-24T10:03:45 EET" name="testTeardown" finished-at="2026-11-24T10:03:45 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> 
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.InvoiceImportUiTest@2de6f1bc]" started-at="2026-11-24T10:03:45 EET" name="testSetup" finished-at="2026-11-24T10:03:45 EET" duration-ms="129" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> 
+        <test-method signature="resolveRowsAndApplyToForm()[pri:0, instance:com.erp.tests.ui.InvoiceImportUiTest@2de6f1bc]" started-at="2026-11-24T10:03:45 EET" name="resolveRowsAndApplyToForm" finished-at="2026-11-24T10:03:49 EET" duration-ms="4346" status="FAIL">
+          <exception class="java.lang.AssertionError">
+            <message>Помилка тестової підготовки: використано непідтримуваний storageId замість receiverIds у фільтрі журналу. Бізнес-перевірка парсингу не виконана. Виправлено перед наступним прогоном.</message>
+            <full-stacktrace>Помилка тестової підготовки: використано непідтримуваний storageId замість receiverIds у фільтрі журналу. Бізнес-перевірка парсингу не виконана. Виправлено перед наступним прогоном.</full-stacktrace>
+          </exception> 
+          <reporter-output>
+          </reporter-output>
+        </test-method> 
+        <test-method is-config="true" signature="cleanupImport()[pri:0, instance:com.erp.tests.ui.InvoiceImportUiTest@2de6f1bc]" started-at="2026-11-24T10:03:50 EET" name="cleanupImport" finished-at="2026-11-24T10:03:54 EET" duration-ms="4964" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> 
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.InvoiceImportUiTest@2de6f1bc]" started-at="2026-11-24T10:03:54 EET" name="uiTestTeardown" finished-at="2026-11-24T10:03:54 EET" duration-ms="6" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> 
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.InvoiceImportUiTest@2de6f1bc]" started-at="2026-11-24T10:03:54 EET" name="testTeardown" finished-at="2026-11-24T10:03:54 EET" duration-ms="6" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> 
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.InvoiceImportUiTest@2de6f1bc]" started-at="2026-11-24T10:03:54 EET" name="testSetup" finished-at="2026-11-24T10:03:55 EET" duration-ms="113" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> 
+        <test-method signature="unknownTemplateHasNoApplicableRows()[pri:0, instance:com.erp.tests.ui.InvoiceImportUiTest@2de6f1bc]" started-at="2026-11-24T10:03:55 EET" name="unknownTemplateHasNoApplicableRows" finished-at="2026-11-24T10:03:59 EET" duration-ms="4428" status="FAIL">
+          <exception class="java.lang.AssertionError">
+            <message>Помилка тестової підготовки: використано непідтримуваний storageId замість receiverIds у фільтрі журналу. Бізнес-перевірка парсингу не виконана. Виправлено перед наступним прогоном.</message>
+            <full-stacktrace>Помилка тестової підготовки: використано непідтримуваний storageId замість receiverIds у фільтрі журналу. Бізнес-перевірка парсингу не виконана. Виправлено перед наступним прогоном.</full-stacktrace>
+          </exception> 
+          <reporter-output>
+          </reporter-output>
+        </test-method> 
+        <test-method is-config="true" signature="cleanupImport()[pri:0, instance:com.erp.tests.ui.InvoiceImportUiTest@2de6f1bc]" started-at="2026-11-24T10:03:59 EET" name="cleanupImport" finished-at="2026-11-24T10:04:04 EET" duration-ms="4873" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> 
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.InvoiceImportUiTest@2de6f1bc]" started-at="2026-11-24T10:04:04 EET" name="uiTestTeardown" finished-at="2026-11-24T10:04:04 EET" duration-ms="15" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> 
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.InvoiceImportUiTest@2de6f1bc]" started-at="2026-11-24T10:04:04 EET" name="testTeardown" finished-at="2026-11-24T10:04:04 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> 
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.InvoiceImportUiTest@2de6f1bc]" started-at="2026-11-24T10:04:04 EET" name="testSetup" finished-at="2026-11-24T10:04:04 EET" duration-ms="131" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> 
+        <test-method signature="uploadPreviewAndCancel()[pri:0, instance:com.erp.tests.ui.InvoiceImportUiTest@2de6f1bc]" started-at="2026-11-24T10:04:04 EET" name="uploadPreviewAndCancel" finished-at="2026-11-24T10:04:09 EET" duration-ms="4459" status="FAIL">
+          <exception class="java.lang.AssertionError">
+            <message>Помилка тестової підготовки: використано непідтримуваний storageId замість receiverIds у фільтрі журналу. Бізнес-перевірка парсингу не виконана. Виправлено перед наступним прогоном.</message>
+            <full-stacktrace>Помилка тестової підготовки: використано непідтримуваний storageId замість receiverIds у фільтрі журналу. Бізнес-перевірка парсингу не виконана. Виправлено перед наступним прогоном.</full-stacktrace>
+          </exception> 
+          <reporter-output>
+          </reporter-output>
+        </test-method> 
+        <test-method is-config="true" signature="cleanupImport()[pri:0, instance:com.erp.tests.ui.InvoiceImportUiTest@2de6f1bc]" started-at="2026-11-24T10:04:09 EET" name="cleanupImport" finished-at="2026-11-24T10:04:14 EET" duration-ms="5541" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> 
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.InvoiceImportUiTest@2de6f1bc]" started-at="2026-11-24T10:04:14 EET" name="uiTestTeardown" finished-at="2026-11-24T10:04:14 EET" duration-ms="24" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> 
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.InvoiceImportUiTest@2de6f1bc]" started-at="2026-11-24T10:04:14 EET" name="testTeardown" finished-at="2026-11-24T10:04:14 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> 
+        <test-method is-config="true" signature="classTeardown()[pri:0, instance:com.erp.tests.ui.InvoiceImportUiTest@2de6f1bc]" started-at="2026-11-24T10:04:14 EET" name="classTeardown" finished-at="2026-11-24T10:04:14 EET" duration-ms="44" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> 
+      </class> 
+      <class name="com.erp.tests.functional.invoice.InvoiceImportApiTest">
+        <test-method is-config="true" signature="globalSetup()[pri:0, instance:com.erp.tests.functional.invoice.InvoiceImportApiTest@477021ee]" started-at="2026-11-24T10:01:04 EET" name="globalSetup" finished-at="2026-11-24T10:01:20 EET" duration-ms="15845" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> 
+        <test-method is-config="true" signature="baseTestClassSetup()[pri:0, instance:com.erp.tests.functional.invoice.InvoiceImportApiTest@477021ee]" started-at="2026-11-24T10:01:21 EET" name="baseTestClassSetup" finished-at="2026-11-24T10:01:21 EET" duration-ms="9" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> 
+        <test-method is-config="true" signature="setupFunctionalContext()[pri:0, instance:com.erp.tests.functional.invoice.InvoiceImportApiTest@477021ee]" started-at="2026-11-24T10:01:21 EET" name="setupFunctionalContext" finished-at="2026-11-24T10:01:21 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> 
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.invoice.InvoiceImportApiTest@477021ee]" started-at="2026-11-24T10:01:21 EET" name="testSetup" finished-at="2026-11-24T10:01:21 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> 
+        <test-method is-config="true" signature="arrangeImport()[pri:0, instance:com.erp.tests.functional.invoice.InvoiceImportApiTest@477021ee]" started-at="2026-11-24T10:01:21 EET" name="arrangeImport" finished-at="2026-11-24T10:01:48 EET" duration-ms="26515" status="FAIL">
+          <exception class="java.lang.AssertionError">
+            <message>Помилка тестової підготовки: використано непідтримуваний storageId замість receiverIds у фільтрі журналу. Бізнес-перевірка парсингу не виконана. Виправлено перед наступним прогоном.</message>
+            <full-stacktrace>Помилка тестової підготовки: використано непідтримуваний storageId замість receiverIds у фільтрі журналу. Бізнес-перевірка парсингу не виконана. Виправлено перед наступним прогоном.</full-stacktrace>
+          </exception> 
+          <reporter-output>
+          </reporter-output>
+        </test-method> 
+        <test-method signature="accountingAliasOverridesNameSuggestions()[pri:0, instance:com.erp.tests.functional.invoice.InvoiceImportApiTest@477021ee]" started-at="2026-11-24T10:01:48 EET" name="accountingAliasOverridesNameSuggestions" finished-at="2026-11-24T10:01:48 EET" duration-ms="0" status="SKIP">
+          <exception class="java.lang.AssertionError">
+            <message>Помилка тестової підготовки: використано непідтримуваний storageId замість receiverIds у фільтрі журналу. Бізнес-перевірка парсингу не виконана. Виправлено перед наступним прогоном.</message>
+            <full-stacktrace>Помилка тестової підготовки: використано непідтримуваний storageId замість receiverIds у фільтрі журналу. Бізнес-перевірка парсингу не виконана. Виправлено перед наступним прогоном.</full-stacktrace>
+          </exception> 
+          <reporter-output>
+          </reporter-output>
+        </test-method> 
+        <test-method is-config="true" signature="cleanupImport()[pri:0, instance:com.erp.tests.functional.invoice.InvoiceImportApiTest@477021ee]" started-at="2026-11-24T10:01:48 EET" name="cleanupImport" finished-at="2026-11-24T10:01:55 EET" duration-ms="7239" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> 
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.invoice.InvoiceImportApiTest@477021ee]" started-at="2026-11-24T10:01:55 EET" name="testTeardown" finished-at="2026-11-24T10:01:55 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> 
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.invoice.InvoiceImportApiTest@477021ee]" started-at="2026-11-24T10:01:55 EET" name="testSetup" finished-at="2026-11-24T10:01:55 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> 
+        <test-method is-config="true" signature="arrangeImport()[pri:0, instance:com.erp.tests.functional.invoice.InvoiceImportApiTest@477021ee]" started-at="2026-11-24T10:01:55 EET" name="arrangeImport" finished-at="2026-11-24T10:02:00 EET" duration-ms="5008" status="FAIL">
+          <exception class="java.lang.AssertionError">
+            <message>Помилка тестової підготовки: використано непідтримуваний storageId замість receiverIds у фільтрі журналу. Бізнес-перевірка парсингу не виконана. Виправлено перед наступним прогоном.</message>
+            <full-stacktrace>Помилка тестової підготовки: використано непідтримуваний storageId замість receiverIds у фільтрі журналу. Бізнес-перевірка парсингу не виконана. Виправлено перед наступним прогоном.</full-stacktrace>
+          </exception> 
+          <reporter-output>
+          </reporter-output>
+        </test-method> 
+        <test-method signature="brokenWorkbookIsRejected()[pri:0, instance:com.erp.tests.functional.invoice.InvoiceImportApiTest@477021ee]" started-at="2026-11-24T10:02:00 EET" name="brokenWorkbookIsRejected" finished-at="2026-11-24T10:02:00 EET" duration-ms="0" status="SKIP">
+          <exception class="java.lang.AssertionError">
+            <message>Помилка тестової підготовки: використано непідтримуваний storageId замість receiverIds у фільтрі журналу. Бізнес-перевірка парсингу не виконана. Виправлено перед наступним прогоном.</message>
+            <full-stacktrace>Помилка тестової підготовки: використано непідтримуваний storageId замість receiverIds у фільтрі журналу. Бізнес-перевірка парсингу не виконана. Виправлено перед наступним прогоном.</full-stacktrace>
+          </exception> 
+          <reporter-output>
+          </reporter-output>
+        </test-method> 
+        <test-method is-config="true" signature="cleanupImport()[pri:0, instance:com.erp.tests.functional.invoice.InvoiceImportApiTest@477021ee]" started-at="2026-11-24T10:02:00 EET" name="cleanupImport" finished-at="2026-11-24T10:02:06 EET" duration-ms="5375" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> 
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.invoice.InvoiceImportApiTest@477021ee]" started-at="2026-11-24T10:02:06 EET" name="testTeardown" finished-at="2026-11-24T10:02:06 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> 
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.invoice.InvoiceImportApiTest@477021ee]" started-at="2026-11-24T10:02:06 EET" name="testSetup" finished-at="2026-11-24T10:02:06 EET" duration-ms="4" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> 
+        <test-method is-config="true" signature="arrangeImport()[pri:0, instance:com.erp.tests.functional.invoice.InvoiceImportApiTest@477021ee]" started-at="2026-11-24T10:02:06 EET" name="arrangeImport" finished-at="2026-11-24T10:02:11 EET" duration-ms="5023" status="FAIL">
+          <exception class="java.lang.AssertionError">
+            <message>Помилка тестової підготовки: використано непідтримуваний storageId замість receiverIds у фільтрі журналу. Бізнес-перевірка парсингу не виконана. Виправлено перед наступним прогоном.</message>
+            <full-stacktrace>Помилка тестової підготовки: використано непідтримуваний storageId замість receiverIds у фільтрі журналу. Бізнес-перевірка парсингу не виконана. Виправлено перед наступним прогоном.</full-stacktrace>
+          </exception> 
+          <reporter-output>
+          </reporter-output>
+        </test-method> 
+        <test-method signature="concurrentAccountingMappingsStayUnique()[pri:0, instance:com.erp.tests.functional.invoice.InvoiceImportApiTest@477021ee]" started-at="2026-11-24T10:02:11 EET" name="concurrentAccountingMappingsStayUnique" finished-at="2026-11-24T10:02:11 EET" duration-ms="0" status="SKIP">
+          <exception class="java.lang.AssertionError">
+            <message>Помилка тестової підготовки: використано непідтримуваний storageId замість receiverIds у фільтрі журналу. Бізнес-перевірка парсингу не виконана. Виправлено перед наступним прогоном.</message>
+            <full-stacktrace>Помилка тестової підготовки: використано непідтримуваний storageId замість receiverIds у фільтрі журналу. Бізнес-перевірка парсингу не виконана. Виправлено перед наступним прогоном.</full-stacktrace>
+          </exception> 
+          <reporter-output>
+          </reporter-output>
+        </test-method> 
+        <test-method is-config="true" signature="cleanupImport()[pri:0, instance:com.erp.tests.functional.invoice.InvoiceImportApiTest@477021ee]" started-at="2026-11-24T10:02:11 EET" name="cleanupImport" finished-at="2026-11-24T10:02:16 EET" duration-ms="5337" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> 
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.invoice.InvoiceImportApiTest@477021ee]" started-at="2026-11-24T10:02:16 EET" name="testTeardown" finished-at="2026-11-24T10:02:16 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> 
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.invoice.InvoiceImportApiTest@477021ee]" started-at="2026-11-24T10:02:16 EET" name="testSetup" finished-at="2026-11-24T10:02:16 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> 
+        <test-method is-config="true" signature="arrangeImport()[pri:0, instance:com.erp.tests.functional.invoice.InvoiceImportApiTest@477021ee]" started-at="2026-11-24T10:02:16 EET" name="arrangeImport" finished-at="2026-11-24T10:02:21 EET" duration-ms="4700" status="FAIL">
+          <exception class="java.lang.AssertionError">
+            <message>Помилка тестової підготовки: використано непідтримуваний storageId замість receiverIds у фільтрі журналу. Бізнес-перевірка парсингу не виконана. Виправлено перед наступним прогоном.</message>
+            <full-stacktrace>Помилка тестової підготовки: використано непідтримуваний storageId замість receiverIds у фільтрі журналу. Бізнес-перевірка парсингу не виконана. Виправлено перед наступним прогоном.</full-stacktrace>
+          </exception> 
+          <reporter-output>
+          </reporter-output>
+        </test-method> 
+        <test-method signature="emptyWorkbookIsRejected()[pri:0, instance:com.erp.tests.functional.invoice.InvoiceImportApiTest@477021ee]" started-at="2026-11-24T10:02:21 EET" name="emptyWorkbookIsRejected" finished-at="2026-11-24T10:02:21 EET" duration-ms="0" status="SKIP">
+          <exception class="java.lang.AssertionError">
+            <message>Помилка тестової підготовки: використано непідтримуваний storageId замість receiverIds у фільтрі журналу. Бізнес-перевірка парсингу не виконана. Виправлено перед наступним прогоном.</message>
+            <full-stacktrace>Помилка тестової підготовки: використано непідтримуваний storageId замість receiverIds у фільтрі журналу. Бізнес-перевірка парсингу не виконана. Виправлено перед наступним прогоном.</full-stacktrace>
+          </exception> 
+          <reporter-output>
+          </reporter-output>
+        </test-method> 
+        <test-method is-config="true" signature="cleanupImport()[pri:0, instance:com.erp.tests.functional.invoice.InvoiceImportApiTest@477021ee]" started-at="2026-11-24T10:02:21 EET" name="cleanupImport" finished-at="2026-11-24T10:02:26 EET" duration-ms="5222" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> 
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.invoice.InvoiceImportApiTest@477021ee]" started-at="2026-11-24T10:02:26 EET" name="testTeardown" finished-at="2026-11-24T10:02:26 EET" duration-ms="8" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> 
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.invoice.InvoiceImportApiTest@477021ee]" started-at="2026-11-24T10:02:26 EET" name="testSetup" finished-at="2026-11-24T10:02:26 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> 
+        <test-method is-config="true" signature="arrangeImport()[pri:0, instance:com.erp.tests.functional.invoice.InvoiceImportApiTest@477021ee]" started-at="2026-11-24T10:02:26 EET" name="arrangeImport" finished-at="2026-11-24T10:02:31 EET" duration-ms="4719" status="FAIL">
+          <exception class="java.lang.AssertionError">
+            <message>Помилка тестової підготовки: використано непідтримуваний storageId замість receiverIds у фільтрі журналу. Бізнес-перевірка парсингу не виконана. Виправлено перед наступним прогоном.</message>
+            <full-stacktrace>Помилка тестової підготовки: використано непідтримуваний storageId замість receiverIds у фільтрі журналу. Бізнес-перевірка парсингу не виконана. Виправлено перед наступним прогоном.</full-stacktrace>
+          </exception> 
+          <reporter-output>
+          </reporter-output>
+        </test-method> 
+        <test-method signature="partialRowsRemainAvailable()[pri:0, instance:com.erp.tests.functional.invoice.InvoiceImportApiTest@477021ee]" started-at="2026-11-24T10:02:31 EET" name="partialRowsRemainAvailable" finished-at="2026-11-24T10:02:31 EET" duration-ms="0" status="SKIP">
+          <exception class="java.lang.AssertionError">
+            <message>Помилка тестової підготовки: використано непідтримуваний storageId замість receiverIds у фільтрі журналу. Бізнес-перевірка парсингу не виконана. Виправлено перед наступним прогоном.</message>
+            <full-stacktrace>Помилка тестової підготовки: використано непідтримуваний storageId замість receiverIds у фільтрі журналу. Бізнес-перевірка парсингу не виконана. Виправлено перед наступним прогоном.</full-stacktrace>
+          </exception> 
+          <reporter-output>
+          </reporter-output>
+        </test-method> 
+        <test-method is-config="true" signature="cleanupImport()[pri:0, instance:com.erp.tests.functional.invoice.InvoiceImportApiTest@477021ee]" started-at="2026-11-24T10:02:31 EET" name="cleanupImport" finished-at="2026-11-24T10:02:36 EET" duration-ms="5084" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> 
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.invoice.InvoiceImportApiTest@477021ee]" started-at="2026-11-24T10:02:36 EET" name="testTeardown" finished-at="2026-11-24T10:02:36 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> 
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.invoice.InvoiceImportApiTest@477021ee]" started-at="2026-11-24T10:02:36 EET" name="testSetup" finished-at="2026-11-24T10:02:36 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> 
+        <test-method is-config="true" signature="arrangeImport()[pri:0, instance:com.erp.tests.functional.invoice.InvoiceImportApiTest@477021ee]" started-at="2026-11-24T10:02:36 EET" name="arrangeImport" finished-at="2026-11-24T10:02:40 EET" duration-ms="4499" status="FAIL">
+          <exception class="java.lang.AssertionError">
+            <message>Помилка тестової підготовки: використано непідтримуваний storageId замість receiverIds у фільтрі журналу. Бізнес-перевірка парсингу не виконана. Виправлено перед наступним прогоном.</message>
+            <full-stacktrace>Помилка тестової підготовки: використано непідтримуваний storageId замість receiverIds у фільтрі журналу. Бізнес-перевірка парсингу не виконана. Виправлено перед наступним прогоном.</full-stacktrace>
+          </exception> 
+          <reporter-output>
+          </reporter-output>
+        </test-method> 
+        <test-method signature="recipientPermissionIsEnforced()[pri:0, instance:com.erp.tests.functional.invoice.InvoiceImportApiTest@477021ee]" started-at="2026-11-24T10:02:40 EET" name="recipientPermissionIsEnforced" finished-at="2026-11-24T10:02:40 EET" duration-ms="0" status="SKIP">
+          <exception class="java.lang.AssertionError">
+            <message>Помилка тестової підготовки: використано непідтримуваний storageId замість receiverIds у фільтрі журналу. Бізнес-перевірка парсингу не виконана. Виправлено перед наступним прогоном.</message>
+            <full-stacktrace>Помилка тестової підготовки: використано непідтримуваний storageId замість receiverIds у фільтрі журналу. Бізнес-перевірка парсингу не виконана. Виправлено перед наступним прогоном.</full-stacktrace>
+          </exception> 
+          <reporter-output>
+          </reporter-output>
+        </test-method> 
+        <test-method is-config="true" signature="cleanupImport()[pri:0, instance:com.erp.tests.functional.invoice.InvoiceImportApiTest@477021ee]" started-at="2026-11-24T10:02:40 EET" name="cleanupImport" finished-at="2026-11-24T10:02:46 EET" duration-ms="5363" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> 
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.invoice.InvoiceImportApiTest@477021ee]" started-at="2026-11-24T10:02:46 EET" name="testTeardown" finished-at="2026-11-24T10:02:46 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> 
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.invoice.InvoiceImportApiTest@477021ee]" started-at="2026-11-24T10:02:46 EET" name="testSetup" finished-at="2026-11-24T10:02:46 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> 
+        <test-method is-config="true" signature="arrangeImport()[pri:0, instance:com.erp.tests.functional.invoice.InvoiceImportApiTest@477021ee]" started-at="2026-11-24T10:02:46 EET" name="arrangeImport" finished-at="2026-11-24T10:02:50 EET" duration-ms="4566" status="FAIL">
+          <exception class="java.lang.AssertionError">
+            <message>Помилка тестової підготовки: використано непідтримуваний storageId замість receiverIds у фільтрі журналу. Бізнес-перевірка парсингу не виконана. Виправлено перед наступним прогоном.</message>
+            <full-stacktrace>Помилка тестової підготовки: використано непідтримуваний storageId замість receiverIds у фільтрі журналу. Бізнес-перевірка парсингу не виконана. Виправлено перед наступним прогоном.</full-stacktrace>
+          </exception> 
+          <reporter-output>
+          </reporter-output>
+        </test-method> 
+        <test-method signature="unknownTemplateReturnsUnrecognizedRows()[pri:0, instance:com.erp.tests.functional.invoice.InvoiceImportApiTest@477021ee]" started-at="2026-11-24T10:02:50 EET" name="unknownTemplateReturnsUnrecognizedRows" finished-at="2026-11-24T10:02:50 EET" duration-ms="0" status="SKIP">
+          <exception class="java.lang.AssertionError">
+            <message>Помилка тестової підготовки: використано непідтримуваний storageId замість receiverIds у фільтрі журналу. Бізнес-перевірка парсингу не виконана. Виправлено перед наступним прогоном.</message>
+            <full-stacktrace>Помилка тестової підготовки: використано непідтримуваний storageId замість receiverIds у фільтрі журналу. Бізнес-перевірка парсингу не виконана. Виправлено перед наступним прогоном.</full-stacktrace>
+          </exception> 
+          <reporter-output>
+          </reporter-output>
+        </test-method> 
+        <test-method is-config="true" signature="cleanupImport()[pri:0, instance:com.erp.tests.functional.invoice.InvoiceImportApiTest@477021ee]" started-at="2026-11-24T10:02:50 EET" name="cleanupImport" finished-at="2026-11-24T10:02:55 EET" duration-ms="5093" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> 
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.invoice.InvoiceImportApiTest@477021ee]" started-at="2026-11-24T10:02:55 EET" name="testSetup" finished-at="2026-11-24T10:02:55 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> 
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.invoice.InvoiceImportApiTest@477021ee]" started-at="2026-11-24T10:02:55 EET" name="testTeardown" finished-at="2026-11-24T10:02:55 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> 
+        <test-method is-config="true" signature="arrangeImport()[pri:0, instance:com.erp.tests.functional.invoice.InvoiceImportApiTest@477021ee]" started-at="2026-11-24T10:02:55 EET" name="arrangeImport" finished-at="2026-11-24T10:03:00 EET" duration-ms="4520" status="FAIL">
+          <exception class="java.lang.AssertionError">
+            <message>Помилка тестової підготовки: використано непідтримуваний storageId замість receiverIds у фільтрі журналу. Бізнес-перевірка парсингу не виконана. Виправлено перед наступним прогоном.</message>
+            <full-stacktrace>Помилка тестової підготовки: використано непідтримуваний storageId замість receiverIds у фільтрі журналу. Бізнес-перевірка парсингу не виконана. Виправлено перед наступним прогоном.</full-stacktrace>
+          </exception> 
+          <reporter-output>
+          </reporter-output>
+        </test-method> 
+        <test-method signature="unsupportedFileIsRejected()[pri:0, instance:com.erp.tests.functional.invoice.InvoiceImportApiTest@477021ee]" started-at="2026-11-24T10:03:00 EET" name="unsupportedFileIsRejected" finished-at="2026-11-24T10:03:00 EET" duration-ms="0" status="SKIP">
+          <exception class="java.lang.AssertionError">
+            <message>Помилка тестової підготовки: використано непідтримуваний storageId замість receiverIds у фільтрі журналу. Бізнес-перевірка парсингу не виконана. Виправлено перед наступним прогоном.</message>
+            <full-stacktrace>Помилка тестової підготовки: використано непідтримуваний storageId замість receiverIds у фільтрі журналу. Бізнес-перевірка парсингу не виконана. Виправлено перед наступним прогоном.</full-stacktrace>
+          </exception> 
+          <reporter-output>
+          </reporter-output>
+        </test-method> 
+        <test-method is-config="true" signature="cleanupImport()[pri:0, instance:com.erp.tests.functional.invoice.InvoiceImportApiTest@477021ee]" started-at="2026-11-24T10:03:00 EET" name="cleanupImport" finished-at="2026-11-24T10:03:05 EET" duration-ms="5049" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> 
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.invoice.InvoiceImportApiTest@477021ee]" started-at="2026-11-24T10:03:05 EET" name="testTeardown" finished-at="2026-11-24T10:03:05 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> 
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.invoice.InvoiceImportApiTest@477021ee]" started-at="2026-11-24T10:03:05 EET" name="testSetup" finished-at="2026-11-24T10:03:05 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> 
+        <test-method is-config="true" signature="arrangeImport()[pri:0, instance:com.erp.tests.functional.invoice.InvoiceImportApiTest@477021ee]" started-at="2026-11-24T10:03:05 EET" name="arrangeImport" finished-at="2026-11-24T10:03:10 EET" duration-ms="4605" status="FAIL">
+          <exception class="java.lang.AssertionError">
+            <message>Помилка тестової підготовки: використано непідтримуваний storageId замість receiverIds у фільтрі журналу. Бізнес-перевірка парсингу не виконана. Виправлено перед наступним прогоном.</message>
+            <full-stacktrace>Помилка тестової підготовки: використано непідтримуваний storageId замість receiverIds у фільтрі журналу. Бізнес-перевірка парсингу не виконана. Виправлено перед наступним прогоном.</full-stacktrace>
+          </exception> 
+          <reporter-output>
+          </reporter-output>
+        </test-method> 
+        <test-method signature="xlsPreservesInvoiceValues()[pri:0, instance:com.erp.tests.functional.invoice.InvoiceImportApiTest@477021ee]" started-at="2026-11-24T10:03:10 EET" name="xlsPreservesInvoiceValues" finished-at="2026-11-24T10:03:10 EET" duration-ms="0" status="SKIP">
+          <exception class="java.lang.AssertionError">
+            <message>Помилка тестової підготовки: використано непідтримуваний storageId замість receiverIds у фільтрі журналу. Бізнес-перевірка парсингу не виконана. Виправлено перед наступним прогоном.</message>
+            <full-stacktrace>Помилка тестової підготовки: використано непідтримуваний storageId замість receiverIds у фільтрі журналу. Бізнес-перевірка парсингу не виконана. Виправлено перед наступним прогоном.</full-stacktrace>
+          </exception> 
+          <reporter-output>
+          </reporter-output>
+        </test-method> 
+        <test-method is-config="true" signature="cleanupImport()[pri:0, instance:com.erp.tests.functional.invoice.InvoiceImportApiTest@477021ee]" started-at="2026-11-24T10:03:10 EET" name="cleanupImport" finished-at="2026-11-24T10:03:15 EET" duration-ms="4999" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> 
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.invoice.InvoiceImportApiTest@477021ee]" started-at="2026-11-24T10:03:15 EET" name="testTeardown" finished-at="2026-11-24T10:03:15 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> 
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.invoice.InvoiceImportApiTest@477021ee]" started-at="2026-11-24T10:03:15 EET" name="testSetup" finished-at="2026-11-24T10:03:15 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> 
+        <test-method is-config="true" signature="arrangeImport()[pri:0, instance:com.erp.tests.functional.invoice.InvoiceImportApiTest@477021ee]" started-at="2026-11-24T10:03:15 EET" name="arrangeImport" finished-at="2026-11-24T10:03:19 EET" duration-ms="4533" status="FAIL">
+          <exception class="java.lang.AssertionError">
+            <message>Помилка тестової підготовки: використано непідтримуваний storageId замість receiverIds у фільтрі журналу. Бізнес-перевірка парсингу не виконана. Виправлено перед наступним прогоном.</message>
+            <full-stacktrace>Помилка тестової підготовки: використано непідтримуваний storageId замість receiverIds у фільтрі журналу. Бізнес-перевірка парсингу не виконана. Виправлено перед наступним прогоном.</full-stacktrace>
+          </exception> 
+          <reporter-output>
+          </reporter-output>
+        </test-method> 
+        <test-method signature="xlsxPreservesInvoiceValues()[pri:0, instance:com.erp.tests.functional.invoice.InvoiceImportApiTest@477021ee]" started-at="2026-11-24T10:03:19 EET" name="xlsxPreservesInvoiceValues" finished-at="2026-11-24T10:03:19 EET" duration-ms="0" status="SKIP">
+          <exception class="java.lang.AssertionError">
+            <message>Помилка тестової підготовки: використано непідтримуваний storageId замість receiverIds у фільтрі журналу. Бізнес-перевірка парсингу не виконана. Виправлено перед наступним прогоном.</message>
+            <full-stacktrace>Помилка тестової підготовки: використано непідтримуваний storageId замість receiverIds у фільтрі журналу. Бізнес-перевірка парсингу не виконана. Виправлено перед наступним прогоном.</full-stacktrace>
+          </exception> 
+          <reporter-output>
+          </reporter-output>
+        </test-method> 
+        <test-method is-config="true" signature="cleanupImport()[pri:0, instance:com.erp.tests.functional.invoice.InvoiceImportApiTest@477021ee]" started-at="2026-11-24T10:03:19 EET" name="cleanupImport" finished-at="2026-11-24T10:03:24 EET" duration-ms="5095" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> 
+        <test-method is-config="true" signature="classTeardown()[pri:0, instance:com.erp.tests.functional.invoice.InvoiceImportApiTest@477021ee]" started-at="2026-11-24T10:03:24 EET" name="classTeardown" finished-at="2026-11-24T10:03:24 EET" duration-ms="10" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> 
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.invoice.InvoiceImportApiTest@477021ee]" started-at="2026-11-24T10:03:24 EET" name="testTeardown" finished-at="2026-11-24T10:03:24 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> 
+        <test-method is-config="true" signature="globalTeardown()[pri:0, instance:com.erp.tests.functional.invoice.InvoiceImportApiTest@477021ee]" started-at="2026-11-24T10:04:16 EET" name="globalTeardown" finished-at="2026-11-24T10:04:16 EET" duration-ms="384" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> 
+      </class> 
+    </test> 
+  </suite> 
+</testng-results>

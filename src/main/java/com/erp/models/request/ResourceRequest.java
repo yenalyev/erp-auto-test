@@ -22,4 +22,5 @@ public class ResourceRequest {
     private List<ResourcePropertyRequest> properties = new ArrayList<>();
     private String notes;
     private Boolean removeImage;
+    private String responsibleUnit;
 }

@@ -1,0 +1,29 @@
+{
+  "body": {
+    "projectId": 1,
+    "featureId": 152,
+    "remoteRunId": "plan-analytics-faita-excel-dev-20261027-01-excel",
+    "environment": "dev",
+    "suite": "plan-analytics-faita-excel",
+    "runName": "Excel проти первинних FAITA — dev — спроба 1, змінна вибірка",
+    "results": [
+      {
+        "testCaseId": "TC-PLAN-ANL-XLSX-API-005",
+        "status": "FAIL",
+        "durationMs": 218172,
+        "executedAt": "2026-10-27T15:27:00",
+        "errorMessage": "[Стабільна вибірка під час читання] \nexpected: 2053\n but was: 2054"
+      }
+    ]
+  },
+  "result": {
+    "runId": 209,
+    "matched": 1,
+    "created": 1,
+    "updated": 0,
+    "skippedManual": 0,
+    "skippedOutOfScope": 0,
+    "unmatched": [],
+    "outOfScope": []
+  }
+}

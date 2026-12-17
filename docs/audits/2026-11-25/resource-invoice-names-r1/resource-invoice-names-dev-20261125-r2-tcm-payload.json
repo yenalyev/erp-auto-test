@@ -1,0 +1,65 @@
+{
+  "projectId": 1,
+  "remoteRunId": "resource-invoice-names-dev-20261125-r2",
+  "environment": "dev",
+  "suite": "resource-invoice-names",
+  "runName": "Довідник ресурсів — назви з накладних, dev",
+  "results": [
+    {
+      "testCaseId": "TC-RES-INAMES-UI-002",
+      "status": "PASS",
+      "durationMs": 9502,
+      "executedAt": "2026-11-25T16:21:27",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-RES-INAMES-UI-003",
+      "status": "PASS",
+      "durationMs": 6997,
+      "executedAt": "2026-11-25T16:21:37",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-RES-INAMES-UI-004",
+      "status": "PASS",
+      "durationMs": 9087,
+      "executedAt": "2026-11-25T16:21:45",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-RES-INAMES-UI-001",
+      "status": "PASS",
+      "durationMs": 7367,
+      "executedAt": "2026-11-25T16:21:54",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-RES-INAMES-UI-005",
+      "status": "FAIL",
+      "durationMs": 16044,
+      "executedAt": "2026-11-25T16:22:02",
+      "errorMessage": "Multiple Failures (4 failures)\n-- failure 1 --\n[Картка показує Накладна Сапфір-rin-79bbaa34 Перша, reload=false] \nExpecting value to be true but was false\nat ResourceInvoiceNamesUiTest.resourceCardDisplaysInvoiceNamesAfterReload(ResourceInvoiceNamesUiTest.java:136)\n-- failure 2 --\n[Картка показує Інша Сапфір-rin-79bbaa34 Друга, reload=false] \nExpecting value to be true but was false\nat ResourceInvoiceNamesUiTest.resourceCardDisplaysInvoiceNamesAfterReload(ResourceInvoiceNamesUiTest.java:136)\n-- failure 3 --\n[Картка показує Накладна Сапфір-rin-79bbaa34 Перша, reload=true] \nExpecting value to be true but was false\nat ResourceInvoiceNamesUiTest.resourceCardDisplaysInvoiceNamesAfterReload(ResourceInvoiceNamesUiTest.java:136)\n-- failure 4 --\n[Картка показує Інша Сапфір-rin-79bbaa34 Друга, reload=true] \nExpecting value to be true but was false\nat ResourceInvoiceNamesUiTest.resourceCardDisplaysInvoiceNamesAfterReload(ResourceInvoiceNamesUiTest.java:136)"
+    },
+    {
+      "testCaseId": "TC-RES-INAMES-API-003",
+      "status": "PASS",
+      "durationMs": 4445,
+      "executedAt": "2026-11-25T16:20:35",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-RES-INAMES-API-001",
+      "status": "PASS",
+      "durationMs": 7587,
+      "executedAt": "2026-11-25T16:20:40",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-RES-INAMES-API-002",
+      "status": "PASS",
+      "durationMs": 6503,
+      "executedAt": "2026-11-25T16:20:47",
+      "errorMessage": null
+    }
+  ]
+}

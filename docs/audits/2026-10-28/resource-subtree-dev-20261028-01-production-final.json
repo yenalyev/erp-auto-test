@@ -1,0 +1,78 @@
+{
+  "baseUrl": "http://tcm.lab",
+  "featureDbId": 183,
+  "documentationVerified": true,
+  "ac11Verified": true,
+  "cases": [
+    {
+      "testId": "TC-HIST-TABS-UI-019",
+      "id": 2186,
+      "status": "PASS",
+      "acId": "AC-09",
+      "automation": true
+    },
+    {
+      "testId": "TC-HIST-TABS-UI-021",
+      "id": 2188,
+      "status": "PASS",
+      "acId": "AC-10",
+      "automation": true
+    },
+    {
+      "testId": "TC-HIST-TABS-UI-022",
+      "id": 2194,
+      "status": "PASS",
+      "acId": "AC-11",
+      "automation": true
+    }
+  ],
+  "run": {
+    "id": 244,
+    "name": "AUTO Історія операцій — таби — dev",
+    "status": "COMPLETED",
+    "environment": "dev",
+    "version": null,
+    "assignee": "autotest",
+    "testPlanId": 52,
+    "testPlanName": "AUTO TP REQ-OPER-HIST-TABS",
+    "startedAt": "2026-10-28T11:16:11.577968",
+    "completedAt": "2026-10-28T11:16:11.740379",
+    "createdAt": "2026-10-28T11:16:11.578106",
+    "items": [
+      {
+        "id": 19615,
+        "testId": "TC-HIST-TABS-UI-019",
+        "title": "SUBTREE на P охоплює A/B без C",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-HIST-TABS-UI-019",
+        "executedAt": "2026-10-28T13:13:01"
+      },
+      {
+        "id": 19616,
+        "testId": "TC-HIST-TABS-UI-021",
+        "title": "Ізоляція дочірніх локацій у Excel-експорті",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-HIST-TABS-UI-021",
+        "executedAt": "2026-10-28T13:13:24"
+      },
+      {
+        "id": 19617,
+        "testId": "TC-HIST-TABS-UI-022",
+        "title": "SUBTREE-експорт батька відповідає історії всіх нащадків",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-HIST-TABS-UI-022",
+        "executedAt": "2026-10-28T13:13:58"
+      }
+    ]
+  },
+  "result": "SUCCESS"
+}

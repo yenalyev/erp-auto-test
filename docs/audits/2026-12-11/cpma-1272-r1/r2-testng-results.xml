@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testng-results ignored="0" total="3" passed="3" failed="0" skipped="0">
+  <reporter-output>
+  </reporter-output>
+  <suite started-at="2026-12-11T13:01:47 EET" name="Relocation Test Suite" finished-at="2026-12-11T13:04:05 EET" duration-ms="137729">
+    <groups>
+      <group name="cpma-1272">
+        <method signature="ReceivedJournalAppearanceUiTest.coveredBadgeAndInvoiceLinkRemainVisible()[pri:0, instance:com.erp.tests.ui.ReceivedJournalAppearanceUiTest@698e1bf5]" name="coveredBadgeAndInvoiceLinkRemainVisible" class="com.erp.tests.ui.ReceivedJournalAppearanceUiTest"/>
+        <method signature="ReceivedJournalAppearanceUiTest.keeperNumberIsNotRepeated()[pri:0, instance:com.erp.tests.ui.ReceivedJournalAppearanceUiTest@698e1bf5]" name="keeperNumberIsNotRepeated" class="com.erp.tests.ui.ReceivedJournalAppearanceUiTest"/>
+        <method signature="ReceivedJournalAppearanceUiTest.optionalBadgeIsHiddenAndDocumentsRemainAccessible()[pri:0, instance:com.erp.tests.ui.ReceivedJournalAppearanceUiTest@698e1bf5]" name="optionalBadgeIsHiddenAndDocumentsRemainAccessible" class="com.erp.tests.ui.ReceivedJournalAppearanceUiTest"/>
+      </group> <!-- cpma-1272 -->
+    </groups>
+    <test started-at="2026-12-11T13:01:47 EET" name="Relocation API" finished-at="2026-12-11T13:01:47 EET" duration-ms="29">
+    </test> <!-- Relocation API -->
+    <test started-at="2026-12-11T13:01:48 EET" name="Relocation UI" finished-at="2026-12-11T13:04:05 EET" duration-ms="137352">
+      <class name="com.erp.tests.ui.RelocationUITest">
+        <test-method is-config="true" signature="globalSetup()[pri:0, instance:com.erp.tests.ui.RelocationUITest@720c0996]" started-at="2026-12-11T13:01:39 EET" name="globalSetup" finished-at="2026-12-11T13:01:47 EET" duration-ms="8023" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- globalSetup -->
+        <test-method is-config="true" signature="globalTeardown()[pri:0, instance:com.erp.tests.ui.RelocationUITest@720c0996]" started-at="2026-12-11T13:04:05 EET" name="globalTeardown" finished-at="2026-12-11T13:04:05 EET" duration-ms="233" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- globalTeardown -->
+      </class> <!-- com.erp.tests.ui.RelocationUITest -->
+      <class name="com.erp.tests.ui.ReceivedJournalAppearanceUiTest">
+        <test-method is-config="true" signature="baseTestClassSetup()[pri:0, instance:com.erp.tests.ui.ReceivedJournalAppearanceUiTest@698e1bf5]" started-at="2026-12-11T13:01:48 EET" name="baseTestClassSetup" finished-at="2026-12-11T13:02:12 EET" duration-ms="24548" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- baseTestClassSetup -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.ReceivedJournalAppearanceUiTest@698e1bf5]" started-at="2026-12-11T13:02:12 EET" name="testSetup" finished-at="2026-12-11T13:02:12 EET" duration-ms="177" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="coveredBadgeAndInvoiceLinkRemainVisible()[pri:0, instance:com.erp.tests.ui.ReceivedJournalAppearanceUiTest@698e1bf5]" started-at="2026-12-11T13:02:12 EET" name="coveredBadgeAndInvoiceLinkRemainVisible" finished-at="2026-12-11T13:02:40 EET" duration-ms="27470" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- coveredBadgeAndInvoiceLinkRemainVisible -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.ReceivedJournalAppearanceUiTest@698e1bf5]" started-at="2026-12-11T13:02:41 EET" name="uiTestTeardown" finished-at="2026-12-11T13:02:41 EET" duration-ms="10" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.ReceivedJournalAppearanceUiTest@698e1bf5]" started-at="2026-12-11T13:02:41 EET" name="testTeardown" finished-at="2026-12-11T13:02:41 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.ReceivedJournalAppearanceUiTest@698e1bf5]" started-at="2026-12-11T13:02:41 EET" name="testSetup" finished-at="2026-12-11T13:02:41 EET" duration-ms="120" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="keeperNumberIsNotRepeated()[pri:0, instance:com.erp.tests.ui.ReceivedJournalAppearanceUiTest@698e1bf5]" started-at="2026-12-11T13:02:41 EET" name="keeperNumberIsNotRepeated" finished-at="2026-12-11T13:03:14 EET" duration-ms="32277" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- keeperNumberIsNotRepeated -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.ReceivedJournalAppearanceUiTest@698e1bf5]" started-at="2026-12-11T13:03:15 EET" name="uiTestTeardown" finished-at="2026-12-11T13:03:15 EET" duration-ms="5" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.ReceivedJournalAppearanceUiTest@698e1bf5]" started-at="2026-12-11T13:03:15 EET" name="testTeardown" finished-at="2026-12-11T13:03:15 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.ReceivedJournalAppearanceUiTest@698e1bf5]" started-at="2026-12-11T13:03:15 EET" name="testSetup" finished-at="2026-12-11T13:03:15 EET" duration-ms="92" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="optionalBadgeIsHiddenAndDocumentsRemainAccessible()[pri:0, instance:com.erp.tests.ui.ReceivedJournalAppearanceUiTest@698e1bf5]" started-at="2026-12-11T13:03:15 EET" name="optionalBadgeIsHiddenAndDocumentsRemainAccessible" finished-at="2026-12-11T13:03:49 EET" duration-ms="33417" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- optionalBadgeIsHiddenAndDocumentsRemainAccessible -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.ReceivedJournalAppearanceUiTest@698e1bf5]" started-at="2026-12-11T13:03:50 EET" name="uiTestTeardown" finished-at="2026-12-11T13:03:50 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.ReceivedJournalAppearanceUiTest@698e1bf5]" started-at="2026-12-11T13:03:50 EET" name="testTeardown" finished-at="2026-12-11T13:03:50 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="cleanupOwnedData()[pri:0, instance:com.erp.tests.ui.ReceivedJournalAppearanceUiTest@698e1bf5]" started-at="2026-12-11T13:03:50 EET" name="cleanupOwnedData" finished-at="2026-12-11T13:04:05 EET" duration-ms="14861" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupOwnedData -->
+        <test-method is-config="true" signature="classTeardown()[pri:0, instance:com.erp.tests.ui.ReceivedJournalAppearanceUiTest@698e1bf5]" started-at="2026-12-11T13:04:05 EET" name="classTeardown" finished-at="2026-12-11T13:04:05 EET" duration-ms="10" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- classTeardown -->
+      </class> <!-- com.erp.tests.ui.ReceivedJournalAppearanceUiTest -->
+    </test> <!-- Relocation UI -->
+  </suite> <!-- Relocation Test Suite -->
+</testng-results>

@@ -1,0 +1,15 @@
+HTTP/1.1 200 OK
+Cache-Control=no-cache, no-store, max-age=0, must-revalidate
+Content-Encoding=gzip
+Content-Type=application/json
+Date=Tue, 24 Nov 2026 09:01:02 GMT
+Expires=0
+Pragma=no-cache
+Strict-Transport-Security=max-age=31536000 ; includeSubDomains
+Vary=origin,access-control-request-method,access-control-request-headers,accept-encoding
+X-Content-Type-Options=nosniff
+X-Frame-Options=DENY
+X-Xss-Protection=0
+Transfer-Encoding=chunked
+
+{"id":7503,"name":"dis-xlsx-main--loc_1795510828373_T3","alias":null,"items":[{"id":17885,"resource":{"active":true,"assetCategory":"REGULAR","category":{"id":1,"name":"Ресурс"},"id":7386,"imagePath":null,"ingredientOfTechMaps":[{"id":3141,"groupId":"7c1b9f5f-a75e-4381-93cc-5bd3239d1408","name":"Disassemble-TM-1795510835951"},{"id":3140,"groupId":"1cd7373a-3921-41d6-80ba-c9419f56a576","name":"Disassemble-TM-1795510831967"}],"name":"dis-xlsx-64e67e42-input-_1795510829236_T3","nonSeries":false,"notes":null,"properties":[],"resourceFaitaAlias":null,"unit":{"id":1,"name":"штуки","shortName":"шт","active":true},"updatedAt":"2026-11-24T09:00:29.429067Z"},"amount":0.00000,"bookedAmount":null,"weight":0,"alertLimit":null,"version":6},{"id":17886,"resource":{"active":true,"assetCategory":"REGULAR","category":{"id":1,"name":"Ресурс"},"id":7387,"imagePath":null,"name":"dis-xlsx-64e67e42-output-_1795510829637_T3","nonSeries":false,"notes":null,"outputOfTechMaps":[{"id":3141,"groupId":"7c1b9f5f-a75e-4381-93cc-5bd3239d1408","name":"Disassemble-TM-1795510835951"},{"id":3140,"groupId":"1cd7373a-3921-41d6-80ba-c9419f56a576","name":"Disassemble-TM-1795510831967"},{"id":3142,"groupId":"22d72341-957d-4eba-86ba-53ea071e91b0","name":"Disassemble-TM-1795510838027"}],"properties":[],"resourceFaitaAlias":null,"unit":{"id":1,"name":"штуки","shortName":"шт","active":true},"updatedAt":"2026-11-24T09:00:29.862257Z"},"amount":0.00000,"bookedAmount":null,"weight":0,"alertLimit":null,"version":6},{"id":17889,"resource":{"active":true,"assetCategory":"REGULAR","category":{"id":1,"name":"Ресурс"},"id":7388,"imagePath":null,"ingredientOfTechMaps":[{"id":3142,"groupId":"22d72341-957d-4eba-86ba-53ea071e91b0","name":"Disassemble-TM-1795510838027"}],"name":"dis-xlsx-64e67e42-control-_1795510830062_T3","nonSeries":false,"notes":null,"properties":[],"resourceFaitaAlias":null,"unit":{"id":1,"name":"штуки","shortName":"шт","active":true},"updatedAt":"2026-11-24T09:00:30.265459Z"},"amount":0.00000,"bookedAmount":null,"weight":0,"alertLimit":null,"version":4}],"parent":{"id":7501,"name":"dis-xlsx-parent--loc_1795510824433_T3"},"kind":"LOCATION","features":["PRODUCE","RELOCATIONS","EQUIPMENT"],"milUnitType":null,"milUnitNumber":null,"milInfo":{"id":7503,"name":"dis-xlsx-main--loc_1795510828373_T3","milUnitType":null,"korpus":null,"bryhada":null,"polk":null,"batalion":null,"rota":null,"vzvod":null,"hrupa":null},"relation":"INTERNAL","active":false,"identifierNumber":null,"accessMode":"FULL_ACCESS","nameForInvoices":null,"updatedAt":"2026-11-24T09:00:59.747087Z","updatedBy":"vector"}

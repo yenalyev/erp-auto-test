@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testng-results ignored="0" total="4" passed="4" failed="0" skipped="0">
+  <reporter-output>
+  </reporter-output>
+  <suite started-at="2026-10-27T14:35:13 EET" name="Unit analytics" finished-at="2026-10-27T14:37:50 EET" duration-ms="157156">
+    <groups>
+      <group name="unit-analytics-ui-regression">
+        <method signature="UnitAnalyticsUiTest.unitAnalyticsTurnoverTabsLoadForPermittedUser()[pri:1, instance:com.erp.tests.ui.UnitAnalyticsUiTest@68ef01a5]" name="unitAnalyticsTurnoverTabsLoadForPermittedUser" class="com.erp.tests.ui.UnitAnalyticsUiTest"/>
+        <method signature="UnitAnalyticsUiTest.monthlyTabAllLocationsScopedToOwnerTree()[pri:2, instance:com.erp.tests.ui.UnitAnalyticsUiTest@68ef01a5]" name="monthlyTabAllLocationsScopedToOwnerTree" class="com.erp.tests.ui.UnitAnalyticsUiTest"/>
+        <method signature="UnitAnalyticsUiTest.byResourceTabAllLocationsScopedToOwnerTree()[pri:3, instance:com.erp.tests.ui.UnitAnalyticsUiTest@68ef01a5]" name="byResourceTabAllLocationsScopedToOwnerTree" class="com.erp.tests.ui.UnitAnalyticsUiTest"/>
+        <method signature="UnitAnalyticsUiTest.stockTabShowsCurrentAmountsForAnyPeriod()[pri:4, instance:com.erp.tests.ui.UnitAnalyticsUiTest@68ef01a5]" name="stockTabShowsCurrentAmountsForAnyPeriod" class="com.erp.tests.ui.UnitAnalyticsUiTest"/>
+      </group> <!-- unit-analytics-ui-regression -->
+    </groups>
+    <test started-at="2026-10-27T14:35:13 EET" name="Unit analytics API and UI" finished-at="2026-10-27T14:37:50 EET" duration-ms="157156">
+      <class name="com.erp.tests.ui.UnitAnalyticsUiTest">
+        <test-method is-config="true" signature="baseTestClassSetup()[pri:0, instance:com.erp.tests.ui.UnitAnalyticsUiTest@68ef01a5]" started-at="2026-10-27T14:35:13 EET" name="baseTestClassSetup" finished-at="2026-10-27T14:35:13 EET" duration-ms="293" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- baseTestClassSetup -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.UnitAnalyticsUiTest@68ef01a5]" started-at="2026-10-27T14:35:13 EET" name="testSetup" finished-at="2026-10-27T14:35:14 EET" duration-ms="256" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="unitAnalyticsTurnoverTabsLoadForPermittedUser()[pri:1, instance:com.erp.tests.ui.UnitAnalyticsUiTest@68ef01a5]" started-at="2026-10-27T14:35:14 EET" name="unitAnalyticsTurnoverTabsLoadForPermittedUser" finished-at="2026-10-27T14:36:18 EET" duration-ms="64527" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- unitAnalyticsTurnoverTabsLoadForPermittedUser -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.UnitAnalyticsUiTest@68ef01a5]" started-at="2026-10-27T14:36:19 EET" name="uiTestTeardown" finished-at="2026-10-27T14:36:19 EET" duration-ms="10" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.UnitAnalyticsUiTest@68ef01a5]" started-at="2026-10-27T14:36:19 EET" name="testTeardown" finished-at="2026-10-27T14:36:19 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.UnitAnalyticsUiTest@68ef01a5]" started-at="2026-10-27T14:36:19 EET" name="testSetup" finished-at="2026-10-27T14:36:19 EET" duration-ms="153" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="monthlyTabAllLocationsScopedToOwnerTree()[pri:2, instance:com.erp.tests.ui.UnitAnalyticsUiTest@68ef01a5]" started-at="2026-10-27T14:36:19 EET" name="monthlyTabAllLocationsScopedToOwnerTree" finished-at="2026-10-27T14:37:05 EET" duration-ms="45880" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- monthlyTabAllLocationsScopedToOwnerTree -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.UnitAnalyticsUiTest@68ef01a5]" started-at="2026-10-27T14:37:05 EET" name="uiTestTeardown" finished-at="2026-10-27T14:37:05 EET" duration-ms="9" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.UnitAnalyticsUiTest@68ef01a5]" started-at="2026-10-27T14:37:05 EET" name="testTeardown" finished-at="2026-10-27T14:37:05 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.UnitAnalyticsUiTest@68ef01a5]" started-at="2026-10-27T14:37:05 EET" name="testSetup" finished-at="2026-10-27T14:37:05 EET" duration-ms="213" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="byResourceTabAllLocationsScopedToOwnerTree()[pri:3, instance:com.erp.tests.ui.UnitAnalyticsUiTest@68ef01a5]" started-at="2026-10-27T14:37:05 EET" name="byResourceTabAllLocationsScopedToOwnerTree" finished-at="2026-10-27T14:37:43 EET" duration-ms="37916" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- byResourceTabAllLocationsScopedToOwnerTree -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.UnitAnalyticsUiTest@68ef01a5]" started-at="2026-10-27T14:37:44 EET" name="uiTestTeardown" finished-at="2026-10-27T14:37:44 EET" duration-ms="10" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.UnitAnalyticsUiTest@68ef01a5]" started-at="2026-10-27T14:37:44 EET" name="testTeardown" finished-at="2026-10-27T14:37:44 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.UnitAnalyticsUiTest@68ef01a5]" started-at="2026-10-27T14:37:44 EET" name="testSetup" finished-at="2026-10-27T14:37:44 EET" duration-ms="177" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="stockTabShowsCurrentAmountsForAnyPeriod()[pri:4, instance:com.erp.tests.ui.UnitAnalyticsUiTest@68ef01a5]" started-at="2026-10-27T14:37:44 EET" name="stockTabShowsCurrentAmountsForAnyPeriod" finished-at="2026-10-27T14:37:47 EET" duration-ms="2832" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- stockTabShowsCurrentAmountsForAnyPeriod -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.UnitAnalyticsUiTest@68ef01a5]" started-at="2026-10-27T14:37:47 EET" name="uiTestTeardown" finished-at="2026-10-27T14:37:47 EET" duration-ms="7" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.UnitAnalyticsUiTest@68ef01a5]" started-at="2026-10-27T14:37:47 EET" name="testTeardown" finished-at="2026-10-27T14:37:47 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="cleanupAnalyticsActor()[pri:0, instance:com.erp.tests.ui.UnitAnalyticsUiTest@68ef01a5]" started-at="2026-10-27T14:37:47 EET" name="cleanupAnalyticsActor" finished-at="2026-10-27T14:37:50 EET" duration-ms="3310" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupAnalyticsActor -->
+        <test-method is-config="true" signature="classTeardown()[pri:0, instance:com.erp.tests.ui.UnitAnalyticsUiTest@68ef01a5]" started-at="2026-10-27T14:37:50 EET" name="classTeardown" finished-at="2026-10-27T14:37:50 EET" duration-ms="9" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- classTeardown -->
+      </class> <!-- com.erp.tests.ui.UnitAnalyticsUiTest -->
+      <class name="com.erp.tests.functional.analytics.UnitAnalyticsCorrectionsApiTest">
+        <test-method is-config="true" signature="globalSetup()[pri:0, instance:com.erp.tests.functional.analytics.UnitAnalyticsCorrectionsApiTest@51da32e5]" started-at="2026-10-27T14:35:07 EET" name="globalSetup" finished-at="2026-10-27T14:35:13 EET" duration-ms="6113" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- globalSetup -->
+        <test-method is-config="true" signature="globalTeardown()[pri:0, instance:com.erp.tests.functional.analytics.UnitAnalyticsCorrectionsApiTest@51da32e5]" started-at="2026-10-27T14:37:50 EET" name="globalTeardown" finished-at="2026-10-27T14:37:51 EET" duration-ms="262" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- globalTeardown -->
+      </class> <!-- com.erp.tests.functional.analytics.UnitAnalyticsCorrectionsApiTest -->
+    </test> <!-- Unit analytics API and UI -->
+  </suite> <!-- Unit analytics -->
+</testng-results>

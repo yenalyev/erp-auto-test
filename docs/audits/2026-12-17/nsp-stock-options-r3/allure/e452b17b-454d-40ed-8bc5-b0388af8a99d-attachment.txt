@@ -1,0 +1,16 @@
+HTTP/1.1 200 OK
+Cache-Control=no-cache, no-store, max-age=0, must-revalidate
+Content-Length=1568
+Content-Type=application/json
+Date=Thu, 17 Dec 2026 09:18:43 GMT
+Expires=0
+Pragma=no-cache
+Strict-Transport-Security=max-age=31536000 ; includeSubDomains
+Vary=Origin
+Vary=Access-Control-Request-Method
+Vary=Access-Control-Request-Headers
+X-Content-Type-Options=nosniff
+X-Frame-Options=DENY
+X-Xss-Protection=0
+
+{"id":18045,"name":"nsp-stock-6a7581a7-main-loc_1797499115460_T3","alias":null,"items":[{"id":23584,"resource":{"accountingReconciliations":null,"active":true,"assetCategory":"REGULAR","category":{"id":1,"name":"Ресурс"},"id":18603,"imagePath":null,"name":"nsp-stock-6a7581a7-positive_1797499116563_T3","nonSeries":false,"notes":null,"properties":[],"resourceFaitaAlias":null,"responsibleUnit":"NONE","unit":{"id":1,"name":"штуки","shortName":"шт","active":true},"updatedAt":"2026-12-17T09:18:36.617027Z"},"amount":3.00000,"bookedAmount":null,"weight":0,"alertLimit":null,"version":1},{"id":23585,"resource":{"accountingReconciliations":null,"active":true,"assetCategory":"REGULAR","category":{"id":1,"name":"Ресурс"},"id":18604,"imagePath":null,"name":"nsp-stock-6a7581a7-fraction_1797499116939_T3","nonSeries":false,"notes":null,"properties":[],"resourceFaitaAlias":null,"responsibleUnit":"NONE","unit":{"id":1,"name":"штуки","shortName":"шт","active":true},"updatedAt":"2026-12-17T09:18:37.040082Z"},"amount":0.25,"bookedAmount":null,"weight":0,"alertLimit":null,"version":1}],"parent":{"id":18044,"name":"nsp-stock-6a7581a7-root-loc_1797499113154_T3"},"kind":"LOCATION","features":["RELOCATIONS","EQUIPMENT","PRODUCE"],"milUnitType":null,"milUnitNumber":null,"milInfo":null,"relation":"INTERNAL","active":true,"identifierNumber":null,"accessMode":"FULL_ACCESS","provider":null,"nameForInvoices":null,"docsTracking":false,"docsTrackingFrom":null,"docsWriteOffUncovered":false,"updatedAt":"2026-12-17T09:18:35.482813Z","updatedBy":"vector"}

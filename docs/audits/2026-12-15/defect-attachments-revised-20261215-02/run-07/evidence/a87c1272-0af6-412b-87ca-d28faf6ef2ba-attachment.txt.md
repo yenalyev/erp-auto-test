@@ -1,0 +1,15 @@
+HTTP/1.1 200 OK
+Cache-Control=no-cache, no-store, max-age=0, must-revalidate
+Content-Encoding=gzip
+Content-Type=application/json
+Date=Tue, 15 Dec 2026 13:03:21 GMT
+Expires=0
+Pragma=no-cache
+Strict-Transport-Security=max-age=31536000 ; includeSubDomains
+Vary=origin,access-control-request-method,access-control-request-headers,accept-encoding
+X-Content-Type-Options=nosniff
+X-Frame-Options=DENY
+X-Xss-Protection=0
+Transfer-Encoding=chunked
+
+{"content":[{"id":842,"date":"2026-12-15","storage":{"id":16725,"name":"def-att-d4a6e40f-loc_1797339768956_T3"},"resource":{"id":18132,"name":"def-att-d4a6e40f_1797339770770_T3"},"resourceNonSeries":false,"description":"def-att-d4a6e40f","amount":1.00000,"type":"STORAGE","relocationId":null,"productionProcessId":null,"sender":null,"isProduced":false,"defectBatches":[{"batchUuid":"9dfd19ed-a8ff-48f6-8b50-cdabec2e6b53","batchNumber":"Партія невідомого походження","isProduced":false,"amount":1.00000}],"writeOffAmount":0,"writeOffs":[],"attachments":[]},{"id":841,"date":"2026-12-15","storage":{"id":16725,"name":"def-att-d4a6e40f-loc_1797339768956_T3"},"resource":{"id":18132,"name":"def-att-d4a6e40f_1797339770770_T3"},"resourceNonSeries":false,"description":"def-att-d4a6e40f","amount":1.00000,"type":"STORAGE","relocationId":null,"productionProcessId":null,"sender":null,"isProduced":false,"defectBatches":[{"batchUuid":"9dfd19ed-a8ff-48f6-8b50-cdabec2e6b53","batchNumber":"Партія невідомого походження","isProduced":false,"amount":1.00000}],"writeOffAmount":0,"writeOffs":[],"attachments":[{"url":"/defects/841/attachments/841-4fdb73a0-5321-4d49-a664-2ece591bbc5f.pdf","name":"акт-0.pdf"},{"url":"/defects/841/attachments/841-b5db83f3-6c17-418e-93f8-b72bf02ee691.pdf","name":"акт-1.pdf"},{"url":"/defects/841/attachments/841-2fffb1c6-3bae-4cb9-91ea-715460c04ca9.pdf","name":"акт-2.pdf"},{"url":"/defects/841/attachments/841-bc9dcfc6-d647-40ce-8d34-8f179d9a40a1.pdf","name":"акт-3.pdf"},{"url":"/defects/841/attachments/841-ee319817-87dd-4d73-8517-784b8a3607fb.pdf","name":"акт-4.pdf"},{"url":"/defects/841/attachments/841-f8f43937-dabe-4b4a-b66e-c86bfb32cd81.pdf","name":"sixth.pdf"}]},{"id":840,"date":"2026-12-15","storage":{"id":16725,"name":"def-att-d4a6e40f-loc_1797339768956_T3"},"resource":{"id":18132,"name":"def-att-d4a6e40f_1797339770770_T3"},"resourceNonSeries":false,"description":null,"amount":1.00000,"type":"STORAGE","relocationId":null,"productionProcessId":null,"sender":null,"isProduced":false,"defectBatches":[{"batchUuid":"9dfd19ed-a8ff-48f6-8b50-cdabec2e6b53","batchNumber":"Партія невідомого походження","isProduced":false,"amount":1.00000}],"writeOffAmount":0,"writeOffs":[],"attachments":[{"url":"/defects/840/attachments/840-40f99d4e-c74a-4a6a-b887-c0fd87cb9ecd.pdf","name":"акт.pdf"},{"url":"/defects/840/attachments/840-8867bacd-535b-429e-bd76-27ae9ddc591f.png","name":"дефект.png"},{"url":"/defects/840/attachments/840-1a6aa345-ccab-4735-b47b-a6452f723f77.jpg","name":"маркування.jpg"},{"url":"/defects/840/attachments/840-d065942f-319f-4435-8eca-5a922dda15c7.xlsx","name":"вимірювання.xlsx"}]}],"page":{"size":500,"number":0,"totalElements":3,"totalPages":1}}

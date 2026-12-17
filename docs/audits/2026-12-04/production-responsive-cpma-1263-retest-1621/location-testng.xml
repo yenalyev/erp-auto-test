@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testng-results ignored="0" total="6" passed="6" failed="0" skipped="0">
+  <reporter-output>
+  </reporter-output>
+  <suite started-at="2026-12-04T16:22:05 EET" name="Surefire suite" finished-at="2026-12-04T16:24:05 EET" duration-ms="119735">
+    <groups>
+    </groups>
+    <test started-at="2026-12-04T16:22:05 EET" name="Surefire test" finished-at="2026-12-04T16:24:05 EET" duration-ms="119735">
+      <class name="com.erp.tests.ui.ProductionLocationColumnUiTest">
+        <test-method is-config="true" signature="globalSetup()[pri:0, instance:com.erp.tests.ui.ProductionLocationColumnUiTest@6c5ddccd]" started-at="2026-12-04T16:21:57 EET" name="globalSetup" finished-at="2026-12-04T16:22:05 EET" duration-ms="8331" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- globalSetup -->
+        <test-method is-config="true" signature="baseTestClassSetup()[pri:0, instance:com.erp.tests.ui.ProductionLocationColumnUiTest@6c5ddccd]" started-at="2026-12-04T16:22:05 EET" name="baseTestClassSetup" finished-at="2026-12-04T16:22:22 EET" duration-ms="17233" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- baseTestClassSetup -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.ProductionLocationColumnUiTest@6c5ddccd]" started-at="2026-12-04T16:22:22 EET" name="testSetup" finished-at="2026-12-04T16:22:23 EET" duration-ms="146" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="locationHeaderAndCellsUseAgreedName()[pri:0, instance:com.erp.tests.ui.ProductionLocationColumnUiTest@6c5ddccd]" started-at="2026-12-04T16:22:23 EET" name="locationHeaderAndCellsUseAgreedName" finished-at="2026-12-04T16:22:29 EET" duration-ms="6758" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- locationHeaderAndCellsUseAgreedName -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.ProductionLocationColumnUiTest@6c5ddccd]" started-at="2026-12-04T16:22:30 EET" name="uiTestTeardown" finished-at="2026-12-04T16:22:30 EET" duration-ms="16" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.ProductionLocationColumnUiTest@6c5ddccd]" started-at="2026-12-04T16:22:30 EET" name="testTeardown" finished-at="2026-12-04T16:22:30 EET" duration-ms="5" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.ProductionLocationColumnUiTest@6c5ddccd]" started-at="2026-12-04T16:22:30 EET" name="testSetup" finished-at="2026-12-04T16:22:30 EET" duration-ms="165" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="locationRemainsVisibleAcrossSidebarScopes()[pri:0, instance:com.erp.tests.ui.ProductionLocationColumnUiTest@6c5ddccd]" started-at="2026-12-04T16:22:30 EET" name="locationRemainsVisibleAcrossSidebarScopes" finished-at="2026-12-04T16:22:54 EET" duration-ms="23640" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- locationRemainsVisibleAcrossSidebarScopes -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.ProductionLocationColumnUiTest@6c5ddccd]" started-at="2026-12-04T16:22:54 EET" name="uiTestTeardown" finished-at="2026-12-04T16:22:54 EET" duration-ms="8" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.ProductionLocationColumnUiTest@6c5ddccd]" started-at="2026-12-04T16:22:54 EET" name="testTeardown" finished-at="2026-12-04T16:22:54 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.ProductionLocationColumnUiTest@6c5ddccd]" started-at="2026-12-04T16:22:54 EET" name="testSetup" finished-at="2026-12-04T16:22:54 EET" duration-ms="110" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="otherColumnTogglePreservesRowsAndLocation()[pri:0, instance:com.erp.tests.ui.ProductionLocationColumnUiTest@6c5ddccd]" started-at="2026-12-04T16:22:54 EET" name="otherColumnTogglePreservesRowsAndLocation" finished-at="2026-12-04T16:22:59 EET" duration-ms="5401" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- otherColumnTogglePreservesRowsAndLocation -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.ProductionLocationColumnUiTest@6c5ddccd]" started-at="2026-12-04T16:23:01 EET" name="uiTestTeardown" finished-at="2026-12-04T16:23:01 EET" duration-ms="5" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.ProductionLocationColumnUiTest@6c5ddccd]" started-at="2026-12-04T16:23:01 EET" name="testTeardown" finished-at="2026-12-04T16:23:01 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.ProductionLocationColumnUiTest@6c5ddccd]" started-at="2026-12-04T16:23:01 EET" name="testSetup" finished-at="2026-12-04T16:23:01 EET" duration-ms="88" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="userCanHideAndRestoreLocation(java.lang.String)[pri:0, instance:com.erp.tests.ui.ProductionLocationColumnUiTest@6c5ddccd]" started-at="2026-12-04T16:23:01 EET" name="userCanHideAndRestoreLocation" data-provider="scopes" finished-at="2026-12-04T16:23:17 EET" duration-ms="16200" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[all]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- userCanHideAndRestoreLocation -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.ProductionLocationColumnUiTest@6c5ddccd]" started-at="2026-12-04T16:23:18 EET" name="uiTestTeardown" finished-at="2026-12-04T16:23:18 EET" duration-ms="9" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.ProductionLocationColumnUiTest@6c5ddccd]" started-at="2026-12-04T16:23:18 EET" name="testTeardown" finished-at="2026-12-04T16:23:18 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.ProductionLocationColumnUiTest@6c5ddccd]" started-at="2026-12-04T16:23:18 EET" name="testSetup" finished-at="2026-12-04T16:23:18 EET" duration-ms="124" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="userCanHideAndRestoreLocation(java.lang.String)[pri:0, instance:com.erp.tests.ui.ProductionLocationColumnUiTest@6c5ddccd]" started-at="2026-12-04T16:23:18 EET" name="userCanHideAndRestoreLocation" data-provider="scopes" finished-at="2026-12-04T16:23:35 EET" duration-ms="17430" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[parent]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- userCanHideAndRestoreLocation -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.ProductionLocationColumnUiTest@6c5ddccd]" started-at="2026-12-04T16:23:36 EET" name="uiTestTeardown" finished-at="2026-12-04T16:23:36 EET" duration-ms="7" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.ProductionLocationColumnUiTest@6c5ddccd]" started-at="2026-12-04T16:23:36 EET" name="testTeardown" finished-at="2026-12-04T16:23:36 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.ProductionLocationColumnUiTest@6c5ddccd]" started-at="2026-12-04T16:23:36 EET" name="testSetup" finished-at="2026-12-04T16:23:36 EET" duration-ms="91" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="userCanHideAndRestoreLocation(java.lang.String)[pri:0, instance:com.erp.tests.ui.ProductionLocationColumnUiTest@6c5ddccd]" started-at="2026-12-04T16:23:36 EET" name="userCanHideAndRestoreLocation" data-provider="scopes" finished-at="2026-12-04T16:23:53 EET" duration-ms="16826" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[child]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- userCanHideAndRestoreLocation -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.ProductionLocationColumnUiTest@6c5ddccd]" started-at="2026-12-04T16:23:53 EET" name="uiTestTeardown" finished-at="2026-12-04T16:23:53 EET" duration-ms="7" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.ProductionLocationColumnUiTest@6c5ddccd]" started-at="2026-12-04T16:23:53 EET" name="testTeardown" finished-at="2026-12-04T16:23:53 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="cleanupColumnData()[pri:0, instance:com.erp.tests.ui.ProductionLocationColumnUiTest@6c5ddccd]" started-at="2026-12-04T16:23:53 EET" name="cleanupColumnData" finished-at="2026-12-04T16:24:05 EET" duration-ms="11752" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupColumnData -->
+        <test-method is-config="true" signature="classTeardown()[pri:0, instance:com.erp.tests.ui.ProductionLocationColumnUiTest@6c5ddccd]" started-at="2026-12-04T16:24:05 EET" name="classTeardown" finished-at="2026-12-04T16:24:05 EET" duration-ms="5" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- classTeardown -->
+        <test-method is-config="true" signature="globalTeardown()[pri:0, instance:com.erp.tests.ui.ProductionLocationColumnUiTest@6c5ddccd]" started-at="2026-12-04T16:24:05 EET" name="globalTeardown" finished-at="2026-12-04T16:24:06 EET" duration-ms="852" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- globalTeardown -->
+      </class> <!-- com.erp.tests.ui.ProductionLocationColumnUiTest -->
+    </test> <!-- Surefire test -->
+  </suite> <!-- Surefire suite -->
+</testng-results>

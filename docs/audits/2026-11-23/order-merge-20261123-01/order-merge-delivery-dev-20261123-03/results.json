@@ -1,0 +1,55 @@
+{
+  "runDirectory": "C:\\Users\\gigam\\IdeaProjects\\erp-auto-test\\target\\order-merge-delivery-dev-20261123-03",
+  "counts": {
+    "PASS": 1
+  },
+  "invocations": [
+    {
+      "className": "com.erp.tests.ui.OrderMergeTest",
+      "method": "deliveryStartedCannotMergeThroughApiOrUi",
+      "status": "PASS",
+      "durationMs": 24383,
+      "executedAt": "2026-11-23T16:46:02 EET",
+      "errorMessage": null,
+      "testCaseId": "TC-ORD-MERGE-UI-008"
+    }
+  ],
+  "configurationFailures": [
+    {
+      "className": "com.erp.tests.ui.OrderMergeTest",
+      "method": "cleanupMergeContext",
+      "status": "FAIL",
+      "durationMs": 19384,
+      "executedAt": "2026-11-23T16:46:32 EET",
+      "errorMessage": "Multiple Failures (2 failures)\n-- failure 1 --\nExpecting value to be true but was false\nat OrderMergeFixture.lambda$cleanup$15(OrderMergeFixture.java:223)\n-- failure 2 --\nExpecting value to be true but was false\nat OrderMergeFixture.lambda$cleanup$15(OrderMergeFixture.java:223)"
+    }
+  ],
+  "cleanup": [
+    {
+      "className": "com.erp.tests.ui.OrderMergeTest",
+      "method": "cleanupMergeOrders",
+      "status": "PASS",
+      "durationMs": 4983,
+      "executedAt": "2026-11-23T16:46:27 EET",
+      "errorMessage": null
+    },
+    {
+      "className": "com.erp.tests.ui.OrderMergeTest",
+      "method": "cleanupMergeContext",
+      "status": "FAIL",
+      "durationMs": 19384,
+      "executedAt": "2026-11-23T16:46:32 EET",
+      "errorMessage": "Multiple Failures (2 failures)\n-- failure 1 --\nExpecting value to be true but was false\nat OrderMergeFixture.lambda$cleanup$15(OrderMergeFixture.java:223)\n-- failure 2 --\nExpecting value to be true but was false\nat OrderMergeFixture.lambda$cleanup$15(OrderMergeFixture.java:223)"
+    }
+  ],
+  "screenshots": [
+    {
+      "name": "TC-ORD-MERGE-UI-008 — delivery started, selection forbidden",
+      "file": "808fbc5b-c6bd-4897-b585-0e7cd2a047d4-attachment.png"
+    },
+    {
+      "name": "TC-ORD-MERGE-UI-008 - final state",
+      "file": "09a044fd-9a22-483d-9cf8-ec8e20853e28-attachment.png"
+    }
+  ]
+}

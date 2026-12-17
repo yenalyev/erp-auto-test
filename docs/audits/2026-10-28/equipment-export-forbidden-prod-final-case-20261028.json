@@ -1,0 +1,56 @@
+{
+  "id": 2257,
+  "testId": "TC-HIST-TABS-UI-027",
+  "title": "Права UI й відмова прямого Excel-запиту забороненої локації",
+  "description": "OperationHistoryTabsAccessUiTest#equipmentExportEnforcesPermissionsAndRequestedLocations; suite=operation-history-equipment-export; docs/REQ-OPER-HIST-TABS.md.\nАвтотест: `OperationHistoryTabsAccessUiTest#equipmentExportEnforcesPermissionsAndRequestedLocations`\n\n1. Під ресурсним читачем перевірити відсутність табу обладнання і 403 прямого equipment export. Під equipment.read без inventory.history.read перевірити відмову відкриття сторінки історії.\n2. Під LOCATION P без ADMIN підтвердити equipment.read на P та його відсутність на A/B/D/C; завантажити позитивний API XLSX P та зіставити з JSON: рівно одна власна операція P.\n3. Надіслати окремі прямі equipment export A/D/C: кожен повинен дати 403. Зберегти фактичні статуси та content type; у разі 200 зберегти файл і розібрані рядки XLSX для перевірки можливого витоку. Assert 403 залишається обов’язковим незалежно від порожнього вмісту.\n4. Повторений parentStorageId=P&parentStorageId=C виконати діагностично: поточний клієнт надсилає лише один параметр, узгодженого формату списку немає.\n\nОчікування: позитивний експорт працює, самі ресурсні права його не дозволяють, UI потребує обох прав, прямі заборонені локації повертають 403. Змішаний payload без специфікації не зараховується як PASS/FAIL AC.",
+  "priority": "HIGH",
+  "severity": "MAJOR",
+  "status": "ACTIVE",
+  "testType": "UI",
+  "preconditions": "ERP dev; Chrome; ADMIN готує лише динамічні локації. Ізольований користувач без ADMIN із LOCATION P; реальні API та UI. Тільки 026 використовує контрольований HTTP503 для UI fault injection.",
+  "testData": "Власна ієрархія P/A/B/D і стороння C; у 028 окрема fixture й переміщення A→C/C→A. Cleanup власних даних із GET readback. Жодних OWNER_1 або фіксованих локацій.",
+  "expectedResult": "позитивний експорт працює, самі ресурсні права його не дозволяють, UI потребує обох прав, прямі заборонені локації повертають 403. Змішаний payload без специфікації не зараховується як PASS/FAIL AC.",
+  "tags": "history,tabs,resources,equipment,automated,dev",
+  "author": "ai-mcp",
+  "jiraIssueKey": null,
+  "dependencies": null,
+  "automation": true,
+  "apiAutomationIds": [],
+  "uiAutomationIds": [
+    "TC-HIST-TABS-UI-027"
+  ],
+  "parameterized": false,
+  "executionStatus": "PASS",
+  "executionStatusSource": "AUTO",
+  "executionStatusAt": "2026-10-28T14:35:56",
+  "executionStatusComment": null,
+  "acceptanceCriterionId": 932,
+  "acId": "AC-16",
+  "featureDbId": 183,
+  "featureId": "REQ-OPER-HIST-TABS",
+  "featureTitle": "Історія операцій — таби «Ресурси», «Обладнання»",
+  "steps": [
+    {
+      "stepOrder": 1,
+      "actionText": "Під ресурсним читачем перевірити відсутність табу обладнання і 403 прямого equipment export. Під equipment.read без inventory.history.read перевірити відмову відкриття сторінки історії.",
+      "expectedText": "позитивний експорт працює, самі ресурсні права його не дозволяють, UI потребує обох прав, прямі заборонені локації повертають 403. Змішаний payload без специфікації не зараховується як PASS/FAIL AC."
+    },
+    {
+      "stepOrder": 2,
+      "actionText": "Під LOCATION P без ADMIN підтвердити equipment.read на P та його відсутність на A/B/D/C; завантажити позитивний API XLSX P та зіставити з JSON: рівно одна власна операція P.",
+      "expectedText": "позитивний експорт працює, самі ресурсні права його не дозволяють, UI потребує обох прав, прямі заборонені локації повертають 403. Змішаний payload без специфікації не зараховується як PASS/FAIL AC."
+    },
+    {
+      "stepOrder": 3,
+      "actionText": "Надіслати окремі прямі equipment export A/D/C: кожен повинен дати 403. Зберегти фактичні статуси та content type; у разі 200 зберегти файл і розібрані рядки XLSX для перевірки можливого витоку. Assert 403 залишається обов’язковим незалежно від порожнього вмісту.",
+      "expectedText": "позитивний експорт працює, самі ресурсні права його не дозволяють, UI потребує обох прав, прямі заборонені локації повертають 403. Змішаний payload без специфікації не зараховується як PASS/FAIL AC."
+    },
+    {
+      "stepOrder": 4,
+      "actionText": "Повторений parentStorageId=P&parentStorageId=C виконати діагностично: поточний клієнт надсилає лише один параметр, узгодженого формату списку немає.",
+      "expectedText": "позитивний експорт працює, самі ресурсні права його не дозволяють, UI потребує обох прав, прямі заборонені локації повертають 403. Змішаний payload без специфікації не зараховується як PASS/FAIL AC."
+    }
+  ],
+  "createdAt": "2026-10-28T10:28:20.993004",
+  "updatedAt": "2026-10-28T12:39:39.68005"
+}

@@ -1,0 +1,173 @@
+{
+  "environment": "dev",
+  "latestCounts": {
+    "PASS": 19,
+    "FAIL": 0,
+    "SKIP": 0
+  },
+  "executionCounts": {
+    "PASS": 23,
+    "FAIL": 3,
+    "SKIP": 0
+  },
+  "runs": [
+    {
+      "run": "order-merge-dev-20261126-01",
+      "counts": {
+        "PASS": 17,
+        "FAIL": 2
+      },
+      "configurationFailures": 1,
+      "allureScreenshots": 32
+    },
+    {
+      "run": "order-merge-dev-20261126-02",
+      "counts": {
+        "PASS": 1,
+        "FAIL": 1
+      },
+      "configurationFailures": 1,
+      "allureScreenshots": 4
+    },
+    {
+      "run": "order-merge-dev-20261126-03",
+      "counts": {
+        "PASS": 1
+      },
+      "configurationFailures": 0,
+      "allureScreenshots": 1
+    },
+    {
+      "run": "order-merge-dev-20261126-04",
+      "counts": {
+        "PASS": 1
+      },
+      "configurationFailures": 0,
+      "allureScreenshots": 2
+    },
+    {
+      "run": "order-merge-dev-20261126-05",
+      "counts": {
+        "PASS": 3
+      },
+      "configurationFailures": 0,
+      "allureScreenshots": 6
+    }
+  ],
+  "cases": {
+    "TC-ORD-MERGE-API-001": {
+      "run": "order-merge-dev-20261126-01",
+      "method": "adminMergesQuantitiesAndCommentsAndRejectsReplay",
+      "status": "PASS",
+      "evidence": "order-merge-dev-20261126-01/results.json"
+    },
+    "TC-ORD-MERGE-API-002": {
+      "run": "order-merge-dev-20261126-01",
+      "method": "handlerLocationHeadCanMerge",
+      "status": "PASS",
+      "evidence": "order-merge-dev-20261126-01/results.json"
+    },
+    "TC-ORD-MERGE-API-003": {
+      "run": "order-merge-dev-20261126-01",
+      "method": "differentRequestersAreRejectedAtomically",
+      "status": "PASS",
+      "evidence": "order-merge-dev-20261126-01/results.json"
+    },
+    "TC-ORD-MERGE-API-004": {
+      "run": "order-merge-dev-20261126-01",
+      "method": "fewerThanTwoDistinctOrdersAreRejected",
+      "status": "PASS",
+      "evidence": "order-merge-dev-20261126-01/results.json"
+    },
+    "TC-ORD-MERGE-API-005": {
+      "run": "order-merge-dev-20261126-01",
+      "method": "readOnlyActorCannotMerge",
+      "status": "PASS",
+      "evidence": "order-merge-dev-20261126-01/results.json"
+    },
+    "TC-ORD-MERGE-API-006": {
+      "run": "order-merge-dev-20261126-03",
+      "method": "concurrentSameSourcesCreateOneMergedOrder",
+      "status": "PASS",
+      "evidence": "order-merge-dev-20261126-03/results.json"
+    },
+    "TC-ORD-MERGE-API-007": {
+      "run": "order-merge-dev-20261126-01",
+      "method": "concurrentDisjointPairsRemainIsolated",
+      "status": "PASS",
+      "evidence": "order-merge-dev-20261126-01/results.json"
+    },
+    "TC-ORD-MERGE-API-008": {
+      "run": "order-merge-dev-20261126-01",
+      "method": "differentDestinationsAreRejectedAtomically",
+      "status": "PASS",
+      "evidence": "order-merge-dev-20261126-01/results.json"
+    },
+    "TC-ORD-MERGE-API-009": {
+      "run": "order-merge-dev-20261126-01",
+      "method": "inProgressOrdersCanBeMerged",
+      "status": "PASS",
+      "evidence": "order-merge-dev-20261126-01/results.json"
+    },
+    "TC-ORD-MERGE-API-010": {
+      "run": "order-merge-dev-20261126-05",
+      "method": "readyOrdersCanBeMerged",
+      "status": "PASS",
+      "evidence": "order-merge-dev-20261126-05/results.json"
+    },
+    "TC-ORD-MERGE-API-011": {
+      "run": "order-merge-dev-20261126-01",
+      "method": "handlerHeadCannotMergeOutsideGrantedLocation",
+      "status": "PASS",
+      "evidence": "order-merge-dev-20261126-01/results.json"
+    },
+    "TC-ORD-MERGE-UI-001": {
+      "run": "order-merge-dev-20261126-01",
+      "method": "selectionThresholdTooltipAndHelp",
+      "status": "PASS",
+      "evidence": "order-merge-dev-20261126-01/results.json"
+    },
+    "TC-ORD-MERGE-UI-002": {
+      "run": "order-merge-dev-20261126-01",
+      "method": "uiMergePersistsCommentsAndQuantities",
+      "status": "PASS",
+      "evidence": "order-merge-dev-20261126-01/results.json"
+    },
+    "TC-ORD-MERGE-UI-003": {
+      "run": "order-merge-dev-20261126-01",
+      "method": "uiDifferentRequestersShowErrorWithoutMutation",
+      "status": "PASS",
+      "evidence": "order-merge-dev-20261126-01/results.json"
+    },
+    "TC-ORD-MERGE-UI-004": {
+      "run": "order-merge-dev-20261126-01",
+      "method": "handlerHeadSeesMergeControls",
+      "status": "PASS",
+      "evidence": "order-merge-dev-20261126-01/results.json"
+    },
+    "TC-ORD-MERGE-UI-005": {
+      "run": "order-merge-dev-20261126-01",
+      "method": "inProgressRowsRemainSelectable",
+      "status": "PASS",
+      "evidence": "order-merge-dev-20261126-01/results.json"
+    },
+    "TC-ORD-MERGE-UI-006": {
+      "run": "order-merge-dev-20261126-05",
+      "method": "readyRowsRemainSelectable",
+      "status": "PASS",
+      "evidence": "order-merge-dev-20261126-05/results.json"
+    },
+    "TC-ORD-MERGE-UI-007": {
+      "run": "order-merge-dev-20261126-04",
+      "method": "helpDoesNotExcludeAuthorizedHandlerHead",
+      "status": "PASS",
+      "evidence": "order-merge-dev-20261126-04/results.json"
+    },
+    "TC-ORD-MERGE-UI-008": {
+      "run": "order-merge-dev-20261126-05",
+      "method": "deliveryStartedCannotMergeThroughApiOrUi",
+      "status": "PASS",
+      "evidence": "order-merge-dev-20261126-05/results.json"
+    }
+  }
+}

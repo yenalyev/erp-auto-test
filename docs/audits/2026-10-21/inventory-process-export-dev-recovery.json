@@ -1,0 +1,20 @@
+{
+  "environment": "dev",
+  "baseUrl": "https://dev.cukerochka.sbs",
+  "status": "SUCCESS",
+  "verifiedAt": "2026-10-21T10:47:56+03:00",
+  "timezone": "Europe/Kyiv",
+  "storageId": 4508,
+  "resourceIds": [5303, 5304, 5305],
+  "ownershipManifest": "inventory-process-export-dev-pending-cleanup.json",
+  "verification": {
+    "exactStorageAndResourceNamesMatch": true,
+    "noForeignResourcesOnStorage": true,
+    "storageItemsEmpty": true,
+    "allResourcesInactive": true,
+    "storageInactive": true,
+    "processExitCode": 0
+  },
+  "log": "target/inventory-process-export-recovery-20261021.log",
+  "logConfirmation": "RECOVERY_SUCCESS storage=4508 resources=[5303, 5304, 5305]"
+}

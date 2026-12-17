@@ -1,0 +1,16 @@
+HTTP/1.1 200 OK
+Cache-Control=no-cache, no-store, max-age=0, must-revalidate
+Content-Length=1562
+Content-Type=application/json
+Date=Thu, 26 Nov 2026 15:16:07 GMT
+Expires=0
+Pragma=no-cache
+Strict-Transport-Security=max-age=31536000 ; includeSubDomains
+Vary=Origin
+Vary=Access-Control-Request-Method
+Vary=Access-Control-Request-Headers
+X-Content-Type-Options=nosniff
+X-Frame-Options=DENY
+X-Xss-Protection=0
+
+{"id":705,"state":"NEW","storage":{"id":12555,"name":"order-merge-077a1624-9a93-4724-91ce-818ee082b929-requester-A--loc_1795706100136_T1"},"gatheringStorage":null,"destination":{"id":12557,"name":"order-merge-077a1624-9a93-4724-91ce-818ee082b929-point1--loc_1795706101084_T1"},"needBy":"2026-12-03","overdue":false,"dueSoon":false,"notTaken":false,"parcel":null,"activeBookings":null,"preparedBookings":null,"hasLinkedProductionOrder":null,"hasOpenRelocationTask":null,"createdBy":"autotest-order-admin-99067386cae8","createdAt":"2026-11-26T15:16:01.352863Z","lines":[{"id":1036,"resource":{"id":14468,"name":"order-merge-077a1624-9a93-4724-91ce-818ee082b929-r2-_1795706103840_T1"},"unit":"шт","quantity":7.50000},{"id":1037,"resource":{"id":14467,"name":"order-merge-077a1624-9a93-4724-91ce-818ee082b929-r1-_1795706103235_T1"},"unit":"шт","quantity":4.00000}],"comments":[{"id":881,"authorName":"Система","text":"Замовлення створено об'єднанням замовлень #701, #702. Виконав: Autotest ORDER_ADMIN","createdAt":"2026-11-26T15:16:01.354426Z","unread":true},{"id":876,"authorName":"Max dfdsfdsfs","text":"order-merge-077a1624-9a93-4724-91ce-818ee082b929 перший\nДоставити обережно <текст>","createdAt":"2026-11-26T15:15:51.499057Z","unread":false},{"id":877,"authorName":"Autotest BUSINESS_UNIT_OWNER","text":"order-merge-077a1624-9a93-4724-91ce-818ee082b929 другий — примітка №2","createdAt":"2026-11-26T15:15:51.923653Z","unread":true}],"unreadCommentsCount":2}

@@ -1,0 +1,16 @@
+HTTP/1.1 200 OK
+Cache-Control=no-cache, no-store, max-age=0, must-revalidate
+Content-Length=662
+Content-Type=application/json
+Date=Tue, 27 Oct 2026 12:17:48 GMT
+Expires=0
+Pragma=no-cache
+Strict-Transport-Security=max-age=31536000 ; includeSubDomains
+Vary=Origin
+Vary=Access-Control-Request-Method
+Vary=Access-Control-Request-Headers
+X-Content-Type-Options=nosniff
+X-Frame-Options=DENY
+X-Xss-Protection=0
+
+{"id":1117,"start":"2026-10-27","end":"2026-10-27","workerQty":2,"product":"NSP-Practical Leather Wallet-45342d","amount":2.00000,"description":"","status":"DONE","storage":{"id":5382,"name":"nsp-hist-comment-main--loc_1793103457284_T1"},"resourceUsageList":[{"id":3390,"resource":{"id":6083,"name":"nsp-hist-comment-0-_1793103459674_T1"},"amount":2.00000,"unit":{"id":1,"name":"штуки","shortName":"шт","active":true},"batchUuid":null,"batchName":null},{"id":3391,"resource":{"id":6084,"name":"nsp-hist-comment-1-_1793103460480_T1"},"amount":3.00000,"unit":{"id":1,"name":"штуки","shortName":"шт","active":true},"batchUuid":null,"batchName":null}]}

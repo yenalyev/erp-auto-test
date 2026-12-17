@@ -1,0 +1,16 @@
+HTTP/1.1 200 OK
+Cache-Control=no-cache, no-store, max-age=0, must-revalidate
+Content-Length=317
+Content-Type=application/json
+Date=Sat, 31 Oct 2026 09:32:34 GMT
+Expires=0
+Pragma=no-cache
+Strict-Transport-Security=max-age=31536000 ; includeSubDomains
+Vary=Origin
+Vary=Access-Control-Request-Method
+Vary=Access-Control-Request-Headers
+X-Content-Type-Options=nosniff
+X-Frame-Options=DENY
+X-Xss-Protection=0
+
+{"id":3666,"storage":{"id":7045,"name":null},"state":"REQUESTED","requestedAt":"2026-10-31T09:32:34.803167470Z","requestedBy":"vector","requestedComment":"automation inventory request","openedAt":null,"closedAt":null,"resolutionComment":null,"resolutionBy":null,"completedBy":null,"completedComment":null,"diff":null}

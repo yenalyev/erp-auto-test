@@ -1,0 +1,62 @@
+{
+  "investigatedOn": "2026-10-19",
+  "environment": "dev",
+  "conclusion": "UI route visibility depends on a readable selector LOCATION even when canonical inventory permissions exist directly on CREW/FLY_POINT.",
+  "sourceRunIds": [
+    137,
+    138
+  ],
+  "results": [
+    {
+      "kind": "FLY_POINT",
+      "targetId": 4429,
+      "workspaceId": 4428,
+      "targetInventoryAdjust": true,
+      "apiReadStatus": 200,
+      "allowedBefore": [],
+      "explicitAllUrl": "https://dev.cukerochka.sbs/analytics/unit-analytics",
+      "cleanBrowserUrl": "https://dev.cukerochka.sbs/analytics/unit-analytics",
+      "directEditorUrlBefore": "https://dev.cukerochka.sbs/analytics/unit-analytics",
+      "addedPermissions": [
+        "location.read",
+        "inventory.read"
+      ],
+      "addedPermissionScope": "LOCATION",
+      "allowedAfter": [
+        4428
+      ],
+      "parentAdjustBefore": false,
+      "parentAdjustAfter": false,
+      "targetAdjustAfter": true,
+      "inventoryUrlAfter": "https://dev.cukerochka.sbs/inventory?storageId=4429",
+      "conductVisibleAfter": true,
+      "editorVisibleAfter": true
+    },
+    {
+      "kind": "CREW",
+      "targetId": 4431,
+      "workspaceId": 4430,
+      "targetInventoryAdjust": true,
+      "apiReadStatus": 200,
+      "allowedBefore": [],
+      "explicitAllUrl": "https://dev.cukerochka.sbs/analytics/unit-analytics",
+      "cleanBrowserUrl": "https://dev.cukerochka.sbs/analytics/unit-analytics",
+      "directEditorUrlBefore": "https://dev.cukerochka.sbs/analytics/unit-analytics",
+      "addedPermissions": [
+        "location.read",
+        "inventory.read"
+      ],
+      "addedPermissionScope": "LOCATION",
+      "allowedAfter": [
+        4430
+      ],
+      "parentAdjustBefore": false,
+      "parentAdjustAfter": false,
+      "targetAdjustAfter": true,
+      "inventoryUrlAfter": "https://dev.cukerochka.sbs/inventory?storageId=4431",
+      "conductVisibleAfter": true,
+      "editorVisibleAfter": true
+    }
+  ],
+  "originalTestDataNote": "001/002 grant both roles only on the leaf CREW/FLY_POINT. No normal LOCATION is readable; this is a distinct edge case from a normal location without sublocations."
+}

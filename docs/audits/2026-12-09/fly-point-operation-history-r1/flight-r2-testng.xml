@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testng-results ignored="0" total="1" passed="1" failed="0" skipped="0">
+  <reporter-output>
+  </reporter-output>
+  <suite started-at="2026-12-09T09:32:52 EET" name="Surefire suite" finished-at="2026-12-09T09:33:29 EET" duration-ms="36868">
+    <groups>
+    </groups>
+    <test started-at="2026-12-09T09:32:52 EET" name="Surefire test" finished-at="2026-12-09T09:33:29 EET" duration-ms="36868">
+      <class name="com.erp.tests.functional.storage.FlyPointOperationHistoryApiTest">
+        <test-method is-config="true" signature="globalSetup()[pri:0, instance:com.erp.tests.functional.storage.FlyPointOperationHistoryApiTest@123d7057]" started-at="2026-12-09T09:32:43 EET" name="globalSetup" finished-at="2026-12-09T09:32:52 EET" duration-ms="8695" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- globalSetup -->
+        <test-method is-config="true" signature="baseTestClassSetup()[pri:0, instance:com.erp.tests.functional.storage.FlyPointOperationHistoryApiTest@123d7057]" started-at="2026-12-09T09:32:52 EET" name="baseTestClassSetup" finished-at="2026-12-09T09:33:06 EET" duration-ms="14119" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- baseTestClassSetup -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.storage.FlyPointOperationHistoryApiTest@123d7057]" started-at="2026-12-09T09:33:06 EET" name="testSetup" finished-at="2026-12-09T09:33:06 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="completedFlightWriteOffAppearsExactlyOnceInPointHistory()[pri:0, instance:com.erp.tests.functional.storage.FlyPointOperationHistoryApiTest@123d7057]" started-at="2026-12-09T09:33:06 EET" name="completedFlightWriteOffAppearsExactlyOnceInPointHistory" finished-at="2026-12-09T09:33:19 EET" duration-ms="12457" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- completedFlightWriteOffAppearsExactlyOnceInPointHistory -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.storage.FlyPointOperationHistoryApiTest@123d7057]" started-at="2026-12-09T09:33:19 EET" name="testTeardown" finished-at="2026-12-09T09:33:19 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="cleanUpHistoryFixtures()[pri:0, instance:com.erp.tests.functional.storage.FlyPointOperationHistoryApiTest@123d7057]" started-at="2026-12-09T09:33:19 EET" name="cleanUpHistoryFixtures" finished-at="2026-12-09T09:33:29 EET" duration-ms="9959" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanUpHistoryFixtures -->
+        <test-method is-config="true" signature="classTeardown()[pri:0, instance:com.erp.tests.functional.storage.FlyPointOperationHistoryApiTest@123d7057]" started-at="2026-12-09T09:33:29 EET" name="classTeardown" finished-at="2026-12-09T09:33:29 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- classTeardown -->
+        <test-method is-config="true" signature="globalTeardown()[pri:0, instance:com.erp.tests.functional.storage.FlyPointOperationHistoryApiTest@123d7057]" started-at="2026-12-09T09:33:29 EET" name="globalTeardown" finished-at="2026-12-09T09:33:29 EET" duration-ms="247" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- globalTeardown -->
+      </class> <!-- com.erp.tests.functional.storage.FlyPointOperationHistoryApiTest -->
+    </test> <!-- Surefire test -->
+  </suite> <!-- Surefire suite -->
+</testng-results>

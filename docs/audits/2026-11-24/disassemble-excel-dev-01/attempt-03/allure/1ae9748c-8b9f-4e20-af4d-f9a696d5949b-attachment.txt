@@ -1,0 +1,15 @@
+HTTP/1.1 200 OK
+Cache-Control=no-cache, no-store, max-age=0, must-revalidate
+Content-Encoding=gzip
+Content-Type=application/json
+Date=Tue, 24 Nov 2026 09:12:26 GMT
+Expires=0
+Pragma=no-cache
+Strict-Transport-Security=max-age=31536000 ; includeSubDomains
+Vary=origin,access-control-request-method,access-control-request-headers,accept-encoding
+X-Content-Type-Options=nosniff
+X-Frame-Options=DENY
+X-Xss-Protection=0
+Transfer-Encoding=chunked
+
+{"content":[{"id":17911,"resource":{"active":true,"assetCategory":"REGULAR","category":{"id":1,"name":"Ресурс"},"id":7402,"imagePath":null,"name":"dis-xlsx-6083c7bf-output-_1795511516119_T3","nonSeries":false,"notes":null,"outputOfTechMaps":[{"id":3156,"groupId":"65cbe546-e58b-43e5-8ccb-1ee563d4ae84","name":"Disassemble-TM-1795511520234"},{"id":3155,"groupId":"48a51bae-6269-4865-9672-43fbc68b89ee","name":"Disassemble-TM-1795511517684"},{"id":3157,"groupId":"bcb0e373-de6e-458f-a91d-ccefef227062","name":"Disassemble-TM-1795511522282"}],"properties":[],"resourceFaitaAlias":null,"unit":{"id":1,"name":"штуки","shortName":"шт","active":true},"updatedAt":"2026-11-24T09:11:56.293567Z"},"amount":0.00000,"bookedAmount":0,"weight":0,"alertLimit":null,"version":6},{"id":17910,"resource":{"active":true,"assetCategory":"REGULAR","category":{"id":1,"name":"Ресурс"},"id":7401,"imagePath":null,"ingredientOfTechMaps":[{"id":3156,"groupId":"65cbe546-e58b-43e5-8ccb-1ee563d4ae84","name":"Disassemble-TM-1795511520234"},{"id":3155,"groupId":"48a51bae-6269-4865-9672-43fbc68b89ee","name":"Disassemble-TM-1795511517684"}],"name":"dis-xlsx-6083c7bf-input-_1795511515771_T3","nonSeries":false,"notes":null,"properties":[],"resourceFaitaAlias":null,"unit":{"id":1,"name":"штуки","shortName":"шт","active":true},"updatedAt":"2026-11-24T09:11:55.913317Z"},"amount":100.00000,"bookedAmount":0,"weight":0,"alertLimit":null,"version":5},{"id":17914,"resource":{"active":true,"assetCategory":"REGULAR","category":{"id":1,"name":"Ресурс"},"id":7403,"imagePath":null,"ingredientOfTechMaps":[{"id":3157,"groupId":"bcb0e373-de6e-458f-a91d-ccefef227062","name":"Disassemble-TM-1795511522282"}],"name":"dis-xlsx-6083c7bf-control-_1795511516487_T3","nonSeries":false,"notes":null,"properties":[],"resourceFaitaAlias":null,"unit":{"id":1,"name":"штуки","shortName":"шт","active":true},"updatedAt":"2026-11-24T09:11:56.635467Z"},"amount":100.00000,"bookedAmount":0,"weight":0,"alertLimit":null,"version":3}],"page":{"size":1000,"number":0,"totalElements":3,"totalPages":1}}

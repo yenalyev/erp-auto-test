@@ -1,0 +1,16 @@
+HTTP/1.1 200 OK
+Cache-Control=no-cache, no-store, max-age=0, must-revalidate
+Content-Length=1639
+Content-Type=application/json
+Date=Thu, 26 Nov 2026 15:02:04 GMT
+Expires=0
+Pragma=no-cache
+Strict-Transport-Security=max-age=31536000 ; includeSubDomains
+Vary=Origin
+Vary=Access-Control-Request-Method
+Vary=Access-Control-Request-Headers
+X-Content-Type-Options=nosniff
+X-Frame-Options=DENY
+X-Xss-Protection=0
+
+{"id":31071,"version":0,"type":"RESOURCE","state":"AUTO_FINISHED","description":"erp-auto-test: seed stock via relocation receive","invoiceNumber":"erp-auto-test-seed","items":[{"resource":{"accountingReconciliations":null,"active":true,"assetCategory":"REGULAR","category":null,"id":14098,"imagePath":null,"name":null,"nonSeries":false,"notes":null,"properties":null,"resourceFaitaAlias":null,"unit":null,"updatedAt":null},"amount":30.0,"batches":[{"id":56207,"amount":30.0,"batchUuid":"e317e5ba-73d0-4726-b205-24db25f53e39","batchNumber":"rel-batch-d507b0e7-8a44-4724-a551-7e5331ce95df","isProduced":false,"paidAmount":null,"accResourceId":null}]}],"equipmentItems":[],"sender":{"id":12427,"name":"autotest-supplier-loc_1795705323165_T1","kind":"LOCATION","features":["RELOCATIONS","EQUIPMENT"],"parentId":null},"recipient":{"id":12426,"name":"order-merge-e4c0800d-5d21-43b6-98a1-110c7a6ac0b1-gathering-H--loc_1795705321712_T1","kind":"LOCATION","features":["ORDERS","RELOCATIONS","EQUIPMENT","ORDER_HUB"],"parentId":12425},"orderId":null,"parcelId":null,"relocationTaskId":null,"relocationTaskOrderId":null,"locationRequestId":null,"locationRequestShort":null,"reconciliation":{"status":"NOT_RECONCILED","notReconciled":1,"total":1},"date":"2026-11-26","receivedAt":"2026-11-26T15:02:04.879950503Z","canGenerateInvoice":false,"hasExternalInvoicePhoto":false,"isPaidByCash":null,"paidAmount":null,"sendingPersonName":null,"sendingPersonRank":null,"receivingPersonName":null,"receivingPersonRank":null,"sendName":null,"receiveName":null,"files":[],"createdAt":"2026-11-26T15:02:04.880177674Z","updatedAt":"2026-11-26T15:02:04.880177674Z"}

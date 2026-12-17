@@ -1,0 +1,5 @@
+# SUPPLIER_INVOICE_GET
+
+```
+{"id":234,"supplier":{"id":17374,"name":"invoice-import-control-loc_1797417986154_T3"},"number":"IP7375f7fd2cf4-manual-no-price","documentDate":"2026-12-16","status":"DRAFT","comment":null,"services":[{"id":17375,"name":"IP7375f7fd2cf4-service-loc_1797417991435_T3"},{"id":15066,"name":"Бьюті служба"}],"lines":[{"id":276,"position":0,"kind":"UNKNOWN","resourceId":null,"equipmentModelId":null,"itemName":"IP7375f7fd2cf4 документарна назва","unit":"шт.","accResourceId":"IP7375f7fd2cf4 документарна назва","amount":1.00000,"unitPrice":null,"nomenclatureCode":null,"documentUnit":null,"grade":null,"sum":99.99,"manualSum":99.99,"matched":0,"matches":[],"units":[]}],"files":[],"declared":1.00000,"matched":0,"unit":"шт.","awaitingGoods":false,"closedAt":null,"closedBy":null,"cancelledAt":null,"cancelledBy":null,"createdAt":"2026-12-16T10:46:35.388691Z","createdBy":"vector","version":1,"operations":["EDIT","IDENTIFY","DELETE","ENTER","MATCH","CANCEL"],"closeBlockedBy":"FORBIDDEN","reopened":false,"sourceReceipt":null,"review":{"ready":false,"attention":[],"incompleteKits":[]}}
+```

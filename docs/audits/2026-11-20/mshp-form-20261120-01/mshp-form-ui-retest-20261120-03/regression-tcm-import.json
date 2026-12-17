@@ -1,0 +1,23 @@
+{
+  "projectId": 1,
+  "remoteRunId": "mshp-form-ui-retest-20261120-03-regression",
+  "environment": "dev",
+  "suite": "low-value-write-off-form",
+  "runName": "МШП — зміни форми — regression",
+  "results": [
+    {
+      "testCaseId": "TC-MSHP-UI-005",
+      "status": "PASS",
+      "durationMs": 5980,
+      "executedAt": "2026-11-20T17:00:39",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-MSHP-UI-007",
+      "status": "PASS",
+      "durationMs": 10001,
+      "executedAt": "2026-11-20T17:00:29",
+      "errorMessage": null
+    }
+  ]
+}

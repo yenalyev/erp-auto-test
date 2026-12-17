@@ -1,0 +1,150 @@
+{
+  "result": "SUCCESS",
+  "baseUrl": "http://localhost:18100",
+  "importResponse": {
+    "runId": 213,
+    "matched": 11,
+    "created": 11,
+    "updated": 0,
+    "skippedManual": 0,
+    "skippedOutOfScope": 0,
+    "unmatched": [],
+    "outOfScope": []
+  },
+  "run": {
+    "id": 213,
+    "name": "AUTO Видимість передач між точками вильоту — dev — 21.10.2026",
+    "status": "COMPLETED",
+    "environment": "dev",
+    "version": null,
+    "assignee": "autotest",
+    "testPlanId": 41,
+    "testPlanName": "AUTO TP REQ-FPV",
+    "startedAt": "2026-10-21T14:46:19.382134",
+    "completedAt": "2026-10-21T14:46:20.084963",
+    "createdAt": "2026-10-21T14:46:19.382513",
+    "items": [
+      {
+        "id": 20912,
+        "testId": "TC-FPV-001",
+        "title": "Автор у складі A",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-FPV-001",
+        "executedAt": "2026-10-21T17:43:49"
+      },
+      {
+        "id": 20913,
+        "testId": "TC-FPV-002",
+        "title": "Інший користувач складу A",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-FPV-002",
+        "executedAt": "2026-10-21T17:43:36"
+      },
+      {
+        "id": 20914,
+        "testId": "TC-FPV-003",
+        "title": "Батьківський батальйон",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-FPV-003",
+        "executedAt": "2026-10-21T17:44:14"
+      },
+      {
+        "id": 20915,
+        "testId": "TC-FPV-004",
+        "title": "Той самий автор у складі B",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-FPV-004",
+        "executedAt": "2026-10-21T17:44:49"
+      },
+      {
+        "id": 20916,
+        "testId": "TC-FPV-005",
+        "title": "Сусідній склад зі спільними точками",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-FPV-005",
+        "executedAt": "2026-10-21T17:44:56"
+      },
+      {
+        "id": 20917,
+        "testId": "TC-FPV-006",
+        "title": "Сторонній батальйон",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-FPV-006",
+        "executedAt": "2026-10-21T17:45:12"
+      },
+      {
+        "id": 20918,
+        "testId": "TC-FPV-007",
+        "title": "Завершена передача для колеги складу",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-FPV-007",
+        "executedAt": "2026-10-21T17:44:08"
+      },
+      {
+        "id": 20919,
+        "testId": "TC-FPV-008",
+        "title": "Завершені передачі для батальйону",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-FPV-008",
+        "executedAt": "2026-10-21T17:44:24"
+      },
+      {
+        "id": 20920,
+        "testId": "TC-FPV-009",
+        "title": "Ізоляція завершеної історії",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-FPV-009",
+        "executedAt": "2026-10-21T17:43:57"
+      },
+      {
+        "id": 20921,
+        "testId": "TC-FPV-010",
+        "title": "Перемикання складів та перезавантаження",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-FPV-010",
+        "executedAt": "2026-10-21T17:44:29"
+      },
+      {
+        "id": 20922,
+        "testId": "TC-FPV-011",
+        "title": "Чужа завершена історія",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-FPV-011",
+        "executedAt": "2026-10-21T17:45:03"
+      }
+    ]
+  }
+}

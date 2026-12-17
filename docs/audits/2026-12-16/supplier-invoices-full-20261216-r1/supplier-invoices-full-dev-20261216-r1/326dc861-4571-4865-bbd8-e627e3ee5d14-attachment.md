@@ -1,0 +1,5 @@
+# SUPPLIER_INVOICE_GET
+
+```
+{"id":192,"supplier":{"id":17218,"name":"invoice-import-control-loc_1797417118641_T3"},"number":"IP5b2020bbc5d4-race-b62646e0-14c4-4da7-9a47-a25ed3365dd2","documentDate":"2026-12-16","status":"DRAFT","comment":null,"services":[{"id":17221,"name":"IP5b2020bbc5d4-service-loc_1797417131503_T3"}],"lines":[{"id":225,"position":0,"kind":"EQUIPMENT","resourceId":null,"equipmentModelId":2020,"itemName":"IP5b2020bbc5d4 shared model","unit":"шт.","accResourceId":null,"amount":1.00000,"unitPrice":null,"nomenclatureCode":null,"documentUnit":null,"grade":null,"sum":null,"manualSum":null,"matched":0,"matches":[],"units":[]}],"files":[],"declared":1.00000,"matched":0,"unit":"шт.","awaitingGoods":false,"closedAt":null,"closedBy":null,"cancelledAt":null,"cancelledBy":null,"createdAt":"2026-12-16T10:32:14.713712Z","createdBy":"vector","version":1,"operations":["EDIT","IDENTIFY","DELETE","ENTER","MATCH","CANCEL"],"closeBlockedBy":"FORBIDDEN","reopened":false,"sourceReceipt":null,"review":{"ready":false,"attention":[],"incompleteKits":[]}}
+```

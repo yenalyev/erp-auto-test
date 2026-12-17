@@ -1,0 +1,17 @@
+{
+  "projectId": 1,
+  "remoteRunId": "order-merge-delivery-dev-20261123-03",
+  "environment": "dev",
+  "suite": "order-merge",
+  "runName": "Об’єднання після доставки — assertions PASS, class cleanup FAIL (run03)",
+  "results": [
+    {
+      "testCaseId": "TC-ORD-MERGE-UI-008",
+      "status": "PASS",
+      "durationMs": 24383,
+      "executedAt": "2026-11-23T16:46:02",
+      "errorMessage": "Functional assertions and per-method cleanup PASS. Class cleanup FAIL: another own concurrent run nested its readiness subtree under this run hub. Stable anchor filtering added; recovery after dependent run closes its own children."
+    }
+  ],
+  "buildName": "TestNG: 1 PASS; 1 class cleanup configuration failure; cross-run anchor dependency"
+}

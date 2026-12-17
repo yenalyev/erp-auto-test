@@ -1,0 +1,39 @@
+{
+  "projectId": 1,
+  "featureId": 93,
+  "environment": "dev",
+  "suite": "unit-analytics",
+  "remoteRunId": "unit-analytics-verified-20261027T134149",
+  "runName": "Unit analytics verified — dev — 2026-10-27 13:41:49 Kyiv",
+  "buildName": "Actual TestNG results; configuration failure(s): prepareOwnMovements",
+  "results": [
+    {
+      "testCaseId": "TC-UI-UA-005",
+      "status": "PASS",
+      "durationMs": 30156,
+      "executedAt": "2026-10-27T13:45:01",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-UI-UA-006",
+      "status": "PASS",
+      "durationMs": 33131,
+      "executedAt": "2026-10-27T13:45:32",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-UI-UA-007",
+      "status": "PASS",
+      "durationMs": 13364,
+      "executedAt": "2026-10-27T13:46:06",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-UA-API-001",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "executedAt": "2026-10-27T13:44:59",
+      "errorMessage": "BLOCKED: browser OAuth login не дочекався форми Keycloak (#username); API arrange не виконано. 3 DataProvider виконання SKIP; правильність фільтра не підтверджена. Докази: docs/audits/2026-10-27/unit-analytics-verified-20261027T134149-testng.xml. "
+    }
+  ]
+}

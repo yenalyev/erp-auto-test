@@ -1,0 +1,71 @@
+{
+  "result": {
+    "runId": 216,
+    "matched": 4,
+    "created": 4,
+    "updated": 0,
+    "skippedManual": 0,
+    "skippedOutOfScope": 0,
+    "unmatched": [],
+    "outOfScope": []
+  },
+  "run": {
+    "id": 216,
+    "name": "AUTO Виконання плану по групуючій локації — grouping-plan-execution-dev-20261207-05",
+    "status": "COMPLETED",
+    "environment": "dev",
+    "version": null,
+    "assignee": "autotest",
+    "testPlanId": 52,
+    "testPlanName": "AUTO TP REQ-PLAN-EXECUTION-GROUP",
+    "startedAt": "2026-12-07T15:34:58.136335",
+    "completedAt": "2026-12-07T15:34:58.249831",
+    "createdAt": "2026-12-07T15:34:58.136445",
+    "items": [
+      {
+        "id": 17381,
+        "testId": "TC-PLAN-GROUP-UI-001",
+        "title": "Електроніка: ізольована групуюча локація",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-PLAN-GROUP-UI-001",
+        "executedAt": "2026-12-07T17:33:39"
+      },
+      {
+        "id": 17382,
+        "testId": "TC-PLAN-GROUP-UI-003",
+        "title": "Фактична Електроніка на dev: вибір у сайдбарі",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-PLAN-GROUP-UI-003",
+        "executedAt": "2026-12-07T17:33:22"
+      },
+      {
+        "id": 17383,
+        "testId": "TC-PLAN-GROUP-UI-005",
+        "title": "Перемикання виробничої локації та Електроніки",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-PLAN-GROUP-UI-005",
+        "executedAt": "2026-12-07T17:33:51"
+      },
+      {
+        "id": 17384,
+        "testId": "TC-PLAN-GROUP-UI-006",
+        "title": "Контроль без PRODUCE/PRODUCTION_GROUP приховує вкладку",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-PLAN-GROUP-UI-006",
+        "executedAt": "2026-12-07T17:33:45"
+      }
+    ]
+  }
+}

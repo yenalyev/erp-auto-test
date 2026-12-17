@@ -1,0 +1,50 @@
+{
+  "remoteRunId": "inventory-event-history-20261202-inventory-process-export",
+  "runName": "Історія запиту на інвентаризацію · inventory-process-export · 02.12.2026",
+  "suite": "inventory-process-export",
+  "environment": "dev",
+  "results": [
+    {
+      "testCaseId": "TC-INV-EXPORT-API-001",
+      "status": "PASS",
+      "durationMs": 521,
+      "executedAt": "2026-12-02T17:02:14"
+    },
+    {
+      "testCaseId": "TC-INV-EXPORT-API-002",
+      "status": "PASS",
+      "durationMs": 2172,
+      "executedAt": "2026-12-02T17:02:11"
+    },
+    {
+      "testCaseId": "TC-INV-EXPORT-API-003",
+      "status": "PASS",
+      "durationMs": 1709,
+      "executedAt": "2026-12-02T17:02:15"
+    },
+    {
+      "testCaseId": "TC-INV-EXPORT-API-004",
+      "status": "PASS",
+      "durationMs": 1580,
+      "executedAt": "2026-12-02T17:02:20"
+    },
+    {
+      "testCaseId": "TC-INV-EXPORT-API-005",
+      "status": "PASS",
+      "durationMs": 1450,
+      "executedAt": "2026-12-02T17:02:17"
+    },
+    {
+      "testCaseId": "TC-INV-EXPORT-UI-001",
+      "status": "PASS",
+      "durationMs": 12027,
+      "executedAt": "2026-12-02T17:02:57"
+    },
+    {
+      "testCaseId": "TC-INV-EXPORT-UI-002",
+      "status": "PASS",
+      "durationMs": 10201,
+      "executedAt": "2026-12-02T17:03:10"
+    }
+  ]
+}

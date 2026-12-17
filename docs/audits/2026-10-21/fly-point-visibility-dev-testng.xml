@@ -1,0 +1,209 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testng-results ignored="0" total="11" passed="11" failed="0" skipped="0">
+  <reporter-output>
+  </reporter-output>
+  <suite started-at="2026-10-21T17:41:39 EEST" name="Fly point relocation visibility" finished-at="2026-10-21T17:45:54 EEST" duration-ms="254744">
+    <groups>
+    </groups>
+    <test started-at="2026-10-21T17:41:39 EEST" name="Initiating warehouse and ancestors, API and UI" finished-at="2026-10-21T17:45:54 EEST" duration-ms="254744">
+      <class name="com.erp.tests.ui.FlyPointRelocationVisibilityUiTest">
+        <test-method is-config="true" signature="globalSetup()[pri:0, instance:com.erp.tests.ui.FlyPointRelocationVisibilityUiTest@5f61371d]" started-at="2026-10-21T17:41:31 EEST" name="globalSetup" finished-at="2026-10-21T17:41:39 EEST" duration-ms="7939" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- globalSetup -->
+        <test-method is-config="true" signature="baseTestClassSetup()[pri:0, instance:com.erp.tests.ui.FlyPointRelocationVisibilityUiTest@5f61371d]" started-at="2026-10-21T17:41:39 EEST" name="baseTestClassSetup" finished-at="2026-10-21T17:43:36 EEST" duration-ms="116890" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- baseTestClassSetup -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.FlyPointRelocationVisibilityUiTest@5f61371d]" started-at="2026-10-21T17:43:36 EEST" name="testSetup" finished-at="2026-10-21T17:43:36 EEST" duration-ms="149" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="anotherUserOfInitiatingWarehouseSeesTransfer()[pri:0, instance:com.erp.tests.ui.FlyPointRelocationVisibilityUiTest@5f61371d]" started-at="2026-10-21T17:43:36 EEST" name="anotherUserOfInitiatingWarehouseSeesTransfer" finished-at="2026-10-21T17:43:49 EEST" duration-ms="12554" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- anotherUserOfInitiatingWarehouseSeesTransfer -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.FlyPointRelocationVisibilityUiTest@5f61371d]" started-at="2026-10-21T17:43:49 EEST" name="uiTestTeardown" finished-at="2026-10-21T17:43:49 EEST" duration-ms="8" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.FlyPointRelocationVisibilityUiTest@5f61371d]" started-at="2026-10-21T17:43:49 EEST" name="testTeardown" finished-at="2026-10-21T17:43:49 EEST" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.FlyPointRelocationVisibilityUiTest@5f61371d]" started-at="2026-10-21T17:43:49 EEST" name="testSetup" finished-at="2026-10-21T17:43:49 EEST" duration-ms="173" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="creatorSeesOnlyTransfersInitiatedFromWarehouseA()[pri:0, instance:com.erp.tests.ui.FlyPointRelocationVisibilityUiTest@5f61371d]" started-at="2026-10-21T17:43:49 EEST" name="creatorSeesOnlyTransfersInitiatedFromWarehouseA" finished-at="2026-10-21T17:43:57 EEST" duration-ms="7634" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- creatorSeesOnlyTransfersInitiatedFromWarehouseA -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.FlyPointRelocationVisibilityUiTest@5f61371d]" started-at="2026-10-21T17:43:57 EEST" name="uiTestTeardown" finished-at="2026-10-21T17:43:57 EEST" duration-ms="7" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.FlyPointRelocationVisibilityUiTest@5f61371d]" started-at="2026-10-21T17:43:57 EEST" name="testTeardown" finished-at="2026-10-21T17:43:57 EEST" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.FlyPointRelocationVisibilityUiTest@5f61371d]" started-at="2026-10-21T17:43:57 EEST" name="testSetup" finished-at="2026-10-21T17:43:57 EEST" duration-ms="190" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="finishedTransferRemainsIsolatedFromSibling()[pri:0, instance:com.erp.tests.ui.FlyPointRelocationVisibilityUiTest@5f61371d]" started-at="2026-10-21T17:43:57 EEST" name="finishedTransferRemainsIsolatedFromSibling" finished-at="2026-10-21T17:44:08 EEST" duration-ms="10561" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- finishedTransferRemainsIsolatedFromSibling -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.FlyPointRelocationVisibilityUiTest@5f61371d]" started-at="2026-10-21T17:44:08 EEST" name="uiTestTeardown" finished-at="2026-10-21T17:44:08 EEST" duration-ms="16" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.FlyPointRelocationVisibilityUiTest@5f61371d]" started-at="2026-10-21T17:44:08 EEST" name="testTeardown" finished-at="2026-10-21T17:44:08 EEST" duration-ms="7" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.FlyPointRelocationVisibilityUiTest@5f61371d]" started-at="2026-10-21T17:44:08 EEST" name="testSetup" finished-at="2026-10-21T17:44:08 EEST" duration-ms="252" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="finishedTransferRemainsVisibleToWarehousePeer()[pri:0, instance:com.erp.tests.ui.FlyPointRelocationVisibilityUiTest@5f61371d]" started-at="2026-10-21T17:44:08 EEST" name="finishedTransferRemainsVisibleToWarehousePeer" finished-at="2026-10-21T17:44:14 EEST" duration-ms="5894" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- finishedTransferRemainsVisibleToWarehousePeer -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.FlyPointRelocationVisibilityUiTest@5f61371d]" started-at="2026-10-21T17:44:14 EEST" name="uiTestTeardown" finished-at="2026-10-21T17:44:14 EEST" duration-ms="6" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.FlyPointRelocationVisibilityUiTest@5f61371d]" started-at="2026-10-21T17:44:14 EEST" name="testTeardown" finished-at="2026-10-21T17:44:14 EEST" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.FlyPointRelocationVisibilityUiTest@5f61371d]" started-at="2026-10-21T17:44:14 EEST" name="testSetup" finished-at="2026-10-21T17:44:14 EEST" duration-ms="161" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="parentBattalionSeesBothWarehousesTransfersOnce()[pri:0, instance:com.erp.tests.ui.FlyPointRelocationVisibilityUiTest@5f61371d]" started-at="2026-10-21T17:44:14 EEST" name="parentBattalionSeesBothWarehousesTransfersOnce" finished-at="2026-10-21T17:44:23 EEST" duration-ms="9273" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- parentBattalionSeesBothWarehousesTransfersOnce -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.FlyPointRelocationVisibilityUiTest@5f61371d]" started-at="2026-10-21T17:44:24 EEST" name="uiTestTeardown" finished-at="2026-10-21T17:44:24 EEST" duration-ms="8" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.FlyPointRelocationVisibilityUiTest@5f61371d]" started-at="2026-10-21T17:44:24 EEST" name="testTeardown" finished-at="2026-10-21T17:44:24 EEST" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.FlyPointRelocationVisibilityUiTest@5f61371d]" started-at="2026-10-21T17:44:24 EEST" name="testSetup" finished-at="2026-10-21T17:44:24 EEST" duration-ms="148" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="parentSeesFinishedTransfersWithoutDuplicates()[pri:0, instance:com.erp.tests.ui.FlyPointRelocationVisibilityUiTest@5f61371d]" started-at="2026-10-21T17:44:24 EEST" name="parentSeesFinishedTransfersWithoutDuplicates" finished-at="2026-10-21T17:44:29 EEST" duration-ms="5288" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- parentSeesFinishedTransfersWithoutDuplicates -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.FlyPointRelocationVisibilityUiTest@5f61371d]" started-at="2026-10-21T17:44:29 EEST" name="uiTestTeardown" finished-at="2026-10-21T17:44:29 EEST" duration-ms="9" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.FlyPointRelocationVisibilityUiTest@5f61371d]" started-at="2026-10-21T17:44:29 EEST" name="testTeardown" finished-at="2026-10-21T17:44:29 EEST" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.FlyPointRelocationVisibilityUiTest@5f61371d]" started-at="2026-10-21T17:44:29 EEST" name="testSetup" finished-at="2026-10-21T17:44:29 EEST" duration-ms="212" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="reloadAndWorkspaceRoundTripPreserveVisibility()[pri:0, instance:com.erp.tests.ui.FlyPointRelocationVisibilityUiTest@5f61371d]" started-at="2026-10-21T17:44:29 EEST" name="reloadAndWorkspaceRoundTripPreserveVisibility" finished-at="2026-10-21T17:44:49 EEST" duration-ms="19341" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- reloadAndWorkspaceRoundTripPreserveVisibility -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.FlyPointRelocationVisibilityUiTest@5f61371d]" started-at="2026-10-21T17:44:49 EEST" name="uiTestTeardown" finished-at="2026-10-21T17:44:49 EEST" duration-ms="6" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.FlyPointRelocationVisibilityUiTest@5f61371d]" started-at="2026-10-21T17:44:49 EEST" name="testTeardown" finished-at="2026-10-21T17:44:49 EEST" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.FlyPointRelocationVisibilityUiTest@5f61371d]" started-at="2026-10-21T17:44:49 EEST" name="testSetup" finished-at="2026-10-21T17:44:49 EEST" duration-ms="241" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="sameCreatorInSiblingWorkspaceSeesOnlySiblingTransfers()[pri:0, instance:com.erp.tests.ui.FlyPointRelocationVisibilityUiTest@5f61371d]" started-at="2026-10-21T17:44:49 EEST" name="sameCreatorInSiblingWorkspaceSeesOnlySiblingTransfers" finished-at="2026-10-21T17:44:56 EEST" duration-ms="6572" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- sameCreatorInSiblingWorkspaceSeesOnlySiblingTransfers -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.FlyPointRelocationVisibilityUiTest@5f61371d]" started-at="2026-10-21T17:44:56 EEST" name="uiTestTeardown" finished-at="2026-10-21T17:44:56 EEST" duration-ms="20" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.FlyPointRelocationVisibilityUiTest@5f61371d]" started-at="2026-10-21T17:44:56 EEST" name="testTeardown" finished-at="2026-10-21T17:44:56 EEST" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.FlyPointRelocationVisibilityUiTest@5f61371d]" started-at="2026-10-21T17:44:56 EEST" name="testSetup" finished-at="2026-10-21T17:44:56 EEST" duration-ms="287" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="siblingUserWithAccessToBothPointsCannotSeeWarehouseATransfer()[pri:0, instance:com.erp.tests.ui.FlyPointRelocationVisibilityUiTest@5f61371d]" started-at="2026-10-21T17:44:56 EEST" name="siblingUserWithAccessToBothPointsCannotSeeWarehouseATransfer" finished-at="2026-10-21T17:45:03 EEST" duration-ms="6679" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- siblingUserWithAccessToBothPointsCannotSeeWarehouseATransfer -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.FlyPointRelocationVisibilityUiTest@5f61371d]" started-at="2026-10-21T17:45:03 EEST" name="uiTestTeardown" finished-at="2026-10-21T17:45:03 EEST" duration-ms="13" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.FlyPointRelocationVisibilityUiTest@5f61371d]" started-at="2026-10-21T17:45:03 EEST" name="testTeardown" finished-at="2026-10-21T17:45:03 EEST" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.FlyPointRelocationVisibilityUiTest@5f61371d]" started-at="2026-10-21T17:45:03 EEST" name="testSetup" finished-at="2026-10-21T17:45:03 EEST" duration-ms="294" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="unrelatedBattalionCannotSeeFinishedTransfers()[pri:0, instance:com.erp.tests.ui.FlyPointRelocationVisibilityUiTest@5f61371d]" started-at="2026-10-21T17:45:03 EEST" name="unrelatedBattalionCannotSeeFinishedTransfers" finished-at="2026-10-21T17:45:12 EEST" duration-ms="8525" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- unrelatedBattalionCannotSeeFinishedTransfers -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.FlyPointRelocationVisibilityUiTest@5f61371d]" started-at="2026-10-21T17:45:12 EEST" name="uiTestTeardown" finished-at="2026-10-21T17:45:12 EEST" duration-ms="6" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.FlyPointRelocationVisibilityUiTest@5f61371d]" started-at="2026-10-21T17:45:12 EEST" name="testTeardown" finished-at="2026-10-21T17:45:12 EEST" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.FlyPointRelocationVisibilityUiTest@5f61371d]" started-at="2026-10-21T17:45:12 EEST" name="testSetup" finished-at="2026-10-21T17:45:12 EEST" duration-ms="126" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="unrelatedBattalionCannotSeeTransfers()[pri:0, instance:com.erp.tests.ui.FlyPointRelocationVisibilityUiTest@5f61371d]" started-at="2026-10-21T17:45:12 EEST" name="unrelatedBattalionCannotSeeTransfers" finished-at="2026-10-21T17:45:16 EEST" duration-ms="4155" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- unrelatedBattalionCannotSeeTransfers -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.FlyPointRelocationVisibilityUiTest@5f61371d]" started-at="2026-10-21T17:45:16 EEST" name="uiTestTeardown" finished-at="2026-10-21T17:45:16 EEST" duration-ms="6" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.FlyPointRelocationVisibilityUiTest@5f61371d]" started-at="2026-10-21T17:45:16 EEST" name="testTeardown" finished-at="2026-10-21T17:45:16 EEST" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="cleanupVisibilityScenario()[pri:0, instance:com.erp.tests.ui.FlyPointRelocationVisibilityUiTest@5f61371d]" started-at="2026-10-21T17:45:16 EEST" name="cleanupVisibilityScenario" finished-at="2026-10-21T17:45:54 EEST" duration-ms="37258" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupVisibilityScenario -->
+        <test-method is-config="true" signature="classTeardown()[pri:0, instance:com.erp.tests.ui.FlyPointRelocationVisibilityUiTest@5f61371d]" started-at="2026-10-21T17:45:54 EEST" name="classTeardown" finished-at="2026-10-21T17:45:54 EEST" duration-ms="7" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- classTeardown -->
+        <test-method is-config="true" signature="globalTeardown()[pri:0, instance:com.erp.tests.ui.FlyPointRelocationVisibilityUiTest@5f61371d]" started-at="2026-10-21T17:45:54 EEST" name="globalTeardown" finished-at="2026-10-21T17:45:54 EEST" duration-ms="213" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- globalTeardown -->
+      </class> <!-- com.erp.tests.ui.FlyPointRelocationVisibilityUiTest -->
+    </test> <!-- Initiating warehouse and ancestors, API and UI -->
+  </suite> <!-- Fly point relocation visibility -->
+</testng-results>

@@ -1,0 +1,149 @@
+{
+  "projectId": 1,
+  "remoteRunId": "entity-change-dev-20261124-04",
+  "environment": "dev",
+  "suite": "entity-change-requests",
+  "runName": "Запити на редагування — entity-change-dev-20261124-04",
+  "results": [
+    {
+      "testCaseId": "TC-ECR-RES-009",
+      "status": "PASS",
+      "durationMs": 4981,
+      "executedAt": "2026-11-24T10:17:24",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-ECR-RES-003",
+      "status": "PASS",
+      "durationMs": 3963,
+      "executedAt": "2026-11-24T10:17:39",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-ECR-RES-006",
+      "status": "PASS",
+      "durationMs": 2847,
+      "executedAt": "2026-11-24T10:17:51",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-ECR-RES-008",
+      "status": "PASS",
+      "durationMs": 3270,
+      "executedAt": "2026-11-24T10:18:01",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-ECR-RES-001",
+      "status": "FAIL",
+      "durationMs": 1520,
+      "executedAt": "2026-11-24T10:18:11",
+      "errorMessage": "[AC-01: новий об’єкт уже існує до рішення; proposal не замінює об’єкт] \nExpecting actual not to be null"
+    },
+    {
+      "testCaseId": "TC-ECR-RES-004",
+      "status": "FAIL",
+      "durationMs": 2000,
+      "executedAt": "2026-11-24T10:18:20",
+      "errorMessage": "[AC-02: чинна версія також недоступна до рішення] \nExpecting\n  [7262L, 7263L]\nnot to contain\n  [7262L]\nbut found\n  [7262L]"
+    },
+    {
+      "testCaseId": "TC-ECR-RES-002",
+      "status": "FAIL",
+      "durationMs": 2120,
+      "executedAt": "2026-11-24T10:18:29",
+      "errorMessage": "[AC-01: перед відмовою був саме новий об’єкт] \nExpecting actual not to be null"
+    },
+    {
+      "testCaseId": "TC-ECR-RES-005",
+      "status": "PASS",
+      "durationMs": 2886,
+      "executedAt": "2026-11-24T10:18:38",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-ECR-RES-007",
+      "status": "PASS",
+      "durationMs": 5951,
+      "executedAt": "2026-11-24T10:18:48",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-ECR-TM-009",
+      "status": "PASS",
+      "durationMs": 3411,
+      "executedAt": "2026-11-24T10:19:03",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-ECR-TM-003",
+      "status": "PASS",
+      "durationMs": 3845,
+      "executedAt": "2026-11-24T10:19:19",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-ECR-TM-006",
+      "status": "PASS",
+      "durationMs": 3303,
+      "executedAt": "2026-11-24T10:19:39",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-ECR-TM-008",
+      "status": "PASS",
+      "durationMs": 4650,
+      "executedAt": "2026-11-24T10:20:05",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-ECR-TM-001",
+      "status": "FAIL",
+      "durationMs": 1680,
+      "executedAt": "2026-11-24T10:20:26",
+      "errorMessage": "[AC-01: новий об’єкт уже існує до рішення; proposal не замінює об’єкт] \nExpecting actual not to be null"
+    },
+    {
+      "testCaseId": "TC-ECR-TM-004",
+      "status": "FAIL",
+      "durationMs": 2161,
+      "executedAt": "2026-11-24T10:20:41",
+      "errorMessage": "[AC-02: чинна версія також недоступна до рішення] \nExpecting\n  [3127L, 3126L]\nnot to contain\n  [3126L]\nbut found\n  [3126L]"
+    },
+    {
+      "testCaseId": "TC-ECR-TM-002",
+      "status": "FAIL",
+      "durationMs": 1982,
+      "executedAt": "2026-11-24T10:20:56",
+      "errorMessage": "[AC-01: перед відмовою був саме новий об’єкт] \nExpecting actual not to be null"
+    },
+    {
+      "testCaseId": "TC-ECR-TM-005",
+      "status": "PASS",
+      "durationMs": 3341,
+      "executedAt": "2026-11-24T10:21:12",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-ECR-TM-007",
+      "status": "PASS",
+      "durationMs": 5927,
+      "executedAt": "2026-11-24T10:21:27",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-ECR-RES-UI-001",
+      "status": "PASS",
+      "durationMs": 21041,
+      "executedAt": "2026-11-24T10:21:47",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-ECR-TM-UI-001",
+      "status": "PASS",
+      "durationMs": 20242,
+      "executedAt": "2026-11-24T10:22:17",
+      "errorMessage": null
+    }
+  ]
+}

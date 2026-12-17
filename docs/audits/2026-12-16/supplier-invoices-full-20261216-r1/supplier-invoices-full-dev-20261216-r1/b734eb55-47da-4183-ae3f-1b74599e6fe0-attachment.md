@@ -1,0 +1,5 @@
+# Create invoice
+
+```
+{"id":214,"supplier":{"id":17298,"name":"invoice-import-control-loc_1797417548698_T3"},"number":"IP7be5e463b82c-model-reuse","documentDate":"2026-12-16","status":"ENTERED","comment":null,"services":[{"id":17299,"name":"IP7be5e463b82c-service-loc_1797417553185_T3"}],"lines":[{"id":251,"position":0,"kind":"EQUIPMENT","resourceId":null,"equipmentModelId":2030,"itemName":"IP7be5e463b82c Прилад Д-120","unit":"шт.","accResourceId":null,"amount":1.0,"unitPrice":null,"nomenclatureCode":null,"documentUnit":null,"grade":null,"sum":null,"manualSum":null,"matched":0,"matches":[],"units":[]}],"files":[{"id":113,"name":"invoice.png","contentType":"image/png","createdAt":"2026-12-16T10:39:15.180246933Z","createdBy":"vector"}],"declared":1.0,"matched":0,"unit":"шт.","awaitingGoods":true,"closedAt":null,"closedBy":null,"cancelledAt":null,"cancelledBy":null,"createdAt":"2026-12-16T10:39:15.097997655Z","createdBy":"vector","version":2,"operations":["EDIT","IDENTIFY","MATCH","CANCEL"],"closeBlockedBy":"NOT_READY","reopened":false,"sourceReceipt":null,"review":{"ready":false,"attention":[{"kind":"AWAITING_GOODS","lineIds":[251]}],"incompleteKits":[]}}
+```

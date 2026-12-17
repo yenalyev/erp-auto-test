@@ -1,0 +1,16 @@
+HTTP/1.1 200 OK
+Cache-Control=no-cache, no-store, max-age=0, must-revalidate
+Content-Length=463
+Content-Type=application/json
+Date=Tue, 27 Oct 2026 11:49:54 GMT
+Expires=0
+Pragma=no-cache
+Strict-Transport-Security=max-age=31536000 ; includeSubDomains
+Vary=Origin
+Vary=Access-Control-Request-Method
+Vary=Access-Control-Request-Headers
+X-Content-Type-Options=nosniff
+X-Frame-Options=DENY
+X-Xss-Protection=0
+
+{"content":[{"resourceId":639,"resourceName":"Невідоме БЧ з ЖБД","resourceCategoryId":6,"resourceCategoryName":"Боєприпас","unit":"штуки","produced":0,"relocated":0,"used":23497,"usedPm":163,"usedSbs":23334,"stockTotal":0,"stockInRoot":0}],"page":{"size":7,"number":0,"totalElements":1,"totalPages":1},"totals":[{"unit":"штуки","produced":0,"relocated":0,"used":23497,"usedPm":163,"usedSbs":23334,"stockTotal":0,"stockInRoot":0}]}

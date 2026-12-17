@@ -1,0 +1,16 @@
+HTTP/1.1 200 OK
+Cache-Control=no-cache, no-store, max-age=0, must-revalidate
+Content-Length=1450
+Content-Type=application/json
+Date=Fri, 20 Nov 2026 14:54:42 GMT
+Expires=0
+Pragma=no-cache
+Strict-Transport-Security=max-age=31536000 ; includeSubDomains
+Vary=Origin
+Vary=Access-Control-Request-Method
+Vary=Access-Control-Request-Headers
+X-Content-Type-Options=nosniff
+X-Frame-Options=DENY
+X-Xss-Protection=0
+
+{"id":27718,"version":0,"type":"RESOURCE","state":"AUTO_FINISHED","description":"erp-auto-test external receive","invoiceNumber":"INV-REL-306af646-0332-4105-83b0-8ba00f48cd4f","items":[{"resource":{"active":true,"assetCategory":"REGULAR","category":null,"id":6960,"imagePath":null,"name":null,"nonSeries":false,"notes":null,"properties":null,"resourceFaitaAlias":null,"unit":null,"updatedAt":null},"amount":20.0,"batches":[{"id":51731,"amount":20.0,"batchUuid":"b6a75a8f-9f56-4f5f-9fc5-2b96e890420d","batchNumber":"mshp-40d8bd09-batch-A","isProduced":false,"paidAmount":null,"accResourceId":null}]}],"equipmentItems":[],"sender":{"id":7080,"name":"mshp-40d8bd09-external-loc_1795186477026_T1","kind":"LOCATION","features":["EQUIPMENT","RELOCATIONS"],"parentId":null},"recipient":{"id":7078,"name":"mshp-40d8bd09-a-loc_1795186476367_T1","kind":"LOCATION","features":["EQUIPMENT","RELOCATIONS"],"parentId":null},"orderId":null,"parcelId":null,"relocationTaskId":null,"relocationTaskOrderId":null,"locationRequestId":null,"locationRequestShort":null,"date":"2026-11-20","receivedAt":"2026-11-20T14:54:42.656612615Z","canGenerateInvoice":false,"hasExternalInvoicePhoto":false,"isPaidByCash":null,"paidAmount":null,"sendingPersonName":null,"sendingPersonRank":null,"receivingPersonName":null,"receivingPersonRank":null,"sendName":null,"receiveName":null,"files":[],"createdAt":"2026-11-20T14:54:42.656812646Z","updatedAt":"2026-11-20T14:54:42.656812646Z"}

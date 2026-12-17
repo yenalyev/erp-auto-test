@@ -1,0 +1,16 @@
+HTTP/1.1 200 OK
+Cache-Control=no-cache, no-store, max-age=0, must-revalidate
+Content-Length=1930
+Content-Type=application/json
+Date=Fri, 20 Nov 2026 15:36:27 GMT
+Expires=0
+Pragma=no-cache
+Strict-Transport-Security=max-age=31536000 ; includeSubDomains
+Vary=Origin
+Vary=Access-Control-Request-Method
+Vary=Access-Control-Request-Headers
+X-Content-Type-Options=nosniff
+X-Frame-Options=DENY
+X-Xss-Protection=0
+
+{"id":230,"description":"gp-selective-14c04801-f8b3-4175-af02-a5b212529d99 ручні правки B","storage":{"id":7133,"name":"gp-selective-14c04801-f8b3-4175-af02-a5b212529d99-B--loc_1795188964325_T1"},"output":[{"resource":{"active":true,"assetCategory":"REGULAR","category":{"id":1,"name":"Ресурс"},"id":7052,"imagePath":null,"name":"gp-selective-14c04801-f8b3-4175-af02-a5b212529d99-T-_1795188966651_T1","nonSeries":false,"notes":null,"outputOfTechMaps":[{"id":3049,"groupId":"54bab6b1-f934-448c-b47e-333ee8d0b75b","name":"gp-selective-14c04801-f8b3-4175-af02-a5b212529d99-map-T-1795188969807"}],"properties":[],"resourceFaitaAlias":null,"unit":{"id":1,"name":"штуки","shortName":"шт","active":true},"updatedAt":"2026-11-20T15:36:06.684470Z"},"amount":99.00000,"totalAmount":null,"weightSpec":null},{"resource":{"active":true,"assetCategory":"REGULAR","category":{"id":1,"name":"Ресурс"},"id":7053,"imagePath":null,"name":"gp-selective-14c04801-f8b3-4175-af02-a5b212529d99-V-_1795188966971_T1","nonSeries":false,"notes":null,"outputOfTechMaps":[{"id":3050,"groupId":"fe28bc81-a542-42be-872d-884cfd902f33","name":"gp-selective-14c04801-f8b3-4175-af02-a5b212529d99-map-V-1795188970471"}],"properties":[],"resourceFaitaAlias":null,"unit":{"id":1,"name":"штуки","shortName":"шт","active":true},"updatedAt":"2026-11-20T15:36:07.009080Z"},"amount":7.00000,"totalAmount":null,"weightSpec":null},{"resource":{"active":true,"assetCategory":"REGULAR","category":{"id":1,"name":"Ресурс"},"id":7054,"imagePath":null,"name":"gp-selective-14c04801-f8b3-4175-af02-a5b212529d99-manual-_1795188967300_T1","nonSeries":false,"notes":null,"properties":[],"resourceFaitaAlias":null,"unit":{"id":1,"name":"штуки","shortName":"шт","active":true},"updatedAt":"2026-11-20T15:36:07.333786Z"},"amount":4.00000,"totalAmount":null,"weightSpec":null}],"month":12,"year":2026,"from":"2026-12-01","to":"2026-12-31"}

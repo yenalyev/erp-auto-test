@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testng-results ignored="0" total="4" passed="4" failed="0" skipped="0">
+  <reporter-output>
+  </reporter-output>
+  <suite started-at="2026-10-28T12:09:01 EET" name="Resource dictionary Excel export" finished-at="2026-10-28T12:09:52 EET" duration-ms="50238">
+    <groups>
+    </groups>
+    <test started-at="2026-10-28T12:09:01 EET" name="ID first column, real resource IDs, legacy metadata and UI download" finished-at="2026-10-28T12:09:52 EET" duration-ms="50238">
+      <class name="com.erp.tests.functional.resource.ResourceExcelExportApiTest">
+        <test-method is-config="true" signature="globalSetup()[pri:0, instance:com.erp.tests.functional.resource.ResourceExcelExportApiTest@e7b265e]" started-at="2026-10-28T12:08:53 EET" name="globalSetup" finished-at="2026-10-28T12:09:01 EET" duration-ms="8052" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- globalSetup -->
+        <test-method is-config="true" signature="baseTestClassSetup()[pri:0, instance:com.erp.tests.functional.resource.ResourceExcelExportApiTest@e7b265e]" started-at="2026-10-28T12:09:01 EET" name="baseTestClassSetup" finished-at="2026-10-28T12:09:01 EET" duration-ms="4" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- baseTestClassSetup -->
+        <test-method is-config="true" signature="setupFunctionalContext()[pri:0, instance:com.erp.tests.functional.resource.ResourceExcelExportApiTest@e7b265e]" started-at="2026-10-28T12:09:01 EET" name="setupFunctionalContext" finished-at="2026-10-28T12:09:01 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- setupFunctionalContext -->
+        <test-method is-config="true" signature="arrangeExportResources()[pri:0, instance:com.erp.tests.functional.resource.ResourceExcelExportApiTest@e7b265e]" started-at="2026-10-28T12:09:01 EET" name="arrangeExportResources" finished-at="2026-10-28T12:09:19 EET" depends-on-methods="com.erp.tests.BaseTest.baseTestClassSetup" duration-ms="17470" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- arrangeExportResources -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.resource.ResourceExcelExportApiTest@e7b265e]" started-at="2026-10-28T12:09:19 EET" name="testSetup" finished-at="2026-10-28T12:09:19 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="anonymousCannotDownloadResourceIds()[pri:0, instance:com.erp.tests.functional.resource.ResourceExcelExportApiTest@e7b265e]" started-at="2026-10-28T12:09:19 EET" name="anonymousCannotDownloadResourceIds" finished-at="2026-10-28T12:09:20 EET" duration-ms="1121" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- anonymousCannotDownloadResourceIds -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.resource.ResourceExcelExportApiTest@e7b265e]" started-at="2026-10-28T12:09:20 EET" name="testTeardown" finished-at="2026-10-28T12:09:20 EET" duration-ms="5" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.resource.ResourceExcelExportApiTest@e7b265e]" started-at="2026-10-28T12:09:20 EET" name="testSetup" finished-at="2026-10-28T12:09:20 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="idIsFirstColumnAndLegacyHeadersArePreserved()[pri:0, instance:com.erp.tests.functional.resource.ResourceExcelExportApiTest@e7b265e]" started-at="2026-10-28T12:09:20 EET" name="idIsFirstColumnAndLegacyHeadersArePreserved" finished-at="2026-10-28T12:09:34 EET" duration-ms="13650" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- idIsFirstColumnAndLegacyHeadersArePreserved -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.resource.ResourceExcelExportApiTest@e7b265e]" started-at="2026-10-28T12:09:34 EET" name="testTeardown" finished-at="2026-10-28T12:09:34 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.resource.ResourceExcelExportApiTest@e7b265e]" started-at="2026-10-28T12:09:34 EET" name="testSetup" finished-at="2026-10-28T12:09:34 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="idsMatchResourcesAndDoNotShiftMetadata()[pri:0, instance:com.erp.tests.functional.resource.ResourceExcelExportApiTest@e7b265e]" started-at="2026-10-28T12:09:34 EET" name="idsMatchResourcesAndDoNotShiftMetadata" finished-at="2026-10-28T12:09:38 EET" duration-ms="4606" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- idsMatchResourcesAndDoNotShiftMetadata -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.resource.ResourceExcelExportApiTest@e7b265e]" started-at="2026-10-28T12:09:38 EET" name="testTeardown" finished-at="2026-10-28T12:09:38 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="cleanupExportResources()[pri:0, instance:com.erp.tests.functional.resource.ResourceExcelExportApiTest@e7b265e]" started-at="2026-10-28T12:09:38 EET" name="cleanupExportResources" finished-at="2026-10-28T12:09:40 EET" duration-ms="1697" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupExportResources -->
+        <test-method is-config="true" signature="classTeardown()[pri:0, instance:com.erp.tests.functional.resource.ResourceExcelExportApiTest@e7b265e]" started-at="2026-10-28T12:09:40 EET" name="classTeardown" finished-at="2026-10-28T12:09:40 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- classTeardown -->
+        <test-method is-config="true" signature="globalTeardown()[pri:0, instance:com.erp.tests.functional.resource.ResourceExcelExportApiTest@e7b265e]" started-at="2026-10-28T12:09:52 EET" name="globalTeardown" finished-at="2026-10-28T12:09:52 EET" duration-ms="281" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- globalTeardown -->
+      </class> <!-- com.erp.tests.functional.resource.ResourceExcelExportApiTest -->
+      <class name="com.erp.tests.ui.ResourceExcelExportUiTest">
+        <test-method is-config="true" signature="baseTestClassSetup()[pri:0, instance:com.erp.tests.ui.ResourceExcelExportUiTest@68ef01a5]" started-at="2026-10-28T12:09:40 EET" name="baseTestClassSetup" finished-at="2026-10-28T12:09:40 EET" duration-ms="18" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- baseTestClassSetup -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.ResourceExcelExportUiTest@68ef01a5]" started-at="2026-10-28T12:09:40 EET" name="testSetup" finished-at="2026-10-28T12:09:40 EET" duration-ms="186" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="resourcesDownloadHasIdAsFirstColumn()[pri:0, instance:com.erp.tests.ui.ResourceExcelExportUiTest@68ef01a5]" started-at="2026-10-28T12:09:40 EET" name="resourcesDownloadHasIdAsFirstColumn" finished-at="2026-10-28T12:09:50 EET" duration-ms="9232" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- resourcesDownloadHasIdAsFirstColumn -->
+        <test-method is-config="true" signature="cleanupExportResources()[pri:0, instance:com.erp.tests.ui.ResourceExcelExportUiTest@68ef01a5]" started-at="2026-10-28T12:09:50 EET" name="cleanupExportResources" finished-at="2026-10-28T12:09:51 EET" duration-ms="1730" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupExportResources -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.ResourceExcelExportUiTest@68ef01a5]" started-at="2026-10-28T12:09:51 EET" name="uiTestTeardown" finished-at="2026-10-28T12:09:51 EET" duration-ms="8" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.ResourceExcelExportUiTest@68ef01a5]" started-at="2026-10-28T12:09:51 EET" name="testTeardown" finished-at="2026-10-28T12:09:52 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="classTeardown()[pri:0, instance:com.erp.tests.ui.ResourceExcelExportUiTest@68ef01a5]" started-at="2026-10-28T12:09:52 EET" name="classTeardown" finished-at="2026-10-28T12:09:52 EET" duration-ms="43" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- classTeardown -->
+      </class> <!-- com.erp.tests.ui.ResourceExcelExportUiTest -->
+    </test> <!-- ID first column, real resource IDs, legacy metadata and UI download -->
+  </suite> <!-- Resource dictionary Excel export -->
+</testng-results>

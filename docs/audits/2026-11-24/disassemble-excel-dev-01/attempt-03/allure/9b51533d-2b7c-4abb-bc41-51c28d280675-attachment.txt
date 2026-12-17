@@ -1,0 +1,16 @@
+HTTP/1.1 200 OK
+Cache-Control=no-cache, no-store, max-age=0, must-revalidate
+Content-Length=1677
+Content-Type=application/json
+Date=Tue, 24 Nov 2026 09:11:35 GMT
+Expires=0
+Pragma=no-cache
+Strict-Transport-Security=max-age=31536000 ; includeSubDomains
+Vary=Origin
+Vary=Access-Control-Request-Method
+Vary=Access-Control-Request-Headers
+X-Content-Type-Options=nosniff
+X-Frame-Options=DENY
+X-Xss-Protection=0
+
+{"content":[{"resource":{"active":true,"assetCategory":"REGULAR","category":{"id":1,"name":"Ресурс"},"id":7400,"imagePath":null,"name":"dis-xlsx-91b5fa85-control-_1795511458195_T3","nonSeries":false,"notes":null,"properties":[],"resourceFaitaAlias":null,"unit":{"id":1,"name":"штуки","shortName":"шт","active":true},"updatedAt":"2026-11-24T09:10:58.356867Z"},"locations":[{"storage":{"id":7519,"name":"dis-xlsx-main--loc_1795511456326_T3"},"storageType":"PRODUCTION","amount":91.00000,"bookedAmount":0,"weight":0,"alertLimit":null}]},{"resource":{"active":true,"assetCategory":"REGULAR","category":{"id":1,"name":"Ресурс"},"id":7398,"imagePath":null,"name":"dis-xlsx-91b5fa85-input-_1795511457326_T3","nonSeries":false,"notes":null,"properties":[],"resourceFaitaAlias":null,"unit":{"id":1,"name":"штуки","shortName":"шт","active":true},"updatedAt":"2026-11-24T09:10:57.530266Z"},"locations":[{"storage":{"id":7519,"name":"dis-xlsx-main--loc_1795511456326_T3"},"storageType":"PRODUCTION","amount":93.50000,"bookedAmount":0,"weight":0,"alertLimit":null}]},{"resource":{"active":true,"assetCategory":"REGULAR","category":{"id":1,"name":"Ресурс"},"id":7399,"imagePath":null,"name":"dis-xlsx-91b5fa85-output-_1795511457756_T3","nonSeries":false,"notes":null,"properties":[],"resourceFaitaAlias":null,"unit":{"id":1,"name":"штуки","shortName":"шт","active":true},"updatedAt":"2026-11-24T09:10:57.943020Z"},"locations":[{"storage":{"id":7519,"name":"dis-xlsx-main--loc_1795511456326_T3"},"storageType":"PRODUCTION","amount":15.50000,"bookedAmount":0,"weight":0,"alertLimit":null}]}],"page":{"size":3,"number":0,"totalElements":3,"totalPages":1}}

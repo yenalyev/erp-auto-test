@@ -1,0 +1,16 @@
+HTTP/1.1 200 OK
+Cache-Control=no-cache, no-store, max-age=0, must-revalidate
+Content-Length=416
+Content-Type=application/json
+Date=Sat, 21 Nov 2026 07:34:25 GMT
+Expires=0
+Pragma=no-cache
+Strict-Transport-Security=max-age=31536000 ; includeSubDomains
+Vary=Origin
+Vary=Access-Control-Request-Method
+Vary=Access-Control-Request-Headers
+X-Content-Type-Options=nosniff
+X-Frame-Options=DENY
+X-Xss-Protection=0
+
+{"id":7181,"name":"order-merge-4ae0c26c-42c7-4ac7-b6b5-ad2823b15a8f-point1--loc_1795246464785_T1","alias":null,"items":[],"parent":{"id":7179,"name":"order-merge-4ae0c26c-42c7-4ac7-b6b5-ad2823b15a8f-handler-A--loc_1795246463995_T1"},"kind":"FLY_POINT","features":[],"milUnitType":null,"milUnitNumber":null,"relation":"INTERNAL","active":true,"identifierNumber":null,"accessMode":"FULL_ACCESS","nameForInvoices":null}

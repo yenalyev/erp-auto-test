@@ -6,9 +6,11 @@
         <listener class-name="com.erp.listeners.RunProgressListener"/>
         <listener class-name="com.erp.listeners.TestCaseIdListener"/>
     </listeners>
-    <test name="Closed inventory comments without hover">
+    <test name="Inventory event history and comments">
         <classes>
             <class name="com.erp.tests.ui.InventoryExpandedCommentsUiTest"/>
+            <class name="com.erp.tests.functional.inventory.InventoryEventApiTest"/>
+            <class name="com.erp.tests.ui.InventoryEventUiTest"/>
         </classes>
     </test>
 </suite>

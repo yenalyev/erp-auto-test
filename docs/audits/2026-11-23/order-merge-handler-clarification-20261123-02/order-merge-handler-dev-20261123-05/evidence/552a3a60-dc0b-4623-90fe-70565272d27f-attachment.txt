@@ -1,0 +1,16 @@
+HTTP/1.1 200 OK
+Cache-Control=no-cache, no-store, max-age=0, must-revalidate
+Content-Length=958
+Content-Type=application/json
+Date=Mon, 23 Nov 2026 15:28:21 GMT
+Expires=0
+Pragma=no-cache
+Strict-Transport-Security=max-age=31536000 ; includeSubDomains
+Vary=Origin
+Vary=Access-Control-Request-Method
+Vary=Access-Control-Request-Headers
+X-Content-Type-Options=nosniff
+X-Frame-Options=DENY
+X-Xss-Protection=0
+
+{"id":7262,"name":"order-merge-603ba23f-9310-4632-aac5-b4132f1b6b39-point1--loc_1795447487476_T1","alias":null,"items":[{"id":17792,"resource":{"active":false,"assetCategory":"REGULAR","category":{"id":1,"name":"Ресурс"},"id":7139,"imagePath":null,"name":"order-merge-603ba23f-9310-4632-aac5-b4132f1b6b39-r1-_1795447489296_T1","nonSeries":false,"notes":null,"properties":[],"resourceFaitaAlias":null,"unit":{"id":1,"name":"штуки","shortName":"шт","active":true},"updatedAt":"2026-11-23T15:28:16.892142Z"},"amount":0.00000,"bookedAmount":null,"weight":0,"alertLimit":null,"version":2}],"parent":{"id":7260,"name":"order-merge-603ba23f-9310-4632-aac5-b4132f1b6b39-requester-A--loc_1795447486421_T1"},"kind":"FLY_POINT","features":[],"milUnitType":null,"milUnitNumber":null,"relation":"INTERNAL","active":false,"identifierNumber":null,"accessMode":"FULL_ACCESS","nameForInvoices":null,"updatedAt":"2026-11-23T15:28:21.142290Z","updatedBy":"vector"}

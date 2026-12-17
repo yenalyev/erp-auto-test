@@ -9,7 +9,7 @@ import lombok.extern.slf4j.Slf4j;
 @Slf4j
 public class SendEquipmentDialog extends BasePage {
 
-    private static final String TITLE = "Передати обладнання";
+    private static final String TITLE = "Передати майно";
     private static final String RECIPIENT_PLACEHOLDER = "Оберіть локацію...";
     private static final String SUBMIT = "Передати";
     private static final String COMBOBOX_ITEM_SELECTOR = "[data-slot='combobox-item']";

@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testng-results ignored="0" total="5" passed="5" failed="0" skipped="0">
+  <reporter-output>
+  </reporter-output>
+  <suite started-at="2026-10-28T16:50:56 EET" name="Global Plan Improvements" finished-at="2026-10-28T16:53:42 EET" duration-ms="165949">
+    <groups>
+    </groups>
+    <test started-at="2026-10-28T16:50:56 EET" name="Product selection API" finished-at="2026-10-28T16:52:49 EET" duration-ms="113548">
+      <class name="com.erp.tests.functional.statistics.PlanProductSelectionApiTest">
+        <test-method is-config="true" signature="baseTestClassSetup()[pri:0, instance:com.erp.tests.functional.statistics.PlanProductSelectionApiTest@2db6d68d]" started-at="2026-10-28T16:50:56 EET" name="baseTestClassSetup" finished-at="2026-10-28T16:50:56 EET" duration-ms="73" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- baseTestClassSetup -->
+        <test-method is-config="true" signature="setupFunctionalContext()[pri:0, instance:com.erp.tests.functional.statistics.PlanProductSelectionApiTest@2db6d68d]" started-at="2026-10-28T16:50:56 EET" name="setupFunctionalContext" finished-at="2026-10-28T16:50:56 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- setupFunctionalContext -->
+        <test-method is-config="true" signature="arrange()[pri:0, instance:com.erp.tests.functional.statistics.PlanProductSelectionApiTest@2db6d68d]" started-at="2026-10-28T16:50:56 EET" name="arrange" finished-at="2026-10-28T16:52:11 EET" depends-on-methods="com.erp.tests.BaseTest.baseTestClassSetup" duration-ms="75002" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- arrange -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.statistics.PlanProductSelectionApiTest@2db6d68d]" started-at="2026-10-28T16:52:11 EET" name="testSetup" finished-at="2026-10-28T16:52:11 EET" duration-ms="83" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="nonProductSelectionIsEmptyAndLocationPermissionIsRequired()[pri:0, instance:com.erp.tests.functional.statistics.PlanProductSelectionApiTest@2db6d68d]" started-at="2026-10-28T16:52:12 EET" name="nonProductSelectionIsEmptyAndLocationPermissionIsRequired" finished-at="2026-10-28T16:52:26 EET" duration-ms="13713" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- nonProductSelectionIsEmptyAndLocationPermissionIsRequired -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.statistics.PlanProductSelectionApiTest@2db6d68d]" started-at="2026-10-28T16:52:26 EET" name="testTeardown" finished-at="2026-10-28T16:52:26 EET" duration-ms="6" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.statistics.PlanProductSelectionApiTest@2db6d68d]" started-at="2026-10-28T16:52:26 EET" name="testSetup" finished-at="2026-10-28T16:52:26 EET" duration-ms="6" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="oneMultipleAndClearedSelectionRecalculateWithoutChangingPlans()[pri:0, instance:com.erp.tests.functional.statistics.PlanProductSelectionApiTest@2db6d68d]" started-at="2026-10-28T16:52:26 EET" name="oneMultipleAndClearedSelectionRecalculateWithoutChangingPlans" finished-at="2026-10-28T16:52:30 EET" duration-ms="3555" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- oneMultipleAndClearedSelectionRecalculateWithoutChangingPlans -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.statistics.PlanProductSelectionApiTest@2db6d68d]" started-at="2026-10-28T16:52:30 EET" name="testTeardown" finished-at="2026-10-28T16:52:30 EET" duration-ms="3" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="cleanup()[pri:0, instance:com.erp.tests.functional.statistics.PlanProductSelectionApiTest@2db6d68d]" started-at="2026-10-28T16:52:30 EET" name="cleanup" finished-at="2026-10-28T16:52:49 EET" duration-ms="19765" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanup -->
+        <test-method is-config="true" signature="classTeardown()[pri:0, instance:com.erp.tests.functional.statistics.PlanProductSelectionApiTest@2db6d68d]" started-at="2026-10-28T16:52:49 EET" name="classTeardown" finished-at="2026-10-28T16:52:49 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- classTeardown -->
+      </class> <!-- com.erp.tests.functional.statistics.PlanProductSelectionApiTest -->
+    </test> <!-- Product selection API -->
+    <test started-at="2026-10-28T16:52:49 EET" name="Global plan improvements UI" finished-at="2026-10-28T16:53:42 EET" duration-ms="52262">
+      <class name="com.erp.tests.ui.GlobalPlanImprovementsUiTest">
+        <test-method is-config="true" signature="globalSetup()[pri:0, instance:com.erp.tests.ui.GlobalPlanImprovementsUiTest@4ea17147]" started-at="2026-10-28T16:50:23 EET" name="globalSetup" finished-at="2026-10-28T16:50:56 EET" duration-ms="32745" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- globalSetup -->
+        <test-method is-config="true" signature="baseTestClassSetup()[pri:0, instance:com.erp.tests.ui.GlobalPlanImprovementsUiTest@4ea17147]" started-at="2026-10-28T16:52:49 EET" name="baseTestClassSetup" finished-at="2026-10-28T16:53:00 EET" duration-ms="10332" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- baseTestClassSetup -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.GlobalPlanImprovementsUiTest@4ea17147]" started-at="2026-10-28T16:53:00 EET" name="testSetup" finished-at="2026-10-28T16:53:00 EET" duration-ms="485" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="futureJanuaryPlanUsesLatestCompletedMonth()[pri:0, instance:com.erp.tests.ui.GlobalPlanImprovementsUiTest@4ea17147]" started-at="2026-10-28T16:53:00 EET" name="futureJanuaryPlanUsesLatestCompletedMonth" finished-at="2026-10-28T16:53:14 EET" duration-ms="13874" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- futureJanuaryPlanUsesLatestCompletedMonth -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.GlobalPlanImprovementsUiTest@4ea17147]" started-at="2026-10-28T16:53:15 EET" name="uiTestTeardown" finished-at="2026-10-28T16:53:15 EET" duration-ms="18" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.GlobalPlanImprovementsUiTest@4ea17147]" started-at="2026-10-28T16:53:15 EET" name="testTeardown" finished-at="2026-10-28T16:53:15 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.GlobalPlanImprovementsUiTest@4ea17147]" started-at="2026-10-28T16:53:15 EET" name="testSetup" finished-at="2026-10-28T16:53:15 EET" duration-ms="607" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="futureOctoberPlanUsesLatestCompletedMonth()[pri:0, instance:com.erp.tests.ui.GlobalPlanImprovementsUiTest@4ea17147]" started-at="2026-10-28T16:53:15 EET" name="futureOctoberPlanUsesLatestCompletedMonth" finished-at="2026-10-28T16:53:21 EET" duration-ms="6102" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- futureOctoberPlanUsesLatestCompletedMonth -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.GlobalPlanImprovementsUiTest@4ea17147]" started-at="2026-10-28T16:53:22 EET" name="uiTestTeardown" finished-at="2026-10-28T16:53:22 EET" duration-ms="14" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.GlobalPlanImprovementsUiTest@4ea17147]" started-at="2026-10-28T16:53:22 EET" name="testTeardown" finished-at="2026-10-28T16:53:22 EET" duration-ms="5" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.GlobalPlanImprovementsUiTest@4ea17147]" started-at="2026-10-28T16:53:22 EET" name="testSetup" finished-at="2026-10-28T16:53:22 EET" duration-ms="295" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="userSelectsOneThenMultipleProductsAndResetsCalculation()[pri:0, instance:com.erp.tests.ui.GlobalPlanImprovementsUiTest@4ea17147]" started-at="2026-10-28T16:53:22 EET" name="userSelectsOneThenMultipleProductsAndResetsCalculation" finished-at="2026-10-28T16:53:30 EET" duration-ms="8203" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- userSelectsOneThenMultipleProductsAndResetsCalculation -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.GlobalPlanImprovementsUiTest@4ea17147]" started-at="2026-10-28T16:53:31 EET" name="uiTestTeardown" finished-at="2026-10-28T16:53:31 EET" duration-ms="12" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.GlobalPlanImprovementsUiTest@4ea17147]" started-at="2026-10-28T16:53:31 EET" name="testTeardown" finished-at="2026-10-28T16:53:31 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="cleanup()[pri:0, instance:com.erp.tests.ui.GlobalPlanImprovementsUiTest@4ea17147]" started-at="2026-10-28T16:53:31 EET" name="cleanup" finished-at="2026-10-28T16:53:42 EET" duration-ms="11132" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanup -->
+        <test-method is-config="true" signature="classTeardown()[pri:0, instance:com.erp.tests.ui.GlobalPlanImprovementsUiTest@4ea17147]" started-at="2026-10-28T16:53:42 EET" name="classTeardown" finished-at="2026-10-28T16:53:42 EET" duration-ms="39" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- classTeardown -->
+        <test-method is-config="true" signature="globalTeardown()[pri:0, instance:com.erp.tests.ui.GlobalPlanImprovementsUiTest@4ea17147]" started-at="2026-10-28T16:53:42 EET" name="globalTeardown" finished-at="2026-10-28T16:53:51 EET" duration-ms="9189" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- globalTeardown -->
+      </class> <!-- com.erp.tests.ui.GlobalPlanImprovementsUiTest -->
+    </test> <!-- Global plan improvements UI -->
+  </suite> <!-- Global Plan Improvements -->
+</testng-results>

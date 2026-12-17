@@ -1,0 +1,16 @@
+HTTP/1.1 200 OK
+Cache-Control=no-cache, no-store, max-age=0, must-revalidate
+Content-Length=610
+Content-Type=application/json
+Date=Fri, 20 Nov 2026 14:57:05 GMT
+Expires=0
+Pragma=no-cache
+Strict-Transport-Security=max-age=31536000 ; includeSubDomains
+Vary=Origin
+Vary=Access-Control-Request-Method
+Vary=Access-Control-Request-Headers
+X-Content-Type-Options=nosniff
+X-Frame-Options=DENY
+X-Xss-Protection=0
+
+{"content":[{"resource":{"active":true,"assetCategory":"LOW_VALUE_ITEM","category":{"id":1,"name":"Ресурс"},"id":6965,"imagePath":null,"name":"mshp-1caa8faa-cloth_1795186595189_T1","nonSeries":false,"notes":null,"properties":[],"resourceFaitaAlias":null,"unit":{"id":1,"name":"штуки","shortName":"шт","active":true},"updatedAt":"2026-11-20T14:56:35.783218Z"},"locations":[{"storage":{"id":7081,"name":"mshp-1caa8faa-a-loc_1795186592883_T1"},"storageType":"PRODUCTION","amount":4.00000,"bookedAmount":0,"weight":0,"alertLimit":null}]}],"page":{"size":1,"number":0,"totalElements":1,"totalPages":1}}

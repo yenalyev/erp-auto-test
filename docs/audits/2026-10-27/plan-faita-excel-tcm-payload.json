@@ -1,0 +1,42 @@
+{
+  "featureId": "REQ-PLAN-ANL-EXCEL",
+  "acKey": "AC-05",
+  "text": "Використано ПМ/СБС та їх сума в кожному фактичному рядку Excel і підсумках за одиницею відповідають незалежному raw FAITA oracle за місяць і квартал; усі ресурси з ненульовими primary-витратами присутні. Два експорти: всі категорії з page=1/size=1 та без вибору. Числові комірки, OTHER excluded, незмінність primary та збіг із попереднім source-набором; ідентичність ресурсів із довідників БД. Стороння складська активність не змінює еталон витрат.",
+  "documentation": "# Excel для плану: первинні витрати FAITA\n\n`REQ-PLAN-ANL-EXCEL`, AC-05; `TC-PLAN-ANL-XLSX-API-005`.\n\nКолонки «Використано ПМ», «Використано СБС» та їх сума на аркуші «Ресурси» й відповідні рядки «Підсумки» мають точно відповідати незалежному перерахунку raw `faita.ammo_agg_v3` та довідників dev. Застосовуються правила [первинного oracle](REQ-PLAN-ANL-FAITA-SOURCE.md): множники, складені боєприпаси, один ініціатор, дата Києва, пріоритет PM, SBS direct child, виключення OTHER. Одиниці не змішуються.\n\nЗа кожен із двох періодів (місяць і три місяці) перевіряються справжні XLSX:\n\n- Повний каталог з усіма categoryIds і page=1/size=1: експорт містить усі сторінки.\n- Прямий export без resourceIds/categoryIds: той самий повний каталог.\n- Обидва аркуші, кожен фактичний рядок із перевіркою ідентичності та кратності, числові usage-комірки включно з нулями/дробами, усі ресурси з ненульовими первинними витратами та підсумки окремо за одиницею.\n\nІдентичність ресурсу (ID, назва, категорія, одиниця) читається безпосередньо з довідників БД у primary snapshots до/після експорту. Кожен фактичний рядок Excel зіставляється з одним невикористаним ID за цими полями й трьома точними raw usage-значеннями; дубль ID не допускається. Ненульові primary-ресурси/одиниці обов’язково присутні. Кожен підсумок дорівнює raw-еталону та сумі usage-комірок ресурсів тієї самої одиниці. OTHER не додається до використання. Немає підміни еталона готовим API чи materialized view; rows API для нового кейсу не викликається.\n\nПісля обох файлів primary snapshot перечитується в READ ONLY / REPEATABLE READ; SHA-256 подій, mapped/grouped сум і одиниць має збігтися. Для повтору саме попереднього набору передається `-Dplan.analytics.faita.referenceEvidence=docs/audits/2026-10-27/plan-analytics-faita-source-dev-20261027-01-results.json`: періоди та source signatures читаються з цього доказу, поточне джерело має точно збігтися з попереднім. Зміна первинного джерела або неправильна usage-комірка спричиняє FAIL.\n\nУ двох перших спробах зайва залежність від повної API-вибірки зупиняла primary-перевірку: змінювалися кількість видимих ресурсів і `stockTotal`, тоді як raw FAITA лишалася незмінною. Ці фактичні FAIL збережено. Новий primary checker перевіряє саме три запитані usage-метрики; наявний `assertMatches` та API-001/002/003 з повною перевіркою семи метрик не змінені. Зміна сторонніх залишків і поява ресурсів із нульовими первинними витратами допустимі для цього джерельного кейсу. Повнота всього каталогу за поточною складською активністю залишається предметом AC-01..04 Excel.\n\nПідтримуваний suite — `plan-analytics-faita-excel`; метод `PlanAnalyticsFaitaSourceApiTest#excelUsageMatchesRawFaita` також доступний у `plan-analytics-faita-source`, `functional`, `regression`, `plan-analytics-usage-split`. Дані ERP лише читаються: без імпорту, refresh, DML та створення локацій. Cleanup даних не потрібен; DB connection та browser contexts закриваються. Повнота зовнішньої upstream FAITA поза межами перевірки.\n\n## Фактична звірка 27.10.2026\n\nФінальний прогін `plan-analytics-faita-excel-dev-20261027-03`: 2 PASS / 0 FAIL / 0 SKIP, чотири XLSX за вересень і липень–вересень. Кожна usage-комірка та підсумок збігаються з primary: 199 761/555 891 подія, 1 956/2 053 рядки у кожному файлі, 18 одиниць. Обидві source signatures незмінні й дорівнюють попередньому аудиту. Framework — 129 PASS. Дві попередні спроби зі зміною API-каталогу/залишків збережені. Production TCM: фінальний прогін 214; local TCM: 274. [Повний звіт і чотири справжні XLSX](audits/2026-10-27/plan-analytics-faita-excel-dev-report.md).",
+  "cases": [
+    {
+      "testId": "TC-PLAN-ANL-XLSX-API-005",
+      "featureId": "REQ-PLAN-ANL-EXCEL",
+      "acKey": "AC-05",
+      "title": "Використано ПМ/СБС в Excel дорівнює первинним подіям FAITA",
+      "description": "PlanAnalyticsFaitaSourceApiTest#excelUsageMatchesRawFaita; місяць і квартал, з вибором і без вибору; незалежний Java oracle. docs/REQ-PLAN-ANL-FAITA-EXCEL.md.",
+      "preconditions": "ERP dev; ADMIN; read-only доступ до imported raw FAITA та довідників; позитивні PM/SBS/OTHER. Для того самого набору — referenceEvidence попереднього source-аудиту. Живі залишки не є еталоном витрат.",
+      "status": "ACTIVE",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "testType": "FUNCTIONAL",
+      "tags": "analytics,plan,excel,faita,primary-source,automated",
+      "expectedResult": "Кожна числова usage-комірка та підсумок за одиницею дорівнює первинному еталону і сумі рядків; OTHER виключено, PM/SBS не переплутані. Усі ресурси з ненульовими raw-витратами присутні; primary signature незмінна та збігається з referenceEvidence. Сторонні залишки можуть змінюватися.",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Перерахувати raw FAITA та довідники в Java, перевірити попередню source signature.",
+          "expectedText": "Той самий набір та період; ненульові PM/SBS/OTHER."
+        },
+        {
+          "stepOrder": 2,
+          "actionText": "Отримати XLSX з усіма categoryIds та page=1/size=1, потім без вибору. Перечитати primary та довідники.",
+          "expectedText": "Два справжні XLSX; primary signature незмінна."
+        },
+        {
+          "stepOrder": 3,
+          "actionText": "Зіставити кожен рядок Excel з ID/назвою/категорією/одиницею БД і raw usage; перевірити числові комірки, усі ненульові primary-ресурси та підсумки за одиницею.",
+          "expectedText": "Точний збіг ПМ/СБС/разом; немає дублів, phantom usage або втрат; сума рядків дорівнює raw totals. Усі сім метрик окремо покривають API-001..003."
+        }
+      ],
+      "apiAutomationIds": [
+        "TC-PLAN-ANL-XLSX-API-005"
+      ]
+    }
+  ]
+}

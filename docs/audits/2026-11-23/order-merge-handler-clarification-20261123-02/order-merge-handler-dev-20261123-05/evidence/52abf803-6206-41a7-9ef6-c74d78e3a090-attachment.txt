@@ -1,0 +1,16 @@
+HTTP/1.1 200 OK
+Cache-Control=no-cache, no-store, max-age=0, must-revalidate
+Content-Length=1184
+Content-Type=application/json
+Date=Mon, 23 Nov 2026 15:27:35 GMT
+Expires=0
+Pragma=no-cache
+Strict-Transport-Security=max-age=31536000 ; includeSubDomains
+Vary=Origin
+Vary=Access-Control-Request-Method
+Vary=Access-Control-Request-Headers
+X-Content-Type-Options=nosniff
+X-Frame-Options=DENY
+X-Xss-Protection=0
+
+{"id":189,"state":"IN_PROGRESS","storage":{"id":7260,"name":"order-merge-603ba23f-9310-4632-aac5-b4132f1b6b39-requester-A--loc_1795447486421_T1"},"gatheringStorage":{"id":7265,"name":"order-merge-603ba23f-9310-4632-aac5-b4132f1b6b39-gathering-H--loc_1795447534321_T1"},"destination":{"id":7262,"name":"order-merge-603ba23f-9310-4632-aac5-b4132f1b6b39-point1--loc_1795447487476_T1"},"needBy":"2026-11-30","overdue":false,"dueSoon":false,"notTaken":false,"parcel":null,"activeBookings":null,"preparedBookings":null,"hasLinkedProductionOrder":null,"hasOpenRelocationTask":null,"createdBy":"vector","createdAt":"2026-11-23T15:27:18.218234Z","lines":[{"id":361,"resource":{"id":7139,"name":"order-merge-603ba23f-9310-4632-aac5-b4132f1b6b39-r1-_1795447489296_T1"},"unit":"шт","quantity":2.75000},{"id":362,"resource":{"id":7140,"name":"order-merge-603ba23f-9310-4632-aac5-b4132f1b6b39-r2-_1795447489713_T1"},"unit":"шт","quantity":4.50000}],"comments":[{"id":294,"authorName":"Autotest BUSINESS_UNIT_OWNER","text":"order-merge-603ba23f-9310-4632-aac5-b4132f1b6b39 другий — примітка №2","createdAt":"2026-11-23T15:27:19.187689Z","unread":true}],"unreadCommentsCount":1}

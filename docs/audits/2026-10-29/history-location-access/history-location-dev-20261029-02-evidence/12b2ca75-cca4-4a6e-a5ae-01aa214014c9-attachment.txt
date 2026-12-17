@@ -1,0 +1,40 @@
+Request method:	POST
+Request URI:	https://dev.cukerochka.sbs/server/api/v1/equipment
+Proxy:			<none>
+Request params:	<none>
+Query params:	<none>
+Form params:	<none>
+Path params:	<none>
+Headers:		Accept=application/json, application/javascript, text/javascript, text/json
+				Content-Type=multipart/form-data
+Cookies: <redacted>
+Multiparts:		------------
+				Content-Disposition: form-data; name = request; filename = file
+				Content-Type: application/json
+
+				{
+    "storageId": 6560,
+    "senderStorageId": 2151,
+    "invoiceNumber": "INV-EQ-431297",
+    "isPaidByCash": false,
+    "paidAmount": null,
+    "items": [
+        {
+            "name": "erp-test-equipment-431297",
+            "inventoryNumber": "INV-ERP-431297",
+            "serialNumber": "SN-ERP-431297",
+            "description": "erp-auto-test equipment",
+            "categoryId": 1,
+            "storageId": null,
+            "senderStorageId": null,
+            "invoiceNumber": null,
+            "isPaidByCash": null,
+            "paidAmount": null,
+            "assigneeId": null,
+            "parameters": {
+                
+            }
+        }
+    ]
+}
+Body:			<none>

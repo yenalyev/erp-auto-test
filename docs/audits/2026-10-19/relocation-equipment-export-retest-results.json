@@ -1,0 +1,1148 @@
+{
+  "environment": "dev",
+  "role": "ADMIN",
+  "date": "2026-10-19",
+  "counts": {
+    "passed": 8
+  },
+  "configurations": [
+    {
+      "className": "com.erp.tests.functional.relocation.RelocationFiltersApiTest",
+      "name": "globalSetup",
+      "status": "PASS",
+      "message": null
+    },
+    {
+      "className": "com.erp.tests.functional.relocation.RelocationFiltersApiTest",
+      "name": "baseTestClassSetup",
+      "status": "PASS",
+      "message": null
+    },
+    {
+      "className": "com.erp.tests.functional.relocation.RelocationFiltersApiTest",
+      "name": "setupFunctionalContext",
+      "status": "PASS",
+      "message": null
+    },
+    {
+      "className": "com.erp.tests.functional.relocation.RelocationFiltersApiTest",
+      "name": "arrange",
+      "status": "PASS",
+      "message": null
+    },
+    {
+      "className": "com.erp.tests.functional.relocation.RelocationFiltersApiTest",
+      "name": "testSetup",
+      "status": "PASS",
+      "message": null
+    },
+    {
+      "className": "com.erp.tests.functional.relocation.RelocationFiltersApiTest",
+      "name": "testTeardown",
+      "status": "PASS",
+      "message": null
+    },
+    {
+      "className": "com.erp.tests.functional.relocation.RelocationFiltersApiTest",
+      "name": "testSetup",
+      "status": "PASS",
+      "message": null
+    },
+    {
+      "className": "com.erp.tests.functional.relocation.RelocationFiltersApiTest",
+      "name": "testTeardown",
+      "status": "PASS",
+      "message": null
+    },
+    {
+      "className": "com.erp.tests.functional.relocation.RelocationFiltersApiTest",
+      "name": "testSetup",
+      "status": "PASS",
+      "message": null
+    },
+    {
+      "className": "com.erp.tests.functional.relocation.RelocationFiltersApiTest",
+      "name": "testTeardown",
+      "status": "PASS",
+      "message": null
+    },
+    {
+      "className": "com.erp.tests.functional.relocation.RelocationFiltersApiTest",
+      "name": "testSetup",
+      "status": "PASS",
+      "message": null
+    },
+    {
+      "className": "com.erp.tests.functional.relocation.RelocationFiltersApiTest",
+      "name": "testTeardown",
+      "status": "PASS",
+      "message": null
+    },
+    {
+      "className": "com.erp.tests.functional.relocation.RelocationFiltersApiTest",
+      "name": "cleanup",
+      "status": "PASS",
+      "message": null
+    },
+    {
+      "className": "com.erp.tests.functional.relocation.RelocationFiltersApiTest",
+      "name": "classTeardown",
+      "status": "PASS",
+      "message": null
+    },
+    {
+      "className": "com.erp.tests.functional.relocation.RelocationFiltersApiTest",
+      "name": "globalTeardown",
+      "status": "PASS",
+      "message": null
+    },
+    {
+      "className": "com.erp.tests.ui.RelocationFiltersUiTest",
+      "name": "baseTestClassSetup",
+      "status": "PASS",
+      "message": null
+    },
+    {
+      "className": "com.erp.tests.ui.RelocationFiltersUiTest",
+      "name": "testSetup",
+      "status": "PASS",
+      "message": null
+    },
+    {
+      "className": "com.erp.tests.ui.RelocationFiltersUiTest",
+      "name": "uiTestTeardown",
+      "status": "PASS",
+      "message": null
+    },
+    {
+      "className": "com.erp.tests.ui.RelocationFiltersUiTest",
+      "name": "testTeardown",
+      "status": "PASS",
+      "message": null
+    },
+    {
+      "className": "com.erp.tests.ui.RelocationFiltersUiTest",
+      "name": "testSetup",
+      "status": "PASS",
+      "message": null
+    },
+    {
+      "className": "com.erp.tests.ui.RelocationFiltersUiTest",
+      "name": "uiTestTeardown",
+      "status": "PASS",
+      "message": null
+    },
+    {
+      "className": "com.erp.tests.ui.RelocationFiltersUiTest",
+      "name": "testTeardown",
+      "status": "PASS",
+      "message": null
+    },
+    {
+      "className": "com.erp.tests.ui.RelocationFiltersUiTest",
+      "name": "testSetup",
+      "status": "PASS",
+      "message": null
+    },
+    {
+      "className": "com.erp.tests.ui.RelocationFiltersUiTest",
+      "name": "uiTestTeardown",
+      "status": "PASS",
+      "message": null
+    },
+    {
+      "className": "com.erp.tests.ui.RelocationFiltersUiTest",
+      "name": "testTeardown",
+      "status": "PASS",
+      "message": null
+    },
+    {
+      "className": "com.erp.tests.ui.RelocationFiltersUiTest",
+      "name": "testSetup",
+      "status": "PASS",
+      "message": null
+    },
+    {
+      "className": "com.erp.tests.ui.RelocationFiltersUiTest",
+      "name": "uiTestTeardown",
+      "status": "PASS",
+      "message": null
+    },
+    {
+      "className": "com.erp.tests.ui.RelocationFiltersUiTest",
+      "name": "testTeardown",
+      "status": "PASS",
+      "message": null
+    },
+    {
+      "className": "com.erp.tests.ui.RelocationFiltersUiTest",
+      "name": "cleanupFilterData",
+      "status": "PASS",
+      "message": null
+    },
+    {
+      "className": "com.erp.tests.ui.RelocationFiltersUiTest",
+      "name": "classTeardown",
+      "status": "PASS",
+      "message": null
+    }
+  ],
+  "executions": [
+    {
+      "layer": "API",
+      "tab": "active",
+      "status": "passed",
+      "method": "equipmentTypeAndModelTrimMixedEquipment",
+      "durationMs": 8709,
+      "message": null,
+      "evidence": [
+        {
+          "name": "Filtered relocation Excel",
+          "file": "docs/audits/2026-10-19/relocation-equipment-export-retest-evidence/api-active-1.xlsx",
+          "rows": [
+            [
+              "ID",
+              "Дата",
+              "Отримано",
+              "Від",
+              "До",
+              "Назва",
+              "Інв. номер",
+              "Статус",
+              "Примітки"
+            ],
+            [
+              "51154.0",
+              "2026-10-19",
+              "rel-filter-403da66d-src--loc_1792408251458_T1",
+              "rel-filter-403da66d-dst--loc_1792408251885_T1",
+              "rel-filter-403da66d-model-A SN-rel-filter-403da66dA1",
+              "rel-filter-403da66dA1",
+              "Скасовано",
+              "rel-filter-403da66d-equipment-1"
+            ],
+            [
+              "51155.0",
+              "2026-10-19",
+              "rel-filter-403da66d-src--loc_1792408251458_T1",
+              "rel-filter-403da66d-dst--loc_1792408251885_T1",
+              "rel-filter-403da66d-model-B SN-rel-filter-403da66dB1",
+              "rel-filter-403da66dB1",
+              "Скасовано",
+              "rel-filter-403da66d-equipment-1"
+            ],
+            [
+              "51152.0",
+              "2026-10-19",
+              "rel-filter-403da66d-src--loc_1792408251458_T1",
+              "rel-filter-403da66d-dst--loc_1792408251885_T1",
+              "rel-filter-403da66d-model-A SN-rel-filter-403da66dA0",
+              "rel-filter-403da66dA0",
+              "В дорозі",
+              "rel-filter-403da66d-equipment-0"
+            ],
+            [
+              "51153.0",
+              "2026-10-19",
+              "rel-filter-403da66d-src--loc_1792408251458_T1",
+              "rel-filter-403da66d-dst--loc_1792408251885_T1",
+              "rel-filter-403da66d-model-B SN-rel-filter-403da66dB0",
+              "rel-filter-403da66dB0",
+              "В дорозі",
+              "rel-filter-403da66d-equipment-0"
+            ]
+          ],
+          "dataRows": 4,
+          "kind": "equipment"
+        },
+        {
+          "name": "Filtered relocation Excel",
+          "file": "docs/audits/2026-10-19/relocation-equipment-export-retest-evidence/api-active-2.xlsx",
+          "rows": [
+            [
+              "ID",
+              "Дата",
+              "Отримано",
+              "Від",
+              "До",
+              "Назва",
+              "Інв. номер",
+              "Статус",
+              "Примітки"
+            ],
+            [
+              "51154.0",
+              "2026-10-19",
+              "rel-filter-403da66d-src--loc_1792408251458_T1",
+              "rel-filter-403da66d-dst--loc_1792408251885_T1",
+              "rel-filter-403da66d-model-A SN-rel-filter-403da66dA1",
+              "rel-filter-403da66dA1",
+              "Скасовано",
+              "rel-filter-403da66d-equipment-1"
+            ],
+            [
+              "51152.0",
+              "2026-10-19",
+              "rel-filter-403da66d-src--loc_1792408251458_T1",
+              "rel-filter-403da66d-dst--loc_1792408251885_T1",
+              "rel-filter-403da66d-model-A SN-rel-filter-403da66dA0",
+              "rel-filter-403da66dA0",
+              "В дорозі",
+              "rel-filter-403da66d-equipment-0"
+            ]
+          ],
+          "dataRows": 2,
+          "kind": "equipment"
+        },
+        {
+          "name": "Filtered relocation Excel",
+          "file": "docs/audits/2026-10-19/relocation-equipment-export-retest-evidence/api-active-3.xlsx",
+          "rows": [
+            [
+              "ID",
+              "Дата",
+              "Отримано",
+              "Від",
+              "До",
+              "Назва",
+              "Інв. номер",
+              "Статус",
+              "Примітки"
+            ],
+            [
+              "51154.0",
+              "2026-10-19",
+              "rel-filter-403da66d-src--loc_1792408251458_T1",
+              "rel-filter-403da66d-dst--loc_1792408251885_T1",
+              "rel-filter-403da66d-model-A SN-rel-filter-403da66dA1",
+              "rel-filter-403da66dA1",
+              "Скасовано",
+              "rel-filter-403da66d-equipment-1"
+            ],
+            [
+              "51152.0",
+              "2026-10-19",
+              "rel-filter-403da66d-src--loc_1792408251458_T1",
+              "rel-filter-403da66d-dst--loc_1792408251885_T1",
+              "rel-filter-403da66d-model-A SN-rel-filter-403da66dA0",
+              "rel-filter-403da66dA0",
+              "В дорозі",
+              "rel-filter-403da66d-equipment-0"
+            ]
+          ],
+          "dataRows": 2,
+          "kind": "equipment"
+        },
+        {
+          "name": "Filtered relocation Excel",
+          "file": "docs/audits/2026-10-19/relocation-equipment-export-retest-evidence/api-active-4.xlsx",
+          "rows": [
+            [
+              "ID",
+              "Дата",
+              "Отримано",
+              "Від",
+              "До",
+              "Назва",
+              "Інв. номер",
+              "Статус",
+              "Примітки"
+            ],
+            [
+              "51155.0",
+              "2026-10-19",
+              "rel-filter-403da66d-src--loc_1792408251458_T1",
+              "rel-filter-403da66d-dst--loc_1792408251885_T1",
+              "rel-filter-403da66d-model-B SN-rel-filter-403da66dB1",
+              "rel-filter-403da66dB1",
+              "Скасовано",
+              "rel-filter-403da66d-equipment-1"
+            ],
+            [
+              "51153.0",
+              "2026-10-19",
+              "rel-filter-403da66d-src--loc_1792408251458_T1",
+              "rel-filter-403da66d-dst--loc_1792408251885_T1",
+              "rel-filter-403da66d-model-B SN-rel-filter-403da66dB0",
+              "rel-filter-403da66dB0",
+              "В дорозі",
+              "rel-filter-403da66d-equipment-0"
+            ]
+          ],
+          "dataRows": 2,
+          "kind": "equipment"
+        }
+      ]
+    },
+    {
+      "layer": "API",
+      "tab": "lost",
+      "status": "passed",
+      "method": "equipmentTypeAndModelTrimMixedEquipment",
+      "durationMs": 5466,
+      "message": null,
+      "evidence": [
+        {
+          "name": "Filtered relocation Excel",
+          "file": "docs/audits/2026-10-19/relocation-equipment-export-retest-evidence/api-lost-1.xlsx",
+          "rows": [
+            [
+              "ID",
+              "Дата",
+              "Отримано",
+              "Від",
+              "До",
+              "Назва",
+              "Інв. номер",
+              "Статус",
+              "Примітки"
+            ]
+          ],
+          "dataRows": 0,
+          "kind": "equipment"
+        },
+        {
+          "name": "Filtered relocation Excel",
+          "file": "docs/audits/2026-10-19/relocation-equipment-export-retest-evidence/api-lost-2.xlsx",
+          "rows": [
+            [
+              "ID",
+              "Дата",
+              "Отримано",
+              "Від",
+              "До",
+              "Назва",
+              "Інв. номер",
+              "Статус",
+              "Примітки"
+            ]
+          ],
+          "dataRows": 0,
+          "kind": "equipment"
+        },
+        {
+          "name": "Filtered relocation Excel",
+          "file": "docs/audits/2026-10-19/relocation-equipment-export-retest-evidence/api-lost-3.xlsx",
+          "rows": [
+            [
+              "ID",
+              "Дата",
+              "Отримано",
+              "Від",
+              "До",
+              "Назва",
+              "Інв. номер",
+              "Статус",
+              "Примітки"
+            ]
+          ],
+          "dataRows": 0,
+          "kind": "equipment"
+        },
+        {
+          "name": "Filtered relocation Excel",
+          "file": "docs/audits/2026-10-19/relocation-equipment-export-retest-evidence/api-lost-4.xlsx",
+          "rows": [
+            [
+              "ID",
+              "Дата",
+              "Отримано",
+              "Від",
+              "До",
+              "Назва",
+              "Інв. номер",
+              "Статус",
+              "Примітки"
+            ]
+          ],
+          "dataRows": 0,
+          "kind": "equipment"
+        }
+      ]
+    },
+    {
+      "layer": "API",
+      "tab": "received",
+      "status": "passed",
+      "method": "equipmentTypeAndModelTrimMixedEquipment",
+      "durationMs": 6121,
+      "message": null,
+      "evidence": [
+        {
+          "name": "Filtered relocation Excel",
+          "file": "docs/audits/2026-10-19/relocation-equipment-export-retest-evidence/api-received-1.xlsx",
+          "rows": [
+            [
+              "ID",
+              "Дата",
+              "Отримано",
+              "Від",
+              "До",
+              "Назва",
+              "Інв. номер",
+              "Статус",
+              "Примітки"
+            ],
+            [
+              "51156.0",
+              "2026-10-19",
+              "2026-10-19",
+              "rel-filter-403da66d-src--loc_1792408251458_T1",
+              "rel-filter-403da66d-dst--loc_1792408251885_T1",
+              "rel-filter-403da66d-model-A SN-rel-filter-403da66dA2",
+              "rel-filter-403da66dA2",
+              "Завершено",
+              "rel-filter-403da66d-equipment-2"
+            ],
+            [
+              "51157.0",
+              "2026-10-19",
+              "2026-10-19",
+              "rel-filter-403da66d-src--loc_1792408251458_T1",
+              "rel-filter-403da66d-dst--loc_1792408251885_T1",
+              "rel-filter-403da66d-model-B SN-rel-filter-403da66dB2",
+              "rel-filter-403da66dB2",
+              "Завершено",
+              "rel-filter-403da66d-equipment-2"
+            ]
+          ],
+          "dataRows": 2,
+          "kind": "equipment"
+        },
+        {
+          "name": "Filtered relocation Excel",
+          "file": "docs/audits/2026-10-19/relocation-equipment-export-retest-evidence/api-received-2.xlsx",
+          "rows": [
+            [
+              "ID",
+              "Дата",
+              "Отримано",
+              "Від",
+              "До",
+              "Назва",
+              "Інв. номер",
+              "Статус",
+              "Примітки"
+            ],
+            [
+              "51156.0",
+              "2026-10-19",
+              "2026-10-19",
+              "rel-filter-403da66d-src--loc_1792408251458_T1",
+              "rel-filter-403da66d-dst--loc_1792408251885_T1",
+              "rel-filter-403da66d-model-A SN-rel-filter-403da66dA2",
+              "rel-filter-403da66dA2",
+              "Завершено",
+              "rel-filter-403da66d-equipment-2"
+            ]
+          ],
+          "dataRows": 1,
+          "kind": "equipment"
+        },
+        {
+          "name": "Filtered relocation Excel",
+          "file": "docs/audits/2026-10-19/relocation-equipment-export-retest-evidence/api-received-3.xlsx",
+          "rows": [
+            [
+              "ID",
+              "Дата",
+              "Отримано",
+              "Від",
+              "До",
+              "Назва",
+              "Інв. номер",
+              "Статус",
+              "Примітки"
+            ],
+            [
+              "51156.0",
+              "2026-10-19",
+              "2026-10-19",
+              "rel-filter-403da66d-src--loc_1792408251458_T1",
+              "rel-filter-403da66d-dst--loc_1792408251885_T1",
+              "rel-filter-403da66d-model-A SN-rel-filter-403da66dA2",
+              "rel-filter-403da66dA2",
+              "Завершено",
+              "rel-filter-403da66d-equipment-2"
+            ]
+          ],
+          "dataRows": 1,
+          "kind": "equipment"
+        },
+        {
+          "name": "Filtered relocation Excel",
+          "file": "docs/audits/2026-10-19/relocation-equipment-export-retest-evidence/api-received-4.xlsx",
+          "rows": [
+            [
+              "ID",
+              "Дата",
+              "Отримано",
+              "Від",
+              "До",
+              "Назва",
+              "Інв. номер",
+              "Статус",
+              "Примітки"
+            ],
+            [
+              "51157.0",
+              "2026-10-19",
+              "2026-10-19",
+              "rel-filter-403da66d-src--loc_1792408251458_T1",
+              "rel-filter-403da66d-dst--loc_1792408251885_T1",
+              "rel-filter-403da66d-model-B SN-rel-filter-403da66dB2",
+              "rel-filter-403da66dB2",
+              "Завершено",
+              "rel-filter-403da66d-equipment-2"
+            ]
+          ],
+          "dataRows": 1,
+          "kind": "equipment"
+        }
+      ]
+    },
+    {
+      "layer": "API",
+      "tab": "sent",
+      "status": "passed",
+      "method": "equipmentTypeAndModelTrimMixedEquipment",
+      "durationMs": 6961,
+      "message": null,
+      "evidence": [
+        {
+          "name": "Filtered relocation Excel",
+          "file": "docs/audits/2026-10-19/relocation-equipment-export-retest-evidence/api-sent-1.xlsx",
+          "rows": [
+            [
+              "ID",
+              "Дата",
+              "Отримано",
+              "Від",
+              "До",
+              "Назва",
+              "Інв. номер",
+              "Статус",
+              "Примітки"
+            ],
+            [
+              "51156.0",
+              "2026-10-19",
+              "2026-10-19",
+              "rel-filter-403da66d-src--loc_1792408251458_T1",
+              "rel-filter-403da66d-dst--loc_1792408251885_T1",
+              "rel-filter-403da66d-model-A SN-rel-filter-403da66dA2",
+              "rel-filter-403da66dA2",
+              "Завершено",
+              "rel-filter-403da66d-equipment-2"
+            ],
+            [
+              "51157.0",
+              "2026-10-19",
+              "2026-10-19",
+              "rel-filter-403da66d-src--loc_1792408251458_T1",
+              "rel-filter-403da66d-dst--loc_1792408251885_T1",
+              "rel-filter-403da66d-model-B SN-rel-filter-403da66dB2",
+              "rel-filter-403da66dB2",
+              "Завершено",
+              "rel-filter-403da66d-equipment-2"
+            ]
+          ],
+          "dataRows": 2,
+          "kind": "equipment"
+        },
+        {
+          "name": "Filtered relocation Excel",
+          "file": "docs/audits/2026-10-19/relocation-equipment-export-retest-evidence/api-sent-2.xlsx",
+          "rows": [
+            [
+              "ID",
+              "Дата",
+              "Отримано",
+              "Від",
+              "До",
+              "Назва",
+              "Інв. номер",
+              "Статус",
+              "Примітки"
+            ],
+            [
+              "51156.0",
+              "2026-10-19",
+              "2026-10-19",
+              "rel-filter-403da66d-src--loc_1792408251458_T1",
+              "rel-filter-403da66d-dst--loc_1792408251885_T1",
+              "rel-filter-403da66d-model-A SN-rel-filter-403da66dA2",
+              "rel-filter-403da66dA2",
+              "Завершено",
+              "rel-filter-403da66d-equipment-2"
+            ]
+          ],
+          "dataRows": 1,
+          "kind": "equipment"
+        },
+        {
+          "name": "Filtered relocation Excel",
+          "file": "docs/audits/2026-10-19/relocation-equipment-export-retest-evidence/api-sent-3.xlsx",
+          "rows": [
+            [
+              "ID",
+              "Дата",
+              "Отримано",
+              "Від",
+              "До",
+              "Назва",
+              "Інв. номер",
+              "Статус",
+              "Примітки"
+            ],
+            [
+              "51156.0",
+              "2026-10-19",
+              "2026-10-19",
+              "rel-filter-403da66d-src--loc_1792408251458_T1",
+              "rel-filter-403da66d-dst--loc_1792408251885_T1",
+              "rel-filter-403da66d-model-A SN-rel-filter-403da66dA2",
+              "rel-filter-403da66dA2",
+              "Завершено",
+              "rel-filter-403da66d-equipment-2"
+            ]
+          ],
+          "dataRows": 1,
+          "kind": "equipment"
+        },
+        {
+          "name": "Filtered relocation Excel",
+          "file": "docs/audits/2026-10-19/relocation-equipment-export-retest-evidence/api-sent-4.xlsx",
+          "rows": [
+            [
+              "ID",
+              "Дата",
+              "Отримано",
+              "Від",
+              "До",
+              "Назва",
+              "Інв. номер",
+              "Статус",
+              "Примітки"
+            ],
+            [
+              "51157.0",
+              "2026-10-19",
+              "2026-10-19",
+              "rel-filter-403da66d-src--loc_1792408251458_T1",
+              "rel-filter-403da66d-dst--loc_1792408251885_T1",
+              "rel-filter-403da66d-model-B SN-rel-filter-403da66dB2",
+              "rel-filter-403da66dB2",
+              "Завершено",
+              "rel-filter-403da66d-equipment-2"
+            ]
+          ],
+          "dataRows": 1,
+          "kind": "equipment"
+        }
+      ]
+    },
+    {
+      "layer": "UI",
+      "tab": "active",
+      "status": "passed",
+      "method": "toggleSwitchesFieldsAndExcludesInactiveFilterParameters",
+      "durationMs": 10609,
+      "message": null,
+      "evidence": [
+        {
+          "name": "TC-REL-FLT-UI-003 — active equipment model",
+          "file": "docs/audits/2026-10-19/relocation-equipment-export-retest-evidence/ui-active-1.png"
+        },
+        {
+          "name": "UI relocation Excel",
+          "file": "docs/audits/2026-10-19/relocation-equipment-export-retest-evidence/ui-active-2.xlsx",
+          "rows": [
+            [
+              "ID",
+              "Дата",
+              "Отримано",
+              "Від",
+              "До",
+              "Назва",
+              "Інв. номер",
+              "Статус",
+              "Примітки"
+            ],
+            [
+              "51190.0",
+              "2026-10-19",
+              "rel-filter-d3c002bf-src--loc_1792408331775_T1",
+              "rel-filter-d3c002bf-dst--loc_1792408332182_T1",
+              "rel-filter-d3c002bf-model-A SN-rel-filter-d3c002bfA1",
+              "rel-filter-d3c002bfA1",
+              "Скасовано",
+              "rel-filter-d3c002bf-equipment-1"
+            ],
+            [
+              "51188.0",
+              "2026-10-19",
+              "rel-filter-d3c002bf-src--loc_1792408331775_T1",
+              "rel-filter-d3c002bf-dst--loc_1792408332182_T1",
+              "rel-filter-d3c002bf-model-A SN-rel-filter-d3c002bfA0",
+              "rel-filter-d3c002bfA0",
+              "В дорозі",
+              "rel-filter-d3c002bf-equipment-0"
+            ]
+          ],
+          "dataRows": 2,
+          "kind": "equipment"
+        },
+        {
+          "name": "UI relocation Excel",
+          "file": "docs/audits/2026-10-19/relocation-equipment-export-retest-evidence/ui-active-3.xlsx",
+          "rows": [
+            [
+              "ID",
+              "Дата",
+              "Отримано",
+              "Від",
+              "До",
+              "Назва",
+              "Кількість",
+              "Одиниця виміру",
+              "Категорія",
+              "Партія",
+              "Тех карта",
+              "№ накладної",
+              "Статус",
+              "Примітки"
+            ],
+            [
+              "24935.0",
+              "2026-10-19",
+              "rel-filter-d3c002bf-src--loc_1792408331775_T1",
+              "rel-filter-d3c002bf-dst--loc_1792408332182_T1",
+              "rel-filter-d3c002bf-first-_1792408333756_T1",
+              "2.0",
+              "шт",
+              "rel-filter-d3c002bf-category-A",
+              "rel-filter-d3c002bf-batch-5120",
+              "",
+              "Скасовано",
+              "rel-filter-d3c002bf-CANCELLED"
+            ],
+            [
+              "24934.0",
+              "2026-10-19",
+              "rel-filter-d3c002bf-src--loc_1792408331775_T1",
+              "rel-filter-d3c002bf-dst--loc_1792408332182_T1",
+              "rel-filter-d3c002bf-first-_1792408333756_T1",
+              "2.0",
+              "шт",
+              "rel-filter-d3c002bf-category-A",
+              "rel-filter-d3c002bf-batch-5120",
+              "",
+              "В дорозі",
+              "rel-filter-d3c002bf-CREATED"
+            ]
+          ],
+          "dataRows": 2,
+          "kind": "resource"
+        },
+        {
+          "name": "TC-REL-FLT-UI-003 - final state",
+          "file": "docs/audits/2026-10-19/relocation-equipment-export-retest-evidence/ui-active-4.png"
+        }
+      ]
+    },
+    {
+      "layer": "UI",
+      "tab": "lost",
+      "status": "passed",
+      "method": "toggleSwitchesFieldsAndExcludesInactiveFilterParameters",
+      "durationMs": 9011,
+      "message": null,
+      "evidence": [
+        {
+          "name": "TC-REL-FLT-UI-003 — lost equipment model",
+          "file": "docs/audits/2026-10-19/relocation-equipment-export-retest-evidence/ui-lost-1.png"
+        },
+        {
+          "name": "UI relocation Excel",
+          "file": "docs/audits/2026-10-19/relocation-equipment-export-retest-evidence/ui-lost-2.xlsx",
+          "rows": [
+            [
+              "ID",
+              "Дата",
+              "Отримано",
+              "Від",
+              "До",
+              "Назва",
+              "Інв. номер",
+              "Статус",
+              "Примітки"
+            ]
+          ],
+          "dataRows": 0,
+          "kind": "equipment"
+        },
+        {
+          "name": "UI relocation Excel",
+          "file": "docs/audits/2026-10-19/relocation-equipment-export-retest-evidence/ui-lost-3.xlsx",
+          "rows": [
+            [
+              "ID",
+              "Дата",
+              "Отримано",
+              "Від",
+              "До",
+              "Назва",
+              "Кількість",
+              "Одиниця виміру",
+              "Категорія",
+              "Партія",
+              "Тех карта",
+              "№ накладної",
+              "Статус",
+              "Примітки"
+            ],
+            [
+              "24938.0",
+              "2026-10-19",
+              "rel-filter-d3c002bf-src--loc_1792408331775_T1",
+              "rel-filter-d3c002bf-dst--loc_1792408332182_T1",
+              "rel-filter-d3c002bf-first-_1792408333756_T1",
+              "2.0",
+              "шт",
+              "rel-filter-d3c002bf-category-A",
+              "rel-filter-d3c002bf-batch-5120",
+              "",
+              "Втрачено",
+              "rel-filter-d3c002bf-LOST"
+            ]
+          ],
+          "dataRows": 1,
+          "kind": "resource"
+        },
+        {
+          "name": "TC-REL-FLT-UI-003 - final state",
+          "file": "docs/audits/2026-10-19/relocation-equipment-export-retest-evidence/ui-lost-4.png"
+        }
+      ]
+    },
+    {
+      "layer": "UI",
+      "tab": "received",
+      "status": "passed",
+      "method": "toggleSwitchesFieldsAndExcludesInactiveFilterParameters",
+      "durationMs": 9397,
+      "message": null,
+      "evidence": [
+        {
+          "name": "TC-REL-FLT-UI-003 — received equipment model",
+          "file": "docs/audits/2026-10-19/relocation-equipment-export-retest-evidence/ui-received-1.png"
+        },
+        {
+          "name": "UI relocation Excel",
+          "file": "docs/audits/2026-10-19/relocation-equipment-export-retest-evidence/ui-received-2.xlsx",
+          "rows": [
+            [
+              "ID",
+              "Дата",
+              "Отримано",
+              "Від",
+              "До",
+              "Назва",
+              "Інв. номер",
+              "Статус",
+              "Примітки"
+            ],
+            [
+              "51192.0",
+              "2026-10-19",
+              "2026-10-19",
+              "rel-filter-d3c002bf-src--loc_1792408331775_T1",
+              "rel-filter-d3c002bf-dst--loc_1792408332182_T1",
+              "rel-filter-d3c002bf-model-A SN-rel-filter-d3c002bfA2",
+              "rel-filter-d3c002bfA2",
+              "Завершено",
+              "rel-filter-d3c002bf-equipment-2"
+            ]
+          ],
+          "dataRows": 1,
+          "kind": "equipment"
+        },
+        {
+          "name": "UI relocation Excel",
+          "file": "docs/audits/2026-10-19/relocation-equipment-export-retest-evidence/ui-received-3.xlsx",
+          "rows": [
+            [
+              "ID",
+              "Дата",
+              "Отримано",
+              "Від",
+              "До",
+              "Назва",
+              "Кількість",
+              "Одиниця виміру",
+              "Категорія",
+              "Партія",
+              "Тех карта",
+              "№ накладної",
+              "Статус",
+              "Примітки"
+            ],
+            [
+              "24937.0",
+              "2026-10-19",
+              "rel-filter-d3c002bf-src--loc_1792408331775_T1",
+              "rel-filter-d3c002bf-dst--loc_1792408332182_T1",
+              "rel-filter-d3c002bf-first-_1792408333756_T1",
+              "2.0",
+              "шт",
+              "rel-filter-d3c002bf-category-A",
+              "rel-filter-d3c002bf-batch-5120",
+              "",
+              "Скасовано",
+              "rel-filter-d3c002bf-RETURNED"
+            ],
+            [
+              "24936.0",
+              "2026-10-19",
+              "2026-10-19",
+              "rel-filter-d3c002bf-src--loc_1792408331775_T1",
+              "rel-filter-d3c002bf-dst--loc_1792408332182_T1",
+              "rel-filter-d3c002bf-first-_1792408333756_T1",
+              "2.0",
+              "шт",
+              "rel-filter-d3c002bf-category-A",
+              "rel-filter-d3c002bf-batch-5120",
+              "",
+              "Завершено",
+              "rel-filter-d3c002bf-FINISHED"
+            ]
+          ],
+          "dataRows": 2,
+          "kind": "resource"
+        },
+        {
+          "name": "TC-REL-FLT-UI-003 - final state",
+          "file": "docs/audits/2026-10-19/relocation-equipment-export-retest-evidence/ui-received-4.png"
+        }
+      ]
+    },
+    {
+      "layer": "UI",
+      "tab": "sent",
+      "status": "passed",
+      "method": "toggleSwitchesFieldsAndExcludesInactiveFilterParameters",
+      "durationMs": 9697,
+      "message": null,
+      "evidence": [
+        {
+          "name": "TC-REL-FLT-UI-003 — sent equipment model",
+          "file": "docs/audits/2026-10-19/relocation-equipment-export-retest-evidence/ui-sent-1.png"
+        },
+        {
+          "name": "UI relocation Excel",
+          "file": "docs/audits/2026-10-19/relocation-equipment-export-retest-evidence/ui-sent-2.xlsx",
+          "rows": [
+            [
+              "ID",
+              "Дата",
+              "Отримано",
+              "Від",
+              "До",
+              "Назва",
+              "Інв. номер",
+              "Статус",
+              "Примітки"
+            ],
+            [
+              "51192.0",
+              "2026-10-19",
+              "2026-10-19",
+              "rel-filter-d3c002bf-src--loc_1792408331775_T1",
+              "rel-filter-d3c002bf-dst--loc_1792408332182_T1",
+              "rel-filter-d3c002bf-model-A SN-rel-filter-d3c002bfA2",
+              "rel-filter-d3c002bfA2",
+              "Завершено",
+              "rel-filter-d3c002bf-equipment-2"
+            ]
+          ],
+          "dataRows": 1,
+          "kind": "equipment"
+        },
+        {
+          "name": "UI relocation Excel",
+          "file": "docs/audits/2026-10-19/relocation-equipment-export-retest-evidence/ui-sent-3.xlsx",
+          "rows": [
+            [
+              "ID",
+              "Дата",
+              "Отримано",
+              "Від",
+              "До",
+              "Назва",
+              "Кількість",
+              "Одиниця виміру",
+              "Категорія",
+              "Партія",
+              "Тех карта",
+              "№ накладної",
+              "Статус",
+              "Примітки"
+            ],
+            [
+              "24937.0",
+              "2026-10-19",
+              "rel-filter-d3c002bf-src--loc_1792408331775_T1",
+              "rel-filter-d3c002bf-dst--loc_1792408332182_T1",
+              "rel-filter-d3c002bf-first-_1792408333756_T1",
+              "2.0",
+              "шт",
+              "rel-filter-d3c002bf-category-A",
+              "rel-filter-d3c002bf-batch-5120",
+              "",
+              "Скасовано",
+              "rel-filter-d3c002bf-RETURNED"
+            ],
+            [
+              "24936.0",
+              "2026-10-19",
+              "2026-10-19",
+              "rel-filter-d3c002bf-src--loc_1792408331775_T1",
+              "rel-filter-d3c002bf-dst--loc_1792408332182_T1",
+              "rel-filter-d3c002bf-first-_1792408333756_T1",
+              "2.0",
+              "шт",
+              "rel-filter-d3c002bf-category-A",
+              "rel-filter-d3c002bf-batch-5120",
+              "",
+              "Завершено",
+              "rel-filter-d3c002bf-FINISHED"
+            ]
+          ],
+          "dataRows": 2,
+          "kind": "resource"
+        },
+        {
+          "name": "TC-REL-FLT-UI-003 - final state",
+          "file": "docs/audits/2026-10-19/relocation-equipment-export-retest-evidence/ui-sent-4.png"
+        }
+      ]
+    }
+  ],
+  "outcome": "FIX_VERIFIED",
+  "sourceXml": "relocation-equipment-export-retest-evidence/testng-results.xml",
+  "mavenExitCode": 0,
+  "command": "mvn test -Denv=dev -Dtest=RelocationFiltersApiTest#equipmentTypeAndModelTrimMixedEquipment,RelocationFiltersUiTest#toggleSwitchesFieldsAndExcludesInactiveFilterParameters -Dtcm.enabled=false -Dgoogle.sheets.enabled=false",
+  "cleanupRecovery": "relocation-equipment-export-initial-cleanup.json",
+  "scope": [
+    "API and real UI downloads: active, sent, received; lost is an empty-result control",
+    "Exact model, serial number, inventory number, sender, recipient, shipment date and notes",
+    "Both models, selected model A, size=1 export, model B, return to resource filters"
+  ],
+  "limitations": [
+    "No positive lost-equipment fixture; no claim of positive lost-equipment export coverage",
+    "Initial assertions expected a model-only cell and were adapted to the deployed model + serial format",
+    "Today is selected through the one-day date preset in the updated picker",
+    "Initial cleanup omission contract was replaced with explicit versioned row removal; initial and final owned data cleanup verified"
+  ]
+}

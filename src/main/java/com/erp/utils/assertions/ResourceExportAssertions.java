@@ -9,12 +9,13 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
 public final class ResourceExportAssertions {
     public static final List<String> HEADERS = List.of("Ідентифікатор", "Назва", "Одиниця виміру", "Категорія",
-            "Тип дії", "Тип носія", "Завод", "Вага, гр", "Постачальник", "Статус");
+            "Тип дії", "Тип носія", "Завод", "Вага, гр", "Постачальник", "Статус", "Відповідальна служба");
 
     private ResourceExportAssertions() {}
 
@@ -56,5 +57,12 @@ public final class ResourceExportAssertions {
                     .as("Resource %s: exact ID, metadata, empty properties and status", expectedRow.getFirst())
                     .containsExactly(expectedRow);
         }
+    }
+
+    public static void assertCompleteIds(byte[] bytes, Set<String> expectedIds) throws IOException {
+        var actual = rows(bytes).stream().skip(1).map(List::getFirst).toList();
+        assertThat(actual).as("Every resource is exported exactly once").doesNotHaveDuplicates();
+        assertThat(actual).as("Exported IDs equal the complete control catalogue: no missing or extra IDs")
+                .containsExactlyInAnyOrderElementsOf(expectedIds);
     }
 }

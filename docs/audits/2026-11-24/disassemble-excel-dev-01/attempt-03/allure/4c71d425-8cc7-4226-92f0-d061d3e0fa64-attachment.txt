@@ -1,0 +1,44 @@
+Request method:	POST
+Request URI:	https://dev.cukerochka.sbs/server/api/v1/disassemble/7520
+Proxy:			<none>
+Request params:	<none>
+Query params:	<none>
+Form params:	<none>
+Path params:	<none>
+Headers:		Accept=application/json, application/javascript, text/javascript, text/json
+				Content-Type=application/json
+Cookies: <redacted>
+Multiparts:		<none>
+Body:
+{
+    "items": [
+        {
+            "disassembledItemId": 7398,
+            "amount": 7.0,
+            "techMapId": 3153,
+            "date": [
+                2026,
+                11,
+                24
+            ],
+            "batchNumber": "dis-xlsx-91b5fa85-OTHER",
+            "time": null,
+            "outputs": [
+                {
+                    "resourceId": 7399,
+                    "amount": 0.5,
+                    "totalAmount": 7.0
+                }
+            ],
+            "inputs": [
+                {
+                    "resourceId": 7398,
+                    "amount": 1.0,
+                    "batchUuid": null,
+                    "version": null,
+                    "batches": null
+                }
+            ]
+        }
+    ]
+}

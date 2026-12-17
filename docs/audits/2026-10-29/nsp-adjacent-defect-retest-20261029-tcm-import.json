@@ -1,0 +1,52 @@
+{
+  "remoteRunId": "nsp-adjacent-defect-retest-20261029",
+  "runName": "nsp-adjacent-defect-retest-20261029",
+  "buildName": "CPMA-1066",
+  "environment": "dev",
+  "suite": "non-series-transfer",
+  "featureId": 32,
+  "results": [
+    {
+      "testCaseId": "TC-NSP-ADJ-API-010",
+      "status": "PASS",
+      "durationMs": 32068,
+      "executedAt": "2026-10-29T11:06:14",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-NSP-ADJ-API-014",
+      "status": "FAIL",
+      "durationMs": 12357,
+      "executedAt": "2026-10-29T11:07:07",
+      "errorMessage": "[{\"errors\":[{\"field\":null,\"messages\":[\"Неможливо відмінити виробництво — продукт \\\"nsp-transfer-b44eb7f2-daca-417a-9de8-0847f265ac17-product\\\" вже було частково або повністю використано з цієї партії\"]}]}] \nexpected: 200\n but was: 400"
+    },
+    {
+      "testCaseId": "TC-NSP-ADJ-API-002",
+      "status": "PASS",
+      "durationMs": 22991,
+      "executedAt": "2026-10-29T11:07:35",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-NSP-ADJ-API-003",
+      "status": "PASS",
+      "durationMs": 13722,
+      "executedAt": "2026-10-29T11:08:15",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-NSP-ADJ-API-001",
+      "status": "PASS",
+      "durationMs": 15371,
+      "executedAt": "2026-10-29T11:08:50",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-NSP-ADJ-API-004",
+      "status": "PASS",
+      "durationMs": 13254,
+      "executedAt": "2026-10-29T11:09:19",
+      "errorMessage": null
+    }
+  ]
+}

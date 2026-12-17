@@ -1,0 +1,7 @@
+{
+  "projectId": 1,
+  "testId": "TC-TM-GRAPH-UI-004",
+  "title": "Граф розгортає default складову альтернативної групи",
+  "description": "Автотест: src/test/java/com/erp/tests/ui/TechMapGraphUiTest.java. Покриття AC і результати: docs/audits/2026-10-28/tech-map-graph-dev-report.md. Уточнення 28.10.2026: враховано окремий non-default вузол групи; метод defaultAlternativeGraphExpandsNestedRecipe. Звіт tech-map-indigo-dev-report.md.",
+  "expectedResult": "6 вузлів: корінь, fixed raw, default B, non-default альтернатива, вкладений C та raw під C; 5 точних ребер. Raw присутній двічі в різних гілках. GET карт і версій без змін."
+}

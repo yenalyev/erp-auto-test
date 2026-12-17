@@ -1,0 +1,37 @@
+{
+  "projectId": 1,
+  "remoteRunId": "order-merge-handler-dev-20261123-05",
+  "environment": "dev",
+  "suite": "order-merge",
+  "runName": "Об’єднання замовлень — order-merge-handler-dev-20261123-05",
+  "results": [
+    {
+      "testCaseId": "TC-ORD-MERGE-UI-008",
+      "status": "PASS",
+      "durationMs": 24050,
+      "executedAt": "2026-11-23T17:25:33",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-ORD-MERGE-API-011",
+      "status": "PASS",
+      "durationMs": 16265,
+      "executedAt": "2026-11-23T17:26:15",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-ORD-MERGE-UI-004",
+      "status": "FAIL",
+      "durationMs": 27030,
+      "executedAt": "2026-11-23T17:26:46",
+      "errorMessage": "Locator expected to be visible\nCall log:\n  - Locator.expect with timeout 5000ms\n  - waiting for locator(\"internal:attr=[data-testid=\\\"order-list-merge\\\"]\")"
+    },
+    {
+      "testCaseId": "TC-ORD-MERGE-API-002",
+      "status": "FAIL",
+      "durationMs": 23960,
+      "executedAt": "2026-11-23T17:27:31",
+      "errorMessage": "[Access Denied] \nexpected: 200\n but was: 403"
+    }
+  ]
+}

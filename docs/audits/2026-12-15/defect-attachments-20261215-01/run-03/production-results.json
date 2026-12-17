@@ -1,0 +1,38 @@
+{
+  "importResult": {
+    "runId": 608,
+    "matched": 1,
+    "created": 1,
+    "updated": 0,
+    "skippedManual": 0,
+    "skippedOutOfScope": 0,
+    "unmatched": [],
+    "outOfScope": []
+  },
+  "readback": {
+    "id": 608,
+    "name": "AUTO Брак: вкладення — run-03",
+    "status": "COMPLETED",
+    "environment": "dev",
+    "version": null,
+    "assignee": "autotest",
+    "testPlanId": 122,
+    "testPlanName": "AUTO TP REQ-DEF-ATT",
+    "startedAt": "2026-12-15T12:21:45.335166",
+    "completedAt": "2026-12-15T12:21:45.420785",
+    "createdAt": "2026-12-15T12:21:45.335266",
+    "items": [
+      {
+        "id": 21882,
+        "testId": "TC-DEF-ATT-UI-05",
+        "title": "Перевищення сумарного розміру й відновлення",
+        "status": "FAIL",
+        "actualResult": "\r\nMultiple Failures (1 failure)\r\n-- failure 1 --\r\nExpecting actual:\r\n  \"Цукерочка\nToggle Sidebar\nDEV\nРобочий простір\ndef-att-a1b4bdb0-loc_1797337255008_T3\nВиробництво\nПроєктне виробництво\nВидати/Отримати\nЛогістика\nМої заявки на транспорт\nЗаявки на транспорт\nВідстеження ресурсів\nЗамовлення\nЗалишки\nМайно\nПерсонал\nІнвентаризація\nБрак\nСписання\nІсторія операцій\nМої посилки\nПосилки до отримання\nВиробничі плани\nЕкспорт даних\nАналітика\nПланування\nОблік МО\nАрсенал\nДокументарний облік\nСловники\nТехкарти\nЛокації/Організми\nРесурси\nСловники Файти\n3148\nДоступ\ndef-att-a1b4bdb0-loc_1797337255008_T3\nMax dfdsfdsfs\nРедагування запису браку\nРЕСУРС\nТИП БРАКУ\nСклад\nВиробництво\nПереміщення\nПереміщення з підрозділів\nСклад\nДАТА БРАКУ\nКІЛЬКІСТЬ\n\nЗалишок на складі: 99 шт\n\nОПИС\nДокументи\nwithin.pdf\noverflow.pdf\nДодати файли\nабо перетягніть\nРазом: 51 МБ з 50 МБ\nПеревищено загальний розмір на 1 МБ.\nСкасувати\nЗберегти зміни\"\r\nto contain:\r\n  [\"Перевищено загальний розмір на 1 МБ. Приберіть частину файлів.\",\r\n    \"Загальний розмір файлів більший за 50 МБ\"]\r\nbut could not find:\r\n  [\"Перевищено загальний розмір на 1 МБ. Приберіть частину файлів.\",\r\n    \"Загальний розмір файлів більший за 50 МБ\"]\r\n \r\nat DefectAttachmentsUiTest.overflowIsRedAndBlocksSaveUntilRemoved(DefectAttachmentsUiTest.java:100)",
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-DEF-ATT-UI-05",
+        "executedAt": "2026-12-15T14:21:02.784"
+      }
+    ]
+  }
+}

@@ -1,0 +1,1456 @@
+{
+  "run": "equipment-rename-framework-20261207-04",
+  "testng": {
+    "ignored": "0",
+    "total": "191",
+    "passed": "191",
+    "failed": "0",
+    "skipped": "0"
+  },
+  "tests": [
+    {
+      "className": "com.erp.tests.framework.TcmReportListenerTest",
+      "method": "emptyNewSuiteDoesNotImportOldPass",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:10:45 EET",
+      "durationMs": "14"
+    },
+    {
+      "className": "com.erp.tests.framework.TcmReportListenerTest",
+      "method": "preservesExplicitRunnerId",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:10:45 EET",
+      "durationMs": "88"
+    },
+    {
+      "className": "com.erp.tests.framework.TcmReportListenerTest",
+      "method": "scopedEmptySuiteStillFailsEvenWithForeignOutbox",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:10:45 EET",
+      "durationMs": "7"
+    },
+    {
+      "className": "com.erp.tests.framework.TcmReportListenerTest",
+      "method": "sequentialSuitesUseDistinctIdsAndOnlyCurrentResults",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:10:46 EET",
+      "durationMs": "49"
+    },
+    {
+      "className": "com.erp.tests.framework.BusinessRoleCatalogTest",
+      "method": "businessUnitOwnerNeedsNoAdditionalGrant",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:10:45 EET",
+      "durationMs": "93"
+    },
+    {
+      "className": "com.erp.tests.framework.BusinessRoleCatalogTest",
+      "method": "catalogDefinesEveryBusinessRole",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:10:45 EET",
+      "durationMs": "10"
+    },
+    {
+      "className": "com.erp.tests.framework.BusinessRoleCatalogTest",
+      "method": "orderAdminMappingUsesExactDevRoleName",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:10:45 EET",
+      "durationMs": "2"
+    },
+    {
+      "className": "com.erp.tests.framework.BusinessRoleCatalogTest",
+      "method": "productionGroupDirectorUsesExactRole",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:10:45 EET",
+      "durationMs": "2"
+    },
+    {
+      "className": "com.erp.tests.framework.BusinessRoleCatalogTest",
+      "method": "projectOwnerMappingUsesGranularPermissions",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:10:45 EET",
+      "durationMs": "2"
+    },
+    {
+      "className": "com.erp.tests.framework.BusinessRoleCatalogTest",
+      "method": "regularActorsReceiveLocationHeadBeforeAdditionalRoles",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:10:45 EET",
+      "durationMs": "3"
+    },
+    {
+      "className": "com.erp.tests.framework.BusinessRoleCatalogTest",
+      "method": "resourceViewerMappingUsesGlobalTrackerRoleOnly",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:10:45 EET",
+      "durationMs": "2"
+    },
+    {
+      "className": "com.erp.tests.framework.BusinessRoleCatalogTest",
+      "method": "testCaseMetadataCarriesBusinessRoles",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:10:45 EET",
+      "durationMs": "13"
+    },
+    {
+      "className": "com.erp.tests.framework.BusinessRoleCatalogTest",
+      "method": "unitKomirnikMappingIsCentralized",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:10:45 EET",
+      "durationMs": "3"
+    },
+    {
+      "className": "com.erp.tests.framework.ForBossReportContractTest",
+      "method": "deltaRejectsCancelledContributionAndChangesToUnrelatedGroups",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:10:55 EET",
+      "durationMs": "1843"
+    },
+    {
+      "className": "com.erp.tests.framework.ForBossReportContractTest",
+      "method": "excelReadsIndependentBlocksAndRejectsCancelledAmountsInFormulas",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:10:56 EET",
+      "durationMs": "364"
+    },
+    {
+      "className": "com.erp.tests.framework.ForBossReportContractTest",
+      "method": "snapshotsRejectMissingFieldsAndDuplicateRowsInsteadOfTreatingThemAsZero",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:10:57 EET",
+      "durationMs": "9"
+    },
+    {
+      "className": "com.erp.tests.framework.HttpClientInfrastructureTest",
+      "method": "allRequestTypesRespectTheConfiguredTimeout",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:10:10 EET",
+      "durationMs": "3379"
+    },
+    {
+      "className": "com.erp.tests.framework.HttpClientInfrastructureTest",
+      "method": "allRequestTypesRespectTheConfiguredTimeout",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:10:14 EET",
+      "durationMs": "1325"
+    },
+    {
+      "className": "com.erp.tests.framework.HttpClientInfrastructureTest",
+      "method": "allRequestTypesRespectTheConfiguredTimeout",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:10:15 EET",
+      "durationMs": "1064"
+    },
+    {
+      "className": "com.erp.tests.framework.HttpClientInfrastructureTest",
+      "method": "allRequestTypesRespectTheConfiguredTimeout",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:10:16 EET",
+      "durationMs": "1068"
+    },
+    {
+      "className": "com.erp.tests.framework.HttpClientInfrastructureTest",
+      "method": "allRequestTypesRespectTheConfiguredTimeout",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:10:17 EET",
+      "durationMs": "1055"
+    },
+    {
+      "className": "com.erp.tests.framework.HttpClientInfrastructureTest",
+      "method": "enforcesBotGzipLimitOnDecodedBytes",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:10:18 EET",
+      "durationMs": "61"
+    },
+    {
+      "className": "com.erp.tests.framework.HttpClientInfrastructureTest",
+      "method": "masksEscapedJsonAndCaseInsensitiveHeaders",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:10:18 EET",
+      "durationMs": "5"
+    },
+    {
+      "className": "com.erp.tests.framework.HttpClientInfrastructureTest",
+      "method": "preservesJsonAndMultipartPayloads",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:10:18 EET",
+      "durationMs": "45"
+    },
+    {
+      "className": "com.erp.tests.framework.HttpClientInfrastructureTest",
+      "method": "preservesJsonAndMultipartPayloads",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:10:18 EET",
+      "durationMs": "44"
+    },
+    {
+      "className": "com.erp.tests.framework.HttpClientInfrastructureTest",
+      "method": "preservesJsonAndMultipartPayloads",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:10:18 EET",
+      "durationMs": "39"
+    },
+    {
+      "className": "com.erp.tests.framework.HttpClientInfrastructureTest",
+      "method": "preservesJsonAndMultipartPayloads",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:10:19 EET",
+      "durationMs": "29"
+    },
+    {
+      "className": "com.erp.tests.framework.HttpClientInfrastructureTest",
+      "method": "preservesJsonAndMultipartPayloads",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:10:19 EET",
+      "durationMs": "26"
+    },
+    {
+      "className": "com.erp.tests.framework.HttpClientInfrastructureTest",
+      "method": "readsBotGzipResponseLargerThanTwentyMiB",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:10:19 EET",
+      "durationMs": "282"
+    },
+    {
+      "className": "com.erp.tests.framework.HttpClientInfrastructureTest",
+      "method": "readsBotRelocationsUsingPagedEndpointContract",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:10:19 EET",
+      "durationMs": "1012"
+    },
+    {
+      "className": "com.erp.tests.framework.HttpClientInfrastructureTest",
+      "method": "redactsArtifactsAndLogsWithoutChangingTheWire",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:10:20 EET",
+      "durationMs": "1645"
+    },
+    {
+      "className": "com.erp.tests.framework.HttpClientInfrastructureTest",
+      "method": "redactsArtifactsAndLogsWithoutChangingTheWire",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:10:22 EET",
+      "durationMs": "57"
+    },
+    {
+      "className": "com.erp.tests.framework.IntegrationPrerequisitesTest",
+      "method": "connectionFailureKeepsItsOriginalCause",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:10:49 EET",
+      "durationMs": "6"
+    },
+    {
+      "className": "com.erp.tests.framework.IntegrationPrerequisitesTest",
+      "method": "enabledHealthyIntegrationRuns",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:10:49 EET",
+      "durationMs": "8"
+    },
+    {
+      "className": "com.erp.tests.framework.IntegrationPrerequisitesTest",
+      "method": "enabledIntegrationFailuresNeverBecomeSkips",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:10:49 EET",
+      "durationMs": "8"
+    },
+    {
+      "className": "com.erp.tests.framework.IntegrationPrerequisitesTest",
+      "method": "enabledIntegrationFailuresNeverBecomeSkips",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:10:49 EET",
+      "durationMs": "3"
+    },
+    {
+      "className": "com.erp.tests.framework.IntegrationPrerequisitesTest",
+      "method": "enabledIntegrationFailuresNeverBecomeSkips",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:10:49 EET",
+      "durationMs": "3"
+    },
+    {
+      "className": "com.erp.tests.framework.IntegrationPrerequisitesTest",
+      "method": "enabledIntegrationFailuresNeverBecomeSkips",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:10:49 EET",
+      "durationMs": "3"
+    },
+    {
+      "className": "com.erp.tests.framework.IntegrationPrerequisitesTest",
+      "method": "enabledIntegrationFailuresNeverBecomeSkips",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:10:49 EET",
+      "durationMs": "3"
+    },
+    {
+      "className": "com.erp.tests.framework.IntegrationPrerequisitesTest",
+      "method": "enabledIntegrationFailuresNeverBecomeSkips",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:10:49 EET",
+      "durationMs": "2"
+    },
+    {
+      "className": "com.erp.tests.framework.IntegrationPrerequisitesTest",
+      "method": "enabledIntegrationFailuresNeverBecomeSkips",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:10:49 EET",
+      "durationMs": "4"
+    },
+    {
+      "className": "com.erp.tests.framework.IntegrationPrerequisitesTest",
+      "method": "explicitlyDisabledIntegrationDoesNotProbe",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:10:49 EET",
+      "durationMs": "3"
+    },
+    {
+      "className": "com.erp.tests.framework.IntegrationPrerequisitesTest",
+      "method": "htmlLoginPageIsAFailureForEveryJsonConsumer",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:10:49 EET",
+      "durationMs": "3"
+    },
+    {
+      "className": "com.erp.tests.framework.RemainderExportContractTest",
+      "method": "acceptsCorrectRowsWithReorderedColumns",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:10:58 EET",
+      "durationMs": "420"
+    },
+    {
+      "className": "com.erp.tests.framework.RemainderExportContractTest",
+      "method": "rejectsCorruptedExport",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:10:59 EET",
+      "durationMs": "46"
+    },
+    {
+      "className": "com.erp.tests.framework.RemainderExportContractTest",
+      "method": "rejectsCorruptedExport",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:10:59 EET",
+      "durationMs": "51"
+    },
+    {
+      "className": "com.erp.tests.framework.RemainderExportContractTest",
+      "method": "rejectsCorruptedExport",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:10:59 EET",
+      "durationMs": "47"
+    },
+    {
+      "className": "com.erp.tests.framework.RemainderExportContractTest",
+      "method": "rejectsCorruptedExport",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:10:59 EET",
+      "durationMs": "68"
+    },
+    {
+      "className": "com.erp.tests.framework.RemainderExportContractTest",
+      "method": "rejectsCorruptedExport",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:10:59 EET",
+      "durationMs": "64"
+    },
+    {
+      "className": "com.erp.tests.framework.RemainderExportContractTest",
+      "method": "rejectsCorruptedExport",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:10:59 EET",
+      "durationMs": "51"
+    },
+    {
+      "className": "com.erp.tests.framework.RemainderExportContractTest",
+      "method": "rejectsCorruptedExport",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:10:59 EET",
+      "durationMs": "39"
+    },
+    {
+      "className": "com.erp.tests.framework.RemainderExportContractTest",
+      "method": "rejectsCorruptedExport",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:10:59 EET",
+      "durationMs": "47"
+    },
+    {
+      "className": "com.erp.tests.framework.RemainderExportContractTest",
+      "method": "rejectsCorruptedExport",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:10:59 EET",
+      "durationMs": "33"
+    },
+    {
+      "className": "com.erp.tests.framework.DefectExportContractTest",
+      "method": "acceptsDecimalsAndHeaderOnlyEmptyResult",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:10:57 EET",
+      "durationMs": "55"
+    },
+    {
+      "className": "com.erp.tests.framework.DefectExportContractTest",
+      "method": "acceptsGlobalExportAndChecksOwnedSubset",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:10:57 EET",
+      "durationMs": "52"
+    },
+    {
+      "className": "com.erp.tests.framework.DefectExportContractTest",
+      "method": "rejectsGlobalRowsOutsidePeriodEvenIfTheyAreNotOwned",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:10:57 EET",
+      "durationMs": "26"
+    },
+    {
+      "className": "com.erp.tests.framework.DefectExportContractTest",
+      "method": "rejectsMissingDuplicateForeignOrStaleRows",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:10:57 EET",
+      "durationMs": "177"
+    },
+    {
+      "className": "com.erp.tests.framework.DefectExportContractTest",
+      "method": "rejectsUnfilteredRowsInEmptyExport",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:10:57 EET",
+      "durationMs": "54"
+    },
+    {
+      "className": "com.erp.tests.framework.ProductionRunContractTest",
+      "method": "existingSingleOutputRequestUsesCurrentWireFields",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:10:50 EET",
+      "durationMs": "41"
+    },
+    {
+      "className": "com.erp.tests.framework.ProductionRunContractTest",
+      "method": "outputProjectionPreservesRunCountForExistingSingleOutputChecks",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:10:50 EET",
+      "durationMs": "36"
+    },
+    {
+      "className": "com.erp.tests.framework.UserMeResponsePermissionTest",
+      "method": "aggregatePermissionsUseGrantScopeToSeparateFullAndReadOnlyLocations",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:10:45 EET",
+      "durationMs": "11"
+    },
+    {
+      "className": "com.erp.tests.framework.UserMeResponsePermissionTest",
+      "method": "explicitLocationGrantIsAuthoritativeWhenAllowedStorageIdsLagsBehind",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:10:45 EET",
+      "durationMs": "2"
+    },
+    {
+      "className": "com.erp.tests.framework.UserMeResponsePermissionTest",
+      "method": "legacyPerLocationPermissionsRemainSupported",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:10:45 EET",
+      "durationMs": "2"
+    },
+    {
+      "className": "com.erp.tests.framework.BatchIdentityContractTest",
+      "method": "repeatedStockSeedingUsesDistinctNewExternalBatches",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:10:50 EET",
+      "durationMs": "19"
+    },
+    {
+      "className": "com.erp.tests.framework.BatchIdentityContractTest",
+      "method": "sendPreservesExistingBatchUuidAndRejectsMissingIdentity",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:10:50 EET",
+      "durationMs": "25"
+    },
+    {
+      "className": "com.erp.tests.framework.BatchIdentityContractTest",
+      "method": "writeOffPreservesDistinctUuidsForBatchesWithTheSameName",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:10:50 EET",
+      "durationMs": "47"
+    },
+    {
+      "className": "com.erp.tests.framework.BatchIdentityContractTest",
+      "method": "writeOffRejectsResponseThatLostBatchIdentity",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:10:50 EET",
+      "durationMs": "6"
+    },
+    {
+      "className": "com.erp.tests.framework.TechMapUpdateContractTest",
+      "method": "createForExplicitLocationEnablesAndBindsOnlyThatLocation",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:10:49 EET",
+      "durationMs": "111"
+    },
+    {
+      "className": "com.erp.tests.framework.TechMapUpdateContractTest",
+      "method": "createWithoutLocationsBindsRuntimePrimaryAndPreservesCallerRequest",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:10:50 EET",
+      "durationMs": "15"
+    },
+    {
+      "className": "com.erp.tests.framework.TechMapUpdateContractTest",
+      "method": "editSnapshotRetainsIndependentWeightSpecsWithoutMutatingReadback",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:10:50 EET",
+      "durationMs": "57"
+    },
+    {
+      "className": "com.erp.tests.framework.TechMapUpdateContractTest",
+      "method": "formPayloadOmitsDatabaseRowIdsAndKeepsBusinessValues",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:10:50 EET",
+      "durationMs": "17"
+    },
+    {
+      "className": "com.erp.tests.framework.TechMapUpdateContractTest",
+      "method": "mapRequestsSerializeUsageWithoutInventoryFields",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:10:50 EET",
+      "durationMs": "8"
+    },
+    {
+      "className": "com.erp.tests.framework.TechMapUpdateContractTest",
+      "method": "mutationStillRejectsBrokenBusinessFields",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:10:50 EET",
+      "durationMs": "161"
+    },
+    {
+      "className": "com.erp.tests.framework.TechMapUpdateContractTest",
+      "method": "mutationStillRejectsBrokenBusinessFields",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:10:50 EET",
+      "durationMs": "31"
+    },
+    {
+      "className": "com.erp.tests.framework.TechMapUpdateContractTest",
+      "method": "mutationStillRejectsBrokenBusinessFields",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:10:50 EET",
+      "durationMs": "22"
+    },
+    {
+      "className": "com.erp.tests.framework.TechMapUpdateContractTest",
+      "method": "mutationStillRejectsBrokenBusinessFields",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:10:50 EET",
+      "durationMs": "27"
+    },
+    {
+      "className": "com.erp.tests.framework.TechMapUpdateContractTest",
+      "method": "readsStillRequirePopulatedMetadata",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:10:50 EET",
+      "durationMs": "30"
+    },
+    {
+      "className": "com.erp.tests.framework.TechMapUpdateContractTest",
+      "method": "updateAcceptsResourceReferences",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:10:50 EET",
+      "durationMs": "23"
+    },
+    {
+      "className": "com.erp.tests.framework.LocalParallelOAuthRecoveryTest",
+      "method": "doesNotRetryFastCallbackRejection",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:10:22 EET",
+      "durationMs": "1138"
+    },
+    {
+      "className": "com.erp.tests.framework.LocalParallelOAuthRecoveryTest",
+      "method": "doesNotRetrySlowCallbackRejectionOutsideLocalParallelProfile",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:10:23 EET",
+      "durationMs": "5320"
+    },
+    {
+      "className": "com.erp.tests.framework.LocalParallelOAuthRecoveryTest",
+      "method": "preservesOAuthErrorWhenSecondCallbackAlsoFails",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:10:28 EET",
+      "durationMs": "11145"
+    },
+    {
+      "className": "com.erp.tests.framework.LocalParallelOAuthRecoveryTest",
+      "method": "restartsLocalAuthorizationWithNewCookiesAndCodeAfterSlowCallbackError",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:10:39 EET",
+      "durationMs": "5892"
+    },
+    {
+      "className": "com.erp.tests.framework.EquipmentCreateContractTest",
+      "method": "endpointMappingPreservesKitSpecifications",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:10:50 EET",
+      "durationMs": "18"
+    },
+    {
+      "className": "com.erp.tests.framework.EquipmentCreateContractTest",
+      "method": "groupFixtureReadsUnitsFromTheCreationEnvelope",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:10:50 EET",
+      "durationMs": "21"
+    },
+    {
+      "className": "com.erp.tests.framework.EquipmentCreateContractTest",
+      "method": "groupFixtureReadsUnitsFromTheCreationEnvelope",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:10:50 EET",
+      "durationMs": "13"
+    },
+    {
+      "className": "com.erp.tests.framework.EquipmentCreateContractTest",
+      "method": "groupFixtureReadsUnitsFromTheCreationEnvelope",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:10:50 EET",
+      "durationMs": "15"
+    },
+    {
+      "className": "com.erp.tests.framework.EquipmentCreateContractTest",
+      "method": "groupFixtureStillChecksTheRequestedCount",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:10:50 EET",
+      "durationMs": "17"
+    },
+    {
+      "className": "com.erp.tests.framework.EquipmentCreateContractTest",
+      "method": "rejectsMalformedCreationResponses",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:10:50 EET",
+      "durationMs": "8"
+    },
+    {
+      "className": "com.erp.tests.framework.EquipmentCreateContractTest",
+      "method": "rejectsMalformedCreationResponses",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:10:50 EET",
+      "durationMs": "7"
+    },
+    {
+      "className": "com.erp.tests.framework.EquipmentCreateContractTest",
+      "method": "rejectsMalformedCreationResponses",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:10:50 EET",
+      "durationMs": "10"
+    },
+    {
+      "className": "com.erp.tests.framework.EquipmentCreateContractTest",
+      "method": "rejectsMalformedCreationResponses",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:10:50 EET",
+      "durationMs": "8"
+    },
+    {
+      "className": "com.erp.tests.framework.EquipmentCreateContractTest",
+      "method": "rejectsMalformedCreationResponses",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:10:50 EET",
+      "durationMs": "8"
+    },
+    {
+      "className": "com.erp.tests.framework.EquipmentCreateContractTest",
+      "method": "rejectsMalformedCreationResponses",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:10:50 EET",
+      "durationMs": "9"
+    },
+    {
+      "className": "com.erp.tests.framework.EquipmentCreateContractTest",
+      "method": "rejectsMalformedCreationResponses",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:10:50 EET",
+      "durationMs": "9"
+    },
+    {
+      "className": "com.erp.tests.framework.EquipmentCreateContractTest",
+      "method": "rejectsMalformedCreationResponses",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:10:50 EET",
+      "durationMs": "10"
+    },
+    {
+      "className": "com.erp.tests.framework.EquipmentCreateContractTest",
+      "method": "singleFixtureReadsTheCreatedUnit",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:10:50 EET",
+      "durationMs": "12"
+    },
+    {
+      "className": "com.erp.tests.framework.RuntimeTestDataTest",
+      "method": "explicitActorBindingSurvives401WithoutProvisioningDefaultUsers",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:10:47 EET",
+      "durationMs": "16"
+    },
+    {
+      "className": "com.erp.tests.framework.RuntimeTestDataTest",
+      "method": "failedCreationIsNotCachedAsAUsableIdentity",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:10:47 EET",
+      "durationMs": "0"
+    },
+    {
+      "className": "com.erp.tests.framework.RuntimeTestDataTest",
+      "method": "legacyOverridesCannotSelectStandUsersOrLocations",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:10:47 EET",
+      "durationMs": "0"
+    },
+    {
+      "className": "com.erp.tests.framework.RuntimeTestDataTest",
+      "method": "locationProvisioningUsesAdminResponsesAndTracksEveryCreatedLocation",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:10:47 EET",
+      "durationMs": "2091"
+    },
+    {
+      "className": "com.erp.tests.framework.RuntimeTestDataTest",
+      "method": "missingSetupFailsBeforeAnyStandFallback",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:10:49 EET",
+      "durationMs": "7"
+    },
+    {
+      "className": "com.erp.tests.framework.RuntimeTestDataTest",
+      "method": "newSuiteDoesNotReusePreviousUsersOrLocationIds",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:10:49 EET",
+      "durationMs": "4"
+    },
+    {
+      "className": "com.erp.tests.framework.RuntimeTestDataTest",
+      "method": "packagedProfilesContainOnlyAdminApplicationCredentials",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:10:49 EET",
+      "durationMs": "12"
+    },
+    {
+      "className": "com.erp.tests.framework.RuntimeTestDataTest",
+      "method": "repeatedAndConcurrentAccessCreatesOneIdentityPerSlot",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:10:49 EET",
+      "durationMs": "12"
+    },
+    {
+      "className": "com.erp.tests.framework.NonSeriesExportContractTest",
+      "method": "acceptsExactWorkbook",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:10:57 EET",
+      "durationMs": "71"
+    },
+    {
+      "className": "com.erp.tests.framework.NonSeriesExportContractTest",
+      "method": "rejectsForeignMaterials",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:10:57 EET",
+      "durationMs": "42"
+    },
+    {
+      "className": "com.erp.tests.framework.NonSeriesExportContractTest",
+      "method": "rejectsForeignProducts",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:10:57 EET",
+      "durationMs": "35"
+    },
+    {
+      "className": "com.erp.tests.framework.NonSeriesExportContractTest",
+      "method": "rejectsMissingPerUnitHeader",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:10:57 EET",
+      "durationMs": "27"
+    },
+    {
+      "className": "com.erp.tests.framework.NonSeriesExportContractTest",
+      "method": "rejectsTextInsteadOfNumber",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:10:57 EET",
+      "durationMs": "29"
+    },
+    {
+      "className": "com.erp.tests.framework.NonSeriesExportContractTest",
+      "method": "rejectsUnmultipliedQuantity",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:10:57 EET",
+      "durationMs": "29"
+    },
+    {
+      "className": "com.erp.tests.framework.NonSeriesExportContractTest",
+      "method": "rejectsWrongDescription",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:10:57 EET",
+      "durationMs": "26"
+    },
+    {
+      "className": "com.erp.tests.framework.LocationProfileCatalogTest",
+      "method": "battalionParentPoolUsesGeneratedLocations",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:10:45 EET",
+      "durationMs": "50"
+    },
+    {
+      "className": "com.erp.tests.framework.LocationProfileCatalogTest",
+      "method": "battalionUnitProfileDefinesLocationWithoutMilitaryType",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:10:45 EET",
+      "durationMs": "16"
+    },
+    {
+      "className": "com.erp.tests.framework.LocationProfileCatalogTest",
+      "method": "tsukProfilesUseSharedParentPool",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:10:45 EET",
+      "durationMs": "2"
+    },
+    {
+      "className": "com.erp.tests.framework.RegressionSuiteCompletenessTest",
+      "method": "allRunnableErpTestsAreRegisteredInRegressionSuite",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:10:49 EET",
+      "durationMs": "260"
+    },
+    {
+      "className": "com.erp.tests.framework.FaitaUsageOracleTest",
+      "method": "compositeUsesEachPartMultiplierAndOneInitiator",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:10:55 EET",
+      "durationMs": "31"
+    },
+    {
+      "className": "com.erp.tests.framework.FaitaUsageOracleTest",
+      "method": "pmTakesPriorityOverItsSbsParent",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:10:55 EET",
+      "durationMs": "2"
+    },
+    {
+      "className": "com.erp.tests.framework.FaitaUsageOracleTest",
+      "method": "sbsIncludesDirectChildrenAndLeavesGrandchildrenAndUnknownOutside",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:10:55 EET",
+      "durationMs": "4"
+    },
+    {
+      "className": "com.erp.tests.framework.FaitaUsageOracleTest",
+      "method": "simpleUsesIdMappingAndIgnoresNameOnlyAliases",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:10:55 EET",
+      "durationMs": "2"
+    },
+    {
+      "className": "com.erp.tests.framework.FaitaUsageOracleTest",
+      "method": "utcBoundaryUsesKyivCalendarDateInSummerAndWinter",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:10:55 EET",
+      "durationMs": "6"
+    },
+    {
+      "className": "com.erp.tests.framework.FaitaUsageOracleTest",
+      "method": "zeroAndNullResourceMappingsDoNotCreatePhantomUsage",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:10:55 EET",
+      "durationMs": "3"
+    },
+    {
+      "className": "com.erp.tests.framework.PlanAnalyticsExportContractTest",
+      "method": "acceptsDecimalsZeroesAndSeparateUnits",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:10:52 EET",
+      "durationMs": "184"
+    },
+    {
+      "className": "com.erp.tests.framework.PlanAnalyticsExportContractTest",
+      "method": "primaryUsageIsIndependentOfLiveStock",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:10:52 EET",
+      "durationMs": "204"
+    },
+    {
+      "className": "com.erp.tests.framework.PlanAnalyticsExportContractTest",
+      "method": "primaryUsageRejectsIncorrectCells",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:10:53 EET",
+      "durationMs": "172"
+    },
+    {
+      "className": "com.erp.tests.framework.PlanAnalyticsExportContractTest",
+      "method": "primaryUsageRejectsIncorrectCells",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:10:53 EET",
+      "durationMs": "153"
+    },
+    {
+      "className": "com.erp.tests.framework.PlanAnalyticsExportContractTest",
+      "method": "primaryUsageRejectsIncorrectCells",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:10:53 EET",
+      "durationMs": "155"
+    },
+    {
+      "className": "com.erp.tests.framework.PlanAnalyticsExportContractTest",
+      "method": "primaryUsageRejectsIncorrectCells",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:10:53 EET",
+      "durationMs": "116"
+    },
+    {
+      "className": "com.erp.tests.framework.PlanAnalyticsExportContractTest",
+      "method": "primaryUsageRejectsIncorrectCells",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:10:53 EET",
+      "durationMs": "127"
+    },
+    {
+      "className": "com.erp.tests.framework.PlanAnalyticsExportContractTest",
+      "method": "primaryUsageRejectsIncorrectCells",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:10:53 EET",
+      "durationMs": "100"
+    },
+    {
+      "className": "com.erp.tests.framework.PlanAnalyticsExportContractTest",
+      "method": "primaryUsageRejectsIncorrectCells",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:10:54 EET",
+      "durationMs": "98"
+    },
+    {
+      "className": "com.erp.tests.framework.PlanAnalyticsExportContractTest",
+      "method": "rejectsBrokenExport",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:10:54 EET",
+      "durationMs": "79"
+    },
+    {
+      "className": "com.erp.tests.framework.PlanAnalyticsExportContractTest",
+      "method": "rejectsBrokenExport",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:10:54 EET",
+      "durationMs": "79"
+    },
+    {
+      "className": "com.erp.tests.framework.PlanAnalyticsExportContractTest",
+      "method": "rejectsBrokenExport",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:10:54 EET",
+      "durationMs": "99"
+    },
+    {
+      "className": "com.erp.tests.framework.PlanAnalyticsExportContractTest",
+      "method": "rejectsBrokenExport",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:10:54 EET",
+      "durationMs": "99"
+    },
+    {
+      "className": "com.erp.tests.framework.PlanAnalyticsExportContractTest",
+      "method": "rejectsBrokenExport",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:10:54 EET",
+      "durationMs": "54"
+    },
+    {
+      "className": "com.erp.tests.framework.PlanAnalyticsExportContractTest",
+      "method": "rejectsBrokenExport",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:10:54 EET",
+      "durationMs": "101"
+    },
+    {
+      "className": "com.erp.tests.framework.PlanAnalyticsExportContractTest",
+      "method": "rejectsBrokenExport",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:10:54 EET",
+      "durationMs": "137"
+    },
+    {
+      "className": "com.erp.tests.framework.PlanAnalyticsExportContractTest",
+      "method": "rejectsBrokenExport",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:10:54 EET",
+      "durationMs": "87"
+    },
+    {
+      "className": "com.erp.tests.framework.PlanAnalyticsExportContractTest",
+      "method": "rejectsBrokenExport",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:10:54 EET",
+      "durationMs": "95"
+    },
+    {
+      "className": "com.erp.tests.framework.PlanAnalyticsExportContractTest",
+      "method": "rejectsBrokenExport",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:10:54 EET",
+      "durationMs": "86"
+    },
+    {
+      "className": "com.erp.utils.helpers.InventorySnapshotContractTest",
+      "method": "failuresCannotBecomeZeroStock",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:10:59 EET",
+      "durationMs": "14"
+    },
+    {
+      "className": "com.erp.utils.helpers.InventorySnapshotContractTest",
+      "method": "failuresCannotBecomeZeroStock",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:10:59 EET",
+      "durationMs": "2"
+    },
+    {
+      "className": "com.erp.utils.helpers.InventorySnapshotContractTest",
+      "method": "failuresCannotBecomeZeroStock",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:10:59 EET",
+      "durationMs": "2"
+    },
+    {
+      "className": "com.erp.utils.helpers.InventorySnapshotContractTest",
+      "method": "failuresCannotBecomeZeroStock",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:10:59 EET",
+      "durationMs": "2"
+    },
+    {
+      "className": "com.erp.utils.helpers.InventorySnapshotContractTest",
+      "method": "failuresCannotBecomeZeroStock",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:10:59 EET",
+      "durationMs": "3"
+    },
+    {
+      "className": "com.erp.utils.helpers.InventorySnapshotContractTest",
+      "method": "failuresCannotBecomeZeroStock",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:10:59 EET",
+      "durationMs": "27"
+    },
+    {
+      "className": "com.erp.utils.helpers.InventorySnapshotContractTest",
+      "method": "failuresCannotBecomeZeroStock",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:10:59 EET",
+      "durationMs": "18"
+    },
+    {
+      "className": "com.erp.utils.helpers.InventorySnapshotContractTest",
+      "method": "missingResponseIsAnError",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:10:59 EET",
+      "durationMs": "2"
+    },
+    {
+      "className": "com.erp.utils.helpers.InventorySnapshotContractTest",
+      "method": "validEmptyPageRepresentsZeroStock",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:10:59 EET",
+      "durationMs": "23"
+    },
+    {
+      "className": "com.erp.tests.framework.XlsxColumnContractTest",
+      "method": "numericCountCannotHideTextAmountInAnyRow",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:10:50 EET",
+      "durationMs": "1759"
+    },
+    {
+      "className": "com.erp.tests.framework.XlsxColumnContractTest",
+      "method": "readsTwoReportMetricsByHeaderEvenWhenTheirColumnsAreReordered",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:10:52 EET",
+      "durationMs": "73"
+    },
+    {
+      "className": "com.erp.tests.framework.XlsxColumnContractTest",
+      "method": "selectsNamedColumnAndChecksEveryAmount",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:10:52 EET",
+      "durationMs": "45"
+    },
+    {
+      "className": "com.erp.tests.framework.DisassembleExportContractTest",
+      "method": "acceptsAgreedSixColumnsWithoutBatchOrTechMap",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:10:58 EET",
+      "durationMs": "68"
+    },
+    {
+      "className": "com.erp.tests.framework.DisassembleExportContractTest",
+      "method": "acceptsOptionalColumnsAlongsideRequiredBusinessData",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:10:58 EET",
+      "durationMs": "29"
+    },
+    {
+      "className": "com.erp.tests.framework.DisassembleExportContractTest",
+      "method": "rejectsCorruptOrUnfilteredExport",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:10:58 EET",
+      "durationMs": "26"
+    },
+    {
+      "className": "com.erp.tests.framework.DisassembleExportContractTest",
+      "method": "rejectsCorruptOrUnfilteredExport",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:10:58 EET",
+      "durationMs": "31"
+    },
+    {
+      "className": "com.erp.tests.framework.DisassembleExportContractTest",
+      "method": "rejectsCorruptOrUnfilteredExport",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:10:58 EET",
+      "durationMs": "25"
+    },
+    {
+      "className": "com.erp.tests.framework.DisassembleExportContractTest",
+      "method": "rejectsCorruptOrUnfilteredExport",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:10:58 EET",
+      "durationMs": "25"
+    },
+    {
+      "className": "com.erp.tests.framework.DisassembleExportContractTest",
+      "method": "rejectsCorruptOrUnfilteredExport",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:10:58 EET",
+      "durationMs": "23"
+    },
+    {
+      "className": "com.erp.tests.framework.DisassembleExportContractTest",
+      "method": "rejectsCorruptOrUnfilteredExport",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:10:58 EET",
+      "durationMs": "23"
+    },
+    {
+      "className": "com.erp.tests.framework.DisassembleExportContractTest",
+      "method": "rejectsCorruptOrUnfilteredExport",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:10:58 EET",
+      "durationMs": "28"
+    },
+    {
+      "className": "com.erp.tests.framework.DisassembleExportContractTest",
+      "method": "rejectsCorruptOrUnfilteredExport",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:10:58 EET",
+      "durationMs": "27"
+    },
+    {
+      "className": "com.erp.tests.framework.DisassembleExportContractTest",
+      "method": "rejectsCorruptOrUnfilteredExport",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:10:58 EET",
+      "durationMs": "29"
+    },
+    {
+      "className": "com.erp.tests.framework.DisassembleExportContractTest",
+      "method": "rejectsCorruptOrUnfilteredExport",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:10:58 EET",
+      "durationMs": "34"
+    },
+    {
+      "className": "com.erp.utils.config.DotEnvLoaderTest",
+      "method": "mapsContainerEnvironmentWithoutOverridingCliProperties",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:10:49 EET",
+      "durationMs": "2"
+    },
+    {
+      "className": "com.erp.tests.framework.CleanupIsolationTest$CleanupLifecycleCases",
+      "method": "firstTestCreatesTwoStoragesThatCannotBeArchivedYet",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:10:59 EET",
+      "durationMs": "41"
+    },
+    {
+      "className": "com.erp.tests.framework.CleanupIsolationTest$CleanupLifecycleCases",
+      "method": "secondTestCreatesTwoStoragesThatCanBeArchived",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:10:59 EET",
+      "durationMs": "27"
+    },
+    {
+      "className": "com.erp.tests.framework.CleanupIsolationTest",
+      "method": "cleanupCannotClaimAnExistingStorageOrTouchItsStock",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:10:46 EET",
+      "durationMs": "25"
+    },
+    {
+      "className": "com.erp.tests.framework.CleanupIsolationTest",
+      "method": "concurrentRegistrationsAreRetainedAndMalformedCreatesCannotClaimOwnership",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:10:46 EET",
+      "durationMs": "376"
+    },
+    {
+      "className": "com.erp.tests.framework.CleanupIsolationTest",
+      "method": "holdCleanupSkipsForeignOrdersAndFindsOwnedOrdersBeyondFirstPage",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:10:46 EET",
+      "durationMs": "300"
+    },
+    {
+      "className": "com.erp.tests.framework.CleanupIsolationTest",
+      "method": "onlySuccessfulCreatesConferOwnershipAcrossExecutors",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:10:46 EET",
+      "durationMs": "37"
+    },
+    {
+      "className": "com.erp.tests.framework.CleanupIsolationTest",
+      "method": "overriddenAfterMethodDefersFailedArchivesUntilTheClassRetry",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:10:46 EET",
+      "durationMs": "123"
+    },
+    {
+      "className": "com.erp.tests.framework.CleanupIsolationTest",
+      "method": "prefixPurgeCannotDeleteOtherRunsIdenticallyNamedRegions",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:10:46 EET",
+      "durationMs": "38"
+    },
+    {
+      "className": "com.erp.tests.framework.CleanupIsolationTest",
+      "method": "queryParameterExecutionAlsoTracksSuccessfulCreates",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:10:46 EET",
+      "durationMs": "27"
+    },
+    {
+      "className": "com.erp.tests.framework.CleanupIsolationTest",
+      "method": "rawDeleteAndUnarchiveUpdatePendingCleanupWithoutLosingOwnership",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:10:47 EET",
+      "durationMs": "32"
+    },
+    {
+      "className": "com.erp.tests.framework.CleanupIsolationTest",
+      "method": "regionCleanupRetainsFailuresAndDoesNotNeedCatalogSearch",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:10:47 EET",
+      "durationMs": "75"
+    },
+    {
+      "className": "com.erp.tests.framework.CleanupIsolationTest",
+      "method": "storageSweepUsesRegisteredIdsAndRetriesFailures",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:10:47 EET",
+      "durationMs": "49"
+    },
+    {
+      "className": "com.erp.tests.framework.CleanupIsolationTest",
+      "method": "trackedCleanupArchivesChildBeforeItsParent",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:10:47 EET",
+      "durationMs": "81"
+    },
+    {
+      "className": "com.erp.tests.framework.CleanupIsolationTest",
+      "method": "visibilityPurgeLeavesForeignMembershipsAndGrantsUntouched",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:10:47 EET",
+      "durationMs": "110"
+    },
+    {
+      "className": "com.erp.tests.framework.TcmResultOutboxTest",
+      "method": "concurrentAppendsProduceCompleteRecords",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:10:09 EET",
+      "durationMs": "723"
+    },
+    {
+      "className": "com.erp.tests.framework.TcmResultOutboxTest",
+      "method": "defaultPathsAreIsolatedByRunId",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:10:10 EET",
+      "durationMs": "23"
+    },
+    {
+      "className": "com.erp.tests.framework.TcmResultOutboxTest",
+      "method": "deliveryMarkerBelongsToItsRun",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:10:10 EET",
+      "durationMs": "37"
+    },
+    {
+      "className": "com.erp.tests.framework.TcmResultOutboxTest",
+      "method": "filtersForeignAndLegacyResultsWhenAnExplicitPathIsReused",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:10:10 EET",
+      "durationMs": "32"
+    },
+    {
+      "className": "com.erp.tests.framework.TcmResultOutboxTest",
+      "method": "roundTripsControlCharactersAndRecoversCompleteRecords",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:10:10 EET",
+      "durationMs": "31"
+    },
+    {
+      "className": "com.erp.tests.framework.TcmResultOutboxTest",
+      "method": "runnerCanForwardResultRowsToStrictTcmDto",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:10:10 EET",
+      "durationMs": "130"
+    },
+    {
+      "className": "com.erp.tests.framework.LowValueWriteOffExportContractTest",
+      "method": "acceptsExactDecimalAndEmptyWorkbooks",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:10:58 EET",
+      "durationMs": "85"
+    },
+    {
+      "className": "com.erp.tests.framework.LowValueWriteOffExportContractTest",
+      "method": "comparesReasonAndOptionalNotesIndependently",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:10:58 EET",
+      "durationMs": "106"
+    },
+    {
+      "className": "com.erp.tests.framework.LowValueWriteOffExportContractTest",
+      "method": "rejectsMissingAndDuplicateOperations",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:10:58 EET",
+      "durationMs": "105"
+    },
+    {
+      "className": "com.erp.tests.framework.LowValueWriteOffExportContractTest",
+      "method": "rejectsTextInsteadOfNumericAmount",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:10:58 EET",
+      "durationMs": "28"
+    },
+    {
+      "className": "com.erp.tests.framework.LowValueWriteOffExportContractTest",
+      "method": "rejectsWrongDecimalAndForeignResource",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:10:58 EET",
+      "durationMs": "60"
+    },
+    {
+      "className": "com.erp.tests.framework.LowValueWriteOffExportContractTest",
+      "method": "requiresExactColumnNamesAndOrder",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:10:58 EET",
+      "durationMs": "62"
+    }
+  ],
+  "configuration": [
+    {
+      "className": "com.erp.tests.framework.TcmReportListenerTest",
+      "method": "startLocalTcm",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:10:45 EET",
+      "durationMs": "13"
+    },
+    {
+      "className": "com.erp.tests.framework.TcmReportListenerTest",
+      "method": "stopLocalTcm",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:10:46 EET",
+      "durationMs": "6"
+    },
+    {
+      "className": "com.erp.tests.framework.HttpClientInfrastructureTest",
+      "method": "startLocalServer",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:10:10 EET",
+      "durationMs": "140"
+    },
+    {
+      "className": "com.erp.tests.framework.HttpClientInfrastructureTest",
+      "method": "stopLocalServer",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:10:22 EET",
+      "durationMs": "9"
+    },
+    {
+      "className": "com.erp.tests.framework.RuntimeTestDataTest",
+      "method": "reset",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:10:47 EET",
+      "durationMs": "0"
+    },
+    {
+      "className": "com.erp.tests.framework.RuntimeTestDataTest",
+      "method": "reset",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:10:47 EET",
+      "durationMs": "0"
+    },
+    {
+      "className": "com.erp.tests.framework.RuntimeTestDataTest",
+      "method": "reset",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:10:47 EET",
+      "durationMs": "0"
+    },
+    {
+      "className": "com.erp.tests.framework.RuntimeTestDataTest",
+      "method": "reset",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:10:49 EET",
+      "durationMs": "0"
+    },
+    {
+      "className": "com.erp.tests.framework.RuntimeTestDataTest",
+      "method": "reset",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:10:49 EET",
+      "durationMs": "0"
+    },
+    {
+      "className": "com.erp.tests.framework.RuntimeTestDataTest",
+      "method": "reset",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:10:49 EET",
+      "durationMs": "1"
+    },
+    {
+      "className": "com.erp.tests.framework.RuntimeTestDataTest",
+      "method": "reset",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:10:49 EET",
+      "durationMs": "1"
+    },
+    {
+      "className": "com.erp.tests.framework.RuntimeTestDataTest",
+      "method": "reset",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:10:49 EET",
+      "durationMs": "0"
+    },
+    {
+      "className": "com.erp.tests.framework.CleanupIsolationTest$CleanupLifecycleCases",
+      "method": "cleanupAfterMethod",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:10:59 EET",
+      "durationMs": "2"
+    },
+    {
+      "className": "com.erp.tests.framework.CleanupIsolationTest$CleanupLifecycleCases",
+      "method": "cleanupAfterMethod",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:11:00 EET",
+      "durationMs": "7"
+    },
+    {
+      "className": "com.erp.tests.framework.CleanupIsolationTest$CleanupLifecycleCases",
+      "method": "retryAfterClass",
+      "status": "PASS",
+      "startedAt": "2026-12-07T16:11:00 EET",
+      "durationMs": "0"
+    }
+  ]
+}

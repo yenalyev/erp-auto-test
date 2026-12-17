@@ -1,0 +1,113 @@
+[
+  {
+    "name": "[TC-GP-SELECT-API-004] readerCannotRegeneratePlans",
+    "fullName": "com.erp.tests.ui.GlobalPlanSelectiveRegenerationTest.readerCannotRegeneratePlans",
+    "file": "1ccd00af-c468-498e-b6a8-0ec29ca4679b-result.json",
+    "status": "passed",
+    "attachments": []
+  },
+  {
+    "name": "[TC-GP-SELECT-API-006] concurrentRegenerationReplayIsIdempotent",
+    "fullName": "com.erp.tests.ui.GlobalPlanSelectiveRegenerationTest.concurrentRegenerationReplayIsIdempotent",
+    "file": "598bf444-6fbf-4617-975b-42b99cd442a3-result.json",
+    "status": "passed",
+    "attachments": [
+      {
+        "name": "Selective regeneration concurrent intervals",
+        "source": "e81a111b-04cf-4f65-b588-ecd02b94cfa7-attachment.txt",
+        "type": "text/plain"
+      },
+      {
+        "name": "Selective generation persisted state",
+        "source": "592dd228-06bf-4728-8a3d-5b2c4c1cedba-attachment.txt",
+        "type": "text/plain"
+      }
+    ]
+  },
+  {
+    "name": "[TC-GP-SELECT-UI-002] explicitUiChoicePreservesOtherLocations",
+    "fullName": "com.erp.tests.ui.GlobalPlanSelectiveRegenerationTest.explicitUiChoicePreservesOtherLocations",
+    "file": "91ba1832-88ac-480b-aa44-22c3e2303619-result.json",
+    "status": "passed",
+    "attachments": [
+      {
+        "name": "Selective generation persisted state",
+        "source": "177ecd79-31a0-4d1f-b375-514128c03560-attachment.txt",
+        "type": "text/plain"
+      }
+    ]
+  },
+  {
+    "name": "[TC-GP-SELECT-API-002] explicitConflictChoiceUpdatesAffectedLocationOnly",
+    "fullName": "com.erp.tests.ui.GlobalPlanSelectiveRegenerationTest.explicitConflictChoiceUpdatesAffectedLocationOnly",
+    "file": "94845dc3-ef5f-4d32-bdaa-ee63f3a6fd1f-result.json",
+    "status": "passed",
+    "attachments": [
+      {
+        "name": "Explicit conflict preview",
+        "source": "3d873106-3f50-4f45-9e45-f471e40e8dde-attachment.txt",
+        "type": "text/plain"
+      },
+      {
+        "name": "Selective generation persisted state",
+        "source": "80187075-8597-49c8-b8ab-eb9b411329bb-attachment.txt",
+        "type": "text/plain"
+      }
+    ]
+  },
+  {
+    "name": "[TC-GP-SELECT-API-001] unaffectedManualChangesSurviveRecalculationAndReplay",
+    "fullName": "com.erp.tests.ui.GlobalPlanSelectiveRegenerationTest.unaffectedManualChangesSurviveRecalculationAndReplay",
+    "file": "b9ad8094-5f17-4d25-a824-392773fd806a-result.json",
+    "status": "passed",
+    "attachments": [
+      {
+        "name": "Selective preview",
+        "source": "4e8a3f25-a4d2-43dd-bcfa-4b9202b273ea-attachment.txt",
+        "type": "text/plain"
+      },
+      {
+        "name": "Selective generation persisted state",
+        "source": "65ca93c0-16cd-4d17-9d85-346c649df5bc-attachment.txt",
+        "type": "text/plain"
+      },
+      {
+        "name": "Selective generation persisted state",
+        "source": "8fcd2e2d-63f3-419f-acb4-82e75918bd78-attachment.txt",
+        "type": "text/plain"
+      }
+    ]
+  },
+  {
+    "name": "[TC-GP-SELECT-UI-001] previewCancellationPreservesAllManualPlans",
+    "fullName": "com.erp.tests.ui.GlobalPlanSelectiveRegenerationTest.previewCancellationPreservesAllManualPlans",
+    "file": "c1a10e1a-f901-46d1-bc34-681993c909fe-result.json",
+    "status": "passed",
+    "attachments": []
+  },
+  {
+    "name": "[TC-GP-SELECT-API-003] staleSnapshotDoesNotDestroyManualPlans",
+    "fullName": "com.erp.tests.ui.GlobalPlanSelectiveRegenerationTest.staleSnapshotDoesNotDestroyManualPlans",
+    "file": "de7454c6-e9a7-4a2f-b106-598b99a5d274-result.json",
+    "status": "passed",
+    "attachments": []
+  },
+  {
+    "name": "[TC-GP-SELECT-API-005] concurrentUnrelatedManualEditIsPreserved",
+    "fullName": "com.erp.tests.ui.GlobalPlanSelectiveRegenerationTest.concurrentUnrelatedManualEditIsPreserved",
+    "file": "e9cc0982-3688-4183-a62f-31b58aebff12-result.json",
+    "status": "passed",
+    "attachments": [
+      {
+        "name": "Selective regeneration concurrent intervals",
+        "source": "6f06f313-2929-41f1-9d43-60d00e4670e0-attachment.txt",
+        "type": "text/plain"
+      },
+      {
+        "name": "Selective generation persisted state",
+        "source": "b30aa2ea-8d81-49e9-8c54-d6b96ac1b002-attachment.txt",
+        "type": "text/plain"
+      }
+    ]
+  }
+]

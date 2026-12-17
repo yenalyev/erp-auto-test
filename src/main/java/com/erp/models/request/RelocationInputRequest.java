@@ -22,4 +22,5 @@ public class RelocationInputRequest extends RelocationRequest {
     private String invoiceNumber;
     private Boolean isPaidByCash;
     private BigDecimal paidAmount;
+    private java.util.Map<String, Object> supplierInvoice;
 }

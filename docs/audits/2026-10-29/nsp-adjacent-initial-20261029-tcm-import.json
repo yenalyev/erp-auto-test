@@ -1,0 +1,150 @@
+{
+  "remoteRunId": "nsp-adjacent-initial-20261029",
+  "runName": "nsp-adjacent-initial-20261029",
+  "buildName": "CPMA-1066",
+  "environment": "dev",
+  "suite": "non-series-transfer",
+  "featureId": 32,
+  "results": [
+    {
+      "testCaseId": "TC-NSP-ADJ-API-012",
+      "status": "PASS",
+      "durationMs": 25806,
+      "executedAt": "2026-10-29T10:46:36",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-NSP-ADJ-API-010",
+      "status": "FAIL",
+      "durationMs": 5036,
+      "executedAt": "2026-10-29T10:47:21",
+      "errorMessage": "Expecting all elements of:\n  [io.restassured.internal.RestAssuredResponseImpl@150a9b58]\nto satisfy given requirements, but these elements did not:\n\nio.restassured.internal.RestAssuredResponseImpl@150a9b58\nerror: java.lang.AssertionError: [Something went wrong] \nExpecting actual:\n  500\nto be in:\n  [400, 409, 422]\n\nat com.erp.tests.functional.non_series_production.NonSeriesAdjacentApiTest.rejected(NonSeriesAdjacentApiTest.java:472)\nat com.erp.tests.functional.non_series_production.NonSeriesAdjacentApiTest.concurrentDefectAndSendCannotSpendSameOutputTwice(NonSeriesAdjacentApiTest.java:225)\nat java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)\n...(30 remaining lines not displayed - this can be changed with Assertions.setMaxStackTraceElementsDisplayed)"
+    },
+    {
+      "testCaseId": "TC-NSP-ADJ-API-011",
+      "status": "PASS",
+      "durationMs": 9732,
+      "executedAt": "2026-10-29T10:47:40",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-NSP-ADJ-API-014",
+      "status": "FAIL",
+      "durationMs": 3465,
+      "executedAt": "2026-10-29T10:48:07",
+      "errorMessage": "[Something went wrong] \nexpected: 200\n but was: 500"
+    },
+    {
+      "testCaseId": "TC-NSP-ADJ-API-013",
+      "status": "FAIL",
+      "durationMs": 8399,
+      "executedAt": "2026-10-29T10:48:25",
+      "errorMessage": "[{\"errors\":[{\"field\":null,\"messages\":[\"Неможливо відмінити виробництво — продукт \\\"nsp-transfer-1dd72090-418b-48dc-be74-38a5c6a4bb5a-product\\\" вже було частково або повністю використано з цієї партії\"]}]}] \nexpected: 200\n but was: 400"
+    },
+    {
+      "testCaseId": "TC-NSP-ADJ-API-005",
+      "status": "PASS",
+      "durationMs": 32780,
+      "executedAt": "2026-10-29T10:48:56",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-NSP-ADJ-API-020",
+      "status": "PASS",
+      "durationMs": 42664,
+      "executedAt": "2026-10-29T10:49:55",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-NSP-ADJ-API-006",
+      "status": "FAIL",
+      "durationMs": 9915,
+      "executedAt": "2026-10-29T10:51:07",
+      "errorMessage": "[Something went wrong] \nexpected: 200\n but was: 500"
+    },
+    {
+      "testCaseId": "TC-NSP-ADJ-API-015",
+      "status": "FAIL",
+      "durationMs": 4241,
+      "executedAt": "2026-10-29T10:51:33",
+      "errorMessage": "[CPMA-1066 create: {\"errors\":[{\"field\":\"resourceUsageList[0].batchUuid\",\"messages\":[\"Для ресурсу \\\"nsp-transfer-7b4e4b93-343c-4bb1-a650-1f7971b7b530-product\\\" вибір партії на цій локації не ввімкнено\"]}]}] \nexpected: 200\n but was: 400"
+    },
+    {
+      "testCaseId": "TC-NSP-ADJ-API-019",
+      "status": "PASS",
+      "durationMs": 10625,
+      "executedAt": "2026-10-29T10:51:51",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-NSP-ADJ-API-002",
+      "status": "FAIL",
+      "durationMs": 6272,
+      "executedAt": "2026-10-29T10:52:19",
+      "errorMessage": "[Something went wrong] \nexpected: 200\n but was: 500"
+    },
+    {
+      "testCaseId": "TC-NSP-ADJ-API-009",
+      "status": "FAIL",
+      "durationMs": 10305,
+      "executedAt": "2026-10-29T10:52:52",
+      "errorMessage": "Fixture setup critical failure: PUT approve inventory process (status=502, body=Bad Gateway, request=Request method: PUT Request URI: https://dev.cukerochka.sbs/server/api/v1/storages/inventory Proxy: <none> Request params: <none> Query params: <none> Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=application/json Cookies: <redacted> Multiparts: <none> Body: { \"storageId\": 6344, \"comment\": \"nsp-transfer-ea80b148-8fee-4488-b8e2-0e5c73bbd06d\" })"
+    },
+    {
+      "testCaseId": "TC-NSP-ADJ-API-007",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "executedAt": "2026-10-29T10:53:02",
+      "errorMessage": "[Preserve stock/batches if prerequisite cleanup failed] \nExpecting empty but was: [\"java.lang.RuntimeException: Fixture setup critical failure: GET inventory process state (status=503, body=no available server, request=Request method: GET Request URI: https://dev.cukerochka.sbs/server/api/v1/storages/6344/inventory/state Proxy: <none> Request params: <none> Query params: <none> Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=application/json Cookies: <redacted> Multiparts: <none> Body: <none>)\"]"
+    },
+    {
+      "testCaseId": "TC-NSP-ADJ-API-003",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "executedAt": "2026-10-29T10:53:02",
+      "errorMessage": "[Preserve stock/batches if prerequisite cleanup failed] \nExpecting empty but was: [\"java.lang.RuntimeException: Fixture setup critical failure: GET inventory process state (status=503, body=no available server, request=Request method: GET Request URI: https://dev.cukerochka.sbs/server/api/v1/storages/6344/inventory/state Proxy: <none> Request params: <none> Query params: <none> Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=application/json Cookies: <redacted> Multiparts: <none> Body: <none>)\"]"
+    },
+    {
+      "testCaseId": "TC-NSP-ADJ-API-017",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "executedAt": "2026-10-29T10:53:02",
+      "errorMessage": "[Preserve stock/batches if prerequisite cleanup failed] \nExpecting empty but was: [\"java.lang.RuntimeException: Fixture setup critical failure: GET inventory process state (status=503, body=no available server, request=Request method: GET Request URI: https://dev.cukerochka.sbs/server/api/v1/storages/6344/inventory/state Proxy: <none> Request params: <none> Query params: <none> Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=application/json Cookies: <redacted> Multiparts: <none> Body: <none>)\"]"
+    },
+    {
+      "testCaseId": "TC-NSP-ADJ-API-018",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "executedAt": "2026-10-29T10:53:02",
+      "errorMessage": "[Preserve stock/batches if prerequisite cleanup failed] \nExpecting empty but was: [\"java.lang.RuntimeException: Fixture setup critical failure: GET inventory process state (status=503, body=no available server, request=Request method: GET Request URI: https://dev.cukerochka.sbs/server/api/v1/storages/6344/inventory/state Proxy: <none> Request params: <none> Query params: <none> Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=application/json Cookies: <redacted> Multiparts: <none> Body: <none>)\"]"
+    },
+    {
+      "testCaseId": "TC-NSP-ADJ-API-016",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "executedAt": "2026-10-29T10:53:02",
+      "errorMessage": "[Preserve stock/batches if prerequisite cleanup failed] \nExpecting empty but was: [\"java.lang.RuntimeException: Fixture setup critical failure: GET inventory process state (status=503, body=no available server, request=Request method: GET Request URI: https://dev.cukerochka.sbs/server/api/v1/storages/6344/inventory/state Proxy: <none> Request params: <none> Query params: <none> Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=application/json Cookies: <redacted> Multiparts: <none> Body: <none>)\"]"
+    },
+    {
+      "testCaseId": "TC-NSP-ADJ-API-008",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "executedAt": "2026-10-29T10:53:03",
+      "errorMessage": "[Preserve stock/batches if prerequisite cleanup failed] \nExpecting empty but was: [\"java.lang.RuntimeException: Fixture setup critical failure: GET inventory process state (status=503, body=no available server, request=Request method: GET Request URI: https://dev.cukerochka.sbs/server/api/v1/storages/6344/inventory/state Proxy: <none> Request params: <none> Query params: <none> Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=application/json Cookies: <redacted> Multiparts: <none> Body: <none>)\"]"
+    },
+    {
+      "testCaseId": "TC-NSP-ADJ-API-001",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "executedAt": "2026-10-29T10:53:03",
+      "errorMessage": "[Preserve stock/batches if prerequisite cleanup failed] \nExpecting empty but was: [\"java.lang.RuntimeException: Fixture setup critical failure: GET inventory process state (status=503, body=no available server, request=Request method: GET Request URI: https://dev.cukerochka.sbs/server/api/v1/storages/6344/inventory/state Proxy: <none> Request params: <none> Query params: <none> Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=application/json Cookies: <redacted> Multiparts: <none> Body: <none>)\"]"
+    },
+    {
+      "testCaseId": "TC-NSP-ADJ-API-004",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "executedAt": "2026-10-29T10:53:03",
+      "errorMessage": "[Preserve stock/batches if prerequisite cleanup failed] \nExpecting empty but was: [\"java.lang.RuntimeException: Fixture setup critical failure: GET inventory process state (status=503, body=no available server, request=Request method: GET Request URI: https://dev.cukerochka.sbs/server/api/v1/storages/6344/inventory/state Proxy: <none> Request params: <none> Query params: <none> Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=application/json Cookies: <redacted> Multiparts: <none> Body: <none>)\"]"
+    }
+  ]
+}

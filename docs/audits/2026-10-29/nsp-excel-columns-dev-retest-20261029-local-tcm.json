@@ -1,0 +1,193 @@
+{
+  "endpoint": "http://localhost:18100",
+  "importResult": {
+    "runId": 344,
+    "matched": 15,
+    "created": 15,
+    "updated": 0,
+    "skippedManual": 0,
+    "skippedOutOfScope": 0,
+    "unmatched": [],
+    "outOfScope": []
+  },
+  "saved": {
+    "id": 344,
+    "name": "AUTO nsp-excel-columns-dev-retest-20261029",
+    "status": "COMPLETED",
+    "environment": "dev",
+    "version": null,
+    "assignee": "autotest",
+    "testPlanId": 26,
+    "testPlanName": "AUTO TP REQ-NSP-EXCEL",
+    "startedAt": "2026-10-29T09:00:23.974129",
+    "completedAt": "2026-10-29T09:00:24.416035",
+    "createdAt": "2026-10-29T09:00:23.974263",
+    "items": [
+      {
+        "id": 21753,
+        "testId": "TC-NSP-XLSX-API-001",
+        "title": "Повний файл і поля виробів",
+        "status": "SKIPPED",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-NSP-XLSX-API-001",
+        "executedAt": "2026-10-29T10:47:12"
+      },
+      {
+        "id": 21754,
+        "testId": "TC-NSP-XLSX-API-002",
+        "title": "Назва виробу",
+        "status": "SKIPPED",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-NSP-XLSX-API-002",
+        "executedAt": "2026-10-29T10:47:12"
+      },
+      {
+        "id": 21755,
+        "testId": "TC-NSP-XLSX-API-003",
+        "title": "Експорт без застарілого статусу",
+        "status": "SKIPPED",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-NSP-XLSX-API-003",
+        "executedAt": "2026-10-29T10:47:12"
+      },
+      {
+        "id": 21756,
+        "testId": "TC-NSP-XLSX-API-004",
+        "title": "Період і його межі",
+        "status": "SKIPPED",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-NSP-XLSX-API-004",
+        "executedAt": "2026-10-29T10:47:12"
+      },
+      {
+        "id": 21757,
+        "testId": "TC-NSP-XLSX-API-005",
+        "title": "Матеріал і перетин усіх фільтрів",
+        "status": "SKIPPED",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-NSP-XLSX-API-005",
+        "executedAt": "2026-10-29T10:47:12"
+      },
+      {
+        "id": 21758,
+        "testId": "TC-NSP-XLSX-API-006",
+        "title": "Порожній результат і нові фільтри",
+        "status": "SKIPPED",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-NSP-XLSX-API-006",
+        "executedAt": "2026-10-29T10:47:12"
+      },
+      {
+        "id": 21759,
+        "testId": "TC-NSP-XLSX-API-007",
+        "title": "Усі сторінки та локації без мутацій",
+        "status": "SKIPPED",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-NSP-XLSX-API-007",
+        "executedAt": "2026-10-29T10:47:12"
+      },
+      {
+        "id": 21760,
+        "testId": "TC-NSP-XLSX-API-008",
+        "title": "Кількість на одиницю",
+        "status": "SKIPPED",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-NSP-XLSX-API-008",
+        "executedAt": "2026-10-29T10:47:12"
+      },
+      {
+        "id": 21761,
+        "testId": "TC-NSP-XLSX-API-009",
+        "title": "Розрахована кількість матеріалу",
+        "status": "SKIPPED",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-NSP-XLSX-API-009",
+        "executedAt": "2026-10-29T10:47:12"
+      },
+      {
+        "id": 21762,
+        "testId": "TC-NSP-XLSX-API-010",
+        "title": "Опис виробництва",
+        "status": "SKIPPED",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-NSP-XLSX-API-010",
+        "executedAt": "2026-10-29T10:47:12"
+      },
+      {
+        "id": 21763,
+        "testId": "TC-NSP-XLSX-UI-001",
+        "title": "Кожен активний UI-фільтр",
+        "status": "SKIPPED",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-NSP-XLSX-UI-001",
+        "executedAt": "2026-10-29T10:48:00"
+      },
+      {
+        "id": 21764,
+        "testId": "TC-NSP-XLSX-UI-002",
+        "title": "Поєднання, зміна й очищення UI-фільтрів",
+        "status": "SKIPPED",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-NSP-XLSX-UI-002",
+        "executedAt": "2026-10-29T10:48:00"
+      },
+      {
+        "id": 21765,
+        "testId": "TC-NSP-XLSX-UI-003",
+        "title": "Експорт порожнього журналу",
+        "status": "SKIPPED",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-NSP-XLSX-UI-003",
+        "executedAt": "2026-10-29T10:48:00"
+      },
+      {
+        "id": 21766,
+        "testId": "TC-NSP-XLSX-UI-004",
+        "title": "Експорт із другої сторінки",
+        "status": "SKIPPED",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-NSP-XLSX-UI-004",
+        "executedAt": "2026-10-29T10:48:01"
+      },
+      {
+        "id": 21767,
+        "testId": "TC-NSP-XLSX-UI-005",
+        "title": "Завантаження кількостей і опису через UI",
+        "status": "SKIPPED",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-NSP-XLSX-UI-005",
+        "executedAt": "2026-10-29T10:48:01"
+      }
+    ]
+  }
+}

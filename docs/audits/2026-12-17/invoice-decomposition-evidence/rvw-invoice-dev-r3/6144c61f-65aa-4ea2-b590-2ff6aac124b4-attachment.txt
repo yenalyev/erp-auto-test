@@ -1,0 +1,16 @@
+HTTP/1.1 200 OK
+Cache-Control=no-cache, no-store, max-age=0, must-revalidate
+Content-Length=687
+Content-Type=application/json
+Date=Thu, 17 Dec 2026 08:42:01 GMT
+Expires=0
+Pragma=no-cache
+Strict-Transport-Security=max-age=31536000 ; includeSubDomains
+Vary=Origin
+Vary=Access-Control-Request-Method
+Vary=Access-Control-Request-Headers
+X-Content-Type-Options=nosniff
+X-Frame-Options=DENY
+X-Xss-Protection=0
+
+{"storageId":18022,"state":"CLOSED","inventoryId":8956,"reason":"PARTIAL_RECOUNT","diff":[{"resourceId":18578,"resourceName":"RVW-INV-PRODUCT_1797496874328_T3","beforeAmount":6.00000,"afterAmount":0.0,"diffAmount":-6.00000,"resourceCategoryId":null}],"events":[{"id":26695,"type":"REQUESTED","createdAt":"2026-12-17T08:41:59.783408Z","createdBy":"vector","comment":"automation inventory request","changes":null},{"id":26696,"type":"OPENED","createdAt":"2026-12-17T08:42:00.240602Z","createdBy":"vector","comment":"automation inventory approval","changes":null},{"id":26697,"type":"COMPLETED","createdAt":"2026-12-17T08:42:00.753715Z","createdBy":"vector","comment":null,"changes":null}]}

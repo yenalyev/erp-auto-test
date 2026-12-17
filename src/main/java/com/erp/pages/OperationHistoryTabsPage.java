@@ -12,7 +12,7 @@ import java.util.regex.Pattern;
 /** Tab-specific contract; deliberately does not depend on the legacy two-table page. */
 public class OperationHistoryTabsPage extends BasePage {
     public static final String RESOURCES = "Ресурси";
-    public static final String EQUIPMENT = "Обладнання";
+    public static final String EQUIPMENT = "Майно";
 
     public OperationHistoryTabsPage(Page page) {
         super(page);
@@ -47,7 +47,7 @@ public class OperationHistoryTabsPage extends BasePage {
 
     public Locator equipmentTable() {
         return activePanel().locator("table:visible")
-                .filter(new Locator.FilterOptions().setHas(tableHeader(Pattern.compile("^Обладнання$"))))
+                .filter(new Locator.FilterOptions().setHas(tableHeader(Pattern.compile("^Майно$"))))
                 .filter(new Locator.FilterOptions().setHas(tableHeader(Pattern.compile("^Операція$"))));
     }
 

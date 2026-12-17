@@ -1,0 +1,3 @@
+LegacyAttachment[id=106, storageId=14, resourceName=Труба 50мм (каналізаційна), filename=106.jpeg, createdAt=2026-08-07 12:00:00.059448+03, updatedAt=2026-08-07 12:01:12.205219+03, migrationInstalledOn=2026-12-10 09:54:42.408743]
+legacy={"path":"defects","filename":"106.jpeg","extension":".jpeg","contentType":"image/jpeg"}
+attachments=[{"path":"defects","filename":"106.jpeg","extension":".jpeg","contentType":"image/jpeg"}]

@@ -1,0 +1,104 @@
+{
+  "importResponse": {
+    "runId": 147,
+    "matched": 7,
+    "created": 7,
+    "updated": 0,
+    "skippedManual": 0,
+    "skippedOutOfScope": 0,
+    "unmatched": [],
+    "outOfScope": []
+  },
+  "run": {
+    "id": 147,
+    "name": "AUTO Інвентаризація — експорт в Excel / dev",
+    "status": "COMPLETED",
+    "environment": "dev",
+    "version": null,
+    "assignee": "autotest",
+    "testPlanId": 41,
+    "testPlanName": "AUTO TP REQ-INV-EXPORT",
+    "startedAt": "2026-10-21T07:30:19.137705",
+    "completedAt": "2026-10-21T07:30:19.573659",
+    "createdAt": "2026-10-21T07:30:19.137837",
+    "items": [
+      {
+        "id": 18994,
+        "testId": "TC-INV-EXPORT-API-001",
+        "title": "Повна структура й метадані книги",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-INV-EXPORT-API-001",
+        "executedAt": "2026-10-21T10:23:40"
+      },
+      {
+        "id": 18995,
+        "testId": "TC-INV-EXPORT-API-002",
+        "title": "Статуси та порожні дані проведення",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-INV-EXPORT-API-002",
+        "executedAt": "2026-10-21T10:23:30"
+      },
+      {
+        "id": 18996,
+        "testId": "TC-INV-EXPORT-API-003",
+        "title": "Межі дати та автор запиту",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-INV-EXPORT-API-003",
+        "executedAt": "2026-10-21T10:23:45"
+      },
+      {
+        "id": 18997,
+        "testId": "TC-INV-EXPORT-API-004",
+        "title": "Пагінація та повторний експорт",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-INV-EXPORT-API-004",
+        "executedAt": "2026-10-21T10:24:07"
+      },
+      {
+        "id": 18998,
+        "testId": "TC-INV-EXPORT-API-005",
+        "title": "Ресурс, категорія, порожня вибірка й скидання",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-INV-EXPORT-API-005",
+        "executedAt": "2026-10-21T10:23:57"
+      },
+      {
+        "id": 18999,
+        "testId": "TC-INV-EXPORT-UI-001",
+        "title": "Кнопка Excel та reload",
+        "status": "FAIL",
+        "actualResult": "Timeout 30000ms exceeded",
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-INV-EXPORT-UI-001",
+        "executedAt": "2026-10-21T10:25:51"
+      },
+      {
+        "id": 19000,
+        "testId": "TC-INV-EXPORT-UI-002",
+        "title": "Порожня, відфільтрована та відновлена книга",
+        "status": "BLOCKED",
+        "actualResult": "expected: 200\n but was: 503",
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-INV-EXPORT-UI-002",
+        "executedAt": "2026-10-21T10:26:44"
+      }
+    ]
+  }
+}

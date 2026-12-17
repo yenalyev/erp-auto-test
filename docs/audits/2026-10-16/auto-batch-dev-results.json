@@ -1,0 +1,289 @@
+{
+  "environment": "dev",
+  "results": [
+    {
+      "testCaseId": "TC-DIS-008",
+      "method": "disassembleBatchNumberFollowsDateLocationItemAndTechMap",
+      "class": "com.erp.tests.ui.DisassembleBatchNumberUiTest",
+      "status": "PASS",
+      "durationMs": 2045,
+      "executedAt": "2026-10-16T14:06:13",
+      "errorMessage": null,
+      "sourceReport": "target\\batch-autonumber-dis-final\\surefire-reports\\testng-results.xml"
+    },
+    {
+      "testCaseId": "TC-PROD-BATCH-001",
+      "method": "sameRecipeCanBeSavedTwiceAndReturnedAsBatchRecipe",
+      "class": "com.erp.tests.functional.production.ProductionBatchRecipeConsistencyTest",
+      "status": "PASS",
+      "durationMs": 7680,
+      "executedAt": "2026-10-16T13:58:53",
+      "errorMessage": null,
+      "sourceReport": "target\\batch-autonumber-dev-network\\surefire-reports\\testng-results.xml"
+    },
+    {
+      "testCaseId": "TC-PROD-BATCH-002",
+      "method": "differentTechMapIsRejectedWithoutStockSideEffects",
+      "class": "com.erp.tests.functional.production.ProductionBatchRecipeConsistencyTest",
+      "status": "PASS",
+      "durationMs": 2563,
+      "executedAt": "2026-10-16T13:59:09",
+      "errorMessage": null,
+      "sourceReport": "target\\batch-autonumber-dev-network\\surefire-reports\\testng-results.xml"
+    },
+    {
+      "testCaseId": "TC-PROD-BATCH-003",
+      "method": "differentAlternativeInOneGroupIsRejected",
+      "class": "com.erp.tests.functional.production.ProductionBatchRecipeConsistencyTest",
+      "status": "PASS",
+      "durationMs": 1381,
+      "executedAt": "2026-10-16T13:59:17",
+      "errorMessage": null,
+      "sourceReport": "target\\batch-autonumber-dev-network\\surefire-reports\\testng-results.xml"
+    },
+    {
+      "testCaseId": "TC-PROD-BATCH-004",
+      "method": "differentAlternativesInTwoGroupsAreAllReported",
+      "class": "com.erp.tests.functional.production.ProductionBatchRecipeConsistencyTest",
+      "status": "PASS",
+      "durationMs": 2050,
+      "executedAt": "2026-10-16T13:59:24",
+      "errorMessage": null,
+      "sourceReport": "target\\batch-autonumber-dev-network\\surefire-reports\\testng-results.xml"
+    },
+    {
+      "testCaseId": "TC-PROD-BATCH-005",
+      "method": "differentVersionOfSameMapNamesBothVersions",
+      "class": "com.erp.tests.functional.production.ProductionBatchRecipeConsistencyTest",
+      "status": "PASS",
+      "durationMs": 13928,
+      "executedAt": "2026-10-16T13:59:32",
+      "errorMessage": null,
+      "sourceReport": "target\\batch-autonumber-dev-network\\surefire-reports\\testng-results.xml"
+    },
+    {
+      "testCaseId": "TC-PROD-BATCH-006",
+      "method": "singleStoredRecordTechMapIsImmutable",
+      "class": "com.erp.tests.functional.production.ProductionBatchRecipeConsistencyTest",
+      "status": "PASS",
+      "durationMs": 2909,
+      "executedAt": "2026-10-16T13:59:51",
+      "errorMessage": null,
+      "sourceReport": "target\\batch-autonumber-dev-network\\surefire-reports\\testng-results.xml"
+    },
+    {
+      "testCaseId": "TC-PROD-BATCH-007",
+      "method": "techMapChangeInMultiRecordBatchReturnsImmutableError",
+      "class": "com.erp.tests.functional.production.ProductionBatchRecipeConsistencyTest",
+      "status": "PASS",
+      "durationMs": 1794,
+      "executedAt": "2026-10-16T13:59:58",
+      "errorMessage": null,
+      "sourceReport": "target\\batch-autonumber-dev-network\\surefire-reports\\testng-results.xml"
+    },
+    {
+      "testCaseId": "TC-PROD-BATCH-008",
+      "method": "storedBatchNumberCannotBeChangedToOccupiedOrEmptyBatch",
+      "class": "com.erp.tests.functional.production.ProductionBatchRecipeConsistencyTest",
+      "status": "PASS",
+      "durationMs": 2593,
+      "executedAt": "2026-10-16T14:00:05",
+      "errorMessage": null,
+      "sourceReport": "target\\batch-autonumber-dev-network\\surefire-reports\\testng-results.xml"
+    },
+    {
+      "testCaseId": "TC-PROD-BATCH-009",
+      "method": "amountDateAndShiftCanBeEditedWithoutChangingRecipe",
+      "class": "com.erp.tests.functional.production.ProductionBatchRecipeConsistencyTest",
+      "status": "PASS",
+      "durationMs": 2671,
+      "executedAt": "2026-10-16T14:00:13",
+      "errorMessage": null,
+      "sourceReport": "target\\batch-autonumber-dev-network\\surefire-reports\\testng-results.xml"
+    },
+    {
+      "testCaseId": "TC-PROD-BATCH-010",
+      "method": "bulkRequestWithDifferentRecipesIsRejectedAtomically",
+      "class": "com.erp.tests.functional.production.ProductionBatchRecipeConsistencyTest",
+      "status": "PASS",
+      "durationMs": 1738,
+      "executedAt": "2026-10-16T14:00:20",
+      "errorMessage": null,
+      "sourceReport": "target\\batch-autonumber-dev-network\\surefire-reports\\testng-results.xml"
+    },
+    {
+      "testCaseId": "TC-UI-DIS-BATCH-001",
+      "method": "switchingMapsReplacesSuffix",
+      "class": "com.erp.tests.ui.DisassembleBatchNumberUiTest",
+      "status": "PASS",
+      "durationMs": 2627,
+      "executedAt": "2026-10-16T14:06:18",
+      "errorMessage": null,
+      "sourceReport": "target\\batch-autonumber-dis-final\\surefire-reports\\testng-results.xml"
+    },
+    {
+      "testCaseId": "TC-UI-DIS-BATCH-002",
+      "method": "manualNumberSurvivesProductAndMapSelection",
+      "class": "com.erp.tests.ui.DisassembleBatchNumberUiTest",
+      "status": "PASS",
+      "durationMs": 1878,
+      "executedAt": "2026-10-16T14:06:23",
+      "errorMessage": null,
+      "sourceReport": "target\\batch-autonumber-dis-final\\surefire-reports\\testng-results.xml"
+    },
+    {
+      "testCaseId": "TC-UI-DIS-BATCH-003",
+      "method": "twoTechMapsOnSameDayPersistSeparateDisassembles",
+      "class": "com.erp.tests.ui.DisassembleBatchNumberUiTest",
+      "status": "PASS",
+      "durationMs": 7726,
+      "executedAt": "2026-10-16T14:09:17",
+      "errorMessage": null,
+      "sourceReport": "target\\batch-autonumber-dis-e2e\\surefire-reports\\testng-results.xml"
+    },
+    {
+      "testCaseId": "TC-UI-DIS-BATCH-004",
+      "method": "singleMapAndResourceChangeRemoveObsoleteSuffix",
+      "class": "com.erp.tests.ui.DisassembleBatchNumberUiTest",
+      "status": "PASS",
+      "durationMs": 2525,
+      "executedAt": "2026-10-16T14:06:34",
+      "errorMessage": null,
+      "sourceReport": "target\\batch-autonumber-dis-final\\surefire-reports\\testng-results.xml"
+    },
+    {
+      "testCaseId": "TC-UI-DIS-BATCH-005",
+      "method": "changingLocationUpdatesOnlyAutomaticNumber",
+      "class": "com.erp.tests.ui.DisassembleBatchNumberUiTest",
+      "status": "FAIL",
+      "durationMs": 32135,
+      "executedAt": "2026-10-16T14:06:40",
+      "errorMessage": "Timeout 30000ms exceeded",
+      "sourceReport": "target\\batch-autonumber-dis-final\\surefire-reports\\testng-results.xml"
+    },
+    {
+      "testCaseId": "TC-UI-PROD-BATCH-001",
+      "method": "nonEmptyBatchAutofillsAndLocksRecipe",
+      "class": "com.erp.tests.ui.ProductionBatchRecipeConsistencyUiTest",
+      "status": "PASS",
+      "durationMs": 4341,
+      "executedAt": "2026-10-16T14:05:44",
+      "errorMessage": null,
+      "sourceReport": "target\\batch-autonumber-ui-retry\\surefire-reports\\testng-results.xml"
+    },
+    {
+      "testCaseId": "TC-UI-PROD-BATCH-002",
+      "method": "emptyBatchLeavesRecipeFieldsEditable",
+      "class": "com.erp.tests.ui.ProductionBatchRecipeConsistencyUiTest",
+      "status": "PASS",
+      "durationMs": 1975,
+      "executedAt": "2026-10-16T14:05:53",
+      "errorMessage": null,
+      "sourceReport": "target\\batch-autonumber-ui-retry\\surefire-reports\\testng-results.xml"
+    },
+    {
+      "testCaseId": "TC-UI-PROD-BATCH-003",
+      "method": "switchingToEmptyBatchUnlocksAndRetainsRecipe",
+      "class": "com.erp.tests.ui.ProductionBatchRecipeConsistencyUiTest",
+      "status": "PASS",
+      "durationMs": 3534,
+      "executedAt": "2026-10-16T14:06:00",
+      "errorMessage": null,
+      "sourceReport": "target\\batch-autonumber-ui-retry\\surefire-reports\\testng-results.xml"
+    },
+    {
+      "testCaseId": "TC-UI-PROD-BATCH-004",
+      "method": "switchingToAnotherNonEmptyBatchAppliesItsRecipe",
+      "class": "com.erp.tests.ui.ProductionBatchRecipeConsistencyUiTest",
+      "status": "PASS",
+      "durationMs": 5026,
+      "executedAt": "2026-10-16T14:06:08",
+      "errorMessage": null,
+      "sourceReport": "target\\batch-autonumber-ui-retry\\surefire-reports\\testng-results.xml"
+    },
+    {
+      "testCaseId": "TC-UI-PROD-BATCH-005",
+      "method": "editFormDisablesTechMapAndBatchNumber",
+      "class": "com.erp.tests.ui.ProductionBatchRecipeConsistencyUiTest",
+      "status": "PASS",
+      "durationMs": 1892,
+      "executedAt": "2026-10-16T14:06:19",
+      "errorMessage": null,
+      "sourceReport": "target\\batch-autonumber-ui-retry\\surefire-reports\\testng-results.xml"
+    },
+    {
+      "testCaseId": "TC-UI-PROD-BATCH-006",
+      "method": "defaultBatchNumberIncludesSelectedProduct",
+      "class": "com.erp.tests.ui.ProductionBatchRecipeConsistencyUiTest",
+      "status": "PASS",
+      "durationMs": 2086,
+      "executedAt": "2026-10-16T14:06:25",
+      "errorMessage": null,
+      "sourceReport": "target\\batch-autonumber-ui-retry\\surefire-reports\\testng-results.xml"
+    },
+    {
+      "testCaseId": "TC-UI-PROD-BATCH-007",
+      "method": "selectingProductKeepsManualBatchNumber",
+      "class": "com.erp.tests.ui.ProductionBatchRecipeConsistencyUiTest",
+      "status": "PASS",
+      "durationMs": 2284,
+      "executedAt": "2026-10-16T14:06:32",
+      "errorMessage": null,
+      "sourceReport": "target\\batch-autonumber-ui-retry\\surefire-reports\\testng-results.xml"
+    },
+    {
+      "testCaseId": "TC-UI-PROD-BATCH-008",
+      "method": "changingDateRegeneratesBatchNumber",
+      "class": "com.erp.tests.ui.ProductionBatchRecipeConsistencyUiTest",
+      "status": "PASS",
+      "durationMs": 2592,
+      "executedAt": "2026-10-16T14:06:39",
+      "errorMessage": null,
+      "sourceReport": "target\\batch-autonumber-ui-retry\\surefire-reports\\testng-results.xml"
+    },
+    {
+      "testCaseId": "TC-UI-PROD-BATCH-009",
+      "method": "changingLocationPreservesManualBatchNumber",
+      "class": "com.erp.tests.ui.ProductionBatchRecipeConsistencyUiTest",
+      "status": "PASS",
+      "durationMs": 3444,
+      "executedAt": "2026-10-16T14:06:47",
+      "errorMessage": null,
+      "sourceReport": "target\\batch-autonumber-ui-retry\\surefire-reports\\testng-results.xml"
+    },
+    {
+      "testCaseId": "TC-UI-PROD-BATCH-010",
+      "method": "switchingTechMapsReplacesSuffixWithoutAccumulation",
+      "class": "com.erp.tests.ui.ProductionBatchRecipeConsistencyUiTest",
+      "status": "PASS",
+      "durationMs": 2653,
+      "executedAt": "2026-10-16T14:06:56",
+      "errorMessage": null,
+      "sourceReport": "target\\batch-autonumber-ui-retry\\surefire-reports\\testng-results.xml"
+    },
+    {
+      "testCaseId": "TC-UI-PROD-BATCH-011",
+      "method": "twoTechMapsOnSameDayPersistSeparateBatches",
+      "class": "com.erp.tests.ui.ProductionBatchRecipeConsistencyUiTest",
+      "status": "PASS",
+      "durationMs": 9555,
+      "executedAt": "2026-10-16T14:07:03",
+      "errorMessage": null,
+      "sourceReport": "target\\batch-autonumber-ui-retry\\surefire-reports\\testng-results.xml"
+    },
+    {
+      "testCaseId": "TC-UI-PROD-BATCH-012",
+      "method": "singleTechMapAndProductChangeKeepCorrectNumber",
+      "class": "com.erp.tests.ui.ProductionBatchRecipeConsistencyUiTest",
+      "status": "PASS",
+      "durationMs": 2922,
+      "executedAt": "2026-10-16T14:07:19",
+      "errorMessage": null,
+      "sourceReport": "target\\batch-autonumber-ui-retry\\surefire-reports\\testng-results.xml"
+    }
+  ],
+  "counts": {
+    "PASS": 27,
+    "FAIL": 1
+  }
+}

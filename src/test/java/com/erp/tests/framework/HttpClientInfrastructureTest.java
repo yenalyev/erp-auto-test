@@ -136,6 +136,25 @@ public class HttpClientInfrastructureTest {
     @DataProvider(name = "requestKinds")
     public Object[][] requestKinds() { return new Object[][]{{"JSON"}, {"POST"}, {"PUT"}, {"FILE"}, {"JSON_FILE"}}; }
 
+    @Test
+    public void preservesRepeatedFilePartsAndUkrainianFilenames() {
+        for (Method method : List.of(Method.POST, Method.PUT)) {
+            requests.clear();
+            var files = List.of(new SessionClient.UploadFile("акт.pdf", "application/pdf",
+                    "%PDF-first".getBytes(StandardCharsets.UTF_8)),
+                    new SessionClient.UploadFile("фото.png", "image/png", new byte[]{11, 12, 13}));
+            var response = new SessionClient().executeMultipartFiles(method, "/echo", Map.of("SESSION", COOKIE),
+                    Map.of("description", "брак", "password", PASSWORD), "attachment", files);
+            assertThat(response.statusCode()).isEqualTo(200);
+            WireRequest wire = requests.element();
+            assertThat(wire.method()).isEqualTo(method.name());
+            assertThat(wire.body()).contains("filename=\"акт.pdf\"", "filename=\"фото.png\"", "брак", "%PDF-first");
+            assertThat(wire.body().indexOf("filename=\"акт.pdf\""))
+                    .isLessThan(wire.body().indexOf("filename=\"фото.png\""));
+            assertThat(RequestDiagnostics.lastRequest()).doesNotContain(COOKIE, PASSWORD);
+        }
+    }
+
     @Test(dataProvider = "requestKinds")
     public void preservesJsonAndMultipartPayloads(String kind) {
         requests.clear();

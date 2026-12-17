@@ -1,0 +1,16 @@
+HTTP/1.1 200 OK
+Cache-Control=no-cache, no-store, max-age=0, must-revalidate
+Content-Length=574
+Content-Type=application/json
+Date=Tue, 24 Nov 2026 09:05:57 GMT
+Expires=0
+Pragma=no-cache
+Strict-Transport-Security=max-age=31536000 ; includeSubDomains
+Vary=Origin
+Vary=Access-Control-Request-Method
+Vary=Access-Control-Request-Headers
+X-Content-Type-Options=nosniff
+X-Frame-Options=DENY
+X-Xss-Protection=0
+
+[{"id":4587,"userId":"da67cd39-44c4-4483-a843-5e4a851dabf6","username":"autotest-permission-c2fada372461","role":null,"permissionKey":"production.read","name":"Виробництво: Переглядати виробництво","targetScopeKind":"LOCATION","scopeKind":"LOCATION","storage":{"id":7511,"name":"dis-xlsx-main--loc_1795511121351_T3"},"storageKinds":null,"storagePath":"dis-xlsx-parent--loc_1795511116306_T3","coveredCount":1,"comment":"Automated test fixture","createdBy":"vector","createdAt":"2026-11-24T09:05:42.410918Z","revokedAt":null,"revokedBy":null}]

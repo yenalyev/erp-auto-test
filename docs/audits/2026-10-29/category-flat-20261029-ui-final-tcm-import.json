@@ -1,0 +1,66 @@
+{
+  "projectId": 1,
+  "remoteRunId": "category-flat-20261029-ui-final",
+  "runName": "category-flat-20261029-ui-final",
+  "environment": "dev",
+  "suite": "category-filters",
+  "buildName": "erp-auto-test",
+  "results": [
+    {
+      "testCaseId": "TC-CAT-FLAT-UI-001",
+      "status": "PASS",
+      "durationMs": 7848,
+      "executedAt": "2026-10-29T12:16:28",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-CAT-FLAT-UI-002",
+      "status": "PASS",
+      "durationMs": 3754,
+      "executedAt": "2026-10-29T12:16:48",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-CAT-FLAT-UI-003",
+      "status": "PASS",
+      "durationMs": 9431,
+      "executedAt": "2026-10-29T12:14:51",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-CAT-FLAT-UI-004",
+      "status": "PASS",
+      "durationMs": 16527,
+      "executedAt": "2026-10-29T12:16:10",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-CAT-FLAT-UI-005",
+      "status": "PASS",
+      "durationMs": 11604,
+      "executedAt": "2026-10-29T12:16:15",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-CAT-FLAT-UI-006",
+      "status": "PASS",
+      "durationMs": 7845,
+      "executedAt": "2026-10-29T12:16:40",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-CAT-FLAT-UI-007",
+      "status": "PASS",
+      "durationMs": 7094,
+      "executedAt": "2026-10-29T12:15:02",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-CAT-FLAT-UI-008",
+      "status": "FAIL",
+      "durationMs": 40536,
+      "executedAt": "2026-10-29T12:15:43",
+      "errorMessage": "\n                active\n              : Locator expected to be visible\nCall log:\n  - Locator.expect with timeout 5000ms\n  - waiting for locator(\"[role='tabpanel'] tbody tr\").filter(new Locator.FilterOptions().setHasText(\"flat-cat-507010d6-product-2_1793268875433_T1\")).first()\n\n                sent\n              : Locator expected to be visible\nCall log:\n  - Locator.expect with timeout 5000ms\n  - waiting for locator(\"[role='tabpanel'] tbody tr\").filter(new Locator.FilterOptions().setHasText(\"flat-cat-507010d6-product-2_1793268875433_T1\")).first()\n\n                received\n              : Locator expected to be visible\nCall log:\n  - Locator.expect with timeout 5000ms\n  - waiting for locator(\"[role='tabpanel'] tbody tr\").filter(new Locator.FilterOptions().setHasText(\"flat-cat-507010d6-product-2_1793268875433_T1\")).first()\n\n                lost\n              : Locator expected to be visible\nCall log:\n  - Locator.expect with timeout 5000ms\n  - waiting for locator(\"[role='tabpanel'] tbody tr\").filter(new Locator.FilterOptions().setHasText(\"flat-cat-507010d6-product-2_1793268875433_T1\")).first()"
+    }
+  ]
+}

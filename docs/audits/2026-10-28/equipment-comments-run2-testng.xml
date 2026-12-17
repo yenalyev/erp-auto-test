@@ -1,0 +1,1687 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testng-results ignored="0" total="23" passed="11" failed="10" skipped="2">
+  <reporter-output>
+  </reporter-output>
+  <suite started-at="2026-10-28T16:55:56 EET" name="Equipment comments" finished-at="2026-10-28T17:05:55 EET" duration-ms="598505">
+    <groups>
+    </groups>
+    <test started-at="2026-10-28T16:55:56 EET" name="Mandatory write-off reason and optional equipment comments" finished-at="2026-10-28T17:05:55 EET" duration-ms="598505">
+      <class name="com.erp.tests.ui.EquipmentCommentUiTest">
+        <test-method is-config="true" signature="baseTestClassSetup()[pri:0, instance:com.erp.tests.ui.EquipmentCommentUiTest@738d37fc]" started-at="2026-10-28T17:00:18 EET" name="baseTestClassSetup" finished-at="2026-10-28T17:00:18 EET" duration-ms="10" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- baseTestClassSetup -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.EquipmentCommentUiTest@738d37fc]" started-at="2026-10-28T17:00:18 EET" name="testSetup" finished-at="2026-10-28T17:00:18 EET" duration-ms="144" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method is-config="true" signature="prepareComments()[pri:0, instance:com.erp.tests.ui.EquipmentCommentUiTest@738d37fc]" started-at="2026-10-28T17:00:18 EET" name="prepareComments" finished-at="2026-10-28T17:00:21 EET" duration-ms="2914" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- prepareComments -->
+        <test-method signature="assignmentAndReturnExposeOptionalComments()[pri:0, instance:com.erp.tests.ui.EquipmentCommentUiTest@738d37fc]" started-at="2026-10-28T17:00:21 EET" name="assignmentAndReturnExposeOptionalComments" finished-at="2026-10-28T17:00:29 EET" duration-ms="7807" status="FAIL">
+          <exception class="java.lang.AssertionError">
+            <message>
+              <![CDATA[
+Expecting any element of:
+  [EquipmentHistoryResponse(dateTime=2026-10-28T15:00:28.307Z, equipment=SimpleEntityResponse(id=2455, name=eqcomment-c2a91325 assignment, notes=null), storage=SimpleEntityResponse(id=5899, name=eqcomment-c2a91325-source-loc_1793199620045_T3, notes=null), operation=RETURNED, message=Основний засіб eqcomment-c2a91325 assignment інв.номер INV-ece7852b-a067-459d-874d-e0c0716f9f51 повернуто, invoiceNumber=null, invoiceDownloadUrl=null, comment=null),
+    EquipmentHistoryResponse(dateTime=2026-10-28T15:00:27.629Z, equipment=SimpleEntityResponse(id=2455, name=eqcomment-c2a91325 assignment, notes=null), storage=SimpleEntityResponse(id=5899, name=eqcomment-c2a91325-source-loc_1793199620045_T3, notes=null), operation=ASSIGNED, message=Основний засіб eqcomment-c2a91325 assignment інв.номер INV-ece7852b-a067-459d-874d-e0c0716f9f51 закріплено за eqcomment-c2a91325-employee, invoiceNumber=null, invoiceDownloadUrl=null, comment=null),
+    EquipmentHistoryResponse(dateTime=2026-10-28T15:00:22.195Z, equipment=SimpleEntityResponse(id=2455, name=eqcomment-c2a91325 assignment, notes=null), storage=SimpleEntityResponse(id=5899, name=eqcomment-c2a91325-source-loc_1793199620045_T3, notes=null), operation=ADDED, message=Додано основний засіб eqcomment-c2a91325 assignment, інв.номер INV-ece7852b-a067-459d-874d-e0c0716f9f51, invoiceNumber=null, invoiceDownloadUrl=null, comment=null)]
+to satisfy the given assertions requirements but none did:
+
+EquipmentHistoryResponse(dateTime=2026-10-28T15:00:28.307Z, equipment=SimpleEntityResponse(id=2455, name=eqcomment-c2a91325 assignment, notes=null), storage=SimpleEntityResponse(id=5899, name=eqcomment-c2a91325-source-loc_1793199620045_T3, notes=null), operation=RETURNED, message=Основний засіб eqcomment-c2a91325 assignment інв.номер INV-ece7852b-a067-459d-874d-e0c0716f9f51 повернуто, invoiceNumber=null, invoiceDownloadUrl=null, comment=null)
+error: org.opentest4j.AssertionFailedError: 
+expected: "eqcomment-c2a91325 Стан при поверненні ✓"
+ but was: null
+at com.erp.tests.ui.EquipmentCommentUiTest.lambda$assignmentAndReturnExposeOptionalComments$0(EquipmentCommentUiTest.java:135)
+at com.erp.tests.ui.EquipmentCommentUiTest.assignmentAndReturnExposeOptionalComments(EquipmentCommentUiTest.java:134)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)
+...(29 remaining lines not displayed - this can be changed with Assertions.setMaxStackTraceElementsDisplayed)
+
+EquipmentHistoryResponse(dateTime=2026-10-28T15:00:27.629Z, equipment=SimpleEntityResponse(id=2455, name=eqcomment-c2a91325 assignment, notes=null), storage=SimpleEntityResponse(id=5899, name=eqcomment-c2a91325-source-loc_1793199620045_T3, notes=null), operation=ASSIGNED, message=Основний засіб eqcomment-c2a91325 assignment інв.номер INV-ece7852b-a067-459d-874d-e0c0716f9f51 закріплено за eqcomment-c2a91325-employee, invoiceNumber=null, invoiceDownloadUrl=null, comment=null)
+error: org.opentest4j.AssertionFailedError: 
+expected: "RETURNED"
+ but was: "ASSIGNED"
+at com.erp.tests.ui.EquipmentCommentUiTest.lambda$assignmentAndReturnExposeOptionalComments$0(EquipmentCommentUiTest.java:135)
+at com.erp.tests.ui.EquipmentCommentUiTest.assignmentAndReturnExposeOptionalComments(EquipmentCommentUiTest.java:134)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)
+...(29 remaining lines not displayed - this can be changed with Assertions.setMaxStackTraceElementsDisplayed)
+
+EquipmentHistoryResponse(dateTime=2026-10-28T15:00:22.195Z, equipment=SimpleEntityResponse(id=2455, name=eqcomment-c2a91325 assignment, notes=null), storage=SimpleEntityResponse(id=5899, name=eqcomment-c2a91325-source-loc_1793199620045_T3, notes=null), operation=ADDED, message=Додано основний засіб eqcomment-c2a91325 assignment, інв.номер INV-ece7852b-a067-459d-874d-e0c0716f9f51, invoiceNumber=null, invoiceDownloadUrl=null, comment=null)
+error: org.opentest4j.AssertionFailedError: 
+expected: "RETURNED"
+ but was: "ADDED"
+at com.erp.tests.ui.EquipmentCommentUiTest.lambda$assignmentAndReturnExposeOptionalComments$0(EquipmentCommentUiTest.java:135)
+at com.erp.tests.ui.EquipmentCommentUiTest.assignmentAndReturnExposeOptionalComments(EquipmentCommentUiTest.java:134)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)
+...(29 remaining lines not displayed - this can be changed with Assertions.setMaxStackTraceElementsDisplayed)]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[java.lang.AssertionError: 
+Expecting any element of:
+  [EquipmentHistoryResponse(dateTime=2026-10-28T15:00:28.307Z, equipment=SimpleEntityResponse(id=2455, name=eqcomment-c2a91325 assignment, notes=null), storage=SimpleEntityResponse(id=5899, name=eqcomment-c2a91325-source-loc_1793199620045_T3, notes=null), operation=RETURNED, message=Основний засіб eqcomment-c2a91325 assignment інв.номер INV-ece7852b-a067-459d-874d-e0c0716f9f51 повернуто, invoiceNumber=null, invoiceDownloadUrl=null, comment=null),
+    EquipmentHistoryResponse(dateTime=2026-10-28T15:00:27.629Z, equipment=SimpleEntityResponse(id=2455, name=eqcomment-c2a91325 assignment, notes=null), storage=SimpleEntityResponse(id=5899, name=eqcomment-c2a91325-source-loc_1793199620045_T3, notes=null), operation=ASSIGNED, message=Основний засіб eqcomment-c2a91325 assignment інв.номер INV-ece7852b-a067-459d-874d-e0c0716f9f51 закріплено за eqcomment-c2a91325-employee, invoiceNumber=null, invoiceDownloadUrl=null, comment=null),
+    EquipmentHistoryResponse(dateTime=2026-10-28T15:00:22.195Z, equipment=SimpleEntityResponse(id=2455, name=eqcomment-c2a91325 assignment, notes=null), storage=SimpleEntityResponse(id=5899, name=eqcomment-c2a91325-source-loc_1793199620045_T3, notes=null), operation=ADDED, message=Додано основний засіб eqcomment-c2a91325 assignment, інв.номер INV-ece7852b-a067-459d-874d-e0c0716f9f51, invoiceNumber=null, invoiceDownloadUrl=null, comment=null)]
+to satisfy the given assertions requirements but none did:
+
+EquipmentHistoryResponse(dateTime=2026-10-28T15:00:28.307Z, equipment=SimpleEntityResponse(id=2455, name=eqcomment-c2a91325 assignment, notes=null), storage=SimpleEntityResponse(id=5899, name=eqcomment-c2a91325-source-loc_1793199620045_T3, notes=null), operation=RETURNED, message=Основний засіб eqcomment-c2a91325 assignment інв.номер INV-ece7852b-a067-459d-874d-e0c0716f9f51 повернуто, invoiceNumber=null, invoiceDownloadUrl=null, comment=null)
+error: org.opentest4j.AssertionFailedError: 
+expected: "eqcomment-c2a91325 Стан при поверненні ✓"
+ but was: null
+at com.erp.tests.ui.EquipmentCommentUiTest.lambda$assignmentAndReturnExposeOptionalComments$0(EquipmentCommentUiTest.java:135)
+at com.erp.tests.ui.EquipmentCommentUiTest.assignmentAndReturnExposeOptionalComments(EquipmentCommentUiTest.java:134)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)
+...(29 remaining lines not displayed - this can be changed with Assertions.setMaxStackTraceElementsDisplayed)
+
+EquipmentHistoryResponse(dateTime=2026-10-28T15:00:27.629Z, equipment=SimpleEntityResponse(id=2455, name=eqcomment-c2a91325 assignment, notes=null), storage=SimpleEntityResponse(id=5899, name=eqcomment-c2a91325-source-loc_1793199620045_T3, notes=null), operation=ASSIGNED, message=Основний засіб eqcomment-c2a91325 assignment інв.номер INV-ece7852b-a067-459d-874d-e0c0716f9f51 закріплено за eqcomment-c2a91325-employee, invoiceNumber=null, invoiceDownloadUrl=null, comment=null)
+error: org.opentest4j.AssertionFailedError: 
+expected: "RETURNED"
+ but was: "ASSIGNED"
+at com.erp.tests.ui.EquipmentCommentUiTest.lambda$assignmentAndReturnExposeOptionalComments$0(EquipmentCommentUiTest.java:135)
+at com.erp.tests.ui.EquipmentCommentUiTest.assignmentAndReturnExposeOptionalComments(EquipmentCommentUiTest.java:134)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)
+...(29 remaining lines not displayed - this can be changed with Assertions.setMaxStackTraceElementsDisplayed)
+
+EquipmentHistoryResponse(dateTime=2026-10-28T15:00:22.195Z, equipment=SimpleEntityResponse(id=2455, name=eqcomment-c2a91325 assignment, notes=null), storage=SimpleEntityResponse(id=5899, name=eqcomment-c2a91325-source-loc_1793199620045_T3, notes=null), operation=ADDED, message=Додано основний засіб eqcomment-c2a91325 assignment, інв.номер INV-ece7852b-a067-459d-874d-e0c0716f9f51, invoiceNumber=null, invoiceDownloadUrl=null, comment=null)
+error: org.opentest4j.AssertionFailedError: 
+expected: "RETURNED"
+ but was: "ADDED"
+at com.erp.tests.ui.EquipmentCommentUiTest.lambda$assignmentAndReturnExposeOptionalComments$0(EquipmentCommentUiTest.java:135)
+at com.erp.tests.ui.EquipmentCommentUiTest.assignmentAndReturnExposeOptionalComments(EquipmentCommentUiTest.java:134)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)
+...(29 remaining lines not displayed - this can be changed with Assertions.setMaxStackTraceElementsDisplayed)
+at com.erp.tests.ui.EquipmentCommentUiTest.assignmentAndReturnExposeOptionalComments(EquipmentCommentUiTest.java:134)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)
+at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:686)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
+at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
+at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:992)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)
+at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)
+at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+at org.testng.TestRunner.privateRun(TestRunner.java:739)
+at org.testng.TestRunner.run(TestRunner.java:614)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+at org.testng.TestNG.runSuites(TestNG.java:1112)
+at org.testng.TestNG.run(TestNG.java:1079)
+at org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:308)
+at org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:71)
+at org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:113)
+at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+]]>
+            </full-stacktrace>
+          </exception> <!-- java.lang.AssertionError -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- assignmentAndReturnExposeOptionalComments -->
+        <test-method is-config="true" signature="cleanupComments()[pri:0, instance:com.erp.tests.ui.EquipmentCommentUiTest@738d37fc]" started-at="2026-10-28T17:00:29 EET" name="cleanupComments" finished-at="2026-10-28T17:00:36 EET" duration-ms="7108" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupComments -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.EquipmentCommentUiTest@738d37fc]" started-at="2026-10-28T17:00:36 EET" name="uiTestTeardown" finished-at="2026-10-28T17:00:36 EET" duration-ms="7" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.EquipmentCommentUiTest@738d37fc]" started-at="2026-10-28T17:00:36 EET" name="testTeardown" finished-at="2026-10-28T17:00:36 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.EquipmentCommentUiTest@738d37fc]" started-at="2026-10-28T17:00:36 EET" name="testSetup" finished-at="2026-10-28T17:00:36 EET" duration-ms="105" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method is-config="true" signature="prepareComments()[pri:0, instance:com.erp.tests.ui.EquipmentCommentUiTest@738d37fc]" started-at="2026-10-28T17:00:36 EET" name="prepareComments" finished-at="2026-10-28T17:00:39 EET" duration-ms="2621" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- prepareComments -->
+        <test-method signature="otherStatusActionsOfferOptionalComment(java.lang.String,com.erp.enums.EquipmentStatus)[pri:0, instance:com.erp.tests.ui.EquipmentCommentUiTest@738d37fc]" started-at="2026-10-28T17:00:39 EET" name="otherStatusActionsOfferOptionalComment" data-provider="statusActions" finished-at="2026-10-28T17:01:22 EET" duration-ms="43354" status="FAIL">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[У ремонт]]>
+              </value>
+            </param>
+            <param index="1">
+              <value>
+                <![CDATA[AVAILABLE]]>
+              </value>
+            </param>
+          </params>
+          <exception class="com.microsoft.playwright.TimeoutError">
+            <message>
+              <![CDATA[Error {
+  message='Timeout 30000ms exceeded.
+  name='TimeoutError
+  stack='TimeoutError: Timeout 30000ms exceeded.
+    at ProgressController.run (C:\Users\gigam\AppData\Local\Temp\playwright-java-167973104688129726\package\lib\server\progress.js:75:26)
+    at Frame.click (C:\Users\gigam\AppData\Local\Temp\playwright-java-167973104688129726\package\lib\server\frames.js:1021:23)
+    at FrameDispatcher.click (C:\Users\gigam\AppData\Local\Temp\playwright-java-167973104688129726\package\lib\server\dispatchers\frameDispatcher.js:159:30)
+    at FrameDispatcher._handleCommand (C:\Users\gigam\AppData\Local\Temp\playwright-java-167973104688129726\package\lib\server\dispatchers\dispatcher.js:94:40)
+    at DispatcherConnection.dispatch (C:\Users\gigam\AppData\Local\Temp\playwright-java-167973104688129726\package\lib\server\dispatchers\dispatcher.js:361:39)
+}
+Call log:
+-   - waiting for getByRole(AriaRole.DIALOG).getByRole(AriaRole.BUTTON, new Locator.GetByRoleOptions().setName("У ремонт").setExact(true))
+]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[com.microsoft.playwright.TimeoutError: Error {
+  message='Timeout 30000ms exceeded.
+  name='TimeoutError
+  stack='TimeoutError: Timeout 30000ms exceeded.
+    at ProgressController.run (C:\Users\gigam\AppData\Local\Temp\playwright-java-167973104688129726\package\lib\server\progress.js:75:26)
+    at Frame.click (C:\Users\gigam\AppData\Local\Temp\playwright-java-167973104688129726\package\lib\server\frames.js:1021:23)
+    at FrameDispatcher.click (C:\Users\gigam\AppData\Local\Temp\playwright-java-167973104688129726\package\lib\server\dispatchers\frameDispatcher.js:159:30)
+    at FrameDispatcher._handleCommand (C:\Users\gigam\AppData\Local\Temp\playwright-java-167973104688129726\package\lib\server\dispatchers\dispatcher.js:94:40)
+    at DispatcherConnection.dispatch (C:\Users\gigam\AppData\Local\Temp\playwright-java-167973104688129726\package\lib\server\dispatchers\dispatcher.js:361:39)
+}
+Call log:
+-   - waiting for getByRole(AriaRole.DIALOG).getByRole(AriaRole.BUTTON, new Locator.GetByRoleOptions().setName("У ремонт").setExact(true))
+
+at com.microsoft.playwright.impl.WaitableResult.get(WaitableResult.java:52)
+at com.microsoft.playwright.impl.ChannelOwner.runUntil(ChannelOwner.java:132)
+at com.microsoft.playwright.impl.Connection.sendMessage(Connection.java:130)
+at com.microsoft.playwright.impl.ChannelOwner.sendMessage(ChannelOwner.java:118)
+at com.microsoft.playwright.impl.FrameImpl.clickImpl(FrameImpl.java:252)
+at com.microsoft.playwright.impl.FrameImpl.lambda$click$8(FrameImpl.java:243)
+at com.microsoft.playwright.impl.LoggingSupport.lambda$withLogging$0(LoggingSupport.java:36)
+at com.microsoft.playwright.impl.LoggingSupport.withLogging(LoggingSupport.java:47)
+at com.microsoft.playwright.impl.ChannelOwner.withLogging(ChannelOwner.java:97)
+at com.microsoft.playwright.impl.LoggingSupport.withLogging(LoggingSupport.java:35)
+at com.microsoft.playwright.impl.FrameImpl.click(FrameImpl.java:243)
+at com.microsoft.playwright.impl.LocatorImpl.click(LocatorImpl.java:175)
+at com.microsoft.playwright.Locator.click(Locator.java:2493)
+at com.erp.tests.ui.EquipmentCommentUiTest.otherStatusActionsOfferOptionalComment(EquipmentCommentUiTest.java:103)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)
+at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:686)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
+at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
+at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:992)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)
+at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)
+at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+at org.testng.TestRunner.privateRun(TestRunner.java:739)
+at org.testng.TestRunner.run(TestRunner.java:614)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+at org.testng.TestNG.runSuites(TestNG.java:1112)
+at org.testng.TestNG.run(TestNG.java:1079)
+at org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:308)
+at org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:71)
+at org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:113)
+at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+Caused by: com.microsoft.playwright.TimeoutError: Error {
+  message='Timeout 30000ms exceeded.
+  name='TimeoutError
+  stack='TimeoutError: Timeout 30000ms exceeded.
+    at ProgressController.run (C:\Users\gigam\AppData\Local\Temp\playwright-java-167973104688129726\package\lib\server\progress.js:75:26)
+    at Frame.click (C:\Users\gigam\AppData\Local\Temp\playwright-java-167973104688129726\package\lib\server\frames.js:1021:23)
+    at FrameDispatcher.click (C:\Users\gigam\AppData\Local\Temp\playwright-java-167973104688129726\package\lib\server\dispatchers\frameDispatcher.js:159:30)
+    at FrameDispatcher._handleCommand (C:\Users\gigam\AppData\Local\Temp\playwright-java-167973104688129726\package\lib\server\dispatchers\dispatcher.js:94:40)
+    at DispatcherConnection.dispatch (C:\Users\gigam\AppData\Local\Temp\playwright-java-167973104688129726\package\lib\server\dispatchers\dispatcher.js:361:39)
+}
+Call log:
+-   - waiting for getByRole(AriaRole.DIALOG).getByRole(AriaRole.BUTTON, new Locator.GetByRoleOptions().setName("У ремонт").setExact(true))
+
+at com.microsoft.playwright.impl.Connection.dispatch(Connection.java:254)
+at com.microsoft.playwright.impl.Connection.processOneMessage(Connection.java:211)
+at com.microsoft.playwright.impl.ChannelOwner.runUntil(ChannelOwner.java:130)
+... 42 more
+]]>
+            </full-stacktrace>
+          </exception> <!-- com.microsoft.playwright.TimeoutError -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- otherStatusActionsOfferOptionalComment -->
+        <test-method is-config="true" signature="cleanupComments()[pri:0, instance:com.erp.tests.ui.EquipmentCommentUiTest@738d37fc]" started-at="2026-10-28T17:01:23 EET" name="cleanupComments" finished-at="2026-10-28T17:01:32 EET" duration-ms="9223" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupComments -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.EquipmentCommentUiTest@738d37fc]" started-at="2026-10-28T17:01:32 EET" name="uiTestTeardown" finished-at="2026-10-28T17:01:32 EET" duration-ms="5" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.EquipmentCommentUiTest@738d37fc]" started-at="2026-10-28T17:01:32 EET" name="testTeardown" finished-at="2026-10-28T17:01:32 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.EquipmentCommentUiTest@738d37fc]" started-at="2026-10-28T17:01:32 EET" name="testSetup" finished-at="2026-10-28T17:01:32 EET" duration-ms="110" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method is-config="true" signature="prepareComments()[pri:0, instance:com.erp.tests.ui.EquipmentCommentUiTest@738d37fc]" started-at="2026-10-28T17:01:32 EET" name="prepareComments" finished-at="2026-10-28T17:01:35 EET" duration-ms="2824" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- prepareComments -->
+        <test-method signature="otherStatusActionsOfferOptionalComment(java.lang.String,com.erp.enums.EquipmentStatus)[pri:0, instance:com.erp.tests.ui.EquipmentCommentUiTest@738d37fc]" started-at="2026-10-28T17:01:35 EET" name="otherStatusActionsOfferOptionalComment" data-provider="statusActions" finished-at="2026-10-28T17:02:18 EET" duration-ms="43638" status="FAIL">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[Повернути з ремонту]]>
+              </value>
+            </param>
+            <param index="1">
+              <value>
+                <![CDATA[IN_REPAIR]]>
+              </value>
+            </param>
+          </params>
+          <exception class="com.microsoft.playwright.TimeoutError">
+            <message>
+              <![CDATA[Error {
+  message='Timeout 30000ms exceeded.
+  name='TimeoutError
+  stack='TimeoutError: Timeout 30000ms exceeded.
+    at ProgressController.run (C:\Users\gigam\AppData\Local\Temp\playwright-java-167973104688129726\package\lib\server\progress.js:75:26)
+    at Frame.click (C:\Users\gigam\AppData\Local\Temp\playwright-java-167973104688129726\package\lib\server\frames.js:1021:23)
+    at FrameDispatcher.click (C:\Users\gigam\AppData\Local\Temp\playwright-java-167973104688129726\package\lib\server\dispatchers\frameDispatcher.js:159:30)
+    at FrameDispatcher._handleCommand (C:\Users\gigam\AppData\Local\Temp\playwright-java-167973104688129726\package\lib\server\dispatchers\dispatcher.js:94:40)
+    at DispatcherConnection.dispatch (C:\Users\gigam\AppData\Local\Temp\playwright-java-167973104688129726\package\lib\server\dispatchers\dispatcher.js:361:39)
+}
+Call log:
+-   - waiting for getByRole(AriaRole.DIALOG).getByRole(AriaRole.BUTTON, new Locator.GetByRoleOptions().setName("Повернути з ремонту").setExact(true))
+]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[com.microsoft.playwright.TimeoutError: Error {
+  message='Timeout 30000ms exceeded.
+  name='TimeoutError
+  stack='TimeoutError: Timeout 30000ms exceeded.
+    at ProgressController.run (C:\Users\gigam\AppData\Local\Temp\playwright-java-167973104688129726\package\lib\server\progress.js:75:26)
+    at Frame.click (C:\Users\gigam\AppData\Local\Temp\playwright-java-167973104688129726\package\lib\server\frames.js:1021:23)
+    at FrameDispatcher.click (C:\Users\gigam\AppData\Local\Temp\playwright-java-167973104688129726\package\lib\server\dispatchers\frameDispatcher.js:159:30)
+    at FrameDispatcher._handleCommand (C:\Users\gigam\AppData\Local\Temp\playwright-java-167973104688129726\package\lib\server\dispatchers\dispatcher.js:94:40)
+    at DispatcherConnection.dispatch (C:\Users\gigam\AppData\Local\Temp\playwright-java-167973104688129726\package\lib\server\dispatchers\dispatcher.js:361:39)
+}
+Call log:
+-   - waiting for getByRole(AriaRole.DIALOG).getByRole(AriaRole.BUTTON, new Locator.GetByRoleOptions().setName("Повернути з ремонту").setExact(true))
+
+at com.microsoft.playwright.impl.WaitableResult.get(WaitableResult.java:52)
+at com.microsoft.playwright.impl.ChannelOwner.runUntil(ChannelOwner.java:132)
+at com.microsoft.playwright.impl.Connection.sendMessage(Connection.java:130)
+at com.microsoft.playwright.impl.ChannelOwner.sendMessage(ChannelOwner.java:118)
+at com.microsoft.playwright.impl.FrameImpl.clickImpl(FrameImpl.java:252)
+at com.microsoft.playwright.impl.FrameImpl.lambda$click$8(FrameImpl.java:243)
+at com.microsoft.playwright.impl.LoggingSupport.lambda$withLogging$0(LoggingSupport.java:36)
+at com.microsoft.playwright.impl.LoggingSupport.withLogging(LoggingSupport.java:47)
+at com.microsoft.playwright.impl.ChannelOwner.withLogging(ChannelOwner.java:97)
+at com.microsoft.playwright.impl.LoggingSupport.withLogging(LoggingSupport.java:35)
+at com.microsoft.playwright.impl.FrameImpl.click(FrameImpl.java:243)
+at com.microsoft.playwright.impl.LocatorImpl.click(LocatorImpl.java:175)
+at com.microsoft.playwright.Locator.click(Locator.java:2493)
+at com.erp.tests.ui.EquipmentCommentUiTest.otherStatusActionsOfferOptionalComment(EquipmentCommentUiTest.java:103)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)
+at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:686)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
+at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
+at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:992)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)
+at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)
+at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+at org.testng.TestRunner.privateRun(TestRunner.java:739)
+at org.testng.TestRunner.run(TestRunner.java:614)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+at org.testng.TestNG.runSuites(TestNG.java:1112)
+at org.testng.TestNG.run(TestNG.java:1079)
+at org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:308)
+at org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:71)
+at org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:113)
+at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+Caused by: com.microsoft.playwright.TimeoutError: Error {
+  message='Timeout 30000ms exceeded.
+  name='TimeoutError
+  stack='TimeoutError: Timeout 30000ms exceeded.
+    at ProgressController.run (C:\Users\gigam\AppData\Local\Temp\playwright-java-167973104688129726\package\lib\server\progress.js:75:26)
+    at Frame.click (C:\Users\gigam\AppData\Local\Temp\playwright-java-167973104688129726\package\lib\server\frames.js:1021:23)
+    at FrameDispatcher.click (C:\Users\gigam\AppData\Local\Temp\playwright-java-167973104688129726\package\lib\server\dispatchers\frameDispatcher.js:159:30)
+    at FrameDispatcher._handleCommand (C:\Users\gigam\AppData\Local\Temp\playwright-java-167973104688129726\package\lib\server\dispatchers\dispatcher.js:94:40)
+    at DispatcherConnection.dispatch (C:\Users\gigam\AppData\Local\Temp\playwright-java-167973104688129726\package\lib\server\dispatchers\dispatcher.js:361:39)
+}
+Call log:
+-   - waiting for getByRole(AriaRole.DIALOG).getByRole(AriaRole.BUTTON, new Locator.GetByRoleOptions().setName("Повернути з ремонту").setExact(true))
+
+at com.microsoft.playwright.impl.Connection.dispatch(Connection.java:254)
+at com.microsoft.playwright.impl.Connection.processOneMessage(Connection.java:211)
+at com.microsoft.playwright.impl.ChannelOwner.runUntil(ChannelOwner.java:130)
+... 42 more
+]]>
+            </full-stacktrace>
+          </exception> <!-- com.microsoft.playwright.TimeoutError -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- otherStatusActionsOfferOptionalComment -->
+        <test-method is-config="true" signature="cleanupComments()[pri:0, instance:com.erp.tests.ui.EquipmentCommentUiTest@738d37fc]" started-at="2026-10-28T17:02:18 EET" name="cleanupComments" finished-at="2026-10-28T17:02:28 EET" duration-ms="9589" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupComments -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.EquipmentCommentUiTest@738d37fc]" started-at="2026-10-28T17:02:28 EET" name="uiTestTeardown" finished-at="2026-10-28T17:02:28 EET" duration-ms="13" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.EquipmentCommentUiTest@738d37fc]" started-at="2026-10-28T17:02:28 EET" name="testTeardown" finished-at="2026-10-28T17:02:28 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.EquipmentCommentUiTest@738d37fc]" started-at="2026-10-28T17:02:28 EET" name="testSetup" finished-at="2026-10-28T17:02:28 EET" duration-ms="220" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method is-config="true" signature="prepareComments()[pri:0, instance:com.erp.tests.ui.EquipmentCommentUiTest@738d37fc]" started-at="2026-10-28T17:02:28 EET" name="prepareComments" finished-at="2026-10-28T17:02:31 EET" duration-ms="2204" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- prepareComments -->
+        <test-method signature="otherStatusActionsOfferOptionalComment(java.lang.String,com.erp.enums.EquipmentStatus)[pri:0, instance:com.erp.tests.ui.EquipmentCommentUiTest@738d37fc]" started-at="2026-10-28T17:02:31 EET" name="otherStatusActionsOfferOptionalComment" data-provider="statusActions" finished-at="2026-10-28T17:02:51 EET" duration-ms="20242" status="FAIL">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[Зняти зі списання]]>
+              </value>
+            </param>
+            <param index="1">
+              <value>
+                <![CDATA[RETIRED]]>
+              </value>
+            </param>
+          </params>
+          <exception class="java.lang.AssertionError">
+            <message>
+              <![CDATA[
+Expecting any element of:
+  []
+to satisfy the given assertions requirements but none did:
+
+]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[java.lang.AssertionError: 
+Expecting any element of:
+  []
+to satisfy the given assertions requirements but none did:
+
+
+at com.erp.tests.ui.EquipmentCommentUiTest.otherStatusActionsOfferOptionalComment(EquipmentCommentUiTest.java:113)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)
+at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:686)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
+at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
+at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:992)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)
+at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)
+at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+at org.testng.TestRunner.privateRun(TestRunner.java:739)
+at org.testng.TestRunner.run(TestRunner.java:614)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+at org.testng.TestNG.runSuites(TestNG.java:1112)
+at org.testng.TestNG.run(TestNG.java:1079)
+at org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:308)
+at org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:71)
+at org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:113)
+at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+]]>
+            </full-stacktrace>
+          </exception> <!-- java.lang.AssertionError -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- otherStatusActionsOfferOptionalComment -->
+        <test-method is-config="true" signature="cleanupComments()[pri:0, instance:com.erp.tests.ui.EquipmentCommentUiTest@738d37fc]" started-at="2026-10-28T17:02:51 EET" name="cleanupComments" finished-at="2026-10-28T17:03:01 EET" duration-ms="9756" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupComments -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.EquipmentCommentUiTest@738d37fc]" started-at="2026-10-28T17:03:01 EET" name="uiTestTeardown" finished-at="2026-10-28T17:03:01 EET" duration-ms="86" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.EquipmentCommentUiTest@738d37fc]" started-at="2026-10-28T17:03:01 EET" name="testTeardown" finished-at="2026-10-28T17:03:01 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.EquipmentCommentUiTest@738d37fc]" started-at="2026-10-28T17:03:01 EET" name="testSetup" finished-at="2026-10-28T17:03:01 EET" duration-ms="375" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method is-config="true" signature="prepareComments()[pri:0, instance:com.erp.tests.ui.EquipmentCommentUiTest@738d37fc]" started-at="2026-10-28T17:03:01 EET" name="prepareComments" finished-at="2026-10-28T17:03:04 EET" duration-ms="3292" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- prepareComments -->
+        <test-method signature="receiptOffersOptionalComment()[pri:0, instance:com.erp.tests.ui.EquipmentCommentUiTest@738d37fc]" started-at="2026-10-28T17:03:04 EET" name="receiptOffersOptionalComment" finished-at="2026-10-28T17:03:42 EET" duration-ms="38002" status="FAIL">
+          <exception class="com.microsoft.playwright.TimeoutError">
+            <message>
+              <![CDATA[Error {
+  message='Timeout 30000ms exceeded.
+  name='TimeoutError
+  stack='TimeoutError: Timeout 30000ms exceeded.
+    at ProgressController.run (C:\Users\gigam\AppData\Local\Temp\playwright-java-167973104688129726\package\lib\server\progress.js:75:26)
+    at Frame.click (C:\Users\gigam\AppData\Local\Temp\playwright-java-167973104688129726\package\lib\server\frames.js:1021:23)
+    at FrameDispatcher.click (C:\Users\gigam\AppData\Local\Temp\playwright-java-167973104688129726\package\lib\server\dispatchers\frameDispatcher.js:159:30)
+    at FrameDispatcher._handleCommand (C:\Users\gigam\AppData\Local\Temp\playwright-java-167973104688129726\package\lib\server\dispatchers\dispatcher.js:94:40)
+    at DispatcherConnection.dispatch (C:\Users\gigam\AppData\Local\Temp\playwright-java-167973104688129726\package\lib\server\dispatchers\dispatcher.js:361:39)
+}
+Call log:
+-   - waiting for getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName("Скасувати").setExact(true))
+]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[com.microsoft.playwright.TimeoutError: Error {
+  message='Timeout 30000ms exceeded.
+  name='TimeoutError
+  stack='TimeoutError: Timeout 30000ms exceeded.
+    at ProgressController.run (C:\Users\gigam\AppData\Local\Temp\playwright-java-167973104688129726\package\lib\server\progress.js:75:26)
+    at Frame.click (C:\Users\gigam\AppData\Local\Temp\playwright-java-167973104688129726\package\lib\server\frames.js:1021:23)
+    at FrameDispatcher.click (C:\Users\gigam\AppData\Local\Temp\playwright-java-167973104688129726\package\lib\server\dispatchers\frameDispatcher.js:159:30)
+    at FrameDispatcher._handleCommand (C:\Users\gigam\AppData\Local\Temp\playwright-java-167973104688129726\package\lib\server\dispatchers\dispatcher.js:94:40)
+    at DispatcherConnection.dispatch (C:\Users\gigam\AppData\Local\Temp\playwright-java-167973104688129726\package\lib\server\dispatchers\dispatcher.js:361:39)
+}
+Call log:
+-   - waiting for getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName("Скасувати").setExact(true))
+
+at com.microsoft.playwright.impl.WaitableResult.get(WaitableResult.java:52)
+at com.microsoft.playwright.impl.ChannelOwner.runUntil(ChannelOwner.java:132)
+at com.microsoft.playwright.impl.Connection.sendMessage(Connection.java:130)
+at com.microsoft.playwright.impl.ChannelOwner.sendMessage(ChannelOwner.java:118)
+at com.microsoft.playwright.impl.FrameImpl.clickImpl(FrameImpl.java:252)
+at com.microsoft.playwright.impl.FrameImpl.lambda$click$8(FrameImpl.java:243)
+at com.microsoft.playwright.impl.LoggingSupport.lambda$withLogging$0(LoggingSupport.java:36)
+at com.microsoft.playwright.impl.LoggingSupport.withLogging(LoggingSupport.java:47)
+at com.microsoft.playwright.impl.ChannelOwner.withLogging(ChannelOwner.java:97)
+at com.microsoft.playwright.impl.LoggingSupport.withLogging(LoggingSupport.java:35)
+at com.microsoft.playwright.impl.FrameImpl.click(FrameImpl.java:243)
+at com.microsoft.playwright.impl.LocatorImpl.click(LocatorImpl.java:175)
+at com.microsoft.playwright.Locator.click(Locator.java:2493)
+at com.erp.tests.ui.EquipmentCommentUiTest.receiptOffersOptionalComment(EquipmentCommentUiTest.java:150)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)
+at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:686)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
+at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
+at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:992)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)
+at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)
+at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+at org.testng.TestRunner.privateRun(TestRunner.java:739)
+at org.testng.TestRunner.run(TestRunner.java:614)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+at org.testng.TestNG.runSuites(TestNG.java:1112)
+at org.testng.TestNG.run(TestNG.java:1079)
+at org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:308)
+at org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:71)
+at org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:113)
+at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+Caused by: com.microsoft.playwright.TimeoutError: Error {
+  message='Timeout 30000ms exceeded.
+  name='TimeoutError
+  stack='TimeoutError: Timeout 30000ms exceeded.
+    at ProgressController.run (C:\Users\gigam\AppData\Local\Temp\playwright-java-167973104688129726\package\lib\server\progress.js:75:26)
+    at Frame.click (C:\Users\gigam\AppData\Local\Temp\playwright-java-167973104688129726\package\lib\server\frames.js:1021:23)
+    at FrameDispatcher.click (C:\Users\gigam\AppData\Local\Temp\playwright-java-167973104688129726\package\lib\server\dispatchers\frameDispatcher.js:159:30)
+    at FrameDispatcher._handleCommand (C:\Users\gigam\AppData\Local\Temp\playwright-java-167973104688129726\package\lib\server\dispatchers\dispatcher.js:94:40)
+    at DispatcherConnection.dispatch (C:\Users\gigam\AppData\Local\Temp\playwright-java-167973104688129726\package\lib\server\dispatchers\dispatcher.js:361:39)
+}
+Call log:
+-   - waiting for getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName("Скасувати").setExact(true))
+
+at com.microsoft.playwright.impl.Connection.dispatch(Connection.java:254)
+at com.microsoft.playwright.impl.Connection.processOneMessage(Connection.java:211)
+at com.microsoft.playwright.impl.ChannelOwner.runUntil(ChannelOwner.java:130)
+... 42 more
+]]>
+            </full-stacktrace>
+          </exception> <!-- com.microsoft.playwright.TimeoutError -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- receiptOffersOptionalComment -->
+        <test-method is-config="true" signature="cleanupComments()[pri:0, instance:com.erp.tests.ui.EquipmentCommentUiTest@738d37fc]" started-at="2026-10-28T17:03:43 EET" name="cleanupComments" finished-at="2026-10-28T17:03:51 EET" duration-ms="8170" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupComments -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.EquipmentCommentUiTest@738d37fc]" started-at="2026-10-28T17:03:51 EET" name="uiTestTeardown" finished-at="2026-10-28T17:03:51 EET" duration-ms="25" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.EquipmentCommentUiTest@738d37fc]" started-at="2026-10-28T17:03:51 EET" name="testTeardown" finished-at="2026-10-28T17:03:51 EET" duration-ms="3" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.EquipmentCommentUiTest@738d37fc]" started-at="2026-10-28T17:03:51 EET" name="testSetup" finished-at="2026-10-28T17:03:52 EET" duration-ms="335" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method is-config="true" signature="prepareComments()[pri:0, instance:com.erp.tests.ui.EquipmentCommentUiTest@738d37fc]" started-at="2026-10-28T17:03:52 EET" name="prepareComments" finished-at="2026-10-28T17:03:54 EET" duration-ms="2721" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- prepareComments -->
+        <test-method signature="receiveOffersOptionalComment()[pri:0, instance:com.erp.tests.ui.EquipmentCommentUiTest@738d37fc]" started-at="2026-10-28T17:03:54 EET" name="receiveOffersOptionalComment" finished-at="2026-10-28T17:04:29 EET" duration-ms="34158" status="FAIL">
+          <exception class="com.microsoft.playwright.TimeoutError">
+            <message>
+              <![CDATA[Error {
+  message='Timeout 30000ms exceeded.
+  name='TimeoutError
+  stack='TimeoutError: Timeout 30000ms exceeded.
+    at ProgressController.run (C:\Users\gigam\AppData\Local\Temp\playwright-java-167973104688129726\package\lib\server\progress.js:75:26)
+    at Frame.waitForSelector (C:\Users\gigam\AppData\Local\Temp\playwright-java-167973104688129726\package\lib\server\frames.js:628:23)
+    at FrameDispatcher.waitForSelector (C:\Users\gigam\AppData\Local\Temp\playwright-java-167973104688129726\package\lib\server\dispatchers\frameDispatcher.js:107:103)
+    at FrameDispatcher._handleCommand (C:\Users\gigam\AppData\Local\Temp\playwright-java-167973104688129726\package\lib\server\dispatchers\dispatcher.js:94:40)
+    at DispatcherConnection.dispatch (C:\Users\gigam\AppData\Local\Temp\playwright-java-167973104688129726\package\lib\server\dispatchers\dispatcher.js:361:39)
+}
+Call log:
+-   - waiting for locator("table tbody tr").filter(new Locator.FilterOptions().setHasText("eqcomment-d5e3004a receive-ui")).first() to be visible
+]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[com.microsoft.playwright.TimeoutError: Error {
+  message='Timeout 30000ms exceeded.
+  name='TimeoutError
+  stack='TimeoutError: Timeout 30000ms exceeded.
+    at ProgressController.run (C:\Users\gigam\AppData\Local\Temp\playwright-java-167973104688129726\package\lib\server\progress.js:75:26)
+    at Frame.waitForSelector (C:\Users\gigam\AppData\Local\Temp\playwright-java-167973104688129726\package\lib\server\frames.js:628:23)
+    at FrameDispatcher.waitForSelector (C:\Users\gigam\AppData\Local\Temp\playwright-java-167973104688129726\package\lib\server\dispatchers\frameDispatcher.js:107:103)
+    at FrameDispatcher._handleCommand (C:\Users\gigam\AppData\Local\Temp\playwright-java-167973104688129726\package\lib\server\dispatchers\dispatcher.js:94:40)
+    at DispatcherConnection.dispatch (C:\Users\gigam\AppData\Local\Temp\playwright-java-167973104688129726\package\lib\server\dispatchers\dispatcher.js:361:39)
+}
+Call log:
+-   - waiting for locator("table tbody tr").filter(new Locator.FilterOptions().setHasText("eqcomment-d5e3004a receive-ui")).first() to be visible
+
+at com.microsoft.playwright.impl.WaitableResult.get(WaitableResult.java:52)
+at com.microsoft.playwright.impl.ChannelOwner.runUntil(ChannelOwner.java:132)
+at com.microsoft.playwright.impl.Connection.sendMessage(Connection.java:130)
+at com.microsoft.playwright.impl.ChannelOwner.sendMessage(ChannelOwner.java:118)
+at com.microsoft.playwright.impl.FrameImpl.waitForSelectorImpl(FrameImpl.java:1060)
+at com.microsoft.playwright.impl.LocatorImpl.lambda$waitForImpl$8(LocatorImpl.java:634)
+at com.microsoft.playwright.impl.LoggingSupport.withLogging(LoggingSupport.java:47)
+at com.microsoft.playwright.impl.ChannelOwner.withLogging(ChannelOwner.java:97)
+at com.microsoft.playwright.impl.LocatorImpl.waitForImpl(LocatorImpl.java:634)
+at com.microsoft.playwright.impl.LocatorImpl.waitFor(LocatorImpl.java:630)
+at com.erp.pages.RelocationPage.openAcceptDialog(RelocationPage.java:743)
+at com.erp.tests.ui.EquipmentCommentUiTest.receiveOffersOptionalComment(EquipmentCommentUiTest.java:199)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)
+at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:686)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
+at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
+at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:992)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)
+at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)
+at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+at org.testng.TestRunner.privateRun(TestRunner.java:739)
+at org.testng.TestRunner.run(TestRunner.java:614)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+at org.testng.TestNG.runSuites(TestNG.java:1112)
+at org.testng.TestNG.run(TestNG.java:1079)
+at org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:308)
+at org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:71)
+at org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:113)
+at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+Caused by: com.microsoft.playwright.TimeoutError: Error {
+  message='Timeout 30000ms exceeded.
+  name='TimeoutError
+  stack='TimeoutError: Timeout 30000ms exceeded.
+    at ProgressController.run (C:\Users\gigam\AppData\Local\Temp\playwright-java-167973104688129726\package\lib\server\progress.js:75:26)
+    at Frame.waitForSelector (C:\Users\gigam\AppData\Local\Temp\playwright-java-167973104688129726\package\lib\server\frames.js:628:23)
+    at FrameDispatcher.waitForSelector (C:\Users\gigam\AppData\Local\Temp\playwright-java-167973104688129726\package\lib\server\dispatchers\frameDispatcher.js:107:103)
+    at FrameDispatcher._handleCommand (C:\Users\gigam\AppData\Local\Temp\playwright-java-167973104688129726\package\lib\server\dispatchers\dispatcher.js:94:40)
+    at DispatcherConnection.dispatch (C:\Users\gigam\AppData\Local\Temp\playwright-java-167973104688129726\package\lib\server\dispatchers\dispatcher.js:361:39)
+}
+Call log:
+-   - waiting for locator("table tbody tr").filter(new Locator.FilterOptions().setHasText("eqcomment-d5e3004a receive-ui")).first() to be visible
+
+at com.microsoft.playwright.impl.Connection.dispatch(Connection.java:254)
+at com.microsoft.playwright.impl.Connection.processOneMessage(Connection.java:211)
+at com.microsoft.playwright.impl.ChannelOwner.runUntil(ChannelOwner.java:130)
+... 40 more
+]]>
+            </full-stacktrace>
+          </exception> <!-- com.microsoft.playwright.TimeoutError -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- receiveOffersOptionalComment -->
+        <test-method is-config="true" signature="cleanupComments()[pri:0, instance:com.erp.tests.ui.EquipmentCommentUiTest@738d37fc]" started-at="2026-10-28T17:04:29 EET" name="cleanupComments" finished-at="2026-10-28T17:04:36 EET" duration-ms="7528" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupComments -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.EquipmentCommentUiTest@738d37fc]" started-at="2026-10-28T17:04:36 EET" name="uiTestTeardown" finished-at="2026-10-28T17:04:36 EET" duration-ms="14" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.EquipmentCommentUiTest@738d37fc]" started-at="2026-10-28T17:04:36 EET" name="testTeardown" finished-at="2026-10-28T17:04:36 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.EquipmentCommentUiTest@738d37fc]" started-at="2026-10-28T17:04:36 EET" name="testSetup" finished-at="2026-10-28T17:04:37 EET" duration-ms="308" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method is-config="true" signature="prepareComments()[pri:0, instance:com.erp.tests.ui.EquipmentCommentUiTest@738d37fc]" started-at="2026-10-28T17:04:37 EET" name="prepareComments" finished-at="2026-10-28T17:04:39 EET" duration-ms="2870" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- prepareComments -->
+        <test-method signature="sendPersistsOptionalComment()[pri:0, instance:com.erp.tests.ui.EquipmentCommentUiTest@738d37fc]" started-at="2026-10-28T17:04:39 EET" name="sendPersistsOptionalComment" finished-at="2026-10-28T17:05:21 EET" duration-ms="41650" status="FAIL">
+          <exception class="com.microsoft.playwright.TimeoutError">
+            <message>
+              <![CDATA[Error {
+  message='Timeout 30000ms exceeded.
+  name='TimeoutError
+  stack='TimeoutError: Timeout 30000ms exceeded.
+    at ProgressController.run (C:\Users\gigam\AppData\Local\Temp\playwright-java-167973104688129726\package\lib\server\progress.js:75:26)
+    at Frame._callOnElementOnceMatches (C:\Users\gigam\AppData\Local\Temp\playwright-java-167973104688129726\package\lib\server\frames.js:1482:23)
+    at Frame.inputValue (C:\Users\gigam\AppData\Local\Temp\playwright-java-167973104688129726\package\lib\server\frames.js:1105:17)
+    at FrameDispatcher.inputValue (C:\Users\gigam\AppData\Local\Temp\playwright-java-167973104688129726\package\lib\server\dispatchers\frameDispatcher.js:202:37)
+    at FrameDispatcher._handleCommand (C:\Users\gigam\AppData\Local\Temp\playwright-java-167973104688129726\package\lib\server\dispatchers\dispatcher.js:94:40)
+    at DispatcherConnection.dispatch (C:\Users\gigam\AppData\Local\Temp\playwright-java-167973104688129726\package\lib\server\dispatchers\dispatcher.js:361:39)
+}
+Call log:
+-   - waiting for getByRole(AriaRole.DIALOG).filter(new Locator.FilterOptions().setHas(getByRole(AriaRole.HEADING, new Page.GetByRoleOptions().setName("Передати обладнання")))).locator("input[name='sendingPersonName']")
+]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[com.microsoft.playwright.TimeoutError: Error {
+  message='Timeout 30000ms exceeded.
+  name='TimeoutError
+  stack='TimeoutError: Timeout 30000ms exceeded.
+    at ProgressController.run (C:\Users\gigam\AppData\Local\Temp\playwright-java-167973104688129726\package\lib\server\progress.js:75:26)
+    at Frame._callOnElementOnceMatches (C:\Users\gigam\AppData\Local\Temp\playwright-java-167973104688129726\package\lib\server\frames.js:1482:23)
+    at Frame.inputValue (C:\Users\gigam\AppData\Local\Temp\playwright-java-167973104688129726\package\lib\server\frames.js:1105:17)
+    at FrameDispatcher.inputValue (C:\Users\gigam\AppData\Local\Temp\playwright-java-167973104688129726\package\lib\server\dispatchers\frameDispatcher.js:202:37)
+    at FrameDispatcher._handleCommand (C:\Users\gigam\AppData\Local\Temp\playwright-java-167973104688129726\package\lib\server\dispatchers\dispatcher.js:94:40)
+    at DispatcherConnection.dispatch (C:\Users\gigam\AppData\Local\Temp\playwright-java-167973104688129726\package\lib\server\dispatchers\dispatcher.js:361:39)
+}
+Call log:
+-   - waiting for getByRole(AriaRole.DIALOG).filter(new Locator.FilterOptions().setHas(getByRole(AriaRole.HEADING, new Page.GetByRoleOptions().setName("Передати обладнання")))).locator("input[name='sendingPersonName']")
+
+at com.microsoft.playwright.impl.WaitableResult.get(WaitableResult.java:52)
+at com.microsoft.playwright.impl.ChannelOwner.runUntil(ChannelOwner.java:132)
+at com.microsoft.playwright.impl.Connection.sendMessage(Connection.java:130)
+at com.microsoft.playwright.impl.ChannelOwner.sendMessage(ChannelOwner.java:118)
+at com.microsoft.playwright.impl.FrameImpl.inputValueImpl(FrameImpl.java:541)
+at com.microsoft.playwright.impl.FrameImpl.lambda$inputValue$23(FrameImpl.java:532)
+at com.microsoft.playwright.impl.LoggingSupport.withLogging(LoggingSupport.java:47)
+at com.microsoft.playwright.impl.ChannelOwner.withLogging(ChannelOwner.java:97)
+at com.microsoft.playwright.impl.FrameImpl.inputValue(FrameImpl.java:532)
+at com.microsoft.playwright.impl.LocatorImpl.inputValue(LocatorImpl.java:383)
+at com.microsoft.playwright.Locator.inputValue(Locator.java:3877)
+at com.erp.pages.SendEquipmentDialog.ensureIssuerFilled(SendEquipmentDialog.java:57)
+at com.erp.pages.SendEquipmentDialog.selectRecipient(SendEquipmentDialog.java:49)
+at com.erp.tests.ui.EquipmentCommentUiTest.sendPersistsOptionalComment(EquipmentCommentUiTest.java:178)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)
+at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:686)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
+at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
+at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:992)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)
+at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)
+at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+at org.testng.TestRunner.privateRun(TestRunner.java:739)
+at org.testng.TestRunner.run(TestRunner.java:614)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+at org.testng.TestNG.runSuites(TestNG.java:1112)
+at org.testng.TestNG.run(TestNG.java:1079)
+at org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:308)
+at org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:71)
+at org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:113)
+at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+Caused by: com.microsoft.playwright.TimeoutError: Error {
+  message='Timeout 30000ms exceeded.
+  name='TimeoutError
+  stack='TimeoutError: Timeout 30000ms exceeded.
+    at ProgressController.run (C:\Users\gigam\AppData\Local\Temp\playwright-java-167973104688129726\package\lib\server\progress.js:75:26)
+    at Frame._callOnElementOnceMatches (C:\Users\gigam\AppData\Local\Temp\playwright-java-167973104688129726\package\lib\server\frames.js:1482:23)
+    at Frame.inputValue (C:\Users\gigam\AppData\Local\Temp\playwright-java-167973104688129726\package\lib\server\frames.js:1105:17)
+    at FrameDispatcher.inputValue (C:\Users\gigam\AppData\Local\Temp\playwright-java-167973104688129726\package\lib\server\dispatchers\frameDispatcher.js:202:37)
+    at FrameDispatcher._handleCommand (C:\Users\gigam\AppData\Local\Temp\playwright-java-167973104688129726\package\lib\server\dispatchers\dispatcher.js:94:40)
+    at DispatcherConnection.dispatch (C:\Users\gigam\AppData\Local\Temp\playwright-java-167973104688129726\package\lib\server\dispatchers\dispatcher.js:361:39)
+}
+Call log:
+-   - waiting for getByRole(AriaRole.DIALOG).filter(new Locator.FilterOptions().setHas(getByRole(AriaRole.HEADING, new Page.GetByRoleOptions().setName("Передати обладнання")))).locator("input[name='sendingPersonName']")
+
+at com.microsoft.playwright.impl.Connection.dispatch(Connection.java:254)
+at com.microsoft.playwright.impl.Connection.processOneMessage(Connection.java:211)
+at com.microsoft.playwright.impl.ChannelOwner.runUntil(ChannelOwner.java:130)
+... 42 more
+]]>
+            </full-stacktrace>
+          </exception> <!-- com.microsoft.playwright.TimeoutError -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- sendPersistsOptionalComment -->
+        <test-method is-config="true" signature="cleanupComments()[pri:0, instance:com.erp.tests.ui.EquipmentCommentUiTest@738d37fc]" started-at="2026-10-28T17:05:21 EET" name="cleanupComments" finished-at="2026-10-28T17:05:33 EET" duration-ms="11345" status="FAIL">
+          <exception class="java.lang.AssertionError">
+            <message>
+              <![CDATA[Comment fixture cleanup failed: eqcomment-681db6e6]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[java.lang.AssertionError: Comment fixture cleanup failed: eqcomment-681db6e6
+at com.erp.fixtures.EquipmentCommentFixture.cleanup(EquipmentCommentFixture.java:173)
+at com.erp.tests.ui.EquipmentCommentUiTest.cleanupComments(EquipmentCommentUiTest.java:27)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)
+at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethodConsideringTimeout(MethodInvocationHelper.java:71)
+at org.testng.internal.invokers.ConfigInvoker.invokeConfigurationMethod(ConfigInvoker.java:400)
+at org.testng.internal.invokers.ConfigInvoker.invokeConfigurations(ConfigInvoker.java:333)
+at org.testng.internal.invokers.TestInvoker.runConfigMethods(TestInvoker.java:833)
+at org.testng.internal.invokers.TestInvoker.runAfterConfigurations(TestInvoker.java:802)
+at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:778)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
+at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
+at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:992)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)
+at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)
+at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+at org.testng.TestRunner.privateRun(TestRunner.java:739)
+at org.testng.TestRunner.run(TestRunner.java:614)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+at org.testng.TestNG.runSuites(TestNG.java:1112)
+at org.testng.TestNG.run(TestNG.java:1079)
+at org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:308)
+at org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:71)
+at org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:113)
+at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+Suppressed: java.lang.RuntimeException: Fixture setup critical failure: Retire cleanup (status=400, body={"errors":[{"field":null,"messages":["Спочатку завершіть активне переміщення"]}]}, request=Request method: PUT Request URI: https://dev.cukerochka.sbs/server/api/v1/equipment/2479/status Proxy: <none> Request params: <none> Query params: <none> Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=application/json Cookies: <redacted> Multiparts: <none> Body: { "status": "RETIRED", "comment": "eqcomment-681db6e6 cleanup" })
+at com.erp.fixtures.BaseFixture.validateSuccess(BaseFixture.java:353)
+at com.erp.fixtures.EquipmentCommentFixture.lambda$cleanup$2(EquipmentCommentFixture.java:143)
+at com.erp.fixtures.EquipmentCommentFixture.attempt(EquipmentCommentFixture.java:178)
+at com.erp.fixtures.EquipmentCommentFixture.cleanup(EquipmentCommentFixture.java:140)
+... 36 more
+Suppressed: java.lang.RuntimeException: Delete equipment relocation failed: 400 {"errors":[{"field":"equipmentIds","messages":["Обладнання «INV-57bada52-e4fd-4cdc-9c6f-63ee2b104623» вже у процесі переміщення"]}]}
+at com.erp.fixtures.EquipmentFixture.deleteRelocation(EquipmentFixture.java:380)
+at com.erp.fixtures.EquipmentCommentFixture.lambda$cleanup$3(EquipmentCommentFixture.java:149)
+at com.erp.fixtures.EquipmentCommentFixture.attempt(EquipmentCommentFixture.java:178)
+at com.erp.fixtures.EquipmentCommentFixture.cleanup(EquipmentCommentFixture.java:148)
+... 36 more
+Suppressed: org.opentest4j.AssertionFailedError: 
+expected: 0L
+ but was: 1L
+at com.erp.fixtures.EquipmentCommentFixture.lambda$cleanup$4(EquipmentCommentFixture.java:157)
+at com.erp.fixtures.EquipmentCommentFixture.attempt(EquipmentCommentFixture.java:178)
+at com.erp.fixtures.EquipmentCommentFixture.cleanup(EquipmentCommentFixture.java:151)
+... 36 more
+Suppressed: java.lang.RuntimeException: Fixture setup critical failure: Delete category (status=400, body={"errors":[{"field":null,"messages":["Категорія використовується обладнанням — видалення неможливе."]}]}, request=Request method: DELETE Request URI: https://dev.cukerochka.sbs/server/api/v1/equipment-categories/90 Proxy: <none> Request params: <none> Query params: <none> Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=application/json Cookies: <redacted> Multiparts: <none> Body: <none>)
+at com.erp.fixtures.BaseFixture.validateSuccess(BaseFixture.java:353)
+at com.erp.fixtures.EquipmentCommentFixture.lambda$cleanup$7(EquipmentCommentFixture.java:166)
+at com.erp.fixtures.EquipmentCommentFixture.attempt(EquipmentCommentFixture.java:178)
+at com.erp.fixtures.EquipmentCommentFixture.cleanup(EquipmentCommentFixture.java:166)
+... 36 more
+]]>
+            </full-stacktrace>
+          </exception> <!-- java.lang.AssertionError -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupComments -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.EquipmentCommentUiTest@738d37fc]" started-at="2026-10-28T17:05:33 EET" name="uiTestTeardown" finished-at="2026-10-28T17:05:33 EET" duration-ms="24" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.EquipmentCommentUiTest@738d37fc]" started-at="2026-10-28T17:05:33 EET" name="testTeardown" finished-at="2026-10-28T17:05:33 EET" duration-ms="10" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.EquipmentCommentUiTest@738d37fc]" started-at="2026-10-28T17:05:33 EET" name="testSetup" finished-at="2026-10-28T17:05:33 EET" duration-ms="271" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method is-config="true" signature="prepareComments()[pri:0, instance:com.erp.tests.ui.EquipmentCommentUiTest@738d37fc]" started-at="2026-10-28T17:05:33 EET" name="prepareComments" finished-at="2026-10-28T17:05:37 EET" duration-ms="3382" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- prepareComments -->
+        <test-method signature="writeOffReasonSurvivesReload()[pri:0, instance:com.erp.tests.ui.EquipmentCommentUiTest@738d37fc]" started-at="2026-10-28T17:05:37 EET" name="writeOffReasonSurvivesReload" finished-at="2026-10-28T17:05:37 EET" duration-ms="0" status="SKIP">
+          <exception class="java.lang.AssertionError">
+            <message>
+              <![CDATA[Comment fixture cleanup failed: eqcomment-681db6e6]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[java.lang.AssertionError: Comment fixture cleanup failed: eqcomment-681db6e6
+at com.erp.fixtures.EquipmentCommentFixture.cleanup(EquipmentCommentFixture.java:173)
+at com.erp.tests.ui.EquipmentCommentUiTest.cleanupComments(EquipmentCommentUiTest.java:27)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)
+at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethodConsideringTimeout(MethodInvocationHelper.java:71)
+at org.testng.internal.invokers.ConfigInvoker.invokeConfigurationMethod(ConfigInvoker.java:400)
+at org.testng.internal.invokers.ConfigInvoker.invokeConfigurations(ConfigInvoker.java:333)
+at org.testng.internal.invokers.TestInvoker.runConfigMethods(TestInvoker.java:833)
+at org.testng.internal.invokers.TestInvoker.runAfterConfigurations(TestInvoker.java:802)
+at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:778)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
+at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
+at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:992)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)
+at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)
+at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+at org.testng.TestRunner.privateRun(TestRunner.java:739)
+at org.testng.TestRunner.run(TestRunner.java:614)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+at org.testng.TestNG.runSuites(TestNG.java:1112)
+at org.testng.TestNG.run(TestNG.java:1079)
+at org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:308)
+at org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:71)
+at org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:113)
+at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+Suppressed: java.lang.RuntimeException: Fixture setup critical failure: Retire cleanup (status=400, body={"errors":[{"field":null,"messages":["Спочатку завершіть активне переміщення"]}]}, request=Request method: PUT Request URI: https://dev.cukerochka.sbs/server/api/v1/equipment/2479/status Proxy: <none> Request params: <none> Query params: <none> Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=application/json Cookies: <redacted> Multiparts: <none> Body: { "status": "RETIRED", "comment": "eqcomment-681db6e6 cleanup" })
+at com.erp.fixtures.BaseFixture.validateSuccess(BaseFixture.java:353)
+at com.erp.fixtures.EquipmentCommentFixture.lambda$cleanup$2(EquipmentCommentFixture.java:143)
+at com.erp.fixtures.EquipmentCommentFixture.attempt(EquipmentCommentFixture.java:178)
+at com.erp.fixtures.EquipmentCommentFixture.cleanup(EquipmentCommentFixture.java:140)
+... 36 more
+Suppressed: java.lang.RuntimeException: Delete equipment relocation failed: 400 {"errors":[{"field":"equipmentIds","messages":["Обладнання «INV-57bada52-e4fd-4cdc-9c6f-63ee2b104623» вже у процесі переміщення"]}]}
+at com.erp.fixtures.EquipmentFixture.deleteRelocation(EquipmentFixture.java:380)
+at com.erp.fixtures.EquipmentCommentFixture.lambda$cleanup$3(EquipmentCommentFixture.java:149)
+at com.erp.fixtures.EquipmentCommentFixture.attempt(EquipmentCommentFixture.java:178)
+at com.erp.fixtures.EquipmentCommentFixture.cleanup(EquipmentCommentFixture.java:148)
+... 36 more
+Suppressed: org.opentest4j.AssertionFailedError: 
+expected: 0L
+ but was: 1L
+at com.erp.fixtures.EquipmentCommentFixture.lambda$cleanup$4(EquipmentCommentFixture.java:157)
+at com.erp.fixtures.EquipmentCommentFixture.attempt(EquipmentCommentFixture.java:178)
+at com.erp.fixtures.EquipmentCommentFixture.cleanup(EquipmentCommentFixture.java:151)
+... 36 more
+Suppressed: java.lang.RuntimeException: Fixture setup critical failure: Delete category (status=400, body={"errors":[{"field":null,"messages":["Категорія використовується обладнанням — видалення неможливе."]}]}, request=Request method: DELETE Request URI: https://dev.cukerochka.sbs/server/api/v1/equipment-categories/90 Proxy: <none> Request params: <none> Query params: <none> Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=application/json Cookies: <redacted> Multiparts: <none> Body: <none>)
+at com.erp.fixtures.BaseFixture.validateSuccess(BaseFixture.java:353)
+at com.erp.fixtures.EquipmentCommentFixture.lambda$cleanup$7(EquipmentCommentFixture.java:166)
+at com.erp.fixtures.EquipmentCommentFixture.attempt(EquipmentCommentFixture.java:178)
+at com.erp.fixtures.EquipmentCommentFixture.cleanup(EquipmentCommentFixture.java:166)
+... 36 more
+]]>
+            </full-stacktrace>
+          </exception> <!-- java.lang.AssertionError -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- writeOffReasonSurvivesReload -->
+        <test-method is-config="true" signature="cleanupComments()[pri:0, instance:com.erp.tests.ui.EquipmentCommentUiTest@738d37fc]" started-at="2026-10-28T17:05:37 EET" name="cleanupComments" finished-at="2026-10-28T17:05:42 EET" duration-ms="5643" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupComments -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.EquipmentCommentUiTest@738d37fc]" started-at="2026-10-28T17:05:42 EET" name="uiTestTeardown" finished-at="2026-10-28T17:05:42 EET" duration-ms="24" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.EquipmentCommentUiTest@738d37fc]" started-at="2026-10-28T17:05:42 EET" name="testTeardown" finished-at="2026-10-28T17:05:42 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.EquipmentCommentUiTest@738d37fc]" started-at="2026-10-28T17:05:42 EET" name="testSetup" finished-at="2026-10-28T17:05:45 EET" duration-ms="2709" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method is-config="true" signature="prepareComments()[pri:0, instance:com.erp.tests.ui.EquipmentCommentUiTest@738d37fc]" started-at="2026-10-28T17:05:45 EET" name="prepareComments" finished-at="2026-10-28T17:05:49 EET" duration-ms="3399" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- prepareComments -->
+        <test-method signature="writeOffRequiresReasonAndCanBeCancelled()[pri:0, instance:com.erp.tests.ui.EquipmentCommentUiTest@738d37fc]" started-at="2026-10-28T17:05:49 EET" name="writeOffRequiresReasonAndCanBeCancelled" finished-at="2026-10-28T17:05:49 EET" duration-ms="0" status="SKIP">
+          <exception class="java.lang.AssertionError">
+            <message>
+              <![CDATA[Comment fixture cleanup failed: eqcomment-681db6e6]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[java.lang.AssertionError: Comment fixture cleanup failed: eqcomment-681db6e6
+at com.erp.fixtures.EquipmentCommentFixture.cleanup(EquipmentCommentFixture.java:173)
+at com.erp.tests.ui.EquipmentCommentUiTest.cleanupComments(EquipmentCommentUiTest.java:27)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)
+at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethodConsideringTimeout(MethodInvocationHelper.java:71)
+at org.testng.internal.invokers.ConfigInvoker.invokeConfigurationMethod(ConfigInvoker.java:400)
+at org.testng.internal.invokers.ConfigInvoker.invokeConfigurations(ConfigInvoker.java:333)
+at org.testng.internal.invokers.TestInvoker.runConfigMethods(TestInvoker.java:833)
+at org.testng.internal.invokers.TestInvoker.runAfterConfigurations(TestInvoker.java:802)
+at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:778)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
+at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
+at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:992)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)
+at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)
+at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+at org.testng.TestRunner.privateRun(TestRunner.java:739)
+at org.testng.TestRunner.run(TestRunner.java:614)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+at org.testng.TestNG.runSuites(TestNG.java:1112)
+at org.testng.TestNG.run(TestNG.java:1079)
+at org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:308)
+at org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:71)
+at org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:113)
+at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+Suppressed: java.lang.RuntimeException: Fixture setup critical failure: Retire cleanup (status=400, body={"errors":[{"field":null,"messages":["Спочатку завершіть активне переміщення"]}]}, request=Request method: PUT Request URI: https://dev.cukerochka.sbs/server/api/v1/equipment/2479/status Proxy: <none> Request params: <none> Query params: <none> Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=application/json Cookies: <redacted> Multiparts: <none> Body: { "status": "RETIRED", "comment": "eqcomment-681db6e6 cleanup" })
+at com.erp.fixtures.BaseFixture.validateSuccess(BaseFixture.java:353)
+at com.erp.fixtures.EquipmentCommentFixture.lambda$cleanup$2(EquipmentCommentFixture.java:143)
+at com.erp.fixtures.EquipmentCommentFixture.attempt(EquipmentCommentFixture.java:178)
+at com.erp.fixtures.EquipmentCommentFixture.cleanup(EquipmentCommentFixture.java:140)
+... 36 more
+Suppressed: java.lang.RuntimeException: Delete equipment relocation failed: 400 {"errors":[{"field":"equipmentIds","messages":["Обладнання «INV-57bada52-e4fd-4cdc-9c6f-63ee2b104623» вже у процесі переміщення"]}]}
+at com.erp.fixtures.EquipmentFixture.deleteRelocation(EquipmentFixture.java:380)
+at com.erp.fixtures.EquipmentCommentFixture.lambda$cleanup$3(EquipmentCommentFixture.java:149)
+at com.erp.fixtures.EquipmentCommentFixture.attempt(EquipmentCommentFixture.java:178)
+at com.erp.fixtures.EquipmentCommentFixture.cleanup(EquipmentCommentFixture.java:148)
+... 36 more
+Suppressed: org.opentest4j.AssertionFailedError: 
+expected: 0L
+ but was: 1L
+at com.erp.fixtures.EquipmentCommentFixture.lambda$cleanup$4(EquipmentCommentFixture.java:157)
+at com.erp.fixtures.EquipmentCommentFixture.attempt(EquipmentCommentFixture.java:178)
+at com.erp.fixtures.EquipmentCommentFixture.cleanup(EquipmentCommentFixture.java:151)
+... 36 more
+Suppressed: java.lang.RuntimeException: Fixture setup critical failure: Delete category (status=400, body={"errors":[{"field":null,"messages":["Категорія використовується обладнанням — видалення неможливе."]}]}, request=Request method: DELETE Request URI: https://dev.cukerochka.sbs/server/api/v1/equipment-categories/90 Proxy: <none> Request params: <none> Query params: <none> Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=application/json Cookies: <redacted> Multiparts: <none> Body: <none>)
+at com.erp.fixtures.BaseFixture.validateSuccess(BaseFixture.java:353)
+at com.erp.fixtures.EquipmentCommentFixture.lambda$cleanup$7(EquipmentCommentFixture.java:166)
+at com.erp.fixtures.EquipmentCommentFixture.attempt(EquipmentCommentFixture.java:178)
+at com.erp.fixtures.EquipmentCommentFixture.cleanup(EquipmentCommentFixture.java:166)
+... 36 more
+]]>
+            </full-stacktrace>
+          </exception> <!-- java.lang.AssertionError -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- writeOffRequiresReasonAndCanBeCancelled -->
+        <test-method is-config="true" signature="cleanupComments()[pri:0, instance:com.erp.tests.ui.EquipmentCommentUiTest@738d37fc]" started-at="2026-10-28T17:05:49 EET" name="cleanupComments" finished-at="2026-10-28T17:05:55 EET" duration-ms="5751" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupComments -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.EquipmentCommentUiTest@738d37fc]" started-at="2026-10-28T17:05:55 EET" name="uiTestTeardown" finished-at="2026-10-28T17:05:55 EET" duration-ms="5" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.EquipmentCommentUiTest@738d37fc]" started-at="2026-10-28T17:05:55 EET" name="testTeardown" finished-at="2026-10-28T17:05:55 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="classTeardown()[pri:0, instance:com.erp.tests.ui.EquipmentCommentUiTest@738d37fc]" started-at="2026-10-28T17:05:55 EET" name="classTeardown" finished-at="2026-10-28T17:05:55 EET" duration-ms="6" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- classTeardown -->
+      </class> <!-- com.erp.tests.ui.EquipmentCommentUiTest -->
+      <class name="com.erp.tests.functional.equipment.EquipmentCommentApiTest">
+        <test-method is-config="true" signature="globalSetup()[pri:0, instance:com.erp.tests.functional.equipment.EquipmentCommentApiTest@773014d3]" started-at="2026-10-28T16:55:14 EET" name="globalSetup" finished-at="2026-10-28T16:55:56 EET" duration-ms="42424" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- globalSetup -->
+        <test-method is-config="true" signature="baseTestClassSetup()[pri:0, instance:com.erp.tests.functional.equipment.EquipmentCommentApiTest@773014d3]" started-at="2026-10-28T16:55:56 EET" name="baseTestClassSetup" finished-at="2026-10-28T16:55:56 EET" duration-ms="60" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- baseTestClassSetup -->
+        <test-method is-config="true" signature="setupFunctionalContext()[pri:0, instance:com.erp.tests.functional.equipment.EquipmentCommentApiTest@773014d3]" started-at="2026-10-28T16:55:56 EET" name="setupFunctionalContext" finished-at="2026-10-28T16:55:56 EET" duration-ms="3" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- setupFunctionalContext -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.equipment.EquipmentCommentApiTest@773014d3]" started-at="2026-10-28T16:55:57 EET" name="testSetup" finished-at="2026-10-28T16:55:57 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method is-config="true" signature="prepareComments()[pri:0, instance:com.erp.tests.functional.equipment.EquipmentCommentApiTest@773014d3]" started-at="2026-10-28T16:55:57 EET" name="prepareComments" finished-at="2026-10-28T16:56:23 EET" duration-ms="25735" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- prepareComments -->
+        <test-method signature="assignmentAndReturnHaveOptionalComment(java.lang.String)[pri:0, instance:com.erp.tests.functional.equipment.EquipmentCommentApiTest@773014d3]" started-at="2026-10-28T16:56:23 EET" name="assignmentAndReturnHaveOptionalComment" data-provider="optionalComments" finished-at="2026-10-28T16:56:29 EET" duration-ms="6586" status="PASS">
+          <params>
+            <param index="0">
+              <value is-null="true"/>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- assignmentAndReturnHaveOptionalComment -->
+        <test-method is-config="true" signature="cleanupComments()[pri:0, instance:com.erp.tests.functional.equipment.EquipmentCommentApiTest@773014d3]" started-at="2026-10-28T16:56:29 EET" name="cleanupComments" finished-at="2026-10-28T16:56:40 EET" duration-ms="10716" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupComments -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.equipment.EquipmentCommentApiTest@773014d3]" started-at="2026-10-28T16:56:40 EET" name="testTeardown" finished-at="2026-10-28T16:56:40 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.equipment.EquipmentCommentApiTest@773014d3]" started-at="2026-10-28T16:56:40 EET" name="testSetup" finished-at="2026-10-28T16:56:40 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method is-config="true" signature="prepareComments()[pri:0, instance:com.erp.tests.functional.equipment.EquipmentCommentApiTest@773014d3]" started-at="2026-10-28T16:56:40 EET" name="prepareComments" finished-at="2026-10-28T16:56:43 EET" duration-ms="2990" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- prepareComments -->
+        <test-method signature="assignmentAndReturnHaveOptionalComment(java.lang.String)[pri:0, instance:com.erp.tests.functional.equipment.EquipmentCommentApiTest@773014d3]" started-at="2026-10-28T16:56:43 EET" name="assignmentAndReturnHaveOptionalComment" data-provider="optionalComments" finished-at="2026-10-28T16:56:47 EET" duration-ms="4089" status="FAIL">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[Коментар №2
+Перевірено ✓]]>
+              </value>
+            </param>
+          </params>
+          <exception class="org.assertj.core.error.AssertJMultipleFailuresError">
+            <message>
+              <![CDATA[
+[Persisted comment for ASSIGNED check single element] (1 failure)
+-- failure 1 --
+expected: "Коментар №2
+Перевірено ✓"
+ but was: null
+at EquipmentCommentApiTest.lambda$expectComment$1(EquipmentCommentApiTest.java:165)]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[org.assertj.core.error.AssertJMultipleFailuresError: 
+[Persisted comment for ASSIGNED check single element] (1 failure)
+-- failure 1 --
+expected: "Коментар №2
+Перевірено ✓"
+ but was: null
+at EquipmentCommentApiTest.lambda$expectComment$1(EquipmentCommentApiTest.java:165)
+at com.erp.tests.functional.equipment.EquipmentCommentApiTest.expectComment(EquipmentCommentApiTest.java:165)
+at com.erp.tests.functional.equipment.EquipmentCommentApiTest.assignmentAndReturnHaveOptionalComment(EquipmentCommentApiTest.java:95)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)
+at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:686)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
+at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
+at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:992)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)
+at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)
+at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+at org.testng.TestRunner.privateRun(TestRunner.java:739)
+at org.testng.TestRunner.run(TestRunner.java:614)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+at org.testng.TestNG.runSuites(TestNG.java:1112)
+at org.testng.TestNG.run(TestNG.java:1079)
+at org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:308)
+at org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:71)
+at org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:113)
+at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+]]>
+            </full-stacktrace>
+          </exception> <!-- org.assertj.core.error.AssertJMultipleFailuresError -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- assignmentAndReturnHaveOptionalComment -->
+        <test-method is-config="true" signature="cleanupComments()[pri:0, instance:com.erp.tests.functional.equipment.EquipmentCommentApiTest@773014d3]" started-at="2026-10-28T16:56:47 EET" name="cleanupComments" finished-at="2026-10-28T16:56:57 EET" duration-ms="10113" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupComments -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.equipment.EquipmentCommentApiTest@773014d3]" started-at="2026-10-28T16:56:57 EET" name="testTeardown" finished-at="2026-10-28T16:56:57 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.equipment.EquipmentCommentApiTest@773014d3]" started-at="2026-10-28T16:56:57 EET" name="testSetup" finished-at="2026-10-28T16:56:57 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method is-config="true" signature="prepareComments()[pri:0, instance:com.erp.tests.functional.equipment.EquipmentCommentApiTest@773014d3]" started-at="2026-10-28T16:56:57 EET" name="prepareComments" finished-at="2026-10-28T16:57:00 EET" duration-ms="2926" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- prepareComments -->
+        <test-method signature="commentCannotBypassPermissions()[pri:0, instance:com.erp.tests.functional.equipment.EquipmentCommentApiTest@773014d3]" started-at="2026-10-28T16:57:00 EET" name="commentCannotBypassPermissions" finished-at="2026-10-28T16:57:03 EET" duration-ms="3011" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- commentCannotBypassPermissions -->
+        <test-method is-config="true" signature="cleanupComments()[pri:0, instance:com.erp.tests.functional.equipment.EquipmentCommentApiTest@773014d3]" started-at="2026-10-28T16:57:03 EET" name="cleanupComments" finished-at="2026-10-28T16:57:14 EET" duration-ms="10355" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupComments -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.equipment.EquipmentCommentApiTest@773014d3]" started-at="2026-10-28T16:57:14 EET" name="testTeardown" finished-at="2026-10-28T16:57:14 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.equipment.EquipmentCommentApiTest@773014d3]" started-at="2026-10-28T16:57:14 EET" name="testSetup" finished-at="2026-10-28T16:57:14 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method is-config="true" signature="prepareComments()[pri:0, instance:com.erp.tests.functional.equipment.EquipmentCommentApiTest@773014d3]" started-at="2026-10-28T16:57:14 EET" name="prepareComments" finished-at="2026-10-28T16:57:16 EET" duration-ms="2313" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- prepareComments -->
+        <test-method signature="concurrentInvalidWriteOffsCannotMutate()[pri:0, instance:com.erp.tests.functional.equipment.EquipmentCommentApiTest@773014d3]" started-at="2026-10-28T16:57:16 EET" name="concurrentInvalidWriteOffsCannotMutate" finished-at="2026-10-28T16:57:24 EET" duration-ms="7784" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- concurrentInvalidWriteOffsCannotMutate -->
+        <test-method is-config="true" signature="cleanupComments()[pri:0, instance:com.erp.tests.functional.equipment.EquipmentCommentApiTest@773014d3]" started-at="2026-10-28T16:57:24 EET" name="cleanupComments" finished-at="2026-10-28T16:57:31 EET" duration-ms="7404" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupComments -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.equipment.EquipmentCommentApiTest@773014d3]" started-at="2026-10-28T16:57:31 EET" name="testTeardown" finished-at="2026-10-28T16:57:31 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.equipment.EquipmentCommentApiTest@773014d3]" started-at="2026-10-28T16:57:31 EET" name="testSetup" finished-at="2026-10-28T16:57:31 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method is-config="true" signature="prepareComments()[pri:0, instance:com.erp.tests.functional.equipment.EquipmentCommentApiTest@773014d3]" started-at="2026-10-28T16:57:31 EET" name="prepareComments" finished-at="2026-10-28T16:57:34 EET" duration-ms="2462" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- prepareComments -->
+        <test-method signature="persistsWriteOffReason()[pri:0, instance:com.erp.tests.functional.equipment.EquipmentCommentApiTest@773014d3]" started-at="2026-10-28T16:57:34 EET" name="persistsWriteOffReason" finished-at="2026-10-28T16:57:37 EET" duration-ms="3418" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- persistsWriteOffReason -->
+        <test-method is-config="true" signature="cleanupComments()[pri:0, instance:com.erp.tests.functional.equipment.EquipmentCommentApiTest@773014d3]" started-at="2026-10-28T16:57:37 EET" name="cleanupComments" finished-at="2026-10-28T16:57:46 EET" duration-ms="9425" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupComments -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.equipment.EquipmentCommentApiTest@773014d3]" started-at="2026-10-28T16:57:46 EET" name="testTeardown" finished-at="2026-10-28T16:57:46 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.equipment.EquipmentCommentApiTest@773014d3]" started-at="2026-10-28T16:57:46 EET" name="testSetup" finished-at="2026-10-28T16:57:46 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method is-config="true" signature="prepareComments()[pri:0, instance:com.erp.tests.functional.equipment.EquipmentCommentApiTest@773014d3]" started-at="2026-10-28T16:57:46 EET" name="prepareComments" finished-at="2026-10-28T16:57:49 EET" duration-ms="2327" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- prepareComments -->
+        <test-method signature="receiptSendReceiveHaveOptionalComment(java.lang.String)[pri:0, instance:com.erp.tests.functional.equipment.EquipmentCommentApiTest@773014d3]" started-at="2026-10-28T16:57:49 EET" name="receiptSendReceiveHaveOptionalComment" data-provider="optionalComments" finished-at="2026-10-28T16:57:55 EET" duration-ms="6531" status="PASS">
+          <params>
+            <param index="0">
+              <value is-null="true"/>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- receiptSendReceiveHaveOptionalComment -->
+        <test-method is-config="true" signature="cleanupComments()[pri:0, instance:com.erp.tests.functional.equipment.EquipmentCommentApiTest@773014d3]" started-at="2026-10-28T16:57:55 EET" name="cleanupComments" finished-at="2026-10-28T16:58:06 EET" duration-ms="10371" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupComments -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.equipment.EquipmentCommentApiTest@773014d3]" started-at="2026-10-28T16:58:06 EET" name="testTeardown" finished-at="2026-10-28T16:58:06 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.equipment.EquipmentCommentApiTest@773014d3]" started-at="2026-10-28T16:58:06 EET" name="testSetup" finished-at="2026-10-28T16:58:06 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method is-config="true" signature="prepareComments()[pri:0, instance:com.erp.tests.functional.equipment.EquipmentCommentApiTest@773014d3]" started-at="2026-10-28T16:58:06 EET" name="prepareComments" finished-at="2026-10-28T16:58:08 EET" duration-ms="2832" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- prepareComments -->
+        <test-method signature="receiptSendReceiveHaveOptionalComment(java.lang.String)[pri:0, instance:com.erp.tests.functional.equipment.EquipmentCommentApiTest@773014d3]" started-at="2026-10-28T16:58:08 EET" name="receiptSendReceiveHaveOptionalComment" data-provider="optionalComments" finished-at="2026-10-28T16:58:14 EET" duration-ms="5702" status="FAIL">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[Коментар №2
+Перевірено ✓]]>
+              </value>
+            </param>
+          </params>
+          <exception class="org.assertj.core.error.AssertJMultipleFailuresError">
+            <message>
+              <![CDATA[
+Multiple Failures (2 failures)
+-- failure 1 --
+Expecting ListN:
+  [null]
+to contain:
+  ["Коментар №2
+Перевірено ✓"]
+but could not find the following element(s):
+  ["Коментар №2
+Перевірено ✓"]
+at EquipmentCommentApiTest.receiptSendReceiveHaveOptionalComment(EquipmentCommentApiTest.java:107)
+-- failure 2 --
+Expecting ListN:
+  ["Коментар №2
+Перевірено ✓"]
+to contain:
+  ["Отримання Коментар №2
+Перевірено ✓"]
+but could not find the following element(s):
+  ["Отримання Коментар №2
+Перевірено ✓"]
+at EquipmentCommentApiTest.receiptSendReceiveHaveOptionalComment(EquipmentCommentApiTest.java:122)]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[org.assertj.core.error.AssertJMultipleFailuresError: 
+Multiple Failures (2 failures)
+-- failure 1 --
+Expecting ListN:
+  [null]
+to contain:
+  ["Коментар №2
+Перевірено ✓"]
+but could not find the following element(s):
+  ["Коментар №2
+Перевірено ✓"]
+at EquipmentCommentApiTest.receiptSendReceiveHaveOptionalComment(EquipmentCommentApiTest.java:107)
+-- failure 2 --
+Expecting ListN:
+  ["Коментар №2
+Перевірено ✓"]
+to contain:
+  ["Отримання Коментар №2
+Перевірено ✓"]
+but could not find the following element(s):
+  ["Отримання Коментар №2
+Перевірено ✓"]
+at EquipmentCommentApiTest.receiptSendReceiveHaveOptionalComment(EquipmentCommentApiTest.java:122)
+at com.erp.tests.functional.equipment.EquipmentCommentApiTest.receiptSendReceiveHaveOptionalComment(EquipmentCommentApiTest.java:125)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)
+at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:686)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
+at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
+at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:992)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)
+at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)
+at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+at org.testng.TestRunner.privateRun(TestRunner.java:739)
+at org.testng.TestRunner.run(TestRunner.java:614)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+at org.testng.TestNG.runSuites(TestNG.java:1112)
+at org.testng.TestNG.run(TestNG.java:1079)
+at org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:308)
+at org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:71)
+at org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:113)
+at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+]]>
+            </full-stacktrace>
+          </exception> <!-- org.assertj.core.error.AssertJMultipleFailuresError -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- receiptSendReceiveHaveOptionalComment -->
+        <test-method is-config="true" signature="cleanupComments()[pri:0, instance:com.erp.tests.functional.equipment.EquipmentCommentApiTest@773014d3]" started-at="2026-10-28T16:58:14 EET" name="cleanupComments" finished-at="2026-10-28T16:58:24 EET" duration-ms="9981" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupComments -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.equipment.EquipmentCommentApiTest@773014d3]" started-at="2026-10-28T16:58:24 EET" name="testTeardown" finished-at="2026-10-28T16:58:24 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.equipment.EquipmentCommentApiTest@773014d3]" started-at="2026-10-28T16:58:24 EET" name="testSetup" finished-at="2026-10-28T16:58:24 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method is-config="true" signature="prepareComments()[pri:0, instance:com.erp.tests.functional.equipment.EquipmentCommentApiTest@773014d3]" started-at="2026-10-28T16:58:24 EET" name="prepareComments" finished-at="2026-10-28T16:58:27 EET" duration-ms="2701" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- prepareComments -->
+        <test-method signature="rejectsMissingWriteOffReason(java.lang.String)[pri:0, instance:com.erp.tests.functional.equipment.EquipmentCommentApiTest@773014d3]" started-at="2026-10-28T16:58:27 EET" name="rejectsMissingWriteOffReason" data-provider="invalidReasons" finished-at="2026-10-28T16:58:31 EET" duration-ms="4269" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[omitted]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- rejectsMissingWriteOffReason -->
+        <test-method is-config="true" signature="cleanupComments()[pri:0, instance:com.erp.tests.functional.equipment.EquipmentCommentApiTest@773014d3]" started-at="2026-10-28T16:58:31 EET" name="cleanupComments" finished-at="2026-10-28T16:58:40 EET" duration-ms="9144" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupComments -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.equipment.EquipmentCommentApiTest@773014d3]" started-at="2026-10-28T16:58:40 EET" name="testTeardown" finished-at="2026-10-28T16:58:40 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.equipment.EquipmentCommentApiTest@773014d3]" started-at="2026-10-28T16:58:40 EET" name="testSetup" finished-at="2026-10-28T16:58:40 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method is-config="true" signature="prepareComments()[pri:0, instance:com.erp.tests.functional.equipment.EquipmentCommentApiTest@773014d3]" started-at="2026-10-28T16:58:40 EET" name="prepareComments" finished-at="2026-10-28T16:58:43 EET" duration-ms="2303" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- prepareComments -->
+        <test-method signature="rejectsMissingWriteOffReason(java.lang.String)[pri:0, instance:com.erp.tests.functional.equipment.EquipmentCommentApiTest@773014d3]" started-at="2026-10-28T16:58:43 EET" name="rejectsMissingWriteOffReason" data-provider="invalidReasons" finished-at="2026-10-28T16:58:46 EET" duration-ms="3667" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[null]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- rejectsMissingWriteOffReason -->
+        <test-method is-config="true" signature="cleanupComments()[pri:0, instance:com.erp.tests.functional.equipment.EquipmentCommentApiTest@773014d3]" started-at="2026-10-28T16:58:46 EET" name="cleanupComments" finished-at="2026-10-28T16:58:55 EET" duration-ms="8727" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupComments -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.equipment.EquipmentCommentApiTest@773014d3]" started-at="2026-10-28T16:58:55 EET" name="testTeardown" finished-at="2026-10-28T16:58:55 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.equipment.EquipmentCommentApiTest@773014d3]" started-at="2026-10-28T16:58:55 EET" name="testSetup" finished-at="2026-10-28T16:58:55 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method is-config="true" signature="prepareComments()[pri:0, instance:com.erp.tests.functional.equipment.EquipmentCommentApiTest@773014d3]" started-at="2026-10-28T16:58:55 EET" name="prepareComments" finished-at="2026-10-28T16:58:57 EET" duration-ms="2184" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- prepareComments -->
+        <test-method signature="rejectsMissingWriteOffReason(java.lang.String)[pri:0, instance:com.erp.tests.functional.equipment.EquipmentCommentApiTest@773014d3]" started-at="2026-10-28T16:58:57 EET" name="rejectsMissingWriteOffReason" data-provider="invalidReasons" finished-at="2026-10-28T16:59:01 EET" duration-ms="3727" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- rejectsMissingWriteOffReason -->
+        <test-method is-config="true" signature="cleanupComments()[pri:0, instance:com.erp.tests.functional.equipment.EquipmentCommentApiTest@773014d3]" started-at="2026-10-28T16:59:01 EET" name="cleanupComments" finished-at="2026-10-28T16:59:10 EET" duration-ms="9169" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupComments -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.equipment.EquipmentCommentApiTest@773014d3]" started-at="2026-10-28T16:59:10 EET" name="testTeardown" finished-at="2026-10-28T16:59:10 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.equipment.EquipmentCommentApiTest@773014d3]" started-at="2026-10-28T16:59:10 EET" name="testSetup" finished-at="2026-10-28T16:59:10 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method is-config="true" signature="prepareComments()[pri:0, instance:com.erp.tests.functional.equipment.EquipmentCommentApiTest@773014d3]" started-at="2026-10-28T16:59:10 EET" name="prepareComments" finished-at="2026-10-28T16:59:12 EET" duration-ms="2036" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- prepareComments -->
+        <test-method signature="rejectsMissingWriteOffReason(java.lang.String)[pri:0, instance:com.erp.tests.functional.equipment.EquipmentCommentApiTest@773014d3]" started-at="2026-10-28T16:59:12 EET" name="rejectsMissingWriteOffReason" data-provider="invalidReasons" finished-at="2026-10-28T16:59:16 EET" duration-ms="3599" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[   ]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- rejectsMissingWriteOffReason -->
+        <test-method is-config="true" signature="cleanupComments()[pri:0, instance:com.erp.tests.functional.equipment.EquipmentCommentApiTest@773014d3]" started-at="2026-10-28T16:59:16 EET" name="cleanupComments" finished-at="2026-10-28T16:59:24 EET" duration-ms="8428" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupComments -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.equipment.EquipmentCommentApiTest@773014d3]" started-at="2026-10-28T16:59:24 EET" name="testTeardown" finished-at="2026-10-28T16:59:24 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.equipment.EquipmentCommentApiTest@773014d3]" started-at="2026-10-28T16:59:24 EET" name="testSetup" finished-at="2026-10-28T16:59:24 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method is-config="true" signature="prepareComments()[pri:0, instance:com.erp.tests.functional.equipment.EquipmentCommentApiTest@773014d3]" started-at="2026-10-28T16:59:24 EET" name="prepareComments" finished-at="2026-10-28T16:59:27 EET" duration-ms="2317" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- prepareComments -->
+        <test-method signature="rejectsMissingWriteOffReason(java.lang.String)[pri:0, instance:com.erp.tests.functional.equipment.EquipmentCommentApiTest@773014d3]" started-at="2026-10-28T16:59:27 EET" name="rejectsMissingWriteOffReason" data-provider="invalidReasons" finished-at="2026-10-28T16:59:31 EET" duration-ms="4892" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[
+]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- rejectsMissingWriteOffReason -->
+        <test-method is-config="true" signature="cleanupComments()[pri:0, instance:com.erp.tests.functional.equipment.EquipmentCommentApiTest@773014d3]" started-at="2026-10-28T16:59:31 EET" name="cleanupComments" finished-at="2026-10-28T16:59:43 EET" duration-ms="11862" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupComments -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.equipment.EquipmentCommentApiTest@773014d3]" started-at="2026-10-28T16:59:43 EET" name="testTeardown" finished-at="2026-10-28T16:59:43 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.equipment.EquipmentCommentApiTest@773014d3]" started-at="2026-10-28T16:59:43 EET" name="testSetup" finished-at="2026-10-28T16:59:43 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method is-config="true" signature="prepareComments()[pri:0, instance:com.erp.tests.functional.equipment.EquipmentCommentApiTest@773014d3]" started-at="2026-10-28T16:59:43 EET" name="prepareComments" finished-at="2026-10-28T16:59:45 EET" duration-ms="1959" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- prepareComments -->
+        <test-method signature="repairAndRestoreHaveOptionalComment(java.lang.String)[pri:0, instance:com.erp.tests.functional.equipment.EquipmentCommentApiTest@773014d3]" started-at="2026-10-28T16:59:45 EET" name="repairAndRestoreHaveOptionalComment" data-provider="optionalComments" finished-at="2026-10-28T16:59:50 EET" duration-ms="4247" status="PASS">
+          <params>
+            <param index="0">
+              <value is-null="true"/>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- repairAndRestoreHaveOptionalComment -->
+        <test-method is-config="true" signature="cleanupComments()[pri:0, instance:com.erp.tests.functional.equipment.EquipmentCommentApiTest@773014d3]" started-at="2026-10-28T16:59:50 EET" name="cleanupComments" finished-at="2026-10-28T16:59:59 EET" duration-ms="9120" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupComments -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.equipment.EquipmentCommentApiTest@773014d3]" started-at="2026-10-28T16:59:59 EET" name="testTeardown" finished-at="2026-10-28T16:59:59 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.equipment.EquipmentCommentApiTest@773014d3]" started-at="2026-10-28T16:59:59 EET" name="testSetup" finished-at="2026-10-28T16:59:59 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method is-config="true" signature="prepareComments()[pri:0, instance:com.erp.tests.functional.equipment.EquipmentCommentApiTest@773014d3]" started-at="2026-10-28T16:59:59 EET" name="prepareComments" finished-at="2026-10-28T17:00:02 EET" duration-ms="2926" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- prepareComments -->
+        <test-method signature="repairAndRestoreHaveOptionalComment(java.lang.String)[pri:0, instance:com.erp.tests.functional.equipment.EquipmentCommentApiTest@773014d3]" started-at="2026-10-28T17:00:02 EET" name="repairAndRestoreHaveOptionalComment" data-provider="optionalComments" finished-at="2026-10-28T17:00:10 EET" duration-ms="7944" status="FAIL">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[Коментар №2
+Перевірено ✓]]>
+              </value>
+            </param>
+          </params>
+          <exception class="org.assertj.core.error.AssertJMultipleFailuresError">
+            <message>
+              <![CDATA[
+Multiple Failures (1 failure)
+-- failure 1 --
+Expecting actual:
+  []
+to contain exactly (and in same order):
+  ["Коментар №2
+Перевірено ✓"]
+but could not find the following elements:
+  ["Коментар №2
+Перевірено ✓"]
+at EquipmentCommentApiTest.repairAndRestoreHaveOptionalComment(EquipmentCommentApiTest.java:79)]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[org.assertj.core.error.AssertJMultipleFailuresError: 
+Multiple Failures (1 failure)
+-- failure 1 --
+Expecting actual:
+  []
+to contain exactly (and in same order):
+  ["Коментар №2
+Перевірено ✓"]
+but could not find the following elements:
+  ["Коментар №2
+Перевірено ✓"]
+at EquipmentCommentApiTest.repairAndRestoreHaveOptionalComment(EquipmentCommentApiTest.java:79)
+at com.erp.tests.functional.equipment.EquipmentCommentApiTest.repairAndRestoreHaveOptionalComment(EquipmentCommentApiTest.java:82)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)
+at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:686)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
+at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
+at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:992)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)
+at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)
+at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+at org.testng.TestRunner.privateRun(TestRunner.java:739)
+at org.testng.TestRunner.run(TestRunner.java:614)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+at org.testng.TestNG.runSuites(TestNG.java:1112)
+at org.testng.TestNG.run(TestNG.java:1079)
+at org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:308)
+at org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:71)
+at org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:113)
+at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+]]>
+            </full-stacktrace>
+          </exception> <!-- org.assertj.core.error.AssertJMultipleFailuresError -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- repairAndRestoreHaveOptionalComment -->
+        <test-method is-config="true" signature="cleanupComments()[pri:0, instance:com.erp.tests.functional.equipment.EquipmentCommentApiTest@773014d3]" started-at="2026-10-28T17:00:10 EET" name="cleanupComments" finished-at="2026-10-28T17:00:18 EET" duration-ms="8599" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupComments -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.equipment.EquipmentCommentApiTest@773014d3]" started-at="2026-10-28T17:00:18 EET" name="testTeardown" finished-at="2026-10-28T17:00:18 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="classTeardown()[pri:0, instance:com.erp.tests.functional.equipment.EquipmentCommentApiTest@773014d3]" started-at="2026-10-28T17:00:18 EET" name="classTeardown" finished-at="2026-10-28T17:00:18 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- classTeardown -->
+        <test-method is-config="true" signature="globalTeardown()[pri:0, instance:com.erp.tests.functional.equipment.EquipmentCommentApiTest@773014d3]" started-at="2026-10-28T17:05:55 EET" name="globalTeardown" finished-at="2026-10-28T17:05:55 EET" duration-ms="306" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- globalTeardown -->
+      </class> <!-- com.erp.tests.functional.equipment.EquipmentCommentApiTest -->
+    </test> <!-- Mandatory write-off reason and optional equipment comments -->
+  </suite> <!-- Equipment comments -->
+</testng-results>

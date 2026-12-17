@@ -1,0 +1,5 @@
+# SUPPLIER_INVOICE_GET
+
+```
+{"id":198,"supplier":{"id":17238,"name":"invoice-import-control-loc_1797417221801_T3"},"number":"IPba2505333f8d-duplicate","documentDate":"2026-12-13","status":"DRAFT","comment":null,"services":[{"id":17239,"name":"IPba2505333f8d-service-loc_1797417226682_T3"}],"lines":[{"id":232,"position":0,"kind":"RESOURCE","resourceId":18377,"equipmentModelId":null,"itemName":"IPba2505333f8d Alpha","unit":"шт","accResourceId":null,"amount":2.00000,"unitPrice":null,"nomenclatureCode":null,"documentUnit":null,"grade":null,"sum":null,"manualSum":null,"matched":0,"matches":[],"units":[]}],"files":[{"id":101,"name":"invoice.png","contentType":"image/png","createdAt":"2026-12-16T10:33:47.376902Z","createdBy":"vector"}],"declared":2.00000,"matched":0,"unit":"шт","awaitingGoods":false,"closedAt":null,"closedBy":null,"cancelledAt":null,"cancelledBy":null,"createdAt":"2026-12-16T10:33:46.962984Z","createdBy":"vector","version":1,"operations":["EDIT","IDENTIFY","DELETE","ENTER","MATCH","CANCEL"],"closeBlockedBy":"FORBIDDEN","reopened":false,"sourceReceipt":null,"review":{"ready":false,"attention":[],"incompleteKits":[]}}
+```

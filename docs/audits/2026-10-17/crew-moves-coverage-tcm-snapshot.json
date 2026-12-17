@@ -1,0 +1,348 @@
+{
+  "date": "2026-10-17",
+  "timezone": "Europe/Kiev",
+  "featureId": "REQ-CREW-005",
+  "source": "Production TCM via mcp__tcm_ai_prod, project 1; Java sources in erp-auto-test",
+  "feature": [
+    {
+      "acId": "AC-01",
+      "text": "У розділі «Точки вильоту» доступна таба «Переміщення екіпажів» зі згрупованою історією, колонками екіпажу, батальйону, точки, дат і дій та пагінацією. Послідовні знімки тієї самої точки не створюють зайвих періодів; повернення на попередню точку зберігається.",
+      "testIds": [
+        "TC-CMOV-API-001",
+        "TC-CMOV-API-004",
+        "TC-CMOV-API-009",
+        "TC-CMOV-UI-001",
+        "TC-CMOV-UI-008"
+      ]
+    },
+    {
+      "acId": "AC-02",
+      "text": "Історія фільтрується за частиною назви екіпажу й точки без урахування регістру та включним перетином дат від–до. Комбінація фільтрів перетинає умови. «Лише необроблені» залишає історію екіпажів із новими змінами; порожня вибірка і некоректні параметри обробляються явно.",
+      "testIds": [
+        "TC-CMOV-API-002",
+        "TC-CMOV-API-003",
+        "TC-CMOV-API-011",
+        "TC-CMOV-UI-002"
+      ]
+    },
+    {
+      "acId": "AC-03",
+      "text": "Зміна точки екіпажу в Журналі планування після синхронізації створює відповідний період історії. Повтор синхронізації не дублює його й не змінює сусідній екіпаж.",
+      "testIds": [
+        "TC-CMOV-SRC-001"
+      ]
+    },
+    {
+      "acId": "AC-04",
+      "text": "Поява польоту екіпажу з нової точки у Файті створює новий період історії незалежно від незміненої точки планування. Повторне опрацювання не дублює період. За поточним кодом є розбіжність, описана в документації; успіх не підтверджений runtime-прогоном.",
+      "testIds": [
+        "TC-CMOV-SRC-002"
+      ]
+    },
+    {
+      "acId": "AC-05",
+      "text": "«Ігнорувати» надсилає {date: fromDate} для конкретного екіпажу, обробляє його періоди до дати включно, оновлює кількість нових подій і зберігає історію. Повтор тієї самої дати не має додаткового ефекту; залишки, прив’язка й сусідній екіпаж не змінюються. Помилка не обробляє подію.",
+      "testIds": [
+        "TC-CMOV-API-005",
+        "TC-CMOV-API-006",
+        "TC-CMOV-API-007",
+        "TC-CMOV-UI-003",
+        "TC-CMOV-UI-007"
+      ]
+    },
+    {
+      "acId": "AC-06",
+      "text": "«Перемістити залишки» відкриває «Видача між точками вильоту» з точкою вибраного рядка та підставленим залишком; «Створити надзвичайну подію» відкриває «Надзвичайна подія на точці вильоту». Форми отримують returnTo історії. Відкриття форми не ігнорує подію; дії залежать від processed, наявності точки та прав.",
+      "testIds": [
+        "TC-CMOV-UI-004",
+        "TC-CMOV-UI-005"
+      ]
+    },
+    {
+      "acId": "AC-07",
+      "text": "Кількість необроблених періодів відображається біля «Точки вильоту» в сайдбарі й оновлюється після обробки. Поточний UI має лише лічильник біля таби; регресія сайдбара перевіряє очікувану поведінку.",
+      "testIds": [
+        "TC-CMOV-API-010",
+        "TC-CMOV-UI-006"
+      ]
+    },
+    {
+      "acId": "AC-08",
+      "text": "Історія, лічильник та обробка події захищені серверними правами. Anonymous і комірник іншого підрозділу не можуть читати або обробляти чужу історію; уповноважений комірник може працювати в межах своєї області. Некоректний запит не змінює стан.",
+      "testIds": [
+        "TC-CMOV-API-008",
+        "TC-CMOV-API-012"
+      ]
+    }
+  ],
+  "cases": [
+    {
+      "testId": "TC-CMOV-API-001",
+      "title": "Об’єднання знімків та повернення A→B→A",
+      "status": "ACTIVE",
+      "automation": true,
+      "apiAutomationIds": [
+        "TC-CMOV-API-001"
+      ],
+      "uiAutomationIds": [],
+      "executionStatus": "NOT_RUN",
+      "executionStatusAt": null
+    },
+    {
+      "testId": "TC-CMOV-API-002",
+      "title": "Фільтри назв, перетину дат і порожня вибірка",
+      "status": "ACTIVE",
+      "automation": true,
+      "apiAutomationIds": [
+        "TC-CMOV-API-002"
+      ],
+      "uiAutomationIds": [],
+      "executionStatus": "NOT_RUN",
+      "executionStatusAt": null
+    },
+    {
+      "testId": "TC-CMOV-API-003",
+      "title": "Фільтр обробки залишає контекст екіпажу",
+      "status": "ACTIVE",
+      "automation": true,
+      "apiAutomationIds": [
+        "TC-CMOV-API-003"
+      ],
+      "uiAutomationIds": [],
+      "executionStatus": "NOT_RUN",
+      "executionStatusAt": null
+    },
+    {
+      "testId": "TC-CMOV-API-004",
+      "title": "Стабільні сторінки історії",
+      "status": "ACTIVE",
+      "automation": true,
+      "apiAutomationIds": [
+        "TC-CMOV-API-004"
+      ],
+      "uiAutomationIds": [],
+      "executionStatus": "NOT_RUN",
+      "executionStatusAt": null
+    },
+    {
+      "testId": "TC-CMOV-API-005",
+      "title": "Ігнорування за датою без зміни залишків",
+      "status": "ACTIVE",
+      "automation": true,
+      "apiAutomationIds": [
+        "TC-CMOV-API-005"
+      ],
+      "uiAutomationIds": [],
+      "executionStatus": "NOT_RUN",
+      "executionStatusAt": null
+    },
+    {
+      "testId": "TC-CMOV-API-006",
+      "title": "Невалідні дати не обробляють історію",
+      "status": "ACTIVE",
+      "automation": true,
+      "apiAutomationIds": [
+        "TC-CMOV-API-006"
+      ],
+      "uiAutomationIds": [],
+      "executionStatus": "NOT_RUN",
+      "executionStatusAt": null
+    },
+    {
+      "testId": "TC-CMOV-API-007",
+      "title": "Невідомий екіпаж не змінює події",
+      "status": "ACTIVE",
+      "automation": true,
+      "apiAutomationIds": [
+        "TC-CMOV-API-007"
+      ],
+      "uiAutomationIds": [],
+      "executionStatus": "NOT_RUN",
+      "executionStatusAt": null
+    },
+    {
+      "testId": "TC-CMOV-API-008",
+      "title": "Anonymous не читає й не обробляє історію",
+      "status": "ACTIVE",
+      "automation": true,
+      "apiAutomationIds": [
+        "TC-CMOV-API-008"
+      ],
+      "uiAutomationIds": [],
+      "executionStatus": "NOT_RUN",
+      "executionStatusAt": null
+    },
+    {
+      "testId": "TC-CMOV-API-009",
+      "title": "Контракт розгорнутого API історії",
+      "status": "ACTIVE",
+      "automation": true,
+      "apiAutomationIds": [
+        "TC-CMOV-API-009"
+      ],
+      "uiAutomationIds": [],
+      "executionStatus": "NOT_RUN",
+      "executionStatusAt": null
+    },
+    {
+      "testId": "TC-CMOV-API-010",
+      "title": "Лічильник відповідає всій пагінованій історії",
+      "status": "ACTIVE",
+      "automation": true,
+      "apiAutomationIds": [
+        "TC-CMOV-API-010"
+      ],
+      "uiAutomationIds": [],
+      "executionStatus": "NOT_RUN",
+      "executionStatusAt": null
+    },
+    {
+      "testId": "TC-CMOV-API-011",
+      "title": "Некоректні параметри фільтра відхиляються",
+      "status": "ACTIVE",
+      "automation": true,
+      "apiAutomationIds": [
+        "TC-CMOV-API-011"
+      ],
+      "uiAutomationIds": [],
+      "executionStatus": "NOT_RUN",
+      "executionStatusAt": null
+    },
+    {
+      "testId": "TC-CMOV-API-012",
+      "title": "Область комірника захищає історію та ігнорування",
+      "status": "ACTIVE",
+      "automation": true,
+      "apiAutomationIds": [
+        "TC-CMOV-API-012"
+      ],
+      "uiAutomationIds": [],
+      "executionStatus": "NOT_RUN",
+      "executionStatusAt": null
+    },
+    {
+      "testId": "TC-CMOV-SRC-001",
+      "title": "Планування створює один період після синхронізації",
+      "status": "ACTIVE",
+      "automation": true,
+      "apiAutomationIds": [
+        "TC-CMOV-SRC-001"
+      ],
+      "uiAutomationIds": [],
+      "executionStatus": "NOT_RUN",
+      "executionStatusAt": null
+    },
+    {
+      "testId": "TC-CMOV-SRC-002",
+      "title": "Політ із нової точки створює незалежне переміщення",
+      "status": "ACTIVE",
+      "automation": true,
+      "apiAutomationIds": [
+        "TC-CMOV-SRC-002"
+      ],
+      "uiAutomationIds": [],
+      "executionStatus": "NOT_RUN",
+      "executionStatusAt": null
+    },
+    {
+      "testId": "TC-CMOV-UI-001",
+      "title": "Таба, згруповані рядки та доступні дії",
+      "status": "ACTIVE",
+      "automation": true,
+      "apiAutomationIds": [],
+      "uiAutomationIds": [
+        "TC-CMOV-UI-001"
+      ],
+      "executionStatus": "NOT_RUN",
+      "executionStatusAt": null
+    },
+    {
+      "testId": "TC-CMOV-UI-002",
+      "title": "Пошук екіпажу й точки, календар і порожній стан",
+      "status": "ACTIVE",
+      "automation": true,
+      "apiAutomationIds": [],
+      "uiAutomationIds": [
+        "TC-CMOV-UI-002"
+      ],
+      "executionStatus": "NOT_RUN",
+      "executionStatusAt": null
+    },
+    {
+      "testId": "TC-CMOV-UI-003",
+      "title": "Ігнорування оновлює табу та зберігає історію",
+      "status": "ACTIVE",
+      "automation": true,
+      "apiAutomationIds": [],
+      "uiAutomationIds": [
+        "TC-CMOV-UI-003"
+      ],
+      "executionStatus": "NOT_RUN",
+      "executionStatusAt": null
+    },
+    {
+      "testId": "TC-CMOV-UI-004",
+      "title": "Видача відкривається з точкою й залишком рядка",
+      "status": "ACTIVE",
+      "automation": true,
+      "apiAutomationIds": [],
+      "uiAutomationIds": [
+        "TC-CMOV-UI-004"
+      ],
+      "executionStatus": "NOT_RUN",
+      "executionStatusAt": null
+    },
+    {
+      "testId": "TC-CMOV-UI-005",
+      "title": "Надзвичайна подія відкривається для потрібної точки",
+      "status": "ACTIVE",
+      "automation": true,
+      "apiAutomationIds": [],
+      "uiAutomationIds": [
+        "TC-CMOV-UI-005"
+      ],
+      "executionStatus": "NOT_RUN",
+      "executionStatusAt": null
+    },
+    {
+      "testId": "TC-CMOV-UI-006",
+      "title": "Лічильник нових переміщень у сайдбарі",
+      "status": "ACTIVE",
+      "automation": true,
+      "apiAutomationIds": [],
+      "uiAutomationIds": [
+        "TC-CMOV-UI-006"
+      ],
+      "executionStatus": "NOT_RUN",
+      "executionStatusAt": null
+    },
+    {
+      "testId": "TC-CMOV-UI-007",
+      "title": "Помилка ігнорування лишає подію необробленою",
+      "status": "ACTIVE",
+      "automation": true,
+      "apiAutomationIds": [],
+      "uiAutomationIds": [
+        "TC-CMOV-UI-007"
+      ],
+      "executionStatus": "NOT_RUN",
+      "executionStatusAt": null
+    },
+    {
+      "testId": "TC-CMOV-UI-008",
+      "title": "Розгорнута таба має всі необхідні фільтри",
+      "status": "ACTIVE",
+      "automation": true,
+      "apiAutomationIds": [],
+      "uiAutomationIds": [
+        "TC-CMOV-UI-008"
+      ],
+      "executionStatus": "NOT_RUN",
+      "executionStatusAt": null
+    }
+  ],
+  "localTcm": {
+    "status": "UNAVAILABLE",
+    "error": "fetch failed"
+  }
+}

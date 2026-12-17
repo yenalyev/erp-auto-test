@@ -1,0 +1,16 @@
+HTTP/1.1 200 OK
+Cache-Control=no-cache, no-store, max-age=0, must-revalidate
+Content-Length=454
+Content-Type=application/json
+Date=Fri, 20 Nov 2026 15:01:13 GMT
+Expires=0
+Pragma=no-cache
+Strict-Transport-Security=max-age=31536000 ; includeSubDomains
+Vary=Origin
+Vary=Access-Control-Request-Method
+Vary=Access-Control-Request-Headers
+X-Content-Type-Options=nosniff
+X-Frame-Options=DENY
+X-Xss-Protection=0
+
+[{"id":4485,"userId":"dfd37e3b-db7b-4d11-9081-0ac134d18ae3","username":"autotest-permission-e922a57f82d1","role":{"id":10,"name":"Бухгалтер"},"permissionKey":null,"name":"Бухгалтер","targetScopeKind":"LOCATION","scopeKind":"ALL","storage":null,"storageKinds":null,"storagePath":null,"coveredCount":null,"comment":"Automated test fixture","createdBy":"vector","createdAt":"2026-11-20T15:00:16.361235Z","revokedAt":null,"revokedBy":null}]

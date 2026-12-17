@@ -1,0 +1,27 @@
+Request method:	POST
+Request URI:	https://dev.cukerochka.sbs/server/api/v1/orders
+Proxy:			<none>
+Request params:	<none>
+Query params:	<none>
+Form params:	<none>
+Path params:	<none>
+Headers:		Accept=application/json, application/javascript, text/javascript, text/json
+				Content-Type=application/json
+Cookies: <redacted>
+Multiparts:		<none>
+Body:
+{
+    "storageId": 7232,
+    "destinationFlyPointId": 7234,
+    "needBy": [
+        2026,
+        11,
+        30
+    ],
+    "lines": [
+        {
+            "resourceId": 7131,
+            "quantity": 11.0
+        }
+    ]
+}

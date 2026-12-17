@@ -1,0 +1,186 @@
+{
+  "testng": {
+    "ignored": "0",
+    "total": "9",
+    "passed": "7",
+    "failed": "2",
+    "skipped": "0"
+  },
+  "instances": [
+    {
+      "testCaseId": "TC-EQU-QTY-API-003",
+      "method": "com.erp.tests.functional.equipment.EquipmentQuantityApiTest.generatesDistinctNumbersAcrossConcurrentBatches",
+      "status": "PASS",
+      "start": 1795684443082,
+      "durationMs": 4982,
+      "parameters": [],
+      "evidence": [
+        {
+          "name": "Client HTTP intervals",
+          "file": "TC-EQU-QTY-API-003-1.txt"
+        }
+      ]
+    },
+    {
+      "testCaseId": "TC-EQU-QTY-UI-001",
+      "method": "com.erp.tests.ui.EquipmentQuantityUiTest.defaultsToOneAndIsDisabledBesideSerialNumber",
+      "status": "PASS",
+      "start": 1795684476497,
+      "durationMs": 4238,
+      "parameters": [],
+      "evidence": [
+        {
+          "name": "TC-EQU-QTY-UI-001 — початковий стан форми",
+          "file": "TC-EQU-QTY-UI-001-1.png"
+        },
+        {
+          "name": "TC-EQU-QTY-UI-001 - final state",
+          "file": "TC-EQU-QTY-UI-001-2.png"
+        }
+      ]
+    },
+    {
+      "testCaseId": "TC-EQU-QTY-UI-004",
+      "method": "com.erp.tests.ui.EquipmentQuantityUiTest.savesQuantityAndSerialCardsInTheSameReceipt",
+      "status": "PASS",
+      "start": 1795684490807,
+      "durationMs": 12336,
+      "parameters": [],
+      "evidence": [
+        {
+          "name": "TC-EQU-QTY-UI-004 — заблокований інвентарний номер і тултіп",
+          "file": "TC-EQU-QTY-UI-004-1.png"
+        },
+        {
+          "name": "TC-EQU-QTY-UI-004 — три копії та одна серійна одиниця",
+          "file": "TC-EQU-QTY-UI-004-2.png"
+        },
+        {
+          "name": "TC-EQU-QTY-UI-004 — журнал після створення",
+          "file": "TC-EQU-QTY-UI-004-3.png"
+        },
+        {
+          "name": "TC-EQU-QTY-UI-004 - final state",
+          "file": "TC-EQU-QTY-UI-004-4.png"
+        }
+      ]
+    },
+    {
+      "testCaseId": "TC-EQU-QTY-API-002",
+      "method": "com.erp.tests.functional.equipment.EquipmentQuantityApiTest.rejectsInvalidCountWithoutCreatingEquipment",
+      "status": "PASS",
+      "start": 1795684454281,
+      "durationMs": 2920,
+      "parameters": [
+        {
+          "name": "count",
+          "value": "2"
+        },
+        {
+          "name": "suffix",
+          "value": "serial"
+        },
+        {
+          "name": "serialPrefix",
+          "value": "SN-"
+        }
+      ],
+      "evidence": []
+    },
+    {
+      "testCaseId": "TC-EQU-QTY-UI-002",
+      "method": "com.erp.tests.ui.EquipmentQuantityUiTest.showsAvailabilityTooltipFromInfoIcon",
+      "status": "FAIL",
+      "start": 1795684503521,
+      "durationMs": 8721,
+      "parameters": [],
+      "evidence": [
+        {
+          "name": "TC-EQU-QTY-UI-002 — тултіп на полі «Кількість»",
+          "file": "TC-EQU-QTY-UI-002-1.png"
+        },
+        {
+          "name": "TC-EQU-QTY-UI-002 - failure",
+          "file": "TC-EQU-QTY-UI-002-2.png"
+        }
+      ],
+      "assertion": "Locator expected to be visible\nCall log:\n  - Locator.expect with timeout 5000ms\n  - waiting for locator(\"[data-slot='card']\").first().locator(\"label\").filter(new Locator.FilterOptions().setHasText(\"Кількість\")).locator(\"..\").locator(\"button, [role='button'], svg.lucide-info, svg.lucide-circle-help\").first()"
+    },
+    {
+      "testCaseId": "TC-EQU-QTY-API-002",
+      "method": "com.erp.tests.functional.equipment.EquipmentQuantityApiTest.rejectsInvalidCountWithoutCreatingEquipment",
+      "status": "PASS",
+      "start": 1795684451343,
+      "durationMs": 2914,
+      "parameters": [
+        {
+          "name": "count",
+          "value": "-1"
+        },
+        {
+          "name": "suffix",
+          "value": "negative"
+        },
+        {
+          "name": "serialPrefix",
+          "value": ""
+        }
+      ],
+      "evidence": []
+    },
+    {
+      "testCaseId": "TC-EQU-QTY-UI-003",
+      "method": "com.erp.tests.ui.EquipmentQuantityUiTest.enablesCountWithoutSerialAndEnforcesMinimum",
+      "status": "FAIL",
+      "start": 1795684480935,
+      "durationMs": 9497,
+      "parameters": [],
+      "evidence": [
+        {
+          "name": "TC-EQU-QTY-UI-003 - failure",
+          "file": "TC-EQU-QTY-UI-003-1.png"
+        }
+      ],
+      "assertion": "Locator expected to be disabled\nCall log:\n  - Locator.expect with timeout 5000ms\n  - waiting for getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName(\"Зберегти\").setExact(true))\n    8 × locator resolved to <button type=\"submit\" class=\"px-5 py-3 rounded-xl font-semibold transition-all flex items-center cursor-pointer bg-gray-700 text-white hover:bg-gray-700/80 active:scale-95\">Зберегти</button>\n      - unexpected value \"enabled\""
+    },
+    {
+      "testCaseId": "TC-EQU-QTY-API-002",
+      "method": "com.erp.tests.functional.equipment.EquipmentQuantityApiTest.rejectsInvalidCountWithoutCreatingEquipment",
+      "status": "PASS",
+      "start": 1795684448094,
+      "durationMs": 3228,
+      "parameters": [
+        {
+          "name": "count",
+          "value": "0"
+        },
+        {
+          "name": "suffix",
+          "value": "zero"
+        },
+        {
+          "name": "serialPrefix",
+          "value": ""
+        }
+      ],
+      "evidence": []
+    },
+    {
+      "testCaseId": "TC-EQU-QTY-API-001",
+      "method": "com.erp.tests.functional.equipment.EquipmentQuantityApiTest.createsExactlyTheRequestedUnits",
+      "status": "PASS",
+      "start": 1795684437713,
+      "durationMs": 5310,
+      "parameters": [],
+      "evidence": []
+    }
+  ],
+  "cleanup": [
+    "marker=eqqty-d684e331, locations=[10971, 10972, 10973, 10974], deleted equipment=[2984, 2985, 2986, 2987], errors=0",
+    "marker=eqqty-5b3936aa, locations=[10967, 10968, 10969, 10970], deleted equipment=[2982, 2983, 2980, 2981, 2977, 2978, 2979], errors=0"
+  ],
+  "configurationFailures": [],
+  "environment": "dev",
+  "frontend": "https://dev.cukerochka.sbs",
+  "backend": "https://dev.cukerochka.sbs/server"
+}

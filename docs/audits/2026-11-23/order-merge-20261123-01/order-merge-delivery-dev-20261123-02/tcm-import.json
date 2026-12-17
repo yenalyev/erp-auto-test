@@ -1,0 +1,17 @@
+{
+  "projectId": 1,
+  "remoteRunId": "order-merge-delivery-dev-20261123-02",
+  "environment": "dev",
+  "suite": "order-merge",
+  "runName": "Об’єднання після доставки — assertions PASS, cleanup FAIL (run02)",
+  "results": [
+    {
+      "testCaseId": "TC-ORD-MERGE-UI-008",
+      "status": "PASS",
+      "durationMs": 26822,
+      "executedAt": "2026-11-23T16:39:55",
+      "errorMessage": "Functional assertions PASS. cleanupMergeOrders and cleanupMergeContext FAIL: test used LOCATION-only receive for FLY_POINT; corrected to parcel deliver. Recovery and retest are separate executions."
+    }
+  ],
+  "buildName": "TestNG: 1 PASS; 2 configuration failures (cleanup); recovery recorded separately"
+}

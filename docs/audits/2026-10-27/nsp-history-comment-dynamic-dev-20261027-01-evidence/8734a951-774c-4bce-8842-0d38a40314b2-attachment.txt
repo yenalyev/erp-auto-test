@@ -1,0 +1,42 @@
+Request method:	POST
+Request URI:	https://dev.cukerochka.sbs/server/api/v1/non-series-production
+Proxy:			<none>
+Request params:	<none>
+Query params:	<none>
+Form params:	<none>
+Path params:	<none>
+Headers:		Accept=application/json, application/javascript, text/javascript, text/json
+				Content-Type=application/json
+Cookies: <redacted>
+Multiparts:		<none>
+Body:
+{
+    "start": [
+        2026,
+        10,
+        27
+    ],
+    "end": [
+        2026,
+        10,
+        27
+    ],
+    "workerQty": 2,
+    "product": "NSP-Incredible Wooden Car-365f87",
+    "amount": 2.0,
+    "description": "Опис операції «виріб» <>& 280c3fc1-a1ad-473d-b92b-d7614d55f5e4",
+    "status": "DONE",
+    "storageId": 5370,
+    "resourceUsageList": [
+        {
+            "resourceId": 6071,
+            "amount": 2.0,
+            "batchUuid": null
+        },
+        {
+            "resourceId": 6072,
+            "amount": 3.0,
+            "batchUuid": null
+        }
+    ]
+}

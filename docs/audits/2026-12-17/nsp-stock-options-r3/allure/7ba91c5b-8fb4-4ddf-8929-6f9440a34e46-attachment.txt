@@ -1,0 +1,16 @@
+HTTP/1.1 200 OK
+Cache-Control=no-cache, no-store, max-age=0, must-revalidate
+Content-Length=1022
+Content-Type=application/json
+Date=Thu, 17 Dec 2026 09:19:06 GMT
+Expires=0
+Pragma=no-cache
+Strict-Transport-Security=max-age=31536000 ; includeSubDomains
+Vary=Origin
+Vary=Access-Control-Request-Method
+Vary=Access-Control-Request-Headers
+X-Content-Type-Options=nosniff
+X-Frame-Options=DENY
+X-Xss-Protection=0
+
+{"id":1909,"start":"2026-12-17","end":"2026-12-18","workerQty":2,"productKind":"NONE","product":"nsp-stock-6a7581a7-mixed","productResource":null,"productUnit":null,"productBatchUuid":null,"productBatchName":null,"equipment":[],"amount":1.00000,"description":"erp-auto-test non-series production","storage":{"id":18045,"name":"nsp-stock-6a7581a7-main-loc_1797499115460_T3"},"resourceUsageList":[{"id":4072,"resource":{"id":18603,"name":"nsp-stock-6a7581a7-positive_1797499116563_T3"},"amount":3.00000,"unit":{"id":1,"name":"штуки","shortName":"шт","active":true},"batchUuid":null,"batchName":null},{"id":4073,"resource":{"id":18604,"name":"nsp-stock-6a7581a7-fraction_1797499116939_T3"},"amount":0.12500,"unit":{"id":1,"name":"штуки","shortName":"шт","active":true},"batchUuid":null,"batchName":null},{"id":4074,"resource":{"id":18605,"name":"nsp-stock-6a7581a7-zero_1797499117359_T3"},"amount":0.25000,"unit":{"id":1,"name":"штуки","shortName":"шт","active":true},"batchUuid":null,"batchName":null}]}

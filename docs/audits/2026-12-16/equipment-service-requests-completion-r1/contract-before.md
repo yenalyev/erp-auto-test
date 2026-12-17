@@ -1,0 +1,236 @@
+# Current contract and automation
+
+Updated after explicit user confirmation: one request and independent decision per equipment unit.
+
+```json
+{
+  "acs": [
+    {
+      "key": "AC-01",
+      "text": "Уточнення користувача 16.12.2026: кожна одиниця майна має окремий запит. Керівник локації через «Редагувати вибране» надсилає N незалежних запитів на N вільних одиниць одній службі; у кожного власний унікальний номер, статус «Новий» і коментар. Рядок майна показує бейдж саме свого запиту; сторінка не змінюється. Це уточнення має пріоритет над агрегатною моделлю в оригінальному описі нижче."
+    },
+    {
+      "key": "AC-02",
+      "text": "Майно зі службою або активним запитом виключається зі зведення й кількості; якщо все непридатне, список служби disabled із поясненням. «Не змінювати» не створює запиту, інші зміни зберігаються."
+    },
+    {
+      "key": "AC-03",
+      "text": "Попередня відмова й категорія поза профілем служби дають попередження без блокування; повторне надсилання дозволено."
+    },
+    {
+      "key": "AC-04",
+      "text": "Запит може адресуватись «Не знаю яка служба» — усім службам. Одна одиниця має не більше одного активного запиту й однієї позначки служби."
+    },
+    {
+      "key": "AC-05",
+      "text": "Локація скасовує окремий запит, поки він «Новий». Скасований запит лише для перегляду з текстом «Локація скасувала цей запит.». Після рішення скасування недоступне."
+    },
+    {
+      "key": "AC-06",
+      "text": "Рішення зберігається незалежно для кожного запиту/одиниці. Для відмови обов'язкова причина. Без причини — «Вкажіть причину відхилення». Прийнята одиниця отримує позначку; відхилена залишається вільною з особистим «Не моє» та причиною у таблиці локації. Збереження рішень усіх вибраних одиниць разом не вимагається."
+    },
+    {
+      "key": "AC-07",
+      "text": "Кожен запит має власний статус «Новий», «Прийнято», «Відхилено» або «Скасовано». «Моє» для одиниці запиту приймає саме її запит. Зміна одного запиту не змінює сусідній; спільні статуси «На розгляді»/«Частково» більше не потрібні (підтверджено користувачем 16.12.2026)."
+    },
+    {
+      "key": "AC-08",
+      "text": "Служба бачить вільне майно всіх локацій із пошуком та фільтрами локації/типу. «Моє» працює для рядка й вибраних. Для позиції свого запиту замість «Не моє» доступне «Відхилити в запиті»."
+    },
+    {
+      "key": "AC-09",
+      "text": "«Не моє» особисте для служби: майно приховане лише в неї, доступне у «Показати «Не моє» (N)» напівпрозоро; «Повернути в список» знімає приховування. Інші служби та локація бачать вільне майно."
+    },
+    {
+      "key": "AC-10",
+      "text": "Позначка не змінює локацію, власника, відповідального, стан і статус «На локації». Позначене й власне майно разом входять у «Майно служби», лічильники, «Де майно служби» та фільтри. Зняти позначку може тільки ця служба; після цього майно вільне."
+    },
+    {
+      "key": "AC-11",
+      "text": "Позначене майно списує тільки відповідна служба; вільне — тільки адміністратор. При переміщенні майна A на локацію B, коли B стає власником, позначка A автоматично знімається."
+    },
+    {
+      "key": "AC-12",
+      "text": "Сповіщення лише в дзвіночку: новий запит/скасування — усім користувачам робочого простору служби; рішення/«Моє» з запиту — керівнику локації. Ініціатор не отримує сповіщення; самостійні «Моє»/«Не моє» й зняття позначки не сповіщають. Після рішення повідомлення колег неактуальні. Переходи й тексти відповідають оригінальному опису."
+    },
+    {
+      "key": "AC-13",
+      "text": "Права перевіряються на API: локація створює/скасовує тільки свої запити; служба вирішує тільки адресовані їй запити. Чужі локації/служби та anonymous не обходять ізоляцію."
+    },
+    {
+      "key": "AC-14",
+      "text": "Застарілий snapshot не спричиняє часткового запису: якщо майно вже у запиті/зі службою, створення відхиляється з назвою майна й номером запиту. Якщо майно позначила інша служба, позиція закривається як відхилена без причини від служби. Конкурентні створення/позначки зберігають інваріанти; контрольні сутності незмінні."
+    }
+  ],
+  "cases": [
+    {
+      "id": "TC-EQU-SREQ-API-001",
+      "ac": "AC-01",
+      "title": "Окремий запит для кожної одиниці масового вибору",
+      "source": "src/test/java/com/erp/tests/functional/equipment/EquipmentServiceRequestApiTest.java#threeUnitsCreateThreeIndependentRequests",
+      "steps": "Актуальна вимога, підтверджена користувачем 16.12.2026: окремий запит на кожну одиницю. Реальний POST {serviceId,comment,equipmentIds:[a,b,c]} створює три незалежні NEW з унікальними ID, власним equipmentId, спільною адресованою службою та коментарем. GET кожного request і незмінність майна/контролю.",
+      "expected": "Три одиниці дають три унікальні NEW, кожен має свій equipmentId, обрану службу й коментар. GET списку/кожного запиту узгоджені. Бізнес-поля майна й контроль незмінні."
+    },
+    {
+      "id": "TC-EQU-SREQ-API-002",
+      "ac": "AC-04",
+      "title": "Надсилання запиту всім службам без вибору конкретної",
+      "source": "src/test/java/com/erp/tests/functional/equipment/EquipmentServiceRequestApiTest.java#unknownServiceBroadcastsToAllServices",
+      "steps": "Той самий клієнтський POST з serviceId=null для Не знаю яка служба. Очікується успіх і видимість запиту в обох власних служб. Код develop вимагає serviceId; null перевіряє відсутній варіант, не вигаданий endpoint.",
+      "expected": "Без конкретної служби запит успішно адресується всім службам; обидві fixture-служби бачать його; позначка майна ще відсутня."
+    },
+    {
+      "id": "TC-EQU-SREQ-API-003",
+      "ac": "AC-06",
+      "title": "Скасування, відмова з причиною та повторне надсилання",
+      "source": "src/test/java/com/erp/tests/functional/equipment/EquipmentServiceRequestApiTest.java#cancelRejectResendAndAcceptPersist",
+      "steps": "Arrange→cancel→replay→reject(reason)→preview→resend→accept; payload decisions {items:[{id,version,decision,reason}]} із GET snapshot. Повторні GET статусів, незмінність контролю, бізнес-полів та особистий Не моє.",
+      "expected": "CANCELLED не приймається; blank reason відхиляється без змін; REJECTED зберігає причину й особисте Не моє; повторний запит дозволений; ACCEPTED ставить лише позначку й більше не скасовується."
+    },
+    {
+      "id": "TC-EQU-SREQ-API-004",
+      "ac": "AC-09",
+      "title": "Особисте «Не моє», повернення та позначка без зміни майна",
+      "source": "src/test/java/com/erp/tests/functional/equipment/EquipmentServiceRequestApiTest.java#notMineIsPrivateAndClaimChangesOnlyService",
+      "steps": "Не моє і повернення ізольовані між A/B. Моє без запиту прибирає майно зі вільного списку обох служб, змінює лише службу. Повтор claim іншою службою контрольовано відхиляється. Контроль двох локацій незмінний.",
+      "expected": "Не моє приховує лише для A; B бачить вільну одиницю; повернення відновлює A. Позначка A змінює лише службу, B не може її перехопити; контроль незмінний."
+    },
+    {
+      "id": "TC-EQU-SREQ-API-005",
+      "ac": "AC-14",
+      "title": "Застарілі preview і рішення не дають часткового запису",
+      "source": "src/test/java/com/erp/tests/functional/equipment/EquipmentServiceRequestApiTest.java#stalePreviewAndDecisionCannotPartiallyPersist",
+      "steps": "Збережений preview→інша служба позначила одну одиницю→replay POST на дві одиниці. Жодного нового запиту/часткового запису. Застаріле рішення не переписує прийнятий стан; GET request/equipment/control.",
+      "expected": "Конфліктний POST не створює жодного запиту; після прийняття stale рішення відхиляється. GET усіх записів і контролю підтверджує атомарність."
+    },
+    {
+      "id": "TC-EQU-SREQ-API-006",
+      "ac": "AC-13",
+      "title": "Ізоляція прав локації, служби та неавторизованого читання",
+      "source": "src/test/java/com/erp/tests/functional/equipment/EquipmentServiceRequestApiTest.java#scopedRolesCannotCrossLocationOrService",
+      "steps": "Два власні актори: creator тільки на target і decider тільки на A. Creator не створює запит із control та не приймає його; decider приймає A, не B. Anonymous не читає деталі. GET усіх сусідів та request після відмов.",
+      "expected": "Creator створює лише для власної локації та не приймає; змішаний вибір відхиляється атомарно. Decider A приймає A, не змінює B; anonymous не читає. GET підтверджує ізоляцію."
+    },
+    {
+      "id": "TC-EQU-SREQ-API-007",
+      "ac": "AC-14",
+      "title": "Конкурентні запити й позначки мають одного переможця",
+      "source": "src/test/java/com/erp/tests/functional/equipment/EquipmentServiceRequestApiTest.java#concurrentRequestsAndClaimsHaveOneWinner",
+      "steps": "Реальні конкурентні HTTP через barrier з прогрітою сесією: create проти create і claim A проти B на один snapshot. Рівно один успіх; controlled loser; повторні GET одного активного запиту/служби і контролю. HTTP overlap не доводить overlap транзакцій БД.",
+      "expected": "У кожній парі конфліктних HTTP є перекриття, один успіх і контрольована відмова другого. Зберігається один активний запит або одна позначка; контроль незмінний."
+    },
+    {
+      "id": "TC-EQU-SREQ-API-008",
+      "ac": "AC-07",
+      "title": "«Моє» приймає власний запит, «Не моє» не обходить причину",
+      "source": "src/test/java/com/erp/tests/functional/equipment/EquipmentServiceRequestApiTest.java#claimAcceptsRequestAndHideCannotBypassRejectionReason",
+      "steps": "Моє на одиниці активного запиту приймає саме цей запит. Не моє на одиниці запиту відхиляється без причини; інша одиниця/запит незмінні; прийнятий request не скасовується.",
+      "expected": "Не моє без причини не закриває активний запит. Моє приймає тільки відповідний запит; canCancel=false; сусідній запит й одиниця незмінні."
+    },
+    {
+      "id": "TC-EQU-SREQ-API-009",
+      "ac": "AC-12",
+      "title": "Новий запит сповіщає всіх користувачів простору служби",
+      "source": "src/test/java/com/erp/tests/functional/equipment/EquipmentServiceRequestApiTest.java#newRequestNotifiesEveryServiceWorkspaceUser",
+      "steps": "Два власні користувачі служби A мають decide/read у workspace. ADMIN надсилає новий запит. Обидва повинні отримати browser notification з request_id; підписка не вимагається контрактом. Readback після 15 с, незмінність майна. Перевіряє лише new-request частину сповіщень; подальші події окремо.",
+      "expected": "Обидва користувачі служби отримують по одному сповіщенню про створений запит з request_id і переходом до розгляду. Перевіряється лише подія new-request."
+    },
+    {
+      "id": "TC-EQU-SREQ-API-010",
+      "ac": "AC-11",
+      "title": "Локаційний редактор не списує вільне та позначене майно",
+      "source": "src/test/java/com/erp/tests/functional/equipment/EquipmentServiceRequestApiTest.java#locationEditorCannotWriteOffFreeOrMarkedEquipment",
+      "steps": "Локаційний editor з equipment.update на власній target не є службою. Не може списати вільне та позначене службою A майно. Реальний PUT /status {status:RETIRED,comment}. Soft asserts з GET: очікувані відмови не змінюють майно. Якщо продукт прийняв, ADMIN відновлює тільки власну одиницю перед receipt cleanup.",
+      "expected": "Локаційний редактор, який не є службою-власником позначки, отримує контрольовану відмову на RETIRED як для free, так і для marked. Дані не змінюються. Лише власні несподівано списані одиниці відновлюються ADMIN перед cleanup."
+    },
+    {
+      "id": "TC-EQU-SREQ-API-011",
+      "ac": "AC-10",
+      "title": "Позначку знімає лише служба, яка її поставила",
+      "source": "src/test/java/com/erp/tests/functional/equipment/EquipmentServiceRequestApiTest.java#onlyMarkingServiceCanRemoveItsMark",
+      "steps": "Прямий реальний multipart edit зі збереженого snapshot, serviceId=null. Служба B не може зняти позначку A; сама A може. Обом акторам надано однакове equipment.update на створеній локації; відрізняється лише право роботи служби A/B. Повторний GET усіх бізнес-полів і контролю.",
+      "expected": "B не знімає позначку A; A успішно знімає власну позначку. Бізнес-поля одиниці й контроль незмінні, майно знову вільне."
+    },
+    {
+      "id": "TC-EQU-SREQ-API-012",
+      "ac": "AC-10",
+      "title": "Позначене майно входить у лічильники й фільтри служби",
+      "source": "src/test/java/com/erp/tests/functional/equipment/EquipmentServiceRequestApiTest.java#markedEquipmentCountsInServiceDashboardAndLocationFilters",
+      "steps": "Позначити майно двох власних локацій службою A. GET service dashboard overview: total=2, кожна локація count=1; assets і storage filter повертають тільки відповідні ID. Служба B має 0; непозначений контроль незмінний. Перевіряє включення позначеного майна в counters/де майно/фільтри; власне майно на службі окремо не створюється.",
+      "expected": "Дві позначені одиниці на різних локаціях дають total.assets=2, по 1 у кожній локації та точні ID у storage filter. B має 0; непозначений контроль незмінний."
+    },
+    {
+      "id": "TC-EQU-SREQ-API-013",
+      "ac": "AC-14",
+      "title": "Сумісні конкурентні запити мають різні номери й свої одиниці",
+      "source": "src/test/java/com/erp/tests/functional/equipment/EquipmentServiceRequestApiTest.java#concurrentCompatibleRequestsKeepUniqueNumbersAndOwnEquipment",
+      "steps": "Сумісні конкурентні create зі спільною службою та різними одиницями. Прогріта сесія, barrier і HTTP overlap; обидва успішні, номери унікальні, GET кожного містить лише свій equipmentId, майно/контроль незмінні. Перевіряє shared numbering без змішування payload; overlap транзакцій БД не доводиться.",
+      "expected": "Обидва сумісні перекриті HTTP успішні; request ID унікальні; GET кожного містить лише відповідну одиницю; майно й контроль незмінні."
+    },
+    {
+      "id": "TC-EQU-SREQ-API-014",
+      "ac": "AC-14",
+      "title": "Позначка іншої служби закриває запит як відхилений",
+      "source": "src/test/java/com/erp/tests/functional/equipment/EquipmentServiceRequestApiTest.java#otherServiceClaimRejectsPendingRequestWithoutServiceReason",
+      "steps": "Локація надіслала запит A, збережено snapshot. B позначає одиницю як Моє. За чинним описом запит A закривається як Відхилено без причини від A. Replay рішення A не переписує B. Сусідній NEW та майно незмінні. Код develop має окремий SUPERSEDED — очікування не змінюється під нього.",
+      "expected": "Після Моє від B запит A має REJECTED без причини від служби; stale accept A відхиляється, позначка B зберігається, сусідні запит і майно незмінні."
+    },
+    {
+      "id": "TC-EQU-SREQ-UI-001",
+      "ac": "AC-01",
+      "title": "UI масового вибору створює незалежні запити без переходу",
+      "source": "src/test/java/com/erp/tests/ui/EquipmentServiceRequestUiTest.java#bulkEditCreatesIndependentRequestsWithoutNavigation",
+      "steps": "Оновлена користувачем вимога: реальні UI вибір 3 одиниць→Редагувати вибране→служба+коментар→Зберегти без переходу. Очікуються 3 незалежні запити, кожна одиниця має власний badge з номером та службою. GET усіх request, незмінність бізнес-полів і контролю.",
+      "expected": "Реальне UI надсилання 3 одиниць створює 3 незалежні NEW із коментарем і власним badge; URL не змінюється; бізнес-поля й контроль незмінні."
+    },
+    {
+      "id": "TC-EQU-SREQ-UI-002",
+      "ac": "AC-02",
+      "title": "UI виключає непридатне майно та зберігає інші зміни",
+      "source": "src/test/java/com/erp/tests/ui/EquipmentServiceRequestUiTest.java#eligibilityAndNoChangePreserveExistingRequests",
+      "steps": "Змішаний UI вибір: free + already marked + active request. Preview виключає зайві; після відправлення новий запит лише на free. Усі неeligible: служба disabled. Default Не змінювати зберігає provider без створення запитів.",
+      "expected": "У запит входить лише free; marked/pending виключені з підписами. При всіх непридатних служба disabled з поясненням; provider зберігається без нових запитів."
+    },
+    {
+      "id": "TC-EQU-SREQ-UI-003",
+      "ac": "AC-08",
+      "title": "UI пошуку, «Не моє», повернення й «Моє»",
+      "source": "src/test/java/com/erp/tests/ui/EquipmentServiceRequestUiTest.java#freeEquipmentHideRestoreAndClaimThroughUi",
+      "steps": "Служба A: UI пошук→Не моє→приховані→Повернути в список→Моє+підтвердження. GET підтверджує особисту ізоляцію A/B і незмінність локації/відповідального/стану/контролю. API лише arrange та readback.",
+      "expected": "Реальні UI дії приховують, відновлюють і позначають одиницю A; B до позначки бачить її вільною. GET підтверджує незмінність бізнес-полів і контролю."
+    },
+    {
+      "id": "TC-EQU-SREQ-UI-004",
+      "ac": "AC-03",
+      "title": "UI попереджає про відмову й категорію без блокування",
+      "source": "src/test/java/com/erp/tests/ui/EquipmentServiceRequestUiTest.java#previousRejectionAndCategoryWarningsDoNotBlockResend",
+      "steps": "Служба раніше відхилила власну одиницю. UI повторний вибір має показати попередження відмови та категорії не з профілю нової служби, без блокування. Реальне надсилання й GET нового запиту. Категорія fixture не належить жодному профілю новоствореної служби.",
+      "expected": "Показано попередження попередньої відмови та категорії поза профілем; Save enabled; повторне надсилання створює новий NEW."
+    },
+    {
+      "id": "TC-EQU-SREQ-UI-005",
+      "ac": "AC-05",
+      "title": "UI скасованого запиту пояснює причину й дозволяє лише читання",
+      "source": "src/test/java/com/erp/tests/ui/EquipmentServiceRequestUiTest.java#cancelledRequestIsReadOnlyWithExplanation",
+      "steps": "Локація скасовує Новий через badge і confirmation; GET CANCELLED, майно без служби. Служба відкриває той самий request: readonly без рішень із точним текстом про скасування. API використано лише для arrange і readback.",
+      "expected": "UI скасовує NEW; GET=CANCELLED і майно без служби. Картка служби без кнопок рішень і містить «Локація скасувала цей запит.»."
+    },
+    {
+      "id": "TC-EQU-SREQ-UI-006",
+      "ac": "AC-06",
+      "title": "UI вимагає причину відхилення й показує її локації",
+      "source": "src/test/java/com/erp/tests/ui/EquipmentServiceRequestUiTest.java#rejectionRequiresReasonAndLocationShowsIt",
+      "steps": "UI незалежного рішення однієї одиниці: Відхилити→порожня причина disabled та помилка→заповнити→зберегти; повторний GET REJECTED/reason/особистий Не моє, UI таблиця локації містить причину. Спільне збереження рішень не вимагається згідно з уточненням користувача.",
+      "expected": "Порожня причина вимикає збереження й показує «Вкажіть причину відхилення». Введена причина зберігається; GET=REJECTED, особисте Не моє та точна причина у таблиці локації."
+    },
+    {
+      "id": "TC-EQU-SREQ-UI-007",
+      "ac": "AC-10",
+      "title": "Позначене майно зберігає напис статусу «На локації»",
+      "source": "src/test/java/com/erp/tests/ui/EquipmentServiceRequestUiTest.java#markedEquipmentKeepsOnLocationStatusLabel",
+      "steps": "Позначена одиниця лишається на власній локації. UI колонка Статус повинна показувати На локації, а Служба — A. Arrange request/accept через API; реальні навігація й пошук у таблиці. GET: локація, відповідальний, стан і статус не змінені. Чинне очікування точного напису з початкового опису користувач не скасовував.",
+      "expected": "Після прийняття запиту рядок майна показує службу A і статус «На локації»; локація, відповідальний, стан і статус API незмінні."
+    }
+  ]
+}
+```

@@ -1,0 +1,150 @@
+{
+  "endpoint": "http://tcm.local",
+  "run": {
+    "id": 488,
+    "name": "AUTO Історія операцій точки — dev — fp-history-dev-20261207-r3",
+    "status": "COMPLETED",
+    "environment": "dev",
+    "version": null,
+    "assignee": "autotest",
+    "testPlanId": 110,
+    "testPlanName": "AUTO TP REQ-FLY-POINT-HISTORY",
+    "startedAt": "2026-12-07T08:00:09.96855",
+    "completedAt": "2026-12-07T08:00:10.332112",
+    "createdAt": "2026-12-07T08:00:09.968655",
+    "items": [
+      {
+        "id": 21033,
+        "testId": "TC-FP-HIST-API-001",
+        "title": "Надходження, видача, надзвичайна подія та інвентаризація в історії точки",
+        "status": "FAIL",
+        "actualResult": "Multiple Failures (2 failures)\n-- failure 1 --\n[Кожна зміна залишку записана один раз] \nExpected size: 4 but was: 5 in:\n[Operation[id=283465, operationId=15126, operation=REMOVED_INV, direction=OUT, amount=1.00000, balanceAfter=10.00000, otherStorage=null],\n    Operation[id=283464, operationId=32219, operation=INCIDENT_WRITE_OFF, direction=OUT, amount=3.00000, balanceAfter=null, otherStorage=Reference[id=15127, name=fp-history-control--loc_1796630201331_T3]],\n    Operation[id=283463, operationId=32219, operation=REMOVED, direction=OUT, amount=3.00000, balanceAfter=11.00000, otherStorage=Reference[id=15127, name=fp-history-control--loc_1796630201331_T3]],\n    Operation[id=283461, operationId=32218, operation=REMOVED, direction=OUT, amount=6.00000, balanceAfter=14.00000, otherStorage=Reference[id=15127, name=fp-history-control--loc_1796630201331_T3]],\n    Operation[id=283460, operationId=32217, operation=ADDED, direction=IN, amount=20.00000, balanceAfter=20.00000, otherStorage=Reference[id=15128, name=fp-history-supplier--loc_1796630201686_T3]]]\nat FlyPointOperationHistoryApiTest.lambda$historyIncludesIncomingIssueIncidentAndInventoryAtSelectedPoint$0(FlyPointOperationHistoryApiTest.java:116)\n-- failure 2 --\n[List check single element] (1 failure)\n-- failure 1 --\n[Залишок після операції 32219] \nExpecting actual not to be null\nat FlyPointOperationHistoryApiTest.assertMovement(FlyPointOperationHistoryApiTest.java:378)",
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-FP-HIST-API-001",
+        "executedAt": "2026-12-07T09:57:00"
+      },
+      {
+        "id": 21034,
+        "testId": "TC-FP-HIST-API-002",
+        "title": "Надходження заднім числом перераховує наступні залишки",
+        "status": "FAIL",
+        "actualResult": "Multiple Failures (2 failures)\n-- failure 1 --\nexpected: 22\n but was: 17.00000\nat FlyPointOperationHistoryApiTest.assertOperationSequence(FlyPointOperationHistoryApiTest.java:386)\n-- failure 2 --\nexpected: 22\n but was: 17.00000\nat FlyPointOperationHistoryApiTest.assertOperationSequence(FlyPointOperationHistoryApiTest.java:386)",
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-FP-HIST-API-002",
+        "executedAt": "2026-12-07T09:56:42"
+      },
+      {
+        "id": 21035,
+        "testId": "TC-FP-HIST-API-003",
+        "title": "Відбір ресурсу, контрагента, періоду, категорії, постачальника й типу",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-FP-HIST-API-003",
+        "executedAt": "2026-12-07T09:56:53"
+      },
+      {
+        "id": 21036,
+        "testId": "TC-FP-HIST-API-004",
+        "title": "Паралельні отримання зі спільним ресурсом і різними датами",
+        "status": "FAIL",
+        "actualResult": "Multiple Failures (2 failures)\n-- failure 1 --\n[Залишок після операції 32224] \nexpected: 3\n but was: 13.00000\nat FlyPointOperationHistoryApiTest.assertMovement(FlyPointOperationHistoryApiTest.java:378)\n-- failure 2 --\n[Залишок після операції 32222] \nexpected: 13\n but was: 10.00000\nat FlyPointOperationHistoryApiTest.assertMovement(FlyPointOperationHistoryApiTest.java:378)",
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-FP-HIST-API-004",
+        "executedAt": "2026-12-07T09:57:17"
+      },
+      {
+        "id": 21037,
+        "testId": "TC-FP-HIST-API-005",
+        "title": "Одночасна видача понад доступний залишок",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-FP-HIST-API-005",
+        "executedAt": "2026-12-07T09:56:50"
+      },
+      {
+        "id": 21038,
+        "testId": "TC-FP-HIST-API-006",
+        "title": "Ізоляція історії за правами локацій",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-FP-HIST-API-006",
+        "executedAt": "2026-12-07T09:57:06"
+      },
+      {
+        "id": 21039,
+        "testId": "TC-FP-HIST-UI-002",
+        "title": "Колонки операцій і сортування за операцією",
+        "status": "FAIL",
+        "actualResult": "Multiple Failures (2 failures)\n-- failure 1 --\n[Колонки операцій] \nExpecting actual:\n  [\"Дата\",\n    \"Ресурс\",\n    \"Залишок на початок\",\n    \"Надходження\",\n    \"Списання / видача\",\n    \"Залишок на кінець\"]\nto contain exactly (and in same order):\n  [\"Дата операції\",\n    \"Ресурс\",\n    \"Операція\",\n    \"Кількість по операції\",\n    \"Залишок після операції\"]\nbut some elements were not found:\n  [\"Дата операції\", \"Операція\", \"Кількість по операції\", \"Залишок після операції\"]\nand others were not expected:\n  [\"Дата\",\n    \"Залишок на початок\",\n    \"Надходження\",\n    \"Списання / видача\",\n    \"Залишок на кінець\"]\nat FlyPointsUiTest.lambda$operationHistoryTableExposesRequestedColumnsFiltersAndSort$0(FlyPointsUiTest.java:298)\n-- failure 2 --\n[Доступне UI-сортування за операцією] \nexpected: 1\n but was: 0\nat FlyPointsUiTest.lambda$operationHistoryTableExposesRequestedColumnsFiltersAndSort$0(FlyPointsUiTest.java:302)",
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-FP-HIST-UI-002",
+        "executedAt": "2026-12-07T09:57:55"
+      },
+      {
+        "id": 21040,
+        "testId": "TC-FP-HIST-UI-003",
+        "title": "Знаки, кольори, сортування, фільтри й залишок у UI",
+        "status": "FAIL",
+        "actualResult": "Multiple Failures (2 failures)\n-- failure 1 --\n[Кнопка сортування «Ресурс»] \nexpected: 1\n but was: 0\nat FlyPointsUiTest.lambda$historyFiltersAndSortsRealMovementsAndShowsSignedAmounts$6(FlyPointsUiTest.java:397)\n-- failure 2 --\n[Кнопка сортування «Дата»] \nexpected: 1\n but was: 0\nat FlyPointsUiTest.lambda$historyFiltersAndSortsRealMovementsAndShowsSignedAmounts$6(FlyPointsUiTest.java:397)",
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-FP-HIST-UI-003",
+        "executedAt": "2026-12-07T09:58:00"
+      }
+    ]
+  },
+  "importResponse": {
+    "runId": 488,
+    "matched": 8,
+    "created": 8,
+    "updated": 0,
+    "skippedManual": 0,
+    "skippedOutOfScope": 0,
+    "unmatched": [],
+    "outOfScope": []
+  },
+  "caseStatuses": [
+    {
+      "testId": "TC-FP-HIST-API-002",
+      "executionStatus": "FAIL"
+    },
+    {
+      "testId": "TC-FP-HIST-API-005",
+      "executionStatus": "PASS"
+    },
+    {
+      "testId": "TC-FP-HIST-API-003",
+      "executionStatus": "PASS"
+    },
+    {
+      "testId": "TC-FP-HIST-API-001",
+      "executionStatus": "FAIL"
+    },
+    {
+      "testId": "TC-FP-HIST-API-006",
+      "executionStatus": "PASS"
+    },
+    {
+      "testId": "TC-FP-HIST-API-004",
+      "executionStatus": "FAIL"
+    },
+    {
+      "testId": "TC-FP-HIST-UI-002",
+      "executionStatus": "FAIL"
+    },
+    {
+      "testId": "TC-FP-HIST-UI-003",
+      "executionStatus": "FAIL"
+    }
+  ]
+}

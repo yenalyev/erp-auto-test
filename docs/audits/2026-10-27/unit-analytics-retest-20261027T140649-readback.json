@@ -1,0 +1,210 @@
+{
+  "observedAt" : "2026-10-27T14:08:37.290515300+02:00[Europe/Kyiv]",
+  "resource" : {
+    "id" : 6042,
+    "name" : "ua-6d4b0070_1793100642240_T3",
+    "active" : false,
+    "unit" : {
+      "id" : 1,
+      "name" : "штуки",
+      "shortName" : "шт"
+    },
+    "category" : {
+      "id" : 6,
+      "name" : "Боєприпас",
+      "notes" : null
+    },
+    "imagePath" : null
+  },
+  "locations" : [ {
+    "id" : 5287,
+    "name" : "ua-6d4b0070-10 бат-loc_1793100629441_T3",
+    "alias" : null,
+    "kind" : "LOCATION",
+    "features" : [ "RELOCATIONS" ],
+    "milUnitType" : "BATALION",
+    "milUnitNumber" : 10,
+    "relation" : "INTERNAL",
+    "active" : false,
+    "identifierNumber" : null,
+    "accessMode" : "FULL_ACCESS",
+    "nameForInvoices" : null,
+    "orderHub" : null,
+    "productionGroup" : null,
+    "parent" : null,
+    "items" : [ ]
+  }, {
+    "id" : 5288,
+    "name" : "ua-6d4b0070-2 бат-loc_1793100639606_T3",
+    "alias" : null,
+    "kind" : "LOCATION",
+    "features" : [ "RELOCATIONS" ],
+    "milUnitType" : "BATALION",
+    "milUnitNumber" : 2,
+    "relation" : "INTERNAL",
+    "active" : false,
+    "identifierNumber" : null,
+    "accessMode" : "FULL_ACCESS",
+    "nameForInvoices" : null,
+    "orderHub" : null,
+    "productionGroup" : null,
+    "parent" : null,
+    "items" : [ ]
+  }, {
+    "id" : 5289,
+    "name" : "ua-6d4b0070-1 бат-loc_1793100639995_T3",
+    "alias" : null,
+    "kind" : "LOCATION",
+    "features" : [ "RELOCATIONS" ],
+    "milUnitType" : "BATALION",
+    "milUnitNumber" : 1,
+    "relation" : "INTERNAL",
+    "active" : false,
+    "identifierNumber" : null,
+    "accessMode" : "FULL_ACCESS",
+    "nameForInvoices" : null,
+    "orderHub" : null,
+    "productionGroup" : null,
+    "parent" : null,
+    "items" : [ ]
+  }, {
+    "id" : 5290,
+    "name" : "ua-6d4b0070-cuk-loc_1793100640934_T3",
+    "alias" : null,
+    "kind" : "LOCATION",
+    "features" : [ "RELOCATIONS" ],
+    "milUnitType" : null,
+    "milUnitNumber" : null,
+    "relation" : "INTERNAL",
+    "active" : false,
+    "identifierNumber" : null,
+    "accessMode" : "FULL_ACCESS",
+    "nameForInvoices" : null,
+    "orderHub" : null,
+    "productionGroup" : null,
+    "parent" : {
+      "id" : 2151,
+      "name" : " Цукрарня",
+      "notes" : null
+    },
+    "items" : [ ]
+  }, {
+    "id" : 5291,
+    "name" : "ua-6d4b0070-foreign-loc_1793100641277_T3",
+    "alias" : null,
+    "kind" : "LOCATION",
+    "features" : [ "RELOCATIONS" ],
+    "milUnitType" : null,
+    "milUnitNumber" : null,
+    "relation" : "INTERNAL",
+    "active" : false,
+    "identifierNumber" : null,
+    "accessMode" : "FULL_ACCESS",
+    "nameForInvoices" : null,
+    "orderHub" : null,
+    "productionGroup" : null,
+    "parent" : null,
+    "items" : [ ]
+  } ],
+  "APP_CONFIG_GET_ALL" : {
+    "body" : [ {
+      "id" : 2,
+      "name" : "resource_tracking_categories",
+      "value" : [ {
+        "name" : "categoryIds",
+        "values" : [ "6", "26", "8", "2", "4" ]
+      } ],
+      "username" : null
+    }, {
+      "id" : 1,
+      "name" : "category_property_options",
+      "value" : [ {
+        "name" : "Постачальник",
+        "values" : [ "МОУ", "ПМ Цукрарня", "Інші" ]
+      }, {
+        "name" : "Тип дії",
+        "values" : [ "уламково-фугасний", "кумулятивний", "уламковий", "запалювальний", "фугасний", "термобаричний", "кумулятивно-уламковий", "кумулятивно-фугасний", "хімічний", "міна", "макет", "патрон" ]
+      }, {
+        "name" : "Тип носія",
+        "values" : [ "FPV", "Нічний Бомбер", "Мавік", "Винищувач Крило" ]
+      }, {
+        "name" : "Завод",
+        "values" : [ "завод", "готове", "переробка" ]
+      } ],
+      "username" : null
+    }, {
+      "id" : 13,
+      "name" : "unit_analytics_categories",
+      "value" : [ {
+        "name" : "resource",
+        "values" : [ "6" ]
+      }, {
+        "name" : "initiator",
+        "values" : [ "26", "8" ]
+      } ],
+      "username" : null
+    }, {
+      "id" : 11,
+      "name" : "order_availability_root_storage",
+      "value" : [ {
+        "name" : "storageId",
+        "values" : [ "2151" ]
+      } ],
+      "username" : null
+    }, {
+      "id" : 21,
+      "name" : "cukrarnia_storage",
+      "value" : [ {
+        "name" : "storageId",
+        "values" : [ "2151" ]
+      } ],
+      "username" : null
+    }, {
+      "id" : 17,
+      "name" : "resource_tags",
+      "value" : [ "#auto-xlsx-19885617", "#auto-xlsx-5d9fcdee", "#auto-xlsx-c6e3302e", "#auto-xlsx-f634fe12", "#БЧ_МОУ", "#ВДК", "#Гаррі", "#Гном", "#ДМ", "#Дике_поле", "#ЗМЛ", "#УАБ", "#УАБК" ],
+      "username" : null
+    } ],
+    "status" : 200
+  },
+  "UNIT_ANALYTICS_GET" : {
+    "body" : {
+      "units" : [ {
+        "storageId" : 5289,
+        "storageName" : "ua-6d4b0070-1 бат-loc_1793100639995_T3",
+        "usedAmount" : 0,
+        "receivedAmount" : 0,
+        "remainderAmount" : 0
+      }, {
+        "storageId" : 5288,
+        "storageName" : "ua-6d4b0070-2 бат-loc_1793100639606_T3",
+        "usedAmount" : 0,
+        "receivedAmount" : 0,
+        "remainderAmount" : 0
+      }, {
+        "storageId" : 5287,
+        "storageName" : "ua-6d4b0070-10 бат-loc_1793100629441_T3",
+        "usedAmount" : 0,
+        "receivedAmount" : 0,
+        "remainderAmount" : 0
+      } ]
+    },
+    "status" : 200
+  },
+  "UNIT_ANALYTICS_BY_MONTH_GET" : {
+    "body" : [ ],
+    "status" : 200
+  },
+  "UNIT_ANALYTICS_BY_RESOURCE_GET" : {
+    "body" : {
+      "content" : [ ],
+      "page" : {
+        "size" : 100,
+        "number" : 0,
+        "totalElements" : 0,
+        "totalPages" : 0
+      }
+    },
+    "status" : 200
+  }
+}

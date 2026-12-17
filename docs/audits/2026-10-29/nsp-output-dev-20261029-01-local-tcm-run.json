@@ -1,0 +1,149 @@
+{
+  "endpoint": "http://localhost:18100",
+  "importResponse": {
+    "runId": 379,
+    "matched": 11,
+    "created": 11,
+    "updated": 0,
+    "skippedManual": 0,
+    "skippedOutOfScope": 0,
+    "unmatched": [],
+    "outOfScope": []
+  },
+  "run": {
+    "id": 379,
+    "name": "AUTO Несерійне виробництво — залишки / обладнання / без збереження — dev",
+    "status": "COMPLETED",
+    "environment": "dev",
+    "version": null,
+    "assignee": "autotest",
+    "testPlanId": 88,
+    "testPlanName": "AUTO TP REQ-NSP-OUTPUT",
+    "startedAt": "2026-10-29T15:32:46.866354",
+    "completedAt": "2026-10-29T15:32:47.375007",
+    "createdAt": "2026-10-29T15:32:46.867643",
+    "items": [
+      {
+        "id": 21958,
+        "testId": "TC-NSP-OUT-API-001",
+        "title": "Залишки: ресурс, партія, сировина й видалення",
+        "status": "FAIL",
+        "actualResult": "[{\"id\":237,\"name\":\"nsp-output-984ee080-a7b0-472f-b543-ca09adac4476\",\"parameters\":[]}] \nexpected: 200\n but was: 201",
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-NSP-OUT-API-001",
+        "executedAt": "2026-10-29T17:26:40"
+      },
+      {
+        "id": 21959,
+        "testId": "TC-NSP-OUT-API-002",
+        "title": "Обладнання: дві одиниці й точні номери",
+        "status": "FAIL",
+        "actualResult": "[{\"id\":233,\"name\":\"nsp-output-283247a2-405c-4e19-8a97-3887da15b9f2\",\"parameters\":[]}] \nexpected: 200\n but was: 201",
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-NSP-OUT-API-002",
+        "executedAt": "2026-10-29T17:25:36"
+      },
+      {
+        "id": 21960,
+        "testId": "TC-NSP-OUT-API-003",
+        "title": "Без збереження: запис і витрати без ресурсу",
+        "status": "FAIL",
+        "actualResult": "[{\"id\":235,\"name\":\"nsp-output-ee640818-977e-47b3-982e-1669648faf69\",\"parameters\":[]}] \nexpected: 200\n but was: 201",
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-NSP-OUT-API-003",
+        "executedAt": "2026-10-29T17:26:08"
+      },
+      {
+        "id": 21961,
+        "testId": "TC-NSP-OUT-API-004",
+        "title": "Невалідний результат і перевитрата атомарно відхилені",
+        "status": "FAIL",
+        "actualResult": "[{\"id\":234,\"name\":\"nsp-output-524aa994-77bc-49a4-94df-e279318020d2\",\"parameters\":[]}] \nexpected: 200\n but was: 201",
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-NSP-OUT-API-004",
+        "executedAt": "2026-10-29T17:25:52"
+      },
+      {
+        "id": 21962,
+        "testId": "TC-NSP-OUT-API-005",
+        "title": "Конфліктні одночасні NONE та EQUIPMENT",
+        "status": "FAIL",
+        "actualResult": "[{\"id\":232,\"name\":\"nsp-output-f8a3b987-93fc-49ef-9780-17ce6ac900fa\",\"parameters\":[]}] \nexpected: 200\n but was: 201",
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-NSP-OUT-API-005",
+        "executedAt": "2026-10-29T17:25:20"
+      },
+      {
+        "id": 21963,
+        "testId": "TC-NSP-OUT-API-006",
+        "title": "Сумісні одночасні виробництва обладнання",
+        "status": "FAIL",
+        "actualResult": "[{\"id\":231,\"name\":\"nsp-output-d1bbf851-b531-4d7c-acbe-be9e3f8c49ab\",\"parameters\":[]}] \nexpected: 200\n but was: 201",
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-NSP-OUT-API-006",
+        "executedAt": "2026-10-29T17:24:45"
+      },
+      {
+        "id": 21964,
+        "testId": "TC-NSP-OUT-API-007",
+        "title": "Підміна storageId не обходить права",
+        "status": "FAIL",
+        "actualResult": "[{\"id\":236,\"name\":\"nsp-output-a6232fe9-a8c0-41e7-b4cd-52f70626133c\",\"parameters\":[]}] \nexpected: 200\n but was: 201",
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-NSP-OUT-API-007",
+        "executedAt": "2026-10-29T17:26:24"
+      },
+      {
+        "id": 21965,
+        "testId": "TC-NSP-OUT-UI-001",
+        "title": "Три взаємовиключні радіоопції",
+        "status": "FAIL",
+        "actualResult": "[{\"id\":240,\"name\":\"nsp-output-e7cb9448-6bdc-4659-a1e4-9353b261069f\",\"parameters\":[]}] \nexpected: 200\n but was: 201",
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-NSP-OUT-UI-001",
+        "executedAt": "2026-10-29T17:27:26"
+      },
+      {
+        "id": 21966,
+        "testId": "TC-NSP-OUT-UI-002",
+        "title": "Збереження в залишки через справжню форму",
+        "status": "FAIL",
+        "actualResult": "[{\"id\":241,\"name\":\"nsp-output-129b2118-841a-4fc4-aef5-e8eeb009ae35\",\"parameters\":[]}] \nexpected: 200\n but was: 201",
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-NSP-OUT-UI-002",
+        "executedAt": "2026-10-29T17:27:41"
+      },
+      {
+        "id": 21967,
+        "testId": "TC-NSP-OUT-UI-003",
+        "title": "Збереження в обладнання через справжню форму",
+        "status": "FAIL",
+        "actualResult": "[{\"id\":238,\"name\":\"nsp-output-06a61517-5419-4f3f-ab53-85211fb03b2e\",\"parameters\":[]}] \nexpected: 200\n but was: 201",
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-NSP-OUT-UI-003",
+        "executedAt": "2026-10-29T17:26:55"
+      },
+      {
+        "id": 21968,
+        "testId": "TC-NSP-OUT-UI-004",
+        "title": "Не зберігати в залишки через справжню форму",
+        "status": "FAIL",
+        "actualResult": "[{\"id\":239,\"name\":\"nsp-output-f7e3906d-8724-4de1-afc6-2ff4a93f91c4\",\"parameters\":[]}] \nexpected: 200\n but was: 201",
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-NSP-OUT-UI-004",
+        "executedAt": "2026-10-29T17:27:11"
+      }
+    ]
+  }
+}

@@ -1,0 +1,16 @@
+HTTP/1.1 200 OK
+Cache-Control=no-cache, no-store, max-age=0, must-revalidate
+Content-Length=217
+Content-Type=application/json
+Date=Thu, 26 Nov 2026 15:19:51 GMT
+Expires=0
+Pragma=no-cache
+Strict-Transport-Security=max-age=31536000 ; includeSubDomains
+Vary=Origin
+Vary=Access-Control-Request-Method
+Vary=Access-Control-Request-Headers
+X-Content-Type-Options=nosniff
+X-Frame-Options=DENY
+X-Xss-Protection=0
+
+{"id":"4b58a018-f9d4-4980-870d-2eca53391a44","firstName":"Autotest","lastName":"PDF","rank":null,"enabled":false,"username":"autotest-permission-35cba9786d9d","createdTimestamp":"2026-11-26T15:19:02.454Z","grants":[]}

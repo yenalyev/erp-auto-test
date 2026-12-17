@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testng-results ignored="0" total="6" passed="6" failed="0" skipped="0">
+  <reporter-output>
+  </reporter-output>
+  <suite started-at="2026-10-31T11:14:56 EET" name="Surefire suite" finished-at="2026-10-31T11:19:55 EET" duration-ms="298884">
+    <groups>
+      <group name="nsp-description">
+        <method signature="NonSeriesAdjacentApiTest.concurrentDescriptionAndDefectPreserveBothChanges()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesAdjacentApiTest@3cad68df]" name="concurrentDescriptionAndDefectPreserveBothChanges" class="com.erp.tests.functional.non_series_production.NonSeriesAdjacentApiTest"/>
+        <method signature="NonSeriesAdjacentApiTest.concurrentDescriptionAndTransferPreserveBothChanges()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesAdjacentApiTest@3cad68df]" name="concurrentDescriptionAndTransferPreserveBothChanges" class="com.erp.tests.functional.non_series_production.NonSeriesAdjacentApiTest"/>
+        <method signature="NonSeriesAdjacentApiTest.descriptionEditReplayAndClearWithoutConsumption()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesAdjacentApiTest@3cad68df]" name="descriptionEditReplayAndClearWithoutConsumption" class="com.erp.tests.functional.non_series_production.NonSeriesAdjacentApiTest"/>
+        <method signature="NonSeriesAdjacentApiTest.descriptionRemainsEditableAfterDefect()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesAdjacentApiTest@3cad68df]" name="descriptionRemainsEditableAfterDefect" class="com.erp.tests.functional.non_series_production.NonSeriesAdjacentApiTest"/>
+        <method signature="NonSeriesAdjacentApiTest.descriptionRemainsEditableAfterPartialTransfer()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesAdjacentApiTest@3cad68df]" name="descriptionRemainsEditableAfterPartialTransfer" class="com.erp.tests.functional.non_series_production.NonSeriesAdjacentApiTest"/>
+        <method signature="NonSeriesAdjacentApiTest.storageDefectEditAndCancelRestoreOriginalBatch()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesAdjacentApiTest@3cad68df]" name="storageDefectEditAndCancelRestoreOriginalBatch" class="com.erp.tests.functional.non_series_production.NonSeriesAdjacentApiTest"/>
+      </group> <!-- nsp-description -->
+    </groups>
+    <test started-at="2026-10-31T11:14:56 EET" name="Surefire test" finished-at="2026-10-31T11:19:55 EET" duration-ms="298884">
+      <class name="com.erp.tests.functional.non_series_production.NonSeriesAdjacentApiTest">
+        <test-method is-config="true" signature="globalSetup()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesAdjacentApiTest@3cad68df]" started-at="2026-10-31T11:14:38 EET" name="globalSetup" finished-at="2026-10-31T11:14:56 EET" duration-ms="17554" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- globalSetup -->
+        <test-method is-config="true" signature="baseTestClassSetup()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesAdjacentApiTest@3cad68df]" started-at="2026-10-31T11:14:56 EET" name="baseTestClassSetup" finished-at="2026-10-31T11:14:56 EET" duration-ms="6" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- baseTestClassSetup -->
+        <test-method is-config="true" signature="setupFunctionalContext()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesAdjacentApiTest@3cad68df]" started-at="2026-10-31T11:14:56 EET" name="setupFunctionalContext" finished-at="2026-10-31T11:14:56 EET" duration-ms="3" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- setupFunctionalContext -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesAdjacentApiTest@3cad68df]" started-at="2026-10-31T11:14:56 EET" name="testSetup" finished-at="2026-10-31T11:14:56 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="concurrentDescriptionAndDefectPreserveBothChanges()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesAdjacentApiTest@3cad68df]" started-at="2026-10-31T11:14:56 EET" name="concurrentDescriptionAndDefectPreserveBothChanges" finished-at="2026-10-31T11:15:40 EET" duration-ms="43821" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- concurrentDescriptionAndDefectPreserveBothChanges -->
+        <test-method is-config="true" signature="cleanupAdjacentData()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesAdjacentApiTest@3cad68df]" started-at="2026-10-31T11:15:40 EET" name="cleanupAdjacentData" finished-at="2026-10-31T11:16:04 EET" duration-ms="23304" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupAdjacentData -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesAdjacentApiTest@3cad68df]" started-at="2026-10-31T11:16:04 EET" name="testTeardown" finished-at="2026-10-31T11:16:04 EET" duration-ms="5" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesAdjacentApiTest@3cad68df]" started-at="2026-10-31T11:16:04 EET" name="testSetup" finished-at="2026-10-31T11:16:04 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="concurrentDescriptionAndTransferPreserveBothChanges()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesAdjacentApiTest@3cad68df]" started-at="2026-10-31T11:16:04 EET" name="concurrentDescriptionAndTransferPreserveBothChanges" finished-at="2026-10-31T11:16:15 EET" duration-ms="11459" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- concurrentDescriptionAndTransferPreserveBothChanges -->
+        <test-method is-config="true" signature="cleanupAdjacentData()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesAdjacentApiTest@3cad68df]" started-at="2026-10-31T11:16:15 EET" name="cleanupAdjacentData" finished-at="2026-10-31T11:16:40 EET" duration-ms="24477" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupAdjacentData -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesAdjacentApiTest@3cad68df]" started-at="2026-10-31T11:16:40 EET" name="testTeardown" finished-at="2026-10-31T11:16:40 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesAdjacentApiTest@3cad68df]" started-at="2026-10-31T11:16:40 EET" name="testSetup" finished-at="2026-10-31T11:16:40 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="descriptionEditReplayAndClearWithoutConsumption()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesAdjacentApiTest@3cad68df]" started-at="2026-10-31T11:16:40 EET" name="descriptionEditReplayAndClearWithoutConsumption" finished-at="2026-10-31T11:17:24 EET" duration-ms="44707" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- descriptionEditReplayAndClearWithoutConsumption -->
+        <test-method is-config="true" signature="cleanupAdjacentData()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesAdjacentApiTest@3cad68df]" started-at="2026-10-31T11:17:24 EET" name="cleanupAdjacentData" finished-at="2026-10-31T11:17:45 EET" duration-ms="20500" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupAdjacentData -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesAdjacentApiTest@3cad68df]" started-at="2026-10-31T11:17:45 EET" name="testTeardown" finished-at="2026-10-31T11:17:45 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesAdjacentApiTest@3cad68df]" started-at="2026-10-31T11:17:45 EET" name="testSetup" finished-at="2026-10-31T11:17:45 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="descriptionRemainsEditableAfterDefect()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesAdjacentApiTest@3cad68df]" started-at="2026-10-31T11:17:45 EET" name="descriptionRemainsEditableAfterDefect" finished-at="2026-10-31T11:18:07 EET" duration-ms="21752" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- descriptionRemainsEditableAfterDefect -->
+        <test-method is-config="true" signature="cleanupAdjacentData()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesAdjacentApiTest@3cad68df]" started-at="2026-10-31T11:18:07 EET" name="cleanupAdjacentData" finished-at="2026-10-31T11:18:29 EET" duration-ms="22262" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupAdjacentData -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesAdjacentApiTest@3cad68df]" started-at="2026-10-31T11:18:29 EET" name="testTeardown" finished-at="2026-10-31T11:18:29 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesAdjacentApiTest@3cad68df]" started-at="2026-10-31T11:18:29 EET" name="testSetup" finished-at="2026-10-31T11:18:29 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="descriptionRemainsEditableAfterPartialTransfer()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesAdjacentApiTest@3cad68df]" started-at="2026-10-31T11:18:29 EET" name="descriptionRemainsEditableAfterPartialTransfer" finished-at="2026-10-31T11:18:53 EET" duration-ms="23780" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- descriptionRemainsEditableAfterPartialTransfer -->
+        <test-method is-config="true" signature="cleanupAdjacentData()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesAdjacentApiTest@3cad68df]" started-at="2026-10-31T11:18:53 EET" name="cleanupAdjacentData" finished-at="2026-10-31T11:19:19 EET" duration-ms="26145" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupAdjacentData -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesAdjacentApiTest@3cad68df]" started-at="2026-10-31T11:19:19 EET" name="testTeardown" finished-at="2026-10-31T11:19:19 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesAdjacentApiTest@3cad68df]" started-at="2026-10-31T11:19:19 EET" name="testSetup" finished-at="2026-10-31T11:19:19 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="storageDefectEditAndCancelRestoreOriginalBatch()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesAdjacentApiTest@3cad68df]" started-at="2026-10-31T11:19:19 EET" name="storageDefectEditAndCancelRestoreOriginalBatch" finished-at="2026-10-31T11:19:35 EET" duration-ms="16615" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- storageDefectEditAndCancelRestoreOriginalBatch -->
+        <test-method is-config="true" signature="cleanupAdjacentData()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesAdjacentApiTest@3cad68df]" started-at="2026-10-31T11:19:35 EET" name="cleanupAdjacentData" finished-at="2026-10-31T11:19:55 EET" duration-ms="19195" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupAdjacentData -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesAdjacentApiTest@3cad68df]" started-at="2026-10-31T11:19:55 EET" name="testTeardown" finished-at="2026-10-31T11:19:55 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="classTeardown()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesAdjacentApiTest@3cad68df]" started-at="2026-10-31T11:19:55 EET" name="classTeardown" finished-at="2026-10-31T11:19:55 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- classTeardown -->
+        <test-method is-config="true" signature="globalTeardown()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesAdjacentApiTest@3cad68df]" started-at="2026-10-31T11:19:55 EET" name="globalTeardown" finished-at="2026-10-31T11:19:55 EET" duration-ms="577" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- globalTeardown -->
+      </class> <!-- com.erp.tests.functional.non_series_production.NonSeriesAdjacentApiTest -->
+    </test> <!-- Surefire test -->
+  </suite> <!-- Surefire suite -->
+</testng-results>

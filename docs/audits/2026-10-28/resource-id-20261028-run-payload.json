@@ -1,0 +1,38 @@
+{
+  "projectId": 1,
+  "remoteRunId": "resource-id-dev-20261028",
+  "runName": "Ресурси — перша колонка ID / dev / 2026-10-28",
+  "environment": "dev",
+  "suite": "resource-excel-export",
+  "buildName": "resource-id-dev-20261028",
+  "results": [
+    {
+      "testCaseId": "TC-RES-XLS-ID-API-001",
+      "status": "FAIL",
+      "durationMs": 10465,
+      "executedAt": "2026-10-28T11:41:00",
+      "errorMessage": "[ID must be the first column; legacy columns shift right] \r\nExpecting actual:\r\n  [\"Ідентифікатор\",\r\n    \"Назва\",\r\n    \"Одиниця виміру\",\r\n    \"Категорія\",\r\n    \"Тип дії\",\r\n    \"Тип носія\",\r\n    \"Завод\",\r\n    \"Вага, гр\",\r\n    \"Постачальник\",\r\n    \"Статус\"]\r\nto contain exactly (and in same order):\r\n  [\"ID\",\r\n    \"Назва\",\r\n    \"Одиниця виміру\",\r\n    \"Категорія\",\r\n    \"Тип дії\",\r\n    \"Тип носія\",\r\n    \"Завод\",\r\n    \"Вага, гр\",\r\n    \"Постачальник\",\r\n    \"Статус\"]\r\nbut some elements were not found:\r\n  [\"ID\"]\r\nand others were not expected:\r\n  [\"Ідентифікатор\"]\r\n"
+    },
+    {
+      "testCaseId": "TC-RES-XLS-ID-API-002",
+      "status": "FAIL",
+      "durationMs": 5163,
+      "executedAt": "2026-10-28T11:41:10",
+      "errorMessage": "[Resource ID column must exist at index 0] \r\nExpecting actual:\r\n  [\"Ідентифікатор\",\r\n    \"Назва\",\r\n    \"Одиниця виміру\",\r\n    \"Категорія\",\r\n    \"Тип дії\",\r\n    \"Тип носія\",\r\n    \"Завод\",\r\n    \"Вага, гр\",\r\n    \"Постачальник\",\r\n    \"Статус\"]\r\nto start with:\r\n  [\"ID\"]\r\n"
+    },
+    {
+      "testCaseId": "TC-RES-XLS-ID-API-003",
+      "status": "PASS",
+      "durationMs": 1060,
+      "executedAt": "2026-10-28T11:40:59",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-RES-XLS-ID-UI-001",
+      "status": "FAIL",
+      "durationMs": 9690,
+      "executedAt": "2026-10-28T11:41:17",
+      "errorMessage": "[ID must be the first column; legacy columns shift right] \r\nExpecting actual:\r\n  [\"Ідентифікатор\",\r\n    \"Назва\",\r\n    \"Одиниця виміру\",\r\n    \"Категорія\",\r\n    \"Тип дії\",\r\n    \"Тип носія\",\r\n    \"Завод\",\r\n    \"Вага, гр\",\r\n    \"Постачальник\",\r\n    \"Статус\"]\r\nto contain exactly (and in same order):\r\n  [\"ID\",\r\n    \"Назва\",\r\n    \"Одиниця виміру\",\r\n    \"Категорія\",\r\n    \"Тип дії\",\r\n    \"Тип носія\",\r\n    \"Завод\",\r\n    \"Вага, гр\",\r\n    \"Постачальник\",\r\n    \"Статус\"]\r\nbut some elements were not found:\r\n  [\"ID\"]\r\nand others were not expected:\r\n  [\"Ідентифікатор\"]\r\n"
+    }
+  ]
+}

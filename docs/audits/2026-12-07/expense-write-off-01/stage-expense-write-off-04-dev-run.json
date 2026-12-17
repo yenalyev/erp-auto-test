@@ -1,0 +1,148 @@
+{
+  "imported": {
+    "runId": 190,
+    "matched": 11,
+    "created": 11,
+    "updated": 0,
+    "skippedManual": 0,
+    "skippedOutOfScope": 0,
+    "unmatched": [],
+    "outOfScope": []
+  },
+  "run": {
+    "id": 190,
+    "name": "AUTO Списання витрат — expense-write-off-04-dev",
+    "status": "COMPLETED",
+    "environment": "dev",
+    "version": null,
+    "assignee": "autotest",
+    "testPlanId": 46,
+    "testPlanName": "AUTO TP REQ-WMS-EXPENSE",
+    "startedAt": "2026-12-07T10:57:10.101105",
+    "completedAt": "2026-12-07T10:57:10.651187",
+    "createdAt": "2026-12-07T10:57:10.101341",
+    "items": [
+      {
+        "id": 17211,
+        "testId": "TC-EXP-API-001",
+        "title": "Збереження, точні залишки, редагування та видалення",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-EXP-API-001",
+        "executedAt": "2026-12-07T12:47:26"
+      },
+      {
+        "id": 17212,
+        "testId": "TC-EXP-API-002",
+        "title": "Обов’язкові поля, кількості та атомарність відмови",
+        "status": "FAIL",
+        "actualResult": "class java.util.ArrayList cannot be cast to class java.util.Map (java.util.ArrayList and java.util.Map are in module java.base of loader 'bootstrap')",
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-EXP-API-002",
+        "executedAt": "2026-12-07T12:47:25"
+      },
+      {
+        "id": 17213,
+        "testId": "TC-EXP-API-003",
+        "title": "FIFO та відновлення вихідних партій",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-EXP-API-003",
+        "executedAt": "2026-12-07T12:47:20"
+      },
+      {
+        "id": 17214,
+        "testId": "TC-EXP-API-004",
+        "title": "Поєднані фільтри, підсумки, пагінація та вміст Excel",
+        "status": "FAIL",
+        "actualResult": "Expecting ArrayList:\n  [\"3\",\n    \"07.12.2026\",\n    \"exp-358e040f-a-loc_1796640416895_T1\",\n    \"exp-358e040f needle\",\n    \"3\",\n    \"0,5\",\n    \"1,5\",\n    \"exp-358e040f-raw_1796640419479_T1\",\n    \"2\",\n    \"шт\",\n    \"vector\"]\nto contain:\n  [\"3\",\n    \"exp-358e040f-a-loc_1796640416895_T1\",\n    \"exp-358e040f needle\",\n    \"exp-358e040f-raw_1796640419479_T1\",\n    \"2\",\n    \"1.5\"]\nbut could not find the following element(s):\n  [\"1.5\"]",
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-EXP-API-004",
+        "executedAt": "2026-12-07T12:47:04"
+      },
+      {
+        "id": 17215,
+        "testId": "TC-EXP-API-005",
+        "title": "Ізоляція локацій і заборона без права",
+        "status": "FAIL",
+        "actualResult": "expected: 404\n but was: 403",
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-EXP-API-005",
+        "executedAt": "2026-12-07T12:47:33"
+      },
+      {
+        "id": 17216,
+        "testId": "TC-EXP-API-006",
+        "title": "Конкурентні сумісні та конфліктні списання",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-EXP-API-006",
+        "executedAt": "2026-12-07T12:47:10"
+      },
+      {
+        "id": 17217,
+        "testId": "TC-EXP-UI-001",
+        "title": "Сайдбар, доступність вкладки, кнопки та колонки",
+        "status": "FAIL",
+        "actualResult": "Locator expected to be visible\nCall log:\n  - Locator.expect with timeout 5000ms\n  - waiting for getByRole(AriaRole.COLUMNHEADER).filter(new Locator.FilterOptions().setHasText(\"Дата\"))",
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-EXP-UI-001",
+        "executedAt": "2026-12-07T12:49:10"
+      },
+      {
+        "id": 17218,
+        "testId": "TC-EXP-UI-002",
+        "title": "Люди, години, пресети, матеріали та валідація форми",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-EXP-UI-002",
+        "executedAt": "2026-12-07T12:48:59"
+      },
+      {
+        "id": 17219,
+        "testId": "TC-EXP-UI-003",
+        "title": "Створення, перегляд, редагування, видалення й вкладення",
+        "status": "FAIL",
+        "actualResult": "Timeout 30000ms exceeded",
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-EXP-UI-003",
+        "executedAt": "2026-12-07T12:47:58"
+      },
+      {
+        "id": 17220,
+        "testId": "TC-EXP-UI-004",
+        "title": "UI-фільтри, підсумки, Excel та пошук опису МШП",
+        "status": "FAIL",
+        "actualResult": "Expecting ArrayList:\n  [\"13\",\n    \"07.12.2026\",\n    \"exp-18c6d094-a-loc_1796640472493_T1\",\n    \"exp-18c6d094 needle-ui\",\n    \"3\",\n    \"0,5\",\n    \"1,5\",\n    \"exp-18c6d094-raw_1796640473938_T1\",\n    \"1\",\n    \"шт\",\n    \"vector\"]\nto contain:\n  [\"exp-18c6d094 needle-ui\", \"exp-18c6d094-raw_1796640473938_T1\", \"1.5\"]\nbut could not find the following element(s):\n  [\"1.5\"]",
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-EXP-UI-004",
+        "executedAt": "2026-12-07T12:48:47"
+      },
+      {
+        "id": 17221,
+        "testId": "TC-EXP-UI-005",
+        "title": "Попартійний вибір у формі й точне списання",
+        "status": "FAIL",
+        "actualResult": "Expecting actual:\n  403\nto be in:\n  [200, 204]",
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-EXP-UI-005",
+        "executedAt": "2026-12-07T12:48:58"
+      }
+    ]
+  }
+}

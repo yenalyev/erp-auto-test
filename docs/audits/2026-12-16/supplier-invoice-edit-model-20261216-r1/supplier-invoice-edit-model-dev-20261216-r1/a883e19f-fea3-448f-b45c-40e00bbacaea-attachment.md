@@ -1,0 +1,5 @@
+# Create invoice
+
+```
+{"id":171,"supplier":{"id":17131,"name":"invoice-import-control-loc_1797415900112_T3"},"number":"IP68e6d95e4e35-model-reuse","documentDate":"2026-12-16","status":"ENTERED","comment":null,"services":[{"id":17132,"name":"IP68e6d95e4e35-service-loc_1797415905534_T3"}],"lines":[{"id":202,"position":0,"kind":"EQUIPMENT","resourceId":null,"equipmentModelId":2014,"itemName":"IP68e6d95e4e35 Прилад Д-120","unit":"шт.","accResourceId":null,"amount":1.0,"unitPrice":null,"nomenclatureCode":null,"documentUnit":null,"grade":null,"sum":null,"manualSum":null,"matched":0,"matches":[],"units":[]}],"files":[{"id":86,"name":"invoice.png","contentType":"image/png","createdAt":"2026-12-16T10:11:47.788556880Z","createdBy":"vector"}],"declared":1.0,"matched":0,"unit":"шт.","awaitingGoods":true,"closedAt":null,"closedBy":null,"cancelledAt":null,"cancelledBy":null,"createdAt":"2026-12-16T10:11:47.705506436Z","createdBy":"vector","version":2,"operations":["EDIT","IDENTIFY","MATCH","CANCEL"],"closeBlockedBy":"NOT_READY","reopened":false,"sourceReceipt":null,"review":{"ready":false,"attention":[{"kind":"AWAITING_GOODS","lineIds":[202]}],"incompleteKits":[]}}
+```

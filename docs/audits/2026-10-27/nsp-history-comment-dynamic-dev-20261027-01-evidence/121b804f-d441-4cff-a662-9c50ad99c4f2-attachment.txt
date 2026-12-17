@@ -1,0 +1,16 @@
+HTTP/1.1 200 OK
+Cache-Control=no-cache, no-store, max-age=0, must-revalidate
+Content-Length=548
+Content-Type=application/json
+Date=Tue, 27 Oct 2026 12:16:49 GMT
+Expires=0
+Pragma=no-cache
+Strict-Transport-Security=max-age=31536000 ; includeSubDomains
+Vary=Origin
+Vary=Access-Control-Request-Method
+Vary=Access-Control-Request-Headers
+X-Content-Type-Options=nosniff
+X-Frame-Options=DENY
+X-Xss-Protection=0
+
+{"id":1114,"start":"2026-10-27","end":"2026-10-27","workerQty":2,"product":"NSP-Mediocre Concrete Plate-71c2d2","amount":1.00000,"description":"Опис сусідньої операції 3922b1d2-188d-4629-94b4-76a1ac07ed78","status":"IN_PROGRESS","storage":{"id":5374,"name":"nsp-hist-comment-main--loc_1793103399109_T1"},"resourceUsageList":[{"id":3386,"resource":{"id":6075,"name":"nsp-hist-comment-0-_1793103402398_T1"},"amount":1.00000,"unit":{"id":1,"name":"штуки","shortName":"шт","active":true},"batchUuid":null,"batchName":null}]}

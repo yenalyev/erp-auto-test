@@ -1,0 +1,15 @@
+{
+  "remoteRunId": "defect-attachments-dev-20261215-run-05",
+  "environment": "dev",
+  "runName": "Брак: вкладення — run-05",
+  "suite": "defect-attachments",
+  "results": [
+    {
+      "testCaseId": "TC-DEF-ATT-UI-13",
+      "status": "FAIL",
+      "durationMs": 2066,
+      "executedAt": "2026-12-15T14:33:42.869000",
+      "errorMessage": "\r\nexpected: 200\r\n but was: 404"
+    }
+  ]
+}

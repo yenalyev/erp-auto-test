@@ -1,0 +1,103 @@
+{
+  "environment": "dev",
+  "suite": "tech-map-excel-export",
+  "remoteRunId": "cpma-1257-dev-20261211-r1-blocked",
+  "counts": {
+    "SKIPPED": 7
+  },
+  "configurationFailures": [
+    {
+      "method": "arrangeExportData",
+      "status": "FAIL",
+      "errorMessage": "No such host is known (dev.cukerochka.sbs)"
+    },
+    {
+      "method": "baseTestClassSetup",
+      "status": "FAIL",
+      "errorMessage": "PlaywrightSessionProvider is not initialised. Make sure Chromium is installed: mvn exec:java@install-chromium"
+    },
+    {
+      "method": "arrangeExportData",
+      "status": "FAIL",
+      "errorMessage": "dev.cukerochka.sbs"
+    },
+    {
+      "method": "testSetup",
+      "status": "FAIL",
+      "errorMessage": "Cannot invoke \"com.microsoft.playwright.BrowserContext.newPage()\" because \"this.browserContext\" is null"
+    },
+    {
+      "method": "testSetup",
+      "status": "FAIL",
+      "errorMessage": "Cannot invoke \"com.microsoft.playwright.BrowserContext.newPage()\" because \"this.browserContext\" is null"
+    },
+    {
+      "method": "testSetup",
+      "status": "FAIL",
+      "errorMessage": "Cannot invoke \"com.microsoft.playwright.BrowserContext.newPage()\" because \"this.browserContext\" is null"
+    }
+  ],
+  "cleanupMethods": [
+    {
+      "method": "cleanupExportData",
+      "status": "PASS",
+      "errorMessage": null
+    },
+    {
+      "method": "cleanupExportData",
+      "status": "PASS",
+      "errorMessage": null
+    }
+  ],
+  "results": [
+    {
+      "testCaseId": "TC-TM-XLSX-API-001",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "executedAt": "2026-12-11T13:32:18",
+      "errorMessage": "No such host is known (dev.cukerochka.sbs)"
+    },
+    {
+      "testCaseId": "TC-TM-XLSX-API-002",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "executedAt": "2026-12-11T13:32:18",
+      "errorMessage": "No such host is known (dev.cukerochka.sbs)"
+    },
+    {
+      "testCaseId": "TC-TM-XLSX-API-003",
+      "status": "SKIPPED",
+      "durationMs": 1,
+      "executedAt": "2026-12-11T13:32:18",
+      "errorMessage": "No such host is known (dev.cukerochka.sbs)"
+    },
+    {
+      "testCaseId": "TC-TM-XLSX-API-004",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "executedAt": "2026-12-11T13:32:18",
+      "errorMessage": "No such host is known (dev.cukerochka.sbs)"
+    },
+    {
+      "testCaseId": "TC-TM-XLSX-UI-003",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "executedAt": "2026-12-11T13:32:19",
+      "errorMessage": "PlaywrightSessionProvider is not initialised. Make sure Chromium is installed: mvn exec:java@install-chromium"
+    },
+    {
+      "testCaseId": "TC-TM-XLSX-UI-002",
+      "status": "SKIPPED",
+      "durationMs": 1,
+      "executedAt": "2026-12-11T13:32:19",
+      "errorMessage": "PlaywrightSessionProvider is not initialised. Make sure Chromium is installed: mvn exec:java@install-chromium"
+    },
+    {
+      "testCaseId": "TC-TM-XLSX-UI-001",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "executedAt": "2026-12-11T13:32:19",
+      "errorMessage": "PlaywrightSessionProvider is not initialised. Make sure Chromium is installed: mvn exec:java@install-chromium"
+    }
+  ]
+}

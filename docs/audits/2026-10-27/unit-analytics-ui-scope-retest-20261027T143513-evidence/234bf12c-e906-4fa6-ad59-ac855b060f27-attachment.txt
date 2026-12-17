@@ -1,0 +1,16 @@
+HTTP/1.1 200 OK
+Cache-Control=no-cache, no-store, max-age=0, must-revalidate
+Content-Length=1457
+Content-Type=application/json
+Date=Tue, 27 Oct 2026 12:35:22 GMT
+Expires=0
+Pragma=no-cache
+Strict-Transport-Security=max-age=31536000 ; includeSubDomains
+Vary=Origin
+Vary=Access-Control-Request-Method
+Vary=Access-Control-Request-Headers
+X-Content-Type-Options=nosniff
+X-Frame-Options=DENY
+X-Xss-Protection=0
+
+[{"id":2980,"userId":"9c90745f-6543-4606-93de-145d5c1185bc","username":"3bat","role":{"id":4,"name":"Перегляд локації"},"permissionKey":null,"name":"Перегляд локації","targetScopeKind":"LOCATION","scopeKind":"LOCATION","storage":{"id":477,"name":"Гніздо (3 Бат)"},"storageKinds":null,"storagePath":"ПМ 414 › ПМ Назік (3 бат)","coveredCount":1,"comment":"Automated test fixture","createdBy":"vector","createdAt":"2026-10-02T15:31:39.831162Z","revokedAt":null,"revokedBy":null},{"id":2978,"userId":"9c90745f-6543-4606-93de-145d5c1185bc","username":"3bat","role":{"id":8,"name":"Логіст"},"permissionKey":null,"name":"Логіст","targetScopeKind":"LOCATION","scopeKind":"SUBTREE","storage":{"id":65,"name":"ПМ Назік (3 бат)"},"storageKinds":null,"storagePath":"ПМ 414","coveredCount":174,"comment":null,"createdBy":"shanovnyi","createdAt":"2026-10-01T09:01:18.308940Z","revokedAt":null,"revokedBy":null},{"id":2977,"userId":"9c90745f-6543-4606-93de-145d5c1185bc","username":"3bat","role":{"id":4,"name":"Перегляд локації"},"permissionKey":null,"name":"Перегляд локації","targetScopeKind":"LOCATION","scopeKind":"SUBTREE","storage":{"id":65,"name":"ПМ Назік (3 бат)"},"storageKinds":null,"storagePath":"ПМ 414","coveredCount":174,"comment":null,"createdBy":"shanovnyi","createdAt":"2026-10-01T09:01:18.254667Z","revokedAt":null,"revokedBy":null}]

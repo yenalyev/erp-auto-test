@@ -1,0 +1,39 @@
+{
+  "projectId": 1,
+  "featureId": 93,
+  "environment": "dev",
+  "suite": "unit-analytics",
+  "remoteRunId": "unit-analytics-cleanup-retry-20261027T133827",
+  "runName": "Unit analytics cleanup-retry — dev — 2026-10-27 13:38:27 Kyiv",
+  "buildName": "Actual TestNG results; configuration failure(s): cleanupOwnMovements",
+  "results": [
+    {
+      "testCaseId": "TC-UI-UA-005",
+      "status": "PASS",
+      "durationMs": 12614,
+      "executedAt": "2026-10-27T13:39:09",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-UI-UA-006",
+      "status": "PASS",
+      "durationMs": 11264,
+      "executedAt": "2026-10-27T13:39:23",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-UI-UA-007",
+      "status": "PASS",
+      "durationMs": 7871,
+      "executedAt": "2026-10-27T13:39:35",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-UA-API-001",
+      "status": "SKIPPED",
+      "durationMs": 1046,
+      "executedAt": "2026-10-27T13:38:57",
+      "errorMessage": "BLOCKED: позитивне отримання 7 одиниць не видиме в аналітиці; значення 0. 3 DataProvider виконання SKIP; правильність фільтра не підтверджена. Докази: docs/audits/2026-10-27/unit-analytics-cleanup-retry-20261027T133827-testng.xml. У цьому виконанні cleanup configuration FAIL; стан відновлено окремим recovery, історію збережено."
+    }
+  ]
+}

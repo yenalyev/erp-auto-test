@@ -1,0 +1,137 @@
+{
+  "note": "Consolidated latest actual executions for this task; not imported as a fictitious new run.",
+  "totals": {
+    "PASS": 14,
+    "FAIL": 0,
+    "SKIP": 0
+  },
+  "cases": 11,
+  "executions": [
+    {
+      "testId": "TC-INV-REVERT-UI-002",
+      "ac": "AC-06",
+      "method": "confirmMovesRecordToRequestedAndPersistsAudit",
+      "status": "PASS",
+      "durationMs": 18711,
+      "executedAt": "2026-11-24T10:37:21 EET",
+      "error": ""
+    },
+    {
+      "testId": "TC-INV-REVERT-UI-001",
+      "ac": "AC-06",
+      "method": "confirmationCanBeDismissedWithoutMutation",
+      "status": "PASS",
+      "durationMs": 16180,
+      "executedAt": "2026-11-24T10:38:02 EET",
+      "error": ""
+    },
+    {
+      "testId": "TC-INV-REVERT-UI-003",
+      "ac": "AC-06",
+      "method": "previousRecordHasNoRevertAction",
+      "status": "PASS",
+      "durationMs": 8919,
+      "executedAt": "2026-11-24T10:38:42 EET",
+      "error": ""
+    },
+    {
+      "testId": "TC-INV-REVERT-API-006",
+      "ac": "AC-05",
+      "method": "concurrentRevertAppliesExactlyOnce",
+      "status": "PASS",
+      "durationMs": 8208,
+      "executedAt": "2026-11-24T10:32:13 EET",
+      "error": ""
+    },
+    {
+      "testId": "TC-INV-REVERT-API-004",
+      "ac": "AC-02",
+      "method": "rejectsPreviousAndMismatchedLocation",
+      "status": "PASS",
+      "durationMs": 11321,
+      "executedAt": "2026-11-24T10:32:40 EET",
+      "error": ""
+    },
+    {
+      "testId": "TC-INV-REVERT-API-003",
+      "ac": "AC-02",
+      "method": "rejectsUncountedStates",
+      "status": "PASS",
+      "durationMs": 4702,
+      "executedAt": "2026-11-24T10:33:11 EET",
+      "error": ""
+    },
+    {
+      "testId": "TC-INV-REVERT-API-003",
+      "ac": "AC-02",
+      "method": "rejectsUncountedStates",
+      "status": "PASS",
+      "durationMs": 5768,
+      "executedAt": "2026-11-24T10:33:35 EET",
+      "error": ""
+    },
+    {
+      "testId": "TC-INV-REVERT-API-003",
+      "ac": "AC-02",
+      "method": "rejectsUncountedStates",
+      "status": "PASS",
+      "durationMs": 4951,
+      "executedAt": "2026-11-24T10:34:01 EET",
+      "error": ""
+    },
+    {
+      "testId": "TC-INV-REVERT-API-003",
+      "ac": "AC-02",
+      "method": "rejectsUncountedStates",
+      "status": "PASS",
+      "durationMs": 5834,
+      "executedAt": "2026-11-24T10:34:23 EET",
+      "error": ""
+    },
+    {
+      "testId": "TC-INV-REVERT-API-005",
+      "ac": "AC-04",
+      "method": "requiresAdjustOnExactLocation",
+      "status": "PASS",
+      "durationMs": 24510,
+      "executedAt": "2026-11-24T10:34:45 EET",
+      "error": ""
+    },
+    {
+      "testId": "TC-INV-REVERT-API-001",
+      "ac": "AC-01",
+      "method": "restoresStockBatchesAndOnlyItsHistory",
+      "status": "PASS",
+      "durationMs": 7193,
+      "executedAt": "2026-11-24T10:35:30 EET",
+      "error": ""
+    },
+    {
+      "testId": "TC-INV-REVERT-API-002",
+      "ac": "AC-03",
+      "method": "sameRequestCanBeCountedAndRevertedAgain",
+      "status": "PASS",
+      "durationMs": 19834,
+      "executedAt": "2026-11-24T10:35:55 EET",
+      "error": ""
+    },
+    {
+      "testId": "TC-INV-REVERT-API-008",
+      "ac": "AC-05",
+      "method": "concurrentIssueAndRevertPreserveBothDeltas",
+      "status": "PASS",
+      "durationMs": 10794,
+      "executedAt": "2026-11-24T10:47:05 EET",
+      "error": ""
+    },
+    {
+      "testId": "TC-INV-REVERT-API-007",
+      "ac": "AC-05",
+      "method": "usedSurplusRejectsEntireRollback",
+      "status": "PASS",
+      "durationMs": 11573,
+      "executedAt": "2026-11-24T10:47:36 EET",
+      "error": ""
+    }
+  ]
+}

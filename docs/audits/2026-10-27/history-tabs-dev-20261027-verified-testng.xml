@@ -1,0 +1,221 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testng-results ignored="0" total="8" passed="8" failed="0" skipped="0">
+  <reporter-output>
+  </reporter-output>
+  <suite started-at="2026-10-27T12:16:42 EET" name="Operation History Tabs" finished-at="2026-10-27T12:18:45 EET" duration-ms="123061">
+    <groups>
+    </groups>
+    <test started-at="2026-10-27T12:16:42 EET" name="Resource and equipment history tabs" finished-at="2026-10-27T12:18:45 EET" duration-ms="123061">
+      <class name="com.erp.tests.ui.OperationHistoryTabsUiTest">
+        <test-method is-config="true" signature="globalSetup()[pri:0, instance:com.erp.tests.ui.OperationHistoryTabsUiTest@45e617c4]" started-at="2026-10-27T12:16:35 EET" name="globalSetup" finished-at="2026-10-27T12:16:42 EET" duration-ms="6298" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- globalSetup -->
+        <test-method is-config="true" signature="baseTestClassSetup()[pri:0, instance:com.erp.tests.ui.OperationHistoryTabsUiTest@45e617c4]" started-at="2026-10-27T12:16:42 EET" name="baseTestClassSetup" finished-at="2026-10-27T12:16:42 EET" duration-ms="62" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- baseTestClassSetup -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.OperationHistoryTabsUiTest@45e617c4]" started-at="2026-10-27T12:16:42 EET" name="testSetup" finished-at="2026-10-27T12:16:42 EET" duration-ms="274" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method is-config="true" signature="prepareTabsSession()[pri:0, instance:com.erp.tests.ui.OperationHistoryTabsUiTest@45e617c4]" started-at="2026-10-27T12:16:42 EET" name="prepareTabsSession" finished-at="2026-10-27T12:16:49 EET" duration-ms="6255" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- prepareTabsSession -->
+        <test-method signature="emptyLocationHasIndependentEmptyPanels()[pri:0, instance:com.erp.tests.ui.OperationHistoryTabsUiTest@45e617c4]" started-at="2026-10-27T12:16:49 EET" name="emptyLocationHasIndependentEmptyPanels" finished-at="2026-10-27T12:16:57 EET" duration-ms="8508" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- emptyLocationHasIndependentEmptyPanels -->
+        <test-method is-config="true" signature="cleanupTabsData()[pri:0, instance:com.erp.tests.ui.OperationHistoryTabsUiTest@45e617c4]" started-at="2026-10-27T12:16:57 EET" name="cleanupTabsData" finished-at="2026-10-27T12:16:59 EET" duration-ms="2274" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupTabsData -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.OperationHistoryTabsUiTest@45e617c4]" started-at="2026-10-27T12:16:59 EET" name="uiTestTeardown" finished-at="2026-10-27T12:16:59 EET" duration-ms="8" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.OperationHistoryTabsUiTest@45e617c4]" started-at="2026-10-27T12:16:59 EET" name="testTeardown" finished-at="2026-10-27T12:16:59 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.OperationHistoryTabsUiTest@45e617c4]" started-at="2026-10-27T12:16:59 EET" name="testSetup" finished-at="2026-10-27T12:17:00 EET" duration-ms="165" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method is-config="true" signature="prepareTabsSession()[pri:0, instance:com.erp.tests.ui.OperationHistoryTabsUiTest@45e617c4]" started-at="2026-10-27T12:17:00 EET" name="prepareTabsSession" finished-at="2026-10-27T12:17:00 EET" duration-ms="19" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- prepareTabsSession -->
+        <test-method signature="equipmentTabContainsOnlyEquipmentHistory()[pri:0, instance:com.erp.tests.ui.OperationHistoryTabsUiTest@45e617c4]" started-at="2026-10-27T12:17:00 EET" name="equipmentTabContainsOnlyEquipmentHistory" finished-at="2026-10-27T12:17:10 EET" duration-ms="10374" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- equipmentTabContainsOnlyEquipmentHistory -->
+        <test-method is-config="true" signature="cleanupTabsData()[pri:0, instance:com.erp.tests.ui.OperationHistoryTabsUiTest@45e617c4]" started-at="2026-10-27T12:17:10 EET" name="cleanupTabsData" finished-at="2026-10-27T12:17:22 EET" duration-ms="12118" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupTabsData -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.OperationHistoryTabsUiTest@45e617c4]" started-at="2026-10-27T12:17:22 EET" name="uiTestTeardown" finished-at="2026-10-27T12:17:22 EET" duration-ms="7" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.OperationHistoryTabsUiTest@45e617c4]" started-at="2026-10-27T12:17:22 EET" name="testTeardown" finished-at="2026-10-27T12:17:22 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.OperationHistoryTabsUiTest@45e617c4]" started-at="2026-10-27T12:17:22 EET" name="testSetup" finished-at="2026-10-27T12:17:22 EET" duration-ms="145" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method is-config="true" signature="prepareTabsSession()[pri:0, instance:com.erp.tests.ui.OperationHistoryTabsUiTest@45e617c4]" started-at="2026-10-27T12:17:22 EET" name="prepareTabsSession" finished-at="2026-10-27T12:17:23 EET" duration-ms="629" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- prepareTabsSession -->
+        <test-method signature="keyboardNavigationSelectsAssociatedPanel()[pri:0, instance:com.erp.tests.ui.OperationHistoryTabsUiTest@45e617c4]" started-at="2026-10-27T12:17:23 EET" name="keyboardNavigationSelectsAssociatedPanel" finished-at="2026-10-27T12:17:25 EET" duration-ms="1930" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- keyboardNavigationSelectsAssociatedPanel -->
+        <test-method is-config="true" signature="cleanupTabsData()[pri:0, instance:com.erp.tests.ui.OperationHistoryTabsUiTest@45e617c4]" started-at="2026-10-27T12:17:25 EET" name="cleanupTabsData" finished-at="2026-10-27T12:17:25 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupTabsData -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.OperationHistoryTabsUiTest@45e617c4]" started-at="2026-10-27T12:17:25 EET" name="uiTestTeardown" finished-at="2026-10-27T12:17:25 EET" duration-ms="8" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.OperationHistoryTabsUiTest@45e617c4]" started-at="2026-10-27T12:17:25 EET" name="testTeardown" finished-at="2026-10-27T12:17:25 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.OperationHistoryTabsUiTest@45e617c4]" started-at="2026-10-27T12:17:25 EET" name="testSetup" finished-at="2026-10-27T12:17:26 EET" duration-ms="181" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method is-config="true" signature="prepareTabsSession()[pri:0, instance:com.erp.tests.ui.OperationHistoryTabsUiTest@45e617c4]" started-at="2026-10-27T12:17:26 EET" name="prepareTabsSession" finished-at="2026-10-27T12:17:26 EET" duration-ms="600" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- prepareTabsSession -->
+        <test-method signature="periodSurvivesTabRoundTrip()[pri:0, instance:com.erp.tests.ui.OperationHistoryTabsUiTest@45e617c4]" started-at="2026-10-27T12:17:26 EET" name="periodSurvivesTabRoundTrip" finished-at="2026-10-27T12:17:37 EET" duration-ms="10481" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- periodSurvivesTabRoundTrip -->
+        <test-method is-config="true" signature="cleanupTabsData()[pri:0, instance:com.erp.tests.ui.OperationHistoryTabsUiTest@45e617c4]" started-at="2026-10-27T12:17:37 EET" name="cleanupTabsData" finished-at="2026-10-27T12:17:49 EET" duration-ms="12055" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupTabsData -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.OperationHistoryTabsUiTest@45e617c4]" started-at="2026-10-27T12:17:49 EET" name="uiTestTeardown" finished-at="2026-10-27T12:17:49 EET" duration-ms="7" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.OperationHistoryTabsUiTest@45e617c4]" started-at="2026-10-27T12:17:49 EET" name="testTeardown" finished-at="2026-10-27T12:17:49 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.OperationHistoryTabsUiTest@45e617c4]" started-at="2026-10-27T12:17:49 EET" name="testSetup" finished-at="2026-10-27T12:17:49 EET" duration-ms="152" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method is-config="true" signature="prepareTabsSession()[pri:0, instance:com.erp.tests.ui.OperationHistoryTabsUiTest@45e617c4]" started-at="2026-10-27T12:17:49 EET" name="prepareTabsSession" finished-at="2026-10-27T12:17:50 EET" duration-ms="602" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- prepareTabsSession -->
+        <test-method signature="repeatedSwitchPreservesBothTables()[pri:0, instance:com.erp.tests.ui.OperationHistoryTabsUiTest@45e617c4]" started-at="2026-10-27T12:17:50 EET" name="repeatedSwitchPreservesBothTables" finished-at="2026-10-27T12:17:59 EET" duration-ms="9370" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- repeatedSwitchPreservesBothTables -->
+        <test-method is-config="true" signature="cleanupTabsData()[pri:0, instance:com.erp.tests.ui.OperationHistoryTabsUiTest@45e617c4]" started-at="2026-10-27T12:17:59 EET" name="cleanupTabsData" finished-at="2026-10-27T12:18:10 EET" duration-ms="11139" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupTabsData -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.OperationHistoryTabsUiTest@45e617c4]" started-at="2026-10-27T12:18:10 EET" name="uiTestTeardown" finished-at="2026-10-27T12:18:10 EET" duration-ms="6" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.OperationHistoryTabsUiTest@45e617c4]" started-at="2026-10-27T12:18:10 EET" name="testTeardown" finished-at="2026-10-27T12:18:10 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.OperationHistoryTabsUiTest@45e617c4]" started-at="2026-10-27T12:18:10 EET" name="testSetup" finished-at="2026-10-27T12:18:10 EET" duration-ms="166" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method is-config="true" signature="prepareTabsSession()[pri:0, instance:com.erp.tests.ui.OperationHistoryTabsUiTest@45e617c4]" started-at="2026-10-27T12:18:10 EET" name="prepareTabsSession" finished-at="2026-10-27T12:18:11 EET" duration-ms="432" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- prepareTabsSession -->
+        <test-method signature="resourceSearchSurvivesTabRoundTrip()[pri:0, instance:com.erp.tests.ui.OperationHistoryTabsUiTest@45e617c4]" started-at="2026-10-27T12:18:11 EET" name="resourceSearchSurvivesTabRoundTrip" finished-at="2026-10-27T12:18:19 EET" duration-ms="7829" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- resourceSearchSurvivesTabRoundTrip -->
+        <test-method is-config="true" signature="cleanupTabsData()[pri:0, instance:com.erp.tests.ui.OperationHistoryTabsUiTest@45e617c4]" started-at="2026-10-27T12:18:19 EET" name="cleanupTabsData" finished-at="2026-10-27T12:18:27 EET" duration-ms="7979" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupTabsData -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.OperationHistoryTabsUiTest@45e617c4]" started-at="2026-10-27T12:18:27 EET" name="uiTestTeardown" finished-at="2026-10-27T12:18:27 EET" duration-ms="6" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.OperationHistoryTabsUiTest@45e617c4]" started-at="2026-10-27T12:18:27 EET" name="testTeardown" finished-at="2026-10-27T12:18:27 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.OperationHistoryTabsUiTest@45e617c4]" started-at="2026-10-27T12:18:27 EET" name="testSetup" finished-at="2026-10-27T12:18:27 EET" duration-ms="140" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method is-config="true" signature="prepareTabsSession()[pri:0, instance:com.erp.tests.ui.OperationHistoryTabsUiTest@45e617c4]" started-at="2026-10-27T12:18:27 EET" name="prepareTabsSession" finished-at="2026-10-27T12:18:27 EET" duration-ms="417" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- prepareTabsSession -->
+        <test-method signature="resourcesSelectedByDefault()[pri:0, instance:com.erp.tests.ui.OperationHistoryTabsUiTest@45e617c4]" started-at="2026-10-27T12:18:27 EET" name="resourcesSelectedByDefault" finished-at="2026-10-27T12:18:29 EET" duration-ms="1408" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- resourcesSelectedByDefault -->
+        <test-method is-config="true" signature="cleanupTabsData()[pri:0, instance:com.erp.tests.ui.OperationHistoryTabsUiTest@45e617c4]" started-at="2026-10-27T12:18:29 EET" name="cleanupTabsData" finished-at="2026-10-27T12:18:29 EET" duration-ms="3" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupTabsData -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.OperationHistoryTabsUiTest@45e617c4]" started-at="2026-10-27T12:18:29 EET" name="uiTestTeardown" finished-at="2026-10-27T12:18:29 EET" duration-ms="8" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.OperationHistoryTabsUiTest@45e617c4]" started-at="2026-10-27T12:18:29 EET" name="testTeardown" finished-at="2026-10-27T12:18:29 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.OperationHistoryTabsUiTest@45e617c4]" started-at="2026-10-27T12:18:29 EET" name="testSetup" finished-at="2026-10-27T12:18:29 EET" duration-ms="130" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method is-config="true" signature="prepareTabsSession()[pri:0, instance:com.erp.tests.ui.OperationHistoryTabsUiTest@45e617c4]" started-at="2026-10-27T12:18:29 EET" name="prepareTabsSession" finished-at="2026-10-27T12:18:30 EET" duration-ms="461" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- prepareTabsSession -->
+        <test-method signature="resourcesTabContainsOnlyResourceHistory()[pri:0, instance:com.erp.tests.ui.OperationHistoryTabsUiTest@45e617c4]" started-at="2026-10-27T12:18:30 EET" name="resourcesTabContainsOnlyResourceHistory" finished-at="2026-10-27T12:18:36 EET" duration-ms="6640" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- resourcesTabContainsOnlyResourceHistory -->
+        <test-method is-config="true" signature="cleanupTabsData()[pri:0, instance:com.erp.tests.ui.OperationHistoryTabsUiTest@45e617c4]" started-at="2026-10-27T12:18:37 EET" name="cleanupTabsData" finished-at="2026-10-27T12:18:45 EET" duration-ms="8050" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupTabsData -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.OperationHistoryTabsUiTest@45e617c4]" started-at="2026-10-27T12:18:45 EET" name="uiTestTeardown" finished-at="2026-10-27T12:18:45 EET" duration-ms="9" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.OperationHistoryTabsUiTest@45e617c4]" started-at="2026-10-27T12:18:45 EET" name="testTeardown" finished-at="2026-10-27T12:18:45 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="classTeardown()[pri:0, instance:com.erp.tests.ui.OperationHistoryTabsUiTest@45e617c4]" started-at="2026-10-27T12:18:45 EET" name="classTeardown" finished-at="2026-10-27T12:18:45 EET" duration-ms="36" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- classTeardown -->
+        <test-method is-config="true" signature="globalTeardown()[pri:0, instance:com.erp.tests.ui.OperationHistoryTabsUiTest@45e617c4]" started-at="2026-10-27T12:18:45 EET" name="globalTeardown" finished-at="2026-10-27T12:18:45 EET" duration-ms="302" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- globalTeardown -->
+      </class> <!-- com.erp.tests.ui.OperationHistoryTabsUiTest -->
+    </test> <!-- Resource and equipment history tabs -->
+  </suite> <!-- Operation History Tabs -->
+</testng-results>

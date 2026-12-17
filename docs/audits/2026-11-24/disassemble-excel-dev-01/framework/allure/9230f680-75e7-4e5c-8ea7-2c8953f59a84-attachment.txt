@@ -1,0 +1,24 @@
+Request method:	POST
+Request URI:	http://127.0.0.1:50232/slow
+Proxy:			<none>
+Request params:	<none>
+Query params:	<none>
+Form params:	<none>
+Path params:	<none>
+Headers:		Accept=*/*
+				Content-Type=multipart/form-data
+Cookies: <redacted>
+Multiparts:		------------
+				Content-Disposition: form-data; name = request; filename = file
+				Content-Type: application/json
+
+				{
+    "value": "payload-kept",
+    "password": "<redacted>"
+}
+				------------
+				Content-Disposition: form-data; name = file; filename = sample.pdf
+				Content-Type: application/pdf
+
+				[37, 80, 68, 70, 45, 112, 97, 121, 108, 111, 97, 100, 45, 107, 101, 112, 116]
+Body:			<none>

@@ -1,0 +1,16 @@
+HTTP/1.1 200 OK
+Cache-Control=no-cache, no-store, max-age=0, must-revalidate
+Content-Length=1514
+Content-Type=application/json
+Date=Mon, 23 Nov 2026 15:25:36 GMT
+Expires=0
+Pragma=no-cache
+Strict-Transport-Security=max-age=31536000 ; includeSubDomains
+Vary=Origin
+Vary=Access-Control-Request-Method
+Vary=Access-Control-Request-Headers
+X-Content-Type-Options=nosniff
+X-Frame-Options=DENY
+X-Xss-Protection=0
+
+{"id":27765,"version":0,"type":"RESOURCE","state":"AUTO_FINISHED","description":"erp-auto-test: seed stock via relocation receive","invoiceNumber":"erp-auto-test-seed","items":[{"resource":{"active":true,"assetCategory":"REGULAR","category":null,"id":7139,"imagePath":null,"name":null,"nonSeries":false,"notes":null,"properties":null,"resourceFaitaAlias":null,"unit":null,"updatedAt":null},"amount":30.0,"batches":[{"id":51918,"amount":30.0,"batchUuid":"5f614e88-896d-4c8d-842a-91bfb272c4b7","batchNumber":"seed-7139","isProduced":false,"paidAmount":null,"accResourceId":null}]}],"equipmentItems":[],"sender":{"id":2360,"name":" ПП \"Українська підшипникова компанія\"","kind":"LOCATION","features":["RELOCATIONS"],"parentId":null},"recipient":{"id":7265,"name":"order-merge-603ba23f-9310-4632-aac5-b4132f1b6b39-gathering-H--loc_1795447534321_T1","kind":"LOCATION","features":["ORDERS","ORDER_HUB","RELOCATIONS","EQUIPMENT"],"parentId":7264},"orderId":null,"parcelId":null,"relocationTaskId":null,"relocationTaskOrderId":null,"locationRequestId":null,"locationRequestShort":null,"date":"2026-11-23","receivedAt":"2026-11-23T15:25:36.120298441Z","canGenerateInvoice":false,"hasExternalInvoicePhoto":false,"isPaidByCash":null,"paidAmount":null,"sendingPersonName":null,"sendingPersonRank":null,"receivingPersonName":null,"receivingPersonRank":null,"sendName":null,"receiveName":null,"files":[],"createdAt":"2026-11-23T15:25:36.120449771Z","updatedAt":"2026-11-23T15:25:36.120449771Z"}

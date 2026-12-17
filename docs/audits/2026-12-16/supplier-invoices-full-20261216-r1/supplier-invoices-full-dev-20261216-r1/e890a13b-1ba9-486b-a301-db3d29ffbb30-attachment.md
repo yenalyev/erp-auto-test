@@ -1,0 +1,5 @@
+# SUPPLIER_RECEIPT_DOCUMENTS
+
+```
+{"relocationId":33287,"supplier":{"id":17322,"name":"invoice-import-control-loc_1797417670225_T3"},"recipient":{"id":17321,"name":"invoice-import-recipient-loc_1797417669902_T3"},"date":"2026-12-16","invoiceNumber":"INV-REL-1c8f3b30-fd83-4f23-b090-725ab14c9153","summary":{"status":"OPTIONAL","docsRequired":false,"covered":0,"received":4.00000,"links":[]},"lines":[{"kind":"RESOURCE","batchId":"35f3d250-61ec-4b1c-ab1d-ecf00e113df6","batchName":"IP3c6c2dcce59c-c75da4e9-7241-476f-901e-f11d2856309c","equipmentId":null,"inventoryNumber":null,"resourceId":18417,"equipmentModelId":null,"itemName":"IP3c6c2dcce59c Alpha","unit":"шт","received":4.00000,"covered":0,"links":[],"serialNumber":null,"accResourceId":null,"kit":null}],"openInvoices":[{"invoiceId":220,"number":"IP3c6c2dcce59c-unknown","documentDate":"2026-12-16","lines":[{"lineId":261,"kind":"RESOURCE","resourceId":18417,"equipmentModelId":null,"itemName":"IP3c6c2dcce59c Alpha","declared":4.00000,"matched":0}]}]}
+```

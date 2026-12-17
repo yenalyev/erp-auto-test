@@ -1,0 +1,5 @@
+# Equipment receipt
+
+```
+{"equipments":[{"id":3379,"name":"IPa057cfce4d5d модель","modelId":1659,"modelName":"IPa057cfce4d5d модель","kind":"UNIT","inventoryNumber":"EQ-2026-1811","serialNumber":"IPa057cfce4d5d-A","imagePath":null,"category":{"id":435,"name":"IPa057cfce4d5d category"},"status":"AVAILABLE","provider":"FUND","storage":{"id":15614,"name":"invoice-import-recipient-loc_1796718550720_T1"},"service":null,"currentAssignee":null,"nonSeries":false,"kitId":null,"kit":null,"hasKitDebt":false,"kitDebtId":null,"parameters":{},"description":"","assignments":[]},{"id":3380,"name":"IPa057cfce4d5d модель","modelId":1659,"modelName":"IPa057cfce4d5d модель","kind":"UNIT","inventoryNumber":"EQ-2026-1812","serialNumber":"IPa057cfce4d5d-B","imagePath":null,"category":{"id":435,"name":"IPa057cfce4d5d category"},"status":"AVAILABLE","provider":"FUND","storage":{"id":15614,"name":"invoice-import-recipient-loc_1796718550720_T1"},"service":null,"currentAssignee":null,"nonSeries":false,"kitId":null,"kit":null,"hasKitDebt":false,"kitDebtId":null,"parameters":{},"description":"","assignments":[]}],"kits":[],"supplierInvoiceId":null}
+```

@@ -1,0 +1,126 @@
+{
+  "import": {
+    "runId": 144,
+    "matched": 9,
+    "created": 9,
+    "updated": 0,
+    "skippedManual": 0,
+    "skippedOutOfScope": 0,
+    "unmatched": [],
+    "outOfScope": []
+  },
+  "readback": {
+    "id": 144,
+    "name": "AUTO Інвентаризація — Excel / dev / 21.10.2026",
+    "status": "COMPLETED",
+    "environment": "dev",
+    "version": null,
+    "assignee": "autotest",
+    "testPlanId": 39,
+    "testPlanName": "AUTO TP REQ-WMS-007-EXCEL",
+    "startedAt": "2026-10-21T06:44:38.782742",
+    "completedAt": "2026-10-21T06:44:39.136774",
+    "createdAt": "2026-10-21T06:44:38.782867",
+    "items": [
+      {
+        "id": 18969,
+        "testId": "TC-INV-XLSX-API-001",
+        "title": "Точний склад книги для двох локацій",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-INV-XLSX-API-001",
+        "executedAt": "2026-10-21T09:40:42"
+      },
+      {
+        "id": 18970,
+        "testId": "TC-INV-XLSX-API-002",
+        "title": "Ієрархія та явна локація",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-INV-XLSX-API-002",
+        "executedAt": "2026-10-21T09:41:10"
+      },
+      {
+        "id": 18971,
+        "testId": "TC-INV-XLSX-API-003",
+        "title": "Фільтри й перетин",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-INV-XLSX-API-003",
+        "executedAt": "2026-10-21T09:40:46"
+      },
+      {
+        "id": 18972,
+        "testId": "TC-INV-XLSX-API-004",
+        "title": "Нульові залишки",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-INV-XLSX-API-004",
+        "executedAt": "2026-10-21T09:41:14"
+      },
+      {
+        "id": 18973,
+        "testId": "TC-INV-XLSX-API-005",
+        "title": "Порожній результат і скидання",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-INV-XLSX-API-005",
+        "executedAt": "2026-10-21T09:40:34"
+      },
+      {
+        "id": 18974,
+        "testId": "TC-INV-XLSX-API-006",
+        "title": "Чужа локація",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-INV-XLSX-API-006",
+        "executedAt": "2026-10-21T09:40:54"
+      },
+      {
+        "id": 18975,
+        "testId": "TC-INV-XLSX-UI-001",
+        "title": "Пошук, зміна та очищення",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-INV-XLSX-UI-001",
+        "executedAt": "2026-10-21T09:43:04"
+      },
+      {
+        "id": 18976,
+        "testId": "TC-INV-XLSX-UI-002",
+        "title": "Порожній пошук та перемикач нулів",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-INV-XLSX-UI-002",
+        "executedAt": "2026-10-21T09:42:51"
+      },
+      {
+        "id": 18977,
+        "testId": "TC-WMS-007-026",
+        "title": "Дробові кількості та ненульова бронь",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-WMS-007-026",
+        "executedAt": "2026-10-21T09:40:58"
+      }
+    ]
+  }
+}

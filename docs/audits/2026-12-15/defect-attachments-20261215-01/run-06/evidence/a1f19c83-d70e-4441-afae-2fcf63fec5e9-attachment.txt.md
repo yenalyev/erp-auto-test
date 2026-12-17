@@ -1,0 +1,3 @@
+LegacyAttachment[id=275, storageId=154, resourceName=Філамент для 3Д друку (PETG), filename=275.jpeg, createdAt=2026-10-10 09:10:05.540794+03, updatedAt=2026-10-10 09:10:05.556656+03, migrationInstalledOn=2026-12-10 09:54:42.408743]
+legacy={"path":"defects","filename":"275.jpeg","extension":".jpeg","contentType":"image/jpeg"}
+attachments=[{"path":"defects","filename":"275.jpeg","extension":".jpeg","contentType":"image/jpeg"}]

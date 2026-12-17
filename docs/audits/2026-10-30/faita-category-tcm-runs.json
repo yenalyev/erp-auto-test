@@ -1,0 +1,274 @@
+[
+  {
+    "businessFeatureId": "REQ-FAITA-MAP-AMMO",
+    "projectId": 1,
+    "remoteRunId": "faita-category-dev-20261030-01-ammo",
+    "runName": "faita-category-dev-20261030-01 / REQ-FAITA-MAP-AMMO",
+    "suite": "faita-mapping-categories",
+    "environment": "dev",
+    "buildName": "dev deployed 2026-10-30",
+    "results": [
+      {
+        "testCaseId": "TC-FMAP-UI-020",
+        "status": "FAIL",
+        "durationMs": 42465,
+        "executedAt": "2026-10-30T13:54:55",
+        "errorMessage": "Error {\n  message='Timeout 30000ms exceeded.\n  name='TimeoutError\n  stack='TimeoutError: Timeout 30000ms exceeded.\n    at ProgressController.run (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-6575428166681813534\\package\\lib\\server\\progress.js:75:26)\n    at Frame.click (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-6575428166681813534\\package\\lib\\server\\frames.js:1021:23)\n    at FrameDispatcher.click (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-6575428166681813534\\package\\lib\\server\\dispatchers\\frameDispatcher.js:159:30)\n    at FrameDispatcher._handleCommand (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-6575428166681813534\\package\\lib\\server\\dispatchers\\dispatcher.js:94:40)\n    at DispatcherConnection.dispatch (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-6575428166681813534\\package\\lib\\server\\dispatchers\\dispatcher.js:361:39)\n}\nCall log:\n-   - waiting for getByRole(AriaRole.OPTION, new Page.GetByRoleOptions().setName(\"Ініціатори\").setExact(true))\n-     - locator resolved to <div role=\"option\" data-highlighted=\"\" id=\"base-ui-_r_24_-0\" aria-selected=\"false\" data-slot=\"combobox-item\" data-testid=\"category-multi-select-item-26\" class=\"data-highlighted:bg-accent data-highlighted:text-accent-foreground not-data-[variant=destructive]:data-highlighted:**:text-accent-foreground gap-2 rounded-md py-1 pr-8 pl-1.5 text-sm [&_svg:not([class*='size-'])]:size-4 relative flex w-full cursor-default items-center outline-hidden select-none data-[disabled]:pointer-events-none data-[disab…>…</div>\n-   - attempting click action\n-     2 × waiting for element to be visible, enabled and stable\n-       - element is not stable\n-     - retrying click action\n-     - waiting 20ms\n-     - waiting for element to be visible, enabled and stable\n-     - element is visible, enabled and stable\n-     - scrolling into view if needed\n-     - done scrolling\n-     - <label data-slot=\"label\" class=\"text-sm leading-none font-medium flex items-center select-none group-data-[disabled=true]:opacity-50 peer-disabled:opacity-50 group-data-[disabled=true]:pointer-events-none peer-disabled:cursor-not-allowed\">Ресурс </label> from <div role=\"dialog\" tabindex=\"-1\" id=\"radix-_r_1d_\" data-state=\"open\" aria-labelledby=\"radix-_r_1e_\" aria-describedby=\"radix-_r_1f_\" class=\"fixed left-[50%] top-[50%] z-50 grid w-full max-w-lg translate-x-[-50%] translate-y-[-50%] gap-4 border bg-background p-6 shadow-lg duration-200 data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 data-[state=closed]:slide-out-to-left-…>…</div> subtree intercepts pointer events\n-   - retrying click action\n-     - waiting 100ms\n-     - waiting for element to be visible, enabled and stable\n-     - element is visible, enabled and stable\n-     - scrolling into view if needed\n-     - done scrolling\n-     - <div data-state=\"open\" aria-hidden=\"true\" data-base-ui-inert=\"\" data-aria-hidden=\"true\" class=\"fixed inset-0 z-50 bg-black/80 data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0\"></div> intercepts pointer events\n-   - retrying click action\n-     - waiting 100ms\n-     28 × waiting for element to be visible, enabled and stable\n-        - element is visible, enabled and stable\n-        - scrolling into view if needed\n-        - done scrolling\n-        - <label data-slot=\"label\" class=\"text-sm leading-none font-medium flex items-center select-none group-data-[disabled=true]:opacity-50 peer-disabled:opacity-50 group-data-[disabled=true]:pointer-events-none peer-disabled:cursor-not-allowed\">Ресурс </label> from <div role=\"dialog\" tabindex=\"-1\" id=\"radix-_r_1d_\" data-state=\"open\" aria-labelledby=\"radix-_r_1e_\" aria-describedby=\"radix-_r_1f_\" class=\"fixed left-[50%] top-[50%] z-50 grid w-full max-w-lg translate-x-[-50%] translate-y-[-50%] gap-4 border bg-background p-6 shadow-lg duration-200 data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 data-[state=closed]:slide-out-to-left-…>…</div> subtree intercepts pointer events\n-      - retrying click action\n-        - waiting 500ms\n-        - waiting for element to be visible, enabled and stable\n-        - element is visible, enabled and stable\n-        - scrolling into view if needed\n-        - done scrolling\n-        - <div data-state=\"open\" aria-hidden=\"true\" data-base-ui-inert=\"\" data-aria-hidden=\"true\" class=\"fixed inset-0 z-50 bg-black/80 data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0\"></div> intercepts pointer events\n-      - retrying click action\n-        - waiting 500ms\n-     - waiting for element to be visible, enabled and stable\n-     - element is visible, enabled and stable\n-     - scrolling into view if needed\n-     - done scrolling\n-     - <label data-slot=\"label\" class=\"text-sm leading-none font-medium flex items-center select-none group-data-[disabled=true]:opacity-50 peer-disabled:opacity-50 group-data-[disabled=true]:pointer-events-none peer-disabled:cursor-not-allowed\">Ресурс </label> from <div role=\"dialog\" tabindex=\"-1\" id=\"radix-_r_1d_\" data-state=\"open\" aria-labelledby=\"radix-_r_1e_\" aria-describedby=\"radix-_r_1f_\" class=\"fixed left-[50%] top-[50%] z-50 grid w-full max-w-lg translate-x-[-50%] translate-y-[-50%] gap-4 border bg-background p-6 shadow-lg duration-200 data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 data-[state=closed]:slide-out-to-left-…>…</div> subtree intercepts pointer events\n-   - retrying click action\n-     - waiting 500ms\n"
+      },
+      {
+        "testCaseId": "TC-FMAP-UI-022",
+        "status": "FAIL",
+        "durationMs": 38306,
+        "executedAt": "2026-10-30T13:55:39",
+        "errorMessage": "Error {\n  message='Timeout 30000ms exceeded.\n  name='TimeoutError\n  stack='TimeoutError: Timeout 30000ms exceeded.\n    at ProgressController.run (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-6575428166681813534\\package\\lib\\server\\progress.js:75:26)\n    at Frame.click (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-6575428166681813534\\package\\lib\\server\\frames.js:1021:23)\n    at FrameDispatcher.click (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-6575428166681813534\\package\\lib\\server\\dispatchers\\frameDispatcher.js:159:30)\n    at FrameDispatcher._handleCommand (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-6575428166681813534\\package\\lib\\server\\dispatchers\\dispatcher.js:94:40)\n    at DispatcherConnection.dispatch (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-6575428166681813534\\package\\lib\\server\\dispatchers\\dispatcher.js:361:39)\n}\nCall log:\n-   - waiting for getByRole(AriaRole.OPTION, new Page.GetByRoleOptions().setName(\"Ініціатори\").setExact(true))\n-     - locator resolved to <div role=\"option\" data-highlighted=\"\" id=\"base-ui-_r_1r_-0\" aria-selected=\"false\" data-slot=\"combobox-item\" data-testid=\"category-multi-select-item-26\" class=\"data-highlighted:bg-accent data-highlighted:text-accent-foreground not-data-[variant=destructive]:data-highlighted:**:text-accent-foreground gap-2 rounded-md py-1 pr-8 pl-1.5 text-sm [&_svg:not([class*='size-'])]:size-4 relative flex w-full cursor-default items-center outline-hidden select-none data-[disabled]:pointer-events-none data-[disab…>…</div>\n-   - attempting click action\n-     2 × waiting for element to be visible, enabled and stable\n-       - element is not stable\n-     - retrying click action\n-     - waiting 20ms\n-     - waiting for element to be visible, enabled and stable\n-     - element is visible, enabled and stable\n-     - scrolling into view if needed\n-     - done scrolling\n-     - <label data-slot=\"label\" class=\"text-sm leading-none font-medium flex items-center select-none group-data-[disabled=true]:opacity-50 peer-disabled:opacity-50 group-data-[disabled=true]:pointer-events-none peer-disabled:cursor-not-allowed\">Ресурс </label> from <div role=\"dialog\" tabindex=\"-1\" id=\"radix-_r_1d_\" data-state=\"open\" aria-labelledby=\"radix-_r_1e_\" aria-describedby=\"radix-_r_1f_\" class=\"fixed left-[50%] top-[50%] z-50 grid w-full max-w-lg translate-x-[-50%] translate-y-[-50%] gap-4 border bg-background p-6 shadow-lg duration-200 data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 data-[state=closed]:slide-out-to-left-…>…</div> subtree intercepts pointer events\n-   - retrying click action\n-     - waiting 100ms\n-     - waiting for element to be visible, enabled and stable\n-     - element is visible, enabled and stable\n-     - scrolling into view if needed\n-     - done scrolling\n-     - <div data-state=\"open\" aria-hidden=\"true\" data-base-ui-inert=\"\" data-aria-hidden=\"true\" class=\"fixed inset-0 z-50 bg-black/80 data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0\"></div> intercepts pointer events\n-   - retrying click action\n-     - waiting 100ms\n-     28 × waiting for element to be visible, enabled and stable\n-        - element is visible, enabled and stable\n-        - scrolling into view if needed\n-        - done scrolling\n-        - <label data-slot=\"label\" class=\"text-sm leading-none font-medium flex items-center select-none group-data-[disabled=true]:opacity-50 peer-disabled:opacity-50 group-data-[disabled=true]:pointer-events-none peer-disabled:cursor-not-allowed\">Ресурс </label> from <div role=\"dialog\" tabindex=\"-1\" id=\"radix-_r_1d_\" data-state=\"open\" aria-labelledby=\"radix-_r_1e_\" aria-describedby=\"radix-_r_1f_\" class=\"fixed left-[50%] top-[50%] z-50 grid w-full max-w-lg translate-x-[-50%] translate-y-[-50%] gap-4 border bg-background p-6 shadow-lg duration-200 data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 data-[state=closed]:slide-out-to-left-…>…</div> subtree intercepts pointer events\n-      - retrying click action\n-        - waiting 500ms\n-        - waiting for element to be visible, enabled and stable\n-        - element is visible, enabled and stable\n-        - scrolling into view if needed\n-        - done scrolling\n-        - <div data-state=\"open\" aria-hidden=\"true\" data-base-ui-inert=\"\" data-aria-hidden=\"true\" class=\"fixed inset-0 z-50 bg-black/80 data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0\"></div> intercepts pointer events\n-      - retrying click action\n-        - waiting 500ms\n"
+      }
+    ]
+  },
+  {
+    "businessFeatureId": "REQ-FAITA-MAP-INIT",
+    "projectId": 1,
+    "remoteRunId": "faita-category-dev-20261030-01-init",
+    "runName": "faita-category-dev-20261030-01 / REQ-FAITA-MAP-INIT",
+    "suite": "faita-mapping-categories",
+    "environment": "dev",
+    "buildName": "dev deployed 2026-10-30",
+    "results": [
+      {
+        "testCaseId": "TC-FMAP-UI-021",
+        "status": "FAIL",
+        "durationMs": 11579,
+        "executedAt": "2026-10-30T13:56:19",
+        "errorMessage": "Locator expected to have text: [Ініціатори]\nReceived: [Детонатори, Ініціатори]\n\nCall log:\n  - Locator.expect with timeout 5000ms\n  - waiting for getByRole(AriaRole.DIALOG).locator(\"label\").filter(new Locator.FilterOptions().setHasText(\"Категорія\")).locator(\"..\").locator(\"[data-slot='combobox-chip']\")\n    8 × locator resolved to 2 elements"
+      },
+      {
+        "testCaseId": "TC-FMAP-UI-023",
+        "status": "FAIL",
+        "durationMs": 9176,
+        "executedAt": "2026-10-30T13:56:31",
+        "errorMessage": "Locator expected to have text: [Ініціатори]\nReceived: [Детонатори, Ініціатори]\n\nCall log:\n  - Locator.expect with timeout 5000ms\n  - waiting for getByRole(AriaRole.DIALOG).locator(\"label\").filter(new Locator.FilterOptions().setHasText(\"Категорія\")).locator(\"..\").locator(\"[data-slot='combobox-chip']\")\n    9 × locator resolved to 2 elements"
+      }
+    ]
+  },
+  {
+    "businessFeatureId": "REQ-FAITA-MAP-AMMO",
+    "projectId": 1,
+    "remoteRunId": "faita-category-dev-20261030-02-ammo",
+    "runName": "faita-category-dev-20261030-02 / REQ-FAITA-MAP-AMMO",
+    "suite": "faita-mapping-categories",
+    "environment": "dev",
+    "buildName": "dev deployed 2026-10-30",
+    "results": [
+      {
+        "testCaseId": "TC-FMAP-UI-020",
+        "status": "FAIL",
+        "durationMs": 15103,
+        "executedAt": "2026-10-30T13:58:55",
+        "errorMessage": "Visible category cannot be selected by mouse; inspect pointer interception in Playwright call log"
+      },
+      {
+        "testCaseId": "TC-FMAP-UI-022",
+        "status": "FAIL",
+        "durationMs": 10864,
+        "executedAt": "2026-10-30T13:59:11",
+        "errorMessage": "Visible category cannot be selected by mouse; inspect pointer interception in Playwright call log"
+      },
+      {
+        "testCaseId": "TC-FMAP-UI-024",
+        "status": "FAIL",
+        "durationMs": 36335,
+        "executedAt": "2026-10-30T13:59:24",
+        "errorMessage": "Test helper error: Escape dismissed parent dialog; corrected and retested in execution 03. Error {\n  message='Timeout 30000ms exceeded.\n  name='TimeoutError\n  stack='TimeoutError: Timeout 30000ms exceeded.\n    at ProgressController.run (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-16007395184786120407\\package\\lib\\server\\progress.js:75:26)\n    at Frame.click (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-16007395184786120407\\package\\lib\\server\\frames.js:1021:23)\n    at FrameDispatcher.click (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-16007395184786120407\\package\\lib\\server\\dispatchers\\frameDispatcher.js:159:30)\n    at FrameDispatcher._handleCommand (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-16007395184786120407\\package\\lib\\server\\dispatchers\\dispatcher.js:94:40)\n    at DispatcherConnection.dispatch (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-16007395184786120407\\package\\lib\\server\\dispatchers\\dispatcher.js:361:39)\n}\nCall log:\n-   - waiting for getByRole(AriaRole.DIALOG).locator(\"button[role='combobox']\")\n-     - locator resolved to <button type=\"button\" role=\"combobox\" data-slot=\"button\" data-size=\"default\" data-state=\"closed\" aria-expanded=\"false\" data-variant=\"outline\" aria-haspopup=\"dialog\" aria-controls=\"radix-_r_27_\" class=\"cursor-pointer focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive dark:aria-invalid:border-destructive/50 rounded-[5px] border bg-clip-padding focus-visible:ring-[3px] aria-invalid:ring-[3px] [&_svg:n…>…</button>\n-   - attempting click action\n-     2 × waiting for element to be visible, enabled and stable\n-       - element is not stable\n-     - retrying click action\n-     - waiting 20ms\n-     - waiting for element to be visible, enabled and stable\n-     - element is not stable\n-   - retrying click action\n-     - waiting 100ms\n-     - waiting for element to be visible, enabled and stable\n-   - element was detached from the DOM, retrying\n"
+      }
+    ]
+  },
+  {
+    "businessFeatureId": "REQ-FAITA-MAP-INIT",
+    "projectId": 1,
+    "remoteRunId": "faita-category-dev-20261030-02-init",
+    "runName": "faita-category-dev-20261030-02 / REQ-FAITA-MAP-INIT",
+    "suite": "faita-mapping-categories",
+    "environment": "dev",
+    "buildName": "dev deployed 2026-10-30",
+    "results": [
+      {
+        "testCaseId": "TC-FMAP-UI-021",
+        "status": "FAIL",
+        "durationMs": 8561,
+        "executedAt": "2026-10-30T14:00:02",
+        "errorMessage": "Locator expected to have text: [Ініціатори]\nReceived: [Детонатори, Ініціатори]\n\nCall log:\n  - Locator.expect with timeout 5000ms\n  - waiting for getByRole(AriaRole.DIALOG).locator(\"label\").filter(new Locator.FilterOptions().setHasText(\"Категорія\")).locator(\"..\").locator(\"[data-slot='combobox-chip']\")\n    9 × locator resolved to 2 elements"
+      },
+      {
+        "testCaseId": "TC-FMAP-UI-023",
+        "status": "FAIL",
+        "durationMs": 8156,
+        "executedAt": "2026-10-30T14:00:10",
+        "errorMessage": "Locator expected to have text: [Ініціатори]\nReceived: [Детонатори, Ініціатори]\n\nCall log:\n  - Locator.expect with timeout 5000ms\n  - waiting for getByRole(AriaRole.DIALOG).locator(\"label\").filter(new Locator.FilterOptions().setHasText(\"Категорія\")).locator(\"..\").locator(\"[data-slot='combobox-chip']\")\n    9 × locator resolved to 2 elements"
+      },
+      {
+        "testCaseId": "TC-FMAP-UI-025",
+        "status": "FAIL",
+        "durationMs": 8575,
+        "executedAt": "2026-10-30T14:00:19",
+        "errorMessage": "Locator expected to have text: [Ініціатори]\nReceived: [Детонатори, Ініціатори]\n\nCall log:\n  - Locator.expect with timeout 5000ms\n  - waiting for getByRole(AriaRole.DIALOG).locator(\"label\").filter(new Locator.FilterOptions().setHasText(\"Категорія\")).locator(\"..\").locator(\"[data-slot='combobox-chip']\")\n    9 × locator resolved to 2 elements"
+      }
+    ]
+  },
+  {
+    "businessFeatureId": "REQ-FAITA-MAP",
+    "projectId": 1,
+    "remoteRunId": "faita-category-dev-20261030-02-map",
+    "runName": "faita-category-dev-20261030-02 / REQ-FAITA-MAP",
+    "suite": "faita-mapping-categories",
+    "environment": "dev",
+    "buildName": "dev deployed 2026-10-30",
+    "results": [
+      {
+        "testCaseId": "TC-FMAP-UI-001",
+        "status": "PASS",
+        "durationMs": 2511,
+        "executedAt": "2026-10-30T13:58:52",
+        "errorMessage": null
+      }
+    ]
+  },
+  {
+    "businessFeatureId": "REQ-FAITA-MAP-INIT",
+    "projectId": 1,
+    "remoteRunId": "faita-category-dev-20261030-03-init",
+    "runName": "faita-category-dev-20261030-03 / REQ-FAITA-MAP-INIT",
+    "suite": "faita-mapping-categories",
+    "environment": "dev",
+    "buildName": "dev deployed 2026-10-30",
+    "results": [
+      {
+        "testCaseId": "TC-FMAP-UI-015",
+        "status": "PASS",
+        "durationMs": 9699,
+        "executedAt": "2026-10-30T14:02:38",
+        "errorMessage": null
+      },
+      {
+        "testCaseId": "TC-FMAP-UI-025",
+        "status": "FAIL",
+        "durationMs": 22694,
+        "executedAt": "2026-10-30T14:03:12",
+        "errorMessage": "Successive multi-select search blocked; explicit open state/key events did not resolve missing accessible option. See DOM diagnostic execution 06. Locator expected to be visible\nCall log:\n  - Locator.expect with timeout 5000ms\n  - waiting for getByRole(AriaRole.OPTION, new Page.GetByRoleOptions().setName(\"Боєприпас\").setExact(true))"
+      }
+    ]
+  },
+  {
+    "businessFeatureId": "REQ-FAITA-MAP-AMMO",
+    "projectId": 1,
+    "remoteRunId": "faita-category-dev-20261030-03-ammo",
+    "runName": "faita-category-dev-20261030-03 / REQ-FAITA-MAP-AMMO",
+    "suite": "faita-mapping-categories",
+    "environment": "dev",
+    "buildName": "dev deployed 2026-10-30",
+    "results": [
+      {
+        "testCaseId": "TC-FMAP-UI-014",
+        "status": "PASS",
+        "durationMs": 13470,
+        "executedAt": "2026-10-30T14:02:22",
+        "errorMessage": null
+      },
+      {
+        "testCaseId": "TC-FMAP-UI-024",
+        "status": "FAIL",
+        "durationMs": 18826,
+        "executedAt": "2026-10-30T14:02:50",
+        "errorMessage": "Successive multi-select search blocked; explicit open state/key events did not resolve missing accessible option. See DOM diagnostic execution 06. Locator expected to be visible\nCall log:\n  - Locator.expect with timeout 5000ms\n  - waiting for getByRole(AriaRole.OPTION, new Page.GetByRoleOptions().setName(\"Ініціатори\").setExact(true))"
+      }
+    ]
+  },
+  {
+    "businessFeatureId": "REQ-FAITA-MAP-AMMO",
+    "projectId": 1,
+    "remoteRunId": "faita-category-dev-20261030-04-ammo",
+    "runName": "faita-category-dev-20261030-04 / REQ-FAITA-MAP-AMMO",
+    "suite": "faita-mapping-categories",
+    "environment": "dev",
+    "buildName": "dev deployed 2026-10-30",
+    "results": [
+      {
+        "testCaseId": "TC-FMAP-UI-024",
+        "status": "FAIL",
+        "durationMs": 19440,
+        "executedAt": "2026-10-30T14:04:39",
+        "errorMessage": "Successive multi-select search blocked; explicit open state/key events did not resolve missing accessible option. See DOM diagnostic execution 06. Locator expected to be visible\nCall log:\n  - Locator.expect with timeout 5000ms\n  - waiting for getByRole(AriaRole.OPTION, new Page.GetByRoleOptions().setName(\"Ініціатори\").setExact(true))"
+      }
+    ]
+  },
+  {
+    "businessFeatureId": "REQ-FAITA-MAP-INIT",
+    "projectId": 1,
+    "remoteRunId": "faita-category-dev-20261030-04-init",
+    "runName": "faita-category-dev-20261030-04 / REQ-FAITA-MAP-INIT",
+    "suite": "faita-mapping-categories",
+    "environment": "dev",
+    "buildName": "dev deployed 2026-10-30",
+    "results": [
+      {
+        "testCaseId": "TC-FMAP-UI-025",
+        "status": "FAIL",
+        "durationMs": 22330,
+        "executedAt": "2026-10-30T14:05:01",
+        "errorMessage": "Successive multi-select search blocked; explicit open state/key events did not resolve missing accessible option. See DOM diagnostic execution 06. Locator expected to be visible\nCall log:\n  - Locator.expect with timeout 5000ms\n  - waiting for getByRole(AriaRole.OPTION, new Page.GetByRoleOptions().setName(\"Боєприпас\").setExact(true))"
+      }
+    ]
+  },
+  {
+    "businessFeatureId": "REQ-FAITA-MAP-INIT",
+    "projectId": 1,
+    "remoteRunId": "faita-category-dev-20261030-05-init",
+    "runName": "faita-category-dev-20261030-05 / REQ-FAITA-MAP-INIT",
+    "suite": "faita-mapping-categories",
+    "environment": "dev",
+    "buildName": "dev deployed 2026-10-30",
+    "results": [
+      {
+        "testCaseId": "TC-FMAP-UI-025",
+        "status": "FAIL",
+        "durationMs": 15331,
+        "executedAt": "2026-10-30T14:07:07",
+        "errorMessage": "Successive multi-select search blocked; explicit open state/key events did not resolve missing accessible option. See DOM diagnostic execution 06. Locator expected to be visible\nCall log:\n  - Locator.expect with timeout 5000ms\n  - waiting for getByRole(AriaRole.OPTION, new Page.GetByRoleOptions().setName(\"Боєприпас\").setExact(true))"
+      }
+    ]
+  },
+  {
+    "businessFeatureId": "REQ-FAITA-MAP-AMMO",
+    "projectId": 1,
+    "remoteRunId": "faita-category-dev-20261030-05-ammo",
+    "runName": "faita-category-dev-20261030-05 / REQ-FAITA-MAP-AMMO",
+    "suite": "faita-mapping-categories",
+    "environment": "dev",
+    "buildName": "dev deployed 2026-10-30",
+    "results": [
+      {
+        "testCaseId": "TC-FMAP-UI-024",
+        "status": "FAIL",
+        "durationMs": 18997,
+        "executedAt": "2026-10-30T14:06:47",
+        "errorMessage": "Successive multi-select search blocked; explicit open state/key events did not resolve missing accessible option. See DOM diagnostic execution 06. Locator expected to be visible\nCall log:\n  - Locator.expect with timeout 5000ms\n  - waiting for getByRole(AriaRole.OPTION, new Page.GetByRoleOptions().setName(\"Ініціатори\").setExact(true))"
+      }
+    ]
+  },
+  {
+    "businessFeatureId": "REQ-FAITA-MAP-AMMO",
+    "projectId": 1,
+    "remoteRunId": "faita-category-dev-20261030-06-ammo",
+    "runName": "faita-category-dev-20261030-06 / REQ-FAITA-MAP-AMMO",
+    "suite": "faita-mapping-categories",
+    "environment": "dev",
+    "buildName": "dev deployed 2026-10-30",
+    "results": [
+      {
+        "testCaseId": "TC-FMAP-UI-024",
+        "status": "FAIL",
+        "durationMs": 26588,
+        "executedAt": "2026-10-30T14:09:24",
+        "errorMessage": "Locator expected to be visible\nCall log:\n  - Locator.expect with timeout 5000ms\n  - waiting for getByRole(AriaRole.OPTION, new Page.GetByRoleOptions().setName(\"Ініціатори\").setExact(true))"
+      }
+    ]
+  }
+]

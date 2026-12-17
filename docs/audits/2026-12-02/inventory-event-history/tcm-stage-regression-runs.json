@@ -1,0 +1,22 @@
+{
+  "endpoint": "http://localhost:18100",
+  "runs": {
+    "REQ-INV-REVERT": {
+      "id": 155,
+      "environment": "dev",
+      "statuses": {
+        "TC-INV-REVERT-API-001": "PASS",
+        "TC-INV-REVERT-API-002": "PASS",
+        "TC-INV-REVERT-API-003": "PASS",
+        "TC-INV-REVERT-API-004": "PASS",
+        "TC-INV-REVERT-API-005": "PASS",
+        "TC-INV-REVERT-API-006": "PASS",
+        "TC-INV-REVERT-API-007": "PASS",
+        "TC-INV-REVERT-API-008": "PASS",
+        "TC-INV-REVERT-UI-001": "PASS",
+        "TC-INV-REVERT-UI-002": "PASS",
+        "TC-INV-REVERT-UI-003": "PASS"
+      }
+    }
+  }
+}

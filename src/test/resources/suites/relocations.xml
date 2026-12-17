@@ -11,11 +11,13 @@
 
     <test name="Relocation API">
         <classes>
+            <class name="com.erp.tests.functional.relocation.InvoiceNameExportApiTest"/>
             <class name="com.erp.tests.functional.relocation.BattalionInternalRequestApiTest"/>
             <class name="com.erp.tests.ui.BattalionInternalRequestUiTest"/>
             <class name="com.erp.tests.ui.BattalionRelocationAccessUiTest"/>
             <class name="com.erp.tests.functional.relocation.RelocationTest"/>
             <class name="com.erp.tests.functional.relocation.RelocationReceivedDateTest"/>
+            <class name="com.erp.tests.functional.relocation.ReceiptDocumentsApiTest"/>
             <class name="com.erp.tests.functional.relocation.RelocationOperationHistoryCommentTest"/>
             <class name="com.erp.tests.functional.relocation.RelocationInTransitEditTest"/>
             <class name="com.erp.tests.functional.relocation.RelocationOneDayLimitTest"/>
@@ -35,6 +37,7 @@
             <class name="com.erp.tests.functional.relocation.RelocationPartialDeliveryIncidentTest"/>
             <class name="com.erp.tests.functional.relocation.ResourceBundleTest"/>
             <class name="com.erp.tests.functional.invoice.InvoiceGenerateApiTest"/>
+            <class name="com.erp.tests.functional.invoice.ManualInvoiceApiTest"/>
             <class name="com.erp.tests.functional.storage.FlyPointRelocationTest"/>
             <class name="com.erp.tests.functional.storage.FlyPointToFlyPointRelocationTest"/>
             <class name="com.erp.tests.functional.storage.CrewReturnTest"/>
@@ -49,6 +52,7 @@
             <class name="com.erp.tests.ui.RelocationExportColumnsUiTest"/>
             <class name="com.erp.tests.ui.RelocationResponsiveUiTest"/>
             <class name="com.erp.tests.ui.RelocationReceivedDateUiTest"/>
+            <class name="com.erp.tests.ui.ReceivedJournalAppearanceUiTest"/>
             <class name="com.erp.tests.ui.RelocationOperationHistoryCommentUiTest"/>
             <class name="com.erp.tests.ui.CrewReturnUITest"/>
             <class name="com.erp.tests.ui.FlyPointToFlyPointIssuanceUiTest"/>
@@ -63,6 +67,7 @@
             <class name="com.erp.tests.ui.FlyPointRelocationVisibilityUiTest"/>
             <class name="com.erp.tests.ui.RelocationJournalFilterSortUITest"/>
             <class name="com.erp.tests.ui.RelocationFiltersUiTest"/>
+            <class name="com.erp.tests.ui.RelocationRecordCountUiTest"/>
             <class name="com.erp.tests.ui.RelocationSidebarLocationUiTest"/>
             <class name="com.erp.tests.ui.RelocationEditReturnFiltersUiTest"/>
             <class name="com.erp.tests.ui.RelocationSupplierFiltersUiTest"/>

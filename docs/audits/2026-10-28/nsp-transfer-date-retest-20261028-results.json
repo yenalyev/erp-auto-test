@@ -1,0 +1,50 @@
+{
+  "runId": "nsp-transfer-date-retest-20261028",
+  "counts": {
+    "PASS": 1,
+    "FAIL": 0,
+    "SKIPPED": 0
+  },
+  "configurationFailures": [],
+  "results": [
+    {
+      "testCaseId": "TC-NSP-MOVE-API-008",
+      "status": "PASS",
+      "durationMs": 48640,
+      "executedAt": null,
+      "errorMessage": null
+    }
+  ],
+  "evidence": [
+    {
+      "test": "[TC-NSP-MOVE-API-008] twoDayBoundaryUsesStartAndAdminMayBackdate",
+      "name": "Stock snapshot",
+      "file": "nsp-transfer-date-retest-20261028-evidence\\bd3967b0-65ae-4b75-b627-fae380a3db03-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-MOVE-API-008] twoDayBoundaryUsesStartAndAdminMayBackdate",
+      "name": "Stock snapshot",
+      "file": "nsp-transfer-date-retest-20261028-evidence\\11a68f9e-fa5d-43e2-8dba-928f88a37128-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-MOVE-API-008] twoDayBoundaryUsesStartAndAdminMayBackdate",
+      "name": "Stock snapshot",
+      "file": "nsp-transfer-date-retest-20261028-evidence\\fb62be78-8aac-45d5-ac3a-1487e245ddbc-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-MOVE-API-008] twoDayBoundaryUsesStartAndAdminMayBackdate",
+      "name": "Stock snapshot",
+      "file": "nsp-transfer-date-retest-20261028-evidence\\2001746f-9a7a-4fbb-a92a-46d75b8e384a-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-MOVE-API-008] twoDayBoundaryUsesStartAndAdminMayBackdate",
+      "name": "Stock snapshot",
+      "file": "nsp-transfer-date-retest-20261028-evidence\\24c76432-6f92-44d9-beab-af72b82d6737-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-MOVE-API-008] twoDayBoundaryUsesStartAndAdminMayBackdate",
+      "name": "Stock snapshot",
+      "file": "nsp-transfer-date-retest-20261028-evidence\\8321ee34-19e3-44b2-82c5-46d470ef78d6-attachment.txt"
+    }
+  ]
+}

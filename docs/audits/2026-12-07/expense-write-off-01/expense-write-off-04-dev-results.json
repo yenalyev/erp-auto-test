@@ -1,0 +1,190 @@
+{
+  "environment": "dev",
+  "baseUrl": "https://dev.cukerochka.sbs",
+  "backendUrl": "https://dev.cukerochka.sbs/server",
+  "run": "expense-write-off-04-dev",
+  "counts": {
+    "FAIL": 7,
+    "PASS": 4
+  },
+  "configurationFailures": [],
+  "results": [
+    {
+      "testCaseId": "TC-EXP-UI-003",
+      "status": "FAIL",
+      "durationMs": 46810,
+      "errorMessage": "Timeout 30000ms exceeded",
+      "executedAt": "2026-12-07T12:47:58"
+    },
+    {
+      "testCaseId": "TC-EXP-UI-004",
+      "status": "FAIL",
+      "durationMs": 9979,
+      "errorMessage": "Expecting ArrayList:\n  [\"13\",\n    \"07.12.2026\",\n    \"exp-18c6d094-a-loc_1796640472493_T1\",\n    \"exp-18c6d094 needle-ui\",\n    \"3\",\n    \"0,5\",\n    \"1,5\",\n    \"exp-18c6d094-raw_1796640473938_T1\",\n    \"1\",\n    \"шт\",\n    \"vector\"]\nto contain:\n  [\"exp-18c6d094 needle-ui\", \"exp-18c6d094-raw_1796640473938_T1\", \"1.5\"]\nbut could not find the following element(s):\n  [\"1.5\"]",
+      "executedAt": "2026-12-07T12:48:47"
+    },
+    {
+      "testCaseId": "TC-EXP-UI-005",
+      "status": "FAIL",
+      "durationMs": 653,
+      "errorMessage": "Expecting actual:\n  403\nto be in:\n  [200, 204]",
+      "executedAt": "2026-12-07T12:48:58"
+    },
+    {
+      "testCaseId": "TC-EXP-UI-002",
+      "status": "PASS",
+      "durationMs": 9231,
+      "errorMessage": null,
+      "executedAt": "2026-12-07T12:48:59"
+    },
+    {
+      "testCaseId": "TC-EXP-UI-001",
+      "status": "FAIL",
+      "durationMs": 11204,
+      "errorMessage": "Locator expected to be visible\nCall log:\n  - Locator.expect with timeout 5000ms\n  - waiting for getByRole(AriaRole.COLUMNHEADER).filter(new Locator.FilterOptions().setHasText(\"Дата\"))",
+      "executedAt": "2026-12-07T12:49:10"
+    },
+    {
+      "testCaseId": "TC-EXP-API-004",
+      "status": "FAIL",
+      "durationMs": 5923,
+      "errorMessage": "Expecting ArrayList:\n  [\"3\",\n    \"07.12.2026\",\n    \"exp-358e040f-a-loc_1796640416895_T1\",\n    \"exp-358e040f needle\",\n    \"3\",\n    \"0,5\",\n    \"1,5\",\n    \"exp-358e040f-raw_1796640419479_T1\",\n    \"2\",\n    \"шт\",\n    \"vector\"]\nto contain:\n  [\"3\",\n    \"exp-358e040f-a-loc_1796640416895_T1\",\n    \"exp-358e040f needle\",\n    \"exp-358e040f-raw_1796640419479_T1\",\n    \"2\",\n    \"1.5\"]\nbut could not find the following element(s):\n  [\"1.5\"]",
+      "executedAt": "2026-12-07T12:47:04"
+    },
+    {
+      "testCaseId": "TC-EXP-API-006",
+      "status": "PASS",
+      "durationMs": 10186,
+      "errorMessage": null,
+      "executedAt": "2026-12-07T12:47:10"
+    },
+    {
+      "testCaseId": "TC-EXP-API-003",
+      "status": "PASS",
+      "durationMs": 4562,
+      "errorMessage": null,
+      "executedAt": "2026-12-07T12:47:20"
+    },
+    {
+      "testCaseId": "TC-EXP-API-002",
+      "status": "FAIL",
+      "durationMs": 1111,
+      "errorMessage": "class java.util.ArrayList cannot be cast to class java.util.Map (java.util.ArrayList and java.util.Map are in module java.base of loader 'bootstrap')",
+      "executedAt": "2026-12-07T12:47:25"
+    },
+    {
+      "testCaseId": "TC-EXP-API-001",
+      "status": "PASS",
+      "durationMs": 6995,
+      "errorMessage": null,
+      "executedAt": "2026-12-07T12:47:26"
+    },
+    {
+      "testCaseId": "TC-EXP-API-005",
+      "status": "FAIL",
+      "durationMs": 1700,
+      "errorMessage": "expected: 404\n but was: 403",
+      "executedAt": "2026-12-07T12:47:33"
+    }
+  ],
+  "missing": [
+    "TC-EXP-API-007",
+    "TC-EXP-UI-006"
+  ],
+  "screenshots": [
+    "docs\\audits\\2026-12-07\\expense-write-off-01\\expense-write-off-04-dev\\d0266772-2e93-492f-8177-0d2658e99a61-attachment.png",
+    "docs\\audits\\2026-12-07\\expense-write-off-01\\expense-write-off-04-dev\\702b081a-6f32-42ed-a4b0-f52fa7c0c660-attachment.png",
+    "docs\\audits\\2026-12-07\\expense-write-off-01\\expense-write-off-04-dev\\7fb24673-139c-4eff-8fce-f48f92be01eb-attachment.png",
+    "docs\\audits\\2026-12-07\\expense-write-off-01\\expense-write-off-04-dev\\e0e29d20-3730-4ba7-bcee-e727b19853d3-attachment.png",
+    "docs\\audits\\2026-12-07\\expense-write-off-01\\expense-write-off-04-dev\\da3159b5-e892-4a5a-9ac3-bb0c80cc9864-attachment.png",
+    "docs\\audits\\2026-12-07\\expense-write-off-01\\expense-write-off-04-dev\\aa8dd75d-13d1-4b91-ba43-101ddbd8da82-attachment.png",
+    "docs\\audits\\2026-12-07\\expense-write-off-01\\expense-write-off-04-dev\\bc0429bf-ff7e-4b41-bed9-7beb28e8a2f6-attachment.png",
+    "docs\\audits\\2026-12-07\\expense-write-off-01\\expense-write-off-04-dev\\1a8120c0-f37d-44a1-9003-ce878ab4b57d-attachment.png"
+  ],
+  "tcmImport": {
+    "projectId": 1,
+    "remoteRunId": "expense-write-off-04-dev",
+    "environment": "dev",
+    "suite": "expense-write-off",
+    "runName": "Списання витрат — expense-write-off-04-dev",
+    "results": [
+      {
+        "testCaseId": "TC-EXP-UI-003",
+        "status": "FAIL",
+        "durationMs": 46810,
+        "errorMessage": "Timeout 30000ms exceeded",
+        "executedAt": "2026-12-07T12:47:58"
+      },
+      {
+        "testCaseId": "TC-EXP-UI-004",
+        "status": "FAIL",
+        "durationMs": 9979,
+        "errorMessage": "Expecting ArrayList:\n  [\"13\",\n    \"07.12.2026\",\n    \"exp-18c6d094-a-loc_1796640472493_T1\",\n    \"exp-18c6d094 needle-ui\",\n    \"3\",\n    \"0,5\",\n    \"1,5\",\n    \"exp-18c6d094-raw_1796640473938_T1\",\n    \"1\",\n    \"шт\",\n    \"vector\"]\nto contain:\n  [\"exp-18c6d094 needle-ui\", \"exp-18c6d094-raw_1796640473938_T1\", \"1.5\"]\nbut could not find the following element(s):\n  [\"1.5\"]",
+        "executedAt": "2026-12-07T12:48:47"
+      },
+      {
+        "testCaseId": "TC-EXP-UI-005",
+        "status": "FAIL",
+        "durationMs": 653,
+        "errorMessage": "Expecting actual:\n  403\nto be in:\n  [200, 204]",
+        "executedAt": "2026-12-07T12:48:58"
+      },
+      {
+        "testCaseId": "TC-EXP-UI-002",
+        "status": "PASS",
+        "durationMs": 9231,
+        "errorMessage": null,
+        "executedAt": "2026-12-07T12:48:59"
+      },
+      {
+        "testCaseId": "TC-EXP-UI-001",
+        "status": "FAIL",
+        "durationMs": 11204,
+        "errorMessage": "Locator expected to be visible\nCall log:\n  - Locator.expect with timeout 5000ms\n  - waiting for getByRole(AriaRole.COLUMNHEADER).filter(new Locator.FilterOptions().setHasText(\"Дата\"))",
+        "executedAt": "2026-12-07T12:49:10"
+      },
+      {
+        "testCaseId": "TC-EXP-API-004",
+        "status": "FAIL",
+        "durationMs": 5923,
+        "errorMessage": "Expecting ArrayList:\n  [\"3\",\n    \"07.12.2026\",\n    \"exp-358e040f-a-loc_1796640416895_T1\",\n    \"exp-358e040f needle\",\n    \"3\",\n    \"0,5\",\n    \"1,5\",\n    \"exp-358e040f-raw_1796640419479_T1\",\n    \"2\",\n    \"шт\",\n    \"vector\"]\nto contain:\n  [\"3\",\n    \"exp-358e040f-a-loc_1796640416895_T1\",\n    \"exp-358e040f needle\",\n    \"exp-358e040f-raw_1796640419479_T1\",\n    \"2\",\n    \"1.5\"]\nbut could not find the following element(s):\n  [\"1.5\"]",
+        "executedAt": "2026-12-07T12:47:04"
+      },
+      {
+        "testCaseId": "TC-EXP-API-006",
+        "status": "PASS",
+        "durationMs": 10186,
+        "errorMessage": null,
+        "executedAt": "2026-12-07T12:47:10"
+      },
+      {
+        "testCaseId": "TC-EXP-API-003",
+        "status": "PASS",
+        "durationMs": 4562,
+        "errorMessage": null,
+        "executedAt": "2026-12-07T12:47:20"
+      },
+      {
+        "testCaseId": "TC-EXP-API-002",
+        "status": "FAIL",
+        "durationMs": 1111,
+        "errorMessage": "class java.util.ArrayList cannot be cast to class java.util.Map (java.util.ArrayList and java.util.Map are in module java.base of loader 'bootstrap')",
+        "executedAt": "2026-12-07T12:47:25"
+      },
+      {
+        "testCaseId": "TC-EXP-API-001",
+        "status": "PASS",
+        "durationMs": 6995,
+        "errorMessage": null,
+        "executedAt": "2026-12-07T12:47:26"
+      },
+      {
+        "testCaseId": "TC-EXP-API-005",
+        "status": "FAIL",
+        "durationMs": 1700,
+        "errorMessage": "expected: 404\n but was: 403",
+        "executedAt": "2026-12-07T12:47:33"
+      }
+    ]
+  }
+}

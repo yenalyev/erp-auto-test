@@ -1,0 +1,203 @@
+{
+  "environment": "dev",
+  "baseUrl": "https://dev.cukerochka.sbs",
+  "date": "2026-10-26",
+  "timezone": "Europe/Kyiv",
+  "verdict": "FIX_CONFIRMED",
+  "passed": 8,
+  "failed": 0,
+  "skipped": 0,
+  "configurationFailures": [],
+  "fixture": {
+    "storageId": 5055,
+    "techMapId": 2661,
+    "componentAId": 5687,
+    "componentBId": 5688,
+    "productId": 5689,
+    "componentANorm": 10,
+    "componentBNorm": 5
+  },
+  "cleanup": "PASS",
+  "invocations": [
+    {
+      "testCaseId": "TC-PROD-EMPTY-API-005",
+      "method": "com.erp.tests.functional.production.ProductionEmptyInputsApiTest.validInputsConsumeEveryComponent",
+      "status": "passed",
+      "parameters": [
+        {
+          "name": "role",
+          "value": "CREW_INVENTORY_OPERATOR"
+        }
+      ],
+      "startEpochMs": 1793021676685,
+      "stopEpochMs": 1793021681210,
+      "durationMs": 4525,
+      "validationResponse": null,
+      "errorMessage": null,
+      "source": "C:\\Users\\gigam\\IdeaProjects\\erp-auto-test\\target\\production-inputs-fix-20261026\\allure-results-retry\\3388f31b-27b5-41d9-ac4d-13e4f6c3f013-result.json"
+    },
+    {
+      "testCaseId": "TC-PROD-EMPTY-API-006",
+      "method": "com.erp.tests.functional.production.ProductionEmptyInputsApiTest.editWithoutResendingInputsPreservesConsumption",
+      "status": "passed",
+      "parameters": [
+        {
+          "name": "role",
+          "value": "BUSINESS_UNIT_OWNER"
+        }
+      ],
+      "startEpochMs": 1793021638178,
+      "stopEpochMs": 1793021646625,
+      "durationMs": 8447,
+      "validationResponse": null,
+      "errorMessage": null,
+      "source": "C:\\Users\\gigam\\IdeaProjects\\erp-auto-test\\target\\production-inputs-fix-20261026\\allure-results-retry\\44277780-cb06-49f0-895a-210edda197fe-result.json"
+    },
+    {
+      "testCaseId": "TC-PROD-EMPTY-API-005",
+      "method": "com.erp.tests.functional.production.ProductionEmptyInputsApiTest.validInputsConsumeEveryComponent",
+      "status": "passed",
+      "parameters": [
+        {
+          "name": "role",
+          "value": "BUSINESS_UNIT_OWNER"
+        }
+      ],
+      "startEpochMs": 1793021671727,
+      "stopEpochMs": 1793021676271,
+      "durationMs": 4544,
+      "validationResponse": null,
+      "errorMessage": null,
+      "source": "C:\\Users\\gigam\\IdeaProjects\\erp-auto-test\\target\\production-inputs-fix-20261026\\allure-results-retry\\7907feb7-ffd0-4229-8bb8-312605b85096-result.json"
+    },
+    {
+      "testCaseId": "TC-PROD-EMPTY-API-004",
+      "method": "com.erp.tests.functional.production.ProductionEmptyInputsApiTest.invalidBulkItemRollsBackValidItem",
+      "status": "passed",
+      "parameters": [
+        {
+          "name": "role",
+          "value": "BUSINESS_UNIT_OWNER"
+        }
+      ],
+      "startEpochMs": 1793021655183,
+      "stopEpochMs": 1793021660868,
+      "durationMs": 5685,
+      "validationResponse": {
+        "errors": [
+          {
+            "field": "inputs",
+            "messages": [
+              "Не передано ресурс \"PRD-IN1-1793021612030_1793021612034_T1\" техкарти \"Production-TM-1793021613065\"",
+              "Не передано ресурс \"PRD-IN2-1793021612030_1793021612392_T1\" техкарти \"Production-TM-1793021613065\""
+            ]
+          }
+        ]
+      },
+      "errorMessage": null,
+      "source": "C:\\Users\\gigam\\IdeaProjects\\erp-auto-test\\target\\production-inputs-fix-20261026\\allure-results-retry\\84140450-3fc2-417d-b6f9-770090adc81c-result.json"
+    },
+    {
+      "testCaseId": "TC-PROD-EMPTY-API-003",
+      "method": "com.erp.tests.functional.production.ProductionEmptyInputsApiTest.missingRequiredComponentIsRejected",
+      "status": "passed",
+      "parameters": [
+        {
+          "name": "role",
+          "value": "CREW_INVENTORY_OPERATOR"
+        }
+      ],
+      "startEpochMs": 1793021668133,
+      "stopEpochMs": 1793021671710,
+      "durationMs": 3577,
+      "validationResponse": {
+        "errors": [
+          {
+            "field": "inputs",
+            "messages": [
+              "Не передано ресурс \"PRD-IN2-1793021612030_1793021612392_T1\" техкарти \"Production-TM-1793021613065\""
+            ]
+          }
+        ]
+      },
+      "errorMessage": null,
+      "source": "C:\\Users\\gigam\\IdeaProjects\\erp-auto-test\\target\\production-inputs-fix-20261026\\allure-results-retry\\94ade8a6-7287-404c-b502-aef813f3dddb-result.json"
+    },
+    {
+      "testCaseId": "TC-PROD-EMPTY-API-006",
+      "method": "com.erp.tests.functional.production.ProductionEmptyInputsApiTest.editWithoutResendingInputsPreservesConsumption",
+      "status": "passed",
+      "parameters": [
+        {
+          "name": "role",
+          "value": "CREW_INVENTORY_OPERATOR"
+        }
+      ],
+      "startEpochMs": 1793021647057,
+      "stopEpochMs": 1793021654785,
+      "durationMs": 7728,
+      "validationResponse": null,
+      "errorMessage": null,
+      "source": "C:\\Users\\gigam\\IdeaProjects\\erp-auto-test\\target\\production-inputs-fix-20261026\\allure-results-retry\\a0e4ea38-b3a6-4e8c-ab23-4441edcfbd68-result.json"
+    },
+    {
+      "testCaseId": "TC-PROD-EMPTY-API-004",
+      "method": "com.erp.tests.functional.production.ProductionEmptyInputsApiTest.invalidBulkItemRollsBackValidItem",
+      "status": "passed",
+      "parameters": [
+        {
+          "name": "role",
+          "value": "CREW_INVENTORY_OPERATOR"
+        }
+      ],
+      "startEpochMs": 1793021660882,
+      "stopEpochMs": 1793021664472,
+      "durationMs": 3590,
+      "validationResponse": {
+        "errors": [
+          {
+            "field": "inputs",
+            "messages": [
+              "Не передано ресурс \"PRD-IN1-1793021612030_1793021612034_T1\" техкарти \"Production-TM-1793021613065\"",
+              "Не передано ресурс \"PRD-IN2-1793021612030_1793021612392_T1\" техкарти \"Production-TM-1793021613065\""
+            ]
+          }
+        ]
+      },
+      "errorMessage": null,
+      "source": "C:\\Users\\gigam\\IdeaProjects\\erp-auto-test\\target\\production-inputs-fix-20261026\\allure-results-retry\\cb673162-9f8b-4801-a4e2-ef28fea87bd7-result.json"
+    },
+    {
+      "testCaseId": "TC-PROD-EMPTY-API-003",
+      "method": "com.erp.tests.functional.production.ProductionEmptyInputsApiTest.missingRequiredComponentIsRejected",
+      "status": "passed",
+      "parameters": [
+        {
+          "name": "role",
+          "value": "BUSINESS_UNIT_OWNER"
+        }
+      ],
+      "startEpochMs": 1793021664482,
+      "stopEpochMs": 1793021668121,
+      "durationMs": 3639,
+      "validationResponse": {
+        "errors": [
+          {
+            "field": "inputs",
+            "messages": [
+              "Не передано ресурс \"PRD-IN2-1793021612030_1793021612392_T1\" техкарти \"Production-TM-1793021613065\""
+            ]
+          }
+        ]
+      },
+      "errorMessage": null,
+      "source": "C:\\Users\\gigam\\IdeaProjects\\erp-auto-test\\target\\production-inputs-fix-20261026\\allure-results-retry\\f650ed00-f391-45f7-bb3f-20a4b2e716aa-result.json"
+    }
+  ],
+  "initialAttempt": {
+    "outcome": "SETUP_BLOCKED",
+    "reason": "Sandbox DNS ERR_NAME_NOT_RESOLVED before API writes",
+    "log": "C:\\Users\\gigam\\IdeaProjects\\erp-auto-test\\target\\production-inputs-fix-20261026\\maven.log"
+  },
+  "finalLog": "C:\\Users\\gigam\\IdeaProjects\\erp-auto-test\\target\\production-inputs-fix-20261026\\maven-retry.log"
+}

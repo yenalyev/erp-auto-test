@@ -1,0 +1,219 @@
+{
+  "runId": "nsp-transfer-dev-final-20261028",
+  "counts": {
+    "PASS": 12,
+    "FAIL": 1,
+    "SKIPPED": 0
+  },
+  "configurationFailures": [],
+  "results": [
+    {
+      "testCaseId": "TC-NSP-MOVE-API-006",
+      "status": "PASS",
+      "durationMs": 39628,
+      "executedAt": null,
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-NSP-MOVE-API-005",
+      "status": "PASS",
+      "durationMs": 8062,
+      "executedAt": null,
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-NSP-MOVE-API-010",
+      "status": "PASS",
+      "durationMs": 13738,
+      "executedAt": null,
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-NSP-MOVE-API-011",
+      "status": "PASS",
+      "durationMs": 16043,
+      "executedAt": null,
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-NSP-MOVE-API-001",
+      "status": "PASS",
+      "durationMs": 6934,
+      "executedAt": null,
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-NSP-MOVE-API-003",
+      "status": "PASS",
+      "durationMs": 14372,
+      "executedAt": null,
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-NSP-MOVE-API-009",
+      "status": "PASS",
+      "durationMs": 32968,
+      "executedAt": null,
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-NSP-MOVE-API-002",
+      "status": "PASS",
+      "durationMs": 12025,
+      "executedAt": null,
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-NSP-MOVE-API-004",
+      "status": "PASS",
+      "durationMs": 13131,
+      "executedAt": null,
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-NSP-MOVE-API-007",
+      "status": "PASS",
+      "durationMs": 9377,
+      "executedAt": null,
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-NSP-MOVE-API-008",
+      "status": "PASS",
+      "durationMs": 37745,
+      "executedAt": null,
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-NSP-MOVE-UI-001",
+      "status": "PASS",
+      "durationMs": 21465,
+      "executedAt": null,
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-NSP-MOVE-UI-002",
+      "status": "FAIL",
+      "durationMs": 46770,
+      "executedAt": null,
+      "errorMessage": "Timeout 30000ms exceeded"
+    }
+  ],
+  "evidence": [
+    {
+      "test": "[TC-NSP-MOVE-API-011] invalidProductAndAmountDoNotCreatePhantomStock",
+      "name": "Stock snapshot",
+      "file": "nsp-transfer-dev-final-20261028-evidence\\f2513799-f9f2-43e8-aa02-9e09229385f7-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-MOVE-API-011] invalidProductAndAmountDoNotCreatePhantomStock",
+      "name": "Stock snapshot",
+      "file": "nsp-transfer-dev-final-20261028-evidence\\89bf0496-2859-4224-9e77-220e26071bb3-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-MOVE-API-011] invalidProductAndAmountDoNotCreatePhantomStock",
+      "name": "Stock snapshot",
+      "file": "nsp-transfer-dev-final-20261028-evidence\\d5536cb5-3159-4a4a-9559-23e9935d159e-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-MOVE-UI-001] existingProductCanBeProducedThroughFormWithoutStatus",
+      "name": "TC-NSP-MOVE-UI-001 — existing product and batch preview",
+      "file": "nsp-transfer-dev-final-20261028-evidence\\a7b3f392-ccf2-4ebe-8986-2f5c68211dbd-attachment.png"
+    },
+    {
+      "test": "[TC-NSP-MOVE-UI-001] existingProductCanBeProducedThroughFormWithoutStatus",
+      "name": "TC-NSP-MOVE-UI-001 — saved production journal",
+      "file": "nsp-transfer-dev-final-20261028-evidence\\0c427d8d-cc62-45c6-a7e4-67fb27d70bc4-attachment.png"
+    },
+    {
+      "test": "[TC-NSP-MOVE-UI-001] existingProductCanBeProducedThroughFormWithoutStatus",
+      "name": "TC-NSP-MOVE-UI-001 - final state",
+      "file": "nsp-transfer-dev-final-20261028-evidence\\80c31bbe-2ecb-43c9-9853-68b0740d360c-attachment.png"
+    },
+    {
+      "test": "[TC-NSP-MOVE-UI-002] nonSeriesCheckboxOffersProductAndSendsItsBatch",
+      "name": "TC-NSP-MOVE-UI-002 - failure",
+      "file": "nsp-transfer-dev-final-20261028-evidence\\5c3ca9fa-4503-4454-bffa-b8cba661cc62-attachment.png"
+    },
+    {
+      "test": "[TC-NSP-MOVE-API-004] reductionAndDeletionCannotInvalidateMovedOutput",
+      "name": "Stock snapshot",
+      "file": "nsp-transfer-dev-final-20261028-evidence\\95cf9259-89bc-4649-9ecf-5fcce9f42cbf-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-MOVE-API-004] reductionAndDeletionCannotInvalidateMovedOutput",
+      "name": "Stock snapshot",
+      "file": "nsp-transfer-dev-final-20261028-evidence\\d1fc1a9c-fd43-41e6-bc09-1361f7b691e3-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-MOVE-API-004] reductionAndDeletionCannotInvalidateMovedOutput",
+      "name": "Stock snapshot",
+      "file": "nsp-transfer-dev-final-20261028-evidence\\ca56bf32-40d9-49bd-8c8b-a5617cb337c2-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-MOVE-API-007] simultaneousProductionMintsDistinctBatches",
+      "name": "Concurrent request intervals",
+      "file": "nsp-transfer-dev-final-20261028-evidence\\9971bd9a-a483-4058-9748-4aa67c5cd828-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-MOVE-API-005] competingTransfersCannotDoubleSpendOutput",
+      "name": "Concurrent request intervals",
+      "file": "nsp-transfer-dev-final-20261028-evidence\\cfaa375c-9ebc-4098-a3e2-060c9a916830-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-MOVE-API-008] twoDayBoundaryUsesStartAndAdminMayBackdate",
+      "name": "Stock snapshot",
+      "file": "nsp-transfer-dev-final-20261028-evidence\\fc8cbddd-5dce-4f20-9589-ecd220e52c57-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-MOVE-API-008] twoDayBoundaryUsesStartAndAdminMayBackdate",
+      "name": "Stock snapshot",
+      "file": "nsp-transfer-dev-final-20261028-evidence\\7853e358-b6b8-407f-bbb7-64f11591a2af-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-MOVE-API-008] twoDayBoundaryUsesStartAndAdminMayBackdate",
+      "name": "Stock snapshot",
+      "file": "nsp-transfer-dev-final-20261028-evidence\\b6674748-765b-471d-88c5-18e21e93a77b-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-MOVE-API-008] twoDayBoundaryUsesStartAndAdminMayBackdate",
+      "name": "Stock snapshot",
+      "file": "nsp-transfer-dev-final-20261028-evidence\\b6f23356-a57b-48bb-b87c-42acd95691b5-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-MOVE-API-008] twoDayBoundaryUsesStartAndAdminMayBackdate",
+      "name": "Stock snapshot",
+      "file": "nsp-transfer-dev-final-20261028-evidence\\87b2edc9-8b11-41c7-ba2f-35caa28e46dc-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-MOVE-API-006] compatibleTransfersDoNotLoseStockUpdates",
+      "name": "Concurrent request intervals",
+      "file": "nsp-transfer-dev-final-20261028-evidence\\1f8ab62f-064c-4a24-83d8-11758007605a-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-MOVE-API-009] ownerScopeCannotBeForgedByStorageId",
+      "name": "Stock snapshot",
+      "file": "nsp-transfer-dev-final-20261028-evidence\\f0db4b68-81fb-4640-8703-69633fbc48d0-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-MOVE-API-009] ownerScopeCannotBeForgedByStorageId",
+      "name": "Stock snapshot",
+      "file": "nsp-transfer-dev-final-20261028-evidence\\8f511755-228f-4b35-b428-e339e8a6bc3c-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-MOVE-API-003] overdrawAndZeroTransferLeaveStockUnchanged",
+      "name": "Stock snapshot",
+      "file": "nsp-transfer-dev-final-20261028-evidence\\c1da2823-a2a8-43c7-8bda-a83341bb715d-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-MOVE-API-003] overdrawAndZeroTransferLeaveStockUnchanged",
+      "name": "Stock snapshot",
+      "file": "nsp-transfer-dev-final-20261028-evidence\\75119d1e-1a18-4c3a-b528-fa9b6a2ea547-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-MOVE-API-003] overdrawAndZeroTransferLeaveStockUnchanged",
+      "name": "Stock snapshot",
+      "file": "nsp-transfer-dev-final-20261028-evidence\\6a1da2ac-f17d-4b5a-95aa-ec725ea24164-attachment.txt"
+    }
+  ]
+}

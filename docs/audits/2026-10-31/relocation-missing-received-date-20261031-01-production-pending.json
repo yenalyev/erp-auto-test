@@ -1,0 +1,49 @@
+{
+  "endpoint": "http://tcm.lab",
+  "projectId": 1,
+  "featureBusinessId": "REQ-EDIT_REL-009",
+  "feature": {
+    "documentation": "# Дата отримання та прийняття одним кліком\n\nTCM: **REQ-EDIT_REL-009**, батьківська вимога REQ-EDIT_REL. Актуалізовано 29.10.2026 за явним запитом користувача. Стабільні AC/TC ID збережено. Синхронізація: `scripts/sync_tcm_received_date.py`.\n\n## Контракт\n\n- **AC-01.** Зовнішнє отримання через форму «Отримано» зберігає обрану дату, включно з минулою, у `receivedAt`.\n- **AC-02.** Видача зовнішньому отримувачу AUTO_FINISHED зберігає обрану дату видачі в «Отримано».\n- **AC-03.** На «Видати/Отримати» кнопка «Прийняти» приймає внутрішнє відправлення одним кліком без модалки та вибору дати. Статус стає FINISHED («Прийнято»), `receivedAt` відповідає поточному дню Europe/Kyiv. Давня дата відправки `date` зберігається. Повторний GET та журнал «Отримано» підтверджують стан і дату. Повторні/конкурентні дії не зараховують ресурс двічі; контрольні сутності незмінні.\n\nЧас доби не є предметом контракту. Поточний день порівнюється за Europe/Kyiv. API-контракт не вимагає відхиляти всі явно задані минулі дати: запит користувача прибирає вибір у UI. Для прийняття достатньо FINISHED та актуальної version зі snapshot: якщо receivedDate відсутня в JSON, сервер встановлює поточний день автоматично, зберігає FINISHED, receivedAt і незмінну date відправлення. Явна receivedDate=сьогодні перевіряється як суміжна регресія. Для зовнішніх форм діють AC-01/02.\n\nПопередній AC-03 з date picker та межами від відправлення до сьогодні замінено цим запитом. Історичні результати від 26.09.2026 залишаються історією попереднього контракту.\n\n## Покриття\n\n- TC-REL-RECEIVED-DATE-001 → AC-01 → `RelocationReceivedDateTest#externalReceiveUsesSelectedDate`.\n- TC-REL-RECEIVED-DATE-002 → AC-02 → `RelocationReceivedDateTest#externalSendUsesSelectedDateAsReceivedDate`.\n- TC-REL-RECEIVED-DATE-003 → AC-03 → `internalAcceptanceUsesCurrentDateWithoutChangingSendDate`: відправка чотири дні тому, прийняття сьогодні, GET і журнал; точні залишки, контрольний склад та сусідній ресурс.\n- TC-REL-RECEIVED-DATE-004 → AC-03 → `replayDoesNotCreditTwice`: replay збереженого payload/version, незмінний receivedAt і рівно +1.\n- TC-REL-RECEIVED-DATE-005 → AC-03 → `concurrentSameTransferCreditsOnce`: конфліктні запити через barrier; один успіх, контрольована 4xx, рівно +1.\n- TC-REL-RECEIVED-DATE-006 → AC-03 → `concurrentDifferentTransfersBothPersist`: сумісні запити двох відправок одного ресурсу через barrier, два FINISHED і рівно +2.\n- TC-REL-RECEIVED-DATE-007 → AC-03 → `onlyRecipientOwnerCanAccept`: відмова 403 сторонньому актору, незмінність запису й залишків; успішне прийняття власником отримувача. Обидва актори створені на власних локаціях і деактивуються після прогону.\n- TC-REL-RECEIVED-DATE-008 → AC-03 → `acceptanceWithoutClientDateUsesToday`: власник динамічної локації отримувача, FINISHED + актуальна version після GET, receivedDate відсутня в серіалізованому JSON; автоматична поточна дата сервера, persisted GET і рівно +1, без повторного списання у відправника. Стан, відповідь і контрольні залишки фіксуються також при HTTP 500 до cleanup.\n- TC-UI-REL-RECEIVED-DATE-001 → AC-03 → `RelocationReceivedDateUiTest#recipientAcceptsImmediatelyWithCurrentDate`: реальний один клік, відсутність модалки, GET, reload, вкладки «В дорозі» та «Отримано», незмінна контрольна відправка.\n- TC-UI-REL-RECEIVED-DATE-002 → AC-01 → `receiveFormUsesChosenDateInReceivedJournal`.\n- TC-UI-REL-RECEIVED-DATE-003 → AC-02 → `externalSendFormUsesChosenDateInReceivedJournal`.\n- TC-REL-DATE-017 → REQ-EDIT_REL/AC-08 → `RelocationOneDayLimitTest#tsukRecipientCanAlwaysAcceptOldRelocation`: давнє переміщення приймається сьогодні.\n\n## Ізоляція, права та прогін\n\nДані `ReceivedDateFixture`: створені ADMIN root, sender, recipient, control, supplier, два власні ресурси. Жодних фіксованих location ID чи OWNER_1. Cleanup завершує власні незавершені відправки, прибирає залишки, деактивує власні ресурси, архівує локації й перевіряє кожну повторним GET.\n\nРизик перегонів є, оскільки прийняття зараховує ресурс. Для обох конкурентних сценаріїв зберігаються start/end інтервали й відповіді. Перекриття клієнтських викликів не доводить перекриття транзакцій БД.\n\nУточнення AC-03 від 31.10.2026: два різні CREATED-переміщення одного ресурсу по 1 одиниці з одного відправника одному отримувачу приймаються сумісно: кожен PUT resolve зі своєю актуальною version, FINISHED і поточною receivedDate повертає 200. Обидва записи після GET мають FINISHED та сьогоднішню receivedAt, отримувач отримує сумарно +2, відправник під час прийняття не списується повторно. Контрольний склад і сусідній ресурс незмінні. TC-REL-RECEIVED-DATE-006 використовує два окремі прогріті API-клієнти та barrier; стан і залишки фіксуються до перевірки HTTP-статусів, включно з дефектним результатом.\n\nПідтримуваний suite: `received-date`; класи зареєстровані також у `relocations`, `functional`/`ui`, `regression`. Запуск ERP dev: `mvn test -Denv=dev -Dsuite=received-date`. Після змін: framework suite та RegressionSuiteCompletenessTest. Фактичні результати, прогалини, cleanup і синхронізація — у новому звіті `docs/audits/2026-10-29/receipt-current-*`.\n"
+  },
+  "criteria": [
+    {
+      "acKey": "AC-03",
+      "text": "Кнопка «Прийняти» приймає внутрішнє переміщення одним кліком без модалки й вибору дати. Статус стає FINISHED («Прийнято»), receivedAt — поточний день Europe/Kyiv, незалежно від дати відправлення; date не змінюється. Повторне читання й журнал «Отримано» підтверджують результат. PUT FINISHED з актуальною version без receivedDate повертає HTTP 200: сервер автоматично встановлює поточний день Europe/Kyiv, зберігає FINISHED і receivedAt; date відправлення незмінна. Повторні та конкурентні запити не зараховують залишок двічі; стороння локація не змінюється. Два різні CREATED-переміщення одного ресурсу по 1 одиниці між тими самими складами при одночасному FINISHED з актуальною version кожного та сьогоднішньою receivedDate повертають два HTTP 200; обидва FINISHED сьогодні, отримувач +2, відправник без повторного списання."
+    }
+  ],
+  "cases": [
+    {
+      "featureId": "REQ-EDIT_REL-009",
+      "acKey": "AC-03",
+      "testId": "TC-REL-RECEIVED-DATE-008",
+      "title": "Автоматична дата без receivedDate у запиті",
+      "description": "Дата в журналі «Отримано»: Автоматична дата без receivedDate у запиті. Автотест: src/test/java/com/erp/tests/functional/relocation/RelocationReceivedDateTest.java#acceptanceWithoutClientDateUsesToday. Suites: received-date, relocations, regression.",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "FUNCTIONAL",
+      "preconditions": "Є активні внутрішні локації, зовнішній постачальник/отримувач, доступний ресурс і користувач із правом на операцію.",
+      "expectedResult": "200 FINISHED, receivedAt сьогодні Europe/Kyiv, date відправки збережена, отримувач рівно +1; відправник без повторного списання, контрольний склад і сусідній ресурс незмінні; журнал підтверджує успіх.",
+      "tags": "relocation,received-date,automated",
+      "apiAutomationIds": [
+        "TC-REL-RECEIVED-DATE-008"
+      ],
+      "uiAutomationIds": [],
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "ADMIN створює власні локації та відправку чотири дні тому у CREATED. Створити власника отримувача; GET актуальної version. Від його імені PUT resolve?storageId=recipientId з FINISHED + version; перевірити відсутність receivedDate в JSON. Зберегти відповідь, GET і залишки також при 500, до cleanup.",
+          "expectedText": "200 FINISHED, receivedAt сьогодні Europe/Kyiv, date відправки збережена, отримувач рівно +1; відправник без повторного списання, контрольний склад і сусідній ресурс незмінні; журнал підтверджує успіх."
+        },
+        {
+          "stepOrder": 2,
+          "actionText": "Знайти створене переміщення у журналі «Отримано» та звірити дати.",
+          "expectedText": "200 FINISHED, receivedAt сьогодні Europe/Kyiv, date відправки збережена, отримувач рівно +1; відправник без повторного списання, контрольний склад і сусідній ресурс незмінні; журнал підтверджує успіх."
+        }
+      ]
+    }
+  ],
+  "blocker": "tcm-ai-prod get_feature/get_test_case: fetch failed; DNS getaddrinfo failed",
+  "resume": "Read production objects first; resolve production DB IDs; update and verify; import actual results using same remoteRunId and verify. Do not use local numeric IDs.",
+  "resultsFile": "relocation-missing-received-date-20261031-01-tcm-import.json"
+}

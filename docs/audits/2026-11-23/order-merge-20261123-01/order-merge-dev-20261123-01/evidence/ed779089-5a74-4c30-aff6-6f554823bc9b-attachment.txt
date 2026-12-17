@@ -1,0 +1,16 @@
+HTTP/1.1 200 OK
+Cache-Control=no-cache, no-store, max-age=0, must-revalidate
+Content-Length=909
+Content-Type=application/json
+Date=Mon, 23 Nov 2026 14:52:48 GMT
+Expires=0
+Pragma=no-cache
+Strict-Transport-Security=max-age=31536000 ; includeSubDomains
+Vary=Origin
+Vary=Access-Control-Request-Method
+Vary=Access-Control-Request-Headers
+X-Content-Type-Options=nosniff
+X-Frame-Options=DENY
+X-Xss-Protection=0
+
+{"id":130,"state":"CANCELLED","storage":{"id":7233,"name":"order-merge-f04d85cc-ae42-4f1e-8ec8-2cadbc2eef5b-requester-B--loc_1795444330061_T1"},"gatheringStorage":null,"destination":null,"needBy":"2026-11-30","overdue":false,"dueSoon":false,"notTaken":false,"parcel":null,"activeBookings":null,"preparedBookings":null,"hasLinkedProductionOrder":null,"hasOpenRelocationTask":null,"createdBy":"vector","createdAt":"2026-11-23T14:38:37.397824Z","lines":[{"id":261,"resource":{"id":7130,"name":"order-merge-f04d85cc-ae42-4f1e-8ec8-2cadbc2eef5b-r1-_1795444332518_T1"},"unit":"шт","quantity":5.00000}],"comments":[{"id":197,"authorName":"Система","text":"Замовлення скасовано. Хто: Max dfdsfdsfs, коли: 23.11.2026 16:39. Коментар: order-merge-f04d85cc-ae42-4f1e-8ec8-2cadbc2eef5b cleanup","createdAt":"2026-11-23T14:39:31.201323Z","unread":false}],"unreadCommentsCount":0}

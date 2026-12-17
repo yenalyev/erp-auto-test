@@ -1,0 +1,528 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testng-results ignored="0" total="21" passed="21" failed="0" skipped="0">
+  <reporter-output>
+  </reporter-output>
+  <suite started-at="2026-12-16T14:33:44 EET" name="Fly Point Operation History" finished-at="2026-12-16T14:47:17 EET" duration-ms="812817">
+    <groups>
+    </groups>
+    <test started-at="2026-12-16T14:33:44 EET" name="Fly point history API" finished-at="2026-12-16T14:43:22 EET" duration-ms="578269">
+      <class name="com.erp.tests.functional.storage.FlyPointOperationHistoryApiTest">
+        <test-method is-config="true" signature="baseTestClassSetup()[pri:0, instance:com.erp.tests.functional.storage.FlyPointOperationHistoryApiTest@64b0d1fa]" started-at="2026-12-16T14:33:44 EET" name="baseTestClassSetup" finished-at="2026-12-16T14:33:59 EET" duration-ms="14696" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- baseTestClassSetup -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.storage.FlyPointOperationHistoryApiTest@64b0d1fa]" started-at="2026-12-16T14:33:59 EET" name="testSetup" finished-at="2026-12-16T14:33:59 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="attachedCrewWriteOffKeepsPointDailyFormulaAndHistoryComplete()[pri:0, instance:com.erp.tests.functional.storage.FlyPointOperationHistoryApiTest@64b0d1fa]" started-at="2026-12-16T14:33:59 EET" name="attachedCrewWriteOffKeepsPointDailyFormulaAndHistoryComplete" finished-at="2026-12-16T14:35:14 EET" duration-ms="75388" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- attachedCrewWriteOffKeepsPointDailyFormulaAndHistoryComplete -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.storage.FlyPointOperationHistoryApiTest@64b0d1fa]" started-at="2026-12-16T14:35:14 EET" name="testTeardown" finished-at="2026-12-16T14:35:14 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.storage.FlyPointOperationHistoryApiTest@64b0d1fa]" started-at="2026-12-16T14:35:14 EET" name="testSetup" finished-at="2026-12-16T14:35:14 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="backdatedIssueRecalculatesLaterBalancesAndPreservesRecipientStock()[pri:0, instance:com.erp.tests.functional.storage.FlyPointOperationHistoryApiTest@64b0d1fa]" started-at="2026-12-16T14:35:14 EET" name="backdatedIssueRecalculatesLaterBalancesAndPreservesRecipientStock" finished-at="2026-12-16T14:36:05 EET" duration-ms="50501" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- backdatedIssueRecalculatesLaterBalancesAndPreservesRecipientStock -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.storage.FlyPointOperationHistoryApiTest@64b0d1fa]" started-at="2026-12-16T14:36:05 EET" name="testTeardown" finished-at="2026-12-16T14:36:05 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.storage.FlyPointOperationHistoryApiTest@64b0d1fa]" started-at="2026-12-16T14:36:05 EET" name="testSetup" finished-at="2026-12-16T14:36:05 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="backdatedReceiptRecalculatesLaterBalancesInOperationDateOrder()[pri:0, instance:com.erp.tests.functional.storage.FlyPointOperationHistoryApiTest@64b0d1fa]" started-at="2026-12-16T14:36:05 EET" name="backdatedReceiptRecalculatesLaterBalancesInOperationDateOrder" finished-at="2026-12-16T14:37:02 EET" duration-ms="57337" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- backdatedReceiptRecalculatesLaterBalancesInOperationDateOrder -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.storage.FlyPointOperationHistoryApiTest@64b0d1fa]" started-at="2026-12-16T14:37:02 EET" name="testTeardown" finished-at="2026-12-16T14:37:02 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.storage.FlyPointOperationHistoryApiTest@64b0d1fa]" started-at="2026-12-16T14:37:02 EET" name="testSetup" finished-at="2026-12-16T14:37:02 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="completedFlightWriteOffAppearsExactlyOnceInPointHistory()[pri:0, instance:com.erp.tests.functional.storage.FlyPointOperationHistoryApiTest@64b0d1fa]" started-at="2026-12-16T14:37:02 EET" name="completedFlightWriteOffAppearsExactlyOnceInPointHistory" finished-at="2026-12-16T14:37:09 EET" duration-ms="6709" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- completedFlightWriteOffAppearsExactlyOnceInPointHistory -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.storage.FlyPointOperationHistoryApiTest@64b0d1fa]" started-at="2026-12-16T14:37:09 EET" name="testTeardown" finished-at="2026-12-16T14:37:09 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.storage.FlyPointOperationHistoryApiTest@64b0d1fa]" started-at="2026-12-16T14:37:09 EET" name="testSetup" finished-at="2026-12-16T14:37:09 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="conflictingIssuesCannotDoubleSpendStockOrDoubleRecordHistory()[pri:0, instance:com.erp.tests.functional.storage.FlyPointOperationHistoryApiTest@64b0d1fa]" started-at="2026-12-16T14:37:09 EET" name="conflictingIssuesCannotDoubleSpendStockOrDoubleRecordHistory" finished-at="2026-12-16T14:37:12 EET" duration-ms="2765" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- conflictingIssuesCannotDoubleSpendStockOrDoubleRecordHistory -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.storage.FlyPointOperationHistoryApiTest@64b0d1fa]" started-at="2026-12-16T14:37:12 EET" name="testTeardown" finished-at="2026-12-16T14:37:12 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.storage.FlyPointOperationHistoryApiTest@64b0d1fa]" started-at="2026-12-16T14:37:12 EET" name="testSetup" finished-at="2026-12-16T14:37:12 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="dailyBalancesFollowFormulaAndCarryForwardAfterBackdatedMovements()[pri:0, instance:com.erp.tests.functional.storage.FlyPointOperationHistoryApiTest@64b0d1fa]" started-at="2026-12-16T14:37:12 EET" name="dailyBalancesFollowFormulaAndCarryForwardAfterBackdatedMovements" finished-at="2026-12-16T14:38:03 EET" duration-ms="51255" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- dailyBalancesFollowFormulaAndCarryForwardAfterBackdatedMovements -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.storage.FlyPointOperationHistoryApiTest@64b0d1fa]" started-at="2026-12-16T14:38:03 EET" name="testTeardown" finished-at="2026-12-16T14:38:03 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.storage.FlyPointOperationHistoryApiTest@64b0d1fa]" started-at="2026-12-16T14:38:03 EET" name="testSetup" finished-at="2026-12-16T14:38:03 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="historyFiltersResourcePeriodCounterpartySupplierAndType()[pri:0, instance:com.erp.tests.functional.storage.FlyPointOperationHistoryApiTest@64b0d1fa]" started-at="2026-12-16T14:38:03 EET" name="historyFiltersResourcePeriodCounterpartySupplierAndType" finished-at="2026-12-16T14:38:12 EET" duration-ms="9111" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- historyFiltersResourcePeriodCounterpartySupplierAndType -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.storage.FlyPointOperationHistoryApiTest@64b0d1fa]" started-at="2026-12-16T14:38:12 EET" name="testTeardown" finished-at="2026-12-16T14:38:12 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.storage.FlyPointOperationHistoryApiTest@64b0d1fa]" started-at="2026-12-16T14:38:12 EET" name="testSetup" finished-at="2026-12-16T14:38:12 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="historyIncludesIncomingIssueIncidentAndInventoryAtSelectedPoint()[pri:0, instance:com.erp.tests.functional.storage.FlyPointOperationHistoryApiTest@64b0d1fa]" started-at="2026-12-16T14:38:12 EET" name="historyIncludesIncomingIssueIncidentAndInventoryAtSelectedPoint" finished-at="2026-12-16T14:38:18 EET" duration-ms="5717" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- historyIncludesIncomingIssueIncidentAndInventoryAtSelectedPoint -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.storage.FlyPointOperationHistoryApiTest@64b0d1fa]" started-at="2026-12-16T14:38:18 EET" name="testTeardown" finished-at="2026-12-16T14:38:18 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.storage.FlyPointOperationHistoryApiTest@64b0d1fa]" started-at="2026-12-16T14:38:18 EET" name="testSetup" finished-at="2026-12-16T14:38:18 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="incidentAtPointDebitsStockOnceAndCancellationRestoresHistory()[pri:0, instance:com.erp.tests.functional.storage.FlyPointOperationHistoryApiTest@64b0d1fa]" started-at="2026-12-16T14:38:18 EET" name="incidentAtPointDebitsStockOnceAndCancellationRestoresHistory" finished-at="2026-12-16T14:38:25 EET" duration-ms="7034" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- incidentAtPointDebitsStockOnceAndCancellationRestoresHistory -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.storage.FlyPointOperationHistoryApiTest@64b0d1fa]" started-at="2026-12-16T14:38:25 EET" name="testTeardown" finished-at="2026-12-16T14:38:25 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.storage.FlyPointOperationHistoryApiTest@64b0d1fa]" started-at="2026-12-16T14:38:25 EET" name="testSetup" finished-at="2026-12-16T14:38:25 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="keeperCanReadOwnedPointHistoryAndIsDeniedOnAnotherUnit()[pri:0, instance:com.erp.tests.functional.storage.FlyPointOperationHistoryApiTest@64b0d1fa]" started-at="2026-12-16T14:38:25 EET" name="keeperCanReadOwnedPointHistoryAndIsDeniedOnAnotherUnit" finished-at="2026-12-16T14:38:38 EET" duration-ms="13683" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- keeperCanReadOwnedPointHistoryAndIsDeniedOnAnotherUnit -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.storage.FlyPointOperationHistoryApiTest@64b0d1fa]" started-at="2026-12-16T14:38:38 EET" name="testTeardown" finished-at="2026-12-16T14:38:38 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.storage.FlyPointOperationHistoryApiTest@64b0d1fa]" started-at="2026-12-16T14:38:38 EET" name="testSetup" finished-at="2026-12-16T14:38:38 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="lowValueWriteOffAppearsOnceAndCancellationRestoresPointHistory()[pri:0, instance:com.erp.tests.functional.storage.FlyPointOperationHistoryApiTest@64b0d1fa]" started-at="2026-12-16T14:38:38 EET" name="lowValueWriteOffAppearsOnceAndCancellationRestoresPointHistory" finished-at="2026-12-16T14:38:45 EET" duration-ms="6846" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- lowValueWriteOffAppearsOnceAndCancellationRestoresPointHistory -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.storage.FlyPointOperationHistoryApiTest@64b0d1fa]" started-at="2026-12-16T14:38:45 EET" name="testTeardown" finished-at="2026-12-16T14:38:45 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.storage.FlyPointOperationHistoryApiTest@64b0d1fa]" started-at="2026-12-16T14:38:45 EET" name="testSetup" finished-at="2026-12-16T14:38:45 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="multipleEarliestDayMovementsKeepFullBalancesUnderCounterpartyAndPeriodFilters()[pri:0, instance:com.erp.tests.functional.storage.FlyPointOperationHistoryApiTest@64b0d1fa]" started-at="2026-12-16T14:38:45 EET" name="multipleEarliestDayMovementsKeepFullBalancesUnderCounterpartyAndPeriodFilters" finished-at="2026-12-16T14:39:07 EET" duration-ms="21917" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- multipleEarliestDayMovementsKeepFullBalancesUnderCounterpartyAndPeriodFilters -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.storage.FlyPointOperationHistoryApiTest@64b0d1fa]" started-at="2026-12-16T14:39:07 EET" name="testTeardown" finished-at="2026-12-16T14:39:07 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.storage.FlyPointOperationHistoryApiTest@64b0d1fa]" started-at="2026-12-16T14:39:07 EET" name="testSetup" finished-at="2026-12-16T14:39:07 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="openingSnapshotKeepsMultipleBackdatedMovementsAndFilteredBalancesConsistent()[pri:0, instance:com.erp.tests.functional.storage.FlyPointOperationHistoryApiTest@64b0d1fa]" started-at="2026-12-16T14:39:07 EET" name="openingSnapshotKeepsMultipleBackdatedMovementsAndFilteredBalancesConsistent" finished-at="2026-12-16T14:40:05 EET" duration-ms="57926" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- openingSnapshotKeepsMultipleBackdatedMovementsAndFilteredBalancesConsistent -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.storage.FlyPointOperationHistoryApiTest@64b0d1fa]" started-at="2026-12-16T14:40:05 EET" name="testTeardown" finished-at="2026-12-16T14:40:05 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.storage.FlyPointOperationHistoryApiTest@64b0d1fa]" started-at="2026-12-16T14:40:05 EET" name="testSetup" finished-at="2026-12-16T14:40:05 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="sequentialEarliestBackdatedReceiptMatchesDailyEndWithoutSnapshot()[pri:0, instance:com.erp.tests.functional.storage.FlyPointOperationHistoryApiTest@64b0d1fa]" started-at="2026-12-16T14:40:05 EET" name="sequentialEarliestBackdatedReceiptMatchesDailyEndWithoutSnapshot" finished-at="2026-12-16T14:41:06 EET" duration-ms="60884" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- sequentialEarliestBackdatedReceiptMatchesDailyEndWithoutSnapshot -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.storage.FlyPointOperationHistoryApiTest@64b0d1fa]" started-at="2026-12-16T14:41:06 EET" name="testTeardown" finished-at="2026-12-16T14:41:06 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.storage.FlyPointOperationHistoryApiTest@64b0d1fa]" started-at="2026-12-16T14:41:06 EET" name="testSetup" finished-at="2026-12-16T14:41:06 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="simultaneousReceiptsKeepOneHistoryRowPerMovementAndPreserveStock()[pri:0, instance:com.erp.tests.functional.storage.FlyPointOperationHistoryApiTest@64b0d1fa]" started-at="2026-12-16T14:41:06 EET" name="simultaneousReceiptsKeepOneHistoryRowPerMovementAndPreserveStock" finished-at="2026-12-16T14:42:04 EET" duration-ms="58291" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- simultaneousReceiptsKeepOneHistoryRowPerMovementAndPreserveStock -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.storage.FlyPointOperationHistoryApiTest@64b0d1fa]" started-at="2026-12-16T14:42:04 EET" name="testTeardown" finished-at="2026-12-16T14:42:04 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="cleanUpHistoryFixtures()[pri:0, instance:com.erp.tests.functional.storage.FlyPointOperationHistoryApiTest@64b0d1fa]" started-at="2026-12-16T14:42:04 EET" name="cleanUpHistoryFixtures" finished-at="2026-12-16T14:43:22 EET" duration-ms="77671" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanUpHistoryFixtures -->
+        <test-method is-config="true" signature="classTeardown()[pri:0, instance:com.erp.tests.functional.storage.FlyPointOperationHistoryApiTest@64b0d1fa]" started-at="2026-12-16T14:43:22 EET" name="classTeardown" finished-at="2026-12-16T14:43:22 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- classTeardown -->
+      </class> <!-- com.erp.tests.functional.storage.FlyPointOperationHistoryApiTest -->
+    </test> <!-- Fly point history API -->
+    <test started-at="2026-12-16T14:43:22 EET" name="Fly point history and stocks UI" finished-at="2026-12-16T14:47:17 EET" duration-ms="234490">
+      <class name="com.erp.tests.ui.FlyPointsUiTest">
+        <test-method is-config="true" signature="globalSetup()[pri:0, instance:com.erp.tests.ui.FlyPointsUiTest@2b44d6d0]" started-at="2026-12-16T14:33:34 EET" name="globalSetup" finished-at="2026-12-16T14:33:44 EET" duration-ms="9642" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- globalSetup -->
+        <test-method is-config="true" signature="baseTestClassSetup()[pri:0, instance:com.erp.tests.ui.FlyPointsUiTest@2b44d6d0]" started-at="2026-12-16T14:43:22 EET" name="baseTestClassSetup" finished-at="2026-12-16T14:43:43 EET" duration-ms="20888" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- baseTestClassSetup -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.FlyPointsUiTest@2b44d6d0]" started-at="2026-12-16T14:43:43 EET" name="testSetup" finished-at="2026-12-16T14:43:43 EET" duration-ms="166" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="operationHistoryTableExposesRequestedColumnsAndFilters()[pri:0, instance:com.erp.tests.ui.FlyPointsUiTest@2b44d6d0]" started-at="2026-12-16T14:43:43 EET" name="operationHistoryTableExposesRequestedColumnsAndFilters" finished-at="2026-12-16T14:43:49 EET" duration-ms="5768" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- operationHistoryTableExposesRequestedColumnsAndFilters -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.FlyPointsUiTest@2b44d6d0]" started-at="2026-12-16T14:43:49 EET" name="uiTestTeardown" finished-at="2026-12-16T14:43:49 EET" duration-ms="6" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.FlyPointsUiTest@2b44d6d0]" started-at="2026-12-16T14:43:49 EET" name="testTeardown" finished-at="2026-12-16T14:43:49 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.FlyPointsUiTest@2b44d6d0]" started-at="2026-12-16T14:43:49 EET" name="testSetup" finished-at="2026-12-16T14:43:49 EET" duration-ms="118" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="historyFiltersRealMovementsAndShowsSignedAmounts()[pri:0, instance:com.erp.tests.ui.FlyPointsUiTest@2b44d6d0]" started-at="2026-12-16T14:43:49 EET" name="historyFiltersRealMovementsAndShowsSignedAmounts" finished-at="2026-12-16T14:44:41 EET" duration-ms="51846" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- historyFiltersRealMovementsAndShowsSignedAmounts -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.FlyPointsUiTest@2b44d6d0]" started-at="2026-12-16T14:44:41 EET" name="uiTestTeardown" finished-at="2026-12-16T14:44:41 EET" duration-ms="7" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.FlyPointsUiTest@2b44d6d0]" started-at="2026-12-16T14:44:41 EET" name="testTeardown" finished-at="2026-12-16T14:44:41 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.FlyPointsUiTest@2b44d6d0]" started-at="2026-12-16T14:44:41 EET" name="testSetup" finished-at="2026-12-16T14:44:41 EET" duration-ms="120" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="dailySummaryMatchesExpandedMovementsAndCurrentStock()[pri:0, instance:com.erp.tests.ui.FlyPointsUiTest@2b44d6d0]" started-at="2026-12-16T14:44:41 EET" name="dailySummaryMatchesExpandedMovementsAndCurrentStock" finished-at="2026-12-16T14:45:14 EET" duration-ms="32277" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- dailySummaryMatchesExpandedMovementsAndCurrentStock -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.FlyPointsUiTest@2b44d6d0]" started-at="2026-12-16T14:45:14 EET" name="uiTestTeardown" finished-at="2026-12-16T14:45:14 EET" duration-ms="7" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.FlyPointsUiTest@2b44d6d0]" started-at="2026-12-16T14:45:14 EET" name="testTeardown" finished-at="2026-12-16T14:45:14 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.FlyPointsUiTest@2b44d6d0]" started-at="2026-12-16T14:45:14 EET" name="testSetup" finished-at="2026-12-16T14:45:14 EET" duration-ms="115" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="earliestBackdatedDetailsMatchDailyEndsAndStayCorrectUnderUiFilters()[pri:0, instance:com.erp.tests.ui.FlyPointsUiTest@2b44d6d0]" started-at="2026-12-16T14:45:14 EET" name="earliestBackdatedDetailsMatchDailyEndsAndStayCorrectUnderUiFilters" finished-at="2026-12-16T14:46:14 EET" duration-ms="60497" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- earliestBackdatedDetailsMatchDailyEndsAndStayCorrectUnderUiFilters -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.FlyPointsUiTest@2b44d6d0]" started-at="2026-12-16T14:46:14 EET" name="uiTestTeardown" finished-at="2026-12-16T14:46:14 EET" duration-ms="4" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.FlyPointsUiTest@2b44d6d0]" started-at="2026-12-16T14:46:14 EET" name="testTeardown" finished-at="2026-12-16T14:46:14 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.FlyPointsUiTest@2b44d6d0]" started-at="2026-12-16T14:46:14 EET" name="testSetup" finished-at="2026-12-16T14:46:14 EET" duration-ms="91" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="pointCardOpensDetailWithStocksAsDefaultTab()[pri:50, instance:com.erp.tests.ui.FlyPointsUiTest@2b44d6d0]" started-at="2026-12-16T14:46:14 EET" name="pointCardOpensDetailWithStocksAsDefaultTab" finished-at="2026-12-16T14:46:18 EET" duration-ms="3120" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- pointCardOpensDetailWithStocksAsDefaultTab -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.FlyPointsUiTest@2b44d6d0]" started-at="2026-12-16T14:46:18 EET" name="uiTestTeardown" finished-at="2026-12-16T14:46:18 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.FlyPointsUiTest@2b44d6d0]" started-at="2026-12-16T14:46:18 EET" name="testTeardown" finished-at="2026-12-16T14:46:18 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.FlyPointsUiTest@2b44d6d0]" started-at="2026-12-16T14:46:18 EET" name="testSetup" finished-at="2026-12-16T14:46:18 EET" duration-ms="77" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="stocksTabShowsInventoryScopedToFlyPoint()[pri:60, instance:com.erp.tests.ui.FlyPointsUiTest@2b44d6d0]" started-at="2026-12-16T14:46:18 EET" name="stocksTabShowsInventoryScopedToFlyPoint" finished-at="2026-12-16T14:46:28 EET" duration-ms="10552" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- stocksTabShowsInventoryScopedToFlyPoint -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.FlyPointsUiTest@2b44d6d0]" started-at="2026-12-16T14:46:28 EET" name="uiTestTeardown" finished-at="2026-12-16T14:46:28 EET" duration-ms="6" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.FlyPointsUiTest@2b44d6d0]" started-at="2026-12-16T14:46:28 EET" name="testTeardown" finished-at="2026-12-16T14:46:28 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="cleanupFlyPointsScenario()[pri:0, instance:com.erp.tests.ui.FlyPointsUiTest@2b44d6d0]" started-at="2026-12-16T14:46:28 EET" name="cleanupFlyPointsScenario" finished-at="2026-12-16T14:47:17 EET" duration-ms="48064" status="FAIL">
+          <exception class="org.assertj.core.error.AssertJMultipleFailuresError">
+            <message>
+              <![CDATA[
+Multiple Failures (22 failures)
+-- failure 1 --
+Expecting value to be false but was true
+at FlyPointsUiTest.lambda$cleanupFlyPointsScenario$1(FlyPointsUiTest.java:122)
+-- failure 2 --
+Expecting value to be false but was true
+at FlyPointsUiTest.lambda$cleanupFlyPointsScenario$1(FlyPointsUiTest.java:122)
+-- failure 3 --
+Expecting value to be false but was true
+at FlyPointsUiTest.lambda$cleanupFlyPointsScenario$1(FlyPointsUiTest.java:122)
+-- failure 4 --
+Expecting value to be false but was true
+at FlyPointsUiTest.lambda$cleanupFlyPointsScenario$1(FlyPointsUiTest.java:122)
+-- failure 5 --
+Expecting value to be false but was true
+at FlyPointsUiTest.lambda$cleanupFlyPointsScenario$1(FlyPointsUiTest.java:122)
+-- failure 6 --
+Expecting value to be false but was true
+at FlyPointsUiTest.lambda$cleanupFlyPointsScenario$1(FlyPointsUiTest.java:122)
+-- failure 7 --
+Expecting value to be false but was true
+at FlyPointsUiTest.lambda$cleanupFlyPointsScenario$1(FlyPointsUiTest.java:122)
+-- failure 8 --
+Expecting value to be false but was true
+at FlyPointsUiTest.lambda$cleanupFlyPointsScenario$1(FlyPointsUiTest.java:122)
+-- failure 9 --
+Expecting value to be false but was true
+at FlyPointsUiTest.lambda$cleanupFlyPointsScenario$1(FlyPointsUiTest.java:122)
+-- failure 10 --
+Expecting value to be false but was true
+at FlyPointsUiTest.lambda$cleanupFlyPointsScenario$1(FlyPointsUiTest.java:122)
+-- failure 11 --
+Expecting value to be false but was true
+at FlyPointsUiTest.lambda$cleanupFlyPointsScenario$1(FlyPointsUiTest.java:122)
+-- failure 12 --
+Expecting value to be false but was true
+at FlyPointsUiTest.lambda$cleanupFlyPointsScenario$1(FlyPointsUiTest.java:122)
+-- failure 13 --
+Expecting value to be false but was true
+at FlyPointsUiTest.lambda$cleanupFlyPointsScenario$1(FlyPointsUiTest.java:122)
+-- failure 14 --
+Expecting value to be false but was true
+at FlyPointsUiTest.lambda$cleanupFlyPointsScenario$1(FlyPointsUiTest.java:122)
+-- failure 15 --
+Expecting value to be false but was true
+at FlyPointsUiTest.lambda$cleanupFlyPointsScenario$1(FlyPointsUiTest.java:122)
+-- failure 16 --
+Expecting value to be false but was true
+at FlyPointsUiTest.lambda$cleanupFlyPointsScenario$1(FlyPointsUiTest.java:122)
+-- failure 17 --
+Expecting value to be false but was true
+at FlyPointsUiTest.lambda$cleanupFlyPointsScenario$1(FlyPointsUiTest.java:122)
+-- failure 18 --
+Expecting actual:
+  400
+to be in:
+  [200, 204]
+at FlyPointsUiTest.lambda$cleanupFlyPointsScenario$2(FlyPointsUiTest.java:126)
+-- failure 19 --
+Expecting actual:
+  400
+to be in:
+  [200, 204]
+at FlyPointsUiTest.lambda$cleanupFlyPointsScenario$2(FlyPointsUiTest.java:126)
+-- failure 20 --
+Expecting actual:
+  400
+to be in:
+  [200, 204]
+at FlyPointsUiTest.lambda$cleanupFlyPointsScenario$2(FlyPointsUiTest.java:126)
+-- failure 21 --
+Expecting actual:
+  400
+to be in:
+  [200, 204]
+at FlyPointsUiTest.lambda$cleanupFlyPointsScenario$2(FlyPointsUiTest.java:126)
+-- failure 22 --
+Expecting actual:
+  400
+to be in:
+  [200, 204]
+at FlyPointsUiTest.lambda$cleanupFlyPointsScenario$2(FlyPointsUiTest.java:126)]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[org.assertj.core.error.AssertJMultipleFailuresError: 
+Multiple Failures (22 failures)
+-- failure 1 --
+Expecting value to be false but was true
+at FlyPointsUiTest.lambda$cleanupFlyPointsScenario$1(FlyPointsUiTest.java:122)
+-- failure 2 --
+Expecting value to be false but was true
+at FlyPointsUiTest.lambda$cleanupFlyPointsScenario$1(FlyPointsUiTest.java:122)
+-- failure 3 --
+Expecting value to be false but was true
+at FlyPointsUiTest.lambda$cleanupFlyPointsScenario$1(FlyPointsUiTest.java:122)
+-- failure 4 --
+Expecting value to be false but was true
+at FlyPointsUiTest.lambda$cleanupFlyPointsScenario$1(FlyPointsUiTest.java:122)
+-- failure 5 --
+Expecting value to be false but was true
+at FlyPointsUiTest.lambda$cleanupFlyPointsScenario$1(FlyPointsUiTest.java:122)
+-- failure 6 --
+Expecting value to be false but was true
+at FlyPointsUiTest.lambda$cleanupFlyPointsScenario$1(FlyPointsUiTest.java:122)
+-- failure 7 --
+Expecting value to be false but was true
+at FlyPointsUiTest.lambda$cleanupFlyPointsScenario$1(FlyPointsUiTest.java:122)
+-- failure 8 --
+Expecting value to be false but was true
+at FlyPointsUiTest.lambda$cleanupFlyPointsScenario$1(FlyPointsUiTest.java:122)
+-- failure 9 --
+Expecting value to be false but was true
+at FlyPointsUiTest.lambda$cleanupFlyPointsScenario$1(FlyPointsUiTest.java:122)
+-- failure 10 --
+Expecting value to be false but was true
+at FlyPointsUiTest.lambda$cleanupFlyPointsScenario$1(FlyPointsUiTest.java:122)
+-- failure 11 --
+Expecting value to be false but was true
+at FlyPointsUiTest.lambda$cleanupFlyPointsScenario$1(FlyPointsUiTest.java:122)
+-- failure 12 --
+Expecting value to be false but was true
+at FlyPointsUiTest.lambda$cleanupFlyPointsScenario$1(FlyPointsUiTest.java:122)
+-- failure 13 --
+Expecting value to be false but was true
+at FlyPointsUiTest.lambda$cleanupFlyPointsScenario$1(FlyPointsUiTest.java:122)
+-- failure 14 --
+Expecting value to be false but was true
+at FlyPointsUiTest.lambda$cleanupFlyPointsScenario$1(FlyPointsUiTest.java:122)
+-- failure 15 --
+Expecting value to be false but was true
+at FlyPointsUiTest.lambda$cleanupFlyPointsScenario$1(FlyPointsUiTest.java:122)
+-- failure 16 --
+Expecting value to be false but was true
+at FlyPointsUiTest.lambda$cleanupFlyPointsScenario$1(FlyPointsUiTest.java:122)
+-- failure 17 --
+Expecting value to be false but was true
+at FlyPointsUiTest.lambda$cleanupFlyPointsScenario$1(FlyPointsUiTest.java:122)
+-- failure 18 --
+Expecting actual:
+  400
+to be in:
+  [200, 204]
+at FlyPointsUiTest.lambda$cleanupFlyPointsScenario$2(FlyPointsUiTest.java:126)
+-- failure 19 --
+Expecting actual:
+  400
+to be in:
+  [200, 204]
+at FlyPointsUiTest.lambda$cleanupFlyPointsScenario$2(FlyPointsUiTest.java:126)
+-- failure 20 --
+Expecting actual:
+  400
+to be in:
+  [200, 204]
+at FlyPointsUiTest.lambda$cleanupFlyPointsScenario$2(FlyPointsUiTest.java:126)
+-- failure 21 --
+Expecting actual:
+  400
+to be in:
+  [200, 204]
+at FlyPointsUiTest.lambda$cleanupFlyPointsScenario$2(FlyPointsUiTest.java:126)
+-- failure 22 --
+Expecting actual:
+  400
+to be in:
+  [200, 204]
+at FlyPointsUiTest.lambda$cleanupFlyPointsScenario$2(FlyPointsUiTest.java:126)
+at com.erp.tests.ui.FlyPointsUiTest.cleanupFlyPointsScenario(FlyPointsUiTest.java:120)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)
+at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethodConsideringTimeout(MethodInvocationHelper.java:71)
+at org.testng.internal.invokers.ConfigInvoker.invokeConfigurationMethod(ConfigInvoker.java:400)
+at org.testng.internal.invokers.ConfigInvoker.invokeConfigurations(ConfigInvoker.java:333)
+at org.testng.internal.invokers.TestMethodWorker.invokeAfterClassConfigurations(TestMethodWorker.java:238)
+at org.testng.internal.invokers.TestMethodWorker.invokeAfterClassMethods(TestMethodWorker.java:223)
+at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:137)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+at org.testng.TestRunner.privateRun(TestRunner.java:739)
+at org.testng.TestRunner.run(TestRunner.java:614)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+at org.testng.TestNG.runSuites(TestNG.java:1112)
+at org.testng.TestNG.run(TestNG.java:1079)
+at org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:308)
+at org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:71)
+at org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:113)
+at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+]]>
+            </full-stacktrace>
+          </exception> <!-- org.assertj.core.error.AssertJMultipleFailuresError -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupFlyPointsScenario -->
+        <test-method is-config="true" signature="classTeardown()[pri:0, instance:com.erp.tests.ui.FlyPointsUiTest@2b44d6d0]" started-at="2026-12-16T14:47:17 EET" name="classTeardown" finished-at="2026-12-16T14:47:17 EET" duration-ms="6" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- classTeardown -->
+        <test-method is-config="true" signature="globalTeardown()[pri:0, instance:com.erp.tests.ui.FlyPointsUiTest@2b44d6d0]" started-at="2026-12-16T14:47:17 EET" name="globalTeardown" finished-at="2026-12-16T14:47:17 EET" duration-ms="147" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- globalTeardown -->
+      </class> <!-- com.erp.tests.ui.FlyPointsUiTest -->
+    </test> <!-- Fly point history and stocks UI -->
+  </suite> <!-- Fly Point Operation History -->
+</testng-results>

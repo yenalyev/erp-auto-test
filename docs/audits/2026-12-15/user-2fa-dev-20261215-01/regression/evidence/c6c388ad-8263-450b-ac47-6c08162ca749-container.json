@@ -1,0 +1,37 @@
+{
+  "uuid": "c6c388ad-8263-450b-ac47-6c08162ca749",
+  "name": "com.erp.tests.ui.UsersAdminUiTest",
+  "children": [
+    "d13499f0-fc95-4ef6-a9d8-684c6068f2b8",
+    "110a731c-0c81-4cca-a7b8-4ec43303f25d",
+    "9b00db7e-443f-4d37-93f0-b0b6a3474923"
+  ],
+  "befores": [
+    {
+      "name": "baseTestClassSetup",
+      "status": "passed",
+      "stage": "finished",
+      "description": "",
+      "steps": [],
+      "attachments": [],
+      "parameters": [],
+      "start": 1797343724221,
+      "stop": 1797343724295
+    }
+  ],
+  "afters": [
+    {
+      "name": "classTeardown",
+      "status": "passed",
+      "stage": "finished",
+      "description": "",
+      "steps": [],
+      "attachments": [],
+      "parameters": [],
+      "start": 1797343765302,
+      "stop": 1797343765330
+    }
+  ],
+  "start": 1797343724162,
+  "stop": 1797343765336
+}

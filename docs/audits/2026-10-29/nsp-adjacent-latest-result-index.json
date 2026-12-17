@@ -1,0 +1,208 @@
+{
+  "counts": {
+    "PASS": 23,
+    "FAIL": 2
+  },
+  "results": {
+    "TC-NSP-ADJ-API-012": {
+      "testCaseId": "TC-NSP-ADJ-API-012",
+      "status": "PASS",
+      "durationMs": 26354,
+      "executedAt": "2026-10-29T10:59:23",
+      "errorMessage": null,
+      "runId": "nsp-adjacent-verified-20261029"
+    },
+    "TC-NSP-ADJ-API-010": {
+      "testCaseId": "TC-NSP-ADJ-API-010",
+      "status": "PASS",
+      "durationMs": 32068,
+      "executedAt": "2026-10-29T11:06:14",
+      "errorMessage": null,
+      "runId": "nsp-adjacent-defect-retest-20261029"
+    },
+    "TC-NSP-ADJ-API-011": {
+      "testCaseId": "TC-NSP-ADJ-API-011",
+      "status": "PASS",
+      "durationMs": 9589,
+      "executedAt": "2026-10-29T11:00:34",
+      "errorMessage": null,
+      "runId": "nsp-adjacent-verified-20261029"
+    },
+    "TC-NSP-ADJ-API-014": {
+      "testCaseId": "TC-NSP-ADJ-API-014",
+      "status": "FAIL",
+      "durationMs": 12357,
+      "executedAt": "2026-10-29T11:07:07",
+      "errorMessage": "[{\"errors\":[{\"field\":null,\"messages\":[\"Неможливо відмінити виробництво — продукт \\\"nsp-transfer-b44eb7f2-daca-417a-9de8-0847f265ac17-product\\\" вже було частково або повністю використано з цієї партії\"]}]}] \nexpected: 200\n but was: 400",
+      "runId": "nsp-adjacent-defect-retest-20261029"
+    },
+    "TC-NSP-ADJ-API-013": {
+      "testCaseId": "TC-NSP-ADJ-API-013",
+      "status": "FAIL",
+      "durationMs": 8568,
+      "executedAt": "2026-10-29T11:01:17",
+      "errorMessage": "[{\"errors\":[{\"field\":null,\"messages\":[\"Неможливо відмінити виробництво — продукт \\\"nsp-transfer-759d9c32-e046-4a3f-98c4-e7e0fb39fa05-product\\\" вже було частково або повністю використано з цієї партії\"]}]}] \nexpected: 200\n but was: 400",
+      "runId": "nsp-adjacent-verified-20261029"
+    },
+    "TC-NSP-ADJ-API-005": {
+      "testCaseId": "TC-NSP-ADJ-API-005",
+      "status": "PASS",
+      "durationMs": 22266,
+      "executedAt": "2026-10-29T11:01:40",
+      "errorMessage": null,
+      "runId": "nsp-adjacent-verified-20261029"
+    },
+    "TC-NSP-ADJ-API-020": {
+      "testCaseId": "TC-NSP-ADJ-API-020",
+      "status": "PASS",
+      "durationMs": 24602,
+      "executedAt": "2026-10-29T11:02:19",
+      "errorMessage": null,
+      "runId": "nsp-adjacent-verified-20261029"
+    },
+    "TC-NSP-ADJ-API-006": {
+      "testCaseId": "TC-NSP-ADJ-API-006",
+      "status": "PASS",
+      "durationMs": 10859,
+      "executedAt": "2026-10-29T11:03:04",
+      "errorMessage": null,
+      "runId": "nsp-adjacent-verified-20261029"
+    },
+    "TC-NSP-ADJ-API-015": {
+      "testCaseId": "TC-NSP-ADJ-API-015",
+      "status": "PASS",
+      "durationMs": 28974,
+      "executedAt": "2026-10-29T11:08:21",
+      "errorMessage": null,
+      "runId": "nsp-adjacent-viewer-retest-20261029"
+    },
+    "TC-NSP-ADJ-API-019": {
+      "testCaseId": "TC-NSP-ADJ-API-019",
+      "status": "PASS",
+      "durationMs": 10014,
+      "executedAt": "2026-10-29T11:04:12",
+      "errorMessage": null,
+      "runId": "nsp-adjacent-verified-20261029"
+    },
+    "TC-NSP-ADJ-API-002": {
+      "testCaseId": "TC-NSP-ADJ-API-002",
+      "status": "PASS",
+      "durationMs": 22991,
+      "executedAt": "2026-10-29T11:07:35",
+      "errorMessage": null,
+      "runId": "nsp-adjacent-defect-retest-20261029"
+    },
+    "TC-NSP-ADJ-API-009": {
+      "testCaseId": "TC-NSP-ADJ-API-009",
+      "status": "PASS",
+      "durationMs": 20002,
+      "executedAt": "2026-10-29T11:05:02",
+      "errorMessage": null,
+      "runId": "nsp-adjacent-verified-20261029"
+    },
+    "TC-NSP-ADJ-API-007": {
+      "testCaseId": "TC-NSP-ADJ-API-007",
+      "status": "PASS",
+      "durationMs": 16510,
+      "executedAt": "2026-10-29T11:05:41",
+      "errorMessage": null,
+      "runId": "nsp-adjacent-verified-20261029"
+    },
+    "TC-NSP-ADJ-API-003": {
+      "testCaseId": "TC-NSP-ADJ-API-003",
+      "status": "PASS",
+      "durationMs": 13722,
+      "executedAt": "2026-10-29T11:08:15",
+      "errorMessage": null,
+      "runId": "nsp-adjacent-defect-retest-20261029"
+    },
+    "TC-NSP-ADJ-API-017": {
+      "testCaseId": "TC-NSP-ADJ-API-017",
+      "status": "PASS",
+      "durationMs": 13357,
+      "executedAt": "2026-10-29T11:06:39",
+      "errorMessage": null,
+      "runId": "nsp-adjacent-verified-20261029"
+    },
+    "TC-NSP-ADJ-API-018": {
+      "testCaseId": "TC-NSP-ADJ-API-018",
+      "status": "PASS",
+      "durationMs": 9348,
+      "executedAt": "2026-10-29T11:09:16",
+      "errorMessage": null,
+      "runId": "nsp-adjacent-viewer-retest-20261029"
+    },
+    "TC-NSP-ADJ-API-016": {
+      "testCaseId": "TC-NSP-ADJ-API-016",
+      "status": "PASS",
+      "durationMs": 15903,
+      "executedAt": "2026-10-29T11:07:36",
+      "errorMessage": null,
+      "runId": "nsp-adjacent-verified-20261029"
+    },
+    "TC-NSP-ADJ-API-008": {
+      "testCaseId": "TC-NSP-ADJ-API-008",
+      "status": "PASS",
+      "durationMs": 19042,
+      "executedAt": "2026-10-29T11:08:04",
+      "errorMessage": null,
+      "runId": "nsp-adjacent-verified-20261029"
+    },
+    "TC-NSP-ADJ-API-001": {
+      "testCaseId": "TC-NSP-ADJ-API-001",
+      "status": "PASS",
+      "durationMs": 15371,
+      "executedAt": "2026-10-29T11:08:50",
+      "errorMessage": null,
+      "runId": "nsp-adjacent-defect-retest-20261029"
+    },
+    "TC-NSP-ADJ-API-004": {
+      "testCaseId": "TC-NSP-ADJ-API-004",
+      "status": "PASS",
+      "durationMs": 13254,
+      "executedAt": "2026-10-29T11:09:19",
+      "errorMessage": null,
+      "runId": "nsp-adjacent-defect-retest-20261029"
+    },
+    "TC-NSP-ADJ-UI-003": {
+      "testCaseId": "TC-NSP-ADJ-UI-003",
+      "status": "PASS",
+      "durationMs": 17110,
+      "executedAt": "2026-10-29T11:09:35",
+      "errorMessage": null,
+      "runId": "nsp-adjacent-verified-20261029"
+    },
+    "TC-NSP-ADJ-UI-001": {
+      "testCaseId": "TC-NSP-ADJ-UI-001",
+      "status": "PASS",
+      "durationMs": 19928,
+      "executedAt": "2026-10-29T11:10:09",
+      "errorMessage": null,
+      "runId": "nsp-adjacent-verified-20261029"
+    },
+    "TC-NSP-MOVE-UI-001": {
+      "testCaseId": "TC-NSP-MOVE-UI-001",
+      "status": "PASS",
+      "durationMs": 15264,
+      "executedAt": "2026-10-29T11:10:44",
+      "errorMessage": null,
+      "runId": "nsp-adjacent-verified-20261029"
+    },
+    "TC-NSP-MOVE-UI-002": {
+      "testCaseId": "TC-NSP-MOVE-UI-002",
+      "status": "PASS",
+      "durationMs": 18934,
+      "executedAt": "2026-10-29T11:11:15",
+      "errorMessage": null,
+      "runId": "nsp-adjacent-verified-20261029"
+    },
+    "TC-NSP-ADJ-UI-002": {
+      "testCaseId": "TC-NSP-ADJ-UI-002",
+      "status": "PASS",
+      "durationMs": 17466,
+      "executedAt": "2026-10-29T11:11:50",
+      "errorMessage": null,
+      "runId": "nsp-adjacent-verified-20261029"
+    }
+  }
+}

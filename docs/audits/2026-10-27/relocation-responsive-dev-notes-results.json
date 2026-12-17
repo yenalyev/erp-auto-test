@@ -1,0 +1,120 @@
+{
+  "source": "target\\surefire-reports\\testng-results.xml",
+  "environment": "dev",
+  "invocations": {
+    "PASS": 2
+  },
+  "cases": {
+    "PASS": 1
+  },
+  "configurationFailures": [],
+  "tests": [
+    {
+      "method": "fullTable",
+      "status": "PASS",
+      "durationMs": 13856,
+      "startedAt": "2026-10-27T18:47:10 EET",
+      "parameters": [
+        "\n                1920\n              "
+      ],
+      "error": "",
+      "stack": "",
+      "testCaseId": "TC-REL-RESP-UI-001"
+    },
+    {
+      "method": "fullTable",
+      "status": "PASS",
+      "durationMs": 11743,
+      "startedAt": "2026-10-27T18:47:24 EET",
+      "parameters": [
+        "\n                2048\n              "
+      ],
+      "error": "",
+      "stack": "",
+      "testCaseId": "TC-REL-RESP-UI-001"
+    }
+  ],
+  "configurations": [
+    {
+      "method": "baseTestClassSetup",
+      "status": "PASS",
+      "durationMs": 17454,
+      "startedAt": "2026-10-27T18:46:52 EET",
+      "parameters": [],
+      "error": "",
+      "stack": ""
+    },
+    {
+      "method": "testSetup",
+      "status": "PASS",
+      "durationMs": 142,
+      "startedAt": "2026-10-27T18:47:10 EET",
+      "parameters": [],
+      "error": "",
+      "stack": ""
+    },
+    {
+      "method": "uiTestTeardown",
+      "status": "PASS",
+      "durationMs": 7,
+      "startedAt": "2026-10-27T18:47:24 EET",
+      "parameters": [],
+      "error": "",
+      "stack": ""
+    },
+    {
+      "method": "testTeardown",
+      "status": "PASS",
+      "durationMs": 2,
+      "startedAt": "2026-10-27T18:47:24 EET",
+      "parameters": [],
+      "error": "",
+      "stack": ""
+    },
+    {
+      "method": "testSetup",
+      "status": "PASS",
+      "durationMs": 108,
+      "startedAt": "2026-10-27T18:47:24 EET",
+      "parameters": [],
+      "error": "",
+      "stack": ""
+    },
+    {
+      "method": "uiTestTeardown",
+      "status": "PASS",
+      "durationMs": 5,
+      "startedAt": "2026-10-27T18:47:36 EET",
+      "parameters": [],
+      "error": "",
+      "stack": ""
+    },
+    {
+      "method": "testTeardown",
+      "status": "PASS",
+      "durationMs": 1,
+      "startedAt": "2026-10-27T18:47:36 EET",
+      "parameters": [],
+      "error": "",
+      "stack": ""
+    },
+    {
+      "method": "cleanupResponsiveData",
+      "status": "PASS",
+      "durationMs": 33739,
+      "startedAt": "2026-10-27T18:47:36 EET",
+      "parameters": [],
+      "error": "",
+      "stack": ""
+    },
+    {
+      "method": "classTeardown",
+      "status": "PASS",
+      "durationMs": 5,
+      "startedAt": "2026-10-27T18:48:10 EET",
+      "parameters": [],
+      "error": "",
+      "stack": ""
+    }
+  ]
+}

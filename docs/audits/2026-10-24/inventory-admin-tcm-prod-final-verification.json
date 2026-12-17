@@ -1,0 +1,50 @@
+{
+  "featureDbId": 179,
+  "featureId": "REQ-INV-ADMIN",
+  "documentationVerified": true,
+  "criteriaVerified": 3,
+  "cases": [
+    {
+      "testId": "TC-INV-ADMIN-API-001",
+      "status": "PASS",
+      "automation": true
+    },
+    {
+      "testId": "TC-INV-ADMIN-API-002",
+      "status": "PASS",
+      "automation": true
+    },
+    {
+      "testId": "TC-INV-ADMIN-UI-001",
+      "status": "FAIL",
+      "automation": true
+    },
+    {
+      "testId": "TC-INV-ADMIN-UI-002",
+      "status": "FAIL",
+      "automation": true
+    },
+    {
+      "testId": "TC-INV-ADMIN-UI-003",
+      "status": "FAIL",
+      "automation": true
+    },
+    {
+      "testId": "TC-INV-ADMIN-UI-004",
+      "status": "FAIL",
+      "automation": true
+    },
+    {
+      "testId": "TC-INV-ADMIN-UI-005",
+      "status": "FAIL",
+      "automation": true
+    },
+    {
+      "testId": "TC-INV-ADMIN-UI-006",
+      "status": "FAIL",
+      "automation": true
+    }
+  ],
+  "runId": 167,
+  "result": "SUCCESS"
+}

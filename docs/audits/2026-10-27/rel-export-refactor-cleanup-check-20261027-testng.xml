@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testng-results ignored="0" total="1" passed="1" failed="0" skipped="0">
+  <reporter-output>
+  </reporter-output>
+  <suite started-at="2026-10-27T14:07:48 EET" name="Surefire suite" finished-at="2026-10-27T14:08:38 EET" duration-ms="50024">
+    <groups>
+    </groups>
+    <test started-at="2026-10-27T14:07:48 EET" name="Surefire test" finished-at="2026-10-27T14:08:38 EET" duration-ms="50024">
+      <class name="com.erp.tests.functional.relocation.RelocationBatchTechMapExportTest">
+        <test-method is-config="true" signature="globalSetup()[pri:0, instance:com.erp.tests.functional.relocation.RelocationBatchTechMapExportTest@1a0d96a5]" started-at="2026-10-27T14:07:40 EET" name="globalSetup" finished-at="2026-10-27T14:07:48 EET" duration-ms="7854" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- globalSetup -->
+        <test-method is-config="true" signature="baseTestClassSetup()[pri:0, instance:com.erp.tests.functional.relocation.RelocationBatchTechMapExportTest@1a0d96a5]" started-at="2026-10-27T14:07:48 EET" name="baseTestClassSetup" finished-at="2026-10-27T14:07:48 EET" duration-ms="8" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- baseTestClassSetup -->
+        <test-method is-config="true" signature="setupFunctionalContext()[pri:0, instance:com.erp.tests.functional.relocation.RelocationBatchTechMapExportTest@1a0d96a5]" started-at="2026-10-27T14:07:48 EET" name="setupFunctionalContext" finished-at="2026-10-27T14:07:48 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- setupFunctionalContext -->
+        <test-method is-config="true" signature="prepareExportScenario()[pri:0, instance:com.erp.tests.functional.relocation.RelocationBatchTechMapExportTest@1a0d96a5]" started-at="2026-10-27T14:07:48 EET" name="prepareExportScenario" finished-at="2026-10-27T14:08:13 EET" depends-on-methods="com.erp.tests.BaseTest.baseTestClassSetup" duration-ms="25621" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- prepareExportScenario -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.relocation.RelocationBatchTechMapExportTest@1a0d96a5]" started-at="2026-10-27T14:08:13 EET" name="testSetup" finished-at="2026-10-27T14:08:13 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="oneResourceExportsOneRowPerProducedBatchWithItsTechMap()[pri:20, instance:com.erp.tests.functional.relocation.RelocationBatchTechMapExportTest@1a0d96a5]" started-at="2026-10-27T14:08:14 EET" name="oneResourceExportsOneRowPerProducedBatchWithItsTechMap" finished-at="2026-10-27T14:08:19 EET" duration-ms="5914" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- oneResourceExportsOneRowPerProducedBatchWithItsTechMap -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.relocation.RelocationBatchTechMapExportTest@1a0d96a5]" started-at="2026-10-27T14:08:19 EET" name="testTeardown" finished-at="2026-10-27T14:08:19 EET" duration-ms="8" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="cleanupExportScenario()[pri:0, instance:com.erp.tests.functional.relocation.RelocationBatchTechMapExportTest@1a0d96a5]" started-at="2026-10-27T14:08:20 EET" name="cleanupExportScenario" finished-at="2026-10-27T14:08:38 EET" duration-ms="18203" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupExportScenario -->
+        <test-method is-config="true" signature="classTeardown()[pri:0, instance:com.erp.tests.functional.relocation.RelocationBatchTechMapExportTest@1a0d96a5]" started-at="2026-10-27T14:08:38 EET" name="classTeardown" finished-at="2026-10-27T14:08:38 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- classTeardown -->
+        <test-method is-config="true" signature="globalTeardown()[pri:0, instance:com.erp.tests.functional.relocation.RelocationBatchTechMapExportTest@1a0d96a5]" started-at="2026-10-27T14:08:38 EET" name="globalTeardown" finished-at="2026-10-27T14:08:38 EET" duration-ms="210" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- globalTeardown -->
+      </class> <!-- com.erp.tests.functional.relocation.RelocationBatchTechMapExportTest -->
+    </test> <!-- Surefire test -->
+  </suite> <!-- Surefire suite -->
+</testng-results>

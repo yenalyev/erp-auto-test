@@ -1,0 +1,1428 @@
+{
+  "runId": "nsp-adjacent-verified-20261029",
+  "counts": {
+    "PASS": 16,
+    "FAIL": 9,
+    "SKIPPED": 0
+  },
+  "configurationFailures": [],
+  "results": [
+    {
+      "testCaseId": "TC-NSP-ADJ-API-012",
+      "status": "PASS",
+      "durationMs": 26354,
+      "executedAt": "2026-10-29T10:59:23",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-NSP-ADJ-API-010",
+      "status": "FAIL",
+      "durationMs": 9717,
+      "executedAt": "2026-10-29T11:00:10",
+      "errorMessage": "Expecting all elements of:\n  [io.restassured.internal.RestAssuredResponseImpl@1c019acc]\nto satisfy given requirements, but these elements did not:\n\nio.restassured.internal.RestAssuredResponseImpl@1c019acc\nerror: java.lang.AssertionError: [Something went wrong] \nExpecting actual:\n  500\nto be in:\n  [400, 409, 422]\n\nat com.erp.tests.functional.non_series_production.NonSeriesAdjacentApiTest.rejected(NonSeriesAdjacentApiTest.java:480)\nat com.erp.tests.functional.non_series_production.NonSeriesAdjacentApiTest.concurrentDefectAndSendCannotSpendSameOutputTwice(NonSeriesAdjacentApiTest.java:229)\nat java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)\n...(30 remaining lines not displayed - this can be changed with Assertions.setMaxStackTraceElementsDisplayed)"
+    },
+    {
+      "testCaseId": "TC-NSP-ADJ-API-011",
+      "status": "PASS",
+      "durationMs": 9589,
+      "executedAt": "2026-10-29T11:00:34",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-NSP-ADJ-API-014",
+      "status": "FAIL",
+      "durationMs": 4196,
+      "executedAt": "2026-10-29T11:01:00",
+      "errorMessage": "[Something went wrong] \nexpected: 200\n but was: 500"
+    },
+    {
+      "testCaseId": "TC-NSP-ADJ-API-013",
+      "status": "FAIL",
+      "durationMs": 8568,
+      "executedAt": "2026-10-29T11:01:17",
+      "errorMessage": "[{\"errors\":[{\"field\":null,\"messages\":[\"Неможливо відмінити виробництво — продукт \\\"nsp-transfer-759d9c32-e046-4a3f-98c4-e7e0fb39fa05-product\\\" вже було частково або повністю використано з цієї партії\"]}]}] \nexpected: 200\n but was: 400"
+    },
+    {
+      "testCaseId": "TC-NSP-ADJ-API-005",
+      "status": "PASS",
+      "durationMs": 22266,
+      "executedAt": "2026-10-29T11:01:40",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-NSP-ADJ-API-020",
+      "status": "PASS",
+      "durationMs": 24602,
+      "executedAt": "2026-10-29T11:02:19",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-NSP-ADJ-API-006",
+      "status": "PASS",
+      "durationMs": 10859,
+      "executedAt": "2026-10-29T11:03:04",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-NSP-ADJ-API-015",
+      "status": "FAIL",
+      "durationMs": 9388,
+      "executedAt": "2026-10-29T11:03:38",
+      "errorMessage": "Expecting any element of:\n  []\nto satisfy the given assertions requirements but none did:"
+    },
+    {
+      "testCaseId": "TC-NSP-ADJ-API-019",
+      "status": "PASS",
+      "durationMs": 10014,
+      "executedAt": "2026-10-29T11:04:12",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-NSP-ADJ-API-002",
+      "status": "FAIL",
+      "durationMs": 4859,
+      "executedAt": "2026-10-29T11:04:40",
+      "errorMessage": "[Something went wrong] \nexpected: 200\n but was: 500"
+    },
+    {
+      "testCaseId": "TC-NSP-ADJ-API-009",
+      "status": "PASS",
+      "durationMs": 20002,
+      "executedAt": "2026-10-29T11:05:02",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-NSP-ADJ-API-007",
+      "status": "PASS",
+      "durationMs": 16510,
+      "executedAt": "2026-10-29T11:05:41",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-NSP-ADJ-API-003",
+      "status": "FAIL",
+      "durationMs": 7035,
+      "executedAt": "2026-10-29T11:06:13",
+      "errorMessage": "[Something went wrong] \nExpecting actual:\n  500\nto be in:\n  [400, 409, 422]"
+    },
+    {
+      "testCaseId": "TC-NSP-ADJ-API-017",
+      "status": "PASS",
+      "durationMs": 13357,
+      "executedAt": "2026-10-29T11:06:39",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-NSP-ADJ-API-018",
+      "status": "FAIL",
+      "durationMs": 7950,
+      "executedAt": "2026-10-29T11:07:10",
+      "errorMessage": "Expecting any element of:\n  []\nto satisfy the given assertions requirements but none did:"
+    },
+    {
+      "testCaseId": "TC-NSP-ADJ-API-016",
+      "status": "PASS",
+      "durationMs": 15903,
+      "executedAt": "2026-10-29T11:07:36",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-NSP-ADJ-API-008",
+      "status": "PASS",
+      "durationMs": 19042,
+      "executedAt": "2026-10-29T11:08:04",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-NSP-ADJ-API-001",
+      "status": "FAIL",
+      "durationMs": 4725,
+      "executedAt": "2026-10-29T11:08:42",
+      "errorMessage": "[Something went wrong] \nexpected: 200\n but was: 500"
+    },
+    {
+      "testCaseId": "TC-NSP-ADJ-API-004",
+      "status": "FAIL",
+      "durationMs": 9681,
+      "executedAt": "2026-10-29T11:09:03",
+      "errorMessage": "[Something went wrong] \nExpecting actual:\n  500\nto be in:\n  [400, 409, 422]"
+    },
+    {
+      "testCaseId": "TC-NSP-ADJ-UI-003",
+      "status": "PASS",
+      "durationMs": 17110,
+      "executedAt": "2026-10-29T11:09:35",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-NSP-ADJ-UI-001",
+      "status": "PASS",
+      "durationMs": 19928,
+      "executedAt": "2026-10-29T11:10:09",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-NSP-MOVE-UI-001",
+      "status": "PASS",
+      "durationMs": 15264,
+      "executedAt": "2026-10-29T11:10:44",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-NSP-MOVE-UI-002",
+      "status": "PASS",
+      "durationMs": 18934,
+      "executedAt": "2026-10-29T11:11:15",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-NSP-ADJ-UI-002",
+      "status": "PASS",
+      "durationMs": 17466,
+      "executedAt": "2026-10-29T11:11:50",
+      "errorMessage": null
+    }
+  ],
+  "evidence": [
+    {
+      "test": "[TC-NSP-MOVE-UI-001] existingProductCanBeProducedThroughFormWithoutStatus",
+      "name": "TC-NSP-MOVE-UI-001 — existing product and batch preview",
+      "file": "nsp-adjacent-verified-20261029-evidence\\03d8d7a9-1c4a-49f1-996b-260fbc51e287-attachment.png"
+    },
+    {
+      "test": "[TC-NSP-MOVE-UI-001] existingProductCanBeProducedThroughFormWithoutStatus",
+      "name": "TC-NSP-MOVE-UI-001 — saved production journal",
+      "file": "nsp-adjacent-verified-20261029-evidence\\ac9fecc7-3437-453d-8c67-90e397d7649d-attachment.png"
+    },
+    {
+      "test": "[TC-NSP-MOVE-UI-001] existingProductCanBeProducedThroughFormWithoutStatus",
+      "name": "TC-NSP-MOVE-UI-001 - final state",
+      "file": "nsp-adjacent-verified-20261029-evidence\\b7a2ed57-e81b-45b9-9c05-82d4e9f92dff-attachment.png"
+    },
+    {
+      "test": "[TC-NSP-MOVE-UI-001] existingProductCanBeProducedThroughFormWithoutStatus",
+      "name": "HTTP Request",
+      "file": "nsp-adjacent-verified-20261029-evidence\\3938cec8-b429-4881-a713-fdeb7c53b6cf-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-MOVE-UI-001] existingProductCanBeProducedThroughFormWithoutStatus",
+      "name": "HTTP Response",
+      "file": "nsp-adjacent-verified-20261029-evidence\\8c5cb973-ebfc-4b02-b1cc-ef6817ec10d7-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-MOVE-UI-001] existingProductCanBeProducedThroughFormWithoutStatus",
+      "name": "HTTP Request",
+      "file": "nsp-adjacent-verified-20261029-evidence\\eb0dbd03-47b0-458c-b226-d34fd69a67e7-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-MOVE-UI-001] existingProductCanBeProducedThroughFormWithoutStatus",
+      "name": "HTTP Response",
+      "file": "nsp-adjacent-verified-20261029-evidence\\0fd8ca08-bbfc-407e-ade2-f86c9ab63eb3-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-MOVE-UI-001] existingProductCanBeProducedThroughFormWithoutStatus",
+      "name": "HTTP Request",
+      "file": "nsp-adjacent-verified-20261029-evidence\\a9e9f546-f527-4239-afd2-5eba32706975-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-MOVE-UI-001] existingProductCanBeProducedThroughFormWithoutStatus",
+      "name": "HTTP Response",
+      "file": "nsp-adjacent-verified-20261029-evidence\\ad3312be-0db4-415a-9463-a2865f3a08b2-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-005] editingInTransitQuantityUsesOnlyDeltaAndSameBatch",
+      "name": "Stock snapshot",
+      "file": "nsp-adjacent-verified-20261029-evidence\\8310ab09-5ef6-4ac8-9952-f82abf55809c-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-005] editingInTransitQuantityUsesOnlyDeltaAndSameBatch",
+      "name": "Stock snapshot",
+      "file": "nsp-adjacent-verified-20261029-evidence\\a14b7626-5ab9-4eb4-ba4d-ad50f86dab35-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-005] editingInTransitQuantityUsesOnlyDeltaAndSameBatch",
+      "name": "HTTP Request",
+      "file": "nsp-adjacent-verified-20261029-evidence\\7b33e6c9-51d6-4e83-adca-4a7efcf4646b-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-005] editingInTransitQuantityUsesOnlyDeltaAndSameBatch",
+      "name": "HTTP Response",
+      "file": "nsp-adjacent-verified-20261029-evidence\\70742d3c-adda-46aa-80b6-171233e670fc-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-005] editingInTransitQuantityUsesOnlyDeltaAndSameBatch",
+      "name": "HTTP Request",
+      "file": "nsp-adjacent-verified-20261029-evidence\\2e506c0c-337a-4b0c-8d3e-0318ed3cdedb-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-005] editingInTransitQuantityUsesOnlyDeltaAndSameBatch",
+      "name": "HTTP Response",
+      "file": "nsp-adjacent-verified-20261029-evidence\\7bfbbf9d-b456-4d5d-ad1f-97bf8bf468c7-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-006] mixedSendCanReplaceBatchAndResourceWithoutDoubleTaking",
+      "name": "HTTP Request",
+      "file": "nsp-adjacent-verified-20261029-evidence\\98637a2c-d940-405d-bc06-cb3c0625883a-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-006] mixedSendCanReplaceBatchAndResourceWithoutDoubleTaking",
+      "name": "HTTP Response",
+      "file": "nsp-adjacent-verified-20261029-evidence\\1c7b523c-606b-4087-bc2e-a254757cb81b-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-006] mixedSendCanReplaceBatchAndResourceWithoutDoubleTaking",
+      "name": "HTTP Request",
+      "file": "nsp-adjacent-verified-20261029-evidence\\306789bf-1ad2-4231-a855-065864425c2a-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-006] mixedSendCanReplaceBatchAndResourceWithoutDoubleTaking",
+      "name": "HTTP Response",
+      "file": "nsp-adjacent-verified-20261029-evidence\\371002a7-2802-4fd4-9bfe-ba7d79866773-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-006] mixedSendCanReplaceBatchAndResourceWithoutDoubleTaking",
+      "name": "HTTP Request",
+      "file": "nsp-adjacent-verified-20261029-evidence\\1a94ec65-6fc0-42e6-9e9c-05359f6fd7af-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-006] mixedSendCanReplaceBatchAndResourceWithoutDoubleTaking",
+      "name": "HTTP Response",
+      "file": "nsp-adjacent-verified-20261029-evidence\\a21a5d0c-0a86-49c6-a8fa-6426adf7ae3c-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-006] mixedSendCanReplaceBatchAndResourceWithoutDoubleTaking",
+      "name": "HTTP Request",
+      "file": "nsp-adjacent-verified-20261029-evidence\\a9b9ac74-72fa-4257-b1ec-32de02abe755-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-006] mixedSendCanReplaceBatchAndResourceWithoutDoubleTaking",
+      "name": "HTTP Response",
+      "file": "nsp-adjacent-verified-20261029-evidence\\e3bb5953-bc42-4f72-aab4-2954f22a0e21-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-UI-002] receivedNonSeriesProductCanBeDefectedThroughRealForm",
+      "name": "TC-NSP-ADJ-UI-002 — received NSP batch selected for defect",
+      "file": "nsp-adjacent-verified-20261029-evidence\\32138a63-22a8-4693-ac37-043683bb3f03-attachment.png"
+    },
+    {
+      "test": "[TC-NSP-ADJ-UI-002] receivedNonSeriesProductCanBeDefectedThroughRealForm",
+      "name": "TC-NSP-ADJ-UI-002 — saved defect marked as non-series",
+      "file": "nsp-adjacent-verified-20261029-evidence\\a5d12c21-b877-4939-b752-8e731f207378-attachment.png"
+    },
+    {
+      "test": "[TC-NSP-ADJ-UI-002] receivedNonSeriesProductCanBeDefectedThroughRealForm",
+      "name": "TC-NSP-ADJ-UI-002 - final state",
+      "file": "nsp-adjacent-verified-20261029-evidence\\5f4fc03b-831c-4efb-abba-d71b95610221-attachment.png"
+    },
+    {
+      "test": "[TC-NSP-ADJ-UI-002] receivedNonSeriesProductCanBeDefectedThroughRealForm",
+      "name": "HTTP Request",
+      "file": "nsp-adjacent-verified-20261029-evidence\\396ad1a6-391d-48cf-985a-5f9217002fee-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-UI-002] receivedNonSeriesProductCanBeDefectedThroughRealForm",
+      "name": "HTTP Response",
+      "file": "nsp-adjacent-verified-20261029-evidence\\479a63ea-a134-4bb7-8dca-6cff88c37a9a-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-UI-002] receivedNonSeriesProductCanBeDefectedThroughRealForm",
+      "name": "HTTP Request",
+      "file": "nsp-adjacent-verified-20261029-evidence\\e61b398d-a6fc-42e3-8391-c020677a15b1-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-UI-002] receivedNonSeriesProductCanBeDefectedThroughRealForm",
+      "name": "HTTP Response",
+      "file": "nsp-adjacent-verified-20261029-evidence\\adbe3dc9-0e79-474b-9381-2c43f8760890-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-UI-002] receivedNonSeriesProductCanBeDefectedThroughRealForm",
+      "name": "HTTP Request",
+      "file": "nsp-adjacent-verified-20261029-evidence\\45ee3e78-c82d-4dae-b52e-dfd0eaa5960a-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-UI-002] receivedNonSeriesProductCanBeDefectedThroughRealForm",
+      "name": "HTTP Response",
+      "file": "nsp-adjacent-verified-20261029-evidence\\bea4a324-1c64-4735-b895-ff1d55382ec2-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-001] storageDefectEditAndCancelRestoreOriginalBatch",
+      "name": "HTTP Request",
+      "file": "nsp-adjacent-verified-20261029-evidence\\89060d0c-7771-4cde-86d6-447940a161a6-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-001] storageDefectEditAndCancelRestoreOriginalBatch",
+      "name": "HTTP Response",
+      "file": "nsp-adjacent-verified-20261029-evidence\\add337f5-ad00-4a79-8dae-d57dd28f4972-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-001] storageDefectEditAndCancelRestoreOriginalBatch",
+      "name": "HTTP Request",
+      "file": "nsp-adjacent-verified-20261029-evidence\\5bf7c0d1-0226-4854-ba47-4e5d53c858a9-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-001] storageDefectEditAndCancelRestoreOriginalBatch",
+      "name": "HTTP Response",
+      "file": "nsp-adjacent-verified-20261029-evidence\\cb8b5b9c-5884-4ac1-b715-182319e67779-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-001] storageDefectEditAndCancelRestoreOriginalBatch",
+      "name": "HTTP Request",
+      "file": "nsp-adjacent-verified-20261029-evidence\\f0cf545d-422f-405c-9dde-05111e318f88-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-001] storageDefectEditAndCancelRestoreOriginalBatch",
+      "name": "HTTP Response",
+      "file": "nsp-adjacent-verified-20261029-evidence\\7da9a8e7-fef9-4d5b-b571-d80e23f4132e-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-010] concurrentDefectAndSendCannotSpendSameOutputTwice",
+      "name": "Adjacent concurrent intervals",
+      "file": "nsp-adjacent-verified-20261029-evidence\\676ff068-0bd4-4fb9-9f75-0790dbdd62c0-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-010] concurrentDefectAndSendCannotSpendSameOutputTwice",
+      "name": "Stock snapshot",
+      "file": "nsp-adjacent-verified-20261029-evidence\\e1182def-52ca-4724-b72c-2e2b24c168a3-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-010] concurrentDefectAndSendCannotSpendSameOutputTwice",
+      "name": "HTTP Request",
+      "file": "nsp-adjacent-verified-20261029-evidence\\e1afc360-8f61-4fcd-830d-a5c60f00257f-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-010] concurrentDefectAndSendCannotSpendSameOutputTwice",
+      "name": "HTTP Response",
+      "file": "nsp-adjacent-verified-20261029-evidence\\26fa7ce2-703d-4a5a-9b64-ff64e38b3e8f-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-010] concurrentDefectAndSendCannotSpendSameOutputTwice",
+      "name": "HTTP Request",
+      "file": "nsp-adjacent-verified-20261029-evidence\\e17122af-c0fc-47dd-a183-cf128622d3cd-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-010] concurrentDefectAndSendCannotSpendSameOutputTwice",
+      "name": "HTTP Response",
+      "file": "nsp-adjacent-verified-20261029-evidence\\5dba3203-ab04-4d3f-89c9-ad1b5d1a1b12-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-010] concurrentDefectAndSendCannotSpendSameOutputTwice",
+      "name": "HTTP Request",
+      "file": "nsp-adjacent-verified-20261029-evidence\\3a1021fd-0f1c-4d73-89f7-f200b493d422-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-010] concurrentDefectAndSendCannotSpendSameOutputTwice",
+      "name": "HTTP Response",
+      "file": "nsp-adjacent-verified-20261029-evidence\\8f8c9256-39f8-4cf8-852b-d53f708f38f4-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-010] concurrentDefectAndSendCannotSpendSameOutputTwice",
+      "name": "HTTP Request",
+      "file": "nsp-adjacent-verified-20261029-evidence\\9f51d3cd-8465-43f0-93b5-0a4d7061a8a9-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-010] concurrentDefectAndSendCannotSpendSameOutputTwice",
+      "name": "HTTP Response",
+      "file": "nsp-adjacent-verified-20261029-evidence\\b9dc5998-a2c1-46ac-86c3-70cfa67e28f9-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-002] receivedDefectWriteOffAndReversalPreserveConservation",
+      "name": "HTTP Request",
+      "file": "nsp-adjacent-verified-20261029-evidence\\60aa6458-f9a6-4e89-951d-7f2aeb371f96-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-002] receivedDefectWriteOffAndReversalPreserveConservation",
+      "name": "HTTP Response",
+      "file": "nsp-adjacent-verified-20261029-evidence\\b6602399-1417-495e-a3b9-65cc0dc445e9-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-002] receivedDefectWriteOffAndReversalPreserveConservation",
+      "name": "HTTP Request",
+      "file": "nsp-adjacent-verified-20261029-evidence\\818a4fe5-7c6c-483a-9598-d21495dd6f3f-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-002] receivedDefectWriteOffAndReversalPreserveConservation",
+      "name": "HTTP Response",
+      "file": "nsp-adjacent-verified-20261029-evidence\\63d85fdc-ba6e-4858-911c-0b2835e4423b-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-002] receivedDefectWriteOffAndReversalPreserveConservation",
+      "name": "HTTP Request",
+      "file": "nsp-adjacent-verified-20261029-evidence\\8d73f04b-f0b7-4663-a779-0d74d2bbf890-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-002] receivedDefectWriteOffAndReversalPreserveConservation",
+      "name": "HTTP Response",
+      "file": "nsp-adjacent-verified-20261029-evidence\\2e8caf52-5226-4913-8abb-bafc83977890-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-UI-003] batchInspectorRendersNonSeriesProductionAndIngredients",
+      "name": "Stock snapshot",
+      "file": "nsp-adjacent-verified-20261029-evidence\\02051912-4933-4395-8ce3-fd88c5edb5db-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-UI-003] batchInspectorRendersNonSeriesProductionAndIngredients",
+      "name": "TC-NSP-ADJ-UI-003 — NSP provenance and movement",
+      "file": "nsp-adjacent-verified-20261029-evidence\\45198d74-0160-440e-a304-c045bcc320cf-attachment.png"
+    },
+    {
+      "test": "[TC-NSP-ADJ-UI-003] batchInspectorRendersNonSeriesProductionAndIngredients",
+      "name": "Stock snapshot",
+      "file": "nsp-adjacent-verified-20261029-evidence\\8c83a592-fab0-4f5c-8b93-1e4236fa8549-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-UI-003] batchInspectorRendersNonSeriesProductionAndIngredients",
+      "name": "TC-NSP-ADJ-UI-003 - final state",
+      "file": "nsp-adjacent-verified-20261029-evidence\\6d4c34f6-c8b1-4eb3-98c8-8311c2d05baf-attachment.png"
+    },
+    {
+      "test": "[TC-NSP-ADJ-UI-003] batchInspectorRendersNonSeriesProductionAndIngredients",
+      "name": "HTTP Request",
+      "file": "nsp-adjacent-verified-20261029-evidence\\0ecb52c7-9d99-4662-ac66-29b9e62794cb-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-UI-003] batchInspectorRendersNonSeriesProductionAndIngredients",
+      "name": "HTTP Response",
+      "file": "nsp-adjacent-verified-20261029-evidence\\ec2fd9a6-2109-4efd-862a-15a47295f4e6-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-UI-003] batchInspectorRendersNonSeriesProductionAndIngredients",
+      "name": "HTTP Request",
+      "file": "nsp-adjacent-verified-20261029-evidence\\02b1c2b2-b8c1-41a8-8eb7-c26e8233facf-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-UI-003] batchInspectorRendersNonSeriesProductionAndIngredients",
+      "name": "HTTP Response",
+      "file": "nsp-adjacent-verified-20261029-evidence\\769e1bb6-9eb2-4dba-b575-81f73bf24da0-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-017] resourceKindFiltersSeparateNonSeriesAndRegularProducts",
+      "name": "Stock snapshot",
+      "file": "nsp-adjacent-verified-20261029-evidence\\01c21745-6d59-4319-92a4-d7d3793ec0e6-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-017] resourceKindFiltersSeparateNonSeriesAndRegularProducts",
+      "name": "Stock snapshot",
+      "file": "nsp-adjacent-verified-20261029-evidence\\a37d268e-8ebc-4e9e-af0b-9c23c7d44a52-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-017] resourceKindFiltersSeparateNonSeriesAndRegularProducts",
+      "name": "HTTP Request",
+      "file": "nsp-adjacent-verified-20261029-evidence\\8761e021-3068-4614-a361-b879611db8de-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-017] resourceKindFiltersSeparateNonSeriesAndRegularProducts",
+      "name": "HTTP Response",
+      "file": "nsp-adjacent-verified-20261029-evidence\\226bd68b-ad62-445d-80d9-6b54764c022d-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-017] resourceKindFiltersSeparateNonSeriesAndRegularProducts",
+      "name": "HTTP Request",
+      "file": "nsp-adjacent-verified-20261029-evidence\\33487a90-f846-45c9-86a2-6c7661d37f36-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-017] resourceKindFiltersSeparateNonSeriesAndRegularProducts",
+      "name": "HTTP Response",
+      "file": "nsp-adjacent-verified-20261029-evidence\\a1197bfe-b626-426f-aeac-b7560c9ee1c2-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-MOVE-UI-002] nonSeriesCheckboxOffersProductAndSendsItsBatch",
+      "name": "TC-NSP-MOVE-UI-002 — non-series batch selected for transfer",
+      "file": "nsp-adjacent-verified-20261029-evidence\\7b07a770-230f-4938-8759-564236168838-attachment.png"
+    },
+    {
+      "test": "[TC-NSP-MOVE-UI-002] nonSeriesCheckboxOffersProductAndSendsItsBatch",
+      "name": "TC-NSP-MOVE-UI-002 — sent relocation",
+      "file": "nsp-adjacent-verified-20261029-evidence\\4e826439-570b-40aa-abaa-740abc65334d-attachment.png"
+    },
+    {
+      "test": "[TC-NSP-MOVE-UI-002] nonSeriesCheckboxOffersProductAndSendsItsBatch",
+      "name": "TC-NSP-MOVE-UI-002 - final state",
+      "file": "nsp-adjacent-verified-20261029-evidence\\ac5110ae-d06a-449f-9925-be8c9682771b-attachment.png"
+    },
+    {
+      "test": "[TC-NSP-MOVE-UI-002] nonSeriesCheckboxOffersProductAndSendsItsBatch",
+      "name": "HTTP Request",
+      "file": "nsp-adjacent-verified-20261029-evidence\\06963a9e-fab8-4a60-844d-184e0fcd64a4-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-MOVE-UI-002] nonSeriesCheckboxOffersProductAndSendsItsBatch",
+      "name": "HTTP Response",
+      "file": "nsp-adjacent-verified-20261029-evidence\\c76ef5a9-4f38-4023-b281-2e456077aebb-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-MOVE-UI-002] nonSeriesCheckboxOffersProductAndSendsItsBatch",
+      "name": "HTTP Request",
+      "file": "nsp-adjacent-verified-20261029-evidence\\c96bc035-4cb9-47cd-be68-8e503f7158d9-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-MOVE-UI-002] nonSeriesCheckboxOffersProductAndSendsItsBatch",
+      "name": "HTTP Response",
+      "file": "nsp-adjacent-verified-20261029-evidence\\f3d0f37b-fcc3-4e5a-bead-5238ef0b5914-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-MOVE-UI-002] nonSeriesCheckboxOffersProductAndSendsItsBatch",
+      "name": "HTTP Request",
+      "file": "nsp-adjacent-verified-20261029-evidence\\a2c9968e-98e4-4d70-87b9-33b0dba85b47-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-MOVE-UI-002] nonSeriesCheckboxOffersProductAndSendsItsBatch",
+      "name": "HTTP Response",
+      "file": "nsp-adjacent-verified-20261029-evidence\\1a8a2806-9b5e-4b5a-a5a4-932b7045b536-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-019] productionExcelPreservesOriginalOutputAndUsageAfterMovement",
+      "name": "NSP adjacent actual export",
+      "file": "nsp-adjacent-verified-20261029-evidence\\123f25b8-6999-48fb-818f-47ba12e0b332-attachment.xlsx"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-019] productionExcelPreservesOriginalOutputAndUsageAfterMovement",
+      "name": "HTTP Request",
+      "file": "nsp-adjacent-verified-20261029-evidence\\c6a1dde6-2d24-4eff-96b0-3d72a029f74d-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-019] productionExcelPreservesOriginalOutputAndUsageAfterMovement",
+      "name": "HTTP Response",
+      "file": "nsp-adjacent-verified-20261029-evidence\\0aa41fbd-b31b-4a3b-8b61-817d9a84b1dd-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-019] productionExcelPreservesOriginalOutputAndUsageAfterMovement",
+      "name": "HTTP Request",
+      "file": "nsp-adjacent-verified-20261029-evidence\\1668f320-909c-4c62-8d1e-c507f7b93577-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-019] productionExcelPreservesOriginalOutputAndUsageAfterMovement",
+      "name": "HTTP Response",
+      "file": "nsp-adjacent-verified-20261029-evidence\\089f4c48-286c-47e6-81ef-0d89f95499a6-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-019] productionExcelPreservesOriginalOutputAndUsageAfterMovement",
+      "name": "HTTP Request",
+      "file": "nsp-adjacent-verified-20261029-evidence\\3272957b-396d-47a1-ada8-1caec12109d6-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-019] productionExcelPreservesOriginalOutputAndUsageAfterMovement",
+      "name": "HTTP Response",
+      "file": "nsp-adjacent-verified-20261029-evidence\\ba718ee3-d9bc-4819-b84a-a73191b2ebb0-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-003] relocationDefectRequiresActualReceipt",
+      "name": "Stock snapshot",
+      "file": "nsp-adjacent-verified-20261029-evidence\\5e8243c5-e66c-4699-b093-14fb3dea152e-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-003] relocationDefectRequiresActualReceipt",
+      "name": "HTTP Request",
+      "file": "nsp-adjacent-verified-20261029-evidence\\0206b0ab-dffb-46d5-9e21-ee16126408c3-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-003] relocationDefectRequiresActualReceipt",
+      "name": "HTTP Response",
+      "file": "nsp-adjacent-verified-20261029-evidence\\0a64866a-903c-4b9b-820f-b1607ab8ad6e-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-003] relocationDefectRequiresActualReceipt",
+      "name": "HTTP Request",
+      "file": "nsp-adjacent-verified-20261029-evidence\\9c2f881a-cb13-4410-bb35-4e5167d7fd15-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-003] relocationDefectRequiresActualReceipt",
+      "name": "HTTP Response",
+      "file": "nsp-adjacent-verified-20261029-evidence\\69ca9893-5ded-486e-8138-e79bbd7fabee-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-003] relocationDefectRequiresActualReceipt",
+      "name": "HTTP Request",
+      "file": "nsp-adjacent-verified-20261029-evidence\\9d4a7b2c-95a5-4307-93d7-3678312b7888-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-003] relocationDefectRequiresActualReceipt",
+      "name": "HTTP Response",
+      "file": "nsp-adjacent-verified-20261029-evidence\\00a77eb1-0cbe-426c-a73b-18f89fac2763-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-008] staleInventoryCannotRestoreIssuedNonSeriesOutput",
+      "name": "Stock snapshot",
+      "file": "nsp-adjacent-verified-20261029-evidence\\b4b759eb-576e-4ceb-b2d6-1344e15c55b8-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-008] staleInventoryCannotRestoreIssuedNonSeriesOutput",
+      "name": "Stock snapshot",
+      "file": "nsp-adjacent-verified-20261029-evidence\\b58749f4-577b-4ef6-899f-0ab7693511d7-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-008] staleInventoryCannotRestoreIssuedNonSeriesOutput",
+      "name": "HTTP Request",
+      "file": "nsp-adjacent-verified-20261029-evidence\\d5513037-5628-44fe-a7c1-471fbe2c8ba0-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-008] staleInventoryCannotRestoreIssuedNonSeriesOutput",
+      "name": "HTTP Response",
+      "file": "nsp-adjacent-verified-20261029-evidence\\857ea747-4fdd-432a-be05-8bfb07633e8f-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-008] staleInventoryCannotRestoreIssuedNonSeriesOutput",
+      "name": "HTTP Request",
+      "file": "nsp-adjacent-verified-20261029-evidence\\ddfcaef3-a48e-4a9a-bc2b-bd484000d694-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-008] staleInventoryCannotRestoreIssuedNonSeriesOutput",
+      "name": "HTTP Response",
+      "file": "nsp-adjacent-verified-20261029-evidence\\6f297add-647b-4ed2-912a-47dae5b16f92-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-007] redirectAndStaleEditAfterReceiptPreserveSettledDelivery",
+      "name": "Stock snapshot",
+      "file": "nsp-adjacent-verified-20261029-evidence\\4e3528ee-a799-4efc-87af-140e46b6219d-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-007] redirectAndStaleEditAfterReceiptPreserveSettledDelivery",
+      "name": "Stock snapshot",
+      "file": "nsp-adjacent-verified-20261029-evidence\\62b771d8-e852-41c6-8349-72a1c88237af-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-007] redirectAndStaleEditAfterReceiptPreserveSettledDelivery",
+      "name": "Stock snapshot",
+      "file": "nsp-adjacent-verified-20261029-evidence\\23c8bd6b-c452-4516-93e5-54bb6378f983-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-007] redirectAndStaleEditAfterReceiptPreserveSettledDelivery",
+      "name": "Stock snapshot",
+      "file": "nsp-adjacent-verified-20261029-evidence\\f9cb73ed-6627-4cca-938f-f21e554edd08-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-007] redirectAndStaleEditAfterReceiptPreserveSettledDelivery",
+      "name": "HTTP Request",
+      "file": "nsp-adjacent-verified-20261029-evidence\\d07d99fe-a192-497c-ba22-7efc4ccf9cd5-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-007] redirectAndStaleEditAfterReceiptPreserveSettledDelivery",
+      "name": "HTTP Response",
+      "file": "nsp-adjacent-verified-20261029-evidence\\2cd82ec7-72fe-4cdd-8399-6840802c4452-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-007] redirectAndStaleEditAfterReceiptPreserveSettledDelivery",
+      "name": "HTTP Request",
+      "file": "nsp-adjacent-verified-20261029-evidence\\1ba13c44-95be-4822-b19d-c14076076c40-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-007] redirectAndStaleEditAfterReceiptPreserveSettledDelivery",
+      "name": "HTTP Response",
+      "file": "nsp-adjacent-verified-20261029-evidence\\8813767a-2f73-4d1c-8f3c-892d32c26e8d-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-018] resourceViewerScalesExactRecipesWithoutMixingSiblingBatches",
+      "name": "HTTP Request",
+      "file": "nsp-adjacent-verified-20261029-evidence\\c094b8a0-ee65-4107-bdf4-de9acb6d2ec8-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-018] resourceViewerScalesExactRecipesWithoutMixingSiblingBatches",
+      "name": "HTTP Response",
+      "file": "nsp-adjacent-verified-20261029-evidence\\81529b3d-a72a-4803-823a-95136d9187a2-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-018] resourceViewerScalesExactRecipesWithoutMixingSiblingBatches",
+      "name": "HTTP Request",
+      "file": "nsp-adjacent-verified-20261029-evidence\\35eff9a4-cac4-4f38-935a-c9996b48e052-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-018] resourceViewerScalesExactRecipesWithoutMixingSiblingBatches",
+      "name": "HTTP Response",
+      "file": "nsp-adjacent-verified-20261029-evidence\\b82f2cf7-4ebf-4645-b7cf-b29adcd5a741-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-018] resourceViewerScalesExactRecipesWithoutMixingSiblingBatches",
+      "name": "HTTP Request",
+      "file": "nsp-adjacent-verified-20261029-evidence\\22bde2ac-900e-4f40-81db-e48d1f74cc2e-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-018] resourceViewerScalesExactRecipesWithoutMixingSiblingBatches",
+      "name": "HTTP Response",
+      "file": "nsp-adjacent-verified-20261029-evidence\\b57c2c8a-c30b-4d28-8411-b32247ac5f75-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-018] resourceViewerScalesExactRecipesWithoutMixingSiblingBatches",
+      "name": "HTTP Request",
+      "file": "nsp-adjacent-verified-20261029-evidence\\6132064a-87a5-4be1-a9bf-c35137cfa789-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-018] resourceViewerScalesExactRecipesWithoutMixingSiblingBatches",
+      "name": "HTTP Response",
+      "file": "nsp-adjacent-verified-20261029-evidence\\719ba7f4-0460-4935-9251-29c463ef5bf3-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-018] resourceViewerScalesExactRecipesWithoutMixingSiblingBatches",
+      "name": "HTTP Request",
+      "file": "nsp-adjacent-verified-20261029-evidence\\0d5f99a2-9dfb-4f78-b642-cb227436fd90-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-018] resourceViewerScalesExactRecipesWithoutMixingSiblingBatches",
+      "name": "HTTP Response",
+      "file": "nsp-adjacent-verified-20261029-evidence\\c69ed578-a48f-4b87-9503-905d1e3aa871-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-UI-001] editingNonSeriesSendKeepsSelectedRowAcrossKindToggle",
+      "name": "TC-NSP-ADJ-UI-001 — selected NSP survives kind toggle",
+      "file": "nsp-adjacent-verified-20261029-evidence\\2a27c715-ae64-4181-a7aa-18418b5de2c2-attachment.png"
+    },
+    {
+      "test": "[TC-NSP-ADJ-UI-001] editingNonSeriesSendKeepsSelectedRowAcrossKindToggle",
+      "name": "TC-NSP-ADJ-UI-001 - final state",
+      "file": "nsp-adjacent-verified-20261029-evidence\\daed8e05-da86-4024-8a8f-82d02148d67f-attachment.png"
+    },
+    {
+      "test": "[TC-NSP-ADJ-UI-001] editingNonSeriesSendKeepsSelectedRowAcrossKindToggle",
+      "name": "HTTP Request",
+      "file": "nsp-adjacent-verified-20261029-evidence\\d770d8a1-f426-4f88-98f0-1febbf43d45e-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-UI-001] editingNonSeriesSendKeepsSelectedRowAcrossKindToggle",
+      "name": "HTTP Response",
+      "file": "nsp-adjacent-verified-20261029-evidence\\c26e42c6-eb7b-480e-813b-601bb8a91b91-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-UI-001] editingNonSeriesSendKeepsSelectedRowAcrossKindToggle",
+      "name": "HTTP Request",
+      "file": "nsp-adjacent-verified-20261029-evidence\\dadafcb6-81fe-405b-9b01-362a4227e671-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-UI-001] editingNonSeriesSendKeepsSelectedRowAcrossKindToggle",
+      "name": "HTTP Response",
+      "file": "nsp-adjacent-verified-20261029-evidence\\313cc02b-59fa-4eb0-aeea-6b8853579727-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-009] receivedNonSeriesOutputCannotBeDeletedByStaleInventoryRow",
+      "name": "Stock snapshot",
+      "file": "nsp-adjacent-verified-20261029-evidence\\7bb2d1fa-080b-4b39-95ae-c7846c42de45-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-009] receivedNonSeriesOutputCannotBeDeletedByStaleInventoryRow",
+      "name": "Stock snapshot",
+      "file": "nsp-adjacent-verified-20261029-evidence\\805ffea5-3b60-4c54-8979-e226b77f4f66-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-009] receivedNonSeriesOutputCannotBeDeletedByStaleInventoryRow",
+      "name": "HTTP Request",
+      "file": "nsp-adjacent-verified-20261029-evidence\\ddc78afe-c7a4-4dde-b800-d1988024a46f-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-009] receivedNonSeriesOutputCannotBeDeletedByStaleInventoryRow",
+      "name": "HTTP Response",
+      "file": "nsp-adjacent-verified-20261029-evidence\\7ad37fb2-74cb-4489-9b80-f165ab8a6329-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-009] receivedNonSeriesOutputCannotBeDeletedByStaleInventoryRow",
+      "name": "HTTP Request",
+      "file": "nsp-adjacent-verified-20261029-evidence\\2bfd0cda-3f99-495d-97b9-2eadc57a2eed-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-009] receivedNonSeriesOutputCannotBeDeletedByStaleInventoryRow",
+      "name": "HTTP Response",
+      "file": "nsp-adjacent-verified-20261029-evidence\\234712c4-7497-4ac3-a873-a0b7cdf86904-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-016] serialMapsAndProductionOrdersRejectNonSeriesResources",
+      "name": "Stock snapshot",
+      "file": "nsp-adjacent-verified-20261029-evidence\\ee82eb80-143c-4cc6-a089-f58000023f28-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-016] serialMapsAndProductionOrdersRejectNonSeriesResources",
+      "name": "Stock snapshot",
+      "file": "nsp-adjacent-verified-20261029-evidence\\5f434558-ba78-4daf-9d04-dcbe4f63df66-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-016] serialMapsAndProductionOrdersRejectNonSeriesResources",
+      "name": "Stock snapshot",
+      "file": "nsp-adjacent-verified-20261029-evidence\\2fe98017-420d-4a2b-bec9-106f104b7477-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-016] serialMapsAndProductionOrdersRejectNonSeriesResources",
+      "name": "Stock snapshot",
+      "file": "nsp-adjacent-verified-20261029-evidence\\15571182-be49-45b1-a883-2a8d840b3540-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-016] serialMapsAndProductionOrdersRejectNonSeriesResources",
+      "name": "Stock snapshot",
+      "file": "nsp-adjacent-verified-20261029-evidence\\5fa9c385-c170-472d-8488-a99cb05f8823-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-016] serialMapsAndProductionOrdersRejectNonSeriesResources",
+      "name": "HTTP Request",
+      "file": "nsp-adjacent-verified-20261029-evidence\\7d4555cf-e384-4ccc-a5fb-ee2182bb3adb-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-016] serialMapsAndProductionOrdersRejectNonSeriesResources",
+      "name": "HTTP Response",
+      "file": "nsp-adjacent-verified-20261029-evidence\\91959f9d-e1b4-4b1d-b923-5c1274edbdc1-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-016] serialMapsAndProductionOrdersRejectNonSeriesResources",
+      "name": "HTTP Request",
+      "file": "nsp-adjacent-verified-20261029-evidence\\8eb3c60d-aab4-4236-bea4-5940d0818ab2-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-016] serialMapsAndProductionOrdersRejectNonSeriesResources",
+      "name": "HTTP Response",
+      "file": "nsp-adjacent-verified-20261029-evidence\\dd9629b0-af58-4901-b4a3-f6a51d77408e-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-016] serialMapsAndProductionOrdersRejectNonSeriesResources",
+      "name": "HTTP Request",
+      "file": "nsp-adjacent-verified-20261029-evidence\\6f52b503-a3f1-4eb4-b86a-3e0ca813afcb-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-016] serialMapsAndProductionOrdersRejectNonSeriesResources",
+      "name": "HTTP Response",
+      "file": "nsp-adjacent-verified-20261029-evidence\\acf05c0f-8155-44b5-bc46-3eb5e09577aa-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-014] descriptionRemainsEditableAfterDefect",
+      "name": "HTTP Request",
+      "file": "nsp-adjacent-verified-20261029-evidence\\27c44440-0270-49cb-a6b7-3ab91d677140-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-014] descriptionRemainsEditableAfterDefect",
+      "name": "HTTP Response",
+      "file": "nsp-adjacent-verified-20261029-evidence\\47aacdbf-90b5-4892-8ae9-cc9526b1d543-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-014] descriptionRemainsEditableAfterDefect",
+      "name": "HTTP Request",
+      "file": "nsp-adjacent-verified-20261029-evidence\\c09035d1-91da-4b6f-85cd-2a5aef2fba86-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-014] descriptionRemainsEditableAfterDefect",
+      "name": "HTTP Response",
+      "file": "nsp-adjacent-verified-20261029-evidence\\5af80b63-a518-467b-bce6-9885dc090119-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-014] descriptionRemainsEditableAfterDefect",
+      "name": "HTTP Request",
+      "file": "nsp-adjacent-verified-20261029-evidence\\52491e8f-b354-4195-aefe-da132c72b48f-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-014] descriptionRemainsEditableAfterDefect",
+      "name": "HTTP Response",
+      "file": "nsp-adjacent-verified-20261029-evidence\\005c09c2-50ca-42d2-917b-438b77ae518e-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-004] unrelatedBatchCannotCoverDepletedRelocation",
+      "name": "Stock snapshot",
+      "file": "nsp-adjacent-verified-20261029-evidence\\26575101-e304-481f-9158-21cef7768a25-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-004] unrelatedBatchCannotCoverDepletedRelocation",
+      "name": "HTTP Request",
+      "file": "nsp-adjacent-verified-20261029-evidence\\3f608ef4-4db0-4b8b-b9f5-0a071999d972-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-004] unrelatedBatchCannotCoverDepletedRelocation",
+      "name": "HTTP Response",
+      "file": "nsp-adjacent-verified-20261029-evidence\\03a68bd7-b980-4945-8dd6-d91e5e109d10-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-004] unrelatedBatchCannotCoverDepletedRelocation",
+      "name": "HTTP Request",
+      "file": "nsp-adjacent-verified-20261029-evidence\\acf825b0-4d08-4c1c-b7ca-f835289533b6-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-004] unrelatedBatchCannotCoverDepletedRelocation",
+      "name": "HTTP Response",
+      "file": "nsp-adjacent-verified-20261029-evidence\\817b73a4-7360-4f33-9302-e328a9c09c9e-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-004] unrelatedBatchCannotCoverDepletedRelocation",
+      "name": "HTTP Request",
+      "file": "nsp-adjacent-verified-20261029-evidence\\1ea8b763-61f9-438c-89fd-3e85783b8593-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-004] unrelatedBatchCannotCoverDepletedRelocation",
+      "name": "HTTP Response",
+      "file": "nsp-adjacent-verified-20261029-evidence\\4b7b4ac7-6f7a-4de6-9a5b-8bf8b9130531-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-004] unrelatedBatchCannotCoverDepletedRelocation",
+      "name": "HTTP Request",
+      "file": "nsp-adjacent-verified-20261029-evidence\\42cc6d2d-6143-4e17-9670-32eee45bdf4d-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-004] unrelatedBatchCannotCoverDepletedRelocation",
+      "name": "HTTP Response",
+      "file": "nsp-adjacent-verified-20261029-evidence\\b52be3ea-a9e2-4bdb-97b0-e9c682b49d4c-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-004] unrelatedBatchCannotCoverDepletedRelocation",
+      "name": "HTTP Request",
+      "file": "nsp-adjacent-verified-20261029-evidence\\645b5a2f-04c7-49b0-977f-8842d087c0f4-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-004] unrelatedBatchCannotCoverDepletedRelocation",
+      "name": "HTTP Response",
+      "file": "nsp-adjacent-verified-20261029-evidence\\cf8b3440-3722-485e-8bf3-374782e3aaa5-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-012] batchInspectorShowsNonSeriesProvenanceAndActualIngredients",
+      "name": "HTTP Request",
+      "file": "nsp-adjacent-verified-20261029-evidence\\04f0c67b-1251-4f19-a970-0b40c2c29fdd-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-012] batchInspectorShowsNonSeriesProvenanceAndActualIngredients",
+      "name": "HTTP Response",
+      "file": "nsp-adjacent-verified-20261029-evidence\\90b7b4f3-353c-43ef-9609-c5a2137235d0-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-012] batchInspectorShowsNonSeriesProvenanceAndActualIngredients",
+      "name": "HTTP Request",
+      "file": "nsp-adjacent-verified-20261029-evidence\\aeab1383-ea7d-4ca9-93d5-4a0a63d5247a-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-012] batchInspectorShowsNonSeriesProvenanceAndActualIngredients",
+      "name": "HTTP Response",
+      "file": "nsp-adjacent-verified-20261029-evidence\\b9571d6a-9b29-4d9b-a983-a25a903e6834-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-012] batchInspectorShowsNonSeriesProvenanceAndActualIngredients",
+      "name": "HTTP Request",
+      "file": "nsp-adjacent-verified-20261029-evidence\\15111604-9b70-4c14-9ea8-625b69ca714d-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-012] batchInspectorShowsNonSeriesProvenanceAndActualIngredients",
+      "name": "HTTP Response",
+      "file": "nsp-adjacent-verified-20261029-evidence\\a7861cc7-9bd5-4fac-a8cc-ec0a15adb394-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-012] batchInspectorShowsNonSeriesProvenanceAndActualIngredients",
+      "name": "HTTP Request",
+      "file": "nsp-adjacent-verified-20261029-evidence\\32f2c6fb-69da-4f4c-8933-06e45938a8ed-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-012] batchInspectorShowsNonSeriesProvenanceAndActualIngredients",
+      "name": "HTTP Response",
+      "file": "nsp-adjacent-verified-20261029-evidence\\39e0a04a-5e36-441e-90be-b893178a557e-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-012] batchInspectorShowsNonSeriesProvenanceAndActualIngredients",
+      "name": "HTTP Request",
+      "file": "nsp-adjacent-verified-20261029-evidence\\11717317-3970-4bbe-b9e6-81bbe58ccaf7-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-012] batchInspectorShowsNonSeriesProvenanceAndActualIngredients",
+      "name": "HTTP Response",
+      "file": "nsp-adjacent-verified-20261029-evidence\\02632259-b9d1-42d8-8f4f-bd3f90e7fef6-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-020] limitedResourceScopesGainOutputOnlyAtProducerAndReceiver",
+      "name": "HTTP Request",
+      "file": "nsp-adjacent-verified-20261029-evidence\\476a00ed-3d6b-4a59-9e12-7ac8e1f67c2a-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-020] limitedResourceScopesGainOutputOnlyAtProducerAndReceiver",
+      "name": "HTTP Response",
+      "file": "nsp-adjacent-verified-20261029-evidence\\c2710597-0dd2-443d-9b7b-a08b5fd594f0-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-020] limitedResourceScopesGainOutputOnlyAtProducerAndReceiver",
+      "name": "HTTP Request",
+      "file": "nsp-adjacent-verified-20261029-evidence\\d1a45aa3-ede0-4258-9f74-72a56badc70b-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-020] limitedResourceScopesGainOutputOnlyAtProducerAndReceiver",
+      "name": "HTTP Response",
+      "file": "nsp-adjacent-verified-20261029-evidence\\a2142e92-88cd-4306-9f51-4c2270fb3d34-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-011] concurrentReceiveAndEditKeepOneCoherentFinalQuantity",
+      "name": "Adjacent concurrent intervals",
+      "file": "nsp-adjacent-verified-20261029-evidence\\ac300028-252f-4065-9ba5-11842ddcc03f-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-011] concurrentReceiveAndEditKeepOneCoherentFinalQuantity",
+      "name": "HTTP Request",
+      "file": "nsp-adjacent-verified-20261029-evidence\\a43d5665-120e-4e77-8e7e-35f029aa1d5e-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-011] concurrentReceiveAndEditKeepOneCoherentFinalQuantity",
+      "name": "HTTP Response",
+      "file": "nsp-adjacent-verified-20261029-evidence\\5fd84fc0-0dc9-429c-b771-1647dd14f986-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-011] concurrentReceiveAndEditKeepOneCoherentFinalQuantity",
+      "name": "HTTP Request",
+      "file": "nsp-adjacent-verified-20261029-evidence\\a2c8a604-f6a5-4d5e-9a1c-cfab2d09c490-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-011] concurrentReceiveAndEditKeepOneCoherentFinalQuantity",
+      "name": "HTTP Response",
+      "file": "nsp-adjacent-verified-20261029-evidence\\50258ed0-8764-4164-97ec-df86dd0f9445-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-015] nestedNonSeriesProductionUsesActualBatchAndTracesRawRecipe",
+      "name": "HTTP Request",
+      "file": "nsp-adjacent-verified-20261029-evidence\\a8074834-f432-4a91-ad8e-911ec5437973-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-015] nestedNonSeriesProductionUsesActualBatchAndTracesRawRecipe",
+      "name": "HTTP Response",
+      "file": "nsp-adjacent-verified-20261029-evidence\\c543515a-8544-4b7f-92e6-1aeb68a17dac-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-015] nestedNonSeriesProductionUsesActualBatchAndTracesRawRecipe",
+      "name": "HTTP Request",
+      "file": "nsp-adjacent-verified-20261029-evidence\\b12c2a9b-b016-41f9-ba43-092e92fdaa78-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-015] nestedNonSeriesProductionUsesActualBatchAndTracesRawRecipe",
+      "name": "HTTP Response",
+      "file": "nsp-adjacent-verified-20261029-evidence\\7d771e56-2020-46e2-a48a-494cdec7624b-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-015] nestedNonSeriesProductionUsesActualBatchAndTracesRawRecipe",
+      "name": "HTTP Request",
+      "file": "nsp-adjacent-verified-20261029-evidence\\96b5bc61-ac89-4499-9a3a-b18e235fb22b-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-015] nestedNonSeriesProductionUsesActualBatchAndTracesRawRecipe",
+      "name": "HTTP Response",
+      "file": "nsp-adjacent-verified-20261029-evidence\\6aa90bac-8a03-48b9-b501-4c7779c8e687-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-015] nestedNonSeriesProductionUsesActualBatchAndTracesRawRecipe",
+      "name": "HTTP Request",
+      "file": "nsp-adjacent-verified-20261029-evidence\\ee0add4d-f1f1-4d5d-94d9-2ebe2895169e-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-015] nestedNonSeriesProductionUsesActualBatchAndTracesRawRecipe",
+      "name": "HTTP Response",
+      "file": "nsp-adjacent-verified-20261029-evidence\\93cb1b31-9225-4ee3-8988-99120641128c-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-015] nestedNonSeriesProductionUsesActualBatchAndTracesRawRecipe",
+      "name": "HTTP Request",
+      "file": "nsp-adjacent-verified-20261029-evidence\\8427741d-4ca3-4eff-9a2b-b25a58c7abbd-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-015] nestedNonSeriesProductionUsesActualBatchAndTracesRawRecipe",
+      "name": "HTTP Response",
+      "file": "nsp-adjacent-verified-20261029-evidence\\f062c481-c103-436f-b9e8-b65bf00558d8-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-015] nestedNonSeriesProductionUsesActualBatchAndTracesRawRecipe",
+      "name": "HTTP Request",
+      "file": "nsp-adjacent-verified-20261029-evidence\\5fb26789-ce2f-4d02-a400-2b5f53d7af4f-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-015] nestedNonSeriesProductionUsesActualBatchAndTracesRawRecipe",
+      "name": "HTTP Response",
+      "file": "nsp-adjacent-verified-20261029-evidence\\6e01b285-bf0e-41cc-a533-f13504d0bc11-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-013] descriptionRemainsEditableAfterPartialTransfer",
+      "name": "Stock snapshot",
+      "file": "nsp-adjacent-verified-20261029-evidence\\7f093b16-9f54-45a2-8663-778a24c005ab-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-013] descriptionRemainsEditableAfterPartialTransfer",
+      "name": "Metadata-only edit outcome",
+      "file": "nsp-adjacent-verified-20261029-evidence\\9a22291f-ab77-4c87-ae30-4deeebed18eb-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-013] descriptionRemainsEditableAfterPartialTransfer",
+      "name": "Stock snapshot",
+      "file": "nsp-adjacent-verified-20261029-evidence\\c6560846-6203-40b2-ac72-26f6ce09b948-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-013] descriptionRemainsEditableAfterPartialTransfer",
+      "name": "Metadata-only stock before/after",
+      "file": "nsp-adjacent-verified-20261029-evidence\\a8f11fac-6166-4db6-bbef-5ed66d7363db-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-013] descriptionRemainsEditableAfterPartialTransfer",
+      "name": "HTTP Request",
+      "file": "nsp-adjacent-verified-20261029-evidence\\fabac4f8-09fd-4f5c-8ef3-c4cbc9f7696c-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-013] descriptionRemainsEditableAfterPartialTransfer",
+      "name": "HTTP Response",
+      "file": "nsp-adjacent-verified-20261029-evidence\\a965ef34-7c18-4c7b-ab5b-50e242237bbc-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-013] descriptionRemainsEditableAfterPartialTransfer",
+      "name": "HTTP Request",
+      "file": "nsp-adjacent-verified-20261029-evidence\\b5adefa7-4beb-4ce7-b56f-714d62135afe-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-013] descriptionRemainsEditableAfterPartialTransfer",
+      "name": "HTTP Response",
+      "file": "nsp-adjacent-verified-20261029-evidence\\2dd2e56d-2998-42de-a733-ea41a1b75a3b-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-013] descriptionRemainsEditableAfterPartialTransfer",
+      "name": "HTTP Request",
+      "file": "nsp-adjacent-verified-20261029-evidence\\4f42fa23-4252-46b4-864a-63ab0830f471-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-013] descriptionRemainsEditableAfterPartialTransfer",
+      "name": "HTTP Response",
+      "file": "nsp-adjacent-verified-20261029-evidence\\f7ea982f-9e90-4a84-a51e-31811eb4a045-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-013] descriptionRemainsEditableAfterPartialTransfer",
+      "name": "HTTP Request",
+      "file": "nsp-adjacent-verified-20261029-evidence\\721df033-3498-4e7c-8f31-b55d75e9e005-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-013] descriptionRemainsEditableAfterPartialTransfer",
+      "name": "HTTP Response",
+      "file": "nsp-adjacent-verified-20261029-evidence\\a0c56dd4-1d7f-4227-bae0-86a9ca4cddbb-attachment.txt"
+    },
+    {
+      "test": "configuration cleanup",
+      "name": "NSP adjacent dependency cleanup",
+      "file": "nsp-adjacent-verified-20261029-evidence\\1b6f6eab-4d87-4704-abe8-4375d12c4e6f-attachment.txt"
+    },
+    {
+      "test": "configuration cleanup",
+      "name": "NSP transfer cleanup",
+      "file": "nsp-adjacent-verified-20261029-evidence\\2b23350a-6d02-4f6c-89e0-da6e3ac40972-attachment.txt"
+    },
+    {
+      "test": "configuration cleanup",
+      "name": "NSP adjacent dependency cleanup",
+      "file": "nsp-adjacent-verified-20261029-evidence\\171abb29-11ab-4026-bf35-d1ea1ca69026-attachment.txt"
+    },
+    {
+      "test": "configuration cleanup",
+      "name": "NSP transfer cleanup",
+      "file": "nsp-adjacent-verified-20261029-evidence\\b30bbdd0-7312-4a08-96bc-9468eca1cecf-attachment.txt"
+    },
+    {
+      "test": "configuration cleanup",
+      "name": "NSP adjacent dependency cleanup",
+      "file": "nsp-adjacent-verified-20261029-evidence\\83f42e8a-b813-46ee-86ab-aefbee3b6fb4-attachment.txt"
+    },
+    {
+      "test": "configuration cleanup",
+      "name": "NSP transfer cleanup",
+      "file": "nsp-adjacent-verified-20261029-evidence\\6aaa9d46-bb35-404e-a6dc-15b97d18037a-attachment.txt"
+    },
+    {
+      "test": "configuration cleanup",
+      "name": "NSP adjacent dependency cleanup",
+      "file": "nsp-adjacent-verified-20261029-evidence\\200a9487-ed39-4603-abe7-125e5e80f135-attachment.txt"
+    },
+    {
+      "test": "configuration cleanup",
+      "name": "NSP transfer cleanup",
+      "file": "nsp-adjacent-verified-20261029-evidence\\755affd0-c982-4c78-b3f5-59784e078399-attachment.txt"
+    },
+    {
+      "test": "configuration cleanup",
+      "name": "NSP adjacent dependency cleanup",
+      "file": "nsp-adjacent-verified-20261029-evidence\\b8509d92-064f-4c66-8511-0525586e5785-attachment.txt"
+    },
+    {
+      "test": "configuration cleanup",
+      "name": "NSP transfer cleanup",
+      "file": "nsp-adjacent-verified-20261029-evidence\\37275052-d83d-4860-9381-7cfe1ecb619e-attachment.txt"
+    },
+    {
+      "test": "configuration cleanup",
+      "name": "NSP adjacent dependency cleanup",
+      "file": "nsp-adjacent-verified-20261029-evidence\\e5cd7083-8b2c-446d-8848-12a94c74e140-attachment.txt"
+    },
+    {
+      "test": "configuration cleanup",
+      "name": "NSP transfer cleanup",
+      "file": "nsp-adjacent-verified-20261029-evidence\\953c5f58-e6cd-4b76-b795-0faed84f1ce0-attachment.txt"
+    },
+    {
+      "test": "configuration cleanup",
+      "name": "NSP adjacent dependency cleanup",
+      "file": "nsp-adjacent-verified-20261029-evidence\\01b782e8-17e1-4525-9eba-1a27f4a17171-attachment.txt"
+    },
+    {
+      "test": "configuration cleanup",
+      "name": "NSP transfer cleanup",
+      "file": "nsp-adjacent-verified-20261029-evidence\\9ee4fafa-6d1a-4eba-b0e3-65d49d60fe65-attachment.txt"
+    },
+    {
+      "test": "configuration cleanup",
+      "name": "NSP adjacent dependency cleanup",
+      "file": "nsp-adjacent-verified-20261029-evidence\\509e0e95-7f38-4384-8702-6739899ebd0b-attachment.txt"
+    },
+    {
+      "test": "configuration cleanup",
+      "name": "NSP transfer cleanup",
+      "file": "nsp-adjacent-verified-20261029-evidence\\92f16270-7677-453b-83dd-c2abec96f849-attachment.txt"
+    },
+    {
+      "test": "configuration cleanup",
+      "name": "NSP adjacent dependency cleanup",
+      "file": "nsp-adjacent-verified-20261029-evidence\\3aabe006-bf8c-438a-a803-f06b93e338ce-attachment.txt"
+    },
+    {
+      "test": "configuration cleanup",
+      "name": "NSP transfer cleanup",
+      "file": "nsp-adjacent-verified-20261029-evidence\\40250a2c-7400-4ffc-a89a-145fe3ba0ced-attachment.txt"
+    },
+    {
+      "test": "configuration cleanup",
+      "name": "NSP adjacent dependency cleanup",
+      "file": "nsp-adjacent-verified-20261029-evidence\\efde2a87-8888-4da5-a39d-7ffdccadc6d4-attachment.txt"
+    },
+    {
+      "test": "configuration cleanup",
+      "name": "NSP transfer cleanup",
+      "file": "nsp-adjacent-verified-20261029-evidence\\64e97833-e6dc-42f5-89eb-4ce6f23d29fa-attachment.txt"
+    },
+    {
+      "test": "configuration cleanup",
+      "name": "NSP adjacent dependency cleanup",
+      "file": "nsp-adjacent-verified-20261029-evidence\\8b1d2abf-9079-4dca-bc11-86ca326da2eb-attachment.txt"
+    },
+    {
+      "test": "configuration cleanup",
+      "name": "NSP transfer cleanup",
+      "file": "nsp-adjacent-verified-20261029-evidence\\4f8a407f-d4f0-42d6-b528-c192ba71e858-attachment.txt"
+    },
+    {
+      "test": "configuration cleanup",
+      "name": "NSP adjacent dependency cleanup",
+      "file": "nsp-adjacent-verified-20261029-evidence\\ed8a30af-f9ee-4f33-9bb3-1ce69b32eef4-attachment.txt"
+    },
+    {
+      "test": "configuration cleanup",
+      "name": "NSP transfer cleanup",
+      "file": "nsp-adjacent-verified-20261029-evidence\\2c10a7b2-3d9c-4c45-90aa-f3e2d06dee0b-attachment.txt"
+    },
+    {
+      "test": "configuration cleanup",
+      "name": "NSP adjacent dependency cleanup",
+      "file": "nsp-adjacent-verified-20261029-evidence\\1b70e10b-d2d9-4279-a1ff-eb4f76ee0df4-attachment.txt"
+    },
+    {
+      "test": "configuration cleanup",
+      "name": "NSP transfer cleanup",
+      "file": "nsp-adjacent-verified-20261029-evidence\\5a043595-7f9b-4e13-96a5-3ea5d936700e-attachment.txt"
+    },
+    {
+      "test": "configuration cleanup",
+      "name": "NSP adjacent dependency cleanup",
+      "file": "nsp-adjacent-verified-20261029-evidence\\cc24b126-774d-4df3-af33-be68af7cd7fc-attachment.txt"
+    },
+    {
+      "test": "configuration cleanup",
+      "name": "NSP transfer cleanup",
+      "file": "nsp-adjacent-verified-20261029-evidence\\6a984c10-b940-4e4a-ab8f-d7926b964808-attachment.txt"
+    },
+    {
+      "test": "configuration cleanup",
+      "name": "NSP adjacent dependency cleanup",
+      "file": "nsp-adjacent-verified-20261029-evidence\\2adc284d-8bf7-4e3e-9dab-89bfac076dd4-attachment.txt"
+    },
+    {
+      "test": "configuration cleanup",
+      "name": "NSP transfer cleanup",
+      "file": "nsp-adjacent-verified-20261029-evidence\\9efbc705-e458-4fb8-9082-ef712d341faf-attachment.txt"
+    },
+    {
+      "test": "configuration cleanup",
+      "name": "NSP adjacent dependency cleanup",
+      "file": "nsp-adjacent-verified-20261029-evidence\\2c44503a-c522-43e5-84f5-3b3d6e3c1cc8-attachment.txt"
+    },
+    {
+      "test": "configuration cleanup",
+      "name": "NSP transfer cleanup",
+      "file": "nsp-adjacent-verified-20261029-evidence\\331b5140-7cac-4988-b6f5-7796882f41b8-attachment.txt"
+    },
+    {
+      "test": "configuration cleanup",
+      "name": "NSP adjacent dependency cleanup",
+      "file": "nsp-adjacent-verified-20261029-evidence\\2d52d741-5cde-4971-9870-690b66affcdf-attachment.txt"
+    },
+    {
+      "test": "configuration cleanup",
+      "name": "NSP transfer cleanup",
+      "file": "nsp-adjacent-verified-20261029-evidence\\cd5403b8-908a-4c02-8ae4-1b14e450d052-attachment.txt"
+    },
+    {
+      "test": "configuration cleanup",
+      "name": "NSP adjacent dependency cleanup",
+      "file": "nsp-adjacent-verified-20261029-evidence\\8cafe968-b855-402a-ab1a-39882ded9fe6-attachment.txt"
+    },
+    {
+      "test": "configuration cleanup",
+      "name": "NSP transfer cleanup",
+      "file": "nsp-adjacent-verified-20261029-evidence\\41a12c5a-4d16-42cb-b6cb-d2888c4626cd-attachment.txt"
+    },
+    {
+      "test": "configuration cleanup",
+      "name": "NSP adjacent dependency cleanup",
+      "file": "nsp-adjacent-verified-20261029-evidence\\aa887e6a-8476-4bf6-90f2-f59e88bf0de6-attachment.txt"
+    },
+    {
+      "test": "configuration cleanup",
+      "name": "NSP transfer cleanup",
+      "file": "nsp-adjacent-verified-20261029-evidence\\10233281-fb00-42dc-88fa-c8364d317478-attachment.txt"
+    },
+    {
+      "test": "configuration cleanup",
+      "name": "NSP adjacent dependency cleanup",
+      "file": "nsp-adjacent-verified-20261029-evidence\\68f49d14-6a28-4187-b27a-3a12c31b879b-attachment.txt"
+    },
+    {
+      "test": "configuration cleanup",
+      "name": "NSP transfer cleanup",
+      "file": "nsp-adjacent-verified-20261029-evidence\\fec932f1-8bd0-4452-8ae6-fd16619b51e5-attachment.txt"
+    },
+    {
+      "test": "configuration cleanup",
+      "name": "NSP adjacent dependency cleanup",
+      "file": "nsp-adjacent-verified-20261029-evidence\\dcfbdc38-57e6-4adf-82fd-b3b65f4624a4-attachment.txt"
+    },
+    {
+      "test": "configuration cleanup",
+      "name": "NSP transfer cleanup",
+      "file": "nsp-adjacent-verified-20261029-evidence\\a7f37994-3f31-4e8f-becc-10d324fbff85-attachment.txt"
+    },
+    {
+      "test": "configuration cleanup",
+      "name": "NSP adjacent dependency cleanup",
+      "file": "nsp-adjacent-verified-20261029-evidence\\45742cd8-340a-4c63-b6b3-27e01002b901-attachment.txt"
+    },
+    {
+      "test": "configuration cleanup",
+      "name": "NSP transfer cleanup",
+      "file": "nsp-adjacent-verified-20261029-evidence\\bc3512b1-d847-433a-8750-d57c6d5fe4a1-attachment.txt"
+    },
+    {
+      "test": "configuration cleanup",
+      "name": "NSP adjacent dependency cleanup",
+      "file": "nsp-adjacent-verified-20261029-evidence\\71978071-7649-45b9-8eb2-8f4fe4b32c4a-attachment.txt"
+    },
+    {
+      "test": "configuration cleanup",
+      "name": "NSP transfer cleanup",
+      "file": "nsp-adjacent-verified-20261029-evidence\\c3ea07d3-6a25-4814-9f19-dd2e86c08e65-attachment.txt"
+    },
+    {
+      "test": "configuration cleanup",
+      "name": "NSP adjacent dependency cleanup",
+      "file": "nsp-adjacent-verified-20261029-evidence\\6b7fe094-b674-49e4-91d3-4c86874ef885-attachment.txt"
+    },
+    {
+      "test": "configuration cleanup",
+      "name": "NSP transfer cleanup",
+      "file": "nsp-adjacent-verified-20261029-evidence\\172ecd83-b93c-438f-a2da-b00f94d9da41-attachment.txt"
+    },
+    {
+      "test": "configuration cleanup",
+      "name": "NSP adjacent dependency cleanup",
+      "file": "nsp-adjacent-verified-20261029-evidence\\be839d37-9dee-42c1-952e-d54f15b7b5ac-attachment.txt"
+    },
+    {
+      "test": "configuration cleanup",
+      "name": "NSP transfer cleanup",
+      "file": "nsp-adjacent-verified-20261029-evidence\\4132a68d-226b-410f-b5e6-f30085278427-attachment.txt"
+    }
+  ]
+}

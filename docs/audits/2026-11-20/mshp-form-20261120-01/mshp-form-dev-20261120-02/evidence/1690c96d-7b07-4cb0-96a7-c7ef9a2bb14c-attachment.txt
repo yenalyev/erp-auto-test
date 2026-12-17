@@ -1,0 +1,16 @@
+HTTP/1.1 200 OK
+Cache-Control=no-cache, no-store, max-age=0, must-revalidate
+Content-Length=1404
+Content-Type=application/json
+Date=Fri, 20 Nov 2026 14:55:01 GMT
+Expires=0
+Pragma=no-cache
+Strict-Transport-Security=max-age=31536000 ; includeSubDomains
+Vary=Origin
+Vary=Access-Control-Request-Method
+Vary=Access-Control-Request-Headers
+X-Content-Type-Options=nosniff
+X-Frame-Options=DENY
+X-Xss-Protection=0
+
+[{"id":4482,"userId":"a431964a-0b5a-43e1-9f53-c1bfc717f268","username":"autotest-permission-d4cc3b17430d","role":null,"permissionKey":"location.read","name":"Локації: Бачити локацію","targetScopeKind":"LOCATION","scopeKind":"ALL","storage":null,"storageKinds":null,"storagePath":null,"coveredCount":null,"comment":"Automated test fixture","createdBy":"vector","createdAt":"2026-11-20T14:55:01.587087032Z","revokedAt":null,"revokedBy":null},{"id":4483,"userId":"a431964a-0b5a-43e1-9f53-c1bfc717f268","username":"autotest-permission-d4cc3b17430d","role":null,"permissionKey":"inventory.read","name":"Залишки: Переглядати залишки","targetScopeKind":"LOCATION","scopeKind":"ALL","storage":null,"storageKinds":null,"storagePath":null,"coveredCount":null,"comment":"Automated test fixture","createdBy":"vector","createdAt":"2026-11-20T14:55:01.591543936Z","revokedAt":null,"revokedBy":null},{"id":4484,"userId":"a431964a-0b5a-43e1-9f53-c1bfc717f268","username":"autotest-permission-d4cc3b17430d","role":null,"permissionKey":"resource.read","name":"Довідники: Ресурси: переглядати","targetScopeKind":"LOCATION","scopeKind":"ALL","storage":null,"storageKinds":null,"storagePath":null,"coveredCount":null,"comment":"Automated test fixture","createdBy":"vector","createdAt":"2026-11-20T14:55:01.593923918Z","revokedAt":null,"revokedBy":null}]

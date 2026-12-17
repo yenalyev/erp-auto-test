@@ -1,0 +1,16 @@
+HTTP/1.1 200 OK
+Cache-Control=no-cache, no-store, max-age=0, must-revalidate
+Content-Length=550
+Content-Type=application/json
+Date=Sat, 31 Oct 2026 07:46:09 GMT
+Expires=0
+Pragma=no-cache
+Strict-Transport-Security=max-age=31536000 ; includeSubDomains
+Vary=Origin
+Vary=Access-Control-Request-Method
+Vary=Access-Control-Request-Headers
+X-Content-Type-Options=nosniff
+X-Frame-Options=DENY
+X-Xss-Protection=0
+
+{"content":[{"id":17635,"resource":{"active":true,"assetCategory":"REGULAR","category":{"id":1,"name":"Ресурс"},"id":6889,"imagePath":null,"name":"nsp-output-c829d898-8f57-4d7e-ae89-07d11e5dc20a-raw-_1793432747138_T1","nonSeries":false,"notes":null,"properties":[],"resourceFaitaAlias":null,"unit":{"id":1,"name":"штуки","shortName":"шт","active":true},"updatedAt":"2026-10-31T07:45:46.784001Z"},"amount":9.00000,"bookedAmount":0,"weight":0,"alertLimit":null,"version":0}],"page":{"size":500,"number":0,"totalElements":1,"totalPages":1}}

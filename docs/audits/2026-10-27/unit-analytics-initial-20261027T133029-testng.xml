@@ -1,0 +1,573 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testng-results ignored="0" total="10" passed="3" failed="4" skipped="3">
+  <reporter-output>
+  </reporter-output>
+  <suite started-at="2026-10-27T13:30:29 EET" name="Unit analytics" finished-at="2026-10-27T13:32:47 EET" duration-ms="138873">
+    <groups>
+    </groups>
+    <test started-at="2026-10-27T13:30:29 EET" name="Unit analytics API and UI" finished-at="2026-10-27T13:32:47 EET" duration-ms="138873">
+      <class name="com.erp.tests.ui.UnitAnalyticsUiTest">
+        <test-method is-config="true" signature="baseTestClassSetup()[pri:0, instance:com.erp.tests.ui.UnitAnalyticsUiTest@3ece79fe]" started-at="2026-10-27T13:32:16 EET" name="baseTestClassSetup" finished-at="2026-10-27T13:32:16 EET" duration-ms="57" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- baseTestClassSetup -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.UnitAnalyticsUiTest@3ece79fe]" started-at="2026-10-27T13:32:16 EET" name="testSetup" finished-at="2026-10-27T13:32:16 EET" duration-ms="253" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="unitAnalyticsTurnoverTabsLoadForPermittedUser()[pri:1, instance:com.erp.tests.ui.UnitAnalyticsUiTest@3ece79fe]" started-at="2026-10-27T13:32:16 EET" name="unitAnalyticsTurnoverTabsLoadForPermittedUser" finished-at="2026-10-27T13:32:21 EET" duration-ms="4625" status="FAIL">
+          <exception class="org.opentest4j.AssertionFailedError">
+            <message>
+              <![CDATA[[3bat GET /users/me має містити unit-analytics::view (Keycloak роль perm_unit-analytics::view). roles=[AccessGrantSummaryResponse(id=2977, name=Перегляд локації, direct=false, scopeKind=SUBTREE, storage=SimpleEntityResponse(id=65, name=ПМ Назік (3 бат), notes=null)), AccessGrantSummaryResponse(id=2978, name=Логіст, direct=false, scopeKind=SUBTREE, storage=SimpleEntityResponse(id=65, name=ПМ Назік (3 бат), notes=null)), AccessGrantSummaryResponse(id=2980, name=Перегляд локації, direct=false, scopeKind=LOCATION, storage=SimpleEntityResponse(id=477, name=Гніздо (3 Бат), notes=null))] permCount=57 analyticsPerms=[] entities=[business-unit-alert, business-unit-list, crews-stocks, defect, disassemble, disassemble-list, employee, employee-list, equipment, equipment-category, equipment-category-list, fly-point, incident, inventory, inventory-list, inventory-processes, inventory-write-off, low-value-write-off, measurement-unit, measurement-unit-list, non-series-production, order, plan, plan-list, production, production-list, production-order, project-production, project-production-template, relocation, relocation-list, resource, resource-category, resource-category-list, resource-list, resource-operation-history, resource-reconciliation, shift, shift-list, statistics-plan, statistics-plan-execution, tech-map, tech-map-list]] 
+Expecting value to be true but was false]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[org.opentest4j.AssertionFailedError: [3bat GET /users/me має містити unit-analytics::view (Keycloak роль perm_unit-analytics::view). roles=[AccessGrantSummaryResponse(id=2977, name=Перегляд локації, direct=false, scopeKind=SUBTREE, storage=SimpleEntityResponse(id=65, name=ПМ Назік (3 бат), notes=null)), AccessGrantSummaryResponse(id=2978, name=Логіст, direct=false, scopeKind=SUBTREE, storage=SimpleEntityResponse(id=65, name=ПМ Назік (3 бат), notes=null)), AccessGrantSummaryResponse(id=2980, name=Перегляд локації, direct=false, scopeKind=LOCATION, storage=SimpleEntityResponse(id=477, name=Гніздо (3 Бат), notes=null))] permCount=57 analyticsPerms=[] entities=[business-unit-alert, business-unit-list, crews-stocks, defect, disassemble, disassemble-list, employee, employee-list, equipment, equipment-category, equipment-category-list, fly-point, incident, inventory, inventory-list, inventory-processes, inventory-write-off, low-value-write-off, measurement-unit, measurement-unit-list, non-series-production, order, plan, plan-list, production, production-list, production-order, project-production, project-production-template, relocation, relocation-list, resource, resource-category, resource-category-list, resource-list, resource-operation-history, resource-reconciliation, shift, shift-list, statistics-plan, statistics-plan-execution, tech-map, tech-map-list]] 
+Expecting value to be true but was false
+at com.erp.tests.ui.UnitAnalyticsUiTest.unitAnalyticsTurnoverTabsLoadForPermittedUser(UnitAnalyticsUiTest.java:93)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)
+at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:686)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
+at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
+at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:992)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)
+at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)
+at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+at org.testng.TestRunner.privateRun(TestRunner.java:739)
+at org.testng.TestRunner.run(TestRunner.java:614)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+at org.testng.TestNG.runSuites(TestNG.java:1112)
+at org.testng.TestNG.run(TestNG.java:1079)
+at org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:308)
+at org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:71)
+at org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:113)
+at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+]]>
+            </full-stacktrace>
+          </exception> <!-- org.opentest4j.AssertionFailedError -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- unitAnalyticsTurnoverTabsLoadForPermittedUser -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.UnitAnalyticsUiTest@3ece79fe]" started-at="2026-10-27T13:32:21 EET" name="uiTestTeardown" finished-at="2026-10-27T13:32:21 EET" duration-ms="13" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.UnitAnalyticsUiTest@3ece79fe]" started-at="2026-10-27T13:32:21 EET" name="testTeardown" finished-at="2026-10-27T13:32:21 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.UnitAnalyticsUiTest@3ece79fe]" started-at="2026-10-27T13:32:21 EET" name="testSetup" finished-at="2026-10-27T13:32:21 EET" duration-ms="139" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="monthlyTabAllLocationsScopedToOwnerTree()[pri:2, instance:com.erp.tests.ui.UnitAnalyticsUiTest@3ece79fe]" started-at="2026-10-27T13:32:21 EET" name="monthlyTabAllLocationsScopedToOwnerTree" finished-at="2026-10-27T13:32:22 EET" duration-ms="1621" status="FAIL">
+          <exception class="java.lang.AssertionError">
+            <message>
+              <![CDATA[403 на /analytics/unit-analytics: RouteGuard вимагає unit-analytics::view, бекенд API — unit-analytics::read. url=https://dev.cukerochka.sbs/analytics/unit-analytics heading='403' tabs=[]]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[java.lang.AssertionError: 403 на /analytics/unit-analytics: RouteGuard вимагає unit-analytics::view, бекенд API — unit-analytics::read. url=https://dev.cukerochka.sbs/analytics/unit-analytics heading='403' tabs=[]
+at com.erp.pages.UnitAnalyticsPage.waitForLoaded(UnitAnalyticsPage.java:61)
+at com.erp.pages.UnitAnalyticsPage.open(UnitAnalyticsPage.java:49)
+at com.erp.tests.ui.UnitAnalyticsUiTest.openAllLocationsAnalytics(UnitAnalyticsUiTest.java:203)
+at com.erp.tests.ui.UnitAnalyticsUiTest.monthlyTabAllLocationsScopedToOwnerTree(UnitAnalyticsUiTest.java:155)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)
+at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:686)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
+at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
+at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:992)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)
+at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)
+at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+at org.testng.TestRunner.privateRun(TestRunner.java:739)
+at org.testng.TestRunner.run(TestRunner.java:614)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+at org.testng.TestNG.runSuites(TestNG.java:1112)
+at org.testng.TestNG.run(TestNG.java:1079)
+at org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:308)
+at org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:71)
+at org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:113)
+at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+]]>
+            </full-stacktrace>
+          </exception> <!-- java.lang.AssertionError -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- monthlyTabAllLocationsScopedToOwnerTree -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.UnitAnalyticsUiTest@3ece79fe]" started-at="2026-10-27T13:32:23 EET" name="uiTestTeardown" finished-at="2026-10-27T13:32:23 EET" duration-ms="11" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.UnitAnalyticsUiTest@3ece79fe]" started-at="2026-10-27T13:32:23 EET" name="testTeardown" finished-at="2026-10-27T13:32:23 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.UnitAnalyticsUiTest@3ece79fe]" started-at="2026-10-27T13:32:23 EET" name="testSetup" finished-at="2026-10-27T13:32:23 EET" duration-ms="212" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="byResourceTabAllLocationsScopedToOwnerTree()[pri:3, instance:com.erp.tests.ui.UnitAnalyticsUiTest@3ece79fe]" started-at="2026-10-27T13:32:23 EET" name="byResourceTabAllLocationsScopedToOwnerTree" finished-at="2026-10-27T13:32:24 EET" duration-ms="1214" status="FAIL">
+          <exception class="java.lang.AssertionError">
+            <message>
+              <![CDATA[403 на /analytics/unit-analytics: RouteGuard вимагає unit-analytics::view, бекенд API — unit-analytics::read. url=https://dev.cukerochka.sbs/analytics/unit-analytics heading='403' tabs=[]]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[java.lang.AssertionError: 403 на /analytics/unit-analytics: RouteGuard вимагає unit-analytics::view, бекенд API — unit-analytics::read. url=https://dev.cukerochka.sbs/analytics/unit-analytics heading='403' tabs=[]
+at com.erp.pages.UnitAnalyticsPage.waitForLoaded(UnitAnalyticsPage.java:61)
+at com.erp.pages.UnitAnalyticsPage.open(UnitAnalyticsPage.java:49)
+at com.erp.tests.ui.UnitAnalyticsUiTest.openAllLocationsAnalytics(UnitAnalyticsUiTest.java:203)
+at com.erp.tests.ui.UnitAnalyticsUiTest.byResourceTabAllLocationsScopedToOwnerTree(UnitAnalyticsUiTest.java:187)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)
+at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:686)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
+at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
+at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:992)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)
+at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)
+at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+at org.testng.TestRunner.privateRun(TestRunner.java:739)
+at org.testng.TestRunner.run(TestRunner.java:614)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+at org.testng.TestNG.runSuites(TestNG.java:1112)
+at org.testng.TestNG.run(TestNG.java:1079)
+at org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:308)
+at org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:71)
+at org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:113)
+at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+]]>
+            </full-stacktrace>
+          </exception> <!-- java.lang.AssertionError -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- byResourceTabAllLocationsScopedToOwnerTree -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.UnitAnalyticsUiTest@3ece79fe]" started-at="2026-10-27T13:32:24 EET" name="uiTestTeardown" finished-at="2026-10-27T13:32:24 EET" duration-ms="7" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.UnitAnalyticsUiTest@3ece79fe]" started-at="2026-10-27T13:32:24 EET" name="testTeardown" finished-at="2026-10-27T13:32:24 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.UnitAnalyticsUiTest@3ece79fe]" started-at="2026-10-27T13:32:24 EET" name="testSetup" finished-at="2026-10-27T13:32:24 EET" duration-ms="205" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="stockTabShowsCurrentAmountsForAnyPeriod()[pri:4, instance:com.erp.tests.ui.UnitAnalyticsUiTest@3ece79fe]" started-at="2026-10-27T13:32:24 EET" name="stockTabShowsCurrentAmountsForAnyPeriod" finished-at="2026-10-27T13:32:26 EET" duration-ms="1178" status="FAIL">
+          <exception class="java.lang.AssertionError">
+            <message>
+              <![CDATA[403 на /analytics/unit-analytics: RouteGuard вимагає unit-analytics::view, бекенд API — unit-analytics::read. url=https://dev.cukerochka.sbs/analytics/unit-analytics heading='403' tabs=[]]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[java.lang.AssertionError: 403 на /analytics/unit-analytics: RouteGuard вимагає unit-analytics::view, бекенд API — unit-analytics::read. url=https://dev.cukerochka.sbs/analytics/unit-analytics heading='403' tabs=[]
+at com.erp.pages.UnitAnalyticsPage.waitForLoaded(UnitAnalyticsPage.java:61)
+at com.erp.pages.UnitAnalyticsPage.open(UnitAnalyticsPage.java:49)
+at com.erp.tests.ui.UnitAnalyticsUiTest.stockTabShowsCurrentAmountsForAnyPeriod(UnitAnalyticsUiTest.java:298)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)
+at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:686)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
+at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
+at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:992)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)
+at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)
+at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+at org.testng.TestRunner.privateRun(TestRunner.java:739)
+at org.testng.TestRunner.run(TestRunner.java:614)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+at org.testng.TestNG.runSuites(TestNG.java:1112)
+at org.testng.TestNG.run(TestNG.java:1079)
+at org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:308)
+at org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:71)
+at org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:113)
+at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+]]>
+            </full-stacktrace>
+          </exception> <!-- java.lang.AssertionError -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- stockTabShowsCurrentAmountsForAnyPeriod -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.UnitAnalyticsUiTest@3ece79fe]" started-at="2026-10-27T13:32:26 EET" name="uiTestTeardown" finished-at="2026-10-27T13:32:26 EET" duration-ms="5" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.UnitAnalyticsUiTest@3ece79fe]" started-at="2026-10-27T13:32:26 EET" name="testTeardown" finished-at="2026-10-27T13:32:26 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.UnitAnalyticsUiTest@3ece79fe]" started-at="2026-10-27T13:32:26 EET" name="testSetup" finished-at="2026-10-27T13:32:26 EET" duration-ms="158" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="periodHeadingExplainsCukrarniaSource()[pri:5, instance:com.erp.tests.ui.UnitAnalyticsUiTest@3ece79fe]" started-at="2026-10-27T13:32:26 EET" name="periodHeadingExplainsCukrarniaSource" finished-at="2026-10-27T13:32:31 EET" duration-ms="5327" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- periodHeadingExplainsCukrarniaSource -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.UnitAnalyticsUiTest@3ece79fe]" started-at="2026-10-27T13:32:31 EET" name="uiTestTeardown" finished-at="2026-10-27T13:32:31 EET" duration-ms="9" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.UnitAnalyticsUiTest@3ece79fe]" started-at="2026-10-27T13:32:31 EET" name="testTeardown" finished-at="2026-10-27T13:32:31 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.UnitAnalyticsUiTest@3ece79fe]" started-at="2026-10-27T13:32:31 EET" name="testSetup" finished-at="2026-10-27T13:32:32 EET" duration-ms="241" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="periodBattalionsSortNumerically()[pri:6, instance:com.erp.tests.ui.UnitAnalyticsUiTest@3ece79fe]" started-at="2026-10-27T13:32:32 EET" name="periodBattalionsSortNumerically" finished-at="2026-10-27T13:32:39 EET" duration-ms="7673" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- periodBattalionsSortNumerically -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.UnitAnalyticsUiTest@3ece79fe]" started-at="2026-10-27T13:32:40 EET" name="uiTestTeardown" finished-at="2026-10-27T13:32:40 EET" duration-ms="8" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.UnitAnalyticsUiTest@3ece79fe]" started-at="2026-10-27T13:32:40 EET" name="testTeardown" finished-at="2026-10-27T13:32:40 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.UnitAnalyticsUiTest@3ece79fe]" started-at="2026-10-27T13:32:40 EET" name="testSetup" finished-at="2026-10-27T13:32:40 EET" duration-ms="204" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="stockBattalionsSortNumerically()[pri:7, instance:com.erp.tests.ui.UnitAnalyticsUiTest@3ece79fe]" started-at="2026-10-27T13:32:40 EET" name="stockBattalionsSortNumerically" finished-at="2026-10-27T13:32:47 EET" duration-ms="7211" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- stockBattalionsSortNumerically -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.UnitAnalyticsUiTest@3ece79fe]" started-at="2026-10-27T13:32:47 EET" name="uiTestTeardown" finished-at="2026-10-27T13:32:47 EET" duration-ms="9" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.UnitAnalyticsUiTest@3ece79fe]" started-at="2026-10-27T13:32:47 EET" name="testTeardown" finished-at="2026-10-27T13:32:47 EET" duration-ms="5" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="classTeardown()[pri:0, instance:com.erp.tests.ui.UnitAnalyticsUiTest@3ece79fe]" started-at="2026-10-27T13:32:47 EET" name="classTeardown" finished-at="2026-10-27T13:32:47 EET" duration-ms="43" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- classTeardown -->
+      </class> <!-- com.erp.tests.ui.UnitAnalyticsUiTest -->
+      <class name="com.erp.tests.functional.analytics.UnitAnalyticsCorrectionsApiTest">
+        <test-method is-config="true" signature="globalSetup()[pri:0, instance:com.erp.tests.functional.analytics.UnitAnalyticsCorrectionsApiTest@27f3f512]" started-at="2026-10-27T13:30:22 EET" name="globalSetup" finished-at="2026-10-27T13:30:29 EET" duration-ms="6516" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- globalSetup -->
+        <test-method is-config="true" signature="baseTestClassSetup()[pri:0, instance:com.erp.tests.functional.analytics.UnitAnalyticsCorrectionsApiTest@27f3f512]" started-at="2026-10-27T13:30:29 EET" name="baseTestClassSetup" finished-at="2026-10-27T13:30:29 EET" duration-ms="14" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- baseTestClassSetup -->
+        <test-method is-config="true" signature="setupFunctionalContext()[pri:0, instance:com.erp.tests.functional.analytics.UnitAnalyticsCorrectionsApiTest@27f3f512]" started-at="2026-10-27T13:30:29 EET" name="setupFunctionalContext" finished-at="2026-10-27T13:30:29 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- setupFunctionalContext -->
+        <test-method is-config="true" signature="prepareOwnMovements()[pri:0, instance:com.erp.tests.functional.analytics.UnitAnalyticsCorrectionsApiTest@27f3f512]" started-at="2026-10-27T13:30:29 EET" name="prepareOwnMovements" finished-at="2026-10-27T13:30:49 EET" duration-ms="20648" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- prepareOwnMovements -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.analytics.UnitAnalyticsCorrectionsApiTest@27f3f512]" started-at="2026-10-27T13:30:49 EET" name="testSetup" finished-at="2026-10-27T13:30:49 EET" duration-ms="4" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="receivedAmountsExcludeForeignSenders(com.erp.api.endpoints.ApiEndpointDefinition)[pri:0, instance:com.erp.tests.functional.analytics.UnitAnalyticsCorrectionsApiTest@27f3f512]" started-at="2026-10-27T13:30:50 EET" name="receivedAmountsExcludeForeignSenders" data-provider="analyticsViews" finished-at="2026-10-27T13:32:05 EET" duration-ms="75378" status="SKIP">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[GET /api/v1/unit-analytics [default] → void]]>
+              </value>
+            </param>
+          </params>
+          <exception class="org.testng.SkipException">
+            <message>
+              <![CDATA[Позитивне отримання 7 од. ще не видиме в analytics view; перевірка джерела заблокована not satisfied within 75000ms (last=0)]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[org.testng.SkipException: Позитивне отримання 7 од. ще не видиме в analytics view; перевірка джерела заблокована not satisfied within 75000ms (last=0)
+at com.erp.tests.functional.analytics.UnitAnalyticsCorrectionsApiTest.ensurePositiveControlVisible(UnitAnalyticsCorrectionsApiTest.java:95)
+at com.erp.tests.functional.analytics.UnitAnalyticsCorrectionsApiTest.receivedAmountsExcludeForeignSenders(UnitAnalyticsCorrectionsApiTest.java:53)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)
+at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:686)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
+at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
+at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:992)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)
+at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)
+at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+at org.testng.TestRunner.privateRun(TestRunner.java:739)
+at org.testng.TestRunner.run(TestRunner.java:614)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+at org.testng.TestNG.runSuites(TestNG.java:1112)
+at org.testng.TestNG.run(TestNG.java:1079)
+at org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:308)
+at org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:71)
+at org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:113)
+at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+]]>
+            </full-stacktrace>
+          </exception> <!-- org.testng.SkipException -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- receivedAmountsExcludeForeignSenders -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.analytics.UnitAnalyticsCorrectionsApiTest@27f3f512]" started-at="2026-10-27T13:32:05 EET" name="testTeardown" finished-at="2026-10-27T13:32:05 EET" duration-ms="5" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.analytics.UnitAnalyticsCorrectionsApiTest@27f3f512]" started-at="2026-10-27T13:32:05 EET" name="testSetup" finished-at="2026-10-27T13:32:05 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="receivedAmountsExcludeForeignSenders(com.erp.api.endpoints.ApiEndpointDefinition)[pri:0, instance:com.erp.tests.functional.analytics.UnitAnalyticsCorrectionsApiTest@27f3f512]" started-at="2026-10-27T13:32:05 EET" name="receivedAmountsExcludeForeignSenders" data-provider="analyticsViews" finished-at="2026-10-27T13:32:05 EET" duration-ms="4" status="SKIP">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[GET /api/v1/unit-analytics/by-month [default] → void]]>
+              </value>
+            </param>
+          </params>
+          <exception class="org.testng.SkipException">
+            <message>
+              <![CDATA[Позитивне отримання 7 од. ще не видиме в analytics view; перевірка джерела заблокована not satisfied within 75000ms (last=0)]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[org.testng.SkipException: Позитивне отримання 7 од. ще не видиме в analytics view; перевірка джерела заблокована not satisfied within 75000ms (last=0)
+at com.erp.tests.functional.analytics.UnitAnalyticsCorrectionsApiTest.ensurePositiveControlVisible(UnitAnalyticsCorrectionsApiTest.java:95)
+at com.erp.tests.functional.analytics.UnitAnalyticsCorrectionsApiTest.receivedAmountsExcludeForeignSenders(UnitAnalyticsCorrectionsApiTest.java:53)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)
+at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:686)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
+at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
+at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:992)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)
+at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)
+at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+at org.testng.TestRunner.privateRun(TestRunner.java:739)
+at org.testng.TestRunner.run(TestRunner.java:614)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+at org.testng.TestNG.runSuites(TestNG.java:1112)
+at org.testng.TestNG.run(TestNG.java:1079)
+at org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:308)
+at org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:71)
+at org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:113)
+at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+]]>
+            </full-stacktrace>
+          </exception> <!-- org.testng.SkipException -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- receivedAmountsExcludeForeignSenders -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.analytics.UnitAnalyticsCorrectionsApiTest@27f3f512]" started-at="2026-10-27T13:32:05 EET" name="testTeardown" finished-at="2026-10-27T13:32:05 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.analytics.UnitAnalyticsCorrectionsApiTest@27f3f512]" started-at="2026-10-27T13:32:05 EET" name="testSetup" finished-at="2026-10-27T13:32:05 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="receivedAmountsExcludeForeignSenders(com.erp.api.endpoints.ApiEndpointDefinition)[pri:0, instance:com.erp.tests.functional.analytics.UnitAnalyticsCorrectionsApiTest@27f3f512]" started-at="2026-10-27T13:32:05 EET" name="receivedAmountsExcludeForeignSenders" data-provider="analyticsViews" finished-at="2026-10-27T13:32:05 EET" duration-ms="3" status="SKIP">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[GET /api/v1/unit-analytics/by-resource [default] → void]]>
+              </value>
+            </param>
+          </params>
+          <exception class="org.testng.SkipException">
+            <message>
+              <![CDATA[Позитивне отримання 7 од. ще не видиме в analytics view; перевірка джерела заблокована not satisfied within 75000ms (last=0)]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[org.testng.SkipException: Позитивне отримання 7 од. ще не видиме в analytics view; перевірка джерела заблокована not satisfied within 75000ms (last=0)
+at com.erp.tests.functional.analytics.UnitAnalyticsCorrectionsApiTest.ensurePositiveControlVisible(UnitAnalyticsCorrectionsApiTest.java:95)
+at com.erp.tests.functional.analytics.UnitAnalyticsCorrectionsApiTest.receivedAmountsExcludeForeignSenders(UnitAnalyticsCorrectionsApiTest.java:53)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)
+at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:686)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
+at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
+at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:992)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)
+at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)
+at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+at org.testng.TestRunner.privateRun(TestRunner.java:739)
+at org.testng.TestRunner.run(TestRunner.java:614)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+at org.testng.TestNG.runSuites(TestNG.java:1112)
+at org.testng.TestNG.run(TestNG.java:1079)
+at org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:308)
+at org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:71)
+at org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:113)
+at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+]]>
+            </full-stacktrace>
+          </exception> <!-- org.testng.SkipException -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- receivedAmountsExcludeForeignSenders -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.analytics.UnitAnalyticsCorrectionsApiTest@27f3f512]" started-at="2026-10-27T13:32:05 EET" name="testTeardown" finished-at="2026-10-27T13:32:05 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="cleanupOwnMovements()[pri:0, instance:com.erp.tests.functional.analytics.UnitAnalyticsCorrectionsApiTest@27f3f512]" started-at="2026-10-27T13:32:05 EET" name="cleanupOwnMovements" finished-at="2026-10-27T13:32:16 EET" duration-ms="10594" status="FAIL">
+          <exception class="java.lang.AssertionError">
+            <message>
+              <![CDATA[[Cleanup усіх власних сутностей] 
+Expecting empty but was: ["relocation=26139: Delete relocation failed: 400 {"errors":[{"field":"state","messages":["Це переміщення вже не можна редагувати чи видалити"]}]}",
+    "relocation=26138: Delete relocation failed: 400 {"errors":[{"field":"items[0].amount","messages":["Недостатньо залишку ресурсу 'ua-6d4b0070_1793100642240_T3' у отримувача для скасування переміщення"]}]}",
+    "relocation=26137: Delete relocation failed: 400 {"errors":[{"field":"state","messages":["Це переміщення вже не можна редагувати чи видалити"]}]}",
+    "relocation=26136: Delete relocation failed: 400 {"errors":[{"field":"items[0].amount","messages":["Недостатньо залишку ресурсу 'ua-6d4b0070_1793100642240_T3' у отримувача для скасування переміщення"]}]}",
+    "resource=6042: 
+Expecting actual:
+  400
+to be between:
+  [200, 299]
+"]]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[java.lang.AssertionError: [Cleanup усіх власних сутностей] 
+Expecting empty but was: ["relocation=26139: Delete relocation failed: 400 {"errors":[{"field":"state","messages":["Це переміщення вже не можна редагувати чи видалити"]}]}",
+    "relocation=26138: Delete relocation failed: 400 {"errors":[{"field":"items[0].amount","messages":["Недостатньо залишку ресурсу 'ua-6d4b0070_1793100642240_T3' у отримувача для скасування переміщення"]}]}",
+    "relocation=26137: Delete relocation failed: 400 {"errors":[{"field":"state","messages":["Це переміщення вже не можна редагувати чи видалити"]}]}",
+    "relocation=26136: Delete relocation failed: 400 {"errors":[{"field":"items[0].amount","messages":["Недостатньо залишку ресурсу 'ua-6d4b0070_1793100642240_T3' у отримувача для скасування переміщення"]}]}",
+    "resource=6042: 
+Expecting actual:
+  400
+to be between:
+  [200, 299]
+"]
+at com.erp.fixtures.UnitAnalyticsCorrectionsFixture.cleanup(UnitAnalyticsCorrectionsFixture.java:180)
+at com.erp.tests.functional.analytics.UnitAnalyticsCorrectionsApiTest.cleanupOwnMovements(UnitAnalyticsCorrectionsApiTest.java:31)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)
+at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethodConsideringTimeout(MethodInvocationHelper.java:71)
+at org.testng.internal.invokers.ConfigInvoker.invokeConfigurationMethod(ConfigInvoker.java:400)
+at org.testng.internal.invokers.ConfigInvoker.invokeConfigurations(ConfigInvoker.java:333)
+at org.testng.internal.invokers.TestMethodWorker.invokeAfterClassConfigurations(TestMethodWorker.java:238)
+at org.testng.internal.invokers.TestMethodWorker.invokeAfterClassMethods(TestMethodWorker.java:223)
+at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:137)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+at org.testng.TestRunner.privateRun(TestRunner.java:739)
+at org.testng.TestRunner.run(TestRunner.java:614)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+at org.testng.TestNG.runSuites(TestNG.java:1112)
+at org.testng.TestNG.run(TestNG.java:1079)
+at org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:308)
+at org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:71)
+at org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:113)
+at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+]]>
+            </full-stacktrace>
+          </exception> <!-- java.lang.AssertionError -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupOwnMovements -->
+        <test-method is-config="true" signature="classTeardown()[pri:0, instance:com.erp.tests.functional.analytics.UnitAnalyticsCorrectionsApiTest@27f3f512]" started-at="2026-10-27T13:32:16 EET" name="classTeardown" finished-at="2026-10-27T13:32:16 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- classTeardown -->
+        <test-method is-config="true" signature="globalTeardown()[pri:0, instance:com.erp.tests.functional.analytics.UnitAnalyticsCorrectionsApiTest@27f3f512]" started-at="2026-10-27T13:32:48 EET" name="globalTeardown" finished-at="2026-10-27T13:32:48 EET" duration-ms="315" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- globalTeardown -->
+      </class> <!-- com.erp.tests.functional.analytics.UnitAnalyticsCorrectionsApiTest -->
+    </test> <!-- Unit analytics API and UI -->
+  </suite> <!-- Unit analytics -->
+</testng-results>

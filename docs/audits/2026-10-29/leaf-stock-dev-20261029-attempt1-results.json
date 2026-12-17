@@ -1,0 +1,73 @@
+{
+  "runId": "leaf-stock-dev-20261029-attempt1",
+  "environment": "dev",
+  "counts": {
+    "PASS": 1,
+    "SKIP": 3
+  },
+  "results": [
+    {
+      "name": "emptyChildPreservesParentBreakdown",
+      "status": "PASS",
+      "durationMs": 21453,
+      "testCaseId": "TC-INV-LEAF-UI-003",
+      "executedAt": "2026-10-29T15:59:27"
+    },
+    {
+      "name": "leafShowsOneQuantityAndBatches",
+      "status": "SKIP",
+      "durationMs": 0,
+      "error": "Multiple Failures (2 failures)\n-- failure 1 --\nexpected: 200\n but was: 400\nat InventoryLeafStockFixture.cleanup(InventoryLeafStockFixture.java:96)\n-- failure 2 --\nExpecting value to be false but was true\nat InventoryLeafStockFixture.cleanup(InventoryLeafStockFixture.java:97)",
+      "testCaseId": "TC-INV-LEAF-UI-001",
+      "executedAt": "2026-10-29T16:00:01"
+    },
+    {
+      "name": "parentBreakdownThenArchivedChildReturnsToLeaf",
+      "status": "SKIP",
+      "durationMs": 0,
+      "error": "Multiple Failures (2 failures)\n-- failure 1 --\nexpected: 200\n but was: 400\nat InventoryLeafStockFixture.cleanup(InventoryLeafStockFixture.java:96)\n-- failure 2 --\nExpecting value to be false but was true\nat InventoryLeafStockFixture.cleanup(InventoryLeafStockFixture.java:97)",
+      "testCaseId": "TC-INV-LEAF-UI-004",
+      "executedAt": "2026-10-29T16:00:01"
+    },
+    {
+      "name": "zeroLeafDoesNotDuplicateQuantity",
+      "status": "SKIP",
+      "durationMs": 0,
+      "error": "Multiple Failures (2 failures)\n-- failure 1 --\nexpected: 200\n but was: 400\nat InventoryLeafStockFixture.cleanup(InventoryLeafStockFixture.java:96)\n-- failure 2 --\nExpecting value to be false but was true\nat InventoryLeafStockFixture.cleanup(InventoryLeafStockFixture.java:97)",
+      "testCaseId": "TC-INV-LEAF-UI-002",
+      "executedAt": "2026-10-29T16:00:02"
+    }
+  ],
+  "configurationFailures": [
+    {
+      "name": "cleanupLeafStock",
+      "status": "FAIL",
+      "durationMs": 12500,
+      "error": "Multiple Failures (2 failures)\n-- failure 1 --\nexpected: 200\n but was: 400\nat InventoryLeafStockFixture.cleanup(InventoryLeafStockFixture.java:96)\n-- failure 2 --\nExpecting value to be false but was true\nat InventoryLeafStockFixture.cleanup(InventoryLeafStockFixture.java:97)"
+    }
+  ],
+  "cleanup": [
+    {
+      "name": "cleanupLeafStock",
+      "status": "FAIL",
+      "durationMs": 12500,
+      "error": "Multiple Failures (2 failures)\n-- failure 1 --\nexpected: 200\n but was: 400\nat InventoryLeafStockFixture.cleanup(InventoryLeafStockFixture.java:96)\n-- failure 2 --\nExpecting value to be false but was true\nat InventoryLeafStockFixture.cleanup(InventoryLeafStockFixture.java:97)"
+    },
+    {
+      "name": "cleanupLeafStock",
+      "status": "PASS",
+      "durationMs": 2
+    },
+    {
+      "name": "cleanupLeafStock",
+      "status": "PASS",
+      "durationMs": 0
+    },
+    {
+      "name": "cleanupLeafStock",
+      "status": "PASS",
+      "durationMs": 0
+    }
+  ],
+  "evidence": "docs/audits/2026-10-29/leaf-stock-evidence/leaf-stock-dev-20261029-attempt1"
+}

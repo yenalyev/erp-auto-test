@@ -1,0 +1,7 @@
+# Duplicate creation race
+
+```
+overlapMs=715.7114
+{"id":20,"supplier":{"id":15542,"name":"invoice-import-control-loc_1796718369353_T1"},"number":"IPc1c08b7e4783-duplicate-race","documentDate":"2026-12-08","status":"CLOSED","comment":null,"services":[{"id":15543,"name":"IPc1c08b7e4783-service-loc_1796718375033_T1"}],"lines":[{"id":21,"position":0,"kind":"RESOURCE","resourceId":17634,"equipmentModelId":null,"itemName":"IPc1c08b7e4783 Alpha","unit":"шт","accResourceId":null,"amount":2.00000,"unitPrice":null,"matched":2.0,"matches":[{"id":8,"lineId":21,"relocationId":32367,"recipient":{"id":15541,"name":"invoice-import-recipient-loc_1796718368968_T1"},"date":"2026-12-08","batchId":"763ea89e-1194-4d16-92f9-eec4625ce3c8","batchName":"IPc1c08b7e4783-f998c06a-8a7e-4d04-b9cd-b9f6a33fd0c2","equipmentId":null,"inventoryNumber":null,"amount":2.0,"receiptReceived":2.00000,"receiptCovered":2.00000}],"units":[]}],"files":[],"declared":2.00000,"matched":2.0,"unit":"шт","awaitingGoods":false,"closedAt":"2026-12-08T08:26:17.629429444Z","closedBy":"vector","cancelledAt":null,"cancelledBy":null,"createdAt":"2026-12-08T08:26:17.264816Z","createdBy":"vector","version":3,"operations":["REOPEN"],"closeBlockedBy":null,"reopened":false,"sourceReceipt":{"relocationId":32367,"date":"2026-12-08","documentStatus":"COVERED"},"review":{"ready":true,"attention":[],"incompleteKits":[]}}
+{"errors":[{"field":"number","messages":["Така накладна вже є. Відкрити наявну: IPc1c08b7e4783-duplicate-race"]}]}
+```

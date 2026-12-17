@@ -1,0 +1,114 @@
+{
+  "runDirectory": "C:\\Users\\gigam\\IdeaProjects\\erp-auto-test\\target\\order-merge-handler-dev-20261123-05",
+  "counts": {
+    "PASS": 2,
+    "FAIL": 2
+  },
+  "invocations": [
+    {
+      "className": "com.erp.tests.ui.OrderMergeTest",
+      "method": "deliveryStartedCannotMergeThroughApiOrUi",
+      "status": "PASS",
+      "durationMs": 24050,
+      "executedAt": "2026-11-23T17:25:33 EET",
+      "errorMessage": null,
+      "testCaseId": "TC-ORD-MERGE-UI-008"
+    },
+    {
+      "className": "com.erp.tests.ui.OrderMergeTest",
+      "method": "handlerHeadCannotMergeOutsideGrantedLocation",
+      "status": "PASS",
+      "durationMs": 16265,
+      "executedAt": "2026-11-23T17:26:15 EET",
+      "errorMessage": null,
+      "testCaseId": "TC-ORD-MERGE-API-011"
+    },
+    {
+      "className": "com.erp.tests.ui.OrderMergeTest",
+      "method": "handlerHeadSeesMergeControls",
+      "status": "FAIL",
+      "durationMs": 27030,
+      "executedAt": "2026-11-23T17:26:46 EET",
+      "errorMessage": "Locator expected to be visible\nCall log:\n  - Locator.expect with timeout 5000ms\n  - waiting for locator(\"internal:attr=[data-testid=\\\"order-list-merge\\\"]\")",
+      "testCaseId": "TC-ORD-MERGE-UI-004"
+    },
+    {
+      "className": "com.erp.tests.ui.OrderMergeTest",
+      "method": "handlerLocationHeadCanMerge",
+      "status": "FAIL",
+      "durationMs": 23960,
+      "executedAt": "2026-11-23T17:27:31 EET",
+      "errorMessage": "[Access Denied] \nexpected: 200\n but was: 403",
+      "testCaseId": "TC-ORD-MERGE-API-002"
+    }
+  ],
+  "configurationFailures": [],
+  "cleanup": [
+    {
+      "className": "com.erp.tests.ui.OrderMergeTest",
+      "method": "cleanupMergeOrders",
+      "status": "PASS",
+      "durationMs": 5607,
+      "executedAt": "2026-11-23T17:25:57 EET",
+      "errorMessage": null
+    },
+    {
+      "className": "com.erp.tests.ui.OrderMergeTest",
+      "method": "cleanupMergeOrders",
+      "status": "PASS",
+      "durationMs": 3664,
+      "executedAt": "2026-11-23T17:26:31 EET",
+      "errorMessage": null
+    },
+    {
+      "className": "com.erp.tests.ui.OrderMergeTest",
+      "method": "cleanupMergeOrders",
+      "status": "PASS",
+      "durationMs": 3624,
+      "executedAt": "2026-11-23T17:27:13 EET",
+      "errorMessage": null
+    },
+    {
+      "className": "com.erp.tests.ui.OrderMergeTest",
+      "method": "cleanupMergeOrders",
+      "status": "PASS",
+      "durationMs": 3537,
+      "executedAt": "2026-11-23T17:27:55 EET",
+      "errorMessage": null
+    },
+    {
+      "className": "com.erp.tests.ui.OrderMergeTest",
+      "method": "cleanupMergeContext",
+      "status": "PASS",
+      "durationMs": 25698,
+      "executedAt": "2026-11-23T17:27:58 EET",
+      "errorMessage": null
+    }
+  ],
+  "screenshots": [
+    {
+      "name": "TC-ORD-MERGE-UI-008 — delivery started, selection forbidden",
+      "file": "b029ffe5-0359-4159-90ae-cecb418c3f99-attachment.png"
+    },
+    {
+      "name": "TC-ORD-MERGE-UI-008 - final state",
+      "file": "329c84be-1fad-493c-a500-242ac3a2d887-attachment.png"
+    },
+    {
+      "name": "TC-ORD-MERGE-API-002 - failure",
+      "file": "84c47ead-9657-4aa5-8e62-a91e42d6b03a-attachment.png"
+    },
+    {
+      "name": "TC-ORD-MERGE-API-011 - final state",
+      "file": "6553c5be-3f1d-466c-8cc5-07ff120c9eb6-attachment.png"
+    },
+    {
+      "name": "TC-ORD-MERGE-UI-004 — assigned gathering head controls",
+      "file": "c624299c-cf79-4d13-9b3e-c6e484b0f82b-attachment.png"
+    },
+    {
+      "name": "TC-ORD-MERGE-UI-004 - failure",
+      "file": "fae6359d-c063-4f9a-bd49-dd824e17fc46-attachment.png"
+    }
+  ]
+}

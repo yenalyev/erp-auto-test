@@ -27,6 +27,7 @@ public class DtoMapper {
                 response.getAmount()
         );
         request.setWeightSpec(copyWeightSpec(response.getWeightSpec()));
+        request.setAdjustableAmount(response.getAdjustableAmount());
         return request;
     }
 

@@ -1,0 +1,5 @@
+# Create invoice
+
+```
+{"id":124,"supplier":{"id":16324,"name":"invoice-import-control-loc_1797262713221_T1"},"number":"IP880a963027ba-access","documentDate":"2026-12-14","status":"DRAFT","comment":null,"services":[{"id":16325,"name":"IP880a963027ba-service-loc_1797262718487_T1"}],"lines":[{"id":144,"position":0,"kind":"RESOURCE","resourceId":18030,"equipmentModelId":null,"itemName":"IP880a963027ba Alpha","unit":"шт","accResourceId":null,"amount":2.0,"unitPrice":null,"nomenclatureCode":null,"documentUnit":null,"grade":null,"sum":null,"manualSum":null,"matched":0,"matches":[],"units":[]}],"files":[{"id":56,"name":"invoice.png","contentType":"image/png","createdAt":"2026-12-14T15:38:39.388802588Z","createdBy":"vector"}],"declared":2.0,"matched":0,"unit":"шт","awaitingGoods":false,"closedAt":null,"closedBy":null,"cancelledAt":null,"cancelledBy":null,"createdAt":"2026-12-14T15:38:39.380293598Z","createdBy":"vector","version":1,"operations":["EDIT","IDENTIFY","DELETE","ENTER","MATCH","CANCEL"],"closeBlockedBy":"FORBIDDEN","reopened":false,"sourceReceipt":null,"review":{"ready":false,"attention":[],"incompleteKits":[]}}
+```

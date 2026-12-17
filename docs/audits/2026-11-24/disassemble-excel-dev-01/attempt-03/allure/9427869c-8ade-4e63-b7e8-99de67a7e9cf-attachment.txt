@@ -1,0 +1,16 @@
+HTTP/1.1 200 OK
+Cache-Control=no-cache, no-store, max-age=0, must-revalidate
+Content-Length=717
+Content-Type=application/json
+Date=Tue, 24 Nov 2026 09:11:27 GMT
+Expires=0
+Pragma=no-cache
+Strict-Transport-Security=max-age=31536000 ; includeSubDomains
+Vary=Origin
+Vary=Access-Control-Request-Method
+Vary=Access-Control-Request-Headers
+X-Content-Type-Options=nosniff
+X-Frame-Options=DENY
+X-Xss-Protection=0
+
+{"id":16292,"amount":4.00000,"technologicalMap":{"id":3152,"name":"Disassemble-TM-1795511459936"},"storage":{"id":7519,"name":"dis-xlsx-main--loc_1795511456326_T3"},"itemForDisassemble":{"id":7398,"name":"dis-xlsx-91b5fa85-input-_1795511457326_T3"},"outputs":[{"resource":{"active":null,"assetCategory":null,"category":null,"id":7399,"imagePath":null,"name":"dis-xlsx-91b5fa85-output-_1795511457756_T3","nonSeries":null,"notes":null,"properties":null,"resourceFaitaAlias":null,"unit":{"id":1,"name":"штуки","shortName":"шт","active":null},"updatedAt":null},"amount":0.50000,"totalAmount":4.00000,"weightSpec":null}],"date":"2026-11-24","batchNumber":"dis-xlsx-91b5fa85-B","time":null,"shift":null,"notes":null}

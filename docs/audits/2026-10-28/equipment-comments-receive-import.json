@@ -1,0 +1,16 @@
+{
+  "projectId": 1,
+  "remoteRunId": "equipment-comments-20261028-receive",
+  "environment": "dev",
+  "suite": "equipment-comments-ui-retest",
+  "runName": "Обладнання: коментарі — receive — 28.10.2026",
+  "results": [
+    {
+      "testCaseId": "TC-EQC-UI-007",
+      "status": "FAIL",
+      "durationMs": 20265,
+      "executedAt": "2026-10-28T17:24:26",
+      "errorMessage": "[]: Locator expected to be visible\nCall log:\n  - Locator.expect with timeout 5000ms\n  - waiting for getByRole(AriaRole.ALERTDIALOG).or(getByRole(AriaRole.DIALOG)).last().locator(\"textarea\")"
+    }
+  ]
+}

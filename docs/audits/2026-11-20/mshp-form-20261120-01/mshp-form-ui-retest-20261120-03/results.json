@@ -1,0 +1,69 @@
+{
+  "runDirectory": "C:\\Users\\gigam\\IdeaProjects\\erp-auto-test\\target\\mshp-form-ui-retest-20261120-03",
+  "executionCounts": {
+    "PASS": 2
+  },
+  "caseCounts": {
+    "PASS": 2
+  },
+  "invocations": [
+    {
+      "className": "com.erp.tests.ui.LowValueWriteOffTest",
+      "method": "createWriteOffThroughUi",
+      "status": "PASS",
+      "durationMs": 10001,
+      "executedAt": "2026-11-20T17:00:29 EET",
+      "errorMessage": null,
+      "parameters": [],
+      "testCaseId": "TC-MSHP-UI-007"
+    },
+    {
+      "className": "com.erp.tests.ui.LowValueWriteOffTest",
+      "method": "inventoryButtonAndFormValidation",
+      "status": "PASS",
+      "durationMs": 5980,
+      "executedAt": "2026-11-20T17:00:39 EET",
+      "errorMessage": null,
+      "parameters": [],
+      "testCaseId": "TC-MSHP-UI-005"
+    }
+  ],
+  "cases": [
+    {
+      "testCaseId": "TC-MSHP-UI-005",
+      "status": "PASS",
+      "durationMs": 5980,
+      "executedAt": "2026-11-20T17:00:39",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-MSHP-UI-007",
+      "status": "PASS",
+      "durationMs": 10001,
+      "executedAt": "2026-11-20T17:00:29",
+      "errorMessage": null
+    }
+  ],
+  "configurationFailures": [],
+  "cleanup": [
+    {
+      "className": "com.erp.tests.ui.LowValueWriteOffTest",
+      "method": "cleanup",
+      "status": "PASS",
+      "durationMs": 34720,
+      "executedAt": "2026-11-20T17:00:45 EET",
+      "errorMessage": null,
+      "parameters": []
+    }
+  ],
+  "screenshots": [
+    {
+      "name": "TC-MSHP-UI-005 - final state",
+      "file": "96a02ee7-f04a-41d8-9972-937fbff31086-attachment.png"
+    },
+    {
+      "name": "TC-MSHP-UI-007 - final state",
+      "file": "a2a7b5dc-a62d-4647-b941-3a0e49e7ebcf-attachment.png"
+    }
+  ]
+}

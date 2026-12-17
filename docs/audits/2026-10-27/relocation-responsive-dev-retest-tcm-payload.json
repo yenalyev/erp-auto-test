@@ -1,0 +1,78 @@
+{
+  "remoteRunId": "relocation-responsive-dev-20261027-retest",
+  "environment": "dev",
+  "suite": "relocations / relocation-responsive",
+  "runName": "Адаптивна таблиця Видано/Отримано — dev — retest (помилка helper фільтра)",
+  "results": [
+    {
+      "testCaseId": "TC-REL-RESP-UI-001",
+      "status": "FAIL",
+      "durationMs": 74963,
+      "errorMessage": "['\\n                1920\\n              ']: Timeout 30000ms exceeded\n\n['\\n                2048\\n              ']: Timeout 30000ms exceeded",
+      "executedAt": "2026-10-27T18:17:52"
+    },
+    {
+      "testCaseId": "TC-REL-RESP-UI-002",
+      "status": "FAIL",
+      "durationMs": 74167,
+      "errorMessage": "['\\n                1536\\n              ']: Timeout 30000ms exceeded\n\n['\\n                1919\\n              ']: Timeout 30000ms exceeded",
+      "executedAt": "2026-10-27T18:14:57"
+    },
+    {
+      "testCaseId": "TC-REL-RESP-UI-003",
+      "status": "FAIL",
+      "durationMs": 76694,
+      "errorMessage": "['\\n                1280\\n              ']: Timeout 30000ms exceeded\n\n['\\n                1535\\n              ']: Timeout 30000ms exceeded",
+      "executedAt": "2026-10-27T18:13:40"
+    },
+    {
+      "testCaseId": "TC-REL-RESP-UI-004",
+      "status": "FAIL",
+      "durationMs": 74341,
+      "errorMessage": "['\\n                1024\\n              ']: Timeout 30000ms exceeded\n\n['\\n                1279\\n              ']: Timeout 30000ms exceeded",
+      "executedAt": "2026-10-27T18:21:02"
+    },
+    {
+      "testCaseId": "TC-REL-RESP-UI-005",
+      "status": "FAIL",
+      "durationMs": 113100,
+      "errorMessage": "['\\n                375\\n              ']: Timeout 30000ms exceeded\n\n['\\n                768\\n              ']: Timeout 30000ms exceeded\n\n['\\n                1023\\n              ']: Timeout 30000ms exceeded",
+      "executedAt": "2026-10-27T18:19:08"
+    },
+    {
+      "testCaseId": "TC-REL-RESP-UI-006",
+      "status": "FAIL",
+      "durationMs": 33153,
+      "errorMessage": "[]: Timeout 30000ms exceeded",
+      "executedAt": "2026-10-27T18:16:45"
+    },
+    {
+      "testCaseId": "TC-REL-RESP-UI-007",
+      "status": "FAIL",
+      "durationMs": 33442,
+      "errorMessage": "[]: Timeout 30000ms exceeded",
+      "executedAt": "2026-10-27T18:16:12"
+    },
+    {
+      "testCaseId": "TC-REL-RESP-UI-008",
+      "status": "FAIL",
+      "durationMs": 35795,
+      "errorMessage": "[]: Timeout 30000ms exceeded",
+      "executedAt": "2026-10-27T18:11:21"
+    },
+    {
+      "testCaseId": "TC-REL-RESP-UI-009",
+      "status": "FAIL",
+      "durationMs": 102427,
+      "errorMessage": "['\\n                1920\\n              ']: Timeout 30000ms exceeded\n\n['\\n                1536\\n              ']: Timeout 30000ms exceeded\n\n['\\n                768\\n              ']: Timeout 30000ms exceeded",
+      "executedAt": "2026-10-27T18:11:57"
+    },
+    {
+      "testCaseId": "TC-REL-RESP-UI-010",
+      "status": "FAIL",
+      "durationMs": 33342,
+      "errorMessage": "[]: Timeout 30000ms exceeded",
+      "executedAt": "2026-10-27T18:17:19"
+    }
+  ]
+}

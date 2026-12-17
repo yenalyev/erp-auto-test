@@ -1,0 +1,449 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testng-results ignored="0" total="6" passed="3" failed="3" skipped="0">
+  <reporter-output>
+  </reporter-output>
+  <suite started-at="2026-12-15T16:48:34 EET" name="Surefire suite" finished-at="2026-12-15T16:51:57 EET" duration-ms="203333">
+    <groups>
+    </groups>
+    <test started-at="2026-12-15T16:48:34 EET" name="Surefire test" finished-at="2026-12-15T16:51:57 EET" duration-ms="203333">
+      <class name="com.erp.tests.functional.equipment.KitReceiptApiTest">
+        <test-method is-config="true" signature="globalSetup()[pri:0, instance:com.erp.tests.functional.equipment.KitReceiptApiTest@472d0f4]" started-at="2026-12-15T16:48:25 EET" name="globalSetup" finished-at="2026-12-15T16:48:34 EET" duration-ms="8163" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- globalSetup -->
+        <test-method is-config="true" signature="baseTestClassSetup()[pri:0, instance:com.erp.tests.functional.equipment.KitReceiptApiTest@472d0f4]" started-at="2026-12-15T16:48:34 EET" name="baseTestClassSetup" finished-at="2026-12-15T16:48:34 EET" duration-ms="5" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- baseTestClassSetup -->
+        <test-method is-config="true" signature="setupFunctionalContext()[pri:0, instance:com.erp.tests.functional.equipment.KitReceiptApiTest@472d0f4]" started-at="2026-12-15T16:48:34 EET" name="setupFunctionalContext" finished-at="2026-12-15T16:48:34 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- setupFunctionalContext -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.equipment.KitReceiptApiTest@472d0f4]" started-at="2026-12-15T16:48:34 EET" name="testSetup" finished-at="2026-12-15T16:48:34 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method is-config="true" signature="arrange()[pri:0, instance:com.erp.tests.functional.equipment.KitReceiptApiTest@472d0f4]" started-at="2026-12-15T16:48:34 EET" name="arrange" finished-at="2026-12-15T16:48:52 EET" duration-ms="17819" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- arrange -->
+        <test-method signature="namesAreNormalizedAndTemplatesRequirePartsAndRoles()[pri:0, instance:com.erp.tests.functional.equipment.KitReceiptApiTest@472d0f4]" started-at="2026-12-15T16:48:52 EET" name="namesAreNormalizedAndTemplatesRequirePartsAndRoles" finished-at="2026-12-15T16:48:53 EET" duration-ms="1395" status="FAIL">
+          <exception class="org.opentest4j.AssertionFailedError">
+            <message>
+              <![CDATA[[{"id":34,"version":1,"name":"IP4242891C742F   TEMPLATE","status":"ACTIVE","equipmentModelId":1977,"latest":true,"items":[{"position":1,"quantity":1,"itemType":"EQUIPMENT","itemScope":"ASSET","name":"Role","itemFilter":{"type":"EQUIPMENT","modelIds":null,"equipmentCategories":[541]},"defaultName":"IP4242891c742f Role"}],"stats":{"available":0,"assigned":0,"complete":0,"incomplete":0,"total":0},"createdBy":"vector","createdAt":"2026-12-15T14:48:53.357705205Z"}] 
+expected: 400
+ but was: 200]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[org.opentest4j.AssertionFailedError: [{"id":34,"version":1,"name":"IP4242891C742F   TEMPLATE","status":"ACTIVE","equipmentModelId":1977,"latest":true,"items":[{"position":1,"quantity":1,"itemType":"EQUIPMENT","itemScope":"ASSET","name":"Role","itemFilter":{"type":"EQUIPMENT","modelIds":null,"equipmentCategories":[541]},"defaultName":"IP4242891c742f Role"}],"stats":{"available":0,"assigned":0,"complete":0,"incomplete":0,"total":0},"createdBy":"vector","createdAt":"2026-12-15T14:48:53.357705205Z"}] 
+expected: 400
+ but was: 200
+at com.erp.tests.functional.equipment.KitReceiptApiTest.namesAreNormalizedAndTemplatesRequirePartsAndRoles(KitReceiptApiTest.java:126)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:686)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
+at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
+at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:992)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)
+at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)
+at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+at org.testng.TestRunner.privateRun(TestRunner.java:739)
+at org.testng.TestRunner.run(TestRunner.java:614)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+at org.testng.TestNG.runSuites(TestNG.java:1112)
+at org.testng.TestNG.run(TestNG.java:1079)
+at org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:155)
+at org.apache.maven.surefire.testng.TestNGDirectoryTestSuite.executeMulti(TestNGDirectoryTestSuite.java:169)
+at org.apache.maven.surefire.testng.TestNGDirectoryTestSuite.execute(TestNGDirectoryTestSuite.java:88)
+at org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:137)
+at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+]]>
+            </full-stacktrace>
+          </exception> <!-- org.opentest4j.AssertionFailedError -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- namesAreNormalizedAndTemplatesRequirePartsAndRoles -->
+        <test-method is-config="true" signature="cleanup()[pri:0, instance:com.erp.tests.functional.equipment.KitReceiptApiTest@472d0f4]" started-at="2026-12-15T16:48:53 EET" name="cleanup" finished-at="2026-12-15T16:49:02 EET" duration-ms="8410" status="FAIL">
+          <exception class="java.lang.AssertionError">
+            <message>
+              <![CDATA[Kit receipt cleanup failed]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[java.lang.AssertionError: Kit receipt cleanup failed
+at com.erp.tests.functional.equipment.KitReceiptApiTest.cleanup(KitReceiptApiTest.java:31)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethodConsideringTimeout(MethodInvocationHelper.java:71)
+at org.testng.internal.invokers.ConfigInvoker.invokeConfigurationMethod(ConfigInvoker.java:400)
+at org.testng.internal.invokers.ConfigInvoker.invokeConfigurations(ConfigInvoker.java:333)
+at org.testng.internal.invokers.TestInvoker.runConfigMethods(TestInvoker.java:833)
+at org.testng.internal.invokers.TestInvoker.runAfterConfigurations(TestInvoker.java:802)
+at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:778)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
+at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
+at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:992)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)
+at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)
+at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+at org.testng.TestRunner.privateRun(TestRunner.java:739)
+at org.testng.TestRunner.run(TestRunner.java:614)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+at org.testng.TestNG.runSuites(TestNG.java:1112)
+at org.testng.TestNG.run(TestNG.java:1079)
+at org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:155)
+at org.apache.maven.surefire.testng.TestNGDirectoryTestSuite.executeMulti(TestNGDirectoryTestSuite.java:169)
+at org.apache.maven.surefire.testng.TestNGDirectoryTestSuite.execute(TestNGDirectoryTestSuite.java:88)
+at org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:137)
+at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+Caused by: java.lang.AssertionError: Supplier invoice cleanup failed
+at com.erp.fixtures.SupplierInvoiceFlowFixture.cleanup(SupplierInvoiceFlowFixture.java:266)
+at com.erp.tests.functional.equipment.KitReceiptApiTest.cleanup(KitReceiptApiTest.java:28)
+... 36 more
+Suppressed: java.lang.AssertionError: 
+Expecting actual:
+  "IP4242891C742F   TEMPLATE"
+to start with:
+  "IP4242891c742f"
+
+at com.erp.fixtures.SupplierInvoiceFlowFixture.lambda$cleanup$10(SupplierInvoiceFlowFixture.java:252)
+at com.erp.fixtures.SupplierInvoiceFlowFixture.attempt(SupplierInvoiceFlowFixture.java:268)
+at com.erp.fixtures.SupplierInvoiceFlowFixture.cleanup(SupplierInvoiceFlowFixture.java:249)
+... 37 more
+]]>
+            </full-stacktrace>
+          </exception> <!-- java.lang.AssertionError -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanup -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.equipment.KitReceiptApiTest@472d0f4]" started-at="2026-12-15T16:49:02 EET" name="testTeardown" finished-at="2026-12-15T16:49:02 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="classTeardown()[pri:0, instance:com.erp.tests.functional.equipment.KitReceiptApiTest@472d0f4]" started-at="2026-12-15T16:49:02 EET" name="classTeardown" finished-at="2026-12-15T16:49:02 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- classTeardown -->
+        <test-method is-config="true" signature="globalTeardown()[pri:0, instance:com.erp.tests.functional.equipment.KitReceiptApiTest@472d0f4]" started-at="2026-12-15T16:51:57 EET" name="globalTeardown" finished-at="2026-12-15T16:51:57 EET" duration-ms="237" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- globalTeardown -->
+      </class> <!-- com.erp.tests.functional.equipment.KitReceiptApiTest -->
+      <class name="com.erp.tests.ui.KitReceiptUiTest">
+        <test-method is-config="true" signature="baseTestClassSetup()[pri:0, instance:com.erp.tests.ui.KitReceiptUiTest@3e39baf0]" started-at="2026-12-15T16:49:33 EET" name="baseTestClassSetup" finished-at="2026-12-15T16:49:33 EET" duration-ms="8" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- baseTestClassSetup -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.KitReceiptUiTest@3e39baf0]" started-at="2026-12-15T16:49:33 EET" name="testSetup" finished-at="2026-12-15T16:49:33 EET" duration-ms="133" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method is-config="true" signature="arrange()[pri:0, instance:com.erp.tests.ui.KitReceiptUiTest@3e39baf0]" started-at="2026-12-15T16:49:33 EET" name="arrange" finished-at="2026-12-15T16:49:40 EET" duration-ms="6991" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- arrange -->
+        <test-method signature="createsEditsAndArchivesTemplateWithoutReceiving()[pri:0, instance:com.erp.tests.ui.KitReceiptUiTest@3e39baf0]" started-at="2026-12-15T16:49:40 EET" name="createsEditsAndArchivesTemplateWithoutReceiving" finished-at="2026-12-15T16:50:13 EET" duration-ms="33446" status="FAIL">
+          <exception class="com.microsoft.playwright.TimeoutError">
+            <message>
+              <![CDATA[Error {
+  message='Timeout 30000ms exceeded.
+  name='TimeoutError
+  stack='TimeoutError: Timeout 30000ms exceeded.
+    at ProgressController.run (C:\Users\gigam\AppData\Local\Temp\playwright-java-6146725641618719419\package\lib\server\progress.js:75:26)
+    at Frame.click (C:\Users\gigam\AppData\Local\Temp\playwright-java-6146725641618719419\package\lib\server\frames.js:1021:23)
+    at FrameDispatcher.click (C:\Users\gigam\AppData\Local\Temp\playwright-java-6146725641618719419\package\lib\server\dispatchers\frameDispatcher.js:159:30)
+    at FrameDispatcher._handleCommand (C:\Users\gigam\AppData\Local\Temp\playwright-java-6146725641618719419\package\lib\server\dispatchers\dispatcher.js:94:40)
+    at DispatcherConnection.dispatch (C:\Users\gigam\AppData\Local\Temp\playwright-java-6146725641618719419\package\lib\server\dispatchers\dispatcher.js:361:39)
+}
+Call log:
+-   - waiting for getByRole(AriaRole.OPTION, new Page.GetByRoleOptions().setName("IP08ab18b1a68b category").setExact(true))
+]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[com.microsoft.playwright.TimeoutError: Error {
+  message='Timeout 30000ms exceeded.
+  name='TimeoutError
+  stack='TimeoutError: Timeout 30000ms exceeded.
+    at ProgressController.run (C:\Users\gigam\AppData\Local\Temp\playwright-java-6146725641618719419\package\lib\server\progress.js:75:26)
+    at Frame.click (C:\Users\gigam\AppData\Local\Temp\playwright-java-6146725641618719419\package\lib\server\frames.js:1021:23)
+    at FrameDispatcher.click (C:\Users\gigam\AppData\Local\Temp\playwright-java-6146725641618719419\package\lib\server\dispatchers\frameDispatcher.js:159:30)
+    at FrameDispatcher._handleCommand (C:\Users\gigam\AppData\Local\Temp\playwright-java-6146725641618719419\package\lib\server\dispatchers\dispatcher.js:94:40)
+    at DispatcherConnection.dispatch (C:\Users\gigam\AppData\Local\Temp\playwright-java-6146725641618719419\package\lib\server\dispatchers\dispatcher.js:361:39)
+}
+Call log:
+-   - waiting for getByRole(AriaRole.OPTION, new Page.GetByRoleOptions().setName("IP08ab18b1a68b category").setExact(true))
+
+at com.microsoft.playwright.impl.WaitableResult.get(WaitableResult.java:52)
+at com.microsoft.playwright.impl.ChannelOwner.runUntil(ChannelOwner.java:132)
+at com.microsoft.playwright.impl.Connection.sendMessage(Connection.java:130)
+at com.microsoft.playwright.impl.ChannelOwner.sendMessage(ChannelOwner.java:118)
+at com.microsoft.playwright.impl.FrameImpl.clickImpl(FrameImpl.java:252)
+at com.microsoft.playwright.impl.FrameImpl.lambda$click$8(FrameImpl.java:243)
+at com.microsoft.playwright.impl.LoggingSupport.lambda$withLogging$0(LoggingSupport.java:36)
+at com.microsoft.playwright.impl.LoggingSupport.withLogging(LoggingSupport.java:47)
+at com.microsoft.playwright.impl.ChannelOwner.withLogging(ChannelOwner.java:97)
+at com.microsoft.playwright.impl.LoggingSupport.withLogging(LoggingSupport.java:35)
+at com.microsoft.playwright.impl.FrameImpl.click(FrameImpl.java:243)
+at com.microsoft.playwright.impl.LocatorImpl.click(LocatorImpl.java:175)
+at com.microsoft.playwright.Locator.click(Locator.java:2493)
+at com.erp.tests.ui.KitReceiptUiTest.createsEditsAndArchivesTemplateWithoutReceiving(KitReceiptUiTest.java:76)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:686)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
+at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
+at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:992)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)
+at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)
+at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+at org.testng.TestRunner.privateRun(TestRunner.java:739)
+at org.testng.TestRunner.run(TestRunner.java:614)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+at org.testng.TestNG.runSuites(TestNG.java:1112)
+at org.testng.TestNG.run(TestNG.java:1079)
+at org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:155)
+at org.apache.maven.surefire.testng.TestNGDirectoryTestSuite.executeMulti(TestNGDirectoryTestSuite.java:169)
+at org.apache.maven.surefire.testng.TestNGDirectoryTestSuite.execute(TestNGDirectoryTestSuite.java:88)
+at org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:137)
+at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+Caused by: com.microsoft.playwright.TimeoutError: Error {
+  message='Timeout 30000ms exceeded.
+  name='TimeoutError
+  stack='TimeoutError: Timeout 30000ms exceeded.
+    at ProgressController.run (C:\Users\gigam\AppData\Local\Temp\playwright-java-6146725641618719419\package\lib\server\progress.js:75:26)
+    at Frame.click (C:\Users\gigam\AppData\Local\Temp\playwright-java-6146725641618719419\package\lib\server\frames.js:1021:23)
+    at FrameDispatcher.click (C:\Users\gigam\AppData\Local\Temp\playwright-java-6146725641618719419\package\lib\server\dispatchers\frameDispatcher.js:159:30)
+    at FrameDispatcher._handleCommand (C:\Users\gigam\AppData\Local\Temp\playwright-java-6146725641618719419\package\lib\server\dispatchers\dispatcher.js:94:40)
+    at DispatcherConnection.dispatch (C:\Users\gigam\AppData\Local\Temp\playwright-java-6146725641618719419\package\lib\server\dispatchers\dispatcher.js:361:39)
+}
+Call log:
+-   - waiting for getByRole(AriaRole.OPTION, new Page.GetByRoleOptions().setName("IP08ab18b1a68b category").setExact(true))
+
+at com.microsoft.playwright.impl.Connection.dispatch(Connection.java:254)
+at com.microsoft.playwright.impl.Connection.processOneMessage(Connection.java:211)
+at com.microsoft.playwright.impl.ChannelOwner.runUntil(ChannelOwner.java:130)
+... 43 more
+]]>
+            </full-stacktrace>
+          </exception> <!-- com.microsoft.playwright.TimeoutError -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- createsEditsAndArchivesTemplateWithoutReceiving -->
+        <test-method is-config="true" signature="cleanup()[pri:0, instance:com.erp.tests.ui.KitReceiptUiTest@3e39baf0]" started-at="2026-12-15T16:50:15 EET" name="cleanup" finished-at="2026-12-15T16:50:21 EET" duration-ms="6593" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanup -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.KitReceiptUiTest@3e39baf0]" started-at="2026-12-15T16:50:21 EET" name="uiTestTeardown" finished-at="2026-12-15T16:50:21 EET" duration-ms="7" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.KitReceiptUiTest@3e39baf0]" started-at="2026-12-15T16:50:21 EET" name="testTeardown" finished-at="2026-12-15T16:50:21 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.KitReceiptUiTest@3e39baf0]" started-at="2026-12-15T16:50:21 EET" name="testSetup" finished-at="2026-12-15T16:50:21 EET" duration-ms="77" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method is-config="true" signature="arrange()[pri:0, instance:com.erp.tests.ui.KitReceiptUiTest@3e39baf0]" started-at="2026-12-15T16:50:21 EET" name="arrange" finished-at="2026-12-15T16:50:27 EET" duration-ms="5957" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- arrange -->
+        <test-method signature="ordinaryEquipmentStillReceivesWithKitSwitchOff()[pri:0, instance:com.erp.tests.ui.KitReceiptUiTest@3e39baf0]" started-at="2026-12-15T16:50:27 EET" name="ordinaryEquipmentStillReceivesWithKitSwitchOff" finished-at="2026-12-15T16:50:35 EET" duration-ms="7622" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- ordinaryEquipmentStillReceivesWithKitSwitchOff -->
+        <test-method is-config="true" signature="cleanup()[pri:0, instance:com.erp.tests.ui.KitReceiptUiTest@3e39baf0]" started-at="2026-12-15T16:50:36 EET" name="cleanup" finished-at="2026-12-15T16:50:48 EET" duration-ms="12123" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanup -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.KitReceiptUiTest@3e39baf0]" started-at="2026-12-15T16:50:48 EET" name="uiTestTeardown" finished-at="2026-12-15T16:50:48 EET" duration-ms="14" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.KitReceiptUiTest@3e39baf0]" started-at="2026-12-15T16:50:48 EET" name="testTeardown" finished-at="2026-12-15T16:50:48 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.KitReceiptUiTest@3e39baf0]" started-at="2026-12-15T16:50:48 EET" name="testSetup" finished-at="2026-12-15T16:50:48 EET" duration-ms="161" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method is-config="true" signature="arrange()[pri:0, instance:com.erp.tests.ui.KitReceiptUiTest@3e39baf0]" started-at="2026-12-15T16:50:48 EET" name="arrange" finished-at="2026-12-15T16:50:55 EET" duration-ms="6218" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- arrange -->
+        <test-method signature="receivesTwoKitsThroughUiAndReadsEveryUnit()[pri:0, instance:com.erp.tests.ui.KitReceiptUiTest@3e39baf0]" started-at="2026-12-15T16:50:55 EET" name="receivesTwoKitsThroughUiAndReadsEveryUnit" finished-at="2026-12-15T16:51:05 EET" duration-ms="10613" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- receivesTwoKitsThroughUiAndReadsEveryUnit -->
+        <test-method is-config="true" signature="cleanup()[pri:0, instance:com.erp.tests.ui.KitReceiptUiTest@3e39baf0]" started-at="2026-12-15T16:51:06 EET" name="cleanup" finished-at="2026-12-15T16:51:28 EET" duration-ms="22024" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanup -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.KitReceiptUiTest@3e39baf0]" started-at="2026-12-15T16:51:28 EET" name="uiTestTeardown" finished-at="2026-12-15T16:51:28 EET" duration-ms="18" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.KitReceiptUiTest@3e39baf0]" started-at="2026-12-15T16:51:28 EET" name="testTeardown" finished-at="2026-12-15T16:51:28 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.KitReceiptUiTest@3e39baf0]" started-at="2026-12-15T16:51:28 EET" name="testSetup" finished-at="2026-12-15T16:51:28 EET" duration-ms="121" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method is-config="true" signature="arrange()[pri:0, instance:com.erp.tests.ui.KitReceiptUiTest@3e39baf0]" started-at="2026-12-15T16:51:28 EET" name="arrange" finished-at="2026-12-15T16:51:35 EET" duration-ms="6715" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- arrange -->
+        <test-method signature="serialDuplicateScopeIsOneNomenclatureOfOneKit()[pri:0, instance:com.erp.tests.ui.KitReceiptUiTest@3e39baf0]" started-at="2026-12-15T16:51:35 EET" name="serialDuplicateScopeIsOneNomenclatureOfOneKit" finished-at="2026-12-15T16:51:47 EET" duration-ms="11875" status="FAIL">
+          <exception class="org.opentest4j.AssertionFailedError">
+            <message>
+              <![CDATA[Locator expected to be enabled
+Call log:
+  - Locator.expect with timeout 5000ms
+  - waiting for getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName("Зберегти").setExact(true))
+    9 × locator resolved to <button disabled type="submit" data-testid="equipment-create-submit" class="flex items-center rounded-xl px-5 py-3 font-semibold transition-all cursor-not-allowed bg-gray-300 text-gray-500">Зберегти</button>
+      - unexpected value "disabled"]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[org.opentest4j.AssertionFailedError: Locator expected to be enabled
+Call log:
+  - Locator.expect with timeout 5000ms
+  - waiting for getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName("Зберегти").setExact(true))
+    9 × locator resolved to <button disabled type="submit" data-testid="equipment-create-submit" class="flex items-center rounded-xl px-5 py-3 font-semibold transition-all cursor-not-allowed bg-gray-300 text-gray-500">Зберегти</button>
+      - unexpected value "disabled"
+at com.microsoft.playwright.impl.AssertionsBase.expectImpl(AssertionsBase.java:69)
+at com.microsoft.playwright.impl.AssertionsBase.expectImpl(AssertionsBase.java:50)
+at com.microsoft.playwright.impl.LocatorAssertionsImpl.expectTrue(LocatorAssertionsImpl.java:445)
+at com.microsoft.playwright.impl.LocatorAssertionsImpl.isEnabled(LocatorAssertionsImpl.java:413)
+at com.microsoft.playwright.assertions.LocatorAssertions.isEnabled(LocatorAssertions.java:703)
+at com.erp.tests.ui.KitReceiptUiTest.serialDuplicateScopeIsOneNomenclatureOfOneKit(KitReceiptUiTest.java:110)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:686)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
+at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
+at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:992)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)
+at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)
+at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+at org.testng.TestRunner.privateRun(TestRunner.java:739)
+at org.testng.TestRunner.run(TestRunner.java:614)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+at org.testng.TestNG.runSuites(TestNG.java:1112)
+at org.testng.TestNG.run(TestNG.java:1079)
+at org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:155)
+at org.apache.maven.surefire.testng.TestNGDirectoryTestSuite.executeMulti(TestNGDirectoryTestSuite.java:169)
+at org.apache.maven.surefire.testng.TestNGDirectoryTestSuite.execute(TestNGDirectoryTestSuite.java:88)
+at org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:137)
+at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+]]>
+            </full-stacktrace>
+          </exception> <!-- org.opentest4j.AssertionFailedError -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- serialDuplicateScopeIsOneNomenclatureOfOneKit -->
+        <test-method is-config="true" signature="cleanup()[pri:0, instance:com.erp.tests.ui.KitReceiptUiTest@3e39baf0]" started-at="2026-12-15T16:51:49 EET" name="cleanup" finished-at="2026-12-15T16:51:57 EET" duration-ms="7725" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanup -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.KitReceiptUiTest@3e39baf0]" started-at="2026-12-15T16:51:57 EET" name="uiTestTeardown" finished-at="2026-12-15T16:51:57 EET" duration-ms="6" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.KitReceiptUiTest@3e39baf0]" started-at="2026-12-15T16:51:57 EET" name="testTeardown" finished-at="2026-12-15T16:51:57 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="classTeardown()[pri:0, instance:com.erp.tests.ui.KitReceiptUiTest@3e39baf0]" started-at="2026-12-15T16:51:57 EET" name="classTeardown" finished-at="2026-12-15T16:51:57 EET" duration-ms="22" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- classTeardown -->
+      </class> <!-- com.erp.tests.ui.KitReceiptUiTest -->
+      <class name="com.erp.tests.functional.invoice.SupplierInvoiceFlowApiTest">
+        <test-method is-config="true" signature="baseTestClassSetup()[pri:0, instance:com.erp.tests.functional.invoice.SupplierInvoiceFlowApiTest@3332c7a5]" started-at="2026-12-15T16:49:02 EET" name="baseTestClassSetup" finished-at="2026-12-15T16:49:02 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- baseTestClassSetup -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.invoice.SupplierInvoiceFlowApiTest@3332c7a5]" started-at="2026-12-15T16:49:02 EET" name="testSetup" finished-at="2026-12-15T16:49:02 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method is-config="true" signature="setupFunctionalContext()[pri:0, instance:com.erp.tests.functional.invoice.SupplierInvoiceFlowApiTest@3332c7a5]" started-at="2026-12-15T16:49:02 EET" name="setupFunctionalContext" finished-at="2026-12-15T16:49:02 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- setupFunctionalContext -->
+        <test-method is-config="true" signature="arrangeInvoiceFlow()[pri:0, instance:com.erp.tests.functional.invoice.SupplierInvoiceFlowApiTest@3332c7a5]" started-at="2026-12-15T16:49:02 EET" name="arrangeInvoiceFlow" finished-at="2026-12-15T16:49:08 EET" duration-ms="5847" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- arrangeInvoiceFlow -->
+        <test-method signature="kitUsesReceivedTemplateVersionAndClosesAfterLatePart()[pri:0, instance:com.erp.tests.functional.invoice.SupplierInvoiceFlowApiTest@3332c7a5]" started-at="2026-12-15T16:49:08 EET" name="kitUsesReceivedTemplateVersionAndClosesAfterLatePart" finished-at="2026-12-15T16:49:14 EET" duration-ms="6358" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- kitUsesReceivedTemplateVersionAndClosesAfterLatePart -->
+        <test-method is-config="true" signature="cleanupInvoiceFlow()[pri:0, instance:com.erp.tests.functional.invoice.SupplierInvoiceFlowApiTest@3332c7a5]" started-at="2026-12-15T16:49:14 EET" name="cleanupInvoiceFlow" finished-at="2026-12-15T16:49:33 EET" duration-ms="18683" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupInvoiceFlow -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.invoice.SupplierInvoiceFlowApiTest@3332c7a5]" started-at="2026-12-15T16:49:33 EET" name="testTeardown" finished-at="2026-12-15T16:49:33 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="classTeardown()[pri:0, instance:com.erp.tests.functional.invoice.SupplierInvoiceFlowApiTest@3332c7a5]" started-at="2026-12-15T16:49:33 EET" name="classTeardown" finished-at="2026-12-15T16:49:33 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- classTeardown -->
+      </class> <!-- com.erp.tests.functional.invoice.SupplierInvoiceFlowApiTest -->
+    </test> <!-- Surefire test -->
+  </suite> <!-- Surefire suite -->
+</testng-results>

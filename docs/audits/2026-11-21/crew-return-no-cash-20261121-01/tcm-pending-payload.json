@@ -1,0 +1,114 @@
+{
+  "featureId": "REQ-CREW-TRANSFER",
+  "acceptanceCriterion": {
+    "acKey": "AC-25",
+    "text": "На формі «Отримання з точки вильоту» (/relocation/create-input-crew) прибрані checkbox і підпис «Оплата готівкою»: у порожній формі, після перезавантаження та після заповнення для неприкріпленого екіпажу або точки вильоту, на широкому й вузькому екрані."
+  },
+  "cases": [
+    {
+      "testId": "TC-UI-CREW-RET-005",
+      "featureId": "REQ-CREW-TRANSFER",
+      "acKey": "AC-25",
+      "title": "Оплата готівкою відсутня в порожній формі",
+      "description": "src/test/java/com/erp/tests/ui/CrewReturnUITest.java#cashPaymentAbsentOnEmptyForm",
+      "preconditions": "ERP dev; власні динамічні root/warehouse/external/unit/fly-point/crew і ресурс. API setup ADMIN; UI створений UNIT_KOMIRNIK з правами на ці локації.",
+      "expectedResult": "На формі «Отримання з точки вильоту» (/relocation/create-input-crew) прибрані checkbox і підпис «Оплата готівкою»: у порожній формі, після перезавантаження та після заповнення для неприкріпленого екіпажу або точки вильоту, на широкому й вузькому екрані.",
+      "priority": "MEDIUM",
+      "severity": "MINOR",
+      "status": "ACTIVE",
+      "testType": "UI",
+      "tags": "crew,receipt-form,no-cash,automated",
+      "apiAutomationIds": [],
+      "uiAutomationIds": [
+        "TC-UI-CREW-RET-005"
+      ],
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Відкрити через журнал форму отримання на 1440×900 і 390×900; повторно завантажити кожну форму.",
+          "expectedText": "Форма завантажена; скріншот кожного стану."
+        },
+        {
+          "stepOrder": 2,
+          "actionText": "Перевірити DOM checkbox, точного label і стан підтвердження.",
+          "expectedText": "Checkbox і label відсутні. Порожня форма не підтверджується; валідна може бути підтверджена."
+        },
+        {
+          "stepOrder": 3,
+          "actionText": "Cleanup лише власних ID; повторний GET.",
+          "expectedText": "Області видалені; локації й ресурс active=false."
+        }
+      ]
+    },
+    {
+      "testId": "TC-UI-CREW-RET-006",
+      "featureId": "REQ-CREW-TRANSFER",
+      "acKey": "AC-25",
+      "title": "Оплата готівкою відсутня для неприкріпленого екіпажу",
+      "description": "src/test/java/com/erp/tests/ui/CrewReturnUITest.java#cashPaymentAbsentForUnattachedCrew",
+      "preconditions": "ERP dev; власні динамічні root/warehouse/external/unit/fly-point/crew і ресурс. API setup ADMIN; UI створений UNIT_KOMIRNIK з правами на ці локації.",
+      "expectedResult": "На формі «Отримання з точки вильоту» (/relocation/create-input-crew) прибрані checkbox і підпис «Оплата готівкою»: у порожній формі, після перезавантаження та після заповнення для неприкріпленого екіпажу або точки вильоту, на широкому й вузькому екрані.",
+      "priority": "MEDIUM",
+      "severity": "MINOR",
+      "status": "ACTIVE",
+      "testType": "UI",
+      "tags": "crew,receipt-form,no-cash,automated",
+      "apiAutomationIds": [],
+      "uiAutomationIds": [
+        "TC-UI-CREW-RET-006"
+      ],
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Вибрати неприкріплений екіпаж, ресурс із залишком, кількість і примітки на 1440×900 і 390×900.",
+          "expectedText": "Форма завантажена; скріншот кожного стану."
+        },
+        {
+          "stepOrder": 2,
+          "actionText": "Перевірити DOM checkbox, точного label і стан підтвердження.",
+          "expectedText": "Checkbox і label відсутні. Порожня форма не підтверджується; валідна може бути підтверджена."
+        },
+        {
+          "stepOrder": 3,
+          "actionText": "Cleanup лише власних ID; повторний GET.",
+          "expectedText": "Області видалені; локації й ресурс active=false."
+        }
+      ]
+    },
+    {
+      "testId": "TC-UI-CREW-RET-007",
+      "featureId": "REQ-CREW-TRANSFER",
+      "acKey": "AC-25",
+      "title": "Оплата готівкою відсутня для точки вильоту",
+      "description": "src/test/java/com/erp/tests/ui/CrewReturnUITest.java#cashPaymentAbsentForFlyPoint",
+      "preconditions": "ERP dev; власні динамічні root/warehouse/external/unit/fly-point/crew і ресурс. API setup ADMIN; UI створений UNIT_KOMIRNIK з правами на ці локації.",
+      "expectedResult": "На формі «Отримання з точки вильоту» (/relocation/create-input-crew) прибрані checkbox і підпис «Оплата готівкою»: у порожній формі, після перезавантаження та після заповнення для неприкріпленого екіпажу або точки вильоту, на широкому й вузькому екрані.",
+      "priority": "MEDIUM",
+      "severity": "MINOR",
+      "status": "ACTIVE",
+      "testType": "UI",
+      "tags": "crew,receipt-form,no-cash,automated",
+      "apiAutomationIds": [],
+      "uiAutomationIds": [
+        "TC-UI-CREW-RET-007"
+      ],
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Вибрати точку вильоту, ресурс із залишком, кількість і примітки на 1440×900 і 390×900.",
+          "expectedText": "Форма завантажена; скріншот кожного стану."
+        },
+        {
+          "stepOrder": 2,
+          "actionText": "Перевірити DOM checkbox, точного label і стан підтвердження.",
+          "expectedText": "Checkbox і label відсутні. Порожня форма не підтверджується; валідна може бути підтверджена."
+        },
+        {
+          "stepOrder": 3,
+          "actionText": "Cleanup лише власних ID; повторний GET.",
+          "expectedText": "Області видалені; локації й ресурс active=false."
+        }
+      ]
+    }
+  ]
+}

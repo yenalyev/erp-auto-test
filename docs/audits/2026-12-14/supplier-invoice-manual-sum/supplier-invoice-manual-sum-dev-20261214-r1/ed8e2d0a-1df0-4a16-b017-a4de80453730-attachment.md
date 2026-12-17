@@ -1,0 +1,5 @@
+# SUPPLIER_INVOICE_GET
+
+```
+{"id":118,"supplier":{"id":16304,"name":"invoice-import-control-loc_1797262473564_T1"},"number":"IP51fed3193915-blank-ui","documentDate":"2026-12-14","status":"DRAFT","comment":null,"services":[{"id":16305,"name":"IP51fed3193915-service-loc_1797262478714_T1"},{"id":14895,"name":"Служба зв'язку"}],"lines":[{"id":137,"position":0,"kind":"UNKNOWN","resourceId":null,"equipmentModelId":null,"itemName":"IP51fed3193915 документарна назва","unit":"шт.","accResourceId":"IP51fed3193915 документарна назва","amount":1.00000,"unitPrice":null,"nomenclatureCode":null,"documentUnit":null,"grade":null,"sum":null,"manualSum":null,"matched":0,"matches":[],"units":[]}],"files":[],"declared":1.00000,"matched":0,"unit":"шт.","awaitingGoods":false,"closedAt":null,"closedBy":null,"cancelledAt":null,"cancelledBy":null,"createdAt":"2026-12-14T15:34:42.441779Z","createdBy":"vector","version":1,"operations":["EDIT","IDENTIFY","DELETE","ENTER","MATCH","CANCEL"],"closeBlockedBy":"FORBIDDEN","reopened":false,"sourceReceipt":null,"review":{"ready":false,"attention":[],"incompleteKits":[]}}
+```

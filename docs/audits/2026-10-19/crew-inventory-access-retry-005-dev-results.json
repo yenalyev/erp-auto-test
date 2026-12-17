@@ -1,0 +1,52 @@
+{
+  "environment": "dev",
+  "timezone": "Europe/Kiev",
+  "sourceFile": "src/test/java/com/erp/tests/ui/CrewInventoryAccessUiTest.java",
+  "currentSourceSha256": "22DE7673E6C9A5441219723D0B6EDC8EAD718540C331BFC9E6A3707A8E9F845D",
+  "artifacts": "target/crew-inventory-access-retry",
+  "execution": "Isolated Java/TestNG runtime, because concurrent Maven builds overwrite shared target classes.",
+  "frameworkVerification": "RegressionSuiteCompletenessTest: PASS",
+  "remoteRunId": "crew-inventory-access-dev-20261019-173733-retry-005",
+  "configurationFailures": [],
+  "counts": {
+    "total": 1,
+    "passed": 1,
+    "failed": 0,
+    "skipped": 0
+  },
+  "results": [
+    {
+      "testCaseId": "TC-CREW-INV-ACCESS-005",
+      "status": "PASS",
+      "durationMs": 33632,
+      "executedAt": "2026-10-19T17:37:33",
+      "errorMessage": null,
+      "method": "com.erp.tests.ui.CrewInventoryAccessUiTest.flyPointDeniedWhenBothRolesExcludeDescendants",
+      "apiPermissionConfirmed": false,
+      "parameters": [
+        {
+          "name": "targetStorageId",
+          "value": "4413"
+        },
+        {
+          "name": "actor",
+          "value": "autotest-crew-inventory-operator-0eccd87e56cc"
+        },
+        {
+          "name": "scope",
+          "value": "LOCATION"
+        },
+        {
+          "name": "grantLocationId",
+          "value": "4411"
+        }
+      ],
+      "screenshotFiles": [
+        "5bf991f1-1476-4fec-8030-8ff6fc7c90ae-attachment.png",
+        "9c1ec8a1-d067-4d81-8053-3f9a642efc83-attachment.png"
+      ],
+      "allureResultFile": "9ea83535-a0e0-4e26-9686-51363ec20c70-result.json",
+      "startEpochMs": 1792420653342
+    }
+  ]
+}

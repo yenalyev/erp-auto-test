@@ -1,0 +1,110 @@
+{
+  "uuid": "2b2a5126-c608-4c0f-bf41-ce8a9b1161fe",
+  "historyId": "882f648a648b608d6fb932373b2a1baa",
+  "fullName": "com.erp.tests.ui.DefectAttachmentsUiTest.multipleSelectionsKeepFirstFiveAndAllowRemoval",
+  "labels": [
+    {
+      "name": "package",
+      "value": "com.erp.tests.ui.DefectAttachmentsUiTest"
+    },
+    {
+      "name": "testClass",
+      "value": "com.erp.tests.ui.DefectAttachmentsUiTest"
+    },
+    {
+      "name": "testMethod",
+      "value": "multipleSelectionsKeepFirstFiveAndAllowRemoval"
+    },
+    {
+      "name": "parentSuite",
+      "value": "Defect attachments"
+    },
+    {
+      "name": "suite",
+      "value": "Attachment UI"
+    },
+    {
+      "name": "subSuite",
+      "value": "com.erp.tests.ui.DefectAttachmentsUiTest"
+    },
+    {
+      "name": "host",
+      "value": "Laptop"
+    },
+    {
+      "name": "thread",
+      "value": "8992@Laptop.main(3)"
+    },
+    {
+      "name": "framework",
+      "value": "testng"
+    },
+    {
+      "name": "language",
+      "value": "java"
+    },
+    {
+      "name": "feature",
+      "value": "REQ-DEF-ATT: Multiple attachments UI"
+    },
+    {
+      "name": "epic",
+      "value": "Defects"
+    },
+    {
+      "name": "testCaseId",
+      "value": "TC-DEF-ATT-UI-02"
+    }
+  ],
+  "links": [
+    {
+      "name": "TestCase",
+      "url": "TC-DEF-ATT-UI-02",
+      "type": "tms"
+    },
+    {
+      "name": "Новий запис браку (/defects/create)",
+      "url": "https://dev.cukerochka.sbs/defects/create"
+    }
+  ],
+  "name": "[TC-DEF-ATT-UI-02] multipleSelectionsKeepFirstFiveAndAllowRemoval",
+  "status": "passed",
+  "statusDetails": {
+    "known": false,
+    "muted": false,
+    "flaky": false
+  },
+  "stage": "finished",
+  "steps": [
+    {
+      "name": "Перехід: Новий запис браку (/defects/create)",
+      "status": "passed",
+      "stage": "finished",
+      "steps": [],
+      "attachments": [],
+      "parameters": [],
+      "start": 1797336708377,
+      "stop": 1797336708887
+    }
+  ],
+  "attachments": [
+    {
+      "name": "TC-DEF-ATT-UI-02 — first five retained",
+      "source": "5dfb461f-5717-47e0-9bcd-84dda4d43e36-attachment.png",
+      "type": "image/png"
+    },
+    {
+      "name": "TC-DEF-ATT-UI-02 - final state",
+      "source": "754b032f-276e-417b-bf89-77826b9f34fd-attachment.png",
+      "type": "image/png"
+    }
+  ],
+  "parameters": [
+    {
+      "name": "URL",
+      "value": "https://dev.cukerochka.sbs/defects/create"
+    }
+  ],
+  "start": 1797336708375,
+  "stop": 1797336711091
+}

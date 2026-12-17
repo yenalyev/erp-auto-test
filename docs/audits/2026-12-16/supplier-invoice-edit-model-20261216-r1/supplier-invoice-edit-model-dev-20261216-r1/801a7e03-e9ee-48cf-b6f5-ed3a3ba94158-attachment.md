@@ -1,0 +1,5 @@
+# Create invoice
+
+```
+{"id":166,"supplier":{"id":17119,"name":"invoice-import-control-loc_1797415819717_T3"},"number":"IPc38c7fc24453-identify-control","documentDate":"2026-12-16","status":"DRAFT","comment":null,"services":[{"id":17120,"name":"IPc38c7fc24453-service-loc_1797415825107_T3"}],"lines":[{"id":196,"position":0,"kind":"RESOURCE","resourceId":18315,"equipmentModelId":null,"itemName":"IPc38c7fc24453 Alpha","unit":"шт","accResourceId":null,"amount":1.0,"unitPrice":null,"nomenclatureCode":null,"documentUnit":null,"grade":null,"sum":null,"manualSum":null,"matched":0,"matches":[],"units":[]}],"files":[{"id":81,"name":"invoice.png","contentType":"image/png","createdAt":"2026-12-16T10:10:25.678060359Z","createdBy":"vector"}],"declared":1.0,"matched":0,"unit":"шт","awaitingGoods":false,"closedAt":null,"closedBy":null,"cancelledAt":null,"cancelledBy":null,"createdAt":"2026-12-16T10:10:25.440267872Z","createdBy":"vector","version":1,"operations":["EDIT","IDENTIFY","DELETE","ENTER","MATCH","CANCEL"],"closeBlockedBy":"FORBIDDEN","reopened":false,"sourceReceipt":null,"review":{"ready":false,"attention":[],"incompleteKits":[]}}
+```

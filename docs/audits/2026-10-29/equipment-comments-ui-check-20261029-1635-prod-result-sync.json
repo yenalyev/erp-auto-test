@@ -1,0 +1,91 @@
+{
+  "request": {
+    "projectId": 1,
+    "remoteRunId": "equipment-comments-dev-20261029-1635-ui-check",
+    "environment": "dev",
+    "suite": "equipment-comments-ui-retest",
+    "runName": "Обладнання: UI порожніх коментарів — 29.10.2026 16:35",
+    "results": [
+      {
+        "testCaseId": "TC-EQC-UI-008",
+        "status": "FAIL",
+        "durationMs": 23131,
+        "executedAt": "2026-10-29T16:36:24",
+        "errorMessage": "['\\n                SENT\\n              ', '\\n                Відправлено\\n              ']: Multiple Failures (2 failures)\n-- failure 1 --\n[Unit history after reopening both pages] \nExpecting actual:\n  [EquipmentHistoryResponse(dateTime=2026-10-29T14:36:27.567623Z, equipment=SimpleEntityResponse(id=2735, name=eqcomment-ee2b6e2c dual-SENT, notes=null), storage=SimpleEntityResponse(id=6832, name=eqcomment-ee2b6e2c-source-loc_1793284581476_T1, notes=null), operation=SENT, message=Основний засіб eqcomment-ee2b6e2c dual-SENT інв.номер INV-456c84ff-bc7b-483d-a97d-368d74224950 відправлено на локацію eqcomment-ee2b6e2c-target-loc_1793284581869_T1, invoiceNumber=68321, invoiceDownloadUrl=/invoice/27569?senderId=6832&receiverId=6833, comment=eqcomment-ee2b6e2c коментар SENT №29 ✓),\n    EquipmentHistoryResponse(dateTime=2026-10-29T14:36:25.980Z, equipment=SimpleEntityResponse(id=2735, name=eqcomment-ee2b6e2c dual-SENT, notes=null), storage=SimpleEntityResponse(id=6832, name=eqcomment-ee2b6e2c-source-loc_1793284581476_T1, notes=null), operation=ADDED, message=Додано основний засіб eqcomment-ee2b6e2c dual-SENT, інв.номер INV-456c84ff-bc7b-483d-a97d-368d74224950, invoiceNumber=null, invoiceDownloadUrl=null, comment=null)]\nto be equal to:\n  [EquipmentHistoryResponse(dateTime=2026-10-29T14:36:27.567623Z, equipment=SimpleEntityResponse(id=2735, name=eqcomment-ee2b6e2c dual-SENT, notes=null), storage=SimpleEntityResponse(id=6832, name=eqcomment-ee2b6e2c-source-loc_1793284581476_T1, not"
+      },
+      {
+        "testCaseId": "TC-EQC-UI-007",
+        "status": "FAIL",
+        "durationMs": 19770,
+        "executedAt": "2026-10-29T16:37:19",
+        "errorMessage": "['\\n                false\\n              ']: expected: 200\n but was: 400\n['\\n                true\\n              ']: expected: 200\n but was: 400"
+      },
+      {
+        "testCaseId": "TC-EQC-UI-006",
+        "status": "PASS",
+        "durationMs": 13870,
+        "executedAt": "2026-10-29T16:38:00",
+        "errorMessage": null
+      }
+    ],
+    "featureId": 190
+  },
+  "importResponse": {
+    "runId": 315,
+    "matched": 3,
+    "created": 3,
+    "updated": 0,
+    "skippedManual": 0,
+    "skippedOutOfScope": 0,
+    "unmatched": [],
+    "outOfScope": []
+  },
+  "readback": {
+    "id": 315,
+    "name": "AUTO Обладнання: UI порожніх коментарів — 29.10.2026 16:35",
+    "status": "COMPLETED",
+    "environment": "dev",
+    "version": null,
+    "assignee": "autotest",
+    "testPlanId": 66,
+    "testPlanName": "AUTO TP REQ-EQU-COMMENT",
+    "startedAt": "2026-10-29T14:39:40.360728",
+    "completedAt": "2026-10-29T14:39:40.528239",
+    "createdAt": "2026-10-29T14:39:40.360814",
+    "items": [
+      {
+        "id": 20058,
+        "testId": "TC-EQC-UI-006",
+        "title": "Коментар передачі через реальну форму",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-EQC-UI-006",
+        "executedAt": "2026-10-29T16:38:00"
+      },
+      {
+        "id": 20059,
+        "testId": "TC-EQC-UI-007",
+        "title": "Опціональний коментар у формі приймання обладнання",
+        "status": "FAIL",
+        "actualResult": "['\\n                false\\n              ']: expected: 200\n but was: 400\n['\\n                true\\n              ']: expected: 200\n but was: 400",
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-EQC-UI-007",
+        "executedAt": "2026-10-29T16:37:19"
+      },
+      {
+        "id": 20060,
+        "testId": "TC-EQC-UI-008",
+        "title": "Коментарі дев'яти операцій однакові в обох історіях обладнання",
+        "status": "FAIL",
+        "actualResult": "['\\n                SENT\\n              ', '\\n                Відправлено\\n              ']: Multiple Failures (2 failures)\n-- failure 1 --\n[Unit history after reopening both pages] \nExpecting actual:\n  [EquipmentHistoryResponse(dateTime=2026-10-29T14:36:27.567623Z, equipment=SimpleEntityResponse(id=2735, name=eqcomment-ee2b6e2c dual-SENT, notes=null), storage=SimpleEntityResponse(id=6832, name=eqcomment-ee2b6e2c-source-loc_1793284581476_T1, notes=null), operation=SENT, message=Основний засіб eqcomment-ee2b6e2c dual-SENT інв.номер INV-456c84ff-bc7b-483d-a97d-368d74224950 відправлено на локацію eqcomment-ee2b6e2c-target-loc_1793284581869_T1, invoiceNumber=68321, invoiceDownloadUrl=/invoice/27569?senderId=6832&receiverId=6833, comment=eqcomment-ee2b6e2c коментар SENT №29 ✓),\n    EquipmentHistoryResponse(dateTime=2026-10-29T14:36:25.980Z, equipment=SimpleEntityResponse(id=2735, name=eqcomment-ee2b6e2c dual-SENT, notes=null), storage=SimpleEntityResponse(id=6832, name=eqcomment-ee2b6e2c-source-loc_1793284581476_T1, notes=null), operation=ADDED, message=Додано основний засіб eqcomment-ee2b6e2c dual-SENT, інв.номер INV-456c84ff-bc7b-483d-a97d-368d74224950, invoiceNumber=null, invoiceDownloadUrl=null, comment=null)]\nto be equal to:\n  [EquipmentHistoryResponse(dateTime=2026-10-29T14:36:27.567623Z, equipment=SimpleEntityResponse(id=2735, name=eqcomment-ee2b6e2c dual-SENT, notes=null), storage=SimpleEntityResponse(id=6832, name=eqcomment-ee2b6e2c-source-loc_1793284581476_T1, not",
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-EQC-UI-008",
+        "executedAt": "2026-10-29T16:36:24"
+      }
+    ]
+  }
+}

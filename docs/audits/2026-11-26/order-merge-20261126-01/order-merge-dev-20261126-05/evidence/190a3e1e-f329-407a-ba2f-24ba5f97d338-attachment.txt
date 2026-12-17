@@ -1,0 +1,16 @@
+HTTP/1.1 200 OK
+Cache-Control=no-cache, no-store, max-age=0, must-revalidate
+Content-Length=1882
+Content-Type=application/json
+Date=Thu, 26 Nov 2026 15:25:23 GMT
+Expires=0
+Pragma=no-cache
+Strict-Transport-Security=max-age=31536000 ; includeSubDomains
+Vary=Origin
+Vary=Access-Control-Request-Method
+Vary=Access-Control-Request-Headers
+X-Content-Type-Options=nosniff
+X-Frame-Options=DENY
+X-Xss-Protection=0
+
+{"id":723,"state":"DONE","storage":{"id":12567,"name":"order-merge-9a2150a0-b35b-4a5d-82cf-44cafbf99eda-requester-A--loc_1795706553090_T1"},"gatheringStorage":{"id":12572,"name":"order-merge-9a2150a0-b35b-4a5d-82cf-44cafbf99eda-gathering-H--loc_1795706621176_T1"},"destination":{"id":12569,"name":"order-merge-9a2150a0-b35b-4a5d-82cf-44cafbf99eda-point1--loc_1795706554644_T1"},"needBy":"2026-12-03","overdue":false,"dueSoon":false,"notTaken":false,"parcel":{"id":11,"position":"DELIVERED","flagged":false,"holderName":"order-merge-9a2150a0-b35b-4a5d-82cf-44cafbf99eda-requester-B--loc_1795706554035_T1","boxCount":1},"activeBookings":null,"preparedBookings":null,"hasLinkedProductionOrder":null,"hasOpenRelocationTask":null,"createdBy":"vector","createdAt":"2026-11-26T15:23:29.855428Z","lines":[{"id":1067,"resource":{"id":14476,"name":"order-merge-9a2150a0-b35b-4a5d-82cf-44cafbf99eda-r2-_1795706558198_T1"},"unit":"шт","quantity":3.00000},{"id":1068,"resource":{"id":14475,"name":"order-merge-9a2150a0-b35b-4a5d-82cf-44cafbf99eda-r1-_1795706557538_T1"},"unit":"шт","quantity":1.25000}],"comments":[{"id":917,"authorName":"Max dfdsfdsfs","text":"order-merge-9a2150a0-b35b-4a5d-82cf-44cafbf99eda перший\nДоставити обережно <текст>","createdAt":"2026-11-26T15:23:32.633916Z","unread":false},{"id":919,"authorName":"Система","text":"Посилку №11 прийнято на локацію «order-merge-9a2150a0-b35b-4a5d-82cf-44cafbf99eda-requester-B--loc_1795706554035_T1» (Max dfdsfdsfs) з локації збору","createdAt":"2026-11-26T15:23:48.433611Z","unread":false},{"id":920,"authorName":"Система","text":"Посилку №11 доставлено на «order-merge-9a2150a0-b35b-4a5d-82cf-44cafbf99eda-point1--loc_1795706554644_T1»","createdAt":"2026-11-26T15:24:16.736423Z","unread":false}],"unreadCommentsCount":0}

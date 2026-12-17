@@ -1,0 +1,439 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testng-results ignored="0" total="15" passed="13" failed="2" skipped="0">
+  <reporter-output>
+  </reporter-output>
+  <suite started-at="2026-11-24T10:07:28 EET" name="Excel invoice import" finished-at="2026-11-24T10:12:51 EET" duration-ms="323506">
+    <groups>
+    </groups>
+    <test started-at="2026-11-24T10:07:28 EET" name="Excel invoice import API and UI" finished-at="2026-11-24T10:12:51 EET" duration-ms="323506">
+      <class name="com.erp.tests.ui.InvoiceImportUiTest">
+        <test-method is-config="true" signature="baseTestClassSetup()[pri:0, instance:com.erp.tests.ui.InvoiceImportUiTest@6010d0d1]" started-at="2026-11-24T10:11:09 EET" name="baseTestClassSetup" finished-at="2026-11-24T10:11:09 EET" duration-ms="383" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> 
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.InvoiceImportUiTest@6010d0d1]" started-at="2026-11-24T10:11:09 EET" name="testSetup" finished-at="2026-11-24T10:11:10 EET" duration-ms="159" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> 
+        <test-method signature="invalidUploadDoesNotCallParser()[pri:0, instance:com.erp.tests.ui.InvoiceImportUiTest@6010d0d1]" started-at="2026-11-24T10:11:10 EET" name="invalidUploadDoesNotCallParser" finished-at="2026-11-24T10:11:28 EET" duration-ms="18766" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> 
+        <test-method is-config="true" signature="cleanupImport()[pri:0, instance:com.erp.tests.ui.InvoiceImportUiTest@6010d0d1]" started-at="2026-11-24T10:11:28 EET" name="cleanupImport" finished-at="2026-11-24T10:11:34 EET" duration-ms="5230" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> 
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.InvoiceImportUiTest@6010d0d1]" started-at="2026-11-24T10:11:34 EET" name="uiTestTeardown" finished-at="2026-11-24T10:11:34 EET" duration-ms="15" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> 
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.InvoiceImportUiTest@6010d0d1]" started-at="2026-11-24T10:11:34 EET" name="testTeardown" finished-at="2026-11-24T10:11:34 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> 
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.InvoiceImportUiTest@6010d0d1]" started-at="2026-11-24T10:11:34 EET" name="testSetup" finished-at="2026-11-24T10:11:34 EET" duration-ms="332" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> 
+        <test-method signature="rememberedMappingAndReceiptPersist()[pri:0, instance:com.erp.tests.ui.InvoiceImportUiTest@6010d0d1]" started-at="2026-11-24T10:11:34 EET" name="rememberedMappingAndReceiptPersist" finished-at="2026-11-24T10:11:49 EET" duration-ms="14626" status="FAIL">
+          <exception class="java.lang.RuntimeException">
+            <message>
+              Fixture setup critical failure: Download invoice (status=404, body={"field":null,"messages":["File not found"]}, request=Request method: GET Request URI: https://dev.cukerochka.sbs/server/api/v1/invoice/27767?senderId=7372&amp;receiverId=7371 Proxy: &lt;none&gt; Request params: &lt;none&gt; Query params: senderId=7372 receiverId=7371 Form params: &lt;none&gt; Path params: &lt;none&gt; Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=application/json Cookies: &lt;redacted&gt; Multiparts: &lt;none&gt; Body: &lt;none&gt;)
+            </message>
+            <full-stacktrace>
+              java.lang.RuntimeException: Fixture setup critical failure: Download invoice (status=404, body={"field":null,"messages":["File not found"]}, request=Request method: GET Request URI: https://dev.cukerochka.sbs/server/api/v1/invoice/27767?senderId=7372&amp;receiverId=7371 Proxy: &lt;none&gt; Request params: &lt;none&gt; Query params: senderId=7372 receiverId=7371 Form params: &lt;none&gt; Path params: &lt;none&gt; Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=application/json Cookies: &lt;redacted&gt; Multiparts: &lt;none&gt; Body: &lt;none&gt;)
+at com.erp.fixtures.BaseFixture.validateSuccess(BaseFixture.java:353)
+at com.erp.fixtures.InvoiceFixture.download(InvoiceFixture.java:111)
+at com.erp.tests.ui.InvoiceImportUiTest.rememberedMappingAndReceiptPersist(InvoiceImportUiTest.java:131)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:686)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
+at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
+at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:992)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)
+at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)
+at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+at org.testng.TestRunner.privateRun(TestRunner.java:739)
+at org.testng.TestRunner.run(TestRunner.java:614)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+at org.testng.TestNG.runSuites(TestNG.java:1112)
+at org.testng.TestNG.run(TestNG.java:1079)
+at org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:308)
+at org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:71)
+at org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:113)
+at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+
+            </full-stacktrace>
+          </exception> 
+          <reporter-output>
+          </reporter-output>
+        </test-method> 
+        <test-method is-config="true" signature="cleanupImport()[pri:0, instance:com.erp.tests.ui.InvoiceImportUiTest@6010d0d1]" started-at="2026-11-24T10:11:49 EET" name="cleanupImport" finished-at="2026-11-24T10:11:58 EET" duration-ms="9173" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> 
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.InvoiceImportUiTest@6010d0d1]" started-at="2026-11-24T10:11:58 EET" name="uiTestTeardown" finished-at="2026-11-24T10:11:58 EET" duration-ms="6" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> 
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.InvoiceImportUiTest@6010d0d1]" started-at="2026-11-24T10:11:58 EET" name="testTeardown" finished-at="2026-11-24T10:11:58 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> 
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.InvoiceImportUiTest@6010d0d1]" started-at="2026-11-24T10:11:58 EET" name="testSetup" finished-at="2026-11-24T10:11:58 EET" duration-ms="112" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> 
+        <test-method signature="resolveRowsAndApplyToForm()[pri:0, instance:com.erp.tests.ui.InvoiceImportUiTest@6010d0d1]" started-at="2026-11-24T10:11:58 EET" name="resolveRowsAndApplyToForm" finished-at="2026-11-24T10:12:08 EET" duration-ms="10334" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> 
+        <test-method is-config="true" signature="cleanupImport()[pri:0, instance:com.erp.tests.ui.InvoiceImportUiTest@6010d0d1]" started-at="2026-11-24T10:12:08 EET" name="cleanupImport" finished-at="2026-11-24T10:12:14 EET" duration-ms="5573" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> 
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.InvoiceImportUiTest@6010d0d1]" started-at="2026-11-24T10:12:14 EET" name="uiTestTeardown" finished-at="2026-11-24T10:12:14 EET" duration-ms="10" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> 
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.InvoiceImportUiTest@6010d0d1]" started-at="2026-11-24T10:12:14 EET" name="testTeardown" finished-at="2026-11-24T10:12:14 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> 
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.InvoiceImportUiTest@6010d0d1]" started-at="2026-11-24T10:12:14 EET" name="testSetup" finished-at="2026-11-24T10:12:14 EET" duration-ms="188" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> 
+        <test-method signature="unknownTemplateHasNoApplicableRows()[pri:0, instance:com.erp.tests.ui.InvoiceImportUiTest@6010d0d1]" started-at="2026-11-24T10:12:14 EET" name="unknownTemplateHasNoApplicableRows" finished-at="2026-11-24T10:12:26 EET" duration-ms="11549" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> 
+        <test-method is-config="true" signature="cleanupImport()[pri:0, instance:com.erp.tests.ui.InvoiceImportUiTest@6010d0d1]" started-at="2026-11-24T10:12:26 EET" name="cleanupImport" finished-at="2026-11-24T10:12:32 EET" duration-ms="5934" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> 
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.InvoiceImportUiTest@6010d0d1]" started-at="2026-11-24T10:12:32 EET" name="uiTestTeardown" finished-at="2026-11-24T10:12:32 EET" duration-ms="26" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> 
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.InvoiceImportUiTest@6010d0d1]" started-at="2026-11-24T10:12:32 EET" name="testTeardown" finished-at="2026-11-24T10:12:32 EET" duration-ms="3" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> 
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.InvoiceImportUiTest@6010d0d1]" started-at="2026-11-24T10:12:32 EET" name="testSetup" finished-at="2026-11-24T10:12:32 EET" duration-ms="444" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> 
+        <test-method signature="uploadPreviewAndCancel()[pri:0, instance:com.erp.tests.ui.InvoiceImportUiTest@6010d0d1]" started-at="2026-11-24T10:12:32 EET" name="uploadPreviewAndCancel" finished-at="2026-11-24T10:12:45 EET" duration-ms="13019" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> 
+        <test-method is-config="true" signature="cleanupImport()[pri:0, instance:com.erp.tests.ui.InvoiceImportUiTest@6010d0d1]" started-at="2026-11-24T10:12:46 EET" name="cleanupImport" finished-at="2026-11-24T10:12:51 EET" duration-ms="5523" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> 
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.InvoiceImportUiTest@6010d0d1]" started-at="2026-11-24T10:12:51 EET" name="uiTestTeardown" finished-at="2026-11-24T10:12:51 EET" duration-ms="15" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> 
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.InvoiceImportUiTest@6010d0d1]" started-at="2026-11-24T10:12:51 EET" name="testTeardown" finished-at="2026-11-24T10:12:51 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> 
+        <test-method is-config="true" signature="classTeardown()[pri:0, instance:com.erp.tests.ui.InvoiceImportUiTest@6010d0d1]" started-at="2026-11-24T10:12:51 EET" name="classTeardown" finished-at="2026-11-24T10:12:51 EET" duration-ms="62" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> 
+      </class> 
+      <class name="com.erp.tests.functional.invoice.InvoiceImportApiTest">
+        <test-method is-config="true" signature="globalSetup()[pri:0, instance:com.erp.tests.functional.invoice.InvoiceImportApiTest@30c19bff]" started-at="2026-11-24T10:07:11 EET" name="globalSetup" finished-at="2026-11-24T10:07:28 EET" duration-ms="16896" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> 
+        <test-method is-config="true" signature="baseTestClassSetup()[pri:0, instance:com.erp.tests.functional.invoice.InvoiceImportApiTest@30c19bff]" started-at="2026-11-24T10:07:28 EET" name="baseTestClassSetup" finished-at="2026-11-24T10:07:28 EET" duration-ms="11" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> 
+        <test-method is-config="true" signature="setupFunctionalContext()[pri:0, instance:com.erp.tests.functional.invoice.InvoiceImportApiTest@30c19bff]" started-at="2026-11-24T10:07:28 EET" name="setupFunctionalContext" finished-at="2026-11-24T10:07:28 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> 
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.invoice.InvoiceImportApiTest@30c19bff]" started-at="2026-11-24T10:07:28 EET" name="testSetup" finished-at="2026-11-24T10:07:28 EET" duration-ms="3" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> 
+        <test-method is-config="true" signature="arrangeImport()[pri:0, instance:com.erp.tests.functional.invoice.InvoiceImportApiTest@30c19bff]" started-at="2026-11-24T10:07:28 EET" name="arrangeImport" finished-at="2026-11-24T10:07:59 EET" duration-ms="30554" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> 
+        <test-method signature="accountingAliasOverridesNameSuggestions()[pri:0, instance:com.erp.tests.functional.invoice.InvoiceImportApiTest@30c19bff]" started-at="2026-11-24T10:07:59 EET" name="accountingAliasOverridesNameSuggestions" finished-at="2026-11-24T10:08:11 EET" duration-ms="12124" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> 
+        <test-method is-config="true" signature="cleanupImport()[pri:0, instance:com.erp.tests.functional.invoice.InvoiceImportApiTest@30c19bff]" started-at="2026-11-24T10:08:11 EET" name="cleanupImport" finished-at="2026-11-24T10:08:19 EET" duration-ms="8241" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> 
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.invoice.InvoiceImportApiTest@30c19bff]" started-at="2026-11-24T10:08:19 EET" name="testTeardown" finished-at="2026-11-24T10:08:19 EET" duration-ms="3" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> 
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.invoice.InvoiceImportApiTest@30c19bff]" started-at="2026-11-24T10:08:19 EET" name="testSetup" finished-at="2026-11-24T10:08:19 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> 
+        <test-method is-config="true" signature="arrangeImport()[pri:0, instance:com.erp.tests.functional.invoice.InvoiceImportApiTest@30c19bff]" started-at="2026-11-24T10:08:19 EET" name="arrangeImport" finished-at="2026-11-24T10:08:27 EET" duration-ms="7059" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> 
+        <test-method signature="brokenWorkbookIsRejected()[pri:0, instance:com.erp.tests.functional.invoice.InvoiceImportApiTest@30c19bff]" started-at="2026-11-24T10:08:27 EET" name="brokenWorkbookIsRejected" finished-at="2026-11-24T10:08:31 EET" duration-ms="4655" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> 
+        <test-method is-config="true" signature="cleanupImport()[pri:0, instance:com.erp.tests.functional.invoice.InvoiceImportApiTest@30c19bff]" started-at="2026-11-24T10:08:31 EET" name="cleanupImport" finished-at="2026-11-24T10:08:38 EET" duration-ms="6556" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> 
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.invoice.InvoiceImportApiTest@30c19bff]" started-at="2026-11-24T10:08:38 EET" name="testTeardown" finished-at="2026-11-24T10:08:38 EET" duration-ms="4" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> 
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.invoice.InvoiceImportApiTest@30c19bff]" started-at="2026-11-24T10:08:38 EET" name="testSetup" finished-at="2026-11-24T10:08:38 EET" duration-ms="4" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> 
+        <test-method is-config="true" signature="arrangeImport()[pri:0, instance:com.erp.tests.functional.invoice.InvoiceImportApiTest@30c19bff]" started-at="2026-11-24T10:08:38 EET" name="arrangeImport" finished-at="2026-11-24T10:08:45 EET" duration-ms="7054" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> 
+        <test-method signature="concurrentAccountingMappingsStayUnique()[pri:0, instance:com.erp.tests.functional.invoice.InvoiceImportApiTest@30c19bff]" started-at="2026-11-24T10:08:45 EET" name="concurrentAccountingMappingsStayUnique" finished-at="2026-11-24T10:08:56 EET" duration-ms="11044" status="FAIL">
+          <exception class="org.assertj.core.error.AssertJMultipleFailuresError">
+            <message>
+              
+Multiple Failures (1 failure)
+-- failure 1 --
+Expecting actual:
+  500L
+to be between:
+  [200L, 299L]
+at InvoiceImportApiTest.race(InvoiceImportApiTest.java:158)
+            </message>
+            <full-stacktrace>
+              org.assertj.core.error.AssertJMultipleFailuresError: 
+Multiple Failures (1 failure)
+-- failure 1 --
+Expecting actual:
+  500L
+to be between:
+  [200L, 299L]
+at InvoiceImportApiTest.race(InvoiceImportApiTest.java:158)
+at com.erp.tests.functional.invoice.InvoiceImportApiTest.concurrentAccountingMappingsStayUnique(InvoiceImportApiTest.java:143)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:686)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
+at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
+at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:992)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)
+at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)
+at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+at org.testng.TestRunner.privateRun(TestRunner.java:739)
+at org.testng.TestRunner.run(TestRunner.java:614)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+at org.testng.TestNG.runSuites(TestNG.java:1112)
+at org.testng.TestNG.run(TestNG.java:1079)
+at org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:308)
+at org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:71)
+at org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:113)
+at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+
+            </full-stacktrace>
+          </exception> 
+          <reporter-output>
+          </reporter-output>
+        </test-method> 
+        <test-method is-config="true" signature="cleanupImport()[pri:0, instance:com.erp.tests.functional.invoice.InvoiceImportApiTest@30c19bff]" started-at="2026-11-24T10:08:56 EET" name="cleanupImport" finished-at="2026-11-24T10:09:03 EET" duration-ms="6555" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> 
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.invoice.InvoiceImportApiTest@30c19bff]" started-at="2026-11-24T10:09:03 EET" name="testTeardown" finished-at="2026-11-24T10:09:03 EET" duration-ms="3" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> 
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.invoice.InvoiceImportApiTest@30c19bff]" started-at="2026-11-24T10:09:03 EET" name="testSetup" finished-at="2026-11-24T10:09:03 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> 
+        <test-method is-config="true" signature="arrangeImport()[pri:0, instance:com.erp.tests.functional.invoice.InvoiceImportApiTest@30c19bff]" started-at="2026-11-24T10:09:03 EET" name="arrangeImport" finished-at="2026-11-24T10:09:11 EET" duration-ms="8043" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> 
+        <test-method signature="emptyWorkbookIsRejected()[pri:0, instance:com.erp.tests.functional.invoice.InvoiceImportApiTest@30c19bff]" started-at="2026-11-24T10:09:11 EET" name="emptyWorkbookIsRejected" finished-at="2026-11-24T10:09:15 EET" duration-ms="4477" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> 
+        <test-method is-config="true" signature="cleanupImport()[pri:0, instance:com.erp.tests.functional.invoice.InvoiceImportApiTest@30c19bff]" started-at="2026-11-24T10:09:15 EET" name="cleanupImport" finished-at="2026-11-24T10:09:23 EET" duration-ms="7444" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> 
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.invoice.InvoiceImportApiTest@30c19bff]" started-at="2026-11-24T10:09:23 EET" name="testTeardown" finished-at="2026-11-24T10:09:23 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> 
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.invoice.InvoiceImportApiTest@30c19bff]" started-at="2026-11-24T10:09:23 EET" name="testSetup" finished-at="2026-11-24T10:09:23 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> 
+        <test-method is-config="true" signature="arrangeImport()[pri:0, instance:com.erp.tests.functional.invoice.InvoiceImportApiTest@30c19bff]" started-at="2026-11-24T10:09:23 EET" name="arrangeImport" finished-at="2026-11-24T10:09:31 EET" duration-ms="8503" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> 
+        <test-method signature="partialRowsRemainAvailable()[pri:0, instance:com.erp.tests.functional.invoice.InvoiceImportApiTest@30c19bff]" started-at="2026-11-24T10:09:31 EET" name="partialRowsRemainAvailable" finished-at="2026-11-24T10:09:37 EET" duration-ms="5620" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> 
+        <test-method is-config="true" signature="cleanupImport()[pri:0, instance:com.erp.tests.functional.invoice.InvoiceImportApiTest@30c19bff]" started-at="2026-11-24T10:09:37 EET" name="cleanupImport" finished-at="2026-11-24T10:09:44 EET" duration-ms="7247" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> 
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.invoice.InvoiceImportApiTest@30c19bff]" started-at="2026-11-24T10:09:44 EET" name="testTeardown" finished-at="2026-11-24T10:09:44 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> 
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.invoice.InvoiceImportApiTest@30c19bff]" started-at="2026-11-24T10:09:44 EET" name="testSetup" finished-at="2026-11-24T10:09:44 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> 
+        <test-method is-config="true" signature="arrangeImport()[pri:0, instance:com.erp.tests.functional.invoice.InvoiceImportApiTest@30c19bff]" started-at="2026-11-24T10:09:44 EET" name="arrangeImport" finished-at="2026-11-24T10:09:52 EET" duration-ms="7884" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> 
+        <test-method signature="recipientPermissionIsEnforced()[pri:0, instance:com.erp.tests.functional.invoice.InvoiceImportApiTest@30c19bff]" started-at="2026-11-24T10:09:52 EET" name="recipientPermissionIsEnforced" finished-at="2026-11-24T10:10:08 EET" duration-ms="16594" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> 
+        <test-method is-config="true" signature="cleanupImport()[pri:0, instance:com.erp.tests.functional.invoice.InvoiceImportApiTest@30c19bff]" started-at="2026-11-24T10:10:08 EET" name="cleanupImport" finished-at="2026-11-24T10:10:16 EET" duration-ms="7648" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> 
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.invoice.InvoiceImportApiTest@30c19bff]" started-at="2026-11-24T10:10:16 EET" name="testTeardown" finished-at="2026-11-24T10:10:16 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> 
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.invoice.InvoiceImportApiTest@30c19bff]" started-at="2026-11-24T10:10:16 EET" name="testSetup" finished-at="2026-11-24T10:10:16 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> 
+        <test-method is-config="true" signature="arrangeImport()[pri:0, instance:com.erp.tests.functional.invoice.InvoiceImportApiTest@30c19bff]" started-at="2026-11-24T10:10:16 EET" name="arrangeImport" finished-at="2026-11-24T10:10:21 EET" duration-ms="4424" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> 
+        <test-method signature="unknownTemplateReturnsUnrecognizedRows()[pri:0, instance:com.erp.tests.functional.invoice.InvoiceImportApiTest@30c19bff]" started-at="2026-11-24T10:10:21 EET" name="unknownTemplateReturnsUnrecognizedRows" finished-at="2026-11-24T10:10:24 EET" duration-ms="3248" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> 
+        <test-method is-config="true" signature="cleanupImport()[pri:0, instance:com.erp.tests.functional.invoice.InvoiceImportApiTest@30c19bff]" started-at="2026-11-24T10:10:24 EET" name="cleanupImport" finished-at="2026-11-24T10:10:29 EET" duration-ms="5523" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> 
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.invoice.InvoiceImportApiTest@30c19bff]" started-at="2026-11-24T10:10:29 EET" name="testTeardown" finished-at="2026-11-24T10:10:29 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> 
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.invoice.InvoiceImportApiTest@30c19bff]" started-at="2026-11-24T10:10:29 EET" name="testSetup" finished-at="2026-11-24T10:10:29 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> 
+        <test-method is-config="true" signature="arrangeImport()[pri:0, instance:com.erp.tests.functional.invoice.InvoiceImportApiTest@30c19bff]" started-at="2026-11-24T10:10:29 EET" name="arrangeImport" finished-at="2026-11-24T10:10:34 EET" duration-ms="4894" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> 
+        <test-method signature="unsupportedFileIsRejected()[pri:0, instance:com.erp.tests.functional.invoice.InvoiceImportApiTest@30c19bff]" started-at="2026-11-24T10:10:34 EET" name="unsupportedFileIsRejected" finished-at="2026-11-24T10:10:37 EET" duration-ms="3051" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> 
+        <test-method is-config="true" signature="cleanupImport()[pri:0, instance:com.erp.tests.functional.invoice.InvoiceImportApiTest@30c19bff]" started-at="2026-11-24T10:10:37 EET" name="cleanupImport" finished-at="2026-11-24T10:10:43 EET" duration-ms="6080" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> 
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.invoice.InvoiceImportApiTest@30c19bff]" started-at="2026-11-24T10:10:43 EET" name="testTeardown" finished-at="2026-11-24T10:10:43 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> 
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.invoice.InvoiceImportApiTest@30c19bff]" started-at="2026-11-24T10:10:43 EET" name="testSetup" finished-at="2026-11-24T10:10:43 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> 
+        <test-method is-config="true" signature="arrangeImport()[pri:0, instance:com.erp.tests.functional.invoice.InvoiceImportApiTest@30c19bff]" started-at="2026-11-24T10:10:43 EET" name="arrangeImport" finished-at="2026-11-24T10:10:48 EET" duration-ms="4593" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> 
+        <test-method signature="xlsPreservesInvoiceValues()[pri:0, instance:com.erp.tests.functional.invoice.InvoiceImportApiTest@30c19bff]" started-at="2026-11-24T10:10:48 EET" name="xlsPreservesInvoiceValues" finished-at="2026-11-24T10:10:51 EET" duration-ms="3292" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> 
+        <test-method is-config="true" signature="cleanupImport()[pri:0, instance:com.erp.tests.functional.invoice.InvoiceImportApiTest@30c19bff]" started-at="2026-11-24T10:10:51 EET" name="cleanupImport" finished-at="2026-11-24T10:10:56 EET" duration-ms="4870" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> 
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.invoice.InvoiceImportApiTest@30c19bff]" started-at="2026-11-24T10:10:56 EET" name="testTeardown" finished-at="2026-11-24T10:10:56 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> 
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.invoice.InvoiceImportApiTest@30c19bff]" started-at="2026-11-24T10:10:56 EET" name="testSetup" finished-at="2026-11-24T10:10:56 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> 
+        <test-method is-config="true" signature="arrangeImport()[pri:0, instance:com.erp.tests.functional.invoice.InvoiceImportApiTest@30c19bff]" started-at="2026-11-24T10:10:56 EET" name="arrangeImport" finished-at="2026-11-24T10:11:02 EET" duration-ms="5430" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> 
+        <test-method signature="xlsxPreservesInvoiceValues()[pri:0, instance:com.erp.tests.functional.invoice.InvoiceImportApiTest@30c19bff]" started-at="2026-11-24T10:11:02 EET" name="xlsxPreservesInvoiceValues" finished-at="2026-11-24T10:11:05 EET" duration-ms="3248" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> 
+        <test-method is-config="true" signature="cleanupImport()[pri:0, instance:com.erp.tests.functional.invoice.InvoiceImportApiTest@30c19bff]" started-at="2026-11-24T10:11:05 EET" name="cleanupImport" finished-at="2026-11-24T10:11:09 EET" duration-ms="4139" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> 
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.invoice.InvoiceImportApiTest@30c19bff]" started-at="2026-11-24T10:11:09 EET" name="testTeardown" finished-at="2026-11-24T10:11:09 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> 
+        <test-method is-config="true" signature="classTeardown()[pri:0, instance:com.erp.tests.functional.invoice.InvoiceImportApiTest@30c19bff]" started-at="2026-11-24T10:11:09 EET" name="classTeardown" finished-at="2026-11-24T10:11:09 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> 
+        <test-method is-config="true" signature="globalTeardown()[pri:0, instance:com.erp.tests.functional.invoice.InvoiceImportApiTest@30c19bff]" started-at="2026-11-24T10:12:51 EET" name="globalTeardown" finished-at="2026-11-24T10:12:52 EET" duration-ms="1174" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> 
+      </class> 
+    </test> 
+  </suite> 
+</testng-results>

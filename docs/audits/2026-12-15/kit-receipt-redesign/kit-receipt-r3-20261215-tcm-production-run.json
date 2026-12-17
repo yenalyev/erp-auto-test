@@ -1,0 +1,83 @@
+{
+  "endpoint": "http://tcm.local",
+  "imported": {
+    "runId": 623,
+    "matched": 1,
+    "created": 1,
+    "updated": 0,
+    "skippedManual": 0,
+    "skippedOutOfScope": 0,
+    "unmatched": [],
+    "outOfScope": []
+  },
+  "run": {
+    "id": 623,
+    "name": "AUTO Отримання комплектів — kit-receipt-r3",
+    "status": "COMPLETED",
+    "environment": "dev",
+    "version": null,
+    "assignee": "autotest",
+    "testPlanId": 124,
+    "testPlanName": "AUTO TP REQ-EQU-KIT-RECEIPT",
+    "startedAt": "2026-12-15T14:51:46.370528",
+    "completedAt": "2026-12-15T14:51:46.439944",
+    "createdAt": "2026-12-15T14:51:46.370624",
+    "items": [
+      {
+        "id": 21973,
+        "testId": "TC-KIT-RCV-API-004",
+        "title": "Новий шаблон та редагування й архівація без отримання",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-KIT-RCV-API-004",
+        "executedAt": "2026-12-15T16:45:41"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": 2844,
+      "testId": "TC-KIT-RCV-API-004",
+      "title": "Новий шаблон та редагування й архівація без отримання",
+      "description": "src/test/java/com/erp/tests/functional/equipment/KitReceiptApiTest.java#createsNewTemplateAndEditsArchivesWithoutReceipt",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "FUNCTIONAL",
+      "preconditions": "ERP dev; ADMIN; створені parent/recipient/control/service та isolated catalog; scoped owner створюється окремо.",
+      "testData": "Унікальний IP marker; category/template/kit/parts створюються тестом. Cleanup: ungroup, retire, delete власні receipt, archive templates/models/locations; повторні GET.",
+      "expectedResult": "Старий шаблон незмінний; новий з правильною назвою; після GET ARCHIVED.",
+      "tags": "kit,receipt,redesign,automated,dev",
+      "author": "ai-mcp",
+      "jiraIssueKey": null,
+      "dependencies": null,
+      "automation": true,
+      "apiAutomationIds": [
+        "TC-KIT-RCV-API-004"
+      ],
+      "uiAutomationIds": [],
+      "parameterized": false,
+      "executionStatus": "PASS",
+      "executionStatusSource": "AUTO",
+      "executionStatusAt": "2026-12-15T16:45:41",
+      "executionStatusComment": null,
+      "acceptanceCriterionId": 1225,
+      "acId": "AC-07",
+      "featureDbId": 227,
+      "featureId": "REQ-EQU-KIT-RECEIPT",
+      "featureTitle": "Отримання комплектів обладнання з шаблонами (Редизайн)",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "NEW при зміні складу; змінити назву нового шаблону; архівувати.",
+          "expectedText": "Старий шаблон незмінний; новий з правильною назвою; після GET ARCHIVED."
+        }
+      ],
+      "createdAt": "2026-12-15T14:34:08.836818",
+      "updatedAt": "2026-12-15T14:51:46.447506"
+    }
+  ],
+  "readbackVerified": true
+}

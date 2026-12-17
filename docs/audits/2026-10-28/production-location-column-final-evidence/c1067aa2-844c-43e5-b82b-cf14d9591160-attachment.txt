@@ -1,0 +1,16 @@
+HTTP/1.1 200 OK
+Cache-Control=no-cache, no-store, max-age=0, must-revalidate
+Content-Length=1775
+Content-Type=application/json
+Date=Wed, 28 Oct 2026 12:49:44 GMT
+Expires=0
+Pragma=no-cache
+Strict-Transport-Security=max-age=31536000 ; includeSubDomains
+Vary=Origin
+Vary=Access-Control-Request-Method
+Vary=Access-Control-Request-Headers
+X-Content-Type-Options=nosniff
+X-Frame-Options=DENY
+X-Xss-Protection=0
+
+{"id":26899,"version":0,"type":"RESOURCE","state":"AUTO_FINISHED","description":"erp-auto-test: seed stock via relocation receive","invoiceNumber":"erp-auto-test-seed","items":[{"resource":{"active":true,"assetCategory":"REGULAR","category":null,"id":6360,"imagePath":null,"name":null,"notes":null,"properties":null,"resourceFaitaAlias":null,"unit":null,"updatedAt":null},"amount":20.0,"batches":[{"id":50276,"amount":20.0,"batchUuid":"6140b8b6-61c8-41e1-8282-66f16d205b22","batchNumber":"seed-6360","isProduced":false,"paidAmount":null,"accResourceId":null}]},{"resource":{"active":true,"assetCategory":"REGULAR","category":null,"id":6359,"imagePath":null,"name":null,"notes":null,"properties":null,"resourceFaitaAlias":null,"unit":null,"updatedAt":null},"amount":30.0,"batches":[{"id":50277,"amount":30.0,"batchUuid":"6bf9158f-fd04-4afc-afb9-6cb8176c7dc3","batchNumber":"seed-6359","isProduced":false,"paidAmount":null,"accResourceId":null}]}],"equipmentItems":[],"sender":{"id":2360,"name":" ПП \"Українська підшипникова компанія\"","kind":"LOCATION","features":["RELOCATIONS"],"parentId":null},"recipient":{"id":5709,"name":"prod-loc-358f76d1-A--loc_1793191777476_T1","kind":"LOCATION","features":["PRODUCE","RELOCATIONS","EQUIPMENT"],"parentId":5708},"orderId":null,"parcelId":null,"relocationTaskId":null,"relocationTaskOrderId":null,"date":"2026-10-28","receivedAt":"2026-10-28T10:49:44.856268310Z","canGenerateInvoice":false,"hasExternalInvoicePhoto":false,"isPaidByCash":null,"paidAmount":null,"sendingPersonName":null,"sendingPersonRank":null,"receivingPersonName":null,"receivingPersonRank":null,"sendName":null,"receiveName":null,"files":[],"createdAt":"2026-10-28T12:49:44.856480761Z","updatedAt":"2026-10-28T12:49:44.856480761Z"}

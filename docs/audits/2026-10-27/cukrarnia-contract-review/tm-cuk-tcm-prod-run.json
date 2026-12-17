@@ -1,0 +1,136 @@
+{
+  "id": 174,
+  "name": "AUTO Техкарти під Цукрарнею — перевірка GET/PUT контракту / dev",
+  "status": "COMPLETED",
+  "environment": "dev",
+  "version": null,
+  "assignee": "autotest",
+  "testPlanId": 51,
+  "testPlanName": "AUTO TP REQ-MFG-CUK-EDIT",
+  "startedAt": "2026-10-27T08:54:57.579634",
+  "completedAt": "2026-10-27T08:54:58.064811",
+  "createdAt": "2026-10-27T08:54:57.579732",
+  "items": [
+    {
+      "id": 19245,
+      "testId": "TC-TM-CUK-API-001",
+      "title": "Завантаження карти нащадка під Цукрарнею",
+      "status": "PASS",
+      "actualResult": null,
+      "comment": null,
+      "defectId": null,
+      "automationTestId": "TC-TM-CUK-API-001",
+      "executedAt": "2026-10-27T10:45:33"
+    },
+    {
+      "id": 19246,
+      "testId": "TC-TM-CUK-API-002",
+      "title": "Перейменування без нової версії та перенесення",
+      "status": "PASS",
+      "actualResult": null,
+      "comment": null,
+      "defectId": null,
+      "automationTestId": "TC-TM-CUK-API-002",
+      "executedAt": "2026-10-27T10:46:01"
+    },
+    {
+      "id": 19247,
+      "testId": "TC-TM-CUK-API-003",
+      "title": "Нова версія з однією або двома початковими локаціями",
+      "status": "PASS",
+      "actualResult": null,
+      "comment": null,
+      "defectId": null,
+      "automationTestId": "TC-TM-CUK-API-003",
+      "executedAt": "2026-10-27T10:46:28"
+    },
+    {
+      "id": 19248,
+      "testId": "TC-TM-CUK-API-004",
+      "title": "Відхилення нульової норми та перетину ресурсів",
+      "status": "PASS",
+      "actualResult": null,
+      "comment": null,
+      "defectId": null,
+      "automationTestId": "TC-TM-CUK-API-004",
+      "executedAt": "2026-10-27T10:47:01"
+    },
+    {
+      "id": 19249,
+      "testId": "TC-TM-CUK-API-005",
+      "title": "Заборона PUT для RESOURCE_VIEWER",
+      "status": "PASS",
+      "actualResult": null,
+      "comment": null,
+      "defectId": null,
+      "automationTestId": "TC-TM-CUK-API-005",
+      "executedAt": "2026-10-27T10:45:46"
+    },
+    {
+      "id": 19250,
+      "testId": "TC-TM-CUK-API-006",
+      "title": "Закритий режим блокує збереження форми керівника",
+      "status": "PASS",
+      "actualResult": null,
+      "comment": null,
+      "defectId": null,
+      "automationTestId": "TC-TM-CUK-API-006",
+      "executedAt": "2026-10-27T10:45:04"
+    },
+    {
+      "id": 19251,
+      "testId": "TC-TM-CUK-UI-001",
+      "title": "Перейменування у UI без виходу з Цукрарні",
+      "status": "PASS",
+      "actualResult": null,
+      "comment": null,
+      "defectId": null,
+      "automationTestId": "TC-TM-CUK-UI-001",
+      "executedAt": "2026-10-27T10:53:46"
+    },
+    {
+      "id": 19252,
+      "testId": "TC-TM-CUK-UI-002",
+      "title": "Зміна норми у UI без виходу з Цукрарні",
+      "status": "PASS",
+      "actualResult": null,
+      "comment": null,
+      "defectId": null,
+      "automationTestId": "TC-TM-CUK-UI-002",
+      "executedAt": "2026-10-27T10:54:12"
+    },
+    {
+      "id": 19253,
+      "testId": "TC-TM-CUK-UI-003",
+      "title": "Скасування під Цукрарнею без мутацій",
+      "status": "PASS",
+      "actualResult": null,
+      "comment": null,
+      "defectId": null,
+      "automationTestId": "TC-TM-CUK-UI-003",
+      "executedAt": "2026-10-27T10:52:32"
+    },
+    {
+      "id": 19254,
+      "testId": "TC-TM-CUK-UI-004",
+      "title": "Нульова норма залишає форму з помилкою",
+      "status": "PASS",
+      "actualResult": null,
+      "comment": null,
+      "defectId": null,
+      "automationTestId": "TC-TM-CUK-UI-004",
+      "executedAt": "2026-10-27T10:52:59"
+    },
+    {
+      "id": 19255,
+      "testId": "TC-TM-CUK-UI-005",
+      "title": "Регресія редагування у власній локації",
+      "status": "PASS",
+      "actualResult": null,
+      "comment": null,
+      "defectId": null,
+      "automationTestId": "TC-TM-CUK-UI-005",
+      "executedAt": "2026-10-27T10:53:19"
+    }
+  ]
+}

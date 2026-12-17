@@ -1,0 +1,5 @@
+# SUPPLIER_INVOICE_GET
+
+```
+{"id":189,"supplier":{"id":17205,"name":"invoice-import-control-loc_1797417096975_T3"},"number":"IPb343e4e6c8c1-duplicate-race","documentDate":"2026-12-16","status":"CANCELLED","comment":null,"services":[{"id":17206,"name":"IPb343e4e6c8c1-service-loc_1797417101528_T3"}],"lines":[{"id":223,"position":0,"kind":"RESOURCE","resourceId":18364,"equipmentModelId":null,"itemName":"IPb343e4e6c8c1 Alpha","unit":"шт","accResourceId":null,"amount":2.00000,"unitPrice":null,"nomenclatureCode":null,"documentUnit":null,"grade":null,"sum":null,"manualSum":null,"matched":0,"matches":[],"units":[]}],"files":[],"declared":2.00000,"matched":0,"unit":"шт","awaitingGoods":false,"closedAt":null,"closedBy":null,"cancelledAt":"2026-12-16T10:31:47.364944Z","cancelledBy":"vector","createdAt":"2026-12-16T10:31:43.833334Z","createdBy":"vector","version":5,"operations":[],"closeBlockedBy":"FORBIDDEN","reopened":true,"sourceReceipt":{"relocationId":33260,"date":"2026-12-16","documentStatus":"OPTIONAL"},"review":{"ready":false,"attention":[],"incompleteKits":[]}}
+```

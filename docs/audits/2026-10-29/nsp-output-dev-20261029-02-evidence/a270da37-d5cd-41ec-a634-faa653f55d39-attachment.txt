@@ -1,0 +1,16 @@
+HTTP/1.1 200 OK
+Cache-Control=no-cache, no-store, max-age=0, must-revalidate
+Content-Length=1584
+Content-Type=application/json
+Date=Thu, 29 Oct 2026 15:29:49 GMT
+Expires=0
+Pragma=no-cache
+Strict-Transport-Security=max-age=31536000 ; includeSubDomains
+Vary=Origin
+Vary=Access-Control-Request-Method
+Vary=Access-Control-Request-Headers
+X-Content-Type-Options=nosniff
+X-Frame-Options=DENY
+X-Xss-Protection=0
+
+{"id":1293,"start":"2026-10-29","end":"2026-10-29","workerQty":1,"productKind":"EQUIPMENT","product":"nsp-output-6caa2fad-aa93-48e9-963a-dd181c57453c","productResource":null,"productUnit":null,"productBatchUuid":null,"productBatchName":null,"equipment":[{"id":2753,"name":"nsp-output-6caa2fad-aa93-48e9-963a-dd181c57453c","inventoryNumber":"EQ-2026-1619","serialNumber":"nsp-output-6caa2fad-aa93-48e9-963a-dd181c57453c-3","imagePath":null,"category":{"id":242,"name":"nsp-output-6caa2fad-aa93-48e9-963a-dd181c57453c"},"status":"AVAILABLE","storage":{"id":6897,"name":"nsp-output-6caa2fad-aa93-48e9-963a-dd181c57453c-main--loc_1793287769804_T1"},"currentAssignee":null,"nonSeries":true,"parameters":{}},{"id":2754,"name":"nsp-output-6caa2fad-aa93-48e9-963a-dd181c57453c","inventoryNumber":"EQ-2026-1620","serialNumber":"nsp-output-6caa2fad-aa93-48e9-963a-dd181c57453c-4","imagePath":null,"category":{"id":242,"name":"nsp-output-6caa2fad-aa93-48e9-963a-dd181c57453c"},"status":"AVAILABLE","storage":{"id":6897,"name":"nsp-output-6caa2fad-aa93-48e9-963a-dd181c57453c-main--loc_1793287769804_T1"},"currentAssignee":null,"nonSeries":true,"parameters":{}}],"amount":2,"description":"nsp-output-6caa2fad-aa93-48e9-963a-dd181c57453c","storage":{"id":6897,"name":"nsp-output-6caa2fad-aa93-48e9-963a-dd181c57453c-main--loc_1793287769804_T1"},"resourceUsageList":[{"id":3532,"resource":{"id":6777,"name":"nsp-output-6caa2fad-aa93-48e9-963a-dd181c57453c-raw-_1793287781347_T1"},"amount":3.0,"unit":{"id":1,"name":"штуки","shortName":"шт","active":true},"batchUuid":null,"batchName":null}]}

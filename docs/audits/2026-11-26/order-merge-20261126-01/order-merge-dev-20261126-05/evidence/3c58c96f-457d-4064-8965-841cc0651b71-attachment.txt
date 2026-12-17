@@ -1,0 +1,16 @@
+HTTP/1.1 200 OK
+Cache-Control=no-cache, no-store, max-age=0, must-revalidate
+Content-Length=1083
+Content-Type=application/json
+Date=Thu, 26 Nov 2026 15:25:05 GMT
+Expires=0
+Pragma=no-cache
+Strict-Transport-Security=max-age=31536000 ; includeSubDomains
+Vary=Origin
+Vary=Access-Control-Request-Method
+Vary=Access-Control-Request-Headers
+X-Content-Type-Options=nosniff
+X-Frame-Options=DENY
+X-Xss-Protection=0
+
+{"id":735,"state":"NEW","storage":{"id":12567,"name":"order-merge-9a2150a0-b35b-4a5d-82cf-44cafbf99eda-requester-A--loc_1795706553090_T1"},"gatheringStorage":null,"destination":{"id":12569,"name":"order-merge-9a2150a0-b35b-4a5d-82cf-44cafbf99eda-point1--loc_1795706554644_T1"},"needBy":"2026-12-03","overdue":false,"dueSoon":false,"notTaken":false,"parcel":null,"activeBookings":null,"preparedBookings":null,"hasLinkedProductionOrder":null,"hasOpenRelocationTask":null,"createdBy":"vector","createdAt":"2026-11-26T15:25:01.608575Z","lines":[{"id":1088,"resource":{"id":14476,"name":"order-merge-9a2150a0-b35b-4a5d-82cf-44cafbf99eda-r2-_1795706558198_T1"},"unit":"шт","quantity":4.50000},{"id":1089,"resource":{"id":14475,"name":"order-merge-9a2150a0-b35b-4a5d-82cf-44cafbf99eda-r1-_1795706557538_T1"},"unit":"шт","quantity":2.75000}],"comments":[{"id":938,"authorName":"Autotest BUSINESS_UNIT_OWNER","text":"order-merge-9a2150a0-b35b-4a5d-82cf-44cafbf99eda другий — примітка №2","createdAt":"2026-11-26T15:25:02.806564Z","unread":true}],"unreadCommentsCount":1}

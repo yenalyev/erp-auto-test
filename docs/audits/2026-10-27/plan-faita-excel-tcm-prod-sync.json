@@ -1,0 +1,29 @@
+{
+  "baseUrl": "http://tcm.lab",
+  "featureDbId": 152,
+  "acDbId": 913,
+  "caseDbId": 2227,
+  "testId": "TC-PLAN-ANL-XLSX-API-005",
+  "automation": true,
+  "executionStatus": "PASS",
+  "documentationVerified": true,
+  "runs": [
+    {
+      "runId": 209,
+      "environment": "dev",
+      "status": "FAIL"
+    },
+    {
+      "runId": 211,
+      "environment": "dev",
+      "status": "FAIL"
+    },
+    {
+      "runId": 214,
+      "environment": "dev",
+      "status": "PASS"
+    }
+  ],
+  "creationStage": "DRAFT created before implementation",
+  "stage": "Final verified"
+}

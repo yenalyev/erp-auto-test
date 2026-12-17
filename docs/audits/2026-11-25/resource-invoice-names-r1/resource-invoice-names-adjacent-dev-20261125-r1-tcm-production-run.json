@@ -1,0 +1,222 @@
+{
+  "endpoint": "http://tcm.local",
+  "imported": {
+    "runId": 380,
+    "matched": 3,
+    "created": 3,
+    "updated": 0,
+    "skippedManual": 0,
+    "skippedOutOfScope": 0,
+    "unmatched": [],
+    "outOfScope": []
+  },
+  "run": {
+    "id": 380,
+    "name": "AUTO Регресія сортування після перевірки назв накладних",
+    "status": "COMPLETED",
+    "environment": "dev",
+    "version": null,
+    "assignee": "autotest",
+    "testPlanId": 27,
+    "testPlanName": "AUTO TP REQ-RES-SORT",
+    "startedAt": "2026-11-25T14:11:56.518272",
+    "completedAt": "2026-11-25T14:11:56.682574",
+    "createdAt": "2026-11-25T14:11:56.51839",
+    "items": [
+      {
+        "id": 20448,
+        "testId": "TC-RES-SORT-API-001",
+        "title": "Ресурси — сортування за Змінено у загальному каталозі ASC та DESC",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-RES-SORT-API-001",
+        "executedAt": "2026-11-25T16:08:09"
+      },
+      {
+        "id": 20449,
+        "testId": "TC-RES-SORT-API-002",
+        "title": "Ресурси — сортування обмеженого каталогу з пагінацією та пошуком",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-RES-SORT-API-002",
+        "executedAt": "2026-11-25T16:08:10"
+      },
+      {
+        "id": 20450,
+        "testId": "TC-RES-SORT-UI-001",
+        "title": "Ресурси — кліки Змінено перемикають ASC, DESC і скидання без 500",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-RES-SORT-UI-001",
+        "executedAt": "2026-11-25T16:08:27"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": 1901,
+      "testId": "TC-RES-SORT-API-001",
+      "title": "Ресурси — сортування за Змінено у загальному каталозі ASC та DESC",
+      "description": "Регресія дефекту «500 помилка — Ресурси — сортування по Змінено».",
+      "priority": "HIGH",
+      "severity": "CRITICAL",
+      "status": "ACTIVE",
+      "testType": "REGRESSION",
+      "preconditions": "Dev доступний. Роль ADMIN. Створено три власні ресурси C, B, A з унікальним маркером, після A змінено примітку C. updatedAt різні: B < A < C. Є власна локація REGIONS, регіон RESOURCES і доступ лише до трьох ресурсів. Після тесту видалити регіон, архівувати локацію, деактивувати власні ресурси.",
+      "testData": "Унікальний маркер res-mod-sort-<UUID>; три ресурси з різними updatedAt; без залишків та переміщень.",
+      "expectedResult": "Обидва напрямки працюють без HTTP 500; сортування враховує редагування, а не лише створення.",
+      "tags": "resources,sorting,updated_at,regression,http500",
+      "author": "ai-mcp",
+      "jiraIssueKey": null,
+      "dependencies": null,
+      "automation": true,
+      "apiAutomationIds": [
+        "TC-RES-SORT-API-001"
+      ],
+      "uiAutomationIds": [],
+      "parameterized": false,
+      "executionStatus": "PASS",
+      "executionStatusSource": "AUTO",
+      "executionStatusAt": "2026-11-25T16:08:09",
+      "executionStatusComment": null,
+      "acceptanceCriterionId": 759,
+      "acId": "AC-01",
+      "featureDbId": 159,
+      "featureId": "REQ-RES-SORT",
+      "featureTitle": "Сортування ресурсів за датою зміни",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "GET /api/v1/resources без storageId, name=<маркер>, isActive=true, page=0, size=10, sort=updated_at,ASC.",
+          "expectedText": "HTTP 200, JSON; точні ID, назви та updatedAt у порядку B, A, C; page.totalElements=3."
+        },
+        {
+          "stepOrder": 2,
+          "actionText": "Повторити запит із sort=updated_at,DESC.",
+          "expectedText": "HTTP 200; точний порядок C, A, B, часові мітки незмінні."
+        }
+      ],
+      "createdAt": "2026-10-16T14:45:54.359514",
+      "updatedAt": "2026-11-25T14:11:56.596834"
+    },
+    {
+      "id": 1902,
+      "testId": "TC-RES-SORT-API-002",
+      "title": "Ресурси — сортування обмеженого каталогу з пагінацією та пошуком",
+      "description": "Регресія дефекту «500 помилка — Ресурси — сортування по Змінено».",
+      "priority": "HIGH",
+      "severity": "CRITICAL",
+      "status": "ACTIVE",
+      "testType": "REGRESSION",
+      "preconditions": "Dev доступний. Роль ADMIN. Створено три власні ресурси C, B, A з унікальним маркером, після A змінено примітку C. updatedAt різні: B < A < C. Є власна локація REGIONS, регіон RESOURCES і доступ лише до трьох ресурсів. Після тесту видалити регіон, архівувати локацію, деактивувати власні ресурси.",
+      "testData": "Унікальний маркер res-mod-sort-<UUID>; три ресурси з різними updatedAt; без залишків та переміщень.",
+      "expectedResult": "Native query обмеженого каталогу підтримує сортування, пошук, пагінацію та порожній результат без 500.",
+      "tags": "resources,sorting,updated_at,regression,http500",
+      "author": "ai-mcp",
+      "jiraIssueKey": null,
+      "dependencies": null,
+      "automation": true,
+      "apiAutomationIds": [
+        "TC-RES-SORT-API-002"
+      ],
+      "uiAutomationIds": [],
+      "parameterized": false,
+      "executionStatus": "PASS",
+      "executionStatusSource": "AUTO",
+      "executionStatusAt": "2026-11-25T16:08:10",
+      "executionStatusComment": null,
+      "acceptanceCriterionId": 760,
+      "acId": "AC-02",
+      "featureDbId": 159,
+      "featureId": "REQ-RES-SORT",
+      "featureTitle": "Сортування ресурсів за датою зміни",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "GET /api/v1/resources для власного storageId, name=<маркер>, isActive=true, size=1, sort=updated_at,ASC; прочитати page=0,1,2.",
+          "expectedText": "Усі відповіді HTTP 200, по одному рядку; totalElements=3, totalPages=3; разом точний порядок B, A, C."
+        },
+        {
+          "stepOrder": 2,
+          "actionText": "Повторити усі сторінки з sort=updated_at,DESC.",
+          "expectedText": "HTTP 200; точний порядок C, A, B без дублів та пропусків."
+        },
+        {
+          "stepOrder": 3,
+          "actionText": "Для ASC і DESC шукати name=<маркер>-missing.",
+          "expectedText": "HTTP 200, content=[], page.totalElements=0."
+        },
+        {
+          "stepOrder": 4,
+          "actionText": "Прибрати sort; name=<маркер>, size=10.",
+          "expectedText": "HTTP 200; три ресурси у початковому порядку за назвою."
+        }
+      ],
+      "createdAt": "2026-10-16T14:45:56.303161",
+      "updatedAt": "2026-11-25T14:11:56.641392"
+    },
+    {
+      "id": 1903,
+      "testId": "TC-RES-SORT-UI-001",
+      "title": "Ресурси — кліки Змінено перемикають ASC, DESC і скидання без 500",
+      "description": "Регресія дефекту «500 помилка — Ресурси — сортування по Змінено».",
+      "priority": "HIGH",
+      "severity": "CRITICAL",
+      "status": "ACTIVE",
+      "testType": "REGRESSION",
+      "preconditions": "Dev доступний. Роль ADMIN. Створено три власні ресурси C, B, A з унікальним маркером, після A змінено примітку C. updatedAt різні: B < A < C. Є власна локація REGIONS, регіон RESOURCES і доступ лише до трьох ресурсів. Після тесту видалити регіон, архівувати локацію, деактивувати власні ресурси.",
+      "testData": "Унікальний маркер res-mod-sort-<UUID>; три ресурси з різними updatedAt; без залишків та переміщень.",
+      "expectedResult": "Таблиця працює після кожного кліку; порядок і дати відповідають серверним даним.",
+      "tags": "resources,sorting,updated_at,regression,http500",
+      "author": "ai-mcp",
+      "jiraIssueKey": null,
+      "dependencies": null,
+      "automation": true,
+      "apiAutomationIds": [],
+      "uiAutomationIds": [
+        "TC-RES-SORT-UI-001"
+      ],
+      "parameterized": false,
+      "executionStatus": "PASS",
+      "executionStatusSource": "AUTO",
+      "executionStatusAt": "2026-11-25T16:08:27",
+      "executionStatusComment": null,
+      "acceptanceCriterionId": 761,
+      "acId": "AC-03",
+      "featureDbId": 159,
+      "featureId": "REQ-RES-SORT",
+      "featureTitle": "Сортування ресурсів за датою зміни",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Увійти ADMIN, обрати власну обмежену локацію, відкрити /resources, шукати маркер.",
+          "expectedText": "Відображено три контрольні ресурси."
+        },
+        {
+          "stepOrder": 2,
+          "actionText": "Натиснути заголовок Змінено.",
+          "expectedText": "GET sort=updated_at,ASC → 200; API та UI мають порядок B, A, C; дати dd.MM.yyyy HH:mm відповідають updatedAt і часовому поясу браузера."
+        },
+        {
+          "stepOrder": 3,
+          "actionText": "Натиснути Змінено вдруге.",
+          "expectedText": "GET sort=updated_at,DESC → 200; API та UI мають порядок C, A, B і правильні дати."
+        },
+        {
+          "stepOrder": 4,
+          "actionText": "Натиснути Змінено втретє.",
+          "expectedText": "GET без sort → 200; повернення до порядку за назвою. Жодний GET списку упродовж тесту не повернув 5xx."
+        }
+      ],
+      "createdAt": "2026-10-16T14:45:57.865868",
+      "updatedAt": "2026-11-25T14:11:56.689992"
+    }
+  ],
+  "readbackVerified": true
+}

@@ -1,0 +1,54 @@
+{
+  "runDirectory": "C:\\Users\\gigam\\IdeaProjects\\erp-auto-test\\target\\order-merge-dev-20261121-07",
+  "counts": {
+    "PASS": 1
+  },
+  "invocations": [
+    {
+      "className": "com.erp.tests.ui.OrderMergeTest",
+      "method": "selectionThresholdTooltipAndHelp",
+      "status": "PASS",
+      "durationMs": 11333,
+      "executedAt": "2026-11-21T09:35:16 EET",
+      "errorMessage": null,
+      "testCaseId": "TC-ORD-MERGE-UI-001"
+    }
+  ],
+  "configurationFailures": [],
+  "cleanup": [
+    {
+      "className": "com.erp.tests.ui.OrderMergeTest",
+      "method": "cleanupMergeOrders",
+      "status": "PASS",
+      "durationMs": 5857,
+      "executedAt": "2026-11-21T09:35:28 EET",
+      "errorMessage": null
+    },
+    {
+      "className": "com.erp.tests.ui.OrderMergeTest",
+      "method": "cleanupMergeContext",
+      "status": "PASS",
+      "durationMs": 20974,
+      "executedAt": "2026-11-21T09:35:34 EET",
+      "errorMessage": null
+    }
+  ],
+  "screenshots": [
+    {
+      "name": "TC-ORD-MERGE-UI-001 — no selection before hover",
+      "file": "cd58e78c-486b-4619-89d8-5ab1123fbd45-attachment.png"
+    },
+    {
+      "name": "TC-ORD-MERGE-UI-001 — one selected and tooltip",
+      "file": "5a87228d-35ae-471d-9943-a830ec383a4a-attachment.png"
+    },
+    {
+      "name": "TC-ORD-MERGE-UI-001 — user help",
+      "file": "78e1b6ba-1b16-4e04-bdb7-4fbc0cd9eb64-attachment.png"
+    },
+    {
+      "name": "TC-ORD-MERGE-UI-001 - final state",
+      "file": "7443a712-de05-4b78-a750-72550b41f9d8-attachment.png"
+    }
+  ]
+}

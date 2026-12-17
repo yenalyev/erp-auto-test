@@ -3,6 +3,7 @@ package com.erp.tests.functional.change_request;
 import com.erp.annotations.TestCaseId;
 import com.erp.api.endpoints.ApiEndpointDefinition;
 import com.erp.enums.UserRole;
+import com.erp.models.access.GrantScopeKind;
 import com.erp.fixtures.EntityChangeRequestFixture;
 import com.erp.models.response.TechnologicalMapResponse;
 import com.erp.tests.functional.BaseFunctionalTest;
@@ -20,16 +21,21 @@ import static org.assertj.core.api.Assertions.assertThat;
 @Feature("REQ-ENTITY-CHANGE — Запити на створення та редагування")
 public class EntityChangeRequestApiTest extends BaseFunctionalTest {
     private EntityChangeRequestFixture data;
+    private EntityChangeRequestFixture foreign;
 
     @BeforeMethod(alwaysRun = true)
-    @Description("Клієнтський payload: resource multipart JSON request; tech map JSON з повним proposed snapshot. Відомі розбіжності коду: CREATE не створює об’єкт до рішення, UPDATE не блокує чинну версію. Assert перевіряє погоджений контракт.")
+    @Description("Клієнтський payload: resource multipart JSON request; tech map JSON з повним proposed snapshot. Контракт від 07.12.2026: CREATE створює об’єкт після погодження; UPDATE зберігає доступність чинної версії до рішення.")
     public void arrange(Method method) {
+        foreign = null;
         data = new EntityChangeRequestFixture(testContext, apiExecutor, method.getName().startsWith("resource"));
         data.prepare();
     }
 
     @AfterMethod(alwaysRun = true)
-    public void cleanup() { if (data != null) data.cleanup(); }
+    public void cleanup() {
+        try { if (data != null) data.cleanup(); }
+        finally { if (foreign != null) foreign.cleanup(); }
+    }
 
     @Test @TestCaseId("TC-ECR-RES-001") public void resourcePendingCreate() { pendingCreate(); }
     @Test @TestCaseId("TC-ECR-TM-001") public void techMapPendingCreate() { pendingCreate(); }
@@ -49,34 +55,50 @@ public class EntityChangeRequestApiTest extends BaseFunctionalTest {
     @Test @TestCaseId("TC-ECR-TM-008") public void techMapConcurrentDecision() throws Exception { concurrentDecision(); }
     @Test @TestCaseId("TC-ECR-RES-009") public void resourceAnonymousAccess() { anonymousAccess(); }
     @Test @TestCaseId("TC-ECR-TM-009") public void techMapAnonymousAccess() { anonymousAccess(); }
+    @Test(dataProvider = "readerScopes", groups = "entity-change-reader") @TestCaseId("TC-ECR-RES-010")
+    public void resourceScopedReaderCannotDecide(GrantScopeKind scope) { scopedReaderCannotDecide(scope); }
+    @Test(dataProvider = "readerScopes", groups = "entity-change-reader") @TestCaseId("TC-ECR-TM-010")
+    public void techMapScopedReaderCannotDecide(GrantScopeKind scope) { scopedReaderCannotDecide(scope); }
 
-    @Step("Новий об’єкт існує в системі та не вибирається до рішення")
+    @DataProvider
+    public Object[][] readerScopes() {
+        return new Object[][]{{GrantScopeKind.LOCATION}, {GrantScopeKind.SUBTREE}};
+    }
+
+    @Step("До погодження існує лише CREATE-запит із proposal, каталог незмінний")
     private void pendingCreate() {
         long id = data.create(false);
         Response request = data.read(id);
         assertThat(request.jsonPath().getString("status")).isEqualTo("NEW");
+        assertThat(request.jsonPath().getString("type")).isEqualTo("CREATE");
         assertThat(request.jsonPath().getString("reason")).isEqualTo(data.marker + " reason");
+        assertThat(request.jsonPath().getString("proposed.name")).startsWith(data.marker + "-proposed");
+        data.assertSourceFieldsUnchanged();
         data.assertSiblingUnchanged();
         List<Long> catalogIds = proposedCatalogIds(request);
-        assertThat(catalogIds).as("AC-01: новий об’єкт знайдено повторним GET каталогу, а не лише у proposal").hasSize(1);
+        assertThat(catalogIds).as("AC-01: каталожний об’єкт створюється тільки після погодження").isEmpty();
         Number entityId = request.jsonPath().get(data.entityIdField());
-        assertThat(entityId).as("AC-01: новий об’єкт уже існує до рішення; proposal не замінює об’єкт").isNotNull();
-        EntityChangeRequestFixture.success(data.rawEntity(entityId.longValue()));
-        assertThat(data.selectableIds()).doesNotContain(entityId.longValue());
+        assertThat(entityId).as("AC-01: до погодження CREATE не має каталожного ID").isNull();
     }
 
-    @Step("Відмова видаляє новий об’єкт, а контрольний каталог незмінний")
+    @Step("Відмова завершує CREATE-запит без створення об’єкта; контрольний каталог незмінний")
     private void rejectCreate() {
         long id = data.create(false);
         Response before = data.read(id);
-        List<Long> pendingIds = proposedCatalogIds(before);
+        assertThat(before.jsonPath().getString("status")).isEqualTo("NEW");
+        Number beforeEntityId = before.jsonPath().get(data.entityIdField());
+        assertThat(beforeEntityId).isNull();
+        assertThat(proposedCatalogIds(before)).as("AC-01: до відмови об’єкт не створений").isEmpty();
         EntityChangeRequestFixture.success(data.decide(id, false, data.marker + " rejected"));
         Response after = data.read(id);
         assertThat(after.jsonPath().getString("status")).isEqualTo("REJECTED");
         assertThat(after.jsonPath().getString("decisionComment")).isEqualTo(data.marker + " rejected");
+        Number afterEntityId = after.jsonPath().get(data.entityIdField());
+        assertThat(afterEntityId).isNull();
+        assertThat(after.jsonPath().getMap("proposed")).isEqualTo(before.jsonPath().getMap("proposed"));
+        assertThat(proposedCatalogIds(after)).as("AC-01: відмова не створює каталожний об’єкт").isEmpty();
+        data.assertSourceFieldsUnchanged();
         data.assertSiblingUnchanged();
-        assertThat(pendingIds).as("AC-01: перед відмовою був саме новий об’єкт у каталозі").hasSize(1);
-        assertThat(data.rawEntity(pendingIds.getFirst()).statusCode()).isEqualTo(404);
     }
 
     @Step("Погодження створення з повторним GET та захистом від повторного застосування")
@@ -96,20 +118,21 @@ public class EntityChangeRequestApiTest extends BaseFunctionalTest {
         data.assertSiblingUnchanged();
     }
 
-    @Step("Редагування зберігає snapshot і блокує чинну версію до рішення")
+    @Step("Редагування зберігає snapshot і доступність чинної версії до рішення")
     private void pendingUpdate() {
         long id = data.create(true);
         Response request = data.read(id);
+        assertThat(request.jsonPath().getString("status")).isEqualTo("NEW");
         assertThat(request.jsonPath().getString("base.name")).isEqualTo(data.sourceName());
         assertThat(request.jsonPath().getString("proposed.name")).startsWith(data.marker + "-proposed");
         assertThat(request.jsonPath().getList(data.resource ? "changedFields" : "changedSections", String.class)).contains("name");
         assertThat(request.jsonPath().getString("authorName")).isNotBlank();
         data.assertSourceFieldsUnchanged();
         data.assertSiblingUnchanged();
-        assertThat(data.selectableIds()).as("AC-02: чинна версія також недоступна до рішення").doesNotContain(data.sourceId());
+        assertThat(data.selectableIds()).as("AC-02: чинна версія залишається доступною до рішення").contains(data.sourceId());
     }
 
-    @Step("Відмова з причиною відновлює попередню доступність і дані")
+    @Step("Відмова з причиною залишає чинні дані та доступність без змін")
     private void rejectUpdate() {
         long id = data.create(true);
         EntityChangeRequestFixture.success(data.decide(id, false, "Причина відмови " + data.marker));
@@ -152,9 +175,10 @@ public class EntityChangeRequestApiTest extends BaseFunctionalTest {
             data.assertSourceFieldsUnchanged();
         }
         long id = data.create(true);
-        for (String comment : List.of("", "   ")) {
+        Map<String, Object> snapshot = data.read(id).jsonPath().getMap("");
+        for (String comment : new String[]{null, "", "   "}) {
             assertThat(data.decide(id, false, comment).statusCode()).isEqualTo(400);
-            assertThat(data.read(id).jsonPath().getString("status")).isEqualTo("NEW");
+            assertThat(data.read(id).jsonPath().getMap("")).isEqualTo(snapshot);
         }
         data.assertSourceFieldsUnchanged();
         data.assertSiblingUnchanged();
@@ -194,6 +218,51 @@ public class EntityChangeRequestApiTest extends BaseFunctionalTest {
         assertThat(data.read(id).asString()).isEqualTo(before.asString());
         data.assertSourceFieldsUnchanged();
         data.assertSiblingUnchanged();
+    }
+
+    @Step("Читач бачить власний запит, але не чужий; жодне рішення не змінює дані")
+    private void scopedReaderCannotDecide(GrantScopeKind scope) {
+        long ownId = data.create(true);
+        foreign = new EntityChangeRequestFixture(testContext, apiExecutor, data.resource);
+        foreign.prepare();
+        long foreignId = foreign.create(true);
+        Map<String, Object> ownBefore = data.read(ownId).jsonPath().getMap("");
+        Map<String, Object> foreignBefore = foreign.read(foreignId).jsonPath().getMap("");
+        UserRole reader = data.bindReader(getPlaywrightSessionProvider(), scope);
+        Response own = apiExecutor.execute(data.endpoint("GET"), reader, null, ownId);
+        assertThat(own.statusCode()).isEqualTo(200);
+        Map<String, Object> expectedReaderView = new LinkedHashMap<>(ownBefore);
+        if (!data.resource) {
+            // This response field describes the current actor, not persisted request data.
+            assertThat(ownBefore.get("canDecide")).isEqualTo(true);
+            expectedReaderView.put("canDecide", false);
+        }
+        assertThat(own.jsonPath().getMap("")).isEqualTo(expectedReaderView);
+        Response ownList = apiExecutor.executeWithQueryParams(data.endpoint("LIST"), reader,
+                Map.of("storageIds", data.location.getId(), "size", 100));
+        assertThat(ownList.statusCode()).isEqualTo(200);
+        assertThat(ownList.jsonPath().getList("content.id", Long.class)).contains(ownId).doesNotContain(foreignId);
+        assertThat(apiExecutor.execute(data.endpoint("GET"), reader, null, foreignId).statusCode()).isEqualTo(403);
+        assertThat(apiExecutor.executeWithQueryParams(data.endpoint("LIST"), reader,
+                Map.of("storageIds", foreign.location.getId(), "size", 100)).statusCode()).isEqualTo(403);
+        assertThat(apiExecutor.executeWithQueryParams(data.endpoint("LIST"), reader,
+                Map.of("storageIds", List.of(data.location.getId(), foreign.location.getId()), "size", 100))
+                .statusCode()).isEqualTo(403);
+        for (long id : new long[]{ownId, foreignId}) {
+            for (String operation : List.of("APPLY", "REJECT")) {
+                Map<String, Object> body = new LinkedHashMap<>();
+                body.put("comment", "forbidden " + scope);
+                if (data.resource && operation.equals("APPLY")) body.put("applyImage", false);
+                assertThat(apiExecutor.execute(data.endpoint(operation), reader, body, id).statusCode())
+                        .as("Reader %s %s request %s", scope, operation, id).isEqualTo(403);
+            }
+        }
+        assertThat(data.read(ownId).jsonPath().getMap("")).isEqualTo(ownBefore);
+        assertThat(foreign.read(foreignId).jsonPath().getMap("")).isEqualTo(foreignBefore);
+        data.assertSourceFieldsUnchanged();
+        data.assertSiblingUnchanged();
+        foreign.assertSourceFieldsUnchanged();
+        foreign.assertSiblingUnchanged();
     }
 
     @Step("Barrier: два погодження і відмова одного snapshot виконуються конкурентно")

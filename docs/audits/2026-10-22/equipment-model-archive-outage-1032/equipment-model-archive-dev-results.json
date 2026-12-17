@@ -1,0 +1,255 @@
+{
+  "environment": "dev",
+  "runDirectory": "C:\\Users\\gigam\\IdeaProjects\\erp-auto-test\\target\\equipment-model-archive-dev-20261022-verified",
+  "suite": {
+    "started-at": "2026-10-22T10:30:08 EEST",
+    "name": "Equipment Model Archive",
+    "finished-at": "2026-10-22T10:32:03 EEST",
+    "duration-ms": "114663"
+  },
+  "summary": {
+    "PASS": 10,
+    "FAIL": 4
+  },
+  "configurationFailures": [
+    {
+      "method": "cleanupArchive",
+      "status": "FAIL",
+      "error": "Equipment archive cleanup failed; marker=eqarchive-59c7ee34"
+    }
+  ],
+  "buildSuccess": false,
+  "results": [
+    {
+      "testCaseId": "TC-EQA-API-003",
+      "method": "activeRelocationBlocksArchive",
+      "status": "PASS",
+      "durationMs": 8138,
+      "executedAt": "2026-10-22T10:30:31",
+      "parameters": [],
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-EQA-API-001",
+      "method": "archivesRetiredModelAndPreservesHistory",
+      "status": "PASS",
+      "durationMs": 3938,
+      "executedAt": "2026-10-22T10:30:39",
+      "parameters": [],
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-EQA-API-004",
+      "method": "clearingLastBlockerAllowsArchiveAndRepeatIsRejected",
+      "status": "PASS",
+      "durationMs": 5689,
+      "executedAt": "2026-10-22T10:30:43",
+      "parameters": [],
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-EQA-API-005",
+      "method": "filtersStatusWithNameCategoryAndPagination",
+      "status": "PASS",
+      "durationMs": 6491,
+      "executedAt": "2026-10-22T10:30:49",
+      "parameters": [],
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-EQA-API-002",
+      "method": "nonRetiredStockBlocksArchive",
+      "status": "PASS",
+      "durationMs": 3425,
+      "executedAt": "2026-10-22T10:30:55",
+      "parameters": [
+        "\n                AVAILABLE\n              "
+      ],
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-EQA-API-002",
+      "method": "nonRetiredStockBlocksArchive",
+      "status": "PASS",
+      "durationMs": 3803,
+      "executedAt": "2026-10-22T10:30:59",
+      "parameters": [
+        "\n                IN_REPAIR\n              "
+      ],
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-EQA-API-006",
+      "method": "suggestionsExcludeArchivedModels",
+      "status": "PASS",
+      "durationMs": 4262,
+      "executedAt": "2026-10-22T10:31:02",
+      "parameters": [],
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-EQA-UI-006",
+      "method": "autocompleteExcludesArchivedModels",
+      "status": "PASS",
+      "durationMs": 6763,
+      "executedAt": "2026-10-22T10:31:33",
+      "parameters": [],
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-EQA-UI-003",
+      "method": "cancelsArchiveWithoutMutation",
+      "status": "PASS",
+      "durationMs": 4485,
+      "executedAt": "2026-10-22T10:31:40",
+      "parameters": [],
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-EQA-UI-004",
+      "method": "confirmsArchiveAndPersistsIt",
+      "status": "PASS",
+      "durationMs": 7126,
+      "executedAt": "2026-10-22T10:31:45",
+      "parameters": [],
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-EQA-UI-001",
+      "method": "defaultsToActiveModels",
+      "status": "FAIL",
+      "durationMs": 2617,
+      "executedAt": "2026-10-22T10:31:53",
+      "parameters": [],
+      "errorMessage": "\n              Fixture setup critical failure: Change equipment status (status=503, body=no available server, request=Request method: PUT Request URI: https://dev.cukerochka.sbs/server/api/v1/equipment/2291/status Proxy: <none> Request params: <none> Query params: <none> Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=application/json Cookies: <redacted> Multiparts: <none> Body: { \"status\": \"RETIRED\" })\n            "
+    },
+    {
+      "testCaseId": "TC-EQA-UI-007",
+      "method": "revalidatesStockAtConfirmation",
+      "status": "FAIL",
+      "durationMs": 281,
+      "executedAt": "2026-10-22T10:31:56",
+      "parameters": [],
+      "errorMessage": "\n              Fixture setup critical failure: Create equipment group (status=503, body=no available server, request=Request method: POST Request URI: https://dev.cukerochka.sbs/server/api/v1/equipment Proxy: <none> Request params: <none> Query params: <none> Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=multipart/form-data Cookies: <redacted> Multiparts: ------------ Content-Disposition: form-data; name = request; filename = file Content-Type: application/json { \"storageId\": 4840, \"senderStorageId\": 2151, \"invoiceNumber\": \"INV-EQ-GRP-316013\", \"isPaidByCash\": false, \"paidAmount\": null, \"items\": [ { \"name\": \"eqarchive-59c7ee34 race\", \"inventoryNumber\": \"EA-4e44b403-8778-4e3f-80ab-7717ed6363e3\", \"serialNumber\": \"SN-EA-4e44b403-8778-4e3f-80ab-7717ed6363e3\", \"description\": \"erp-auto-test equipment group item\", \"categoryId\": 39, \"storageId\": null, \"senderStorageId\": null, \"invoiceNumber\": null, \"isPaidByCash\": null, \"paidAmount\": null, \"assigneeId\": null, \"parameters\": { } } ] } Body: <none>)\n            "
+    },
+    {
+      "testCaseId": "TC-EQA-UI-005",
+      "method": "stockAndTransitDisableArchive",
+      "status": "FAIL",
+      "durationMs": 289,
+      "executedAt": "2026-10-22T10:31:56",
+      "parameters": [],
+      "errorMessage": "\n              Fixture setup critical failure: Create equipment group (status=503, body=no available server, request=Request method: POST Request URI: https://dev.cukerochka.sbs/server/api/v1/equipment Proxy: <none> Request params: <none> Query params: <none> Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=multipart/form-data Cookies: <redacted> Multiparts: ------------ Content-Disposition: form-data; name = request; filename = file Content-Type: application/json { \"storageId\": 4840, \"senderStorageId\": 2151, \"invoiceNumber\": \"INV-EQ-GRP-316663\", \"isPaidByCash\": false, \"paidAmount\": null, \"items\": [ { \"name\": \"eqarchive-59c7ee34 disabled-stock\", \"inventoryNumber\": \"EA-a2e2ed3b-e3ba-45ec-9b86-9242b0d62676\", \"serialNumber\": \"SN-EA-a2e2ed3b-e3ba-45ec-9b86-9242b0d62676\", \"description\": \"erp-auto-test equipment group item\", \"categoryId\": 39, \"storageId\": null, \"senderStorageId\": null, \"invoiceNumber\": null, \"isPaidByCash\": null, \"paidAmount\": null, \"assigneeId\": null, \"parameters\": { } } ] } Body: <none>)\n            "
+    },
+    {
+      "testCaseId": "TC-EQA-UI-002",
+      "method": "switchesStatusAndCombinesFilters",
+      "status": "FAIL",
+      "durationMs": 278,
+      "executedAt": "2026-10-22T10:31:57",
+      "parameters": [],
+      "errorMessage": "\n              Fixture setup critical failure: Create equipment group (status=503, body=no available server, request=Request method: POST Request URI: https://dev.cukerochka.sbs/server/api/v1/equipment Proxy: <none> Request params: <none> Query params: <none> Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=multipart/form-data Cookies: <redacted> Multiparts: ------------ Content-Disposition: form-data; name = request; filename = file Content-Type: application/json { \"storageId\": 4840, \"senderStorageId\": 2151, \"invoiceNumber\": \"INV-EQ-GRP-317294\", \"isPaidByCash\": false, \"paidAmount\": null, \"items\": [ { \"name\": \"eqarchive-59c7ee34 switch-active\", \"inventoryNumber\": \"EA-cbd9dbb1-99fd-4e39-93a5-7d783631c47f\", \"serialNumber\": \"SN-EA-cbd9dbb1-99fd-4e39-93a5-7d783631c47f\", \"description\": \"erp-auto-test equipment group item\", \"categoryId\": 39, \"storageId\": null, \"senderStorageId\": null, \"invoiceNumber\": null, \"isPaidByCash\": null, \"paidAmount\": null, \"assigneeId\": null, \"parameters\": { } } ] } Body: <none>)\n            "
+    }
+  ],
+  "tcmImport": {
+    "projectId": 1,
+    "environment": "dev",
+    "suite": "equipment-model-archive",
+    "remoteRunId": "equipment-model-archive-dev-20261022-verified",
+    "runName": "Архівація моделі обладнання — dev 22.10.2026",
+    "buildName": "equipment-model-archive-dev-20261022-verified",
+    "results": [
+      {
+        "testCaseId": "TC-EQA-API-003",
+        "status": "PASS",
+        "durationMs": 8138,
+        "executedAt": "2026-10-22T10:30:31",
+        "errorMessage": null
+      },
+      {
+        "testCaseId": "TC-EQA-API-001",
+        "status": "PASS",
+        "durationMs": 3938,
+        "executedAt": "2026-10-22T10:30:39",
+        "errorMessage": null
+      },
+      {
+        "testCaseId": "TC-EQA-API-004",
+        "status": "PASS",
+        "durationMs": 5689,
+        "executedAt": "2026-10-22T10:30:43",
+        "errorMessage": null
+      },
+      {
+        "testCaseId": "TC-EQA-API-005",
+        "status": "PASS",
+        "durationMs": 6491,
+        "executedAt": "2026-10-22T10:30:49",
+        "errorMessage": null
+      },
+      {
+        "testCaseId": "TC-EQA-API-002",
+        "status": "PASS",
+        "durationMs": 7228,
+        "executedAt": "2026-10-22T10:30:55",
+        "errorMessage": null
+      },
+      {
+        "testCaseId": "TC-EQA-API-006",
+        "status": "PASS",
+        "durationMs": 4262,
+        "executedAt": "2026-10-22T10:31:02",
+        "errorMessage": null
+      },
+      {
+        "testCaseId": "TC-EQA-UI-006",
+        "status": "PASS",
+        "durationMs": 6763,
+        "executedAt": "2026-10-22T10:31:33",
+        "errorMessage": null
+      },
+      {
+        "testCaseId": "TC-EQA-UI-003",
+        "status": "PASS",
+        "durationMs": 4485,
+        "executedAt": "2026-10-22T10:31:40",
+        "errorMessage": null
+      },
+      {
+        "testCaseId": "TC-EQA-UI-004",
+        "status": "PASS",
+        "durationMs": 7126,
+        "executedAt": "2026-10-22T10:31:45",
+        "errorMessage": null
+      },
+      {
+        "testCaseId": "TC-EQA-UI-001",
+        "status": "FAIL",
+        "durationMs": 2617,
+        "executedAt": "2026-10-22T10:31:53",
+        "errorMessage": "\n              Fixture setup critical failure: Change equipment status (status=503, body=no available server, request=Request method: PUT Request URI: https://dev.cukerochka.sbs/server/api/v1/equipment/2291/status Proxy: <none> Request params: <none> Query params: <none> Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=application/json Cookies: <redacted> Multiparts: <none> Body: { \"status\": \"RETIRED\" })\n            "
+      },
+      {
+        "testCaseId": "TC-EQA-UI-007",
+        "status": "FAIL",
+        "durationMs": 281,
+        "executedAt": "2026-10-22T10:31:56",
+        "errorMessage": "\n              Fixture setup critical failure: Create equipment group (status=503, body=no available server, request=Request method: POST Request URI: https://dev.cukerochka.sbs/server/api/v1/equipment Proxy: <none> Request params: <none> Query params: <none> Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=multipart/form-data Cookies: <redacted> Multiparts: ------------ Content-Disposition: form-data; name = request; filename = file Content-Type: application/json { \"storageId\": 4840, \"senderStorageId\": 2151, \"invoiceNumber\": \"INV-EQ-GRP-316013\", \"isPaidByCash\": false, \"paidAmount\": null, \"items\": [ { \"name\": \"eqarchive-59c7ee34 race\", \"inventoryNumber\": \"EA-4e44b403-8778-4e3f-80ab-7717ed6363e3\", \"serialNumber\": \"SN-EA-4e44b403-8778-4e3f-80ab-7717ed6363e3\", \"description\": \"erp-auto-test equipment group item\", \"categoryId\": 39, \"storageId\": null, \"senderStorageId\": null, \"invoiceNumber\": null, \"isPaidByCash\": null, \"paidAmount\": null, \"assigneeId\": null, \"parameters\": { } } ] } Body: <none>)\n            "
+      },
+      {
+        "testCaseId": "TC-EQA-UI-005",
+        "status": "FAIL",
+        "durationMs": 289,
+        "executedAt": "2026-10-22T10:31:56",
+        "errorMessage": "\n              Fixture setup critical failure: Create equipment group (status=503, body=no available server, request=Request method: POST Request URI: https://dev.cukerochka.sbs/server/api/v1/equipment Proxy: <none> Request params: <none> Query params: <none> Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=multipart/form-data Cookies: <redacted> Multiparts: ------------ Content-Disposition: form-data; name = request; filename = file Content-Type: application/json { \"storageId\": 4840, \"senderStorageId\": 2151, \"invoiceNumber\": \"INV-EQ-GRP-316663\", \"isPaidByCash\": false, \"paidAmount\": null, \"items\": [ { \"name\": \"eqarchive-59c7ee34 disabled-stock\", \"inventoryNumber\": \"EA-a2e2ed3b-e3ba-45ec-9b86-9242b0d62676\", \"serialNumber\": \"SN-EA-a2e2ed3b-e3ba-45ec-9b86-9242b0d62676\", \"description\": \"erp-auto-test equipment group item\", \"categoryId\": 39, \"storageId\": null, \"senderStorageId\": null, \"invoiceNumber\": null, \"isPaidByCash\": null, \"paidAmount\": null, \"assigneeId\": null, \"parameters\": { } } ] } Body: <none>)\n            "
+      },
+      {
+        "testCaseId": "TC-EQA-UI-002",
+        "status": "FAIL",
+        "durationMs": 278,
+        "executedAt": "2026-10-22T10:31:57",
+        "errorMessage": "\n              Fixture setup critical failure: Create equipment group (status=503, body=no available server, request=Request method: POST Request URI: https://dev.cukerochka.sbs/server/api/v1/equipment Proxy: <none> Request params: <none> Query params: <none> Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=multipart/form-data Cookies: <redacted> Multiparts: ------------ Content-Disposition: form-data; name = request; filename = file Content-Type: application/json { \"storageId\": 4840, \"senderStorageId\": 2151, \"invoiceNumber\": \"INV-EQ-GRP-317294\", \"isPaidByCash\": false, \"paidAmount\": null, \"items\": [ { \"name\": \"eqarchive-59c7ee34 switch-active\", \"inventoryNumber\": \"EA-cbd9dbb1-99fd-4e39-93a5-7d783631c47f\", \"serialNumber\": \"SN-EA-cbd9dbb1-99fd-4e39-93a5-7d783631c47f\", \"description\": \"erp-auto-test equipment group item\", \"categoryId\": 39, \"storageId\": null, \"senderStorageId\": null, \"invoiceNumber\": null, \"isPaidByCash\": null, \"paidAmount\": null, \"assigneeId\": null, \"parameters\": { } } ] } Body: <none>)\n            "
+      }
+    ]
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "runDirectory": "C:\\Users\\gigam\\IdeaProjects\\erp-auto-test\\target\\order-merge-delivery-dev-20261123-02",
+  "counts": {
+    "PASS": 1
+  },
+  "invocations": [
+    {
+      "className": "com.erp.tests.ui.OrderMergeTest",
+      "method": "deliveryStartedCannotMergeThroughApiOrUi",
+      "status": "PASS",
+      "durationMs": 26822,
+      "executedAt": "2026-11-23T16:39:55 EET",
+      "errorMessage": null,
+      "testCaseId": "TC-ORD-MERGE-UI-008"
+    }
+  ],
+  "configurationFailures": [
+    {
+      "className": "com.erp.tests.ui.OrderMergeTest",
+      "method": "cleanupMergeOrders",
+      "status": "FAIL",
+      "durationMs": 4129,
+      "executedAt": "2026-11-23T16:40:22 EET",
+      "errorMessage": "Multiple Failures (2 failures)\n-- failure 1 --\n[{\"errors\":[{\"field\":null,\"messages\":[\"Прийняти посилку може лише активна локація\"]}]}] \nexpected: 200\n but was: 400\nat OrderMergeFixture.ok(OrderMergeFixture.java:241)\n-- failure 2 --\n[{\"errors\":[{\"field\":null,\"messages\":[\"Замовлення в дорозі: його стан змінюється лише через посилку\"]}]}] \nexpected: 200\n but was: 400\nat OrderMergeFixture.ok(OrderMergeFixture.java:241)"
+    },
+    {
+      "className": "com.erp.tests.ui.OrderMergeTest",
+      "method": "cleanupMergeContext",
+      "status": "FAIL",
+      "durationMs": 23078,
+      "executedAt": "2026-11-23T16:40:26 EET",
+      "errorMessage": "Multiple Failures (2 failures)\n-- failure 1 --\nMultiple Failures (2 failures)\n-- failure 1 --\n[{\"errors\":[{\"field\":null,\"messages\":[\"Прийняти посилку може лише активна локація\"]}]}] \nexpected: 200\n but was: 400\nat OrderMergeFixture.ok(OrderMergeFixture.java:241)\n-- failure 2 --\n[{\"errors\":[{\"field\":null,\"messages\":[\"Замовлення в дорозі: його стан змінюється лише через посилку\"]}]}] \nexpected: 200\n but was: 400\nat OrderMergeFixture.ok(OrderMergeFixture.java:241)\n-- failure 2 --\nExpecting actual:\n  400\nto be between:\n  [200, 299]\nat OrderMergeFixture.lambda$cleanup$14(OrderMergeFixture.java:221)"
+    }
+  ],
+  "cleanup": [
+    {
+      "className": "com.erp.tests.ui.OrderMergeTest",
+      "method": "cleanupMergeOrders",
+      "status": "FAIL",
+      "durationMs": 4129,
+      "executedAt": "2026-11-23T16:40:22 EET",
+      "errorMessage": "Multiple Failures (2 failures)\n-- failure 1 --\n[{\"errors\":[{\"field\":null,\"messages\":[\"Прийняти посилку може лише активна локація\"]}]}] \nexpected: 200\n but was: 400\nat OrderMergeFixture.ok(OrderMergeFixture.java:241)\n-- failure 2 --\n[{\"errors\":[{\"field\":null,\"messages\":[\"Замовлення в дорозі: його стан змінюється лише через посилку\"]}]}] \nexpected: 200\n but was: 400\nat OrderMergeFixture.ok(OrderMergeFixture.java:241)"
+    },
+    {
+      "className": "com.erp.tests.ui.OrderMergeTest",
+      "method": "cleanupMergeContext",
+      "status": "FAIL",
+      "durationMs": 23078,
+      "executedAt": "2026-11-23T16:40:26 EET",
+      "errorMessage": "Multiple Failures (2 failures)\n-- failure 1 --\nMultiple Failures (2 failures)\n-- failure 1 --\n[{\"errors\":[{\"field\":null,\"messages\":[\"Прийняти посилку може лише активна локація\"]}]}] \nexpected: 200\n but was: 400\nat OrderMergeFixture.ok(OrderMergeFixture.java:241)\n-- failure 2 --\n[{\"errors\":[{\"field\":null,\"messages\":[\"Замовлення в дорозі: його стан змінюється лише через посилку\"]}]}] \nexpected: 200\n but was: 400\nat OrderMergeFixture.ok(OrderMergeFixture.java:241)\n-- failure 2 --\nExpecting actual:\n  400\nto be between:\n  [200, 299]\nat OrderMergeFixture.lambda$cleanup$14(OrderMergeFixture.java:221)"
+    }
+  ],
+  "screenshots": [
+    {
+      "name": "TC-ORD-MERGE-UI-008 — delivery started, selection forbidden",
+      "file": "aa7c409f-83da-42d2-944e-b4634a56864b-attachment.png"
+    },
+    {
+      "name": "TC-ORD-MERGE-UI-008 - final state",
+      "file": "40fbd565-2d34-481a-9d93-6f3e511cb53f-attachment.png"
+    }
+  ]
+}

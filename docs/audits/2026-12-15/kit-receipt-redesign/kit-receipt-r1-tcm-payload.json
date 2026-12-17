@@ -1,0 +1,100 @@
+{
+  "projectId": 1,
+  "remoteRunId": "kit-receipt-r1-20261215",
+  "runName": "Отримання комплектів — kit-receipt-r1",
+  "environment": "dev",
+  "suite": "kit-receipt",
+  "results": [
+    {
+      "testCaseId": "TC-KIT-RCV-UI-003",
+      "status": "FAIL",
+      "durationMs": 6708,
+      "executedAt": "2026-12-15T16:36:15",
+      "errorMessage": "TEST ERROR (виправлено): два початкові рядки шаблону / очікувався HTTP 200 замість контрактного 201. [{\"equipments\":[],\"kits\":[{\"category\":null,\"complete\":true,\"currentAssignee\":null,\"debts\":[],\"description\":\"\",\"id\":3771,\"imagePath\":null,\"inventoryNumber\":\"KIT-2026-0026\",\"items\":[{\"name\":\"Антена\",\"itemType\":\"EQUIPMENT\",\"consumable\":false,\"required\":1,\"present\":1,\"missing\":0,\"equipment\":[{\"category\":{\"id\":528,\"name\":\"IP89ee79dcc7ee category\"},\"currentAssignee\":null,\"id\":3768,\"imagePath\":null,\"inventoryNumber\":\"EQ-2026-2153\",\"kind\":\"UNIT\",\"kit\":{\"id\":3771,\"name\":\"IP89ee79dcc7ee template\",\"inventoryNumber\":\"KIT-2026-0026\"},\"kitId\":3771,\"kitItemName\":\"Антена\",\"lastRejection\":null,\"modelId\":1942,\"modelName\":\"IP89ee79dcc7ee Антена\",\"name\":\"IP89ee79dcc7ee Антена\",\"nonSeries\":false,\"parameters\":{},\"provider\":\"VOLUNTEER\",\"responsiblePerson\":null,\"route\":null,\"serialNumber\":null,\"service\":null,\"serviceCategory\":null,\"serviceRequest\":null,\"state\":\"ISSUED\",\"status\":\"AVAILABLE\",\"storage\":{\"id\":16852,\"name\":\"invoice-import-recipient-loc_1797345369698_T1\"}}],\"resources\":[]},{\"name\":\"Кабель\",\"itemType\":\"EQUIPMENT\",\"consumable\":false,\"required\":2,\"present\":2,\"missing\":0,\"equipment\":[{\"category\":{\"id\":528,\"name\":\"IP89ee79dcc7ee category\"},\"currentAssignee\":null,\"id\":3769,\"imagePath\":null,\"inventoryNumber\":\"EQ-2026-2154\",\"kind\":\"UNIT\",\"kit\":{\"id\":3771,\"name\":\"IP89ee79dcc7ee template\",\"inventoryNumber\":\"KIT-2026-0026\"},\"kitId\":3771,\"kitItemName\":\"Кабель\",\"lastRejection\":null,\"modelId\":1943,\"modelName\":\"IP89ee79dcc7ee Кабель\",\"name\":\"IP89ee79dcc7ee Кабель\",\"nonSeries\":false,\"parameters\":{},\"provider\":\"VOLUNTEER\",\"responsiblePerson\":null,\"route\":null,\"serialNumber\":null,\"service\":null,\"serviceCategory\":null,\"serviceRequest\":null,\"state\":\"ISSUED\",\"status\":\"AVAILABLE\",\"storage\":{\"id\":16852,\"name\":\"invoice-import-recipient-loc_1797345369698_T1\"}},{\"category\":{\"id\":528,\"name\":\"IP89ee79dcc7ee category\"},\"currentAssignee\":null,\"id\":3770,\"imagePath\":null,\"inventoryNumber\":\"EQ-2026-2155\",\"kind\":\"UNIT\",\"kit\":{\"id\":3771,\"name\":\"IP89ee79dcc7ee template\",\"inventoryNumber\":\"KIT-2026-0026\"},\"kitId\":3771,\"kitItemName\":\"Кабель\",\"lastRejection\":null,\"modelId\":1943,\"modelName\":\"IP89ee79dcc7ee Кабель\",\"name\":\"IP89ee79dcc7ee Кабель\",\"nonSeries\":false,\"parameters\":{},\"provider\":\"VOLUNTEER\",\"responsiblePerson\":null,\"route\":null,\"serialNumber\":null,\"service\":null,\"serviceCategory\":null,\"serviceRequest\":null,\"state\":\"ISSUED\",\"status\":\"AVAILABLE\",\"storage\":{\"id\":16852,\"name\":\"invoice-import-recipient-loc_1797345369698_T1\"}}],\"resources\":[]}],\"kind\":\"KIT\",\"kit\":null,\"kitId\":null,\"kitItemName\":null,\"lastRejection\":null,\"modelId\":1941,\"modelName\":\"IP89ee79dcc7ee template\",\"name\":\"IP89ee79dcc7ee template\",\"nonSeries\":false,\"outOfSpecificationEquipment\":[],\"outOfSpecificationResources\":[],\"parameters\":{},\"pendingParts\":[],\"provider\":\"VOLUNTEER\",\"responsiblePerson\":null,\"route\":null,\"serialNumber\":\"IP89ee79dcc7ee-KIT-0\",\"service\":null,\"serviceCategory\":null,\"serviceRequest\":null,\"specification\":{\"id\":18,\"version\":1,\"latestVersion\":1,\"name\":\"IP89ee79dcc7ee template\",\"status\":\"ACTIVE\",\"equipmentModelId\":1941,\"equipmentModelName\":\"IP89ee79dcc7ee template\"},\"state\":\"ISSUED\",\"status\":\"AVAILABLE\",\"storage\":{\"id\":16852,\"name\":\"invoice-import-recipient-loc_1797345369698_T1\"}},{\"category\":null,\"complete\":true,\"currentAssignee\":null,\"debts\":[],\"description\":\"\",\"id\":3775,\"imagePath\":null,\"inventoryNumber\":\"KIT-2026-0027\",\"items\":[{\"name\":\"Антена\",\"itemType\":\"EQUIPMENT\",\"consumable\":false,\"required\":"
+    },
+    {
+      "testCaseId": "TC-KIT-RCV-API-003",
+      "status": "FAIL",
+      "durationMs": 2767,
+      "executedAt": "2026-12-15T16:33:07",
+      "errorMessage": "TEST ERROR (виправлено): статистика використання шаблону / історична версія / storageId замість storageIds. \r\nexpected: \r\n  {\"createdAt\"=\"2026-12-15T14:33:07.367590Z\", \"createdBy\"=\"vector\", \"equipmentModelId\"=1931, \"id\"=15, \"items\"=[{\"defaultName\"=\"IPa29233329c63 Антена\", \"itemFilter\"={\"equipmentCategories\"=[525], \"modelIds\"=null, \"type\"=\"EQUIPMENT\"}, \"itemScope\"=\"ASSET\", \"itemType\"=\"EQUIPMENT\", \"name\"=\"Антена\", \"position\"=1, \"quantity\"=1},\r\n      {\"defaultName\"=\"IPa29233329c63 Кабель\", \"itemFilter\"={\"equipmentCategories\"=[525], \"modelIds\"=null, \"type\"=\"EQUIPMENT\"}, \"itemScope\"=\"ASSET\", \"itemType\"=\"EQUIPMENT\", \"name\"=\"Кабель\", \"position\"=2, \"quantity\"=2}], \"latest\"=true, \"name\"=\"IPa29233329c63 template\", \"stats\"={\"assigned\"=0, \"available\"=0, \"complete\"=0, \"incomplete\"=0, \"total\"=0}, \"status\"=\"ACTIVE\", \"version\"=1}\r\n but was: \r\n  {\"createdAt\"=\"2026-12-15T14:33:07.367590Z\", \"createdBy\"=\"vector\", \"equipmentModelId\"=1931, \"id\"=15, \"items\"=[{\"defaultName\"=\"IPa29233329c63 Антена\", \"itemFilter\"={\"equipmentCategories\"=[525], \"modelIds\"=null, \"type\"=\"EQUIPMENT\"}, \"itemScope\"=\"ASSET\", \"itemType\"=\"EQUIPMENT\", \"name\"=\"Антена\", \"position\"=1, \"quantity\"=1},\r\n      {\"defaultName\"=\"IPa29233329c63 Кабель\", \"itemFilter\"={\"equipmentCategories\"=[525], \"modelIds\"=null, \"type\"=\"EQUIPMENT\"}, \"itemScope\"=\"ASSET\", \"itemType\"=\"EQUIPMENT\", \"name\"=\"Кабель\", \"position\"=2, \"quantity\"=2}], \"latest\"=true, \"name\"=\"IPa29233329c63 template\", \"stats\"={\"assigned\"=0, \"available\"=3, \"complete\"=2, \"incomplete\"=1, \"total\"=3}, \"status\"=\"ACTIVE\", \"version\"=1}"
+    },
+    {
+      "testCaseId": "TC-KIT-RCV-UI-005",
+      "status": "PASS",
+      "durationMs": 5932,
+      "executedAt": "2026-12-15T16:36:49",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-KIT-RCV-UI-004",
+      "status": "FAIL",
+      "durationMs": 3530,
+      "executedAt": "2026-12-15T16:35:28",
+      "errorMessage": "TEST ERROR (виправлено): два початкові рядки шаблону / очікувався HTTP 200 замість контрактного 201. Error {\n  message='Error: strict mode violation: locator(\"[data-testid^='equipment-kit-template-row-'][data-testid$='-role']\") resolved to 2 elements:\n    1) <input value=\"\" data-slot=\"input\" aria-label=\"Складова\" list=\"equipment-kit-roles\" data-testid=\"equipment-kit-template-row-8f107f1c-96f8-4704-9f99-2ad3fbc2b9ff-role\" class=\"w-full min-w-0 h-8 px-2.5 py-1 outline-none rounded-[4px] border border-input bg-transparent text-base md:text-sm transition-colors focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 aria-invalid:ring-[3px] aria-invalid:border-destructive dark:bg-input/30 dark:aria-invalid:ring-destructive/40 dar…/> aka getByTestId(\"equipment-kit-template-row-8f107f1c-96f8-4704-9f99-2ad3fbc2b9ff-role\")\n    2) <input value=\"\" data-slot=\"input\" aria-label=\"Складова\" list=\"equipment-kit-roles\" data-testid=\"equipment-kit-template-row-f42e35e3-93ca-4c2a-977e-9ad483b64103-role\" class=\"w-full min-w-0 h-8 px-2.5 py-1 outline-none rounded-[4px] border border-input bg-transparent text-base md:text-sm transition-colors focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 aria-invalid:ring-[3px] aria-invalid:border-destructive dark:bg-input/30 dark:aria-invalid:ring-destructive/40 dar…/> aka getByTestId(\"equipment-kit-template-row-f42e35e3-93ca-4c2a-977e-9ad483b64103-role\")\n\n  name='Error\n  stack='Error: Error: strict mode violation: locator(\"[data-testid^='equipment-kit-template-row-'][data-testid$='-role']\") resolved to 2 elements:\n    1) <input value=\"\" data-slot=\"input\" aria-label=\"Складова\" list=\"equipment-kit-roles\" data-testid=\"equipment-kit-template-row-8f107f1c-96f8-4704-9f99-2ad3fbc2b9ff-role\" class=\"w-full min-w-0 h-8 px-2.5 py-1 outline-none rounded-[4px] border border-input bg-transparent text-base md:text-sm transition-colors focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 aria-invalid:ring-[3px] aria-invalid:border-destructive dark:bg-input/30 dark:aria-invalid:ring-destructive/40 dar…/> aka getByTestId(\"equipment-kit-template-row-8f107f1c-96f8-4704-9f99-2ad3fbc2b9ff-role\")\n    2) <input value=\"\" data-slot=\"input\" aria-label=\"Складова\" list=\"equipment-kit-roles\" data-testid=\"equipment-kit-template-row-f42e35e3-93ca-4c2a-977e-9ad483b64103-role\" class=\"w-full min-w-0 h-8 px-2.5 py-1 outline-none rounded-[4px] border border-input bg-transparent text-base md:text-sm transition-colors focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 aria-invalid:ring-[3px] aria-invalid:border-destructive dark:bg-input/30 dark:aria-invalid:ring-destructive/40 dar…/> aka getByTestId(\"equipment-kit-template-row-f42e35e3-93ca-4c2a-977e-9ad483b64103-role\")\n\n    at CRExecutionContext.evaluateWithArguments (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-4563822967201130182\\package\\lib\\server\\chromium\\crExecutionContext.js:79:33)\n    at async LongStandingScope._race (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-4563822967201130182\\package\\lib\\utils\\manualPromise.js:96:14)\n    at async evaluateExpression (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-4563822967201130182\\package\\lib\\server\\javascript.js:229:12)\n    at async C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-4563822967201130182\\package\\lib\\server\\frames.js:964:22\n    at async Frame.retryWithProgressAndTimeouts (C:\\Users\\gigam\\AppData\\Local\\T"
+    },
+    {
+      "testCaseId": "TC-KIT-RCV-API-007",
+      "status": "FAIL",
+      "durationMs": 11010,
+      "executedAt": "2026-12-15T16:33:41",
+      "errorMessage": "TEST ERROR (виправлено): статистика використання шаблону / історична версія / storageId замість storageIds. \r\nExpecting empty but was: [{\"category\"={\"id\"=2, \"name\"=\"Основні засоби\"}, \"currentAssignee\"=null, \"id\"=55, \"imagePath\"=null, \"inventoryNumber\"=\"00001\", \"kind\"=\"UNIT\", \"kit\"=null, \"kitId\"=null, \"kitItemName\"=null, \"lastRejection\"=null, \"modelId\"=2, \"modelName\"=\"Ноутбук\", \"name\"=\"Ноутбук\", \"nonSeries\"=false, \"parameters\"={\"Модель\"=\"Lenovo LTB 304\"}, \"provider\"=null, \"responsiblePerson\"=null, \"route\"=null, \"serialNumber\"=\"PW0L0R1S\", \"service\"=null, \"serviceCategory\"=null, \"serviceRequest\"=null, \"state\"=\"ISSUED\", \"status\"=\"AVAILABLE\", \"storage\"={\"id\"=163, \"name\"=\"ПМ Морія\"}},\r\n    {\"category\"={\"id\"=2, \"name\"=\"Основні засоби\"}, \"currentAssignee\"=null, \"id\"=58, \"imagePath\"=null, \"inventoryNumber\"=\"00002\", \"kind\"=\"UNIT\", \"kit\"=null, \"kitId\"=null, \"kitItemName\"=null, \"lastRejection\"=null, \"modelId\"=42, \"modelName\"=\"Монітор\", \"name\"=\"Монітор\", \"nonSeries\"=false, \"parameters\"={\"Модель\"=\"Samsung 32“\"}, \"provider\"=null, \"responsiblePerson\"=null, \"route\"=null, \"serialNumber\"=\"LS32DM702UIXUA\", \"service\"=null, \"serviceCategory\"=null, \"serviceRequest\"=null, \"state\"=\"ISSUED\", \"status\"=\"AVAILABLE\", \"storage\"={\"id\"=163, \"name\"=\"ПМ Морія\"}},\r\n    {\"category\"={\"id\"=2, \"name\"=\"Основні засоби\"}, \"currentAssignee\"=null, \"id\"=60, \"imagePath\"=null, \"inventoryNumber\"=\"00003\", \"kind\"=\"UNIT\", \"kit\"=null, \"kitId\"=null, \"kitItemName\"=null, \"lastRejection\"=null, \"modelId\"=44, \"modelName\"=\"Багатофункціональний пристрій CANON\", \"name\"=\"Багатофункціональний пристрій CANON\", \"nonSeries\"=false, \"parameters\"={\"Модель\"=\"i-SENSYS MF3010\"}, \"provider\"=null, \"responsiblePerson\"=null, \"route\"=null, \"serialNumber\"=\"FC0-8567\", \"service\"=null, \"serviceCategory\"=null, \"serviceRequest\"=null, \"state\"=\"ISSUED\", \"status\"=\"AVAILABLE\", \"storage\"={\"id\"=163, \"name\"=\"ПМ Морія\"}},\r\n    {\"category\"={\"id\"=2, \"name\"=\"Основні засоби\"}, \"currentAssignee\"=null, \"id\"=63, \"imagePath\"=null, \"inventoryNumber\"=\"00004\", \"kind\"=\"UNIT\", \"kit\"=null, \"kitId\"=null, \"kitItemName\"=null, \"lastRejection\"=null, \"modelId\"=42, \"modelName\"=\"Монітор\", \"name\"=\"Монітор\", \"nonSeries\"=false, \"parameters\"={\"Модель\"=\"Samsung 27“\"}, \"provider\"=null, \"responsiblePerson\"=null, \"route\"=null, \"serialNumber\"=\"CXVJH4ZRB01734Z\", \"service\"=null, \"serviceCategory\"=null, \"serviceRequest\"=null, \"state\"=\"ISSUED\", \"status\"=\"AVAILABLE\", \"storage\"={\"id\"=163, \"name\"=\"ПМ Морія\"}},\r\n    {\"category\"={\"id\"=2, \"name\"=\"Основні засоби\"}, \"currentAssignee\"=null, \"id\"=66, \"imagePath\"=null, \"inventoryNumber\"=\"00005\", \"kind\"=\"UNIT\", \"kit\"=null, \"kitId\"=null, \"kitItemName\"=null, \"lastRejection\"=null, \"modelId\"=42, \"modelName\"=\"Монітор\", \"name\"=\"Монітор\", \"nonSeries\"=false, \"parameters\"={\"Модель\"=\"2EGaming Monitor G 3424 B 344\"}, \"provider\"=null, \"responsiblePerson\"=null, \"route\"=null, \"serialNumber\"=\"ERC2EG34202412030010385\", \"service\"=null, \"serviceCategory\"=null, \"serviceRequest\"=null, \"state\"=\"ISSUED\", \"status\"=\"AVAILABLE\", \"storage\"={\"id\"=163, \"name\"=\"ПМ Морія\"}},\r\n    {\"category\"={\"id\"=2, \"name\"=\"Основні засоби\"}, \"currentAssignee\"=null, \"id\"=69, \"imagePath\"=null, \"inventoryNumber\"=\"00006\", \"kind\"=\"UNIT\", \"kit\"=null, \"kitId\"=null, \"kitItemName\"=null, \"lastRejection\"=null, \"modelId\"=2, \"modelName\"=\"Ноутбук\", \"name\"=\"Ноутбук\", \"nonSeries\"=false, \"parameters\"={\"Модель\"=\"Asus TUF GAMING A15\"}, \"provider\"=null, \"responsiblePerson\"=null, \"route\"=null, \"serialNumber\"=\"S1NRCX01759401B\", \"service\"=null, \"serviceCategory\"=null, \"serviceRequest\"=null,"
+    },
+    {
+      "testCaseId": "TC-KIT-RCV-API-006",
+      "status": "SKIPPED",
+      "durationMs": 1,
+      "executedAt": "2026-12-15T16:34:56",
+      "errorMessage": "\r\nExpecting actual:\r\n  400\r\nto be between:\r\n  [200, 299]\r\n"
+    },
+    {
+      "testCaseId": "TC-KIT-RCV-API-005",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "executedAt": "2026-12-15T16:34:44",
+      "errorMessage": "\r\nExpecting actual:\r\n  400\r\nto be between:\r\n  [200, 299]\r\n"
+    },
+    {
+      "testCaseId": "TC-KIT-RCV-API-002",
+      "status": "SKIPPED",
+      "durationMs": 1,
+      "executedAt": "2026-12-15T16:35:09",
+      "errorMessage": "\r\nExpecting actual:\r\n  400\r\nto be between:\r\n  [200, 299]\r\n"
+    },
+    {
+      "testCaseId": "TC-KIT-RCV-API-004",
+      "status": "FAIL",
+      "durationMs": 3393,
+      "executedAt": "2026-12-15T16:32:41",
+      "errorMessage": "TEST ERROR (виправлено): статистика використання шаблону / історична версія / storageId замість storageIds. \r\nexpected: \"ARCHIVED\"\r\n but was: \"ACTIVE\""
+    },
+    {
+      "testCaseId": "TC-KIT-RCV-API-008",
+      "status": "FAIL",
+      "durationMs": 12399,
+      "executedAt": "2026-12-15T16:31:54",
+      "errorMessage": "\r\nExpecting all elements of:\r\n  [500]\r\nto match given predicate but this element did not:\r\n  500"
+    },
+    {
+      "testCaseId": "TC-KIT-RCV-UI-001",
+      "status": "PASS",
+      "durationMs": 8083,
+      "executedAt": "2026-12-15T16:37:10",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-KIT-RCV-API-001",
+      "status": "PASS",
+      "durationMs": 8814,
+      "executedAt": "2026-12-15T16:34:08",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-KIT-RCV-UI-002",
+      "status": "FAIL",
+      "durationMs": 10803,
+      "executedAt": "2026-12-15T16:35:50",
+      "errorMessage": "Locator expected to be visible\nCall log:\n  - Locator.expect with timeout 5000ms\n  - waiting for getByRole(AriaRole.CHECKBOX, new Page.GetByRoleOptions().setName(\"Зберегти як шаблон\"))"
+    }
+  ]
+}

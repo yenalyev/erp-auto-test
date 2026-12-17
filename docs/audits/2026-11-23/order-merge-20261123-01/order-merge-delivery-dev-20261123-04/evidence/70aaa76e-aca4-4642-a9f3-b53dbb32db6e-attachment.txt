@@ -1,0 +1,16 @@
+HTTP/1.1 200 OK
+Cache-Control=no-cache, no-store, max-age=0, must-revalidate
+Content-Length=459
+Content-Type=application/json
+Date=Mon, 23 Nov 2026 14:51:19 GMT
+Expires=0
+Pragma=no-cache
+Strict-Transport-Security=max-age=31536000 ; includeSubDomains
+Vary=Origin
+Vary=Access-Control-Request-Method
+Vary=Access-Control-Request-Headers
+X-Content-Type-Options=nosniff
+X-Frame-Options=DENY
+X-Xss-Protection=0
+
+{"id":7257,"name":"order-merge-32a18311-d505-4c52-b092-6a3d799ef761-ready-parent--loc_1795445479805_T1","alias":null,"items":[],"parent":{"id":147,"name":"ПМ Консерва ХХХ"},"kind":"LOCATION","features":["RELOCATIONS","EQUIPMENT"],"milUnitType":null,"milUnitNumber":null,"relation":"INTERNAL","active":true,"identifierNumber":null,"accessMode":"FULL_ACCESS","nameForInvoices":null,"updatedAt":"2026-11-23T14:51:19.792910700Z","updatedBy":"vector"}

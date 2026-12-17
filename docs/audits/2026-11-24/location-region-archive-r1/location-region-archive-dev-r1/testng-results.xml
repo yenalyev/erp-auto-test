@@ -1,0 +1,926 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testng-results ignored="0" total="23" passed="18" failed="5" skipped="0">
+  <reporter-output>
+  </reporter-output>
+  <suite started-at="2026-11-24T16:14:26 EET" name="Location Region Archive Test Suite" finished-at="2026-11-24T16:20:34 EET" duration-ms="368544">
+    <groups>
+    </groups>
+    <test started-at="2026-11-24T16:14:26 EET" name="Location region archive and adjacent lifecycle regression" finished-at="2026-11-24T16:20:34 EET" duration-ms="368544">
+      <class name="com.erp.tests.functional.storage.StorageDeactivationTest">
+        <test-method is-config="true" signature="setupFunctionalContext()[pri:0, instance:com.erp.tests.functional.storage.StorageDeactivationTest@5df7e31b]" started-at="2026-11-24T16:20:26 EET" name="setupFunctionalContext" finished-at="2026-11-24T16:20:26 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- setupFunctionalContext -->
+        <test-method is-config="true" signature="setupStorageApiBase()[pri:0, instance:com.erp.tests.functional.storage.StorageDeactivationTest@5df7e31b]" started-at="2026-11-24T16:20:26 EET" name="setupStorageApiBase" finished-at="2026-11-24T16:20:26 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- setupStorageApiBase -->
+        <test-method is-config="true" signature="baseTestClassSetup()[pri:0, instance:com.erp.tests.functional.storage.StorageDeactivationTest@5df7e31b]" started-at="2026-11-24T16:20:26 EET" name="baseTestClassSetup" finished-at="2026-11-24T16:20:26 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- baseTestClassSetup -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.storage.StorageDeactivationTest@5df7e31b]" started-at="2026-11-24T16:20:26 EET" name="testSetup" finished-at="2026-11-24T16:20:26 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="testDeactivateStorageHidesFromActiveNames()[pri:10, instance:com.erp.tests.functional.storage.StorageDeactivationTest@5df7e31b]" started-at="2026-11-24T16:20:26 EET" name="testDeactivateStorageHidesFromActiveNames" finished-at="2026-11-24T16:20:29 EET" duration-ms="3525" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testDeactivateStorageHidesFromActiveNames -->
+        <test-method is-config="true" signature="cleanupCreatedStoragesAfterTest()[pri:0, instance:com.erp.tests.functional.storage.StorageDeactivationTest@5df7e31b]" started-at="2026-11-24T16:20:29 EET" name="cleanupCreatedStoragesAfterTest" finished-at="2026-11-24T16:20:29 EET" duration-ms="3" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupCreatedStoragesAfterTest -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.storage.StorageDeactivationTest@5df7e31b]" started-at="2026-11-24T16:20:29 EET" name="testTeardown" finished-at="2026-11-24T16:20:29 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.storage.StorageDeactivationTest@5df7e31b]" started-at="2026-11-24T16:20:29 EET" name="testSetup" finished-at="2026-11-24T16:20:29 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="testUnarchiveStorageRestoresActiveNames()[pri:20, instance:com.erp.tests.functional.storage.StorageDeactivationTest@5df7e31b]" started-at="2026-11-24T16:20:29 EET" name="testUnarchiveStorageRestoresActiveNames" finished-at="2026-11-24T16:20:31 EET" duration-ms="1943" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testUnarchiveStorageRestoresActiveNames -->
+        <test-method is-config="true" signature="cleanupCreatedStoragesAfterTest()[pri:0, instance:com.erp.tests.functional.storage.StorageDeactivationTest@5df7e31b]" started-at="2026-11-24T16:20:31 EET" name="cleanupCreatedStoragesAfterTest" finished-at="2026-11-24T16:20:32 EET" duration-ms="717" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupCreatedStoragesAfterTest -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.storage.StorageDeactivationTest@5df7e31b]" started-at="2026-11-24T16:20:32 EET" name="testTeardown" finished-at="2026-11-24T16:20:32 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.storage.StorageDeactivationTest@5df7e31b]" started-at="2026-11-24T16:20:32 EET" name="testSetup" finished-at="2026-11-24T16:20:32 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="testDeactivatedNameCanBeReusedForNewStorage()[pri:30, instance:com.erp.tests.functional.storage.StorageDeactivationTest@5df7e31b]" started-at="2026-11-24T16:20:32 EET" name="testDeactivatedNameCanBeReusedForNewStorage" finished-at="2026-11-24T16:20:34 EET" duration-ms="1746" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testDeactivatedNameCanBeReusedForNewStorage -->
+        <test-method is-config="true" signature="cleanupCreatedStoragesAfterTest()[pri:0, instance:com.erp.tests.functional.storage.StorageDeactivationTest@5df7e31b]" started-at="2026-11-24T16:20:34 EET" name="cleanupCreatedStoragesAfterTest" finished-at="2026-11-24T16:20:34 EET" duration-ms="629" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupCreatedStoragesAfterTest -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.storage.StorageDeactivationTest@5df7e31b]" started-at="2026-11-24T16:20:34 EET" name="testTeardown" finished-at="2026-11-24T16:20:34 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="cleanupCreatedStoragesAfterClass()[pri:0, instance:com.erp.tests.functional.storage.StorageDeactivationTest@5df7e31b]" started-at="2026-11-24T16:20:34 EET" name="cleanupCreatedStoragesAfterClass" finished-at="2026-11-24T16:20:34 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupCreatedStoragesAfterClass -->
+        <test-method is-config="true" signature="classTeardown()[pri:0, instance:com.erp.tests.functional.storage.StorageDeactivationTest@5df7e31b]" started-at="2026-11-24T16:20:34 EET" name="classTeardown" finished-at="2026-11-24T16:20:34 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- classTeardown -->
+      </class> <!-- com.erp.tests.functional.storage.StorageDeactivationTest -->
+      <class name="com.erp.tests.functional.storage.StorageRegionArchiveTest">
+        <test-method is-config="true" signature="globalSetup()[pri:0, instance:com.erp.tests.functional.storage.StorageRegionArchiveTest@2d7637e6]" started-at="2026-11-24T16:14:01 EET" name="globalSetup" finished-at="2026-11-24T16:14:26 EET" duration-ms="24333" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- globalSetup -->
+        <test-method is-config="true" signature="baseTestClassSetup()[pri:0, instance:com.erp.tests.functional.storage.StorageRegionArchiveTest@2d7637e6]" started-at="2026-11-24T16:14:26 EET" name="baseTestClassSetup" finished-at="2026-11-24T16:14:26 EET" duration-ms="14" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- baseTestClassSetup -->
+        <test-method is-config="true" signature="setupFunctionalContext()[pri:0, instance:com.erp.tests.functional.storage.StorageRegionArchiveTest@2d7637e6]" started-at="2026-11-24T16:14:26 EET" name="setupFunctionalContext" finished-at="2026-11-24T16:14:26 EET" duration-ms="3" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- setupFunctionalContext -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.storage.StorageRegionArchiveTest@2d7637e6]" started-at="2026-11-24T16:14:26 EET" name="testSetup" finished-at="2026-11-24T16:14:26 EET" duration-ms="3" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method is-config="true" signature="arrangeFixtures()[pri:0, instance:com.erp.tests.functional.storage.StorageRegionArchiveTest@2d7637e6]" started-at="2026-11-24T16:14:26 EET" name="arrangeFixtures" finished-at="2026-11-24T16:14:27 EET" duration-ms="200" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- arrangeFixtures -->
+        <test-method signature="activeChildBlocksArchiveWithoutChangingRegions()[pri:0, instance:com.erp.tests.functional.storage.StorageRegionArchiveTest@2d7637e6]" started-at="2026-11-24T16:14:27 EET" name="activeChildBlocksArchiveWithoutChangingRegions" finished-at="2026-11-24T16:15:00 EET" duration-ms="33068" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- activeChildBlocksArchiveWithoutChangingRegions -->
+        <test-method is-config="true" signature="cleanupRegionArchive()[pri:0, instance:com.erp.tests.functional.storage.StorageRegionArchiveTest@2d7637e6]" started-at="2026-11-24T16:15:00 EET" name="cleanupRegionArchive" finished-at="2026-11-24T16:15:08 EET" duration-ms="7985" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupRegionArchive -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.storage.StorageRegionArchiveTest@2d7637e6]" started-at="2026-11-24T16:15:08 EET" name="testTeardown" finished-at="2026-11-24T16:15:08 EET" duration-ms="5" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.storage.StorageRegionArchiveTest@2d7637e6]" started-at="2026-11-24T16:15:08 EET" name="testSetup" finished-at="2026-11-24T16:15:08 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method is-config="true" signature="arrangeFixtures()[pri:0, instance:com.erp.tests.functional.storage.StorageRegionArchiveTest@2d7637e6]" started-at="2026-11-24T16:15:08 EET" name="arrangeFixtures" finished-at="2026-11-24T16:15:08 EET" duration-ms="4" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- arrangeFixtures -->
+        <test-method signature="allRolesAreDeduplicatedAndPaginated()[pri:0, instance:com.erp.tests.functional.storage.StorageRegionArchiveTest@2d7637e6]" started-at="2026-11-24T16:15:08 EET" name="allRolesAreDeduplicatedAndPaginated" finished-at="2026-11-24T16:15:16 EET" duration-ms="8081" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- allRolesAreDeduplicatedAndPaginated -->
+        <test-method is-config="true" signature="cleanupRegionArchive()[pri:0, instance:com.erp.tests.functional.storage.StorageRegionArchiveTest@2d7637e6]" started-at="2026-11-24T16:15:16 EET" name="cleanupRegionArchive" finished-at="2026-11-24T16:15:22 EET" duration-ms="5847" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupRegionArchive -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.storage.StorageRegionArchiveTest@2d7637e6]" started-at="2026-11-24T16:15:22 EET" name="testTeardown" finished-at="2026-11-24T16:15:22 EET" duration-ms="3" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.storage.StorageRegionArchiveTest@2d7637e6]" started-at="2026-11-24T16:15:22 EET" name="testSetup" finished-at="2026-11-24T16:15:22 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method is-config="true" signature="arrangeFixtures()[pri:0, instance:com.erp.tests.functional.storage.StorageRegionArchiveTest@2d7637e6]" started-at="2026-11-24T16:15:22 EET" name="arrangeFixtures" finished-at="2026-11-24T16:15:22 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- arrangeFixtures -->
+        <test-method signature="concurrentArchivesDoNotLoseUnrelatedMemberships()[pri:0, instance:com.erp.tests.functional.storage.StorageRegionArchiveTest@2d7637e6]" started-at="2026-11-24T16:15:22 EET" name="concurrentArchivesDoNotLoseUnrelatedMemberships" finished-at="2026-11-24T16:15:30 EET" duration-ms="7878" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- concurrentArchivesDoNotLoseUnrelatedMemberships -->
+        <test-method is-config="true" signature="cleanupRegionArchive()[pri:0, instance:com.erp.tests.functional.storage.StorageRegionArchiveTest@2d7637e6]" started-at="2026-11-24T16:15:30 EET" name="cleanupRegionArchive" finished-at="2026-11-24T16:15:34 EET" duration-ms="4446" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupRegionArchive -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.storage.StorageRegionArchiveTest@2d7637e6]" started-at="2026-11-24T16:15:34 EET" name="testTeardown" finished-at="2026-11-24T16:15:34 EET" duration-ms="4" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="arrangeFixtures()[pri:0, instance:com.erp.tests.functional.storage.StorageRegionArchiveTest@2d7637e6]" started-at="2026-11-24T16:15:34 EET" name="arrangeFixtures" finished-at="2026-11-24T16:15:34 EET" duration-ms="8" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- arrangeFixtures -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.storage.StorageRegionArchiveTest@2d7637e6]" started-at="2026-11-24T16:15:34 EET" name="testSetup" finished-at="2026-11-24T16:15:34 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="explicitAndDefaultKeepPreserveArchivedMemberships(java.lang.String)[pri:0, instance:com.erp.tests.functional.storage.StorageRegionArchiveTest@2d7637e6]" started-at="2026-11-24T16:15:34 EET" name="explicitAndDefaultKeepPreserveArchivedMemberships" data-provider="keepScopes" finished-at="2026-11-24T16:15:41 EET" duration-ms="6831" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[KEEP_ALL]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- explicitAndDefaultKeepPreserveArchivedMemberships -->
+        <test-method is-config="true" signature="cleanupRegionArchive()[pri:0, instance:com.erp.tests.functional.storage.StorageRegionArchiveTest@2d7637e6]" started-at="2026-11-24T16:15:41 EET" name="cleanupRegionArchive" finished-at="2026-11-24T16:15:45 EET" duration-ms="3815" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupRegionArchive -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.storage.StorageRegionArchiveTest@2d7637e6]" started-at="2026-11-24T16:15:45 EET" name="testTeardown" finished-at="2026-11-24T16:15:45 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.storage.StorageRegionArchiveTest@2d7637e6]" started-at="2026-11-24T16:15:45 EET" name="testSetup" finished-at="2026-11-24T16:15:45 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method is-config="true" signature="arrangeFixtures()[pri:0, instance:com.erp.tests.functional.storage.StorageRegionArchiveTest@2d7637e6]" started-at="2026-11-24T16:15:45 EET" name="arrangeFixtures" finished-at="2026-11-24T16:15:45 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- arrangeFixtures -->
+        <test-method signature="explicitAndDefaultKeepPreserveArchivedMemberships(java.lang.String)[pri:0, instance:com.erp.tests.functional.storage.StorageRegionArchiveTest@2d7637e6]" started-at="2026-11-24T16:15:45 EET" name="explicitAndDefaultKeepPreserveArchivedMemberships" data-provider="keepScopes" finished-at="2026-11-24T16:15:51 EET" duration-ms="5936" status="PASS">
+          <params>
+            <param index="0">
+              <value is-null="true"/>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- explicitAndDefaultKeepPreserveArchivedMemberships -->
+        <test-method is-config="true" signature="cleanupRegionArchive()[pri:0, instance:com.erp.tests.functional.storage.StorageRegionArchiveTest@2d7637e6]" started-at="2026-11-24T16:15:51 EET" name="cleanupRegionArchive" finished-at="2026-11-24T16:15:54 EET" duration-ms="3291" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupRegionArchive -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.storage.StorageRegionArchiveTest@2d7637e6]" started-at="2026-11-24T16:15:54 EET" name="testTeardown" finished-at="2026-11-24T16:15:54 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.storage.StorageRegionArchiveTest@2d7637e6]" started-at="2026-11-24T16:15:54 EET" name="testSetup" finished-at="2026-11-24T16:15:54 EET" duration-ms="4" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method is-config="true" signature="arrangeFixtures()[pri:0, instance:com.erp.tests.functional.storage.StorageRegionArchiveTest@2d7637e6]" started-at="2026-11-24T16:15:54 EET" name="arrangeFixtures" finished-at="2026-11-24T16:15:54 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- arrangeFixtures -->
+        <test-method signature="noRegionsArchivesNormally()[pri:0, instance:com.erp.tests.functional.storage.StorageRegionArchiveTest@2d7637e6]" started-at="2026-11-24T16:15:54 EET" name="noRegionsArchivesNormally" finished-at="2026-11-24T16:15:56 EET" duration-ms="1889" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- noRegionsArchivesNormally -->
+        <test-method is-config="true" signature="cleanupRegionArchive()[pri:0, instance:com.erp.tests.functional.storage.StorageRegionArchiveTest@2d7637e6]" started-at="2026-11-24T16:15:56 EET" name="cleanupRegionArchive" finished-at="2026-11-24T16:15:56 EET" duration-ms="486" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupRegionArchive -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.storage.StorageRegionArchiveTest@2d7637e6]" started-at="2026-11-24T16:15:56 EET" name="testTeardown" finished-at="2026-11-24T16:15:56 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.storage.StorageRegionArchiveTest@2d7637e6]" started-at="2026-11-24T16:15:56 EET" name="testSetup" finished-at="2026-11-24T16:15:56 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method is-config="true" signature="arrangeFixtures()[pri:0, instance:com.erp.tests.functional.storage.StorageRegionArchiveTest@2d7637e6]" started-at="2026-11-24T16:15:56 EET" name="arrangeFixtures" finished-at="2026-11-24T16:15:56 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- arrangeFixtures -->
+        <test-method signature="readerCanReadButCannotArchiveOrUnenroll()[pri:0, instance:com.erp.tests.functional.storage.StorageRegionArchiveTest@2d7637e6]" started-at="2026-11-24T16:15:56 EET" name="readerCanReadButCannotArchiveOrUnenroll" finished-at="2026-11-24T16:16:12 EET" duration-ms="15651" status="FAIL">
+          <exception class="org.opentest4j.AssertionFailedError">
+            <message>
+              <![CDATA[
+expected: 200
+ but was: 403]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[org.opentest4j.AssertionFailedError: 
+expected: 200
+ but was: 403
+at com.erp.tests.functional.storage.StorageRegionArchiveTest.readerCanReadButCannotArchiveOrUnenroll(StorageRegionArchiveTest.java:146)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:686)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
+at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
+at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:992)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)
+at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)
+at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+at org.testng.TestRunner.privateRun(TestRunner.java:739)
+at org.testng.TestRunner.run(TestRunner.java:614)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+at org.testng.TestNG.runSuites(TestNG.java:1112)
+at org.testng.TestNG.run(TestNG.java:1079)
+at org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:308)
+at org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:71)
+at org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:113)
+at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+]]>
+            </full-stacktrace>
+          </exception> <!-- org.opentest4j.AssertionFailedError -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- readerCanReadButCannotArchiveOrUnenroll -->
+        <test-method is-config="true" signature="cleanupRegionArchive()[pri:0, instance:com.erp.tests.functional.storage.StorageRegionArchiveTest@2d7637e6]" started-at="2026-11-24T16:16:12 EET" name="cleanupRegionArchive" finished-at="2026-11-24T16:16:17 EET" duration-ms="5274" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupRegionArchive -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.storage.StorageRegionArchiveTest@2d7637e6]" started-at="2026-11-24T16:16:17 EET" name="testTeardown" finished-at="2026-11-24T16:16:17 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.storage.StorageRegionArchiveTest@2d7637e6]" started-at="2026-11-24T16:16:17 EET" name="testSetup" finished-at="2026-11-24T16:16:17 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method is-config="true" signature="arrangeFixtures()[pri:0, instance:com.erp.tests.functional.storage.StorageRegionArchiveTest@2d7637e6]" started-at="2026-11-24T16:16:17 EET" name="arrangeFixtures" finished-at="2026-11-24T16:16:17 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- arrangeFixtures -->
+        <test-method signature="stockBlocksArchiveWithoutChangingRegions()[pri:0, instance:com.erp.tests.functional.storage.StorageRegionArchiveTest@2d7637e6]" started-at="2026-11-24T16:16:17 EET" name="stockBlocksArchiveWithoutChangingRegions" finished-at="2026-11-24T16:16:28 EET" duration-ms="10883" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- stockBlocksArchiveWithoutChangingRegions -->
+        <test-method is-config="true" signature="cleanupRegionArchive()[pri:0, instance:com.erp.tests.functional.storage.StorageRegionArchiveTest@2d7637e6]" started-at="2026-11-24T16:16:28 EET" name="cleanupRegionArchive" finished-at="2026-11-24T16:16:35 EET" duration-ms="6611" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupRegionArchive -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.storage.StorageRegionArchiveTest@2d7637e6]" started-at="2026-11-24T16:16:35 EET" name="testTeardown" finished-at="2026-11-24T16:16:35 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.storage.StorageRegionArchiveTest@2d7637e6]" started-at="2026-11-24T16:16:35 EET" name="testSetup" finished-at="2026-11-24T16:16:35 EET" duration-ms="3" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method is-config="true" signature="arrangeFixtures()[pri:0, instance:com.erp.tests.functional.storage.StorageRegionArchiveTest@2d7637e6]" started-at="2026-11-24T16:16:35 EET" name="arrangeFixtures" finished-at="2026-11-24T16:16:35 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- arrangeFixtures -->
+        <test-method signature="unenrollAllIsPersistedAuditedAndNotRestored()[pri:0, instance:com.erp.tests.functional.storage.StorageRegionArchiveTest@2d7637e6]" started-at="2026-11-24T16:16:35 EET" name="unenrollAllIsPersistedAuditedAndNotRestored" finished-at="2026-11-24T16:16:43 EET" duration-ms="8294" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- unenrollAllIsPersistedAuditedAndNotRestored -->
+        <test-method is-config="true" signature="cleanupRegionArchive()[pri:0, instance:com.erp.tests.functional.storage.StorageRegionArchiveTest@2d7637e6]" started-at="2026-11-24T16:16:43 EET" name="cleanupRegionArchive" finished-at="2026-11-24T16:16:48 EET" duration-ms="5128" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupRegionArchive -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.storage.StorageRegionArchiveTest@2d7637e6]" started-at="2026-11-24T16:16:48 EET" name="testTeardown" finished-at="2026-11-24T16:16:48 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="classTeardown()[pri:0, instance:com.erp.tests.functional.storage.StorageRegionArchiveTest@2d7637e6]" started-at="2026-11-24T16:16:48 EET" name="classTeardown" finished-at="2026-11-24T16:16:48 EET" duration-ms="3" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- classTeardown -->
+        <test-method is-config="true" signature="globalTeardown()[pri:0, instance:com.erp.tests.functional.storage.StorageRegionArchiveTest@2d7637e6]" started-at="2026-11-24T16:20:34 EET" name="globalTeardown" finished-at="2026-11-24T16:20:35 EET" duration-ms="501" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- globalTeardown -->
+      </class> <!-- com.erp.tests.functional.storage.StorageRegionArchiveTest -->
+      <class name="com.erp.tests.ui.StorageRegionArchiveUiTest">
+        <test-method is-config="true" signature="baseTestClassSetup()[pri:0, instance:com.erp.tests.ui.StorageRegionArchiveUiTest@50085d9c]" started-at="2026-11-24T16:16:48 EET" name="baseTestClassSetup" finished-at="2026-11-24T16:16:48 EET" duration-ms="21" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- baseTestClassSetup -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.StorageRegionArchiveUiTest@50085d9c]" started-at="2026-11-24T16:16:48 EET" name="testSetup" finished-at="2026-11-24T16:16:49 EET" duration-ms="368" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method is-config="true" signature="arrangeRegionArchiveUi()[pri:0, instance:com.erp.tests.ui.StorageRegionArchiveUiTest@50085d9c]" started-at="2026-11-24T16:16:49 EET" name="arrangeRegionArchiveUi" finished-at="2026-11-24T16:16:49 EET" duration-ms="643" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- arrangeRegionArchiveUi -->
+        <test-method signature="archiveDialogUsesAgreedQuestionAndActionLabels()[pri:0, instance:com.erp.tests.ui.StorageRegionArchiveUiTest@50085d9c]" started-at="2026-11-24T16:16:49 EET" name="archiveDialogUsesAgreedQuestionAndActionLabels" finished-at="2026-11-24T16:17:01 EET" duration-ms="11878" status="FAIL">
+          <exception class="org.opentest4j.AssertionFailedError">
+            <message>
+              <![CDATA[Locator expected to contain text: Локація входить до регіонів. Прибрати її з них?
+Received: Архівувати локацію?Локація стане неактивною. Оберіть, що зробити з її регіонами.🏢ra-target--loc_1795529810789_T1ВласнийЛокаціяРегіони (2)🏠ra-region--loc_1795529811364_T1УчасникЛокація🏠ra-region--loc_1795529811623_T1УчасникЗалишити в регіонахЛокація лишиться учасником і локацією своїх регіонів. Виключити з усіх регіонівЛокацію буде видалено з учасників і локацій усіх регіонів. СкасуватиАрхівуватиClose
+
+Call log:
+  - Locator.expect with timeout 5000ms
+  - waiting for locator("internal:attr=[data-testid=\"storage-archive-dialog\"]")
+    9 × locator resolved to <div role="dialog" tabindex="-1" id="radix-_r_1b_" data-state="open" aria-labelledby="radix-_r_1c_" aria-describedby="radix-_r_1d_" data-testid="storage-archive-dialog" class="fixed left-[50%] top-[50%] z-50 grid w-full max-w-lg translate-x-[-50%] translate-y-[-50%] gap-4 border bg-background p-6 shadow-lg duration-200 data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 d…>…</div>
+      - unexpected value "Архівувати локацію?Локація стане неактивною. Оберіть, що зробити з її регіонами.🏢ra-target--loc_1795529810789_T1ВласнийЛокаціяРегіони (2)🏠ra-region--loc_1795529811364_T1УчасникЛокація🏠ra-region--loc_1795529811623_T1УчасникЗалишити в регіонахЛокація лишиться учасником і локацією своїх регіонів. Виключити з усіх регіонівЛокацію буде видалено з учасників і локацій усіх регіонів. СкасуватиАрхівуватиClose"]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[org.opentest4j.AssertionFailedError: Locator expected to contain text: Локація входить до регіонів. Прибрати її з них?
+Received: Архівувати локацію?Локація стане неактивною. Оберіть, що зробити з її регіонами.🏢ra-target--loc_1795529810789_T1ВласнийЛокаціяРегіони (2)🏠ra-region--loc_1795529811364_T1УчасникЛокація🏠ra-region--loc_1795529811623_T1УчасникЗалишити в регіонахЛокація лишиться учасником і локацією своїх регіонів. Виключити з усіх регіонівЛокацію буде видалено з учасників і локацій усіх регіонів. СкасуватиАрхівуватиClose
+
+Call log:
+  - Locator.expect with timeout 5000ms
+  - waiting for locator("internal:attr=[data-testid=\"storage-archive-dialog\"]")
+    9 × locator resolved to <div role="dialog" tabindex="-1" id="radix-_r_1b_" data-state="open" aria-labelledby="radix-_r_1c_" aria-describedby="radix-_r_1d_" data-testid="storage-archive-dialog" class="fixed left-[50%] top-[50%] z-50 grid w-full max-w-lg translate-x-[-50%] translate-y-[-50%] gap-4 border bg-background p-6 shadow-lg duration-200 data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 d…>…</div>
+      - unexpected value "Архівувати локацію?Локація стане неактивною. Оберіть, що зробити з її регіонами.🏢ra-target--loc_1795529810789_T1ВласнийЛокаціяРегіони (2)🏠ra-region--loc_1795529811364_T1УчасникЛокація🏠ra-region--loc_1795529811623_T1УчасникЗалишити в регіонахЛокація лишиться учасником і локацією своїх регіонів. Виключити з усіх регіонівЛокацію буде видалено з учасників і локацій усіх регіонів. СкасуватиАрхівуватиClose"
+at com.microsoft.playwright.impl.AssertionsBase.expectImpl(AssertionsBase.java:74)
+at com.microsoft.playwright.impl.AssertionsBase.expectImpl(AssertionsBase.java:50)
+at com.microsoft.playwright.impl.AssertionsBase.expectImpl(AssertionsBase.java:42)
+at com.microsoft.playwright.impl.LocatorAssertionsImpl.containsText(LocatorAssertionsImpl.java:49)
+at com.microsoft.playwright.assertions.LocatorAssertions.containsText(LocatorAssertions.java:901)
+at com.erp.tests.ui.StorageRegionArchiveUiTest.archiveDialogUsesAgreedQuestionAndActionLabels(StorageRegionArchiveUiTest.java:127)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:686)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
+at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
+at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:992)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)
+at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)
+at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+at org.testng.TestRunner.privateRun(TestRunner.java:739)
+at org.testng.TestRunner.run(TestRunner.java:614)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+at org.testng.TestNG.runSuites(TestNG.java:1112)
+at org.testng.TestNG.run(TestNG.java:1079)
+at org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:308)
+at org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:71)
+at org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:113)
+at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+]]>
+            </full-stacktrace>
+          </exception> <!-- org.opentest4j.AssertionFailedError -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- archiveDialogUsesAgreedQuestionAndActionLabels -->
+        <test-method is-config="true" signature="cleanupRegionArchiveUi()[pri:0, instance:com.erp.tests.ui.StorageRegionArchiveUiTest@50085d9c]" started-at="2026-11-24T16:17:02 EET" name="cleanupRegionArchiveUi" finished-at="2026-11-24T16:17:05 EET" duration-ms="3652" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupRegionArchiveUi -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.StorageRegionArchiveUiTest@50085d9c]" started-at="2026-11-24T16:17:05 EET" name="uiTestTeardown" finished-at="2026-11-24T16:17:05 EET" duration-ms="18" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.StorageRegionArchiveUiTest@50085d9c]" started-at="2026-11-24T16:17:05 EET" name="testTeardown" finished-at="2026-11-24T16:17:05 EET" duration-ms="3" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.StorageRegionArchiveUiTest@50085d9c]" started-at="2026-11-24T16:17:05 EET" name="testSetup" finished-at="2026-11-24T16:17:06 EET" duration-ms="317" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method is-config="true" signature="arrangeRegionArchiveUi()[pri:0, instance:com.erp.tests.ui.StorageRegionArchiveUiTest@50085d9c]" started-at="2026-11-24T16:17:06 EET" name="arrangeRegionArchiveUi" finished-at="2026-11-24T16:17:06 EET" duration-ms="469" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- arrangeRegionArchiveUi -->
+        <test-method signature="bothUiChoicesPersistAndUnarchiveDoesNotRestoreRemovedLinks(java.lang.String)[pri:0, instance:com.erp.tests.ui.StorageRegionArchiveUiTest@50085d9c]" started-at="2026-11-24T16:17:06 EET" name="bothUiChoicesPersistAndUnarchiveDoesNotRestoreRemovedLinks" data-provider="scopes" finished-at="2026-11-24T16:17:19 EET" duration-ms="12892" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[KEEP_ALL]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- bothUiChoicesPersistAndUnarchiveDoesNotRestoreRemovedLinks -->
+        <test-method is-config="true" signature="cleanupRegionArchiveUi()[pri:0, instance:com.erp.tests.ui.StorageRegionArchiveUiTest@50085d9c]" started-at="2026-11-24T16:17:19 EET" name="cleanupRegionArchiveUi" finished-at="2026-11-24T16:17:24 EET" duration-ms="4535" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupRegionArchiveUi -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.StorageRegionArchiveUiTest@50085d9c]" started-at="2026-11-24T16:17:24 EET" name="uiTestTeardown" finished-at="2026-11-24T16:17:24 EET" duration-ms="25" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.StorageRegionArchiveUiTest@50085d9c]" started-at="2026-11-24T16:17:24 EET" name="testTeardown" finished-at="2026-11-24T16:17:24 EET" duration-ms="5" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.StorageRegionArchiveUiTest@50085d9c]" started-at="2026-11-24T16:17:24 EET" name="testSetup" finished-at="2026-11-24T16:17:24 EET" duration-ms="350" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method is-config="true" signature="arrangeRegionArchiveUi()[pri:0, instance:com.erp.tests.ui.StorageRegionArchiveUiTest@50085d9c]" started-at="2026-11-24T16:17:24 EET" name="arrangeRegionArchiveUi" finished-at="2026-11-24T16:17:25 EET" duration-ms="490" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- arrangeRegionArchiveUi -->
+        <test-method signature="bothUiChoicesPersistAndUnarchiveDoesNotRestoreRemovedLinks(java.lang.String)[pri:0, instance:com.erp.tests.ui.StorageRegionArchiveUiTest@50085d9c]" started-at="2026-11-24T16:17:25 EET" name="bothUiChoicesPersistAndUnarchiveDoesNotRestoreRemovedLinks" data-provider="scopes" finished-at="2026-11-24T16:17:36 EET" duration-ms="11363" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[UNENROLL_ALL]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- bothUiChoicesPersistAndUnarchiveDoesNotRestoreRemovedLinks -->
+        <test-method is-config="true" signature="cleanupRegionArchiveUi()[pri:0, instance:com.erp.tests.ui.StorageRegionArchiveUiTest@50085d9c]" started-at="2026-11-24T16:17:36 EET" name="cleanupRegionArchiveUi" finished-at="2026-11-24T16:17:40 EET" duration-ms="4186" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupRegionArchiveUi -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.StorageRegionArchiveUiTest@50085d9c]" started-at="2026-11-24T16:17:40 EET" name="uiTestTeardown" finished-at="2026-11-24T16:17:40 EET" duration-ms="14" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.StorageRegionArchiveUiTest@50085d9c]" started-at="2026-11-24T16:17:40 EET" name="testTeardown" finished-at="2026-11-24T16:17:40 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.StorageRegionArchiveUiTest@50085d9c]" started-at="2026-11-24T16:17:40 EET" name="testSetup" finished-at="2026-11-24T16:17:41 EET" duration-ms="335" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method is-config="true" signature="arrangeRegionArchiveUi()[pri:0, instance:com.erp.tests.ui.StorageRegionArchiveUiTest@50085d9c]" started-at="2026-11-24T16:17:41 EET" name="arrangeRegionArchiveUi" finished-at="2026-11-24T16:17:41 EET" duration-ms="520" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- arrangeRegionArchiveUi -->
+        <test-method signature="cardShowsMergedRolesModeAndNavigableRegion()[pri:0, instance:com.erp.tests.ui.StorageRegionArchiveUiTest@50085d9c]" started-at="2026-11-24T16:17:41 EET" name="cardShowsMergedRolesModeAndNavigableRegion" finished-at="2026-11-24T16:17:53 EET" duration-ms="11372" status="FAIL">
+          <exception class="org.opentest4j.AssertionFailedError">
+            <message>
+              <![CDATA[Locator expected to contain text: Учасник
+Received: <element(s) not found>
+
+Call log:
+  - Locator.expect with timeout 5000ms
+  - waiting for locator("internal:attr=[data-testid=\"storage-regions-card\"]").locator("tr").filter(new Locator.FilterOptions().setHas(locator("internal:attr=[data-testid=\"storage-regions-card\"]").locator("internal:attr=[data-testid=\"storage-regions-row-136-link\"]")))]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[org.opentest4j.AssertionFailedError: Locator expected to contain text: Учасник
+Received: <element(s) not found>
+
+Call log:
+  - Locator.expect with timeout 5000ms
+  - waiting for locator("internal:attr=[data-testid=\"storage-regions-card\"]").locator("tr").filter(new Locator.FilterOptions().setHas(locator("internal:attr=[data-testid=\"storage-regions-card\"]").locator("internal:attr=[data-testid=\"storage-regions-row-136-link\"]")))
+at com.microsoft.playwright.impl.AssertionsBase.expectImpl(AssertionsBase.java:74)
+at com.microsoft.playwright.impl.AssertionsBase.expectImpl(AssertionsBase.java:50)
+at com.microsoft.playwright.impl.AssertionsBase.expectImpl(AssertionsBase.java:42)
+at com.microsoft.playwright.impl.LocatorAssertionsImpl.containsText(LocatorAssertionsImpl.java:49)
+at com.microsoft.playwright.assertions.LocatorAssertions.containsText(LocatorAssertions.java:901)
+at com.erp.pages.StorageRegionArchivePage.assertRegion(StorageRegionArchivePage.java:30)
+at com.erp.tests.ui.StorageRegionArchiveUiTest.cardShowsMergedRolesModeAndNavigableRegion(StorageRegionArchiveUiTest.java:41)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:686)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
+at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
+at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:992)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)
+at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)
+at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+at org.testng.TestRunner.privateRun(TestRunner.java:739)
+at org.testng.TestRunner.run(TestRunner.java:614)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+at org.testng.TestNG.runSuites(TestNG.java:1112)
+at org.testng.TestNG.run(TestNG.java:1079)
+at org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:308)
+at org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:71)
+at org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:113)
+at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+]]>
+            </full-stacktrace>
+          </exception> <!-- org.opentest4j.AssertionFailedError -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cardShowsMergedRolesModeAndNavigableRegion -->
+        <test-method is-config="true" signature="cleanupRegionArchiveUi()[pri:0, instance:com.erp.tests.ui.StorageRegionArchiveUiTest@50085d9c]" started-at="2026-11-24T16:17:53 EET" name="cleanupRegionArchiveUi" finished-at="2026-11-24T16:17:58 EET" duration-ms="4940" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupRegionArchiveUi -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.StorageRegionArchiveUiTest@50085d9c]" started-at="2026-11-24T16:17:58 EET" name="uiTestTeardown" finished-at="2026-11-24T16:17:58 EET" duration-ms="69" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.StorageRegionArchiveUiTest@50085d9c]" started-at="2026-11-24T16:17:58 EET" name="testTeardown" finished-at="2026-11-24T16:17:58 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.StorageRegionArchiveUiTest@50085d9c]" started-at="2026-11-24T16:17:58 EET" name="testSetup" finished-at="2026-11-24T16:17:58 EET" duration-ms="458" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method is-config="true" signature="arrangeRegionArchiveUi()[pri:0, instance:com.erp.tests.ui.StorageRegionArchiveUiTest@50085d9c]" started-at="2026-11-24T16:17:58 EET" name="arrangeRegionArchiveUi" finished-at="2026-11-24T16:17:59 EET" duration-ms="714" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- arrangeRegionArchiveUi -->
+        <test-method signature="emptyAndArchivedCardsKeepRegionSection()[pri:0, instance:com.erp.tests.ui.StorageRegionArchiveUiTest@50085d9c]" started-at="2026-11-24T16:17:59 EET" name="emptyAndArchivedCardsKeepRegionSection" finished-at="2026-11-24T16:18:12 EET" duration-ms="13190" status="FAIL">
+          <exception class="org.opentest4j.AssertionFailedError">
+            <message>
+              <![CDATA[Locator expected to contain text: Учасник
+Received: <element(s) not found>
+
+Call log:
+  - Locator.expect with timeout 5000ms
+  - waiting for locator("internal:attr=[data-testid=\"storage-regions-card\"]").locator("tr").filter(new Locator.FilterOptions().setHas(locator("internal:attr=[data-testid=\"storage-regions-card\"]").locator("internal:attr=[data-testid=\"storage-regions-row-139-link\"]")))]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[org.opentest4j.AssertionFailedError: Locator expected to contain text: Учасник
+Received: <element(s) not found>
+
+Call log:
+  - Locator.expect with timeout 5000ms
+  - waiting for locator("internal:attr=[data-testid=\"storage-regions-card\"]").locator("tr").filter(new Locator.FilterOptions().setHas(locator("internal:attr=[data-testid=\"storage-regions-card\"]").locator("internal:attr=[data-testid=\"storage-regions-row-139-link\"]")))
+at com.microsoft.playwright.impl.AssertionsBase.expectImpl(AssertionsBase.java:74)
+at com.microsoft.playwright.impl.AssertionsBase.expectImpl(AssertionsBase.java:50)
+at com.microsoft.playwright.impl.AssertionsBase.expectImpl(AssertionsBase.java:42)
+at com.microsoft.playwright.impl.LocatorAssertionsImpl.containsText(LocatorAssertionsImpl.java:49)
+at com.microsoft.playwright.assertions.LocatorAssertions.containsText(LocatorAssertions.java:901)
+at com.erp.pages.StorageRegionArchivePage.assertRegion(StorageRegionArchivePage.java:30)
+at com.erp.tests.ui.StorageRegionArchiveUiTest.emptyAndArchivedCardsKeepRegionSection(StorageRegionArchiveUiTest.java:60)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:686)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
+at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
+at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:992)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)
+at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)
+at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+at org.testng.TestRunner.privateRun(TestRunner.java:739)
+at org.testng.TestRunner.run(TestRunner.java:614)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+at org.testng.TestNG.runSuites(TestNG.java:1112)
+at org.testng.TestNG.run(TestNG.java:1079)
+at org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:308)
+at org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:71)
+at org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:113)
+at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+]]>
+            </full-stacktrace>
+          </exception> <!-- org.opentest4j.AssertionFailedError -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- emptyAndArchivedCardsKeepRegionSection -->
+        <test-method is-config="true" signature="cleanupRegionArchiveUi()[pri:0, instance:com.erp.tests.ui.StorageRegionArchiveUiTest@50085d9c]" started-at="2026-11-24T16:18:12 EET" name="cleanupRegionArchiveUi" finished-at="2026-11-24T16:18:17 EET" duration-ms="4477" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupRegionArchiveUi -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.StorageRegionArchiveUiTest@50085d9c]" started-at="2026-11-24T16:18:17 EET" name="uiTestTeardown" finished-at="2026-11-24T16:18:17 EET" duration-ms="11" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.StorageRegionArchiveUiTest@50085d9c]" started-at="2026-11-24T16:18:17 EET" name="testTeardown" finished-at="2026-11-24T16:18:17 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.StorageRegionArchiveUiTest@50085d9c]" started-at="2026-11-24T16:18:17 EET" name="testSetup" finished-at="2026-11-24T16:18:17 EET" duration-ms="250" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method is-config="true" signature="arrangeRegionArchiveUi()[pri:0, instance:com.erp.tests.ui.StorageRegionArchiveUiTest@50085d9c]" started-at="2026-11-24T16:18:17 EET" name="arrangeRegionArchiveUi" finished-at="2026-11-24T16:18:18 EET" duration-ms="621" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- arrangeRegionArchiveUi -->
+        <test-method signature="everyManualEntryShowsRegionsAndCancelDoesNotMutate(java.lang.String)[pri:0, instance:com.erp.tests.ui.StorageRegionArchiveUiTest@50085d9c]" started-at="2026-11-24T16:18:18 EET" name="everyManualEntryShowsRegionsAndCancelDoesNotMutate" data-provider="entries" finished-at="2026-11-24T16:18:26 EET" duration-ms="8095" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[card]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- everyManualEntryShowsRegionsAndCancelDoesNotMutate -->
+        <test-method is-config="true" signature="cleanupRegionArchiveUi()[pri:0, instance:com.erp.tests.ui.StorageRegionArchiveUiTest@50085d9c]" started-at="2026-11-24T16:18:26 EET" name="cleanupRegionArchiveUi" finished-at="2026-11-24T16:18:31 EET" duration-ms="4771" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupRegionArchiveUi -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.StorageRegionArchiveUiTest@50085d9c]" started-at="2026-11-24T16:18:31 EET" name="uiTestTeardown" finished-at="2026-11-24T16:18:31 EET" duration-ms="17" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.StorageRegionArchiveUiTest@50085d9c]" started-at="2026-11-24T16:18:31 EET" name="testTeardown" finished-at="2026-11-24T16:18:31 EET" duration-ms="3" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.StorageRegionArchiveUiTest@50085d9c]" started-at="2026-11-24T16:18:31 EET" name="testSetup" finished-at="2026-11-24T16:18:31 EET" duration-ms="358" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method is-config="true" signature="arrangeRegionArchiveUi()[pri:0, instance:com.erp.tests.ui.StorageRegionArchiveUiTest@50085d9c]" started-at="2026-11-24T16:18:31 EET" name="arrangeRegionArchiveUi" finished-at="2026-11-24T16:18:32 EET" duration-ms="707" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- arrangeRegionArchiveUi -->
+        <test-method signature="everyManualEntryShowsRegionsAndCancelDoesNotMutate(java.lang.String)[pri:0, instance:com.erp.tests.ui.StorageRegionArchiveUiTest@50085d9c]" started-at="2026-11-24T16:18:32 EET" name="everyManualEntryShowsRegionsAndCancelDoesNotMutate" data-provider="entries" finished-at="2026-11-24T16:18:42 EET" duration-ms="9811" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[list]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- everyManualEntryShowsRegionsAndCancelDoesNotMutate -->
+        <test-method is-config="true" signature="cleanupRegionArchiveUi()[pri:0, instance:com.erp.tests.ui.StorageRegionArchiveUiTest@50085d9c]" started-at="2026-11-24T16:18:42 EET" name="cleanupRegionArchiveUi" finished-at="2026-11-24T16:18:46 EET" duration-ms="4374" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupRegionArchiveUi -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.StorageRegionArchiveUiTest@50085d9c]" started-at="2026-11-24T16:18:46 EET" name="uiTestTeardown" finished-at="2026-11-24T16:18:46 EET" duration-ms="15" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.StorageRegionArchiveUiTest@50085d9c]" started-at="2026-11-24T16:18:46 EET" name="testTeardown" finished-at="2026-11-24T16:18:46 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.StorageRegionArchiveUiTest@50085d9c]" started-at="2026-11-24T16:18:46 EET" name="testSetup" finished-at="2026-11-24T16:18:47 EET" duration-ms="323" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method is-config="true" signature="arrangeRegionArchiveUi()[pri:0, instance:com.erp.tests.ui.StorageRegionArchiveUiTest@50085d9c]" started-at="2026-11-24T16:18:47 EET" name="arrangeRegionArchiveUi" finished-at="2026-11-24T16:18:47 EET" duration-ms="538" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- arrangeRegionArchiveUi -->
+        <test-method signature="everyManualEntryShowsRegionsAndCancelDoesNotMutate(java.lang.String)[pri:0, instance:com.erp.tests.ui.StorageRegionArchiveUiTest@50085d9c]" started-at="2026-11-24T16:18:47 EET" name="everyManualEntryShowsRegionsAndCancelDoesNotMutate" data-provider="entries" finished-at="2026-11-24T16:18:57 EET" duration-ms="10111" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[hierarchy]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- everyManualEntryShowsRegionsAndCancelDoesNotMutate -->
+        <test-method is-config="true" signature="cleanupRegionArchiveUi()[pri:0, instance:com.erp.tests.ui.StorageRegionArchiveUiTest@50085d9c]" started-at="2026-11-24T16:18:57 EET" name="cleanupRegionArchiveUi" finished-at="2026-11-24T16:19:02 EET" duration-ms="4576" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupRegionArchiveUi -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.StorageRegionArchiveUiTest@50085d9c]" started-at="2026-11-24T16:19:02 EET" name="uiTestTeardown" finished-at="2026-11-24T16:19:02 EET" duration-ms="14" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.StorageRegionArchiveUiTest@50085d9c]" started-at="2026-11-24T16:19:02 EET" name="testTeardown" finished-at="2026-11-24T16:19:02 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.StorageRegionArchiveUiTest@50085d9c]" started-at="2026-11-24T16:19:02 EET" name="testSetup" finished-at="2026-11-24T16:19:02 EET" duration-ms="332" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method is-config="true" signature="arrangeRegionArchiveUi()[pri:0, instance:com.erp.tests.ui.StorageRegionArchiveUiTest@50085d9c]" started-at="2026-11-24T16:19:02 EET" name="arrangeRegionArchiveUi" finished-at="2026-11-24T16:19:03 EET" duration-ms="815" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- arrangeRegionArchiveUi -->
+        <test-method signature="everyManualEntryShowsRegionsAndCancelDoesNotMutate(java.lang.String)[pri:0, instance:com.erp.tests.ui.StorageRegionArchiveUiTest@50085d9c]" started-at="2026-11-24T16:19:03 EET" name="everyManualEntryShowsRegionsAndCancelDoesNotMutate" data-provider="entries" finished-at="2026-11-24T16:19:12 EET" duration-ms="9056" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[fly]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- everyManualEntryShowsRegionsAndCancelDoesNotMutate -->
+        <test-method is-config="true" signature="cleanupRegionArchiveUi()[pri:0, instance:com.erp.tests.ui.StorageRegionArchiveUiTest@50085d9c]" started-at="2026-11-24T16:19:12 EET" name="cleanupRegionArchiveUi" finished-at="2026-11-24T16:19:17 EET" duration-ms="4302" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupRegionArchiveUi -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.StorageRegionArchiveUiTest@50085d9c]" started-at="2026-11-24T16:19:17 EET" name="uiTestTeardown" finished-at="2026-11-24T16:19:17 EET" duration-ms="18" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.StorageRegionArchiveUiTest@50085d9c]" started-at="2026-11-24T16:19:17 EET" name="testTeardown" finished-at="2026-11-24T16:19:17 EET" duration-ms="3" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.StorageRegionArchiveUiTest@50085d9c]" started-at="2026-11-24T16:19:17 EET" name="testSetup" finished-at="2026-11-24T16:19:17 EET" duration-ms="411" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method is-config="true" signature="arrangeRegionArchiveUi()[pri:0, instance:com.erp.tests.ui.StorageRegionArchiveUiTest@50085d9c]" started-at="2026-11-24T16:19:17 EET" name="arrangeRegionArchiveUi" finished-at="2026-11-24T16:19:18 EET" duration-ms="622" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- arrangeRegionArchiveUi -->
+        <test-method signature="everyManualEntryShowsRegionsAndCancelDoesNotMutate(java.lang.String)[pri:0, instance:com.erp.tests.ui.StorageRegionArchiveUiTest@50085d9c]" started-at="2026-11-24T16:19:18 EET" name="everyManualEntryShowsRegionsAndCancelDoesNotMutate" data-provider="entries" finished-at="2026-11-24T16:19:27 EET" duration-ms="9067" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[crew]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- everyManualEntryShowsRegionsAndCancelDoesNotMutate -->
+        <test-method is-config="true" signature="cleanupRegionArchiveUi()[pri:0, instance:com.erp.tests.ui.StorageRegionArchiveUiTest@50085d9c]" started-at="2026-11-24T16:19:27 EET" name="cleanupRegionArchiveUi" finished-at="2026-11-24T16:19:33 EET" duration-ms="5571" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupRegionArchiveUi -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.StorageRegionArchiveUiTest@50085d9c]" started-at="2026-11-24T16:19:33 EET" name="uiTestTeardown" finished-at="2026-11-24T16:19:33 EET" duration-ms="14" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.StorageRegionArchiveUiTest@50085d9c]" started-at="2026-11-24T16:19:33 EET" name="testTeardown" finished-at="2026-11-24T16:19:33 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.StorageRegionArchiveUiTest@50085d9c]" started-at="2026-11-24T16:19:33 EET" name="testSetup" finished-at="2026-11-24T16:19:33 EET" duration-ms="293" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method is-config="true" signature="arrangeRegionArchiveUi()[pri:0, instance:com.erp.tests.ui.StorageRegionArchiveUiTest@50085d9c]" started-at="2026-11-24T16:19:33 EET" name="arrangeRegionArchiveUi" finished-at="2026-11-24T16:19:34 EET" duration-ms="606" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- arrangeRegionArchiveUi -->
+        <test-method signature="readerSeesRegionsWithoutMutationActions()[pri:0, instance:com.erp.tests.ui.StorageRegionArchiveUiTest@50085d9c]" started-at="2026-11-24T16:19:34 EET" name="readerSeesRegionsWithoutMutationActions" finished-at="2026-11-24T16:20:19 EET" duration-ms="45914" status="FAIL">
+          <exception class="com.microsoft.playwright.TimeoutError">
+            <message>
+              <![CDATA[Error {
+  message='Timeout 30000ms exceeded.
+  name='TimeoutError
+  stack='TimeoutError: Timeout 30000ms exceeded.
+    at ProgressController.run (C:\Users\gigam\AppData\Local\Temp\playwright-java-17224005561628498091\package\lib\server\progress.js:75:26)
+    at Frame.waitForSelector (C:\Users\gigam\AppData\Local\Temp\playwright-java-17224005561628498091\package\lib\server\frames.js:628:23)
+    at FrameDispatcher.waitForSelector (C:\Users\gigam\AppData\Local\Temp\playwright-java-17224005561628498091\package\lib\server\dispatchers\frameDispatcher.js:107:103)
+    at FrameDispatcher._handleCommand (C:\Users\gigam\AppData\Local\Temp\playwright-java-17224005561628498091\package\lib\server\dispatchers\dispatcher.js:94:40)
+    at DispatcherConnection.dispatch (C:\Users\gigam\AppData\Local\Temp\playwright-java-17224005561628498091\package\lib\server\dispatchers\dispatcher.js:361:39)
+}
+Call log:
+-   - waiting for locator("internal:attr=[data-testid=\"storage-regions-card\"]") to be visible
+]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[com.microsoft.playwright.TimeoutError: Error {
+  message='Timeout 30000ms exceeded.
+  name='TimeoutError
+  stack='TimeoutError: Timeout 30000ms exceeded.
+    at ProgressController.run (C:\Users\gigam\AppData\Local\Temp\playwright-java-17224005561628498091\package\lib\server\progress.js:75:26)
+    at Frame.waitForSelector (C:\Users\gigam\AppData\Local\Temp\playwright-java-17224005561628498091\package\lib\server\frames.js:628:23)
+    at FrameDispatcher.waitForSelector (C:\Users\gigam\AppData\Local\Temp\playwright-java-17224005561628498091\package\lib\server\dispatchers\frameDispatcher.js:107:103)
+    at FrameDispatcher._handleCommand (C:\Users\gigam\AppData\Local\Temp\playwright-java-17224005561628498091\package\lib\server\dispatchers\dispatcher.js:94:40)
+    at DispatcherConnection.dispatch (C:\Users\gigam\AppData\Local\Temp\playwright-java-17224005561628498091\package\lib\server\dispatchers\dispatcher.js:361:39)
+}
+Call log:
+-   - waiting for locator("internal:attr=[data-testid=\"storage-regions-card\"]") to be visible
+
+at com.microsoft.playwright.impl.WaitableResult.get(WaitableResult.java:52)
+at com.microsoft.playwright.impl.ChannelOwner.runUntil(ChannelOwner.java:132)
+at com.microsoft.playwright.impl.Connection.sendMessage(Connection.java:130)
+at com.microsoft.playwright.impl.ChannelOwner.sendMessage(ChannelOwner.java:118)
+at com.microsoft.playwright.impl.FrameImpl.waitForSelectorImpl(FrameImpl.java:1060)
+at com.microsoft.playwright.impl.LocatorImpl.lambda$waitForImpl$8(LocatorImpl.java:634)
+at com.microsoft.playwright.impl.LoggingSupport.withLogging(LoggingSupport.java:47)
+at com.microsoft.playwright.impl.ChannelOwner.withLogging(ChannelOwner.java:97)
+at com.microsoft.playwright.impl.LocatorImpl.waitForImpl(LocatorImpl.java:634)
+at com.microsoft.playwright.impl.LocatorImpl.waitFor(LocatorImpl.java:630)
+at com.microsoft.playwright.Locator.waitFor(Locator.java:5381)
+at com.erp.pages.StorageRegionArchivePage.open(StorageRegionArchivePage.java:20)
+at com.erp.tests.ui.StorageRegionArchiveUiTest.readerSeesRegionsWithoutMutationActions(StorageRegionArchiveUiTest.java:137)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:686)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
+at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
+at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:992)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)
+at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)
+at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+at org.testng.TestRunner.privateRun(TestRunner.java:739)
+at org.testng.TestRunner.run(TestRunner.java:614)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+at org.testng.TestNG.runSuites(TestNG.java:1112)
+at org.testng.TestNG.run(TestNG.java:1079)
+at org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:308)
+at org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:71)
+at org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:113)
+at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+Caused by: com.microsoft.playwright.TimeoutError: Error {
+  message='Timeout 30000ms exceeded.
+  name='TimeoutError
+  stack='TimeoutError: Timeout 30000ms exceeded.
+    at ProgressController.run (C:\Users\gigam\AppData\Local\Temp\playwright-java-17224005561628498091\package\lib\server\progress.js:75:26)
+    at Frame.waitForSelector (C:\Users\gigam\AppData\Local\Temp\playwright-java-17224005561628498091\package\lib\server\frames.js:628:23)
+    at FrameDispatcher.waitForSelector (C:\Users\gigam\AppData\Local\Temp\playwright-java-17224005561628498091\package\lib\server\dispatchers\frameDispatcher.js:107:103)
+    at FrameDispatcher._handleCommand (C:\Users\gigam\AppData\Local\Temp\playwright-java-17224005561628498091\package\lib\server\dispatchers\dispatcher.js:94:40)
+    at DispatcherConnection.dispatch (C:\Users\gigam\AppData\Local\Temp\playwright-java-17224005561628498091\package\lib\server\dispatchers\dispatcher.js:361:39)
+}
+Call log:
+-   - waiting for locator("internal:attr=[data-testid=\"storage-regions-card\"]") to be visible
+
+at com.microsoft.playwright.impl.Connection.dispatch(Connection.java:254)
+at com.microsoft.playwright.impl.Connection.processOneMessage(Connection.java:211)
+at com.microsoft.playwright.impl.ChannelOwner.runUntil(ChannelOwner.java:130)
+... 41 more
+]]>
+            </full-stacktrace>
+          </exception> <!-- com.microsoft.playwright.TimeoutError -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- readerSeesRegionsWithoutMutationActions -->
+        <test-method is-config="true" signature="cleanupRegionArchiveUi()[pri:0, instance:com.erp.tests.ui.StorageRegionArchiveUiTest@50085d9c]" started-at="2026-11-24T16:20:20 EET" name="cleanupRegionArchiveUi" finished-at="2026-11-24T16:20:26 EET" duration-ms="5966" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupRegionArchiveUi -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.StorageRegionArchiveUiTest@50085d9c]" started-at="2026-11-24T16:20:26 EET" name="uiTestTeardown" finished-at="2026-11-24T16:20:26 EET" duration-ms="11" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.StorageRegionArchiveUiTest@50085d9c]" started-at="2026-11-24T16:20:26 EET" name="testTeardown" finished-at="2026-11-24T16:20:26 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="classTeardown()[pri:0, instance:com.erp.tests.ui.StorageRegionArchiveUiTest@50085d9c]" started-at="2026-11-24T16:20:26 EET" name="classTeardown" finished-at="2026-11-24T16:20:26 EET" duration-ms="45" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- classTeardown -->
+      </class> <!-- com.erp.tests.ui.StorageRegionArchiveUiTest -->
+    </test> <!-- Location region archive and adjacent lifecycle regression -->
+  </suite> <!-- Location Region Archive Test Suite -->
+</testng-results>

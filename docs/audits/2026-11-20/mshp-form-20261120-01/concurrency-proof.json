@@ -1,0 +1,58 @@
+[
+  {
+    "test": "com.erp.tests.ui.LowValueWriteOffFormChangesTest.concurrentValidReasonsPreserveBalances",
+    "parameters": [
+      {
+        "name": "arg0",
+        "value": "false"
+      }
+    ],
+    "name": "Valid reason concurrent intervals",
+    "text": "compatible=false; [179499655540100..179500006702900 HTTP=200, 179499655555300..179500026648500 HTTP=409]"
+  },
+  {
+    "test": "com.erp.tests.ui.LowValueWriteOffFormChangesTest.concurrentValidReasonsPreserveBalances",
+    "parameters": [
+      {
+        "name": "arg0",
+        "value": "false"
+      }
+    ],
+    "name": "Valid reason concurrent persisted state",
+    "text": "{\"content\":[{\"id\":127,\"storage\":{\"id\":7075,\"name\":\"mshp-d7376461-a-loc_1795186357079_T1\"},\"date\":\"2026-11-20\",\"operationType\":\"WRITE_OFF\",\"actors\":null,\"reason\":\"mshp-d7376461 зношення\",\"comment\":\"mshp-d7376461 списання\",\"assets\":[{\"resource\":{\"id\":6956,\"name\":\"mshp-d7376461-gloves_1795186363879_T1\"},\"unit\":{\"id\":1,\"name\":\"штуки\",\"shortName\":\"шт\",\"active\":true},\"batches\":[{\"id\":\"f7ace597-3707-45e1-baa7-927c10976217\",\"name\":\"mshp-d7376461-batch-A\",\"amount\":1.0}],\"amount\":1.0}],\"createdBy\":\"vector\",\"createdAt\":\"2026-11-20T14:52:56.104018Z\"},{\"id\":132,\"storage\":{\"id\":7075,\"name\":\"mshp-d7376461-a-loc_1795186357079_T1\"},\"date\":\"2026-11-20\",\"operationType\":\"WRITE_OFF\",\"actors\":null,\"reason\":\"mshp-d7376461 зношення 0\",\"comment\":\"mshp-d7376461 race 0\",\"assets\":[{\"resource\":{\"id\":6957,\"name\":\"mshp-d7376461-cloth_1795186365565_T1\"},\"unit\":{\"id\":1,\"name\":\"штуки\",\"shortName\":\"шт\",\"active\":true},\"batches\":[{\"id\":\"eec9e4ea-dd40-4624-ac59-51a9d0946cb6\",\"name\":\"mshp-d7376461-batch-C\",\"amount\":10.0}],\"amount\":10.0}],\"createdBy\":\"vector\",\"createdAt\":\"2026-11-20T14:54:05.044599Z\"}],\"page\":{\"size\":100,\"number\":0,\"totalElements\":2,\"totalPages\":1}}"
+  },
+  {
+    "test": "com.erp.tests.ui.LowValueWriteOffFormChangesTest.concurrentMissingReasonsCannotDebitStock",
+    "parameters": [],
+    "name": "Missing reason concurrent intervals",
+    "text": "[179487154704500..179487536303800 HTTP=400, 179487154709300..179487536118200 HTTP=400]"
+  },
+  {
+    "test": "com.erp.tests.ui.LowValueWriteOffFormChangesTest.concurrentMissingReasonsCannotDebitStock",
+    "parameters": [],
+    "name": "Missing reason concurrent persisted state",
+    "text": "before={journalA=[127], journalB=[128], stockB=18.0, stockA=15.0}\nafter={journalA=[127], journalB=[128], stockB=18.0, stockA=15.0}"
+  },
+  {
+    "test": "com.erp.tests.ui.LowValueWriteOffFormChangesTest.concurrentValidReasonsPreserveBalances",
+    "parameters": [
+      {
+        "name": "arg0",
+        "value": "true"
+      }
+    ],
+    "name": "Valid reason concurrent intervals",
+    "text": "compatible=true; [179492270263400..179492665911800 HTTP=409, 179492270274000..179492626282300 HTTP=200]"
+  },
+  {
+    "test": "com.erp.tests.ui.LowValueWriteOffFormChangesTest.concurrentValidReasonsPreserveBalances",
+    "parameters": [
+      {
+        "name": "arg0",
+        "value": "true"
+      }
+    ],
+    "name": "Valid reason concurrent persisted state",
+    "text": "{\"content\":[{\"id\":127,\"storage\":{\"id\":7075,\"name\":\"mshp-d7376461-a-loc_1795186357079_T1\"},\"date\":\"2026-11-20\",\"operationType\":\"WRITE_OFF\",\"actors\":null,\"reason\":\"mshp-d7376461 зношення\",\"comment\":\"mshp-d7376461 списання\",\"assets\":[{\"resource\":{\"id\":6956,\"name\":\"mshp-d7376461-gloves_1795186363879_T1\"},\"unit\":{\"id\":1,\"name\":\"штуки\",\"shortName\":\"шт\",\"active\":true},\"batches\":[{\"id\":\"f7ace597-3707-45e1-baa7-927c10976217\",\"name\":\"mshp-d7376461-batch-A\",\"amount\":1.0}],\"amount\":1.0}],\"createdBy\":\"vector\",\"createdAt\":\"2026-11-20T14:52:56.104018Z\"},{\"id\":130,\"storage\":{\"id\":7075,\"name\":\"mshp-d7376461-a-loc_1795186357079_T1\"},\"date\":\"2026-11-20\",\"operationType\":\"WRITE_OFF\",\"actors\":null,\"reason\":\"mshp-d7376461 зношення 1\",\"comment\":\"mshp-d7376461 race 1\",\"assets\":[{\"resource\":{\"id\":6957,\"name\":\"mshp-d7376461-cloth_1795186365565_T1\"},\"unit\":{\"id\":1,\"name\":\"штуки\",\"shortName\":\"шт\",\"active\":true},\"batches\":[{\"id\":\"eec9e4ea-dd40-4624-ac59-51a9d0946cb6\",\"name\":\"mshp-d7376461-batch-C\",\"amount\":3.0}],\"amount\":3.0}],\"createdBy\":\"vector\",\"createdAt\":\"2026-11-20T14:53:57.661767Z\"},{\"id\":131,\"storage\":{\"id\":7075,\"name\":\"mshp-d7376461-a-loc_1795186357079_T1\"},\"date\":\"2026-11-20\",\"operationType\":\"WRITE_OFF\",\"actors\":null,\"reason\":\"mshp-d7376461 зношення 0\",\"comment\":\"mshp-d7376461 race 0\",\"assets\":[{\"resource\":{\"id\":6957,\"name\":\"mshp-d7376461-cloth_1795186365565_T1\"},\"unit\":{\"id\":1,\"name\":\"штуки\",\"shortName\":\"шт\",\"active\":true},\"batches\":[{\"id\":\"eec9e4ea-dd40-4624-ac59-51a9d0946cb6\",\"name\":\"mshp-d7376461-batch-C\",\"amount\":3.0}],\"amount\":3.0}],\"createdBy\":\"vector\",\"createdAt\":\"2026-11-20T14:53:58.875014Z\"}],\"page\":{\"size\":100,\"number\":0,\"totalElements\":3,\"totalPages\":1}}"
+  }
+]

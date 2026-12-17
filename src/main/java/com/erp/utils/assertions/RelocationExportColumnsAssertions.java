@@ -15,13 +15,14 @@ public final class RelocationExportColumnsAssertions {
     public static final String SHEET = "Переміщення";
     public static final List<String> HEADERS = List.of("ID", "Надіслано", "Отримано", "Відправник",
             "Група відправника", "Отримувач", "Група отримувача", "Тип отримувача",
-            "Категорія", "Назва", "Кількість", "Од. виміру", "Накладна", "Статус", "Примітки", "Постачальник",
+            "Категорія", "Назва", "Назва в накладній", "Кількість", "Од. виміру", "Накладна", "Статус", "Примітки", "Постачальник",
             "Тип БЧ", "Тип Носія", "Завод", "Вага");
 
     public static List<String> headers(boolean batches, boolean global) {
-        var result = new ArrayList<>(HEADERS.subList(0, 16));
-        if (batches) result.addAll(12, List.of("Партія", "Тех карта"));
-        if (global) result.addAll(HEADERS.subList(16, 20));
+        int properties = HEADERS.indexOf("Тип БЧ");
+        var result = new ArrayList<>(HEADERS.subList(0, properties));
+        if (batches) result.addAll(result.indexOf("Накладна"), List.of("Партія", "Тех карта"));
+        if (global) result.addAll(HEADERS.subList(properties, HEADERS.size()));
         return List.copyOf(result);
     }
 

@@ -1,0 +1,5 @@
+# Create invoice
+
+```
+{"id":157,"supplier":{"id":16809,"name":"invoice-import-control-loc_1797343326690_T3"},"number":"IPe9323f3e0749-ui-identify-control","documentDate":"2026-12-15","status":"DRAFT","comment":null,"services":[{"id":16810,"name":"IPe9323f3e0749-service-loc_1797343333086_T3"}],"lines":[{"id":186,"position":0,"kind":"RESOURCE","resourceId":18171,"equipmentModelId":null,"itemName":"IPe9323f3e0749 Alpha","unit":"шт","accResourceId":null,"amount":1.0,"unitPrice":null,"nomenclatureCode":null,"documentUnit":null,"grade":null,"sum":null,"manualSum":null,"matched":0,"matches":[],"units":[]}],"files":[{"id":77,"name":"invoice.png","contentType":"image/png","createdAt":"2026-12-15T14:02:14.290529146Z","createdBy":"vector"}],"declared":1.0,"matched":0,"unit":"шт","awaitingGoods":false,"closedAt":null,"closedBy":null,"cancelledAt":null,"cancelledBy":null,"createdAt":"2026-12-15T14:02:14.279815015Z","createdBy":"vector","version":1,"operations":["EDIT","IDENTIFY","DELETE","ENTER","MATCH","CANCEL"],"closeBlockedBy":"FORBIDDEN","reopened":false,"sourceReceipt":null,"review":{"ready":false,"attention":[],"incompleteKits":[]}}
+```

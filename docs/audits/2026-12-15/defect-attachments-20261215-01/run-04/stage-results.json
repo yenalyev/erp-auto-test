@@ -1,0 +1,38 @@
+{
+  "importResult": {
+    "runId": 288,
+    "matched": 1,
+    "created": 1,
+    "updated": 0,
+    "skippedManual": 0,
+    "skippedOutOfScope": 0,
+    "unmatched": [],
+    "outOfScope": []
+  },
+  "readback": {
+    "id": 288,
+    "name": "AUTO Брак: вкладення — run-04",
+    "status": "COMPLETED",
+    "environment": "dev",
+    "version": null,
+    "assignee": "autotest",
+    "testPlanId": 63,
+    "testPlanName": "AUTO TP REQ-DEF-ATT",
+    "startedAt": "2026-12-15T12:30:07.32237",
+    "completedAt": "2026-12-15T12:30:07.389029",
+    "createdAt": "2026-12-15T12:30:07.32277",
+    "items": [
+      {
+        "id": 17907,
+        "testId": "TC-DEF-ATT-UI-13",
+        "title": "Реальний старий запис після міграції V252",
+        "status": "FAIL",
+        "actualResult": "Read-only legacy attachment discovery failed",
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-DEF-ATT-UI-13",
+        "executedAt": "2026-12-15T14:29:07.888"
+      }
+    ]
+  }
+}

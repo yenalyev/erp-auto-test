@@ -1,0 +1,18 @@
+{
+  "result": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"runId\": 311,\n  \"matched\": 4,\n  \"created\": 4,\n  \"updated\": 0,\n  \"skippedManual\": 0,\n  \"skippedOutOfScope\": 0,\n  \"unmatched\": [],\n  \"outOfScope\": []\n}"
+      }
+    ]
+  },
+  "run": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"id\": 311,\n  \"name\": \"AUTO leaf-stock-dev-20261029-attempt1 — leaf location stock\",\n  \"status\": \"COMPLETED\",\n  \"environment\": \"dev\",\n  \"version\": null,\n  \"assignee\": \"autotest\",\n  \"testPlanId\": 72,\n  \"testPlanName\": \"AUTO TP REQ-WMS-007\",\n  \"startedAt\": \"2026-10-29T14:03:42.931484\",\n  \"completedAt\": \"2026-10-29T14:03:43.136727\",\n  \"createdAt\": \"2026-10-29T14:03:42.931604\",\n  \"items\": [\n    {\n      \"id\": 20034,\n      \"testId\": \"TC-INV-LEAF-UI-001\",\n      \"title\": \"Додатний залишок leaf та партії\",\n      \"status\": \"SKIPPED\",\n      \"actualResult\": null,\n      \"comment\": null,\n      \"defectId\": null,\n      \"automationTestId\": \"TC-INV-LEAF-UI-001\",\n      \"executedAt\": \"2026-10-29T16:00:01\"\n    },\n    {\n      \"id\": 20035,\n      \"testId\": \"TC-INV-LEAF-UI-002\",\n      \"title\": \"Нульовий залишок leaf після пошуку\",\n      \"status\": \"SKIPPED\",\n      \"actualResult\": null,\n      \"comment\": null,\n      \"defectId\": null,\n      \"automationTestId\": \"TC-INV-LEAF-UI-002\",\n      \"executedAt\": \"2026-10-29T16:00:02\"\n    },\n    {\n      \"id\": 20036,\n      \"testId\": \"TC-INV-LEAF-UI-003\",\n      \"title\": \"Порожня дитина зберігає колонки батьківської локації\",\n      \"status\": \"PASS\",\n      \"actualResult\": null,\n      \"comment\": null,\n      \"defectId\": null,\n      \"automationTestId\": \"TC-INV-LEAF-UI-003\",\n      \"executedAt\": \"2026-10-29T15:59:27\"\n    },\n    {\n      \"id\": 20037,\n      \"testId\": \"TC-INV-LEAF-UI-004\",\n      \"title\": \"Дочірній запас і перехід після архівації\",\n      \"status\": \"SKIPPED\",\n      \"actualResult\": null,\n      \"comment\": null,\n      \"defectId\": null,\n      \"automationTestId\": \"TC-INV-LEAF-UI-004\",\n      \"executedAt\": \"2026-10-29T16:00:01\"\n    }\n  ]\n}"
+      }
+    ]
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "endpoint": "http://tcm.local",
+  "runs": [
+    {
+      "featureId": "REQ-WMS-EXPENSE",
+      "imported": {
+        "runId": 641,
+        "matched": 3,
+        "created": 3,
+        "updated": 0,
+        "skippedManual": 0,
+        "skippedOutOfScope": 0,
+        "unmatched": [],
+        "outOfScope": []
+      },
+      "run": {
+        "id": 641,
+        "name": "AUTO Списання витрат — expense-tooltip-dev-20261216-r2",
+        "status": "COMPLETED",
+        "environment": "dev",
+        "version": null,
+        "assignee": "autotest",
+        "testPlanId": 125,
+        "testPlanName": "AUTO TP REQ-WMS-EXPENSE",
+        "startedAt": "2026-12-16T08:07:20.703448",
+        "completedAt": "2026-12-16T08:07:20.895809",
+        "createdAt": "2026-12-16T08:07:20.703814",
+        "items": [
+          {
+            "id": 22050,
+            "testId": "TC-EXP-UI-007",
+            "title": "Повний довгий багаторядковий опис у tooltip",
+            "status": "FAIL",
+            "actualResult": "Diagnostic execution: test helper failed while moving pointer away via unavailable columnheader locator. Full tooltip text was displayed and matched before this test error. Error {\n  message='Timeout 30000ms exceeded.\n  name='TimeoutError\n  stack='TimeoutError: Timeout 30000ms exceeded.\n    at ProgressController.run (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-14386375704878233143\\package\\lib\\server\\progress.js:75:26)\n    at Frame.hover (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-14386375704878233143\\package\\lib\\server\\frames.js:1187:23)\n    at FrameDispatcher.hover (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-14386375704878233143\\package\\lib\\server\\dispatchers\\frameDispatcher.js:238:30)\n    at FrameDispatcher._handleCommand (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-14386375704878233143\\package\\lib\\server\\dispatchers\\dispatcher.js:94:40)\n    at DispatcherConnection.dispatch (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-14386375704878233143\\package\\lib\\server\\dispatchers\\dispatcher.js:361:39)\n}\nCall log:\n-   - waiting for getByRole(AriaRole.COLUMNHEADER, new Page.GetByRoleOptions().setName(\"Опис\").setExact(true))",
+            "comment": null,
+            "defectId": null,
+            "automationTestId": "TC-EXP-UI-007",
+            "executedAt": "2026-12-16T10:02:28"
+          },
+          {
+            "id": 22051,
+            "testId": "TC-EXP-UI-008",
+            "title": "Короткий опис і незалежні tooltip сусідніх записів",
+            "status": "FAIL",
+            "actualResult": "Diagnostic execution: test helper failed while moving pointer away via unavailable columnheader locator. Full tooltip text was displayed and matched before this test error. Error {\n  message='Timeout 30000ms exceeded.\n  name='TimeoutError\n  stack='TimeoutError: Timeout 30000ms exceeded.\n    at ProgressController.run (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-14386375704878233143\\package\\lib\\server\\progress.js:75:26)\n    at Frame.hover (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-14386375704878233143\\package\\lib\\server\\frames.js:1187:23)\n    at FrameDispatcher.hover (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-14386375704878233143\\package\\lib\\server\\dispatchers\\frameDispatcher.js:238:30)\n    at FrameDispatcher._handleCommand (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-14386375704878233143\\package\\lib\\server\\dispatchers\\dispatcher.js:94:40)\n    at DispatcherConnection.dispatch (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-14386375704878233143\\package\\lib\\server\\dispatchers\\dispatcher.js:361:39)\n}\nCall log:\n-   - waiting for getByRole(AriaRole.COLUMNHEADER, new Page.GetByRoleOptions().setName(\"Опис\").setExact(true))",
+            "comment": null,
+            "defectId": null,
+            "automationTestId": "TC-EXP-UI-008",
+            "executedAt": "2026-12-16T10:03:11"
+          },
+          {
+            "id": 22052,
+            "testId": "TC-EXP-UI-009",
+            "title": "Актуальний tooltip після UI-редагування опису",
+            "status": "FAIL",
+            "actualResult": "Diagnostic execution: test helper failed while moving pointer away via unavailable columnheader locator. Full tooltip text was displayed and matched before this test error. Error {\n  message='Timeout 30000ms exceeded.\n  name='TimeoutError\n  stack='TimeoutError: Timeout 30000ms exceeded.\n    at ProgressController.run (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-14386375704878233143\\package\\lib\\server\\progress.js:75:26)\n    at Frame.hover (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-14386375704878233143\\package\\lib\\server\\frames.js:1187:23)\n    at FrameDispatcher.hover (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-14386375704878233143\\package\\lib\\server\\dispatchers\\frameDispatcher.js:238:30)\n    at FrameDispatcher._handleCommand (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-14386375704878233143\\package\\lib\\server\\dispatchers\\dispatcher.js:94:40)\n    at DispatcherConnection.dispatch (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-14386375704878233143\\package\\lib\\server\\dispatchers\\dispatcher.js:361:39)\n}\nCall log:\n-   - waiting for getByRole(AriaRole.COLUMNHEADER, new Page.GetByRoleOptions().setName(\"Опис\").setExact(true))",
+            "comment": null,
+            "defectId": null,
+            "automationTestId": "TC-EXP-UI-009",
+            "executedAt": "2026-12-16T10:01:42"
+          }
+        ]
+      }
+    }
+  ],
+  "missingCases": []
+}

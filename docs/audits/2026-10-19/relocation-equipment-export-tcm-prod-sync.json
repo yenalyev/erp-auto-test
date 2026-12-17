@@ -1,0 +1,181 @@
+{
+  "caseUpdates": [
+    {
+      "projectId": 1,
+      "testId": "TC-REL-FLT-API-005",
+      "title": "тип і модель обладнання",
+      "expectedResult": "точний склад Excel збігається зі списком за моделлю, серійним та інвентарним номерами, напрямком, датою і примітками; size=1 не обрізає файл. Обрана модель без сусідньої; ресурсні переміщення не витікають; LOST equipment порожній.",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Змінити type на EQUIPMENT; перевірити точні ID та обидві моделі.",
+          "expectedText": "точний склад Excel збігається зі списком за моделлю, серійним та інвентарним номерами, напрямком, датою і примітками; size=1 не обрізає файл. Обрана модель без сусідньої; ресурсні переміщення не витікають; LOST equipment порожній."
+        },
+        {
+          "stepOrder": 2,
+          "actionText": "Експортувати обидві моделі; вибрати модель A й повторити експорт із size=1, потім вибрати B; повернути RESOURCE.",
+          "expectedText": "точний склад Excel збігається зі списком за моделлю, серійним та інвентарним номерами, напрямком, датою і примітками; size=1 не обрізає файл. Обрана модель без сусідньої; ресурсні переміщення не витікають; LOST equipment порожній."
+        }
+      ]
+    },
+    {
+      "projectId": 1,
+      "testId": "TC-REL-FLT-UI-003",
+      "title": "тоггл, умовні поля й параметри експорту",
+      "expectedResult": "ресурсні фільтри не надсилаються для обладнання; equipmentModelIds не надсилається для ресурсів; попередній ресурсний вибір відновлюється. Справжній Excel-download містить точний склад обладнання зі списку, включно із серійними та інвентарними номерами; колонка «Назва» включає серійний номер.",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Вибрати категорію A й A1, перейти до обладнання; вибрати модель A.",
+          "expectedText": "ресурсні фільтри не надсилаються для обладнання; equipmentModelIds не надсилається для ресурсів; попередній ресурсний вибір відновлюється. Справжній Excel-download містить точний склад обладнання зі списку, включно із серійними та інвентарними номерами; колонка «Назва» включає серійний номер."
+        },
+        {
+          "stepOrder": 2,
+          "actionText": "Перевірити відсутність ресурсних полів, точний вантаж, скріншот і download; повернутися до ресурсів.",
+          "expectedText": "ресурсні фільтри не надсилаються для обладнання; equipmentModelIds не надсилається для ресурсів; попередній ресурсний вибір відновлюється. Справжній Excel-download містить точний склад обладнання зі списку, включно із серійними та інвентарними номерами; колонка «Назва» включає серійний номер."
+        }
+      ]
+    }
+  ],
+  "importResponse": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"runId\": 134,\n  \"matched\": 2,\n  \"created\": 2,\n  \"updated\": 0,\n  \"skippedManual\": 0,\n  \"skippedOutOfScope\": 0,\n  \"unmatched\": [],\n  \"outOfScope\": []\n}"
+      }
+    ]
+  },
+  "verifiedRun": {
+    "id": 134,
+    "name": "AUTO Equipment Excel fix retest — dev ADMIN — 2 cases / 8 iterations PASS",
+    "status": "COMPLETED",
+    "environment": "dev",
+    "version": null,
+    "assignee": "autotest",
+    "testPlanId": 32,
+    "testPlanName": "AUTO TP REQ-REL-FILTERS",
+    "startedAt": "2026-10-19T11:16:33.390804",
+    "completedAt": "2026-10-19T11:16:33.539947",
+    "createdAt": "2026-10-19T11:16:33.390955",
+    "items": [
+      {
+        "id": 18879,
+        "testId": "TC-REL-FLT-API-005",
+        "title": "тип і модель обладнання",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-REL-FLT-API-005",
+        "executedAt": "2026-10-19T14:11:42"
+      },
+      {
+        "id": 18880,
+        "testId": "TC-REL-FLT-UI-003",
+        "title": "тоггл, умовні поля й параметри експорту",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-REL-FLT-UI-003",
+        "executedAt": "2026-10-19T14:13:09"
+      }
+    ]
+  },
+  "verifiedCases": [
+    {
+      "id": 1852,
+      "testId": "TC-REL-FLT-API-005",
+      "title": "тип і модель обладнання",
+      "description": "Автотест: com.erp.tests.functional.relocation.RelocationFiltersApiTest#equipmentTypeAndModelTrimMixedEquipment. Критерії: AC-01, AC-03, AC-05. Suites: relocation-filters, relocations, regression. Вимоги: docs/REQ-REL-FILTERS.md; повні кейси: docs/RELOCATION_FILTERS_TEST_CASES.md.",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "FUNCTIONAL",
+      "preconditions": "ERP dev; ADMIN; Chromium; ізольовані дані RelocationFiltersFixture.",
+      "testData": "Власні parent/child локації; ресурси A1=2, A2=3 у A, B1=5 у B; CREATED/CANCELLED/FINISHED/RETURNED/LOST, sibling і стара дата; дві моделі обладнання.",
+      "expectedResult": "точний склад Excel збігається зі списком за моделлю, серійним та інвентарним номерами, напрямком, датою і примітками; size=1 не обрізає файл. Обрана модель без сусідньої; ресурсні переміщення не витікають; LOST equipment порожній.",
+      "tags": "relocation,filters,excel,automated,catalog-mutation",
+      "author": "ai-mcp",
+      "jiraIssueKey": null,
+      "dependencies": null,
+      "automation": true,
+      "apiAutomationIds": [
+        "TC-REL-FLT-API-005"
+      ],
+      "uiAutomationIds": [],
+      "parameterized": false,
+      "executionStatus": "PASS",
+      "executionStatusSource": "AUTO",
+      "executionStatusAt": "2026-10-19T14:11:42",
+      "executionStatusComment": null,
+      "acceptanceCriterionId": 737,
+      "acId": "AC-01",
+      "featureDbId": 156,
+      "featureId": "REQ-REL-FILTERS",
+      "featureTitle": "Спільні фільтри Видано/Отримано та відфільтрований Excel",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Змінити type на EQUIPMENT; перевірити точні ID та обидві моделі.",
+          "expectedText": "точний склад Excel збігається зі списком за моделлю, серійним та інвентарним номерами, напрямком, датою і примітками; size=1 не обрізає файл. Обрана модель без сусідньої; ресурсні переміщення не витікають; LOST equipment порожній."
+        },
+        {
+          "stepOrder": 2,
+          "actionText": "Експортувати обидві моделі; вибрати модель A й повторити експорт із size=1, потім вибрати B; повернути RESOURCE.",
+          "expectedText": "точний склад Excel збігається зі списком за моделлю, серійним та інвентарним номерами, напрямком, датою і примітками; size=1 не обрізає файл. Обрана модель без сусідньої; ресурсні переміщення не витікають; LOST equipment порожній."
+        }
+      ],
+      "createdAt": "2026-10-15T14:11:44.163452",
+      "updatedAt": "2026-10-19T11:16:33.489251"
+    },
+    {
+      "id": 1860,
+      "testId": "TC-REL-FLT-UI-003",
+      "title": "тоггл, умовні поля й параметри експорту",
+      "description": "Автотест: com.erp.tests.ui.RelocationFiltersUiTest#toggleSwitchesFieldsAndExcludesInactiveFilterParameters. Критерії: AC-01, AC-03, AC-05. Suites: relocation-filters, relocations, regression. Вимоги: docs/REQ-REL-FILTERS.md; повні кейси: docs/RELOCATION_FILTERS_TEST_CASES.md.",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "UI",
+      "preconditions": "ERP dev; ADMIN; Chromium; ізольовані дані RelocationFiltersFixture.",
+      "testData": "Власні parent/child локації; ресурси A1=2, A2=3 у A, B1=5 у B; CREATED/CANCELLED/FINISHED/RETURNED/LOST, sibling і стара дата; дві моделі обладнання.",
+      "expectedResult": "ресурсні фільтри не надсилаються для обладнання; equipmentModelIds не надсилається для ресурсів; попередній ресурсний вибір відновлюється. Справжній Excel-download містить точний склад обладнання зі списку, включно із серійними та інвентарними номерами; колонка «Назва» включає серійний номер.",
+      "tags": "relocation,filters,excel,automated,catalog-mutation",
+      "author": "ai-mcp",
+      "jiraIssueKey": null,
+      "dependencies": null,
+      "automation": true,
+      "apiAutomationIds": [],
+      "uiAutomationIds": [
+        "TC-REL-FLT-UI-003"
+      ],
+      "parameterized": false,
+      "executionStatus": "PASS",
+      "executionStatusSource": "AUTO",
+      "executionStatusAt": "2026-10-19T14:13:09",
+      "executionStatusComment": null,
+      "acceptanceCriterionId": 737,
+      "acId": "AC-01",
+      "featureDbId": 156,
+      "featureId": "REQ-REL-FILTERS",
+      "featureTitle": "Спільні фільтри Видано/Отримано та відфільтрований Excel",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Вибрати категорію A й A1, перейти до обладнання; вибрати модель A.",
+          "expectedText": "ресурсні фільтри не надсилаються для обладнання; equipmentModelIds не надсилається для ресурсів; попередній ресурсний вибір відновлюється. Справжній Excel-download містить точний склад обладнання зі списку, включно із серійними та інвентарними номерами; колонка «Назва» включає серійний номер."
+        },
+        {
+          "stepOrder": 2,
+          "actionText": "Перевірити відсутність ресурсних полів, точний вантаж, скріншот і download; повернутися до ресурсів.",
+          "expectedText": "ресурсні фільтри не надсилаються для обладнання; equipmentModelIds не надсилається для ресурсів; попередній ресурсний вибір відновлюється. Справжній Excel-download містить точний склад обладнання зі списку, включно із серійними та інвентарними номерами; колонка «Назва» включає серійний номер."
+        }
+      ],
+      "createdAt": "2026-10-15T14:12:00.632737",
+      "updatedAt": "2026-10-19T11:16:33.54783"
+    }
+  ],
+  "devConnectorError": "fetch failed; configured endpoint localhost:8100; local dev responds at localhost:18100"
+}
+

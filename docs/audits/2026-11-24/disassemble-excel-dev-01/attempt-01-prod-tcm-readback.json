@@ -1,0 +1,345 @@
+{
+  "endpoint": "http://tcm.local",
+  "feature": {
+    "id": 99,
+    "featureId": "REQ-MFG-DIS",
+    "title": "Розбір",
+    "description": "Розбір змінює запаси предмета розбору й отриманих компонентів на обраній локації.",
+    "documentation": "# Розбір\n\nРозбір фіксує, скільки виробів або ресурсів розібрали на локації та які компоненти отримали. Після створення запису запас предмета розбору зменшується, а отриманих компонентів — збільшується. Зміна кількості перераховує ці залишки. Видалення запису скасовує відповідні зміни запасів. Запаси інших локацій не змінюються.\n\n## Номер партії\nДля нового розбору форма пропонує номер за датою, локацією та предметом розбору з позначкою «Р-». До вибору предмета номер містить дату й локацію. Його можна змінити вручну до збереження; після зміни дати форма пропонує новий початковий номер.\n\nЗаписи розбору переглядають у журналі розбору.\n\n## Кілька техкарт в один день\nЗа кількох доступних техкарт вибір карти додає її ID до автоматичного номера партії: виготовлення `dd.MM.yyyy-locationId-resourceId-techMapId`, розбір `Р-dd.MM.yyyy-locationId-resourceId-techMapId`. При зміні карти старий ID замінюється без накопичення. За однієї доступної карти ID не додається. Ручний номер при зміні карти зберігається; зміна дати знову генерує номер з актуальним ID.\n\nОновлений тест-план і нові сценарії: [REQ-MFG-AUTO-BATCH](http://tcm.lab/projects/1?feature=158). Наявні кейси збережено під їхніми ID; результати dev фіксуються окремо.\n\n<!-- disassemble-excel:start -->\n## Експорт Розбору в Excel\n\nВимога користувача від 23.11.2026: на сторінці Виробництво, тип робіт «Розбір», додати експорт в Excel.\nAC-03: експорт доступний у цьому типі робіт та завантажує Excel із даними Розбору.\nПеревірки: доступність кнопки; завантаження валідного XLSX з датою, локацією, продуктом, категорією, обсягом та примітками\nвласних записів, включно з багаторядковими примітками; виключення іншої локації та іншого ресурсу тієї ж локації;\nнезмінність записів і залишків після експорту. API: читач production.read на власній локації;\nвідхилення чужої та змішаної області storageIds із HTTP 403.\nКористувач 23.11.2026 погодив шість достатніх колонок: номер партії й техкарта не обов’язкові; додаткові колонки дозволені.\nНазви аркушів, порядок стовпців і формат порожнього експорту окремо не погоджені.\nАвтоматизація: DisassembleExcelExportUiTest, DisassembleExcelExportApiTest; suite disassemble-excel-export;\nADMIN та ізольований читач; ERP dev. Пагінація, категорія, порожній результат і повна матриця ролей цим scope не покриті.\n<!-- disassemble-excel:end -->",
+    "module": "MFG",
+    "priority": "HIGH",
+    "status": "ACTIVE",
+    "treeDepth": 1,
+    "parentFeatureId": "REQ-MFG",
+    "acceptanceCriteria": [
+      {
+        "id": 402,
+        "acId": "AC-01",
+        "text": "Створення розбору зменшує запас предмета розбору й збільшує запаси отриманих компонентів на обраній локації. Зміна кількості перераховує ці залишки; видалення запису скасовує зміни. Запаси інших локацій залишаються без змін.",
+        "featureDbId": 99,
+        "featureId": "REQ-MFG-DIS",
+        "featureTitle": "Розбір",
+        "testIds": [
+          "TC-DIS-001",
+          "TC-DIS-002",
+          "TC-DIS-003",
+          "TC-DIS-004",
+          "TC-DIS-005",
+          "TC-DIS-006",
+          "TC-DIS-007"
+        ]
+      },
+      {
+        "id": 643,
+        "acId": "AC-02",
+        "text": "Для розбору автоматичний номер має Р-префікс, дату, ID локації та предмета. За кількох доступних техкарт вибір додає ID карти, зміна карти замінює суфікс; одна карта не додає ID. Ручний номер при виборі предмета/карти/локації зберігається. Зміна дати формує новий номер з актуальним ID карти.",
+        "featureDbId": 99,
+        "featureId": "REQ-MFG-DIS",
+        "featureTitle": "Розбір",
+        "testIds": [
+          "TC-DIS-008"
+        ]
+      },
+      {
+        "id": 1016,
+        "acId": "AC-03",
+        "text": "На сторінці «Виробництво» для типу робіт «Розбір» доступний експорт в Excel: дата, локація, продукт, категорія продукту, об’єм і примітки. Номер партії й техкарта не обов’язкові (уточнення користувача 23.11.2026); додаткові колонки дозволені.",
+        "featureDbId": 99,
+        "featureId": "REQ-MFG-DIS",
+        "featureTitle": "Розбір",
+        "testIds": [
+          "TC-DIS-XLSX-API-001",
+          "TC-DIS-XLSX-API-002",
+          "TC-DIS-XLSX-UI-001",
+          "TC-DIS-XLSX-UI-002"
+        ]
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": 2457,
+      "testId": "TC-DIS-XLSX-UI-001",
+      "title": "Розбір: доступна активна кнопка експорту в Excel",
+      "description": "src/test/java/com/erp/tests/ui/DisassembleExcelExportUiTest.java#exportIsAvailableForDisassemble",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "UI",
+      "preconditions": "dev; ADMIN для arrange; власні динамічні локації та читач; cleanup навіть при FAIL.",
+      "testData": null,
+      "expectedResult": "Для типу робіт Розбір відображається активна кнопка Експорт в Excel.",
+      "tags": "production,disassemble,excel,automated",
+      "author": "ai-mcp",
+      "jiraIssueKey": null,
+      "dependencies": null,
+      "automation": true,
+      "apiAutomationIds": [],
+      "uiAutomationIds": [
+        "TC-DIS-XLSX-UI-001"
+      ],
+      "parameterized": false,
+      "executionStatus": "PASS",
+      "executionStatusSource": "AUTO",
+      "executionStatusAt": "2026-11-24T11:01:28",
+      "executionStatusComment": null,
+      "acceptanceCriterionId": 1016,
+      "acId": "AC-03",
+      "featureDbId": 99,
+      "featureId": "REQ-MFG-DIS",
+      "featureTitle": "Розбір",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Відкрити Виробництво на створеній production-локації як ADMIN.",
+          "expectedText": null
+        },
+        {
+          "stepOrder": 2,
+          "actionText": "Вибрати Тип робіт → Розбір та знайти створену партію.",
+          "expectedText": null
+        },
+        {
+          "stepOrder": 3,
+          "actionText": "Перевірити видимість та активність кнопки Експорт в Excel.",
+          "expectedText": null
+        }
+      ],
+      "createdAt": "2026-11-24T08:57:01.917621",
+      "updatedAt": "2026-11-24T09:03:52.067599"
+    },
+    {
+      "id": 2458,
+      "testId": "TC-DIS-XLSX-UI-002",
+      "title": "Розбір: завантажений Excel містить дані обраної локації",
+      "description": "src/test/java/com/erp/tests/ui/DisassembleExcelExportUiTest.java#downloadedWorkbookContainsDisassembleRecords",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "UI",
+      "preconditions": "dev; ADMIN для arrange; власні динамічні локації та читач; cleanup навіть при FAIL.",
+      "testData": null,
+      "expectedResult": "Браузер завантажив валідний .xlsx з двома власними записами: дата, локація, продукт, категорія продукту, числовий об’єм і багаторядкові примітки. Інша локація та інший ресурс тієї ж локації виключені; записи й залишки незмінні. Номер партії та техкарта необов’язкові; додаткові колонки дозволені.",
+      "tags": "production,disassemble,excel,automated",
+      "author": "ai-mcp",
+      "jiraIssueKey": null,
+      "dependencies": null,
+      "automation": true,
+      "apiAutomationIds": [],
+      "uiAutomationIds": [
+        "TC-DIS-XLSX-UI-002"
+      ],
+      "parameterized": false,
+      "executionStatus": "PASS",
+      "executionStatusSource": "AUTO",
+      "executionStatusAt": "2026-11-24T11:01:16",
+      "executionStatusComment": null,
+      "acceptanceCriterionId": 1016,
+      "acId": "AC-03",
+      "featureDbId": 99,
+      "featureId": "REQ-MFG-DIS",
+      "featureTitle": "Розбір",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Створити власні parent/source/дві production-локації, ресурси, техкарти та чотири записи Розбору (2.5, 4, 7 на іншій локації, 9 іншого ресурсу). Зберегти багаторядкові примітки першого запису; перевірити GET.",
+          "expectedText": null
+        },
+        {
+          "stepOrder": 2,
+          "actionText": "Зберегти знімок записів і залишків обох локацій.",
+          "expectedText": null
+        },
+        {
+          "stepOrder": 3,
+          "actionText": "Відкрити Виробництво → Розбір на першій локації; пошук за ресурсом.",
+          "expectedText": null
+        },
+        {
+          "stepOrder": 4,
+          "actionText": "Натиснути Експорт в Excel та прочитати файл із browser download.",
+          "expectedText": null
+        },
+        {
+          "stepOrder": 5,
+          "actionText": "Зіставити дані файла з fixture та повторно прочитати записи й залишки.",
+          "expectedText": null
+        }
+      ],
+      "createdAt": "2026-11-24T08:57:02.105774",
+      "updatedAt": "2026-11-24T09:03:52.128455"
+    },
+    {
+      "id": 2459,
+      "testId": "TC-DIS-XLSX-API-001",
+      "title": "Розбір: читач локації експортує відфільтровані дані",
+      "description": "src/test/java/com/erp/tests/functional/disassemble/DisassembleExcelExportApiTest.java#scopedReaderExportsFilteredWorkbook",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "FUNCTIONAL",
+      "preconditions": "dev; ADMIN для arrange; власні динамічні локації та читач; cleanup навіть при FAIL.",
+      "testData": null,
+      "expectedResult": "HTTP 200, attachment .xlsx; точні два записи, обсяги 2.5 і 4, дата та багаторядкові примітки. Чужа локація й інший ресурс відсутні. Чотири записи та залишки обох локацій незмінні.",
+      "tags": "production,disassemble,excel,automated",
+      "author": "ai-mcp",
+      "jiraIssueKey": null,
+      "dependencies": null,
+      "automation": true,
+      "apiAutomationIds": [
+        "TC-DIS-XLSX-API-001"
+      ],
+      "uiAutomationIds": [],
+      "parameterized": false,
+      "executionStatus": "SKIPPED",
+      "executionStatusSource": "AUTO",
+      "executionStatusAt": "2026-11-24T11:00:48",
+      "executionStatusComment": null,
+      "acceptanceCriterionId": 1016,
+      "acId": "AC-03",
+      "featureDbId": 99,
+      "featureId": "REQ-MFG-DIS",
+      "featureTitle": "Розбір",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Підготувати чотири власні записи й ізольованого користувача з production.read лише на основній локації.",
+          "expectedText": null
+        },
+        {
+          "stepOrder": 2,
+          "actionText": "GET export-analytics/disassemble зі storageIds, product та startDate=endDate=даті запису як читач.",
+          "expectedText": null
+        },
+        {
+          "stepOrder": 3,
+          "actionText": "Прочитати XLSX; зіставити всі рядки; повторити GET записів і залишків.",
+          "expectedText": null
+        }
+      ],
+      "createdAt": "2026-11-24T08:57:02.302753",
+      "updatedAt": "2026-11-24T09:03:51.967742"
+    },
+    {
+      "id": 2460,
+      "testId": "TC-DIS-XLSX-API-002",
+      "title": "Розбір: експорт чужої та змішаної області заборонено",
+      "description": "src/test/java/com/erp/tests/functional/disassemble/DisassembleExcelExportApiTest.java#foreignAndMixedLocationExportsAreForbidden",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "FUNCTIONAL",
+      "preconditions": "dev; ADMIN для arrange; власні динамічні локації та читач; cleanup навіть при FAIL.",
+      "testData": null,
+      "expectedResult": "Обидва запити повертають 403; записи й залишки основної та контрольної локацій незмінні.",
+      "tags": "production,disassemble,excel,automated",
+      "author": "ai-mcp",
+      "jiraIssueKey": null,
+      "dependencies": null,
+      "automation": true,
+      "apiAutomationIds": [
+        "TC-DIS-XLSX-API-002"
+      ],
+      "uiAutomationIds": [],
+      "parameterized": false,
+      "executionStatus": "SKIPPED",
+      "executionStatusSource": "AUTO",
+      "executionStatusAt": "2026-11-24T11:00:48",
+      "executionStatusComment": null,
+      "acceptanceCriterionId": 1016,
+      "acId": "AC-03",
+      "featureDbId": 99,
+      "featureId": "REQ-MFG-DIS",
+      "featureTitle": "Розбір",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Підготувати читача з production.read лише на першій створеній локації; підтвердити effective permissions.",
+          "expectedText": null
+        },
+        {
+          "stepOrder": 2,
+          "actionText": "GET export-analytics/disassemble зі storageIds=[чужа], потім [дозволена, чужа].",
+          "expectedText": null
+        },
+        {
+          "stepOrder": 3,
+          "actionText": "Перевірити 403 для обох запитів і повторно прочитати записи та залишки.",
+          "expectedText": null
+        }
+      ],
+      "createdAt": "2026-11-24T08:57:02.486139",
+      "updatedAt": "2026-11-24T09:03:52.025131"
+    }
+  ],
+  "verified": true,
+  "run": {
+    "id": 353,
+    "name": "AUTO Розбір — Excel — dev — disassemble-excel-dev-20261124-01",
+    "status": "COMPLETED",
+    "environment": "dev",
+    "version": null,
+    "assignee": "autotest",
+    "testPlanId": 23,
+    "testPlanName": "AUTO TP REQ-MFG-DIS",
+    "startedAt": "2026-11-24T09:03:51.889812",
+    "completedAt": "2026-11-24T09:03:52.119147",
+    "createdAt": "2026-11-24T09:03:51.88993",
+    "items": [
+      {
+        "id": 20283,
+        "testId": "TC-DIS-XLSX-API-001",
+        "title": "Розбір: читач локації експортує відфільтровані дані",
+        "status": "SKIPPED",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-DIS-XLSX-API-001",
+        "executedAt": "2026-11-24T11:00:48"
+      },
+      {
+        "id": 20284,
+        "testId": "TC-DIS-XLSX-API-002",
+        "title": "Розбір: експорт чужої та змішаної області заборонено",
+        "status": "SKIPPED",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-DIS-XLSX-API-002",
+        "executedAt": "2026-11-24T11:00:48"
+      },
+      {
+        "id": 20285,
+        "testId": "TC-DIS-XLSX-UI-001",
+        "title": "Розбір: доступна активна кнопка експорту в Excel",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-DIS-XLSX-UI-001",
+        "executedAt": "2026-11-24T11:01:28"
+      },
+      {
+        "id": 20286,
+        "testId": "TC-DIS-XLSX-UI-002",
+        "title": "Розбір: завантажений Excel містить дані обраної локації",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-DIS-XLSX-UI-002",
+        "executedAt": "2026-11-24T11:01:16"
+      }
+    ]
+  },
+  "importResponse": {
+    "runId": 353,
+    "matched": 4,
+    "created": 4,
+    "updated": 0,
+    "skippedManual": 0,
+    "skippedOutOfScope": 0,
+    "unmatched": [],
+    "outOfScope": []
+  }
+}

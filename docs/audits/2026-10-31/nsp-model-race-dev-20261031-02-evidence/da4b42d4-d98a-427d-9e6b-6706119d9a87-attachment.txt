@@ -1,0 +1,51 @@
+Request method:	POST
+Request URI:	https://dev.cukerochka.sbs/server/api/v1/non-series-production
+Proxy:			<none>
+Request params:	<none>
+Query params:	<none>
+Form params:	<none>
+Path params:	<none>
+Headers:		Accept=application/json, application/javascript, text/javascript, text/json
+				Content-Type=application/json
+Cookies: <redacted>
+Multiparts:		<none>
+Body:
+{
+    "productKind": "EQUIPMENT",
+    "equipment": {
+        "modelName": "nsp-output-0b585355-e19e-4577-b890-8664db4af0cb",
+        "categoryId": 275,
+        "parameters": {
+            
+        },
+        "serialNumbers": [
+            "nsp-output-0b585355-e19e-4577-b890-8664db4af0cb-1",
+            "nsp-output-0b585355-e19e-4577-b890-8664db4af0cb-2"
+        ]
+    },
+    "start": [
+        2026,
+        10,
+        31
+    ],
+    "end": [
+        2026,
+        10,
+        31
+    ],
+    "workerQty": 1,
+    "product": null,
+    "productResourceId": null,
+    "newProduct": null,
+    "amount": 2,
+    "description": "nsp-output-0b585355-e19e-4577-b890-8664db4af0cb",
+    "status": null,
+    "storageId": 6976,
+    "resourceUsageList": [
+        {
+            "resourceId": 6890,
+            "amount": 11.0,
+            "batchUuid": null
+        }
+    ]
+}

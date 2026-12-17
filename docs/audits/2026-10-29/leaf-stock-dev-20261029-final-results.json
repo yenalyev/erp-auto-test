@@ -1,0 +1,61 @@
+{
+  "runId": "leaf-stock-dev-20261029-final",
+  "environment": "dev",
+  "counts": {
+    "PASS": 4
+  },
+  "results": [
+    {
+      "name": "emptyChildPreservesParentBreakdown",
+      "status": "PASS",
+      "durationMs": 22085,
+      "testCaseId": "TC-INV-LEAF-UI-003",
+      "executedAt": "2026-10-29T16:03:40"
+    },
+    {
+      "name": "leafShowsOneQuantityAndBatches",
+      "status": "PASS",
+      "durationMs": 8891,
+      "testCaseId": "TC-INV-LEAF-UI-001",
+      "executedAt": "2026-10-29T16:04:16"
+    },
+    {
+      "name": "parentBreakdownThenArchivedChildReturnsToLeaf",
+      "status": "PASS",
+      "durationMs": 15383,
+      "testCaseId": "TC-INV-LEAF-UI-004",
+      "executedAt": "2026-10-29T16:04:35"
+    },
+    {
+      "name": "zeroLeafDoesNotDuplicateQuantity",
+      "status": "PASS",
+      "durationMs": 13134,
+      "testCaseId": "TC-INV-LEAF-UI-002",
+      "executedAt": "2026-10-29T16:05:02"
+    }
+  ],
+  "configurationFailures": [],
+  "cleanup": [
+    {
+      "name": "cleanupLeafStock",
+      "status": "PASS",
+      "durationMs": 13535
+    },
+    {
+      "name": "cleanupLeafStock",
+      "status": "PASS",
+      "durationMs": 9564
+    },
+    {
+      "name": "cleanupLeafStock",
+      "status": "PASS",
+      "durationMs": 11033
+    },
+    {
+      "name": "cleanupLeafStock",
+      "status": "PASS",
+      "durationMs": 10201
+    }
+  ],
+  "evidence": "docs/audits/2026-10-29/leaf-stock-evidence/leaf-stock-dev-20261029-final"
+}

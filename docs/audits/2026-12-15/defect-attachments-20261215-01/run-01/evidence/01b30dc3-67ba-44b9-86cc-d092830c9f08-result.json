@@ -1,0 +1,377 @@
+{
+  "uuid": "01b30dc3-67ba-44b9-86cc-d092830c9f08",
+  "historyId": "3ad278782a9ed3eb23ddaeb0c4c168ab",
+  "fullName": "com.erp.tests.functional.defect.DefectAttachmentsApiTest.editIncludesExistingBytes",
+  "labels": [
+    {
+      "name": "package",
+      "value": "com.erp.tests.functional.defect.DefectAttachmentsApiTest"
+    },
+    {
+      "name": "testClass",
+      "value": "com.erp.tests.functional.defect.DefectAttachmentsApiTest"
+    },
+    {
+      "name": "testMethod",
+      "value": "editIncludesExistingBytes"
+    },
+    {
+      "name": "parentSuite",
+      "value": "Defect attachments"
+    },
+    {
+      "name": "suite",
+      "value": "Attachment API"
+    },
+    {
+      "name": "subSuite",
+      "value": "com.erp.tests.functional.defect.DefectAttachmentsApiTest"
+    },
+    {
+      "name": "host",
+      "value": "Laptop"
+    },
+    {
+      "name": "thread",
+      "value": "8992@Laptop.main(3)"
+    },
+    {
+      "name": "framework",
+      "value": "testng"
+    },
+    {
+      "name": "language",
+      "value": "java"
+    },
+    {
+      "name": "feature",
+      "value": "REQ-DEF-ATT: Multiple attachments"
+    },
+    {
+      "name": "epic",
+      "value": "Defects"
+    },
+    {
+      "name": "testCaseId",
+      "value": "TC-DEF-ATT-API-06"
+    }
+  ],
+  "links": [
+    {
+      "name": "TestCase",
+      "url": "TC-DEF-ATT-API-06",
+      "type": "tms"
+    }
+  ],
+  "name": "[TC-DEF-ATT-API-06] editIncludesExistingBytes",
+  "status": "failed",
+  "statusDetails": {
+    "known": false,
+    "muted": false,
+    "flaky": false,
+    "message": "\r\nMultiple Failures (3 failures)\r\n-- failure 1 --\r\n[{\"id\":782,\"date\":\"2026-12-15\",\"storage\":{\"id\":16692,\"name\":\"def-att-2f2f18dc-loc_1797336304649_T3\"},\"resource\":{\"id\":18121,\"name\":\"def-att-2f2f18dc_1797336306423_T3\"},\"resourceNonSeries\":false,\"description\":\"def-att-2f2f18dc\",\"amount\":1.0,\"type\":\"STORAGE\",\"relocationId\":null,\"productionProcessId\":null,\"sender\":null,\"isProduced\":false,\"defectBatches\":[{\"batchUuid\":\"450e4659-2886-43fb-8531-a525f886b579\",\"batchNumber\":\"Партія невідомого походження\",\"isProduced\":false,\"amount\":1.0}],\"writeOffAmount\":0,\"writeOffs\":[],\"attachments\":[{\"url\":\"/defects/782/attachments/782-2a514776-aa4f-44be-a6cd-d404e0c88d92.pdf\",\"name\":\"stored.pdf\"},{\"url\":\"/defects/782/attachments/782-af959ff9-87d3-4c07-8690-035ed830fd97.pdf\",\"name\":\"new.pdf\"}]}] \r\nExpecting actual:\r\n  200\r\nto be in:\r\n  [400, 413, 422]\r\nat DefectAttachmentsApiTest.lambda$rejectUpdate$1(DefectAttachmentsApiTest.java:185)\r\n-- failure 2 --\r\nexpected: \"{\"id\":782,\"date\":\"2026-12-15\",\"storage\":{\"id\":16692,\"name\":\"def-att-2f2f18dc-loc_1797336304649_T3\"},\"resource\":{\"id\":18121,\"name\":\"def-att-2f2f18dc_1797336306423_T3\"},\"resourceNonSeries\":false,\"description\":\"def-att-2f2f18dc\",\"amount\":1.00000,\"type\":\"STORAGE\",\"relocationId\":null,\"productionProcessId\":null,\"sender\":null,\"isProduced\":false,\"defectBatches\":[{\"batchUuid\":\"450e4659-2886-43fb-8531-a525f886b579\",\"batchNumber\":\"Партія невідомого походження\",\"isProduced\":false,\"amount\":1.00000}],\"writeOffAmount\":0,\"writeOffs\":[],\"attachments\":[{\"url\":\"/defects/782/attachments/782-2a514776-aa4f-44be-a6cd-d404e0c88d92.pdf\",\"name\":\"stored.pdf\"}]}\"\r\n but was: \"{\"id\":782,\"date\":\"2026-12-15\",\"storage\":{\"id\":16692,\"name\":\"def-att-2f2f18dc-loc_1797336304649_T3\"},\"resource\":{\"id\":18121,\"name\":\"def-att-2f2f18dc_1797336306423_T3\"},\"resourceNonSeries\":false,\"description\":\"def-att-2f2f18dc\",\"amount\":1.00000,\"type\":\"STORAGE\",\"relocationId\":null,\"productionProcessId\":null,\"sender\":null,\"isProduced\":false,\"defectBatches\":[{\"batchUuid\":\"450e4659-2886-43fb-8531-a525f886b579\",\"batchNumber\":\"Партія невідомого походження\",\"isProduced\":false,\"amount\":1.00000}],\"writeOffAmount\":0,\"writeOffs\":[],\"attachments\":[{\"url\":\"/defects/782/attachments/782-2a514776-aa4f-44be-a6cd-d404e0c88d92.pdf\",\"name\":\"stored.pdf\"},{\"url\":\"/defects/782/attachments/782-af959ff9-87d3-4c07-8690-035ed830fd97.pdf\",\"name\":\"new.pdf\"}]}\"\r\nat DefectAttachmentsApiTest.lambda$rejectUpdate$1(DefectAttachmentsApiTest.java:186)\r\n-- failure 3 --\r\nexpected: \"{\"content\":[{\"id\":23246,\"resource\":{\"accountingReconciliations\":null,\"active\":true,\"assetCategory\":\"REGULAR\",\"category\":{\"id\":1,\"name\":\"Ресурс\"},\"id\":18121,\"imagePath\":null,\"name\":\"def-att-2f2f18dc_1797336306423_T3\",\"nonSeries\":false,\"notes\":null,\"properties\":[],\"resourceFaitaAlias\":null,\"responsibleUnit\":\"NONE\",\"unit\":{\"id\":1,\"name\":\"штуки\",\"shortName\":\"шт\",\"active\":true},\"updatedAt\":\"2026-12-15T12:05:06.304034Z\"},\"amount\":96.00000,\"bookedAmount\":0,\"weight\":0,\"alertLimit\":null,\"version\":11}],\"page\":{\"size\":500,\"number\":0,\"totalElements\":1,\"totalPages\":1}}\"\r\n but was: \"{\"content\":[{\"id\":23246,\"resource\":{\"accountingReconciliations\":null,\"active\":true,\"assetCategory\":\"REGULAR\",\"category\":{\"id\":1,\"name\":\"Ресурс\"},\"id\":18121,\"imagePath\":null,\"name\":\"def-att-2f2f18dc_1797336306423_T3\",\"nonSeries\":false,\"notes\":null,\"properties\":[],\"resourceFaitaAlias\":null,\"responsibleUnit\":\"NONE\",\"unit\":{\"id\":1,\"name\":\"штуки\",\"shortName\":\"шт\",\"active\":true},\"updatedAt\":\"2026-12-15T12:05:06.304034Z\"},\"amount\":96.00000,\"bookedAmount\":0,\"weight\":0,\"alertLimit\":null,\"version\":13}],\"page\":{\"size\":500,\"number\":0,\"totalElements\":1,\"totalPages\":1}}\"\r\nat DefectAttachmentsApiTest.lambda$rejectUpdate$1(DefectAttachmentsApiTest.java:187)",
+    "trace": "org.assertj.core.error.AssertJMultipleFailuresError: \r\nMultiple Failures (3 failures)\r\n-- failure 1 --\r\n[{\"id\":782,\"date\":\"2026-12-15\",\"storage\":{\"id\":16692,\"name\":\"def-att-2f2f18dc-loc_1797336304649_T3\"},\"resource\":{\"id\":18121,\"name\":\"def-att-2f2f18dc_1797336306423_T3\"},\"resourceNonSeries\":false,\"description\":\"def-att-2f2f18dc\",\"amount\":1.0,\"type\":\"STORAGE\",\"relocationId\":null,\"productionProcessId\":null,\"sender\":null,\"isProduced\":false,\"defectBatches\":[{\"batchUuid\":\"450e4659-2886-43fb-8531-a525f886b579\",\"batchNumber\":\"Партія невідомого походження\",\"isProduced\":false,\"amount\":1.0}],\"writeOffAmount\":0,\"writeOffs\":[],\"attachments\":[{\"url\":\"/defects/782/attachments/782-2a514776-aa4f-44be-a6cd-d404e0c88d92.pdf\",\"name\":\"stored.pdf\"},{\"url\":\"/defects/782/attachments/782-af959ff9-87d3-4c07-8690-035ed830fd97.pdf\",\"name\":\"new.pdf\"}]}] \r\nExpecting actual:\r\n  200\r\nto be in:\r\n  [400, 413, 422]\r\nat DefectAttachmentsApiTest.lambda$rejectUpdate$1(DefectAttachmentsApiTest.java:185)\r\n-- failure 2 --\r\nexpected: \"{\"id\":782,\"date\":\"2026-12-15\",\"storage\":{\"id\":16692,\"name\":\"def-att-2f2f18dc-loc_1797336304649_T3\"},\"resource\":{\"id\":18121,\"name\":\"def-att-2f2f18dc_1797336306423_T3\"},\"resourceNonSeries\":false,\"description\":\"def-att-2f2f18dc\",\"amount\":1.00000,\"type\":\"STORAGE\",\"relocationId\":null,\"productionProcessId\":null,\"sender\":null,\"isProduced\":false,\"defectBatches\":[{\"batchUuid\":\"450e4659-2886-43fb-8531-a525f886b579\",\"batchNumber\":\"Партія невідомого походження\",\"isProduced\":false,\"amount\":1.00000}],\"writeOffAmount\":0,\"writeOffs\":[],\"attachments\":[{\"url\":\"/defects/782/attachments/782-2a514776-aa4f-44be-a6cd-d404e0c88d92.pdf\",\"name\":\"stored.pdf\"}]}\"\r\n but was: \"{\"id\":782,\"date\":\"2026-12-15\",\"storage\":{\"id\":16692,\"name\":\"def-att-2f2f18dc-loc_1797336304649_T3\"},\"resource\":{\"id\":18121,\"name\":\"def-att-2f2f18dc_1797336306423_T3\"},\"resourceNonSeries\":false,\"description\":\"def-att-2f2f18dc\",\"amount\":1.00000,\"type\":\"STORAGE\",\"relocationId\":null,\"productionProcessId\":null,\"sender\":null,\"isProduced\":false,\"defectBatches\":[{\"batchUuid\":\"450e4659-2886-43fb-8531-a525f886b579\",\"batchNumber\":\"Партія невідомого походження\",\"isProduced\":false,\"amount\":1.00000}],\"writeOffAmount\":0,\"writeOffs\":[],\"attachments\":[{\"url\":\"/defects/782/attachments/782-2a514776-aa4f-44be-a6cd-d404e0c88d92.pdf\",\"name\":\"stored.pdf\"},{\"url\":\"/defects/782/attachments/782-af959ff9-87d3-4c07-8690-035ed830fd97.pdf\",\"name\":\"new.pdf\"}]}\"\r\nat DefectAttachmentsApiTest.lambda$rejectUpdate$1(DefectAttachmentsApiTest.java:186)\r\n-- failure 3 --\r\nexpected: \"{\"content\":[{\"id\":23246,\"resource\":{\"accountingReconciliations\":null,\"active\":true,\"assetCategory\":\"REGULAR\",\"category\":{\"id\":1,\"name\":\"Ресурс\"},\"id\":18121,\"imagePath\":null,\"name\":\"def-att-2f2f18dc_1797336306423_T3\",\"nonSeries\":false,\"notes\":null,\"properties\":[],\"resourceFaitaAlias\":null,\"responsibleUnit\":\"NONE\",\"unit\":{\"id\":1,\"name\":\"штуки\",\"shortName\":\"шт\",\"active\":true},\"updatedAt\":\"2026-12-15T12:05:06.304034Z\"},\"amount\":96.00000,\"bookedAmount\":0,\"weight\":0,\"alertLimit\":null,\"version\":11}],\"page\":{\"size\":500,\"number\":0,\"totalElements\":1,\"totalPages\":1}}\"\r\n but was: \"{\"content\":[{\"id\":23246,\"resource\":{\"accountingReconciliations\":null,\"active\":true,\"assetCategory\":\"REGULAR\",\"category\":{\"id\":1,\"name\":\"Ресурс\"},\"id\":18121,\"imagePath\":null,\"name\":\"def-att-2f2f18dc_1797336306423_T3\",\"nonSeries\":false,\"notes\":null,\"properties\":[],\"resourceFaitaAlias\":null,\"responsibleUnit\":\"NONE\",\"unit\":{\"id\":1,\"name\":\"штуки\",\"shortName\":\"шт\",\"active\":true},\"updatedAt\":\"2026-12-15T12:05:06.304034Z\"},\"amount\":96.00000,\"bookedAmount\":0,\"weight\":0,\"alertLimit\":null,\"version\":13}],\"page\":{\"size\":500,\"number\":0,\"totalElements\":1,\"totalPages\":1}}\"\r\nat DefectAttachmentsApiTest.lambda$rejectUpdate$1(DefectAttachmentsApiTest.java:187)\r\n\tat com.erp.tests.functional.defect.DefectAttachmentsApiTest.lambda$rejectUpdate$0(DefectAttachmentsApiTest.java:184)\r\n\tat io.qameta.allure.Allure.lambda$step$0(Allure.java:113)\r\n\tat io.qameta.allure.Allure.lambda$step$1(Allure.java:127)\r\n\tat io.qameta.allure.Allure.step(Allure.java:181)\r\n\tat io.qameta.allure.Allure.step(Allure.java:125)\r\n\tat io.qameta.allure.Allure.step(Allure.java:112)\r\n\tat com.erp.tests.functional.defect.DefectAttachmentsApiTest.rejectUpdate(DefectAttachmentsApiTest.java:180)\r\n\tat com.erp.tests.functional.defect.DefectAttachmentsApiTest.editIncludesExistingBytes(DefectAttachmentsApiTest.java:84)\r\n\tat java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)\r\n\tat java.base/java.lang.reflect.Method.invoke(Method.java:565)\r\n\tat org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)\r\n\tat org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:686)\r\n\tat org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)\r\n\tat org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)\r\n\tat org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:992)\r\n\tat org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)\r\n\tat org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)\r\n\tat org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)\r\n\tat java.base/java.util.ArrayList.forEach(ArrayList.java:1604)\r\n\tat org.testng.TestRunner.privateRun(TestRunner.java:739)\r\n\tat org.testng.TestRunner.run(TestRunner.java:614)\r\n\tat org.testng.SuiteRunner.runTest(SuiteRunner.java:421)\r\n\tat org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)\r\n\tat org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)\r\n\tat org.testng.SuiteRunner.run(SuiteRunner.java:312)\r\n\tat org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)\r\n\tat org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)\r\n\tat org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)\r\n\tat org.testng.TestNG.runSuitesLocally(TestNG.java:1208)\r\n\tat org.testng.TestNG.runSuites(TestNG.java:1112)\r\n\tat org.testng.TestNG.run(TestNG.java:1079)\r\n\tat org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:308)\r\n\tat org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:71)\r\n\tat org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:113)\r\n\tat org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)\r\n\tat org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)\r\n\tat org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)\r\n\tat org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)\r\n"
+  },
+  "stage": "finished",
+  "description": "Відомий дефект у source: лише розмір нових parts. Очікування: stored30 + new21 відхилено атомарно.",
+  "steps": [
+    {
+      "name": "Multipart request + повторне читання створеного браку",
+      "status": "passed",
+      "stage": "finished",
+      "steps": [
+        {
+          "name": "API: save defect null with ordered attachments as ADMIN",
+          "status": "passed",
+          "stage": "finished",
+          "steps": [],
+          "attachments": [
+            {
+              "name": "HTTP Request",
+              "source": "1635dc4a-e664-4b0c-bced-c3f0a5c0bec9-attachment.txt.md",
+              "type": "text/plain"
+            },
+            {
+              "name": "HTTP Response",
+              "source": "b8a70219-8dab-4177-8278-066abcbd54f8-attachment.txt.md",
+              "type": "text/plain"
+            }
+          ],
+          "parameters": [
+            {
+              "name": "defectId",
+              "value": "null"
+            },
+            {
+              "name": "request",
+              "value": "DefectRequest(date=2026-12-15, storageId=16692, resourceId=18121, description=def-att-2f2f18dc, amount=1.0, type=STORAGE, relocationId=null, productionProcessId=null, isProduced=false, defectBatches=null)"
+            },
+            {
+              "name": "role",
+              "value": "ADMIN"
+            },
+            {
+              "name": "files",
+              "value": "[UploadFile[name=stored.pdf, mimeType=application/pdf, bytes=[B@48830a3f]]"
+            }
+          ],
+          "start": 1797336392897,
+          "stop": 1797336439521
+        }
+      ],
+      "attachments": [],
+      "parameters": [
+        {
+          "name": "id",
+          "value": "null"
+        },
+        {
+          "name": "request",
+          "value": "DefectRequest(date=2026-12-15, storageId=16692, resourceId=18121, description=def-att-2f2f18dc, amount=1.0, type=STORAGE, relocationId=null, productionProcessId=null, isProduced=false, defectBatches=null)"
+        },
+        {
+          "name": "files",
+          "value": "[UploadFile[name=stored.pdf, mimeType=application/pdf, bytes=[B@48830a3f]]"
+        }
+      ],
+      "start": 1797336392897,
+      "stop": 1797336439542
+    },
+    {
+      "name": "Stored attachments + new files must obey aggregate limits atomically",
+      "status": "failed",
+      "statusDetails": {
+        "known": false,
+        "muted": false,
+        "flaky": false,
+        "message": "\r\nMultiple Failures (3 failures)\r\n-- failure 1 --\r\n[{\"id\":782,\"date\":\"2026-12-15\",\"storage\":{\"id\":16692,\"name\":\"def-att-2f2f18dc-loc_1797336304649_T3\"},\"resource\":{\"id\":18121,\"name\":\"def-att-2f2f18dc_1797336306423_T3\"},\"resourceNonSeries\":false,\"description\":\"def-att-2f2f18dc\",\"amount\":1.0,\"type\":\"STORAGE\",\"relocationId\":null,\"productionProcessId\":null,\"sender\":null,\"isProduced\":false,\"defectBatches\":[{\"batchUuid\":\"450e4659-2886-43fb-8531-a525f886b579\",\"batchNumber\":\"Партія невідомого походження\",\"isProduced\":false,\"amount\":1.0}],\"writeOffAmount\":0,\"writeOffs\":[],\"attachments\":[{\"url\":\"/defects/782/attachments/782-2a514776-aa4f-44be-a6cd-d404e0c88d92.pdf\",\"name\":\"stored.pdf\"},{\"url\":\"/defects/782/attachments/782-af959ff9-87d3-4c07-8690-035ed830fd97.pdf\",\"name\":\"new.pdf\"}]}] \r\nExpecting actual:\r\n  200\r\nto be in:\r\n  [400, 413, 422]\r\nat DefectAttachmentsApiTest.lambda$rejectUpdate$1(DefectAttachmentsApiTest.java:185)\r\n-- failure 2 --\r\nexpected: \"{\"id\":782,\"date\":\"2026-12-15\",\"storage\":{\"id\":16692,\"name\":\"def-att-2f2f18dc-loc_1797336304649_T3\"},\"resource\":{\"id\":18121,\"name\":\"def-att-2f2f18dc_1797336306423_T3\"},\"resourceNonSeries\":false,\"description\":\"def-att-2f2f18dc\",\"amount\":1.00000,\"type\":\"STORAGE\",\"relocationId\":null,\"productionProcessId\":null,\"sender\":null,\"isProduced\":false,\"defectBatches\":[{\"batchUuid\":\"450e4659-2886-43fb-8531-a525f886b579\",\"batchNumber\":\"Партія невідомого походження\",\"isProduced\":false,\"amount\":1.00000}],\"writeOffAmount\":0,\"writeOffs\":[],\"attachments\":[{\"url\":\"/defects/782/attachments/782-2a514776-aa4f-44be-a6cd-d404e0c88d92.pdf\",\"name\":\"stored.pdf\"}]}\"\r\n but was: \"{\"id\":782,\"date\":\"2026-12-15\",\"storage\":{\"id\":16692,\"name\":\"def-att-2f2f18dc-loc_1797336304649_T3\"},\"resource\":{\"id\":18121,\"name\":\"def-att-2f2f18dc_1797336306423_T3\"},\"resourceNonSeries\":false,\"description\":\"def-att-2f2f18dc\",\"amount\":1.00000,\"type\":\"STORAGE\",\"relocationId\":null,\"productionProcessId\":null,\"sender\":null,\"isProduced\":false,\"defectBatches\":[{\"batchUuid\":\"450e4659-2886-43fb-8531-a525f886b579\",\"batchNumber\":\"Партія невідомого походження\",\"isProduced\":false,\"amount\":1.00000}],\"writeOffAmount\":0,\"writeOffs\":[],\"attachments\":[{\"url\":\"/defects/782/attachments/782-2a514776-aa4f-44be-a6cd-d404e0c88d92.pdf\",\"name\":\"stored.pdf\"},{\"url\":\"/defects/782/attachments/782-af959ff9-87d3-4c07-8690-035ed830fd97.pdf\",\"name\":\"new.pdf\"}]}\"\r\nat DefectAttachmentsApiTest.lambda$rejectUpdate$1(DefectAttachmentsApiTest.java:186)\r\n-- failure 3 --\r\nexpected: \"{\"content\":[{\"id\":23246,\"resource\":{\"accountingReconciliations\":null,\"active\":true,\"assetCategory\":\"REGULAR\",\"category\":{\"id\":1,\"name\":\"Ресурс\"},\"id\":18121,\"imagePath\":null,\"name\":\"def-att-2f2f18dc_1797336306423_T3\",\"nonSeries\":false,\"notes\":null,\"properties\":[],\"resourceFaitaAlias\":null,\"responsibleUnit\":\"NONE\",\"unit\":{\"id\":1,\"name\":\"штуки\",\"shortName\":\"шт\",\"active\":true},\"updatedAt\":\"2026-12-15T12:05:06.304034Z\"},\"amount\":96.00000,\"bookedAmount\":0,\"weight\":0,\"alertLimit\":null,\"version\":11}],\"page\":{\"size\":500,\"number\":0,\"totalElements\":1,\"totalPages\":1}}\"\r\n but was: \"{\"content\":[{\"id\":23246,\"resource\":{\"accountingReconciliations\":null,\"active\":true,\"assetCategory\":\"REGULAR\",\"category\":{\"id\":1,\"name\":\"Ресурс\"},\"id\":18121,\"imagePath\":null,\"name\":\"def-att-2f2f18dc_1797336306423_T3\",\"nonSeries\":false,\"notes\":null,\"properties\":[],\"resourceFaitaAlias\":null,\"responsibleUnit\":\"NONE\",\"unit\":{\"id\":1,\"name\":\"штуки\",\"shortName\":\"шт\",\"active\":true},\"updatedAt\":\"2026-12-15T12:05:06.304034Z\"},\"amount\":96.00000,\"bookedAmount\":0,\"weight\":0,\"alertLimit\":null,\"version\":13}],\"page\":{\"size\":500,\"number\":0,\"totalElements\":1,\"totalPages\":1}}\"\r\nat DefectAttachmentsApiTest.lambda$rejectUpdate$1(DefectAttachmentsApiTest.java:187)",
+        "trace": "org.assertj.core.error.AssertJMultipleFailuresError: \r\nMultiple Failures (3 failures)\r\n-- failure 1 --\r\n[{\"id\":782,\"date\":\"2026-12-15\",\"storage\":{\"id\":16692,\"name\":\"def-att-2f2f18dc-loc_1797336304649_T3\"},\"resource\":{\"id\":18121,\"name\":\"def-att-2f2f18dc_1797336306423_T3\"},\"resourceNonSeries\":false,\"description\":\"def-att-2f2f18dc\",\"amount\":1.0,\"type\":\"STORAGE\",\"relocationId\":null,\"productionProcessId\":null,\"sender\":null,\"isProduced\":false,\"defectBatches\":[{\"batchUuid\":\"450e4659-2886-43fb-8531-a525f886b579\",\"batchNumber\":\"Партія невідомого походження\",\"isProduced\":false,\"amount\":1.0}],\"writeOffAmount\":0,\"writeOffs\":[],\"attachments\":[{\"url\":\"/defects/782/attachments/782-2a514776-aa4f-44be-a6cd-d404e0c88d92.pdf\",\"name\":\"stored.pdf\"},{\"url\":\"/defects/782/attachments/782-af959ff9-87d3-4c07-8690-035ed830fd97.pdf\",\"name\":\"new.pdf\"}]}] \r\nExpecting actual:\r\n  200\r\nto be in:\r\n  [400, 413, 422]\r\nat DefectAttachmentsApiTest.lambda$rejectUpdate$1(DefectAttachmentsApiTest.java:185)\r\n-- failure 2 --\r\nexpected: \"{\"id\":782,\"date\":\"2026-12-15\",\"storage\":{\"id\":16692,\"name\":\"def-att-2f2f18dc-loc_1797336304649_T3\"},\"resource\":{\"id\":18121,\"name\":\"def-att-2f2f18dc_1797336306423_T3\"},\"resourceNonSeries\":false,\"description\":\"def-att-2f2f18dc\",\"amount\":1.00000,\"type\":\"STORAGE\",\"relocationId\":null,\"productionProcessId\":null,\"sender\":null,\"isProduced\":false,\"defectBatches\":[{\"batchUuid\":\"450e4659-2886-43fb-8531-a525f886b579\",\"batchNumber\":\"Партія невідомого походження\",\"isProduced\":false,\"amount\":1.00000}],\"writeOffAmount\":0,\"writeOffs\":[],\"attachments\":[{\"url\":\"/defects/782/attachments/782-2a514776-aa4f-44be-a6cd-d404e0c88d92.pdf\",\"name\":\"stored.pdf\"}]}\"\r\n but was: \"{\"id\":782,\"date\":\"2026-12-15\",\"storage\":{\"id\":16692,\"name\":\"def-att-2f2f18dc-loc_1797336304649_T3\"},\"resource\":{\"id\":18121,\"name\":\"def-att-2f2f18dc_1797336306423_T3\"},\"resourceNonSeries\":false,\"description\":\"def-att-2f2f18dc\",\"amount\":1.00000,\"type\":\"STORAGE\",\"relocationId\":null,\"productionProcessId\":null,\"sender\":null,\"isProduced\":false,\"defectBatches\":[{\"batchUuid\":\"450e4659-2886-43fb-8531-a525f886b579\",\"batchNumber\":\"Партія невідомого походження\",\"isProduced\":false,\"amount\":1.00000}],\"writeOffAmount\":0,\"writeOffs\":[],\"attachments\":[{\"url\":\"/defects/782/attachments/782-2a514776-aa4f-44be-a6cd-d404e0c88d92.pdf\",\"name\":\"stored.pdf\"},{\"url\":\"/defects/782/attachments/782-af959ff9-87d3-4c07-8690-035ed830fd97.pdf\",\"name\":\"new.pdf\"}]}\"\r\nat DefectAttachmentsApiTest.lambda$rejectUpdate$1(DefectAttachmentsApiTest.java:186)\r\n-- failure 3 --\r\nexpected: \"{\"content\":[{\"id\":23246,\"resource\":{\"accountingReconciliations\":null,\"active\":true,\"assetCategory\":\"REGULAR\",\"category\":{\"id\":1,\"name\":\"Ресурс\"},\"id\":18121,\"imagePath\":null,\"name\":\"def-att-2f2f18dc_1797336306423_T3\",\"nonSeries\":false,\"notes\":null,\"properties\":[],\"resourceFaitaAlias\":null,\"responsibleUnit\":\"NONE\",\"unit\":{\"id\":1,\"name\":\"штуки\",\"shortName\":\"шт\",\"active\":true},\"updatedAt\":\"2026-12-15T12:05:06.304034Z\"},\"amount\":96.00000,\"bookedAmount\":0,\"weight\":0,\"alertLimit\":null,\"version\":11}],\"page\":{\"size\":500,\"number\":0,\"totalElements\":1,\"totalPages\":1}}\"\r\n but was: \"{\"content\":[{\"id\":23246,\"resource\":{\"accountingReconciliations\":null,\"active\":true,\"assetCategory\":\"REGULAR\",\"category\":{\"id\":1,\"name\":\"Ресурс\"},\"id\":18121,\"imagePath\":null,\"name\":\"def-att-2f2f18dc_1797336306423_T3\",\"nonSeries\":false,\"notes\":null,\"properties\":[],\"resourceFaitaAlias\":null,\"responsibleUnit\":\"NONE\",\"unit\":{\"id\":1,\"name\":\"штуки\",\"shortName\":\"шт\",\"active\":true},\"updatedAt\":\"2026-12-15T12:05:06.304034Z\"},\"amount\":96.00000,\"bookedAmount\":0,\"weight\":0,\"alertLimit\":null,\"version\":13}],\"page\":{\"size\":500,\"number\":0,\"totalElements\":1,\"totalPages\":1}}\"\r\nat DefectAttachmentsApiTest.lambda$rejectUpdate$1(DefectAttachmentsApiTest.java:187)\r\n\tat com.erp.tests.functional.defect.DefectAttachmentsApiTest.lambda$rejectUpdate$0(DefectAttachmentsApiTest.java:184)\r\n\tat io.qameta.allure.Allure.lambda$step$0(Allure.java:113)\r\n\tat io.qameta.allure.Allure.lambda$step$1(Allure.java:127)\r\n\tat io.qameta.allure.Allure.step(Allure.java:181)\r\n\tat io.qameta.allure.Allure.step(Allure.java:125)\r\n\tat io.qameta.allure.Allure.step(Allure.java:112)\r\n\tat com.erp.tests.functional.defect.DefectAttachmentsApiTest.rejectUpdate(DefectAttachmentsApiTest.java:180)\r\n\tat com.erp.tests.functional.defect.DefectAttachmentsApiTest.editIncludesExistingBytes(DefectAttachmentsApiTest.java:84)\r\n\tat java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)\r\n\tat java.base/java.lang.reflect.Method.invoke(Method.java:565)\r\n\tat org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)\r\n\tat org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:686)\r\n\tat org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)\r\n\tat org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)\r\n\tat org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:992)\r\n\tat org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)\r\n\tat org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)\r\n\tat org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)\r\n\tat java.base/java.util.ArrayList.forEach(ArrayList.java:1604)\r\n\tat org.testng.TestRunner.privateRun(TestRunner.java:739)\r\n\tat org.testng.TestRunner.run(TestRunner.java:614)\r\n\tat org.testng.SuiteRunner.runTest(SuiteRunner.java:421)\r\n\tat org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)\r\n\tat org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)\r\n\tat org.testng.SuiteRunner.run(SuiteRunner.java:312)\r\n\tat org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)\r\n\tat org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)\r\n\tat org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)\r\n\tat org.testng.TestNG.runSuitesLocally(TestNG.java:1208)\r\n\tat org.testng.TestNG.runSuites(TestNG.java:1112)\r\n\tat org.testng.TestNG.run(TestNG.java:1079)\r\n\tat org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:308)\r\n\tat org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:71)\r\n\tat org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:113)\r\n\tat org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)\r\n\tat org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)\r\n\tat org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)\r\n\tat org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)\r\n"
+      },
+      "stage": "finished",
+      "steps": [
+        {
+          "name": "API Request: GET /api/v1/defects/{id}?storageId={storageId} [default] → DefectResponse as ADMIN",
+          "status": "passed",
+          "stage": "finished",
+          "steps": [],
+          "attachments": [
+            {
+              "name": "HTTP Request",
+              "source": "168229a5-1c28-4897-ad64-422768d136d4-attachment.txt.md",
+              "type": "text/plain"
+            },
+            {
+              "name": "HTTP Response",
+              "source": "fda7a914-0cb0-4208-9b33-f1ff1d316cc1-attachment.txt.md",
+              "type": "text/plain"
+            }
+          ],
+          "parameters": [
+            {
+              "name": "endpoint",
+              "value": "GET /api/v1/defects/{id}?storageId={storageId} [default] → DefectResponse"
+            },
+            {
+              "name": "role",
+              "value": "ADMIN"
+            },
+            {
+              "name": "requestBody",
+              "value": "null"
+            },
+            {
+              "name": "pathParams",
+              "value": "[782, 16692]"
+            }
+          ],
+          "start": 1797336439566,
+          "stop": 1797336439868
+        },
+        {
+          "name": "API Request: GET /api/v1/storages/{id}/inventory?size=500 [default] → List<StorageItemResponse> as ADMIN",
+          "status": "passed",
+          "stage": "finished",
+          "steps": [],
+          "attachments": [
+            {
+              "name": "HTTP Request",
+              "source": "37f2dadf-44d5-4574-a677-87c6d7d270f2-attachment.txt.md",
+              "type": "text/plain"
+            },
+            {
+              "name": "HTTP Response",
+              "source": "68dcfc86-c866-4ac3-a632-c60a192fb54a-attachment.txt.md",
+              "type": "text/plain"
+            }
+          ],
+          "parameters": [
+            {
+              "name": "endpoint",
+              "value": "GET /api/v1/storages/{id}/inventory?size=500 [default] → List<StorageItemResponse>"
+            },
+            {
+              "name": "role",
+              "value": "ADMIN"
+            },
+            {
+              "name": "requestBody",
+              "value": "null"
+            },
+            {
+              "name": "pathParams",
+              "value": "[16692]"
+            }
+          ],
+          "start": 1797336439868,
+          "stop": 1797336440174
+        },
+        {
+          "name": "Multipart request + повторне читання створеного браку",
+          "status": "passed",
+          "stage": "finished",
+          "steps": [
+            {
+              "name": "API: save defect 782 with ordered attachments as ADMIN",
+              "status": "passed",
+              "stage": "finished",
+              "steps": [],
+              "attachments": [
+                {
+                  "name": "HTTP Request",
+                  "source": "5cafced4-559b-415f-9f37-baa84bd113dc-attachment.txt.md",
+                  "type": "text/plain"
+                },
+                {
+                  "name": "HTTP Response",
+                  "source": "27f89dfe-2909-4a3f-b876-23f491796e19-attachment.txt.md",
+                  "type": "text/plain"
+                }
+              ],
+              "parameters": [
+                {
+                  "name": "defectId",
+                  "value": "782"
+                },
+                {
+                  "name": "request",
+                  "value": "DefectRequest(date=2026-12-15, storageId=16692, resourceId=18121, description=def-att-2f2f18dc, amount=1.0, type=STORAGE, relocationId=null, productionProcessId=null, isProduced=false, defectBatches=null)"
+                },
+                {
+                  "name": "role",
+                  "value": "ADMIN"
+                },
+                {
+                  "name": "files",
+                  "value": "[UploadFile[name=new.pdf, mimeType=application/pdf, bytes=[B@5a253cca]]"
+                }
+              ],
+              "start": 1797336440176,
+              "stop": 1797336470099
+            }
+          ],
+          "attachments": [],
+          "parameters": [
+            {
+              "name": "id",
+              "value": "782"
+            },
+            {
+              "name": "request",
+              "value": "DefectRequest(date=2026-12-15, storageId=16692, resourceId=18121, description=def-att-2f2f18dc, amount=1.0, type=STORAGE, relocationId=null, productionProcessId=null, isProduced=false, defectBatches=null)"
+            },
+            {
+              "name": "files",
+              "value": "[UploadFile[name=new.pdf, mimeType=application/pdf, bytes=[B@5a253cca]]"
+            }
+          ],
+          "start": 1797336440174,
+          "stop": 1797336470099
+        },
+        {
+          "name": "API Request: GET /api/v1/defects/{id}?storageId={storageId} [default] → DefectResponse as ADMIN",
+          "status": "passed",
+          "stage": "finished",
+          "steps": [],
+          "attachments": [
+            {
+              "name": "HTTP Request",
+              "source": "cb0b78df-5bed-4638-98e2-f081239d4254-attachment.txt.md",
+              "type": "text/plain"
+            },
+            {
+              "name": "HTTP Response",
+              "source": "52589989-dac3-4807-a142-22464c40e71e-attachment.txt.md",
+              "type": "text/plain"
+            }
+          ],
+          "parameters": [
+            {
+              "name": "endpoint",
+              "value": "GET /api/v1/defects/{id}?storageId={storageId} [default] → DefectResponse"
+            },
+            {
+              "name": "role",
+              "value": "ADMIN"
+            },
+            {
+              "name": "requestBody",
+              "value": "null"
+            },
+            {
+              "name": "pathParams",
+              "value": "[782, 16692]"
+            }
+          ],
+          "start": 1797336470112,
+          "stop": 1797336470435
+        },
+        {
+          "name": "API Request: GET /api/v1/storages/{id}/inventory?size=500 [default] → List<StorageItemResponse> as ADMIN",
+          "status": "passed",
+          "stage": "finished",
+          "steps": [],
+          "attachments": [
+            {
+              "name": "HTTP Request",
+              "source": "8bb5f971-5063-4367-971b-d98c567c94f1-attachment.txt.md",
+              "type": "text/plain"
+            },
+            {
+              "name": "HTTP Response",
+              "source": "833c312b-fefa-49a8-b232-662b606d1ba8-attachment.txt.md",
+              "type": "text/plain"
+            }
+          ],
+          "parameters": [
+            {
+              "name": "endpoint",
+              "value": "GET /api/v1/storages/{id}/inventory?size=500 [default] → List<StorageItemResponse>"
+            },
+            {
+              "name": "role",
+              "value": "ADMIN"
+            },
+            {
+              "name": "requestBody",
+              "value": "null"
+            },
+            {
+              "name": "pathParams",
+              "value": "[16692]"
+            }
+          ],
+          "start": 1797336470438,
+          "stop": 1797336470702
+        }
+      ],
+      "attachments": [],
+      "parameters": [],
+      "start": 1797336439565,
+      "stop": 1797336470721
+    }
+  ],
+  "attachments": [],
+  "parameters": [],
+  "start": 1797336392885,
+  "stop": 1797336470723
+}

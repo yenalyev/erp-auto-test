@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testng-results ignored="0" total="4" passed="4" failed="0" skipped="0">
+  <reporter-output>
+  </reporter-output>
+  <suite started-at="2026-12-12T14:53:23 EET" name="Surefire suite" finished-at="2026-12-12T14:54:35 EET" duration-ms="71496">
+    <groups>
+    </groups>
+    <test started-at="2026-12-12T14:53:23 EET" name="Surefire test" finished-at="2026-12-12T14:54:35 EET" duration-ms="71496">
+      <class name="com.erp.tests.functional.analytics.RelocationExportColumnsApiTest">
+        <test-method is-config="true" signature="globalSetup()[pri:0, instance:com.erp.tests.functional.analytics.RelocationExportColumnsApiTest@100c8b75]" started-at="2026-12-12T14:53:17 EET" name="globalSetup" finished-at="2026-12-12T14:53:23 EET" duration-ms="6007" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- globalSetup -->
+        <test-method is-config="true" signature="baseTestClassSetup()[pri:0, instance:com.erp.tests.functional.analytics.RelocationExportColumnsApiTest@100c8b75]" started-at="2026-12-12T14:53:23 EET" name="baseTestClassSetup" finished-at="2026-12-12T14:53:23 EET" duration-ms="3" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- baseTestClassSetup -->
+        <test-method is-config="true" signature="setupFunctionalContext()[pri:0, instance:com.erp.tests.functional.analytics.RelocationExportColumnsApiTest@100c8b75]" started-at="2026-12-12T14:53:23 EET" name="setupFunctionalContext" finished-at="2026-12-12T14:53:23 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- setupFunctionalContext -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.analytics.RelocationExportColumnsApiTest@100c8b75]" started-at="2026-12-12T14:53:23 EET" name="testSetup" finished-at="2026-12-12T14:53:23 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="exactHeadersAndColumnOrder()[pri:1, instance:com.erp.tests.functional.analytics.RelocationExportColumnsApiTest@100c8b75]" started-at="2026-12-12T14:53:23 EET" name="exactHeadersAndColumnOrder" finished-at="2026-12-12T14:53:30 EET" duration-ms="6972" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- exactHeadersAndColumnOrder -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.analytics.RelocationExportColumnsApiTest@100c8b75]" started-at="2026-12-12T14:53:30 EET" name="testTeardown" finished-at="2026-12-12T14:53:30 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.analytics.RelocationExportColumnsApiTest@100c8b75]" started-at="2026-12-12T14:53:30 EET" name="testSetup" finished-at="2026-12-12T14:53:30 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="kindBelongsToRecipientRow()[pri:2, instance:com.erp.tests.functional.analytics.RelocationExportColumnsApiTest@100c8b75]" started-at="2026-12-12T14:53:30 EET" name="kindBelongsToRecipientRow" finished-at="2026-12-12T14:54:02 EET" duration-ms="31681" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- kindBelongsToRecipientRow -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.analytics.RelocationExportColumnsApiTest@100c8b75]" started-at="2026-12-12T14:54:02 EET" name="testTeardown" finished-at="2026-12-12T14:54:02 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.analytics.RelocationExportColumnsApiTest@100c8b75]" started-at="2026-12-12T14:54:02 EET" name="testSetup" finished-at="2026-12-12T14:54:02 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="excelMatchesBothJournalTabsWithoutDuplicatingBatchRows()[pri:5, instance:com.erp.tests.functional.analytics.RelocationExportColumnsApiTest@100c8b75]" started-at="2026-12-12T14:54:02 EET" name="excelMatchesBothJournalTabsWithoutDuplicatingBatchRows" finished-at="2026-12-12T14:54:06 EET" duration-ms="3845" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- excelMatchesBothJournalTabsWithoutDuplicatingBatchRows -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.analytics.RelocationExportColumnsApiTest@100c8b75]" started-at="2026-12-12T14:54:06 EET" name="testTeardown" finished-at="2026-12-12T14:54:06 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.analytics.RelocationExportColumnsApiTest@100c8b75]" started-at="2026-12-12T14:54:06 EET" name="testSetup" finished-at="2026-12-12T14:54:06 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="dateRangeIncludesTodayAndExcludesTomorrow()[pri:6, instance:com.erp.tests.functional.analytics.RelocationExportColumnsApiTest@100c8b75]" started-at="2026-12-12T14:54:06 EET" name="dateRangeIncludesTodayAndExcludesTomorrow" finished-at="2026-12-12T14:54:07 EET" duration-ms="1003" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- dateRangeIncludesTodayAndExcludesTomorrow -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.analytics.RelocationExportColumnsApiTest@100c8b75]" started-at="2026-12-12T14:54:07 EET" name="testTeardown" finished-at="2026-12-12T14:54:07 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="cleanup()[pri:0, instance:com.erp.tests.functional.analytics.RelocationExportColumnsApiTest@100c8b75]" started-at="2026-12-12T14:54:07 EET" name="cleanup" finished-at="2026-12-12T14:54:35 EET" duration-ms="27719" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanup -->
+        <test-method is-config="true" signature="classTeardown()[pri:0, instance:com.erp.tests.functional.analytics.RelocationExportColumnsApiTest@100c8b75]" started-at="2026-12-12T14:54:35 EET" name="classTeardown" finished-at="2026-12-12T14:54:35 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- classTeardown -->
+        <test-method is-config="true" signature="globalTeardown()[pri:0, instance:com.erp.tests.functional.analytics.RelocationExportColumnsApiTest@100c8b75]" started-at="2026-12-12T14:54:35 EET" name="globalTeardown" finished-at="2026-12-12T14:54:35 EET" duration-ms="81" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- globalTeardown -->
+      </class> <!-- com.erp.tests.functional.analytics.RelocationExportColumnsApiTest -->
+    </test> <!-- Surefire test -->
+  </suite> <!-- Surefire suite -->
+</testng-results>

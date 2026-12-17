@@ -23,5 +23,6 @@ public class DisassembleItemResponse {
     private List<ResourceUsageResponse> outputs;
     private LocalDate date;
     private String batchNumber;
+    private ShiftSnapshotResponse shift;
     private String notes;
 }

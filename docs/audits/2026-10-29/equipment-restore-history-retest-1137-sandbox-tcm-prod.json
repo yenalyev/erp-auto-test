@@ -1,0 +1,93 @@
+{
+  "import": {
+    "runId": 294,
+    "matched": 6,
+    "created": 6,
+    "updated": 0,
+    "skippedManual": 0,
+    "skippedOutOfScope": 0,
+    "unmatched": [],
+    "outOfScope": []
+  },
+  "readback": {
+    "id": 294,
+    "name": "AUTO Повернення зі списання — equipment-restore-history-dev-20261029-02",
+    "status": "COMPLETED",
+    "environment": "dev",
+    "version": null,
+    "assignee": "autotest",
+    "testPlanId": 68,
+    "testPlanName": "AUTO TP REQ-EQU-RESTORE-HISTORY",
+    "startedAt": "2026-10-29T09:41:14.464112",
+    "completedAt": "2026-10-29T09:41:14.681541",
+    "createdAt": "2026-10-29T09:41:14.464175",
+    "items": [
+      {
+        "id": 19959,
+        "testId": "TC-EQRH-API-001",
+        "title": "Збереження повернення без коментаря та з коментарем",
+        "status": "SKIPPED",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-EQRH-API-001",
+        "executedAt": "2026-10-29T11:40:06"
+      },
+      {
+        "id": 19960,
+        "testId": "TC-EQRH-API-002",
+        "title": "Повторні цикли списання та повернення",
+        "status": "SKIPPED",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-EQRH-API-002",
+        "executedAt": "2026-10-29T11:40:02"
+      },
+      {
+        "id": 19961,
+        "testId": "TC-EQRH-API-003",
+        "title": "Неавторизоване повернення відхиляється",
+        "status": "SKIPPED",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-EQRH-API-003",
+        "executedAt": "2026-10-29T11:39:58"
+      },
+      {
+        "id": 19962,
+        "testId": "TC-EQRH-API-004",
+        "title": "Ізоляція історії іншої локації",
+        "status": "SKIPPED",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-EQRH-API-004",
+        "executedAt": "2026-10-29T11:40:03"
+      },
+      {
+        "id": 19963,
+        "testId": "TC-EQRH-API-005",
+        "title": "Одночасне повернення не дублює запис",
+        "status": "SKIPPED",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-EQRH-API-005",
+        "executedAt": "2026-10-29T11:40:00"
+      },
+      {
+        "id": 19964,
+        "testId": "TC-EQRH-UI-001",
+        "title": "Повернення у деталях та Історії операцій після reload",
+        "status": "SKIPPED",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-EQRH-UI-001",
+        "executedAt": "2026-10-29T11:40:08"
+      }
+    ]
+  }
+}

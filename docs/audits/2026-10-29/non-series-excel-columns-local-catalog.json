@@ -1,0 +1,342 @@
+{
+  "baseUrl": "http://localhost:18100",
+  "feature": {
+    "created": false,
+    "updated": true
+  },
+  "acceptanceCriteria": {
+    "created": [],
+    "updated": [
+      "AC-01",
+      "AC-02",
+      "AC-03",
+      "AC-04",
+      "AC-05",
+      "AC-06",
+      "AC-07",
+      "AC-08",
+      "AC-09",
+      "AC-10"
+    ]
+  },
+  "testCases": {
+    "created": [],
+    "updated": [
+      "TC-NSP-XLSX-API-001",
+      "TC-NSP-XLSX-API-002",
+      "TC-NSP-XLSX-API-003",
+      "TC-NSP-XLSX-API-004",
+      "TC-NSP-XLSX-API-005",
+      "TC-NSP-XLSX-API-006",
+      "TC-NSP-XLSX-API-007",
+      "TC-NSP-XLSX-UI-001",
+      "TC-NSP-XLSX-UI-002",
+      "TC-NSP-XLSX-UI-003",
+      "TC-NSP-XLSX-UI-004",
+      "TC-NSP-XLSX-API-008",
+      "TC-NSP-XLSX-API-009",
+      "TC-NSP-XLSX-API-010",
+      "TC-NSP-XLSX-API-011",
+      "TC-NSP-XLSX-UI-005"
+    ]
+  },
+  "verification": {
+    "featureId": "REQ-NSP-EXCEL",
+    "parentFeatureId": "REQ-NON-SER-MAN",
+    "status": "ACTIVE",
+    "documentationLength": 17928,
+    "documentationSha256": "04cb055730531671bef8ea14285dda6f5830abf3b9432567116543b4b5ef050e",
+    "sourceDocumentationSha256": "04cb055730531671bef8ea14285dda6f5830abf3b9432567116543b4b5ef050e",
+    "requiredAcPresent": true,
+    "managedAcCount": 10,
+    "managedCaseCount": 16,
+    "automatedCaseCount": 16,
+    "manualCaseCount": 0,
+    "allCasesPresent": true,
+    "documentationMatchesSource": true,
+    "testCases": {
+      "TC-NSP-XLSX-API-001": {
+        "featureId": "REQ-NSP-EXCEL",
+        "acId": "AC-06",
+        "status": "ACTIVE",
+        "apiAutomationIds": [
+          "TC-NSP-XLSX-API-001"
+        ],
+        "uiAutomationIds": [],
+        "stepCount": 3
+      },
+      "TC-NSP-XLSX-API-002": {
+        "featureId": "REQ-NSP-EXCEL",
+        "acId": "AC-01",
+        "status": "ACTIVE",
+        "apiAutomationIds": [
+          "TC-NSP-XLSX-API-002"
+        ],
+        "uiAutomationIds": [],
+        "stepCount": 3
+      },
+      "TC-NSP-XLSX-API-003": {
+        "featureId": "REQ-NSP-EXCEL",
+        "acId": "AC-06",
+        "status": "ACTIVE",
+        "apiAutomationIds": [
+          "TC-NSP-XLSX-API-003"
+        ],
+        "uiAutomationIds": [],
+        "stepCount": 2
+      },
+      "TC-NSP-XLSX-API-004": {
+        "featureId": "REQ-NSP-EXCEL",
+        "acId": "AC-01",
+        "status": "ACTIVE",
+        "apiAutomationIds": [
+          "TC-NSP-XLSX-API-004"
+        ],
+        "uiAutomationIds": [],
+        "stepCount": 3
+      },
+      "TC-NSP-XLSX-API-005": {
+        "featureId": "REQ-NSP-EXCEL",
+        "acId": "AC-02",
+        "status": "ACTIVE",
+        "apiAutomationIds": [
+          "TC-NSP-XLSX-API-005"
+        ],
+        "uiAutomationIds": [],
+        "stepCount": 3
+      },
+      "TC-NSP-XLSX-API-006": {
+        "featureId": "REQ-NSP-EXCEL",
+        "acId": "AC-04",
+        "status": "ACTIVE",
+        "apiAutomationIds": [
+          "TC-NSP-XLSX-API-006"
+        ],
+        "uiAutomationIds": [],
+        "stepCount": 2
+      },
+      "TC-NSP-XLSX-API-007": {
+        "featureId": "REQ-NSP-EXCEL",
+        "acId": "AC-07",
+        "status": "ACTIVE",
+        "apiAutomationIds": [
+          "TC-NSP-XLSX-API-007"
+        ],
+        "uiAutomationIds": [],
+        "stepCount": 3
+      },
+      "TC-NSP-XLSX-UI-001": {
+        "featureId": "REQ-NSP-EXCEL",
+        "acId": "AC-01",
+        "status": "ACTIVE",
+        "apiAutomationIds": [],
+        "uiAutomationIds": [
+          "TC-NSP-XLSX-UI-001"
+        ],
+        "stepCount": 3
+      },
+      "TC-NSP-XLSX-UI-002": {
+        "featureId": "REQ-NSP-EXCEL",
+        "acId": "AC-03",
+        "status": "ACTIVE",
+        "apiAutomationIds": [],
+        "uiAutomationIds": [
+          "TC-NSP-XLSX-UI-002"
+        ],
+        "stepCount": 3
+      },
+      "TC-NSP-XLSX-UI-003": {
+        "featureId": "REQ-NSP-EXCEL",
+        "acId": "AC-04",
+        "status": "ACTIVE",
+        "apiAutomationIds": [],
+        "uiAutomationIds": [
+          "TC-NSP-XLSX-UI-003"
+        ],
+        "stepCount": 3
+      },
+      "TC-NSP-XLSX-UI-004": {
+        "featureId": "REQ-NSP-EXCEL",
+        "acId": "AC-05",
+        "status": "ACTIVE",
+        "apiAutomationIds": [],
+        "uiAutomationIds": [
+          "TC-NSP-XLSX-UI-004"
+        ],
+        "stepCount": 3
+      },
+      "TC-NSP-XLSX-API-008": {
+        "featureId": "REQ-NSP-EXCEL",
+        "acId": "AC-08",
+        "status": "ACTIVE",
+        "apiAutomationIds": [
+          "TC-NSP-XLSX-API-008"
+        ],
+        "uiAutomationIds": [],
+        "stepCount": 3
+      },
+      "TC-NSP-XLSX-API-009": {
+        "featureId": "REQ-NSP-EXCEL",
+        "acId": "AC-09",
+        "status": "ACTIVE",
+        "apiAutomationIds": [
+          "TC-NSP-XLSX-API-009"
+        ],
+        "uiAutomationIds": [],
+        "stepCount": 3
+      },
+      "TC-NSP-XLSX-API-010": {
+        "featureId": "REQ-NSP-EXCEL",
+        "acId": "AC-10",
+        "status": "ACTIVE",
+        "apiAutomationIds": [
+          "TC-NSP-XLSX-API-010"
+        ],
+        "uiAutomationIds": [],
+        "stepCount": 3
+      },
+      "TC-NSP-XLSX-API-011": {
+        "featureId": "REQ-NSP-EXCEL",
+        "acId": "AC-10",
+        "status": "ACTIVE",
+        "apiAutomationIds": [
+          "TC-NSP-XLSX-API-011"
+        ],
+        "uiAutomationIds": [],
+        "stepCount": 3
+      },
+      "TC-NSP-XLSX-UI-005": {
+        "featureId": "REQ-NSP-EXCEL",
+        "acId": "AC-08",
+        "status": "ACTIVE",
+        "apiAutomationIds": [],
+        "uiAutomationIds": [
+          "TC-NSP-XLSX-UI-005"
+        ],
+        "stepCount": 3
+      }
+    }
+  },
+  "finalVerification": {
+    "featureDbId": 154,
+    "allCaseContentMatches": true,
+    "counts": {
+      "PASS": 15,
+      "FAIL": 1
+    },
+    "cases": [
+      {
+        "testId": "TC-NSP-XLSX-API-001",
+        "id": 1820,
+        "status": "PASS",
+        "acId": "AC-06",
+        "automation": true
+      },
+      {
+        "testId": "TC-NSP-XLSX-API-002",
+        "id": 1821,
+        "status": "PASS",
+        "acId": "AC-01",
+        "automation": true
+      },
+      {
+        "testId": "TC-NSP-XLSX-API-003",
+        "id": 1822,
+        "status": "PASS",
+        "acId": "AC-06",
+        "automation": true
+      },
+      {
+        "testId": "TC-NSP-XLSX-API-004",
+        "id": 1823,
+        "status": "PASS",
+        "acId": "AC-01",
+        "automation": true
+      },
+      {
+        "testId": "TC-NSP-XLSX-API-005",
+        "id": 1824,
+        "status": "PASS",
+        "acId": "AC-02",
+        "automation": true
+      },
+      {
+        "testId": "TC-NSP-XLSX-API-006",
+        "id": 1825,
+        "status": "PASS",
+        "acId": "AC-04",
+        "automation": true
+      },
+      {
+        "testId": "TC-NSP-XLSX-API-007",
+        "id": 1826,
+        "status": "PASS",
+        "acId": "AC-07",
+        "automation": true
+      },
+      {
+        "testId": "TC-NSP-XLSX-UI-001",
+        "id": 1827,
+        "status": "PASS",
+        "acId": "AC-01",
+        "automation": true
+      },
+      {
+        "testId": "TC-NSP-XLSX-UI-002",
+        "id": 1828,
+        "status": "PASS",
+        "acId": "AC-03",
+        "automation": true
+      },
+      {
+        "testId": "TC-NSP-XLSX-UI-003",
+        "id": 1829,
+        "status": "PASS",
+        "acId": "AC-04",
+        "automation": true
+      },
+      {
+        "testId": "TC-NSP-XLSX-UI-004",
+        "id": 1830,
+        "status": "PASS",
+        "acId": "AC-05",
+        "automation": true
+      },
+      {
+        "testId": "TC-NSP-XLSX-API-008",
+        "id": 2219,
+        "status": "PASS",
+        "acId": "AC-08",
+        "automation": true
+      },
+      {
+        "testId": "TC-NSP-XLSX-API-009",
+        "id": 2220,
+        "status": "PASS",
+        "acId": "AC-09",
+        "automation": true
+      },
+      {
+        "testId": "TC-NSP-XLSX-API-010",
+        "id": 2221,
+        "status": "PASS",
+        "acId": "AC-10",
+        "automation": true
+      },
+      {
+        "testId": "TC-NSP-XLSX-API-011",
+        "id": 2246,
+        "status": "FAIL",
+        "acId": "AC-10",
+        "automation": true
+      },
+      {
+        "testId": "TC-NSP-XLSX-UI-005",
+        "id": 2222,
+        "status": "PASS",
+        "acId": "AC-08",
+        "automation": true
+      }
+    ]
+  }
+}

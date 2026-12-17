@@ -1,0 +1,46 @@
+{
+  "baseUrl": "http://tcm.lab",
+  "importPayload": {
+    "projectId": 1,
+    "featureId": 152,
+    "remoteRunId": "plan-analytics-excel-stable-dev-20261027-02-excel",
+    "environment": "dev",
+    "suite": "plan-analytics-usage-split",
+    "runName": "Аналітика для плану — успішний ретест Excel без вибору — dev",
+    "results": [
+      {
+        "testCaseId": "TC-PLAN-ANL-XLSX-API-003",
+        "status": "PASS",
+        "durationMs": 18463,
+        "executedAt": "2026-10-27T14:20:30",
+        "errorMessage": null
+      }
+    ]
+  },
+  "run": {
+    "id": 198,
+    "name": "AUTO Аналітика для плану — успішний ретест Excel без вибору — dev",
+    "status": "COMPLETED",
+    "environment": "dev",
+    "version": null,
+    "assignee": "autotest",
+    "testPlanId": 56,
+    "testPlanName": "AUTO TP REQ-PLAN-ANL-EXCEL",
+    "startedAt": "2026-10-27T12:21:56.305715",
+    "completedAt": "2026-10-27T12:21:56.412488",
+    "createdAt": "2026-10-27T12:21:56.305798",
+    "items": [
+      {
+        "id": 19384,
+        "testId": "TC-PLAN-ANL-XLSX-API-003",
+        "title": "Прямий Excel-експорт без вибору повертає весь каталог",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-PLAN-ANL-XLSX-API-003",
+        "executedAt": "2026-10-27T14:20:30"
+      }
+    ]
+  }
+}

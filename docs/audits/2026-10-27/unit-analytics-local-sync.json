@@ -1,0 +1,304 @@
+{
+  "endpoint": "http://localhost:18100",
+  "feature": {
+    "id": 92,
+    "featureId": "REQ-UA-001",
+    "title": "Обороти підрозділів",
+    "description": "Обороти підрозділів. Постійне обмеження отримань джерелом Цукрарні, примітка заголовка, числовий порядок батальйонів. Чинні доступ та ізоляція дерева збережені. Уточнено користувачем 2026-10-27.",
+    "documentation": "## Обороти підрозділів\n\nВкладка «Обороти» відкривається за замовчуванням для користувача з правом перегляду аналітики. Дані можна переглядати за період, по місяцях або по ресурсах. Якщо конкретну локацію не вибрано, для перегляду по місяцях і ресурсах доступне лише дерево підрозділу власника; сторонні підрозділи не показуються. За відсутності даних відображається порожній стан.\n\n# REQ-UA-001 — Аналітика підрозділів: джерело та порядок\n\nДата уточнення: 2026-10-27, Europe/Kyiv. ERP: **dev**.\n\n## Контракт\n\nЧинні AC-01–AC-03 збережено: доступ до розділу й вкладок за правами,\nтаблиця або порожній стан, ізоляція дерева бізнес-овнера у всіх локаціях.\n\n- **AC-04.** Заголовок «Використано та отримано» містить примітку «(від цукрарні)», також без вибраних категорій.\n- **AC-05.** Отримання за період, по місяцях і ресурсах враховують лише переміщення з дерева Цукрарні. Користувач прямо підтвердив постійне обмеження джерела, без окремого перемикача. Дерево визначається налаштуванням `cukrarnia_storage`, включно з коренями та нащадками. Постачальник ресурсу не замінює джерело переміщення. Фізичний залишок залишається фактичним.\n- **AC-06.** У спільному списку «За період» і «Залишки» батальйони відсортовано чисельно за зростанням (1, 2, 10), «Разом» останній. Сортування не змінює суми чи набір рядків.\n\nНомери беруться з `milUnitType=BATALION`, `milUnitNumber`, а не з довільних цифр у назвах.\nПорядок підрозділів без номера та між різними бригадами окремо не задано користувачем.\nДжерело фільтрується для отримань; витрати перевіряються як суміжна регресія без підміни фізичного обліку.\n\n## Кейс → автотест\n\n### TC-UI-UA-005 — Примітка заголовка (AC-04)\n\nАвтотест: `UnitAnalyticsUiTest#periodHeadingExplainsCukrarniaSource`.\n\n1. Увійти як ADMIN, відкрити Аналітика → Підрозділи → Обороти → За період.\n2. Зберегти заголовок і скріншот; реальними натисканнями вимкнути всі категорії.\n3. Перевірити примітку в обох станах, прикріпити скріншоти.\n\nОчікується: в обох станах «Використано та отримано (від цукрарні)»; регістр примітки не впливає на перевірку.\n\n### TC-UI-UA-006 — Числовий порядок за період (AC-06)\n\nАвтотест: `UnitAnalyticsUiTest#periodBattalionsSortNumerically`.\n\n1. Через API створити ізольовані батальйони 10, 2, 1 з однаковим префіксом та UUID прогону.\n2. Увійти як ADMIN, відкрити всі локації та реальну таблицю «За період».\n3. Перевірити присутність усіх власних рядків, нульові суми, порядок 1,2,10 і останній «Разом».\n4. У `finally` архівувати власні локації та повторно прочитати їхній стан.\n\nОчікується: порядок 1,2,10 без mock, перехоплення або зміни відповіді SUT; власні суми 0.\n\n### TC-UI-UA-007 — Числовий порядок залишків (AC-06)\n\nАвтотест: `UnitAnalyticsUiTest#stockBattalionsSortNumerically`.\n\n1. Створити власні батальйони 10,2,1; відкрити розділ під ADMIN.\n2. Натиснути вкладку «Залишки» та перевірити ті самі властивості списку.\n3. Прикріпити скріншот; виконати cleanup навіть при невдалому assert.\n\nОчікується: порядок 1,2,10, нульові залишки, «Разом» останній; власні локації архівовано.\n\n### TC-UA-API-001 — Обмеження джерела отримань (AC-05)\n\nАвтотест: `UnitAnalyticsCorrectionsApiTest#receivedAmountsExcludeForeignSenders`.\nDataProvider: три виконання для періоду, місяців, ресурсів.\n\n1. Прочитати конфігурацію Цукрарні й категорій; не змінювати її. Створити власний ресурс, батальйони та два джерела: нащадок Цукрарні та окремий корінь.\n2. Поповнити лише власні джерела власним ресурсом, відправити й підтвердити отримання батальйоном 1: 7 одиниць з Цукрарні та 5 поза деревом. Перевірити фізичний залишок 12 і нульові залишки джерел.\n3. Прочитати всі три endpoint з реальними UI payload: `storageIds` і категорії/дати; для ресурсів — `resourceCategoryId`, `fromDate`, `toDate`, пошук власного ресурсу.\n4. Перевірити отримано=7, використано=0, фізичний залишок=12; сусідні батальйони не отримали рухів.\n5. У `AfterClass` видалити власні переміщення у зворотному порядку, деактивувати ресурс, архівувати й повторно прочитати власні локації. Чужі записи не видаляти.\n\nОчікується: сторонні 5 одиниць не входять до отримань жодного подання.\nДля матеріалізованого подання потрібна видимість позитивного контролю. Бюджет очікування — `unit.analytics.refresh.wait.ms`, типово 75000 мс.\nЗа відсутності позитивного контролю — SKIP/BLOCKED із фактичною причиною; це не підтверджує правильність продуктового фільтра. Тест не виконує SQL REFRESH і не змінює SUT.\n\n## Запуск і докази\n\nПідтримуваний suite: `mvn test -Denv=dev -Dsuite=unit-analytics`.\nУ ньому також чинні TC-UI-UA-001–004: завантаження вкладок, ізоляція дерева, незалежність поточних залишків від періоду.\nНовий API-клас зареєстровано в `regression.xml`; чинний UI-клас залишається у `ui.xml` і `regression.xml`.\nFramework: `mvn test -Dsuite=framework`, включно з `RegressionSuiteCompletenessTest`.\n\nРезультати конкретного прогону та копії доказів — `docs/audits/2026-10-27/`.\nTCM production: `http://tcm.lab`, project 1, `tcm-ai-prod`.\nTCM local: `http://localhost:18100`, project 1; порт 8100 у конфігурації MCP не використовувати.\n",
+    "module": "UA",
+    "priority": "HIGH",
+    "status": "ACTIVE",
+    "treeDepth": 1,
+    "parentFeatureId": "REQ-UA",
+    "acceptanceCriteria": [
+      {
+        "id": 386,
+        "acId": "AC-02",
+        "text": "Вкладки «За період», «По місяцях» і «По ресурсах» показують таблицю за наявності даних або зрозумілий порожній стан, якщо даних немає.",
+        "featureDbId": 92,
+        "featureId": "REQ-UA-001",
+        "featureTitle": "Обороти підрозділів",
+        "testIds": [
+          "TC-UI-UA-001"
+        ]
+      },
+      {
+        "id": 387,
+        "acId": "AC-01",
+        "text": "Користувач із правом перегляду аналітики підрозділів бачить відповідний розділ у меню й може відкрити його. Спочатку показується вкладка «Обороти».",
+        "featureDbId": 92,
+        "featureId": "REQ-UA-001",
+        "featureTitle": "Обороти підрозділів",
+        "testIds": []
+      },
+      {
+        "id": 389,
+        "acId": "AC-03",
+        "text": "Якщо в «Робочий простір» немає конкретної локації («Всі локації»), вкладки «По місяцях» і «По ресурсах» показують лише батьківський підрозділ бізнес-овнера та його дерево; підрозділи поза деревом не з’являються.",
+        "featureDbId": 92,
+        "featureId": "REQ-UA-001",
+        "featureTitle": "Обороти підрозділів",
+        "testIds": [
+          "TC-UI-UA-002",
+          "TC-UI-UA-003"
+        ]
+      },
+      {
+        "id": 858,
+        "acId": "AC-04",
+        "text": "Заголовок «Використано та отримано» містить примітку «(від цукрарні)», також без вибраних категорій.",
+        "featureDbId": 92,
+        "featureId": "REQ-UA-001",
+        "featureTitle": "Обороти підрозділів",
+        "testIds": [
+          "TC-UI-UA-005"
+        ]
+      },
+      {
+        "id": 859,
+        "acId": "AC-05",
+        "text": "Отримання за період, по місяцях і ресурсах враховують лише переміщення з дерева Цукрарні. Користувач прямо підтвердив постійне обмеження джерела, без окремого перемикача. Дерево визначається налаштуванням `cukrarnia_storage`, включно з коренями та нащадками. Постачальник ресурсу не замінює джерело переміщення. Фізичний залишок залишається фактичним.",
+        "featureDbId": 92,
+        "featureId": "REQ-UA-001",
+        "featureTitle": "Обороти підрозділів",
+        "testIds": [
+          "TC-UA-API-001"
+        ]
+      },
+      {
+        "id": 860,
+        "acId": "AC-06",
+        "text": "У спільному списку «За період» і «Залишки» батальйони відсортовано чисельно за зростанням (1, 2, 10), «Разом» останній. Сортування не змінює суми чи набір рядків.",
+        "featureDbId": 92,
+        "featureId": "REQ-UA-001",
+        "featureTitle": "Обороти підрозділів",
+        "testIds": [
+          "TC-UI-UA-006",
+          "TC-UI-UA-007"
+        ]
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": 2109,
+      "testId": "TC-UI-UA-005",
+      "title": "Примітка заголовка",
+      "description": "com.erp.tests.ui.UnitAnalyticsUiTest#periodHeadingExplainsCukrarniaSource; suite=unit-analytics; docs/REQ-UA-001-cukrarnia-corrections.md",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "UI",
+      "preconditions": "ERP dev; ADMIN; власні дані з UUID, гарантований cleanup і перевірка архівації.",
+      "testData": null,
+      "expectedResult": "в обох станах «Використано та отримано (від цукрарні)»; регістр примітки не впливає на перевірку.",
+      "tags": null,
+      "author": "ai-mcp",
+      "jiraIssueKey": null,
+      "dependencies": null,
+      "automation": true,
+      "apiAutomationIds": [],
+      "uiAutomationIds": [
+        "TC-UI-UA-005"
+      ],
+      "parameterized": false,
+      "executionStatus": "NOT_RUN",
+      "executionStatusSource": "AUTO",
+      "executionStatusAt": null,
+      "executionStatusComment": null,
+      "acceptanceCriterionId": 858,
+      "acId": "AC-04",
+      "featureDbId": 92,
+      "featureId": "REQ-UA-001",
+      "featureTitle": "Обороти підрозділів",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Увійти як ADMIN, відкрити Аналітика → Підрозділи → Обороти → За період.",
+          "expectedText": null
+        },
+        {
+          "stepOrder": 2,
+          "actionText": "Зберегти заголовок і скріншот; реальними натисканнями вимкнути всі категорії.",
+          "expectedText": null
+        },
+        {
+          "stepOrder": 3,
+          "actionText": "Перевірити примітку в обох станах, прикріпити скріншоти.",
+          "expectedText": null
+        }
+      ],
+      "createdAt": "2026-10-27T11:31:16.869295",
+      "updatedAt": "2026-10-27T11:31:16.902624"
+    },
+    {
+      "id": 2110,
+      "testId": "TC-UI-UA-006",
+      "title": "Числовий порядок за період",
+      "description": "com.erp.tests.ui.UnitAnalyticsUiTest#periodBattalionsSortNumerically; suite=unit-analytics; docs/REQ-UA-001-cukrarnia-corrections.md",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "UI",
+      "preconditions": "ERP dev; ADMIN; власні дані з UUID, гарантований cleanup і перевірка архівації.",
+      "testData": null,
+      "expectedResult": "порядок 1,2,10 без mock, перехоплення або зміни відповіді SUT; власні суми 0.",
+      "tags": null,
+      "author": "ai-mcp",
+      "jiraIssueKey": null,
+      "dependencies": null,
+      "automation": true,
+      "apiAutomationIds": [],
+      "uiAutomationIds": [
+        "TC-UI-UA-006"
+      ],
+      "parameterized": false,
+      "executionStatus": "NOT_RUN",
+      "executionStatusSource": "AUTO",
+      "executionStatusAt": null,
+      "executionStatusComment": null,
+      "acceptanceCriterionId": 860,
+      "acId": "AC-06",
+      "featureDbId": 92,
+      "featureId": "REQ-UA-001",
+      "featureTitle": "Обороти підрозділів",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Через API створити ізольовані батальйони 10, 2, 1 з однаковим префіксом та UUID прогону.",
+          "expectedText": null
+        },
+        {
+          "stepOrder": 2,
+          "actionText": "Увійти як ADMIN, відкрити всі локації та реальну таблицю «За період».",
+          "expectedText": null
+        },
+        {
+          "stepOrder": 3,
+          "actionText": "Перевірити присутність усіх власних рядків, нульові суми, порядок 1,2,10 і останній «Разом».",
+          "expectedText": null
+        },
+        {
+          "stepOrder": 4,
+          "actionText": "У `finally` архівувати власні локації та повторно прочитати їхній стан.",
+          "expectedText": null
+        }
+      ],
+      "createdAt": "2026-10-27T11:31:21.12596",
+      "updatedAt": "2026-10-27T11:31:21.149159"
+    },
+    {
+      "id": 2111,
+      "testId": "TC-UI-UA-007",
+      "title": "Числовий порядок залишків",
+      "description": "com.erp.tests.ui.UnitAnalyticsUiTest#stockBattalionsSortNumerically; suite=unit-analytics; docs/REQ-UA-001-cukrarnia-corrections.md",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "UI",
+      "preconditions": "ERP dev; ADMIN; власні дані з UUID, гарантований cleanup і перевірка архівації.",
+      "testData": null,
+      "expectedResult": "порядок 1,2,10, нульові залишки, «Разом» останній; власні локації архівовано.",
+      "tags": null,
+      "author": "ai-mcp",
+      "jiraIssueKey": null,
+      "dependencies": null,
+      "automation": true,
+      "apiAutomationIds": [],
+      "uiAutomationIds": [
+        "TC-UI-UA-007"
+      ],
+      "parameterized": false,
+      "executionStatus": "NOT_RUN",
+      "executionStatusSource": "AUTO",
+      "executionStatusAt": null,
+      "executionStatusComment": null,
+      "acceptanceCriterionId": 860,
+      "acId": "AC-06",
+      "featureDbId": 92,
+      "featureId": "REQ-UA-001",
+      "featureTitle": "Обороти підрозділів",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Створити власні батальйони 10,2,1; відкрити розділ під ADMIN.",
+          "expectedText": null
+        },
+        {
+          "stepOrder": 2,
+          "actionText": "Натиснути вкладку «Залишки» та перевірити ті самі властивості списку.",
+          "expectedText": null
+        },
+        {
+          "stepOrder": 3,
+          "actionText": "Прикріпити скріншот; виконати cleanup навіть при невдалому assert.",
+          "expectedText": null
+        }
+      ],
+      "createdAt": "2026-10-27T11:31:25.409411",
+      "updatedAt": "2026-10-27T11:31:25.430609"
+    },
+    {
+      "id": 2112,
+      "testId": "TC-UA-API-001",
+      "title": "Обмеження джерела отримань",
+      "description": "com.erp.tests.functional.analytics.UnitAnalyticsCorrectionsApiTest#receivedAmountsExcludeForeignSenders; suite=unit-analytics; 3 DataProvider invocations. docs/REQ-UA-001-cukrarnia-corrections.md",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "FUNCTIONAL",
+      "preconditions": "ERP dev; ADMIN; власні дані з UUID, гарантований cleanup і перевірка архівації.",
+      "testData": null,
+      "expectedResult": "сторонні 5 одиниць не входять до отримань жодного подання.",
+      "tags": null,
+      "author": "ai-mcp",
+      "jiraIssueKey": null,
+      "dependencies": null,
+      "automation": true,
+      "apiAutomationIds": [
+        "TC-UA-API-001"
+      ],
+      "uiAutomationIds": [],
+      "parameterized": false,
+      "executionStatus": "NOT_RUN",
+      "executionStatusSource": "AUTO",
+      "executionStatusAt": null,
+      "executionStatusComment": null,
+      "acceptanceCriterionId": 859,
+      "acId": "AC-05",
+      "featureDbId": 92,
+      "featureId": "REQ-UA-001",
+      "featureTitle": "Обороти підрозділів",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Прочитати конфігурацію Цукрарні й категорій; не змінювати її. Створити власний ресурс, батальйони та два джерела: нащадок Цукрарні та окремий корінь.",
+          "expectedText": null
+        },
+        {
+          "stepOrder": 2,
+          "actionText": "Поповнити лише власні джерела власним ресурсом, відправити й підтвердити отримання батальйоном 1: 7 одиниць з Цукрарні та 5 поза деревом. Перевірити фізичний залишок 12 і нульові залишки джерел.",
+          "expectedText": null
+        },
+        {
+          "stepOrder": 3,
+          "actionText": "Прочитати всі три endpoint з реальними UI payload: `storageIds` і категорії/дати; для ресурсів — `resourceCategoryId`, `fromDate`, `toDate`, пошук власного ресурсу.",
+          "expectedText": null
+        },
+        {
+          "stepOrder": 4,
+          "actionText": "Перевірити отримано=7, використано=0, фізичний залишок=12; сусідні батальйони не отримали рухів.",
+          "expectedText": null
+        },
+        {
+          "stepOrder": 5,
+          "actionText": "У `AfterClass` видалити власні переміщення у зворотному порядку, деактивувати ресурс, архівувати й повторно прочитати власні локації. Чужі записи не видаляти.",
+          "expectedText": null
+        }
+      ],
+      "createdAt": "2026-10-27T11:31:29.681789",
+      "updatedAt": "2026-10-27T11:31:29.716282"
+    }
+  ]
+}

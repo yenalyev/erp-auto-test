@@ -1,0 +1,5 @@
+# Create invoice
+
+```
+{"id":73,"supplier":{"id":15958,"name":"invoice-import-control-loc_1797001800249_T3"},"number":"IPde15d6412e2e-edit-control","documentDate":"2026-12-11","status":"DRAFT","comment":null,"services":[{"id":15959,"name":"IPde15d6412e2e-service-loc_1797001805233_T3"}],"lines":[{"id":80,"position":0,"kind":"RESOURCE","resourceId":17871,"equipmentModelId":null,"itemName":"IPde15d6412e2e Alpha","unit":"шт","accResourceId":null,"amount":1.0,"unitPrice":null,"nomenclatureCode":null,"documentUnit":null,"grade":null,"sum":null,"matched":0,"matches":[],"units":[]}],"files":[{"id":27,"name":"invoice.png","contentType":"image/png","createdAt":"2026-12-11T15:10:05.590699748Z","createdBy":"vector"}],"declared":1.0,"matched":0,"unit":"шт","awaitingGoods":false,"closedAt":null,"closedBy":null,"cancelledAt":null,"cancelledBy":null,"createdAt":"2026-12-11T15:10:05.582400506Z","createdBy":"vector","version":1,"operations":["EDIT","IDENTIFY","DELETE","ENTER","MATCH","CANCEL"],"closeBlockedBy":"FORBIDDEN","reopened":false,"sourceReceipt":null,"review":{"ready":false,"attention":[],"incompleteKits":[]}}
+```

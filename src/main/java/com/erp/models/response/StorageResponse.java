@@ -29,6 +29,7 @@ public class StorageResponse {
     private String identifierNumber;
     private String accessMode;
     private String nameForInvoices;
+    private String provider;
     private Boolean orderHub;
     private Boolean productionGroup;
     private SimpleEntityResponse parent;

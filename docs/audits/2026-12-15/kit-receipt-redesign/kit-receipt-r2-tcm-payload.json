@@ -1,0 +1,114 @@
+{
+  "projectId": 1,
+  "remoteRunId": "kit-receipt-r2-20261215",
+  "runName": "Отримання комплектів — kit-receipt-r2",
+  "environment": "dev",
+  "suite": "kit-receipt",
+  "results": [
+    {
+      "testCaseId": "TC-KIT-RCV-UI-006",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "executedAt": "2026-12-15T16:46:19",
+      "errorMessage": "TEST INFRASTRUCTURE: тестові класи перекомпільовано під час виконання; UI context не створився. Повторний послідовний прогін r4. Cannot invoke \"com.microsoft.playwright.BrowserContext.newPage()\" because \"this.browserContext\" is null"
+    },
+    {
+      "testCaseId": "TC-KIT-RCV-UI-002",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "executedAt": "2026-12-15T16:45:34",
+      "errorMessage": "TEST INFRASTRUCTURE: тестові класи перекомпільовано під час виконання; UI context не створився. Повторний послідовний прогін r4. Cannot invoke \"com.microsoft.playwright.BrowserContext.newPage()\" because \"this.browserContext\" is null"
+    },
+    {
+      "testCaseId": "TC-KIT-RCV-UI-003",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "executedAt": "2026-12-15T16:45:50",
+      "errorMessage": "TEST INFRASTRUCTURE: тестові класи перекомпільовано під час виконання; UI context не створився. Повторний послідовний прогін r4. Cannot invoke \"com.microsoft.playwright.BrowserContext.newPage()\" because \"this.browserContext\" is null"
+    },
+    {
+      "testCaseId": "TC-KIT-RCV-UI-005",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "executedAt": "2026-12-15T16:46:06",
+      "errorMessage": "TEST INFRASTRUCTURE: тестові класи перекомпільовано під час виконання; UI context не створився. Повторний послідовний прогін r4. Cannot invoke \"com.microsoft.playwright.BrowserContext.newPage()\" because \"this.browserContext\" is null"
+    },
+    {
+      "testCaseId": "TC-KIT-RCV-API-007",
+      "status": "PASS",
+      "durationMs": 10818,
+      "executedAt": "2026-12-15T16:42:24",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-KIT-RCV-API-003",
+      "status": "PASS",
+      "durationMs": 3154,
+      "executedAt": "2026-12-15T16:41:52",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-KIT-RCV-UI-004",
+      "status": "SKIPPED",
+      "durationMs": 1,
+      "executedAt": "2026-12-15T16:45:03",
+      "errorMessage": "TEST INFRASTRUCTURE: тестові класи перекомпільовано під час виконання; UI context не створився. Повторний послідовний прогін r4. Cannot invoke \"com.microsoft.playwright.BrowserContext.newPage()\" because \"this.browserContext\" is null"
+    },
+    {
+      "testCaseId": "TC-KIT-RCV-API-002",
+      "status": "PASS",
+      "durationMs": 6372,
+      "executedAt": "2026-12-15T16:44:17",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-KIT-RCV-UI-001",
+      "status": "SKIPPED",
+      "durationMs": 1,
+      "executedAt": "2026-12-15T16:46:32",
+      "errorMessage": "TEST INFRASTRUCTURE: тестові класи перекомпільовано під час виконання; UI context не створився. Повторний послідовний прогін r4. Cannot invoke \"com.microsoft.playwright.BrowserContext.newPage()\" because \"this.browserContext\" is null"
+    },
+    {
+      "testCaseId": "TC-KIT-RCV-API-005",
+      "status": "PASS",
+      "durationMs": 5981,
+      "executedAt": "2026-12-15T16:43:32",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-KIT-RCV-API-004",
+      "status": "FAIL",
+      "durationMs": 3408,
+      "executedAt": "2026-12-15T16:41:26",
+      "errorMessage": "TEST ERROR (виправлено): архівація створює наступну версію зі статусом ARCHIVE; перевірявся попередній version. \r\nexpected: \"ARCHIVED\"\r\n but was: \"ACTIVE\""
+    },
+    {
+      "testCaseId": "TC-KIT-RCV-API-008",
+      "status": "FAIL",
+      "durationMs": 13021,
+      "executedAt": "2026-12-15T16:40:39",
+      "errorMessage": "\r\nExpecting all elements of:\r\n  [500]\r\nto match given predicate but this element did not:\r\n  500"
+    },
+    {
+      "testCaseId": "TC-KIT-RCV-API-006",
+      "status": "FAIL",
+      "durationMs": 1071,
+      "executedAt": "2026-12-15T16:44:01",
+      "errorMessage": "[Response: {\"errors\":[{\"field\":\"kits[0].kits[1].parts[0].serialNumbers[0]\",\"messages\":[\"Серійний номер «SHARED» вже існує\"]}]}] \r\nExpecting actual:\r\n  400\r\nto be between:\r\n  [200, 299]\r\n"
+    },
+    {
+      "testCaseId": "TC-KIT-RCV-UI-007",
+      "status": "SKIPPED",
+      "durationMs": 1,
+      "executedAt": "2026-12-15T16:45:16",
+      "errorMessage": "TEST INFRASTRUCTURE: тестові класи перекомпільовано під час виконання; UI context не створився. Повторний послідовний прогін r4. Cannot invoke \"com.microsoft.playwright.BrowserContext.newPage()\" because \"this.browserContext\" is null"
+    },
+    {
+      "testCaseId": "TC-KIT-RCV-API-001",
+      "status": "PASS",
+      "durationMs": 8776,
+      "executedAt": "2026-12-15T16:42:50",
+      "errorMessage": null
+    }
+  ]
+}

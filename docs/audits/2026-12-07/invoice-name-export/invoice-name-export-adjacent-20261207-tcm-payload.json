@@ -1,0 +1,33 @@
+{
+  "projectId": 1,
+  "remoteRunId": "invoice-name-export-adjacent-20261207",
+  "environment": "dev",
+  "suite": "relocation-export-columns",
+  "runName": "Експорт назв з накладних в Excel — dev",
+  "results": [
+    {
+      "testCaseId": "TC-REL-COL-API-001",
+      "status": "PASS",
+      "durationMs": 8216,
+      "errorMessage": ""
+    },
+    {
+      "testCaseId": "TC-REL-COL-API-002",
+      "status": "PASS",
+      "durationMs": 29841,
+      "errorMessage": ""
+    },
+    {
+      "testCaseId": "TC-REL-COL-API-005",
+      "status": "PASS",
+      "durationMs": 3442,
+      "errorMessage": ""
+    },
+    {
+      "testCaseId": "TC-REL-COL-API-006",
+      "status": "PASS",
+      "durationMs": 991,
+      "errorMessage": ""
+    }
+  ]
+}

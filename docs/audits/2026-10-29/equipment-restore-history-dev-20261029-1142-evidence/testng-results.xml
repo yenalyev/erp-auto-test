@@ -1,0 +1,278 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testng-results ignored="0" total="7" passed="6" failed="1" skipped="0">
+  <reporter-output>
+  </reporter-output>
+  <suite started-at="2026-10-29T11:41:31 EET" name="Equipment restore history" finished-at="2026-10-29T11:44:11 EET" duration-ms="160091">
+    <groups>
+    </groups>
+    <test started-at="2026-10-29T11:41:31 EET" name="Write-off restore persistence, isolation and concurrency" finished-at="2026-10-29T11:43:37 EET" duration-ms="125931">
+      <class name="com.erp.tests.functional.equipment.EquipmentRestoreHistoryApiTest">
+        <test-method is-config="true" signature="baseTestClassSetup()[pri:0, instance:com.erp.tests.functional.equipment.EquipmentRestoreHistoryApiTest@e9474f]" started-at="2026-10-29T11:41:31 EET" name="baseTestClassSetup" finished-at="2026-10-29T11:41:31 EET" duration-ms="7" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- baseTestClassSetup -->
+        <test-method is-config="true" signature="setupFunctionalContext()[pri:0, instance:com.erp.tests.functional.equipment.EquipmentRestoreHistoryApiTest@e9474f]" started-at="2026-10-29T11:41:31 EET" name="setupFunctionalContext" finished-at="2026-10-29T11:41:31 EET" duration-ms="3" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- setupFunctionalContext -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.equipment.EquipmentRestoreHistoryApiTest@e9474f]" started-at="2026-10-29T11:41:31 EET" name="testSetup" finished-at="2026-10-29T11:41:31 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method is-config="true" signature="prepareRestore()[pri:0, instance:com.erp.tests.functional.equipment.EquipmentRestoreHistoryApiTest@e9474f]" started-at="2026-10-29T11:41:32 EET" name="prepareRestore" finished-at="2026-10-29T11:41:47 EET" duration-ms="15171" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- prepareRestore -->
+        <test-method signature="anonymousRestoreCannotMutate()[pri:0, instance:com.erp.tests.functional.equipment.EquipmentRestoreHistoryApiTest@e9474f]" started-at="2026-10-29T11:41:47 EET" name="anonymousRestoreCannotMutate" finished-at="2026-10-29T11:41:55 EET" duration-ms="8423" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- anonymousRestoreCannotMutate -->
+        <test-method is-config="true" signature="cleanupRestore()[pri:0, instance:com.erp.tests.functional.equipment.EquipmentRestoreHistoryApiTest@e9474f]" started-at="2026-10-29T11:41:55 EET" name="cleanupRestore" finished-at="2026-10-29T11:42:02 EET" duration-ms="7043" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupRestore -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.equipment.EquipmentRestoreHistoryApiTest@e9474f]" started-at="2026-10-29T11:42:02 EET" name="testTeardown" finished-at="2026-10-29T11:42:02 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.equipment.EquipmentRestoreHistoryApiTest@e9474f]" started-at="2026-10-29T11:42:02 EET" name="testSetup" finished-at="2026-10-29T11:42:02 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method is-config="true" signature="prepareRestore()[pri:0, instance:com.erp.tests.functional.equipment.EquipmentRestoreHistoryApiTest@e9474f]" started-at="2026-10-29T11:42:02 EET" name="prepareRestore" finished-at="2026-10-29T11:42:04 EET" duration-ms="2080" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- prepareRestore -->
+        <test-method signature="concurrentRestoreHasOneTransition()[pri:0, instance:com.erp.tests.functional.equipment.EquipmentRestoreHistoryApiTest@e9474f]" started-at="2026-10-29T11:42:04 EET" name="concurrentRestoreHasOneTransition" finished-at="2026-10-29T11:42:11 EET" duration-ms="6420" status="FAIL">
+          <exception class="org.assertj.core.error.AssertJMultipleFailuresError">
+            <message>
+              <![CDATA[
+Multiple Failures (2 failures)
+-- failure 1 --
+[Previous history is preserved] 
+Expected size: 3 but was: 4 in:
+[EquipmentHistoryResponse(dateTime=2026-10-29T09:42:09.685Z, equipment=SimpleEntityResponse(id=2625, name=eqcomment-908285e6 race, notes=null), storage=SimpleEntityResponse(id=6505, name=eqcomment-908285e6-source-loc_1793266923134_T1, notes=null), operation=ADDED, message=Основний засіб eqcomment-908285e6 race інв.номер INV-59364f38-ebf2-4ae8-ad33-661bee0c67bb повернено після списання, invoiceNumber=null, invoiceDownloadUrl=null, comment=eqcomment-908285e6),
+    EquipmentHistoryResponse(dateTime=2026-10-29T09:42:09.675Z, equipment=SimpleEntityResponse(id=2625, name=eqcomment-908285e6 race, notes=null), storage=SimpleEntityResponse(id=6505, name=eqcomment-908285e6-source-loc_1793266923134_T1, notes=null), operation=ADDED, message=Основний засіб eqcomment-908285e6 race інв.номер INV-59364f38-ebf2-4ae8-ad33-661bee0c67bb повернено після списання, invoiceNumber=null, invoiceDownloadUrl=null, comment=eqcomment-908285e6),
+    EquipmentHistoryResponse(dateTime=2026-10-29T09:42:07.569Z, equipment=SimpleEntityResponse(id=2625, name=eqcomment-908285e6 race, notes=null), storage=SimpleEntityResponse(id=6505, name=eqcomment-908285e6-source-loc_1793266923134_T1, notes=null), operation=WRITE_OFF, message=Основний засіб eqcomment-908285e6 race інв.номер INV-59364f38-ebf2-4ae8-ad33-661bee0c67bb списано, invoiceNumber=null, invoiceDownloadUrl=null, comment=eqcomment-908285e6 write-off),
+    EquipmentHistoryResponse(dateTime=2026-10-29T09:42:05.636Z, equipment=SimpleEntityResponse(id=2625, name=eqcomment-908285e6 race, notes=null), storage=SimpleEntityResponse(id=6505, name=eqcomment-908285e6-source-loc_1793266923134_T1, notes=null), operation=ADDED, message=Додано основний засіб eqcomment-908285e6 race, інв.номер INV-59364f38-ebf2-4ae8-ad33-661bee0c67bb, invoiceNumber=null, invoiceDownloadUrl=null, comment=null)]
+at EquipmentRestoreHistoryAssertions.assertOneRestore(EquipmentRestoreHistoryAssertions.java:16)
+-- failure 2 --
+[Previous history is preserved] 
+Expected size: 4 but was: 5 in:
+[EquipmentHistoryResponse(dateTime=2026-10-29T09:42:09.685Z, equipment=SimpleEntityResponse(id=2625, name=eqcomment-908285e6 race, notes=null), storage=SimpleEntityResponse(id=6505, name=eqcomment-908285e6-source-loc_1793266923134_T1, notes=null), operation=ADDED, message=Основний засіб eqcomment-908285e6 race інв.номер INV-59364f38-ebf2-4ae8-ad33-661bee0c67bb повернено після списання, invoiceNumber=null, invoiceDownloadUrl=null, comment=eqcomment-908285e6),
+    EquipmentHistoryResponse(dateTime=2026-10-29T09:42:09.675Z, equipment=SimpleEntityResponse(id=2625, name=eqcomment-908285e6 race, notes=null), storage=SimpleEntityResponse(id=6505, name=eqcomment-908285e6-source-loc_1793266923134_T1, notes=null), operation=ADDED, message=Основний засіб eqcomment-908285e6 race інв.номер INV-59364f38-ebf2-4ae8-ad33-661bee0c67bb повернено після списання, invoiceNumber=null, invoiceDownloadUrl=null, comment=eqcomment-908285e6),
+    EquipmentHistoryResponse(dateTime=2026-10-29T09:42:07.569Z, equipment=SimpleEntityResponse(id=2625, name=eqcomment-908285e6 race, notes=null), storage=SimpleEntityResponse(id=6505, name=eqcomment-908285e6-source-loc_1793266923134_T1, notes=null), operation=WRITE_OFF, message=Основний засіб eqcomment-908285e6 race інв.номер INV-59364f38-ebf2-4ae8-ad33-661bee0c67bb списано, invoiceNumber=null, invoiceDownloadUrl=null, comment=eqcomment-908285e6 write-off),
+    EquipmentHistoryResponse(dateTime=2026-10-29T09:42:06.351Z, equipment=SimpleEntityResponse(id=2626, name=eqcomment-908285e6 control, notes=null), storage=SimpleEntityResponse(id=6505, name=eqcomment-908285e6-source-loc_1793266923134_T1, notes=null), operation=ADDED, message=Додано основний засіб eqcomment-908285e6 control, інв.номер INV-bad84038-1fc5-49dc-9c29-18ed8618275c, invoiceNumber=null, invoiceDownloadUrl=null, comment=null),
+    EquipmentHistoryResponse(dateTime=2026-10-29T09:42:05.636Z, equipment=SimpleEntityResponse(id=2625, name=eqcomment-908285e6 race, notes=null), storage=SimpleEntityResponse(id=6505, name=eqcomment-908285e6-source-loc_1793266923134_T1, notes=null), operation=ADDED, message=Додано основний засіб eqcomment-908285e6 race, інв.номер INV-59364f38-ebf2-4ae8-ad33-661bee0c67bb, invoiceNumber=null, invoiceDownloadUrl=null, comment=null)]
+at EquipmentRestoreHistoryAssertions.assertOneRestore(EquipmentRestoreHistoryAssertions.java:16)]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[org.assertj.core.error.AssertJMultipleFailuresError: 
+Multiple Failures (2 failures)
+-- failure 1 --
+[Previous history is preserved] 
+Expected size: 3 but was: 4 in:
+[EquipmentHistoryResponse(dateTime=2026-10-29T09:42:09.685Z, equipment=SimpleEntityResponse(id=2625, name=eqcomment-908285e6 race, notes=null), storage=SimpleEntityResponse(id=6505, name=eqcomment-908285e6-source-loc_1793266923134_T1, notes=null), operation=ADDED, message=Основний засіб eqcomment-908285e6 race інв.номер INV-59364f38-ebf2-4ae8-ad33-661bee0c67bb повернено після списання, invoiceNumber=null, invoiceDownloadUrl=null, comment=eqcomment-908285e6),
+    EquipmentHistoryResponse(dateTime=2026-10-29T09:42:09.675Z, equipment=SimpleEntityResponse(id=2625, name=eqcomment-908285e6 race, notes=null), storage=SimpleEntityResponse(id=6505, name=eqcomment-908285e6-source-loc_1793266923134_T1, notes=null), operation=ADDED, message=Основний засіб eqcomment-908285e6 race інв.номер INV-59364f38-ebf2-4ae8-ad33-661bee0c67bb повернено після списання, invoiceNumber=null, invoiceDownloadUrl=null, comment=eqcomment-908285e6),
+    EquipmentHistoryResponse(dateTime=2026-10-29T09:42:07.569Z, equipment=SimpleEntityResponse(id=2625, name=eqcomment-908285e6 race, notes=null), storage=SimpleEntityResponse(id=6505, name=eqcomment-908285e6-source-loc_1793266923134_T1, notes=null), operation=WRITE_OFF, message=Основний засіб eqcomment-908285e6 race інв.номер INV-59364f38-ebf2-4ae8-ad33-661bee0c67bb списано, invoiceNumber=null, invoiceDownloadUrl=null, comment=eqcomment-908285e6 write-off),
+    EquipmentHistoryResponse(dateTime=2026-10-29T09:42:05.636Z, equipment=SimpleEntityResponse(id=2625, name=eqcomment-908285e6 race, notes=null), storage=SimpleEntityResponse(id=6505, name=eqcomment-908285e6-source-loc_1793266923134_T1, notes=null), operation=ADDED, message=Додано основний засіб eqcomment-908285e6 race, інв.номер INV-59364f38-ebf2-4ae8-ad33-661bee0c67bb, invoiceNumber=null, invoiceDownloadUrl=null, comment=null)]
+at EquipmentRestoreHistoryAssertions.assertOneRestore(EquipmentRestoreHistoryAssertions.java:16)
+-- failure 2 --
+[Previous history is preserved] 
+Expected size: 4 but was: 5 in:
+[EquipmentHistoryResponse(dateTime=2026-10-29T09:42:09.685Z, equipment=SimpleEntityResponse(id=2625, name=eqcomment-908285e6 race, notes=null), storage=SimpleEntityResponse(id=6505, name=eqcomment-908285e6-source-loc_1793266923134_T1, notes=null), operation=ADDED, message=Основний засіб eqcomment-908285e6 race інв.номер INV-59364f38-ebf2-4ae8-ad33-661bee0c67bb повернено після списання, invoiceNumber=null, invoiceDownloadUrl=null, comment=eqcomment-908285e6),
+    EquipmentHistoryResponse(dateTime=2026-10-29T09:42:09.675Z, equipment=SimpleEntityResponse(id=2625, name=eqcomment-908285e6 race, notes=null), storage=SimpleEntityResponse(id=6505, name=eqcomment-908285e6-source-loc_1793266923134_T1, notes=null), operation=ADDED, message=Основний засіб eqcomment-908285e6 race інв.номер INV-59364f38-ebf2-4ae8-ad33-661bee0c67bb повернено після списання, invoiceNumber=null, invoiceDownloadUrl=null, comment=eqcomment-908285e6),
+    EquipmentHistoryResponse(dateTime=2026-10-29T09:42:07.569Z, equipment=SimpleEntityResponse(id=2625, name=eqcomment-908285e6 race, notes=null), storage=SimpleEntityResponse(id=6505, name=eqcomment-908285e6-source-loc_1793266923134_T1, notes=null), operation=WRITE_OFF, message=Основний засіб eqcomment-908285e6 race інв.номер INV-59364f38-ebf2-4ae8-ad33-661bee0c67bb списано, invoiceNumber=null, invoiceDownloadUrl=null, comment=eqcomment-908285e6 write-off),
+    EquipmentHistoryResponse(dateTime=2026-10-29T09:42:06.351Z, equipment=SimpleEntityResponse(id=2626, name=eqcomment-908285e6 control, notes=null), storage=SimpleEntityResponse(id=6505, name=eqcomment-908285e6-source-loc_1793266923134_T1, notes=null), operation=ADDED, message=Додано основний засіб eqcomment-908285e6 control, інв.номер INV-bad84038-1fc5-49dc-9c29-18ed8618275c, invoiceNumber=null, invoiceDownloadUrl=null, comment=null),
+    EquipmentHistoryResponse(dateTime=2026-10-29T09:42:05.636Z, equipment=SimpleEntityResponse(id=2625, name=eqcomment-908285e6 race, notes=null), storage=SimpleEntityResponse(id=6505, name=eqcomment-908285e6-source-loc_1793266923134_T1, notes=null), operation=ADDED, message=Додано основний засіб eqcomment-908285e6 race, інв.номер INV-59364f38-ebf2-4ae8-ad33-661bee0c67bb, invoiceNumber=null, invoiceDownloadUrl=null, comment=null)]
+at EquipmentRestoreHistoryAssertions.assertOneRestore(EquipmentRestoreHistoryAssertions.java:16)
+at com.erp.tests.functional.equipment.EquipmentRestoreHistoryApiTest.concurrentRestoreHasOneTransition(EquipmentRestoreHistoryApiTest.java:102)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:686)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
+at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
+at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:992)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)
+at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)
+at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+at org.testng.TestRunner.privateRun(TestRunner.java:739)
+at org.testng.TestRunner.run(TestRunner.java:614)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+at org.testng.TestNG.runSuites(TestNG.java:1112)
+at org.testng.TestNG.run(TestNG.java:1079)
+at org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:308)
+at org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:71)
+at org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:113)
+at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+]]>
+            </full-stacktrace>
+          </exception> <!-- org.assertj.core.error.AssertJMultipleFailuresError -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- concurrentRestoreHasOneTransition -->
+        <test-method is-config="true" signature="cleanupRestore()[pri:0, instance:com.erp.tests.functional.equipment.EquipmentRestoreHistoryApiTest@e9474f]" started-at="2026-10-29T11:42:11 EET" name="cleanupRestore" finished-at="2026-10-29T11:42:20 EET" duration-ms="9354" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupRestore -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.equipment.EquipmentRestoreHistoryApiTest@e9474f]" started-at="2026-10-29T11:42:20 EET" name="testTeardown" finished-at="2026-10-29T11:42:20 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.equipment.EquipmentRestoreHistoryApiTest@e9474f]" started-at="2026-10-29T11:42:20 EET" name="testSetup" finished-at="2026-10-29T11:42:20 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method is-config="true" signature="prepareRestore()[pri:0, instance:com.erp.tests.functional.equipment.EquipmentRestoreHistoryApiTest@e9474f]" started-at="2026-10-29T11:42:20 EET" name="prepareRestore" finished-at="2026-10-29T11:42:22 EET" duration-ms="2293" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- prepareRestore -->
+        <test-method signature="repeatedCyclesPreserveHistory()[pri:0, instance:com.erp.tests.functional.equipment.EquipmentRestoreHistoryApiTest@e9474f]" started-at="2026-10-29T11:42:22 EET" name="repeatedCyclesPreserveHistory" finished-at="2026-10-29T11:42:31 EET" duration-ms="8836" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- repeatedCyclesPreserveHistory -->
+        <test-method is-config="true" signature="cleanupRestore()[pri:0, instance:com.erp.tests.functional.equipment.EquipmentRestoreHistoryApiTest@e9474f]" started-at="2026-10-29T11:42:31 EET" name="cleanupRestore" finished-at="2026-10-29T11:42:39 EET" duration-ms="8109" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupRestore -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.equipment.EquipmentRestoreHistoryApiTest@e9474f]" started-at="2026-10-29T11:42:39 EET" name="testTeardown" finished-at="2026-10-29T11:42:39 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.equipment.EquipmentRestoreHistoryApiTest@e9474f]" started-at="2026-10-29T11:42:39 EET" name="testSetup" finished-at="2026-10-29T11:42:39 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method is-config="true" signature="prepareRestore()[pri:0, instance:com.erp.tests.functional.equipment.EquipmentRestoreHistoryApiTest@e9474f]" started-at="2026-10-29T11:42:39 EET" name="prepareRestore" finished-at="2026-10-29T11:42:42 EET" duration-ms="2318" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- prepareRestore -->
+        <test-method signature="restoreDoesNotLeakAcrossLocations()[pri:0, instance:com.erp.tests.functional.equipment.EquipmentRestoreHistoryApiTest@e9474f]" started-at="2026-10-29T11:42:42 EET" name="restoreDoesNotLeakAcrossLocations" finished-at="2026-10-29T11:42:50 EET" duration-ms="8564" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- restoreDoesNotLeakAcrossLocations -->
+        <test-method is-config="true" signature="cleanupRestore()[pri:0, instance:com.erp.tests.functional.equipment.EquipmentRestoreHistoryApiTest@e9474f]" started-at="2026-10-29T11:42:50 EET" name="cleanupRestore" finished-at="2026-10-29T11:43:00 EET" duration-ms="9180" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupRestore -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.equipment.EquipmentRestoreHistoryApiTest@e9474f]" started-at="2026-10-29T11:43:00 EET" name="testTeardown" finished-at="2026-10-29T11:43:00 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.equipment.EquipmentRestoreHistoryApiTest@e9474f]" started-at="2026-10-29T11:43:00 EET" name="testSetup" finished-at="2026-10-29T11:43:00 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method is-config="true" signature="prepareRestore()[pri:0, instance:com.erp.tests.functional.equipment.EquipmentRestoreHistoryApiTest@e9474f]" started-at="2026-10-29T11:43:00 EET" name="prepareRestore" finished-at="2026-10-29T11:43:02 EET" duration-ms="2283" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- prepareRestore -->
+        <test-method signature="restorePersistsInBothHistories(java.lang.String)[pri:0, instance:com.erp.tests.functional.equipment.EquipmentRestoreHistoryApiTest@e9474f]" started-at="2026-10-29T11:43:02 EET" name="restorePersistsInBothHistories" data-provider="comments" finished-at="2026-10-29T11:43:08 EET" duration-ms="6650" status="PASS">
+          <params>
+            <param index="0">
+              <value is-null="true"/>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- restorePersistsInBothHistories -->
+        <test-method is-config="true" signature="cleanupRestore()[pri:0, instance:com.erp.tests.functional.equipment.EquipmentRestoreHistoryApiTest@e9474f]" started-at="2026-10-29T11:43:08 EET" name="cleanupRestore" finished-at="2026-10-29T11:43:18 EET" duration-ms="9306" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupRestore -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.equipment.EquipmentRestoreHistoryApiTest@e9474f]" started-at="2026-10-29T11:43:18 EET" name="testTeardown" finished-at="2026-10-29T11:43:18 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.equipment.EquipmentRestoreHistoryApiTest@e9474f]" started-at="2026-10-29T11:43:18 EET" name="testSetup" finished-at="2026-10-29T11:43:18 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method is-config="true" signature="prepareRestore()[pri:0, instance:com.erp.tests.functional.equipment.EquipmentRestoreHistoryApiTest@e9474f]" started-at="2026-10-29T11:43:18 EET" name="prepareRestore" finished-at="2026-10-29T11:43:20 EET" duration-ms="2197" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- prepareRestore -->
+        <test-method signature="restorePersistsInBothHistories(java.lang.String)[pri:0, instance:com.erp.tests.functional.equipment.EquipmentRestoreHistoryApiTest@e9474f]" started-at="2026-10-29T11:43:20 EET" name="restorePersistsInBothHistories" data-provider="comments" finished-at="2026-10-29T11:43:27 EET" duration-ms="6702" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[Повернено №7 — придатне
+Перевірено ✓]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- restorePersistsInBothHistories -->
+        <test-method is-config="true" signature="cleanupRestore()[pri:0, instance:com.erp.tests.functional.equipment.EquipmentRestoreHistoryApiTest@e9474f]" started-at="2026-10-29T11:43:27 EET" name="cleanupRestore" finished-at="2026-10-29T11:43:37 EET" duration-ms="10347" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupRestore -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.equipment.EquipmentRestoreHistoryApiTest@e9474f]" started-at="2026-10-29T11:43:37 EET" name="testTeardown" finished-at="2026-10-29T11:43:37 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="classTeardown()[pri:0, instance:com.erp.tests.functional.equipment.EquipmentRestoreHistoryApiTest@e9474f]" started-at="2026-10-29T11:43:37 EET" name="classTeardown" finished-at="2026-10-29T11:43:37 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- classTeardown -->
+      </class> <!-- com.erp.tests.functional.equipment.EquipmentRestoreHistoryApiTest -->
+    </test> <!-- Write-off restore persistence, isolation and concurrency -->
+    <test started-at="2026-10-29T11:43:37 EET" name="Restore from equipment details and reopen both histories" finished-at="2026-10-29T11:44:11 EET" duration-ms="34095">
+      <class name="com.erp.tests.ui.EquipmentRestoreHistoryUiTest">
+        <test-method is-config="true" signature="globalSetup()[pri:0, instance:com.erp.tests.ui.EquipmentRestoreHistoryUiTest@bb25753]" started-at="2026-10-29T11:41:21 EET" name="globalSetup" finished-at="2026-10-29T11:41:31 EET" duration-ms="10272" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- globalSetup -->
+        <test-method is-config="true" signature="baseTestClassSetup()[pri:0, instance:com.erp.tests.ui.EquipmentRestoreHistoryUiTest@bb25753]" started-at="2026-10-29T11:43:37 EET" name="baseTestClassSetup" finished-at="2026-10-29T11:43:37 EET" duration-ms="10" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- baseTestClassSetup -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.EquipmentRestoreHistoryUiTest@bb25753]" started-at="2026-10-29T11:43:37 EET" name="testSetup" finished-at="2026-10-29T11:43:37 EET" duration-ms="208" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method is-config="true" signature="prepareRestore()[pri:0, instance:com.erp.tests.ui.EquipmentRestoreHistoryUiTest@bb25753]" started-at="2026-10-29T11:43:37 EET" name="prepareRestore" finished-at="2026-10-29T11:43:41 EET" duration-ms="3444" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- prepareRestore -->
+        <test-method signature="restoreVisibleAfterReopen()[pri:0, instance:com.erp.tests.ui.EquipmentRestoreHistoryUiTest@bb25753]" started-at="2026-10-29T11:43:41 EET" name="restoreVisibleAfterReopen" finished-at="2026-10-29T11:43:59 EET" duration-ms="18452" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- restoreVisibleAfterReopen -->
+        <test-method is-config="true" signature="cleanupRestore()[pri:0, instance:com.erp.tests.ui.EquipmentRestoreHistoryUiTest@bb25753]" started-at="2026-10-29T11:43:59 EET" name="cleanupRestore" finished-at="2026-10-29T11:44:11 EET" duration-ms="11674" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupRestore -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.EquipmentRestoreHistoryUiTest@bb25753]" started-at="2026-10-29T11:44:11 EET" name="uiTestTeardown" finished-at="2026-10-29T11:44:11 EET" duration-ms="16" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.EquipmentRestoreHistoryUiTest@bb25753]" started-at="2026-10-29T11:44:11 EET" name="testTeardown" finished-at="2026-10-29T11:44:11 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="classTeardown()[pri:0, instance:com.erp.tests.ui.EquipmentRestoreHistoryUiTest@bb25753]" started-at="2026-10-29T11:44:11 EET" name="classTeardown" finished-at="2026-10-29T11:44:11 EET" duration-ms="73" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- classTeardown -->
+        <test-method is-config="true" signature="globalTeardown()[pri:0, instance:com.erp.tests.ui.EquipmentRestoreHistoryUiTest@bb25753]" started-at="2026-10-29T11:44:11 EET" name="globalTeardown" finished-at="2026-10-29T11:44:12 EET" duration-ms="1116" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- globalTeardown -->
+      </class> <!-- com.erp.tests.ui.EquipmentRestoreHistoryUiTest -->
+    </test> <!-- Restore from equipment details and reopen both histories -->
+  </suite> <!-- Equipment restore history -->
+</testng-results>

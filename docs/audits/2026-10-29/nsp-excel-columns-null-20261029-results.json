@@ -1,0 +1,18 @@
+{
+  "runId": "nsp-excel-columns-null-20261029",
+  "counts": {
+    "FAIL": 1
+  },
+  "configurationFailures": [],
+  "results": [
+    {
+      "testCaseId": "TC-NSP-XLSX-API-011",
+      "status": "FAIL",
+      "durationMs": 484,
+      "executedAt": "2026-10-29T11:12:16",
+      "errorMessage": "Fixture setup critical failure: Create filter fixture record (status=500, body=Something went wrong, request=Request method: POST Request URI: https://dev.cukerochka.sbs/server/api/v1/non-series-production Proxy: <none> Request params: <none> Query params: <none> Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=application/json Cookies: <redacted> Multiparts: <none> Body: { \"start\": [ 2026, 10, 29 ], \"end\": [ 2026, 10, 29 ], \"workerQty\": 2, \"product\": null, \"productResourceId\": null, \"newProduct\": { \"name\": \"nspfilter-88ecb97e null description\", \"measurementUnitId\": 1, \"categoryId\": 1 }, \"amount\": 1.0, \"description\": null, \"status\": null, \"storageId\": 6460, \"resourceUsageList\": [ ] })"
+    }
+  ],
+  "evidence": [],
+  "coverageLimit": "AC-10 legacy-null export not executed: create description=null returns HTTP 500; UI empty-string flow covered"
+}

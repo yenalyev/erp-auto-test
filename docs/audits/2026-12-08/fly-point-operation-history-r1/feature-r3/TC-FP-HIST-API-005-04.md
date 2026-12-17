@@ -1,0 +1,5 @@
+# Історія точки 15793
+
+```json
+{"content":[{"date":"2026-12-08","resource":{"id":17771,"name":"fp-history-conflict-_1796743240918_T1"},"unit":"шт","totalIn":10.00000,"totalOut":7.00000,"balanceStart":null,"balanceEnd":3.00000,"operations":[{"id":284547,"dateTime":"2026-12-07T22:00:00Z","resource":{"id":17771,"name":"fp-history-conflict-_1796743240918_T1"},"unit":"шт","operation":"REMOVED","operationSource":"RELOCATION","operationId":32479,"otherStorage":{"id":15794,"name":"fp-history-control--loc_1796743228791_T1"},"amount":7.00000,"direction":"OUT","balanceAfter":3.00000,"comment":"fp-history-conflict-second"},{"id":284546,"dateTime":"2026-12-07T22:00:00Z","resource":{"id":17771,"name":"fp-history-conflict-_1796743240918_T1"},"unit":"шт","operation":"ADDED","operationSource":"RELOCATION","operationId":32478,"otherStorage":{"id":15795,"name":"fp-history-supplier--loc_1796743229172_T1"},"amount":10.00000,"direction":"IN","balanceAfter":10.00000,"comment":"erp-auto-test external receive"}]}],"page":{"size":100,"number":0,"totalElements":1,"totalPages":1}}
+```

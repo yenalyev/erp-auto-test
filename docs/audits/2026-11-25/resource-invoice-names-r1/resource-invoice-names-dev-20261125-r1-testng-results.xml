@@ -1,0 +1,299 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testng-results ignored="0" total="8" passed="6" failed="2" skipped="0">
+  <reporter-output>
+  </reporter-output>
+  <suite started-at="2026-11-25T16:04:58 EET" name="Resource invoice names" finished-at="2026-11-25T16:07:44 EET" duration-ms="166620">
+    <groups>
+    </groups>
+    <test started-at="2026-11-25T16:04:58 EET" name="Invoice aliases API contract and real dictionary UI" finished-at="2026-11-25T16:07:44 EET" duration-ms="166620">
+      <class name="com.erp.tests.ui.ResourceInvoiceNamesUiTest">
+        <test-method is-config="true" signature="baseTestClassSetup()[pri:0, instance:com.erp.tests.ui.ResourceInvoiceNamesUiTest@4dcbae55]" started-at="2026-11-25T16:06:17 EET" name="baseTestClassSetup" finished-at="2026-11-25T16:06:17 EET" duration-ms="22" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- baseTestClassSetup -->
+        <test-method is-config="true" signature="prepareInvoiceNames()[pri:0, instance:com.erp.tests.ui.ResourceInvoiceNamesUiTest@4dcbae55]" started-at="2026-11-25T16:06:17 EET" name="prepareInvoiceNames" finished-at="2026-11-25T16:06:32 EET" depends-on-methods="com.erp.tests.ui.BaseUITest.baseTestClassSetup" duration-ms="15224" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- prepareInvoiceNames -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.ResourceInvoiceNamesUiTest@4dcbae55]" started-at="2026-11-25T16:06:32 EET" name="testSetup" finished-at="2026-11-25T16:06:32 EET" duration-ms="330" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="aliasOnlySearchShowsSmallHighlightedSubtitle()[pri:0, instance:com.erp.tests.ui.ResourceInvoiceNamesUiTest@4dcbae55]" started-at="2026-11-25T16:06:32 EET" name="aliasOnlySearchShowsSmallHighlightedSubtitle" finished-at="2026-11-25T16:06:42 EET" duration-ms="10113" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- aliasOnlySearchShowsSmallHighlightedSubtitle -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.ResourceInvoiceNamesUiTest@4dcbae55]" started-at="2026-11-25T16:06:43 EET" name="uiTestTeardown" finished-at="2026-11-25T16:06:43 EET" duration-ms="80" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.ResourceInvoiceNamesUiTest@4dcbae55]" started-at="2026-11-25T16:06:43 EET" name="testTeardown" finished-at="2026-11-25T16:06:43 EET" duration-ms="12" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.ResourceInvoiceNamesUiTest@4dcbae55]" started-at="2026-11-25T16:06:43 EET" name="testSetup" finished-at="2026-11-25T16:06:44 EET" duration-ms="474" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="aliasSubtitleUsesAgreedQuotationFormat()[pri:0, instance:com.erp.tests.ui.ResourceInvoiceNamesUiTest@4dcbae55]" started-at="2026-11-25T16:06:44 EET" name="aliasSubtitleUsesAgreedQuotationFormat" finished-at="2026-11-25T16:06:48 EET" duration-ms="4709" status="FAIL">
+          <exception class="java.lang.AssertionError">
+            <message>
+              <![CDATA[
+Expecting actual:
+  "У накладній: Інша Сапфір-rin-8c868a12 Друга, Накладна Сапфір-rin-8c868a12 Перша"
+to start with:
+  "У накладній: «"
+]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[java.lang.AssertionError: 
+Expecting actual:
+  "У накладній: Інша Сапфір-rin-8c868a12 Друга, Накладна Сапфір-rin-8c868a12 Перша"
+to start with:
+  "У накладній: «"
+
+at com.erp.tests.ui.ResourceInvoiceNamesUiTest.aliasSubtitleUsesAgreedQuotationFormat(ResourceInvoiceNamesUiTest.java:98)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)
+at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:686)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
+at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
+at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:992)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)
+at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)
+at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+at org.testng.TestRunner.privateRun(TestRunner.java:739)
+at org.testng.TestRunner.run(TestRunner.java:614)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+at org.testng.TestNG.runSuites(TestNG.java:1112)
+at org.testng.TestNG.run(TestNG.java:1079)
+at org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:308)
+at org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:71)
+at org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:113)
+at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+]]>
+            </full-stacktrace>
+          </exception> <!-- java.lang.AssertionError -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- aliasSubtitleUsesAgreedQuotationFormat -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.ResourceInvoiceNamesUiTest@4dcbae55]" started-at="2026-11-25T16:06:49 EET" name="uiTestTeardown" finished-at="2026-11-25T16:06:49 EET" duration-ms="17" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.ResourceInvoiceNamesUiTest@4dcbae55]" started-at="2026-11-25T16:06:49 EET" name="testTeardown" finished-at="2026-11-25T16:06:49 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.ResourceInvoiceNamesUiTest@4dcbae55]" started-at="2026-11-25T16:06:49 EET" name="testSetup" finished-at="2026-11-25T16:06:49 EET" duration-ms="304" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="canonicalNameMatchSuppressesInvoiceSubtitle()[pri:0, instance:com.erp.tests.ui.ResourceInvoiceNamesUiTest@4dcbae55]" started-at="2026-11-25T16:06:49 EET" name="canonicalNameMatchSuppressesInvoiceSubtitle" finished-at="2026-11-25T16:07:00 EET" duration-ms="10560" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- canonicalNameMatchSuppressesInvoiceSubtitle -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.ResourceInvoiceNamesUiTest@4dcbae55]" started-at="2026-11-25T16:07:00 EET" name="uiTestTeardown" finished-at="2026-11-25T16:07:00 EET" duration-ms="11" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.ResourceInvoiceNamesUiTest@4dcbae55]" started-at="2026-11-25T16:07:00 EET" name="testTeardown" finished-at="2026-11-25T16:07:00 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.ResourceInvoiceNamesUiTest@4dcbae55]" started-at="2026-11-25T16:07:00 EET" name="testSetup" finished-at="2026-11-25T16:07:01 EET" duration-ms="437" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="namesHaveDottedUnderlineAndCompleteTooltip()[pri:0, instance:com.erp.tests.ui.ResourceInvoiceNamesUiTest@4dcbae55]" started-at="2026-11-25T16:07:01 EET" name="namesHaveDottedUnderlineAndCompleteTooltip" finished-at="2026-11-25T16:07:09 EET" duration-ms="8878" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- namesHaveDottedUnderlineAndCompleteTooltip -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.ResourceInvoiceNamesUiTest@4dcbae55]" started-at="2026-11-25T16:07:10 EET" name="uiTestTeardown" finished-at="2026-11-25T16:07:10 EET" duration-ms="9" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.ResourceInvoiceNamesUiTest@4dcbae55]" started-at="2026-11-25T16:07:10 EET" name="testTeardown" finished-at="2026-11-25T16:07:10 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.ResourceInvoiceNamesUiTest@4dcbae55]" started-at="2026-11-25T16:07:10 EET" name="testSetup" finished-at="2026-11-25T16:07:10 EET" duration-ms="262" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="resourceCardDisplaysInvoiceNamesAfterReload()[pri:0, instance:com.erp.tests.ui.ResourceInvoiceNamesUiTest@4dcbae55]" started-at="2026-11-25T16:07:10 EET" name="resourceCardDisplaysInvoiceNamesAfterReload" finished-at="2026-11-25T16:07:31 EET" duration-ms="20442" status="FAIL">
+          <exception class="org.assertj.core.error.AssertJMultipleFailuresError">
+            <message>
+              <![CDATA[
+Multiple Failures (4 failures)
+-- failure 1 --
+[Картка показує Накладна Сапфір-rin-8c868a12 Перша, reload=false] 
+Expecting value to be true but was false
+at ResourceInvoiceNamesUiTest.resourceCardDisplaysInvoiceNamesAfterReload(ResourceInvoiceNamesUiTest.java:134)
+-- failure 2 --
+[Картка показує Інша Сапфір-rin-8c868a12 Друга, reload=false] 
+Expecting value to be true but was false
+at ResourceInvoiceNamesUiTest.resourceCardDisplaysInvoiceNamesAfterReload(ResourceInvoiceNamesUiTest.java:134)
+-- failure 3 --
+[Картка показує Накладна Сапфір-rin-8c868a12 Перша, reload=true] 
+Expecting value to be true but was false
+at ResourceInvoiceNamesUiTest.resourceCardDisplaysInvoiceNamesAfterReload(ResourceInvoiceNamesUiTest.java:134)
+-- failure 4 --
+[Картка показує Інша Сапфір-rin-8c868a12 Друга, reload=true] 
+Expecting value to be true but was false
+at ResourceInvoiceNamesUiTest.resourceCardDisplaysInvoiceNamesAfterReload(ResourceInvoiceNamesUiTest.java:134)]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[org.assertj.core.error.AssertJMultipleFailuresError: 
+Multiple Failures (4 failures)
+-- failure 1 --
+[Картка показує Накладна Сапфір-rin-8c868a12 Перша, reload=false] 
+Expecting value to be true but was false
+at ResourceInvoiceNamesUiTest.resourceCardDisplaysInvoiceNamesAfterReload(ResourceInvoiceNamesUiTest.java:134)
+-- failure 2 --
+[Картка показує Інша Сапфір-rin-8c868a12 Друга, reload=false] 
+Expecting value to be true but was false
+at ResourceInvoiceNamesUiTest.resourceCardDisplaysInvoiceNamesAfterReload(ResourceInvoiceNamesUiTest.java:134)
+-- failure 3 --
+[Картка показує Накладна Сапфір-rin-8c868a12 Перша, reload=true] 
+Expecting value to be true but was false
+at ResourceInvoiceNamesUiTest.resourceCardDisplaysInvoiceNamesAfterReload(ResourceInvoiceNamesUiTest.java:134)
+-- failure 4 --
+[Картка показує Інша Сапфір-rin-8c868a12 Друга, reload=true] 
+Expecting value to be true but was false
+at ResourceInvoiceNamesUiTest.resourceCardDisplaysInvoiceNamesAfterReload(ResourceInvoiceNamesUiTest.java:134)
+at com.erp.tests.ui.ResourceInvoiceNamesUiTest.resourceCardDisplaysInvoiceNamesAfterReload(ResourceInvoiceNamesUiTest.java:140)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)
+at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:686)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
+at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
+at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:992)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)
+at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)
+at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+at org.testng.TestRunner.privateRun(TestRunner.java:739)
+at org.testng.TestRunner.run(TestRunner.java:614)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+at org.testng.TestNG.runSuites(TestNG.java:1112)
+at org.testng.TestNG.run(TestNG.java:1079)
+at org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:308)
+at org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:71)
+at org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:113)
+at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+]]>
+            </full-stacktrace>
+          </exception> <!-- org.assertj.core.error.AssertJMultipleFailuresError -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- resourceCardDisplaysInvoiceNamesAfterReload -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.ResourceInvoiceNamesUiTest@4dcbae55]" started-at="2026-11-25T16:07:31 EET" name="uiTestTeardown" finished-at="2026-11-25T16:07:31 EET" duration-ms="16" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.ResourceInvoiceNamesUiTest@4dcbae55]" started-at="2026-11-25T16:07:31 EET" name="testTeardown" finished-at="2026-11-25T16:07:31 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="cleanupInvoiceNames()[pri:0, instance:com.erp.tests.ui.ResourceInvoiceNamesUiTest@4dcbae55]" started-at="2026-11-25T16:07:31 EET" name="cleanupInvoiceNames" finished-at="2026-11-25T16:07:44 EET" duration-ms="12685" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupInvoiceNames -->
+        <test-method is-config="true" signature="classTeardown()[pri:0, instance:com.erp.tests.ui.ResourceInvoiceNamesUiTest@4dcbae55]" started-at="2026-11-25T16:07:44 EET" name="classTeardown" finished-at="2026-11-25T16:07:44 EET" duration-ms="9" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- classTeardown -->
+      </class> <!-- com.erp.tests.ui.ResourceInvoiceNamesUiTest -->
+      <class name="com.erp.tests.functional.resource.ResourceInvoiceNamesApiTest">
+        <test-method is-config="true" signature="globalSetup()[pri:0, instance:com.erp.tests.functional.resource.ResourceInvoiceNamesApiTest@6003ad65]" started-at="2026-11-25T16:04:36 EET" name="globalSetup" finished-at="2026-11-25T16:04:58 EET" duration-ms="21591" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- globalSetup -->
+        <test-method is-config="true" signature="baseTestClassSetup()[pri:0, instance:com.erp.tests.functional.resource.ResourceInvoiceNamesApiTest@6003ad65]" started-at="2026-11-25T16:04:58 EET" name="baseTestClassSetup" finished-at="2026-11-25T16:04:58 EET" duration-ms="18" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- baseTestClassSetup -->
+        <test-method is-config="true" signature="setupFunctionalContext()[pri:0, instance:com.erp.tests.functional.resource.ResourceInvoiceNamesApiTest@6003ad65]" started-at="2026-11-25T16:04:58 EET" name="setupFunctionalContext" finished-at="2026-11-25T16:04:58 EET" duration-ms="4" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- setupFunctionalContext -->
+        <test-method is-config="true" signature="prepareInvoiceNames()[pri:0, instance:com.erp.tests.functional.resource.ResourceInvoiceNamesApiTest@6003ad65]" started-at="2026-11-25T16:04:58 EET" name="prepareInvoiceNames" finished-at="2026-11-25T16:05:41 EET" depends-on-methods="com.erp.tests.BaseTest.baseTestClassSetup" duration-ms="43516" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- prepareInvoiceNames -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.resource.ResourceInvoiceNamesApiTest@6003ad65]" started-at="2026-11-25T16:05:41 EET" name="testSetup" finished-at="2026-11-25T16:05:41 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="anonymousCannotReadInvoiceAliases()[pri:0, instance:com.erp.tests.functional.resource.ResourceInvoiceNamesApiTest@6003ad65]" started-at="2026-11-25T16:05:42 EET" name="anonymousCannotReadInvoiceAliases" finished-at="2026-11-25T16:05:49 EET" duration-ms="7032" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- anonymousCannotReadInvoiceAliases -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.resource.ResourceInvoiceNamesApiTest@6003ad65]" started-at="2026-11-25T16:05:49 EET" name="testTeardown" finished-at="2026-11-25T16:05:49 EET" duration-ms="5" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.resource.ResourceInvoiceNamesApiTest@6003ad65]" started-at="2026-11-25T16:05:49 EET" name="testSetup" finished-at="2026-11-25T16:05:49 EET" duration-ms="4" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="globalSearchReturnsCanonicalAndAccountingMatches()[pri:0, instance:com.erp.tests.functional.resource.ResourceInvoiceNamesApiTest@6003ad65]" started-at="2026-11-25T16:05:49 EET" name="globalSearchReturnsCanonicalAndAccountingMatches" finished-at="2026-11-25T16:05:56 EET" duration-ms="6764" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- globalSearchReturnsCanonicalAndAccountingMatches -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.resource.ResourceInvoiceNamesApiTest@6003ad65]" started-at="2026-11-25T16:05:56 EET" name="testTeardown" finished-at="2026-11-25T16:05:56 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.resource.ResourceInvoiceNamesApiTest@6003ad65]" started-at="2026-11-25T16:05:56 EET" name="testSetup" finished-at="2026-11-25T16:05:56 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="scopedSearchPreservesVisibilityAndPagination()[pri:0, instance:com.erp.tests.functional.resource.ResourceInvoiceNamesApiTest@6003ad65]" started-at="2026-11-25T16:05:56 EET" name="scopedSearchPreservesVisibilityAndPagination" finished-at="2026-11-25T16:06:02 EET" duration-ms="5987" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- scopedSearchPreservesVisibilityAndPagination -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.resource.ResourceInvoiceNamesApiTest@6003ad65]" started-at="2026-11-25T16:06:02 EET" name="testTeardown" finished-at="2026-11-25T16:06:02 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="cleanupInvoiceNames()[pri:0, instance:com.erp.tests.functional.resource.ResourceInvoiceNamesApiTest@6003ad65]" started-at="2026-11-25T16:06:02 EET" name="cleanupInvoiceNames" finished-at="2026-11-25T16:06:17 EET" duration-ms="15055" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupInvoiceNames -->
+        <test-method is-config="true" signature="classTeardown()[pri:0, instance:com.erp.tests.functional.resource.ResourceInvoiceNamesApiTest@6003ad65]" started-at="2026-11-25T16:06:17 EET" name="classTeardown" finished-at="2026-11-25T16:06:17 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- classTeardown -->
+        <test-method is-config="true" signature="globalTeardown()[pri:0, instance:com.erp.tests.functional.resource.ResourceInvoiceNamesApiTest@6003ad65]" started-at="2026-11-25T16:07:44 EET" name="globalTeardown" finished-at="2026-11-25T16:07:45 EET" duration-ms="286" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- globalTeardown -->
+      </class> <!-- com.erp.tests.functional.resource.ResourceInvoiceNamesApiTest -->
+    </test> <!-- Invoice aliases API contract and real dictionary UI -->
+  </suite> <!-- Resource invoice names -->
+</testng-results>

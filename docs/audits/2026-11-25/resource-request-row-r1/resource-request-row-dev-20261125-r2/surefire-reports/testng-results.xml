@@ -1,0 +1,257 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testng-results ignored="0" total="7" passed="7" failed="0" skipped="0">
+  <reporter-output>
+  </reporter-output>
+  <suite started-at="2026-11-25T17:43:04 EET" name="Entity change requests" finished-at="2026-11-25T17:49:36 EET" duration-ms="392727">
+    <groups>
+      <group name="resource-request-row">
+        <method signature="EntityChangeRequestUiTest.resourceComparisonAndRejection()[pri:0, instance:com.erp.tests.ui.EntityChangeRequestUiTest@751d7425]" name="resourceComparisonAndRejection" class="com.erp.tests.ui.EntityChangeRequestUiTest"/>
+        <method signature="ResourceRequestRowUiTest.resourceClosedRequestWholeRowOpensDetails(java.lang.String)[pri:0, instance:com.erp.tests.ui.ResourceRequestRowUiTest@7eaa2bc6]" name="resourceClosedRequestWholeRowOpensDetails" class="com.erp.tests.ui.ResourceRequestRowUiTest"/>
+        <method signature="ResourceRequestRowUiTest.resourceOpenRequestWholeRowOpensDetails(boolean)[pri:0, instance:com.erp.tests.ui.ResourceRequestRowUiTest@7eaa2bc6]" name="resourceOpenRequestWholeRowOpensDetails" class="com.erp.tests.ui.ResourceRequestRowUiTest"/>
+        <method signature="ResourceRequestRowUiTest.resourceRowSelectsCorrectRequestAndLinkStillWorks()[pri:0, instance:com.erp.tests.ui.ResourceRequestRowUiTest@7eaa2bc6]" name="resourceRowSelectsCorrectRequestAndLinkStillWorks" class="com.erp.tests.ui.ResourceRequestRowUiTest"/>
+      </group> <!-- resource-request-row -->
+    </groups>
+    <test started-at="2026-11-25T17:43:04 EET" name="Resource and tech map request API" finished-at="2026-11-25T17:43:04 EET" duration-ms="102">
+    </test> <!-- Resource and tech map request API -->
+    <test started-at="2026-11-25T17:43:05 EET" name="Request comparison and decisions UI" finished-at="2026-11-25T17:49:36 EET" duration-ms="391541">
+      <class name="com.erp.tests.ui.ResourceRequestRowUiTest">
+        <test-method is-config="true" signature="baseTestClassSetup()[pri:0, instance:com.erp.tests.ui.ResourceRequestRowUiTest@7eaa2bc6]" started-at="2026-11-25T17:44:18 EET" name="baseTestClassSetup" finished-at="2026-11-25T17:44:18 EET" duration-ms="12" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- baseTestClassSetup -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.ResourceRequestRowUiTest@7eaa2bc6]" started-at="2026-11-25T17:44:18 EET" name="testSetup" finished-at="2026-11-25T17:44:18 EET" duration-ms="190" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method is-config="true" signature="arrange()[pri:0, instance:com.erp.tests.ui.ResourceRequestRowUiTest@7eaa2bc6]" started-at="2026-11-25T17:44:18 EET" name="arrange" finished-at="2026-11-25T17:44:45 EET" duration-ms="27355" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- arrange -->
+        <test-method signature="resourceClosedRequestWholeRowOpensDetails(java.lang.String)[pri:0, instance:com.erp.tests.ui.ResourceRequestRowUiTest@7eaa2bc6]" started-at="2026-11-25T17:44:45 EET" name="resourceClosedRequestWholeRowOpensDetails" data-provider="closedStatuses" finished-at="2026-11-25T17:45:12 EET" duration-ms="26573" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[CANCELLED]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- resourceClosedRequestWholeRowOpensDetails -->
+        <test-method is-config="true" signature="cleanup()[pri:0, instance:com.erp.tests.ui.ResourceRequestRowUiTest@7eaa2bc6]" started-at="2026-11-25T17:45:13 EET" name="cleanup" finished-at="2026-11-25T17:45:18 EET" duration-ms="5743" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanup -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.ResourceRequestRowUiTest@7eaa2bc6]" started-at="2026-11-25T17:45:18 EET" name="uiTestTeardown" finished-at="2026-11-25T17:45:18 EET" duration-ms="9" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.ResourceRequestRowUiTest@7eaa2bc6]" started-at="2026-11-25T17:45:18 EET" name="testTeardown" finished-at="2026-11-25T17:45:18 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.ResourceRequestRowUiTest@7eaa2bc6]" started-at="2026-11-25T17:45:18 EET" name="testSetup" finished-at="2026-11-25T17:45:19 EET" duration-ms="170" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method is-config="true" signature="arrange()[pri:0, instance:com.erp.tests.ui.ResourceRequestRowUiTest@7eaa2bc6]" started-at="2026-11-25T17:45:19 EET" name="arrange" finished-at="2026-11-25T17:45:40 EET" duration-ms="21571" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- arrange -->
+        <test-method signature="resourceClosedRequestWholeRowOpensDetails(java.lang.String)[pri:0, instance:com.erp.tests.ui.ResourceRequestRowUiTest@7eaa2bc6]" started-at="2026-11-25T17:45:40 EET" name="resourceClosedRequestWholeRowOpensDetails" data-provider="closedStatuses" finished-at="2026-11-25T17:46:08 EET" duration-ms="28306" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[REJECTED]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- resourceClosedRequestWholeRowOpensDetails -->
+        <test-method is-config="true" signature="cleanup()[pri:0, instance:com.erp.tests.ui.ResourceRequestRowUiTest@7eaa2bc6]" started-at="2026-11-25T17:46:09 EET" name="cleanup" finished-at="2026-11-25T17:46:15 EET" duration-ms="5346" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanup -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.ResourceRequestRowUiTest@7eaa2bc6]" started-at="2026-11-25T17:46:15 EET" name="uiTestTeardown" finished-at="2026-11-25T17:46:15 EET" duration-ms="16" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.ResourceRequestRowUiTest@7eaa2bc6]" started-at="2026-11-25T17:46:15 EET" name="testTeardown" finished-at="2026-11-25T17:46:15 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.ResourceRequestRowUiTest@7eaa2bc6]" started-at="2026-11-25T17:46:15 EET" name="testSetup" finished-at="2026-11-25T17:46:15 EET" duration-ms="254" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method is-config="true" signature="arrange()[pri:0, instance:com.erp.tests.ui.ResourceRequestRowUiTest@7eaa2bc6]" started-at="2026-11-25T17:46:15 EET" name="arrange" finished-at="2026-11-25T17:46:37 EET" duration-ms="22209" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- arrange -->
+        <test-method signature="resourceClosedRequestWholeRowOpensDetails(java.lang.String)[pri:0, instance:com.erp.tests.ui.ResourceRequestRowUiTest@7eaa2bc6]" started-at="2026-11-25T17:46:37 EET" name="resourceClosedRequestWholeRowOpensDetails" data-provider="closedStatuses" finished-at="2026-11-25T17:47:07 EET" duration-ms="29994" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[APPLIED]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- resourceClosedRequestWholeRowOpensDetails -->
+        <test-method is-config="true" signature="cleanup()[pri:0, instance:com.erp.tests.ui.ResourceRequestRowUiTest@7eaa2bc6]" started-at="2026-11-25T17:47:08 EET" name="cleanup" finished-at="2026-11-25T17:47:14 EET" duration-ms="5665" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanup -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.ResourceRequestRowUiTest@7eaa2bc6]" started-at="2026-11-25T17:47:14 EET" name="uiTestTeardown" finished-at="2026-11-25T17:47:14 EET" duration-ms="11" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.ResourceRequestRowUiTest@7eaa2bc6]" started-at="2026-11-25T17:47:14 EET" name="testTeardown" finished-at="2026-11-25T17:47:14 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.ResourceRequestRowUiTest@7eaa2bc6]" started-at="2026-11-25T17:47:14 EET" name="testSetup" finished-at="2026-11-25T17:47:14 EET" duration-ms="220" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method is-config="true" signature="arrange()[pri:0, instance:com.erp.tests.ui.ResourceRequestRowUiTest@7eaa2bc6]" started-at="2026-11-25T17:47:14 EET" name="arrange" finished-at="2026-11-25T17:47:35 EET" duration-ms="21106" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- arrange -->
+        <test-method signature="resourceOpenRequestWholeRowOpensDetails(boolean)[pri:0, instance:com.erp.tests.ui.ResourceRequestRowUiTest@7eaa2bc6]" started-at="2026-11-25T17:47:35 EET" name="resourceOpenRequestWholeRowOpensDetails" data-provider="requestTypes" finished-at="2026-11-25T17:47:58 EET" duration-ms="22632" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[false]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- resourceOpenRequestWholeRowOpensDetails -->
+        <test-method is-config="true" signature="cleanup()[pri:0, instance:com.erp.tests.ui.ResourceRequestRowUiTest@7eaa2bc6]" started-at="2026-11-25T17:47:58 EET" name="cleanup" finished-at="2026-11-25T17:48:04 EET" duration-ms="6128" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanup -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.ResourceRequestRowUiTest@7eaa2bc6]" started-at="2026-11-25T17:48:04 EET" name="uiTestTeardown" finished-at="2026-11-25T17:48:04 EET" duration-ms="10" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.ResourceRequestRowUiTest@7eaa2bc6]" started-at="2026-11-25T17:48:04 EET" name="testTeardown" finished-at="2026-11-25T17:48:04 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.ResourceRequestRowUiTest@7eaa2bc6]" started-at="2026-11-25T17:48:04 EET" name="testSetup" finished-at="2026-11-25T17:48:04 EET" duration-ms="211" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method is-config="true" signature="arrange()[pri:0, instance:com.erp.tests.ui.ResourceRequestRowUiTest@7eaa2bc6]" started-at="2026-11-25T17:48:04 EET" name="arrange" finished-at="2026-11-25T17:48:24 EET" duration-ms="19471" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- arrange -->
+        <test-method signature="resourceOpenRequestWholeRowOpensDetails(boolean)[pri:0, instance:com.erp.tests.ui.ResourceRequestRowUiTest@7eaa2bc6]" started-at="2026-11-25T17:48:24 EET" name="resourceOpenRequestWholeRowOpensDetails" data-provider="requestTypes" finished-at="2026-11-25T17:48:48 EET" duration-ms="24402" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[true]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- resourceOpenRequestWholeRowOpensDetails -->
+        <test-method is-config="true" signature="cleanup()[pri:0, instance:com.erp.tests.ui.ResourceRequestRowUiTest@7eaa2bc6]" started-at="2026-11-25T17:48:48 EET" name="cleanup" finished-at="2026-11-25T17:48:57 EET" duration-ms="9021" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanup -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.ResourceRequestRowUiTest@7eaa2bc6]" started-at="2026-11-25T17:48:57 EET" name="uiTestTeardown" finished-at="2026-11-25T17:48:57 EET" duration-ms="9" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.ResourceRequestRowUiTest@7eaa2bc6]" started-at="2026-11-25T17:48:57 EET" name="testTeardown" finished-at="2026-11-25T17:48:57 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.ResourceRequestRowUiTest@7eaa2bc6]" started-at="2026-11-25T17:48:57 EET" name="testSetup" finished-at="2026-11-25T17:48:57 EET" duration-ms="168" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method is-config="true" signature="arrange()[pri:0, instance:com.erp.tests.ui.ResourceRequestRowUiTest@7eaa2bc6]" started-at="2026-11-25T17:48:57 EET" name="arrange" finished-at="2026-11-25T17:49:17 EET" duration-ms="19877" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- arrange -->
+        <test-method signature="resourceRowSelectsCorrectRequestAndLinkStillWorks()[pri:0, instance:com.erp.tests.ui.ResourceRequestRowUiTest@7eaa2bc6]" started-at="2026-11-25T17:49:17 EET" name="resourceRowSelectsCorrectRequestAndLinkStillWorks" finished-at="2026-11-25T17:49:29 EET" duration-ms="11251" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- resourceRowSelectsCorrectRequestAndLinkStillWorks -->
+        <test-method is-config="true" signature="cleanup()[pri:0, instance:com.erp.tests.ui.ResourceRequestRowUiTest@7eaa2bc6]" started-at="2026-11-25T17:49:29 EET" name="cleanup" finished-at="2026-11-25T17:49:36 EET" duration-ms="7530" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanup -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.ResourceRequestRowUiTest@7eaa2bc6]" started-at="2026-11-25T17:49:36 EET" name="uiTestTeardown" finished-at="2026-11-25T17:49:36 EET" duration-ms="7" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.ResourceRequestRowUiTest@7eaa2bc6]" started-at="2026-11-25T17:49:36 EET" name="testTeardown" finished-at="2026-11-25T17:49:36 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="classTeardown()[pri:0, instance:com.erp.tests.ui.ResourceRequestRowUiTest@7eaa2bc6]" started-at="2026-11-25T17:49:36 EET" name="classTeardown" finished-at="2026-11-25T17:49:36 EET" duration-ms="8" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- classTeardown -->
+      </class> <!-- com.erp.tests.ui.ResourceRequestRowUiTest -->
+      <class name="com.erp.tests.ui.EntityChangeRequestUiTest">
+        <test-method is-config="true" signature="globalSetup()[pri:0, instance:com.erp.tests.ui.EntityChangeRequestUiTest@751d7425]" started-at="2026-11-25T17:42:38 EET" name="globalSetup" finished-at="2026-11-25T17:43:04 EET" duration-ms="25498" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- globalSetup -->
+        <test-method is-config="true" signature="baseTestClassSetup()[pri:0, instance:com.erp.tests.ui.EntityChangeRequestUiTest@751d7425]" started-at="2026-11-25T17:43:05 EET" name="baseTestClassSetup" finished-at="2026-11-25T17:43:05 EET" duration-ms="203" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- baseTestClassSetup -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.EntityChangeRequestUiTest@751d7425]" started-at="2026-11-25T17:43:05 EET" name="testSetup" finished-at="2026-11-25T17:43:06 EET" duration-ms="688" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method is-config="true" signature="arrange(java.lang.reflect.Method)[pri:0, instance:com.erp.tests.ui.EntityChangeRequestUiTest@751d7425]" started-at="2026-11-25T17:43:06 EET" name="arrange" finished-at="2026-11-25T17:43:36 EET" duration-ms="30613" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[public void com.erp.tests.ui.EntityChangeRequestUiTest.resourceComparisonAndRejection()]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- arrange -->
+        <test-method signature="resourceComparisonAndRejection()[pri:0, instance:com.erp.tests.ui.EntityChangeRequestUiTest@751d7425]" started-at="2026-11-25T17:43:37 EET" name="resourceComparisonAndRejection" finished-at="2026-11-25T17:44:09 EET" duration-ms="32396" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- resourceComparisonAndRejection -->
+        <test-method is-config="true" signature="cleanup()[pri:0, instance:com.erp.tests.ui.EntityChangeRequestUiTest@751d7425]" started-at="2026-11-25T17:44:09 EET" name="cleanup" finished-at="2026-11-25T17:44:18 EET" duration-ms="8419" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanup -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.EntityChangeRequestUiTest@751d7425]" started-at="2026-11-25T17:44:18 EET" name="uiTestTeardown" finished-at="2026-11-25T17:44:18 EET" duration-ms="11" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.EntityChangeRequestUiTest@751d7425]" started-at="2026-11-25T17:44:18 EET" name="testTeardown" finished-at="2026-11-25T17:44:18 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="classTeardown()[pri:0, instance:com.erp.tests.ui.EntityChangeRequestUiTest@751d7425]" started-at="2026-11-25T17:44:18 EET" name="classTeardown" finished-at="2026-11-25T17:44:18 EET" duration-ms="10" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- classTeardown -->
+        <test-method is-config="true" signature="globalTeardown()[pri:0, instance:com.erp.tests.ui.EntityChangeRequestUiTest@751d7425]" started-at="2026-11-25T17:49:36 EET" name="globalTeardown" finished-at="2026-11-25T17:49:37 EET" duration-ms="251" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- globalTeardown -->
+      </class> <!-- com.erp.tests.ui.EntityChangeRequestUiTest -->
+    </test> <!-- Request comparison and decisions UI -->
+  </suite> <!-- Entity change requests -->
+</testng-results>

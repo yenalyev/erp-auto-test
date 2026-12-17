@@ -1,0 +1,20 @@
+[
+  {
+    "operation": "SENT",
+    "status": "passed",
+    "resultFile": "45a092c3-fc0b-43ce-a884-51381f0808f0-result.json",
+    "error": "",
+    "observationFiles": [
+      "acbc0036-3871-4924-b6dd-c8ae5edda9d2-attachment.txt"
+    ],
+    "expected": "eqcomment-0048d648 коментар SENT №29 ✓",
+    "unitApiRows": "[EquipmentHistoryResponse(dateTime=2026-10-29T14:40:51.908056Z, equipment=SimpleEntityResponse(id=2748, name=eqcomment-0048d648 dual-SENT, notes=null), storage=SimpleEntityResponse(id=6864, name=eqcomment-0048d648-source-loc_1793284844805_T1, notes=null), operation=SENT, message=Основний засіб eqcomment-0048d648 dual-SENT інв.номер INV-9a315528-e4e2-4ba8-bf8a-57ffb8f21465 відправлено на локацію eqcomment-0048d648-target-loc_1793284845191_T1, invoiceNumber=null, invoiceDownloadUrl=/invoice/27588?senderId=6864&receiverId=6865, comment=eqcomment-0048d648 коментар SENT №29 ✓)]",
+    "globalApiRows": "[EquipmentHistoryResponse(dateTime=2026-10-29T14:40:51.908056Z, equipment=SimpleEntityResponse(id=2748, name=eqcomment-0048d648 dual-SENT, notes=null), storage=SimpleEntityResponse(id=6864, name=eqcomment-0048d648-source-loc_1793284844805_T1, notes=null), operation=SENT, message=Основний засіб eqcomment-0048d648 dual-SENT інв.номер INV-9a315528-e4e2-4ba8-bf8a-57ffb8f21465 відправлено на локацію eqcomment-0048d648-target-loc_1793284845191_T1, invoiceNumber=null, invoiceDownloadUrl=/invoice/27588?senderId=6864&receiverId=6865, comment=eqcomment-0048d648 коментар SENT №29 ✓)]",
+    "unitApiExact": true,
+    "globalApiExact": true,
+    "unitUI": true,
+    "unitReload": true,
+    "globalUI": true,
+    "globalReload": true
+  }
+]

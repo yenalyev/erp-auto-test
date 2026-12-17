@@ -1,0 +1,5 @@
+# Create invoice
+
+```
+{"id":45,"supplier":{"id":15666,"name":"invoice-import-control-loc_1796719101892_T1"},"number":"IP647100120e12-duplicate-ui","documentDate":"2026-12-05","status":"DRAFT","comment":null,"services":[{"id":15667,"name":"IP647100120e12-service-loc_1796719107980_T1"}],"lines":[{"id":48,"position":0,"kind":"RESOURCE","resourceId":17702,"equipmentModelId":null,"itemName":"IP647100120e12 Alpha","unit":"шт","accResourceId":null,"amount":2.0,"unitPrice":null,"matched":0,"matches":[],"units":[]}],"files":[{"id":17,"name":"invoice.png","contentType":"image/png","createdAt":"2026-12-08T08:38:30.266007084Z","createdBy":"vector"}],"declared":2.0,"matched":0,"unit":"шт","awaitingGoods":false,"closedAt":null,"closedBy":null,"cancelledAt":null,"cancelledBy":null,"createdAt":"2026-12-08T08:38:30.254865901Z","createdBy":"vector","version":1,"operations":["EDIT","IDENTIFY","DELETE","ENTER","MATCH","CANCEL"],"closeBlockedBy":"FORBIDDEN","reopened":false,"sourceReceipt":null,"review":{"ready":false,"attention":[],"incompleteKits":[]}}
+```

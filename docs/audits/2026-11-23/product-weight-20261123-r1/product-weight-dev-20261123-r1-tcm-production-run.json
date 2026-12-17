@@ -1,0 +1,447 @@
+{
+  "endpoint": "http://tcm.local",
+  "imported": {
+    "runId": 336,
+    "matched": 8,
+    "created": 8,
+    "updated": 0,
+    "skippedManual": 0,
+    "skippedOutOfScope": 0,
+    "unmatched": [],
+    "outOfScope": []
+  },
+  "run": {
+    "id": 336,
+    "name": "AUTO Вага виробів — dev — product-weight-dev-20261123-r1",
+    "status": "COMPLETED",
+    "environment": "dev",
+    "version": null,
+    "assignee": "autotest",
+    "testPlanId": 76,
+    "testPlanName": "AUTO TP REQ-RES-WEIGHT",
+    "startedAt": "2026-11-23T14:17:03.984172",
+    "completedAt": "2026-11-23T14:17:04.614013",
+    "createdAt": "2026-11-23T14:17:03.985051",
+    "items": [
+      {
+        "id": 20156,
+        "testId": "TC-RES-WEIGHT-API-001",
+        "title": "Середня вага та пріоритет техкарти у каталозі й обох видах залишків",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-RES-WEIGHT-API-001",
+        "executedAt": "2026-11-23T16:12:07"
+      },
+      {
+        "id": 20157,
+        "testId": "TC-RES-WEIGHT-API-002",
+        "title": "Остання створена карта із вагою перемагає попередню",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-RES-WEIGHT-API-002",
+        "executedAt": "2026-11-23T16:12:46"
+      },
+      {
+        "id": 20158,
+        "testId": "TC-RES-WEIGHT-API-003",
+        "title": "Новіша порожня карта не приховує попередню вагу",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-RES-WEIGHT-API-003",
+        "executedAt": "2026-11-23T16:13:37"
+      },
+      {
+        "id": 20159,
+        "testId": "TC-RES-WEIGHT-API-004",
+        "title": "Fallback на властивість без карт та із картою без ваги",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-RES-WEIGHT-API-004",
+        "executedAt": "2026-11-23T16:14:06"
+      },
+      {
+        "id": 20160,
+        "testId": "TC-RES-WEIGHT-API-005",
+        "title": "Без обох джерел вага відсутня",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-RES-WEIGHT-API-005",
+        "executedAt": "2026-11-23T16:13:03"
+      },
+      {
+        "id": 20161,
+        "testId": "TC-RES-WEIGHT-UI-001",
+        "title": "Вага техкарти у Властивостях та під назвою залишків",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-RES-WEIGHT-UI-001",
+        "executedAt": "2026-11-23T16:15:40"
+      },
+      {
+        "id": 20162,
+        "testId": "TC-RES-WEIGHT-UI-002",
+        "title": "Fallback і відсутня вага відображаються без змішування рядків",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-RES-WEIGHT-UI-002",
+        "executedAt": "2026-11-23T16:15:06"
+      },
+      {
+        "id": 20163,
+        "testId": "TC-RES-WEIGHT-UI-003",
+        "title": "Остання карта із вагою на обох реальних сторінках",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-RES-WEIGHT-UI-003",
+        "executedAt": "2026-11-23T16:14:31"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": 2380,
+      "testId": "TC-RES-WEIGHT-API-002",
+      "title": "Остання створена карта із вагою перемагає попередню",
+      "description": "src/test/java/com/erp/tests/functional/resource/ProductWeightApiTest.java#latestWeightedProductionMapWins\nСтворити карту 1000 г, перечитати ресурс; створити нову карту 1480–1500 г; повторити той самий GET.",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "FUNCTIONAL",
+      "preconditions": "ERP dev; ADMIN; fixture створює власні root/production/control локації та три ресурси. Існуючі unit/category лише читаються.",
+      "testData": "Власні weight-* ресурси; output amount=1; product stock=3, sibling=5, input=7. Cleanup: обнулення власних запасів, архівація карт/ресурсів/локацій, GET active=false.",
+      "expectedResult": "Спочатку 1000, потім 1490 TECH_MAP; сусідні ресурси незмінні.",
+      "tags": "resources,inventory,product-weight,automated,dev",
+      "author": "ai-mcp",
+      "jiraIssueKey": null,
+      "dependencies": null,
+      "automation": true,
+      "apiAutomationIds": [
+        "TC-RES-WEIGHT-API-002"
+      ],
+      "uiAutomationIds": [],
+      "parameterized": false,
+      "executionStatus": "PASS",
+      "executionStatusSource": "AUTO",
+      "executionStatusAt": "2026-11-23T16:12:46",
+      "executionStatusComment": null,
+      "acceptanceCriterionId": 982,
+      "acId": "AC-03",
+      "featureDbId": 194,
+      "featureId": "REQ-RES-WEIGHT",
+      "featureTitle": "Вага виробів у залишках та властивостях ресурсів",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Створити карту 1000 г, перечитати ресурс; створити нову карту 1480–1500 г; повторити той самий GET.",
+          "expectedText": "Спочатку 1000, потім 1490 TECH_MAP; сусідні ресурси незмінні."
+        }
+      ],
+      "createdAt": "2026-11-23T14:09:57.91794",
+      "updatedAt": "2026-11-23T14:17:04.273579"
+    },
+    {
+      "id": 2383,
+      "testId": "TC-RES-WEIGHT-API-005",
+      "title": "Без обох джерел вага відсутня",
+      "description": "src/test/java/com/erp/tests/functional/resource/ProductWeightApiTest.java#missingWeightStaysAbsent\nРесурс без властивості, карта без weightSpec; каталог і обидва inventory endpoints.",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "FUNCTIONAL",
+      "preconditions": "ERP dev; ADMIN; fixture створює власні root/production/control локації та три ресурси. Існуючі unit/category лише читаються.",
+      "testData": "Власні weight-* ресурси; output amount=1; product stock=3, sibling=5, input=7. Cleanup: обнулення власних запасів, архівація карт/ресурсів/локацій, GET active=false.",
+      "expectedResult": "productWeight та productWeightSource відсутні/null; input не успадковує вагу output; sibling=888.",
+      "tags": "resources,inventory,product-weight,automated,dev",
+      "author": "ai-mcp",
+      "jiraIssueKey": null,
+      "dependencies": null,
+      "automation": true,
+      "apiAutomationIds": [
+        "TC-RES-WEIGHT-API-005"
+      ],
+      "uiAutomationIds": [],
+      "parameterized": false,
+      "executionStatus": "PASS",
+      "executionStatusSource": "AUTO",
+      "executionStatusAt": "2026-11-23T16:13:03",
+      "executionStatusComment": null,
+      "acceptanceCriterionId": 983,
+      "acId": "AC-04",
+      "featureDbId": 194,
+      "featureId": "REQ-RES-WEIGHT",
+      "featureTitle": "Вага виробів у залишках та властивостях ресурсів",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Ресурс без властивості, карта без weightSpec; каталог і обидва inventory endpoints.",
+          "expectedText": "productWeight та productWeightSource відсутні/null; input не успадковує вагу output; sibling=888."
+        }
+      ],
+      "createdAt": "2026-11-23T14:09:58.623846",
+      "updatedAt": "2026-11-23T14:17:04.459515"
+    },
+    {
+      "id": 2379,
+      "testId": "TC-RES-WEIGHT-API-001",
+      "title": "Середня вага та пріоритет техкарти у каталозі й обох видах залишків",
+      "description": "src/test/java/com/erp/tests/functional/resource/ProductWeightApiTest.java#averageAndPriorityAreConsistentAcrossCatalogAndInventory\nКарта output amount=1, min=1480,max=1500; property=777; stock=3. GET resources includeFields=productWeight та multi-location/hierarchy inventory.",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "FUNCTIONAL",
+      "preconditions": "ERP dev; ADMIN; fixture створює власні root/production/control локації та три ресурси. Існуючі unit/category лише читаються.",
+      "testData": "Власні weight-* ресурси; output amount=1; product stock=3, sibling=5, input=7. Cleanup: обнулення власних запасів, архівація карт/ресурсів/локацій, GET active=false.",
+      "expectedResult": "1490 TECH_MAP у трьох відповідях; sibling=888, input без ваги; кількості 3/5/7 та порожня контрольна локація незмінні.",
+      "tags": "resources,inventory,product-weight,automated,dev",
+      "author": "ai-mcp",
+      "jiraIssueKey": null,
+      "dependencies": null,
+      "automation": true,
+      "apiAutomationIds": [
+        "TC-RES-WEIGHT-API-001"
+      ],
+      "uiAutomationIds": [],
+      "parameterized": false,
+      "executionStatus": "PASS",
+      "executionStatusSource": "AUTO",
+      "executionStatusAt": "2026-11-23T16:12:07",
+      "executionStatusComment": null,
+      "acceptanceCriterionId": 984,
+      "acId": "AC-05",
+      "featureDbId": 194,
+      "featureId": "REQ-RES-WEIGHT",
+      "featureTitle": "Вага виробів у залишках та властивостях ресурсів",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Карта output amount=1, min=1480,max=1500; property=777; stock=3. GET resources includeFields=productWeight та multi-location/hierarchy inventory.",
+          "expectedText": "1490 TECH_MAP у трьох відповідях; sibling=888, input без ваги; кількості 3/5/7 та порожня контрольна локація незмінні."
+        }
+      ],
+      "createdAt": "2026-11-23T14:09:57.604608",
+      "updatedAt": "2026-11-23T14:17:04.205691"
+    },
+    {
+      "id": 2381,
+      "testId": "TC-RES-WEIGHT-API-003",
+      "title": "Новіша порожня карта не приховує попередню вагу",
+      "description": "src/test/java/com/erp/tests/functional/resource/ProductWeightApiTest.java#newerMapWithoutWeightDoesNotHideEarlierWeightedMap\nКарта 1480–1500, потім нова карта без weightSpec, property=777; каталог і обидва inventory endpoints.",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "FUNCTIONAL",
+      "preconditions": "ERP dev; ADMIN; fixture створює власні root/production/control локації та три ресурси. Існуючі unit/category лише читаються.",
+      "testData": "Власні weight-* ресурси; output amount=1; product stock=3, sibling=5, input=7. Cleanup: обнулення власних запасів, архівація карт/ресурсів/локацій, GET active=false.",
+      "expectedResult": "1490 TECH_MAP; новіша порожня карта пропускається, property не перемагає.",
+      "tags": "resources,inventory,product-weight,automated,dev",
+      "author": "ai-mcp",
+      "jiraIssueKey": null,
+      "dependencies": null,
+      "automation": true,
+      "apiAutomationIds": [
+        "TC-RES-WEIGHT-API-003"
+      ],
+      "uiAutomationIds": [],
+      "parameterized": false,
+      "executionStatus": "PASS",
+      "executionStatusSource": "AUTO",
+      "executionStatusAt": "2026-11-23T16:13:37",
+      "executionStatusComment": null,
+      "acceptanceCriterionId": 982,
+      "acId": "AC-03",
+      "featureDbId": 194,
+      "featureId": "REQ-RES-WEIGHT",
+      "featureTitle": "Вага виробів у залишках та властивостях ресурсів",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Карта 1480–1500, потім нова карта без weightSpec, property=777; каталог і обидва inventory endpoints.",
+          "expectedText": "1490 TECH_MAP; новіша порожня карта пропускається, property не перемагає."
+        }
+      ],
+      "createdAt": "2026-11-23T14:09:58.141046",
+      "updatedAt": "2026-11-23T14:17:04.342964"
+    },
+    {
+      "id": 2382,
+      "testId": "TC-RES-WEIGHT-API-004",
+      "title": "Fallback на властивість без карт та із картою без ваги",
+      "description": "src/test/java/com/erp/tests/functional/resource/ProductWeightApiTest.java#propertyFallbackWorksWithoutMapAndWithWeightlessMap\nРесурс Вага, г=777; GET без карт; створити карту без ваги й отримати каталог/обидва inventory.",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "FUNCTIONAL",
+      "preconditions": "ERP dev; ADMIN; fixture створює власні root/production/control локації та три ресурси. Існуючі unit/category лише читаються.",
+      "testData": "Власні weight-* ресурси; output amount=1; product stock=3, sibling=5, input=7. Cleanup: обнулення власних запасів, архівація карт/ресурсів/локацій, GET active=false.",
+      "expectedResult": "777 PROPERTY на кожному кроці; сусіди та кількості незмінні.",
+      "tags": "resources,inventory,product-weight,automated,dev",
+      "author": "ai-mcp",
+      "jiraIssueKey": null,
+      "dependencies": null,
+      "automation": true,
+      "apiAutomationIds": [
+        "TC-RES-WEIGHT-API-004"
+      ],
+      "uiAutomationIds": [],
+      "parameterized": false,
+      "executionStatus": "PASS",
+      "executionStatusSource": "AUTO",
+      "executionStatusAt": "2026-11-23T16:14:06",
+      "executionStatusComment": null,
+      "acceptanceCriterionId": 983,
+      "acId": "AC-04",
+      "featureDbId": 194,
+      "featureId": "REQ-RES-WEIGHT",
+      "featureTitle": "Вага виробів у залишках та властивостях ресурсів",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Ресурс Вага, г=777; GET без карт; створити карту без ваги й отримати каталог/обидва inventory.",
+          "expectedText": "777 PROPERTY на кожному кроці; сусіди та кількості незмінні."
+        }
+      ],
+      "createdAt": "2026-11-23T14:09:58.389668",
+      "updatedAt": "2026-11-23T14:17:04.402323"
+    },
+    {
+      "id": 2386,
+      "testId": "TC-RES-WEIGHT-UI-003",
+      "title": "Остання карта із вагою на обох реальних сторінках",
+      "description": "src/test/java/com/erp/tests/ui/ProductWeightUiTest.java#newerWeightlessMapKeepsEarlierWeightOnBothPages\nКарта 1480–1500, новіша порожня карта, property=777; відкрити Ресурси та Залишки.",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "UI",
+      "preconditions": "ERP dev; ADMIN; fixture створює власні root/production/control локації та три ресурси. Існуючі unit/category лише читаються.",
+      "testData": "Власні weight-* ресурси; output amount=1; product stock=3, sibling=5, input=7. Cleanup: обнулення власних запасів, архівація карт/ресурсів/локацій, GET active=false.",
+      "expectedResult": "1490 г на обох сторінках; сусідні ресурси та залишки незмінні.",
+      "tags": "resources,inventory,product-weight,automated,dev",
+      "author": "ai-mcp",
+      "jiraIssueKey": null,
+      "dependencies": null,
+      "automation": true,
+      "apiAutomationIds": [],
+      "uiAutomationIds": [
+        "TC-RES-WEIGHT-UI-003"
+      ],
+      "parameterized": false,
+      "executionStatus": "PASS",
+      "executionStatusSource": "AUTO",
+      "executionStatusAt": "2026-11-23T16:14:31",
+      "executionStatusComment": null,
+      "acceptanceCriterionId": 982,
+      "acId": "AC-03",
+      "featureDbId": 194,
+      "featureId": "REQ-RES-WEIGHT",
+      "featureTitle": "Вага виробів у залишках та властивостях ресурсів",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Карта 1480–1500, новіша порожня карта, property=777; відкрити Ресурси та Залишки.",
+          "expectedText": "1490 г на обох сторінках; сусідні ресурси та залишки незмінні."
+        }
+      ],
+      "createdAt": "2026-11-23T14:09:59.251241",
+      "updatedAt": "2026-11-23T14:17:04.625591"
+    },
+    {
+      "id": 2384,
+      "testId": "TC-RES-WEIGHT-UI-001",
+      "title": "Вага техкарти у Властивостях та під назвою залишків",
+      "description": "src/test/java/com/erp/tests/ui/ProductWeightUiTest.java#techMapWeightIsVisibleInResourcesAndInventory\nADMIN відкриває Ресурси, шукає власний output; переходить у Залишки та reload. Карта 1480–1500, property=777, stock=3.",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "UI",
+      "preconditions": "ERP dev; ADMIN; fixture створює власні root/production/control локації та три ресурси. Існуючі unit/category лише читаються.",
+      "testData": "Власні weight-* ресурси; output amount=1; product stock=3, sibling=5, input=7. Cleanup: обнулення власних запасів, архівація карт/ресурсів/локацій, GET active=false.",
+      "expectedResult": "Властивості: Вага: 1490 г без дубля Вага, г. Залишки: 1490 г під назвою, після reload теж; не множиться на 3.",
+      "tags": "resources,inventory,product-weight,automated,dev",
+      "author": "ai-mcp",
+      "jiraIssueKey": null,
+      "dependencies": null,
+      "automation": true,
+      "apiAutomationIds": [],
+      "uiAutomationIds": [
+        "TC-RES-WEIGHT-UI-001"
+      ],
+      "parameterized": false,
+      "executionStatus": "PASS",
+      "executionStatusSource": "AUTO",
+      "executionStatusAt": "2026-11-23T16:15:40",
+      "executionStatusComment": null,
+      "acceptanceCriterionId": 981,
+      "acId": "AC-02",
+      "featureDbId": 194,
+      "featureId": "REQ-RES-WEIGHT",
+      "featureTitle": "Вага виробів у залишках та властивостях ресурсів",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "ADMIN відкриває Ресурси, шукає власний output; переходить у Залишки та reload. Карта 1480–1500, property=777, stock=3.",
+          "expectedText": "Властивості: Вага: 1490 г без дубля Вага, г. Залишки: 1490 г під назвою, після reload теж; не множиться на 3."
+        }
+      ],
+      "createdAt": "2026-11-23T14:09:58.856722",
+      "updatedAt": "2026-11-23T14:17:04.514861"
+    },
+    {
+      "id": 2385,
+      "testId": "TC-RES-WEIGHT-UI-002",
+      "title": "Fallback і відсутня вага відображаються без змішування рядків",
+      "description": "src/test/java/com/erp/tests/ui/ProductWeightUiTest.java#propertyFallbackAndMissingWeightRenderCorrectly\nКарта без ваги, property=777; відкрити Ресурси та Залишки; перевірити sibling=888 та input без ваги.",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "UI",
+      "preconditions": "ERP dev; ADMIN; fixture створює власні root/production/control локації та три ресурси. Існуючі unit/category лише читаються.",
+      "testData": "Власні weight-* ресурси; output amount=1; product stock=3, sibling=5, input=7. Cleanup: обнулення власних запасів, архівація карт/ресурсів/локацій, GET active=false.",
+      "expectedResult": "У властивостях Вага, г: 777; у залишках 777 г, у sibling 888 г, input без рядка ваги.",
+      "tags": "resources,inventory,product-weight,automated,dev",
+      "author": "ai-mcp",
+      "jiraIssueKey": null,
+      "dependencies": null,
+      "automation": true,
+      "apiAutomationIds": [],
+      "uiAutomationIds": [
+        "TC-RES-WEIGHT-UI-002"
+      ],
+      "parameterized": false,
+      "executionStatus": "PASS",
+      "executionStatusSource": "AUTO",
+      "executionStatusAt": "2026-11-23T16:15:06",
+      "executionStatusComment": null,
+      "acceptanceCriterionId": 980,
+      "acId": "AC-01",
+      "featureDbId": 194,
+      "featureId": "REQ-RES-WEIGHT",
+      "featureTitle": "Вага виробів у залишках та властивостях ресурсів",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Карта без ваги, property=777; відкрити Ресурси та Залишки; перевірити sibling=888 та input без ваги.",
+          "expectedText": "У властивостях Вага, г: 777; у залишках 777 г, у sibling 888 г, input без рядка ваги."
+        }
+      ],
+      "createdAt": "2026-11-23T14:09:59.050721",
+      "updatedAt": "2026-11-23T14:17:04.565902"
+    }
+  ],
+  "readbackVerified": true
+}

@@ -1,0 +1,1579 @@
+# TCM evidence
+
+```json
+{
+  "endpoint": "http://localhost:18100",
+  "cases": [
+    {
+      "id": 1835,
+      "testId": "TC-EQU-SREQ-API-001",
+      "title": "Окремий запит для кожної одиниці масового вибору",
+      "description": "src/test/java/com/erp/tests/functional/equipment/EquipmentServiceRequestApiTest.java#threeUnitsCreateThreeIndependentRequests",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "FUNCTIONAL",
+      "preconditions": "ERP dev; ADMIN створює власні parent/target/control, дві служби та майно; scoped актори на власних локаціях. Cleanup з повторними GET.",
+      "testData": null,
+      "expectedResult": "Три одиниці дають три унікальні NEW, кожен має свій equipmentId, обрану службу й коментар. GET списку/кожного запиту узгоджені. Бізнес-поля майна й контроль незмінні.",
+      "tags": "equipment,service-request,automated",
+      "author": "ai-mcp",
+      "jiraIssueKey": null,
+      "dependencies": null,
+      "automation": true,
+      "apiAutomationIds": [
+        "TC-EQU-SREQ-API-001"
+      ],
+      "uiAutomationIds": [],
+      "parameterized": false,
+      "executionStatus": "PASS",
+      "executionStatusSource": "AUTO",
+      "executionStatusAt": "2026-12-16T15:22:48",
+      "executionStatusComment": null,
+      "acceptanceCriterionId": 790,
+      "acId": "AC-01",
+      "featureDbId": 160,
+      "featureId": "REQ-EQU-SREQ",
+      "featureTitle": "Запит до служби на закріплення майна",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Актуальна вимога, підтверджена користувачем 16.12.2026: окремий запит на кожну одиницю. Реальний POST {serviceId,comment,equipmentIds:[a,b,c]} створює три незалежні NEW з унікальними ID, власним equipmentId, спільною адресованою службою та коментарем. GET кожного request і незмінність майна/контролю.",
+          "expectedText": "Три одиниці дають три унікальні NEW, кожен має свій equipmentId, обрану службу й коментар. GET списку/кожного запиту узгоджені. Бізнес-поля майна й контроль незмінні."
+        },
+        {
+          "stepOrder": 2,
+          "actionText": "Повторно прочитати змінені й контрольні сутності; перевірити cleanup.",
+          "expectedText": "Лише очікувані зміни; власні артефакти прибрано; чужі дані незмінні."
+        }
+      ],
+      "createdAt": "2026-12-16T13:08:25.658953",
+      "updatedAt": "2026-12-16T13:32:06.258624"
+    },
+    {
+      "id": 1837,
+      "testId": "TC-EQU-SREQ-API-003",
+      "title": "Скасування, відмова з причиною та повторне надсилання",
+      "description": "src/test/java/com/erp/tests/functional/equipment/EquipmentServiceRequestApiTest.java#cancelRejectResendAndAcceptPersist",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "FUNCTIONAL",
+      "preconditions": "ERP dev; ADMIN створює власні parent/target/control, дві служби та майно; scoped актори на власних локаціях. Cleanup з повторними GET.",
+      "testData": null,
+      "expectedResult": "CANCELLED не приймається; blank reason відхиляється без змін; REJECTED зберігає причину й особисте Не моє; повторний запит дозволений; ACCEPTED ставить лише позначку й більше не скасовується.",
+      "tags": "equipment,service-request,automated",
+      "author": "ai-mcp",
+      "jiraIssueKey": null,
+      "dependencies": null,
+      "automation": true,
+      "apiAutomationIds": [
+        "TC-EQU-SREQ-API-003"
+      ],
+      "uiAutomationIds": [],
+      "parameterized": false,
+      "executionStatus": "PASS",
+      "executionStatusSource": "AUTO",
+      "executionStatusAt": "2026-12-16T15:08:49",
+      "executionStatusComment": null,
+      "acceptanceCriterionId": 795,
+      "acId": "AC-06",
+      "featureDbId": 160,
+      "featureId": "REQ-EQU-SREQ",
+      "featureTitle": "Запит до служби на закріплення майна",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Arrange→cancel→replay→reject(reason)→preview→resend→accept; payload decisions {items:[{id,version,decision,reason}]} із GET snapshot. Повторні GET статусів, незмінність контролю, бізнес-полів та особистий Не моє.",
+          "expectedText": "CANCELLED не приймається; blank reason відхиляється без змін; REJECTED зберігає причину й особисте Не моє; повторний запит дозволений; ACCEPTED ставить лише позначку й більше не скасовується."
+        },
+        {
+          "stepOrder": 2,
+          "actionText": "Повторно прочитати змінені й контрольні сутності; перевірити cleanup.",
+          "expectedText": "Лише очікувані зміни; власні артефакти прибрано; чужі дані незмінні."
+        }
+      ],
+      "createdAt": "2026-12-16T13:08:38.551809",
+      "updatedAt": "2026-12-16T13:31:02.641674"
+    },
+    {
+      "id": 1838,
+      "testId": "TC-EQU-SREQ-API-004",
+      "title": "Особисте «Не моє», повернення та позначка без зміни майна",
+      "description": "src/test/java/com/erp/tests/functional/equipment/EquipmentServiceRequestApiTest.java#notMineIsPrivateAndClaimChangesOnlyService",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "FUNCTIONAL",
+      "preconditions": "ERP dev; ADMIN створює власні parent/target/control, дві служби та майно; scoped актори на власних локаціях. Cleanup з повторними GET.",
+      "testData": null,
+      "expectedResult": "Не моє приховує лише для A; B бачить вільну одиницю; повернення відновлює A. Позначка A змінює лише службу, B не може її перехопити; контроль незмінний.",
+      "tags": "equipment,service-request,automated",
+      "author": "ai-mcp",
+      "jiraIssueKey": null,
+      "dependencies": null,
+      "automation": true,
+      "apiAutomationIds": [
+        "TC-EQU-SREQ-API-004"
+      ],
+      "uiAutomationIds": [],
+      "parameterized": false,
+      "executionStatus": "PASS",
+      "executionStatusSource": "AUTO",
+      "executionStatusAt": "2026-12-16T16:41:01",
+      "executionStatusComment": null,
+      "acceptanceCriterionId": 798,
+      "acId": "AC-09",
+      "featureDbId": 160,
+      "featureId": "REQ-EQU-SREQ",
+      "featureTitle": "Запит до служби на закріплення майна",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Не моє і повернення ізольовані між A/B. Моє без запиту прибирає майно зі вільного списку обох служб, змінює лише службу. Повтор claim іншою службою контрольовано відхиляється. Контроль двох локацій незмінний.",
+          "expectedText": "Не моє приховує лише для A; B бачить вільну одиницю; повернення відновлює A. Позначка A змінює лише службу, B не може її перехопити; контроль незмінний."
+        },
+        {
+          "stepOrder": 2,
+          "actionText": "Повторно прочитати змінені й контрольні сутності; перевірити cleanup.",
+          "expectedText": "Лише очікувані зміни; власні артефакти прибрано; чужі дані незмінні."
+        }
+      ],
+      "createdAt": "2026-12-16T13:08:44.809717",
+      "updatedAt": "2026-12-16T14:43:23.740954"
+    },
+    {
+      "id": 1839,
+      "testId": "TC-EQU-SREQ-API-005",
+      "title": "Застарілі preview і рішення не дають часткового запису",
+      "description": "src/test/java/com/erp/tests/functional/equipment/EquipmentServiceRequestApiTest.java#stalePreviewAndDecisionCannotPartiallyPersist",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "FUNCTIONAL",
+      "preconditions": "ERP dev; ADMIN створює власні parent/target/control, дві служби та майно; scoped актори на власних локаціях. Cleanup з повторними GET.",
+      "testData": null,
+      "expectedResult": "Конфліктний POST не створює жодного запиту; після прийняття stale рішення відхиляється. GET усіх записів і контролю підтверджує атомарність.",
+      "tags": "equipment,service-request,automated",
+      "author": "ai-mcp",
+      "jiraIssueKey": null,
+      "dependencies": null,
+      "automation": true,
+      "apiAutomationIds": [
+        "TC-EQU-SREQ-API-005"
+      ],
+      "uiAutomationIds": [],
+      "parameterized": false,
+      "executionStatus": "PASS",
+      "executionStatusSource": "AUTO",
+      "executionStatusAt": "2026-12-17T09:50:18",
+      "executionStatusComment": null,
+      "acceptanceCriterionId": 803,
+      "acId": "AC-14",
+      "featureDbId": 160,
+      "featureId": "REQ-EQU-SREQ",
+      "featureTitle": "Запит до служби на закріплення майна",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Збережений preview→інша служба позначила одну одиницю→replay POST на дві одиниці. Жодного нового запиту/часткового запису. Застаріле рішення не переписує прийнятий стан; GET request/equipment/control.",
+          "expectedText": "Конфліктний POST не створює жодного запиту; після прийняття stale рішення відхиляється. GET усіх записів і контролю підтверджує атомарність."
+        },
+        {
+          "stepOrder": 2,
+          "actionText": "Повторно прочитати змінені й контрольні сутності; перевірити cleanup.",
+          "expectedText": "Лише очікувані зміни; власні артефакти прибрано; чужі дані незмінні."
+        }
+      ],
+      "createdAt": "2026-12-16T13:08:51.101057",
+      "updatedAt": "2026-12-17T07:51:51.81507"
+    },
+    {
+      "id": 1840,
+      "testId": "TC-EQU-SREQ-API-006",
+      "title": "Ізоляція прав локації, служби та неавторизованого читання",
+      "description": "src/test/java/com/erp/tests/functional/equipment/EquipmentServiceRequestApiTest.java#scopedRolesCannotCrossLocationOrService",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "FUNCTIONAL",
+      "preconditions": "ERP dev; ADMIN створює власні parent/target/control, дві служби та майно; scoped актори на власних локаціях. Cleanup з повторними GET.",
+      "testData": null,
+      "expectedResult": "Creator створює лише для власної локації та не приймає; змішаний вибір відхиляється атомарно. Decider A приймає A, не змінює B; anonymous не читає. GET підтверджує ізоляцію.",
+      "tags": "equipment,service-request,automated",
+      "author": "ai-mcp",
+      "jiraIssueKey": null,
+      "dependencies": null,
+      "automation": true,
+      "apiAutomationIds": [
+        "TC-EQU-SREQ-API-006"
+      ],
+      "uiAutomationIds": [],
+      "parameterized": false,
+      "executionStatus": "PASS",
+      "executionStatusSource": "AUTO",
+      "executionStatusAt": "2026-12-16T16:42:27",
+      "executionStatusComment": null,
+      "acceptanceCriterionId": 802,
+      "acId": "AC-13",
+      "featureDbId": 160,
+      "featureId": "REQ-EQU-SREQ",
+      "featureTitle": "Запит до служби на закріплення майна",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Два власні актори: creator тільки на target і decider тільки на A. Creator не створює запит із control та не приймає його; decider приймає A, не B. Anonymous не читає деталі. GET усіх сусідів та request після відмов.",
+          "expectedText": "Creator створює лише для власної локації та не приймає; змішаний вибір відхиляється атомарно. Decider A приймає A, не змінює B; anonymous не читає. GET підтверджує ізоляцію."
+        },
+        {
+          "stepOrder": 2,
+          "actionText": "Повторно прочитати змінені й контрольні сутності; перевірити cleanup.",
+          "expectedText": "Лише очікувані зміни; власні артефакти прибрано; чужі дані незмінні."
+        }
+      ],
+      "createdAt": "2026-12-16T13:08:57.380551",
+      "updatedAt": "2026-12-16T14:43:23.768477"
+    },
+    {
+      "id": 1841,
+      "testId": "TC-EQU-SREQ-API-007",
+      "title": "Конкурентні запити й позначки мають одного переможця",
+      "description": "src/test/java/com/erp/tests/functional/equipment/EquipmentServiceRequestApiTest.java#concurrentRequestsAndClaimsHaveOneWinner",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "FUNCTIONAL",
+      "preconditions": "ERP dev; ADMIN створює власні parent/target/control, дві служби та майно; scoped актори на власних локаціях. Cleanup з повторними GET.",
+      "testData": null,
+      "expectedResult": "У кожній парі конфліктних HTTP є перекриття, один успіх і контрольована відмова другого. Зберігається один активний запит або одна позначка; контроль незмінний.",
+      "tags": "equipment,service-request,automated",
+      "author": "ai-mcp",
+      "jiraIssueKey": null,
+      "dependencies": null,
+      "automation": true,
+      "apiAutomationIds": [
+        "TC-EQU-SREQ-API-007"
+      ],
+      "uiAutomationIds": [],
+      "parameterized": false,
+      "executionStatus": "PASS",
+      "executionStatusSource": "AUTO",
+      "executionStatusAt": "2026-12-16T15:09:33",
+      "executionStatusComment": null,
+      "acceptanceCriterionId": 803,
+      "acId": "AC-14",
+      "featureDbId": 160,
+      "featureId": "REQ-EQU-SREQ",
+      "featureTitle": "Запит до служби на закріплення майна",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Реальні конкурентні HTTP через barrier з прогрітою сесією: create проти create і claim A проти B на один snapshot. Рівно один успіх; controlled loser; повторні GET одного активного запиту/служби і контролю. HTTP overlap не доводить overlap транзакцій БД.",
+          "expectedText": "У кожній парі конфліктних HTTP є перекриття, один успіх і контрольована відмова другого. Зберігається один активний запит або одна позначка; контроль незмінний."
+        },
+        {
+          "stepOrder": 2,
+          "actionText": "Повторно прочитати змінені й контрольні сутності; перевірити cleanup.",
+          "expectedText": "Лише очікувані зміни; власні артефакти прибрано; чужі дані незмінні."
+        }
+      ],
+      "createdAt": "2026-12-16T13:09:03.608647",
+      "updatedAt": "2026-12-16T13:31:02.825888"
+    },
+    {
+      "id": 1842,
+      "testId": "TC-EQU-SREQ-API-008",
+      "title": "«Моє» приймає власний запит, «Не моє» не обходить причину",
+      "description": "src/test/java/com/erp/tests/functional/equipment/EquipmentServiceRequestApiTest.java#claimAcceptsRequestAndHideCannotBypassRejectionReason",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "FUNCTIONAL",
+      "preconditions": "ERP dev; ADMIN створює власні parent/target/control, дві служби та майно; scoped актори на власних локаціях. Cleanup з повторними GET.",
+      "testData": null,
+      "expectedResult": "Не моє без причини не закриває активний запит. Моє приймає тільки відповідний запит; canCancel=false; сусідній запит й одиниця незмінні.",
+      "tags": "equipment,service-request,automated",
+      "author": "ai-mcp",
+      "jiraIssueKey": null,
+      "dependencies": null,
+      "automation": true,
+      "apiAutomationIds": [
+        "TC-EQU-SREQ-API-008"
+      ],
+      "uiAutomationIds": [],
+      "parameterized": false,
+      "executionStatus": "PASS",
+      "executionStatusSource": "AUTO",
+      "executionStatusAt": "2026-12-17T09:49:22",
+      "executionStatusComment": null,
+      "acceptanceCriterionId": 796,
+      "acId": "AC-07",
+      "featureDbId": 160,
+      "featureId": "REQ-EQU-SREQ",
+      "featureTitle": "Запит до служби на закріплення майна",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Моє на одиниці активного запиту приймає саме цей запит. Не моє на одиниці запиту відхиляється без причини; інша одиниця/запит незмінні; прийнятий request не скасовується.",
+          "expectedText": "Не моє без причини не закриває активний запит. Моє приймає тільки відповідний запит; canCancel=false; сусідній запит й одиниця незмінні."
+        },
+        {
+          "stepOrder": 2,
+          "actionText": "Повторно прочитати змінені й контрольні сутності; перевірити cleanup.",
+          "expectedText": "Лише очікувані зміни; власні артефакти прибрано; чужі дані незмінні."
+        }
+      ],
+      "createdAt": "2026-12-16T13:09:09.941171",
+      "updatedAt": "2026-12-17T07:51:51.842155"
+    },
+    {
+      "id": 1846,
+      "testId": "TC-EQU-SREQ-API-009",
+      "title": "Новий запит сповіщає всіх користувачів простору служби",
+      "description": "src/test/java/com/erp/tests/functional/equipment/EquipmentServiceRequestApiTest.java#newRequestNotifiesEveryServiceWorkspaceUser",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "FUNCTIONAL",
+      "preconditions": "ERP dev; ADMIN створює власні parent/target/control, дві служби та майно; scoped актори на власних локаціях. Cleanup з повторними GET.",
+      "testData": null,
+      "expectedResult": "Обидва користувачі служби отримують по одному сповіщенню про створений запит з request_id і переходом до розгляду. Перевіряється лише подія new-request.",
+      "tags": "equipment,service-request,automated",
+      "author": "ai-mcp",
+      "jiraIssueKey": null,
+      "dependencies": null,
+      "automation": true,
+      "apiAutomationIds": [
+        "TC-EQU-SREQ-API-009"
+      ],
+      "uiAutomationIds": [],
+      "parameterized": false,
+      "executionStatus": "FAIL",
+      "executionStatusSource": "AUTO",
+      "executionStatusAt": "2026-12-16T15:15:42",
+      "executionStatusComment": null,
+      "acceptanceCriterionId": 801,
+      "acId": "AC-12",
+      "featureDbId": 160,
+      "featureId": "REQ-EQU-SREQ",
+      "featureTitle": "Запит до служби на закріплення майна",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Два власні користувачі служби A мають decide/read у workspace. ADMIN надсилає новий запит. Обидва повинні отримати browser notification з request_id; підписка не вимагається контрактом. Readback після 15 с, незмінність майна. Перевіряє лише new-request частину сповіщень; подальші події окремо.",
+          "expectedText": "Обидва користувачі служби отримують по одному сповіщенню про створений запит з request_id і переходом до розгляду. Перевіряється лише подія new-request."
+        },
+        {
+          "stepOrder": 2,
+          "actionText": "Повторно прочитати змінені й контрольні сутності; перевірити cleanup.",
+          "expectedText": "Лише очікувані зміни; власні артефакти прибрано; чужі дані незмінні."
+        }
+      ],
+      "createdAt": "2026-12-16T13:14:15.45816",
+      "updatedAt": "2026-12-16T13:31:32.52084"
+    },
+    {
+      "id": 1847,
+      "testId": "TC-EQU-SREQ-API-010",
+      "title": "Локаційний редактор не списує вільне та позначене майно",
+      "description": "src/test/java/com/erp/tests/functional/equipment/EquipmentServiceRequestApiTest.java#locationEditorCannotWriteOffFreeOrMarkedEquipment",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "FUNCTIONAL",
+      "preconditions": "ERP dev; ADMIN створює власні parent/target/control, дві служби та майно; scoped актори на власних локаціях. Cleanup з повторними GET.",
+      "testData": null,
+      "expectedResult": "Локаційний редактор, який не є службою-власником позначки, отримує контрольовану відмову на RETIRED як для free, так і для marked. Дані не змінюються. Лише власні несподівано списані одиниці відновлюються ADMIN перед cleanup.",
+      "tags": "equipment,service-request,automated",
+      "author": "ai-mcp",
+      "jiraIssueKey": null,
+      "dependencies": null,
+      "automation": true,
+      "apiAutomationIds": [
+        "TC-EQU-SREQ-API-010"
+      ],
+      "uiAutomationIds": [],
+      "parameterized": false,
+      "executionStatus": "FAIL",
+      "executionStatusSource": "AUTO",
+      "executionStatusAt": "2026-12-16T16:40:36",
+      "executionStatusComment": null,
+      "acceptanceCriterionId": 800,
+      "acId": "AC-11",
+      "featureDbId": 160,
+      "featureId": "REQ-EQU-SREQ",
+      "featureTitle": "Запит до служби на закріплення майна",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Локаційний editor з equipment.update на власній target не є службою. Не може списати вільне та позначене службою A майно. Реальний PUT /status {status:RETIRED,comment}. Soft asserts з GET: очікувані відмови не змінюють майно. Якщо продукт прийняв, ADMIN відновлює тільки власну одиницю перед receipt cleanup.",
+          "expectedText": "Локаційний редактор, який не є службою-власником позначки, отримує контрольовану відмову на RETIRED як для free, так і для marked. Дані не змінюються. Лише власні несподівано списані одиниці відновлюються ADMIN перед cleanup."
+        },
+        {
+          "stepOrder": 2,
+          "actionText": "Повторно прочитати змінені й контрольні сутності; перевірити cleanup.",
+          "expectedText": "Лише очікувані зміни; власні артефакти прибрано; чужі дані незмінні."
+        }
+      ],
+      "createdAt": "2026-12-16T13:14:21.818506",
+      "updatedAt": "2026-12-16T14:43:23.796236"
+    },
+    {
+      "id": 1848,
+      "testId": "TC-EQU-SREQ-API-011",
+      "title": "Авторизована служба знімає свою позначку; B без manage отримує відмову",
+      "description": "src/test/java/com/erp/tests/functional/equipment/EquipmentServiceRequestApiTest.java#onlyMarkingServiceCanRemoveItsMark",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "FUNCTIONAL",
+      "preconditions": "ERP dev; ADMIN створює власні parent/target/control, дві служби та майно; scoped актори на власних локаціях. Cleanup з повторними GET.",
+      "testData": null,
+      "expectedResult": "B без manage не знімає A. A з належними правами на фізичну локацію успішно знімає власну позначку; одиниця вільна для A/B, інші бізнес-поля й контроль незмінні. Це сценарій ролей, не повна перевірка заборони делегованому адміністратору B.",
+      "tags": "equipment,service-request,automated",
+      "author": "ai-mcp",
+      "jiraIssueKey": null,
+      "dependencies": null,
+      "automation": true,
+      "apiAutomationIds": [
+        "TC-EQU-SREQ-API-011"
+      ],
+      "uiAutomationIds": [],
+      "parameterized": false,
+      "executionStatus": "PASS",
+      "executionStatusSource": "AUTO",
+      "executionStatusAt": "2026-12-16T16:41:44",
+      "executionStatusComment": null,
+      "acceptanceCriterionId": 799,
+      "acId": "AC-10",
+      "featureDbId": 160,
+      "featureId": "REQ-EQU-SREQ",
+      "featureTitle": "Запит до служби на закріплення майна",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Позначити одиницю A на фізичній target. B має decide B і update/read на target, але effective equipment.service.manage=false: multipart edit serviceId=null відхилено, GET незмінний. A має decide A та update/read/service.manage на target, effective права підтверджені API: той самий multipart edit успішний. GET лише service=null, фізичні поля й контроль незмінні, free A/B містять одиницю. Старий 400 A без manage — помилка передумови. Не перевіряє B з делегованим адміністративним manage.",
+          "expectedText": "B без manage не знімає A. A з належними правами на фізичну локацію успішно знімає власну позначку; одиниця вільна для A/B, інші бізнес-поля й контроль незмінні. Це сценарій ролей, не повна перевірка заборони делегованому адміністратору B."
+        },
+        {
+          "stepOrder": 2,
+          "actionText": "Повторно прочитати змінені й контрольні сутності; перевірити cleanup.",
+          "expectedText": "Лише очікувані зміни; власні артефакти прибрано; чужі дані незмінні."
+        }
+      ],
+      "createdAt": "2026-12-16T13:14:28.300268",
+      "updatedAt": "2026-12-16T14:43:23.821676"
+    },
+    {
+      "id": 1858,
+      "testId": "TC-EQU-SREQ-API-012",
+      "title": "Позначене майно входить у лічильники й фільтри служби",
+      "description": "src/test/java/com/erp/tests/functional/equipment/EquipmentServiceRequestApiTest.java#markedEquipmentCountsInServiceDashboardAndLocationFilters",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "FUNCTIONAL",
+      "preconditions": "ERP dev; ADMIN створює власні parent/target/control, дві служби та майно; scoped актори на власних локаціях. Cleanup з повторними GET.",
+      "testData": null,
+      "expectedResult": "Дві позначені одиниці на різних локаціях дають total.assets=2, по 1 у кожній локації та точні ID у storage filter. B має 0; непозначений контроль незмінний.",
+      "tags": "equipment,service-request,automated",
+      "author": "ai-mcp",
+      "jiraIssueKey": null,
+      "dependencies": null,
+      "automation": true,
+      "apiAutomationIds": [
+        "TC-EQU-SREQ-API-012"
+      ],
+      "uiAutomationIds": [],
+      "parameterized": false,
+      "executionStatus": "PASS",
+      "executionStatusSource": "AUTO",
+      "executionStatusAt": "2026-12-16T15:41:08",
+      "executionStatusComment": null,
+      "acceptanceCriterionId": 799,
+      "acId": "AC-10",
+      "featureDbId": 160,
+      "featureId": "REQ-EQU-SREQ",
+      "featureTitle": "Запит до служби на закріплення майна",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Позначити майно двох власних локацій службою A. GET service dashboard overview: total=2, кожна локація count=1; assets і storage filter повертають тільки відповідні ID. Служба B має 0; непозначений контроль незмінний. Перевіряє включення позначеного майна в counters/де майно/фільтри; власне майно на службі окремо не створюється.",
+          "expectedText": "Дві позначені одиниці на різних локаціях дають total.assets=2, по 1 у кожній локації та точні ID у storage filter. B має 0; непозначений контроль незмінний."
+        },
+        {
+          "stepOrder": 2,
+          "actionText": "Повторно прочитати змінені й контрольні сутності; перевірити cleanup.",
+          "expectedText": "Лише очікувані зміни; власні артефакти прибрано; чужі дані незмінні."
+        }
+      ],
+      "createdAt": "2026-12-16T13:26:33.059193",
+      "updatedAt": "2026-12-16T13:43:43.743462"
+    },
+    {
+      "id": 1859,
+      "testId": "TC-EQU-SREQ-API-013",
+      "title": "Сумісні конкурентні запити мають різні номери й свої одиниці",
+      "description": "src/test/java/com/erp/tests/functional/equipment/EquipmentServiceRequestApiTest.java#concurrentCompatibleRequestsKeepUniqueNumbersAndOwnEquipment",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "FUNCTIONAL",
+      "preconditions": "ERP dev; ADMIN створює власні parent/target/control, дві служби та майно; scoped актори на власних локаціях. Cleanup з повторними GET.",
+      "testData": null,
+      "expectedResult": "Обидва сумісні перекриті HTTP успішні; request ID унікальні; GET кожного містить лише відповідну одиницю; майно й контроль незмінні.",
+      "tags": "equipment,service-request,automated",
+      "author": "ai-mcp",
+      "jiraIssueKey": null,
+      "dependencies": null,
+      "automation": true,
+      "apiAutomationIds": [
+        "TC-EQU-SREQ-API-013"
+      ],
+      "uiAutomationIds": [],
+      "parameterized": false,
+      "executionStatus": "PASS",
+      "executionStatusSource": "AUTO",
+      "executionStatusAt": "2026-12-16T15:19:53",
+      "executionStatusComment": null,
+      "acceptanceCriterionId": 803,
+      "acId": "AC-14",
+      "featureDbId": 160,
+      "featureId": "REQ-EQU-SREQ",
+      "featureTitle": "Запит до служби на закріплення майна",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Сумісні конкурентні create зі спільною службою та різними одиницями. Прогріта сесія, barrier і HTTP overlap; обидва успішні, номери унікальні, GET кожного містить лише свій equipmentId, майно/контроль незмінні. Перевіряє shared numbering без змішування payload; overlap транзакцій БД не доводиться.",
+          "expectedText": "Обидва сумісні перекриті HTTP успішні; request ID унікальні; GET кожного містить лише відповідну одиницю; майно й контроль незмінні."
+        },
+        {
+          "stepOrder": 2,
+          "actionText": "Повторно прочитати змінені й контрольні сутності; перевірити cleanup.",
+          "expectedText": "Лише очікувані зміни; власні артефакти прибрано; чужі дані незмінні."
+        }
+      ],
+      "createdAt": "2026-12-16T13:26:39.427802",
+      "updatedAt": "2026-12-16T13:31:55.739678"
+    },
+    {
+      "id": 1860,
+      "testId": "TC-EQU-SREQ-API-014",
+      "title": "Інша служба закриває запит як SUPERSEDED з назвою служби у причині",
+      "description": "src/test/java/com/erp/tests/functional/equipment/EquipmentServiceRequestApiTest.java#otherServiceClaimSupersedesRequestWithTakingServiceReason",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "FUNCTIONAL",
+      "preconditions": "ERP dev; ADMIN створює власні parent/target/control, дві служби та майно; scoped актори на власних локаціях. Cleanup з повторними GET.",
+      "testData": null,
+      "expectedResult": "Статус SUPERSEDED прийнятний; reason точно Прийнято службою <динамічна назва B>. Replay не змінює closure/reason, B та контроль. Старі REJECTED/null більше не є очікуванням.",
+      "tags": "equipment,service-request,automated",
+      "author": "ai-mcp",
+      "jiraIssueKey": null,
+      "dependencies": null,
+      "automation": true,
+      "apiAutomationIds": [
+        "TC-EQU-SREQ-API-014"
+      ],
+      "uiAutomationIds": [],
+      "parameterized": false,
+      "executionStatus": "FAIL",
+      "executionStatusSource": "AUTO",
+      "executionStatusAt": "2026-12-17T09:49:47",
+      "executionStatusComment": null,
+      "acceptanceCriterionId": 803,
+      "acId": "AC-14",
+      "featureDbId": 160,
+      "featureId": "REQ-EQU-SREQ",
+      "featureTitle": "Запит до служби на закріплення майна",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Уточнення користувача 17.12.2026: зберегти NEW snapshot A, B виконує Моє. GET A: SUPERSEDED і точна причина Прийнято службою <назва B>. Replay застарілого ACCEPTED відхиляється без переписування B/причини; фізичні поля, сусідній NEW і контроль незмінні.",
+          "expectedText": "Статус SUPERSEDED прийнятний; reason точно Прийнято службою <динамічна назва B>. Replay не змінює closure/reason, B та контроль. Старі REJECTED/null більше не є очікуванням."
+        },
+        {
+          "stepOrder": 2,
+          "actionText": "Повторно прочитати змінені й контрольні сутності; перевірити cleanup.",
+          "expectedText": "Лише очікувані зміни; власні артефакти прибрано; чужі дані незмінні."
+        }
+      ],
+      "createdAt": "2026-12-16T13:26:45.728982",
+      "updatedAt": "2026-12-17T07:51:51.868531"
+    },
+    {
+      "id": 1862,
+      "testId": "TC-EQU-SREQ-API-015",
+      "title": "Створення й скасування сповіщають усіх користувачів адресованої служби",
+      "description": "src/test/java/com/erp/tests/functional/equipment/EquipmentServiceRequestApiTest.java#cancellationNotifiesAllServiceUsersAndExcludesInitiatorAndOtherService",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "FUNCTIONAL",
+      "preconditions": "ERP dev; ADMIN створює власні parent/target/control, дві служби та майно; scoped актори на власних локаціях. Cleanup з повторними GET.",
+      "testData": null,
+      "expectedResult": "New і cancelled доставляються обом користувачам A; creator та ізольований B не отримують. Request=CANCELLED, майно без позначки й без зміни бізнес-полів.",
+      "tags": "equipment,service-request,automated",
+      "author": "ai-mcp",
+      "jiraIssueKey": null,
+      "dependencies": null,
+      "automation": true,
+      "apiAutomationIds": [
+        "TC-EQU-SREQ-API-015"
+      ],
+      "uiAutomationIds": [],
+      "parameterized": false,
+      "executionStatus": "FAIL",
+      "executionStatusSource": "AUTO",
+      "executionStatusAt": "2026-12-16T15:55:59",
+      "executionStatusComment": null,
+      "acceptanceCriterionId": 801,
+      "acId": "AC-12",
+      "featureDbId": 160,
+      "featureId": "REQ-EQU-SREQ",
+      "featureTitle": "Запит до служби на закріплення майна",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Новий запит і скасування: creator target, два користувачі A та ізольований B. Обидві події реально створюються незалежно від наявності попереднього сповіщення. Destructive browser pulls накопичуються 15 с; позитив обом A, відсутність ініціатору/B; GET CANCELLED та незмінність майна.",
+          "expectedText": "New і cancelled доставляються обом користувачам A; creator та ізольований B не отримують. Request=CANCELLED, майно без позначки й без зміни бізнес-полів."
+        },
+        {
+          "stepOrder": 2,
+          "actionText": "Повторно прочитати змінені й контрольні сутності; перевірити cleanup.",
+          "expectedText": "Лише очікувані зміни; власні артефакти прибрано; чужі дані незмінні."
+        }
+      ],
+      "createdAt": "2026-12-16T13:50:47.88784",
+      "updatedAt": "2026-12-16T14:19:06.902192"
+    },
+    {
+      "id": 1863,
+      "testId": "TC-EQU-SREQ-API-016",
+      "title": "Рішення прийняття й відмови сповіщають керівника локації",
+      "description": "src/test/java/com/erp/tests/functional/equipment/EquipmentServiceRequestApiTest.java#acceptAndRejectNotifyLocationAndPreserveSiblingRequests",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "FUNCTIONAL",
+      "preconditions": "ERP dev; ADMIN створює власні parent/target/control, дві служби та майно; scoped актори на власних локаціях. Cleanup з повторними GET.",
+      "testData": null,
+      "expectedResult": "Після кожного рішення creator має відповідне сповіщення з номером запиту; ініціатор A та B не отримують. ACCEPTED/REJECTED/reason збережені; сусідній NEW і майно незмінні.",
+      "tags": "equipment,service-request,automated",
+      "author": "ai-mcp",
+      "jiraIssueKey": null,
+      "dependencies": null,
+      "automation": true,
+      "apiAutomationIds": [
+        "TC-EQU-SREQ-API-016"
+      ],
+      "uiAutomationIds": [],
+      "parameterized": false,
+      "executionStatus": "FAIL",
+      "executionStatusSource": "AUTO",
+      "executionStatusAt": "2026-12-16T15:53:48",
+      "executionStatusComment": null,
+      "acceptanceCriterionId": 801,
+      "acId": "AC-12",
+      "featureDbId": 160,
+      "featureId": "REQ-EQU-SREQ",
+      "featureTitle": "Запит до служби на закріплення майна",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "A окремо приймає один запит і відхиляє інший з причиною; третій NEW незмінний. Події рішення повинні надійти creator локації, не ініціатору A та не B. Кожне вікно destructive pulls зберігається, відсутність new-request не блокує рішення. GET позначки/reason/контролю.",
+          "expectedText": "Після кожного рішення creator має відповідне сповіщення з номером запиту; ініціатор A та B не отримують. ACCEPTED/REJECTED/reason збережені; сусідній NEW і майно незмінні."
+        },
+        {
+          "stepOrder": 2,
+          "actionText": "Повторно прочитати змінені й контрольні сутності; перевірити cleanup.",
+          "expectedText": "Лише очікувані зміни; власні артефакти прибрано; чужі дані незмінні."
+        }
+      ],
+      "createdAt": "2026-12-16T13:50:54.153527",
+      "updatedAt": "2026-12-16T14:19:06.93109"
+    },
+    {
+      "id": 1864,
+      "testId": "TC-EQU-SREQ-API-017",
+      "title": "Дії без запиту й зняття позначки не створюють сповіщень",
+      "description": "src/test/java/com/erp/tests/functional/equipment/EquipmentServiceRequestApiTest.java#directHideRestoreClaimAndUnmarkCreateNoNotifications",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "FUNCTIONAL",
+      "preconditions": "ERP dev; ADMIN створює власні parent/target/control, дві служби та майно; scoped актори на власних локаціях. Cleanup з повторними GET.",
+      "testData": null,
+      "expectedResult": "Не моє, повернення, Моє без запиту й дозволене зняття A не надсилають нічого creator/A/B; GET показує лише очікувану позначку та її зняття, контроль незмінний.",
+      "tags": "equipment,service-request,automated",
+      "author": "ai-mcp",
+      "jiraIssueKey": null,
+      "dependencies": null,
+      "automation": true,
+      "apiAutomationIds": [
+        "TC-EQU-SREQ-API-017"
+      ],
+      "uiAutomationIds": [],
+      "parameterized": false,
+      "executionStatus": "PASS",
+      "executionStatusSource": "AUTO",
+      "executionStatusAt": "2026-12-16T15:58:26",
+      "executionStatusComment": null,
+      "acceptanceCriterionId": 801,
+      "acId": "AC-12",
+      "featureDbId": 160,
+      "featureId": "REQ-EQU-SREQ",
+      "featureTitle": "Запит до служби на закріплення майна",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Дії без запиту: Не моє/повернення/Моє/зняття власною службою не створюють сповіщень для creator/A/B. A має явний equipment.service.manage для реального multipart зняття (окремий відомий дефект без цього grant збережено). GET бізнес-полів і контролю; усі destructive pulls зберігаються.",
+          "expectedText": "Не моє, повернення, Моє без запиту й дозволене зняття A не надсилають нічого creator/A/B; GET показує лише очікувану позначку та її зняття, контроль незмінний."
+        },
+        {
+          "stepOrder": 2,
+          "actionText": "Повторно прочитати змінені й контрольні сутності; перевірити cleanup.",
+          "expectedText": "Лише очікувані зміни; власні артефакти прибрано; чужі дані незмінні."
+        }
+      ],
+      "createdAt": "2026-12-16T13:51:00.382274",
+      "updatedAt": "2026-12-16T14:19:06.959722"
+    },
+    {
+      "id": 1865,
+      "testId": "TC-EQU-SREQ-API-018",
+      "title": "Моє з активного запиту окремо сповіщає керівника локації",
+      "description": "src/test/java/com/erp/tests/functional/equipment/EquipmentServiceRequestApiTest.java#claimFromRequestNotifiesLocationWithoutAffectingSibling",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "FUNCTIONAL",
+      "preconditions": "ERP dev; ADMIN створює власні parent/target/control, дві служби та майно; scoped актори на власних локаціях. Cleanup з повторними GET.",
+      "testData": null,
+      "expectedResult": "Claim приймає лише свій request, creator отримує подію прийняття конкретного майна із запиту; A та B не отримують. Сусідній NEW і майно незмінні.",
+      "tags": "equipment,service-request,automated",
+      "author": "ai-mcp",
+      "jiraIssueKey": null,
+      "dependencies": null,
+      "automation": true,
+      "apiAutomationIds": [
+        "TC-EQU-SREQ-API-018"
+      ],
+      "uiAutomationIds": [],
+      "parameterized": false,
+      "executionStatus": "FAIL",
+      "executionStatusSource": "AUTO",
+      "executionStatusAt": "2026-12-16T15:57:08",
+      "executionStatusComment": null,
+      "acceptanceCriterionId": 801,
+      "acId": "AC-12",
+      "featureDbId": 160,
+      "featureId": "REQ-EQU-SREQ",
+      "featureTitle": "Запит до служби на закріплення майна",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Моє з активного запиту: A claim реального equipmentIds snapshot приймає тільки власний request. Creator отримує спеціальне сповіщення про прийняття назви із запиту; A/B не отримують. Контрольний request NEW і майно незмінні. New-request не є передумовою перевірки цієї події.",
+          "expectedText": "Claim приймає лише свій request, creator отримує подію прийняття конкретного майна із запиту; A та B не отримують. Сусідній NEW і майно незмінні."
+        },
+        {
+          "stepOrder": 2,
+          "actionText": "Повторно прочитати змінені й контрольні сутності; перевірити cleanup.",
+          "expectedText": "Лише очікувані зміни; власні артефакти прибрано; чужі дані незмінні."
+        }
+      ],
+      "createdAt": "2026-12-16T13:51:06.624852",
+      "updatedAt": "2026-12-16T14:19:06.98749"
+    },
+    {
+      "id": 1875,
+      "testId": "TC-EQU-SREQ-API-019",
+      "title": "Зміна відповідальної служби A → B без переміщення та після переміщення",
+      "description": "src/test/java/com/erp/tests/functional/equipment/EquipmentServiceRequestApiTest.java#transferAndExplicitOwnerChangeToBRemoveEffectiveOwnershipOfA",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "FUNCTIONAL",
+      "preconditions": "ERP dev; ADMIN створює власні parent/target/control, дві служби та майно; scoped актори на власних локаціях. Cleanup з повторними GET.",
+      "testData": null,
+      "expectedResult": "На тій самій локації відповідальна служба стає B, A втрачає належність без окремого unmark, фізичні поля та контроль незмінні, старому актору A заборонено повернути позначку. Після реального send/receive одиниця на B. Коли B явно стає власником, A більше не обліковує одиницю, B обліковує; старий актор A не повертає свою позначку. Контроль A та фізичні поля після зміни власника незмінні. Історичні записи retained, одиниця RETIRED, власні моделі й локації archived з GET.",
+      "tags": "equipment,service-request,automated",
+      "author": "ai-mcp",
+      "jiraIssueKey": null,
+      "dependencies": null,
+      "automation": true,
+      "apiAutomationIds": [
+        "TC-EQU-SREQ-API-019"
+      ],
+      "uiAutomationIds": [],
+      "parameterized": false,
+      "executionStatus": "PASS",
+      "executionStatusSource": "AUTO",
+      "executionStatusAt": "2026-12-16T16:18:04",
+      "executionStatusComment": null,
+      "acceptanceCriterionId": 800,
+      "acId": "AC-11",
+      "featureDbId": 160,
+      "featureId": "REQ-EQU-SREQ",
+      "featureTitle": "Запит до служби на закріплення майна",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Спершу реальний multipart edit змінює відповідальну службу A → B на тій самій локації. Повторні GET: локація, відповідальний, стан, статус та інші фізичні поля незмінні; A більше не обліковує одиницю, B обліковує, старий актор A не може повернути свою позначку, контроль A незмінний. Потім ADMIN повертає A для незалежної фази. Контракт умовний: майно переміщено до B І B стала власником. Реальні send→GET version→FINISHED, зберегти стан після отримання; потім реальний multipart edit зі snapshot ставить власника B. A більше не обліковує одиницю, B обліковує; контроль A незмінний; старий актор A не може повернути свою позначку. Не стверджує, що саме отримання автоматично змінює власника. Незворотна історія retained, одиниця RETIRED, моделі/локації archived з GET.",
+          "expectedText": "На тій самій локації відповідальна служба стає B, A втрачає належність без окремого unmark, фізичні поля та контроль незмінні, старому актору A заборонено повернути позначку. Після реального send/receive одиниця на B. Коли B явно стає власником, A більше не обліковує одиницю, B обліковує; старий актор A не повертає свою позначку. Контроль A та фізичні поля після зміни власника незмінні. Історичні записи retained, одиниця RETIRED, власні моделі й локації archived з GET."
+        },
+        {
+          "stepOrder": 2,
+          "actionText": "Повторно прочитати змінені й контрольні сутності; перевірити cleanup.",
+          "expectedText": "Лише очікувані зміни; власні артефакти прибрано; чужі дані незмінні."
+        }
+      ],
+      "createdAt": "2026-12-16T14:02:41.82862",
+      "updatedAt": "2026-12-16T14:19:39.725093"
+    },
+    {
+      "id": 1866,
+      "testId": "TC-EQU-SREQ-API-020",
+      "title": "Адміністратор і відповідна служба списують дозволене майно",
+      "description": "src/test/java/com/erp/tests/functional/equipment/EquipmentServiceRequestApiTest.java#administratorAndMarkingServiceCanWriteOffTheirAllowedEquipment",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "FUNCTIONAL",
+      "preconditions": "ERP dev; ADMIN створює власні parent/target/control, дві служби та майно; scoped актори на власних локаціях. Cleanup з повторними GET.",
+      "testData": null,
+      "expectedResult": "ADMIN free і авторизована A marked повертають 200; GET=RETIRED, позначка A й фізичні поля збережені, контроль незмінний. Перед cleanup власні одиниці AVAILABLE. Негативний обхід списання локаційним редактором окремо API-010.",
+      "tags": "equipment,service-request,automated",
+      "author": "ai-mcp",
+      "jiraIssueKey": null,
+      "dependencies": null,
+      "automation": true,
+      "apiAutomationIds": [
+        "TC-EQU-SREQ-API-020"
+      ],
+      "uiAutomationIds": [],
+      "parameterized": false,
+      "executionStatus": "PASS",
+      "executionStatusSource": "AUTO",
+      "executionStatusAt": "2026-12-16T16:39:52",
+      "executionStatusComment": null,
+      "acceptanceCriterionId": 800,
+      "acId": "AC-11",
+      "featureDbId": 160,
+      "featureId": "REQ-EQU-SREQ",
+      "featureTitle": "Запит до служби на закріплення майна",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Користувач A має decide A та equipment.update/read на фізичній target; effective права прочитані. ADMIN списує free, A списує marked A: PUT RETIRED/comment. GET обох одиниць і контролю: змінюються лише status/похідний state; позначка, локація, відповідальний та інші поля незмінні. ADMIN відновлює лише власні одиниці AVAILABLE перед cleanup з GET. Старий 403 при grant update лише на A — помилка передумови.",
+          "expectedText": "ADMIN free і авторизована A marked повертають 200; GET=RETIRED, позначка A й фізичні поля збережені, контроль незмінний. Перед cleanup власні одиниці AVAILABLE. Негативний обхід списання локаційним редактором окремо API-010."
+        },
+        {
+          "stepOrder": 2,
+          "actionText": "Повторно прочитати змінені й контрольні сутності; перевірити cleanup.",
+          "expectedText": "Лише очікувані зміни; власні артефакти прибрано; чужі дані незмінні."
+        }
+      ],
+      "createdAt": "2026-12-16T13:51:12.875342",
+      "updatedAt": "2026-12-16T14:43:23.850896"
+    },
+    {
+      "id": 1867,
+      "testId": "TC-EQU-SREQ-API-021",
+      "title": "Конфліктні масові позначки атомарно відхиляються",
+      "description": "src/test/java/com/erp/tests/functional/equipment/EquipmentServiceRequestApiTest.java#mixedBulkClaimAndHideRejectAtomicallyWithoutSideEffects",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "FUNCTIONAL",
+      "preconditions": "ERP dev; ADMIN створює власні parent/target/control, дві служби та майно; scoped актори на власних локаціях. Cleanup з повторними GET.",
+      "testData": null,
+      "expectedResult": "Claim/hide зі змішаним free та marked-by-B повертають контрольовану відмову, не змінюють жодної одиниці, списків вільного/прихованого A і позначки B.",
+      "tags": "equipment,service-request,automated",
+      "author": "ai-mcp",
+      "jiraIssueKey": null,
+      "dependencies": null,
+      "automation": true,
+      "apiAutomationIds": [
+        "TC-EQU-SREQ-API-021"
+      ],
+      "uiAutomationIds": [],
+      "parameterized": false,
+      "executionStatus": "PASS",
+      "executionStatusSource": "AUTO",
+      "executionStatusAt": "2026-12-16T15:58:57",
+      "executionStatusComment": null,
+      "acceptanceCriterionId": 803,
+      "acId": "AC-14",
+      "featureDbId": 160,
+      "featureId": "REQ-EQU-SREQ",
+      "featureTitle": "Запит до служби на закріплення майна",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Bulk mark snapshot [free, owned-by-B] від A: claim/hide повинні атомарно відхилятися без часткового запису. Повторні GET обох одиниць, приватні списки A/B і контроль; happy bulk дії окремо покриває реальний UI.",
+          "expectedText": "Claim/hide зі змішаним free та marked-by-B повертають контрольовану відмову, не змінюють жодної одиниці, списків вільного/прихованого A і позначки B."
+        },
+        {
+          "stepOrder": 2,
+          "actionText": "Повторно прочитати змінені й контрольні сутності; перевірити cleanup.",
+          "expectedText": "Лише очікувані зміни; власні артефакти прибрано; чужі дані незмінні."
+        }
+      ],
+      "createdAt": "2026-12-16T13:51:19.07839",
+      "updatedAt": "2026-12-16T14:19:07.041242"
+    },
+    {
+      "id": 1843,
+      "testId": "TC-EQU-SREQ-UI-001",
+      "title": "UI масового вибору створює незалежні запити без переходу",
+      "description": "src/test/java/com/erp/tests/ui/EquipmentServiceRequestUiTest.java#bulkEditCreatesIndependentRequestsWithoutNavigation",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "UI",
+      "preconditions": "ERP dev; ADMIN створює власні parent/target/control, дві служби та майно; scoped актори на власних локаціях. Cleanup з повторними GET.",
+      "testData": null,
+      "expectedResult": "Реальне UI надсилання 3 одиниць створює 3 незалежні NEW із коментарем і власним badge; URL не змінюється; бізнес-поля й контроль незмінні.",
+      "tags": "equipment,service-request,automated",
+      "author": "ai-mcp",
+      "jiraIssueKey": null,
+      "dependencies": null,
+      "automation": true,
+      "apiAutomationIds": [],
+      "uiAutomationIds": [
+        "TC-EQU-SREQ-UI-001"
+      ],
+      "parameterized": false,
+      "executionStatus": "PASS",
+      "executionStatusSource": "AUTO",
+      "executionStatusAt": "2026-12-16T15:23:29",
+      "executionStatusComment": null,
+      "acceptanceCriterionId": 790,
+      "acId": "AC-01",
+      "featureDbId": 160,
+      "featureId": "REQ-EQU-SREQ",
+      "featureTitle": "Запит до служби на закріплення майна",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Оновлена користувачем вимога: реальні UI вибір 3 одиниць→Редагувати вибране→служба+коментар→Зберегти без переходу. Очікуються 3 незалежні запити, кожна одиниця має власний badge з номером та службою. GET усіх request, незмінність бізнес-полів і контролю.",
+          "expectedText": "Реальне UI надсилання 3 одиниць створює 3 незалежні NEW із коментарем і власним badge; URL не змінюється; бізнес-поля й контроль незмінні."
+        },
+        {
+          "stepOrder": 2,
+          "actionText": "Повторно прочитати змінені й контрольні сутності; перевірити cleanup.",
+          "expectedText": "Лише очікувані зміни; власні артефакти прибрано; чужі дані незмінні."
+        }
+      ],
+      "createdAt": "2026-12-16T13:09:16.187028",
+      "updatedAt": "2026-12-16T13:32:06.291056"
+    },
+    {
+      "id": 1844,
+      "testId": "TC-EQU-SREQ-UI-002",
+      "title": "UI виключає непридатне майно та зберігає інші зміни",
+      "description": "src/test/java/com/erp/tests/ui/EquipmentServiceRequestUiTest.java#eligibilityAndNoChangePreserveExistingRequests",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "UI",
+      "preconditions": "ERP dev; ADMIN створює власні parent/target/control, дві служби та майно; scoped актори на власних локаціях. Cleanup з повторними GET.",
+      "testData": null,
+      "expectedResult": "У запит входить лише free; marked/pending виключені з підписами. При всіх непридатних служба disabled з поясненням; provider зберігається без нових запитів.",
+      "tags": "equipment,service-request,automated",
+      "author": "ai-mcp",
+      "jiraIssueKey": null,
+      "dependencies": null,
+      "automation": true,
+      "apiAutomationIds": [],
+      "uiAutomationIds": [
+        "TC-EQU-SREQ-UI-002"
+      ],
+      "parameterized": false,
+      "executionStatus": "PASS",
+      "executionStatusSource": "AUTO",
+      "executionStatusAt": "2026-12-16T15:12:45",
+      "executionStatusComment": null,
+      "acceptanceCriterionId": 791,
+      "acId": "AC-02",
+      "featureDbId": 160,
+      "featureId": "REQ-EQU-SREQ",
+      "featureTitle": "Запит до служби на закріплення майна",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Змішаний UI вибір: free + already marked + active request. Preview виключає зайві; після відправлення новий запит лише на free. Усі неeligible: служба disabled. Default Не змінювати зберігає provider без створення запитів.",
+          "expectedText": "У запит входить лише free; marked/pending виключені з підписами. При всіх непридатних служба disabled з поясненням; provider зберігається без нових запитів."
+        },
+        {
+          "stepOrder": 2,
+          "actionText": "Повторно прочитати змінені й контрольні сутності; перевірити cleanup.",
+          "expectedText": "Лише очікувані зміни; власні артефакти прибрано; чужі дані незмінні."
+        }
+      ],
+      "createdAt": "2026-12-16T13:09:22.442853",
+      "updatedAt": "2026-12-16T13:31:02.924139"
+    },
+    {
+      "id": 1845,
+      "testId": "TC-EQU-SREQ-UI-003",
+      "title": "UI пошуку, «Не моє», повернення й «Моє»",
+      "description": "src/test/java/com/erp/tests/ui/EquipmentServiceRequestUiTest.java#freeEquipmentHideRestoreAndClaimThroughUi",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "UI",
+      "preconditions": "ERP dev; ADMIN створює власні parent/target/control, дві служби та майно; scoped актори на власних локаціях. Cleanup з повторними GET.",
+      "testData": null,
+      "expectedResult": "Реальні UI дії приховують, відновлюють і позначають одиницю A; B до позначки бачить її вільною. GET підтверджує незмінність бізнес-полів і контролю.",
+      "tags": "equipment,service-request,automated",
+      "author": "ai-mcp",
+      "jiraIssueKey": null,
+      "dependencies": null,
+      "automation": true,
+      "apiAutomationIds": [],
+      "uiAutomationIds": [
+        "TC-EQU-SREQ-UI-003"
+      ],
+      "parameterized": false,
+      "executionStatus": "PASS",
+      "executionStatusSource": "AUTO",
+      "executionStatusAt": "2026-12-16T15:18:53",
+      "executionStatusComment": null,
+      "acceptanceCriterionId": 797,
+      "acId": "AC-08",
+      "featureDbId": 160,
+      "featureId": "REQ-EQU-SREQ",
+      "featureTitle": "Запит до служби на закріплення майна",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Служба A: UI пошук→Не моє→приховані→Повернути в список→Моє+підтвердження. GET підтверджує особисту ізоляцію A/B і незмінність локації/відповідального/стану/контролю. API лише arrange та readback.",
+          "expectedText": "Реальні UI дії приховують, відновлюють і позначають одиницю A; B до позначки бачить її вільною. GET підтверджує незмінність бізнес-полів і контролю."
+        },
+        {
+          "stepOrder": 2,
+          "actionText": "Повторно прочитати змінені й контрольні сутності; перевірити cleanup.",
+          "expectedText": "Лише очікувані зміни; власні артефакти прибрано; чужі дані незмінні."
+        }
+      ],
+      "createdAt": "2026-12-16T13:09:28.918474",
+      "updatedAt": "2026-12-16T13:31:32.608051"
+    },
+    {
+      "id": 1849,
+      "testId": "TC-EQU-SREQ-UI-004",
+      "title": "UI попереджає про відмову й категорію без блокування",
+      "description": "src/test/java/com/erp/tests/ui/EquipmentServiceRequestUiTest.java#previousRejectionAndCategoryWarningsDoNotBlockResend",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "UI",
+      "preconditions": "ERP dev; ADMIN створює власні parent/target/control, дві служби та майно; scoped актори на власних локаціях. Cleanup з повторними GET.",
+      "testData": null,
+      "expectedResult": "Показано попередження попередньої відмови та категорії поза профілем; Save enabled; повторне надсилання створює новий NEW.",
+      "tags": "equipment,service-request,automated",
+      "author": "ai-mcp",
+      "jiraIssueKey": null,
+      "dependencies": null,
+      "automation": true,
+      "apiAutomationIds": [],
+      "uiAutomationIds": [
+        "TC-EQU-SREQ-UI-004"
+      ],
+      "parameterized": false,
+      "executionStatus": "FAIL",
+      "executionStatusSource": "AUTO",
+      "executionStatusAt": "2026-12-16T15:19:19",
+      "executionStatusComment": null,
+      "acceptanceCriterionId": 792,
+      "acId": "AC-03",
+      "featureDbId": 160,
+      "featureId": "REQ-EQU-SREQ",
+      "featureTitle": "Запит до служби на закріплення майна",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Служба раніше відхилила власну одиницю. UI повторний вибір має показати попередження відмови та категорії не з профілю нової служби, без блокування. Реальне надсилання й GET нового запиту. Категорія fixture не належить жодному профілю новоствореної служби.",
+          "expectedText": "Показано попередження попередньої відмови та категорії поза профілем; Save enabled; повторне надсилання створює новий NEW."
+        },
+        {
+          "stepOrder": 2,
+          "actionText": "Повторно прочитати змінені й контрольні сутності; перевірити cleanup.",
+          "expectedText": "Лише очікувані зміни; власні артефакти прибрано; чужі дані незмінні."
+        }
+      ],
+      "createdAt": "2026-12-16T13:14:54.272809",
+      "updatedAt": "2026-12-16T13:31:32.635304"
+    },
+    {
+      "id": 1850,
+      "testId": "TC-EQU-SREQ-UI-005",
+      "title": "UI скасованого запиту пояснює причину й дозволяє лише читання",
+      "description": "src/test/java/com/erp/tests/ui/EquipmentServiceRequestUiTest.java#cancelledRequestIsReadOnlyWithExplanation",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "UI",
+      "preconditions": "ERP dev; ADMIN створює власні parent/target/control, дві служби та майно; scoped актори на власних локаціях. Cleanup з повторними GET.",
+      "testData": null,
+      "expectedResult": "UI скасовує NEW; GET=CANCELLED і майно без служби. Картка служби без кнопок рішень і містить «Локація скасувала цей запит.».",
+      "tags": "equipment,service-request,automated",
+      "author": "ai-mcp",
+      "jiraIssueKey": null,
+      "dependencies": null,
+      "automation": true,
+      "apiAutomationIds": [],
+      "uiAutomationIds": [
+        "TC-EQU-SREQ-UI-005"
+      ],
+      "parameterized": false,
+      "executionStatus": "FAIL",
+      "executionStatusSource": "AUTO",
+      "executionStatusAt": "2026-12-16T15:26:01",
+      "executionStatusComment": null,
+      "acceptanceCriterionId": 794,
+      "acId": "AC-05",
+      "featureDbId": 160,
+      "featureId": "REQ-EQU-SREQ",
+      "featureTitle": "Запит до служби на закріплення майна",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Локація скасовує Новий через badge і confirmation; GET CANCELLED, майно без служби. Служба відкриває той самий request: readonly без рішень із точним текстом про скасування. API використано лише для arrange і readback.",
+          "expectedText": "UI скасовує NEW; GET=CANCELLED і майно без служби. Картка служби без кнопок рішень і містить «Локація скасувала цей запит.»."
+        },
+        {
+          "stepOrder": 2,
+          "actionText": "Повторно прочитати змінені й контрольні сутності; перевірити cleanup.",
+          "expectedText": "Лише очікувані зміни; власні артефакти прибрано; чужі дані незмінні."
+        }
+      ],
+      "createdAt": "2026-12-16T13:15:00.683726",
+      "updatedAt": "2026-12-16T13:32:16.955459"
+    },
+    {
+      "id": 1851,
+      "testId": "TC-EQU-SREQ-UI-006",
+      "title": "UI вимагає причину відхилення й показує її локації",
+      "description": "src/test/java/com/erp/tests/ui/EquipmentServiceRequestUiTest.java#rejectionRequiresReasonAndLocationShowsIt",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "UI",
+      "preconditions": "ERP dev; ADMIN створює власні parent/target/control, дві служби та майно; scoped актори на власних локаціях. Cleanup з повторними GET.",
+      "testData": null,
+      "expectedResult": "Порожня причина вимикає збереження й показує «Вкажіть причину відхилення». Введена причина зберігається; GET=REJECTED, особисте Не моє та точна причина у таблиці локації.",
+      "tags": "equipment,service-request,automated",
+      "author": "ai-mcp",
+      "jiraIssueKey": null,
+      "dependencies": null,
+      "automation": true,
+      "apiAutomationIds": [],
+      "uiAutomationIds": [
+        "TC-EQU-SREQ-UI-006"
+      ],
+      "parameterized": false,
+      "executionStatus": "FAIL",
+      "executionStatusSource": "AUTO",
+      "executionStatusAt": "2026-12-16T15:19:43",
+      "executionStatusComment": null,
+      "acceptanceCriterionId": 795,
+      "acId": "AC-06",
+      "featureDbId": 160,
+      "featureId": "REQ-EQU-SREQ",
+      "featureTitle": "Запит до служби на закріплення майна",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "UI незалежного рішення однієї одиниці: Відхилити→порожня причина disabled та помилка→заповнити→зберегти; повторний GET REJECTED/reason/особистий Не моє, UI таблиця локації містить причину. Спільне збереження рішень не вимагається згідно з уточненням користувача.",
+          "expectedText": "Порожня причина вимикає збереження й показує «Вкажіть причину відхилення». Введена причина зберігається; GET=REJECTED, особисте Не моє та точна причина у таблиці локації."
+        },
+        {
+          "stepOrder": 2,
+          "actionText": "Повторно прочитати змінені й контрольні сутності; перевірити cleanup.",
+          "expectedText": "Лише очікувані зміни; власні артефакти прибрано; чужі дані незмінні."
+        }
+      ],
+      "createdAt": "2026-12-16T13:15:07.300422",
+      "updatedAt": "2026-12-16T13:31:32.698667"
+    },
+    {
+      "id": 1861,
+      "testId": "TC-EQU-SREQ-UI-007",
+      "title": "Позначене майно з ISSUED показує Видано без зміни фізичних даних",
+      "description": "src/test/java/com/erp/tests/ui/EquipmentServiceRequestUiTest.java#markedEquipmentKeepsPhysicalFieldsAndShowsIssuedLabel",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "UI",
+      "preconditions": "ERP dev; ADMIN створює власні parent/target/control, дві служби та майно; scoped актори на власних локаціях. Cleanup з повторними GET.",
+      "testData": null,
+      "expectedResult": "У колонці служби A; для state=ISSUED коректний напис Видано. Фізичні поля, AVAILABLE та ISSUED незмінні. Очікування напису На локації скасоване користувачем.",
+      "tags": "equipment,service-request,automated",
+      "author": "ai-mcp",
+      "jiraIssueKey": null,
+      "dependencies": null,
+      "automation": true,
+      "apiAutomationIds": [],
+      "uiAutomationIds": [
+        "TC-EQU-SREQ-UI-007"
+      ],
+      "parameterized": false,
+      "executionStatus": "PASS",
+      "executionStatusSource": "AUTO",
+      "executionStatusAt": "2026-12-17T09:50:45",
+      "executionStatusComment": null,
+      "acceptanceCriterionId": 799,
+      "acId": "AC-10",
+      "featureDbId": 160,
+      "featureId": "REQ-EQU-SREQ",
+      "featureTitle": "Запит до служби на закріплення майна",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Уточнення користувача 17.12.2026: одиниця на L має AVAILABLE/ISSUED. Створити й прийняти запит A; відкрити реальну таблицю локації та знайти одиницю. UI: служба A й точний напис Видано. GET: локація, відповідальний, status, state та інші перевірені поля незмінні; screenshot.",
+          "expectedText": "У колонці служби A; для state=ISSUED коректний напис Видано. Фізичні поля, AVAILABLE та ISSUED незмінні. Очікування напису На локації скасоване користувачем."
+        },
+        {
+          "stepOrder": 2,
+          "actionText": "Повторно прочитати змінені й контрольні сутності; перевірити cleanup.",
+          "expectedText": "Лише очікувані зміни; власні артефакти прибрано; чужі дані незмінні."
+        }
+      ],
+      "createdAt": "2026-12-16T13:34:07.827736",
+      "updatedAt": "2026-12-17T07:51:51.895011"
+    },
+    {
+      "id": 1868,
+      "testId": "TC-EQU-SREQ-UI-008",
+      "title": "Фільтри вільного майна комбінуються й скидаються",
+      "description": "src/test/java/com/erp/tests/ui/EquipmentServiceRequestUiTest.java#freeFiltersSearchLocationCategoryAndResetShowExactIds",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "UI",
+      "preconditions": "ERP dev; ADMIN створює власні parent/target/control, дві служби та майно; scoped актори на власних локаціях. Cleanup з повторними GET.",
+      "testData": null,
+      "expectedResult": "UI пошук за назвою/інвентарним/SN, location/category, порожній перетин і reset показують точні очікувані ID; snapshots усіх одиниць незмінні.",
+      "tags": "equipment,service-request,automated",
+      "author": "ai-mcp",
+      "jiraIssueKey": null,
+      "dependencies": null,
+      "automation": true,
+      "apiAutomationIds": [],
+      "uiAutomationIds": [
+        "TC-EQU-SREQ-UI-008"
+      ],
+      "parameterized": false,
+      "executionStatus": "PASS",
+      "executionStatusSource": "AUTO",
+      "executionStatusAt": "2026-12-16T16:00:30",
+      "executionStatusComment": null,
+      "acceptanceCriterionId": 797,
+      "acId": "AC-08",
+      "featureDbId": 160,
+      "featureId": "REQ-EQU-SREQ",
+      "featureTitle": "Запит до служби на закріплення майна",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Реальні free-equipment фільтри: пошук назви, інвентарного та S/N; власні target/control і дві категорії. Комбінації location+category, порожній перетин, reset. Перевіряються точні DOM ID, а не лише count; жодні дані не мутують.",
+          "expectedText": "UI пошук за назвою/інвентарним/SN, location/category, порожній перетин і reset показують точні очікувані ID; snapshots усіх одиниць незмінні."
+        },
+        {
+          "stepOrder": 2,
+          "actionText": "Повторно прочитати змінені й контрольні сутності; перевірити cleanup.",
+          "expectedText": "Лише очікувані зміни; власні артефакти прибрано; чужі дані незмінні."
+        }
+      ],
+      "createdAt": "2026-12-16T13:51:25.403308",
+      "updatedAt": "2026-12-16T14:19:07.066004"
+    },
+    {
+      "id": 1869,
+      "testId": "TC-EQU-SREQ-UI-009",
+      "title": "Масові Не моє, повернення та Моє ізольовані між службами",
+      "description": "src/test/java/com/erp/tests/ui/EquipmentServiceRequestUiTest.java#bulkHideRestoreClaimPreservesUnselectedItemsAndOtherService",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "UI",
+      "preconditions": "ERP dev; ADMIN створює власні parent/target/control, дві служби та майно; scoped актори на власних локаціях. Cleanup з повторними GET.",
+      "testData": null,
+      "expectedResult": "Дві вибрані одиниці приховані лише A, counter+2, приховані рядки напівпрозорі; bulk restore відновлює; bulk claim позначає лише вибрані, B та невибраний контроль ізольовані.",
+      "tags": "equipment,service-request,automated",
+      "author": "ai-mcp",
+      "jiraIssueKey": null,
+      "dependencies": null,
+      "automation": true,
+      "apiAutomationIds": [],
+      "uiAutomationIds": [
+        "TC-EQU-SREQ-UI-009"
+      ],
+      "parameterized": false,
+      "executionStatus": "PASS",
+      "executionStatusSource": "AUTO",
+      "executionStatusAt": "2026-12-16T15:59:31",
+      "executionStatusComment": null,
+      "acceptanceCriterionId": 798,
+      "acId": "AC-09",
+      "featureDbId": 160,
+      "featureId": "REQ-EQU-SREQ",
+      "featureTitle": "Запит до служби на закріплення майна",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "UI масові Не моє→повернути→Моє на target/control. Збільшення особистого лічильника на 2, напівпрозорість прихованих рядків, незмінність B і невибраного контролю. Вибір через checkbox; реальні POST без підміни, GET точних ID та бізнес-полів.",
+          "expectedText": "Дві вибрані одиниці приховані лише A, counter+2, приховані рядки напівпрозорі; bulk restore відновлює; bulk claim позначає лише вибрані, B та невибраний контроль ізольовані."
+        },
+        {
+          "stepOrder": 2,
+          "actionText": "Повторно прочитати змінені й контрольні сутності; перевірити cleanup.",
+          "expectedText": "Лише очікувані зміни; власні артефакти прибрано; чужі дані незмінні."
+        }
+      ],
+      "createdAt": "2026-12-16T13:51:31.708554",
+      "updatedAt": "2026-12-16T14:19:07.092268"
+    },
+    {
+      "id": 1870,
+      "testId": "TC-EQU-SREQ-UI-010",
+      "title": "Вкладки запитів і масові рішення зберігають незалежні статуси",
+      "description": "src/test/java/com/erp/tests/ui/EquipmentServiceRequestUiTest.java#requestTabsAndBulkDecisionsPreserveIndependentStatuses",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "UI",
+      "preconditions": "ERP dev; ADMIN створює власні parent/target/control, дві служби та майно; scoped актори на власних локаціях. Cleanup з повторними GET.",
+      "testData": null,
+      "expectedResult": "Нові/Розглянуті/Усі показують точні ID; bulk accept/reject змінюють тільки вибрані запити, причина зберігається, контрольні ACCEPTED/REJECTED/CANCELLED незмінні.",
+      "tags": "equipment,service-request,automated",
+      "author": "ai-mcp",
+      "jiraIssueKey": null,
+      "dependencies": null,
+      "automation": true,
+      "apiAutomationIds": [],
+      "uiAutomationIds": [
+        "TC-EQU-SREQ-UI-010"
+      ],
+      "parameterized": false,
+      "executionStatus": "PASS",
+      "executionStatusSource": "AUTO",
+      "executionStatusAt": "2026-12-16T16:02:34",
+      "executionStatusComment": null,
+      "acceptanceCriterionId": 796,
+      "acId": "AC-07",
+      "featureDbId": 160,
+      "featureId": "REQ-EQU-SREQ",
+      "featureTitle": "Запит до служби на закріплення майна",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Запити UI Нові/Розглянуті/Усі: 4 NEW і контрольні ACCEPTED/REJECTED/CANCELLED. Масово прийняти 2, відхилити решту 2 з причиною; точні ID усіх вкладок і GET кожного статусу. Окремі рішення не змінюють сусідні запити; жодних агрегатних статусів не очікується.",
+          "expectedText": "Нові/Розглянуті/Усі показують точні ID; bulk accept/reject змінюють тільки вибрані запити, причина зберігається, контрольні ACCEPTED/REJECTED/CANCELLED незмінні."
+        },
+        {
+          "stepOrder": 2,
+          "actionText": "Повторно прочитати змінені й контрольні сутності; перевірити cleanup.",
+          "expectedText": "Лише очікувані зміни; власні артефакти прибрано; чужі дані незмінні."
+        }
+      ],
+      "createdAt": "2026-12-16T13:51:37.928711",
+      "updatedAt": "2026-12-16T14:19:07.118499"
+    },
+    {
+      "id": 1871,
+      "testId": "TC-EQU-SREQ-UI-011",
+      "title": "Відхилити в запиті відкриває правильну картку",
+      "description": "src/test/java/com/erp/tests/ui/EquipmentServiceRequestUiTest.java#rejectInRequestOpensCorrectRequestAndPersistsReason",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "UI",
+      "preconditions": "ERP dev; ADMIN створює власні parent/target/control, дві служби та майно; scoped актори на власних локаціях. Cleanup з повторними GET.",
+      "testData": null,
+      "expectedResult": "Замість Не моє є Відхилити в запиті; клік відкриває саме цей request. Причина, REJECTED та особисте приховування збережені; сусіднє майно незмінне.",
+      "tags": "equipment,service-request,automated",
+      "author": "ai-mcp",
+      "jiraIssueKey": null,
+      "dependencies": null,
+      "automation": true,
+      "apiAutomationIds": [],
+      "uiAutomationIds": [
+        "TC-EQU-SREQ-UI-011"
+      ],
+      "parameterized": false,
+      "executionStatus": "PASS",
+      "executionStatusSource": "AUTO",
+      "executionStatusAt": "2026-12-16T16:01:58",
+      "executionStatusComment": null,
+      "acceptanceCriterionId": 797,
+      "acId": "AC-08",
+      "featureDbId": 160,
+      "featureId": "REQ-EQU-SREQ",
+      "featureTitle": "Запит до служби на закріплення майна",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "У вільному майні свого запиту немає Не моє, натомість Відхилити в запиті реально відкриває саме його картку. Причина введена й збережена через UI; GET=REJECTED, особисте приховування й сусідня вільна одиниця незмінна.",
+          "expectedText": "Замість Не моє є Відхилити в запиті; клік відкриває саме цей request. Причина, REJECTED та особисте приховування збережені; сусіднє майно незмінне."
+        },
+        {
+          "stepOrder": 2,
+          "actionText": "Повторно прочитати змінені й контрольні сутності; перевірити cleanup.",
+          "expectedText": "Лише очікувані зміни; власні артефакти прибрано; чужі дані незмінні."
+        }
+      ],
+      "createdAt": "2026-12-16T13:51:44.165825",
+      "updatedAt": "2026-12-16T14:19:07.148347"
+    },
+    {
+      "id": 1872,
+      "testId": "TC-EQU-SREQ-UI-012",
+      "title": "Власне й позначене майно входять у всі основні фільтри служби",
+      "description": "src/test/java/com/erp/tests/ui/EquipmentServiceRequestUiTest.java#serviceAssetsFiltersCombineOwnAndMarkedAcrossLocations",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "UI",
+      "preconditions": "ERP dev; ADMIN створює власні parent/target/control, дві служби та майно; scoped актори на власних локаціях. Cleanup з повторними GET.",
+      "testData": null,
+      "expectedResult": "Три одиниці видно разом; stock/issued/repair, location, дві категорії, model, inventory і reset повертають точні ID. Непозначений контроль відсутній, бізнес-поля незмінні.",
+      "tags": "equipment,service-request,automated",
+      "author": "ai-mcp",
+      "jiraIssueKey": null,
+      "dependencies": null,
+      "automation": true,
+      "apiAutomationIds": [],
+      "uiAutomationIds": [
+        "TC-EQU-SREQ-UI-012"
+      ],
+      "parameterized": false,
+      "executionStatus": "PASS",
+      "executionStatusSource": "AUTO",
+      "executionStatusAt": "2026-12-16T16:03:09",
+      "executionStatusComment": null,
+      "acceptanceCriterionId": 799,
+      "acId": "AC-10",
+      "featureDbId": 160,
+      "featureId": "REQ-EQU-SREQ",
+      "featureTitle": "Запит до служби на закріплення майна",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Майно служби: власна одиниця на A разом з двома позначеними на target/control. UI вкладки all/stock/issued/repair, location/category/model/search/reset, точні DOM ID, власне+позначене=3. Непозначений контроль не з'являється, бізнес-поля незмінні.",
+          "expectedText": "Три одиниці видно разом; stock/issued/repair, location, дві категорії, model, inventory і reset повертають точні ID. Непозначений контроль відсутній, бізнес-поля незмінні."
+        },
+        {
+          "stepOrder": 2,
+          "actionText": "Повторно прочитати змінені й контрольні сутності; перевірити cleanup.",
+          "expectedText": "Лише очікувані зміни; власні артефакти прибрано; чужі дані незмінні."
+        }
+      ],
+      "createdAt": "2026-12-16T13:51:50.440376",
+      "updatedAt": "2026-12-16T14:19:07.173556"
+    },
+    {
+      "id": 1873,
+      "testId": "TC-EQU-SREQ-UI-013",
+      "title": "Агрегований блок нових запитів відкриває список служби",
+      "description": "src/test/java/com/erp/tests/ui/EquipmentServiceRequestUiTest.java#dashboardAggregateNewRequestBlockOpensExactRequestList",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "UI",
+      "preconditions": "ERP dev; ADMIN створює власні parent/target/control, дві служби та майно; scoped актори на власних локаціях. Cleanup з повторними GET.",
+      "testData": null,
+      "expectedResult": "Єдиний блок Нові запити на майно: 2 і посилання Розглянути до /equipment/service/requests. Перехід відкриває правильний список служби з обома requests; count і snapshots незмінні. Відсутність індивідуальних карток не є дефектом.",
+      "tags": "equipment,service-request,automated",
+      "author": "ai-mcp",
+      "jiraIssueKey": null,
+      "dependencies": null,
+      "automation": true,
+      "apiAutomationIds": [],
+      "uiAutomationIds": [
+        "TC-EQU-SREQ-UI-013"
+      ],
+      "parameterized": false,
+      "executionStatus": "PASS",
+      "executionStatusSource": "AUTO",
+      "executionStatusAt": "2026-12-17T10:12:58",
+      "executionStatusComment": null,
+      "acceptanceCriterionId": 801,
+      "acId": "AC-12",
+      "featureDbId": 160,
+      "featureId": "REQ-EQU-SREQ",
+      "featureTitle": "Запит до служби на закріплення майна",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Уточнення користувача 17.12.2026: створити два власні NEW, зберегти GET snapshots. Dashboard: кнопка Запити має count=2 і відкриває точні ID. У Потребує уваги є агрегований блок Нові запити на майно: 2. Реально натиснути посилання Розглянути: відкривається список з обома ID. Screenshot після завантаження блоку та після переходу; повторні GET requests/equipment незмінні. Окремі картки не вимагаються.",
+          "expectedText": "Єдиний блок Нові запити на майно: 2 і посилання Розглянути до /equipment/service/requests. Перехід відкриває правильний список служби з обома requests; count і snapshots незмінні. Відсутність індивідуальних карток не є дефектом."
+        },
+        {
+          "stepOrder": 2,
+          "actionText": "Повторно прочитати змінені й контрольні сутності; перевірити cleanup.",
+          "expectedText": "Лише очікувані зміни; власні артефакти прибрано; чужі дані незмінні."
+        }
+      ],
+      "createdAt": "2026-12-16T13:51:56.714038",
+      "updatedAt": "2026-12-17T08:13:40.013865"
+    },
+    {
+      "id": 1874,
+      "testId": "TC-EQU-SREQ-UI-014",
+      "title": "Дзвіночок забезпечує перехід, прочитання й неактуальність у колеги",
+      "description": "src/test/java/com/erp/tests/ui/EquipmentServiceRequestUiTest.java#realBellNavigationAndColleagueInvalidationRequireActualDeliveries",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "UI",
+      "preconditions": "ERP dev; ADMIN створює власні parent/target/control, дві служби та майно; scoped актори на власних локаціях. Cleanup з повторними GET.",
+      "testData": null,
+      "expectedResult": "Реальні new-request доставлені A2; Перейти відкриває свій request і позначає прочитаним. Після рішення A1 інший запит стає неактуальним у A2. Без реальної доставки залежні перевірки заблоковані й тест FAIL.",
+      "tags": "equipment,service-request,automated",
+      "author": "ai-mcp",
+      "jiraIssueKey": null,
+      "dependencies": null,
+      "automation": true,
+      "apiAutomationIds": [],
+      "uiAutomationIds": [
+        "TC-EQU-SREQ-UI-014"
+      ],
+      "parameterized": false,
+      "executionStatus": "FAIL",
+      "executionStatusSource": "AUTO",
+      "executionStatusAt": "2026-12-16T16:01:29",
+      "executionStatusComment": null,
+      "acceptanceCriterionId": 801,
+      "acId": "AC-12",
+      "featureDbId": 160,
+      "featureId": "REQ-EQU-SREQ",
+      "featureTitle": "Запит до служби на закріплення майна",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Реальні сповіщення колеги A2 у дзвіночку: new-request має вести до своєї картки й прибиратись після переходу. Друге new-request після рішення A1 повинно стати неактуальним у A2. Жодних mock/ін'єкцій сповіщень; якщо new-request не доставлено, рішення все одно зберігаються, а залежні переходи позначаються недосяжними у доказі й тест FAIL.",
+          "expectedText": "Реальні new-request доставлені A2; Перейти відкриває свій request і позначає прочитаним. Після рішення A1 інший запит стає неактуальним у A2. Без реальної доставки залежні перевірки заблоковані й тест FAIL."
+        },
+        {
+          "stepOrder": 2,
+          "actionText": "Повторно прочитати змінені й контрольні сутності; перевірити cleanup.",
+          "expectedText": "Лише очікувані зміни; власні артефакти прибрано; чужі дані незмінні."
+        }
+      ],
+      "createdAt": "2026-12-16T13:52:02.935508",
+      "updatedAt": "2026-12-16T14:19:07.227782"
+    }
+  ],
+  "counts": {
+    "PASS": 24,
+    "FAIL": 10,
+    "SKIPPED": 0
+  },
+  "readbackVerified": true
+}
+```

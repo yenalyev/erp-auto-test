@@ -1,0 +1,37 @@
+{
+  "remoteRunId": "product-weight-resource-excel-dev-20261123-r1",
+  "runName": "Вага виробів — суміжна регресія експорту ресурсів",
+  "environment": "dev",
+  "suite": "resource-excel-export",
+  "buildName": "product-weight-resource-excel-dev-20261123-r1",
+  "results": [
+    {
+      "testCaseId": "TC-RES-XLS-ID-API-001",
+      "status": "PASS",
+      "durationMs": 7318,
+      "executedAt": "2026-11-23T16:17:19",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-RES-XLS-ID-UI-001",
+      "status": "PASS",
+      "durationMs": 10051,
+      "executedAt": "2026-11-23T16:17:32",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-RES-XLS-ID-API-002",
+      "status": "PASS",
+      "durationMs": 4094,
+      "executedAt": "2026-11-23T16:17:26",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-RES-XLS-ID-API-003",
+      "status": "PASS",
+      "durationMs": 1043,
+      "executedAt": "2026-11-23T16:17:18",
+      "errorMessage": null
+    }
+  ]
+}

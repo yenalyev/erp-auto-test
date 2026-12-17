@@ -1,0 +1,398 @@
+{
+  "config": {
+    "rows": [
+      {
+        "process_name": "sync_teams",
+        "json_config": "{\"lastSyncTimestamp\":\"2026-10-17T14:09:48.262085Z\"}",
+        "implicit_resource_usage": "<omitted: unrelated global resource mappings>"
+      }
+    ],
+    "ok": true
+  },
+  "importWatermark": {
+    "rows": [
+      {
+        "rows": "2062783",
+        "latest": "2026-10-17 14:09:48.262085"
+      }
+    ],
+    "ok": true
+  },
+  "activeRoots": {
+    "rows": [
+      {
+        "roots": "1",
+        "invalid_roots": "0"
+      }
+    ],
+    "ok": true
+  },
+  "remainingOwned": {
+    "rows": [
+      {
+        "imported_teams": "0",
+        "schedules": "0",
+        "flights": "0"
+      }
+    ],
+    "ok": true
+  },
+  "newFlights": {
+    "rows": [
+      {
+        "rows": "7300",
+        "invalid_storage": "239",
+        "null_ammo": "0",
+        "null_time": "0"
+      }
+    ],
+    "ok": true
+  },
+  "newFlightStorageHealth": {
+    "rows": [
+      {
+        "missing_crew_storage": "170",
+        "archived_crew_storage": "69",
+        "null_ammo_name": "0",
+        "invalid_amount": "0",
+        "first_entry_id": "1343366",
+        "last_entry_id": "1406122"
+      }
+    ],
+    "ok": true
+  },
+  "firstNewFlights": {
+    "rows": [
+      {
+        "entry_id": "1346356",
+        "event_id": "5368735",
+        "team_id": "14872",
+        "team_storage_id": "2060",
+        "is_active": "t",
+        "ammunition_id": "151",
+        "amount": "1",
+        "spotter_team_id": null
+      },
+      {
+        "entry_id": "1346382",
+        "event_id": "5368741",
+        "team_id": "15338",
+        "team_storage_id": "2908",
+        "is_active": "t",
+        "ammunition_id": "152",
+        "amount": "1",
+        "spotter_team_id": null
+      },
+      {
+        "entry_id": "1346383",
+        "event_id": "5368740",
+        "team_id": "15338",
+        "team_storage_id": "2908",
+        "is_active": "t",
+        "ammunition_id": "152",
+        "amount": "1",
+        "spotter_team_id": null
+      },
+      {
+        "entry_id": "1346401",
+        "event_id": "5368761",
+        "team_id": "329",
+        "team_storage_id": "1421",
+        "is_active": "t",
+        "ammunition_id": "2578",
+        "amount": "1",
+        "spotter_team_id": null
+      },
+      {
+        "entry_id": "1346402",
+        "event_id": "5368760",
+        "team_id": "329",
+        "team_storage_id": "1421",
+        "is_active": "t",
+        "ammunition_id": "200",
+        "amount": "1",
+        "spotter_team_id": null
+      }
+    ],
+    "ok": true
+  },
+  "flightSchema": {
+    "rows": [
+      {
+        "column_name": "entry_id",
+        "data_type": "integer",
+        "is_nullable": "NO"
+      },
+      {
+        "column_name": "flight_timestamp",
+        "data_type": "timestamp without time zone",
+        "is_nullable": "NO"
+      },
+      {
+        "column_name": "unit_name",
+        "data_type": "character varying",
+        "is_nullable": "YES"
+      },
+      {
+        "column_name": "sub_unit_name",
+        "data_type": "character varying",
+        "is_nullable": "YES"
+      },
+      {
+        "column_name": "team_id",
+        "data_type": "integer",
+        "is_nullable": "YES"
+      },
+      {
+        "column_name": "team_name",
+        "data_type": "character varying",
+        "is_nullable": "YES"
+      },
+      {
+        "column_name": "equipment_id",
+        "data_type": "integer",
+        "is_nullable": "YES"
+      },
+      {
+        "column_name": "equipment_name",
+        "data_type": "character varying",
+        "is_nullable": "YES"
+      },
+      {
+        "column_name": "ammunition_id",
+        "data_type": "integer",
+        "is_nullable": "YES"
+      },
+      {
+        "column_name": "amount",
+        "data_type": "integer",
+        "is_nullable": "YES"
+      },
+      {
+        "column_name": "comment",
+        "data_type": "text",
+        "is_nullable": "YES"
+      },
+      {
+        "column_name": "status",
+        "data_type": "character varying",
+        "is_nullable": "NO"
+      },
+      {
+        "column_name": "ammunition_name",
+        "data_type": "character varying",
+        "is_nullable": "YES"
+      },
+      {
+        "column_name": "storage_write_off_id",
+        "data_type": "bigint",
+        "is_nullable": "YES"
+      },
+      {
+        "column_name": "fly_point_name",
+        "data_type": "text",
+        "is_nullable": "YES"
+      },
+      {
+        "column_name": "initiator_id",
+        "data_type": "integer",
+        "is_nullable": "YES"
+      },
+      {
+        "column_name": "initiator_name",
+        "data_type": "text",
+        "is_nullable": "YES"
+      },
+      {
+        "column_name": "spotter_team_id",
+        "data_type": "ARRAY",
+        "is_nullable": "YES"
+      },
+      {
+        "column_name": "event_id",
+        "data_type": "bigint",
+        "is_nullable": "YES"
+      },
+      {
+        "column_name": "updated_at",
+        "data_type": "timestamp with time zone",
+        "is_nullable": "YES"
+      }
+    ],
+    "ok": true
+  },
+  "writeOffConstraints": {
+    "rows": [
+      {
+        "conname": "fk_storage_item_write_off_storage",
+        "definition": "FOREIGN KEY (storage_id) REFERENCES storage(id) ON DELETE CASCADE"
+      },
+      {
+        "conname": "storage_item_write_off_amount_check",
+        "definition": "CHECK ((amount >= (0)::numeric))"
+      },
+      {
+        "conname": "storage_item_write_off_pkey",
+        "definition": "PRIMARY KEY (id)"
+      },
+      {
+        "conname": "fk_fly_point_storage_id",
+        "definition": "FOREIGN KEY (fly_point_storage_id) REFERENCES storage(id)"
+      }
+    ],
+    "ok": true
+  },
+  "inactiveTeamHealth": {
+    "rows": [
+      {
+        "team_id": "15497",
+        "team_storage_id": "2925",
+        "storage_exists": "t",
+        "is_active": "t",
+        "unit_storage_id": "156"
+      },
+      {
+        "team_id": "14368",
+        "team_storage_id": "1965",
+        "storage_exists": "t",
+        "is_active": "t",
+        "unit_storage_id": "156"
+      },
+      {
+        "team_id": "77",
+        "team_storage_id": "2354",
+        "storage_exists": "t",
+        "is_active": "t",
+        "unit_storage_id": "156"
+      },
+      {
+        "team_id": "2953",
+        "team_storage_id": "2362",
+        "storage_exists": "t",
+        "is_active": "t",
+        "unit_storage_id": "156"
+      },
+      {
+        "team_id": "14286",
+        "team_storage_id": "2400",
+        "storage_exists": "t",
+        "is_active": "t",
+        "unit_storage_id": "156"
+      }
+    ],
+    "ok": true
+  },
+  "missingStorageFlights": {
+    "rows": [
+      {
+        "team_storage_id": "4240",
+        "flights": "6",
+        "first_entry_id": "1344123",
+        "first_event_id": "5364331",
+        "first_team_id": "16342"
+      },
+      {
+        "team_storage_id": "4242",
+        "flights": "44",
+        "first_entry_id": "1386066",
+        "first_event_id": "5415279",
+        "first_team_id": "16406"
+      },
+      {
+        "team_storage_id": "4243",
+        "flights": "42",
+        "first_entry_id": "1361623",
+        "first_event_id": "5398864",
+        "first_team_id": "16307"
+      },
+      {
+        "team_storage_id": "4256",
+        "flights": "78",
+        "first_entry_id": "1368445",
+        "first_event_id": "5410952",
+        "first_team_id": "16465"
+      }
+    ],
+    "ok": true
+  },
+  "firstMissingStorageFlight": {
+    "rows": [
+      {
+        "entry_id": "1386066",
+        "event_id": "5415279",
+        "team_id": "16406",
+        "team_storage_id": "4242",
+        "ammunition_id": "22",
+        "spotter_team_id": null
+      }
+    ],
+    "ok": true
+  },
+  "priorSourceCrewParents": {
+    "rows": [
+      {
+        "id": "4036",
+        "parent_id": "4034",
+        "is_active": "f"
+      },
+      {
+        "id": "4042",
+        "parent_id": "4040",
+        "is_active": "f"
+      },
+      {
+        "id": "4048",
+        "parent_id": "4047",
+        "is_active": "f"
+      },
+      {
+        "id": "4054",
+        "parent_id": "4052",
+        "is_active": "f"
+      },
+      {
+        "id": "4060",
+        "parent_id": "4059",
+        "is_active": "f"
+      },
+      {
+        "id": "4066",
+        "parent_id": "4065",
+        "is_active": "f"
+      }
+    ],
+    "ok": true
+  },
+  "getUnitsWithActiveSync": {
+    "rows": [
+      {
+        "rows": "1"
+      }
+    ],
+    "ok": true
+  },
+  "streamNewOrChangedActiveTeamsInRegisteredUnits": {
+    "rows": [
+      {
+        "rows": "0"
+      }
+    ],
+    "ok": true
+  },
+  "streamDeactivatedTeams": {
+    "rows": [
+      {
+        "rows": "5"
+      }
+    ],
+    "ok": true
+  },
+  "streamNewJournalEntriesForCrews": {
+    "rows": [
+      {
+        "rows": "7300"
+      }
+    ],
+    "ok": true
+  }
+}

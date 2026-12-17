@@ -1,0 +1,12 @@
+{
+  "endpoint": "http://tcm.local",
+  "runs": {
+    "REQ-INV-COMMENTS": {
+      "id": 450,
+      "environment": "local-postgresql-17",
+      "statuses": {
+        "TC-INV-COMMENTS-API-005": "PASS"
+      }
+    }
+  }
+}

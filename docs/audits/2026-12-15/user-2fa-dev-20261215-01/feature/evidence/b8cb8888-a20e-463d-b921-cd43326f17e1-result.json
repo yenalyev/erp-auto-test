@@ -1,0 +1,285 @@
+{
+  "uuid": "b8cb8888-a20e-463d-b921-cd43326f17e1",
+  "historyId": "cba02dd51d002768b1f45a027339e695",
+  "fullName": "com.erp.tests.ui.UserMfaResetUiTest.cancellationKeepsExistingAuthenticator",
+  "labels": [
+    {
+      "name": "package",
+      "value": "com.erp.tests.ui.UserMfaResetUiTest"
+    },
+    {
+      "name": "testClass",
+      "value": "com.erp.tests.ui.UserMfaResetUiTest"
+    },
+    {
+      "name": "testMethod",
+      "value": "cancellationKeepsExistingAuthenticator"
+    },
+    {
+      "name": "parentSuite",
+      "value": "User two-factor reset"
+    },
+    {
+      "name": "suite",
+      "value": "Two-factor authentication reset API and UI"
+    },
+    {
+      "name": "subSuite",
+      "value": "com.erp.tests.ui.UserMfaResetUiTest"
+    },
+    {
+      "name": "host",
+      "value": "Laptop"
+    },
+    {
+      "name": "thread",
+      "value": "27788@Laptop.main(1)"
+    },
+    {
+      "name": "framework",
+      "value": "testng"
+    },
+    {
+      "name": "language",
+      "value": "java"
+    },
+    {
+      "name": "epic",
+      "value": "Administration"
+    },
+    {
+      "name": "feature",
+      "value": "Скинути 2FA"
+    },
+    {
+      "name": "testCaseId",
+      "value": "TC-UI-USR-2FA-003"
+    }
+  ],
+  "links": [
+    {
+      "name": "TestCase",
+      "url": "TC-UI-USR-2FA-003",
+      "type": "tms"
+    },
+    {
+      "name": "Картка тестового користувача",
+      "url": "https://dev.cukerochka.sbs/users/03947a46-3acb-40a2-81e3-8a58718461a0"
+    }
+  ],
+  "name": "[TC-UI-USR-2FA-003] cancellationKeepsExistingAuthenticator",
+  "status": "passed",
+  "statusDetails": {
+    "known": false,
+    "muted": false,
+    "flaky": false
+  },
+  "stage": "finished",
+  "steps": [
+    {
+      "name": "Створити ізольованого користувача й встановити початковий пароль",
+      "status": "passed",
+      "stage": "finished",
+      "steps": [
+        {
+          "name": "API Request: POST /api/v1/users [CREATE] → OneTimeUserCredentialsResponse as ADMIN",
+          "status": "passed",
+          "stage": "finished",
+          "steps": [],
+          "attachments": [
+            {
+              "name": "HTTP Request",
+              "source": "a1385a47-d373-4713-9ac6-3f46d4a805ac-attachment.txt.md",
+              "type": "text/plain"
+            },
+            {
+              "name": "HTTP Response",
+              "source": "3e28a203-f2d2-4648-9db5-0d6b6d1da84d-attachment.txt.md",
+              "type": "text/plain"
+            }
+          ],
+          "parameters": [
+            {
+              "name": "endpoint",
+              "value": "POST /api/v1/users [CREATE] → OneTimeUserCredentialsResponse"
+            },
+            {
+              "name": "role",
+              "value": "ADMIN"
+            },
+            {
+              "name": "requestBody",
+              "value": "UserRequest(username=autotest-reset-7b18e6e273e84eee, firstName=Reset, lastName=Autotest, rank=, businessUnit=Тестовий підрозділ, notes=Тестовий профіль, enabled=true)"
+            },
+            {
+              "name": "pathParams",
+              "value": "[]"
+            }
+          ],
+          "start": 1797343770264,
+          "stop": 1797343771710
+        }
+      ],
+      "attachments": [],
+      "parameters": [],
+      "start": 1797343770264,
+      "stop": 1797343775498
+    },
+    {
+      "name": "Налаштувати TOTP ізольованого користувача через browser OAuth",
+      "status": "passed",
+      "stage": "finished",
+      "steps": [],
+      "attachments": [],
+      "parameters": [],
+      "start": 1797343775499,
+      "stop": 1797343778904
+    },
+    {
+      "name": "API: отримати користувача 03947a46-3acb-40a2-81e3-8a58718461a0",
+      "status": "passed",
+      "stage": "finished",
+      "steps": [
+        {
+          "name": "API Request: GET /api/v1/users/{id} [default] → UserModelResponse as ADMIN",
+          "status": "passed",
+          "stage": "finished",
+          "steps": [],
+          "attachments": [
+            {
+              "name": "HTTP Request",
+              "source": "d588db01-6a23-42f9-9377-61a95188b915-attachment.txt.md",
+              "type": "text/plain"
+            },
+            {
+              "name": "HTTP Response",
+              "source": "87c506b9-0b25-46bd-8c33-af816f536f56-attachment.txt.md",
+              "type": "text/plain"
+            }
+          ],
+          "parameters": [
+            {
+              "name": "endpoint",
+              "value": "GET /api/v1/users/{id} [default] → UserModelResponse"
+            },
+            {
+              "name": "role",
+              "value": "ADMIN"
+            },
+            {
+              "name": "requestBody",
+              "value": "null"
+            },
+            {
+              "name": "pathParams",
+              "value": "[03947a46-3acb-40a2-81e3-8a58718461a0]"
+            }
+          ],
+          "start": 1797343778905,
+          "stop": 1797343779297
+        }
+      ],
+      "attachments": [],
+      "parameters": [
+        {
+          "name": "role",
+          "value": "ADMIN"
+        },
+        {
+          "name": "userId",
+          "value": "03947a46-3acb-40a2-81e3-8a58718461a0"
+        }
+      ],
+      "start": 1797343778905,
+      "stop": 1797343779300
+    },
+    {
+      "name": "Перехід: Картка тестового користувача",
+      "status": "passed",
+      "stage": "finished",
+      "steps": [],
+      "attachments": [],
+      "parameters": [],
+      "start": 1797343779311,
+      "stop": 1797343780138
+    },
+    {
+      "name": "API: отримати користувача 03947a46-3acb-40a2-81e3-8a58718461a0",
+      "status": "passed",
+      "stage": "finished",
+      "steps": [
+        {
+          "name": "API Request: GET /api/v1/users/{id} [default] → UserModelResponse as ADMIN",
+          "status": "passed",
+          "stage": "finished",
+          "steps": [],
+          "attachments": [
+            {
+              "name": "HTTP Request",
+              "source": "176ec49e-7a1c-4642-b5f0-3f7052e05ac9-attachment.txt.md",
+              "type": "text/plain"
+            },
+            {
+              "name": "HTTP Response",
+              "source": "020bb554-f606-41bd-a28d-5c1375c2f2d4-attachment.txt.md",
+              "type": "text/plain"
+            }
+          ],
+          "parameters": [
+            {
+              "name": "endpoint",
+              "value": "GET /api/v1/users/{id} [default] → UserModelResponse"
+            },
+            {
+              "name": "role",
+              "value": "ADMIN"
+            },
+            {
+              "name": "requestBody",
+              "value": "null"
+            },
+            {
+              "name": "pathParams",
+              "value": "[03947a46-3acb-40a2-81e3-8a58718461a0]"
+            }
+          ],
+          "start": 1797343801179,
+          "stop": 1797343801689
+        }
+      ],
+      "attachments": [],
+      "parameters": [
+        {
+          "name": "role",
+          "value": "ADMIN"
+        },
+        {
+          "name": "userId",
+          "value": "03947a46-3acb-40a2-81e3-8a58718461a0"
+        }
+      ],
+      "start": 1797343801179,
+      "stop": 1797343801691
+    }
+  ],
+  "attachments": [
+    {
+      "name": "TC-UI-USR-2FA-003 — cancellation available",
+      "source": "663a1cd9-0a6f-44b5-b006-bd95134f6227-attachment.png",
+      "type": "image/png"
+    },
+    {
+      "name": "TC-UI-USR-2FA-003 - final state",
+      "source": "42a3d342-09e2-490a-b435-447a81bd907b-attachment.png",
+      "type": "image/png"
+    }
+  ],
+  "parameters": [
+    {
+      "name": "URL",
+      "value": "https://dev.cukerochka.sbs/users/03947a46-3acb-40a2-81e3-8a58718461a0"
+    }
+  ],
+  "start": 1797343770262,
+  "stop": 1797343802205
+}

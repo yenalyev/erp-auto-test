@@ -1,0 +1,103 @@
+{
+  "runId": "nsp-excel-columns-ui-final-20261029",
+  "counts": {
+    "FAIL": 3,
+    "PASS": 2
+  },
+  "configurationFailures": [],
+  "results": [
+    {
+      "testCaseId": "TC-NSP-XLSX-UI-002",
+      "status": "FAIL",
+      "durationMs": 34883,
+      "executedAt": "2026-10-29T11:03:26",
+      "errorMessage": "Timeout 30000ms exceeded"
+    },
+    {
+      "testCaseId": "TC-NSP-XLSX-UI-001",
+      "status": "FAIL",
+      "durationMs": 46567,
+      "executedAt": "2026-10-29T11:04:02",
+      "errorMessage": "Timeout 30000ms exceeded"
+    },
+    {
+      "testCaseId": "TC-NSP-XLSX-UI-003",
+      "status": "FAIL",
+      "durationMs": 35111,
+      "executedAt": "2026-10-29T11:04:49",
+      "errorMessage": "Timeout 30000ms exceeded"
+    },
+    {
+      "testCaseId": "TC-NSP-XLSX-UI-005",
+      "status": "PASS",
+      "durationMs": 6003,
+      "executedAt": "2026-10-29T11:05:25",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-NSP-XLSX-UI-004",
+      "status": "PASS",
+      "durationMs": 27156,
+      "executedAt": "2026-10-29T11:05:31",
+      "errorMessage": null
+    }
+  ],
+  "evidence": [
+    {
+      "testCaseId": "TC-NSP-XLSX-UI-003",
+      "label": "TC-NSP-XLSX-UI-003 - failure",
+      "file": "nsp-excel-columns-ui-final-20261029-evidence\\TC-NSP-XLSX-UI-003-1e59ddfd-34b7-4188-b1e0-9afb20d382b1-attachment.png"
+    },
+    {
+      "testCaseId": "TC-NSP-XLSX-UI-002",
+      "label": "TC-NSP-XLSX-UI-002 - failure",
+      "file": "nsp-excel-columns-ui-final-20261029-evidence\\TC-NSP-XLSX-UI-002-dfc1e6e3-4243-4530-b27a-3d70f1623ec3-attachment.png"
+    },
+    {
+      "testCaseId": "TC-NSP-XLSX-UI-004",
+      "label": "TC-NSP-XLSX-UI-004 — друга сторінка з 26 записів",
+      "file": "nsp-excel-columns-ui-final-20261029-evidence\\TC-NSP-XLSX-UI-004-152f2f14-7dd8-4b53-acee-e5154787bbf5-attachment.png"
+    },
+    {
+      "testCaseId": "TC-NSP-XLSX-UI-004",
+      "label": "Несерійне виробництво.xlsx",
+      "file": "nsp-excel-columns-ui-final-20261029-evidence\\TC-NSP-XLSX-UI-004-e6bbdd3e-9eae-4cf7-a720-0322122620fd-attachment.xlsx"
+    },
+    {
+      "testCaseId": "TC-NSP-XLSX-UI-004",
+      "label": "TC-NSP-XLSX-UI-004 - final state",
+      "file": "nsp-excel-columns-ui-final-20261029-evidence\\TC-NSP-XLSX-UI-004-90b2c287-8a76-4e60-acb1-511dce5714f9-attachment.png"
+    },
+    {
+      "testCaseId": "TC-NSP-XLSX-UI-001",
+      "label": "TC-NSP-XLSX-UI-001 — назва виробу",
+      "file": "nsp-excel-columns-ui-final-20261029-evidence\\TC-NSP-XLSX-UI-001-7722071a-777d-47b2-8bbe-f276982bd8c6-attachment.png"
+    },
+    {
+      "testCaseId": "TC-NSP-XLSX-UI-001",
+      "label": "Несерійне виробництво.xlsx",
+      "file": "nsp-excel-columns-ui-final-20261029-evidence\\TC-NSP-XLSX-UI-001-fcc2737b-1242-47f6-8110-8c4e00d361fc-attachment.xlsx"
+    },
+    {
+      "testCaseId": "TC-NSP-XLSX-UI-001",
+      "label": "TC-NSP-XLSX-UI-001 - failure",
+      "file": "nsp-excel-columns-ui-final-20261029-evidence\\TC-NSP-XLSX-UI-001-f932ee87-45e5-4aab-8f82-c66eb1cf6b69-attachment.png"
+    },
+    {
+      "testCaseId": "TC-NSP-XLSX-UI-005",
+      "label": "TC-NSP-XLSX-UI-005 — кількості й опис перед експортом",
+      "file": "nsp-excel-columns-ui-final-20261029-evidence\\TC-NSP-XLSX-UI-005-e7306098-bfbc-4cbe-a9d6-7edac86258c5-attachment.png"
+    },
+    {
+      "testCaseId": "TC-NSP-XLSX-UI-005",
+      "label": "Несерійне виробництво.xlsx",
+      "file": "nsp-excel-columns-ui-final-20261029-evidence\\TC-NSP-XLSX-UI-005-8f141d56-b5a6-4e84-913c-1fbbd24c4703-attachment.xlsx"
+    },
+    {
+      "testCaseId": "TC-NSP-XLSX-UI-005",
+      "label": "TC-NSP-XLSX-UI-005 - final state",
+      "file": "nsp-excel-columns-ui-final-20261029-evidence\\TC-NSP-XLSX-UI-005-e1ac72a4-af26-4577-a590-6d839aa32666-attachment.png"
+    }
+  ],
+  "coverageLimit": "AC-10 legacy-null export not executed: create description=null returns HTTP 500; UI empty-string flow covered"
+}

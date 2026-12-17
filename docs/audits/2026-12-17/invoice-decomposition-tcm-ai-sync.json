@@ -1,0 +1,551 @@
+{
+  "report": {
+    "baseUrl": "http://localhost:18100",
+    "feature": {
+      "created": false,
+      "updated": true
+    },
+    "acceptanceCriteria": {
+      "created": [],
+      "updated": [
+        "AC-01",
+        "AC-02",
+        "AC-03",
+        "AC-04",
+        "AC-05"
+      ]
+    },
+    "testCases": {
+      "created": [],
+      "updated": [
+        "TC-RVW-INV-API-001",
+        "TC-RVW-INV-API-002",
+        "TC-RVW-INV-API-003",
+        "TC-RVW-INV-API-004",
+        "TC-RVW-INV-API-005",
+        "TC-RVW-INV-API-006",
+        "TC-RVW-INV-UI-001",
+        "TC-RVW-INV-UI-002"
+      ]
+    },
+    "verification": {
+      "featureId": "REQ-RVW-INVOICE",
+      "parentFeatureId": "REQ-RVW",
+      "status": "ACTIVE",
+      "documentationLength": 2519,
+      "documentationSha256": "7f0a9b1482afb46953e9673e10372c7ae6767fa72afca60399e1d6e955415d71",
+      "sourceDocumentationSha256": "7f0a9b1482afb46953e9673e10372c7ae6767fa72afca60399e1d6e955415d71",
+      "requiredAcPresent": true,
+      "managedAcCount": 5,
+      "managedCaseCount": 8,
+      "automatedCaseCount": 8,
+      "manualCaseCount": 0,
+      "allCasesPresent": true,
+      "documentationMatchesSource": true,
+      "testCases": {
+        "TC-RVW-INV-API-001": {
+          "featureId": "REQ-RVW-INVOICE",
+          "acId": "AC-01",
+          "status": "ACTIVE",
+          "apiAutomationIds": [
+            "TC-RVW-INV-API-001"
+          ],
+          "uiAutomationIds": [],
+          "stepCount": 1
+        },
+        "TC-RVW-INV-API-002": {
+          "featureId": "REQ-RVW-INVOICE",
+          "acId": "AC-02",
+          "status": "ACTIVE",
+          "apiAutomationIds": [
+            "TC-RVW-INV-API-002"
+          ],
+          "uiAutomationIds": [],
+          "stepCount": 1
+        },
+        "TC-RVW-INV-API-003": {
+          "featureId": "REQ-RVW-INVOICE",
+          "acId": "AC-03",
+          "status": "ACTIVE",
+          "apiAutomationIds": [
+            "TC-RVW-INV-API-003"
+          ],
+          "uiAutomationIds": [],
+          "stepCount": 1
+        },
+        "TC-RVW-INV-API-004": {
+          "featureId": "REQ-RVW-INVOICE",
+          "acId": "AC-05",
+          "status": "ACTIVE",
+          "apiAutomationIds": [
+            "TC-RVW-INV-API-004"
+          ],
+          "uiAutomationIds": [],
+          "stepCount": 1
+        },
+        "TC-RVW-INV-API-005": {
+          "featureId": "REQ-RVW-INVOICE",
+          "acId": "AC-05",
+          "status": "ACTIVE",
+          "apiAutomationIds": [
+            "TC-RVW-INV-API-005"
+          ],
+          "uiAutomationIds": [],
+          "stepCount": 1
+        },
+        "TC-RVW-INV-API-006": {
+          "featureId": "REQ-RVW-INVOICE",
+          "acId": "AC-03",
+          "status": "ACTIVE",
+          "apiAutomationIds": [
+            "TC-RVW-INV-API-006"
+          ],
+          "uiAutomationIds": [],
+          "stepCount": 1
+        },
+        "TC-RVW-INV-UI-001": {
+          "featureId": "REQ-RVW-INVOICE",
+          "acId": "AC-04",
+          "status": "ACTIVE",
+          "apiAutomationIds": [],
+          "uiAutomationIds": [
+            "TC-RVW-INV-UI-001"
+          ],
+          "stepCount": 1
+        },
+        "TC-RVW-INV-UI-002": {
+          "featureId": "REQ-RVW-INVOICE",
+          "acId": "AC-04",
+          "status": "ACTIVE",
+          "apiAutomationIds": [],
+          "uiAutomationIds": [
+            "TC-RVW-INV-UI-002"
+          ],
+          "stepCount": 1
+        }
+      }
+    }
+  },
+  "feature": {
+    "id": 162,
+    "featureId": "REQ-RVW-INVOICE",
+    "title": "Декомпозиція ресурсів за номером накладної (CPMA-6658)",
+    "description": "Погоджено 2026-12-17: вибрані накладні замінюють маршрут і період; цілі відстеження та постачальник залишаються чинними.",
+    "documentation": "# REQ-RVW-INVOICE — Декомпозиція ресурсів за накладними (CPMA-6658)\n\nБізнес-контракт підтверджено користувачем 2026-12-17. Середовище перевірки — dev.\n\n## Критерії приймання\n\n- **AC-01. Пошук номера:** користувач із правом відстеження ресурсів знаходить номер за фрагментом і отримує переміщення за точним номером; невідомий номер не повертає переміщень. Номер не слід вважати глобально унікальним.\n- **AC-02. Декомпозиція та ізоляція:** вибрані переміщення накладних передаються як `relocationIds`. BOM та підсумки охоплюють лише вибрані переміщення. Для виробу з нормою сировини 2 і переміщенням 2 очікується сировина 4; для двох переміщень 2+3 — 10. Повторний пошук не змінює залишки й контрольне переміщення.\n- **AC-03. Пріоритет фільтрів:** вибрані накладні замінюють відправника, отримувача та період, включно з типовою областю відправників. Ресурси, категорії та постачальник залишаються чинними. Без ресурсу або категорії декомпозиція порожня.\n- **AC-04. Інтерфейс:** у журналі користувач відкриває «Пошук по накладних», додає номер, застосовує пошук і бачить відповідний BOM та суму. Невідомий номер блокує застосування; видалення помилкового номера відновлює можливість пошуку. Повторне додавання не дублює номер. Скидання повертає звичайний режим.\n- **AC-05. Експорт і доступ:** XLSX поточного пошуку містить лише вибрану накладну, її виріб і правильну кількість складової. Неавторизований запит не отримує номери, переміщення або декомпозицію.\n\n## Автоматизація\n\nПідтримуваний suite: `resource-viewer-invoices`; суміжний suite: `resource-viewer`.\nAPI: `ResourceViewerInvoiceApiTest`; UI: `ResourceViewerInvoiceUiTest`.\nУнікальні ресурси, техкарта, батьківські та дочірні локації створюються через ADMIN; cleanup архівує тільки власні ID з повторним GET.\n\n## Ризик конкурентності\n\nПошук, декомпозиція та експорт — GET без зміни запасів або генерування номерів. Конкурентне списання не є інваріантом цієї зміни. Перевіряються повторне читання та ізоляція двох різних наборів `relocationIds` від BOM-кешу. Підготовка виробництва й накладних — лише arrange на власних даних.\n\n## Додаткові межі покриття\n\nОкремо звітувати про неперевірені: спільний номер у різних відправників, скасування/перенумерація після збереження UI, перемикання напрямку категорійного групування, автентифікована роль без права відстеження та регресія всього журналу. Категорія, відповідний/невідповідний постачальник і близька регресія звичайного режиму включені в API-покриття. Наявність тесту не означає PASS невиконаних підсценаріїв.\n",
+    "module": "RVW",
+    "priority": "HIGH",
+    "status": "ACTIVE",
+    "treeDepth": 1,
+    "parentFeatureId": "REQ-RVW",
+    "acceptanceCriteria": [
+      {
+        "id": 809,
+        "acId": "AC-01",
+        "text": "користувач із правом відстеження ресурсів знаходить номер за фрагментом і отримує переміщення за точним номером; невідомий номер не повертає переміщень. Номер не слід вважати глобально унікальним.",
+        "featureDbId": 162,
+        "featureId": "REQ-RVW-INVOICE",
+        "featureTitle": "Декомпозиція ресурсів за номером накладної (CPMA-6658)",
+        "testIds": [
+          "TC-RVW-INV-API-001"
+        ]
+      },
+      {
+        "id": 810,
+        "acId": "AC-02",
+        "text": "вибрані переміщення накладних передаються як `relocationIds`. BOM та підсумки охоплюють лише вибрані переміщення. Для виробу з нормою сировини 2 і переміщенням 2 очікується сировина 4; для двох переміщень 2+3 — 10. Повторний пошук не змінює залишки й контрольне переміщення.",
+        "featureDbId": 162,
+        "featureId": "REQ-RVW-INVOICE",
+        "featureTitle": "Декомпозиція ресурсів за номером накладної (CPMA-6658)",
+        "testIds": [
+          "TC-RVW-INV-API-002"
+        ]
+      },
+      {
+        "id": 811,
+        "acId": "AC-03",
+        "text": "вибрані накладні замінюють відправника, отримувача та період, включно з типовою областю відправників. Ресурси, категорії та постачальник залишаються чинними. Без ресурсу або категорії декомпозиція порожня.",
+        "featureDbId": 162,
+        "featureId": "REQ-RVW-INVOICE",
+        "featureTitle": "Декомпозиція ресурсів за номером накладної (CPMA-6658)",
+        "testIds": [
+          "TC-RVW-INV-API-003",
+          "TC-RVW-INV-API-006"
+        ]
+      },
+      {
+        "id": 812,
+        "acId": "AC-04",
+        "text": "у журналі користувач відкриває «Пошук по накладних», додає номер, застосовує пошук і бачить відповідний BOM та суму. Невідомий номер блокує застосування; видалення помилкового номера відновлює можливість пошуку. Повторне додавання не дублює номер. Скидання повертає звичайний режим.",
+        "featureDbId": 162,
+        "featureId": "REQ-RVW-INVOICE",
+        "featureTitle": "Декомпозиція ресурсів за номером накладної (CPMA-6658)",
+        "testIds": [
+          "TC-RVW-INV-UI-001",
+          "TC-RVW-INV-UI-002"
+        ]
+      },
+      {
+        "id": 813,
+        "acId": "AC-05",
+        "text": "XLSX поточного пошуку містить лише вибрану накладну, її виріб і правильну кількість складової. Неавторизований запит не отримує номери, переміщення або декомпозицію.",
+        "featureDbId": 162,
+        "featureId": "REQ-RVW-INVOICE",
+        "featureTitle": "Декомпозиція ресурсів за номером накладної (CPMA-6658)",
+        "testIds": [
+          "TC-RVW-INV-API-004",
+          "TC-RVW-INV-API-005"
+        ]
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": 1876,
+      "testId": "TC-RVW-INV-API-001",
+      "title": "Пошук фрагмента номера, точний lookup та невідомий номер",
+      "description": "com.erp.tests.functional.resource_viewer.ResourceViewerInvoiceApiTest#findInvoiceByNumber",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "FUNCTIONAL",
+      "preconditions": "ERP dev; власні локації/ресурси/техкарта, виробнича партія raw:product=2:1; три накладні 2,3,1; ADMIN arrange; динамічна глобальна роль Resource Viewer для API-читання.",
+      "testData": null,
+      "expectedResult": "Власний номер присутній без дублів; lookup повертає власне переміщення з правильними сторонами й статусом CREATED; невідомий номер повертає [].",
+      "tags": "resource-viewer,invoice,CPMA-6658,automated",
+      "author": "ai-mcp",
+      "jiraIssueKey": null,
+      "dependencies": null,
+      "automation": true,
+      "apiAutomationIds": [
+        "TC-RVW-INV-API-001"
+      ],
+      "uiAutomationIds": [],
+      "parameterized": false,
+      "executionStatus": "PASS",
+      "executionStatusSource": "AUTO",
+      "executionStatusAt": "2026-12-17T10:41:37.181",
+      "executionStatusComment": null,
+      "acceptanceCriterionId": 809,
+      "acId": "AC-01",
+      "featureDbId": 162,
+      "featureId": "REQ-RVW-INVOICE",
+      "featureTitle": "Декомпозиція ресурсів за номером накладної (CPMA-6658)",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Пошук invoice-numbers за фрагментом; lookup точного номера й унікального невідомого номера.",
+          "expectedText": "Власний номер присутній без дублів; lookup повертає власне переміщення з правильними сторонами й статусом CREATED; невідомий номер повертає []."
+        }
+      ],
+      "createdAt": "2026-12-17T08:28:25.181179",
+      "updatedAt": "2026-12-17T08:47:31.636839"
+    },
+    {
+      "id": 1877,
+      "testId": "TC-RVW-INV-API-002",
+      "title": "Декомпозиція вибраних накладних та ізоляція BOM-кешу",
+      "description": "com.erp.tests.functional.resource_viewer.ResourceViewerInvoiceApiTest#decomposeOnlyPickedInvoicesAndIsolateCache",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "FUNCTIONAL",
+      "preconditions": "ERP dev; власні локації/ресурси/техкарта, виробнича партія raw:product=2:1; три накладні 2,3,1; ADMIN arrange; динамічна глобальна роль Resource Viewer для API-читання.",
+      "testData": null,
+      "expectedResult": "Точні relocationId; raw=4,10,4; норма=2; контрольна накладна не входить; залишки та контрольне переміщення незмінні.",
+      "tags": "resource-viewer,invoice,CPMA-6658,automated",
+      "author": "ai-mcp",
+      "jiraIssueKey": null,
+      "dependencies": null,
+      "automation": true,
+      "apiAutomationIds": [
+        "TC-RVW-INV-API-002"
+      ],
+      "uiAutomationIds": [],
+      "parameterized": false,
+      "executionStatus": "PASS",
+      "executionStatusSource": "AUTO",
+      "executionStatusAt": "2026-12-17T10:41:28.276",
+      "executionStatusComment": null,
+      "acceptanceCriterionId": 810,
+      "acId": "AC-02",
+      "featureDbId": 162,
+      "featureId": "REQ-RVW-INVOICE",
+      "featureTitle": "Декомпозиція ресурсів за номером накладної (CPMA-6658)",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Читати raw у first, first+second, знову first через relocationIds.",
+          "expectedText": "Точні relocationId; raw=4,10,4; норма=2; контрольна накладна не входить; залишки та контрольне переміщення незмінні."
+        }
+      ],
+      "createdAt": "2026-12-17T08:28:29.470808",
+      "updatedAt": "2026-12-17T08:47:37.881113"
+    },
+    {
+      "id": 1878,
+      "testId": "TC-RVW-INV-API-003",
+      "title": "Накладні замінюють маршрут і період; ціль відстеження чинна",
+      "description": "com.erp.tests.functional.resource_viewer.ResourceViewerInvoiceApiTest#invoicesOverrideRouteAndPeriodButKeepTrackingTarget",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "FUNCTIONAL",
+      "preconditions": "ERP dev; власні локації/ресурси/техкарта, виробнича партія raw:product=2:1; три накладні 2,3,1; ADMIN arrange; динамічна глобальна роль Resource Viewer для API-читання.",
+      "testData": null,
+      "expectedResult": "Накладна повертає raw=4 всупереч маршруту/періоду; стороння й відсутня ціль не додають BOM. Категорія з відповідним постачальником дає raw=4, інший постачальник — порожній BOM. Залишки незмінні.",
+      "tags": "resource-viewer,invoice,CPMA-6658,automated",
+      "author": "ai-mcp",
+      "jiraIssueKey": null,
+      "dependencies": null,
+      "automation": true,
+      "apiAutomationIds": [
+        "TC-RVW-INV-API-003"
+      ],
+      "uiAutomationIds": [],
+      "parameterized": false,
+      "executionStatus": "PASS",
+      "executionStatusSource": "AUTO",
+      "executionStatusAt": "2026-12-17T10:41:40.797",
+      "executionStatusComment": null,
+      "acceptanceCriterionId": 811,
+      "acId": "AC-03",
+      "featureDbId": 162,
+      "featureId": "REQ-RVW-INVOICE",
+      "featureTitle": "Декомпозиція ресурсів за номером накладної (CPMA-6658)",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Накладна + невідповідні senderIds/receiverIds, період 2000; потім сторонній ресурс і відсутня ціль.",
+          "expectedText": "Накладна повертає raw=4 всупереч маршруту/періоду; стороння й відсутня ціль не додають BOM. Категорія з відповідним постачальником дає raw=4, інший постачальник — порожній BOM. Залишки незмінні."
+        }
+      ],
+      "createdAt": "2026-12-17T08:28:33.752683",
+      "updatedAt": "2026-12-17T08:47:44.188497"
+    },
+    {
+      "id": 1879,
+      "testId": "TC-RVW-INV-API-004",
+      "title": "XLSX містить лише вибрану накладну та кількість складової",
+      "description": "com.erp.tests.functional.resource_viewer.ResourceViewerInvoiceApiTest#exportContainsPickedInvoiceAndBomAmounts",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "FUNCTIONAL",
+      "preconditions": "ERP dev; власні локації/ресурси/техкарта, виробнича партія raw:product=2:1; три накладні 2,3,1; ADMIN arrange; динамічна глобальна роль Resource Viewer для API-читання.",
+      "testData": null,
+      "expectedResult": "Один рядок: точний номер, виріб, складова raw та кількість 4; залишки незмінні.",
+      "tags": "resource-viewer,invoice,CPMA-6658,automated",
+      "author": "ai-mcp",
+      "jiraIssueKey": null,
+      "dependencies": null,
+      "automation": true,
+      "apiAutomationIds": [
+        "TC-RVW-INV-API-004"
+      ],
+      "uiAutomationIds": [],
+      "parameterized": false,
+      "executionStatus": "PASS",
+      "executionStatusSource": "AUTO",
+      "executionStatusAt": "2026-12-17T10:41:32.563",
+      "executionStatusComment": null,
+      "acceptanceCriterionId": 813,
+      "acId": "AC-05",
+      "featureDbId": 162,
+      "featureId": "REQ-RVW-INVOICE",
+      "featureTitle": "Декомпозиція ресурсів за номером накладної (CPMA-6658)",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "GET export з тим самим resourceIds/relocationIds, прочитати XLSX.",
+          "expectedText": "Один рядок: точний номер, виріб, складова raw та кількість 4; залишки незмінні."
+        }
+      ],
+      "createdAt": "2026-12-17T08:28:38.028992",
+      "updatedAt": "2026-12-17T08:47:50.468485"
+    },
+    {
+      "id": 1880,
+      "testId": "TC-RVW-INV-API-005",
+      "title": "Анонімний доступ до даних накладних заборонений",
+      "description": "com.erp.tests.functional.resource_viewer.ResourceViewerInvoiceApiTest#anonymousCannotReadInvoiceData",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "FUNCTIONAL",
+      "preconditions": "ERP dev; власні локації/ресурси/техкарта, виробнича партія raw:product=2:1; три накладні 2,3,1; ADMIN arrange; динамічна глобальна роль Resource Viewer для API-читання.",
+      "testData": null,
+      "expectedResult": "Кожен endpoint відповідає 401/403; залишки й контрольна накладна незмінні.",
+      "tags": "resource-viewer,invoice,CPMA-6658,automated",
+      "author": "ai-mcp",
+      "jiraIssueKey": null,
+      "dependencies": null,
+      "automation": true,
+      "apiAutomationIds": [
+        "TC-RVW-INV-API-005"
+      ],
+      "uiAutomationIds": [],
+      "parameterized": false,
+      "executionStatus": "PASS",
+      "executionStatusSource": "AUTO",
+      "executionStatusAt": "2026-12-17T10:41:24.215",
+      "executionStatusComment": null,
+      "acceptanceCriterionId": 813,
+      "acId": "AC-05",
+      "featureDbId": 162,
+      "featureId": "REQ-RVW-INVOICE",
+      "featureTitle": "Декомпозиція ресурсів за номером накладної (CPMA-6658)",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "ANONYMOUS: invoice-numbers, invoices, relocations, export з валідними власними параметрами.",
+          "expectedText": "Кожен endpoint відповідає 401/403; залишки й контрольна накладна незмінні."
+        }
+      ],
+      "createdAt": "2026-12-17T08:28:42.239756",
+      "updatedAt": "2026-12-17T08:47:56.684325"
+    },
+    {
+      "id": 1883,
+      "testId": "TC-RVW-INV-API-006",
+      "title": "Звичайні фільтри та експорт після пошуку накладної",
+      "description": "com.erp.tests.functional.resource_viewer.ResourceViewerInvoiceApiTest#ordinaryFiltersAndExportRemainScopedAfterInvoiceSearch",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "FUNCTIONAL",
+      "preconditions": "ERP dev; власні локації/ресурси/техкарта, виробнича партія raw:product=2:1; три накладні 2,3,1; ADMIN arrange; динамічна глобальна роль Resource Viewer для API-читання.",
+      "testData": null,
+      "expectedResult": "Звичайний режим має три власні переміщення, raw=12, XLSX з трьома точними номерами. Минулий період і відсутній receiver дають порожній журнал; залишки незмінні.",
+      "tags": "resource-viewer,invoice,CPMA-6658,automated",
+      "author": "ai-mcp",
+      "jiraIssueKey": null,
+      "dependencies": null,
+      "automation": true,
+      "apiAutomationIds": [
+        "TC-RVW-INV-API-006"
+      ],
+      "uiAutomationIds": [],
+      "parameterized": false,
+      "executionStatus": "PASS",
+      "executionStatusSource": "AUTO",
+      "executionStatusAt": "2026-12-17T10:41:47.099",
+      "executionStatusComment": null,
+      "acceptanceCriterionId": 811,
+      "acId": "AC-03",
+      "featureDbId": 162,
+      "featureId": "REQ-RVW-INVOICE",
+      "featureTitle": "Декомпозиція ресурсів за номером накладної (CPMA-6658)",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Після читання накладної прибрати relocationIds; задати власні sender/receiver, експортувати; задати минулий період; прибрати receiver.",
+          "expectedText": "Звичайний режим має три власні переміщення, raw=12, XLSX з трьома точними номерами. Минулий період і відсутній receiver дають порожній журнал; залишки незмінні."
+        }
+      ],
+      "createdAt": "2026-12-17T08:39:00.119904",
+      "updatedAt": "2026-12-17T08:48:02.991231"
+    },
+    {
+      "id": 1881,
+      "testId": "TC-RVW-INV-UI-001",
+      "title": "UI пошук накладної показує BOM та дозволяє скинути режим",
+      "description": "com.erp.tests.ui.ResourceViewerInvoiceUiTest#searchByInvoiceShowsSelectedBomAndCanReset",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "UI",
+      "preconditions": "ERP dev; власні локації/ресурси/техкарта, виробнича партія raw:product=2:1; три накладні 2,3,1; ADMIN arrange; системна роль «Відстеження ресурсів» на власній локації для UI.",
+      "testData": null,
+      "expectedResult": "Реальний request містить relocationIds; таблиця має виріб і складову, сума raw=4; після reset звичайна кнопка пошуку; залишки незмінні.",
+      "tags": "resource-viewer,invoice,CPMA-6658,automated",
+      "author": "ai-mcp",
+      "jiraIssueKey": null,
+      "dependencies": null,
+      "automation": true,
+      "apiAutomationIds": [],
+      "uiAutomationIds": [
+        "TC-RVW-INV-UI-001"
+      ],
+      "parameterized": false,
+      "executionStatus": "PASS",
+      "executionStatusSource": "AUTO",
+      "executionStatusAt": "2026-12-17T10:42:42.64",
+      "executionStatusComment": null,
+      "acceptanceCriterionId": 812,
+      "acId": "AC-04",
+      "featureDbId": 162,
+      "featureId": "REQ-RVW-INVOICE",
+      "featureTitle": "Декомпозиція ресурсів за номером накладної (CPMA-6658)",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Вибрати ресурс; відкрити Пошук по накладних, додати власний номер, Шукати; скинути режим.",
+          "expectedText": "Реальний request містить relocationIds; таблиця має виріб і складову, сума raw=4; після reset звичайна кнопка пошуку; залишки незмінні."
+        }
+      ],
+      "createdAt": "2026-12-17T08:28:46.432556",
+      "updatedAt": "2026-12-17T08:48:09.219503"
+    },
+    {
+      "id": 1882,
+      "testId": "TC-RVW-INV-UI-002",
+      "title": "Невідомий номер блокує пошук, дубль не додається",
+      "description": "com.erp.tests.ui.ResourceViewerInvoiceUiTest#unknownInvoiceBlocksSearchAndDuplicateDoesNotAddRow",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "UI",
+      "preconditions": "ERP dev; власні локації/ресурси/техкарта, виробнича партія raw:product=2:1; три накладні 2,3,1; ADMIN arrange; системна роль «Відстеження ресурсів» на власній локації для UI.",
+      "testData": null,
+      "expectedResult": "Власний номер один; невідомий позначений, Шукати disabled; видалення відновлює кнопку; скріншоти ключових кроків.",
+      "tags": "resource-viewer,invoice,CPMA-6658,automated",
+      "author": "ai-mcp",
+      "jiraIssueKey": null,
+      "dependencies": null,
+      "automation": true,
+      "apiAutomationIds": [],
+      "uiAutomationIds": [
+        "TC-RVW-INV-UI-002"
+      ],
+      "parameterized": false,
+      "executionStatus": "PASS",
+      "executionStatusSource": "AUTO",
+      "executionStatusAt": "2026-12-17T10:42:49.868",
+      "executionStatusComment": null,
+      "acceptanceCriterionId": 812,
+      "acId": "AC-04",
+      "featureDbId": 162,
+      "featureId": "REQ-RVW-INVOICE",
+      "featureTitle": "Декомпозиція ресурсів за номером накладної (CPMA-6658)",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Додати власний номер двічі й невідомий номер; видалити невідомий.",
+          "expectedText": "Власний номер один; невідомий позначений, Шукати disabled; видалення відновлює кнопку; скріншоти ключових кроків."
+        }
+      ],
+      "createdAt": "2026-12-17T08:28:50.621374",
+      "updatedAt": "2026-12-17T08:48:15.452659"
+    }
+  ],
+  "filterExceptions": [
+    [
+      "AC-03",
+      "У звичайному режимі без вибраних накладних початкова й кінцева дати однаково обмежують журнал і підсумки. За вибраними накладними період ігнорується (REQ-RVW-INVOICE / AC-03)."
+    ],
+    [
+      "AC-04",
+      "Без ресурсу або категорії результат порожній. Без вибраних накладних також потрібний конкретний або груповий одержувач; relocationIds вибраних накладних замінюють цю умову (REQ-RVW-INVOICE / AC-03)."
+    ],
+    [
+      "AC-07",
+      "До результату входять передачі зі складу або виробництва до підрозділу; передачі між підрозділами, зокрема до екіпажу, виключаються. Виняток CPMA-6658: у режимі вибраних накладних relocationIds замінюють область відправників та одержувачів (REQ-RVW-INVOICE / AC-03)."
+    ]
+  ],
+  "rootExceptions": {
+    "AC-02": "У звичайному режимі без вибраних накладних: API — crew/unit send прихований у viewer journal Виняток CPMA-6658: вибрані накладні замінюють маршрут і період; ресурси, категорії та постачальник залишаються чинними (REQ-RVW-INVOICE / AC-03).",
+    "AC-06": "У звичайному режимі без вибраних накладних: Фільтри періоду/категорії/постачальника/груп отримувачів і пагінація з виключенням скасованих Виняток CPMA-6658: вибрані накладні замінюють маршрут і період; ресурси, категорії та постачальник залишаються чинними (REQ-RVW-INVOICE / AC-03)."
+  },
+  "verified": true,
+  "finalExecutionStatusVerified": "PASS"
+}

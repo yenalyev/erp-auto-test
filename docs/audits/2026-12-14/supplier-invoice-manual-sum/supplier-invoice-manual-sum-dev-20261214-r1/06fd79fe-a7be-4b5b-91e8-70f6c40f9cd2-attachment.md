@@ -1,0 +1,5 @@
+# SUPPLIER_INVOICE_GET
+
+```
+{"id":108,"supplier":{"id":16280,"name":"invoice-import-control-loc_1797262345560_T1"},"number":"IP14673e6babcf-edit-control","documentDate":"2026-12-14","status":"DRAFT","comment":null,"services":[{"id":16281,"name":"IP14673e6babcf-service-loc_1797262350143_T1"}],"lines":[{"id":124,"position":0,"kind":"RESOURCE","resourceId":18008,"equipmentModelId":null,"itemName":"IP14673e6babcf Alpha","unit":"шт","accResourceId":null,"amount":1.00000,"unitPrice":null,"nomenclatureCode":null,"documentUnit":null,"grade":null,"sum":null,"manualSum":null,"matched":0,"matches":[],"units":[]}],"files":[{"id":47,"name":"invoice.png","contentType":"image/png","createdAt":"2026-12-14T15:32:30.349006Z","createdBy":"vector"}],"declared":1.00000,"matched":0,"unit":"шт","awaitingGoods":false,"closedAt":null,"closedBy":null,"cancelledAt":null,"cancelledBy":null,"createdAt":"2026-12-14T15:32:30.338499Z","createdBy":"vector","version":1,"operations":["EDIT","IDENTIFY","DELETE","ENTER","MATCH","CANCEL"],"closeBlockedBy":"FORBIDDEN","reopened":false,"sourceReceipt":null,"review":{"ready":false,"attention":[],"incompleteKits":[]}}
+```

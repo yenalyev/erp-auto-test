@@ -1,0 +1,115 @@
+{
+  "importResponse": {
+    "runId": 296,
+    "matched": 8,
+    "created": 8,
+    "updated": 0,
+    "skippedManual": 0,
+    "skippedOutOfScope": 0,
+    "unmatched": [],
+    "outOfScope": []
+  },
+  "readback": {
+    "id": 296,
+    "name": "AUTO Списання МШП — Excel / dev / mshp-excel-dev-20261028-03",
+    "status": "COMPLETED",
+    "environment": "dev",
+    "version": null,
+    "assignee": "autotest",
+    "testPlanId": 71,
+    "testPlanName": "AUTO TP REQ-MSHP-EXCEL",
+    "startedAt": "2026-10-28T09:17:53.870255",
+    "completedAt": "2026-10-28T09:17:54.395739",
+    "createdAt": "2026-10-28T09:17:53.871076",
+    "items": [
+      {
+        "id": 21453,
+        "testId": "TC-MSHP-XLSX-UI-001",
+        "title": "Завантаження Excel та точний вміст без зміни даних",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-MSHP-XLSX-UI-001",
+        "executedAt": "2026-10-28T11:13:49.018"
+      },
+      {
+        "id": 21454,
+        "testId": "TC-MSHP-XLSX-UI-002",
+        "title": "Пошук ресурсу переноситься до Excel",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-MSHP-XLSX-UI-002",
+        "executedAt": "2026-10-28T11:14:06.257"
+      },
+      {
+        "id": 21455,
+        "testId": "TC-MSHP-XLSX-UI-003",
+        "title": "Категорії та локації застосовуються до Excel",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-MSHP-XLSX-UI-003",
+        "executedAt": "2026-10-28T11:13:31.856"
+      },
+      {
+        "id": 21456,
+        "testId": "TC-MSHP-XLSX-UI-004",
+        "title": "Період із включними межами та день без записів",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-MSHP-XLSX-UI-004",
+        "executedAt": "2026-10-28T11:14:00.311"
+      },
+      {
+        "id": 21457,
+        "testId": "TC-MSHP-XLSX-UI-005",
+        "title": "Перетин та скидання фільтрів",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-MSHP-XLSX-UI-005",
+        "executedAt": "2026-10-28T11:13:41.833"
+      },
+      {
+        "id": 21458,
+        "testId": "TC-MSHP-XLSX-UI-006",
+        "title": "Порожня вибірка не експортує сторонні записи",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-MSHP-XLSX-UI-006",
+        "executedAt": "2026-10-28T11:13:56.95"
+      },
+      {
+        "id": 21459,
+        "testId": "TC-MSHP-XLSX-UI-007",
+        "title": "Excel із другої сторінки містить усю вибірку",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-MSHP-XLSX-UI-007",
+        "executedAt": "2026-10-28T11:14:12.029"
+      },
+      {
+        "id": 21460,
+        "testId": "TC-MSHP-XLSX-UI-008",
+        "title": "Доступ Бухгалтера й заборона користувачу без права",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-MSHP-XLSX-UI-008",
+        "executedAt": "2026-10-28T11:13:09.787"
+      }
+    ]
+  }
+}

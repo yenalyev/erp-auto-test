@@ -1,0 +1,142 @@
+[
+  {
+    "featureId": "REQ-GLOBAL-PLAN",
+    "importResponse": {
+      "runId": 313,
+      "matched": 2,
+      "created": 0,
+      "updated": 2,
+      "skippedManual": 0,
+      "skippedOutOfScope": 0,
+      "unmatched": [],
+      "outOfScope": []
+    },
+    "run": {
+      "id": 313,
+      "name": "AUTO Глобальні плани — покращення / dev / gp-improvements-20261028-r2 / global",
+      "status": "COMPLETED",
+      "environment": "dev",
+      "version": null,
+      "assignee": "autotest",
+      "testPlanId": 5,
+      "testPlanName": "AUTO TP REQ-GLOBAL-PLAN",
+      "startedAt": "2026-10-28T12:45:54.449889",
+      "completedAt": "2026-10-28T12:47:33.912922",
+      "createdAt": "2026-10-28T12:45:54.450096",
+      "items": [
+        {
+          "id": 21533,
+          "testId": "TC-GP-PREV-UI-001",
+          "title": "Перегляд жовтневого плану: показники за вересень року плану",
+          "status": "FAIL",
+          "actualResult": "\r\nMultiple Failures (2 failures)\r\n-- failure 1 --\r\n[Початок попереднього місяця плану] \r\nexpected: \"2028-09-01\"\r\n but was: \"2026-09-01\"\r\nat GlobalPlanImprovementsUiTest.assertPreviousMonth(GlobalPlanImprovementsUiTest.java:78)\r\n-- failure 2 --\r\n[Кінець попереднього місяця плану] \r\nexpected: \"2028-09-30\"\r\n but was: \"2026-09-30\"\r\nat GlobalPlanImprovementsUiTest.assertPreviousMonth(GlobalPlanImprovementsUiTest.java:80)",
+          "comment": null,
+          "defectId": null,
+          "automationTestId": "TC-GP-PREV-UI-001",
+          "executedAt": "2026-10-28T14:44:05.602"
+        },
+        {
+          "id": 21534,
+          "testId": "TC-GP-PREV-UI-002",
+          "title": "Перегляд січневого плану: грудень попереднього року",
+          "status": "FAIL",
+          "actualResult": "\r\nMultiple Failures (2 failures)\r\n-- failure 1 --\r\n[Початок попереднього місяця плану] \r\nexpected: \"2027-12-01\"\r\n but was: \"2026-09-01\"\r\nat GlobalPlanImprovementsUiTest.assertPreviousMonth(GlobalPlanImprovementsUiTest.java:78)\r\n-- failure 2 --\r\n[Кінець попереднього місяця плану] \r\nexpected: \"2027-12-31\"\r\n but was: \"2026-09-30\"\r\nat GlobalPlanImprovementsUiTest.assertPreviousMonth(GlobalPlanImprovementsUiTest.java:80)",
+          "comment": null,
+          "defectId": null,
+          "automationTestId": "TC-GP-PREV-UI-002",
+          "executedAt": "2026-10-28T14:43:59.355"
+        }
+      ]
+    },
+    "caseStatuses": [
+      {
+        "testId": "TC-GP-PREV-UI-001",
+        "status": "FAIL",
+        "automation": true
+      },
+      {
+        "testId": "TC-GP-PREV-UI-002",
+        "status": "FAIL",
+        "automation": true
+      }
+    ]
+  },
+  {
+    "featureId": "REQ-PLN-002",
+    "importResponse": {
+      "runId": 314,
+      "matched": 3,
+      "created": 0,
+      "updated": 3,
+      "skippedManual": 0,
+      "skippedOutOfScope": 0,
+      "unmatched": [],
+      "outOfScope": []
+    },
+    "run": {
+      "id": 314,
+      "name": "AUTO Глобальні плани — покращення / dev / gp-improvements-20261028-r2 / selection",
+      "status": "COMPLETED",
+      "environment": "dev",
+      "version": null,
+      "assignee": "autotest",
+      "testPlanId": 11,
+      "testPlanName": "AUTO TP REQ-PLN-002",
+      "startedAt": "2026-10-28T12:46:05.102429",
+      "completedAt": "2026-10-28T12:47:48.827435",
+      "createdAt": "2026-10-28T12:46:05.102651",
+      "items": [
+        {
+          "id": 21535,
+          "testId": "TC-PLN-SELECT-API-001",
+          "title": "Один, кілька й усі вироби: точні потреби та ізоляція",
+          "status": "PASS",
+          "actualResult": null,
+          "comment": null,
+          "defectId": null,
+          "automationTestId": "TC-PLN-SELECT-API-001",
+          "executedAt": "2026-10-28T14:43:39.013"
+        },
+        {
+          "id": 21536,
+          "testId": "TC-PLN-SELECT-API-002",
+          "title": "Невиріб не додає потреби; немає доступу до локації — 403",
+          "status": "PASS",
+          "actualResult": null,
+          "comment": null,
+          "defectId": null,
+          "automationTestId": "TC-PLN-SELECT-API-002",
+          "executedAt": "2026-10-28T14:43:21.927"
+        },
+        {
+          "id": 21537,
+          "testId": "TC-PLN-SELECT-UI-001",
+          "title": "UI: вибір виробу, додавання другого й повернення до всього плану",
+          "status": "PASS",
+          "actualResult": null,
+          "comment": null,
+          "defectId": null,
+          "automationTestId": "TC-PLN-SELECT-UI-001",
+          "executedAt": "2026-10-28T14:44:08.834"
+        }
+      ]
+    },
+    "caseStatuses": [
+      {
+        "testId": "TC-PLN-SELECT-API-001",
+        "status": "PASS",
+        "automation": true
+      },
+      {
+        "testId": "TC-PLN-SELECT-API-002",
+        "status": "PASS",
+        "automation": true
+      },
+      {
+        "testId": "TC-PLN-SELECT-UI-001",
+        "status": "PASS",
+        "automation": true
+      }
+    ]
+  }
+]

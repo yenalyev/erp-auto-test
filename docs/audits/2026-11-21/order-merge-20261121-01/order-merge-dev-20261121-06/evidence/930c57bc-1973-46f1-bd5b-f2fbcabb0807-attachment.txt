@@ -1,0 +1,16 @@
+HTTP/1.1 200 OK
+Cache-Control=no-cache, no-store, max-age=0, must-revalidate
+Content-Length=722
+Content-Type=application/json
+Date=Sat, 21 Nov 2026 07:32:29 GMT
+Expires=0
+Pragma=no-cache
+Strict-Transport-Security=max-age=31536000 ; includeSubDomains
+Vary=Origin
+Vary=Access-Control-Request-Method
+Vary=Access-Control-Request-Headers
+X-Content-Type-Options=nosniff
+X-Frame-Options=DENY
+X-Xss-Protection=0
+
+{"id":92,"state":"NEW","storage":{"id":7174,"name":"order-merge-a01cd21b-9205-49ab-8c0a-c3e2331e59ae-handler-A--loc_1795246303155_T1"},"gatheringStorage":null,"destination":{"id":7176,"name":"order-merge-a01cd21b-9205-49ab-8c0a-c3e2331e59ae-point1--loc_1795246303830_T1"},"needBy":"2026-11-28","overdue":null,"dueSoon":null,"notTaken":null,"parcel":null,"activeBookings":null,"preparedBookings":null,"hasLinkedProductionOrder":null,"hasOpenRelocationTask":null,"createdBy":"vector","createdAt":"2026-11-21T07:32:29.563991Z","lines":[{"id":202,"resource":{"id":7093,"name":"order-merge-a01cd21b-9205-49ab-8c0a-c3e2331e59ae-r2-_1795246306293_T1"},"unit":"шт","quantity":11.00000}],"comments":[],"unreadCommentsCount":null}

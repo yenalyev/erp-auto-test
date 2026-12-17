@@ -1,0 +1,52 @@
+{
+  "environment": "dev",
+  "suite": "resource-excel-export",
+  "remoteRunId": "tech-map-cukrarnia-export-adjacent-dev-20261215-r1",
+  "counts": {
+    "PASS": 3,
+    "FAIL": 1
+  },
+  "configurationFailures": [],
+  "cleanupMethods": [
+    {
+      "method": "cleanupExportResources",
+      "status": "PASS",
+      "errorMessage": null
+    },
+    {
+      "method": "cleanupExportResources",
+      "status": "PASS",
+      "errorMessage": null
+    }
+  ],
+  "results": [
+    {
+      "testCaseId": "TC-RES-XLS-ID-API-003",
+      "status": "PASS",
+      "durationMs": 1163,
+      "executedAt": "2026-12-15T13:13:37",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-RES-XLS-ID-API-001",
+      "status": "PASS",
+      "durationMs": 14842,
+      "executedAt": "2026-12-15T13:13:38",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-RES-XLS-ID-API-002",
+      "status": "PASS",
+      "durationMs": 14462,
+      "executedAt": "2026-12-15T13:13:53",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-RES-XLS-ID-UI-001",
+      "status": "FAIL",
+      "durationMs": 19759,
+      "executedAt": "2026-12-15T13:14:10",
+      "errorMessage": "[No duplicated resource ID 6346] \nExpecting value to be true but was false"
+    }
+  ]
+}

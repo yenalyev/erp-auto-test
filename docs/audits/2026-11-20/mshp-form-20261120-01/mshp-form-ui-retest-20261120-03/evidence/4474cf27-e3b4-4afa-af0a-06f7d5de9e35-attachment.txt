@@ -1,0 +1,38 @@
+Request method:	PUT
+Request URI:	https://dev.cukerochka.sbs/server/api/v1/resources/6968
+Proxy:			<none>
+Request params:	<none>
+Query params:	<none>
+Form params:	<none>
+Path params:	<none>
+Headers:		Accept=application/json, application/javascript, text/javascript, text/json
+				Content-Type=application/json
+Cookies: <redacted>
+Multiparts:		<none>
+Body:
+{
+    "active": true,
+    "assetCategory": "LOW_VALUE_ITEM",
+    "category": {
+        "id": 1,
+        "name": "Ресурс"
+    },
+    "id": 6968,
+    "imagePath": null,
+    "name": "mshp-7caed425-gloves_1795186792137_T1",
+    "nonSeries": false,
+    "notes": null,
+    "properties": [
+        
+    ],
+    "resourceFaitaAlias": null,
+    "unit": {
+        "id": 1,
+        "name": "штуки",
+        "shortName": "шт",
+        "active": true
+    },
+    "updatedAt": "2026-11-20T14:59:52.308952Z",
+    "measurementUnitId": 1,
+    "categoryId": 1
+}

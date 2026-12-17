@@ -1,0 +1,16 @@
+HTTP/1.1 200 OK
+Cache-Control=no-cache, no-store, max-age=0, must-revalidate
+Content-Length=998
+Content-Type=application/json
+Date=Mon, 23 Nov 2026 14:51:59 GMT
+Expires=0
+Pragma=no-cache
+Strict-Transport-Security=max-age=31536000 ; includeSubDomains
+Vary=Origin
+Vary=Access-Control-Request-Method
+Vary=Access-Control-Request-Headers
+X-Content-Type-Options=nosniff
+X-Frame-Options=DENY
+X-Xss-Protection=0
+
+{"id":7258,"name":"order-merge-32a18311-d505-4c52-b092-6a3d799ef761-ready-hub--loc_1795445480123_T1","alias":null,"items":[{"id":17789,"resource":{"active":false,"assetCategory":"REGULAR","category":{"id":1,"name":"Ресурс"},"id":7136,"imagePath":null,"name":"order-merge-32a18311-d505-4c52-b092-6a3d799ef761-r1-_1795445430502_T1","nonSeries":false,"notes":null,"properties":[],"resourceFaitaAlias":null,"unit":{"id":1,"name":"штуки","shortName":"шт","active":true},"updatedAt":"2026-11-23T14:51:57.987092Z"},"amount":0.00000,"bookedAmount":null,"weight":0,"alertLimit":null,"version":3}],"parent":{"id":7257,"name":"order-merge-32a18311-d505-4c52-b092-6a3d799ef761-ready-parent--loc_1795445479805_T1"},"kind":"LOCATION","features":["ORDER_HUB","RELOCATIONS","EQUIPMENT"],"milUnitType":null,"milUnitNumber":null,"relation":"INTERNAL","active":false,"identifierNumber":null,"accessMode":"FULL_ACCESS","nameForInvoices":null,"updatedAt":"2026-11-23T14:51:59.389036Z","updatedBy":"vector"}

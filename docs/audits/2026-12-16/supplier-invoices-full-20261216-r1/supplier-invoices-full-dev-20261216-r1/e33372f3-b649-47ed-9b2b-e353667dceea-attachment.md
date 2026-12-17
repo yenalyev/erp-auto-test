@@ -1,0 +1,5 @@
+# SUPPLIER_INVOICE_GET
+
+```
+{"id":204,"supplier":{"id":17266,"name":"invoice-import-control-loc_1797417344923_T3"},"number":"IP20013692443c-model-identify","documentDate":"2026-12-16","status":"DRAFT","comment":null,"services":[{"id":17267,"name":"IP20013692443c-service-loc_1797417349815_T3"}],"lines":[{"id":239,"position":0,"kind":"UNKNOWN","resourceId":null,"equipmentModelId":null,"itemName":"IP20013692443c original","unit":"шт.","accResourceId":"IP20013692443c original","amount":1.00000,"unitPrice":null,"nomenclatureCode":null,"documentUnit":null,"grade":null,"sum":null,"manualSum":null,"matched":0,"matches":[],"units":[]}],"files":[{"id":105,"name":"invoice.png","contentType":"image/png","createdAt":"2026-12-16T10:35:51.344512Z","createdBy":"vector"}],"declared":1.00000,"matched":0,"unit":"шт.","awaitingGoods":false,"closedAt":null,"closedBy":null,"cancelledAt":null,"cancelledBy":null,"createdAt":"2026-12-16T10:35:51.260497Z","createdBy":"vector","version":1,"operations":["EDIT","IDENTIFY","DELETE","ENTER","MATCH","CANCEL"],"closeBlockedBy":"FORBIDDEN","reopened":false,"sourceReceipt":null,"review":{"ready":false,"attention":[],"incompleteKits":[]}}
+```

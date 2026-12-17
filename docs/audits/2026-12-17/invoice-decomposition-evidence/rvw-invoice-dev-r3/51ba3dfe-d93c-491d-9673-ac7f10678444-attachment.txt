@@ -1,0 +1,16 @@
+HTTP/1.1 200 OK
+Cache-Control=no-cache, no-store, max-age=0, must-revalidate
+Content-Length=1369
+Content-Type=application/json
+Date=Thu, 17 Dec 2026 08:42:02 GMT
+Expires=0
+Pragma=no-cache
+Strict-Transport-Security=max-age=31536000 ; includeSubDomains
+Vary=Origin
+Vary=Access-Control-Request-Method
+Vary=Access-Control-Request-Headers
+X-Content-Type-Options=nosniff
+X-Frame-Options=DENY
+X-Xss-Protection=0
+
+{"content":[{"id":23558,"resource":{"accountingReconciliations":null,"active":true,"assetCategory":"REGULAR","category":{"id":1,"name":"Ресурс"},"id":18577,"imagePath":null,"ingredientOfTechMaps":[{"id":6183,"groupId":"bab08ade-aa80-470a-8c82-c3ef93db4a78","name":"RVW-INV-BOM-1797496875444"}],"name":"RVW-INV-RAW_1797496873930_T3","nonSeries":false,"notes":null,"properties":[{"name":"Постачальник","value":"rvw-invoice-supplier"}],"resourceFaitaAlias":null,"responsibleUnit":"NONE","unit":{"id":1,"name":"штуки","shortName":"шт","active":true},"updatedAt":"2026-12-17T08:41:13.939335Z"},"amount":10.00000,"bookedAmount":0,"weight":0,"alertLimit":null,"version":2},{"id":23559,"resource":{"accountingReconciliations":null,"active":true,"assetCategory":"REGULAR","category":{"id":1,"name":"Ресурс"},"id":18578,"imagePath":null,"name":"RVW-INV-PRODUCT_1797496874328_T3","nonSeries":false,"notes":null,"outputOfTechMaps":[{"id":6183,"groupId":"bab08ade-aa80-470a-8c82-c3ef93db4a78","name":"RVW-INV-BOM-1797496875444"}],"properties":[],"resourceFaitaAlias":null,"responsibleUnit":"NONE","unit":{"id":1,"name":"штуки","shortName":"шт","active":true},"updatedAt":"2026-12-17T08:41:14.318333Z"},"amount":4.00000,"bookedAmount":0,"weight":0,"alertLimit":null,"version":4}],"page":{"size":1000,"number":0,"totalElements":2,"totalPages":1}}

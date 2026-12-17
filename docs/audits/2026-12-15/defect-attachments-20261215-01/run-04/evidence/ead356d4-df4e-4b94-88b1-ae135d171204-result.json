@@ -1,0 +1,106 @@
+{
+  "uuid": "ead356d4-df4e-4b94-88b1-ae135d171204",
+  "historyId": "d2a1d6e4bcc46f140e1680e0c20f6280",
+  "fullName": "com.erp.tests.ui.DefectAttachmentsUiTest.migratedLegacyAttachmentIsVisibleAndDownloadable",
+  "labels": [
+    {
+      "name": "package",
+      "value": "com.erp.tests.ui.DefectAttachmentsUiTest"
+    },
+    {
+      "name": "testClass",
+      "value": "com.erp.tests.ui.DefectAttachmentsUiTest"
+    },
+    {
+      "name": "testMethod",
+      "value": "migratedLegacyAttachmentIsVisibleAndDownloadable"
+    },
+    {
+      "name": "parentSuite",
+      "value": "Surefire suite"
+    },
+    {
+      "name": "suite",
+      "value": "Surefire test"
+    },
+    {
+      "name": "subSuite",
+      "value": "com.erp.tests.ui.DefectAttachmentsUiTest"
+    },
+    {
+      "name": "host",
+      "value": "Laptop"
+    },
+    {
+      "name": "thread",
+      "value": "22648@Laptop.main(3)"
+    },
+    {
+      "name": "framework",
+      "value": "testng"
+    },
+    {
+      "name": "language",
+      "value": "java"
+    },
+    {
+      "name": "feature",
+      "value": "REQ-DEF-ATT: Multiple attachments UI"
+    },
+    {
+      "name": "epic",
+      "value": "Defects"
+    },
+    {
+      "name": "testCaseId",
+      "value": "TC-DEF-ATT-UI-13"
+    }
+  ],
+  "links": [
+    {
+      "name": "TestCase",
+      "url": "TC-DEF-ATT-UI-13",
+      "type": "tms"
+    }
+  ],
+  "name": "[TC-DEF-ATT-UI-13] migratedLegacyAttachmentIsVisibleAndDownloadable",
+  "status": "broken",
+  "statusDetails": {
+    "known": false,
+    "muted": false,
+    "flaky": false,
+    "message": "Read-only legacy attachment discovery failed",
+    "trace": "java.lang.IllegalStateException: Read-only legacy attachment discovery failed\r\n\tat com.erp.fixtures.DefectAttachmentFixture.discoverLegacyAttachment(DefectAttachmentFixture.java:168)\r\n\tat com.erp.tests.ui.DefectAttachmentsUiTest.migratedLegacyAttachmentIsVisibleAndDownloadable(DefectAttachmentsUiTest.java:223)\r\n\tat java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)\r\n\tat java.base/java.lang.reflect.Method.invoke(Method.java:565)\r\n\tat org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)\r\n\tat org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:686)\r\n\tat org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)\r\n\tat org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)\r\n\tat org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:992)\r\n\tat org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)\r\n\tat org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)\r\n\tat org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)\r\n\tat java.base/java.util.ArrayList.forEach(ArrayList.java:1604)\r\n\tat org.testng.TestRunner.privateRun(TestRunner.java:739)\r\n\tat org.testng.TestRunner.run(TestRunner.java:614)\r\n\tat org.testng.SuiteRunner.runTest(SuiteRunner.java:421)\r\n\tat org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)\r\n\tat org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)\r\n\tat org.testng.SuiteRunner.run(SuiteRunner.java:312)\r\n\tat org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)\r\n\tat org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)\r\n\tat org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)\r\n\tat org.testng.TestNG.runSuitesLocally(TestNG.java:1208)\r\n\tat org.testng.TestNG.runSuites(TestNG.java:1112)\r\n\tat org.testng.TestNG.run(TestNG.java:1079)\r\n\tat org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:155)\r\n\tat org.apache.maven.surefire.testng.TestNGDirectoryTestSuite.executeSingleClass(TestNGDirectoryTestSuite.java:102)\r\n\tat org.apache.maven.surefire.testng.TestNGDirectoryTestSuite.execute(TestNGDirectoryTestSuite.java:91)\r\n\tat org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:137)\r\n\tat org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)\r\n\tat org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)\r\n\tat org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)\r\n\tat org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)\r\nCaused by: org.postgresql.util.PSQLException: ERROR: column s.active does not exist\n  Hint: Perhaps you meant to reference the column \"s.is_active\".\n  Position: 320\r\n\tat org.postgresql.core.v3.QueryExecutorImpl.receiveErrorResponse(QueryExecutorImpl.java:2733)\r\n\tat org.postgresql.core.v3.QueryExecutorImpl.processResults(QueryExecutorImpl.java:2420)\r\n\tat org.postgresql.core.v3.QueryExecutorImpl.execute(QueryExecutorImpl.java:372)\r\n\tat org.postgresql.jdbc.PgStatement.executeInternal(PgStatement.java:517)\r\n\tat org.postgresql.jdbc.PgStatement.execute(PgStatement.java:434)\r\n\tat org.postgresql.jdbc.PgStatement.executeWithFlags(PgStatement.java:356)\r\n\tat org.postgresql.jdbc.PgStatement.executeCachedSql(PgStatement.java:341)\r\n\tat org.postgresql.jdbc.PgStatement.executeWithFlags(PgStatement.java:317)\r\n\tat org.postgresql.jdbc.PgStatement.executeQuery(PgStatement.java:266)\r\n\tat com.erp.fixtures.DefectAttachmentFixture.discoverLegacyAttachment(DefectAttachmentFixture.java:142)\r\n\t... 32 more\r\n"
+  },
+  "stage": "finished",
+  "description": "AC-08: discover an actual pre-V252 row through read-only DB; compare old and migrated JSON, then verify real journal visibility/download. Never create a substitute or modify the historical record.",
+  "steps": [
+    {
+      "name": "Read-only: знайти незмінений після V252 запис зі старим attachment і перевірити перенесення JSON",
+      "status": "broken",
+      "statusDetails": {
+        "known": false,
+        "muted": false,
+        "flaky": false,
+        "message": "Read-only legacy attachment discovery failed",
+        "trace": "java.lang.IllegalStateException: Read-only legacy attachment discovery failed\r\n\tat com.erp.fixtures.DefectAttachmentFixture.discoverLegacyAttachment(DefectAttachmentFixture.java:168)\r\n\tat com.erp.tests.ui.DefectAttachmentsUiTest.migratedLegacyAttachmentIsVisibleAndDownloadable(DefectAttachmentsUiTest.java:223)\r\n\tat java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)\r\n\tat java.base/java.lang.reflect.Method.invoke(Method.java:565)\r\n\tat org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)\r\n\tat org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:686)\r\n\tat org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)\r\n\tat org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)\r\n\tat org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:992)\r\n\tat org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)\r\n\tat org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)\r\n\tat org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)\r\n\tat java.base/java.util.ArrayList.forEach(ArrayList.java:1604)\r\n\tat org.testng.TestRunner.privateRun(TestRunner.java:739)\r\n\tat org.testng.TestRunner.run(TestRunner.java:614)\r\n\tat org.testng.SuiteRunner.runTest(SuiteRunner.java:421)\r\n\tat org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)\r\n\tat org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)\r\n\tat org.testng.SuiteRunner.run(SuiteRunner.java:312)\r\n\tat org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)\r\n\tat org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)\r\n\tat org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)\r\n\tat org.testng.TestNG.runSuitesLocally(TestNG.java:1208)\r\n\tat org.testng.TestNG.runSuites(TestNG.java:1112)\r\n\tat org.testng.TestNG.run(TestNG.java:1079)\r\n\tat org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:155)\r\n\tat org.apache.maven.surefire.testng.TestNGDirectoryTestSuite.executeSingleClass(TestNGDirectoryTestSuite.java:102)\r\n\tat org.apache.maven.surefire.testng.TestNGDirectoryTestSuite.execute(TestNGDirectoryTestSuite.java:91)\r\n\tat org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:137)\r\n\tat org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)\r\n\tat org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)\r\n\tat org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)\r\n\tat org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)\r\nCaused by: org.postgresql.util.PSQLException: ERROR: column s.active does not exist\n  Hint: Perhaps you meant to reference the column \"s.is_active\".\n  Position: 320\r\n\tat org.postgresql.core.v3.QueryExecutorImpl.receiveErrorResponse(QueryExecutorImpl.java:2733)\r\n\tat org.postgresql.core.v3.QueryExecutorImpl.processResults(QueryExecutorImpl.java:2420)\r\n\tat org.postgresql.core.v3.QueryExecutorImpl.execute(QueryExecutorImpl.java:372)\r\n\tat org.postgresql.jdbc.PgStatement.executeInternal(PgStatement.java:517)\r\n\tat org.postgresql.jdbc.PgStatement.execute(PgStatement.java:434)\r\n\tat org.postgresql.jdbc.PgStatement.executeWithFlags(PgStatement.java:356)\r\n\tat org.postgresql.jdbc.PgStatement.executeCachedSql(PgStatement.java:341)\r\n\tat org.postgresql.jdbc.PgStatement.executeWithFlags(PgStatement.java:317)\r\n\tat org.postgresql.jdbc.PgStatement.executeQuery(PgStatement.java:266)\r\n\tat com.erp.fixtures.DefectAttachmentFixture.discoverLegacyAttachment(DefectAttachmentFixture.java:142)\r\n\t... 32 more\r\n"
+      },
+      "stage": "finished",
+      "steps": [],
+      "attachments": [],
+      "parameters": [],
+      "start": 1797337747894,
+      "stop": 1797337749064
+    }
+  ],
+  "attachments": [
+    {
+      "name": "TC-DEF-ATT-UI-13 - failure",
+      "source": "68201c7e-ab2b-452f-83fd-f0c15b3424d0-attachment.png",
+      "type": "image/png"
+    }
+  ],
+  "parameters": [],
+  "start": 1797337747888,
+  "stop": 1797337749175
+}

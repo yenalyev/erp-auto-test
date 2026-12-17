@@ -1,0 +1,5 @@
+# Create invoice
+
+```
+{"id":119,"supplier":{"id":16308,"name":"invoice-import-control-loc_1797262495609_T1"},"number":"IPc4175f8dd912-card-control","documentDate":"2026-12-14","status":"DRAFT","comment":null,"services":[{"id":16309,"name":"IPc4175f8dd912-service-loc_1797262500141_T1"}],"lines":[{"id":138,"position":0,"kind":"RESOURCE","resourceId":18023,"equipmentModelId":null,"itemName":"IPc4175f8dd912 Sibling","unit":"шт","accResourceId":null,"amount":1.0,"unitPrice":null,"nomenclatureCode":null,"documentUnit":null,"grade":null,"sum":null,"manualSum":null,"matched":0,"matches":[],"units":[]}],"files":[{"id":54,"name":"invoice.png","contentType":"image/png","createdAt":"2026-12-14T15:35:00.974674964Z","createdBy":"vector"}],"declared":1.0,"matched":0,"unit":"шт","awaitingGoods":false,"closedAt":null,"closedBy":null,"cancelledAt":null,"cancelledBy":null,"createdAt":"2026-12-14T15:35:00.960961197Z","createdBy":"vector","version":1,"operations":["EDIT","IDENTIFY","DELETE","ENTER","MATCH","CANCEL"],"closeBlockedBy":"FORBIDDEN","reopened":false,"sourceReceipt":null,"review":{"ready":false,"attention":[],"incompleteKits":[]}}
+```

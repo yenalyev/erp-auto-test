@@ -1,0 +1,55 @@
+{
+  "runId": "plan-analytics-usage-split-ui-20261027-04",
+  "erpFrontend": "https://dev.cukerochka.sbs",
+  "erpBackend": "https://dev.cukerochka.sbs/server",
+  "counts": {
+    "PASS": 2,
+    "FAIL": 0,
+    "SKIPPED": 0
+  },
+  "configurationFailures": [],
+  "invocations": [
+    {
+      "className": "com.erp.tests.ui.PlanAnalyticsUsageSplitUiTest",
+      "method": "controlledUsageValuesRenderWithoutMixing",
+      "testIds": [
+        "TC-PLAN-ANL-SPLIT-UI-002"
+      ],
+      "status": "PASS",
+      "durationMs": 14817,
+      "executedAt": "2026-10-27T13:54:23",
+      "errorMessage": null
+    },
+    {
+      "className": "com.erp.tests.ui.PlanAnalyticsUsageSplitUiTest",
+      "method": "livePageShowsSplitAndRefreshesAfterUserActions",
+      "testIds": [
+        "TC-PLAN-ANL-SPLIT-UI-001"
+      ],
+      "status": "PASS",
+      "durationMs": 37679,
+      "executedAt": "2026-10-27T13:54:39",
+      "errorMessage": null
+    }
+  ],
+  "records": [
+    {
+      "testCaseId": "TC-PLAN-ANL-SPLIT-UI-001",
+      "status": "PASS",
+      "durationMs": 37679,
+      "executedAt": "2026-10-27T13:54:39",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-PLAN-ANL-SPLIT-UI-002",
+      "status": "PASS",
+      "durationMs": 14817,
+      "executedAt": "2026-10-27T13:54:23",
+      "errorMessage": null
+    }
+  ],
+  "cleanup": "Read-only ERP: no created entities; suite artifact sweep disabled.",
+  "limitations": [
+    "Primary FAITA event classification has no independent source oracle."
+  ]
+}

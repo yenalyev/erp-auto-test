@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testng-results ignored="0" total="5" passed="5" failed="0" skipped="0">
+  <reporter-output>
+  </reporter-output>
+  <suite started-at="2026-10-27T14:14:59 EET" name="Operation history non-series comment" finished-at="2026-10-27T14:18:02 EET" duration-ms="183789">
+    <groups>
+    </groups>
+    <test started-at="2026-10-27T14:14:59 EET" name="Non-series history comment API and UI" finished-at="2026-10-27T14:18:02 EET" duration-ms="183789">
+      <class name="com.erp.tests.ui.NonSeriesHistoryCommentUiTest">
+        <test-method is-config="true" signature="baseTestClassSetup()[pri:0, instance:com.erp.tests.ui.NonSeriesHistoryCommentUiTest@1ad9b8d3]" started-at="2026-10-27T14:17:07 EET" name="baseTestClassSetup" finished-at="2026-10-27T14:17:08 EET" duration-ms="14" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- baseTestClassSetup -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.NonSeriesHistoryCommentUiTest@1ad9b8d3]" started-at="2026-10-27T14:17:08 EET" name="testSetup" finished-at="2026-10-27T14:17:08 EET" duration-ms="263" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="descriptionSurvivesReloadAndUsedCardFilter()[pri:0, instance:com.erp.tests.ui.NonSeriesHistoryCommentUiTest@1ad9b8d3]" started-at="2026-10-27T14:17:08 EET" name="descriptionSurvivesReloadAndUsedCardFilter" finished-at="2026-10-27T14:17:24 EET" duration-ms="15852" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- descriptionSurvivesReloadAndUsedCardFilter -->
+        <test-method is-config="true" signature="cleanupCommentData()[pri:0, instance:com.erp.tests.ui.NonSeriesHistoryCommentUiTest@1ad9b8d3]" started-at="2026-10-27T14:17:24 EET" name="cleanupCommentData" finished-at="2026-10-27T14:17:36 EET" duration-ms="12603" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupCommentData -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.NonSeriesHistoryCommentUiTest@1ad9b8d3]" started-at="2026-10-27T14:17:36 EET" name="uiTestTeardown" finished-at="2026-10-27T14:17:36 EET" duration-ms="13" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.NonSeriesHistoryCommentUiTest@1ad9b8d3]" started-at="2026-10-27T14:17:36 EET" name="testTeardown" finished-at="2026-10-27T14:17:36 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.NonSeriesHistoryCommentUiTest@1ad9b8d3]" started-at="2026-10-27T14:17:36 EET" name="testSetup" finished-at="2026-10-27T14:17:37 EET" duration-ms="294" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="emptyAndEditedDoneDescriptionAreRenderedAsText()[pri:0, instance:com.erp.tests.ui.NonSeriesHistoryCommentUiTest@1ad9b8d3]" started-at="2026-10-27T14:17:37 EET" name="emptyAndEditedDoneDescriptionAreRenderedAsText" finished-at="2026-10-27T14:17:51 EET" duration-ms="14058" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- emptyAndEditedDoneDescriptionAreRenderedAsText -->
+        <test-method is-config="true" signature="cleanupCommentData()[pri:0, instance:com.erp.tests.ui.NonSeriesHistoryCommentUiTest@1ad9b8d3]" started-at="2026-10-27T14:17:51 EET" name="cleanupCommentData" finished-at="2026-10-27T14:18:02 EET" duration-ms="11261" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupCommentData -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.NonSeriesHistoryCommentUiTest@1ad9b8d3]" started-at="2026-10-27T14:18:02 EET" name="uiTestTeardown" finished-at="2026-10-27T14:18:02 EET" duration-ms="12" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.NonSeriesHistoryCommentUiTest@1ad9b8d3]" started-at="2026-10-27T14:18:02 EET" name="testTeardown" finished-at="2026-10-27T14:18:02 EET" duration-ms="3" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="classTeardown()[pri:0, instance:com.erp.tests.ui.NonSeriesHistoryCommentUiTest@1ad9b8d3]" started-at="2026-10-27T14:18:02 EET" name="classTeardown" finished-at="2026-10-27T14:18:02 EET" duration-ms="69" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- classTeardown -->
+      </class> <!-- com.erp.tests.ui.NonSeriesHistoryCommentUiTest -->
+      <class name="com.erp.tests.functional.non_series_production.NonSeriesHistoryCommentApiTest">
+        <test-method is-config="true" signature="globalSetup()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesHistoryCommentApiTest@19b02dfd]" started-at="2026-10-27T14:14:35 EET" name="globalSetup" finished-at="2026-10-27T14:14:59 EET" duration-ms="23504" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- globalSetup -->
+        <test-method is-config="true" signature="baseTestClassSetup()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesHistoryCommentApiTest@19b02dfd]" started-at="2026-10-27T14:14:59 EET" name="baseTestClassSetup" finished-at="2026-10-27T14:14:59 EET" duration-ms="32" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- baseTestClassSetup -->
+        <test-method is-config="true" signature="setupFunctionalContext()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesHistoryCommentApiTest@19b02dfd]" started-at="2026-10-27T14:14:59 EET" name="setupFunctionalContext" finished-at="2026-10-27T14:14:59 EET" duration-ms="3" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- setupFunctionalContext -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesHistoryCommentApiTest@19b02dfd]" started-at="2026-10-27T14:14:59 EET" name="testSetup" finished-at="2026-10-27T14:14:59 EET" duration-ms="3" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="doneDescriptionAppearsOnEveryUsedResource()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesHistoryCommentApiTest@19b02dfd]" started-at="2026-10-27T14:14:59 EET" name="doneDescriptionAppearsOnEveryUsedResource" finished-at="2026-10-27T14:15:48 EET" duration-ms="49130" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- doneDescriptionAppearsOnEveryUsedResource -->
+        <test-method is-config="true" signature="cleanupCommentData()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesHistoryCommentApiTest@19b02dfd]" started-at="2026-10-27T14:15:49 EET" name="cleanupCommentData" finished-at="2026-10-27T14:16:07 EET" duration-ms="18283" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupCommentData -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesHistoryCommentApiTest@19b02dfd]" started-at="2026-10-27T14:16:07 EET" name="testTeardown" finished-at="2026-10-27T14:16:07 EET" duration-ms="5" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesHistoryCommentApiTest@19b02dfd]" started-at="2026-10-27T14:16:07 EET" name="testSetup" finished-at="2026-10-27T14:16:07 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="editingAndClearingDescriptionPreservesUsageAndSibling()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesHistoryCommentApiTest@19b02dfd]" started-at="2026-10-27T14:16:07 EET" name="editingAndClearingDescriptionPreservesUsageAndSibling" finished-at="2026-10-27T14:16:21 EET" duration-ms="14572" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- editingAndClearingDescriptionPreservesUsageAndSibling -->
+        <test-method is-config="true" signature="cleanupCommentData()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesHistoryCommentApiTest@19b02dfd]" started-at="2026-10-27T14:16:21 EET" name="cleanupCommentData" finished-at="2026-10-27T14:16:39 EET" duration-ms="17107" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupCommentData -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesHistoryCommentApiTest@19b02dfd]" started-at="2026-10-27T14:16:39 EET" name="testTeardown" finished-at="2026-10-27T14:16:39 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesHistoryCommentApiTest@19b02dfd]" started-at="2026-10-27T14:16:39 EET" name="testSetup" finished-at="2026-10-27T14:16:39 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="inProgressDescriptionAppearsOnEveryUsedResource()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesHistoryCommentApiTest@19b02dfd]" started-at="2026-10-27T14:16:39 EET" name="inProgressDescriptionAppearsOnEveryUsedResource" finished-at="2026-10-27T14:16:52 EET" duration-ms="13209" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- inProgressDescriptionAppearsOnEveryUsedResource -->
+        <test-method is-config="true" signature="cleanupCommentData()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesHistoryCommentApiTest@19b02dfd]" started-at="2026-10-27T14:16:52 EET" name="cleanupCommentData" finished-at="2026-10-27T14:17:07 EET" duration-ms="15657" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupCommentData -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesHistoryCommentApiTest@19b02dfd]" started-at="2026-10-27T14:17:07 EET" name="testTeardown" finished-at="2026-10-27T14:17:07 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="classTeardown()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesHistoryCommentApiTest@19b02dfd]" started-at="2026-10-27T14:17:07 EET" name="classTeardown" finished-at="2026-10-27T14:17:07 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- classTeardown -->
+        <test-method is-config="true" signature="globalTeardown()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesHistoryCommentApiTest@19b02dfd]" started-at="2026-10-27T14:18:03 EET" name="globalTeardown" finished-at="2026-10-27T14:18:03 EET" duration-ms="458" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- globalTeardown -->
+      </class> <!-- com.erp.tests.functional.non_series_production.NonSeriesHistoryCommentApiTest -->
+    </test> <!-- Non-series history comment API and UI -->
+  </suite> <!-- Operation history non-series comment -->
+</testng-results>

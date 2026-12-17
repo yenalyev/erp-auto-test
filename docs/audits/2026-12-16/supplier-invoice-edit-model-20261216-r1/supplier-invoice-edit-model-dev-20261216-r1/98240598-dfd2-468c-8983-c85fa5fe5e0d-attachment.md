@@ -1,0 +1,5 @@
+# SUPPLIER_INVOICE_GET
+
+```
+{"id":168,"supplier":{"id":17123,"name":"invoice-import-control-loc_1797415842335_T3"},"number":"IPda40a2eb6023-archive-control","documentDate":"2026-12-16","status":"DRAFT","comment":null,"services":[{"id":17124,"name":"IPda40a2eb6023-service-loc_1797415847315_T3"}],"lines":[{"id":198,"position":0,"kind":"EQUIPMENT","resourceId":null,"equipmentModelId":2013,"itemName":"IPda40a2eb6023 archived model","unit":"шт.","accResourceId":null,"amount":1.00000,"unitPrice":null,"nomenclatureCode":null,"documentUnit":null,"grade":null,"sum":null,"manualSum":null,"matched":0,"matches":[],"units":[]}],"files":[{"id":83,"name":"invoice.png","contentType":"image/png","createdAt":"2026-12-16T10:10:48.123889Z","createdBy":"vector"}],"declared":1.00000,"matched":0,"unit":"шт.","awaitingGoods":false,"closedAt":null,"closedBy":null,"cancelledAt":null,"cancelledBy":null,"createdAt":"2026-12-16T10:10:47.729742Z","createdBy":"vector","version":1,"operations":["EDIT","IDENTIFY","DELETE","ENTER","MATCH","CANCEL"],"closeBlockedBy":"FORBIDDEN","reopened":false,"sourceReceipt":null,"review":{"ready":false,"attention":[],"incompleteKits":[]}}
+```

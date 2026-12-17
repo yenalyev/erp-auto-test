@@ -1,0 +1,101 @@
+{
+  "remoteRunId": "nsp-transfer-dev-verified-20261028",
+  "runName": "nsp-transfer-dev-verified-20261028",
+  "buildName": "CPMA-1066",
+  "environment": "dev",
+  "suite": "non-series-transfer",
+  "featureId": 32,
+  "results": [
+    {
+      "testCaseId": "TC-NSP-MOVE-API-006",
+      "status": "PASS",
+      "durationMs": 20811,
+      "executedAt": null,
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-NSP-MOVE-API-005",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "executedAt": null,
+      "errorMessage": "[Operation cleanup must complete before removing stock rows] \nExpecting empty but was: [\"java.lang.RuntimeException: Delete relocation failed: 400 {\"errors\":[{\"field\":\"state\",\"messages\":[\"Це переміщення вже не можна редагувати чи видалити\"]},{\"field\":\"items[0].amount\",\"messages\":[\"Недостатньо залишку ресурсу 'nsp-transfer-a00f2194-341c-4ad8-9914-33fdabbf0c60-product' у отримувача для скасування переміщення\"]}]}\",\n    \"java.lang.RuntimeException: Delete relocation failed: 400 {\"errors\":[{\"field\":\"state\",\"messages\":[\"Це переміщення вже не можна редагувати чи видалити\"]},{\"field\":\"items[0].amount\",\"messages\":[\"Недостатньо залишку ресурсу 'nsp-transfer-a00f2194-341c-4ad8-9914-33fdabbf0c60-product' у отримувача для скасування переміщення\"]}]}\"]"
+    },
+    {
+      "testCaseId": "TC-NSP-MOVE-API-010",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "executedAt": null,
+      "errorMessage": "[Operation cleanup must complete before removing stock rows] \nExpecting empty but was: [\"java.lang.RuntimeException: Delete relocation failed: 400 {\"errors\":[{\"field\":\"state\",\"messages\":[\"Це переміщення вже не можна редагувати чи видалити\"]},{\"field\":\"items[0].amount\",\"messages\":[\"Недостатньо залишку ресурсу 'nsp-transfer-a00f2194-341c-4ad8-9914-33fdabbf0c60-product' у отримувача для скасування переміщення\"]}]}\",\n    \"java.lang.RuntimeException: Delete relocation failed: 400 {\"errors\":[{\"field\":\"state\",\"messages\":[\"Це переміщення вже не можна редагувати чи видалити\"]},{\"field\":\"items[0].amount\",\"messages\":[\"Недостатньо залишку ресурсу 'nsp-transfer-a00f2194-341c-4ad8-9914-33fdabbf0c60-product' у отримувача для скасування переміщення\"]}]}\"]"
+    },
+    {
+      "testCaseId": "TC-NSP-MOVE-API-011",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "executedAt": null,
+      "errorMessage": "[Operation cleanup must complete before removing stock rows] \nExpecting empty but was: [\"java.lang.RuntimeException: Delete relocation failed: 400 {\"errors\":[{\"field\":\"state\",\"messages\":[\"Це переміщення вже не можна редагувати чи видалити\"]},{\"field\":\"items[0].amount\",\"messages\":[\"Недостатньо залишку ресурсу 'nsp-transfer-a00f2194-341c-4ad8-9914-33fdabbf0c60-product' у отримувача для скасування переміщення\"]}]}\",\n    \"java.lang.RuntimeException: Delete relocation failed: 400 {\"errors\":[{\"field\":\"state\",\"messages\":[\"Це переміщення вже не можна редагувати чи видалити\"]},{\"field\":\"items[0].amount\",\"messages\":[\"Недостатньо залишку ресурсу 'nsp-transfer-a00f2194-341c-4ad8-9914-33fdabbf0c60-product' у отримувача для скасування переміщення\"]}]}\"]"
+    },
+    {
+      "testCaseId": "TC-NSP-MOVE-API-001",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "executedAt": null,
+      "errorMessage": "[Operation cleanup must complete before removing stock rows] \nExpecting empty but was: [\"java.lang.RuntimeException: Delete relocation failed: 400 {\"errors\":[{\"field\":\"state\",\"messages\":[\"Це переміщення вже не можна редагувати чи видалити\"]},{\"field\":\"items[0].amount\",\"messages\":[\"Недостатньо залишку ресурсу 'nsp-transfer-a00f2194-341c-4ad8-9914-33fdabbf0c60-product' у отримувача для скасування переміщення\"]}]}\",\n    \"java.lang.RuntimeException: Delete relocation failed: 400 {\"errors\":[{\"field\":\"state\",\"messages\":[\"Це переміщення вже не можна редагувати чи видалити\"]},{\"field\":\"items[0].amount\",\"messages\":[\"Недостатньо залишку ресурсу 'nsp-transfer-a00f2194-341c-4ad8-9914-33fdabbf0c60-product' у отримувача для скасування переміщення\"]}]}\"]"
+    },
+    {
+      "testCaseId": "TC-NSP-MOVE-API-003",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "executedAt": null,
+      "errorMessage": "[Operation cleanup must complete before removing stock rows] \nExpecting empty but was: [\"java.lang.RuntimeException: Delete relocation failed: 400 {\"errors\":[{\"field\":\"state\",\"messages\":[\"Це переміщення вже не можна редагувати чи видалити\"]},{\"field\":\"items[0].amount\",\"messages\":[\"Недостатньо залишку ресурсу 'nsp-transfer-a00f2194-341c-4ad8-9914-33fdabbf0c60-product' у отримувача для скасування переміщення\"]}]}\",\n    \"java.lang.RuntimeException: Delete relocation failed: 400 {\"errors\":[{\"field\":\"state\",\"messages\":[\"Це переміщення вже не можна редагувати чи видалити\"]},{\"field\":\"items[0].amount\",\"messages\":[\"Недостатньо залишку ресурсу 'nsp-transfer-a00f2194-341c-4ad8-9914-33fdabbf0c60-product' у отримувача для скасування переміщення\"]}]}\"]"
+    },
+    {
+      "testCaseId": "TC-NSP-MOVE-API-009",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "executedAt": null,
+      "errorMessage": "[Operation cleanup must complete before removing stock rows] \nExpecting empty but was: [\"java.lang.RuntimeException: Delete relocation failed: 400 {\"errors\":[{\"field\":\"state\",\"messages\":[\"Це переміщення вже не можна редагувати чи видалити\"]},{\"field\":\"items[0].amount\",\"messages\":[\"Недостатньо залишку ресурсу 'nsp-transfer-a00f2194-341c-4ad8-9914-33fdabbf0c60-product' у отримувача для скасування переміщення\"]}]}\",\n    \"java.lang.RuntimeException: Delete relocation failed: 400 {\"errors\":[{\"field\":\"state\",\"messages\":[\"Це переміщення вже не можна редагувати чи видалити\"]},{\"field\":\"items[0].amount\",\"messages\":[\"Недостатньо залишку ресурсу 'nsp-transfer-a00f2194-341c-4ad8-9914-33fdabbf0c60-product' у отримувача для скасування переміщення\"]}]}\"]"
+    },
+    {
+      "testCaseId": "TC-NSP-MOVE-API-002",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "executedAt": null,
+      "errorMessage": "[Operation cleanup must complete before removing stock rows] \nExpecting empty but was: [\"java.lang.RuntimeException: Delete relocation failed: 400 {\"errors\":[{\"field\":\"state\",\"messages\":[\"Це переміщення вже не можна редагувати чи видалити\"]},{\"field\":\"items[0].amount\",\"messages\":[\"Недостатньо залишку ресурсу 'nsp-transfer-a00f2194-341c-4ad8-9914-33fdabbf0c60-product' у отримувача для скасування переміщення\"]}]}\",\n    \"java.lang.RuntimeException: Delete relocation failed: 400 {\"errors\":[{\"field\":\"state\",\"messages\":[\"Це переміщення вже не можна редагувати чи видалити\"]},{\"field\":\"items[0].amount\",\"messages\":[\"Недостатньо залишку ресурсу 'nsp-transfer-a00f2194-341c-4ad8-9914-33fdabbf0c60-product' у отримувача для скасування переміщення\"]}]}\"]"
+    },
+    {
+      "testCaseId": "TC-NSP-MOVE-API-004",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "executedAt": null,
+      "errorMessage": "[Operation cleanup must complete before removing stock rows] \nExpecting empty but was: [\"java.lang.RuntimeException: Delete relocation failed: 400 {\"errors\":[{\"field\":\"state\",\"messages\":[\"Це переміщення вже не можна редагувати чи видалити\"]},{\"field\":\"items[0].amount\",\"messages\":[\"Недостатньо залишку ресурсу 'nsp-transfer-a00f2194-341c-4ad8-9914-33fdabbf0c60-product' у отримувача для скасування переміщення\"]}]}\",\n    \"java.lang.RuntimeException: Delete relocation failed: 400 {\"errors\":[{\"field\":\"state\",\"messages\":[\"Це переміщення вже не можна редагувати чи видалити\"]},{\"field\":\"items[0].amount\",\"messages\":[\"Недостатньо залишку ресурсу 'nsp-transfer-a00f2194-341c-4ad8-9914-33fdabbf0c60-product' у отримувача для скасування переміщення\"]}]}\"]"
+    },
+    {
+      "testCaseId": "TC-NSP-MOVE-API-007",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "executedAt": null,
+      "errorMessage": "[Operation cleanup must complete before removing stock rows] \nExpecting empty but was: [\"java.lang.RuntimeException: Delete relocation failed: 400 {\"errors\":[{\"field\":\"state\",\"messages\":[\"Це переміщення вже не можна редагувати чи видалити\"]},{\"field\":\"items[0].amount\",\"messages\":[\"Недостатньо залишку ресурсу 'nsp-transfer-a00f2194-341c-4ad8-9914-33fdabbf0c60-product' у отримувача для скасування переміщення\"]}]}\",\n    \"java.lang.RuntimeException: Delete relocation failed: 400 {\"errors\":[{\"field\":\"state\",\"messages\":[\"Це переміщення вже не можна редагувати чи видалити\"]},{\"field\":\"items[0].amount\",\"messages\":[\"Недостатньо залишку ресурсу 'nsp-transfer-a00f2194-341c-4ad8-9914-33fdabbf0c60-product' у отримувача для скасування переміщення\"]}]}\"]"
+    },
+    {
+      "testCaseId": "TC-NSP-MOVE-API-008",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "executedAt": null,
+      "errorMessage": "[Operation cleanup must complete before removing stock rows] \nExpecting empty but was: [\"java.lang.RuntimeException: Delete relocation failed: 400 {\"errors\":[{\"field\":\"state\",\"messages\":[\"Це переміщення вже не можна редагувати чи видалити\"]},{\"field\":\"items[0].amount\",\"messages\":[\"Недостатньо залишку ресурсу 'nsp-transfer-a00f2194-341c-4ad8-9914-33fdabbf0c60-product' у отримувача для скасування переміщення\"]}]}\",\n    \"java.lang.RuntimeException: Delete relocation failed: 400 {\"errors\":[{\"field\":\"state\",\"messages\":[\"Це переміщення вже не можна редагувати чи видалити\"]},{\"field\":\"items[0].amount\",\"messages\":[\"Недостатньо залишку ресурсу 'nsp-transfer-a00f2194-341c-4ad8-9914-33fdabbf0c60-product' у отримувача для скасування переміщення\"]}]}\"]"
+    },
+    {
+      "testCaseId": "TC-NSP-MOVE-UI-001",
+      "status": "FAIL",
+      "durationMs": 13743,
+      "executedAt": null,
+      "errorMessage": "expected: NonSeriesProductionResponse(id=1123, start=2026-10-28, end=2026-10-28, workerQty=1, product=nsp-transfer-734d39b8-54d8-4ee3-b5a4-0e890df5d581-product, productResource=SimpleEntityResponse(id=6425, name=nsp-transfer-734d39b8-54d8-4ee3-b5a4-0e890df5d581-product, notes=null), productUnit=MeasurementUnitResponse(id=1, name=штуки, shortName=шт), productBatchUuid=75d81068-10ea-4e2c-bc7a-6521ae76259f, productBatchName=28.10.2026-6425-2, amount=2, description=, status=null, storage=SimpleEntityResponse(id=5891, name=nsp-transfer-734d39b8-54d8-4ee3-b5a4-0e890df5d581-a--loc_1793199594076_T1, notes=null), resourceUsageList=[])\n but was: NonSeriesProductionResponse(id=1123, start=2026-10-28, end=2026-10-28, workerQty=1, product=nsp-transfer-734d39b8-54d8-4ee3-b5a4-0e890df5d581-product, productResource=SimpleEntityResponse(id=6425, name=nsp-transfer-734d39b8-54d8-4ee3-b5a4-0e890df5d581-product, notes=null), productUnit=MeasurementUnitResponse(id=1, name=штуки, shortName=шт), productBatchUuid=75d81068-10ea-4e2c-bc7a-6521ae76259f, productBatchName=28.10.2026-6425-2, amount=2.00000, description=, status=null, storage=SimpleEntityResponse(id=5891, name=nsp-transfer-734d39b8-54d8-4ee3-b5a4-0e890df5d581-a--loc_1793199594076_T1, notes=null), resourceUsageList=[])"
+    },
+    {
+      "testCaseId": "TC-NSP-MOVE-UI-002",
+      "status": "FAIL",
+      "durationMs": 41067,
+      "executedAt": null,
+      "errorMessage": "Timeout 30000ms exceeded"
+    }
+  ]
+}

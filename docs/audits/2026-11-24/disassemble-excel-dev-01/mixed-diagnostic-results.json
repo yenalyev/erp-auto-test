@@ -1,0 +1,54 @@
+{
+  "testngTotals": {
+    "ignored": "0",
+    "total": "1",
+    "passed": "0",
+    "failed": "1",
+    "skipped": "0"
+  },
+  "counts": {
+    "FAIL": 1
+  },
+  "results": [
+    {
+      "testCaseId": "TC-DIS-XLSX-API-002",
+      "method": "com.erp.tests.functional.disassemble.DisassembleExcelExportApiTest.foreignAndMixedLocationExportsAreForbidden",
+      "status": "FAIL",
+      "durationMs": 6160,
+      "executedAt": "2026-11-24T11:15:26",
+      "errorMessage": "[Exact disassembly data; no extra, duplicated or foreign-location records] \r\nExpecting actual:\r\n  [[\"24.11.2026\",\r\n    \"dis-xlsx-main--loc_1795511702551_T3\",\r\n    \"dis-xlsx-a866afaa-input-_1795511703393_T3\",\r\n    \"Ресурс\",\r\n    2.5,\r\n    \"Розбір для Excel — dis-xlsx-a866afaa\nДруга лінія, 2.5 од.\"],\r\n    [\"24.11.2026\",\r\n    \"dis-xlsx-main--loc_1795511702551_T3\",\r\n    \"dis-xlsx-a866afaa-input-_1795511703393_T3\",\r\n    \"Ресурс\",\r\n    4.0,\r\n    \"\"],\r\n    [\"24.11.2026\",\r\n    \"dis-xlsx-other--loc_1795511702972_T3\",\r\n    \"dis-xlsx-a866afaa-input-_1795511703393_T3\",\r\n    \"Ресурс\",\r\n    7.0,\r\n    \"\"]]\r\nto contain exactly in any order:\r\n  [[\"24.11.2026\",\r\n    \"dis-xlsx-main--loc_1795511702551_T3\",\r\n    \"dis-xlsx-a866afaa-input-_1795511703393_T3\",\r\n    \"Ресурс\",\r\n    2.5,\r\n    \"Розбір для Excel — dis-xlsx-a866afaa\nДруга лінія, 2.5 од.\"],\r\n    [\"24.11.2026\",\r\n    \"dis-xlsx-main--loc_1795511702551_T3\",\r\n    \"dis-xlsx-a866afaa-input-_1795511703393_T3\",\r\n    \"Ресурс\",\r\n    4.0,\r\n    \"\"]]\r\nbut the following elements were unexpected:\r\n  [[\"24.11.2026\",\r\n    \"dis-xlsx-other--loc_1795511702972_T3\",\r\n    \"dis-xlsx-a866afaa-input-_1795511703393_T3\",\r\n    \"Ресурс\",\r\n    7.0,\r\n    \"\"]]\r\n",
+      "evidence": "mixed-diagnostic/allure/8fd2989c-5703-4476-8132-2497e37c577a-result.json"
+    }
+  ],
+  "configurationFailures": [],
+  "cleanup": [
+    {
+      "container": "mixed-diagnostic/allure/ce45c130-38a3-4c50-b4e1-c2d27900ebcb-container.json",
+      "name": "globalTeardown",
+      "status": "passed",
+      "details": null,
+      "archivedLocations": []
+    },
+    {
+      "container": "mixed-diagnostic/allure/d3fda182-93d4-4075-9163-f5351517d21d-container.json",
+      "name": "cleanup",
+      "status": "passed",
+      "details": null,
+      "archivedLocations": [
+        "5ae11981-6a37-4e6d-850c-cfda835b2cc1-attachment.txt",
+        "bb351253-b528-4e62-8a15-e95b78bb8a8a-attachment.txt",
+        "7e0a9878-0524-4bd5-9155-f8c0dabad19a-attachment.txt",
+        "d5516ade-0cf3-4732-a5a7-3674b73f7f7d-attachment.txt"
+      ]
+    }
+  ],
+  "screenshots": [],
+  "workbooks": [
+    {
+      "test": "[TC-DIS-XLSX-API-002] foreignAndMixedLocationExportsAreForbidden",
+      "name": "Unexpected mixed-scope export.xlsx",
+      "path": "mixed-diagnostic/allure/53a18093-124c-40f9-9b78-46b59067380e-attachment.xlsx"
+    }
+  ],
+  "completeness": []
+}

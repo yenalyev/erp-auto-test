@@ -1,0 +1,16 @@
+HTTP/1.1 200 OK
+Cache-Control=no-cache, no-store, max-age=0, must-revalidate
+Content-Length=1441
+Content-Type=application/json
+Date=Thu, 29 Oct 2026 10:06:40 GMT
+Expires=0
+Pragma=no-cache
+Strict-Transport-Security=max-age=31536000 ; includeSubDomains
+Vary=Origin
+Vary=Access-Control-Request-Method
+Vary=Access-Control-Request-Headers
+X-Content-Type-Options=nosniff
+X-Frame-Options=DENY
+X-Xss-Protection=0
+
+{"id":27376,"version":0,"type":"RESOURCE","state":"AUTO_FINISHED","description":"erp-auto-test external receive","invoiceNumber":"INV-REL-57e804e8-5721-416e-8a10-836f725061e4","items":[{"resource":{"active":true,"assetCategory":"REGULAR","category":null,"id":6694,"imagePath":null,"name":null,"nonSeries":false,"notes":null,"properties":null,"resourceFaitaAlias":null,"unit":null,"updatedAt":null},"amount":3.0,"batches":[{"id":50673,"amount":3.0,"batchUuid":"d6a93dfb-6f35-4d63-a58a-463da01b1c1c","batchNumber":"rel-batch-364429b5-87ca-4b1e-bf1b-8c5f869ab532","isProduced":false,"paidAmount":null,"accResourceId":null}]}],"equipmentItems":[],"sender":{"id":2360,"name":" ПП \"Українська підшипникова компанія\"","kind":"LOCATION","features":["RELOCATIONS"],"parentId":null},"recipient":{"id":6549,"name":"hist-tabs-access-c--loc_1793268399187_T1","kind":"LOCATION","features":["RELOCATIONS","EQUIPMENT"],"parentId":null},"orderId":null,"parcelId":null,"relocationTaskId":null,"relocationTaskOrderId":null,"date":"2026-10-29","receivedAt":"2026-10-29T08:06:40.635884566Z","canGenerateInvoice":false,"hasExternalInvoicePhoto":false,"isPaidByCash":null,"paidAmount":null,"sendingPersonName":null,"sendingPersonRank":null,"receivingPersonName":null,"receivingPersonRank":null,"sendName":null,"receiveName":null,"files":[],"createdAt":"2026-10-29T10:06:40.636156717Z","updatedAt":"2026-10-29T10:06:40.636156717Z"}

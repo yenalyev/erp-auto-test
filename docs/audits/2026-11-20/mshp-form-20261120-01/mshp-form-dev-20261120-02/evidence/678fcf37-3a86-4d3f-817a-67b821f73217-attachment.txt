@@ -1,0 +1,16 @@
+HTTP/1.1 200 OK
+Cache-Control=no-cache, no-store, max-age=0, must-revalidate
+Content-Length=1182
+Content-Type=application/json
+Date=Fri, 20 Nov 2026 14:54:06 GMT
+Expires=0
+Pragma=no-cache
+Strict-Transport-Security=max-age=31536000 ; includeSubDomains
+Vary=Origin
+Vary=Access-Control-Request-Method
+Vary=Access-Control-Request-Headers
+X-Content-Type-Options=nosniff
+X-Frame-Options=DENY
+X-Xss-Protection=0
+
+{"content":[{"id":127,"storage":{"id":7075,"name":"mshp-d7376461-a-loc_1795186357079_T1"},"date":"2026-11-20","operationType":"WRITE_OFF","actors":null,"reason":"mshp-d7376461 зношення","comment":"mshp-d7376461 списання","assets":[{"resource":{"id":6956,"name":"mshp-d7376461-gloves_1795186363879_T1"},"unit":{"id":1,"name":"штуки","shortName":"шт","active":true},"batches":[{"id":"f7ace597-3707-45e1-baa7-927c10976217","name":"mshp-d7376461-batch-A","amount":1.0}],"amount":1.0}],"createdBy":"vector","createdAt":"2026-11-20T14:52:56.104018Z"},{"id":132,"storage":{"id":7075,"name":"mshp-d7376461-a-loc_1795186357079_T1"},"date":"2026-11-20","operationType":"WRITE_OFF","actors":null,"reason":"mshp-d7376461 зношення 0","comment":"mshp-d7376461 race 0","assets":[{"resource":{"id":6957,"name":"mshp-d7376461-cloth_1795186365565_T1"},"unit":{"id":1,"name":"штуки","shortName":"шт","active":true},"batches":[{"id":"eec9e4ea-dd40-4624-ac59-51a9d0946cb6","name":"mshp-d7376461-batch-C","amount":10.0}],"amount":10.0}],"createdBy":"vector","createdAt":"2026-11-20T14:54:05.044599Z"}],"page":{"size":100,"number":0,"totalElements":2,"totalPages":1}}

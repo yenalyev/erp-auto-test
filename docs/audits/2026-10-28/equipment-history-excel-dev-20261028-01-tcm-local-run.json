@@ -1,0 +1,128 @@
+{
+  "baseUrl": "http://localhost:18100",
+  "importResponse": {
+    "runId": 300,
+    "matched": 9,
+    "created": 9,
+    "updated": 0,
+    "skippedManual": 0,
+    "skippedOutOfScope": 0,
+    "unmatched": [],
+    "outOfScope": []
+  },
+  "run": {
+    "id": 300,
+    "name": "AUTO Історія операцій — таби — dev",
+    "status": "COMPLETED",
+    "environment": "dev",
+    "version": null,
+    "assignee": "autotest",
+    "testPlanId": 53,
+    "testPlanName": "AUTO TP REQ-OPER-HIST-TABS",
+    "startedAt": "2026-10-28T10:47:05.392388",
+    "completedAt": "2026-10-28T10:47:05.898228",
+    "createdAt": "2026-10-28T10:47:05.393124",
+    "items": [
+      {
+        "id": 21472,
+        "testId": "TC-HIST-TABS-UI-009",
+        "title": "Ресурсний читач без обладнання та доступу до C",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-HIST-TABS-UI-009",
+        "executedAt": "2026-10-28T12:30:21"
+      },
+      {
+        "id": 21473,
+        "testId": "TC-HIST-TABS-UI-011",
+        "title": "Прямий URL без прав історії",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-HIST-TABS-UI-011",
+        "executedAt": "2026-10-28T12:30:46"
+      },
+      {
+        "id": 21474,
+        "testId": "TC-HIST-TABS-UI-021",
+        "title": "Ізоляція дочірніх локацій у Excel-експорті",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-HIST-TABS-UI-021",
+        "executedAt": "2026-10-28T12:31:03"
+      },
+      {
+        "id": 21475,
+        "testId": "TC-HIST-TABS-UI-023",
+        "title": "SUBTREE Excel обладнання відповідає P/A/B/D та зберігає окремий ресурсний експорт",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-HIST-TABS-UI-023",
+        "executedAt": "2026-10-28T12:31:36"
+      },
+      {
+        "id": 21476,
+        "testId": "TC-HIST-TABS-UI-024",
+        "title": "LOCATION Excel обладнання включає лише операцію P",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-HIST-TABS-UI-024",
+        "executedAt": "2026-10-28T12:32:00"
+      },
+      {
+        "id": 21477,
+        "testId": "TC-HIST-TABS-UI-025",
+        "title": "Порожній Excel обладнання містить лише заголовки",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-HIST-TABS-UI-025",
+        "executedAt": "2026-10-28T12:32:16"
+      },
+      {
+        "id": 21478,
+        "testId": "TC-HIST-TABS-UI-026",
+        "title": "Генерація та помилка Excel обладнання видимі користувачу",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-HIST-TABS-UI-026",
+        "executedAt": "2026-10-28T12:32:32"
+      },
+      {
+        "id": 21479,
+        "testId": "TC-HIST-TABS-UI-027",
+        "title": "Права UI й відмова прямого Excel-запиту забороненої локації",
+        "status": "FAIL",
+        "actualResult": "Multiple Failures (3 failures)\n-- failure 1 --\n[Explicit forbidden equipment export location 5624 must return 403] \nexpected: 403\n but was: 200\nat OperationHistoryTabsAccessUiTest.equipmentExportEnforcesPermissionsAndRequestedLocations(OperationHistoryTabsAccessUiTest.java:627)\n-- failure 2 --\n[Explicit forbidden equipment export location 5627 must return 403] \nexpected: 403\n but was: 200\nat OperationHistoryTabsAccessUiTest.equipmentExportEnforcesPermissionsAndRequestedLocations(OperationHistoryTabsAccessUiTest.java:627)\n-- failure 3 --\n[Explicit forbidden equipment export location 5626 must return 403] \nexpected: 403\n but was: 200\nat OperationHistoryTabsAccessUiTest.equipmentExportEnforcesPermissionsAndRequestedLocations(OperationHistoryTabsAccessUiTest.java:627)",
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-HIST-TABS-UI-027",
+        "executedAt": "2026-10-28T12:32:47"
+      },
+      {
+        "id": 21480,
+        "testId": "TC-HIST-TABS-UI-028",
+        "title": "Scope Excel визначається локацією події після переміщення обладнання",
+        "status": "FAIL",
+        "actualResult": "[Moved fixture cleanup] \nExpecting empty but was: [\"java.lang.RuntimeException: Delete equipment relocation failed: 400 {\"errors\":[{\"field\":\"state\",\"messages\":[\"Це переміщення вже не можна редагувати чи видалити\"]}]}\",\n    \"java.lang.RuntimeException: Delete equipment relocation failed: 400 {\"errors\":[{\"field\":\"state\",\"messages\":[\"Це переміщення вже не можна редагувати чи видалити\"]}]}\",\n    \"java.lang.AssertionError: [History tabs access fixture cleanup] \nExpecting empty but was: [\"java.lang.RuntimeException: Delete equipment relocation failed: 400 {\"errors\":[{\"field\":\"equipmentIds\",\"messages\":[\"Обладнання «INV-ERP-615996» відсутнє в локації\"]}]}\",\n    \"java.lang.RuntimeException: Delete equipment relocation failed: 400 {\"errors\":[{\"field\":\"equipmentIds\",\"messages\":[\"Обладнання «INV-ERP-619986» відсутнє в локації\"]}]}\",\n    \"java.lang.RuntimeException: Fixture setup critical failure: Get resource by id 6261 (status=503, body=no available server, request=Request method: GET Request URI: https://dev.cukerochka.sbs/server/api/v1/resources/6261 Proxy: <none> Request params: <none> Query params: <none> Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=application/json Cookies: <redacted> Multiparts: <none> Body: <none>)\",\n    \"java.lang.RuntimeException: Fixture setup critical failure: GET storage inventory (status=503, body=no available server, request=Request method: GET Request URI: https://dev.cukerochka.sbs/server/api/v1/storages/5630/inventory?size=500 Proxy: <none> Request params: <none> Query params: <none> Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=application/json Cookies: <redacted> Multiparts: <none> Body: <none>)\",\n    \"java.lang.AssertionError: \nExpecting actual:\n  503\nto be between:\n  [200, 299]\n\",\n    \"java.lang.RuntimeException: Fixture setup critical failure: GET storage inventory (status=503, body=no available server, request=Request method: GET Request URI: https://dev.cukerochka.sbs/server/api/v1/storages/5631/inventory?size=500 Proxy: <none> Request params: <none> Query params: <none> Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=application/json Cookies: <redacted> Multiparts: <none> Body: <none>)\",\n    \"java.lang.AssertionError: \nExpecting actual:\n  503\nto be between",
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-HIST-TABS-UI-028",
+        "executedAt": "2026-10-28T12:33:33"
+      }
+    ]
+  },
+  "result": "SUCCESS"
+}

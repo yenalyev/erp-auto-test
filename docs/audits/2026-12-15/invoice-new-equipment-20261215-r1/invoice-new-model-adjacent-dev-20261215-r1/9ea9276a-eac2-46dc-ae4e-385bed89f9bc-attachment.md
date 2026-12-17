@@ -1,0 +1,5 @@
+# SUPPLIER_INVOICE_GET
+
+```
+{"id":146,"supplier":{"id":16777,"name":"invoice-import-control-loc_1797343014860_T3"},"number":"IPc5046d5b6822-together","documentDate":"2026-12-15","status":"CANCELLED","comment":null,"services":[{"id":16778,"name":"IPc5046d5b6822-service-loc_1797343019319_T3"}],"lines":[{"id":171,"position":0,"kind":"RESOURCE","resourceId":18155,"equipmentModelId":null,"itemName":"IPc5046d5b6822 Alpha","unit":"шт","accResourceId":"IPc5046d5b6822 Alpha","amount":4.00000,"unitPrice":null,"nomenclatureCode":null,"documentUnit":null,"grade":null,"sum":null,"manualSum":null,"matched":0,"matches":[],"units":[]}],"files":[],"declared":4.00000,"matched":0,"unit":"шт","awaitingGoods":false,"closedAt":null,"closedBy":null,"cancelledAt":"2026-12-15T13:57:03.072760Z","cancelledBy":"vector","createdAt":"2026-12-15T13:56:59.627266Z","createdBy":"vector","version":5,"operations":[],"closeBlockedBy":"FORBIDDEN","reopened":true,"sourceReceipt":{"relocationId":33031,"date":"2026-12-15","documentStatus":"OPTIONAL"},"review":{"ready":false,"attention":[],"incompleteKits":[]}}
+```

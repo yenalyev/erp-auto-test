@@ -1,0 +1,215 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testng-results ignored="0" total="6" passed="6" failed="0" skipped="0">
+  <reporter-output>
+  </reporter-output>
+  <suite started-at="2026-10-27T14:56:13 EET" name="Plan analytics independent primary FAITA source" finished-at="2026-10-27T15:01:53 EET" duration-ms="340187">
+    <groups>
+    </groups>
+    <test started-at="2026-10-27T14:56:13 EET" name="Read-only primary events, materializations and API" finished-at="2026-10-27T15:01:53 EET" duration-ms="340187">
+      <class name="com.erp.tests.functional.analytics.PlanAnalyticsFaitaSourceApiTest">
+        <test-method is-config="true" signature="globalSetup()[pri:0, instance:com.erp.tests.functional.analytics.PlanAnalyticsFaitaSourceApiTest@faea4da]" started-at="2026-10-27T14:56:05 EET" name="globalSetup" finished-at="2026-10-27T14:56:13 EET" duration-ms="8154" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- globalSetup -->
+        <test-method is-config="true" signature="baseTestClassSetup()[pri:0, instance:com.erp.tests.functional.analytics.PlanAnalyticsFaitaSourceApiTest@faea4da]" started-at="2026-10-27T14:56:13 EET" name="baseTestClassSetup" finished-at="2026-10-27T14:56:13 EET" duration-ms="19" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- baseTestClassSetup -->
+        <test-method is-config="true" signature="setupFunctionalContext()[pri:0, instance:com.erp.tests.functional.analytics.PlanAnalyticsFaitaSourceApiTest@faea4da]" started-at="2026-10-27T14:56:13 EET" name="setupFunctionalContext" finished-at="2026-10-27T14:56:13 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- setupFunctionalContext -->
+        <test-method is-config="true" signature="openReadOnlySource()[pri:0, instance:com.erp.tests.functional.analytics.PlanAnalyticsFaitaSourceApiTest@faea4da]" started-at="2026-10-27T14:56:13 EET" name="openReadOnlySource" finished-at="2026-10-27T14:56:15 EET" depends-on-methods="com.erp.tests.BaseTest.baseTestClassSetup" duration-ms="1868" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- openReadOnlySource -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.analytics.PlanAnalyticsFaitaSourceApiTest@faea4da]" started-at="2026-10-27T14:56:15 EET" name="testSetup" finished-at="2026-10-27T14:56:15 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="apiRowsAndTotalsMatchRawFaita(java.lang.String,java.time.LocalDate,java.time.LocalDate)[pri:0, instance:com.erp.tests.functional.analytics.PlanAnalyticsFaitaSourceApiTest@faea4da]" started-at="2026-10-27T14:56:15 EET" name="apiRowsAndTotalsMatchRawFaita" data-provider="periods" finished-at="2026-10-27T14:57:24 EET" duration-ms="68645" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[month]]>
+              </value>
+            </param>
+            <param index="1">
+              <value>
+                <![CDATA[2026-09-01]]>
+              </value>
+            </param>
+            <param index="2">
+              <value>
+                <![CDATA[2026-09-30]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- apiRowsAndTotalsMatchRawFaita -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.analytics.PlanAnalyticsFaitaSourceApiTest@faea4da]" started-at="2026-10-27T14:57:24 EET" name="testTeardown" finished-at="2026-10-27T14:57:24 EET" duration-ms="11" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.analytics.PlanAnalyticsFaitaSourceApiTest@faea4da]" started-at="2026-10-27T14:57:24 EET" name="testSetup" finished-at="2026-10-27T14:57:24 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="apiRowsAndTotalsMatchRawFaita(java.lang.String,java.time.LocalDate,java.time.LocalDate)[pri:0, instance:com.erp.tests.functional.analytics.PlanAnalyticsFaitaSourceApiTest@faea4da]" started-at="2026-10-27T14:57:24 EET" name="apiRowsAndTotalsMatchRawFaita" data-provider="periods" finished-at="2026-10-27T14:59:19 EET" duration-ms="114514" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[three months]]>
+              </value>
+            </param>
+            <param index="1">
+              <value>
+                <![CDATA[2026-07-01]]>
+              </value>
+            </param>
+            <param index="2">
+              <value>
+                <![CDATA[2026-09-30]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- apiRowsAndTotalsMatchRawFaita -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.analytics.PlanAnalyticsFaitaSourceApiTest@faea4da]" started-at="2026-10-27T14:59:19 EET" name="testTeardown" finished-at="2026-10-27T14:59:19 EET" duration-ms="3" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method signature="rawEventsMatchDailyGroupMaterialization(java.lang.String,java.time.LocalDate,java.time.LocalDate)[pri:0, instance:com.erp.tests.functional.analytics.PlanAnalyticsFaitaSourceApiTest@faea4da]" started-at="2026-10-27T14:59:19 EET" name="rawEventsMatchDailyGroupMaterialization" data-provider="periods" finished-at="2026-10-27T14:59:45 EET" duration-ms="26071" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[month]]>
+              </value>
+            </param>
+            <param index="1">
+              <value>
+                <![CDATA[2026-09-01]]>
+              </value>
+            </param>
+            <param index="2">
+              <value>
+                <![CDATA[2026-09-30]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- rawEventsMatchDailyGroupMaterialization -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.analytics.PlanAnalyticsFaitaSourceApiTest@faea4da]" started-at="2026-10-27T14:59:19 EET" name="testSetup" finished-at="2026-10-27T14:59:19 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.analytics.PlanAnalyticsFaitaSourceApiTest@faea4da]" started-at="2026-10-27T14:59:45 EET" name="testTeardown" finished-at="2026-10-27T14:59:45 EET" duration-ms="5" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method signature="rawEventsMatchDailyGroupMaterialization(java.lang.String,java.time.LocalDate,java.time.LocalDate)[pri:0, instance:com.erp.tests.functional.analytics.PlanAnalyticsFaitaSourceApiTest@faea4da]" started-at="2026-10-27T14:59:45 EET" name="rawEventsMatchDailyGroupMaterialization" data-provider="periods" finished-at="2026-10-27T15:00:36 EET" duration-ms="51080" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[three months]]>
+              </value>
+            </param>
+            <param index="1">
+              <value>
+                <![CDATA[2026-07-01]]>
+              </value>
+            </param>
+            <param index="2">
+              <value>
+                <![CDATA[2026-09-30]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- rawEventsMatchDailyGroupMaterialization -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.analytics.PlanAnalyticsFaitaSourceApiTest@faea4da]" started-at="2026-10-27T14:59:45 EET" name="testSetup" finished-at="2026-10-27T14:59:45 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.analytics.PlanAnalyticsFaitaSourceApiTest@faea4da]" started-at="2026-10-27T15:00:36 EET" name="testSetup" finished-at="2026-10-27T15:00:36 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.analytics.PlanAnalyticsFaitaSourceApiTest@faea4da]" started-at="2026-10-27T15:00:36 EET" name="testTeardown" finished-at="2026-10-27T15:00:36 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method signature="rawEventsMatchMappedAmmoUsage(java.lang.String,java.time.LocalDate,java.time.LocalDate)[pri:0, instance:com.erp.tests.functional.analytics.PlanAnalyticsFaitaSourceApiTest@faea4da]" started-at="2026-10-27T15:00:36 EET" name="rawEventsMatchMappedAmmoUsage" data-provider="periods" finished-at="2026-10-27T15:01:03 EET" duration-ms="27254" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[month]]>
+              </value>
+            </param>
+            <param index="1">
+              <value>
+                <![CDATA[2026-09-01]]>
+              </value>
+            </param>
+            <param index="2">
+              <value>
+                <![CDATA[2026-09-30]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- rawEventsMatchMappedAmmoUsage -->
+        <test-method signature="rawEventsMatchMappedAmmoUsage(java.lang.String,java.time.LocalDate,java.time.LocalDate)[pri:0, instance:com.erp.tests.functional.analytics.PlanAnalyticsFaitaSourceApiTest@faea4da]" started-at="2026-10-27T15:01:03 EET" name="rawEventsMatchMappedAmmoUsage" data-provider="periods" finished-at="2026-10-27T15:01:53 EET" duration-ms="50085" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[three months]]>
+              </value>
+            </param>
+            <param index="1">
+              <value>
+                <![CDATA[2026-07-01]]>
+              </value>
+            </param>
+            <param index="2">
+              <value>
+                <![CDATA[2026-09-30]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- rawEventsMatchMappedAmmoUsage -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.analytics.PlanAnalyticsFaitaSourceApiTest@faea4da]" started-at="2026-10-27T15:01:03 EET" name="testTeardown" finished-at="2026-10-27T15:01:03 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.analytics.PlanAnalyticsFaitaSourceApiTest@faea4da]" started-at="2026-10-27T15:01:03 EET" name="testSetup" finished-at="2026-10-27T15:01:03 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.analytics.PlanAnalyticsFaitaSourceApiTest@faea4da]" started-at="2026-10-27T15:01:53 EET" name="testTeardown" finished-at="2026-10-27T15:01:53 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="closeReadOnlySource()[pri:0, instance:com.erp.tests.functional.analytics.PlanAnalyticsFaitaSourceApiTest@faea4da]" started-at="2026-10-27T15:01:53 EET" name="closeReadOnlySource" finished-at="2026-10-27T15:01:53 EET" duration-ms="84" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- closeReadOnlySource -->
+        <test-method is-config="true" signature="classTeardown()[pri:0, instance:com.erp.tests.functional.analytics.PlanAnalyticsFaitaSourceApiTest@faea4da]" started-at="2026-10-27T15:01:53 EET" name="classTeardown" finished-at="2026-10-27T15:01:53 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- classTeardown -->
+        <test-method is-config="true" signature="globalTeardown()[pri:0, instance:com.erp.tests.functional.analytics.PlanAnalyticsFaitaSourceApiTest@faea4da]" started-at="2026-10-27T15:01:53 EET" name="globalTeardown" finished-at="2026-10-27T15:01:54 EET" duration-ms="360" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- globalTeardown -->
+      </class> <!-- com.erp.tests.functional.analytics.PlanAnalyticsFaitaSourceApiTest -->
+    </test> <!-- Read-only primary events, materializations and API -->
+  </suite> <!-- Plan analytics independent primary FAITA source -->
+</testng-results>

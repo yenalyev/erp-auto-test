@@ -1,0 +1,27 @@
+{
+  "run": "inventory-revert-20261124-initial",
+  "generatedAt": "2026-11-24T08:51:53.217151+00:00",
+  "environment": "dev",
+  "endpoint": "https://dev.cukerochka.sbs/server",
+  "totals": {
+    "FAIL": 1
+  },
+  "configurations": [],
+  "executions": [
+    {
+      "testId": "TC-INV-REVERT-API-001",
+      "ac": "AC-01",
+      "method": "restoresStockBatchesAndOnlyItsHistory",
+      "status": "FAIL",
+      "durationMs": 9032,
+      "executedAt": "2026-11-24T10:27:22 EET",
+      "error": "Expecting value to be true but was false"
+    }
+  ],
+  "screenshots": [],
+  "verifiedArchivedLocations": [
+    "archived location 7439",
+    "archived location 7440",
+    "archived location 7441"
+  ]
+}

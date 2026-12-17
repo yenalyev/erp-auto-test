@@ -1,0 +1,38 @@
+{
+  "uuid": "6a26597b-5e15-4faa-8be7-e171aa74aba6",
+  "name": "com.erp.tests.functional.access.UserMfaResetApiTest",
+  "children": [
+    "626b6fa4-754f-4a9b-b01d-3349cb7038e7",
+    "48167701-1602-4f9b-83db-5c15501b0563",
+    "7bf46d02-b7ab-4b22-a3dd-22ec3b63fb22",
+    "705e1b49-d0d8-4dc8-836a-0a877bc69a09"
+  ],
+  "befores": [
+    {
+      "name": "baseTestClassSetup",
+      "status": "passed",
+      "stage": "finished",
+      "description": "",
+      "steps": [],
+      "attachments": [],
+      "parameters": [],
+      "start": 1797343672234,
+      "stop": 1797343672239
+    }
+  ],
+  "afters": [
+    {
+      "name": "classTeardown",
+      "status": "passed",
+      "stage": "finished",
+      "description": "",
+      "steps": [],
+      "attachments": [],
+      "parameters": [],
+      "start": 1797343770083,
+      "stop": 1797343770083
+    }
+  ],
+  "start": 1797343672180,
+  "stop": 1797343871235
+}

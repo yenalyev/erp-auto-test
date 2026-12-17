@@ -1,4 +1,4 @@
-"""Record the six actual dev results from one selected Allure run, including configuration failures."""
+"""Record actual inventory history results from the ERP dev API/UI suite."""
 import argparse
 from collections import Counter
 from datetime import datetime, timedelta, timezone
@@ -6,7 +6,7 @@ import json
 import shutil
 from pathlib import Path
 import xml.etree.ElementTree as ET
-from sync_tcm_inventory_expanded_comments import payload
+from sync_tcm_inventory_expanded_comments import dev_test_ids
 
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument('--allure', type=Path, required=True)
@@ -24,7 +24,7 @@ assert not configuration_failures, f'Configuration/cleanup failures: {configurat
 sign = -1 if args.utc_offset.startswith('-') else 1
 hours, minutes = map(int, args.utc_offset[1:].split(':'))
 zone = timezone(sign * timedelta(hours=hours, minutes=minutes))
-expected = {case['testId'] for case in payload()['cases']}
+expected = dev_test_ids()
 selected = {}
 for path in args.allure.glob('*-result.json'):
     result = json.loads(path.read_text(encoding='utf-8'))
@@ -45,15 +45,14 @@ report = dict(environment='dev', timezone='Europe/Kiev', utcOffset=args.utc_offs
     executions=[dict(testId=key, status=value['status'], source=value['source'], method=value['fullName'])
                 for key, value in sorted(selected.items())],
     tcmImport=dict(projectId=1, remoteRunId=args.remote_run_id, environment='dev', suite='inventory-expanded-comments',
-        runName='Інвентаризація — розгорнуті коментарі / dev', results=results))
+        runName='Історія запиту на інвентаризацію / dev', results=results))
 args.output.parent.mkdir(parents=True, exist_ok=True)
 evidence = args.output.parent / (args.output.stem.removesuffix('-results') + '-evidence')
 evidence.mkdir(parents=True, exist_ok=True)
 shutil.copy2(testng, evidence / 'testng-results.xml')
 screenshots = []
 for test_id, result in sorted(selected.items()):
-    attachment = next((a for a in result.get('attachments', [])
-                       if a.get('type') == 'image/png' and 'no hover' in a.get('name', '')), None)
+    attachment = next((a for a in result.get('attachments', []) if a.get('type') == 'image/png'), None)
     if attachment:
         destination = evidence / (test_id + '.png')
         shutil.copy2(args.allure / attachment['source'], destination)

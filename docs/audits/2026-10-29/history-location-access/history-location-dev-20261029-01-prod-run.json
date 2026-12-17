@@ -1,0 +1,59 @@
+{
+  "id": 296,
+  "name": "AUTO LOCATION P resource history isolation and adjacent regression — dev",
+  "status": "COMPLETED",
+  "environment": "dev",
+  "version": null,
+  "assignee": "autotest",
+  "testPlanId": 52,
+  "testPlanName": "AUTO TP REQ-OPER-HIST-TABS",
+  "startedAt": "2026-10-29T10:03:47.760444",
+  "completedAt": "2026-10-29T10:03:47.983226",
+  "createdAt": "2026-10-29T10:03:47.760537",
+  "items": [
+    {
+      "id": 19971,
+      "testId": "TC-HIST-TABS-UI-019",
+      "title": "SUBTREE на P охоплює A/B без C",
+      "status": "SKIPPED",
+      "actualResult": null,
+      "comment": null,
+      "defectId": null,
+      "automationTestId": "TC-HIST-TABS-UI-019",
+      "executedAt": "2026-10-29T12:01:26"
+    },
+    {
+      "id": 19972,
+      "testId": "TC-HIST-TABS-UI-020",
+      "title": "LOCATION на P не розкриває дочірні A/B",
+      "status": "SKIPPED",
+      "actualResult": null,
+      "comment": null,
+      "defectId": null,
+      "automationTestId": "TC-HIST-TABS-UI-020",
+      "executedAt": "2026-10-29T12:01:26"
+    },
+    {
+      "id": 19973,
+      "testId": "TC-HIST-TABS-UI-021",
+      "title": "Ізоляція дочірніх локацій у Excel-експорті",
+      "status": "SKIPPED",
+      "actualResult": null,
+      "comment": null,
+      "defectId": null,
+      "automationTestId": "TC-HIST-TABS-UI-021",
+      "executedAt": "2026-10-29T12:01:27"
+    },
+    {
+      "id": 19974,
+      "testId": "TC-HIST-TABS-UI-022",
+      "title": "SUBTREE-експорт батька відповідає історії всіх нащадків",
+      "status": "SKIPPED",
+      "actualResult": null,
+      "comment": null,
+      "defectId": null,
+      "automationTestId": "TC-HIST-TABS-UI-022",
+      "executedAt": "2026-10-29T12:01:28"
+    }
+  ]
+}

@@ -1,0 +1,181 @@
+{
+  "importResult": {
+    "runId": 291,
+    "matched": 14,
+    "created": 14,
+    "updated": 0,
+    "skippedManual": 0,
+    "skippedOutOfScope": 0,
+    "unmatched": [],
+    "outOfScope": []
+  },
+  "readback": {
+    "id": 291,
+    "name": "AUTO Брак: вкладення — run-07",
+    "status": "COMPLETED",
+    "environment": "dev",
+    "version": null,
+    "assignee": "autotest",
+    "testPlanId": 63,
+    "testPlanName": "AUTO TP REQ-DEF-ATT",
+    "startedAt": "2026-12-15T13:04:13.398371",
+    "completedAt": "2026-12-15T13:04:13.870301",
+    "createdAt": "2026-12-15T13:04:13.398984",
+    "items": [
+      {
+        "id": 17910,
+        "testId": "TC-DEF-ATT-API-02",
+        "title": "Backend приймає шість малих файлів",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-DEF-ATT-API-02",
+        "executedAt": "2026-12-15T15:02:25.754"
+      },
+      {
+        "id": 17911,
+        "testId": "TC-DEF-ATT-API-04",
+        "title": "XLSX зберігається й завантажується",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-DEF-ATT-API-04",
+        "executedAt": "2026-12-15T15:02:31.569"
+      },
+      {
+        "id": 17912,
+        "testId": "TC-DEF-ATT-API-05",
+        "title": "Редагування дозволяє понад п’ять файлів",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-DEF-ATT-API-05",
+        "executedAt": "2026-12-15T15:01:26.133"
+      },
+      {
+        "id": 17913,
+        "testId": "TC-DEF-ATT-API-06",
+        "title": "Редагування враховує збережений розмір",
+        "status": "FAIL",
+        "actualResult": "\r\nMultiple Failures (3 failures)\r\n-- failure 1 --\r\n[{\"id\":836,\"date\":\"2026-12-15\",\"storage\":{\"id\":16722,\"name\":\"def-att-63444165-loc_1797339607492_T3\"},\"resource\":{\"id\":18131,\"name\":\"def-att-63444165_1797339609241_T3\"},\"resourceNonSeries\":false,\"description\":\"def-att-63444165\",\"amount\":1.0,\"type\":\"STORAGE\",\"relocationId\":null,\"productionProcessId\":null,\"sender\":null,\"isProduced\":false,\"defectBatches\":[{\"batchUuid\":\"50b375a2-769c-4ddb-8080-86dad81edce9\",\"batchNumber\":\"Партія невідомого походження\",\"isProduced\":false,\"amount\":1.0}],\"writeOffAmount\":0,\"writeOffs\":[],\"attachments\":[{\"url\":\"/defects/836/attachments/836-5f1df515-fd62-4080-a830-26472814722f.pdf\",\"name\":\"stored.pdf\"},{\"url\":\"/defects/836/attachments/836-25b28a8f-41b4-4cdc-8abd-cd60948d0511.pdf\",\"name\":\"new.pdf\"}]}] \r\nExpecting actual:\r\n  200\r\nto be in:\r\n  [400, 413, 422]\r\nat DefectAttachmentsApiTest.lambda$rejectUpdate$1(DefectAttachmentsApiTest.java:226)\r\n-- failure 2 --\r\nexpected: \"{\"id\":836,\"date\":\"2026-12-15\",\"storage\":{\"id\":16722,\"name\":\"def-att-63444165-loc_1797339607492_T3\"},\"resource\":{\"id\":18131,\"name\":\"def-att-63444165_1797339609241_T3\"},\"resourceNonSeries\":false,\"description\":\"def-att-63444165\",\"amount\":1.00000,\"type\":\"STORAGE\",\"relocationId\":null,\"productionProcessId\":null,\"sender\":null,\"isProduced\":false,\"defectBatches\":[{\"batchUuid\":\"50b375a2-769c-4ddb-8080-86dad81edce9\",\"batchNumber\":\"Партія невідомого походження\",\"isProduced\":false,\"amount\":1.00000}],\"writeOffAmount\":0,\"writeOffs\":[],\"attachments\":[{\"url\":\"/defects/836/attachments/836-5f1df515-fd62-4080-a830-26472814722f.pdf\",\"name\":\"stored.pdf\"}]}\"\r\n but was: \"{\"id\":836,\"date\":\"2026-12-15\",\"storage\":{\"id\":16722,\"name\":\"def-att-63444165-loc_1797339607492_T3\"},\"resource\":{\"id\":18131,\"name\":\"def-att-63444165_1797339609241_T3\"},\"resourceNonSeries\":false,\"description\":\"def-att-63444165\",\"amount\":1.00000,\"type\":\"STORAGE\",\"relocationId\":null,\"productionProcessId\":null,\"sender\":null,\"isProduced\":false,\"defectBatches\":[{\"batchUuid\":\"50b375a2-769c-4ddb-8080-86dad81edce9\",\"batchNumber\":\"Партія невідомого походження\",\"isProduced\":false,\"amount\":1.00000}],\"writeOffAmount\":0,\"writeOffs\":[],\"attachments\":[{\"url\":\"/defects/836/attachments/836-5f1df515-fd62-4080-a830-26472814722f.pdf\",\"name\":\"stored.pdf\"},{\"url\":\"/defects/836/attachments/836-25b28a8f-41b4-4cdc-8abd-cd60948d0511.pdf\",\"name\":\"new.pdf\"}]}\"\r\nat DefectAttachmentsApiTest.lambda$rejectUpdate$1(DefectAttachmentsApiTest.java:227)\r\n-- failure 3 --\r\nexpected: \"{\"content\":[{\"id\":23268,\"resource\":{\"accountingReconciliations\":null,\"active\":true,\"assetCategory\":\"REGULAR\",\"category\":{\"id\":1,\"name\":\"Ресурс\"},\"id\":18131,\"imagePath\":null,\"name\":\"def-att-63444165_1797339609241_T3\",\"nonSeries\":false,\"notes\":null,\"properties\":[],\"resourceFaitaAlias\":null,\"responsibleUnit\":\"NONE\",\"unit\":{\"id\":1,\"name\":\"штуки\",\"shortName\":\"шт\",\"active\":true},\"updatedAt\":\"2026-12-15T13:00:09.277798Z\"},\"amount\":97.00000,\"bookedAmount\":0,\"weight\":0,\"alertLimit\":null,\"version\":10}],\"page\":{\"size\":500,\"number\":0,\"totalElements\":1,\"totalPages\":1}}\"\r\n but was: \"{\"content\":[{\"id\":23268,\"resource\":{\"accountingReconciliations\":null,\"active\":true,\"assetCategory\":\"REGULAR\",\"category\":{\"id\":1,\"name\":\"Ресурс\"},\"id\":18131,\"imagePath\":null,\"name\":\"def-att-63444165_1797339609241_T3\",\"nonSeries\":false,\"notes\":null,\"properties\":[],\"resourceFaitaAlias\":null,\"responsibleUnit\":\"NONE\",\"unit\":{\"id\":1,\"name\":\"штуки\",\"shortName\":\"шт\",\"active\":true},\"updatedAt\":\"2026-12-15T13:00:09.277798Z\"},\"amount\":97.00000,\"bookedAmount\":0,\"weight\":0,\"alertLimit\":null,\"version\":12}],\"page\":{\"size\":500,\"number\":0,\"totalElements\":1,\"totalPages\":1}}\"\r\nat DefectAttachmentsApiTest.lambda$rejectUpdate$1(DefectAttachmentsApiTest.java:228)",
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-DEF-ATT-API-06",
+        "executedAt": "2026-12-15T15:01:30.327"
+      },
+      {
+        "id": 17914,
+        "testId": "TC-DEF-ATT-API-08",
+        "title": "Конкурентне додавання не обходить 50 МБ",
+        "status": "FAIL",
+        "actualResult": "\r\nMultiple Failures (1 failure)\r\n-- failure 1 --\r\n[Stored + concurrently added file bytes <= 50 MiB] \r\nExpecting actual:\r\n  54525952L\r\nto be less than or equal to:\r\n  52428800L \r\nat DefectAttachmentsApiTest.lambda$concurrentAppendCannotExceedFiftyMiB$1(DefectAttachmentsApiTest.java:143)",
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-DEF-ATT-API-08",
+        "executedAt": "2026-12-15T15:00:15.566"
+      },
+      {
+        "id": 17915,
+        "testId": "TC-DEF-ATT-API-12",
+        "title": "Backend відхиляє TXT атомарно",
+        "status": "FAIL",
+        "actualResult": "\r\nMultiple Failures (2 failures)\r\n-- failure 1 --\r\nexpected: [837L, 836L, 835L, 834L]\r\n but was: [838L, 837L, 836L, 835L, 834L]\r\nat DefectAttachmentsApiTest.lambda$rejectCreate$1(DefectAttachmentsApiTest.java:213)\r\n-- failure 2 --\r\nexpected: \"{\"content\":[{\"id\":23268,\"resource\":{\"accountingReconciliations\":null,\"active\":true,\"assetCategory\":\"REGULAR\",\"category\":{\"id\":1,\"name\":\"Ресурс\"},\"id\":18131,\"imagePath\":null,\"name\":\"def-att-63444165_1797339609241_T3\",\"nonSeries\":false,\"notes\":null,\"properties\":[],\"resourceFaitaAlias\":null,\"responsibleUnit\":\"NONE\",\"unit\":{\"id\":1,\"name\":\"штуки\",\"shortName\":\"шт\",\"active\":true},\"updatedAt\":\"2026-12-15T13:00:09.277798Z\"},\"amount\":96.00000,\"bookedAmount\":0,\"weight\":0,\"alertLimit\":null,\"version\":13}],\"page\":{\"size\":500,\"number\":0,\"totalElements\":1,\"totalPages\":1}}\"\r\n but was: \"{\"content\":[{\"id\":23268,\"resource\":{\"accountingReconciliations\":null,\"active\":true,\"assetCategory\":\"REGULAR\",\"category\":{\"id\":1,\"name\":\"Ресурс\"},\"id\":18131,\"imagePath\":null,\"name\":\"def-att-63444165_1797339609241_T3\",\"nonSeries\":false,\"notes\":null,\"properties\":[],\"resourceFaitaAlias\":null,\"responsibleUnit\":\"NONE\",\"unit\":{\"id\":1,\"name\":\"штуки\",\"shortName\":\"шт\",\"active\":true},\"updatedAt\":\"2026-12-15T13:00:09.277798Z\"},\"amount\":95.00000,\"bookedAmount\":0,\"weight\":0,\"alertLimit\":null,\"version\":14}],\"page\":{\"size\":500,\"number\":0,\"totalElements\":1,\"totalPages\":1}}\"\r\nat DefectAttachmentsApiTest.lambda$rejectCreate$1(DefectAttachmentsApiTest.java:214)",
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-DEF-ATT-API-12",
+        "executedAt": "2026-12-15T15:02:28.823"
+      },
+      {
+        "id": 17916,
+        "testId": "TC-DEF-ATT-UI-01",
+        "title": "Постійний лічильник розміру й підказка 50 МБ",
+        "status": "FAIL",
+        "actualResult": "\r\nMultiple Failures (1 failure)\r\n-- failure 1 --\r\nExpecting actual:\r\n  \"[]\"\r\nto contain:\r\n  [\"50\", \"PDF\", \"JPG\", \"PNG\", \"XLSX\"]\r\nbut could not find:\r\n  [\"50\", \"PDF\", \"JPG\", \"PNG\", \"XLSX\"]\r\n \r\nat DefectAttachmentsUiTest.lambda$emptyCounterAndLimitHintAreAlwaysVisible$0(DefectAttachmentsUiTest.java:50)",
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-DEF-ATT-UI-01",
+        "executedAt": "2026-12-15T15:03:13.373"
+      },
+      {
+        "id": 17917,
+        "testId": "TC-DEF-ATT-UI-02",
+        "title": "Послідовний вибір понад п’ять і видалення",
+        "status": "FAIL",
+        "actualResult": "\r\nMultiple Failures (3 failures)\r\n-- failure 1 --\r\nexpected: 6\r\n but was: 5\r\nat DefectAttachmentsUiTest.multipleSelectionsAllowMoreThanFiveAndRemoval(DefectAttachmentsUiTest.java:62)\r\n-- failure 2 --\r\nExpecting value to be true but was false\r\nat DefectAttachmentsUiTest.multipleSelectionsAllowMoreThanFiveAndRemoval(DefectAttachmentsUiTest.java:63)\r\n-- failure 3 --\r\nExpecting actual:\r\n  \"Цукерочка\nToggle Sidebar\nDEV\nРобочий простір\ndef-att-d4a6e40f-loc_1797339768956_T3\nВиробництво\nПроєктне виробництво\nВидати/Отримати\nЛогістика\nМої заявки на транспорт\nЗаявки на транспорт\nВідстеження ресурсів\nЗамовлення\n118\nЗалишки\nМайно\nПерсонал\nІнвентаризація\nБрак\nСписання\nІсторія операцій\nМої посилки\nПосилки до отримання\nВиробничі плани\nЕкспорт даних\nАналітика\nПланування\nОблік МО\nАрсенал\nДокументарний облік\nСловники\nТехкарти\nЛокації/Організми\nРесурси\nСловники Файти\n3148\nДоступ\ndef-att-d4a6e40f-loc_1797339768956_T3\nMax dfdsfdsfs\nНовий запис браку\nРЕСУРС\nОберіть ресурс...\nТИП БРАКУ\nВиробництво\nВиробництво\nПереміщення\nПереміщення з підрозділів\nСклад\nДАТА БРАКУ\nКІЛЬКІСТЬ\nОПИС\nДокументи\nакт-0.pdf\nакт-1.pdf\nthird.pdf\nfourth.pdf\nfifth.pdf\nДодати файли\nРазом: 0 МБ з 50 МБ\nМожна додати не більше 5 файлів\nВиробництво за 15.12.2026\n\nОберіть ресурс, щоб побачити виробничі записи\n\nСкасувати\nЗберегти\"\r\nnot to contain:\r\n  \"Можна додати не більше 5 файлів\"\r\nat DefectAttachmentsUiTest.multipleSelectionsAllowMoreThanFiveAndRemoval(DefectAttachmentsUiTest.java:64)",
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-DEF-ATT-UI-02",
+        "executedAt": "2026-12-15T15:03:15.185"
+      },
+      {
+        "id": 17918,
+        "testId": "TC-DEF-ATT-UI-03",
+        "title": "Drag/drop дозволяє шостий малий файл",
+        "status": "FAIL",
+        "actualResult": "\r\nMultiple Failures (4 failures)\r\n-- failure 1 --\r\nexpected: 6\r\n but was: 5\r\nat DefectAttachmentsUiTest.lambda$dragDropAllowsSixSmallFiles$0(DefectAttachmentsUiTest.java:79)\r\n-- failure 2 --\r\nExpecting actual:\r\n  \"Цукерочка\nToggle Sidebar\nDEV\nРобочий простір\nЗавантаження…\nВиробництво\nПроєктне виробництво\nВидати/Отримати\nГенерація накладних\nЛогістика\nМої заявки на транспорт\nЗаявки на транспорт\nВідстеження ресурсів\nЗамовлення\n118\n!\nЗавдання\nЗалишки\nМайно\nПерсонал\nІнвентаризація\nБрак\nСписання\nІсторія операцій\nМої посилки\nПосилки до отримання\nВиробничі плани\nТочки вильоту\nЕкспорт даних\nАналітика\nПланування\nОблік МО\nАрсенал\nДокументарний облік\nСловники\nТехкарти\nЛокації/Організми\nРесурси\nСловники Файти\n3148\nДоступ\ndef-att-d4a6e40f-loc_1797339768956_T3\nMax dfdsfdsfs\nНовий запис браку\nРЕСУРС\nОберіть ресурс...\nТИП БРАКУ\nВиробництво\nВиробництво\nПереміщення\nПереміщення з підрозділів\nСклад\nДАТА БРАКУ\nКІЛЬКІСТЬ\nОПИС\nДокументи\nакт-0.pdf\nакт-1.pdf\nакт-2.pdf\nакт-3.pdf\nакт-4.pdf\nДодати файли\nРазом: 0 МБ з 50 МБ\nМожна додати не більше 5 файлів\nВиробництво за 15.12.2026\n\nОберіть ресурс, щоб побачити виробничі записи\n\nСкасувати\nЗберегти\"\r\nto contain:\r\n  \"excess.pdf\" \r\nat DefectAttachmentsUiTest.lambda$dragDropAllowsSixSmallFiles$0(DefectAttachmentsUiTest.java:80)\r\n-- failure 3 --\r\nExpecting actual:\r\n  \"Цукерочка\nToggle Sidebar\nDEV\nРобочий простір\nЗавантаження…\nВиробництво\nПроєктне виробництво\nВидати/Отримати\nГенерація накладних\nЛогістика\nМої заявки на транспорт\nЗаявки на транспорт\nВідстеження ресурсів\nЗамовлення\n118\n!\nЗавдання\nЗалишки\nМайно\nПерсонал\nІнвентаризація\nБрак\nСписання\nІсторія операцій\nМої посилки\nПосилки до отримання\nВиробничі плани\nТочки вильоту\nЕкспорт даних\nАналітика\nПланування\nОблік МО\nАрсенал\nДокументарний облік\nСловники\nТехкарти\nЛокації/Організми\nРесурси\nСловники Файти\n3148\nДоступ\ndef-att-d4a6e40f-loc_1797339768956_T3\nMax dfdsfdsfs\nНовий запис браку\nРЕСУРС\nОберіть ресурс...\nТИП БРАКУ\nВиробництво\nВиробництво\nПереміщення\nПереміщення з підрозділів\nСклад\nДАТА БРАКУ\nКІЛЬКІСТЬ\nОПИС\nДокументи\nакт-0.pdf\nакт-1.pdf\nакт-2.pdf\nакт-3.pdf\nакт-4.pdf\nДодати файли\nРазом: 0 МБ з 50 МБ\nМожна додати не більше 5 файлів\nВиробництво за 15.12.2026\n\nОберіть ресурс, щоб побачити виробничі записи\n\nСкасувати\nЗберегти\"\r\nnot to contain:\r\n  \"Можна додати не більше 5 файлів\"\r\nat DefectAttachmentsUiTest.lambda$dragDropAllowsSixSmallFiles$0(DefectAttachmentsUiTest.java:80)\r\n-- failure 4 --\r\nExpecting value to be true but was false\r\nat DefectAttachmentsUiTest.lambda$dragDropAllowsSixSmallFiles$0(DefectAttachmentsUiTest.java:81)",
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-DEF-ATT-UI-03",
+        "executedAt": "2026-12-15T15:03:04.299"
+      },
+      {
+        "id": 17919,
+        "testId": "TC-DEF-ATT-UI-04",
+        "title": "TXT відхиляється у формі",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-DEF-ATT-UI-04",
+        "executedAt": "2026-12-15T15:03:20.117"
+      },
+      {
+        "id": 17920,
+        "testId": "TC-DEF-ATT-UI-05",
+        "title": "Перевищення сумарного розміру й відновлення",
+        "status": "FAIL",
+        "actualResult": "\r\nMultiple Failures (1 failure)\r\n-- failure 1 --\r\nExpecting actual:\r\n  \"Цукерочка\nToggle Sidebar\nDEV\nРобочий простір\ndef-att-d4a6e40f-loc_1797339768956_T3\nВиробництво\nПроєктне виробництво\nВидати/Отримати\nЛогістика\nМої заявки на транспорт\nЗаявки на транспорт\nВідстеження ресурсів\nЗамовлення\nЗалишки\nМайно\nПерсонал\nІнвентаризація\nБрак\nСписання\nІсторія операцій\nМої посилки\nПосилки до отримання\nВиробничі плани\nЕкспорт даних\nАналітика\nПланування\nОблік МО\nАрсенал\nДокументарний облік\nСловники\nТехкарти\nЛокації/Організми\nРесурси\nСловники Файти\n3148\nДоступ\ndef-att-d4a6e40f-loc_1797339768956_T3\nMax dfdsfdsfs\nРедагування запису браку\nРЕСУРС\nТИП БРАКУ\nСклад\nВиробництво\nПереміщення\nПереміщення з підрозділів\nСклад\nДАТА БРАКУ\nКІЛЬКІСТЬ\n\nЗалишок на складі: 97 шт\n\nОПИС\nДокументи\nwithin.pdf\noverflow.pdf\nДодати файли\nабо перетягніть\nРазом: 51 МБ з 50 МБ\nПеревищено загальний розмір на 1 МБ.\nСкасувати\nЗберегти зміни\"\r\nto contain:\r\n  [\"Перевищено загальний розмір на 1 МБ. Приберіть частину файлів.\",\r\n    \"Загальний розмір файлів більший за 50 МБ\"]\r\nbut could not find:\r\n  [\"Перевищено загальний розмір на 1 МБ. Приберіть частину файлів.\",\r\n    \"Загальний розмір файлів більший за 50 МБ\"]\r\n \r\nat DefectAttachmentsUiTest.overflowIsRedAndBlocksSaveUntilRemoved(DefectAttachmentsUiTest.java:104)",
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-DEF-ATT-UI-05",
+        "executedAt": "2026-12-15T15:03:17.445"
+      },
+      {
+        "id": 17921,
+        "testId": "TC-DEF-ATT-UI-06",
+        "title": "UI збереження PDF, PNG, JPG, XLSX",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-DEF-ATT-UI-06",
+        "executedAt": "2026-12-15T15:02:59.207"
+      },
+      {
+        "id": 17922,
+        "testId": "TC-DEF-ATT-UI-10",
+        "title": "Бейдж назви без мітки типу й прогресу",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-DEF-ATT-UI-10",
+        "executedAt": "2026-12-15T15:02:56.712"
+      },
+      {
+        "id": 17923,
+        "testId": "TC-DEF-ATT-UI-12",
+        "title": "UI редагування дозволяє шостий файл",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-DEF-ATT-UI-12",
+        "executedAt": "2026-12-15T15:03:06.105"
+      }
+    ]
+  }
+}

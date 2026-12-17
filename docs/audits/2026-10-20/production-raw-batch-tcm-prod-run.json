@@ -1,0 +1,214 @@
+{
+  "import": {
+    "runId": 141,
+    "matched": 17,
+    "created": 17,
+    "updated": 0,
+    "skippedManual": 0,
+    "skippedOutOfScope": 0,
+    "unmatched": [],
+    "outOfScope": []
+  },
+  "readback": {
+    "id": 141,
+    "name": "AUTO DEV — попартійна сировина, погоджена поведінка UI (20.10.2026)",
+    "status": "COMPLETED",
+    "environment": "dev",
+    "version": "approved-2026-10-20",
+    "assignee": "autotest",
+    "testPlanId": 37,
+    "testPlanName": "AUTO TP REQ-PROD-RAW-BATCH",
+    "startedAt": "2026-10-20T07:08:47.869117",
+    "completedAt": "2026-10-20T07:08:48.586091",
+    "createdAt": "2026-10-20T07:08:47.869232",
+    "items": [
+      {
+        "id": 18941,
+        "testId": "TC-PRB-API-001",
+        "title": "нова партія та повторний випуск з A",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-PRB-API-001",
+        "executedAt": "2026-10-20T10:06:24"
+      },
+      {
+        "id": 18942,
+        "testId": "TC-PRB-API-002",
+        "title": "B в окремому запиті до F з A",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-PRB-API-002",
+        "executedAt": "2026-10-20T10:05:58"
+      },
+      {
+        "id": 18943,
+        "testId": "TC-PRB-API-003",
+        "title": "A та B в одному bulk",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-PRB-API-003",
+        "executedAt": "2026-10-20T10:05:45"
+      },
+      {
+        "id": 18944,
+        "testId": "TC-PRB-API-004",
+        "title": "A та A в одному bulk",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-PRB-API-004",
+        "executedAt": "2026-10-20T10:06:12"
+      },
+      {
+        "id": 18945,
+        "testId": "TC-PRB-API-005",
+        "title": "різні готові партії з A та B",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-PRB-API-005",
+        "executedAt": "2026-10-20T10:05:55"
+      },
+      {
+        "id": 18946,
+        "testId": "TC-PRB-API-006",
+        "title": "два MANUAL-ресурси",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-PRB-API-006",
+        "executedAt": "2026-10-20T10:06:29"
+      },
+      {
+        "id": 18947,
+        "testId": "TC-PRB-API-007",
+        "title": "FIFO перетинає межу партії",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-PRB-API-007",
+        "executedAt": "2026-10-20T10:06:10"
+      },
+      {
+        "id": 18948,
+        "testId": "TC-PRB-API-008",
+        "title": "відсутній UUID",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-PRB-API-008",
+        "executedAt": "2026-10-20T10:06:18"
+      },
+      {
+        "id": 18949,
+        "testId": "TC-PRB-API-009",
+        "title": "редагування кількості/дати",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-PRB-API-009",
+        "executedAt": "2026-10-20T10:05:27"
+      },
+      {
+        "id": 18950,
+        "testId": "TC-PRB-API-010",
+        "title": "підміна UUID через PUT",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-PRB-API-010",
+        "executedAt": "2026-10-20T10:06:03"
+      },
+      {
+        "id": 18951,
+        "testId": "TC-PRB-API-011",
+        "title": "неіснуючий UUID / UUID іншого ресурсу",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-PRB-API-011",
+        "executedAt": "2026-10-20T10:06:32"
+      },
+      {
+        "id": 18952,
+        "testId": "TC-PRB-API-012",
+        "title": "конфлікт другого MANUAL-ресурсу",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-PRB-API-012",
+        "executedAt": "2026-10-20T10:05:38"
+      },
+      {
+        "id": 18953,
+        "testId": "TC-PRB-API-013",
+        "title": "валідний item поруч із конфліктним",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-PRB-API-013",
+        "executedAt": "2026-10-20T10:05:49"
+      },
+      {
+        "id": 18954,
+        "testId": "TC-PRB-UI-001",
+        "title": "обов'язковий вибір та збереження B",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-PRB-UI-001",
+        "executedAt": "2026-10-20T10:07:21"
+      },
+      {
+        "id": 18955,
+        "testId": "TC-PRB-UI-002",
+        "title": "повторний випуск F/A",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-PRB-UI-002",
+        "executedAt": "2026-10-20T10:07:07"
+      },
+      {
+        "id": 18956,
+        "testId": "TC-PRB-UI-003",
+        "title": "конфлікт F/B відхиляється без зміни даних",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-PRB-UI-003",
+        "executedAt": "2026-10-20T10:06:55"
+      },
+      {
+        "id": 18957,
+        "testId": "TC-PRB-UI-004",
+        "title": "новий номер після перегляду наявної партії",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-PRB-UI-004",
+        "executedAt": "2026-10-20T10:07:14"
+      }
+    ]
+  }
+}

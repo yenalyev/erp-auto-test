@@ -1,0 +1,83 @@
+{
+  "endpoint": "http://localhost:18100",
+  "importResult": {
+    "runId": 346,
+    "matched": 5,
+    "created": 5,
+    "updated": 0,
+    "skippedManual": 0,
+    "skippedOutOfScope": 0,
+    "unmatched": [],
+    "outOfScope": []
+  },
+  "saved": {
+    "id": 346,
+    "name": "AUTO nsp-excel-columns-ui-recovery-20261029",
+    "status": "COMPLETED",
+    "environment": "dev",
+    "version": null,
+    "assignee": "autotest",
+    "testPlanId": 26,
+    "testPlanName": "AUTO TP REQ-NSP-EXCEL",
+    "startedAt": "2026-10-29T09:03:15.902022",
+    "completedAt": "2026-10-29T09:03:16.101311",
+    "createdAt": "2026-10-29T09:03:15.902275",
+    "items": [
+      {
+        "id": 21783,
+        "testId": "TC-NSP-XLSX-UI-001",
+        "title": "Кожен активний UI-фільтр",
+        "status": "FAIL",
+        "actualResult": "Timeout 30000ms exceeded",
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-NSP-XLSX-UI-001",
+        "executedAt": "2026-10-29T10:58:52"
+      },
+      {
+        "id": 21784,
+        "testId": "TC-NSP-XLSX-UI-002",
+        "title": "Поєднання, зміна й очищення UI-фільтрів",
+        "status": "FAIL",
+        "actualResult": "Timeout 30000ms exceeded",
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-NSP-XLSX-UI-002",
+        "executedAt": "2026-10-29T10:58:15"
+      },
+      {
+        "id": 21785,
+        "testId": "TC-NSP-XLSX-UI-003",
+        "title": "Експорт порожнього журналу",
+        "status": "FAIL",
+        "actualResult": "Timeout 30000ms exceeded",
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-NSP-XLSX-UI-003",
+        "executedAt": "2026-10-29T10:59:27"
+      },
+      {
+        "id": 21786,
+        "testId": "TC-NSP-XLSX-UI-004",
+        "title": "Експорт із другої сторінки",
+        "status": "FAIL",
+        "actualResult": "Timeout 30000ms exceeded",
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-NSP-XLSX-UI-004",
+        "executedAt": "2026-10-29T11:00:37"
+      },
+      {
+        "id": 21787,
+        "testId": "TC-NSP-XLSX-UI-005",
+        "title": "Завантаження кількостей і опису через UI",
+        "status": "FAIL",
+        "actualResult": "Timeout 30000ms exceeded",
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-NSP-XLSX-UI-005",
+        "executedAt": "2026-10-29T11:00:03"
+      }
+    ]
+  }
+}

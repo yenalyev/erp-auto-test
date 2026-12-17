@@ -1,0 +1,50 @@
+{
+  "remoteRunId": "inventory-event-history-20261202-adjacent",
+  "runName": "Історія запиту на інвентаризацію · adjacent · 02.12.2026",
+  "suite": "adjacent",
+  "environment": "dev",
+  "results": [
+    {
+      "testCaseId": "TC-INV-CLOSED-001",
+      "status": "PASS",
+      "durationMs": 21270,
+      "executedAt": "2026-12-02T17:04:49"
+    },
+    {
+      "testCaseId": "TC-INV-CLOSED-002",
+      "status": "PASS",
+      "durationMs": 5161,
+      "executedAt": "2026-12-02T17:05:16"
+    },
+    {
+      "testCaseId": "TC-INV-CLOSED-UI-002",
+      "status": "PASS",
+      "durationMs": 11989,
+      "executedAt": "2026-12-02T17:07:32"
+    },
+    {
+      "testCaseId": "TC-INV-PROC-002",
+      "status": "PASS",
+      "durationMs": 11119,
+      "executedAt": "2026-12-02T17:05:32"
+    },
+    {
+      "testCaseId": "TC-INV-PROC-003",
+      "status": "PASS",
+      "durationMs": 849,
+      "executedAt": "2026-12-02T17:05:45"
+    },
+    {
+      "testCaseId": "TC-INV-PROC-UI-003",
+      "status": "PASS",
+      "durationMs": 8555,
+      "executedAt": "2026-12-02T17:07:09"
+    },
+    {
+      "testCaseId": "TC-INV-CLOSED-UI-001",
+      "status": "PASS",
+      "durationMs": 56903,
+      "executedAt": "2026-12-02T17:06:08"
+    }
+  ]
+}

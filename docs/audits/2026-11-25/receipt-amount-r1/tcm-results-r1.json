@@ -1,0 +1,51 @@
+{
+  "remoteRunId": "receipt-amount-20261125-r1",
+  "runName": "Отримання: крапка, кома та копіпаст — dev 2026-11-25 r1",
+  "environment": "dev",
+  "suite": "relocation-amount-separators",
+  "buildName": "r1: 15 UI PASS; 2 cleanup configuration failures; independent recovery recorded in repository audit",
+  "results": [
+    {
+      "testCaseId": "TC-REL-AMOUNT-UI-001",
+      "status": "PASS",
+      "durationMs": 58167,
+      "executedAt": "2026-11-25T16:46:49"
+    },
+    {
+      "testCaseId": "TC-REL-AMOUNT-UI-002",
+      "status": "PASS",
+      "durationMs": 50394,
+      "executedAt": "2026-11-25T16:45:58"
+    },
+    {
+      "testCaseId": "TC-REL-AMOUNT-UI-003",
+      "status": "PASS",
+      "durationMs": 48477,
+      "executedAt": "2026-11-25T16:44:55"
+    },
+    {
+      "testCaseId": "TC-REL-AMOUNT-UI-004",
+      "status": "PASS",
+      "durationMs": 47850,
+      "executedAt": "2026-11-25T16:44:07"
+    },
+    {
+      "testCaseId": "TC-REL-AMOUNT-UI-005",
+      "status": "PASS",
+      "durationMs": 11832,
+      "executedAt": "2026-11-25T16:43:55"
+    },
+    {
+      "testCaseId": "TC-REL-AMOUNT-UI-006",
+      "status": "PASS",
+      "durationMs": 13767,
+      "executedAt": "2026-11-25T16:45:44"
+    },
+    {
+      "testCaseId": "TC-REL-AMOUNT-UI-007",
+      "status": "PASS",
+      "durationMs": 13861,
+      "executedAt": "2026-11-25T16:43:41"
+    }
+  ]
+}

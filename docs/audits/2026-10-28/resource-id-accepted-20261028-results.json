@@ -1,0 +1,231 @@
+{
+  "runDirectory": "C:\\Users\\gigam\\IdeaProjects\\erp-auto-test\\target\\resource-id-accepted-dev-20261028-r1",
+  "counts": {
+    "PASS": 4,
+    "FAIL": 0,
+    "SKIPPED": 0
+  },
+  "configurationFailures": [],
+  "cleanup": [
+    {
+      "status": "passed",
+      "verifiedResourceIds": [
+        6255,
+        6256
+      ]
+    },
+    {
+      "status": "passed",
+      "verifiedResourceIds": [
+        6253,
+        6254
+      ]
+    }
+  ],
+  "fileDiagnostics": {
+    "TC-RES-XLS-ID-UI-001": {
+      "headerMatchesRequirement": true,
+      "headers": [
+        "Ідентифікатор",
+        "Назва",
+        "Одиниця виміру",
+        "Категорія",
+        "Тип дії",
+        "Тип носія",
+        "Завод",
+        "Вага, гр",
+        "Постачальник",
+        "Статус"
+      ],
+      "legacyHeadersMatch": true,
+      "rowCount": 5669,
+      "positiveNonemptyUniqueIds": true,
+      "ownRows": [
+        {
+          "resourceId": 6255,
+          "active": true,
+          "rowMatches": true,
+          "row": [
+            "6255",
+            "RES-XLS-ACT-_1793182181698_T1",
+            "шт",
+            "Ресурс",
+            "Тестова дія",
+            "Тестовий носій",
+            "Завод експорту",
+            "12.75",
+            "Постачальник експорту",
+            "Активний"
+          ]
+        },
+        {
+          "resourceId": 6256,
+          "active": false,
+          "rowMatches": true,
+          "row": [
+            "6256",
+            "RES-XLS-ARCH-_1793182182445_T1",
+            "шт",
+            "Ресурс",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "Архівований"
+          ]
+        }
+      ],
+      "evidence": "docs\\audits\\2026-10-28\\resource-id-accepted-20261028-evidence\\TC-RES-XLS-ID-UI-001.xlsx"
+    },
+    "TC-RES-XLS-ID-API-002": {
+      "headerMatchesRequirement": true,
+      "headers": [
+        "Ідентифікатор",
+        "Назва",
+        "Одиниця виміру",
+        "Категорія",
+        "Тип дії",
+        "Тип носія",
+        "Завод",
+        "Вага, гр",
+        "Постачальник",
+        "Статус"
+      ],
+      "legacyHeadersMatch": true,
+      "rowCount": 5667,
+      "positiveNonemptyUniqueIds": true,
+      "ownRows": [
+        {
+          "resourceId": 6253,
+          "active": true,
+          "rowMatches": true,
+          "row": [
+            "6253",
+            "RES-XLS-ACT-_1793182155372_T1",
+            "шт",
+            "Ресурс",
+            "Тестова дія",
+            "Тестовий носій",
+            "Завод експорту",
+            "12.75",
+            "Постачальник експорту",
+            "Активний"
+          ]
+        },
+        {
+          "resourceId": 6254,
+          "active": false,
+          "rowMatches": true,
+          "row": [
+            "6254",
+            "RES-XLS-ARCH-_1793182157931_T1",
+            "шт",
+            "Ресурс",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "Архівований"
+          ]
+        }
+      ],
+      "evidence": "docs\\audits\\2026-10-28\\resource-id-accepted-20261028-evidence\\TC-RES-XLS-ID-API-002.xlsx"
+    },
+    "TC-RES-XLS-ID-API-001": {
+      "headerMatchesRequirement": true,
+      "headers": [
+        "Ідентифікатор",
+        "Назва",
+        "Одиниця виміру",
+        "Категорія",
+        "Тип дії",
+        "Тип носія",
+        "Завод",
+        "Вага, гр",
+        "Постачальник",
+        "Статус"
+      ],
+      "legacyHeadersMatch": true,
+      "rowCount": 5667,
+      "positiveNonemptyUniqueIds": true,
+      "ownRows": [
+        {
+          "resourceId": 6253,
+          "active": true,
+          "rowMatches": true,
+          "row": [
+            "6253",
+            "RES-XLS-ACT-_1793182155372_T1",
+            "шт",
+            "Ресурс",
+            "Тестова дія",
+            "Тестовий носій",
+            "Завод експорту",
+            "12.75",
+            "Постачальник експорту",
+            "Активний"
+          ]
+        },
+        {
+          "resourceId": 6254,
+          "active": false,
+          "rowMatches": true,
+          "row": [
+            "6254",
+            "RES-XLS-ARCH-_1793182157931_T1",
+            "шт",
+            "Ресурс",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "Архівований"
+          ]
+        }
+      ],
+      "evidence": "docs\\audits\\2026-10-28\\resource-id-accepted-20261028-evidence\\TC-RES-XLS-ID-API-001.xlsx"
+    }
+  },
+  "tcmImport": {
+    "projectId": 1,
+    "remoteRunId": "resource-id-accepted-dev-20261028-r1",
+    "runName": "Ресурси — погоджений заголовок Ідентифікатор / dev / 2026-10-28",
+    "environment": "dev",
+    "suite": "resource-excel-export",
+    "buildName": "resource-id-accepted-dev-20261028-r1",
+    "results": [
+      {
+        "testCaseId": "TC-RES-XLS-ID-API-001",
+        "status": "PASS",
+        "durationMs": 13648,
+        "executedAt": "2026-10-28T12:09:20",
+        "errorMessage": null
+      },
+      {
+        "testCaseId": "TC-RES-XLS-ID-API-002",
+        "status": "PASS",
+        "durationMs": 4602,
+        "executedAt": "2026-10-28T12:09:34",
+        "errorMessage": null
+      },
+      {
+        "testCaseId": "TC-RES-XLS-ID-API-003",
+        "status": "PASS",
+        "durationMs": 1091,
+        "executedAt": "2026-10-28T12:09:19",
+        "errorMessage": null
+      },
+      {
+        "testCaseId": "TC-RES-XLS-ID-UI-001",
+        "status": "PASS",
+        "durationMs": 9346,
+        "executedAt": "2026-10-28T12:09:40",
+        "errorMessage": null
+      }
+    ]
+  },
+  "note": "Діагностика читає незмінені XLSX та не змінює фактичні TestNG статуси. Вимога заголовка явно погоджена користувачем."
+}

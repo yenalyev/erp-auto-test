@@ -1,0 +1,16 @@
+HTTP/1.1 200 OK
+Cache-Control=no-cache, no-store, max-age=0, must-revalidate
+Content-Length=735
+Content-Type=application/json
+Date=Tue, 27 Oct 2026 12:35:21 GMT
+Expires=0
+Pragma=no-cache
+Strict-Transport-Security=max-age=31536000 ; includeSubDomains
+Vary=Origin
+Vary=Access-Control-Request-Method
+Vary=Access-Control-Request-Headers
+X-Content-Type-Options=nosniff
+X-Frame-Options=DENY
+X-Xss-Protection=0
+
+{"content":[{"id":"9c90745f-6543-4606-93de-145d5c1185bc","firstName":null,"lastName":null,"rank":null,"enabled":true,"username":"3bat","createdTimestamp":"2026-06-29T08:16:22.437Z","grants":[{"id":2977,"name":"Перегляд локації","direct":false,"scopeKind":"SUBTREE","storage":{"id":65,"name":"ПМ Назік (3 бат)"},"storageKinds":null},{"id":2978,"name":"Логіст","direct":false,"scopeKind":"SUBTREE","storage":{"id":65,"name":"ПМ Назік (3 бат)"},"storageKinds":null},{"id":2980,"name":"Перегляд локації","direct":false,"scopeKind":"LOCATION","storage":{"id":477,"name":"Гніздо (3 Бат)"},"storageKinds":null}]}],"page":{"size":20,"number":0,"totalElements":1,"totalPages":1}}

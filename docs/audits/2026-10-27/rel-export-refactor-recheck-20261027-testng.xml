@@ -1,0 +1,2601 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testng-results ignored="0" total="18" passed="3" failed="15" skipped="0">
+  <reporter-output>
+  </reporter-output>
+  <suite started-at="2026-10-27T13:51:15 EET" name="Export data relocation columns" finished-at="2026-10-27T13:58:03 EET" duration-ms="408308">
+    <groups>
+    </groups>
+    <test started-at="2026-10-27T13:51:15 EET" name="Global relocation export API and real UI" finished-at="2026-10-27T13:58:03 EET" duration-ms="408308">
+      <class name="com.erp.tests.ui.RelocationExportColumnsUiTest">
+        <test-method is-config="true" signature="baseTestClassSetup()[pri:0, instance:com.erp.tests.ui.RelocationExportColumnsUiTest@515b9d4a]" started-at="2026-10-27T13:55:15 EET" name="baseTestClassSetup" finished-at="2026-10-27T13:55:34 EET" duration-ms="19470" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- baseTestClassSetup -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.RelocationExportColumnsUiTest@515b9d4a]" started-at="2026-10-27T13:55:34 EET" name="testSetup" finished-at="2026-10-27T13:55:34 EET" duration-ms="168" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="globalExportDownloadsCorrectColumnsAndAllKinds()[pri:1, instance:com.erp.tests.ui.RelocationExportColumnsUiTest@515b9d4a]" started-at="2026-10-27T13:55:34 EET" name="globalExportDownloadsCorrectColumnsAndAllKinds" finished-at="2026-10-27T13:55:38 EET" duration-ms="3431" status="FAIL">
+          <exception class="org.opentest4j.AssertionFailedError">
+            <message>
+              <![CDATA[[Exact order and unique headers] 
+Expecting actual:
+  ["ID",
+    "Надіслано",
+    "Отримано",
+    "Відправник",
+    "Група відправника",
+    "Отримувач",
+    "Група отримувача",
+    "Тип отримувача",
+    "Категорія",
+    "Назва",
+    "Кількість",
+    "Одиниця виміру",
+    "Накладна",
+    "Статус",
+    "Примітки",
+    "Постачальник",
+    "Тип БЧ",
+    "Тип Носія",
+    "Завод",
+    "Вага"]
+to contain exactly (and in same order):
+  ["ID",
+    "Надіслано",
+    "Отримано",
+    "Відправник",
+    "Група відправника",
+    "Отримувач",
+    "Група отримувача",
+    "Тип отримувача",
+    "Назва",
+    "Кількість",
+    "Категорія",
+    "Од. виміру",
+    "Накладна",
+    "Статус",
+    "Примітки",
+    "Постачальник",
+    "Тип БЧ",
+    "Тип Носія",
+    "Завод",
+    "Вага"]
+but some elements were not found:
+  ["Од. виміру"]
+and others were not expected:
+  ["Одиниця виміру"]
+]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[org.opentest4j.AssertionFailedError: [Exact order and unique headers] 
+Expecting actual:
+  ["ID",
+    "Надіслано",
+    "Отримано",
+    "Відправник",
+    "Група відправника",
+    "Отримувач",
+    "Група отримувача",
+    "Тип отримувача",
+    "Категорія",
+    "Назва",
+    "Кількість",
+    "Одиниця виміру",
+    "Накладна",
+    "Статус",
+    "Примітки",
+    "Постачальник",
+    "Тип БЧ",
+    "Тип Носія",
+    "Завод",
+    "Вага"]
+to contain exactly (and in same order):
+  ["ID",
+    "Надіслано",
+    "Отримано",
+    "Відправник",
+    "Група відправника",
+    "Отримувач",
+    "Група отримувача",
+    "Тип отримувача",
+    "Назва",
+    "Кількість",
+    "Категорія",
+    "Од. виміру",
+    "Накладна",
+    "Статус",
+    "Примітки",
+    "Постачальник",
+    "Тип БЧ",
+    "Тип Носія",
+    "Завод",
+    "Вага"]
+but some elements were not found:
+  ["Од. виміру"]
+and others were not expected:
+  ["Одиниця виміру"]
+
+at com.erp.utils.assertions.RelocationExportColumnsAssertions.rows(RelocationExportColumnsAssertions.java:33)
+at com.erp.utils.assertions.RelocationExportColumnsAssertions.ownedRows(RelocationExportColumnsAssertions.java:48)
+at com.erp.utils.assertions.RelocationExportColumnsAssertions.assertKinds(RelocationExportColumnsAssertions.java:53)
+at com.erp.tests.ui.RelocationExportColumnsUiTest.globalExportDownloadsCorrectColumnsAndAllKinds(RelocationExportColumnsUiTest.java:42)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:686)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
+at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
+at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:992)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)
+at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)
+at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+at org.testng.TestRunner.privateRun(TestRunner.java:739)
+at org.testng.TestRunner.run(TestRunner.java:614)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+at org.testng.TestNG.runSuites(TestNG.java:1112)
+at org.testng.TestNG.run(TestNG.java:1079)
+at org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:308)
+at org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:71)
+at org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:113)
+at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+]]>
+            </full-stacktrace>
+          </exception> <!-- org.opentest4j.AssertionFailedError -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- globalExportDownloadsCorrectColumnsAndAllKinds -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.RelocationExportColumnsUiTest@515b9d4a]" started-at="2026-10-27T13:55:38 EET" name="uiTestTeardown" finished-at="2026-10-27T13:55:38 EET" duration-ms="11" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.RelocationExportColumnsUiTest@515b9d4a]" started-at="2026-10-27T13:55:38 EET" name="testTeardown" finished-at="2026-10-27T13:55:38 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.RelocationExportColumnsUiTest@515b9d4a]" started-at="2026-10-27T13:55:38 EET" name="testSetup" finished-at="2026-10-27T13:55:38 EET" duration-ms="206" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="sentAndReceivedScreensMatchExportedResourceAmounts()[pri:2, instance:com.erp.tests.ui.RelocationExportColumnsUiTest@515b9d4a]" started-at="2026-10-27T13:55:38 EET" name="sentAndReceivedScreensMatchExportedResourceAmounts" finished-at="2026-10-27T13:55:55 EET" duration-ms="16738" status="FAIL">
+          <exception class="org.opentest4j.AssertionFailedError">
+            <message>
+              <![CDATA[[Exact order and unique headers] 
+Expecting actual:
+  ["ID",
+    "Надіслано",
+    "Отримано",
+    "Відправник",
+    "Група відправника",
+    "Отримувач",
+    "Група отримувача",
+    "Тип отримувача",
+    "Категорія",
+    "Назва",
+    "Кількість",
+    "Одиниця виміру",
+    "Накладна",
+    "Статус",
+    "Примітки",
+    "Постачальник",
+    "Тип БЧ",
+    "Тип Носія",
+    "Завод",
+    "Вага"]
+to contain exactly (and in same order):
+  ["ID",
+    "Надіслано",
+    "Отримано",
+    "Відправник",
+    "Група відправника",
+    "Отримувач",
+    "Група отримувача",
+    "Тип отримувача",
+    "Назва",
+    "Кількість",
+    "Категорія",
+    "Од. виміру",
+    "Накладна",
+    "Статус",
+    "Примітки",
+    "Постачальник",
+    "Тип БЧ",
+    "Тип Носія",
+    "Завод",
+    "Вага"]
+but some elements were not found:
+  ["Од. виміру"]
+and others were not expected:
+  ["Одиниця виміру"]
+]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[org.opentest4j.AssertionFailedError: [Exact order and unique headers] 
+Expecting actual:
+  ["ID",
+    "Надіслано",
+    "Отримано",
+    "Відправник",
+    "Група відправника",
+    "Отримувач",
+    "Група отримувача",
+    "Тип отримувача",
+    "Категорія",
+    "Назва",
+    "Кількість",
+    "Одиниця виміру",
+    "Накладна",
+    "Статус",
+    "Примітки",
+    "Постачальник",
+    "Тип БЧ",
+    "Тип Носія",
+    "Завод",
+    "Вага"]
+to contain exactly (and in same order):
+  ["ID",
+    "Надіслано",
+    "Отримано",
+    "Відправник",
+    "Група відправника",
+    "Отримувач",
+    "Група отримувача",
+    "Тип отримувача",
+    "Назва",
+    "Кількість",
+    "Категорія",
+    "Од. виміру",
+    "Накладна",
+    "Статус",
+    "Примітки",
+    "Постачальник",
+    "Тип БЧ",
+    "Тип Носія",
+    "Завод",
+    "Вага"]
+but some elements were not found:
+  ["Од. виміру"]
+and others were not expected:
+  ["Одиниця виміру"]
+
+at com.erp.utils.assertions.RelocationExportColumnsAssertions.rows(RelocationExportColumnsAssertions.java:33)
+at com.erp.utils.assertions.RelocationExportColumnsAssertions.ownedRows(RelocationExportColumnsAssertions.java:48)
+at com.erp.utils.assertions.RelocationExportColumnsAssertions.assertJournalMatches(RelocationExportColumnsAssertions.java:86)
+at com.erp.tests.ui.RelocationExportColumnsUiTest.sentAndReceivedScreensMatchExportedResourceAmounts(RelocationExportColumnsUiTest.java:84)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:686)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
+at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
+at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:992)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)
+at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)
+at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+at org.testng.TestRunner.privateRun(TestRunner.java:739)
+at org.testng.TestRunner.run(TestRunner.java:614)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+at org.testng.TestNG.runSuites(TestNG.java:1112)
+at org.testng.TestNG.run(TestNG.java:1079)
+at org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:308)
+at org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:71)
+at org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:113)
+at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+]]>
+            </full-stacktrace>
+          </exception> <!-- org.opentest4j.AssertionFailedError -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- sentAndReceivedScreensMatchExportedResourceAmounts -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.RelocationExportColumnsUiTest@515b9d4a]" started-at="2026-10-27T13:55:55 EET" name="uiTestTeardown" finished-at="2026-10-27T13:55:55 EET" duration-ms="9" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.RelocationExportColumnsUiTest@515b9d4a]" started-at="2026-10-27T13:55:55 EET" name="testTeardown" finished-at="2026-10-27T13:55:55 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.RelocationExportColumnsUiTest@515b9d4a]" started-at="2026-10-27T13:55:55 EET" name="testSetup" finished-at="2026-10-27T13:55:55 EET" duration-ms="174" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="globalCheckboxDefaultsOffAndSwitchesBatchRowsWithoutLosingQuantities()[pri:3, instance:com.erp.tests.ui.RelocationExportColumnsUiTest@515b9d4a]" started-at="2026-10-27T13:55:55 EET" name="globalCheckboxDefaultsOffAndSwitchesBatchRowsWithoutLosingQuantities" finished-at="2026-10-27T13:56:01 EET" duration-ms="5614" status="FAIL">
+          <exception class="java.lang.NumberFormatException">
+            <message>
+              <![CDATA[Character , is neither a decimal digit number, decimal point, nor "e" notation exponential mark.]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[java.lang.NumberFormatException: Character , is neither a decimal digit number, decimal point, nor "e" notation exponential mark.
+at java.base/java.math.BigDecimal.<init>(BigDecimal.java:608)
+at java.base/java.math.BigDecimal.<init>(BigDecimal.java:497)
+at java.base/java.math.BigDecimal.<init>(BigDecimal.java:903)
+at com.erp.tests.ui.RelocationExportColumnsUiTest.globalCheckboxDefaultsOffAndSwitchesBatchRowsWithoutLosingQuantities(RelocationExportColumnsUiTest.java:114)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:686)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
+at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
+at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:992)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)
+at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)
+at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+at org.testng.TestRunner.privateRun(TestRunner.java:739)
+at org.testng.TestRunner.run(TestRunner.java:614)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+at org.testng.TestNG.runSuites(TestNG.java:1112)
+at org.testng.TestNG.run(TestNG.java:1079)
+at org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:308)
+at org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:71)
+at org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:113)
+at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+]]>
+            </full-stacktrace>
+          </exception> <!-- java.lang.NumberFormatException -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- globalCheckboxDefaultsOffAndSwitchesBatchRowsWithoutLosingQuantities -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.RelocationExportColumnsUiTest@515b9d4a]" started-at="2026-10-27T13:56:01 EET" name="uiTestTeardown" finished-at="2026-10-27T13:56:01 EET" duration-ms="10" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.RelocationExportColumnsUiTest@515b9d4a]" started-at="2026-10-27T13:56:01 EET" name="testTeardown" finished-at="2026-10-27T13:56:01 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="cleanup()[pri:0, instance:com.erp.tests.ui.RelocationExportColumnsUiTest@515b9d4a]" started-at="2026-10-27T13:56:01 EET" name="cleanup" finished-at="2026-10-27T13:56:28 EET" duration-ms="27479" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanup -->
+        <test-method is-config="true" signature="classTeardown()[pri:0, instance:com.erp.tests.ui.RelocationExportColumnsUiTest@515b9d4a]" started-at="2026-10-27T13:56:28 EET" name="classTeardown" finished-at="2026-10-27T13:56:28 EET" duration-ms="9" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- classTeardown -->
+      </class> <!-- com.erp.tests.ui.RelocationExportColumnsUiTest -->
+      <class name="com.erp.tests.functional.relocation.RelocationBatchTechMapExportTest">
+        <test-method is-config="true" signature="baseTestClassSetup()[pri:0, instance:com.erp.tests.functional.relocation.RelocationBatchTechMapExportTest@23cd5d42]" started-at="2026-10-27T13:56:28 EET" name="baseTestClassSetup" finished-at="2026-10-27T13:56:28 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- baseTestClassSetup -->
+        <test-method is-config="true" signature="prepareExportScenario()[pri:0, instance:com.erp.tests.functional.relocation.RelocationBatchTechMapExportTest@23cd5d42]" started-at="2026-10-27T13:56:28 EET" name="prepareExportScenario" finished-at="2026-10-27T13:56:44 EET" depends-on-methods="com.erp.tests.BaseTest.baseTestClassSetup" duration-ms="15828" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- prepareExportScenario -->
+        <test-method is-config="true" signature="setupFunctionalContext()[pri:0, instance:com.erp.tests.functional.relocation.RelocationBatchTechMapExportTest@23cd5d42]" started-at="2026-10-27T13:56:28 EET" name="setupFunctionalContext" finished-at="2026-10-27T13:56:28 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- setupFunctionalContext -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.relocation.RelocationBatchTechMapExportTest@23cd5d42]" started-at="2026-10-27T13:56:44 EET" name="testSetup" finished-at="2026-10-27T13:56:44 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="exportHasBatchAndTechMapColumns()[pri:10, instance:com.erp.tests.functional.relocation.RelocationBatchTechMapExportTest@23cd5d42]" started-at="2026-10-27T13:56:44 EET" name="exportHasBatchAndTechMapColumns" finished-at="2026-10-27T13:56:45 EET" duration-ms="540" status="FAIL">
+          <exception class="org.opentest4j.AssertionFailedError">
+            <message>
+              <![CDATA[
+Expecting actual:
+  ["ID",
+    "Надіслано",
+    "Отримано",
+    "Відправник",
+    "Група відправника",
+    "Отримувач",
+    "Група отримувача",
+    "Тип отримувача",
+    "Категорія",
+    "Назва",
+    "Кількість",
+    "Одиниця виміру",
+    "Партія",
+    "Тех карта",
+    "Накладна",
+    "Статус",
+    "Примітки",
+    "Постачальник"]
+to contain exactly (and in same order):
+  ["ID",
+    "Надіслано",
+    "Отримано",
+    "Відправник",
+    "Група відправника",
+    "Отримувач",
+    "Група отримувача",
+    "Тип отримувача",
+    "Назва",
+    "Кількість",
+    "Категорія",
+    "Од. виміру",
+    "Партія",
+    "Тех карта",
+    "Накладна",
+    "Статус",
+    "Примітки",
+    "Постачальник"]
+but some elements were not found:
+  ["Од. виміру"]
+and others were not expected:
+  ["Одиниця виміру"]
+]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[org.opentest4j.AssertionFailedError: 
+Expecting actual:
+  ["ID",
+    "Надіслано",
+    "Отримано",
+    "Відправник",
+    "Група відправника",
+    "Отримувач",
+    "Група отримувача",
+    "Тип отримувача",
+    "Категорія",
+    "Назва",
+    "Кількість",
+    "Одиниця виміру",
+    "Партія",
+    "Тех карта",
+    "Накладна",
+    "Статус",
+    "Примітки",
+    "Постачальник"]
+to contain exactly (and in same order):
+  ["ID",
+    "Надіслано",
+    "Отримано",
+    "Відправник",
+    "Група відправника",
+    "Отримувач",
+    "Група отримувача",
+    "Тип отримувача",
+    "Назва",
+    "Кількість",
+    "Категорія",
+    "Од. виміру",
+    "Партія",
+    "Тех карта",
+    "Накладна",
+    "Статус",
+    "Примітки",
+    "Постачальник"]
+but some elements were not found:
+  ["Од. виміру"]
+and others were not expected:
+  ["Одиниця виміру"]
+
+at com.erp.tests.functional.relocation.RelocationBatchTechMapExportTest.exportHasBatchAndTechMapColumns(RelocationBatchTechMapExportTest.java:153)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:686)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
+at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
+at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:992)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)
+at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)
+at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+at org.testng.TestRunner.privateRun(TestRunner.java:739)
+at org.testng.TestRunner.run(TestRunner.java:614)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+at org.testng.TestNG.runSuites(TestNG.java:1112)
+at org.testng.TestNG.run(TestNG.java:1079)
+at org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:308)
+at org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:71)
+at org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:113)
+at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+]]>
+            </full-stacktrace>
+          </exception> <!-- org.opentest4j.AssertionFailedError -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- exportHasBatchAndTechMapColumns -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.relocation.RelocationBatchTechMapExportTest@23cd5d42]" started-at="2026-10-27T13:56:45 EET" name="testTeardown" finished-at="2026-10-27T13:56:45 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.relocation.RelocationBatchTechMapExportTest@23cd5d42]" started-at="2026-10-27T13:56:45 EET" name="testSetup" finished-at="2026-10-27T13:56:45 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="oneResourceExportsOneRowPerProducedBatchWithItsTechMap()[pri:20, instance:com.erp.tests.functional.relocation.RelocationBatchTechMapExportTest@23cd5d42]" started-at="2026-10-27T13:56:45 EET" name="oneResourceExportsOneRowPerProducedBatchWithItsTechMap" finished-at="2026-10-27T13:56:46 EET" duration-ms="1563" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- oneResourceExportsOneRowPerProducedBatchWithItsTechMap -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.relocation.RelocationBatchTechMapExportTest@23cd5d42]" started-at="2026-10-27T13:56:46 EET" name="testTeardown" finished-at="2026-10-27T13:56:46 EET" duration-ms="7" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.relocation.RelocationBatchTechMapExportTest@23cd5d42]" started-at="2026-10-27T13:56:46 EET" name="testSetup" finished-at="2026-10-27T13:56:46 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="multiResourceExportKeepsBatchRowsUnderTheirOwnResource()[pri:25, instance:com.erp.tests.functional.relocation.RelocationBatchTechMapExportTest@23cd5d42]" started-at="2026-10-27T13:56:46 EET" name="multiResourceExportKeepsBatchRowsUnderTheirOwnResource" finished-at="2026-10-27T13:56:47 EET" duration-ms="486" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- multiResourceExportKeepsBatchRowsUnderTheirOwnResource -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.relocation.RelocationBatchTechMapExportTest@23cd5d42]" started-at="2026-10-27T13:56:47 EET" name="testTeardown" finished-at="2026-10-27T13:56:47 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.relocation.RelocationBatchTechMapExportTest@23cd5d42]" started-at="2026-10-27T13:56:47 EET" name="testSetup" finished-at="2026-10-27T13:56:47 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="externalBatchExportsWithoutUnrelatedTechMap()[pri:30, instance:com.erp.tests.functional.relocation.RelocationBatchTechMapExportTest@23cd5d42]" started-at="2026-10-27T13:56:47 EET" name="externalBatchExportsWithoutUnrelatedTechMap" finished-at="2026-10-27T13:56:47 EET" duration-ms="451" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- externalBatchExportsWithoutUnrelatedTechMap -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.relocation.RelocationBatchTechMapExportTest@23cd5d42]" started-at="2026-10-27T13:56:47 EET" name="testTeardown" finished-at="2026-10-27T13:56:47 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method signature="defaultAndFalseAggregateBatchesWithoutChangingRelocation()[pri:40, instance:com.erp.tests.functional.relocation.RelocationBatchTechMapExportTest@23cd5d42]" started-at="2026-10-27T13:56:47 EET" name="defaultAndFalseAggregateBatchesWithoutChangingRelocation" finished-at="2026-10-27T13:56:50 EET" duration-ms="2801" status="FAIL">
+          <exception class="org.assertj.core.error.AssertJMultipleFailuresError">
+            <message>
+              <![CDATA[
+Multiple Failures (4 failures)
+-- failure 1 --
+[Headers for mode omitted] 
+Expecting actual:
+  ["ID",
+    "Надіслано",
+    "Отримано",
+    "Відправник",
+    "Група відправника",
+    "Отримувач",
+    "Група отримувача",
+    "Тип отримувача",
+    "Категорія",
+    "Назва",
+    "Кількість",
+    "Одиниця виміру",
+    "Накладна",
+    "Статус",
+    "Примітки",
+    "Постачальник"]
+to contain exactly (and in same order):
+  ["ID",
+    "Надіслано",
+    "Отримано",
+    "Відправник",
+    "Група відправника",
+    "Отримувач",
+    "Група отримувача",
+    "Тип отримувача",
+    "Назва",
+    "Кількість",
+    "Категорія",
+    "Од. виміру",
+    "Накладна",
+    "Статус",
+    "Примітки",
+    "Постачальник"]
+but some elements were not found:
+  ["Од. виміру"]
+and others were not expected:
+  ["Одиниця виміру"]
+at RelocationBatchTechMapExportTest.lambda$defaultAndFalseAggregateBatchesWithoutChangingRelocation$11(RelocationBatchTechMapExportTest.java:251)
+-- failure 2 --
+[Headers for mode false] 
+Expecting actual:
+  ["ID",
+    "Надіслано",
+    "Отримано",
+    "Відправник",
+    "Група відправника",
+    "Отримувач",
+    "Група отримувача",
+    "Тип отримувача",
+    "Категорія",
+    "Назва",
+    "Кількість",
+    "Одиниця виміру",
+    "Накладна",
+    "Статус",
+    "Примітки",
+    "Постачальник"]
+to contain exactly (and in same order):
+  ["ID",
+    "Надіслано",
+    "Отримано",
+    "Відправник",
+    "Група відправника",
+    "Отримувач",
+    "Група отримувача",
+    "Тип отримувача",
+    "Назва",
+    "Кількість",
+    "Категорія",
+    "Од. виміру",
+    "Накладна",
+    "Статус",
+    "Примітки",
+    "Постачальник"]
+but some elements were not found:
+  ["Од. виміру"]
+and others were not expected:
+  ["Одиниця виміру"]
+at RelocationBatchTechMapExportTest.lambda$defaultAndFalseAggregateBatchesWithoutChangingRelocation$11(RelocationBatchTechMapExportTest.java:251)
+-- failure 3 --
+[Headers for mode true] 
+Expecting actual:
+  ["ID",
+    "Надіслано",
+    "Отримано",
+    "Відправник",
+    "Група відправника",
+    "Отримувач",
+    "Група отримувача",
+    "Тип отримувача",
+    "Категорія",
+    "Назва",
+    "Кількість",
+    "Одиниця виміру",
+    "Партія",
+    "Тех карта",
+    "Накладна",
+    "Статус",
+    "Примітки",
+    "Постачальник"]
+to contain exactly (and in same order):
+  ["ID",
+    "Надіслано",
+    "Отримано",
+    "Відправник",
+    "Група відправника",
+    "Отримувач",
+    "Група отримувача",
+    "Тип отримувача",
+    "Назва",
+    "Кількість",
+    "Категорія",
+    "Од. виміру",
+    "Партія",
+    "Тех карта",
+    "Накладна",
+    "Статус",
+    "Примітки",
+    "Постачальник"]
+but some elements were not found:
+  ["Од. виміру"]
+and others were not expected:
+  ["Одиниця виміру"]
+at RelocationBatchTechMapExportTest.lambda$defaultAndFalseAggregateBatchesWithoutChangingRelocation$11(RelocationBatchTechMapExportTest.java:251)
+-- failure 4 --
+[Headers for mode false] 
+Expecting actual:
+  ["ID",
+    "Надіслано",
+    "Отримано",
+    "Відправник",
+    "Група відправника",
+    "Отримувач",
+    "Група отримувача",
+    "Тип отримувача",
+    "Категорія",
+    "Назва",
+    "Кількість",
+    "Одиниця виміру",
+    "Накладна",
+    "Статус",
+    "Примітки",
+    "Постачальник"]
+to contain exactly (and in same order):
+  ["ID",
+    "Надіслано",
+    "Отримано",
+    "Відправник",
+    "Група відправника",
+    "Отримувач",
+    "Група отримувача",
+    "Тип отримувача",
+    "Назва",
+    "Кількість",
+    "Категорія",
+    "Од. виміру",
+    "Накладна",
+    "Статус",
+    "Примітки",
+    "Постачальник"]
+but some elements were not found:
+  ["Од. виміру"]
+and others were not expected:
+  ["Одиниця виміру"]
+at RelocationBatchTechMapExportTest.lambda$defaultAndFalseAggregateBatchesWithoutChangingRelocation$11(RelocationBatchTechMapExportTest.java:251)]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[org.assertj.core.error.AssertJMultipleFailuresError: 
+Multiple Failures (4 failures)
+-- failure 1 --
+[Headers for mode omitted] 
+Expecting actual:
+  ["ID",
+    "Надіслано",
+    "Отримано",
+    "Відправник",
+    "Група відправника",
+    "Отримувач",
+    "Група отримувача",
+    "Тип отримувача",
+    "Категорія",
+    "Назва",
+    "Кількість",
+    "Одиниця виміру",
+    "Накладна",
+    "Статус",
+    "Примітки",
+    "Постачальник"]
+to contain exactly (and in same order):
+  ["ID",
+    "Надіслано",
+    "Отримано",
+    "Відправник",
+    "Група відправника",
+    "Отримувач",
+    "Група отримувача",
+    "Тип отримувача",
+    "Назва",
+    "Кількість",
+    "Категорія",
+    "Од. виміру",
+    "Накладна",
+    "Статус",
+    "Примітки",
+    "Постачальник"]
+but some elements were not found:
+  ["Од. виміру"]
+and others were not expected:
+  ["Одиниця виміру"]
+at RelocationBatchTechMapExportTest.lambda$defaultAndFalseAggregateBatchesWithoutChangingRelocation$11(RelocationBatchTechMapExportTest.java:251)
+-- failure 2 --
+[Headers for mode false] 
+Expecting actual:
+  ["ID",
+    "Надіслано",
+    "Отримано",
+    "Відправник",
+    "Група відправника",
+    "Отримувач",
+    "Група отримувача",
+    "Тип отримувача",
+    "Категорія",
+    "Назва",
+    "Кількість",
+    "Одиниця виміру",
+    "Накладна",
+    "Статус",
+    "Примітки",
+    "Постачальник"]
+to contain exactly (and in same order):
+  ["ID",
+    "Надіслано",
+    "Отримано",
+    "Відправник",
+    "Група відправника",
+    "Отримувач",
+    "Група отримувача",
+    "Тип отримувача",
+    "Назва",
+    "Кількість",
+    "Категорія",
+    "Од. виміру",
+    "Накладна",
+    "Статус",
+    "Примітки",
+    "Постачальник"]
+but some elements were not found:
+  ["Од. виміру"]
+and others were not expected:
+  ["Одиниця виміру"]
+at RelocationBatchTechMapExportTest.lambda$defaultAndFalseAggregateBatchesWithoutChangingRelocation$11(RelocationBatchTechMapExportTest.java:251)
+-- failure 3 --
+[Headers for mode true] 
+Expecting actual:
+  ["ID",
+    "Надіслано",
+    "Отримано",
+    "Відправник",
+    "Група відправника",
+    "Отримувач",
+    "Група отримувача",
+    "Тип отримувача",
+    "Категорія",
+    "Назва",
+    "Кількість",
+    "Одиниця виміру",
+    "Партія",
+    "Тех карта",
+    "Накладна",
+    "Статус",
+    "Примітки",
+    "Постачальник"]
+to contain exactly (and in same order):
+  ["ID",
+    "Надіслано",
+    "Отримано",
+    "Відправник",
+    "Група відправника",
+    "Отримувач",
+    "Група отримувача",
+    "Тип отримувача",
+    "Назва",
+    "Кількість",
+    "Категорія",
+    "Од. виміру",
+    "Партія",
+    "Тех карта",
+    "Накладна",
+    "Статус",
+    "Примітки",
+    "Постачальник"]
+but some elements were not found:
+  ["Од. виміру"]
+and others were not expected:
+  ["Одиниця виміру"]
+at RelocationBatchTechMapExportTest.lambda$defaultAndFalseAggregateBatchesWithoutChangingRelocation$11(RelocationBatchTechMapExportTest.java:251)
+-- failure 4 --
+[Headers for mode false] 
+Expecting actual:
+  ["ID",
+    "Надіслано",
+    "Отримано",
+    "Відправник",
+    "Група відправника",
+    "Отримувач",
+    "Група отримувача",
+    "Тип отримувача",
+    "Категорія",
+    "Назва",
+    "Кількість",
+    "Одиниця виміру",
+    "Накладна",
+    "Статус",
+    "Примітки",
+    "Постачальник"]
+to contain exactly (and in same order):
+  ["ID",
+    "Надіслано",
+    "Отримано",
+    "Відправник",
+    "Група відправника",
+    "Отримувач",
+    "Група отримувача",
+    "Тип отримувача",
+    "Назва",
+    "Кількість",
+    "Категорія",
+    "Од. виміру",
+    "Накладна",
+    "Статус",
+    "Примітки",
+    "Постачальник"]
+but some elements were not found:
+  ["Од. виміру"]
+and others were not expected:
+  ["Одиниця виміру"]
+at RelocationBatchTechMapExportTest.lambda$defaultAndFalseAggregateBatchesWithoutChangingRelocation$11(RelocationBatchTechMapExportTest.java:251)
+at com.erp.tests.functional.relocation.RelocationBatchTechMapExportTest.defaultAndFalseAggregateBatchesWithoutChangingRelocation(RelocationBatchTechMapExportTest.java:255)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:686)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
+at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
+at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:992)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)
+at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)
+at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+at org.testng.TestRunner.privateRun(TestRunner.java:739)
+at org.testng.TestRunner.run(TestRunner.java:614)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+at org.testng.TestNG.runSuites(TestNG.java:1112)
+at org.testng.TestNG.run(TestNG.java:1079)
+at org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:308)
+at org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:71)
+at org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:113)
+at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+]]>
+            </full-stacktrace>
+          </exception> <!-- org.assertj.core.error.AssertJMultipleFailuresError -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- defaultAndFalseAggregateBatchesWithoutChangingRelocation -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.relocation.RelocationBatchTechMapExportTest@23cd5d42]" started-at="2026-10-27T13:56:47 EET" name="testSetup" finished-at="2026-10-27T13:56:47 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.relocation.RelocationBatchTechMapExportTest@23cd5d42]" started-at="2026-10-27T13:56:50 EET" name="testTeardown" finished-at="2026-10-27T13:56:50 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.relocation.RelocationBatchTechMapExportTest@23cd5d42]" started-at="2026-10-27T13:56:50 EET" name="testSetup" finished-at="2026-10-27T13:56:50 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="globalAndJournalExportsHaveIdenticalBaseRowsAndDenyAnonymous()[pri:50, instance:com.erp.tests.functional.relocation.RelocationBatchTechMapExportTest@23cd5d42]" started-at="2026-10-27T13:56:50 EET" name="globalAndJournalExportsHaveIdenticalBaseRowsAndDenyAnonymous" finished-at="2026-10-27T13:56:53 EET" duration-ms="3150" status="FAIL">
+          <exception class="org.assertj.core.error.AssertJMultipleFailuresError">
+            <message>
+              <![CDATA[
+Multiple Failures (4 failures)
+-- failure 1 --
+Expecting actual:
+  ["ID",
+    "Надіслано",
+    "Отримано",
+    "Відправник",
+    "Група відправника",
+    "Отримувач",
+    "Група отримувача",
+    "Тип отримувача",
+    "Категорія",
+    "Назва",
+    "Кількість",
+    "Одиниця виміру",
+    "Накладна",
+    "Статус",
+    "Примітки",
+    "Постачальник"]
+to contain exactly (and in same order):
+  ["ID",
+    "Надіслано",
+    "Отримано",
+    "Відправник",
+    "Група відправника",
+    "Отримувач",
+    "Група отримувача",
+    "Тип отримувача",
+    "Назва",
+    "Кількість",
+    "Категорія",
+    "Од. виміру",
+    "Накладна",
+    "Статус",
+    "Примітки",
+    "Постачальник"]
+but some elements were not found:
+  ["Од. виміру"]
+and others were not expected:
+  ["Одиниця виміру"]
+at RelocationBatchTechMapExportTest.globalAndJournalExportsHaveIdenticalBaseRowsAndDenyAnonymous(RelocationBatchTechMapExportTest.java:280)
+-- failure 2 --
+Expecting actual:
+  ["ID",
+    "Надіслано",
+    "Отримано",
+    "Відправник",
+    "Група відправника",
+    "Отримувач",
+    "Група отримувача",
+    "Тип отримувача",
+    "Категорія",
+    "Назва",
+    "Кількість",
+    "Одиниця виміру",
+    "Накладна",
+    "Статус",
+    "Примітки",
+    "Постачальник",
+    "Тип БЧ",
+    "Тип Носія",
+    "Завод",
+    "Вага"]
+to contain exactly (and in same order):
+  ["ID",
+    "Надіслано",
+    "Отримано",
+    "Відправник",
+    "Група відправника",
+    "Отримувач",
+    "Група отримувача",
+    "Тип отримувача",
+    "Назва",
+    "Кількість",
+    "Категорія",
+    "Од. виміру",
+    "Накладна",
+    "Статус",
+    "Примітки",
+    "Постачальник",
+    "Тип БЧ",
+    "Тип Носія",
+    "Завод",
+    "Вага"]
+but some elements were not found:
+  ["Од. виміру"]
+and others were not expected:
+  ["Одиниця виміру"]
+at RelocationBatchTechMapExportTest.globalAndJournalExportsHaveIdenticalBaseRowsAndDenyAnonymous(RelocationBatchTechMapExportTest.java:281)
+-- failure 3 --
+Expecting actual:
+  ["ID",
+    "Надіслано",
+    "Отримано",
+    "Відправник",
+    "Група відправника",
+    "Отримувач",
+    "Група отримувача",
+    "Тип отримувача",
+    "Категорія",
+    "Назва",
+    "Кількість",
+    "Одиниця виміру",
+    "Партія",
+    "Тех карта",
+    "Накладна",
+    "Статус",
+    "Примітки",
+    "Постачальник"]
+to contain exactly (and in same order):
+  ["ID",
+    "Надіслано",
+    "Отримано",
+    "Відправник",
+    "Група відправника",
+    "Отримувач",
+    "Група отримувача",
+    "Тип отримувача",
+    "Назва",
+    "Кількість",
+    "Категорія",
+    "Од. виміру",
+    "Партія",
+    "Тех карта",
+    "Накладна",
+    "Статус",
+    "Примітки",
+    "Постачальник"]
+but some elements were not found:
+  ["Од. виміру"]
+and others were not expected:
+  ["Одиниця виміру"]
+at RelocationBatchTechMapExportTest.globalAndJournalExportsHaveIdenticalBaseRowsAndDenyAnonymous(RelocationBatchTechMapExportTest.java:280)
+-- failure 4 --
+Expecting actual:
+  ["ID",
+    "Надіслано",
+    "Отримано",
+    "Відправник",
+    "Група відправника",
+    "Отримувач",
+    "Група отримувача",
+    "Тип отримувача",
+    "Категорія",
+    "Назва",
+    "Кількість",
+    "Одиниця виміру",
+    "Партія",
+    "Тех карта",
+    "Накладна",
+    "Статус",
+    "Примітки",
+    "Постачальник",
+    "Тип БЧ",
+    "Тип Носія",
+    "Завод",
+    "Вага"]
+to contain exactly (and in same order):
+  ["ID",
+    "Надіслано",
+    "Отримано",
+    "Відправник",
+    "Група відправника",
+    "Отримувач",
+    "Група отримувача",
+    "Тип отримувача",
+    "Назва",
+    "Кількість",
+    "Категорія",
+    "Од. виміру",
+    "Партія",
+    "Тех карта",
+    "Накладна",
+    "Статус",
+    "Примітки",
+    "Постачальник",
+    "Тип БЧ",
+    "Тип Носія",
+    "Завод",
+    "Вага"]
+but some elements were not found:
+  ["Од. виміру"]
+and others were not expected:
+  ["Одиниця виміру"]
+at RelocationBatchTechMapExportTest.globalAndJournalExportsHaveIdenticalBaseRowsAndDenyAnonymous(RelocationBatchTechMapExportTest.java:281)]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[org.assertj.core.error.AssertJMultipleFailuresError: 
+Multiple Failures (4 failures)
+-- failure 1 --
+Expecting actual:
+  ["ID",
+    "Надіслано",
+    "Отримано",
+    "Відправник",
+    "Група відправника",
+    "Отримувач",
+    "Група отримувача",
+    "Тип отримувача",
+    "Категорія",
+    "Назва",
+    "Кількість",
+    "Одиниця виміру",
+    "Накладна",
+    "Статус",
+    "Примітки",
+    "Постачальник"]
+to contain exactly (and in same order):
+  ["ID",
+    "Надіслано",
+    "Отримано",
+    "Відправник",
+    "Група відправника",
+    "Отримувач",
+    "Група отримувача",
+    "Тип отримувача",
+    "Назва",
+    "Кількість",
+    "Категорія",
+    "Од. виміру",
+    "Накладна",
+    "Статус",
+    "Примітки",
+    "Постачальник"]
+but some elements were not found:
+  ["Од. виміру"]
+and others were not expected:
+  ["Одиниця виміру"]
+at RelocationBatchTechMapExportTest.globalAndJournalExportsHaveIdenticalBaseRowsAndDenyAnonymous(RelocationBatchTechMapExportTest.java:280)
+-- failure 2 --
+Expecting actual:
+  ["ID",
+    "Надіслано",
+    "Отримано",
+    "Відправник",
+    "Група відправника",
+    "Отримувач",
+    "Група отримувача",
+    "Тип отримувача",
+    "Категорія",
+    "Назва",
+    "Кількість",
+    "Одиниця виміру",
+    "Накладна",
+    "Статус",
+    "Примітки",
+    "Постачальник",
+    "Тип БЧ",
+    "Тип Носія",
+    "Завод",
+    "Вага"]
+to contain exactly (and in same order):
+  ["ID",
+    "Надіслано",
+    "Отримано",
+    "Відправник",
+    "Група відправника",
+    "Отримувач",
+    "Група отримувача",
+    "Тип отримувача",
+    "Назва",
+    "Кількість",
+    "Категорія",
+    "Од. виміру",
+    "Накладна",
+    "Статус",
+    "Примітки",
+    "Постачальник",
+    "Тип БЧ",
+    "Тип Носія",
+    "Завод",
+    "Вага"]
+but some elements were not found:
+  ["Од. виміру"]
+and others were not expected:
+  ["Одиниця виміру"]
+at RelocationBatchTechMapExportTest.globalAndJournalExportsHaveIdenticalBaseRowsAndDenyAnonymous(RelocationBatchTechMapExportTest.java:281)
+-- failure 3 --
+Expecting actual:
+  ["ID",
+    "Надіслано",
+    "Отримано",
+    "Відправник",
+    "Група відправника",
+    "Отримувач",
+    "Група отримувача",
+    "Тип отримувача",
+    "Категорія",
+    "Назва",
+    "Кількість",
+    "Одиниця виміру",
+    "Партія",
+    "Тех карта",
+    "Накладна",
+    "Статус",
+    "Примітки",
+    "Постачальник"]
+to contain exactly (and in same order):
+  ["ID",
+    "Надіслано",
+    "Отримано",
+    "Відправник",
+    "Група відправника",
+    "Отримувач",
+    "Група отримувача",
+    "Тип отримувача",
+    "Назва",
+    "Кількість",
+    "Категорія",
+    "Од. виміру",
+    "Партія",
+    "Тех карта",
+    "Накладна",
+    "Статус",
+    "Примітки",
+    "Постачальник"]
+but some elements were not found:
+  ["Од. виміру"]
+and others were not expected:
+  ["Одиниця виміру"]
+at RelocationBatchTechMapExportTest.globalAndJournalExportsHaveIdenticalBaseRowsAndDenyAnonymous(RelocationBatchTechMapExportTest.java:280)
+-- failure 4 --
+Expecting actual:
+  ["ID",
+    "Надіслано",
+    "Отримано",
+    "Відправник",
+    "Група відправника",
+    "Отримувач",
+    "Група отримувача",
+    "Тип отримувача",
+    "Категорія",
+    "Назва",
+    "Кількість",
+    "Одиниця виміру",
+    "Партія",
+    "Тех карта",
+    "Накладна",
+    "Статус",
+    "Примітки",
+    "Постачальник",
+    "Тип БЧ",
+    "Тип Носія",
+    "Завод",
+    "Вага"]
+to contain exactly (and in same order):
+  ["ID",
+    "Надіслано",
+    "Отримано",
+    "Відправник",
+    "Група відправника",
+    "Отримувач",
+    "Група отримувача",
+    "Тип отримувача",
+    "Назва",
+    "Кількість",
+    "Категорія",
+    "Од. виміру",
+    "Партія",
+    "Тех карта",
+    "Накладна",
+    "Статус",
+    "Примітки",
+    "Постачальник",
+    "Тип БЧ",
+    "Тип Носія",
+    "Завод",
+    "Вага"]
+but some elements were not found:
+  ["Од. виміру"]
+and others were not expected:
+  ["Одиниця виміру"]
+at RelocationBatchTechMapExportTest.globalAndJournalExportsHaveIdenticalBaseRowsAndDenyAnonymous(RelocationBatchTechMapExportTest.java:281)
+at com.erp.tests.functional.relocation.RelocationBatchTechMapExportTest.globalAndJournalExportsHaveIdenticalBaseRowsAndDenyAnonymous(RelocationBatchTechMapExportTest.java:287)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:686)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
+at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
+at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:992)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)
+at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)
+at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+at org.testng.TestRunner.privateRun(TestRunner.java:739)
+at org.testng.TestRunner.run(TestRunner.java:614)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+at org.testng.TestNG.runSuites(TestNG.java:1112)
+at org.testng.TestNG.run(TestNG.java:1079)
+at org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:308)
+at org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:71)
+at org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:113)
+at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+]]>
+            </full-stacktrace>
+          </exception> <!-- org.assertj.core.error.AssertJMultipleFailuresError -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- globalAndJournalExportsHaveIdenticalBaseRowsAndDenyAnonymous -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.relocation.RelocationBatchTechMapExportTest@23cd5d42]" started-at="2026-10-27T13:56:53 EET" name="testTeardown" finished-at="2026-10-27T13:56:53 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="cleanupExportScenario()[pri:0, instance:com.erp.tests.functional.relocation.RelocationBatchTechMapExportTest@23cd5d42]" started-at="2026-10-27T13:56:53 EET" name="cleanupExportScenario" finished-at="2026-10-27T13:57:31 EET" duration-ms="37427" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupExportScenario -->
+        <test-method is-config="true" signature="classTeardown()[pri:0, instance:com.erp.tests.functional.relocation.RelocationBatchTechMapExportTest@23cd5d42]" started-at="2026-10-27T13:57:31 EET" name="classTeardown" finished-at="2026-10-27T13:57:31 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- classTeardown -->
+      </class> <!-- com.erp.tests.functional.relocation.RelocationBatchTechMapExportTest -->
+      <class name="com.erp.tests.functional.analytics.RelocationExportColumnsApiTest">
+        <test-method is-config="true" signature="globalSetup()[pri:0, instance:com.erp.tests.functional.analytics.RelocationExportColumnsApiTest@2a4f8009]" started-at="2026-10-27T13:51:04 EET" name="globalSetup" finished-at="2026-10-27T13:51:15 EET" duration-ms="10577" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- globalSetup -->
+        <test-method is-config="true" signature="baseTestClassSetup()[pri:0, instance:com.erp.tests.functional.analytics.RelocationExportColumnsApiTest@2a4f8009]" started-at="2026-10-27T13:51:15 EET" name="baseTestClassSetup" finished-at="2026-10-27T13:51:15 EET" duration-ms="11" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- baseTestClassSetup -->
+        <test-method is-config="true" signature="setupFunctionalContext()[pri:0, instance:com.erp.tests.functional.analytics.RelocationExportColumnsApiTest@2a4f8009]" started-at="2026-10-27T13:51:15 EET" name="setupFunctionalContext" finished-at="2026-10-27T13:51:15 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- setupFunctionalContext -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.analytics.RelocationExportColumnsApiTest@2a4f8009]" started-at="2026-10-27T13:51:15 EET" name="testSetup" finished-at="2026-10-27T13:51:15 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="exactHeadersAndColumnOrder()[pri:1, instance:com.erp.tests.functional.analytics.RelocationExportColumnsApiTest@2a4f8009]" started-at="2026-10-27T13:51:15 EET" name="exactHeadersAndColumnOrder" finished-at="2026-10-27T13:51:30 EET" duration-ms="14347" status="FAIL">
+          <exception class="org.opentest4j.AssertionFailedError">
+            <message>
+              <![CDATA[[Exact order and unique headers] 
+Expecting actual:
+  ["ID",
+    "Надіслано",
+    "Отримано",
+    "Відправник",
+    "Група відправника",
+    "Отримувач",
+    "Група отримувача",
+    "Тип отримувача",
+    "Категорія",
+    "Назва",
+    "Кількість",
+    "Одиниця виміру",
+    "Накладна",
+    "Статус",
+    "Примітки",
+    "Постачальник",
+    "Тип БЧ",
+    "Тип Носія",
+    "Завод",
+    "Вага"]
+to contain exactly (and in same order):
+  ["ID",
+    "Надіслано",
+    "Отримано",
+    "Відправник",
+    "Група відправника",
+    "Отримувач",
+    "Група отримувача",
+    "Тип отримувача",
+    "Назва",
+    "Кількість",
+    "Категорія",
+    "Од. виміру",
+    "Накладна",
+    "Статус",
+    "Примітки",
+    "Постачальник",
+    "Тип БЧ",
+    "Тип Носія",
+    "Завод",
+    "Вага"]
+but some elements were not found:
+  ["Од. виміру"]
+and others were not expected:
+  ["Одиниця виміру"]
+]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[org.opentest4j.AssertionFailedError: [Exact order and unique headers] 
+Expecting actual:
+  ["ID",
+    "Надіслано",
+    "Отримано",
+    "Відправник",
+    "Група відправника",
+    "Отримувач",
+    "Група отримувача",
+    "Тип отримувача",
+    "Категорія",
+    "Назва",
+    "Кількість",
+    "Одиниця виміру",
+    "Накладна",
+    "Статус",
+    "Примітки",
+    "Постачальник",
+    "Тип БЧ",
+    "Тип Носія",
+    "Завод",
+    "Вага"]
+to contain exactly (and in same order):
+  ["ID",
+    "Надіслано",
+    "Отримано",
+    "Відправник",
+    "Група відправника",
+    "Отримувач",
+    "Група отримувача",
+    "Тип отримувача",
+    "Назва",
+    "Кількість",
+    "Категорія",
+    "Од. виміру",
+    "Накладна",
+    "Статус",
+    "Примітки",
+    "Постачальник",
+    "Тип БЧ",
+    "Тип Носія",
+    "Завод",
+    "Вага"]
+but some elements were not found:
+  ["Од. виміру"]
+and others were not expected:
+  ["Одиниця виміру"]
+
+at com.erp.utils.assertions.RelocationExportColumnsAssertions.rows(RelocationExportColumnsAssertions.java:33)
+at com.erp.tests.functional.analytics.RelocationExportColumnsApiTest.exactHeadersAndColumnOrder(RelocationExportColumnsApiTest.java:31)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:686)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
+at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
+at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:992)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)
+at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)
+at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+at org.testng.TestRunner.privateRun(TestRunner.java:739)
+at org.testng.TestRunner.run(TestRunner.java:614)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+at org.testng.TestNG.runSuites(TestNG.java:1112)
+at org.testng.TestNG.run(TestNG.java:1079)
+at org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:308)
+at org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:71)
+at org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:113)
+at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+]]>
+            </full-stacktrace>
+          </exception> <!-- org.opentest4j.AssertionFailedError -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- exactHeadersAndColumnOrder -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.analytics.RelocationExportColumnsApiTest@2a4f8009]" started-at="2026-10-27T13:51:30 EET" name="testTeardown" finished-at="2026-10-27T13:51:30 EET" duration-ms="5" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.analytics.RelocationExportColumnsApiTest@2a4f8009]" started-at="2026-10-27T13:51:30 EET" name="testSetup" finished-at="2026-10-27T13:51:30 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="kindBelongsToRecipientRow()[pri:2, instance:com.erp.tests.functional.analytics.RelocationExportColumnsApiTest@2a4f8009]" started-at="2026-10-27T13:51:30 EET" name="kindBelongsToRecipientRow" finished-at="2026-10-27T13:51:55 EET" duration-ms="25204" status="FAIL">
+          <exception class="org.opentest4j.AssertionFailedError">
+            <message>
+              <![CDATA[[Exact order and unique headers] 
+Expecting actual:
+  ["ID",
+    "Надіслано",
+    "Отримано",
+    "Відправник",
+    "Група відправника",
+    "Отримувач",
+    "Група отримувача",
+    "Тип отримувача",
+    "Категорія",
+    "Назва",
+    "Кількість",
+    "Одиниця виміру",
+    "Накладна",
+    "Статус",
+    "Примітки",
+    "Постачальник",
+    "Тип БЧ",
+    "Тип Носія",
+    "Завод",
+    "Вага"]
+to contain exactly (and in same order):
+  ["ID",
+    "Надіслано",
+    "Отримано",
+    "Відправник",
+    "Група відправника",
+    "Отримувач",
+    "Група отримувача",
+    "Тип отримувача",
+    "Назва",
+    "Кількість",
+    "Категорія",
+    "Од. виміру",
+    "Накладна",
+    "Статус",
+    "Примітки",
+    "Постачальник",
+    "Тип БЧ",
+    "Тип Носія",
+    "Завод",
+    "Вага"]
+but some elements were not found:
+  ["Од. виміру"]
+and others were not expected:
+  ["Одиниця виміру"]
+]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[org.opentest4j.AssertionFailedError: [Exact order and unique headers] 
+Expecting actual:
+  ["ID",
+    "Надіслано",
+    "Отримано",
+    "Відправник",
+    "Група відправника",
+    "Отримувач",
+    "Група отримувача",
+    "Тип отримувача",
+    "Категорія",
+    "Назва",
+    "Кількість",
+    "Одиниця виміру",
+    "Накладна",
+    "Статус",
+    "Примітки",
+    "Постачальник",
+    "Тип БЧ",
+    "Тип Носія",
+    "Завод",
+    "Вага"]
+to contain exactly (and in same order):
+  ["ID",
+    "Надіслано",
+    "Отримано",
+    "Відправник",
+    "Група відправника",
+    "Отримувач",
+    "Група отримувача",
+    "Тип отримувача",
+    "Назва",
+    "Кількість",
+    "Категорія",
+    "Од. виміру",
+    "Накладна",
+    "Статус",
+    "Примітки",
+    "Постачальник",
+    "Тип БЧ",
+    "Тип Носія",
+    "Завод",
+    "Вага"]
+but some elements were not found:
+  ["Од. виміру"]
+and others were not expected:
+  ["Одиниця виміру"]
+
+at com.erp.utils.assertions.RelocationExportColumnsAssertions.rows(RelocationExportColumnsAssertions.java:33)
+at com.erp.utils.assertions.RelocationExportColumnsAssertions.ownedRows(RelocationExportColumnsAssertions.java:48)
+at com.erp.utils.assertions.RelocationExportColumnsAssertions.assertKinds(RelocationExportColumnsAssertions.java:53)
+at com.erp.tests.functional.analytics.RelocationExportColumnsApiTest.kindBelongsToRecipientRow(RelocationExportColumnsApiTest.java:37)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:686)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
+at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
+at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:992)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)
+at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)
+at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+at org.testng.TestRunner.privateRun(TestRunner.java:739)
+at org.testng.TestRunner.run(TestRunner.java:614)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+at org.testng.TestNG.runSuites(TestNG.java:1112)
+at org.testng.TestNG.run(TestNG.java:1079)
+at org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:308)
+at org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:71)
+at org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:113)
+at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+]]>
+            </full-stacktrace>
+          </exception> <!-- org.opentest4j.AssertionFailedError -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- kindBelongsToRecipientRow -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.analytics.RelocationExportColumnsApiTest@2a4f8009]" started-at="2026-10-27T13:51:55 EET" name="testTeardown" finished-at="2026-10-27T13:51:55 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.analytics.RelocationExportColumnsApiTest@2a4f8009]" started-at="2026-10-27T13:51:55 EET" name="testSetup" finished-at="2026-10-27T13:51:55 EET" duration-ms="4" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="recipientGroupsAcrossAllKinds()[pri:3, instance:com.erp.tests.functional.analytics.RelocationExportColumnsApiTest@2a4f8009]" started-at="2026-10-27T13:51:55 EET" name="recipientGroupsAcrossAllKinds" finished-at="2026-10-27T13:52:55 EET" duration-ms="59881" status="FAIL">
+          <exception class="org.opentest4j.AssertionFailedError">
+            <message>
+              <![CDATA[[Exact order and unique headers] 
+Expecting actual:
+  ["ID",
+    "Надіслано",
+    "Отримано",
+    "Відправник",
+    "Група відправника",
+    "Отримувач",
+    "Група отримувача",
+    "Тип отримувача",
+    "Категорія",
+    "Назва",
+    "Кількість",
+    "Одиниця виміру",
+    "Накладна",
+    "Статус",
+    "Примітки",
+    "Постачальник",
+    "Тип БЧ",
+    "Тип Носія",
+    "Завод",
+    "Вага"]
+to contain exactly (and in same order):
+  ["ID",
+    "Надіслано",
+    "Отримано",
+    "Відправник",
+    "Група відправника",
+    "Отримувач",
+    "Група отримувача",
+    "Тип отримувача",
+    "Назва",
+    "Кількість",
+    "Категорія",
+    "Од. виміру",
+    "Накладна",
+    "Статус",
+    "Примітки",
+    "Постачальник",
+    "Тип БЧ",
+    "Тип Носія",
+    "Завод",
+    "Вага"]
+but some elements were not found:
+  ["Од. виміру"]
+and others were not expected:
+  ["Одиниця виміру"]
+]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[org.opentest4j.AssertionFailedError: [Exact order and unique headers] 
+Expecting actual:
+  ["ID",
+    "Надіслано",
+    "Отримано",
+    "Відправник",
+    "Група відправника",
+    "Отримувач",
+    "Група отримувача",
+    "Тип отримувача",
+    "Категорія",
+    "Назва",
+    "Кількість",
+    "Одиниця виміру",
+    "Накладна",
+    "Статус",
+    "Примітки",
+    "Постачальник",
+    "Тип БЧ",
+    "Тип Носія",
+    "Завод",
+    "Вага"]
+to contain exactly (and in same order):
+  ["ID",
+    "Надіслано",
+    "Отримано",
+    "Відправник",
+    "Група відправника",
+    "Отримувач",
+    "Група отримувача",
+    "Тип отримувача",
+    "Назва",
+    "Кількість",
+    "Категорія",
+    "Од. виміру",
+    "Накладна",
+    "Статус",
+    "Примітки",
+    "Постачальник",
+    "Тип БЧ",
+    "Тип Носія",
+    "Завод",
+    "Вага"]
+but some elements were not found:
+  ["Од. виміру"]
+and others were not expected:
+  ["Одиниця виміру"]
+
+at com.erp.utils.assertions.RelocationExportColumnsAssertions.rows(RelocationExportColumnsAssertions.java:33)
+at com.erp.utils.assertions.RelocationExportColumnsAssertions.ownedRows(RelocationExportColumnsAssertions.java:48)
+at com.erp.utils.assertions.RelocationExportColumnsAssertions.assertGroups(RelocationExportColumnsAssertions.java:62)
+at com.erp.tests.functional.analytics.RelocationExportColumnsApiTest.recipientGroupsAcrossAllKinds(RelocationExportColumnsApiTest.java:44)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:686)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
+at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
+at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:992)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)
+at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)
+at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+at org.testng.TestRunner.privateRun(TestRunner.java:739)
+at org.testng.TestRunner.run(TestRunner.java:614)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+at org.testng.TestNG.runSuites(TestNG.java:1112)
+at org.testng.TestNG.run(TestNG.java:1079)
+at org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:308)
+at org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:71)
+at org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:113)
+at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+]]>
+            </full-stacktrace>
+          </exception> <!-- org.opentest4j.AssertionFailedError -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- recipientGroupsAcrossAllKinds -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.analytics.RelocationExportColumnsApiTest@2a4f8009]" started-at="2026-10-27T13:52:55 EET" name="testTeardown" finished-at="2026-10-27T13:52:55 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.analytics.RelocationExportColumnsApiTest@2a4f8009]" started-at="2026-10-27T13:52:55 EET" name="testSetup" finished-at="2026-10-27T13:52:55 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="senderGroupsAreIndependentOfRecipientGroups()[pri:4, instance:com.erp.tests.functional.analytics.RelocationExportColumnsApiTest@2a4f8009]" started-at="2026-10-27T13:52:55 EET" name="senderGroupsAreIndependentOfRecipientGroups" finished-at="2026-10-27T13:52:56 EET" duration-ms="1047" status="FAIL">
+          <exception class="org.opentest4j.AssertionFailedError">
+            <message>
+              <![CDATA[[Exact order and unique headers] 
+Expecting actual:
+  ["ID",
+    "Надіслано",
+    "Отримано",
+    "Відправник",
+    "Група відправника",
+    "Отримувач",
+    "Група отримувача",
+    "Тип отримувача",
+    "Категорія",
+    "Назва",
+    "Кількість",
+    "Одиниця виміру",
+    "Накладна",
+    "Статус",
+    "Примітки",
+    "Постачальник",
+    "Тип БЧ",
+    "Тип Носія",
+    "Завод",
+    "Вага"]
+to contain exactly (and in same order):
+  ["ID",
+    "Надіслано",
+    "Отримано",
+    "Відправник",
+    "Група відправника",
+    "Отримувач",
+    "Група отримувача",
+    "Тип отримувача",
+    "Назва",
+    "Кількість",
+    "Категорія",
+    "Од. виміру",
+    "Накладна",
+    "Статус",
+    "Примітки",
+    "Постачальник",
+    "Тип БЧ",
+    "Тип Носія",
+    "Завод",
+    "Вага"]
+but some elements were not found:
+  ["Од. виміру"]
+and others were not expected:
+  ["Одиниця виміру"]
+]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[org.opentest4j.AssertionFailedError: [Exact order and unique headers] 
+Expecting actual:
+  ["ID",
+    "Надіслано",
+    "Отримано",
+    "Відправник",
+    "Група відправника",
+    "Отримувач",
+    "Група отримувача",
+    "Тип отримувача",
+    "Категорія",
+    "Назва",
+    "Кількість",
+    "Одиниця виміру",
+    "Накладна",
+    "Статус",
+    "Примітки",
+    "Постачальник",
+    "Тип БЧ",
+    "Тип Носія",
+    "Завод",
+    "Вага"]
+to contain exactly (and in same order):
+  ["ID",
+    "Надіслано",
+    "Отримано",
+    "Відправник",
+    "Група відправника",
+    "Отримувач",
+    "Група отримувача",
+    "Тип отримувача",
+    "Назва",
+    "Кількість",
+    "Категорія",
+    "Од. виміру",
+    "Накладна",
+    "Статус",
+    "Примітки",
+    "Постачальник",
+    "Тип БЧ",
+    "Тип Носія",
+    "Завод",
+    "Вага"]
+but some elements were not found:
+  ["Од. виміру"]
+and others were not expected:
+  ["Одиниця виміру"]
+
+at com.erp.utils.assertions.RelocationExportColumnsAssertions.rows(RelocationExportColumnsAssertions.java:33)
+at com.erp.utils.assertions.RelocationExportColumnsAssertions.ownedRows(RelocationExportColumnsAssertions.java:48)
+at com.erp.utils.assertions.RelocationExportColumnsAssertions.assertGroups(RelocationExportColumnsAssertions.java:62)
+at com.erp.tests.functional.analytics.RelocationExportColumnsApiTest.senderGroupsAreIndependentOfRecipientGroups(RelocationExportColumnsApiTest.java:51)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:686)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
+at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
+at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:992)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)
+at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)
+at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+at org.testng.TestRunner.privateRun(TestRunner.java:739)
+at org.testng.TestRunner.run(TestRunner.java:614)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+at org.testng.TestNG.runSuites(TestNG.java:1112)
+at org.testng.TestNG.run(TestNG.java:1079)
+at org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:308)
+at org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:71)
+at org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:113)
+at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+]]>
+            </full-stacktrace>
+          </exception> <!-- org.opentest4j.AssertionFailedError -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- senderGroupsAreIndependentOfRecipientGroups -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.analytics.RelocationExportColumnsApiTest@2a4f8009]" started-at="2026-10-27T13:52:56 EET" name="testTeardown" finished-at="2026-10-27T13:52:56 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.analytics.RelocationExportColumnsApiTest@2a4f8009]" started-at="2026-10-27T13:52:56 EET" name="testSetup" finished-at="2026-10-27T13:52:56 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="excelMatchesBothJournalTabsWithoutDuplicatingBatchRows()[pri:5, instance:com.erp.tests.functional.analytics.RelocationExportColumnsApiTest@2a4f8009]" started-at="2026-10-27T13:52:56 EET" name="excelMatchesBothJournalTabsWithoutDuplicatingBatchRows" finished-at="2026-10-27T13:53:01 EET" duration-ms="5271" status="FAIL">
+          <exception class="org.opentest4j.AssertionFailedError">
+            <message>
+              <![CDATA[[Exact order and unique headers] 
+Expecting actual:
+  ["ID",
+    "Надіслано",
+    "Отримано",
+    "Відправник",
+    "Група відправника",
+    "Отримувач",
+    "Група отримувача",
+    "Тип отримувача",
+    "Категорія",
+    "Назва",
+    "Кількість",
+    "Одиниця виміру",
+    "Накладна",
+    "Статус",
+    "Примітки",
+    "Постачальник",
+    "Тип БЧ",
+    "Тип Носія",
+    "Завод",
+    "Вага"]
+to contain exactly (and in same order):
+  ["ID",
+    "Надіслано",
+    "Отримано",
+    "Відправник",
+    "Група відправника",
+    "Отримувач",
+    "Група отримувача",
+    "Тип отримувача",
+    "Назва",
+    "Кількість",
+    "Категорія",
+    "Од. виміру",
+    "Накладна",
+    "Статус",
+    "Примітки",
+    "Постачальник",
+    "Тип БЧ",
+    "Тип Носія",
+    "Завод",
+    "Вага"]
+but some elements were not found:
+  ["Од. виміру"]
+and others were not expected:
+  ["Одиниця виміру"]
+]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[org.opentest4j.AssertionFailedError: [Exact order and unique headers] 
+Expecting actual:
+  ["ID",
+    "Надіслано",
+    "Отримано",
+    "Відправник",
+    "Група відправника",
+    "Отримувач",
+    "Група отримувача",
+    "Тип отримувача",
+    "Категорія",
+    "Назва",
+    "Кількість",
+    "Одиниця виміру",
+    "Накладна",
+    "Статус",
+    "Примітки",
+    "Постачальник",
+    "Тип БЧ",
+    "Тип Носія",
+    "Завод",
+    "Вага"]
+to contain exactly (and in same order):
+  ["ID",
+    "Надіслано",
+    "Отримано",
+    "Відправник",
+    "Група відправника",
+    "Отримувач",
+    "Група отримувача",
+    "Тип отримувача",
+    "Назва",
+    "Кількість",
+    "Категорія",
+    "Од. виміру",
+    "Накладна",
+    "Статус",
+    "Примітки",
+    "Постачальник",
+    "Тип БЧ",
+    "Тип Носія",
+    "Завод",
+    "Вага"]
+but some elements were not found:
+  ["Од. виміру"]
+and others were not expected:
+  ["Одиниця виміру"]
+
+at com.erp.utils.assertions.RelocationExportColumnsAssertions.rows(RelocationExportColumnsAssertions.java:33)
+at com.erp.utils.assertions.RelocationExportColumnsAssertions.ownedRows(RelocationExportColumnsAssertions.java:48)
+at com.erp.utils.assertions.RelocationExportColumnsAssertions.assertJournalMatches(RelocationExportColumnsAssertions.java:86)
+at com.erp.tests.functional.analytics.RelocationExportColumnsApiTest.excelMatchesBothJournalTabsWithoutDuplicatingBatchRows(RelocationExportColumnsApiTest.java:62)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:686)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
+at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
+at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:992)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)
+at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)
+at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+at org.testng.TestRunner.privateRun(TestRunner.java:739)
+at org.testng.TestRunner.run(TestRunner.java:614)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+at org.testng.TestNG.runSuites(TestNG.java:1112)
+at org.testng.TestNG.run(TestNG.java:1079)
+at org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:308)
+at org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:71)
+at org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:113)
+at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+]]>
+            </full-stacktrace>
+          </exception> <!-- org.opentest4j.AssertionFailedError -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- excelMatchesBothJournalTabsWithoutDuplicatingBatchRows -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.analytics.RelocationExportColumnsApiTest@2a4f8009]" started-at="2026-10-27T13:53:01 EET" name="testTeardown" finished-at="2026-10-27T13:53:01 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.analytics.RelocationExportColumnsApiTest@2a4f8009]" started-at="2026-10-27T13:53:01 EET" name="testSetup" finished-at="2026-10-27T13:53:01 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="dateRangeIncludesTodayAndExcludesTomorrow()[pri:6, instance:com.erp.tests.functional.analytics.RelocationExportColumnsApiTest@2a4f8009]" started-at="2026-10-27T13:53:01 EET" name="dateRangeIncludesTodayAndExcludesTomorrow" finished-at="2026-10-27T13:53:02 EET" duration-ms="839" status="FAIL">
+          <exception class="org.opentest4j.AssertionFailedError">
+            <message>
+              <![CDATA[[Exact order and unique headers] 
+Expecting actual:
+  ["ID",
+    "Надіслано",
+    "Отримано",
+    "Відправник",
+    "Група відправника",
+    "Отримувач",
+    "Група отримувача",
+    "Тип отримувача",
+    "Категорія",
+    "Назва",
+    "Кількість",
+    "Одиниця виміру",
+    "Накладна",
+    "Статус",
+    "Примітки",
+    "Постачальник",
+    "Тип БЧ",
+    "Тип Носія",
+    "Завод",
+    "Вага"]
+to contain exactly (and in same order):
+  ["ID",
+    "Надіслано",
+    "Отримано",
+    "Відправник",
+    "Група відправника",
+    "Отримувач",
+    "Група отримувача",
+    "Тип отримувача",
+    "Назва",
+    "Кількість",
+    "Категорія",
+    "Од. виміру",
+    "Накладна",
+    "Статус",
+    "Примітки",
+    "Постачальник",
+    "Тип БЧ",
+    "Тип Носія",
+    "Завод",
+    "Вага"]
+but some elements were not found:
+  ["Од. виміру"]
+and others were not expected:
+  ["Одиниця виміру"]
+]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[org.opentest4j.AssertionFailedError: [Exact order and unique headers] 
+Expecting actual:
+  ["ID",
+    "Надіслано",
+    "Отримано",
+    "Відправник",
+    "Група відправника",
+    "Отримувач",
+    "Група отримувача",
+    "Тип отримувача",
+    "Категорія",
+    "Назва",
+    "Кількість",
+    "Одиниця виміру",
+    "Накладна",
+    "Статус",
+    "Примітки",
+    "Постачальник",
+    "Тип БЧ",
+    "Тип Носія",
+    "Завод",
+    "Вага"]
+to contain exactly (and in same order):
+  ["ID",
+    "Надіслано",
+    "Отримано",
+    "Відправник",
+    "Група відправника",
+    "Отримувач",
+    "Група отримувача",
+    "Тип отримувача",
+    "Назва",
+    "Кількість",
+    "Категорія",
+    "Од. виміру",
+    "Накладна",
+    "Статус",
+    "Примітки",
+    "Постачальник",
+    "Тип БЧ",
+    "Тип Носія",
+    "Завод",
+    "Вага"]
+but some elements were not found:
+  ["Од. виміру"]
+and others were not expected:
+  ["Одиниця виміру"]
+
+at com.erp.utils.assertions.RelocationExportColumnsAssertions.rows(RelocationExportColumnsAssertions.java:33)
+at com.erp.utils.assertions.RelocationExportColumnsAssertions.ownedRows(RelocationExportColumnsAssertions.java:48)
+at com.erp.tests.functional.analytics.RelocationExportColumnsApiTest.dateRangeIncludesTodayAndExcludesTomorrow(RelocationExportColumnsApiTest.java:70)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:686)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
+at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
+at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:992)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)
+at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)
+at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+at org.testng.TestRunner.privateRun(TestRunner.java:739)
+at org.testng.TestRunner.run(TestRunner.java:614)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+at org.testng.TestNG.runSuites(TestNG.java:1112)
+at org.testng.TestNG.run(TestNG.java:1079)
+at org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:308)
+at org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:71)
+at org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:113)
+at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+]]>
+            </full-stacktrace>
+          </exception> <!-- org.opentest4j.AssertionFailedError -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- dateRangeIncludesTodayAndExcludesTomorrow -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.analytics.RelocationExportColumnsApiTest@2a4f8009]" started-at="2026-10-27T13:53:02 EET" name="testTeardown" finished-at="2026-10-27T13:53:02 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="cleanup()[pri:0, instance:com.erp.tests.functional.analytics.RelocationExportColumnsApiTest@2a4f8009]" started-at="2026-10-27T13:53:02 EET" name="cleanup" finished-at="2026-10-27T13:55:15 EET" duration-ms="132307" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanup -->
+        <test-method is-config="true" signature="classTeardown()[pri:0, instance:com.erp.tests.functional.analytics.RelocationExportColumnsApiTest@2a4f8009]" started-at="2026-10-27T13:55:15 EET" name="classTeardown" finished-at="2026-10-27T13:55:15 EET" duration-ms="7" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- classTeardown -->
+        <test-method is-config="true" signature="globalTeardown()[pri:0, instance:com.erp.tests.functional.analytics.RelocationExportColumnsApiTest@2a4f8009]" started-at="2026-10-27T13:58:04 EET" name="globalTeardown" finished-at="2026-10-27T13:58:04 EET" duration-ms="511" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- globalTeardown -->
+      </class> <!-- com.erp.tests.functional.analytics.RelocationExportColumnsApiTest -->
+      <class name="com.erp.tests.ui.RelocationBatchTechMapExportUiTest">
+        <test-method is-config="true" signature="baseTestClassSetup()[pri:0, instance:com.erp.tests.ui.RelocationBatchTechMapExportUiTest@2b44d6d0]" started-at="2026-10-27T13:57:31 EET" name="baseTestClassSetup" finished-at="2026-10-27T13:57:38 EET" duration-ms="7220" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- baseTestClassSetup -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.RelocationBatchTechMapExportUiTest@2b44d6d0]" started-at="2026-10-27T13:57:38 EET" name="testSetup" finished-at="2026-10-27T13:57:38 EET" duration-ms="260" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="receiveJournalDownloadsWorkbookWithBatchColumn()[pri:10, instance:com.erp.tests.ui.RelocationBatchTechMapExportUiTest@2b44d6d0]" started-at="2026-10-27T13:57:38 EET" name="receiveJournalDownloadsWorkbookWithBatchColumn" finished-at="2026-10-27T13:57:47 EET" duration-ms="9067" status="FAIL">
+          <exception class="org.opentest4j.AssertionFailedError">
+            <message>
+              <![CDATA[Locator expected to be visible
+Call log:
+  - Locator.expect with timeout 5000ms
+  - waiting for getByRole(AriaRole.DIALOG)]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[org.opentest4j.AssertionFailedError: Locator expected to be visible
+Call log:
+  - Locator.expect with timeout 5000ms
+  - waiting for getByRole(AriaRole.DIALOG)
+at com.microsoft.playwright.impl.AssertionsBase.expectImpl(AssertionsBase.java:69)
+at com.microsoft.playwright.impl.AssertionsBase.expectImpl(AssertionsBase.java:50)
+at com.microsoft.playwright.impl.LocatorAssertionsImpl.expectTrue(LocatorAssertionsImpl.java:445)
+at com.microsoft.playwright.impl.LocatorAssertionsImpl.isVisible(LocatorAssertionsImpl.java:440)
+at com.microsoft.playwright.assertions.LocatorAssertions.isVisible(LocatorAssertions.java:830)
+at com.erp.pages.RelocationPage.openExportOptions(RelocationPage.java:420)
+at com.erp.tests.ui.RelocationBatchTechMapExportUiTest.verifyModalAndDownloads(RelocationBatchTechMapExportUiTest.java:95)
+at com.erp.tests.ui.RelocationBatchTechMapExportUiTest.receiveJournalDownloadsWorkbookWithBatchColumn(RelocationBatchTechMapExportUiTest.java:81)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:686)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
+at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
+at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:992)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)
+at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)
+at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+at org.testng.TestRunner.privateRun(TestRunner.java:739)
+at org.testng.TestRunner.run(TestRunner.java:614)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+at org.testng.TestNG.runSuites(TestNG.java:1112)
+at org.testng.TestNG.run(TestNG.java:1079)
+at org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:308)
+at org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:71)
+at org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:113)
+at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+]]>
+            </full-stacktrace>
+          </exception> <!-- org.opentest4j.AssertionFailedError -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- receiveJournalDownloadsWorkbookWithBatchColumn -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.RelocationBatchTechMapExportUiTest@2b44d6d0]" started-at="2026-10-27T13:57:48 EET" name="uiTestTeardown" finished-at="2026-10-27T13:57:48 EET" duration-ms="9" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.RelocationBatchTechMapExportUiTest@2b44d6d0]" started-at="2026-10-27T13:57:48 EET" name="testTeardown" finished-at="2026-10-27T13:57:48 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.RelocationBatchTechMapExportUiTest@2b44d6d0]" started-at="2026-10-27T13:57:48 EET" name="testSetup" finished-at="2026-10-27T13:57:48 EET" duration-ms="199" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="sentHistoryDownloadsWorkbookWithBatchColumn()[pri:20, instance:com.erp.tests.ui.RelocationBatchTechMapExportUiTest@2b44d6d0]" started-at="2026-10-27T13:57:48 EET" name="sentHistoryDownloadsWorkbookWithBatchColumn" finished-at="2026-10-27T13:57:57 EET" duration-ms="8852" status="FAIL">
+          <exception class="org.opentest4j.AssertionFailedError">
+            <message>
+              <![CDATA[Locator expected to be visible
+Call log:
+  - Locator.expect with timeout 5000ms
+  - waiting for getByRole(AriaRole.DIALOG)]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[org.opentest4j.AssertionFailedError: Locator expected to be visible
+Call log:
+  - Locator.expect with timeout 5000ms
+  - waiting for getByRole(AriaRole.DIALOG)
+at com.microsoft.playwright.impl.AssertionsBase.expectImpl(AssertionsBase.java:69)
+at com.microsoft.playwright.impl.AssertionsBase.expectImpl(AssertionsBase.java:50)
+at com.microsoft.playwright.impl.LocatorAssertionsImpl.expectTrue(LocatorAssertionsImpl.java:445)
+at com.microsoft.playwright.impl.LocatorAssertionsImpl.isVisible(LocatorAssertionsImpl.java:440)
+at com.microsoft.playwright.assertions.LocatorAssertions.isVisible(LocatorAssertions.java:830)
+at com.erp.pages.RelocationPage.openExportOptions(RelocationPage.java:420)
+at com.erp.tests.ui.RelocationBatchTechMapExportUiTest.verifyModalAndDownloads(RelocationBatchTechMapExportUiTest.java:95)
+at com.erp.tests.ui.RelocationBatchTechMapExportUiTest.sentHistoryDownloadsWorkbookWithBatchColumn(RelocationBatchTechMapExportUiTest.java:90)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:686)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
+at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
+at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:992)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)
+at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)
+at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+at org.testng.TestRunner.privateRun(TestRunner.java:739)
+at org.testng.TestRunner.run(TestRunner.java:614)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+at org.testng.TestNG.runSuites(TestNG.java:1112)
+at org.testng.TestNG.run(TestNG.java:1079)
+at org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:308)
+at org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:71)
+at org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:113)
+at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+]]>
+            </full-stacktrace>
+          </exception> <!-- org.opentest4j.AssertionFailedError -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- sentHistoryDownloadsWorkbookWithBatchColumn -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.RelocationBatchTechMapExportUiTest@2b44d6d0]" started-at="2026-10-27T13:57:57 EET" name="uiTestTeardown" finished-at="2026-10-27T13:57:57 EET" duration-ms="9" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.RelocationBatchTechMapExportUiTest@2b44d6d0]" started-at="2026-10-27T13:57:57 EET" name="testTeardown" finished-at="2026-10-27T13:57:57 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.RelocationBatchTechMapExportUiTest@2b44d6d0]" started-at="2026-10-27T13:57:57 EET" name="testSetup" finished-at="2026-10-27T13:57:57 EET" duration-ms="205" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="logisticsDownloadsSameBaseFormat()[pri:30, instance:com.erp.tests.ui.RelocationBatchTechMapExportUiTest@2b44d6d0]" started-at="2026-10-27T13:57:57 EET" name="logisticsDownloadsSameBaseFormat" finished-at="2026-10-27T13:58:02 EET" duration-ms="4210" status="FAIL">
+          <exception class="org.opentest4j.AssertionFailedError">
+            <message>
+              <![CDATA[
+Expecting actual:
+  ["ID",
+    "Надіслано",
+    "Отримано",
+    "Відправник",
+    "Група відправника",
+    "Отримувач",
+    "Група отримувача",
+    "Тип отримувача",
+    "Категорія",
+    "Назва",
+    "Кількість",
+    "Одиниця виміру",
+    "Накладна",
+    "Статус",
+    "Примітки",
+    "Постачальник"]
+to contain exactly (and in same order):
+  ["ID",
+    "Надіслано",
+    "Отримано",
+    "Відправник",
+    "Група відправника",
+    "Отримувач",
+    "Група отримувача",
+    "Тип отримувача",
+    "Назва",
+    "Кількість",
+    "Категорія",
+    "Од. виміру",
+    "Накладна",
+    "Статус",
+    "Примітки",
+    "Постачальник"]
+but some elements were not found:
+  ["Од. виміру"]
+and others were not expected:
+  ["Одиниця виміру"]
+]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[org.opentest4j.AssertionFailedError: 
+Expecting actual:
+  ["ID",
+    "Надіслано",
+    "Отримано",
+    "Відправник",
+    "Група відправника",
+    "Отримувач",
+    "Група отримувача",
+    "Тип отримувача",
+    "Категорія",
+    "Назва",
+    "Кількість",
+    "Одиниця виміру",
+    "Накладна",
+    "Статус",
+    "Примітки",
+    "Постачальник"]
+to contain exactly (and in same order):
+  ["ID",
+    "Надіслано",
+    "Отримано",
+    "Відправник",
+    "Група відправника",
+    "Отримувач",
+    "Група отримувача",
+    "Тип отримувача",
+    "Назва",
+    "Кількість",
+    "Категорія",
+    "Од. виміру",
+    "Накладна",
+    "Статус",
+    "Примітки",
+    "Постачальник"]
+but some elements were not found:
+  ["Од. виміру"]
+and others were not expected:
+  ["Одиниця виміру"]
+
+at com.erp.tests.ui.RelocationBatchTechMapExportUiTest.logisticsDownloadsSameBaseFormat(RelocationBatchTechMapExportUiTest.java:138)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:686)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
+at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
+at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:992)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)
+at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)
+at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+at org.testng.TestRunner.privateRun(TestRunner.java:739)
+at org.testng.TestRunner.run(TestRunner.java:614)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+at org.testng.TestNG.runSuites(TestNG.java:1112)
+at org.testng.TestNG.run(TestNG.java:1079)
+at org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:308)
+at org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:71)
+at org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:113)
+at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+]]>
+            </full-stacktrace>
+          </exception> <!-- org.opentest4j.AssertionFailedError -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- logisticsDownloadsSameBaseFormat -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.RelocationBatchTechMapExportUiTest@2b44d6d0]" started-at="2026-10-27T13:58:03 EET" name="uiTestTeardown" finished-at="2026-10-27T13:58:03 EET" duration-ms="8" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.RelocationBatchTechMapExportUiTest@2b44d6d0]" started-at="2026-10-27T13:58:03 EET" name="testTeardown" finished-at="2026-10-27T13:58:03 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="cleanupExportScenario()[pri:0, instance:com.erp.tests.ui.RelocationBatchTechMapExportUiTest@2b44d6d0]" started-at="2026-10-27T13:58:03 EET" name="cleanupExportScenario" finished-at="2026-10-27T13:58:03 EET" duration-ms="669" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupExportScenario -->
+        <test-method is-config="true" signature="classTeardown()[pri:0, instance:com.erp.tests.ui.RelocationBatchTechMapExportUiTest@2b44d6d0]" started-at="2026-10-27T13:58:03 EET" name="classTeardown" finished-at="2026-10-27T13:58:03 EET" duration-ms="6" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- classTeardown -->
+      </class> <!-- com.erp.tests.ui.RelocationBatchTechMapExportUiTest -->
+    </test> <!-- Global relocation export API and real UI -->
+  </suite> <!-- Export data relocation columns -->
+</testng-results>

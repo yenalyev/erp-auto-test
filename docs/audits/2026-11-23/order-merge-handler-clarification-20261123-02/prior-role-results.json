@@ -1,0 +1,45 @@
+{
+  "historicalTestngUnchanged": true,
+  "limitation": "Sources requester A; HEAD grant A; gatheringStorage not assigned. Role on actual handler was not independently tested. Business mapping of handler is pending clarification.",
+  "results": [
+    {
+      "className": "com.erp.tests.ui.OrderMergeTest",
+      "method": "handlerHeadCannotMergeOutsideGrantedLocation",
+      "status": "PASS",
+      "durationMs": 48523,
+      "executedAt": "2026-11-23T16:38:37 EET",
+      "errorMessage": null,
+      "testCaseId": "TC-ORD-MERGE-API-011",
+      "run": "order-merge-dev-20261123-01",
+      "evidence": [
+        "order-merge-dev-20261123-01/evidence/4f74e28a-ac25-486b-9932-d72a6a226c1c-result.json"
+      ]
+    },
+    {
+      "className": "com.erp.tests.ui.OrderMergeTest",
+      "method": "handlerHeadSeesMergeControls",
+      "status": "FAIL",
+      "durationMs": 7448,
+      "executedAt": "2026-11-23T16:39:58 EET",
+      "errorMessage": "Locator expected to be visible\nCall log:\n  - Locator.expect with timeout 5000ms\n  - waiting for locator(\"internal:attr=[data-testid=\\\"order-list-merge\\\"]\")",
+      "testCaseId": "TC-ORD-MERGE-UI-004",
+      "run": "order-merge-dev-20261123-01",
+      "evidence": [
+        "order-merge-dev-20261123-01/evidence/0a86a363-369d-4ca8-95b7-8100beb7c86d-result.json"
+      ]
+    },
+    {
+      "className": "com.erp.tests.ui.OrderMergeTest",
+      "method": "handlerLocationHeadCanMerge",
+      "status": "FAIL",
+      "durationMs": 758,
+      "executedAt": "2026-11-23T16:40:37 EET",
+      "errorMessage": "[Access Denied] \nexpected: 200\n but was: 403",
+      "testCaseId": "TC-ORD-MERGE-API-002",
+      "run": "order-merge-dev-20261123-01",
+      "evidence": [
+        "order-merge-dev-20261123-01/evidence/056050dd-b1ec-4176-a750-307b01fc4073-result.json"
+      ]
+    }
+  ]
+}

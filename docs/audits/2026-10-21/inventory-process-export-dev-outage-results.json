@@ -1,0 +1,150 @@
+{
+  "environment": "dev",
+  "baseUrl": "https://dev.cukerochka.sbs",
+  "timezone": "Europe/Kyiv",
+  "utcOffset": "+03:00",
+  "testng": "target\\inventory-process-export-dev-final-20261021\\surefire-reports\\testng-results.xml",
+  "configurationFailures": [
+    {
+      "name": "unchanged",
+      "status": "FAIL",
+      "message": "expected: 200\n but was: 503"
+    },
+    {
+      "name": "unchanged",
+      "status": "FAIL",
+      "message": "expected: 200\n but was: 503"
+    },
+    {
+      "name": "cleanup",
+      "status": "FAIL",
+      "message": "Inventory name filter fixture cleanup failed"
+    }
+  ],
+  "counts": {
+    "PASS": 5,
+    "FAIL": 1,
+    "BLOCKED": 1
+  },
+  "evidence": [
+    {
+      "file": "docs\\audits\\2026-10-21\\inventory-process-export-dev-outage-evidence\\055ad0df-c9cf-423d-8749-f915d1ac1f1a-attachment.png",
+      "sha256": "3878570f4a62a0d65f57cf1754e0269e56ec797f4e36e26b44c172eb6e800401"
+    },
+    {
+      "file": "docs\\audits\\2026-10-21\\inventory-process-export-dev-outage-evidence\\17932920-4848-47f0-ab88-19df90528a20-attachment.xlsx",
+      "sha256": "4c76aee73e12408761196a115270a43797ff8a906b8d86b0a3a1c5113deddbfe"
+    },
+    {
+      "file": "docs\\audits\\2026-10-21\\inventory-process-export-dev-outage-evidence\\615ab961-8f4c-4b3c-91d1-f1e70193dc86-attachment.xlsx",
+      "sha256": "bdae2a8fcfddc3ade265aae75632c5c5c609377248dd63d99436086a60741599"
+    },
+    {
+      "file": "docs\\audits\\2026-10-21\\inventory-process-export-dev-outage-evidence\\64c5e121-2a7d-4e8b-9d54-12d78a2f1aff-attachment.xlsx",
+      "sha256": "135571acf14e54ba45e3f8b8d07928583c4236f6da66701a5ec405bd396648ec"
+    },
+    {
+      "file": "docs\\audits\\2026-10-21\\inventory-process-export-dev-outage-evidence\\7e87ec1f-4ad3-47aa-97c3-0d04b342058e-attachment.xlsx",
+      "sha256": "c62ac4fe23947f2914fbeca43b45d6843fde666baa973ba0d02cf3d6c29d7fc9"
+    },
+    {
+      "file": "docs\\audits\\2026-10-21\\inventory-process-export-dev-outage-evidence\\847cb447-4224-4d09-8311-db4df6ddafba-attachment.xlsx",
+      "sha256": "34eddea8b38f7f28773e81874760661436560d1c938936c831a7abe85523afaa"
+    },
+    {
+      "file": "docs\\audits\\2026-10-21\\inventory-process-export-dev-outage-evidence\\85e6afb2-a90e-4cff-b93a-8b2ee54fcb2a-attachment.xlsx",
+      "sha256": "254ce6b384a5b9dc66532a662ffde151a57bdab5fe68c50f7cbcf99003622d1e"
+    },
+    {
+      "file": "docs\\audits\\2026-10-21\\inventory-process-export-dev-outage-evidence\\8f2bc00b-cfb0-48da-9107-0ba6081ca272-attachment.xlsx",
+      "sha256": "15809f84e74b937dc2798af2d621a7d1ac94488d78f11834bb6a40dc24e1301f"
+    },
+    {
+      "file": "docs\\audits\\2026-10-21\\inventory-process-export-dev-outage-evidence\\923d4fd1-69ad-4fc9-bf24-901caa9fa669-attachment.xlsx",
+      "sha256": "24da7c2cb829edf73a2af20be92f6fdf6124cb1b914b9011c81194a389eb654a"
+    },
+    {
+      "file": "docs\\audits\\2026-10-21\\inventory-process-export-dev-outage-evidence\\9807eb70-d1be-426a-a64b-6e4e309c5f24-attachment.xlsx",
+      "sha256": "9cccee7f35a0a205daa31bd384e6cb44cfb3c16c5acfb8dbb1d07dd4bcb95b1c"
+    },
+    {
+      "file": "docs\\audits\\2026-10-21\\inventory-process-export-dev-outage-evidence\\9e9fb9b2-9840-4a6d-93c0-8a1b406fe051-attachment.xlsx",
+      "sha256": "82a2acccb77d82285191d40ccac0f370bb46171703673fb3e18a88854babdd3b"
+    },
+    {
+      "file": "docs\\audits\\2026-10-21\\inventory-process-export-dev-outage-evidence\\d251ad04-a67c-472c-81ff-8245f614576e-attachment.xlsx",
+      "sha256": "cf13ed5e8ae5208f48d2a392b3a0027ee51bf9b320e5d824255a2fe74d42ef68"
+    },
+    {
+      "file": "docs\\audits\\2026-10-21\\inventory-process-export-dev-outage-evidence\\df464384-1873-4529-866e-1a2c02fff64c-attachment.png",
+      "sha256": "8744f60804a15b03766a6449c5d74707bbd517b597f62fad3ec8eed7c4999210"
+    },
+    {
+      "file": "docs\\audits\\2026-10-21\\inventory-process-export-dev-outage-evidence\\f0d73076-d629-4177-b0c9-311e3429ea28-attachment.xlsx",
+      "sha256": "663f1ef5e2eca32ff3c0bdbf5835e3b230b89188dfbd6db239b5f1369eb0594f"
+    },
+    {
+      "file": "docs\\audits\\2026-10-21\\inventory-process-export-dev-outage-evidence\\fb8ff09e-9481-4c04-8a23-b64794831a2c-attachment.xlsx",
+      "sha256": "620d1aa41770acb6992455e4e3d606b5a8c3026d9d57ad08c1a783227fce46f5"
+    }
+  ],
+  "tcmImport": {
+    "projectId": 1,
+    "featureId": 172,
+    "remoteRunId": "inventory-process-export-dev-outage-20261021",
+    "environment": "dev",
+    "suite": "inventory-process-export",
+    "runName": "Інвентаризація — експорт в Excel / dev",
+    "results": [
+      {
+        "testCaseId": "TC-INV-EXPORT-API-001",
+        "status": "PASS",
+        "durationMs": 2028,
+        "executedAt": "2026-10-21T10:23:40",
+        "errorMessage": null
+      },
+      {
+        "testCaseId": "TC-INV-EXPORT-API-002",
+        "status": "PASS",
+        "durationMs": 8443,
+        "executedAt": "2026-10-21T10:23:30",
+        "errorMessage": null
+      },
+      {
+        "testCaseId": "TC-INV-EXPORT-API-003",
+        "status": "PASS",
+        "durationMs": 10576,
+        "executedAt": "2026-10-21T10:23:45",
+        "errorMessage": null
+      },
+      {
+        "testCaseId": "TC-INV-EXPORT-API-004",
+        "status": "PASS",
+        "durationMs": 6519,
+        "executedAt": "2026-10-21T10:24:07",
+        "errorMessage": null
+      },
+      {
+        "testCaseId": "TC-INV-EXPORT-API-005",
+        "status": "PASS",
+        "durationMs": 8418,
+        "executedAt": "2026-10-21T10:23:57",
+        "errorMessage": null
+      },
+      {
+        "testCaseId": "TC-INV-EXPORT-UI-001",
+        "status": "FAIL",
+        "durationMs": 51953,
+        "executedAt": "2026-10-21T10:25:51",
+        "errorMessage": "Timeout 30000ms exceeded"
+      },
+      {
+        "testCaseId": "TC-INV-EXPORT-UI-002",
+        "status": "BLOCKED",
+        "durationMs": 1,
+        "executedAt": "2026-10-21T10:26:44",
+        "errorMessage": "expected: 200\n but was: 503"
+      }
+    ]
+  }
+}

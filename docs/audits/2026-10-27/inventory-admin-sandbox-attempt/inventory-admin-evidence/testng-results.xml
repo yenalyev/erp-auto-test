@@ -1,0 +1,1007 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testng-results ignored="0" total="8" passed="0" failed="0" skipped="8">
+  <reporter-output>
+  </reporter-output>
+  <suite started-at="2026-10-27T11:04:28 EET" name="Inventory admin all locations" finished-at="2026-10-27T11:04:35 EET" duration-ms="6500">
+    <groups>
+    </groups>
+    <test started-at="2026-10-27T11:04:28 EET" name="Global inventory requests for both admin roles" finished-at="2026-10-27T11:04:35 EET" duration-ms="6500">
+      <class name="com.erp.tests.ui.InventoryAdminUiTest">
+        <test-method is-config="true" signature="globalSetup()[pri:0, instance:com.erp.tests.ui.InventoryAdminUiTest@2da81754]" started-at="2026-10-27T11:04:20 EET" name="globalSetup" finished-at="2026-10-27T11:04:28 EET" duration-ms="8452" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- globalSetup -->
+        <test-method is-config="true" signature="baseTestClassSetup()[pri:0, instance:com.erp.tests.ui.InventoryAdminUiTest@2da81754]" started-at="2026-10-27T11:04:28 EET" name="baseTestClassSetup" finished-at="2026-10-27T11:04:31 EET" duration-ms="2968" status="FAIL">
+          <exception class="com.microsoft.playwright.PlaywrightException">
+            <message>
+              <![CDATA[Error {
+  message='net::ERR_NAME_NOT_RESOLVED at https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs
+  name='Error
+  stack='Error: net::ERR_NAME_NOT_RESOLVED at https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs
+    at FrameSession._navigate (C:\Users\gigam\AppData\Local\Packages\sandbox.{8850c6fa-357c-490e-9fda-de221d4f7f31}\AC\Temp\playwright-java-6324055379060400308\package\lib\server\chromium\crPage.js:496:35)
+    at async Frame._gotoAction (C:\Users\gigam\AppData\Local\Packages\sandbox.{8850c6fa-357c-490e-9fda-de221d4f7f31}\AC\Temp\playwright-java-6324055379060400308\package\lib\server\frames.js:539:28)
+}
+Call log:
+-   - navigating to "https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs", waiting until "domcontentloaded"
+]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[com.microsoft.playwright.PlaywrightException: Error {
+  message='net::ERR_NAME_NOT_RESOLVED at https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs
+  name='Error
+  stack='Error: net::ERR_NAME_NOT_RESOLVED at https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs
+    at FrameSession._navigate (C:\Users\gigam\AppData\Local\Packages\sandbox.{8850c6fa-357c-490e-9fda-de221d4f7f31}\AC\Temp\playwright-java-6324055379060400308\package\lib\server\chromium\crPage.js:496:35)
+    at async Frame._gotoAction (C:\Users\gigam\AppData\Local\Packages\sandbox.{8850c6fa-357c-490e-9fda-de221d4f7f31}\AC\Temp\playwright-java-6324055379060400308\package\lib\server\frames.js:539:28)
+}
+Call log:
+-   - navigating to "https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs", waiting until "domcontentloaded"
+
+at com.microsoft.playwright.impl.WaitableResult.get(WaitableResult.java:56)
+at com.microsoft.playwright.impl.ChannelOwner.runUntil(ChannelOwner.java:132)
+at com.microsoft.playwright.impl.Connection.sendMessage(Connection.java:130)
+at com.microsoft.playwright.impl.ChannelOwner.sendMessage(ChannelOwner.java:118)
+at com.microsoft.playwright.impl.FrameImpl.navigateImpl(FrameImpl.java:463)
+at com.microsoft.playwright.impl.PageImpl.lambda$navigate$47(PageImpl.java:943)
+at com.microsoft.playwright.impl.LoggingSupport.withLogging(LoggingSupport.java:47)
+at com.microsoft.playwright.impl.ChannelOwner.withLogging(ChannelOwner.java:97)
+at com.microsoft.playwright.impl.PageImpl.navigate(PageImpl.java:943)
+at com.microsoft.playwright.impl.PageImpl.navigate(PageImpl.java:42)
+at com.erp.utils.auth.PlaywrightSessionProvider.loginInternal(PlaywrightSessionProvider.java:100)
+at com.erp.utils.auth.PlaywrightSessionProvider.getSession(PlaywrightSessionProvider.java:61)
+at com.erp.utils.auth.AuthService.loginWithRedirectUri(AuthService.java:576)
+at com.erp.utils.auth.AuthService.getSessionForUser(AuthService.java:105)
+at com.erp.utils.auth.AuthService.getSessionForUser(AuthService.java:84)
+at com.erp.api.clients.ApiExecutor.lambda$getSessionForRole$2(ApiExecutor.java:130)
+at java.base/java.util.concurrent.ConcurrentHashMap.computeIfAbsent(ConcurrentHashMap.java:1708)
+at com.erp.api.clients.ApiExecutor.getSessionForRole(ApiExecutor.java:127)
+at com.erp.api.clients.ApiExecutor.executeWithSessionRetry(ApiExecutor.java:171)
+at com.erp.api.clients.ApiExecutor.execute(ApiExecutor.java:60)
+at com.erp.api.clients.ApiExecutor.execute(ApiExecutor.java:78)
+at com.erp.fixtures.StorageFixture.createStorage(StorageFixture.java:160)
+at com.erp.fixtures.InventoryAdminFixture.create(InventoryAdminFixture.java:85)
+at com.erp.fixtures.InventoryAdminFixture.prepare(InventoryAdminFixture.java:34)
+at com.erp.tests.ui.InventoryAdminUiTest.baseTestClassSetup(InventoryAdminUiTest.java:39)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethodConsideringTimeout(MethodInvocationHelper.java:71)
+at org.testng.internal.invokers.ConfigInvoker.invokeConfigurationMethod(ConfigInvoker.java:400)
+at org.testng.internal.invokers.ConfigInvoker.invokeConfigurations(ConfigInvoker.java:333)
+at org.testng.internal.invokers.TestMethodWorker.invokeBeforeClassMethods(TestMethodWorker.java:188)
+at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:128)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+at org.testng.TestRunner.privateRun(TestRunner.java:739)
+at org.testng.TestRunner.run(TestRunner.java:614)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+at org.testng.TestNG.runSuites(TestNG.java:1112)
+at org.testng.TestNG.run(TestNG.java:1079)
+at org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:308)
+at org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:71)
+at org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:113)
+at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+Caused by: com.microsoft.playwright.impl.DriverException: Error {
+  message='net::ERR_NAME_NOT_RESOLVED at https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs
+  name='Error
+  stack='Error: net::ERR_NAME_NOT_RESOLVED at https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs
+    at FrameSession._navigate (C:\Users\gigam\AppData\Local\Packages\sandbox.{8850c6fa-357c-490e-9fda-de221d4f7f31}\AC\Temp\playwright-java-6324055379060400308\package\lib\server\chromium\crPage.js:496:35)
+    at async Frame._gotoAction (C:\Users\gigam\AppData\Local\Packages\sandbox.{8850c6fa-357c-490e-9fda-de221d4f7f31}\AC\Temp\playwright-java-6324055379060400308\package\lib\server\frames.js:539:28)
+}
+Call log:
+-   - navigating to "https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs", waiting until "domcontentloaded"
+
+at com.microsoft.playwright.impl.Connection.dispatch(Connection.java:259)
+at com.microsoft.playwright.impl.Connection.processOneMessage(Connection.java:211)
+at com.microsoft.playwright.impl.ChannelOwner.runUntil(ChannelOwner.java:130)
+... 51 more
+]]>
+            </full-stacktrace>
+          </exception> <!-- com.microsoft.playwright.PlaywrightException -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- baseTestClassSetup -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.InventoryAdminUiTest@2da81754]" started-at="2026-10-27T11:04:32 EET" name="testSetup" finished-at="2026-10-27T11:04:32 EET" duration-ms="238" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="adminReadsAllRequestedPages()[pri:0, instance:com.erp.tests.ui.InventoryAdminUiTest@2da81754]" started-at="2026-10-27T11:04:32 EET" name="adminReadsAllRequestedPages" finished-at="2026-10-27T11:04:32 EET" duration-ms="0" status="SKIP">
+          <exception class="com.microsoft.playwright.PlaywrightException">
+            <message>
+              <![CDATA[Error {
+  message='net::ERR_NAME_NOT_RESOLVED at https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs
+  name='Error
+  stack='Error: net::ERR_NAME_NOT_RESOLVED at https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs
+    at FrameSession._navigate (C:\Users\gigam\AppData\Local\Packages\sandbox.{8850c6fa-357c-490e-9fda-de221d4f7f31}\AC\Temp\playwright-java-6324055379060400308\package\lib\server\chromium\crPage.js:496:35)
+    at async Frame._gotoAction (C:\Users\gigam\AppData\Local\Packages\sandbox.{8850c6fa-357c-490e-9fda-de221d4f7f31}\AC\Temp\playwright-java-6324055379060400308\package\lib\server\frames.js:539:28)
+}
+Call log:
+-   - navigating to "https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs", waiting until "domcontentloaded"
+]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[com.microsoft.playwright.PlaywrightException: Error {
+  message='net::ERR_NAME_NOT_RESOLVED at https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs
+  name='Error
+  stack='Error: net::ERR_NAME_NOT_RESOLVED at https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs
+    at FrameSession._navigate (C:\Users\gigam\AppData\Local\Packages\sandbox.{8850c6fa-357c-490e-9fda-de221d4f7f31}\AC\Temp\playwright-java-6324055379060400308\package\lib\server\chromium\crPage.js:496:35)
+    at async Frame._gotoAction (C:\Users\gigam\AppData\Local\Packages\sandbox.{8850c6fa-357c-490e-9fda-de221d4f7f31}\AC\Temp\playwright-java-6324055379060400308\package\lib\server\frames.js:539:28)
+}
+Call log:
+-   - navigating to "https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs", waiting until "domcontentloaded"
+
+at com.microsoft.playwright.impl.WaitableResult.get(WaitableResult.java:56)
+at com.microsoft.playwright.impl.ChannelOwner.runUntil(ChannelOwner.java:132)
+at com.microsoft.playwright.impl.Connection.sendMessage(Connection.java:130)
+at com.microsoft.playwright.impl.ChannelOwner.sendMessage(ChannelOwner.java:118)
+at com.microsoft.playwright.impl.FrameImpl.navigateImpl(FrameImpl.java:463)
+at com.microsoft.playwright.impl.PageImpl.lambda$navigate$47(PageImpl.java:943)
+at com.microsoft.playwright.impl.LoggingSupport.withLogging(LoggingSupport.java:47)
+at com.microsoft.playwright.impl.ChannelOwner.withLogging(ChannelOwner.java:97)
+at com.microsoft.playwright.impl.PageImpl.navigate(PageImpl.java:943)
+at com.microsoft.playwright.impl.PageImpl.navigate(PageImpl.java:42)
+at com.erp.utils.auth.PlaywrightSessionProvider.loginInternal(PlaywrightSessionProvider.java:100)
+at com.erp.utils.auth.PlaywrightSessionProvider.getSession(PlaywrightSessionProvider.java:61)
+at com.erp.utils.auth.AuthService.loginWithRedirectUri(AuthService.java:576)
+at com.erp.utils.auth.AuthService.getSessionForUser(AuthService.java:105)
+at com.erp.utils.auth.AuthService.getSessionForUser(AuthService.java:84)
+at com.erp.api.clients.ApiExecutor.lambda$getSessionForRole$2(ApiExecutor.java:130)
+at java.base/java.util.concurrent.ConcurrentHashMap.computeIfAbsent(ConcurrentHashMap.java:1708)
+at com.erp.api.clients.ApiExecutor.getSessionForRole(ApiExecutor.java:127)
+at com.erp.api.clients.ApiExecutor.executeWithSessionRetry(ApiExecutor.java:171)
+at com.erp.api.clients.ApiExecutor.execute(ApiExecutor.java:60)
+at com.erp.api.clients.ApiExecutor.execute(ApiExecutor.java:78)
+at com.erp.fixtures.StorageFixture.createStorage(StorageFixture.java:160)
+at com.erp.fixtures.InventoryAdminFixture.create(InventoryAdminFixture.java:85)
+at com.erp.fixtures.InventoryAdminFixture.prepare(InventoryAdminFixture.java:34)
+at com.erp.tests.ui.InventoryAdminUiTest.baseTestClassSetup(InventoryAdminUiTest.java:39)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethodConsideringTimeout(MethodInvocationHelper.java:71)
+at org.testng.internal.invokers.ConfigInvoker.invokeConfigurationMethod(ConfigInvoker.java:400)
+at org.testng.internal.invokers.ConfigInvoker.invokeConfigurations(ConfigInvoker.java:333)
+at org.testng.internal.invokers.TestMethodWorker.invokeBeforeClassMethods(TestMethodWorker.java:188)
+at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:128)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+at org.testng.TestRunner.privateRun(TestRunner.java:739)
+at org.testng.TestRunner.run(TestRunner.java:614)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+at org.testng.TestNG.runSuites(TestNG.java:1112)
+at org.testng.TestNG.run(TestNG.java:1079)
+at org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:308)
+at org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:71)
+at org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:113)
+at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+Caused by: com.microsoft.playwright.impl.DriverException: Error {
+  message='net::ERR_NAME_NOT_RESOLVED at https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs
+  name='Error
+  stack='Error: net::ERR_NAME_NOT_RESOLVED at https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs
+    at FrameSession._navigate (C:\Users\gigam\AppData\Local\Packages\sandbox.{8850c6fa-357c-490e-9fda-de221d4f7f31}\AC\Temp\playwright-java-6324055379060400308\package\lib\server\chromium\crPage.js:496:35)
+    at async Frame._gotoAction (C:\Users\gigam\AppData\Local\Packages\sandbox.{8850c6fa-357c-490e-9fda-de221d4f7f31}\AC\Temp\playwright-java-6324055379060400308\package\lib\server\frames.js:539:28)
+}
+Call log:
+-   - navigating to "https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs", waiting until "domcontentloaded"
+
+at com.microsoft.playwright.impl.Connection.dispatch(Connection.java:259)
+at com.microsoft.playwright.impl.Connection.processOneMessage(Connection.java:211)
+at com.microsoft.playwright.impl.ChannelOwner.runUntil(ChannelOwner.java:130)
+... 51 more
+]]>
+            </full-stacktrace>
+          </exception> <!-- com.microsoft.playwright.PlaywrightException -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- adminReadsAllRequestedPages -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.InventoryAdminUiTest@2da81754]" started-at="2026-10-27T11:04:32 EET" name="uiTestTeardown" finished-at="2026-10-27T11:04:32 EET" duration-ms="20" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.InventoryAdminUiTest@2da81754]" started-at="2026-10-27T11:04:32 EET" name="testTeardown" finished-at="2026-10-27T11:04:32 EET" duration-ms="4" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.InventoryAdminUiTest@2da81754]" started-at="2026-10-27T11:04:32 EET" name="testSetup" finished-at="2026-10-27T11:04:33 EET" duration-ms="207" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="adminRestoresAllLocationsAfterSwitch()[pri:0, instance:com.erp.tests.ui.InventoryAdminUiTest@2da81754]" started-at="2026-10-27T11:04:33 EET" name="adminRestoresAllLocationsAfterSwitch" finished-at="2026-10-27T11:04:33 EET" duration-ms="0" status="SKIP">
+          <exception class="com.microsoft.playwright.PlaywrightException">
+            <message>
+              <![CDATA[Error {
+  message='net::ERR_NAME_NOT_RESOLVED at https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs
+  name='Error
+  stack='Error: net::ERR_NAME_NOT_RESOLVED at https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs
+    at FrameSession._navigate (C:\Users\gigam\AppData\Local\Packages\sandbox.{8850c6fa-357c-490e-9fda-de221d4f7f31}\AC\Temp\playwright-java-6324055379060400308\package\lib\server\chromium\crPage.js:496:35)
+    at async Frame._gotoAction (C:\Users\gigam\AppData\Local\Packages\sandbox.{8850c6fa-357c-490e-9fda-de221d4f7f31}\AC\Temp\playwright-java-6324055379060400308\package\lib\server\frames.js:539:28)
+}
+Call log:
+-   - navigating to "https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs", waiting until "domcontentloaded"
+]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[com.microsoft.playwright.PlaywrightException: Error {
+  message='net::ERR_NAME_NOT_RESOLVED at https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs
+  name='Error
+  stack='Error: net::ERR_NAME_NOT_RESOLVED at https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs
+    at FrameSession._navigate (C:\Users\gigam\AppData\Local\Packages\sandbox.{8850c6fa-357c-490e-9fda-de221d4f7f31}\AC\Temp\playwright-java-6324055379060400308\package\lib\server\chromium\crPage.js:496:35)
+    at async Frame._gotoAction (C:\Users\gigam\AppData\Local\Packages\sandbox.{8850c6fa-357c-490e-9fda-de221d4f7f31}\AC\Temp\playwright-java-6324055379060400308\package\lib\server\frames.js:539:28)
+}
+Call log:
+-   - navigating to "https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs", waiting until "domcontentloaded"
+
+at com.microsoft.playwright.impl.WaitableResult.get(WaitableResult.java:56)
+at com.microsoft.playwright.impl.ChannelOwner.runUntil(ChannelOwner.java:132)
+at com.microsoft.playwright.impl.Connection.sendMessage(Connection.java:130)
+at com.microsoft.playwright.impl.ChannelOwner.sendMessage(ChannelOwner.java:118)
+at com.microsoft.playwright.impl.FrameImpl.navigateImpl(FrameImpl.java:463)
+at com.microsoft.playwright.impl.PageImpl.lambda$navigate$47(PageImpl.java:943)
+at com.microsoft.playwright.impl.LoggingSupport.withLogging(LoggingSupport.java:47)
+at com.microsoft.playwright.impl.ChannelOwner.withLogging(ChannelOwner.java:97)
+at com.microsoft.playwright.impl.PageImpl.navigate(PageImpl.java:943)
+at com.microsoft.playwright.impl.PageImpl.navigate(PageImpl.java:42)
+at com.erp.utils.auth.PlaywrightSessionProvider.loginInternal(PlaywrightSessionProvider.java:100)
+at com.erp.utils.auth.PlaywrightSessionProvider.getSession(PlaywrightSessionProvider.java:61)
+at com.erp.utils.auth.AuthService.loginWithRedirectUri(AuthService.java:576)
+at com.erp.utils.auth.AuthService.getSessionForUser(AuthService.java:105)
+at com.erp.utils.auth.AuthService.getSessionForUser(AuthService.java:84)
+at com.erp.api.clients.ApiExecutor.lambda$getSessionForRole$2(ApiExecutor.java:130)
+at java.base/java.util.concurrent.ConcurrentHashMap.computeIfAbsent(ConcurrentHashMap.java:1708)
+at com.erp.api.clients.ApiExecutor.getSessionForRole(ApiExecutor.java:127)
+at com.erp.api.clients.ApiExecutor.executeWithSessionRetry(ApiExecutor.java:171)
+at com.erp.api.clients.ApiExecutor.execute(ApiExecutor.java:60)
+at com.erp.api.clients.ApiExecutor.execute(ApiExecutor.java:78)
+at com.erp.fixtures.StorageFixture.createStorage(StorageFixture.java:160)
+at com.erp.fixtures.InventoryAdminFixture.create(InventoryAdminFixture.java:85)
+at com.erp.fixtures.InventoryAdminFixture.prepare(InventoryAdminFixture.java:34)
+at com.erp.tests.ui.InventoryAdminUiTest.baseTestClassSetup(InventoryAdminUiTest.java:39)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethodConsideringTimeout(MethodInvocationHelper.java:71)
+at org.testng.internal.invokers.ConfigInvoker.invokeConfigurationMethod(ConfigInvoker.java:400)
+at org.testng.internal.invokers.ConfigInvoker.invokeConfigurations(ConfigInvoker.java:333)
+at org.testng.internal.invokers.TestMethodWorker.invokeBeforeClassMethods(TestMethodWorker.java:188)
+at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:128)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+at org.testng.TestRunner.privateRun(TestRunner.java:739)
+at org.testng.TestRunner.run(TestRunner.java:614)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+at org.testng.TestNG.runSuites(TestNG.java:1112)
+at org.testng.TestNG.run(TestNG.java:1079)
+at org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:308)
+at org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:71)
+at org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:113)
+at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+Caused by: com.microsoft.playwright.impl.DriverException: Error {
+  message='net::ERR_NAME_NOT_RESOLVED at https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs
+  name='Error
+  stack='Error: net::ERR_NAME_NOT_RESOLVED at https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs
+    at FrameSession._navigate (C:\Users\gigam\AppData\Local\Packages\sandbox.{8850c6fa-357c-490e-9fda-de221d4f7f31}\AC\Temp\playwright-java-6324055379060400308\package\lib\server\chromium\crPage.js:496:35)
+    at async Frame._gotoAction (C:\Users\gigam\AppData\Local\Packages\sandbox.{8850c6fa-357c-490e-9fda-de221d4f7f31}\AC\Temp\playwright-java-6324055379060400308\package\lib\server\frames.js:539:28)
+}
+Call log:
+-   - navigating to "https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs", waiting until "domcontentloaded"
+
+at com.microsoft.playwright.impl.Connection.dispatch(Connection.java:259)
+at com.microsoft.playwright.impl.Connection.processOneMessage(Connection.java:211)
+at com.microsoft.playwright.impl.ChannelOwner.runUntil(ChannelOwner.java:130)
+... 51 more
+]]>
+            </full-stacktrace>
+          </exception> <!-- com.microsoft.playwright.PlaywrightException -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- adminRestoresAllLocationsAfterSwitch -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.InventoryAdminUiTest@2da81754]" started-at="2026-10-27T11:04:33 EET" name="uiTestTeardown" finished-at="2026-10-27T11:04:33 EET" duration-ms="8" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.InventoryAdminUiTest@2da81754]" started-at="2026-10-27T11:04:33 EET" name="testTeardown" finished-at="2026-10-27T11:04:33 EET" duration-ms="4" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.InventoryAdminUiTest@2da81754]" started-at="2026-10-27T11:04:33 EET" name="testSetup" finished-at="2026-10-27T11:04:33 EET" duration-ms="170" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="adminSeesAllRequestRows()[pri:0, instance:com.erp.tests.ui.InventoryAdminUiTest@2da81754]" started-at="2026-10-27T11:04:33 EET" name="adminSeesAllRequestRows" finished-at="2026-10-27T11:04:33 EET" duration-ms="1" status="SKIP">
+          <exception class="com.microsoft.playwright.PlaywrightException">
+            <message>
+              <![CDATA[Error {
+  message='net::ERR_NAME_NOT_RESOLVED at https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs
+  name='Error
+  stack='Error: net::ERR_NAME_NOT_RESOLVED at https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs
+    at FrameSession._navigate (C:\Users\gigam\AppData\Local\Packages\sandbox.{8850c6fa-357c-490e-9fda-de221d4f7f31}\AC\Temp\playwright-java-6324055379060400308\package\lib\server\chromium\crPage.js:496:35)
+    at async Frame._gotoAction (C:\Users\gigam\AppData\Local\Packages\sandbox.{8850c6fa-357c-490e-9fda-de221d4f7f31}\AC\Temp\playwright-java-6324055379060400308\package\lib\server\frames.js:539:28)
+}
+Call log:
+-   - navigating to "https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs", waiting until "domcontentloaded"
+]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[com.microsoft.playwright.PlaywrightException: Error {
+  message='net::ERR_NAME_NOT_RESOLVED at https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs
+  name='Error
+  stack='Error: net::ERR_NAME_NOT_RESOLVED at https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs
+    at FrameSession._navigate (C:\Users\gigam\AppData\Local\Packages\sandbox.{8850c6fa-357c-490e-9fda-de221d4f7f31}\AC\Temp\playwright-java-6324055379060400308\package\lib\server\chromium\crPage.js:496:35)
+    at async Frame._gotoAction (C:\Users\gigam\AppData\Local\Packages\sandbox.{8850c6fa-357c-490e-9fda-de221d4f7f31}\AC\Temp\playwright-java-6324055379060400308\package\lib\server\frames.js:539:28)
+}
+Call log:
+-   - navigating to "https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs", waiting until "domcontentloaded"
+
+at com.microsoft.playwright.impl.WaitableResult.get(WaitableResult.java:56)
+at com.microsoft.playwright.impl.ChannelOwner.runUntil(ChannelOwner.java:132)
+at com.microsoft.playwright.impl.Connection.sendMessage(Connection.java:130)
+at com.microsoft.playwright.impl.ChannelOwner.sendMessage(ChannelOwner.java:118)
+at com.microsoft.playwright.impl.FrameImpl.navigateImpl(FrameImpl.java:463)
+at com.microsoft.playwright.impl.PageImpl.lambda$navigate$47(PageImpl.java:943)
+at com.microsoft.playwright.impl.LoggingSupport.withLogging(LoggingSupport.java:47)
+at com.microsoft.playwright.impl.ChannelOwner.withLogging(ChannelOwner.java:97)
+at com.microsoft.playwright.impl.PageImpl.navigate(PageImpl.java:943)
+at com.microsoft.playwright.impl.PageImpl.navigate(PageImpl.java:42)
+at com.erp.utils.auth.PlaywrightSessionProvider.loginInternal(PlaywrightSessionProvider.java:100)
+at com.erp.utils.auth.PlaywrightSessionProvider.getSession(PlaywrightSessionProvider.java:61)
+at com.erp.utils.auth.AuthService.loginWithRedirectUri(AuthService.java:576)
+at com.erp.utils.auth.AuthService.getSessionForUser(AuthService.java:105)
+at com.erp.utils.auth.AuthService.getSessionForUser(AuthService.java:84)
+at com.erp.api.clients.ApiExecutor.lambda$getSessionForRole$2(ApiExecutor.java:130)
+at java.base/java.util.concurrent.ConcurrentHashMap.computeIfAbsent(ConcurrentHashMap.java:1708)
+at com.erp.api.clients.ApiExecutor.getSessionForRole(ApiExecutor.java:127)
+at com.erp.api.clients.ApiExecutor.executeWithSessionRetry(ApiExecutor.java:171)
+at com.erp.api.clients.ApiExecutor.execute(ApiExecutor.java:60)
+at com.erp.api.clients.ApiExecutor.execute(ApiExecutor.java:78)
+at com.erp.fixtures.StorageFixture.createStorage(StorageFixture.java:160)
+at com.erp.fixtures.InventoryAdminFixture.create(InventoryAdminFixture.java:85)
+at com.erp.fixtures.InventoryAdminFixture.prepare(InventoryAdminFixture.java:34)
+at com.erp.tests.ui.InventoryAdminUiTest.baseTestClassSetup(InventoryAdminUiTest.java:39)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethodConsideringTimeout(MethodInvocationHelper.java:71)
+at org.testng.internal.invokers.ConfigInvoker.invokeConfigurationMethod(ConfigInvoker.java:400)
+at org.testng.internal.invokers.ConfigInvoker.invokeConfigurations(ConfigInvoker.java:333)
+at org.testng.internal.invokers.TestMethodWorker.invokeBeforeClassMethods(TestMethodWorker.java:188)
+at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:128)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+at org.testng.TestRunner.privateRun(TestRunner.java:739)
+at org.testng.TestRunner.run(TestRunner.java:614)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+at org.testng.TestNG.runSuites(TestNG.java:1112)
+at org.testng.TestNG.run(TestNG.java:1079)
+at org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:308)
+at org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:71)
+at org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:113)
+at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+Caused by: com.microsoft.playwright.impl.DriverException: Error {
+  message='net::ERR_NAME_NOT_RESOLVED at https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs
+  name='Error
+  stack='Error: net::ERR_NAME_NOT_RESOLVED at https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs
+    at FrameSession._navigate (C:\Users\gigam\AppData\Local\Packages\sandbox.{8850c6fa-357c-490e-9fda-de221d4f7f31}\AC\Temp\playwright-java-6324055379060400308\package\lib\server\chromium\crPage.js:496:35)
+    at async Frame._gotoAction (C:\Users\gigam\AppData\Local\Packages\sandbox.{8850c6fa-357c-490e-9fda-de221d4f7f31}\AC\Temp\playwright-java-6324055379060400308\package\lib\server\frames.js:539:28)
+}
+Call log:
+-   - navigating to "https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs", waiting until "domcontentloaded"
+
+at com.microsoft.playwright.impl.Connection.dispatch(Connection.java:259)
+at com.microsoft.playwright.impl.Connection.processOneMessage(Connection.java:211)
+at com.microsoft.playwright.impl.ChannelOwner.runUntil(ChannelOwner.java:130)
+... 51 more
+]]>
+            </full-stacktrace>
+          </exception> <!-- com.microsoft.playwright.PlaywrightException -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- adminSeesAllRequestRows -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.InventoryAdminUiTest@2da81754]" started-at="2026-10-27T11:04:33 EET" name="uiTestTeardown" finished-at="2026-10-27T11:04:33 EET" duration-ms="9" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.InventoryAdminUiTest@2da81754]" started-at="2026-10-27T11:04:33 EET" name="testTeardown" finished-at="2026-10-27T11:04:33 EET" duration-ms="3" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.InventoryAdminUiTest@2da81754]" started-at="2026-10-27T11:04:33 EET" name="testSetup" finished-at="2026-10-27T11:04:33 EET" duration-ms="162" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="adminSeesSidebarAtAllLocations()[pri:0, instance:com.erp.tests.ui.InventoryAdminUiTest@2da81754]" started-at="2026-10-27T11:04:33 EET" name="adminSeesSidebarAtAllLocations" finished-at="2026-10-27T11:04:33 EET" duration-ms="0" status="SKIP">
+          <exception class="com.microsoft.playwright.PlaywrightException">
+            <message>
+              <![CDATA[Error {
+  message='net::ERR_NAME_NOT_RESOLVED at https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs
+  name='Error
+  stack='Error: net::ERR_NAME_NOT_RESOLVED at https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs
+    at FrameSession._navigate (C:\Users\gigam\AppData\Local\Packages\sandbox.{8850c6fa-357c-490e-9fda-de221d4f7f31}\AC\Temp\playwright-java-6324055379060400308\package\lib\server\chromium\crPage.js:496:35)
+    at async Frame._gotoAction (C:\Users\gigam\AppData\Local\Packages\sandbox.{8850c6fa-357c-490e-9fda-de221d4f7f31}\AC\Temp\playwright-java-6324055379060400308\package\lib\server\frames.js:539:28)
+}
+Call log:
+-   - navigating to "https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs", waiting until "domcontentloaded"
+]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[com.microsoft.playwright.PlaywrightException: Error {
+  message='net::ERR_NAME_NOT_RESOLVED at https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs
+  name='Error
+  stack='Error: net::ERR_NAME_NOT_RESOLVED at https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs
+    at FrameSession._navigate (C:\Users\gigam\AppData\Local\Packages\sandbox.{8850c6fa-357c-490e-9fda-de221d4f7f31}\AC\Temp\playwright-java-6324055379060400308\package\lib\server\chromium\crPage.js:496:35)
+    at async Frame._gotoAction (C:\Users\gigam\AppData\Local\Packages\sandbox.{8850c6fa-357c-490e-9fda-de221d4f7f31}\AC\Temp\playwright-java-6324055379060400308\package\lib\server\frames.js:539:28)
+}
+Call log:
+-   - navigating to "https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs", waiting until "domcontentloaded"
+
+at com.microsoft.playwright.impl.WaitableResult.get(WaitableResult.java:56)
+at com.microsoft.playwright.impl.ChannelOwner.runUntil(ChannelOwner.java:132)
+at com.microsoft.playwright.impl.Connection.sendMessage(Connection.java:130)
+at com.microsoft.playwright.impl.ChannelOwner.sendMessage(ChannelOwner.java:118)
+at com.microsoft.playwright.impl.FrameImpl.navigateImpl(FrameImpl.java:463)
+at com.microsoft.playwright.impl.PageImpl.lambda$navigate$47(PageImpl.java:943)
+at com.microsoft.playwright.impl.LoggingSupport.withLogging(LoggingSupport.java:47)
+at com.microsoft.playwright.impl.ChannelOwner.withLogging(ChannelOwner.java:97)
+at com.microsoft.playwright.impl.PageImpl.navigate(PageImpl.java:943)
+at com.microsoft.playwright.impl.PageImpl.navigate(PageImpl.java:42)
+at com.erp.utils.auth.PlaywrightSessionProvider.loginInternal(PlaywrightSessionProvider.java:100)
+at com.erp.utils.auth.PlaywrightSessionProvider.getSession(PlaywrightSessionProvider.java:61)
+at com.erp.utils.auth.AuthService.loginWithRedirectUri(AuthService.java:576)
+at com.erp.utils.auth.AuthService.getSessionForUser(AuthService.java:105)
+at com.erp.utils.auth.AuthService.getSessionForUser(AuthService.java:84)
+at com.erp.api.clients.ApiExecutor.lambda$getSessionForRole$2(ApiExecutor.java:130)
+at java.base/java.util.concurrent.ConcurrentHashMap.computeIfAbsent(ConcurrentHashMap.java:1708)
+at com.erp.api.clients.ApiExecutor.getSessionForRole(ApiExecutor.java:127)
+at com.erp.api.clients.ApiExecutor.executeWithSessionRetry(ApiExecutor.java:171)
+at com.erp.api.clients.ApiExecutor.execute(ApiExecutor.java:60)
+at com.erp.api.clients.ApiExecutor.execute(ApiExecutor.java:78)
+at com.erp.fixtures.StorageFixture.createStorage(StorageFixture.java:160)
+at com.erp.fixtures.InventoryAdminFixture.create(InventoryAdminFixture.java:85)
+at com.erp.fixtures.InventoryAdminFixture.prepare(InventoryAdminFixture.java:34)
+at com.erp.tests.ui.InventoryAdminUiTest.baseTestClassSetup(InventoryAdminUiTest.java:39)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethodConsideringTimeout(MethodInvocationHelper.java:71)
+at org.testng.internal.invokers.ConfigInvoker.invokeConfigurationMethod(ConfigInvoker.java:400)
+at org.testng.internal.invokers.ConfigInvoker.invokeConfigurations(ConfigInvoker.java:333)
+at org.testng.internal.invokers.TestMethodWorker.invokeBeforeClassMethods(TestMethodWorker.java:188)
+at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:128)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+at org.testng.TestRunner.privateRun(TestRunner.java:739)
+at org.testng.TestRunner.run(TestRunner.java:614)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+at org.testng.TestNG.runSuites(TestNG.java:1112)
+at org.testng.TestNG.run(TestNG.java:1079)
+at org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:308)
+at org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:71)
+at org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:113)
+at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+Caused by: com.microsoft.playwright.impl.DriverException: Error {
+  message='net::ERR_NAME_NOT_RESOLVED at https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs
+  name='Error
+  stack='Error: net::ERR_NAME_NOT_RESOLVED at https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs
+    at FrameSession._navigate (C:\Users\gigam\AppData\Local\Packages\sandbox.{8850c6fa-357c-490e-9fda-de221d4f7f31}\AC\Temp\playwright-java-6324055379060400308\package\lib\server\chromium\crPage.js:496:35)
+    at async Frame._gotoAction (C:\Users\gigam\AppData\Local\Packages\sandbox.{8850c6fa-357c-490e-9fda-de221d4f7f31}\AC\Temp\playwright-java-6324055379060400308\package\lib\server\frames.js:539:28)
+}
+Call log:
+-   - navigating to "https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs", waiting until "domcontentloaded"
+
+at com.microsoft.playwright.impl.Connection.dispatch(Connection.java:259)
+at com.microsoft.playwright.impl.Connection.processOneMessage(Connection.java:211)
+at com.microsoft.playwright.impl.ChannelOwner.runUntil(ChannelOwner.java:130)
+... 51 more
+]]>
+            </full-stacktrace>
+          </exception> <!-- com.microsoft.playwright.PlaywrightException -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- adminSeesSidebarAtAllLocations -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.InventoryAdminUiTest@2da81754]" started-at="2026-10-27T11:04:33 EET" name="uiTestTeardown" finished-at="2026-10-27T11:04:33 EET" duration-ms="8" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.InventoryAdminUiTest@2da81754]" started-at="2026-10-27T11:04:33 EET" name="testTeardown" finished-at="2026-10-27T11:04:33 EET" duration-ms="3" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.InventoryAdminUiTest@2da81754]" started-at="2026-10-27T11:04:33 EET" name="testSetup" finished-at="2026-10-27T11:04:34 EET" duration-ms="180" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="viewerReadsAllRequestedPages()[pri:0, instance:com.erp.tests.ui.InventoryAdminUiTest@2da81754]" started-at="2026-10-27T11:04:34 EET" name="viewerReadsAllRequestedPages" finished-at="2026-10-27T11:04:34 EET" duration-ms="0" status="SKIP">
+          <exception class="com.microsoft.playwright.PlaywrightException">
+            <message>
+              <![CDATA[Error {
+  message='net::ERR_NAME_NOT_RESOLVED at https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs
+  name='Error
+  stack='Error: net::ERR_NAME_NOT_RESOLVED at https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs
+    at FrameSession._navigate (C:\Users\gigam\AppData\Local\Packages\sandbox.{8850c6fa-357c-490e-9fda-de221d4f7f31}\AC\Temp\playwright-java-6324055379060400308\package\lib\server\chromium\crPage.js:496:35)
+    at async Frame._gotoAction (C:\Users\gigam\AppData\Local\Packages\sandbox.{8850c6fa-357c-490e-9fda-de221d4f7f31}\AC\Temp\playwright-java-6324055379060400308\package\lib\server\frames.js:539:28)
+}
+Call log:
+-   - navigating to "https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs", waiting until "domcontentloaded"
+]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[com.microsoft.playwright.PlaywrightException: Error {
+  message='net::ERR_NAME_NOT_RESOLVED at https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs
+  name='Error
+  stack='Error: net::ERR_NAME_NOT_RESOLVED at https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs
+    at FrameSession._navigate (C:\Users\gigam\AppData\Local\Packages\sandbox.{8850c6fa-357c-490e-9fda-de221d4f7f31}\AC\Temp\playwright-java-6324055379060400308\package\lib\server\chromium\crPage.js:496:35)
+    at async Frame._gotoAction (C:\Users\gigam\AppData\Local\Packages\sandbox.{8850c6fa-357c-490e-9fda-de221d4f7f31}\AC\Temp\playwright-java-6324055379060400308\package\lib\server\frames.js:539:28)
+}
+Call log:
+-   - navigating to "https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs", waiting until "domcontentloaded"
+
+at com.microsoft.playwright.impl.WaitableResult.get(WaitableResult.java:56)
+at com.microsoft.playwright.impl.ChannelOwner.runUntil(ChannelOwner.java:132)
+at com.microsoft.playwright.impl.Connection.sendMessage(Connection.java:130)
+at com.microsoft.playwright.impl.ChannelOwner.sendMessage(ChannelOwner.java:118)
+at com.microsoft.playwright.impl.FrameImpl.navigateImpl(FrameImpl.java:463)
+at com.microsoft.playwright.impl.PageImpl.lambda$navigate$47(PageImpl.java:943)
+at com.microsoft.playwright.impl.LoggingSupport.withLogging(LoggingSupport.java:47)
+at com.microsoft.playwright.impl.ChannelOwner.withLogging(ChannelOwner.java:97)
+at com.microsoft.playwright.impl.PageImpl.navigate(PageImpl.java:943)
+at com.microsoft.playwright.impl.PageImpl.navigate(PageImpl.java:42)
+at com.erp.utils.auth.PlaywrightSessionProvider.loginInternal(PlaywrightSessionProvider.java:100)
+at com.erp.utils.auth.PlaywrightSessionProvider.getSession(PlaywrightSessionProvider.java:61)
+at com.erp.utils.auth.AuthService.loginWithRedirectUri(AuthService.java:576)
+at com.erp.utils.auth.AuthService.getSessionForUser(AuthService.java:105)
+at com.erp.utils.auth.AuthService.getSessionForUser(AuthService.java:84)
+at com.erp.api.clients.ApiExecutor.lambda$getSessionForRole$2(ApiExecutor.java:130)
+at java.base/java.util.concurrent.ConcurrentHashMap.computeIfAbsent(ConcurrentHashMap.java:1708)
+at com.erp.api.clients.ApiExecutor.getSessionForRole(ApiExecutor.java:127)
+at com.erp.api.clients.ApiExecutor.executeWithSessionRetry(ApiExecutor.java:171)
+at com.erp.api.clients.ApiExecutor.execute(ApiExecutor.java:60)
+at com.erp.api.clients.ApiExecutor.execute(ApiExecutor.java:78)
+at com.erp.fixtures.StorageFixture.createStorage(StorageFixture.java:160)
+at com.erp.fixtures.InventoryAdminFixture.create(InventoryAdminFixture.java:85)
+at com.erp.fixtures.InventoryAdminFixture.prepare(InventoryAdminFixture.java:34)
+at com.erp.tests.ui.InventoryAdminUiTest.baseTestClassSetup(InventoryAdminUiTest.java:39)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethodConsideringTimeout(MethodInvocationHelper.java:71)
+at org.testng.internal.invokers.ConfigInvoker.invokeConfigurationMethod(ConfigInvoker.java:400)
+at org.testng.internal.invokers.ConfigInvoker.invokeConfigurations(ConfigInvoker.java:333)
+at org.testng.internal.invokers.TestMethodWorker.invokeBeforeClassMethods(TestMethodWorker.java:188)
+at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:128)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+at org.testng.TestRunner.privateRun(TestRunner.java:739)
+at org.testng.TestRunner.run(TestRunner.java:614)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+at org.testng.TestNG.runSuites(TestNG.java:1112)
+at org.testng.TestNG.run(TestNG.java:1079)
+at org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:308)
+at org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:71)
+at org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:113)
+at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+Caused by: com.microsoft.playwright.impl.DriverException: Error {
+  message='net::ERR_NAME_NOT_RESOLVED at https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs
+  name='Error
+  stack='Error: net::ERR_NAME_NOT_RESOLVED at https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs
+    at FrameSession._navigate (C:\Users\gigam\AppData\Local\Packages\sandbox.{8850c6fa-357c-490e-9fda-de221d4f7f31}\AC\Temp\playwright-java-6324055379060400308\package\lib\server\chromium\crPage.js:496:35)
+    at async Frame._gotoAction (C:\Users\gigam\AppData\Local\Packages\sandbox.{8850c6fa-357c-490e-9fda-de221d4f7f31}\AC\Temp\playwright-java-6324055379060400308\package\lib\server\frames.js:539:28)
+}
+Call log:
+-   - navigating to "https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs", waiting until "domcontentloaded"
+
+at com.microsoft.playwright.impl.Connection.dispatch(Connection.java:259)
+at com.microsoft.playwright.impl.Connection.processOneMessage(Connection.java:211)
+at com.microsoft.playwright.impl.ChannelOwner.runUntil(ChannelOwner.java:130)
+... 51 more
+]]>
+            </full-stacktrace>
+          </exception> <!-- com.microsoft.playwright.PlaywrightException -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- viewerReadsAllRequestedPages -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.InventoryAdminUiTest@2da81754]" started-at="2026-10-27T11:04:34 EET" name="uiTestTeardown" finished-at="2026-10-27T11:04:34 EET" duration-ms="10" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.InventoryAdminUiTest@2da81754]" started-at="2026-10-27T11:04:34 EET" name="testTeardown" finished-at="2026-10-27T11:04:34 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.InventoryAdminUiTest@2da81754]" started-at="2026-10-27T11:04:34 EET" name="testSetup" finished-at="2026-10-27T11:04:34 EET" duration-ms="175" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="viewerRestoresAllLocationsAfterSwitch()[pri:0, instance:com.erp.tests.ui.InventoryAdminUiTest@2da81754]" started-at="2026-10-27T11:04:34 EET" name="viewerRestoresAllLocationsAfterSwitch" finished-at="2026-10-27T11:04:34 EET" duration-ms="1" status="SKIP">
+          <exception class="com.microsoft.playwright.PlaywrightException">
+            <message>
+              <![CDATA[Error {
+  message='net::ERR_NAME_NOT_RESOLVED at https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs
+  name='Error
+  stack='Error: net::ERR_NAME_NOT_RESOLVED at https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs
+    at FrameSession._navigate (C:\Users\gigam\AppData\Local\Packages\sandbox.{8850c6fa-357c-490e-9fda-de221d4f7f31}\AC\Temp\playwright-java-6324055379060400308\package\lib\server\chromium\crPage.js:496:35)
+    at async Frame._gotoAction (C:\Users\gigam\AppData\Local\Packages\sandbox.{8850c6fa-357c-490e-9fda-de221d4f7f31}\AC\Temp\playwright-java-6324055379060400308\package\lib\server\frames.js:539:28)
+}
+Call log:
+-   - navigating to "https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs", waiting until "domcontentloaded"
+]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[com.microsoft.playwright.PlaywrightException: Error {
+  message='net::ERR_NAME_NOT_RESOLVED at https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs
+  name='Error
+  stack='Error: net::ERR_NAME_NOT_RESOLVED at https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs
+    at FrameSession._navigate (C:\Users\gigam\AppData\Local\Packages\sandbox.{8850c6fa-357c-490e-9fda-de221d4f7f31}\AC\Temp\playwright-java-6324055379060400308\package\lib\server\chromium\crPage.js:496:35)
+    at async Frame._gotoAction (C:\Users\gigam\AppData\Local\Packages\sandbox.{8850c6fa-357c-490e-9fda-de221d4f7f31}\AC\Temp\playwright-java-6324055379060400308\package\lib\server\frames.js:539:28)
+}
+Call log:
+-   - navigating to "https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs", waiting until "domcontentloaded"
+
+at com.microsoft.playwright.impl.WaitableResult.get(WaitableResult.java:56)
+at com.microsoft.playwright.impl.ChannelOwner.runUntil(ChannelOwner.java:132)
+at com.microsoft.playwright.impl.Connection.sendMessage(Connection.java:130)
+at com.microsoft.playwright.impl.ChannelOwner.sendMessage(ChannelOwner.java:118)
+at com.microsoft.playwright.impl.FrameImpl.navigateImpl(FrameImpl.java:463)
+at com.microsoft.playwright.impl.PageImpl.lambda$navigate$47(PageImpl.java:943)
+at com.microsoft.playwright.impl.LoggingSupport.withLogging(LoggingSupport.java:47)
+at com.microsoft.playwright.impl.ChannelOwner.withLogging(ChannelOwner.java:97)
+at com.microsoft.playwright.impl.PageImpl.navigate(PageImpl.java:943)
+at com.microsoft.playwright.impl.PageImpl.navigate(PageImpl.java:42)
+at com.erp.utils.auth.PlaywrightSessionProvider.loginInternal(PlaywrightSessionProvider.java:100)
+at com.erp.utils.auth.PlaywrightSessionProvider.getSession(PlaywrightSessionProvider.java:61)
+at com.erp.utils.auth.AuthService.loginWithRedirectUri(AuthService.java:576)
+at com.erp.utils.auth.AuthService.getSessionForUser(AuthService.java:105)
+at com.erp.utils.auth.AuthService.getSessionForUser(AuthService.java:84)
+at com.erp.api.clients.ApiExecutor.lambda$getSessionForRole$2(ApiExecutor.java:130)
+at java.base/java.util.concurrent.ConcurrentHashMap.computeIfAbsent(ConcurrentHashMap.java:1708)
+at com.erp.api.clients.ApiExecutor.getSessionForRole(ApiExecutor.java:127)
+at com.erp.api.clients.ApiExecutor.executeWithSessionRetry(ApiExecutor.java:171)
+at com.erp.api.clients.ApiExecutor.execute(ApiExecutor.java:60)
+at com.erp.api.clients.ApiExecutor.execute(ApiExecutor.java:78)
+at com.erp.fixtures.StorageFixture.createStorage(StorageFixture.java:160)
+at com.erp.fixtures.InventoryAdminFixture.create(InventoryAdminFixture.java:85)
+at com.erp.fixtures.InventoryAdminFixture.prepare(InventoryAdminFixture.java:34)
+at com.erp.tests.ui.InventoryAdminUiTest.baseTestClassSetup(InventoryAdminUiTest.java:39)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethodConsideringTimeout(MethodInvocationHelper.java:71)
+at org.testng.internal.invokers.ConfigInvoker.invokeConfigurationMethod(ConfigInvoker.java:400)
+at org.testng.internal.invokers.ConfigInvoker.invokeConfigurations(ConfigInvoker.java:333)
+at org.testng.internal.invokers.TestMethodWorker.invokeBeforeClassMethods(TestMethodWorker.java:188)
+at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:128)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+at org.testng.TestRunner.privateRun(TestRunner.java:739)
+at org.testng.TestRunner.run(TestRunner.java:614)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+at org.testng.TestNG.runSuites(TestNG.java:1112)
+at org.testng.TestNG.run(TestNG.java:1079)
+at org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:308)
+at org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:71)
+at org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:113)
+at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+Caused by: com.microsoft.playwright.impl.DriverException: Error {
+  message='net::ERR_NAME_NOT_RESOLVED at https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs
+  name='Error
+  stack='Error: net::ERR_NAME_NOT_RESOLVED at https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs
+    at FrameSession._navigate (C:\Users\gigam\AppData\Local\Packages\sandbox.{8850c6fa-357c-490e-9fda-de221d4f7f31}\AC\Temp\playwright-java-6324055379060400308\package\lib\server\chromium\crPage.js:496:35)
+    at async Frame._gotoAction (C:\Users\gigam\AppData\Local\Packages\sandbox.{8850c6fa-357c-490e-9fda-de221d4f7f31}\AC\Temp\playwright-java-6324055379060400308\package\lib\server\frames.js:539:28)
+}
+Call log:
+-   - navigating to "https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs", waiting until "domcontentloaded"
+
+at com.microsoft.playwright.impl.Connection.dispatch(Connection.java:259)
+at com.microsoft.playwright.impl.Connection.processOneMessage(Connection.java:211)
+at com.microsoft.playwright.impl.ChannelOwner.runUntil(ChannelOwner.java:130)
+... 51 more
+]]>
+            </full-stacktrace>
+          </exception> <!-- com.microsoft.playwright.PlaywrightException -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- viewerRestoresAllLocationsAfterSwitch -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.InventoryAdminUiTest@2da81754]" started-at="2026-10-27T11:04:34 EET" name="uiTestTeardown" finished-at="2026-10-27T11:04:34 EET" duration-ms="9" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.InventoryAdminUiTest@2da81754]" started-at="2026-10-27T11:04:34 EET" name="testTeardown" finished-at="2026-10-27T11:04:34 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.InventoryAdminUiTest@2da81754]" started-at="2026-10-27T11:04:34 EET" name="testSetup" finished-at="2026-10-27T11:04:34 EET" duration-ms="140" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="viewerSeesAllRequestRows()[pri:0, instance:com.erp.tests.ui.InventoryAdminUiTest@2da81754]" started-at="2026-10-27T11:04:34 EET" name="viewerSeesAllRequestRows" finished-at="2026-10-27T11:04:34 EET" duration-ms="0" status="SKIP">
+          <exception class="com.microsoft.playwright.PlaywrightException">
+            <message>
+              <![CDATA[Error {
+  message='net::ERR_NAME_NOT_RESOLVED at https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs
+  name='Error
+  stack='Error: net::ERR_NAME_NOT_RESOLVED at https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs
+    at FrameSession._navigate (C:\Users\gigam\AppData\Local\Packages\sandbox.{8850c6fa-357c-490e-9fda-de221d4f7f31}\AC\Temp\playwright-java-6324055379060400308\package\lib\server\chromium\crPage.js:496:35)
+    at async Frame._gotoAction (C:\Users\gigam\AppData\Local\Packages\sandbox.{8850c6fa-357c-490e-9fda-de221d4f7f31}\AC\Temp\playwright-java-6324055379060400308\package\lib\server\frames.js:539:28)
+}
+Call log:
+-   - navigating to "https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs", waiting until "domcontentloaded"
+]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[com.microsoft.playwright.PlaywrightException: Error {
+  message='net::ERR_NAME_NOT_RESOLVED at https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs
+  name='Error
+  stack='Error: net::ERR_NAME_NOT_RESOLVED at https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs
+    at FrameSession._navigate (C:\Users\gigam\AppData\Local\Packages\sandbox.{8850c6fa-357c-490e-9fda-de221d4f7f31}\AC\Temp\playwright-java-6324055379060400308\package\lib\server\chromium\crPage.js:496:35)
+    at async Frame._gotoAction (C:\Users\gigam\AppData\Local\Packages\sandbox.{8850c6fa-357c-490e-9fda-de221d4f7f31}\AC\Temp\playwright-java-6324055379060400308\package\lib\server\frames.js:539:28)
+}
+Call log:
+-   - navigating to "https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs", waiting until "domcontentloaded"
+
+at com.microsoft.playwright.impl.WaitableResult.get(WaitableResult.java:56)
+at com.microsoft.playwright.impl.ChannelOwner.runUntil(ChannelOwner.java:132)
+at com.microsoft.playwright.impl.Connection.sendMessage(Connection.java:130)
+at com.microsoft.playwright.impl.ChannelOwner.sendMessage(ChannelOwner.java:118)
+at com.microsoft.playwright.impl.FrameImpl.navigateImpl(FrameImpl.java:463)
+at com.microsoft.playwright.impl.PageImpl.lambda$navigate$47(PageImpl.java:943)
+at com.microsoft.playwright.impl.LoggingSupport.withLogging(LoggingSupport.java:47)
+at com.microsoft.playwright.impl.ChannelOwner.withLogging(ChannelOwner.java:97)
+at com.microsoft.playwright.impl.PageImpl.navigate(PageImpl.java:943)
+at com.microsoft.playwright.impl.PageImpl.navigate(PageImpl.java:42)
+at com.erp.utils.auth.PlaywrightSessionProvider.loginInternal(PlaywrightSessionProvider.java:100)
+at com.erp.utils.auth.PlaywrightSessionProvider.getSession(PlaywrightSessionProvider.java:61)
+at com.erp.utils.auth.AuthService.loginWithRedirectUri(AuthService.java:576)
+at com.erp.utils.auth.AuthService.getSessionForUser(AuthService.java:105)
+at com.erp.utils.auth.AuthService.getSessionForUser(AuthService.java:84)
+at com.erp.api.clients.ApiExecutor.lambda$getSessionForRole$2(ApiExecutor.java:130)
+at java.base/java.util.concurrent.ConcurrentHashMap.computeIfAbsent(ConcurrentHashMap.java:1708)
+at com.erp.api.clients.ApiExecutor.getSessionForRole(ApiExecutor.java:127)
+at com.erp.api.clients.ApiExecutor.executeWithSessionRetry(ApiExecutor.java:171)
+at com.erp.api.clients.ApiExecutor.execute(ApiExecutor.java:60)
+at com.erp.api.clients.ApiExecutor.execute(ApiExecutor.java:78)
+at com.erp.fixtures.StorageFixture.createStorage(StorageFixture.java:160)
+at com.erp.fixtures.InventoryAdminFixture.create(InventoryAdminFixture.java:85)
+at com.erp.fixtures.InventoryAdminFixture.prepare(InventoryAdminFixture.java:34)
+at com.erp.tests.ui.InventoryAdminUiTest.baseTestClassSetup(InventoryAdminUiTest.java:39)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethodConsideringTimeout(MethodInvocationHelper.java:71)
+at org.testng.internal.invokers.ConfigInvoker.invokeConfigurationMethod(ConfigInvoker.java:400)
+at org.testng.internal.invokers.ConfigInvoker.invokeConfigurations(ConfigInvoker.java:333)
+at org.testng.internal.invokers.TestMethodWorker.invokeBeforeClassMethods(TestMethodWorker.java:188)
+at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:128)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+at org.testng.TestRunner.privateRun(TestRunner.java:739)
+at org.testng.TestRunner.run(TestRunner.java:614)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+at org.testng.TestNG.runSuites(TestNG.java:1112)
+at org.testng.TestNG.run(TestNG.java:1079)
+at org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:308)
+at org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:71)
+at org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:113)
+at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+Caused by: com.microsoft.playwright.impl.DriverException: Error {
+  message='net::ERR_NAME_NOT_RESOLVED at https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs
+  name='Error
+  stack='Error: net::ERR_NAME_NOT_RESOLVED at https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs
+    at FrameSession._navigate (C:\Users\gigam\AppData\Local\Packages\sandbox.{8850c6fa-357c-490e-9fda-de221d4f7f31}\AC\Temp\playwright-java-6324055379060400308\package\lib\server\chromium\crPage.js:496:35)
+    at async Frame._gotoAction (C:\Users\gigam\AppData\Local\Packages\sandbox.{8850c6fa-357c-490e-9fda-de221d4f7f31}\AC\Temp\playwright-java-6324055379060400308\package\lib\server\frames.js:539:28)
+}
+Call log:
+-   - navigating to "https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs", waiting until "domcontentloaded"
+
+at com.microsoft.playwright.impl.Connection.dispatch(Connection.java:259)
+at com.microsoft.playwright.impl.Connection.processOneMessage(Connection.java:211)
+at com.microsoft.playwright.impl.ChannelOwner.runUntil(ChannelOwner.java:130)
+... 51 more
+]]>
+            </full-stacktrace>
+          </exception> <!-- com.microsoft.playwright.PlaywrightException -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- viewerSeesAllRequestRows -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.InventoryAdminUiTest@2da81754]" started-at="2026-10-27T11:04:34 EET" name="uiTestTeardown" finished-at="2026-10-27T11:04:34 EET" duration-ms="7" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.InventoryAdminUiTest@2da81754]" started-at="2026-10-27T11:04:34 EET" name="testTeardown" finished-at="2026-10-27T11:04:34 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.InventoryAdminUiTest@2da81754]" started-at="2026-10-27T11:04:34 EET" name="testSetup" finished-at="2026-10-27T11:04:35 EET" duration-ms="180" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="viewerSeesSidebarAtAllLocations()[pri:0, instance:com.erp.tests.ui.InventoryAdminUiTest@2da81754]" started-at="2026-10-27T11:04:35 EET" name="viewerSeesSidebarAtAllLocations" finished-at="2026-10-27T11:04:35 EET" duration-ms="0" status="SKIP">
+          <exception class="com.microsoft.playwright.PlaywrightException">
+            <message>
+              <![CDATA[Error {
+  message='net::ERR_NAME_NOT_RESOLVED at https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs
+  name='Error
+  stack='Error: net::ERR_NAME_NOT_RESOLVED at https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs
+    at FrameSession._navigate (C:\Users\gigam\AppData\Local\Packages\sandbox.{8850c6fa-357c-490e-9fda-de221d4f7f31}\AC\Temp\playwright-java-6324055379060400308\package\lib\server\chromium\crPage.js:496:35)
+    at async Frame._gotoAction (C:\Users\gigam\AppData\Local\Packages\sandbox.{8850c6fa-357c-490e-9fda-de221d4f7f31}\AC\Temp\playwright-java-6324055379060400308\package\lib\server\frames.js:539:28)
+}
+Call log:
+-   - navigating to "https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs", waiting until "domcontentloaded"
+]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[com.microsoft.playwright.PlaywrightException: Error {
+  message='net::ERR_NAME_NOT_RESOLVED at https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs
+  name='Error
+  stack='Error: net::ERR_NAME_NOT_RESOLVED at https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs
+    at FrameSession._navigate (C:\Users\gigam\AppData\Local\Packages\sandbox.{8850c6fa-357c-490e-9fda-de221d4f7f31}\AC\Temp\playwright-java-6324055379060400308\package\lib\server\chromium\crPage.js:496:35)
+    at async Frame._gotoAction (C:\Users\gigam\AppData\Local\Packages\sandbox.{8850c6fa-357c-490e-9fda-de221d4f7f31}\AC\Temp\playwright-java-6324055379060400308\package\lib\server\frames.js:539:28)
+}
+Call log:
+-   - navigating to "https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs", waiting until "domcontentloaded"
+
+at com.microsoft.playwright.impl.WaitableResult.get(WaitableResult.java:56)
+at com.microsoft.playwright.impl.ChannelOwner.runUntil(ChannelOwner.java:132)
+at com.microsoft.playwright.impl.Connection.sendMessage(Connection.java:130)
+at com.microsoft.playwright.impl.ChannelOwner.sendMessage(ChannelOwner.java:118)
+at com.microsoft.playwright.impl.FrameImpl.navigateImpl(FrameImpl.java:463)
+at com.microsoft.playwright.impl.PageImpl.lambda$navigate$47(PageImpl.java:943)
+at com.microsoft.playwright.impl.LoggingSupport.withLogging(LoggingSupport.java:47)
+at com.microsoft.playwright.impl.ChannelOwner.withLogging(ChannelOwner.java:97)
+at com.microsoft.playwright.impl.PageImpl.navigate(PageImpl.java:943)
+at com.microsoft.playwright.impl.PageImpl.navigate(PageImpl.java:42)
+at com.erp.utils.auth.PlaywrightSessionProvider.loginInternal(PlaywrightSessionProvider.java:100)
+at com.erp.utils.auth.PlaywrightSessionProvider.getSession(PlaywrightSessionProvider.java:61)
+at com.erp.utils.auth.AuthService.loginWithRedirectUri(AuthService.java:576)
+at com.erp.utils.auth.AuthService.getSessionForUser(AuthService.java:105)
+at com.erp.utils.auth.AuthService.getSessionForUser(AuthService.java:84)
+at com.erp.api.clients.ApiExecutor.lambda$getSessionForRole$2(ApiExecutor.java:130)
+at java.base/java.util.concurrent.ConcurrentHashMap.computeIfAbsent(ConcurrentHashMap.java:1708)
+at com.erp.api.clients.ApiExecutor.getSessionForRole(ApiExecutor.java:127)
+at com.erp.api.clients.ApiExecutor.executeWithSessionRetry(ApiExecutor.java:171)
+at com.erp.api.clients.ApiExecutor.execute(ApiExecutor.java:60)
+at com.erp.api.clients.ApiExecutor.execute(ApiExecutor.java:78)
+at com.erp.fixtures.StorageFixture.createStorage(StorageFixture.java:160)
+at com.erp.fixtures.InventoryAdminFixture.create(InventoryAdminFixture.java:85)
+at com.erp.fixtures.InventoryAdminFixture.prepare(InventoryAdminFixture.java:34)
+at com.erp.tests.ui.InventoryAdminUiTest.baseTestClassSetup(InventoryAdminUiTest.java:39)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethodConsideringTimeout(MethodInvocationHelper.java:71)
+at org.testng.internal.invokers.ConfigInvoker.invokeConfigurationMethod(ConfigInvoker.java:400)
+at org.testng.internal.invokers.ConfigInvoker.invokeConfigurations(ConfigInvoker.java:333)
+at org.testng.internal.invokers.TestMethodWorker.invokeBeforeClassMethods(TestMethodWorker.java:188)
+at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:128)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+at org.testng.TestRunner.privateRun(TestRunner.java:739)
+at org.testng.TestRunner.run(TestRunner.java:614)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+at org.testng.TestNG.runSuites(TestNG.java:1112)
+at org.testng.TestNG.run(TestNG.java:1079)
+at org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:308)
+at org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:71)
+at org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:113)
+at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+Caused by: com.microsoft.playwright.impl.DriverException: Error {
+  message='net::ERR_NAME_NOT_RESOLVED at https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs
+  name='Error
+  stack='Error: net::ERR_NAME_NOT_RESOLVED at https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs
+    at FrameSession._navigate (C:\Users\gigam\AppData\Local\Packages\sandbox.{8850c6fa-357c-490e-9fda-de221d4f7f31}\AC\Temp\playwright-java-6324055379060400308\package\lib\server\chromium\crPage.js:496:35)
+    at async Frame._gotoAction (C:\Users\gigam\AppData\Local\Packages\sandbox.{8850c6fa-357c-490e-9fda-de221d4f7f31}\AC\Temp\playwright-java-6324055379060400308\package\lib\server\frames.js:539:28)
+}
+Call log:
+-   - navigating to "https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs", waiting until "domcontentloaded"
+
+at com.microsoft.playwright.impl.Connection.dispatch(Connection.java:259)
+at com.microsoft.playwright.impl.Connection.processOneMessage(Connection.java:211)
+at com.microsoft.playwright.impl.ChannelOwner.runUntil(ChannelOwner.java:130)
+... 51 more
+]]>
+            </full-stacktrace>
+          </exception> <!-- com.microsoft.playwright.PlaywrightException -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- viewerSeesSidebarAtAllLocations -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.InventoryAdminUiTest@2da81754]" started-at="2026-10-27T11:04:35 EET" name="uiTestTeardown" finished-at="2026-10-27T11:04:35 EET" duration-ms="13" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.InventoryAdminUiTest@2da81754]" started-at="2026-10-27T11:04:35 EET" name="testTeardown" finished-at="2026-10-27T11:04:35 EET" duration-ms="5" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="cleanup()[pri:0, instance:com.erp.tests.ui.InventoryAdminUiTest@2da81754]" started-at="2026-10-27T11:04:35 EET" name="cleanup" finished-at="2026-10-27T11:04:35 EET" duration-ms="18" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanup -->
+        <test-method is-config="true" signature="classTeardown()[pri:0, instance:com.erp.tests.ui.InventoryAdminUiTest@2da81754]" started-at="2026-10-27T11:04:35 EET" name="classTeardown" finished-at="2026-10-27T11:04:35 EET" duration-ms="31" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- classTeardown -->
+        <test-method is-config="true" signature="globalTeardown()[pri:0, instance:com.erp.tests.ui.InventoryAdminUiTest@2da81754]" started-at="2026-10-27T11:04:35 EET" name="globalTeardown" finished-at="2026-10-27T11:04:36 EET" duration-ms="1356" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- globalTeardown -->
+      </class> <!-- com.erp.tests.ui.InventoryAdminUiTest -->
+    </test> <!-- Global inventory requests for both admin roles -->
+  </suite> <!-- Inventory admin all locations -->
+</testng-results>

@@ -1,0 +1,37 @@
+{
+  "projectId": 1,
+  "remoteRunId": "grouping-plan-execution-dev-20261207-05",
+  "environment": "dev",
+  "suite": "plan-execution-grouping",
+  "runName": "Виконання плану по групуючій локації — grouping-plan-execution-dev-20261207-05",
+  "results": [
+    {
+      "testCaseId": "TC-PLAN-GROUP-UI-003",
+      "status": "PASS",
+      "durationMs": 13984,
+      "executedAt": "2026-12-07T17:33:22",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-PLAN-GROUP-UI-001",
+      "status": "PASS",
+      "durationMs": 3994,
+      "executedAt": "2026-12-07T17:33:39",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-PLAN-GROUP-UI-006",
+      "status": "PASS",
+      "durationMs": 2056,
+      "executedAt": "2026-12-07T17:33:45",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-PLAN-GROUP-UI-005",
+      "status": "PASS",
+      "durationMs": 7424,
+      "executedAt": "2026-12-07T17:33:51",
+      "errorMessage": null
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="Failed suite [Tech map Excel export]" guice-stage="DEVELOPMENT" verbose="0">
+  <listeners>
+    <listener class-name="com.erp.listeners.TcmScopeListener"/>
+    <listener class-name="com.erp.listeners.TcmReportListener"/>
+    <listener class-name="com.erp.listeners.RunProgressListener"/>
+    <listener class-name="com.erp.listeners.TestCaseIdListener"/>
+  </listeners>
+  <test thread-count="5" name="Tech map XLSX contents, filters, permissions and downloads(failed)" verbose="0">
+    <classes>
+      <class name="com.erp.tests.ui.TechMapExcelExportUiTest">
+        <methods>
+          <include name="classTeardown"/>
+          <include name="arrangeExportData"/>
+          <include name="dataExportUsesSameWorkbookContract"/>
+          <include name="globalTeardown"/>
+          <include name="techMapsButtonDownloadsFilteredWorkbook"/>
+          <include name="testSetup"/>
+          <include name="testTeardown"/>
+          <include name="baseTestClassSetup"/>
+          <include name="cleanupExportData"/>
+          <include name="parentLocationDownloadsVisibleChildTechMap"/>
+          <include name="globalSetup"/>
+          <include name="uiTestTeardown"/>
+        </methods>
+      </class> <!-- com.erp.tests.ui.TechMapExcelExportUiTest -->
+      <class name="com.erp.tests.functional.tech_map.TechMapExcelExportApiTest">
+        <methods>
+          <include name="classTeardown"/>
+          <include name="exportsArchivedVersionShownByList"/>
+          <include name="cleanupExportData"/>
+          <include name="scopedReaderCanExportOwnLocationOnly"/>
+          <include name="globalTeardown"/>
+          <include name="exportsExactRowsForFiltersAndEmptyResult"/>
+          <include name="parentLocationExportsSameMatchesAsList"/>
+          <include name="testTeardown"/>
+          <include name="arrangeExportData"/>
+          <include name="testSetup"/>
+          <include name="globalSetup"/>
+          <include name="baseTestClassSetup"/>
+          <include name="setupFunctionalContext"/>
+        </methods>
+      </class> <!-- com.erp.tests.functional.tech_map.TechMapExcelExportApiTest -->
+    </classes>
+  </test> <!-- Tech map XLSX contents, filters, permissions and downloads(failed) -->
+</suite> <!-- Failed suite [Tech map Excel export] -->

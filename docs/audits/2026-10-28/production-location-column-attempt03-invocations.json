@@ -1,0 +1,98 @@
+[
+  {
+    "testCaseId": "TC-PROD-LOC-UI-003",
+    "status": "FAIL",
+    "allureStatus": "broken",
+    "parameters": [
+      {
+        "name": "scopeName",
+        "value": "parent"
+      },
+      {
+        "name": "URL",
+        "value": "https://dev.cukerochka.sbs/production"
+      }
+    ],
+    "durationMs": 44207,
+    "executedAt": "2026-10-28T14:42:09",
+    "errorMessage": "TEST HARNESS issue, not a product defect: parent fixture lacked PRODUCE and/or product search reset on navigation/reload; corrected for attempt 04. Actual: Timeout 30000ms exceeded"
+  },
+  {
+    "testCaseId": "TC-PROD-LOC-UI-001",
+    "status": "PASS",
+    "allureStatus": "passed",
+    "parameters": [
+      {
+        "name": "URL",
+        "value": "https://dev.cukerochka.sbs/production"
+      }
+    ],
+    "durationMs": 11223,
+    "executedAt": "2026-10-28T14:40:12",
+    "errorMessage": null
+  },
+  {
+    "testCaseId": "TC-PROD-LOC-UI-002",
+    "status": "FAIL",
+    "allureStatus": "broken",
+    "parameters": [
+      {
+        "name": "URL",
+        "value": "https://dev.cukerochka.sbs/production"
+      }
+    ],
+    "durationMs": 56641,
+    "executedAt": "2026-10-28T14:40:23",
+    "errorMessage": "TEST HARNESS issue, not a product defect: parent fixture lacked PRODUCE and/or product search reset on navigation/reload; corrected for attempt 04. Actual: Timeout 30000ms exceeded"
+  },
+  {
+    "testCaseId": "TC-PROD-LOC-UI-003",
+    "status": "FAIL",
+    "allureStatus": "broken",
+    "parameters": [
+      {
+        "name": "scopeName",
+        "value": "child"
+      },
+      {
+        "name": "URL",
+        "value": "https://dev.cukerochka.sbs/production"
+      }
+    ],
+    "durationMs": 46070,
+    "executedAt": "2026-10-28T14:42:54",
+    "errorMessage": "TEST HARNESS issue, not a product defect: parent fixture lacked PRODUCE and/or product search reset on navigation/reload; corrected for attempt 04. Actual: Timeout 30000ms exceeded"
+  },
+  {
+    "testCaseId": "TC-PROD-LOC-UI-004",
+    "status": "PASS",
+    "allureStatus": "passed",
+    "parameters": [
+      {
+        "name": "URL",
+        "value": "https://dev.cukerochka.sbs/production"
+      }
+    ],
+    "durationMs": 8401,
+    "executedAt": "2026-10-28T14:41:20",
+    "errorMessage": null
+  },
+  {
+    "testCaseId": "TC-PROD-LOC-UI-003",
+    "status": "FAIL",
+    "allureStatus": "broken",
+    "parameters": [
+      {
+        "name": "scopeName",
+        "value": "all"
+      },
+      {
+        "name": "URL",
+        "value": "https://dev.cukerochka.sbs/production"
+      }
+    ],
+    "durationMs": 39333,
+    "executedAt": "2026-10-28T14:41:29",
+    "errorMessage": "TEST HARNESS issue, not a product defect: parent fixture lacked PRODUCE and/or product search reset on navigation/reload; corrected for attempt 04. Actual: Timeout 30000ms exceeded"
+  }
+]

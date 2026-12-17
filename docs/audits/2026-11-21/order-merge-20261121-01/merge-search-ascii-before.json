@@ -1,0 +1,50 @@
+[
+  {
+    "id": 954,
+    "testId": "TC-ORD-071",
+    "title": "Повторний book — merge в один hold; prepared скидається",
+    "status": "ACTIVE",
+    "priority": "HIGH",
+    "severity": "MAJOR",
+    "testType": "FUNCTIONAL",
+    "executionStatus": "SKIPPED",
+    "acId": "AC-07",
+    "featureId": "REQ-ORD-PREPARE"
+  },
+  {
+    "id": 1223,
+    "testId": "TC-PG-011",
+    "title": "Сторінка групи містить лише доручену позицію та власних виконавців",
+    "status": "ACTIVE",
+    "priority": "HIGH",
+    "severity": "MAJOR",
+    "testType": "FUNCTIONAL",
+    "executionStatus": "SKIPPED",
+    "acId": "AC-05",
+    "featureId": "REQ-PO-GROUPS"
+  },
+  {
+    "id": 1228,
+    "testId": "TC-PG-016",
+    "title": "Повний розподіл групи входить до вихідного ВЗ",
+    "status": "ACTIVE",
+    "priority": "HIGH",
+    "severity": "MAJOR",
+    "testType": "FUNCTIONAL",
+    "executionStatus": "SKIPPED",
+    "acId": "AC-07",
+    "featureId": "REQ-PO-GROUPS"
+  },
+  {
+    "id": 1229,
+    "testId": "TC-PG-017",
+    "title": "Невироблювані групою компоненти повертаються планувальнику",
+    "status": "ACTIVE",
+    "priority": "HIGH",
+    "severity": "MAJOR",
+    "testType": "FUNCTIONAL",
+    "executionStatus": "SKIPPED",
+    "acId": "AC-07",
+    "featureId": "REQ-PO-GROUPS"
+  }
+]

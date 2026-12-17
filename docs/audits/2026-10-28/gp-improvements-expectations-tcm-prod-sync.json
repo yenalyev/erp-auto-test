@@ -1,0 +1,106 @@
+{
+  "baseUrl": "http://tcm.lab",
+  "projectId": 1,
+  "clarification": "2026-10-28 user clarification; GP-PREV-001 withdrawn as incorrect expectation",
+  "definitions": [
+    {
+      "featureId": "REQ-GLOBAL-PLAN",
+      "featureDbId": 68,
+      "documentationVerified": true,
+      "acVerified": true
+    },
+    {
+      "featureId": "REQ-PLN-002",
+      "featureDbId": 107,
+      "documentationVerified": true,
+      "acVerified": false
+    },
+    {
+      "testId": "TC-GP-PREV-UI-001",
+      "id": 2272,
+      "expectedResult": "GET analytics містить останній завершений календарний місяць від дати перегляду (Europe/Kyiv), на 28.10.2026 — 01–30.09.2026. Лише виріб плану; три метрики відповідають API.",
+      "automation": true,
+      "acId": "AC-GP-18"
+    },
+    {
+      "testId": "TC-GP-PREV-UI-002",
+      "id": 2273,
+      "expectedResult": "GET analytics містить останній завершений календарний місяць від дати перегляду (Europe/Kyiv), на 28.10.2026 — 01–30.09.2026, а не майбутній грудень 2027. Три метрики відповідають API.",
+      "automation": true,
+      "acId": "AC-GP-18"
+    }
+  ],
+  "runs": [
+    {
+      "runId": 264,
+      "environment": "dev",
+      "items": [
+        {
+          "testId": "TC-GP-PREV-UI-001",
+          "status": "PASS"
+        },
+        {
+          "testId": "TC-GP-PREV-UI-002",
+          "status": "PASS"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "runId": 265,
+      "environment": "dev",
+      "items": [
+        {
+          "testId": "TC-PLN-SELECT-API-001",
+          "status": "PASS"
+        },
+        {
+          "testId": "TC-PLN-SELECT-API-002",
+          "status": "PASS"
+        },
+        {
+          "testId": "TC-PLN-SELECT-UI-001",
+          "status": "PASS"
+        }
+      ],
+      "verified": true
+    }
+  ],
+  "latestCases": [
+    {
+      "testId": "TC-GP-PREV-UI-001",
+      "id": 2272,
+      "executionStatus": "PASS",
+      "automation": true,
+      "acId": "AC-GP-18"
+    },
+    {
+      "testId": "TC-GP-PREV-UI-002",
+      "id": 2273,
+      "executionStatus": "PASS",
+      "automation": true,
+      "acId": "AC-GP-18"
+    },
+    {
+      "testId": "TC-PLN-SELECT-API-001",
+      "id": 2274,
+      "executionStatus": "PASS",
+      "automation": true,
+      "acId": "AC-02"
+    },
+    {
+      "testId": "TC-PLN-SELECT-API-002",
+      "id": 2275,
+      "executionStatus": "PASS",
+      "automation": true,
+      "acId": "AC-02"
+    },
+    {
+      "testId": "TC-PLN-SELECT-UI-001",
+      "id": 2276,
+      "executionStatus": "PASS",
+      "automation": true,
+      "acId": "AC-02"
+    }
+  ]
+}

@@ -1,0 +1,312 @@
+{
+  "feature": {
+    "projectId": 1,
+    "featureId": "REQ-CATEGORY-FLAT",
+    "module": "UI",
+    "title": "Фільтр категорій — пласка структура",
+    "description": "Однорівневе відображення у Словнику ресурсів, Техкартах, Виробництві та Видати/Отримати. Погоджено: вибір усіх нащадків зберігається.",
+    "documentation": "Контракт: docs/REQ-CATEGORY-FLAT.md. Змінюється лише відображення. Root, child, grandchild мають однаковий відступ і доступні без розгортання. Поведінка вибору піддерева та скидання збережена.",
+    "priority": "HIGH"
+  },
+  "criteria": [
+    {
+      "acKey": "AC-01",
+      "text": "Словник ресурсів: кореневі, дочірні та категорії третього рівня показано в одному списку з однаковим горизонтальним відступом, без вкладених рівнів і розгортання.",
+      "featureId": "REQ-CATEGORY-FLAT"
+    },
+    {
+      "acKey": "AC-02",
+      "text": "Техкарти: кореневі, дочірні та категорії третього рівня показано в одному списку з однаковим горизонтальним відступом, без вкладених рівнів і розгортання.",
+      "featureId": "REQ-CATEGORY-FLAT"
+    },
+    {
+      "acKey": "AC-03",
+      "text": "Виробництво: кореневі, дочірні та категорії третього рівня показано в одному списку з однаковим горизонтальним відступом, без вкладених рівнів і розгортання.",
+      "featureId": "REQ-CATEGORY-FLAT"
+    },
+    {
+      "acKey": "AC-04",
+      "text": "Видати/Отримати: однорівневий список категорій з однаковими відступами на вкладках В дорозі, Видано, Отримано, Втрачено.",
+      "featureId": "REQ-CATEGORY-FLAT"
+    },
+    {
+      "acKey": "AC-05",
+      "text": "Погоджено: змінюється лише відображення. Вибір батьківської категорії охоплює у результатах її та всіх нащадків; дочірню можна вибрати окремо; стороння категорія не потрапляє до результатів. Мультивибір дає об’єднання категорій, скидання прибирає категорійне обмеження. Технічне місце розгортання піддерева не визначає бізнес-очікування.",
+      "featureId": "REQ-CATEGORY-FLAT"
+    }
+  ],
+  "cases": [
+    {
+      "projectId": 1,
+      "featureId": "REQ-CATEGORY-FLAT",
+      "acKey": "AC-01",
+      "testId": "TC-CAT-FLAT-UI-001",
+      "title": "Словник ресурсів: пласкі категорії",
+      "status": "ACTIVE",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "testType": "UI",
+      "description": "Автотест FlatCategoryFiltersUiTest#resourcesAreFlat. docs/REQ-CATEGORY-FLAT.md. Suite category-filters.",
+      "preconditions": "ERP dev; ADMIN; власні source, recipient, supplier; категорії root→child→grandchild і sibling; власні ресурси, техкарти, виробництва й переміщення для чотирьох вкладок.",
+      "expectedResult": "Усі категорії доступні без розгортання, текст на однаковій горизонтальній координаті.",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Підготувати власні категорії й локацію та відкрити сторінку.",
+          "expectedText": "Фільтр доступний ADMIN."
+        },
+        {
+          "stepOrder": 2,
+          "actionText": "Відкрити селектор і порівняти розташування кореня, дитини, онука та незалежної категорії.",
+          "expectedText": "Один рівень без відступів і вкладеності."
+        },
+        {
+          "stepOrder": 3,
+          "actionText": "Повторно прочитати категорії, очистити власні дані.",
+          "expectedText": "Ієрархія незмінна; власні категорії видалені, локація архівована."
+        }
+      ],
+      "uiAutomationIds": [
+        "TC-CAT-FLAT-UI-001"
+      ]
+    },
+    {
+      "projectId": 1,
+      "featureId": "REQ-CATEGORY-FLAT",
+      "acKey": "AC-02",
+      "testId": "TC-CAT-FLAT-UI-002",
+      "title": "Техкарти: пласкі категорії",
+      "status": "ACTIVE",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "testType": "UI",
+      "description": "Автотест FlatCategoryFiltersUiTest#techMapsAreFlat. docs/REQ-CATEGORY-FLAT.md. Suite category-filters.",
+      "preconditions": "ERP dev; ADMIN; власні source, recipient, supplier; категорії root→child→grandchild і sibling; власні ресурси, техкарти, виробництва й переміщення для чотирьох вкладок.",
+      "expectedResult": "Усі категорії доступні без розгортання, текст на однаковій горизонтальній координаті.",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Підготувати власні категорії й локацію та відкрити сторінку.",
+          "expectedText": "Фільтр доступний ADMIN."
+        },
+        {
+          "stepOrder": 2,
+          "actionText": "Відкрити селектор і порівняти розташування кореня, дитини, онука та незалежної категорії.",
+          "expectedText": "Один рівень без відступів і вкладеності."
+        },
+        {
+          "stepOrder": 3,
+          "actionText": "Повторно прочитати категорії, очистити власні дані.",
+          "expectedText": "Ієрархія незмінна; власні категорії видалені, локація архівована."
+        }
+      ],
+      "uiAutomationIds": [
+        "TC-CAT-FLAT-UI-002"
+      ]
+    },
+    {
+      "projectId": 1,
+      "featureId": "REQ-CATEGORY-FLAT",
+      "acKey": "AC-03",
+      "testId": "TC-CAT-FLAT-UI-003",
+      "title": "Виробництво: пласкі категорії",
+      "status": "ACTIVE",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "testType": "UI",
+      "description": "Автотест FlatCategoryFiltersUiTest#productionIsFlat. docs/REQ-CATEGORY-FLAT.md. Suite category-filters.",
+      "preconditions": "ERP dev; ADMIN; власні source, recipient, supplier; категорії root→child→grandchild і sibling; власні ресурси, техкарти, виробництва й переміщення для чотирьох вкладок.",
+      "expectedResult": "Усі категорії доступні без розгортання, текст на однаковій горизонтальній координаті.",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Підготувати власні категорії й локацію та відкрити сторінку.",
+          "expectedText": "Фільтр доступний ADMIN."
+        },
+        {
+          "stepOrder": 2,
+          "actionText": "Відкрити селектор і порівняти розташування кореня, дитини, онука та незалежної категорії.",
+          "expectedText": "Один рівень без відступів і вкладеності."
+        },
+        {
+          "stepOrder": 3,
+          "actionText": "Повторно прочитати категорії, очистити власні дані.",
+          "expectedText": "Ієрархія незмінна; власні категорії видалені, локація архівована."
+        }
+      ],
+      "uiAutomationIds": [
+        "TC-CAT-FLAT-UI-003"
+      ]
+    },
+    {
+      "projectId": 1,
+      "featureId": "REQ-CATEGORY-FLAT",
+      "acKey": "AC-04",
+      "testId": "TC-CAT-FLAT-UI-004",
+      "title": "Видати/Отримати: пласкі категорії на всіх вкладках",
+      "status": "ACTIVE",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "testType": "UI",
+      "description": "Автотест FlatCategoryFiltersUiTest#relocationsAreFlat. docs/REQ-CATEGORY-FLAT.md. Suite category-filters.",
+      "preconditions": "ERP dev; ADMIN; власні source, recipient, supplier; категорії root→child→grandchild і sibling; власні ресурси, техкарти, виробництва й переміщення для чотирьох вкладок.",
+      "expectedResult": "Усі категорії доступні без розгортання, текст на однаковій горизонтальній координаті.",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Підготувати власні категорії й локацію та відкрити сторінку.",
+          "expectedText": "Фільтр доступний ADMIN."
+        },
+        {
+          "stepOrder": 2,
+          "actionText": "Відкрити селектор і порівняти розташування кореня, дитини, онука та незалежної категорії.",
+          "expectedText": "Один рівень без відступів і вкладеності."
+        },
+        {
+          "stepOrder": 3,
+          "actionText": "Повторно прочитати категорії, очистити власні дані.",
+          "expectedText": "Ієрархія незмінна; власні категорії видалені, локація архівована."
+        }
+      ],
+      "uiAutomationIds": [
+        "TC-CAT-FLAT-UI-004"
+      ]
+    },
+    {
+      "projectId": 1,
+      "featureId": "REQ-CATEGORY-FLAT",
+      "acKey": "AC-05",
+      "testId": "TC-CAT-FLAT-UI-005",
+      "title": "Словник ресурсів: вибір піддерева і скидання",
+      "status": "ACTIVE",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "testType": "UI",
+      "description": "Автотест FlatCategoryFiltersUiTest#resourceSelection. docs/REQ-CATEGORY-FLAT.md. Suite category-filters.",
+      "preconditions": "ERP dev; ADMIN; власні source, recipient, supplier; категорії root→child→grandchild і sibling; власні ресурси, техкарти, виробництва й переміщення для чотирьох вкладок.",
+      "expectedResult": "Вибір root повертає root,child,grandchild без sibling; child повертає child,grandchild без root/sibling; root+sibling дає всі чотири; після скидання всі чотири. Перевірено реальні рядки й GET.",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Підготувати власні категорії й локацію та відкрити сторінку.",
+          "expectedText": "Фільтр доступний ADMIN."
+        },
+        {
+          "stepOrder": 2,
+          "actionText": "Вибрати батька, перевірити нащадків і запит; скинути; вибрати child; перевірити запит; скинути.",
+          "expectedText": "Погоджена поведінка піддерева і скидання збережена."
+        },
+        {
+          "stepOrder": 3,
+          "actionText": "Повторно прочитати категорії, очистити власні дані.",
+          "expectedText": "Ієрархія незмінна; власні категорії видалені, локація архівована."
+        }
+      ],
+      "uiAutomationIds": [
+        "TC-CAT-FLAT-UI-005"
+      ]
+    },
+    {
+      "projectId": 1,
+      "featureId": "REQ-CATEGORY-FLAT",
+      "acKey": "AC-05",
+      "testId": "TC-CAT-FLAT-UI-006",
+      "title": "Техкарти: мультивибір піддерева і скидання",
+      "status": "ACTIVE",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "testType": "UI",
+      "description": "Автотест FlatCategoryFiltersUiTest#techMapSelection. docs/REQ-CATEGORY-FLAT.md. Suite category-filters.",
+      "preconditions": "ERP dev; ADMIN; власні source, recipient, supplier; категорії root→child→grandchild і sibling; власні ресурси, техкарти, виробництва й переміщення для чотирьох вкладок.",
+      "expectedResult": "Вибір root повертає root,child,grandchild без sibling; child повертає child,grandchild без root/sibling; root+sibling дає всі чотири; після скидання всі чотири. Перевірено реальні рядки й GET.",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Підготувати власні категорії й локацію та відкрити сторінку.",
+          "expectedText": "Фільтр доступний ADMIN."
+        },
+        {
+          "stepOrder": 2,
+          "actionText": "Вибрати батька, перевірити нащадків і запит; скинути; вибрати child; перевірити запит; скинути.",
+          "expectedText": "Погоджена поведінка піддерева і скидання збережена."
+        },
+        {
+          "stepOrder": 3,
+          "actionText": "Повторно прочитати категорії, очистити власні дані.",
+          "expectedText": "Ієрархія незмінна; власні категорії видалені, локація архівована."
+        }
+      ],
+      "uiAutomationIds": [
+        "TC-CAT-FLAT-UI-006"
+      ]
+    },
+    {
+      "projectId": 1,
+      "featureId": "REQ-CATEGORY-FLAT",
+      "acKey": "AC-05",
+      "testId": "TC-CAT-FLAT-UI-007",
+      "title": "Виробництво: вибір піддерева і скидання",
+      "status": "ACTIVE",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "testType": "UI",
+      "description": "Автотест FlatCategoryFiltersUiTest#productionSelection. docs/REQ-CATEGORY-FLAT.md. Suite category-filters.",
+      "preconditions": "ERP dev; ADMIN; власні source, recipient, supplier; категорії root→child→grandchild і sibling; власні ресурси, техкарти, виробництва й переміщення для чотирьох вкладок.",
+      "expectedResult": "Вибір root повертає root,child,grandchild без sibling; child повертає child,grandchild без root/sibling; root+sibling дає всі чотири; після скидання всі чотири. Перевірено реальні рядки й GET.",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Підготувати власні категорії й локацію та відкрити сторінку.",
+          "expectedText": "Фільтр доступний ADMIN."
+        },
+        {
+          "stepOrder": 2,
+          "actionText": "Вибрати батька, перевірити нащадків і запит; скинути; вибрати child; перевірити запит; скинути.",
+          "expectedText": "Погоджена поведінка піддерева і скидання збережена."
+        },
+        {
+          "stepOrder": 3,
+          "actionText": "Повторно прочитати категорії, очистити власні дані.",
+          "expectedText": "Ієрархія незмінна; власні категорії видалені, локація архівована."
+        }
+      ],
+      "uiAutomationIds": [
+        "TC-CAT-FLAT-UI-007"
+      ]
+    },
+    {
+      "projectId": 1,
+      "featureId": "REQ-CATEGORY-FLAT",
+      "acKey": "AC-05",
+      "testId": "TC-CAT-FLAT-UI-008",
+      "title": "Видати/Отримати: вибір піддерева і скидання",
+      "status": "ACTIVE",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "testType": "UI",
+      "description": "Автотест FlatCategoryFiltersUiTest#relocationSelection. docs/REQ-CATEGORY-FLAT.md. Suite category-filters.",
+      "preconditions": "ERP dev; ADMIN; власні source, recipient, supplier; категорії root→child→grandchild і sibling; власні ресурси, техкарти, виробництва й переміщення для чотирьох вкладок.",
+      "expectedResult": "Вибір root повертає root,child,grandchild без sibling; child повертає child,grandchild без root/sibling; root+sibling дає всі чотири; після скидання всі чотири. Перевірено реальні рядки й GET.",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Підготувати власні категорії й локацію та відкрити сторінку.",
+          "expectedText": "Фільтр доступний ADMIN."
+        },
+        {
+          "stepOrder": 2,
+          "actionText": "Вибрати батька, перевірити нащадків і запит; скинути; вибрати child; перевірити запит; скинути.",
+          "expectedText": "Погоджена поведінка піддерева і скидання збережена."
+        },
+        {
+          "stepOrder": 3,
+          "actionText": "Повторно прочитати категорії, очистити власні дані.",
+          "expectedText": "Ієрархія незмінна; власні категорії видалені, локація архівована."
+        }
+      ],
+      "uiAutomationIds": [
+        "TC-CAT-FLAT-UI-008"
+      ]
+    }
+  ]
+}

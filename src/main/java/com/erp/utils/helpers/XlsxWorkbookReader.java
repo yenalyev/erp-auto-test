@@ -12,6 +12,7 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
 import java.util.LinkedHashSet;
@@ -119,11 +120,15 @@ public final class XlsxWorkbookReader {
 
     /** Reads every worksheet in workbook order; plan execution uses separate planned/out-of-plan sheets. */
     public static Map<String, List<List<String>>> sheets(byte[] bytes) {
+        return sheets(bytes, Locale.getDefault(Locale.Category.FORMAT));
+    }
+
+    public static Map<String, List<List<String>>> sheets(byte[] bytes, Locale locale) {
         if (bytes == null || bytes.length == 0) {
             throw new IllegalArgumentException("XLSX response is empty");
         }
         try (XSSFWorkbook workbook = new XSSFWorkbook(new ByteArrayInputStream(bytes))) {
-            DataFormatter formatter = new DataFormatter();
+            DataFormatter formatter = new DataFormatter(locale);
             Map<String, List<List<String>>> sheets = new LinkedHashMap<>();
             for (int sheetIndex = 0; sheetIndex < workbook.getNumberOfSheets(); sheetIndex++) {
                 Sheet sheet = workbook.getSheetAt(sheetIndex);

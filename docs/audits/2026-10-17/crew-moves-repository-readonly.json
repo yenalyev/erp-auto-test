@@ -1,0 +1,26 @@
+{
+  "findSyncProcessConfig" : {
+    "ok" : true,
+    "result" : "2026-10-17T14:09:48.262085Z"
+  },
+  "getLatestModifiedAtV3" : {
+    "ok" : true,
+    "result" : "2026-10-17T11:09:48.262085Z"
+  },
+  "getUnitsWithActiveSync" : {
+    "ok" : true,
+    "result" : 1
+  },
+  "streamNewOrChangedActiveTeamsInRegisteredUnits" : {
+    "ok" : true,
+    "result" : 0
+  },
+  "streamDeactivatedTeams" : {
+    "ok" : true,
+    "result" : 5
+  },
+  "streamNewJournalEntriesForCrews" : {
+    "ok" : true,
+    "result" : 7300
+  }
+}

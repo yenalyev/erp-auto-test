@@ -1,0 +1,40 @@
+{
+  "environment": "dev",
+  "marker": "nsp-transfer-1b709e3f-e547-4afa-bbac-5ba9827abdd1",
+  "productionId": 1380,
+  "sourceId": 7016,
+  "receiptId": 27636,
+  "transferId": 27637,
+  "locations": [
+    {
+      "id": 7016,
+      "name": "nsp-transfer-1b709e3f-e547-4afa-bbac-5ba9827abdd1-a--loc_1793437299161_T1",
+      "relation": "INTERNAL"
+    },
+    {
+      "id": 7019,
+      "name": "nsp-transfer-1b709e3f-e547-4afa-bbac-5ba9827abdd1-supplier--loc_1793437301265_T1",
+      "relation": "EXTERNAL"
+    },
+    {
+      "id": 7018,
+      "name": "nsp-transfer-1b709e3f-e547-4afa-bbac-5ba9827abdd1-control--loc_1793437300839_T1",
+      "relation": "INTERNAL"
+    },
+    {
+      "id": 7017,
+      "name": "nsp-transfer-1b709e3f-e547-4afa-bbac-5ba9827abdd1-b--loc_1793437300310_T1",
+      "relation": "INTERNAL"
+    }
+  ],
+  "resources": [
+    {
+      "id": 6906,
+      "name": "nsp-transfer-1b709e3f-e547-4afa-bbac-5ba9827abdd1-raw-_1793437302658_T1"
+    },
+    {
+      "id": 6907,
+      "name": "nsp-transfer-1b709e3f-e547-4afa-bbac-5ba9827abdd1-product"
+    }
+  ]
+}

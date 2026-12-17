@@ -1,0 +1,72 @@
+{
+  "uuid": "41ea1987-480a-45dc-bc9a-ee35e9c6f8b9",
+  "name": "Surefire suite",
+  "children": [
+    "ab83bb6b-20d7-4361-9447-e648ec894f9c"
+  ],
+  "befores": [
+    {
+      "name": "globalSetup",
+      "status": "passed",
+      "stage": "finished",
+      "description": "",
+      "steps": [
+        {
+          "name": "Authenticate user and get access token",
+          "status": "passed",
+          "stage": "finished",
+          "steps": [],
+          "attachments": [],
+          "parameters": [],
+          "start": 1797339595144,
+          "stop": 1797339595147
+        }
+      ],
+      "attachments": [],
+      "parameters": [],
+      "start": 1797339586845,
+      "stop": 1797339595495
+    }
+  ],
+  "afters": [
+    {
+      "name": "globalTeardown",
+      "status": "passed",
+      "stage": "finished",
+      "description": "",
+      "steps": [
+        {
+          "name": "API: cleanup tracked test users",
+          "status": "passed",
+          "stage": "finished",
+          "steps": [],
+          "attachments": [],
+          "parameters": [],
+          "start": 1797339812849,
+          "stop": 1797339812849
+        },
+        {
+          "name": "FIXTURE: деактивувати тестові локації та повторити відкладене очищення",
+          "status": "passed",
+          "stage": "finished",
+          "steps": [],
+          "attachments": [],
+          "parameters": [
+            {
+              "name": "role",
+              "value": "ADMIN"
+            }
+          ],
+          "start": 1797339812849,
+          "stop": 1797339812849
+        }
+      ],
+      "attachments": [],
+      "parameters": [],
+      "start": 1797339812849,
+      "stop": 1797339813025
+    }
+  ],
+  "start": 1797339586795,
+  "stop": 1797339813025
+}

@@ -1,0 +1,187 @@
+{
+  "endpoint": "http://localhost:18100",
+  "imported": {
+    "runId": 283,
+    "matched": 3,
+    "created": 3,
+    "updated": 0,
+    "skippedManual": 0,
+    "skippedOutOfScope": 0,
+    "unmatched": [],
+    "outOfScope": []
+  },
+  "run": {
+    "id": 283,
+    "name": "AUTO Relocation record count dev — relocation-count-dev-20261215-r3",
+    "status": "COMPLETED",
+    "environment": "dev",
+    "version": null,
+    "assignee": "autotest",
+    "testPlanId": 62,
+    "testPlanName": "AUTO TP REQ-REL-RECORD-COUNT",
+    "startedAt": "2026-12-15T12:10:14.587832",
+    "completedAt": "2026-12-15T12:10:14.819964",
+    "createdAt": "2026-12-15T12:10:14.588241",
+    "items": [
+      {
+        "id": 17861,
+        "testId": "TC-REL-COUNT-UI-001",
+        "title": "Кількість переміщень поруч із підсумками",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-REL-COUNT-UI-001",
+        "executedAt": "2026-12-15T14:04:43"
+      },
+      {
+        "id": 17862,
+        "testId": "TC-REL-COUNT-UI-002",
+        "title": "Фільтри, порожня вибірка й відновлення кількості",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-REL-COUNT-UI-002",
+        "executedAt": "2026-12-15T14:07:07"
+      },
+      {
+        "id": 17863,
+        "testId": "TC-REL-COUNT-UI-003",
+        "title": "Повна кількість при пагінації та повторному відкритті",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-REL-COUNT-UI-003",
+        "executedAt": "2026-12-15T14:03:37"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": 1733,
+      "testId": "TC-REL-COUNT-UI-001",
+      "title": "Кількість переміщень поруч із підсумками",
+      "description": "src/test/java/com/erp/tests/ui/RelocationRecordCountUiTest.java#countsMovementsAcrossTabs",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "UI",
+      "preconditions": "ERP dev; ADMIN; динамічні власні root/child/control локації, категорії, три ресурси; 26 переміщень історії сьогодні та контрольні записи.",
+      "testData": null,
+      "expectedResult": "Видано/Отримано 26, В дорозі 2, Втрачено 1; кількість не множиться на 3 позиції або 10 одиниць; Всього збережено.",
+      "tags": "relocations,record-count,automated,dev",
+      "author": "ai-mcp",
+      "jiraIssueKey": null,
+      "dependencies": null,
+      "automation": true,
+      "apiAutomationIds": [],
+      "uiAutomationIds": [
+        "TC-REL-COUNT-UI-001"
+      ],
+      "parameterized": false,
+      "executionStatus": "PASS",
+      "executionStatusSource": "AUTO",
+      "executionStatusAt": "2026-12-15T14:04:43",
+      "executionStatusComment": null,
+      "acceptanceCriterionId": 747,
+      "acId": "AC-01",
+      "featureDbId": 155,
+      "featureId": "REQ-REL-RECORD-COUNT",
+      "featureTitle": "Записів на сторінці Видати/Отримати",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Відкрити чотири вкладки; UI обрати власного відправника, одержувача й сьогодні; перевірити 1920 і 375 px.",
+          "expectedText": "Видано/Отримано 26, В дорозі 2, Втрачено 1; кількість не множиться на 3 позиції або 10 одиниць; Всього збережено."
+        }
+      ],
+      "createdAt": "2026-12-15T12:00:04.287863",
+      "updatedAt": "2026-12-15T12:10:14.741316"
+    },
+    {
+      "id": 1734,
+      "testId": "TC-REL-COUNT-UI-002",
+      "title": "Фільтри, порожня вибірка й відновлення кількості",
+      "description": "src/test/java/com/erp/tests/ui/RelocationRecordCountUiTest.java#filtersUpdateCountAndEmptySelectionShowsZero",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "UI",
+      "preconditions": "ERP dev; ADMIN; динамічні власні root/child/control локації, категорії, три ресурси; 26 переміщень історії сьогодні та контрольні записи.",
+      "testData": null,
+      "expectedResult": "Кількість відповідає вибірці на кожному кроці; несумісні категорія/виріб та порожній період дають 0; відновлення дає 26.",
+      "tags": "relocations,record-count,automated,dev",
+      "author": "ai-mcp",
+      "jiraIssueKey": null,
+      "dependencies": null,
+      "automation": true,
+      "apiAutomationIds": [],
+      "uiAutomationIds": [
+        "TC-REL-COUNT-UI-002"
+      ],
+      "parameterized": false,
+      "executionStatus": "PASS",
+      "executionStatusSource": "AUTO",
+      "executionStatusAt": "2026-12-15T14:07:07",
+      "executionStatusComment": null,
+      "acceptanceCriterionId": 748,
+      "acId": "AC-02",
+      "featureDbId": 155,
+      "featureId": "REQ-REL-RECORD-COUNT",
+      "featureTitle": "Записів на сторінці Видати/Отримати",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Видано: сьогодні 26; позавчора 1; Повернено 1; Завершено 25; категорія B; виріб A; очистити категорію; майбутній день; повернути сьогодні.",
+          "expectedText": "Кількість відповідає вибірці на кожному кроці; несумісні категорія/виріб та порожній період дають 0; відновлення дає 26."
+        }
+      ],
+      "createdAt": "2026-12-15T12:00:08.525077",
+      "updatedAt": "2026-12-15T12:10:14.785975"
+    },
+    {
+      "id": 1735,
+      "testId": "TC-REL-COUNT-UI-003",
+      "title": "Повна кількість при пагінації та повторному відкритті",
+      "description": "src/test/java/com/erp/tests/ui/RelocationRecordCountUiTest.java#countCoversAllPagesAndSurvivesReload",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "UI",
+      "preconditions": "ERP dev; ADMIN; динамічні власні root/child/control локації, категорії, три ресурси; 26 переміщень історії сьогодні та контрольні записи.",
+      "testData": null,
+      "expectedResult": "Рядків 25+1, потім 26; Записів завжди 26; API totalElements=26 з одним content; після reload 26.",
+      "tags": "relocations,record-count,automated,dev",
+      "author": "ai-mcp",
+      "jiraIssueKey": null,
+      "dependencies": null,
+      "automation": true,
+      "apiAutomationIds": [],
+      "uiAutomationIds": [
+        "TC-REL-COUNT-UI-003"
+      ],
+      "parameterized": false,
+      "executionStatus": "PASS",
+      "executionStatusSource": "AUTO",
+      "executionStatusAt": "2026-12-15T14:03:37",
+      "executionStatusComment": null,
+      "acceptanceCriterionId": 749,
+      "acId": "AC-03",
+      "featureDbId": 155,
+      "featureId": "REQ-REL-RECORD-COUNT",
+      "featureTitle": "Записів на сторінці Видати/Отримати",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "26 переміщень: UI size=25, наступна сторінка, size=100; API size=1; reload і ті самі фільтри.",
+          "expectedText": "Рядків 25+1, потім 26; Записів завжди 26; API totalElements=26 з одним content; після reload 26."
+        }
+      ],
+      "createdAt": "2026-12-15T12:00:12.752313",
+      "updatedAt": "2026-12-15T12:10:14.82661"
+    }
+  ],
+  "readbackVerified": true
+}

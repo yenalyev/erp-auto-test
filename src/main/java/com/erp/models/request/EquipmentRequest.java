@@ -2,6 +2,7 @@ package com.erp.models.request;
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonInclude;
+import com.erp.enums.EquipmentProvider;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
@@ -31,9 +32,13 @@ public class EquipmentRequest {
     private Long storageId;
     private Long senderStorageId;
     private String invoiceNumber;
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    private String accResourceId;
     private Boolean isPaidByCash;
     private BigDecimal paidAmount;
     private Long assigneeId;
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    private EquipmentProvider provider;
     @JsonInclude(JsonInclude.Include.NON_NULL)
     private Integer count;
     @Builder.Default

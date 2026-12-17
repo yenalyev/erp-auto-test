@@ -1,0 +1,1 @@
+GET /server/api/v1/relocations/export?toIds=16210&type=RESOURCE&startDate=2026-12-12&endDate=2026-12-12&states=RETURNED&states=FINISHED&states=AUTO_FINISHED&include_batches=true → 200

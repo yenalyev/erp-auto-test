@@ -1,0 +1,74 @@
+{
+  "environment": "dev",
+  "uniqueCases": 8,
+  "passed": 8,
+  "failed": 0,
+  "skipped": 0,
+  "results": [
+    {
+      "testCaseId": "TC-NSP-MOVE-API-004",
+      "status": "PASS",
+      "durationMs": 38377,
+      "executedAt": "2026-10-31T11:00:35",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-NSP-ADJ-API-010",
+      "status": "PASS",
+      "durationMs": 13967,
+      "executedAt": "2026-10-31T11:01:39",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-NSP-ADJ-API-023",
+      "status": "PASS",
+      "durationMs": 43821,
+      "executedAt": "2026-10-31T11:14:56",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-NSP-ADJ-API-022",
+      "status": "PASS",
+      "durationMs": 11459,
+      "executedAt": "2026-10-31T11:16:04",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-NSP-ADJ-API-021",
+      "status": "PASS",
+      "durationMs": 44707,
+      "executedAt": "2026-10-31T11:16:40",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-NSP-ADJ-API-014",
+      "status": "PASS",
+      "durationMs": 21752,
+      "executedAt": "2026-10-31T11:17:45",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-NSP-ADJ-API-013",
+      "status": "PASS",
+      "durationMs": 23780,
+      "executedAt": "2026-10-31T11:18:29",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-NSP-ADJ-API-001",
+      "status": "PASS",
+      "durationMs": 16615,
+      "executedAt": "2026-10-31T11:19:19",
+      "errorMessage": null
+    }
+  ],
+  "framework": {
+    "ignored": "0",
+    "total": "145",
+    "passed": "145",
+    "failed": "0",
+    "skipped": "0"
+  },
+  "cleanup": "attempt01 PASS; attempt02 recovered with exact manifest; attempt03 6/6 PASS",
+  "productionTcm": "BLOCKED: MCP fetch failed; DNS tcm.lab getaddrinfo failed"
+}

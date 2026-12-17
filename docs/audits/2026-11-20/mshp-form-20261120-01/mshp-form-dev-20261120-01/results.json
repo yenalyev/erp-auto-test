@@ -1,0 +1,491 @@
+{
+  "runDirectory": "C:\\Users\\gigam\\IdeaProjects\\erp-auto-test\\target\\mshp-form-dev-20261120-01",
+  "executionCounts": {
+    "SKIP": 20
+  },
+  "caseCounts": {
+    "SKIPPED": 13
+  },
+  "invocations": [
+    {
+      "className": "com.erp.tests.ui.LowValueWriteOffEditTest",
+      "method": "batchTrackedUiAcceptsValidEdit",
+      "status": "SKIP",
+      "durationMs": 0,
+      "executedAt": "2026-11-20T16:43:11 EET",
+      "errorMessage": "[Create: {\"errors\":[{\"field\":\"reason\",\"messages\":[\"must not be blank\"]}]}] \nexpected: 200\n but was: 400",
+      "parameters": [],
+      "testCaseId": "TC-MSHP-UI-012"
+    },
+    {
+      "className": "com.erp.tests.ui.LowValueWriteOffEditTest",
+      "method": "fifoApiAcceptsValidEdit",
+      "status": "SKIP",
+      "durationMs": 1,
+      "executedAt": "2026-11-20T16:43:11 EET",
+      "errorMessage": "[Create: {\"errors\":[{\"field\":\"reason\",\"messages\":[\"must not be blank\"]}]}] \nexpected: 200\n but was: 400",
+      "parameters": [
+        "\n                4\n              "
+      ],
+      "testCaseId": "TC-MSHP-API-010"
+    },
+    {
+      "className": "com.erp.tests.ui.LowValueWriteOffEditTest",
+      "method": "fifoApiAcceptsValidEdit",
+      "status": "SKIP",
+      "durationMs": 0,
+      "executedAt": "2026-11-20T16:43:12 EET",
+      "errorMessage": "[Create: {\"errors\":[{\"field\":\"reason\",\"messages\":[\"must not be blank\"]}]}] \nexpected: 200\n but was: 400",
+      "parameters": [
+        "\n                6\n              "
+      ],
+      "testCaseId": "TC-MSHP-API-010"
+    },
+    {
+      "className": "com.erp.tests.ui.LowValueWriteOffEditTest",
+      "method": "fifoApiAcceptsValidEdit",
+      "status": "SKIP",
+      "durationMs": 0,
+      "executedAt": "2026-11-20T16:43:13 EET",
+      "errorMessage": "[Create: {\"errors\":[{\"field\":\"reason\",\"messages\":[\"must not be blank\"]}]}] \nexpected: 200\n but was: 400",
+      "parameters": [
+        "\n                10\n              "
+      ],
+      "testCaseId": "TC-MSHP-API-010"
+    },
+    {
+      "className": "com.erp.tests.ui.LowValueWriteOffEditTest",
+      "method": "fifoUiAcceptsValidEdit",
+      "status": "SKIP",
+      "durationMs": 0,
+      "executedAt": "2026-11-20T16:43:13 EET",
+      "errorMessage": "[Create: {\"errors\":[{\"field\":\"reason\",\"messages\":[\"must not be blank\"]}]}] \nexpected: 200\n but was: 400",
+      "parameters": [
+        "\n                4\n              "
+      ],
+      "testCaseId": "TC-MSHP-UI-011"
+    },
+    {
+      "className": "com.erp.tests.ui.LowValueWriteOffEditTest",
+      "method": "fifoUiAcceptsValidEdit",
+      "status": "SKIP",
+      "durationMs": 0,
+      "executedAt": "2026-11-20T16:43:14 EET",
+      "errorMessage": "[Create: {\"errors\":[{\"field\":\"reason\",\"messages\":[\"must not be blank\"]}]}] \nexpected: 200\n but was: 400",
+      "parameters": [
+        "\n                6\n              "
+      ],
+      "testCaseId": "TC-MSHP-UI-011"
+    },
+    {
+      "className": "com.erp.tests.ui.LowValueWriteOffEditTest",
+      "method": "fifoUiAcceptsValidEdit",
+      "status": "SKIP",
+      "durationMs": 0,
+      "executedAt": "2026-11-20T16:43:15 EET",
+      "errorMessage": "[Create: {\"errors\":[{\"field\":\"reason\",\"messages\":[\"must not be blank\"]}]}] \nexpected: 200\n but was: 400",
+      "parameters": [
+        "\n                10\n              "
+      ],
+      "testCaseId": "TC-MSHP-UI-011"
+    },
+    {
+      "className": "com.erp.tests.ui.LowValueWriteOffTest",
+      "method": "multiResourceWriteOffDebitsExactAmounts",
+      "status": "SKIP",
+      "durationMs": 0,
+      "executedAt": "2026-11-20T16:42:46 EET",
+      "errorMessage": "[Create: {\"errors\":[{\"field\":\"reason\",\"messages\":[\"must not be blank\"]}]}] \nexpected: 200\n but was: 400",
+      "parameters": [],
+      "testCaseId": "TC-MSHP-API-003"
+    },
+    {
+      "className": "com.erp.tests.ui.LowValueWriteOffTest",
+      "method": "explicitBatchWriteOffAndCancellation",
+      "status": "SKIP",
+      "durationMs": 0,
+      "executedAt": "2026-11-20T16:42:46 EET",
+      "errorMessage": "[Create: {\"errors\":[{\"field\":\"reason\",\"messages\":[\"must not be blank\"]}]}] \nexpected: 200\n but was: 400",
+      "parameters": [],
+      "testCaseId": "TC-MSHP-API-005"
+    },
+    {
+      "className": "com.erp.tests.ui.LowValueWriteOffTest",
+      "method": "sameDayEditAndLocationIsolation",
+      "status": "SKIP",
+      "durationMs": 0,
+      "executedAt": "2026-11-20T16:42:47 EET",
+      "errorMessage": "[Create: {\"errors\":[{\"field\":\"reason\",\"messages\":[\"must not be blank\"]}]}] \nexpected: 200\n but was: 400",
+      "parameters": [],
+      "testCaseId": "TC-MSHP-API-009"
+    },
+    {
+      "className": "com.erp.tests.ui.LowValueWriteOffTest",
+      "method": "journalRbac",
+      "status": "SKIP",
+      "durationMs": 0,
+      "executedAt": "2026-11-20T16:42:48 EET",
+      "errorMessage": "[Create: {\"errors\":[{\"field\":\"reason\",\"messages\":[\"must not be blank\"]}]}] \nexpected: 200\n but was: 400",
+      "parameters": [],
+      "testCaseId": "TC-MSHP-API-008"
+    },
+    {
+      "className": "com.erp.tests.ui.LowValueWriteOffFormChangesTest",
+      "method": "reasonIsRequired",
+      "status": "SKIP",
+      "durationMs": 0,
+      "executedAt": "2026-11-20T16:42:16 EET",
+      "errorMessage": "[Create: {\"errors\":[{\"field\":\"reason\",\"messages\":[\"must not be blank\"]}]}] \nexpected: 200\n but was: 400",
+      "parameters": [
+        "\n                false\n              "
+      ],
+      "testCaseId": "TC-MSHP-FORM-UI-002"
+    },
+    {
+      "className": "com.erp.tests.ui.LowValueWriteOffFormChangesTest",
+      "method": "reasonIsRequired",
+      "status": "SKIP",
+      "durationMs": 0,
+      "executedAt": "2026-11-20T16:42:17 EET",
+      "errorMessage": "[Create: {\"errors\":[{\"field\":\"reason\",\"messages\":[\"must not be blank\"]}]}] \nexpected: 200\n but was: 400",
+      "parameters": [
+        "\n                true\n              "
+      ],
+      "testCaseId": "TC-MSHP-FORM-UI-002"
+    },
+    {
+      "className": "com.erp.tests.ui.LowValueWriteOffFormChangesTest",
+      "method": "reasonAndNotesPersistThroughUi",
+      "status": "SKIP",
+      "durationMs": 0,
+      "executedAt": "2026-11-20T16:42:17 EET",
+      "errorMessage": "Method com.erp.tests.ui.LowValueWriteOffFormChangesTest.reasonAndNotesPersistThroughUi() on instance com.erp.tests.ui.LowValueWriteOffFormChangesTest@69364b2d depends on not successfully finished methods \n[com.erp.tests.ui.LowValueWriteOffFormChangesTest.reasonIsRequired() on instance com.erp.tests.ui.LowValueWriteOffFormChangesTest@69364b2d]",
+      "parameters": [],
+      "testCaseId": "TC-MSHP-FORM-UI-004"
+    },
+    {
+      "className": "com.erp.tests.ui.LowValueWriteOffFormChangesTest",
+      "method": "removedPartyFieldsAreAbsent",
+      "status": "SKIP",
+      "durationMs": 0,
+      "executedAt": "2026-11-20T16:42:18 EET",
+      "errorMessage": "[Create: {\"errors\":[{\"field\":\"reason\",\"messages\":[\"must not be blank\"]}]}] \nexpected: 200\n but was: 400",
+      "parameters": [
+        "\n                false\n              "
+      ],
+      "testCaseId": "TC-MSHP-FORM-UI-001"
+    },
+    {
+      "className": "com.erp.tests.ui.LowValueWriteOffFormChangesTest",
+      "method": "removedPartyFieldsAreAbsent",
+      "status": "SKIP",
+      "durationMs": 0,
+      "executedAt": "2026-11-20T16:42:18 EET",
+      "errorMessage": "[Create: {\"errors\":[{\"field\":\"reason\",\"messages\":[\"must not be blank\"]}]}] \nexpected: 200\n but was: 400",
+      "parameters": [
+        "\n                true\n              "
+      ],
+      "testCaseId": "TC-MSHP-FORM-UI-001"
+    },
+    {
+      "className": "com.erp.tests.ui.LowValueWriteOffFormChangesTest",
+      "method": "concurrentMissingReasonsCannotDebitStock",
+      "status": "SKIP",
+      "durationMs": 0,
+      "executedAt": "2026-11-20T16:42:19 EET",
+      "errorMessage": "[Create: {\"errors\":[{\"field\":\"reason\",\"messages\":[\"must not be blank\"]}]}] \nexpected: 200\n but was: 400",
+      "parameters": [],
+      "testCaseId": "TC-MSHP-FORM-API-002"
+    },
+    {
+      "className": "com.erp.tests.ui.LowValueWriteOffFormChangesTest",
+      "method": "missingReasonIsRejectedAtomically",
+      "status": "SKIP",
+      "durationMs": 0,
+      "executedAt": "2026-11-20T16:42:19 EET",
+      "errorMessage": "[Create: {\"errors\":[{\"field\":\"reason\",\"messages\":[\"must not be blank\"]}]}] \nexpected: 200\n but was: 400",
+      "parameters": [],
+      "testCaseId": "TC-MSHP-FORM-API-001"
+    },
+    {
+      "className": "com.erp.tests.ui.LowValueWriteOffFormChangesTest",
+      "method": "notesLabelReplacesComment",
+      "status": "SKIP",
+      "durationMs": 0,
+      "executedAt": "2026-11-20T16:42:20 EET",
+      "errorMessage": "[Create: {\"errors\":[{\"field\":\"reason\",\"messages\":[\"must not be blank\"]}]}] \nexpected: 200\n but was: 400",
+      "parameters": [
+        "\n                false\n              "
+      ],
+      "testCaseId": "TC-MSHP-FORM-UI-003"
+    },
+    {
+      "className": "com.erp.tests.ui.LowValueWriteOffFormChangesTest",
+      "method": "notesLabelReplacesComment",
+      "status": "SKIP",
+      "durationMs": 0,
+      "executedAt": "2026-11-20T16:42:21 EET",
+      "errorMessage": "[Create: {\"errors\":[{\"field\":\"reason\",\"messages\":[\"must not be blank\"]}]}] \nexpected: 200\n but was: 400",
+      "parameters": [
+        "\n                true\n              "
+      ],
+      "testCaseId": "TC-MSHP-FORM-UI-003"
+    }
+  ],
+  "cases": [
+    {
+      "testCaseId": "TC-MSHP-API-003",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "executedAt": "2026-11-20T16:42:46",
+      "errorMessage": "[Create: {\"errors\":[{\"field\":\"reason\",\"messages\":[\"must not be blank\"]}]}] \nexpected: 200\n but was: 400"
+    },
+    {
+      "testCaseId": "TC-MSHP-API-005",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "executedAt": "2026-11-20T16:42:46",
+      "errorMessage": "[Create: {\"errors\":[{\"field\":\"reason\",\"messages\":[\"must not be blank\"]}]}] \nexpected: 200\n but was: 400"
+    },
+    {
+      "testCaseId": "TC-MSHP-API-008",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "executedAt": "2026-11-20T16:42:48",
+      "errorMessage": "[Create: {\"errors\":[{\"field\":\"reason\",\"messages\":[\"must not be blank\"]}]}] \nexpected: 200\n but was: 400"
+    },
+    {
+      "testCaseId": "TC-MSHP-API-009",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "executedAt": "2026-11-20T16:42:47",
+      "errorMessage": "[Create: {\"errors\":[{\"field\":\"reason\",\"messages\":[\"must not be blank\"]}]}] \nexpected: 200\n but was: 400"
+    },
+    {
+      "testCaseId": "TC-MSHP-API-010",
+      "status": "SKIPPED",
+      "durationMs": 1,
+      "executedAt": "2026-11-20T16:43:11",
+      "errorMessage": "[Create: {\"errors\":[{\"field\":\"reason\",\"messages\":[\"must not be blank\"]}]}] \nexpected: 200\n but was: 400"
+    },
+    {
+      "testCaseId": "TC-MSHP-FORM-API-001",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "executedAt": "2026-11-20T16:42:19",
+      "errorMessage": "[Create: {\"errors\":[{\"field\":\"reason\",\"messages\":[\"must not be blank\"]}]}] \nexpected: 200\n but was: 400"
+    },
+    {
+      "testCaseId": "TC-MSHP-FORM-API-002",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "executedAt": "2026-11-20T16:42:19",
+      "errorMessage": "[Create: {\"errors\":[{\"field\":\"reason\",\"messages\":[\"must not be blank\"]}]}] \nexpected: 200\n but was: 400"
+    },
+    {
+      "testCaseId": "TC-MSHP-FORM-UI-001",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "executedAt": "2026-11-20T16:42:18",
+      "errorMessage": "[Create: {\"errors\":[{\"field\":\"reason\",\"messages\":[\"must not be blank\"]}]}] \nexpected: 200\n but was: 400"
+    },
+    {
+      "testCaseId": "TC-MSHP-FORM-UI-002",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "executedAt": "2026-11-20T16:42:16",
+      "errorMessage": "[Create: {\"errors\":[{\"field\":\"reason\",\"messages\":[\"must not be blank\"]}]}] \nexpected: 200\n but was: 400"
+    },
+    {
+      "testCaseId": "TC-MSHP-FORM-UI-003",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "executedAt": "2026-11-20T16:42:20",
+      "errorMessage": "[Create: {\"errors\":[{\"field\":\"reason\",\"messages\":[\"must not be blank\"]}]}] \nexpected: 200\n but was: 400"
+    },
+    {
+      "testCaseId": "TC-MSHP-FORM-UI-004",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "executedAt": "2026-11-20T16:42:17",
+      "errorMessage": "Method com.erp.tests.ui.LowValueWriteOffFormChangesTest.reasonAndNotesPersistThroughUi() on instance com.erp.tests.ui.LowValueWriteOffFormChangesTest@69364b2d depends on not successfully finished methods \n[com.erp.tests.ui.LowValueWriteOffFormChangesTest.reasonIsRequired() on instance com.erp.tests.ui.LowValueWriteOffFormChangesTest@69364b2d]"
+    },
+    {
+      "testCaseId": "TC-MSHP-UI-011",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "executedAt": "2026-11-20T16:43:13",
+      "errorMessage": "[Create: {\"errors\":[{\"field\":\"reason\",\"messages\":[\"must not be blank\"]}]}] \nexpected: 200\n but was: 400"
+    },
+    {
+      "testCaseId": "TC-MSHP-UI-012",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "executedAt": "2026-11-20T16:43:11",
+      "errorMessage": "[Create: {\"errors\":[{\"field\":\"reason\",\"messages\":[\"must not be blank\"]}]}] \nexpected: 200\n but was: 400"
+    }
+  ],
+  "configurationFailures": [
+    {
+      "className": "com.erp.tests.ui.LowValueWriteOffEditTest",
+      "method": "baseTestClassSetup",
+      "status": "FAIL",
+      "durationMs": 10664,
+      "executedAt": "2026-11-20T16:43:00 EET",
+      "errorMessage": "[Create: {\"errors\":[{\"field\":\"reason\",\"messages\":[\"must not be blank\"]}]}] \nexpected: 200\n but was: 400",
+      "parameters": []
+    },
+    {
+      "className": "com.erp.tests.ui.LowValueWriteOffEditTest",
+      "method": "cleanupEditData",
+      "status": "FAIL",
+      "durationMs": 11584,
+      "executedAt": "2026-11-20T16:43:15 EET",
+      "errorMessage": "МШП cleanup failed; see owned manifest",
+      "parameters": []
+    },
+    {
+      "className": "com.erp.tests.ui.LowValueWriteOffTest",
+      "method": "baseTestClassSetup",
+      "status": "FAIL",
+      "durationMs": 11447,
+      "executedAt": "2026-11-20T16:42:34 EET",
+      "errorMessage": "[Create: {\"errors\":[{\"field\":\"reason\",\"messages\":[\"must not be blank\"]}]}] \nexpected: 200\n but was: 400",
+      "parameters": []
+    },
+    {
+      "className": "com.erp.tests.ui.LowValueWriteOffTest",
+      "method": "cleanup",
+      "status": "FAIL",
+      "durationMs": 11775,
+      "executedAt": "2026-11-20T16:42:48 EET",
+      "errorMessage": "МШП cleanup failed; see owned manifest",
+      "parameters": []
+    },
+    {
+      "className": "com.erp.tests.ui.LowValueWriteOffFormChangesTest",
+      "method": "baseTestClassSetup",
+      "status": "FAIL",
+      "durationMs": 30498,
+      "executedAt": "2026-11-20T16:41:45 EET",
+      "errorMessage": "[Create: {\"errors\":[{\"field\":\"reason\",\"messages\":[\"must not be blank\"]}]}] \nexpected: 200\n but was: 400",
+      "parameters": []
+    },
+    {
+      "className": "com.erp.tests.ui.LowValueWriteOffFormChangesTest",
+      "method": "cleanupFormChanges",
+      "status": "FAIL",
+      "durationMs": 12973,
+      "executedAt": "2026-11-20T16:42:21 EET",
+      "errorMessage": "МШП cleanup failed; see owned manifest",
+      "parameters": []
+    }
+  ],
+  "cleanup": [
+    {
+      "className": "com.erp.tests.ui.LowValueWriteOffEditTest",
+      "method": "cleanupEditData",
+      "status": "FAIL",
+      "durationMs": 11584,
+      "executedAt": "2026-11-20T16:43:15 EET",
+      "errorMessage": "МШП cleanup failed; see owned manifest",
+      "parameters": []
+    },
+    {
+      "className": "com.erp.tests.ui.LowValueWriteOffTest",
+      "method": "cleanup",
+      "status": "FAIL",
+      "durationMs": 11775,
+      "executedAt": "2026-11-20T16:42:48 EET",
+      "errorMessage": "МШП cleanup failed; see owned manifest",
+      "parameters": []
+    },
+    {
+      "className": "com.erp.tests.ui.LowValueWriteOffFormChangesTest",
+      "method": "cleanupFormChanges",
+      "status": "FAIL",
+      "durationMs": 12973,
+      "executedAt": "2026-11-20T16:42:21 EET",
+      "errorMessage": "МШП cleanup failed; see owned manifest",
+      "parameters": []
+    }
+  ],
+  "screenshots": [
+    {
+      "name": "TC-MSHP-FORM-UI-002 - failure",
+      "file": "f0d1aa15-cdae-4152-97dc-38e02b0ceffa-attachment.png"
+    },
+    {
+      "name": "TC-MSHP-API-009 - failure",
+      "file": "002d1b6f-208a-46c8-a5af-163f8c4ed7d6-attachment.png"
+    },
+    {
+      "name": "TC-MSHP-API-003 - failure",
+      "file": "a2f8dbb8-8411-4207-92fa-cd858b0391fa-attachment.png"
+    },
+    {
+      "name": "TC-MSHP-UI-011 - failure",
+      "file": "dd2a6cad-48bd-4d0a-b37d-7170427554c9-attachment.png"
+    },
+    {
+      "name": "TC-MSHP-FORM-UI-001 - failure",
+      "file": "3f61d51b-8664-4c59-a0a7-e83dca3f0a5e-attachment.png"
+    },
+    {
+      "name": "TC-MSHP-API-008 - failure",
+      "file": "3885583c-d335-462f-a6ef-d44b3002741f-attachment.png"
+    },
+    {
+      "name": "TC-MSHP-FORM-UI-003 - failure",
+      "file": "a56df5f3-509a-4785-a607-ffc283038981-attachment.png"
+    },
+    {
+      "name": "TC-MSHP-API-010 - failure",
+      "file": "9a190de5-fb74-415e-ab31-21df2ae96ad8-attachment.png"
+    },
+    {
+      "name": "TC-MSHP-API-010 - failure",
+      "file": "45617229-01eb-40d2-b5ad-97429de1712b-attachment.png"
+    },
+    {
+      "name": "TC-MSHP-UI-011 - failure",
+      "file": "7008460a-7fd9-48b3-96f4-da0d014cf5f4-attachment.png"
+    },
+    {
+      "name": "TC-MSHP-FORM-API-001 - failure",
+      "file": "96fca370-d38e-4922-b745-33fbb5e96495-attachment.png"
+    },
+    {
+      "name": "TC-MSHP-UI-011 - failure",
+      "file": "a2e61e38-ad4b-4257-b4ec-edc28367a8e1-attachment.png"
+    },
+    {
+      "name": "TC-MSHP-FORM-UI-001 - failure",
+      "file": "a79a9501-89a4-4564-ae18-63a7c4ab7eb4-attachment.png"
+    },
+    {
+      "name": "TC-MSHP-FORM-UI-003 - failure",
+      "file": "e11a78fe-0c51-4bef-acf0-c8ccf9db5878-attachment.png"
+    },
+    {
+      "name": "TC-MSHP-API-005 - failure",
+      "file": "233aec8e-1a8d-4870-b0f1-76af886fa0b9-attachment.png"
+    },
+    {
+      "name": "TC-MSHP-UI-012 - failure",
+      "file": "8da5e951-1e49-47c5-b99d-a6db1dc9e488-attachment.png"
+    },
+    {
+      "name": "TC-MSHP-FORM-UI-002 - failure",
+      "file": "0f5014d6-cbc4-444a-9b54-12da05da0260-attachment.png"
+    },
+    {
+      "name": "TC-MSHP-FORM-API-002 - failure",
+      "file": "f440158f-6238-44fd-aaff-73841b00749b-attachment.png"
+    },
+    {
+      "name": "TC-MSHP-API-010 - failure",
+      "file": "b1e5902b-9f45-4c74-9d68-96cab9cdfeee-attachment.png"
+    }
+  ]
+}

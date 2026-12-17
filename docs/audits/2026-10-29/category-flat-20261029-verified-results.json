@@ -1,0 +1,347 @@
+{
+  "runId": "category-flat-20261029-verified",
+  "tests": [
+    {
+      "method": "productionIsFlat",
+      "status": "PASS",
+      "durationMs": 10879,
+      "startedAt": "2026-10-29T12:09:54 EET",
+      "parameters": [],
+      "testId": "TC-CAT-FLAT-UI-003"
+    },
+    {
+      "method": "productionSelection",
+      "status": "FAIL",
+      "durationMs": 9382,
+      "startedAt": "2026-10-29T12:10:06 EET",
+      "parameters": [],
+      "error": "Locator expected to have count: 0\nReceived: 1\n\nCall log:\n  - Locator.expect with timeout 5000ms\n  - waiting for getByText(\"flat-cat-e5ca18af-product-3_1793268579254_T1\", new Page.GetByTextOptions().setExact(true))\n    8 × locator resolved to 1 element\n      - unexpected value \"1\"",
+      "testId": "TC-CAT-FLAT-UI-007"
+    },
+    {
+      "method": "relocationSelection",
+      "status": "FAIL",
+      "durationMs": 9123,
+      "startedAt": "2026-10-29T12:10:17 EET",
+      "parameters": [
+        "\n                active\n              "
+      ],
+      "error": "Locator expected to be visible\nCall log:\n  - Locator.expect with timeout 5000ms\n  - waiting for getByText(\"flat-cat-e5ca18af-product-0_1793268577878_T1\", new Page.GetByTextOptions().setExact(true)).first()",
+      "testId": "TC-CAT-FLAT-UI-008"
+    },
+    {
+      "method": "relocationSelection",
+      "status": "FAIL",
+      "durationMs": 10077,
+      "startedAt": "2026-10-29T12:10:27 EET",
+      "parameters": [
+        "\n                sent\n              "
+      ],
+      "error": "Locator expected to be visible\nCall log:\n  - Locator.expect with timeout 5000ms\n  - waiting for getByText(\"flat-cat-e5ca18af-product-0_1793268577878_T1\", new Page.GetByTextOptions().setExact(true)).first()",
+      "testId": "TC-CAT-FLAT-UI-008"
+    },
+    {
+      "method": "relocationSelection",
+      "status": "FAIL",
+      "durationMs": 10375,
+      "startedAt": "2026-10-29T12:10:38 EET",
+      "parameters": [
+        "\n                received\n              "
+      ],
+      "error": "Locator expected to be visible\nCall log:\n  - Locator.expect with timeout 5000ms\n  - waiting for getByText(\"flat-cat-e5ca18af-product-0_1793268577878_T1\", new Page.GetByTextOptions().setExact(true)).first()",
+      "testId": "TC-CAT-FLAT-UI-008"
+    },
+    {
+      "method": "relocationSelection",
+      "status": "FAIL",
+      "durationMs": 9728,
+      "startedAt": "2026-10-29T12:10:50 EET",
+      "parameters": [
+        "\n                lost\n              "
+      ],
+      "error": "Locator expected to be visible\nCall log:\n  - Locator.expect with timeout 5000ms\n  - waiting for getByText(\"flat-cat-e5ca18af-product-0_1793268577878_T1\", new Page.GetByTextOptions().setExact(true)).first()",
+      "testId": "TC-CAT-FLAT-UI-008"
+    },
+    {
+      "method": "relocationsAreFlat",
+      "status": "PASS",
+      "durationMs": 3959,
+      "startedAt": "2026-10-29T12:11:00 EET",
+      "parameters": [
+        "\n                active\n              "
+      ],
+      "testId": "TC-CAT-FLAT-UI-004"
+    },
+    {
+      "method": "relocationsAreFlat",
+      "status": "PASS",
+      "durationMs": 4621,
+      "startedAt": "2026-10-29T12:11:06 EET",
+      "parameters": [
+        "\n                sent\n              "
+      ],
+      "testId": "TC-CAT-FLAT-UI-004"
+    },
+    {
+      "method": "relocationsAreFlat",
+      "status": "PASS",
+      "durationMs": 4672,
+      "startedAt": "2026-10-29T12:11:11 EET",
+      "parameters": [
+        "\n                received\n              "
+      ],
+      "testId": "TC-CAT-FLAT-UI-004"
+    },
+    {
+      "method": "relocationsAreFlat",
+      "status": "PASS",
+      "durationMs": 4406,
+      "startedAt": "2026-10-29T12:11:17 EET",
+      "parameters": [
+        "\n                lost\n              "
+      ],
+      "testId": "TC-CAT-FLAT-UI-004"
+    },
+    {
+      "method": "resourceSelection",
+      "status": "FAIL",
+      "durationMs": 38470,
+      "startedAt": "2026-10-29T12:11:23 EET",
+      "parameters": [],
+      "error": "Error {\n  message='Timeout 30000ms exceeded.\n  name='TimeoutError\n  stack='TimeoutError: Timeout 30000ms exceeded.\n    at ProgressController.run (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-6726020436156234237\\package\\lib\\server\\progress.js:75:26)\n    at Frame._callOnElementOnceMatches (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-6726020436156234237\\package\\lib\\server\\frames.js:1482:23)\n    at Frame.innerText (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-6726020436156234237\\package\\lib\\server\\frames.js:1091:17)\n    at FrameDispatcher.innerText (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-6726020436156234237\\package\\lib\\server\\dispatchers\\frameDispatcher.js:187:32)\n    at FrameDispatcher._handleCommand (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-6726020436156234237\\package\\lib\\server\\dispatchers\\dispatcher.js:94:40)\n    at DispatcherConnection.dispatch (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-6726020436156234237\\package\\lib\\server\\dispatchers\\dispatcher.js:361:39)\n}\nCall log:\n-   - waiting for locator(\"internal:attr=[data-testid=\\\"resources-category-filter\\\"]\").locator(\"[data-slot='combobox-chip']\").first()",
+      "testId": "TC-CAT-FLAT-UI-005"
+    },
+    {
+      "method": "resourcesAreFlat",
+      "status": "PASS",
+      "durationMs": 8377,
+      "startedAt": "2026-10-29T12:12:03 EET",
+      "parameters": [],
+      "testId": "TC-CAT-FLAT-UI-001"
+    },
+    {
+      "method": "techMapSelection",
+      "status": "FAIL",
+      "durationMs": 34630,
+      "startedAt": "2026-10-29T12:12:14 EET",
+      "parameters": [],
+      "error": "Timeout 30000ms exceeded",
+      "testId": "TC-CAT-FLAT-UI-006"
+    },
+    {
+      "method": "techMapsAreFlat",
+      "status": "PASS",
+      "durationMs": 3344,
+      "startedAt": "2026-10-29T12:12:50 EET",
+      "parameters": [],
+      "testId": "TC-CAT-FLAT-UI-002"
+    }
+  ],
+  "counts": {
+    "PASS": 7,
+    "FAIL": 7
+  },
+  "configurationFailures": [],
+  "evidence": [
+    {
+      "name": "TC-CAT-FLAT-UI-004 — relocations:lost — category hierarchy",
+      "file": "ec5c0522-d348-4c6d-abdb-55218f61ac61-attachment.png",
+      "result": "[TC-CAT-FLAT-UI-004] relocationsAreFlat"
+    },
+    {
+      "name": "TC-CAT-FLAT-UI-004 - final state",
+      "file": "9b163154-8ee4-4ec0-b58c-18a0c2e42e61-attachment.png",
+      "result": "[TC-CAT-FLAT-UI-004] relocationsAreFlat"
+    },
+    {
+      "name": "TC-CAT-FLAT-UI-004 geometry relocations:lost",
+      "file": "5fa28d4b-00ec-4f44-b501-d004401d2355-attachment.txt",
+      "result": "[TC-CAT-FLAT-UI-004] relocationsAreFlat"
+    },
+    {
+      "name": "TC-CAT-FLAT-UI-008 - failure",
+      "file": "507d91fb-0321-4a6b-b7cd-63a31f32ecd5-attachment.png",
+      "result": "[TC-CAT-FLAT-UI-008] relocationSelection"
+    },
+    {
+      "name": "Filtered GET relocations:active",
+      "file": "b363163a-4132-4fd4-aa47-677c43430666-attachment.txt",
+      "result": "[TC-CAT-FLAT-UI-008] relocationSelection"
+    },
+    {
+      "name": "TC-CAT-FLAT-UI-008 - failure",
+      "file": "a64e5550-986b-41bc-af54-8b7f3c3def96-attachment.png",
+      "result": "[TC-CAT-FLAT-UI-008] relocationSelection"
+    },
+    {
+      "name": "Filtered GET relocations:lost",
+      "file": "53038874-7662-4a78-baa3-d48ab6cf8009-attachment.txt",
+      "result": "[TC-CAT-FLAT-UI-008] relocationSelection"
+    },
+    {
+      "name": "TC-CAT-FLAT-UI-008 - failure",
+      "file": "e2c77545-05a9-4435-82d3-03bb6a8fbdf1-attachment.png",
+      "result": "[TC-CAT-FLAT-UI-008] relocationSelection"
+    },
+    {
+      "name": "Filtered GET relocations:received",
+      "file": "891bb027-6b04-4994-aeae-c950e7ce5590-attachment.txt",
+      "result": "[TC-CAT-FLAT-UI-008] relocationSelection"
+    },
+    {
+      "name": "TC-CAT-FLAT-UI-005 — resources — parent selection",
+      "file": "41028e41-854b-4ae5-96bb-96b544dccb05-attachment.png",
+      "result": "[TC-CAT-FLAT-UI-005] resourceSelection"
+    },
+    {
+      "name": "TC-CAT-FLAT-UI-005 - failure",
+      "file": "885c224a-a658-4c45-9210-20880b44a7c1-attachment.png",
+      "result": "[TC-CAT-FLAT-UI-005] resourceSelection"
+    },
+    {
+      "name": "Filtered GET resources",
+      "file": "c69d4cba-6712-47a0-8b90-2cff1f323e0a-attachment.txt",
+      "result": "[TC-CAT-FLAT-UI-005] resourceSelection"
+    },
+    {
+      "name": "Filtered GET resources",
+      "file": "6cccfcad-19ff-4baa-82b5-b13f39f07806-attachment.txt",
+      "result": "[TC-CAT-FLAT-UI-005] resourceSelection"
+    },
+    {
+      "name": "Flat category cleanup",
+      "file": "c5a0755e-2600-49e2-a6de-712ca4277bf4-attachment.txt",
+      "result": "cleanupCategories"
+    },
+    {
+      "name": "Flat category fixture",
+      "file": "66c88cbd-c801-40d2-9308-a3703bcbf6e3-attachment.txt",
+      "result": "baseTestClassSetup"
+    },
+    {
+      "name": "TC-CAT-FLAT-UI-006 — technological-maps — parent selection",
+      "file": "e65853bb-95b9-4099-98cf-383c523b21da-attachment.png",
+      "result": "[TC-CAT-FLAT-UI-006] techMapSelection"
+    },
+    {
+      "name": "TC-CAT-FLAT-UI-006 - failure",
+      "file": "33620d2a-0e66-4957-9b40-5e1a3d7255ac-attachment.png",
+      "result": "[TC-CAT-FLAT-UI-006] techMapSelection"
+    },
+    {
+      "name": "Filtered GET technological-maps",
+      "file": "ec7a3494-9f37-4f44-b463-2d154458f2ad-attachment.txt",
+      "result": "[TC-CAT-FLAT-UI-006] techMapSelection"
+    },
+    {
+      "name": "TC-CAT-FLAT-UI-004 — relocations:received — category hierarchy",
+      "file": "fb88dfb6-ab39-4dc6-9977-c03f822d682f-attachment.png",
+      "result": "[TC-CAT-FLAT-UI-004] relocationsAreFlat"
+    },
+    {
+      "name": "TC-CAT-FLAT-UI-004 - final state",
+      "file": "b0ab58c6-87bb-462e-a57b-4c3c244afd8b-attachment.png",
+      "result": "[TC-CAT-FLAT-UI-004] relocationsAreFlat"
+    },
+    {
+      "name": "TC-CAT-FLAT-UI-004 geometry relocations:received",
+      "file": "b3ab9ce7-a74a-4918-8af6-4fd7897e43fd-attachment.txt",
+      "result": "[TC-CAT-FLAT-UI-004] relocationsAreFlat"
+    },
+    {
+      "name": "TC-CAT-FLAT-UI-002 — technological-maps — category hierarchy",
+      "file": "0cace7b4-e5ca-4bb3-9d40-e1c9ccf7e54b-attachment.png",
+      "result": "[TC-CAT-FLAT-UI-002] techMapsAreFlat"
+    },
+    {
+      "name": "TC-CAT-FLAT-UI-002 - final state",
+      "file": "18b96b57-1659-4c67-a03f-f5f96a99566b-attachment.png",
+      "result": "[TC-CAT-FLAT-UI-002] techMapsAreFlat"
+    },
+    {
+      "name": "TC-CAT-FLAT-UI-002 geometry technological-maps",
+      "file": "1026140b-2370-4ee1-ae20-7e599b967993-attachment.txt",
+      "result": "[TC-CAT-FLAT-UI-002] techMapsAreFlat"
+    },
+    {
+      "name": "TC-CAT-FLAT-UI-001 — resources — category hierarchy",
+      "file": "ca3afffc-7270-43ab-bfe0-35e03540aa3a-attachment.png",
+      "result": "[TC-CAT-FLAT-UI-001] resourcesAreFlat"
+    },
+    {
+      "name": "TC-CAT-FLAT-UI-001 - final state",
+      "file": "3867ed24-eca8-4889-988c-9125a5face32-attachment.png",
+      "result": "[TC-CAT-FLAT-UI-001] resourcesAreFlat"
+    },
+    {
+      "name": "TC-CAT-FLAT-UI-001 geometry resources",
+      "file": "289dd1ae-6c9a-4abf-b432-0adfe268ac94-attachment.txt",
+      "result": "[TC-CAT-FLAT-UI-001] resourcesAreFlat"
+    },
+    {
+      "name": "TC-CAT-FLAT-UI-008 - failure",
+      "file": "78e14bbb-b2c3-48a5-8a03-2b6bd2f2df1f-attachment.png",
+      "result": "[TC-CAT-FLAT-UI-008] relocationSelection"
+    },
+    {
+      "name": "Filtered GET relocations:sent",
+      "file": "8cf48145-1505-44ab-a95c-76a1d49b95c3-attachment.txt",
+      "result": "[TC-CAT-FLAT-UI-008] relocationSelection"
+    },
+    {
+      "name": "TC-CAT-FLAT-UI-004 — relocations:sent — category hierarchy",
+      "file": "2189c623-ea7c-407b-8bfe-7a697497b695-attachment.png",
+      "result": "[TC-CAT-FLAT-UI-004] relocationsAreFlat"
+    },
+    {
+      "name": "TC-CAT-FLAT-UI-004 - final state",
+      "file": "61a260dc-5aef-4958-9468-406af49a4160-attachment.png",
+      "result": "[TC-CAT-FLAT-UI-004] relocationsAreFlat"
+    },
+    {
+      "name": "TC-CAT-FLAT-UI-004 geometry relocations:sent",
+      "file": "fe0782cb-30e5-42c4-a4c0-58aee7d02805-attachment.txt",
+      "result": "[TC-CAT-FLAT-UI-004] relocationsAreFlat"
+    },
+    {
+      "name": "TC-CAT-FLAT-UI-004 — relocations:active — category hierarchy",
+      "file": "9d1aa26c-e6c1-4e85-a306-b6ee2a80c7d6-attachment.png",
+      "result": "[TC-CAT-FLAT-UI-004] relocationsAreFlat"
+    },
+    {
+      "name": "TC-CAT-FLAT-UI-004 - final state",
+      "file": "24d5a715-4604-4f1a-9a2d-77bc1d6cc347-attachment.png",
+      "result": "[TC-CAT-FLAT-UI-004] relocationsAreFlat"
+    },
+    {
+      "name": "TC-CAT-FLAT-UI-004 geometry relocations:active",
+      "file": "cbaeab52-14ea-4c3b-abbb-532fc9493d5f-attachment.txt",
+      "result": "[TC-CAT-FLAT-UI-004] relocationsAreFlat"
+    },
+    {
+      "name": "TC-CAT-FLAT-UI-007 - failure",
+      "file": "a21d404d-c367-459e-87fb-d5761c1f1a1e-attachment.png",
+      "result": "[TC-CAT-FLAT-UI-007] productionSelection"
+    },
+    {
+      "name": "Filtered GET production",
+      "file": "665dc17c-c954-438c-a03b-de40b06190cf-attachment.txt",
+      "result": "[TC-CAT-FLAT-UI-007] productionSelection"
+    },
+    {
+      "name": "TC-CAT-FLAT-UI-003 — production — category hierarchy",
+      "file": "ae5fe4de-1a3a-4bd4-bfbb-82d8319e5f4b-attachment.png",
+      "result": "[TC-CAT-FLAT-UI-003] productionIsFlat"
+    },
+    {
+      "name": "TC-CAT-FLAT-UI-003 - final state",
+      "file": "1be961c1-d8a5-4506-838d-198a5f342911-attachment.png",
+      "result": "[TC-CAT-FLAT-UI-003] productionIsFlat"
+    },
+    {
+      "name": "TC-CAT-FLAT-UI-003 geometry production",
+      "file": "5da64fb9-ec24-4ebe-8b9c-b0f6092d455e-attachment.txt",
+      "result": "[TC-CAT-FLAT-UI-003] productionIsFlat"
+    }
+  ]
+}

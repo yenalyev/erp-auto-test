@@ -1,0 +1,157 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testng-results ignored="0" total="6" passed="6" failed="0" skipped="0">
+  <reporter-output>
+  </reporter-output>
+  <suite started-at="2026-12-15T14:02:38 EET" name="Relocation record count" finished-at="2026-12-15T14:08:20 EET" duration-ms="341769">
+    <groups>
+    </groups>
+    <test started-at="2026-12-15T14:02:38 EET" name="Filtered movements and pagination" finished-at="2026-12-15T14:08:20 EET" duration-ms="341769">
+      <class name="com.erp.tests.ui.RelocationRecordCountUiTest">
+        <test-method is-config="true" signature="globalSetup()[pri:0, instance:com.erp.tests.ui.RelocationRecordCountUiTest@4872669f]" started-at="2026-12-15T14:02:27 EET" name="globalSetup" finished-at="2026-12-15T14:02:38 EET" duration-ms="10678" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- globalSetup -->
+        <test-method is-config="true" signature="baseTestClassSetup()[pri:0, instance:com.erp.tests.ui.RelocationRecordCountUiTest@4872669f]" started-at="2026-12-15T14:02:38 EET" name="baseTestClassSetup" finished-at="2026-12-15T14:03:37 EET" duration-ms="58324" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- baseTestClassSetup -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.RelocationRecordCountUiTest@4872669f]" started-at="2026-12-15T14:03:37 EET" name="testSetup" finished-at="2026-12-15T14:03:37 EET" duration-ms="202" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="countCoversAllPagesAndSurvivesReload()[pri:0, instance:com.erp.tests.ui.RelocationRecordCountUiTest@4872669f]" started-at="2026-12-15T14:03:37 EET" name="countCoversAllPagesAndSurvivesReload" finished-at="2026-12-15T14:04:41 EET" duration-ms="64167" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- countCoversAllPagesAndSurvivesReload -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.RelocationRecordCountUiTest@4872669f]" started-at="2026-12-15T14:04:43 EET" name="uiTestTeardown" finished-at="2026-12-15T14:04:43 EET" duration-ms="13" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.RelocationRecordCountUiTest@4872669f]" started-at="2026-12-15T14:04:43 EET" name="testTeardown" finished-at="2026-12-15T14:04:43 EET" duration-ms="4" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.RelocationRecordCountUiTest@4872669f]" started-at="2026-12-15T14:04:43 EET" name="testSetup" finished-at="2026-12-15T14:04:43 EET" duration-ms="149" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="countsMovementsAcrossTabs(java.lang.String)[pri:0, instance:com.erp.tests.ui.RelocationRecordCountUiTest@4872669f]" started-at="2026-12-15T14:04:43 EET" name="countsMovementsAcrossTabs" data-provider="countTabs" finished-at="2026-12-15T14:05:15 EET" duration-ms="31660" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[sent]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- countsMovementsAcrossTabs -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.RelocationRecordCountUiTest@4872669f]" started-at="2026-12-15T14:05:16 EET" name="uiTestTeardown" finished-at="2026-12-15T14:05:16 EET" duration-ms="6" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.RelocationRecordCountUiTest@4872669f]" started-at="2026-12-15T14:05:16 EET" name="testTeardown" finished-at="2026-12-15T14:05:16 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.RelocationRecordCountUiTest@4872669f]" started-at="2026-12-15T14:05:16 EET" name="testSetup" finished-at="2026-12-15T14:05:17 EET" duration-ms="140" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="countsMovementsAcrossTabs(java.lang.String)[pri:0, instance:com.erp.tests.ui.RelocationRecordCountUiTest@4872669f]" started-at="2026-12-15T14:05:17 EET" name="countsMovementsAcrossTabs" data-provider="countTabs" finished-at="2026-12-15T14:05:55 EET" duration-ms="38157" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[received]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- countsMovementsAcrossTabs -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.RelocationRecordCountUiTest@4872669f]" started-at="2026-12-15T14:05:56 EET" name="uiTestTeardown" finished-at="2026-12-15T14:05:56 EET" duration-ms="7" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.RelocationRecordCountUiTest@4872669f]" started-at="2026-12-15T14:05:56 EET" name="testTeardown" finished-at="2026-12-15T14:05:56 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.RelocationRecordCountUiTest@4872669f]" started-at="2026-12-15T14:05:56 EET" name="testSetup" finished-at="2026-12-15T14:05:57 EET" duration-ms="129" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="countsMovementsAcrossTabs(java.lang.String)[pri:0, instance:com.erp.tests.ui.RelocationRecordCountUiTest@4872669f]" started-at="2026-12-15T14:05:57 EET" name="countsMovementsAcrossTabs" data-provider="countTabs" finished-at="2026-12-15T14:06:30 EET" duration-ms="33168" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[active]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- countsMovementsAcrossTabs -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.RelocationRecordCountUiTest@4872669f]" started-at="2026-12-15T14:06:30 EET" name="uiTestTeardown" finished-at="2026-12-15T14:06:30 EET" duration-ms="8" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.RelocationRecordCountUiTest@4872669f]" started-at="2026-12-15T14:06:30 EET" name="testTeardown" finished-at="2026-12-15T14:06:30 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.RelocationRecordCountUiTest@4872669f]" started-at="2026-12-15T14:06:30 EET" name="testSetup" finished-at="2026-12-15T14:06:30 EET" duration-ms="144" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="countsMovementsAcrossTabs(java.lang.String)[pri:0, instance:com.erp.tests.ui.RelocationRecordCountUiTest@4872669f]" started-at="2026-12-15T14:06:30 EET" name="countsMovementsAcrossTabs" data-provider="countTabs" finished-at="2026-12-15T14:07:07 EET" duration-ms="37027" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[lost]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- countsMovementsAcrossTabs -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.RelocationRecordCountUiTest@4872669f]" started-at="2026-12-15T14:07:07 EET" name="uiTestTeardown" finished-at="2026-12-15T14:07:07 EET" duration-ms="8" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.RelocationRecordCountUiTest@4872669f]" started-at="2026-12-15T14:07:07 EET" name="testTeardown" finished-at="2026-12-15T14:07:07 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.RelocationRecordCountUiTest@4872669f]" started-at="2026-12-15T14:07:07 EET" name="testSetup" finished-at="2026-12-15T14:07:07 EET" duration-ms="147" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="filtersUpdateCountAndEmptySelectionShowsZero()[pri:0, instance:com.erp.tests.ui.RelocationRecordCountUiTest@4872669f]" started-at="2026-12-15T14:07:07 EET" name="filtersUpdateCountAndEmptySelectionShowsZero" finished-at="2026-12-15T14:07:54 EET" duration-ms="46909" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- filtersUpdateCountAndEmptySelectionShowsZero -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.RelocationRecordCountUiTest@4872669f]" started-at="2026-12-15T14:07:56 EET" name="uiTestTeardown" finished-at="2026-12-15T14:07:56 EET" duration-ms="9" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.RelocationRecordCountUiTest@4872669f]" started-at="2026-12-15T14:07:56 EET" name="testTeardown" finished-at="2026-12-15T14:07:56 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="cleanupCountData()[pri:0, instance:com.erp.tests.ui.RelocationRecordCountUiTest@4872669f]" started-at="2026-12-15T14:07:56 EET" name="cleanupCountData" finished-at="2026-12-15T14:08:20 EET" duration-ms="24313" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupCountData -->
+        <test-method is-config="true" signature="classTeardown()[pri:0, instance:com.erp.tests.ui.RelocationRecordCountUiTest@4872669f]" started-at="2026-12-15T14:08:20 EET" name="classTeardown" finished-at="2026-12-15T14:08:20 EET" duration-ms="8" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- classTeardown -->
+        <test-method is-config="true" signature="globalTeardown()[pri:0, instance:com.erp.tests.ui.RelocationRecordCountUiTest@4872669f]" started-at="2026-12-15T14:08:20 EET" name="globalTeardown" finished-at="2026-12-15T14:08:20 EET" duration-ms="254" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- globalTeardown -->
+      </class> <!-- com.erp.tests.ui.RelocationRecordCountUiTest -->
+    </test> <!-- Filtered movements and pagination -->
+  </suite> <!-- Relocation record count -->
+</testng-results>

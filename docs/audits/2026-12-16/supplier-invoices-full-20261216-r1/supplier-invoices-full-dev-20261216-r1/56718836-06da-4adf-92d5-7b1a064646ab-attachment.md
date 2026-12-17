@@ -1,0 +1,5 @@
+# SUPPLIER_INVOICE_GET
+
+```
+{"id":222,"supplier":{"id":17330,"name":"invoice-import-control-loc_1797417720096_T3"},"number":"IPb1dac2406c81-blank-ui","documentDate":"2026-12-16","status":"DRAFT","comment":null,"services":[{"id":17331,"name":"IPb1dac2406c81-service-loc_1797417725037_T3"},{"id":14895,"name":"Служба зв'язку"}],"lines":[{"id":263,"position":0,"kind":"UNKNOWN","resourceId":null,"equipmentModelId":null,"itemName":"IPb1dac2406c81 документарна назва","unit":"шт.","accResourceId":"IPb1dac2406c81 документарна назва","amount":1.00000,"unitPrice":null,"nomenclatureCode":null,"documentUnit":null,"grade":null,"sum":null,"manualSum":null,"matched":0,"matches":[],"units":[]}],"files":[],"declared":1.00000,"matched":0,"unit":"шт.","awaitingGoods":false,"closedAt":null,"closedBy":null,"cancelledAt":null,"cancelledBy":null,"createdAt":"2026-12-16T10:42:09.846490Z","createdBy":"vector","version":1,"operations":["EDIT","IDENTIFY","DELETE","ENTER","MATCH","CANCEL"],"closeBlockedBy":"FORBIDDEN","reopened":false,"sourceReceipt":null,"review":{"ready":false,"attention":[],"incompleteKits":[]}}
+```

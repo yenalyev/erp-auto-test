@@ -1,0 +1,16 @@
+HTTP/1.1 200 OK
+Cache-Control=no-cache, no-store, max-age=0, must-revalidate
+Content-Length=1422
+Content-Type=application/json
+Date=Mon, 23 Nov 2026 14:51:46 GMT
+Expires=0
+Pragma=no-cache
+Strict-Transport-Security=max-age=31536000 ; includeSubDomains
+Vary=Origin
+Vary=Access-Control-Request-Method
+Vary=Access-Control-Request-Headers
+X-Content-Type-Options=nosniff
+X-Frame-Options=DENY
+X-Xss-Protection=0
+
+[{"id":4,"token":"<redacted>","orderId":168,"hub":{"id":7258,"name":"order-merge-32a18311-d505-4c52-b092-6a3d799ef761-ready-hub--loc_1795445480123_T1"},"destination":{"id":7255,"name":"order-merge-32a18311-d505-4c52-b092-6a3d799ef761-point1--loc_1795445428261_T1"},"boxCount":1,"position":"DELIVERED","flagged":false,"holderName":"order-merge-32a18311-d505-4c52-b092-6a3d799ef761-requester-B--loc_1795445427790_T1","holderUsername":null,"holderStorage":{"id":7254,"name":"order-merge-32a18311-d505-4c52-b092-6a3d799ef761-requester-B--loc_1795445427790_T1"},"receivableStorages":[],"relocationId":27764,"createdAt":"2026-11-23T14:51:24.323468Z","createdBy":"vector","contents":[{"resource":{"id":7136,"name":"order-merge-32a18311-d505-4c52-b092-6a3d799ef761-r1-_1795445430502_T1"},"unit":"шт","amount":1.00000}],"events":[{"id":12,"type":"PACKED","at":"2026-11-23T14:51:24.323332Z","name":"Max dfdsfdsfs","boxCountSeen":1,"note":null,"incidentId":null,"storageName":null},{"id":13,"type":"RECEIVED","at":"2026-11-23T14:51:24.794977Z","name":"Max dfdsfdsfs","boxCountSeen":1,"note":null,"incidentId":null,"storageName":"order-merge-32a18311-d505-4c52-b092-6a3d799ef761-requester-B--loc_1795445427790_T1"},{"id":14,"type":"DELIVERED","at":"2026-11-23T14:51:42.655712Z","name":"Max dfdsfdsfs","boxCountSeen":null,"note":null,"incidentId":null,"storageName":null}],"actions":[],"flagIncident":null}]

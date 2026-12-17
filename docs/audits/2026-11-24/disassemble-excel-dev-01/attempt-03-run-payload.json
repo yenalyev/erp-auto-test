@@ -1,0 +1,37 @@
+{
+  "remoteRunId": "disassemble-excel-dev-20261124-03",
+  "runName": "Розбір — Excel — dev — disassemble-excel-dev-20261124-03",
+  "environment": "dev",
+  "suite": "disassemble-excel-export",
+  "buildName": "disassemble-excel-dev-20261124-03",
+  "results": [
+    {
+      "testCaseId": "TC-DIS-XLSX-API-002",
+      "status": "FAIL",
+      "durationMs": 3716,
+      "executedAt": "2026-11-24T11:11:22",
+      "errorMessage": "[Denied export for [7519, 7520]] \r\nexpected: 403\r\n but was: 200"
+    },
+    {
+      "testCaseId": "TC-DIS-XLSX-API-001",
+      "status": "PASS",
+      "durationMs": 9247,
+      "executedAt": "2026-11-24T11:11:26",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-DIS-XLSX-UI-001",
+      "status": "PASS",
+      "durationMs": 3172,
+      "executedAt": "2026-11-24T11:12:14",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-DIS-XLSX-UI-002",
+      "status": "PASS",
+      "durationMs": 9683,
+      "executedAt": "2026-11-24T11:12:05",
+      "errorMessage": null
+    }
+  ]
+}

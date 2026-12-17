@@ -1,0 +1,633 @@
+{
+  "endpoint": "http://localhost:18100",
+  "features": [
+    {
+      "id": 156,
+      "featureId": "REQ-DEF-ATT",
+      "title": "Брак: завантаження кількох вкладень і перегляд у списку",
+      "description": "Редакція 2: PDF/JPG/PNG/XLSX сумарно до 50 МБ, без обмеження у 5 файлів і без міток типу на бейджах.",
+      "documentation": "# REQ-DEF-ATT — Брак: кілька вкладень\n\nДжерело: опис користувача та уточнення від 2026-12-15 (редакція 2):\nліміт у 5 файлів скасовано; XLSX дозволений; мітки типів на бейджах прибрані.\nІнші вимоги залишаються чинними. Попередні результати збережені як історія.\nМакет:\nhttps://claude.ai/artifact/FdVcvBeqYwubduLT7XSLHT#page-dcb81aee8d83\nВебінструмент не зміг прочитати макет; візуальні деталі не домислювалися.\n\n## Контракт\n\nПоле «Вкладення» приймає PDF, JPG, PNG, XLSX через «+ Додати файли» або drag/drop;\nкілька за раз і кілька разів поспіль. Кількість не обмежується п’ятьма; сумарно до 50 МБ,\nбез окремого ліміту одного файлу. Для перевірок розміру використано\n50 × 1024 × 1024 байтів, як і в попередньому погодженому прогоні; рівно ця межа вже перевірена.\nПідказка при наведенні містить дозволені формати й ліміт 50 МБ.\nЛічильник загального розміру завжди видимий і показує використаний розмір та межу 50 МБ.\nФіксована частина «N з 5» і пов’язані з нею повідомлення більше не вимагаються.\n\nБейдж має назву та ×, без окремої мітки типу. Довга назва обрізана і повністю видима\nв підказці. Немає статусу «завантажено» чи прогрес-бару.\nП’ять файлів не блокують додавання кнопкою чи drop; шість і більше допустимих\nфайлів не відхиляються через кількість, якщо сумарний розмір у межах 50 МБ.\nНепідтримуваний файл не додається: «Формат не підтримується: <назва файлу>».\n\nПонад 50 МБ: червоний лічильник і червоні бейджі файлів, після додавання яких\nнакопичена сума перевищує ліміт; текст «Перевищено загальний розмір на N МБ.\nПриберіть частину файлів.» Зберегти неактивна, поряд «Загальний розмір файлів\nбільший за 50 МБ». Видалення файлів відновлює можливість збереження.\nІнші поля й «Виробництво за дату» зберігають попередню поведінку.\n\nСписок: перша колонка порожня без файлів; один файл — піктограма, назва в\nпідказці, клік одразу завантажує; кілька — бейдж кількості у правому верхньому\nкуті, клік відкриває «Вкладення · N». Підзаголовок: дата · ресурс. Для кожного\nтип, назва, розмір, окреме завантаження; внизу «Завантажити всі (.zip)».\nПотрібний той самий компонент, що у «Списанні витрат» та «Отриманнях».\nЗавантажені файли та ZIP мають зберегти імена та вміст.\n\n## Критерії приймання\n\n| ID | Очікувана поведінка |\n|---|---|\n| AC-01 | Пакетне й послідовне додавання PDF/JPG/PNG/XLSX, сумарно до 50 МБ. |\n| AC-02 | Кількість не обмежується п’ятьма: кнопка й drop дозволяють додати шостий та наступні файли в межах сумарних 50 МБ. |\n| AC-03 | Кожен файл можна прибрати до збереження через ×. |\n| AC-04 | Понад 50 МБ червоні лічильник і бейджі понад межу, точний текст, збереження заблоковане до виправлення. |\n| AC-05 | PDF/JPG/PNG/XLSX дозволені; недозволений формат (наприклад TXT) не додається, повідомлення містить назву. |\n| AC-06 | Backend перевіряє сумарні 50 МБ, враховуючи збережені під час редагування; кількість понад п’ять сама по собі не є причиною відмови. Невалідна зміна атомарна. |\n| AC-07 | Один файл одразу завантажується; кілька — попап з окремими файлами й коректним ZIP. |\n| AC-08 | Старі записи з одним вкладенням після міграції показують його у списку. |\n| AC-09 | Редагування дозволяє додавання й видалення збережених вкладень. |\n| AC-10 | Постійний лічильник розміру, підказка 50 МБ і форматів, бейджі назви без окремих міток типу, без статусів і прогресу; список відповідає описаній структурі. |\n\n## Автоматизація та ризики\n\nAPI: `DefectAttachmentsApiTest`, UI: `DefectAttachmentsUiTest`;\nпідтримуваний suite `defect-attachments`, також `defects`, `ui`, `regression`.\nДані: власні parent, production і контрольна локації; ADMIN для arrange;\nповторний GET і побайтове порівняння завантажень, cleanup навіть на FAIL.\nКонкурентне редагування обов'язкове: 48 МіБ збережених файлів + два паралельні\nдодавання по 2 МіБ можуть порушити сумарні 50 МБ. API-08 використовує barrier, інтервали\nі повторний GET. Перекриття на клієнті не доводить перекриття транзакцій БД.\n\nAC-08 потребує відомого запису до міграції або ізольованої міграційної копії;\nновостворений однофайловий запис не доводить міграційну сумісність.\nTC-DEF-ATT-UI-13 знаходить такий запис самостійно read-only запитом до dev DB:\nстаре поле `attachment` непорожнє, створення й остання зміна перед успішною V252,\nлокація активна. Порівнює повний старий JSON із новим масивом, відкриває файл\nу реальному журналі та перевіряє незмінність історичного запису.\n\nAC-03 перевіряється в TC-DEF-ATT-UI-02 разом з AC-02: цей один сценарій\nвибирає шість файлів за кілька разів і видаляє кожен через ×.\nУ TCM його основний зв'язок — AC-02; додаткове покриття AC-03 наведене у звіті.\n",
+      "module": "DEF",
+      "priority": "HIGH",
+      "status": "ACTIVE",
+      "treeDepth": 1,
+      "parentFeatureId": "REQ-DEF",
+      "acceptanceCriteria": [
+        {
+          "id": 750,
+          "acId": "AC-01",
+          "text": "Пакетне й послідовне додавання PDF/JPG/PNG/XLSX, сумарно до 50 МБ.",
+          "featureDbId": 156,
+          "featureId": "REQ-DEF-ATT",
+          "featureTitle": "Брак: завантаження кількох вкладень і перегляд у списку",
+          "testIds": [
+            "TC-DEF-ATT-API-01",
+            "TC-DEF-ATT-API-09",
+            "TC-DEF-ATT-UI-06"
+          ]
+        },
+        {
+          "id": 751,
+          "acId": "AC-02",
+          "text": "Кількість не обмежується п’ятьма: кнопка й drop дозволяють додати шостий та наступні файли в межах сумарних 50 МБ.",
+          "featureDbId": 156,
+          "featureId": "REQ-DEF-ATT",
+          "featureTitle": "Брак: завантаження кількох вкладень і перегляд у списку",
+          "testIds": [
+            "TC-DEF-ATT-API-02",
+            "TC-DEF-ATT-API-05",
+            "TC-DEF-ATT-UI-02",
+            "TC-DEF-ATT-UI-03"
+          ]
+        },
+        {
+          "id": 752,
+          "acId": "AC-03",
+          "text": "Кожен файл можна прибрати до збереження через ×.",
+          "featureDbId": 156,
+          "featureId": "REQ-DEF-ATT",
+          "featureTitle": "Брак: завантаження кількох вкладень і перегляд у списку",
+          "testIds": []
+        },
+        {
+          "id": 753,
+          "acId": "AC-04",
+          "text": "Понад 50 МБ червоні лічильник і бейджі понад межу, точний текст, збереження заблоковане до виправлення.",
+          "featureDbId": 156,
+          "featureId": "REQ-DEF-ATT",
+          "featureTitle": "Брак: завантаження кількох вкладень і перегляд у списку",
+          "testIds": [
+            "TC-DEF-ATT-UI-05"
+          ]
+        },
+        {
+          "id": 754,
+          "acId": "AC-05",
+          "text": "PDF/JPG/PNG/XLSX дозволені; недозволений формат (наприклад TXT) не додається, повідомлення містить назву.",
+          "featureDbId": 156,
+          "featureId": "REQ-DEF-ATT",
+          "featureTitle": "Брак: завантаження кількох вкладень і перегляд у списку",
+          "testIds": [
+            "TC-DEF-ATT-API-04",
+            "TC-DEF-ATT-API-12",
+            "TC-DEF-ATT-UI-04"
+          ]
+        },
+        {
+          "id": 755,
+          "acId": "AC-06",
+          "text": "Backend перевіряє сумарні 50 МБ, враховуючи збережені під час редагування; кількість понад п’ять сама по собі не є причиною відмови. Невалідна зміна атомарна.",
+          "featureDbId": 156,
+          "featureId": "REQ-DEF-ATT",
+          "featureTitle": "Брак: завантаження кількох вкладень і перегляд у списку",
+          "testIds": [
+            "TC-DEF-ATT-API-03",
+            "TC-DEF-ATT-API-06",
+            "TC-DEF-ATT-API-08",
+            "TC-DEF-ATT-API-10",
+            "TC-DEF-ATT-API-11"
+          ]
+        },
+        {
+          "id": 756,
+          "acId": "AC-07",
+          "text": "Один файл одразу завантажується; кілька — попап з окремими файлами й коректним ZIP.",
+          "featureDbId": 156,
+          "featureId": "REQ-DEF-ATT",
+          "featureTitle": "Брак: завантаження кількох вкладень і перегляд у списку",
+          "testIds": [
+            "TC-DEF-ATT-UI-07",
+            "TC-DEF-ATT-UI-08",
+            "TC-DEF-ATT-UI-11"
+          ]
+        },
+        {
+          "id": 757,
+          "acId": "AC-08",
+          "text": "Старі записи з одним вкладенням після міграції показують його у списку.",
+          "featureDbId": 156,
+          "featureId": "REQ-DEF-ATT",
+          "featureTitle": "Брак: завантаження кількох вкладень і перегляд у списку",
+          "testIds": [
+            "TC-DEF-ATT-UI-13"
+          ]
+        },
+        {
+          "id": 758,
+          "acId": "AC-09",
+          "text": "Редагування дозволяє додавання й видалення збережених вкладень.",
+          "featureDbId": 156,
+          "featureId": "REQ-DEF-ATT",
+          "featureTitle": "Брак: завантаження кількох вкладень і перегляд у списку",
+          "testIds": [
+            "TC-DEF-ATT-API-07",
+            "TC-DEF-ATT-UI-09",
+            "TC-DEF-ATT-UI-12"
+          ]
+        },
+        {
+          "id": 759,
+          "acId": "AC-10",
+          "text": "Постійний лічильник розміру, підказка 50 МБ і форматів, бейджі назви без окремих міток типу, без статусів і прогресу; список відповідає описаній структурі.",
+          "featureDbId": 156,
+          "featureId": "REQ-DEF-ATT",
+          "featureTitle": "Брак: завантаження кількох вкладень і перегляд у списку",
+          "testIds": [
+            "TC-DEF-ATT-UI-01",
+            "TC-DEF-ATT-UI-10"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 157,
+      "featureId": "REQ-DEF-ATT-REG",
+      "title": "Регресія журналу й експорту браку при зміні вкладень",
+      "description": "Існуючі DefectExcelExportUiTest: збереження поведінки журналу та XLSX; не покриття AC вкладень.",
+      "documentation": "# Регресія списку й експорту браку при зміні вкладень\n\nScope: існуючі сценарії `DefectExcelExportUiTest`, без зміни їхніх очікувань.\nЦе контроль збереження чинної поведінки журналу; ці перевірки не доводять AC вкладень.\nTC-DEF-XLSX-001…011 до цього прогону не знайдені в обох TCM.\n\n| AC | Контрольна поведінка |\n|---|---|\n| AC-01 | XLSX відтворює власні записи журналу й усі сторінки; інша локація виключена; експорт не змінює брак або запас. |\n| AC-02 | Фільтри ресурсу, типів, списання, включного періоду та їх перетин, зміна й скидання відображені у вмісті XLSX; порожня вибірка містить лише заголовки. |\n| AC-03 | У «Експорт даних → Брак» вибраний період застосовується до всіх локацій; порожній період блокує кнопку, повний активує. |\n\nЗв'язки: AC-01 → TC-DEF-XLSX-001,011; AC-02 → TC-DEF-XLSX-002…008;\nAC-03 → TC-DEF-XLSX-009,010. Код і назви методів — у наявному тестовому класі.\nПідтримуваний suite: `defect-excel-export`, також `ui`, `regression`.\n",
+      "module": "DEF",
+      "priority": "HIGH",
+      "status": "ACTIVE",
+      "treeDepth": 1,
+      "parentFeatureId": "REQ-DEF",
+      "acceptanceCriteria": [
+        {
+          "id": 760,
+          "acId": "AC-01",
+          "text": "XLSX відтворює власні записи журналу й усі сторінки; інша локація виключена; експорт не змінює брак або запас.",
+          "featureDbId": 157,
+          "featureId": "REQ-DEF-ATT-REG",
+          "featureTitle": "Регресія журналу й експорту браку при зміні вкладень",
+          "testIds": [
+            "TC-DEF-XLSX-001",
+            "TC-DEF-XLSX-011"
+          ]
+        },
+        {
+          "id": 761,
+          "acId": "AC-02",
+          "text": "Фільтри ресурсу, типів, списання, включного періоду та їх перетин, зміна й скидання відображені у вмісті XLSX; порожня вибірка містить лише заголовки.",
+          "featureDbId": 157,
+          "featureId": "REQ-DEF-ATT-REG",
+          "featureTitle": "Регресія журналу й експорту браку при зміні вкладень",
+          "testIds": [
+            "TC-DEF-XLSX-002",
+            "TC-DEF-XLSX-003",
+            "TC-DEF-XLSX-004",
+            "TC-DEF-XLSX-005",
+            "TC-DEF-XLSX-006",
+            "TC-DEF-XLSX-007",
+            "TC-DEF-XLSX-008"
+          ]
+        },
+        {
+          "id": 762,
+          "acId": "AC-03",
+          "text": "У «Експорт даних → Брак» вибраний період застосовується до всіх локацій; порожній період блокує кнопку, повний активує.",
+          "featureDbId": 157,
+          "featureId": "REQ-DEF-ATT-REG",
+          "featureTitle": "Регресія журналу й експорту браку при зміні вкладень",
+          "testIds": [
+            "TC-DEF-XLSX-009",
+            "TC-DEF-XLSX-010"
+          ]
+        }
+      ]
+    }
+  ],
+  "cases": [
+    {
+      "id": 1736,
+      "testId": "TC-DEF-ATT-API-01",
+      "title": "П’ять файлів: збереження й побайтове завантаження",
+      "status": "ACTIVE",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "testType": "FUNCTIONAL",
+      "executionStatus": "PASS",
+      "acId": "AC-01",
+      "featureId": "REQ-DEF-ATT"
+    },
+    {
+      "id": 1737,
+      "testId": "TC-DEF-ATT-API-02",
+      "title": "Backend приймає шість малих файлів",
+      "status": "ACTIVE",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "testType": "FUNCTIONAL",
+      "executionStatus": "PASS",
+      "acId": "AC-02",
+      "featureId": "REQ-DEF-ATT"
+    },
+    {
+      "id": 1738,
+      "testId": "TC-DEF-ATT-API-03",
+      "title": "Backend відхиляє сумарні 51 МБ",
+      "status": "ACTIVE",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "testType": "FUNCTIONAL",
+      "executionStatus": "PASS",
+      "acId": "AC-06",
+      "featureId": "REQ-DEF-ATT"
+    },
+    {
+      "id": 1739,
+      "testId": "TC-DEF-ATT-API-04",
+      "title": "XLSX зберігається й завантажується",
+      "status": "ACTIVE",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "testType": "FUNCTIONAL",
+      "executionStatus": "PASS",
+      "acId": "AC-05",
+      "featureId": "REQ-DEF-ATT"
+    },
+    {
+      "id": 1740,
+      "testId": "TC-DEF-ATT-API-05",
+      "title": "Редагування дозволяє понад п’ять файлів",
+      "status": "ACTIVE",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "testType": "FUNCTIONAL",
+      "executionStatus": "PASS",
+      "acId": "AC-02",
+      "featureId": "REQ-DEF-ATT"
+    },
+    {
+      "id": 1741,
+      "testId": "TC-DEF-ATT-API-06",
+      "title": "Редагування враховує збережений розмір",
+      "status": "ACTIVE",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "testType": "FUNCTIONAL",
+      "executionStatus": "FAIL",
+      "acId": "AC-06",
+      "featureId": "REQ-DEF-ATT"
+    },
+    {
+      "id": 1742,
+      "testId": "TC-DEF-ATT-API-07",
+      "title": "Додавання під час редагування",
+      "status": "ACTIVE",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "testType": "FUNCTIONAL",
+      "executionStatus": "PASS",
+      "acId": "AC-09",
+      "featureId": "REQ-DEF-ATT"
+    },
+    {
+      "id": 1743,
+      "testId": "TC-DEF-ATT-API-08",
+      "title": "Конкурентне додавання не обходить 50 МБ",
+      "status": "ACTIVE",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "testType": "FUNCTIONAL",
+      "executionStatus": "FAIL",
+      "acId": "AC-06",
+      "featureId": "REQ-DEF-ATT"
+    },
+    {
+      "id": 1744,
+      "testId": "TC-DEF-ATT-API-09",
+      "title": "Великий файл без окремого малого ліміту",
+      "status": "ACTIVE",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "testType": "FUNCTIONAL",
+      "executionStatus": "PASS",
+      "acId": "AC-01",
+      "featureId": "REQ-DEF-ATT"
+    },
+    {
+      "id": 1745,
+      "testId": "TC-DEF-ATT-API-10",
+      "title": "Рівно 50 МіБ вмісту файлу",
+      "status": "ACTIVE",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "testType": "FUNCTIONAL",
+      "executionStatus": "PASS",
+      "acId": "AC-06",
+      "featureId": "REQ-DEF-ATT"
+    },
+    {
+      "id": 1746,
+      "testId": "TC-DEF-ATT-API-11",
+      "title": "Власник іншої локації не читає й не додає вкладення",
+      "status": "ACTIVE",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "testType": "FUNCTIONAL",
+      "executionStatus": "PASS",
+      "acId": "AC-06",
+      "featureId": "REQ-DEF-ATT"
+    },
+    {
+      "id": 1771,
+      "testId": "TC-DEF-ATT-API-12",
+      "title": "Backend відхиляє TXT атомарно",
+      "status": "ACTIVE",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "testType": "FUNCTIONAL",
+      "executionStatus": "FAIL",
+      "acId": "AC-05",
+      "featureId": "REQ-DEF-ATT"
+    },
+    {
+      "id": 1747,
+      "testId": "TC-DEF-ATT-UI-01",
+      "title": "Постійний лічильник розміру й підказка 50 МБ",
+      "status": "ACTIVE",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "testType": "UI",
+      "executionStatus": "FAIL",
+      "acId": "AC-10",
+      "featureId": "REQ-DEF-ATT"
+    },
+    {
+      "id": 1748,
+      "testId": "TC-DEF-ATT-UI-02",
+      "title": "Послідовний вибір понад п’ять і видалення",
+      "status": "ACTIVE",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "testType": "UI",
+      "executionStatus": "FAIL",
+      "acId": "AC-02",
+      "featureId": "REQ-DEF-ATT"
+    },
+    {
+      "id": 1749,
+      "testId": "TC-DEF-ATT-UI-03",
+      "title": "Drag/drop дозволяє шостий малий файл",
+      "status": "ACTIVE",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "testType": "UI",
+      "executionStatus": "FAIL",
+      "acId": "AC-02",
+      "featureId": "REQ-DEF-ATT"
+    },
+    {
+      "id": 1750,
+      "testId": "TC-DEF-ATT-UI-04",
+      "title": "TXT відхиляється у формі",
+      "status": "ACTIVE",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "testType": "UI",
+      "executionStatus": "PASS",
+      "acId": "AC-05",
+      "featureId": "REQ-DEF-ATT"
+    },
+    {
+      "id": 1751,
+      "testId": "TC-DEF-ATT-UI-05",
+      "title": "Перевищення сумарного розміру й відновлення",
+      "status": "ACTIVE",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "testType": "UI",
+      "executionStatus": "FAIL",
+      "acId": "AC-04",
+      "featureId": "REQ-DEF-ATT"
+    },
+    {
+      "id": 1752,
+      "testId": "TC-DEF-ATT-UI-06",
+      "title": "UI збереження PDF, PNG, JPG, XLSX",
+      "status": "ACTIVE",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "testType": "UI",
+      "executionStatus": "PASS",
+      "acId": "AC-01",
+      "featureId": "REQ-DEF-ATT"
+    },
+    {
+      "id": 1753,
+      "testId": "TC-DEF-ATT-UI-07",
+      "title": "Один файл завантажується одразу",
+      "status": "ACTIVE",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "testType": "UI",
+      "executionStatus": "FAIL",
+      "acId": "AC-07",
+      "featureId": "REQ-DEF-ATT"
+    },
+    {
+      "id": 1754,
+      "testId": "TC-DEF-ATT-UI-08",
+      "title": "Попап, окремі файли та ZIP",
+      "status": "ACTIVE",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "testType": "UI",
+      "executionStatus": "FAIL",
+      "acId": "AC-07",
+      "featureId": "REQ-DEF-ATT"
+    },
+    {
+      "id": 1755,
+      "testId": "TC-DEF-ATT-UI-09",
+      "title": "Видалення збереженого й додавання нового",
+      "status": "ACTIVE",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "testType": "UI",
+      "executionStatus": "FAIL",
+      "acId": "AC-09",
+      "featureId": "REQ-DEF-ATT"
+    },
+    {
+      "id": 1756,
+      "testId": "TC-DEF-ATT-UI-10",
+      "title": "Бейдж назви без мітки типу й прогресу",
+      "status": "ACTIVE",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "testType": "UI",
+      "executionStatus": "PASS",
+      "acId": "AC-10",
+      "featureId": "REQ-DEF-ATT"
+    },
+    {
+      "id": 1757,
+      "testId": "TC-DEF-ATT-UI-11",
+      "title": "Без вкладень перша клітинка порожня",
+      "status": "ACTIVE",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "testType": "UI",
+      "executionStatus": "FAIL",
+      "acId": "AC-07",
+      "featureId": "REQ-DEF-ATT"
+    },
+    {
+      "id": 1758,
+      "testId": "TC-DEF-ATT-UI-12",
+      "title": "UI редагування дозволяє шостий файл",
+      "status": "ACTIVE",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "testType": "UI",
+      "executionStatus": "PASS",
+      "acId": "AC-09",
+      "featureId": "REQ-DEF-ATT"
+    },
+    {
+      "id": 1770,
+      "testId": "TC-DEF-ATT-UI-13",
+      "title": "Реальний старий запис після міграції V252",
+      "status": "ACTIVE",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "testType": "UI",
+      "executionStatus": "PASS",
+      "acId": "AC-08",
+      "featureId": "REQ-DEF-ATT"
+    },
+    {
+      "id": 1759,
+      "testId": "TC-DEF-XLSX-001",
+      "title": "exportsJournalWithoutChangingDefectsOrStock",
+      "status": "ACTIVE",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "testType": "UI",
+      "executionStatus": "PASS",
+      "acId": "AC-01",
+      "featureId": "REQ-DEF-ATT-REG"
+    },
+    {
+      "id": 1760,
+      "testId": "TC-DEF-XLSX-002",
+      "title": "exportsResourceFilter",
+      "status": "ACTIVE",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "testType": "UI",
+      "executionStatus": "PASS",
+      "acId": "AC-02",
+      "featureId": "REQ-DEF-ATT-REG"
+    },
+    {
+      "id": 1761,
+      "testId": "TC-DEF-XLSX-003",
+      "title": "exportsSingleAndMultipleTypes",
+      "status": "ACTIVE",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "testType": "UI",
+      "executionStatus": "PASS",
+      "acId": "AC-02",
+      "featureId": "REQ-DEF-ATT-REG"
+    },
+    {
+      "id": 1762,
+      "testId": "TC-DEF-XLSX-004",
+      "title": "exportsWriteOffFiltersAndDecimalQuantities",
+      "status": "ACTIVE",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "testType": "UI",
+      "executionStatus": "PASS",
+      "acId": "AC-02",
+      "featureId": "REQ-DEF-ATT-REG"
+    },
+    {
+      "id": 1763,
+      "testId": "TC-DEF-XLSX-005",
+      "title": "exportsInclusivePeriodAndSingleDay",
+      "status": "ACTIVE",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "testType": "UI",
+      "executionStatus": "PASS",
+      "acId": "AC-02",
+      "featureId": "REQ-DEF-ATT-REG"
+    },
+    {
+      "id": 1764,
+      "testId": "TC-DEF-XLSX-006",
+      "title": "exportsIntersectionOfAllFilters",
+      "status": "ACTIVE",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "testType": "UI",
+      "executionStatus": "PASS",
+      "acId": "AC-02",
+      "featureId": "REQ-DEF-ATT-REG"
+    },
+    {
+      "id": 1765,
+      "testId": "TC-DEF-XLSX-007",
+      "title": "exportsChangedAndClearedFilters",
+      "status": "ACTIVE",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "testType": "UI",
+      "executionStatus": "PASS",
+      "acId": "AC-02",
+      "featureId": "REQ-DEF-ATT-REG"
+    },
+    {
+      "id": 1766,
+      "testId": "TC-DEF-XLSX-008",
+      "title": "exportsEmptyResult",
+      "status": "ACTIVE",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "testType": "UI",
+      "executionStatus": "PASS",
+      "acId": "AC-02",
+      "featureId": "REQ-DEF-ATT-REG"
+    },
+    {
+      "id": 1767,
+      "testId": "TC-DEF-XLSX-009",
+      "title": "exportsDefectsFromDataExportForSelectedPeriod",
+      "status": "ACTIVE",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "testType": "UI",
+      "executionStatus": "PASS",
+      "acId": "AC-03",
+      "featureId": "REQ-DEF-ATT-REG"
+    },
+    {
+      "id": 1768,
+      "testId": "TC-DEF-XLSX-010",
+      "title": "requiresPeriodForGlobalDefectExport",
+      "status": "ACTIVE",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "testType": "UI",
+      "executionStatus": "PASS",
+      "acId": "AC-03",
+      "featureId": "REQ-DEF-ATT-REG"
+    },
+    {
+      "id": 1769,
+      "testId": "TC-DEF-XLSX-011",
+      "title": "exportsAllPagesFromSecondPage",
+      "status": "ACTIVE",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "testType": "UI",
+      "executionStatus": "PASS",
+      "acId": "AC-01",
+      "featureId": "REQ-DEF-ATT-REG"
+    }
+  ],
+  "verifiedCount": 36
+}

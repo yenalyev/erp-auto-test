@@ -1,0 +1,16 @@
+HTTP/1.1 200 OK
+Cache-Control=no-cache, no-store, max-age=0, must-revalidate
+Content-Length=515
+Content-Type=application/json
+Date=Tue, 27 Oct 2026 11:50:01 GMT
+Expires=0
+Pragma=no-cache
+Strict-Transport-Security=max-age=31536000 ; includeSubDomains
+Vary=Origin
+Vary=Access-Control-Request-Method
+Vary=Access-Control-Request-Headers
+X-Content-Type-Options=nosniff
+X-Frame-Options=DENY
+X-Xss-Protection=0
+
+{"content":[{"resourceId":562,"resourceName":"Мадяр-1","resourceCategoryId":6,"resourceCategoryName":"Боєприпас","unit":"штуки","produced":5935.00000,"relocated":1930.00000,"used":3198,"usedPm":3184,"usedSbs":14,"stockTotal":4983.00000,"stockInRoot":3771.00000}],"page":{"size":1,"number":1,"totalElements":5,"totalPages":5},"totals":[{"unit":"штуки","produced":5935.00000,"relocated":1930.00000,"used":53287,"usedPm":15745,"usedSbs":37542,"stockTotal":7586.00000,"stockInRoot":5151.00000}]}

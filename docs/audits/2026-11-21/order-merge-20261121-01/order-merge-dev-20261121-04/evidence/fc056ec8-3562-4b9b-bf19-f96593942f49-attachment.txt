@@ -1,0 +1,16 @@
+HTTP/1.1 200 OK
+Cache-Control=no-cache, no-store, max-age=0, must-revalidate
+Content-Length=929
+Content-Type=application/json
+Date=Sat, 21 Nov 2026 07:26:38 GMT
+Expires=0
+Pragma=no-cache
+Strict-Transport-Security=max-age=31536000 ; includeSubDomains
+Vary=Origin
+Vary=Access-Control-Request-Method
+Vary=Access-Control-Request-Headers
+X-Content-Type-Options=nosniff
+X-Frame-Options=DENY
+X-Xss-Protection=0
+
+[{"id":22,"authorName":"Система","text":"Замовлення скасовано. Хто: Max dfdsfdsfs, коли: 21.11.2026 09:15. Коментар: order-merge-0eb34562-4403-429f-ad14-7ba29b839e26 cleanup","createdAt":"2026-11-21T07:15:38.758601Z","unread":false},{"id":19,"authorName":"Система","text":"Замовлення створено об'єднанням замовлень #22, #23. Виконав: Autotest ORDER_ADMIN","createdAt":"2026-11-21T07:15:14.284442Z","unread":true},{"id":18,"authorName":"Autotest BUSINESS_UNIT_OWNER","text":"order-merge-0eb34562-4403-429f-ad14-7ba29b839e26 другий — примітка №2","createdAt":"2026-11-21T07:15:05.248611Z","unread":true},{"id":17,"authorName":"Max dfdsfdsfs","text":"order-merge-0eb34562-4403-429f-ad14-7ba29b839e26 перший\nДоставити обережно <текст>","createdAt":"2026-11-21T07:15:04.736608Z","unread":false}]

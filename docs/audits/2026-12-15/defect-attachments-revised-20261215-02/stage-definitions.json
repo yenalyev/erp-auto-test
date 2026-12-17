@@ -1,0 +1,750 @@
+{
+  "sync": {
+    "baseUrl": "http://localhost:18100",
+    "feature": {
+      "created": false,
+      "updated": true
+    },
+    "acceptanceCriteria": {
+      "created": [],
+      "updated": [
+        "AC-01",
+        "AC-02",
+        "AC-03",
+        "AC-04",
+        "AC-05",
+        "AC-06",
+        "AC-07",
+        "AC-08",
+        "AC-09",
+        "AC-10"
+      ]
+    },
+    "testCases": {
+      "created": [
+        "TC-DEF-ATT-API-12"
+      ],
+      "updated": [
+        "TC-DEF-ATT-API-01",
+        "TC-DEF-ATT-API-02",
+        "TC-DEF-ATT-API-03",
+        "TC-DEF-ATT-API-04",
+        "TC-DEF-ATT-API-05",
+        "TC-DEF-ATT-API-06",
+        "TC-DEF-ATT-API-07",
+        "TC-DEF-ATT-API-08",
+        "TC-DEF-ATT-API-09",
+        "TC-DEF-ATT-API-10",
+        "TC-DEF-ATT-API-11",
+        "TC-DEF-ATT-UI-01",
+        "TC-DEF-ATT-UI-02",
+        "TC-DEF-ATT-UI-03",
+        "TC-DEF-ATT-UI-04",
+        "TC-DEF-ATT-UI-05",
+        "TC-DEF-ATT-UI-06",
+        "TC-DEF-ATT-UI-07",
+        "TC-DEF-ATT-UI-08",
+        "TC-DEF-ATT-UI-09",
+        "TC-DEF-ATT-UI-10",
+        "TC-DEF-ATT-UI-11",
+        "TC-DEF-ATT-UI-12",
+        "TC-DEF-ATT-UI-13"
+      ]
+    },
+    "verification": {
+      "featureId": "REQ-DEF-ATT",
+      "parentFeatureId": "REQ-DEF",
+      "status": "ACTIVE",
+      "documentationLength": 4559,
+      "documentationSha256": "1efd3511a21413fa35a9ae536c499332df4514663bdc56a736286b37d3180ba3",
+      "sourceDocumentationSha256": "1efd3511a21413fa35a9ae536c499332df4514663bdc56a736286b37d3180ba3",
+      "requiredAcPresent": true,
+      "managedAcCount": 10,
+      "managedCaseCount": 25,
+      "automatedCaseCount": 25,
+      "manualCaseCount": 0,
+      "allCasesPresent": true,
+      "documentationMatchesSource": true,
+      "testCases": {
+        "TC-DEF-ATT-API-01": {
+          "featureId": "REQ-DEF-ATT",
+          "acId": "AC-01",
+          "status": "ACTIVE",
+          "apiAutomationIds": [
+            "TC-DEF-ATT-API-01"
+          ],
+          "uiAutomationIds": [],
+          "stepCount": 1
+        },
+        "TC-DEF-ATT-API-02": {
+          "featureId": "REQ-DEF-ATT",
+          "acId": "AC-02",
+          "status": "ACTIVE",
+          "apiAutomationIds": [
+            "TC-DEF-ATT-API-02"
+          ],
+          "uiAutomationIds": [],
+          "stepCount": 1
+        },
+        "TC-DEF-ATT-API-03": {
+          "featureId": "REQ-DEF-ATT",
+          "acId": "AC-06",
+          "status": "ACTIVE",
+          "apiAutomationIds": [
+            "TC-DEF-ATT-API-03"
+          ],
+          "uiAutomationIds": [],
+          "stepCount": 1
+        },
+        "TC-DEF-ATT-API-04": {
+          "featureId": "REQ-DEF-ATT",
+          "acId": "AC-05",
+          "status": "ACTIVE",
+          "apiAutomationIds": [
+            "TC-DEF-ATT-API-04"
+          ],
+          "uiAutomationIds": [],
+          "stepCount": 1
+        },
+        "TC-DEF-ATT-API-05": {
+          "featureId": "REQ-DEF-ATT",
+          "acId": "AC-02",
+          "status": "ACTIVE",
+          "apiAutomationIds": [
+            "TC-DEF-ATT-API-05"
+          ],
+          "uiAutomationIds": [],
+          "stepCount": 1
+        },
+        "TC-DEF-ATT-API-06": {
+          "featureId": "REQ-DEF-ATT",
+          "acId": "AC-06",
+          "status": "ACTIVE",
+          "apiAutomationIds": [
+            "TC-DEF-ATT-API-06"
+          ],
+          "uiAutomationIds": [],
+          "stepCount": 1
+        },
+        "TC-DEF-ATT-API-07": {
+          "featureId": "REQ-DEF-ATT",
+          "acId": "AC-09",
+          "status": "ACTIVE",
+          "apiAutomationIds": [
+            "TC-DEF-ATT-API-07"
+          ],
+          "uiAutomationIds": [],
+          "stepCount": 1
+        },
+        "TC-DEF-ATT-API-08": {
+          "featureId": "REQ-DEF-ATT",
+          "acId": "AC-06",
+          "status": "ACTIVE",
+          "apiAutomationIds": [
+            "TC-DEF-ATT-API-08"
+          ],
+          "uiAutomationIds": [],
+          "stepCount": 1
+        },
+        "TC-DEF-ATT-API-09": {
+          "featureId": "REQ-DEF-ATT",
+          "acId": "AC-01",
+          "status": "ACTIVE",
+          "apiAutomationIds": [
+            "TC-DEF-ATT-API-09"
+          ],
+          "uiAutomationIds": [],
+          "stepCount": 1
+        },
+        "TC-DEF-ATT-API-10": {
+          "featureId": "REQ-DEF-ATT",
+          "acId": "AC-06",
+          "status": "ACTIVE",
+          "apiAutomationIds": [
+            "TC-DEF-ATT-API-10"
+          ],
+          "uiAutomationIds": [],
+          "stepCount": 1
+        },
+        "TC-DEF-ATT-API-11": {
+          "featureId": "REQ-DEF-ATT",
+          "acId": "AC-06",
+          "status": "ACTIVE",
+          "apiAutomationIds": [
+            "TC-DEF-ATT-API-11"
+          ],
+          "uiAutomationIds": [],
+          "stepCount": 1
+        },
+        "TC-DEF-ATT-API-12": {
+          "featureId": "REQ-DEF-ATT",
+          "acId": "AC-05",
+          "status": "ACTIVE",
+          "apiAutomationIds": [
+            "TC-DEF-ATT-API-12"
+          ],
+          "uiAutomationIds": [],
+          "stepCount": 1
+        },
+        "TC-DEF-ATT-UI-01": {
+          "featureId": "REQ-DEF-ATT",
+          "acId": "AC-10",
+          "status": "ACTIVE",
+          "apiAutomationIds": [],
+          "uiAutomationIds": [
+            "TC-DEF-ATT-UI-01"
+          ],
+          "stepCount": 1
+        },
+        "TC-DEF-ATT-UI-02": {
+          "featureId": "REQ-DEF-ATT",
+          "acId": "AC-02",
+          "status": "ACTIVE",
+          "apiAutomationIds": [],
+          "uiAutomationIds": [
+            "TC-DEF-ATT-UI-02"
+          ],
+          "stepCount": 1
+        },
+        "TC-DEF-ATT-UI-03": {
+          "featureId": "REQ-DEF-ATT",
+          "acId": "AC-02",
+          "status": "ACTIVE",
+          "apiAutomationIds": [],
+          "uiAutomationIds": [
+            "TC-DEF-ATT-UI-03"
+          ],
+          "stepCount": 1
+        },
+        "TC-DEF-ATT-UI-04": {
+          "featureId": "REQ-DEF-ATT",
+          "acId": "AC-05",
+          "status": "ACTIVE",
+          "apiAutomationIds": [],
+          "uiAutomationIds": [
+            "TC-DEF-ATT-UI-04"
+          ],
+          "stepCount": 1
+        },
+        "TC-DEF-ATT-UI-05": {
+          "featureId": "REQ-DEF-ATT",
+          "acId": "AC-04",
+          "status": "ACTIVE",
+          "apiAutomationIds": [],
+          "uiAutomationIds": [
+            "TC-DEF-ATT-UI-05"
+          ],
+          "stepCount": 1
+        },
+        "TC-DEF-ATT-UI-06": {
+          "featureId": "REQ-DEF-ATT",
+          "acId": "AC-01",
+          "status": "ACTIVE",
+          "apiAutomationIds": [],
+          "uiAutomationIds": [
+            "TC-DEF-ATT-UI-06"
+          ],
+          "stepCount": 1
+        },
+        "TC-DEF-ATT-UI-07": {
+          "featureId": "REQ-DEF-ATT",
+          "acId": "AC-07",
+          "status": "ACTIVE",
+          "apiAutomationIds": [],
+          "uiAutomationIds": [
+            "TC-DEF-ATT-UI-07"
+          ],
+          "stepCount": 1
+        },
+        "TC-DEF-ATT-UI-08": {
+          "featureId": "REQ-DEF-ATT",
+          "acId": "AC-07",
+          "status": "ACTIVE",
+          "apiAutomationIds": [],
+          "uiAutomationIds": [
+            "TC-DEF-ATT-UI-08"
+          ],
+          "stepCount": 1
+        },
+        "TC-DEF-ATT-UI-09": {
+          "featureId": "REQ-DEF-ATT",
+          "acId": "AC-09",
+          "status": "ACTIVE",
+          "apiAutomationIds": [],
+          "uiAutomationIds": [
+            "TC-DEF-ATT-UI-09"
+          ],
+          "stepCount": 1
+        },
+        "TC-DEF-ATT-UI-10": {
+          "featureId": "REQ-DEF-ATT",
+          "acId": "AC-10",
+          "status": "ACTIVE",
+          "apiAutomationIds": [],
+          "uiAutomationIds": [
+            "TC-DEF-ATT-UI-10"
+          ],
+          "stepCount": 1
+        },
+        "TC-DEF-ATT-UI-11": {
+          "featureId": "REQ-DEF-ATT",
+          "acId": "AC-07",
+          "status": "ACTIVE",
+          "apiAutomationIds": [],
+          "uiAutomationIds": [
+            "TC-DEF-ATT-UI-11"
+          ],
+          "stepCount": 1
+        },
+        "TC-DEF-ATT-UI-12": {
+          "featureId": "REQ-DEF-ATT",
+          "acId": "AC-09",
+          "status": "ACTIVE",
+          "apiAutomationIds": [],
+          "uiAutomationIds": [
+            "TC-DEF-ATT-UI-12"
+          ],
+          "stepCount": 1
+        },
+        "TC-DEF-ATT-UI-13": {
+          "featureId": "REQ-DEF-ATT",
+          "acId": "AC-08",
+          "status": "ACTIVE",
+          "apiAutomationIds": [],
+          "uiAutomationIds": [
+            "TC-DEF-ATT-UI-13"
+          ],
+          "stepCount": 1
+        }
+      }
+    }
+  },
+  "feature": {
+    "id": 156,
+    "featureId": "REQ-DEF-ATT",
+    "title": "Брак: завантаження кількох вкладень і перегляд у списку",
+    "description": "Редакція 2: PDF/JPG/PNG/XLSX сумарно до 50 МБ, без обмеження у 5 файлів і без міток типу на бейджах.",
+    "documentation": "# REQ-DEF-ATT — Брак: кілька вкладень\n\nДжерело: опис користувача та уточнення від 2026-12-15 (редакція 2):\nліміт у 5 файлів скасовано; XLSX дозволений; мітки типів на бейджах прибрані.\nІнші вимоги залишаються чинними. Попередні результати збережені як історія.\nМакет:\nhttps://claude.ai/artifact/FdVcvBeqYwubduLT7XSLHT#page-dcb81aee8d83\nВебінструмент не зміг прочитати макет; візуальні деталі не домислювалися.\n\n## Контракт\n\nПоле «Вкладення» приймає PDF, JPG, PNG, XLSX через «+ Додати файли» або drag/drop;\nкілька за раз і кілька разів поспіль. Кількість не обмежується п’ятьма; сумарно до 50 МБ,\nбез окремого ліміту одного файлу. Для перевірок розміру використано\n50 × 1024 × 1024 байтів, як і в попередньому погодженому прогоні; рівно ця межа вже перевірена.\nПідказка при наведенні містить дозволені формати й ліміт 50 МБ.\nЛічильник загального розміру завжди видимий і показує використаний розмір та межу 50 МБ.\nФіксована частина «N з 5» і пов’язані з нею повідомлення більше не вимагаються.\n\nБейдж має назву та ×, без окремої мітки типу. Довга назва обрізана і повністю видима\nв підказці. Немає статусу «завантажено» чи прогрес-бару.\nП’ять файлів не блокують додавання кнопкою чи drop; шість і більше допустимих\nфайлів не відхиляються через кількість, якщо сумарний розмір у межах 50 МБ.\nНепідтримуваний файл не додається: «Формат не підтримується: <назва файлу>».\n\nПонад 50 МБ: червоний лічильник і червоні бейджі файлів, після додавання яких\nнакопичена сума перевищує ліміт; текст «Перевищено загальний розмір на N МБ.\nПриберіть частину файлів.» Зберегти неактивна, поряд «Загальний розмір файлів\nбільший за 50 МБ». Видалення файлів відновлює можливість збереження.\nІнші поля й «Виробництво за дату» зберігають попередню поведінку.\n\nСписок: перша колонка порожня без файлів; один файл — піктограма, назва в\nпідказці, клік одразу завантажує; кілька — бейдж кількості у правому верхньому\nкуті, клік відкриває «Вкладення · N». Підзаголовок: дата · ресурс. Для кожного\nтип, назва, розмір, окреме завантаження; внизу «Завантажити всі (.zip)».\nПотрібний той самий компонент, що у «Списанні витрат» та «Отриманнях».\nЗавантажені файли та ZIP мають зберегти імена та вміст.\n\n## Критерії приймання\n\n| ID | Очікувана поведінка |\n|---|---|\n| AC-01 | Пакетне й послідовне додавання PDF/JPG/PNG/XLSX, сумарно до 50 МБ. |\n| AC-02 | Кількість не обмежується п’ятьма: кнопка й drop дозволяють додати шостий та наступні файли в межах сумарних 50 МБ. |\n| AC-03 | Кожен файл можна прибрати до збереження через ×. |\n| AC-04 | Понад 50 МБ червоні лічильник і бейджі понад межу, точний текст, збереження заблоковане до виправлення. |\n| AC-05 | PDF/JPG/PNG/XLSX дозволені; недозволений формат (наприклад TXT) не додається, повідомлення містить назву. |\n| AC-06 | Backend перевіряє сумарні 50 МБ, враховуючи збережені під час редагування; кількість понад п’ять сама по собі не є причиною відмови. Невалідна зміна атомарна. |\n| AC-07 | Один файл одразу завантажується; кілька — попап з окремими файлами й коректним ZIP. |\n| AC-08 | Старі записи з одним вкладенням після міграції показують його у списку. |\n| AC-09 | Редагування дозволяє додавання й видалення збережених вкладень. |\n| AC-10 | Постійний лічильник розміру, підказка 50 МБ і форматів, бейджі назви без окремих міток типу, без статусів і прогресу; список відповідає описаній структурі. |\n\n## Автоматизація та ризики\n\nAPI: `DefectAttachmentsApiTest`, UI: `DefectAttachmentsUiTest`;\nпідтримуваний suite `defect-attachments`, також `defects`, `ui`, `regression`.\nДані: власні parent, production і контрольна локації; ADMIN для arrange;\nповторний GET і побайтове порівняння завантажень, cleanup навіть на FAIL.\nКонкурентне редагування обов'язкове: 48 МіБ збережених файлів + два паралельні\nдодавання по 2 МіБ можуть порушити сумарні 50 МБ. API-08 використовує barrier, інтервали\nі повторний GET. Перекриття на клієнті не доводить перекриття транзакцій БД.\n\nAC-08 потребує відомого запису до міграції або ізольованої міграційної копії;\nновостворений однофайловий запис не доводить міграційну сумісність.\nTC-DEF-ATT-UI-13 знаходить такий запис самостійно read-only запитом до dev DB:\nстаре поле `attachment` непорожнє, створення й остання зміна перед успішною V252,\nлокація активна. Порівнює повний старий JSON із новим масивом, відкриває файл\nу реальному журналі та перевіряє незмінність історичного запису.\n\nAC-03 перевіряється в TC-DEF-ATT-UI-02 разом з AC-02: цей один сценарій\nвибирає шість файлів за кілька разів і видаляє кожен через ×.\nУ TCM його основний зв'язок — AC-02; додаткове покриття AC-03 наведене у звіті.\n",
+    "module": "DEF",
+    "priority": "HIGH",
+    "status": "ACTIVE",
+    "treeDepth": 1,
+    "parentFeatureId": "REQ-DEF",
+    "acceptanceCriteria": [
+      {
+        "id": 750,
+        "acId": "AC-01",
+        "text": "Пакетне й послідовне додавання PDF/JPG/PNG/XLSX, сумарно до 50 МБ.",
+        "featureDbId": 156,
+        "featureId": "REQ-DEF-ATT",
+        "featureTitle": "Брак: завантаження кількох вкладень і перегляд у списку",
+        "testIds": [
+          "TC-DEF-ATT-API-01",
+          "TC-DEF-ATT-API-09",
+          "TC-DEF-ATT-UI-06"
+        ]
+      },
+      {
+        "id": 751,
+        "acId": "AC-02",
+        "text": "Кількість не обмежується п’ятьма: кнопка й drop дозволяють додати шостий та наступні файли в межах сумарних 50 МБ.",
+        "featureDbId": 156,
+        "featureId": "REQ-DEF-ATT",
+        "featureTitle": "Брак: завантаження кількох вкладень і перегляд у списку",
+        "testIds": [
+          "TC-DEF-ATT-API-02",
+          "TC-DEF-ATT-API-05",
+          "TC-DEF-ATT-UI-02",
+          "TC-DEF-ATT-UI-03"
+        ]
+      },
+      {
+        "id": 752,
+        "acId": "AC-03",
+        "text": "Кожен файл можна прибрати до збереження через ×.",
+        "featureDbId": 156,
+        "featureId": "REQ-DEF-ATT",
+        "featureTitle": "Брак: завантаження кількох вкладень і перегляд у списку",
+        "testIds": []
+      },
+      {
+        "id": 753,
+        "acId": "AC-04",
+        "text": "Понад 50 МБ червоні лічильник і бейджі понад межу, точний текст, збереження заблоковане до виправлення.",
+        "featureDbId": 156,
+        "featureId": "REQ-DEF-ATT",
+        "featureTitle": "Брак: завантаження кількох вкладень і перегляд у списку",
+        "testIds": [
+          "TC-DEF-ATT-UI-05"
+        ]
+      },
+      {
+        "id": 754,
+        "acId": "AC-05",
+        "text": "PDF/JPG/PNG/XLSX дозволені; недозволений формат (наприклад TXT) не додається, повідомлення містить назву.",
+        "featureDbId": 156,
+        "featureId": "REQ-DEF-ATT",
+        "featureTitle": "Брак: завантаження кількох вкладень і перегляд у списку",
+        "testIds": [
+          "TC-DEF-ATT-API-04",
+          "TC-DEF-ATT-API-12",
+          "TC-DEF-ATT-UI-04"
+        ]
+      },
+      {
+        "id": 755,
+        "acId": "AC-06",
+        "text": "Backend перевіряє сумарні 50 МБ, враховуючи збережені під час редагування; кількість понад п’ять сама по собі не є причиною відмови. Невалідна зміна атомарна.",
+        "featureDbId": 156,
+        "featureId": "REQ-DEF-ATT",
+        "featureTitle": "Брак: завантаження кількох вкладень і перегляд у списку",
+        "testIds": [
+          "TC-DEF-ATT-API-03",
+          "TC-DEF-ATT-API-06",
+          "TC-DEF-ATT-API-08",
+          "TC-DEF-ATT-API-10",
+          "TC-DEF-ATT-API-11"
+        ]
+      },
+      {
+        "id": 756,
+        "acId": "AC-07",
+        "text": "Один файл одразу завантажується; кілька — попап з окремими файлами й коректним ZIP.",
+        "featureDbId": 156,
+        "featureId": "REQ-DEF-ATT",
+        "featureTitle": "Брак: завантаження кількох вкладень і перегляд у списку",
+        "testIds": [
+          "TC-DEF-ATT-UI-07",
+          "TC-DEF-ATT-UI-08",
+          "TC-DEF-ATT-UI-11"
+        ]
+      },
+      {
+        "id": 757,
+        "acId": "AC-08",
+        "text": "Старі записи з одним вкладенням після міграції показують його у списку.",
+        "featureDbId": 156,
+        "featureId": "REQ-DEF-ATT",
+        "featureTitle": "Брак: завантаження кількох вкладень і перегляд у списку",
+        "testIds": [
+          "TC-DEF-ATT-UI-13"
+        ]
+      },
+      {
+        "id": 758,
+        "acId": "AC-09",
+        "text": "Редагування дозволяє додавання й видалення збережених вкладень.",
+        "featureDbId": 156,
+        "featureId": "REQ-DEF-ATT",
+        "featureTitle": "Брак: завантаження кількох вкладень і перегляд у списку",
+        "testIds": [
+          "TC-DEF-ATT-API-07",
+          "TC-DEF-ATT-UI-09",
+          "TC-DEF-ATT-UI-12"
+        ]
+      },
+      {
+        "id": 759,
+        "acId": "AC-10",
+        "text": "Постійний лічильник розміру, підказка 50 МБ і форматів, бейджі назви без окремих міток типу, без статусів і прогресу; список відповідає описаній структурі.",
+        "featureDbId": 156,
+        "featureId": "REQ-DEF-ATT",
+        "featureTitle": "Брак: завантаження кількох вкладень і перегляд у списку",
+        "testIds": [
+          "TC-DEF-ATT-UI-01",
+          "TC-DEF-ATT-UI-10"
+        ]
+      }
+    ]
+  },
+  "existingAttachmentCandidates": [
+    {
+      "id": 1736,
+      "testId": "TC-DEF-ATT-API-01",
+      "title": "П’ять файлів: збереження й побайтове завантаження",
+      "status": "ACTIVE",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "testType": "FUNCTIONAL",
+      "executionStatus": "PASS",
+      "acId": "AC-01",
+      "featureId": "REQ-DEF-ATT"
+    },
+    {
+      "id": 1737,
+      "testId": "TC-DEF-ATT-API-02",
+      "title": "Backend відхиляє шість файлів",
+      "status": "ACTIVE",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "testType": "FUNCTIONAL",
+      "executionStatus": "FAIL",
+      "acId": "AC-06",
+      "featureId": "REQ-DEF-ATT"
+    },
+    {
+      "id": 1738,
+      "testId": "TC-DEF-ATT-API-03",
+      "title": "Backend відхиляє сумарні 51 МБ",
+      "status": "ACTIVE",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "testType": "FUNCTIONAL",
+      "executionStatus": "PASS",
+      "acId": "AC-06",
+      "featureId": "REQ-DEF-ATT"
+    },
+    {
+      "id": 1739,
+      "testId": "TC-DEF-ATT-API-04",
+      "title": "Backend відхиляє XLSX",
+      "status": "ACTIVE",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "testType": "FUNCTIONAL",
+      "executionStatus": "FAIL",
+      "acId": "AC-05",
+      "featureId": "REQ-DEF-ATT"
+    },
+    {
+      "id": 1740,
+      "testId": "TC-DEF-ATT-API-05",
+      "title": "Редагування враховує збережені файли",
+      "status": "ACTIVE",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "testType": "FUNCTIONAL",
+      "executionStatus": "FAIL",
+      "acId": "AC-06",
+      "featureId": "REQ-DEF-ATT"
+    },
+    {
+      "id": 1741,
+      "testId": "TC-DEF-ATT-API-06",
+      "title": "Редагування враховує збережений розмір",
+      "status": "ACTIVE",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "testType": "FUNCTIONAL",
+      "executionStatus": "FAIL",
+      "acId": "AC-06",
+      "featureId": "REQ-DEF-ATT"
+    },
+    {
+      "id": 1742,
+      "testId": "TC-DEF-ATT-API-07",
+      "title": "Додавання під час редагування",
+      "status": "ACTIVE",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "testType": "FUNCTIONAL",
+      "executionStatus": "PASS",
+      "acId": "AC-09",
+      "featureId": "REQ-DEF-ATT"
+    },
+    {
+      "id": 1743,
+      "testId": "TC-DEF-ATT-API-08",
+      "title": "Конкурентне додавання не обходить максимум 5",
+      "status": "ACTIVE",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "testType": "FUNCTIONAL",
+      "executionStatus": "PASS",
+      "acId": "AC-06",
+      "featureId": "REQ-DEF-ATT"
+    },
+    {
+      "id": 1744,
+      "testId": "TC-DEF-ATT-API-09",
+      "title": "Великий файл без окремого малого ліміту",
+      "status": "ACTIVE",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "testType": "FUNCTIONAL",
+      "executionStatus": "PASS",
+      "acId": "AC-01",
+      "featureId": "REQ-DEF-ATT"
+    },
+    {
+      "id": 1745,
+      "testId": "TC-DEF-ATT-API-10",
+      "title": "Рівно 50 МіБ вмісту файлу",
+      "status": "ACTIVE",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "testType": "FUNCTIONAL",
+      "executionStatus": "PASS",
+      "acId": "AC-06",
+      "featureId": "REQ-DEF-ATT"
+    },
+    {
+      "id": 1746,
+      "testId": "TC-DEF-ATT-API-11",
+      "title": "Власник іншої локації не читає й не додає вкладення",
+      "status": "ACTIVE",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "testType": "FUNCTIONAL",
+      "executionStatus": "PASS",
+      "acId": "AC-06",
+      "featureId": "REQ-DEF-ATT"
+    },
+    {
+      "id": 1747,
+      "testId": "TC-DEF-ATT-UI-01",
+      "title": "Постійний лічильник і підказка лімітів",
+      "status": "ACTIVE",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "testType": "UI",
+      "executionStatus": "FAIL",
+      "acId": "AC-10",
+      "featureId": "REQ-DEF-ATT"
+    },
+    {
+      "id": 1748,
+      "testId": "TC-DEF-ATT-UI-02",
+      "title": "Послідовний вибір, максимум і видалення",
+      "status": "ACTIVE",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "testType": "UI",
+      "executionStatus": "PASS",
+      "acId": "AC-02",
+      "featureId": "REQ-DEF-ATT"
+    },
+    {
+      "id": 1749,
+      "testId": "TC-DEF-ATT-UI-03",
+      "title": "Drag/drop за заповненого блоку",
+      "status": "ACTIVE",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "testType": "UI",
+      "executionStatus": "PASS",
+      "acId": "AC-02",
+      "featureId": "REQ-DEF-ATT"
+    },
+    {
+      "id": 1750,
+      "testId": "TC-DEF-ATT-UI-04",
+      "title": "TXT і XLSX відхиляються у формі",
+      "status": "ACTIVE",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "testType": "UI",
+      "executionStatus": "FAIL",
+      "acId": "AC-05",
+      "featureId": "REQ-DEF-ATT"
+    },
+    {
+      "id": 1751,
+      "testId": "TC-DEF-ATT-UI-05",
+      "title": "Перевищення сумарного розміру й відновлення",
+      "status": "ACTIVE",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "testType": "UI",
+      "executionStatus": "FAIL",
+      "acId": "AC-04",
+      "featureId": "REQ-DEF-ATT"
+    },
+    {
+      "id": 1752,
+      "testId": "TC-DEF-ATT-UI-06",
+      "title": "UI збереження PDF, PNG, JPG",
+      "status": "ACTIVE",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "testType": "UI",
+      "executionStatus": "PASS",
+      "acId": "AC-01",
+      "featureId": "REQ-DEF-ATT"
+    },
+    {
+      "id": 1753,
+      "testId": "TC-DEF-ATT-UI-07",
+      "title": "Один файл завантажується одразу",
+      "status": "ACTIVE",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "testType": "UI",
+      "executionStatus": "FAIL",
+      "acId": "AC-07",
+      "featureId": "REQ-DEF-ATT"
+    },
+    {
+      "id": 1754,
+      "testId": "TC-DEF-ATT-UI-08",
+      "title": "Попап, окремі файли та ZIP",
+      "status": "ACTIVE",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "testType": "UI",
+      "executionStatus": "FAIL",
+      "acId": "AC-07",
+      "featureId": "REQ-DEF-ATT"
+    },
+    {
+      "id": 1755,
+      "testId": "TC-DEF-ATT-UI-09",
+      "title": "Видалення збереженого й додавання нового",
+      "status": "ACTIVE",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "testType": "UI",
+      "executionStatus": "FAIL",
+      "acId": "AC-09",
+      "featureId": "REQ-DEF-ATT"
+    },
+    {
+      "id": 1756,
+      "testId": "TC-DEF-ATT-UI-10",
+      "title": "Бейдж типу та довга назва без прогресу",
+      "status": "ACTIVE",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "testType": "UI",
+      "executionStatus": "FAIL",
+      "acId": "AC-10",
+      "featureId": "REQ-DEF-ATT"
+    },
+    {
+      "id": 1757,
+      "testId": "TC-DEF-ATT-UI-11",
+      "title": "Без вкладень перша клітинка порожня",
+      "status": "ACTIVE",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "testType": "UI",
+      "executionStatus": "FAIL",
+      "acId": "AC-07",
+      "featureId": "REQ-DEF-ATT"
+    },
+    {
+      "id": 1758,
+      "testId": "TC-DEF-ATT-UI-12",
+      "title": "Редагування рахує збережені файли",
+      "status": "ACTIVE",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "testType": "UI",
+      "executionStatus": "FAIL",
+      "acId": "AC-09",
+      "featureId": "REQ-DEF-ATT"
+    },
+    {
+      "id": 1770,
+      "testId": "TC-DEF-ATT-UI-13",
+      "title": "Реальний старий запис після міграції V252",
+      "status": "ACTIVE",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "testType": "UI",
+      "executionStatus": "PASS",
+      "acId": "AC-08",
+      "featureId": "REQ-DEF-ATT"
+    }
+  ]
+}

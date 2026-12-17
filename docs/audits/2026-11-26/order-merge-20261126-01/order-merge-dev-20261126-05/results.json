@@ -1,0 +1,96 @@
+{
+  "runDirectory": "C:\\Users\\gigam\\IdeaProjects\\erp-auto-test\\target\\order-merge-dev-20261126-05",
+  "counts": {
+    "PASS": 3
+  },
+  "invocations": [
+    {
+      "className": "com.erp.tests.ui.OrderMergeTest",
+      "method": "deliveryStartedCannotMergeThroughApiOrUi",
+      "status": "PASS",
+      "durationMs": 35093,
+      "executedAt": "2026-11-26T17:23:39 EET",
+      "errorMessage": null,
+      "testCaseId": "TC-ORD-MERGE-UI-008"
+    },
+    {
+      "className": "com.erp.tests.ui.OrderMergeTest",
+      "method": "readyOrdersCanBeMerged",
+      "status": "PASS",
+      "durationMs": 19484,
+      "executedAt": "2026-11-26T17:24:33 EET",
+      "errorMessage": null,
+      "testCaseId": "TC-ORD-MERGE-API-010"
+    },
+    {
+      "className": "com.erp.tests.ui.OrderMergeTest",
+      "method": "readyRowsRemainSelectable",
+      "status": "PASS",
+      "durationMs": 23584,
+      "executedAt": "2026-11-26T17:25:13 EET",
+      "errorMessage": null,
+      "testCaseId": "TC-ORD-MERGE-UI-006"
+    }
+  ],
+  "configurationFailures": [],
+  "cleanup": [
+    {
+      "className": "com.erp.tests.ui.OrderMergeTest",
+      "method": "cleanupMergeOrders",
+      "status": "PASS",
+      "durationMs": 5641,
+      "executedAt": "2026-11-26T17:24:15 EET",
+      "errorMessage": null
+    },
+    {
+      "className": "com.erp.tests.ui.OrderMergeTest",
+      "method": "cleanupMergeOrders",
+      "status": "PASS",
+      "durationMs": 5404,
+      "executedAt": "2026-11-26T17:24:54 EET",
+      "errorMessage": null
+    },
+    {
+      "className": "com.erp.tests.ui.OrderMergeTest",
+      "method": "cleanupMergeOrders",
+      "status": "PASS",
+      "durationMs": 4684,
+      "executedAt": "2026-11-26T17:25:38 EET",
+      "errorMessage": null
+    },
+    {
+      "className": "com.erp.tests.ui.OrderMergeTest",
+      "method": "cleanupMergeContext",
+      "status": "PASS",
+      "durationMs": 26072,
+      "executedAt": "2026-11-26T17:25:42 EET",
+      "errorMessage": null
+    }
+  ],
+  "screenshots": [
+    {
+      "name": "TC-ORD-MERGE-UI-008 — delivery started, selection forbidden",
+      "file": "47c8e737-e232-4ef2-a3a8-d547ad711c04-attachment.png"
+    },
+    {
+      "name": "TC-ORD-MERGE-UI-008 - final state",
+      "file": "f34b3130-2569-4fea-aeb1-6eae9c69f5c3-attachment.png"
+    },
+    {
+      "name": "TC-ORD-MERGE-API-010 - final state",
+      "file": "b88e172c-8c95-43c5-b226-d4c92ce7d275-attachment.png"
+    },
+    {
+      "name": "TC-ORD-MERGE-UI-006 — source rows",
+      "file": "96a9b2be-d305-439f-964f-1e5d6e5acc99-attachment.png"
+    },
+    {
+      "name": "TC-ORD-MERGE-UI-006 — confirmation",
+      "file": "1ff46a16-8b30-43c9-9136-ae2232c50544-attachment.png"
+    },
+    {
+      "name": "TC-ORD-MERGE-UI-006 - final state",
+      "file": "5cf0d685-eb7d-4611-be23-1e9cf6fa8c9b-attachment.png"
+    }
+  ]
+}

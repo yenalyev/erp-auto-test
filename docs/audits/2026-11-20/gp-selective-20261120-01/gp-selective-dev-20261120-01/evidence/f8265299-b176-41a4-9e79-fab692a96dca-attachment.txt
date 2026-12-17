@@ -1,0 +1,16 @@
+HTTP/1.1 200 OK
+Cache-Control=no-cache, no-store, max-age=0, must-revalidate
+Content-Length=715
+Content-Type=application/json
+Date=Fri, 20 Nov 2026 15:33:00 GMT
+Expires=0
+Pragma=no-cache
+Strict-Transport-Security=max-age=31536000 ; includeSubDomains
+Vary=Origin
+Vary=Access-Control-Request-Method
+Vary=Access-Control-Request-Headers
+X-Content-Type-Options=nosniff
+X-Frame-Options=DENY
+X-Xss-Protection=0
+
+[{"id":213,"description":"gp-selective-4e5285c6-3129-42e8-bce1-aeae93749e97 control","storage":{"id":7110,"name":"gp-selective-4e5285c6-3129-42e8-bce1-aeae93749e97-control--loc_1795188765871_T1"},"output":[{"resource":{"active":true,"assetCategory":"REGULAR","category":{"id":1,"name":"Ресурс"},"id":7012,"imagePath":null,"name":"gp-selective-4e5285c6-3129-42e8-bce1-aeae93749e97-manual-_1795188769134_T1","nonSeries":false,"notes":null,"properties":[],"resourceFaitaAlias":null,"unit":{"id":1,"name":"штуки","shortName":"шт","active":true},"updatedAt":"2026-11-20T15:32:49.182558Z"},"amount":8.00000,"totalAmount":null,"weightSpec":null}],"month":12,"year":2026,"from":"2026-12-01","to":"2026-12-31"}]

@@ -1,0 +1,109 @@
+{
+  "run": "equipment-concurrent-restore-dev-20261029-03",
+  "totals": {
+    "PASS": 1
+  },
+  "configurationFailures": [],
+  "methods": [
+    {
+      "className": "com.erp.tests.functional.equipment.EquipmentRestoreHistoryApiTest",
+      "method": "globalSetup",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 8996,
+      "startedAt": "2026-10-29T14:21:12 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.functional.equipment.EquipmentRestoreHistoryApiTest",
+      "method": "baseTestClassSetup",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 6,
+      "startedAt": "2026-10-29T14:21:22 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.functional.equipment.EquipmentRestoreHistoryApiTest",
+      "method": "setupFunctionalContext",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 2,
+      "startedAt": "2026-10-29T14:21:22 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.functional.equipment.EquipmentRestoreHistoryApiTest",
+      "method": "testSetup",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 6,
+      "startedAt": "2026-10-29T14:21:22 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.functional.equipment.EquipmentRestoreHistoryApiTest",
+      "method": "prepareRestore",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 13855,
+      "startedAt": "2026-10-29T14:21:22 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.functional.equipment.EquipmentRestoreHistoryApiTest",
+      "method": "concurrentRestoreHasOneTransition",
+      "status": "PASS",
+      "config": false,
+      "durationMs": 10955,
+      "startedAt": "2026-10-29T14:21:36 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.functional.equipment.EquipmentRestoreHistoryApiTest",
+      "method": "cleanupRestore",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 9280,
+      "startedAt": "2026-10-29T14:21:47 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.functional.equipment.EquipmentRestoreHistoryApiTest",
+      "method": "testTeardown",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 0,
+      "startedAt": "2026-10-29T14:21:56 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.functional.equipment.EquipmentRestoreHistoryApiTest",
+      "method": "classTeardown",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 6,
+      "startedAt": "2026-10-29T14:21:56 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.functional.equipment.EquipmentRestoreHistoryApiTest",
+      "method": "globalTeardown",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 257,
+      "startedAt": "2026-10-29T14:21:56 EET",
+      "parameters": [],
+      "error": ""
+    }
+  ]
+}

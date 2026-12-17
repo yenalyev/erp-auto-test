@@ -1,0 +1,642 @@
+{
+  "endpoint": "http://tcm.local",
+  "cases": [
+    {
+      "id": 2880,
+      "testId": "TC-EXP-API-001",
+      "title": "Збереження, точні залишки, редагування та видалення",
+      "description": "ExpenseWriteOffApiTest#lifecycleRoundTrip; suite expense-write-off. Відсутній запис додано за наявним автотестом і вимогою; очікування не змінено.",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "FUNCTIONAL",
+      "preconditions": "ERP dev; ADMIN; власні динамічні локації, ресурси й операції; cleanup лише власних ID.",
+      "testData": null,
+      "expectedResult": "Збереження зменшує залишки вибраної в сайдбарі локації точно на кількості матеріалів. Повторний GET зберігає опис, дату, людей, години, людино-години, автора та матеріали. Контрольна локація не змінюється.",
+      "tags": "expense-write-off,dev",
+      "author": "ai-mcp",
+      "jiraIssueKey": null,
+      "dependencies": null,
+      "automation": true,
+      "apiAutomationIds": [
+        "TC-EXP-API-001"
+      ],
+      "uiAutomationIds": [],
+      "parameterized": false,
+      "executionStatus": "NOT_RUN",
+      "executionStatusSource": "AUTO",
+      "executionStatusAt": null,
+      "executionStatusComment": null,
+      "acceptanceCriterionId": 1243,
+      "acId": "AC-03",
+      "featureDbId": 229,
+      "featureId": "REQ-WMS-EXPENSE",
+      "featureTitle": "Списання витрат",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Створити multipart списання 2,5 raw + 1,25 second: 3 людей × 0,5 години; повторити GET.",
+          "expectedText": "Збереження зменшує залишки вибраної в сайдбарі локації точно на кількості матеріалів. Повторний GET зберігає опис, дату, людей, години, людино-години, автора та матеріали. Контрольна локація не змінюється."
+        },
+        {
+          "stepOrder": 2,
+          "actionText": "Змінити списання на весь початковий залишок raw=10; спробувати невалідне збільшення до 10,5.",
+          "expectedText": "Збереження зменшує залишки вибраної в сайдбарі локації точно на кількості матеріалів. Повторний GET зберігає опис, дату, людей, години, людино-години, автора та матеріали. Контрольна локація не змінюється."
+        },
+        {
+          "stepOrder": 3,
+          "actionText": "Видалити запис і перевірити відновлення залишків A та незмінність контрольної B.",
+          "expectedText": "Збереження зменшує залишки вибраної в сайдбарі локації точно на кількості матеріалів. Повторний GET зберігає опис, дату, людей, години, людино-години, автора та матеріали. Контрольна локація не змінюється."
+        }
+      ],
+      "createdAt": "2026-12-16T07:58:25.462977",
+      "updatedAt": "2026-12-16T07:58:25.517096"
+    },
+    {
+      "id": 2881,
+      "testId": "TC-EXP-API-002",
+      "title": "Обов’язкові поля, кількості та атомарність відмови",
+      "description": "ExpenseWriteOffApiTest#invalidRequestsAreAtomic; suite expense-write-off. Відсутній запис додано за наявним автотестом і вимогою; очікування не змінено.",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "FUNCTIONAL",
+      "preconditions": "ERP dev; ADMIN; власні динамічні локації, ресурси й операції; cleanup лише власних ID.",
+      "testData": null,
+      "expectedResult": "Опис, додатний відпрацьований час і хоча б одна позиція сировини обов'язкові. Кількість додатна й не перевищує залишок. Відмова атомарна.",
+      "tags": "expense-write-off,dev",
+      "author": "ai-mcp",
+      "jiraIssueKey": null,
+      "dependencies": null,
+      "automation": true,
+      "apiAutomationIds": [
+        "TC-EXP-API-002"
+      ],
+      "uiAutomationIds": [],
+      "parameterized": false,
+      "executionStatus": "NOT_RUN",
+      "executionStatusSource": "AUTO",
+      "executionStatusAt": null,
+      "executionStatusComment": null,
+      "acceptanceCriterionId": 1242,
+      "acId": "AC-02",
+      "featureDbId": 229,
+      "featureId": "REQ-WMS-EXPENSE",
+      "featureTitle": "Списання витрат",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Зберегти ID журналу, залишки й партії власних ресурсів.",
+          "expectedText": "Опис, додатний відпрацьований час і хоча б одна позиція сировини обов'язкові. Кількість додатна й не перевищує залишок. Відмова атомарна."
+        },
+        {
+          "stepOrder": 2,
+          "actionText": "Надіслати клієнтський multipart без кожного обов’язкового поля, з порожнім описом, нульовими людьми, нульовими/від’ємними годинами й кількостями, порожніми рядками та перевищенням одного з двох матеріалів.",
+          "expectedText": "Опис, додатний відпрацьований час і хоча б одна позиція сировини обов'язкові. Кількість додатна й не перевищує залишок. Відмова атомарна."
+        },
+        {
+          "stepOrder": 3,
+          "actionText": "Для кожного запиту перевірити контрольовану помилку з errors та незмінність ID, залишків і партій.",
+          "expectedText": "Опис, додатний відпрацьований час і хоча б одна позиція сировини обов'язкові. Кількість додатна й не перевищує залишок. Відмова атомарна."
+        }
+      ],
+      "createdAt": "2026-12-16T07:59:07.169543",
+      "updatedAt": "2026-12-16T07:59:07.207226"
+    },
+    {
+      "id": 2882,
+      "testId": "TC-EXP-API-003",
+      "title": "FIFO та відновлення вихідних партій",
+      "description": "ExpenseWriteOffApiTest#fifoRestoresOriginalBatches; suite expense-write-off. Відсутній запис додано за наявним автотестом і вимогою; очікування не змінено.",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "FUNCTIONAL",
+      "preconditions": "ERP dev; ADMIN; власні динамічні локації, ресурси й операції; cleanup лише власних ID.",
+      "testData": null,
+      "expectedResult": "FIFO для звичайного обліку, явний вибір партії для попартійного. Не змінюються невибрані партії; видалення відновлює вихідний стан.",
+      "tags": "expense-write-off,dev",
+      "author": "ai-mcp",
+      "jiraIssueKey": null,
+      "dependencies": null,
+      "automation": true,
+      "apiAutomationIds": [
+        "TC-EXP-API-003"
+      ],
+      "uiAutomationIds": [],
+      "parameterized": false,
+      "executionStatus": "NOT_RUN",
+      "executionStatusSource": "AUTO",
+      "executionStatusAt": null,
+      "executionStatusComment": null,
+      "acceptanceCriterionId": 1245,
+      "acId": "AC-05",
+      "featureDbId": 229,
+      "featureId": "REQ-WMS-EXPENSE",
+      "featureTitle": "Списання витрат",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Підготувати дві FIFO партії raw: 6 за позавчора і 4 за вчора; зберегти snapshot.",
+          "expectedText": "FIFO для звичайного обліку, явний вибір партії для попартійного. Не змінюються невибрані партії; видалення відновлює вихідний стан."
+        },
+        {
+          "stepOrder": 2,
+          "actionText": "Списати 7 без batchUuid; повторним GET перевірити 6 зі старішої і 1 з новішої партії.",
+          "expectedText": "FIFO для звичайного обліку, явний вибір партії для попартійного. Не змінюються невибрані партії; видалення відновлює вихідний стан."
+        },
+        {
+          "stepOrder": 3,
+          "actionText": "Видалити списання; звірити обидві партії зі snapshot і контрольну локацію.",
+          "expectedText": "FIFO для звичайного обліку, явний вибір партії для попартійного. Не змінюються невибрані партії; видалення відновлює вихідний стан."
+        }
+      ],
+      "createdAt": "2026-12-16T07:59:48.812303",
+      "updatedAt": "2026-12-16T07:59:48.863584"
+    },
+    {
+      "id": 2883,
+      "testId": "TC-EXP-API-004",
+      "title": "Поєднані фільтри, підсумки, пагінація та вміст Excel",
+      "description": "ExpenseWriteOffApiTest#combinedFiltersAndExport; suite expense-write-off. Відсутній запис додано за наявним автотестом і вимогою; очікування не змінено.",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "FUNCTIONAL",
+      "preconditions": "ERP dev; ADMIN; власні динамічні локації, ресурси й операції; cleanup лише власних ID.",
+      "testData": null,
+      "expectedResult": "Фільтри ресурсу, категорії, періоду та опису працюють разом у поточній області локацій. Підсумки: кількість списань, позицій сировини, людино-годин. Excel містить саме відфільтровані дані. На вкладці «Списання МШП» обов'язково доступний пошук за описом списання; користувач окремо підтвердив цю вимогу 07.12.2026.",
+      "tags": "expense-write-off,dev",
+      "author": "ai-mcp",
+      "jiraIssueKey": null,
+      "dependencies": null,
+      "automation": true,
+      "apiAutomationIds": [
+        "TC-EXP-API-004"
+      ],
+      "uiAutomationIds": [],
+      "parameterized": false,
+      "executionStatus": "NOT_RUN",
+      "executionStatusSource": "AUTO",
+      "executionStatusAt": null,
+      "executionStatusComment": null,
+      "acceptanceCriterionId": 1247,
+      "acId": "AC-07",
+      "featureDbId": 229,
+      "featureId": "REQ-WMS-EXPENSE",
+      "featureTitle": "Списання витрат",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Створити два власні записи з різними описами.",
+          "expectedText": "Фільтри ресурсу, категорії, періоду та опису працюють разом у поточній області локацій. Підсумки: кількість списань, позицій сировини, людино-годин. Excel містить саме відфільтровані дані. На вкладці «Списання МШП» обов'язково доступний пошук за описом списання; користувач окремо підтвердив цю вимогу 07.12.2026."
+        },
+        {
+          "stepOrder": 2,
+          "actionText": "Поєднати description, resourceName, categoryIds і межі поточного дня; звірити точні ID та підсумки.",
+          "expectedText": "Фільтри ресурсу, категорії, періоду та опису працюють разом у поточній області локацій. Підсумки: кількість списань, позицій сировини, людино-годин. Excel містить саме відфільтровані дані. На вкладці «Списання МШП» обов'язково доступний пошук за описом списання; користувач окремо підтвердив цю вимогу 07.12.2026."
+        },
+        {
+          "stepOrder": 3,
+          "actionText": "Пройти дві сторінки size=1 без втрат/дублів; завантажити Excel і прочитати клітинки.",
+          "expectedText": "Фільтри ресурсу, категорії, періоду та опису працюють разом у поточній області локацій. Підсумки: кількість списань, позицій сировини, людино-годин. Excel містить саме відфільтровані дані. На вкладці «Списання МШП» обов'язково доступний пошук за описом списання; користувач окремо підтвердив цю вимогу 07.12.2026."
+        },
+        {
+          "stepOrder": 4,
+          "actionText": "Задати відсутній опис; перевірити порожній список і нульові підсумки.",
+          "expectedText": "Фільтри ресурсу, категорії, періоду та опису працюють разом у поточній області локацій. Підсумки: кількість списань, позицій сировини, людино-годин. Excel містить саме відфільтровані дані. На вкладці «Списання МШП» обов'язково доступний пошук за описом списання; користувач окремо підтвердив цю вимогу 07.12.2026."
+        }
+      ],
+      "createdAt": "2026-12-16T08:00:30.491047",
+      "updatedAt": "2026-12-16T08:00:30.536707"
+    },
+    {
+      "id": 2884,
+      "testId": "TC-EXP-API-005",
+      "title": "Ізоляція локацій і заборона без права",
+      "description": "ExpenseWriteOffApiTest#locationAndPermissionIsolation; suite expense-write-off. Відсутній запис додано за наявним автотестом і вимогою; очікування не змінено.",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "FUNCTIONAL",
+      "preconditions": "ERP dev; ADMIN; власні динамічні локації, ресурси й операції; cleanup лише власних ID.",
+      "testData": null,
+      "expectedResult": "Без відповідного права прямий API та UI не обходять доступ. Доступ прив'язаний до динамічно створених локацій тесту.",
+      "tags": "expense-write-off,dev",
+      "author": "ai-mcp",
+      "jiraIssueKey": null,
+      "dependencies": null,
+      "automation": true,
+      "apiAutomationIds": [
+        "TC-EXP-API-005"
+      ],
+      "uiAutomationIds": [],
+      "parameterized": false,
+      "executionStatus": "NOT_RUN",
+      "executionStatusSource": "AUTO",
+      "executionStatusAt": null,
+      "executionStatusComment": null,
+      "acceptanceCriterionId": 1249,
+      "acId": "AC-09",
+      "featureDbId": 229,
+      "featureId": "REQ-WMS-EXPENSE",
+      "featureTitle": "Списання витрат",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Створити списання в A; повторити GET, PUT та DELETE з storageId=B.",
+          "expectedText": "Без відповідного права прямий API та UI не обходять доступ. Доступ прив'язаний до динамічно створених локацій тесту."
+        },
+        {
+          "stepOrder": 2,
+          "actionText": "Створити нового актора без прав списань, надати лише location/inventory/resource.read на A.",
+          "expectedText": "Без відповідного права прямий API та UI не обходять доступ. Доступ прив'язаний до динамічно створених локацій тесту."
+        },
+        {
+          "stepOrder": 3,
+          "actionText": "Актором перевірити 403 на читання й створення; звірити незмінність списання й залишків.",
+          "expectedText": "Без відповідного права прямий API та UI не обходять доступ. Доступ прив'язаний до динамічно створених локацій тесту."
+        }
+      ],
+      "createdAt": "2026-12-16T08:01:12.107088",
+      "updatedAt": "2026-12-16T08:01:12.137531"
+    },
+    {
+      "id": 2885,
+      "testId": "TC-EXP-API-006",
+      "title": "Конкурентні сумісні та конфліктні списання",
+      "description": "ExpenseWriteOffApiTest#concurrentConflictingAndCompatibleCreates; suite expense-write-off. Відсутній запис додано за наявним автотестом і вимогою; очікування не змінено.",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "FUNCTIONAL",
+      "preconditions": "ERP dev; ADMIN; власні динамічні локації, ресурси й операції; cleanup лише власних ID.",
+      "testData": null,
+      "expectedResult": "Конкурентні списання не створюють від'ємного залишку, подвійного списання, часткового запису або повторного номера. Сумісні запити зберігаються окремо; конфліктні мають контрольовану відмову.",
+      "tags": "expense-write-off,dev",
+      "author": "ai-mcp",
+      "jiraIssueKey": null,
+      "dependencies": null,
+      "automation": true,
+      "apiAutomationIds": [
+        "TC-EXP-API-006"
+      ],
+      "uiAutomationIds": [],
+      "parameterized": false,
+      "executionStatus": "NOT_RUN",
+      "executionStatusSource": "AUTO",
+      "executionStatusAt": null,
+      "executionStatusComment": null,
+      "acceptanceCriterionId": 1250,
+      "acId": "AC-10",
+      "featureDbId": 229,
+      "featureId": "REQ-WMS-EXPENSE",
+      "featureTitle": "Списання витрат",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Прогріти авторизацію; підготувати два payload зі спільного snapshot залишку raw=10.",
+          "expectedText": "Конкурентні списання не створюють від'ємного залишку, подвійного списання, часткового запису або повторного номера. Сумісні запити зберігаються окремо; конфліктні мають контрольовану відмову."
+        },
+        {
+          "stepOrder": 2,
+          "actionText": "Через barrier одночасно надіслати 2+2; повторити окремий цикл 7+7 після відновлення baseline.",
+          "expectedText": "Конкурентні списання не створюють від'ємного залишку, подвійного списання, часткового запису або повторного номера. Сумісні запити зберігаються окремо; конфліктні мають контрольовану відмову."
+        },
+        {
+          "stepOrder": 3,
+          "actionText": "Перевірити клієнтське перекриття, 2 сумісні успіхи або 1 успіх і контрольовану відмову, унікальні ID, GET кожного прийнятого запису, точні залишки й контроль B.",
+          "expectedText": "Конкурентні списання не створюють від'ємного залишку, подвійного списання, часткового запису або повторного номера. Сумісні запити зберігаються окремо; конфліктні мають контрольовану відмову."
+        }
+      ],
+      "createdAt": "2026-12-16T08:01:53.749227",
+      "updatedAt": "2026-12-16T08:01:53.791721"
+    },
+    {
+      "id": 2886,
+      "testId": "TC-EXP-API-007",
+      "title": "Конкурентне редагування і видалення одного списання",
+      "description": "ExpenseWriteOffApiTest#concurrentEditsAndDeletes; suite expense-write-off. Відсутній запис додано за наявним автотестом і вимогою; очікування не змінено.",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "FUNCTIONAL",
+      "preconditions": "ERP dev; ADMIN; власні динамічні локації, ресурси й операції; cleanup лише власних ID.",
+      "testData": null,
+      "expectedResult": "Конкурентні списання не створюють від'ємного залишку, подвійного списання, часткового запису або повторного номера. Сумісні запити зберігаються окремо; конфліктні мають контрольовану відмову.",
+      "tags": "expense-write-off,dev",
+      "author": "ai-mcp",
+      "jiraIssueKey": null,
+      "dependencies": null,
+      "automation": true,
+      "apiAutomationIds": [
+        "TC-EXP-API-007"
+      ],
+      "uiAutomationIds": [],
+      "parameterized": false,
+      "executionStatus": "NOT_RUN",
+      "executionStatusSource": "AUTO",
+      "executionStatusAt": null,
+      "executionStatusComment": null,
+      "acceptanceCriterionId": 1250,
+      "acId": "AC-10",
+      "featureDbId": 229,
+      "featureId": "REQ-WMS-EXPENSE",
+      "featureTitle": "Списання витрат",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Створити списання raw=1 і два PUT payload зі спільного початкового snapshot: raw=2/edit-one та raw=7/edit-two.",
+          "expectedText": "Конкурентні списання не створюють від'ємного залишку, подвійного списання, часткового запису або повторного номера. Сумісні запити зберігаються окремо; конфліктні мають контрольовану відмову."
+        },
+        {
+          "stepOrder": 2,
+          "actionText": "Через barrier одночасно виконати PUT; GET має містити один цілісний payload, а залишок дорівнювати 10 мінус його кількість.",
+          "expectedText": "Конкурентні списання не створюють від'ємного залишку, подвійного списання, часткового запису або повторного номера. Сумісні запити зберігаються окремо; конфліктні мають контрольовану відмову."
+        },
+        {
+          "stepOrder": 3,
+          "actionText": "Двома конкурентними DELETE видалити той самий ID; повторний GET=404 і відновлення рівно до 10.",
+          "expectedText": "Конкурентні списання не створюють від'ємного залишку, подвійного списання, часткового запису або повторного номера. Сумісні запити зберігаються окремо; конфліктні мають контрольовану відмову."
+        }
+      ],
+      "createdAt": "2026-12-16T08:02:35.418118",
+      "updatedAt": "2026-12-16T08:02:35.456541"
+    },
+    {
+      "id": 2887,
+      "testId": "TC-EXP-UI-001",
+      "title": "Сайдбар, доступність вкладки, кнопки та колонки",
+      "description": "ExpenseWriteOffUiTest#navigationFeatureAndColumns; suite expense-write-off. Відсутній запис додано за наявним автотестом і вимогою; очікування не змінено.",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "UI",
+      "preconditions": "ERP dev; ADMIN; власні динамічні локації, ресурси й операції; cleanup лише власних ID.",
+      "testData": null,
+      "expectedResult": "Сайдбар «Списання», вкладки «Списання витрат» (лише де доступна фіча) та «Списання МШП». Кнопки «Нове списання» й «Експорт в Excel».",
+      "tags": "expense-write-off,dev",
+      "author": "ai-mcp",
+      "jiraIssueKey": null,
+      "dependencies": null,
+      "automation": true,
+      "apiAutomationIds": [],
+      "uiAutomationIds": [
+        "TC-EXP-UI-001"
+      ],
+      "parameterized": false,
+      "executionStatus": "NOT_RUN",
+      "executionStatusSource": "AUTO",
+      "executionStatusAt": null,
+      "executionStatusComment": null,
+      "acceptanceCriterionId": 1241,
+      "acId": "AC-01",
+      "featureDbId": 229,
+      "featureId": "REQ-WMS-EXPENSE",
+      "featureTitle": "Списання витрат",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Вибрати A через реальний workspace; відкрити «Списання» через сайдбар.",
+          "expectedText": "Сайдбар «Списання», вкладки «Списання витрат» (лише де доступна фіча) та «Списання МШП». Кнопки «Нове списання» й «Експорт в Excel»."
+        },
+        {
+          "stepOrder": 2,
+          "actionText": "Звірити дві вкладки, кнопки створення/експорту та всі сім колонок.",
+          "expectedText": "Сайдбар «Списання», вкладки «Списання витрат» (лише де доступна фіча) та «Списання МШП». Кнопки «Нове списання» й «Експорт в Excel»."
+        },
+        {
+          "stepOrder": 3,
+          "actionText": "Вибрати B без EXPENSE_WRITE_OFF; після автоматичного переходу повторно відкрити групу Списання: вкладка витрат прихована, сторінка МШП доступна. Смуга з однією вкладкою приховується чинним PageTabs.",
+          "expectedText": "Сайдбар «Списання», вкладки «Списання витрат» (лише де доступна фіча) та «Списання МШП». Кнопки «Нове списання» й «Експорт в Excel»."
+        }
+      ],
+      "createdAt": "2026-12-16T08:03:17.059001",
+      "updatedAt": "2026-12-16T08:03:17.097355"
+    },
+    {
+      "id": 2888,
+      "testId": "TC-EXP-UI-002",
+      "title": "Люди, години, пресети, матеріали та валідація форми",
+      "description": "ExpenseWriteOffUiTest#formValidationAndTimeControls; suite expense-write-off. Відсутній запис додано за наявним автотестом і вимогою; очікування не змінено.",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "UI",
+      "preconditions": "ERP dev; ADMIN; власні динамічні локації, ресурси й операції; cleanup лише власних ID.",
+      "testData": null,
+      "expectedResult": "Форма має людей −/+, години з кроком 0,5 та пресети 4/6/8/12. Людино-години = люди × години. Дата за замовчуванням сьогодні (Kyiv). Локація береться із сайдбара, у формі лише для читання. Додавання/видалення матеріалів, доступний залишок та одиниця виміру; перевищення підсвічується й блокує «Списати» до виправлення.",
+      "tags": "expense-write-off,dev",
+      "author": "ai-mcp",
+      "jiraIssueKey": null,
+      "dependencies": null,
+      "automation": true,
+      "apiAutomationIds": [],
+      "uiAutomationIds": [
+        "TC-EXP-UI-002"
+      ],
+      "parameterized": false,
+      "executionStatus": "NOT_RUN",
+      "executionStatusSource": "AUTO",
+      "executionStatusAt": null,
+      "executionStatusComment": null,
+      "acceptanceCriterionId": 1246,
+      "acId": "AC-06",
+      "featureDbId": 229,
+      "featureId": "REQ-WMS-EXPENSE",
+      "featureTitle": "Списання витрат",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Відкрити «Нове списання»; перевірити поточну дату, локацію і disabled submit.",
+          "expectedText": "Форма має людей −/+, години з кроком 0,5 та пресети 4/6/8/12. Людино-години = люди × години. Дата за замовчуванням сьогодні (Kyiv). Локація береться із сайдбара, у формі лише для читання. Додавання/видалення матеріалів, доступний залишок та одиниця виміру; перевищення підсвічується й блокує «Списати» до виправлення."
+        },
+        {
+          "stepOrder": 2,
+          "actionText": "Обрати raw; перевірити людей −/+, усі пресети 4/6/8/12, поле 0,5 і добуток.",
+          "expectedText": "Форма має людей −/+, години з кроком 0,5 та пресети 4/6/8/12. Людино-години = люди × години. Дата за замовчуванням сьогодні (Kyiv). Локація береться із сайдбара, у формі лише для читання. Додавання/видалення матеріалів, доступний залишок та одиниця виміру; перевищення підсвічується й блокує «Списати» до виправлення."
+        },
+        {
+          "stepOrder": 3,
+          "actionText": "Перевірити порожній опис, 0/-1/перевищення матеріалу і невалідні години; перевищення видиме та блокує submit.",
+          "expectedText": "Форма має людей −/+, години з кроком 0,5 та пресети 4/6/8/12. Людино-години = люди × години. Дата за замовчуванням сьогодні (Kyiv). Локація береться із сайдбара, у формі лише для читання. Додавання/видалення матеріалів, доступний залишок та одиниця виміру; перевищення підсвічується й блокує «Списати» до виправлення."
+        },
+        {
+          "stepOrder": 4,
+          "actionText": "Виправити на повний залишок; додати/видалити рядок; скасувати без зміни складу.",
+          "expectedText": "Форма має людей −/+, години з кроком 0,5 та пресети 4/6/8/12. Людино-години = люди × години. Дата за замовчуванням сьогодні (Kyiv). Локація береться із сайдбара, у формі лише для читання. Додавання/видалення матеріалів, доступний залишок та одиниця виміру; перевищення підсвічується й блокує «Списати» до виправлення."
+        }
+      ],
+      "createdAt": "2026-12-16T08:03:58.718936",
+      "updatedAt": "2026-12-16T08:03:58.761788"
+    },
+    {
+      "id": 2889,
+      "testId": "TC-EXP-UI-004",
+      "title": "UI-фільтри, підсумки, Excel та пошук опису МШП",
+      "description": "ExpenseWriteOffUiTest#descriptionFiltersAndExcel; suite expense-write-off. Відсутній запис додано за наявним автотестом і вимогою; очікування не змінено.",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "UI",
+      "preconditions": "ERP dev; ADMIN; власні динамічні локації, ресурси й операції; cleanup лише власних ID.",
+      "testData": null,
+      "expectedResult": "Фільтри ресурсу, категорії, періоду та опису працюють разом у поточній області локацій. Підсумки: кількість списань, позицій сировини, людино-годин. Excel містить саме відфільтровані дані. На вкладці «Списання МШП» обов'язково доступний пошук за описом списання; користувач окремо підтвердив цю вимогу 07.12.2026.",
+      "tags": "expense-write-off,dev",
+      "author": "ai-mcp",
+      "jiraIssueKey": null,
+      "dependencies": null,
+      "automation": true,
+      "apiAutomationIds": [],
+      "uiAutomationIds": [
+        "TC-EXP-UI-004"
+      ],
+      "parameterized": false,
+      "executionStatus": "NOT_RUN",
+      "executionStatusSource": "AUTO",
+      "executionStatusAt": null,
+      "executionStatusComment": null,
+      "acceptanceCriterionId": 1247,
+      "acId": "AC-07",
+      "featureDbId": 229,
+      "featureId": "REQ-WMS-EXPENSE",
+      "featureTitle": "Списання витрат",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Підготувати два власні записи з різними описами.",
+          "expectedText": "Фільтри ресурсу, категорії, періоду та опису працюють разом у поточній області локацій. Підсумки: кількість списань, позицій сировини, людино-годин. Excel містить саме відфільтровані дані. На вкладці «Списання МШП» обов'язково доступний пошук за описом списання; користувач окремо підтвердив цю вимогу 07.12.2026."
+        },
+        {
+          "stepOrder": 2,
+          "actionText": "У реальному журналі ввести опис і назву ресурсу; перевірити рядки й підсумки.",
+          "expectedText": "Фільтри ресурсу, категорії, періоду та опису працюють разом у поточній області локацій. Підсумки: кількість списань, позицій сировини, людино-годин. Excel містить саме відфільтровані дані. На вкладці «Списання МШП» обов'язково доступний пошук за описом списання; користувач окремо підтвердив цю вимогу 07.12.2026."
+        },
+        {
+          "stepOrder": 3,
+          "actionText": "Натиснути Excel, прочитати браузерне завантаження; звірити точні клітинки й виключення іншого опису.",
+          "expectedText": "Фільтри ресурсу, категорії, періоду та опису працюють разом у поточній області локацій. Підсумки: кількість списань, позицій сировини, людино-годин. Excel містить саме відфільтровані дані. На вкладці «Списання МШП» обов'язково доступний пошук за описом списання; користувач окремо підтвердив цю вимогу 07.12.2026."
+        },
+        {
+          "stepOrder": 4,
+          "actionText": "Скинути фільтри; перейти на МШП і перевірити наявність пошуку за описом.",
+          "expectedText": "Фільтри ресурсу, категорії, періоду та опису працюють разом у поточній області локацій. Підсумки: кількість списань, позицій сировини, людино-годин. Excel містить саме відфільтровані дані. На вкладці «Списання МШП» обов'язково доступний пошук за описом списання; користувач окремо підтвердив цю вимогу 07.12.2026."
+        }
+      ],
+      "createdAt": "2026-12-16T08:04:54.17633",
+      "updatedAt": "2026-12-16T08:04:54.215688"
+    },
+    {
+      "id": 2890,
+      "testId": "TC-EXP-UI-005",
+      "title": "Попартійний вибір у формі й точне списання",
+      "description": "ExpenseWriteOffUiTest#explicitBatchSelection; suite expense-write-off. Відсутній запис додано за наявним автотестом і вимогою; очікування не змінено.",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "UI",
+      "preconditions": "ERP dev; ADMIN; власні динамічні локації, ресурси й операції; cleanup лише власних ID.",
+      "testData": null,
+      "expectedResult": "FIFO для звичайного обліку, явний вибір партії для попартійного. Не змінюються невибрані партії; видалення відновлює вихідний стан.",
+      "tags": "expense-write-off,dev",
+      "author": "ai-mcp",
+      "jiraIssueKey": null,
+      "dependencies": null,
+      "automation": true,
+      "apiAutomationIds": [],
+      "uiAutomationIds": [
+        "TC-EXP-UI-005"
+      ],
+      "parameterized": false,
+      "executionStatus": "NOT_RUN",
+      "executionStatusSource": "AUTO",
+      "executionStatusAt": null,
+      "executionStatusComment": null,
+      "acceptanceCriterionId": 1245,
+      "acId": "AC-05",
+      "featureDbId": 229,
+      "featureId": "REQ-WMS-EXPENSE",
+      "featureTitle": "Списання витрат",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "На власній A увімкнути попартійний режим raw; зберегти snapshot партій.",
+          "expectedText": "FIFO для звичайного обліку, явний вибір партії для попартійного. Не змінюються невибрані партії; видалення відновлює вихідний стан."
+        },
+        {
+          "stepOrder": 2,
+          "actionText": "Через форму обрати raw; до вибору партії submit неактивна.",
+          "expectedText": "FIFO для звичайного обліку, явний вибір партії для попартійного. Не змінюються невибрані партії; видалення відновлює вихідний стан."
+        },
+        {
+          "stepOrder": 3,
+          "actionText": "Обрати новішу партію в native select та списати 2; GET має зберегти саме її UUID.",
+          "expectedText": "FIFO для звичайного обліку, явний вибір партії для попартійного. Не змінюються невибрані партії; видалення відновлює вихідний стан."
+        },
+        {
+          "stepOrder": 4,
+          "actionText": "Звірити дельту лише обраної партії, видалити запис, вимкнути режим і звірити відновлення.",
+          "expectedText": "FIFO для звичайного обліку, явний вибір партії для попартійного. Не змінюються невибрані партії; видалення відновлює вихідний стан."
+        }
+      ],
+      "createdAt": "2026-12-16T08:05:35.781593",
+      "updatedAt": "2026-12-16T08:05:35.82142"
+    },
+    {
+      "id": 2891,
+      "testId": "TC-EXP-UI-006",
+      "title": "Заборона сайдбара і прямого UI-маршруту без права",
+      "description": "ExpenseWriteOffUiTest#deniedUserCannotOpenExpense; suite expense-write-off. Відсутній запис додано за наявним автотестом і вимогою; очікування не змінено.",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "UI",
+      "preconditions": "ERP dev; ADMIN; власні динамічні локації, ресурси й операції; cleanup лише власних ID.",
+      "testData": null,
+      "expectedResult": "Без відповідного права прямий API та UI не обходять доступ. Доступ прив'язаний до динамічно створених локацій тесту.",
+      "tags": "expense-write-off,dev",
+      "author": "ai-mcp",
+      "jiraIssueKey": null,
+      "dependencies": null,
+      "automation": true,
+      "apiAutomationIds": [],
+      "uiAutomationIds": [
+        "TC-EXP-UI-006"
+      ],
+      "parameterized": false,
+      "executionStatus": "NOT_RUN",
+      "executionStatusSource": "AUTO",
+      "executionStatusAt": null,
+      "executionStatusComment": null,
+      "acceptanceCriterionId": 1249,
+      "acId": "AC-09",
+      "featureDbId": 229,
+      "featureId": "REQ-WMS-EXPENSE",
+      "featureTitle": "Списання витрат",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Створити нового актора без прав списань із location/inventory/resource.read лише на A.",
+          "expectedText": "Без відповідного права прямий API та UI не обходять доступ. Доступ прив'язаний до динамічно створених локацій тесту."
+        },
+        {
+          "stepOrder": 2,
+          "actionText": "Увійти його сесією; підтвердити автоматично вибрану єдину A на залишках і перевірити відсутність сайдбара «Списання».",
+          "expectedText": "Без відповідного права прямий API та UI не обходять доступ. Доступ прив'язаний до динамічно створених локацій тесту."
+        },
+        {
+          "stepOrder": 3,
+          "actionText": "Перейти за прямим /expense-write-offs: 403, форми створення немає, склад незмінний.",
+          "expectedText": "Без відповідного права прямий API та UI не обходять доступ. Доступ прив'язаний до динамічно створених локацій тесту."
+        },
+        {
+          "stepOrder": 4,
+          "actionText": "Деактивувати власного актора та підтвердити повторним GET.",
+          "expectedText": "Без відповідного права прямий API та UI не обходять доступ. Доступ прив'язаний до динамічно створених локацій тесту."
+        }
+      ],
+      "createdAt": "2026-12-16T08:06:17.426471",
+      "updatedAt": "2026-12-16T08:06:17.468121"
+    }
+  ]
+}

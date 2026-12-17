@@ -1,0 +1,233 @@
+{
+  "runDirectory": "C:\\Users\\gigam\\IdeaProjects\\erp-auto-test\\target\\product-weight-dev-20261123-r1",
+  "counts": {
+    "PASS": 8
+  },
+  "results": [
+    {
+      "testCaseId": "TC-RES-WEIGHT-API-002",
+      "method": "com.erp.tests.functional.resource.ProductWeightApiTest.latestWeightedProductionMapWins",
+      "status": "PASS",
+      "durationMs": 9301,
+      "executedAt": "2026-11-23T16:12:46",
+      "errorMessage": null,
+      "evidence": "docs\\audits\\2026-11-23\\product-weight-20261123-r1\\product-weight-dev-20261123-r1\\allure-results\\0b3187b7-44e3-486e-9bbd-f96c7f2b14b2-result.json"
+    },
+    {
+      "testCaseId": "TC-RES-WEIGHT-API-005",
+      "method": "com.erp.tests.functional.resource.ProductWeightApiTest.missingWeightStaysAbsent",
+      "status": "PASS",
+      "durationMs": 22650,
+      "executedAt": "2026-11-23T16:13:03",
+      "errorMessage": null,
+      "evidence": "docs\\audits\\2026-11-23\\product-weight-20261123-r1\\product-weight-dev-20261123-r1\\allure-results\\1adf3f4d-eedd-4c38-a38d-d1bbd2236e66-result.json"
+    },
+    {
+      "testCaseId": "TC-RES-WEIGHT-API-001",
+      "method": "com.erp.tests.functional.resource.ProductWeightApiTest.averageAndPriorityAreConsistentAcrossCatalogAndInventory",
+      "status": "PASS",
+      "durationMs": 32274,
+      "executedAt": "2026-11-23T16:12:07",
+      "errorMessage": null,
+      "evidence": "docs\\audits\\2026-11-23\\product-weight-20261123-r1\\product-weight-dev-20261123-r1\\allure-results\\55cc4e09-6d83-4e66-86f6-feed89f726f7-result.json"
+    },
+    {
+      "testCaseId": "TC-RES-WEIGHT-API-003",
+      "method": "com.erp.tests.functional.resource.ProductWeightApiTest.newerMapWithoutWeightDoesNotHideEarlierWeightedMap",
+      "status": "PASS",
+      "durationMs": 22484,
+      "executedAt": "2026-11-23T16:13:37",
+      "errorMessage": null,
+      "evidence": "docs\\audits\\2026-11-23\\product-weight-20261123-r1\\product-weight-dev-20261123-r1\\allure-results\\56c2c9ca-db7b-48a7-b681-335c1b43dfc9-result.json"
+    },
+    {
+      "testCaseId": "TC-RES-WEIGHT-API-004",
+      "method": "com.erp.tests.functional.resource.ProductWeightApiTest.propertyFallbackWorksWithoutMapAndWithWeightlessMap",
+      "status": "PASS",
+      "durationMs": 17011,
+      "executedAt": "2026-11-23T16:14:06",
+      "errorMessage": null,
+      "evidence": "docs\\audits\\2026-11-23\\product-weight-20261123-r1\\product-weight-dev-20261123-r1\\allure-results\\69b36a32-b0f7-4b39-a8bf-070c6f09447c-result.json"
+    },
+    {
+      "testCaseId": "TC-RES-WEIGHT-UI-003",
+      "method": "com.erp.tests.ui.ProductWeightUiTest.newerWeightlessMapKeepsEarlierWeightOnBothPages",
+      "status": "PASS",
+      "durationMs": 23954,
+      "executedAt": "2026-11-23T16:14:31",
+      "errorMessage": null,
+      "evidence": "docs\\audits\\2026-11-23\\product-weight-20261123-r1\\product-weight-dev-20261123-r1\\allure-results\\bb6ed183-43fe-4348-85c4-05940083fe08-result.json"
+    },
+    {
+      "testCaseId": "TC-RES-WEIGHT-UI-001",
+      "method": "com.erp.tests.ui.ProductWeightUiTest.techMapWeightIsVisibleInResourcesAndInventory",
+      "status": "PASS",
+      "durationMs": 23114,
+      "executedAt": "2026-11-23T16:15:40",
+      "errorMessage": null,
+      "evidence": "docs\\audits\\2026-11-23\\product-weight-20261123-r1\\product-weight-dev-20261123-r1\\allure-results\\c3ea8f6d-6682-4560-b7ae-fc42320b8cbc-result.json"
+    },
+    {
+      "testCaseId": "TC-RES-WEIGHT-UI-002",
+      "method": "com.erp.tests.ui.ProductWeightUiTest.propertyFallbackAndMissingWeightRenderCorrectly",
+      "status": "PASS",
+      "durationMs": 25247,
+      "executedAt": "2026-11-23T16:15:06",
+      "errorMessage": null,
+      "evidence": "docs\\audits\\2026-11-23\\product-weight-20261123-r1\\product-weight-dev-20261123-r1\\allure-results\\f355a1e1-b8cd-4a9c-9162-3c158722b9d3-result.json"
+    }
+  ],
+  "configurationFailures": [],
+  "cleanup": [
+    {
+      "container": "4308da50-7953-49a1-ab1c-e3b58b1baac3-container.json",
+      "status": "passed",
+      "verified": [
+        "Cleanup verified resource 7117",
+        "Cleanup verified resource 7118",
+        "Cleanup verified resource 7119",
+        "Cleanup verified storage 7222",
+        "Cleanup verified storage 7223",
+        "Cleanup verified storage 7224"
+      ]
+    },
+    {
+      "container": "92f6961c-c453-4027-8d06-a3911296324e-container.json",
+      "status": "passed",
+      "verified": [
+        "Cleanup verified resource 7102",
+        "Cleanup verified resource 7103",
+        "Cleanup verified resource 7104",
+        "Cleanup verified storage 7207",
+        "Cleanup verified storage 7208",
+        "Cleanup verified storage 7209"
+      ]
+    },
+    {
+      "container": "9d72223c-9d21-44bd-9398-fc3d3acbff56-container.json",
+      "status": "passed",
+      "verified": [
+        "Cleanup verified resource 7111",
+        "Cleanup verified resource 7112",
+        "Cleanup verified resource 7113",
+        "Cleanup verified storage 7216",
+        "Cleanup verified storage 7217",
+        "Cleanup verified storage 7218"
+      ]
+    },
+    {
+      "container": "b1492ee9-fcbb-4815-b182-3e7b43669891-container.json",
+      "status": "passed",
+      "verified": [
+        "Cleanup verified resource 7105",
+        "Cleanup verified resource 7106",
+        "Cleanup verified resource 7107",
+        "Cleanup verified storage 7210",
+        "Cleanup verified storage 7211",
+        "Cleanup verified storage 7212"
+      ]
+    },
+    {
+      "container": "b35e50aa-2e07-4e91-bab7-5e1bc9fdc32e-container.json",
+      "status": "passed",
+      "verified": [
+        "Cleanup verified resource 7114",
+        "Cleanup verified resource 7115",
+        "Cleanup verified resource 7116",
+        "Cleanup verified storage 7219",
+        "Cleanup verified storage 7220",
+        "Cleanup verified storage 7221"
+      ]
+    },
+    {
+      "container": "c0564e14-8cf0-4dd6-819d-49eaa4c50502-container.json",
+      "status": "passed",
+      "verified": [
+        "Cleanup verified resource 7123",
+        "Cleanup verified resource 7124",
+        "Cleanup verified resource 7125",
+        "Cleanup verified storage 7228",
+        "Cleanup verified storage 7229",
+        "Cleanup verified storage 7230"
+      ]
+    },
+    {
+      "container": "e75c99dd-4c0d-43dc-8bfb-5cb6e1ddaeaa-container.json",
+      "status": "passed",
+      "verified": [
+        "Cleanup verified resource 7120",
+        "Cleanup verified resource 7121",
+        "Cleanup verified resource 7122",
+        "Cleanup verified storage 7225",
+        "Cleanup verified storage 7226",
+        "Cleanup verified storage 7227"
+      ]
+    },
+    {
+      "container": "f7668daa-498f-4334-890b-ae8f48666b95-container.json",
+      "status": "passed",
+      "verified": [
+        "Cleanup verified resource 7108",
+        "Cleanup verified resource 7109",
+        "Cleanup verified resource 7110",
+        "Cleanup verified storage 7213",
+        "Cleanup verified storage 7214",
+        "Cleanup verified storage 7215"
+      ]
+    }
+  ],
+  "screenshots": [
+    {
+      "test": "[TC-RES-WEIGHT-UI-003] newerWeightlessMapKeepsEarlierWeightOnBothPages",
+      "name": "TC-RES-WEIGHT-UI-003 — остання карта із вагою в Ресурсах",
+      "path": "docs\\audits\\2026-11-23\\product-weight-20261123-r1\\product-weight-dev-20261123-r1\\allure-results\\1af619ef-fbf8-4231-808a-ca915b22750c-attachment.png"
+    },
+    {
+      "test": "[TC-RES-WEIGHT-UI-003] newerWeightlessMapKeepsEarlierWeightOnBothPages",
+      "name": "TC-RES-WEIGHT-UI-003 — остання карта із вагою в Залишках",
+      "path": "docs\\audits\\2026-11-23\\product-weight-20261123-r1\\product-weight-dev-20261123-r1\\allure-results\\7854e4ae-6e2d-41b7-a677-db557d6138ba-attachment.png"
+    },
+    {
+      "test": "[TC-RES-WEIGHT-UI-003] newerWeightlessMapKeepsEarlierWeightOnBothPages",
+      "name": "TC-RES-WEIGHT-UI-003 - final state",
+      "path": "docs\\audits\\2026-11-23\\product-weight-20261123-r1\\product-weight-dev-20261123-r1\\allure-results\\b80e4ea4-58cb-4e07-990d-976cf7f8c709-attachment.png"
+    },
+    {
+      "test": "[TC-RES-WEIGHT-UI-001] techMapWeightIsVisibleInResourcesAndInventory",
+      "name": "TC-RES-WEIGHT-UI-001 — Властивості ресурсу",
+      "path": "docs\\audits\\2026-11-23\\product-weight-20261123-r1\\product-weight-dev-20261123-r1\\allure-results\\ac36c360-d185-4fa2-bead-691ff7f8cced-attachment.png"
+    },
+    {
+      "test": "[TC-RES-WEIGHT-UI-001] techMapWeightIsVisibleInResourcesAndInventory",
+      "name": "TC-RES-WEIGHT-UI-001 — вага під назвою залишків",
+      "path": "docs\\audits\\2026-11-23\\product-weight-20261123-r1\\product-weight-dev-20261123-r1\\allure-results\\f97f3819-4cf6-447a-a969-ab05ace7a74b-attachment.png"
+    },
+    {
+      "test": "[TC-RES-WEIGHT-UI-001] techMapWeightIsVisibleInResourcesAndInventory",
+      "name": "TC-RES-WEIGHT-UI-001 - final state",
+      "path": "docs\\audits\\2026-11-23\\product-weight-20261123-r1\\product-weight-dev-20261123-r1\\allure-results\\7b2cca6d-7ee6-4eec-8376-a4a44913e018-attachment.png"
+    },
+    {
+      "test": "[TC-RES-WEIGHT-UI-002] propertyFallbackAndMissingWeightRenderCorrectly",
+      "name": "TC-RES-WEIGHT-UI-002 — fallback у Властивостях",
+      "path": "docs\\audits\\2026-11-23\\product-weight-20261123-r1\\product-weight-dev-20261123-r1\\allure-results\\562f0236-7093-40e8-b891-6f2c00d2957a-attachment.png"
+    },
+    {
+      "test": "[TC-RES-WEIGHT-UI-002] propertyFallbackAndMissingWeightRenderCorrectly",
+      "name": "TC-RES-WEIGHT-UI-002 — fallback та сусідні ресурси в залишках",
+      "path": "docs\\audits\\2026-11-23\\product-weight-20261123-r1\\product-weight-dev-20261123-r1\\allure-results\\252d0f5d-1ec6-48aa-b922-90ba915d4e94-attachment.png"
+    },
+    {
+      "test": "[TC-RES-WEIGHT-UI-002] propertyFallbackAndMissingWeightRenderCorrectly",
+      "name": "TC-RES-WEIGHT-UI-002 - final state",
+      "path": "docs\\audits\\2026-11-23\\product-weight-20261123-r1\\product-weight-dev-20261123-r1\\allure-results\\3686e2b9-cba1-4bfc-8d1d-3171c4aa2285-attachment.png"
+    }
+  ],
+  "testngTotals": {
+    "ignored": "0",
+    "total": "8",
+    "passed": "8",
+    "failed": "0",
+    "skipped": "0"
+  }
+}

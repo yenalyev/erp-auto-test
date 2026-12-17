@@ -1,0 +1,556 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testng-results ignored="0" total="9" passed="7" failed="2" skipped="0">
+  <reporter-output>
+  </reporter-output>
+  <suite started-at="2026-10-28T12:29:57 EET" name="Equipment operation history Excel export" finished-at="2026-10-28T12:34:19 EET" duration-ms="261788">
+    <groups>
+    </groups>
+    <test started-at="2026-10-28T12:29:57 EET" name="Equipment Excel contract and resource regression" finished-at="2026-10-28T12:34:19 EET" duration-ms="261788">
+      <class name="com.erp.tests.ui.OperationHistoryTabsAccessUiTest">
+        <test-method is-config="true" signature="globalSetup()[pri:0, instance:com.erp.tests.ui.OperationHistoryTabsAccessUiTest@5e180aaf]" started-at="2026-10-28T12:29:50 EET" name="globalSetup" finished-at="2026-10-28T12:29:57 EET" duration-ms="7250" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- globalSetup -->
+        <test-method is-config="true" signature="baseTestClassSetup()[pri:0, instance:com.erp.tests.ui.OperationHistoryTabsAccessUiTest@5e180aaf]" started-at="2026-10-28T12:29:57 EET" name="baseTestClassSetup" finished-at="2026-10-28T12:30:20 EET" duration-ms="22992" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- baseTestClassSetup -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.OperationHistoryTabsAccessUiTest@5e180aaf]" started-at="2026-10-28T12:30:20 EET" name="testSetup" finished-at="2026-10-28T12:30:20 EET" duration-ms="230" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="resourceReaderCannotAccessEquipmentOrForeignResources()[pri:0, instance:com.erp.tests.ui.OperationHistoryTabsAccessUiTest@5e180aaf]" started-at="2026-10-28T12:30:21 EET" name="resourceReaderCannotAccessEquipmentOrForeignResources" finished-at="2026-10-28T12:30:46 EET" duration-ms="25403" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- resourceReaderCannotAccessEquipmentOrForeignResources -->
+        <test-method is-config="true" signature="restoreActorSlot()[pri:0, instance:com.erp.tests.ui.OperationHistoryTabsAccessUiTest@5e180aaf]" started-at="2026-10-28T12:30:46 EET" name="restoreActorSlot" finished-at="2026-10-28T12:30:46 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- restoreActorSlot -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.OperationHistoryTabsAccessUiTest@5e180aaf]" started-at="2026-10-28T12:30:46 EET" name="uiTestTeardown" finished-at="2026-10-28T12:30:46 EET" duration-ms="8" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.OperationHistoryTabsAccessUiTest@5e180aaf]" started-at="2026-10-28T12:30:46 EET" name="testTeardown" finished-at="2026-10-28T12:30:46 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.OperationHistoryTabsAccessUiTest@5e180aaf]" started-at="2026-10-28T12:30:46 EET" name="testSetup" finished-at="2026-10-28T12:30:46 EET" duration-ms="144" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="directHistoryLinkDoesNotBypassMissingPermissions()[pri:0, instance:com.erp.tests.ui.OperationHistoryTabsAccessUiTest@5e180aaf]" started-at="2026-10-28T12:30:46 EET" name="directHistoryLinkDoesNotBypassMissingPermissions" finished-at="2026-10-28T12:31:03 EET" duration-ms="16807" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- directHistoryLinkDoesNotBypassMissingPermissions -->
+        <test-method is-config="true" signature="restoreActorSlot()[pri:0, instance:com.erp.tests.ui.OperationHistoryTabsAccessUiTest@5e180aaf]" started-at="2026-10-28T12:31:03 EET" name="restoreActorSlot" finished-at="2026-10-28T12:31:03 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- restoreActorSlot -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.OperationHistoryTabsAccessUiTest@5e180aaf]" started-at="2026-10-28T12:31:03 EET" name="uiTestTeardown" finished-at="2026-10-28T12:31:03 EET" duration-ms="7" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.OperationHistoryTabsAccessUiTest@5e180aaf]" started-at="2026-10-28T12:31:03 EET" name="testTeardown" finished-at="2026-10-28T12:31:03 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.OperationHistoryTabsAccessUiTest@5e180aaf]" started-at="2026-10-28T12:31:03 EET" name="testSetup" finished-at="2026-10-28T12:31:03 EET" duration-ms="160" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="parentLocationExcelExportDoesNotLeakUngrantedChildren()[pri:0, instance:com.erp.tests.ui.OperationHistoryTabsAccessUiTest@5e180aaf]" started-at="2026-10-28T12:31:03 EET" name="parentLocationExcelExportDoesNotLeakUngrantedChildren" finished-at="2026-10-28T12:31:36 EET" duration-ms="32386" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- parentLocationExcelExportDoesNotLeakUngrantedChildren -->
+        <test-method is-config="true" signature="restoreActorSlot()[pri:0, instance:com.erp.tests.ui.OperationHistoryTabsAccessUiTest@5e180aaf]" started-at="2026-10-28T12:31:36 EET" name="restoreActorSlot" finished-at="2026-10-28T12:31:36 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- restoreActorSlot -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.OperationHistoryTabsAccessUiTest@5e180aaf]" started-at="2026-10-28T12:31:36 EET" name="uiTestTeardown" finished-at="2026-10-28T12:31:36 EET" duration-ms="5" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.OperationHistoryTabsAccessUiTest@5e180aaf]" started-at="2026-10-28T12:31:36 EET" name="testTeardown" finished-at="2026-10-28T12:31:36 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.OperationHistoryTabsAccessUiTest@5e180aaf]" started-at="2026-10-28T12:31:36 EET" name="testSetup" finished-at="2026-10-28T12:31:36 EET" duration-ms="151" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="parentSubtreeEquipmentScopeAndExportAvailability()[pri:0, instance:com.erp.tests.ui.OperationHistoryTabsAccessUiTest@5e180aaf]" started-at="2026-10-28T12:31:36 EET" name="parentSubtreeEquipmentScopeAndExportAvailability" finished-at="2026-10-28T12:31:59 EET" duration-ms="23051" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- parentSubtreeEquipmentScopeAndExportAvailability -->
+        <test-method is-config="true" signature="restoreActorSlot()[pri:0, instance:com.erp.tests.ui.OperationHistoryTabsAccessUiTest@5e180aaf]" started-at="2026-10-28T12:31:59 EET" name="restoreActorSlot" finished-at="2026-10-28T12:31:59 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- restoreActorSlot -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.OperationHistoryTabsAccessUiTest@5e180aaf]" started-at="2026-10-28T12:31:59 EET" name="uiTestTeardown" finished-at="2026-10-28T12:31:59 EET" duration-ms="6" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.OperationHistoryTabsAccessUiTest@5e180aaf]" started-at="2026-10-28T12:31:59 EET" name="testTeardown" finished-at="2026-10-28T12:31:59 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.OperationHistoryTabsAccessUiTest@5e180aaf]" started-at="2026-10-28T12:31:59 EET" name="testSetup" finished-at="2026-10-28T12:31:59 EET" duration-ms="177" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="parentLocationEquipmentExcelContainsOnlyParent()[pri:0, instance:com.erp.tests.ui.OperationHistoryTabsAccessUiTest@5e180aaf]" started-at="2026-10-28T12:32:00 EET" name="parentLocationEquipmentExcelContainsOnlyParent" finished-at="2026-10-28T12:32:16 EET" duration-ms="16450" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- parentLocationEquipmentExcelContainsOnlyParent -->
+        <test-method is-config="true" signature="restoreActorSlot()[pri:0, instance:com.erp.tests.ui.OperationHistoryTabsAccessUiTest@5e180aaf]" started-at="2026-10-28T12:32:16 EET" name="restoreActorSlot" finished-at="2026-10-28T12:32:16 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- restoreActorSlot -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.OperationHistoryTabsAccessUiTest@5e180aaf]" started-at="2026-10-28T12:32:16 EET" name="uiTestTeardown" finished-at="2026-10-28T12:32:16 EET" duration-ms="5" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.OperationHistoryTabsAccessUiTest@5e180aaf]" started-at="2026-10-28T12:32:16 EET" name="testTeardown" finished-at="2026-10-28T12:32:16 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.OperationHistoryTabsAccessUiTest@5e180aaf]" started-at="2026-10-28T12:32:16 EET" name="testSetup" finished-at="2026-10-28T12:32:16 EET" duration-ms="143" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="emptyEquipmentPeriodDownloadsHeadersOnly()[pri:0, instance:com.erp.tests.ui.OperationHistoryTabsAccessUiTest@5e180aaf]" started-at="2026-10-28T12:32:16 EET" name="emptyEquipmentPeriodDownloadsHeadersOnly" finished-at="2026-10-28T12:32:32 EET" duration-ms="15337" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- emptyEquipmentPeriodDownloadsHeadersOnly -->
+        <test-method is-config="true" signature="restoreActorSlot()[pri:0, instance:com.erp.tests.ui.OperationHistoryTabsAccessUiTest@5e180aaf]" started-at="2026-10-28T12:32:32 EET" name="restoreActorSlot" finished-at="2026-10-28T12:32:32 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- restoreActorSlot -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.OperationHistoryTabsAccessUiTest@5e180aaf]" started-at="2026-10-28T12:32:32 EET" name="uiTestTeardown" finished-at="2026-10-28T12:32:32 EET" duration-ms="15" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.OperationHistoryTabsAccessUiTest@5e180aaf]" started-at="2026-10-28T12:32:32 EET" name="testTeardown" finished-at="2026-10-28T12:32:32 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.OperationHistoryTabsAccessUiTest@5e180aaf]" started-at="2026-10-28T12:32:32 EET" name="testSetup" finished-at="2026-10-28T12:32:32 EET" duration-ms="212" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="equipmentExcelShowsLoadingAndGenerationError()[pri:0, instance:com.erp.tests.ui.OperationHistoryTabsAccessUiTest@5e180aaf]" started-at="2026-10-28T12:32:32 EET" name="equipmentExcelShowsLoadingAndGenerationError" finished-at="2026-10-28T12:32:47 EET" duration-ms="14852" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- equipmentExcelShowsLoadingAndGenerationError -->
+        <test-method is-config="true" signature="restoreActorSlot()[pri:0, instance:com.erp.tests.ui.OperationHistoryTabsAccessUiTest@5e180aaf]" started-at="2026-10-28T12:32:47 EET" name="restoreActorSlot" finished-at="2026-10-28T12:32:47 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- restoreActorSlot -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.OperationHistoryTabsAccessUiTest@5e180aaf]" started-at="2026-10-28T12:32:47 EET" name="uiTestTeardown" finished-at="2026-10-28T12:32:47 EET" duration-ms="8" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.OperationHistoryTabsAccessUiTest@5e180aaf]" started-at="2026-10-28T12:32:47 EET" name="testTeardown" finished-at="2026-10-28T12:32:47 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.OperationHistoryTabsAccessUiTest@5e180aaf]" started-at="2026-10-28T12:32:47 EET" name="testSetup" finished-at="2026-10-28T12:32:47 EET" duration-ms="180" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="equipmentExportEnforcesPermissionsAndRequestedLocations()[pri:0, instance:com.erp.tests.ui.OperationHistoryTabsAccessUiTest@5e180aaf]" started-at="2026-10-28T12:32:47 EET" name="equipmentExportEnforcesPermissionsAndRequestedLocations" finished-at="2026-10-28T12:33:32 EET" duration-ms="45258" status="FAIL">
+          <exception class="org.assertj.core.error.AssertJMultipleFailuresError">
+            <message>
+              <![CDATA[
+Multiple Failures (3 failures)
+-- failure 1 --
+[Explicit forbidden equipment export location 5624 must return 403] 
+expected: 403
+ but was: 200
+at OperationHistoryTabsAccessUiTest.equipmentExportEnforcesPermissionsAndRequestedLocations(OperationHistoryTabsAccessUiTest.java:627)
+-- failure 2 --
+[Explicit forbidden equipment export location 5627 must return 403] 
+expected: 403
+ but was: 200
+at OperationHistoryTabsAccessUiTest.equipmentExportEnforcesPermissionsAndRequestedLocations(OperationHistoryTabsAccessUiTest.java:627)
+-- failure 3 --
+[Explicit forbidden equipment export location 5626 must return 403] 
+expected: 403
+ but was: 200
+at OperationHistoryTabsAccessUiTest.equipmentExportEnforcesPermissionsAndRequestedLocations(OperationHistoryTabsAccessUiTest.java:627)]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[org.assertj.core.error.AssertJMultipleFailuresError: 
+Multiple Failures (3 failures)
+-- failure 1 --
+[Explicit forbidden equipment export location 5624 must return 403] 
+expected: 403
+ but was: 200
+at OperationHistoryTabsAccessUiTest.equipmentExportEnforcesPermissionsAndRequestedLocations(OperationHistoryTabsAccessUiTest.java:627)
+-- failure 2 --
+[Explicit forbidden equipment export location 5627 must return 403] 
+expected: 403
+ but was: 200
+at OperationHistoryTabsAccessUiTest.equipmentExportEnforcesPermissionsAndRequestedLocations(OperationHistoryTabsAccessUiTest.java:627)
+-- failure 3 --
+[Explicit forbidden equipment export location 5626 must return 403] 
+expected: 403
+ but was: 200
+at OperationHistoryTabsAccessUiTest.equipmentExportEnforcesPermissionsAndRequestedLocations(OperationHistoryTabsAccessUiTest.java:627)
+at com.erp.tests.ui.OperationHistoryTabsAccessUiTest.equipmentExportEnforcesPermissionsAndRequestedLocations(OperationHistoryTabsAccessUiTest.java:634)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:686)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
+at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
+at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:992)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)
+at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)
+at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+at org.testng.TestRunner.privateRun(TestRunner.java:739)
+at org.testng.TestRunner.run(TestRunner.java:614)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+at org.testng.TestNG.runSuites(TestNG.java:1112)
+at org.testng.TestNG.run(TestNG.java:1079)
+at org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:308)
+at org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:71)
+at org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:113)
+at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+]]>
+            </full-stacktrace>
+          </exception> <!-- org.assertj.core.error.AssertJMultipleFailuresError -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- equipmentExportEnforcesPermissionsAndRequestedLocations -->
+        <test-method is-config="true" signature="restoreActorSlot()[pri:0, instance:com.erp.tests.ui.OperationHistoryTabsAccessUiTest@5e180aaf]" started-at="2026-10-28T12:33:32 EET" name="restoreActorSlot" finished-at="2026-10-28T12:33:32 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- restoreActorSlot -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.OperationHistoryTabsAccessUiTest@5e180aaf]" started-at="2026-10-28T12:33:32 EET" name="uiTestTeardown" finished-at="2026-10-28T12:33:33 EET" duration-ms="8" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.OperationHistoryTabsAccessUiTest@5e180aaf]" started-at="2026-10-28T12:33:33 EET" name="testTeardown" finished-at="2026-10-28T12:33:33 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.OperationHistoryTabsAccessUiTest@5e180aaf]" started-at="2026-10-28T12:33:33 EET" name="testSetup" finished-at="2026-10-28T12:33:33 EET" duration-ms="300" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="equipmentExportUsesHistoricalOperationLocation()[pri:0, instance:com.erp.tests.ui.OperationHistoryTabsAccessUiTest@5e180aaf]" started-at="2026-10-28T12:33:33 EET" name="equipmentExportUsesHistoricalOperationLocation" finished-at="2026-10-28T12:34:05 EET" duration-ms="32223" status="FAIL">
+          <exception class="java.lang.AssertionError">
+            <message>
+              <![CDATA[[Moved fixture cleanup] 
+Expecting empty but was: ["java.lang.RuntimeException: Delete equipment relocation failed: 400 {"errors":[{"field":"state","messages":["Це переміщення вже не можна редагувати чи видалити"]}]}",
+    "java.lang.RuntimeException: Delete equipment relocation failed: 400 {"errors":[{"field":"state","messages":["Це переміщення вже не можна редагувати чи видалити"]}]}",
+    "java.lang.AssertionError: [History tabs access fixture cleanup] 
+Expecting empty but was: ["java.lang.RuntimeException: Delete equipment relocation failed: 400 {"errors":[{"field":"equipmentIds","messages":["Обладнання «INV-ERP-615996» відсутнє в локації"]}]}",
+    "java.lang.RuntimeException: Delete equipment relocation failed: 400 {"errors":[{"field":"equipmentIds","messages":["Обладнання «INV-ERP-619986» відсутнє в локації"]}]}",
+    "java.lang.RuntimeException: Fixture setup critical failure: Get resource by id 6261 (status=503, body=no available server, request=Request method: GET Request URI: https://dev.cukerochka.sbs/server/api/v1/resources/6261 Proxy: <none> Request params: <none> Query params: <none> Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=application/json Cookies: <redacted> Multiparts: <none> Body: <none>)",
+    "java.lang.RuntimeException: Fixture setup critical failure: GET storage inventory (status=503, body=no available server, request=Request method: GET Request URI: https://dev.cukerochka.sbs/server/api/v1/storages/5630/inventory?size=500 Proxy: <none> Request params: <none> Query params: <none> Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=application/json Cookies: <redacted> Multiparts: <none> Body: <none>)",
+    "java.lang.AssertionError: 
+Expecting actual:
+  503
+to be between:
+  [200, 299]
+",
+    "java.lang.RuntimeException: Fixture setup critical failure: GET storage inventory (status=503, body=no available server, request=Request method: GET Request URI: https://dev.cukerochka.sbs/server/api/v1/storages/5631/inventory?size=500 Proxy: <none> Request params: <none> Query params: <none> Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=application/json Cookies: <redacted> Multiparts: <none> Body: <none>)",
+    "java.lang.AssertionError: 
+Expecting actual:
+  503
+to be between:
+  [200, 299]
+",
+    "org.opentest4j.AssertionFailedError: 
+Expecting value to be true but was false",
+    "org.opentest4j.AssertionFailedError: 
+Expecting value to be true but was false",
+    "org.opentest4j.AssertionFailedError: 
+Expecting value to be true but was false",
+    "org.opentest4j.AssertionFailedError: 
+Expecting value to be true but was false"]"]]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[java.lang.AssertionError: [Moved fixture cleanup] 
+Expecting empty but was: ["java.lang.RuntimeException: Delete equipment relocation failed: 400 {"errors":[{"field":"state","messages":["Це переміщення вже не можна редагувати чи видалити"]}]}",
+    "java.lang.RuntimeException: Delete equipment relocation failed: 400 {"errors":[{"field":"state","messages":["Це переміщення вже не можна редагувати чи видалити"]}]}",
+    "java.lang.AssertionError: [History tabs access fixture cleanup] 
+Expecting empty but was: ["java.lang.RuntimeException: Delete equipment relocation failed: 400 {"errors":[{"field":"equipmentIds","messages":["Обладнання «INV-ERP-615996» відсутнє в локації"]}]}",
+    "java.lang.RuntimeException: Delete equipment relocation failed: 400 {"errors":[{"field":"equipmentIds","messages":["Обладнання «INV-ERP-619986» відсутнє в локації"]}]}",
+    "java.lang.RuntimeException: Fixture setup critical failure: Get resource by id 6261 (status=503, body=no available server, request=Request method: GET Request URI: https://dev.cukerochka.sbs/server/api/v1/resources/6261 Proxy: <none> Request params: <none> Query params: <none> Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=application/json Cookies: <redacted> Multiparts: <none> Body: <none>)",
+    "java.lang.RuntimeException: Fixture setup critical failure: GET storage inventory (status=503, body=no available server, request=Request method: GET Request URI: https://dev.cukerochka.sbs/server/api/v1/storages/5630/inventory?size=500 Proxy: <none> Request params: <none> Query params: <none> Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=application/json Cookies: <redacted> Multiparts: <none> Body: <none>)",
+    "java.lang.AssertionError: 
+Expecting actual:
+  503
+to be between:
+  [200, 299]
+",
+    "java.lang.RuntimeException: Fixture setup critical failure: GET storage inventory (status=503, body=no available server, request=Request method: GET Request URI: https://dev.cukerochka.sbs/server/api/v1/storages/5631/inventory?size=500 Proxy: <none> Request params: <none> Query params: <none> Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=application/json Cookies: <redacted> Multiparts: <none> Body: <none>)",
+    "java.lang.AssertionError: 
+Expecting actual:
+  503
+to be between:
+  [200, 299]
+",
+    "org.opentest4j.AssertionFailedError: 
+Expecting value to be true but was false",
+    "org.opentest4j.AssertionFailedError: 
+Expecting value to be true but was false",
+    "org.opentest4j.AssertionFailedError: 
+Expecting value to be true but was false",
+    "org.opentest4j.AssertionFailedError: 
+Expecting value to be true but was false"]"]
+at com.erp.tests.ui.OperationHistoryTabsAccessUiTest.equipmentExportUsesHistoricalOperationLocation(OperationHistoryTabsAccessUiTest.java:692)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:686)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
+at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
+at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:992)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)
+at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)
+at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+at org.testng.TestRunner.privateRun(TestRunner.java:739)
+at org.testng.TestRunner.run(TestRunner.java:614)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+at org.testng.TestNG.runSuites(TestNG.java:1112)
+at org.testng.TestNG.run(TestNG.java:1079)
+at org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:308)
+at org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:71)
+at org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:113)
+at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+]]>
+            </full-stacktrace>
+          </exception> <!-- java.lang.AssertionError -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- equipmentExportUsesHistoricalOperationLocation -->
+        <test-method is-config="true" signature="restoreActorSlot()[pri:0, instance:com.erp.tests.ui.OperationHistoryTabsAccessUiTest@5e180aaf]" started-at="2026-10-28T12:34:05 EET" name="restoreActorSlot" finished-at="2026-10-28T12:34:05 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- restoreActorSlot -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.OperationHistoryTabsAccessUiTest@5e180aaf]" started-at="2026-10-28T12:34:05 EET" name="uiTestTeardown" finished-at="2026-10-28T12:34:05 EET" duration-ms="10" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.OperationHistoryTabsAccessUiTest@5e180aaf]" started-at="2026-10-28T12:34:05 EET" name="testTeardown" finished-at="2026-10-28T12:34:05 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="cleanupAccessData()[pri:0, instance:com.erp.tests.ui.OperationHistoryTabsAccessUiTest@5e180aaf]" started-at="2026-10-28T12:34:05 EET" name="cleanupAccessData" finished-at="2026-10-28T12:34:19 EET" duration-ms="13698" status="FAIL">
+          <exception class="java.lang.AssertionError">
+            <message>
+              <![CDATA[[Users, grants and data cleanup] 
+Expecting empty but was: ["user 4d612c9c-6329-4abd-b0db-fe68f0b01216: java.lang.IllegalStateException: GET user access grants failed (status=503). Expected JSON API response — got HTML or error. Check base.url, SSH/VPN, and Playwright session auth. Body preview: no available server ",
+    "user da7b2965-da40-478b-a4ca-5856f5dabab3: java.lang.IllegalStateException: GET user access grants failed (status=503). Expected JSON API response — got HTML or error. Check base.url, SSH/VPN, and Playwright session auth. Body preview: no available server ",
+    "user b3f66988-715e-4f68-bde8-f5c897d8be52: java.lang.IllegalStateException: GET user access grants failed (status=503). Expected JSON API response — got HTML or error. Check base.url, SSH/VPN, and Playwright session auth. Body preview: no available server ",
+    "user ec98dfeb-4e9c-4d83-a76a-848ab4244d45: java.lang.IllegalStateException: GET user access grants failed (status=503). Expected JSON API response — got HTML or error. Check base.url, SSH/VPN, and Playwright session auth. Body preview: no available server ",
+    "user f15bcbec-142f-4d66-97ff-433db6d5c7c4: java.lang.IllegalStateException: GET user access grants failed (status=503). Expected JSON API response — got HTML or error. Check base.url, SSH/VPN, and Playwright session auth. Body preview: no available server ",
+    "user f199e986-0766-4c41-90a0-25dd1c846e9c: java.lang.IllegalStateException: GET user access grants failed (status=503). Expected JSON API response — got HTML or error. Check base.url, SSH/VPN, and Playwright session auth. Body preview: no available server ",
+    "user 9f940284-0ea0-4812-9d27-6a34665b7f75: java.lang.IllegalStateException: GET user access grants failed (status=503). Expected JSON API response — got HTML or error. Check base.url, SSH/VPN, and Playwright session auth. Body preview: no available server ",
+    "user 652c9d85-e184-478b-93a7-f59614d2efe7: java.lang.IllegalStateException: GET user access grants failed (status=503). Expected JSON API response — got HTML or error. Check base.url, SSH/VPN, and Playwright session auth. Body preview: no available server ",
+    "user 7f20d00a-35eb-45be-8f50-b7882f615718: java.lang.IllegalStateException: GET user access grants failed (status=503). Expected JSON API response — got HTML or error. Check base.url, SSH/VPN, and Playwright session auth. Body preview: no available server ",
+    "user c9ddfee3-3c84-4ffe-8cc3-a0f005de0a29: java.lang.IllegalStateException: GET user access grants failed (status=503). Expected JSON API response — got HTML or error. Check base.url, SSH/VPN, and Playwright session auth. Body preview: no available server ",
+    "user 7ecc2e6e-8573-43df-bde8-a55ab656bda0: java.lang.IllegalStateException: GET user access grants failed (status=503). Expected JSON API response — got HTML or error. Check base.url, SSH/VPN, and Playwright session auth. Body preview: no available server ",
+    "java.lang.AssertionError: [History tabs access fixture cleanup] 
+Expecting empty but was: ["java.lang.RuntimeException: Delete equipment relocation failed: 503 no available server
+",
+    "java.lang.RuntimeException: Delete equipment relocation failed: 503 no available server
+",
+    "org.opentest4j.AssertionFailedError: 
+Expecting value to be true but was false",
+    "java.lang.RuntimeException: Delete relocation failed: 503 no available server
+",
+    "java.lang.RuntimeException: Delete equipment relocation failed: 503 no available server
+",
+    "java.lang.RuntimeException: Delete equipment relocation failed: 503 no available server
+",
+    "java.lang.RuntimeException: Delete equipment relocation failed: 503 no available server
+",
+    "java.lang.RuntimeException: Delete relocation failed: 503 no available server
+",
+    "java.lang.RuntimeException: Delete relocation failed: 503 no available server
+",
+    "java.lang.RuntimeException: Delete relocation failed: 503 no available server
+",
+    "java.lang.RuntimeException: Fixture setup critical failure: GET storage inventory (status=503, body=no available server, request=Request method: GET Request URI: https://dev.cukerochka.sbs/server/api/v1/storages/5624/inventory?size=500 Proxy: <none> Request params: <none> Query params: <none> Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=application/json Cookies: <redacted> Multiparts: <none> Body: <none>)",
+    "java.lang.AssertionError: 
+Expecting actual:
+  503
+to be between:
+  [200, 299]
+",
+    "java.lang.RuntimeException: Fixture setup critical failure: GET storage inventory (status=503, body=no available server, request=Request method: GET Request URI: https://dev.cukerochka.sbs/server/api/v1/storages/5625/inventory?size=500 Proxy: <none> Request params: <none> Query params: <none> Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=application/json Cookies: <redacted> Multiparts: <none> Body: <none>)",
+    "java.lang.AssertionError: 
+Expecting actual:
+  503
+to be between:
+  [200, 299]
+",
+    "java.lang.RuntimeException: Fixture setup critical failure: GET storage inventory (status=503, body=no available server, request=Request method: GET Request URI: https://dev.cukerochka.sbs/server/api/v1/storages/5626/inventory?size=500 Proxy: <none> Request params: <none> Query params: <none> Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=application/json Cookies: <redacted> Multiparts: <none> Body: <none>)",
+    "java.lang.AssertionError: 
+Expecting actual:
+  503
+to be between:
+  [200, 299]
+",
+    "java.lang.RuntimeException: Fixture setup critical failure: GET storage inventory (status=503, body=no available server, request=Request method: GET Request URI: https://dev.cukerochka.sbs/server/api/v1/storages/5623/inventory?size=500 Proxy: <none> Request params: <none> Query params: <none> Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=application/json Cookies: <redacted> Multiparts: <none> Body: <none>)",
+    "java.lang.AssertionError: 
+Expecting actual:
+  503
+to be between:
+  [200, 299]
+",
+    "org.opentest4j.AssertionFailedError: 
+Expecting value to be true but was false",
+    "org.opentest4j.AssertionFailedError: 
+Expecting value to be true but was false",
+    "org.opentest4j.AssertionFailedError: 
+Expecting value to be true but was false",
+    "org.opentest4j.AssertionFailedError: 
+Expecting value to be true but was false"]"]]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[java.lang.AssertionError: [Users, grants and data cleanup] 
+Expecting empty but was: ["user 4d612c9c-6329-4abd-b0db-fe68f0b01216: java.lang.IllegalStateException: GET user access grants failed (status=503). Expected JSON API response — got HTML or error. Check base.url, SSH/VPN, and Playwright session auth. Body preview: no available server ",
+    "user da7b2965-da40-478b-a4ca-5856f5dabab3: java.lang.IllegalStateException: GET user access grants failed (status=503). Expected JSON API response — got HTML or error. Check base.url, SSH/VPN, and Playwright session auth. Body preview: no available server ",
+    "user b3f66988-715e-4f68-bde8-f5c897d8be52: java.lang.IllegalStateException: GET user access grants failed (status=503). Expected JSON API response — got HTML or error. Check base.url, SSH/VPN, and Playwright session auth. Body preview: no available server ",
+    "user ec98dfeb-4e9c-4d83-a76a-848ab4244d45: java.lang.IllegalStateException: GET user access grants failed (status=503). Expected JSON API response — got HTML or error. Check base.url, SSH/VPN, and Playwright session auth. Body preview: no available server ",
+    "user f15bcbec-142f-4d66-97ff-433db6d5c7c4: java.lang.IllegalStateException: GET user access grants failed (status=503). Expected JSON API response — got HTML or error. Check base.url, SSH/VPN, and Playwright session auth. Body preview: no available server ",
+    "user f199e986-0766-4c41-90a0-25dd1c846e9c: java.lang.IllegalStateException: GET user access grants failed (status=503). Expected JSON API response — got HTML or error. Check base.url, SSH/VPN, and Playwright session auth. Body preview: no available server ",
+    "user 9f940284-0ea0-4812-9d27-6a34665b7f75: java.lang.IllegalStateException: GET user access grants failed (status=503). Expected JSON API response — got HTML or error. Check base.url, SSH/VPN, and Playwright session auth. Body preview: no available server ",
+    "user 652c9d85-e184-478b-93a7-f59614d2efe7: java.lang.IllegalStateException: GET user access grants failed (status=503). Expected JSON API response — got HTML or error. Check base.url, SSH/VPN, and Playwright session auth. Body preview: no available server ",
+    "user 7f20d00a-35eb-45be-8f50-b7882f615718: java.lang.IllegalStateException: GET user access grants failed (status=503). Expected JSON API response — got HTML or error. Check base.url, SSH/VPN, and Playwright session auth. Body preview: no available server ",
+    "user c9ddfee3-3c84-4ffe-8cc3-a0f005de0a29: java.lang.IllegalStateException: GET user access grants failed (status=503). Expected JSON API response — got HTML or error. Check base.url, SSH/VPN, and Playwright session auth. Body preview: no available server ",
+    "user 7ecc2e6e-8573-43df-bde8-a55ab656bda0: java.lang.IllegalStateException: GET user access grants failed (status=503). Expected JSON API response — got HTML or error. Check base.url, SSH/VPN, and Playwright session auth. Body preview: no available server ",
+    "java.lang.AssertionError: [History tabs access fixture cleanup] 
+Expecting empty but was: ["java.lang.RuntimeException: Delete equipment relocation failed: 503 no available server
+",
+    "java.lang.RuntimeException: Delete equipment relocation failed: 503 no available server
+",
+    "org.opentest4j.AssertionFailedError: 
+Expecting value to be true but was false",
+    "java.lang.RuntimeException: Delete relocation failed: 503 no available server
+",
+    "java.lang.RuntimeException: Delete equipment relocation failed: 503 no available server
+",
+    "java.lang.RuntimeException: Delete equipment relocation failed: 503 no available server
+",
+    "java.lang.RuntimeException: Delete equipment relocation failed: 503 no available server
+",
+    "java.lang.RuntimeException: Delete relocation failed: 503 no available server
+",
+    "java.lang.RuntimeException: Delete relocation failed: 503 no available server
+",
+    "java.lang.RuntimeException: Delete relocation failed: 503 no available server
+",
+    "java.lang.RuntimeException: Fixture setup critical failure: GET storage inventory (status=503, body=no available server, request=Request method: GET Request URI: https://dev.cukerochka.sbs/server/api/v1/storages/5624/inventory?size=500 Proxy: <none> Request params: <none> Query params: <none> Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=application/json Cookies: <redacted> Multiparts: <none> Body: <none>)",
+    "java.lang.AssertionError: 
+Expecting actual:
+  503
+to be between:
+  [200, 299]
+",
+    "java.lang.RuntimeException: Fixture setup critical failure: GET storage inventory (status=503, body=no available server, request=Request method: GET Request URI: https://dev.cukerochka.sbs/server/api/v1/storages/5625/inventory?size=500 Proxy: <none> Request params: <none> Query params: <none> Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=application/json Cookies: <redacted> Multiparts: <none> Body: <none>)",
+    "java.lang.AssertionError: 
+Expecting actual:
+  503
+to be between:
+  [200, 299]
+",
+    "java.lang.RuntimeException: Fixture setup critical failure: GET storage inventory (status=503, body=no available server, request=Request method: GET Request URI: https://dev.cukerochka.sbs/server/api/v1/storages/5626/inventory?size=500 Proxy: <none> Request params: <none> Query params: <none> Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=application/json Cookies: <redacted> Multiparts: <none> Body: <none>)",
+    "java.lang.AssertionError: 
+Expecting actual:
+  503
+to be between:
+  [200, 299]
+",
+    "java.lang.RuntimeException: Fixture setup critical failure: GET storage inventory (status=503, body=no available server, request=Request method: GET Request URI: https://dev.cukerochka.sbs/server/api/v1/storages/5623/inventory?size=500 Proxy: <none> Request params: <none> Query params: <none> Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=application/json Cookies: <redacted> Multiparts: <none> Body: <none>)",
+    "java.lang.AssertionError: 
+Expecting actual:
+  503
+to be between:
+  [200, 299]
+",
+    "org.opentest4j.AssertionFailedError: 
+Expecting value to be true but was false",
+    "org.opentest4j.AssertionFailedError: 
+Expecting value to be true but was false",
+    "org.opentest4j.AssertionFailedError: 
+Expecting value to be true but was false",
+    "org.opentest4j.AssertionFailedError: 
+Expecting value to be true but was false"]"]
+at com.erp.tests.ui.OperationHistoryTabsAccessUiTest.cleanupAccessData(OperationHistoryTabsAccessUiTest.java:76)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethodConsideringTimeout(MethodInvocationHelper.java:71)
+at org.testng.internal.invokers.ConfigInvoker.invokeConfigurationMethod(ConfigInvoker.java:400)
+at org.testng.internal.invokers.ConfigInvoker.invokeConfigurations(ConfigInvoker.java:333)
+at org.testng.internal.invokers.TestMethodWorker.invokeAfterClassConfigurations(TestMethodWorker.java:238)
+at org.testng.internal.invokers.TestMethodWorker.invokeAfterClassMethods(TestMethodWorker.java:223)
+at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:137)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+at org.testng.TestRunner.privateRun(TestRunner.java:739)
+at org.testng.TestRunner.run(TestRunner.java:614)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+at org.testng.TestNG.runSuites(TestNG.java:1112)
+at org.testng.TestNG.run(TestNG.java:1079)
+at org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:308)
+at org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:71)
+at org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:113)
+at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+]]>
+            </full-stacktrace>
+          </exception> <!-- java.lang.AssertionError -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupAccessData -->
+        <test-method is-config="true" signature="classTeardown()[pri:0, instance:com.erp.tests.ui.OperationHistoryTabsAccessUiTest@5e180aaf]" started-at="2026-10-28T12:34:19 EET" name="classTeardown" finished-at="2026-10-28T12:34:19 EET" duration-ms="14" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- classTeardown -->
+        <test-method is-config="true" signature="globalTeardown()[pri:0, instance:com.erp.tests.ui.OperationHistoryTabsAccessUiTest@5e180aaf]" started-at="2026-10-28T12:34:19 EET" name="globalTeardown" finished-at="2026-10-28T12:34:20 EET" duration-ms="627" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- globalTeardown -->
+      </class> <!-- com.erp.tests.ui.OperationHistoryTabsAccessUiTest -->
+    </test> <!-- Equipment Excel contract and resource regression -->
+  </suite> <!-- Equipment operation history Excel export -->
+</testng-results>

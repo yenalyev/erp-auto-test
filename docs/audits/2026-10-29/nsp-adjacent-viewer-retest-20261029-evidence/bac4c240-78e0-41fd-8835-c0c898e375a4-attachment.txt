@@ -1,0 +1,16 @@
+HTTP/1.1 200 OK
+Cache-Control=no-cache, no-store, max-age=0, must-revalidate
+Content-Length=909
+Content-Type=application/json
+Date=Thu, 29 Oct 2026 09:08:50 GMT
+Expires=0
+Pragma=no-cache
+Strict-Transport-Security=max-age=31536000 ; includeSubDomains
+Vary=Origin
+Vary=Access-Control-Request-Method
+Vary=Access-Control-Request-Headers
+X-Content-Type-Options=nosniff
+X-Frame-Options=DENY
+X-Xss-Protection=0
+
+{"content":[{"amount":1.00000,"date":"2026-10-29","hasInvoice":false,"ingredients":[{"groupedFrom":[],"name":"nsp-transfer-247b1b38-3fce-42b1-a2e0-9759fc3b3b18-raw-_1793264916346_T1","resourceId":6606,"totallyUsage":6.000000000000000,"unit":"шт","usage":6.0000000000}],"invoiceNumber":null,"isProduct":true,"product":{"id":6608,"name":"nsp-transfer-247b1b38-3fce-42b1-a2e0-9759fc3b3b18-nested"},"recipient":{"id":6422,"name":"nsp-transfer-247b1b38-3fce-42b1-a2e0-9759fc3b3b18-b--loc_1793264913907_T1"},"relocationId":27299,"sender":{"id":6421,"name":"nsp-transfer-247b1b38-3fce-42b1-a2e0-9759fc3b3b18-a--loc_1793264902326_T1"},"state":"FINISHED","unit":"шт"}],"page":{"number":0,"size":100,"totalElements":1,"totalPages":1},"sums":[{"amount":6.000000000000000,"groupedFrom":[],"resourceId":6606,"resourceName":"nsp-transfer-247b1b38-3fce-42b1-a2e0-9759fc3b3b18-raw-_1793264916346_T1","shortName":"шт"}]}

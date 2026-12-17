@@ -1,0 +1,256 @@
+[
+  {
+    "featureId": "REQ-EDIT_REL-011",
+    "import": {
+      "runId": 217,
+      "matched": 9,
+      "created": 9,
+      "updated": 0,
+      "skippedManual": 0,
+      "skippedOutOfScope": 0,
+      "unmatched": [],
+      "outOfScope": []
+    },
+    "run": {
+      "id": 217,
+      "name": "AUTO Експорт переміщень — ретест dev 27.10.2026 — початковий запуск",
+      "status": "COMPLETED",
+      "environment": "dev",
+      "version": null,
+      "assignee": "autotest",
+      "testPlanId": 57,
+      "testPlanName": "AUTO TP REQ-EDIT_REL-011",
+      "startedAt": "2026-10-27T14:12:43.880997",
+      "completedAt": "2026-10-27T14:12:44.29247",
+      "createdAt": "2026-10-27T14:12:43.88114",
+      "items": [
+        {
+          "id": 19458,
+          "testId": "TC-REL-XLS-001",
+          "title": "Умовні колонки журналу",
+          "status": "PASS",
+          "actualResult": null,
+          "comment": null,
+          "defectId": null,
+          "automationTestId": "TC-REL-XLS-001",
+          "executedAt": "2026-10-27T16:09:17"
+        },
+        {
+          "id": 19459,
+          "testId": "TC-REL-XLS-002",
+          "title": "Кількість і техкарта вироблених партій",
+          "status": "PASS",
+          "actualResult": null,
+          "comment": null,
+          "defectId": null,
+          "automationTestId": "TC-REL-XLS-002",
+          "executedAt": "2026-10-27T16:09:17"
+        },
+        {
+          "id": 19460,
+          "testId": "TC-REL-XLS-003",
+          "title": "Ізоляція партій різних ресурсів",
+          "status": "PASS",
+          "actualResult": null,
+          "comment": null,
+          "defectId": null,
+          "automationTestId": "TC-REL-XLS-003",
+          "executedAt": "2026-10-27T16:09:18"
+        },
+        {
+          "id": 19461,
+          "testId": "TC-REL-XLS-004",
+          "title": "Зовнішня партія без техкарти",
+          "status": "PASS",
+          "actualResult": null,
+          "comment": null,
+          "defectId": null,
+          "automationTestId": "TC-REL-XLS-004",
+          "executedAt": "2026-10-27T16:09:18"
+        },
+        {
+          "id": 19462,
+          "testId": "TC-REL-XLS-005",
+          "title": "Звичайний і попартійний експорт Отримано",
+          "status": "PASS",
+          "actualResult": null,
+          "comment": null,
+          "defectId": null,
+          "automationTestId": "TC-REL-XLS-005",
+          "executedAt": "2026-10-27T16:09:48"
+        },
+        {
+          "id": 19463,
+          "testId": "TC-REL-XLS-006",
+          "title": "Звичайний і попартійний експорт Видано",
+          "status": "PASS",
+          "actualResult": null,
+          "comment": null,
+          "defectId": null,
+          "automationTestId": "TC-REL-XLS-006",
+          "executedAt": "2026-10-27T16:09:53"
+        },
+        {
+          "id": 19464,
+          "testId": "TC-REL-XLS-007",
+          "title": "Агрегація за замовчуванням і після деталізації",
+          "status": "PASS",
+          "actualResult": null,
+          "comment": null,
+          "defectId": null,
+          "automationTestId": "TC-REL-XLS-007",
+          "executedAt": "2026-10-27T16:09:18"
+        },
+        {
+          "id": 19465,
+          "testId": "TC-REL-XLS-008",
+          "title": "Паритет API та анонімний доступ",
+          "status": "PASS",
+          "actualResult": null,
+          "comment": null,
+          "defectId": null,
+          "automationTestId": "TC-REL-XLS-008",
+          "executedAt": "2026-10-27T16:09:21"
+        },
+        {
+          "id": 19466,
+          "testId": "TC-REL-XLS-009",
+          "title": "Реальний експорт Логістики",
+          "status": "PASS",
+          "actualResult": null,
+          "comment": null,
+          "defectId": null,
+          "automationTestId": "TC-REL-XLS-009",
+          "executedAt": "2026-10-27T16:09:57"
+        }
+      ]
+    }
+  },
+  {
+    "featureId": "REQ-REL-COL",
+    "import": {
+      "runId": 218,
+      "matched": 9,
+      "created": 9,
+      "updated": 0,
+      "skippedManual": 0,
+      "skippedOutOfScope": 0,
+      "unmatched": [],
+      "outOfScope": []
+    },
+    "run": {
+      "id": 218,
+      "name": "AUTO Експорт переміщень — ретест dev 27.10.2026 — початковий запуск",
+      "status": "COMPLETED",
+      "environment": "dev",
+      "version": null,
+      "assignee": "autotest",
+      "testPlanId": 45,
+      "testPlanName": "AUTO TP REQ-REL-COL",
+      "startedAt": "2026-10-27T14:12:53.780527",
+      "completedAt": "2026-10-27T14:12:54.124903",
+      "createdAt": "2026-10-27T14:12:53.780644",
+      "items": [
+        {
+          "id": 19467,
+          "testId": "TC-REL-COL-API-001",
+          "title": "Назви та точний порядок колонок",
+          "status": "PASS",
+          "actualResult": null,
+          "comment": null,
+          "defectId": null,
+          "automationTestId": "TC-REL-COL-API-001",
+          "executedAt": "2026-10-27T16:03:51"
+        },
+        {
+          "id": 19468,
+          "testId": "TC-REL-COL-API-002",
+          "title": "Kind отримувача в кожному рядку",
+          "status": "PASS",
+          "actualResult": null,
+          "comment": null,
+          "defectId": null,
+          "automationTestId": "TC-REL-COL-API-002",
+          "executedAt": "2026-10-27T16:04:01"
+        },
+        {
+          "id": 19469,
+          "testId": "TC-REL-COL-API-003",
+          "title": "Групи отримувача для матриці 4 × 3",
+          "status": "PASS",
+          "actualResult": null,
+          "comment": null,
+          "defectId": null,
+          "automationTestId": "TC-REL-COL-API-003",
+          "executedAt": "2026-10-27T16:04:25"
+        },
+        {
+          "id": 19470,
+          "testId": "TC-REL-COL-API-004",
+          "title": "Група відправника незалежна від отримувача",
+          "status": "PASS",
+          "actualResult": null,
+          "comment": null,
+          "defectId": null,
+          "automationTestId": "TC-REL-COL-API-004",
+          "executedAt": "2026-10-27T16:05:16"
+        },
+        {
+          "id": 19471,
+          "testId": "TC-REL-COL-API-005",
+          "title": "Регресія дублів і звірка обох вкладок",
+          "status": "PASS",
+          "actualResult": null,
+          "comment": null,
+          "defectId": null,
+          "automationTestId": "TC-REL-COL-API-005",
+          "executedAt": "2026-10-27T16:05:17"
+        },
+        {
+          "id": 19472,
+          "testId": "TC-REL-COL-API-006",
+          "title": "Включний період та виключення сусіднього дня",
+          "status": "PASS",
+          "actualResult": null,
+          "comment": null,
+          "defectId": null,
+          "automationTestId": "TC-REL-COL-API-006",
+          "executedAt": "2026-10-27T16:05:21"
+        },
+        {
+          "id": 19473,
+          "testId": "TC-REL-COL-UI-001",
+          "title": "Реальний download із Експорт даних",
+          "status": "PASS",
+          "actualResult": null,
+          "comment": null,
+          "defectId": null,
+          "automationTestId": "TC-REL-COL-UI-001",
+          "executedAt": "2026-10-27T16:08:08"
+        },
+        {
+          "id": 19474,
+          "testId": "TC-REL-COL-UI-002",
+          "title": "Звірка видимих Видано й Отримано з Excel",
+          "status": "PASS",
+          "actualResult": null,
+          "comment": null,
+          "defectId": null,
+          "automationTestId": "TC-REL-COL-UI-002",
+          "executedAt": "2026-10-27T16:08:17"
+        },
+        {
+          "id": 19475,
+          "testId": "TC-REL-COL-UI-003",
+          "title": "Чекбокс глобального експорту та обидва режими",
+          "status": "PASS",
+          "actualResult": null,
+          "comment": null,
+          "defectId": null,
+          "automationTestId": "TC-REL-COL-UI-003",
+          "executedAt": "2026-10-27T16:08:32"
+        }
+      ]
+    }
+  }
+]

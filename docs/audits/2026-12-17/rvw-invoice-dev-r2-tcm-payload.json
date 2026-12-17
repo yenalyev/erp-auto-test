@@ -1,0 +1,59 @@
+{
+  "projectId": 1,
+  "remoteRunId": "CPMA-6658-dev-20261217-r2",
+  "runName": "CPMA-6658 / dev / 2026-12-17 / rvw-invoice-dev-r2",
+  "environment": "dev",
+  "suite": "resource-viewer-invoices",
+  "buildName": "rvw-invoice-dev-r2",
+  "results": [
+    {
+      "testCaseId": "TC-RVW-INV-API-001",
+      "status": "PASS",
+      "durationMs": 4101,
+      "executedAt": "2026-12-17T10:35:27.335000",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-RVW-INV-API-002",
+      "status": "PASS",
+      "durationMs": 3913,
+      "executedAt": "2026-12-17T10:35:19.606000",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-RVW-INV-API-003",
+      "status": "PASS",
+      "durationMs": 4529,
+      "executedAt": "2026-12-17T10:35:31.451000",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-RVW-INV-API-004",
+      "status": "PASS",
+      "durationMs": 3783,
+      "executedAt": "2026-12-17T10:35:23.534000",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-RVW-INV-API-005",
+      "status": "PASS",
+      "durationMs": 3541,
+      "executedAt": "2026-12-17T10:35:16.024000",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-RVW-INV-UI-001",
+      "status": "PASS",
+      "durationMs": 6658,
+      "executedAt": "2026-12-17T10:36:13.370000",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-RVW-INV-UI-002",
+      "status": "PASS",
+      "durationMs": 5942,
+      "executedAt": "2026-12-17T10:36:20.120000",
+      "errorMessage": null
+    }
+  ]
+}

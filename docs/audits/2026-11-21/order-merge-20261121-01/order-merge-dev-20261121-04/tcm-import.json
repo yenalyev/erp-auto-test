@@ -1,0 +1,128 @@
+{
+  "projectId": 1,
+  "remoteRunId": "order-merge-dev-20261121-04",
+  "environment": "dev",
+  "suite": "order-merge",
+  "runName": "Об’єднання замовлень — order-merge-dev-20261121-04",
+  "results": [
+    {
+      "testCaseId": "TC-ORD-MERGE-API-001",
+      "status": "PASS",
+      "durationMs": 23045,
+      "executedAt": "2026-11-21T09:15:13",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-ORD-MERGE-API-007",
+      "status": "FAIL",
+      "durationMs": 11966,
+      "executedAt": "2026-11-21T09:15:55",
+      "errorMessage": "Expecting actual:\n  OrderResponse(id=28, state=NEW, storage=SimpleEntityResponse(id=7162, name=order-merge-0eb34562-4403-429f-ad14-7ba29b839e26-handler-A--loc_1795245260784_T1, notes=null), gatheringStorage=null, destination=SimpleEntityResponse(id=7164, name=order-merge-0eb34562-4403-429f-ad14-7ba29b839e26-point1--loc_1795245261595_T1, notes=null), activeBookings=null, preparedBookings=null, hasLinkedProductionOrder=null, unreadCommentsCount=0, createdBy=vector, createdAt=2026-11-21T07:15:45.464182Z, lines=[OrderLineResponse(id=100, resource=SimpleEntityResponse(id=7089, name=order-merge-0eb34562-4403-429f-ad14-7ba29b839e26-r2-_1795245263906_T1, notes=null), quantity=11.00000)], comments=[])\nto be equal to:\n  OrderResponse(id=28, state=NEW, storage=SimpleEntityResponse(id=7162, name=order-merge-0eb34562-4403-429f-ad14-7ba29b839e26-handler-A--loc_1795245260784_T1, notes=null), gatheringStorage=null, destination=SimpleEntityResponse(id=7164, name=order-merge-0eb34562-4403-429f-ad14-7ba29b839e26-point1--loc_1795245261595_T1, notes=null), activeBookings=null, preparedBookings=null, hasLinkedProductionOrder=null, unreadCommentsCount=null, createdBy=vector, createdAt=2026-11-21T07:15:45.464182Z, lines=[OrderLineResponse(id=100, resource=SimpleEntityResponse(id=7089, name=order-merge-0eb34562-4403-429f-ad14-7ba29b839e26-r2-_1795245263906_T1, notes=null), quantity=11.00000)], comments=[])\nwhen recursively comparing field by field, but found the following difference:\n\nfield/property 'unreadCommentsCount' differ:\n- actual value  : 0\n- expected value: null\n\nThe recursive comparison was performed with this configuration:\n- no equals methods were used in the comparison EXCEPT for java JDK types since introspecting JDK types is forbidden in java 17+ (use withEqualsForType to register a specific way to compare a JDK type if you need it)\n- these types were compared with the following comparators:\n  - java.lang.Double -> DoubleComparator[precision=1.0E-15]\n  - java.lang.Float -> FloatComparator[precision=1.0E-6]\n  - java.nio.file.Path -> lexicographic comparator (Path natural order)\n- actual and expected objects and their fields were compared field by field recursively even if they were not of the same type, this allows for example to compare a Person to a PersonDto (call strictTypeChecking(true) to change that behavior).\n- the introspection strategy used was: DefaultRecursiveComparisonIntrospectionStrategy"
+    },
+    {
+      "testCaseId": "TC-ORD-MERGE-API-006",
+      "status": "FAIL",
+      "durationMs": 1124,
+      "executedAt": "2026-11-21T09:16:30",
+      "errorMessage": "Expected size: 1 but was: 2 in:\n[Timed[response=io.restassured.internal.RestAssuredResponseImpl@1374c26f, start=238445581184300, end=238446142500800],\n    Timed[response=io.restassured.internal.RestAssuredResponseImpl@69fec435, start=238445581211200, end=238446263190000]]"
+    },
+    {
+      "testCaseId": "TC-ORD-MERGE-API-008",
+      "status": "PASS",
+      "durationMs": 43740,
+      "executedAt": "2026-11-21T09:16:54",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-ORD-MERGE-API-003",
+      "status": "PASS",
+      "durationMs": 44088,
+      "executedAt": "2026-11-21T09:18:05",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-ORD-MERGE-API-004",
+      "status": "PASS",
+      "durationMs": 71318,
+      "executedAt": "2026-11-21T09:19:16",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-ORD-MERGE-UI-004",
+      "status": "FAIL",
+      "durationMs": 9156,
+      "executedAt": "2026-11-21T09:21:00",
+      "errorMessage": "Locator expected to be visible\nCall log:\n  - Locator.expect with timeout 5000ms\n  - waiting for locator(\"internal:attr=[data-testid=\\\"order-list-merge\\\"]\")"
+    },
+    {
+      "testCaseId": "TC-ORD-MERGE-API-002",
+      "status": "FAIL",
+      "durationMs": 983,
+      "executedAt": "2026-11-21T09:21:43",
+      "errorMessage": "[Access Denied] \nexpected: 200\n but was: 403"
+    },
+    {
+      "testCaseId": "TC-ORD-MERGE-UI-007",
+      "status": "FAIL",
+      "durationMs": 2619,
+      "executedAt": "2026-11-21T09:22:16",
+      "errorMessage": "Expecting actual:\n  \"Замовлення\n\nТут локації замовляють потрібні ресурси, а адміністратор замовлень збирає їх і відправляє. Натисніть рядок, щоб відкрити картку замовлення.\n\nПокроково\nЛокація натискає «Створити замовлення», обирає ресурси й кількості та вказує, до якої дати вони потрібні. Замовлення стає «Нове».\nАдміністратор замовлень відкриває картку й натискає «Взяти в роботу». Стан — «В роботі».\nУ блоці «Збір замовлення» він обирає локацію збору («Обрати локацію збору») і бронює на ній ресурси: «Забронювати» по рядку чи «Забронювати все». Чого не вистачає, можна «Замовити виробництво» чи «Замовити переміщення» з іншої локації.\nКомірник локації збору бачить у картці список, готує ресурси й позначає кожну позицію підготовленою.\nАдміністратор натискає «Готово до доставки».\nЛокація збору натискає «Відправити замовлення»: відкриється форма видачі з уже підставленими ресурсами й одержувачем. Після підтвердження замовлення закривається тим, що фактично відправлено.\nКартка замовлення\n«Потрібно до» — до якої дати потрібні ресурси. Дату можна змінити в картці, поки замовлення не закрите.\n«Ресурси» — склад замовлення. Локація, що замовила, може «Редагувати» його, поки замовлення «Нове».\n«Виробництво», «Запити на переміщення», «Доставка» — що замовлено для цього замовлення і де воно зараз.\n«Коментарі» — переписка щодо замовлення. Синя крапка в рядку — є непрочитані коментарі.\n«Позначити виконаним» чи «Скасувати» — закрити замовлення вручну.\nОб'єднання замовлень\nПозначте галочками зліва два чи більше замовлень у стані «Нове» від однієї локації і натисніть «Об'єднати замовлення».\nПідтвердьте. Створиться одне нове замовлення: однакові ресурси додаються, «Потрібно до» — найраніша з дат, усі коментарі переносяться в нього.\nОбрані замовлення отримують стан «Об'єднано» і більше не змінюються. Нове замовлення відкриється одразу.\nФільтри й позначки\nРесурси, період, «Статус». За замовчуванням видно незакриті: «Нове», «В роботі», «Готово до доставки», «В дорозі».\n«Непрочитані коментарі», «Прострочені», «Не взяті в роботу» — швидкі фільтри. Кнопка з лійкою скидає всі фільтри.\nЧервоний рядок — замовлення прострочене. Помаранчевий — ще не взяте в роботу. «Підготовлено 3/5» — скільки позицій уже готово.\nЗначок заводу — є пов’язане виробниче замовлення. Значок вантажівки — є активний запит на переміщення.\nЗверніть увагу\n«Відправити замовлення» недоступна, поки немає жодної броні, поки замовлення не позначили «Готово до доставки» або якщо у вас немає права видавати з локації збору. Підказка на кнопці пояснює, що саме заважає.\nЯкщо забронювали не все, локація збору зможе відправити лише заброньовані позиції.\nКнопки керування замовленням («Взяти в роботу», бронювання, «Готово до доставки», «Об'єднати замовлення») бачить лише адміністратор замовлень.\nОб'єднати можна лише замовлення однієї локації з тією самою точкою вильоту. Інакше після натискання кнопки з'явиться помилка.\"\nnot to contain:\n  \"бачить лише адміністратор замовлень\""
+    },
+    {
+      "testCaseId": "TC-ORD-MERGE-API-009",
+      "status": "FAIL",
+      "durationMs": 26578,
+      "executedAt": "2026-11-21T09:22:50",
+      "errorMessage": "[{\"errors\":[{\"field\":\"orderIds\",\"messages\":[\"Об'єднати можна лише замовлення у статусі «Нове»\"]}]}] \nexpected: 200\n but was: 400"
+    },
+    {
+      "testCaseId": "TC-ORD-MERGE-UI-005",
+      "status": "FAIL",
+      "durationMs": 48262,
+      "executedAt": "2026-11-21T09:23:49",
+      "errorMessage": "Locator expected to be visible\nCall log:\n  - Locator.expect with timeout 5000ms\n  - waiting for locator(\"internal:attr=[data-testid=\\\"order-row-68-select\\\"]\")"
+    },
+    {
+      "testCaseId": "TC-ORD-MERGE-API-005",
+      "status": "PASS",
+      "durationMs": 31407,
+      "executedAt": "2026-11-21T09:25:20",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-ORD-MERGE-API-010",
+      "status": "FAIL",
+      "durationMs": 41615,
+      "executedAt": "2026-11-21T09:26:41",
+      "errorMessage": "[{\"errors\":[{\"field\":\"orderIds\",\"messages\":[\"Об'єднати можна лише замовлення у статусі «Нове»\"]}]}] \nexpected: 200\n but was: 400"
+    },
+    {
+      "testCaseId": "TC-ORD-MERGE-UI-006",
+      "status": "FAIL",
+      "durationMs": 45794,
+      "executedAt": "2026-11-21T09:28:03",
+      "errorMessage": "Locator expected to be visible\nCall log:\n  - Locator.expect with timeout 5000ms\n  - waiting for locator(\"internal:attr=[data-testid=\\\"order-row-77-select\\\"]\")"
+    },
+    {
+      "testCaseId": "TC-ORD-MERGE-UI-001",
+      "status": "FAIL",
+      "durationMs": 7260,
+      "executedAt": "2026-11-21T09:29:32",
+      "errorMessage": "Locator expected to contain text: Оберіть кілька замовлень для об'єднання\nReceived: <element(s) not found>\n\nCall log:\n  - Locator.expect with timeout 5000ms\n  - waiting for getByRole(AriaRole.TOOLTIP)"
+    },
+    {
+      "testCaseId": "TC-ORD-MERGE-UI-003",
+      "status": "PASS",
+      "durationMs": 87511,
+      "executedAt": "2026-11-21T09:30:38",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-ORD-MERGE-UI-002",
+      "status": "PASS",
+      "durationMs": 14101,
+      "executedAt": "2026-11-21T09:33:00",
+      "errorMessage": null
+    }
+  ]
+}

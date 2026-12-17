@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testng-results ignored="0" total="2" passed="1" failed="1" skipped="0">
+  <reporter-output>
+  </reporter-output>
+  <suite started-at="2026-12-09T09:30:02 EET" name="Surefire suite" finished-at="2026-12-09T09:30:36 EET" duration-ms="33331">
+    <groups>
+    </groups>
+    <test started-at="2026-12-09T09:30:02 EET" name="Surefire test" finished-at="2026-12-09T09:30:36 EET" duration-ms="33331">
+      <class name="com.erp.tests.functional.storage.FlyPointOperationHistoryApiTest">
+        <test-method is-config="true" signature="globalSetup()[pri:0, instance:com.erp.tests.functional.storage.FlyPointOperationHistoryApiTest@35ee466f]" started-at="2026-12-09T09:29:56 EET" name="globalSetup" finished-at="2026-12-09T09:30:02 EET" duration-ms="6781" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- globalSetup -->
+        <test-method is-config="true" signature="baseTestClassSetup()[pri:0, instance:com.erp.tests.functional.storage.FlyPointOperationHistoryApiTest@35ee466f]" started-at="2026-12-09T09:30:03 EET" name="baseTestClassSetup" finished-at="2026-12-09T09:30:14 EET" duration-ms="11339" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- baseTestClassSetup -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.storage.FlyPointOperationHistoryApiTest@35ee466f]" started-at="2026-12-09T09:30:14 EET" name="testSetup" finished-at="2026-12-09T09:30:14 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="completedFlightWriteOffAppearsExactlyOnceInPointHistory()[pri:0, instance:com.erp.tests.functional.storage.FlyPointOperationHistoryApiTest@35ee466f]" started-at="2026-12-09T09:30:14 EET" name="completedFlightWriteOffAppearsExactlyOnceInPointHistory" finished-at="2026-12-09T09:30:18 EET" duration-ms="4367" status="FAIL">
+          <exception class="org.postgresql.util.PSQLException">
+            <message>
+              <![CDATA[ERROR: value too long for type character varying(50)]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[org.postgresql.util.PSQLException: ERROR: value too long for type character varying(50)
+at org.postgresql.core.v3.QueryExecutorImpl.receiveErrorResponse(QueryExecutorImpl.java:2733)
+at org.postgresql.core.v3.QueryExecutorImpl.processResults(QueryExecutorImpl.java:2420)
+at org.postgresql.core.v3.QueryExecutorImpl.execute(QueryExecutorImpl.java:372)
+at org.postgresql.jdbc.PgStatement.executeInternal(PgStatement.java:517)
+at org.postgresql.jdbc.PgStatement.execute(PgStatement.java:434)
+at org.postgresql.jdbc.PgPreparedStatement.executeWithFlags(PgPreparedStatement.java:194)
+at org.postgresql.jdbc.PgPreparedStatement.executeQuery(PgPreparedStatement.java:137)
+at com.erp.fixtures.FlyPointHistoryWriteOffFixture.seed(FlyPointHistoryWriteOffFixture.java:51)
+at com.erp.tests.functional.storage.FlyPointOperationHistoryApiTest.completedFlightWriteOffAppearsExactlyOnceInPointHistory(FlyPointOperationHistoryApiTest.java:274)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:686)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
+at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
+at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:992)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)
+at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)
+at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+at org.testng.TestRunner.privateRun(TestRunner.java:739)
+at org.testng.TestRunner.run(TestRunner.java:614)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+at org.testng.TestNG.runSuites(TestNG.java:1112)
+at org.testng.TestNG.run(TestNG.java:1079)
+at org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:155)
+at org.apache.maven.surefire.testng.TestNGDirectoryTestSuite.executeSingleClass(TestNGDirectoryTestSuite.java:102)
+at org.apache.maven.surefire.testng.TestNGDirectoryTestSuite.execute(TestNGDirectoryTestSuite.java:91)
+at org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:137)
+at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+]]>
+            </full-stacktrace>
+          </exception> <!-- org.postgresql.util.PSQLException -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- completedFlightWriteOffAppearsExactlyOnceInPointHistory -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.storage.FlyPointOperationHistoryApiTest@35ee466f]" started-at="2026-12-09T09:30:18 EET" name="testTeardown" finished-at="2026-12-09T09:30:18 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.storage.FlyPointOperationHistoryApiTest@35ee466f]" started-at="2026-12-09T09:30:18 EET" name="testSetup" finished-at="2026-12-09T09:30:18 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="incidentAtPointDebitsStockOnceAndCancellationRestoresHistory()[pri:0, instance:com.erp.tests.functional.storage.FlyPointOperationHistoryApiTest@35ee466f]" started-at="2026-12-09T09:30:18 EET" name="incidentAtPointDebitsStockOnceAndCancellationRestoresHistory" finished-at="2026-12-09T09:30:26 EET" duration-ms="7411" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- incidentAtPointDebitsStockOnceAndCancellationRestoresHistory -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.storage.FlyPointOperationHistoryApiTest@35ee466f]" started-at="2026-12-09T09:30:26 EET" name="testTeardown" finished-at="2026-12-09T09:30:26 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="cleanUpHistoryFixtures()[pri:0, instance:com.erp.tests.functional.storage.FlyPointOperationHistoryApiTest@35ee466f]" started-at="2026-12-09T09:30:26 EET" name="cleanUpHistoryFixtures" finished-at="2026-12-09T09:30:36 EET" duration-ms="9929" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanUpHistoryFixtures -->
+        <test-method is-config="true" signature="classTeardown()[pri:0, instance:com.erp.tests.functional.storage.FlyPointOperationHistoryApiTest@35ee466f]" started-at="2026-12-09T09:30:36 EET" name="classTeardown" finished-at="2026-12-09T09:30:36 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- classTeardown -->
+        <test-method is-config="true" signature="globalTeardown()[pri:0, instance:com.erp.tests.functional.storage.FlyPointOperationHistoryApiTest@35ee466f]" started-at="2026-12-09T09:30:36 EET" name="globalTeardown" finished-at="2026-12-09T09:30:36 EET" duration-ms="217" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- globalTeardown -->
+      </class> <!-- com.erp.tests.functional.storage.FlyPointOperationHistoryApiTest -->
+    </test> <!-- Surefire test -->
+  </suite> <!-- Surefire suite -->
+</testng-results>

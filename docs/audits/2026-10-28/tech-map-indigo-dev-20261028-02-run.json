@@ -1,0 +1,17 @@
+{
+  "remoteRunId": "tech-map-indigo-dev-20261028-02",
+  "runName": "Техкарти: граф/дерево — dev 28.10.2026",
+  "environment": "dev",
+  "suite": "tech-map-graph",
+  "featureId": 188,
+  "buildName": "Maven Java 21",
+  "results": [
+    {
+      "testCaseId": "TC-TM-GRAPH-UI-004",
+      "status": "FAIL",
+      "durationMs": 12858,
+      "executedAt": "2026-10-28T16:52:36",
+      "errorMessage": "Locator expected to have count: 6\nReceived: 4\n\nCall log:\n  - Locator.expect with timeout 5000ms\n  - waiting for locator(\"internal:attr=[data-testid=\\\"tech-map-graph-dialog\\\"]\").locator(\".react-flow__node\")\n    8 × locator resolved to 4 elements\n      - unexpected value \"4\""
+    }
+  ]
+}

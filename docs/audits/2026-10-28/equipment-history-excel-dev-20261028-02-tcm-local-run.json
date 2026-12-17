@@ -1,0 +1,51 @@
+{
+  "baseUrl": "http://localhost:18100",
+  "importResponse": {
+    "runId": 301,
+    "matched": 2,
+    "created": 2,
+    "updated": 0,
+    "skippedManual": 0,
+    "skippedOutOfScope": 0,
+    "unmatched": [],
+    "outOfScope": []
+  },
+  "run": {
+    "id": 301,
+    "name": "AUTO Історія операцій — таби — dev",
+    "status": "COMPLETED",
+    "environment": "dev",
+    "version": null,
+    "assignee": "autotest",
+    "testPlanId": 53,
+    "testPlanName": "AUTO TP REQ-OPER-HIST-TABS",
+    "startedAt": "2026-10-28T10:51:18.804109",
+    "completedAt": "2026-10-28T10:51:18.965634",
+    "createdAt": "2026-10-28T10:51:18.804742",
+    "items": [
+      {
+        "id": 21481,
+        "testId": "TC-HIST-TABS-UI-023",
+        "title": "SUBTREE Excel обладнання відповідає P/A/B/D та зберігає окремий ресурсний експорт",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-HIST-TABS-UI-023",
+        "executedAt": "2026-10-28T12:47:03"
+      },
+      {
+        "id": 21482,
+        "testId": "TC-HIST-TABS-UI-028",
+        "title": "Scope Excel визначається локацією події після переміщення обладнання",
+        "status": "FAIL",
+        "actualResult": "Invoice file not ready for relocation 26807 within 45s",
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-HIST-TABS-UI-028",
+        "executedAt": "2026-10-28T12:45:46"
+      }
+    ]
+  },
+  "result": "SUCCESS"
+}

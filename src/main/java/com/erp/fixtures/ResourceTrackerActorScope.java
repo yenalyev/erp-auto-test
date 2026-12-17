@@ -7,6 +7,7 @@ import com.erp.enums.LocationProfile;
 import com.erp.enums.UserRole;
 import com.erp.models.access.AccessScopeKind;
 import com.erp.models.response.AccessRoleResponse;
+import com.erp.models.response.StorageResponse;
 import com.erp.test_context.TestContext;
 import com.erp.utils.auth.PlaywrightSessionProvider;
 
@@ -23,6 +24,7 @@ public class ResourceTrackerActorScope {
     private final LocationProfileFixture locationFixture;
     private final AccessFixture accessFixture;
     private UserFixture.BusinessActor actor;
+    private StorageResponse scenarioLocation;
 
     public ResourceTrackerActorScope(TestContext testContext, ApiExecutor apiExecutor,
                                      PlaywrightSessionProvider playwright) {
@@ -31,6 +33,13 @@ public class ResourceTrackerActorScope {
         this.userFixture = new UserFixture(testContext, apiExecutor);
         this.locationFixture = new LocationProfileFixture(testContext, apiExecutor);
         this.accessFixture = new AccessFixture(testContext, apiExecutor);
+    }
+
+    /** Bind the built-in role to an already created scenario location, with no configured parent. */
+    public ResourceTrackerActorScope(TestContext testContext, ApiExecutor apiExecutor,
+                                     PlaywrightSessionProvider playwright, StorageResponse scenarioLocation) {
+        this(testContext, apiExecutor, playwright);
+        this.scenarioLocation = java.util.Objects.requireNonNull(scenarioLocation);
     }
 
     public UserFixture.BusinessActor acquire() {
@@ -45,8 +54,8 @@ public class ResourceTrackerActorScope {
             throw new IllegalStateException("System resource-tracker role or its permissions have changed");
         }
 
-        var location = locationFixture.create(LocationProfile.BATTALION_UNIT, 1)
-                .locations().getFirst();
+        var location = scenarioLocation != null ? scenarioLocation
+                : locationFixture.create(LocationProfile.BATTALION_UNIT, 1).locations().getFirst();
         // Do not add the default location-head role: this actor has only resource-tracker.
         actor = userFixture.createLowPrivilegeBusinessActor(
                 playwright, BusinessRole.RESOURCE_VIEWER, List.of(location));

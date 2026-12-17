@@ -1,0 +1,153 @@
+{
+  "runDirectory": "C:\\Users\\gigam\\IdeaProjects\\erp-auto-test\\target\\nsp-output-dev-20261029-02",
+  "counts": {
+    "PASS": 8,
+    "FAIL": 3,
+    "SKIPPED": 0
+  },
+  "configurationFailures": [],
+  "cleanup": [
+    {
+      "status": "passed",
+      "statusDetails": null,
+      "attachments": []
+    },
+    {
+      "status": "passed",
+      "statusDetails": null,
+      "attachments": []
+    },
+    {
+      "status": "passed",
+      "statusDetails": null,
+      "attachments": []
+    },
+    {
+      "status": "passed",
+      "statusDetails": null,
+      "attachments": []
+    },
+    {
+      "status": "passed",
+      "statusDetails": null,
+      "attachments": []
+    },
+    {
+      "status": "passed",
+      "statusDetails": null,
+      "attachments": []
+    },
+    {
+      "status": "passed",
+      "statusDetails": null,
+      "attachments": []
+    },
+    {
+      "status": "passed",
+      "statusDetails": null,
+      "attachments": []
+    },
+    {
+      "status": "passed",
+      "statusDetails": null,
+      "attachments": []
+    },
+    {
+      "status": "passed",
+      "statusDetails": null,
+      "attachments": []
+    },
+    {
+      "status": "passed",
+      "statusDetails": null,
+      "attachments": []
+    }
+  ],
+  "tcmImport": {
+    "projectId": 1,
+    "featureId": 193,
+    "remoteRunId": "nsp-output-dev-20261029-02",
+    "environment": "dev",
+    "suite": "non-series-output",
+    "runName": "Несерійне виробництво — залишки / обладнання / без збереження — dev",
+    "results": [
+      {
+        "testCaseId": "TC-NSP-OUT-API-001",
+        "status": "FAIL",
+        "durationMs": 11481,
+        "executedAt": "2026-10-29T17:32:14",
+        "errorMessage": "Expected size: 1 but was: 0 in:\n[]"
+      },
+      {
+        "testCaseId": "TC-NSP-OUT-API-002",
+        "status": "PASS",
+        "durationMs": 11816,
+        "executedAt": "2026-10-29T17:30:18",
+        "errorMessage": null
+      },
+      {
+        "testCaseId": "TC-NSP-OUT-API-003",
+        "status": "PASS",
+        "durationMs": 10358,
+        "executedAt": "2026-10-29T17:31:04",
+        "errorMessage": null
+      },
+      {
+        "testCaseId": "TC-NSP-OUT-API-004",
+        "status": "PASS",
+        "durationMs": 15553,
+        "executedAt": "2026-10-29T17:30:40",
+        "errorMessage": null
+      },
+      {
+        "testCaseId": "TC-NSP-OUT-API-005",
+        "status": "PASS",
+        "durationMs": 9103,
+        "executedAt": "2026-10-29T17:30:00",
+        "errorMessage": null
+      },
+      {
+        "testCaseId": "TC-NSP-OUT-API-006",
+        "status": "FAIL",
+        "durationMs": 20090,
+        "executedAt": "2026-10-29T17:29:29",
+        "errorMessage": "[Something went wrong] \nExpecting actual:\n  500\nto be in:\n  [200, 400, 409]"
+      },
+      {
+        "testCaseId": "TC-NSP-OUT-API-007",
+        "status": "PASS",
+        "durationMs": 32832,
+        "executedAt": "2026-10-29T17:31:24",
+        "errorMessage": null
+      },
+      {
+        "testCaseId": "TC-NSP-OUT-UI-001",
+        "status": "PASS",
+        "durationMs": 9688,
+        "executedAt": "2026-10-29T17:33:29",
+        "errorMessage": null
+      },
+      {
+        "testCaseId": "TC-NSP-OUT-UI-002",
+        "status": "FAIL",
+        "durationMs": 15605,
+        "executedAt": "2026-10-29T17:33:48",
+        "errorMessage": "Expected size: 1 but was: 0 in:\n[]"
+      },
+      {
+        "testCaseId": "TC-NSP-OUT-UI-003",
+        "status": "PASS",
+        "durationMs": 14064,
+        "executedAt": "2026-10-29T17:32:40",
+        "errorMessage": null
+      },
+      {
+        "testCaseId": "TC-NSP-OUT-UI-004",
+        "status": "PASS",
+        "durationMs": 12603,
+        "executedAt": "2026-10-29T17:33:05",
+        "errorMessage": null
+      }
+    ]
+  }
+}

@@ -1,0 +1,58 @@
+[
+  {
+    "stage": "initial",
+    "status": "PASS",
+    "durationMs": 34905,
+    "evidence": [
+      "locations=[5569, 5570, 5571, 5572]; errors=0; historical relocation IDs=[26684]"
+    ]
+  },
+  {
+    "stage": "retest",
+    "status": "PASS",
+    "durationMs": 34778,
+    "evidence": [
+      "locations=[5573, 5574, 5575, 5576]; errors=0; historical relocation IDs=[26690, 26691, 26692]"
+    ]
+  },
+  {
+    "stage": "final",
+    "status": "PASS",
+    "durationMs": 36513,
+    "evidence": [
+      "locations=[5577, 5578, 5579, 5580]; errors=0; historical relocation IDs=[26698, 26699, 26700, 26701, 26702, 26703, 26704, 26705, 26706]"
+    ]
+  },
+  {
+    "stage": "verified",
+    "status": "PASS",
+    "durationMs": 36541,
+    "evidence": [
+      "locations=[5581, 5582, 5583, 5584]; errors=0; historical relocation IDs=[26712, 26713, 26714, 26715, 26716, 26717, 26718, 26719, 26720]"
+    ]
+  },
+  {
+    "stage": "complete",
+    "status": "PASS",
+    "durationMs": 42271,
+    "evidence": [
+      "locations=[5585, 5586, 5587, 5588]; errors=0; historical relocation IDs=[26726, 26727, 26728, 26729, 26730, 26731, 26732, 26733, 26734]"
+    ]
+  },
+  {
+    "stage": "details",
+    "status": "PASS",
+    "durationMs": 33443,
+    "evidence": [
+      "locations=[5589, 5590, 5591, 5592]; errors=0; historical relocation IDs=[26740, 26741, 26742]"
+    ]
+  },
+  {
+    "stage": "notes",
+    "status": "PASS",
+    "durationMs": 33739,
+    "evidence": [
+      "locations=[5593, 5594, 5595, 5596]; errors=0; historical relocation IDs=[26748, 26749, 26750]"
+    ]
+  }
+]

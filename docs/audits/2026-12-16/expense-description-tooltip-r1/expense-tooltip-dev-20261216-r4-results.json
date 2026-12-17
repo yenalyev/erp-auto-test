@@ -1,0 +1,105 @@
+{
+  "environment": "dev",
+  "baseUrl": "https://dev.cukerochka.sbs",
+  "backendUrl": "https://dev.cukerochka.sbs/server",
+  "run": "expense-tooltip-dev-20261216-r4",
+  "counts": {
+    "FAIL": 1,
+    "PASS": 3
+  },
+  "configurationFailures": [],
+  "results": [
+    {
+      "testCaseId": "TC-EXP-UI-004",
+      "status": "FAIL",
+      "durationMs": 18653,
+      "errorMessage": "Locator expected to be visible\nCall log:\n  - Locator.expect with timeout 5000ms\n  - waiting for getByText(\"Пошук за описом\", new Page.GetByTextOptions().setExact(true))",
+      "executedAt": "2026-12-16T10:10:13"
+    },
+    {
+      "testCaseId": "TC-EXP-UI-009",
+      "status": "PASS",
+      "durationMs": 14566,
+      "errorMessage": null,
+      "executedAt": "2026-12-16T10:10:33"
+    },
+    {
+      "testCaseId": "TC-EXP-UI-007",
+      "status": "PASS",
+      "durationMs": 14273,
+      "errorMessage": null,
+      "executedAt": "2026-12-16T10:10:48"
+    },
+    {
+      "testCaseId": "TC-EXP-UI-008",
+      "status": "PASS",
+      "durationMs": 17973,
+      "errorMessage": null,
+      "executedAt": "2026-12-16T10:11:03"
+    }
+  ],
+  "missing": [
+    "TC-EXP-API-001",
+    "TC-EXP-API-002",
+    "TC-EXP-API-003",
+    "TC-EXP-API-004",
+    "TC-EXP-API-005",
+    "TC-EXP-API-006",
+    "TC-EXP-API-007",
+    "TC-EXP-UI-001",
+    "TC-EXP-UI-002",
+    "TC-EXP-UI-003",
+    "TC-EXP-UI-005",
+    "TC-EXP-UI-006"
+  ],
+  "screenshots": [
+    "docs\\audits\\2026-12-16\\expense-description-tooltip-r1\\expense-tooltip-dev-20261216-r4\\927cbc34-ef84-42d5-a789-7e5f43395b89-attachment.png",
+    "docs\\audits\\2026-12-16\\expense-description-tooltip-r1\\expense-tooltip-dev-20261216-r4\\b7825bec-52c3-4cbd-8e9f-f7b2e3d76f47-attachment.png",
+    "docs\\audits\\2026-12-16\\expense-description-tooltip-r1\\expense-tooltip-dev-20261216-r4\\7c9eba42-3abc-48f4-b747-aa04d7674ba2-attachment.png",
+    "docs\\audits\\2026-12-16\\expense-description-tooltip-r1\\expense-tooltip-dev-20261216-r4\\54e83ce9-7d13-4641-a047-89178528e2aa-attachment.png",
+    "docs\\audits\\2026-12-16\\expense-description-tooltip-r1\\expense-tooltip-dev-20261216-r4\\445725ba-7c2d-4ef2-8c63-7e012ff80daa-attachment.png",
+    "docs\\audits\\2026-12-16\\expense-description-tooltip-r1\\expense-tooltip-dev-20261216-r4\\8e453cc4-ac69-4fd7-9537-6c474a50dd89-attachment.png",
+    "docs\\audits\\2026-12-16\\expense-description-tooltip-r1\\expense-tooltip-dev-20261216-r4\\092f2a42-1309-410e-a87a-dc20d900518d-attachment.png",
+    "docs\\audits\\2026-12-16\\expense-description-tooltip-r1\\expense-tooltip-dev-20261216-r4\\b423091b-af9a-4a69-844e-c6dbf8630477-attachment.png",
+    "docs\\audits\\2026-12-16\\expense-description-tooltip-r1\\expense-tooltip-dev-20261216-r4\\f6c348bc-cb85-4349-a3d6-138090653b21-attachment.png",
+    "docs\\audits\\2026-12-16\\expense-description-tooltip-r1\\expense-tooltip-dev-20261216-r4\\34067f5c-54a4-43da-b0bc-704a2a40e00c-attachment.png",
+    "docs\\audits\\2026-12-16\\expense-description-tooltip-r1\\expense-tooltip-dev-20261216-r4\\7fec29c2-3afc-41ec-97c2-e66d397bea2c-attachment.png"
+  ],
+  "tcmImport": {
+    "projectId": 1,
+    "remoteRunId": "expense-tooltip-dev-20261216-r4",
+    "environment": "dev",
+    "suite": "expense-write-off",
+    "runName": "Списання витрат — expense-tooltip-dev-20261216-r4",
+    "results": [
+      {
+        "testCaseId": "TC-EXP-UI-004",
+        "status": "FAIL",
+        "durationMs": 18653,
+        "errorMessage": "Locator expected to be visible\nCall log:\n  - Locator.expect with timeout 5000ms\n  - waiting for getByText(\"Пошук за описом\", new Page.GetByTextOptions().setExact(true))",
+        "executedAt": "2026-12-16T10:10:13"
+      },
+      {
+        "testCaseId": "TC-EXP-UI-009",
+        "status": "PASS",
+        "durationMs": 14566,
+        "errorMessage": null,
+        "executedAt": "2026-12-16T10:10:33"
+      },
+      {
+        "testCaseId": "TC-EXP-UI-007",
+        "status": "PASS",
+        "durationMs": 14273,
+        "errorMessage": null,
+        "executedAt": "2026-12-16T10:10:48"
+      },
+      {
+        "testCaseId": "TC-EXP-UI-008",
+        "status": "PASS",
+        "durationMs": 17973,
+        "errorMessage": null,
+        "executedAt": "2026-12-16T10:11:03"
+      }
+    ]
+  }
+}

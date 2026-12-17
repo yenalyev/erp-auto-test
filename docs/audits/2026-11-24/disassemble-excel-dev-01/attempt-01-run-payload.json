@@ -1,0 +1,37 @@
+{
+  "remoteRunId": "disassemble-excel-dev-20261124-01",
+  "runName": "Розбір — Excel — dev — disassemble-excel-dev-20261124-01",
+  "environment": "dev",
+  "suite": "disassemble-excel-export",
+  "buildName": "disassemble-excel-dev-20261124-01",
+  "results": [
+    {
+      "testCaseId": "TC-DIS-XLSX-API-001",
+      "status": "SKIPPED",
+      "durationMs": 2,
+      "executedAt": "2026-11-24T11:00:48",
+      "errorMessage": "Unknown canonical permission keys: [disassemble-list.read]"
+    },
+    {
+      "testCaseId": "TC-DIS-XLSX-UI-002",
+      "status": "PASS",
+      "durationMs": 11409,
+      "executedAt": "2026-11-24T11:01:16",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-DIS-XLSX-UI-001",
+      "status": "PASS",
+      "durationMs": 3092,
+      "executedAt": "2026-11-24T11:01:28",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-DIS-XLSX-API-002",
+      "status": "SKIPPED",
+      "durationMs": 16,
+      "executedAt": "2026-11-24T11:00:48",
+      "errorMessage": "Unknown canonical permission keys: [disassemble-list.read]"
+    }
+  ]
+}

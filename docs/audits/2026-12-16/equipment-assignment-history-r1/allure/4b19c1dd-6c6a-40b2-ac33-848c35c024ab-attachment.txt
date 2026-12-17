@@ -1,0 +1,15 @@
+HTTP/1.1 200 OK
+Cache-Control=no-cache, no-store, max-age=0, must-revalidate
+Content-Encoding=gzip
+Content-Type=application/json
+Date=Wed, 16 Dec 2026 08:51:01 GMT
+Expires=0
+Pragma=no-cache
+Strict-Transport-Security=max-age=31536000 ; includeSubDomains
+Vary=origin,access-control-request-method,access-control-request-headers,accept-encoding
+X-Content-Type-Options=nosniff
+X-Frame-Options=DENY
+X-Xss-Protection=0
+Transfer-Encoding=chunked
+
+[{"dateTime":"2026-12-16T08:51:00.644Z","equipment":{"id":3855,"name":"eqcomment-08d22e50 assignment-history"},"storage":{"id":17037,"name":"eqcomment-08d22e50-source-loc_1797411052755_T3"},"operation":"RETURNED","message":"Основний засіб eqcomment-08d22e50 assignment-history інв.номер INV-67c0ad2f-5804-40d1-8bf3-360338e23ada повернуто від eqcomment-08d22e50-employee","invoiceNumber":null,"invoiceDownloadUrl":null,"comment":"eqcomment-08d22e50 повернуто","context":[{"type":"EQUIPMENT","id":3855,"name":"eqcomment-08d22e50 assignment-history","inventoryNumber":"INV-67c0ad2f-5804-40d1-8bf3-360338e23ada","role":null},{"type":"EMPLOYEE","id":447,"name":"eqcomment-08d22e50-employee","inventoryNumber":null,"role":"ASSIGNEE"}],"kit":null,"createdBy":"vector"},{"dateTime":"2026-12-16T08:50:59.151Z","equipment":{"id":3855,"name":"eqcomment-08d22e50 assignment-history"},"storage":{"id":17037,"name":"eqcomment-08d22e50-source-loc_1797411052755_T3"},"operation":"ASSIGNED","message":"Основний засіб eqcomment-08d22e50 assignment-history інв.номер INV-67c0ad2f-5804-40d1-8bf3-360338e23ada закріплено за eqcomment-08d22e50-employee","invoiceNumber":null,"invoiceDownloadUrl":null,"comment":"eqcomment-08d22e50 видано","context":[{"type":"EQUIPMENT","id":3855,"name":"eqcomment-08d22e50 assignment-history","inventoryNumber":"INV-67c0ad2f-5804-40d1-8bf3-360338e23ada","role":null},{"type":"EMPLOYEE","id":447,"name":"eqcomment-08d22e50-employee","inventoryNumber":null,"role":"ASSIGNEE"}],"kit":null,"createdBy":"vector"},{"dateTime":"2026-12-16T08:50:56.001Z","equipment":{"id":3855,"name":"eqcomment-08d22e50 assignment-history"},"storage":{"id":17037,"name":"eqcomment-08d22e50-source-loc_1797411052755_T3"},"operation":"ADDED","message":"Додано основний засіб eqcomment-08d22e50 assignment-history, інв.номер INV-67c0ad2f-5804-40d1-8bf3-360338e23ada","invoiceNumber":null,"invoiceDownloadUrl":null,"comment":null,"context":[{"type":"EQUIPMENT","id":3855,"name":"eqcomment-08d22e50 assignment-history","inventoryNumber":"INV-67c0ad2f-5804-40d1-8bf3-360338e23ada","role":null}],"kit":null,"createdBy":"vector"}]

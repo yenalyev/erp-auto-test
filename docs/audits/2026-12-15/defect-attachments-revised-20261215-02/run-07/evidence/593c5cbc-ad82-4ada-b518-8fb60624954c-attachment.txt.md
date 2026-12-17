@@ -1,0 +1,16 @@
+HTTP/1.1 200 OK
+Cache-Control=no-cache, no-store, max-age=0, must-revalidate
+Content-Length=548
+Content-Type=application/json
+Date=Tue, 15 Dec 2026 13:02:49 GMT
+Expires=0
+Pragma=no-cache
+Strict-Transport-Security=max-age=31536000 ; includeSubDomains
+Vary=Origin
+Vary=Access-Control-Request-Method
+Vary=Access-Control-Request-Headers
+X-Content-Type-Options=nosniff
+X-Frame-Options=DENY
+X-Xss-Protection=0
+
+{"id":16725,"name":"def-att-d4a6e40f-loc_1797339768956_T3","alias":null,"items":[],"parent":{"id":16724,"name":"def-att-d4a6e40f-parent-loc_1797339767759_T3"},"kind":"LOCATION","features":["RELOCATIONS","PRODUCE","EQUIPMENT"],"milUnitType":null,"milUnitNumber":null,"milInfo":null,"relation":"INTERNAL","active":true,"identifierNumber":null,"accessMode":"FULL_ACCESS","provider":null,"nameForInvoices":null,"docsTracking":false,"docsTrackingFrom":null,"docsWriteOffUncovered":false,"updatedAt":"2026-12-15T13:02:49.029439196Z","updatedBy":"vector"}

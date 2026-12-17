@@ -1,0 +1,78 @@
+# TCM diagnosis readback
+
+```json
+{
+  "endpoint": "http://tcm.local",
+  "case": {
+    "id": 2251,
+    "testId": "TC-RES-XLS-ID-API-002",
+    "title": "ID відповідають ресурсам без зміщення метаданих",
+    "description": "ResourceExcelExportApiTest#idsMatchResourcesAndDoNotShiftMetadata\nСтворити активний ресурс з п’ятьма властивостями й архівований без властивостей; експортувати як ADMIN; повторити GET обох.\n\nДіагностика дублювання Excel 2026-12-14: На read-only REPEATABLE READ snapshot dev (17402 унікальні ресурси) параметризована OFFSET-пагінація по 500 без ORDER BY переходить на порції 9 з custom Seq Scan на generic Index Scan. Поточна проєкція та стара без responsible_unit: однакові 471 повтор і 471 пропущений ID; ORDER BY id: 0/0. Усі 34 повні порції та позиції повторів збіглися із проблемним XLSX. ID 6346: рядки 3822/5760. Цикл без Sort існує від commit d3f98297 (2026-04-15); CPMA-1298 тільки додає колонку. Рекомендація: PageRequest.of(pageNumber, PAGE_SIZE, Sort.by(ASC, \"id\")). Продуктовий код не змінено. Це діагностика, не новий TestNG-прогін; початковий FAIL і історичні runs збережено. Доказ: docs/audits/2026-12-14/resource-excel-duplicates-root-cause-r1/report.md.",
+    "priority": "HIGH",
+    "severity": "MAJOR",
+    "status": "ACTIVE",
+    "testType": "FUNCTIONAL",
+    "preconditions": "ERP dev; ADMIN; існуючі unit/category читаються. ResourceExportFixture створює лише два власні ресурси; локації/залишки не потрібні.",
+    "testData": "Унікальні RES-XLS-ACT/ARCH; cleanup завжди архівує лише власні ID та перевіряє GET active=false.",
+    "expectedResult": "Усі ID позитивні, непорожні та унікальні; два власні рядки точно відповідають реальним ID, назвам, одиницям, категоріям, властивостям/порожнім клітинкам і статусам. Обидва ресурси незмінні.",
+    "tags": "resources,excel,id,automated,dev",
+    "author": "ai-mcp",
+    "jiraIssueKey": null,
+    "dependencies": null,
+    "automation": true,
+    "apiAutomationIds": [
+      "TC-RES-XLS-ID-API-002"
+    ],
+    "uiAutomationIds": [],
+    "parameterized": false,
+    "executionStatus": "FAIL",
+    "executionStatusSource": "AUTO",
+    "executionStatusAt": "2026-12-14T13:28:15",
+    "executionStatusComment": null,
+    "acceptanceCriterionId": 928,
+    "acId": "AC-01",
+    "featureDbId": 187,
+    "featureId": "REQ-RES-EXPORT-ID",
+    "featureTitle": "Експорт даних — Ресурси: ідентифікатор першою колонкою Excel",
+    "steps": [
+      {
+        "stepOrder": 1,
+        "actionText": "Створити активний ресурс з п’ятьма властивостями й архівований без властивостей; експортувати як ADMIN; повторити GET обох.",
+        "expectedText": "Усі ID позитивні, непорожні та унікальні; два власні рядки точно відповідають реальним ID, назвам, одиницям, категоріям, властивостям/порожнім клітинкам і статусам. Обидва ресурси незмінні."
+      }
+    ],
+    "createdAt": "2026-10-28T09:39:31.498153",
+    "updatedAt": "2026-12-14T12:51:56.664607"
+  },
+  "feature": {
+    "id": 187,
+    "featureId": "REQ-RES-EXPORT-ID",
+    "title": "Експорт даних — Ресурси: ідентифікатор першою колонкою Excel",
+    "description": "У Excel експорту довідника ресурсів перша колонка має заголовок «Ідентифікатор». Значення відповідає ідентифікатору ресурсу рядка. Назву явно прийнято користувачем 2026-10-28.",
+    "documentation": "# Експорт даних → Ресурси: перша колонка «Ідентифікатор»\n\nREQ-RES-EXPORT-ID. Джерело вимоги: запит користувача від 2026-10-28 «Додати першу колонку ID». Наступною явною домовленістю користувач прийняв точний заголовок «Ідентифікатор» як вимогу. Стабільні REQ/AC/TC ID збережено.\n\n- **AC-01:** У Excel «Ресурси (Довідник)» перша колонка має точний заголовок `Ідентифікатор`; значення відповідає ідентифікатору ресурсу відповідного рядка.\n\n## Покриття\n\n- TC-RES-XLS-ID-API-001 → ResourceExcelExportApiTest#idIsFirstColumnAndLegacyHeadersArePreserved: A1=Ідентифікатор, точний порядок старих колонок після додавання ідентифікатора, валідна книга/аркуш/назва файлу.\n- TC-RES-XLS-ID-API-002 → ResourceExcelExportApiTest#idsMatchResourcesAndDoNotShiftMetadata: реальні ID двох власних активного/архівованого ресурсів; непорожні позитивні унікальні ID всіх рядків; точні назви, одиниця, категорія, п'ять властивостей/порожні клітинки, статус. Повторні GET обох ресурсів доводять відсутність мутацій.\n- TC-RES-XLS-ID-API-003 → ResourceExcelExportApiTest#anonymousCannotDownloadResourceIds: неавторизований запит не завантажує каталог; 401/403, без Content-Disposition. Регресія автентифікації.\n- TC-RES-XLS-ID-UI-001 → ResourceExcelExportUiTest#resourcesDownloadHasIdAsFirstColumn: ADMIN, реальні дії на /export-analytics → Ресурси (Довідник) → Експорт в Excel; перевірка GET без query/body і фактично завантаженого файлу за тими ж правилами.\n\n## Контракт і межі\n\nUI: tk-ui/src/pages/export/ExportAnalyticsPage.tsx і src/api/exportAnalytics.ts. GET /api/v1/export-analytics/export-resource, без payload/query. Backend: ExportDbController#exportResources, ExportDbFacade#createSheetResources. Право export-analytics::read. Глобальний довідник; для цієї фічі дані не прив'язані до локацій. Нових локацій не потрібно.\n\nПорядок колонок: Ідентифікатор, Назва, Одиниця виміру, Категорія, Тип дії, Тип носія, Завод, Вага, гр, Постачальник, Статус, Відповідальна служба. Останню колонку додано CPMA-1298 (2026-12-14); попередні десять позицій збережено. Для NONE служба порожня, для SZU — СЗУ. Старі колонки, архівовані записи та права — суміжна регресія реалізованого експорту.\n\nПідготовка через ADMIN: два ізольовані ресурси з маркером RES-XLS; без залишків, переміщень чи зміни спільних довідників. Shared unit/category читаються. Після класу/методу архівуються лише створені ID; cleanup підтверджується повторним GET active=false, навіть після FAIL.\n\nРизик перегонів для додавання колонки відсутній: експорт лише читає дані, не генерує номери та не змінює спільний стан. Конкурентні мутації каталогу поза scope. Не перевіряються порожній глобальний каталог, повна рольова матриця, експорт «Усе» й інші типи експорту: запит звужений до ресурсів; очищати глобальний каталог або масово створювати 500+ ресурсів недоцільно.\n\n## Діагностика дефекту 2026-12-14\n\nОчікування унікальних ID залишається чинним. [Ізольована read-only діагностика dev](audits/2026-12-14/resource-excel-duplicates-root-cause-r1/report.md) встановила: OFFSET-пагінація по 500 без ORDER BY змінює порядок при переході custom Seq Scan → generic Index Scan. На одному snapshot зі службою та без неї отримано ідентичні 471 повтор і 471 пропуск; ORDER BY id повертає всі 17 402 ID рівно один раз. Усі 34 повні порції збіглися зі збереженим проблемним Excel. Дефект існує в механізмі експорту до CPMA-1298; продуктовий fix не застосовано, попередній FAIL збережено. Повторний TestNG-прогін у межах діагностики не запускався.\n\n## Прогони\n\nПідтримуваний suite `resource-excel-export`; master `regression`; framework `framework` включає RegressionSuiteCompletenessTest. Початковий прогін за старою вимогою збережено в docs/audits/2026-10-28/resource-id-20261028-report.md. Новий прогін за прийнятим заголовком — docs/audits/2026-10-28/resource-id-accepted-20261028-report.md; історичні результати не переписуються.\n",
+    "module": "RES",
+    "priority": "HIGH",
+    "status": "ACTIVE",
+    "treeDepth": 0,
+    "parentFeatureId": null,
+    "acceptanceCriteria": [
+      {
+        "id": 928,
+        "acId": "AC-01",
+        "text": "У Excel «Ресурси (Довідник)» перша колонка має точний заголовок «Ідентифікатор»; значення відповідає ідентифікатору ресурсу відповідного рядка.",
+        "featureDbId": 187,
+        "featureId": "REQ-RES-EXPORT-ID",
+        "featureTitle": "Експорт даних — Ресурси: ідентифікатор першою колонкою Excel",
+        "testIds": [
+          "TC-RES-XLS-ID-API-001",
+          "TC-RES-XLS-ID-API-002",
+          "TC-RES-XLS-ID-API-003",
+          "TC-RES-XLS-ID-UI-001"
+        ]
+      }
+    ]
+  },
+  "readbackVerified": true,
+  "newTestRunCreated": false
+}
+```

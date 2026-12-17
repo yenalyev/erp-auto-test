@@ -1,0 +1,16 @@
+HTTP/1.1 200 OK
+Cache-Control=no-cache, no-store, max-age=0, must-revalidate
+Content-Length=609
+Content-Type=application/json
+Date=Fri, 20 Nov 2026 14:53:12 GMT
+Expires=0
+Pragma=no-cache
+Strict-Transport-Security=max-age=31536000 ; includeSubDomains
+Vary=Origin
+Vary=Access-Control-Request-Method
+Vary=Access-Control-Request-Headers
+X-Content-Type-Options=nosniff
+X-Frame-Options=DENY
+X-Xss-Protection=0
+
+{"content":[{"resource":{"active":true,"assetCategory":"LOW_VALUE_ITEM","category":{"id":1,"name":"Ресурс"},"id":6956,"imagePath":null,"name":"mshp-d7376461-gloves_1795186363879_T1","nonSeries":false,"notes":null,"properties":[],"resourceFaitaAlias":null,"unit":{"id":1,"name":"штуки","shortName":"шт","active":true},"updatedAt":"2026-11-20T14:52:44.858887Z"},"locations":[{"storage":{"id":7076,"name":"mshp-d7376461-b-loc_1795186360992_T1"},"storageType":"STORAGE","amount":18.00000,"bookedAmount":0,"weight":0,"alertLimit":null}]}],"page":{"size":1,"number":0,"totalElements":1,"totalPages":1}}

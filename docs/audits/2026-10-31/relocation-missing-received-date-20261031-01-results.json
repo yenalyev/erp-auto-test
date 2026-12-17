@@ -1,0 +1,52 @@
+{
+  "counts": {
+    "PASS": 5,
+    "FAIL": 0,
+    "SKIPPED": 0
+  },
+  "configurationFailures": [],
+  "cleanup": [
+    {
+      "method": "cleanupReceivedDateStorages",
+      "status": "PASS",
+      "error": ""
+    }
+  ],
+  "results": [
+    {
+      "testCaseId": "TC-REL-RECEIVED-DATE-008",
+      "status": "PASS",
+      "durationMs": 30961,
+      "executedAt": "2026-10-31T10:27:56",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-REL-RECEIVED-DATE-005",
+      "status": "PASS",
+      "durationMs": 7327,
+      "executedAt": "2026-10-31T10:28:27",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-REL-RECEIVED-DATE-003",
+      "status": "PASS",
+      "durationMs": 5045,
+      "executedAt": "2026-10-31T10:28:34",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-REL-RECEIVED-DATE-007",
+      "status": "PASS",
+      "durationMs": 45686,
+      "executedAt": "2026-10-31T10:28:39",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-REL-RECEIVED-DATE-004",
+      "status": "PASS",
+      "durationMs": 5826,
+      "executedAt": "2026-10-31T10:29:25",
+      "errorMessage": null
+    }
+  ]
+}

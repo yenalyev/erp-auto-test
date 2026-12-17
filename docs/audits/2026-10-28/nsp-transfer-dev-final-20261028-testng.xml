@@ -1,0 +1,308 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testng-results ignored="0" total="13" passed="12" failed="1" skipped="0">
+  <reporter-output>
+  </reporter-output>
+  <suite started-at="2026-10-28T17:05:34 EET" name="Non-series output transfers" finished-at="2026-10-28T17:14:01 EET" duration-ms="506629">
+    <groups>
+    </groups>
+    <test started-at="2026-10-28T17:05:34 EET" name="Non-series transfer API" finished-at="2026-10-28T17:12:13 EET" duration-ms="398703">
+      <class name="com.erp.tests.functional.non_series_production.NonSeriesTransferApiTest">
+        <test-method is-config="true" signature="baseTestClassSetup()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesTransferApiTest@186d8a71]" started-at="2026-10-28T17:05:35 EET" name="baseTestClassSetup" finished-at="2026-10-28T17:05:35 EET" duration-ms="12" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- baseTestClassSetup -->
+        <test-method is-config="true" signature="setupFunctionalContext()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesTransferApiTest@186d8a71]" started-at="2026-10-28T17:05:35 EET" name="setupFunctionalContext" finished-at="2026-10-28T17:05:35 EET" duration-ms="3" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- setupFunctionalContext -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesTransferApiTest@186d8a71]" started-at="2026-10-28T17:05:35 EET" name="testSetup" finished-at="2026-10-28T17:05:35 EET" duration-ms="14" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="compatibleTransfersDoNotLoseStockUpdates()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesTransferApiTest@186d8a71]" started-at="2026-10-28T17:05:36 EET" name="compatibleTransfersDoNotLoseStockUpdates" finished-at="2026-10-28T17:06:15 EET" duration-ms="39628" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- compatibleTransfersDoNotLoseStockUpdates -->
+        <test-method is-config="true" signature="cleanupTransferData()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesTransferApiTest@186d8a71]" started-at="2026-10-28T17:06:15 EET" name="cleanupTransferData" finished-at="2026-10-28T17:06:33 EET" duration-ms="18031" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupTransferData -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesTransferApiTest@186d8a71]" started-at="2026-10-28T17:06:33 EET" name="testTeardown" finished-at="2026-10-28T17:06:33 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesTransferApiTest@186d8a71]" started-at="2026-10-28T17:06:33 EET" name="testSetup" finished-at="2026-10-28T17:06:33 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="competingTransfersCannotDoubleSpendOutput()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesTransferApiTest@186d8a71]" started-at="2026-10-28T17:06:33 EET" name="competingTransfersCannotDoubleSpendOutput" finished-at="2026-10-28T17:06:41 EET" duration-ms="8062" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- competingTransfersCannotDoubleSpendOutput -->
+        <test-method is-config="true" signature="cleanupTransferData()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesTransferApiTest@186d8a71]" started-at="2026-10-28T17:06:41 EET" name="cleanupTransferData" finished-at="2026-10-28T17:06:56 EET" duration-ms="14280" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupTransferData -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesTransferApiTest@186d8a71]" started-at="2026-10-28T17:06:56 EET" name="testTeardown" finished-at="2026-10-28T17:06:56 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesTransferApiTest@186d8a71]" started-at="2026-10-28T17:06:56 EET" name="testSetup" finished-at="2026-10-28T17:06:56 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="editDeleteAndFilteredTotalPreserveSibling()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesTransferApiTest@186d8a71]" started-at="2026-10-28T17:06:56 EET" name="editDeleteAndFilteredTotalPreserveSibling" finished-at="2026-10-28T17:07:09 EET" duration-ms="13738" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- editDeleteAndFilteredTotalPreserveSibling -->
+        <test-method is-config="true" signature="cleanupTransferData()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesTransferApiTest@186d8a71]" started-at="2026-10-28T17:07:09 EET" name="cleanupTransferData" finished-at="2026-10-28T17:07:30 EET" duration-ms="20224" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupTransferData -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesTransferApiTest@186d8a71]" started-at="2026-10-28T17:07:30 EET" name="testTeardown" finished-at="2026-10-28T17:07:30 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesTransferApiTest@186d8a71]" started-at="2026-10-28T17:07:30 EET" name="testSetup" finished-at="2026-10-28T17:07:30 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="invalidProductAndAmountDoNotCreatePhantomStock()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesTransferApiTest@186d8a71]" started-at="2026-10-28T17:07:30 EET" name="invalidProductAndAmountDoNotCreatePhantomStock" finished-at="2026-10-28T17:07:46 EET" duration-ms="16043" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- invalidProductAndAmountDoNotCreatePhantomStock -->
+        <test-method is-config="true" signature="cleanupTransferData()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesTransferApiTest@186d8a71]" started-at="2026-10-28T17:07:46 EET" name="cleanupTransferData" finished-at="2026-10-28T17:08:03 EET" duration-ms="17727" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupTransferData -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesTransferApiTest@186d8a71]" started-at="2026-10-28T17:08:03 EET" name="testTeardown" finished-at="2026-10-28T17:08:03 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesTransferApiTest@186d8a71]" started-at="2026-10-28T17:08:03 EET" name="testSetup" finished-at="2026-10-28T17:08:03 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="outputIsStockResourceWithBatchWithoutStatus()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesTransferApiTest@186d8a71]" started-at="2026-10-28T17:08:03 EET" name="outputIsStockResourceWithBatchWithoutStatus" finished-at="2026-10-28T17:08:10 EET" duration-ms="6934" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- outputIsStockResourceWithBatchWithoutStatus -->
+        <test-method is-config="true" signature="cleanupTransferData()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesTransferApiTest@186d8a71]" started-at="2026-10-28T17:08:10 EET" name="cleanupTransferData" finished-at="2026-10-28T17:08:24 EET" duration-ms="13568" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupTransferData -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesTransferApiTest@186d8a71]" started-at="2026-10-28T17:08:24 EET" name="testTeardown" finished-at="2026-10-28T17:08:24 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesTransferApiTest@186d8a71]" started-at="2026-10-28T17:08:24 EET" name="testSetup" finished-at="2026-10-28T17:08:24 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="overdrawAndZeroTransferLeaveStockUnchanged()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesTransferApiTest@186d8a71]" started-at="2026-10-28T17:08:24 EET" name="overdrawAndZeroTransferLeaveStockUnchanged" finished-at="2026-10-28T17:08:38 EET" duration-ms="14372" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- overdrawAndZeroTransferLeaveStockUnchanged -->
+        <test-method is-config="true" signature="cleanupTransferData()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesTransferApiTest@186d8a71]" started-at="2026-10-28T17:08:38 EET" name="cleanupTransferData" finished-at="2026-10-28T17:08:54 EET" duration-ms="15252" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupTransferData -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesTransferApiTest@186d8a71]" started-at="2026-10-28T17:08:54 EET" name="testTeardown" finished-at="2026-10-28T17:08:54 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesTransferApiTest@186d8a71]" started-at="2026-10-28T17:08:54 EET" name="testSetup" finished-at="2026-10-28T17:08:54 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="ownerScopeCannotBeForgedByStorageId()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesTransferApiTest@186d8a71]" started-at="2026-10-28T17:08:54 EET" name="ownerScopeCannotBeForgedByStorageId" finished-at="2026-10-28T17:09:27 EET" duration-ms="32968" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- ownerScopeCannotBeForgedByStorageId -->
+        <test-method is-config="true" signature="cleanupTransferData()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesTransferApiTest@186d8a71]" started-at="2026-10-28T17:09:27 EET" name="cleanupTransferData" finished-at="2026-10-28T17:09:45 EET" duration-ms="18479" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupTransferData -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesTransferApiTest@186d8a71]" started-at="2026-10-28T17:09:45 EET" name="testTeardown" finished-at="2026-10-28T17:09:45 EET" duration-ms="4" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesTransferApiTest@186d8a71]" started-at="2026-10-28T17:09:45 EET" name="testSetup" finished-at="2026-10-28T17:09:45 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="partialThenFullTransferPreservesBatchAndProduction()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesTransferApiTest@186d8a71]" started-at="2026-10-28T17:09:45 EET" name="partialThenFullTransferPreservesBatchAndProduction" finished-at="2026-10-28T17:09:57 EET" duration-ms="12025" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- partialThenFullTransferPreservesBatchAndProduction -->
+        <test-method is-config="true" signature="cleanupTransferData()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesTransferApiTest@186d8a71]" started-at="2026-10-28T17:09:57 EET" name="cleanupTransferData" finished-at="2026-10-28T17:10:16 EET" duration-ms="19164" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupTransferData -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesTransferApiTest@186d8a71]" started-at="2026-10-28T17:10:16 EET" name="testTeardown" finished-at="2026-10-28T17:10:16 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesTransferApiTest@186d8a71]" started-at="2026-10-28T17:10:16 EET" name="testSetup" finished-at="2026-10-28T17:10:16 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="reductionAndDeletionCannotInvalidateMovedOutput()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesTransferApiTest@186d8a71]" started-at="2026-10-28T17:10:16 EET" name="reductionAndDeletionCannotInvalidateMovedOutput" finished-at="2026-10-28T17:10:29 EET" duration-ms="13131" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- reductionAndDeletionCannotInvalidateMovedOutput -->
+        <test-method is-config="true" signature="cleanupTransferData()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesTransferApiTest@186d8a71]" started-at="2026-10-28T17:10:29 EET" name="cleanupTransferData" finished-at="2026-10-28T17:10:47 EET" duration-ms="17693" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupTransferData -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesTransferApiTest@186d8a71]" started-at="2026-10-28T17:10:47 EET" name="testTeardown" finished-at="2026-10-28T17:10:47 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesTransferApiTest@186d8a71]" started-at="2026-10-28T17:10:47 EET" name="testSetup" finished-at="2026-10-28T17:10:47 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="simultaneousProductionMintsDistinctBatches()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesTransferApiTest@186d8a71]" started-at="2026-10-28T17:10:47 EET" name="simultaneousProductionMintsDistinctBatches" finished-at="2026-10-28T17:10:57 EET" duration-ms="9377" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- simultaneousProductionMintsDistinctBatches -->
+        <test-method is-config="true" signature="cleanupTransferData()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesTransferApiTest@186d8a71]" started-at="2026-10-28T17:10:57 EET" name="cleanupTransferData" finished-at="2026-10-28T17:11:14 EET" duration-ms="16924" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupTransferData -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesTransferApiTest@186d8a71]" started-at="2026-10-28T17:11:14 EET" name="testTeardown" finished-at="2026-10-28T17:11:14 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesTransferApiTest@186d8a71]" started-at="2026-10-28T17:11:14 EET" name="testSetup" finished-at="2026-10-28T17:11:14 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="twoDayBoundaryUsesStartAndAdminMayBackdate()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesTransferApiTest@186d8a71]" started-at="2026-10-28T17:11:14 EET" name="twoDayBoundaryUsesStartAndAdminMayBackdate" finished-at="2026-10-28T17:11:51 EET" duration-ms="37745" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- twoDayBoundaryUsesStartAndAdminMayBackdate -->
+        <test-method is-config="true" signature="cleanupTransferData()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesTransferApiTest@186d8a71]" started-at="2026-10-28T17:11:51 EET" name="cleanupTransferData" finished-at="2026-10-28T17:12:13 EET" duration-ms="21537" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupTransferData -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesTransferApiTest@186d8a71]" started-at="2026-10-28T17:12:13 EET" name="testTeardown" finished-at="2026-10-28T17:12:13 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="classTeardown()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesTransferApiTest@186d8a71]" started-at="2026-10-28T17:12:13 EET" name="classTeardown" finished-at="2026-10-28T17:12:13 EET" duration-ms="3" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- classTeardown -->
+      </class> <!-- com.erp.tests.functional.non_series_production.NonSeriesTransferApiTest -->
+    </test> <!-- Non-series transfer API -->
+    <test started-at="2026-10-28T17:12:13 EET" name="Non-series transfer UI" finished-at="2026-10-28T17:14:01 EET" duration-ms="107711">
+      <class name="com.erp.tests.ui.NonSeriesTransferUiTest">
+        <test-method is-config="true" signature="globalSetup()[pri:0, instance:com.erp.tests.ui.NonSeriesTransferUiTest@68b7d0ef]" started-at="2026-10-28T17:05:00 EET" name="globalSetup" finished-at="2026-10-28T17:05:34 EET" duration-ms="33918" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- globalSetup -->
+        <test-method is-config="true" signature="baseTestClassSetup()[pri:0, instance:com.erp.tests.ui.NonSeriesTransferUiTest@68b7d0ef]" started-at="2026-10-28T17:12:13 EET" name="baseTestClassSetup" finished-at="2026-10-28T17:12:13 EET" duration-ms="48" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- baseTestClassSetup -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.NonSeriesTransferUiTest@68b7d0ef]" started-at="2026-10-28T17:12:13 EET" name="testSetup" finished-at="2026-10-28T17:12:14 EET" duration-ms="1094" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="existingProductCanBeProducedThroughFormWithoutStatus()[pri:0, instance:com.erp.tests.ui.NonSeriesTransferUiTest@68b7d0ef]" started-at="2026-10-28T17:12:14 EET" name="existingProductCanBeProducedThroughFormWithoutStatus" finished-at="2026-10-28T17:12:36 EET" duration-ms="21465" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- existingProductCanBeProducedThroughFormWithoutStatus -->
+        <test-method is-config="true" signature="cleanupTransferData()[pri:0, instance:com.erp.tests.ui.NonSeriesTransferUiTest@68b7d0ef]" started-at="2026-10-28T17:12:36 EET" name="cleanupTransferData" finished-at="2026-10-28T17:12:53 EET" duration-ms="16984" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupTransferData -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.NonSeriesTransferUiTest@68b7d0ef]" started-at="2026-10-28T17:12:53 EET" name="uiTestTeardown" finished-at="2026-10-28T17:12:53 EET" duration-ms="34" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.NonSeriesTransferUiTest@68b7d0ef]" started-at="2026-10-28T17:12:53 EET" name="testTeardown" finished-at="2026-10-28T17:12:53 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.NonSeriesTransferUiTest@68b7d0ef]" started-at="2026-10-28T17:12:53 EET" name="testSetup" finished-at="2026-10-28T17:12:54 EET" duration-ms="519" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="nonSeriesCheckboxOffersProductAndSendsItsBatch()[pri:0, instance:com.erp.tests.ui.NonSeriesTransferUiTest@68b7d0ef]" started-at="2026-10-28T17:12:54 EET" name="nonSeriesCheckboxOffersProductAndSendsItsBatch" finished-at="2026-10-28T17:13:41 EET" duration-ms="46770" status="FAIL">
+          <exception class="com.microsoft.playwright.TimeoutError">
+            <message>
+              <![CDATA[Timeout 30000ms exceeded]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[com.microsoft.playwright.TimeoutError: Timeout 30000ms exceeded
+at com.microsoft.playwright.impl.WaitableTimeout.get(WaitableTimeout.java:41)
+at com.microsoft.playwright.impl.WaitableRace.get(WaitableRace.java:46)
+at com.microsoft.playwright.impl.ChannelOwner.runUntil(ChannelOwner.java:132)
+at com.microsoft.playwright.impl.PageImpl.waitForCondition(PageImpl.java:1599)
+at com.microsoft.playwright.Page.waitForCondition(Page.java:8346)
+at com.erp.pages.RelocationCreateOutputPage.waitForAvailableBatchChips(RelocationCreateOutputPage.java:333)
+at com.erp.pages.NonSeriesTransferPage.openTransfer(NonSeriesTransferPage.java:41)
+at com.erp.tests.ui.NonSeriesTransferUiTest.nonSeriesCheckboxOffersProductAndSendsItsBatch(NonSeriesTransferUiTest.java:74)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:686)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
+at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
+at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:992)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)
+at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)
+at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+at org.testng.TestRunner.privateRun(TestRunner.java:739)
+at org.testng.TestRunner.run(TestRunner.java:614)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+at org.testng.TestNG.runSuites(TestNG.java:1112)
+at org.testng.TestNG.run(TestNG.java:1079)
+at org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:308)
+at org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:71)
+at org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:113)
+at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+]]>
+            </full-stacktrace>
+          </exception> <!-- com.microsoft.playwright.TimeoutError -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- nonSeriesCheckboxOffersProductAndSendsItsBatch -->
+        <test-method is-config="true" signature="cleanupTransferData()[pri:0, instance:com.erp.tests.ui.NonSeriesTransferUiTest@68b7d0ef]" started-at="2026-10-28T17:13:41 EET" name="cleanupTransferData" finished-at="2026-10-28T17:14:01 EET" duration-ms="19826" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupTransferData -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.NonSeriesTransferUiTest@68b7d0ef]" started-at="2026-10-28T17:14:01 EET" name="uiTestTeardown" finished-at="2026-10-28T17:14:01 EET" duration-ms="22" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.NonSeriesTransferUiTest@68b7d0ef]" started-at="2026-10-28T17:14:01 EET" name="testTeardown" finished-at="2026-10-28T17:14:01 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="classTeardown()[pri:0, instance:com.erp.tests.ui.NonSeriesTransferUiTest@68b7d0ef]" started-at="2026-10-28T17:14:01 EET" name="classTeardown" finished-at="2026-10-28T17:14:01 EET" duration-ms="84" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- classTeardown -->
+        <test-method is-config="true" signature="globalTeardown()[pri:0, instance:com.erp.tests.ui.NonSeriesTransferUiTest@68b7d0ef]" started-at="2026-10-28T17:14:01 EET" name="globalTeardown" finished-at="2026-10-28T17:14:01 EET" duration-ms="658" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- globalTeardown -->
+      </class> <!-- com.erp.tests.ui.NonSeriesTransferUiTest -->
+    </test> <!-- Non-series transfer UI -->
+  </suite> <!-- Non-series output transfers -->
+</testng-results>

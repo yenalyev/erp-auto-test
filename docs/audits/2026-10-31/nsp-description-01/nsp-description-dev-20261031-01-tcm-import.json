@@ -1,0 +1,65 @@
+{
+  "remoteRunId": "nsp-description-dev-20261031-01",
+  "runName": "nsp-description-dev-20261031-01",
+  "environment": "dev",
+  "suite": "non-series-transfer",
+  "buildName": "NSP description AC-18",
+  "results": [
+    {
+      "testCaseId": "TC-NSP-MOVE-API-004",
+      "status": "FAIL",
+      "durationMs": 24587,
+      "executedAt": "2026-10-31T10:55:45",
+      "errorMessage": "[CPMA-1066 create: {\"errors\":[{\"field\":\"productKind\",\"messages\":[\"Оберіть, куди зберегти виріб\"]}]}] \nexpected: 200\n but was: 400"
+    },
+    {
+      "testCaseId": "TC-NSP-ADJ-API-010",
+      "status": "FAIL",
+      "durationMs": 5762,
+      "executedAt": "2026-10-31T10:56:25",
+      "errorMessage": "[CPMA-1066 create: {\"errors\":[{\"field\":\"productKind\",\"messages\":[\"Оберіть, куди зберегти виріб\"]}]}] \nexpected: 200\n but was: 400"
+    },
+    {
+      "testCaseId": "TC-NSP-ADJ-API-023",
+      "status": "FAIL",
+      "durationMs": 6304,
+      "executedAt": "2026-10-31T10:56:42",
+      "errorMessage": "[CPMA-1066 create: {\"errors\":[{\"field\":\"productKind\",\"messages\":[\"Оберіть, куди зберегти виріб\"]}]}] \nexpected: 200\n but was: 400"
+    },
+    {
+      "testCaseId": "TC-NSP-ADJ-API-022",
+      "status": "FAIL",
+      "durationMs": 4220,
+      "executedAt": "2026-10-31T10:57:02",
+      "errorMessage": "[CPMA-1066 create: {\"errors\":[{\"field\":\"productKind\",\"messages\":[\"Оберіть, куди зберегти виріб\"]}]}] \nexpected: 200\n but was: 400"
+    },
+    {
+      "testCaseId": "TC-NSP-ADJ-API-021",
+      "status": "FAIL",
+      "durationMs": 4219,
+      "executedAt": "2026-10-31T10:57:16",
+      "errorMessage": "[CPMA-1066 create: {\"errors\":[{\"field\":\"productKind\",\"messages\":[\"Оберіть, куди зберегти виріб\"]}]}] \nexpected: 200\n but was: 400"
+    },
+    {
+      "testCaseId": "TC-NSP-ADJ-API-014",
+      "status": "FAIL",
+      "durationMs": 4252,
+      "executedAt": "2026-10-31T10:57:32",
+      "errorMessage": "[CPMA-1066 create: {\"errors\":[{\"field\":\"productKind\",\"messages\":[\"Оберіть, куди зберегти виріб\"]}]}] \nexpected: 200\n but was: 400"
+    },
+    {
+      "testCaseId": "TC-NSP-ADJ-API-013",
+      "status": "FAIL",
+      "durationMs": 4077,
+      "executedAt": "2026-10-31T10:57:46",
+      "errorMessage": "[CPMA-1066 create: {\"errors\":[{\"field\":\"productKind\",\"messages\":[\"Оберіть, куди зберегти виріб\"]}]}] \nexpected: 200\n but was: 400"
+    },
+    {
+      "testCaseId": "TC-NSP-ADJ-API-001",
+      "status": "FAIL",
+      "durationMs": 6193,
+      "executedAt": "2026-10-31T10:58:05",
+      "errorMessage": "[CPMA-1066 create: {\"errors\":[{\"field\":\"productKind\",\"messages\":[\"Оберіть, куди зберегти виріб\"]}]}] \nexpected: 200\n but was: 400"
+    }
+  ]
+}

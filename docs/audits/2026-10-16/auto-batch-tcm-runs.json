@@ -1,0 +1,439 @@
+{
+  "verified": true,
+  "imports": [
+    {
+      "featureId": "REQ-MFG-DIS",
+      "result": {
+        "runId": 113,
+        "matched": 1,
+        "created": 1,
+        "updated": 0,
+        "skippedManual": 0,
+        "skippedOutOfScope": 0,
+        "unmatched": [],
+        "outOfScope": []
+      }
+    },
+    {
+      "featureId": "REQ-MFG-002-03",
+      "result": {
+        "runId": 114,
+        "matched": 15,
+        "created": 15,
+        "updated": 0,
+        "skippedManual": 0,
+        "skippedOutOfScope": 0,
+        "unmatched": [],
+        "outOfScope": []
+      }
+    },
+    {
+      "featureId": "REQ-MFG-AUTO-BATCH",
+      "result": {
+        "runId": 115,
+        "matched": 8,
+        "created": 8,
+        "updated": 0,
+        "skippedManual": 0,
+        "skippedOutOfScope": 0,
+        "unmatched": [],
+        "outOfScope": []
+      }
+    },
+    {
+      "featureId": "REQ-MFG-002-01",
+      "result": {
+        "runId": 116,
+        "matched": 4,
+        "created": 4,
+        "updated": 0,
+        "skippedManual": 0,
+        "skippedOutOfScope": 0,
+        "unmatched": [],
+        "outOfScope": []
+      }
+    }
+  ],
+  "readback": [
+    {
+      "featureId": "REQ-MFG-DIS",
+      "data": {
+        "id": 113,
+        "name": "AUTO Автономер партії — dev 16.10.2026 — REQ-MFG-DIS",
+        "status": "COMPLETED",
+        "environment": "dev",
+        "version": null,
+        "assignee": "autotest",
+        "testPlanId": 23,
+        "testPlanName": "AUTO TP REQ-MFG-DIS",
+        "startedAt": "2026-10-16T11:09:59.092517",
+        "completedAt": "2026-10-16T11:09:59.183197",
+        "createdAt": "2026-10-16T11:09:59.092846",
+        "items": [
+          {
+            "id": 18710,
+            "testId": "TC-DIS-008",
+            "title": "Розбір: автономер має Р-префікс та ID вибраної техкарти",
+            "status": "PASS",
+            "actualResult": null,
+            "comment": null,
+            "defectId": null,
+            "automationTestId": "TC-DIS-008",
+            "executedAt": "2026-10-16T14:06:13"
+          }
+        ]
+      }
+    },
+    {
+      "featureId": "REQ-MFG-002-03",
+      "data": {
+        "id": 114,
+        "name": "AUTO Автономер партії — dev 16.10.2026 — REQ-MFG-002-03",
+        "status": "COMPLETED",
+        "environment": "dev",
+        "version": null,
+        "assignee": "autotest",
+        "testPlanId": 24,
+        "testPlanName": "AUTO TP REQ-MFG-002-03",
+        "startedAt": "2026-10-16T11:10:01.576114",
+        "completedAt": "2026-10-16T11:10:02.25143",
+        "createdAt": "2026-10-16T11:10:01.576415",
+        "items": [
+          {
+            "id": 18711,
+            "testId": "TC-PROD-BATCH-001",
+            "title": "Перший запис визначає рецепт партії, наступний із тим самим рецептом дозволено",
+            "status": "PASS",
+            "actualResult": null,
+            "comment": null,
+            "defectId": null,
+            "automationTestId": "TC-PROD-BATCH-001",
+            "executedAt": "2026-10-16T13:58:53"
+          },
+          {
+            "id": 18712,
+            "testId": "TC-PROD-BATCH-002",
+            "title": "Інша техкарта не додається до вже створеної партії",
+            "status": "PASS",
+            "actualResult": null,
+            "comment": null,
+            "defectId": null,
+            "automationTestId": "TC-PROD-BATCH-002",
+            "executedAt": "2026-10-16T13:59:09"
+          },
+          {
+            "id": 18713,
+            "testId": "TC-PROD-BATCH-003",
+            "title": "Інший замінник однієї групи не додається до партії",
+            "status": "PASS",
+            "actualResult": null,
+            "comment": null,
+            "defectId": null,
+            "automationTestId": "TC-PROD-BATCH-003",
+            "executedAt": "2026-10-16T13:59:17"
+          },
+          {
+            "id": 18714,
+            "testId": "TC-PROD-BATCH-004",
+            "title": "Пояснення розбіжності називає обидві групи замінників",
+            "status": "PASS",
+            "actualResult": null,
+            "comment": null,
+            "defectId": null,
+            "automationTestId": "TC-PROD-BATCH-004",
+            "executedAt": "2026-10-16T13:59:24"
+          },
+          {
+            "id": 18715,
+            "testId": "TC-PROD-BATCH-005",
+            "title": "Інша версія техкарти не додається до тієї самої партії",
+            "status": "PASS",
+            "actualResult": null,
+            "comment": null,
+            "defectId": null,
+            "automationTestId": "TC-PROD-BATCH-005",
+            "executedAt": "2026-10-16T13:59:32"
+          },
+          {
+            "id": 18716,
+            "testId": "TC-PROD-BATCH-006",
+            "title": "Техкарту єдиного збереженого запису не можна змінити",
+            "status": "PASS",
+            "actualResult": null,
+            "comment": null,
+            "defectId": null,
+            "automationTestId": "TC-PROD-BATCH-006",
+            "executedAt": "2026-10-16T13:59:51"
+          },
+          {
+            "id": 18717,
+            "testId": "TC-PROD-BATCH-007",
+            "title": "Техкарту запису партії з кількома виготовленнями не можна змінити",
+            "status": "PASS",
+            "actualResult": null,
+            "comment": null,
+            "defectId": null,
+            "automationTestId": "TC-PROD-BATCH-007",
+            "executedAt": "2026-10-16T13:59:58"
+          },
+          {
+            "id": 18718,
+            "testId": "TC-PROD-BATCH-008",
+            "title": "Збережений запис не можна перенести до іншої партії",
+            "status": "PASS",
+            "actualResult": null,
+            "comment": null,
+            "defectId": null,
+            "automationTestId": "TC-PROD-BATCH-008",
+            "executedAt": "2026-10-16T14:00:05"
+          },
+          {
+            "id": 18719,
+            "testId": "TC-PROD-BATCH-009",
+            "title": "Кількість, дату й виробничу зміну можна змінити без зміни рецепта",
+            "status": "PASS",
+            "actualResult": null,
+            "comment": null,
+            "defectId": null,
+            "automationTestId": "TC-PROD-BATCH-009",
+            "executedAt": "2026-10-16T14:00:13"
+          },
+          {
+            "id": 18720,
+            "testId": "TC-PROD-BATCH-010",
+            "title": "Суперечливі записи однієї партії відхиляються разом",
+            "status": "PASS",
+            "actualResult": null,
+            "comment": null,
+            "defectId": null,
+            "automationTestId": "TC-PROD-BATCH-010",
+            "executedAt": "2026-10-16T14:00:20"
+          },
+          {
+            "id": 18721,
+            "testId": "TC-UI-PROD-BATCH-001",
+            "title": "Для наявної партії форма підставляє її рецепт",
+            "status": "PASS",
+            "actualResult": null,
+            "comment": null,
+            "defectId": null,
+            "automationTestId": "TC-UI-PROD-BATCH-001",
+            "executedAt": "2026-10-16T14:05:44"
+          },
+          {
+            "id": 18722,
+            "testId": "TC-UI-PROD-BATCH-002",
+            "title": "Для нової партії техкарту можна вибрати",
+            "status": "PASS",
+            "actualResult": null,
+            "comment": null,
+            "defectId": null,
+            "automationTestId": "TC-UI-PROD-BATCH-002",
+            "executedAt": "2026-10-16T14:05:53"
+          },
+          {
+            "id": 18723,
+            "testId": "TC-UI-PROD-BATCH-003",
+            "title": "Перехід до нової партії дозволяє змінити замінники",
+            "status": "PASS",
+            "actualResult": null,
+            "comment": null,
+            "defectId": null,
+            "automationTestId": "TC-UI-PROD-BATCH-003",
+            "executedAt": "2026-10-16T14:06:00"
+          },
+          {
+            "id": 18724,
+            "testId": "TC-UI-PROD-BATCH-004",
+            "title": "Перехід до іншої наявної партії підставляє її техкарту",
+            "status": "PASS",
+            "actualResult": null,
+            "comment": null,
+            "defectId": null,
+            "automationTestId": "TC-UI-PROD-BATCH-004",
+            "executedAt": "2026-10-16T14:06:08"
+          },
+          {
+            "id": 18725,
+            "testId": "TC-UI-PROD-BATCH-005",
+            "title": "Після збереження техкарта й номер партії недоступні для редагування",
+            "status": "PASS",
+            "actualResult": null,
+            "comment": null,
+            "defectId": null,
+            "automationTestId": "TC-UI-PROD-BATCH-005",
+            "executedAt": "2026-10-16T14:06:19"
+          }
+        ]
+      }
+    },
+    {
+      "featureId": "REQ-MFG-AUTO-BATCH",
+      "data": {
+        "id": 115,
+        "name": "AUTO Автономер партії — dev 16.10.2026 — REQ-MFG-AUTO-BATCH",
+        "status": "COMPLETED",
+        "environment": "dev",
+        "version": null,
+        "assignee": "autotest",
+        "testPlanId": 25,
+        "testPlanName": "AUTO TP REQ-MFG-AUTO-BATCH",
+        "startedAt": "2026-10-16T11:10:04.402001",
+        "completedAt": "2026-10-16T11:10:04.760866",
+        "createdAt": "2026-10-16T11:10:04.402221",
+        "items": [
+          {
+            "id": 18726,
+            "testId": "TC-UI-DIS-BATCH-001",
+            "title": "Розбір: перемикання трьох техкарт замінює ID у номері",
+            "status": "PASS",
+            "actualResult": null,
+            "comment": null,
+            "defectId": null,
+            "automationTestId": "TC-UI-DIS-BATCH-001",
+            "executedAt": "2026-10-16T14:06:18"
+          },
+          {
+            "id": 18727,
+            "testId": "TC-UI-DIS-BATCH-002",
+            "title": "Розбір: ручний номер зберігається після вибору ресурсу й техкарти",
+            "status": "PASS",
+            "actualResult": null,
+            "comment": null,
+            "defectId": null,
+            "automationTestId": "TC-UI-DIS-BATCH-002",
+            "executedAt": "2026-10-16T14:06:23"
+          },
+          {
+            "id": 18728,
+            "testId": "TC-UI-DIS-BATCH-003",
+            "title": "Розбір: дві техкарти за день зберігаються з окремими партіями",
+            "status": "PASS",
+            "actualResult": null,
+            "comment": null,
+            "defectId": null,
+            "automationTestId": "TC-UI-DIS-BATCH-003",
+            "executedAt": "2026-10-16T14:09:17"
+          },
+          {
+            "id": 18729,
+            "testId": "TC-UI-DIS-BATCH-004",
+            "title": "Розбір: одна техкарта та зміна ресурсу не залишають старий ID",
+            "status": "PASS",
+            "actualResult": null,
+            "comment": null,
+            "defectId": null,
+            "automationTestId": "TC-UI-DIS-BATCH-004",
+            "executedAt": "2026-10-16T14:06:34"
+          },
+          {
+            "id": 18730,
+            "testId": "TC-UI-DIS-BATCH-005",
+            "title": "Розбір: зміна локації оновлює лише автоматичний номер",
+            "status": "FAIL",
+            "actualResult": "Дефект dev: після зміни робочої локації 3662→3663 номер лишився Р-16.10.2026-3662 замість Р-16.10.2026-3663. Повторено двічі. Timeout очікування актуального номера; скриншот docs/audits/2026-10-16/auto-batch-evidence/disassemble-location-stale-number.png.",
+            "comment": null,
+            "defectId": null,
+            "automationTestId": "TC-UI-DIS-BATCH-005",
+            "executedAt": "2026-10-16T14:06:40"
+          },
+          {
+            "id": 18731,
+            "testId": "TC-UI-PROD-BATCH-010",
+            "title": "Виготовлення: перемикання трьох техкарт замінює ID у номері",
+            "status": "PASS",
+            "actualResult": null,
+            "comment": null,
+            "defectId": null,
+            "automationTestId": "TC-UI-PROD-BATCH-010",
+            "executedAt": "2026-10-16T14:06:56"
+          },
+          {
+            "id": 18732,
+            "testId": "TC-UI-PROD-BATCH-011",
+            "title": "Виготовлення: дві техкарти за день створюють окремі партії",
+            "status": "PASS",
+            "actualResult": null,
+            "comment": null,
+            "defectId": null,
+            "automationTestId": "TC-UI-PROD-BATCH-011",
+            "executedAt": "2026-10-16T14:07:03"
+          },
+          {
+            "id": 18733,
+            "testId": "TC-UI-PROD-BATCH-012",
+            "title": "Виготовлення: зміна ресурсу прибирає ID попередньої техкарти",
+            "status": "PASS",
+            "actualResult": null,
+            "comment": null,
+            "defectId": null,
+            "automationTestId": "TC-UI-PROD-BATCH-012",
+            "executedAt": "2026-10-16T14:07:19"
+          }
+        ]
+      }
+    },
+    {
+      "featureId": "REQ-MFG-002-01",
+      "data": {
+        "id": 116,
+        "name": "AUTO Автономер партії — dev 16.10.2026 — REQ-MFG-002-01",
+        "status": "COMPLETED",
+        "environment": "dev",
+        "version": null,
+        "assignee": "autotest",
+        "testPlanId": 26,
+        "testPlanName": "AUTO TP REQ-MFG-002-01",
+        "startedAt": "2026-10-16T11:10:07.019131",
+        "completedAt": "2026-10-16T11:10:07.270518",
+        "createdAt": "2026-10-16T11:10:07.019319",
+        "items": [
+          {
+            "id": 18734,
+            "testId": "TC-UI-PROD-BATCH-006",
+            "title": "Виготовлення: автономер враховує дату, локацію, ресурс та ID техкарти",
+            "status": "PASS",
+            "actualResult": null,
+            "comment": null,
+            "defectId": null,
+            "automationTestId": "TC-UI-PROD-BATCH-006",
+            "executedAt": "2026-10-16T14:06:25"
+          },
+          {
+            "id": 18735,
+            "testId": "TC-UI-PROD-BATCH-007",
+            "title": "Вибір продукту й техкарти зберігає ручний номер партії",
+            "status": "PASS",
+            "actualResult": null,
+            "comment": null,
+            "defectId": null,
+            "automationTestId": "TC-UI-PROD-BATCH-007",
+            "executedAt": "2026-10-16T14:06:32"
+          },
+          {
+            "id": 18736,
+            "testId": "TC-UI-PROD-BATCH-008",
+            "title": "Зміна дати перегенеровує номер із ID вибраної техкарти",
+            "status": "PASS",
+            "actualResult": null,
+            "comment": null,
+            "defectId": null,
+            "automationTestId": "TC-UI-PROD-BATCH-008",
+            "executedAt": "2026-10-16T14:06:39"
+          },
+          {
+            "id": 18737,
+            "testId": "TC-UI-PROD-BATCH-009",
+            "title": "Зміна локації оновлює запропонований номер і зберігає власний",
+            "status": "PASS",
+            "actualResult": null,
+            "comment": null,
+            "defectId": null,
+            "automationTestId": "TC-UI-PROD-BATCH-009",
+            "executedAt": "2026-10-16T14:06:47"
+          }
+        ]
+      }
+    }
+  ]
+}

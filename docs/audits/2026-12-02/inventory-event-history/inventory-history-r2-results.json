@@ -1,0 +1,315 @@
+{
+  "suite": "inventory-history-r2",
+  "environment": "dev",
+  "testng": {
+    "statuses": {
+      "PASS": 11,
+      "FAIL": 3
+    },
+    "total": "14"
+  },
+  "configuration": [],
+  "cleanup": [
+    "Archived location 14769",
+    "archived location 14776",
+    "archived location 14777",
+    "archived location 14778",
+    "archived location 14779",
+    "archived location 14780",
+    "archived location 14781",
+    "archived location 14782",
+    "archived location 14783",
+    "archived location 14784",
+    "archived location 14788",
+    "archived location 14789",
+    "archived location 14790",
+    "archived location 14791",
+    "archived location 14792",
+    "archived location 14793",
+    "archived location 14798",
+    "archived location 14799",
+    "archived location 14800",
+    "archived location 14804",
+    "archived location 14805",
+    "archived location 14806",
+    "archived location 14815",
+    "archived location 14816",
+    "archived location 14817"
+  ],
+  "attachments": [
+    {
+      "testId": "TC-INV-COMMENTS-UI-010",
+      "title": "Requested changes and edit history in journal card",
+      "file": "inventory-history-r2/TC-INV-COMMENTS-UI-010-87e71f29-6e8c-4855-ae07-e429d9628e6c-attachment.png"
+    },
+    {
+      "testId": "TC-INV-COMMENTS-UI-010",
+      "title": "History above comment in reject",
+      "file": "inventory-history-r2/TC-INV-COMMENTS-UI-010-3d64e127-b133-41e6-b1f0-ab190e9fa8d5-attachment.png"
+    },
+    {
+      "testId": "TC-INV-COMMENTS-UI-010",
+      "title": "History above comment in apply",
+      "file": "inventory-history-r2/TC-INV-COMMENTS-UI-010-34a0ff19-52da-46ea-91fe-47c55e766651-attachment.png"
+    },
+    {
+      "testId": "TC-INV-COMMENTS-UI-010",
+      "title": "History above comment in revert",
+      "file": "inventory-history-r2/TC-INV-COMMENTS-UI-010-19d47ef5-9685-4573-a947-447edd79370d-attachment.png"
+    },
+    {
+      "testId": "TC-INV-COMMENTS-UI-010",
+      "title": "History after UI revert",
+      "file": "inventory-history-r2/TC-INV-COMMENTS-UI-010-1e18f70c-cc09-4d01-a080-db0a3b1db799-attachment.png"
+    },
+    {
+      "testId": "TC-INV-COMMENTS-UI-010",
+      "title": "TC-INV-COMMENTS-UI-010 - final state",
+      "file": "inventory-history-r2/TC-INV-COMMENTS-UI-010-751c5940-bed3-4d0f-bd50-c38a281a1e9d-attachment.png"
+    },
+    {
+      "testId": "TC-INV-COMMENTS-API-004",
+      "title": "Concurrent HTTP intervals (monotonic ns)",
+      "file": "inventory-history-r2/TC-INV-COMMENTS-API-004-651fd1fe-7da7-492b-8717-6074f2b2931b-attachment.txt"
+    },
+    {
+      "testId": "TC-INV-COMMENTS-API-004",
+      "title": "Stored events after both requests",
+      "file": "inventory-history-r2/TC-INV-COMMENTS-API-004-34496aa6-a3d7-4584-b55f-c0b7664159a0-attachment.txt"
+    },
+    {
+      "testId": "TC-INV-COMMENTS-API-004",
+      "title": "Stock after both requests",
+      "file": "inventory-history-r2/TC-INV-COMMENTS-API-004-84d725ff-ad26-4137-8854-99ede75696d9-attachment.txt"
+    },
+    {
+      "testId": "TC-INV-COMMENTS-UI-004",
+      "title": "TC-INV-COMMENTS-UI-empty — no hover",
+      "file": "inventory-history-r2/TC-INV-COMMENTS-UI-004-c2cf79f5-e73f-448f-9708-49c83b59acd4-attachment.png"
+    },
+    {
+      "testId": "TC-INV-COMMENTS-UI-004",
+      "title": "TC-INV-COMMENTS-UI-004 — no hover",
+      "file": "inventory-history-r2/TC-INV-COMMENTS-UI-004-e1eed968-bd75-4ea2-bf49-a25ffad8eaa3-attachment.png"
+    },
+    {
+      "testId": "TC-INV-COMMENTS-UI-004",
+      "title": "TC-INV-COMMENTS-UI-004 - final state",
+      "file": "inventory-history-r2/TC-INV-COMMENTS-UI-004-05c5e0ed-7034-4c0e-9d7f-8d9f37ce340b-attachment.png"
+    },
+    {
+      "testId": "TC-INV-COMMENTS-UI-005",
+      "title": "TC-INV-COMMENTS-UI-005 — no hover",
+      "file": "inventory-history-r2/TC-INV-COMMENTS-UI-005-6be3279a-6670-4333-a470-5b789b242d2f-attachment.png"
+    },
+    {
+      "testId": "TC-INV-COMMENTS-UI-005",
+      "title": "TC-INV-COMMENTS-UI-005 - final state",
+      "file": "inventory-history-r2/TC-INV-COMMENTS-UI-005-e4ccb0b9-ad9e-43dd-8a6a-c90e1ea3923e-attachment.png"
+    },
+    {
+      "testId": "TC-INV-COMMENTS-UI-006",
+      "title": "TC-INV-COMMENTS-UI-complete — no hover",
+      "file": "inventory-history-r2/TC-INV-COMMENTS-UI-006-d4be9352-61dd-4738-ad1b-310b063429d3-attachment.png"
+    },
+    {
+      "testId": "TC-INV-COMMENTS-UI-006",
+      "title": "TC-INV-COMMENTS-UI-long — no hover",
+      "file": "inventory-history-r2/TC-INV-COMMENTS-UI-006-d917dd6c-0ba5-406e-8147-348b64fab9c6-attachment.png"
+    },
+    {
+      "testId": "TC-INV-COMMENTS-UI-006",
+      "title": "TC-INV-COMMENTS-UI-empty — no hover",
+      "file": "inventory-history-r2/TC-INV-COMMENTS-UI-006-a1b5f261-f6db-4e56-ad11-7966543d5bb8-attachment.png"
+    },
+    {
+      "testId": "TC-INV-COMMENTS-UI-006",
+      "title": "TC-INV-COMMENTS-UI-manual — no hover",
+      "file": "inventory-history-r2/TC-INV-COMMENTS-UI-006-aed43046-1589-4756-bf14-8a22ac7fa925-attachment.png"
+    },
+    {
+      "testId": "TC-INV-COMMENTS-UI-006",
+      "title": "TC-INV-COMMENTS-UI-rejected — no hover",
+      "file": "inventory-history-r2/TC-INV-COMMENTS-UI-006-29f37f04-f8de-4dd3-ba3a-68210eebf706-attachment.png"
+    },
+    {
+      "testId": "TC-INV-COMMENTS-UI-006",
+      "title": "TC-INV-COMMENTS-UI-006 — no hover",
+      "file": "inventory-history-r2/TC-INV-COMMENTS-UI-006-035d1025-c7e0-4f4d-9d9a-7893e73dc126-attachment.png"
+    },
+    {
+      "testId": "TC-INV-COMMENTS-UI-006",
+      "title": "TC-INV-COMMENTS-UI-006 - final state",
+      "file": "inventory-history-r2/TC-INV-COMMENTS-UI-006-b8cf7ccd-b16c-4ee2-89d2-01c083bbed5a-attachment.png"
+    },
+    {
+      "testId": "TC-INV-COMMENTS-UI-003",
+      "title": "TC-INV-COMMENTS-UI-manual — no hover",
+      "file": "inventory-history-r2/TC-INV-COMMENTS-UI-003-752e3842-a192-478c-b91d-8f0ac309f2ed-attachment.png"
+    },
+    {
+      "testId": "TC-INV-COMMENTS-UI-003",
+      "title": "TC-INV-COMMENTS-UI-003 — no hover",
+      "file": "inventory-history-r2/TC-INV-COMMENTS-UI-003-35364517-5a2d-4262-835c-6b072f6412ec-attachment.png"
+    },
+    {
+      "testId": "TC-INV-COMMENTS-UI-003",
+      "title": "TC-INV-COMMENTS-UI-003 - final state",
+      "file": "inventory-history-r2/TC-INV-COMMENTS-UI-003-cefa690d-8979-43f0-b417-423edd00c20d-attachment.png"
+    },
+    {
+      "testId": "TC-INV-COMMENTS-UI-009",
+      "title": "History above comment in open",
+      "file": "inventory-history-r2/TC-INV-COMMENTS-UI-009-758a7862-925a-456d-bccf-6a9fbfc1f80e-attachment.png"
+    },
+    {
+      "testId": "TC-INV-COMMENTS-UI-009",
+      "title": "History above comment in close",
+      "file": "inventory-history-r2/TC-INV-COMMENTS-UI-009-09a8fa26-67f9-4d7f-996b-65348a668f96-attachment.png"
+    },
+    {
+      "testId": "TC-INV-COMMENTS-UI-009",
+      "title": "History above comment in open",
+      "file": "inventory-history-r2/TC-INV-COMMENTS-UI-009-28657229-0a40-4da8-80d0-51dff5e16ba7-attachment.png"
+    },
+    {
+      "testId": "TC-INV-COMMENTS-UI-009",
+      "title": "History above comment in close",
+      "file": "inventory-history-r2/TC-INV-COMMENTS-UI-009-44b455ea-c61e-4490-845b-0326c3673d95-attachment.png"
+    },
+    {
+      "testId": "TC-INV-COMMENTS-UI-009",
+      "title": "TC-INV-COMMENTS-UI-009 - final state",
+      "file": "inventory-history-r2/TC-INV-COMMENTS-UI-009-a713eb67-095c-4908-a23a-1e44845e27a6-attachment.png"
+    },
+    {
+      "testId": "TC-INV-COMMENTS-UI-008",
+      "title": "TC-INV-COMMENTS-UI-008 - failure",
+      "file": "inventory-history-r2/TC-INV-COMMENTS-UI-008-c209e21a-4f0f-486e-9f48-1fa9ff9cb560-attachment.png"
+    },
+    {
+      "testId": "TC-INV-COMMENTS-UI-001",
+      "title": "TC-INV-COMMENTS-UI-complete — no hover",
+      "file": "inventory-history-r2/TC-INV-COMMENTS-UI-001-d89f9060-b4c9-40b7-8d4c-4426e97d5bbf-attachment.png"
+    },
+    {
+      "testId": "TC-INV-COMMENTS-UI-001",
+      "title": "TC-INV-COMMENTS-UI-001 — no hover",
+      "file": "inventory-history-r2/TC-INV-COMMENTS-UI-001-17ab07f8-4351-4e34-87b8-8ceed609b6b0-attachment.png"
+    },
+    {
+      "testId": "TC-INV-COMMENTS-UI-001",
+      "title": "TC-INV-COMMENTS-UI-001 - final state",
+      "file": "inventory-history-r2/TC-INV-COMMENTS-UI-001-ced19034-a9ef-4ec3-9062-b8d35ca25989-attachment.png"
+    },
+    {
+      "testId": "TC-INV-COMMENTS-UI-007",
+      "title": "TC-INV-COMMENTS-UI-007 - failure",
+      "file": "inventory-history-r2/TC-INV-COMMENTS-UI-007-21f8ed34-7c16-4681-ae76-df1b7d99a6ad-attachment.png"
+    },
+    {
+      "testId": "TC-INV-COMMENTS-UI-002",
+      "title": "TC-INV-COMMENTS-UI-rejected — no hover",
+      "file": "inventory-history-r2/TC-INV-COMMENTS-UI-002-8477c78c-2b79-43b2-8324-2cca74f301e0-attachment.png"
+    },
+    {
+      "testId": "TC-INV-COMMENTS-UI-002",
+      "title": "TC-INV-COMMENTS-UI-002 — no hover",
+      "file": "inventory-history-r2/TC-INV-COMMENTS-UI-002-a4eec083-aace-45ef-b2e8-aed96c12f9c8-attachment.png"
+    },
+    {
+      "testId": "TC-INV-COMMENTS-UI-002",
+      "title": "TC-INV-COMMENTS-UI-002 - final state",
+      "file": "inventory-history-r2/TC-INV-COMMENTS-UI-002-fa13adbd-67c8-4a12-964d-ed75849634b7-attachment.png"
+    }
+  ],
+  "results": [
+    {
+      "testCaseId": "TC-INV-COMMENTS-API-001",
+      "status": "PASS",
+      "durationMs": 10968,
+      "executedAt": "2026-12-02T16:57:22"
+    },
+    {
+      "testCaseId": "TC-INV-COMMENTS-API-002",
+      "status": "PASS",
+      "durationMs": 11510,
+      "executedAt": "2026-12-02T16:57:51"
+    },
+    {
+      "testCaseId": "TC-INV-COMMENTS-API-003",
+      "status": "PASS",
+      "durationMs": 9465,
+      "executedAt": "2026-12-02T16:56:34"
+    },
+    {
+      "testCaseId": "TC-INV-COMMENTS-API-004",
+      "status": "FAIL",
+      "durationMs": 3682,
+      "executedAt": "2026-12-02T16:57:01",
+      "errorMessage": "\r\nExpecting actual:\r\n  [200, 200]\r\nto contain exactly in any order:\r\n  [200, 409]\r\nelements not found:\r\n  [409]\r\nand elements not expected:\r\n  [200]\r\n"
+    },
+    {
+      "testCaseId": "TC-INV-COMMENTS-UI-001",
+      "status": "PASS",
+      "durationMs": 10102,
+      "executedAt": "2026-12-02T16:55:16"
+    },
+    {
+      "testCaseId": "TC-INV-COMMENTS-UI-002",
+      "status": "PASS",
+      "durationMs": 7154,
+      "executedAt": "2026-12-02T16:56:08"
+    },
+    {
+      "testCaseId": "TC-INV-COMMENTS-UI-003",
+      "status": "PASS",
+      "durationMs": 5137,
+      "executedAt": "2026-12-02T16:55:51"
+    },
+    {
+      "testCaseId": "TC-INV-COMMENTS-UI-004",
+      "status": "PASS",
+      "durationMs": 6187,
+      "executedAt": "2026-12-02T16:55:59"
+    },
+    {
+      "testCaseId": "TC-INV-COMMENTS-UI-005",
+      "status": "PASS",
+      "durationMs": 4048,
+      "executedAt": "2026-12-02T16:55:43"
+    },
+    {
+      "testCaseId": "TC-INV-COMMENTS-UI-006",
+      "status": "PASS",
+      "durationMs": 12127,
+      "executedAt": "2026-12-02T16:55:29"
+    },
+    {
+      "testCaseId": "TC-INV-COMMENTS-UI-007",
+      "status": "FAIL",
+      "durationMs": 47568,
+      "executedAt": "2026-12-02T16:59:52",
+      "errorMessage": "Error {\n  message='Timeout 30000ms exceeded.\n  name='TimeoutError\n  stack='TimeoutError: Timeout 30000ms exceeded.\n    at ProgressController.run (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-5647671641864779407\\package\\lib\\server\\progress.js:75:26)\n    at Frame.waitForSelector (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-5647671641864779407\\package\\lib\\server\\frames.js:628:23)\n    at FrameDispatcher.waitForSelector (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-5647671641864779407\\package\\lib\\server\\dispatchers\\frameDispatcher.js:107:103)\n    at FrameDispatcher._handleCommand (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-5647671641864779407\\package\\lib\\server\\dispatchers\\dispatcher.js:94:40)\n    at DispatcherConnection.dispatch (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-5647671641864779407\\package\\lib\\server\\dispatchers\\dispatcher.js:361:39)\n}\nCall log:\n-   - waiting for getByText(Pattern.compile(\"^(Управління запасами|Ресурси та залишки)\")) to be visible\n"
+    },
+    {
+      "testCaseId": "TC-INV-COMMENTS-UI-008",
+      "status": "FAIL",
+      "durationMs": 44858,
+      "executedAt": "2026-12-02T17:01:02",
+      "errorMessage": "Error {\n  message='Timeout 30000ms exceeded.\n  name='TimeoutError\n  stack='TimeoutError: Timeout 30000ms exceeded.\n    at ProgressController.run (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-5647671641864779407\\package\\lib\\server\\progress.js:75:26)\n    at Frame.waitForSelector (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-5647671641864779407\\package\\lib\\server\\frames.js:628:23)\n    at FrameDispatcher.waitForSelector (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-5647671641864779407\\package\\lib\\server\\dispatchers\\frameDispatcher.js:107:103)\n    at FrameDispatcher._handleCommand (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-5647671641864779407\\package\\lib\\server\\dispatchers\\dispatcher.js:94:40)\n    at DispatcherConnection.dispatch (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-5647671641864779407\\package\\lib\\server\\dispatchers\\dispatcher.js:361:39)\n}\nCall log:\n-   - waiting for getByText(Pattern.compile(\"^(Управління запасами|Ресурси та залишки)\")) to be visible\n"
+    },
+    {
+      "testCaseId": "TC-INV-COMMENTS-UI-009",
+      "status": "PASS",
+      "durationMs": 17963,
+      "executedAt": "2026-12-02T16:58:20"
+    },
+    {
+      "testCaseId": "TC-INV-COMMENTS-UI-010",
+      "status": "PASS",
+      "durationMs": 34850,
+      "executedAt": "2026-12-02T16:58:56"
+    }
+  ]
+}

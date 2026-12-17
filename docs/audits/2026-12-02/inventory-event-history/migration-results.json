@@ -1,0 +1,27 @@
+{
+  "suite": "migration",
+  "environment": "local-postgresql-17",
+  "testng": {
+    "statuses": {
+      "PASS": 1
+    },
+    "total": "1"
+  },
+  "configuration": [],
+  "cleanup": [],
+  "attachments": [
+    {
+      "testId": "TC-INV-COMMENTS-API-005",
+      "title": "Migrated event rows",
+      "file": "migration/TC-INV-COMMENTS-API-005-945ce6be-3a8a-4c45-a236-8cac1418c2f6-attachment.txt"
+    }
+  ],
+  "results": [
+    {
+      "testCaseId": "TC-INV-COMMENTS-API-005",
+      "status": "PASS",
+      "durationMs": 2689,
+      "executedAt": "2026-12-02T16:51:27"
+    }
+  ]
+}

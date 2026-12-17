@@ -1,0 +1,44 @@
+[
+  {
+    "run": "receipt-current-dev-20261029",
+    "method": "cleanupReceivedDateStorages",
+    "status": "passed",
+    "attachments": [
+      {
+        "name": "Receipt cleanup verified",
+        "source": "f0d9b6ac-efa3-4447-aaec-dbcb47734632-attachment.txt",
+        "type": "text/plain"
+      }
+    ]
+  },
+  {
+    "run": "receipt-current-dev-20261029",
+    "method": "cleanupReceivedDateUiStorages",
+    "status": "passed",
+    "attachments": [
+      {
+        "name": "Receipt cleanup verified",
+        "source": "50a13042-6b91-4ab9-a8c6-1926de178b70-attachment.txt",
+        "type": "text/plain"
+      }
+    ]
+  },
+  {
+    "run": "receipt-current-adjacent-20261029",
+    "method": "cleanupActors",
+    "status": "passed",
+    "attachments": []
+  },
+  {
+    "run": "receipt-current-adjacent-20261029",
+    "method": "cleanupReceivedDateStorages",
+    "status": "passed",
+    "attachments": [
+      {
+        "name": "Receipt cleanup verified",
+        "source": "7a0aba2f-79ce-40f2-9782-4e7d2c71651e-attachment.txt",
+        "type": "text/plain"
+      }
+    ]
+  }
+]

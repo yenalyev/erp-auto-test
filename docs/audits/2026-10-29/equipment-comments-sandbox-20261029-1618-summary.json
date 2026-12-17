@@ -1,0 +1,2086 @@
+{
+  "run": "sandbox-20261029-1618",
+  "totals": {
+    "ignored": "0",
+    "total": "35",
+    "passed": "0",
+    "failed": "0",
+    "skipped": "35"
+  },
+  "methods": [
+    {
+      "className": "com.erp.tests.ui.EquipmentCommentUiTest",
+      "method": "baseTestClassSetup",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 35,
+      "startedAt": "2026-10-29T16:21:45 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.ui.EquipmentCommentUiTest",
+      "method": "testSetup",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 216,
+      "startedAt": "2026-10-29T16:21:45 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.ui.EquipmentCommentUiTest",
+      "method": "prepareComments",
+      "status": "FAIL",
+      "config": true,
+      "durationMs": 331,
+      "startedAt": "2026-10-29T16:21:45 EET",
+      "parameters": [],
+      "error": "Error {\n  message='net::ERR_NAME_NOT_RESOLVED at https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs\n  name='Error\n  stack='Error: net::ERR_NAME_NOT_RESOLVED at https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs\n    at FrameSession._navigate (C:\\Users\\gigam\\AppData\\Local\\Packages\\sandbox.{4e232110-b038-4509-bb85-160a4043e3e9}\\AC\\Temp\\playwright-java-7048274571648251719\\package\\lib\\server\\chromium\\crPage.js:496:35)\n    at async Frame._gotoAction (C:\\Users\\gigam\\AppData\\Local\\Packages\\sandbox.{4e232110-b038-4509-bb85-160a4043e3e9}\\AC\\Temp\\playwright-java-7048274571648251719\\package\\lib\\server\\frames.js:539:28)\n}\nCall log:\n-   - navigating to \"https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs\", waiting until \"domcontentloaded\""
+    },
+    {
+      "className": "com.erp.tests.ui.EquipmentCommentUiTest",
+      "method": "assignmentAndReturnExposeOptionalComments",
+      "status": "SKIP",
+      "config": false,
+      "durationMs": 0,
+      "startedAt": "2026-10-29T16:21:45 EET",
+      "parameters": [],
+      "error": "Error {\n  message='net::ERR_NAME_NOT_RESOLVED at https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs\n  name='Error\n  stack='Error: net::ERR_NAME_NOT_RESOLVED at https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs\n    at FrameSession._navigate (C:\\Users\\gigam\\AppData\\Local\\Packages\\sandbox.{4e232110-b038-4509-bb85-160a4043e3e9}\\AC\\Temp\\playwright-java-7048274571648251719\\package\\lib\\server\\chromium\\crPage.js:496:35)\n    at async Frame._gotoAction (C:\\Users\\gigam\\AppData\\Local\\Packages\\sandbox.{4e232110-b038-4509-bb85-160a4043e3e9}\\AC\\Temp\\playwright-java-7048274571648251719\\package\\lib\\server\\frames.js:539:28)\n}\nCall log:\n-   - navigating to \"https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs\", waiting until \"domcontentloaded\""
+    },
+    {
+      "className": "com.erp.tests.ui.EquipmentCommentUiTest",
+      "method": "cleanupComments",
+      "status": "FAIL",
+      "config": true,
+      "durationMs": 270,
+      "startedAt": "2026-10-29T16:21:45 EET",
+      "parameters": [],
+      "error": "Comment fixture cleanup failed: eqcomment-d38b630b"
+    },
+    {
+      "className": "com.erp.tests.ui.EquipmentCommentUiTest",
+      "method": "uiTestTeardown",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 37,
+      "startedAt": "2026-10-29T16:21:46 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.ui.EquipmentCommentUiTest",
+      "method": "testSetup",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 325,
+      "startedAt": "2026-10-29T16:21:46 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.ui.EquipmentCommentUiTest",
+      "method": "testTeardown",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 0,
+      "startedAt": "2026-10-29T16:21:46 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.ui.EquipmentCommentUiTest",
+      "method": "prepareComments",
+      "status": "FAIL",
+      "config": true,
+      "durationMs": 314,
+      "startedAt": "2026-10-29T16:21:46 EET",
+      "parameters": [],
+      "error": "Error {\n  message='net::ERR_NAME_NOT_RESOLVED at https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs\n  name='Error\n  stack='Error: net::ERR_NAME_NOT_RESOLVED at https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs\n    at FrameSession._navigate (C:\\Users\\gigam\\AppData\\Local\\Packages\\sandbox.{4e232110-b038-4509-bb85-160a4043e3e9}\\AC\\Temp\\playwright-java-7048274571648251719\\package\\lib\\server\\chromium\\crPage.js:496:35)\n    at async Frame._gotoAction (C:\\Users\\gigam\\AppData\\Local\\Packages\\sandbox.{4e232110-b038-4509-bb85-160a4043e3e9}\\AC\\Temp\\playwright-java-7048274571648251719\\package\\lib\\server\\frames.js:539:28)\n}\nCall log:\n-   - navigating to \"https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs\", waiting until \"domcontentloaded\""
+    },
+    {
+      "className": "com.erp.tests.ui.EquipmentCommentUiTest",
+      "method": "operationCommentAppearsInBothHistories",
+      "status": "SKIP",
+      "config": false,
+      "durationMs": 0,
+      "startedAt": "2026-10-29T16:21:46 EET",
+      "parameters": [
+        "\n                ADDED\n              ",
+        "\n                Додано\n              "
+      ],
+      "error": "Error {\n  message='net::ERR_NAME_NOT_RESOLVED at https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs\n  name='Error\n  stack='Error: net::ERR_NAME_NOT_RESOLVED at https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs\n    at FrameSession._navigate (C:\\Users\\gigam\\AppData\\Local\\Packages\\sandbox.{4e232110-b038-4509-bb85-160a4043e3e9}\\AC\\Temp\\playwright-java-7048274571648251719\\package\\lib\\server\\chromium\\crPage.js:496:35)\n    at async Frame._gotoAction (C:\\Users\\gigam\\AppData\\Local\\Packages\\sandbox.{4e232110-b038-4509-bb85-160a4043e3e9}\\AC\\Temp\\playwright-java-7048274571648251719\\package\\lib\\server\\frames.js:539:28)\n}\nCall log:\n-   - navigating to \"https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs\", waiting until \"domcontentloaded\""
+    },
+    {
+      "className": "com.erp.tests.ui.EquipmentCommentUiTest",
+      "method": "cleanupComments",
+      "status": "FAIL",
+      "config": true,
+      "durationMs": 259,
+      "startedAt": "2026-10-29T16:21:46 EET",
+      "parameters": [],
+      "error": "Comment fixture cleanup failed: eqcomment-9bcfcc43"
+    },
+    {
+      "className": "com.erp.tests.ui.EquipmentCommentUiTest",
+      "method": "uiTestTeardown",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 36,
+      "startedAt": "2026-10-29T16:21:47 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.ui.EquipmentCommentUiTest",
+      "method": "testTeardown",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 0,
+      "startedAt": "2026-10-29T16:21:47 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.ui.EquipmentCommentUiTest",
+      "method": "testSetup",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 296,
+      "startedAt": "2026-10-29T16:21:47 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.ui.EquipmentCommentUiTest",
+      "method": "prepareComments",
+      "status": "FAIL",
+      "config": true,
+      "durationMs": 307,
+      "startedAt": "2026-10-29T16:21:47 EET",
+      "parameters": [],
+      "error": "Error {\n  message='net::ERR_NAME_NOT_RESOLVED at https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs\n  name='Error\n  stack='Error: net::ERR_NAME_NOT_RESOLVED at https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs\n    at FrameSession._navigate (C:\\Users\\gigam\\AppData\\Local\\Packages\\sandbox.{4e232110-b038-4509-bb85-160a4043e3e9}\\AC\\Temp\\playwright-java-7048274571648251719\\package\\lib\\server\\chromium\\crPage.js:496:35)\n    at async Frame._gotoAction (C:\\Users\\gigam\\AppData\\Local\\Packages\\sandbox.{4e232110-b038-4509-bb85-160a4043e3e9}\\AC\\Temp\\playwright-java-7048274571648251719\\package\\lib\\server\\frames.js:539:28)\n}\nCall log:\n-   - navigating to \"https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs\", waiting until \"domcontentloaded\""
+    },
+    {
+      "className": "com.erp.tests.ui.EquipmentCommentUiTest",
+      "method": "operationCommentAppearsInBothHistories",
+      "status": "SKIP",
+      "config": false,
+      "durationMs": 0,
+      "startedAt": "2026-10-29T16:21:47 EET",
+      "parameters": [
+        "\n                ASSIGNED\n              ",
+        "\n                Закріплено\n              "
+      ],
+      "error": "Comment fixture cleanup failed: eqcomment-9bcfcc43"
+    },
+    {
+      "className": "com.erp.tests.ui.EquipmentCommentUiTest",
+      "method": "cleanupComments",
+      "status": "FAIL",
+      "config": true,
+      "durationMs": 265,
+      "startedAt": "2026-10-29T16:21:47 EET",
+      "parameters": [],
+      "error": "Comment fixture cleanup failed: eqcomment-830c00a6"
+    },
+    {
+      "className": "com.erp.tests.ui.EquipmentCommentUiTest",
+      "method": "uiTestTeardown",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 31,
+      "startedAt": "2026-10-29T16:21:48 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.ui.EquipmentCommentUiTest",
+      "method": "testTeardown",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 0,
+      "startedAt": "2026-10-29T16:21:48 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.ui.EquipmentCommentUiTest",
+      "method": "testSetup",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 223,
+      "startedAt": "2026-10-29T16:21:48 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.ui.EquipmentCommentUiTest",
+      "method": "prepareComments",
+      "status": "FAIL",
+      "config": true,
+      "durationMs": 321,
+      "startedAt": "2026-10-29T16:21:48 EET",
+      "parameters": [],
+      "error": "Error {\n  message='net::ERR_NAME_NOT_RESOLVED at https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs\n  name='Error\n  stack='Error: net::ERR_NAME_NOT_RESOLVED at https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs\n    at FrameSession._navigate (C:\\Users\\gigam\\AppData\\Local\\Packages\\sandbox.{4e232110-b038-4509-bb85-160a4043e3e9}\\AC\\Temp\\playwright-java-7048274571648251719\\package\\lib\\server\\chromium\\crPage.js:496:35)\n    at async Frame._gotoAction (C:\\Users\\gigam\\AppData\\Local\\Packages\\sandbox.{4e232110-b038-4509-bb85-160a4043e3e9}\\AC\\Temp\\playwright-java-7048274571648251719\\package\\lib\\server\\frames.js:539:28)\n}\nCall log:\n-   - navigating to \"https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs\", waiting until \"domcontentloaded\""
+    },
+    {
+      "className": "com.erp.tests.ui.EquipmentCommentUiTest",
+      "method": "operationCommentAppearsInBothHistories",
+      "status": "SKIP",
+      "config": false,
+      "durationMs": 0,
+      "startedAt": "2026-10-29T16:21:48 EET",
+      "parameters": [
+        "\n                RETURNED\n              ",
+        "\n                Повернено\n              "
+      ],
+      "error": "Comment fixture cleanup failed: eqcomment-9bcfcc43"
+    },
+    {
+      "className": "com.erp.tests.ui.EquipmentCommentUiTest",
+      "method": "cleanupComments",
+      "status": "FAIL",
+      "config": true,
+      "durationMs": 308,
+      "startedAt": "2026-10-29T16:21:49 EET",
+      "parameters": [],
+      "error": "Comment fixture cleanup failed: eqcomment-76c7bfec"
+    },
+    {
+      "className": "com.erp.tests.ui.EquipmentCommentUiTest",
+      "method": "uiTestTeardown",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 35,
+      "startedAt": "2026-10-29T16:21:49 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.ui.EquipmentCommentUiTest",
+      "method": "testTeardown",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 6,
+      "startedAt": "2026-10-29T16:21:49 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.ui.EquipmentCommentUiTest",
+      "method": "testSetup",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 227,
+      "startedAt": "2026-10-29T16:21:49 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.ui.EquipmentCommentUiTest",
+      "method": "prepareComments",
+      "status": "FAIL",
+      "config": true,
+      "durationMs": 279,
+      "startedAt": "2026-10-29T16:21:49 EET",
+      "parameters": [],
+      "error": "Error {\n  message='net::ERR_NAME_NOT_RESOLVED at https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs\n  name='Error\n  stack='Error: net::ERR_NAME_NOT_RESOLVED at https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs\n    at FrameSession._navigate (C:\\Users\\gigam\\AppData\\Local\\Packages\\sandbox.{4e232110-b038-4509-bb85-160a4043e3e9}\\AC\\Temp\\playwright-java-7048274571648251719\\package\\lib\\server\\chromium\\crPage.js:496:35)\n    at async Frame._gotoAction (C:\\Users\\gigam\\AppData\\Local\\Packages\\sandbox.{4e232110-b038-4509-bb85-160a4043e3e9}\\AC\\Temp\\playwright-java-7048274571648251719\\package\\lib\\server\\frames.js:539:28)\n}\nCall log:\n-   - navigating to \"https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs\", waiting until \"domcontentloaded\""
+    },
+    {
+      "className": "com.erp.tests.ui.EquipmentCommentUiTest",
+      "method": "operationCommentAppearsInBothHistories",
+      "status": "SKIP",
+      "config": false,
+      "durationMs": 0,
+      "startedAt": "2026-10-29T16:21:49 EET",
+      "parameters": [
+        "\n                BROKEN\n              ",
+        "\n                Пошкоджено\n              "
+      ],
+      "error": "Comment fixture cleanup failed: eqcomment-76c7bfec"
+    },
+    {
+      "className": "com.erp.tests.ui.EquipmentCommentUiTest",
+      "method": "cleanupComments",
+      "status": "FAIL",
+      "config": true,
+      "durationMs": 265,
+      "startedAt": "2026-10-29T16:21:50 EET",
+      "parameters": [],
+      "error": "Comment fixture cleanup failed: eqcomment-a152a2ee"
+    },
+    {
+      "className": "com.erp.tests.ui.EquipmentCommentUiTest",
+      "method": "uiTestTeardown",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 47,
+      "startedAt": "2026-10-29T16:21:50 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.ui.EquipmentCommentUiTest",
+      "method": "testTeardown",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 3,
+      "startedAt": "2026-10-29T16:21:50 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.ui.EquipmentCommentUiTest",
+      "method": "testSetup",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 391,
+      "startedAt": "2026-10-29T16:21:50 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.ui.EquipmentCommentUiTest",
+      "method": "prepareComments",
+      "status": "FAIL",
+      "config": true,
+      "durationMs": 318,
+      "startedAt": "2026-10-29T16:21:50 EET",
+      "parameters": [],
+      "error": "Error {\n  message='net::ERR_NAME_NOT_RESOLVED at https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs\n  name='Error\n  stack='Error: net::ERR_NAME_NOT_RESOLVED at https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs\n    at FrameSession._navigate (C:\\Users\\gigam\\AppData\\Local\\Packages\\sandbox.{4e232110-b038-4509-bb85-160a4043e3e9}\\AC\\Temp\\playwright-java-7048274571648251719\\package\\lib\\server\\chromium\\crPage.js:496:35)\n    at async Frame._gotoAction (C:\\Users\\gigam\\AppData\\Local\\Packages\\sandbox.{4e232110-b038-4509-bb85-160a4043e3e9}\\AC\\Temp\\playwright-java-7048274571648251719\\package\\lib\\server\\frames.js:539:28)\n}\nCall log:\n-   - navigating to \"https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs\", waiting until \"domcontentloaded\""
+    },
+    {
+      "className": "com.erp.tests.ui.EquipmentCommentUiTest",
+      "method": "operationCommentAppearsInBothHistories",
+      "status": "SKIP",
+      "config": false,
+      "durationMs": 0,
+      "startedAt": "2026-10-29T16:21:51 EET",
+      "parameters": [
+        "\n                REPAIRED\n              ",
+        "\n                Відремонтовано\n              "
+      ],
+      "error": "Comment fixture cleanup failed: eqcomment-76c7bfec"
+    },
+    {
+      "className": "com.erp.tests.ui.EquipmentCommentUiTest",
+      "method": "cleanupComments",
+      "status": "FAIL",
+      "config": true,
+      "durationMs": 271,
+      "startedAt": "2026-10-29T16:21:51 EET",
+      "parameters": [],
+      "error": "Comment fixture cleanup failed: eqcomment-02d09acf"
+    },
+    {
+      "className": "com.erp.tests.ui.EquipmentCommentUiTest",
+      "method": "uiTestTeardown",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 39,
+      "startedAt": "2026-10-29T16:21:51 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.ui.EquipmentCommentUiTest",
+      "method": "testTeardown",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 0,
+      "startedAt": "2026-10-29T16:21:51 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.ui.EquipmentCommentUiTest",
+      "method": "testSetup",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 269,
+      "startedAt": "2026-10-29T16:21:51 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.ui.EquipmentCommentUiTest",
+      "method": "prepareComments",
+      "status": "FAIL",
+      "config": true,
+      "durationMs": 273,
+      "startedAt": "2026-10-29T16:21:51 EET",
+      "parameters": [],
+      "error": "Error {\n  message='net::ERR_NAME_NOT_RESOLVED at https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs\n  name='Error\n  stack='Error: net::ERR_NAME_NOT_RESOLVED at https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs\n    at FrameSession._navigate (C:\\Users\\gigam\\AppData\\Local\\Packages\\sandbox.{4e232110-b038-4509-bb85-160a4043e3e9}\\AC\\Temp\\playwright-java-7048274571648251719\\package\\lib\\server\\chromium\\crPage.js:496:35)\n    at async Frame._gotoAction (C:\\Users\\gigam\\AppData\\Local\\Packages\\sandbox.{4e232110-b038-4509-bb85-160a4043e3e9}\\AC\\Temp\\playwright-java-7048274571648251719\\package\\lib\\server\\frames.js:539:28)\n}\nCall log:\n-   - navigating to \"https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs\", waiting until \"domcontentloaded\""
+    },
+    {
+      "className": "com.erp.tests.ui.EquipmentCommentUiTest",
+      "method": "operationCommentAppearsInBothHistories",
+      "status": "SKIP",
+      "config": false,
+      "durationMs": 0,
+      "startedAt": "2026-10-29T16:21:52 EET",
+      "parameters": [
+        "\n                WRITE_OFF\n              ",
+        "\n                Списано\n              "
+      ],
+      "error": "Comment fixture cleanup failed: eqcomment-76c7bfec"
+    },
+    {
+      "className": "com.erp.tests.ui.EquipmentCommentUiTest",
+      "method": "cleanupComments",
+      "status": "FAIL",
+      "config": true,
+      "durationMs": 272,
+      "startedAt": "2026-10-29T16:21:52 EET",
+      "parameters": [],
+      "error": "Comment fixture cleanup failed: eqcomment-7a62aeef"
+    },
+    {
+      "className": "com.erp.tests.ui.EquipmentCommentUiTest",
+      "method": "uiTestTeardown",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 44,
+      "startedAt": "2026-10-29T16:21:52 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.ui.EquipmentCommentUiTest",
+      "method": "testTeardown",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 1,
+      "startedAt": "2026-10-29T16:21:52 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.ui.EquipmentCommentUiTest",
+      "method": "testSetup",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 238,
+      "startedAt": "2026-10-29T16:21:52 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.ui.EquipmentCommentUiTest",
+      "method": "prepareComments",
+      "status": "FAIL",
+      "config": true,
+      "durationMs": 304,
+      "startedAt": "2026-10-29T16:21:52 EET",
+      "parameters": [],
+      "error": "Error {\n  message='net::ERR_NAME_NOT_RESOLVED at https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs\n  name='Error\n  stack='Error: net::ERR_NAME_NOT_RESOLVED at https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs\n    at FrameSession._navigate (C:\\Users\\gigam\\AppData\\Local\\Packages\\sandbox.{4e232110-b038-4509-bb85-160a4043e3e9}\\AC\\Temp\\playwright-java-7048274571648251719\\package\\lib\\server\\chromium\\crPage.js:496:35)\n    at async Frame._gotoAction (C:\\Users\\gigam\\AppData\\Local\\Packages\\sandbox.{4e232110-b038-4509-bb85-160a4043e3e9}\\AC\\Temp\\playwright-java-7048274571648251719\\package\\lib\\server\\frames.js:539:28)\n}\nCall log:\n-   - navigating to \"https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs\", waiting until \"domcontentloaded\""
+    },
+    {
+      "className": "com.erp.tests.ui.EquipmentCommentUiTest",
+      "method": "operationCommentAppearsInBothHistories",
+      "status": "SKIP",
+      "config": false,
+      "durationMs": 0,
+      "startedAt": "2026-10-29T16:21:53 EET",
+      "parameters": [
+        "\n                RESTORED\n              ",
+        "\n                Додано\n              "
+      ],
+      "error": "Comment fixture cleanup failed: eqcomment-76c7bfec"
+    },
+    {
+      "className": "com.erp.tests.ui.EquipmentCommentUiTest",
+      "method": "cleanupComments",
+      "status": "FAIL",
+      "config": true,
+      "durationMs": 258,
+      "startedAt": "2026-10-29T16:21:53 EET",
+      "parameters": [],
+      "error": "Comment fixture cleanup failed: eqcomment-3eda79f9"
+    },
+    {
+      "className": "com.erp.tests.ui.EquipmentCommentUiTest",
+      "method": "uiTestTeardown",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 38,
+      "startedAt": "2026-10-29T16:21:53 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.ui.EquipmentCommentUiTest",
+      "method": "testTeardown",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 1,
+      "startedAt": "2026-10-29T16:21:53 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.ui.EquipmentCommentUiTest",
+      "method": "testSetup",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 221,
+      "startedAt": "2026-10-29T16:21:53 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.ui.EquipmentCommentUiTest",
+      "method": "prepareComments",
+      "status": "FAIL",
+      "config": true,
+      "durationMs": 375,
+      "startedAt": "2026-10-29T16:21:53 EET",
+      "parameters": [],
+      "error": "Error {\n  message='net::ERR_NAME_NOT_RESOLVED at https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs\n  name='Error\n  stack='Error: net::ERR_NAME_NOT_RESOLVED at https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs\n    at FrameSession._navigate (C:\\Users\\gigam\\AppData\\Local\\Packages\\sandbox.{4e232110-b038-4509-bb85-160a4043e3e9}\\AC\\Temp\\playwright-java-7048274571648251719\\package\\lib\\server\\chromium\\crPage.js:496:35)\n    at async Frame._gotoAction (C:\\Users\\gigam\\AppData\\Local\\Packages\\sandbox.{4e232110-b038-4509-bb85-160a4043e3e9}\\AC\\Temp\\playwright-java-7048274571648251719\\package\\lib\\server\\frames.js:539:28)\n}\nCall log:\n-   - navigating to \"https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs\", waiting until \"domcontentloaded\""
+    },
+    {
+      "className": "com.erp.tests.ui.EquipmentCommentUiTest",
+      "method": "operationCommentAppearsInBothHistories",
+      "status": "SKIP",
+      "config": false,
+      "durationMs": 0,
+      "startedAt": "2026-10-29T16:21:54 EET",
+      "parameters": [
+        "\n                SENT\n              ",
+        "\n                Відправлено\n              "
+      ],
+      "error": "Comment fixture cleanup failed: eqcomment-76c7bfec"
+    },
+    {
+      "className": "com.erp.tests.ui.EquipmentCommentUiTest",
+      "method": "cleanupComments",
+      "status": "FAIL",
+      "config": true,
+      "durationMs": 267,
+      "startedAt": "2026-10-29T16:21:54 EET",
+      "parameters": [],
+      "error": "Comment fixture cleanup failed: eqcomment-859a0e52"
+    },
+    {
+      "className": "com.erp.tests.ui.EquipmentCommentUiTest",
+      "method": "uiTestTeardown",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 36,
+      "startedAt": "2026-10-29T16:21:54 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.ui.EquipmentCommentUiTest",
+      "method": "testTeardown",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 7,
+      "startedAt": "2026-10-29T16:21:54 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.ui.EquipmentCommentUiTest",
+      "method": "testSetup",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 210,
+      "startedAt": "2026-10-29T16:21:54 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.ui.EquipmentCommentUiTest",
+      "method": "prepareComments",
+      "status": "FAIL",
+      "config": true,
+      "durationMs": 283,
+      "startedAt": "2026-10-29T16:21:54 EET",
+      "parameters": [],
+      "error": "Error {\n  message='net::ERR_NAME_NOT_RESOLVED at https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs\n  name='Error\n  stack='Error: net::ERR_NAME_NOT_RESOLVED at https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs\n    at FrameSession._navigate (C:\\Users\\gigam\\AppData\\Local\\Packages\\sandbox.{4e232110-b038-4509-bb85-160a4043e3e9}\\AC\\Temp\\playwright-java-7048274571648251719\\package\\lib\\server\\chromium\\crPage.js:496:35)\n    at async Frame._gotoAction (C:\\Users\\gigam\\AppData\\Local\\Packages\\sandbox.{4e232110-b038-4509-bb85-160a4043e3e9}\\AC\\Temp\\playwright-java-7048274571648251719\\package\\lib\\server\\frames.js:539:28)\n}\nCall log:\n-   - navigating to \"https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs\", waiting until \"domcontentloaded\""
+    },
+    {
+      "className": "com.erp.tests.ui.EquipmentCommentUiTest",
+      "method": "operationCommentAppearsInBothHistories",
+      "status": "SKIP",
+      "config": false,
+      "durationMs": 0,
+      "startedAt": "2026-10-29T16:21:55 EET",
+      "parameters": [
+        "\n                RECEIVED\n              ",
+        "\n                Отримано\n              "
+      ],
+      "error": "Error {\n  message='net::ERR_NAME_NOT_RESOLVED at https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs\n  name='Error\n  stack='Error: net::ERR_NAME_NOT_RESOLVED at https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs\n    at FrameSession._navigate (C:\\Users\\gigam\\AppData\\Local\\Packages\\sandbox.{4e232110-b038-4509-bb85-160a4043e3e9}\\AC\\Temp\\playwright-java-7048274571648251719\\package\\lib\\server\\chromium\\crPage.js:496:35)\n    at async Frame._gotoAction (C:\\Users\\gigam\\AppData\\Local\\Packages\\sandbox.{4e232110-b038-4509-bb85-160a4043e3e9}\\AC\\Temp\\playwright-java-7048274571648251719\\package\\lib\\server\\frames.js:539:28)\n}\nCall log:\n-   - navigating to \"https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs\", waiting until \"domcontentloaded\""
+    },
+    {
+      "className": "com.erp.tests.ui.EquipmentCommentUiTest",
+      "method": "cleanupComments",
+      "status": "FAIL",
+      "config": true,
+      "durationMs": 255,
+      "startedAt": "2026-10-29T16:21:55 EET",
+      "parameters": [],
+      "error": "Comment fixture cleanup failed: eqcomment-4e8024c1"
+    },
+    {
+      "className": "com.erp.tests.ui.EquipmentCommentUiTest",
+      "method": "uiTestTeardown",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 31,
+      "startedAt": "2026-10-29T16:21:55 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.ui.EquipmentCommentUiTest",
+      "method": "testTeardown",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 0,
+      "startedAt": "2026-10-29T16:21:55 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.ui.EquipmentCommentUiTest",
+      "method": "testSetup",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 286,
+      "startedAt": "2026-10-29T16:21:55 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.ui.EquipmentCommentUiTest",
+      "method": "prepareComments",
+      "status": "FAIL",
+      "config": true,
+      "durationMs": 365,
+      "startedAt": "2026-10-29T16:21:55 EET",
+      "parameters": [],
+      "error": "Error {\n  message='net::ERR_NAME_NOT_RESOLVED at https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs\n  name='Error\n  stack='Error: net::ERR_NAME_NOT_RESOLVED at https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs\n    at FrameSession._navigate (C:\\Users\\gigam\\AppData\\Local\\Packages\\sandbox.{4e232110-b038-4509-bb85-160a4043e3e9}\\AC\\Temp\\playwright-java-7048274571648251719\\package\\lib\\server\\chromium\\crPage.js:496:35)\n    at async Frame._gotoAction (C:\\Users\\gigam\\AppData\\Local\\Packages\\sandbox.{4e232110-b038-4509-bb85-160a4043e3e9}\\AC\\Temp\\playwright-java-7048274571648251719\\package\\lib\\server\\frames.js:539:28)\n}\nCall log:\n-   - navigating to \"https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs\", waiting until \"domcontentloaded\""
+    },
+    {
+      "className": "com.erp.tests.ui.EquipmentCommentUiTest",
+      "method": "otherStatusActionsOfferOptionalComment",
+      "status": "SKIP",
+      "config": false,
+      "durationMs": 0,
+      "startedAt": "2026-10-29T16:21:56 EET",
+      "parameters": [
+        "\n                У ремонт\n              ",
+        "\n                AVAILABLE\n              "
+      ],
+      "error": "Error {\n  message='net::ERR_NAME_NOT_RESOLVED at https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs\n  name='Error\n  stack='Error: net::ERR_NAME_NOT_RESOLVED at https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs\n    at FrameSession._navigate (C:\\Users\\gigam\\AppData\\Local\\Packages\\sandbox.{4e232110-b038-4509-bb85-160a4043e3e9}\\AC\\Temp\\playwright-java-7048274571648251719\\package\\lib\\server\\chromium\\crPage.js:496:35)\n    at async Frame._gotoAction (C:\\Users\\gigam\\AppData\\Local\\Packages\\sandbox.{4e232110-b038-4509-bb85-160a4043e3e9}\\AC\\Temp\\playwright-java-7048274571648251719\\package\\lib\\server\\frames.js:539:28)\n}\nCall log:\n-   - navigating to \"https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs\", waiting until \"domcontentloaded\""
+    },
+    {
+      "className": "com.erp.tests.ui.EquipmentCommentUiTest",
+      "method": "cleanupComments",
+      "status": "FAIL",
+      "config": true,
+      "durationMs": 324,
+      "startedAt": "2026-10-29T16:21:56 EET",
+      "parameters": [],
+      "error": "Comment fixture cleanup failed: eqcomment-92e05686"
+    },
+    {
+      "className": "com.erp.tests.ui.EquipmentCommentUiTest",
+      "method": "uiTestTeardown",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 42,
+      "startedAt": "2026-10-29T16:21:56 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.ui.EquipmentCommentUiTest",
+      "method": "testTeardown",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 5,
+      "startedAt": "2026-10-29T16:21:56 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.ui.EquipmentCommentUiTest",
+      "method": "testSetup",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 258,
+      "startedAt": "2026-10-29T16:21:56 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.ui.EquipmentCommentUiTest",
+      "method": "prepareComments",
+      "status": "FAIL",
+      "config": true,
+      "durationMs": 356,
+      "startedAt": "2026-10-29T16:21:57 EET",
+      "parameters": [],
+      "error": "Error {\n  message='net::ERR_NAME_NOT_RESOLVED at https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs\n  name='Error\n  stack='Error: net::ERR_NAME_NOT_RESOLVED at https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs\n    at FrameSession._navigate (C:\\Users\\gigam\\AppData\\Local\\Packages\\sandbox.{4e232110-b038-4509-bb85-160a4043e3e9}\\AC\\Temp\\playwright-java-7048274571648251719\\package\\lib\\server\\chromium\\crPage.js:496:35)\n    at async Frame._gotoAction (C:\\Users\\gigam\\AppData\\Local\\Packages\\sandbox.{4e232110-b038-4509-bb85-160a4043e3e9}\\AC\\Temp\\playwright-java-7048274571648251719\\package\\lib\\server\\frames.js:539:28)\n}\nCall log:\n-   - navigating to \"https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs\", waiting until \"domcontentloaded\""
+    },
+    {
+      "className": "com.erp.tests.ui.EquipmentCommentUiTest",
+      "method": "otherStatusActionsOfferOptionalComment",
+      "status": "SKIP",
+      "config": false,
+      "durationMs": 0,
+      "startedAt": "2026-10-29T16:21:57 EET",
+      "parameters": [
+        "\n                Повернути з ремонту\n              ",
+        "\n                IN_REPAIR\n              "
+      ],
+      "error": "Error {\n  message='net::ERR_NAME_NOT_RESOLVED at https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs\n  name='Error\n  stack='Error: net::ERR_NAME_NOT_RESOLVED at https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs\n    at FrameSession._navigate (C:\\Users\\gigam\\AppData\\Local\\Packages\\sandbox.{4e232110-b038-4509-bb85-160a4043e3e9}\\AC\\Temp\\playwright-java-7048274571648251719\\package\\lib\\server\\chromium\\crPage.js:496:35)\n    at async Frame._gotoAction (C:\\Users\\gigam\\AppData\\Local\\Packages\\sandbox.{4e232110-b038-4509-bb85-160a4043e3e9}\\AC\\Temp\\playwright-java-7048274571648251719\\package\\lib\\server\\frames.js:539:28)\n}\nCall log:\n-   - navigating to \"https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs\", waiting until \"domcontentloaded\""
+    },
+    {
+      "className": "com.erp.tests.ui.EquipmentCommentUiTest",
+      "method": "cleanupComments",
+      "status": "FAIL",
+      "config": true,
+      "durationMs": 312,
+      "startedAt": "2026-10-29T16:21:57 EET",
+      "parameters": [],
+      "error": "Comment fixture cleanup failed: eqcomment-271ee25a"
+    },
+    {
+      "className": "com.erp.tests.ui.EquipmentCommentUiTest",
+      "method": "uiTestTeardown",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 31,
+      "startedAt": "2026-10-29T16:21:57 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.ui.EquipmentCommentUiTest",
+      "method": "testTeardown",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 0,
+      "startedAt": "2026-10-29T16:21:58 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.ui.EquipmentCommentUiTest",
+      "method": "testSetup",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 218,
+      "startedAt": "2026-10-29T16:21:58 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.ui.EquipmentCommentUiTest",
+      "method": "prepareComments",
+      "status": "FAIL",
+      "config": true,
+      "durationMs": 298,
+      "startedAt": "2026-10-29T16:21:58 EET",
+      "parameters": [],
+      "error": "Error {\n  message='net::ERR_NAME_NOT_RESOLVED at https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs\n  name='Error\n  stack='Error: net::ERR_NAME_NOT_RESOLVED at https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs\n    at FrameSession._navigate (C:\\Users\\gigam\\AppData\\Local\\Packages\\sandbox.{4e232110-b038-4509-bb85-160a4043e3e9}\\AC\\Temp\\playwright-java-7048274571648251719\\package\\lib\\server\\chromium\\crPage.js:496:35)\n    at async Frame._gotoAction (C:\\Users\\gigam\\AppData\\Local\\Packages\\sandbox.{4e232110-b038-4509-bb85-160a4043e3e9}\\AC\\Temp\\playwright-java-7048274571648251719\\package\\lib\\server\\frames.js:539:28)\n}\nCall log:\n-   - navigating to \"https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs\", waiting until \"domcontentloaded\""
+    },
+    {
+      "className": "com.erp.tests.ui.EquipmentCommentUiTest",
+      "method": "otherStatusActionsOfferOptionalComment",
+      "status": "SKIP",
+      "config": false,
+      "durationMs": 0,
+      "startedAt": "2026-10-29T16:21:58 EET",
+      "parameters": [
+        "\n                Зняти зі списання\n              ",
+        "\n                RETIRED\n              "
+      ],
+      "error": "Error {\n  message='net::ERR_NAME_NOT_RESOLVED at https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs\n  name='Error\n  stack='Error: net::ERR_NAME_NOT_RESOLVED at https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs\n    at FrameSession._navigate (C:\\Users\\gigam\\AppData\\Local\\Packages\\sandbox.{4e232110-b038-4509-bb85-160a4043e3e9}\\AC\\Temp\\playwright-java-7048274571648251719\\package\\lib\\server\\chromium\\crPage.js:496:35)\n    at async Frame._gotoAction (C:\\Users\\gigam\\AppData\\Local\\Packages\\sandbox.{4e232110-b038-4509-bb85-160a4043e3e9}\\AC\\Temp\\playwright-java-7048274571648251719\\package\\lib\\server\\frames.js:539:28)\n}\nCall log:\n-   - navigating to \"https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs\", waiting until \"domcontentloaded\""
+    },
+    {
+      "className": "com.erp.tests.ui.EquipmentCommentUiTest",
+      "method": "cleanupComments",
+      "status": "FAIL",
+      "config": true,
+      "durationMs": 283,
+      "startedAt": "2026-10-29T16:21:58 EET",
+      "parameters": [],
+      "error": "Comment fixture cleanup failed: eqcomment-c2ed6626"
+    },
+    {
+      "className": "com.erp.tests.ui.EquipmentCommentUiTest",
+      "method": "uiTestTeardown",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 41,
+      "startedAt": "2026-10-29T16:21:59 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.ui.EquipmentCommentUiTest",
+      "method": "testTeardown",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 2,
+      "startedAt": "2026-10-29T16:21:59 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.ui.EquipmentCommentUiTest",
+      "method": "testSetup",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 247,
+      "startedAt": "2026-10-29T16:21:59 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.ui.EquipmentCommentUiTest",
+      "method": "prepareComments",
+      "status": "FAIL",
+      "config": true,
+      "durationMs": 330,
+      "startedAt": "2026-10-29T16:21:59 EET",
+      "parameters": [],
+      "error": "Error {\n  message='net::ERR_NAME_NOT_RESOLVED at https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs\n  name='Error\n  stack='Error: net::ERR_NAME_NOT_RESOLVED at https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs\n    at FrameSession._navigate (C:\\Users\\gigam\\AppData\\Local\\Packages\\sandbox.{4e232110-b038-4509-bb85-160a4043e3e9}\\AC\\Temp\\playwright-java-7048274571648251719\\package\\lib\\server\\chromium\\crPage.js:496:35)\n    at async Frame._gotoAction (C:\\Users\\gigam\\AppData\\Local\\Packages\\sandbox.{4e232110-b038-4509-bb85-160a4043e3e9}\\AC\\Temp\\playwright-java-7048274571648251719\\package\\lib\\server\\frames.js:539:28)\n}\nCall log:\n-   - navigating to \"https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs\", waiting until \"domcontentloaded\""
+    },
+    {
+      "className": "com.erp.tests.ui.EquipmentCommentUiTest",
+      "method": "receiptOffersOptionalComment",
+      "status": "SKIP",
+      "config": false,
+      "durationMs": 0,
+      "startedAt": "2026-10-29T16:21:59 EET",
+      "parameters": [],
+      "error": "Error {\n  message='net::ERR_NAME_NOT_RESOLVED at https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs\n  name='Error\n  stack='Error: net::ERR_NAME_NOT_RESOLVED at https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs\n    at FrameSession._navigate (C:\\Users\\gigam\\AppData\\Local\\Packages\\sandbox.{4e232110-b038-4509-bb85-160a4043e3e9}\\AC\\Temp\\playwright-java-7048274571648251719\\package\\lib\\server\\chromium\\crPage.js:496:35)\n    at async Frame._gotoAction (C:\\Users\\gigam\\AppData\\Local\\Packages\\sandbox.{4e232110-b038-4509-bb85-160a4043e3e9}\\AC\\Temp\\playwright-java-7048274571648251719\\package\\lib\\server\\frames.js:539:28)\n}\nCall log:\n-   - navigating to \"https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs\", waiting until \"domcontentloaded\""
+    },
+    {
+      "className": "com.erp.tests.ui.EquipmentCommentUiTest",
+      "method": "cleanupComments",
+      "status": "FAIL",
+      "config": true,
+      "durationMs": 316,
+      "startedAt": "2026-10-29T16:21:59 EET",
+      "parameters": [],
+      "error": "Comment fixture cleanup failed: eqcomment-2f5d9d9a"
+    },
+    {
+      "className": "com.erp.tests.ui.EquipmentCommentUiTest",
+      "method": "uiTestTeardown",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 50,
+      "startedAt": "2026-10-29T16:22:00 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.ui.EquipmentCommentUiTest",
+      "method": "testTeardown",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 2,
+      "startedAt": "2026-10-29T16:22:00 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.ui.EquipmentCommentUiTest",
+      "method": "testSetup",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 292,
+      "startedAt": "2026-10-29T16:22:00 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.ui.EquipmentCommentUiTest",
+      "method": "prepareComments",
+      "status": "FAIL",
+      "config": true,
+      "durationMs": 469,
+      "startedAt": "2026-10-29T16:22:00 EET",
+      "parameters": [],
+      "error": "Error {\n  message='net::ERR_NAME_NOT_RESOLVED at https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs\n  name='Error\n  stack='Error: net::ERR_NAME_NOT_RESOLVED at https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs\n    at FrameSession._navigate (C:\\Users\\gigam\\AppData\\Local\\Packages\\sandbox.{4e232110-b038-4509-bb85-160a4043e3e9}\\AC\\Temp\\playwright-java-7048274571648251719\\package\\lib\\server\\chromium\\crPage.js:496:35)\n    at async Frame._gotoAction (C:\\Users\\gigam\\AppData\\Local\\Packages\\sandbox.{4e232110-b038-4509-bb85-160a4043e3e9}\\AC\\Temp\\playwright-java-7048274571648251719\\package\\lib\\server\\frames.js:539:28)\n}\nCall log:\n-   - navigating to \"https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs\", waiting until \"domcontentloaded\""
+    },
+    {
+      "className": "com.erp.tests.ui.EquipmentCommentUiTest",
+      "method": "receiveOffersOptionalComment",
+      "status": "SKIP",
+      "config": false,
+      "durationMs": 0,
+      "startedAt": "2026-10-29T16:22:00 EET",
+      "parameters": [],
+      "error": "Error {\n  message='net::ERR_NAME_NOT_RESOLVED at https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs\n  name='Error\n  stack='Error: net::ERR_NAME_NOT_RESOLVED at https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs\n    at FrameSession._navigate (C:\\Users\\gigam\\AppData\\Local\\Packages\\sandbox.{4e232110-b038-4509-bb85-160a4043e3e9}\\AC\\Temp\\playwright-java-7048274571648251719\\package\\lib\\server\\chromium\\crPage.js:496:35)\n    at async Frame._gotoAction (C:\\Users\\gigam\\AppData\\Local\\Packages\\sandbox.{4e232110-b038-4509-bb85-160a4043e3e9}\\AC\\Temp\\playwright-java-7048274571648251719\\package\\lib\\server\\frames.js:539:28)\n}\nCall log:\n-   - navigating to \"https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs\", waiting until \"domcontentloaded\""
+    },
+    {
+      "className": "com.erp.tests.ui.EquipmentCommentUiTest",
+      "method": "cleanupComments",
+      "status": "FAIL",
+      "config": true,
+      "durationMs": 263,
+      "startedAt": "2026-10-29T16:22:01 EET",
+      "parameters": [],
+      "error": "Comment fixture cleanup failed: eqcomment-6d5d12e2"
+    },
+    {
+      "className": "com.erp.tests.ui.EquipmentCommentUiTest",
+      "method": "uiTestTeardown",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 37,
+      "startedAt": "2026-10-29T16:22:01 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.ui.EquipmentCommentUiTest",
+      "method": "testTeardown",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 0,
+      "startedAt": "2026-10-29T16:22:01 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.ui.EquipmentCommentUiTest",
+      "method": "testSetup",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 232,
+      "startedAt": "2026-10-29T16:22:01 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.ui.EquipmentCommentUiTest",
+      "method": "prepareComments",
+      "status": "FAIL",
+      "config": true,
+      "durationMs": 322,
+      "startedAt": "2026-10-29T16:22:01 EET",
+      "parameters": [],
+      "error": "Error {\n  message='net::ERR_NAME_NOT_RESOLVED at https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs\n  name='Error\n  stack='Error: net::ERR_NAME_NOT_RESOLVED at https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs\n    at FrameSession._navigate (C:\\Users\\gigam\\AppData\\Local\\Packages\\sandbox.{4e232110-b038-4509-bb85-160a4043e3e9}\\AC\\Temp\\playwright-java-7048274571648251719\\package\\lib\\server\\chromium\\crPage.js:496:35)\n    at async Frame._gotoAction (C:\\Users\\gigam\\AppData\\Local\\Packages\\sandbox.{4e232110-b038-4509-bb85-160a4043e3e9}\\AC\\Temp\\playwright-java-7048274571648251719\\package\\lib\\server\\frames.js:539:28)\n}\nCall log:\n-   - navigating to \"https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs\", waiting until \"domcontentloaded\""
+    },
+    {
+      "className": "com.erp.tests.ui.EquipmentCommentUiTest",
+      "method": "sendPersistsOptionalComment",
+      "status": "SKIP",
+      "config": false,
+      "durationMs": 0,
+      "startedAt": "2026-10-29T16:22:02 EET",
+      "parameters": [],
+      "error": "Error {\n  message='net::ERR_NAME_NOT_RESOLVED at https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs\n  name='Error\n  stack='Error: net::ERR_NAME_NOT_RESOLVED at https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs\n    at FrameSession._navigate (C:\\Users\\gigam\\AppData\\Local\\Packages\\sandbox.{4e232110-b038-4509-bb85-160a4043e3e9}\\AC\\Temp\\playwright-java-7048274571648251719\\package\\lib\\server\\chromium\\crPage.js:496:35)\n    at async Frame._gotoAction (C:\\Users\\gigam\\AppData\\Local\\Packages\\sandbox.{4e232110-b038-4509-bb85-160a4043e3e9}\\AC\\Temp\\playwright-java-7048274571648251719\\package\\lib\\server\\frames.js:539:28)\n}\nCall log:\n-   - navigating to \"https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs\", waiting until \"domcontentloaded\""
+    },
+    {
+      "className": "com.erp.tests.ui.EquipmentCommentUiTest",
+      "method": "cleanupComments",
+      "status": "FAIL",
+      "config": true,
+      "durationMs": 258,
+      "startedAt": "2026-10-29T16:22:02 EET",
+      "parameters": [],
+      "error": "Comment fixture cleanup failed: eqcomment-3e7c821d"
+    },
+    {
+      "className": "com.erp.tests.ui.EquipmentCommentUiTest",
+      "method": "uiTestTeardown",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 36,
+      "startedAt": "2026-10-29T16:22:02 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.ui.EquipmentCommentUiTest",
+      "method": "testTeardown",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 1,
+      "startedAt": "2026-10-29T16:22:02 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.ui.EquipmentCommentUiTest",
+      "method": "testSetup",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 240,
+      "startedAt": "2026-10-29T16:22:02 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.ui.EquipmentCommentUiTest",
+      "method": "prepareComments",
+      "status": "FAIL",
+      "config": true,
+      "durationMs": 370,
+      "startedAt": "2026-10-29T16:22:02 EET",
+      "parameters": [],
+      "error": "Error {\n  message='net::ERR_NAME_NOT_RESOLVED at https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs\n  name='Error\n  stack='Error: net::ERR_NAME_NOT_RESOLVED at https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs\n    at FrameSession._navigate (C:\\Users\\gigam\\AppData\\Local\\Packages\\sandbox.{4e232110-b038-4509-bb85-160a4043e3e9}\\AC\\Temp\\playwright-java-7048274571648251719\\package\\lib\\server\\chromium\\crPage.js:496:35)\n    at async Frame._gotoAction (C:\\Users\\gigam\\AppData\\Local\\Packages\\sandbox.{4e232110-b038-4509-bb85-160a4043e3e9}\\AC\\Temp\\playwright-java-7048274571648251719\\package\\lib\\server\\frames.js:539:28)\n}\nCall log:\n-   - navigating to \"https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs\", waiting until \"domcontentloaded\""
+    },
+    {
+      "className": "com.erp.tests.ui.EquipmentCommentUiTest",
+      "method": "writeOffReasonSurvivesReload",
+      "status": "SKIP",
+      "config": false,
+      "durationMs": 0,
+      "startedAt": "2026-10-29T16:22:03 EET",
+      "parameters": [],
+      "error": "Error {\n  message='net::ERR_NAME_NOT_RESOLVED at https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs\n  name='Error\n  stack='Error: net::ERR_NAME_NOT_RESOLVED at https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs\n    at FrameSession._navigate (C:\\Users\\gigam\\AppData\\Local\\Packages\\sandbox.{4e232110-b038-4509-bb85-160a4043e3e9}\\AC\\Temp\\playwright-java-7048274571648251719\\package\\lib\\server\\chromium\\crPage.js:496:35)\n    at async Frame._gotoAction (C:\\Users\\gigam\\AppData\\Local\\Packages\\sandbox.{4e232110-b038-4509-bb85-160a4043e3e9}\\AC\\Temp\\playwright-java-7048274571648251719\\package\\lib\\server\\frames.js:539:28)\n}\nCall log:\n-   - navigating to \"https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs\", waiting until \"domcontentloaded\""
+    },
+    {
+      "className": "com.erp.tests.ui.EquipmentCommentUiTest",
+      "method": "cleanupComments",
+      "status": "FAIL",
+      "config": true,
+      "durationMs": 276,
+      "startedAt": "2026-10-29T16:22:03 EET",
+      "parameters": [],
+      "error": "Comment fixture cleanup failed: eqcomment-5caa77b5"
+    },
+    {
+      "className": "com.erp.tests.ui.EquipmentCommentUiTest",
+      "method": "uiTestTeardown",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 35,
+      "startedAt": "2026-10-29T16:22:03 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.ui.EquipmentCommentUiTest",
+      "method": "testTeardown",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 0,
+      "startedAt": "2026-10-29T16:22:03 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.ui.EquipmentCommentUiTest",
+      "method": "testSetup",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 222,
+      "startedAt": "2026-10-29T16:22:03 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.ui.EquipmentCommentUiTest",
+      "method": "prepareComments",
+      "status": "FAIL",
+      "config": true,
+      "durationMs": 307,
+      "startedAt": "2026-10-29T16:22:03 EET",
+      "parameters": [],
+      "error": "Error {\n  message='net::ERR_NAME_NOT_RESOLVED at https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs\n  name='Error\n  stack='Error: net::ERR_NAME_NOT_RESOLVED at https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs\n    at FrameSession._navigate (C:\\Users\\gigam\\AppData\\Local\\Packages\\sandbox.{4e232110-b038-4509-bb85-160a4043e3e9}\\AC\\Temp\\playwright-java-7048274571648251719\\package\\lib\\server\\chromium\\crPage.js:496:35)\n    at async Frame._gotoAction (C:\\Users\\gigam\\AppData\\Local\\Packages\\sandbox.{4e232110-b038-4509-bb85-160a4043e3e9}\\AC\\Temp\\playwright-java-7048274571648251719\\package\\lib\\server\\frames.js:539:28)\n}\nCall log:\n-   - navigating to \"https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs\", waiting until \"domcontentloaded\""
+    },
+    {
+      "className": "com.erp.tests.ui.EquipmentCommentUiTest",
+      "method": "writeOffRequiresReasonAndCanBeCancelled",
+      "status": "SKIP",
+      "config": false,
+      "durationMs": 0,
+      "startedAt": "2026-10-29T16:22:04 EET",
+      "parameters": [],
+      "error": "Error {\n  message='net::ERR_NAME_NOT_RESOLVED at https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs\n  name='Error\n  stack='Error: net::ERR_NAME_NOT_RESOLVED at https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs\n    at FrameSession._navigate (C:\\Users\\gigam\\AppData\\Local\\Packages\\sandbox.{4e232110-b038-4509-bb85-160a4043e3e9}\\AC\\Temp\\playwright-java-7048274571648251719\\package\\lib\\server\\chromium\\crPage.js:496:35)\n    at async Frame._gotoAction (C:\\Users\\gigam\\AppData\\Local\\Packages\\sandbox.{4e232110-b038-4509-bb85-160a4043e3e9}\\AC\\Temp\\playwright-java-7048274571648251719\\package\\lib\\server\\frames.js:539:28)\n}\nCall log:\n-   - navigating to \"https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs\", waiting until \"domcontentloaded\""
+    },
+    {
+      "className": "com.erp.tests.ui.EquipmentCommentUiTest",
+      "method": "cleanupComments",
+      "status": "FAIL",
+      "config": true,
+      "durationMs": 306,
+      "startedAt": "2026-10-29T16:22:04 EET",
+      "parameters": [],
+      "error": "Comment fixture cleanup failed: eqcomment-e3ac43b4"
+    },
+    {
+      "className": "com.erp.tests.ui.EquipmentCommentUiTest",
+      "method": "uiTestTeardown",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 39,
+      "startedAt": "2026-10-29T16:22:04 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.ui.EquipmentCommentUiTest",
+      "method": "testTeardown",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 0,
+      "startedAt": "2026-10-29T16:22:04 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.ui.EquipmentCommentUiTest",
+      "method": "classTeardown",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 37,
+      "startedAt": "2026-10-29T16:22:04 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.functional.equipment.EquipmentCommentApiTest",
+      "method": "globalSetup",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 8413,
+      "startedAt": "2026-10-29T16:21:22 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.functional.equipment.EquipmentCommentApiTest",
+      "method": "recoverPriorOwnedTransit",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 6,
+      "startedAt": "2026-10-29T16:21:31 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.functional.equipment.EquipmentCommentApiTest",
+      "method": "setupFunctionalContext",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 0,
+      "startedAt": "2026-10-29T16:21:31 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.functional.equipment.EquipmentCommentApiTest",
+      "method": "baseTestClassSetup",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 0,
+      "startedAt": "2026-10-29T16:21:31 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.functional.equipment.EquipmentCommentApiTest",
+      "method": "testSetup",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 0,
+      "startedAt": "2026-10-29T16:21:31 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.functional.equipment.EquipmentCommentApiTest",
+      "method": "prepareComments",
+      "status": "FAIL",
+      "config": true,
+      "durationMs": 2199,
+      "startedAt": "2026-10-29T16:21:31 EET",
+      "parameters": [],
+      "error": "Error {\n  message='net::ERR_NAME_NOT_RESOLVED at https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs\n  name='Error\n  stack='Error: net::ERR_NAME_NOT_RESOLVED at https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs\n    at FrameSession._navigate (C:\\Users\\gigam\\AppData\\Local\\Packages\\sandbox.{4e232110-b038-4509-bb85-160a4043e3e9}\\AC\\Temp\\playwright-java-7048274571648251719\\package\\lib\\server\\chromium\\crPage.js:496:35)\n    at async Frame._gotoAction (C:\\Users\\gigam\\AppData\\Local\\Packages\\sandbox.{4e232110-b038-4509-bb85-160a4043e3e9}\\AC\\Temp\\playwright-java-7048274571648251719\\package\\lib\\server\\frames.js:539:28)\n}\nCall log:\n-   - navigating to \"https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs\", waiting until \"domcontentloaded\""
+    },
+    {
+      "className": "com.erp.tests.functional.equipment.EquipmentCommentApiTest",
+      "method": "assignmentAndReturnHaveOptionalComment",
+      "status": "SKIP",
+      "config": false,
+      "durationMs": 1,
+      "startedAt": "2026-10-29T16:21:33 EET",
+      "parameters": [
+        ""
+      ],
+      "error": "Error {\n  message='net::ERR_NAME_NOT_RESOLVED at https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs\n  name='Error\n  stack='Error: net::ERR_NAME_NOT_RESOLVED at https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs\n    at FrameSession._navigate (C:\\Users\\gigam\\AppData\\Local\\Packages\\sandbox.{4e232110-b038-4509-bb85-160a4043e3e9}\\AC\\Temp\\playwright-java-7048274571648251719\\package\\lib\\server\\chromium\\crPage.js:496:35)\n    at async Frame._gotoAction (C:\\Users\\gigam\\AppData\\Local\\Packages\\sandbox.{4e232110-b038-4509-bb85-160a4043e3e9}\\AC\\Temp\\playwright-java-7048274571648251719\\package\\lib\\server\\frames.js:539:28)\n}\nCall log:\n-   - navigating to \"https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs\", waiting until \"domcontentloaded\""
+    },
+    {
+      "className": "com.erp.tests.functional.equipment.EquipmentCommentApiTest",
+      "method": "cleanupComments",
+      "status": "FAIL",
+      "config": true,
+      "durationMs": 363,
+      "startedAt": "2026-10-29T16:21:33 EET",
+      "parameters": [],
+      "error": "Comment fixture cleanup failed: eqcomment-8c405236"
+    },
+    {
+      "className": "com.erp.tests.functional.equipment.EquipmentCommentApiTest",
+      "method": "testTeardown",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 5,
+      "startedAt": "2026-10-29T16:21:34 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.functional.equipment.EquipmentCommentApiTest",
+      "method": "testSetup",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 2,
+      "startedAt": "2026-10-29T16:21:34 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.functional.equipment.EquipmentCommentApiTest",
+      "method": "prepareComments",
+      "status": "FAIL",
+      "config": true,
+      "durationMs": 300,
+      "startedAt": "2026-10-29T16:21:34 EET",
+      "parameters": [],
+      "error": "Error {\n  message='net::ERR_NAME_NOT_RESOLVED at https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs\n  name='Error\n  stack='Error: net::ERR_NAME_NOT_RESOLVED at https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs\n    at FrameSession._navigate (C:\\Users\\gigam\\AppData\\Local\\Packages\\sandbox.{4e232110-b038-4509-bb85-160a4043e3e9}\\AC\\Temp\\playwright-java-7048274571648251719\\package\\lib\\server\\chromium\\crPage.js:496:35)\n    at async Frame._gotoAction (C:\\Users\\gigam\\AppData\\Local\\Packages\\sandbox.{4e232110-b038-4509-bb85-160a4043e3e9}\\AC\\Temp\\playwright-java-7048274571648251719\\package\\lib\\server\\frames.js:539:28)\n}\nCall log:\n-   - navigating to \"https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs\", waiting until \"domcontentloaded\""
+    },
+    {
+      "className": "com.erp.tests.functional.equipment.EquipmentCommentApiTest",
+      "method": "assignmentAndReturnHaveOptionalComment",
+      "status": "SKIP",
+      "config": false,
+      "durationMs": 0,
+      "startedAt": "2026-10-29T16:21:34 EET",
+      "parameters": [
+        "\n                \n              "
+      ],
+      "error": "Comment fixture cleanup failed: eqcomment-8c405236"
+    },
+    {
+      "className": "com.erp.tests.functional.equipment.EquipmentCommentApiTest",
+      "method": "cleanupComments",
+      "status": "FAIL",
+      "config": true,
+      "durationMs": 299,
+      "startedAt": "2026-10-29T16:21:34 EET",
+      "parameters": [],
+      "error": "Comment fixture cleanup failed: eqcomment-1b5a1306"
+    },
+    {
+      "className": "com.erp.tests.functional.equipment.EquipmentCommentApiTest",
+      "method": "testTeardown",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 2,
+      "startedAt": "2026-10-29T16:21:34 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.functional.equipment.EquipmentCommentApiTest",
+      "method": "testSetup",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 2,
+      "startedAt": "2026-10-29T16:21:34 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.functional.equipment.EquipmentCommentApiTest",
+      "method": "prepareComments",
+      "status": "FAIL",
+      "config": true,
+      "durationMs": 300,
+      "startedAt": "2026-10-29T16:21:34 EET",
+      "parameters": [],
+      "error": "Error {\n  message='net::ERR_NAME_NOT_RESOLVED at https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs\n  name='Error\n  stack='Error: net::ERR_NAME_NOT_RESOLVED at https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs\n    at FrameSession._navigate (C:\\Users\\gigam\\AppData\\Local\\Packages\\sandbox.{4e232110-b038-4509-bb85-160a4043e3e9}\\AC\\Temp\\playwright-java-7048274571648251719\\package\\lib\\server\\chromium\\crPage.js:496:35)\n    at async Frame._gotoAction (C:\\Users\\gigam\\AppData\\Local\\Packages\\sandbox.{4e232110-b038-4509-bb85-160a4043e3e9}\\AC\\Temp\\playwright-java-7048274571648251719\\package\\lib\\server\\frames.js:539:28)\n}\nCall log:\n-   - navigating to \"https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs\", waiting until \"domcontentloaded\""
+    },
+    {
+      "className": "com.erp.tests.functional.equipment.EquipmentCommentApiTest",
+      "method": "assignmentAndReturnHaveOptionalComment",
+      "status": "SKIP",
+      "config": false,
+      "durationMs": 0,
+      "startedAt": "2026-10-29T16:21:35 EET",
+      "parameters": [
+        "\n                Коментар №2\nПеревірено ✓\n              "
+      ],
+      "error": "Comment fixture cleanup failed: eqcomment-1b5a1306"
+    },
+    {
+      "className": "com.erp.tests.functional.equipment.EquipmentCommentApiTest",
+      "method": "cleanupComments",
+      "status": "FAIL",
+      "config": true,
+      "durationMs": 301,
+      "startedAt": "2026-10-29T16:21:35 EET",
+      "parameters": [],
+      "error": "Comment fixture cleanup failed: eqcomment-5532742d"
+    },
+    {
+      "className": "com.erp.tests.functional.equipment.EquipmentCommentApiTest",
+      "method": "testTeardown",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 2,
+      "startedAt": "2026-10-29T16:21:35 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.functional.equipment.EquipmentCommentApiTest",
+      "method": "testSetup",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 3,
+      "startedAt": "2026-10-29T16:21:35 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.functional.equipment.EquipmentCommentApiTest",
+      "method": "prepareComments",
+      "status": "FAIL",
+      "config": true,
+      "durationMs": 282,
+      "startedAt": "2026-10-29T16:21:35 EET",
+      "parameters": [],
+      "error": "Error {\n  message='net::ERR_NAME_NOT_RESOLVED at https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs\n  name='Error\n  stack='Error: net::ERR_NAME_NOT_RESOLVED at https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs\n    at FrameSession._navigate (C:\\Users\\gigam\\AppData\\Local\\Packages\\sandbox.{4e232110-b038-4509-bb85-160a4043e3e9}\\AC\\Temp\\playwright-java-7048274571648251719\\package\\lib\\server\\chromium\\crPage.js:496:35)\n    at async Frame._gotoAction (C:\\Users\\gigam\\AppData\\Local\\Packages\\sandbox.{4e232110-b038-4509-bb85-160a4043e3e9}\\AC\\Temp\\playwright-java-7048274571648251719\\package\\lib\\server\\frames.js:539:28)\n}\nCall log:\n-   - navigating to \"https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs\", waiting until \"domcontentloaded\""
+    },
+    {
+      "className": "com.erp.tests.functional.equipment.EquipmentCommentApiTest",
+      "method": "commentCannotBypassPermissions",
+      "status": "SKIP",
+      "config": false,
+      "durationMs": 0,
+      "startedAt": "2026-10-29T16:21:35 EET",
+      "parameters": [],
+      "error": "Comment fixture cleanup failed: eqcomment-1b5a1306"
+    },
+    {
+      "className": "com.erp.tests.functional.equipment.EquipmentCommentApiTest",
+      "method": "cleanupComments",
+      "status": "FAIL",
+      "config": true,
+      "durationMs": 324,
+      "startedAt": "2026-10-29T16:21:35 EET",
+      "parameters": [],
+      "error": "Comment fixture cleanup failed: eqcomment-59512fc6"
+    },
+    {
+      "className": "com.erp.tests.functional.equipment.EquipmentCommentApiTest",
+      "method": "testTeardown",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 6,
+      "startedAt": "2026-10-29T16:21:36 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.functional.equipment.EquipmentCommentApiTest",
+      "method": "testSetup",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 3,
+      "startedAt": "2026-10-29T16:21:36 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.functional.equipment.EquipmentCommentApiTest",
+      "method": "prepareComments",
+      "status": "FAIL",
+      "config": true,
+      "durationMs": 384,
+      "startedAt": "2026-10-29T16:21:36 EET",
+      "parameters": [],
+      "error": "Error {\n  message='net::ERR_NAME_NOT_RESOLVED at https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs\n  name='Error\n  stack='Error: net::ERR_NAME_NOT_RESOLVED at https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs\n    at FrameSession._navigate (C:\\Users\\gigam\\AppData\\Local\\Packages\\sandbox.{4e232110-b038-4509-bb85-160a4043e3e9}\\AC\\Temp\\playwright-java-7048274571648251719\\package\\lib\\server\\chromium\\crPage.js:496:35)\n    at async Frame._gotoAction (C:\\Users\\gigam\\AppData\\Local\\Packages\\sandbox.{4e232110-b038-4509-bb85-160a4043e3e9}\\AC\\Temp\\playwright-java-7048274571648251719\\package\\lib\\server\\frames.js:539:28)\n}\nCall log:\n-   - navigating to \"https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs\", waiting until \"domcontentloaded\""
+    },
+    {
+      "className": "com.erp.tests.functional.equipment.EquipmentCommentApiTest",
+      "method": "concurrentInvalidWriteOffsCannotMutate",
+      "status": "SKIP",
+      "config": false,
+      "durationMs": 0,
+      "startedAt": "2026-10-29T16:21:36 EET",
+      "parameters": [],
+      "error": "Comment fixture cleanup failed: eqcomment-1b5a1306"
+    },
+    {
+      "className": "com.erp.tests.functional.equipment.EquipmentCommentApiTest",
+      "method": "cleanupComments",
+      "status": "FAIL",
+      "config": true,
+      "durationMs": 277,
+      "startedAt": "2026-10-29T16:21:36 EET",
+      "parameters": [],
+      "error": "Comment fixture cleanup failed: eqcomment-36303b99"
+    },
+    {
+      "className": "com.erp.tests.functional.equipment.EquipmentCommentApiTest",
+      "method": "testTeardown",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 1,
+      "startedAt": "2026-10-29T16:21:36 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.functional.equipment.EquipmentCommentApiTest",
+      "method": "testSetup",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 1,
+      "startedAt": "2026-10-29T16:21:36 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.functional.equipment.EquipmentCommentApiTest",
+      "method": "prepareComments",
+      "status": "FAIL",
+      "config": true,
+      "durationMs": 344,
+      "startedAt": "2026-10-29T16:21:36 EET",
+      "parameters": [],
+      "error": "Error {\n  message='net::ERR_NAME_NOT_RESOLVED at https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs\n  name='Error\n  stack='Error: net::ERR_NAME_NOT_RESOLVED at https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs\n    at FrameSession._navigate (C:\\Users\\gigam\\AppData\\Local\\Packages\\sandbox.{4e232110-b038-4509-bb85-160a4043e3e9}\\AC\\Temp\\playwright-java-7048274571648251719\\package\\lib\\server\\chromium\\crPage.js:496:35)\n    at async Frame._gotoAction (C:\\Users\\gigam\\AppData\\Local\\Packages\\sandbox.{4e232110-b038-4509-bb85-160a4043e3e9}\\AC\\Temp\\playwright-java-7048274571648251719\\package\\lib\\server\\frames.js:539:28)\n}\nCall log:\n-   - navigating to \"https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs\", waiting until \"domcontentloaded\""
+    },
+    {
+      "className": "com.erp.tests.functional.equipment.EquipmentCommentApiTest",
+      "method": "persistsWriteOffReason",
+      "status": "SKIP",
+      "config": false,
+      "durationMs": 0,
+      "startedAt": "2026-10-29T16:21:37 EET",
+      "parameters": [],
+      "error": "Comment fixture cleanup failed: eqcomment-36303b99"
+    },
+    {
+      "className": "com.erp.tests.functional.equipment.EquipmentCommentApiTest",
+      "method": "cleanupComments",
+      "status": "FAIL",
+      "config": true,
+      "durationMs": 308,
+      "startedAt": "2026-10-29T16:21:37 EET",
+      "parameters": [],
+      "error": "Comment fixture cleanup failed: eqcomment-66c0e512"
+    },
+    {
+      "className": "com.erp.tests.functional.equipment.EquipmentCommentApiTest",
+      "method": "testTeardown",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 2,
+      "startedAt": "2026-10-29T16:21:37 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.functional.equipment.EquipmentCommentApiTest",
+      "method": "testSetup",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 0,
+      "startedAt": "2026-10-29T16:21:37 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.functional.equipment.EquipmentCommentApiTest",
+      "method": "prepareComments",
+      "status": "FAIL",
+      "config": true,
+      "durationMs": 288,
+      "startedAt": "2026-10-29T16:21:37 EET",
+      "parameters": [],
+      "error": "Error {\n  message='net::ERR_NAME_NOT_RESOLVED at https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs\n  name='Error\n  stack='Error: net::ERR_NAME_NOT_RESOLVED at https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs\n    at FrameSession._navigate (C:\\Users\\gigam\\AppData\\Local\\Packages\\sandbox.{4e232110-b038-4509-bb85-160a4043e3e9}\\AC\\Temp\\playwright-java-7048274571648251719\\package\\lib\\server\\chromium\\crPage.js:496:35)\n    at async Frame._gotoAction (C:\\Users\\gigam\\AppData\\Local\\Packages\\sandbox.{4e232110-b038-4509-bb85-160a4043e3e9}\\AC\\Temp\\playwright-java-7048274571648251719\\package\\lib\\server\\frames.js:539:28)\n}\nCall log:\n-   - navigating to \"https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs\", waiting until \"domcontentloaded\""
+    },
+    {
+      "className": "com.erp.tests.functional.equipment.EquipmentCommentApiTest",
+      "method": "receiptSendReceiveHaveOptionalComment",
+      "status": "SKIP",
+      "config": false,
+      "durationMs": 0,
+      "startedAt": "2026-10-29T16:21:37 EET",
+      "parameters": [
+        ""
+      ],
+      "error": "Comment fixture cleanup failed: eqcomment-36303b99"
+    },
+    {
+      "className": "com.erp.tests.functional.equipment.EquipmentCommentApiTest",
+      "method": "cleanupComments",
+      "status": "FAIL",
+      "config": true,
+      "durationMs": 284,
+      "startedAt": "2026-10-29T16:21:38 EET",
+      "parameters": [],
+      "error": "Comment fixture cleanup failed: eqcomment-95394863"
+    },
+    {
+      "className": "com.erp.tests.functional.equipment.EquipmentCommentApiTest",
+      "method": "testTeardown",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 2,
+      "startedAt": "2026-10-29T16:21:38 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.functional.equipment.EquipmentCommentApiTest",
+      "method": "testSetup",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 0,
+      "startedAt": "2026-10-29T16:21:38 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.functional.equipment.EquipmentCommentApiTest",
+      "method": "prepareComments",
+      "status": "FAIL",
+      "config": true,
+      "durationMs": 344,
+      "startedAt": "2026-10-29T16:21:38 EET",
+      "parameters": [],
+      "error": "Error {\n  message='net::ERR_NAME_NOT_RESOLVED at https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs\n  name='Error\n  stack='Error: net::ERR_NAME_NOT_RESOLVED at https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs\n    at FrameSession._navigate (C:\\Users\\gigam\\AppData\\Local\\Packages\\sandbox.{4e232110-b038-4509-bb85-160a4043e3e9}\\AC\\Temp\\playwright-java-7048274571648251719\\package\\lib\\server\\chromium\\crPage.js:496:35)\n    at async Frame._gotoAction (C:\\Users\\gigam\\AppData\\Local\\Packages\\sandbox.{4e232110-b038-4509-bb85-160a4043e3e9}\\AC\\Temp\\playwright-java-7048274571648251719\\package\\lib\\server\\frames.js:539:28)\n}\nCall log:\n-   - navigating to \"https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs\", waiting until \"domcontentloaded\""
+    },
+    {
+      "className": "com.erp.tests.functional.equipment.EquipmentCommentApiTest",
+      "method": "receiptSendReceiveHaveOptionalComment",
+      "status": "SKIP",
+      "config": false,
+      "durationMs": 0,
+      "startedAt": "2026-10-29T16:21:38 EET",
+      "parameters": [
+        "\n                \n              "
+      ],
+      "error": "Comment fixture cleanup failed: eqcomment-36303b99"
+    },
+    {
+      "className": "com.erp.tests.functional.equipment.EquipmentCommentApiTest",
+      "method": "cleanupComments",
+      "status": "FAIL",
+      "config": true,
+      "durationMs": 305,
+      "startedAt": "2026-10-29T16:21:38 EET",
+      "parameters": [],
+      "error": "Comment fixture cleanup failed: eqcomment-e7c331ee"
+    },
+    {
+      "className": "com.erp.tests.functional.equipment.EquipmentCommentApiTest",
+      "method": "testTeardown",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 5,
+      "startedAt": "2026-10-29T16:21:38 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.functional.equipment.EquipmentCommentApiTest",
+      "method": "testSetup",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 2,
+      "startedAt": "2026-10-29T16:21:39 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.functional.equipment.EquipmentCommentApiTest",
+      "method": "prepareComments",
+      "status": "FAIL",
+      "config": true,
+      "durationMs": 297,
+      "startedAt": "2026-10-29T16:21:39 EET",
+      "parameters": [],
+      "error": "Error {\n  message='net::ERR_NAME_NOT_RESOLVED at https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs\n  name='Error\n  stack='Error: net::ERR_NAME_NOT_RESOLVED at https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs\n    at FrameSession._navigate (C:\\Users\\gigam\\AppData\\Local\\Packages\\sandbox.{4e232110-b038-4509-bb85-160a4043e3e9}\\AC\\Temp\\playwright-java-7048274571648251719\\package\\lib\\server\\chromium\\crPage.js:496:35)\n    at async Frame._gotoAction (C:\\Users\\gigam\\AppData\\Local\\Packages\\sandbox.{4e232110-b038-4509-bb85-160a4043e3e9}\\AC\\Temp\\playwright-java-7048274571648251719\\package\\lib\\server\\frames.js:539:28)\n}\nCall log:\n-   - navigating to \"https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs\", waiting until \"domcontentloaded\""
+    },
+    {
+      "className": "com.erp.tests.functional.equipment.EquipmentCommentApiTest",
+      "method": "receiptSendReceiveHaveOptionalComment",
+      "status": "SKIP",
+      "config": false,
+      "durationMs": 0,
+      "startedAt": "2026-10-29T16:21:39 EET",
+      "parameters": [
+        "\n                Коментар №2\nПеревірено ✓\n              "
+      ],
+      "error": "Comment fixture cleanup failed: eqcomment-36303b99"
+    },
+    {
+      "className": "com.erp.tests.functional.equipment.EquipmentCommentApiTest",
+      "method": "cleanupComments",
+      "status": "FAIL",
+      "config": true,
+      "durationMs": 298,
+      "startedAt": "2026-10-29T16:21:39 EET",
+      "parameters": [],
+      "error": "Comment fixture cleanup failed: eqcomment-85fbecd9"
+    },
+    {
+      "className": "com.erp.tests.functional.equipment.EquipmentCommentApiTest",
+      "method": "testTeardown",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 0,
+      "startedAt": "2026-10-29T16:21:39 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.functional.equipment.EquipmentCommentApiTest",
+      "method": "testSetup",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 2,
+      "startedAt": "2026-10-29T16:21:39 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.functional.equipment.EquipmentCommentApiTest",
+      "method": "prepareComments",
+      "status": "FAIL",
+      "config": true,
+      "durationMs": 266,
+      "startedAt": "2026-10-29T16:21:39 EET",
+      "parameters": [],
+      "error": "Error {\n  message='net::ERR_NAME_NOT_RESOLVED at https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs\n  name='Error\n  stack='Error: net::ERR_NAME_NOT_RESOLVED at https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs\n    at FrameSession._navigate (C:\\Users\\gigam\\AppData\\Local\\Packages\\sandbox.{4e232110-b038-4509-bb85-160a4043e3e9}\\AC\\Temp\\playwright-java-7048274571648251719\\package\\lib\\server\\chromium\\crPage.js:496:35)\n    at async Frame._gotoAction (C:\\Users\\gigam\\AppData\\Local\\Packages\\sandbox.{4e232110-b038-4509-bb85-160a4043e3e9}\\AC\\Temp\\playwright-java-7048274571648251719\\package\\lib\\server\\frames.js:539:28)\n}\nCall log:\n-   - navigating to \"https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs\", waiting until \"domcontentloaded\""
+    },
+    {
+      "className": "com.erp.tests.functional.equipment.EquipmentCommentApiTest",
+      "method": "rejectsMissingWriteOffReason",
+      "status": "SKIP",
+      "config": false,
+      "durationMs": 0,
+      "startedAt": "2026-10-29T16:21:39 EET",
+      "parameters": [
+        "\n                omitted\n              "
+      ],
+      "error": "Comment fixture cleanup failed: eqcomment-36303b99"
+    },
+    {
+      "className": "com.erp.tests.functional.equipment.EquipmentCommentApiTest",
+      "method": "cleanupComments",
+      "status": "FAIL",
+      "config": true,
+      "durationMs": 291,
+      "startedAt": "2026-10-29T16:21:39 EET",
+      "parameters": [],
+      "error": "Comment fixture cleanup failed: eqcomment-c39d3e53"
+    },
+    {
+      "className": "com.erp.tests.functional.equipment.EquipmentCommentApiTest",
+      "method": "testTeardown",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 3,
+      "startedAt": "2026-10-29T16:21:40 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.functional.equipment.EquipmentCommentApiTest",
+      "method": "testSetup",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 1,
+      "startedAt": "2026-10-29T16:21:40 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.functional.equipment.EquipmentCommentApiTest",
+      "method": "prepareComments",
+      "status": "FAIL",
+      "config": true,
+      "durationMs": 410,
+      "startedAt": "2026-10-29T16:21:40 EET",
+      "parameters": [],
+      "error": "Error {\n  message='net::ERR_NAME_NOT_RESOLVED at https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs\n  name='Error\n  stack='Error: net::ERR_NAME_NOT_RESOLVED at https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs\n    at FrameSession._navigate (C:\\Users\\gigam\\AppData\\Local\\Packages\\sandbox.{4e232110-b038-4509-bb85-160a4043e3e9}\\AC\\Temp\\playwright-java-7048274571648251719\\package\\lib\\server\\chromium\\crPage.js:496:35)\n    at async Frame._gotoAction (C:\\Users\\gigam\\AppData\\Local\\Packages\\sandbox.{4e232110-b038-4509-bb85-160a4043e3e9}\\AC\\Temp\\playwright-java-7048274571648251719\\package\\lib\\server\\frames.js:539:28)\n}\nCall log:\n-   - navigating to \"https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs\", waiting until \"domcontentloaded\""
+    },
+    {
+      "className": "com.erp.tests.functional.equipment.EquipmentCommentApiTest",
+      "method": "rejectsMissingWriteOffReason",
+      "status": "SKIP",
+      "config": false,
+      "durationMs": 0,
+      "startedAt": "2026-10-29T16:21:40 EET",
+      "parameters": [
+        "\n                null\n              "
+      ],
+      "error": "Comment fixture cleanup failed: eqcomment-36303b99"
+    },
+    {
+      "className": "com.erp.tests.functional.equipment.EquipmentCommentApiTest",
+      "method": "cleanupComments",
+      "status": "FAIL",
+      "config": true,
+      "durationMs": 373,
+      "startedAt": "2026-10-29T16:21:40 EET",
+      "parameters": [],
+      "error": "Comment fixture cleanup failed: eqcomment-6115dac2"
+    },
+    {
+      "className": "com.erp.tests.functional.equipment.EquipmentCommentApiTest",
+      "method": "testTeardown",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 1,
+      "startedAt": "2026-10-29T16:21:41 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.functional.equipment.EquipmentCommentApiTest",
+      "method": "testSetup",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 0,
+      "startedAt": "2026-10-29T16:21:41 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.functional.equipment.EquipmentCommentApiTest",
+      "method": "prepareComments",
+      "status": "FAIL",
+      "config": true,
+      "durationMs": 284,
+      "startedAt": "2026-10-29T16:21:41 EET",
+      "parameters": [],
+      "error": "Error {\n  message='net::ERR_NAME_NOT_RESOLVED at https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs\n  name='Error\n  stack='Error: net::ERR_NAME_NOT_RESOLVED at https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs\n    at FrameSession._navigate (C:\\Users\\gigam\\AppData\\Local\\Packages\\sandbox.{4e232110-b038-4509-bb85-160a4043e3e9}\\AC\\Temp\\playwright-java-7048274571648251719\\package\\lib\\server\\chromium\\crPage.js:496:35)\n    at async Frame._gotoAction (C:\\Users\\gigam\\AppData\\Local\\Packages\\sandbox.{4e232110-b038-4509-bb85-160a4043e3e9}\\AC\\Temp\\playwright-java-7048274571648251719\\package\\lib\\server\\frames.js:539:28)\n}\nCall log:\n-   - navigating to \"https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs\", waiting until \"domcontentloaded\""
+    },
+    {
+      "className": "com.erp.tests.functional.equipment.EquipmentCommentApiTest",
+      "method": "rejectsMissingWriteOffReason",
+      "status": "SKIP",
+      "config": false,
+      "durationMs": 0,
+      "startedAt": "2026-10-29T16:21:41 EET",
+      "parameters": [
+        "\n                \n              "
+      ],
+      "error": "Comment fixture cleanup failed: eqcomment-36303b99"
+    },
+    {
+      "className": "com.erp.tests.functional.equipment.EquipmentCommentApiTest",
+      "method": "cleanupComments",
+      "status": "FAIL",
+      "config": true,
+      "durationMs": 298,
+      "startedAt": "2026-10-29T16:21:41 EET",
+      "parameters": [],
+      "error": "Comment fixture cleanup failed: eqcomment-db2fd5aa"
+    },
+    {
+      "className": "com.erp.tests.functional.equipment.EquipmentCommentApiTest",
+      "method": "testTeardown",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 2,
+      "startedAt": "2026-10-29T16:21:41 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.functional.equipment.EquipmentCommentApiTest",
+      "method": "testSetup",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 1,
+      "startedAt": "2026-10-29T16:21:41 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.functional.equipment.EquipmentCommentApiTest",
+      "method": "prepareComments",
+      "status": "FAIL",
+      "config": true,
+      "durationMs": 272,
+      "startedAt": "2026-10-29T16:21:41 EET",
+      "parameters": [],
+      "error": "Error {\n  message='net::ERR_NAME_NOT_RESOLVED at https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs\n  name='Error\n  stack='Error: net::ERR_NAME_NOT_RESOLVED at https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs\n    at FrameSession._navigate (C:\\Users\\gigam\\AppData\\Local\\Packages\\sandbox.{4e232110-b038-4509-bb85-160a4043e3e9}\\AC\\Temp\\playwright-java-7048274571648251719\\package\\lib\\server\\chromium\\crPage.js:496:35)\n    at async Frame._gotoAction (C:\\Users\\gigam\\AppData\\Local\\Packages\\sandbox.{4e232110-b038-4509-bb85-160a4043e3e9}\\AC\\Temp\\playwright-java-7048274571648251719\\package\\lib\\server\\frames.js:539:28)\n}\nCall log:\n-   - navigating to \"https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs\", waiting until \"domcontentloaded\""
+    },
+    {
+      "className": "com.erp.tests.functional.equipment.EquipmentCommentApiTest",
+      "method": "rejectsMissingWriteOffReason",
+      "status": "SKIP",
+      "config": false,
+      "durationMs": 0,
+      "startedAt": "2026-10-29T16:21:41 EET",
+      "parameters": [
+        "\n                   \n              "
+      ],
+      "error": "Comment fixture cleanup failed: eqcomment-db2fd5aa"
+    },
+    {
+      "className": "com.erp.tests.functional.equipment.EquipmentCommentApiTest",
+      "method": "cleanupComments",
+      "status": "FAIL",
+      "config": true,
+      "durationMs": 326,
+      "startedAt": "2026-10-29T16:21:41 EET",
+      "parameters": [],
+      "error": "Comment fixture cleanup failed: eqcomment-8102fc54"
+    },
+    {
+      "className": "com.erp.tests.functional.equipment.EquipmentCommentApiTest",
+      "method": "testTeardown",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 2,
+      "startedAt": "2026-10-29T16:21:42 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.functional.equipment.EquipmentCommentApiTest",
+      "method": "testSetup",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 0,
+      "startedAt": "2026-10-29T16:21:42 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.functional.equipment.EquipmentCommentApiTest",
+      "method": "prepareComments",
+      "status": "FAIL",
+      "config": true,
+      "durationMs": 290,
+      "startedAt": "2026-10-29T16:21:42 EET",
+      "parameters": [],
+      "error": "Error {\n  message='net::ERR_NAME_NOT_RESOLVED at https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs\n  name='Error\n  stack='Error: net::ERR_NAME_NOT_RESOLVED at https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs\n    at FrameSession._navigate (C:\\Users\\gigam\\AppData\\Local\\Packages\\sandbox.{4e232110-b038-4509-bb85-160a4043e3e9}\\AC\\Temp\\playwright-java-7048274571648251719\\package\\lib\\server\\chromium\\crPage.js:496:35)\n    at async Frame._gotoAction (C:\\Users\\gigam\\AppData\\Local\\Packages\\sandbox.{4e232110-b038-4509-bb85-160a4043e3e9}\\AC\\Temp\\playwright-java-7048274571648251719\\package\\lib\\server\\frames.js:539:28)\n}\nCall log:\n-   - navigating to \"https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs\", waiting until \"domcontentloaded\""
+    },
+    {
+      "className": "com.erp.tests.functional.equipment.EquipmentCommentApiTest",
+      "method": "rejectsMissingWriteOffReason",
+      "status": "SKIP",
+      "config": false,
+      "durationMs": 0,
+      "startedAt": "2026-10-29T16:21:42 EET",
+      "parameters": [
+        "\n                \n\n              "
+      ],
+      "error": "Comment fixture cleanup failed: eqcomment-db2fd5aa"
+    },
+    {
+      "className": "com.erp.tests.functional.equipment.EquipmentCommentApiTest",
+      "method": "cleanupComments",
+      "status": "FAIL",
+      "config": true,
+      "durationMs": 327,
+      "startedAt": "2026-10-29T16:21:42 EET",
+      "parameters": [],
+      "error": "Comment fixture cleanup failed: eqcomment-1d7e5581"
+    },
+    {
+      "className": "com.erp.tests.functional.equipment.EquipmentCommentApiTest",
+      "method": "testTeardown",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 2,
+      "startedAt": "2026-10-29T16:21:43 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.functional.equipment.EquipmentCommentApiTest",
+      "method": "testSetup",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 1,
+      "startedAt": "2026-10-29T16:21:43 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.functional.equipment.EquipmentCommentApiTest",
+      "method": "prepareComments",
+      "status": "FAIL",
+      "config": true,
+      "durationMs": 279,
+      "startedAt": "2026-10-29T16:21:43 EET",
+      "parameters": [],
+      "error": "Error {\n  message='net::ERR_NAME_NOT_RESOLVED at https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs\n  name='Error\n  stack='Error: net::ERR_NAME_NOT_RESOLVED at https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs\n    at FrameSession._navigate (C:\\Users\\gigam\\AppData\\Local\\Packages\\sandbox.{4e232110-b038-4509-bb85-160a4043e3e9}\\AC\\Temp\\playwright-java-7048274571648251719\\package\\lib\\server\\chromium\\crPage.js:496:35)\n    at async Frame._gotoAction (C:\\Users\\gigam\\AppData\\Local\\Packages\\sandbox.{4e232110-b038-4509-bb85-160a4043e3e9}\\AC\\Temp\\playwright-java-7048274571648251719\\package\\lib\\server\\frames.js:539:28)\n}\nCall log:\n-   - navigating to \"https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs\", waiting until \"domcontentloaded\""
+    },
+    {
+      "className": "com.erp.tests.functional.equipment.EquipmentCommentApiTest",
+      "method": "repairAndRestoreHaveOptionalComment",
+      "status": "SKIP",
+      "config": false,
+      "durationMs": 0,
+      "startedAt": "2026-10-29T16:21:43 EET",
+      "parameters": [
+        ""
+      ],
+      "error": "Comment fixture cleanup failed: eqcomment-db2fd5aa"
+    },
+    {
+      "className": "com.erp.tests.functional.equipment.EquipmentCommentApiTest",
+      "method": "cleanupComments",
+      "status": "FAIL",
+      "config": true,
+      "durationMs": 307,
+      "startedAt": "2026-10-29T16:21:43 EET",
+      "parameters": [],
+      "error": "Comment fixture cleanup failed: eqcomment-edebb9b4"
+    },
+    {
+      "className": "com.erp.tests.functional.equipment.EquipmentCommentApiTest",
+      "method": "testTeardown",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 1,
+      "startedAt": "2026-10-29T16:21:43 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.functional.equipment.EquipmentCommentApiTest",
+      "method": "testSetup",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 0,
+      "startedAt": "2026-10-29T16:21:43 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.functional.equipment.EquipmentCommentApiTest",
+      "method": "prepareComments",
+      "status": "FAIL",
+      "config": true,
+      "durationMs": 348,
+      "startedAt": "2026-10-29T16:21:43 EET",
+      "parameters": [],
+      "error": "Error {\n  message='net::ERR_NAME_NOT_RESOLVED at https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs\n  name='Error\n  stack='Error: net::ERR_NAME_NOT_RESOLVED at https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs\n    at FrameSession._navigate (C:\\Users\\gigam\\AppData\\Local\\Packages\\sandbox.{4e232110-b038-4509-bb85-160a4043e3e9}\\AC\\Temp\\playwright-java-7048274571648251719\\package\\lib\\server\\chromium\\crPage.js:496:35)\n    at async Frame._gotoAction (C:\\Users\\gigam\\AppData\\Local\\Packages\\sandbox.{4e232110-b038-4509-bb85-160a4043e3e9}\\AC\\Temp\\playwright-java-7048274571648251719\\package\\lib\\server\\frames.js:539:28)\n}\nCall log:\n-   - navigating to \"https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs\", waiting until \"domcontentloaded\""
+    },
+    {
+      "className": "com.erp.tests.functional.equipment.EquipmentCommentApiTest",
+      "method": "repairAndRestoreHaveOptionalComment",
+      "status": "SKIP",
+      "config": false,
+      "durationMs": 0,
+      "startedAt": "2026-10-29T16:21:44 EET",
+      "parameters": [
+        "\n                \n              "
+      ],
+      "error": "Comment fixture cleanup failed: eqcomment-db2fd5aa"
+    },
+    {
+      "className": "com.erp.tests.functional.equipment.EquipmentCommentApiTest",
+      "method": "cleanupComments",
+      "status": "FAIL",
+      "config": true,
+      "durationMs": 357,
+      "startedAt": "2026-10-29T16:21:44 EET",
+      "parameters": [],
+      "error": "Comment fixture cleanup failed: eqcomment-b029e67a"
+    },
+    {
+      "className": "com.erp.tests.functional.equipment.EquipmentCommentApiTest",
+      "method": "testTeardown",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 0,
+      "startedAt": "2026-10-29T16:21:44 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.functional.equipment.EquipmentCommentApiTest",
+      "method": "testSetup",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 0,
+      "startedAt": "2026-10-29T16:21:44 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.functional.equipment.EquipmentCommentApiTest",
+      "method": "prepareComments",
+      "status": "FAIL",
+      "config": true,
+      "durationMs": 326,
+      "startedAt": "2026-10-29T16:21:44 EET",
+      "parameters": [],
+      "error": "Error {\n  message='net::ERR_NAME_NOT_RESOLVED at https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs\n  name='Error\n  stack='Error: net::ERR_NAME_NOT_RESOLVED at https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs\n    at FrameSession._navigate (C:\\Users\\gigam\\AppData\\Local\\Packages\\sandbox.{4e232110-b038-4509-bb85-160a4043e3e9}\\AC\\Temp\\playwright-java-7048274571648251719\\package\\lib\\server\\chromium\\crPage.js:496:35)\n    at async Frame._gotoAction (C:\\Users\\gigam\\AppData\\Local\\Packages\\sandbox.{4e232110-b038-4509-bb85-160a4043e3e9}\\AC\\Temp\\playwright-java-7048274571648251719\\package\\lib\\server\\frames.js:539:28)\n}\nCall log:\n-   - navigating to \"https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs\", waiting until \"domcontentloaded\""
+    },
+    {
+      "className": "com.erp.tests.functional.equipment.EquipmentCommentApiTest",
+      "method": "repairAndRestoreHaveOptionalComment",
+      "status": "SKIP",
+      "config": false,
+      "durationMs": 0,
+      "startedAt": "2026-10-29T16:21:44 EET",
+      "parameters": [
+        "\n                Коментар №2\nПеревірено ✓\n              "
+      ],
+      "error": "Comment fixture cleanup failed: eqcomment-db2fd5aa"
+    },
+    {
+      "className": "com.erp.tests.functional.equipment.EquipmentCommentApiTest",
+      "method": "cleanupComments",
+      "status": "FAIL",
+      "config": true,
+      "durationMs": 326,
+      "startedAt": "2026-10-29T16:21:44 EET",
+      "parameters": [],
+      "error": "Comment fixture cleanup failed: eqcomment-ca5fd19d"
+    },
+    {
+      "className": "com.erp.tests.functional.equipment.EquipmentCommentApiTest",
+      "method": "testTeardown",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 1,
+      "startedAt": "2026-10-29T16:21:45 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.functional.equipment.EquipmentCommentApiTest",
+      "method": "classTeardown",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 2,
+      "startedAt": "2026-10-29T16:21:45 EET",
+      "parameters": [],
+      "error": ""
+    },
+    {
+      "className": "com.erp.tests.functional.equipment.EquipmentCommentApiTest",
+      "method": "globalTeardown",
+      "status": "PASS",
+      "config": true,
+      "durationMs": 1534,
+      "startedAt": "2026-10-29T16:22:04 EET",
+      "parameters": [],
+      "error": ""
+    }
+  ]
+}

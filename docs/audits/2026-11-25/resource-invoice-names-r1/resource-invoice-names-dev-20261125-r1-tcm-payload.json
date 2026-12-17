@@ -1,0 +1,65 @@
+{
+  "projectId": 1,
+  "remoteRunId": "resource-invoice-names-dev-20261125-r1",
+  "environment": "dev",
+  "suite": "resource-invoice-names",
+  "runName": "Довідник ресурсів — назви з накладних, dev",
+  "results": [
+    {
+      "testCaseId": "TC-RES-INAMES-UI-002",
+      "status": "PASS",
+      "durationMs": 10113,
+      "executedAt": "2026-11-25T16:06:32",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-RES-INAMES-UI-003",
+      "status": "FAIL",
+      "durationMs": 4709,
+      "executedAt": "2026-11-25T16:06:44",
+      "errorMessage": "Expecting actual:\n  \"У накладній: Інша Сапфір-rin-8c868a12 Друга, Накладна Сапфір-rin-8c868a12 Перша\"\nto start with:\n  \"У накладній: «\""
+    },
+    {
+      "testCaseId": "TC-RES-INAMES-UI-004",
+      "status": "PASS",
+      "durationMs": 10560,
+      "executedAt": "2026-11-25T16:06:49",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-RES-INAMES-UI-001",
+      "status": "PASS",
+      "durationMs": 8878,
+      "executedAt": "2026-11-25T16:07:01",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-RES-INAMES-UI-005",
+      "status": "FAIL",
+      "durationMs": 20442,
+      "executedAt": "2026-11-25T16:07:10",
+      "errorMessage": "Multiple Failures (4 failures)\n-- failure 1 --\n[Картка показує Накладна Сапфір-rin-8c868a12 Перша, reload=false] \nExpecting value to be true but was false\nat ResourceInvoiceNamesUiTest.resourceCardDisplaysInvoiceNamesAfterReload(ResourceInvoiceNamesUiTest.java:134)\n-- failure 2 --\n[Картка показує Інша Сапфір-rin-8c868a12 Друга, reload=false] \nExpecting value to be true but was false\nat ResourceInvoiceNamesUiTest.resourceCardDisplaysInvoiceNamesAfterReload(ResourceInvoiceNamesUiTest.java:134)\n-- failure 3 --\n[Картка показує Накладна Сапфір-rin-8c868a12 Перша, reload=true] \nExpecting value to be true but was false\nat ResourceInvoiceNamesUiTest.resourceCardDisplaysInvoiceNamesAfterReload(ResourceInvoiceNamesUiTest.java:134)\n-- failure 4 --\n[Картка показує Інша Сапфір-rin-8c868a12 Друга, reload=true] \nExpecting value to be true but was false\nat ResourceInvoiceNamesUiTest.resourceCardDisplaysInvoiceNamesAfterReload(ResourceInvoiceNamesUiTest.java:134)"
+    },
+    {
+      "testCaseId": "TC-RES-INAMES-API-003",
+      "status": "PASS",
+      "durationMs": 7032,
+      "executedAt": "2026-11-25T16:05:42",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-RES-INAMES-API-001",
+      "status": "PASS",
+      "durationMs": 6764,
+      "executedAt": "2026-11-25T16:05:49",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-RES-INAMES-API-002",
+      "status": "PASS",
+      "durationMs": 5987,
+      "executedAt": "2026-11-25T16:05:56",
+      "errorMessage": null
+    }
+  ]
+}

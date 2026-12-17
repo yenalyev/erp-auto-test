@@ -1,0 +1,18 @@
+```text
+HTTP/1.1 200 OK
+Cache-Control=no-cache, no-store, max-age=0, must-revalidate
+Content-Length=555
+Content-Type=application/json
+Date=Fri, 11 Dec 2026 15:24:42 GMT
+Expires=0
+Pragma=no-cache
+Strict-Transport-Security=max-age=31536000 ; includeSubDomains
+Vary=Origin
+Vary=Access-Control-Request-Method
+Vary=Access-Control-Request-Headers
+X-Content-Type-Options=nosniff
+X-Frame-Options=DENY
+X-Xss-Protection=0
+
+{"id":3461,"name":"eqqty-cf0df602-Позиція-3","modelId":1713,"modelName":"eqqty-cf0df602-Позиція-3","kind":"UNIT","inventoryNumber":"EQ-2026-1878","serialNumber":null,"imagePath":null,"category":{"id":459,"name":"eqqty-cf0df602"},"status":"AVAILABLE","provider":"GOVERNMENT","storage":{"id":16061,"name":"eqqty-cf0df602-target-loc_1797002670010_T3"},"service":null,"currentAssignee":null,"nonSeries":false,"kitId":null,"kit":null,"hasKitDebt":false,"kitDebtId":null,"parameters":{},"description":"eqqty-cf0df602 description","assignments":[]}
+```

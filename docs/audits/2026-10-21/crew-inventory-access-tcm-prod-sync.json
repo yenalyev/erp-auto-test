@@ -1,0 +1,52 @@
+{
+  "result": "SUCCESS",
+  "baseUrl": "http://tcm.lab",
+  "featureId": "REQ-CREW-INVENTORY",
+  "featureDbId": 146,
+  "criteriaVerified": 2,
+  "cases": [
+    {
+      "testId": "TC-CREW-INV-ACCESS-001",
+      "automation": true,
+      "acId": "AC-25",
+      "id": 1967
+    },
+    {
+      "testId": "TC-CREW-INV-ACCESS-002",
+      "automation": true,
+      "acId": "AC-25",
+      "id": 1968
+    },
+    {
+      "testId": "TC-CREW-INV-ACCESS-003",
+      "automation": true,
+      "acId": "AC-25",
+      "id": 1969
+    },
+    {
+      "testId": "TC-CREW-INV-ACCESS-004",
+      "automation": true,
+      "acId": "AC-25",
+      "id": 1970
+    },
+    {
+      "testId": "TC-CREW-INV-ACCESS-005",
+      "automation": true,
+      "acId": "AC-26",
+      "id": 1971
+    },
+    {
+      "testId": "TC-CREW-INV-ACCESS-006",
+      "automation": true,
+      "acId": "AC-26",
+      "id": 1972
+    },
+    {
+      "testId": "TC-CREW-INV-ACCESS-007",
+      "automation": true,
+      "acId": "AC-25",
+      "id": 2056
+    }
+  ],
+  "documentationVerified": true
+}

@@ -1,0 +1,5 @@
+# SUPPLIER_INVOICE_GET
+
+```
+{"id":133,"supplier":{"id":16356,"name":"invoice-import-control-loc_1797262902177_T1"},"number":"IP5d486008dc1a-manual-no-price","documentDate":"2026-12-14","status":"DRAFT","comment":null,"services":[{"id":16357,"name":"IP5d486008dc1a-service-loc_1797262907278_T1"},{"id":14895,"name":"Служба зв'язку"}],"lines":[{"id":157,"position":0,"kind":"UNKNOWN","resourceId":null,"equipmentModelId":null,"itemName":"IP5d486008dc1a документарна назва","unit":"шт.","accResourceId":"IP5d486008dc1a документарна назва","amount":1.00000,"unitPrice":null,"nomenclatureCode":null,"documentUnit":null,"grade":null,"sum":99.99,"manualSum":99.99,"matched":0,"matches":[],"units":[]}],"files":[],"declared":1.00000,"matched":0,"unit":"шт.","awaitingGoods":false,"closedAt":null,"closedBy":null,"cancelledAt":null,"cancelledBy":null,"createdAt":"2026-12-14T15:41:50.997483Z","createdBy":"vector","version":1,"operations":["EDIT","IDENTIFY","DELETE","ENTER","MATCH","CANCEL"],"closeBlockedBy":"FORBIDDEN","reopened":false,"sourceReceipt":null,"review":{"ready":false,"attention":[],"incompleteKits":[]}}
+```

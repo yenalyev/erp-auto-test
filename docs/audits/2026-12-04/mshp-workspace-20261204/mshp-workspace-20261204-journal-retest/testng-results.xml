@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testng-results ignored="0" total="1" passed="1" failed="0" skipped="0">
+  <reporter-output>
+  </reporter-output>
+  <suite started-at="2026-12-04T12:09:59 EET" name="Surefire suite" finished-at="2026-12-04T12:11:32 EET" duration-ms="92273">
+    <groups>
+    </groups>
+    <test started-at="2026-12-04T12:09:59 EET" name="Surefire test" finished-at="2026-12-04T12:11:32 EET" duration-ms="92273">
+      <class name="com.erp.tests.ui.LowValueWriteOffTest">
+        <test-method is-config="true" signature="globalSetup()[pri:0, instance:com.erp.tests.ui.LowValueWriteOffTest@2a367e93]" started-at="2026-12-04T12:09:48 EET" name="globalSetup" finished-at="2026-12-04T12:09:59 EET" duration-ms="10988" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- globalSetup -->
+        <test-method is-config="true" signature="baseTestClassSetup()[pri:0, instance:com.erp.tests.ui.LowValueWriteOffTest@2a367e93]" started-at="2026-12-04T12:09:59 EET" name="baseTestClassSetup" finished-at="2026-12-04T12:10:40 EET" duration-ms="40895" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- baseTestClassSetup -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.LowValueWriteOffTest@2a367e93]" started-at="2026-12-04T12:10:40 EET" name="testSetup" finished-at="2026-12-04T12:10:41 EET" duration-ms="265" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="journalLocationAndPeriodFilters()[pri:0, instance:com.erp.tests.ui.LowValueWriteOffTest@2a367e93]" started-at="2026-12-04T12:10:41 EET" name="journalLocationAndPeriodFilters" finished-at="2026-12-04T12:11:00 EET" duration-ms="19390" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- journalLocationAndPeriodFilters -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.LowValueWriteOffTest@2a367e93]" started-at="2026-12-04T12:11:02 EET" name="uiTestTeardown" finished-at="2026-12-04T12:11:02 EET" duration-ms="12" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.LowValueWriteOffTest@2a367e93]" started-at="2026-12-04T12:11:02 EET" name="testTeardown" finished-at="2026-12-04T12:11:02 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="cleanup()[pri:0, instance:com.erp.tests.ui.LowValueWriteOffTest@2a367e93]" started-at="2026-12-04T12:11:02 EET" name="cleanup" finished-at="2026-12-04T12:11:32 EET" duration-ms="29859" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanup -->
+        <test-method is-config="true" signature="classTeardown()[pri:0, instance:com.erp.tests.ui.LowValueWriteOffTest@2a367e93]" started-at="2026-12-04T12:11:32 EET" name="classTeardown" finished-at="2026-12-04T12:11:32 EET" duration-ms="7" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- classTeardown -->
+        <test-method is-config="true" signature="globalTeardown()[pri:0, instance:com.erp.tests.ui.LowValueWriteOffTest@2a367e93]" started-at="2026-12-04T12:11:32 EET" name="globalTeardown" finished-at="2026-12-04T12:11:32 EET" duration-ms="248" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- globalTeardown -->
+      </class> <!-- com.erp.tests.ui.LowValueWriteOffTest -->
+    </test> <!-- Surefire test -->
+  </suite> <!-- Surefire suite -->
+</testng-results>

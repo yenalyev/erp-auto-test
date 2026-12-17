@@ -1,0 +1,16 @@
+HTTP/1.1 200 OK
+Cache-Control=no-cache, no-store, max-age=0, must-revalidate
+Content-Length=777
+Content-Type=application/json
+Date=Thu, 29 Oct 2026 15:36:33 GMT
+Expires=0
+Pragma=no-cache
+Strict-Transport-Security=max-age=31536000 ; includeSubDomains
+Vary=Origin
+Vary=Access-Control-Request-Method
+Vary=Access-Control-Request-Headers
+X-Content-Type-Options=nosniff
+X-Frame-Options=DENY
+X-Xss-Protection=0
+
+{"content":[{"id":1307,"start":"2026-10-29","end":"2026-10-29","workerQty":1,"productKind":"EQUIPMENT","product":"nsp-output-85b16d2e-a870-4308-b083-482ca8852dd1","productResource":null,"productUnit":null,"productBatchUuid":null,"productBatchName":null,"equipment":[],"amount":2.00000,"description":"nsp-output-85b16d2e-a870-4308-b083-482ca8852dd1","storage":{"id":6919,"name":"nsp-output-85b16d2e-a870-4308-b083-482ca8852dd1-main--loc_1793288169637_T1"},"resourceUsageList":[{"id":3545,"resource":{"id":6791,"name":"nsp-output-85b16d2e-a870-4308-b083-482ca8852dd1-raw-_1793288183894_T1"},"amount":3.00000,"unit":{"id":1,"name":"штуки","shortName":"шт","active":true},"batchUuid":null,"batchName":null}]}],"page":{"size":100,"number":0,"totalElements":1,"totalPages":1}}

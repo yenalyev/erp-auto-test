@@ -1,0 +1,310 @@
+{
+  "featureId": "REQ-OPER-HIST-TABS",
+  "runDirectory": "target\\equipment-history-excel-dev-20261028-01",
+  "counts": {
+    "PASS": 7,
+    "FAIL": 2,
+    "SKIPPED": 0
+  },
+  "results": [
+    {
+      "testCaseId": "TC-HIST-TABS-UI-009",
+      "status": "PASS",
+      "durationMs": 25403,
+      "executedAt": "2026-10-28T12:30:21",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-HIST-TABS-UI-011",
+      "status": "PASS",
+      "durationMs": 16807,
+      "executedAt": "2026-10-28T12:30:46",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-HIST-TABS-UI-021",
+      "status": "PASS",
+      "durationMs": 32386,
+      "executedAt": "2026-10-28T12:31:03",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-HIST-TABS-UI-023",
+      "status": "PASS",
+      "durationMs": 23051,
+      "executedAt": "2026-10-28T12:31:36",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-HIST-TABS-UI-024",
+      "status": "PASS",
+      "durationMs": 16450,
+      "executedAt": "2026-10-28T12:32:00",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-HIST-TABS-UI-025",
+      "status": "PASS",
+      "durationMs": 15337,
+      "executedAt": "2026-10-28T12:32:16",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-HIST-TABS-UI-026",
+      "status": "PASS",
+      "durationMs": 14852,
+      "executedAt": "2026-10-28T12:32:32",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-HIST-TABS-UI-027",
+      "status": "FAIL",
+      "durationMs": 45258,
+      "executedAt": "2026-10-28T12:32:47",
+      "errorMessage": "Multiple Failures (3 failures)\n-- failure 1 --\n[Explicit forbidden equipment export location 5624 must return 403] \nexpected: 403\n but was: 200\nat OperationHistoryTabsAccessUiTest.equipmentExportEnforcesPermissionsAndRequestedLocations(OperationHistoryTabsAccessUiTest.java:627)\n-- failure 2 --\n[Explicit forbidden equipment export location 5627 must return 403] \nexpected: 403\n but was: 200\nat OperationHistoryTabsAccessUiTest.equipmentExportEnforcesPermissionsAndRequestedLocations(OperationHistoryTabsAccessUiTest.java:627)\n-- failure 3 --\n[Explicit forbidden equipment export location 5626 must return 403] \nexpected: 403\n but was: 200\nat OperationHistoryTabsAccessUiTest.equipmentExportEnforcesPermissionsAndRequestedLocations(OperationHistoryTabsAccessUiTest.java:627)"
+    },
+    {
+      "testCaseId": "TC-HIST-TABS-UI-028",
+      "status": "FAIL",
+      "durationMs": 32223,
+      "executedAt": "2026-10-28T12:33:33",
+      "errorMessage": "[Moved fixture cleanup] \nExpecting empty but was: [\"java.lang.RuntimeException: Delete equipment relocation failed: 400 {\"errors\":[{\"field\":\"state\",\"messages\":[\"Це переміщення вже не можна редагувати чи видалити\"]}]}\",\n    \"java.lang.RuntimeException: Delete equipment relocation failed: 400 {\"errors\":[{\"field\":\"state\",\"messages\":[\"Це переміщення вже не можна редагувати чи видалити\"]}]}\",\n    \"java.lang.AssertionError: [History tabs access fixture cleanup] \nExpecting empty but was: [\"java.lang.RuntimeException: Delete equipment relocation failed: 400 {\"errors\":[{\"field\":\"equipmentIds\",\"messages\":[\"Обладнання «INV-ERP-615996» відсутнє в локації\"]}]}\",\n    \"java.lang.RuntimeException: Delete equipment relocation failed: 400 {\"errors\":[{\"field\":\"equipmentIds\",\"messages\":[\"Обладнання «INV-ERP-619986» відсутнє в локації\"]}]}\",\n    \"java.lang.RuntimeException: Fixture setup critical failure: Get resource by id 6261 (status=503, body=no available server, request=Request method: GET Request URI: https://dev.cukerochka.sbs/server/api/v1/resources/6261 Proxy: <none> Request params: <none> Query params: <none> Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=application/json Cookies: <redacted> Multiparts: <none> Body: <none>)\",\n    \"java.lang.RuntimeException: Fixture setup critical failure: GET storage inventory (status=503, body=no available server, request=Request method: GET Request URI: https://dev.cukerochka.sbs/server/api/v1/storages/5630/inventory?size=500 Proxy: <none> Request params: <none> Query params: <none> Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=application/json Cookies: <redacted> Multiparts: <none> Body: <none>)\",\n    \"java.lang.AssertionError: \nExpecting actual:\n  503\nto be between:\n  [200, 299]\n\",\n    \"java.lang.RuntimeException: Fixture setup critical failure: GET storage inventory (status=503, body=no available server, request=Request method: GET Request URI: https://dev.cukerochka.sbs/server/api/v1/storages/5631/inventory?size=500 Proxy: <none> Request params: <none> Query params: <none> Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=application/json Cookies: <redacted> Multiparts: <none> Body: <none>)\",\n    \"java.lang.AssertionError: \nExpecting actual:\n  503\nto be between"
+    }
+  ],
+  "configurationFailures": [
+    {
+      "method": "cleanupAccessData",
+      "error": "[Users, grants and data cleanup] \nExpecting empty but was: [\"user 4d612c9c-6329-4abd-b0db-fe68f0b01216: java.lang.IllegalStateException: GET user access grants failed (status=503). Expected JSON API response — got HTML or error. Check base.url, SSH/VPN, and Playwright session auth. Body preview: no available server \",\n    \"user da7b2965-da40-478b-a4ca-5856f5dabab3: java.lang.IllegalStateException: GET user access grants failed (status=503). Expected JSON API response — got HTML or error. Check base.url, SSH/VPN, and Playwright session auth. Body preview: no available server \",\n    \"user b3f66988-715e-4f68-bde8-f5c897d8be52: java.lang.IllegalStateException: GET user access grants failed (status=503). Expected JSON API response — got HTML or error. Check base.url, SSH/VPN, and Playwright session auth. Body preview: no available server \",\n    \"user ec98dfeb-4e9c-4d83-a76a-848ab4244d45: java.lang.IllegalStateException: GET user access grants failed (status=503). Expected JSON API response — got HTML or error. Check base.url, SSH/VPN, and Playwright session auth. Body preview: no available server \",\n    \"user f15bcbec-142f-4d66-97ff-433db6d5c7c4: java.lang.IllegalStateException: GET user access grants failed (status=503). Expected JSON API response — got HTML or error. Check base.url, SSH/VPN, and Playwright session auth. Body preview: no available server \",\n    \"user f199e986-0766-4c41-90a0-25dd1c846e9c: java.lang.IllegalStateException: GET user access grants failed (status=503). Expected JSON API response — got HTML or error. Check base.url, SSH/VPN, and Playwright session auth. Body preview: no available server \",\n    \"user 9f940284-0ea0-4812-9d27-6a34665b7f75: java.lang.IllegalStateException: GET user access grants failed (status=503). Expected JSON API response — got HTML or error. Check base.url, SSH/VPN, and Playwright session auth. Body preview: no available server \",\n    \"user 652c9d85-e184-478b-93a7-f59614d2efe7: java.lang.IllegalStateException: GET user access grants failed (status=503). Expected JSON API response — got HTML or error. Check base.url, SSH/VPN, and Playwright session auth. Body preview: no available server \",\n    \"user 7f20d00a-35eb-45be-8f50-b7882f615718: java.lang.IllegalStateException: GET user access grants failed (status=503). Expected JSON API response — got HTML or error. Check base.url, SSH/VPN, and Playwright session auth. Body preview: no available server \",\n    \"user c9ddfee3-3c84-4ffe-8cc3-a0f005de0a29: java.lang.IllegalStateException: GET user access grants failed (status=503). Expected JSON API response — got HTML or error. Check base.url, SSH/VPN, and Playwright session auth. Body preview: no available server \",\n    \"user 7ecc2e6e-8573-43df-bde8-a55ab656bda0: java.lang.IllegalStateException: GET user access grants failed (status=503). Expected JSON API response — got HTML or error. Check base.url, SSH/VPN, and Playwright session auth. Body preview: no available server \",\n    \"java.lang.AssertionError: [History tabs access fixture cleanup] \nExpecting empty but was: [\"java.lang.RuntimeException: Delete equipment relocation failed: 503 no available server\n\",\n    \"java.lang.RuntimeException: Delete equipment relocation failed: 503 no available server\n\",\n    \"org.opentest4j.AssertionFailedError: \nExpecting value to be true but was false\",\n    \"java.lang.RuntimeException: Delete relocation failed: 503 no available server\n\",\n    \"java.lang.RuntimeException: Delete equipment relocation failed: 503 no available server\n\",\n    \"java.lang.RuntimeException: Delete equipment relocation failed: 503 no available server\n\",\n    \"java.lang.RuntimeException: Delete equipment relocation failed: 503 no available server\n\",\n    \"java.lang.RuntimeException: Delete relocation failed: 503 no available server\n\",\n    \"java.lang.RuntimeException: Delete relocation failed: 503 no available server\n\",\n    \"java.lang.RuntimeException: Delete relocation failed: 503 no available server\n\",\n    \"java.lang.RuntimeException: Fixture setup critical failure: GET storage inventory (status=503, body=no available server, request=Request method: GET Request URI: https://dev.cukerochka.sbs/server/api/v1/storages/5624/inventory?size=500 Proxy: <none> Request params: <none> Query params: <none> Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=application/json Cookies: <redacted> Multiparts: <none> Body: <none>)\",\n    \"java.lang.AssertionError: \nExpecting actual:\n  503\nto be between:\n  [200, 299]\n\",\n    \"java.lang.RuntimeException: Fixture setup critical failure: GET storage inventory (status=503, body=no available server, request=Request method: GET Request URI: https://dev.cukerochka.sbs/server/api/v1/storages/5625/inventory?size=500 Proxy: <none> Request params: <none> Query params: <none> Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=application/json Cookies: <redacted> Multiparts: <none> Body: <none>)\",\n    \"java.lang.AssertionError: \nExpecting actual:\n  503\nto be between:\n  [200, 299]\n\",\n    \"java.lang.RuntimeException: Fixture setup critical failure: GET storage inventory (status=503, body=no available server, request=Request method: GET Request URI: https://dev.cukerochka.sbs/server/api/v1/storages/5626/inventory?size=500 Proxy: <none> Request params: <none> Query params: <none> Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=application/json Cookies: <redacted> Multiparts: <none> Body: <none>)\",\n    \"java.lang.AssertionError: \nExpecting actual:\n  503\nto be between:\n  [200, 299]\n\",\n    \"java.lang.RuntimeException: Fixture setup critical failure: GET storage inventory (status=503, body=no available server, request=Request method: GET Request URI: https://dev.cukerochka.sbs/server/api/v1/storages/5623/inventory?size=500 Proxy: <none> Request params: <none> Query params: <none> Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=application/json Cookies: <redacted> Multiparts: <none> Body: <none>)\",\n    \"java.lang.AssertionError: \nExpecting actual:\n  503\nto be between:\n  [200, 299]\n\",\n    \"org.opentest4j.AssertionFailedError: \nExpecting value to be true but was false\",\n    \"org.opentest4j.AssertionFailedError: \nExpecting value to be true but was false\",\n    \"org.opentest4j.AssertionFailedError: \nExpecting value to be true but was false\",\n    \"org.opentest4j.AssertionFailedError: \nExpecting value to be true but was false\"]\"]"
+    }
+  ],
+  "cleanupRecovery": "docs\\audits\\2026-10-28\\equipment-history-excel-cleanup-recovery.json",
+  "screenshots": [
+    {
+      "test": "[TC-HIST-TABS-UI-024] parentLocationEquipmentExcelContainsOnlyParent",
+      "name": "TC-HIST-TABS-UI-024 — initial workspace/session",
+      "path": "C:\\Users\\gigam\\IdeaProjects\\erp-auto-test\\docs\\audits\\2026-10-28\\equipment-history-excel-dev-20261028-01-evidence\\31db1347-96f2-4d2a-b092-9f465cd9464f-attachment.png"
+    },
+    {
+      "test": "[TC-HIST-TABS-UI-024] parentLocationEquipmentExcelContainsOnlyParent",
+      "name": "TC-HIST-TABS-UI-024 — LOCATION P excludes A/B/D/C",
+      "path": "C:\\Users\\gigam\\IdeaProjects\\erp-auto-test\\docs\\audits\\2026-10-28\\equipment-history-excel-dev-20261028-01-evidence\\9f025141-ab26-4ab3-be4a-3d533b813d4f-attachment.png"
+    },
+    {
+      "test": "[TC-HIST-TABS-UI-024] parentLocationEquipmentExcelContainsOnlyParent",
+      "name": "TC-HIST-TABS-UI-024 - final state",
+      "path": "C:\\Users\\gigam\\IdeaProjects\\erp-auto-test\\docs\\audits\\2026-10-28\\equipment-history-excel-dev-20261028-01-evidence\\725a94db-702b-47e2-b09a-8af1172db626-attachment.png"
+    },
+    {
+      "test": "[TC-HIST-TABS-UI-023] parentSubtreeEquipmentScopeAndExportAvailability",
+      "name": "TC-HIST-TABS-UI-023 — initial workspace/session",
+      "path": "C:\\Users\\gigam\\IdeaProjects\\erp-auto-test\\docs\\audits\\2026-10-28\\equipment-history-excel-dev-20261028-01-evidence\\60b33ad7-4092-4c7e-91aa-dee8b5a28204-attachment.png"
+    },
+    {
+      "test": "[TC-HIST-TABS-UI-023] parentSubtreeEquipmentScopeAndExportAvailability",
+      "name": "TC-HIST-TABS-UI-023 — SUBTREE equipment table includes P+A+B+D",
+      "path": "C:\\Users\\gigam\\IdeaProjects\\erp-auto-test\\docs\\audits\\2026-10-28\\equipment-history-excel-dev-20261028-01-evidence\\2fef63ed-faa0-406a-b36e-370c4a5b574c-attachment.png"
+    },
+    {
+      "test": "[TC-HIST-TABS-UI-023] parentSubtreeEquipmentScopeAndExportAvailability",
+      "name": "TC-HIST-TABS-UI-023 — separate resource Excel control downloaded",
+      "path": "C:\\Users\\gigam\\IdeaProjects\\erp-auto-test\\docs\\audits\\2026-10-28\\equipment-history-excel-dev-20261028-01-evidence\\870b8863-c1ee-41b5-8765-47f421cdda92-attachment.png"
+    },
+    {
+      "test": "[TC-HIST-TABS-UI-023] parentSubtreeEquipmentScopeAndExportAvailability",
+      "name": "TC-HIST-TABS-UI-023 — Equipment Excel must be available for P+A+B+D",
+      "path": "C:\\Users\\gigam\\IdeaProjects\\erp-auto-test\\docs\\audits\\2026-10-28\\equipment-history-excel-dev-20261028-01-evidence\\decbfd9f-5253-4d1c-8a37-ddfc97a2fb47-attachment.png"
+    },
+    {
+      "test": "[TC-HIST-TABS-UI-023] parentSubtreeEquipmentScopeAndExportAvailability",
+      "name": "TC-HIST-TABS-UI-023 - final state",
+      "path": "C:\\Users\\gigam\\IdeaProjects\\erp-auto-test\\docs\\audits\\2026-10-28\\equipment-history-excel-dev-20261028-01-evidence\\98915d95-95f4-4758-8224-caafc1f5c409-attachment.png"
+    },
+    {
+      "test": "[TC-HIST-TABS-UI-028] equipmentExportUsesHistoricalOperationLocation",
+      "name": "TC-HIST-TABS-UI-028 - failure",
+      "path": "C:\\Users\\gigam\\IdeaProjects\\erp-auto-test\\docs\\audits\\2026-10-28\\equipment-history-excel-dev-20261028-01-evidence\\e7d5ae45-e39d-42f1-b005-c59b7bc899ba-attachment.png"
+    },
+    {
+      "test": "[TC-HIST-TABS-UI-027] equipmentExportEnforcesPermissionsAndRequestedLocations",
+      "name": "TC-HIST-TABS-UI-027 — initial workspace/session",
+      "path": "C:\\Users\\gigam\\IdeaProjects\\erp-auto-test\\docs\\audits\\2026-10-28\\equipment-history-excel-dev-20261028-01-evidence\\6ed362a6-e78d-46dc-a64c-b994efd9431c-attachment.png"
+    },
+    {
+      "test": "[TC-HIST-TABS-UI-027] equipmentExportEnforcesPermissionsAndRequestedLocations",
+      "name": "TC-HIST-TABS-UI-027 — resource-only actor cannot export equipment",
+      "path": "C:\\Users\\gigam\\IdeaProjects\\erp-auto-test\\docs\\audits\\2026-10-28\\equipment-history-excel-dev-20261028-01-evidence\\ad86746c-c1df-4bfe-b5ad-dea618ef1af8-attachment.png"
+    },
+    {
+      "test": "[TC-HIST-TABS-UI-027] equipmentExportEnforcesPermissionsAndRequestedLocations",
+      "name": "TC-HIST-TABS-UI-027 — initial workspace/session",
+      "path": "C:\\Users\\gigam\\IdeaProjects\\erp-auto-test\\docs\\audits\\2026-10-28\\equipment-history-excel-dev-20261028-01-evidence\\e2ab6585-5e8a-4e08-83e0-18f961d46dc9-attachment.png"
+    },
+    {
+      "test": "[TC-HIST-TABS-UI-027] equipmentExportEnforcesPermissionsAndRequestedLocations",
+      "name": "TC-HIST-TABS-UI-027 — missing history route permission",
+      "path": "C:\\Users\\gigam\\IdeaProjects\\erp-auto-test\\docs\\audits\\2026-10-28\\equipment-history-excel-dev-20261028-01-evidence\\201cbb99-f9e3-48a1-8670-e1867102146f-attachment.png"
+    },
+    {
+      "test": "[TC-HIST-TABS-UI-027] equipmentExportEnforcesPermissionsAndRequestedLocations",
+      "name": "TC-HIST-TABS-UI-027 - failure",
+      "path": "C:\\Users\\gigam\\IdeaProjects\\erp-auto-test\\docs\\audits\\2026-10-28\\equipment-history-excel-dev-20261028-01-evidence\\4ecdb004-6613-48aa-9026-e61cf1a46b1d-attachment.png"
+    },
+    {
+      "test": "[TC-HIST-TABS-UI-011] directHistoryLinkDoesNotBypassMissingPermissions",
+      "name": "TC-HIST-TABS-UI-011 — initial workspace/session",
+      "path": "C:\\Users\\gigam\\IdeaProjects\\erp-auto-test\\docs\\audits\\2026-10-28\\equipment-history-excel-dev-20261028-01-evidence\\6f7ba18c-33f5-4255-958a-4024d7e50552-attachment.png"
+    },
+    {
+      "test": "[TC-HIST-TABS-UI-011] directHistoryLinkDoesNotBypassMissingPermissions",
+      "name": "TC-HIST-TABS-UI-011 — direct URL without read grants",
+      "path": "C:\\Users\\gigam\\IdeaProjects\\erp-auto-test\\docs\\audits\\2026-10-28\\equipment-history-excel-dev-20261028-01-evidence\\46dbaf27-78f4-4e0e-b2e6-12f1b88ba3da-attachment.png"
+    },
+    {
+      "test": "[TC-HIST-TABS-UI-011] directHistoryLinkDoesNotBypassMissingPermissions",
+      "name": "TC-HIST-TABS-UI-011 - final state",
+      "path": "C:\\Users\\gigam\\IdeaProjects\\erp-auto-test\\docs\\audits\\2026-10-28\\equipment-history-excel-dev-20261028-01-evidence\\97bc5113-e75c-4e10-a0e4-647e43c237e9-attachment.png"
+    },
+    {
+      "test": "[TC-HIST-TABS-UI-026] equipmentExcelShowsLoadingAndGenerationError",
+      "name": "TC-HIST-TABS-UI-026 — initial workspace/session",
+      "path": "C:\\Users\\gigam\\IdeaProjects\\erp-auto-test\\docs\\audits\\2026-10-28\\equipment-history-excel-dev-20261028-01-evidence\\ddbcf5b9-fb18-4cb4-a3c6-24a8b3dd4dd1-attachment.png"
+    },
+    {
+      "test": "[TC-HIST-TABS-UI-026] equipmentExcelShowsLoadingAndGenerationError",
+      "name": "TC-HIST-TABS-UI-026 — export before generation",
+      "path": "C:\\Users\\gigam\\IdeaProjects\\erp-auto-test\\docs\\audits\\2026-10-28\\equipment-history-excel-dev-20261028-01-evidence\\7e2a0125-05fb-4a4a-a151-b7839e1a8c99-attachment.png"
+    },
+    {
+      "test": "[TC-HIST-TABS-UI-026] equipmentExcelShowsLoadingAndGenerationError",
+      "name": "TC-HIST-TABS-UI-026 — generation pending, duplicate click disabled",
+      "path": "C:\\Users\\gigam\\IdeaProjects\\erp-auto-test\\docs\\audits\\2026-10-28\\equipment-history-excel-dev-20261028-01-evidence\\b3ce7cfc-3e00-4fb4-bbad-370e64a49ac0-attachment.png"
+    },
+    {
+      "test": "[TC-HIST-TABS-UI-026] equipmentExcelShowsLoadingAndGenerationError",
+      "name": "TC-HIST-TABS-UI-026 — export error visible, button restored",
+      "path": "C:\\Users\\gigam\\IdeaProjects\\erp-auto-test\\docs\\audits\\2026-10-28\\equipment-history-excel-dev-20261028-01-evidence\\087bfb5d-da29-4863-b3ee-96b1a0fe2a11-attachment.png"
+    },
+    {
+      "test": "[TC-HIST-TABS-UI-026] equipmentExcelShowsLoadingAndGenerationError",
+      "name": "TC-HIST-TABS-UI-026 - final state",
+      "path": "C:\\Users\\gigam\\IdeaProjects\\erp-auto-test\\docs\\audits\\2026-10-28\\equipment-history-excel-dev-20261028-01-evidence\\3600cc9f-31dc-4517-90cd-2c4fffd9ff74-attachment.png"
+    },
+    {
+      "test": "[TC-HIST-TABS-UI-009] resourceReaderCannotAccessEquipmentOrForeignResources",
+      "name": "TC-HIST-TABS-UI-009 — initial workspace/session",
+      "path": "C:\\Users\\gigam\\IdeaProjects\\erp-auto-test\\docs\\audits\\2026-10-28\\equipment-history-excel-dev-20261028-01-evidence\\2362c6ad-bc3f-48f1-a63a-23713f79f63c-attachment.png"
+    },
+    {
+      "test": "[TC-HIST-TABS-UI-009] resourceReaderCannotAccessEquipmentOrForeignResources",
+      "name": "TC-HIST-TABS-UI-009 — resource reader, no equipment",
+      "path": "C:\\Users\\gigam\\IdeaProjects\\erp-auto-test\\docs\\audits\\2026-10-28\\equipment-history-excel-dev-20261028-01-evidence\\821ca7e4-6fd5-43be-831b-994830f1b342-attachment.png"
+    },
+    {
+      "test": "[TC-HIST-TABS-UI-009] resourceReaderCannotAccessEquipmentOrForeignResources",
+      "name": "TC-HIST-TABS-UI-009 - final state",
+      "path": "C:\\Users\\gigam\\IdeaProjects\\erp-auto-test\\docs\\audits\\2026-10-28\\equipment-history-excel-dev-20261028-01-evidence\\d534a615-a9b5-4817-b26e-6f70c441b2a2-attachment.png"
+    },
+    {
+      "test": "[TC-HIST-TABS-UI-025] emptyEquipmentPeriodDownloadsHeadersOnly",
+      "name": "TC-HIST-TABS-UI-025 — initial workspace/session",
+      "path": "C:\\Users\\gigam\\IdeaProjects\\erp-auto-test\\docs\\audits\\2026-10-28\\equipment-history-excel-dev-20261028-01-evidence\\2dca9a5d-236c-427f-8f82-73b4945cda48-attachment.png"
+    },
+    {
+      "test": "[TC-HIST-TABS-UI-025] emptyEquipmentPeriodDownloadsHeadersOnly",
+      "name": "TC-HIST-TABS-UI-025 — empty period equipment export",
+      "path": "C:\\Users\\gigam\\IdeaProjects\\erp-auto-test\\docs\\audits\\2026-10-28\\equipment-history-excel-dev-20261028-01-evidence\\ebed30e1-1193-46dc-981a-f4ed8276a0cd-attachment.png"
+    },
+    {
+      "test": "[TC-HIST-TABS-UI-025] emptyEquipmentPeriodDownloadsHeadersOnly",
+      "name": "TC-HIST-TABS-UI-025 - final state",
+      "path": "C:\\Users\\gigam\\IdeaProjects\\erp-auto-test\\docs\\audits\\2026-10-28\\equipment-history-excel-dev-20261028-01-evidence\\02cb9509-7e66-4458-b41e-0081ce221387-attachment.png"
+    },
+    {
+      "test": "[TC-HIST-TABS-UI-021] parentLocationExcelExportDoesNotLeakUngrantedChildren",
+      "name": "TC-HIST-TABS-UI-021 — initial workspace/session",
+      "path": "C:\\Users\\gigam\\IdeaProjects\\erp-auto-test\\docs\\audits\\2026-10-28\\equipment-history-excel-dev-20261028-01-evidence\\ca96e2cc-797e-4995-8438-ad652358d2aa-attachment.png"
+    },
+    {
+      "test": "[TC-HIST-TABS-UI-021] parentLocationExcelExportDoesNotLeakUngrantedChildren",
+      "name": "TC-HIST-TABS-UI-021 — LOCATION parent export downloaded",
+      "path": "C:\\Users\\gigam\\IdeaProjects\\erp-auto-test\\docs\\audits\\2026-10-28\\equipment-history-excel-dev-20261028-01-evidence\\e9c7f7fc-32c0-432d-b950-f156bdedb2d5-attachment.png"
+    },
+    {
+      "test": "[TC-HIST-TABS-UI-021] parentLocationExcelExportDoesNotLeakUngrantedChildren",
+      "name": "TC-HIST-TABS-UI-021 - final state",
+      "path": "C:\\Users\\gigam\\IdeaProjects\\erp-auto-test\\docs\\audits\\2026-10-28\\equipment-history-excel-dev-20261028-01-evidence\\7fa70e2c-b77a-471a-b93f-a4b80886d572-attachment.png"
+    }
+  ],
+  "tcmImport": {
+    "projectId": 1,
+    "remoteRunId": "equipment-history-excel-dev-20261028-01",
+    "environment": "dev",
+    "runName": "Історія операцій — таби — dev",
+    "suite": "operation-history-equipment-export",
+    "results": [
+      {
+        "testCaseId": "TC-HIST-TABS-UI-009",
+        "status": "PASS",
+        "durationMs": 25403,
+        "executedAt": "2026-10-28T12:30:21",
+        "errorMessage": null
+      },
+      {
+        "testCaseId": "TC-HIST-TABS-UI-011",
+        "status": "PASS",
+        "durationMs": 16807,
+        "executedAt": "2026-10-28T12:30:46",
+        "errorMessage": null
+      },
+      {
+        "testCaseId": "TC-HIST-TABS-UI-021",
+        "status": "PASS",
+        "durationMs": 32386,
+        "executedAt": "2026-10-28T12:31:03",
+        "errorMessage": null
+      },
+      {
+        "testCaseId": "TC-HIST-TABS-UI-023",
+        "status": "PASS",
+        "durationMs": 23051,
+        "executedAt": "2026-10-28T12:31:36",
+        "errorMessage": null
+      },
+      {
+        "testCaseId": "TC-HIST-TABS-UI-024",
+        "status": "PASS",
+        "durationMs": 16450,
+        "executedAt": "2026-10-28T12:32:00",
+        "errorMessage": null
+      },
+      {
+        "testCaseId": "TC-HIST-TABS-UI-025",
+        "status": "PASS",
+        "durationMs": 15337,
+        "executedAt": "2026-10-28T12:32:16",
+        "errorMessage": null
+      },
+      {
+        "testCaseId": "TC-HIST-TABS-UI-026",
+        "status": "PASS",
+        "durationMs": 14852,
+        "executedAt": "2026-10-28T12:32:32",
+        "errorMessage": null
+      },
+      {
+        "testCaseId": "TC-HIST-TABS-UI-027",
+        "status": "FAIL",
+        "durationMs": 45258,
+        "executedAt": "2026-10-28T12:32:47",
+        "errorMessage": "Multiple Failures (3 failures)\n-- failure 1 --\n[Explicit forbidden equipment export location 5624 must return 403] \nexpected: 403\n but was: 200\nat OperationHistoryTabsAccessUiTest.equipmentExportEnforcesPermissionsAndRequestedLocations(OperationHistoryTabsAccessUiTest.java:627)\n-- failure 2 --\n[Explicit forbidden equipment export location 5627 must return 403] \nexpected: 403\n but was: 200\nat OperationHistoryTabsAccessUiTest.equipmentExportEnforcesPermissionsAndRequestedLocations(OperationHistoryTabsAccessUiTest.java:627)\n-- failure 3 --\n[Explicit forbidden equipment export location 5626 must return 403] \nexpected: 403\n but was: 200\nat OperationHistoryTabsAccessUiTest.equipmentExportEnforcesPermissionsAndRequestedLocations(OperationHistoryTabsAccessUiTest.java:627)"
+      },
+      {
+        "testCaseId": "TC-HIST-TABS-UI-028",
+        "status": "FAIL",
+        "durationMs": 32223,
+        "executedAt": "2026-10-28T12:33:33",
+        "errorMessage": "[Moved fixture cleanup] \nExpecting empty but was: [\"java.lang.RuntimeException: Delete equipment relocation failed: 400 {\"errors\":[{\"field\":\"state\",\"messages\":[\"Це переміщення вже не можна редагувати чи видалити\"]}]}\",\n    \"java.lang.RuntimeException: Delete equipment relocation failed: 400 {\"errors\":[{\"field\":\"state\",\"messages\":[\"Це переміщення вже не можна редагувати чи видалити\"]}]}\",\n    \"java.lang.AssertionError: [History tabs access fixture cleanup] \nExpecting empty but was: [\"java.lang.RuntimeException: Delete equipment relocation failed: 400 {\"errors\":[{\"field\":\"equipmentIds\",\"messages\":[\"Обладнання «INV-ERP-615996» відсутнє в локації\"]}]}\",\n    \"java.lang.RuntimeException: Delete equipment relocation failed: 400 {\"errors\":[{\"field\":\"equipmentIds\",\"messages\":[\"Обладнання «INV-ERP-619986» відсутнє в локації\"]}]}\",\n    \"java.lang.RuntimeException: Fixture setup critical failure: Get resource by id 6261 (status=503, body=no available server, request=Request method: GET Request URI: https://dev.cukerochka.sbs/server/api/v1/resources/6261 Proxy: <none> Request params: <none> Query params: <none> Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=application/json Cookies: <redacted> Multiparts: <none> Body: <none>)\",\n    \"java.lang.RuntimeException: Fixture setup critical failure: GET storage inventory (status=503, body=no available server, request=Request method: GET Request URI: https://dev.cukerochka.sbs/server/api/v1/storages/5630/inventory?size=500 Proxy: <none> Request params: <none> Query params: <none> Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=application/json Cookies: <redacted> Multiparts: <none> Body: <none>)\",\n    \"java.lang.AssertionError: \nExpecting actual:\n  503\nto be between:\n  [200, 299]\n\",\n    \"java.lang.RuntimeException: Fixture setup critical failure: GET storage inventory (status=503, body=no available server, request=Request method: GET Request URI: https://dev.cukerochka.sbs/server/api/v1/storages/5631/inventory?size=500 Proxy: <none> Request params: <none> Query params: <none> Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=application/json Cookies: <redacted> Multiparts: <none> Body: <none>)\",\n    \"java.lang.AssertionError: \nExpecting actual:\n  503\nto be between"
+      }
+    ]
+  }
+}

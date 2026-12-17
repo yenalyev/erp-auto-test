@@ -1,0 +1,32 @@
+[
+  {
+    "endpoint": "http://localhost:18100",
+    "featureId": 191,
+    "runId": 429,
+    "currentRunCounts": {
+      "FAIL": 2,
+      "PASS": 2
+    },
+    "latestFeatureCaseCounts": {
+      "PASS": 11,
+      "FAIL": 8
+    },
+    "latestDocumentationAndRequesterTypesVerified": true,
+    "failReasonsAndTimesVerified": true
+  },
+  {
+    "endpoint": "http://tcm.local",
+    "featureId": 195,
+    "runId": 342,
+    "currentRunCounts": {
+      "FAIL": 2,
+      "PASS": 2
+    },
+    "latestFeatureCaseCounts": {
+      "PASS": 11,
+      "FAIL": 8
+    },
+    "latestDocumentationAndRequesterTypesVerified": true,
+    "failReasonsAndTimesVerified": true
+  }
+]

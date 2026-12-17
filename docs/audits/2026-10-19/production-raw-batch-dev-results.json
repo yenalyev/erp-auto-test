@@ -1,0 +1,230 @@
+{
+  "environment": "dev",
+  "frontend": "https://dev.cukerochka.sbs",
+  "sourceReport": "target\\production-raw-batch-dev-20261019-final\\surefire-reports\\testng-results.xml",
+  "results": [
+    {
+      "testCaseId": "TC-PRB-API-001",
+      "method": "sameRawBatchCanBeUsedAcrossProductionRecords",
+      "class": "com.erp.tests.functional.production.ProductionRawBatchValidationApiTest",
+      "status": "PASS",
+      "durationMs": 6475,
+      "executedAt": "2026-10-19T17:31:40 EEST",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-PRB-API-002",
+      "method": "differentRawBatchIsRejectedAcrossRequests",
+      "class": "com.erp.tests.functional.production.ProductionRawBatchValidationApiTest",
+      "status": "PASS",
+      "durationMs": 6182,
+      "executedAt": "2026-10-19T17:31:04 EEST",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-PRB-API-003",
+      "method": "conflictingBulkItemsAreRejectedAtomically",
+      "class": "com.erp.tests.functional.production.ProductionRawBatchValidationApiTest",
+      "status": "PASS",
+      "durationMs": 6135,
+      "executedAt": "2026-10-19T17:30:44 EEST",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-PRB-API-004",
+      "method": "matchingBulkItemsAreAllowed",
+      "class": "com.erp.tests.functional.production.ProductionRawBatchValidationApiTest",
+      "status": "PASS",
+      "durationMs": 8286,
+      "executedAt": "2026-10-19T17:31:23 EEST",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-PRB-API-005",
+      "method": "differentFinishedBatchesCanUseDifferentRawBatches",
+      "class": "com.erp.tests.functional.production.ProductionRawBatchValidationApiTest",
+      "status": "PASS",
+      "durationMs": 4989,
+      "executedAt": "2026-10-19T17:30:58 EEST",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-PRB-API-006",
+      "method": "twoManualResourcesCanEachUseOneBatch",
+      "class": "com.erp.tests.functional.production.ProductionRawBatchValidationApiTest",
+      "status": "PASS",
+      "durationMs": 3912,
+      "executedAt": "2026-10-19T17:31:47 EEST",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-PRB-API-007",
+      "method": "fifoMayCrossRawBatchBoundary",
+      "class": "com.erp.tests.functional.production.ProductionRawBatchValidationApiTest",
+      "status": "PASS",
+      "durationMs": 2726,
+      "executedAt": "2026-10-19T17:31:20 EEST",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-PRB-API-008",
+      "method": "missingRawUuidCannotBypassValidation",
+      "class": "com.erp.tests.functional.production.ProductionRawBatchValidationApiTest",
+      "status": "PASS",
+      "durationMs": 6452,
+      "executedAt": "2026-10-19T17:31:33 EEST",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-PRB-API-009",
+      "method": "amountAndDateEditPreservesRawBatch",
+      "class": "com.erp.tests.functional.production.ProductionRawBatchValidationApiTest",
+      "status": "PASS",
+      "durationMs": 11065,
+      "executedAt": "2026-10-19T17:30:23 EEST",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-PRB-API-010",
+      "method": "editCannotIntroduceAnotherRawBatch",
+      "class": "com.erp.tests.functional.production.ProductionRawBatchValidationApiTest",
+      "status": "PASS",
+      "durationMs": 7363,
+      "executedAt": "2026-10-19T17:31:11 EEST",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-PRB-API-011",
+      "method": "unknownOrWrongResourceUuidIsRejectedWithoutEffects",
+      "class": "com.erp.tests.functional.production.ProductionRawBatchValidationApiTest",
+      "status": "PASS",
+      "durationMs": 10247,
+      "executedAt": "2026-10-19T17:31:53 EEST",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-PRB-API-012",
+      "method": "changingSecondManualResourceIsAlsoRejected",
+      "class": "com.erp.tests.functional.production.ProductionRawBatchValidationApiTest",
+      "status": "PASS",
+      "durationMs": 7837,
+      "executedAt": "2026-10-19T17:30:36 EEST",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-PRB-API-013",
+      "method": "conflictingItemRollsBackUnrelatedValidBulkItem",
+      "class": "com.erp.tests.functional.production.ProductionRawBatchValidationApiTest",
+      "status": "PASS",
+      "durationMs": 6900,
+      "executedAt": "2026-10-19T17:30:51 EEST",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-PRB-UI-001",
+      "method": "newFinishedBatchRequiresRawSelectionAndSavesSelectedBatch",
+      "class": "com.erp.tests.ui.ProductionRawBatchValidationUiTest",
+      "status": "PASS",
+      "durationMs": 6164,
+      "executedAt": "2026-10-19T17:32:50 EEST",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-PRB-UI-002",
+      "method": "existingFinishedBatchAllowsItsOriginalRawBatch",
+      "class": "com.erp.tests.ui.ProductionRawBatchValidationUiTest",
+      "status": "PASS",
+      "durationMs": 6222,
+      "executedAt": "2026-10-19T17:32:21 EEST",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-PRB-UI-003",
+      "method": "existingFinishedBatchPreventsConflictingRawSelection",
+      "class": "com.erp.tests.ui.ProductionRawBatchValidationUiTest",
+      "status": "FAIL",
+      "durationMs": 11075,
+      "executedAt": "2026-10-19T17:39:35 EEST",
+      "errorMessage": "[UI must prevent a conflicting POST; backend rejection alone is insufficient] expected: null but was: com.microsoft.playwright.impl.RequestImpl@6de6f7cd"
+    },
+    {
+      "testCaseId": "TC-PRB-UI-004",
+      "method": "newFinishedBatchCanUseDifferentRawBatchAfterExistingBatchLookup",
+      "class": "com.erp.tests.ui.ProductionRawBatchValidationUiTest",
+      "status": "PASS",
+      "durationMs": 11546,
+      "executedAt": "2026-10-19T17:32:37 EEST",
+      "errorMessage": null
+    }
+  ],
+  "counts": {
+    "PASS": 16,
+    "FAIL": 1
+  },
+  "configurationFailures": [],
+  "previousResultsFile": "docs\\audits\\2026-10-19\\production-raw-batch-before-ui-click-check\\production-raw-batch-dev-results.json",
+  "screenshots": [
+    {
+      "test": "com.erp.tests.ui.ProductionRawBatchValidationUiTest.existingFinishedBatchPreventsConflictingRawSelection",
+      "file": "docs\\audits\\2026-10-19\\production-raw-batch-evidence\\9efbacef-3e33-4c65-8a82-e1949afa42b2-attachment.png",
+      "name": "TC-PRB-UI-003 — conflicting selection"
+    },
+    {
+      "test": "com.erp.tests.ui.ProductionRawBatchValidationUiTest.existingFinishedBatchPreventsConflictingRawSelection",
+      "file": "docs\\audits\\2026-10-19\\production-raw-batch-evidence\\88025ea5-55c6-4660-a425-005a0f9dfa17-attachment.png",
+      "name": "TC-PRB-UI-003 - failure"
+    },
+    {
+      "test": "com.erp.tests.ui.ProductionRawBatchValidationUiTest.newFinishedBatchRequiresRawSelectionAndSavesSelectedBatch",
+      "file": "docs\\audits\\2026-10-19\\production-raw-batch-evidence\\ca0cab46-9d1a-4780-9ea3-118a69292530-attachment.png",
+      "name": "TC-PRB-UI-001 — selected raw B"
+    },
+    {
+      "test": "com.erp.tests.ui.ProductionRawBatchValidationUiTest.newFinishedBatchRequiresRawSelectionAndSavesSelectedBatch",
+      "file": "docs\\audits\\2026-10-19\\production-raw-batch-evidence\\db4d3639-c2cd-47db-952c-668e99d6535d-attachment.png",
+      "name": "TC-PRB-UI-001 - final state"
+    },
+    {
+      "test": "com.erp.tests.ui.ProductionRawBatchValidationUiTest.existingFinishedBatchAllowsItsOriginalRawBatch",
+      "file": "docs\\audits\\2026-10-19\\production-raw-batch-evidence\\e297e318-30ec-4bde-9151-df46c6307afe-attachment.png",
+      "name": "TC-PRB-UI-002 — same raw batch"
+    },
+    {
+      "test": "com.erp.tests.ui.ProductionRawBatchValidationUiTest.existingFinishedBatchAllowsItsOriginalRawBatch",
+      "file": "docs\\audits\\2026-10-19\\production-raw-batch-evidence\\8f22200b-ebff-46c4-b023-22694beff09b-attachment.png",
+      "name": "TC-PRB-UI-002 - final state"
+    },
+    {
+      "test": "com.erp.tests.ui.ProductionRawBatchValidationUiTest.newFinishedBatchCanUseDifferentRawBatchAfterExistingBatchLookup",
+      "file": "docs\\audits\\2026-10-19\\production-raw-batch-evidence\\d77de92c-bcc7-4783-a44c-e7cb40d7e184-attachment.png",
+      "name": "TC-PRB-UI-004 — new finished batch unlocks B"
+    },
+    {
+      "test": "com.erp.tests.ui.ProductionRawBatchValidationUiTest.newFinishedBatchCanUseDifferentRawBatchAfterExistingBatchLookup",
+      "file": "docs\\audits\\2026-10-19\\production-raw-batch-evidence\\4ef75e87-c7c0-4305-9c76-307de0e28251-attachment.png",
+      "name": "TC-PRB-UI-004 - final state"
+    }
+  ],
+  "diagnostics": [
+    {
+      "test": "com.erp.tests.ui.ProductionRawBatchValidationUiTest.existingFinishedBatchPreventsConflictingRawSelection",
+      "file": "docs\\audits\\2026-10-19\\production-raw-batch-evidence\\e33ac435-79e8-4b95-9397-6d5d6087079a-attachment.txt",
+      "name": "Conflicting UI POST body"
+    },
+    {
+      "test": "com.erp.tests.ui.ProductionRawBatchValidationUiTest.existingFinishedBatchPreventsConflictingRawSelection",
+      "file": "docs\\audits\\2026-10-19\\production-raw-batch-evidence\\c67aa544-2743-4e2e-a6eb-832afce04314-attachment.txt",
+      "name": "Conflicting UI HTTP status"
+    },
+    {
+      "test": "com.erp.tests.ui.ProductionRawBatchValidationUiTest.existingFinishedBatchPreventsConflictingRawSelection",
+      "file": "docs\\audits\\2026-10-19\\production-raw-batch-evidence\\6c2ff32a-97dd-4ebe-9c92-0760f0edd1b3-attachment.txt",
+      "name": "Conflicting UI response body"
+    },
+    {
+      "test": "com.erp.tests.ui.ProductionRawBatchValidationUiTest.existingFinishedBatchPreventsConflictingRawSelection",
+      "file": "docs\\audits\\2026-10-19\\production-raw-batch-evidence\\311eef7a-d1b2-45e6-bbf2-42d913c72a47-attachment.txt",
+      "name": "Finished batch after conflicting UI submit"
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "url": "https://dev.cukerochka.sbs",
+  "status": 200,
+  "scriptAssets": [
+    "/assets/index-DG-sr3He.js"
+  ],
+  "index": {
+    "url": "https://dev.cukerochka.sbs/assets/index-DG-sr3He.js",
+    "sha256": "d72413dc66b66483311c18a8af998cdd69ef00b319856849163435ac05a16524",
+    "bytes": 1834766
+  },
+  "snippets": [
+    {
+      "needle": "order-list-merge",
+      "found": true,
+      "excerpt": "0,Z.jsxs)(Sw,{children:[(0,Z.jsx)(Cw,{asChild:!0,children:(0,Z.jsx)(`span`,{tabIndex:oe.size<2?0:void 0,children:(0,Z.jsxs)(U,{variant:`outline`,className:`rounded-[6px] font-semibold`,\"data-testid\":`order-list-merge`,disabled:oe.size<2,onClick:pe,children:[(0,Z.jsx)(So,{}),` Об'єднати замовлення`,oe.size>0&&` (${oe.size})`]})})}),oe.size<2&&(0,Z.jsx)(ww,{children:`Оберіть кілька замовлень для об'єднання`})]}),r&&(0,Z.jsxs)(U,{variant:`action`,className:`rounded-[6px] font-semibold`,onClick:()=>p(!0),children:[(0,Z.jsx)(Qo,{}),` Створити замовлення`]})]})]}),(0,Z.jsxs)(`div`,{className:`flex f"
+    },
+    {
+      "needle": "/orders/merge",
+      "found": true,
+      "excerpt": "{page:e,size:t,storageIds:n,resourceIds:r,startDate:i,endDate:a,states:o,unreadComments:s,overdue:c,notTaken:l}}).then(e=>e.data),getById:e=>W.get(`/orders/${e}`).then(e=>e.data),merge:(e,t)=>W.post(`/orders/merge`,{storageId:e,orderIds:t}).then(e=>e.data),getDestinations:e=>W.get(`/orders/destinations`,{params:{storageId:e}}).then(e=>e.data),getParcels:e=>W.get(`/orders/${e}/parcels`).then(e=>e.data),pack:(e,t)=>W.post(`/orders/${e}/parcel`,{boxCount:t}).then(e=>e.data),unpack:e=>W.delete(`/orders/${e}/parcel`),create:e=>W.post(`/orders`,e).then(e=>e.data),update:(e,t)=>W.put(`/orders/${e}`,t"
+    },
+    {
+      "needle": "order-row-",
+      "found": true,
+      "excerpt": "ime()>new Date(e.createdAt).getTime()?t:e),i=n>0?`Нових коментарів: ${n} із ${t}`:`Коментарів: ${t}`;return(0,Z.jsxs)(Sw,{children:[(0,Z.jsx)(Cw,{asChild:!0,children:(0,Z.jsxs)(`span`,{\"data-testid\":`order-row-${e.id}-comments`,\"data-unread\":n,className:L(`inline-flex items-center gap-1 text-xs`,n>0?`font-semibold text-blue-600`:`text-gray-400`),children:[(0,Z.jsx)(wo,{className:L(`h-4 w-4`,n>0&&`fill-blue-100`)}),n>0?n:t]})}),(0,Z.jsxs)(ww,{children:[i,` · останній: `,r.authorName??`Невідомо`,`,`,` `,we(new Date(r.createdAt),`dd.MM.yyyy HH:mm`)]})]})}function VZ({order:e}){let t=e.parcel;if(!"
+    },
+    {
+      "needle": "бачить лише адміністратор замовлень",
+      "found": true,
+      "excerpt": "важає.`,`Якщо забронювали не все, локація збору зможе відправити лише заброньовані позиції.`,`Кнопки керування замовленням («Взяти в роботу», бронювання, «Готово до доставки», «Об'єднати замовлення») бачить лише адміністратор замовлень.`,`Об'єднати можна лише замовлення однієї локації з тією самою точкою вильоту. Інакше після натискання кнопки з'явиться помилка.`],docsSection:`Замовлення`}},UZ=`order-list`;function WZ(e){let t=YR(e);return t?{rowClass:t.done?`bg-green-50/40`:`bg-amber-50/50`,badgeClass:t.done?`bg-green-50 text-green-700 border-green-200`:`bg-amber-50 text-amber-700 border-ambe"
+    }
+  ]
+}

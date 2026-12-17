@@ -1,0 +1,53 @@
+[
+  {
+    "baseUrl": "http://tcm.lab",
+    "verification": {
+      "featureId": "REQ-EDIT_REL-011"
+    },
+    "featureDbId": 136,
+    "import": {
+      "runId": 193,
+      "matched": 1,
+      "created": 1,
+      "updated": 0,
+      "skippedManual": 0,
+      "skippedOutOfScope": 0,
+      "unmatched": [],
+      "outOfScope": []
+    },
+    "run": {
+      "id": 193,
+      "name": "AUTO Рефакторинг експорту — dev — 27.10.2026",
+      "status": "COMPLETED",
+      "environment": "dev",
+      "version": null,
+      "assignee": "autotest",
+      "testPlanId": 57,
+      "testPlanName": "AUTO TP REQ-EDIT_REL-011",
+      "startedAt": "2026-10-27T12:09:23.826087",
+      "completedAt": "2026-10-27T12:09:23.899095",
+      "createdAt": "2026-10-27T12:09:23.826165",
+      "items": [
+        {
+          "id": 19373,
+          "testId": "TC-REL-XLS-002",
+          "title": "Кількість і техкарта вироблених партій",
+          "status": "PASS",
+          "actualResult": null,
+          "comment": null,
+          "defectId": null,
+          "automationTestId": "TC-REL-XLS-002",
+          "executedAt": "2026-10-27T14:08:14"
+        }
+      ]
+    }
+  },
+  {
+    "baseUrl": "http://tcm.lab",
+    "verification": {
+      "featureId": "REQ-REL-COL"
+    },
+    "featureDbId": 176,
+    "notImportedReason": "No selected tests of this feature executed in this run; no execution run fabricated."
+  }
+]

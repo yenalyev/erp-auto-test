@@ -1,0 +1,16 @@
+HTTP/1.1 200 OK
+Cache-Control=no-cache, no-store, max-age=0, must-revalidate
+Content-Length=1760
+Content-Type=application/json
+Date=Thu, 29 Oct 2026 08:59:49 GMT
+Expires=0
+Pragma=no-cache
+Strict-Transport-Security=max-age=31536000 ; includeSubDomains
+Vary=Origin
+Vary=Access-Control-Request-Method
+Vary=Access-Control-Request-Headers
+X-Content-Type-Options=nosniff
+X-Frame-Options=DENY
+X-Xss-Protection=0
+
+[{"createdAt":"2026-10-29T08:59:44.486666Z","id":"7ab4bb46-6a7c-4fb7-8f70-f416c6a63108","ingredients":[{"productionId":1188,"resource":{"id":6531,"name":"nsp-transfer-836ee487-1171-413e-9afb-d00b19890810-raw-_1793264379727_T1"},"batchName":"rel-batch-d3e84600-6e37-47ef-925c-b403ef1a470e","selection":"FIFO","amount":20.00000,"unit":"шт"}],"legacy":false,"movements":[{"relocationId":27237,"dateTime":"2026-10-29T00:00:00Z","sender":{"id":6351,"name":"nsp-transfer-836ee487-1171-413e-9afb-d00b19890810-a--loc_1793264364016_T1"},"recipient":{"id":6352,"name":"nsp-transfer-836ee487-1171-413e-9afb-d00b19890810-b--loc_1793264377070_T1"},"state":"FINISHED","invoiceNumber":null,"canGenerateInvoice":true,"hasExternalInvoicePhoto":false,"resource":{"id":6532,"name":"nsp-transfer-836ee487-1171-413e-9afb-d00b19890810-product"},"amount":4.00000,"unit":"шт"}],"name":"29.10.2026-6532-1","productions":[{"id":1188,"nonSeries":true,"type":null,"date":"2026-10-29","storage":{"id":6351,"name":"nsp-transfer-836ee487-1171-413e-9afb-d00b19890810-a--loc_1793264364016_T1"},"techMap":null,"product":{"id":6532,"name":"nsp-transfer-836ee487-1171-413e-9afb-d00b19890810-product"},"amount":10.00000,"unit":"шт"}],"resource":{"id":6532,"name":"nsp-transfer-836ee487-1171-413e-9afb-d00b19890810-product"},"stock":[{"storage":{"id":6351,"name":"nsp-transfer-836ee487-1171-413e-9afb-d00b19890810-a--loc_1793264364016_T1"},"resource":{"id":6532,"name":"nsp-transfer-836ee487-1171-413e-9afb-d00b19890810-product"},"amount":6.00000,"unit":"шт"},{"storage":{"id":6352,"name":"nsp-transfer-836ee487-1171-413e-9afb-d00b19890810-b--loc_1793264377070_T1"},"resource":{"id":6532,"name":"nsp-transfer-836ee487-1171-413e-9afb-d00b19890810-product"},"amount":4.00000,"unit":"шт"}]}]

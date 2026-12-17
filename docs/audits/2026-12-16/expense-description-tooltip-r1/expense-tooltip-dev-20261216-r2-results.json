@@ -1,0 +1,86 @@
+{
+  "environment": "dev",
+  "baseUrl": "https://dev.cukerochka.sbs",
+  "backendUrl": "https://dev.cukerochka.sbs/server",
+  "run": "expense-tooltip-dev-20261216-r2",
+  "counts": {
+    "FAIL": 3
+  },
+  "configurationFailures": [],
+  "results": [
+    {
+      "testCaseId": "TC-EXP-UI-009",
+      "status": "FAIL",
+      "durationMs": 45261,
+      "errorMessage": "Diagnostic execution: test helper failed while moving pointer away via unavailable columnheader locator. Full tooltip text was displayed and matched before this test error. Error {\n  message='Timeout 30000ms exceeded.\n  name='TimeoutError\n  stack='TimeoutError: Timeout 30000ms exceeded.\n    at ProgressController.run (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-14386375704878233143\\package\\lib\\server\\progress.js:75:26)\n    at Frame.hover (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-14386375704878233143\\package\\lib\\server\\frames.js:1187:23)\n    at FrameDispatcher.hover (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-14386375704878233143\\package\\lib\\server\\dispatchers\\frameDispatcher.js:238:30)\n    at FrameDispatcher._handleCommand (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-14386375704878233143\\package\\lib\\server\\dispatchers\\dispatcher.js:94:40)\n    at DispatcherConnection.dispatch (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-14386375704878233143\\package\\lib\\server\\dispatchers\\dispatcher.js:361:39)\n}\nCall log:\n-   - waiting for getByRole(AriaRole.COLUMNHEADER, new Page.GetByRoleOptions().setName(\"Опис\").setExact(true))",
+      "executedAt": "2026-12-16T10:01:42"
+    },
+    {
+      "testCaseId": "TC-EXP-UI-007",
+      "status": "FAIL",
+      "durationMs": 42434,
+      "errorMessage": "Diagnostic execution: test helper failed while moving pointer away via unavailable columnheader locator. Full tooltip text was displayed and matched before this test error. Error {\n  message='Timeout 30000ms exceeded.\n  name='TimeoutError\n  stack='TimeoutError: Timeout 30000ms exceeded.\n    at ProgressController.run (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-14386375704878233143\\package\\lib\\server\\progress.js:75:26)\n    at Frame.hover (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-14386375704878233143\\package\\lib\\server\\frames.js:1187:23)\n    at FrameDispatcher.hover (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-14386375704878233143\\package\\lib\\server\\dispatchers\\frameDispatcher.js:238:30)\n    at FrameDispatcher._handleCommand (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-14386375704878233143\\package\\lib\\server\\dispatchers\\dispatcher.js:94:40)\n    at DispatcherConnection.dispatch (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-14386375704878233143\\package\\lib\\server\\dispatchers\\dispatcher.js:361:39)\n}\nCall log:\n-   - waiting for getByRole(AriaRole.COLUMNHEADER, new Page.GetByRoleOptions().setName(\"Опис\").setExact(true))",
+      "executedAt": "2026-12-16T10:02:28"
+    },
+    {
+      "testCaseId": "TC-EXP-UI-008",
+      "status": "FAIL",
+      "durationMs": 41696,
+      "errorMessage": "Diagnostic execution: test helper failed while moving pointer away via unavailable columnheader locator. Full tooltip text was displayed and matched before this test error. Error {\n  message='Timeout 30000ms exceeded.\n  name='TimeoutError\n  stack='TimeoutError: Timeout 30000ms exceeded.\n    at ProgressController.run (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-14386375704878233143\\package\\lib\\server\\progress.js:75:26)\n    at Frame.hover (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-14386375704878233143\\package\\lib\\server\\frames.js:1187:23)\n    at FrameDispatcher.hover (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-14386375704878233143\\package\\lib\\server\\dispatchers\\frameDispatcher.js:238:30)\n    at FrameDispatcher._handleCommand (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-14386375704878233143\\package\\lib\\server\\dispatchers\\dispatcher.js:94:40)\n    at DispatcherConnection.dispatch (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-14386375704878233143\\package\\lib\\server\\dispatchers\\dispatcher.js:361:39)\n}\nCall log:\n-   - waiting for getByRole(AriaRole.COLUMNHEADER, new Page.GetByRoleOptions().setName(\"Опис\").setExact(true))",
+      "executedAt": "2026-12-16T10:03:11"
+    }
+  ],
+  "missing": [
+    "TC-EXP-API-001",
+    "TC-EXP-API-002",
+    "TC-EXP-API-003",
+    "TC-EXP-API-004",
+    "TC-EXP-API-005",
+    "TC-EXP-API-006",
+    "TC-EXP-API-007",
+    "TC-EXP-UI-001",
+    "TC-EXP-UI-002",
+    "TC-EXP-UI-003",
+    "TC-EXP-UI-004",
+    "TC-EXP-UI-005",
+    "TC-EXP-UI-006"
+  ],
+  "screenshots": [
+    "docs\\audits\\2026-12-16\\expense-description-tooltip-r1\\expense-tooltip-dev-20261216-r2\\1db285ff-2f19-49bd-a9fb-a92d7dbfb515-attachment.png",
+    "docs\\audits\\2026-12-16\\expense-description-tooltip-r1\\expense-tooltip-dev-20261216-r2\\73ad5063-cb3a-47bd-8828-7e6864596811-attachment.png",
+    "docs\\audits\\2026-12-16\\expense-description-tooltip-r1\\expense-tooltip-dev-20261216-r2\\864fc947-9258-4aac-b80b-b7a75b9ac856-attachment.png",
+    "docs\\audits\\2026-12-16\\expense-description-tooltip-r1\\expense-tooltip-dev-20261216-r2\\7c96cfcb-c742-4ced-8cee-e4d49e100f06-attachment.png",
+    "docs\\audits\\2026-12-16\\expense-description-tooltip-r1\\expense-tooltip-dev-20261216-r2\\ae9a224e-423f-4ad5-8397-bb02561481e0-attachment.png",
+    "docs\\audits\\2026-12-16\\expense-description-tooltip-r1\\expense-tooltip-dev-20261216-r2\\2bb95f27-5ea3-4879-bead-d8741b3d8dd3-attachment.png"
+  ],
+  "tcmImport": {
+    "projectId": 1,
+    "remoteRunId": "expense-tooltip-dev-20261216-r2",
+    "environment": "dev",
+    "suite": "expense-write-off",
+    "runName": "Списання витрат — expense-tooltip-dev-20261216-r2",
+    "results": [
+      {
+        "testCaseId": "TC-EXP-UI-009",
+        "status": "FAIL",
+        "durationMs": 45261,
+        "errorMessage": "Error {\n  message='Timeout 30000ms exceeded.\n  name='TimeoutError\n  stack='TimeoutError: Timeout 30000ms exceeded.\n    at ProgressController.run (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-14386375704878233143\\package\\lib\\server\\progress.js:75:26)\n    at Frame.hover (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-14386375704878233143\\package\\lib\\server\\frames.js:1187:23)\n    at FrameDispatcher.hover (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-14386375704878233143\\package\\lib\\server\\dispatchers\\frameDispatcher.js:238:30)\n    at FrameDispatcher._handleCommand (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-14386375704878233143\\package\\lib\\server\\dispatchers\\dispatcher.js:94:40)\n    at DispatcherConnection.dispatch (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-14386375704878233143\\package\\lib\\server\\dispatchers\\dispatcher.js:361:39)\n}\nCall log:\n-   - waiting for getByRole(AriaRole.COLUMNHEADER, new Page.GetByRoleOptions().setName(\"Опис\").setExact(true))",
+        "executedAt": "2026-12-16T10:01:42"
+      },
+      {
+        "testCaseId": "TC-EXP-UI-007",
+        "status": "FAIL",
+        "durationMs": 42434,
+        "errorMessage": "Error {\n  message='Timeout 30000ms exceeded.\n  name='TimeoutError\n  stack='TimeoutError: Timeout 30000ms exceeded.\n    at ProgressController.run (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-14386375704878233143\\package\\lib\\server\\progress.js:75:26)\n    at Frame.hover (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-14386375704878233143\\package\\lib\\server\\frames.js:1187:23)\n    at FrameDispatcher.hover (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-14386375704878233143\\package\\lib\\server\\dispatchers\\frameDispatcher.js:238:30)\n    at FrameDispatcher._handleCommand (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-14386375704878233143\\package\\lib\\server\\dispatchers\\dispatcher.js:94:40)\n    at DispatcherConnection.dispatch (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-14386375704878233143\\package\\lib\\server\\dispatchers\\dispatcher.js:361:39)\n}\nCall log:\n-   - waiting for getByRole(AriaRole.COLUMNHEADER, new Page.GetByRoleOptions().setName(\"Опис\").setExact(true))",
+        "executedAt": "2026-12-16T10:02:28"
+      },
+      {
+        "testCaseId": "TC-EXP-UI-008",
+        "status": "FAIL",
+        "durationMs": 41696,
+        "errorMessage": "Error {\n  message='Timeout 30000ms exceeded.\n  name='TimeoutError\n  stack='TimeoutError: Timeout 30000ms exceeded.\n    at ProgressController.run (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-14386375704878233143\\package\\lib\\server\\progress.js:75:26)\n    at Frame.hover (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-14386375704878233143\\package\\lib\\server\\frames.js:1187:23)\n    at FrameDispatcher.hover (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-14386375704878233143\\package\\lib\\server\\dispatchers\\frameDispatcher.js:238:30)\n    at FrameDispatcher._handleCommand (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-14386375704878233143\\package\\lib\\server\\dispatchers\\dispatcher.js:94:40)\n    at DispatcherConnection.dispatch (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-14386375704878233143\\package\\lib\\server\\dispatchers\\dispatcher.js:361:39)\n}\nCall log:\n-   - waiting for getByRole(AriaRole.COLUMNHEADER, new Page.GetByRoleOptions().setName(\"Опис\").setExact(true))",
+        "executedAt": "2026-12-16T10:03:11"
+      }
+    ]
+  }
+}

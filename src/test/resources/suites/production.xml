@@ -23,7 +23,9 @@
             <class name="com.erp.tests.functional.production_order.ProductionGroupApiTest"/>
             <class name="com.erp.tests.functional.disassemble.DisassembleCrudApiTest"/>
             <class name="com.erp.tests.functional.disassemble.DisassembleExcelExportApiTest"/>
+            <class name="com.erp.tests.functional.production.ProductionShiftExportApiTest"/>
             <class name="com.erp.tests.functional.shift.ShiftCrudApiTest"/>
+            <class name="com.erp.tests.functional.shift.PlanningShiftSyncApiTest"/>
             <class name="com.erp.tests.functional.analytics.AnalyticsAuditApiTest"/>
             <class name="com.erp.tests.functional.analytics.PlanAnalyticApiTest"/>
         </classes>
@@ -33,6 +35,7 @@
         <classes>
             <class name="com.erp.tests.ui.ProductionUITest"/>
             <class name="com.erp.tests.ui.ProductionLocationColumnUiTest"/>
+            <class name="com.erp.tests.ui.ProductionResponsiveUiTest"/>
             <class name="com.erp.tests.ui.ProductionBatchRecipeConsistencyUiTest"/>
             <class name="com.erp.tests.ui.ProductionAlternativeBatchUiTest"/>
             <class name="com.erp.tests.ui.ProductionRawBatchValidationUiTest"/>
@@ -40,6 +43,8 @@
             <class name="com.erp.tests.ui.DisassembleBatchNumberUiTest"/>
             <class name="com.erp.tests.ui.DisassembleJournalUiTest"/>
             <class name="com.erp.tests.ui.DisassembleExcelExportUiTest"/>
+            <class name="com.erp.tests.ui.ProductionShiftExportUiTest"/>
+            <class name="com.erp.tests.ui.PlanningShiftSyncUiTest"/>
             <class name="com.erp.tests.ui.ProductionGroupsUiTest"/>
             <class name="com.erp.tests.ui.ProductionJournalFilterUITest"/>
             <class name="com.erp.tests.ui.ProductionJournalDatePickerUiTest"/>

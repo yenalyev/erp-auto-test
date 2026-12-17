@@ -21,4 +21,5 @@ public class ResourceResponse {
         private String imagePath;
         private Long productWeight;
         private String productWeightSource;
+        private String responsibleUnit;
 }

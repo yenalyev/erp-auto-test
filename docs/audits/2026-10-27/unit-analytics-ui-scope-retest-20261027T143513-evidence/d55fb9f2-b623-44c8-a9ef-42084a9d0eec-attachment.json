@@ -1,0 +1,58 @@
+{
+  "userId" : "25b8e22f-5e00-40af-bf6a-fb1500f2f81e",
+  "allowedLocations" : {
+    "65" : "ПМ Назік (3 бат)",
+    "2088" : "1 рота 3 Бат",
+    "476" : "Привоз (3 Бат)",
+    "477" : "Гніздо (3 Бат)"
+  },
+  "isAdmin" : false,
+  "rootId" : 65,
+  "grants" : [ {
+    "id" : 4144,
+    "userId" : "25b8e22f-5e00-40af-bf6a-fb1500f2f81e",
+    "username" : "autotest-business-unit-owner-45e42e59ea97",
+    "role" : null,
+    "permissionKey" : "unit-analytics.read",
+    "name" : "Аналітика та звіти: Аналітика підрозділів",
+    "targetScopeKind" : "GLOBAL",
+    "scopeKind" : "ALL",
+    "storage" : null,
+    "storageKinds" : null,
+    "storagePath" : null,
+    "coveredCount" : null,
+    "comment" : "Automated test fixture",
+    "createdBy" : "vector",
+    "createdAt" : "2026-10-27T12:35:38.761992Z",
+    "revokedAt" : null,
+    "revokedBy" : null,
+    "active" : true
+  }, {
+    "id" : 4143,
+    "userId" : "25b8e22f-5e00-40af-bf6a-fb1500f2f81e",
+    "username" : "autotest-business-unit-owner-45e42e59ea97",
+    "role" : {
+      "id" : 3,
+      "name" : "Керівник локації",
+      "notes" : null
+    },
+    "permissionKey" : null,
+    "name" : "Керівник локації",
+    "targetScopeKind" : "LOCATION",
+    "scopeKind" : "SUBTREE",
+    "storage" : {
+      "id" : 65,
+      "name" : "ПМ Назік (3 бат)",
+      "notes" : null
+    },
+    "storageKinds" : null,
+    "storagePath" : "ПМ 414",
+    "coveredCount" : 174,
+    "comment" : "Automated test fixture",
+    "createdBy" : "vector",
+    "createdAt" : "2026-10-27T12:35:37.078980Z",
+    "revokedAt" : null,
+    "revokedBy" : null,
+    "active" : true
+  } ]
+}

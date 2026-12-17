@@ -1,0 +1,5 @@
+# SUPPLIER_INVOICE_CANCEL
+
+```
+{"id":237,"supplier":{"id":17382,"name":"invoice-import-control-loc_1797418038571_T3"},"number":"IPd9ba44304c0b-position-sum-ui","documentDate":"2026-12-16","status":"CANCELLED","comment":null,"services":[{"id":17383,"name":"IPd9ba44304c0b-service-loc_1797418043060_T3"}],"lines":[{"id":279,"position":0,"kind":"RESOURCE","resourceId":18447,"equipmentModelId":null,"itemName":"IPd9ba44304c0b Alpha","unit":"шт","accResourceId":null,"amount":2.00000,"unitPrice":null,"nomenclatureCode":null,"documentUnit":null,"grade":null,"sum":99.99,"manualSum":99.99,"matched":0,"matches":[],"units":[]}],"files":[],"declared":2.00000,"matched":0,"unit":"шт","awaitingGoods":false,"closedAt":null,"closedBy":null,"cancelledAt":"2026-12-16T10:47:35.023752513Z","cancelledBy":"vector","createdAt":"2026-12-16T10:47:25.178817Z","createdBy":"vector","version":6,"operations":[],"closeBlockedBy":"FORBIDDEN","reopened":true,"sourceReceipt":{"relocationId":33291,"date":"2026-12-16","documentStatus":"OPTIONAL"},"review":{"ready":false,"attention":[],"incompleteKits":[]}}
+```

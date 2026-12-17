@@ -1,0 +1,16 @@
+HTTP/1.1 200 OK
+Cache-Control=no-cache, no-store, max-age=0, must-revalidate
+Content-Length=515
+Content-Type=application/json
+Date=Tue, 27 Oct 2026 11:22:01 GMT
+Expires=0
+Pragma=no-cache
+Strict-Transport-Security=max-age=31536000 ; includeSubDomains
+Vary=Origin
+Vary=Access-Control-Request-Method
+Vary=Access-Control-Request-Headers
+X-Content-Type-Options=nosniff
+X-Frame-Options=DENY
+X-Xss-Protection=0
+
+{"id":1098,"start":"2026-10-27","end":"2026-10-27","workerQty":2,"product":"NSP-Ergonomic Paper Knife-4510a7","amount":1.0,"description":"Опис сусідньої операції 2dc4e38f-a999-4a8a-9e29-699445694874","status":"IN_PROGRESS","storage":{"id":1,"name":"ПМ Алькатрас"},"resourceUsageList":[{"id":3352,"resource":{"id":6027,"name":"nsp-hist-comment-0-_1793100112859_T1"},"amount":1.0,"unit":{"id":1,"name":"штуки","shortName":"шт","active":true},"batchUuid":null,"batchName":null}]}

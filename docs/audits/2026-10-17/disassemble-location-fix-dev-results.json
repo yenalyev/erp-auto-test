@@ -1,0 +1,69 @@
+{
+  "environment": "dev",
+  "date": "2026-10-17",
+  "results": [
+    {
+      "testCaseId": "TC-DIS-008",
+      "method": "disassembleBatchNumberFollowsDateLocationItemAndTechMap",
+      "class": "com.erp.tests.ui.DisassembleBatchNumberUiTest",
+      "status": "PASS",
+      "durationMs": 2985,
+      "executedAt": "2026-10-17T15:51:45",
+      "errorMessage": null,
+      "sourceReport": "target\\disassemble-location-fix-dev-20261017\\surefire-reports\\testng-results.xml"
+    },
+    {
+      "testCaseId": "TC-UI-DIS-BATCH-001",
+      "method": "switchingMapsReplacesSuffix",
+      "class": "com.erp.tests.ui.DisassembleBatchNumberUiTest",
+      "status": "PASS",
+      "durationMs": 2375,
+      "executedAt": "2026-10-17T15:51:51",
+      "errorMessage": null,
+      "sourceReport": "target\\disassemble-location-fix-dev-20261017\\surefire-reports\\testng-results.xml"
+    },
+    {
+      "testCaseId": "TC-UI-DIS-BATCH-002",
+      "method": "manualNumberSurvivesProductAndMapSelection",
+      "class": "com.erp.tests.ui.DisassembleBatchNumberUiTest",
+      "status": "PASS",
+      "durationMs": 1946,
+      "executedAt": "2026-10-17T15:51:57",
+      "errorMessage": null,
+      "sourceReport": "target\\disassemble-location-fix-dev-20261017\\surefire-reports\\testng-results.xml"
+    },
+    {
+      "testCaseId": "TC-UI-DIS-BATCH-003",
+      "method": "twoTechMapsOnSameDayPersistSeparateDisassembles",
+      "class": "com.erp.tests.ui.DisassembleBatchNumberUiTest",
+      "status": "PASS",
+      "durationMs": 11177,
+      "executedAt": "2026-10-17T15:52:02",
+      "errorMessage": null,
+      "sourceReport": "target\\disassemble-location-fix-dev-20261017\\surefire-reports\\testng-results.xml"
+    },
+    {
+      "testCaseId": "TC-UI-DIS-BATCH-004",
+      "method": "singleMapAndResourceChangeRemoveObsoleteSuffix",
+      "class": "com.erp.tests.ui.DisassembleBatchNumberUiTest",
+      "status": "PASS",
+      "durationMs": 2461,
+      "executedAt": "2026-10-17T15:52:19",
+      "errorMessage": null,
+      "sourceReport": "target\\disassemble-location-fix-dev-20261017\\surefire-reports\\testng-results.xml"
+    },
+    {
+      "testCaseId": "TC-UI-DIS-BATCH-005",
+      "method": "changingLocationUpdatesOnlyAutomaticNumber",
+      "class": "com.erp.tests.ui.DisassembleBatchNumberUiTest",
+      "status": "PASS",
+      "durationMs": 3189,
+      "executedAt": "2026-10-17T15:52:24",
+      "errorMessage": null,
+      "sourceReport": "target\\disassemble-location-fix-dev-20261017\\surefire-reports\\testng-results.xml"
+    }
+  ],
+  "counts": {
+    "PASS": 6
+  }
+}

@@ -1,0 +1,86 @@
+{
+  "counts": {
+    "PASS": 4,
+    "FAIL": 0,
+    "SKIPPED": 0
+  },
+  "configurationFailures": [],
+  "runDirectory": "C:\\Users\\gigam\\IdeaProjects\\erp-auto-test\\target\\history-location-dev-20261029-03",
+  "results": [
+    {
+      "testCaseId": "TC-HIST-TABS-UI-019",
+      "status": "PASS",
+      "durationMs": 28650,
+      "executedAt": "2026-10-29T12:18:16",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-HIST-TABS-UI-020",
+      "status": "PASS",
+      "durationMs": 45565,
+      "executedAt": "2026-10-29T12:18:45",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-HIST-TABS-UI-021",
+      "status": "PASS",
+      "durationMs": 24797,
+      "executedAt": "2026-10-29T12:19:31",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-HIST-TABS-UI-022",
+      "status": "PASS",
+      "durationMs": 27564,
+      "executedAt": "2026-10-29T12:19:56",
+      "errorMessage": null
+    }
+  ],
+  "cleanup": [
+    {
+      "method": "cleanupAccessData",
+      "status": "PASS"
+    },
+    {
+      "method": "globalTeardown",
+      "status": "PASS"
+    }
+  ],
+  "tcmImport": {
+    "projectId": 1,
+    "remoteRunId": "history-location-dev-20261029-03",
+    "environment": "dev",
+    "suite": "operation-history-resource-export",
+    "runName": "LOCATION P resource history isolation and adjacent regression — dev",
+    "results": [
+      {
+        "testCaseId": "TC-HIST-TABS-UI-019",
+        "status": "PASS",
+        "durationMs": 28650,
+        "executedAt": "2026-10-29T12:18:16",
+        "errorMessage": null
+      },
+      {
+        "testCaseId": "TC-HIST-TABS-UI-020",
+        "status": "PASS",
+        "durationMs": 45565,
+        "executedAt": "2026-10-29T12:18:45",
+        "errorMessage": null
+      },
+      {
+        "testCaseId": "TC-HIST-TABS-UI-021",
+        "status": "PASS",
+        "durationMs": 24797,
+        "executedAt": "2026-10-29T12:19:31",
+        "errorMessage": null
+      },
+      {
+        "testCaseId": "TC-HIST-TABS-UI-022",
+        "status": "PASS",
+        "durationMs": 27564,
+        "executedAt": "2026-10-29T12:19:56",
+        "errorMessage": null
+      }
+    ]
+  }
+}

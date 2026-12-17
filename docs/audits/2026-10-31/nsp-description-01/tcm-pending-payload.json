@@ -1,0 +1,190 @@
+{
+  "featureId": "REQ-NON-SER-MAN",
+  "acceptanceCriterion": {
+    "acKey": "AC-18",
+    "text": "Погоджено користувачем 2026-10-29, уточнено 2026-10-31: можна змінювати лише опис несерійного виробництва після часткового переміщення результату або браку. Для виробництва10 після видачі й приймання4 або складського браку2 клієнтський PUT зі snapshot GET та зміненим лише description повертає HTTP200; повторний GET містить новий опис. Кількість виробництва, ресурс, UUID і номер партії, залишки всіх локацій, фактична сировина, запис переміщення та брак не змінюються."
+  },
+  "documentationSection": "## AC-18: редагування лише опису після використання результату\n\nПогоджено користувачем 2026-10-29, уточнено 2026-10-31: можна змінювати лише опис несерійного виробництва після часткового переміщення результату або браку. Для виробництва10 після видачі й приймання4 або складського браку2 клієнтський PUT зі snapshot GET та зміненим лише description повертає HTTP200; повторний GET містить новий опис. Кількість виробництва, ресурс, UUID і номер партії, залишки всіх локацій, фактична сировина, запис переміщення та брак не змінюються.\n\nАвтотести: TC-NSP-ADJ-API-013/014; контроль повтору/очищення021; сумісні перегони022/023. Запуск: scripts/run_non_series_transfer_dev.ps1 -Groups nsp-description. Права: цей scope ADMIN; окрему рольову матрицю й UI не повторює.\n",
+  "cases": [
+    {
+      "testId": "TC-NSP-ADJ-API-013",
+      "featureId": "REQ-NON-SER-MAN",
+      "acKey": "AC-18",
+      "title": "Опис після видачі й приймання4 із виробництва10",
+      "description": "src/test/java/com/erp/tests/functional/non_series_production/NonSeriesAdjacentApiTest.java#descriptionRemainsEditableAfterPartialTransfer",
+      "expectedResult": "HTTP 200; повторний GET містить новий description. Решта полів виробництва, кількість10, UUID і номер партії, усі партії/залишки результату та сировини A/B/C незмінні. Запис браку або прийнятого переміщення незмінний; контроль C залишається порожнім.",
+      "preconditions": "ERP dev; ADMIN; fixture створює динамічні A/B/C, ізольовану сировину100 та NSP10 з витратою2/од. Сировина після виробництва80.",
+      "testData": "Маркер nsp-transfer-UUID; cleanup: брак/повернення переміщень → виробництво → надходження → архівація ресурсів/локацій з GET.",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "REGRESSION",
+      "tags": "non-series,description,AC-18,automated,dev",
+      "apiAutomationIds": [
+        "TC-NSP-ADJ-API-013"
+      ],
+      "uiAutomationIds": [],
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Створити ізольоване NSP10 із сировиною2/од.",
+          "expectedText": "A10, raw80, власний UUID партії."
+        },
+        {
+          "stepOrder": 2,
+          "actionText": "Видати4 з A на B і прийняти; перевірити A6/B4.",
+          "expectedText": "Збережені власні ID та всі успішні операції для cleanup."
+        },
+        {
+          "stepOrder": 3,
+          "actionText": "GET snapshot; PUT поточного клієнта STOCK з незмінними полями й лише новим description; повторно GET виробництва, браку/руху, запасів та партій.",
+          "expectedText": "HTTP 200; повторний GET містить новий description. Решта полів виробництва, кількість10, UUID і номер партії, усі партії/залишки результату та сировини A/B/C незмінні. Запис браку або прийнятого переміщення незмінний; контроль C залишається порожнім."
+        }
+      ]
+    },
+    {
+      "testId": "TC-NSP-ADJ-API-014",
+      "featureId": "REQ-NON-SER-MAN",
+      "acKey": "AC-18",
+      "title": "Опис після складського браку2 із виробництва10",
+      "description": "src/test/java/com/erp/tests/functional/non_series_production/NonSeriesAdjacentApiTest.java#descriptionRemainsEditableAfterDefect",
+      "expectedResult": "HTTP 200; повторний GET містить новий description. Решта полів виробництва, кількість10, UUID і номер партії, усі партії/залишки результату та сировини A/B/C незмінні. Запис браку або прийнятого переміщення незмінний; контроль C залишається порожнім.",
+      "preconditions": "ERP dev; ADMIN; fixture створює динамічні A/B/C, ізольовану сировину100 та NSP10 з витратою2/од. Сировина після виробництва80.",
+      "testData": "Маркер nsp-transfer-UUID; cleanup: брак/повернення переміщень → виробництво → надходження → архівація ресурсів/локацій з GET.",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "REGRESSION",
+      "tags": "non-series,description,AC-18,automated,dev",
+      "apiAutomationIds": [
+        "TC-NSP-ADJ-API-014"
+      ],
+      "uiAutomationIds": [],
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Створити ізольоване NSP10 із сировиною2/од.",
+          "expectedText": "A10, raw80, власний UUID партії."
+        },
+        {
+          "stepOrder": 2,
+          "actionText": "Зареєструвати STORAGE брак2 на A; перевірити A8/B0 і брак2.",
+          "expectedText": "Збережені власні ID та всі успішні операції для cleanup."
+        },
+        {
+          "stepOrder": 3,
+          "actionText": "GET snapshot; PUT поточного клієнта STOCK з незмінними полями й лише новим description; повторно GET виробництва, браку/руху, запасів та партій.",
+          "expectedText": "HTTP 200; повторний GET містить новий description. Решта полів виробництва, кількість10, UUID і номер партії, усі партії/залишки результату та сировини A/B/C незмінні. Запис браку або прийнятого переміщення незмінний; контроль C залишається порожнім."
+        }
+      ]
+    },
+    {
+      "testId": "TC-NSP-ADJ-API-021",
+      "featureId": "REQ-NON-SER-MAN",
+      "acKey": "AC-18",
+      "title": "Опис без використання: збереження, повтор і очищення",
+      "description": "src/test/java/com/erp/tests/functional/non_series_production/NonSeriesAdjacentApiTest.java#descriptionEditReplayAndClearWithoutConsumption",
+      "expectedResult": "HTTP 200; повторний GET містить новий description. Решта полів виробництва, кількість10, UUID і номер партії, усі партії/залишки результату та сировини A/B/C незмінні. Запис браку або прийнятого переміщення незмінний; контроль C залишається порожнім.",
+      "preconditions": "ERP dev; ADMIN; fixture створює динамічні A/B/C, ізольовану сировину100 та NSP10 з витратою2/од. Сировина після виробництва80.",
+      "testData": "Маркер nsp-transfer-UUID; cleanup: брак/повернення переміщень → виробництво → надходження → архівація ресурсів/локацій з GET.",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "REGRESSION",
+      "tags": "non-series,description,AC-18,automated,dev",
+      "apiAutomationIds": [
+        "TC-NSP-ADJ-API-021"
+      ],
+      "uiAutomationIds": [],
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Створити ізольоване NSP10 із сировиною2/од.",
+          "expectedText": "A10, raw80, власний UUID партії."
+        },
+        {
+          "stepOrder": 2,
+          "actionText": "Результат не використовувати; A10/B0. Повторити PUT, потім очистити description.",
+          "expectedText": "Збережені власні ID та всі успішні операції для cleanup."
+        },
+        {
+          "stepOrder": 3,
+          "actionText": "GET snapshot; PUT поточного клієнта STOCK з незмінними полями й лише новим description; повторно GET виробництва, браку/руху, запасів та партій.",
+          "expectedText": "HTTP 200; повторний GET містить новий description. Решта полів виробництва, кількість10, UUID і номер партії, усі партії/залишки результату та сировини A/B/C незмінні. Запис браку або прийнятого переміщення незмінний; контроль C залишається порожнім."
+        }
+      ]
+    },
+    {
+      "testId": "TC-NSP-ADJ-API-022",
+      "featureId": "REQ-NON-SER-MAN",
+      "acKey": "AC-18",
+      "title": "Конкурентні правка опису та видача4 зберігають обидві зміни",
+      "description": "src/test/java/com/erp/tests/functional/non_series_production/NonSeriesAdjacentApiTest.java#concurrentDescriptionAndTransferPreserveBothChanges",
+      "expectedResult": "Обидва запити HTTP200; GET містить новий опис, незмінне виробництво10/UUID/рецепт, A6/B4 і прийняте переміщення4; raw A80/B0/C0, результат C0. Відсутні lost update і подвійне списання. Перекриття клієнтських запитів не доводить перекриття транзакцій БД.",
+      "preconditions": "ERP dev; ADMIN; fixture створює динамічні A/B/C, ізольовану сировину100 та NSP10 з витратою2/од. Сировина після виробництва80.",
+      "testData": "Маркер nsp-transfer-UUID; cleanup: брак/повернення переміщень → виробництво → надходження → архівація ресурсів/локацій з GET.",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "REGRESSION",
+      "tags": "non-series,description,AC-18,automated,dev",
+      "apiAutomationIds": [
+        "TC-NSP-ADJ-API-022"
+      ],
+      "uiAutomationIds": [],
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Створити ізольоване NSP10 із сировиною2/од.",
+          "expectedText": "A10, raw80, власний UUID партії."
+        },
+        {
+          "stepOrder": 2,
+          "actionText": "Прогріти сесію. Зі спільного snapshot через barrier виконати PUT опису та send4; підтвердити перекриття й прийняти4.",
+          "expectedText": "Збережені власні ID та всі успішні операції для cleanup."
+        },
+        {
+          "stepOrder": 3,
+          "actionText": "GET snapshot; PUT поточного клієнта STOCK з незмінними полями й лише новим description; повторно GET виробництва, браку/руху, запасів та партій.",
+          "expectedText": "Обидва запити HTTP200; GET містить новий опис, незмінне виробництво10/UUID/рецепт, A6/B4 і прийняте переміщення4; raw A80/B0/C0, результат C0. Відсутні lost update і подвійне списання. Перекриття клієнтських запитів не доводить перекриття транзакцій БД."
+        }
+      ]
+    },
+    {
+      "testId": "TC-NSP-ADJ-API-023",
+      "featureId": "REQ-NON-SER-MAN",
+      "acKey": "AC-18",
+      "title": "Конкурентні правка опису та брак2 зберігають обидві зміни",
+      "description": "src/test/java/com/erp/tests/functional/non_series_production/NonSeriesAdjacentApiTest.java#concurrentDescriptionAndDefectPreserveBothChanges",
+      "expectedResult": "Обидва запити HTTP200; GET містить новий опис, незмінне виробництво10/UUID/рецепт, A8/B0 і збережений брак2; raw A80/B0/C0, результат C0. Відсутні lost update і подвійне списання. Перекриття клієнтських запитів не доводить перекриття транзакцій БД.",
+      "preconditions": "ERP dev; ADMIN; fixture створює динамічні A/B/C, ізольовану сировину100 та NSP10 з витратою2/од. Сировина після виробництва80.",
+      "testData": "Маркер nsp-transfer-UUID; cleanup: брак/повернення переміщень → виробництво → надходження → архівація ресурсів/локацій з GET.",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "REGRESSION",
+      "tags": "non-series,description,AC-18,automated,dev",
+      "apiAutomationIds": [
+        "TC-NSP-ADJ-API-023"
+      ],
+      "uiAutomationIds": [],
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Створити ізольоване NSP10 із сировиною2/од.",
+          "expectedText": "A10, raw80, власний UUID партії."
+        },
+        {
+          "stepOrder": 2,
+          "actionText": "Прогріти сесію. Зі спільного snapshot через barrier виконати PUT опису та STORAGE defect2; підтвердити перекриття.",
+          "expectedText": "Збережені власні ID та всі успішні операції для cleanup."
+        },
+        {
+          "stepOrder": 3,
+          "actionText": "GET snapshot; PUT поточного клієнта STOCK з незмінними полями й лише новим description; повторно GET виробництва, браку/руху, запасів та партій.",
+          "expectedText": "Обидва запити HTTP200; GET містить новий опис, незмінне виробництво10/UUID/рецепт, A8/B0 і збережений брак2; raw A80/B0/C0, результат C0. Відсутні lost update і подвійне списання. Перекриття клієнтських запитів не доводить перекриття транзакцій БД."
+        }
+      ]
+    }
+  ]
+}

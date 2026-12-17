@@ -1,0 +1,57 @@
+{
+  "runDirectory": "C:\\Users\\gigam\\IdeaProjects\\erp-auto-test\\target\\nsp-equipment-race-retest-20261030-01",
+  "counts": {
+    "PASS": 2,
+    "FAIL": 1,
+    "SKIPPED": 0
+  },
+  "configurationFailures": [],
+  "cleanup": [
+    {
+      "status": "passed",
+      "statusDetails": null,
+      "attachments": []
+    },
+    {
+      "status": "passed",
+      "statusDetails": null,
+      "attachments": []
+    },
+    {
+      "status": "passed",
+      "statusDetails": null,
+      "attachments": []
+    }
+  ],
+  "tcmImport": {
+    "projectId": 1,
+    "featureId": 193,
+    "remoteRunId": "nsp-equipment-race-retest-20261030-01",
+    "environment": "dev",
+    "suite": "non-series-output",
+    "runName": "Несерійне виробництво — залишки / обладнання / без збереження — dev",
+    "results": [
+      {
+        "testCaseId": "TC-NSP-OUT-API-002",
+        "status": "PASS",
+        "durationMs": 15904,
+        "executedAt": "2026-10-30T13:36:44",
+        "errorMessage": null
+      },
+      {
+        "testCaseId": "TC-NSP-OUT-API-005",
+        "status": "PASS",
+        "durationMs": 11239,
+        "executedAt": "2026-10-30T13:36:20",
+        "errorMessage": null
+      },
+      {
+        "testCaseId": "TC-NSP-OUT-API-006",
+        "status": "FAIL",
+        "durationMs": 26969,
+        "executedAt": "2026-10-30T13:35:41",
+        "errorMessage": "[Something went wrong] \nExpecting actual:\n  500\nto be in:\n  [200, 400, 409]"
+      }
+    ]
+  }
+}

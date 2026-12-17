@@ -1,0 +1,16 @@
+HTTP/1.1 200 OK
+Cache-Control=no-cache, no-store, max-age=0, must-revalidate
+Content-Length=900
+Content-Type=application/json
+Date=Wed, 16 Dec 2026 08:51:18 GMT
+Expires=0
+Pragma=no-cache
+Strict-Transport-Security=max-age=31536000 ; includeSubDomains
+Vary=Origin
+Vary=Access-Control-Request-Method
+Vary=Access-Control-Request-Headers
+X-Content-Type-Options=nosniff
+X-Frame-Options=DENY
+X-Xss-Protection=0
+
+{"id":3857,"name":"eqcomment-e0b638b2 concurrent-return","modelId":1999,"modelName":"eqcomment-e0b638b2 concurrent-return","kind":"UNIT","inventoryNumber":"INV-1c03a369-b4a7-433a-9f3c-aeb9ef970de4","serialNumber":null,"imagePath":null,"category":{"id":552,"name":"eqcomment-e0b638b2"},"status":"ASSIGNED","state":"ASSIGNED","provider":"VOLUNTEER","storage":{"id":17041,"name":"eqcomment-e0b638b2-source-loc_1797411075118_T3"},"route":null,"service":null,"serviceCategory":null,"currentAssignee":{"id":448,"name":"eqcomment-e0b638b2-employee"},"responsiblePerson":null,"nonSeries":false,"kitId":null,"kit":null,"hasKitDebt":false,"kitDebtId":null,"parameters":{},"description":"","assignments":[{"id":7347,"assignee":{"id":448,"name":"eqcomment-e0b638b2-employee"},"assignedAt":"2026-12-16T08:51:18.740Z","returnedAt":null,"assignedBy":{"username":"vector"},"note":"eqcomment-e0b638b2 видано"}]}

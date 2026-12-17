@@ -1,0 +1,712 @@
+{
+  "feature": {
+    "id": 32,
+    "featureId": "REQ-NON-SER-MAN",
+    "title": "Несерійне виробництво",
+    "description": "Виготовлення несерійного ресурсу з партією та переміщення результату між локаціями. Без статусів; строк керівника — два дні від початку, адміністратор без обмеження.",
+    "documentation": "# REQ-NON-SER-MAN: переміщення результатів несерійного виробництва\n\nДжерело: запит користувача «Дати можливість переміщувати результати несерійного виробництва між локаціями», CPMA-1066. 2026-10-28 користувач додатково погодив прибрати статуси «В роботі/Завершено» й рахувати два дні від дати початку. Очікування залишків та ізоляції випливають з переміщення тієї самої продукції, а не зі спостережуваних відповідей.\n\n## Контракт\n\nЗапис несерійного виробництва враховує виготовлений виріб та фактично витрачену сировину. Статусів «В роботі/Завершено» немає. Для нового виробу задаються назва, одиниця виміру й категорія; наступне виготовлення може вибрати існуючий несерійний виріб. Результат доступний на залишках як несерійний ресурс із партією. Результати можна частково або повністю передати з A до B звичайною видачею та прийманням, зберігаючи ресурс, партію й кількість. Сам виробничий запис і витрачена сировина залишаються на вихідній локації.\n\nКерівник локації може створювати, редагувати та видаляти записи в межах двох календарних днів від дати початку включно. Зміна дати початку не обходить строк початкового запису. Адміністратор не обмежений цим строком. Витрати сировини не перевищують доступний залишок; видалення повертає сировину та забирає вироблений залишок, якщо результат ще доступний. Дозволено виготовлення без сировини. Загальний обсяг журналу відображає кількість виробленого.\n\n## AC у TCM\n\n- AC-01: сировина списується у фактичній кількості, залишок не стає від’ємним.\n- AC-02: керівник може виправляти/видаляти запис у межах двох днів від початку включно; пізніше відмова без змін.\n- AC-03: адміністратор може виправляти/видаляти запис незалежно від дати початку.\n- AC-04: строк не можна обійти зміною дати початку старого запису.\n- AC-05: видалення доступного результату відновлює сировину й прибирає вироблений залишок.\n- AC-06: виробництво без витрати ресурсів дозволено.\n- AC-07: новий контракт і форма не містять статусів «В роботі/Завершено».\n- AC-08: загальна кількість відповідає відфільтрованому журналу (наявна суміжна вимога).\n- AC-09: новий/існуючий несерійний виріб має ресурс, одиницю та партію; часткове й повне переміщення зберігає їх, точні залишки й незмінність запису/сировини/контрольної C.\n- AC-10: керівник може переміщувати результат лише з дозволеної локації; підміна storageId не надає прав і не змінює дані.\n- AC-11: перевищення доступного залишку та нульове переміщення відхиляються без змін; редагування/видалення виробництва не може знищити вже переданий результат.\n- AC-12: конфліктні одночасні видачі не витрачають результат двічі; сумісні видачі не втрачають оновлення; одночасне виготовлення створює різні партії без втрати продукції/подвійного списання.\n- AC-13: реальні UI-дії дозволяють вибрати несерійний виріб у виробництві та через «Перемістити несерійні вироби» вибрати результат і партію у видачі.\n\n## Автоматизація та межі\n\n`NonSeriesTransferApiTest`: 001 ресурс/партія/історія; 002 часткова й повна передача; 003 overdraw/zero; 004 зміна/видалення переданого результату; 005 конфліктна гонка; 006 сумісна гонка; 007 конкурентне виготовлення; 008 строки та адміністратор; 009 права.\n\n`NonSeriesTransferUiTest`: 001 існуючий виріб і збереження без статусу; 002 справжня UI-видача результату з партією.\n\nПерегони обов’язкові: видача змінює спільний залишок, виготовлення видає спільні індексовані номери партій. Клієнтські інтервали повинні перекриватися; це не доводить перекриття транзакцій БД. Усі успішні результати відстежуються для cleanup.\n\nСтарі автотести зі статусами не підтверджують новий контракт. AC-08 не змінений фічею, але його суміжна регресія потребує повторного запуску з новим payload; відсутність такого запуску має бути явно наведена у звіті.\n",
+    "module": "NON-SER-MAN",
+    "priority": "MEDIUM",
+    "status": "ACTIVE",
+    "treeDepth": 1,
+    "parentFeatureId": "REQ-MFG",
+    "acceptanceCriteria": [
+      {
+        "id": 75,
+        "acId": "AC-01",
+        "text": "Керівник локації або адміністратор може використати ресурси для несерійного виробництва лише в межах доступного залишку; після операції залишок не стає від’ємним.",
+        "featureDbId": 32,
+        "featureId": "REQ-NON-SER-MAN",
+        "featureTitle": "Несерійне виробництво",
+        "testIds": [
+          "TC-NON-SER-MAN-001",
+          "TC-NON-SER-MAN-002",
+          "TC-NON-SER-MAN-003",
+          "TC-NON-SER-MAN-006",
+          "TC-NSP-001",
+          "TC-NSP-002",
+          "TC-NSP-003",
+          "TC-UI-NSP-001",
+          "TC-UI-NSP-002"
+        ]
+      },
+      {
+        "id": 79,
+        "acId": "AC-02",
+        "text": "Керівник локації може створювати, виправляти й видаляти несерійне виробництво в межах двох календарних днів від дати початку включно. Пізніша дія відхиляється без зміни даних.",
+        "featureDbId": 32,
+        "featureId": "REQ-NON-SER-MAN",
+        "featureTitle": "Несерійне виробництво",
+        "testIds": [
+          "TC-NON-SER-MAN-004",
+          "TC-NON-SER-MAN-010",
+          "TC-NSP-MOVE-API-008"
+        ]
+      },
+      {
+        "id": 80,
+        "acId": "AC-03",
+        "text": "Адміністратор може створювати, виправляти й видаляти несерійне виробництво незалежно від дати початку.",
+        "featureDbId": 32,
+        "featureId": "REQ-NON-SER-MAN",
+        "featureTitle": "Несерійне виробництво",
+        "testIds": []
+      },
+      {
+        "id": 81,
+        "acId": "AC-04",
+        "text": "Редагування дати початку старого запису не обходить двохденний строк керівника: перевіряється також початкова дата запису.",
+        "featureDbId": 32,
+        "featureId": "REQ-NON-SER-MAN",
+        "featureTitle": "Несерійне виробництво",
+        "testIds": [
+          "TC-NSP-005"
+        ]
+      },
+      {
+        "id": 82,
+        "acId": "AC-05",
+        "text": "Видалення несерійного виробництва повертає використані ресурси на вихідну локацію й забирає доступний вироблений результат. Уже передані результати не можна знищити редагуванням або видаленням виробництва.",
+        "featureDbId": 32,
+        "featureId": "REQ-NON-SER-MAN",
+        "featureTitle": "Несерійне виробництво",
+        "testIds": [
+          "TC-NON-SER-MAN-009",
+          "TC-NSP-MOVE-API-010"
+        ]
+      },
+      {
+        "id": 83,
+        "acId": "AC-06",
+        "text": "Керівник локації або адміністратор може зареєструвати несерійне виробництво без витрати ресурсів.",
+        "featureDbId": 32,
+        "featureId": "REQ-NON-SER-MAN",
+        "featureTitle": "Несерійне виробництво",
+        "testIds": [
+          "TC-NON-SER-MAN-008",
+          "TC-UI-NSP-004"
+        ]
+      },
+      {
+        "id": 114,
+        "acId": "AC-07",
+        "text": "Контракт і форма несерійного виробництва не містять статусів «В роботі/Завершено»; збережений результат одразу обліковується на залишках.",
+        "featureDbId": 32,
+        "featureId": "REQ-NON-SER-MAN",
+        "featureTitle": "Несерійне виробництво",
+        "testIds": [
+          "TC-NON-SER-MAN-005"
+        ]
+      },
+      {
+        "id": 148,
+        "acId": "AC-08",
+        "text": "У журналі несерійного виробництва керівник локації, адміністратор і користувач із правом аудиту бачать загальну кількість виготовленої продукції.",
+        "featureDbId": 32,
+        "featureId": "REQ-NON-SER-MAN",
+        "featureTitle": "Несерійне виробництво",
+        "testIds": [
+          "TC-NON-SER-MAN-007",
+          "TC-NSP-004",
+          "TC-UI-NSP-003"
+        ]
+      },
+      {
+        "id": 946,
+        "acId": "AC-09",
+        "text": "Новий або існуючий несерійний виріб обліковується як ресурс з одиницею та партією. Часткова й повна передача між локаціями зберігає ресурс, партію й точні кількості; виробничий запис, сировина й контрольна локація незмінні.",
+        "featureDbId": 32,
+        "featureId": "REQ-NON-SER-MAN",
+        "featureTitle": "Несерійне виробництво",
+        "testIds": [
+          "TC-NSP-MOVE-API-001",
+          "TC-NSP-MOVE-API-002",
+          "TC-NSP-MOVE-API-011"
+        ]
+      },
+      {
+        "id": 947,
+        "acId": "AC-10",
+        "text": "Керівник переміщує результат лише з дозволеної локації. Підміна senderId/storageId не надає доступу до чужої локації й не змінює дані.",
+        "featureDbId": 32,
+        "featureId": "REQ-NON-SER-MAN",
+        "featureTitle": "Несерійне виробництво",
+        "testIds": [
+          "TC-NSP-MOVE-API-009"
+        ]
+      },
+      {
+        "id": 948,
+        "acId": "AC-11",
+        "text": "Переміщення з кількістю понад залишок або нуль відхиляється без змін. Зменшення чи видалення виробництва не може анулювати вже переданий результат; відмова атомарна.",
+        "featureDbId": 32,
+        "featureId": "REQ-NON-SER-MAN",
+        "featureTitle": "Несерійне виробництво",
+        "testIds": [
+          "TC-NSP-MOVE-API-003",
+          "TC-NSP-MOVE-API-004"
+        ]
+      },
+      {
+        "id": 949,
+        "acId": "AC-12",
+        "text": "Конфліктні конкурентні видачі не витрачають спільний результат двічі; сумісні видачі зберігають точні кількості без lost update. Одночасне виготовлення одного виробу створює різні партії з точними залишками сировини й продукції.",
+        "featureDbId": 32,
+        "featureId": "REQ-NON-SER-MAN",
+        "featureTitle": "Несерійне виробництво",
+        "testIds": [
+          "TC-NSP-MOVE-API-005",
+          "TC-NSP-MOVE-API-006",
+          "TC-NSP-MOVE-API-007"
+        ]
+      },
+      {
+        "id": 950,
+        "acId": "AC-13",
+        "text": "Реальними діями UI можна вибрати несерійний виріб у виробництві та через «Перемістити несерійні вироби» вибрати результат і партію у видачі.",
+        "featureDbId": 32,
+        "featureId": "REQ-NON-SER-MAN",
+        "featureTitle": "Несерійне виробництво",
+        "testIds": [
+          "TC-NSP-MOVE-UI-001",
+          "TC-NSP-MOVE-UI-002"
+        ]
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": 2295,
+      "testId": "TC-NSP-MOVE-API-001",
+      "title": "Результат є складським ресурсом з партією без статусу",
+      "description": "src/test/java/com/erp/tests/functional/non_series_production/NonSeriesTransferApiTest.java#outputIsStockResourceWithBatchWithoutStatus",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "FUNCTIONAL",
+      "preconditions": "ERP dev. ADMIN створює власні динамічні A/B/C, raw=100 і результат=10. Owner — новий актор з правами лише A; фіксованих ID/OWNER_1 немає.",
+      "testData": "Маркер nsp-transfer-UUID. Усі успішні операції tracked; cleanup передач→виробництв→надходжень, архівація ресурсів/локацій з GET.",
+      "expectedResult": "Output=10, raw=80; nonSeries=true, партія збережена, PRODUCED=10, USED=20, статус відсутній; B/C=0.",
+      "tags": "non-series,transfer,CPMA-1066,automated,dev",
+      "author": "ai-mcp",
+      "jiraIssueKey": null,
+      "dependencies": null,
+      "automation": true,
+      "apiAutomationIds": [
+        "TC-NSP-MOVE-API-001"
+      ],
+      "uiAutomationIds": [],
+      "parameterized": false,
+      "executionStatus": "NOT_RUN",
+      "executionStatusSource": "AUTO",
+      "executionStatusAt": null,
+      "executionStatusComment": null,
+      "acceptanceCriterionId": 946,
+      "acId": "AC-09",
+      "featureDbId": 32,
+      "featureId": "REQ-NON-SER-MAN",
+      "featureTitle": "Несерійне виробництво",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "POST newProduct з amount=10, usage=2; повторний GET ресурсу/виробництва/історії й залишків A/B/C.",
+          "expectedText": "Output=10, raw=80; nonSeries=true, партія збережена, PRODUCED=10, USED=20, статус відсутній; B/C=0."
+        }
+      ],
+      "createdAt": "2026-10-28T14:43:11.078883",
+      "updatedAt": "2026-10-28T14:43:11.111424"
+    },
+    {
+      "id": 2296,
+      "testId": "TC-NSP-MOVE-API-002",
+      "title": "Часткова й повна передача результату зі збереженням партії",
+      "description": "src/test/java/com/erp/tests/functional/non_series_production/NonSeriesTransferApiTest.java#partialThenFullTransferPreservesBatchAndProduction",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "FUNCTIONAL",
+      "preconditions": "ERP dev. ADMIN створює власні динамічні A/B/C, raw=100 і результат=10. Owner — новий актор з правами лише A; фіксованих ID/OWNER_1 немає.",
+      "testData": "Маркер nsp-transfer-UUID. Усі успішні операції tracked; cleanup передач→виробництв→надходжень, архівація ресурсів/локацій з GET.",
+      "expectedResult": "Після 4: A=6/B=4; після 6: A=0/B=10. UUID партії однаковий, raw=80, C=0, виробництво незмінне.",
+      "tags": "non-series,transfer,CPMA-1066,automated,dev",
+      "author": "ai-mcp",
+      "jiraIssueKey": null,
+      "dependencies": null,
+      "automation": true,
+      "apiAutomationIds": [
+        "TC-NSP-MOVE-API-002"
+      ],
+      "uiAutomationIds": [],
+      "parameterized": false,
+      "executionStatus": "NOT_RUN",
+      "executionStatusSource": "AUTO",
+      "executionStatusAt": null,
+      "executionStatusComment": null,
+      "acceptanceCriterionId": 946,
+      "acId": "AC-09",
+      "featureDbId": 32,
+      "featureId": "REQ-NON-SER-MAN",
+      "featureTitle": "Несерійне виробництво",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Send+receive A→B 4, потім 6; повторні GET залишків/партій/виробництва.",
+          "expectedText": "Після 4: A=6/B=4; після 6: A=0/B=10. UUID партії однаковий, raw=80, C=0, виробництво незмінне."
+        }
+      ],
+      "createdAt": "2026-10-28T14:43:24.024611",
+      "updatedAt": "2026-10-28T14:43:24.06443"
+    },
+    {
+      "id": 2297,
+      "testId": "TC-NSP-MOVE-API-003",
+      "title": "Overdraw і нуль не змінюють стан",
+      "description": "src/test/java/com/erp/tests/functional/non_series_production/NonSeriesTransferApiTest.java#overdrawAndZeroTransferLeaveStockUnchanged",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "FUNCTIONAL",
+      "preconditions": "ERP dev. ADMIN створює власні динамічні A/B/C, raw=100 і результат=10. Owner — новий актор з правами лише A; фіксованих ID/OWNER_1 немає.",
+      "testData": "Маркер nsp-transfer-UUID. Усі успішні операції tracked; cleanup передач→виробництв→надходжень, архівація ресурсів/локацій з GET.",
+      "expectedResult": "Обидва запити відхилені 400/409/422; усі власні залишки й запис виробництва незмінні.",
+      "tags": "non-series,transfer,CPMA-1066,automated,dev",
+      "author": "ai-mcp",
+      "jiraIssueKey": null,
+      "dependencies": null,
+      "automation": true,
+      "apiAutomationIds": [
+        "TC-NSP-MOVE-API-003"
+      ],
+      "uiAutomationIds": [],
+      "parameterized": false,
+      "executionStatus": "NOT_RUN",
+      "executionStatusSource": "AUTO",
+      "executionStatusAt": null,
+      "executionStatusComment": null,
+      "acceptanceCriterionId": 948,
+      "acId": "AC-11",
+      "featureDbId": 32,
+      "featureId": "REQ-NON-SER-MAN",
+      "featureTitle": "Несерійне виробництво",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Зі snapshot stock=10 відправити 11 і 0.",
+          "expectedText": "Обидва запити відхилені 400/409/422; усі власні залишки й запис виробництва незмінні."
+        }
+      ],
+      "createdAt": "2026-10-28T14:43:41.014462",
+      "updatedAt": "2026-10-28T14:43:41.051726"
+    },
+    {
+      "id": 2298,
+      "testId": "TC-NSP-MOVE-API-004",
+      "title": "Зменшення й видалення вже переданого результату атомарно відхилені",
+      "description": "src/test/java/com/erp/tests/functional/non_series_production/NonSeriesTransferApiTest.java#reductionAndDeletionCannotInvalidateMovedOutput",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "FUNCTIONAL",
+      "preconditions": "ERP dev. ADMIN створює власні динамічні A/B/C, raw=100 і результат=10. Owner — новий актор з правами лише A; фіксованих ID/OWNER_1 немає.",
+      "testData": "Маркер nsp-transfer-UUID. Усі успішні операції tracked; cleanup передач→виробництв→надходжень, архівація ресурсів/локацій з GET.",
+      "expectedResult": "Обидві дії відхилені; A=3/B=7, raw=80, C=0 та виробничий запис незмінні.",
+      "tags": "non-series,transfer,CPMA-1066,automated,dev",
+      "author": "ai-mcp",
+      "jiraIssueKey": null,
+      "dependencies": null,
+      "automation": true,
+      "apiAutomationIds": [
+        "TC-NSP-MOVE-API-004"
+      ],
+      "uiAutomationIds": [],
+      "parameterized": false,
+      "executionStatus": "NOT_RUN",
+      "executionStatusSource": "AUTO",
+      "executionStatusAt": null,
+      "executionStatusComment": null,
+      "acceptanceCriterionId": 948,
+      "acId": "AC-11",
+      "featureDbId": 32,
+      "featureId": "REQ-NON-SER-MAN",
+      "featureTitle": "Несерійне виробництво",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Передати 7; replay PUT snapshot amount=6; DELETE виробництва.",
+          "expectedText": "Обидві дії відхилені; A=3/B=7, raw=80, C=0 та виробничий запис незмінні."
+        }
+      ],
+      "createdAt": "2026-10-28T14:43:44.993716",
+      "updatedAt": "2026-10-28T14:43:45.02141"
+    },
+    {
+      "id": 2299,
+      "testId": "TC-NSP-MOVE-API-005",
+      "title": "Конфліктні одночасні передачі 7+7 зі stock=10",
+      "description": "src/test/java/com/erp/tests/functional/non_series_production/NonSeriesTransferApiTest.java#competingTransfersCannotDoubleSpendOutput",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "FUNCTIONAL",
+      "preconditions": "ERP dev. ADMIN створює власні динамічні A/B/C, raw=100 і результат=10. Owner — новий актор з правами лише A; фіксованих ID/OWNER_1 немає.",
+      "testData": "Маркер nsp-transfer-UUID. Усі успішні операції tracked; cleanup передач→виробництв→надходжень, архівація ресурсів/локацій з GET.",
+      "expectedResult": "Інтервали перекриваються; один 200 й одна контрольована 4xx, A=3, B/C=0 до приймання; усі успішні ID tracked.",
+      "tags": "non-series,transfer,CPMA-1066,automated,dev",
+      "author": "ai-mcp",
+      "jiraIssueKey": null,
+      "dependencies": null,
+      "automation": true,
+      "apiAutomationIds": [
+        "TC-NSP-MOVE-API-005"
+      ],
+      "uiAutomationIds": [],
+      "parameterized": false,
+      "executionStatus": "NOT_RUN",
+      "executionStatusSource": "AUTO",
+      "executionStatusAt": null,
+      "executionStatusComment": null,
+      "acceptanceCriterionId": 949,
+      "acId": "AC-12",
+      "featureDbId": 32,
+      "featureId": "REQ-NON-SER-MAN",
+      "featureTitle": "Несерійне виробництво",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Два payload зі snapshot, прогріта сесія, latch, замір інтервалів.",
+          "expectedText": "Інтервали перекриваються; один 200 й одна контрольована 4xx, A=3, B/C=0 до приймання; усі успішні ID tracked."
+        }
+      ],
+      "createdAt": "2026-10-28T14:43:50.270009",
+      "updatedAt": "2026-10-28T14:43:50.29367"
+    },
+    {
+      "id": 2300,
+      "testId": "TC-NSP-MOVE-API-006",
+      "title": "Сумісні одночасні передачі 4+6 не втрачають оновлення",
+      "description": "src/test/java/com/erp/tests/functional/non_series_production/NonSeriesTransferApiTest.java#compatibleTransfersDoNotLoseStockUpdates",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "FUNCTIONAL",
+      "preconditions": "ERP dev. ADMIN створює власні динамічні A/B/C, raw=100 і результат=10. Owner — новий актор з правами лише A; фіксованих ID/OWNER_1 немає.",
+      "testData": "Маркер nsp-transfer-UUID. Усі успішні операції tracked; cleanup передач→виробництв→надходжень, архівація ресурсів/локацій з GET.",
+      "expectedResult": "Обидва 200, різні ID з точними кількостями 4/6, A=0, raw=80, B/C=0 до приймання.",
+      "tags": "non-series,transfer,CPMA-1066,automated,dev",
+      "author": "ai-mcp",
+      "jiraIssueKey": null,
+      "dependencies": null,
+      "automation": true,
+      "apiAutomationIds": [
+        "TC-NSP-MOVE-API-006"
+      ],
+      "uiAutomationIds": [],
+      "parameterized": false,
+      "executionStatus": "NOT_RUN",
+      "executionStatusSource": "AUTO",
+      "executionStatusAt": null,
+      "executionStatusComment": null,
+      "acceptanceCriterionId": 949,
+      "acId": "AC-12",
+      "featureDbId": 32,
+      "featureId": "REQ-NON-SER-MAN",
+      "featureTitle": "Несерійне виробництво",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Два конкурентні payload 4 та 6 з однієї партії stock=10.",
+          "expectedText": "Обидва 200, різні ID з точними кількостями 4/6, A=0, raw=80, B/C=0 до приймання."
+        }
+      ],
+      "createdAt": "2026-10-28T14:43:55.591329",
+      "updatedAt": "2026-10-28T14:43:55.616086"
+    },
+    {
+      "id": 2301,
+      "testId": "TC-NSP-MOVE-API-007",
+      "title": "Одночасне виготовлення створює різні партії",
+      "description": "src/test/java/com/erp/tests/functional/non_series_production/NonSeriesTransferApiTest.java#simultaneousProductionMintsDistinctBatches",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "FUNCTIONAL",
+      "preconditions": "ERP dev. ADMIN створює власні динамічні A/B/C, raw=100 і результат=10. Owner — новий актор з правами лише A; фіксованих ID/OWNER_1 немає.",
+      "testData": "Маркер nsp-transfer-UUID. Усі успішні операції tracked; cleanup передач→виробництв→надходжень, архівація ресурсів/локацій з GET.",
+      "expectedResult": "Обидва 200; різні UUID/номери партій; GET кожного запису збігається; output=14/raw=72, B/C=0.",
+      "tags": "non-series,transfer,CPMA-1066,automated,dev",
+      "author": "ai-mcp",
+      "jiraIssueKey": null,
+      "dependencies": null,
+      "automation": true,
+      "apiAutomationIds": [
+        "TC-NSP-MOVE-API-007"
+      ],
+      "uiAutomationIds": [],
+      "parameterized": false,
+      "executionStatus": "NOT_RUN",
+      "executionStatusSource": "AUTO",
+      "executionStatusAt": null,
+      "executionStatusComment": null,
+      "acceptanceCriterionId": 949,
+      "acId": "AC-12",
+      "featureDbId": 32,
+      "featureId": "REQ-NON-SER-MAN",
+      "featureTitle": "Несерійне виробництво",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Два конкурентні POST productResourceId, amount=2, usage=2 зі спільного snapshot.",
+          "expectedText": "Обидва 200; різні UUID/номери партій; GET кожного запису збігається; output=14/raw=72, B/C=0."
+        }
+      ],
+      "createdAt": "2026-10-28T14:44:22.534846",
+      "updatedAt": "2026-10-28T14:44:22.560473"
+    },
+    {
+      "id": 2302,
+      "testId": "TC-NSP-MOVE-API-008",
+      "title": "Два дні від start, захист від обходу та виняток адміністратора",
+      "description": "src/test/java/com/erp/tests/functional/non_series_production/NonSeriesTransferApiTest.java#twoDayBoundaryUsesStartAndAdminMayBackdate",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "FUNCTIONAL",
+      "preconditions": "ERP dev. ADMIN створює власні динамічні A/B/C, raw=100 і результат=10. Owner — новий актор з правами лише A; фіксованих ID/OWNER_1 немає.",
+      "testData": "Маркер nsp-transfer-UUID. Усі успішні операції tracked; cleanup передач→виробництв→надходжень, архівація ресурсів/локацій з GET.",
+      "expectedResult": "Край today-2 дозволений, today-3 відхилений без змін для owner, адміністратору дозволений; старий запис не можна розблокувати зміною start.",
+      "tags": "non-series,transfer,CPMA-1066,automated,dev",
+      "author": "ai-mcp",
+      "jiraIssueKey": null,
+      "dependencies": null,
+      "automation": true,
+      "apiAutomationIds": [
+        "TC-NSP-MOVE-API-008"
+      ],
+      "uiAutomationIds": [],
+      "parameterized": false,
+      "executionStatus": "NOT_RUN",
+      "executionStatusSource": "AUTO",
+      "executionStatusAt": null,
+      "executionStatusComment": null,
+      "acceptanceCriterionId": 79,
+      "acId": "AC-02",
+      "featureDbId": 32,
+      "featureId": "REQ-NON-SER-MAN",
+      "featureTitle": "Несерійне виробництво",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Власний owner A: start=today-2; start=today-3; ADMIN з today-3.",
+          "expectedText": "Край today-2 дозволений, today-3 відхилений без змін для owner, адміністратору дозволений; старий запис не можна розблокувати зміною start."
+        }
+      ],
+      "createdAt": "2026-10-28T14:44:33.72315",
+      "updatedAt": "2026-10-28T14:44:33.767469"
+    },
+    {
+      "id": 2303,
+      "testId": "TC-NSP-MOVE-API-009",
+      "title": "Права на динамічну локацію не можна підмінити",
+      "description": "src/test/java/com/erp/tests/functional/non_series_production/NonSeriesTransferApiTest.java#ownerScopeCannotBeForgedByStorageId",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "FUNCTIONAL",
+      "preconditions": "ERP dev. ADMIN створює власні динамічні A/B/C, raw=100 і результат=10. Owner — новий актор з правами лише A; фіксованих ID/OWNER_1 немає.",
+      "testData": "Маркер nsp-transfer-UUID. Усі успішні операції tracked; cleanup передач→виробництв→надходжень, архівація ресурсів/локацій з GET.",
+      "expectedResult": "Чужі дії 403 без змін; дозволений send A→B 200, A=9, B/C=0, сировина й запис незмінні.",
+      "tags": "non-series,transfer,CPMA-1066,automated,dev",
+      "author": "ai-mcp",
+      "jiraIssueKey": null,
+      "dependencies": null,
+      "automation": true,
+      "apiAutomationIds": [
+        "TC-NSP-MOVE-API-009"
+      ],
+      "uiAutomationIds": [],
+      "parameterized": false,
+      "executionStatus": "NOT_RUN",
+      "executionStatusSource": "AUTO",
+      "executionStatusAt": null,
+      "executionStatusComment": null,
+      "acceptanceCriterionId": 947,
+      "acId": "AC-10",
+      "featureDbId": 32,
+      "featureId": "REQ-NON-SER-MAN",
+      "featureTitle": "Несерійне виробництво",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Owner лише A: send від C; PUT з storageId=B; потім дозволений send A→B.",
+          "expectedText": "Чужі дії 403 без змін; дозволений send A→B 200, A=9, B/C=0, сировина й запис незмінні."
+        }
+      ],
+      "createdAt": "2026-10-28T14:44:40.558647",
+      "updatedAt": "2026-10-28T14:44:40.582723"
+    },
+    {
+      "id": 2304,
+      "testId": "TC-NSP-MOVE-UI-001",
+      "title": "UI створює існуючий несерійний виріб без статусів",
+      "description": "src/test/java/com/erp/tests/ui/NonSeriesTransferUiTest.java#existingProductCanBeProducedThroughFormWithoutStatus",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "UI",
+      "preconditions": "ERP dev. ADMIN створює власні динамічні A/B/C, raw=100 і результат=10. Owner — новий актор з правами лише A; фіксованих ID/OWNER_1 немає.",
+      "testData": "Маркер nsp-transfer-UUID. Усі успішні операції tracked; cleanup передач→виробництв→надходжень, архівація ресурсів/локацій з GET.",
+      "expectedResult": "Статусів немає; POST 200, повторний GET, нова партія того самого ресурсу; output=12/raw=80, B/C=0.",
+      "tags": "non-series,transfer,CPMA-1066,automated,dev",
+      "author": "ai-mcp",
+      "jiraIssueKey": null,
+      "dependencies": null,
+      "automation": true,
+      "apiAutomationIds": [],
+      "uiAutomationIds": [
+        "TC-NSP-MOVE-UI-001"
+      ],
+      "parameterized": false,
+      "executionStatus": "NOT_RUN",
+      "executionStatusSource": "AUTO",
+      "executionStatusAt": null,
+      "executionStatusComment": null,
+      "acceptanceCriterionId": 950,
+      "acId": "AC-13",
+      "featureDbId": 32,
+      "featureId": "REQ-NON-SER-MAN",
+      "featureTitle": "Несерійне виробництво",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Відкрити форму, вибрати власний існуючий продукт, 2 одиниці без сировини, зберегти UI.",
+          "expectedText": "Статусів немає; POST 200, повторний GET, нова партія того самого ресурсу; output=12/raw=80, B/C=0."
+        }
+      ],
+      "createdAt": "2026-10-28T14:44:47.407154",
+      "updatedAt": "2026-10-28T14:44:47.432081"
+    },
+    {
+      "id": 2305,
+      "testId": "TC-NSP-MOVE-UI-002",
+      "title": "UI видає несерійний виріб з його партією",
+      "description": "src/test/java/com/erp/tests/ui/NonSeriesTransferUiTest.java#nonSeriesCheckboxOffersProductAndSendsItsBatch",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "UI",
+      "preconditions": "ERP dev. ADMIN створює власні динамічні A/B/C, raw=100 і результат=10. Owner — новий актор з правами лише A; фіксованих ID/OWNER_1 немає.",
+      "testData": "Маркер nsp-transfer-UUID. Усі успішні операції tracked; cleanup передач→виробництв→надходжень, архівація ресурсів/локацій з GET.",
+      "expectedResult": "POST 200, A=6, B=0 до приймання; raw=80/C=0, виробництво незмінне. Ключові скріншоти Allure.",
+      "tags": "non-series,transfer,CPMA-1066,automated,dev",
+      "author": "ai-mcp",
+      "jiraIssueKey": null,
+      "dependencies": null,
+      "automation": true,
+      "apiAutomationIds": [],
+      "uiAutomationIds": [
+        "TC-NSP-MOVE-UI-002"
+      ],
+      "parameterized": false,
+      "executionStatus": "NOT_RUN",
+      "executionStatusSource": "AUTO",
+      "executionStatusAt": null,
+      "executionStatusComment": null,
+      "acceptanceCriterionId": 950,
+      "acId": "AC-13",
+      "featureDbId": 32,
+      "featureId": "REQ-NON-SER-MAN",
+      "featureTitle": "Несерійне виробництво",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Реальний checkbox Перемістити несерійні вироби, B, власний продукт, партія, amount=4, submit.",
+          "expectedText": "POST 200, A=6, B=0 до приймання; raw=80/C=0, виробництво незмінне. Ключові скріншоти Allure."
+        }
+      ],
+      "createdAt": "2026-10-28T14:44:54.085013",
+      "updatedAt": "2026-10-28T14:44:54.109368"
+    },
+    {
+      "id": 2306,
+      "testId": "TC-NSP-MOVE-API-010",
+      "title": "Редагування, видалення та total нового контракту",
+      "description": "src/test/java/com/erp/tests/functional/non_series_production/NonSeriesTransferApiTest.java#editDeleteAndFilteredTotalPreserveSibling",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "FUNCTIONAL",
+      "preconditions": "ERP dev. ADMIN створює власні динамічні A/B/C, raw=100 і результат=10. Owner — новий актор з правами лише A; фіксованих ID/OWNER_1 немає.",
+      "testData": "Маркер nsp-transfer-UUID. Усі успішні операції tracked; cleanup передач→виробництв→надходжень, архівація ресурсів/локацій з GET.",
+      "expectedResult": "Output/raw=13/74 після редагування, total=13; після DELETE output/raw=10/80, total=10. GET видаленого 404/400; main/B/C незмінні.",
+      "tags": "non-series,transfer,CPMA-1066,automated,dev",
+      "author": "ai-mcp",
+      "jiraIssueKey": null,
+      "dependencies": null,
+      "automation": true,
+      "apiAutomationIds": [
+        "TC-NSP-MOVE-API-010"
+      ],
+      "uiAutomationIds": [],
+      "parameterized": false,
+      "executionStatus": "NOT_RUN",
+      "executionStatusSource": "AUTO",
+      "executionStatusAt": null,
+      "executionStatusComment": null,
+      "acceptanceCriterionId": 82,
+      "acId": "AC-05",
+      "featureDbId": 32,
+      "featureId": "REQ-NON-SER-MAN",
+      "featureTitle": "Несерійне виробництво",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "POST існуючого виробу amount=2; PUT snapshot amount=3; GET total; DELETE; GET total.",
+          "expectedText": "Output/raw=13/74 після редагування, total=13; після DELETE output/raw=10/80, total=10. GET видаленого 404/400; main/B/C незмінні."
+        }
+      ],
+      "createdAt": "2026-10-28T14:45:00.672836",
+      "updatedAt": "2026-10-28T14:45:00.697002"
+    },
+    {
+      "id": 2307,
+      "testId": "TC-NSP-MOVE-API-011",
+      "title": "Невалідні продукт і кількість не створюють phantom stock",
+      "description": "src/test/java/com/erp/tests/functional/non_series_production/NonSeriesTransferApiTest.java#invalidProductAndAmountDoNotCreatePhantomStock",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "FUNCTIONAL",
+      "preconditions": "ERP dev. ADMIN створює власні динамічні A/B/C, raw=100 і результат=10. Owner — новий актор з правами лише A; фіксованих ID/OWNER_1 немає.",
+      "testData": "Маркер nsp-transfer-UUID. Усі успішні операції tracked; cleanup передач→виробництв→надходжень, архівація ресурсів/локацій з GET.",
+      "expectedResult": "Обидва 400; точні залишки A/B/C і виробничий запис незмінні.",
+      "tags": "non-series,transfer,CPMA-1066,automated,dev",
+      "author": "ai-mcp",
+      "jiraIssueKey": null,
+      "dependencies": null,
+      "automation": true,
+      "apiAutomationIds": [
+        "TC-NSP-MOVE-API-011"
+      ],
+      "uiAutomationIds": [],
+      "parameterized": false,
+      "executionStatus": "NOT_RUN",
+      "executionStatusSource": "AUTO",
+      "executionStatusAt": null,
+      "executionStatusComment": null,
+      "acceptanceCriterionId": 946,
+      "acId": "AC-09",
+      "featureDbId": 32,
+      "featureId": "REQ-NON-SER-MAN",
+      "featureTitle": "Несерійне виробництво",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "POST regular productResourceId і POST amount=0 зі snapshot.",
+          "expectedText": "Обидва 400; точні залишки A/B/C і виробничий запис незмінні."
+        }
+      ],
+      "createdAt": "2026-10-28T14:45:05.78411",
+      "updatedAt": "2026-10-28T14:45:05.808448"
+    }
+  ]
+}

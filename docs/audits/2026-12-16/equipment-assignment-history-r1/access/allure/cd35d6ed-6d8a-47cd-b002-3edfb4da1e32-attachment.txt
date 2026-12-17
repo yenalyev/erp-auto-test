@@ -1,0 +1,16 @@
+HTTP/1.1 200 OK
+Cache-Control=no-cache, no-store, max-age=0, must-revalidate
+Content-Length=1799
+Content-Type=application/json
+Date=Wed, 16 Dec 2026 08:59:43 GMT
+Expires=0
+Pragma=no-cache
+Strict-Transport-Security=max-age=31536000 ; includeSubDomains
+Vary=Origin
+Vary=Access-Control-Request-Method
+Vary=Access-Control-Request-Headers
+X-Content-Type-Options=nosniff
+X-Frame-Options=DENY
+X-Xss-Protection=0
+
+{"content":[{"id":33137,"supplierInvoiceId":null,"version":0,"type":"EQUIPMENT","state":"AUTO_FINISHED","description":null,"invoiceNumber":"eqcomment-d2ed7a4c-invoice","items":[],"equipmentItems":[{"category":{"id":557,"name":"eqcomment-d2ed7a4c"},"currentAssignee":null,"id":3864,"imagePath":null,"inventoryNumber":"INV-37e64a7f-d16b-4abd-8021-c90df2d29c59","kind":"UNIT","kit":null,"kitId":null,"kitItemName":null,"lastRejection":null,"modelId":2006,"modelName":"eqcomment-d2ed7a4c reader-hidden","name":"eqcomment-d2ed7a4c reader-hidden","nonSeries":false,"parameters":{},"provider":"VOLUNTEER","responsiblePerson":null,"route":null,"serialNumber":null,"service":null,"serviceCategory":null,"serviceRequest":null,"state":"ISSUED","status":"AVAILABLE","storage":{"id":17061,"name":"eqcomment-d2ed7a4c-source-loc_1797411580346_T3"}}],"sender":{"id":17063,"name":"eqcomment-d2ed7a4c-supplier-loc_1797411581022_T3","kind":"LOCATION","features":["RELOCATIONS","EQUIPMENT"],"parentId":null},"recipient":{"id":17061,"name":"eqcomment-d2ed7a4c-source-loc_1797411580346_T3","kind":"LOCATION","features":["RELOCATIONS","EQUIPMENT"],"parentId":17060},"orderId":null,"parcelId":null,"relocationTaskId":null,"relocationTaskOrderId":null,"locationRequestId":null,"locationRequestShort":null,"documents":{"status":"OPTIONAL","docsRequired":false,"covered":0,"received":1,"links":[]},"date":"2026-12-16","receivedAt":"2026-12-16T08:59:42.923449Z","canGenerateInvoice":false,"isPaidByCash":false,"paidAmount":null,"sendingPersonName":null,"sendingPersonRank":null,"receivingPersonName":null,"receivingPersonRank":null,"sendName":null,"receiveName":null,"files":[],"createdAt":"2026-12-16T08:59:42.923661Z","updatedAt":"2026-12-16T08:59:42.923661Z"}],"page":{"size":50,"number":0,"totalElements":1,"totalPages":1}}

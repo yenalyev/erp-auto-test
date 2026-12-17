@@ -1,0 +1,1094 @@
+[
+  {
+    "name": "legacyOverridesCannotSelectStandUsersOrLocations",
+    "status": "passed",
+    "fullName": "com.erp.tests.framework.RuntimeTestDataTest.legacyOverridesCannotSelectStandUsersOrLocations",
+    "start": 1795437328835,
+    "stop": 1795437328852
+  },
+  {
+    "name": "rejectsBrokenExport",
+    "status": "passed",
+    "fullName": "com.erp.tests.framework.PlanAnalyticsExportContractTest.rejectsBrokenExport",
+    "start": 1795437334081,
+    "stop": 1795437334166
+  },
+  {
+    "name": "rejectsBrokenExport",
+    "status": "passed",
+    "fullName": "com.erp.tests.framework.PlanAnalyticsExportContractTest.rejectsBrokenExport",
+    "start": 1795437334580,
+    "stop": 1795437334642
+  },
+  {
+    "name": "acceptsDecimalsZeroesAndSeparateUnits",
+    "status": "passed",
+    "fullName": "com.erp.tests.framework.PlanAnalyticsExportContractTest.acceptsDecimalsZeroesAndSeparateUnits",
+    "start": 1795437332590,
+    "stop": 1795437332798
+  },
+  {
+    "name": "rejectsWrongDescription",
+    "status": "passed",
+    "fullName": "com.erp.tests.framework.NonSeriesExportContractTest.rejectsWrongDescription",
+    "start": 1795437337104,
+    "stop": 1795437337130
+  },
+  {
+    "name": "failuresCannotBecomeZeroStock",
+    "status": "passed",
+    "fullName": "com.erp.utils.helpers.InventorySnapshotContractTest.failuresCannotBecomeZeroStock",
+    "start": 1795437338727,
+    "stop": 1795437338736
+  },
+  {
+    "name": "rejectsUnfilteredRowsInEmptyExport",
+    "status": "passed",
+    "fullName": "com.erp.tests.framework.DefectExportContractTest.rejectsUnfilteredRowsInEmptyExport",
+    "start": 1795437337423,
+    "stop": 1795437337446
+  },
+  {
+    "name": "deltaRejectsCancelledContributionAndChangesToUnrelatedGroups",
+    "status": "passed",
+    "fullName": "com.erp.tests.framework.ForBossReportContractTest.deltaRejectsCancelledContributionAndChangesToUnrelatedGroups",
+    "start": 1795437334769,
+    "stop": 1795437336515
+  },
+  {
+    "name": "selectsNamedColumnAndChecksEveryAmount",
+    "status": "passed",
+    "fullName": "com.erp.tests.framework.XlsxColumnContractTest.selectsNamedColumnAndChecksEveryAmount",
+    "start": 1795437332516,
+    "stop": 1795437332585
+  },
+  {
+    "name": "rejectsCorruptOrUnfilteredExport",
+    "status": "passed",
+    "fullName": "com.erp.tests.framework.DisassembleExportContractTest.rejectsCorruptOrUnfilteredExport",
+    "start": 1795437337687,
+    "stop": 1795437337711
+  },
+  {
+    "name": "projectOwnerMappingUsesGranularPermissions",
+    "status": "passed",
+    "fullName": "com.erp.tests.framework.BusinessRoleCatalogTest.projectOwnerMappingUsesGranularPermissions",
+    "start": 1795437325951,
+    "stop": 1795437325952
+  },
+  {
+    "name": "writeOffPreservesDistinctUuidsForBatchesWithTheSameName",
+    "status": "passed",
+    "fullName": "com.erp.tests.framework.BatchIdentityContractTest.writeOffPreservesDistinctUuidsForBatchesWithTheSameName",
+    "start": 1795437330830,
+    "stop": 1795437330870
+  },
+  {
+    "name": "enabledIntegrationFailuresNeverBecomeSkips",
+    "status": "passed",
+    "fullName": "com.erp.tests.framework.IntegrationPrerequisitesTest.enabledIntegrationFailuresNeverBecomeSkips",
+    "start": 1795437329369,
+    "stop": 1795437329374
+  },
+  {
+    "name": "acceptsDecimalsAndHeaderOnlyEmptyResult",
+    "status": "passed",
+    "fullName": "com.erp.tests.framework.DefectExportContractTest.acceptsDecimalsAndHeaderOnlyEmptyResult",
+    "start": 1795437337135,
+    "stop": 1795437337182
+  },
+  {
+    "name": "rejectsBrokenExport",
+    "status": "passed",
+    "fullName": "com.erp.tests.framework.PlanAnalyticsExportContractTest.rejectsBrokenExport",
+    "start": 1795437334312,
+    "stop": 1795437334406
+  },
+  {
+    "name": "orderAdminMappingUsesExactDevRoleName",
+    "status": "passed",
+    "fullName": "com.erp.tests.framework.BusinessRoleCatalogTest.orderAdminMappingUsesExactDevRoleName",
+    "start": 1795437325936,
+    "stop": 1795437325940
+  },
+  {
+    "name": "connectionFailureKeepsItsOriginalCause",
+    "status": "passed",
+    "fullName": "com.erp.tests.framework.IntegrationPrerequisitesTest.connectionFailureKeepsItsOriginalCause",
+    "start": 1795437329354,
+    "stop": 1795437329357
+  },
+  {
+    "name": "rejectsBrokenExport",
+    "status": "passed",
+    "fullName": "com.erp.tests.framework.PlanAnalyticsExportContractTest.rejectsBrokenExport",
+    "start": 1795437334170,
+    "stop": 1795437334260
+  },
+  {
+    "name": "enabledIntegrationFailuresNeverBecomeSkips",
+    "status": "passed",
+    "fullName": "com.erp.tests.framework.IntegrationPrerequisitesTest.enabledIntegrationFailuresNeverBecomeSkips",
+    "start": 1795437329394,
+    "stop": 1795437329396
+  },
+  {
+    "name": "explicitLocationGrantIsAuthoritativeWhenAllowedStorageIdsLagsBehind",
+    "status": "passed",
+    "fullName": "com.erp.tests.framework.UserMeResponsePermissionTest.explicitLocationGrantIsAuthoritativeWhenAllowedStorageIdsLagsBehind",
+    "start": 1795437326026,
+    "stop": 1795437326027
+  },
+  {
+    "name": "mutationStillRejectsBrokenBusinessFields",
+    "status": "passed",
+    "fullName": "com.erp.tests.framework.TechMapUpdateContractTest.mutationStillRejectsBrokenBusinessFields",
+    "start": 1795437330646,
+    "stop": 1795437330680
+  },
+  {
+    "name": "enabledHealthyIntegrationRuns",
+    "status": "passed",
+    "fullName": "com.erp.tests.framework.IntegrationPrerequisitesTest.enabledHealthyIntegrationRuns",
+    "start": 1795437329361,
+    "stop": 1795437329364
+  },
+  {
+    "name": "catalogDefinesEveryBusinessRole",
+    "status": "passed",
+    "fullName": "com.erp.tests.framework.BusinessRoleCatalogTest.catalogDefinesEveryBusinessRole",
+    "start": 1795437325911,
+    "stop": 1795437325926
+  },
+  {
+    "name": "rejectsTextInsteadOfNumericAmount",
+    "status": "passed",
+    "fullName": "com.erp.tests.framework.LowValueWriteOffExportContractTest.rejectsTextInsteadOfNumericAmount",
+    "start": 1795437337914,
+    "stop": 1795437337935
+  },
+  {
+    "name": "rejectsCorruptOrUnfilteredExport",
+    "status": "passed",
+    "fullName": "com.erp.tests.framework.DisassembleExportContractTest.rejectsCorruptOrUnfilteredExport",
+    "start": 1795437337565,
+    "stop": 1795437337586
+  },
+  {
+    "name": "preservesJsonAndMultipartPayloads",
+    "status": "passed",
+    "fullName": "com.erp.tests.framework.HttpClientInfrastructureTest.preservesJsonAndMultipartPayloads",
+    "start": 1795437323716,
+    "stop": 1795437323747
+  },
+  {
+    "name": "holdCleanupSkipsForeignOrdersAndFindsOwnedOrdersBeyondFirstPage",
+    "status": "passed",
+    "fullName": "com.erp.tests.framework.CleanupIsolationTest.holdCleanupSkipsForeignOrdersAndFindsOwnedOrdersBeyondFirstPage",
+    "start": 1795437328096,
+    "stop": 1795437328357
+  },
+  {
+    "name": "repeatedAndConcurrentAccessCreatesOneIdentityPerSlot",
+    "status": "passed",
+    "fullName": "com.erp.tests.framework.RuntimeTestDataTest.repeatedAndConcurrentAccessCreatesOneIdentityPerSlot",
+    "start": 1795437329344,
+    "stop": 1795437329348
+  },
+  {
+    "name": "mutationStillRejectsBrokenBusinessFields",
+    "status": "passed",
+    "fullName": "com.erp.tests.framework.TechMapUpdateContractTest.mutationStillRejectsBrokenBusinessFields",
+    "start": 1795437330686,
+    "stop": 1795437330706
+  },
+  {
+    "name": "rejectsTextInsteadOfNumber",
+    "status": "passed",
+    "fullName": "com.erp.tests.framework.NonSeriesExportContractTest.rejectsTextInsteadOfNumber",
+    "start": 1795437337049,
+    "stop": 1795437337073
+  },
+  {
+    "name": "regularActorsReceiveLocationHeadBeforeAdditionalRoles",
+    "status": "passed",
+    "fullName": "com.erp.tests.framework.BusinessRoleCatalogTest.regularActorsReceiveLocationHeadBeforeAdditionalRoles",
+    "start": 1795437325957,
+    "stop": 1795437325958
+  },
+  {
+    "name": "deliveryMarkerBelongsToItsRun",
+    "status": "passed",
+    "fullName": "com.erp.tests.framework.TcmResultOutboxTest.deliveryMarkerBelongsToItsRun",
+    "start": 1795437313257,
+    "stop": 1795437313279
+  },
+  {
+    "name": "enabledIntegrationFailuresNeverBecomeSkips",
+    "status": "passed",
+    "fullName": "com.erp.tests.framework.IntegrationPrerequisitesTest.enabledIntegrationFailuresNeverBecomeSkips",
+    "start": 1795437329406,
+    "stop": 1795437329406
+  },
+  {
+    "name": "mutationStillRejectsBrokenBusinessFields",
+    "status": "passed",
+    "fullName": "com.erp.tests.framework.TechMapUpdateContractTest.mutationStillRejectsBrokenBusinessFields",
+    "start": 1795437330711,
+    "stop": 1795437330741
+  },
+  {
+    "name": "rejectsCorruptedExport",
+    "status": "passed",
+    "fullName": "com.erp.tests.framework.RemainderExportContractTest.rejectsCorruptedExport",
+    "start": 1795437338602,
+    "stop": 1795437338637
+  },
+  {
+    "name": "acceptsExactWorkbook",
+    "status": "passed",
+    "fullName": "com.erp.tests.framework.NonSeriesExportContractTest.acceptsExactWorkbook",
+    "start": 1795437336902,
+    "stop": 1795437336949
+  },
+  {
+    "name": "failuresCannotBecomeZeroStock",
+    "status": "passed",
+    "fullName": "com.erp.utils.helpers.InventorySnapshotContractTest.failuresCannotBecomeZeroStock",
+    "start": 1795437338763,
+    "stop": 1795437338791
+  },
+  {
+    "name": "rejectsCorruptedExport",
+    "status": "passed",
+    "fullName": "com.erp.tests.framework.RemainderExportContractTest.rejectsCorruptedExport",
+    "start": 1795437338428,
+    "stop": 1795437338465
+  },
+  {
+    "name": "rejectsBrokenExport",
+    "status": "passed",
+    "fullName": "com.erp.tests.framework.PlanAnalyticsExportContractTest.rejectsBrokenExport",
+    "start": 1795437333931,
+    "stop": 1795437334000
+  },
+  {
+    "name": "rejectsCorruptOrUnfilteredExport",
+    "status": "passed",
+    "fullName": "com.erp.tests.framework.DisassembleExportContractTest.rejectsCorruptOrUnfilteredExport",
+    "start": 1795437337656,
+    "stop": 1795437337683
+  },
+  {
+    "name": "readsStillRequirePopulatedMetadata",
+    "status": "passed",
+    "fullName": "com.erp.tests.framework.TechMapUpdateContractTest.readsStillRequirePopulatedMetadata",
+    "start": 1795437330746,
+    "stop": 1795437330765
+  },
+  {
+    "name": "rejectsCorruptedExport",
+    "status": "passed",
+    "fullName": "com.erp.tests.framework.RemainderExportContractTest.rejectsCorruptedExport",
+    "start": 1795437338373,
+    "stop": 1795437338396
+  },
+  {
+    "name": "cleanupCannotClaimAnExistingStorageOrTouchItsStock",
+    "status": "passed",
+    "fullName": "com.erp.tests.framework.CleanupIsolationTest.cleanupCannotClaimAnExistingStorageOrTouchItsStock",
+    "start": 1795437326394,
+    "stop": 1795437326486
+  },
+  {
+    "name": "allRequestTypesRespectTheConfiguredTimeout",
+    "status": "passed",
+    "fullName": "com.erp.tests.framework.HttpClientInfrastructureTest.allRequestTypesRespectTheConfiguredTimeout",
+    "start": 1795437315173,
+    "stop": 1795437319246
+  },
+  {
+    "name": "pmTakesPriorityOverItsSbsParent",
+    "status": "passed",
+    "fullName": "com.erp.tests.framework.FaitaUsageOracleTest.pmTakesPriorityOverItsSbsParent",
+    "start": 1795437334738,
+    "stop": 1795437334739
+  },
+  {
+    "name": "enabledIntegrationFailuresNeverBecomeSkips",
+    "status": "passed",
+    "fullName": "com.erp.tests.framework.IntegrationPrerequisitesTest.enabledIntegrationFailuresNeverBecomeSkips",
+    "start": 1795437329378,
+    "stop": 1795437329378
+  },
+  {
+    "name": "resourceViewerMappingUsesGlobalTrackerRoleOnly",
+    "status": "passed",
+    "fullName": "com.erp.tests.framework.BusinessRoleCatalogTest.resourceViewerMappingUsesGlobalTrackerRoleOnly",
+    "start": 1795437325964,
+    "stop": 1795437325965
+  },
+  {
+    "name": "primaryUsageRejectsIncorrectCells",
+    "status": "passed",
+    "fullName": "com.erp.tests.framework.PlanAnalyticsExportContractTest.primaryUsageRejectsIncorrectCells",
+    "start": 1795437333619,
+    "stop": 1795437333732
+  },
+  {
+    "name": "redactsArtifactsAndLogsWithoutChangingTheWire",
+    "status": "passed",
+    "fullName": "com.erp.tests.framework.HttpClientInfrastructureTest.redactsArtifactsAndLogsWithoutChangingTheWire",
+    "start": 1795437325625,
+    "stop": 1795437325714
+  },
+  {
+    "name": "missingSetupFailsBeforeAnyStandFallback",
+    "status": "passed",
+    "fullName": "com.erp.tests.framework.RuntimeTestDataTest.missingSetupFailsBeforeAnyStandFallback",
+    "start": 1795437329305,
+    "stop": 1795437329307
+  },
+  {
+    "name": "failuresCannotBecomeZeroStock",
+    "status": "passed",
+    "fullName": "com.erp.utils.helpers.InventorySnapshotContractTest.failuresCannotBecomeZeroStock",
+    "start": 1795437338750,
+    "stop": 1795437338751
+  },
+  {
+    "name": "allRequestTypesRespectTheConfiguredTimeout",
+    "status": "passed",
+    "fullName": "com.erp.tests.framework.HttpClientInfrastructureTest.allRequestTypesRespectTheConfiguredTimeout",
+    "start": 1795437319256,
+    "stop": 1795437320508
+  },
+  {
+    "name": "emptyNewSuiteDoesNotImportOldPass",
+    "status": "passed",
+    "fullName": "com.erp.tests.framework.TcmReportListenerTest.emptyNewSuiteDoesNotImportOldPass",
+    "start": 1795437326143,
+    "stop": 1795437326156
+  },
+  {
+    "name": "htmlLoginPageIsAFailureForEveryJsonConsumer",
+    "status": "passed",
+    "fullName": "com.erp.tests.framework.IntegrationPrerequisitesTest.htmlLoginPageIsAFailureForEveryJsonConsumer",
+    "start": 1795437329418,
+    "stop": 1795437329419
+  },
+  {
+    "name": "enabledIntegrationFailuresNeverBecomeSkips",
+    "status": "passed",
+    "fullName": "com.erp.tests.framework.IntegrationPrerequisitesTest.enabledIntegrationFailuresNeverBecomeSkips",
+    "start": 1795437329383,
+    "stop": 1795437329384
+  },
+  {
+    "name": "concurrentRegistrationsAreRetainedAndMalformedCreatesCannotClaimOwnership",
+    "status": "passed",
+    "fullName": "com.erp.tests.framework.CleanupIsolationTest.concurrentRegistrationsAreRetainedAndMalformedCreatesCannotClaimOwnership",
+    "start": 1795437326495,
+    "stop": 1795437328088
+  },
+  {
+    "name": "failuresCannotBecomeZeroStock",
+    "status": "passed",
+    "fullName": "com.erp.utils.helpers.InventorySnapshotContractTest.failuresCannotBecomeZeroStock",
+    "start": 1795437338757,
+    "stop": 1795437338759
+  },
+  {
+    "name": "failuresCannotBecomeZeroStock",
+    "status": "passed",
+    "fullName": "com.erp.utils.helpers.InventorySnapshotContractTest.failuresCannotBecomeZeroStock",
+    "start": 1795437338740,
+    "stop": 1795437338741
+  },
+  {
+    "name": "redactsArtifactsAndLogsWithoutChangingTheWire",
+    "status": "passed",
+    "fullName": "com.erp.tests.framework.HttpClientInfrastructureTest.redactsArtifactsAndLogsWithoutChangingTheWire",
+    "start": 1795437323875,
+    "stop": 1795437325616
+  },
+  {
+    "name": "newSuiteDoesNotReusePreviousUsersOrLocationIds",
+    "status": "passed",
+    "fullName": "com.erp.tests.framework.RuntimeTestDataTest.newSuiteDoesNotReusePreviousUsersOrLocationIds",
+    "start": 1795437329314,
+    "stop": 1795437329315
+  },
+  {
+    "name": "rejectsUnmultipliedQuantity",
+    "status": "passed",
+    "fullName": "com.erp.tests.framework.NonSeriesExportContractTest.rejectsUnmultipliedQuantity",
+    "start": 1795437337077,
+    "stop": 1795437337100
+  },
+  {
+    "name": "rejectsCorruptOrUnfilteredExport",
+    "status": "passed",
+    "fullName": "com.erp.tests.framework.DisassembleExportContractTest.rejectsCorruptOrUnfilteredExport",
+    "start": 1795437337591,
+    "stop": 1795437337616
+  },
+  {
+    "name": "filtersForeignAndLegacyResultsWhenAnExplicitPathIsReused",
+    "status": "passed",
+    "fullName": "com.erp.tests.framework.TcmResultOutboxTest.filtersForeignAndLegacyResultsWhenAnExplicitPathIsReused",
+    "start": 1795437313286,
+    "stop": 1795437313307
+  },
+  {
+    "name": "masksEscapedJsonAndCaseInsensitiveHeaders",
+    "status": "passed",
+    "fullName": "com.erp.tests.framework.HttpClientInfrastructureTest.masksEscapedJsonAndCaseInsensitiveHeaders",
+    "start": 1795437323711,
+    "stop": 1795437323712
+  },
+  {
+    "name": "allRequestTypesRespectTheConfiguredTimeout",
+    "status": "passed",
+    "fullName": "com.erp.tests.framework.HttpClientInfrastructureTest.allRequestTypesRespectTheConfiguredTimeout",
+    "start": 1795437322662,
+    "stop": 1795437323708
+  },
+  {
+    "name": "rejectsForeignProducts",
+    "status": "passed",
+    "fullName": "com.erp.tests.framework.NonSeriesExportContractTest.rejectsForeignProducts",
+    "start": 1795437336982,
+    "stop": 1795437337005
+  },
+  {
+    "name": "businessUnitOwnerNeedsNoAdditionalGrant",
+    "status": "passed",
+    "fullName": "com.erp.tests.framework.BusinessRoleCatalogTest.businessUnitOwnerNeedsNoAdditionalGrant",
+    "start": 1795437325731,
+    "stop": 1795437325906
+  },
+  {
+    "name": "simpleUsesIdMappingAndIgnoresNameOnlyAliases",
+    "status": "passed",
+    "fullName": "com.erp.tests.framework.FaitaUsageOracleTest.simpleUsesIdMappingAndIgnoresNameOnlyAliases",
+    "start": 1795437334751,
+    "stop": 1795437334751
+  },
+  {
+    "name": "updateAcceptsResourceReferences",
+    "status": "passed",
+    "fullName": "com.erp.tests.framework.TechMapUpdateContractTest.updateAcceptsResourceReferences",
+    "start": 1795437330769,
+    "stop": 1795437330790
+  },
+  {
+    "name": "rejectsMissingAndDuplicateOperations",
+    "status": "passed",
+    "fullName": "com.erp.tests.framework.LowValueWriteOffExportContractTest.rejectsMissingAndDuplicateOperations",
+    "start": 1795437337853,
+    "stop": 1795437337909
+  },
+  {
+    "name": "rejectsCorruptedExport",
+    "status": "passed",
+    "fullName": "com.erp.tests.framework.RemainderExportContractTest.rejectsCorruptedExport",
+    "start": 1795437338400,
+    "stop": 1795437338424
+  },
+  {
+    "name": "primaryUsageRejectsIncorrectCells",
+    "status": "passed",
+    "fullName": "com.erp.tests.framework.PlanAnalyticsExportContractTest.primaryUsageRejectsIncorrectCells",
+    "start": 1795437333238,
+    "stop": 1795437333360
+  },
+  {
+    "name": "rejectsBrokenExport",
+    "status": "passed",
+    "fullName": "com.erp.tests.framework.PlanAnalyticsExportContractTest.rejectsBrokenExport",
+    "start": 1795437334414,
+    "stop": 1795437334496
+  },
+  {
+    "name": "rejectsCorruptedExport",
+    "status": "passed",
+    "fullName": "com.erp.tests.framework.RemainderExportContractTest.rejectsCorruptedExport",
+    "start": 1795437338469,
+    "stop": 1795437338509
+  },
+  {
+    "name": "preservesExplicitRunnerId",
+    "status": "passed",
+    "fullName": "com.erp.tests.framework.TcmReportListenerTest.preservesExplicitRunnerId",
+    "start": 1795437326162,
+    "stop": 1795437326293
+  },
+  {
+    "name": "primaryUsageRejectsIncorrectCells",
+    "status": "passed",
+    "fullName": "com.erp.tests.framework.PlanAnalyticsExportContractTest.primaryUsageRejectsIncorrectCells",
+    "start": 1795437333365,
+    "stop": 1795437333488
+  },
+  {
+    "name": "rejectsCorruptOrUnfilteredExport",
+    "status": "passed",
+    "fullName": "com.erp.tests.framework.DisassembleExportContractTest.rejectsCorruptOrUnfilteredExport",
+    "start": 1795437337506,
+    "stop": 1795437337531
+  },
+  {
+    "name": "formPayloadOmitsDatabaseRowIdsAndKeepsBusinessValues",
+    "status": "passed",
+    "fullName": "com.erp.tests.framework.TechMapUpdateContractTest.formPayloadOmitsDatabaseRowIdsAndKeepsBusinessValues",
+    "start": 1795437329671,
+    "stop": 1795437329721
+  },
+  {
+    "name": "primaryUsageIsIndependentOfLiveStock",
+    "status": "passed",
+    "fullName": "com.erp.tests.framework.PlanAnalyticsExportContractTest.primaryUsageIsIndependentOfLiveStock",
+    "start": 1795437332803,
+    "stop": 1795437333029
+  },
+  {
+    "name": "rejectsCorruptedExport",
+    "status": "passed",
+    "fullName": "com.erp.tests.framework.RemainderExportContractTest.rejectsCorruptedExport",
+    "start": 1795437338641,
+    "stop": 1795437338677
+  },
+  {
+    "name": "zeroAndNullResourceMappingsDoNotCreatePhantomUsage",
+    "status": "passed",
+    "fullName": "com.erp.tests.framework.FaitaUsageOracleTest.zeroAndNullResourceMappingsDoNotCreatePhantomUsage",
+    "start": 1795437334763,
+    "stop": 1795437334764
+  },
+  {
+    "name": "acceptsGlobalExportAndChecksOwnedSubset",
+    "status": "passed",
+    "fullName": "com.erp.tests.framework.DefectExportContractTest.acceptsGlobalExportAndChecksOwnedSubset",
+    "start": 1795437337186,
+    "stop": 1795437337240
+  },
+  {
+    "name": "rejectsBrokenExport",
+    "status": "passed",
+    "fullName": "com.erp.tests.framework.PlanAnalyticsExportContractTest.rejectsBrokenExport",
+    "start": 1795437334501,
+    "stop": 1795437334576
+  },
+  {
+    "name": "regionCleanupRetainsFailuresAndDoesNotNeedCatalogSearch",
+    "status": "passed",
+    "fullName": "com.erp.tests.framework.CleanupIsolationTest.regionCleanupRetainsFailuresAndDoesNotNeedCatalogSearch",
+    "start": 1795437328523,
+    "stop": 1795437328577
+  },
+  {
+    "name": "sendPreservesExistingBatchUuidAndRejectsMissingIdentity",
+    "status": "passed",
+    "fullName": "com.erp.tests.framework.BatchIdentityContractTest.sendPreservesExistingBatchUuidAndRejectsMissingIdentity",
+    "start": 1795437330795,
+    "stop": 1795437330825
+  },
+  {
+    "name": "rejectsCorruptOrUnfilteredExport",
+    "status": "passed",
+    "fullName": "com.erp.tests.framework.DisassembleExportContractTest.rejectsCorruptOrUnfilteredExport",
+    "start": 1795437337744,
+    "stop": 1795437337766
+  },
+  {
+    "name": "primaryUsageRejectsIncorrectCells",
+    "status": "passed",
+    "fullName": "com.erp.tests.framework.PlanAnalyticsExportContractTest.primaryUsageRejectsIncorrectCells",
+    "start": 1795437333502,
+    "stop": 1795437333615
+  },
+  {
+    "name": "testCaseMetadataCarriesBusinessRoles",
+    "status": "passed",
+    "fullName": "com.erp.tests.framework.BusinessRoleCatalogTest.testCaseMetadataCarriesBusinessRoles",
+    "start": 1795437325969,
+    "stop": 1795437325997
+  },
+  {
+    "name": "preservesJsonAndMultipartPayloads",
+    "status": "passed",
+    "fullName": "com.erp.tests.framework.HttpClientInfrastructureTest.preservesJsonAndMultipartPayloads",
+    "start": 1795437323782,
+    "stop": 1795437323807
+  },
+  {
+    "name": "tsukProfilesUseSharedParentPool",
+    "status": "passed",
+    "fullName": "com.erp.tests.framework.LocationProfileCatalogTest.tsukProfilesUseSharedParentPool",
+    "start": 1795437326118,
+    "stop": 1795437326119
+  },
+  {
+    "name": "missingResponseIsAnError",
+    "status": "passed",
+    "fullName": "com.erp.utils.helpers.InventorySnapshotContractTest.missingResponseIsAnError",
+    "start": 1795437338818,
+    "stop": 1795437338819
+  },
+  {
+    "name": "battalionUnitProfileDefinesLocationWithoutMilitaryType",
+    "status": "passed",
+    "fullName": "com.erp.tests.framework.LocationProfileCatalogTest.battalionUnitProfileDefinesLocationWithoutMilitaryType",
+    "start": 1795437326092,
+    "stop": 1795437326113
+  },
+  {
+    "name": "acceptsAgreedSixColumnsWithoutBatchOrTechMap",
+    "status": "passed",
+    "fullName": "com.erp.tests.framework.DisassembleExportContractTest.acceptsAgreedSixColumnsWithoutBatchOrTechMap",
+    "start": 1795437337452,
+    "stop": 1795437337500
+  },
+  {
+    "name": "explicitActorBindingSurvives401WithoutProvisioningDefaultUsers",
+    "status": "passed",
+    "fullName": "com.erp.tests.framework.RuntimeTestDataTest.explicitActorBindingSurvives401WithoutProvisioningDefaultUsers",
+    "start": 1795437328785,
+    "stop": 1795437328796
+  },
+  {
+    "name": "primaryUsageRejectsIncorrectCells",
+    "status": "passed",
+    "fullName": "com.erp.tests.framework.PlanAnalyticsExportContractTest.primaryUsageRejectsIncorrectCells",
+    "start": 1795437333835,
+    "stop": 1795437333926
+  },
+  {
+    "name": "mutationStillRejectsBrokenBusinessFields",
+    "status": "passed",
+    "fullName": "com.erp.tests.framework.TechMapUpdateContractTest.mutationStillRejectsBrokenBusinessFields",
+    "start": 1795437329726,
+    "stop": 1795437330639
+  },
+  {
+    "name": "primaryUsageRejectsIncorrectCells",
+    "status": "passed",
+    "fullName": "com.erp.tests.framework.PlanAnalyticsExportContractTest.primaryUsageRejectsIncorrectCells",
+    "start": 1795437333738,
+    "stop": 1795437333830
+  },
+  {
+    "name": "rejectsMissingDuplicateForeignOrStaleRows",
+    "status": "passed",
+    "fullName": "com.erp.tests.framework.DefectExportContractTest.rejectsMissingDuplicateForeignOrStaleRows",
+    "start": 1795437337280,
+    "stop": 1795437337416
+  },
+  {
+    "name": "primaryUsageRejectsIncorrectCells",
+    "status": "passed",
+    "fullName": "com.erp.tests.framework.PlanAnalyticsExportContractTest.primaryUsageRejectsIncorrectCells",
+    "start": 1795437333037,
+    "stop": 1795437333233
+  },
+  {
+    "name": "utcBoundaryUsesKyivCalendarDateInSummerAndWinter",
+    "status": "passed",
+    "fullName": "com.erp.tests.framework.FaitaUsageOracleTest.utcBoundaryUsesKyivCalendarDateInSummerAndWinter",
+    "start": 1795437334756,
+    "stop": 1795437334759
+  },
+  {
+    "name": "rejectsMissingPerUnitHeader",
+    "status": "passed",
+    "fullName": "com.erp.tests.framework.NonSeriesExportContractTest.rejectsMissingPerUnitHeader",
+    "start": 1795437337010,
+    "stop": 1795437337044
+  },
+  {
+    "name": "rejectsCorruptOrUnfilteredExport",
+    "status": "passed",
+    "fullName": "com.erp.tests.framework.DisassembleExportContractTest.rejectsCorruptOrUnfilteredExport",
+    "start": 1795437337771,
+    "stop": 1795437337794
+  },
+  {
+    "name": "rejectsCorruptOrUnfilteredExport",
+    "status": "passed",
+    "fullName": "com.erp.tests.framework.DisassembleExportContractTest.rejectsCorruptOrUnfilteredExport",
+    "start": 1795437337621,
+    "stop": 1795437337646
+  },
+  {
+    "name": "acceptsCorrectRowsWithReorderedColumns",
+    "status": "passed",
+    "fullName": "com.erp.tests.framework.RemainderExportContractTest.acceptsCorrectRowsWithReorderedColumns",
+    "start": 1795437337988,
+    "stop": 1795437338370
+  },
+  {
+    "name": "roundTripsControlCharactersAndRecoversCompleteRecords",
+    "status": "passed",
+    "fullName": "com.erp.tests.framework.TcmResultOutboxTest.roundTripsControlCharactersAndRecoversCompleteRecords",
+    "start": 1795437313314,
+    "stop": 1795437313345
+  },
+  {
+    "name": "unitKomirnikMappingIsCentralized",
+    "status": "passed",
+    "fullName": "com.erp.tests.framework.BusinessRoleCatalogTest.unitKomirnikMappingIsCentralized",
+    "start": 1795437326002,
+    "stop": 1795437326003
+  },
+  {
+    "name": "locationProvisioningUsesAdminResponsesAndTracksEveryCreatedLocation",
+    "status": "passed",
+    "fullName": "com.erp.tests.framework.RuntimeTestDataTest.locationProvisioningUsesAdminResponsesAndTracksEveryCreatedLocation",
+    "start": 1795437328861,
+    "stop": 1795437329297
+  },
+  {
+    "name": "allRequestTypesRespectTheConfiguredTimeout",
+    "status": "passed",
+    "fullName": "com.erp.tests.framework.HttpClientInfrastructureTest.allRequestTypesRespectTheConfiguredTimeout",
+    "start": 1795437320513,
+    "stop": 1795437321589
+  },
+  {
+    "name": "numericCountCannotHideTextAmountInAnyRow",
+    "status": "passed",
+    "fullName": "com.erp.tests.framework.XlsxColumnContractTest.numericCountCannotHideTextAmountInAnyRow",
+    "start": 1795437330894,
+    "stop": 1795437332508
+  },
+  {
+    "name": "preservesJsonAndMultipartPayloads",
+    "status": "passed",
+    "fullName": "com.erp.tests.framework.HttpClientInfrastructureTest.preservesJsonAndMultipartPayloads",
+    "start": 1795437323812,
+    "stop": 1795437323838
+  },
+  {
+    "name": "rejectsGlobalRowsOutsidePeriodEvenIfTheyAreNotOwned",
+    "status": "passed",
+    "fullName": "com.erp.tests.framework.DefectExportContractTest.rejectsGlobalRowsOutsidePeriodEvenIfTheyAreNotOwned",
+    "start": 1795437337246,
+    "stop": 1795437337274
+  },
+  {
+    "name": "rejectsWrongDecimalAndForeignResource",
+    "status": "passed",
+    "fullName": "com.erp.tests.framework.LowValueWriteOffExportContractTest.rejectsWrongDecimalAndForeignResource",
+    "start": 1795437337940,
+    "stop": 1795437337984
+  },
+  {
+    "name": "enabledIntegrationFailuresNeverBecomeSkips",
+    "status": "passed",
+    "fullName": "com.erp.tests.framework.IntegrationPrerequisitesTest.enabledIntegrationFailuresNeverBecomeSkips",
+    "start": 1795437329388,
+    "stop": 1795437329389
+  },
+  {
+    "name": "mapsContainerEnvironmentWithoutOverridingCliProperties",
+    "status": "passed",
+    "fullName": "com.erp.utils.config.DotEnvLoaderTest.mapsContainerEnvironmentWithoutOverridingCliProperties",
+    "start": 1795437329424,
+    "stop": 1795437329424
+  },
+  {
+    "name": "runnerCanForwardResultRowsToStrictTcmDto",
+    "status": "passed",
+    "fullName": "com.erp.tests.framework.TcmResultOutboxTest.runnerCanForwardResultRowsToStrictTcmDto",
+    "start": 1795437313352,
+    "stop": 1795437313457
+  },
+  {
+    "name": "validEmptyPageRepresentsZeroStock",
+    "status": "passed",
+    "fullName": "com.erp.utils.helpers.InventorySnapshotContractTest.validEmptyPageRepresentsZeroStock",
+    "start": 1795437338823,
+    "stop": 1795437338856
+  },
+  {
+    "name": "queryParameterExecutionAlsoTracksSuccessfulCreates",
+    "status": "passed",
+    "fullName": "com.erp.tests.framework.CleanupIsolationTest.queryParameterExecutionAlsoTracksSuccessfulCreates",
+    "start": 1795437328460,
+    "stop": 1795437328484
+  },
+  {
+    "name": "productionGroupDirectorUsesExactRole",
+    "status": "passed",
+    "fullName": "com.erp.tests.framework.BusinessRoleCatalogTest.productionGroupDirectorUsesExactRole",
+    "start": 1795437325946,
+    "stop": 1795437325947
+  },
+  {
+    "name": "rejectsBrokenExport",
+    "status": "passed",
+    "fullName": "com.erp.tests.framework.PlanAnalyticsExportContractTest.rejectsBrokenExport",
+    "start": 1795437334005,
+    "stop": 1795437334076
+  },
+  {
+    "name": "trackedCleanupArchivesChildBeforeItsParent",
+    "status": "passed",
+    "fullName": "com.erp.tests.framework.CleanupIsolationTest.trackedCleanupArchivesChildBeforeItsParent",
+    "start": 1795437328612,
+    "stop": 1795437328658
+  },
+  {
+    "name": "preservesJsonAndMultipartPayloads",
+    "status": "passed",
+    "fullName": "com.erp.tests.framework.HttpClientInfrastructureTest.preservesJsonAndMultipartPayloads",
+    "start": 1795437323753,
+    "stop": 1795437323777
+  },
+  {
+    "name": "failuresCannotBecomeZeroStock",
+    "status": "passed",
+    "fullName": "com.erp.utils.helpers.InventorySnapshotContractTest.failuresCannotBecomeZeroStock",
+    "start": 1795437338745,
+    "stop": 1795437338746
+  },
+  {
+    "name": "rejectsCorruptedExport",
+    "status": "passed",
+    "fullName": "com.erp.tests.framework.RemainderExportContractTest.rejectsCorruptedExport",
+    "start": 1795437338563,
+    "stop": 1795437338598
+  },
+  {
+    "name": "packagedProfilesContainOnlyAdminApplicationCredentials",
+    "status": "passed",
+    "fullName": "com.erp.tests.framework.RuntimeTestDataTest.packagedProfilesContainOnlyAdminApplicationCredentials",
+    "start": 1795437329322,
+    "stop": 1795437329327
+  },
+  {
+    "name": "concurrentAppendsProduceCompleteRecords",
+    "status": "passed",
+    "fullName": "com.erp.tests.framework.TcmResultOutboxTest.concurrentAppendsProduceCompleteRecords",
+    "start": 1795437312229,
+    "stop": 1795437313008
+  },
+  {
+    "name": "rejectsForeignMaterials",
+    "status": "passed",
+    "fullName": "com.erp.tests.framework.NonSeriesExportContractTest.rejectsForeignMaterials",
+    "start": 1795437336953,
+    "stop": 1795437336978
+  },
+  {
+    "name": "writeOffRejectsResponseThatLostBatchIdentity",
+    "status": "passed",
+    "fullName": "com.erp.tests.framework.BatchIdentityContractTest.writeOffRejectsResponseThatLostBatchIdentity",
+    "start": 1795437330875,
+    "stop": 1795437330879
+  },
+  {
+    "name": "allRunnableErpTestsAreRegisteredInRegressionSuite",
+    "status": "passed",
+    "fullName": "com.erp.tests.framework.RegressionSuiteCompletenessTest.allRunnableErpTestsAreRegisteredInRegressionSuite",
+    "start": 1795437329429,
+    "stop": 1795437329664
+  },
+  {
+    "name": "rawDeleteAndUnarchiveUpdatePendingCleanupWithoutLosingOwnership",
+    "status": "passed",
+    "fullName": "com.erp.tests.framework.CleanupIsolationTest.rawDeleteAndUnarchiveUpdatePendingCleanupWithoutLosingOwnership",
+    "start": 1795437328491,
+    "stop": 1795437328517
+  },
+  {
+    "name": "failedCreationIsNotCachedAsAUsableIdentity",
+    "status": "passed",
+    "fullName": "com.erp.tests.framework.RuntimeTestDataTest.failedCreationIsNotCachedAsAUsableIdentity",
+    "start": 1795437328821,
+    "stop": 1795437328826
+  },
+  {
+    "name": "rejectsCorruptOrUnfilteredExport",
+    "status": "passed",
+    "fullName": "com.erp.tests.framework.DisassembleExportContractTest.rejectsCorruptOrUnfilteredExport",
+    "start": 1795437337536,
+    "stop": 1795437337560
+  },
+  {
+    "name": "allRequestTypesRespectTheConfiguredTimeout",
+    "status": "passed",
+    "fullName": "com.erp.tests.framework.HttpClientInfrastructureTest.allRequestTypesRespectTheConfiguredTimeout",
+    "start": 1795437321593,
+    "stop": 1795437322659
+  },
+  {
+    "name": "failuresCannotBecomeZeroStock",
+    "status": "passed",
+    "fullName": "com.erp.utils.helpers.InventorySnapshotContractTest.failuresCannotBecomeZeroStock",
+    "start": 1795437338797,
+    "stop": 1795437338814
+  },
+  {
+    "name": "acceptsExactDecimalAndEmptyWorkbooks",
+    "status": "passed",
+    "fullName": "com.erp.tests.framework.LowValueWriteOffExportContractTest.acceptsExactDecimalAndEmptyWorkbooks",
+    "start": 1795437337798,
+    "stop": 1795437337848
+  },
+  {
+    "name": "battalionParentPoolUsesGeneratedLocations",
+    "status": "passed",
+    "fullName": "com.erp.tests.framework.LocationProfileCatalogTest.battalionParentPoolUsesGeneratedLocations",
+    "start": 1795437326039,
+    "stop": 1795437326086
+  },
+  {
+    "name": "rejectsCorruptedExport",
+    "status": "passed",
+    "fullName": "com.erp.tests.framework.RemainderExportContractTest.rejectsCorruptedExport",
+    "start": 1795437338682,
+    "stop": 1795437338721
+  },
+  {
+    "name": "rejectsCorruptOrUnfilteredExport",
+    "status": "passed",
+    "fullName": "com.erp.tests.framework.DisassembleExportContractTest.rejectsCorruptOrUnfilteredExport",
+    "start": 1795437337715,
+    "stop": 1795437337739
+  },
+  {
+    "name": "aggregatePermissionsUseGrantScopeToSeparateFullAndReadOnlyLocations",
+    "status": "passed",
+    "fullName": "com.erp.tests.framework.UserMeResponsePermissionTest.aggregatePermissionsUseGrantScopeToSeparateFullAndReadOnlyLocations",
+    "start": 1795437326008,
+    "stop": 1795437326021
+  },
+  {
+    "name": "defaultPathsAreIsolatedByRunId",
+    "status": "passed",
+    "fullName": "com.erp.tests.framework.TcmResultOutboxTest.defaultPathsAreIsolatedByRunId",
+    "start": 1795437313223,
+    "stop": 1795437313239
+  },
+  {
+    "name": "excelReadsIndependentBlocksAndRejectsCancelledAmountsInFormulas",
+    "status": "passed",
+    "fullName": "com.erp.tests.framework.ForBossReportContractTest.excelReadsIndependentBlocksAndRejectsCancelledAmountsInFormulas",
+    "start": 1795437336523,
+    "stop": 1795437336881
+  },
+  {
+    "name": "scopedEmptySuiteStillFailsEvenWithForeignOutbox",
+    "status": "passed",
+    "fullName": "com.erp.tests.framework.TcmReportListenerTest.scopedEmptySuiteStillFailsEvenWithForeignOutbox",
+    "start": 1795437326298,
+    "stop": 1795437326306
+  },
+  {
+    "name": "prefixPurgeCannotDeleteOtherRunsIdenticallyNamedRegions",
+    "status": "passed",
+    "fullName": "com.erp.tests.framework.CleanupIsolationTest.prefixPurgeCannotDeleteOtherRunsIdenticallyNamedRegions",
+    "start": 1795437328403,
+    "stop": 1795437328450
+  },
+  {
+    "name": "enabledIntegrationFailuresNeverBecomeSkips",
+    "status": "passed",
+    "fullName": "com.erp.tests.framework.IntegrationPrerequisitesTest.enabledIntegrationFailuresNeverBecomeSkips",
+    "start": 1795437329400,
+    "stop": 1795437329401
+  },
+  {
+    "name": "preservesJsonAndMultipartPayloads",
+    "status": "passed",
+    "fullName": "com.erp.tests.framework.HttpClientInfrastructureTest.preservesJsonAndMultipartPayloads",
+    "start": 1795437323842,
+    "stop": 1795437323869
+  },
+  {
+    "name": "sequentialSuitesUseDistinctIdsAndOnlyCurrentResults",
+    "status": "passed",
+    "fullName": "com.erp.tests.framework.TcmReportListenerTest.sequentialSuitesUseDistinctIdsAndOnlyCurrentResults",
+    "start": 1795437326311,
+    "stop": 1795437326378
+  },
+  {
+    "name": "explicitlyDisabledIntegrationDoesNotProbe",
+    "status": "passed",
+    "fullName": "com.erp.tests.framework.IntegrationPrerequisitesTest.explicitlyDisabledIntegrationDoesNotProbe",
+    "start": 1795437329411,
+    "stop": 1795437329411
+  },
+  {
+    "name": "sbsIncludesDirectChildrenAndLeavesGrandchildrenAndUnknownOutside",
+    "status": "passed",
+    "fullName": "com.erp.tests.framework.FaitaUsageOracleTest.sbsIncludesDirectChildrenAndLeavesGrandchildrenAndUnknownOutside",
+    "start": 1795437334745,
+    "stop": 1795437334746
+  },
+  {
+    "name": "rejectsBrokenExport",
+    "status": "passed",
+    "fullName": "com.erp.tests.framework.PlanAnalyticsExportContractTest.rejectsBrokenExport",
+    "start": 1795437334264,
+    "stop": 1795437334307
+  },
+  {
+    "name": "legacyPerLocationPermissionsRemainSupported",
+    "status": "passed",
+    "fullName": "com.erp.tests.framework.UserMeResponsePermissionTest.legacyPerLocationPermissionsRemainSupported",
+    "start": 1795437326032,
+    "stop": 1795437326033
+  },
+  {
+    "name": "compositeUsesEachPartMultiplierAndOneInitiator",
+    "status": "passed",
+    "fullName": "com.erp.tests.framework.FaitaUsageOracleTest.compositeUsesEachPartMultiplierAndOneInitiator",
+    "start": 1795437334717,
+    "stop": 1795437334733
+  },
+  {
+    "name": "onlySuccessfulCreatesConferOwnershipAcrossExecutors",
+    "status": "passed",
+    "fullName": "com.erp.tests.framework.CleanupIsolationTest.onlySuccessfulCreatesConferOwnershipAcrossExecutors",
+    "start": 1795437328365,
+    "stop": 1795437328396
+  },
+  {
+    "name": "rejectsBrokenExport",
+    "status": "passed",
+    "fullName": "com.erp.tests.framework.PlanAnalyticsExportContractTest.rejectsBrokenExport",
+    "start": 1795437334645,
+    "stop": 1795437334711
+  },
+  {
+    "name": "snapshotsRejectMissingFieldsAndDuplicateRowsInsteadOfTreatingThemAsZero",
+    "status": "passed",
+    "fullName": "com.erp.tests.framework.ForBossReportContractTest.snapshotsRejectMissingFieldsAndDuplicateRowsInsteadOfTreatingThemAsZero",
+    "start": 1795437336886,
+    "stop": 1795437336898
+  },
+  {
+    "name": "visibilityPurgeLeavesForeignMembershipsAndGrantsUntouched",
+    "status": "passed",
+    "fullName": "com.erp.tests.framework.CleanupIsolationTest.visibilityPurgeLeavesForeignMembershipsAndGrantsUntouched",
+    "start": 1795437328663,
+    "stop": 1795437328777
+  },
+  {
+    "name": "storageSweepUsesRegisteredIdsAndRetriesFailures",
+    "status": "passed",
+    "fullName": "com.erp.tests.framework.CleanupIsolationTest.storageSweepUsesRegisteredIdsAndRetriesFailures",
+    "start": 1795437328584,
+    "stop": 1795437328606
+  },
+  {
+    "name": "rejectsCorruptedExport",
+    "status": "passed",
+    "fullName": "com.erp.tests.framework.RemainderExportContractTest.rejectsCorruptedExport",
+    "start": 1795437338524,
+    "stop": 1795437338558
+  }
+]

@@ -1,0 +1,962 @@
+{
+  "endpoint": "http://tcm.lab",
+  "projectId": 1,
+  "authorization": "User explicitly approved the prepared production bundle in this chat.",
+  "feature": {
+    "id": 127,
+    "featureId": "REQ-EDIT_REL-009",
+    "title": "Дата отримання у журналі переміщень",
+    "description": "Обрана дата зовнішнього отримання або видачі та дата прийняття внутрішнього переміщення зберігаються в колонці «Отримано».",
+    "documentation": "# Дата отримання та прийняття одним кліком\n\nTCM: **REQ-EDIT_REL-009**, батьківська вимога REQ-EDIT_REL. Актуалізовано 29.10.2026 за явним запитом користувача. Стабільні AC/TC ID збережено. Синхронізація: `scripts/sync_tcm_received_date.py`.\n\n## Контракт\n\n- **AC-01.** Зовнішнє отримання через форму «Отримано» зберігає обрану дату, включно з минулою, у `receivedAt`.\n- **AC-02.** Видача зовнішньому отримувачу AUTO_FINISHED зберігає обрану дату видачі в «Отримано».\n- **AC-03.** На «Видати/Отримати» кнопка «Прийняти» приймає внутрішнє відправлення одним кліком без модалки та вибору дати. Статус стає FINISHED («Прийнято»), `receivedAt` відповідає поточному дню Europe/Kyiv. Давня дата відправки `date` зберігається. Повторний GET та журнал «Отримано» підтверджують стан і дату. Повторні/конкурентні дії не зараховують ресурс двічі; контрольні сутності незмінні.\n\nЧас доби не є предметом контракту. Поточний день порівнюється за Europe/Kyiv. API-контракт не вимагає відхиляти всі явно задані минулі дати: запит користувача прибирає вибір у UI. Для відтворення прийняття API передає FINISHED, receivedDate=сьогодні, version зі snapshot. Для зовнішніх форм діють AC-01/02.\n\nПопередній AC-03 з date picker та межами від відправлення до сьогодні замінено цим запитом. Історичні результати від 26.09.2026 залишаються історією попереднього контракту.\n\n## Покриття\n\n- TC-REL-RECEIVED-DATE-001 → AC-01 → `RelocationReceivedDateTest#externalReceiveUsesSelectedDate`.\n- TC-REL-RECEIVED-DATE-002 → AC-02 → `RelocationReceivedDateTest#externalSendUsesSelectedDateAsReceivedDate`.\n- TC-REL-RECEIVED-DATE-003 → AC-03 → `internalAcceptanceUsesCurrentDateWithoutChangingSendDate`: відправка чотири дні тому, прийняття сьогодні, GET і журнал; точні залишки, контрольний склад та сусідній ресурс.\n- TC-REL-RECEIVED-DATE-004 → AC-03 → `replayDoesNotCreditTwice`: replay збереженого payload/version, незмінний receivedAt і рівно +1.\n- TC-REL-RECEIVED-DATE-005 → AC-03 → `concurrentSameTransferCreditsOnce`: конфліктні запити через barrier; один успіх, контрольована 4xx, рівно +1.\n- TC-REL-RECEIVED-DATE-006 → AC-03 → `concurrentDifferentTransfersBothPersist`: сумісні запити двох відправок одного ресурсу через barrier, два FINISHED і рівно +2.\n- TC-REL-RECEIVED-DATE-007 → AC-03 → `onlyRecipientOwnerCanAccept`: відмова 403 сторонньому актору, незмінність запису й залишків; успішне прийняття власником отримувача. Обидва актори створені на власних локаціях і деактивуються після прогону.\n- TC-REL-RECEIVED-DATE-008 → AC-03 → `acceptanceWithoutClientDateUsesToday`: FINISHED + version без receivedDate, автоматична поточна дата сервера, persisted GET та точні залишки.\n- TC-UI-REL-RECEIVED-DATE-001 → AC-03 → `RelocationReceivedDateUiTest#recipientAcceptsImmediatelyWithCurrentDate`: реальний один клік, відсутність модалки, GET, reload, вкладки «В дорозі» та «Отримано», незмінна контрольна відправка.\n- TC-UI-REL-RECEIVED-DATE-002 → AC-01 → `receiveFormUsesChosenDateInReceivedJournal`.\n- TC-UI-REL-RECEIVED-DATE-003 → AC-02 → `externalSendFormUsesChosenDateInReceivedJournal`.\n- TC-REL-DATE-017 → REQ-EDIT_REL/AC-08 → `RelocationOneDayLimitTest#tsukRecipientCanAlwaysAcceptOldRelocation`: давнє переміщення приймається сьогодні.\n\n## Ізоляція, права та прогін\n\nДані `ReceivedDateFixture`: створені ADMIN root, sender, recipient, control, supplier, два власні ресурси. Жодних фіксованих location ID чи OWNER_1. Cleanup завершує власні незавершені відправки, прибирає залишки, деактивує власні ресурси, архівує локації й перевіряє кожну повторним GET.\n\nРизик перегонів є, оскільки прийняття зараховує ресурс. Для обох конкурентних сценаріїв зберігаються start/end інтервали й відповіді. Перекриття клієнтських викликів не доводить перекриття транзакцій БД.\n\nПідтримуваний suite: `received-date`; класи зареєстровані також у `relocations`, `functional`/`ui`, `regression`. Запуск ERP dev: `mvn test -Denv=dev -Dsuite=received-date`. Після змін: framework suite та RegressionSuiteCompletenessTest. Фактичні результати, прогалини, cleanup і синхронізація — у новому звіті `docs/audits/2026-10-29/receipt-current-*`.\n",
+    "module": "EDIT_REL",
+    "priority": "HIGH",
+    "status": "ACTIVE",
+    "treeDepth": 2,
+    "parentFeatureId": "REQ-EDIT_REL",
+    "acceptanceCriteria": [
+      {
+        "id": 607,
+        "acId": "AC-01",
+        "text": "Під час зовнішнього отримання дата з поля «Дата» форми, включно з датою в минулому, записується в «Отримано» замість поточної дати.",
+        "featureDbId": 127,
+        "featureId": "REQ-EDIT_REL-009",
+        "featureTitle": "Дата отримання у журналі переміщень",
+        "testIds": [
+          "TC-REL-RECEIVED-DATE-001",
+          "TC-UI-REL-RECEIVED-DATE-002"
+        ]
+      },
+      {
+        "id": 608,
+        "acId": "AC-02",
+        "text": "Під час видачі зовнішньому отримувачу дата з форми видачі записується в «Отримано» для автоматично завершеного переміщення.",
+        "featureDbId": 127,
+        "featureId": "REQ-EDIT_REL-009",
+        "featureTitle": "Дата отримання у журналі переміщень",
+        "testIds": [
+          "TC-REL-RECEIVED-DATE-002",
+          "TC-UI-REL-RECEIVED-DATE-003"
+        ]
+      },
+      {
+        "id": 609,
+        "acId": "AC-03",
+        "text": "Кнопка «Прийняти» приймає внутрішнє переміщення одним кліком без модалки й вибору дати. Статус стає FINISHED («Прийнято»), receivedAt — поточний день Europe/Kyiv, незалежно від дати відправлення; date не змінюється. Повторне читання й журнал «Отримано» підтверджують результат. Повторні та конкурентні запити не зараховують залишок двічі; стороння локація не змінюється.",
+        "featureDbId": 127,
+        "featureId": "REQ-EDIT_REL-009",
+        "featureTitle": "Дата отримання у журналі переміщень",
+        "testIds": [
+          "TC-REL-RECEIVED-DATE-003",
+          "TC-REL-RECEIVED-DATE-004",
+          "TC-REL-RECEIVED-DATE-005",
+          "TC-REL-RECEIVED-DATE-006",
+          "TC-REL-RECEIVED-DATE-007",
+          "TC-REL-RECEIVED-DATE-008",
+          "TC-UI-REL-RECEIVED-DATE-001"
+        ]
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": 1481,
+      "testId": "TC-REL-RECEIVED-DATE-001",
+      "title": "Зовнішнє отримання з обраною датою в минулому",
+      "description": "Дата в журналі «Отримано»: Зовнішнє отримання з обраною датою в минулому. Автотест: src/test/java/com/erp/tests/functional/relocation/RelocationReceivedDateTest.java#externalReceiveUsesSelectedDate. Suites: received-date, relocations, regression.",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "FUNCTIONAL",
+      "preconditions": "Є активні внутрішні локації, зовнішній постачальник/отримувач, доступний ресурс і користувач із правом на операцію.",
+      "testData": null,
+      "expectedResult": "Відповідь і запис журналу містять обрану дату в receivedAt за календарем Києва.",
+      "tags": "relocation,received-date,automated",
+      "author": "ai-mcp",
+      "jiraIssueKey": null,
+      "dependencies": null,
+      "automation": true,
+      "apiAutomationIds": [
+        "TC-REL-RECEIVED-DATE-001"
+      ],
+      "uiAutomationIds": [],
+      "parameterized": false,
+      "executionStatus": "PASS",
+      "executionStatusSource": "AUTO",
+      "executionStatusAt": "2026-10-29T14:52:10",
+      "executionStatusComment": null,
+      "acceptanceCriterionId": 607,
+      "acId": "AC-01",
+      "featureDbId": 127,
+      "featureId": "REQ-EDIT_REL-009",
+      "featureTitle": "Дата отримання у журналі переміщень",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Через API отримати ресурс від зовнішнього постачальника, задавши дату три дні тому.",
+          "expectedText": "Відповідь і запис журналу містять обрану дату в receivedAt за календарем Києва."
+        },
+        {
+          "stepOrder": 2,
+          "actionText": "Знайти створене переміщення у журналі «Отримано» та звірити дати.",
+          "expectedText": "Відповідь і запис журналу містять обрану дату в receivedAt за календарем Києва."
+        }
+      ],
+      "createdAt": "2026-09-26T13:17:55.340873",
+      "updatedAt": "2026-10-29T13:11:56.355418"
+    },
+    {
+      "id": 1482,
+      "testId": "TC-REL-RECEIVED-DATE-002",
+      "title": "Видача зовнішньому отримувачу з обраною датою",
+      "description": "Дата в журналі «Отримано»: Видача зовнішньому отримувачу з обраною датою. Автотест: src/test/java/com/erp/tests/functional/relocation/RelocationReceivedDateTest.java#externalSendUsesSelectedDateAsReceivedDate. Suites: received-date, relocations, regression.",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "FUNCTIONAL",
+      "preconditions": "Є активні внутрішні локації, зовнішній постачальник/отримувач, доступний ресурс і користувач із правом на операцію.",
+      "testData": null,
+      "expectedResult": "Переміщення має стан AUTO_FINISHED; відповідь і журнал отримувача містять обрану дату в receivedAt.",
+      "tags": "relocation,received-date,automated",
+      "author": "ai-mcp",
+      "jiraIssueKey": null,
+      "dependencies": null,
+      "automation": true,
+      "apiAutomationIds": [
+        "TC-REL-RECEIVED-DATE-002"
+      ],
+      "uiAutomationIds": [],
+      "parameterized": false,
+      "executionStatus": "PASS",
+      "executionStatusSource": "AUTO",
+      "executionStatusAt": "2026-10-29T14:52:12",
+      "executionStatusComment": null,
+      "acceptanceCriterionId": 608,
+      "acId": "AC-02",
+      "featureDbId": 127,
+      "featureId": "REQ-EDIT_REL-009",
+      "featureTitle": "Дата отримання у журналі переміщень",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Через API видати ресурс зовнішньому отримувачу, задавши дату два дні тому.",
+          "expectedText": "Переміщення має стан AUTO_FINISHED; відповідь і журнал отримувача містять обрану дату в receivedAt."
+        },
+        {
+          "stepOrder": 2,
+          "actionText": "Знайти створене переміщення у журналі «Отримано» та звірити дати.",
+          "expectedText": "Переміщення має стан AUTO_FINISHED; відповідь і журнал отримувача містять обрану дату в receivedAt."
+        }
+      ],
+      "createdAt": "2026-09-26T13:17:55.558782",
+      "updatedAt": "2026-10-29T13:11:56.385186"
+    },
+    {
+      "id": 1483,
+      "testId": "TC-REL-RECEIVED-DATE-003",
+      "title": "Прийняття внутрішнього переміщення поточною датою",
+      "description": "Дата в журналі «Отримано»: Прийняття внутрішнього переміщення поточною датою. Автотест: src/test/java/com/erp/tests/functional/relocation/RelocationReceivedDateTest.java#internalAcceptanceUsesCurrentDateWithoutChangingSendDate. Suites: received-date, relocations, regression.",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "FUNCTIONAL",
+      "preconditions": "Є активні внутрішні локації, зовнішній постачальник/отримувач, доступний ресурс і користувач із правом на операцію.",
+      "testData": null,
+      "expectedResult": "FINISHED з поточною датою receivedAt; date лишається датою відправки; рівно +1 у отримувача; контрольний склад і сусідній ресурс незмінні.",
+      "tags": "relocation,received-date,automated",
+      "author": "ai-mcp",
+      "jiraIssueKey": null,
+      "dependencies": null,
+      "automation": true,
+      "apiAutomationIds": [
+        "TC-REL-RECEIVED-DATE-003"
+      ],
+      "uiAutomationIds": [],
+      "parameterized": false,
+      "executionStatus": "PASS",
+      "executionStatusSource": "AUTO",
+      "executionStatusAt": "2026-10-29T14:52:13",
+      "executionStatusComment": null,
+      "acceptanceCriterionId": 609,
+      "acId": "AC-03",
+      "featureDbId": 127,
+      "featureId": "REQ-EDIT_REL-009",
+      "featureTitle": "Дата отримання у журналі переміщень",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Надіслати ресурс чотири дні тому; передати FINISHED, receivedDate=сьогодні, version зі snapshot. Перевірити persisted GET, журнал, точні залишки та контрольні дані.",
+          "expectedText": "FINISHED з поточною датою receivedAt; date лишається датою відправки; рівно +1 у отримувача; контрольний склад і сусідній ресурс незмінні."
+        },
+        {
+          "stepOrder": 2,
+          "actionText": "Знайти створене переміщення у журналі «Отримано» та звірити дати.",
+          "expectedText": "FINISHED з поточною датою receivedAt; date лишається датою відправки; рівно +1 у отримувача; контрольний склад і сусідній ресурс незмінні."
+        }
+      ],
+      "createdAt": "2026-09-26T13:17:55.707612",
+      "updatedAt": "2026-10-29T13:11:56.414739"
+    },
+    {
+      "id": 1484,
+      "testId": "TC-UI-REL-RECEIVED-DATE-001",
+      "title": "Один клік «Прийняти» без модалки та вибору дати",
+      "description": "Дата в журналі «Отримано»: Один клік «Прийняти» без модалки та вибору дати. Автотест: src/test/java/com/erp/tests/ui/RelocationReceivedDateUiTest.java#recipientAcceptsImmediatelyWithCurrentDate. Suites: received-date, relocations, regression.",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "UI",
+      "preconditions": "Є активні внутрішні локації, зовнішній постачальник/отримувач, доступний ресурс і користувач із правом на операцію.",
+      "testData": null,
+      "expectedResult": "Модалка й вибір дати відсутні; FINISHED сьогодні; дата надсилання не змінена; запис у «Отримано», відсутній у «В дорозі»; контрольна відправка CREATED, рівно +1.",
+      "tags": "relocation,received-date,automated",
+      "author": "ai-mcp",
+      "jiraIssueKey": null,
+      "dependencies": null,
+      "automation": true,
+      "apiAutomationIds": [],
+      "uiAutomationIds": [
+        "TC-UI-REL-RECEIVED-DATE-001"
+      ],
+      "parameterized": false,
+      "executionStatus": "FAIL",
+      "executionStatusSource": "AUTO",
+      "executionStatusAt": "2026-10-29T14:54:01",
+      "executionStatusComment": null,
+      "acceptanceCriterionId": 609,
+      "acId": "AC-03",
+      "featureDbId": 127,
+      "featureId": "REQ-EDIT_REL-009",
+      "featureTitle": "Дата отримання у журналі переміщень",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Створити відправку позавчора та контрольну відправку. На локації отримувача у «В дорозі» натиснути «Прийняти» один раз. Перевірити відсутність діалогу, перезавантажити журнал.",
+          "expectedText": "Модалка й вибір дати відсутні; FINISHED сьогодні; дата надсилання не змінена; запис у «Отримано», відсутній у «В дорозі»; контрольна відправка CREATED, рівно +1."
+        },
+        {
+          "stepOrder": 2,
+          "actionText": "Знайти створене переміщення у журналі «Отримано» та звірити дати.",
+          "expectedText": "Модалка й вибір дати відсутні; FINISHED сьогодні; дата надсилання не змінена; запис у «Отримано», відсутній у «В дорозі»; контрольна відправка CREATED, рівно +1."
+        }
+      ],
+      "createdAt": "2026-09-26T13:17:55.855173",
+      "updatedAt": "2026-10-29T13:11:56.574624"
+    },
+    {
+      "id": 1485,
+      "testId": "TC-UI-REL-RECEIVED-DATE-002",
+      "title": "Дата з UI-форми «Отримано»",
+      "description": "Дата в журналі «Отримано»: Дата з UI-форми «Отримано». Автотест: src/test/java/com/erp/tests/ui/RelocationReceivedDateUiTest.java#receiveFormUsesChosenDateInReceivedJournal. Suites: received-date, relocations, regression.",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "UI",
+      "preconditions": "Є активні внутрішні локації, зовнішній постачальник/отримувач, доступний ресурс і користувач із правом на операцію.",
+      "testData": null,
+      "expectedResult": "Запис журналу «Отримано» має вчорашню дату, а не дату створення запису.",
+      "tags": "relocation,received-date,automated",
+      "author": "ai-mcp",
+      "jiraIssueKey": null,
+      "dependencies": null,
+      "automation": true,
+      "apiAutomationIds": [],
+      "uiAutomationIds": [
+        "TC-UI-REL-RECEIVED-DATE-002"
+      ],
+      "parameterized": false,
+      "executionStatus": "PASS",
+      "executionStatusSource": "AUTO",
+      "executionStatusAt": "2026-10-29T14:53:49",
+      "executionStatusComment": null,
+      "acceptanceCriterionId": 607,
+      "acId": "AC-01",
+      "featureDbId": 127,
+      "featureId": "REQ-EDIT_REL-009",
+      "featureTitle": "Дата отримання у журналі переміщень",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "У формі зовнішнього отримання вибрати вчорашню дату й підтвердити операцію.",
+          "expectedText": "Запис журналу «Отримано» має вчорашню дату, а не дату створення запису."
+        },
+        {
+          "stepOrder": 2,
+          "actionText": "Знайти створене переміщення у журналі «Отримано» та звірити дати.",
+          "expectedText": "Запис журналу «Отримано» має вчорашню дату, а не дату створення запису."
+        }
+      ],
+      "createdAt": "2026-09-26T13:17:55.9838",
+      "updatedAt": "2026-10-29T13:11:56.607215"
+    },
+    {
+      "id": 1486,
+      "testId": "TC-UI-REL-RECEIVED-DATE-003",
+      "title": "Дата з UI-форми видачі назовні",
+      "description": "Дата в журналі «Отримано»: Дата з UI-форми видачі назовні. Автотест: src/test/java/com/erp/tests/ui/RelocationReceivedDateUiTest.java#externalSendFormUsesChosenDateInReceivedJournal. Suites: received-date, relocations, regression.",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "UI",
+      "preconditions": "Є активні внутрішні локації, зовнішній постачальник/отримувач, доступний ресурс і користувач із правом на операцію.",
+      "testData": null,
+      "expectedResult": "Автоматично завершене переміщення показує в журналі «Отримано» вибрану дату.",
+      "tags": "relocation,received-date,automated",
+      "author": "ai-mcp",
+      "jiraIssueKey": null,
+      "dependencies": null,
+      "automation": true,
+      "apiAutomationIds": [],
+      "uiAutomationIds": [
+        "TC-UI-REL-RECEIVED-DATE-003"
+      ],
+      "parameterized": false,
+      "executionStatus": "PASS",
+      "executionStatusSource": "AUTO",
+      "executionStatusAt": "2026-10-29T14:53:35",
+      "executionStatusComment": null,
+      "acceptanceCriterionId": 608,
+      "acId": "AC-02",
+      "featureDbId": 127,
+      "featureId": "REQ-EDIT_REL-009",
+      "featureTitle": "Дата отримання у журналі переміщень",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "У формі видачі зовнішньому отримувачу вибрати вчорашню дату й підтвердити операцію.",
+          "expectedText": "Автоматично завершене переміщення показує в журналі «Отримано» вибрану дату."
+        },
+        {
+          "stepOrder": 2,
+          "actionText": "Знайти створене переміщення у журналі «Отримано» та звірити дати.",
+          "expectedText": "Автоматично завершене переміщення показує в журналі «Отримано» вибрану дату."
+        }
+      ],
+      "createdAt": "2026-09-26T13:17:56.16846",
+      "updatedAt": "2026-10-29T13:11:56.644821"
+    },
+    {
+      "id": 2353,
+      "testId": "TC-REL-RECEIVED-DATE-004",
+      "title": "Повтор прийняття не дублює залишок",
+      "description": "Дата в журналі «Отримано»: Повтор прийняття не дублює залишок. Автотест: src/test/java/com/erp/tests/functional/relocation/RelocationReceivedDateTest.java#replayDoesNotCreditTwice. Suites: received-date, relocations, regression.",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "FUNCTIONAL",
+      "preconditions": "Є активні внутрішні локації, зовнішній постачальник/отримувач, доступний ресурс і користувач із правом на операцію.",
+      "testData": null,
+      "expectedResult": "Повтор відхилений 4xx; дата незмінна; рівно +1 у отримувача; контрольні дані незмінні.",
+      "tags": "relocation,received-date,automated",
+      "author": "ai-mcp",
+      "jiraIssueKey": null,
+      "dependencies": null,
+      "automation": true,
+      "apiAutomationIds": [
+        "TC-REL-RECEIVED-DATE-004"
+      ],
+      "uiAutomationIds": [],
+      "parameterized": false,
+      "executionStatus": "PASS",
+      "executionStatusSource": "AUTO",
+      "executionStatusAt": "2026-10-29T14:52:51",
+      "executionStatusComment": null,
+      "acceptanceCriterionId": 609,
+      "acId": "AC-03",
+      "featureDbId": 127,
+      "featureId": "REQ-EDIT_REL-009",
+      "featureTitle": "Дата отримання у журналі переміщень",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Прийняти переміщення, повторити збережений FINISHED payload/version, повторно прочитати запис і залишок.",
+          "expectedText": "Повтор відхилений 4xx; дата незмінна; рівно +1 у отримувача; контрольні дані незмінні."
+        },
+        {
+          "stepOrder": 2,
+          "actionText": "Знайти створене переміщення у журналі «Отримано» та звірити дати.",
+          "expectedText": "Повтор відхилений 4xx; дата незмінна; рівно +1 у отримувача; контрольні дані незмінні."
+        }
+      ],
+      "createdAt": "2026-10-29T13:11:02.775028",
+      "updatedAt": "2026-10-29T13:11:56.453501"
+    },
+    {
+      "id": 2354,
+      "testId": "TC-REL-RECEIVED-DATE-005",
+      "title": "Конкурентне прийняття одного переміщення",
+      "description": "Дата в журналі «Отримано»: Конкурентне прийняття одного переміщення. Автотест: src/test/java/com/erp/tests/functional/relocation/RelocationReceivedDateTest.java#concurrentSameTransferCreditsOnce. Suites: received-date, relocations, regression.",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "FUNCTIONAL",
+      "preconditions": "Є активні внутрішні локації, зовнішній постачальник/отримувач, доступний ресурс і користувач із правом на операцію.",
+      "testData": null,
+      "expectedResult": "Один 200, одна контрольована 4xx; FINISHED сьогодні, рівно +1; контрольні дані незмінні.",
+      "tags": "relocation,received-date,automated",
+      "author": "ai-mcp",
+      "jiraIssueKey": null,
+      "dependencies": null,
+      "automation": true,
+      "apiAutomationIds": [
+        "TC-REL-RECEIVED-DATE-005"
+      ],
+      "uiAutomationIds": [],
+      "parameterized": false,
+      "executionStatus": "PASS",
+      "executionStatusSource": "AUTO",
+      "executionStatusAt": "2026-10-29T14:52:03",
+      "executionStatusComment": null,
+      "acceptanceCriterionId": 609,
+      "acId": "AC-03",
+      "featureDbId": 127,
+      "featureId": "REQ-EDIT_REL-009",
+      "featureTitle": "Дата отримання у журналі переміщень",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Два FINISHED зі спільного snapshot/version через barrier; зафіксувати перекриття, GET та залишки.",
+          "expectedText": "Один 200, одна контрольована 4xx; FINISHED сьогодні, рівно +1; контрольні дані незмінні."
+        },
+        {
+          "stepOrder": 2,
+          "actionText": "Знайти створене переміщення у журналі «Отримано» та звірити дати.",
+          "expectedText": "Один 200, одна контрольована 4xx; FINISHED сьогодні, рівно +1; контрольні дані незмінні."
+        }
+      ],
+      "createdAt": "2026-10-29T13:11:04.614866",
+      "updatedAt": "2026-10-29T13:11:56.484164"
+    },
+    {
+      "id": 2355,
+      "testId": "TC-REL-RECEIVED-DATE-006",
+      "title": "Конкурентне прийняття двох переміщень",
+      "description": "Дата в журналі «Отримано»: Конкурентне прийняття двох переміщень. Автотест: src/test/java/com/erp/tests/functional/relocation/RelocationReceivedDateTest.java#concurrentDifferentTransfersBothPersist. Suites: received-date, relocations, regression.",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "FUNCTIONAL",
+      "preconditions": "Є активні внутрішні локації, зовнішній постачальник/отримувач, доступний ресурс і користувач із правом на операцію.",
+      "testData": null,
+      "expectedResult": "Обидва 200 і FINISHED сьогодні; рівно +2; контрольні дані незмінні.",
+      "tags": "relocation,received-date,automated",
+      "author": "ai-mcp",
+      "jiraIssueKey": null,
+      "dependencies": null,
+      "automation": true,
+      "apiAutomationIds": [
+        "TC-REL-RECEIVED-DATE-006"
+      ],
+      "uiAutomationIds": [],
+      "parameterized": false,
+      "executionStatus": "FAIL",
+      "executionStatusSource": "AUTO",
+      "executionStatusAt": "2026-10-29T14:52:00",
+      "executionStatusComment": null,
+      "acceptanceCriterionId": 609,
+      "acId": "AC-03",
+      "featureDbId": 127,
+      "featureId": "REQ-EDIT_REL-009",
+      "featureTitle": "Дата отримання у журналі переміщень",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Прийняти дві відправки одного ресурсу через barrier; перевірити перекриття, два GET та залишки.",
+          "expectedText": "Обидва 200 і FINISHED сьогодні; рівно +2; контрольні дані незмінні."
+        },
+        {
+          "stepOrder": 2,
+          "actionText": "Знайти створене переміщення у журналі «Отримано» та звірити дати.",
+          "expectedText": "Обидва 200 і FINISHED сьогодні; рівно +2; контрольні дані незмінні."
+        }
+      ],
+      "createdAt": "2026-10-29T13:11:06.812525",
+      "updatedAt": "2026-10-29T13:11:56.512383"
+    },
+    {
+      "id": 2356,
+      "testId": "TC-REL-RECEIVED-DATE-007",
+      "title": "Лише власник отримувача приймає переміщення",
+      "description": "Дата в журналі «Отримано»: Лише власник отримувача приймає переміщення. Автотест: src/test/java/com/erp/tests/functional/relocation/RelocationReceivedDateTest.java#onlyRecipientOwnerCanAccept. Suites: received-date, relocations, regression.",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "FUNCTIONAL",
+      "preconditions": "Є активні внутрішні локації, зовнішній постачальник/отримувач, доступний ресурс і користувач із правом на операцію.",
+      "testData": null,
+      "expectedResult": "Сторонній 403, стан/дата/залишок незмінні; отримувач 200 FINISHED сьогодні, рівно +1; контрольні дані незмінні.",
+      "tags": "relocation,received-date,automated",
+      "author": "ai-mcp",
+      "jiraIssueKey": null,
+      "dependencies": null,
+      "automation": true,
+      "apiAutomationIds": [
+        "TC-REL-RECEIVED-DATE-007"
+      ],
+      "uiAutomationIds": [],
+      "parameterized": false,
+      "executionStatus": "PASS",
+      "executionStatusSource": "AUTO",
+      "executionStatusAt": "2026-10-29T14:52:18",
+      "executionStatusComment": null,
+      "acceptanceCriterionId": 609,
+      "acId": "AC-03",
+      "featureDbId": 127,
+      "featureId": "REQ-EDIT_REL-009",
+      "featureTitle": "Дата отримання у журналі переміщень",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Створити власника сторонньої локації й власника отримувача. Перевірити відмову за ID та наступне дозволене прийняття.",
+          "expectedText": "Сторонній 403, стан/дата/залишок незмінні; отримувач 200 FINISHED сьогодні, рівно +1; контрольні дані незмінні."
+        },
+        {
+          "stepOrder": 2,
+          "actionText": "Знайти створене переміщення у журналі «Отримано» та звірити дати.",
+          "expectedText": "Сторонній 403, стан/дата/залишок незмінні; отримувач 200 FINISHED сьогодні, рівно +1; контрольні дані незмінні."
+        }
+      ],
+      "createdAt": "2026-10-29T13:11:08.834049",
+      "updatedAt": "2026-10-29T13:11:56.542785"
+    },
+    {
+      "id": 2357,
+      "testId": "TC-REL-RECEIVED-DATE-008",
+      "title": "Автоматична дата без receivedDate у запиті",
+      "description": "Дата в журналі «Отримано»: Автоматична дата без receivedDate у запиті. Автотест: src/test/java/com/erp/tests/functional/relocation/RelocationReceivedDateTest.java#acceptanceWithoutClientDateUsesToday. Suites: received-date, relocations, regression.",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "FUNCTIONAL",
+      "preconditions": "Є активні внутрішні локації, зовнішній постачальник/отримувач, доступний ресурс і користувач із правом на операцію.",
+      "testData": null,
+      "expectedResult": "200 FINISHED, receivedAt сьогодні, date відправки збережена, рівно +1; контрольні дані незмінні.",
+      "tags": "relocation,received-date,automated",
+      "author": "ai-mcp",
+      "jiraIssueKey": null,
+      "dependencies": null,
+      "automation": true,
+      "apiAutomationIds": [
+        "TC-REL-RECEIVED-DATE-008"
+      ],
+      "uiAutomationIds": [],
+      "parameterized": false,
+      "executionStatus": "FAIL",
+      "executionStatusSource": "AUTO",
+      "executionStatusAt": "2026-10-29T14:59:20",
+      "executionStatusComment": null,
+      "acceptanceCriterionId": 609,
+      "acId": "AC-03",
+      "featureDbId": 127,
+      "featureId": "REQ-EDIT_REL-009",
+      "featureTitle": "Дата отримання у журналі переміщень",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Прийняти давню відправку payload FINISHED + version без receivedDate. Перечитати запис, журнал та залишки.",
+          "expectedText": "200 FINISHED, receivedAt сьогодні, date відправки збережена, рівно +1; контрольні дані незмінні."
+        },
+        {
+          "stepOrder": 2,
+          "actionText": "Знайти створене переміщення у журналі «Отримано» та звірити дати.",
+          "expectedText": "200 FINISHED, receivedAt сьогодні, date відправки збережена, рівно +1; контрольні дані незмінні."
+        }
+      ],
+      "createdAt": "2026-10-29T13:11:11.252416",
+      "updatedAt": "2026-10-29T13:11:58.546696"
+    },
+    {
+      "id": 1487,
+      "testId": "TC-REL-DATE-017",
+      "title": "Прийняття давнього переміщення поточною датою",
+      "description": "Дата в журналі «Отримано»: Прийняття давнього переміщення поточною датою. Автотест: src/test/java/com/erp/tests/functional/relocation/RelocationOneDayLimitTest.java#tsukRecipientCanAlwaysAcceptOldRelocation. Suites: received-date, relocations, regression.",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "FUNCTIONAL",
+      "preconditions": "Є активні внутрішні локації, зовнішній постачальник/отримувач, доступний ресурс і користувач із правом на операцію.",
+      "testData": null,
+      "expectedResult": "Вік переміщення не забороняє прийняття; «Надіслано» зберігає стару дату, а «Отримано» показує сьогоднішню дату прийому.",
+      "tags": "relocation,received-date,automated",
+      "author": "ai-mcp",
+      "jiraIssueKey": null,
+      "dependencies": null,
+      "automation": true,
+      "apiAutomationIds": [
+        "TC-REL-DATE-017"
+      ],
+      "uiAutomationIds": [],
+      "parameterized": false,
+      "executionStatus": "PASS",
+      "executionStatusSource": "AUTO",
+      "executionStatusAt": "2026-10-29T14:58:31",
+      "executionStatusComment": null,
+      "acceptanceCriterionId": 531,
+      "acId": "AC-08",
+      "featureDbId": 26,
+      "featureId": "REQ-EDIT_REL",
+      "featureTitle": "Редагування переміщень (видача, отримання)",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Створити внутрішнє переміщення у TSUK-ієрархії датою 30 днів тому й прийняти його поточною датою.",
+          "expectedText": "Вік переміщення не забороняє прийняття; «Надіслано» зберігає стару дату, а «Отримано» показує сьогоднішню дату прийому."
+        },
+        {
+          "stepOrder": 2,
+          "actionText": "Знайти створене переміщення у журналі «Отримано» та звірити дати.",
+          "expectedText": "Вік переміщення не забороняє прийняття; «Надіслано» зберігає стару дату, а «Отримано» показує сьогоднішню дату прийому."
+        }
+      ],
+      "createdAt": "2026-09-26T13:17:56.398575",
+      "updatedAt": "2026-10-29T13:12:02.979924"
+    }
+  ],
+  "runs": [
+    {
+      "payload": {
+        "remoteRunId": "receipt-current-dev-20261029-REQ-EDIT_REL-009",
+        "runName": "receipt-current-dev-20261029",
+        "buildName": "Current receipt without modal; Java21 Chrome",
+        "environment": "dev",
+        "suite": "received-date",
+        "featureId": 127,
+        "results": [
+          {
+            "testCaseId": "TC-REL-RECEIVED-DATE-006",
+            "status": "FAIL",
+            "durationMs": 3563,
+            "executedAt": "2026-10-29T14:52:00",
+            "errorMessage": "Expecting all elements of:\n  [TimedResult[start=886544022743700, end=886544560313200, status=200, body={\"id\":27453,\"version\":1,\"type\":\"RESOURCE\",\"state\":\"FINISHED\",\"description\":\"receipt-b2ccd678-send-35c6e7bf-245a-490c-bcb8-45484b8589cc\",\"invoiceNumber\":null,\"items\":[{\"resource\":{\"active\":true,\"assetCategory\":\"REGULAR\",\"category\":{\"id\":1,\"name\":\"Ресурс\"},\"id\":6755,\"imagePath\":null,\"name\":\"receipt-b2ccd678-product_1793278316877_T1\",\"nonSeries\":false,\"notes\":null,\"properties\":null,\"resourceFaitaAlias\":null,\"unit\":{\"id\":1,\"name\":\"штуки\",\"shortName\":\"шт\",\"active\":true},\"updatedAt\":null},\"amount\":1.00000,\"batches\":[{\"id\":50814,\"amount\":1.00000,\"batchUuid\":\"9239ef8a-014e-4be1-bd6b-aa041b51b3be\",\"batchNumber\":\"receipt-b2ccd678-seed\",\"isProduced\":false,\"paidAmount\":null,\"accResourceId\":null}]}],\"equipmentItems\":[],\"sender\":{\"id\":6636,\"name\":\"receipt-b2ccd678-sender-loc_1793278314067_T1\",\"kind\":\"LOCATION\",\"features\":[\"RELOCATIONS\",\"EQUIPMENT\"],\"parentId\":6635},\"recipient\":{\"id\":6637,\"name\":\"receipt-b2ccd678-recipient-loc_1793278314570_T1\",\"kind\":\"LOCATION\",\"features\":[\"RELOCATIONS\",\"EQUIPMENT\"],\"parentId\":6635},\"orderId\":null,\"parcelId\":null,\"relocationTaskId\":null,\"relocationTaskOrderId\":null,\"date\":\"2026-10-28\",\"receivedAt\":\"2026-10-29T10:52:03.442742680Z\",\"canGenerateInvoice\":true,\"hasExternalInvoicePhoto\":null,\"isPaidByCash\":null,\"paidAmount\":null,\"sendingPersonName\":null,\"sendingPersonRank\":null,\"receivingPersonName\":null,\"receivingPersonRank\":null,\"sendName\":null,\"receiveName\":null,\"files\":[],\"createdAt\":\"2026-10-29T12:52:00.894258Z\",\"updatedAt\":\"2026-10-29T12:52:03.459814986Z\"}],\n    TimedResult[start=886544022726700, end=886544705118500, status=500, body=Something went wrong]]\nto satisfy given requirements, but these elements did not:\n\nTimedResult[start=886544022726700, end=886544705118500, status=500, body=Something went wrong]\nerror: org.opentest4j.AssertionFailedError: [Something went wrong] \nexpected: 200\n but was: 500\nat com.erp.tests.functional.relocation.RelocationReceivedDateTest.lambda$concurrentDifferentTransfersBothPersist$2(RelocationReceivedDateTest.java:171)\nat com.erp.tests.functional.relocation.RelocationReceivedDateTest.concurrentDifferentTransfersBothPersist(RelocationReceivedDateTest.java:171)\nat java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)\n...(29 remaining lines not displayed - this can be changed with Assertions.setMaxStackTraceElementsDisplayed)"
+          },
+          {
+            "testCaseId": "TC-REL-RECEIVED-DATE-005",
+            "status": "PASS",
+            "durationMs": 6564,
+            "executedAt": "2026-10-29T14:52:03",
+            "errorMessage": null
+          },
+          {
+            "testCaseId": "TC-REL-RECEIVED-DATE-001",
+            "status": "PASS",
+            "durationMs": 1662,
+            "executedAt": "2026-10-29T14:52:10",
+            "errorMessage": null
+          },
+          {
+            "testCaseId": "TC-REL-RECEIVED-DATE-002",
+            "status": "PASS",
+            "durationMs": 1481,
+            "executedAt": "2026-10-29T14:52:12",
+            "errorMessage": null
+          },
+          {
+            "testCaseId": "TC-REL-RECEIVED-DATE-003",
+            "status": "PASS",
+            "durationMs": 4792,
+            "executedAt": "2026-10-29T14:52:13",
+            "errorMessage": null
+          },
+          {
+            "testCaseId": "TC-REL-RECEIVED-DATE-007",
+            "status": "PASS",
+            "durationMs": 32697,
+            "executedAt": "2026-10-29T14:52:18",
+            "errorMessage": null
+          },
+          {
+            "testCaseId": "TC-REL-RECEIVED-DATE-004",
+            "status": "PASS",
+            "durationMs": 5008,
+            "executedAt": "2026-10-29T14:52:51",
+            "errorMessage": null
+          },
+          {
+            "testCaseId": "TC-UI-REL-RECEIVED-DATE-003",
+            "status": "PASS",
+            "durationMs": 6149,
+            "executedAt": "2026-10-29T14:53:35",
+            "errorMessage": null
+          },
+          {
+            "testCaseId": "TC-UI-REL-RECEIVED-DATE-002",
+            "status": "PASS",
+            "durationMs": 6230,
+            "executedAt": "2026-10-29T14:53:49",
+            "errorMessage": null
+          },
+          {
+            "testCaseId": "TC-UI-REL-RECEIVED-DATE-001",
+            "status": "FAIL",
+            "durationMs": 3899,
+            "executedAt": "2026-10-29T14:54:01",
+            "errorMessage": "[Модалка прийому має бути відсутня] \nExpecting value to be false but was true"
+          }
+        ],
+        "projectId": 1
+      },
+      "import": {
+        "runId": 308,
+        "matched": 10,
+        "created": 10,
+        "updated": 0,
+        "skippedManual": 0,
+        "skippedOutOfScope": 0,
+        "unmatched": [],
+        "outOfScope": []
+      },
+      "run": {
+        "id": 308,
+        "name": "AUTO receipt-current-dev-20261029",
+        "status": "COMPLETED",
+        "environment": "dev",
+        "version": null,
+        "assignee": "autotest",
+        "testPlanId": 70,
+        "testPlanName": "AUTO TP REQ-EDIT_REL-009",
+        "startedAt": "2026-10-29T13:11:56.279413",
+        "completedAt": "2026-10-29T13:11:56.638682",
+        "createdAt": "2026-10-29T13:11:56.279535",
+        "items": [
+          {
+            "id": 20022,
+            "testId": "TC-REL-RECEIVED-DATE-001",
+            "title": "Зовнішнє отримання з обраною датою в минулому",
+            "status": "PASS",
+            "actualResult": null,
+            "comment": null,
+            "defectId": null,
+            "automationTestId": "TC-REL-RECEIVED-DATE-001",
+            "executedAt": "2026-10-29T14:52:10"
+          },
+          {
+            "id": 20023,
+            "testId": "TC-REL-RECEIVED-DATE-002",
+            "title": "Видача зовнішньому отримувачу з обраною датою",
+            "status": "PASS",
+            "actualResult": null,
+            "comment": null,
+            "defectId": null,
+            "automationTestId": "TC-REL-RECEIVED-DATE-002",
+            "executedAt": "2026-10-29T14:52:12"
+          },
+          {
+            "id": 20024,
+            "testId": "TC-REL-RECEIVED-DATE-003",
+            "title": "Прийняття внутрішнього переміщення поточною датою",
+            "status": "PASS",
+            "actualResult": null,
+            "comment": null,
+            "defectId": null,
+            "automationTestId": "TC-REL-RECEIVED-DATE-003",
+            "executedAt": "2026-10-29T14:52:13"
+          },
+          {
+            "id": 20025,
+            "testId": "TC-REL-RECEIVED-DATE-004",
+            "title": "Повтор прийняття не дублює залишок",
+            "status": "PASS",
+            "actualResult": null,
+            "comment": null,
+            "defectId": null,
+            "automationTestId": "TC-REL-RECEIVED-DATE-004",
+            "executedAt": "2026-10-29T14:52:51"
+          },
+          {
+            "id": 20026,
+            "testId": "TC-REL-RECEIVED-DATE-005",
+            "title": "Конкурентне прийняття одного переміщення",
+            "status": "PASS",
+            "actualResult": null,
+            "comment": null,
+            "defectId": null,
+            "automationTestId": "TC-REL-RECEIVED-DATE-005",
+            "executedAt": "2026-10-29T14:52:03"
+          },
+          {
+            "id": 20027,
+            "testId": "TC-REL-RECEIVED-DATE-006",
+            "title": "Конкурентне прийняття двох переміщень",
+            "status": "FAIL",
+            "actualResult": "Expecting all elements of:\n  [TimedResult[start=886544022743700, end=886544560313200, status=200, body={\"id\":27453,\"version\":1,\"type\":\"RESOURCE\",\"state\":\"FINISHED\",\"description\":\"receipt-b2ccd678-send-35c6e7bf-245a-490c-bcb8-45484b8589cc\",\"invoiceNumber\":null,\"items\":[{\"resource\":{\"active\":true,\"assetCategory\":\"REGULAR\",\"category\":{\"id\":1,\"name\":\"Ресурс\"},\"id\":6755,\"imagePath\":null,\"name\":\"receipt-b2ccd678-product_1793278316877_T1\",\"nonSeries\":false,\"notes\":null,\"properties\":null,\"resourceFaitaAlias\":null,\"unit\":{\"id\":1,\"name\":\"штуки\",\"shortName\":\"шт\",\"active\":true},\"updatedAt\":null},\"amount\":1.00000,\"batches\":[{\"id\":50814,\"amount\":1.00000,\"batchUuid\":\"9239ef8a-014e-4be1-bd6b-aa041b51b3be\",\"batchNumber\":\"receipt-b2ccd678-seed\",\"isProduced\":false,\"paidAmount\":null,\"accResourceId\":null}]}],\"equipmentItems\":[],\"sender\":{\"id\":6636,\"name\":\"receipt-b2ccd678-sender-loc_1793278314067_T1\",\"kind\":\"LOCATION\",\"features\":[\"RELOCATIONS\",\"EQUIPMENT\"],\"parentId\":6635},\"recipient\":{\"id\":6637,\"name\":\"receipt-b2ccd678-recipient-loc_1793278314570_T1\",\"kind\":\"LOCATION\",\"features\":[\"RELOCATIONS\",\"EQUIPMENT\"],\"parentId\":6635},\"orderId\":null,\"parcelId\":null,\"relocationTaskId\":null,\"relocationTaskOrderId\":null,\"date\":\"2026-10-28\",\"receivedAt\":\"2026-10-29T10:52:03.442742680Z\",\"canGenerateInvoice\":true,\"hasExternalInvoicePhoto\":null,\"isPaidByCash\":null,\"paidAmount\":null,\"sendingPersonName\":null,\"sendingPersonRank\":null,\"receivingPersonName\":null,\"receivingPersonRank\":null,\"sendName\":null,\"receiveName\":null,\"files\":[],\"createdAt\":\"2026-10-29T12:52:00.894258Z\",\"updatedAt\":\"2026-10-29T12:52:03.459814986Z\"}],\n    TimedResult[start=886544022726700, end=886544705118500, status=500, body=Something went wrong]]\nto satisfy given requirements, but these elements did not:\n\nTimedResult[start=886544022726700, end=886544705118500, status=500, body=Something went wrong]\nerror: org.opentest4j.AssertionFailedError: [Something went wrong] \nexpected: 200\n but was: 500\nat com.erp.tests.functional.relocation.RelocationReceivedDateTest.lambda$concurrentDifferentTransfersBothPersist$2(RelocationReceivedDateTest.java:171)\nat com.erp.tests.functional.relocation.RelocationReceivedDateTest.concurrentDifferentTransfersBothPersist(RelocationReceivedDateTest.java:171)\nat java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)\n...(29 remaining lines not displayed - this can be changed with Assertions.setMaxStackTraceElementsDisplayed)",
+            "comment": null,
+            "defectId": null,
+            "automationTestId": "TC-REL-RECEIVED-DATE-006",
+            "executedAt": "2026-10-29T14:52:00"
+          },
+          {
+            "id": 20028,
+            "testId": "TC-REL-RECEIVED-DATE-007",
+            "title": "Лише власник отримувача приймає переміщення",
+            "status": "PASS",
+            "actualResult": null,
+            "comment": null,
+            "defectId": null,
+            "automationTestId": "TC-REL-RECEIVED-DATE-007",
+            "executedAt": "2026-10-29T14:52:18"
+          },
+          {
+            "id": 20029,
+            "testId": "TC-UI-REL-RECEIVED-DATE-001",
+            "title": "Один клік «Прийняти» без модалки та вибору дати",
+            "status": "FAIL",
+            "actualResult": "[Модалка прийому має бути відсутня] \nExpecting value to be false but was true",
+            "comment": null,
+            "defectId": null,
+            "automationTestId": "TC-UI-REL-RECEIVED-DATE-001",
+            "executedAt": "2026-10-29T14:54:01"
+          },
+          {
+            "id": 20030,
+            "testId": "TC-UI-REL-RECEIVED-DATE-002",
+            "title": "Дата з UI-форми «Отримано»",
+            "status": "PASS",
+            "actualResult": null,
+            "comment": null,
+            "defectId": null,
+            "automationTestId": "TC-UI-REL-RECEIVED-DATE-002",
+            "executedAt": "2026-10-29T14:53:49"
+          },
+          {
+            "id": 20031,
+            "testId": "TC-UI-REL-RECEIVED-DATE-003",
+            "title": "Дата з UI-форми видачі назовні",
+            "status": "PASS",
+            "actualResult": null,
+            "comment": null,
+            "defectId": null,
+            "automationTestId": "TC-UI-REL-RECEIVED-DATE-003",
+            "executedAt": "2026-10-29T14:53:35"
+          }
+        ]
+      }
+    },
+    {
+      "payload": {
+        "remoteRunId": "receipt-current-adjacent-20261029-REQ-EDIT_REL-009",
+        "runName": "receipt-current-adjacent-20261029",
+        "buildName": "Current receipt without modal; Java21 Chrome",
+        "environment": "dev",
+        "suite": "received-date",
+        "featureId": 127,
+        "results": [
+          {
+            "testCaseId": "TC-REL-RECEIVED-DATE-008",
+            "status": "FAIL",
+            "durationMs": 1011,
+            "executedAt": "2026-10-29T14:59:20",
+            "errorMessage": "[Something went wrong] \nexpected: 200\n but was: 500"
+          }
+        ],
+        "projectId": 1
+      },
+      "import": {
+        "runId": 309,
+        "matched": 1,
+        "created": 1,
+        "updated": 0,
+        "skippedManual": 0,
+        "skippedOutOfScope": 0,
+        "unmatched": [],
+        "outOfScope": []
+      },
+      "run": {
+        "id": 309,
+        "name": "AUTO receipt-current-adjacent-20261029",
+        "status": "COMPLETED",
+        "environment": "dev",
+        "version": null,
+        "assignee": "autotest",
+        "testPlanId": 70,
+        "testPlanName": "AUTO TP REQ-EDIT_REL-009",
+        "startedAt": "2026-10-29T13:11:58.482001",
+        "completedAt": "2026-10-29T13:11:58.540496",
+        "createdAt": "2026-10-29T13:11:58.482128",
+        "items": [
+          {
+            "id": 20032,
+            "testId": "TC-REL-RECEIVED-DATE-008",
+            "title": "Автоматична дата без receivedDate у запиті",
+            "status": "FAIL",
+            "actualResult": "[Something went wrong] \nexpected: 200\n but was: 500",
+            "comment": null,
+            "defectId": null,
+            "automationTestId": "TC-REL-RECEIVED-DATE-008",
+            "executedAt": "2026-10-29T14:59:20"
+          }
+        ]
+      }
+    },
+    {
+      "payload": {
+        "remoteRunId": "receipt-current-adjacent-20261029-REQ-EDIT_REL",
+        "runName": "receipt-current-adjacent-20261029",
+        "buildName": "Current receipt without modal; Java21 Chrome",
+        "environment": "dev",
+        "suite": "received-date",
+        "featureId": 26,
+        "results": [
+          {
+            "testCaseId": "TC-REL-DATE-017",
+            "status": "PASS",
+            "durationMs": 1144,
+            "executedAt": "2026-10-29T14:58:31",
+            "errorMessage": null
+          }
+        ],
+        "projectId": 1
+      },
+      "import": {
+        "runId": 310,
+        "matched": 1,
+        "created": 1,
+        "updated": 0,
+        "skippedManual": 0,
+        "skippedOutOfScope": 0,
+        "unmatched": [],
+        "outOfScope": []
+      },
+      "run": {
+        "id": 310,
+        "name": "AUTO receipt-current-adjacent-20261029",
+        "status": "COMPLETED",
+        "environment": "dev",
+        "version": null,
+        "assignee": "autotest",
+        "testPlanId": 71,
+        "testPlanName": "AUTO TP REQ-EDIT_REL",
+        "startedAt": "2026-10-29T13:12:02.856351",
+        "completedAt": "2026-10-29T13:12:02.964121",
+        "createdAt": "2026-10-29T13:12:02.856424",
+        "items": [
+          {
+            "id": 20033,
+            "testId": "TC-REL-DATE-017",
+            "title": "Прийняття давнього переміщення поточною датою",
+            "status": "PASS",
+            "actualResult": null,
+            "comment": null,
+            "defectId": null,
+            "automationTestId": "TC-REL-DATE-017",
+            "executedAt": "2026-10-29T14:58:31"
+          }
+        ]
+      }
+    }
+  ],
+  "verification": {
+    "documentation": true,
+    "criteria": 3,
+    "cases": 12,
+    "caseExecutionStatuses": 12,
+    "matchedResults": 12,
+    "unmatched": 0,
+    "outOfScope": 0,
+    "environment": "dev",
+    "counts": {
+      "PASS": 9,
+      "FAIL": 3,
+      "SKIPPED": 0
+    }
+  }
+}
+

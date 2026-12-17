@@ -1,0 +1,738 @@
+{
+  "source": "target\\surefire-reports\\testng-results.xml",
+  "environment": "dev",
+  "invocations": {
+    "PASS": 9,
+    "FAIL": 9
+  },
+  "cases": {
+    "FAIL": 6,
+    "PASS": 4
+  },
+  "configurationFailures": [],
+  "tests": [
+    {
+      "method": "actionMenuDismissesAndStaysInsideViewport",
+      "status": "PASS",
+      "durationMs": 6028,
+      "startedAt": "2026-10-27T18:38:16 EET",
+      "parameters": [],
+      "error": "",
+      "stack": "",
+      "testCaseId": "TC-REL-RESP-UI-008"
+    },
+    {
+      "method": "actionsRetainBusinessBehaviour",
+      "status": "PASS",
+      "durationMs": 19876,
+      "startedAt": "2026-10-27T18:38:23 EET",
+      "parameters": [
+        "\n                1920\n              "
+      ],
+      "error": "",
+      "stack": "",
+      "testCaseId": "TC-REL-RESP-UI-009"
+    },
+    {
+      "method": "actionsRetainBusinessBehaviour",
+      "status": "PASS",
+      "durationMs": 22319,
+      "startedAt": "2026-10-27T18:38:43 EET",
+      "parameters": [
+        "\n                1536\n              "
+      ],
+      "error": "",
+      "stack": "",
+      "testCaseId": "TC-REL-RESP-UI-009"
+    },
+    {
+      "method": "actionsRetainBusinessBehaviour",
+      "status": "PASS",
+      "durationMs": 21220,
+      "startedAt": "2026-10-27T18:39:06 EET",
+      "parameters": [
+        "\n                768\n              "
+      ],
+      "error": "",
+      "stack": "",
+      "testCaseId": "TC-REL-RESP-UI-009"
+    },
+    {
+      "method": "combinedRoute",
+      "status": "PASS",
+      "durationMs": 14096,
+      "startedAt": "2026-10-27T18:39:28 EET",
+      "parameters": [
+        "\n                1280\n              "
+      ],
+      "error": "",
+      "stack": "",
+      "testCaseId": "TC-REL-RESP-UI-003"
+    },
+    {
+      "method": "combinedRoute",
+      "status": "FAIL",
+      "durationMs": 10484,
+      "startedAt": "2026-10-27T18:39:43 EET",
+      "parameters": [
+        "\n                1535\n              "
+      ],
+      "error": "Multiple Failures (21 failures)\n-- failure 1 --\n[Стовпець Маршрут на 1535] \nExpecting value to be true but was false\nat RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:126)\n-- failure 2 --\nExpecting value to be false but was true\nat RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:128)\n-- failure 3 --\nExpecting value to be false but was true\nat RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:128)\n-- failure 4 --\n[Дата перенесена під номер] \nExpecting value to be false but was true\nat RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:129)\n-- failure 5 --\n[Дата разом із номером накладної] \nExpecting actual:\n  \"55863\"\nto contain pattern:\n  \"\\d{2}\\.\\d{2}\\.\\d{4}\"\nat RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:133)\n-- failure 6 --\n[Ресурс 2; ліміт 2] \nexpected: false\n but was: true\nat RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:147)\n-- failure 7 --\n[Лічильник решти] \nExpecting actual:\n  \"rel-resp-c604044b-resource-0-_1793119088890_T3:\n1 шт\nrel-resp-c604044b-resource-1-_1793119089781_T3:\n1 шт\nrel-resp-c604044b-resource-2-_1793119090451_T3:\n1 шт\nЩе 2 позиції...\"\nto contain:\n  \"ще 3\"\n (ignoring case)\nat RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:148)\n-- failure 8 --\n[Стовпець Маршрут на 1535] \nExpecting value to be true but was false\nat RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:126)\n-- failure 9 --\nExpecting value to be false but was true\nat RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:128)\n-- failure 10 --\nExpecting value to be false but was true\nat RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:128)\n-- failure 11 --\n[Дата перенесена під номер] \nExpecting value to be false but was true\nat RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:129)\n-- failure 12 --\n[Дата разом із номером накладної] \nExpecting actual:\n  \"55863\"\nto contain pattern:\n  \"\\d{2}\\.\\d{2}\\.\\d{4}\"\nat RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:133)\n-- failure 13 --\n[Ресурс 2; ліміт 2] \nexpected: false\n but was: true\nat RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:147)\n-- failure 14 --\n[Лічильник решти] \nExpecting actual:\n  \"rel-resp-c604044b-resource-0-_1793119088890_T3:\n1 шт\nrel-resp-c604044b-resource-1-_1793119089781_T3:\n1 шт\nrel-resp-c604044b-resource-2-_1793119090451_T3:\n1 шт\nЩе 2 позиції...\"\nto contain:\n  \"ще 3\"\n (ignoring case)\nat RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:148)\n-- failure 15 --\n[Стовпець Маршрут на 1535] \nExpecting value to be true but was false\nat RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:126)\n-- failure 16 --\nExpecting value to be false but was true\nat RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:128)\n-- failure 17 --\nExpecting value to be false but was true\nat RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:128)\n-- failure 18 --\n[Дата перенесена під номер] \nExpecting value to be false but was true\nat RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:129)\n-- failure 19 --\n[Дата разом із номером накладної] \nExpecting actual:\n  \"55861\"\nto contain pattern:\n  \"\\d{2}\\.\\d{2}\\.\\d{4}\"\nat RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:133)\n-- failure 20 --\n[Ресурс 2; ліміт 2] \nexpected: false\n but was: true\nat RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:147)\n-- failure 21 --\n[Лічильник решти] \nExpecting actual:\n  \"rel-resp-c604044b-resource-0-_1793119088890_T3:\n1 шт\nrel-resp-c604044b-resource-1-_1793119089781_T3:\n1 шт\nrel-resp-c604044b-resource-2-_1793119090451_T3:\n1 шт\nЩе 2 позиції...\"\nto contain:\n  \"ще 3\"\n (ignoring case)\nat RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:148)",
+      "stack": "org.assertj.core.error.AssertJMultipleFailuresError: \nMultiple Failures (21 failures)\n-- failure 1 --\n[Стовпець Маршрут на 1535] \nExpecting value to be true but was false\nat RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:126)\n-- failure 2 --\nExpecting value to be false but was true\nat RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:128)\n-- failure 3 --\nExpecting value to be false but was true\nat RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:128)\n-- failure 4 --\n[Дата перенесена під номер] \nExpecting value to be false but was true\nat RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:129)\n-- failure 5 --\n[Дата разом із номером накладної] \nExpecting actual:\n  \"55863\"\nto contain pattern:\n  \"\\d{2}\\.\\d{2}\\.\\d{4}\"\nat RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:133)\n-- failure 6 --\n[Ресурс 2; ліміт 2] \nexpected: false\n but was: true\nat RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:147)\n-- failure 7 --\n[Лічильник решти] \nExpecting actual:\n  \"rel-resp-c604044b-resource-0-_1793119088890_T3:\n1 шт\nrel-resp-c604044b-resource-1-_1793119089781_T3:\n1 шт\nrel-resp-c604044b-resource-2-_1793119090451_T3:\n1 шт\nЩе 2 позиції...\"\nto contain:\n  \"ще 3\"\n (ignoring case)\nat RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:148)\n-- failure 8 --\n[Стовпець Маршрут на 1535] \nExpecting value to be true but was false\nat RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:126)\n-- failure 9 --\nExpecting value to be false but was true\nat RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:128)\n-- failure 10 --\nExpecting value to be false but was true\nat RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:128)\n-- failure 11 --\n[Дата перенесена під номер] \nExpecting value to be false but was true\nat RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:129)\n-- failure 12 --\n[Дата разом із номером накладної] \nExpecting actual:\n  \"55863\"\nto contain pattern:\n  \"\\d{2}\\.\\d{2}\\.\\d{4}\"\nat RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:133)\n-- failure 13 --\n[Ресурс 2; ліміт 2] \nexpected: false\n but was: true\nat RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:147)\n-- failure 14 --\n[Лічильник решти] \nExpecting actual:\n  \"rel-resp-c604044b-resource-0-_1793119088890_T3:\n1 шт\nrel-resp-c604044b-resource-1-_1793119089781_T3:\n1 шт\nrel-resp-c604044b-resource-2-_1793119090451_T3:\n1 шт\nЩе 2 позиції...\"\nto contain:\n  \"ще 3\"\n (ignoring case)\nat RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:148)\n-- failure 15 --\n[Стовпець Маршрут на 1535] \nExpecting value to be true but was false\nat RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:126)\n-- failure 16 --\nExpecting value to be false but was true\nat RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:128)\n-- failure 17 --\nExpecting value to be false but was true\nat RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:128)\n-- failure 18 --\n[Дата перенесена під номер] \nExpecting value to be false but was true\nat RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:129)\n-- failure 19 --\n[Дата разом із номером накладної] \nExpecting actual:\n  \"55861\"\nto contain pattern:\n  \"\\d{2}\\.\\d{2}\\.\\d{4}\"\nat RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:133)\n-- failure 20 --\n[Ресурс 2; ліміт 2] \nexpected: false\n but was: true\nat RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:147)\n-- failure 21 --\n[Лічильник решти] \nExpecting actual:\n  \"rel-resp-c604044b-resource-0-_1793119088890_T3:\n1 шт\nrel-resp-c604044b-resource-1-_1793119089781_T3:\n1 шт\nrel-resp-c604044b-resource-2-_1793119090451_T3:\n1 шт\nЩе 2 позиції...\"\nto contain:\n  \"ще 3\"\n (ignoring case)\nat RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:148)\nat com.erp.tests.ui.RelocationResponsiveUiTest.modes(RelocationResponsiveUiTest.java:65)\nat com.erp.tests.ui.RelocationResponsiveUiTest.combinedRoute(RelocationResponsiveUiTest.java:52)\nat java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)\nat java.base/java.lang.reflect.Method.invoke(Method.java:565)\nat org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)\nat org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:686)\nat org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)\nat org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)\nat org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:992)\nat org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)\nat org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)\nat org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)\nat java.base/java.util.ArrayList.forEach(ArrayList.java:1604)\nat org.testng.TestRunner.privateRun(TestRunner.java:739)\nat org.testng.TestRunner.run(TestRunner.java:614)\nat org.testng.SuiteRunner.runTest(SuiteRunner.java:421)\nat org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)\nat org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)\nat org.testng.SuiteRunner.run(SuiteRunner.java:312)\nat org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)\nat org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)\nat org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)\nat org.testng.TestNG.runSuitesLocally(TestNG.java:1208)\nat org.testng.TestNG.runSuites(TestNG.java:1112)\nat org.testng.TestNG.run(TestNG.java:1079)\nat org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:308)\nat org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:71)\nat org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:113)\nat org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)\nat org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)\nat org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)\nat org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)",
+      "testCaseId": "TC-REL-RESP-UI-003"
+    },
+    {
+      "method": "compactActions",
+      "status": "PASS",
+      "durationMs": 10251,
+      "startedAt": "2026-10-27T18:39:54 EET",
+      "parameters": [
+        "\n                1536\n              "
+      ],
+      "error": "",
+      "stack": "",
+      "testCaseId": "TC-REL-RESP-UI-002"
+    },
+    {
+      "method": "compactActions",
+      "status": "FAIL",
+      "durationMs": 10587,
+      "startedAt": "2026-10-27T18:40:05 EET",
+      "parameters": [
+        "\n                1919\n              "
+      ],
+      "error": "Multiple Failures (6 failures)\n-- failure 1 --\n[Максимум рядків примітки] \nExpecting actual:\n  3.0\nto be less than or equal to:\n  2.1 \nat RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:156)\n-- failure 2 --\n[Максимум рядків примітки] \nExpecting actual:\n  3.0\nto be less than or equal to:\n  2.1 \nat RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:156)\n-- failure 3 --\n[Максимум рядків примітки] \nExpecting actual:\n  3.0\nto be less than or equal to:\n  2.1 \nat RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:156)\n-- failure 4 --\n[Розміщення Інцидент] \nexpected: false\n but was: true\nat RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:171)\n-- failure 5 --\n[Розміщення Скасувати] \nexpected: false\n but was: true\nat RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:171)\n-- failure 6 --\n[Меню ⋯] \nExpecting value to be true but was false\nat RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:172)",
+      "stack": "org.assertj.core.error.AssertJMultipleFailuresError: \nMultiple Failures (6 failures)\n-- failure 1 --\n[Максимум рядків примітки] \nExpecting actual:\n  3.0\nto be less than or equal to:\n  2.1 \nat RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:156)\n-- failure 2 --\n[Максимум рядків примітки] \nExpecting actual:\n  3.0\nto be less than or equal to:\n  2.1 \nat RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:156)\n-- failure 3 --\n[Максимум рядків примітки] \nExpecting actual:\n  3.0\nto be less than or equal to:\n  2.1 \nat RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:156)\n-- failure 4 --\n[Розміщення Інцидент] \nexpected: false\n but was: true\nat RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:171)\n-- failure 5 --\n[Розміщення Скасувати] \nexpected: false\n but was: true\nat RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:171)\n-- failure 6 --\n[Меню ⋯] \nExpecting value to be true but was false\nat RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:172)\nat com.erp.tests.ui.RelocationResponsiveUiTest.modes(RelocationResponsiveUiTest.java:65)\nat com.erp.tests.ui.RelocationResponsiveUiTest.compactActions(RelocationResponsiveUiTest.java:50)\nat java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)\nat java.base/java.lang.reflect.Method.invoke(Method.java:565)\nat org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)\nat org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:686)\nat org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)\nat org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)\nat org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:992)\nat org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)\nat org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)\nat org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)\nat java.base/java.util.ArrayList.forEach(ArrayList.java:1604)\nat org.testng.TestRunner.privateRun(TestRunner.java:739)\nat org.testng.TestRunner.run(TestRunner.java:614)\nat org.testng.SuiteRunner.runTest(SuiteRunner.java:421)\nat org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)\nat org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)\nat org.testng.SuiteRunner.run(SuiteRunner.java:312)\nat org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)\nat org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)\nat org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)\nat org.testng.TestNG.runSuitesLocally(TestNG.java:1208)\nat org.testng.TestNG.runSuites(TestNG.java:1112)\nat org.testng.TestNG.run(TestNG.java:1079)\nat org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:308)\nat org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:71)\nat org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:113)\nat org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)\nat org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)\nat org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)\nat org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)",
+      "testCaseId": "TC-REL-RESP-UI-002"
+    },
+    {
+      "method": "everyInformationColumnCanBeHiddenAndChoiceSurvivesReload",
+      "status": "FAIL",
+      "durationMs": 11194,
+      "startedAt": "2026-10-27T18:40:17 EET",
+      "parameters": [],
+      "error": "Multiple Failures (2 failures)\n-- failure 1 --\n[Меню Стовпці] \nExpecting value to be true but was false\nat RelocationResponsiveUiTest.everyInformationColumnCanBeHiddenAndChoiceSurvivesReload(RelocationResponsiveUiTest.java:95)\n-- failure 2 --\n[Приховане поле Примітки доступне у деталях] \nexpected: 1\n but was: 0\nat RelocationResponsiveUiTest.everyInformationColumnCanBeHiddenAndChoiceSurvivesReload(RelocationResponsiveUiTest.java:108)",
+      "stack": "org.assertj.core.error.AssertJMultipleFailuresError: \nMultiple Failures (2 failures)\n-- failure 1 --\n[Меню Стовпці] \nExpecting value to be true but was false\nat RelocationResponsiveUiTest.everyInformationColumnCanBeHiddenAndChoiceSurvivesReload(RelocationResponsiveUiTest.java:95)\n-- failure 2 --\n[Приховане поле Примітки доступне у деталях] \nexpected: 1\n but was: 0\nat RelocationResponsiveUiTest.everyInformationColumnCanBeHiddenAndChoiceSurvivesReload(RelocationResponsiveUiTest.java:108)\nat com.erp.tests.ui.RelocationResponsiveUiTest.everyInformationColumnCanBeHiddenAndChoiceSurvivesReload(RelocationResponsiveUiTest.java:118)\nat java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)\nat java.base/java.lang.reflect.Method.invoke(Method.java:565)\nat org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)\nat org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:686)\nat org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)\nat org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)\nat org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:992)\nat org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)\nat org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)\nat org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)\nat java.base/java.util.ArrayList.forEach(ArrayList.java:1604)\nat org.testng.TestRunner.privateRun(TestRunner.java:739)\nat org.testng.TestRunner.run(TestRunner.java:614)\nat org.testng.SuiteRunner.runTest(SuiteRunner.java:421)\nat org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)\nat org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)\nat org.testng.SuiteRunner.run(SuiteRunner.java:312)\nat org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)\nat org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)\nat org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)\nat org.testng.TestNG.runSuitesLocally(TestNG.java:1208)\nat org.testng.TestNG.runSuites(TestNG.java:1112)\nat org.testng.TestNG.run(TestNG.java:1079)\nat org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:308)\nat org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:71)\nat org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:113)\nat org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)\nat org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)\nat org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)\nat org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)",
+      "testCaseId": "TC-REL-RESP-UI-007"
+    },
+    {
+      "method": "expandedRowPreservesHiddenContentsAndNoteIndicator",
+      "status": "PASS",
+      "durationMs": 4629,
+      "startedAt": "2026-10-27T18:40:28 EET",
+      "parameters": [],
+      "error": "",
+      "stack": "",
+      "testCaseId": "TC-REL-RESP-UI-006"
+    },
+    {
+      "method": "expanderAppearsOnlyForHiddenContent",
+      "status": "PASS",
+      "durationMs": 6258,
+      "startedAt": "2026-10-27T18:40:34 EET",
+      "parameters": [],
+      "error": "",
+      "stack": "",
+      "testCaseId": "TC-REL-RESP-UI-010"
+    },
+    {
+      "method": "fullTable",
+      "status": "FAIL",
+      "durationMs": 11352,
+      "startedAt": "2026-10-27T18:40:41 EET",
+      "parameters": [
+        "\n                1920\n              "
+      ],
+      "error": "Multiple Failures (3 failures)\n-- failure 1 --\n[Повний текст після реального кліку] \nExpecting actual:\n  3.0\nto be greater than:\n  3.0\nat RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:163)\n-- failure 2 --\n[Повний текст після реального кліку] \nExpecting actual:\n  3.0\nto be greater than:\n  3.0\nat RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:163)\n-- failure 3 --\n[Повний текст після реального кліку] \nExpecting actual:\n  3.0\nto be greater than:\n  3.0\nat RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:163)",
+      "stack": "org.assertj.core.error.AssertJMultipleFailuresError: \nMultiple Failures (3 failures)\n-- failure 1 --\n[Повний текст після реального кліку] \nExpecting actual:\n  3.0\nto be greater than:\n  3.0\nat RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:163)\n-- failure 2 --\n[Повний текст після реального кліку] \nExpecting actual:\n  3.0\nto be greater than:\n  3.0\nat RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:163)\n-- failure 3 --\n[Повний текст після реального кліку] \nExpecting actual:\n  3.0\nto be greater than:\n  3.0\nat RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:163)\nat com.erp.tests.ui.RelocationResponsiveUiTest.modes(RelocationResponsiveUiTest.java:65)\nat com.erp.tests.ui.RelocationResponsiveUiTest.fullTable(RelocationResponsiveUiTest.java:48)\nat java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)\nat java.base/java.lang.reflect.Method.invoke(Method.java:565)\nat org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)\nat org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:686)\nat org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)\nat org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)\nat org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:992)\nat org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)\nat org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)\nat org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)\nat java.base/java.util.ArrayList.forEach(ArrayList.java:1604)\nat org.testng.TestRunner.privateRun(TestRunner.java:739)\nat org.testng.TestRunner.run(TestRunner.java:614)\nat org.testng.SuiteRunner.runTest(SuiteRunner.java:421)\nat org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)\nat org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)\nat org.testng.SuiteRunner.run(SuiteRunner.java:312)\nat org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)\nat org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)\nat org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)\nat org.testng.TestNG.runSuitesLocally(TestNG.java:1208)\nat org.testng.TestNG.runSuites(TestNG.java:1112)\nat org.testng.TestNG.run(TestNG.java:1079)\nat org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:308)\nat org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:71)\nat org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:113)\nat org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)\nat org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)\nat org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)\nat org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)",
+      "testCaseId": "TC-REL-RESP-UI-001"
+    },
+    {
+      "method": "fullTable",
+      "status": "FAIL",
+      "durationMs": 10887,
+      "startedAt": "2026-10-27T18:40:53 EET",
+      "parameters": [
+        "\n                2048\n              "
+      ],
+      "error": "Multiple Failures (3 failures)\n-- failure 1 --\n[Повний текст після реального кліку] \nExpecting actual:\n  3.0\nto be greater than:\n  3.0\nat RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:163)\n-- failure 2 --\n[Повний текст після реального кліку] \nExpecting actual:\n  3.0\nto be greater than:\n  3.0\nat RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:163)\n-- failure 3 --\n[Повний текст після реального кліку] \nExpecting actual:\n  3.0\nto be greater than:\n  3.0\nat RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:163)",
+      "stack": "org.assertj.core.error.AssertJMultipleFailuresError: \nMultiple Failures (3 failures)\n-- failure 1 --\n[Повний текст після реального кліку] \nExpecting actual:\n  3.0\nto be greater than:\n  3.0\nat RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:163)\n-- failure 2 --\n[Повний текст після реального кліку] \nExpecting actual:\n  3.0\nto be greater than:\n  3.0\nat RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:163)\n-- failure 3 --\n[Повний текст після реального кліку] \nExpecting actual:\n  3.0\nto be greater than:\n  3.0\nat RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:163)\nat com.erp.tests.ui.RelocationResponsiveUiTest.modes(RelocationResponsiveUiTest.java:65)\nat com.erp.tests.ui.RelocationResponsiveUiTest.fullTable(RelocationResponsiveUiTest.java:48)\nat java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)\nat java.base/java.lang.reflect.Method.invoke(Method.java:565)\nat org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)\nat org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:686)\nat org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)\nat org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)\nat org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:992)\nat org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)\nat org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)\nat org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)\nat java.base/java.util.ArrayList.forEach(ArrayList.java:1604)\nat org.testng.TestRunner.privateRun(TestRunner.java:739)\nat org.testng.TestRunner.run(TestRunner.java:614)\nat org.testng.SuiteRunner.runTest(SuiteRunner.java:421)\nat org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)\nat org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)\nat org.testng.SuiteRunner.run(SuiteRunner.java:312)\nat org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)\nat org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)\nat org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)\nat org.testng.TestNG.runSuitesLocally(TestNG.java:1208)\nat org.testng.TestNG.runSuites(TestNG.java:1112)\nat org.testng.TestNG.run(TestNG.java:1079)\nat org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:308)\nat org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:71)\nat org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:113)\nat org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)\nat org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)\nat org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)\nat org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)",
+      "testCaseId": "TC-REL-RESP-UI-001"
+    },
+    {
+      "method": "mobileCards",
+      "status": "FAIL",
+      "durationMs": 11415,
+      "startedAt": "2026-10-27T18:41:05 EET",
+      "parameters": [
+        "\n                375\n              "
+      ],
+      "error": "Multiple Failures (3 failures)\n-- failure 1 --\n[Велика дія Інцидент] \nExpecting actual:\n  32.0\nto be greater than or equal to:\n  40.0\nat RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:120)\n-- failure 2 --\n[Велика дія Прийняти] \nExpecting actual:\n  32.0\nto be greater than or equal to:\n  40.0\nat RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:120)\n-- failure 3 --\n[Велика дія Скасувати] \nExpecting actual:\n  32.0\nto be greater than or equal to:\n  40.0\nat RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:120)",
+      "stack": "org.assertj.core.error.AssertJMultipleFailuresError: \nMultiple Failures (3 failures)\n-- failure 1 --\n[Велика дія Інцидент] \nExpecting actual:\n  32.0\nto be greater than or equal to:\n  40.0\nat RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:120)\n-- failure 2 --\n[Велика дія Прийняти] \nExpecting actual:\n  32.0\nto be greater than or equal to:\n  40.0\nat RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:120)\n-- failure 3 --\n[Велика дія Скасувати] \nExpecting actual:\n  32.0\nto be greater than or equal to:\n  40.0\nat RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:120)\nat com.erp.tests.ui.RelocationResponsiveUiTest.modes(RelocationResponsiveUiTest.java:65)\nat com.erp.tests.ui.RelocationResponsiveUiTest.mobileCards(RelocationResponsiveUiTest.java:56)\nat java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)\nat java.base/java.lang.reflect.Method.invoke(Method.java:565)\nat org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)\nat org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:686)\nat org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)\nat org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)\nat org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:992)\nat org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)\nat org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)\nat org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)\nat java.base/java.util.ArrayList.forEach(ArrayList.java:1604)\nat org.testng.TestRunner.privateRun(TestRunner.java:739)\nat org.testng.TestRunner.run(TestRunner.java:614)\nat org.testng.SuiteRunner.runTest(SuiteRunner.java:421)\nat org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)\nat org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)\nat org.testng.SuiteRunner.run(SuiteRunner.java:312)\nat org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)\nat org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)\nat org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)\nat org.testng.TestNG.runSuitesLocally(TestNG.java:1208)\nat org.testng.TestNG.runSuites(TestNG.java:1112)\nat org.testng.TestNG.run(TestNG.java:1079)\nat org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:308)\nat org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:71)\nat org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:113)\nat org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)\nat org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)\nat org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)\nat org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)",
+      "testCaseId": "TC-REL-RESP-UI-005"
+    },
+    {
+      "method": "mobileCards",
+      "status": "FAIL",
+      "durationMs": 12778,
+      "startedAt": "2026-10-27T18:41:17 EET",
+      "parameters": [
+        "\n                768\n              "
+      ],
+      "error": "Multiple Failures (3 failures)\n-- failure 1 --\n[Велика дія Інцидент] \nExpecting actual:\n  32.0\nto be greater than or equal to:\n  40.0\nat RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:120)\n-- failure 2 --\n[Велика дія Прийняти] \nExpecting actual:\n  32.0\nto be greater than or equal to:\n  40.0\nat RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:120)\n-- failure 3 --\n[Велика дія Скасувати] \nExpecting actual:\n  32.0\nto be greater than or equal to:\n  40.0\nat RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:120)",
+      "stack": "org.assertj.core.error.AssertJMultipleFailuresError: \nMultiple Failures (3 failures)\n-- failure 1 --\n[Велика дія Інцидент] \nExpecting actual:\n  32.0\nto be greater than or equal to:\n  40.0\nat RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:120)\n-- failure 2 --\n[Велика дія Прийняти] \nExpecting actual:\n  32.0\nto be greater than or equal to:\n  40.0\nat RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:120)\n-- failure 3 --\n[Велика дія Скасувати] \nExpecting actual:\n  32.0\nto be greater than or equal to:\n  40.0\nat RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:120)\nat com.erp.tests.ui.RelocationResponsiveUiTest.modes(RelocationResponsiveUiTest.java:65)\nat com.erp.tests.ui.RelocationResponsiveUiTest.mobileCards(RelocationResponsiveUiTest.java:56)\nat java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)\nat java.base/java.lang.reflect.Method.invoke(Method.java:565)\nat org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)\nat org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:686)\nat org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)\nat org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)\nat org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:992)\nat org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)\nat org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)\nat org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)\nat java.base/java.util.ArrayList.forEach(ArrayList.java:1604)\nat org.testng.TestRunner.privateRun(TestRunner.java:739)\nat org.testng.TestRunner.run(TestRunner.java:614)\nat org.testng.SuiteRunner.runTest(SuiteRunner.java:421)\nat org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)\nat org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)\nat org.testng.SuiteRunner.run(SuiteRunner.java:312)\nat org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)\nat org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)\nat org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)\nat org.testng.TestNG.runSuitesLocally(TestNG.java:1208)\nat org.testng.TestNG.runSuites(TestNG.java:1112)\nat org.testng.TestNG.run(TestNG.java:1079)\nat org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:308)\nat org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:71)\nat org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:113)\nat org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)\nat org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)\nat org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)\nat org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)",
+      "testCaseId": "TC-REL-RESP-UI-005"
+    },
+    {
+      "method": "mobileCards",
+      "status": "FAIL",
+      "durationMs": 13190,
+      "startedAt": "2026-10-27T18:41:30 EET",
+      "parameters": [
+        "\n                1023\n              "
+      ],
+      "error": "Multiple Failures (3 failures)\n-- failure 1 --\n[Велика дія Інцидент] \nExpecting actual:\n  32.0\nto be greater than or equal to:\n  40.0\nat RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:120)\n-- failure 2 --\n[Велика дія Прийняти] \nExpecting actual:\n  32.0\nto be greater than or equal to:\n  40.0\nat RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:120)\n-- failure 3 --\n[Велика дія Скасувати] \nExpecting actual:\n  32.0\nto be greater than or equal to:\n  40.0\nat RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:120)",
+      "stack": "org.assertj.core.error.AssertJMultipleFailuresError: \nMultiple Failures (3 failures)\n-- failure 1 --\n[Велика дія Інцидент] \nExpecting actual:\n  32.0\nto be greater than or equal to:\n  40.0\nat RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:120)\n-- failure 2 --\n[Велика дія Прийняти] \nExpecting actual:\n  32.0\nto be greater than or equal to:\n  40.0\nat RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:120)\n-- failure 3 --\n[Велика дія Скасувати] \nExpecting actual:\n  32.0\nto be greater than or equal to:\n  40.0\nat RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:120)\nat com.erp.tests.ui.RelocationResponsiveUiTest.modes(RelocationResponsiveUiTest.java:65)\nat com.erp.tests.ui.RelocationResponsiveUiTest.mobileCards(RelocationResponsiveUiTest.java:56)\nat java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)\nat java.base/java.lang.reflect.Method.invoke(Method.java:565)\nat org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)\nat org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:686)\nat org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)\nat org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)\nat org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:992)\nat org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)\nat org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)\nat org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)\nat java.base/java.util.ArrayList.forEach(ArrayList.java:1604)\nat org.testng.TestRunner.privateRun(TestRunner.java:739)\nat org.testng.TestRunner.run(TestRunner.java:614)\nat org.testng.SuiteRunner.runTest(SuiteRunner.java:421)\nat org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)\nat org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)\nat org.testng.SuiteRunner.run(SuiteRunner.java:312)\nat org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)\nat org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)\nat org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)\nat org.testng.TestNG.runSuitesLocally(TestNG.java:1208)\nat org.testng.TestNG.runSuites(TestNG.java:1112)\nat org.testng.TestNG.run(TestNG.java:1079)\nat org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:308)\nat org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:71)\nat org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:113)\nat org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)\nat org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)\nat org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)\nat org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)",
+      "testCaseId": "TC-REL-RESP-UI-005"
+    },
+    {
+      "method": "routeWithoutNotes",
+      "status": "PASS",
+      "durationMs": 11389,
+      "startedAt": "2026-10-27T18:41:44 EET",
+      "parameters": [
+        "\n                1024\n              "
+      ],
+      "error": "",
+      "stack": "",
+      "testCaseId": "TC-REL-RESP-UI-004"
+    },
+    {
+      "method": "routeWithoutNotes",
+      "status": "FAIL",
+      "durationMs": 10550,
+      "startedAt": "2026-10-27T18:41:56 EET",
+      "parameters": [
+        "\n                1279\n              "
+      ],
+      "error": "Multiple Failures (3 failures)\n-- failure 1 --\n[Прихована колонка примітки] \nExpecting value to be false but was true\nat RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:150)\n-- failure 2 --\n[Прихована колонка примітки] \nExpecting value to be false but was true\nat RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:150)\n-- failure 3 --\n[Прихована колонка примітки] \nExpecting value to be false but was true\nat RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:150)",
+      "stack": "org.assertj.core.error.AssertJMultipleFailuresError: \nMultiple Failures (3 failures)\n-- failure 1 --\n[Прихована колонка примітки] \nExpecting value to be false but was true\nat RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:150)\n-- failure 2 --\n[Прихована колонка примітки] \nExpecting value to be false but was true\nat RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:150)\n-- failure 3 --\n[Прихована колонка примітки] \nExpecting value to be false but was true\nat RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:150)\nat com.erp.tests.ui.RelocationResponsiveUiTest.modes(RelocationResponsiveUiTest.java:65)\nat com.erp.tests.ui.RelocationResponsiveUiTest.routeWithoutNotes(RelocationResponsiveUiTest.java:54)\nat java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)\nat java.base/java.lang.reflect.Method.invoke(Method.java:565)\nat org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)\nat org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:686)\nat org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)\nat org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)\nat org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:992)\nat org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)\nat org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)\nat org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)\nat java.base/java.util.ArrayList.forEach(ArrayList.java:1604)\nat org.testng.TestRunner.privateRun(TestRunner.java:739)\nat org.testng.TestRunner.run(TestRunner.java:614)\nat org.testng.SuiteRunner.runTest(SuiteRunner.java:421)\nat org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)\nat org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)\nat org.testng.SuiteRunner.run(SuiteRunner.java:312)\nat org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)\nat org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)\nat org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)\nat org.testng.TestNG.runSuitesLocally(TestNG.java:1208)\nat org.testng.TestNG.runSuites(TestNG.java:1112)\nat org.testng.TestNG.run(TestNG.java:1079)\nat org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:308)\nat org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:71)\nat org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:113)\nat org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)\nat org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)\nat org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)\nat org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)",
+      "testCaseId": "TC-REL-RESP-UI-004"
+    }
+  ],
+  "configurations": [
+    {
+      "method": "baseTestClassSetup",
+      "status": "PASS",
+      "durationMs": 17828,
+      "startedAt": "2026-10-27T18:37:58 EET",
+      "parameters": [],
+      "error": "",
+      "stack": ""
+    },
+    {
+      "method": "testSetup",
+      "status": "PASS",
+      "durationMs": 99,
+      "startedAt": "2026-10-27T18:38:16 EET",
+      "parameters": [],
+      "error": "",
+      "stack": ""
+    },
+    {
+      "method": "uiTestTeardown",
+      "status": "PASS",
+      "durationMs": 4,
+      "startedAt": "2026-10-27T18:38:22 EET",
+      "parameters": [],
+      "error": "",
+      "stack": ""
+    },
+    {
+      "method": "testTeardown",
+      "status": "PASS",
+      "durationMs": 1,
+      "startedAt": "2026-10-27T18:38:22 EET",
+      "parameters": [],
+      "error": "",
+      "stack": ""
+    },
+    {
+      "method": "testSetup",
+      "status": "PASS",
+      "durationMs": 96,
+      "startedAt": "2026-10-27T18:38:22 EET",
+      "parameters": [],
+      "error": "",
+      "stack": ""
+    },
+    {
+      "method": "uiTestTeardown",
+      "status": "PASS",
+      "durationMs": 4,
+      "startedAt": "2026-10-27T18:38:43 EET",
+      "parameters": [],
+      "error": "",
+      "stack": ""
+    },
+    {
+      "method": "testTeardown",
+      "status": "PASS",
+      "durationMs": 2,
+      "startedAt": "2026-10-27T18:38:43 EET",
+      "parameters": [],
+      "error": "",
+      "stack": ""
+    },
+    {
+      "method": "testSetup",
+      "status": "PASS",
+      "durationMs": 615,
+      "startedAt": "2026-10-27T18:38:43 EET",
+      "parameters": [],
+      "error": "",
+      "stack": ""
+    },
+    {
+      "method": "uiTestTeardown",
+      "status": "PASS",
+      "durationMs": 4,
+      "startedAt": "2026-10-27T18:39:06 EET",
+      "parameters": [],
+      "error": "",
+      "stack": ""
+    },
+    {
+      "method": "testTeardown",
+      "status": "PASS",
+      "durationMs": 1,
+      "startedAt": "2026-10-27T18:39:06 EET",
+      "parameters": [],
+      "error": "",
+      "stack": ""
+    },
+    {
+      "method": "testSetup",
+      "status": "PASS",
+      "durationMs": 603,
+      "startedAt": "2026-10-27T18:39:06 EET",
+      "parameters": [],
+      "error": "",
+      "stack": ""
+    },
+    {
+      "method": "uiTestTeardown",
+      "status": "PASS",
+      "durationMs": 4,
+      "startedAt": "2026-10-27T18:39:28 EET",
+      "parameters": [],
+      "error": "",
+      "stack": ""
+    },
+    {
+      "method": "testTeardown",
+      "status": "PASS",
+      "durationMs": 1,
+      "startedAt": "2026-10-27T18:39:28 EET",
+      "parameters": [],
+      "error": "",
+      "stack": ""
+    },
+    {
+      "method": "testSetup",
+      "status": "PASS",
+      "durationMs": 693,
+      "startedAt": "2026-10-27T18:39:28 EET",
+      "parameters": [],
+      "error": "",
+      "stack": ""
+    },
+    {
+      "method": "uiTestTeardown",
+      "status": "PASS",
+      "durationMs": 3,
+      "startedAt": "2026-10-27T18:39:43 EET",
+      "parameters": [],
+      "error": "",
+      "stack": ""
+    },
+    {
+      "method": "testTeardown",
+      "status": "PASS",
+      "durationMs": 1,
+      "startedAt": "2026-10-27T18:39:43 EET",
+      "parameters": [],
+      "error": "",
+      "stack": ""
+    },
+    {
+      "method": "testSetup",
+      "status": "PASS",
+      "durationMs": 572,
+      "startedAt": "2026-10-27T18:39:43 EET",
+      "parameters": [],
+      "error": "",
+      "stack": ""
+    },
+    {
+      "method": "uiTestTeardown",
+      "status": "PASS",
+      "durationMs": 4,
+      "startedAt": "2026-10-27T18:39:54 EET",
+      "parameters": [],
+      "error": "",
+      "stack": ""
+    },
+    {
+      "method": "testTeardown",
+      "status": "PASS",
+      "durationMs": 1,
+      "startedAt": "2026-10-27T18:39:54 EET",
+      "parameters": [],
+      "error": "",
+      "stack": ""
+    },
+    {
+      "method": "testSetup",
+      "status": "PASS",
+      "durationMs": 545,
+      "startedAt": "2026-10-27T18:39:54 EET",
+      "parameters": [],
+      "error": "",
+      "stack": ""
+    },
+    {
+      "method": "uiTestTeardown",
+      "status": "PASS",
+      "durationMs": 2,
+      "startedAt": "2026-10-27T18:40:05 EET",
+      "parameters": [],
+      "error": "",
+      "stack": ""
+    },
+    {
+      "method": "testTeardown",
+      "status": "PASS",
+      "durationMs": 0,
+      "startedAt": "2026-10-27T18:40:05 EET",
+      "parameters": [],
+      "error": "",
+      "stack": ""
+    },
+    {
+      "method": "testSetup",
+      "status": "PASS",
+      "durationMs": 556,
+      "startedAt": "2026-10-27T18:40:05 EET",
+      "parameters": [],
+      "error": "",
+      "stack": ""
+    },
+    {
+      "method": "uiTestTeardown",
+      "status": "PASS",
+      "durationMs": 4,
+      "startedAt": "2026-10-27T18:40:16 EET",
+      "parameters": [],
+      "error": "",
+      "stack": ""
+    },
+    {
+      "method": "testTeardown",
+      "status": "PASS",
+      "durationMs": 1,
+      "startedAt": "2026-10-27T18:40:16 EET",
+      "parameters": [],
+      "error": "",
+      "stack": ""
+    },
+    {
+      "method": "testSetup",
+      "status": "PASS",
+      "durationMs": 534,
+      "startedAt": "2026-10-27T18:40:16 EET",
+      "parameters": [],
+      "error": "",
+      "stack": ""
+    },
+    {
+      "method": "uiTestTeardown",
+      "status": "PASS",
+      "durationMs": 4,
+      "startedAt": "2026-10-27T18:40:28 EET",
+      "parameters": [],
+      "error": "",
+      "stack": ""
+    },
+    {
+      "method": "testTeardown",
+      "status": "PASS",
+      "durationMs": 1,
+      "startedAt": "2026-10-27T18:40:28 EET",
+      "parameters": [],
+      "error": "",
+      "stack": ""
+    },
+    {
+      "method": "testSetup",
+      "status": "PASS",
+      "durationMs": 486,
+      "startedAt": "2026-10-27T18:40:28 EET",
+      "parameters": [],
+      "error": "",
+      "stack": ""
+    },
+    {
+      "method": "uiTestTeardown",
+      "status": "PASS",
+      "durationMs": 3,
+      "startedAt": "2026-10-27T18:40:33 EET",
+      "parameters": [],
+      "error": "",
+      "stack": ""
+    },
+    {
+      "method": "testTeardown",
+      "status": "PASS",
+      "durationMs": 1,
+      "startedAt": "2026-10-27T18:40:33 EET",
+      "parameters": [],
+      "error": "",
+      "stack": ""
+    },
+    {
+      "method": "testSetup",
+      "status": "PASS",
+      "durationMs": 577,
+      "startedAt": "2026-10-27T18:40:33 EET",
+      "parameters": [],
+      "error": "",
+      "stack": ""
+    },
+    {
+      "method": "uiTestTeardown",
+      "status": "PASS",
+      "durationMs": 3,
+      "startedAt": "2026-10-27T18:40:40 EET",
+      "parameters": [],
+      "error": "",
+      "stack": ""
+    },
+    {
+      "method": "testTeardown",
+      "status": "PASS",
+      "durationMs": 1,
+      "startedAt": "2026-10-27T18:40:40 EET",
+      "parameters": [],
+      "error": "",
+      "stack": ""
+    },
+    {
+      "method": "testSetup",
+      "status": "PASS",
+      "durationMs": 508,
+      "startedAt": "2026-10-27T18:40:41 EET",
+      "parameters": [],
+      "error": "",
+      "stack": ""
+    },
+    {
+      "method": "uiTestTeardown",
+      "status": "PASS",
+      "durationMs": 3,
+      "startedAt": "2026-10-27T18:40:53 EET",
+      "parameters": [],
+      "error": "",
+      "stack": ""
+    },
+    {
+      "method": "testTeardown",
+      "status": "PASS",
+      "durationMs": 1,
+      "startedAt": "2026-10-27T18:40:53 EET",
+      "parameters": [],
+      "error": "",
+      "stack": ""
+    },
+    {
+      "method": "testSetup",
+      "status": "PASS",
+      "durationMs": 509,
+      "startedAt": "2026-10-27T18:40:53 EET",
+      "parameters": [],
+      "error": "",
+      "stack": ""
+    },
+    {
+      "method": "uiTestTeardown",
+      "status": "PASS",
+      "durationMs": 4,
+      "startedAt": "2026-10-27T18:41:04 EET",
+      "parameters": [],
+      "error": "",
+      "stack": ""
+    },
+    {
+      "method": "testTeardown",
+      "status": "PASS",
+      "durationMs": 1,
+      "startedAt": "2026-10-27T18:41:04 EET",
+      "parameters": [],
+      "error": "",
+      "stack": ""
+    },
+    {
+      "method": "testSetup",
+      "status": "PASS",
+      "durationMs": 568,
+      "startedAt": "2026-10-27T18:41:04 EET",
+      "parameters": [],
+      "error": "",
+      "stack": ""
+    },
+    {
+      "method": "uiTestTeardown",
+      "status": "PASS",
+      "durationMs": 2,
+      "startedAt": "2026-10-27T18:41:16 EET",
+      "parameters": [],
+      "error": "",
+      "stack": ""
+    },
+    {
+      "method": "testTeardown",
+      "status": "PASS",
+      "durationMs": 1,
+      "startedAt": "2026-10-27T18:41:16 EET",
+      "parameters": [],
+      "error": "",
+      "stack": ""
+    },
+    {
+      "method": "testSetup",
+      "status": "PASS",
+      "durationMs": 538,
+      "startedAt": "2026-10-27T18:41:16 EET",
+      "parameters": [],
+      "error": "",
+      "stack": ""
+    },
+    {
+      "method": "uiTestTeardown",
+      "status": "PASS",
+      "durationMs": 3,
+      "startedAt": "2026-10-27T18:41:30 EET",
+      "parameters": [],
+      "error": "",
+      "stack": ""
+    },
+    {
+      "method": "testTeardown",
+      "status": "PASS",
+      "durationMs": 0,
+      "startedAt": "2026-10-27T18:41:30 EET",
+      "parameters": [],
+      "error": "",
+      "stack": ""
+    },
+    {
+      "method": "testSetup",
+      "status": "PASS",
+      "durationMs": 559,
+      "startedAt": "2026-10-27T18:41:30 EET",
+      "parameters": [],
+      "error": "",
+      "stack": ""
+    },
+    {
+      "method": "uiTestTeardown",
+      "status": "PASS",
+      "durationMs": 3,
+      "startedAt": "2026-10-27T18:41:44 EET",
+      "parameters": [],
+      "error": "",
+      "stack": ""
+    },
+    {
+      "method": "testTeardown",
+      "status": "PASS",
+      "durationMs": 1,
+      "startedAt": "2026-10-27T18:41:44 EET",
+      "parameters": [],
+      "error": "",
+      "stack": ""
+    },
+    {
+      "method": "testSetup",
+      "status": "PASS",
+      "durationMs": 483,
+      "startedAt": "2026-10-27T18:41:44 EET",
+      "parameters": [],
+      "error": "",
+      "stack": ""
+    },
+    {
+      "method": "uiTestTeardown",
+      "status": "PASS",
+      "durationMs": 2,
+      "startedAt": "2026-10-27T18:41:56 EET",
+      "parameters": [],
+      "error": "",
+      "stack": ""
+    },
+    {
+      "method": "testTeardown",
+      "status": "PASS",
+      "durationMs": 0,
+      "startedAt": "2026-10-27T18:41:56 EET",
+      "parameters": [],
+      "error": "",
+      "stack": ""
+    },
+    {
+      "method": "testSetup",
+      "status": "PASS",
+      "durationMs": 536,
+      "startedAt": "2026-10-27T18:41:56 EET",
+      "parameters": [],
+      "error": "",
+      "stack": ""
+    },
+    {
+      "method": "uiTestTeardown",
+      "status": "PASS",
+      "durationMs": 4,
+      "startedAt": "2026-10-27T18:42:07 EET",
+      "parameters": [],
+      "error": "",
+      "stack": ""
+    },
+    {
+      "method": "testTeardown",
+      "status": "PASS",
+      "durationMs": 0,
+      "startedAt": "2026-10-27T18:42:07 EET",
+      "parameters": [],
+      "error": "",
+      "stack": ""
+    },
+    {
+      "method": "cleanupResponsiveData",
+      "status": "PASS",
+      "durationMs": 42271,
+      "startedAt": "2026-10-27T18:42:07 EET",
+      "parameters": [],
+      "error": "",
+      "stack": ""
+    },
+    {
+      "method": "classTeardown",
+      "status": "PASS",
+      "durationMs": 4,
+      "startedAt": "2026-10-27T18:42:49 EET",
+      "parameters": [],
+      "error": "",
+      "stack": ""
+    }
+  ]
+}

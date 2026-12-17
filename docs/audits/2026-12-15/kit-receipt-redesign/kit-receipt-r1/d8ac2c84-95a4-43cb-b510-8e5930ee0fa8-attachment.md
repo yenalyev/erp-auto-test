@@ -1,0 +1,5 @@
+# EQUIPMENT_KIT_UNGROUP
+
+```
+{"category":null,"complete":false,"currentAssignee":null,"debts":[],"description":"","id":3775,"imagePath":null,"inventoryNumber":"KIT-2026-0027","items":[{"name":"Антена","itemType":"EQUIPMENT","consumable":false,"required":1,"present":0,"missing":1,"equipment":[],"resources":[]},{"name":"Кабель","itemType":"EQUIPMENT","consumable":false,"required":2,"present":0,"missing":2,"equipment":[],"resources":[]}],"kind":"KIT","kit":null,"kitId":null,"kitItemName":null,"lastRejection":null,"modelId":1941,"modelName":"IP89ee79dcc7ee template","name":"IP89ee79dcc7ee template","nonSeries":false,"outOfSpecificationEquipment":[],"outOfSpecificationResources":[],"parameters":{},"pendingParts":[],"provider":"VOLUNTEER","responsiblePerson":null,"route":null,"serialNumber":"IP89ee79dcc7ee-KIT-1","service":null,"serviceCategory":null,"serviceRequest":null,"specification":{"id":18,"version":1,"latestVersion":1,"name":"IP89ee79dcc7ee template","status":"ACTIVE","equipmentModelId":1941,"equipmentModelName":"IP89ee79dcc7ee template"},"state":"RETIRED","status":"RETIRED","storage":{"id":16852,"name":"invoice-import-recipient-loc_1797345369698_T1"}}
+```

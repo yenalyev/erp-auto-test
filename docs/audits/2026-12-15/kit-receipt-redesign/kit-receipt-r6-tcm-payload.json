@@ -1,0 +1,30 @@
+{
+  "projectId": 1,
+  "remoteRunId": "kit-receipt-r6-20261215",
+  "runName": "Отримання комплектів — kit-receipt-r6",
+  "environment": "dev",
+  "suite": "kit-receipt",
+  "results": [
+    {
+      "testCaseId": "TC-KIT-RCV-UI-005",
+      "status": "PASS",
+      "durationMs": 7952,
+      "executedAt": "2026-12-15T16:57:53",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-KIT-RCV-UI-002",
+      "status": "FAIL",
+      "durationMs": 11842,
+      "executedAt": "2026-12-15T16:57:27",
+      "errorMessage": "Locator expected to be visible\nCall log:\n  - Locator.expect with timeout 5000ms\n  - waiting for getByRole(AriaRole.CHECKBOX, new Page.GetByRoleOptions().setName(\"Зберегти як шаблон\"))"
+    },
+    {
+      "testCaseId": "TC-KIT-RCV-UI-001",
+      "status": "PASS",
+      "durationMs": 8220,
+      "executedAt": "2026-12-15T16:58:17",
+      "errorMessage": null
+    }
+  ]
+}

@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testng-results ignored="0" total="2" passed="2" failed="0" skipped="0">
+  <reporter-output>
+  </reporter-output>
+  <suite started-at="2026-10-27T15:47:33 EET" name="Surefire suite" finished-at="2026-10-27T15:50:15 EET" duration-ms="161609">
+    <groups>
+    </groups>
+    <test started-at="2026-10-27T15:47:33 EET" name="Surefire test" finished-at="2026-10-27T15:50:15 EET" duration-ms="161609">
+      <class name="com.erp.tests.ui.ProductionAlternativeBatchUiTest">
+        <test-method is-config="true" signature="globalSetup()[pri:0, instance:com.erp.tests.ui.ProductionAlternativeBatchUiTest@34b9eb03]" started-at="2026-10-27T15:47:25 EET" name="globalSetup" finished-at="2026-10-27T15:47:33 EET" duration-ms="8422" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- globalSetup -->
+        <test-method is-config="true" signature="baseTestClassSetup()[pri:0, instance:com.erp.tests.ui.ProductionAlternativeBatchUiTest@34b9eb03]" started-at="2026-10-27T15:47:33 EET" name="baseTestClassSetup" finished-at="2026-10-27T15:48:07 EET" duration-ms="33849" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- baseTestClassSetup -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.ProductionAlternativeBatchUiTest@34b9eb03]" started-at="2026-10-27T15:48:07 EET" name="testSetup" finished-at="2026-10-27T15:48:07 EET" duration-ms="136" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method is-config="true" signature="useIsolatedOwner()[pri:0, instance:com.erp.tests.ui.ProductionAlternativeBatchUiTest@34b9eb03]" started-at="2026-10-27T15:48:07 EET" name="useIsolatedOwner" finished-at="2026-10-27T15:48:07 EET" duration-ms="28" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- useIsolatedOwner -->
+        <test-method signature="eitherGroupChangesAutomaticBatch()[pri:0, instance:com.erp.tests.ui.ProductionAlternativeBatchUiTest@34b9eb03]" started-at="2026-10-27T15:48:07 EET" name="eitherGroupChangesAutomaticBatch" finished-at="2026-10-27T15:49:16 EET" duration-ms="68650" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- eitherGroupChangesAutomaticBatch -->
+        <test-method is-config="true" signature="cleanupRecords()[pri:0, instance:com.erp.tests.ui.ProductionAlternativeBatchUiTest@34b9eb03]" started-at="2026-10-27T15:49:16 EET" name="cleanupRecords" finished-at="2026-10-27T15:49:20 EET" duration-ms="4415" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupRecords -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.ProductionAlternativeBatchUiTest@34b9eb03]" started-at="2026-10-27T15:49:20 EET" name="uiTestTeardown" finished-at="2026-10-27T15:49:20 EET" duration-ms="6" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.ProductionAlternativeBatchUiTest@34b9eb03]" started-at="2026-10-27T15:49:20 EET" name="testTeardown" finished-at="2026-10-27T15:49:20 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.ProductionAlternativeBatchUiTest@34b9eb03]" started-at="2026-10-27T15:49:20 EET" name="testSetup" finished-at="2026-10-27T15:49:21 EET" duration-ms="85" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method is-config="true" signature="useIsolatedOwner()[pri:0, instance:com.erp.tests.ui.ProductionAlternativeBatchUiTest@34b9eb03]" started-at="2026-10-27T15:49:21 EET" name="useIsolatedOwner" finished-at="2026-10-27T15:49:21 EET" duration-ms="322" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- useIsolatedOwner -->
+        <test-method signature="secondProductionAllowsAnotherAlternative()[pri:0, instance:com.erp.tests.ui.ProductionAlternativeBatchUiTest@34b9eb03]" started-at="2026-10-27T15:49:21 EET" name="secondProductionAllowsAnotherAlternative" finished-at="2026-10-27T15:49:52 EET" duration-ms="31618" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- secondProductionAllowsAnotherAlternative -->
+        <test-method is-config="true" signature="cleanupRecords()[pri:0, instance:com.erp.tests.ui.ProductionAlternativeBatchUiTest@34b9eb03]" started-at="2026-10-27T15:49:53 EET" name="cleanupRecords" finished-at="2026-10-27T15:49:55 EET" duration-ms="2084" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupRecords -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.ProductionAlternativeBatchUiTest@34b9eb03]" started-at="2026-10-27T15:49:55 EET" name="uiTestTeardown" finished-at="2026-10-27T15:49:55 EET" duration-ms="3" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.ProductionAlternativeBatchUiTest@34b9eb03]" started-at="2026-10-27T15:49:55 EET" name="testTeardown" finished-at="2026-10-27T15:49:55 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="cleanupFixture()[pri:0, instance:com.erp.tests.ui.ProductionAlternativeBatchUiTest@34b9eb03]" started-at="2026-10-27T15:49:55 EET" name="cleanupFixture" finished-at="2026-10-27T15:50:15 EET" duration-ms="19898" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupFixture -->
+        <test-method is-config="true" signature="classTeardown()[pri:0, instance:com.erp.tests.ui.ProductionAlternativeBatchUiTest@34b9eb03]" started-at="2026-10-27T15:50:15 EET" name="classTeardown" finished-at="2026-10-27T15:50:15 EET" duration-ms="5" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- classTeardown -->
+        <test-method is-config="true" signature="globalTeardown()[pri:0, instance:com.erp.tests.ui.ProductionAlternativeBatchUiTest@34b9eb03]" started-at="2026-10-27T15:50:15 EET" name="globalTeardown" finished-at="2026-10-27T15:50:15 EET" duration-ms="110" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- globalTeardown -->
+      </class> <!-- com.erp.tests.ui.ProductionAlternativeBatchUiTest -->
+    </test> <!-- Surefire test -->
+  </suite> <!-- Surefire suite -->
+</testng-results>

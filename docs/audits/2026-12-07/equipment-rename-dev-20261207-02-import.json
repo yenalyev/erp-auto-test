@@ -1,0 +1,107 @@
+{
+  "projectId": 1,
+  "remoteRunId": "equipment-rename-dev-20261207-02",
+  "environment": "dev",
+  "suite": "equipment-terminology",
+  "runName": "Обладнання → Майно — dev — спроба 2 (виправлені помилки автотестів)",
+  "results": [
+    {
+      "testCaseId": "TC-EQ-HINT-UI-001",
+      "status": "PASS",
+      "durationMs": 4356,
+      "executedAt": "2026-12-07T16:02:16",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-EQ-HINT-UI-002",
+      "status": "PASS",
+      "durationMs": 7228,
+      "executedAt": "2026-12-07T16:01:39",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-EQ-HINT-UI-003",
+      "status": "PASS",
+      "durationMs": 4276,
+      "executedAt": "2026-12-07T16:02:12",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-EQ-HINT-UI-004",
+      "status": "PASS",
+      "durationMs": 3218,
+      "executedAt": "2026-12-07T16:02:21",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-EQ-HINT-UI-005",
+      "status": "PASS",
+      "durationMs": 14598,
+      "executedAt": "2026-12-07T16:01:46",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-EQ-HINT-UI-006",
+      "status": "PASS",
+      "durationMs": 2912,
+      "executedAt": "2026-12-07T16:02:09",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-EQ-HINT-UI-007",
+      "status": "PASS",
+      "durationMs": 2910,
+      "executedAt": "2026-12-07T16:02:06",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-EQ-HINT-UI-008",
+      "status": "PASS",
+      "durationMs": 4924,
+      "executedAt": "2026-12-07T16:02:01",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-EQU-NAME-UI-001",
+      "status": "SKIPPED",
+      "durationMs": 174,
+      "executedAt": "2026-12-07T16:01:23",
+      "errorMessage": "TEST_AUTOMATION_ERROR: repeated unchanged search incorrectly awaited network; analytics/page-view was incorrectly classified as a business write. Fixed before run 03.\n[Перегляд і скасування не записують бізнес-дані] \r\nExpecting empty but was: [\"POST https://dev.cukerochka.sbs/server/api/v1/analytics/page-view\",\r\n    \"POST https://dev.cukerochka.sbs/server/api/v1/analytics/page-view\",\r\n    \"POST https://dev.cukerochka.sbs/server/api/v1/analytics/page-view\"]"
+    },
+    {
+      "testCaseId": "TC-EQU-NAME-UI-002",
+      "status": "SKIPPED",
+      "durationMs": 147,
+      "executedAt": "2026-12-07T16:01:18",
+      "errorMessage": "TEST_AUTOMATION_ERROR: repeated unchanged search incorrectly awaited network; analytics/page-view was incorrectly classified as a business write. Fixed before run 03.\n[Перегляд і скасування не записують бізнес-дані] \r\nExpecting empty but was: [\"POST https://dev.cukerochka.sbs/server/api/v1/analytics/page-view\",\r\n    \"POST https://dev.cukerochka.sbs/server/api/v1/analytics/page-view\",\r\n    \"POST https://dev.cukerochka.sbs/server/api/v1/analytics/page-view\"]"
+    },
+    {
+      "testCaseId": "TC-EQU-NAME-UI-003",
+      "status": "SKIPPED",
+      "durationMs": 148,
+      "executedAt": "2026-12-07T16:01:17",
+      "errorMessage": "TEST_AUTOMATION_ERROR: repeated unchanged search incorrectly awaited network; analytics/page-view was incorrectly classified as a business write. Fixed before run 03.\n[Перегляд і скасування не записують бізнес-дані] \r\nExpecting empty but was: [\"POST https://dev.cukerochka.sbs/server/api/v1/analytics/page-view\",\r\n    \"POST https://dev.cukerochka.sbs/server/api/v1/analytics/page-view\",\r\n    \"POST https://dev.cukerochka.sbs/server/api/v1/analytics/page-view\"]"
+    },
+    {
+      "testCaseId": "TC-EQU-NAME-UI-004",
+      "status": "SKIPPED",
+      "durationMs": 855,
+      "executedAt": "2026-12-07T16:01:21",
+      "errorMessage": "TEST_AUTOMATION_ERROR: repeated unchanged search incorrectly awaited network; analytics/page-view was incorrectly classified as a business write. Fixed before run 03.\n[Перегляд і скасування не записують бізнес-дані] \r\nExpecting empty but was: [\"POST https://dev.cukerochka.sbs/server/api/v1/analytics/page-view\",\r\n    \"POST https://dev.cukerochka.sbs/server/api/v1/analytics/page-view\",\r\n    \"POST https://dev.cukerochka.sbs/server/api/v1/analytics/page-view\"]"
+    },
+    {
+      "testCaseId": "TC-EQU-NAME-UI-005",
+      "status": "SKIPPED",
+      "durationMs": 163,
+      "executedAt": "2026-12-07T16:01:19",
+      "errorMessage": "TEST_AUTOMATION_ERROR: repeated unchanged search incorrectly awaited network; analytics/page-view was incorrectly classified as a business write. Fixed before run 03.\n[Перегляд і скасування не записують бізнес-дані] \r\nExpecting empty but was: [\"POST https://dev.cukerochka.sbs/server/api/v1/analytics/page-view\",\r\n    \"POST https://dev.cukerochka.sbs/server/api/v1/analytics/page-view\",\r\n    \"POST https://dev.cukerochka.sbs/server/api/v1/analytics/page-view\"]"
+    },
+    {
+      "testCaseId": "TC-EQU-NAME-UI-006",
+      "status": "FAIL",
+      "durationMs": 33617,
+      "executedAt": "2026-12-07T16:00:43",
+      "errorMessage": "TEST_AUTOMATION_ERROR: repeated unchanged search incorrectly awaited network; analytics/page-view was incorrectly classified as a business write. Fixed before run 03.\nTimeout 30000ms exceeded"
+    }
+  ]
+}

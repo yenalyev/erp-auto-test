@@ -1,0 +1,138 @@
+[
+  {
+    "test": "[TC-ORD-MERGE-API-009] inProgressOrdersCanBeMerged",
+    "requests": [
+      {
+        "file": "3c6dfe18-3222-4131-aa5c-841bed066862-attachment.txt",
+        "body": {
+          "storageId": 7162,
+          "orderIds": [
+            58,
+            59
+          ]
+        }
+      }
+    ],
+    "sourceStates": [
+      {
+        "file": "886b9e88-4da4-411a-bc52-8830e58ecefc-attachment.txt",
+        "id": 58,
+        "state": "IN_PROGRESS"
+      },
+      {
+        "file": "b26df09a-9f12-46ec-a4b4-bb2e9d188599-attachment.txt",
+        "id": 59,
+        "state": "IN_PROGRESS"
+      },
+      {
+        "file": "8abd5b3a-6039-4d7f-8461-8a28aa71ec5f-attachment.txt",
+        "id": 59,
+        "state": "IN_PROGRESS"
+      },
+      {
+        "file": "10053457-5d12-43d7-acdd-c2ea97ce26c6-attachment.txt",
+        "id": 58,
+        "state": "IN_PROGRESS"
+      }
+    ],
+    "errors": [
+      {
+        "file": "298e673a-01ca-42b0-898d-38058f0249ca-attachment.txt",
+        "body": {
+          "errors": [
+            {
+              "field": "orderIds",
+              "messages": [
+                "Об'єднати можна лише замовлення у статусі «Нове»"
+              ]
+            }
+          ]
+        }
+      }
+    ],
+    "result": "failed"
+  },
+  {
+    "test": "[TC-ORD-MERGE-API-010] readyOrdersCanBeMerged",
+    "requests": [
+      {
+        "file": "9e24e7db-0d10-4d6e-88a1-a7e9bd601c2e-attachment.txt",
+        "body": {
+          "storageId": 7162,
+          "orderIds": [
+            74,
+            75
+          ]
+        }
+      }
+    ],
+    "sourceStates": [
+      {
+        "file": "8d77ff74-674b-4794-a263-46409a7d0fd2-attachment.txt",
+        "id": 74,
+        "state": "IN_PROGRESS"
+      },
+      {
+        "file": "10037b1b-0c34-4ad7-8d55-f0137d32c1bd-attachment.txt",
+        "id": 74,
+        "state": "IN_PROGRESS"
+      },
+      {
+        "file": "31401e0b-925b-4899-ac11-b70d9dd5bc10-attachment.txt",
+        "id": 74,
+        "state": "READY_TO_DELIVER"
+      },
+      {
+        "file": "c1952e53-3b76-44e8-93fe-6ed8958b291f-attachment.txt",
+        "id": 74,
+        "state": "READY_TO_DELIVER"
+      },
+      {
+        "file": "78b8bd4b-4e74-4128-8ccd-98ffbf42166e-attachment.txt",
+        "id": 75,
+        "state": "IN_PROGRESS"
+      },
+      {
+        "file": "b5159884-924b-4fcb-aac8-5c6d044ed60d-attachment.txt",
+        "id": 75,
+        "state": "IN_PROGRESS"
+      },
+      {
+        "file": "91d2bf7e-9c0b-4ae1-9f45-ac085da7e4b5-attachment.txt",
+        "id": 75,
+        "state": "READY_TO_DELIVER"
+      },
+      {
+        "file": "20b6b15b-a731-4fb9-8c57-e5394cd01143-attachment.txt",
+        "id": 75,
+        "state": "READY_TO_DELIVER"
+      },
+      {
+        "file": "2e8f6fcb-a78f-4c0d-948d-629e0ae00272-attachment.txt",
+        "id": 75,
+        "state": "READY_TO_DELIVER"
+      },
+      {
+        "file": "c9733ebd-b7e3-401a-bf95-4570a17521c6-attachment.txt",
+        "id": 74,
+        "state": "READY_TO_DELIVER"
+      }
+    ],
+    "errors": [
+      {
+        "file": "1e5b89e4-6327-4e84-bd68-f0c6d230e01e-attachment.txt",
+        "body": {
+          "errors": [
+            {
+              "field": "orderIds",
+              "messages": [
+                "Об'єднати можна лише замовлення у статусі «Нове»"
+              ]
+            }
+          ]
+        }
+      }
+    ],
+    "result": "failed"
+  }
+]

@@ -1,0 +1,289 @@
+{
+  "endpoint": "http://localhost:18100",
+  "feature": {
+    "id": 194,
+    "featureId": "REQ-REL-INVOICE-IMPORT",
+    "title": "Парсинг Excel накладних по шаблону",
+    "description": "CPMA-1151. Контракт відновлено з Forgejo develop за прямою вказівкою користувача 2026-11-24.",
+    "documentation": "# REQ-REL-INVOICE-IMPORT — Парсинг Excel-накладних по шаблону\n\nКонтракт відновлено з Forgejo `develop` за явною вказівкою користувача 24.11.2026 «ні немає — дивись в коді». Backend: CPMA-1151, `InvoiceTableParser`, `InvoiceLineMatcher`, `InvoiceParseValidator`, `ParseInvoiceIT`; frontend: `InvoiceImportButton`, `InvoiceImportDialog`, `useRelocationCreateInput.applyInvoiceImport`.\n\n## Критерії приймання\n\n- **AC-01.** Користувач завантажує справжній XLSX або XLS у формі зовнішнього отримання. API `POST /relocations/invoice-parse?recipientId=...` приймає multipart `file`. Для таблиці з колонками №/Артикул/Найменування/Од./К-сть/Ціна/Сума повертаються номер, дата, сторони, опис і рядки; числові значення з пробілами та десятковою комою зберігають значення. Підсумок «Всього» не стає товаром.\n- **AC-02.** Точна активна назва ресурсу або ACCOUNTING зіставлення визначають MATCHED; неоднозначні/схожі — SUGGESTED, невідомі — UNMATCHED. Повертаються candidates та одиниця. Рядок із нечисловою кількістю потрапляє в unrecognizedRows; коректні рядки залишаються доступні.\n- **AC-03.** Порожній, пошкоджений Excel та інший формат відхиляються контрольованою помилкою `file`, без створення переміщення або зміни залишків/каталогу.\n- **AC-04.** Парсинг дозволено лише з правом `relocation::recipientId::create`. Право на власну тестову локацію не надає доступу до контрольної. Парсинг не змінює залишків, каталогу та журналу жодної з цих локацій.\n- **AC-05.** Реальне UI-завантаження відкриває діалог перевірки з реквізитами та рядками. Скасування не змінює форму й дані ERP. Невідомий ресурс блокує додавання, доки користувач його не обере або не видалить рядок; кількість має бути більшою за нуль.\n- **AC-06.** «Додати до переміщення» переносить обрані ресурси, кількість, бухгалтерський ідентифікатор, суму, реквізити та файл у форму. Запам'ятовування ручних зіставлень опціональне. Після підтвердження отримання значення доступні повторним GET, залишок збільшується на кількість, контрольна локація не змінюється.\n- **AC-07.** UI приймає лише XLS/XLSX до 25 MiB; неприйнятний формат і завеликий файл дають повідомлення без запиту парсингу. Незнайомий шаблон відображає нерозпізнані рядки без неконтрольованого падіння. Відсутність отримувача блокує кнопку.\n\n## Межі та конкурентність\n\nПарсинг — операція читання: окремий конкурентний сценарій не потрібен. Застосування імпорту змінює локальний стан форми; створення отримання використовує чинний relocation flow. Збереження ручного ACCOUNTING зіставлення змінює спільний стан: повторні/конкурентні записи потребують окремої перевірки, якщо цей сценарій включено до прогону. Прогалини покриття фіксуються у звіті; PASS базового шаблону не доводить підтримку всіх макетів і формул.\n\n## Автоматизація\n\nПідтримуваний suite: `invoice-import`; класи `InvoiceImportApiTest`, `InvoiceImportUiTest`. Результати, точний обсяг покриття кожного AC, версії SUT та cleanup див. у відповідному `docs/audits/YYYY-MM-DD/invoice-import-*/report.md`.\n",
+    "module": "REL",
+    "priority": "HIGH",
+    "status": "ACTIVE",
+    "treeDepth": 2,
+    "parentFeatureId": "REQ-EDIT_REL",
+    "acceptanceCriteria": [
+      {
+        "id": 977,
+        "acId": "AC-01",
+        "text": "Користувач завантажує справжній XLSX або XLS у формі зовнішнього отримання. API `POST /relocations/invoice-parse?recipientId=...` приймає multipart `file`. Для таблиці з колонками №/Артикул/Найменування/Од./К-сть/Ціна/Сума повертаються номер, дата, сторони, опис і рядки; числові значення з пробілами та десятковою комою зберігають значення. Підсумок «Всього» не стає товаром.",
+        "featureDbId": 194,
+        "featureId": "REQ-REL-INVOICE-IMPORT",
+        "featureTitle": "Парсинг Excel накладних по шаблону",
+        "testIds": [
+          "TC-REL-IP-API-001",
+          "TC-REL-IP-API-002"
+        ]
+      },
+      {
+        "id": 978,
+        "acId": "AC-02",
+        "text": "Точна активна назва ресурсу або ACCOUNTING зіставлення визначають MATCHED; неоднозначні/схожі — SUGGESTED, невідомі — UNMATCHED. Повертаються candidates та одиниця. Рядок із нечисловою кількістю потрапляє в unrecognizedRows; коректні рядки залишаються доступні.",
+        "featureDbId": 194,
+        "featureId": "REQ-REL-INVOICE-IMPORT",
+        "featureTitle": "Парсинг Excel накладних по шаблону",
+        "testIds": [
+          "TC-REL-IP-API-003",
+          "TC-REL-IP-API-008"
+        ]
+      },
+      {
+        "id": 979,
+        "acId": "AC-03",
+        "text": "Порожній, пошкоджений Excel та інший формат відхиляються контрольованою помилкою `file`, без створення переміщення або зміни залишків/каталогу.",
+        "featureDbId": 194,
+        "featureId": "REQ-REL-INVOICE-IMPORT",
+        "featureTitle": "Парсинг Excel накладних по шаблону",
+        "testIds": [
+          "TC-REL-IP-API-004",
+          "TC-REL-IP-API-005",
+          "TC-REL-IP-API-006"
+        ]
+      },
+      {
+        "id": 980,
+        "acId": "AC-04",
+        "text": "Парсинг дозволено лише з правом `relocation::recipientId::create`. Право на власну тестову локацію не надає доступу до контрольної. Парсинг не змінює залишків, каталогу та журналу жодної з цих локацій.",
+        "featureDbId": 194,
+        "featureId": "REQ-REL-INVOICE-IMPORT",
+        "featureTitle": "Парсинг Excel накладних по шаблону",
+        "testIds": [
+          "TC-REL-IP-API-007"
+        ]
+      },
+      {
+        "id": 981,
+        "acId": "AC-05",
+        "text": "Реальне UI-завантаження відкриває діалог перевірки з реквізитами та рядками. Скасування не змінює форму й дані ERP. Невідомий ресурс блокує додавання, доки користувач його не обере або не видалить рядок; кількість має бути більшою за нуль.",
+        "featureDbId": 194,
+        "featureId": "REQ-REL-INVOICE-IMPORT",
+        "featureTitle": "Парсинг Excel накладних по шаблону",
+        "testIds": [
+          "TC-REL-IP-UI-001",
+          "TC-REL-IP-UI-002"
+        ]
+      },
+      {
+        "id": 982,
+        "acId": "AC-06",
+        "text": "«Додати до переміщення» переносить обрані ресурси, кількість, бухгалтерський ідентифікатор, суму, реквізити та файл у форму. Запам'ятовування ручних зіставлень опціональне. Після підтвердження отримання значення доступні повторним GET, залишок збільшується на кількість, контрольна локація не змінюється.",
+        "featureDbId": 194,
+        "featureId": "REQ-REL-INVOICE-IMPORT",
+        "featureTitle": "Парсинг Excel накладних по шаблону",
+        "testIds": [
+          "TC-REL-IP-API-010",
+          "TC-REL-IP-UI-004"
+        ]
+      },
+      {
+        "id": 983,
+        "acId": "AC-07",
+        "text": "UI приймає лише XLS/XLSX до 25 MiB; неприйнятний формат і завеликий файл дають повідомлення без запиту парсингу. Незнайомий шаблон відображає нерозпізнані рядки без неконтрольованого падіння. Відсутність отримувача блокує кнопку.",
+        "featureDbId": 194,
+        "featureId": "REQ-REL-INVOICE-IMPORT",
+        "featureTitle": "Парсинг Excel накладних по шаблону",
+        "testIds": [
+          "TC-REL-IP-API-009",
+          "TC-REL-IP-UI-003",
+          "TC-REL-IP-UI-005"
+        ]
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": 2338,
+      "testId": "TC-REL-IP-API-001",
+      "title": "Парсинг справжнього XLSX та точні значення",
+      "status": "ACTIVE",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "testType": "FUNCTIONAL",
+      "executionStatus": "PASS",
+      "acId": "AC-01",
+      "featureId": "REQ-REL-INVOICE-IMPORT"
+    },
+    {
+      "id": 2339,
+      "testId": "TC-REL-IP-API-002",
+      "title": "Парсинг справжнього legacy XLS",
+      "status": "ACTIVE",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "testType": "FUNCTIONAL",
+      "executionStatus": "PASS",
+      "acId": "AC-01",
+      "featureId": "REQ-REL-INVOICE-IMPORT"
+    },
+    {
+      "id": 2340,
+      "testId": "TC-REL-IP-API-003",
+      "title": "Коректні, невідомі та нерозпізнані рядки",
+      "status": "ACTIVE",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "testType": "FUNCTIONAL",
+      "executionStatus": "PASS",
+      "acId": "AC-02",
+      "featureId": "REQ-REL-INVOICE-IMPORT"
+    },
+    {
+      "id": 2341,
+      "testId": "TC-REL-IP-API-004",
+      "title": "Інший формат відхиляється",
+      "status": "ACTIVE",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "testType": "FUNCTIONAL",
+      "executionStatus": "PASS",
+      "acId": "AC-03",
+      "featureId": "REQ-REL-INVOICE-IMPORT"
+    },
+    {
+      "id": 2342,
+      "testId": "TC-REL-IP-API-005",
+      "title": "Пошкоджений XLSX відхиляється",
+      "status": "ACTIVE",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "testType": "FUNCTIONAL",
+      "executionStatus": "PASS",
+      "acId": "AC-03",
+      "featureId": "REQ-REL-INVOICE-IMPORT"
+    },
+    {
+      "id": 2343,
+      "testId": "TC-REL-IP-API-006",
+      "title": "Порожній файл відхиляється",
+      "status": "ACTIVE",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "testType": "FUNCTIONAL",
+      "executionStatus": "PASS",
+      "acId": "AC-03",
+      "featureId": "REQ-REL-INVOICE-IMPORT"
+    },
+    {
+      "id": 2344,
+      "testId": "TC-REL-IP-API-007",
+      "title": "Право власної локації не дозволяє парсинг для чужої",
+      "status": "ACTIVE",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "testType": "FUNCTIONAL",
+      "executionStatus": "PASS",
+      "acId": "AC-04",
+      "featureId": "REQ-REL-INVOICE-IMPORT"
+    },
+    {
+      "id": 2373,
+      "testId": "TC-REL-IP-API-008",
+      "title": "ACCOUNTING alias має пріоритет над схожою назвою",
+      "status": "ACTIVE",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "testType": "FUNCTIONAL",
+      "executionStatus": "PASS",
+      "acId": "AC-02",
+      "featureId": "REQ-REL-INVOICE-IMPORT"
+    },
+    {
+      "id": 2374,
+      "testId": "TC-REL-IP-API-009",
+      "title": "Невідомий шаблон повертає нерозпізнані рядки",
+      "status": "ACTIVE",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "testType": "FUNCTIONAL",
+      "executionStatus": "PASS",
+      "acId": "AC-07",
+      "featureId": "REQ-REL-INVOICE-IMPORT"
+    },
+    {
+      "id": 2375,
+      "testId": "TC-REL-IP-API-010",
+      "title": "Конкурентне збереження ACCOUNTING mappings без дублів",
+      "status": "ACTIVE",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "testType": "FUNCTIONAL",
+      "executionStatus": "FAIL",
+      "acId": "AC-06",
+      "featureId": "REQ-REL-INVOICE-IMPORT"
+    },
+    {
+      "id": 2345,
+      "testId": "TC-REL-IP-UI-001",
+      "title": "Реальне завантаження та скасування імпорту",
+      "status": "ACTIVE",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "testType": "UI",
+      "executionStatus": "PASS",
+      "acId": "AC-05",
+      "featureId": "REQ-REL-INVOICE-IMPORT"
+    },
+    {
+      "id": 2346,
+      "testId": "TC-REL-IP-UI-002",
+      "title": "Невідомий рядок, кількість і перенесення в форму",
+      "status": "ACTIVE",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "testType": "UI",
+      "executionStatus": "PASS",
+      "acId": "AC-05",
+      "featureId": "REQ-REL-INVOICE-IMPORT"
+    },
+    {
+      "id": 2347,
+      "testId": "TC-REL-IP-UI-003",
+      "title": "Неправильний формат і розмір не викликають парсинг",
+      "status": "ACTIVE",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "testType": "UI",
+      "executionStatus": "PASS",
+      "acId": "AC-07",
+      "featureId": "REQ-REL-INVOICE-IMPORT"
+    },
+    {
+      "id": 2376,
+      "testId": "TC-REL-IP-UI-004",
+      "title": "Ручне зіставлення та отримання з файлом зберігаються",
+      "status": "ACTIVE",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "testType": "UI",
+      "executionStatus": "PASS",
+      "acId": "AC-06",
+      "featureId": "REQ-REL-INVOICE-IMPORT"
+    },
+    {
+      "id": 2377,
+      "testId": "TC-REL-IP-UI-005",
+      "title": "UI показує невідомий шаблон без apply",
+      "status": "ACTIVE",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "testType": "UI",
+      "executionStatus": "PASS",
+      "acId": "AC-07",
+      "featureId": "REQ-REL-INVOICE-IMPORT"
+    }
+  ],
+  "counts": {
+    "PASS": 14,
+    "FAIL": 1
+  },
+  "readbackVerified": true
+}

@@ -1,0 +1,5 @@
+# SUPPLIER_INVOICE_GET
+
+```
+{"id":172,"supplier":{"id":17135,"name":"invoice-import-control-loc_1797415923624_T3"},"number":"IPaf9ef47f1523-existing-control","documentDate":"2026-12-16","status":"DRAFT","comment":null,"services":[{"id":17136,"name":"IPaf9ef47f1523-service-loc_1797415928152_T3"}],"lines":[{"id":203,"position":0,"kind":"EQUIPMENT","resourceId":null,"equipmentModelId":2015,"itemName":"IPaf9ef47f1523 Existing model","unit":"шт.","accResourceId":null,"amount":1.00000,"unitPrice":null,"nomenclatureCode":null,"documentUnit":null,"grade":null,"sum":null,"manualSum":null,"matched":0,"matches":[],"units":[]}],"files":[{"id":87,"name":"invoice.png","contentType":"image/png","createdAt":"2026-12-16T10:12:09.433742Z","createdBy":"vector"}],"declared":1.00000,"matched":0,"unit":"шт.","awaitingGoods":false,"closedAt":null,"closedBy":null,"cancelledAt":null,"cancelledBy":null,"createdAt":"2026-12-16T10:12:09.044470Z","createdBy":"vector","version":1,"operations":["EDIT","IDENTIFY","DELETE","ENTER","MATCH","CANCEL"],"closeBlockedBy":"FORBIDDEN","reopened":false,"sourceReceipt":null,"review":{"ready":false,"attention":[],"incompleteKits":[]}}
+```

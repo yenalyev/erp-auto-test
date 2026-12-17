@@ -711,6 +711,20 @@ rules:
   # RESOURCE VIEWER ENDPOINTS
   # ========================================
 
+  # These lookup endpoints require query/number. The legacy matrix has no query-parameter
+  # support; valid authenticated requests and 401/403 are covered by ResourceViewerInvoiceApiTest.
+  - endpointName: "RESOURCE_VIEWER_INVOICE_NUMBERS_GET"
+    allowedRoles: []
+    deniedRoles: [ ANONYMOUS ]
+    bodyType: null
+    description: "Пошук номерів накладних: анонімний доступ заборонений; позитив — TC-RVW-INV-API-001"
+
+  - endpointName: "RESOURCE_VIEWER_INVOICES_GET"
+    allowedRoles: []
+    deniedRoles: [ ANONYMOUS ]
+    bodyType: null
+    description: "Переміщення за номером: анонімний доступ заборонений; позитив — TC-RVW-INV-API-001"
+
   - endpointName: "RESOURCE_VIEWER_RECEIVERS_GET"
     allowedRoles: [ ADMIN, RESOURCE_VIEWER ]
     deniedRoles: [ PRIMARY_LOCATION_OWNER, SECONDARY_LOCATION_OWNER, ISOLATED_LOCATION_OWNER, ACCOUNTANT, ANONYMOUS ]
@@ -757,6 +771,13 @@ rules:
     deniedRoles: [ PRIMARY_LOCATION_OWNER, SECONDARY_LOCATION_OWNER, ISOLATED_LOCATION_OWNER, ACCOUNTANT, CREW_MANAGER, RESOURCE_VIEWER, ANONYMOUS ]
     bodyType: "CREATE"
     description: "Створити користувача Keycloak — лише ADMIN"
+
+  - endpointName: "USER_POST_RESET_MFA"
+    contextKey: "SHARED_USER_ID"
+    allowedRoles: [ ADMIN ]
+    deniedRoles: [ ANONYMOUS ]
+    bodyType: null
+    description: "Скидання 2FA власного fixture-профілю; users.read без users.update перевіряється в UserMfaResetApiTest"
 
   - endpointName: "USER_PUT_UPDATE"
     contextKey: "SHARED_USER_ID"

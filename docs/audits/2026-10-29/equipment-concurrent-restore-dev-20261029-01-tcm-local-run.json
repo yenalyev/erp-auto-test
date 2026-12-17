@@ -1,0 +1,199 @@
+{
+  "baseUrl": "http://localhost:18100",
+  "feature": {
+    "id": 186,
+    "featureId": "REQ-EQU-RESTORE-HISTORY",
+    "title": "Повернення обладнання зі списання — історія операцій",
+    "description": "Запис повернення зі списання зберігається в історії операцій та відображається в деталях обладнання.",
+    "documentation": "# REQ-EQU-RESTORE-HISTORY — Повернення обладнання зі списання\n\nДжерело: запит користувача 29.10.2026. Середовище ERP: dev.\n\n- **AC-01:** успішне повернення RETIRED → AVAILABLE додає один збережений запис повернення до історії одиниці й Історії операцій обладнання. Попереднє списання залишається; коментар опціональний. Кожен наступний цикл списання/повернення має власний запис.\n- **AC-02:** користувач виконує «Зняти зі списання» у деталях обладнання й бачить запис повернення в історії цього вікна та в Історії операцій. Запис залишається після повторного відкриття/reload. Скасування форми не змінює стану й історії.\n- **AC-03:** повернення не змінює сусіднє обладнання та історію іншої локації; запит без авторизації відхиляється. Два конкурентні повернення однієї списаної одиниці створюють рівно один новий запис повернення в кожній історії; обидві історії містять той самий запис. Допустимі контрольована відмова другого запиту або успіх без повторного переходу.\n\nКонтракт клієнта: PUT equipment/{id}/status з `{status: AVAILABLE, comment}`. Внутрішній код операції не заданий вимогами: ADDED з повідомленням повернення допустимий. Новий запис має непорожнє відмінне від списання повідомлення; початкове надходження не зараховується як повернення.\n\nПокриття: `EquipmentRestoreHistoryApiTest` (TC-EQRH-API-001..005), `EquipmentRestoreHistoryUiTest` (TC-EQRH-UI-001). Fixtures — ADMIN, власні динамічні root/source/target/supplier; cleanup з повторними GET. Суміжна регресія — запис списання, послідовні цикли та незмінність попередньої історії. Обидва класи у `equipment-restore-history`, `equipment-history`, `equipment`, `regression`; UI також у `ui`.\n\nРизик перегонів: два клієнти зі спільного RETIRED snapshot можуть записати подвійне повернення. Barrier, прогріта сесія та час перекриття; перевірка рівно одного нового запису в обох історіях. Клієнтське перекриття не доводить перекриття транзакцій БД.\n\nПоза scope: експорт, нова нумерація, рух ресурсних залишків, повна ERP-регресія. Перевірки інших бізнес-ролей поза перевіркою неавторизованого доступу не заявляються як виконані.\n\nЗвіт та докази виконань зберігаються в репозиторії `erp-auto-test`: `docs/audits/2026-10-29/equipment-restore-history-dev-20261029.md`. Основний прогін: production TCM №292 / local TCM №353; окремий UI-повтор: №293 / №354. Збережені readback, TestNG XML, API history snapshots, часові інтервали конкурентних запитів, cleanup та UI-скріншоти містяться поруч зі звітом.\n\nОкремий ретест конкурентного повернення: docs/audits/2026-10-29/equipment-concurrent-restore-dev-20261029.md.\n",
+    "module": "EQU",
+    "priority": "HIGH",
+    "status": "ACTIVE",
+    "treeDepth": 1,
+    "parentFeatureId": "REQ-EQU",
+    "acceptanceCriteria": [
+      {
+        "id": 922,
+        "acId": "AC-01",
+        "text": "Успішне повернення RETIRED → AVAILABLE додає один збережений запис повернення до історії одиниці й Історії операцій обладнання. Попереднє списання залишається; коментар опціональний. Повторний цикл має власний запис.",
+        "featureDbId": 186,
+        "featureId": "REQ-EQU-RESTORE-HISTORY",
+        "featureTitle": "Повернення обладнання зі списання — історія операцій",
+        "testIds": [
+          "TC-EQRH-API-001",
+          "TC-EQRH-API-002"
+        ]
+      },
+      {
+        "id": 923,
+        "acId": "AC-02",
+        "text": "Після UI-дії «Зняти зі списання» запис повернення видно в історії вікна деталей та Історії операцій, включно з повторним відкриттям/reload. Скасування форми не змінює стану й історії.",
+        "featureDbId": 186,
+        "featureId": "REQ-EQU-RESTORE-HISTORY",
+        "featureTitle": "Повернення обладнання зі списання — історія операцій",
+        "testIds": [
+          "TC-EQRH-UI-001"
+        ]
+      },
+      {
+        "id": 924,
+        "acId": "AC-03",
+        "text": "Повернення не змінює сусіднє обладнання та історію іншої локації; запит без авторизації відхиляється. Два конкурентні повернення однієї списаної одиниці створюють рівно один новий запис повернення в кожній історії; обидві історії містять той самий запис. Допустимі контрольована відмова другого запиту або успіх без повторного переходу.",
+        "featureDbId": 186,
+        "featureId": "REQ-EQU-RESTORE-HISTORY",
+        "featureTitle": "Повернення обладнання зі списання — історія операцій",
+        "testIds": [
+          "TC-EQRH-API-003",
+          "TC-EQRH-API-004",
+          "TC-EQRH-API-005"
+        ]
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": 2251,
+      "testId": "TC-EQRH-API-005",
+      "title": "Одночасне повернення не дублює запис",
+      "description": "Автотест: EquipmentRestoreHistoryApiTest#concurrentRestoreHasOneTransition. Два AVAILABLE payload з одного RETIRED snapshot через barrier; зафіксувати перекриття; GET обох історій. src/test/java/com/erp/tests/functional/equipment/EquipmentRestoreHistoryApiTest.java\n\nВідомий дефект dev 29.10.2026, прогін equipment-restore-history-dev-20261029-1142: перекриті запити 200/200 створили два записи повернення в обох історіях замість одного. Регресійний assert лишається FAIL; очікування не змінене.\nУточнення покриття: два окремі payload підготовлені до barrier, ADMIN-сесія прогріта GET; зберігаються обидві відповіді, часові інтервали та історії. Звірити однаковість доданого запису між історіями й незмінність контрольної локації. Ретест: docs/audits/2026-10-29/equipment-concurrent-restore-dev-20261029.md.",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "REGRESSION",
+      "preconditions": "dev ERP; ADMIN; власні динамічні локації та обладнання; cleanup з GET.",
+      "testData": null,
+      "expectedResult": "Принаймні один успішний запит; інший успіх без нового переходу або контрольована відмова; рівно один запис повернення.",
+      "tags": "equipment,restore,history,dev",
+      "author": "ai-mcp",
+      "jiraIssueKey": null,
+      "dependencies": null,
+      "automation": true,
+      "apiAutomationIds": [
+        "TC-EQRH-API-005"
+      ],
+      "uiAutomationIds": [],
+      "parameterized": false,
+      "executionStatus": "FAIL",
+      "executionStatusSource": "AUTO",
+      "executionStatusAt": "2026-10-29T11:42:04",
+      "executionStatusComment": null,
+      "acceptanceCriterionId": 924,
+      "acId": "AC-03",
+      "featureDbId": 186,
+      "featureId": "REQ-EQU-RESTORE-HISTORY",
+      "featureTitle": "Повернення обладнання зі списання — історія операцій",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Створити власні динамічні локації, одиницю та контроль; списати одиницю, GET RETIRED та обидві історії; прогріти ADMIN-сесію.",
+          "expectedText": "Спільний збережений RETIRED snapshot; контроль та історії зафіксовані."
+        },
+        {
+          "stepOrder": 2,
+          "actionText": "Підготувати два однакові AVAILABLE payload до старту; barrier одночасно відпускає два API-запити; зберегти відповіді й інтервали.",
+          "expectedText": "Клієнтські інтервали перекриваються, принаймні один HTTP 200."
+        },
+        {
+          "stepOrder": 3,
+          "actionText": "GET одиниці, її історії, Історії операцій та контрольних даних; після перевірок cleanup навіть за FAIL.",
+          "expectedText": "AVAILABLE; рівно один новий однаковий запис в обох історіях; попередні записи, контроль та інша локація незмінні; cleanup підтверджено GET."
+        }
+      ],
+      "createdAt": "2026-10-29T09:27:46.981474",
+      "updatedAt": "2026-10-29T12:19:55.47181"
+    }
+  ],
+  "run": {
+    "importResponse": {
+      "runId": 366,
+      "matched": 6,
+      "created": 6,
+      "updated": 0,
+      "skippedManual": 0,
+      "skippedOutOfScope": 0,
+      "unmatched": [],
+      "outOfScope": []
+    },
+    "readback": {
+      "id": 366,
+      "name": "AUTO Повернення зі списання — equipment-concurrent-restore-dev-20261029-01",
+      "status": "COMPLETED",
+      "environment": "dev",
+      "version": null,
+      "assignee": "autotest",
+      "testPlanId": 81,
+      "testPlanName": "AUTO TP REQ-EQU-RESTORE-HISTORY",
+      "startedAt": "2026-10-29T12:20:03.87987",
+      "completedAt": "2026-10-29T12:20:04.248892",
+      "createdAt": "2026-10-29T12:20:03.880605",
+      "items": [
+        {
+          "id": 21894,
+          "testId": "TC-EQRH-API-001",
+          "title": "Збереження повернення без коментаря та з коментарем",
+          "status": "PASS",
+          "actualResult": null,
+          "comment": null,
+          "defectId": null,
+          "automationTestId": "TC-EQRH-API-001",
+          "executedAt": "2026-10-29T14:18:23"
+        },
+        {
+          "id": 21895,
+          "testId": "TC-EQRH-API-002",
+          "title": "Повторні цикли списання та повернення",
+          "status": "PASS",
+          "actualResult": null,
+          "comment": null,
+          "defectId": null,
+          "automationTestId": "TC-EQRH-API-002",
+          "executedAt": "2026-10-29T14:17:22"
+        },
+        {
+          "id": 21896,
+          "testId": "TC-EQRH-API-003",
+          "title": "Неавторизоване повернення відхиляється",
+          "status": "PASS",
+          "actualResult": null,
+          "comment": null,
+          "defectId": null,
+          "automationTestId": "TC-EQRH-API-003",
+          "executedAt": "2026-10-29T14:16:37"
+        },
+        {
+          "id": 21897,
+          "testId": "TC-EQRH-API-004",
+          "title": "Ізоляція історії іншої локації",
+          "status": "PASS",
+          "actualResult": null,
+          "comment": null,
+          "defectId": null,
+          "automationTestId": "TC-EQRH-API-004",
+          "executedAt": "2026-10-29T14:17:43"
+        },
+        {
+          "id": 21898,
+          "testId": "TC-EQRH-API-005",
+          "title": "Одночасне повернення не дублює запис",
+          "status": "PASS",
+          "actualResult": null,
+          "comment": null,
+          "defectId": null,
+          "automationTestId": "TC-EQRH-API-005",
+          "executedAt": "2026-10-29T14:17:02"
+        },
+        {
+          "id": 21899,
+          "testId": "TC-EQRH-UI-001",
+          "title": "Повернення у деталях та Історії операцій після reload",
+          "status": "PASS",
+          "actualResult": null,
+          "comment": null,
+          "defectId": null,
+          "automationTestId": "TC-EQRH-UI-001",
+          "executedAt": "2026-10-29T14:18:44"
+        }
+      ]
+    }
+  }
+}

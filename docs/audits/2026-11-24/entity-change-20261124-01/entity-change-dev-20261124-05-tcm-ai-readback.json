@@ -1,0 +1,59 @@
+{
+  "id": 436,
+  "name": "AUTO Запити на редагування — entity-change-dev-20261124-05",
+  "status": "COMPLETED",
+  "environment": "dev",
+  "version": null,
+  "assignee": "autotest",
+  "testPlanId": 97,
+  "testPlanName": "AUTO TP REQ-ENTITY-CHANGE",
+  "startedAt": "2026-11-24T08:37:22.372273",
+  "completedAt": "2026-11-24T08:37:22.672748",
+  "createdAt": "2026-11-24T08:37:22.372835",
+  "items": [
+    {
+      "id": 22316,
+      "testId": "TC-ECR-RES-001",
+      "title": "Ресурс: Новий об’єкт існує до рішення і недоступний для операцій",
+      "status": "FAIL",
+      "actualResult": "[AC-01: новий об’єкт знайдено повторним GET каталогу, а не лише у proposal] \nExpected size: 1 but was: 0 in:\n[]",
+      "comment": null,
+      "defectId": null,
+      "automationTestId": "TC-ECR-RES-001",
+      "executedAt": "2026-11-24T10:34:09"
+    },
+    {
+      "id": 22317,
+      "testId": "TC-ECR-RES-002",
+      "title": "Ресурс: Відмова видаляє новий об’єкт",
+      "status": "FAIL",
+      "actualResult": "[AC-01: перед відмовою був саме новий об’єкт у каталозі] \nExpected size: 1 but was: 0 in:\n[]",
+      "comment": null,
+      "defectId": null,
+      "automationTestId": "TC-ECR-RES-002",
+      "executedAt": "2026-11-24T10:34:22"
+    },
+    {
+      "id": 22318,
+      "testId": "TC-ECR-TM-001",
+      "title": "Техкарта: Новий об’єкт існує до рішення і недоступний для операцій",
+      "status": "FAIL",
+      "actualResult": "[AC-01: новий об’єкт знайдено повторним GET каталогу, а не лише у proposal] \nExpected size: 1 but was: 0 in:\n[]",
+      "comment": null,
+      "defectId": null,
+      "automationTestId": "TC-ECR-TM-001",
+      "executedAt": "2026-11-24T10:34:33"
+    },
+    {
+      "id": 22319,
+      "testId": "TC-ECR-TM-002",
+      "title": "Техкарта: Відмова видаляє новий об’єкт",
+      "status": "FAIL",
+      "actualResult": "[AC-01: перед відмовою був саме новий об’єкт у каталозі] \nExpected size: 1 but was: 0 in:\n[]",
+      "comment": null,
+      "defectId": null,
+      "automationTestId": "TC-ECR-TM-002",
+      "executedAt": "2026-11-24T10:34:47"
+    }
+  ]
+}

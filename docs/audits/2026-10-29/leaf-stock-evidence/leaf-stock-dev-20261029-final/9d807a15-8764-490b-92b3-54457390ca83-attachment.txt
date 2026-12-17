@@ -1,0 +1,16 @@
+HTTP/1.1 200 OK
+Cache-Control=no-cache, no-store, max-age=0, must-revalidate
+Content-Length=399
+Content-Type=application/json
+Date=Thu, 29 Oct 2026 14:05:10 GMT
+Expires=0
+Pragma=no-cache
+Strict-Transport-Security=max-age=31536000 ; includeSubDomains
+Vary=Origin
+Vary=Access-Control-Request-Method
+Vary=Access-Control-Request-Headers
+X-Content-Type-Options=nosniff
+X-Frame-Options=DENY
+X-Xss-Protection=0
+
+{"id":3387,"storage":{"id":6688,"name":"leaf-target--loc_1793282702869_T1"},"state":"OPEN","requestedAt":"2026-10-29T14:05:10.576405Z","requestedBy":"vector","requestedComment":"automation inventory request","openedAt":"2026-10-29T14:05:10.889664235Z","closedAt":null,"resolutionComment":"automation inventory approval","resolutionBy":"vector","completedBy":null,"completedComment":null,"diff":null}

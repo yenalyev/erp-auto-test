@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testng-results ignored="0" total="1" passed="1" failed="0" skipped="0">
+  <reporter-output>
+  </reporter-output>
+  <suite started-at="2026-10-28T13:18:39 EET" name="Relocation Test Suite" finished-at="2026-10-28T13:20:59 EET" duration-ms="140183">
+    <groups>
+      <group name="relocation-responsive-boundaries">
+        <method signature="RelocationResponsiveUiTest.exactModeSwitchWidths()[pri:0, instance:com.erp.tests.ui.RelocationResponsiveUiTest@7af1d072]" name="exactModeSwitchWidths" class="com.erp.tests.ui.RelocationResponsiveUiTest"/>
+      </group> <!-- relocation-responsive-boundaries -->
+    </groups>
+    <test started-at="2026-10-28T13:18:39 EET" name="Relocation API" finished-at="2026-10-28T13:18:39 EET" duration-ms="44">
+    </test> <!-- Relocation API -->
+    <test started-at="2026-10-28T13:18:39 EET" name="Relocation UI" finished-at="2026-10-28T13:20:59 EET" duration-ms="139727">
+      <class name="com.erp.tests.ui.RelocationResponsiveUiTest">
+        <test-method is-config="true" signature="baseTestClassSetup()[pri:0, instance:com.erp.tests.ui.RelocationResponsiveUiTest@7af1d072]" started-at="2026-10-28T13:18:39 EET" name="baseTestClassSetup" finished-at="2026-10-28T13:19:08 EET" duration-ms="28417" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- baseTestClassSetup -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.RelocationResponsiveUiTest@7af1d072]" started-at="2026-10-28T13:19:08 EET" name="testSetup" finished-at="2026-10-28T13:19:08 EET" duration-ms="230" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="exactModeSwitchWidths()[pri:0, instance:com.erp.tests.ui.RelocationResponsiveUiTest@7af1d072]" started-at="2026-10-28T13:19:08 EET" name="exactModeSwitchWidths" finished-at="2026-10-28T13:20:16 EET" duration-ms="67839" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- exactModeSwitchWidths -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.RelocationResponsiveUiTest@7af1d072]" started-at="2026-10-28T13:20:16 EET" name="uiTestTeardown" finished-at="2026-10-28T13:20:16 EET" duration-ms="8" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.RelocationResponsiveUiTest@7af1d072]" started-at="2026-10-28T13:20:16 EET" name="testTeardown" finished-at="2026-10-28T13:20:16 EET" duration-ms="3" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="cleanupResponsiveData()[pri:0, instance:com.erp.tests.ui.RelocationResponsiveUiTest@7af1d072]" started-at="2026-10-28T13:20:16 EET" name="cleanupResponsiveData" finished-at="2026-10-28T13:20:59 EET" duration-ms="42836" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupResponsiveData -->
+        <test-method is-config="true" signature="classTeardown()[pri:0, instance:com.erp.tests.ui.RelocationResponsiveUiTest@7af1d072]" started-at="2026-10-28T13:20:59 EET" name="classTeardown" finished-at="2026-10-28T13:20:59 EET" duration-ms="6" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- classTeardown -->
+      </class> <!-- com.erp.tests.ui.RelocationResponsiveUiTest -->
+      <class name="com.erp.tests.ui.RelocationUITest">
+        <test-method is-config="true" signature="globalSetup()[pri:0, instance:com.erp.tests.ui.RelocationUITest@33bdd01]" started-at="2026-10-28T13:18:24 EET" name="globalSetup" finished-at="2026-10-28T13:18:39 EET" duration-ms="14484" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- globalSetup -->
+        <test-method is-config="true" signature="globalTeardown()[pri:0, instance:com.erp.tests.ui.RelocationUITest@33bdd01]" started-at="2026-10-28T13:20:59 EET" name="globalTeardown" finished-at="2026-10-28T13:20:59 EET" duration-ms="104" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- globalTeardown -->
+      </class> <!-- com.erp.tests.ui.RelocationUITest -->
+    </test> <!-- Relocation UI -->
+  </suite> <!-- Relocation Test Suite -->
+</testng-results>

@@ -1,0 +1,163 @@
+{
+  "environment": "dev",
+  "aggregation": "Latest actual outcome per case from r4 plus the separate r6 UI retest; not a synthetic execution run.",
+  "counts": {
+    "PASS": 14,
+    "FAIL": 1
+  },
+  "results": [
+    {
+      "testCaseId": "TC-REL-IP-API-001",
+      "method": "xlsxPreservesInvoiceValues",
+      "className": "com.erp.tests.functional.invoice.InvoiceImportApiTest",
+      "status": "PASS",
+      "durationMs": 3248,
+      "errorMessage": null,
+      "sourceRun": "invoice-import-dev-20261124-r4"
+    },
+    {
+      "testCaseId": "TC-REL-IP-API-002",
+      "method": "xlsPreservesInvoiceValues",
+      "className": "com.erp.tests.functional.invoice.InvoiceImportApiTest",
+      "status": "PASS",
+      "durationMs": 3292,
+      "errorMessage": null,
+      "sourceRun": "invoice-import-dev-20261124-r4"
+    },
+    {
+      "testCaseId": "TC-REL-IP-API-003",
+      "method": "partialRowsRemainAvailable",
+      "className": "com.erp.tests.functional.invoice.InvoiceImportApiTest",
+      "status": "PASS",
+      "durationMs": 5620,
+      "errorMessage": null,
+      "sourceRun": "invoice-import-dev-20261124-r4"
+    },
+    {
+      "testCaseId": "TC-REL-IP-API-004",
+      "method": "unsupportedFileIsRejected",
+      "className": "com.erp.tests.functional.invoice.InvoiceImportApiTest",
+      "status": "PASS",
+      "durationMs": 3051,
+      "errorMessage": null,
+      "sourceRun": "invoice-import-dev-20261124-r4"
+    },
+    {
+      "testCaseId": "TC-REL-IP-API-005",
+      "method": "brokenWorkbookIsRejected",
+      "className": "com.erp.tests.functional.invoice.InvoiceImportApiTest",
+      "status": "PASS",
+      "durationMs": 4655,
+      "errorMessage": null,
+      "sourceRun": "invoice-import-dev-20261124-r4"
+    },
+    {
+      "testCaseId": "TC-REL-IP-API-006",
+      "method": "emptyWorkbookIsRejected",
+      "className": "com.erp.tests.functional.invoice.InvoiceImportApiTest",
+      "status": "PASS",
+      "durationMs": 4477,
+      "errorMessage": null,
+      "sourceRun": "invoice-import-dev-20261124-r4"
+    },
+    {
+      "testCaseId": "TC-REL-IP-API-007",
+      "method": "recipientPermissionIsEnforced",
+      "className": "com.erp.tests.functional.invoice.InvoiceImportApiTest",
+      "status": "PASS",
+      "durationMs": 16594,
+      "errorMessage": null,
+      "sourceRun": "invoice-import-dev-20261124-r4"
+    },
+    {
+      "testCaseId": "TC-REL-IP-API-008",
+      "method": "accountingAliasOverridesNameSuggestions",
+      "className": "com.erp.tests.functional.invoice.InvoiceImportApiTest",
+      "status": "PASS",
+      "durationMs": 12124,
+      "errorMessage": null,
+      "sourceRun": "invoice-import-dev-20261124-r4"
+    },
+    {
+      "testCaseId": "TC-REL-IP-API-009",
+      "method": "unknownTemplateReturnsUnrecognizedRows",
+      "className": "com.erp.tests.functional.invoice.InvoiceImportApiTest",
+      "status": "PASS",
+      "durationMs": 3248,
+      "errorMessage": null,
+      "sourceRun": "invoice-import-dev-20261124-r4"
+    },
+    {
+      "testCaseId": "TC-REL-IP-API-010",
+      "method": "concurrentAccountingMappingsStayUnique",
+      "className": "com.erp.tests.functional.invoice.InvoiceImportApiTest",
+      "status": "FAIL",
+      "durationMs": 11044,
+      "errorMessage": "Multiple Failures (1 failure) -- failure 1 -- Expecting actual: 500L to be between: [200L, 299L] at InvoiceImportApiTest.race(InvoiceImportApiTest.java:158)",
+      "sourceRun": "invoice-import-dev-20261124-r4"
+    },
+    {
+      "testCaseId": "TC-REL-IP-UI-001",
+      "method": "uploadPreviewAndCancel",
+      "className": "com.erp.tests.ui.InvoiceImportUiTest",
+      "status": "PASS",
+      "durationMs": 13019,
+      "errorMessage": null,
+      "sourceRun": "invoice-import-dev-20261124-r4"
+    },
+    {
+      "testCaseId": "TC-REL-IP-UI-002",
+      "method": "resolveRowsAndApplyToForm",
+      "className": "com.erp.tests.ui.InvoiceImportUiTest",
+      "status": "PASS",
+      "durationMs": 10334,
+      "errorMessage": null,
+      "sourceRun": "invoice-import-dev-20261124-r4"
+    },
+    {
+      "testCaseId": "TC-REL-IP-UI-003",
+      "method": "invalidUploadDoesNotCallParser",
+      "className": "com.erp.tests.ui.InvoiceImportUiTest",
+      "status": "PASS",
+      "durationMs": 18766,
+      "errorMessage": null,
+      "sourceRun": "invoice-import-dev-20261124-r4"
+    },
+    {
+      "testCaseId": "TC-REL-IP-UI-004",
+      "method": "rememberedMappingAndReceiptPersist",
+      "className": "com.erp.tests.ui.InvoiceImportUiTest",
+      "status": "PASS",
+      "durationMs": 44992,
+      "errorMessage": null,
+      "sourceRun": "invoice-import-dev-20261124-r6"
+    },
+    {
+      "testCaseId": "TC-REL-IP-UI-005",
+      "method": "unknownTemplateHasNoApplicableRows",
+      "className": "com.erp.tests.ui.InvoiceImportUiTest",
+      "status": "PASS",
+      "durationMs": 11549,
+      "errorMessage": null,
+      "sourceRun": "invoice-import-dev-20261124-r4"
+    }
+  ],
+  "cleanupProofCounts": {
+    "invoice-import-dev-20261124-r3": {
+      "other": 5,
+      "resource": 30,
+      "storage": 45
+    },
+    "invoice-import-dev-20261124-r4": {
+      "other": 53,
+      "resource": 30,
+      "storage": 45,
+      "actor": 1
+    },
+    "invoice-import-dev-20261124-r6": {
+      "other": 5,
+      "resource": 2,
+      "storage": 3
+    }
+  }
+}

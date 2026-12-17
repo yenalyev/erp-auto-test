@@ -1,0 +1,294 @@
+{
+  "endpoint": "http://localhost:18100",
+  "feature": {
+    "id": 188,
+    "featureId": "REQ-NSP-OUTPUT",
+    "title": "Несерійне виробництво — місце збереження результату",
+    "description": "Три радіоопції: залишки, обладнання, без збереження результату в залишки.",
+    "documentation": "# REQ-NSP-OUTPUT — місце збереження несерійного результату\n\nДжерело: запит користувача 2026-10-29 «Несерійне виробництво — опція не створювати ресурс». Батьківська вимога: REQ-NON-SER-MAN. ERP: dev.\n\nУ панелі «Деталі» доступна радіогрупа з взаємовиключними опціями «Створити і зберегти в залишки», «Створити і зберегти в обладнання», «Не зберігати в залишки». Обране місце визначає результат: складський ресурс і партія, обладнання або тільки запис виробництва без створення ресурсу. Витрачена сировина обліковується незалежно від місця результату. Контрольна локація не змінюється.\n\nДля перевірки всіх трьох опцій створюється локація з PRODUCE та EQUIPMENT. Поведінка на локаціях без EQUIPMENT, початковий вибір і можливість змінити режим уже збереженого запису не визначені запитом; ці аспекти не отримують нових бізнес-assert без погодження.\n\n## Критерії й автоматизація\n\n- AC-01: у «Деталі» показані точні три назви, перемикання залишає вибраною лише одну опцію. TC-NSP-OUT-UI-001 → NonSeriesOutputUiTest.radioOptionsAreExclusive.\n- AC-02: «Створити і зберегти в залишки» зберігає запис, ресурс і партію з точною кількістю. Обладнання не створюється. TC-NSP-OUT-API-001 → stockOutput; TC-NSP-OUT-UI-002 → stockThroughUi.\n- AC-03: «Створити і зберегти в обладнання» зберігає запис і обладнання з точними кількістю та номерами; складського результату немає. TC-NSP-OUT-API-002 → equipmentOutput; TC-NSP-OUT-UI-003 → equipmentThroughUi.\n- AC-04: «Не зберігати в залишки» зберігає назву та виробничий запис; ресурс, партія й обладнання не створюються. TC-NSP-OUT-API-003 → noneOutput; TC-NSP-OUT-UI-004 → noneThroughUi.\n- AC-05: усі режими списують тільки фактичну сировину; невдалий запис не змінює дані, інша локація незмінна. Видалення власного незміненого результату повертає сировину. TC-NSP-OUT-API-001–003; TC-NSP-OUT-API-004 → invalidOutputIsAtomic.\n- AC-06: одночасні операції зі спільною сировиною зберігають баланс; конфліктні не перевитрачають запас, сумісні не гублять результат. TC-NSP-OUT-API-005 → conflictingOutputs; TC-NSP-OUT-API-006 → compatibleOutputs. Клієнтське перекриття обов'язкове; воно не доводить перекриття транзакцій БД.\n- AC-07: право на створену локацію не надає права створювати виробництво на контрольній локації через підміну storageId. TC-NSP-OUT-API-007 → outputScope.\n\nAPI: NonSeriesOutputApiTest. UI: NonSeriesOutputUiTest. Перед прогоном усі результати заплановані; фактичні статуси й докази записуються окремо в docs/audits/2026-10-29/nsp-output-20261029-report.md.\n\n## Регресія та межі\n\nОсновна суміжна регресія: STOCK як попередній сценарій, точні витрати, контрольна локація, відновлення сировини після видалення, права. Новий контракт productKind перевіряється окремо від старих тестів зі статусами. Порожня назва NONE, відсутня категорія EQUIPMENT та перевитрата сировини перевіряються як негативні сценарії. Старі переміщення, брак, інспектор і повна ERP-регресія не входять до цього прогону.\n\n<!-- NSP-NEW-MODEL-RACE -->\n## Конкурентне створення однієї нової моделі\n\nОдночасні операції зі спільною сировиною зберігають баланс: конфліктні не перевитрачають запас, сумісні не гублять результат. Для двох EQUIPMENT POST однієї ще відсутньої моделі й категорії з неперетинними серійними номерами, amount=2 кожен, витратою raw=3 на одиницю та raw=20 обидві операції успішні або повертається контрольований409 з безпечним повтором після GET. HTTP500 неприпустимий. Кінцевий GET: два виробництва, чотири обладнання з точними серійними та унікальними інвентарними номерами, одна модель, raw=8; контрольна локація незмінна.\n\nTC-NSP-OUT-API-006 → NonSeriesOutputApiTest#compatibleOutputs. ADMIN, власні динамічні локації й дані; прогріта сесія, бар’єр, перевірене клієнтське перекриття, GET до/після та cleanup з повторним GET. Перекриття транзакцій БД не доводиться. Суміжні кейси: API-002 (звичайне створення), API-004 (негативна атомарність), API-005 (конфліктна витрата). Статуси беруться лише з фактичного прогону. Поточний звіт: docs/audits/2026-10-31/nsp-model-race-report.md.\n",
+    "module": "NSP",
+    "priority": "HIGH",
+    "status": "ACTIVE",
+    "treeDepth": 2,
+    "parentFeatureId": "REQ-NON-SER-MAN",
+    "acceptanceCriteria": [
+      {
+        "id": 931,
+        "acId": "AC-01",
+        "text": "У панелі «Деталі» показані радіоопції «Створити і зберегти в залишки», «Створити і зберегти в обладнання», «Не зберігати в залишки»; вибір взаємовиключний.",
+        "featureDbId": 188,
+        "featureId": "REQ-NSP-OUTPUT",
+        "featureTitle": "Несерійне виробництво — місце збереження результату",
+        "testIds": [
+          "TC-NSP-OUT-UI-001"
+        ]
+      },
+      {
+        "id": 932,
+        "acId": "AC-02",
+        "text": "Режим залишків зберігає виробничий запис, ресурс і партію з точною кількістю без створення обладнання.",
+        "featureDbId": 188,
+        "featureId": "REQ-NSP-OUTPUT",
+        "featureTitle": "Несерійне виробництво — місце збереження результату",
+        "testIds": [
+          "TC-NSP-OUT-API-001",
+          "TC-NSP-OUT-UI-002"
+        ]
+      },
+      {
+        "id": 933,
+        "acId": "AC-03",
+        "text": "Режим обладнання зберігає виробничий запис та обладнання з точною кількістю й номерами; складського результату немає.",
+        "featureDbId": 188,
+        "featureId": "REQ-NSP-OUTPUT",
+        "featureTitle": "Несерійне виробництво — місце збереження результату",
+        "testIds": [
+          "TC-NSP-OUT-API-002",
+          "TC-NSP-OUT-UI-003"
+        ]
+      },
+      {
+        "id": 934,
+        "acId": "AC-04",
+        "text": "Режим «Не зберігати в залишки» зберігає назву і виробничий запис без створення ресурсу, партії чи обладнання.",
+        "featureDbId": 188,
+        "featureId": "REQ-NSP-OUTPUT",
+        "featureTitle": "Несерійне виробництво — місце збереження результату",
+        "testIds": [
+          "TC-NSP-OUT-API-003",
+          "TC-NSP-OUT-UI-004"
+        ]
+      },
+      {
+        "id": 935,
+        "acId": "AC-05",
+        "text": "Кожен режим списує фактичну сировину; невдалий запис не змінює дані. Контрольна локація незмінна; видалення доступного незміненого результату повертає сировину.",
+        "featureDbId": 188,
+        "featureId": "REQ-NSP-OUTPUT",
+        "featureTitle": "Несерійне виробництво — місце збереження результату",
+        "testIds": [
+          "TC-NSP-OUT-API-004"
+        ]
+      },
+      {
+        "id": 936,
+        "acId": "AC-06",
+        "text": "Одночасні операції зі спільною сировиною зберігають баланс: конфліктні не перевитрачають запас, сумісні не гублять результат. Для двох EQUIPMENT POST однієї ще відсутньої моделі й категорії з неперетинними серійними номерами, amount=2 кожен, витратою raw=3 на одиницю та raw=20 обидві операції успішні або повертається контрольований409 з безпечним повтором після GET. HTTP500 неприпустимий. Кінцевий GET: два виробництва, чотири обладнання з точними серійними та унікальними інвентарними номерами, одна модель, raw=8; контрольна локація незмінна.",
+        "featureDbId": 188,
+        "featureId": "REQ-NSP-OUTPUT",
+        "featureTitle": "Несерійне виробництво — місце збереження результату",
+        "testIds": [
+          "TC-NSP-OUT-API-005",
+          "TC-NSP-OUT-API-006"
+        ]
+      },
+      {
+        "id": 937,
+        "acId": "AC-07",
+        "text": "Право на вихідну локацію не дозволяє створювати результат на недозволеній контрольній локації через підміну storageId.",
+        "featureDbId": 188,
+        "featureId": "REQ-NSP-OUTPUT",
+        "featureTitle": "Несерійне виробництво — місце збереження результату",
+        "testIds": [
+          "TC-NSP-OUT-API-007"
+        ]
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": 2272,
+      "testId": "TC-NSP-OUT-API-002",
+      "title": "Обладнання: дві одиниці й точні номери",
+      "description": "Автотест NonSeriesOutputApiTest#equipmentOutput. Вимога docs/REQ-NSP-OUTPUT.md; докази docs/audits/2026-10-29/nsp-output-20261029-report.md.",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "FUNCTIONAL",
+      "preconditions": "ERP dev. ADMIN створює власні динамічні A/control з PRODUCE/EQUIPMENT, сировину20/9 та категорію. Cleanup лише власних ID з повторним GET.",
+      "testData": null,
+      "expectedResult": "Два обладнання з різними інвентарними номерами, без складського результату; сировина 14; після видалення 20.",
+      "tags": null,
+      "author": "ai-mcp",
+      "jiraIssueKey": null,
+      "dependencies": null,
+      "automation": true,
+      "apiAutomationIds": [
+        "TC-NSP-OUT-API-002"
+      ],
+      "uiAutomationIds": [],
+      "parameterized": false,
+      "executionStatus": "PASS",
+      "executionStatusSource": "AUTO",
+      "executionStatusAt": "2026-10-31T09:45:45",
+      "executionStatusComment": null,
+      "acceptanceCriterionId": 933,
+      "acId": "AC-03",
+      "featureDbId": 188,
+      "featureId": "REQ-NSP-OUTPUT",
+      "featureTitle": "Несерійне виробництво — місце збереження результату",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "EQUIPMENT, власні категорія та модель, 2 серійні номери; POST → GET → DELETE.",
+          "expectedText": "Два обладнання з різними інвентарними номерами, без складського результату; сировина 14; після видалення 20."
+        },
+        {
+          "stepOrder": 2,
+          "actionText": "Виконати cleanup створених виробництв, ресурсів, обладнання та локацій; повторити GET.",
+          "expectedText": "Створені виробництва й обладнання видалені, залишки прибрані, ресурси та локації архівовані."
+        }
+      ],
+      "createdAt": "2026-10-29T15:24:18.569911",
+      "updatedAt": "2026-10-31T07:47:27.432012"
+    },
+    {
+      "id": 2274,
+      "testId": "TC-NSP-OUT-API-004",
+      "title": "Невалідний результат і перевитрата атомарно відхилені",
+      "description": "Автотест NonSeriesOutputApiTest#invalidOutputIsAtomic. Вимога docs/REQ-NSP-OUTPUT.md; докази docs/audits/2026-10-29/nsp-output-20261029-report.md.",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "FUNCTIONAL",
+      "preconditions": "ERP dev. ADMIN створює власні динамічні A/control з PRODUCE/EQUIPMENT, сировину20/9 та категорію. Cleanup лише власних ID з повторним GET.",
+      "testData": null,
+      "expectedResult": "400 без створення виробництв, обладнання або зміни запасів.",
+      "tags": null,
+      "author": "ai-mcp",
+      "jiraIssueKey": null,
+      "dependencies": null,
+      "automation": true,
+      "apiAutomationIds": [
+        "TC-NSP-OUT-API-004"
+      ],
+      "uiAutomationIds": [],
+      "parameterized": false,
+      "executionStatus": "PASS",
+      "executionStatusSource": "AUTO",
+      "executionStatusAt": "2026-10-31T09:46:22",
+      "executionStatusComment": null,
+      "acceptanceCriterionId": 935,
+      "acId": "AC-05",
+      "featureDbId": 188,
+      "featureId": "REQ-NSP-OUTPUT",
+      "featureTitle": "Несерійне виробництво — місце збереження результату",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Порожня назва NONE, відсутня категорія EQUIPMENT, перевитрата всіх трьох режимів.",
+          "expectedText": "400 без створення виробництв, обладнання або зміни запасів."
+        },
+        {
+          "stepOrder": 2,
+          "actionText": "Виконати cleanup створених виробництв, ресурсів, обладнання та локацій; повторити GET.",
+          "expectedText": "Створені виробництва й обладнання видалені, залишки прибрані, ресурси та локації архівовані."
+        }
+      ],
+      "createdAt": "2026-10-29T15:24:31.399872",
+      "updatedAt": "2026-10-31T07:47:27.485437"
+    },
+    {
+      "id": 2275,
+      "testId": "TC-NSP-OUT-API-005",
+      "title": "Конфліктні одночасні NONE та EQUIPMENT",
+      "description": "Автотест NonSeriesOutputApiTest#conflictingOutputs. Вимога docs/REQ-NSP-OUTPUT.md; докази docs/audits/2026-10-29/nsp-output-20261029-report.md.",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "FUNCTIONAL",
+      "preconditions": "ERP dev. ADMIN створює власні динамічні A/control з PRODUCE/EQUIPMENT, сировину20/9 та категорію. Cleanup лише власних ID з повторним GET.",
+      "testData": null,
+      "expectedResult": "Клієнтські інтервали перекриваються; один успіх, інший 400/409; raw=6, контроль=9.",
+      "tags": null,
+      "author": "ai-mcp",
+      "jiraIssueKey": null,
+      "dependencies": null,
+      "automation": true,
+      "apiAutomationIds": [
+        "TC-NSP-OUT-API-005"
+      ],
+      "uiAutomationIds": [],
+      "parameterized": false,
+      "executionStatus": "PASS",
+      "executionStatusSource": "AUTO",
+      "executionStatusAt": "2026-10-31T09:45:08",
+      "executionStatusComment": null,
+      "acceptanceCriterionId": 936,
+      "acId": "AC-06",
+      "featureDbId": 188,
+      "featureId": "REQ-NSP-OUTPUT",
+      "featureTitle": "Несерійне виробництво — місце збереження результату",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "З raw=20 одночасно надіслати NONE та EQUIPMENT з витратою по14 через barrier; GET успішних записів.",
+          "expectedText": "Клієнтські інтервали перекриваються; один успіх, інший 400/409; raw=6, контроль=9."
+        },
+        {
+          "stepOrder": 2,
+          "actionText": "Виконати cleanup створених виробництв, ресурсів, обладнання та локацій; повторити GET.",
+          "expectedText": "Створені виробництва й обладнання видалені, залишки прибрані, ресурси та локації архівовані."
+        }
+      ],
+      "createdAt": "2026-10-29T15:24:37.798545",
+      "updatedAt": "2026-10-31T07:47:27.536643"
+    },
+    {
+      "id": 2276,
+      "testId": "TC-NSP-OUT-API-006",
+      "title": "Сумісні одночасні виробництва обладнання",
+      "description": "Автотест NonSeriesOutputApiTest#compatibleOutputs, REQ-NSP-OUTPUT AC-06. Початкові докази: docs/audits/2026-10-29/nsp-output-20261029-report.md. Окремий ретест 2026-10-30: docs/audits/2026-10-30/nsp-equipment-race-retest-20261030-report.md. Результат береться з фактичного прогону; очікування не змінюються під реалізацію. Поточне покриття: перевірка відсутності моделі до старту, точних serialNumbers, категорії/локації, одного model entry, journal ID та ізоляції control. Звіт: docs/audits/2026-10-31/nsp-model-race-report.md.",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "FUNCTIONAL",
+      "preconditions": "ERP dev. ADMIN створює власні динамічні A/control з PRODUCE/EQUIPMENT, сировину20/9 та категорію. Cleanup лише власних ID з повторним GET. Для обох запитів обрати ту саму ще відсутню модель з унікальною назвою цього прогону та ту саму власну категорію. Авторизацію прогріти до бар’єра.",
+      "testData": "A: raw=20; контрольна C: той самий raw=9. Два EQUIPMENT POST: одна нова modelName, одна categoryId, amount=2 кожен, workerQty=1, витрата raw=3 на одиницю. Серійні номери унікальні та не перетинаються: A1/A2 і B1/B2. Усі storage/resource/category ID отримані з fixtures.",
+      "expectedResult": "Обидва POST успішні або контрольований409 без часткового результату, після GET і повтору лише відхиленого запиту — два виробництва, чотири обладнання тієї самої моделі/категорії з точними серійними та унікальними непорожніми інвентарними номерами, одна модель, raw=8; control raw=9, без виробництв/обладнання. HTTP500 неприпустимий.",
+      "tags": null,
+      "author": "ai-mcp",
+      "jiraIssueKey": null,
+      "dependencies": null,
+      "automation": true,
+      "apiAutomationIds": [
+        "TC-NSP-OUT-API-006"
+      ],
+      "uiAutomationIds": [],
+      "parameterized": false,
+      "executionStatus": "PASS",
+      "executionStatusSource": "AUTO",
+      "executionStatusAt": "2026-10-31T09:44:08",
+      "executionStatusComment": null,
+      "acceptanceCriterionId": 936,
+      "acId": "AC-06",
+      "featureDbId": 188,
+      "featureId": "REQ-NSP-OUTPUT",
+      "featureTitle": "Несерійне виробництво — місце збереження результату",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Підготувати власні A/C та сировину20/9, категорію; сформувати два payload тієї самої нової моделі з різними серійними номерами.",
+          "expectedText": "Модель ще не існує, загальна потрібна сировина12 не перевищує20; обидва запити валідні."
+        },
+        {
+          "stepOrder": 2,
+          "actionText": "Після прогріву сесії одночасно відправити два POST /non-series-production через barrier; зафіксувати початок/кінець і перевірити перекриття.",
+          "expectedText": "Системного HTTP500 немає; успіх або контрольований409, який можна безпечно повторити після GET."
+        },
+        {
+          "stepOrder": 3,
+          "actionText": "За409 повторити лише відхилений запит після GET. Повторно прочитати виробництва, обладнання та залишки.",
+          "expectedText": "Обидва POST успішні або контрольований409 без часткового результату, після GET і повтору лише відхиленого запиту — два виробництва, чотири обладнання тієї самої моделі/категорії з точними серійними та унікальними непорожніми інвентарними номерами, одна модель, raw=8; control raw=9, без виробництв/обладнання. HTTP500 неприпустимий."
+        },
+        {
+          "stepOrder": 4,
+          "actionText": "Прибрати тільки власні дані й повторити GET видалених виробництв/обладнання та архівованих ресурсів/локацій.",
+          "expectedText": "Cleanup підтверджений; чужі дані не змінені."
+        }
+      ],
+      "createdAt": "2026-10-29T15:24:44.224169",
+      "updatedAt": "2026-10-31T07:47:27.583487"
+    }
+  ]
+}

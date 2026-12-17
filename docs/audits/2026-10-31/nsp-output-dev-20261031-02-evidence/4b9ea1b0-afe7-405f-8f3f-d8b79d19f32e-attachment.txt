@@ -1,0 +1,16 @@
+HTTP/1.1 200 OK
+Cache-Control=no-cache, no-store, max-age=0, must-revalidate
+Content-Length=329
+Content-Type=application/json
+Date=Sat, 31 Oct 2026 09:32:26 GMT
+Expires=0
+Pragma=no-cache
+Strict-Transport-Security=max-age=31536000 ; includeSubDomains
+Vary=Origin
+Vary=Access-Control-Request-Method
+Vary=Access-Control-Request-Headers
+X-Content-Type-Options=nosniff
+X-Frame-Options=DENY
+X-Xss-Protection=0
+
+{"content":[{"id":1207,"name":"nsp-output-3a3929ed-b2eb-4736-a4fc-da7e3ca7cc34","createdAt":"2026-10-31T09:32:18.593561Z","createdBy":"vector","status":"ACTIVE","equipmentCount":4,"categories":[{"id":276,"name":"nsp-output-3a3929ed-b2eb-4736-a4fc-da7e3ca7cc34"}]}],"page":{"size":100,"number":0,"totalElements":1,"totalPages":1}}

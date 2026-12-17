@@ -1,0 +1,18 @@
+{
+  "import": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"runId\": 297,\n  \"matched\": 4,\n  \"created\": 4,\n  \"updated\": 0,\n  \"skippedManual\": 0,\n  \"skippedOutOfScope\": 0,\n  \"unmatched\": [],\n  \"outOfScope\": []\n}"
+      }
+    ]
+  },
+  "verified": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"id\": 297,\n  \"name\": \"AUTO Комірник LOCATION батальйону — ізоляція дочірніх переміщень — dev\",\n  \"status\": \"COMPLETED\",\n  \"environment\": \"dev\",\n  \"version\": null,\n  \"assignee\": \"autotest\",\n  \"testPlanId\": 16,\n  \"testPlanName\": \"AUTO TP REQ-WMS-006\",\n  \"startedAt\": \"2026-10-29T10:09:54.224891\",\n  \"completedAt\": \"2026-10-29T10:09:54.515535\",\n  \"createdAt\": \"2026-10-29T10:09:54.224977\",\n  \"items\": [\n    {\n      \"id\": 19975,\n      \"testId\": \"TC-BAT-REL-001\",\n      \"title\": \"Комірник LOCATION лише на батальйоні не бачить переміщення дочірнього складу\",\n      \"status\": \"PASS\",\n      \"actualResult\": null,\n      \"comment\": null,\n      \"defectId\": null,\n      \"automationTestId\": \"TC-BAT-REL-001\",\n      \"executedAt\": \"2026-10-29T12:07:04\"\n    },\n    {\n      \"id\": 19976,\n      \"testId\": \"TC-BAT-REL-002\",\n      \"title\": \"Комірник SUBTREE LOCATION відкриває журнал батальйону з екіпажем і точкою\",\n      \"status\": \"PASS\",\n      \"actualResult\": null,\n      \"comment\": null,\n      \"defectId\": null,\n      \"automationTestId\": \"TC-BAT-REL-002\",\n      \"executedAt\": \"2026-10-29T12:08:08\"\n    },\n    {\n      \"id\": 19977,\n      \"testId\": \"TC-BAT-REL-003\",\n      \"title\": \"Комірник SUBTREE усіх типів відкриває журнал батальйону\",\n      \"status\": \"PASS\",\n      \"actualResult\": null,\n      \"comment\": null,\n      \"defectId\": null,\n      \"automationTestId\": \"TC-BAT-REL-003\",\n      \"executedAt\": \"2026-10-29T12:05:38\"\n    },\n    {\n      \"id\": 19978,\n      \"testId\": \"TC-BAT-REL-004\",\n      \"title\": \"LOCATION на батальйоні та окремий LOCATION на складі дозволяють обидва переміщення\",\n      \"status\": \"PASS\",\n      \"actualResult\": null,\n      \"comment\": null,\n      \"defectId\": null,\n      \"automationTestId\": \"TC-BAT-REL-004\",\n      \"executedAt\": \"2026-10-29T12:03:44\"\n    }\n  ]\n}"
+      }
+    ]
+  }
+}

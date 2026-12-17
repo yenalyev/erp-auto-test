@@ -1,0 +1,38 @@
+{
+  "endpoint": "http://tcm.lab",
+  "featureId": 31,
+  "acId": 911,
+  "documentationVerified": true,
+  "criteriaVerified": true,
+  "cases": [
+    {
+      "id": 2218,
+      "testId": "TC-BAT-REL-001",
+      "automation": true,
+      "executionStatus": "FAIL",
+      "acId": "AC-17",
+      "featureId": "REQ-WMS-006",
+      "code": "Автотест: com.erp.tests.ui.BattalionRelocationAccessUiTest#keeperLocationOpensBattalion. Код: src/test/java/com/erp/tests/ui/BattalionRelocationAccessUiTest.java. Вимоги docs/REQ-BAT-REL-ACCESS.md. Suites battalion-relocation-access, relocations, regression."
+    },
+    {
+      "id": 2219,
+      "testId": "TC-BAT-REL-002",
+      "automation": true,
+      "executionStatus": "PASS",
+      "acId": "AC-17",
+      "featureId": "REQ-WMS-006",
+      "code": "Автотест: com.erp.tests.ui.BattalionRelocationAccessUiTest#keeperLocationSubtreeOpensBattalion. Код: src/test/java/com/erp/tests/ui/BattalionRelocationAccessUiTest.java. Вимоги docs/REQ-BAT-REL-ACCESS.md. Suites battalion-relocation-access, relocations, regression."
+    },
+    {
+      "id": 2220,
+      "testId": "TC-BAT-REL-003",
+      "automation": true,
+      "executionStatus": "PASS",
+      "acId": "AC-17",
+      "featureId": "REQ-WMS-006",
+      "code": "Автотест: com.erp.tests.ui.BattalionRelocationAccessUiTest#keeperFullSubtreeOpensBattalion. Код: src/test/java/com/erp/tests/ui/BattalionRelocationAccessUiTest.java. Вимоги docs/REQ-BAT-REL-ACCESS.md. Suites battalion-relocation-access, relocations, regression."
+    }
+  ],
+  "finalRunId": 204,
+  "historicalRunId": 203
+}

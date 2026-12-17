@@ -1,0 +1,369 @@
+{
+  "summary": {
+    "ignored": "0",
+    "total": "6",
+    "passed": "6",
+    "failed": "0",
+    "skipped": "0"
+  },
+  "screenshots": [
+    {
+      "testId": "TC-UI-CREW-RET-002",
+      "label": "TC-UI-CREW-RET-002 — form before submit",
+      "file": "TC-UI-CREW-RET-002-0.png"
+    },
+    {
+      "testId": "TC-UI-CREW-RET-002",
+      "label": "TC-UI-CREW-RET-002 — received tab",
+      "file": "TC-UI-CREW-RET-002-1.png"
+    },
+    {
+      "testId": "TC-UI-CREW-RET-002",
+      "label": "TC-UI-CREW-RET-002 - final state",
+      "file": "TC-UI-CREW-RET-002-2.png"
+    },
+    {
+      "testId": "TC-UI-CREW-RET-007",
+      "label": "TC-UI-CREW-RET-007 — 1440 filled",
+      "file": "TC-UI-CREW-RET-007-0.png"
+    },
+    {
+      "testId": "TC-UI-CREW-RET-007",
+      "label": "TC-UI-CREW-RET-007 — 390 filled",
+      "file": "TC-UI-CREW-RET-007-1.png"
+    },
+    {
+      "testId": "TC-UI-CREW-RET-007",
+      "label": "TC-UI-CREW-RET-007 - final state",
+      "file": "TC-UI-CREW-RET-007-2.png"
+    },
+    {
+      "testId": "TC-UI-CREW-RET-003",
+      "label": "TC-UI-CREW-RET-003 — form before submit",
+      "file": "TC-UI-CREW-RET-003-0.png"
+    },
+    {
+      "testId": "TC-UI-CREW-RET-003",
+      "label": "TC-UI-CREW-RET-003 — received tab",
+      "file": "TC-UI-CREW-RET-003-1.png"
+    },
+    {
+      "testId": "TC-UI-CREW-RET-003",
+      "label": "TC-UI-CREW-RET-003 - final state",
+      "file": "TC-UI-CREW-RET-003-2.png"
+    },
+    {
+      "testId": "TC-UI-CREW-RET-001",
+      "label": "TC-UI-CREW-RET-001 — journal CTA",
+      "file": "TC-UI-CREW-RET-001-0.png"
+    },
+    {
+      "testId": "TC-UI-CREW-RET-001",
+      "label": "TC-UI-CREW-RET-001 - final state",
+      "file": "TC-UI-CREW-RET-001-1.png"
+    },
+    {
+      "testId": "TC-UI-CREW-RET-006",
+      "label": "TC-UI-CREW-RET-006 — 1440 filled",
+      "file": "TC-UI-CREW-RET-006-0.png"
+    },
+    {
+      "testId": "TC-UI-CREW-RET-006",
+      "label": "TC-UI-CREW-RET-006 — 390 filled",
+      "file": "TC-UI-CREW-RET-006-1.png"
+    },
+    {
+      "testId": "TC-UI-CREW-RET-006",
+      "label": "TC-UI-CREW-RET-006 - final state",
+      "file": "TC-UI-CREW-RET-006-2.png"
+    },
+    {
+      "testId": "TC-UI-CREW-RET-005",
+      "label": "TC-UI-CREW-RET-005 — 1440 initial",
+      "file": "TC-UI-CREW-RET-005-0.png"
+    },
+    {
+      "testId": "TC-UI-CREW-RET-005",
+      "label": "TC-UI-CREW-RET-005 — 1440 reload",
+      "file": "TC-UI-CREW-RET-005-1.png"
+    },
+    {
+      "testId": "TC-UI-CREW-RET-005",
+      "label": "TC-UI-CREW-RET-005 — 390 initial",
+      "file": "TC-UI-CREW-RET-005-2.png"
+    },
+    {
+      "testId": "TC-UI-CREW-RET-005",
+      "label": "TC-UI-CREW-RET-005 — 390 reload",
+      "file": "TC-UI-CREW-RET-005-3.png"
+    },
+    {
+      "testId": "TC-UI-CREW-RET-005",
+      "label": "TC-UI-CREW-RET-005 - final state",
+      "file": "TC-UI-CREW-RET-005-4.png"
+    }
+  ],
+  "configurations": [
+    {
+      "is-config": "true",
+      "signature": "globalSetup()[pri:0, instance:com.erp.tests.ui.CrewReturnUITest@65c5bf0e]",
+      "started-at": "2026-11-21T09:47:59 EET",
+      "name": "globalSetup",
+      "finished-at": "2026-11-21T09:48:11 EET",
+      "duration-ms": "11443",
+      "status": "PASS"
+    },
+    {
+      "is-config": "true",
+      "signature": "baseTestClassSetup()[pri:0, instance:com.erp.tests.ui.CrewReturnUITest@65c5bf0e]",
+      "started-at": "2026-11-21T09:48:11 EET",
+      "name": "baseTestClassSetup",
+      "finished-at": "2026-11-21T09:48:50 EET",
+      "duration-ms": "39490",
+      "status": "PASS"
+    },
+    {
+      "is-config": "true",
+      "signature": "testSetup()[pri:0, instance:com.erp.tests.ui.CrewReturnUITest@65c5bf0e]",
+      "started-at": "2026-11-21T09:48:50 EET",
+      "name": "testSetup",
+      "finished-at": "2026-11-21T09:48:50 EET",
+      "duration-ms": "174",
+      "status": "PASS"
+    },
+    {
+      "is-config": "true",
+      "signature": "prepareUiSession()[pri:0, instance:com.erp.tests.ui.CrewReturnUITest@65c5bf0e]",
+      "started-at": "2026-11-21T09:48:51 EET",
+      "name": "prepareUiSession",
+      "finished-at": "2026-11-21T09:48:54 EET",
+      "duration-ms": "3128",
+      "status": "PASS"
+    },
+    {
+      "is-config": "true",
+      "signature": "uiTestTeardown()[pri:0, instance:com.erp.tests.ui.CrewReturnUITest@65c5bf0e]",
+      "started-at": "2026-11-21T09:48:56 EET",
+      "name": "uiTestTeardown",
+      "finished-at": "2026-11-21T09:48:56 EET",
+      "duration-ms": "12",
+      "status": "PASS"
+    },
+    {
+      "is-config": "true",
+      "signature": "testTeardown()[pri:0, instance:com.erp.tests.ui.CrewReturnUITest@65c5bf0e]",
+      "started-at": "2026-11-21T09:48:56 EET",
+      "name": "testTeardown",
+      "finished-at": "2026-11-21T09:48:56 EET",
+      "duration-ms": "1",
+      "status": "PASS"
+    },
+    {
+      "is-config": "true",
+      "signature": "testSetup()[pri:0, instance:com.erp.tests.ui.CrewReturnUITest@65c5bf0e]",
+      "started-at": "2026-11-21T09:48:56 EET",
+      "name": "testSetup",
+      "finished-at": "2026-11-21T09:48:56 EET",
+      "duration-ms": "148",
+      "status": "PASS"
+    },
+    {
+      "is-config": "true",
+      "signature": "prepareUiSession()[pri:0, instance:com.erp.tests.ui.CrewReturnUITest@65c5bf0e]",
+      "started-at": "2026-11-21T09:48:56 EET",
+      "name": "prepareUiSession",
+      "finished-at": "2026-11-21T09:48:56 EET",
+      "duration-ms": "31",
+      "status": "PASS"
+    },
+    {
+      "is-config": "true",
+      "signature": "uiTestTeardown()[pri:0, instance:com.erp.tests.ui.CrewReturnUITest@65c5bf0e]",
+      "started-at": "2026-11-21T09:49:06 EET",
+      "name": "uiTestTeardown",
+      "finished-at": "2026-11-21T09:49:06 EET",
+      "duration-ms": "9",
+      "status": "PASS"
+    },
+    {
+      "is-config": "true",
+      "signature": "testTeardown()[pri:0, instance:com.erp.tests.ui.CrewReturnUITest@65c5bf0e]",
+      "started-at": "2026-11-21T09:49:06 EET",
+      "name": "testTeardown",
+      "finished-at": "2026-11-21T09:49:06 EET",
+      "duration-ms": "1",
+      "status": "PASS"
+    },
+    {
+      "is-config": "true",
+      "signature": "testSetup()[pri:0, instance:com.erp.tests.ui.CrewReturnUITest@65c5bf0e]",
+      "started-at": "2026-11-21T09:49:06 EET",
+      "name": "testSetup",
+      "finished-at": "2026-11-21T09:49:06 EET",
+      "duration-ms": "131",
+      "status": "PASS"
+    },
+    {
+      "is-config": "true",
+      "signature": "prepareUiSession()[pri:0, instance:com.erp.tests.ui.CrewReturnUITest@65c5bf0e]",
+      "started-at": "2026-11-21T09:49:06 EET",
+      "name": "prepareUiSession",
+      "finished-at": "2026-11-21T09:49:06 EET",
+      "duration-ms": "17",
+      "status": "PASS"
+    },
+    {
+      "is-config": "true",
+      "signature": "uiTestTeardown()[pri:0, instance:com.erp.tests.ui.CrewReturnUITest@65c5bf0e]",
+      "started-at": "2026-11-21T09:49:14 EET",
+      "name": "uiTestTeardown",
+      "finished-at": "2026-11-21T09:49:14 EET",
+      "duration-ms": "8",
+      "status": "PASS"
+    },
+    {
+      "is-config": "true",
+      "signature": "testTeardown()[pri:0, instance:com.erp.tests.ui.CrewReturnUITest@65c5bf0e]",
+      "started-at": "2026-11-21T09:49:14 EET",
+      "name": "testTeardown",
+      "finished-at": "2026-11-21T09:49:14 EET",
+      "duration-ms": "2",
+      "status": "PASS"
+    },
+    {
+      "is-config": "true",
+      "signature": "testSetup()[pri:0, instance:com.erp.tests.ui.CrewReturnUITest@65c5bf0e]",
+      "started-at": "2026-11-21T09:49:14 EET",
+      "name": "testSetup",
+      "finished-at": "2026-11-21T09:49:14 EET",
+      "duration-ms": "140",
+      "status": "PASS"
+    },
+    {
+      "is-config": "true",
+      "signature": "prepareUiSession()[pri:0, instance:com.erp.tests.ui.CrewReturnUITest@65c5bf0e]",
+      "started-at": "2026-11-21T09:49:14 EET",
+      "name": "prepareUiSession",
+      "finished-at": "2026-11-21T09:49:14 EET",
+      "duration-ms": "17",
+      "status": "PASS"
+    },
+    {
+      "is-config": "true",
+      "signature": "uiTestTeardown()[pri:0, instance:com.erp.tests.ui.CrewReturnUITest@65c5bf0e]",
+      "started-at": "2026-11-21T09:49:21 EET",
+      "name": "uiTestTeardown",
+      "finished-at": "2026-11-21T09:49:21 EET",
+      "duration-ms": "7",
+      "status": "PASS"
+    },
+    {
+      "is-config": "true",
+      "signature": "testTeardown()[pri:0, instance:com.erp.tests.ui.CrewReturnUITest@65c5bf0e]",
+      "started-at": "2026-11-21T09:49:21 EET",
+      "name": "testTeardown",
+      "finished-at": "2026-11-21T09:49:21 EET",
+      "duration-ms": "1",
+      "status": "PASS"
+    },
+    {
+      "is-config": "true",
+      "signature": "testSetup()[pri:0, instance:com.erp.tests.ui.CrewReturnUITest@65c5bf0e]",
+      "started-at": "2026-11-21T09:49:21 EET",
+      "name": "testSetup",
+      "finished-at": "2026-11-21T09:49:21 EET",
+      "duration-ms": "114",
+      "status": "PASS"
+    },
+    {
+      "is-config": "true",
+      "signature": "prepareUiSession()[pri:0, instance:com.erp.tests.ui.CrewReturnUITest@65c5bf0e]",
+      "started-at": "2026-11-21T09:49:21 EET",
+      "name": "prepareUiSession",
+      "finished-at": "2026-11-21T09:49:21 EET",
+      "duration-ms": "15",
+      "status": "PASS"
+    },
+    {
+      "is-config": "true",
+      "signature": "uiTestTeardown()[pri:0, instance:com.erp.tests.ui.CrewReturnUITest@65c5bf0e]",
+      "started-at": "2026-11-21T09:49:28 EET",
+      "name": "uiTestTeardown",
+      "finished-at": "2026-11-21T09:49:28 EET",
+      "duration-ms": "5",
+      "status": "PASS"
+    },
+    {
+      "is-config": "true",
+      "signature": "testTeardown()[pri:0, instance:com.erp.tests.ui.CrewReturnUITest@65c5bf0e]",
+      "started-at": "2026-11-21T09:49:28 EET",
+      "name": "testTeardown",
+      "finished-at": "2026-11-21T09:49:28 EET",
+      "duration-ms": "1",
+      "status": "PASS"
+    },
+    {
+      "is-config": "true",
+      "signature": "testSetup()[pri:0, instance:com.erp.tests.ui.CrewReturnUITest@65c5bf0e]",
+      "started-at": "2026-11-21T09:49:28 EET",
+      "name": "testSetup",
+      "finished-at": "2026-11-21T09:49:28 EET",
+      "duration-ms": "118",
+      "status": "PASS"
+    },
+    {
+      "is-config": "true",
+      "signature": "prepareUiSession()[pri:0, instance:com.erp.tests.ui.CrewReturnUITest@65c5bf0e]",
+      "started-at": "2026-11-21T09:49:28 EET",
+      "name": "prepareUiSession",
+      "finished-at": "2026-11-21T09:49:29 EET",
+      "duration-ms": "431",
+      "status": "PASS"
+    },
+    {
+      "is-config": "true",
+      "signature": "uiTestTeardown()[pri:0, instance:com.erp.tests.ui.CrewReturnUITest@65c5bf0e]",
+      "started-at": "2026-11-21T09:49:35 EET",
+      "name": "uiTestTeardown",
+      "finished-at": "2026-11-21T09:49:35 EET",
+      "duration-ms": "6",
+      "status": "PASS"
+    },
+    {
+      "is-config": "true",
+      "signature": "testTeardown()[pri:0, instance:com.erp.tests.ui.CrewReturnUITest@65c5bf0e]",
+      "started-at": "2026-11-21T09:49:35 EET",
+      "name": "testTeardown",
+      "finished-at": "2026-11-21T09:49:35 EET",
+      "duration-ms": "1",
+      "status": "PASS"
+    },
+    {
+      "is-config": "true",
+      "signature": "cleanupCrewReturnArtifacts()[pri:0, instance:com.erp.tests.ui.CrewReturnUITest@65c5bf0e]",
+      "started-at": "2026-11-21T09:49:35 EET",
+      "name": "cleanupCrewReturnArtifacts",
+      "finished-at": "2026-11-21T09:49:55 EET",
+      "duration-ms": "20100",
+      "status": "PASS"
+    },
+    {
+      "is-config": "true",
+      "signature": "classTeardown()[pri:0, instance:com.erp.tests.ui.CrewReturnUITest@65c5bf0e]",
+      "started-at": "2026-11-21T09:49:55 EET",
+      "name": "classTeardown",
+      "finished-at": "2026-11-21T09:49:55 EET",
+      "duration-ms": "7",
+      "status": "PASS"
+    },
+    {
+      "is-config": "true",
+      "signature": "globalTeardown()[pri:0, instance:com.erp.tests.ui.CrewReturnUITest@65c5bf0e]",
+      "started-at": "2026-11-21T09:49:55 EET",
+      "name": "globalTeardown",
+      "finished-at": "2026-11-21T09:49:55 EET",
+      "duration-ms": "247",
+      "status": "PASS"
+    }
+  ]
+}

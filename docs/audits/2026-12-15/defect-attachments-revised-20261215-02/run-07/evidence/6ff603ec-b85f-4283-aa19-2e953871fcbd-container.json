@@ -1,0 +1,35 @@
+{
+  "uuid": "6ff603ec-b85f-4283-aa19-2e953871fcbd",
+  "name": "com.erp.tests.BaseTest.testTeardown",
+  "children": [
+    "fbee5b04-4dc3-4ef1-9c47-d202e09bcac4"
+  ],
+  "description": "",
+  "befores": [],
+  "afters": [
+    {
+      "name": "testTeardown",
+      "status": "passed",
+      "stage": "finished",
+      "description": "",
+      "steps": [
+        {
+          "name": "Cleanup test data",
+          "status": "passed",
+          "stage": "finished",
+          "steps": [],
+          "attachments": [],
+          "parameters": [],
+          "start": 1797339784191,
+          "stop": 1797339784191
+        }
+      ],
+      "attachments": [],
+      "parameters": [],
+      "start": 1797339784191,
+      "stop": 1797339784191
+    }
+  ],
+  "start": 1797339784191,
+  "stop": 1797339784191
+}

@@ -1,0 +1,113 @@
+{
+  "runId": "resource-subtree-dev-20261028-01",
+  "testng": {
+    "ignored": "0",
+    "total": "3",
+    "passed": "3",
+    "failed": "0",
+    "skipped": "0"
+  },
+  "cleanup": [
+    {
+      "method": "restoreActorSlot",
+      "status": "PASS"
+    },
+    {
+      "method": "restoreActorSlot",
+      "status": "PASS"
+    },
+    {
+      "method": "restoreActorSlot",
+      "status": "PASS"
+    },
+    {
+      "method": "cleanupAccessData",
+      "status": "PASS"
+    },
+    {
+      "method": "globalTeardown",
+      "status": "PASS"
+    }
+  ],
+  "attachments": [
+    {
+      "name": "SUBTREE parent history JSON",
+      "source": "7c3d7828-9be9-4c51-bc62-217af7851924-attachment.json",
+      "type": "application/json"
+    },
+    {
+      "name": "SUBTREE expected history snapshot",
+      "source": "a71630cf-5c19-4ba1-9e9a-ce4cbca15deb-attachment.json",
+      "type": "application/json"
+    },
+    {
+      "name": "Browser export URL",
+      "source": "df1fa412-91ef-4a98-bd3e-953e6d6bc614-attachment.txt",
+      "type": "text/plain"
+    },
+    {
+      "name": "SUBTREE resource export comparison",
+      "source": "fc79a88d-a2fe-4302-8208-efc65cd10099-attachment.json",
+      "type": "application/json"
+    },
+    {
+      "name": "Browser export URL",
+      "source": "238c9b8d-8ec3-4cb6-809b-1bb168980b1a-attachment.txt",
+      "type": "text/plain"
+    }
+  ],
+  "exports": {
+    "location-parent-api.xlsx.rows.json": {
+      "rows": 1,
+      "amount": 7.0,
+      "resources": [
+        "hist-tabs-access-parent-resource-_1793186004539_T1"
+      ]
+    },
+    "location-parent-ui.xlsx.rows.json": {
+      "rows": 1,
+      "amount": 7.0,
+      "resources": [
+        "hist-tabs-access-parent-resource-_1793186004539_T1"
+      ]
+    },
+    "subtree-children-api.xlsx.rows.json": {
+      "rows": 2,
+      "amount": 6.0,
+      "resources": [
+        "hist-tabs-access-a-resource-_1793185965454_T1",
+        "hist-tabs-access-b-resource-_1793185974957_T1"
+      ]
+    },
+    "subtree-explicit-descendants-control.xlsx.rows.json": {
+      "rows": 4,
+      "amount": 24.0,
+      "resources": [
+        "hist-tabs-access-parent-resource-_1793186004539_T1",
+        "hist-tabs-access-a-resource-_1793185965454_T1",
+        "hist-tabs-access-b-resource-_1793185974957_T1",
+        "hist-tabs-access-grandchild-resource-_1793186038388_T1"
+      ]
+    },
+    "subtree-parent-api.xlsx.rows.json": {
+      "rows": 4,
+      "amount": 24.0,
+      "resources": [
+        "hist-tabs-access-parent-resource-_1793186004539_T1",
+        "hist-tabs-access-a-resource-_1793185965454_T1",
+        "hist-tabs-access-b-resource-_1793185974957_T1",
+        "hist-tabs-access-grandchild-resource-_1793186038388_T1"
+      ]
+    },
+    "subtree-parent-ui.xlsx.rows.json": {
+      "rows": 4,
+      "amount": 24.0,
+      "resources": [
+        "hist-tabs-access-parent-resource-_1793186004539_T1",
+        "hist-tabs-access-a-resource-_1793185965454_T1",
+        "hist-tabs-access-b-resource-_1793185974957_T1",
+        "hist-tabs-access-grandchild-resource-_1793186038388_T1"
+      ]
+    }
+  }
+}

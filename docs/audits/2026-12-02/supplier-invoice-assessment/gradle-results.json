@@ -1,0 +1,726 @@
+{
+  "backendRevision": "279ed5287620fc38907c2b1efe492baab46dff9a",
+  "environment": "local Gradle and PostgreSQL 17.0 Testcontainers",
+  "counts": {
+    "SKIP": 0,
+    "PASS": 140,
+    "FAIL": 0
+  },
+  "runs": [
+    {
+      "name": "Supplier invoice integration tests",
+      "cases": [
+        {
+          "Class": "org.pm.tk.access.methodsecurity.SupplierDocumentsAccessIT",
+          "Test": "globalDocumentKeysRenderWithoutALocation()",
+          "Status": "PASS"
+        },
+        {
+          "Class": "org.pm.tk.access.methodsecurity.SupplierDocumentsAccessIT",
+          "Test": "serviceHeadListsActiveSuppliersWithoutLocationAccess()",
+          "Status": "PASS"
+        },
+        {
+          "Class": "org.pm.tk.access.methodsecurity.SupplierDocumentsAccessIT",
+          "Test": "serviceHeadHoldsTheInvoicesOfItsServiceOnly()",
+          "Status": "PASS"
+        },
+        {
+          "Class": "org.pm.tk.access.methodsecurity.SupplierDocumentsAccessIT",
+          "Test": "servicesAreHiddenFromUsersWithoutDocumentKeys()",
+          "Status": "PASS"
+        },
+        {
+          "Class": "org.pm.tk.access.methodsecurity.SupplierDocumentsAccessIT",
+          "Test": "serviceHeadListsTheServices()",
+          "Status": "PASS"
+        },
+        {
+          "Class": "org.pm.tk.access.methodsecurity.SupplierDocumentsAccessIT",
+          "Test": "storekeeperWhoMatchesReceiptsListsTheServices()",
+          "Status": "PASS"
+        },
+        {
+          "Class": "org.pm.tk.access.methodsecurity.SupplierDocumentsAccessIT",
+          "Test": "invoiceKeysAtALocationWithoutTheServiceFunctionGrantNothing()",
+          "Status": "PASS"
+        },
+        {
+          "Class": "org.pm.tk.access.methodsecurity.SupplierDocumentsAccessIT",
+          "Test": "configureKeyAppliesTheSupplierSettings()",
+          "Status": "PASS"
+        },
+        {
+          "Class": "org.pm.tk.controller.supplierinvoice.BatchMovementIT",
+          "Test": "storekeeperSeesOnlyBatchesReceivedAtTheirLocation()",
+          "Status": "PASS"
+        },
+        {
+          "Class": "org.pm.tk.controller.supplierinvoice.BatchMovementIT",
+          "Test": "receiptShowsWhichInvoicesCoverIt()",
+          "Status": "PASS"
+        },
+        {
+          "Class": "org.pm.tk.controller.supplierinvoice.BatchMovementIT",
+          "Test": "serviceHeadSeesBatchesMatchedToTheirInvoices()",
+          "Status": "PASS"
+        },
+        {
+          "Class": "org.pm.tk.controller.supplierinvoice.BatchMovementIT",
+          "Test": "batchSplitAcrossProductionTransferAndHandOutAddsUp()",
+          "Status": "PASS"
+        },
+        {
+          "Class": "org.pm.tk.controller.supplierinvoice.BatchMovementIT",
+          "Test": "movementIsClosedToUsersWithoutDocumentsOrInspector()",
+          "Status": "PASS"
+        },
+        {
+          "Class": "org.pm.tk.controller.supplierinvoice.BatchMovementIT",
+          "Test": "batchFedByTwoReceiptsIsShared()",
+          "Status": "PASS"
+        },
+        {
+          "Class": "org.pm.tk.controller.supplierinvoice.ReceiptDocumentsJournalIT",
+          "Test": "equipmentReceiptCountsUnits()",
+          "Status": "PASS"
+        },
+        {
+          "Class": "org.pm.tk.controller.supplierinvoice.ReceiptDocumentsJournalIT",
+          "Test": "receiptDetailListsLinksAndOpenInvoicesOfTheSupplier()",
+          "Status": "PASS"
+        },
+        {
+          "Class": "org.pm.tk.controller.supplierinvoice.ReceiptDocumentsJournalIT",
+          "Test": "receiptOfAnUntrackedSupplierIsOptionalUntilCovered()",
+          "Status": "PASS"
+        },
+        {
+          "Class": "org.pm.tk.controller.supplierinvoice.ReceiptDocumentsJournalIT",
+          "Test": "documentsColumnFollowsTheCoverage()",
+          "Status": "PASS"
+        },
+        {
+          "Class": "org.pm.tk.controller.supplierinvoice.ReceiptDocumentsJournalIT",
+          "Test": "internalRelocationHasNoDocuments()",
+          "Status": "PASS"
+        },
+        {
+          "Class": "org.pm.tk.controller.supplierinvoice.ReceiptDocumentsJournalIT",
+          "Test": "filterSelectsEachDocumentState()",
+          "Status": "PASS"
+        },
+        {
+          "Class": "org.pm.tk.controller.supplierinvoice.SupplierDocumentsControlIT",
+          "Test": "settingsScreenListsTrackedSuppliersOnly()",
+          "Status": "PASS"
+        },
+        {
+          "Class": "org.pm.tk.controller.supplierinvoice.SupplierDocumentsControlIT",
+          "Test": "storekeeperSeesTheReceiptsOfTheirLocationOnly()",
+          "Status": "PASS"
+        },
+        {
+          "Class": "org.pm.tk.controller.supplierinvoice.SupplierDocumentsControlIT",
+          "Test": "uncoveredEquipmentUnitsAreListed()",
+          "Status": "PASS"
+        },
+        {
+          "Class": "org.pm.tk.controller.supplierinvoice.SupplierDocumentsControlIT",
+          "Test": "enteredInvoiceLinesWaitingForGoodsAreListed()",
+          "Status": "PASS"
+        },
+        {
+          "Class": "org.pm.tk.controller.supplierinvoice.SupplierDocumentsControlIT",
+          "Test": "fullyCoveredReceiptLeavesTheList()",
+          "Status": "PASS"
+        },
+        {
+          "Class": "org.pm.tk.controller.supplierinvoice.SupplierDocumentsControlIT",
+          "Test": "controlIsClosedToUsersWithoutDocumentsOrReceipts()",
+          "Status": "PASS"
+        },
+        {
+          "Class": "org.pm.tk.controller.supplierinvoice.SupplierDocumentsControlIT",
+          "Test": "optionalReceiptsStayOutOfControl()",
+          "Status": "PASS"
+        },
+        {
+          "Class": "org.pm.tk.controller.supplierinvoice.SupplierDocumentsControlIT",
+          "Test": "openLinesFollowServiceVisibility()",
+          "Status": "PASS"
+        },
+        {
+          "Class": "org.pm.tk.controller.supplierinvoice.SupplierDocumentsControlIT",
+          "Test": "receiptsFromTheStartDateOnAreControlled()",
+          "Status": "PASS"
+        },
+        {
+          "Class": "org.pm.tk.controller.supplierinvoice.SupplierDocumentsControlIT",
+          "Test": "filtersNarrowByLocationAndDate()",
+          "Status": "PASS"
+        },
+        {
+          "Class": "org.pm.tk.controller.supplierinvoice.SupplierDocumentsControlIT",
+          "Test": "partlyCoveredReceiptShowsWhatStaysUncovered()",
+          "Status": "PASS"
+        },
+        {
+          "Class": "org.pm.tk.controller.supplierinvoice.SupplierInvoiceCloseIT",
+          "Test": "invoiceThatIsNotMatchedExactlyStaysOpen()",
+          "Status": "PASS"
+        },
+        {
+          "Class": "org.pm.tk.controller.supplierinvoice.SupplierInvoiceCloseIT",
+          "Test": "cancelRemovesTheLinksAndGivesTheCoverageBack()",
+          "Status": "PASS"
+        },
+        {
+          "Class": "org.pm.tk.controller.supplierinvoice.SupplierInvoiceCloseIT",
+          "Test": "closingNeedsTheCloseKey()",
+          "Status": "PASS"
+        },
+        {
+          "Class": "org.pm.tk.controller.supplierinvoice.SupplierInvoiceCloseIT",
+          "Test": "closedInvoiceFreezesItsLinks()",
+          "Status": "PASS"
+        },
+        {
+          "Class": "org.pm.tk.controller.supplierinvoice.SupplierInvoiceCloseIT",
+          "Test": "reopenNeedsAReasonAndKeepsTheLinks()",
+          "Status": "PASS"
+        },
+        {
+          "Class": "org.pm.tk.controller.supplierinvoice.SupplierInvoiceCloseIT",
+          "Test": "closerWithoutAccessToOneLinkedReceiptIsRefused()",
+          "Status": "PASS"
+        },
+        {
+          "Class": "org.pm.tk.controller.supplierinvoice.SupplierInvoiceCloseIT",
+          "Test": "exactInvoiceClosesAndShowsWhatStaysUncovered()",
+          "Status": "PASS"
+        },
+        {
+          "Class": "org.pm.tk.controller.supplierinvoice.SupplierInvoiceDuplicateIT",
+          "Test": "anotherDateOrSupplierIsNotADuplicate()",
+          "Status": "PASS"
+        },
+        {
+          "Class": "org.pm.tk.controller.supplierinvoice.SupplierInvoiceDuplicateIT",
+          "Test": "checkAsYouTypeNamesTheExistingInvoice()",
+          "Status": "PASS"
+        },
+        {
+          "Class": "org.pm.tk.controller.supplierinvoice.SupplierInvoiceDuplicateIT",
+          "Test": "cancelledInvoiceFreesItsNumber()",
+          "Status": "PASS"
+        },
+        {
+          "Class": "org.pm.tk.controller.supplierinvoice.SupplierInvoiceDuplicateIT",
+          "Test": "renamingIntoAnExistingNumberIsRefused()",
+          "Status": "PASS"
+        },
+        {
+          "Class": "org.pm.tk.controller.supplierinvoice.SupplierInvoiceDuplicateIT",
+          "Test": "sameSupplierNumberAndDateIsRefusedWhateverTheCaseAndSpaces()",
+          "Status": "PASS"
+        },
+        {
+          "Class": "org.pm.tk.controller.supplierinvoice.SupplierInvoiceDuplicateIT",
+          "Test": "draftBlocksADuplicateToo()",
+          "Status": "PASS"
+        },
+        {
+          "Class": "org.pm.tk.controller.supplierinvoice.SupplierInvoiceEquipmentMatchingIT",
+          "Test": "unitAlreadyLinkedElsewhereIsRefused()",
+          "Status": "PASS"
+        },
+        {
+          "Class": "org.pm.tk.controller.supplierinvoice.SupplierInvoiceEquipmentMatchingIT",
+          "Test": "unitOfAnotherModelIsNoCandidateAndIsRefused()",
+          "Status": "PASS"
+        },
+        {
+          "Class": "org.pm.tk.controller.supplierinvoice.SupplierInvoiceEquipmentMatchingIT",
+          "Test": "unitsOfAnAutoFinishedReceiptAreMatchedOneByOne()",
+          "Status": "PASS"
+        },
+        {
+          "Class": "org.pm.tk.controller.supplierinvoice.SupplierInvoiceEquipmentMatchingIT",
+          "Test": "moreUnitsThanDeclaredAreRefused()",
+          "Status": "PASS"
+        },
+        {
+          "Class": "org.pm.tk.controller.supplierinvoice.SupplierInvoiceEquipmentMatchingIT",
+          "Test": "unitIsLinkedInAmountOne()",
+          "Status": "PASS"
+        },
+        {
+          "Class": "org.pm.tk.controller.supplierinvoice.SupplierInvoiceLifecycleIT",
+          "Test": "staleVersionIsRefused()",
+          "Status": "PASS"
+        },
+        {
+          "Class": "org.pm.tk.controller.supplierinvoice.SupplierInvoiceLifecycleIT",
+          "Test": "enteredInvoiceKeepsItsLinesFilesAndHistory()",
+          "Status": "PASS"
+        },
+        {
+          "Class": "org.pm.tk.controller.supplierinvoice.SupplierInvoiceLifecycleIT",
+          "Test": "documentDateCannotBeInTheFuture()",
+          "Status": "PASS"
+        },
+        {
+          "Class": "org.pm.tk.controller.supplierinvoice.SupplierInvoiceLifecycleIT",
+          "Test": "cancelledInvoiceStaysReadOnly()",
+          "Status": "PASS"
+        },
+        {
+          "Class": "org.pm.tk.controller.supplierinvoice.SupplierInvoiceLifecycleIT",
+          "Test": "enteringNeedsAScan()",
+          "Status": "PASS"
+        },
+        {
+          "Class": "org.pm.tk.controller.supplierinvoice.SupplierInvoiceLifecycleIT",
+          "Test": "onlyADraftIsDeleted()",
+          "Status": "PASS"
+        },
+        {
+          "Class": "org.pm.tk.controller.supplierinvoice.SupplierInvoiceLifecycleIT",
+          "Test": "serviceOnAnEnteredInvoiceCannotBeArchived()",
+          "Status": "PASS"
+        },
+        {
+          "Class": "org.pm.tk.controller.supplierinvoice.SupplierInvoiceLifecycleIT",
+          "Test": "editsAreRecordedBeforeAndAfter()",
+          "Status": "PASS"
+        },
+        {
+          "Class": "org.pm.tk.controller.supplierinvoice.SupplierInvoiceLifecycleIT",
+          "Test": "equipmentIsDeclaredInWholeUnits()",
+          "Status": "PASS"
+        },
+        {
+          "Class": "org.pm.tk.controller.supplierinvoice.SupplierInvoiceLifecycleIT",
+          "Test": "aLocationThatIsNotAServiceIsRefused()",
+          "Status": "PASS"
+        },
+        {
+          "Class": "org.pm.tk.controller.supplierinvoice.SupplierInvoiceLifecycleIT",
+          "Test": "lastScanOfAnEnteredInvoiceStays()",
+          "Status": "PASS"
+        },
+        {
+          "Class": "org.pm.tk.controller.supplierinvoice.SupplierInvoiceLifecycleIT",
+          "Test": "serviceOfADraftOnlyMayBeArchived()",
+          "Status": "PASS"
+        },
+        {
+          "Class": "org.pm.tk.controller.supplierinvoice.SupplierInvoiceLifecycleIT",
+          "Test": "draftNeedsANumberAndAService()",
+          "Status": "PASS"
+        },
+        {
+          "Class": "org.pm.tk.controller.supplierinvoice.SupplierInvoiceMatchingConcurrencyIT",
+          "Test": "editWaitingBehindALinkIsRefusedAsStale()",
+          "Status": "PASS"
+        },
+        {
+          "Class": "org.pm.tk.controller.supplierinvoice.SupplierInvoiceMatchingConcurrencyIT",
+          "Test": "twoLinksThatTogetherExceedTheReceiptLetOnlyOneThrough()",
+          "Status": "PASS"
+        },
+        {
+          "Class": "org.pm.tk.controller.supplierinvoice.SupplierInvoiceMatchingIT",
+          "Test": "receiptsOfOtherSuppliersOrItemsAreNoCandidates()",
+          "Status": "PASS"
+        },
+        {
+          "Class": "org.pm.tk.controller.supplierinvoice.SupplierInvoiceMatchingIT",
+          "Test": "accountingNameIsRefinedWhileMatching()",
+          "Status": "PASS"
+        },
+        {
+          "Class": "org.pm.tk.controller.supplierinvoice.SupplierInvoiceMatchingIT",
+          "Test": "draftIsNotMatched()",
+          "Status": "PASS"
+        },
+        {
+          "Class": "org.pm.tk.controller.supplierinvoice.SupplierInvoiceMatchingIT",
+          "Test": "readerOfALinkedReceiptSeesTheInvoiceWithItsOwnLinksOnly()",
+          "Status": "PASS"
+        },
+        {
+          "Class": "org.pm.tk.controller.supplierinvoice.SupplierInvoiceMatchingIT",
+          "Test": "oneSubmitSplitsTheLineBetweenTwoDeliveries()",
+          "Status": "PASS"
+        },
+        {
+          "Class": "org.pm.tk.controller.supplierinvoice.SupplierInvoiceMatchingIT",
+          "Test": "unlinkingReleasesTheCoverageAndIsRecorded()",
+          "Status": "PASS"
+        },
+        {
+          "Class": "org.pm.tk.controller.supplierinvoice.SupplierInvoiceMatchingIT",
+          "Test": "coverageCountsOverEveryInvoice()",
+          "Status": "PASS"
+        },
+        {
+          "Class": "org.pm.tk.controller.supplierinvoice.SupplierInvoiceMatchingIT",
+          "Test": "serviceHeadWithoutWarehouseRightsDoesNotLink()",
+          "Status": "PASS"
+        },
+        {
+          "Class": "org.pm.tk.controller.supplierinvoice.SupplierInvoiceMatchingIT",
+          "Test": "tenOfTwelveLeavesTwoUncovered()",
+          "Status": "PASS"
+        },
+        {
+          "Class": "org.pm.tk.controller.supplierinvoice.SupplierInvoiceMatchingIT",
+          "Test": "splitOverTheDeclaredAmountLinksNothing()",
+          "Status": "PASS"
+        },
+        {
+          "Class": "org.pm.tk.controller.supplierinvoice.SupplierInvoiceMatchingIT",
+          "Test": "secondLinkOverTheDeclaredAmountIsRefused()",
+          "Status": "PASS"
+        },
+        {
+          "Class": "org.pm.tk.controller.supplierinvoice.SupplierInvoiceMatchingIT",
+          "Test": "storekeeperLinksReceiptsOfTheirOwnLocationOnly()",
+          "Status": "PASS"
+        },
+        {
+          "Class": "org.pm.tk.controller.supplierinvoice.SupplierInvoiceMatchingIT",
+          "Test": "linkOverTheReceivedAmountIsRefused()",
+          "Status": "PASS"
+        },
+        {
+          "Class": "org.pm.tk.controller.supplierinvoice.SupplierInvoiceVisibilityIT",
+          "Test": "sharedInvoiceIsOpenToBothServicesBeforeGoodsArrive()",
+          "Status": "PASS"
+        },
+        {
+          "Class": "org.pm.tk.controller.supplierinvoice.SupplierInvoiceVisibilityIT",
+          "Test": "serviceHeadSeesTheInvoicesOfItsServiceOnly()",
+          "Status": "PASS"
+        },
+        {
+          "Class": "org.pm.tk.controller.supplierinvoice.SupplierInvoiceVisibilityIT",
+          "Test": "invoiceFromAReceiptNamesItsSupplier()",
+          "Status": "PASS"
+        },
+        {
+          "Class": "org.pm.tk.controller.supplierinvoice.SupplierInvoiceVisibilityIT",
+          "Test": "readerOfAServiceCannotChangeIt()",
+          "Status": "PASS"
+        },
+        {
+          "Class": "org.pm.tk.controller.supplierinvoice.SupplierInvoiceVisibilityIT",
+          "Test": "storekeeperEntersAnInvoiceFromAReceipt()",
+          "Status": "PASS"
+        },
+        {
+          "Class": "org.pm.tk.controller.supplierinvoice.SupplierInvoiceVisibilityIT",
+          "Test": "userWithoutDocumentKeysListsNothing()",
+          "Status": "PASS"
+        },
+        {
+          "Class": "org.pm.tk.controller.supplierinvoice.SupplierInvoiceVisibilityIT",
+          "Test": "storekeeperOfAnotherLocationCannotEnterFromTheReceipt()",
+          "Status": "PASS"
+        },
+        {
+          "Class": "org.pm.tk.controller.supplierinvoice.SupplierInvoiceVisibilityIT",
+          "Test": "readAllSeesEveryInvoice()",
+          "Status": "PASS"
+        },
+        {
+          "Class": "org.pm.tk.controller.supplierinvoice.SupplierInvoiceVisibilityIT",
+          "Test": "headOfAnotherServiceCannotCreateForIt()",
+          "Status": "PASS"
+        },
+        {
+          "Class": "org.pm.tk.facade.ExternalSupplierInvoiceStorageIT",
+          "Test": "fileStoredInARolledBackTransactionIsRemoved()",
+          "Status": "PASS"
+        },
+        {
+          "Class": "org.pm.tk.facade.ExternalSupplierInvoiceStorageIT",
+          "Test": "fileStaysUntilItsRemovalCommits()",
+          "Status": "PASS"
+        }
+      ]
+    },
+    {
+      "name": "Receipt integration and service roles unit tests",
+      "cases": [
+        {
+          "Class": "org.pm.tk.access.SupplierDocumentsRolesTest",
+          "Test": "fullAccessHoldsEveryDocumentKey()",
+          "Status": "PASS"
+        },
+        {
+          "Class": "org.pm.tk.access.SupplierDocumentsRolesTest",
+          "Test": "accountantReadsEveryInvoice()",
+          "Status": "PASS"
+        },
+        {
+          "Class": "org.pm.tk.access.SupplierDocumentsRolesTest",
+          "Test": "locationHeadStillMatchesReceipts()",
+          "Status": "PASS"
+        },
+        {
+          "Class": "org.pm.tk.access.SupplierDocumentsRolesTest",
+          "Test": "serviceHeadKeepsTheInvoicesOfItsService()",
+          "Status": "PASS"
+        },
+        {
+          "Class": "org.pm.tk.access.SupplierDocumentsRolesTest",
+          "Test": "[1] systemKey = \"location-head\"",
+          "Status": "PASS"
+        },
+        {
+          "Class": "org.pm.tk.access.SupplierDocumentsRolesTest",
+          "Test": "[2] systemKey = \"location-viewer\"",
+          "Status": "PASS"
+        },
+        {
+          "Class": "org.pm.tk.access.SupplierDocumentsRolesTest",
+          "Test": "[3] systemKey = \"admin-viewer\"",
+          "Status": "PASS"
+        },
+        {
+          "Class": "org.pm.tk.access.SupplierDocumentsRolesTest",
+          "Test": "invoiceKeysOfAServiceNeedTheServiceFunction()",
+          "Status": "PASS"
+        },
+        {
+          "Class": "org.pm.tk.controller.receipt.ReceiptEditCoverageIT",
+          "Test": "unlinkedReceiptIsEditableAgain()",
+          "Status": "PASS"
+        },
+        {
+          "Class": "org.pm.tk.controller.receipt.ReceiptEditCoverageIT",
+          "Test": "senderChangeIsRefusedWhileLinked()",
+          "Status": "PASS"
+        },
+        {
+          "Class": "org.pm.tk.controller.receipt.ReceiptEditCoverageIT",
+          "Test": "decreaseBelowTheCoveredAmountIsRefused()",
+          "Status": "PASS"
+        },
+        {
+          "Class": "org.pm.tk.controller.receipt.ReceiptEditCoverageIT",
+          "Test": "deleteIsRefusedWhileLinked()",
+          "Status": "PASS"
+        },
+        {
+          "Class": "org.pm.tk.controller.receipt.ReceiptEditCoverageIT",
+          "Test": "coveredUnitStaysInTheEquipmentReceipt()",
+          "Status": "PASS"
+        },
+        {
+          "Class": "org.pm.tk.controller.receipt.ReceiptEditCoverageIT",
+          "Test": "increaseAndDecreaseDownToTheCoveredAmountAreAllowed()",
+          "Status": "PASS"
+        },
+        {
+          "Class": "org.pm.tk.controller.receipt.ReceiptEditCoverageIT",
+          "Test": "replacingTheCoveredLineIsRefused()",
+          "Status": "PASS"
+        },
+        {
+          "Class": "org.pm.tk.controller.receipt.ReceiptEditCoverageIT",
+          "Test": "noteAndDateEditsKeepTheLinks()",
+          "Status": "PASS"
+        },
+        {
+          "Class": "org.pm.tk.controller.receipt.ReceiptEditCoverageIT",
+          "Test": "closedInvoiceAsksToReopenFirst()",
+          "Status": "PASS"
+        },
+        {
+          "Class": "org.pm.tk.controller.receipt.ReceiptEditReconciliationIT",
+          "Test": "untrackedSupplierMayShareABatch()",
+          "Status": "PASS"
+        },
+        {
+          "Class": "org.pm.tk.controller.receipt.ReceiptEditReconciliationIT",
+          "Test": "supplierAllowingWriteOffWithoutDocumentsMayShareABatch()",
+          "Status": "PASS"
+        },
+        {
+          "Class": "org.pm.tk.controller.receipt.ReceiptEditReconciliationIT",
+          "Test": "receiptMayNotJoinABatchThatAlreadyHoldsStock()",
+          "Status": "PASS"
+        },
+        {
+          "Class": "org.pm.tk.controller.receipt.ReceiptEditReconciliationIT",
+          "Test": "editMayNotPickAnotherStoragesBatch()",
+          "Status": "PASS"
+        },
+        {
+          "Class": "org.pm.tk.controller.receipt.ReceiptEditReconciliationIT",
+          "Test": "editMayNotMoveTheReceiptIntoAnotherBatch()",
+          "Status": "PASS"
+        },
+        {
+          "Class": "org.pm.tk.controller.receipt.UnreconciledStockIT",
+          "Test": "stockBeyondItsBatchesDoesNotCountAsUncovered()",
+          "Status": "PASS"
+        },
+        {
+          "Class": "org.pm.tk.controller.receipt.UnreconciledStockIT",
+          "Test": "inventoryMayNotRemoveAResourceWithUnreconciledStock()",
+          "Status": "PASS"
+        },
+        {
+          "Class": "org.pm.tk.controller.receipt.UnreconciledStockIT",
+          "Test": "stockFilterKeepsOnlyResourcesWaitingForReconciliation()",
+          "Status": "PASS"
+        },
+        {
+          "Class": "org.pm.tk.controller.receipt.UnreconciledStockIT",
+          "Test": "partlyCoveredReceiptShowsOnlyTheUncoveredQuantity()",
+          "Status": "PASS"
+        },
+        {
+          "Class": "org.pm.tk.controller.receipt.UnreconciledStockIT",
+          "Test": "batchesShowWhichReceiptBlocksThem()",
+          "Status": "PASS"
+        },
+        {
+          "Class": "org.pm.tk.controller.receipt.UnreconciledWriteOffIT",
+          "Test": "handOutToAnOutsiderSkipsUnreconciledStock()",
+          "Status": "PASS"
+        },
+        {
+          "Class": "org.pm.tk.controller.receipt.UnreconciledWriteOffIT",
+          "Test": "stockListReportsWhatWaitsForReconciliation()",
+          "Status": "PASS"
+        },
+        {
+          "Class": "org.pm.tk.controller.receipt.UnreconciledWriteOffIT",
+          "Test": "refusalNamesTheReceipt()",
+          "Status": "PASS"
+        },
+        {
+          "Class": "org.pm.tk.controller.receipt.UnreconciledWriteOffIT",
+          "Test": "inventoryShortageComesOutOfReconciledStockOnly()",
+          "Status": "PASS"
+        },
+        {
+          "Class": "org.pm.tk.controller.receipt.UnreconciledWriteOffIT",
+          "Test": "pickedUnreconciledBatchCannotBeHandedOut()",
+          "Status": "PASS"
+        },
+        {
+          "Class": "org.pm.tk.controller.receipt.UnreconciledWriteOffIT",
+          "Test": "lowValueWriteOffSkipsUnreconciledStockAndRefusesBeyondIt()",
+          "Status": "PASS"
+        },
+        {
+          "Class": "org.pm.tk.controller.receipt.UnreconciledWriteOffIT",
+          "Test": "reconciledReceiptCanBeHandedOut()",
+          "Status": "PASS"
+        },
+        {
+          "Class": "org.pm.tk.controller.receipt.UnreconciledWriteOffIT",
+          "Test": "coverOfAnotherReceiptOnASharedBatchDoesNotFreeIt()",
+          "Status": "PASS"
+        },
+        {
+          "Class": "org.pm.tk.controller.receipt.UnreconciledWriteOffIT",
+          "Test": "defectOfAnUnreconciledReceiptWaitsForReconciliation()",
+          "Status": "PASS"
+        },
+        {
+          "Class": "org.pm.tk.controller.receipt.UnreconciledWriteOffIT",
+          "Test": "supplierAllowingWriteOffWithoutDocumentsBlocksNothing()",
+          "Status": "PASS"
+        },
+        {
+          "Class": "org.pm.tk.controller.receipt.UnreconciledWriteOffIT",
+          "Test": "pickedUnreconciledBatchCannotBeWrittenOffAsDefect()",
+          "Status": "PASS"
+        },
+        {
+          "Class": "org.pm.tk.controller.receipt.UnreconciledWriteOffIT",
+          "Test": "markTravelsWithTheGoodsAndBlocksTheirNewHolder()",
+          "Status": "PASS"
+        },
+        {
+          "Class": "org.pm.tk.controller.receipt.UnreconciledWriteOffIT",
+          "Test": "inventorySurplusNeverGrowsAnUnreconciledBatch()",
+          "Status": "PASS"
+        },
+        {
+          "Class": "org.pm.tk.controller.receipt.UnreconciledWriteOffIT",
+          "Test": "twelveReceivedTenCoveredLetsTenLeave()",
+          "Status": "PASS"
+        },
+        {
+          "Class": "org.pm.tk.controller.receipt.UnreconciledWriteOffIT",
+          "Test": "storageDefectSkipsUnreconciledStockAndRefusesBeyondIt()",
+          "Status": "PASS"
+        },
+        {
+          "Class": "org.pm.tk.controller.receipt.UnreconciledWriteOffIT",
+          "Test": "handOutBeyondReconciledStockIsRefused()",
+          "Status": "PASS"
+        },
+        {
+          "Class": "org.pm.tk.controller.receipt.UnreconciledWriteOffIT",
+          "Test": "coveredPartOfAReceiptMayLeaveTheRestStays()",
+          "Status": "PASS"
+        }
+      ]
+    },
+    {
+      "name": "Supplier documents tracking settings",
+      "cases": [
+        {
+          "Class": "org.pm.tk.controller.SupplierDocsSettingsIT",
+          "Test": "nonAdminCannotApply()",
+          "Status": "PASS"
+        },
+        {
+          "Class": "org.pm.tk.controller.SupplierDocsSettingsIT",
+          "Test": "adminTurnsTrackingOn()",
+          "Status": "PASS"
+        },
+        {
+          "Class": "org.pm.tk.controller.SupplierDocsSettingsIT",
+          "Test": "applyRecomputesExistingReceiptsFromTheStartDate()",
+          "Status": "PASS"
+        },
+        {
+          "Class": "org.pm.tk.controller.SupplierDocsSettingsIT",
+          "Test": "nonAdminEditingOtherFieldsKeepsTheSettings()",
+          "Status": "PASS"
+        },
+        {
+          "Class": "org.pm.tk.controller.SupplierDocsSettingsIT",
+          "Test": "applyAfterTrackingOffReleasesTheReceipts()",
+          "Status": "PASS"
+        },
+        {
+          "Class": "org.pm.tk.controller.SupplierDocsSettingsIT",
+          "Test": "nonAdminCannotChangeTheSettings()",
+          "Status": "PASS"
+        },
+        {
+          "Class": "org.pm.tk.controller.SupplierDocsSettingsIT",
+          "Test": "onlyASupplierIsTracked()",
+          "Status": "PASS"
+        },
+        {
+          "Class": "org.pm.tk.controller.SupplierDocsSettingsIT",
+          "Test": "trackingNeedsAStartDate()",
+          "Status": "PASS"
+        }
+      ]
+    }
+  ]
+}

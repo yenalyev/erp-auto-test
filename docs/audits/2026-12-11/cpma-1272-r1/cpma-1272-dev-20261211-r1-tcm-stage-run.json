@@ -1,0 +1,187 @@
+{
+  "endpoint": "http://localhost:18100",
+  "imported": {
+    "runId": 249,
+    "matched": 3,
+    "created": 3,
+    "updated": 0,
+    "skippedManual": 0,
+    "skippedOutOfScope": 0,
+    "unmatched": [],
+    "outOfScope": []
+  },
+  "run": {
+    "id": 249,
+    "name": "AUTO CPMA-1272 dev r1",
+    "status": "COMPLETED",
+    "environment": "dev",
+    "version": null,
+    "assignee": "autotest",
+    "testPlanId": 57,
+    "testPlanName": "AUTO TP REQ-CPMA-1272",
+    "startedAt": "2026-12-11T11:01:30.484723",
+    "completedAt": "2026-12-11T11:01:31.010437",
+    "createdAt": "2026-12-11T11:01:30.485844",
+    "items": [
+      {
+        "id": 17626,
+        "testId": "TC-CPMA-1272-UI-001",
+        "title": "Основний номер без дубльованого № від комірника",
+        "status": "FAIL",
+        "actualResult": "Unexpected RegEx flag, only CASE_INSENSITIVE, DOTALL and MULTILINE are supported.",
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-CPMA-1272-UI-001",
+        "executedAt": "2026-12-11T12:59:09"
+      },
+      {
+        "id": 17627,
+        "testId": "TC-CPMA-1272-UI-002",
+        "title": "OPTIONAL без бейджа зі збереженням доступу до документів",
+        "status": "FAIL",
+        "actualResult": "Unexpected RegEx flag, only CASE_INSENSITIVE, DOTALL and MULTILINE are supported.",
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-CPMA-1272-UI-002",
+        "executedAt": "2026-12-11T12:59:19"
+      },
+      {
+        "id": 17628,
+        "testId": "TC-CPMA-1272-UI-003",
+        "title": "COVERED зберігає статус і посилання накладної",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-CPMA-1272-UI-003",
+        "executedAt": "2026-12-11T12:58:41"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": 1681,
+      "testId": "TC-CPMA-1272-UI-001",
+      "title": "Основний номер без дубльованого № від комірника",
+      "description": "src/test/java/com/erp/tests/ui/ReceivedJournalAppearanceUiTest.java#keeperNumberIsNotRepeated",
+      "priority": "MEDIUM",
+      "severity": "MINOR",
+      "status": "ACTIVE",
+      "testType": "UI",
+      "preconditions": "ADMIN; власні динамічні parent/recipient/supplier/service, два ресурси; OPTIONAL без зв’язків, OPTIONAL із частковим покриттям, COVERED.",
+      "testData": null,
+      "expectedResult": "Основний номер видимий; дубльований підпис № від комірника відсутній; API snapshot і залишки незмінні.",
+      "tags": "cpma-1272,received-journal,dev",
+      "author": "ai-mcp",
+      "jiraIssueKey": "CPMA-1272",
+      "dependencies": null,
+      "automation": true,
+      "apiAutomationIds": [],
+      "uiAutomationIds": [
+        "TC-CPMA-1272-UI-001"
+      ],
+      "parameterized": false,
+      "executionStatus": "FAIL",
+      "executionStatusSource": "AUTO",
+      "executionStatusAt": "2026-12-11T12:59:09",
+      "executionStatusComment": null,
+      "acceptanceCriterionId": 722,
+      "acId": "AC-01",
+      "featureDbId": 151,
+      "featureId": "REQ-CPMA-1272",
+      "featureTitle": "CPMA-1272 — прибрати дубль номера та опційний бейдж у Отримано",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Відкрити Отримано на 1920/1280/768/375 px; перевірити три власні рядки та подробиці, повторити після reload.",
+          "expectedText": "Основний номер видимий; дубльований підпис № від комірника відсутній; API snapshot і залишки незмінні."
+        }
+      ],
+      "createdAt": "2026-12-11T10:53:18.382237",
+      "updatedAt": "2026-12-11T11:01:30.911059"
+    },
+    {
+      "id": 1682,
+      "testId": "TC-CPMA-1272-UI-002",
+      "title": "OPTIONAL без бейджа зі збереженням доступу до документів",
+      "description": "src/test/java/com/erp/tests/ui/ReceivedJournalAppearanceUiTest.java#optionalBadgeIsHiddenAndDocumentsRemainAccessible",
+      "priority": "MEDIUM",
+      "severity": "MINOR",
+      "status": "ACTIVE",
+      "testType": "UI",
+      "preconditions": "ADMIN; власні динамічні parent/recipient/supplier/service, два ресурси; OPTIONAL без зв’язків, OPTIONAL із частковим покриттям, COVERED.",
+      "testData": null,
+      "expectedResult": "Бейдж Опційно/Опційна відсутній у журналі; меню Деталі доступне; посилання частково зіставленої накладної збережене.",
+      "tags": "cpma-1272,received-journal,dev",
+      "author": "ai-mcp",
+      "jiraIssueKey": "CPMA-1272",
+      "dependencies": null,
+      "automation": true,
+      "apiAutomationIds": [],
+      "uiAutomationIds": [
+        "TC-CPMA-1272-UI-002"
+      ],
+      "parameterized": false,
+      "executionStatus": "FAIL",
+      "executionStatusSource": "AUTO",
+      "executionStatusAt": "2026-12-11T12:59:19",
+      "executionStatusComment": null,
+      "acceptanceCriterionId": 723,
+      "acId": "AC-02",
+      "featureDbId": 151,
+      "featureId": "REQ-CPMA-1272",
+      "featureTitle": "CPMA-1272 — прибрати дубль номера та опційний бейдж у Отримано",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "OPTIONAL без зв’язків і з частковим покриттям: відкрити Отримано, подробиці та меню документів на чотирьох ширинах.",
+          "expectedText": "Бейдж Опційно/Опційна відсутній у журналі; меню Деталі доступне; посилання частково зіставленої накладної збережене."
+        }
+      ],
+      "createdAt": "2026-12-11T10:53:22.627805",
+      "updatedAt": "2026-12-11T11:01:30.96424"
+    },
+    {
+      "id": 1683,
+      "testId": "TC-CPMA-1272-UI-003",
+      "title": "COVERED зберігає статус і посилання накладної",
+      "description": "src/test/java/com/erp/tests/ui/ReceivedJournalAppearanceUiTest.java#coveredBadgeAndInvoiceLinkRemainVisible",
+      "priority": "MEDIUM",
+      "severity": "MINOR",
+      "status": "ACTIVE",
+      "testType": "UI",
+      "preconditions": "ADMIN; власні динамічні parent/recipient/supplier/service, два ресурси; OPTIONAL без зв’язків, OPTIONAL із частковим покриттям, COVERED.",
+      "testData": null,
+      "expectedResult": "Статус Закрито за документами та правильне посилання видимі; відкривається та сама накладна; API і stock незмінні.",
+      "tags": "cpma-1272,received-journal,dev",
+      "author": "ai-mcp",
+      "jiraIssueKey": "CPMA-1272",
+      "dependencies": null,
+      "automation": true,
+      "apiAutomationIds": [],
+      "uiAutomationIds": [
+        "TC-CPMA-1272-UI-003"
+      ],
+      "parameterized": false,
+      "executionStatus": "PASS",
+      "executionStatusSource": "AUTO",
+      "executionStatusAt": "2026-12-11T12:58:41",
+      "executionStatusComment": null,
+      "acceptanceCriterionId": 723,
+      "acId": "AC-02",
+      "featureDbId": 151,
+      "featureId": "REQ-CPMA-1272",
+      "featureTitle": "CPMA-1272 — прибрати дубль номера та опційний бейдж у Отримано",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Відкрити власний COVERED рядок на 1920/1280/768/375 px та його подробиці; перейти за посиланням накладної.",
+          "expectedText": "Статус Закрито за документами та правильне посилання видимі; відкривається та сама накладна; API і stock незмінні."
+        }
+      ],
+      "createdAt": "2026-12-11T10:53:26.82228",
+      "updatedAt": "2026-12-11T11:01:31.023654"
+    }
+  ],
+  "readbackVerified": true
+}

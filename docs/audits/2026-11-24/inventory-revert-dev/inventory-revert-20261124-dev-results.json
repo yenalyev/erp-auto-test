@@ -1,0 +1,207 @@
+{
+  "run": "inventory-revert-20261124-dev",
+  "generatedAt": "2026-11-24T08:51:57.148968+00:00",
+  "environment": "dev",
+  "endpoint": "https://dev.cukerochka.sbs/server",
+  "totals": {
+    "PASS": 12,
+    "FAIL": 1
+  },
+  "configurations": [
+    {
+      "name": "cleanupOwnedScenario",
+      "status": "FAIL",
+      "error": "Inventory revert cleanup failed"
+    }
+  ],
+  "executions": [
+    {
+      "testId": "TC-INV-REVERT-UI-002",
+      "ac": "AC-06",
+      "method": "confirmMovesRecordToRequestedAndPersistsAudit",
+      "status": "PASS",
+      "durationMs": 18711,
+      "executedAt": "2026-11-24T10:37:21 EET",
+      "error": ""
+    },
+    {
+      "testId": "TC-INV-REVERT-UI-001",
+      "ac": "AC-06",
+      "method": "confirmationCanBeDismissedWithoutMutation",
+      "status": "PASS",
+      "durationMs": 16180,
+      "executedAt": "2026-11-24T10:38:02 EET",
+      "error": ""
+    },
+    {
+      "testId": "TC-INV-REVERT-UI-003",
+      "ac": "AC-06",
+      "method": "previousRecordHasNoRevertAction",
+      "status": "PASS",
+      "durationMs": 8919,
+      "executedAt": "2026-11-24T10:38:42 EET",
+      "error": ""
+    },
+    {
+      "testId": "TC-INV-REVERT-API-006",
+      "ac": "AC-05",
+      "method": "concurrentRevertAppliesExactlyOnce",
+      "status": "PASS",
+      "durationMs": 8208,
+      "executedAt": "2026-11-24T10:32:13 EET",
+      "error": ""
+    },
+    {
+      "testId": "TC-INV-REVERT-API-004",
+      "ac": "AC-02",
+      "method": "rejectsPreviousAndMismatchedLocation",
+      "status": "PASS",
+      "durationMs": 11321,
+      "executedAt": "2026-11-24T10:32:40 EET",
+      "error": ""
+    },
+    {
+      "testId": "TC-INV-REVERT-API-003",
+      "ac": "AC-02",
+      "method": "rejectsUncountedStates",
+      "status": "PASS",
+      "durationMs": 4702,
+      "executedAt": "2026-11-24T10:33:11 EET",
+      "error": ""
+    },
+    {
+      "testId": "TC-INV-REVERT-API-003",
+      "ac": "AC-02",
+      "method": "rejectsUncountedStates",
+      "status": "PASS",
+      "durationMs": 5768,
+      "executedAt": "2026-11-24T10:33:35 EET",
+      "error": ""
+    },
+    {
+      "testId": "TC-INV-REVERT-API-003",
+      "ac": "AC-02",
+      "method": "rejectsUncountedStates",
+      "status": "PASS",
+      "durationMs": 4951,
+      "executedAt": "2026-11-24T10:34:01 EET",
+      "error": ""
+    },
+    {
+      "testId": "TC-INV-REVERT-API-003",
+      "ac": "AC-02",
+      "method": "rejectsUncountedStates",
+      "status": "PASS",
+      "durationMs": 5834,
+      "executedAt": "2026-11-24T10:34:23 EET",
+      "error": ""
+    },
+    {
+      "testId": "TC-INV-REVERT-API-005",
+      "ac": "AC-04",
+      "method": "requiresAdjustOnExactLocation",
+      "status": "PASS",
+      "durationMs": 24510,
+      "executedAt": "2026-11-24T10:34:45 EET",
+      "error": ""
+    },
+    {
+      "testId": "TC-INV-REVERT-API-001",
+      "ac": "AC-01",
+      "method": "restoresStockBatchesAndOnlyItsHistory",
+      "status": "PASS",
+      "durationMs": 7193,
+      "executedAt": "2026-11-24T10:35:30 EET",
+      "error": ""
+    },
+    {
+      "testId": "TC-INV-REVERT-API-002",
+      "ac": "AC-03",
+      "method": "sameRequestCanBeCountedAndRevertedAgain",
+      "status": "PASS",
+      "durationMs": 19834,
+      "executedAt": "2026-11-24T10:35:55 EET",
+      "error": ""
+    },
+    {
+      "testId": "TC-INV-REVERT-API-007",
+      "ac": "AC-05",
+      "method": "usedSurplusRejectsEntireRollback",
+      "status": "FAIL",
+      "durationMs": 13941,
+      "executedAt": "2026-11-24T10:36:42 EET",
+      "error": "Delete relocation failed: 400 {\"errors\":[{\"field\":\"state\",\"messages\":[\"Це переміщення вже не можна редагувати чи видалити\"]},{\"field\":\"items[0].amount\",\"messages\":[\"Недостатньо залишку ресурсу 'inv-revert-8a1a5ed7-surplus_1795509392525_T1' у отримувача для скасування переміщення\"]}]}"
+    }
+  ],
+  "screenshots": [
+    {
+      "name": "TC-INV-REVERT-UI-002 — before submit",
+      "path": "011acb3f-2d16-4d43-bb4d-5a7fd3fc70f7-attachment.png"
+    },
+    {
+      "name": "TC-INV-REVERT-UI-002 — requested with audit",
+      "path": "94796d46-6ca5-4309-ade5-1ef143fd4b3e-attachment.png"
+    },
+    {
+      "name": "TC-INV-REVERT-UI-002 - final state",
+      "path": "db964e49-27e7-44d3-bfe4-3385bca016f9-attachment.png"
+    },
+    {
+      "name": "TC-INV-REVERT-UI-003 — previous record unavailable",
+      "path": "c9cdaa5c-3e2f-49cc-83dd-4e47eb61b73d-attachment.png"
+    },
+    {
+      "name": "TC-INV-REVERT-UI-003 - final state",
+      "path": "1994abb9-f3b7-4eff-948e-b9beaadb7a18-attachment.png"
+    },
+    {
+      "name": "TC-INV-REVERT-UI-001 — confirmation before dismiss",
+      "path": "4d6ff01d-d757-4852-8083-188dc832eadc-attachment.png"
+    },
+    {
+      "name": "TC-INV-REVERT-UI-001 - final state",
+      "path": "52d3aede-655c-4038-9afc-232ff32d51b7-attachment.png"
+    }
+  ],
+  "verifiedArchivedLocations": [
+    "archived location 7442",
+    "archived location 7443",
+    "archived location 7444",
+    "archived location 7445",
+    "archived location 7446",
+    "archived location 7447",
+    "archived location 7448",
+    "archived location 7449",
+    "archived location 7450",
+    "archived location 7451",
+    "archived location 7452",
+    "archived location 7453",
+    "archived location 7454",
+    "archived location 7455",
+    "archived location 7456",
+    "archived location 7459",
+    "archived location 7460",
+    "archived location 7461",
+    "archived location 7466",
+    "archived location 7467",
+    "archived location 7468",
+    "archived location 7471",
+    "archived location 7472",
+    "archived location 7473",
+    "archived location 7474",
+    "archived location 7475",
+    "archived location 7476",
+    "archived location 7477",
+    "archived location 7478",
+    "archived location 7479",
+    "archived location 7480",
+    "archived location 7481",
+    "archived location 7482",
+    "archived location 7483",
+    "archived location 7484",
+    "archived location 7485",
+    "archived location 7486",
+    "archived location 7487",
+    "archived location 7488"
+  ]
+}

@@ -1,0 +1,2882 @@
+[
+  {
+    "id": 27468,
+    "version": 0,
+    "type": "RESOURCE",
+    "state": "CREATED",
+    "description": "receipt-e07d69d8-send-3d943509-96f4-43ae-8a88-45e433cfbb64",
+    "invoiceNumber": null,
+    "items": [
+      {
+        "resource": {
+          "active": true,
+          "assetCategory": "REGULAR",
+          "category": {
+            "id": 1,
+            "name": "Ресурс"
+          },
+          "id": 6757,
+          "imagePath": null,
+          "name": "receipt-e07d69d8-product_1793278405953_T1",
+          "nonSeries": false,
+          "notes": null,
+          "properties": null,
+          "resourceFaitaAlias": null,
+          "unit": {
+            "id": 1,
+            "name": "штуки",
+            "shortName": "шт",
+            "active": true
+          },
+          "updatedAt": null
+        },
+        "amount": 1.0,
+        "batches": [
+          {
+            "id": 50829,
+            "amount": 1.0,
+            "batchUuid": "b4bf7caa-54fc-4c48-bc8e-b52c06fbcde5",
+            "batchNumber": "receipt-e07d69d8-seed",
+            "isProduced": false,
+            "paidAmount": null,
+            "accResourceId": null
+          }
+        ]
+      }
+    ],
+    "equipmentItems": [],
+    "sender": {
+      "id": 6641,
+      "name": "receipt-e07d69d8-sender-loc_1793278403402_T1",
+      "kind": "LOCATION",
+      "features": [
+        "RELOCATIONS",
+        "EQUIPMENT"
+      ],
+      "parentId": 6640
+    },
+    "recipient": {
+      "id": 6642,
+      "name": "receipt-e07d69d8-recipient-loc_1793278403870_T1",
+      "kind": "LOCATION",
+      "features": [
+        "RELOCATIONS",
+        "EQUIPMENT"
+      ],
+      "parentId": 6640
+    },
+    "orderId": null,
+    "parcelId": null,
+    "relocationTaskId": null,
+    "relocationTaskOrderId": null,
+    "date": "2026-10-28",
+    "receivedAt": null,
+    "canGenerateInvoice": true,
+    "hasExternalInvoicePhoto": null,
+    "isPaidByCash": null,
+    "paidAmount": null,
+    "sendingPersonName": null,
+    "sendingPersonRank": null,
+    "receivingPersonName": null,
+    "receivingPersonRank": null,
+    "sendName": null,
+    "receiveName": null,
+    "files": [],
+    "createdAt": "2026-10-29T12:54:02.479557663Z",
+    "updatedAt": "2026-10-29T12:54:02.479557663Z"
+  },
+  {
+    "id": 27453,
+    "version": 1,
+    "type": "RESOURCE",
+    "state": "FINISHED",
+    "description": "receipt-b2ccd678-send-35c6e7bf-245a-490c-bcb8-45484b8589cc",
+    "invoiceNumber": null,
+    "items": [
+      {
+        "resource": {
+          "active": true,
+          "assetCategory": "REGULAR",
+          "category": {
+            "id": 1,
+            "name": "Ресурс"
+          },
+          "id": 6755,
+          "imagePath": null,
+          "name": "receipt-b2ccd678-product_1793278316877_T1",
+          "nonSeries": false,
+          "notes": null,
+          "properties": null,
+          "resourceFaitaAlias": null,
+          "unit": {
+            "id": 1,
+            "name": "штуки",
+            "shortName": "шт",
+            "active": true
+          },
+          "updatedAt": null
+        },
+        "amount": 1.0,
+        "batches": [
+          {
+            "id": 50814,
+            "amount": 1.0,
+            "batchUuid": "9239ef8a-014e-4be1-bd6b-aa041b51b3be",
+            "batchNumber": "receipt-b2ccd678-seed",
+            "isProduced": false,
+            "paidAmount": null,
+            "accResourceId": null
+          }
+        ]
+      }
+    ],
+    "equipmentItems": [],
+    "sender": {
+      "id": 6636,
+      "name": "receipt-b2ccd678-sender-loc_1793278314067_T1",
+      "kind": "LOCATION",
+      "features": [
+        "RELOCATIONS",
+        "EQUIPMENT"
+      ],
+      "parentId": 6635
+    },
+    "recipient": {
+      "id": 6637,
+      "name": "receipt-b2ccd678-recipient-loc_1793278314570_T1",
+      "kind": "LOCATION",
+      "features": [
+        "RELOCATIONS",
+        "EQUIPMENT"
+      ],
+      "parentId": 6635
+    },
+    "orderId": null,
+    "parcelId": null,
+    "relocationTaskId": null,
+    "relocationTaskOrderId": null,
+    "date": "2026-10-28",
+    "receivedAt": "2026-10-29T10:52:03.442742680Z",
+    "canGenerateInvoice": true,
+    "hasExternalInvoicePhoto": null,
+    "isPaidByCash": null,
+    "paidAmount": null,
+    "sendingPersonName": null,
+    "sendingPersonRank": null,
+    "receivingPersonName": null,
+    "receivingPersonRank": null,
+    "sendName": null,
+    "receiveName": null,
+    "files": [],
+    "createdAt": "2026-10-29T12:52:00.894258Z",
+    "updatedAt": "2026-10-29T12:52:03.459814986Z"
+  },
+  {
+    "id": 27459,
+    "version": 0,
+    "type": "RESOURCE",
+    "state": "CREATED",
+    "description": "receipt-b2ccd678-send-b5f23a03-b48d-40b8-b4ca-5f36f18b6819",
+    "invoiceNumber": null,
+    "items": [
+      {
+        "resource": {
+          "active": true,
+          "assetCategory": "REGULAR",
+          "category": {
+            "id": 1,
+            "name": "Ресурс"
+          },
+          "id": 6755,
+          "imagePath": null,
+          "name": "receipt-b2ccd678-product_1793278316877_T1",
+          "nonSeries": false,
+          "notes": null,
+          "properties": null,
+          "resourceFaitaAlias": null,
+          "unit": {
+            "id": 1,
+            "name": "штуки",
+            "shortName": "шт",
+            "active": true
+          },
+          "updatedAt": null
+        },
+        "amount": 1.0,
+        "batches": [
+          {
+            "id": 50820,
+            "amount": 1.0,
+            "batchUuid": "9239ef8a-014e-4be1-bd6b-aa041b51b3be",
+            "batchNumber": "receipt-b2ccd678-seed",
+            "isProduced": false,
+            "paidAmount": null,
+            "accResourceId": null
+          }
+        ]
+      }
+    ],
+    "equipmentItems": [],
+    "sender": {
+      "id": 6636,
+      "name": "receipt-b2ccd678-sender-loc_1793278314067_T1",
+      "kind": "LOCATION",
+      "features": [
+        "RELOCATIONS",
+        "EQUIPMENT"
+      ],
+      "parentId": 6635
+    },
+    "recipient": {
+      "id": 6637,
+      "name": "receipt-b2ccd678-recipient-loc_1793278314570_T1",
+      "kind": "LOCATION",
+      "features": [
+        "RELOCATIONS",
+        "EQUIPMENT"
+      ],
+      "parentId": 6635
+    },
+    "orderId": null,
+    "parcelId": null,
+    "relocationTaskId": null,
+    "relocationTaskOrderId": null,
+    "date": "2026-10-26",
+    "receivedAt": null,
+    "canGenerateInvoice": true,
+    "hasExternalInvoicePhoto": null,
+    "isPaidByCash": null,
+    "paidAmount": null,
+    "sendingPersonName": null,
+    "sendingPersonRank": null,
+    "receivingPersonName": null,
+    "receivingPersonRank": null,
+    "sendName": null,
+    "receiveName": null,
+    "files": [],
+    "createdAt": "2026-10-29T12:52:19.013704551Z",
+    "updatedAt": "2026-10-29T12:52:19.013704551Z"
+  },
+  {
+    "id": 6637,
+    "name": "receipt-b2ccd678-recipient-loc_1793278314570_T1",
+    "alias": null,
+    "items": [],
+    "parent": {
+      "id": 6635,
+      "name": "receipt-b2ccd678-root-loc_1793278303276_T1"
+    },
+    "kind": "LOCATION",
+    "features": [
+      "RELOCATIONS",
+      "EQUIPMENT"
+    ],
+    "milUnitType": null,
+    "milUnitNumber": null,
+    "relation": "INTERNAL",
+    "active": true,
+    "identifierNumber": null,
+    "accessMode": "FULL_ACCESS",
+    "nameForInvoices": null
+  },
+  {
+    "active": true,
+    "assetCategory": "REGULAR",
+    "category": {
+      "id": 1,
+      "name": "Ресурс"
+    },
+    "id": 6756,
+    "imagePath": null,
+    "name": "receipt-b2ccd678-untouched_1793278317449_T1",
+    "nonSeries": false,
+    "notes": null,
+    "properties": [],
+    "resourceFaitaAlias": null,
+    "unit": {
+      "id": 1,
+      "name": "штуки",
+      "shortName": "шт",
+      "active": true
+    },
+    "updatedAt": "2026-10-29T12:51:58.032798381Z"
+  },
+  {
+    "id": 6642,
+    "name": "receipt-e07d69d8-recipient-loc_1793278403870_T1",
+    "alias": null,
+    "items": [],
+    "parent": {
+      "id": 6640,
+      "name": "receipt-e07d69d8-root-loc_1793278402280_T1"
+    },
+    "kind": "LOCATION",
+    "features": [
+      "RELOCATIONS",
+      "EQUIPMENT"
+    ],
+    "milUnitType": null,
+    "milUnitNumber": null,
+    "relation": "INTERNAL",
+    "active": true,
+    "identifierNumber": null,
+    "accessMode": "FULL_ACCESS",
+    "nameForInvoices": null
+  },
+  {
+    "id": 27460,
+    "version": 0,
+    "type": "RESOURCE",
+    "state": "CREATED",
+    "description": "receipt-b2ccd678-send-6febc7f5-170a-4805-8148-7f59e67e7162",
+    "invoiceNumber": null,
+    "items": [
+      {
+        "resource": {
+          "active": true,
+          "assetCategory": "REGULAR",
+          "category": {
+            "id": 1,
+            "name": "Ресурс"
+          },
+          "id": 6755,
+          "imagePath": null,
+          "name": "receipt-b2ccd678-product_1793278316877_T1",
+          "nonSeries": false,
+          "notes": null,
+          "properties": null,
+          "resourceFaitaAlias": null,
+          "unit": {
+            "id": 1,
+            "name": "штуки",
+            "shortName": "шт",
+            "active": true
+          },
+          "updatedAt": null
+        },
+        "amount": 1.0,
+        "batches": [
+          {
+            "id": 50821,
+            "amount": 1.0,
+            "batchUuid": "9239ef8a-014e-4be1-bd6b-aa041b51b3be",
+            "batchNumber": "receipt-b2ccd678-seed",
+            "isProduced": false,
+            "paidAmount": null,
+            "accResourceId": null
+          }
+        ]
+      }
+    ],
+    "equipmentItems": [],
+    "sender": {
+      "id": 6636,
+      "name": "receipt-b2ccd678-sender-loc_1793278314067_T1",
+      "kind": "LOCATION",
+      "features": [
+        "RELOCATIONS",
+        "EQUIPMENT"
+      ],
+      "parentId": 6635
+    },
+    "recipient": {
+      "id": 6637,
+      "name": "receipt-b2ccd678-recipient-loc_1793278314570_T1",
+      "kind": "LOCATION",
+      "features": [
+        "RELOCATIONS",
+        "EQUIPMENT"
+      ],
+      "parentId": 6635
+    },
+    "orderId": null,
+    "parcelId": null,
+    "relocationTaskId": null,
+    "relocationTaskOrderId": null,
+    "date": "2026-10-29",
+    "receivedAt": null,
+    "canGenerateInvoice": true,
+    "hasExternalInvoicePhoto": null,
+    "isPaidByCash": null,
+    "paidAmount": null,
+    "sendingPersonName": null,
+    "sendingPersonRank": null,
+    "receivingPersonName": null,
+    "receivingPersonRank": null,
+    "sendName": null,
+    "receiveName": null,
+    "files": [],
+    "createdAt": "2026-10-29T12:52:51.708457594Z",
+    "updatedAt": "2026-10-29T12:52:51.708457594Z"
+  },
+  {
+    "id": 27460,
+    "version": 1,
+    "type": "RESOURCE",
+    "state": "FINISHED",
+    "description": "receipt-b2ccd678-send-6febc7f5-170a-4805-8148-7f59e67e7162",
+    "invoiceNumber": null,
+    "items": [
+      {
+        "resource": {
+          "active": true,
+          "assetCategory": "REGULAR",
+          "category": {
+            "id": 1,
+            "name": "Ресурс"
+          },
+          "id": 6755,
+          "imagePath": null,
+          "name": "receipt-b2ccd678-product_1793278316877_T1",
+          "nonSeries": false,
+          "notes": null,
+          "properties": null,
+          "resourceFaitaAlias": null,
+          "unit": {
+            "id": 1,
+            "name": "штуки",
+            "shortName": "шт",
+            "active": true
+          },
+          "updatedAt": null
+        },
+        "amount": 1.0,
+        "batches": [
+          {
+            "id": 50821,
+            "amount": 1.0,
+            "batchUuid": "9239ef8a-014e-4be1-bd6b-aa041b51b3be",
+            "batchNumber": "receipt-b2ccd678-seed",
+            "isProduced": false,
+            "paidAmount": null,
+            "accResourceId": null
+          }
+        ]
+      }
+    ],
+    "equipmentItems": [],
+    "sender": {
+      "id": 6636,
+      "name": "receipt-b2ccd678-sender-loc_1793278314067_T1",
+      "kind": "LOCATION",
+      "features": [
+        "RELOCATIONS",
+        "EQUIPMENT"
+      ],
+      "parentId": 6635
+    },
+    "recipient": {
+      "id": 6637,
+      "name": "receipt-b2ccd678-recipient-loc_1793278314570_T1",
+      "kind": "LOCATION",
+      "features": [
+        "RELOCATIONS",
+        "EQUIPMENT"
+      ],
+      "parentId": 6635
+    },
+    "orderId": null,
+    "parcelId": null,
+    "relocationTaskId": null,
+    "relocationTaskOrderId": null,
+    "date": "2026-10-29",
+    "receivedAt": "2026-10-29T10:52:52.473821209Z",
+    "canGenerateInvoice": true,
+    "hasExternalInvoicePhoto": null,
+    "isPaidByCash": null,
+    "paidAmount": null,
+    "sendingPersonName": null,
+    "sendingPersonRank": null,
+    "receivingPersonName": null,
+    "receivingPersonRank": null,
+    "sendName": null,
+    "receiveName": null,
+    "files": [],
+    "createdAt": "2026-10-29T12:52:51.708458Z",
+    "updatedAt": "2026-10-29T12:52:52.482927407Z"
+  },
+  {
+    "id": 6637,
+    "name": "receipt-b2ccd678-recipient-loc_1793278314570_T1",
+    "alias": null,
+    "items": [],
+    "parent": {
+      "id": 6635,
+      "name": "receipt-b2ccd678-root-loc_1793278303276_T1"
+    },
+    "kind": "LOCATION",
+    "features": [
+      "RELOCATIONS",
+      "EQUIPMENT"
+    ],
+    "milUnitType": null,
+    "milUnitNumber": null,
+    "relation": "INTERNAL",
+    "active": false,
+    "identifierNumber": null,
+    "accessMode": "FULL_ACCESS",
+    "nameForInvoices": null
+  },
+  {
+    "id": 27451,
+    "version": 0,
+    "type": "RESOURCE",
+    "state": "AUTO_FINISHED",
+    "description": "erp-auto-test external receive",
+    "invoiceNumber": "INV-REL-46fea4a2-4363-4c96-9e3a-800eb8cb89de",
+    "items": [
+      {
+        "resource": {
+          "active": true,
+          "assetCategory": "REGULAR",
+          "category": null,
+          "id": 6755,
+          "imagePath": null,
+          "name": null,
+          "nonSeries": false,
+          "notes": null,
+          "properties": null,
+          "resourceFaitaAlias": null,
+          "unit": null,
+          "updatedAt": null
+        },
+        "amount": 7.0,
+        "batches": [
+          {
+            "id": 50812,
+            "amount": 7.0,
+            "batchUuid": "d841b76b-4f67-42d1-9091-002c44300750",
+            "batchNumber": "receipt-b2ccd678-control",
+            "isProduced": false,
+            "paidAmount": null,
+            "accResourceId": null
+          }
+        ]
+      }
+    ],
+    "equipmentItems": [],
+    "sender": {
+      "id": 6639,
+      "name": "receipt-b2ccd678-supplier-loc_1793278315409_T1",
+      "kind": "LOCATION",
+      "features": [
+        "RELOCATIONS",
+        "EQUIPMENT"
+      ],
+      "parentId": 6635
+    },
+    "recipient": {
+      "id": 6638,
+      "name": "receipt-b2ccd678-control-loc_1793278315010_T1",
+      "kind": "LOCATION",
+      "features": [
+        "RELOCATIONS",
+        "EQUIPMENT"
+      ],
+      "parentId": 6635
+    },
+    "orderId": null,
+    "parcelId": null,
+    "relocationTaskId": null,
+    "relocationTaskOrderId": null,
+    "date": "2026-10-29",
+    "receivedAt": "2026-10-29T10:51:59.631633081Z",
+    "canGenerateInvoice": false,
+    "hasExternalInvoicePhoto": false,
+    "isPaidByCash": null,
+    "paidAmount": null,
+    "sendingPersonName": null,
+    "sendingPersonRank": null,
+    "receivingPersonName": null,
+    "receivingPersonRank": null,
+    "sendName": null,
+    "receiveName": null,
+    "files": [],
+    "createdAt": "2026-10-29T12:51:59.631795961Z",
+    "updatedAt": "2026-10-29T12:51:59.631795961Z"
+  },
+  {
+    "id": 27455,
+    "version": 0,
+    "type": "RESOURCE",
+    "state": "CREATED",
+    "description": "receipt-b2ccd678-send-452e29a3-0034-45a2-9e05-b11e9be1df20",
+    "invoiceNumber": null,
+    "items": [
+      {
+        "resource": {
+          "active": true,
+          "assetCategory": "REGULAR",
+          "category": {
+            "id": 1,
+            "name": "Ресурс"
+          },
+          "id": 6755,
+          "imagePath": null,
+          "name": "receipt-b2ccd678-product_1793278316877_T1",
+          "nonSeries": false,
+          "notes": null,
+          "properties": null,
+          "resourceFaitaAlias": null,
+          "unit": {
+            "id": 1,
+            "name": "штуки",
+            "shortName": "шт",
+            "active": true
+          },
+          "updatedAt": null
+        },
+        "amount": 1.0,
+        "batches": [
+          {
+            "id": 50816,
+            "amount": 1.0,
+            "batchUuid": "9239ef8a-014e-4be1-bd6b-aa041b51b3be",
+            "batchNumber": "receipt-b2ccd678-seed",
+            "isProduced": false,
+            "paidAmount": null,
+            "accResourceId": null
+          }
+        ]
+      }
+    ],
+    "equipmentItems": [],
+    "sender": {
+      "id": 6636,
+      "name": "receipt-b2ccd678-sender-loc_1793278314067_T1",
+      "kind": "LOCATION",
+      "features": [
+        "RELOCATIONS",
+        "EQUIPMENT"
+      ],
+      "parentId": 6635
+    },
+    "recipient": {
+      "id": 6637,
+      "name": "receipt-b2ccd678-recipient-loc_1793278314570_T1",
+      "kind": "LOCATION",
+      "features": [
+        "RELOCATIONS",
+        "EQUIPMENT"
+      ],
+      "parentId": 6635
+    },
+    "orderId": null,
+    "parcelId": null,
+    "relocationTaskId": null,
+    "relocationTaskOrderId": null,
+    "date": "2026-10-27",
+    "receivedAt": null,
+    "canGenerateInvoice": true,
+    "hasExternalInvoicePhoto": null,
+    "isPaidByCash": null,
+    "paidAmount": null,
+    "sendingPersonName": null,
+    "sendingPersonRank": null,
+    "receivingPersonName": null,
+    "receivingPersonRank": null,
+    "sendName": null,
+    "receiveName": null,
+    "files": [],
+    "createdAt": "2026-10-29T12:52:04.490545016Z",
+    "updatedAt": "2026-10-29T12:52:04.490545016Z"
+  },
+  {
+    "id": 27468,
+    "version": 1,
+    "type": "RESOURCE",
+    "state": "FINISHED",
+    "description": "receipt-e07d69d8-send-3d943509-96f4-43ae-8a88-45e433cfbb64",
+    "invoiceNumber": null,
+    "items": [
+      {
+        "resource": {
+          "active": true,
+          "assetCategory": "REGULAR",
+          "category": {
+            "id": 1,
+            "name": "Ресурс"
+          },
+          "id": 6757,
+          "imagePath": null,
+          "name": "receipt-e07d69d8-product_1793278405953_T1",
+          "nonSeries": false,
+          "notes": null,
+          "properties": null,
+          "resourceFaitaAlias": null,
+          "unit": {
+            "id": 1,
+            "name": "штуки",
+            "shortName": "шт",
+            "active": true
+          },
+          "updatedAt": null
+        },
+        "amount": 1.0,
+        "batches": [
+          {
+            "id": 50829,
+            "amount": 1.0,
+            "batchUuid": "b4bf7caa-54fc-4c48-bc8e-b52c06fbcde5",
+            "batchNumber": "receipt-e07d69d8-seed",
+            "isProduced": false,
+            "paidAmount": null,
+            "accResourceId": null
+          }
+        ]
+      }
+    ],
+    "equipmentItems": [],
+    "sender": {
+      "id": 6641,
+      "name": "receipt-e07d69d8-sender-loc_1793278403402_T1",
+      "kind": "LOCATION",
+      "features": [
+        "RELOCATIONS",
+        "EQUIPMENT"
+      ],
+      "parentId": 6640
+    },
+    "recipient": {
+      "id": 6642,
+      "name": "receipt-e07d69d8-recipient-loc_1793278403870_T1",
+      "kind": "LOCATION",
+      "features": [
+        "RELOCATIONS",
+        "EQUIPMENT"
+      ],
+      "parentId": 6640
+    },
+    "orderId": null,
+    "parcelId": null,
+    "relocationTaskId": null,
+    "relocationTaskOrderId": null,
+    "date": "2026-10-28",
+    "receivedAt": "2026-10-29T10:54:07.274892042Z",
+    "canGenerateInvoice": true,
+    "hasExternalInvoicePhoto": null,
+    "isPaidByCash": null,
+    "paidAmount": null,
+    "sendingPersonName": null,
+    "sendingPersonRank": null,
+    "receivingPersonName": null,
+    "receivingPersonRank": null,
+    "sendName": null,
+    "receiveName": null,
+    "files": [],
+    "createdAt": "2026-10-29T12:54:02.479558Z",
+    "updatedAt": "2026-10-29T12:54:07.326693374Z"
+  },
+  {
+    "id": 6640,
+    "name": "receipt-e07d69d8-root-loc_1793278402280_T1",
+    "alias": null,
+    "items": [],
+    "parent": null,
+    "kind": "LOCATION",
+    "features": [
+      "RELOCATIONS"
+    ],
+    "milUnitType": null,
+    "milUnitNumber": null,
+    "relation": "INTERNAL",
+    "active": true,
+    "identifierNumber": null,
+    "accessMode": "FULL_ACCESS",
+    "nameForInvoices": null
+  },
+  {
+    "id": 6636,
+    "name": "receipt-b2ccd678-sender-loc_1793278314067_T1",
+    "alias": null,
+    "items": [],
+    "parent": {
+      "id": 6635,
+      "name": "receipt-b2ccd678-root-loc_1793278303276_T1"
+    },
+    "kind": "LOCATION",
+    "features": [
+      "RELOCATIONS",
+      "EQUIPMENT"
+    ],
+    "milUnitType": null,
+    "milUnitNumber": null,
+    "relation": "INTERNAL",
+    "active": false,
+    "identifierNumber": null,
+    "accessMode": "FULL_ACCESS",
+    "nameForInvoices": null
+  },
+  {
+    "active": true,
+    "assetCategory": "REGULAR",
+    "category": {
+      "id": 1,
+      "name": "Ресурс"
+    },
+    "id": 6755,
+    "imagePath": null,
+    "name": "receipt-b2ccd678-product_1793278316877_T1",
+    "nonSeries": false,
+    "notes": null,
+    "properties": [],
+    "resourceFaitaAlias": null,
+    "unit": {
+      "id": 1,
+      "name": "штуки",
+      "shortName": "шт",
+      "active": true
+    },
+    "updatedAt": "2026-10-29T12:51:57.504672949Z"
+  },
+  {
+    "id": 27452,
+    "version": 0,
+    "type": "RESOURCE",
+    "state": "AUTO_FINISHED",
+    "description": "erp-auto-test external receive",
+    "invoiceNumber": "INV-REL-bd6b77a6-e384-45e1-8600-d2aa000dfd03",
+    "items": [
+      {
+        "resource": {
+          "active": true,
+          "assetCategory": "REGULAR",
+          "category": null,
+          "id": 6756,
+          "imagePath": null,
+          "name": null,
+          "nonSeries": false,
+          "notes": null,
+          "properties": null,
+          "resourceFaitaAlias": null,
+          "unit": null,
+          "updatedAt": null
+        },
+        "amount": 11.0,
+        "batches": [
+          {
+            "id": 50813,
+            "amount": 11.0,
+            "batchUuid": "7261e681-695e-4f78-8ad4-664f25fc1b90",
+            "batchNumber": "receipt-b2ccd678-untouched",
+            "isProduced": false,
+            "paidAmount": null,
+            "accResourceId": null
+          }
+        ]
+      }
+    ],
+    "equipmentItems": [],
+    "sender": {
+      "id": 6639,
+      "name": "receipt-b2ccd678-supplier-loc_1793278315409_T1",
+      "kind": "LOCATION",
+      "features": [
+        "RELOCATIONS",
+        "EQUIPMENT"
+      ],
+      "parentId": 6635
+    },
+    "recipient": {
+      "id": 6637,
+      "name": "receipt-b2ccd678-recipient-loc_1793278314570_T1",
+      "kind": "LOCATION",
+      "features": [
+        "RELOCATIONS",
+        "EQUIPMENT"
+      ],
+      "parentId": 6635
+    },
+    "orderId": null,
+    "parcelId": null,
+    "relocationTaskId": null,
+    "relocationTaskOrderId": null,
+    "date": "2026-10-29",
+    "receivedAt": "2026-10-29T10:52:00.088736125Z",
+    "canGenerateInvoice": false,
+    "hasExternalInvoicePhoto": false,
+    "isPaidByCash": null,
+    "paidAmount": null,
+    "sendingPersonName": null,
+    "sendingPersonRank": null,
+    "receivingPersonName": null,
+    "receivingPersonRank": null,
+    "sendName": null,
+    "receiveName": null,
+    "files": [],
+    "createdAt": "2026-10-29T12:52:00.088911445Z",
+    "updatedAt": "2026-10-29T12:52:00.088911445Z"
+  },
+  {
+    "id": 27457,
+    "version": 1,
+    "type": "RESOURCE",
+    "state": "AUTO_FINISHED",
+    "description": "send-external-date-886553221211100",
+    "invoiceNumber": null,
+    "items": [
+      {
+        "resource": {
+          "active": true,
+          "assetCategory": "REGULAR",
+          "category": {
+            "id": 1,
+            "name": "Ресурс"
+          },
+          "id": 6755,
+          "imagePath": null,
+          "name": "receipt-b2ccd678-product_1793278316877_T1",
+          "nonSeries": false,
+          "notes": null,
+          "properties": null,
+          "resourceFaitaAlias": null,
+          "unit": {
+            "id": 1,
+            "name": "штуки",
+            "shortName": "шт",
+            "active": true
+          },
+          "updatedAt": null
+        },
+        "amount": 1.0,
+        "batches": [
+          {
+            "id": 50818,
+            "amount": 1.0,
+            "batchUuid": "65c8f448-ece0-4a20-b6ba-489b20a2cde5",
+            "batchNumber": "rel-batch-9f30c0a0-3ee1-4ae5-910f-3b77189e5d28",
+            "isProduced": false,
+            "paidAmount": null,
+            "accResourceId": null
+          }
+        ]
+      }
+    ],
+    "equipmentItems": [],
+    "sender": {
+      "id": 6636,
+      "name": "receipt-b2ccd678-sender-loc_1793278314067_T1",
+      "kind": "LOCATION",
+      "features": [
+        "RELOCATIONS",
+        "EQUIPMENT"
+      ],
+      "parentId": 6635
+    },
+    "recipient": {
+      "id": 6639,
+      "name": "receipt-b2ccd678-supplier-loc_1793278315409_T1",
+      "kind": "LOCATION",
+      "features": [
+        "RELOCATIONS",
+        "EQUIPMENT"
+      ],
+      "parentId": 6635
+    },
+    "orderId": null,
+    "parcelId": null,
+    "relocationTaskId": null,
+    "relocationTaskOrderId": null,
+    "date": "2026-10-27",
+    "receivedAt": "2026-10-27T10:52:12.730281137Z",
+    "canGenerateInvoice": true,
+    "hasExternalInvoicePhoto": null,
+    "isPaidByCash": null,
+    "paidAmount": null,
+    "sendingPersonName": null,
+    "sendingPersonRank": null,
+    "receivingPersonName": null,
+    "receivingPersonRank": null,
+    "sendName": null,
+    "receiveName": null,
+    "files": [],
+    "createdAt": "2026-10-29T12:52:12.728005215Z",
+    "updatedAt": "2026-10-29T12:52:12.740297947Z"
+  },
+  {
+    "id": 6641,
+    "name": "receipt-e07d69d8-sender-loc_1793278403402_T1",
+    "alias": null,
+    "items": [],
+    "parent": {
+      "id": 6640,
+      "name": "receipt-e07d69d8-root-loc_1793278402280_T1"
+    },
+    "kind": "LOCATION",
+    "features": [
+      "RELOCATIONS",
+      "EQUIPMENT"
+    ],
+    "milUnitType": null,
+    "milUnitNumber": null,
+    "relation": "INTERNAL",
+    "active": false,
+    "identifierNumber": null,
+    "accessMode": "FULL_ACCESS",
+    "nameForInvoices": null
+  },
+  {
+    "id": 6643,
+    "name": "receipt-e07d69d8-control-loc_1793278404274_T1",
+    "alias": null,
+    "items": [],
+    "parent": {
+      "id": 6640,
+      "name": "receipt-e07d69d8-root-loc_1793278402280_T1"
+    },
+    "kind": "LOCATION",
+    "features": [
+      "RELOCATIONS",
+      "EQUIPMENT"
+    ],
+    "milUnitType": null,
+    "milUnitNumber": null,
+    "relation": "INTERNAL",
+    "active": false,
+    "identifierNumber": null,
+    "accessMode": "FULL_ACCESS",
+    "nameForInvoices": null
+  },
+  {
+    "id": 6644,
+    "name": "receipt-e07d69d8-supplier-loc_1793278404738_T1",
+    "alias": null,
+    "items": [],
+    "parent": {
+      "id": 6640,
+      "name": "receipt-e07d69d8-root-loc_1793278402280_T1"
+    },
+    "kind": "LOCATION",
+    "features": [
+      "RELOCATIONS",
+      "EQUIPMENT"
+    ],
+    "milUnitType": null,
+    "milUnitNumber": null,
+    "relation": "EXTERNAL",
+    "active": false,
+    "identifierNumber": null,
+    "accessMode": "FULL_ACCESS",
+    "nameForInvoices": null
+  },
+  {
+    "id": 27453,
+    "version": 0,
+    "type": "RESOURCE",
+    "state": "CREATED",
+    "description": "receipt-b2ccd678-send-35c6e7bf-245a-490c-bcb8-45484b8589cc",
+    "invoiceNumber": null,
+    "items": [
+      {
+        "resource": {
+          "active": true,
+          "assetCategory": "REGULAR",
+          "category": {
+            "id": 1,
+            "name": "Ресурс"
+          },
+          "id": 6755,
+          "imagePath": null,
+          "name": "receipt-b2ccd678-product_1793278316877_T1",
+          "nonSeries": false,
+          "notes": null,
+          "properties": null,
+          "resourceFaitaAlias": null,
+          "unit": {
+            "id": 1,
+            "name": "штуки",
+            "shortName": "шт",
+            "active": true
+          },
+          "updatedAt": null
+        },
+        "amount": 1.0,
+        "batches": [
+          {
+            "id": 50814,
+            "amount": 1.0,
+            "batchUuid": "9239ef8a-014e-4be1-bd6b-aa041b51b3be",
+            "batchNumber": "receipt-b2ccd678-seed",
+            "isProduced": false,
+            "paidAmount": null,
+            "accResourceId": null
+          }
+        ]
+      }
+    ],
+    "equipmentItems": [],
+    "sender": {
+      "id": 6636,
+      "name": "receipt-b2ccd678-sender-loc_1793278314067_T1",
+      "kind": "LOCATION",
+      "features": [
+        "RELOCATIONS",
+        "EQUIPMENT"
+      ],
+      "parentId": 6635
+    },
+    "recipient": {
+      "id": 6637,
+      "name": "receipt-b2ccd678-recipient-loc_1793278314570_T1",
+      "kind": "LOCATION",
+      "features": [
+        "RELOCATIONS",
+        "EQUIPMENT"
+      ],
+      "parentId": 6635
+    },
+    "orderId": null,
+    "parcelId": null,
+    "relocationTaskId": null,
+    "relocationTaskOrderId": null,
+    "date": "2026-10-28",
+    "receivedAt": null,
+    "canGenerateInvoice": true,
+    "hasExternalInvoicePhoto": null,
+    "isPaidByCash": null,
+    "paidAmount": null,
+    "sendingPersonName": null,
+    "sendingPersonRank": null,
+    "receivingPersonName": null,
+    "receivingPersonRank": null,
+    "sendName": null,
+    "receiveName": null,
+    "files": [],
+    "createdAt": "2026-10-29T12:52:00.894258276Z",
+    "updatedAt": "2026-10-29T12:52:00.894258276Z"
+  },
+  {
+    "id": 6639,
+    "name": "receipt-b2ccd678-supplier-loc_1793278315409_T1",
+    "alias": null,
+    "items": [],
+    "parent": {
+      "id": 6635,
+      "name": "receipt-b2ccd678-root-loc_1793278303276_T1"
+    },
+    "kind": "LOCATION",
+    "features": [
+      "RELOCATIONS",
+      "EQUIPMENT"
+    ],
+    "milUnitType": null,
+    "milUnitNumber": null,
+    "relation": "EXTERNAL",
+    "active": true,
+    "identifierNumber": null,
+    "accessMode": "FULL_ACCESS",
+    "nameForInvoices": null
+  },
+  {
+    "id": 27459,
+    "version": 1,
+    "type": "RESOURCE",
+    "state": "FINISHED",
+    "description": "receipt-b2ccd678-send-b5f23a03-b48d-40b8-b4ca-5f36f18b6819",
+    "invoiceNumber": null,
+    "items": [
+      {
+        "resource": {
+          "active": true,
+          "assetCategory": "REGULAR",
+          "category": {
+            "id": 1,
+            "name": "Ресурс"
+          },
+          "id": 6755,
+          "imagePath": null,
+          "name": "receipt-b2ccd678-product_1793278316877_T1",
+          "nonSeries": false,
+          "notes": null,
+          "properties": null,
+          "resourceFaitaAlias": null,
+          "unit": {
+            "id": 1,
+            "name": "штуки",
+            "shortName": "шт",
+            "active": true
+          },
+          "updatedAt": null
+        },
+        "amount": 1.0,
+        "batches": [
+          {
+            "id": 50820,
+            "amount": 1.0,
+            "batchUuid": "9239ef8a-014e-4be1-bd6b-aa041b51b3be",
+            "batchNumber": "receipt-b2ccd678-seed",
+            "isProduced": false,
+            "paidAmount": null,
+            "accResourceId": null
+          }
+        ]
+      }
+    ],
+    "equipmentItems": [],
+    "sender": {
+      "id": 6636,
+      "name": "receipt-b2ccd678-sender-loc_1793278314067_T1",
+      "kind": "LOCATION",
+      "features": [
+        "RELOCATIONS",
+        "EQUIPMENT"
+      ],
+      "parentId": 6635
+    },
+    "recipient": {
+      "id": 6637,
+      "name": "receipt-b2ccd678-recipient-loc_1793278314570_T1",
+      "kind": "LOCATION",
+      "features": [
+        "RELOCATIONS",
+        "EQUIPMENT"
+      ],
+      "parentId": 6635
+    },
+    "orderId": null,
+    "parcelId": null,
+    "relocationTaskId": null,
+    "relocationTaskOrderId": null,
+    "date": "2026-10-26",
+    "receivedAt": "2026-10-29T10:52:48.636850044Z",
+    "canGenerateInvoice": true,
+    "hasExternalInvoicePhoto": null,
+    "isPaidByCash": null,
+    "paidAmount": null,
+    "sendingPersonName": null,
+    "sendingPersonRank": null,
+    "receivingPersonName": null,
+    "receivingPersonRank": null,
+    "sendName": null,
+    "receiveName": null,
+    "files": [],
+    "createdAt": "2026-10-29T12:52:19.013705Z",
+    "updatedAt": "2026-10-29T12:52:48.646986754Z"
+  },
+  {
+    "id": 27458,
+    "version": 1,
+    "type": "RESOURCE",
+    "state": "FINISHED",
+    "description": "receipt-b2ccd678-send-b48c8751-9878-49b7-ac67-6bbfa7ad40ce",
+    "invoiceNumber": null,
+    "items": [
+      {
+        "resource": {
+          "active": true,
+          "assetCategory": "REGULAR",
+          "category": {
+            "id": 1,
+            "name": "Ресурс"
+          },
+          "id": 6755,
+          "imagePath": null,
+          "name": "receipt-b2ccd678-product_1793278316877_T1",
+          "nonSeries": false,
+          "notes": null,
+          "properties": null,
+          "resourceFaitaAlias": null,
+          "unit": {
+            "id": 1,
+            "name": "штуки",
+            "shortName": "шт",
+            "active": true
+          },
+          "updatedAt": null
+        },
+        "amount": 1.0,
+        "batches": [
+          {
+            "id": 50819,
+            "amount": 1.0,
+            "batchUuid": "9239ef8a-014e-4be1-bd6b-aa041b51b3be",
+            "batchNumber": "receipt-b2ccd678-seed",
+            "isProduced": false,
+            "paidAmount": null,
+            "accResourceId": null
+          }
+        ]
+      }
+    ],
+    "equipmentItems": [],
+    "sender": {
+      "id": 6636,
+      "name": "receipt-b2ccd678-sender-loc_1793278314067_T1",
+      "kind": "LOCATION",
+      "features": [
+        "RELOCATIONS",
+        "EQUIPMENT"
+      ],
+      "parentId": 6635
+    },
+    "recipient": {
+      "id": 6637,
+      "name": "receipt-b2ccd678-recipient-loc_1793278314570_T1",
+      "kind": "LOCATION",
+      "features": [
+        "RELOCATIONS",
+        "EQUIPMENT"
+      ],
+      "parentId": 6635
+    },
+    "orderId": null,
+    "parcelId": null,
+    "relocationTaskId": null,
+    "relocationTaskOrderId": null,
+    "date": "2026-10-25",
+    "receivedAt": "2026-10-29T10:52:15.497025885Z",
+    "canGenerateInvoice": true,
+    "hasExternalInvoicePhoto": null,
+    "isPaidByCash": null,
+    "paidAmount": null,
+    "sendingPersonName": null,
+    "sendingPersonRank": null,
+    "receivingPersonName": null,
+    "receivingPersonRank": null,
+    "sendName": null,
+    "receiveName": null,
+    "files": [],
+    "createdAt": "2026-10-29T12:52:14.197980Z",
+    "updatedAt": "2026-10-29T12:52:15.506899384Z"
+  },
+  {
+    "id": 6638,
+    "name": "receipt-b2ccd678-control-loc_1793278315010_T1",
+    "alias": null,
+    "items": [],
+    "parent": {
+      "id": 6635,
+      "name": "receipt-b2ccd678-root-loc_1793278303276_T1"
+    },
+    "kind": "LOCATION",
+    "features": [
+      "RELOCATIONS",
+      "EQUIPMENT"
+    ],
+    "milUnitType": null,
+    "milUnitNumber": null,
+    "relation": "INTERNAL",
+    "active": true,
+    "identifierNumber": null,
+    "accessMode": "FULL_ACCESS",
+    "nameForInvoices": null
+  },
+  {
+    "id": 27455,
+    "version": 1,
+    "type": "RESOURCE",
+    "state": "FINISHED",
+    "description": "receipt-b2ccd678-send-452e29a3-0034-45a2-9e05-b11e9be1df20",
+    "invoiceNumber": null,
+    "items": [
+      {
+        "resource": {
+          "active": true,
+          "assetCategory": "REGULAR",
+          "category": {
+            "id": 1,
+            "name": "Ресурс"
+          },
+          "id": 6755,
+          "imagePath": null,
+          "name": "receipt-b2ccd678-product_1793278316877_T1",
+          "nonSeries": false,
+          "notes": null,
+          "properties": null,
+          "resourceFaitaAlias": null,
+          "unit": {
+            "id": 1,
+            "name": "штуки",
+            "shortName": "шт",
+            "active": true
+          },
+          "updatedAt": null
+        },
+        "amount": 1.0,
+        "batches": [
+          {
+            "id": 50816,
+            "amount": 1.0,
+            "batchUuid": "9239ef8a-014e-4be1-bd6b-aa041b51b3be",
+            "batchNumber": "receipt-b2ccd678-seed",
+            "isProduced": false,
+            "paidAmount": null,
+            "accResourceId": null
+          }
+        ]
+      }
+    ],
+    "equipmentItems": [],
+    "sender": {
+      "id": 6636,
+      "name": "receipt-b2ccd678-sender-loc_1793278314067_T1",
+      "kind": "LOCATION",
+      "features": [
+        "RELOCATIONS",
+        "EQUIPMENT"
+      ],
+      "parentId": 6635
+    },
+    "recipient": {
+      "id": 6637,
+      "name": "receipt-b2ccd678-recipient-loc_1793278314570_T1",
+      "kind": "LOCATION",
+      "features": [
+        "RELOCATIONS",
+        "EQUIPMENT"
+      ],
+      "parentId": 6635
+    },
+    "orderId": null,
+    "parcelId": null,
+    "relocationTaskId": null,
+    "relocationTaskOrderId": null,
+    "date": "2026-10-27",
+    "receivedAt": "2026-10-29T10:52:05.875577862Z",
+    "canGenerateInvoice": true,
+    "hasExternalInvoicePhoto": null,
+    "isPaidByCash": null,
+    "paidAmount": null,
+    "sendingPersonName": null,
+    "sendingPersonRank": null,
+    "receivingPersonName": null,
+    "receivingPersonRank": null,
+    "sendName": null,
+    "receiveName": null,
+    "files": [],
+    "createdAt": "2026-10-29T12:52:04.490545Z",
+    "updatedAt": "2026-10-29T12:52:05.885241781Z"
+  },
+  {
+    "id": 27467,
+    "version": 1,
+    "type": "RESOURCE",
+    "state": "FINISHED",
+    "description": "receipt-e07d69d8-send-057445fd-4e87-4dd6-b8b2-afeccd544d96",
+    "invoiceNumber": null,
+    "items": [
+      {
+        "resource": {
+          "active": true,
+          "assetCategory": "REGULAR",
+          "category": {
+            "id": 1,
+            "name": "Ресурс"
+          },
+          "id": 6757,
+          "imagePath": null,
+          "name": "receipt-e07d69d8-product_1793278405953_T1",
+          "nonSeries": false,
+          "notes": null,
+          "properties": null,
+          "resourceFaitaAlias": null,
+          "unit": {
+            "id": 1,
+            "name": "штуки",
+            "shortName": "шт",
+            "active": true
+          },
+          "updatedAt": null
+        },
+        "amount": 1.0,
+        "batches": [
+          {
+            "id": 50828,
+            "amount": 1.0,
+            "batchUuid": "b4bf7caa-54fc-4c48-bc8e-b52c06fbcde5",
+            "batchNumber": "receipt-e07d69d8-seed",
+            "isProduced": false,
+            "paidAmount": null,
+            "accResourceId": null
+          }
+        ]
+      }
+    ],
+    "equipmentItems": [],
+    "sender": {
+      "id": 6641,
+      "name": "receipt-e07d69d8-sender-loc_1793278403402_T1",
+      "kind": "LOCATION",
+      "features": [
+        "RELOCATIONS",
+        "EQUIPMENT"
+      ],
+      "parentId": 6640
+    },
+    "recipient": {
+      "id": 6642,
+      "name": "receipt-e07d69d8-recipient-loc_1793278403870_T1",
+      "kind": "LOCATION",
+      "features": [
+        "RELOCATIONS",
+        "EQUIPMENT"
+      ],
+      "parentId": 6640
+    },
+    "orderId": null,
+    "parcelId": null,
+    "relocationTaskId": null,
+    "relocationTaskOrderId": null,
+    "date": "2026-10-27",
+    "receivedAt": "2026-10-29T10:54:06.374369162Z",
+    "canGenerateInvoice": true,
+    "hasExternalInvoicePhoto": null,
+    "isPaidByCash": null,
+    "paidAmount": null,
+    "sendingPersonName": null,
+    "sendingPersonRank": null,
+    "receivingPersonName": null,
+    "receivingPersonRank": null,
+    "sendName": null,
+    "receiveName": null,
+    "files": [],
+    "createdAt": "2026-10-29T12:54:01.942623Z",
+    "updatedAt": "2026-10-29T12:54:06.393591211Z"
+  },
+  {
+    "active": true,
+    "assetCategory": "REGULAR",
+    "category": {
+      "id": 1,
+      "name": "Ресурс"
+    },
+    "id": 6757,
+    "imagePath": null,
+    "name": "receipt-e07d69d8-product_1793278405953_T1",
+    "nonSeries": false,
+    "notes": null,
+    "properties": [],
+    "resourceFaitaAlias": null,
+    "unit": {
+      "id": 1,
+      "name": "штуки",
+      "shortName": "шт",
+      "active": true
+    },
+    "updatedAt": "2026-10-29T12:53:26.546288990Z"
+  },
+  {
+    "id": 6642,
+    "name": "receipt-e07d69d8-recipient-loc_1793278403870_T1",
+    "alias": null,
+    "items": [
+      {
+        "id": 17468,
+        "resource": {
+          "active": true,
+          "assetCategory": "REGULAR",
+          "category": {
+            "id": 1,
+            "name": "Ресурс"
+          },
+          "id": 6758,
+          "imagePath": null,
+          "name": "receipt-e07d69d8-untouched_1793278406411_T1",
+          "nonSeries": false,
+          "notes": null,
+          "properties": [],
+          "resourceFaitaAlias": null,
+          "unit": {
+            "id": 1,
+            "name": "штуки",
+            "shortName": "шт",
+            "active": true
+          },
+          "updatedAt": "2026-10-29T12:53:26.937457Z"
+        },
+        "amount": 11.0,
+        "bookedAmount": null,
+        "weight": 0,
+        "alertLimit": null,
+        "version": 1
+      }
+    ],
+    "parent": {
+      "id": 6640,
+      "name": "receipt-e07d69d8-root-loc_1793278402280_T1"
+    },
+    "kind": "LOCATION",
+    "features": [
+      "RELOCATIONS",
+      "EQUIPMENT"
+    ],
+    "milUnitType": null,
+    "milUnitNumber": null,
+    "relation": "INTERNAL",
+    "active": true,
+    "identifierNumber": null,
+    "accessMode": "FULL_ACCESS",
+    "nameForInvoices": null
+  },
+  {
+    "id": 6636,
+    "name": "receipt-b2ccd678-sender-loc_1793278314067_T1",
+    "alias": null,
+    "items": [],
+    "parent": {
+      "id": 6635,
+      "name": "receipt-b2ccd678-root-loc_1793278303276_T1"
+    },
+    "kind": "LOCATION",
+    "features": [
+      "RELOCATIONS",
+      "EQUIPMENT"
+    ],
+    "milUnitType": null,
+    "milUnitNumber": null,
+    "relation": "INTERNAL",
+    "active": true,
+    "identifierNumber": null,
+    "accessMode": "FULL_ACCESS",
+    "nameForInvoices": null
+  },
+  {
+    "id": 27450,
+    "version": 0,
+    "type": "RESOURCE",
+    "state": "AUTO_FINISHED",
+    "description": "erp-auto-test external receive",
+    "invoiceNumber": "INV-REL-0c903b80-602a-487e-ab5e-6be5a2cd7bd9",
+    "items": [
+      {
+        "resource": {
+          "active": true,
+          "assetCategory": "REGULAR",
+          "category": null,
+          "id": 6755,
+          "imagePath": null,
+          "name": null,
+          "nonSeries": false,
+          "notes": null,
+          "properties": null,
+          "resourceFaitaAlias": null,
+          "unit": null,
+          "updatedAt": null
+        },
+        "amount": 100.0,
+        "batches": [
+          {
+            "id": 50811,
+            "amount": 100.0,
+            "batchUuid": "9239ef8a-014e-4be1-bd6b-aa041b51b3be",
+            "batchNumber": "receipt-b2ccd678-seed",
+            "isProduced": false,
+            "paidAmount": null,
+            "accResourceId": null
+          }
+        ]
+      }
+    ],
+    "equipmentItems": [],
+    "sender": {
+      "id": 6639,
+      "name": "receipt-b2ccd678-supplier-loc_1793278315409_T1",
+      "kind": "LOCATION",
+      "features": [
+        "RELOCATIONS",
+        "EQUIPMENT"
+      ],
+      "parentId": 6635
+    },
+    "recipient": {
+      "id": 6636,
+      "name": "receipt-b2ccd678-sender-loc_1793278314067_T1",
+      "kind": "LOCATION",
+      "features": [
+        "RELOCATIONS",
+        "EQUIPMENT"
+      ],
+      "parentId": 6635
+    },
+    "orderId": null,
+    "parcelId": null,
+    "relocationTaskId": null,
+    "relocationTaskOrderId": null,
+    "date": "2026-10-29",
+    "receivedAt": "2026-10-29T10:51:58.794431229Z",
+    "canGenerateInvoice": false,
+    "hasExternalInvoicePhoto": false,
+    "isPaidByCash": null,
+    "paidAmount": null,
+    "sendingPersonName": null,
+    "sendingPersonRank": null,
+    "receivingPersonName": null,
+    "receivingPersonRank": null,
+    "sendName": null,
+    "receiveName": null,
+    "files": [],
+    "createdAt": "2026-10-29T12:51:58.795405250Z",
+    "updatedAt": "2026-10-29T12:51:58.795405250Z"
+  },
+  {
+    "id": 6639,
+    "name": "receipt-b2ccd678-supplier-loc_1793278315409_T1",
+    "alias": null,
+    "items": [],
+    "parent": {
+      "id": 6635,
+      "name": "receipt-b2ccd678-root-loc_1793278303276_T1"
+    },
+    "kind": "LOCATION",
+    "features": [
+      "RELOCATIONS",
+      "EQUIPMENT"
+    ],
+    "milUnitType": null,
+    "milUnitNumber": null,
+    "relation": "EXTERNAL",
+    "active": false,
+    "identifierNumber": null,
+    "accessMode": "FULL_ACCESS",
+    "nameForInvoices": null
+  },
+  {
+    "id": 6641,
+    "name": "receipt-e07d69d8-sender-loc_1793278403402_T1",
+    "alias": null,
+    "items": [],
+    "parent": {
+      "id": 6640,
+      "name": "receipt-e07d69d8-root-loc_1793278402280_T1"
+    },
+    "kind": "LOCATION",
+    "features": [
+      "RELOCATIONS",
+      "EQUIPMENT"
+    ],
+    "milUnitType": null,
+    "milUnitNumber": null,
+    "relation": "INTERNAL",
+    "active": true,
+    "identifierNumber": null,
+    "accessMode": "FULL_ACCESS",
+    "nameForInvoices": null
+  },
+  {
+    "id": 6644,
+    "name": "receipt-e07d69d8-supplier-loc_1793278404738_T1",
+    "alias": null,
+    "items": [],
+    "parent": {
+      "id": 6640,
+      "name": "receipt-e07d69d8-root-loc_1793278402280_T1"
+    },
+    "kind": "LOCATION",
+    "features": [
+      "RELOCATIONS",
+      "EQUIPMENT"
+    ],
+    "milUnitType": null,
+    "milUnitNumber": null,
+    "relation": "EXTERNAL",
+    "active": true,
+    "identifierNumber": null,
+    "accessMode": "FULL_ACCESS",
+    "nameForInvoices": null
+  },
+  {
+    "id": 6642,
+    "name": "receipt-e07d69d8-recipient-loc_1793278403870_T1",
+    "alias": null,
+    "items": [],
+    "parent": {
+      "id": 6640,
+      "name": "receipt-e07d69d8-root-loc_1793278402280_T1"
+    },
+    "kind": "LOCATION",
+    "features": [
+      "RELOCATIONS",
+      "EQUIPMENT"
+    ],
+    "milUnitType": null,
+    "milUnitNumber": null,
+    "relation": "INTERNAL",
+    "active": false,
+    "identifierNumber": null,
+    "accessMode": "FULL_ACCESS",
+    "nameForInvoices": null
+  },
+  {
+    "id": 27467,
+    "version": 0,
+    "type": "RESOURCE",
+    "state": "CREATED",
+    "description": "receipt-e07d69d8-send-057445fd-4e87-4dd6-b8b2-afeccd544d96",
+    "invoiceNumber": null,
+    "items": [
+      {
+        "resource": {
+          "active": true,
+          "assetCategory": "REGULAR",
+          "category": {
+            "id": 1,
+            "name": "Ресурс"
+          },
+          "id": 6757,
+          "imagePath": null,
+          "name": "receipt-e07d69d8-product_1793278405953_T1",
+          "nonSeries": false,
+          "notes": null,
+          "properties": null,
+          "resourceFaitaAlias": null,
+          "unit": {
+            "id": 1,
+            "name": "штуки",
+            "shortName": "шт",
+            "active": true
+          },
+          "updatedAt": null
+        },
+        "amount": 1.0,
+        "batches": [
+          {
+            "id": 50828,
+            "amount": 1.0,
+            "batchUuid": "b4bf7caa-54fc-4c48-bc8e-b52c06fbcde5",
+            "batchNumber": "receipt-e07d69d8-seed",
+            "isProduced": false,
+            "paidAmount": null,
+            "accResourceId": null
+          }
+        ]
+      }
+    ],
+    "equipmentItems": [],
+    "sender": {
+      "id": 6641,
+      "name": "receipt-e07d69d8-sender-loc_1793278403402_T1",
+      "kind": "LOCATION",
+      "features": [
+        "RELOCATIONS",
+        "EQUIPMENT"
+      ],
+      "parentId": 6640
+    },
+    "recipient": {
+      "id": 6642,
+      "name": "receipt-e07d69d8-recipient-loc_1793278403870_T1",
+      "kind": "LOCATION",
+      "features": [
+        "RELOCATIONS",
+        "EQUIPMENT"
+      ],
+      "parentId": 6640
+    },
+    "orderId": null,
+    "parcelId": null,
+    "relocationTaskId": null,
+    "relocationTaskOrderId": null,
+    "date": "2026-10-27",
+    "receivedAt": null,
+    "canGenerateInvoice": true,
+    "hasExternalInvoicePhoto": null,
+    "isPaidByCash": null,
+    "paidAmount": null,
+    "sendingPersonName": null,
+    "sendingPersonRank": null,
+    "receivingPersonName": null,
+    "receivingPersonRank": null,
+    "sendName": null,
+    "receiveName": null,
+    "files": [],
+    "createdAt": "2026-10-29T12:54:01.942622957Z",
+    "updatedAt": "2026-10-29T12:54:01.942622957Z"
+  },
+  {
+    "id": 6643,
+    "name": "receipt-e07d69d8-control-loc_1793278404274_T1",
+    "alias": null,
+    "items": [],
+    "parent": {
+      "id": 6640,
+      "name": "receipt-e07d69d8-root-loc_1793278402280_T1"
+    },
+    "kind": "LOCATION",
+    "features": [
+      "RELOCATIONS",
+      "EQUIPMENT"
+    ],
+    "milUnitType": null,
+    "milUnitNumber": null,
+    "relation": "INTERNAL",
+    "active": true,
+    "identifierNumber": null,
+    "accessMode": "FULL_ACCESS",
+    "nameForInvoices": null
+  },
+  {
+    "id": 27454,
+    "version": 1,
+    "type": "RESOURCE",
+    "state": "FINISHED",
+    "description": "receipt-b2ccd678-send-fdb2ef8d-37db-4ff8-b053-9126a909a68a",
+    "invoiceNumber": null,
+    "items": [
+      {
+        "resource": {
+          "active": true,
+          "assetCategory": "REGULAR",
+          "category": {
+            "id": 1,
+            "name": "Ресурс"
+          },
+          "id": 6755,
+          "imagePath": null,
+          "name": "receipt-b2ccd678-product_1793278316877_T1",
+          "nonSeries": false,
+          "notes": null,
+          "properties": null,
+          "resourceFaitaAlias": null,
+          "unit": {
+            "id": 1,
+            "name": "штуки",
+            "shortName": "шт",
+            "active": true
+          },
+          "updatedAt": null
+        },
+        "amount": 1.0,
+        "batches": [
+          {
+            "id": 50815,
+            "amount": 1.0,
+            "batchUuid": "9239ef8a-014e-4be1-bd6b-aa041b51b3be",
+            "batchNumber": "receipt-b2ccd678-seed",
+            "isProduced": false,
+            "paidAmount": null,
+            "accResourceId": null
+          }
+        ]
+      }
+    ],
+    "equipmentItems": [],
+    "sender": {
+      "id": 6636,
+      "name": "receipt-b2ccd678-sender-loc_1793278314067_T1",
+      "kind": "LOCATION",
+      "features": [
+        "RELOCATIONS",
+        "EQUIPMENT"
+      ],
+      "parentId": 6635
+    },
+    "recipient": {
+      "id": 6637,
+      "name": "receipt-b2ccd678-recipient-loc_1793278314570_T1",
+      "kind": "LOCATION",
+      "features": [
+        "RELOCATIONS",
+        "EQUIPMENT"
+      ],
+      "parentId": 6635
+    },
+    "orderId": null,
+    "parcelId": null,
+    "relocationTaskId": null,
+    "relocationTaskOrderId": null,
+    "date": "2026-10-26",
+    "receivedAt": "2026-10-29T10:53:01.912306899Z",
+    "canGenerateInvoice": true,
+    "hasExternalInvoicePhoto": null,
+    "isPaidByCash": null,
+    "paidAmount": null,
+    "sendingPersonName": null,
+    "sendingPersonRank": null,
+    "receivingPersonName": null,
+    "receivingPersonRank": null,
+    "sendName": null,
+    "receiveName": null,
+    "files": [],
+    "createdAt": "2026-10-29T12:52:01.756941Z",
+    "updatedAt": "2026-10-29T12:53:01.921424808Z"
+  },
+  {
+    "id": 6638,
+    "name": "receipt-b2ccd678-control-loc_1793278315010_T1",
+    "alias": null,
+    "items": [],
+    "parent": {
+      "id": 6635,
+      "name": "receipt-b2ccd678-root-loc_1793278303276_T1"
+    },
+    "kind": "LOCATION",
+    "features": [
+      "RELOCATIONS",
+      "EQUIPMENT"
+    ],
+    "milUnitType": null,
+    "milUnitNumber": null,
+    "relation": "INTERNAL",
+    "active": false,
+    "identifierNumber": null,
+    "accessMode": "FULL_ACCESS",
+    "nameForInvoices": null
+  },
+  {
+    "id": 6641,
+    "name": "receipt-e07d69d8-sender-loc_1793278403402_T1",
+    "alias": null,
+    "items": [],
+    "parent": {
+      "id": 6640,
+      "name": "receipt-e07d69d8-root-loc_1793278402280_T1"
+    },
+    "kind": "LOCATION",
+    "features": [
+      "RELOCATIONS",
+      "EQUIPMENT"
+    ],
+    "milUnitType": null,
+    "milUnitNumber": null,
+    "relation": "INTERNAL",
+    "active": true,
+    "identifierNumber": null,
+    "accessMode": "FULL_ACCESS",
+    "nameForInvoices": null
+  },
+  {
+    "id": 27454,
+    "version": 0,
+    "type": "RESOURCE",
+    "state": "CREATED",
+    "description": "receipt-b2ccd678-send-fdb2ef8d-37db-4ff8-b053-9126a909a68a",
+    "invoiceNumber": null,
+    "items": [
+      {
+        "resource": {
+          "active": true,
+          "assetCategory": "REGULAR",
+          "category": {
+            "id": 1,
+            "name": "Ресурс"
+          },
+          "id": 6755,
+          "imagePath": null,
+          "name": "receipt-b2ccd678-product_1793278316877_T1",
+          "nonSeries": false,
+          "notes": null,
+          "properties": null,
+          "resourceFaitaAlias": null,
+          "unit": {
+            "id": 1,
+            "name": "штуки",
+            "shortName": "шт",
+            "active": true
+          },
+          "updatedAt": null
+        },
+        "amount": 1.0,
+        "batches": [
+          {
+            "id": 50815,
+            "amount": 1.0,
+            "batchUuid": "9239ef8a-014e-4be1-bd6b-aa041b51b3be",
+            "batchNumber": "receipt-b2ccd678-seed",
+            "isProduced": false,
+            "paidAmount": null,
+            "accResourceId": null
+          }
+        ]
+      }
+    ],
+    "equipmentItems": [],
+    "sender": {
+      "id": 6636,
+      "name": "receipt-b2ccd678-sender-loc_1793278314067_T1",
+      "kind": "LOCATION",
+      "features": [
+        "RELOCATIONS",
+        "EQUIPMENT"
+      ],
+      "parentId": 6635
+    },
+    "recipient": {
+      "id": 6637,
+      "name": "receipt-b2ccd678-recipient-loc_1793278314570_T1",
+      "kind": "LOCATION",
+      "features": [
+        "RELOCATIONS",
+        "EQUIPMENT"
+      ],
+      "parentId": 6635
+    },
+    "orderId": null,
+    "parcelId": null,
+    "relocationTaskId": null,
+    "relocationTaskOrderId": null,
+    "date": "2026-10-26",
+    "receivedAt": null,
+    "canGenerateInvoice": true,
+    "hasExternalInvoicePhoto": null,
+    "isPaidByCash": null,
+    "paidAmount": null,
+    "sendingPersonName": null,
+    "sendingPersonRank": null,
+    "receivingPersonName": null,
+    "receivingPersonRank": null,
+    "sendName": null,
+    "receiveName": null,
+    "files": [],
+    "createdAt": "2026-10-29T12:52:01.756940674Z",
+    "updatedAt": "2026-10-29T12:52:01.756940674Z"
+  },
+  {
+    "active": true,
+    "assetCategory": "REGULAR",
+    "category": {
+      "id": 1,
+      "name": "Ресурс"
+    },
+    "id": 6758,
+    "imagePath": null,
+    "name": "receipt-e07d69d8-untouched_1793278406411_T1",
+    "nonSeries": false,
+    "notes": null,
+    "properties": [],
+    "resourceFaitaAlias": null,
+    "unit": {
+      "id": 1,
+      "name": "штуки",
+      "shortName": "шт",
+      "active": true
+    },
+    "updatedAt": "2026-10-29T12:53:26.937456501Z"
+  },
+  {
+    "id": 6637,
+    "name": "receipt-b2ccd678-recipient-loc_1793278314570_T1",
+    "alias": null,
+    "items": [
+      {
+        "id": 17463,
+        "resource": {
+          "active": true,
+          "assetCategory": "REGULAR",
+          "category": {
+            "id": 1,
+            "name": "Ресурс"
+          },
+          "id": 6756,
+          "imagePath": null,
+          "name": "receipt-b2ccd678-untouched_1793278317449_T1",
+          "nonSeries": false,
+          "notes": null,
+          "properties": [],
+          "resourceFaitaAlias": null,
+          "unit": {
+            "id": 1,
+            "name": "штуки",
+            "shortName": "шт",
+            "active": true
+          },
+          "updatedAt": "2026-10-29T12:51:58.032798Z"
+        },
+        "amount": 11.0,
+        "bookedAmount": null,
+        "weight": 0,
+        "alertLimit": null,
+        "version": 1
+      }
+    ],
+    "parent": {
+      "id": 6635,
+      "name": "receipt-b2ccd678-root-loc_1793278303276_T1"
+    },
+    "kind": "LOCATION",
+    "features": [
+      "RELOCATIONS",
+      "EQUIPMENT"
+    ],
+    "milUnitType": null,
+    "milUnitNumber": null,
+    "relation": "INTERNAL",
+    "active": true,
+    "identifierNumber": null,
+    "accessMode": "FULL_ACCESS",
+    "nameForInvoices": null
+  },
+  {
+    "id": 27463,
+    "version": 0,
+    "type": "RESOURCE",
+    "state": "AUTO_FINISHED",
+    "description": "erp-auto-test external receive",
+    "invoiceNumber": "INV-REL-1c1dec96-62e2-4b0f-b750-8ba0d7eddb61",
+    "items": [
+      {
+        "resource": {
+          "active": true,
+          "assetCategory": "REGULAR",
+          "category": null,
+          "id": 6758,
+          "imagePath": null,
+          "name": null,
+          "nonSeries": false,
+          "notes": null,
+          "properties": null,
+          "resourceFaitaAlias": null,
+          "unit": null,
+          "updatedAt": null
+        },
+        "amount": 11.0,
+        "batches": [
+          {
+            "id": 50824,
+            "amount": 11.0,
+            "batchUuid": "2cb2d6ba-b7aa-4bd5-b260-0bc7cdfaff6e",
+            "batchNumber": "receipt-e07d69d8-untouched",
+            "isProduced": false,
+            "paidAmount": null,
+            "accResourceId": null
+          }
+        ]
+      }
+    ],
+    "equipmentItems": [],
+    "sender": {
+      "id": 6644,
+      "name": "receipt-e07d69d8-supplier-loc_1793278404738_T1",
+      "kind": "LOCATION",
+      "features": [
+        "RELOCATIONS",
+        "EQUIPMENT"
+      ],
+      "parentId": 6640
+    },
+    "recipient": {
+      "id": 6642,
+      "name": "receipt-e07d69d8-recipient-loc_1793278403870_T1",
+      "kind": "LOCATION",
+      "features": [
+        "RELOCATIONS",
+        "EQUIPMENT"
+      ],
+      "parentId": 6640
+    },
+    "orderId": null,
+    "parcelId": null,
+    "relocationTaskId": null,
+    "relocationTaskOrderId": null,
+    "date": "2026-10-29",
+    "receivedAt": "2026-10-29T10:53:28.250079163Z",
+    "canGenerateInvoice": false,
+    "hasExternalInvoicePhoto": false,
+    "isPaidByCash": null,
+    "paidAmount": null,
+    "sendingPersonName": null,
+    "sendingPersonRank": null,
+    "receivingPersonName": null,
+    "receivingPersonRank": null,
+    "sendName": null,
+    "receiveName": null,
+    "files": [],
+    "createdAt": "2026-10-29T12:53:28.250427723Z",
+    "updatedAt": "2026-10-29T12:53:28.250427723Z"
+  },
+  {
+    "id": 6635,
+    "name": "receipt-b2ccd678-root-loc_1793278303276_T1",
+    "alias": null,
+    "items": [],
+    "parent": null,
+    "kind": "LOCATION",
+    "features": [
+      "RELOCATIONS"
+    ],
+    "milUnitType": null,
+    "milUnitNumber": null,
+    "relation": "INTERNAL",
+    "active": false,
+    "identifierNumber": null,
+    "accessMode": "FULL_ACCESS",
+    "nameForInvoices": null
+  },
+  {
+    "id": 27462,
+    "version": 0,
+    "type": "RESOURCE",
+    "state": "AUTO_FINISHED",
+    "description": "erp-auto-test external receive",
+    "invoiceNumber": "INV-REL-04885e6b-9ed9-4a93-8457-4916bcc6c1b3",
+    "items": [
+      {
+        "resource": {
+          "active": true,
+          "assetCategory": "REGULAR",
+          "category": null,
+          "id": 6757,
+          "imagePath": null,
+          "name": null,
+          "nonSeries": false,
+          "notes": null,
+          "properties": null,
+          "resourceFaitaAlias": null,
+          "unit": null,
+          "updatedAt": null
+        },
+        "amount": 7.0,
+        "batches": [
+          {
+            "id": 50823,
+            "amount": 7.0,
+            "batchUuid": "542e8bad-5c6a-4849-abf1-7f017d05332e",
+            "batchNumber": "receipt-e07d69d8-control",
+            "isProduced": false,
+            "paidAmount": null,
+            "accResourceId": null
+          }
+        ]
+      }
+    ],
+    "equipmentItems": [],
+    "sender": {
+      "id": 6644,
+      "name": "receipt-e07d69d8-supplier-loc_1793278404738_T1",
+      "kind": "LOCATION",
+      "features": [
+        "RELOCATIONS",
+        "EQUIPMENT"
+      ],
+      "parentId": 6640
+    },
+    "recipient": {
+      "id": 6643,
+      "name": "receipt-e07d69d8-control-loc_1793278404274_T1",
+      "kind": "LOCATION",
+      "features": [
+        "RELOCATIONS",
+        "EQUIPMENT"
+      ],
+      "parentId": 6640
+    },
+    "orderId": null,
+    "parcelId": null,
+    "relocationTaskId": null,
+    "relocationTaskOrderId": null,
+    "date": "2026-10-29",
+    "receivedAt": "2026-10-29T10:53:27.874763657Z",
+    "canGenerateInvoice": false,
+    "hasExternalInvoicePhoto": false,
+    "isPaidByCash": null,
+    "paidAmount": null,
+    "sendingPersonName": null,
+    "sendingPersonRank": null,
+    "receivingPersonName": null,
+    "receivingPersonRank": null,
+    "sendName": null,
+    "receiveName": null,
+    "files": [],
+    "createdAt": "2026-10-29T12:53:27.874971897Z",
+    "updatedAt": "2026-10-29T12:53:27.874971897Z"
+  },
+  {
+    "id": 27464,
+    "version": 0,
+    "type": "RESOURCE",
+    "state": "AUTO_FINISHED",
+    "description": "erp-auto-test external receive",
+    "invoiceNumber": "INV-REL-197bb973-92f9-446b-aff1-c6ac91dfba69",
+    "items": [
+      {
+        "resource": {
+          "active": true,
+          "assetCategory": "REGULAR",
+          "category": null,
+          "id": 6757,
+          "imagePath": null,
+          "name": null,
+          "nonSeries": false,
+          "notes": null,
+          "properties": null,
+          "resourceFaitaAlias": null,
+          "unit": null,
+          "updatedAt": null
+        },
+        "amount": 5.0,
+        "batches": [
+          {
+            "id": 50825,
+            "amount": 5.0,
+            "batchUuid": "3b95261d-91e4-4e79-a9b7-1382c4c9de33",
+            "batchNumber": "receipt-e07d69d8-external-send",
+            "isProduced": false,
+            "paidAmount": null,
+            "accResourceId": null
+          }
+        ]
+      }
+    ],
+    "equipmentItems": [],
+    "sender": {
+      "id": 6644,
+      "name": "receipt-e07d69d8-supplier-loc_1793278404738_T1",
+      "kind": "LOCATION",
+      "features": [
+        "RELOCATIONS",
+        "EQUIPMENT"
+      ],
+      "parentId": 6640
+    },
+    "recipient": {
+      "id": 6642,
+      "name": "receipt-e07d69d8-recipient-loc_1793278403870_T1",
+      "kind": "LOCATION",
+      "features": [
+        "RELOCATIONS",
+        "EQUIPMENT"
+      ],
+      "parentId": 6640
+    },
+    "orderId": null,
+    "parcelId": null,
+    "relocationTaskId": null,
+    "relocationTaskOrderId": null,
+    "date": "2026-10-29",
+    "receivedAt": "2026-10-29T10:53:36.434517229Z",
+    "canGenerateInvoice": false,
+    "hasExternalInvoicePhoto": false,
+    "isPaidByCash": null,
+    "paidAmount": null,
+    "sendingPersonName": null,
+    "sendingPersonRank": null,
+    "receivingPersonName": null,
+    "receivingPersonRank": null,
+    "sendName": null,
+    "receiveName": null,
+    "files": [],
+    "createdAt": "2026-10-29T12:53:36.434713959Z",
+    "updatedAt": "2026-10-29T12:53:36.434713959Z"
+  },
+  {
+    "id": 27461,
+    "version": 0,
+    "type": "RESOURCE",
+    "state": "AUTO_FINISHED",
+    "description": "erp-auto-test external receive",
+    "invoiceNumber": "INV-REL-8c5f7efa-e28b-474d-bd70-04cb5bce8154",
+    "items": [
+      {
+        "resource": {
+          "active": true,
+          "assetCategory": "REGULAR",
+          "category": null,
+          "id": 6757,
+          "imagePath": null,
+          "name": null,
+          "nonSeries": false,
+          "notes": null,
+          "properties": null,
+          "resourceFaitaAlias": null,
+          "unit": null,
+          "updatedAt": null
+        },
+        "amount": 100.0,
+        "batches": [
+          {
+            "id": 50822,
+            "amount": 100.0,
+            "batchUuid": "b4bf7caa-54fc-4c48-bc8e-b52c06fbcde5",
+            "batchNumber": "receipt-e07d69d8-seed",
+            "isProduced": false,
+            "paidAmount": null,
+            "accResourceId": null
+          }
+        ]
+      }
+    ],
+    "equipmentItems": [],
+    "sender": {
+      "id": 6644,
+      "name": "receipt-e07d69d8-supplier-loc_1793278404738_T1",
+      "kind": "LOCATION",
+      "features": [
+        "RELOCATIONS",
+        "EQUIPMENT"
+      ],
+      "parentId": 6640
+    },
+    "recipient": {
+      "id": 6641,
+      "name": "receipt-e07d69d8-sender-loc_1793278403402_T1",
+      "kind": "LOCATION",
+      "features": [
+        "RELOCATIONS",
+        "EQUIPMENT"
+      ],
+      "parentId": 6640
+    },
+    "orderId": null,
+    "parcelId": null,
+    "relocationTaskId": null,
+    "relocationTaskOrderId": null,
+    "date": "2026-10-29",
+    "receivedAt": "2026-10-29T10:53:27.419502722Z",
+    "canGenerateInvoice": false,
+    "hasExternalInvoicePhoto": false,
+    "isPaidByCash": null,
+    "paidAmount": null,
+    "sendingPersonName": null,
+    "sendingPersonRank": null,
+    "receivingPersonName": null,
+    "receivingPersonRank": null,
+    "sendName": null,
+    "receiveName": null,
+    "files": [],
+    "createdAt": "2026-10-29T12:53:27.419711393Z",
+    "updatedAt": "2026-10-29T12:53:27.419711393Z"
+  },
+  {
+    "id": 6636,
+    "name": "receipt-b2ccd678-sender-loc_1793278314067_T1",
+    "alias": null,
+    "items": [],
+    "parent": {
+      "id": 6635,
+      "name": "receipt-b2ccd678-root-loc_1793278303276_T1"
+    },
+    "kind": "LOCATION",
+    "features": [
+      "RELOCATIONS",
+      "EQUIPMENT"
+    ],
+    "milUnitType": null,
+    "milUnitNumber": null,
+    "relation": "INTERNAL",
+    "active": true,
+    "identifierNumber": null,
+    "accessMode": "FULL_ACCESS",
+    "nameForInvoices": null
+  },
+  {
+    "id": 6635,
+    "name": "receipt-b2ccd678-root-loc_1793278303276_T1",
+    "alias": null,
+    "items": [],
+    "parent": null,
+    "kind": "LOCATION",
+    "features": [
+      "RELOCATIONS"
+    ],
+    "milUnitType": null,
+    "milUnitNumber": null,
+    "relation": "INTERNAL",
+    "active": true,
+    "identifierNumber": null,
+    "accessMode": "FULL_ACCESS",
+    "nameForInvoices": null
+  },
+  {
+    "id": 6640,
+    "name": "receipt-e07d69d8-root-loc_1793278402280_T1",
+    "alias": null,
+    "items": [],
+    "parent": null,
+    "kind": "LOCATION",
+    "features": [
+      "RELOCATIONS"
+    ],
+    "milUnitType": null,
+    "milUnitNumber": null,
+    "relation": "INTERNAL",
+    "active": false,
+    "identifierNumber": null,
+    "accessMode": "FULL_ACCESS",
+    "nameForInvoices": null
+  },
+  {
+    "id": 6642,
+    "name": "receipt-e07d69d8-recipient-loc_1793278403870_T1",
+    "alias": null,
+    "items": [],
+    "parent": {
+      "id": 6640,
+      "name": "receipt-e07d69d8-root-loc_1793278402280_T1"
+    },
+    "kind": "LOCATION",
+    "features": [
+      "RELOCATIONS",
+      "EQUIPMENT"
+    ],
+    "milUnitType": null,
+    "milUnitNumber": null,
+    "relation": "INTERNAL",
+    "active": true,
+    "identifierNumber": null,
+    "accessMode": "FULL_ACCESS",
+    "nameForInvoices": null
+  },
+  {
+    "id": 6643,
+    "name": "receipt-e07d69d8-control-loc_1793278404274_T1",
+    "alias": null,
+    "items": [],
+    "parent": {
+      "id": 6640,
+      "name": "receipt-e07d69d8-root-loc_1793278402280_T1"
+    },
+    "kind": "LOCATION",
+    "features": [
+      "RELOCATIONS",
+      "EQUIPMENT"
+    ],
+    "milUnitType": null,
+    "milUnitNumber": null,
+    "relation": "INTERNAL",
+    "active": true,
+    "identifierNumber": null,
+    "accessMode": "FULL_ACCESS",
+    "nameForInvoices": null
+  },
+  {
+    "id": 6644,
+    "name": "receipt-e07d69d8-supplier-loc_1793278404738_T1",
+    "alias": null,
+    "items": [],
+    "parent": {
+      "id": 6640,
+      "name": "receipt-e07d69d8-root-loc_1793278402280_T1"
+    },
+    "kind": "LOCATION",
+    "features": [
+      "RELOCATIONS",
+      "EQUIPMENT"
+    ],
+    "milUnitType": null,
+    "milUnitNumber": null,
+    "relation": "EXTERNAL",
+    "active": true,
+    "identifierNumber": null,
+    "accessMode": "FULL_ACCESS",
+    "nameForInvoices": null
+  },
+  {
+    "id": 6637,
+    "name": "receipt-b2ccd678-recipient-loc_1793278314570_T1",
+    "alias": null,
+    "items": [],
+    "parent": {
+      "id": 6635,
+      "name": "receipt-b2ccd678-root-loc_1793278303276_T1"
+    },
+    "kind": "LOCATION",
+    "features": [
+      "RELOCATIONS",
+      "EQUIPMENT"
+    ],
+    "milUnitType": null,
+    "milUnitNumber": null,
+    "relation": "INTERNAL",
+    "active": true,
+    "identifierNumber": null,
+    "accessMode": "FULL_ACCESS",
+    "nameForInvoices": null
+  },
+  {
+    "id": 6638,
+    "name": "receipt-b2ccd678-control-loc_1793278315010_T1",
+    "alias": null,
+    "items": [],
+    "parent": {
+      "id": 6635,
+      "name": "receipt-b2ccd678-root-loc_1793278303276_T1"
+    },
+    "kind": "LOCATION",
+    "features": [
+      "RELOCATIONS",
+      "EQUIPMENT"
+    ],
+    "milUnitType": null,
+    "milUnitNumber": null,
+    "relation": "INTERNAL",
+    "active": true,
+    "identifierNumber": null,
+    "accessMode": "FULL_ACCESS",
+    "nameForInvoices": null
+  },
+  {
+    "id": 27456,
+    "version": 0,
+    "type": "RESOURCE",
+    "state": "AUTO_FINISHED",
+    "description": "receive-date-886551536516000",
+    "invoiceNumber": "INV-REL-bad06390-754c-4dcd-95b8-e21c4100e5ba",
+    "items": [
+      {
+        "resource": {
+          "active": true,
+          "assetCategory": "REGULAR",
+          "category": null,
+          "id": 6755,
+          "imagePath": null,
+          "name": null,
+          "nonSeries": false,
+          "notes": null,
+          "properties": null,
+          "resourceFaitaAlias": null,
+          "unit": null,
+          "updatedAt": null
+        },
+        "amount": 1.0,
+        "batches": [
+          {
+            "id": 50817,
+            "amount": 1.0,
+            "batchUuid": "65c8f448-ece0-4a20-b6ba-489b20a2cde5",
+            "batchNumber": "rel-batch-9f30c0a0-3ee1-4ae5-910f-3b77189e5d28",
+            "isProduced": false,
+            "paidAmount": null,
+            "accResourceId": null
+          }
+        ]
+      }
+    ],
+    "equipmentItems": [],
+    "sender": {
+      "id": 6639,
+      "name": "receipt-b2ccd678-supplier-loc_1793278315409_T1",
+      "kind": "LOCATION",
+      "features": [
+        "RELOCATIONS",
+        "EQUIPMENT"
+      ],
+      "parentId": 6635
+    },
+    "recipient": {
+      "id": 6636,
+      "name": "receipt-b2ccd678-sender-loc_1793278314067_T1",
+      "kind": "LOCATION",
+      "features": [
+        "RELOCATIONS",
+        "EQUIPMENT"
+      ],
+      "parentId": 6635
+    },
+    "orderId": null,
+    "parcelId": null,
+    "relocationTaskId": null,
+    "relocationTaskOrderId": null,
+    "date": "2026-10-26",
+    "receivedAt": "2026-10-26T10:52:11.122343675Z",
+    "canGenerateInvoice": false,
+    "hasExternalInvoicePhoto": false,
+    "isPaidByCash": null,
+    "paidAmount": null,
+    "sendingPersonName": null,
+    "sendingPersonRank": null,
+    "receivingPersonName": null,
+    "receivingPersonRank": null,
+    "sendName": null,
+    "receiveName": null,
+    "files": [],
+    "createdAt": "2026-10-29T12:52:11.122553045Z",
+    "updatedAt": "2026-10-29T12:52:11.122553045Z"
+  },
+  {
+    "id": 27458,
+    "version": 0,
+    "type": "RESOURCE",
+    "state": "CREATED",
+    "description": "receipt-b2ccd678-send-b48c8751-9878-49b7-ac67-6bbfa7ad40ce",
+    "invoiceNumber": null,
+    "items": [
+      {
+        "resource": {
+          "active": true,
+          "assetCategory": "REGULAR",
+          "category": {
+            "id": 1,
+            "name": "Ресурс"
+          },
+          "id": 6755,
+          "imagePath": null,
+          "name": "receipt-b2ccd678-product_1793278316877_T1",
+          "nonSeries": false,
+          "notes": null,
+          "properties": null,
+          "resourceFaitaAlias": null,
+          "unit": {
+            "id": 1,
+            "name": "штуки",
+            "shortName": "шт",
+            "active": true
+          },
+          "updatedAt": null
+        },
+        "amount": 1.0,
+        "batches": [
+          {
+            "id": 50819,
+            "amount": 1.0,
+            "batchUuid": "9239ef8a-014e-4be1-bd6b-aa041b51b3be",
+            "batchNumber": "receipt-b2ccd678-seed",
+            "isProduced": false,
+            "paidAmount": null,
+            "accResourceId": null
+          }
+        ]
+      }
+    ],
+    "equipmentItems": [],
+    "sender": {
+      "id": 6636,
+      "name": "receipt-b2ccd678-sender-loc_1793278314067_T1",
+      "kind": "LOCATION",
+      "features": [
+        "RELOCATIONS",
+        "EQUIPMENT"
+      ],
+      "parentId": 6635
+    },
+    "recipient": {
+      "id": 6637,
+      "name": "receipt-b2ccd678-recipient-loc_1793278314570_T1",
+      "kind": "LOCATION",
+      "features": [
+        "RELOCATIONS",
+        "EQUIPMENT"
+      ],
+      "parentId": 6635
+    },
+    "orderId": null,
+    "parcelId": null,
+    "relocationTaskId": null,
+    "relocationTaskOrderId": null,
+    "date": "2026-10-25",
+    "receivedAt": null,
+    "canGenerateInvoice": true,
+    "hasExternalInvoicePhoto": null,
+    "isPaidByCash": null,
+    "paidAmount": null,
+    "sendingPersonName": null,
+    "sendingPersonRank": null,
+    "receivingPersonName": null,
+    "receivingPersonRank": null,
+    "sendName": null,
+    "receiveName": null,
+    "files": [],
+    "createdAt": "2026-10-29T12:52:14.197979813Z",
+    "updatedAt": "2026-10-29T12:52:14.197979813Z"
+  },
+  {
+    "id": 6644,
+    "name": "receipt-e07d69d8-supplier-loc_1793278404738_T1",
+    "alias": null,
+    "items": [],
+    "parent": {
+      "id": 6640,
+      "name": "receipt-e07d69d8-root-loc_1793278402280_T1"
+    },
+    "kind": "LOCATION",
+    "features": [
+      "RELOCATIONS",
+      "EQUIPMENT"
+    ],
+    "milUnitType": null,
+    "milUnitNumber": null,
+    "relation": "EXTERNAL",
+    "active": true,
+    "identifierNumber": null,
+    "accessMode": "FULL_ACCESS",
+    "nameForInvoices": null
+  }
+]

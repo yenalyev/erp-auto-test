@@ -1,0 +1,262 @@
+{
+  "uuid": "ca8ef181-8709-41f9-a74c-404d2d6cc089",
+  "historyId": "24da8f97f6140bed2d67fb863d76997c",
+  "fullName": "com.erp.tests.ui.DefectAttachmentsUiTest.createThroughUiPersistsAllSupportedTypes",
+  "labels": [
+    {
+      "name": "package",
+      "value": "com.erp.tests.ui.DefectAttachmentsUiTest"
+    },
+    {
+      "name": "testClass",
+      "value": "com.erp.tests.ui.DefectAttachmentsUiTest"
+    },
+    {
+      "name": "testMethod",
+      "value": "createThroughUiPersistsAllSupportedTypes"
+    },
+    {
+      "name": "parentSuite",
+      "value": "Defect attachments"
+    },
+    {
+      "name": "suite",
+      "value": "Attachment UI"
+    },
+    {
+      "name": "subSuite",
+      "value": "com.erp.tests.ui.DefectAttachmentsUiTest"
+    },
+    {
+      "name": "host",
+      "value": "Laptop"
+    },
+    {
+      "name": "thread",
+      "value": "8992@Laptop.main(3)"
+    },
+    {
+      "name": "framework",
+      "value": "testng"
+    },
+    {
+      "name": "language",
+      "value": "java"
+    },
+    {
+      "name": "feature",
+      "value": "REQ-DEF-ATT: Multiple attachments UI"
+    },
+    {
+      "name": "epic",
+      "value": "Defects"
+    },
+    {
+      "name": "testCaseId",
+      "value": "TC-DEF-ATT-UI-06"
+    }
+  ],
+  "links": [
+    {
+      "name": "TestCase",
+      "url": "TC-DEF-ATT-UI-06",
+      "type": "tms"
+    },
+    {
+      "name": "Новий запис браку (/defects/create)",
+      "url": "https://dev.cukerochka.sbs/defects/create"
+    }
+  ],
+  "name": "[TC-DEF-ATT-UI-06] createThroughUiPersistsAllSupportedTypes",
+  "status": "passed",
+  "statusDetails": {
+    "known": false,
+    "muted": false,
+    "flaky": false
+  },
+  "stage": "finished",
+  "steps": [
+    {
+      "name": "Перехід: Новий запис браку (/defects/create)",
+      "status": "passed",
+      "stage": "finished",
+      "steps": [],
+      "attachments": [],
+      "parameters": [],
+      "start": 1797336686564,
+      "stop": 1797336687090
+    },
+    {
+      "name": "API Request: GET /api/v1/defects/{id}?storageId={storageId} [default] → DefectResponse as ADMIN",
+      "status": "passed",
+      "stage": "finished",
+      "steps": [],
+      "attachments": [
+        {
+          "name": "HTTP Request",
+          "source": "e7c36a69-9877-4363-9f19-9ffa1cdb094c-attachment.txt.md",
+          "type": "text/plain"
+        },
+        {
+          "name": "HTTP Response",
+          "source": "51dff1c0-e11a-4706-8332-420a4f23a652-attachment.txt.md",
+          "type": "text/plain"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "endpoint",
+          "value": "GET /api/v1/defects/{id}?storageId={storageId} [default] → DefectResponse"
+        },
+        {
+          "name": "role",
+          "value": "ADMIN"
+        },
+        {
+          "name": "requestBody",
+          "value": "null"
+        },
+        {
+          "name": "pathParams",
+          "value": "[790, 16695]"
+        }
+      ],
+      "start": 1797336690448,
+      "stop": 1797336690779
+    },
+    {
+      "name": "API Request: GET /api/v1/defects/{id}/attachments/{fileName} [default] → void as ADMIN",
+      "status": "passed",
+      "stage": "finished",
+      "steps": [],
+      "attachments": [
+        {
+          "name": "HTTP Request",
+          "source": "29836767-7f1a-45c5-858d-bfa3b1d8cce3-attachment.txt.md",
+          "type": "text/plain"
+        },
+        {
+          "name": "HTTP Response",
+          "source": "1df4c268-ca89-4270-a951-5c804a5f14a2-attachment.txt.md",
+          "type": "text/plain"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "endpoint",
+          "value": "GET /api/v1/defects/{id}/attachments/{fileName} [default] → void"
+        },
+        {
+          "name": "role",
+          "value": "ADMIN"
+        },
+        {
+          "name": "requestBody",
+          "value": "null"
+        },
+        {
+          "name": "pathParams",
+          "value": "[790, 790-6cd3d7ba-ed00-4067-b718-6d2c47a82ea3.pdf]"
+        }
+      ],
+      "start": 1797336690806,
+      "stop": 1797336691216
+    },
+    {
+      "name": "API Request: GET /api/v1/defects/{id}/attachments/{fileName} [default] → void as ADMIN",
+      "status": "passed",
+      "stage": "finished",
+      "steps": [],
+      "attachments": [
+        {
+          "name": "HTTP Request",
+          "source": "40b888c4-cabb-49c2-9210-33917d174d78-attachment.txt.md",
+          "type": "text/plain"
+        },
+        {
+          "name": "HTTP Response",
+          "source": "24aa1781-de4e-4c9d-a213-4c4f5e68535c-attachment.txt.md",
+          "type": "text/plain"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "endpoint",
+          "value": "GET /api/v1/defects/{id}/attachments/{fileName} [default] → void"
+        },
+        {
+          "name": "role",
+          "value": "ADMIN"
+        },
+        {
+          "name": "requestBody",
+          "value": "null"
+        },
+        {
+          "name": "pathParams",
+          "value": "[790, 790-d59189c9-39b0-4f8d-b585-11b361817c8c.png]"
+        }
+      ],
+      "start": 1797336691216,
+      "stop": 1797336691505
+    },
+    {
+      "name": "API Request: GET /api/v1/defects/{id}/attachments/{fileName} [default] → void as ADMIN",
+      "status": "passed",
+      "stage": "finished",
+      "steps": [],
+      "attachments": [
+        {
+          "name": "HTTP Request",
+          "source": "d89e37bd-2e35-491e-8940-24d824c54f2e-attachment.txt.md",
+          "type": "text/plain"
+        },
+        {
+          "name": "HTTP Response",
+          "source": "60a7d425-fa5c-4420-b6ce-7c4a84d5a925-attachment.txt.md",
+          "type": "text/plain"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "endpoint",
+          "value": "GET /api/v1/defects/{id}/attachments/{fileName} [default] → void"
+        },
+        {
+          "name": "role",
+          "value": "ADMIN"
+        },
+        {
+          "name": "requestBody",
+          "value": "null"
+        },
+        {
+          "name": "pathParams",
+          "value": "[790, 790-b5757312-96c7-4e80-bc66-91811771ac84.jpg]"
+        }
+      ],
+      "start": 1797336691505,
+      "stop": 1797336691912
+    }
+  ],
+  "attachments": [
+    {
+      "name": "TC-DEF-ATT-UI-06 — ready to save three formats",
+      "source": "e7491f6d-d12f-4f5b-94b5-19037f264669-attachment.png",
+      "type": "image/png"
+    },
+    {
+      "name": "TC-DEF-ATT-UI-06 - final state",
+      "source": "1ed823b6-99a0-499f-ab95-d35671982a54-attachment.png",
+      "type": "image/png"
+    }
+  ],
+  "parameters": [
+    {
+      "name": "URL",
+      "value": "https://dev.cukerochka.sbs/defects/create"
+    }
+  ],
+  "start": 1797336686563,
+  "stop": 1797336692053
+}

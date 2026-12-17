@@ -1,0 +1,16 @@
+HTTP/1.1 200 OK
+Cache-Control=no-cache, no-store, max-age=0, must-revalidate
+Content-Length=552
+Content-Type=application/json
+Date=Fri, 20 Nov 2026 14:57:27 GMT
+Expires=0
+Pragma=no-cache
+Strict-Transport-Security=max-age=31536000 ; includeSubDomains
+Vary=Origin
+Vary=Access-Control-Request-Method
+Vary=Access-Control-Request-Headers
+X-Content-Type-Options=nosniff
+X-Frame-Options=DENY
+X-Xss-Protection=0
+
+{"id":146,"storage":{"id":7081,"name":"mshp-1caa8faa-a-loc_1795186592883_T1"},"date":"2026-11-20","operationType":"WRITE_OFF","actors":null,"reason":"mshp-1caa8faa зношення","comment":"mshp-1caa8faa списання","assets":[{"resource":{"id":6965,"name":"mshp-1caa8faa-cloth_1795186595189_T1"},"unit":{"id":1,"name":"штуки","shortName":"шт","active":true},"batches":[{"id":"3ad2b562-5d90-45c8-bb4a-e66bf7b82db2","name":"mshp-1caa8faa-batch-C","amount":10}],"amount":10}],"createdBy":"vector","createdAt":"2026-11-20T14:57:21.743047Z"}

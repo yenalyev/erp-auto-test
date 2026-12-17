@@ -1,0 +1,97 @@
+{
+  "remoteRunId": "invoice-import-dev-20261124-r4",
+  "runName": "invoice-import-dev-20261124-r4",
+  "environment": "dev",
+  "results": [
+    {
+      "testCaseId": "TC-REL-IP-UI-003",
+      "status": "PASS",
+      "durationMs": 18766,
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-REL-IP-UI-004",
+      "status": "FAIL",
+      "durationMs": 14626,
+      "errorMessage": "Fixture setup critical failure: Download invoice (status=404, body={\"field\":null,\"messages\":[\"File not found\"]}, request=Request method: GET Request URI: https://dev.cukerochka.sbs/server/api/v1/invoice/27767?senderId=7372&receiverId=7371 Proxy: <none> Request params: <none> Query params: senderId=7372 receiverId=7371 Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=application/json Cookies: <redacted> Multiparts: <none> Body: <none>)"
+    },
+    {
+      "testCaseId": "TC-REL-IP-UI-002",
+      "status": "PASS",
+      "durationMs": 10334,
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-REL-IP-UI-005",
+      "status": "PASS",
+      "durationMs": 11549,
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-REL-IP-UI-001",
+      "status": "PASS",
+      "durationMs": 13019,
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-REL-IP-API-008",
+      "status": "PASS",
+      "durationMs": 12124,
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-REL-IP-API-005",
+      "status": "PASS",
+      "durationMs": 4655,
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-REL-IP-API-010",
+      "status": "FAIL",
+      "durationMs": 11044,
+      "errorMessage": "Multiple Failures (1 failure) -- failure 1 -- Expecting actual: 500L to be between: [200L, 299L] at InvoiceImportApiTest.race(InvoiceImportApiTest.java:158)"
+    },
+    {
+      "testCaseId": "TC-REL-IP-API-006",
+      "status": "PASS",
+      "durationMs": 4477,
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-REL-IP-API-003",
+      "status": "PASS",
+      "durationMs": 5620,
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-REL-IP-API-007",
+      "status": "PASS",
+      "durationMs": 16594,
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-REL-IP-API-009",
+      "status": "PASS",
+      "durationMs": 3248,
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-REL-IP-API-004",
+      "status": "PASS",
+      "durationMs": 3051,
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-REL-IP-API-002",
+      "status": "PASS",
+      "durationMs": 3292,
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-REL-IP-API-001",
+      "status": "PASS",
+      "durationMs": 3248,
+      "errorMessage": null
+    }
+  ]
+}

@@ -1,0 +1,688 @@
+{
+  "environment": "dev",
+  "featureId": "REQ-CREW-005",
+  "sourceE2eEnabled": true,
+  "databaseEnabled": true,
+  "sshEnabled": false,
+  "productCodeModified": false,
+  "uniqueCases": 35,
+  "invocations": 39,
+  "totalExecutionAttempts": 41,
+  "runSummaries": [
+    {
+      "sourceRun": "target\\crew-moves-final-allure-20261017",
+      "invocations": 39,
+      "statuses": {
+        "failed": 11,
+        "passed": 27,
+        "broken": 1
+      }
+    },
+    {
+      "sourceRun": "target\\crew-moves-calendar-allure-20261017",
+      "invocations": 2,
+      "statuses": {
+        "passed": 2
+      }
+    }
+  ],
+  "statuses": {
+    "passed": 28,
+    "failed": 11
+  },
+  "classifications": {
+    "PASS": 28,
+    "PRODUCT_DEFECT": 5,
+    "SOURCE_SYNC_500": 6
+  },
+  "groups": {
+    "API": {
+      "passed": 17,
+      "failed": 3
+    },
+    "SRC": {
+      "failed": 6
+    },
+    "UI": {
+      "passed": 11,
+      "failed": 2
+    }
+  },
+  "records": [
+    {
+      "testId": "TC-CMOV-API-001",
+      "name": "[TC-CMOV-API-001] mergesSameParentSnapshotsAndPreservesReturnMovement",
+      "fullName": "com.erp.tests.functional.storage.CrewMovesApiTest.mergesSameParentSnapshotsAndPreservesReturnMovement",
+      "sourceRun": "target\\crew-moves-final-allure-20261017",
+      "parameters": [],
+      "allureStatus": "passed",
+      "classification": "PASS",
+      "startedAtEpochMs": 1792246691070,
+      "durationMs": 370,
+      "error": ""
+    },
+    {
+      "testId": "TC-CMOV-API-002",
+      "name": "[TC-CMOV-API-002] filtersByCrewPointAndInclusiveOverlappingDates",
+      "fullName": "com.erp.tests.functional.storage.CrewMovesApiTest.filtersByCrewPointAndInclusiveOverlappingDates",
+      "sourceRun": "target\\crew-moves-final-allure-20261017",
+      "parameters": [],
+      "allureStatus": "passed",
+      "classification": "PASS",
+      "startedAtEpochMs": 1792246627921,
+      "durationMs": 3193,
+      "error": ""
+    },
+    {
+      "testId": "TC-CMOV-API-003",
+      "name": "[TC-CMOV-API-003] pendingFilterSelectsCrewsAndRetainsTheirWholeHistory",
+      "fullName": "com.erp.tests.functional.storage.CrewMovesApiTest.pendingFilterSelectsCrewsAndRetainsTheirWholeHistory",
+      "sourceRun": "target\\crew-moves-final-allure-20261017",
+      "parameters": [],
+      "allureStatus": "passed",
+      "classification": "PASS",
+      "startedAtEpochMs": 1792246732224,
+      "durationMs": 1673,
+      "error": ""
+    },
+    {
+      "testId": "TC-CMOV-API-004",
+      "name": "[TC-CMOV-API-004] paginationPreservesStableHistoryOrder",
+      "fullName": "com.erp.tests.functional.storage.CrewMovesApiTest.paginationPreservesStableHistoryOrder",
+      "sourceRun": "target\\crew-moves-final-allure-20261017",
+      "parameters": [],
+      "allureStatus": "passed",
+      "classification": "PASS",
+      "startedAtEpochMs": 1792246722106,
+      "durationMs": 1792,
+      "error": ""
+    },
+    {
+      "testId": "TC-CMOV-API-005",
+      "name": "[TC-CMOV-API-005] ignoreThroughDateIsIdempotentAndIsolated",
+      "fullName": "com.erp.tests.functional.storage.CrewMovesApiTest.ignoreThroughDateIsIdempotentAndIsolated",
+      "sourceRun": "target\\crew-moves-final-allure-20261017",
+      "parameters": [],
+      "allureStatus": "passed",
+      "classification": "PASS",
+      "startedAtEpochMs": 1792246637776,
+      "durationMs": 9842,
+      "error": ""
+    },
+    {
+      "testId": "TC-CMOV-API-006",
+      "name": "[TC-CMOV-API-006] invalidIgnoreIsAtomic",
+      "fullName": "com.erp.tests.functional.storage.CrewMovesApiTest.invalidIgnoreIsAtomic",
+      "sourceRun": "target\\crew-moves-final-allure-20261017",
+      "parameters": [
+        {
+          "name": "body",
+          "value": "{date=2026-02-30}"
+        }
+      ],
+      "allureStatus": "passed",
+      "classification": "PASS",
+      "startedAtEpochMs": 1792246683483,
+      "durationMs": 909,
+      "error": ""
+    },
+    {
+      "testId": "TC-CMOV-API-006",
+      "name": "[TC-CMOV-API-006] invalidIgnoreIsAtomic",
+      "fullName": "com.erp.tests.functional.storage.CrewMovesApiTest.invalidIgnoreIsAtomic",
+      "sourceRun": "target\\crew-moves-final-allure-20261017",
+      "parameters": [
+        {
+          "name": "body",
+          "value": "{date=invalid}"
+        }
+      ],
+      "allureStatus": "passed",
+      "classification": "PASS",
+      "startedAtEpochMs": 1792246675250,
+      "durationMs": 992,
+      "error": ""
+    },
+    {
+      "testId": "TC-CMOV-API-006",
+      "name": "[TC-CMOV-API-006] invalidIgnoreIsAtomic",
+      "fullName": "com.erp.tests.functional.storage.CrewMovesApiTest.invalidIgnoreIsAtomic",
+      "sourceRun": "target\\crew-moves-final-allure-20261017",
+      "parameters": [
+        {
+          "name": "body",
+          "value": "{date=null}"
+        }
+      ],
+      "allureStatus": "passed",
+      "classification": "PASS",
+      "startedAtEpochMs": 1792246667153,
+      "durationMs": 929,
+      "error": ""
+    },
+    {
+      "testId": "TC-CMOV-API-006",
+      "name": "[TC-CMOV-API-006] invalidIgnoreIsAtomic",
+      "fullName": "com.erp.tests.functional.storage.CrewMovesApiTest.invalidIgnoreIsAtomic",
+      "sourceRun": "target\\crew-moves-final-allure-20261017",
+      "parameters": [
+        {
+          "name": "body",
+          "value": "{}"
+        }
+      ],
+      "allureStatus": "passed",
+      "classification": "PASS",
+      "startedAtEpochMs": 1792246659506,
+      "durationMs": 929,
+      "error": ""
+    },
+    {
+      "testId": "TC-CMOV-API-007",
+      "name": "[TC-CMOV-API-007] unknownCrewDoesNotAcknowledgeOtherEvents",
+      "fullName": "com.erp.tests.functional.storage.CrewMovesApiTest.unknownCrewDoesNotAcknowledgeOtherEvents",
+      "sourceRun": "target\\crew-moves-final-allure-20261017",
+      "parameters": [],
+      "allureStatus": "passed",
+      "classification": "PASS",
+      "startedAtEpochMs": 1792246796245,
+      "durationMs": 1365,
+      "error": ""
+    },
+    {
+      "testId": "TC-CMOV-API-008",
+      "name": "[TC-CMOV-API-008] anonymousCannotReadOrAcknowledgeMoves",
+      "fullName": "com.erp.tests.functional.storage.CrewMovesApiTest.anonymousCannotReadOrAcknowledgeMoves",
+      "sourceRun": "target\\crew-moves-final-allure-20261017",
+      "parameters": [],
+      "allureStatus": "passed",
+      "classification": "PASS",
+      "startedAtEpochMs": 1792246609211,
+      "durationMs": 1515,
+      "error": ""
+    },
+    {
+      "testId": "TC-CMOV-API-009",
+      "name": "[TC-CMOV-API-009] historyExposesTypedPageContract",
+      "fullName": "com.erp.tests.functional.storage.CrewMovesContractTest.historyExposesTypedPageContract",
+      "sourceRun": "target\\crew-moves-final-allure-20261017",
+      "parameters": [],
+      "allureStatus": "passed",
+      "classification": "PASS",
+      "startedAtEpochMs": 1792246593678,
+      "durationMs": 7195,
+      "error": ""
+    },
+    {
+      "testId": "TC-CMOV-API-010",
+      "name": "[TC-CMOV-API-010] pendingCounterAgreesWithPaginatedHistory",
+      "fullName": "com.erp.tests.functional.storage.CrewMovesContractTest.pendingCounterAgreesWithPaginatedHistory",
+      "sourceRun": "target\\crew-moves-final-allure-20261017",
+      "parameters": [],
+      "allureStatus": "passed",
+      "classification": "PASS",
+      "startedAtEpochMs": 1792246601940,
+      "durationMs": 778,
+      "error": ""
+    },
+    {
+      "testId": "TC-CMOV-API-011",
+      "name": "[TC-CMOV-API-011] invalidFiltersAreRejected",
+      "fullName": "com.erp.tests.functional.storage.CrewMovesContractTest.invalidFiltersAreRejected",
+      "sourceRun": "target\\crew-moves-final-allure-20261017",
+      "parameters": [],
+      "allureStatus": "passed",
+      "classification": "PASS",
+      "startedAtEpochMs": 1792246600897,
+      "durationMs": 1028,
+      "error": ""
+    },
+    {
+      "testId": "TC-CMOV-API-012",
+      "name": "[TC-CMOV-API-012] scopedPermissionsProtectHistoryCounterAndIgnore",
+      "fullName": "com.erp.tests.functional.storage.CrewMovesApiTest.scopedPermissionsProtectHistoryCounterAndIgnore",
+      "sourceRun": "target\\crew-moves-final-allure-20261017",
+      "parameters": [],
+      "allureStatus": "passed",
+      "classification": "PASS",
+      "startedAtEpochMs": 1792246752226,
+      "durationMs": 22283,
+      "error": ""
+    },
+    {
+      "testId": "TC-CMOV-API-013",
+      "name": "[TC-CMOV-API-013] sameDayReturnKeepsEveryMovement",
+      "fullName": "com.erp.tests.functional.storage.CrewMovesApiTest.sameDayReturnKeepsEveryMovement",
+      "sourceRun": "target\\crew-moves-final-allure-20261017",
+      "parameters": [],
+      "allureStatus": "passed",
+      "classification": "PASS",
+      "startedAtEpochMs": 1792246741978,
+      "durationMs": 2160,
+      "error": ""
+    },
+    {
+      "testId": "TC-CMOV-API-014",
+      "name": "[TC-CMOV-API-014] movementAfterSameDayIgnoreBecomesUnreadAgain",
+      "fullName": "com.erp.tests.functional.storage.CrewMovesApiTest.movementAfterSameDayIgnoreBecomesUnreadAgain",
+      "sourceRun": "target\\crew-moves-final-allure-20261017",
+      "parameters": [],
+      "allureStatus": "failed",
+      "classification": "PRODUCT_DEFECT",
+      "startedAtEpochMs": 1792246699939,
+      "durationMs": 3538,
+      "error": "\r\nMultiple Failures (2 failures)\r\n-- failure 1 --\r\nMultiple Failures (1 failure)\r\n-- failure 1 --\r\n[new same-day period] \r\nexpected: false\r\n but was: true\r\nat CrewMovesApiTest.lambda$movementAfterSameDayIgnoreBecomesUnreadAgain$1(CrewMovesApiTest.java:264)\r\n-- failure 2 --\r\n[sibling + new event] \r\nexpected: 2L\r\n but was: 1L\r\nat CrewMovesApiTest.movementAfterSameDayIgnoreBecomesUnreadAgain(CrewMovesApiTest.java:265)"
+    },
+    {
+      "testId": "TC-CMOV-API-015",
+      "name": "[TC-CMOV-API-015] defaultWatermarkDoesNotHideTodaysNewMovement",
+      "fullName": "com.erp.tests.functional.storage.CrewMovesApiTest.defaultWatermarkDoesNotHideTodaysNewMovement",
+      "sourceRun": "target\\crew-moves-final-allure-20261017",
+      "parameters": [],
+      "allureStatus": "failed",
+      "classification": "PRODUCT_DEFECT",
+      "startedAtEpochMs": 1792246617739,
+      "durationMs": 3317,
+      "error": "\r\nMultiple Failures (2 failures)\r\n-- failure 1 --\r\nMultiple Failures (1 failure)\r\n-- failure 1 --\r\nexpected: false\r\n but was: true\r\nat CrewMovesApiTest.lambda$defaultWatermarkDoesNotHideTodaysNewMovement$1(CrewMovesApiTest.java:283)\r\n-- failure 2 --\r\nexpected: 2L\r\n but was: 1L\r\nat CrewMovesApiTest.defaultWatermarkDoesNotHideTodaysNewMovement(CrewMovesApiTest.java:284)"
+    },
+    {
+      "testId": "TC-CMOV-API-016",
+      "name": "[TC-CMOV-API-016] staleIgnoreCannotReopenAcknowledgedEvents",
+      "fullName": "com.erp.tests.functional.storage.CrewMovesApiTest.staleIgnoreCannotReopenAcknowledgedEvents",
+      "sourceRun": "target\\crew-moves-final-allure-20261017",
+      "parameters": [],
+      "allureStatus": "failed",
+      "classification": "PRODUCT_DEFECT",
+      "startedAtEpochMs": 1792246786096,
+      "durationMs": 2750,
+      "error": "\r\nMultiple Failures (3 failures)\r\n-- failure 1 --\r\nexpected: 2026-10-07 (java.time.LocalDate)\r\n but was: 2026-09-27 (java.time.LocalDate)\r\nat CrewMovesApiTest.staleIgnoreCannotReopenAcknowledgedEvents(CrewMovesApiTest.java:297)\r\n-- failure 2 --\r\nexpected: 1L\r\n but was: 2L\r\nat CrewMovesApiTest.staleIgnoreCannotReopenAcknowledgedEvents(CrewMovesApiTest.java:298)\r\n-- failure 3 --\r\nExpecting all elements of:\r\n  [{\"battalionName\"=null, \"crewId\"=4024, \"crewName\"=\"moves-a--loc_1792246784724_T3\", \"fromDate\"=\"2026-10-07\", \"parentId\"=4022, \"parentName\"=\"moves-point-a--loc_1792246784007_T3\", \"positionId\"=4022, \"positionName\"=\"moves-point-a--loc_1792246784007_T3\", \"processed\"=false, \"toDate\"=\"2099-12-31\"},\r\n    {\"battalionName\"=null, \"crewId\"=4024, \"crewName\"=\"moves-a--loc_1792246784724_T3\", \"fromDate\"=\"2026-09-27\", \"parentId\"=4023, \"parentName\"=\"moves-point-b--loc_1792246784319_T3\", \"positionId\"=4023, \"positionName\"=\"moves-point-b--loc_1792246784319_T3\", \"processed\"=true, \"toDate\"=\"2026-10-07\"},\r\n    {\"battalionName\"=null, \"crewId\"=4024, \"crewName\"=\"moves-a--loc_1792246784724_T3\", \"fromDate\"=\"2026-09-17\", \"parentId\"=4022, \"parentName\"=\"moves-point-a--loc_1792246784007_T3\", \"positionId\"=4022, \"positionName\"=\"moves-point-a--loc_1792246784007_T3\", \"processed\"=true, \"toDate\"=\"2026-09-27\"}]\r\nto satisfy given requirements, but these elements did not:\r\n\r\n{\"battalionName\"=null, \"crewId\"=4024, \"crewName\"=\"moves-a--loc_1792246784724_T3\", \"fromDate\"=\"2026-10-07\", \"parentId\"=4022, \"parentName\"=\"moves-point-a--loc_1792246784007_T3\", \"positionId\"=4022, \"positionName\"=\"moves-point-a--loc_1792246784007_T3\", \"processed\"=false, \"toDate\"=\"2099-12-31\"}\r\nerror: org.opentest4j.AssertionFailedError: \r\nexpected: true\r\n but was: false\r\n\tat com.erp.tests.functional.storage.CrewMovesApiTest.lambda$staleIgnoreCannotReopenAcknowledgedEvents$0(CrewMovesApiTest.java:300)\r\n\tat com.erp.tests.functional.storage.CrewMovesApiTest.staleIgnoreCannotReopenAcknowledgedEvents(CrewMovesApiTest.java:300)\r\n\tat java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)\r\n\t...(29 remaining lines not displayed - this can be changed with Assertions.setMaxStackTraceElementsDisplayed)\r\nat CrewMovesApiTest.staleIgnoreCannotReopenAcknowledgedEvents(CrewMovesApiTest.java:300)"
+    },
+    {
+      "testId": "TC-CMOV-API-017",
+      "name": "[TC-CMOV-API-017] openEndedDateFiltersAreIndependentAndReadOnly",
+      "fullName": "com.erp.tests.functional.storage.CrewMovesApiTest.openEndedDateFiltersAreIndependentAndReadOnly",
+      "sourceRun": "target\\crew-moves-final-allure-20261017",
+      "parameters": [],
+      "allureStatus": "passed",
+      "classification": "PASS",
+      "startedAtEpochMs": 1792246711533,
+      "durationMs": 2536,
+      "error": ""
+    },
+    {
+      "testId": "TC-CMOV-SRC-001",
+      "name": "[TC-CMOV-SRC-001] planningPositionChangeCreatesOneHistoryPeriod",
+      "fullName": "com.erp.tests.functional.storage.CrewMovesSourceE2eTest.planningPositionChangeCreatesOneHistoryPeriod",
+      "sourceRun": "target\\crew-moves-final-allure-20261017",
+      "parameters": [],
+      "allureStatus": "failed",
+      "classification": "SOURCE_SYNC_500",
+      "startedAtEpochMs": 1792246857801,
+      "durationMs": 1768,
+      "error": "[global DEV sync endpoint] \r\nexpected: 200\r\n but was: 500",
+      "syncResponses": [
+        {
+          "statusLine": "HTTP/1.1 500 Internal Server Error",
+          "body": "Something went wrong"
+        }
+      ]
+    },
+    {
+      "testId": "TC-CMOV-SRC-002",
+      "name": "[TC-CMOV-SRC-002] flightFromNewPointCreatesHistoryWithoutPlanningChange",
+      "fullName": "com.erp.tests.functional.storage.CrewMovesSourceE2eTest.flightFromNewPointCreatesHistoryWithoutPlanningChange",
+      "sourceRun": "target\\crew-moves-final-allure-20261017",
+      "parameters": [],
+      "allureStatus": "failed",
+      "classification": "SOURCE_SYNC_500",
+      "startedAtEpochMs": 1792246805308,
+      "durationMs": 2736,
+      "error": "[global DEV sync endpoint] \r\nexpected: 200\r\n but was: 500",
+      "syncResponses": [
+        {
+          "statusLine": "HTTP/1.1 500 Internal Server Error",
+          "body": "Something went wrong"
+        }
+      ]
+    },
+    {
+      "testId": "TC-CMOV-SRC-003",
+      "name": "[TC-CMOV-SRC-003] flightFromSamePointDoesNotCreateMovement",
+      "fullName": "com.erp.tests.functional.storage.CrewMovesSourceE2eTest.flightFromSamePointDoesNotCreateMovement",
+      "sourceRun": "target\\crew-moves-final-allure-20261017",
+      "parameters": [],
+      "allureStatus": "failed",
+      "classification": "SOURCE_SYNC_500",
+      "startedAtEpochMs": 1792246815947,
+      "durationMs": 2849,
+      "error": "[global DEV sync endpoint] \r\nexpected: 200\r\n but was: 500",
+      "syncResponses": [
+        {
+          "statusLine": "HTTP/1.1 500 Internal Server Error",
+          "body": "Something went wrong"
+        }
+      ]
+    },
+    {
+      "testId": "TC-CMOV-SRC-004",
+      "name": "[TC-CMOV-SRC-004] planningAndFlightDeduplicateSameMovement",
+      "fullName": "com.erp.tests.functional.storage.CrewMovesSourceE2eTest.planningAndFlightDeduplicateSameMovement",
+      "sourceRun": "target\\crew-moves-final-allure-20261017",
+      "parameters": [
+        {
+          "name": "flightFirst",
+          "value": "false"
+        }
+      ],
+      "allureStatus": "failed",
+      "classification": "SOURCE_SYNC_500",
+      "startedAtEpochMs": 1792246827198,
+      "durationMs": 2659,
+      "error": "[global DEV sync endpoint] \r\nexpected: 200\r\n but was: 500",
+      "syncResponses": [
+        {
+          "statusLine": "HTTP/1.1 500 Internal Server Error",
+          "body": "Something went wrong"
+        }
+      ]
+    },
+    {
+      "testId": "TC-CMOV-SRC-004",
+      "name": "[TC-CMOV-SRC-004] planningAndFlightDeduplicateSameMovement",
+      "fullName": "com.erp.tests.functional.storage.CrewMovesSourceE2eTest.planningAndFlightDeduplicateSameMovement",
+      "sourceRun": "target\\crew-moves-final-allure-20261017",
+      "parameters": [
+        {
+          "name": "flightFirst",
+          "value": "true"
+        }
+      ],
+      "allureStatus": "failed",
+      "classification": "SOURCE_SYNC_500",
+      "startedAtEpochMs": 1792246837133,
+      "durationMs": 1983,
+      "error": "[global DEV sync endpoint] \r\nexpected: 200\r\n but was: 500",
+      "syncResponses": [
+        {
+          "statusLine": "HTTP/1.1 500 Internal Server Error",
+          "body": "Something went wrong"
+        }
+      ]
+    },
+    {
+      "testId": "TC-CMOV-SRC-005",
+      "name": "[TC-CMOV-SRC-005] planningMoveAfterIgnoreCreatesNewUnreadEvent",
+      "fullName": "com.erp.tests.functional.storage.CrewMovesSourceE2eTest.planningMoveAfterIgnoreCreatesNewUnreadEvent",
+      "sourceRun": "target\\crew-moves-final-allure-20261017",
+      "parameters": [],
+      "allureStatus": "failed",
+      "classification": "SOURCE_SYNC_500",
+      "startedAtEpochMs": 1792246846735,
+      "durationMs": 2754,
+      "error": "[global DEV sync endpoint] \r\nexpected: 200\r\n but was: 500",
+      "syncResponses": [
+        {
+          "statusLine": "HTTP/1.1 500 Internal Server Error",
+          "body": "Something went wrong"
+        }
+      ]
+    },
+    {
+      "testId": "TC-CMOV-UI-001",
+      "name": "[TC-CMOV-UI-001] tabShowsGroupedHistoryAndPendingActions",
+      "fullName": "com.erp.tests.ui.CrewMovesUiTest.tabShowsGroupedHistoryAndPendingActions",
+      "sourceRun": "target\\crew-moves-final-allure-20261017",
+      "parameters": [
+        {
+          "name": "URL",
+          "value": "https://dev.cukerochka.sbs/fly-points?view=crew-moves"
+        }
+      ],
+      "allureStatus": "passed",
+      "classification": "PASS",
+      "startedAtEpochMs": 1792247061008,
+      "durationMs": 1560,
+      "error": ""
+    },
+    {
+      "testId": "TC-CMOV-UI-002",
+      "name": "[TC-CMOV-UI-002] crewPointAndDateFiltersIntersect",
+      "fullName": "com.erp.tests.ui.CrewMovesUiTest.crewPointAndDateFiltersIntersect",
+      "sourceRun": "target\\crew-moves-calendar-allure-20261017",
+      "parameters": [
+        {
+          "name": "URL",
+          "value": "https://dev.cukerochka.sbs/fly-points?view=crew-moves"
+        }
+      ],
+      "allureStatus": "passed",
+      "classification": "PASS",
+      "startedAtEpochMs": 1792247113823,
+      "durationMs": 10776,
+      "error": "",
+      "priorAttempts": [
+        {
+          "sourceRun": "target\\crew-moves-final-allure-20261017",
+          "allureStatus": "passed",
+          "error": ""
+        }
+      ]
+    },
+    {
+      "testId": "TC-CMOV-UI-003",
+      "name": "[TC-CMOV-UI-003] ignoreRefreshesBadgeAndRetainsProcessedHistory",
+      "fullName": "com.erp.tests.ui.CrewMovesUiTest.ignoreRefreshesBadgeAndRetainsProcessedHistory",
+      "sourceRun": "target\\crew-moves-final-allure-20261017",
+      "parameters": [
+        {
+          "name": "URL",
+          "value": "https://dev.cukerochka.sbs/fly-points?view=crew-moves"
+        },
+        {
+          "name": "URL",
+          "value": "https://dev.cukerochka.sbs/fly-points?view=crew-moves"
+        }
+      ],
+      "allureStatus": "passed",
+      "classification": "PASS",
+      "startedAtEpochMs": 1792246934813,
+      "durationMs": 4928,
+      "error": ""
+    },
+    {
+      "testId": "TC-CMOV-UI-004",
+      "name": "[TC-CMOV-UI-004] relocationActionOpensPrefilledIssuanceForm",
+      "fullName": "com.erp.tests.ui.CrewMovesUiTest.relocationActionOpensPrefilledIssuanceForm",
+      "sourceRun": "target\\crew-moves-final-allure-20261017",
+      "parameters": [
+        {
+          "name": "URL",
+          "value": "https://dev.cukerochka.sbs/fly-points?view=crew-moves"
+        }
+      ],
+      "allureStatus": "passed",
+      "classification": "PASS",
+      "startedAtEpochMs": 1792247017055,
+      "durationMs": 6889,
+      "error": ""
+    },
+    {
+      "testId": "TC-CMOV-UI-005",
+      "name": "[TC-CMOV-UI-005] incidentActionOpensCorrectPointForm",
+      "fullName": "com.erp.tests.ui.CrewMovesUiTest.incidentActionOpensCorrectPointForm",
+      "sourceRun": "target\\crew-moves-final-allure-20261017",
+      "parameters": [
+        {
+          "name": "URL",
+          "value": "https://dev.cukerochka.sbs/fly-points?view=crew-moves"
+        }
+      ],
+      "allureStatus": "passed",
+      "classification": "PASS",
+      "startedAtEpochMs": 1792246947607,
+      "durationMs": 6925,
+      "error": ""
+    },
+    {
+      "testId": "TC-CMOV-UI-006",
+      "name": "[TC-CMOV-UI-006] sidebarShowsPendingMovementCount",
+      "fullName": "com.erp.tests.ui.CrewMovesUiTest.sidebarShowsPendingMovementCount",
+      "sourceRun": "target\\crew-moves-final-allure-20261017",
+      "parameters": [
+        {
+          "name": "URL",
+          "value": "https://dev.cukerochka.sbs/fly-points?view=crew-moves"
+        }
+      ],
+      "allureStatus": "failed",
+      "classification": "PRODUCT_DEFECT",
+      "startedAtEpochMs": 1792247049695,
+      "durationMs": 2790,
+      "error": "[exact sidebar badge on another tab after reload] \r\nexpected: \"3\"\r\n but was: \"\"",
+      "screenshot": "docs\\audits\\2026-10-17\\crew-moves-evidence\\TC-CMOV-UI-006.png"
+    },
+    {
+      "testId": "TC-CMOV-UI-007",
+      "name": "[TC-CMOV-UI-007] failedIgnoreKeepsEventPending",
+      "fullName": "com.erp.tests.ui.CrewMovesUiTest.failedIgnoreKeepsEventPending",
+      "sourceRun": "target\\crew-moves-final-allure-20261017",
+      "parameters": [
+        {
+          "name": "URL",
+          "value": "https://dev.cukerochka.sbs/fly-points?view=crew-moves"
+        }
+      ],
+      "allureStatus": "passed",
+      "classification": "PASS",
+      "startedAtEpochMs": 1792246925911,
+      "durationMs": 1821,
+      "error": ""
+    },
+    {
+      "testId": "TC-CMOV-UI-008",
+      "name": "[TC-CMOV-UI-008] deployedMovementTabHasRequiredFilters",
+      "fullName": "com.erp.tests.ui.CrewMovesNavigationUiTest.deployedMovementTabHasRequiredFilters",
+      "sourceRun": "target\\crew-moves-final-allure-20261017",
+      "parameters": [
+        {
+          "name": "URL",
+          "value": "https://dev.cukerochka.sbs/fly-points"
+        }
+      ],
+      "allureStatus": "passed",
+      "classification": "PASS",
+      "startedAtEpochMs": 1792246602803,
+      "durationMs": 3386,
+      "error": ""
+    },
+    {
+      "testId": "TC-CMOV-UI-009",
+      "name": "[TC-CMOV-UI-009] sidebarCounterFollowsNewEventAndIgnoreToZero",
+      "fullName": "com.erp.tests.ui.CrewMovesUiTest.sidebarCounterFollowsNewEventAndIgnoreToZero",
+      "sourceRun": "target\\crew-moves-final-allure-20261017",
+      "parameters": [
+        {
+          "name": "URL",
+          "value": "https://dev.cukerochka.sbs/fly-points?view=crew-moves"
+        },
+        {
+          "name": "URL",
+          "value": "https://dev.cukerochka.sbs/fly-points?view=crew-moves"
+        },
+        {
+          "name": "URL",
+          "value": "https://dev.cukerochka.sbs/fly-points?view=crew-moves"
+        },
+        {
+          "name": "URL",
+          "value": "https://dev.cukerochka.sbs/fly-points?view=crew-moves"
+        }
+      ],
+      "allureStatus": "failed",
+      "classification": "PRODUCT_DEFECT",
+      "startedAtEpochMs": 1792247035483,
+      "durationMs": 7418,
+      "error": "\r\nMultiple Failures (2 failures)\r\n-- failure 1 --\r\n[new movement sidebar badge] \r\nexpected: \"1\"\r\n but was: \"\"\r\nat CrewMovesUiTest.sidebarCounterFollowsNewEventAndIgnoreToZero(CrewMovesUiTest.java:219)\r\n-- failure 2 --\r\n[badge survives reload] \r\nexpected: \"1\"\r\n but was: \"\"\r\nat CrewMovesUiTest.sidebarCounterFollowsNewEventAndIgnoreToZero(CrewMovesUiTest.java:222)",
+      "screenshot": "docs\\audits\\2026-10-17\\crew-moves-evidence\\TC-CMOV-UI-009.png"
+    },
+    {
+      "testId": "TC-CMOV-UI-010",
+      "name": "[TC-CMOV-UI-010] paginationAndFilteringPreserveHistory",
+      "fullName": "com.erp.tests.ui.CrewMovesUiTest.paginationAndFilteringPreserveHistory",
+      "sourceRun": "target\\crew-moves-final-allure-20261017",
+      "parameters": [
+        {
+          "name": "URL",
+          "value": "https://dev.cukerochka.sbs/fly-points?view=crew-moves"
+        }
+      ],
+      "allureStatus": "passed",
+      "classification": "PASS",
+      "startedAtEpochMs": 1792247001960,
+      "durationMs": 7201,
+      "error": ""
+    },
+    {
+      "testId": "TC-CMOV-UI-011",
+      "name": "[TC-CMOV-UI-011] missingPositionAndTeamMappingRestrictActions",
+      "fullName": "com.erp.tests.ui.CrewMovesUiTest.missingPositionAndTeamMappingRestrictActions",
+      "sourceRun": "target\\crew-moves-final-allure-20261017",
+      "parameters": [
+        {
+          "name": "URL",
+          "value": "https://dev.cukerochka.sbs/fly-points?view=crew-moves"
+        },
+        {
+          "name": "URL",
+          "value": "https://dev.cukerochka.sbs/fly-points?view=crew-moves"
+        }
+      ],
+      "allureStatus": "passed",
+      "classification": "PASS",
+      "startedAtEpochMs": 1792246988312,
+      "durationMs": 6246,
+      "error": ""
+    },
+    {
+      "testId": "TC-CMOV-UI-012",
+      "name": "[TC-CMOV-UI-012] incidentActionRequiresActualCreatePermission",
+      "fullName": "com.erp.tests.ui.CrewMovesUiTest.incidentActionRequiresActualCreatePermission",
+      "sourceRun": "target\\crew-moves-final-allure-20261017",
+      "parameters": [
+        {
+          "name": "URL",
+          "value": "https://dev.cukerochka.sbs/fly-points?view=crew-moves"
+        }
+      ],
+      "allureStatus": "passed",
+      "classification": "PASS",
+      "startedAtEpochMs": 1792246967110,
+      "durationMs": 11860,
+      "error": ""
+    },
+    {
+      "testId": "TC-CMOV-UI-013",
+      "name": "[TC-CMOV-UI-013] calendarRejectsReversedDraftAndSupportsOpenIntervals",
+      "fullName": "com.erp.tests.ui.CrewMovesUiTest.calendarRejectsReversedDraftAndSupportsOpenIntervals",
+      "sourceRun": "target\\crew-moves-calendar-allure-20261017",
+      "parameters": [
+        {
+          "name": "URL",
+          "value": "https://dev.cukerochka.sbs/fly-points?view=crew-moves"
+        }
+      ],
+      "allureStatus": "passed",
+      "classification": "PASS",
+      "startedAtEpochMs": 1792247097462,
+      "durationMs": 7880,
+      "error": "",
+      "priorAttempts": [
+        {
+          "sourceRun": "target\\crew-moves-final-allure-20261017",
+          "allureStatus": "broken",
+          "error": "Error {\n  message='Timeout 30000ms exceeded.\n  name='TimeoutError\n  stack='TimeoutError: Timeout 30000ms exceeded.\n    at ProgressController.run (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-2985533343738126827\\package\\lib\\server\\progress.js:75:26)\n    at Frame.click (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-2985533343738126827\\package\\lib\\server\\frames.js:1021:23)\n    at FrameDispatcher.click (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-2985533343738126827\\package\\lib\\server\\dispatchers\\frameDispatcher.js:159:30)\n    at FrameDispatcher._handleCommand (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-2985533343738126827\\package\\lib\\server\\dispatchers\\dispatcher.js:94:40)\n    at DispatcherConnection.dispatch (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-2985533343738126827\\package\\lib\\server\\dispatchers\\dispatcher.js:361:39)\n}\nCall log:\n-   - waiting for locator(\"[data-radix-popper-content-wrapper] [data-slot='calendar']\").nth(1).locator(\"button[data-day='18.09.2026'],button[data-day='18.9.2026']\").first()\n-     - locator resolved to <button type=\"button\" tabindex=\"-1\" data-size=\"icon\" data-slot=\"button\" data-variant=\"ghost\" data-day=\"18.09.2026\" aria-label=\"п’ятниця, 18-е вересня 2026 р.\" class=\"cursor-pointer focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive dark:aria-invalid:border-destructive/50 rounded-[5px] border-transparent bg-clip-padding text-sm focus-visible:ring-[3px] aria-invalid:ring-[3px] [&_svg:not([class*='siz…>18</button>\n-   - attempting click action\n-     - waiting for element to be visible, enabled and stable\n-     - element is not stable\n-   - retrying click action\n-     - waiting for element to be visible, enabled and stable\n-   - element was detached from the DOM, retrying\n"
+        }
+      ]
+    }
+  ]
+}

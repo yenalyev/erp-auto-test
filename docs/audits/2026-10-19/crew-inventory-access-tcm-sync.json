@@ -1,0 +1,95 @@
+{
+  "fullRun": {
+    "runId": 137,
+    "status": "COMPLETED",
+    "environment": "dev",
+    "items": [
+      {
+        "testId": "TC-CREW-INV-ACCESS-001",
+        "status": "FAIL",
+        "executedAt": "2026-10-19T17:34:47"
+      },
+      {
+        "testId": "TC-CREW-INV-ACCESS-002",
+        "status": "FAIL",
+        "executedAt": "2026-10-19T17:32:14"
+      },
+      {
+        "testId": "TC-CREW-INV-ACCESS-003",
+        "status": "PASS",
+        "executedAt": "2026-10-19T17:35:47"
+      },
+      {
+        "testId": "TC-CREW-INV-ACCESS-004",
+        "status": "PASS",
+        "executedAt": "2026-10-19T17:33:01"
+      },
+      {
+        "testId": "TC-CREW-INV-ACCESS-005",
+        "status": "FAIL",
+        "executedAt": "2026-10-19T17:34:05"
+      },
+      {
+        "testId": "TC-CREW-INV-ACCESS-006",
+        "status": "PASS",
+        "executedAt": "2026-10-19T17:31:24"
+      }
+    ]
+  },
+  "retryRun": {
+    "runId": 138,
+    "status": "COMPLETED",
+    "environment": "dev",
+    "items": [
+      {
+        "testId": "TC-CREW-INV-ACCESS-005",
+        "status": "PASS",
+        "executedAt": "2026-10-19T17:37:33"
+      }
+    ]
+  },
+  "verified": true,
+  "latestCaseStatuses": [
+    {
+      "testId": "TC-CREW-INV-ACCESS-001",
+      "status": "FAIL",
+      "automation": true,
+      "executedAt": "2026-10-19T17:34:47"
+    },
+    {
+      "testId": "TC-CREW-INV-ACCESS-002",
+      "status": "FAIL",
+      "automation": true,
+      "executedAt": "2026-10-19T17:32:14"
+    },
+    {
+      "testId": "TC-CREW-INV-ACCESS-003",
+      "status": "PASS",
+      "automation": true,
+      "executedAt": "2026-10-19T17:35:47"
+    },
+    {
+      "testId": "TC-CREW-INV-ACCESS-004",
+      "status": "PASS",
+      "automation": true,
+      "executedAt": "2026-10-19T17:33:01"
+    },
+    {
+      "testId": "TC-CREW-INV-ACCESS-005",
+      "status": "PASS",
+      "automation": true,
+      "executedAt": "2026-10-19T17:37:33"
+    },
+    {
+      "testId": "TC-CREW-INV-ACCESS-006",
+      "status": "PASS",
+      "automation": true,
+      "executedAt": "2026-10-19T17:31:24"
+    }
+  ],
+  "finalCounts": {
+    "passed": 4,
+    "failed": 2,
+    "skipped": 0
+  }
+}

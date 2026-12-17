@@ -1,0 +1,294 @@
+{
+  "projectId": 1,
+  "featureId": "REQ-MFG-PDF",
+  "featureDbId": 157,
+  "url": "http://tcm.lab/projects/1?feature=157",
+  "documentationVerified": true,
+  "criteria": {
+    "AC-01": 745,
+    "AC-02": 746,
+    "AC-03": 747,
+    "AC-04": 748,
+    "AC-05": 749,
+    "AC-06": 750,
+    "AC-07": 751,
+    "AC-08": 752
+  },
+  "caseCount": 25,
+  "cases": [
+    {
+      "testId": "TC-TM-PDF-API-001",
+      "id": 1868,
+      "automation": true,
+      "apiAutomationIds": [
+        "TC-TM-PDF-API-001"
+      ],
+      "uiAutomationIds": [],
+      "acceptanceCriterionId": 745
+    },
+    {
+      "testId": "TC-TM-PDF-API-002",
+      "id": 1869,
+      "automation": true,
+      "apiAutomationIds": [
+        "TC-TM-PDF-API-002"
+      ],
+      "uiAutomationIds": [],
+      "acceptanceCriterionId": 745
+    },
+    {
+      "testId": "TC-TM-PDF-API-003",
+      "id": 1870,
+      "automation": true,
+      "apiAutomationIds": [
+        "TC-TM-PDF-API-003"
+      ],
+      "uiAutomationIds": [],
+      "acceptanceCriterionId": 746
+    },
+    {
+      "testId": "TC-TM-PDF-API-004",
+      "id": 1871,
+      "automation": true,
+      "apiAutomationIds": [
+        "TC-TM-PDF-API-004"
+      ],
+      "uiAutomationIds": [],
+      "acceptanceCriterionId": 747
+    },
+    {
+      "testId": "TC-TM-PDF-API-005",
+      "id": 1872,
+      "automation": true,
+      "apiAutomationIds": [
+        "TC-TM-PDF-API-005"
+      ],
+      "uiAutomationIds": [],
+      "acceptanceCriterionId": 749
+    },
+    {
+      "testId": "TC-TM-PDF-API-006",
+      "id": 1873,
+      "automation": true,
+      "apiAutomationIds": [
+        "TC-TM-PDF-API-006"
+      ],
+      "uiAutomationIds": [],
+      "acceptanceCriterionId": 746
+    },
+    {
+      "testId": "TC-TM-PDF-API-007",
+      "id": 1874,
+      "automation": true,
+      "apiAutomationIds": [
+        "TC-TM-PDF-API-007"
+      ],
+      "uiAutomationIds": [],
+      "acceptanceCriterionId": 748
+    },
+    {
+      "testId": "TC-TM-PDF-API-008",
+      "id": 1875,
+      "automation": true,
+      "apiAutomationIds": [
+        "TC-TM-PDF-API-008"
+      ],
+      "uiAutomationIds": [],
+      "acceptanceCriterionId": 748
+    },
+    {
+      "testId": "TC-TM-PDF-API-009",
+      "id": 1876,
+      "automation": true,
+      "apiAutomationIds": [
+        "TC-TM-PDF-API-009"
+      ],
+      "uiAutomationIds": [],
+      "acceptanceCriterionId": 748
+    },
+    {
+      "testId": "TC-TM-PDF-API-010",
+      "id": 1877,
+      "automation": true,
+      "apiAutomationIds": [
+        "TC-TM-PDF-API-010"
+      ],
+      "uiAutomationIds": [],
+      "acceptanceCriterionId": 752
+    },
+    {
+      "testId": "TC-TM-PDF-API-011",
+      "id": 1878,
+      "automation": true,
+      "apiAutomationIds": [
+        "TC-TM-PDF-API-011"
+      ],
+      "uiAutomationIds": [],
+      "acceptanceCriterionId": 752
+    },
+    {
+      "testId": "TC-TM-PDF-API-012",
+      "id": 1879,
+      "automation": true,
+      "apiAutomationIds": [
+        "TC-TM-PDF-API-012"
+      ],
+      "uiAutomationIds": [],
+      "acceptanceCriterionId": 752
+    },
+    {
+      "testId": "TC-TM-PDF-API-013",
+      "id": 1880,
+      "automation": true,
+      "apiAutomationIds": [
+        "TC-TM-PDF-API-013"
+      ],
+      "uiAutomationIds": [],
+      "acceptanceCriterionId": 752
+    },
+    {
+      "testId": "TC-TM-PDF-API-014",
+      "id": 1881,
+      "automation": true,
+      "apiAutomationIds": [
+        "TC-TM-PDF-API-014"
+      ],
+      "uiAutomationIds": [],
+      "acceptanceCriterionId": 751
+    },
+    {
+      "testId": "TC-TM-PDF-UI-001",
+      "id": 1882,
+      "automation": true,
+      "apiAutomationIds": [],
+      "uiAutomationIds": [
+        "TC-TM-PDF-UI-001"
+      ],
+      "acceptanceCriterionId": 747
+    },
+    {
+      "testId": "TC-TM-PDF-UI-002",
+      "id": 1883,
+      "automation": true,
+      "apiAutomationIds": [],
+      "uiAutomationIds": [
+        "TC-TM-PDF-UI-002"
+      ],
+      "acceptanceCriterionId": 748
+    },
+    {
+      "testId": "TC-TM-PDF-UI-003",
+      "id": 1884,
+      "automation": true,
+      "apiAutomationIds": [],
+      "uiAutomationIds": [
+        "TC-TM-PDF-UI-003"
+      ],
+      "acceptanceCriterionId": 750
+    },
+    {
+      "testId": "TC-TM-PDF-UI-004",
+      "id": 1885,
+      "automation": true,
+      "apiAutomationIds": [],
+      "uiAutomationIds": [
+        "TC-TM-PDF-UI-004"
+      ],
+      "acceptanceCriterionId": 750
+    },
+    {
+      "testId": "TC-TM-PDF-UI-005",
+      "id": 1886,
+      "automation": true,
+      "apiAutomationIds": [],
+      "uiAutomationIds": [
+        "TC-TM-PDF-UI-005"
+      ],
+      "acceptanceCriterionId": 747
+    },
+    {
+      "testId": "TC-TM-PDF-UI-006",
+      "id": 1887,
+      "automation": true,
+      "apiAutomationIds": [],
+      "uiAutomationIds": [
+        "TC-TM-PDF-UI-006"
+      ],
+      "acceptanceCriterionId": 751
+    },
+    {
+      "testId": "TC-TM-PDF-UI-007",
+      "id": 1888,
+      "automation": true,
+      "apiAutomationIds": [],
+      "uiAutomationIds": [
+        "TC-TM-PDF-UI-007"
+      ],
+      "acceptanceCriterionId": 746
+    },
+    {
+      "testId": "TC-TM-PDF-API-015",
+      "id": 1889,
+      "automation": true,
+      "apiAutomationIds": [
+        "TC-TM-PDF-API-015"
+      ],
+      "uiAutomationIds": [],
+      "acceptanceCriterionId": 752
+    },
+    {
+      "testId": "TC-TM-PDF-API-016",
+      "id": 1890,
+      "automation": true,
+      "apiAutomationIds": [
+        "TC-TM-PDF-API-016"
+      ],
+      "uiAutomationIds": [],
+      "acceptanceCriterionId": 752
+    },
+    {
+      "testId": "TC-TM-PDF-API-017",
+      "id": 1891,
+      "automation": true,
+      "apiAutomationIds": [
+        "TC-TM-PDF-API-017"
+      ],
+      "uiAutomationIds": [],
+      "acceptanceCriterionId": 752
+    },
+    {
+      "testId": "TC-TM-PDF-API-018",
+      "id": 1892,
+      "automation": true,
+      "apiAutomationIds": [
+        "TC-TM-PDF-API-018"
+      ],
+      "uiAutomationIds": [],
+      "acceptanceCriterionId": 752
+    }
+  ],
+  "testRun": {
+    "runId": 112,
+    "matched": 25,
+    "created": 25,
+    "updated": 0,
+    "skippedManual": 0,
+    "skippedOutOfScope": 0,
+    "unmatched": [],
+    "outOfScope": [],
+    "remoteRunId": "tech-map-pdf-dev-20261016-01a14423",
+    "environment": "dev",
+    "status": "COMPLETED",
+    "counts": {
+      "PASS": 23,
+      "FAIL": 2
+    },
+    "readBackVerified": true
+  },
+  "framework": {
+    "total": 90,
+    "passed": 90,
+    "failed": 0,
+    "skipped": 0
+  }
+}

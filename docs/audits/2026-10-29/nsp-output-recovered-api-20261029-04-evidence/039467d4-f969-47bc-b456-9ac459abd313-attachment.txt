@@ -1,0 +1,16 @@
+HTTP/1.1 200 OK
+Cache-Control=no-cache, no-store, max-age=0, must-revalidate
+Content-Length=642
+Content-Type=application/json
+Date=Thu, 29 Oct 2026 15:48:41 GMT
+Expires=0
+Pragma=no-cache
+Strict-Transport-Security=max-age=31536000 ; includeSubDomains
+Vary=Origin
+Vary=Access-Control-Request-Method
+Vary=Access-Control-Request-Headers
+X-Content-Type-Options=nosniff
+X-Frame-Options=DENY
+X-Xss-Protection=0
+
+{"id":1321,"start":"2026-10-29","end":"2026-10-29","workerQty":1,"productKind":"STOCK","product":"nsp-output-a0fc54d8-101d-4966-bd69-be06be93b159-product","productResource":{"id":6806,"name":"nsp-output-a0fc54d8-101d-4966-bd69-be06be93b159-product"},"productUnit":{"id":1,"name":"штуки","shortName":"шт","active":true},"productBatchUuid":"9690b14a-dcfb-434d-aed4-54170e64e98f","productBatchName":"29.10.2026-6806-1","equipment":[],"amount":2,"description":"nsp-output-a0fc54d8-101d-4966-bd69-be06be93b159","storage":{"id":6941,"name":"nsp-output-a0fc54d8-101d-4966-bd69-be06be93b159-main--loc_1793288913101_T1"},"resourceUsageList":[]}

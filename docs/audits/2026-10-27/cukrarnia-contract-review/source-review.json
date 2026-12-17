@@ -1,0 +1,19 @@
+{
+  "backendHead": "6a68b563",
+  "frontendHead": "06a511c",
+  "classification": "TEST_DEFECT",
+  "cause": "Read schema was incorrectly used for structural PUT; UI ignores mutation body and loads populated metadata through GET.",
+  "framework": {
+    "passed": 112,
+    "failed": 0,
+    "skipped": 0
+  },
+  "files": {
+    "src/main/java/com/erp/fixtures/TechMapCukrarniaEditFixture.java": "00344d40393e80ff1d9290b19cc0c3de39ca85ec7adaecc9bcb30a440c2d7f01",
+    "src/test/java/com/erp/tests/functional/tech_map/TechMapCukrarniaEditApiTest.java": "f1324b352cad67083c1582fa7c0b333587759906d47b890262b28ffc8ec0003c",
+    "src/test/java/com/erp/tests/ui/TechMapCukrarniaEditUiTest.java": "5830813e2552eaebdae427cd8485182cd468a3e2f8ee2e42d6a14662a3bb6b09",
+    "src/test/java/com/erp/tests/framework/TechMapUpdateContractTest.java": "d83f9759c2e6e39adf59a038c92fdb60aace37b88759b8e85c23e6527d26bc01",
+    "src/test/resources/schemas/technological-maps/technological-map-update-response-schema.json": "ec69f7b6e452eb99f4211c5c6a74b867840ae52c21d320a45c0ddb245083e721"
+  },
+  "additionalTestFix": "UI waits for matching storageIds/productTerm responses and finishes pending list loads; configured ui.timeout is used."
+}

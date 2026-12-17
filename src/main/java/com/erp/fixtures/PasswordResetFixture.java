@@ -2,6 +2,7 @@ package com.erp.fixtures;
 
 import com.erp.api.clients.ApiExecutor;
 import com.erp.api.endpoints.ApiEndpointDefinition;
+import com.erp.data.factories.user.UserDataFactory;
 import com.erp.enums.UserRole;
 import com.erp.models.request.UserRequest;
 import com.erp.models.response.OneTimeUserCredentialsResponse;
@@ -41,8 +42,7 @@ public final class PasswordResetFixture {
         return Allure.step("Створити ізольованого користувача й встановити початковий пароль", () -> {
             String marker = UUID.randomUUID().toString().replace("-", "");
             String username = "autotest-reset-" + marker.substring(0, 16);
-            UserRequest request = UserRequest.builder().username(username).firstName("Reset")
-                    .lastName("Autotest").rank("").enabled(true).build();
+            UserRequest request = UserDataFactory.testProfile(username).firstName("Reset").lastName("Autotest").build();
             Response response = executor.execute(ApiEndpointDefinition.USER_POST_CREATE, UserRole.ADMIN, request);
             assertThat(response.statusCode()).as("Create isolated user").isEqualTo(200);
             OneTimeUserCredentialsResponse credentials = response.as(OneTimeUserCredentialsResponse.class);

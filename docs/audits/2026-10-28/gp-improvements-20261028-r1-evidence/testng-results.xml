@@ -1,0 +1,444 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testng-results ignored="0" total="5" passed="2" failed="3" skipped="0">
+  <reporter-output>
+  </reporter-output>
+  <suite started-at="2026-10-28T14:36:02 EET" name="Global Plan Improvements" finished-at="2026-10-28T14:38:35 EET" duration-ms="153326">
+    <groups>
+    </groups>
+    <test started-at="2026-10-28T14:36:02 EET" name="Product selection API" finished-at="2026-10-28T14:37:17 EET" duration-ms="74481">
+      <class name="com.erp.tests.functional.statistics.PlanProductSelectionApiTest">
+        <test-method is-config="true" signature="baseTestClassSetup()[pri:0, instance:com.erp.tests.functional.statistics.PlanProductSelectionApiTest@483f286e]" started-at="2026-10-28T14:36:02 EET" name="baseTestClassSetup" finished-at="2026-10-28T14:36:02 EET" duration-ms="20" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- baseTestClassSetup -->
+        <test-method is-config="true" signature="setupFunctionalContext()[pri:0, instance:com.erp.tests.functional.statistics.PlanProductSelectionApiTest@483f286e]" started-at="2026-10-28T14:36:02 EET" name="setupFunctionalContext" finished-at="2026-10-28T14:36:02 EET" duration-ms="4" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- setupFunctionalContext -->
+        <test-method is-config="true" signature="arrange()[pri:0, instance:com.erp.tests.functional.statistics.PlanProductSelectionApiTest@483f286e]" started-at="2026-10-28T14:36:02 EET" name="arrange" finished-at="2026-10-28T14:36:29 EET" depends-on-methods="com.erp.tests.BaseTest.baseTestClassSetup" duration-ms="26450" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- arrange -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.statistics.PlanProductSelectionApiTest@483f286e]" started-at="2026-10-28T14:36:29 EET" name="testSetup" finished-at="2026-10-28T14:36:29 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="nonProductSelectionIsEmptyAndLocationPermissionIsRequired()[pri:0, instance:com.erp.tests.functional.statistics.PlanProductSelectionApiTest@483f286e]" started-at="2026-10-28T14:36:29 EET" name="nonProductSelectionIsEmptyAndLocationPermissionIsRequired" finished-at="2026-10-28T14:36:48 EET" duration-ms="19261" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- nonProductSelectionIsEmptyAndLocationPermissionIsRequired -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.statistics.PlanProductSelectionApiTest@483f286e]" started-at="2026-10-28T14:36:48 EET" name="testTeardown" finished-at="2026-10-28T14:36:48 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.statistics.PlanProductSelectionApiTest@483f286e]" started-at="2026-10-28T14:36:48 EET" name="testSetup" finished-at="2026-10-28T14:36:48 EET" duration-ms="11" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="oneMultipleAndClearedSelectionRecalculateWithoutChangingPlans()[pri:0, instance:com.erp.tests.functional.statistics.PlanProductSelectionApiTest@483f286e]" started-at="2026-10-28T14:36:48 EET" name="oneMultipleAndClearedSelectionRecalculateWithoutChangingPlans" finished-at="2026-10-28T14:36:53 EET" duration-ms="4072" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- oneMultipleAndClearedSelectionRecalculateWithoutChangingPlans -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.statistics.PlanProductSelectionApiTest@483f286e]" started-at="2026-10-28T14:36:53 EET" name="testTeardown" finished-at="2026-10-28T14:36:53 EET" duration-ms="4" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="cleanup()[pri:0, instance:com.erp.tests.functional.statistics.PlanProductSelectionApiTest@483f286e]" started-at="2026-10-28T14:36:53 EET" name="cleanup" finished-at="2026-10-28T14:37:16 EET" duration-ms="23937" status="FAIL">
+          <exception class="org.assertj.core.error.AssertJMultipleFailuresError">
+            <message>
+              <![CDATA[
+Multiple Failures (5 failures)
+-- failure 1 --
+Expecting value to be true but was false
+at GlobalPlanImprovementsFixture.lambda$cleanup$5(GlobalPlanImprovementsFixture.java:132)
+-- failure 2 --
+Expecting value to be true but was false
+at GlobalPlanImprovementsFixture.lambda$cleanup$5(GlobalPlanImprovementsFixture.java:132)
+-- failure 3 --
+Expecting value to be true but was false
+at GlobalPlanImprovementsFixture.lambda$cleanup$5(GlobalPlanImprovementsFixture.java:132)
+-- failure 4 --
+Expecting value to be true but was false
+at GlobalPlanImprovementsFixture.lambda$cleanup$5(GlobalPlanImprovementsFixture.java:132)
+-- failure 5 --
+Expecting value to be true but was false
+at GlobalPlanImprovementsFixture.lambda$cleanup$5(GlobalPlanImprovementsFixture.java:132)]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[org.assertj.core.error.AssertJMultipleFailuresError: 
+Multiple Failures (5 failures)
+-- failure 1 --
+Expecting value to be true but was false
+at GlobalPlanImprovementsFixture.lambda$cleanup$5(GlobalPlanImprovementsFixture.java:132)
+-- failure 2 --
+Expecting value to be true but was false
+at GlobalPlanImprovementsFixture.lambda$cleanup$5(GlobalPlanImprovementsFixture.java:132)
+-- failure 3 --
+Expecting value to be true but was false
+at GlobalPlanImprovementsFixture.lambda$cleanup$5(GlobalPlanImprovementsFixture.java:132)
+-- failure 4 --
+Expecting value to be true but was false
+at GlobalPlanImprovementsFixture.lambda$cleanup$5(GlobalPlanImprovementsFixture.java:132)
+-- failure 5 --
+Expecting value to be true but was false
+at GlobalPlanImprovementsFixture.lambda$cleanup$5(GlobalPlanImprovementsFixture.java:132)
+at com.erp.fixtures.GlobalPlanImprovementsFixture.cleanup(GlobalPlanImprovementsFixture.java:142)
+at com.erp.tests.functional.statistics.PlanProductSelectionApiTest.cleanup(PlanProductSelectionApiTest.java:29)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethodConsideringTimeout(MethodInvocationHelper.java:71)
+at org.testng.internal.invokers.ConfigInvoker.invokeConfigurationMethod(ConfigInvoker.java:400)
+at org.testng.internal.invokers.ConfigInvoker.invokeConfigurations(ConfigInvoker.java:333)
+at org.testng.internal.invokers.TestMethodWorker.invokeAfterClassConfigurations(TestMethodWorker.java:238)
+at org.testng.internal.invokers.TestMethodWorker.invokeAfterClassMethods(TestMethodWorker.java:223)
+at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:137)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+at org.testng.TestRunner.privateRun(TestRunner.java:739)
+at org.testng.TestRunner.run(TestRunner.java:614)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+at org.testng.TestNG.runSuites(TestNG.java:1112)
+at org.testng.TestNG.run(TestNG.java:1079)
+at org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:308)
+at org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:71)
+at org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:113)
+at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+]]>
+            </full-stacktrace>
+          </exception> <!-- org.assertj.core.error.AssertJMultipleFailuresError -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanup -->
+        <test-method is-config="true" signature="classTeardown()[pri:0, instance:com.erp.tests.functional.statistics.PlanProductSelectionApiTest@483f286e]" started-at="2026-10-28T14:37:17 EET" name="classTeardown" finished-at="2026-10-28T14:37:17 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- classTeardown -->
+      </class> <!-- com.erp.tests.functional.statistics.PlanProductSelectionApiTest -->
+    </test> <!-- Product selection API -->
+    <test started-at="2026-10-28T14:37:17 EET" name="Global plan improvements UI" finished-at="2026-10-28T14:38:35 EET" duration-ms="78620">
+      <class name="com.erp.tests.ui.GlobalPlanImprovementsUiTest">
+        <test-method is-config="true" signature="globalSetup()[pri:0, instance:com.erp.tests.ui.GlobalPlanImprovementsUiTest@319642db]" started-at="2026-10-28T14:35:49 EET" name="globalSetup" finished-at="2026-10-28T14:36:02 EET" duration-ms="13097" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- globalSetup -->
+        <test-method is-config="true" signature="baseTestClassSetup()[pri:0, instance:com.erp.tests.ui.GlobalPlanImprovementsUiTest@319642db]" started-at="2026-10-28T14:37:17 EET" name="baseTestClassSetup" finished-at="2026-10-28T14:37:29 EET" duration-ms="11931" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- baseTestClassSetup -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.GlobalPlanImprovementsUiTest@319642db]" started-at="2026-10-28T14:37:29 EET" name="testSetup" finished-at="2026-10-28T14:37:29 EET" duration-ms="515" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="januaryPlanViewLoadsDecemberOfPreviousYear()[pri:0, instance:com.erp.tests.ui.GlobalPlanImprovementsUiTest@319642db]" started-at="2026-10-28T14:37:29 EET" name="januaryPlanViewLoadsDecemberOfPreviousYear" finished-at="2026-10-28T14:37:39 EET" duration-ms="9611" status="FAIL">
+          <exception class="org.assertj.core.error.AssertJMultipleFailuresError">
+            <message>
+              <![CDATA[
+Multiple Failures (2 failures)
+-- failure 1 --
+[Початок попереднього місяця плану] 
+expected: "2027-12-01"
+ but was: "2026-09-01"
+at GlobalPlanImprovementsUiTest.assertPreviousMonth(GlobalPlanImprovementsUiTest.java:78)
+-- failure 2 --
+[Кінець попереднього місяця плану] 
+expected: "2027-12-31"
+ but was: "2026-09-30"
+at GlobalPlanImprovementsUiTest.assertPreviousMonth(GlobalPlanImprovementsUiTest.java:80)]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[org.assertj.core.error.AssertJMultipleFailuresError: 
+Multiple Failures (2 failures)
+-- failure 1 --
+[Початок попереднього місяця плану] 
+expected: "2027-12-01"
+ but was: "2026-09-01"
+at GlobalPlanImprovementsUiTest.assertPreviousMonth(GlobalPlanImprovementsUiTest.java:78)
+-- failure 2 --
+[Кінець попереднього місяця плану] 
+expected: "2027-12-31"
+ but was: "2026-09-30"
+at GlobalPlanImprovementsUiTest.assertPreviousMonth(GlobalPlanImprovementsUiTest.java:80)
+at com.erp.tests.ui.GlobalPlanImprovementsUiTest.assertPreviousMonth(GlobalPlanImprovementsUiTest.java:96)
+at com.erp.tests.ui.GlobalPlanImprovementsUiTest.januaryPlanViewLoadsDecemberOfPreviousYear(GlobalPlanImprovementsUiTest.java:58)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:686)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
+at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
+at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:992)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)
+at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)
+at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+at org.testng.TestRunner.privateRun(TestRunner.java:739)
+at org.testng.TestRunner.run(TestRunner.java:614)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+at org.testng.TestNG.runSuites(TestNG.java:1112)
+at org.testng.TestNG.run(TestNG.java:1079)
+at org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:308)
+at org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:71)
+at org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:113)
+at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+]]>
+            </full-stacktrace>
+          </exception> <!-- org.assertj.core.error.AssertJMultipleFailuresError -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- januaryPlanViewLoadsDecemberOfPreviousYear -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.GlobalPlanImprovementsUiTest@319642db]" started-at="2026-10-28T14:37:39 EET" name="uiTestTeardown" finished-at="2026-10-28T14:37:39 EET" duration-ms="18" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.GlobalPlanImprovementsUiTest@319642db]" started-at="2026-10-28T14:37:39 EET" name="testTeardown" finished-at="2026-10-28T14:37:39 EET" duration-ms="3" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.GlobalPlanImprovementsUiTest@319642db]" started-at="2026-10-28T14:37:39 EET" name="testSetup" finished-at="2026-10-28T14:37:40 EET" duration-ms="356" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="octoberPlanViewLoadsSeptemberOfPlanYear()[pri:0, instance:com.erp.tests.ui.GlobalPlanImprovementsUiTest@319642db]" started-at="2026-10-28T14:37:40 EET" name="octoberPlanViewLoadsSeptemberOfPlanYear" finished-at="2026-10-28T14:37:45 EET" duration-ms="5036" status="FAIL">
+          <exception class="org.assertj.core.error.AssertJMultipleFailuresError">
+            <message>
+              <![CDATA[
+Multiple Failures (2 failures)
+-- failure 1 --
+[Початок попереднього місяця плану] 
+expected: "2028-09-01"
+ but was: "2026-09-01"
+at GlobalPlanImprovementsUiTest.assertPreviousMonth(GlobalPlanImprovementsUiTest.java:78)
+-- failure 2 --
+[Кінець попереднього місяця плану] 
+expected: "2028-09-30"
+ but was: "2026-09-30"
+at GlobalPlanImprovementsUiTest.assertPreviousMonth(GlobalPlanImprovementsUiTest.java:80)]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[org.assertj.core.error.AssertJMultipleFailuresError: 
+Multiple Failures (2 failures)
+-- failure 1 --
+[Початок попереднього місяця плану] 
+expected: "2028-09-01"
+ but was: "2026-09-01"
+at GlobalPlanImprovementsUiTest.assertPreviousMonth(GlobalPlanImprovementsUiTest.java:78)
+-- failure 2 --
+[Кінець попереднього місяця плану] 
+expected: "2028-09-30"
+ but was: "2026-09-30"
+at GlobalPlanImprovementsUiTest.assertPreviousMonth(GlobalPlanImprovementsUiTest.java:80)
+at com.erp.tests.ui.GlobalPlanImprovementsUiTest.assertPreviousMonth(GlobalPlanImprovementsUiTest.java:96)
+at com.erp.tests.ui.GlobalPlanImprovementsUiTest.octoberPlanViewLoadsSeptemberOfPlanYear(GlobalPlanImprovementsUiTest.java:51)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:686)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
+at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
+at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:992)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)
+at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)
+at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+at org.testng.TestRunner.privateRun(TestRunner.java:739)
+at org.testng.TestRunner.run(TestRunner.java:614)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+at org.testng.TestNG.runSuites(TestNG.java:1112)
+at org.testng.TestNG.run(TestNG.java:1079)
+at org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:308)
+at org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:71)
+at org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:113)
+at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+]]>
+            </full-stacktrace>
+          </exception> <!-- org.assertj.core.error.AssertJMultipleFailuresError -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- octoberPlanViewLoadsSeptemberOfPlanYear -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.GlobalPlanImprovementsUiTest@319642db]" started-at="2026-10-28T14:37:45 EET" name="uiTestTeardown" finished-at="2026-10-28T14:37:45 EET" duration-ms="12" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.GlobalPlanImprovementsUiTest@319642db]" started-at="2026-10-28T14:37:45 EET" name="testTeardown" finished-at="2026-10-28T14:37:45 EET" duration-ms="3" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.GlobalPlanImprovementsUiTest@319642db]" started-at="2026-10-28T14:37:45 EET" name="testSetup" finished-at="2026-10-28T14:37:45 EET" duration-ms="368" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="userSelectsOneThenMultipleProductsAndResetsCalculation()[pri:0, instance:com.erp.tests.ui.GlobalPlanImprovementsUiTest@319642db]" started-at="2026-10-28T14:37:45 EET" name="userSelectsOneThenMultipleProductsAndResetsCalculation" finished-at="2026-10-28T14:38:19 EET" duration-ms="33674" status="FAIL">
+          <exception class="com.microsoft.playwright.TimeoutError">
+            <message>
+              <![CDATA[Timeout 30000ms exceeded]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[com.microsoft.playwright.TimeoutError: Timeout 30000ms exceeded
+at com.microsoft.playwright.impl.WaitableTimeout.get(WaitableTimeout.java:41)
+at com.microsoft.playwright.impl.WaitableRace.get(WaitableRace.java:46)
+at com.microsoft.playwright.impl.ChannelOwner.runUntil(ChannelOwner.java:132)
+at com.microsoft.playwright.impl.PageImpl.waitForCondition(PageImpl.java:1599)
+at com.microsoft.playwright.Page.waitForCondition(Page.java:8346)
+at com.erp.tests.ui.GlobalPlanImprovementsUiTest.userSelectsOneThenMultipleProductsAndResetsCalculation(GlobalPlanImprovementsUiTest.java:122)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:686)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
+at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
+at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:992)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)
+at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)
+at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+at org.testng.TestRunner.privateRun(TestRunner.java:739)
+at org.testng.TestRunner.run(TestRunner.java:614)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+at org.testng.TestNG.runSuites(TestNG.java:1112)
+at org.testng.TestNG.run(TestNG.java:1079)
+at org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:308)
+at org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:71)
+at org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:113)
+at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+]]>
+            </full-stacktrace>
+          </exception> <!-- com.microsoft.playwright.TimeoutError -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- userSelectsOneThenMultipleProductsAndResetsCalculation -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.GlobalPlanImprovementsUiTest@319642db]" started-at="2026-10-28T14:38:19 EET" name="uiTestTeardown" finished-at="2026-10-28T14:38:19 EET" duration-ms="9" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.GlobalPlanImprovementsUiTest@319642db]" started-at="2026-10-28T14:38:19 EET" name="testTeardown" finished-at="2026-10-28T14:38:19 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="cleanup()[pri:0, instance:com.erp.tests.ui.GlobalPlanImprovementsUiTest@319642db]" started-at="2026-10-28T14:38:19 EET" name="cleanup" finished-at="2026-10-28T14:38:35 EET" duration-ms="16134" status="FAIL">
+          <exception class="org.assertj.core.error.AssertJMultipleFailuresError">
+            <message>
+              <![CDATA[
+Multiple Failures (5 failures)
+-- failure 1 --
+Expecting value to be true but was false
+at GlobalPlanImprovementsFixture.lambda$cleanup$5(GlobalPlanImprovementsFixture.java:132)
+-- failure 2 --
+Expecting value to be true but was false
+at GlobalPlanImprovementsFixture.lambda$cleanup$5(GlobalPlanImprovementsFixture.java:132)
+-- failure 3 --
+Expecting value to be true but was false
+at GlobalPlanImprovementsFixture.lambda$cleanup$5(GlobalPlanImprovementsFixture.java:132)
+-- failure 4 --
+Expecting value to be true but was false
+at GlobalPlanImprovementsFixture.lambda$cleanup$5(GlobalPlanImprovementsFixture.java:132)
+-- failure 5 --
+Expecting value to be true but was false
+at GlobalPlanImprovementsFixture.lambda$cleanup$5(GlobalPlanImprovementsFixture.java:132)]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[org.assertj.core.error.AssertJMultipleFailuresError: 
+Multiple Failures (5 failures)
+-- failure 1 --
+Expecting value to be true but was false
+at GlobalPlanImprovementsFixture.lambda$cleanup$5(GlobalPlanImprovementsFixture.java:132)
+-- failure 2 --
+Expecting value to be true but was false
+at GlobalPlanImprovementsFixture.lambda$cleanup$5(GlobalPlanImprovementsFixture.java:132)
+-- failure 3 --
+Expecting value to be true but was false
+at GlobalPlanImprovementsFixture.lambda$cleanup$5(GlobalPlanImprovementsFixture.java:132)
+-- failure 4 --
+Expecting value to be true but was false
+at GlobalPlanImprovementsFixture.lambda$cleanup$5(GlobalPlanImprovementsFixture.java:132)
+-- failure 5 --
+Expecting value to be true but was false
+at GlobalPlanImprovementsFixture.lambda$cleanup$5(GlobalPlanImprovementsFixture.java:132)
+at com.erp.fixtures.GlobalPlanImprovementsFixture.cleanup(GlobalPlanImprovementsFixture.java:142)
+at com.erp.tests.ui.GlobalPlanImprovementsUiTest.cleanup(GlobalPlanImprovementsUiTest.java:44)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethodConsideringTimeout(MethodInvocationHelper.java:71)
+at org.testng.internal.invokers.ConfigInvoker.invokeConfigurationMethod(ConfigInvoker.java:400)
+at org.testng.internal.invokers.ConfigInvoker.invokeConfigurations(ConfigInvoker.java:333)
+at org.testng.internal.invokers.TestMethodWorker.invokeAfterClassConfigurations(TestMethodWorker.java:238)
+at org.testng.internal.invokers.TestMethodWorker.invokeAfterClassMethods(TestMethodWorker.java:223)
+at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:137)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+at org.testng.TestRunner.privateRun(TestRunner.java:739)
+at org.testng.TestRunner.run(TestRunner.java:614)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+at org.testng.TestNG.runSuites(TestNG.java:1112)
+at org.testng.TestNG.run(TestNG.java:1079)
+at org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:308)
+at org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:71)
+at org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:113)
+at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+]]>
+            </full-stacktrace>
+          </exception> <!-- org.assertj.core.error.AssertJMultipleFailuresError -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanup -->
+        <test-method is-config="true" signature="classTeardown()[pri:0, instance:com.erp.tests.ui.GlobalPlanImprovementsUiTest@319642db]" started-at="2026-10-28T14:38:35 EET" name="classTeardown" finished-at="2026-10-28T14:38:35 EET" duration-ms="16" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- classTeardown -->
+        <test-method is-config="true" signature="globalTeardown()[pri:0, instance:com.erp.tests.ui.GlobalPlanImprovementsUiTest@319642db]" started-at="2026-10-28T14:38:35 EET" name="globalTeardown" finished-at="2026-10-28T14:38:38 EET" duration-ms="2641" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- globalTeardown -->
+      </class> <!-- com.erp.tests.ui.GlobalPlanImprovementsUiTest -->
+    </test> <!-- Global plan improvements UI -->
+  </suite> <!-- Global Plan Improvements -->
+</testng-results>

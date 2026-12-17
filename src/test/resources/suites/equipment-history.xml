@@ -8,6 +8,8 @@
     </listeners>
     <test name="Equipment history UI">
         <classes>
+            <class name="com.erp.tests.functional.equipment.EquipmentAssignmentHistoryApiTest"/>
+            <class name="com.erp.tests.ui.EquipmentAssignmentHistoryUiTest"/>
             <class name="com.erp.tests.ui.EquipmentHistoryOnOperationsUiTest"/>
             <class name="com.erp.tests.ui.EquipmentUnitHistoryUiTest"/>
             <class name="com.erp.tests.ui.EquipmentRestoreHistoryUiTest"/>

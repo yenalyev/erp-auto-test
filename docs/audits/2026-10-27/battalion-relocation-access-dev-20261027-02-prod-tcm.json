@@ -1,0 +1,50 @@
+{
+  "run": {
+    "id": 203,
+    "name": "AUTO Комірник — відкриття Видати/Отримати на батальйоні — dev",
+    "status": "COMPLETED",
+    "environment": "dev",
+    "version": null,
+    "assignee": "autotest",
+    "testPlanId": 16,
+    "testPlanName": "AUTO TP REQ-WMS-006",
+    "startedAt": "2026-10-27T13:26:27.963718",
+    "completedAt": "2026-10-27T13:26:28.18476",
+    "createdAt": "2026-10-27T13:26:27.963805",
+    "items": [
+      {
+        "id": 19403,
+        "testId": "TC-BAT-REL-001",
+        "title": "Комірник LOCATION відкриває журнал батальйону з недоступними дітьми",
+        "status": "SKIPPED",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-BAT-REL-001",
+        "executedAt": "2026-10-27T15:20:02"
+      },
+      {
+        "id": 19404,
+        "testId": "TC-BAT-REL-002",
+        "title": "Комірник SUBTREE LOCATION відкриває журнал батальйону з екіпажем і точкою",
+        "status": "SKIPPED",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-BAT-REL-002",
+        "executedAt": "2026-10-27T15:20:03"
+      },
+      {
+        "id": 19405,
+        "testId": "TC-BAT-REL-003",
+        "title": "Комірник SUBTREE усіх типів відкриває журнал батальйону",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-BAT-REL-003",
+        "executedAt": "2026-10-27T15:18:52"
+      }
+    ]
+  }
+}

@@ -1,0 +1,170 @@
+{
+  "imported": {
+    "runId": 191,
+    "matched": 13,
+    "created": 13,
+    "updated": 0,
+    "skippedManual": 0,
+    "skippedOutOfScope": 0,
+    "unmatched": [],
+    "outOfScope": []
+  },
+  "run": {
+    "id": 191,
+    "name": "AUTO Списання витрат — expense-write-off-05-dev",
+    "status": "COMPLETED",
+    "environment": "dev",
+    "version": null,
+    "assignee": "autotest",
+    "testPlanId": 46,
+    "testPlanName": "AUTO TP REQ-WMS-EXPENSE",
+    "startedAt": "2026-12-07T11:00:11.370874",
+    "completedAt": "2026-12-07T11:00:12.435473",
+    "createdAt": "2026-12-07T11:00:11.371145",
+    "items": [
+      {
+        "id": 17222,
+        "testId": "TC-EXP-API-001",
+        "title": "Збереження, точні залишки, редагування та видалення",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-EXP-API-001",
+        "executedAt": "2026-12-07T12:55:11"
+      },
+      {
+        "id": 17223,
+        "testId": "TC-EXP-API-002",
+        "title": "Обов’язкові поля, кількості та атомарність відмови",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-EXP-API-002",
+        "executedAt": "2026-12-07T12:54:37"
+      },
+      {
+        "id": 17224,
+        "testId": "TC-EXP-API-003",
+        "title": "FIFO та відновлення вихідних партій",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-EXP-API-003",
+        "executedAt": "2026-12-07T12:54:33"
+      },
+      {
+        "id": 17225,
+        "testId": "TC-EXP-API-004",
+        "title": "Поєднані фільтри, підсумки, пагінація та вміст Excel",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-EXP-API-004",
+        "executedAt": "2026-12-07T12:54:11"
+      },
+      {
+        "id": 17226,
+        "testId": "TC-EXP-API-005",
+        "title": "Ізоляція локацій і заборона без права",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-EXP-API-005",
+        "executedAt": "2026-12-07T12:55:18"
+      },
+      {
+        "id": 17227,
+        "testId": "TC-EXP-API-006",
+        "title": "Конкурентні сумісні та конфліктні списання",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-EXP-API-006",
+        "executedAt": "2026-12-07T12:54:19"
+      },
+      {
+        "id": 17228,
+        "testId": "TC-EXP-API-007",
+        "title": "Конкурентне редагування і видалення одного списання",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-EXP-API-007",
+        "executedAt": "2026-12-07T12:54:29"
+      },
+      {
+        "id": 17229,
+        "testId": "TC-EXP-UI-001",
+        "title": "Сайдбар, доступність вкладки, кнопки та колонки",
+        "status": "FAIL",
+        "actualResult": "Error {\n  message='Error: strict mode violation: getByText(\"Ресурси\", new Page.GetByTextOptions().setExact(true)) resolved to 2 elements:\n    1) <span>Ресурси</span> aka getByRole(AriaRole.LINK, new Page.GetByRoleOptions().setName(\"Ресурси\"))\n    2) <th data-slot=\"table-head\" class=\"text-foreground h-10 px-2 text-left align-middle font-medium whitespace-nowrap [&:has([role=checkbox])]:pr-0\">Ресурси</th> aka getByRole(AriaRole.CELL, new Page.GetByRoleOptions().setName(\"Ресурси\"))\n\n  name='Error\n  stack='Error: Error: strict mode violation: getByText(\"Ресурси\", new Page.GetByTextOptions().setExact(true)) resolved to 2 elements:\n    1) <span>Ресурси</span> aka getByRole(AriaRole.LINK, new Page.GetByRoleOptions().setName(\"Ресурси\"))\n    2) <th data-slot=\"table-head\" class=\"text-foreground h-10 px-2 text-left align-middle font-medium whitespace-nowrap [&:has([role=checkbox])]:pr-0\">Ресурси</th> aka getByRole(AriaRole.CELL, new Page.GetByRoleOptions().setName(\"Ресурси\"))\n\n    at CRExecutionContext.evaluateWithArguments (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-1764141352233661103\\package\\lib\\server\\chromium\\crExecutionContext.js:79:33)\n    at async LongStandingScope._race (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-1764141352233661103\\package\\lib\\utils\\manualPromise.js:96:14)\n    at async evaluateExpression (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-1764141352233661103\\package\\lib\\server\\javascript.js:229:12)\n    at async Frame._expectInternal (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-1764141352233661103\\package\\lib\\server\\frames.js:1344:9)\n    at async C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-1764141352233661103\\package\\lib\\server\\frames.js:1271:18\n    at async ProgressController.run (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-1764141352233661103\\package\\lib\\server\\progress.js:79:22)\n    at async Frame._expectImpl (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-1764141352233661103\\package\\lib\\server\\frames.js:1270:31)\n    at async Frame.expect (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-1764141352233661103\\package\\lib\\server\\frames.js:1241:20)\n    at async FrameDispatcher.expect (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-1764141352233661103\\package\\lib\\server\\dispatchers\\frameDispatcher.js:281:20)\n    at async LongStandingScope._race (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-1764141352233661103\\package\\lib\\utils\\manualPromise.js:96:14)\n}\nCall log:\n-   - Locator.expect with timeout 5000ms\n-   - waiting for getByText(\"Ресурси\", new Page.GetByTextOptions().setExact(true))",
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-EXP-UI-001",
+        "executedAt": "2026-12-07T12:57:54"
+      },
+      {
+        "id": 17230,
+        "testId": "TC-EXP-UI-002",
+        "title": "Люди, години, пресети, матеріали та валідація форми",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-EXP-UI-002",
+        "executedAt": "2026-12-07T12:57:41"
+      },
+      {
+        "id": 17231,
+        "testId": "TC-EXP-UI-003",
+        "title": "Створення, перегляд, редагування, видалення й вкладення",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-EXP-UI-003",
+        "executedAt": "2026-12-07T12:56:00"
+      },
+      {
+        "id": 17232,
+        "testId": "TC-EXP-UI-004",
+        "title": "UI-фільтри, підсумки, Excel та пошук опису МШП",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-EXP-UI-004",
+        "executedAt": "2026-12-07T12:57:13"
+      },
+      {
+        "id": 17233,
+        "testId": "TC-EXP-UI-005",
+        "title": "Попартійний вибір у формі й точне списання",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-EXP-UI-005",
+        "executedAt": "2026-12-07T12:57:27"
+      },
+      {
+        "id": 17234,
+        "testId": "TC-EXP-UI-006",
+        "title": "Заборона сайдбара і прямого UI-маршруту без права",
+        "status": "FAIL",
+        "actualResult": "Error {\n  message='Timeout 30000ms exceeded.\n  name='TimeoutError\n  stack='TimeoutError: Timeout 30000ms exceeded.\n    at ProgressController.run (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-1764141352233661103\\package\\lib\\server\\progress.js:75:26)\n    at Frame.click (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-1764141352233661103\\package\\lib\\server\\frames.js:1021:23)\n    at FrameDispatcher.click (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-1764141352233661103\\package\\lib\\server\\dispatchers\\frameDispatcher.js:159:30)\n    at FrameDispatcher._handleCommand (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-1764141352233661103\\package\\lib\\server\\dispatchers\\dispatcher.js:94:40)\n    at DispatcherConnection.dispatch (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-1764141352233661103\\package\\lib\\server\\dispatchers\\dispatcher.js:361:39)\n}\nCall log:\n-   - waiting for locator(\"[data-sidebar='sidebar']\").getByRole(AriaRole.COMBOBOX).first()",
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-EXP-UI-006",
+        "executedAt": "2026-12-07T12:56:28"
+      }
+    ]
+  }
+}

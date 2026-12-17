@@ -1,0 +1,130 @@
+{
+  "environment": "dev",
+  "baseUrl": "https://dev.cukerochka.sbs",
+  "backendUrl": "https://dev.cukerochka.sbs/server",
+  "run": "expense-write-off-07-ui",
+  "counts": {
+    "PASS": 5,
+    "FAIL": 1
+  },
+  "configurationFailures": [],
+  "results": [
+    {
+      "testCaseId": "TC-EXP-UI-003",
+      "status": "PASS",
+      "durationMs": 18826,
+      "errorMessage": null,
+      "executedAt": "2026-12-07T13:01:03"
+    },
+    {
+      "testCaseId": "TC-EXP-UI-006",
+      "status": "PASS",
+      "durationMs": 15034,
+      "errorMessage": null,
+      "executedAt": "2026-12-07T13:01:23"
+    },
+    {
+      "testCaseId": "TC-EXP-UI-004",
+      "status": "PASS",
+      "durationMs": 13555,
+      "errorMessage": null,
+      "executedAt": "2026-12-07T13:01:40"
+    },
+    {
+      "testCaseId": "TC-EXP-UI-005",
+      "status": "PASS",
+      "durationMs": 12186,
+      "errorMessage": null,
+      "executedAt": "2026-12-07T13:01:55"
+    },
+    {
+      "testCaseId": "TC-EXP-UI-002",
+      "status": "PASS",
+      "durationMs": 8769,
+      "errorMessage": null,
+      "executedAt": "2026-12-07T13:02:08"
+    },
+    {
+      "testCaseId": "TC-EXP-UI-001",
+      "status": "FAIL",
+      "durationMs": 14958,
+      "errorMessage": "Locator expected to be visible\nCall log:\n  - Locator.expect with timeout 5000ms\n  - waiting for getByRole(AriaRole.TAB, new Page.GetByRoleOptions().setName(\"Списання МШП\").setExact(true))",
+      "executedAt": "2026-12-07T13:02:18"
+    }
+  ],
+  "missing": [
+    "TC-EXP-API-001",
+    "TC-EXP-API-002",
+    "TC-EXP-API-003",
+    "TC-EXP-API-004",
+    "TC-EXP-API-005",
+    "TC-EXP-API-006",
+    "TC-EXP-API-007"
+  ],
+  "screenshots": [
+    "docs\\audits\\2026-12-07\\expense-write-off-01\\expense-write-off-07-ui\\f73e8800-2b47-457a-9cac-a3f8dfafa4a0-attachment.png",
+    "docs\\audits\\2026-12-07\\expense-write-off-01\\expense-write-off-07-ui\\91316a91-c05d-43d0-95e2-2664b481744e-attachment.png",
+    "docs\\audits\\2026-12-07\\expense-write-off-01\\expense-write-off-07-ui\\9a40942b-6c72-4cb9-ad68-8ff80591d762-attachment.png",
+    "docs\\audits\\2026-12-07\\expense-write-off-01\\expense-write-off-07-ui\\13c2bf52-0566-44b9-9200-346dfb434b37-attachment.png",
+    "docs\\audits\\2026-12-07\\expense-write-off-01\\expense-write-off-07-ui\\32f36d0a-9f0a-490f-8c31-6110f4731b25-attachment.png",
+    "docs\\audits\\2026-12-07\\expense-write-off-01\\expense-write-off-07-ui\\0c555f4f-2d3e-46b2-b73e-484e30e1b024-attachment.png",
+    "docs\\audits\\2026-12-07\\expense-write-off-01\\expense-write-off-07-ui\\9f03c4d3-2986-4408-889e-cad08e20856a-attachment.png",
+    "docs\\audits\\2026-12-07\\expense-write-off-01\\expense-write-off-07-ui\\88600adf-2f08-4b0a-9527-3d1dece5ba58-attachment.png",
+    "docs\\audits\\2026-12-07\\expense-write-off-01\\expense-write-off-07-ui\\d246e4bb-5f8b-4c0c-a2f9-404d41052bac-attachment.png",
+    "docs\\audits\\2026-12-07\\expense-write-off-01\\expense-write-off-07-ui\\7f89c386-cbcc-436a-98c1-d45d83f3070e-attachment.png",
+    "docs\\audits\\2026-12-07\\expense-write-off-01\\expense-write-off-07-ui\\6304c5e6-e2a4-4871-b325-27ee2ce4aef2-attachment.png",
+    "docs\\audits\\2026-12-07\\expense-write-off-01\\expense-write-off-07-ui\\c19c506d-3c2b-43ad-9f22-df19a76ec7eb-attachment.png",
+    "docs\\audits\\2026-12-07\\expense-write-off-01\\expense-write-off-07-ui\\57d4694c-5df3-4906-a5f6-3c463722e32f-attachment.png"
+  ],
+  "tcmImport": {
+    "projectId": 1,
+    "remoteRunId": "expense-write-off-07-ui",
+    "environment": "dev",
+    "suite": "expense-write-off",
+    "runName": "Списання витрат — expense-write-off-07-ui",
+    "results": [
+      {
+        "testCaseId": "TC-EXP-UI-003",
+        "status": "PASS",
+        "durationMs": 18826,
+        "errorMessage": null,
+        "executedAt": "2026-12-07T13:01:03"
+      },
+      {
+        "testCaseId": "TC-EXP-UI-006",
+        "status": "PASS",
+        "durationMs": 15034,
+        "errorMessage": null,
+        "executedAt": "2026-12-07T13:01:23"
+      },
+      {
+        "testCaseId": "TC-EXP-UI-004",
+        "status": "PASS",
+        "durationMs": 13555,
+        "errorMessage": null,
+        "executedAt": "2026-12-07T13:01:40"
+      },
+      {
+        "testCaseId": "TC-EXP-UI-005",
+        "status": "PASS",
+        "durationMs": 12186,
+        "errorMessage": null,
+        "executedAt": "2026-12-07T13:01:55"
+      },
+      {
+        "testCaseId": "TC-EXP-UI-002",
+        "status": "PASS",
+        "durationMs": 8769,
+        "errorMessage": null,
+        "executedAt": "2026-12-07T13:02:08"
+      },
+      {
+        "testCaseId": "TC-EXP-UI-001",
+        "status": "FAIL",
+        "durationMs": 14958,
+        "errorMessage": "Locator expected to be visible\nCall log:\n  - Locator.expect with timeout 5000ms\n  - waiting for getByRole(AriaRole.TAB, new Page.GetByRoleOptions().setName(\"Списання МШП\").setExact(true))",
+        "executedAt": "2026-12-07T13:02:18"
+      }
+    ]
+  }
+}

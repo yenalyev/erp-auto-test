@@ -1,0 +1,93 @@
+{
+  "result": {
+    "runId": 213,
+    "matched": 6,
+    "created": 6,
+    "updated": 0,
+    "skippedManual": 0,
+    "skippedOutOfScope": 0,
+    "unmatched": [],
+    "outOfScope": []
+  },
+  "run": {
+    "id": 213,
+    "name": "AUTO Виконання плану по групуючій локації — grouping-plan-execution-dev-20261207-02",
+    "status": "COMPLETED",
+    "environment": "dev",
+    "version": null,
+    "assignee": "autotest",
+    "testPlanId": 52,
+    "testPlanName": "AUTO TP REQ-PLAN-EXECUTION-GROUP",
+    "startedAt": "2026-12-07T15:25:33.052061",
+    "completedAt": "2026-12-07T15:25:33.303722",
+    "createdAt": "2026-12-07T15:25:33.052206",
+    "items": [
+      {
+        "id": 17363,
+        "testId": "TC-PLAN-GROUP-UI-001",
+        "title": "Електроніка: ізольована групуюча локація",
+        "status": "FAIL",
+        "actualResult": "Locator expected to be visible\nCall log:\n  - Locator.expect with timeout 5000ms\n  - waiting for getByRole(AriaRole.TAB, new Page.GetByRoleOptions().setName(\"Виконання плану\").setExact(true))",
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-PLAN-GROUP-UI-001",
+        "executedAt": "2026-12-07T17:22:15"
+      },
+      {
+        "id": 17364,
+        "testId": "TC-PLAN-GROUP-UI-002",
+        "title": "Неметали: ізольована групуюча локація",
+        "status": "FAIL",
+        "actualResult": "Locator expected to be visible\nCall log:\n  - Locator.expect with timeout 5000ms\n  - waiting for getByRole(AriaRole.TAB, new Page.GetByRoleOptions().setName(\"Виконання плану\").setExact(true))",
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-PLAN-GROUP-UI-002",
+        "executedAt": "2026-12-07T17:22:40"
+      },
+      {
+        "id": 17365,
+        "testId": "TC-PLAN-GROUP-UI-003",
+        "title": "Фактична Електроніка на dev: вибір у сайдбарі",
+        "status": "FAIL",
+        "actualResult": "com.fasterxml.jackson.databind.exc.InvalidFormatException: Cannot deserialize value of type `com.erp.enums.LocationFeature` from String \"SERVICE\": not one of the values accepted for Enum class: [PRODUCE, CREWS, ORDER_HUB, ORDERS, EXPENSE_WRITE_OFF, PRODUCTION_GROUP, RELOCATIONS, RELOCATION_INVOICES, TASKS, EQUIPMENT, LOCATION_REQUESTS]\n at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); line: 1, column: 139] (through reference chain: com.erp.models.response.StorageResponse[\"features\"]->java.util.HashSet[2])",
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-PLAN-GROUP-UI-003",
+        "executedAt": "2026-12-07T17:22:00"
+      },
+      {
+        "id": 17366,
+        "testId": "TC-PLAN-GROUP-UI-004",
+        "title": "Фактичні Неметали на dev: вибір у сайдбарі",
+        "status": "FAIL",
+        "actualResult": "com.fasterxml.jackson.databind.exc.InvalidFormatException: Cannot deserialize value of type `com.erp.enums.LocationFeature` from String \"SERVICE\": not one of the values accepted for Enum class: [PRODUCE, CREWS, ORDER_HUB, ORDERS, EXPENSE_WRITE_OFF, PRODUCTION_GROUP, RELOCATIONS, RELOCATION_INVOICES, TASKS, EQUIPMENT, LOCATION_REQUESTS]\n at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); line: 1, column: 139] (through reference chain: com.erp.models.response.StorageResponse[\"features\"]->java.util.HashSet[2])",
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-PLAN-GROUP-UI-004",
+        "executedAt": "2026-12-07T17:22:09"
+      },
+      {
+        "id": 17367,
+        "testId": "TC-PLAN-GROUP-UI-005",
+        "title": "Перемикання виробничої локації й двох груп",
+        "status": "FAIL",
+        "actualResult": "Locator expected to be visible\nCall log:\n  - Locator.expect with timeout 5000ms\n  - waiting for getByRole(AriaRole.TAB, new Page.GetByRoleOptions().setName(\"Виконання плану\").setExact(true))",
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-PLAN-GROUP-UI-005",
+        "executedAt": "2026-12-07T17:22:55"
+      },
+      {
+        "id": 17368,
+        "testId": "TC-PLAN-GROUP-UI-006",
+        "title": "Контроль без PRODUCE/PRODUCTION_GROUP приховує вкладку",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-PLAN-GROUP-UI-006",
+        "executedAt": "2026-12-07T17:22:30"
+      }
+    ]
+  }
+}

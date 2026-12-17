@@ -1,0 +1,111 @@
+{
+  "note": "Latest actual execution per case, not a fabricated combined Test Run",
+  "environment": "dev",
+  "counts": {
+    "PASS": 10,
+    "FAIL": 1,
+    "SKIPPED": 0
+  },
+  "results": [
+    {
+      "testCaseId": "TC-NSP-OUT-API-001",
+      "status": "PASS",
+      "durationMs": 17994,
+      "executedAt": "2026-10-29T17:47:27",
+      "errorMessage": null,
+      "executionId": "nsp-output-recovered-api-20261029-04",
+      "evidenceDirectory": "nsp-output-recovered-api-20261029-04-evidence"
+    },
+    {
+      "testCaseId": "TC-NSP-OUT-API-002",
+      "status": "PASS",
+      "durationMs": 12121,
+      "executedAt": "2026-10-29T17:37:07",
+      "errorMessage": null,
+      "executionId": "nsp-output-dev-20261029-03",
+      "evidenceDirectory": "nsp-output-dev-20261029-03-evidence"
+    },
+    {
+      "testCaseId": "TC-NSP-OUT-API-003",
+      "status": "PASS",
+      "durationMs": 11625,
+      "executedAt": "2026-10-29T17:46:27",
+      "errorMessage": null,
+      "executionId": "nsp-output-recovered-api-20261029-04",
+      "evidenceDirectory": "nsp-output-recovered-api-20261029-04-evidence"
+    },
+    {
+      "testCaseId": "TC-NSP-OUT-API-004",
+      "status": "PASS",
+      "durationMs": 32167,
+      "executedAt": "2026-10-29T17:45:45",
+      "errorMessage": null,
+      "executionId": "nsp-output-recovered-api-20261029-04",
+      "evidenceDirectory": "nsp-output-recovered-api-20261029-04-evidence"
+    },
+    {
+      "testCaseId": "TC-NSP-OUT-API-005",
+      "status": "PASS",
+      "durationMs": 10503,
+      "executedAt": "2026-10-29T17:36:46",
+      "errorMessage": null,
+      "executionId": "nsp-output-dev-20261029-03",
+      "evidenceDirectory": "nsp-output-dev-20261029-03-evidence"
+    },
+    {
+      "testCaseId": "TC-NSP-OUT-API-006",
+      "status": "FAIL",
+      "durationMs": 25576,
+      "executedAt": "2026-10-29T17:36:09",
+      "errorMessage": "[Something went wrong] \nExpecting actual:\n  500\nto be in:\n  [200, 400, 409]",
+      "executionId": "nsp-output-dev-20261029-03",
+      "evidenceDirectory": "nsp-output-dev-20261029-03-evidence"
+    },
+    {
+      "testCaseId": "TC-NSP-OUT-API-007",
+      "status": "PASS",
+      "durationMs": 27632,
+      "executedAt": "2026-10-29T17:46:48",
+      "errorMessage": null,
+      "executionId": "nsp-output-recovered-api-20261029-04",
+      "evidenceDirectory": "nsp-output-recovered-api-20261029-04-evidence"
+    },
+    {
+      "testCaseId": "TC-NSP-OUT-UI-001",
+      "status": "PASS",
+      "durationMs": 13872,
+      "executedAt": "2026-10-29T17:41:12",
+      "errorMessage": null,
+      "executionId": "nsp-output-dev-20261029-03",
+      "evidenceDirectory": "nsp-output-dev-20261029-03-evidence"
+    },
+    {
+      "testCaseId": "TC-NSP-OUT-UI-002",
+      "status": "PASS",
+      "durationMs": 16597,
+      "executedAt": "2026-10-29T17:48:33",
+      "errorMessage": null,
+      "executionId": "nsp-output-recovered-api-20261029-04",
+      "evidenceDirectory": "nsp-output-recovered-api-20261029-04-evidence"
+    },
+    {
+      "testCaseId": "TC-NSP-OUT-UI-003",
+      "status": "PASS",
+      "durationMs": 17413,
+      "executedAt": "2026-10-29T17:48:05",
+      "errorMessage": null,
+      "executionId": "nsp-output-recovered-api-20261029-04",
+      "evidenceDirectory": "nsp-output-recovered-api-20261029-04-evidence"
+    },
+    {
+      "testCaseId": "TC-NSP-OUT-UI-004",
+      "status": "PASS",
+      "durationMs": 20929,
+      "executedAt": "2026-10-29T17:40:37",
+      "errorMessage": null,
+      "executionId": "nsp-output-dev-20261029-03",
+      "evidenceDirectory": "nsp-output-dev-20261029-03-evidence"
+    }
+  ],
+  "cleanupRecovery": "nsp-output-503-cleanup-recovery.md"
+}

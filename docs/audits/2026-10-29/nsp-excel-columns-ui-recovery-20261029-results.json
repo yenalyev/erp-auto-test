@@ -1,0 +1,72 @@
+{
+  "runId": "nsp-excel-columns-ui-recovery-20261029",
+  "counts": {
+    "FAIL": 5
+  },
+  "configurationFailures": [],
+  "results": [
+    {
+      "testCaseId": "TC-NSP-XLSX-UI-002",
+      "status": "FAIL",
+      "durationMs": 35966,
+      "executedAt": "2026-10-29T10:58:15",
+      "errorMessage": "Timeout 30000ms exceeded"
+    },
+    {
+      "testCaseId": "TC-NSP-XLSX-UI-001",
+      "status": "FAIL",
+      "durationMs": 34483,
+      "executedAt": "2026-10-29T10:58:52",
+      "errorMessage": "Timeout 30000ms exceeded"
+    },
+    {
+      "testCaseId": "TC-NSP-XLSX-UI-003",
+      "status": "FAIL",
+      "durationMs": 34480,
+      "executedAt": "2026-10-29T10:59:27",
+      "errorMessage": "Timeout 30000ms exceeded"
+    },
+    {
+      "testCaseId": "TC-NSP-XLSX-UI-005",
+      "status": "FAIL",
+      "durationMs": 33961,
+      "executedAt": "2026-10-29T11:00:03",
+      "errorMessage": "Timeout 30000ms exceeded"
+    },
+    {
+      "testCaseId": "TC-NSP-XLSX-UI-004",
+      "status": "FAIL",
+      "durationMs": 33705,
+      "executedAt": "2026-10-29T11:00:37",
+      "errorMessage": "Timeout 30000ms exceeded"
+    }
+  ],
+  "evidence": [
+    {
+      "testCaseId": "TC-NSP-XLSX-UI-005",
+      "label": "TC-NSP-XLSX-UI-005 - failure",
+      "file": "nsp-excel-columns-ui-recovery-20261029-evidence\\TC-NSP-XLSX-UI-005-0a33c808-2a59-4dac-9858-4ecf22499fd0-attachment.png"
+    },
+    {
+      "testCaseId": "TC-NSP-XLSX-UI-003",
+      "label": "TC-NSP-XLSX-UI-003 - failure",
+      "file": "nsp-excel-columns-ui-recovery-20261029-evidence\\TC-NSP-XLSX-UI-003-73856978-777a-4f9a-851e-ea594e7487ab-attachment.png"
+    },
+    {
+      "testCaseId": "TC-NSP-XLSX-UI-001",
+      "label": "TC-NSP-XLSX-UI-001 - failure",
+      "file": "nsp-excel-columns-ui-recovery-20261029-evidence\\TC-NSP-XLSX-UI-001-866ed414-73d0-4e29-aa6c-377754ca2cef-attachment.png"
+    },
+    {
+      "testCaseId": "TC-NSP-XLSX-UI-004",
+      "label": "TC-NSP-XLSX-UI-004 - failure",
+      "file": "nsp-excel-columns-ui-recovery-20261029-evidence\\TC-NSP-XLSX-UI-004-1619cff7-da3c-4147-85a6-bdea9f85462c-attachment.png"
+    },
+    {
+      "testCaseId": "TC-NSP-XLSX-UI-002",
+      "label": "TC-NSP-XLSX-UI-002 - failure",
+      "file": "nsp-excel-columns-ui-recovery-20261029-evidence\\TC-NSP-XLSX-UI-002-aa21ab1d-75f5-4bf3-982c-e86ce11264f0-attachment.png"
+    }
+  ],
+  "coverageLimit": "AC-10 legacy-null export not executed: create description=null returns HTTP 500; UI empty-string flow covered"
+}

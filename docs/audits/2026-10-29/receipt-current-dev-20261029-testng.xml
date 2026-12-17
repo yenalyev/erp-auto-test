@@ -1,0 +1,297 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testng-results ignored="0" total="10" passed="8" failed="2" skipped="0">
+  <reporter-output>
+  </reporter-output>
+  <suite started-at="2026-10-29T14:51:43 EET" name="Received Date Verification" finished-at="2026-10-29T14:54:25 EET" duration-ms="162521">
+    <groups>
+    </groups>
+    <test started-at="2026-10-29T14:51:43 EET" name="Received Date API" finished-at="2026-10-29T14:53:22 EET" duration-ms="99091">
+      <class name="com.erp.tests.functional.relocation.RelocationReceivedDateTest">
+        <test-method is-config="true" signature="baseTestClassSetup()[pri:0, instance:com.erp.tests.functional.relocation.RelocationReceivedDateTest@7404ddca]" started-at="2026-10-29T14:51:43 EET" name="baseTestClassSetup" finished-at="2026-10-29T14:51:43 EET" duration-ms="7" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- baseTestClassSetup -->
+        <test-method is-config="true" signature="setupFunctionalContext()[pri:0, instance:com.erp.tests.functional.relocation.RelocationReceivedDateTest@7404ddca]" started-at="2026-10-29T14:51:43 EET" name="setupFunctionalContext" finished-at="2026-10-29T14:51:43 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- setupFunctionalContext -->
+        <test-method is-config="true" signature="prepareRelocations()[pri:0, instance:com.erp.tests.functional.relocation.RelocationReceivedDateTest@7404ddca]" started-at="2026-10-29T14:51:43 EET" name="prepareRelocations" finished-at="2026-10-29T14:51:59 EET" depends-on-methods="com.erp.tests.BaseTest.baseTestClassSetup" duration-ms="16908" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- prepareRelocations -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.relocation.RelocationReceivedDateTest@7404ddca]" started-at="2026-10-29T14:52:00 EET" name="testSetup" finished-at="2026-10-29T14:52:00 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="concurrentDifferentTransfersBothPersist()[pri:0, instance:com.erp.tests.functional.relocation.RelocationReceivedDateTest@7404ddca]" started-at="2026-10-29T14:52:00 EET" name="concurrentDifferentTransfersBothPersist" finished-at="2026-10-29T14:52:03 EET" duration-ms="3563" status="FAIL">
+          <exception class="java.lang.AssertionError">
+            <message>
+              <![CDATA[
+Expecting all elements of:
+  [TimedResult[start=886544022743700, end=886544560313200, status=200, body={"id":27453,"version":1,"type":"RESOURCE","state":"FINISHED","description":"receipt-b2ccd678-send-35c6e7bf-245a-490c-bcb8-45484b8589cc","invoiceNumber":null,"items":[{"resource":{"active":true,"assetCategory":"REGULAR","category":{"id":1,"name":"Ресурс"},"id":6755,"imagePath":null,"name":"receipt-b2ccd678-product_1793278316877_T1","nonSeries":false,"notes":null,"properties":null,"resourceFaitaAlias":null,"unit":{"id":1,"name":"штуки","shortName":"шт","active":true},"updatedAt":null},"amount":1.00000,"batches":[{"id":50814,"amount":1.00000,"batchUuid":"9239ef8a-014e-4be1-bd6b-aa041b51b3be","batchNumber":"receipt-b2ccd678-seed","isProduced":false,"paidAmount":null,"accResourceId":null}]}],"equipmentItems":[],"sender":{"id":6636,"name":"receipt-b2ccd678-sender-loc_1793278314067_T1","kind":"LOCATION","features":["RELOCATIONS","EQUIPMENT"],"parentId":6635},"recipient":{"id":6637,"name":"receipt-b2ccd678-recipient-loc_1793278314570_T1","kind":"LOCATION","features":["RELOCATIONS","EQUIPMENT"],"parentId":6635},"orderId":null,"parcelId":null,"relocationTaskId":null,"relocationTaskOrderId":null,"date":"2026-10-28","receivedAt":"2026-10-29T10:52:03.442742680Z","canGenerateInvoice":true,"hasExternalInvoicePhoto":null,"isPaidByCash":null,"paidAmount":null,"sendingPersonName":null,"sendingPersonRank":null,"receivingPersonName":null,"receivingPersonRank":null,"sendName":null,"receiveName":null,"files":[],"createdAt":"2026-10-29T12:52:00.894258Z","updatedAt":"2026-10-29T12:52:03.459814986Z"}],
+    TimedResult[start=886544022726700, end=886544705118500, status=500, body=Something went wrong]]
+to satisfy given requirements, but these elements did not:
+
+TimedResult[start=886544022726700, end=886544705118500, status=500, body=Something went wrong]
+error: org.opentest4j.AssertionFailedError: [Something went wrong] 
+expected: 200
+ but was: 500
+at com.erp.tests.functional.relocation.RelocationReceivedDateTest.lambda$concurrentDifferentTransfersBothPersist$2(RelocationReceivedDateTest.java:171)
+at com.erp.tests.functional.relocation.RelocationReceivedDateTest.concurrentDifferentTransfersBothPersist(RelocationReceivedDateTest.java:171)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+...(29 remaining lines not displayed - this can be changed with Assertions.setMaxStackTraceElementsDisplayed)]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[java.lang.AssertionError: 
+Expecting all elements of:
+  [TimedResult[start=886544022743700, end=886544560313200, status=200, body={"id":27453,"version":1,"type":"RESOURCE","state":"FINISHED","description":"receipt-b2ccd678-send-35c6e7bf-245a-490c-bcb8-45484b8589cc","invoiceNumber":null,"items":[{"resource":{"active":true,"assetCategory":"REGULAR","category":{"id":1,"name":"Ресурс"},"id":6755,"imagePath":null,"name":"receipt-b2ccd678-product_1793278316877_T1","nonSeries":false,"notes":null,"properties":null,"resourceFaitaAlias":null,"unit":{"id":1,"name":"штуки","shortName":"шт","active":true},"updatedAt":null},"amount":1.00000,"batches":[{"id":50814,"amount":1.00000,"batchUuid":"9239ef8a-014e-4be1-bd6b-aa041b51b3be","batchNumber":"receipt-b2ccd678-seed","isProduced":false,"paidAmount":null,"accResourceId":null}]}],"equipmentItems":[],"sender":{"id":6636,"name":"receipt-b2ccd678-sender-loc_1793278314067_T1","kind":"LOCATION","features":["RELOCATIONS","EQUIPMENT"],"parentId":6635},"recipient":{"id":6637,"name":"receipt-b2ccd678-recipient-loc_1793278314570_T1","kind":"LOCATION","features":["RELOCATIONS","EQUIPMENT"],"parentId":6635},"orderId":null,"parcelId":null,"relocationTaskId":null,"relocationTaskOrderId":null,"date":"2026-10-28","receivedAt":"2026-10-29T10:52:03.442742680Z","canGenerateInvoice":true,"hasExternalInvoicePhoto":null,"isPaidByCash":null,"paidAmount":null,"sendingPersonName":null,"sendingPersonRank":null,"receivingPersonName":null,"receivingPersonRank":null,"sendName":null,"receiveName":null,"files":[],"createdAt":"2026-10-29T12:52:00.894258Z","updatedAt":"2026-10-29T12:52:03.459814986Z"}],
+    TimedResult[start=886544022726700, end=886544705118500, status=500, body=Something went wrong]]
+to satisfy given requirements, but these elements did not:
+
+TimedResult[start=886544022726700, end=886544705118500, status=500, body=Something went wrong]
+error: org.opentest4j.AssertionFailedError: [Something went wrong] 
+expected: 200
+ but was: 500
+at com.erp.tests.functional.relocation.RelocationReceivedDateTest.lambda$concurrentDifferentTransfersBothPersist$2(RelocationReceivedDateTest.java:171)
+at com.erp.tests.functional.relocation.RelocationReceivedDateTest.concurrentDifferentTransfersBothPersist(RelocationReceivedDateTest.java:171)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+...(29 remaining lines not displayed - this can be changed with Assertions.setMaxStackTraceElementsDisplayed)
+at com.erp.tests.functional.relocation.RelocationReceivedDateTest.concurrentDifferentTransfersBothPersist(RelocationReceivedDateTest.java:171)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:686)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
+at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
+at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:992)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)
+at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)
+at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+at org.testng.TestRunner.privateRun(TestRunner.java:739)
+at org.testng.TestRunner.run(TestRunner.java:614)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+at org.testng.TestNG.runSuites(TestNG.java:1112)
+at org.testng.TestNG.run(TestNG.java:1079)
+at org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:308)
+at org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:71)
+at org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:113)
+at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+]]>
+            </full-stacktrace>
+          </exception> <!-- java.lang.AssertionError -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- concurrentDifferentTransfersBothPersist -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.relocation.RelocationReceivedDateTest@7404ddca]" started-at="2026-10-29T14:52:03 EET" name="testTeardown" finished-at="2026-10-29T14:52:03 EET" duration-ms="9" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.relocation.RelocationReceivedDateTest@7404ddca]" started-at="2026-10-29T14:52:03 EET" name="testSetup" finished-at="2026-10-29T14:52:03 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="concurrentSameTransferCreditsOnce()[pri:0, instance:com.erp.tests.functional.relocation.RelocationReceivedDateTest@7404ddca]" started-at="2026-10-29T14:52:03 EET" name="concurrentSameTransferCreditsOnce" finished-at="2026-10-29T14:52:10 EET" duration-ms="6564" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- concurrentSameTransferCreditsOnce -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.relocation.RelocationReceivedDateTest@7404ddca]" started-at="2026-10-29T14:52:10 EET" name="testTeardown" finished-at="2026-10-29T14:52:10 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.relocation.RelocationReceivedDateTest@7404ddca]" started-at="2026-10-29T14:52:10 EET" name="testSetup" finished-at="2026-10-29T14:52:10 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="externalReceiveUsesSelectedDate()[pri:0, instance:com.erp.tests.functional.relocation.RelocationReceivedDateTest@7404ddca]" started-at="2026-10-29T14:52:10 EET" name="externalReceiveUsesSelectedDate" finished-at="2026-10-29T14:52:12 EET" duration-ms="1662" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- externalReceiveUsesSelectedDate -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.relocation.RelocationReceivedDateTest@7404ddca]" started-at="2026-10-29T14:52:12 EET" name="testTeardown" finished-at="2026-10-29T14:52:12 EET" duration-ms="4" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.relocation.RelocationReceivedDateTest@7404ddca]" started-at="2026-10-29T14:52:12 EET" name="testSetup" finished-at="2026-10-29T14:52:12 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="externalSendUsesSelectedDateAsReceivedDate()[pri:0, instance:com.erp.tests.functional.relocation.RelocationReceivedDateTest@7404ddca]" started-at="2026-10-29T14:52:12 EET" name="externalSendUsesSelectedDateAsReceivedDate" finished-at="2026-10-29T14:52:13 EET" duration-ms="1481" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- externalSendUsesSelectedDateAsReceivedDate -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.relocation.RelocationReceivedDateTest@7404ddca]" started-at="2026-10-29T14:52:13 EET" name="testTeardown" finished-at="2026-10-29T14:52:13 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.relocation.RelocationReceivedDateTest@7404ddca]" started-at="2026-10-29T14:52:13 EET" name="testSetup" finished-at="2026-10-29T14:52:13 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="internalAcceptanceUsesCurrentDateWithoutChangingSendDate()[pri:0, instance:com.erp.tests.functional.relocation.RelocationReceivedDateTest@7404ddca]" started-at="2026-10-29T14:52:13 EET" name="internalAcceptanceUsesCurrentDateWithoutChangingSendDate" finished-at="2026-10-29T14:52:18 EET" duration-ms="4792" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- internalAcceptanceUsesCurrentDateWithoutChangingSendDate -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.relocation.RelocationReceivedDateTest@7404ddca]" started-at="2026-10-29T14:52:18 EET" name="testTeardown" finished-at="2026-10-29T14:52:18 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.relocation.RelocationReceivedDateTest@7404ddca]" started-at="2026-10-29T14:52:18 EET" name="testSetup" finished-at="2026-10-29T14:52:18 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="onlyRecipientOwnerCanAccept()[pri:0, instance:com.erp.tests.functional.relocation.RelocationReceivedDateTest@7404ddca]" started-at="2026-10-29T14:52:18 EET" name="onlyRecipientOwnerCanAccept" finished-at="2026-10-29T14:52:51 EET" duration-ms="32697" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- onlyRecipientOwnerCanAccept -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.relocation.RelocationReceivedDateTest@7404ddca]" started-at="2026-10-29T14:52:51 EET" name="testTeardown" finished-at="2026-10-29T14:52:51 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.relocation.RelocationReceivedDateTest@7404ddca]" started-at="2026-10-29T14:52:51 EET" name="testSetup" finished-at="2026-10-29T14:52:51 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="replayDoesNotCreditTwice()[pri:0, instance:com.erp.tests.functional.relocation.RelocationReceivedDateTest@7404ddca]" started-at="2026-10-29T14:52:51 EET" name="replayDoesNotCreditTwice" finished-at="2026-10-29T14:52:56 EET" duration-ms="5008" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- replayDoesNotCreditTwice -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.relocation.RelocationReceivedDateTest@7404ddca]" started-at="2026-10-29T14:52:56 EET" name="testTeardown" finished-at="2026-10-29T14:52:56 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="cleanupReceivedDateStorages()[pri:0, instance:com.erp.tests.functional.relocation.RelocationReceivedDateTest@7404ddca]" started-at="2026-10-29T14:52:56 EET" name="cleanupReceivedDateStorages" finished-at="2026-10-29T14:53:22 EET" duration-ms="25920" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupReceivedDateStorages -->
+        <test-method is-config="true" signature="classTeardown()[pri:0, instance:com.erp.tests.functional.relocation.RelocationReceivedDateTest@7404ddca]" started-at="2026-10-29T14:53:22 EET" name="classTeardown" finished-at="2026-10-29T14:53:22 EET" duration-ms="3" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- classTeardown -->
+      </class> <!-- com.erp.tests.functional.relocation.RelocationReceivedDateTest -->
+    </test> <!-- Received Date API -->
+    <test started-at="2026-10-29T14:53:22 EET" name="Received Date UI" finished-at="2026-10-29T14:54:25 EET" duration-ms="63304">
+      <class name="com.erp.tests.ui.RelocationReceivedDateUiTest">
+        <test-method is-config="true" signature="globalSetup()[pri:0, instance:com.erp.tests.ui.RelocationReceivedDateUiTest@6c6928c]" started-at="2026-10-29T14:51:34 EET" name="globalSetup" finished-at="2026-10-29T14:51:43 EET" duration-ms="8412" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- globalSetup -->
+        <test-method is-config="true" signature="baseTestClassSetup()[pri:0, instance:com.erp.tests.ui.RelocationReceivedDateUiTest@6c6928c]" started-at="2026-10-29T14:53:22 EET" name="baseTestClassSetup" finished-at="2026-10-29T14:53:28 EET" duration-ms="6529" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- baseTestClassSetup -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.RelocationReceivedDateUiTest@6c6928c]" started-at="2026-10-29T14:53:28 EET" name="testSetup" finished-at="2026-10-29T14:53:35 EET" duration-ms="6856" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="externalSendFormUsesChosenDateInReceivedJournal()[pri:0, instance:com.erp.tests.ui.RelocationReceivedDateUiTest@6c6928c]" started-at="2026-10-29T14:53:35 EET" name="externalSendFormUsesChosenDateInReceivedJournal" finished-at="2026-10-29T14:53:41 EET" duration-ms="6149" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- externalSendFormUsesChosenDateInReceivedJournal -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.RelocationReceivedDateUiTest@6c6928c]" started-at="2026-10-29T14:53:41 EET" name="uiTestTeardown" finished-at="2026-10-29T14:53:41 EET" duration-ms="20" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.RelocationReceivedDateUiTest@6c6928c]" started-at="2026-10-29T14:53:41 EET" name="testTeardown" finished-at="2026-10-29T14:53:41 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.RelocationReceivedDateUiTest@6c6928c]" started-at="2026-10-29T14:53:41 EET" name="testSetup" finished-at="2026-10-29T14:53:49 EET" duration-ms="7161" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="receiveFormUsesChosenDateInReceivedJournal()[pri:0, instance:com.erp.tests.ui.RelocationReceivedDateUiTest@6c6928c]" started-at="2026-10-29T14:53:49 EET" name="receiveFormUsesChosenDateInReceivedJournal" finished-at="2026-10-29T14:53:55 EET" duration-ms="6230" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- receiveFormUsesChosenDateInReceivedJournal -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.RelocationReceivedDateUiTest@6c6928c]" started-at="2026-10-29T14:53:55 EET" name="uiTestTeardown" finished-at="2026-10-29T14:53:55 EET" duration-ms="16" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.RelocationReceivedDateUiTest@6c6928c]" started-at="2026-10-29T14:53:55 EET" name="testTeardown" finished-at="2026-10-29T14:53:55 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.RelocationReceivedDateUiTest@6c6928c]" started-at="2026-10-29T14:53:55 EET" name="testSetup" finished-at="2026-10-29T14:54:01 EET" duration-ms="5950" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="recipientAcceptsImmediatelyWithCurrentDate()[pri:0, instance:com.erp.tests.ui.RelocationReceivedDateUiTest@6c6928c]" started-at="2026-10-29T14:54:01 EET" name="recipientAcceptsImmediatelyWithCurrentDate" finished-at="2026-10-29T14:54:05 EET" duration-ms="3899" status="FAIL">
+          <exception class="org.opentest4j.AssertionFailedError">
+            <message>
+              <![CDATA[[Модалка прийому має бути відсутня] 
+Expecting value to be false but was true]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[org.opentest4j.AssertionFailedError: [Модалка прийому має бути відсутня] 
+Expecting value to be false but was true
+at com.erp.tests.ui.RelocationReceivedDateUiTest.recipientAcceptsImmediatelyWithCurrentDate(RelocationReceivedDateUiTest.java:147)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:686)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
+at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
+at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:992)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)
+at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)
+at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+at org.testng.TestRunner.privateRun(TestRunner.java:739)
+at org.testng.TestRunner.run(TestRunner.java:614)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+at org.testng.TestNG.runSuites(TestNG.java:1112)
+at org.testng.TestNG.run(TestNG.java:1079)
+at org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:308)
+at org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:71)
+at org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:113)
+at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+]]>
+            </full-stacktrace>
+          </exception> <!-- org.opentest4j.AssertionFailedError -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- recipientAcceptsImmediatelyWithCurrentDate -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.RelocationReceivedDateUiTest@6c6928c]" started-at="2026-10-29T14:54:05 EET" name="uiTestTeardown" finished-at="2026-10-29T14:54:05 EET" duration-ms="14" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.RelocationReceivedDateUiTest@6c6928c]" started-at="2026-10-29T14:54:05 EET" name="testTeardown" finished-at="2026-10-29T14:54:05 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="cleanupReceivedDateUiStorages()[pri:0, instance:com.erp.tests.ui.RelocationReceivedDateUiTest@6c6928c]" started-at="2026-10-29T14:54:05 EET" name="cleanupReceivedDateUiStorages" finished-at="2026-10-29T14:54:25 EET" duration-ms="19993" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupReceivedDateUiStorages -->
+        <test-method is-config="true" signature="classTeardown()[pri:0, instance:com.erp.tests.ui.RelocationReceivedDateUiTest@6c6928c]" started-at="2026-10-29T14:54:25 EET" name="classTeardown" finished-at="2026-10-29T14:54:25 EET" duration-ms="8" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- classTeardown -->
+        <test-method is-config="true" signature="globalTeardown()[pri:0, instance:com.erp.tests.ui.RelocationReceivedDateUiTest@6c6928c]" started-at="2026-10-29T14:54:25 EET" name="globalTeardown" finished-at="2026-10-29T14:54:25 EET" duration-ms="273" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- globalTeardown -->
+      </class> <!-- com.erp.tests.ui.RelocationReceivedDateUiTest -->
+    </test> <!-- Received Date UI -->
+  </suite> <!-- Received Date Verification -->
+</testng-results>

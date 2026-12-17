@@ -1,0 +1,5 @@
+# SUPPLIER_INVOICE_GET
+
+```
+{"id":137,"supplier":{"id":16753,"name":"invoice-import-control-loc_1797342904281_T3"},"number":"IP9a446fb975e8-race-5257408a-2f43-40e1-ae75-7883f955aad4","documentDate":"2026-12-15","status":"DRAFT","comment":null,"services":[{"id":16754,"name":"IP9a446fb975e8-service-loc_1797342911757_T3"}],"lines":[{"id":161,"position":0,"kind":"EQUIPMENT","resourceId":null,"equipmentModelId":1914,"itemName":"IP9a446fb975e8 shared model","unit":"шт.","accResourceId":null,"amount":1.00000,"unitPrice":null,"nomenclatureCode":null,"documentUnit":null,"grade":null,"sum":null,"manualSum":null,"matched":0,"matches":[],"units":[]}],"files":[],"declared":1.00000,"matched":0,"unit":"шт.","awaitingGoods":false,"closedAt":null,"closedBy":null,"cancelledAt":null,"cancelledBy":null,"createdAt":"2026-12-15T13:55:16.333284Z","createdBy":"vector","version":1,"operations":["EDIT","IDENTIFY","DELETE","ENTER","MATCH","CANCEL"],"closeBlockedBy":"FORBIDDEN","reopened":false,"sourceReceipt":null,"review":{"ready":false,"attention":[],"incompleteKits":[]}}
+```

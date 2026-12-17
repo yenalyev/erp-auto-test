@@ -1,0 +1,3 @@
+# Source and endpoint provenance
+
+Джерела: cached Forgejo backend 3a7351663a3a5d83e8066a1ad18fc08bbe2e0176 та frontend 7dcd16e0fed1d145671253ff2188378ebc8f2cf5, git show без зміни dirty checkout. Останній fetch цього сеансу не отримав credentials; незмінну спробу не повторювали. [URL, HEAD, endpoints та fetch evidence](../equipment-service-requests-superseded-r1/source-and-endpoints.md). Перечитано ServiceCategoryController/Validator/Facade, serviceCategoryApi, BulkEditDialog/ServiceCategoryField і EquipmentListPage. Категорія служби — окрема сутність; API категорій потребує equipment.read/update на serviceId. SUT код не редагується, refs не доводять розгортання.

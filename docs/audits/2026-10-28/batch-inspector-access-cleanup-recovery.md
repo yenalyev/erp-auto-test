@@ -1,0 +1,17 @@
+# Cleanup двох dev прогонів — підтвердження GET
+- Локація 5833: active=false; ресурс прибраний зі складу (GET).
+- Локація 5834: active=false; ресурс прибраний зі складу (GET).
+- Локація 5835: active=false; ресурс прибраний зі складу (GET).
+- Ресурс 6421: active=false (GET).
+- Локація 5945: active=false; ресурс прибраний зі складу (GET).
+- Локація 5946: active=false; ресурс прибраний зі складу (GET).
+- Локація 5947: active=false; ресурс прибраний зі складу (GET).
+- Ресурс 6431: active=false (GET).
+- Власний користувач 0a70ff53-1c56-4fab-8862-efffe3a1f0d6: enabled=false, grants=[] (GET).
+- Власний користувач 27e23797-a3ca-4518-9973-a9ca2305ec29: enabled=false, grants=[] (GET).
+- Власний користувач f4f35800-7542-4703-9b63-7530de21d97f: enabled=false, grants=[] (GET).
+- Власний користувач d2aaa02c-1f76-4cd2-bc23-0ad9916d538b: enabled=false, grants=[] (GET).
+- Власний користувач ad4929d8-4e69-4a8a-9e54-43a1ea281151: enabled=false, grants=[] (GET).
+- Власний користувач fbb26a1f-873c-46a9-a499-6c9187c6001d: enabled=false, grants=[] (GET).
+- BATCH-ACCESS-c830f7b6-50c4-44db-b487-f7a62b5a3c3f: stock=[]; завершена історія руху збережена.
+- BATCH-ACCESS-286bfc55-8f8e-4a45-aa70-63b88d8ac54c: stock=[]; завершена історія руху збережена.

@@ -1,0 +1,5 @@
+# Edited invoice UI response
+
+```
+{"id":233,"supplier":{"id":17370,"name":"invoice-import-control-loc_1797417959422_T3"},"number":"IP197791a47bb0-manual-ui","documentDate":"2026-12-16","status":"DRAFT","comment":null,"services":[{"id":17371,"name":"IP197791a47bb0-service-loc_1797417964231_T3"},{"id":14895,"name":"Служба зв'язку"}],"lines":[{"id":275,"position":0,"kind":"UNKNOWN","resourceId":null,"equipmentModelId":null,"itemName":"IP197791a47bb0 документарна назва","unit":"шт.","accResourceId":"IP197791a47bb0 документарна назва","amount":4,"unitPrice":7,"nomenclatureCode":"00070196896","documentUnit":"ящ.","grade":"ІІ / А","sum":99.99,"manualSum":99.99,"matched":0,"matches":[],"units":[]}],"files":[],"declared":4,"matched":0,"unit":"шт.","awaitingGoods":false,"closedAt":null,"closedBy":null,"cancelledAt":null,"cancelledBy":null,"createdAt":"2026-12-16T10:46:08.537147Z","createdBy":"vector","version":2,"operations":["EDIT","IDENTIFY","DELETE","ENTER","MATCH","CANCEL"],"closeBlockedBy":"FORBIDDEN","reopened":false,"sourceReceipt":null,"review":{"ready":false,"attention":[],"incompleteKits":[]}}
+```

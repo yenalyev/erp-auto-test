@@ -1,0 +1,16 @@
+HTTP/1.1 200 OK
+Cache-Control=no-cache, no-store, max-age=0, must-revalidate
+Content-Length=355
+Content-Type=application/json
+Date=Thu, 26 Nov 2026 15:02:57 GMT
+Expires=0
+Pragma=no-cache
+Strict-Transport-Security=max-age=31536000 ; includeSubDomains
+Vary=Origin
+Vary=Access-Control-Request-Method
+Vary=Access-Control-Request-Headers
+X-Content-Type-Options=nosniff
+X-Frame-Options=DENY
+X-Xss-Protection=0
+
+[{"id":217,"orderLineId":969,"resourceId":14098,"resourceName":"order-merge-e4c0800d-5d21-43b6-98a1-110c7a6ac0b1-r1-_1795705137386_T1","sourceStorageId":12426,"sourceStorageName":"order-merge-e4c0800d-5d21-43b6-98a1-110c7a6ac0b1-gathering-H--loc_1795705321712_T1","amount":1.00000,"state":"FULFILLED","prepared":false,"preparedAt":null,"preparedBy":null}]

@@ -1,0 +1,98 @@
+[
+  {
+    "testCaseId": "TC-PROD-LOC-UI-004",
+    "status": "FAIL",
+    "allureStatus": "broken",
+    "parameters": [
+      {
+        "name": "URL",
+        "value": "https://dev.cukerochka.sbs/production"
+      }
+    ],
+    "durationMs": 35623,
+    "executedAt": "2026-10-28T14:34:55",
+    "errorMessage": "TEST HARNESS issue, not a product defect: exact accessible header locator did not match sortable header; corrected before attempt 03. Actual: Timeout 30000ms exceeded"
+  },
+  {
+    "testCaseId": "TC-PROD-LOC-UI-002",
+    "status": "FAIL",
+    "allureStatus": "broken",
+    "parameters": [
+      {
+        "name": "URL",
+        "value": "https://dev.cukerochka.sbs/production"
+      }
+    ],
+    "durationMs": 36471,
+    "executedAt": "2026-10-28T14:34:18",
+    "errorMessage": "TEST HARNESS issue, not a product defect: exact accessible header locator did not match sortable header; corrected before attempt 03. Actual: Timeout 30000ms exceeded"
+  },
+  {
+    "testCaseId": "TC-PROD-LOC-UI-001",
+    "status": "FAIL",
+    "allureStatus": "broken",
+    "parameters": [
+      {
+        "name": "URL",
+        "value": "https://dev.cukerochka.sbs/production"
+      }
+    ],
+    "durationMs": 37521,
+    "executedAt": "2026-10-28T14:33:40",
+    "errorMessage": "TEST HARNESS issue, not a product defect: exact accessible header locator did not match sortable header; corrected before attempt 03. Actual: Timeout 30000ms exceeded"
+  },
+  {
+    "testCaseId": "TC-PROD-LOC-UI-003",
+    "status": "FAIL",
+    "allureStatus": "broken",
+    "parameters": [
+      {
+        "name": "scopeName",
+        "value": "parent"
+      },
+      {
+        "name": "URL",
+        "value": "https://dev.cukerochka.sbs/production"
+      }
+    ],
+    "durationMs": 36788,
+    "executedAt": "2026-10-28T14:36:07",
+    "errorMessage": "TEST HARNESS issue, not a product defect: exact accessible header locator did not match sortable header; corrected before attempt 03. Actual: Timeout 30000ms exceeded"
+  },
+  {
+    "testCaseId": "TC-PROD-LOC-UI-003",
+    "status": "FAIL",
+    "allureStatus": "broken",
+    "parameters": [
+      {
+        "name": "scopeName",
+        "value": "all"
+      },
+      {
+        "name": "URL",
+        "value": "https://dev.cukerochka.sbs/production"
+      }
+    ],
+    "durationMs": 36217,
+    "executedAt": "2026-10-28T14:35:31",
+    "errorMessage": "TEST HARNESS issue, not a product defect: exact accessible header locator did not match sortable header; corrected before attempt 03. Actual: Timeout 30000ms exceeded"
+  },
+  {
+    "testCaseId": "TC-PROD-LOC-UI-003",
+    "status": "FAIL",
+    "allureStatus": "broken",
+    "parameters": [
+      {
+        "name": "scopeName",
+        "value": "child"
+      },
+      {
+        "name": "URL",
+        "value": "https://dev.cukerochka.sbs/production"
+      }
+    ],
+    "durationMs": 35866,
+    "executedAt": "2026-10-28T14:36:45",
+    "errorMessage": "TEST HARNESS issue, not a product defect: exact accessible header locator did not match sortable header; corrected before attempt 03. Actual: Timeout 30000ms exceeded"
+  }
+]

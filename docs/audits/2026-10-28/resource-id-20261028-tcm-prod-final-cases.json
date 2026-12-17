@@ -1,0 +1,35 @@
+{
+  "endpoint": "http://tcm.lab",
+  "runId": 237,
+  "readbackVerified": true,
+  "cases": [
+    {
+      "testId": "TC-RES-XLS-ID-API-001",
+      "id": 2250,
+      "status": "FAIL",
+      "featureId": "REQ-RES-EXPORT-ID",
+      "acId": "AC-01"
+    },
+    {
+      "testId": "TC-RES-XLS-ID-API-002",
+      "id": 2251,
+      "status": "FAIL",
+      "featureId": "REQ-RES-EXPORT-ID",
+      "acId": "AC-01"
+    },
+    {
+      "testId": "TC-RES-XLS-ID-API-003",
+      "id": 2252,
+      "status": "PASS",
+      "featureId": "REQ-RES-EXPORT-ID",
+      "acId": "AC-01"
+    },
+    {
+      "testId": "TC-RES-XLS-ID-UI-001",
+      "id": 2253,
+      "status": "FAIL",
+      "featureId": "REQ-RES-EXPORT-ID",
+      "acId": "AC-01"
+    }
+  ]
+}

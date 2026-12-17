@@ -1,0 +1,53 @@
+{
+  "featureId": "REQ-REL-TOTALS",
+  "baseUrl": "http://localhost:18100",
+  "documentationSha256": "fe63c3548c6cc3cb2ca2dc7e388e116d342fe54eeb1dd8fd63bf14ee47f739ca",
+  "acceptanceCriteria": [
+    "AC-01",
+    "AC-02",
+    "AC-03",
+    "AC-04"
+  ],
+  "testCases": {
+    "TC-LOG-UI-012": {
+      "featureId": "REQ-REL-TOTALS",
+      "acId": "AC-02",
+      "apiAutomationIds": [],
+      "uiAutomationIds": [
+        "TC-LOG-UI-012"
+      ]
+    },
+    "TC-LOG-UI-013": {
+      "featureId": "REQ-REL-TOTALS",
+      "acId": "AC-02",
+      "apiAutomationIds": [],
+      "uiAutomationIds": [
+        "TC-LOG-UI-013"
+      ]
+    },
+    "TC-REL-TOTAL-API-001": {
+      "featureId": "REQ-REL-TOTALS",
+      "acId": "AC-01",
+      "apiAutomationIds": [
+        "TC-REL-TOTAL-API-001"
+      ],
+      "uiAutomationIds": []
+    },
+    "TC-REL-TOTAL-API-002": {
+      "featureId": "REQ-REL-TOTALS",
+      "acId": "AC-03",
+      "apiAutomationIds": [
+        "TC-REL-TOTAL-API-002"
+      ],
+      "uiAutomationIds": []
+    },
+    "TC-REL-TOTAL-API-003": {
+      "featureId": "REQ-REL-TOTALS",
+      "acId": "AC-04",
+      "apiAutomationIds": [
+        "TC-REL-TOTAL-API-003"
+      ],
+      "uiAutomationIds": []
+    }
+  }
+}

@@ -27,4 +27,10 @@
             <class name="com.erp.tests.functional.storage.FaitaExpenseMappingApiTest"/>
         </classes>
     </test>
+    <test name="FAITA dictionary usage">
+        <classes>
+            <class name="com.erp.tests.functional.storage.FaitaMappingUsageApiTest"/>
+            <class name="com.erp.tests.ui.FaitaMappingUsageUiTest"/>
+        </classes>
+    </test>
 </suite>

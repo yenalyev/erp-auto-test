@@ -1,0 +1,16 @@
+HTTP/1.1 200 OK
+Cache-Control=no-cache, no-store, max-age=0, must-revalidate
+Content-Length=443
+Content-Type=application/json
+Date=Fri, 30 Oct 2026 11:36:14 GMT
+Expires=0
+Pragma=no-cache
+Strict-Transport-Security=max-age=31536000 ; includeSubDomains
+Vary=Origin
+Vary=Access-Control-Request-Method
+Vary=Access-Control-Request-Headers
+X-Content-Type-Options=nosniff
+X-Frame-Options=DENY
+X-Xss-Protection=0
+
+{"id":3583,"storage":{"id":6952,"name":"nsp-output-1f51d387-73d7-4143-b979-eaba0957003f-control--loc_1793360154505_T1"},"state":"OPEN","requestedAt":"2026-10-30T11:36:14.519877Z","requestedBy":"vector","requestedComment":"automation inventory request","openedAt":"2026-10-30T11:36:14.825305742Z","closedAt":null,"resolutionComment":"automation inventory approval","resolutionBy":"vector","completedBy":null,"completedComment":null,"diff":null}

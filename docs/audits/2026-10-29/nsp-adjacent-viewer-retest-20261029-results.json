@@ -1,0 +1,177 @@
+{
+  "runId": "nsp-adjacent-viewer-retest-20261029",
+  "counts": {
+    "PASS": 2,
+    "FAIL": 0,
+    "SKIPPED": 0
+  },
+  "configurationFailures": [],
+  "results": [
+    {
+      "testCaseId": "TC-NSP-ADJ-API-015",
+      "status": "PASS",
+      "durationMs": 28974,
+      "executedAt": "2026-10-29T11:08:21",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-NSP-ADJ-API-018",
+      "status": "PASS",
+      "durationMs": 9348,
+      "executedAt": "2026-10-29T11:09:16",
+      "errorMessage": null
+    }
+  ],
+  "evidence": [
+    {
+      "test": "[TC-NSP-ADJ-API-015] nestedNonSeriesProductionUsesActualBatchAndTracesRawRecipe",
+      "name": "HTTP Request",
+      "file": "nsp-adjacent-viewer-retest-20261029-evidence\\d36aa32a-4278-4bf1-a73a-742a779b8118-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-015] nestedNonSeriesProductionUsesActualBatchAndTracesRawRecipe",
+      "name": "HTTP Response",
+      "file": "nsp-adjacent-viewer-retest-20261029-evidence\\c33d05ef-cefa-4c88-b946-8fbb52b3703f-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-015] nestedNonSeriesProductionUsesActualBatchAndTracesRawRecipe",
+      "name": "HTTP Request",
+      "file": "nsp-adjacent-viewer-retest-20261029-evidence\\daa0590c-2ce7-4a76-b167-4446478f2113-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-015] nestedNonSeriesProductionUsesActualBatchAndTracesRawRecipe",
+      "name": "HTTP Response",
+      "file": "nsp-adjacent-viewer-retest-20261029-evidence\\a4754960-167a-4a24-932a-d80ef56e6561-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-015] nestedNonSeriesProductionUsesActualBatchAndTracesRawRecipe",
+      "name": "HTTP Request",
+      "file": "nsp-adjacent-viewer-retest-20261029-evidence\\74057447-7d48-4067-8140-1814a6e9e7bf-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-015] nestedNonSeriesProductionUsesActualBatchAndTracesRawRecipe",
+      "name": "HTTP Response",
+      "file": "nsp-adjacent-viewer-retest-20261029-evidence\\88d87f7e-b154-454f-9d6f-9d6edfa02748-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-015] nestedNonSeriesProductionUsesActualBatchAndTracesRawRecipe",
+      "name": "HTTP Request",
+      "file": "nsp-adjacent-viewer-retest-20261029-evidence\\69704cdb-562f-4d77-aabb-37530e63f29b-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-015] nestedNonSeriesProductionUsesActualBatchAndTracesRawRecipe",
+      "name": "HTTP Response",
+      "file": "nsp-adjacent-viewer-retest-20261029-evidence\\48e862cc-ddeb-4d19-b9b1-938945324b88-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-015] nestedNonSeriesProductionUsesActualBatchAndTracesRawRecipe",
+      "name": "HTTP Request",
+      "file": "nsp-adjacent-viewer-retest-20261029-evidence\\179a52b0-b363-43d3-8a2c-33e1c6708a94-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-015] nestedNonSeriesProductionUsesActualBatchAndTracesRawRecipe",
+      "name": "HTTP Response",
+      "file": "nsp-adjacent-viewer-retest-20261029-evidence\\e3cde941-59c0-48af-9280-a33a56fbdd20-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-015] nestedNonSeriesProductionUsesActualBatchAndTracesRawRecipe",
+      "name": "HTTP Request",
+      "file": "nsp-adjacent-viewer-retest-20261029-evidence\\c5147280-18b9-471d-a7e6-a6b1e8b56df2-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-015] nestedNonSeriesProductionUsesActualBatchAndTracesRawRecipe",
+      "name": "HTTP Response",
+      "file": "nsp-adjacent-viewer-retest-20261029-evidence\\bac4c240-78e0-41fd-8835-c0c898e375a4-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-018] resourceViewerScalesExactRecipesWithoutMixingSiblingBatches",
+      "name": "HTTP Request",
+      "file": "nsp-adjacent-viewer-retest-20261029-evidence\\5295ecbe-0a0e-4791-86cb-c7a309f4e4ef-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-018] resourceViewerScalesExactRecipesWithoutMixingSiblingBatches",
+      "name": "HTTP Response",
+      "file": "nsp-adjacent-viewer-retest-20261029-evidence\\d359fb64-c8ed-4806-85f9-d2e750187459-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-018] resourceViewerScalesExactRecipesWithoutMixingSiblingBatches",
+      "name": "HTTP Request",
+      "file": "nsp-adjacent-viewer-retest-20261029-evidence\\3ec57419-926a-488f-b9e4-9933996b7dc5-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-018] resourceViewerScalesExactRecipesWithoutMixingSiblingBatches",
+      "name": "HTTP Response",
+      "file": "nsp-adjacent-viewer-retest-20261029-evidence\\d2c5d25d-b2fd-487f-90a4-04037e712d09-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-018] resourceViewerScalesExactRecipesWithoutMixingSiblingBatches",
+      "name": "HTTP Request",
+      "file": "nsp-adjacent-viewer-retest-20261029-evidence\\8a4743d3-ad88-47f1-8ee8-67c81bbfd8aa-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-018] resourceViewerScalesExactRecipesWithoutMixingSiblingBatches",
+      "name": "HTTP Response",
+      "file": "nsp-adjacent-viewer-retest-20261029-evidence\\0f068e26-579a-4e64-abd0-43232c9c21a1-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-018] resourceViewerScalesExactRecipesWithoutMixingSiblingBatches",
+      "name": "HTTP Request",
+      "file": "nsp-adjacent-viewer-retest-20261029-evidence\\430cac2f-22cd-4f24-a6ef-78098eab5438-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-018] resourceViewerScalesExactRecipesWithoutMixingSiblingBatches",
+      "name": "HTTP Response",
+      "file": "nsp-adjacent-viewer-retest-20261029-evidence\\8780d348-5a12-420d-93e2-512ccdc22898-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-018] resourceViewerScalesExactRecipesWithoutMixingSiblingBatches",
+      "name": "HTTP Request",
+      "file": "nsp-adjacent-viewer-retest-20261029-evidence\\9c6942e4-7ce8-4f33-b4c1-6bdcd9091f3e-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-018] resourceViewerScalesExactRecipesWithoutMixingSiblingBatches",
+      "name": "HTTP Response",
+      "file": "nsp-adjacent-viewer-retest-20261029-evidence\\4e894a0e-dac2-4a41-8f7f-84d150756821-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-018] resourceViewerScalesExactRecipesWithoutMixingSiblingBatches",
+      "name": "HTTP Request",
+      "file": "nsp-adjacent-viewer-retest-20261029-evidence\\c56d2b78-d484-4678-87b2-2b7dc85dec08-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-018] resourceViewerScalesExactRecipesWithoutMixingSiblingBatches",
+      "name": "HTTP Response",
+      "file": "nsp-adjacent-viewer-retest-20261029-evidence\\8600a787-b01f-49e2-a9cd-04a17568e949-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-018] resourceViewerScalesExactRecipesWithoutMixingSiblingBatches",
+      "name": "HTTP Request",
+      "file": "nsp-adjacent-viewer-retest-20261029-evidence\\13255a4f-8bb1-4114-a0ea-2abcaf2c12dc-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-018] resourceViewerScalesExactRecipesWithoutMixingSiblingBatches",
+      "name": "HTTP Response",
+      "file": "nsp-adjacent-viewer-retest-20261029-evidence\\629f2a3a-86f4-40ca-aaa6-19391cdffd5e-attachment.txt"
+    },
+    {
+      "test": "configuration cleanup",
+      "name": "NSP adjacent dependency cleanup",
+      "file": "nsp-adjacent-viewer-retest-20261029-evidence\\84792423-e047-47cc-a3d9-fd5b392dd9d6-attachment.txt"
+    },
+    {
+      "test": "configuration cleanup",
+      "name": "NSP transfer cleanup",
+      "file": "nsp-adjacent-viewer-retest-20261029-evidence\\58836498-62c7-44c0-b710-d49e657ab33b-attachment.txt"
+    },
+    {
+      "test": "configuration cleanup",
+      "name": "NSP adjacent dependency cleanup",
+      "file": "nsp-adjacent-viewer-retest-20261029-evidence\\2da17ecc-f4f6-459d-82ad-0ff1e3735e7a-attachment.txt"
+    },
+    {
+      "test": "configuration cleanup",
+      "name": "NSP transfer cleanup",
+      "file": "nsp-adjacent-viewer-retest-20261029-evidence\\f2b92191-1bd9-4287-a40d-873d30801f42-attachment.txt"
+    }
+  ]
+}

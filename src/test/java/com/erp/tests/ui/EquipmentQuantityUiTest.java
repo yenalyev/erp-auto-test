@@ -87,7 +87,7 @@ public class EquipmentQuantityUiTest extends BaseUITest {
     @TestCaseId("TC-EQU-QTY-UI-003")
     public void enablesCountWithoutSerialAndEnforcesMinimum() {
         var form = openForm().ensureSupplier(fixture.supplierName)
-                .fillItem(0, fixture.marker + "-boundary", fixture.marker);
+                .fillItem(0, fixture.marker + "-boundary", fixture.marker).selectProvider(0, "МОУ");
         var quantity = form.quantity(0);
         assertThat(quantity).isEnabled();
         assertThat(quantity).hasAttribute("min", "1");
@@ -101,7 +101,7 @@ public class EquipmentQuantityUiTest extends BaseUITest {
                 form.attachScreenshot("TC-EQU-QTY-UI-003 — кількість " + value);
                 assertThatThrownBy(() -> page.waitForRequest(
                         request -> "POST".equals(request.method())
-                                && request.url().endsWith(ApiEndpointDefinition.EQUIPMENT_POST_CREATE.getPath()),
+                                && request.url().endsWith(ApiEndpointDefinition.EQUIPMENT_POST_RECEIPTS.getPath()),
                         new Page.WaitForRequestOptions().setTimeout(1000),
                         () -> quantity.press("Enter"))).isInstanceOf(TimeoutError.class);
                 assertThat(quantity).hasValue(value);
@@ -126,7 +126,8 @@ public class EquipmentQuantityUiTest extends BaseUITest {
         String serial = "SN-" + fixture.marker;
         var before = fixture.stock(fixture.targetId);
         var control = fixture.stock(fixture.controlId);
-        var form = openForm().ensureSupplier(fixture.supplierName).fillItem(0, batchName, fixture.marker);
+        var form = openForm().ensureSupplier(fixture.supplierName).fillItem(0, batchName, fixture.marker)
+                .selectProvider(0, "МОУ");
         form.inventoryNumber(0).fill("CLEARED-" + fixture.marker);
         form.quantity(0).fill("3");
         assertThat(form.inventoryNumber(0)).isDisabled();
@@ -137,6 +138,7 @@ public class EquipmentQuantityUiTest extends BaseUITest {
         form.attachScreenshot("TC-EQU-QTY-UI-004 — заблокований інвентарний номер і тултіп");
 
         form.addAnotherItem().fillItemDetails(1, singleName, fixture.marker);
+        form.selectProvider(1, "МОУ");
         form.serialNumber(1).fill(serial);
         form.inventoryNumber(1).fill(manual);
         assertThat(form.quantity(1)).isDisabled();
@@ -144,7 +146,7 @@ public class EquipmentQuantityUiTest extends BaseUITest {
         form.attachScreenshot("TC-EQU-QTY-UI-004 — три копії та одна серійна одиниця");
 
         Allure.step("Зберегти обидві позиції з форми", () -> {
-            String createPath = ApiEndpointDefinition.EQUIPMENT_POST_CREATE.getPath();
+            String createPath = ApiEndpointDefinition.EQUIPMENT_POST_RECEIPTS.getPath();
             var created = page.waitForResponse(
                     r -> r.url().endsWith(createPath) && "POST".equals(r.request().method()),
                     () -> form.saveButton(2).click());

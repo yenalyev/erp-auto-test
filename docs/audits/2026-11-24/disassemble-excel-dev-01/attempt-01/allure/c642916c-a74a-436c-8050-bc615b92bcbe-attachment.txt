@@ -1,0 +1,16 @@
+HTTP/1.1 200 OK
+Cache-Control=no-cache, no-store, max-age=0, must-revalidate
+Content-Length=1512
+Content-Type=application/json
+Date=Tue, 24 Nov 2026 09:00:53 GMT
+Expires=0
+Pragma=no-cache
+Strict-Transport-Security=max-age=31536000 ; includeSubDomains
+Vary=Origin
+Vary=Access-Control-Request-Method
+Vary=Access-Control-Request-Headers
+X-Content-Type-Options=nosniff
+X-Frame-Options=DENY
+X-Xss-Protection=0
+
+{"content":[{"id":17888,"resource":{"active":true,"assetCategory":"REGULAR","category":{"id":1,"name":"Ресурс"},"id":7387,"imagePath":null,"name":"dis-xlsx-64e67e42-output-_1795510829637_T3","nonSeries":false,"notes":null,"outputOfTechMaps":[{"id":3141,"groupId":"7c1b9f5f-a75e-4381-93cc-5bd3239d1408","name":"Disassemble-TM-1795510835951"},{"id":3140,"groupId":"1cd7373a-3921-41d6-80ba-c9419f56a576","name":"Disassemble-TM-1795510831967"},{"id":3142,"groupId":"22d72341-957d-4eba-86ba-53ea071e91b0","name":"Disassemble-TM-1795510838027"}],"properties":[],"resourceFaitaAlias":null,"unit":{"id":1,"name":"штуки","shortName":"шт","active":true},"updatedAt":"2026-11-24T09:00:29.862257Z"},"amount":0.00000,"bookedAmount":0,"weight":0,"alertLimit":null,"version":2},{"id":17887,"resource":{"active":true,"assetCategory":"REGULAR","category":{"id":1,"name":"Ресурс"},"id":7386,"imagePath":null,"ingredientOfTechMaps":[{"id":3141,"groupId":"7c1b9f5f-a75e-4381-93cc-5bd3239d1408","name":"Disassemble-TM-1795510835951"},{"id":3140,"groupId":"1cd7373a-3921-41d6-80ba-c9419f56a576","name":"Disassemble-TM-1795510831967"}],"name":"dis-xlsx-64e67e42-input-_1795510829236_T3","nonSeries":false,"notes":null,"properties":[],"resourceFaitaAlias":null,"unit":{"id":1,"name":"штуки","shortName":"шт","active":true},"updatedAt":"2026-11-24T09:00:29.429067Z"},"amount":100.00000,"bookedAmount":0,"weight":0,"alertLimit":null,"version":3}],"page":{"size":1000,"number":0,"totalElements":2,"totalPages":1}}

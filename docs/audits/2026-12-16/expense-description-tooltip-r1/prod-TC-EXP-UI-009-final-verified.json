@@ -1,0 +1,51 @@
+{
+  "id": 2879,
+  "testId": "TC-EXP-UI-009",
+  "title": "Актуальний tooltip після UI-редагування опису",
+  "description": "ExpenseWriteOffUiTest#editedDescriptionTooltip; suite expense-write-off; docs/REQ-WMS-EXPENSE.md AC-11.",
+  "priority": "MEDIUM",
+  "severity": "MINOR",
+  "status": "ACTIVE",
+  "testType": "UI",
+  "preconditions": "ERP dev; ADMIN; динамічні власні локації A/B/постачальник, ресурси й операції; cleanup із повторним GET.",
+  "testData": null,
+  "expectedResult": "У журналі «Списання витрат» наведення на опис показує tooltip із повним описом поточного запису, зокрема коли текст у комірці скорочений. Український текст, переноси рядків і спеціальні символи не втрачаються. Короткий опис також доступний при наведенні. Після відведення курсора tooltip закривається; наведення на інший запис показує його власний опис. Після збереженого редагування tooltip містить актуальний опис. Саме наведення не змінює записів чи залишків. Вимога користувача 16.12.2026.",
+  "tags": "expense-write-off,description,tooltip,dev",
+  "author": "ai-mcp",
+  "jiraIssueKey": null,
+  "dependencies": null,
+  "automation": true,
+  "apiAutomationIds": [],
+  "uiAutomationIds": [
+    "TC-EXP-UI-009"
+  ],
+  "parameterized": false,
+  "executionStatus": "NOT_RUN",
+  "executionStatusSource": "AUTO",
+  "executionStatusAt": null,
+  "executionStatusComment": null,
+  "acceptanceCriterionId": 1251,
+  "acId": "AC-11",
+  "featureDbId": 229,
+  "featureId": "REQ-WMS-EXPENSE",
+  "featureTitle": "Списання витрат",
+  "steps": [
+    {
+      "stepOrder": 1,
+      "actionText": "Створити власне списання; відкрити журнал і звірити початковий опис.",
+      "expectedText": "Власні дані підготовлено; крок виконано."
+    },
+    {
+      "stepOrder": 2,
+      "actionText": "Через UI відредагувати тільки опис на багаторядковий текст зі спеціальними символами; зберегти та повторити GET.",
+      "expectedText": "Власні дані підготовлено; крок виконано."
+    },
+    {
+      "stepOrder": 3,
+      "actionText": "Повторно відкрити журнал і навести на опис: tooltip містить актуальний збережений текст; кількість матеріалів і контрольний склад незмінні.",
+      "expectedText": "У журналі «Списання витрат» наведення на опис показує tooltip із повним описом поточного запису, зокрема коли текст у комірці скорочений. Український текст, переноси рядків і спеціальні символи не втрачаються. Короткий опис також доступний при наведенні. Після відведення курсора tooltip закривається; наведення на інший запис показує його власний опис. Після збереженого редагування tooltip містить актуальний опис. Саме наведення не змінює записів чи залишків. Вимога користувача 16.12.2026."
+    }
+  ],
+  "createdAt": "2026-12-16T07:55:19.328177",
+  "updatedAt": "2026-12-16T08:05:36.021564"
+}

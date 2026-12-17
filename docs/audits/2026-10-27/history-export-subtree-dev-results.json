@@ -1,0 +1,85 @@
+{
+  "featureId": "REQ-OPER-HIST-TABS",
+  "runDirectory": "target\\history-export-subtree-dev-20261027",
+  "counts": {
+    "PASS": 1,
+    "FAIL": 1,
+    "SKIPPED": 0
+  },
+  "results": [
+    {
+      "testCaseId": "TC-HIST-TABS-UI-021",
+      "status": "PASS",
+      "durationMs": 34946,
+      "executedAt": "2026-10-27T13:24:22",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-HIST-TABS-UI-022",
+      "status": "FAIL",
+      "durationMs": 18792,
+      "executedAt": "2026-10-27T13:24:58",
+      "errorMessage": "SUBTREE parent Excel differs from the validated JSON/UI snapshot and explicit-descendants export. See saved parent API/UI XLSX and control workbook for missing descendant operations.\nMultiple Failures (4 failures)\n-- failure 1 --\n[SUBTREE parent API XLSX must match all four history rows] \nexpected: \n  {\"hist-tabs-access-a-resource-_1793100249525_T1\"=[\"hist-tabs-access-a--loc_1793100249078_T1\",\n      \"Отримано\",\n      \"3\",\n      \"erp-auto-test external receive\"], \"hist-tabs-access-b-resource-_1793100256571_T1\"=[\"hist-tabs-access-b--loc_1793100256064_T1\",\n      \"Отримано\",\n      \"3\",\n      \"erp-auto-test external receive\"], \"hist-tabs-access-grandchild-resource-_1793100298356_T1\"=[\"hist-tabs-access-grandchild--loc_1793100298011_T1\",\n      \"Отримано\",\n      \"11\",\n      \"erp-auto-test external receive\"], \"hist-tabs-access-parent-resource-_1793100262739_T1\"=[\"hist-tabs-access-parent--loc_1793100247987_T1\",\n      \"Отримано\",\n      \"7\",\n      \"erp-auto-test external receive\"]}\n but was: \n  {\"hist-tabs-access-parent-resource-_1793100262739_T1\"=[\"hist-tabs-access-parent--loc_1793100247987_T1\",\n      \"Отримано\",\n      \"7\",\n      \"erp-auto-test external receive\"]}\nat OperationHistoryTabsAccessUiTest.parentSubtreeExcelExportMatchesHistoryIncludingDescendants(OperationHistoryTabsAccessUiTest.java:437)\n-- failure 2 --\n[SUBTREE parent UI XLSX must match all four history rows] \nexpected: \n  {\"hist-tabs-access-a-resource-_1793100249525_T1\"=[\"hist-tabs-access-a--loc_1793100249078_T1\",\n      \"Отримано\",\n      \"3\",\n      \"erp-auto-test external receive\"], \"hist-tabs-access-b-resource-_1793100256571_T1\"=[\"hist-tabs-access-b--loc_1793100256064_T1\",\n      \"Отримано\",\n      \"3\",\n      \"erp-auto-test external receive\"], \"hist-tabs-access-grandchild-resource-_1793100298356_T1\"=[\"hist-tabs-access-grandchild--loc_1793100298011_T1\",\n      \"Отримано\",\n      \"11\",\n      \"erp-auto-t"
+    }
+  ],
+  "screenshots": [
+    {
+      "test": "[TC-HIST-TABS-UI-021] parentLocationExcelExportDoesNotLeakUngrantedChildren",
+      "name": "TC-HIST-TABS-UI-021 — initial workspace/session",
+      "path": "C:\\Users\\gigam\\IdeaProjects\\erp-auto-test\\docs\\audits\\2026-10-27\\history-export-subtree-dev-20261027-evidence\\c4c95bbd-fd7d-4cee-a5c4-a72a85c52bcb-attachment.png"
+    },
+    {
+      "test": "[TC-HIST-TABS-UI-021] parentLocationExcelExportDoesNotLeakUngrantedChildren",
+      "name": "TC-HIST-TABS-UI-021 — LOCATION parent export downloaded",
+      "path": "C:\\Users\\gigam\\IdeaProjects\\erp-auto-test\\docs\\audits\\2026-10-27\\history-export-subtree-dev-20261027-evidence\\32f7b32c-6c06-4d32-a966-d7f32f6cd81d-attachment.png"
+    },
+    {
+      "test": "[TC-HIST-TABS-UI-021] parentLocationExcelExportDoesNotLeakUngrantedChildren",
+      "name": "TC-HIST-TABS-UI-021 - final state",
+      "path": "C:\\Users\\gigam\\IdeaProjects\\erp-auto-test\\docs\\audits\\2026-10-27\\history-export-subtree-dev-20261027-evidence\\94276299-2b13-4222-b445-91f79e276b41-attachment.png"
+    },
+    {
+      "test": "[TC-HIST-TABS-UI-022] parentSubtreeExcelExportMatchesHistoryIncludingDescendants",
+      "name": "TC-HIST-TABS-UI-022 — initial workspace/session",
+      "path": "C:\\Users\\gigam\\IdeaProjects\\erp-auto-test\\docs\\audits\\2026-10-27\\history-export-subtree-dev-20261027-evidence\\fb925827-3149-4669-a2a8-b05a40991f74-attachment.png"
+    },
+    {
+      "test": "[TC-HIST-TABS-UI-022] parentSubtreeExcelExportMatchesHistoryIncludingDescendants",
+      "name": "TC-HIST-TABS-UI-022 — SUBTREE parent table includes P+A+B+D",
+      "path": "C:\\Users\\gigam\\IdeaProjects\\erp-auto-test\\docs\\audits\\2026-10-27\\history-export-subtree-dev-20261027-evidence\\7ee2f1fd-d711-49f5-88ea-2fa4beaa0453-attachment.png"
+    },
+    {
+      "test": "[TC-HIST-TABS-UI-022] parentSubtreeExcelExportMatchesHistoryIncludingDescendants",
+      "name": "TC-HIST-TABS-UI-022 — SUBTREE parent Excel downloaded",
+      "path": "C:\\Users\\gigam\\IdeaProjects\\erp-auto-test\\docs\\audits\\2026-10-27\\history-export-subtree-dev-20261027-evidence\\bf94399d-adae-4611-a869-38cbdef3a778-attachment.png"
+    },
+    {
+      "test": "[TC-HIST-TABS-UI-022] parentSubtreeExcelExportMatchesHistoryIncludingDescendants",
+      "name": "TC-HIST-TABS-UI-022 - failure",
+      "path": "C:\\Users\\gigam\\IdeaProjects\\erp-auto-test\\docs\\audits\\2026-10-27\\history-export-subtree-dev-20261027-evidence\\b5adec09-01ba-4d9b-821d-e2d95939e05c-attachment.png"
+    }
+  ],
+  "tcmImport": {
+    "projectId": 1,
+    "remoteRunId": "history-export-subtree-dev-20261027",
+    "environment": "dev",
+    "runName": "Історія операцій — Excel scope — dev",
+    "suite": "operation-history-export",
+    "results": [
+      {
+        "testCaseId": "TC-HIST-TABS-UI-021",
+        "status": "PASS",
+        "durationMs": 34946,
+        "executedAt": "2026-10-27T13:24:22",
+        "errorMessage": null
+      },
+      {
+        "testCaseId": "TC-HIST-TABS-UI-022",
+        "status": "FAIL",
+        "durationMs": 18792,
+        "executedAt": "2026-10-27T13:24:58",
+        "errorMessage": "SUBTREE parent Excel differs from the validated JSON/UI snapshot and explicit-descendants export. See saved parent API/UI XLSX and control workbook for missing descendant operations.\nMultiple Failures (4 failures)\n-- failure 1 --\n[SUBTREE parent API XLSX must match all four history rows] \nexpected: \n  {\"hist-tabs-access-a-resource-_1793100249525_T1\"=[\"hist-tabs-access-a--loc_1793100249078_T1\",\n      \"Отримано\",\n      \"3\",\n      \"erp-auto-test external receive\"], \"hist-tabs-access-b-resource-_1793100256571_T1\"=[\"hist-tabs-access-b--loc_1793100256064_T1\",\n      \"Отримано\",\n      \"3\",\n      \"erp-auto-test external receive\"], \"hist-tabs-access-grandchild-resource-_1793100298356_T1\"=[\"hist-tabs-access-grandchild--loc_1793100298011_T1\",\n      \"Отримано\",\n      \"11\",\n      \"erp-auto-test external receive\"], \"hist-tabs-access-parent-resource-_1793100262739_T1\"=[\"hist-tabs-access-parent--loc_1793100247987_T1\",\n      \"Отримано\",\n      \"7\",\n      \"erp-auto-test external receive\"]}\n but was: \n  {\"hist-tabs-access-parent-resource-_1793100262739_T1\"=[\"hist-tabs-access-parent--loc_1793100247987_T1\",\n      \"Отримано\",\n      \"7\",\n      \"erp-auto-test external receive\"]}\nat OperationHistoryTabsAccessUiTest.parentSubtreeExcelExportMatchesHistoryIncludingDescendants(OperationHistoryTabsAccessUiTest.java:437)\n-- failure 2 --\n[SUBTREE parent UI XLSX must match all four history rows] \nexpected: \n  {\"hist-tabs-access-a-resource-_1793100249525_T1\"=[\"hist-tabs-access-a--loc_1793100249078_T1\",\n      \"Отримано\",\n      \"3\",\n      \"erp-auto-test external receive\"], \"hist-tabs-access-b-resource-_1793100256571_T1\"=[\"hist-tabs-access-b--loc_1793100256064_T1\",\n      \"Отримано\",\n      \"3\",\n      \"erp-auto-test external receive\"], \"hist-tabs-access-grandchild-resource-_1793100298356_T1\"=[\"hist-tabs-access-grandchild--loc_1793100298011_T1\",\n      \"Отримано\",\n      \"11\",\n      \"erp-auto-t"
+      }
+    ]
+  }
+}

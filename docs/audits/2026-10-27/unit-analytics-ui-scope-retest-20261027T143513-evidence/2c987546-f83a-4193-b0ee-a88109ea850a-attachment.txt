@@ -1,0 +1,16 @@
+HTTP/1.1 200 OK
+Cache-Control=no-cache, no-store, max-age=0, must-revalidate
+Content-Length=537
+Content-Type=application/json
+Date=Tue, 27 Oct 2026 12:35:34 GMT
+Expires=0
+Pragma=no-cache
+Strict-Transport-Security=max-age=31536000 ; includeSubDomains
+Vary=Origin
+Vary=Access-Control-Request-Method
+Vary=Access-Control-Request-Headers
+X-Content-Type-Options=nosniff
+X-Frame-Options=DENY
+X-Xss-Protection=0
+
+[{"id":4142,"userId":"25b8e22f-5e00-40af-bf6a-fb1500f2f81e","username":"autotest-business-unit-owner-45e42e59ea97","role":{"id":3,"name":"Керівник локації"},"permissionKey":null,"name":"Керівник локації","targetScopeKind":"LOCATION","scopeKind":"LOCATION","storage":{"id":65,"name":"ПМ Назік (3 бат)"},"storageKinds":null,"storagePath":"ПМ 414","coveredCount":1,"comment":"Automated test fixture","createdBy":"vector","createdAt":"2026-10-27T12:35:34.248956Z","revokedAt":null,"revokedBy":null}]

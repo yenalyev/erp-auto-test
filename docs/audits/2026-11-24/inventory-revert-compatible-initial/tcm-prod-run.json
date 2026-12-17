@@ -1,0 +1,52 @@
+{
+  "endpoint": "http://tcm.local",
+  "featureId": "REQ-INV-REVERT",
+  "featureDbId": 198,
+  "importResponse": {
+    "runId": 351,
+    "matched": 2,
+    "created": 2,
+    "updated": 0,
+    "skippedManual": 0,
+    "skippedOutOfScope": 0,
+    "unmatched": [],
+    "outOfScope": []
+  },
+  "run": {
+    "id": 351,
+    "name": "AUTO Інвентаризація: скасування — inventory-revert-20261124-compatible",
+    "status": "COMPLETED",
+    "environment": "dev",
+    "version": null,
+    "assignee": "autotest",
+    "testPlanId": 80,
+    "testPlanName": "AUTO TP REQ-INV-REVERT",
+    "startedAt": "2026-11-24T08:45:38.140383",
+    "completedAt": "2026-11-24T08:45:38.270978",
+    "createdAt": "2026-11-24T08:45:38.140487",
+    "items": [
+      {
+        "id": 20279,
+        "testId": "TC-INV-REVERT-API-007",
+        "title": "Після використання надлишку відмова не повертає нестачу й не стирає історію",
+        "status": "FAIL",
+        "actualResult": "Delete relocation failed: 400 {\"errors\":[{\"field\":\"state\",\"messages\":[\"Це переміщення вже не можна редагувати чи видалити\"]}]}",
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-INV-REVERT-API-007",
+        "executedAt": "2026-11-24T08:45:38.175808"
+      },
+      {
+        "id": 20280,
+        "testId": "TC-INV-REVERT-API-008",
+        "title": "Нестача B 5→2; rollback +3 паралельно з видачею -1: обидві дії успішні, B=4 без lost update",
+        "status": "FAIL",
+        "actualResult": "Delete relocation failed: 400 {\"errors\":[{\"field\":\"state\",\"messages\":[\"Це переміщення вже не можна редагувати чи видалити\"]}]}",
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-INV-REVERT-API-008",
+        "executedAt": "2026-11-24T08:45:38.233223"
+      }
+    ]
+  }
+}

@@ -29,6 +29,8 @@ public class StorageRequest {
     private String identifierNumber;
     private StorageAccessMode accessMode;
     private String nameForInvoices;
+    /** Optional supply source; independent of INTERNAL/EXTERNAL relation. */
+    private String provider;
     /** Backend field is primitive {@code boolean}; omit it and Jackson returns empty 400. */
     private boolean orderHub;
     /** Same as {@link #orderHub}: UI always sends it; omit it and POST /storages returns empty 400. */

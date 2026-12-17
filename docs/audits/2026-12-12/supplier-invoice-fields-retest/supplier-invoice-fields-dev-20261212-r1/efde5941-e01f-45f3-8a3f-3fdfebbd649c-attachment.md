@@ -1,0 +1,5 @@
+# SUPPLIER_INVOICE_GET
+
+```
+{"id":93,"supplier":{"id":16167,"name":"invoice-import-control-loc_1797076091866_T3"},"number":"IP2ca1e5994b9f-sum-control","documentDate":"2026-12-12","status":"DRAFT","comment":null,"services":[{"id":16168,"name":"IP2ca1e5994b9f-service-loc_1797076096878_T3"}],"lines":[{"id":104,"position":0,"kind":"RESOURCE","resourceId":17905,"equipmentModelId":null,"itemName":"IP2ca1e5994b9f Alpha","unit":"шт","accResourceId":null,"amount":1.00000,"unitPrice":null,"nomenclatureCode":null,"documentUnit":null,"grade":null,"sum":null,"matched":0,"matches":[],"units":[]}],"files":[{"id":38,"name":"invoice.png","contentType":"image/png","createdAt":"2026-12-12T11:48:17.306491Z","createdBy":"vector"}],"declared":1.00000,"matched":0,"unit":"шт","awaitingGoods":false,"closedAt":null,"closedBy":null,"cancelledAt":null,"cancelledBy":null,"createdAt":"2026-12-12T11:48:17.296303Z","createdBy":"vector","version":1,"operations":["EDIT","IDENTIFY","DELETE","ENTER","MATCH","CANCEL"],"closeBlockedBy":"FORBIDDEN","reopened":false,"sourceReceipt":null,"review":{"ready":false,"attention":[],"incompleteKits":[]}}
+```

@@ -1,0 +1,16 @@
+HTTP/1.1 200 OK
+Cache-Control=no-cache, no-store, max-age=0, must-revalidate
+Content-Length=375
+Content-Type=application/json
+Date=Thu, 17 Dec 2026 08:43:08 GMT
+Expires=0
+Pragma=no-cache
+Strict-Transport-Security=max-age=31536000 ; includeSubDomains
+Vary=Origin
+Vary=Access-Control-Request-Method
+Vary=Access-Control-Request-Headers
+X-Content-Type-Options=nosniff
+X-Frame-Options=DENY
+X-Xss-Protection=0
+
+{"id":"2db42ccd-de64-4e1d-a3e6-a74b96592a52","firstName":"Autotest","lastName":"RESOURCE_VIEWER","rank":null,"enabled":true,"username":"autotest-resource-viewer-612e349eedcd","createdTimestamp":"2026-12-17T08:42:29.725Z","businessUnit":"Тестовий підрозділ","notes":"Тестовий профіль","lastActivityAt":"2026-12-17T08:42:51.648004Z","grants":[]}

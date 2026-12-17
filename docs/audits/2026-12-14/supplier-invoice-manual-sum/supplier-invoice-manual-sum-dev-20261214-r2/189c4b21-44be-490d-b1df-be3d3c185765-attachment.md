@@ -1,0 +1,5 @@
+# SUPPLIER_INVOICE_GET
+
+```
+{"id":132,"supplier":{"id":16352,"name":"invoice-import-control-loc_1797262878291_T1"},"number":"IPbb83d76abf79-manual-ui","documentDate":"2026-12-14","status":"DRAFT","comment":null,"services":[{"id":16353,"name":"IPbb83d76abf79-service-loc_1797262882890_T1"},{"id":14895,"name":"Служба зв'язку"}],"lines":[{"id":156,"position":0,"kind":"UNKNOWN","resourceId":null,"equipmentModelId":null,"itemName":"IPbb83d76abf79 документарна назва","unit":"шт.","accResourceId":"IPbb83d76abf79 документарна назва","amount":3.00000,"unitPrice":5.00000,"nomenclatureCode":"00070196896","documentUnit":"ящ.","grade":"ІІ / А","sum":99.99,"manualSum":99.99,"matched":0,"matches":[],"units":[]}],"files":[],"declared":3.00000,"matched":0,"unit":"шт.","awaitingGoods":false,"closedAt":null,"closedBy":null,"cancelledAt":null,"cancelledBy":null,"createdAt":"2026-12-14T15:41:26.535815Z","createdBy":"vector","version":1,"operations":["EDIT","IDENTIFY","DELETE","ENTER","MATCH","CANCEL"],"closeBlockedBy":"FORBIDDEN","reopened":false,"sourceReceipt":null,"review":{"ready":false,"attention":[],"incompleteKits":[]}}
+```

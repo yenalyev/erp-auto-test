@@ -147,6 +147,7 @@ public class StorageDataFactory {
         StorageRequest.StorageRequestBuilder builder = StorageRequest.builder()
                 .name(existing.getName())
                 .alias(existing.getAlias())
+                .provider(existing.getProvider())
                 .identifierNumber(existing.getIdentifierNumber())
                 .nameForInvoices(existing.getNameForInvoices());
 

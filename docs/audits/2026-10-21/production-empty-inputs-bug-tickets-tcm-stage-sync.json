@@ -1,0 +1,23 @@
+{
+  "result": "SUCCESS",
+  "baseUrl": "http://localhost:18100",
+  "featureId": "REQ-PROD-EMPTY",
+  "featureDbId": 168,
+  "bugTicketsAdded": 2,
+  "linkedTestCases": [
+    {
+      "testId": "TC-PROD-EMPTY-API-001",
+      "id": 1966,
+      "title": "Порожній список сировини"
+    },
+    {
+      "testId": "TC-PROD-EMPTY-API-003",
+      "id": 1968,
+      "title": "Пропущений обов'язковий компонент"
+    }
+  ],
+  "beforeDocumentationSha256": "92409e1015fb85c311847a0982cb29e6273b682f850d7baf39d0c38b59258ca6",
+  "afterDocumentationSha256": "4c1ff03aabc8077215c3a3fe03ac048825fdbb4579845f28f921937d8280aaed",
+  "documentationReadbackVerified": true,
+  "otherFeatureFieldsUnchanged": true
+}

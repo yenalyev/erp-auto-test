@@ -1,0 +1,39 @@
+{
+  "erp": {
+    "environment": "dev",
+    "frontend": "https://dev.cukerochka.sbs",
+    "backend": "https://dev.cukerochka.sbs/server",
+    "frontendEntryAsset": "index-DefKnK_u.js",
+    "frontendPreflightHttpStatus": 200
+  },
+  "repositories": [
+    {
+      "repository": "tk",
+      "forgejoUrl": "https://forgejo.faita.army/CandyShop/candyshop-backend.git",
+      "branch": "codex/planerka",
+      "head": "6a68b563ff5365ac38b79e34ad2c56f1e898ae7b",
+      "fetchedThisRun": null,
+      "readRevision": "a1ab0e774a4c4a090f912806429356e1245384de",
+      "cachedRef": "forgejo/develop",
+      "cachedRefRecordedAt": "2026-11-26T11:05:24+02:00",
+      "localDevelopOnlyCommits": 0,
+      "cachedDevelopOnlyCommits": 243,
+      "fetch": "Interrupted on user notice that Forgejo was unavailable. Freshness unverified.",
+      "checkout": "Unchanged. Working tree was dirty."
+    },
+    {
+      "repository": "tk-ui",
+      "forgejoUrl": "https://forgejo.faita.army/CandyShop/candyshop-frontend.git",
+      "branch": "codex/planerka",
+      "head": "06a511c0d797c26fc0a7dc6f9188ea3a9f1a00e9",
+      "fetchedThisRun": null,
+      "readRevision": "b174579ba2e4d60681a1e2eec6f042f2eda99c7b",
+      "cachedRef": "forgejo/develop",
+      "cachedRefRecordedAt": "2026-11-26T11:05:24+02:00",
+      "localDevelopOnlyCommits": 0,
+      "cachedDevelopOnlyCommits": 339,
+      "fetch": "Interrupted on user notice that Forgejo was unavailable. Freshness unverified.",
+      "checkout": "Unchanged. Working tree was dirty."
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+[
+  {
+    "endpoint": "http://tcm.local",
+    "featureDbId": 196,
+    "runId": 345,
+    "verifiedResults": 20
+  },
+  {
+    "endpoint": "http://localhost:18100",
+    "error": "POST /api/ai/projects/1/test-runs/import -> HTTP 405: {\"timestamp\":\"2026-11-24T08:14:59.565Z\",\"status\":405,\"error\":\"Method Not Allowed\",\"path\":\"/api/ai/projects/1/test-runs/import\"}"
+  }
+]

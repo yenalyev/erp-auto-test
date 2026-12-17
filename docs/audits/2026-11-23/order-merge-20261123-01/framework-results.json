@@ -1,0 +1,17 @@
+{
+  "run": "order-merge-framework-20261123-04",
+  "counts": {
+    "PASS": 156
+  },
+  "configurationFailures": 0,
+  "regressionCompleteness": [
+    {
+      "signature": "allRunnableErpTestsAreRegisteredInRegressionSuite()[pri:0, instance:com.erp.tests.framework.RegressionSuiteCompletenessTest@4efed0e0]",
+      "started-at": "2026-11-23T16:50:59 EET",
+      "name": "allRunnableErpTestsAreRegisteredInRegressionSuite",
+      "finished-at": "2026-11-23T16:51:00 EET",
+      "duration-ms": "340",
+      "status": "PASS"
+    }
+  ]
+}

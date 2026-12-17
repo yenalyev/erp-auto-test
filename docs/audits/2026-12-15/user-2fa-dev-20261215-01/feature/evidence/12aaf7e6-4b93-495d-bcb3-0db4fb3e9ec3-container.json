@@ -1,0 +1,377 @@
+{
+  "uuid": "12aaf7e6-4b93-495d-bcb3-0db4fb3e9ec3",
+  "name": "com.erp.tests.ui.UserMfaResetUiTest.cleanupMfaUsers",
+  "children": [
+    "b8cb8888-a20e-463d-b921-cd43326f17e1"
+  ],
+  "description": "",
+  "befores": [],
+  "afters": [
+    {
+      "name": "cleanupMfaUsers",
+      "status": "passed",
+      "stage": "finished",
+      "description": "",
+      "steps": [
+        {
+          "name": "Cleanup: деактивувати лише створені профілі й перевірити повторним GET",
+          "status": "passed",
+          "stage": "finished",
+          "steps": [
+            {
+              "name": "API: cleanup tracked test users",
+              "status": "passed",
+              "stage": "finished",
+              "steps": [
+                {
+                  "name": "API: деактивувати користувача 03947a46-3acb-40a2-81e3-8a58718461a0",
+                  "status": "passed",
+                  "stage": "finished",
+                  "steps": [
+                    {
+                      "name": "Revoke active access grants for user 03947a46-3acb-40a2-81e3-8a58718461a0",
+                      "status": "passed",
+                      "stage": "finished",
+                      "steps": [
+                        {
+                          "name": "Get access grants for user 03947a46-3acb-40a2-81e3-8a58718461a0",
+                          "status": "passed",
+                          "stage": "finished",
+                          "steps": [
+                            {
+                              "name": "API Request: GET /api/v1/access/users/{id}/grants [default] → List<AccessGrantResponse> as ADMIN with query params",
+                              "status": "passed",
+                              "stage": "finished",
+                              "steps": [],
+                              "attachments": [
+                                {
+                                  "name": "HTTP Request",
+                                  "source": "03414373-f3a8-4f31-88c2-3ead6e57e1a7-attachment.txt.md",
+                                  "type": "text/plain"
+                                },
+                                {
+                                  "name": "HTTP Response",
+                                  "source": "d0ab7f4d-b8b8-4f95-979d-b672f48b4457-attachment.txt.md",
+                                  "type": "text/plain"
+                                }
+                              ],
+                              "parameters": [
+                                {
+                                  "name": "endpoint",
+                                  "value": "GET /api/v1/access/users/{id}/grants [default] → List<AccessGrantResponse>"
+                                },
+                                {
+                                  "name": "role",
+                                  "value": "ADMIN"
+                                },
+                                {
+                                  "name": "queryParams",
+                                  "value": "{includeRevoked=false}"
+                                },
+                                {
+                                  "name": "pathParams",
+                                  "value": "[03947a46-3acb-40a2-81e3-8a58718461a0]"
+                                }
+                              ],
+                              "start": 1797343802208,
+                              "stop": 1797343802632
+                            }
+                          ],
+                          "attachments": [],
+                          "parameters": [
+                            {
+                              "name": "userId",
+                              "value": "03947a46-3acb-40a2-81e3-8a58718461a0"
+                            },
+                            {
+                              "name": "includeRevoked",
+                              "value": "false"
+                            }
+                          ],
+                          "start": 1797343802208,
+                          "stop": 1797343802632
+                        }
+                      ],
+                      "attachments": [],
+                      "parameters": [
+                        {
+                          "name": "userId",
+                          "value": "03947a46-3acb-40a2-81e3-8a58718461a0"
+                        }
+                      ],
+                      "start": 1797343802208,
+                      "stop": 1797343802632
+                    },
+                    {
+                      "name": "API: отримати користувача 03947a46-3acb-40a2-81e3-8a58718461a0",
+                      "status": "passed",
+                      "stage": "finished",
+                      "steps": [
+                        {
+                          "name": "API Request: GET /api/v1/users/{id} [default] → UserModelResponse as ADMIN",
+                          "status": "passed",
+                          "stage": "finished",
+                          "steps": [],
+                          "attachments": [
+                            {
+                              "name": "HTTP Request",
+                              "source": "36a93f3e-76d6-4dde-a318-358ef724c71a-attachment.txt.md",
+                              "type": "text/plain"
+                            },
+                            {
+                              "name": "HTTP Response",
+                              "source": "5693e84a-5675-418c-ad7c-6aaaf9e9bf23-attachment.txt.md",
+                              "type": "text/plain"
+                            }
+                          ],
+                          "parameters": [
+                            {
+                              "name": "endpoint",
+                              "value": "GET /api/v1/users/{id} [default] → UserModelResponse"
+                            },
+                            {
+                              "name": "role",
+                              "value": "ADMIN"
+                            },
+                            {
+                              "name": "requestBody",
+                              "value": "null"
+                            },
+                            {
+                              "name": "pathParams",
+                              "value": "[03947a46-3acb-40a2-81e3-8a58718461a0]"
+                            }
+                          ],
+                          "start": 1797343802632,
+                          "stop": 1797343803137
+                        }
+                      ],
+                      "attachments": [],
+                      "parameters": [
+                        {
+                          "name": "role",
+                          "value": "ADMIN"
+                        },
+                        {
+                          "name": "userId",
+                          "value": "03947a46-3acb-40a2-81e3-8a58718461a0"
+                        }
+                      ],
+                      "start": 1797343802632,
+                      "stop": 1797343803139
+                    },
+                    {
+                      "name": "API: оновити користувача 03947a46-3acb-40a2-81e3-8a58718461a0",
+                      "status": "passed",
+                      "stage": "finished",
+                      "steps": [
+                        {
+                          "name": "API Request: PUT /api/v1/users/{id} [UPDATE] → UserModelResponse as ADMIN",
+                          "status": "passed",
+                          "stage": "finished",
+                          "steps": [],
+                          "attachments": [
+                            {
+                              "name": "HTTP Request",
+                              "source": "2cf15f34-6140-4173-9e04-36f521489cb8-attachment.txt.md",
+                              "type": "text/plain"
+                            },
+                            {
+                              "name": "HTTP Response",
+                              "source": "ce2dfd69-57eb-4e92-a8d6-1b45031446d4-attachment.txt.md",
+                              "type": "text/plain"
+                            }
+                          ],
+                          "parameters": [
+                            {
+                              "name": "endpoint",
+                              "value": "PUT /api/v1/users/{id} [UPDATE] → UserModelResponse"
+                            },
+                            {
+                              "name": "role",
+                              "value": "ADMIN"
+                            },
+                            {
+                              "name": "requestBody",
+                              "value": "UserRequest(username=autotest-reset-7b18e6e273e84eee, firstName=Reset, lastName=Autotest, rank=, businessUnit=Тестовий підрозділ, notes=Тестовий профіль, enabled=false)"
+                            },
+                            {
+                              "name": "pathParams",
+                              "value": "[03947a46-3acb-40a2-81e3-8a58718461a0]"
+                            }
+                          ],
+                          "start": 1797343803140,
+                          "stop": 1797343803716
+                        }
+                      ],
+                      "attachments": [],
+                      "parameters": [
+                        {
+                          "name": "role",
+                          "value": "ADMIN"
+                        },
+                        {
+                          "name": "userId",
+                          "value": "03947a46-3acb-40a2-81e3-8a58718461a0"
+                        },
+                        {
+                          "name": "body",
+                          "value": "UserRequest(username=autotest-reset-7b18e6e273e84eee, firstName=Reset, lastName=Autotest, rank=, businessUnit=Тестовий підрозділ, notes=Тестовий профіль, enabled=false)"
+                        }
+                      ],
+                      "start": 1797343803140,
+                      "stop": 1797343803719
+                    }
+                  ],
+                  "attachments": [],
+                  "parameters": [
+                    {
+                      "name": "role",
+                      "value": "ADMIN"
+                    },
+                    {
+                      "name": "userId",
+                      "value": "03947a46-3acb-40a2-81e3-8a58718461a0"
+                    }
+                  ],
+                  "start": 1797343802208,
+                  "stop": 1797343803719
+                }
+              ],
+              "attachments": [],
+              "parameters": [],
+              "start": 1797343802208,
+              "stop": 1797343803719
+            },
+            {
+              "name": "API: отримати користувача 03947a46-3acb-40a2-81e3-8a58718461a0",
+              "status": "passed",
+              "stage": "finished",
+              "steps": [
+                {
+                  "name": "API Request: GET /api/v1/users/{id} [default] → UserModelResponse as ADMIN",
+                  "status": "passed",
+                  "stage": "finished",
+                  "steps": [],
+                  "attachments": [
+                    {
+                      "name": "HTTP Request",
+                      "source": "59b47daa-9997-4213-b910-ae32b7115e44-attachment.txt.md",
+                      "type": "text/plain"
+                    },
+                    {
+                      "name": "HTTP Response",
+                      "source": "7832d3f7-db96-4784-b340-d7c0e0ae52e2-attachment.txt.md",
+                      "type": "text/plain"
+                    }
+                  ],
+                  "parameters": [
+                    {
+                      "name": "endpoint",
+                      "value": "GET /api/v1/users/{id} [default] → UserModelResponse"
+                    },
+                    {
+                      "name": "role",
+                      "value": "ADMIN"
+                    },
+                    {
+                      "name": "requestBody",
+                      "value": "null"
+                    },
+                    {
+                      "name": "pathParams",
+                      "value": "[03947a46-3acb-40a2-81e3-8a58718461a0]"
+                    }
+                  ],
+                  "start": 1797343803719,
+                  "stop": 1797343804209
+                }
+              ],
+              "attachments": [],
+              "parameters": [
+                {
+                  "name": "role",
+                  "value": "ADMIN"
+                },
+                {
+                  "name": "userId",
+                  "value": "03947a46-3acb-40a2-81e3-8a58718461a0"
+                }
+              ],
+              "start": 1797343803719,
+              "stop": 1797343804211
+            },
+            {
+              "name": "Get access grants for user 03947a46-3acb-40a2-81e3-8a58718461a0",
+              "status": "passed",
+              "stage": "finished",
+              "steps": [
+                {
+                  "name": "API Request: GET /api/v1/access/users/{id}/grants [default] → List<AccessGrantResponse> as ADMIN with query params",
+                  "status": "passed",
+                  "stage": "finished",
+                  "steps": [],
+                  "attachments": [
+                    {
+                      "name": "HTTP Request",
+                      "source": "61948997-b837-47e3-b07e-72a125d2906a-attachment.txt.md",
+                      "type": "text/plain"
+                    },
+                    {
+                      "name": "HTTP Response",
+                      "source": "cb41ef11-3cde-493d-bf36-a94e2a8a6289-attachment.txt.md",
+                      "type": "text/plain"
+                    }
+                  ],
+                  "parameters": [
+                    {
+                      "name": "endpoint",
+                      "value": "GET /api/v1/access/users/{id}/grants [default] → List<AccessGrantResponse>"
+                    },
+                    {
+                      "name": "role",
+                      "value": "ADMIN"
+                    },
+                    {
+                      "name": "queryParams",
+                      "value": "{includeRevoked=false}"
+                    },
+                    {
+                      "name": "pathParams",
+                      "value": "[03947a46-3acb-40a2-81e3-8a58718461a0]"
+                    }
+                  ],
+                  "start": 1797343804211,
+                  "stop": 1797343804650
+                }
+              ],
+              "attachments": [],
+              "parameters": [
+                {
+                  "name": "userId",
+                  "value": "03947a46-3acb-40a2-81e3-8a58718461a0"
+                },
+                {
+                  "name": "includeRevoked",
+                  "value": "false"
+                }
+              ],
+              "start": 1797343804211,
+              "stop": 1797343804651
+            }
+          ],
+          "attachments": [],
+          "parameters": [],
+          "start": 1797343802207,
+          "stop": 1797343804651
+        }
+      ],
+      "attachments": [],
+      "parameters": [],
+      "start": 1797343802207,
+      "stop": 1797343804651
+    }
+  ],
+  "start": 1797343802207,
+  "stop": 1797343804651
+}

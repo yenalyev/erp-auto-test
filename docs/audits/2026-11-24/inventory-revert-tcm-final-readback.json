@@ -1,0 +1,264 @@
+[
+  {
+    "endpoint": "http://tcm.local",
+    "featureDbId": 198,
+    "criteriaVerified": 6,
+    "casesVerified": 11,
+    "allLatestStatuses": "PASS",
+    "documentationSha256": "5c3993ca3a17178a33e9e477c29d2c7858f52e37fa8a9d15381cf65133fdbfdc",
+    "cases": [
+      {
+        "testId": "TC-INV-REVERT-API-001",
+        "acId": "AC-01",
+        "automation": true,
+        "executionStatus": "PASS",
+        "executionStatusAt": "2026-11-24T08:43:17.03319",
+        "apiAutomationIds": [
+          "TC-INV-REVERT-API-001"
+        ],
+        "uiAutomationIds": []
+      },
+      {
+        "testId": "TC-INV-REVERT-API-002",
+        "acId": "AC-03",
+        "automation": true,
+        "executionStatus": "PASS",
+        "executionStatusAt": "2026-11-24T08:43:17.087147",
+        "apiAutomationIds": [
+          "TC-INV-REVERT-API-002"
+        ],
+        "uiAutomationIds": []
+      },
+      {
+        "testId": "TC-INV-REVERT-API-003",
+        "acId": "AC-02",
+        "automation": true,
+        "executionStatus": "PASS",
+        "executionStatusAt": "2026-11-24T08:43:17.134778",
+        "apiAutomationIds": [
+          "TC-INV-REVERT-API-003"
+        ],
+        "uiAutomationIds": []
+      },
+      {
+        "testId": "TC-INV-REVERT-API-004",
+        "acId": "AC-02",
+        "automation": true,
+        "executionStatus": "PASS",
+        "executionStatusAt": "2026-11-24T08:43:17.180069",
+        "apiAutomationIds": [
+          "TC-INV-REVERT-API-004"
+        ],
+        "uiAutomationIds": []
+      },
+      {
+        "testId": "TC-INV-REVERT-API-005",
+        "acId": "AC-04",
+        "automation": true,
+        "executionStatus": "PASS",
+        "executionStatusAt": "2026-11-24T08:43:17.221281",
+        "apiAutomationIds": [
+          "TC-INV-REVERT-API-005"
+        ],
+        "uiAutomationIds": []
+      },
+      {
+        "testId": "TC-INV-REVERT-API-006",
+        "acId": "AC-05",
+        "automation": true,
+        "executionStatus": "PASS",
+        "executionStatusAt": "2026-11-24T08:43:17.263676",
+        "apiAutomationIds": [
+          "TC-INV-REVERT-API-006"
+        ],
+        "uiAutomationIds": []
+      },
+      {
+        "testId": "TC-INV-REVERT-API-007",
+        "acId": "AC-05",
+        "automation": true,
+        "executionStatus": "PASS",
+        "executionStatusAt": "2026-11-24T10:47:36",
+        "apiAutomationIds": [
+          "TC-INV-REVERT-API-007"
+        ],
+        "uiAutomationIds": []
+      },
+      {
+        "testId": "TC-INV-REVERT-API-008",
+        "acId": "AC-05",
+        "automation": true,
+        "executionStatus": "PASS",
+        "executionStatusAt": "2026-11-24T10:47:05",
+        "apiAutomationIds": [
+          "TC-INV-REVERT-API-008"
+        ],
+        "uiAutomationIds": []
+      },
+      {
+        "testId": "TC-INV-REVERT-UI-001",
+        "acId": "AC-06",
+        "automation": true,
+        "executionStatus": "PASS",
+        "executionStatusAt": "2026-11-24T08:43:17.357171",
+        "apiAutomationIds": [],
+        "uiAutomationIds": [
+          "TC-INV-REVERT-UI-001"
+        ]
+      },
+      {
+        "testId": "TC-INV-REVERT-UI-002",
+        "acId": "AC-06",
+        "automation": true,
+        "executionStatus": "PASS",
+        "executionStatusAt": "2026-11-24T08:43:17.401319",
+        "apiAutomationIds": [],
+        "uiAutomationIds": [
+          "TC-INV-REVERT-UI-002"
+        ]
+      },
+      {
+        "testId": "TC-INV-REVERT-UI-003",
+        "acId": "AC-06",
+        "automation": true,
+        "executionStatus": "PASS",
+        "executionStatusAt": "2026-11-24T08:43:17.444946",
+        "apiAutomationIds": [],
+        "uiAutomationIds": [
+          "TC-INV-REVERT-UI-003"
+        ]
+      }
+    ]
+  },
+  {
+    "endpoint": "http://localhost:18100",
+    "featureDbId": 195,
+    "criteriaVerified": 6,
+    "casesVerified": 11,
+    "allLatestStatuses": "PASS",
+    "documentationSha256": "5c3993ca3a17178a33e9e477c29d2c7858f52e37fa8a9d15381cf65133fdbfdc",
+    "cases": [
+      {
+        "testId": "TC-INV-REVERT-API-001",
+        "acId": "AC-01",
+        "automation": true,
+        "executionStatus": "PASS",
+        "executionStatusAt": "2026-11-24T08:43:26.992281",
+        "apiAutomationIds": [
+          "TC-INV-REVERT-API-001"
+        ],
+        "uiAutomationIds": []
+      },
+      {
+        "testId": "TC-INV-REVERT-API-002",
+        "acId": "AC-03",
+        "automation": true,
+        "executionStatus": "PASS",
+        "executionStatusAt": "2026-11-24T08:43:27.067197",
+        "apiAutomationIds": [
+          "TC-INV-REVERT-API-002"
+        ],
+        "uiAutomationIds": []
+      },
+      {
+        "testId": "TC-INV-REVERT-API-003",
+        "acId": "AC-02",
+        "automation": true,
+        "executionStatus": "PASS",
+        "executionStatusAt": "2026-11-24T08:43:27.124768",
+        "apiAutomationIds": [
+          "TC-INV-REVERT-API-003"
+        ],
+        "uiAutomationIds": []
+      },
+      {
+        "testId": "TC-INV-REVERT-API-004",
+        "acId": "AC-02",
+        "automation": true,
+        "executionStatus": "PASS",
+        "executionStatusAt": "2026-11-24T08:43:27.183912",
+        "apiAutomationIds": [
+          "TC-INV-REVERT-API-004"
+        ],
+        "uiAutomationIds": []
+      },
+      {
+        "testId": "TC-INV-REVERT-API-005",
+        "acId": "AC-04",
+        "automation": true,
+        "executionStatus": "PASS",
+        "executionStatusAt": "2026-11-24T08:43:27.241578",
+        "apiAutomationIds": [
+          "TC-INV-REVERT-API-005"
+        ],
+        "uiAutomationIds": []
+      },
+      {
+        "testId": "TC-INV-REVERT-API-006",
+        "acId": "AC-05",
+        "automation": true,
+        "executionStatus": "PASS",
+        "executionStatusAt": "2026-11-24T08:43:27.300892",
+        "apiAutomationIds": [
+          "TC-INV-REVERT-API-006"
+        ],
+        "uiAutomationIds": []
+      },
+      {
+        "testId": "TC-INV-REVERT-API-007",
+        "acId": "AC-05",
+        "automation": true,
+        "executionStatus": "PASS",
+        "executionStatusAt": "2026-11-24T10:47:36",
+        "apiAutomationIds": [
+          "TC-INV-REVERT-API-007"
+        ],
+        "uiAutomationIds": []
+      },
+      {
+        "testId": "TC-INV-REVERT-API-008",
+        "acId": "AC-05",
+        "automation": true,
+        "executionStatus": "PASS",
+        "executionStatusAt": "2026-11-24T10:47:05",
+        "apiAutomationIds": [
+          "TC-INV-REVERT-API-008"
+        ],
+        "uiAutomationIds": []
+      },
+      {
+        "testId": "TC-INV-REVERT-UI-001",
+        "acId": "AC-06",
+        "automation": true,
+        "executionStatus": "PASS",
+        "executionStatusAt": "2026-11-24T08:43:27.427531",
+        "apiAutomationIds": [],
+        "uiAutomationIds": [
+          "TC-INV-REVERT-UI-001"
+        ]
+      },
+      {
+        "testId": "TC-INV-REVERT-UI-002",
+        "acId": "AC-06",
+        "automation": true,
+        "executionStatus": "PASS",
+        "executionStatusAt": "2026-11-24T08:43:27.475749",
+        "apiAutomationIds": [],
+        "uiAutomationIds": [
+          "TC-INV-REVERT-UI-002"
+        ]
+      },
+      {
+        "testId": "TC-INV-REVERT-UI-003",
+        "acId": "AC-06",
+        "automation": true,
+        "executionStatus": "PASS",
+        "executionStatusAt": "2026-11-24T08:43:27.52161",
+        "apiAutomationIds": [],
+        "uiAutomationIds": [
+          "TC-INV-REVERT-UI-003"
+        ]
+      }
+    ]
+  }
+]

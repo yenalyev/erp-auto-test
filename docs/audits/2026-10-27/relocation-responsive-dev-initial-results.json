@@ -1,0 +1,746 @@
+{
+  "source": "target\\surefire-reports\\testng-results.xml",
+  "environment": "dev",
+  "invocations": {
+    "SKIP": 18
+  },
+  "cases": {
+    "SKIPPED": 10
+  },
+  "configurationFailures": [
+    {
+      "method": "baseTestClassSetup",
+      "status": "FAIL",
+      "durationMs": 25242,
+      "startedAt": "2026-10-27T18:08:13 EET",
+      "parameters": [],
+      "error": "[Номер створеної накладної] \nExpecting not blank but was: null",
+      "stack": "java.lang.AssertionError: [Номер створеної накладної] \nExpecting not blank but was: null\nat com.erp.fixtures.RelocationResponsiveFixture.send(RelocationResponsiveFixture.java:68)\nat com.erp.fixtures.RelocationResponsiveFixture.prepare(RelocationResponsiveFixture.java:54)\nat com.erp.tests.ui.RelocationResponsiveUiTest.baseTestClassSetup(RelocationResponsiveUiTest.java:23)\nat java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)\nat java.base/java.lang.reflect.Method.invoke(Method.java:565)\nat org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)\nat org.testng.internal.invokers.MethodInvocationHelper.invokeMethodConsideringTimeout(MethodInvocationHelper.java:71)\nat org.testng.internal.invokers.ConfigInvoker.invokeConfigurationMethod(ConfigInvoker.java:400)\nat org.testng.internal.invokers.ConfigInvoker.invokeConfigurations(ConfigInvoker.java:333)\nat org.testng.internal.invokers.TestMethodWorker.invokeBeforeClassMethods(TestMethodWorker.java:188)\nat org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:128)\nat java.base/java.util.ArrayList.forEach(ArrayList.java:1604)\nat org.testng.TestRunner.privateRun(TestRunner.java:739)\nat org.testng.TestRunner.run(TestRunner.java:614)\nat org.testng.SuiteRunner.runTest(SuiteRunner.java:421)\nat org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)\nat org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)\nat org.testng.SuiteRunner.run(SuiteRunner.java:312)\nat org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)\nat org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)\nat org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)\nat org.testng.TestNG.runSuitesLocally(TestNG.java:1208)\nat org.testng.TestNG.runSuites(TestNG.java:1112)\nat org.testng.TestNG.run(TestNG.java:1079)\nat org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:308)\nat org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:71)\nat org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:113)\nat org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)\nat org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)\nat org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)\nat org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)"
+    }
+  ],
+  "tests": [
+    {
+      "method": "actionMenuDismissesAndStaysInsideViewport",
+      "status": "SKIP",
+      "durationMs": 0,
+      "startedAt": "2026-10-27T18:08:38 EET",
+      "parameters": [],
+      "error": "[Номер створеної накладної] \nExpecting not blank but was: null",
+      "stack": "java.lang.AssertionError: [Номер створеної накладної] \nExpecting not blank but was: null\nat com.erp.fixtures.RelocationResponsiveFixture.send(RelocationResponsiveFixture.java:68)\nat com.erp.fixtures.RelocationResponsiveFixture.prepare(RelocationResponsiveFixture.java:54)\nat com.erp.tests.ui.RelocationResponsiveUiTest.baseTestClassSetup(RelocationResponsiveUiTest.java:23)\nat java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)\nat java.base/java.lang.reflect.Method.invoke(Method.java:565)\nat org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)\nat org.testng.internal.invokers.MethodInvocationHelper.invokeMethodConsideringTimeout(MethodInvocationHelper.java:71)\nat org.testng.internal.invokers.ConfigInvoker.invokeConfigurationMethod(ConfigInvoker.java:400)\nat org.testng.internal.invokers.ConfigInvoker.invokeConfigurations(ConfigInvoker.java:333)\nat org.testng.internal.invokers.TestMethodWorker.invokeBeforeClassMethods(TestMethodWorker.java:188)\nat org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:128)\nat java.base/java.util.ArrayList.forEach(ArrayList.java:1604)\nat org.testng.TestRunner.privateRun(TestRunner.java:739)\nat org.testng.TestRunner.run(TestRunner.java:614)\nat org.testng.SuiteRunner.runTest(SuiteRunner.java:421)\nat org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)\nat org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)\nat org.testng.SuiteRunner.run(SuiteRunner.java:312)\nat org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)\nat org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)\nat org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)\nat org.testng.TestNG.runSuitesLocally(TestNG.java:1208)\nat org.testng.TestNG.runSuites(TestNG.java:1112)\nat org.testng.TestNG.run(TestNG.java:1079)\nat org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:308)\nat org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:71)\nat org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:113)\nat org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)\nat org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)\nat org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)\nat org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)",
+      "testCaseId": "TC-REL-RESP-UI-008"
+    },
+    {
+      "method": "actionsRetainBusinessBehaviour",
+      "status": "SKIP",
+      "durationMs": 0,
+      "startedAt": "2026-10-27T18:08:38 EET",
+      "parameters": [
+        "\n                1920\n              "
+      ],
+      "error": "[Номер створеної накладної] \nExpecting not blank but was: null",
+      "stack": "java.lang.AssertionError: [Номер створеної накладної] \nExpecting not blank but was: null\nat com.erp.fixtures.RelocationResponsiveFixture.send(RelocationResponsiveFixture.java:68)\nat com.erp.fixtures.RelocationResponsiveFixture.prepare(RelocationResponsiveFixture.java:54)\nat com.erp.tests.ui.RelocationResponsiveUiTest.baseTestClassSetup(RelocationResponsiveUiTest.java:23)\nat java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)\nat java.base/java.lang.reflect.Method.invoke(Method.java:565)\nat org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)\nat org.testng.internal.invokers.MethodInvocationHelper.invokeMethodConsideringTimeout(MethodInvocationHelper.java:71)\nat org.testng.internal.invokers.ConfigInvoker.invokeConfigurationMethod(ConfigInvoker.java:400)\nat org.testng.internal.invokers.ConfigInvoker.invokeConfigurations(ConfigInvoker.java:333)\nat org.testng.internal.invokers.TestMethodWorker.invokeBeforeClassMethods(TestMethodWorker.java:188)\nat org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:128)\nat java.base/java.util.ArrayList.forEach(ArrayList.java:1604)\nat org.testng.TestRunner.privateRun(TestRunner.java:739)\nat org.testng.TestRunner.run(TestRunner.java:614)\nat org.testng.SuiteRunner.runTest(SuiteRunner.java:421)\nat org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)\nat org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)\nat org.testng.SuiteRunner.run(SuiteRunner.java:312)\nat org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)\nat org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)\nat org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)\nat org.testng.TestNG.runSuitesLocally(TestNG.java:1208)\nat org.testng.TestNG.runSuites(TestNG.java:1112)\nat org.testng.TestNG.run(TestNG.java:1079)\nat org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:308)\nat org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:71)\nat org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:113)\nat org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)\nat org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)\nat org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)\nat org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)",
+      "testCaseId": "TC-REL-RESP-UI-009"
+    },
+    {
+      "method": "actionsRetainBusinessBehaviour",
+      "status": "SKIP",
+      "durationMs": 0,
+      "startedAt": "2026-10-27T18:08:39 EET",
+      "parameters": [
+        "\n                1536\n              "
+      ],
+      "error": "[Номер створеної накладної] \nExpecting not blank but was: null",
+      "stack": "java.lang.AssertionError: [Номер створеної накладної] \nExpecting not blank but was: null\nat com.erp.fixtures.RelocationResponsiveFixture.send(RelocationResponsiveFixture.java:68)\nat com.erp.fixtures.RelocationResponsiveFixture.prepare(RelocationResponsiveFixture.java:54)\nat com.erp.tests.ui.RelocationResponsiveUiTest.baseTestClassSetup(RelocationResponsiveUiTest.java:23)\nat java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)\nat java.base/java.lang.reflect.Method.invoke(Method.java:565)\nat org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)\nat org.testng.internal.invokers.MethodInvocationHelper.invokeMethodConsideringTimeout(MethodInvocationHelper.java:71)\nat org.testng.internal.invokers.ConfigInvoker.invokeConfigurationMethod(ConfigInvoker.java:400)\nat org.testng.internal.invokers.ConfigInvoker.invokeConfigurations(ConfigInvoker.java:333)\nat org.testng.internal.invokers.TestMethodWorker.invokeBeforeClassMethods(TestMethodWorker.java:188)\nat org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:128)\nat java.base/java.util.ArrayList.forEach(ArrayList.java:1604)\nat org.testng.TestRunner.privateRun(TestRunner.java:739)\nat org.testng.TestRunner.run(TestRunner.java:614)\nat org.testng.SuiteRunner.runTest(SuiteRunner.java:421)\nat org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)\nat org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)\nat org.testng.SuiteRunner.run(SuiteRunner.java:312)\nat org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)\nat org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)\nat org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)\nat org.testng.TestNG.runSuitesLocally(TestNG.java:1208)\nat org.testng.TestNG.runSuites(TestNG.java:1112)\nat org.testng.TestNG.run(TestNG.java:1079)\nat org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:308)\nat org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:71)\nat org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:113)\nat org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)\nat org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)\nat org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)\nat org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)",
+      "testCaseId": "TC-REL-RESP-UI-009"
+    },
+    {
+      "method": "actionsRetainBusinessBehaviour",
+      "status": "SKIP",
+      "durationMs": 0,
+      "startedAt": "2026-10-27T18:08:39 EET",
+      "parameters": [
+        "\n                768\n              "
+      ],
+      "error": "[Номер створеної накладної] \nExpecting not blank but was: null",
+      "stack": "java.lang.AssertionError: [Номер створеної накладної] \nExpecting not blank but was: null\nat com.erp.fixtures.RelocationResponsiveFixture.send(RelocationResponsiveFixture.java:68)\nat com.erp.fixtures.RelocationResponsiveFixture.prepare(RelocationResponsiveFixture.java:54)\nat com.erp.tests.ui.RelocationResponsiveUiTest.baseTestClassSetup(RelocationResponsiveUiTest.java:23)\nat java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)\nat java.base/java.lang.reflect.Method.invoke(Method.java:565)\nat org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)\nat org.testng.internal.invokers.MethodInvocationHelper.invokeMethodConsideringTimeout(MethodInvocationHelper.java:71)\nat org.testng.internal.invokers.ConfigInvoker.invokeConfigurationMethod(ConfigInvoker.java:400)\nat org.testng.internal.invokers.ConfigInvoker.invokeConfigurations(ConfigInvoker.java:333)\nat org.testng.internal.invokers.TestMethodWorker.invokeBeforeClassMethods(TestMethodWorker.java:188)\nat org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:128)\nat java.base/java.util.ArrayList.forEach(ArrayList.java:1604)\nat org.testng.TestRunner.privateRun(TestRunner.java:739)\nat org.testng.TestRunner.run(TestRunner.java:614)\nat org.testng.SuiteRunner.runTest(SuiteRunner.java:421)\nat org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)\nat org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)\nat org.testng.SuiteRunner.run(SuiteRunner.java:312)\nat org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)\nat org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)\nat org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)\nat org.testng.TestNG.runSuitesLocally(TestNG.java:1208)\nat org.testng.TestNG.runSuites(TestNG.java:1112)\nat org.testng.TestNG.run(TestNG.java:1079)\nat org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:308)\nat org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:71)\nat org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:113)\nat org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)\nat org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)\nat org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)\nat org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)",
+      "testCaseId": "TC-REL-RESP-UI-009"
+    },
+    {
+      "method": "combinedRoute",
+      "status": "SKIP",
+      "durationMs": 0,
+      "startedAt": "2026-10-27T18:08:39 EET",
+      "parameters": [
+        "\n                1280\n              "
+      ],
+      "error": "[Номер створеної накладної] \nExpecting not blank but was: null",
+      "stack": "java.lang.AssertionError: [Номер створеної накладної] \nExpecting not blank but was: null\nat com.erp.fixtures.RelocationResponsiveFixture.send(RelocationResponsiveFixture.java:68)\nat com.erp.fixtures.RelocationResponsiveFixture.prepare(RelocationResponsiveFixture.java:54)\nat com.erp.tests.ui.RelocationResponsiveUiTest.baseTestClassSetup(RelocationResponsiveUiTest.java:23)\nat java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)\nat java.base/java.lang.reflect.Method.invoke(Method.java:565)\nat org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)\nat org.testng.internal.invokers.MethodInvocationHelper.invokeMethodConsideringTimeout(MethodInvocationHelper.java:71)\nat org.testng.internal.invokers.ConfigInvoker.invokeConfigurationMethod(ConfigInvoker.java:400)\nat org.testng.internal.invokers.ConfigInvoker.invokeConfigurations(ConfigInvoker.java:333)\nat org.testng.internal.invokers.TestMethodWorker.invokeBeforeClassMethods(TestMethodWorker.java:188)\nat org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:128)\nat java.base/java.util.ArrayList.forEach(ArrayList.java:1604)\nat org.testng.TestRunner.privateRun(TestRunner.java:739)\nat org.testng.TestRunner.run(TestRunner.java:614)\nat org.testng.SuiteRunner.runTest(SuiteRunner.java:421)\nat org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)\nat org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)\nat org.testng.SuiteRunner.run(SuiteRunner.java:312)\nat org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)\nat org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)\nat org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)\nat org.testng.TestNG.runSuitesLocally(TestNG.java:1208)\nat org.testng.TestNG.runSuites(TestNG.java:1112)\nat org.testng.TestNG.run(TestNG.java:1079)\nat org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:308)\nat org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:71)\nat org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:113)\nat org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)\nat org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)\nat org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)\nat org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)",
+      "testCaseId": "TC-REL-RESP-UI-003"
+    },
+    {
+      "method": "combinedRoute",
+      "status": "SKIP",
+      "durationMs": 0,
+      "startedAt": "2026-10-27T18:08:39 EET",
+      "parameters": [
+        "\n                1535\n              "
+      ],
+      "error": "[Номер створеної накладної] \nExpecting not blank but was: null",
+      "stack": "java.lang.AssertionError: [Номер створеної накладної] \nExpecting not blank but was: null\nat com.erp.fixtures.RelocationResponsiveFixture.send(RelocationResponsiveFixture.java:68)\nat com.erp.fixtures.RelocationResponsiveFixture.prepare(RelocationResponsiveFixture.java:54)\nat com.erp.tests.ui.RelocationResponsiveUiTest.baseTestClassSetup(RelocationResponsiveUiTest.java:23)\nat java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)\nat java.base/java.lang.reflect.Method.invoke(Method.java:565)\nat org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)\nat org.testng.internal.invokers.MethodInvocationHelper.invokeMethodConsideringTimeout(MethodInvocationHelper.java:71)\nat org.testng.internal.invokers.ConfigInvoker.invokeConfigurationMethod(ConfigInvoker.java:400)\nat org.testng.internal.invokers.ConfigInvoker.invokeConfigurations(ConfigInvoker.java:333)\nat org.testng.internal.invokers.TestMethodWorker.invokeBeforeClassMethods(TestMethodWorker.java:188)\nat org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:128)\nat java.base/java.util.ArrayList.forEach(ArrayList.java:1604)\nat org.testng.TestRunner.privateRun(TestRunner.java:739)\nat org.testng.TestRunner.run(TestRunner.java:614)\nat org.testng.SuiteRunner.runTest(SuiteRunner.java:421)\nat org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)\nat org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)\nat org.testng.SuiteRunner.run(SuiteRunner.java:312)\nat org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)\nat org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)\nat org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)\nat org.testng.TestNG.runSuitesLocally(TestNG.java:1208)\nat org.testng.TestNG.runSuites(TestNG.java:1112)\nat org.testng.TestNG.run(TestNG.java:1079)\nat org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:308)\nat org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:71)\nat org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:113)\nat org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)\nat org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)\nat org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)\nat org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)",
+      "testCaseId": "TC-REL-RESP-UI-003"
+    },
+    {
+      "method": "compactActions",
+      "status": "SKIP",
+      "durationMs": 0,
+      "startedAt": "2026-10-27T18:08:40 EET",
+      "parameters": [
+        "\n                1536\n              "
+      ],
+      "error": "[Номер створеної накладної] \nExpecting not blank but was: null",
+      "stack": "java.lang.AssertionError: [Номер створеної накладної] \nExpecting not blank but was: null\nat com.erp.fixtures.RelocationResponsiveFixture.send(RelocationResponsiveFixture.java:68)\nat com.erp.fixtures.RelocationResponsiveFixture.prepare(RelocationResponsiveFixture.java:54)\nat com.erp.tests.ui.RelocationResponsiveUiTest.baseTestClassSetup(RelocationResponsiveUiTest.java:23)\nat java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)\nat java.base/java.lang.reflect.Method.invoke(Method.java:565)\nat org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)\nat org.testng.internal.invokers.MethodInvocationHelper.invokeMethodConsideringTimeout(MethodInvocationHelper.java:71)\nat org.testng.internal.invokers.ConfigInvoker.invokeConfigurationMethod(ConfigInvoker.java:400)\nat org.testng.internal.invokers.ConfigInvoker.invokeConfigurations(ConfigInvoker.java:333)\nat org.testng.internal.invokers.TestMethodWorker.invokeBeforeClassMethods(TestMethodWorker.java:188)\nat org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:128)\nat java.base/java.util.ArrayList.forEach(ArrayList.java:1604)\nat org.testng.TestRunner.privateRun(TestRunner.java:739)\nat org.testng.TestRunner.run(TestRunner.java:614)\nat org.testng.SuiteRunner.runTest(SuiteRunner.java:421)\nat org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)\nat org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)\nat org.testng.SuiteRunner.run(SuiteRunner.java:312)\nat org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)\nat org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)\nat org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)\nat org.testng.TestNG.runSuitesLocally(TestNG.java:1208)\nat org.testng.TestNG.runSuites(TestNG.java:1112)\nat org.testng.TestNG.run(TestNG.java:1079)\nat org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:308)\nat org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:71)\nat org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:113)\nat org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)\nat org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)\nat org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)\nat org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)",
+      "testCaseId": "TC-REL-RESP-UI-002"
+    },
+    {
+      "method": "compactActions",
+      "status": "SKIP",
+      "durationMs": 0,
+      "startedAt": "2026-10-27T18:08:40 EET",
+      "parameters": [
+        "\n                1919\n              "
+      ],
+      "error": "[Номер створеної накладної] \nExpecting not blank but was: null",
+      "stack": "java.lang.AssertionError: [Номер створеної накладної] \nExpecting not blank but was: null\nat com.erp.fixtures.RelocationResponsiveFixture.send(RelocationResponsiveFixture.java:68)\nat com.erp.fixtures.RelocationResponsiveFixture.prepare(RelocationResponsiveFixture.java:54)\nat com.erp.tests.ui.RelocationResponsiveUiTest.baseTestClassSetup(RelocationResponsiveUiTest.java:23)\nat java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)\nat java.base/java.lang.reflect.Method.invoke(Method.java:565)\nat org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)\nat org.testng.internal.invokers.MethodInvocationHelper.invokeMethodConsideringTimeout(MethodInvocationHelper.java:71)\nat org.testng.internal.invokers.ConfigInvoker.invokeConfigurationMethod(ConfigInvoker.java:400)\nat org.testng.internal.invokers.ConfigInvoker.invokeConfigurations(ConfigInvoker.java:333)\nat org.testng.internal.invokers.TestMethodWorker.invokeBeforeClassMethods(TestMethodWorker.java:188)\nat org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:128)\nat java.base/java.util.ArrayList.forEach(ArrayList.java:1604)\nat org.testng.TestRunner.privateRun(TestRunner.java:739)\nat org.testng.TestRunner.run(TestRunner.java:614)\nat org.testng.SuiteRunner.runTest(SuiteRunner.java:421)\nat org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)\nat org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)\nat org.testng.SuiteRunner.run(SuiteRunner.java:312)\nat org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)\nat org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)\nat org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)\nat org.testng.TestNG.runSuitesLocally(TestNG.java:1208)\nat org.testng.TestNG.runSuites(TestNG.java:1112)\nat org.testng.TestNG.run(TestNG.java:1079)\nat org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:308)\nat org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:71)\nat org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:113)\nat org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)\nat org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)\nat org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)\nat org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)",
+      "testCaseId": "TC-REL-RESP-UI-002"
+    },
+    {
+      "method": "everyInformationColumnCanBeHiddenAndChoiceSurvivesReload",
+      "status": "SKIP",
+      "durationMs": 0,
+      "startedAt": "2026-10-27T18:08:40 EET",
+      "parameters": [],
+      "error": "[Номер створеної накладної] \nExpecting not blank but was: null",
+      "stack": "java.lang.AssertionError: [Номер створеної накладної] \nExpecting not blank but was: null\nat com.erp.fixtures.RelocationResponsiveFixture.send(RelocationResponsiveFixture.java:68)\nat com.erp.fixtures.RelocationResponsiveFixture.prepare(RelocationResponsiveFixture.java:54)\nat com.erp.tests.ui.RelocationResponsiveUiTest.baseTestClassSetup(RelocationResponsiveUiTest.java:23)\nat java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)\nat java.base/java.lang.reflect.Method.invoke(Method.java:565)\nat org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)\nat org.testng.internal.invokers.MethodInvocationHelper.invokeMethodConsideringTimeout(MethodInvocationHelper.java:71)\nat org.testng.internal.invokers.ConfigInvoker.invokeConfigurationMethod(ConfigInvoker.java:400)\nat org.testng.internal.invokers.ConfigInvoker.invokeConfigurations(ConfigInvoker.java:333)\nat org.testng.internal.invokers.TestMethodWorker.invokeBeforeClassMethods(TestMethodWorker.java:188)\nat org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:128)\nat java.base/java.util.ArrayList.forEach(ArrayList.java:1604)\nat org.testng.TestRunner.privateRun(TestRunner.java:739)\nat org.testng.TestRunner.run(TestRunner.java:614)\nat org.testng.SuiteRunner.runTest(SuiteRunner.java:421)\nat org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)\nat org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)\nat org.testng.SuiteRunner.run(SuiteRunner.java:312)\nat org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)\nat org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)\nat org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)\nat org.testng.TestNG.runSuitesLocally(TestNG.java:1208)\nat org.testng.TestNG.runSuites(TestNG.java:1112)\nat org.testng.TestNG.run(TestNG.java:1079)\nat org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:308)\nat org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:71)\nat org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:113)\nat org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)\nat org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)\nat org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)\nat org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)",
+      "testCaseId": "TC-REL-RESP-UI-007"
+    },
+    {
+      "method": "expandedRowPreservesHiddenContentsAndNoteIndicator",
+      "status": "SKIP",
+      "durationMs": 0,
+      "startedAt": "2026-10-27T18:08:40 EET",
+      "parameters": [],
+      "error": "[Номер створеної накладної] \nExpecting not blank but was: null",
+      "stack": "java.lang.AssertionError: [Номер створеної накладної] \nExpecting not blank but was: null\nat com.erp.fixtures.RelocationResponsiveFixture.send(RelocationResponsiveFixture.java:68)\nat com.erp.fixtures.RelocationResponsiveFixture.prepare(RelocationResponsiveFixture.java:54)\nat com.erp.tests.ui.RelocationResponsiveUiTest.baseTestClassSetup(RelocationResponsiveUiTest.java:23)\nat java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)\nat java.base/java.lang.reflect.Method.invoke(Method.java:565)\nat org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)\nat org.testng.internal.invokers.MethodInvocationHelper.invokeMethodConsideringTimeout(MethodInvocationHelper.java:71)\nat org.testng.internal.invokers.ConfigInvoker.invokeConfigurationMethod(ConfigInvoker.java:400)\nat org.testng.internal.invokers.ConfigInvoker.invokeConfigurations(ConfigInvoker.java:333)\nat org.testng.internal.invokers.TestMethodWorker.invokeBeforeClassMethods(TestMethodWorker.java:188)\nat org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:128)\nat java.base/java.util.ArrayList.forEach(ArrayList.java:1604)\nat org.testng.TestRunner.privateRun(TestRunner.java:739)\nat org.testng.TestRunner.run(TestRunner.java:614)\nat org.testng.SuiteRunner.runTest(SuiteRunner.java:421)\nat org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)\nat org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)\nat org.testng.SuiteRunner.run(SuiteRunner.java:312)\nat org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)\nat org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)\nat org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)\nat org.testng.TestNG.runSuitesLocally(TestNG.java:1208)\nat org.testng.TestNG.runSuites(TestNG.java:1112)\nat org.testng.TestNG.run(TestNG.java:1079)\nat org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:308)\nat org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:71)\nat org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:113)\nat org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)\nat org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)\nat org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)\nat org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)",
+      "testCaseId": "TC-REL-RESP-UI-006"
+    },
+    {
+      "method": "expanderAppearsOnlyForHiddenContent",
+      "status": "SKIP",
+      "durationMs": 0,
+      "startedAt": "2026-10-27T18:08:40 EET",
+      "parameters": [],
+      "error": "[Номер створеної накладної] \nExpecting not blank but was: null",
+      "stack": "java.lang.AssertionError: [Номер створеної накладної] \nExpecting not blank but was: null\nat com.erp.fixtures.RelocationResponsiveFixture.send(RelocationResponsiveFixture.java:68)\nat com.erp.fixtures.RelocationResponsiveFixture.prepare(RelocationResponsiveFixture.java:54)\nat com.erp.tests.ui.RelocationResponsiveUiTest.baseTestClassSetup(RelocationResponsiveUiTest.java:23)\nat java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)\nat java.base/java.lang.reflect.Method.invoke(Method.java:565)\nat org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)\nat org.testng.internal.invokers.MethodInvocationHelper.invokeMethodConsideringTimeout(MethodInvocationHelper.java:71)\nat org.testng.internal.invokers.ConfigInvoker.invokeConfigurationMethod(ConfigInvoker.java:400)\nat org.testng.internal.invokers.ConfigInvoker.invokeConfigurations(ConfigInvoker.java:333)\nat org.testng.internal.invokers.TestMethodWorker.invokeBeforeClassMethods(TestMethodWorker.java:188)\nat org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:128)\nat java.base/java.util.ArrayList.forEach(ArrayList.java:1604)\nat org.testng.TestRunner.privateRun(TestRunner.java:739)\nat org.testng.TestRunner.run(TestRunner.java:614)\nat org.testng.SuiteRunner.runTest(SuiteRunner.java:421)\nat org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)\nat org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)\nat org.testng.SuiteRunner.run(SuiteRunner.java:312)\nat org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)\nat org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)\nat org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)\nat org.testng.TestNG.runSuitesLocally(TestNG.java:1208)\nat org.testng.TestNG.runSuites(TestNG.java:1112)\nat org.testng.TestNG.run(TestNG.java:1079)\nat org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:308)\nat org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:71)\nat org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:113)\nat org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)\nat org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)\nat org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)\nat org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)",
+      "testCaseId": "TC-REL-RESP-UI-010"
+    },
+    {
+      "method": "fullTable",
+      "status": "SKIP",
+      "durationMs": 0,
+      "startedAt": "2026-10-27T18:08:41 EET",
+      "parameters": [
+        "\n                1920\n              "
+      ],
+      "error": "[Номер створеної накладної] \nExpecting not blank but was: null",
+      "stack": "java.lang.AssertionError: [Номер створеної накладної] \nExpecting not blank but was: null\nat com.erp.fixtures.RelocationResponsiveFixture.send(RelocationResponsiveFixture.java:68)\nat com.erp.fixtures.RelocationResponsiveFixture.prepare(RelocationResponsiveFixture.java:54)\nat com.erp.tests.ui.RelocationResponsiveUiTest.baseTestClassSetup(RelocationResponsiveUiTest.java:23)\nat java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)\nat java.base/java.lang.reflect.Method.invoke(Method.java:565)\nat org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)\nat org.testng.internal.invokers.MethodInvocationHelper.invokeMethodConsideringTimeout(MethodInvocationHelper.java:71)\nat org.testng.internal.invokers.ConfigInvoker.invokeConfigurationMethod(ConfigInvoker.java:400)\nat org.testng.internal.invokers.ConfigInvoker.invokeConfigurations(ConfigInvoker.java:333)\nat org.testng.internal.invokers.TestMethodWorker.invokeBeforeClassMethods(TestMethodWorker.java:188)\nat org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:128)\nat java.base/java.util.ArrayList.forEach(ArrayList.java:1604)\nat org.testng.TestRunner.privateRun(TestRunner.java:739)\nat org.testng.TestRunner.run(TestRunner.java:614)\nat org.testng.SuiteRunner.runTest(SuiteRunner.java:421)\nat org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)\nat org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)\nat org.testng.SuiteRunner.run(SuiteRunner.java:312)\nat org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)\nat org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)\nat org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)\nat org.testng.TestNG.runSuitesLocally(TestNG.java:1208)\nat org.testng.TestNG.runSuites(TestNG.java:1112)\nat org.testng.TestNG.run(TestNG.java:1079)\nat org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:308)\nat org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:71)\nat org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:113)\nat org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)\nat org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)\nat org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)\nat org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)",
+      "testCaseId": "TC-REL-RESP-UI-001"
+    },
+    {
+      "method": "fullTable",
+      "status": "SKIP",
+      "durationMs": 0,
+      "startedAt": "2026-10-27T18:08:41 EET",
+      "parameters": [
+        "\n                2048\n              "
+      ],
+      "error": "[Номер створеної накладної] \nExpecting not blank but was: null",
+      "stack": "java.lang.AssertionError: [Номер створеної накладної] \nExpecting not blank but was: null\nat com.erp.fixtures.RelocationResponsiveFixture.send(RelocationResponsiveFixture.java:68)\nat com.erp.fixtures.RelocationResponsiveFixture.prepare(RelocationResponsiveFixture.java:54)\nat com.erp.tests.ui.RelocationResponsiveUiTest.baseTestClassSetup(RelocationResponsiveUiTest.java:23)\nat java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)\nat java.base/java.lang.reflect.Method.invoke(Method.java:565)\nat org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)\nat org.testng.internal.invokers.MethodInvocationHelper.invokeMethodConsideringTimeout(MethodInvocationHelper.java:71)\nat org.testng.internal.invokers.ConfigInvoker.invokeConfigurationMethod(ConfigInvoker.java:400)\nat org.testng.internal.invokers.ConfigInvoker.invokeConfigurations(ConfigInvoker.java:333)\nat org.testng.internal.invokers.TestMethodWorker.invokeBeforeClassMethods(TestMethodWorker.java:188)\nat org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:128)\nat java.base/java.util.ArrayList.forEach(ArrayList.java:1604)\nat org.testng.TestRunner.privateRun(TestRunner.java:739)\nat org.testng.TestRunner.run(TestRunner.java:614)\nat org.testng.SuiteRunner.runTest(SuiteRunner.java:421)\nat org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)\nat org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)\nat org.testng.SuiteRunner.run(SuiteRunner.java:312)\nat org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)\nat org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)\nat org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)\nat org.testng.TestNG.runSuitesLocally(TestNG.java:1208)\nat org.testng.TestNG.runSuites(TestNG.java:1112)\nat org.testng.TestNG.run(TestNG.java:1079)\nat org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:308)\nat org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:71)\nat org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:113)\nat org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)\nat org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)\nat org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)\nat org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)",
+      "testCaseId": "TC-REL-RESP-UI-001"
+    },
+    {
+      "method": "mobileCards",
+      "status": "SKIP",
+      "durationMs": 0,
+      "startedAt": "2026-10-27T18:08:41 EET",
+      "parameters": [
+        "\n                375\n              "
+      ],
+      "error": "[Номер створеної накладної] \nExpecting not blank but was: null",
+      "stack": "java.lang.AssertionError: [Номер створеної накладної] \nExpecting not blank but was: null\nat com.erp.fixtures.RelocationResponsiveFixture.send(RelocationResponsiveFixture.java:68)\nat com.erp.fixtures.RelocationResponsiveFixture.prepare(RelocationResponsiveFixture.java:54)\nat com.erp.tests.ui.RelocationResponsiveUiTest.baseTestClassSetup(RelocationResponsiveUiTest.java:23)\nat java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)\nat java.base/java.lang.reflect.Method.invoke(Method.java:565)\nat org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)\nat org.testng.internal.invokers.MethodInvocationHelper.invokeMethodConsideringTimeout(MethodInvocationHelper.java:71)\nat org.testng.internal.invokers.ConfigInvoker.invokeConfigurationMethod(ConfigInvoker.java:400)\nat org.testng.internal.invokers.ConfigInvoker.invokeConfigurations(ConfigInvoker.java:333)\nat org.testng.internal.invokers.TestMethodWorker.invokeBeforeClassMethods(TestMethodWorker.java:188)\nat org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:128)\nat java.base/java.util.ArrayList.forEach(ArrayList.java:1604)\nat org.testng.TestRunner.privateRun(TestRunner.java:739)\nat org.testng.TestRunner.run(TestRunner.java:614)\nat org.testng.SuiteRunner.runTest(SuiteRunner.java:421)\nat org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)\nat org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)\nat org.testng.SuiteRunner.run(SuiteRunner.java:312)\nat org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)\nat org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)\nat org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)\nat org.testng.TestNG.runSuitesLocally(TestNG.java:1208)\nat org.testng.TestNG.runSuites(TestNG.java:1112)\nat org.testng.TestNG.run(TestNG.java:1079)\nat org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:308)\nat org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:71)\nat org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:113)\nat org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)\nat org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)\nat org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)\nat org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)",
+      "testCaseId": "TC-REL-RESP-UI-005"
+    },
+    {
+      "method": "mobileCards",
+      "status": "SKIP",
+      "durationMs": 0,
+      "startedAt": "2026-10-27T18:08:41 EET",
+      "parameters": [
+        "\n                768\n              "
+      ],
+      "error": "[Номер створеної накладної] \nExpecting not blank but was: null",
+      "stack": "java.lang.AssertionError: [Номер створеної накладної] \nExpecting not blank but was: null\nat com.erp.fixtures.RelocationResponsiveFixture.send(RelocationResponsiveFixture.java:68)\nat com.erp.fixtures.RelocationResponsiveFixture.prepare(RelocationResponsiveFixture.java:54)\nat com.erp.tests.ui.RelocationResponsiveUiTest.baseTestClassSetup(RelocationResponsiveUiTest.java:23)\nat java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)\nat java.base/java.lang.reflect.Method.invoke(Method.java:565)\nat org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)\nat org.testng.internal.invokers.MethodInvocationHelper.invokeMethodConsideringTimeout(MethodInvocationHelper.java:71)\nat org.testng.internal.invokers.ConfigInvoker.invokeConfigurationMethod(ConfigInvoker.java:400)\nat org.testng.internal.invokers.ConfigInvoker.invokeConfigurations(ConfigInvoker.java:333)\nat org.testng.internal.invokers.TestMethodWorker.invokeBeforeClassMethods(TestMethodWorker.java:188)\nat org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:128)\nat java.base/java.util.ArrayList.forEach(ArrayList.java:1604)\nat org.testng.TestRunner.privateRun(TestRunner.java:739)\nat org.testng.TestRunner.run(TestRunner.java:614)\nat org.testng.SuiteRunner.runTest(SuiteRunner.java:421)\nat org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)\nat org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)\nat org.testng.SuiteRunner.run(SuiteRunner.java:312)\nat org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)\nat org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)\nat org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)\nat org.testng.TestNG.runSuitesLocally(TestNG.java:1208)\nat org.testng.TestNG.runSuites(TestNG.java:1112)\nat org.testng.TestNG.run(TestNG.java:1079)\nat org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:308)\nat org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:71)\nat org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:113)\nat org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)\nat org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)\nat org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)\nat org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)",
+      "testCaseId": "TC-REL-RESP-UI-005"
+    },
+    {
+      "method": "mobileCards",
+      "status": "SKIP",
+      "durationMs": 1,
+      "startedAt": "2026-10-27T18:08:41 EET",
+      "parameters": [
+        "\n                1023\n              "
+      ],
+      "error": "[Номер створеної накладної] \nExpecting not blank but was: null",
+      "stack": "java.lang.AssertionError: [Номер створеної накладної] \nExpecting not blank but was: null\nat com.erp.fixtures.RelocationResponsiveFixture.send(RelocationResponsiveFixture.java:68)\nat com.erp.fixtures.RelocationResponsiveFixture.prepare(RelocationResponsiveFixture.java:54)\nat com.erp.tests.ui.RelocationResponsiveUiTest.baseTestClassSetup(RelocationResponsiveUiTest.java:23)\nat java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)\nat java.base/java.lang.reflect.Method.invoke(Method.java:565)\nat org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)\nat org.testng.internal.invokers.MethodInvocationHelper.invokeMethodConsideringTimeout(MethodInvocationHelper.java:71)\nat org.testng.internal.invokers.ConfigInvoker.invokeConfigurationMethod(ConfigInvoker.java:400)\nat org.testng.internal.invokers.ConfigInvoker.invokeConfigurations(ConfigInvoker.java:333)\nat org.testng.internal.invokers.TestMethodWorker.invokeBeforeClassMethods(TestMethodWorker.java:188)\nat org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:128)\nat java.base/java.util.ArrayList.forEach(ArrayList.java:1604)\nat org.testng.TestRunner.privateRun(TestRunner.java:739)\nat org.testng.TestRunner.run(TestRunner.java:614)\nat org.testng.SuiteRunner.runTest(SuiteRunner.java:421)\nat org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)\nat org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)\nat org.testng.SuiteRunner.run(SuiteRunner.java:312)\nat org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)\nat org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)\nat org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)\nat org.testng.TestNG.runSuitesLocally(TestNG.java:1208)\nat org.testng.TestNG.runSuites(TestNG.java:1112)\nat org.testng.TestNG.run(TestNG.java:1079)\nat org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:308)\nat org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:71)\nat org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:113)\nat org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)\nat org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)\nat org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)\nat org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)",
+      "testCaseId": "TC-REL-RESP-UI-005"
+    },
+    {
+      "method": "routeWithoutNotes",
+      "status": "SKIP",
+      "durationMs": 1,
+      "startedAt": "2026-10-27T18:08:42 EET",
+      "parameters": [
+        "\n                1024\n              "
+      ],
+      "error": "[Номер створеної накладної] \nExpecting not blank but was: null",
+      "stack": "java.lang.AssertionError: [Номер створеної накладної] \nExpecting not blank but was: null\nat com.erp.fixtures.RelocationResponsiveFixture.send(RelocationResponsiveFixture.java:68)\nat com.erp.fixtures.RelocationResponsiveFixture.prepare(RelocationResponsiveFixture.java:54)\nat com.erp.tests.ui.RelocationResponsiveUiTest.baseTestClassSetup(RelocationResponsiveUiTest.java:23)\nat java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)\nat java.base/java.lang.reflect.Method.invoke(Method.java:565)\nat org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)\nat org.testng.internal.invokers.MethodInvocationHelper.invokeMethodConsideringTimeout(MethodInvocationHelper.java:71)\nat org.testng.internal.invokers.ConfigInvoker.invokeConfigurationMethod(ConfigInvoker.java:400)\nat org.testng.internal.invokers.ConfigInvoker.invokeConfigurations(ConfigInvoker.java:333)\nat org.testng.internal.invokers.TestMethodWorker.invokeBeforeClassMethods(TestMethodWorker.java:188)\nat org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:128)\nat java.base/java.util.ArrayList.forEach(ArrayList.java:1604)\nat org.testng.TestRunner.privateRun(TestRunner.java:739)\nat org.testng.TestRunner.run(TestRunner.java:614)\nat org.testng.SuiteRunner.runTest(SuiteRunner.java:421)\nat org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)\nat org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)\nat org.testng.SuiteRunner.run(SuiteRunner.java:312)\nat org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)\nat org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)\nat org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)\nat org.testng.TestNG.runSuitesLocally(TestNG.java:1208)\nat org.testng.TestNG.runSuites(TestNG.java:1112)\nat org.testng.TestNG.run(TestNG.java:1079)\nat org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:308)\nat org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:71)\nat org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:113)\nat org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)\nat org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)\nat org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)\nat org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)",
+      "testCaseId": "TC-REL-RESP-UI-004"
+    },
+    {
+      "method": "routeWithoutNotes",
+      "status": "SKIP",
+      "durationMs": 0,
+      "startedAt": "2026-10-27T18:08:42 EET",
+      "parameters": [
+        "\n                1279\n              "
+      ],
+      "error": "[Номер створеної накладної] \nExpecting not blank but was: null",
+      "stack": "java.lang.AssertionError: [Номер створеної накладної] \nExpecting not blank but was: null\nat com.erp.fixtures.RelocationResponsiveFixture.send(RelocationResponsiveFixture.java:68)\nat com.erp.fixtures.RelocationResponsiveFixture.prepare(RelocationResponsiveFixture.java:54)\nat com.erp.tests.ui.RelocationResponsiveUiTest.baseTestClassSetup(RelocationResponsiveUiTest.java:23)\nat java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)\nat java.base/java.lang.reflect.Method.invoke(Method.java:565)\nat org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)\nat org.testng.internal.invokers.MethodInvocationHelper.invokeMethodConsideringTimeout(MethodInvocationHelper.java:71)\nat org.testng.internal.invokers.ConfigInvoker.invokeConfigurationMethod(ConfigInvoker.java:400)\nat org.testng.internal.invokers.ConfigInvoker.invokeConfigurations(ConfigInvoker.java:333)\nat org.testng.internal.invokers.TestMethodWorker.invokeBeforeClassMethods(TestMethodWorker.java:188)\nat org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:128)\nat java.base/java.util.ArrayList.forEach(ArrayList.java:1604)\nat org.testng.TestRunner.privateRun(TestRunner.java:739)\nat org.testng.TestRunner.run(TestRunner.java:614)\nat org.testng.SuiteRunner.runTest(SuiteRunner.java:421)\nat org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)\nat org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)\nat org.testng.SuiteRunner.run(SuiteRunner.java:312)\nat org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)\nat org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)\nat org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)\nat org.testng.TestNG.runSuitesLocally(TestNG.java:1208)\nat org.testng.TestNG.runSuites(TestNG.java:1112)\nat org.testng.TestNG.run(TestNG.java:1079)\nat org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:308)\nat org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:71)\nat org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:113)\nat org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)\nat org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)\nat org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)\nat org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)",
+      "testCaseId": "TC-REL-RESP-UI-004"
+    }
+  ],
+  "configurations": [
+    {
+      "method": "baseTestClassSetup",
+      "status": "FAIL",
+      "durationMs": 25242,
+      "startedAt": "2026-10-27T18:08:13 EET",
+      "parameters": [],
+      "error": "[Номер створеної накладної] \nExpecting not blank but was: null",
+      "stack": "java.lang.AssertionError: [Номер створеної накладної] \nExpecting not blank but was: null\nat com.erp.fixtures.RelocationResponsiveFixture.send(RelocationResponsiveFixture.java:68)\nat com.erp.fixtures.RelocationResponsiveFixture.prepare(RelocationResponsiveFixture.java:54)\nat com.erp.tests.ui.RelocationResponsiveUiTest.baseTestClassSetup(RelocationResponsiveUiTest.java:23)\nat java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)\nat java.base/java.lang.reflect.Method.invoke(Method.java:565)\nat org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)\nat org.testng.internal.invokers.MethodInvocationHelper.invokeMethodConsideringTimeout(MethodInvocationHelper.java:71)\nat org.testng.internal.invokers.ConfigInvoker.invokeConfigurationMethod(ConfigInvoker.java:400)\nat org.testng.internal.invokers.ConfigInvoker.invokeConfigurations(ConfigInvoker.java:333)\nat org.testng.internal.invokers.TestMethodWorker.invokeBeforeClassMethods(TestMethodWorker.java:188)\nat org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:128)\nat java.base/java.util.ArrayList.forEach(ArrayList.java:1604)\nat org.testng.TestRunner.privateRun(TestRunner.java:739)\nat org.testng.TestRunner.run(TestRunner.java:614)\nat org.testng.SuiteRunner.runTest(SuiteRunner.java:421)\nat org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)\nat org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)\nat org.testng.SuiteRunner.run(SuiteRunner.java:312)\nat org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)\nat org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)\nat org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)\nat org.testng.TestNG.runSuitesLocally(TestNG.java:1208)\nat org.testng.TestNG.runSuites(TestNG.java:1112)\nat org.testng.TestNG.run(TestNG.java:1079)\nat org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:308)\nat org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:71)\nat org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:113)\nat org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)\nat org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)\nat org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)\nat org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)"
+    },
+    {
+      "method": "testSetup",
+      "status": "PASS",
+      "durationMs": 118,
+      "startedAt": "2026-10-27T18:08:38 EET",
+      "parameters": [],
+      "error": "",
+      "stack": ""
+    },
+    {
+      "method": "uiTestTeardown",
+      "status": "PASS",
+      "durationMs": 6,
+      "startedAt": "2026-10-27T18:08:38 EET",
+      "parameters": [],
+      "error": "",
+      "stack": ""
+    },
+    {
+      "method": "testTeardown",
+      "status": "PASS",
+      "durationMs": 1,
+      "startedAt": "2026-10-27T18:08:38 EET",
+      "parameters": [],
+      "error": "",
+      "stack": ""
+    },
+    {
+      "method": "testSetup",
+      "status": "PASS",
+      "durationMs": 121,
+      "startedAt": "2026-10-27T18:08:38 EET",
+      "parameters": [],
+      "error": "",
+      "stack": ""
+    },
+    {
+      "method": "uiTestTeardown",
+      "status": "PASS",
+      "durationMs": 4,
+      "startedAt": "2026-10-27T18:08:39 EET",
+      "parameters": [],
+      "error": "",
+      "stack": ""
+    },
+    {
+      "method": "testTeardown",
+      "status": "PASS",
+      "durationMs": 1,
+      "startedAt": "2026-10-27T18:08:39 EET",
+      "parameters": [],
+      "error": "",
+      "stack": ""
+    },
+    {
+      "method": "testSetup",
+      "status": "PASS",
+      "durationMs": 89,
+      "startedAt": "2026-10-27T18:08:39 EET",
+      "parameters": [],
+      "error": "",
+      "stack": ""
+    },
+    {
+      "method": "uiTestTeardown",
+      "status": "PASS",
+      "durationMs": 4,
+      "startedAt": "2026-10-27T18:08:39 EET",
+      "parameters": [],
+      "error": "",
+      "stack": ""
+    },
+    {
+      "method": "testTeardown",
+      "status": "PASS",
+      "durationMs": 1,
+      "startedAt": "2026-10-27T18:08:39 EET",
+      "parameters": [],
+      "error": "",
+      "stack": ""
+    },
+    {
+      "method": "testSetup",
+      "status": "PASS",
+      "durationMs": 83,
+      "startedAt": "2026-10-27T18:08:39 EET",
+      "parameters": [],
+      "error": "",
+      "stack": ""
+    },
+    {
+      "method": "uiTestTeardown",
+      "status": "PASS",
+      "durationMs": 4,
+      "startedAt": "2026-10-27T18:08:39 EET",
+      "parameters": [],
+      "error": "",
+      "stack": ""
+    },
+    {
+      "method": "testTeardown",
+      "status": "PASS",
+      "durationMs": 1,
+      "startedAt": "2026-10-27T18:08:39 EET",
+      "parameters": [],
+      "error": "",
+      "stack": ""
+    },
+    {
+      "method": "testSetup",
+      "status": "PASS",
+      "durationMs": 86,
+      "startedAt": "2026-10-27T18:08:39 EET",
+      "parameters": [],
+      "error": "",
+      "stack": ""
+    },
+    {
+      "method": "uiTestTeardown",
+      "status": "PASS",
+      "durationMs": 3,
+      "startedAt": "2026-10-27T18:08:39 EET",
+      "parameters": [],
+      "error": "",
+      "stack": ""
+    },
+    {
+      "method": "testTeardown",
+      "status": "PASS",
+      "durationMs": 1,
+      "startedAt": "2026-10-27T18:08:39 EET",
+      "parameters": [],
+      "error": "",
+      "stack": ""
+    },
+    {
+      "method": "testSetup",
+      "status": "PASS",
+      "durationMs": 76,
+      "startedAt": "2026-10-27T18:08:39 EET",
+      "parameters": [],
+      "error": "",
+      "stack": ""
+    },
+    {
+      "method": "uiTestTeardown",
+      "status": "PASS",
+      "durationMs": 4,
+      "startedAt": "2026-10-27T18:08:39 EET",
+      "parameters": [],
+      "error": "",
+      "stack": ""
+    },
+    {
+      "method": "testTeardown",
+      "status": "PASS",
+      "durationMs": 1,
+      "startedAt": "2026-10-27T18:08:40 EET",
+      "parameters": [],
+      "error": "",
+      "stack": ""
+    },
+    {
+      "method": "testSetup",
+      "status": "PASS",
+      "durationMs": 88,
+      "startedAt": "2026-10-27T18:08:40 EET",
+      "parameters": [],
+      "error": "",
+      "stack": ""
+    },
+    {
+      "method": "uiTestTeardown",
+      "status": "PASS",
+      "durationMs": 3,
+      "startedAt": "2026-10-27T18:08:40 EET",
+      "parameters": [],
+      "error": "",
+      "stack": ""
+    },
+    {
+      "method": "testTeardown",
+      "status": "PASS",
+      "durationMs": 1,
+      "startedAt": "2026-10-27T18:08:40 EET",
+      "parameters": [],
+      "error": "",
+      "stack": ""
+    },
+    {
+      "method": "testSetup",
+      "status": "PASS",
+      "durationMs": 79,
+      "startedAt": "2026-10-27T18:08:40 EET",
+      "parameters": [],
+      "error": "",
+      "stack": ""
+    },
+    {
+      "method": "uiTestTeardown",
+      "status": "PASS",
+      "durationMs": 4,
+      "startedAt": "2026-10-27T18:08:40 EET",
+      "parameters": [],
+      "error": "",
+      "stack": ""
+    },
+    {
+      "method": "testTeardown",
+      "status": "PASS",
+      "durationMs": 1,
+      "startedAt": "2026-10-27T18:08:40 EET",
+      "parameters": [],
+      "error": "",
+      "stack": ""
+    },
+    {
+      "method": "testSetup",
+      "status": "PASS",
+      "durationMs": 74,
+      "startedAt": "2026-10-27T18:08:40 EET",
+      "parameters": [],
+      "error": "",
+      "stack": ""
+    },
+    {
+      "method": "uiTestTeardown",
+      "status": "PASS",
+      "durationMs": 3,
+      "startedAt": "2026-10-27T18:08:40 EET",
+      "parameters": [],
+      "error": "",
+      "stack": ""
+    },
+    {
+      "method": "testTeardown",
+      "status": "PASS",
+      "durationMs": 1,
+      "startedAt": "2026-10-27T18:08:40 EET",
+      "parameters": [],
+      "error": "",
+      "stack": ""
+    },
+    {
+      "method": "testSetup",
+      "status": "PASS",
+      "durationMs": 76,
+      "startedAt": "2026-10-27T18:08:40 EET",
+      "parameters": [],
+      "error": "",
+      "stack": ""
+    },
+    {
+      "method": "uiTestTeardown",
+      "status": "PASS",
+      "durationMs": 3,
+      "startedAt": "2026-10-27T18:08:40 EET",
+      "parameters": [],
+      "error": "",
+      "stack": ""
+    },
+    {
+      "method": "testTeardown",
+      "status": "PASS",
+      "durationMs": 1,
+      "startedAt": "2026-10-27T18:08:40 EET",
+      "parameters": [],
+      "error": "",
+      "stack": ""
+    },
+    {
+      "method": "testSetup",
+      "status": "PASS",
+      "durationMs": 76,
+      "startedAt": "2026-10-27T18:08:40 EET",
+      "parameters": [],
+      "error": "",
+      "stack": ""
+    },
+    {
+      "method": "uiTestTeardown",
+      "status": "PASS",
+      "durationMs": 4,
+      "startedAt": "2026-10-27T18:08:41 EET",
+      "parameters": [],
+      "error": "",
+      "stack": ""
+    },
+    {
+      "method": "testTeardown",
+      "status": "PASS",
+      "durationMs": 1,
+      "startedAt": "2026-10-27T18:08:41 EET",
+      "parameters": [],
+      "error": "",
+      "stack": ""
+    },
+    {
+      "method": "testSetup",
+      "status": "PASS",
+      "durationMs": 73,
+      "startedAt": "2026-10-27T18:08:41 EET",
+      "parameters": [],
+      "error": "",
+      "stack": ""
+    },
+    {
+      "method": "uiTestTeardown",
+      "status": "PASS",
+      "durationMs": 3,
+      "startedAt": "2026-10-27T18:08:41 EET",
+      "parameters": [],
+      "error": "",
+      "stack": ""
+    },
+    {
+      "method": "testTeardown",
+      "status": "PASS",
+      "durationMs": 1,
+      "startedAt": "2026-10-27T18:08:41 EET",
+      "parameters": [],
+      "error": "",
+      "stack": ""
+    },
+    {
+      "method": "testSetup",
+      "status": "PASS",
+      "durationMs": 80,
+      "startedAt": "2026-10-27T18:08:41 EET",
+      "parameters": [],
+      "error": "",
+      "stack": ""
+    },
+    {
+      "method": "uiTestTeardown",
+      "status": "PASS",
+      "durationMs": 3,
+      "startedAt": "2026-10-27T18:08:41 EET",
+      "parameters": [],
+      "error": "",
+      "stack": ""
+    },
+    {
+      "method": "testTeardown",
+      "status": "PASS",
+      "durationMs": 0,
+      "startedAt": "2026-10-27T18:08:41 EET",
+      "parameters": [],
+      "error": "",
+      "stack": ""
+    },
+    {
+      "method": "testSetup",
+      "status": "PASS",
+      "durationMs": 72,
+      "startedAt": "2026-10-27T18:08:41 EET",
+      "parameters": [],
+      "error": "",
+      "stack": ""
+    },
+    {
+      "method": "uiTestTeardown",
+      "status": "PASS",
+      "durationMs": 2,
+      "startedAt": "2026-10-27T18:08:41 EET",
+      "parameters": [],
+      "error": "",
+      "stack": ""
+    },
+    {
+      "method": "testTeardown",
+      "status": "PASS",
+      "durationMs": 1,
+      "startedAt": "2026-10-27T18:08:41 EET",
+      "parameters": [],
+      "error": "",
+      "stack": ""
+    },
+    {
+      "method": "testSetup",
+      "status": "PASS",
+      "durationMs": 75,
+      "startedAt": "2026-10-27T18:08:41 EET",
+      "parameters": [],
+      "error": "",
+      "stack": ""
+    },
+    {
+      "method": "uiTestTeardown",
+      "status": "PASS",
+      "durationMs": 3,
+      "startedAt": "2026-10-27T18:08:41 EET",
+      "parameters": [],
+      "error": "",
+      "stack": ""
+    },
+    {
+      "method": "testTeardown",
+      "status": "PASS",
+      "durationMs": 1,
+      "startedAt": "2026-10-27T18:08:41 EET",
+      "parameters": [],
+      "error": "",
+      "stack": ""
+    },
+    {
+      "method": "testSetup",
+      "status": "PASS",
+      "durationMs": 81,
+      "startedAt": "2026-10-27T18:08:41 EET",
+      "parameters": [],
+      "error": "",
+      "stack": ""
+    },
+    {
+      "method": "uiTestTeardown",
+      "status": "PASS",
+      "durationMs": 4,
+      "startedAt": "2026-10-27T18:08:42 EET",
+      "parameters": [],
+      "error": "",
+      "stack": ""
+    },
+    {
+      "method": "testTeardown",
+      "status": "PASS",
+      "durationMs": 1,
+      "startedAt": "2026-10-27T18:08:42 EET",
+      "parameters": [],
+      "error": "",
+      "stack": ""
+    },
+    {
+      "method": "testSetup",
+      "status": "PASS",
+      "durationMs": 72,
+      "startedAt": "2026-10-27T18:08:42 EET",
+      "parameters": [],
+      "error": "",
+      "stack": ""
+    },
+    {
+      "method": "uiTestTeardown",
+      "status": "PASS",
+      "durationMs": 4,
+      "startedAt": "2026-10-27T18:08:42 EET",
+      "parameters": [],
+      "error": "",
+      "stack": ""
+    },
+    {
+      "method": "testTeardown",
+      "status": "PASS",
+      "durationMs": 1,
+      "startedAt": "2026-10-27T18:08:42 EET",
+      "parameters": [],
+      "error": "",
+      "stack": ""
+    },
+    {
+      "method": "testSetup",
+      "status": "PASS",
+      "durationMs": 87,
+      "startedAt": "2026-10-27T18:08:42 EET",
+      "parameters": [],
+      "error": "",
+      "stack": ""
+    },
+    {
+      "method": "uiTestTeardown",
+      "status": "PASS",
+      "durationMs": 3,
+      "startedAt": "2026-10-27T18:08:42 EET",
+      "parameters": [],
+      "error": "",
+      "stack": ""
+    },
+    {
+      "method": "testTeardown",
+      "status": "PASS",
+      "durationMs": 1,
+      "startedAt": "2026-10-27T18:08:42 EET",
+      "parameters": [],
+      "error": "",
+      "stack": ""
+    },
+    {
+      "method": "cleanupResponsiveData",
+      "status": "PASS",
+      "durationMs": 34905,
+      "startedAt": "2026-10-27T18:08:42 EET",
+      "parameters": [],
+      "error": "",
+      "stack": ""
+    },
+    {
+      "method": "classTeardown",
+      "status": "PASS",
+      "durationMs": 6,
+      "startedAt": "2026-10-27T18:09:17 EET",
+      "parameters": [],
+      "error": "",
+      "stack": ""
+    }
+  ]
+}

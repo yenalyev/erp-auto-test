@@ -185,7 +185,7 @@ public class RelocationFiltersPage extends BasePage {
     }
 
     public void product(String name, Long id) { autocomplete("Виріб", name, id, "productIds"); }
-    public void equipment(String name, Long id) { autocomplete("Обладнання", name, id, "equipmentModelIds"); }
+    public void equipment(String name, Long id) { autocomplete("Майно", name, id, "equipmentModelIds"); }
 
     public void historyStatus(String label) {
         expectedStates = switch (label) {
@@ -213,7 +213,7 @@ public class RelocationFiltersPage extends BasePage {
     public void type(String type) {
         expected.put("type", type);
         var response = listAction(() -> field("Тип").locator("[data-slot='toggle-group-item']")
-                .filter(new Locator.FilterOptions().setHasText(type.equals("RESOURCE") ? "Ресурси" : "Обладнання"))
+                .filter(new Locator.FilterOptions().setHasText(type.equals("RESOURCE") ? "Ресурси" : "Майно"))
                 .click());
         io.qameta.allure.Allure.addAttachment("Запит журналу після вибору " + type, response.url());
     }

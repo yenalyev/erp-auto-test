@@ -1,0 +1,20 @@
+{
+  "endpoint": "http://tcm.local",
+  "verified": {
+    "REQ-MSHP": {
+      "featureDbId": 180,
+      "acDbId": 872,
+      "caseIds": {
+        "TC-MSHP-UI-010": 2148
+      }
+    },
+    "REQ-MSHP-EXCEL": {
+      "featureDbId": 186,
+      "acDbId": 926,
+      "caseIds": {
+        "TC-MSHP-XLSX-UI-003": 2244,
+        "TC-MSHP-XLSX-UI-005": 2246
+      }
+    }
+  }
+}

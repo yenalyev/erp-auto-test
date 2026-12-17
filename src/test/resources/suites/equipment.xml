@@ -17,11 +17,16 @@
 
     <test name="Equipment API">
         <classes>
+            <class name="com.erp.tests.functional.equipment.KitReceiptApiTest"/>
             <class name="com.erp.tests.functional.equipment.EquipmentCommentApiTest"/>
+            <class name="com.erp.tests.functional.equipment.EquipmentAssignmentHistoryApiTest"/>
             <class name="com.erp.tests.functional.equipment.EquipmentRestoreHistoryApiTest"/>
             <class name="com.erp.tests.functional.equipment.EquipmentSelectorContractTest"/>
+            <class name="com.erp.tests.functional.equipment.EquipmentTerminologyApiTest"/>
             <class name="com.erp.tests.functional.equipment.EquipmentInventoryCreateTest"/>
             <class name="com.erp.tests.functional.equipment.EquipmentQuantityApiTest"/>
+            <class name="com.erp.tests.functional.equipment.EquipmentBulkEditApiTest"/>
+            <class name="com.erp.tests.functional.equipment.EquipmentServiceRequestApiTest"/>
             <class name="com.erp.tests.functional.equipment.EquipmentCategoryCrudApiTest"/>
             <class name="com.erp.tests.functional.equipment.EquipmentDictionaryApiTest"/>
             <class name="com.erp.tests.functional.equipment.EquipmentModelArchiveApiTest"/>
@@ -31,13 +36,19 @@
 
     <test name="Equipment UI">
         <classes>
+            <class name="com.erp.tests.ui.KitReceiptUiTest"/>
             <class name="com.erp.tests.ui.EquipmentCommentUiTest"/>
+            <class name="com.erp.tests.ui.EquipmentAssignmentHistoryUiTest"/>
             <class name="com.erp.tests.ui.EquipmentAssigneeFilterUITest"/>
             <class name="com.erp.tests.ui.EquipmentCreateUITest"/>
             <class name="com.erp.tests.ui.EquipmentQuantityUiTest"/>
+            <class name="com.erp.tests.ui.EquipmentBulkEditUiTest"/>
+            <class name="com.erp.tests.ui.EquipmentServiceRequestUiTest"/>
             <class name="com.erp.tests.ui.EquipmentKindHintUiTest"/>
             <class name="com.erp.tests.ui.EquipmentGroupSortUITest"/>
+            <class name="com.erp.tests.ui.EquipmentRowClickUiTest"/>
             <class name="com.erp.tests.ui.EquipmentDictionaryUiTest"/>
+            <class name="com.erp.tests.ui.EquipmentTerminologyUiTest"/>
             <class name="com.erp.tests.ui.EquipmentModelArchiveUiTest"/>
             <class name="com.erp.tests.ui.EquipmentRelocationUITest"/>
             <class name="com.erp.tests.ui.EquipmentHistoryOnOperationsUiTest"/>

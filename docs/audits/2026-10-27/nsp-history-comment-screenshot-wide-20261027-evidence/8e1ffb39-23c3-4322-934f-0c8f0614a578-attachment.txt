@@ -1,0 +1,16 @@
+HTTP/1.1 200 OK
+Cache-Control=no-cache, no-store, max-age=0, must-revalidate
+Content-Length=1431
+Content-Type=application/json
+Date=Tue, 27 Oct 2026 11:45:32 GMT
+Expires=0
+Pragma=no-cache
+Strict-Transport-Security=max-age=31536000 ; includeSubDomains
+Vary=Origin
+Vary=Access-Control-Request-Method
+Vary=Access-Control-Request-Headers
+X-Content-Type-Options=nosniff
+X-Frame-Options=DENY
+X-Xss-Protection=0
+
+{"id":26209,"version":0,"type":"RESOURCE","state":"AUTO_FINISHED","description":"erp-auto-test external receive","invoiceNumber":"INV-REL-31c0e791-db4f-4609-90f2-8e1137683d42","items":[{"resource":{"active":true,"assetCategory":"REGULAR","category":null,"id":6049,"imagePath":null,"name":null,"notes":null,"properties":null,"resourceFaitaAlias":null,"unit":null,"updatedAt":null},"amount":30.0,"batches":[{"id":49262,"amount":30.0,"batchUuid":"4b9b7d9d-19a0-4b88-841d-0fa589170f8b","batchNumber":"rel-batch-040028b6-0798-40f7-896b-db226c1de464","isProduced":false,"paidAmount":null,"accResourceId":null}]}],"equipmentItems":[],"sender":{"id":2360,"name":" ПП \"Українська підшипникова компанія\"","kind":"LOCATION","features":["RELOCATIONS"],"parentId":null},"recipient":{"id":1,"name":"ПМ Алькатрас","kind":"LOCATION","features":["TASKS","CREWS","PRODUCE","EQUIPMENT","RELOCATIONS"],"parentId":3215},"orderId":null,"parcelId":null,"relocationTaskId":null,"relocationTaskOrderId":null,"date":"2026-10-27","receivedAt":"2026-10-27T09:45:32.323330043Z","canGenerateInvoice":false,"hasExternalInvoicePhoto":false,"isPaidByCash":null,"paidAmount":null,"sendingPersonName":null,"sendingPersonRank":null,"receivingPersonName":null,"receivingPersonRank":null,"sendName":null,"receiveName":null,"files":[],"createdAt":"2026-10-27T11:45:32.323937492Z","updatedAt":"2026-10-27T11:45:32.323937492Z"}

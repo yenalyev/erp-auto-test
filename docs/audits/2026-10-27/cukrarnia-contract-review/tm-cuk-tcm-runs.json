@@ -1,0 +1,30 @@
+{
+  "featureId": "REQ-MFG-CUK-EDIT",
+  "environment": "dev",
+  "classification": "TEST_DEFECT_FIXED",
+  "remoteRunId": "tm-cuk-dev-20261027104504",
+  "executions": {
+    "PASS": 13,
+    "FAIL": 0
+  },
+  "cases": {
+    "PASS": 11,
+    "FAIL": 0
+  },
+  "destinations": [
+    {
+      "destination": "prod",
+      "runId": 174,
+      "status": "COMPLETED",
+      "itemsVerified": 11,
+      "url": "http://tcm.lab/test-runs/174"
+    },
+    {
+      "destination": "stage",
+      "runId": 235,
+      "status": "COMPLETED",
+      "itemsVerified": 11,
+      "url": "http://localhost:18100/test-runs/235"
+    }
+  ]
+}

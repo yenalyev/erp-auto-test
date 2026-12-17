@@ -1,0 +1,16 @@
+HTTP/1.1 200 OK
+Cache-Control=no-cache, no-store, max-age=0, must-revalidate
+Content-Length=721
+Content-Type=application/json
+Date=Tue, 27 Oct 2026 11:32:14 GMT
+Expires=0
+Pragma=no-cache
+Strict-Transport-Security=max-age=31536000 ; includeSubDomains
+Vary=Origin
+Vary=Access-Control-Request-Method
+Vary=Access-Control-Request-Headers
+X-Content-Type-Options=nosniff
+X-Frame-Options=DENY
+X-Xss-Protection=0
+
+{"id":5289,"name":"ua-6d4b0070-1 бат-loc_1793100639995_T3","alias":null,"items":[{"id":16485,"resource":{"active":true,"assetCategory":"REGULAR","category":{"id":6,"name":"Боєприпас"},"id":6042,"imagePath":null,"name":"ua-6d4b0070_1793100642240_T3","notes":null,"properties":[],"resourceFaitaAlias":null,"unit":{"id":1,"name":"штуки","shortName":"шт","active":true},"updatedAt":"2026-10-27T11:30:42.321480Z"},"amount":0.00000,"bookedAmount":null,"weight":0,"alertLimit":null,"version":3}],"parent":null,"kind":"LOCATION","features":["RELOCATIONS"],"milUnitType":"BATALION","milUnitNumber":1,"relation":"INTERNAL","active":false,"identifierNumber":null,"accessMode":"FULL_ACCESS","nameForInvoices":null}

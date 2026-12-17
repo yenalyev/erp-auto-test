@@ -1,0 +1,215 @@
+{
+  "sync": {
+    "baseUrl": "http://localhost:18100",
+    "feature": {
+      "created": true,
+      "updated": false
+    },
+    "acceptanceCriteria": {
+      "created": [
+        "AC-01",
+        "AC-02",
+        "AC-03"
+      ],
+      "updated": []
+    },
+    "testCases": {
+      "created": [
+        "TC-DEF-XLSX-001",
+        "TC-DEF-XLSX-002",
+        "TC-DEF-XLSX-003",
+        "TC-DEF-XLSX-004",
+        "TC-DEF-XLSX-005",
+        "TC-DEF-XLSX-006",
+        "TC-DEF-XLSX-007",
+        "TC-DEF-XLSX-008",
+        "TC-DEF-XLSX-009",
+        "TC-DEF-XLSX-010",
+        "TC-DEF-XLSX-011"
+      ],
+      "updated": []
+    },
+    "verification": {
+      "featureId": "REQ-DEF-ATT-REG",
+      "parentFeatureId": "REQ-DEF",
+      "status": "ACTIVE",
+      "documentationLength": 957,
+      "documentationSha256": "26967c0f482c89d88cc7bfbdedf1c02d5006d3f718bf7c0026d20a885619514f",
+      "sourceDocumentationSha256": "26967c0f482c89d88cc7bfbdedf1c02d5006d3f718bf7c0026d20a885619514f",
+      "requiredAcPresent": true,
+      "managedAcCount": 3,
+      "managedCaseCount": 11,
+      "automatedCaseCount": 11,
+      "manualCaseCount": 0,
+      "allCasesPresent": true,
+      "documentationMatchesSource": true,
+      "testCases": {
+        "TC-DEF-XLSX-001": {
+          "featureId": "REQ-DEF-ATT-REG",
+          "acId": "AC-01",
+          "status": "ACTIVE",
+          "apiAutomationIds": [],
+          "uiAutomationIds": [
+            "TC-DEF-XLSX-001"
+          ],
+          "stepCount": 1
+        },
+        "TC-DEF-XLSX-002": {
+          "featureId": "REQ-DEF-ATT-REG",
+          "acId": "AC-02",
+          "status": "ACTIVE",
+          "apiAutomationIds": [],
+          "uiAutomationIds": [
+            "TC-DEF-XLSX-002"
+          ],
+          "stepCount": 1
+        },
+        "TC-DEF-XLSX-003": {
+          "featureId": "REQ-DEF-ATT-REG",
+          "acId": "AC-02",
+          "status": "ACTIVE",
+          "apiAutomationIds": [],
+          "uiAutomationIds": [
+            "TC-DEF-XLSX-003"
+          ],
+          "stepCount": 1
+        },
+        "TC-DEF-XLSX-004": {
+          "featureId": "REQ-DEF-ATT-REG",
+          "acId": "AC-02",
+          "status": "ACTIVE",
+          "apiAutomationIds": [],
+          "uiAutomationIds": [
+            "TC-DEF-XLSX-004"
+          ],
+          "stepCount": 1
+        },
+        "TC-DEF-XLSX-005": {
+          "featureId": "REQ-DEF-ATT-REG",
+          "acId": "AC-02",
+          "status": "ACTIVE",
+          "apiAutomationIds": [],
+          "uiAutomationIds": [
+            "TC-DEF-XLSX-005"
+          ],
+          "stepCount": 1
+        },
+        "TC-DEF-XLSX-006": {
+          "featureId": "REQ-DEF-ATT-REG",
+          "acId": "AC-02",
+          "status": "ACTIVE",
+          "apiAutomationIds": [],
+          "uiAutomationIds": [
+            "TC-DEF-XLSX-006"
+          ],
+          "stepCount": 1
+        },
+        "TC-DEF-XLSX-007": {
+          "featureId": "REQ-DEF-ATT-REG",
+          "acId": "AC-02",
+          "status": "ACTIVE",
+          "apiAutomationIds": [],
+          "uiAutomationIds": [
+            "TC-DEF-XLSX-007"
+          ],
+          "stepCount": 1
+        },
+        "TC-DEF-XLSX-008": {
+          "featureId": "REQ-DEF-ATT-REG",
+          "acId": "AC-02",
+          "status": "ACTIVE",
+          "apiAutomationIds": [],
+          "uiAutomationIds": [
+            "TC-DEF-XLSX-008"
+          ],
+          "stepCount": 1
+        },
+        "TC-DEF-XLSX-009": {
+          "featureId": "REQ-DEF-ATT-REG",
+          "acId": "AC-03",
+          "status": "ACTIVE",
+          "apiAutomationIds": [],
+          "uiAutomationIds": [
+            "TC-DEF-XLSX-009"
+          ],
+          "stepCount": 1
+        },
+        "TC-DEF-XLSX-010": {
+          "featureId": "REQ-DEF-ATT-REG",
+          "acId": "AC-03",
+          "status": "ACTIVE",
+          "apiAutomationIds": [],
+          "uiAutomationIds": [
+            "TC-DEF-XLSX-010"
+          ],
+          "stepCount": 1
+        },
+        "TC-DEF-XLSX-011": {
+          "featureId": "REQ-DEF-ATT-REG",
+          "acId": "AC-01",
+          "status": "ACTIVE",
+          "apiAutomationIds": [],
+          "uiAutomationIds": [
+            "TC-DEF-XLSX-011"
+          ],
+          "stepCount": 1
+        }
+      }
+    }
+  },
+  "feature": {
+    "id": 157,
+    "featureId": "REQ-DEF-ATT-REG",
+    "title": "Регресія журналу й експорту браку при зміні вкладень",
+    "description": "Існуючі DefectExcelExportUiTest: збереження поведінки журналу та XLSX; не покриття AC вкладень.",
+    "documentation": "# Регресія списку й експорту браку при зміні вкладень\n\nScope: існуючі сценарії `DefectExcelExportUiTest`, без зміни їхніх очікувань.\nЦе контроль збереження чинної поведінки журналу; ці перевірки не доводять AC вкладень.\nTC-DEF-XLSX-001…011 до цього прогону не знайдені в обох TCM.\n\n| AC | Контрольна поведінка |\n|---|---|\n| AC-01 | XLSX відтворює власні записи журналу й усі сторінки; інша локація виключена; експорт не змінює брак або запас. |\n| AC-02 | Фільтри ресурсу, типів, списання, включного періоду та їх перетин, зміна й скидання відображені у вмісті XLSX; порожня вибірка містить лише заголовки. |\n| AC-03 | У «Експорт даних → Брак» вибраний період застосовується до всіх локацій; порожній період блокує кнопку, повний активує. |\n\nЗв'язки: AC-01 → TC-DEF-XLSX-001,011; AC-02 → TC-DEF-XLSX-002…008;\nAC-03 → TC-DEF-XLSX-009,010. Код і назви методів — у наявному тестовому класі.\nПідтримуваний suite: `defect-excel-export`, також `ui`, `regression`.\n",
+    "module": "DEF",
+    "priority": "HIGH",
+    "status": "ACTIVE",
+    "treeDepth": 1,
+    "parentFeatureId": "REQ-DEF",
+    "acceptanceCriteria": [
+      {
+        "id": 760,
+        "acId": "AC-01",
+        "text": "XLSX відтворює власні записи журналу й усі сторінки; інша локація виключена; експорт не змінює брак або запас.",
+        "featureDbId": 157,
+        "featureId": "REQ-DEF-ATT-REG",
+        "featureTitle": "Регресія журналу й експорту браку при зміні вкладень",
+        "testIds": [
+          "TC-DEF-XLSX-001",
+          "TC-DEF-XLSX-011"
+        ]
+      },
+      {
+        "id": 761,
+        "acId": "AC-02",
+        "text": "Фільтри ресурсу, типів, списання, включного періоду та їх перетин, зміна й скидання відображені у вмісті XLSX; порожня вибірка містить лише заголовки.",
+        "featureDbId": 157,
+        "featureId": "REQ-DEF-ATT-REG",
+        "featureTitle": "Регресія журналу й експорту браку при зміні вкладень",
+        "testIds": [
+          "TC-DEF-XLSX-002",
+          "TC-DEF-XLSX-003",
+          "TC-DEF-XLSX-004",
+          "TC-DEF-XLSX-005",
+          "TC-DEF-XLSX-006",
+          "TC-DEF-XLSX-007",
+          "TC-DEF-XLSX-008"
+        ]
+      },
+      {
+        "id": 762,
+        "acId": "AC-03",
+        "text": "У «Експорт даних → Брак» вибраний період застосовується до всіх локацій; порожній період блокує кнопку, повний активує.",
+        "featureDbId": 157,
+        "featureId": "REQ-DEF-ATT-REG",
+        "featureTitle": "Регресія журналу й експорту браку при зміні вкладень",
+        "testIds": [
+          "TC-DEF-XLSX-009",
+          "TC-DEF-XLSX-010"
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,16 @@
+HTTP/1.1 200 OK
+Cache-Control=no-cache, no-store, max-age=0, must-revalidate
+Content-Length=651
+Content-Type=application/json
+Date=Tue, 27 Oct 2026 11:24:45 GMT
+Expires=0
+Pragma=no-cache
+Strict-Transport-Security=max-age=31536000 ; includeSubDomains
+Vary=Origin
+Vary=Access-Control-Request-Method
+Vary=Access-Control-Request-Headers
+X-Content-Type-Options=nosniff
+X-Frame-Options=DENY
+X-Xss-Protection=0
+
+{"id":1105,"start":"2026-10-27","end":"2026-10-27","workerQty":2,"product":"NSP-Awesome Rubber Gloves-591211","amount":2.00000,"description":"Змінений опис <b>текст</b> & «виріб» 8bd87882-8993-4ac7-9145-a2719df7b0e1","status":"DONE","storage":{"id":1,"name":"ПМ Алькатрас"},"resourceUsageList":[{"id":3369,"resource":{"id":6039,"name":null},"amount":2.00000,"unit":{"id":null,"name":null,"shortName":null,"active":true},"batchUuid":null,"batchName":null},{"id":3370,"resource":{"id":6040,"name":null},"amount":3.00000,"unit":{"id":null,"name":null,"shortName":null,"active":true},"batchUuid":null,"batchName":null}]}

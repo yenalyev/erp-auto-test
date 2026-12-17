@@ -1,0 +1,75 @@
+{
+  "suite": "inventory-stock-r3",
+  "environment": "dev",
+  "testng": {
+    "statuses": {
+      "PASS": 2
+    },
+    "total": "2"
+  },
+  "configuration": [],
+  "cleanup": [
+    "archived location 14825",
+    "archived location 14826",
+    "archived location 14827",
+    "archived location 14830",
+    "archived location 14831",
+    "archived location 14832"
+  ],
+  "attachments": [
+    {
+      "testId": "TC-INV-COMMENTS-UI-008",
+      "title": "Admin opening comment on stock",
+      "file": "inventory-stock-r3/TC-INV-COMMENTS-UI-008-097569be-494a-4649-af55-a72473ab897b-attachment.png"
+    },
+    {
+      "testId": "TC-INV-COMMENTS-UI-008",
+      "title": "Admin opening comment on count page",
+      "file": "inventory-stock-r3/TC-INV-COMMENTS-UI-008-32e59698-ad00-4991-a297-4b374add2676-attachment.png"
+    },
+    {
+      "testId": "TC-INV-COMMENTS-UI-008",
+      "title": "TC-INV-COMMENTS-UI-008 - final state",
+      "file": "inventory-stock-r3/TC-INV-COMMENTS-UI-008-90db0d60-4399-4cab-899c-1b4c8ec8b6d9-attachment.png"
+    },
+    {
+      "testId": "TC-INV-COMMENTS-UI-007",
+      "title": "Pending request before opening the card",
+      "file": "inventory-stock-r3/TC-INV-COMMENTS-UI-007-651a85e9-5abf-48c4-b4e6-0566b43f84fc-attachment.png"
+    },
+    {
+      "testId": "TC-INV-COMMENTS-UI-007",
+      "title": "inventory-request-pending",
+      "file": "inventory-stock-r3/TC-INV-COMMENTS-UI-007-8a6af3e3-c84f-4d50-8766-b235fcc01c7b-attachment.png"
+    },
+    {
+      "testId": "TC-INV-COMMENTS-UI-007",
+      "title": "inventory-request-rejected",
+      "file": "inventory-stock-r3/TC-INV-COMMENTS-UI-007-2dd69151-98c0-4fd3-8c70-a79829a6cdac-attachment.png"
+    },
+    {
+      "testId": "TC-INV-COMMENTS-UI-007",
+      "title": "inventory-request-last",
+      "file": "inventory-stock-r3/TC-INV-COMMENTS-UI-007-65dd83c9-3a6d-47c8-9ec6-3791d8be8eae-attachment.png"
+    },
+    {
+      "testId": "TC-INV-COMMENTS-UI-007",
+      "title": "TC-INV-COMMENTS-UI-007 - final state",
+      "file": "inventory-stock-r3/TC-INV-COMMENTS-UI-007-1cd36529-7ae2-497a-bbad-4f87012c622d-attachment.png"
+    }
+  ],
+  "results": [
+    {
+      "testCaseId": "TC-INV-COMMENTS-UI-007",
+      "status": "PASS",
+      "durationMs": 23258,
+      "executedAt": "2026-12-02T17:02:18"
+    },
+    {
+      "testCaseId": "TC-INV-COMMENTS-UI-008",
+      "status": "PASS",
+      "durationMs": 19932,
+      "executedAt": "2026-12-02T17:02:59"
+    }
+  ]
+}

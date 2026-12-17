@@ -1,0 +1,151 @@
+{
+  "manifests": [
+    {
+      "receives": {},
+      "operations": {},
+      "marker": "exp-01353a0a",
+      "resources": [
+        {
+          "id": 18280,
+          "name": "exp-01353a0a-raw_1797407769337_T1"
+        },
+        {
+          "id": 18281,
+          "name": "exp-01353a0a-second_1797407769675_T1"
+        }
+      ],
+      "locations": [
+        {
+          "id": 17024,
+          "name": "exp-01353a0a-a-loc_1797407768115_T1"
+        },
+        {
+          "id": 17025,
+          "name": "exp-01353a0a-control-loc_1797407768585_T1"
+        },
+        {
+          "id": 17026,
+          "name": "exp-01353a0a-supplier-loc_1797407768907_T1"
+        }
+      ]
+    },
+    {
+      "receives": {},
+      "operations": {},
+      "marker": "exp-09b36ec6",
+      "resources": [
+        {
+          "name": "exp-09b36ec6-raw_1797408096594_T1",
+          "id": 18282
+        },
+        {
+          "name": "exp-09b36ec6-second_1797408096984_T1",
+          "id": 18283
+        }
+      ],
+      "locations": [
+        {
+          "name": "exp-09b36ec6-a-loc_1797408093214_T1",
+          "id": 17027
+        },
+        {
+          "name": "exp-09b36ec6-control-loc_1797408095507_T1",
+          "id": 17028
+        },
+        {
+          "name": "exp-09b36ec6-supplier-loc_1797408095890_T1",
+          "id": 17029
+        }
+      ]
+    },
+    {
+      "operations": {},
+      "marker": "exp-280cb7ff",
+      "resources": [
+        {
+          "id": 18284,
+          "name": "exp-280cb7ff-raw_1797408402222_T1"
+        },
+        {
+          "id": 18285,
+          "name": "exp-280cb7ff-second_1797408402578_T1"
+        }
+      ],
+      "locations": [
+        {
+          "id": 17030,
+          "name": "exp-280cb7ff-a-loc_1797408398701_T1"
+        },
+        {
+          "id": 17031,
+          "name": "exp-280cb7ff-control-loc_1797408400952_T1"
+        },
+        {
+          "id": 17032,
+          "name": "exp-280cb7ff-supplier-loc_1797408401385_T1"
+        }
+      ],
+      "receives": {}
+    },
+    {
+      "receives": {},
+      "locations": [
+        {
+          "name": "exp-31a443eb-a-loc_1797408604027_T1",
+          "id": 17033
+        },
+        {
+          "name": "exp-31a443eb-control-loc_1797408606354_T1",
+          "id": 17034
+        },
+        {
+          "name": "exp-31a443eb-supplier-loc_1797408606803_T1",
+          "id": 17035
+        }
+      ],
+      "resources": [
+        {
+          "name": "exp-31a443eb-raw_1797408607604_T1",
+          "id": 18286
+        },
+        {
+          "name": "exp-31a443eb-second_1797408608217_T1",
+          "id": 18287
+        }
+      ],
+      "marker": "exp-31a443eb",
+      "operations": {}
+    },
+    {
+      "receives": {},
+      "operations": {},
+      "marker": "exp-8666b07b",
+      "resources": [
+        {
+          "id": 18278,
+          "name": "exp-8666b07b-raw_1797407646370_T1"
+        },
+        {
+          "id": 18279,
+          "name": "exp-8666b07b-second_1797407646815_T1"
+        }
+      ],
+      "locations": [
+        {
+          "id": 17021,
+          "name": "exp-8666b07b-a-loc_1797407642646_T1"
+        },
+        {
+          "id": 17022,
+          "name": "exp-8666b07b-control-loc_1797407645118_T1"
+        },
+        {
+          "id": 17023,
+          "name": "exp-8666b07b-supplier-loc_1797407645543_T1"
+        }
+      ]
+    }
+  ],
+  "configurationFailures": 0,
+  "allCleanupMethods": "PASS; fixture performs GET 404 for removed expenses and GET active=false for created locations/resources"
+}

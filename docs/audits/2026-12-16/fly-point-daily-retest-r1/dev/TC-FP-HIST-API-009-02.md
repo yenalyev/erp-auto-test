@@ -1,0 +1,5 @@
+# Історія точки 17163
+
+```json
+{"content":[{"date":"2026-12-16","resource":{"id":18346,"name":"fp-history-point-incident-_1797416837201_T1"},"unit":"шт","totalIn":10.00000,"totalOut":3.00000,"balanceStart":null,"balanceEnd":7.00000,"operations":[{"id":287077,"dateTime":"2026-12-16T10:27:19.140615Z","resource":{"id":18346,"name":"fp-history-point-incident-_1797416837201_T1"},"unit":"шт","operation":"INCIDENT_WRITE_OFF_INV","operationSource":"INVENTORY","operationId":89,"otherStorage":null,"amount":3.00000,"direction":"OUT","balanceAfter":7.00000,"comment":"fp-history-point-incident-18346"},{"id":287074,"dateTime":"2026-12-15T22:00:00Z","resource":{"id":18346,"name":"fp-history-point-incident-_1797416837201_T1"},"unit":"шт","operation":"ADDED","operationSource":"RELOCATION","operationId":33229,"otherStorage":{"id":17165,"name":"fp-history-supplier--loc_1797416660355_T1"},"amount":10.00000,"direction":"IN","balanceAfter":10.00000,"comment":"erp-auto-test external receive"}]}],"page":{"size":100,"number":0,"totalElements":1,"totalPages":1}}
+```

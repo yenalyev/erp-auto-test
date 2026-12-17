@@ -1,0 +1,5 @@
+# SUPPLIER_INVOICE_GET
+
+```
+{"id":202,"supplier":{"id":17262,"name":"invoice-import-control-loc_1797417325032_T3"},"number":"IP8efac5b8581f-together","documentDate":"2026-12-16","status":"CANCELLED","comment":null,"services":[{"id":17263,"name":"IP8efac5b8581f-service-loc_1797417329515_T3"}],"lines":[{"id":237,"position":0,"kind":"RESOURCE","resourceId":18387,"equipmentModelId":null,"itemName":"IP8efac5b8581f Alpha","unit":"шт","accResourceId":"IP8efac5b8581f Alpha","amount":4.00000,"unitPrice":null,"nomenclatureCode":null,"documentUnit":null,"grade":null,"sum":null,"manualSum":null,"matched":0,"matches":[],"units":[]}],"files":[],"declared":4.00000,"matched":0,"unit":"шт","awaitingGoods":false,"closedAt":null,"closedBy":null,"cancelledAt":"2026-12-16T10:35:34.073798Z","cancelledBy":"vector","createdAt":"2026-12-16T10:35:29.922713Z","createdBy":"vector","version":5,"operations":[],"closeBlockedBy":"FORBIDDEN","reopened":true,"sourceReceipt":{"relocationId":33280,"date":"2026-12-16","documentStatus":"OPTIONAL"},"review":{"ready":false,"attention":[],"incompleteKits":[]}}
+```

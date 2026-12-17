@@ -1,0 +1,33 @@
+{
+  "projectId": 1,
+  "remoteRunId": "cpma-1271-adjacent-dev-20261212-r2",
+  "environment": "dev",
+  "suite": "relocation-export-columns",
+  "runName": "Експорт назв з накладних в Excel — dev",
+  "results": [
+    {
+      "testCaseId": "TC-REL-COL-API-001",
+      "status": "PASS",
+      "durationMs": 6972,
+      "errorMessage": ""
+    },
+    {
+      "testCaseId": "TC-REL-COL-API-002",
+      "status": "PASS",
+      "durationMs": 31681,
+      "errorMessage": ""
+    },
+    {
+      "testCaseId": "TC-REL-COL-API-005",
+      "status": "PASS",
+      "durationMs": 3845,
+      "errorMessage": ""
+    },
+    {
+      "testCaseId": "TC-REL-COL-API-006",
+      "status": "PASS",
+      "durationMs": 1003,
+      "errorMessage": ""
+    }
+  ]
+}

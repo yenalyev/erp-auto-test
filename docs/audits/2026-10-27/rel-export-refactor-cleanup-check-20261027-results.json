@@ -1,0 +1,50 @@
+{
+  "remoteRunId": "rel-export-refactor-cleanup-check-20261027",
+  "environment": "dev",
+  "backendUrl": "https://dev.cukerochka.sbs/server",
+  "testngTotals": {
+    "ignored": "0",
+    "total": "1",
+    "passed": "1",
+    "failed": "0",
+    "skipped": "0"
+  },
+  "interrupted": false,
+  "rawMethods": [
+    {
+      "className": "com.erp.tests.functional.relocation.RelocationBatchTechMapExportTest",
+      "method": "oneResourceExportsOneRowPerProducedBatchWithItsTechMap",
+      "status": "PASS",
+      "message": ""
+    }
+  ],
+  "configurationFailures": [],
+  "rawCounts": {
+    "PASS": 1
+  },
+  "caseCounts": {
+    "PASS": 1
+  },
+  "invocations": [
+    {
+      "testCaseId": "TC-REL-XLS-002",
+      "status": "PASS",
+      "durationMs": 5876,
+      "executedAt": "2026-10-27T14:08:14",
+      "errorMessage": null,
+      "attachments": [
+        "docs\\audits\\2026-10-27\\rel-export-refactor-cleanup-check-20261027-evidence\\TC-REL-XLS-002-81e35b1f-c53e-4a57-8bb6-fb53ade14b59-attachment.xlsx"
+      ],
+      "fullName": "com.erp.tests.functional.relocation.RelocationBatchTechMapExportTest.oneResourceExportsOneRowPerProducedBatchWithItsTechMap"
+    }
+  ],
+  "results": [
+    {
+      "testCaseId": "TC-REL-XLS-002",
+      "status": "PASS",
+      "durationMs": 5876,
+      "executedAt": "2026-10-27T14:08:14",
+      "errorMessage": null
+    }
+  ]
+}

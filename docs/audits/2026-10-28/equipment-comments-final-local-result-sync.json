@@ -1,0 +1,115 @@
+{
+  "importResponse": {
+    "runId": 335,
+    "matched": 8,
+    "created": 8,
+    "updated": 0,
+    "skippedManual": 0,
+    "skippedOutOfScope": 0,
+    "unmatched": [],
+    "outOfScope": []
+  },
+  "readback": {
+    "id": 335,
+    "name": "AUTO Обладнання: коментарі — final — 28.10.2026",
+    "status": "COMPLETED",
+    "environment": "dev",
+    "version": null,
+    "assignee": "autotest",
+    "testPlanId": 80,
+    "testPlanName": "AUTO TP REQ-EQU-COMMENT",
+    "startedAt": "2026-10-28T15:21:15.060157",
+    "completedAt": "2026-10-28T15:21:15.784965",
+    "createdAt": "2026-10-28T15:21:15.060842",
+    "items": [
+      {
+        "id": 21672,
+        "testId": "TC-EQC-API-006",
+        "title": "Причина списання не обходить доступ",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-EQC-API-006",
+        "executedAt": "2026-10-28T17:14:23"
+      },
+      {
+        "id": 21673,
+        "testId": "TC-EQC-UI-001",
+        "title": "Причина списання: placeholder, валідація та скасування",
+        "status": "FAIL",
+        "actualResult": "[]: Multiple Failures (1 failure)\n-- failure 1 --\nexpected: \"Причина списання\"\n but was: \"Вкажіть причину\"\nat EquipmentCommentUiTest.writeOffRequiresReasonAndCanBeCancelled(EquipmentCommentUiTest.java:38)",
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-EQC-UI-001",
+        "executedAt": "2026-10-28T17:18:52"
+      },
+      {
+        "id": 21674,
+        "testId": "TC-EQC-UI-002",
+        "title": "Введення причини списання та reload",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-EQC-UI-002",
+        "executedAt": "2026-10-28T17:18:31"
+      },
+      {
+        "id": 21675,
+        "testId": "TC-EQC-UI-003",
+        "title": "Опціональний коментар статусних операцій",
+        "status": "FAIL",
+        "actualResult": "['\\n                Зняти зі списання\\n              ', '\\n                RETIRED\\n              ']: Expecting any element of:\n  []\nto satisfy the given assertions requirements but none did:",
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-EQC-UI-003",
+        "executedAt": "2026-10-28T17:16:19"
+      },
+      {
+        "id": 21676,
+        "testId": "TC-EQC-UI-004",
+        "title": "Опціональні примітки закріплення та повернення",
+        "status": "FAIL",
+        "actualResult": "[]: Expecting any element of:\n  [EquipmentHistoryResponse(dateTime=2026-10-28T15:15:00.369Z, equipment=SimpleEntityResponse(id=2489, name=eqcomment-2d19ff04 assignment, notes=null), storage=SimpleEntityResponse(id=6034, name=eqcomment-2d19ff04-source-loc_1793200488497_T3, notes=null), operation=RETURNED, message=Основний засіб eqcomment-2d19ff04 assignment інв.номер INV-c13a577b-9ffc-47a6-bf48-d6bfe04242c9 повернуто, invoiceNumber=null, invoiceDownloadUrl=null, comment=null),\n    EquipmentHistoryResponse(dateTime=2026-10-28T15:14:59.230Z, equipment=SimpleEntityResponse(id=2489, name=eqcomment-2d19ff04 assignment, notes=null), storage=SimpleEntityResponse(id=6034, name=eqcomment-2d19ff04-source-loc_1793200488497_T3, notes=null), operation=ASSIGNED, message=Основний засіб eqcomment-2d19ff04 assignment інв.номер INV-c13a577b-9ffc-47a6-bf48-d6bfe04242c9 закріплено за eqcomment-2d19ff04-employee, invoiceNumber=null, invoiceDownloadUrl=null, comment=null),\n    EquipmentHistoryResponse(dateTime=2026-10-28T15:14:51.768Z, equipment=SimpleEntityResponse(id=2489, name=eqcomment-2d19ff04 assignment, notes=null), storage=SimpleEntityResponse(id=6034, name=eqcomment-2d19ff04-source-loc_1793200488497_T3, notes=null), operation=ADDED, message=Додано основний засіб eqcomment-2d19ff04 assignment, інв.номер INV-c13a577b-9ffc-47a6-bf48-d6bfe04242c9, invoiceNumber=null, invoiceDownloadUrl=null, comment",
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-EQC-UI-004",
+        "executedAt": "2026-10-28T17:14:51"
+      },
+      {
+        "id": 21677,
+        "testId": "TC-EQC-UI-005",
+        "title": "Опціональний коментар у формі надходження",
+        "status": "FAIL",
+        "actualResult": "[]: Expecting any element of:\n  [EquipmentHistoryResponse(dateTime=2026-10-28T15:17:01.579Z, equipment=SimpleEntityResponse(id=2501, name=eqcomment-92a2ce2f ui-receipt-16813cc0-7bd2-4d0b-bca7-cee9eab5179a, notes=null), storage=SimpleEntityResponse(id=6056, name=eqcomment-92a2ce2f-source-loc_1793200607576_T3, notes=null), operation=ADDED, message=Додано основний засіб eqcomment-92a2ce2f ui-receipt-16813cc0-7bd2-4d0b-bca7-cee9eab5179a, інв.номер EQ-2026-1612, invoiceNumber=null, invoiceDownloadUrl=null, comment=null)]\nto satisfy the given assertions requirements but none did:\n\nEquipmentHistoryResponse(dateTime=2026-10-28T15:17:01.579Z, equipment=SimpleEntityResponse(id=2501, name=eqcomment-92a2ce2f ui-receipt-16813cc0-7bd2-4d0b-bca7-cee9eab5179a, notes=null), storage=SimpleEntityResponse(id=6056, name=eqcomment-92a2ce2f-source-loc_1793200607576_T3, notes=null), operation=ADDED, message=Додано основний засіб eqcomment-92a2ce2f ui-receipt-16813cc0-7bd2-4d0b-bca7-cee9eab5179a, інв.номер EQ-2026-1612, invoiceNumber=null, invoiceDownloadUrl=null, comment=null)\nerror: org.opentest4j.AssertionFailedError: \nexpected: \"eqcomment-92a2ce2f Отримано без пошкоджень\"\n but was: null\nat com.erp.tests.ui.EquipmentCommentUiTest.lambda$receiptOffersOptionalComment$2(EquipmentCommentUiTest.java:167)\nat com.erp.tests.ui.EquipmentCommentUiTest.receiptOffersOptionalComment(EquipmentCommentUiTest.java:166)\n",
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-EQC-UI-005",
+        "executedAt": "2026-10-28T17:16:49"
+      },
+      {
+        "id": 21678,
+        "testId": "TC-EQC-UI-006",
+        "title": "Коментар передачі через реальну форму",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-EQC-UI-006",
+        "executedAt": "2026-10-28T17:18:09"
+      },
+      {
+        "id": 21679,
+        "testId": "TC-EQC-UI-007",
+        "title": "Опціональний коментар у формі приймання обладнання",
+        "status": "FAIL",
+        "actualResult": "[]: Error {\n  message='Timeout 30000ms exceeded.\n  name='TimeoutError\n  stack='TimeoutError: Timeout 30000ms exceeded.\n    at ProgressController.run (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-2224137263385034875\\package\\lib\\server\\progress.js:75:26)\n    at Frame.click (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-2224137263385034875\\package\\lib\\server\\frames.js:1021:23)\n    at FrameDispatcher.click (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-2224137263385034875\\package\\lib\\server\\dispatchers\\frameDispatcher.js:159:30)\n    at FrameDispatcher._handleCommand (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-2224137263385034875\\package\\lib\\server\\dispatchers\\dispatcher.js:94:40)\n    at DispatcherConnection.dispatch (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-2224137263385034875\\package\\lib\\server\\dispatchers\\dispatcher.js:361:39)\n}\nCall log:\n-   - waiting for locator(\"label\").filter(new Locator.FilterOptions().setHasText(\"Обладнання\")).locator(\"xpath=following::button[1]\").first()",
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-EQC-UI-007",
+        "executedAt": "2026-10-28T17:17:16"
+      }
+    ]
+  }
+}

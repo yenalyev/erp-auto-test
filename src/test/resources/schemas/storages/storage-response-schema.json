@@ -43,6 +43,9 @@
     "nameForInvoices": {
       "type": ["string", "null"]
     },
+    "provider": {
+      "type": ["string", "null"]
+    },
     "orderHub": {
       "type": ["boolean", "null"]
     }

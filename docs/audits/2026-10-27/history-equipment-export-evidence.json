@@ -1,0 +1,26 @@
+{
+  "testCaseId": "TC-HIST-TABS-UI-023",
+  "status": "PASS",
+  "environment": "dev",
+  "equipmentHistoryCount": 4,
+  "equipmentHistoryOperations": [
+    "ADDED",
+    "ADDED",
+    "ADDED",
+    "ADDED"
+  ],
+  "equipmentLocations": {
+    "erp-test-equipment-220477": "hist-tabs-access-parent--loc_1793104161594_T1",
+    "erp-test-equipment-164321": "hist-tabs-access-a--loc_1793104162282_T1",
+    "erp-test-equipment-168236": "hist-tabs-access-b--loc_1793104167083_T1",
+    "erp-test-equipment-221228": "hist-tabs-access-grandchild--loc_1793104202141_T1"
+  },
+  "equipmentExportAvailable": false,
+  "equipmentXlsxVerified": false,
+  "equipmentPhaseExportRequests": 0,
+  "resourceControlExportRequests": 1,
+  "resourceControlRows": 1,
+  "resourceControlAmount": 7,
+  "resourceControlUrl": "https://dev.cukerochka.sbs/server/api/v1/export-analytics/export-operation-history?start=2026-10-27&end=2026-10-28&storage=5390",
+  "resourceControlSha256": "8760df759767b4ec8e70119bca21010091ed8594e408ab02a928a0bd41c51603"
+}

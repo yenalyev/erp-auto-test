@@ -1,0 +1,74 @@
+Request method:	POST
+Request URI:	https://dev.cukerochka.sbs/server/api/v1/global-plans/81/decompose
+Proxy:			<none>
+Request params:	<none>
+Query params:	<none>
+Form params:	<none>
+Path params:	<none>
+Headers:		Accept=application/json, application/javascript, text/javascript, text/json
+				Content-Type=application/json
+Cookies: <redacted>
+Multiparts:		<none>
+Body:
+{
+    "blocks": [
+        {
+            "items": [
+                {
+                    "resourceId": 7063,
+                    "assignments": [
+                        {
+                            "storageId": 7140,
+                            "technologicalMapId": 3058,
+                            "amount": 10
+                        }
+                    ]
+                },
+                {
+                    "resourceId": 7065,
+                    "assignments": [
+                        {
+                            "storageId": 7141,
+                            "technologicalMapId": 3060,
+                            "amount": 5
+                        }
+                    ]
+                },
+                {
+                    "resourceId": 7066,
+                    "assignments": [
+                        {
+                            "storageId": 7141,
+                            "technologicalMapId": 3061,
+                            "amount": 6
+                        }
+                    ]
+                },
+                {
+                    "resourceId": 7067,
+                    "assignments": [
+                        {
+                            "storageId": 7141,
+                            "technologicalMapId": 3062,
+                            "amount": 7
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "items": [
+                {
+                    "resourceId": 7064,
+                    "assignments": [
+                        {
+                            "storageId": 7140,
+                            "technologicalMapId": 3059,
+                            "amount": 20
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

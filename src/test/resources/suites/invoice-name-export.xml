@@ -1,0 +1,16 @@
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<!-- Maintained invoice-name export feature regression; no unrelated ERP writes. -->
+<suite name="Invoice names in Excel exports" parallel="none" verbose="1" configfailurepolicy="continue">
+    <listeners>
+        <listener class-name="com.erp.listeners.TcmScopeListener"/>
+        <listener class-name="com.erp.listeners.TcmReportListener"/>
+        <listener class-name="com.erp.listeners.RunProgressListener"/>
+        <listener class-name="com.erp.listeners.TestCaseIdListener"/>
+    </listeners>
+    <test name="Invoice name API and UI exports">
+        <classes>
+            <class name="com.erp.tests.functional.relocation.InvoiceNameExportApiTest"/>
+            <class name="com.erp.tests.ui.InvoiceNameExportUiTest"/>
+        </classes>
+    </test>
+</suite>

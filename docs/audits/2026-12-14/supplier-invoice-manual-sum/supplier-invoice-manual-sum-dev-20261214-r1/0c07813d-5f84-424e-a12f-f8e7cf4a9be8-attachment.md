@@ -1,0 +1,5 @@
+# Create invoice
+
+```
+{"id":115,"supplier":{"id":16296,"name":"invoice-import-control-loc_1797262425865_T1"},"number":"IP8be1fd52b3b5-positions-control","documentDate":"2026-12-14","status":"DRAFT","comment":null,"services":[{"id":16297,"name":"IP8be1fd52b3b5-service-loc_1797262430709_T1"}],"lines":[{"id":133,"position":0,"kind":"RESOURCE","resourceId":18016,"equipmentModelId":null,"itemName":"IP8be1fd52b3b5 Alpha","unit":"шт","accResourceId":null,"amount":1.0,"unitPrice":null,"nomenclatureCode":null,"documentUnit":null,"grade":null,"sum":null,"manualSum":null,"matched":0,"matches":[],"units":[]}],"files":[{"id":53,"name":"invoice.png","contentType":"image/png","createdAt":"2026-12-14T15:33:50.948057751Z","createdBy":"vector"}],"declared":1.0,"matched":0,"unit":"шт","awaitingGoods":false,"closedAt":null,"closedBy":null,"cancelledAt":null,"cancelledBy":null,"createdAt":"2026-12-14T15:33:50.939701791Z","createdBy":"vector","version":1,"operations":["EDIT","IDENTIFY","DELETE","ENTER","MATCH","CANCEL"],"closeBlockedBy":"FORBIDDEN","reopened":false,"sourceReceipt":null,"review":{"ready":false,"attention":[],"incompleteKits":[]}}
+```

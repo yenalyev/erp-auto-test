@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testng-results ignored="0" total="1" passed="0" failed="1" skipped="0">
+  <reporter-output>
+  </reporter-output>
+  <suite started-at="2026-10-28T16:51:35 EET" name="Surefire suite" finished-at="2026-10-28T16:53:02 EET" duration-ms="86316">
+    <groups>
+    </groups>
+    <test started-at="2026-10-28T16:51:35 EET" name="Surefire test" finished-at="2026-10-28T16:53:02 EET" duration-ms="86316">
+      <class name="com.erp.tests.ui.TechMapGraphUiTest">
+        <test-method is-config="true" signature="globalSetup()[pri:0, instance:com.erp.tests.ui.TechMapGraphUiTest@5961e92d]" started-at="2026-10-28T16:51:00 EET" name="globalSetup" finished-at="2026-10-28T16:51:35 EET" duration-ms="35628" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- globalSetup -->
+        <test-method is-config="true" signature="baseTestClassSetup()[pri:0, instance:com.erp.tests.ui.TechMapGraphUiTest@5961e92d]" started-at="2026-10-28T16:51:36 EET" name="baseTestClassSetup" finished-at="2026-10-28T16:51:36 EET" duration-ms="275" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- baseTestClassSetup -->
+        <test-method is-config="true" signature="seedGraph()[pri:0, instance:com.erp.tests.ui.TechMapGraphUiTest@5961e92d]" started-at="2026-10-28T16:51:36 EET" name="seedGraph" finished-at="2026-10-28T16:52:33 EET" duration-ms="56914" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- seedGraph -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.TechMapGraphUiTest@5961e92d]" started-at="2026-10-28T16:52:33 EET" name="testSetup" finished-at="2026-10-28T16:52:34 EET" duration-ms="1162" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method is-config="true" signature="loginGraphAdmin()[pri:0, instance:com.erp.tests.ui.TechMapGraphUiTest@5961e92d]" started-at="2026-10-28T16:52:35 EET" name="loginGraphAdmin" finished-at="2026-10-28T16:52:35 EET" duration-ms="693" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- loginGraphAdmin -->
+        <test-method signature="defaultAlternativeGraphExpandsNestedRecipe()[pri:0, instance:com.erp.tests.ui.TechMapGraphUiTest@5961e92d]" started-at="2026-10-28T16:52:35 EET" name="defaultAlternativeGraphExpandsNestedRecipe" finished-at="2026-10-28T16:52:48 EET" duration-ms="12858" status="FAIL">
+          <exception class="org.opentest4j.AssertionFailedError">
+            <message>
+              <![CDATA[Locator expected to have count: 6
+Received: 4
+
+Call log:
+  - Locator.expect with timeout 5000ms
+  - waiting for locator("internal:attr=[data-testid=\"tech-map-graph-dialog\"]").locator(".react-flow__node")
+    8 × locator resolved to 4 elements
+      - unexpected value "4"]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[org.opentest4j.AssertionFailedError: Locator expected to have count: 6
+Received: 4
+
+Call log:
+  - Locator.expect with timeout 5000ms
+  - waiting for locator("internal:attr=[data-testid=\"tech-map-graph-dialog\"]").locator(".react-flow__node")
+    8 × locator resolved to 4 elements
+      - unexpected value "4"
+at com.microsoft.playwright.impl.AssertionsBase.expectImpl(AssertionsBase.java:74)
+at com.microsoft.playwright.impl.AssertionsBase.expectImpl(AssertionsBase.java:50)
+at com.microsoft.playwright.impl.LocatorAssertionsImpl.hasCount(LocatorAssertionsImpl.java:209)
+at com.microsoft.playwright.assertions.LocatorAssertions.hasCount(LocatorAssertions.java:1634)
+at com.erp.tests.ui.TechMapGraphUiTest.defaultAlternativeGraphExpandsNestedRecipe(TechMapGraphUiTest.java:110)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:686)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
+at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
+at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:992)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)
+at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)
+at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+at org.testng.TestRunner.privateRun(TestRunner.java:739)
+at org.testng.TestRunner.run(TestRunner.java:614)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+at org.testng.TestNG.runSuites(TestNG.java:1112)
+at org.testng.TestNG.run(TestNG.java:1079)
+at org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:155)
+at org.apache.maven.surefire.testng.TestNGDirectoryTestSuite.executeSingleClass(TestNGDirectoryTestSuite.java:102)
+at org.apache.maven.surefire.testng.TestNGDirectoryTestSuite.execute(TestNGDirectoryTestSuite.java:91)
+at org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:137)
+at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+]]>
+            </full-stacktrace>
+          </exception> <!-- org.opentest4j.AssertionFailedError -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- defaultAlternativeGraphExpandsNestedRecipe -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.TechMapGraphUiTest@5961e92d]" started-at="2026-10-28T16:52:49 EET" name="uiTestTeardown" finished-at="2026-10-28T16:52:49 EET" duration-ms="54" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.TechMapGraphUiTest@5961e92d]" started-at="2026-10-28T16:52:49 EET" name="testTeardown" finished-at="2026-10-28T16:52:49 EET" duration-ms="4" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="cleanupGraph()[pri:0, instance:com.erp.tests.ui.TechMapGraphUiTest@5961e92d]" started-at="2026-10-28T16:52:49 EET" name="cleanupGraph" finished-at="2026-10-28T16:53:02 EET" duration-ms="12718" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupGraph -->
+        <test-method is-config="true" signature="classTeardown()[pri:0, instance:com.erp.tests.ui.TechMapGraphUiTest@5961e92d]" started-at="2026-10-28T16:53:02 EET" name="classTeardown" finished-at="2026-10-28T16:53:02 EET" duration-ms="31" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- classTeardown -->
+        <test-method is-config="true" signature="globalTeardown()[pri:0, instance:com.erp.tests.ui.TechMapGraphUiTest@5961e92d]" started-at="2026-10-28T16:53:02 EET" name="globalTeardown" finished-at="2026-10-28T16:53:19 EET" duration-ms="17073" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- globalTeardown -->
+      </class> <!-- com.erp.tests.ui.TechMapGraphUiTest -->
+    </test> <!-- Surefire test -->
+  </suite> <!-- Surefire suite -->
+</testng-results>

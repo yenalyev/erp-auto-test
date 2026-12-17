@@ -1,0 +1,5 @@
+# Історія точки 17456
+
+```json
+{"content":[{"date":"2026-12-16","resource":{"id":18510,"name":"fp-history-low-value-_1797424718920_T3"},"unit":"шт","totalIn":10.00000,"totalOut":3.00000,"balanceStart":null,"balanceEnd":7.00000,"operations":[{"id":287613,"dateTime":"2026-12-15T22:00:00Z","resource":{"id":18510,"name":"fp-history-low-value-_1797424718920_T3"},"unit":"шт","operation":"LOW_VALUE_WRITE_OFF","operationSource":"LOW_VALUE_WRITE_OFF","operationId":290,"otherStorage":null,"amount":3.00000,"direction":"OUT","balanceAfter":7.00000,"comment":"Списання малоцінних ресурсів #290"},{"id":287610,"dateTime":"2026-12-15T22:00:00Z","resource":{"id":18510,"name":"fp-history-low-value-_1797424718920_T3"},"unit":"шт","operation":"ADDED","operationSource":"RELOCATION","operationId":33410,"otherStorage":{"id":17458,"name":"fp-history-supplier--loc_1797424438646_T3"},"amount":10.00000,"direction":"IN","balanceAfter":10.00000,"comment":"erp-auto-test external receive"}]}],"page":{"size":100,"number":0,"totalElements":1,"totalPages":1}}
+```

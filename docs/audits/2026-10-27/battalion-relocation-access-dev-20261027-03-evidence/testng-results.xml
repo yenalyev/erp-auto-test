@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testng-results ignored="0" total="3" passed="2" failed="1" skipped="0">
+  <reporter-output>
+  </reporter-output>
+  <suite started-at="2026-10-27T15:26:17 EET" name="Battalion relocation access" finished-at="2026-10-27T15:30:22 EET" duration-ms="244784">
+    <groups>
+    </groups>
+    <test started-at="2026-10-27T15:26:17 EET" name="Keeper opens battalion journal with scoped grants" finished-at="2026-10-27T15:30:22 EET" duration-ms="244784">
+      <class name="com.erp.tests.ui.BattalionRelocationAccessUiTest">
+        <test-method is-config="true" signature="globalSetup()[pri:0, instance:com.erp.tests.ui.BattalionRelocationAccessUiTest@11787b64]" started-at="2026-10-27T15:25:57 EET" name="globalSetup" finished-at="2026-10-27T15:26:17 EET" duration-ms="20544" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- globalSetup -->
+        <test-method is-config="true" signature="baseTestClassSetup()[pri:0, instance:com.erp.tests.ui.BattalionRelocationAccessUiTest@11787b64]" started-at="2026-10-27T15:26:17 EET" name="baseTestClassSetup" finished-at="2026-10-27T15:26:34 EET" duration-ms="17096" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- baseTestClassSetup -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.BattalionRelocationAccessUiTest@11787b64]" started-at="2026-10-27T15:26:34 EET" name="testSetup" finished-at="2026-10-27T15:26:35 EET" duration-ms="338" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="keeperFullSubtreeOpensBattalion()[pri:0, instance:com.erp.tests.ui.BattalionRelocationAccessUiTest@11787b64]" started-at="2026-10-27T15:26:35 EET" name="keeperFullSubtreeOpensBattalion" finished-at="2026-10-27T15:27:44 EET" duration-ms="68542" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- keeperFullSubtreeOpensBattalion -->
+        <test-method is-config="true" signature="cleanupScenario()[pri:0, instance:com.erp.tests.ui.BattalionRelocationAccessUiTest@11787b64]" started-at="2026-10-27T15:27:44 EET" name="cleanupScenario" finished-at="2026-10-27T15:28:15 EET" duration-ms="31594" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupScenario -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.BattalionRelocationAccessUiTest@11787b64]" started-at="2026-10-27T15:28:15 EET" name="uiTestTeardown" finished-at="2026-10-27T15:28:15 EET" duration-ms="33" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.BattalionRelocationAccessUiTest@11787b64]" started-at="2026-10-27T15:28:15 EET" name="testTeardown" finished-at="2026-10-27T15:28:15 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.BattalionRelocationAccessUiTest@11787b64]" started-at="2026-10-27T15:28:15 EET" name="testSetup" finished-at="2026-10-27T15:28:16 EET" duration-ms="294" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="keeperLocationOpensBattalion()[pri:0, instance:com.erp.tests.ui.BattalionRelocationAccessUiTest@11787b64]" started-at="2026-10-27T15:28:16 EET" name="keeperLocationOpensBattalion" finished-at="2026-10-27T15:28:54 EET" duration-ms="38223" status="FAIL">
+          <exception class="org.assertj.core.error.AssertJMultipleFailuresError">
+            <message>
+              <![CDATA[
+Multiple Failures (2 failures)
+-- failure 1 --
+[Exact API IDs В дорозі] 
+Expecting actual:
+  [26398L, 26395L]
+to contain exactly in any order:
+  [26395L]
+but the following elements were unexpected:
+  [26398L]
+at BattalionRelocationAccessUiTest.apiTab(BattalionRelocationAccessUiTest.java:181)
+-- failure 2 --
+[Exact UI row count В дорозі] 
+expected: 1
+ but was: 2
+at BattalionRelocationAccessUiTest.lambda$uiTab$9(BattalionRelocationAccessUiTest.java:194)]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[org.assertj.core.error.AssertJMultipleFailuresError: 
+Multiple Failures (2 failures)
+-- failure 1 --
+[Exact API IDs В дорозі] 
+Expecting actual:
+  [26398L, 26395L]
+to contain exactly in any order:
+  [26395L]
+but the following elements were unexpected:
+  [26398L]
+at BattalionRelocationAccessUiTest.apiTab(BattalionRelocationAccessUiTest.java:181)
+-- failure 2 --
+[Exact UI row count В дорозі] 
+expected: 1
+ but was: 2
+at BattalionRelocationAccessUiTest.lambda$uiTab$9(BattalionRelocationAccessUiTest.java:194)
+at com.erp.tests.ui.BattalionRelocationAccessUiTest.verify(BattalionRelocationAccessUiTest.java:169)
+at com.erp.tests.ui.BattalionRelocationAccessUiTest.keeperLocationOpensBattalion(BattalionRelocationAccessUiTest.java:55)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:686)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
+at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
+at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:992)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)
+at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)
+at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+at org.testng.TestRunner.privateRun(TestRunner.java:739)
+at org.testng.TestRunner.run(TestRunner.java:614)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+at org.testng.TestNG.runSuites(TestNG.java:1112)
+at org.testng.TestNG.run(TestNG.java:1079)
+at org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:308)
+at org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:71)
+at org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:113)
+at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+]]>
+            </full-stacktrace>
+          </exception> <!-- org.assertj.core.error.AssertJMultipleFailuresError -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- keeperLocationOpensBattalion -->
+        <test-method is-config="true" signature="cleanupScenario()[pri:0, instance:com.erp.tests.ui.BattalionRelocationAccessUiTest@11787b64]" started-at="2026-10-27T15:28:54 EET" name="cleanupScenario" finished-at="2026-10-27T15:29:17 EET" duration-ms="23086" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupScenario -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.BattalionRelocationAccessUiTest@11787b64]" started-at="2026-10-27T15:29:17 EET" name="uiTestTeardown" finished-at="2026-10-27T15:29:17 EET" duration-ms="7" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.BattalionRelocationAccessUiTest@11787b64]" started-at="2026-10-27T15:29:17 EET" name="testTeardown" finished-at="2026-10-27T15:29:17 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.BattalionRelocationAccessUiTest@11787b64]" started-at="2026-10-27T15:29:17 EET" name="testSetup" finished-at="2026-10-27T15:29:17 EET" duration-ms="180" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="keeperLocationSubtreeOpensBattalion()[pri:0, instance:com.erp.tests.ui.BattalionRelocationAccessUiTest@11787b64]" started-at="2026-10-27T15:29:17 EET" name="keeperLocationSubtreeOpensBattalion" finished-at="2026-10-27T15:29:54 EET" duration-ms="36759" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- keeperLocationSubtreeOpensBattalion -->
+        <test-method is-config="true" signature="cleanupScenario()[pri:0, instance:com.erp.tests.ui.BattalionRelocationAccessUiTest@11787b64]" started-at="2026-10-27T15:29:54 EET" name="cleanupScenario" finished-at="2026-10-27T15:30:22 EET" duration-ms="27557" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupScenario -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.BattalionRelocationAccessUiTest@11787b64]" started-at="2026-10-27T15:30:22 EET" name="uiTestTeardown" finished-at="2026-10-27T15:30:22 EET" duration-ms="24" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.BattalionRelocationAccessUiTest@11787b64]" started-at="2026-10-27T15:30:22 EET" name="testTeardown" finished-at="2026-10-27T15:30:22 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="retryCleanup()[pri:0, instance:com.erp.tests.ui.BattalionRelocationAccessUiTest@11787b64]" started-at="2026-10-27T15:30:22 EET" name="retryCleanup" finished-at="2026-10-27T15:30:22 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- retryCleanup -->
+        <test-method is-config="true" signature="classTeardown()[pri:0, instance:com.erp.tests.ui.BattalionRelocationAccessUiTest@11787b64]" started-at="2026-10-27T15:30:22 EET" name="classTeardown" finished-at="2026-10-27T15:30:22 EET" duration-ms="60" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- classTeardown -->
+        <test-method is-config="true" signature="globalTeardown()[pri:0, instance:com.erp.tests.ui.BattalionRelocationAccessUiTest@11787b64]" started-at="2026-10-27T15:30:22 EET" name="globalTeardown" finished-at="2026-10-27T15:30:25 EET" duration-ms="2397" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- globalTeardown -->
+      </class> <!-- com.erp.tests.ui.BattalionRelocationAccessUiTest -->
+    </test> <!-- Keeper opens battalion journal with scoped grants -->
+  </suite> <!-- Battalion relocation access -->
+</testng-results>

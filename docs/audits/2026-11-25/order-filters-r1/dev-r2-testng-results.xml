@@ -1,0 +1,700 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testng-results ignored="0" total="7" passed="1" failed="6" skipped="0">
+  <reporter-output>
+  </reporter-output>
+  <suite started-at="2026-11-25T17:47:49 EET" name="Order filters" finished-at="2026-11-25T17:49:40 EET" duration-ms="110708">
+    <groups>
+    </groups>
+    <test started-at="2026-11-25T17:47:49 EET" name="Order filters API and UI" finished-at="2026-11-25T17:49:40 EET" duration-ms="110708">
+      <class name="com.erp.tests.ui.OrderFiltersTest">
+        <test-method is-config="true" signature="globalSetup()[pri:0, instance:com.erp.tests.ui.OrderFiltersTest@519c6fcc]" started-at="2026-11-25T17:47:34 EET" name="globalSetup" finished-at="2026-11-25T17:47:49 EET" duration-ms="14927" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- globalSetup -->
+        <test-method is-config="true" signature="baseTestClassSetup()[pri:0, instance:com.erp.tests.ui.OrderFiltersTest@519c6fcc]" started-at="2026-11-25T17:47:49 EET" name="baseTestClassSetup" finished-at="2026-11-25T17:47:49 EET" duration-ms="170" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- baseTestClassSetup -->
+        <test-method is-config="true" signature="prepareFilters()[pri:0, instance:com.erp.tests.ui.OrderFiltersTest@519c6fcc]" started-at="2026-11-25T17:47:49 EET" name="prepareFilters" finished-at="2026-11-25T17:48:34 EET" depends-on-methods="com.erp.tests.ui.BaseUITest.baseTestClassSetup" duration-ms="44390" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- prepareFilters -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.OrderFiltersTest@519c6fcc]" started-at="2026-11-25T17:48:34 EET" name="testSetup" finished-at="2026-11-25T17:48:34 EET" duration-ms="350" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method is-config="true" signature="loginAdmin()[pri:0, instance:com.erp.tests.ui.OrderFiltersTest@519c6fcc]" started-at="2026-11-25T17:48:34 EET" name="loginAdmin" finished-at="2026-11-25T17:48:35 EET" duration-ms="768" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- loginAdmin -->
+        <test-method signature="apiFiltersCannotExposeForeignBattalion()[pri:0, instance:com.erp.tests.ui.OrderFiltersTest@519c6fcc]" started-at="2026-11-25T17:48:35 EET" name="apiFiltersCannotExposeForeignBattalion" finished-at="2026-11-25T17:48:37 EET" duration-ms="1366" status="FAIL">
+          <exception class="org.opentest4j.AssertionFailedError">
+            <message>
+              <![CDATA[
+expected: 200
+ but was: 403]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[org.opentest4j.AssertionFailedError: 
+expected: 200
+ but was: 403
+at com.erp.fixtures.OrderFiltersFixture.query(OrderFiltersFixture.java:85)
+at com.erp.tests.ui.OrderFiltersTest.apiFiltersCannotExposeForeignBattalion(OrderFiltersTest.java:119)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:686)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
+at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
+at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:992)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)
+at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)
+at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+at org.testng.TestRunner.privateRun(TestRunner.java:739)
+at org.testng.TestRunner.run(TestRunner.java:614)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+at org.testng.TestNG.runSuites(TestNG.java:1112)
+at org.testng.TestNG.run(TestNG.java:1079)
+at org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:308)
+at org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:71)
+at org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:113)
+at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+]]>
+            </full-stacktrace>
+          </exception> <!-- org.opentest4j.AssertionFailedError -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- apiFiltersCannotExposeForeignBattalion -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.OrderFiltersTest@519c6fcc]" started-at="2026-11-25T17:48:37 EET" name="uiTestTeardown" finished-at="2026-11-25T17:48:37 EET" duration-ms="24" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.OrderFiltersTest@519c6fcc]" started-at="2026-11-25T17:48:37 EET" name="testTeardown" finished-at="2026-11-25T17:48:37 EET" duration-ms="4" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.OrderFiltersTest@519c6fcc]" started-at="2026-11-25T17:48:37 EET" name="testSetup" finished-at="2026-11-25T17:48:37 EET" duration-ms="247" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method is-config="true" signature="loginAdmin()[pri:0, instance:com.erp.tests.ui.OrderFiltersTest@519c6fcc]" started-at="2026-11-25T17:48:37 EET" name="loginAdmin" finished-at="2026-11-25T17:48:38 EET" duration-ms="745" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- loginAdmin -->
+        <test-method signature="apiResourceSearchReturnsExactOrders()[pri:0, instance:com.erp.tests.ui.OrderFiltersTest@519c6fcc]" started-at="2026-11-25T17:48:38 EET" name="apiResourceSearchReturnsExactOrders" finished-at="2026-11-25T17:48:39 EET" duration-ms="1404" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- apiResourceSearchReturnsExactOrders -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.OrderFiltersTest@519c6fcc]" started-at="2026-11-25T17:48:40 EET" name="uiTestTeardown" finished-at="2026-11-25T17:48:40 EET" duration-ms="22" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.OrderFiltersTest@519c6fcc]" started-at="2026-11-25T17:48:40 EET" name="testTeardown" finished-at="2026-11-25T17:48:40 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.OrderFiltersTest@519c6fcc]" started-at="2026-11-25T17:48:40 EET" name="testSetup" finished-at="2026-11-25T17:48:40 EET" duration-ms="280" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method is-config="true" signature="loginAdmin()[pri:0, instance:com.erp.tests.ui.OrderFiltersTest@519c6fcc]" started-at="2026-11-25T17:48:40 EET" name="loginAdmin" finished-at="2026-11-25T17:48:41 EET" duration-ms="909" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- loginAdmin -->
+        <test-method signature="battalionAutomaticallyIncludesDescendants()[pri:0, instance:com.erp.tests.ui.OrderFiltersTest@519c6fcc]" started-at="2026-11-25T17:48:41 EET" name="battalionAutomaticallyIncludesDescendants" finished-at="2026-11-25T17:48:47 EET" duration-ms="6580" status="FAIL">
+          <exception class="com.microsoft.playwright.PlaywrightException">
+            <message>
+              <![CDATA[Error {
+  message='Error: strict mode violation: getByRole(AriaRole.COMBOBOX).filter(new Locator.FilterOptions().setHas(locator("svg.lucide-warehouse"))) resolved to 2 elements:
+    1) <button type="button" role="combobox" data-slot="button" data-size="default" data-state="closed" aria-expanded="false" data-variant="outline" aria-haspopup="dialog" aria-controls="radix-_r_1_" class="cursor-pointer focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive dark:aria-invalid:border-destructive/50 rounded-[5px] border bg-clip-padding text-sm focus-visible:ring-[3px] aria-invalid:ring-[3px] […>…</button> aka getByRole(AriaRole.COMBOBOX).filter(new Locator.FilterOptions().setHasText("Оберіть склад"))
+    2) <button type="button" role="combobox" data-slot="button" data-size="default" data-state="closed" aria-expanded="false" data-variant="outline" aria-haspopup="dialog" aria-controls="radix-_r_1e_" class="cursor-pointer focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive dark:aria-invalid:border-destructive/50 rounded-[5px] border bg-clip-padding focus-visible:ring-[3px] aria-invalid:ring-[3px] [&_svg:n…>…</button> aka getByRole(AriaRole.COMBOBOX).filter(new Locator.FilterOptions().setHasText("Виберіть"))
+
+  name='Error
+  stack='Error: Error: strict mode violation: getByRole(AriaRole.COMBOBOX).filter(new Locator.FilterOptions().setHas(locator("svg.lucide-warehouse"))) resolved to 2 elements:
+    1) <button type="button" role="combobox" data-slot="button" data-size="default" data-state="closed" aria-expanded="false" data-variant="outline" aria-haspopup="dialog" aria-controls="radix-_r_1_" class="cursor-pointer focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive dark:aria-invalid:border-destructive/50 rounded-[5px] border bg-clip-padding text-sm focus-visible:ring-[3px] aria-invalid:ring-[3px] […>…</button> aka getByRole(AriaRole.COMBOBOX).filter(new Locator.FilterOptions().setHasText("Оберіть склад"))
+    2) <button type="button" role="combobox" data-slot="button" data-size="default" data-state="closed" aria-expanded="false" data-variant="outline" aria-haspopup="dialog" aria-controls="radix-_r_1e_" class="cursor-pointer focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive dark:aria-invalid:border-destructive/50 rounded-[5px] border bg-clip-padding focus-visible:ring-[3px] aria-invalid:ring-[3px] [&_svg:n…>…</button> aka getByRole(AriaRole.COMBOBOX).filter(new Locator.FilterOptions().setHasText("Виберіть"))
+
+    at CRExecutionContext.evaluateWithArguments (C:\Users\gigam\AppData\Local\Temp\playwright-java-14087690651799446643\package\lib\server\chromium\crExecutionContext.js:79:33)
+    at async LongStandingScope._race (C:\Users\gigam\AppData\Local\Temp\playwright-java-14087690651799446643\package\lib\utils\manualPromise.js:96:14)
+    at async evaluateExpression (C:\Users\gigam\AppData\Local\Temp\playwright-java-14087690651799446643\package\lib\server\javascript.js:229:12)
+    at async C:\Users\gigam\AppData\Local\Temp\playwright-java-14087690651799446643\package\lib\server\frames.js:964:22
+    at async Frame.retryWithProgressAndTimeouts (C:\Users\gigam\AppData\Local\Temp\playwright-java-14087690651799446643\package\lib\server\frames.js:934:24)
+    at async C:\Users\gigam\AppData\Local\Temp\playwright-java-14087690651799446643\package\lib\server\frames.js:1022:29
+    at async ProgressController.run (C:\Users\gigam\AppData\Local\Temp\playwright-java-14087690651799446643\package\lib\server\progress.js:79:22)
+    at async FrameDispatcher.click (C:\Users\gigam\AppData\Local\Temp\playwright-java-14087690651799446643\package\lib\server\dispatchers\frameDispatcher.js:159:12)
+    at async LongStandingScope._race (C:\Users\gigam\AppData\Local\Temp\playwright-java-14087690651799446643\package\lib\utils\manualPromise.js:96:14)
+    at async FrameDispatcher._handleCommand (C:\Users\gigam\AppData\Local\Temp\playwright-java-14087690651799446643\package\lib\server\dispatchers\dispatcher.js:96:14)
+}
+Call log:
+-   - waiting for getByRole(AriaRole.COMBOBOX).filter(new Locator.FilterOptions().setHas(locator("svg.lucide-warehouse")))
+]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[com.microsoft.playwright.PlaywrightException: Error {
+  message='Error: strict mode violation: getByRole(AriaRole.COMBOBOX).filter(new Locator.FilterOptions().setHas(locator("svg.lucide-warehouse"))) resolved to 2 elements:
+    1) <button type="button" role="combobox" data-slot="button" data-size="default" data-state="closed" aria-expanded="false" data-variant="outline" aria-haspopup="dialog" aria-controls="radix-_r_1_" class="cursor-pointer focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive dark:aria-invalid:border-destructive/50 rounded-[5px] border bg-clip-padding text-sm focus-visible:ring-[3px] aria-invalid:ring-[3px] […>…</button> aka getByRole(AriaRole.COMBOBOX).filter(new Locator.FilterOptions().setHasText("Оберіть склад"))
+    2) <button type="button" role="combobox" data-slot="button" data-size="default" data-state="closed" aria-expanded="false" data-variant="outline" aria-haspopup="dialog" aria-controls="radix-_r_1e_" class="cursor-pointer focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive dark:aria-invalid:border-destructive/50 rounded-[5px] border bg-clip-padding focus-visible:ring-[3px] aria-invalid:ring-[3px] [&_svg:n…>…</button> aka getByRole(AriaRole.COMBOBOX).filter(new Locator.FilterOptions().setHasText("Виберіть"))
+
+  name='Error
+  stack='Error: Error: strict mode violation: getByRole(AriaRole.COMBOBOX).filter(new Locator.FilterOptions().setHas(locator("svg.lucide-warehouse"))) resolved to 2 elements:
+    1) <button type="button" role="combobox" data-slot="button" data-size="default" data-state="closed" aria-expanded="false" data-variant="outline" aria-haspopup="dialog" aria-controls="radix-_r_1_" class="cursor-pointer focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive dark:aria-invalid:border-destructive/50 rounded-[5px] border bg-clip-padding text-sm focus-visible:ring-[3px] aria-invalid:ring-[3px] […>…</button> aka getByRole(AriaRole.COMBOBOX).filter(new Locator.FilterOptions().setHasText("Оберіть склад"))
+    2) <button type="button" role="combobox" data-slot="button" data-size="default" data-state="closed" aria-expanded="false" data-variant="outline" aria-haspopup="dialog" aria-controls="radix-_r_1e_" class="cursor-pointer focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive dark:aria-invalid:border-destructive/50 rounded-[5px] border bg-clip-padding focus-visible:ring-[3px] aria-invalid:ring-[3px] [&_svg:n…>…</button> aka getByRole(AriaRole.COMBOBOX).filter(new Locator.FilterOptions().setHasText("Виберіть"))
+
+    at CRExecutionContext.evaluateWithArguments (C:\Users\gigam\AppData\Local\Temp\playwright-java-14087690651799446643\package\lib\server\chromium\crExecutionContext.js:79:33)
+    at async LongStandingScope._race (C:\Users\gigam\AppData\Local\Temp\playwright-java-14087690651799446643\package\lib\utils\manualPromise.js:96:14)
+    at async evaluateExpression (C:\Users\gigam\AppData\Local\Temp\playwright-java-14087690651799446643\package\lib\server\javascript.js:229:12)
+    at async C:\Users\gigam\AppData\Local\Temp\playwright-java-14087690651799446643\package\lib\server\frames.js:964:22
+    at async Frame.retryWithProgressAndTimeouts (C:\Users\gigam\AppData\Local\Temp\playwright-java-14087690651799446643\package\lib\server\frames.js:934:24)
+    at async C:\Users\gigam\AppData\Local\Temp\playwright-java-14087690651799446643\package\lib\server\frames.js:1022:29
+    at async ProgressController.run (C:\Users\gigam\AppData\Local\Temp\playwright-java-14087690651799446643\package\lib\server\progress.js:79:22)
+    at async FrameDispatcher.click (C:\Users\gigam\AppData\Local\Temp\playwright-java-14087690651799446643\package\lib\server\dispatchers\frameDispatcher.js:159:12)
+    at async LongStandingScope._race (C:\Users\gigam\AppData\Local\Temp\playwright-java-14087690651799446643\package\lib\utils\manualPromise.js:96:14)
+    at async FrameDispatcher._handleCommand (C:\Users\gigam\AppData\Local\Temp\playwright-java-14087690651799446643\package\lib\server\dispatchers\dispatcher.js:96:14)
+}
+Call log:
+-   - waiting for getByRole(AriaRole.COMBOBOX).filter(new Locator.FilterOptions().setHas(locator("svg.lucide-warehouse")))
+
+at com.microsoft.playwright.impl.WaitableResult.get(WaitableResult.java:56)
+at com.microsoft.playwright.impl.ChannelOwner.runUntil(ChannelOwner.java:132)
+at com.microsoft.playwright.impl.Connection.sendMessage(Connection.java:130)
+at com.microsoft.playwright.impl.ChannelOwner.sendMessage(ChannelOwner.java:118)
+at com.microsoft.playwright.impl.FrameImpl.clickImpl(FrameImpl.java:252)
+at com.microsoft.playwright.impl.FrameImpl.lambda$click$8(FrameImpl.java:243)
+at com.microsoft.playwright.impl.LoggingSupport.lambda$withLogging$0(LoggingSupport.java:36)
+at com.microsoft.playwright.impl.LoggingSupport.withLogging(LoggingSupport.java:47)
+at com.microsoft.playwright.impl.ChannelOwner.withLogging(ChannelOwner.java:97)
+at com.microsoft.playwright.impl.LoggingSupport.withLogging(LoggingSupport.java:35)
+at com.microsoft.playwright.impl.FrameImpl.click(FrameImpl.java:243)
+at com.microsoft.playwright.impl.LocatorImpl.click(LocatorImpl.java:175)
+at com.microsoft.playwright.Locator.click(Locator.java:2493)
+at com.erp.pages.OrderFiltersPage.selectBattalion(OrderFiltersPage.java:29)
+at com.erp.tests.ui.OrderFiltersTest.battalionAutomaticallyIncludesDescendants(OrderFiltersTest.java:74)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:686)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
+at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
+at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:992)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)
+at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)
+at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+at org.testng.TestRunner.privateRun(TestRunner.java:739)
+at org.testng.TestRunner.run(TestRunner.java:614)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+at org.testng.TestNG.runSuites(TestNG.java:1112)
+at org.testng.TestNG.run(TestNG.java:1079)
+at org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:308)
+at org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:71)
+at org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:113)
+at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+Caused by: com.microsoft.playwright.impl.DriverException: Error {
+  message='Error: strict mode violation: getByRole(AriaRole.COMBOBOX).filter(new Locator.FilterOptions().setHas(locator("svg.lucide-warehouse"))) resolved to 2 elements:
+    1) <button type="button" role="combobox" data-slot="button" data-size="default" data-state="closed" aria-expanded="false" data-variant="outline" aria-haspopup="dialog" aria-controls="radix-_r_1_" class="cursor-pointer focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive dark:aria-invalid:border-destructive/50 rounded-[5px] border bg-clip-padding text-sm focus-visible:ring-[3px] aria-invalid:ring-[3px] […>…</button> aka getByRole(AriaRole.COMBOBOX).filter(new Locator.FilterOptions().setHasText("Оберіть склад"))
+    2) <button type="button" role="combobox" data-slot="button" data-size="default" data-state="closed" aria-expanded="false" data-variant="outline" aria-haspopup="dialog" aria-controls="radix-_r_1e_" class="cursor-pointer focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive dark:aria-invalid:border-destructive/50 rounded-[5px] border bg-clip-padding focus-visible:ring-[3px] aria-invalid:ring-[3px] [&_svg:n…>…</button> aka getByRole(AriaRole.COMBOBOX).filter(new Locator.FilterOptions().setHasText("Виберіть"))
+
+  name='Error
+  stack='Error: Error: strict mode violation: getByRole(AriaRole.COMBOBOX).filter(new Locator.FilterOptions().setHas(locator("svg.lucide-warehouse"))) resolved to 2 elements:
+    1) <button type="button" role="combobox" data-slot="button" data-size="default" data-state="closed" aria-expanded="false" data-variant="outline" aria-haspopup="dialog" aria-controls="radix-_r_1_" class="cursor-pointer focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive dark:aria-invalid:border-destructive/50 rounded-[5px] border bg-clip-padding text-sm focus-visible:ring-[3px] aria-invalid:ring-[3px] […>…</button> aka getByRole(AriaRole.COMBOBOX).filter(new Locator.FilterOptions().setHasText("Оберіть склад"))
+    2) <button type="button" role="combobox" data-slot="button" data-size="default" data-state="closed" aria-expanded="false" data-variant="outline" aria-haspopup="dialog" aria-controls="radix-_r_1e_" class="cursor-pointer focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive dark:aria-invalid:border-destructive/50 rounded-[5px] border bg-clip-padding focus-visible:ring-[3px] aria-invalid:ring-[3px] [&_svg:n…>…</button> aka getByRole(AriaRole.COMBOBOX).filter(new Locator.FilterOptions().setHasText("Виберіть"))
+
+    at CRExecutionContext.evaluateWithArguments (C:\Users\gigam\AppData\Local\Temp\playwright-java-14087690651799446643\package\lib\server\chromium\crExecutionContext.js:79:33)
+    at async LongStandingScope._race (C:\Users\gigam\AppData\Local\Temp\playwright-java-14087690651799446643\package\lib\utils\manualPromise.js:96:14)
+    at async evaluateExpression (C:\Users\gigam\AppData\Local\Temp\playwright-java-14087690651799446643\package\lib\server\javascript.js:229:12)
+    at async C:\Users\gigam\AppData\Local\Temp\playwright-java-14087690651799446643\package\lib\server\frames.js:964:22
+    at async Frame.retryWithProgressAndTimeouts (C:\Users\gigam\AppData\Local\Temp\playwright-java-14087690651799446643\package\lib\server\frames.js:934:24)
+    at async C:\Users\gigam\AppData\Local\Temp\playwright-java-14087690651799446643\package\lib\server\frames.js:1022:29
+    at async ProgressController.run (C:\Users\gigam\AppData\Local\Temp\playwright-java-14087690651799446643\package\lib\server\progress.js:79:22)
+    at async FrameDispatcher.click (C:\Users\gigam\AppData\Local\Temp\playwright-java-14087690651799446643\package\lib\server\dispatchers\frameDispatcher.js:159:12)
+    at async LongStandingScope._race (C:\Users\gigam\AppData\Local\Temp\playwright-java-14087690651799446643\package\lib\utils\manualPromise.js:96:14)
+    at async FrameDispatcher._handleCommand (C:\Users\gigam\AppData\Local\Temp\playwright-java-14087690651799446643\package\lib\server\dispatchers\dispatcher.js:96:14)
+}
+Call log:
+-   - waiting for getByRole(AriaRole.COMBOBOX).filter(new Locator.FilterOptions().setHas(locator("svg.lucide-warehouse")))
+
+at com.microsoft.playwright.impl.Connection.dispatch(Connection.java:259)
+at com.microsoft.playwright.impl.Connection.processOneMessage(Connection.java:211)
+at com.microsoft.playwright.impl.ChannelOwner.runUntil(ChannelOwner.java:130)
+... 43 more
+]]>
+            </full-stacktrace>
+          </exception> <!-- com.microsoft.playwright.PlaywrightException -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- battalionAutomaticallyIncludesDescendants -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.OrderFiltersTest@519c6fcc]" started-at="2026-11-25T17:48:48 EET" name="uiTestTeardown" finished-at="2026-11-25T17:48:48 EET" duration-ms="10" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.OrderFiltersTest@519c6fcc]" started-at="2026-11-25T17:48:48 EET" name="testTeardown" finished-at="2026-11-25T17:48:48 EET" duration-ms="3" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.OrderFiltersTest@519c6fcc]" started-at="2026-11-25T17:48:48 EET" name="testSetup" finished-at="2026-11-25T17:48:48 EET" duration-ms="283" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method is-config="true" signature="loginAdmin()[pri:0, instance:com.erp.tests.ui.OrderFiltersTest@519c6fcc]" started-at="2026-11-25T17:48:48 EET" name="loginAdmin" finished-at="2026-11-25T17:48:49 EET" duration-ms="1026" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- loginAdmin -->
+        <test-method signature="customerAndResourceFiltersIntersect()[pri:0, instance:com.erp.tests.ui.OrderFiltersTest@519c6fcc]" started-at="2026-11-25T17:48:49 EET" name="customerAndResourceFiltersIntersect" finished-at="2026-11-25T17:48:54 EET" duration-ms="4612" status="FAIL">
+          <exception class="com.microsoft.playwright.PlaywrightException">
+            <message>
+              <![CDATA[Error {
+  message='Error: strict mode violation: getByRole(AriaRole.COMBOBOX).filter(new Locator.FilterOptions().setHas(locator("svg.lucide-warehouse"))) resolved to 2 elements:
+    1) <button type="button" role="combobox" data-slot="button" data-size="default" data-state="closed" aria-expanded="false" data-variant="outline" aria-haspopup="dialog" aria-controls="radix-_r_1_" class="cursor-pointer focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive dark:aria-invalid:border-destructive/50 rounded-[5px] border bg-clip-padding text-sm focus-visible:ring-[3px] aria-invalid:ring-[3px] […>…</button> aka getByRole(AriaRole.COMBOBOX).filter(new Locator.FilterOptions().setHasText("Оберіть склад"))
+    2) <button type="button" role="combobox" data-slot="button" data-size="default" data-state="closed" aria-expanded="false" data-variant="outline" aria-haspopup="dialog" aria-controls="radix-_r_1e_" class="cursor-pointer focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive dark:aria-invalid:border-destructive/50 rounded-[5px] border bg-clip-padding focus-visible:ring-[3px] aria-invalid:ring-[3px] [&_svg:n…>…</button> aka getByRole(AriaRole.COMBOBOX).filter(new Locator.FilterOptions().setHasText("Виберіть"))
+
+  name='Error
+  stack='Error: Error: strict mode violation: getByRole(AriaRole.COMBOBOX).filter(new Locator.FilterOptions().setHas(locator("svg.lucide-warehouse"))) resolved to 2 elements:
+    1) <button type="button" role="combobox" data-slot="button" data-size="default" data-state="closed" aria-expanded="false" data-variant="outline" aria-haspopup="dialog" aria-controls="radix-_r_1_" class="cursor-pointer focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive dark:aria-invalid:border-destructive/50 rounded-[5px] border bg-clip-padding text-sm focus-visible:ring-[3px] aria-invalid:ring-[3px] […>…</button> aka getByRole(AriaRole.COMBOBOX).filter(new Locator.FilterOptions().setHasText("Оберіть склад"))
+    2) <button type="button" role="combobox" data-slot="button" data-size="default" data-state="closed" aria-expanded="false" data-variant="outline" aria-haspopup="dialog" aria-controls="radix-_r_1e_" class="cursor-pointer focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive dark:aria-invalid:border-destructive/50 rounded-[5px] border bg-clip-padding focus-visible:ring-[3px] aria-invalid:ring-[3px] [&_svg:n…>…</button> aka getByRole(AriaRole.COMBOBOX).filter(new Locator.FilterOptions().setHasText("Виберіть"))
+
+    at CRExecutionContext.evaluateWithArguments (C:\Users\gigam\AppData\Local\Temp\playwright-java-14087690651799446643\package\lib\server\chromium\crExecutionContext.js:79:33)
+    at async LongStandingScope._race (C:\Users\gigam\AppData\Local\Temp\playwright-java-14087690651799446643\package\lib\utils\manualPromise.js:96:14)
+    at async evaluateExpression (C:\Users\gigam\AppData\Local\Temp\playwright-java-14087690651799446643\package\lib\server\javascript.js:229:12)
+    at async C:\Users\gigam\AppData\Local\Temp\playwright-java-14087690651799446643\package\lib\server\frames.js:964:22
+    at async Frame.retryWithProgressAndTimeouts (C:\Users\gigam\AppData\Local\Temp\playwright-java-14087690651799446643\package\lib\server\frames.js:934:24)
+    at async C:\Users\gigam\AppData\Local\Temp\playwright-java-14087690651799446643\package\lib\server\frames.js:1022:29
+    at async ProgressController.run (C:\Users\gigam\AppData\Local\Temp\playwright-java-14087690651799446643\package\lib\server\progress.js:79:22)
+    at async FrameDispatcher.click (C:\Users\gigam\AppData\Local\Temp\playwright-java-14087690651799446643\package\lib\server\dispatchers\frameDispatcher.js:159:12)
+    at async LongStandingScope._race (C:\Users\gigam\AppData\Local\Temp\playwright-java-14087690651799446643\package\lib\utils\manualPromise.js:96:14)
+    at async FrameDispatcher._handleCommand (C:\Users\gigam\AppData\Local\Temp\playwright-java-14087690651799446643\package\lib\server\dispatchers\dispatcher.js:96:14)
+}
+Call log:
+-   - waiting for getByRole(AriaRole.COMBOBOX).filter(new Locator.FilterOptions().setHas(locator("svg.lucide-warehouse")))
+]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[com.microsoft.playwright.PlaywrightException: Error {
+  message='Error: strict mode violation: getByRole(AriaRole.COMBOBOX).filter(new Locator.FilterOptions().setHas(locator("svg.lucide-warehouse"))) resolved to 2 elements:
+    1) <button type="button" role="combobox" data-slot="button" data-size="default" data-state="closed" aria-expanded="false" data-variant="outline" aria-haspopup="dialog" aria-controls="radix-_r_1_" class="cursor-pointer focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive dark:aria-invalid:border-destructive/50 rounded-[5px] border bg-clip-padding text-sm focus-visible:ring-[3px] aria-invalid:ring-[3px] […>…</button> aka getByRole(AriaRole.COMBOBOX).filter(new Locator.FilterOptions().setHasText("Оберіть склад"))
+    2) <button type="button" role="combobox" data-slot="button" data-size="default" data-state="closed" aria-expanded="false" data-variant="outline" aria-haspopup="dialog" aria-controls="radix-_r_1e_" class="cursor-pointer focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive dark:aria-invalid:border-destructive/50 rounded-[5px] border bg-clip-padding focus-visible:ring-[3px] aria-invalid:ring-[3px] [&_svg:n…>…</button> aka getByRole(AriaRole.COMBOBOX).filter(new Locator.FilterOptions().setHasText("Виберіть"))
+
+  name='Error
+  stack='Error: Error: strict mode violation: getByRole(AriaRole.COMBOBOX).filter(new Locator.FilterOptions().setHas(locator("svg.lucide-warehouse"))) resolved to 2 elements:
+    1) <button type="button" role="combobox" data-slot="button" data-size="default" data-state="closed" aria-expanded="false" data-variant="outline" aria-haspopup="dialog" aria-controls="radix-_r_1_" class="cursor-pointer focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive dark:aria-invalid:border-destructive/50 rounded-[5px] border bg-clip-padding text-sm focus-visible:ring-[3px] aria-invalid:ring-[3px] […>…</button> aka getByRole(AriaRole.COMBOBOX).filter(new Locator.FilterOptions().setHasText("Оберіть склад"))
+    2) <button type="button" role="combobox" data-slot="button" data-size="default" data-state="closed" aria-expanded="false" data-variant="outline" aria-haspopup="dialog" aria-controls="radix-_r_1e_" class="cursor-pointer focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive dark:aria-invalid:border-destructive/50 rounded-[5px] border bg-clip-padding focus-visible:ring-[3px] aria-invalid:ring-[3px] [&_svg:n…>…</button> aka getByRole(AriaRole.COMBOBOX).filter(new Locator.FilterOptions().setHasText("Виберіть"))
+
+    at CRExecutionContext.evaluateWithArguments (C:\Users\gigam\AppData\Local\Temp\playwright-java-14087690651799446643\package\lib\server\chromium\crExecutionContext.js:79:33)
+    at async LongStandingScope._race (C:\Users\gigam\AppData\Local\Temp\playwright-java-14087690651799446643\package\lib\utils\manualPromise.js:96:14)
+    at async evaluateExpression (C:\Users\gigam\AppData\Local\Temp\playwright-java-14087690651799446643\package\lib\server\javascript.js:229:12)
+    at async C:\Users\gigam\AppData\Local\Temp\playwright-java-14087690651799446643\package\lib\server\frames.js:964:22
+    at async Frame.retryWithProgressAndTimeouts (C:\Users\gigam\AppData\Local\Temp\playwright-java-14087690651799446643\package\lib\server\frames.js:934:24)
+    at async C:\Users\gigam\AppData\Local\Temp\playwright-java-14087690651799446643\package\lib\server\frames.js:1022:29
+    at async ProgressController.run (C:\Users\gigam\AppData\Local\Temp\playwright-java-14087690651799446643\package\lib\server\progress.js:79:22)
+    at async FrameDispatcher.click (C:\Users\gigam\AppData\Local\Temp\playwright-java-14087690651799446643\package\lib\server\dispatchers\frameDispatcher.js:159:12)
+    at async LongStandingScope._race (C:\Users\gigam\AppData\Local\Temp\playwright-java-14087690651799446643\package\lib\utils\manualPromise.js:96:14)
+    at async FrameDispatcher._handleCommand (C:\Users\gigam\AppData\Local\Temp\playwright-java-14087690651799446643\package\lib\server\dispatchers\dispatcher.js:96:14)
+}
+Call log:
+-   - waiting for getByRole(AriaRole.COMBOBOX).filter(new Locator.FilterOptions().setHas(locator("svg.lucide-warehouse")))
+
+at com.microsoft.playwright.impl.WaitableResult.get(WaitableResult.java:56)
+at com.microsoft.playwright.impl.ChannelOwner.runUntil(ChannelOwner.java:132)
+at com.microsoft.playwright.impl.Connection.sendMessage(Connection.java:130)
+at com.microsoft.playwright.impl.ChannelOwner.sendMessage(ChannelOwner.java:118)
+at com.microsoft.playwright.impl.FrameImpl.clickImpl(FrameImpl.java:252)
+at com.microsoft.playwright.impl.FrameImpl.lambda$click$8(FrameImpl.java:243)
+at com.microsoft.playwright.impl.LoggingSupport.lambda$withLogging$0(LoggingSupport.java:36)
+at com.microsoft.playwright.impl.LoggingSupport.withLogging(LoggingSupport.java:47)
+at com.microsoft.playwright.impl.ChannelOwner.withLogging(ChannelOwner.java:97)
+at com.microsoft.playwright.impl.LoggingSupport.withLogging(LoggingSupport.java:35)
+at com.microsoft.playwright.impl.FrameImpl.click(FrameImpl.java:243)
+at com.microsoft.playwright.impl.LocatorImpl.click(LocatorImpl.java:175)
+at com.microsoft.playwright.Locator.click(Locator.java:2493)
+at com.erp.pages.OrderFiltersPage.selectBattalion(OrderFiltersPage.java:29)
+at com.erp.tests.ui.OrderFiltersTest.customerAndResourceFiltersIntersect(OrderFiltersTest.java:88)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:686)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
+at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
+at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:992)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)
+at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)
+at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+at org.testng.TestRunner.privateRun(TestRunner.java:739)
+at org.testng.TestRunner.run(TestRunner.java:614)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+at org.testng.TestNG.runSuites(TestNG.java:1112)
+at org.testng.TestNG.run(TestNG.java:1079)
+at org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:308)
+at org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:71)
+at org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:113)
+at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+Caused by: com.microsoft.playwright.impl.DriverException: Error {
+  message='Error: strict mode violation: getByRole(AriaRole.COMBOBOX).filter(new Locator.FilterOptions().setHas(locator("svg.lucide-warehouse"))) resolved to 2 elements:
+    1) <button type="button" role="combobox" data-slot="button" data-size="default" data-state="closed" aria-expanded="false" data-variant="outline" aria-haspopup="dialog" aria-controls="radix-_r_1_" class="cursor-pointer focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive dark:aria-invalid:border-destructive/50 rounded-[5px] border bg-clip-padding text-sm focus-visible:ring-[3px] aria-invalid:ring-[3px] […>…</button> aka getByRole(AriaRole.COMBOBOX).filter(new Locator.FilterOptions().setHasText("Оберіть склад"))
+    2) <button type="button" role="combobox" data-slot="button" data-size="default" data-state="closed" aria-expanded="false" data-variant="outline" aria-haspopup="dialog" aria-controls="radix-_r_1e_" class="cursor-pointer focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive dark:aria-invalid:border-destructive/50 rounded-[5px] border bg-clip-padding focus-visible:ring-[3px] aria-invalid:ring-[3px] [&_svg:n…>…</button> aka getByRole(AriaRole.COMBOBOX).filter(new Locator.FilterOptions().setHasText("Виберіть"))
+
+  name='Error
+  stack='Error: Error: strict mode violation: getByRole(AriaRole.COMBOBOX).filter(new Locator.FilterOptions().setHas(locator("svg.lucide-warehouse"))) resolved to 2 elements:
+    1) <button type="button" role="combobox" data-slot="button" data-size="default" data-state="closed" aria-expanded="false" data-variant="outline" aria-haspopup="dialog" aria-controls="radix-_r_1_" class="cursor-pointer focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive dark:aria-invalid:border-destructive/50 rounded-[5px] border bg-clip-padding text-sm focus-visible:ring-[3px] aria-invalid:ring-[3px] […>…</button> aka getByRole(AriaRole.COMBOBOX).filter(new Locator.FilterOptions().setHasText("Оберіть склад"))
+    2) <button type="button" role="combobox" data-slot="button" data-size="default" data-state="closed" aria-expanded="false" data-variant="outline" aria-haspopup="dialog" aria-controls="radix-_r_1e_" class="cursor-pointer focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive dark:aria-invalid:border-destructive/50 rounded-[5px] border bg-clip-padding focus-visible:ring-[3px] aria-invalid:ring-[3px] [&_svg:n…>…</button> aka getByRole(AriaRole.COMBOBOX).filter(new Locator.FilterOptions().setHasText("Виберіть"))
+
+    at CRExecutionContext.evaluateWithArguments (C:\Users\gigam\AppData\Local\Temp\playwright-java-14087690651799446643\package\lib\server\chromium\crExecutionContext.js:79:33)
+    at async LongStandingScope._race (C:\Users\gigam\AppData\Local\Temp\playwright-java-14087690651799446643\package\lib\utils\manualPromise.js:96:14)
+    at async evaluateExpression (C:\Users\gigam\AppData\Local\Temp\playwright-java-14087690651799446643\package\lib\server\javascript.js:229:12)
+    at async C:\Users\gigam\AppData\Local\Temp\playwright-java-14087690651799446643\package\lib\server\frames.js:964:22
+    at async Frame.retryWithProgressAndTimeouts (C:\Users\gigam\AppData\Local\Temp\playwright-java-14087690651799446643\package\lib\server\frames.js:934:24)
+    at async C:\Users\gigam\AppData\Local\Temp\playwright-java-14087690651799446643\package\lib\server\frames.js:1022:29
+    at async ProgressController.run (C:\Users\gigam\AppData\Local\Temp\playwright-java-14087690651799446643\package\lib\server\progress.js:79:22)
+    at async FrameDispatcher.click (C:\Users\gigam\AppData\Local\Temp\playwright-java-14087690651799446643\package\lib\server\dispatchers\frameDispatcher.js:159:12)
+    at async LongStandingScope._race (C:\Users\gigam\AppData\Local\Temp\playwright-java-14087690651799446643\package\lib\utils\manualPromise.js:96:14)
+    at async FrameDispatcher._handleCommand (C:\Users\gigam\AppData\Local\Temp\playwright-java-14087690651799446643\package\lib\server\dispatchers\dispatcher.js:96:14)
+}
+Call log:
+-   - waiting for getByRole(AriaRole.COMBOBOX).filter(new Locator.FilterOptions().setHas(locator("svg.lucide-warehouse")))
+
+at com.microsoft.playwright.impl.Connection.dispatch(Connection.java:259)
+at com.microsoft.playwright.impl.Connection.processOneMessage(Connection.java:211)
+at com.microsoft.playwright.impl.ChannelOwner.runUntil(ChannelOwner.java:130)
+... 43 more
+]]>
+            </full-stacktrace>
+          </exception> <!-- com.microsoft.playwright.PlaywrightException -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- customerAndResourceFiltersIntersect -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.OrderFiltersTest@519c6fcc]" started-at="2026-11-25T17:48:54 EET" name="uiTestTeardown" finished-at="2026-11-25T17:48:54 EET" duration-ms="14" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.OrderFiltersTest@519c6fcc]" started-at="2026-11-25T17:48:54 EET" name="testTeardown" finished-at="2026-11-25T17:48:54 EET" duration-ms="3" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.OrderFiltersTest@519c6fcc]" started-at="2026-11-25T17:48:54 EET" name="testSetup" finished-at="2026-11-25T17:48:54 EET" duration-ms="313" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method is-config="true" signature="loginAdmin()[pri:0, instance:com.erp.tests.ui.OrderFiltersTest@519c6fcc]" started-at="2026-11-25T17:48:54 EET" name="loginAdmin" finished-at="2026-11-25T17:48:55 EET" duration-ms="790" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- loginAdmin -->
+        <test-method signature="customerFilterHasRequestedName()[pri:0, instance:com.erp.tests.ui.OrderFiltersTest@519c6fcc]" started-at="2026-11-25T17:48:55 EET" name="customerFilterHasRequestedName" finished-at="2026-11-25T17:48:59 EET" duration-ms="4352" status="FAIL">
+          <exception class="org.opentest4j.AssertionFailedError">
+            <message>
+              <![CDATA[[Фільтр має бути позначено «Замовник»] 
+Expecting value to be true but was false]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[org.opentest4j.AssertionFailedError: [Фільтр має бути позначено «Замовник»] 
+Expecting value to be true but was false
+at com.erp.tests.ui.OrderFiltersTest.customerFilterHasRequestedName(OrderFiltersTest.java:103)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:686)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
+at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
+at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:992)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)
+at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)
+at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+at org.testng.TestRunner.privateRun(TestRunner.java:739)
+at org.testng.TestRunner.run(TestRunner.java:614)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+at org.testng.TestNG.runSuites(TestNG.java:1112)
+at org.testng.TestNG.run(TestNG.java:1079)
+at org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:308)
+at org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:71)
+at org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:113)
+at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+]]>
+            </full-stacktrace>
+          </exception> <!-- org.opentest4j.AssertionFailedError -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- customerFilterHasRequestedName -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.OrderFiltersTest@519c6fcc]" started-at="2026-11-25T17:48:59 EET" name="uiTestTeardown" finished-at="2026-11-25T17:49:00 EET" duration-ms="14" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.OrderFiltersTest@519c6fcc]" started-at="2026-11-25T17:49:00 EET" name="testTeardown" finished-at="2026-11-25T17:49:00 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.OrderFiltersTest@519c6fcc]" started-at="2026-11-25T17:49:00 EET" name="testSetup" finished-at="2026-11-25T17:49:00 EET" duration-ms="282" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method is-config="true" signature="loginAdmin()[pri:0, instance:com.erp.tests.ui.OrderFiltersTest@519c6fcc]" started-at="2026-11-25T17:49:00 EET" name="loginAdmin" finished-at="2026-11-25T17:49:01 EET" duration-ms="811" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- loginAdmin -->
+        <test-method signature="idColumnMatchesPersistedOrders()[pri:0, instance:com.erp.tests.ui.OrderFiltersTest@519c6fcc]" started-at="2026-11-25T17:49:01 EET" name="idColumnMatchesPersistedOrders" finished-at="2026-11-25T17:49:10 EET" duration-ms="9437" status="FAIL">
+          <exception class="org.opentest4j.AssertionFailedError">
+            <message>
+              <![CDATA[Locator expected to be visible
+Call log:
+  - Locator.expect with timeout 5000ms
+  - waiting for getByRole(AriaRole.COLUMNHEADER, new Page.GetByRoleOptions().setName("ID").setExact(true))]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[org.opentest4j.AssertionFailedError: Locator expected to be visible
+Call log:
+  - Locator.expect with timeout 5000ms
+  - waiting for getByRole(AriaRole.COLUMNHEADER, new Page.GetByRoleOptions().setName("ID").setExact(true))
+at com.microsoft.playwright.impl.AssertionsBase.expectImpl(AssertionsBase.java:69)
+at com.microsoft.playwright.impl.AssertionsBase.expectImpl(AssertionsBase.java:50)
+at com.microsoft.playwright.impl.LocatorAssertionsImpl.expectTrue(LocatorAssertionsImpl.java:445)
+at com.microsoft.playwright.impl.LocatorAssertionsImpl.isVisible(LocatorAssertionsImpl.java:440)
+at com.microsoft.playwright.assertions.LocatorAssertions.isVisible(LocatorAssertions.java:830)
+at com.erp.pages.OrderFiltersPage.assertIdColumn(OrderFiltersPage.java:43)
+at com.erp.tests.ui.OrderFiltersTest.idColumnMatchesPersistedOrders(OrderFiltersTest.java:42)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:686)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
+at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
+at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:992)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)
+at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)
+at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+at org.testng.TestRunner.privateRun(TestRunner.java:739)
+at org.testng.TestRunner.run(TestRunner.java:614)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+at org.testng.TestNG.runSuites(TestNG.java:1112)
+at org.testng.TestNG.run(TestNG.java:1079)
+at org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:308)
+at org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:71)
+at org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:113)
+at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+]]>
+            </full-stacktrace>
+          </exception> <!-- org.opentest4j.AssertionFailedError -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- idColumnMatchesPersistedOrders -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.OrderFiltersTest@519c6fcc]" started-at="2026-11-25T17:49:10 EET" name="uiTestTeardown" finished-at="2026-11-25T17:49:10 EET" duration-ms="19" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.OrderFiltersTest@519c6fcc]" started-at="2026-11-25T17:49:10 EET" name="testTeardown" finished-at="2026-11-25T17:49:10 EET" duration-ms="12" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.OrderFiltersTest@519c6fcc]" started-at="2026-11-25T17:49:10 EET" name="testSetup" finished-at="2026-11-25T17:49:11 EET" duration-ms="352" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method is-config="true" signature="loginAdmin()[pri:0, instance:com.erp.tests.ui.OrderFiltersTest@519c6fcc]" started-at="2026-11-25T17:49:11 EET" name="loginAdmin" finished-at="2026-11-25T17:49:12 EET" duration-ms="841" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- loginAdmin -->
+        <test-method signature="resourceTextSearchAndReset()[pri:0, instance:com.erp.tests.ui.OrderFiltersTest@519c6fcc]" started-at="2026-11-25T17:49:12 EET" name="resourceTextSearchAndReset" finished-at="2026-11-25T17:49:18 EET" duration-ms="6260" status="FAIL">
+          <exception class="com.microsoft.playwright.PlaywrightException">
+            <message>
+              <![CDATA[Error {
+  message='Error: strict mode violation: getByRole(AriaRole.COMBOBOX).filter(new Locator.FilterOptions().setHas(locator("svg.lucide-warehouse"))) resolved to 2 elements:
+    1) <button type="button" role="combobox" data-slot="button" data-size="default" data-state="closed" aria-expanded="false" data-variant="outline" aria-haspopup="dialog" aria-controls="radix-_r_1_" class="cursor-pointer focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive dark:aria-invalid:border-destructive/50 rounded-[5px] border bg-clip-padding text-sm focus-visible:ring-[3px] aria-invalid:ring-[3px] […>…</button> aka getByRole(AriaRole.COMBOBOX).filter(new Locator.FilterOptions().setHasText("Оберіть склад"))
+    2) <button type="button" role="combobox" data-slot="button" data-size="default" data-state="closed" aria-expanded="false" data-variant="outline" aria-haspopup="dialog" aria-controls="radix-_r_1e_" class="cursor-pointer focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive dark:aria-invalid:border-destructive/50 rounded-[5px] border bg-clip-padding focus-visible:ring-[3px] aria-invalid:ring-[3px] [&_svg:n…>…</button> aka getByRole(AriaRole.COMBOBOX).filter(new Locator.FilterOptions().setHasText("Виберіть"))
+
+  name='Error
+  stack='Error: Error: strict mode violation: getByRole(AriaRole.COMBOBOX).filter(new Locator.FilterOptions().setHas(locator("svg.lucide-warehouse"))) resolved to 2 elements:
+    1) <button type="button" role="combobox" data-slot="button" data-size="default" data-state="closed" aria-expanded="false" data-variant="outline" aria-haspopup="dialog" aria-controls="radix-_r_1_" class="cursor-pointer focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive dark:aria-invalid:border-destructive/50 rounded-[5px] border bg-clip-padding text-sm focus-visible:ring-[3px] aria-invalid:ring-[3px] […>…</button> aka getByRole(AriaRole.COMBOBOX).filter(new Locator.FilterOptions().setHasText("Оберіть склад"))
+    2) <button type="button" role="combobox" data-slot="button" data-size="default" data-state="closed" aria-expanded="false" data-variant="outline" aria-haspopup="dialog" aria-controls="radix-_r_1e_" class="cursor-pointer focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive dark:aria-invalid:border-destructive/50 rounded-[5px] border bg-clip-padding focus-visible:ring-[3px] aria-invalid:ring-[3px] [&_svg:n…>…</button> aka getByRole(AriaRole.COMBOBOX).filter(new Locator.FilterOptions().setHasText("Виберіть"))
+
+    at CRExecutionContext.evaluateWithArguments (C:\Users\gigam\AppData\Local\Temp\playwright-java-14087690651799446643\package\lib\server\chromium\crExecutionContext.js:79:33)
+    at async LongStandingScope._race (C:\Users\gigam\AppData\Local\Temp\playwright-java-14087690651799446643\package\lib\utils\manualPromise.js:96:14)
+    at async evaluateExpression (C:\Users\gigam\AppData\Local\Temp\playwright-java-14087690651799446643\package\lib\server\javascript.js:229:12)
+    at async C:\Users\gigam\AppData\Local\Temp\playwright-java-14087690651799446643\package\lib\server\frames.js:964:22
+    at async Frame.retryWithProgressAndTimeouts (C:\Users\gigam\AppData\Local\Temp\playwright-java-14087690651799446643\package\lib\server\frames.js:934:24)
+    at async C:\Users\gigam\AppData\Local\Temp\playwright-java-14087690651799446643\package\lib\server\frames.js:1022:29
+    at async ProgressController.run (C:\Users\gigam\AppData\Local\Temp\playwright-java-14087690651799446643\package\lib\server\progress.js:79:22)
+    at async FrameDispatcher.click (C:\Users\gigam\AppData\Local\Temp\playwright-java-14087690651799446643\package\lib\server\dispatchers\frameDispatcher.js:159:12)
+    at async LongStandingScope._race (C:\Users\gigam\AppData\Local\Temp\playwright-java-14087690651799446643\package\lib\utils\manualPromise.js:96:14)
+    at async FrameDispatcher._handleCommand (C:\Users\gigam\AppData\Local\Temp\playwright-java-14087690651799446643\package\lib\server\dispatchers\dispatcher.js:96:14)
+}
+Call log:
+-   - waiting for getByRole(AriaRole.COMBOBOX).filter(new Locator.FilterOptions().setHas(locator("svg.lucide-warehouse")))
+]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[com.microsoft.playwright.PlaywrightException: Error {
+  message='Error: strict mode violation: getByRole(AriaRole.COMBOBOX).filter(new Locator.FilterOptions().setHas(locator("svg.lucide-warehouse"))) resolved to 2 elements:
+    1) <button type="button" role="combobox" data-slot="button" data-size="default" data-state="closed" aria-expanded="false" data-variant="outline" aria-haspopup="dialog" aria-controls="radix-_r_1_" class="cursor-pointer focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive dark:aria-invalid:border-destructive/50 rounded-[5px] border bg-clip-padding text-sm focus-visible:ring-[3px] aria-invalid:ring-[3px] […>…</button> aka getByRole(AriaRole.COMBOBOX).filter(new Locator.FilterOptions().setHasText("Оберіть склад"))
+    2) <button type="button" role="combobox" data-slot="button" data-size="default" data-state="closed" aria-expanded="false" data-variant="outline" aria-haspopup="dialog" aria-controls="radix-_r_1e_" class="cursor-pointer focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive dark:aria-invalid:border-destructive/50 rounded-[5px] border bg-clip-padding focus-visible:ring-[3px] aria-invalid:ring-[3px] [&_svg:n…>…</button> aka getByRole(AriaRole.COMBOBOX).filter(new Locator.FilterOptions().setHasText("Виберіть"))
+
+  name='Error
+  stack='Error: Error: strict mode violation: getByRole(AriaRole.COMBOBOX).filter(new Locator.FilterOptions().setHas(locator("svg.lucide-warehouse"))) resolved to 2 elements:
+    1) <button type="button" role="combobox" data-slot="button" data-size="default" data-state="closed" aria-expanded="false" data-variant="outline" aria-haspopup="dialog" aria-controls="radix-_r_1_" class="cursor-pointer focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive dark:aria-invalid:border-destructive/50 rounded-[5px] border bg-clip-padding text-sm focus-visible:ring-[3px] aria-invalid:ring-[3px] […>…</button> aka getByRole(AriaRole.COMBOBOX).filter(new Locator.FilterOptions().setHasText("Оберіть склад"))
+    2) <button type="button" role="combobox" data-slot="button" data-size="default" data-state="closed" aria-expanded="false" data-variant="outline" aria-haspopup="dialog" aria-controls="radix-_r_1e_" class="cursor-pointer focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive dark:aria-invalid:border-destructive/50 rounded-[5px] border bg-clip-padding focus-visible:ring-[3px] aria-invalid:ring-[3px] [&_svg:n…>…</button> aka getByRole(AriaRole.COMBOBOX).filter(new Locator.FilterOptions().setHasText("Виберіть"))
+
+    at CRExecutionContext.evaluateWithArguments (C:\Users\gigam\AppData\Local\Temp\playwright-java-14087690651799446643\package\lib\server\chromium\crExecutionContext.js:79:33)
+    at async LongStandingScope._race (C:\Users\gigam\AppData\Local\Temp\playwright-java-14087690651799446643\package\lib\utils\manualPromise.js:96:14)
+    at async evaluateExpression (C:\Users\gigam\AppData\Local\Temp\playwright-java-14087690651799446643\package\lib\server\javascript.js:229:12)
+    at async C:\Users\gigam\AppData\Local\Temp\playwright-java-14087690651799446643\package\lib\server\frames.js:964:22
+    at async Frame.retryWithProgressAndTimeouts (C:\Users\gigam\AppData\Local\Temp\playwright-java-14087690651799446643\package\lib\server\frames.js:934:24)
+    at async C:\Users\gigam\AppData\Local\Temp\playwright-java-14087690651799446643\package\lib\server\frames.js:1022:29
+    at async ProgressController.run (C:\Users\gigam\AppData\Local\Temp\playwright-java-14087690651799446643\package\lib\server\progress.js:79:22)
+    at async FrameDispatcher.click (C:\Users\gigam\AppData\Local\Temp\playwright-java-14087690651799446643\package\lib\server\dispatchers\frameDispatcher.js:159:12)
+    at async LongStandingScope._race (C:\Users\gigam\AppData\Local\Temp\playwright-java-14087690651799446643\package\lib\utils\manualPromise.js:96:14)
+    at async FrameDispatcher._handleCommand (C:\Users\gigam\AppData\Local\Temp\playwright-java-14087690651799446643\package\lib\server\dispatchers\dispatcher.js:96:14)
+}
+Call log:
+-   - waiting for getByRole(AriaRole.COMBOBOX).filter(new Locator.FilterOptions().setHas(locator("svg.lucide-warehouse")))
+
+at com.microsoft.playwright.impl.WaitableResult.get(WaitableResult.java:56)
+at com.microsoft.playwright.impl.ChannelOwner.runUntil(ChannelOwner.java:132)
+at com.microsoft.playwright.impl.Connection.sendMessage(Connection.java:130)
+at com.microsoft.playwright.impl.ChannelOwner.sendMessage(ChannelOwner.java:118)
+at com.microsoft.playwright.impl.FrameImpl.clickImpl(FrameImpl.java:252)
+at com.microsoft.playwright.impl.FrameImpl.lambda$click$8(FrameImpl.java:243)
+at com.microsoft.playwright.impl.LoggingSupport.lambda$withLogging$0(LoggingSupport.java:36)
+at com.microsoft.playwright.impl.LoggingSupport.withLogging(LoggingSupport.java:47)
+at com.microsoft.playwright.impl.ChannelOwner.withLogging(ChannelOwner.java:97)
+at com.microsoft.playwright.impl.LoggingSupport.withLogging(LoggingSupport.java:35)
+at com.microsoft.playwright.impl.FrameImpl.click(FrameImpl.java:243)
+at com.microsoft.playwright.impl.LocatorImpl.click(LocatorImpl.java:175)
+at com.microsoft.playwright.Locator.click(Locator.java:2493)
+at com.erp.pages.OrderFiltersPage.selectBattalion(OrderFiltersPage.java:29)
+at com.erp.tests.ui.OrderFiltersTest.resourceTextSearchAndReset(OrderFiltersTest.java:61)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:686)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
+at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
+at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:992)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)
+at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)
+at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+at org.testng.TestRunner.privateRun(TestRunner.java:739)
+at org.testng.TestRunner.run(TestRunner.java:614)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+at org.testng.TestNG.runSuites(TestNG.java:1112)
+at org.testng.TestNG.run(TestNG.java:1079)
+at org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:308)
+at org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:71)
+at org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:113)
+at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+Caused by: com.microsoft.playwright.impl.DriverException: Error {
+  message='Error: strict mode violation: getByRole(AriaRole.COMBOBOX).filter(new Locator.FilterOptions().setHas(locator("svg.lucide-warehouse"))) resolved to 2 elements:
+    1) <button type="button" role="combobox" data-slot="button" data-size="default" data-state="closed" aria-expanded="false" data-variant="outline" aria-haspopup="dialog" aria-controls="radix-_r_1_" class="cursor-pointer focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive dark:aria-invalid:border-destructive/50 rounded-[5px] border bg-clip-padding text-sm focus-visible:ring-[3px] aria-invalid:ring-[3px] […>…</button> aka getByRole(AriaRole.COMBOBOX).filter(new Locator.FilterOptions().setHasText("Оберіть склад"))
+    2) <button type="button" role="combobox" data-slot="button" data-size="default" data-state="closed" aria-expanded="false" data-variant="outline" aria-haspopup="dialog" aria-controls="radix-_r_1e_" class="cursor-pointer focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive dark:aria-invalid:border-destructive/50 rounded-[5px] border bg-clip-padding focus-visible:ring-[3px] aria-invalid:ring-[3px] [&_svg:n…>…</button> aka getByRole(AriaRole.COMBOBOX).filter(new Locator.FilterOptions().setHasText("Виберіть"))
+
+  name='Error
+  stack='Error: Error: strict mode violation: getByRole(AriaRole.COMBOBOX).filter(new Locator.FilterOptions().setHas(locator("svg.lucide-warehouse"))) resolved to 2 elements:
+    1) <button type="button" role="combobox" data-slot="button" data-size="default" data-state="closed" aria-expanded="false" data-variant="outline" aria-haspopup="dialog" aria-controls="radix-_r_1_" class="cursor-pointer focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive dark:aria-invalid:border-destructive/50 rounded-[5px] border bg-clip-padding text-sm focus-visible:ring-[3px] aria-invalid:ring-[3px] […>…</button> aka getByRole(AriaRole.COMBOBOX).filter(new Locator.FilterOptions().setHasText("Оберіть склад"))
+    2) <button type="button" role="combobox" data-slot="button" data-size="default" data-state="closed" aria-expanded="false" data-variant="outline" aria-haspopup="dialog" aria-controls="radix-_r_1e_" class="cursor-pointer focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive dark:aria-invalid:border-destructive/50 rounded-[5px] border bg-clip-padding focus-visible:ring-[3px] aria-invalid:ring-[3px] [&_svg:n…>…</button> aka getByRole(AriaRole.COMBOBOX).filter(new Locator.FilterOptions().setHasText("Виберіть"))
+
+    at CRExecutionContext.evaluateWithArguments (C:\Users\gigam\AppData\Local\Temp\playwright-java-14087690651799446643\package\lib\server\chromium\crExecutionContext.js:79:33)
+    at async LongStandingScope._race (C:\Users\gigam\AppData\Local\Temp\playwright-java-14087690651799446643\package\lib\utils\manualPromise.js:96:14)
+    at async evaluateExpression (C:\Users\gigam\AppData\Local\Temp\playwright-java-14087690651799446643\package\lib\server\javascript.js:229:12)
+    at async C:\Users\gigam\AppData\Local\Temp\playwright-java-14087690651799446643\package\lib\server\frames.js:964:22
+    at async Frame.retryWithProgressAndTimeouts (C:\Users\gigam\AppData\Local\Temp\playwright-java-14087690651799446643\package\lib\server\frames.js:934:24)
+    at async C:\Users\gigam\AppData\Local\Temp\playwright-java-14087690651799446643\package\lib\server\frames.js:1022:29
+    at async ProgressController.run (C:\Users\gigam\AppData\Local\Temp\playwright-java-14087690651799446643\package\lib\server\progress.js:79:22)
+    at async FrameDispatcher.click (C:\Users\gigam\AppData\Local\Temp\playwright-java-14087690651799446643\package\lib\server\dispatchers\frameDispatcher.js:159:12)
+    at async LongStandingScope._race (C:\Users\gigam\AppData\Local\Temp\playwright-java-14087690651799446643\package\lib\utils\manualPromise.js:96:14)
+    at async FrameDispatcher._handleCommand (C:\Users\gigam\AppData\Local\Temp\playwright-java-14087690651799446643\package\lib\server\dispatchers\dispatcher.js:96:14)
+}
+Call log:
+-   - waiting for getByRole(AriaRole.COMBOBOX).filter(new Locator.FilterOptions().setHas(locator("svg.lucide-warehouse")))
+
+at com.microsoft.playwright.impl.Connection.dispatch(Connection.java:259)
+at com.microsoft.playwright.impl.Connection.processOneMessage(Connection.java:211)
+at com.microsoft.playwright.impl.ChannelOwner.runUntil(ChannelOwner.java:130)
+... 43 more
+]]>
+            </full-stacktrace>
+          </exception> <!-- com.microsoft.playwright.PlaywrightException -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- resourceTextSearchAndReset -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.OrderFiltersTest@519c6fcc]" started-at="2026-11-25T17:49:18 EET" name="uiTestTeardown" finished-at="2026-11-25T17:49:18 EET" duration-ms="13" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.OrderFiltersTest@519c6fcc]" started-at="2026-11-25T17:49:18 EET" name="testTeardown" finished-at="2026-11-25T17:49:18 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="cleanupFilters()[pri:0, instance:com.erp.tests.ui.OrderFiltersTest@519c6fcc]" started-at="2026-11-25T17:49:18 EET" name="cleanupFilters" finished-at="2026-11-25T17:49:40 EET" duration-ms="21548" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupFilters -->
+        <test-method is-config="true" signature="classTeardown()[pri:0, instance:com.erp.tests.ui.OrderFiltersTest@519c6fcc]" started-at="2026-11-25T17:49:40 EET" name="classTeardown" finished-at="2026-11-25T17:49:40 EET" duration-ms="15" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- classTeardown -->
+        <test-method is-config="true" signature="globalTeardown()[pri:0, instance:com.erp.tests.ui.OrderFiltersTest@519c6fcc]" started-at="2026-11-25T17:49:40 EET" name="globalTeardown" finished-at="2026-11-25T17:49:40 EET" duration-ms="609" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- globalTeardown -->
+      </class> <!-- com.erp.tests.ui.OrderFiltersTest -->
+    </test> <!-- Order filters API and UI -->
+  </suite> <!-- Order filters -->
+</testng-results>

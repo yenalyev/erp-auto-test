@@ -1,0 +1,31 @@
+{
+  "runDirectory": "target\\nsp-history-comment-dev-20261027-02",
+  "counts": {
+    "PASS": 1,
+    "FAIL": 0,
+    "SKIPPED": 0
+  },
+  "configurationFailures": [],
+  "cleanup": [
+    {
+      "status": "passed",
+      "attachments": []
+    }
+  ],
+  "tcmImport": {
+    "projectId": 1,
+    "remoteRunId": "nsp-history-comment-screenshot-wide-20261027",
+    "environment": "dev",
+    "suite": "operation-history-non-series-comment",
+    "runName": "Історія операцій — коментар несерійного використання — dev",
+    "results": [
+      {
+        "testCaseId": "TC-NSP-HIST-CMT-UI-001",
+        "status": "PASS",
+        "durationMs": 202982,
+        "executedAt": "2026-10-27T13:42:46",
+        "errorMessage": null
+      }
+    ]
+  }
+}

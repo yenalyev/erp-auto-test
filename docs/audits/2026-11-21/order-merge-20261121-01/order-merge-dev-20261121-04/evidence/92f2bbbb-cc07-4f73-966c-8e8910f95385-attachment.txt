@@ -1,0 +1,16 @@
+HTTP/1.1 200 OK
+Cache-Control=no-cache, no-store, max-age=0, must-revalidate
+Content-Length=1827
+Content-Type=application/json
+Date=Sat, 21 Nov 2026 07:32:43 GMT
+Expires=0
+Pragma=no-cache
+Strict-Transport-Security=max-age=31536000 ; includeSubDomains
+Vary=Origin
+Vary=Access-Control-Request-Method
+Vary=Access-Control-Request-Headers
+X-Content-Type-Options=nosniff
+X-Frame-Options=DENY
+X-Xss-Protection=0
+
+{"id":36,"state":"CANCELLED","storage":{"id":7162,"name":"order-merge-0eb34562-4403-429f-ad14-7ba29b839e26-handler-A--loc_1795245260784_T1"},"gatheringStorage":null,"destination":{"id":7164,"name":"order-merge-0eb34562-4403-429f-ad14-7ba29b839e26-point1--loc_1795245261595_T1"},"needBy":"2026-11-28","overdue":false,"dueSoon":false,"notTaken":false,"parcel":null,"activeBookings":null,"preparedBookings":null,"hasLinkedProductionOrder":null,"hasOpenRelocationTask":null,"createdBy":"autotest-order-admin-c4080c0f2676","createdAt":"2026-11-21T07:16:31.069800Z","lines":[{"id":111,"resource":{"id":7088,"name":"order-merge-0eb34562-4403-429f-ad14-7ba29b839e26-r1-_1795245263495_T1"},"unit":"шт","quantity":4.00000},{"id":112,"resource":{"id":7089,"name":"order-merge-0eb34562-4403-429f-ad14-7ba29b839e26-r2-_1795245263906_T1"},"unit":"шт","quantity":7.50000}],"comments":[{"id":37,"authorName":"Система","text":"Замовлення створено об'єднанням замовлень #33, #34. Виконав: Autotest ORDER_ADMIN","createdAt":"2026-11-21T07:16:31.073530Z","unread":true},{"id":35,"authorName":"Max dfdsfdsfs","text":"order-merge-0eb34562-4403-429f-ad14-7ba29b839e26 перший\nДоставити обережно <текст>","createdAt":"2026-11-21T07:16:17.233727Z","unread":false},{"id":36,"authorName":"Autotest BUSINESS_UNIT_OWNER","text":"order-merge-0eb34562-4403-429f-ad14-7ba29b839e26 другий — примітка №2","createdAt":"2026-11-21T07:16:17.559737Z","unread":true},{"id":44,"authorName":"Система","text":"Замовлення скасовано. Хто: Max dfdsfdsfs, коли: 21.11.2026 09:16. Коментар: order-merge-0eb34562-4403-429f-ad14-7ba29b839e26 cleanup","createdAt":"2026-11-21T07:16:33.841904Z","unread":false}],"unreadCommentsCount":2}

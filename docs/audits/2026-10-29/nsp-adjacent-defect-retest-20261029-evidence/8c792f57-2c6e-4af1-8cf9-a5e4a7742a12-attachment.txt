@@ -1,0 +1,16 @@
+HTTP/1.1 200 OK
+Cache-Control=no-cache, no-store, max-age=0, must-revalidate
+Content-Length=346
+Content-Type=application/json
+Date=Thu, 29 Oct 2026 09:07:44 GMT
+Expires=0
+Pragma=no-cache
+Strict-Transport-Security=max-age=31536000 ; includeSubDomains
+Vary=Origin
+Vary=Access-Control-Request-Method
+Vary=Access-Control-Request-Headers
+X-Content-Type-Options=nosniff
+X-Frame-Options=DENY
+X-Xss-Protection=0
+
+{"id":98,"defectId":409,"resource":{"id":6600,"name":"nsp-transfer-0b1301d0-ca2a-43e0-aab9-4aa7c2d011bb-product"},"amount":1,"description":"nsp-transfer-0b1301d0-ca2a-43e0-aab9-4aa7c2d011bb","createdAt":"2026-10-29T09:07:44.096856167Z","batches":[{"batchUuid":"94bc245a-4c46-45a5-a333-a8b1050ac8d2","batchNumber":"29.10.2026-6600-1","amount":1}]}

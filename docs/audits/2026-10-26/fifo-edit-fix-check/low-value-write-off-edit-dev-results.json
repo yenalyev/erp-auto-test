@@ -1,0 +1,173 @@
+{
+  "environment": "dev",
+  "timezone": "Europe/Kyiv",
+  "utcOffset": "+02:00",
+  "runDirectory": "target\\low-value-write-off-edit-fix-check-20261026-network",
+  "executionCounts": {
+    "PASS": 7
+  },
+  "caseCounts": {
+    "PASS": 3
+  },
+  "configurationFailures": [],
+  "executions": [
+    {
+      "testCaseId": "TC-MSHP-UI-012",
+      "status": "PASS",
+      "durationMs": 14699,
+      "executedAt": "2026-10-26T15:58:17.305000",
+      "parameters": [],
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-MSHP-UI-011",
+      "status": "PASS",
+      "durationMs": 10828,
+      "executedAt": "2026-10-26T15:58:50.032000",
+      "parameters": [
+        {
+          "name": "amount",
+          "value": "4"
+        }
+      ],
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-MSHP-API-010",
+      "status": "PASS",
+      "durationMs": 5938,
+      "executedAt": "2026-10-26T15:58:32.200000",
+      "parameters": [
+        {
+          "name": "amount",
+          "value": "4"
+        }
+      ],
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-MSHP-UI-011",
+      "status": "PASS",
+      "durationMs": 8617,
+      "executedAt": "2026-10-26T15:59:01.042000",
+      "parameters": [
+        {
+          "name": "amount",
+          "value": "6"
+        }
+      ],
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-MSHP-UI-011",
+      "status": "PASS",
+      "durationMs": 7725,
+      "executedAt": "2026-10-26T15:59:09.977000",
+      "parameters": [
+        {
+          "name": "amount",
+          "value": "10"
+        }
+      ],
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-MSHP-API-010",
+      "status": "PASS",
+      "durationMs": 5727,
+      "executedAt": "2026-10-26T15:58:44.158000",
+      "parameters": [
+        {
+          "name": "amount",
+          "value": "10"
+        }
+      ],
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-MSHP-API-010",
+      "status": "PASS",
+      "durationMs": 5735,
+      "executedAt": "2026-10-26T15:58:38.284000",
+      "parameters": [
+        {
+          "name": "amount",
+          "value": "6"
+        }
+      ],
+      "errorMessage": null
+    }
+  ],
+  "screenshots": [
+    {
+      "testId": "TC-MSHP-UI-012",
+      "path": "docs\\audits\\2026-10-26\\fifo-edit-fix-check\\low-value-write-off-edit-evidence\\TC-MSHP-UI-012-3055196c-0.png"
+    },
+    {
+      "testId": "TC-MSHP-UI-011",
+      "path": "docs\\audits\\2026-10-26\\fifo-edit-fix-check\\low-value-write-off-edit-evidence\\TC-MSHP-UI-011-6bc88380-0.png"
+    },
+    {
+      "testId": "TC-MSHP-UI-011",
+      "path": "docs\\audits\\2026-10-26\\fifo-edit-fix-check\\low-value-write-off-edit-evidence\\TC-MSHP-UI-011-6bc88380-1.png"
+    },
+    {
+      "testId": "TC-MSHP-API-010",
+      "path": "docs\\audits\\2026-10-26\\fifo-edit-fix-check\\low-value-write-off-edit-evidence\\TC-MSHP-API-010-71274347-0.png"
+    },
+    {
+      "testId": "TC-MSHP-UI-011",
+      "path": "docs\\audits\\2026-10-26\\fifo-edit-fix-check\\low-value-write-off-edit-evidence\\TC-MSHP-UI-011-c4b4ac5c-0.png"
+    },
+    {
+      "testId": "TC-MSHP-UI-011",
+      "path": "docs\\audits\\2026-10-26\\fifo-edit-fix-check\\low-value-write-off-edit-evidence\\TC-MSHP-UI-011-c4b4ac5c-1.png"
+    },
+    {
+      "testId": "TC-MSHP-UI-011",
+      "path": "docs\\audits\\2026-10-26\\fifo-edit-fix-check\\low-value-write-off-edit-evidence\\TC-MSHP-UI-011-c5656118-0.png"
+    },
+    {
+      "testId": "TC-MSHP-UI-011",
+      "path": "docs\\audits\\2026-10-26\\fifo-edit-fix-check\\low-value-write-off-edit-evidence\\TC-MSHP-UI-011-c5656118-1.png"
+    },
+    {
+      "testId": "TC-MSHP-API-010",
+      "path": "docs\\audits\\2026-10-26\\fifo-edit-fix-check\\low-value-write-off-edit-evidence\\TC-MSHP-API-010-d7bba056-0.png"
+    },
+    {
+      "testId": "TC-MSHP-API-010",
+      "path": "docs\\audits\\2026-10-26\\fifo-edit-fix-check\\low-value-write-off-edit-evidence\\TC-MSHP-API-010-f376a5e3-0.png"
+    }
+  ],
+  "tcmImport": {
+    "projectId": 1,
+    "remoteRunId": "low-value-write-off-edit-fix-check-20261026-network",
+    "environment": "dev",
+    "suite": "low-value-write-off-edit",
+    "runName": "Редагування списання МШП / dev",
+    "results": [
+      {
+        "testCaseId": "TC-MSHP-API-010",
+        "status": "PASS",
+        "durationMs": 17400,
+        "executedAt": "2026-10-26T15:58:32.200000",
+        "errorMessage": null
+      },
+      {
+        "testCaseId": "TC-MSHP-UI-011",
+        "status": "PASS",
+        "durationMs": 27170,
+        "executedAt": "2026-10-26T15:58:50.032000",
+        "errorMessage": null
+      },
+      {
+        "testCaseId": "TC-MSHP-UI-012",
+        "status": "PASS",
+        "durationMs": 14699,
+        "executedAt": "2026-10-26T15:58:17.305000",
+        "errorMessage": null
+      }
+    ]
+  }
+}

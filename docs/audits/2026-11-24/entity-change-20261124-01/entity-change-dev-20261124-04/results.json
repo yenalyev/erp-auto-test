@@ -1,0 +1,386 @@
+{
+  "run": "entity-change-dev-20261124-04",
+  "counts": {
+    "PASS": 14,
+    "FAIL": 6
+  },
+  "tests": [
+    {
+      "className": "com.erp.tests.functional.change_request.EntityChangeRequestApiTest",
+      "method": "resourceAnonymousAccess",
+      "status": "PASS",
+      "durationMs": 4981,
+      "executedAt": "2026-11-24T10:17:24 EET",
+      "errorMessage": null,
+      "testCaseId": "TC-ECR-RES-009"
+    },
+    {
+      "className": "com.erp.tests.functional.change_request.EntityChangeRequestApiTest",
+      "method": "resourceApplyCreate",
+      "status": "PASS",
+      "durationMs": 3963,
+      "executedAt": "2026-11-24T10:17:39 EET",
+      "errorMessage": null,
+      "testCaseId": "TC-ECR-RES-003"
+    },
+    {
+      "className": "com.erp.tests.functional.change_request.EntityChangeRequestApiTest",
+      "method": "resourceApplyUpdate",
+      "status": "PASS",
+      "durationMs": 2847,
+      "executedAt": "2026-11-24T10:17:51 EET",
+      "errorMessage": null,
+      "testCaseId": "TC-ECR-RES-006"
+    },
+    {
+      "className": "com.erp.tests.functional.change_request.EntityChangeRequestApiTest",
+      "method": "resourceConcurrentDecision",
+      "status": "PASS",
+      "durationMs": 3270,
+      "executedAt": "2026-11-24T10:18:01 EET",
+      "errorMessage": null,
+      "testCaseId": "TC-ECR-RES-008"
+    },
+    {
+      "className": "com.erp.tests.functional.change_request.EntityChangeRequestApiTest",
+      "method": "resourcePendingCreate",
+      "status": "FAIL",
+      "durationMs": 1520,
+      "executedAt": "2026-11-24T10:18:11 EET",
+      "errorMessage": "[AC-01: новий об’єкт уже існує до рішення; proposal не замінює об’єкт] \nExpecting actual not to be null",
+      "testCaseId": "TC-ECR-RES-001"
+    },
+    {
+      "className": "com.erp.tests.functional.change_request.EntityChangeRequestApiTest",
+      "method": "resourcePendingUpdate",
+      "status": "FAIL",
+      "durationMs": 2000,
+      "executedAt": "2026-11-24T10:18:20 EET",
+      "errorMessage": "[AC-02: чинна версія також недоступна до рішення] \nExpecting\n  [7262L, 7263L]\nnot to contain\n  [7262L]\nbut found\n  [7262L]",
+      "testCaseId": "TC-ECR-RES-004"
+    },
+    {
+      "className": "com.erp.tests.functional.change_request.EntityChangeRequestApiTest",
+      "method": "resourceRejectCreate",
+      "status": "FAIL",
+      "durationMs": 2120,
+      "executedAt": "2026-11-24T10:18:29 EET",
+      "errorMessage": "[AC-01: перед відмовою був саме новий об’єкт] \nExpecting actual not to be null",
+      "testCaseId": "TC-ECR-RES-002"
+    },
+    {
+      "className": "com.erp.tests.functional.change_request.EntityChangeRequestApiTest",
+      "method": "resourceRejectUpdate",
+      "status": "PASS",
+      "durationMs": 2886,
+      "executedAt": "2026-11-24T10:18:38 EET",
+      "errorMessage": null,
+      "testCaseId": "TC-ECR-RES-005"
+    },
+    {
+      "className": "com.erp.tests.functional.change_request.EntityChangeRequestApiTest",
+      "method": "resourceRequiredReasons",
+      "status": "PASS",
+      "durationMs": 5951,
+      "executedAt": "2026-11-24T10:18:48 EET",
+      "errorMessage": null,
+      "testCaseId": "TC-ECR-RES-007"
+    },
+    {
+      "className": "com.erp.tests.functional.change_request.EntityChangeRequestApiTest",
+      "method": "techMapAnonymousAccess",
+      "status": "PASS",
+      "durationMs": 3411,
+      "executedAt": "2026-11-24T10:19:03 EET",
+      "errorMessage": null,
+      "testCaseId": "TC-ECR-TM-009"
+    },
+    {
+      "className": "com.erp.tests.functional.change_request.EntityChangeRequestApiTest",
+      "method": "techMapApplyCreate",
+      "status": "PASS",
+      "durationMs": 3845,
+      "executedAt": "2026-11-24T10:19:19 EET",
+      "errorMessage": null,
+      "testCaseId": "TC-ECR-TM-003"
+    },
+    {
+      "className": "com.erp.tests.functional.change_request.EntityChangeRequestApiTest",
+      "method": "techMapApplyUpdate",
+      "status": "PASS",
+      "durationMs": 3303,
+      "executedAt": "2026-11-24T10:19:39 EET",
+      "errorMessage": null,
+      "testCaseId": "TC-ECR-TM-006"
+    },
+    {
+      "className": "com.erp.tests.functional.change_request.EntityChangeRequestApiTest",
+      "method": "techMapConcurrentDecision",
+      "status": "PASS",
+      "durationMs": 4650,
+      "executedAt": "2026-11-24T10:20:05 EET",
+      "errorMessage": null,
+      "testCaseId": "TC-ECR-TM-008"
+    },
+    {
+      "className": "com.erp.tests.functional.change_request.EntityChangeRequestApiTest",
+      "method": "techMapPendingCreate",
+      "status": "FAIL",
+      "durationMs": 1680,
+      "executedAt": "2026-11-24T10:20:26 EET",
+      "errorMessage": "[AC-01: новий об’єкт уже існує до рішення; proposal не замінює об’єкт] \nExpecting actual not to be null",
+      "testCaseId": "TC-ECR-TM-001"
+    },
+    {
+      "className": "com.erp.tests.functional.change_request.EntityChangeRequestApiTest",
+      "method": "techMapPendingUpdate",
+      "status": "FAIL",
+      "durationMs": 2161,
+      "executedAt": "2026-11-24T10:20:41 EET",
+      "errorMessage": "[AC-02: чинна версія також недоступна до рішення] \nExpecting\n  [3127L, 3126L]\nnot to contain\n  [3126L]\nbut found\n  [3126L]",
+      "testCaseId": "TC-ECR-TM-004"
+    },
+    {
+      "className": "com.erp.tests.functional.change_request.EntityChangeRequestApiTest",
+      "method": "techMapRejectCreate",
+      "status": "FAIL",
+      "durationMs": 1982,
+      "executedAt": "2026-11-24T10:20:56 EET",
+      "errorMessage": "[AC-01: перед відмовою був саме новий об’єкт] \nExpecting actual not to be null",
+      "testCaseId": "TC-ECR-TM-002"
+    },
+    {
+      "className": "com.erp.tests.functional.change_request.EntityChangeRequestApiTest",
+      "method": "techMapRejectUpdate",
+      "status": "PASS",
+      "durationMs": 3341,
+      "executedAt": "2026-11-24T10:21:12 EET",
+      "errorMessage": null,
+      "testCaseId": "TC-ECR-TM-005"
+    },
+    {
+      "className": "com.erp.tests.functional.change_request.EntityChangeRequestApiTest",
+      "method": "techMapRequiredReasons",
+      "status": "PASS",
+      "durationMs": 5927,
+      "executedAt": "2026-11-24T10:21:27 EET",
+      "errorMessage": null,
+      "testCaseId": "TC-ECR-TM-007"
+    },
+    {
+      "className": "com.erp.tests.ui.EntityChangeRequestUiTest",
+      "method": "resourceComparisonAndRejection",
+      "status": "PASS",
+      "durationMs": 21041,
+      "executedAt": "2026-11-24T10:21:47 EET",
+      "errorMessage": null,
+      "testCaseId": "TC-ECR-RES-UI-001"
+    },
+    {
+      "className": "com.erp.tests.ui.EntityChangeRequestUiTest",
+      "method": "techMapComparisonAndRejection",
+      "status": "PASS",
+      "durationMs": 20242,
+      "executedAt": "2026-11-24T10:22:17 EET",
+      "errorMessage": null,
+      "testCaseId": "TC-ECR-TM-UI-001"
+    }
+  ],
+  "configurationFailures": [],
+  "cleanup": [
+    {
+      "className": "com.erp.tests.functional.change_request.EntityChangeRequestApiTest",
+      "method": "cleanup",
+      "status": "PASS",
+      "durationMs": 7805,
+      "executedAt": "2026-11-24T10:17:29 EET",
+      "errorMessage": null
+    },
+    {
+      "className": "com.erp.tests.functional.change_request.EntityChangeRequestApiTest",
+      "method": "cleanup",
+      "status": "PASS",
+      "durationMs": 5561,
+      "executedAt": "2026-11-24T10:17:43 EET",
+      "errorMessage": null
+    },
+    {
+      "className": "com.erp.tests.functional.change_request.EntityChangeRequestApiTest",
+      "method": "cleanup",
+      "status": "PASS",
+      "durationMs": 4587,
+      "executedAt": "2026-11-24T10:17:54 EET",
+      "errorMessage": null
+    },
+    {
+      "className": "com.erp.tests.functional.change_request.EntityChangeRequestApiTest",
+      "method": "cleanup",
+      "status": "PASS",
+      "durationMs": 4427,
+      "executedAt": "2026-11-24T10:18:04 EET",
+      "errorMessage": null
+    },
+    {
+      "className": "com.erp.tests.functional.change_request.EntityChangeRequestApiTest",
+      "method": "cleanup",
+      "status": "PASS",
+      "durationMs": 5083,
+      "executedAt": "2026-11-24T10:18:13 EET",
+      "errorMessage": null
+    },
+    {
+      "className": "com.erp.tests.functional.change_request.EntityChangeRequestApiTest",
+      "method": "cleanup",
+      "status": "PASS",
+      "durationMs": 5024,
+      "executedAt": "2026-11-24T10:18:22 EET",
+      "errorMessage": null
+    },
+    {
+      "className": "com.erp.tests.functional.change_request.EntityChangeRequestApiTest",
+      "method": "cleanup",
+      "status": "PASS",
+      "durationMs": 4363,
+      "executedAt": "2026-11-24T10:18:31 EET",
+      "errorMessage": null
+    },
+    {
+      "className": "com.erp.tests.functional.change_request.EntityChangeRequestApiTest",
+      "method": "cleanup",
+      "status": "PASS",
+      "durationMs": 4432,
+      "executedAt": "2026-11-24T10:18:41 EET",
+      "errorMessage": null
+    },
+    {
+      "className": "com.erp.tests.functional.change_request.EntityChangeRequestApiTest",
+      "method": "cleanup",
+      "status": "PASS",
+      "durationMs": 5048,
+      "executedAt": "2026-11-24T10:18:54 EET",
+      "errorMessage": null
+    },
+    {
+      "className": "com.erp.tests.functional.change_request.EntityChangeRequestApiTest",
+      "method": "cleanup",
+      "status": "PASS",
+      "durationMs": 8812,
+      "executedAt": "2026-11-24T10:19:06 EET",
+      "errorMessage": null
+    },
+    {
+      "className": "com.erp.tests.functional.change_request.EntityChangeRequestApiTest",
+      "method": "cleanup",
+      "status": "PASS",
+      "durationMs": 11203,
+      "executedAt": "2026-11-24T10:19:23 EET",
+      "errorMessage": null
+    },
+    {
+      "className": "com.erp.tests.functional.change_request.EntityChangeRequestApiTest",
+      "method": "cleanup",
+      "status": "PASS",
+      "durationMs": 17004,
+      "executedAt": "2026-11-24T10:19:42 EET",
+      "errorMessage": null
+    },
+    {
+      "className": "com.erp.tests.functional.change_request.EntityChangeRequestApiTest",
+      "method": "cleanup",
+      "status": "PASS",
+      "durationMs": 10995,
+      "executedAt": "2026-11-24T10:20:10 EET",
+      "errorMessage": null
+    },
+    {
+      "className": "com.erp.tests.functional.change_request.EntityChangeRequestApiTest",
+      "method": "cleanup",
+      "status": "PASS",
+      "durationMs": 9612,
+      "executedAt": "2026-11-24T10:20:27 EET",
+      "errorMessage": null
+    },
+    {
+      "className": "com.erp.tests.functional.change_request.EntityChangeRequestApiTest",
+      "method": "cleanup",
+      "status": "PASS",
+      "durationMs": 8844,
+      "executedAt": "2026-11-24T10:20:43 EET",
+      "errorMessage": null
+    },
+    {
+      "className": "com.erp.tests.functional.change_request.EntityChangeRequestApiTest",
+      "method": "cleanup",
+      "status": "PASS",
+      "durationMs": 9259,
+      "executedAt": "2026-11-24T10:20:58 EET",
+      "errorMessage": null
+    },
+    {
+      "className": "com.erp.tests.functional.change_request.EntityChangeRequestApiTest",
+      "method": "cleanup",
+      "status": "PASS",
+      "durationMs": 8045,
+      "executedAt": "2026-11-24T10:21:15 EET",
+      "errorMessage": null
+    },
+    {
+      "className": "com.erp.tests.functional.change_request.EntityChangeRequestApiTest",
+      "method": "cleanup",
+      "status": "PASS",
+      "durationMs": 9400,
+      "executedAt": "2026-11-24T10:21:33 EET",
+      "errorMessage": null
+    },
+    {
+      "className": "com.erp.tests.ui.EntityChangeRequestUiTest",
+      "method": "cleanup",
+      "status": "PASS",
+      "durationMs": 4196,
+      "executedAt": "2026-11-24T10:22:08 EET",
+      "errorMessage": null
+    },
+    {
+      "className": "com.erp.tests.ui.EntityChangeRequestUiTest",
+      "method": "cleanup",
+      "status": "PASS",
+      "durationMs": 7730,
+      "executedAt": "2026-11-24T10:22:37 EET",
+      "errorMessage": null
+    }
+  ],
+  "screenshots": [
+    {
+      "name": "TC-ECR-TM-UI-001 — автор, причина та порівняння",
+      "file": "75af4b62-54e7-47fd-b516-dc1eea0c9db5-attachment.png"
+    },
+    {
+      "name": "TC-ECR-TM-UI-001 — порожня причина не завершує запит",
+      "file": "75a210f3-de13-49c6-bad7-d643596dceb8-attachment.png"
+    },
+    {
+      "name": "TC-ECR-TM-UI-001 — рішення після reload",
+      "file": "fa7a082a-a8a0-4df5-84f3-707f96986fcb-attachment.png"
+    },
+    {
+      "name": "TC-ECR-TM-UI-001 - final state",
+      "file": "d2702281-1641-45ae-9101-14e0b7327e33-attachment.png"
+    },
+    {
+      "name": "TC-ECR-RES-UI-001 — автор, причина та порівняння",
+      "file": "aa7655de-4136-473a-827f-04a637bbb505-attachment.png"
+    },
+    {
+      "name": "TC-ECR-RES-UI-001 — порожня причина не завершує запит",
+      "file": "695dcfb8-bdbf-4604-8883-f5945bcae6e7-attachment.png"
+    },
+    {
+      "name": "TC-ECR-RES-UI-001 — рішення після reload",
+      "file": "9d75d83c-7a97-42e3-9a8a-f03f2c3e5527-attachment.png"
+    },
+    {
+      "name": "TC-ECR-RES-UI-001 - final state",
+      "file": "e1a78781-c271-4517-ac65-d2b8a27938e7-attachment.png"
+    }
+  ]
+}

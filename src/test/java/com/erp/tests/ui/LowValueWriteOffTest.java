@@ -5,6 +5,7 @@ import com.erp.api.endpoints.ApiEndpointDefinition;
 import com.erp.enums.UserRole;
 import com.erp.fixtures.*;
 import com.erp.models.response.ResourceResponse;
+import com.erp.pages.AppSidebarPage;
 import com.erp.pages.LowValueWriteOffPage;
 import com.erp.pages.ResourceEditPage;
 import com.erp.pages.ResourcesListPage;
@@ -406,31 +407,48 @@ public class LowValueWriteOffTest extends BaseUITest {
     }
 
     @Test @TestCaseId("TC-MSHP-UI-010")
-    @Description("Real multi-location selector OR, one-day period and resource search issue correct filters and show exact fixture rows; reset restores both.")
+    @Description("The journal has no Locations dropdown. Sidebar workspace scopes its exact rows, including after combining and resetting page filters.")
     public void journalLocationAndPeriodFilters() {
-        login(null, "all");
+        login(null, fixture.b.getId());
         form.open(LowValueWriteOffPage.HISTORY);
+        var sidebar = new AppSidebarPage(page);
         form.search(fixture.low.getName());
-        assertThat(form.row(fixture.journalA)).isVisible();
-        assertThat(form.row(fixture.journalB)).isVisible();
-        form.selectLocations(List.of(fixture.a.getName()));
+        sidebar.attachScreenshot("TC-MSHP-UI-010 — фільтри журналу та робочий простір");
+        form.assertNoLocationDropdown();
+        assertThat(sidebar.isWorkspaceSelectorVisible()).isTrue();
+
+        Allure.step("Усі локації показують обидва контрольні списання", () -> {
+            sidebar.selectAllLocations();
+            assertThat(form.row(fixture.journalA)).isVisible();
+            assertThat(form.row(fixture.journalB)).isVisible();
+            assertThat(page.locator("table tbody tr")).hasCount(2);
+            sidebar.attachScreenshot("TC-MSHP-UI-010 — журнал у режимі «Всі локації»");
+            form.assertNoLocationDropdown();
+        });
+        form.selectWorkspace(fixture.a.getId(), fixture.a.getName());
         assertThat(form.row(fixture.journalA)).isVisible();
         assertThat(form.row(fixture.journalB)).hasCount(0);
-        form.selectLocations(List.of(fixture.b.getName()));
-        assertThat(form.row(fixture.journalA)).isVisible();
+        form.selectWorkspace(fixture.b.getId(), fixture.b.getName());
         assertThat(form.row(fixture.journalB)).isVisible();
+        assertThat(form.row(fixture.journalA)).hasCount(0);
+
         page.getByTestId("low-value-write-off-filter-dates").click();
         var response = page.waitForResponse(r -> LowValueWriteOffPage.listResponse(r)
                         && r.url().contains("fromDate=" + LowValueWriteOffFixture.today())
                         && r.url().contains("toDate=" + LowValueWriteOffFixture.today()),
                 () -> page.getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName("1 день").setExact(true)).click());
         assertThat(response.status()).isEqualTo(200);
-        assertThat(form.row(fixture.journalA)).isVisible();
         assertThat(form.row(fixture.journalB)).isVisible();
-        page.getByTestId("low-value-write-off-filter-reset").click();
+        assertThat(form.row(fixture.journalA)).hasCount(0);
+        var reset = page.waitForResponse(r -> LowValueWriteOffPage.listResponse(r)
+                        && !r.url().contains("resourceName="),
+                () -> page.getByTestId("low-value-write-off-filter-reset").click());
+        assertThat(reset.status()).isEqualTo(200);
         assertThat(form.search()).hasValue("");
-        assertThat(form.row(fixture.journalA)).isVisible();
+        assertThat(sidebar.getSelectedLocationName()).contains(fixture.b.getName());
         assertThat(form.row(fixture.journalB)).isVisible();
+        assertThat(form.row(fixture.journalA)).hasCount(0);
+        sidebar.attachScreenshot("TC-MSHP-UI-010 — після очищення журнал залишається в локації B");
     }
 
     private void bind(UserFixture.BusinessActor actor) { apiExecutor.setSessionForRole(SLOT, actor.username(), actor.password()); }

@@ -1,0 +1,41 @@
+Request method:	PUT
+Request URI:	https://dev.cukerochka.sbs/server/api/v1/plans/239
+Proxy:			<none>
+Request params:	<none>
+Query params:	<none>
+Form params:	<none>
+Path params:	<none>
+Headers:		Accept=application/json, application/javascript, text/javascript, text/json
+				Content-Type=application/json
+Cookies: <redacted>
+Multiparts:		<none>
+Body:
+{
+    "description": "gp-selective-78c6c554-b836-4633-a6f7-7cd334f254f4 ручні правки B",
+    "storageId": 7145,
+    "output": [
+        {
+            "resourceId": 7073,
+            "amount": 99.0,
+            "batchUuid": null,
+            "version": null,
+            "batches": null
+        },
+        {
+            "resourceId": 7074,
+            "amount": 7.0,
+            "batchUuid": null,
+            "version": null,
+            "batches": null
+        },
+        {
+            "resourceId": 7075,
+            "amount": 4.0,
+            "batchUuid": null,
+            "version": null,
+            "batches": null
+        }
+    ],
+    "month": 12,
+    "year": 2026
+}

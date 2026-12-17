@@ -1,0 +1,659 @@
+{
+  "runId": "nsp-adjacent-initial-20261029",
+  "counts": {
+    "PASS": 5,
+    "FAIL": 7,
+    "SKIPPED": 8
+  },
+  "configurationFailures": [
+    {
+      "method": "cleanupAdjacentData",
+      "status": "FAIL",
+      "message": "[Preserve stock/batches if prerequisite cleanup failed] \nExpecting empty but was: [\"java.lang.RuntimeException: Fixture setup critical failure: GET inventory process state (status=503, body=no available server, request=Request method: GET Request URI: https://dev.cukerochka.sbs/server/api/v1/storages/6344/inventory/state Proxy: <none> Request params: <none> Query params: <none> Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=application/json Cookies: <redacted> Multiparts: <none> Body: <none>)\"]"
+    }
+  ],
+  "results": [
+    {
+      "testCaseId": "TC-NSP-ADJ-API-012",
+      "status": "PASS",
+      "durationMs": 25806,
+      "executedAt": "2026-10-29T10:46:36",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-NSP-ADJ-API-010",
+      "status": "FAIL",
+      "durationMs": 5036,
+      "executedAt": "2026-10-29T10:47:21",
+      "errorMessage": "Expecting all elements of:\n  [io.restassured.internal.RestAssuredResponseImpl@150a9b58]\nto satisfy given requirements, but these elements did not:\n\nio.restassured.internal.RestAssuredResponseImpl@150a9b58\nerror: java.lang.AssertionError: [Something went wrong] \nExpecting actual:\n  500\nto be in:\n  [400, 409, 422]\n\nat com.erp.tests.functional.non_series_production.NonSeriesAdjacentApiTest.rejected(NonSeriesAdjacentApiTest.java:472)\nat com.erp.tests.functional.non_series_production.NonSeriesAdjacentApiTest.concurrentDefectAndSendCannotSpendSameOutputTwice(NonSeriesAdjacentApiTest.java:225)\nat java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)\n...(30 remaining lines not displayed - this can be changed with Assertions.setMaxStackTraceElementsDisplayed)"
+    },
+    {
+      "testCaseId": "TC-NSP-ADJ-API-011",
+      "status": "PASS",
+      "durationMs": 9732,
+      "executedAt": "2026-10-29T10:47:40",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-NSP-ADJ-API-014",
+      "status": "FAIL",
+      "durationMs": 3465,
+      "executedAt": "2026-10-29T10:48:07",
+      "errorMessage": "[Something went wrong] \nexpected: 200\n but was: 500"
+    },
+    {
+      "testCaseId": "TC-NSP-ADJ-API-013",
+      "status": "FAIL",
+      "durationMs": 8399,
+      "executedAt": "2026-10-29T10:48:25",
+      "errorMessage": "[{\"errors\":[{\"field\":null,\"messages\":[\"Неможливо відмінити виробництво — продукт \\\"nsp-transfer-1dd72090-418b-48dc-be74-38a5c6a4bb5a-product\\\" вже було частково або повністю використано з цієї партії\"]}]}] \nexpected: 200\n but was: 400"
+    },
+    {
+      "testCaseId": "TC-NSP-ADJ-API-005",
+      "status": "PASS",
+      "durationMs": 32780,
+      "executedAt": "2026-10-29T10:48:56",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-NSP-ADJ-API-020",
+      "status": "PASS",
+      "durationMs": 42664,
+      "executedAt": "2026-10-29T10:49:55",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-NSP-ADJ-API-006",
+      "status": "FAIL",
+      "durationMs": 9915,
+      "executedAt": "2026-10-29T10:51:07",
+      "errorMessage": "[Something went wrong] \nexpected: 200\n but was: 500"
+    },
+    {
+      "testCaseId": "TC-NSP-ADJ-API-015",
+      "status": "FAIL",
+      "durationMs": 4241,
+      "executedAt": "2026-10-29T10:51:33",
+      "errorMessage": "[CPMA-1066 create: {\"errors\":[{\"field\":\"resourceUsageList[0].batchUuid\",\"messages\":[\"Для ресурсу \\\"nsp-transfer-7b4e4b93-343c-4bb1-a650-1f7971b7b530-product\\\" вибір партії на цій локації не ввімкнено\"]}]}] \nexpected: 200\n but was: 400"
+    },
+    {
+      "testCaseId": "TC-NSP-ADJ-API-019",
+      "status": "PASS",
+      "durationMs": 10625,
+      "executedAt": "2026-10-29T10:51:51",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-NSP-ADJ-API-002",
+      "status": "FAIL",
+      "durationMs": 6272,
+      "executedAt": "2026-10-29T10:52:19",
+      "errorMessage": "[Something went wrong] \nexpected: 200\n but was: 500"
+    },
+    {
+      "testCaseId": "TC-NSP-ADJ-API-009",
+      "status": "FAIL",
+      "durationMs": 10305,
+      "executedAt": "2026-10-29T10:52:52",
+      "errorMessage": "Fixture setup critical failure: PUT approve inventory process (status=502, body=Bad Gateway, request=Request method: PUT Request URI: https://dev.cukerochka.sbs/server/api/v1/storages/inventory Proxy: <none> Request params: <none> Query params: <none> Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=application/json Cookies: <redacted> Multiparts: <none> Body: { \"storageId\": 6344, \"comment\": \"nsp-transfer-ea80b148-8fee-4488-b8e2-0e5c73bbd06d\" })"
+    },
+    {
+      "testCaseId": "TC-NSP-ADJ-API-007",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "executedAt": "2026-10-29T10:53:02",
+      "errorMessage": "[Preserve stock/batches if prerequisite cleanup failed] \nExpecting empty but was: [\"java.lang.RuntimeException: Fixture setup critical failure: GET inventory process state (status=503, body=no available server, request=Request method: GET Request URI: https://dev.cukerochka.sbs/server/api/v1/storages/6344/inventory/state Proxy: <none> Request params: <none> Query params: <none> Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=application/json Cookies: <redacted> Multiparts: <none> Body: <none>)\"]"
+    },
+    {
+      "testCaseId": "TC-NSP-ADJ-API-003",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "executedAt": "2026-10-29T10:53:02",
+      "errorMessage": "[Preserve stock/batches if prerequisite cleanup failed] \nExpecting empty but was: [\"java.lang.RuntimeException: Fixture setup critical failure: GET inventory process state (status=503, body=no available server, request=Request method: GET Request URI: https://dev.cukerochka.sbs/server/api/v1/storages/6344/inventory/state Proxy: <none> Request params: <none> Query params: <none> Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=application/json Cookies: <redacted> Multiparts: <none> Body: <none>)\"]"
+    },
+    {
+      "testCaseId": "TC-NSP-ADJ-API-017",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "executedAt": "2026-10-29T10:53:02",
+      "errorMessage": "[Preserve stock/batches if prerequisite cleanup failed] \nExpecting empty but was: [\"java.lang.RuntimeException: Fixture setup critical failure: GET inventory process state (status=503, body=no available server, request=Request method: GET Request URI: https://dev.cukerochka.sbs/server/api/v1/storages/6344/inventory/state Proxy: <none> Request params: <none> Query params: <none> Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=application/json Cookies: <redacted> Multiparts: <none> Body: <none>)\"]"
+    },
+    {
+      "testCaseId": "TC-NSP-ADJ-API-018",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "executedAt": "2026-10-29T10:53:02",
+      "errorMessage": "[Preserve stock/batches if prerequisite cleanup failed] \nExpecting empty but was: [\"java.lang.RuntimeException: Fixture setup critical failure: GET inventory process state (status=503, body=no available server, request=Request method: GET Request URI: https://dev.cukerochka.sbs/server/api/v1/storages/6344/inventory/state Proxy: <none> Request params: <none> Query params: <none> Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=application/json Cookies: <redacted> Multiparts: <none> Body: <none>)\"]"
+    },
+    {
+      "testCaseId": "TC-NSP-ADJ-API-016",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "executedAt": "2026-10-29T10:53:02",
+      "errorMessage": "[Preserve stock/batches if prerequisite cleanup failed] \nExpecting empty but was: [\"java.lang.RuntimeException: Fixture setup critical failure: GET inventory process state (status=503, body=no available server, request=Request method: GET Request URI: https://dev.cukerochka.sbs/server/api/v1/storages/6344/inventory/state Proxy: <none> Request params: <none> Query params: <none> Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=application/json Cookies: <redacted> Multiparts: <none> Body: <none>)\"]"
+    },
+    {
+      "testCaseId": "TC-NSP-ADJ-API-008",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "executedAt": "2026-10-29T10:53:03",
+      "errorMessage": "[Preserve stock/batches if prerequisite cleanup failed] \nExpecting empty but was: [\"java.lang.RuntimeException: Fixture setup critical failure: GET inventory process state (status=503, body=no available server, request=Request method: GET Request URI: https://dev.cukerochka.sbs/server/api/v1/storages/6344/inventory/state Proxy: <none> Request params: <none> Query params: <none> Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=application/json Cookies: <redacted> Multiparts: <none> Body: <none>)\"]"
+    },
+    {
+      "testCaseId": "TC-NSP-ADJ-API-001",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "executedAt": "2026-10-29T10:53:03",
+      "errorMessage": "[Preserve stock/batches if prerequisite cleanup failed] \nExpecting empty but was: [\"java.lang.RuntimeException: Fixture setup critical failure: GET inventory process state (status=503, body=no available server, request=Request method: GET Request URI: https://dev.cukerochka.sbs/server/api/v1/storages/6344/inventory/state Proxy: <none> Request params: <none> Query params: <none> Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=application/json Cookies: <redacted> Multiparts: <none> Body: <none>)\"]"
+    },
+    {
+      "testCaseId": "TC-NSP-ADJ-API-004",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "executedAt": "2026-10-29T10:53:03",
+      "errorMessage": "[Preserve stock/batches if prerequisite cleanup failed] \nExpecting empty but was: [\"java.lang.RuntimeException: Fixture setup critical failure: GET inventory process state (status=503, body=no available server, request=Request method: GET Request URI: https://dev.cukerochka.sbs/server/api/v1/storages/6344/inventory/state Proxy: <none> Request params: <none> Query params: <none> Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=application/json Cookies: <redacted> Multiparts: <none> Body: <none>)\"]"
+    }
+  ],
+  "evidence": [
+    {
+      "test": "[TC-NSP-ADJ-API-012] batchInspectorShowsNonSeriesProvenanceAndActualIngredients",
+      "name": "HTTP Request",
+      "file": "nsp-adjacent-initial-20261029-evidence\\cfb13c63-68e0-488a-9a43-4d708fd08ca6-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-012] batchInspectorShowsNonSeriesProvenanceAndActualIngredients",
+      "name": "HTTP Response",
+      "file": "nsp-adjacent-initial-20261029-evidence\\729d0ac3-8e4c-4cb3-80bd-c7bcabbb56de-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-012] batchInspectorShowsNonSeriesProvenanceAndActualIngredients",
+      "name": "HTTP Request",
+      "file": "nsp-adjacent-initial-20261029-evidence\\0eea3fea-6662-4094-967a-a392e906a388-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-012] batchInspectorShowsNonSeriesProvenanceAndActualIngredients",
+      "name": "HTTP Response",
+      "file": "nsp-adjacent-initial-20261029-evidence\\5d195c79-d661-460e-a2a7-4b1a08e64e42-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-012] batchInspectorShowsNonSeriesProvenanceAndActualIngredients",
+      "name": "HTTP Request",
+      "file": "nsp-adjacent-initial-20261029-evidence\\f664a15e-ae6c-4bf2-aea3-ba985fc73822-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-012] batchInspectorShowsNonSeriesProvenanceAndActualIngredients",
+      "name": "HTTP Response",
+      "file": "nsp-adjacent-initial-20261029-evidence\\04f0cd47-11e2-45a6-8360-ca3f5320f2e7-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-012] batchInspectorShowsNonSeriesProvenanceAndActualIngredients",
+      "name": "HTTP Request",
+      "file": "nsp-adjacent-initial-20261029-evidence\\9ccee82f-fe81-4fb9-8928-97c6805efe66-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-012] batchInspectorShowsNonSeriesProvenanceAndActualIngredients",
+      "name": "HTTP Response",
+      "file": "nsp-adjacent-initial-20261029-evidence\\f28746b6-592a-4073-b33f-5d9cd40586f4-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-012] batchInspectorShowsNonSeriesProvenanceAndActualIngredients",
+      "name": "HTTP Request",
+      "file": "nsp-adjacent-initial-20261029-evidence\\bf8737b4-2983-47cf-ae50-4781cb8ede90-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-012] batchInspectorShowsNonSeriesProvenanceAndActualIngredients",
+      "name": "HTTP Response",
+      "file": "nsp-adjacent-initial-20261029-evidence\\83b67842-cd18-4481-9103-f9eab5123711-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-020] limitedResourceScopesGainOutputOnlyAtProducerAndReceiver",
+      "name": "HTTP Request",
+      "file": "nsp-adjacent-initial-20261029-evidence\\07fa214e-2a81-405f-8ddf-fadb420d32af-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-020] limitedResourceScopesGainOutputOnlyAtProducerAndReceiver",
+      "name": "HTTP Response",
+      "file": "nsp-adjacent-initial-20261029-evidence\\91102d99-9bd5-49d8-8f5a-6871ae18d83c-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-020] limitedResourceScopesGainOutputOnlyAtProducerAndReceiver",
+      "name": "HTTP Request",
+      "file": "nsp-adjacent-initial-20261029-evidence\\d42c10e0-95ae-45d9-b9dd-56ab84c9b9fa-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-020] limitedResourceScopesGainOutputOnlyAtProducerAndReceiver",
+      "name": "HTTP Response",
+      "file": "nsp-adjacent-initial-20261029-evidence\\e5839207-b502-4199-9293-b23221a58a92-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-010] concurrentDefectAndSendCannotSpendSameOutputTwice",
+      "name": "Adjacent concurrent intervals",
+      "file": "nsp-adjacent-initial-20261029-evidence\\9b3bdcb0-b8aa-424c-a958-1f369db06ef7-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-010] concurrentDefectAndSendCannotSpendSameOutputTwice",
+      "name": "HTTP Request",
+      "file": "nsp-adjacent-initial-20261029-evidence\\15baab15-9983-4e8a-b7a0-ff8f36fda367-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-010] concurrentDefectAndSendCannotSpendSameOutputTwice",
+      "name": "HTTP Response",
+      "file": "nsp-adjacent-initial-20261029-evidence\\d5af89c1-e7ba-4463-a104-d39fd332921e-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-010] concurrentDefectAndSendCannotSpendSameOutputTwice",
+      "name": "HTTP Request",
+      "file": "nsp-adjacent-initial-20261029-evidence\\70f5cbaf-a970-4a7d-8de1-b771b1d88cba-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-010] concurrentDefectAndSendCannotSpendSameOutputTwice",
+      "name": "HTTP Response",
+      "file": "nsp-adjacent-initial-20261029-evidence\\7c7ca0e7-54f5-413b-88da-fdb5510d7d3a-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-010] concurrentDefectAndSendCannotSpendSameOutputTwice",
+      "name": "HTTP Request",
+      "file": "nsp-adjacent-initial-20261029-evidence\\ff070191-dbb9-4507-bc99-7fe89455a5c5-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-010] concurrentDefectAndSendCannotSpendSameOutputTwice",
+      "name": "HTTP Response",
+      "file": "nsp-adjacent-initial-20261029-evidence\\f830884b-6db0-4ae4-b4bc-c65f4ac040a1-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-019] productionExcelPreservesOriginalOutputAndUsageAfterMovement",
+      "name": "NSP adjacent actual export",
+      "file": "nsp-adjacent-initial-20261029-evidence\\2d5b88c3-601c-4252-a0a4-7e4470a9050c-attachment.xlsx"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-019] productionExcelPreservesOriginalOutputAndUsageAfterMovement",
+      "name": "HTTP Request",
+      "file": "nsp-adjacent-initial-20261029-evidence\\1413dcb5-0dee-47fd-b55a-e3c85c3c6e22-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-019] productionExcelPreservesOriginalOutputAndUsageAfterMovement",
+      "name": "HTTP Response",
+      "file": "nsp-adjacent-initial-20261029-evidence\\1ca8703a-8397-48a3-9a1c-1e72b36a945a-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-019] productionExcelPreservesOriginalOutputAndUsageAfterMovement",
+      "name": "HTTP Request",
+      "file": "nsp-adjacent-initial-20261029-evidence\\0de996db-dc10-46fe-9795-136ca330d346-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-019] productionExcelPreservesOriginalOutputAndUsageAfterMovement",
+      "name": "HTTP Response",
+      "file": "nsp-adjacent-initial-20261029-evidence\\92c402aa-2809-4bff-9f4e-25fa82fc3f9c-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-019] productionExcelPreservesOriginalOutputAndUsageAfterMovement",
+      "name": "HTTP Request",
+      "file": "nsp-adjacent-initial-20261029-evidence\\934ccd8b-6c68-4fe3-ba99-acc2a64ede4f-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-019] productionExcelPreservesOriginalOutputAndUsageAfterMovement",
+      "name": "HTTP Response",
+      "file": "nsp-adjacent-initial-20261029-evidence\\744f1561-7ced-4eef-92a6-494a21bf9103-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-013] descriptionRemainsEditableAfterPartialTransfer",
+      "name": "Stock snapshot",
+      "file": "nsp-adjacent-initial-20261029-evidence\\c32f3dc5-b0e1-4f13-affd-239e0ff77e0e-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-013] descriptionRemainsEditableAfterPartialTransfer",
+      "name": "Metadata-only edit outcome",
+      "file": "nsp-adjacent-initial-20261029-evidence\\f17fd67f-8b9b-4102-9a5d-9843b1dd8bdd-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-013] descriptionRemainsEditableAfterPartialTransfer",
+      "name": "HTTP Request",
+      "file": "nsp-adjacent-initial-20261029-evidence\\a8b6a9a2-6333-43e3-9a6c-884936c60093-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-013] descriptionRemainsEditableAfterPartialTransfer",
+      "name": "HTTP Response",
+      "file": "nsp-adjacent-initial-20261029-evidence\\7cf54cae-6620-457e-b348-94ab5b6ff272-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-013] descriptionRemainsEditableAfterPartialTransfer",
+      "name": "HTTP Request",
+      "file": "nsp-adjacent-initial-20261029-evidence\\7b900bd9-05fd-4522-aa48-9386b201f5b5-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-013] descriptionRemainsEditableAfterPartialTransfer",
+      "name": "HTTP Response",
+      "file": "nsp-adjacent-initial-20261029-evidence\\65839df2-55b5-4cd2-9d38-056e1c74fc1b-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-013] descriptionRemainsEditableAfterPartialTransfer",
+      "name": "HTTP Request",
+      "file": "nsp-adjacent-initial-20261029-evidence\\4172a094-287d-40be-96e6-a5f6f6d17c1d-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-013] descriptionRemainsEditableAfterPartialTransfer",
+      "name": "HTTP Response",
+      "file": "nsp-adjacent-initial-20261029-evidence\\94f27444-eb77-4fca-84b8-2346fa0d96d3-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-011] concurrentReceiveAndEditKeepOneCoherentFinalQuantity",
+      "name": "Adjacent concurrent intervals",
+      "file": "nsp-adjacent-initial-20261029-evidence\\d4c6717f-1041-4de8-b147-37e522a9d676-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-011] concurrentReceiveAndEditKeepOneCoherentFinalQuantity",
+      "name": "HTTP Request",
+      "file": "nsp-adjacent-initial-20261029-evidence\\399d44fe-6745-4d08-909e-142f7039266a-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-011] concurrentReceiveAndEditKeepOneCoherentFinalQuantity",
+      "name": "HTTP Response",
+      "file": "nsp-adjacent-initial-20261029-evidence\\e88d9cf5-c9c3-4f8f-b26b-cafa4ad38095-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-011] concurrentReceiveAndEditKeepOneCoherentFinalQuantity",
+      "name": "HTTP Request",
+      "file": "nsp-adjacent-initial-20261029-evidence\\257d7005-885f-418f-8fb4-697fe40fbfc5-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-011] concurrentReceiveAndEditKeepOneCoherentFinalQuantity",
+      "name": "HTTP Response",
+      "file": "nsp-adjacent-initial-20261029-evidence\\85142de3-1fcd-439d-b5bc-73ff5c25aacd-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-002] receivedDefectWriteOffAndReversalPreserveConservation",
+      "name": "HTTP Request",
+      "file": "nsp-adjacent-initial-20261029-evidence\\a66f03a4-7e4e-4be1-9aa5-024f79f6c22a-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-002] receivedDefectWriteOffAndReversalPreserveConservation",
+      "name": "HTTP Response",
+      "file": "nsp-adjacent-initial-20261029-evidence\\200c8f6c-d30f-4c77-ac4f-6219d77a88d4-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-002] receivedDefectWriteOffAndReversalPreserveConservation",
+      "name": "HTTP Request",
+      "file": "nsp-adjacent-initial-20261029-evidence\\9c1db129-56e6-47bb-9d32-ce6d30c979f8-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-002] receivedDefectWriteOffAndReversalPreserveConservation",
+      "name": "HTTP Response",
+      "file": "nsp-adjacent-initial-20261029-evidence\\77150952-5234-442c-8d8f-627f5b97d693-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-002] receivedDefectWriteOffAndReversalPreserveConservation",
+      "name": "HTTP Request",
+      "file": "nsp-adjacent-initial-20261029-evidence\\fa05b391-98d8-413c-8b17-49ac4a0aeda1-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-002] receivedDefectWriteOffAndReversalPreserveConservation",
+      "name": "HTTP Response",
+      "file": "nsp-adjacent-initial-20261029-evidence\\a20bf1ca-feb2-4fa7-9848-201e94c7da34-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-006] mixedSendCanReplaceBatchAndResourceWithoutDoubleTaking",
+      "name": "HTTP Request",
+      "file": "nsp-adjacent-initial-20261029-evidence\\861c40e6-b327-4b79-86a8-1b91c326269b-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-006] mixedSendCanReplaceBatchAndResourceWithoutDoubleTaking",
+      "name": "HTTP Response",
+      "file": "nsp-adjacent-initial-20261029-evidence\\7a3fd421-6d03-4bea-bb09-19d5e5924091-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-006] mixedSendCanReplaceBatchAndResourceWithoutDoubleTaking",
+      "name": "HTTP Request",
+      "file": "nsp-adjacent-initial-20261029-evidence\\63286864-b628-4b8c-8188-6d64324f3baf-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-006] mixedSendCanReplaceBatchAndResourceWithoutDoubleTaking",
+      "name": "HTTP Response",
+      "file": "nsp-adjacent-initial-20261029-evidence\\cd69dc90-09b0-47da-8c39-ac4dc2416d66-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-006] mixedSendCanReplaceBatchAndResourceWithoutDoubleTaking",
+      "name": "HTTP Request",
+      "file": "nsp-adjacent-initial-20261029-evidence\\b889e7d2-a500-4b6f-9040-562d2603c0c6-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-006] mixedSendCanReplaceBatchAndResourceWithoutDoubleTaking",
+      "name": "HTTP Response",
+      "file": "nsp-adjacent-initial-20261029-evidence\\aab2dda2-0b36-46ba-853d-566a4f22acfa-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-006] mixedSendCanReplaceBatchAndResourceWithoutDoubleTaking",
+      "name": "HTTP Request",
+      "file": "nsp-adjacent-initial-20261029-evidence\\2a82763b-9ebd-47f0-8359-2702f68217a6-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-006] mixedSendCanReplaceBatchAndResourceWithoutDoubleTaking",
+      "name": "HTTP Response",
+      "file": "nsp-adjacent-initial-20261029-evidence\\d14510a6-090f-4c9d-b1aa-c4fc5a4f864b-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-005] editingInTransitQuantityUsesOnlyDeltaAndSameBatch",
+      "name": "Stock snapshot",
+      "file": "nsp-adjacent-initial-20261029-evidence\\98d83a7e-81bf-4a50-a697-26099ca4a1c1-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-005] editingInTransitQuantityUsesOnlyDeltaAndSameBatch",
+      "name": "Stock snapshot",
+      "file": "nsp-adjacent-initial-20261029-evidence\\dce08fa3-7f91-464f-bc83-65dfd6ad5c0b-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-005] editingInTransitQuantityUsesOnlyDeltaAndSameBatch",
+      "name": "HTTP Request",
+      "file": "nsp-adjacent-initial-20261029-evidence\\2154ab23-f370-431c-ad56-68f375453278-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-005] editingInTransitQuantityUsesOnlyDeltaAndSameBatch",
+      "name": "HTTP Response",
+      "file": "nsp-adjacent-initial-20261029-evidence\\da59ed8a-94ca-4c0e-8b21-92fa745ee8cc-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-005] editingInTransitQuantityUsesOnlyDeltaAndSameBatch",
+      "name": "HTTP Request",
+      "file": "nsp-adjacent-initial-20261029-evidence\\6482d64f-2fbd-4b9f-a788-192a7b8104fe-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-005] editingInTransitQuantityUsesOnlyDeltaAndSameBatch",
+      "name": "HTTP Response",
+      "file": "nsp-adjacent-initial-20261029-evidence\\158c787d-7082-4ef3-8573-c265ed9caba2-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-009] receivedNonSeriesOutputCannotBeDeletedByStaleInventoryRow",
+      "name": "HTTP Request",
+      "file": "nsp-adjacent-initial-20261029-evidence\\56de8f0c-fa75-439f-83a5-b895e699f074-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-009] receivedNonSeriesOutputCannotBeDeletedByStaleInventoryRow",
+      "name": "HTTP Response",
+      "file": "nsp-adjacent-initial-20261029-evidence\\6b7e3ec9-1595-481a-a535-6f7d034f3889-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-009] receivedNonSeriesOutputCannotBeDeletedByStaleInventoryRow",
+      "name": "HTTP Request",
+      "file": "nsp-adjacent-initial-20261029-evidence\\16a1d61e-0378-4fd9-89d6-308322a295d4-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-009] receivedNonSeriesOutputCannotBeDeletedByStaleInventoryRow",
+      "name": "HTTP Response",
+      "file": "nsp-adjacent-initial-20261029-evidence\\ec17e52a-2339-418d-b952-65bb666ed473-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-015] nestedNonSeriesProductionUsesActualBatchAndTracesRawRecipe",
+      "name": "HTTP Request",
+      "file": "nsp-adjacent-initial-20261029-evidence\\8128f930-2d20-405b-9c95-7e9c2a4b9539-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-015] nestedNonSeriesProductionUsesActualBatchAndTracesRawRecipe",
+      "name": "HTTP Response",
+      "file": "nsp-adjacent-initial-20261029-evidence\\af588e74-8f5f-4bf5-8826-e368f68488bf-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-015] nestedNonSeriesProductionUsesActualBatchAndTracesRawRecipe",
+      "name": "HTTP Request",
+      "file": "nsp-adjacent-initial-20261029-evidence\\3568beac-4e30-42c0-9e24-e1a1586d25fb-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-015] nestedNonSeriesProductionUsesActualBatchAndTracesRawRecipe",
+      "name": "HTTP Response",
+      "file": "nsp-adjacent-initial-20261029-evidence\\3ab9dc65-c9d8-4b63-a142-66129feeb5fd-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-015] nestedNonSeriesProductionUsesActualBatchAndTracesRawRecipe",
+      "name": "HTTP Request",
+      "file": "nsp-adjacent-initial-20261029-evidence\\8b6d8b60-2eaa-473f-91f4-5e491cdd8883-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-015] nestedNonSeriesProductionUsesActualBatchAndTracesRawRecipe",
+      "name": "HTTP Response",
+      "file": "nsp-adjacent-initial-20261029-evidence\\72f91359-2110-41ad-a665-4eec2530af21-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-014] descriptionRemainsEditableAfterDefect",
+      "name": "HTTP Request",
+      "file": "nsp-adjacent-initial-20261029-evidence\\120d8e63-83f4-4d5e-b88b-dbd8562b4b75-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-014] descriptionRemainsEditableAfterDefect",
+      "name": "HTTP Response",
+      "file": "nsp-adjacent-initial-20261029-evidence\\dfd4f443-e663-419b-b85f-e33c50e5d3b5-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-014] descriptionRemainsEditableAfterDefect",
+      "name": "HTTP Request",
+      "file": "nsp-adjacent-initial-20261029-evidence\\91c6b1ec-62db-413f-997d-c023d84edade-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-014] descriptionRemainsEditableAfterDefect",
+      "name": "HTTP Response",
+      "file": "nsp-adjacent-initial-20261029-evidence\\fad5b5e9-4c4c-4ac7-8121-552bfd3edf40-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-014] descriptionRemainsEditableAfterDefect",
+      "name": "HTTP Request",
+      "file": "nsp-adjacent-initial-20261029-evidence\\18100fd1-a64e-4a5c-a6dd-b02c939216fe-attachment.txt"
+    },
+    {
+      "test": "[TC-NSP-ADJ-API-014] descriptionRemainsEditableAfterDefect",
+      "name": "HTTP Response",
+      "file": "nsp-adjacent-initial-20261029-evidence\\42566430-c427-4c92-8d43-75373ab8d585-attachment.txt"
+    },
+    {
+      "test": "configuration cleanup",
+      "name": "NSP adjacent dependency cleanup",
+      "file": "nsp-adjacent-initial-20261029-evidence\\6bd14844-5a61-40fe-9b68-1b5d9b0e4910-attachment.txt"
+    },
+    {
+      "test": "configuration cleanup",
+      "name": "NSP transfer cleanup",
+      "file": "nsp-adjacent-initial-20261029-evidence\\c10a9b0b-5213-4e96-8717-4a1b335c7e1f-attachment.txt"
+    },
+    {
+      "test": "configuration cleanup",
+      "name": "NSP adjacent dependency cleanup",
+      "file": "nsp-adjacent-initial-20261029-evidence\\817dfe50-3d93-44d8-8904-34e7f21ae384-attachment.txt"
+    },
+    {
+      "test": "configuration cleanup",
+      "name": "NSP transfer cleanup",
+      "file": "nsp-adjacent-initial-20261029-evidence\\38284ba7-a695-47c6-aa40-d89acab07769-attachment.txt"
+    },
+    {
+      "test": "configuration cleanup",
+      "name": "NSP adjacent dependency cleanup",
+      "file": "nsp-adjacent-initial-20261029-evidence\\178323f6-3ec8-46f1-bbaf-f019a8384de7-attachment.txt"
+    },
+    {
+      "test": "configuration cleanup",
+      "name": "NSP transfer cleanup",
+      "file": "nsp-adjacent-initial-20261029-evidence\\5a5afbc1-c2c8-497a-ac66-6df17af77fc3-attachment.txt"
+    },
+    {
+      "test": "configuration cleanup",
+      "name": "NSP adjacent dependency cleanup",
+      "file": "nsp-adjacent-initial-20261029-evidence\\f6d50daa-311b-4fd1-a9eb-e38f5e27e663-attachment.txt"
+    },
+    {
+      "test": "configuration cleanup",
+      "name": "NSP transfer cleanup",
+      "file": "nsp-adjacent-initial-20261029-evidence\\cf679f4f-2e00-4a0a-a438-89db297d385b-attachment.txt"
+    },
+    {
+      "test": "configuration cleanup",
+      "name": "NSP adjacent dependency cleanup",
+      "file": "nsp-adjacent-initial-20261029-evidence\\c274f889-cb9c-409c-a354-df893b839029-attachment.txt"
+    },
+    {
+      "test": "configuration cleanup",
+      "name": "NSP transfer cleanup",
+      "file": "nsp-adjacent-initial-20261029-evidence\\837206e1-c994-4a6f-8354-d8a3a2d7f5b0-attachment.txt"
+    },
+    {
+      "test": "configuration cleanup",
+      "name": "NSP adjacent dependency cleanup",
+      "file": "nsp-adjacent-initial-20261029-evidence\\d89d2051-b0cc-40e2-9d8d-697adc7c276d-attachment.txt"
+    },
+    {
+      "test": "configuration cleanup",
+      "name": "NSP adjacent dependency cleanup",
+      "file": "nsp-adjacent-initial-20261029-evidence\\cca6e254-0fed-4864-b3e9-28666aec8699-attachment.txt"
+    },
+    {
+      "test": "configuration cleanup",
+      "name": "NSP transfer cleanup",
+      "file": "nsp-adjacent-initial-20261029-evidence\\cd81ad47-1e28-4fc7-b37d-c5b1e56091e5-attachment.txt"
+    },
+    {
+      "test": "configuration cleanup",
+      "name": "NSP adjacent dependency cleanup",
+      "file": "nsp-adjacent-initial-20261029-evidence\\9d65e26c-ea18-467b-8632-f191cdff9ba1-attachment.txt"
+    },
+    {
+      "test": "configuration cleanup",
+      "name": "NSP transfer cleanup",
+      "file": "nsp-adjacent-initial-20261029-evidence\\cf779eb5-24af-49a3-a7ee-e7939bd23b50-attachment.txt"
+    },
+    {
+      "test": "configuration cleanup",
+      "name": "NSP adjacent dependency cleanup",
+      "file": "nsp-adjacent-initial-20261029-evidence\\13d7282b-0a9a-446d-b5fd-8125f01b8aa8-attachment.txt"
+    },
+    {
+      "test": "configuration cleanup",
+      "name": "NSP transfer cleanup",
+      "file": "nsp-adjacent-initial-20261029-evidence\\08bdd160-5150-459d-a83b-cabd553f0955-attachment.txt"
+    },
+    {
+      "test": "configuration cleanup",
+      "name": "NSP adjacent dependency cleanup",
+      "file": "nsp-adjacent-initial-20261029-evidence\\c3eb0b50-630d-4277-ae9f-44baeee7468d-attachment.txt"
+    },
+    {
+      "test": "configuration cleanup",
+      "name": "NSP transfer cleanup",
+      "file": "nsp-adjacent-initial-20261029-evidence\\06f46ca7-fc77-410f-b3ec-6bc5c9523f88-attachment.txt"
+    },
+    {
+      "test": "configuration cleanup",
+      "name": "NSP adjacent dependency cleanup",
+      "file": "nsp-adjacent-initial-20261029-evidence\\1a52d998-15f7-4695-a1a8-6eb49e2b4088-attachment.txt"
+    },
+    {
+      "test": "configuration cleanup",
+      "name": "NSP transfer cleanup",
+      "file": "nsp-adjacent-initial-20261029-evidence\\69fb0705-eaea-4251-b266-23b21363966b-attachment.txt"
+    },
+    {
+      "test": "configuration cleanup",
+      "name": "NSP adjacent dependency cleanup",
+      "file": "nsp-adjacent-initial-20261029-evidence\\30373c25-4608-479b-ac37-b16a3481c52b-attachment.txt"
+    },
+    {
+      "test": "configuration cleanup",
+      "name": "NSP transfer cleanup",
+      "file": "nsp-adjacent-initial-20261029-evidence\\45d611e0-0ad6-4f13-9c72-387bcca344ef-attachment.txt"
+    }
+  ]
+}

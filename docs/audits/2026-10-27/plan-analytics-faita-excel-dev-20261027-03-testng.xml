@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testng-results ignored="0" total="2" passed="2" failed="0" skipped="0">
+  <reporter-output>
+  </reporter-output>
+  <suite started-at="2026-10-27T15:43:50 EET" name="Plan analytics Excel against independent primary FAITA" finished-at="2026-10-27T15:47:16 EET" duration-ms="206167">
+    <groups>
+    </groups>
+    <test started-at="2026-10-27T15:43:50 EET" name="Read-only raw source to every Excel usage cell" finished-at="2026-10-27T15:47:16 EET" duration-ms="206167">
+      <class name="com.erp.tests.functional.analytics.PlanAnalyticsFaitaSourceApiTest">
+        <test-method is-config="true" signature="globalSetup()[pri:0, instance:com.erp.tests.functional.analytics.PlanAnalyticsFaitaSourceApiTest@25b38203]" started-at="2026-10-27T15:43:38 EET" name="globalSetup" finished-at="2026-10-27T15:43:50 EET" duration-ms="11320" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- globalSetup -->
+        <test-method is-config="true" signature="baseTestClassSetup()[pri:0, instance:com.erp.tests.functional.analytics.PlanAnalyticsFaitaSourceApiTest@25b38203]" started-at="2026-10-27T15:43:50 EET" name="baseTestClassSetup" finished-at="2026-10-27T15:43:50 EET" duration-ms="17" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- baseTestClassSetup -->
+        <test-method is-config="true" signature="setupFunctionalContext()[pri:0, instance:com.erp.tests.functional.analytics.PlanAnalyticsFaitaSourceApiTest@25b38203]" started-at="2026-10-27T15:43:50 EET" name="setupFunctionalContext" finished-at="2026-10-27T15:43:50 EET" duration-ms="3" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- setupFunctionalContext -->
+        <test-method is-config="true" signature="openReadOnlySource()[pri:0, instance:com.erp.tests.functional.analytics.PlanAnalyticsFaitaSourceApiTest@25b38203]" started-at="2026-10-27T15:43:50 EET" name="openReadOnlySource" finished-at="2026-10-27T15:43:52 EET" depends-on-methods="com.erp.tests.BaseTest.baseTestClassSetup" duration-ms="2002" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- openReadOnlySource -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.analytics.PlanAnalyticsFaitaSourceApiTest@25b38203]" started-at="2026-10-27T15:43:53 EET" name="testSetup" finished-at="2026-10-27T15:43:53 EET" duration-ms="3" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="excelUsageMatchesRawFaita(java.lang.String,java.time.LocalDate,java.time.LocalDate)[pri:0, instance:com.erp.tests.functional.analytics.PlanAnalyticsFaitaSourceApiTest@25b38203]" started-at="2026-10-27T15:43:53 EET" name="excelUsageMatchesRawFaita" data-provider="excelPeriods" finished-at="2026-10-27T15:46:15 EET" duration-ms="141778" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[three months]]>
+              </value>
+            </param>
+            <param index="1">
+              <value>
+                <![CDATA[2026-07-01]]>
+              </value>
+            </param>
+            <param index="2">
+              <value>
+                <![CDATA[2026-09-30]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- excelUsageMatchesRawFaita -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.analytics.PlanAnalyticsFaitaSourceApiTest@25b38203]" started-at="2026-10-27T15:46:15 EET" name="testTeardown" finished-at="2026-10-27T15:46:15 EET" duration-ms="3" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.analytics.PlanAnalyticsFaitaSourceApiTest@25b38203]" started-at="2026-10-27T15:46:15 EET" name="testSetup" finished-at="2026-10-27T15:46:15 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="excelUsageMatchesRawFaita(java.lang.String,java.time.LocalDate,java.time.LocalDate)[pri:0, instance:com.erp.tests.functional.analytics.PlanAnalyticsFaitaSourceApiTest@25b38203]" started-at="2026-10-27T15:46:15 EET" name="excelUsageMatchesRawFaita" data-provider="excelPeriods" finished-at="2026-10-27T15:47:16 EET" duration-ms="60835" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[month]]>
+              </value>
+            </param>
+            <param index="1">
+              <value>
+                <![CDATA[2026-09-01]]>
+              </value>
+            </param>
+            <param index="2">
+              <value>
+                <![CDATA[2026-09-30]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- excelUsageMatchesRawFaita -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.analytics.PlanAnalyticsFaitaSourceApiTest@25b38203]" started-at="2026-10-27T15:47:16 EET" name="testTeardown" finished-at="2026-10-27T15:47:16 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="closeReadOnlySource()[pri:0, instance:com.erp.tests.functional.analytics.PlanAnalyticsFaitaSourceApiTest@25b38203]" started-at="2026-10-27T15:47:16 EET" name="closeReadOnlySource" finished-at="2026-10-27T15:47:16 EET" duration-ms="102" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- closeReadOnlySource -->
+        <test-method is-config="true" signature="classTeardown()[pri:0, instance:com.erp.tests.functional.analytics.PlanAnalyticsFaitaSourceApiTest@25b38203]" started-at="2026-10-27T15:47:16 EET" name="classTeardown" finished-at="2026-10-27T15:47:16 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- classTeardown -->
+        <test-method is-config="true" signature="globalTeardown()[pri:0, instance:com.erp.tests.functional.analytics.PlanAnalyticsFaitaSourceApiTest@25b38203]" started-at="2026-10-27T15:47:16 EET" name="globalTeardown" finished-at="2026-10-27T15:47:16 EET" duration-ms="459" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- globalTeardown -->
+      </class> <!-- com.erp.tests.functional.analytics.PlanAnalyticsFaitaSourceApiTest -->
+    </test> <!-- Read-only raw source to every Excel usage cell -->
+  </suite> <!-- Plan analytics Excel against independent primary FAITA -->
+</testng-results>

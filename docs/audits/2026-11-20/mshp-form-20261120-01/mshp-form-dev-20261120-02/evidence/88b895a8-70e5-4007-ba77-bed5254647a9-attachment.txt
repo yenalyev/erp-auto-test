@@ -1,0 +1,38 @@
+Request method:	PUT
+Request URI:	https://dev.cukerochka.sbs/server/api/v1/resources/6962
+Proxy:			<none>
+Request params:	<none>
+Query params:	<none>
+Form params:	<none>
+Path params:	<none>
+Headers:		Accept=application/json, application/javascript, text/javascript, text/json
+				Content-Type=application/json
+Cookies: <redacted>
+Multiparts:		<none>
+Body:
+{
+    "active": true,
+    "assetCategory": "REGULAR",
+    "category": {
+        "id": 1,
+        "name": "Ресурс"
+    },
+    "id": 6962,
+    "imagePath": null,
+    "name": "mshp-40d8bd09-regular_1795186480003_T1",
+    "nonSeries": false,
+    "notes": null,
+    "properties": [
+        
+    ],
+    "resourceFaitaAlias": null,
+    "unit": {
+        "id": 1,
+        "name": "штуки",
+        "shortName": "шт",
+        "active": true
+    },
+    "updatedAt": "2026-11-20T14:54:40.079710Z",
+    "measurementUnitId": 1,
+    "categoryId": 1
+}

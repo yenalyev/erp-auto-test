@@ -1,0 +1,23 @@
+{
+  "featureId": "REQ-REL-RESP",
+  "acKey": "AC-06",
+  "testId": "TC-REL-RESP-UI-011",
+  "title": "Точні ширини перемикання режимів з відкритим sidebar",
+  "description": "RelocationResponsiveUiTest.exactModeSwitchWidths; спочатку виміряти першу ширину кожного з п'яти режимів на dev, далі зафіксувати прийняті користувачем межі.",
+  "preconditions": "ADMIN; ізольовані динамічні локації; Chromium, viewport height 1000; sidebar відкритий на табличних ширинах.",
+  "expectedResult": "Однакові монотонні переходи між п'ятьма режимами на Видано/Отримано/В дорозі; сусідні пікселі підтверджені в обох напрямах, горизонтального overflow немає.",
+  "steps": [
+    {
+      "stepOrder": 1,
+      "actionText": "Через реальний resize знайти мінімальну ширину routeNoNotes, route, compact і full; перевірити B-1/B/B+1, збільшення та зменшення.",
+      "expectedText": "Межі стабільні на трьох вкладках; на кожній ширині немає горизонтального скролу."
+    }
+  ],
+  "testType": "UI",
+  "status": "ACTIVE",
+  "priority": "HIGH",
+  "severity": "MAJOR",
+  "uiAutomationIds": [
+    "TC-REL-RESP-UI-011"
+  ]
+}

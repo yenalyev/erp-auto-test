@@ -1,0 +1,566 @@
+{
+  "environment": "dev",
+  "timezone": "Europe/Kiev",
+  "utcOffset": "+03:00",
+  "configurationFailures": [],
+  "counts": {
+    "PASS": 12
+  },
+  "evidence": [
+    {
+      "testId": "TC-CREW-INV-ACCESS-008",
+      "label": "Combined roles — descendant editor forbidden",
+      "path": "docs\\audits\\2026-10-22\\crew-inventory-scope-matrix-dev-20261022071155-evidence\\TC-CREW-INV-ACCESS-008-00.png"
+    },
+    {
+      "testId": "TC-CREW-INV-ACCESS-008",
+      "label": "TC-CREW-INV-ACCESS-008 - final state",
+      "path": "docs\\audits\\2026-10-22\\crew-inventory-scope-matrix-dev-20261022071155-evidence\\TC-CREW-INV-ACCESS-008-01.png"
+    },
+    {
+      "testId": "TC-CREW-INV-ACCESS-009",
+      "label": "Combined roles — descendant editor forbidden",
+      "path": "docs\\audits\\2026-10-22\\crew-inventory-scope-matrix-dev-20261022071155-evidence\\TC-CREW-INV-ACCESS-009-00.png"
+    },
+    {
+      "testId": "TC-CREW-INV-ACCESS-009",
+      "label": "TC-CREW-INV-ACCESS-009 - final state",
+      "path": "docs\\audits\\2026-10-22\\crew-inventory-scope-matrix-dev-20261022071155-evidence\\TC-CREW-INV-ACCESS-009-01.png"
+    },
+    {
+      "testId": "TC-CREW-INV-ACCESS-010",
+      "label": "Combined roles — descendant editor forbidden",
+      "path": "docs\\audits\\2026-10-22\\crew-inventory-scope-matrix-dev-20261022071155-evidence\\TC-CREW-INV-ACCESS-010-00.png"
+    },
+    {
+      "testId": "TC-CREW-INV-ACCESS-010",
+      "label": "TC-CREW-INV-ACCESS-010 - final state",
+      "path": "docs\\audits\\2026-10-22\\crew-inventory-scope-matrix-dev-20261022071155-evidence\\TC-CREW-INV-ACCESS-010-01.png"
+    },
+    {
+      "testId": "TC-CREW-INV-ACCESS-011",
+      "label": "Combined roles — inventory action available",
+      "path": "docs\\audits\\2026-10-22\\crew-inventory-scope-matrix-dev-20261022071155-evidence\\TC-CREW-INV-ACCESS-011-00.png"
+    },
+    {
+      "testId": "TC-CREW-INV-ACCESS-011",
+      "label": "Combined roles — inventory ready to save",
+      "path": "docs\\audits\\2026-10-22\\crew-inventory-scope-matrix-dev-20261022071155-evidence\\TC-CREW-INV-ACCESS-011-01.png"
+    },
+    {
+      "testId": "TC-CREW-INV-ACCESS-011",
+      "label": "Combined roles — process closed after conduct",
+      "path": "docs\\audits\\2026-10-22\\crew-inventory-scope-matrix-dev-20261022071155-evidence\\TC-CREW-INV-ACCESS-011-02.png"
+    },
+    {
+      "testId": "TC-CREW-INV-ACCESS-011",
+      "label": "TC-CREW-INV-ACCESS-011 - final state",
+      "path": "docs\\audits\\2026-10-22\\crew-inventory-scope-matrix-dev-20261022071155-evidence\\TC-CREW-INV-ACCESS-011-03.png"
+    },
+    {
+      "testId": "TC-CREW-INV-ACCESS-011",
+      "label": "API permission confirmed",
+      "path": "docs\\audits\\2026-10-22\\crew-inventory-scope-matrix-dev-20261022071155-evidence\\TC-CREW-INV-ACCESS-011-api-permission.md"
+    },
+    {
+      "testId": "TC-CREW-INV-ACCESS-011",
+      "label": "UI inventory submit",
+      "path": "docs\\audits\\2026-10-22\\crew-inventory-scope-matrix-dev-20261022071155-evidence\\TC-CREW-INV-ACCESS-011-ui-submit.md"
+    },
+    {
+      "testId": "TC-CREW-INV-ACCESS-012",
+      "label": "Combined roles — inventory action available",
+      "path": "docs\\audits\\2026-10-22\\crew-inventory-scope-matrix-dev-20261022071155-evidence\\TC-CREW-INV-ACCESS-012-00.png"
+    },
+    {
+      "testId": "TC-CREW-INV-ACCESS-012",
+      "label": "Combined roles — inventory ready to save",
+      "path": "docs\\audits\\2026-10-22\\crew-inventory-scope-matrix-dev-20261022071155-evidence\\TC-CREW-INV-ACCESS-012-01.png"
+    },
+    {
+      "testId": "TC-CREW-INV-ACCESS-012",
+      "label": "Combined roles — process closed after conduct",
+      "path": "docs\\audits\\2026-10-22\\crew-inventory-scope-matrix-dev-20261022071155-evidence\\TC-CREW-INV-ACCESS-012-02.png"
+    },
+    {
+      "testId": "TC-CREW-INV-ACCESS-012",
+      "label": "TC-CREW-INV-ACCESS-012 - final state",
+      "path": "docs\\audits\\2026-10-22\\crew-inventory-scope-matrix-dev-20261022071155-evidence\\TC-CREW-INV-ACCESS-012-03.png"
+    },
+    {
+      "testId": "TC-CREW-INV-ACCESS-012",
+      "label": "API permission confirmed",
+      "path": "docs\\audits\\2026-10-22\\crew-inventory-scope-matrix-dev-20261022071155-evidence\\TC-CREW-INV-ACCESS-012-api-permission.md"
+    },
+    {
+      "testId": "TC-CREW-INV-ACCESS-012",
+      "label": "UI inventory submit",
+      "path": "docs\\audits\\2026-10-22\\crew-inventory-scope-matrix-dev-20261022071155-evidence\\TC-CREW-INV-ACCESS-012-ui-submit.md"
+    },
+    {
+      "testId": "TC-CREW-INV-ACCESS-013",
+      "label": "Combined roles — inventory action available",
+      "path": "docs\\audits\\2026-10-22\\crew-inventory-scope-matrix-dev-20261022071155-evidence\\TC-CREW-INV-ACCESS-013-00.png"
+    },
+    {
+      "testId": "TC-CREW-INV-ACCESS-013",
+      "label": "Combined roles — inventory ready to save",
+      "path": "docs\\audits\\2026-10-22\\crew-inventory-scope-matrix-dev-20261022071155-evidence\\TC-CREW-INV-ACCESS-013-01.png"
+    },
+    {
+      "testId": "TC-CREW-INV-ACCESS-013",
+      "label": "Combined roles — process closed after conduct",
+      "path": "docs\\audits\\2026-10-22\\crew-inventory-scope-matrix-dev-20261022071155-evidence\\TC-CREW-INV-ACCESS-013-02.png"
+    },
+    {
+      "testId": "TC-CREW-INV-ACCESS-013",
+      "label": "TC-CREW-INV-ACCESS-013 - final state",
+      "path": "docs\\audits\\2026-10-22\\crew-inventory-scope-matrix-dev-20261022071155-evidence\\TC-CREW-INV-ACCESS-013-03.png"
+    },
+    {
+      "testId": "TC-CREW-INV-ACCESS-013",
+      "label": "API permission confirmed",
+      "path": "docs\\audits\\2026-10-22\\crew-inventory-scope-matrix-dev-20261022071155-evidence\\TC-CREW-INV-ACCESS-013-api-permission.md"
+    },
+    {
+      "testId": "TC-CREW-INV-ACCESS-013",
+      "label": "UI inventory submit",
+      "path": "docs\\audits\\2026-10-22\\crew-inventory-scope-matrix-dev-20261022071155-evidence\\TC-CREW-INV-ACCESS-013-ui-submit.md"
+    },
+    {
+      "testId": "TC-CREW-INV-ACCESS-014",
+      "label": "Combined roles — inventory action available",
+      "path": "docs\\audits\\2026-10-22\\crew-inventory-scope-matrix-dev-20261022071155-evidence\\TC-CREW-INV-ACCESS-014-00.png"
+    },
+    {
+      "testId": "TC-CREW-INV-ACCESS-014",
+      "label": "Combined roles — inventory ready to save",
+      "path": "docs\\audits\\2026-10-22\\crew-inventory-scope-matrix-dev-20261022071155-evidence\\TC-CREW-INV-ACCESS-014-01.png"
+    },
+    {
+      "testId": "TC-CREW-INV-ACCESS-014",
+      "label": "Combined roles — process closed after conduct",
+      "path": "docs\\audits\\2026-10-22\\crew-inventory-scope-matrix-dev-20261022071155-evidence\\TC-CREW-INV-ACCESS-014-02.png"
+    },
+    {
+      "testId": "TC-CREW-INV-ACCESS-014",
+      "label": "TC-CREW-INV-ACCESS-014 - final state",
+      "path": "docs\\audits\\2026-10-22\\crew-inventory-scope-matrix-dev-20261022071155-evidence\\TC-CREW-INV-ACCESS-014-03.png"
+    },
+    {
+      "testId": "TC-CREW-INV-ACCESS-014",
+      "label": "API permission confirmed",
+      "path": "docs\\audits\\2026-10-22\\crew-inventory-scope-matrix-dev-20261022071155-evidence\\TC-CREW-INV-ACCESS-014-api-permission.md"
+    },
+    {
+      "testId": "TC-CREW-INV-ACCESS-014",
+      "label": "UI inventory submit",
+      "path": "docs\\audits\\2026-10-22\\crew-inventory-scope-matrix-dev-20261022071155-evidence\\TC-CREW-INV-ACCESS-014-ui-submit.md"
+    },
+    {
+      "testId": "TC-CREW-INV-ACCESS-015",
+      "label": "Combined roles — inventory action available",
+      "path": "docs\\audits\\2026-10-22\\crew-inventory-scope-matrix-dev-20261022071155-evidence\\TC-CREW-INV-ACCESS-015-00.png"
+    },
+    {
+      "testId": "TC-CREW-INV-ACCESS-015",
+      "label": "Combined roles — inventory ready to save",
+      "path": "docs\\audits\\2026-10-22\\crew-inventory-scope-matrix-dev-20261022071155-evidence\\TC-CREW-INV-ACCESS-015-01.png"
+    },
+    {
+      "testId": "TC-CREW-INV-ACCESS-015",
+      "label": "Combined roles — process closed after conduct",
+      "path": "docs\\audits\\2026-10-22\\crew-inventory-scope-matrix-dev-20261022071155-evidence\\TC-CREW-INV-ACCESS-015-02.png"
+    },
+    {
+      "testId": "TC-CREW-INV-ACCESS-015",
+      "label": "TC-CREW-INV-ACCESS-015 - final state",
+      "path": "docs\\audits\\2026-10-22\\crew-inventory-scope-matrix-dev-20261022071155-evidence\\TC-CREW-INV-ACCESS-015-03.png"
+    },
+    {
+      "testId": "TC-CREW-INV-ACCESS-015",
+      "label": "API permission confirmed",
+      "path": "docs\\audits\\2026-10-22\\crew-inventory-scope-matrix-dev-20261022071155-evidence\\TC-CREW-INV-ACCESS-015-api-permission.md"
+    },
+    {
+      "testId": "TC-CREW-INV-ACCESS-015",
+      "label": "UI inventory submit",
+      "path": "docs\\audits\\2026-10-22\\crew-inventory-scope-matrix-dev-20261022071155-evidence\\TC-CREW-INV-ACCESS-015-ui-submit.md"
+    },
+    {
+      "testId": "TC-CREW-INV-ACCESS-016",
+      "label": "Combined roles — inventory action available",
+      "path": "docs\\audits\\2026-10-22\\crew-inventory-scope-matrix-dev-20261022071155-evidence\\TC-CREW-INV-ACCESS-016-00.png"
+    },
+    {
+      "testId": "TC-CREW-INV-ACCESS-016",
+      "label": "Combined roles — inventory ready to save",
+      "path": "docs\\audits\\2026-10-22\\crew-inventory-scope-matrix-dev-20261022071155-evidence\\TC-CREW-INV-ACCESS-016-01.png"
+    },
+    {
+      "testId": "TC-CREW-INV-ACCESS-016",
+      "label": "Combined roles — process closed after conduct",
+      "path": "docs\\audits\\2026-10-22\\crew-inventory-scope-matrix-dev-20261022071155-evidence\\TC-CREW-INV-ACCESS-016-02.png"
+    },
+    {
+      "testId": "TC-CREW-INV-ACCESS-016",
+      "label": "TC-CREW-INV-ACCESS-016 - final state",
+      "path": "docs\\audits\\2026-10-22\\crew-inventory-scope-matrix-dev-20261022071155-evidence\\TC-CREW-INV-ACCESS-016-03.png"
+    },
+    {
+      "testId": "TC-CREW-INV-ACCESS-016",
+      "label": "API permission confirmed",
+      "path": "docs\\audits\\2026-10-22\\crew-inventory-scope-matrix-dev-20261022071155-evidence\\TC-CREW-INV-ACCESS-016-api-permission.md"
+    },
+    {
+      "testId": "TC-CREW-INV-ACCESS-016",
+      "label": "UI inventory submit",
+      "path": "docs\\audits\\2026-10-22\\crew-inventory-scope-matrix-dev-20261022071155-evidence\\TC-CREW-INV-ACCESS-016-ui-submit.md"
+    },
+    {
+      "testId": "TC-CREW-INV-ACCESS-017",
+      "label": "Combined roles — inventory action available",
+      "path": "docs\\audits\\2026-10-22\\crew-inventory-scope-matrix-dev-20261022071155-evidence\\TC-CREW-INV-ACCESS-017-00.png"
+    },
+    {
+      "testId": "TC-CREW-INV-ACCESS-017",
+      "label": "Combined roles — inventory ready to save",
+      "path": "docs\\audits\\2026-10-22\\crew-inventory-scope-matrix-dev-20261022071155-evidence\\TC-CREW-INV-ACCESS-017-01.png"
+    },
+    {
+      "testId": "TC-CREW-INV-ACCESS-017",
+      "label": "Combined roles — process closed after conduct",
+      "path": "docs\\audits\\2026-10-22\\crew-inventory-scope-matrix-dev-20261022071155-evidence\\TC-CREW-INV-ACCESS-017-02.png"
+    },
+    {
+      "testId": "TC-CREW-INV-ACCESS-017",
+      "label": "TC-CREW-INV-ACCESS-017 - final state",
+      "path": "docs\\audits\\2026-10-22\\crew-inventory-scope-matrix-dev-20261022071155-evidence\\TC-CREW-INV-ACCESS-017-03.png"
+    },
+    {
+      "testId": "TC-CREW-INV-ACCESS-017",
+      "label": "API permission confirmed",
+      "path": "docs\\audits\\2026-10-22\\crew-inventory-scope-matrix-dev-20261022071155-evidence\\TC-CREW-INV-ACCESS-017-api-permission.md"
+    },
+    {
+      "testId": "TC-CREW-INV-ACCESS-017",
+      "label": "UI inventory submit",
+      "path": "docs\\audits\\2026-10-22\\crew-inventory-scope-matrix-dev-20261022071155-evidence\\TC-CREW-INV-ACCESS-017-ui-submit.md"
+    },
+    {
+      "testId": "TC-CREW-INV-ACCESS-018",
+      "label": "Combined roles — inventory action available",
+      "path": "docs\\audits\\2026-10-22\\crew-inventory-scope-matrix-dev-20261022071155-evidence\\TC-CREW-INV-ACCESS-018-00.png"
+    },
+    {
+      "testId": "TC-CREW-INV-ACCESS-018",
+      "label": "Combined roles — inventory ready to save",
+      "path": "docs\\audits\\2026-10-22\\crew-inventory-scope-matrix-dev-20261022071155-evidence\\TC-CREW-INV-ACCESS-018-01.png"
+    },
+    {
+      "testId": "TC-CREW-INV-ACCESS-018",
+      "label": "Combined roles — process closed after conduct",
+      "path": "docs\\audits\\2026-10-22\\crew-inventory-scope-matrix-dev-20261022071155-evidence\\TC-CREW-INV-ACCESS-018-02.png"
+    },
+    {
+      "testId": "TC-CREW-INV-ACCESS-018",
+      "label": "TC-CREW-INV-ACCESS-018 - final state",
+      "path": "docs\\audits\\2026-10-22\\crew-inventory-scope-matrix-dev-20261022071155-evidence\\TC-CREW-INV-ACCESS-018-03.png"
+    },
+    {
+      "testId": "TC-CREW-INV-ACCESS-018",
+      "label": "API permission confirmed",
+      "path": "docs\\audits\\2026-10-22\\crew-inventory-scope-matrix-dev-20261022071155-evidence\\TC-CREW-INV-ACCESS-018-api-permission.md"
+    },
+    {
+      "testId": "TC-CREW-INV-ACCESS-018",
+      "label": "UI inventory submit",
+      "path": "docs\\audits\\2026-10-22\\crew-inventory-scope-matrix-dev-20261022071155-evidence\\TC-CREW-INV-ACCESS-018-ui-submit.md"
+    },
+    {
+      "testId": "TC-CREW-INV-ACCESS-019",
+      "label": "Combined roles — descendant editor forbidden",
+      "path": "docs\\audits\\2026-10-22\\crew-inventory-scope-matrix-dev-20261022071155-evidence\\TC-CREW-INV-ACCESS-019-00.png"
+    },
+    {
+      "testId": "TC-CREW-INV-ACCESS-019",
+      "label": "TC-CREW-INV-ACCESS-019 - final state",
+      "path": "docs\\audits\\2026-10-22\\crew-inventory-scope-matrix-dev-20261022071155-evidence\\TC-CREW-INV-ACCESS-019-01.png"
+    }
+  ],
+  "executions": [
+    {
+      "testId": "TC-CREW-INV-ACCESS-008",
+      "status": "passed",
+      "source": "target\\crew-inventory-scope-matrix-dev-20261022071155\\allure-results\\df618aeb-a94d-472c-8451-42513ffccd69-result.json",
+      "method": "com.erp.tests.ui.CrewInventoryAccessUiTest.flyPointWithLocalKeeperAndLocalHead",
+      "roleScopeParameters": {
+        "battalionId": "4777",
+        "warehouseId": "4778",
+        "keeperScopeAtBothLocations": "LOCATION",
+        "headScope": "LOCATION",
+        "headStorageKinds": "all",
+        "workspaceStorageId": "4778",
+        "targetStorageId": "4779"
+      }
+    },
+    {
+      "testId": "TC-CREW-INV-ACCESS-009",
+      "status": "passed",
+      "source": "target\\crew-inventory-scope-matrix-dev-20261022071155\\allure-results\\28b6ebbf-666c-4432-87dc-57510859455d-result.json",
+      "method": "com.erp.tests.ui.CrewInventoryAccessUiTest.flyPointWithLocalKeeperAndLocationsHead",
+      "roleScopeParameters": {
+        "battalionId": "4783",
+        "warehouseId": "4784",
+        "keeperScopeAtBothLocations": "LOCATION",
+        "headScope": "SUBTREE",
+        "headStorageKinds": "[LOCATION]",
+        "workspaceStorageId": "4784",
+        "targetStorageId": "4785"
+      }
+    },
+    {
+      "testId": "TC-CREW-INV-ACCESS-010",
+      "status": "passed",
+      "source": "target\\crew-inventory-scope-matrix-dev-20261022071155\\allure-results\\c42e45c4-f7a0-4064-b1b1-e97513902dcf-result.json",
+      "method": "com.erp.tests.ui.CrewInventoryAccessUiTest.flyPointWithLocalKeeperAndCrewsHead",
+      "roleScopeParameters": {
+        "battalionId": "4787",
+        "warehouseId": "4788",
+        "keeperScopeAtBothLocations": "LOCATION",
+        "headScope": "SUBTREE",
+        "headStorageKinds": "[LOCATION, CREW]",
+        "workspaceStorageId": "4788",
+        "targetStorageId": "4789"
+      }
+    },
+    {
+      "testId": "TC-CREW-INV-ACCESS-011",
+      "status": "passed",
+      "source": "target\\crew-inventory-scope-matrix-dev-20261022071155\\allure-results\\25febdd8-d304-4d85-bf7f-c9dbea5ba301-result.json",
+      "method": "com.erp.tests.ui.CrewInventoryAccessUiTest.flyPointWithLocalKeeperAndFlyPointsHead",
+      "roleScopeParameters": {
+        "battalionId": "4791",
+        "warehouseId": "4792",
+        "keeperScopeAtBothLocations": "LOCATION",
+        "headScope": "SUBTREE",
+        "headStorageKinds": "[LOCATION, FLY_POINT]",
+        "workspaceStorageId": "4792",
+        "targetStorageId": "4793"
+      }
+    },
+    {
+      "testId": "TC-CREW-INV-ACCESS-012",
+      "status": "passed",
+      "source": "target\\crew-inventory-scope-matrix-dev-20261022071155\\allure-results\\7f345ea4-3f46-48f6-9ee9-14742da87b84-result.json",
+      "method": "com.erp.tests.ui.CrewInventoryAccessUiTest.flyPointWithLocalKeeperAndAllKindsHead",
+      "roleScopeParameters": {
+        "battalionId": "4795",
+        "warehouseId": "4796",
+        "keeperScopeAtBothLocations": "LOCATION",
+        "headScope": "SUBTREE",
+        "headStorageKinds": "all",
+        "workspaceStorageId": "4796",
+        "targetStorageId": "4797"
+      }
+    },
+    {
+      "testId": "TC-CREW-INV-ACCESS-013",
+      "status": "passed",
+      "source": "target\\crew-inventory-scope-matrix-dev-20261022071155\\allure-results\\6217b260-8e1e-4ac4-aacf-41a90ee24a45-result.json",
+      "method": "com.erp.tests.ui.CrewInventoryAccessUiTest.flyPointWithInheritedKeeperAndLocalHead",
+      "roleScopeParameters": {
+        "battalionId": "4799",
+        "warehouseId": "4800",
+        "keeperScopeAtBothLocations": "SUBTREE",
+        "headScope": "LOCATION",
+        "headStorageKinds": "all",
+        "workspaceStorageId": "4800",
+        "targetStorageId": "4801"
+      }
+    },
+    {
+      "testId": "TC-CREW-INV-ACCESS-014",
+      "status": "passed",
+      "source": "target\\crew-inventory-scope-matrix-dev-20261022071155\\allure-results\\36f3eef5-2cd6-45e3-8958-0303eba2bfc1-result.json",
+      "method": "com.erp.tests.ui.CrewInventoryAccessUiTest.flyPointWithInheritedKeeperAndLocationsHead",
+      "roleScopeParameters": {
+        "battalionId": "4803",
+        "warehouseId": "4804",
+        "keeperScopeAtBothLocations": "SUBTREE",
+        "headScope": "SUBTREE",
+        "headStorageKinds": "[LOCATION]",
+        "workspaceStorageId": "4804",
+        "targetStorageId": "4805"
+      }
+    },
+    {
+      "testId": "TC-CREW-INV-ACCESS-015",
+      "status": "passed",
+      "source": "target\\crew-inventory-scope-matrix-dev-20261022071155\\allure-results\\8be9ce43-2db2-44ab-ad70-98427b067fd2-result.json",
+      "method": "com.erp.tests.ui.CrewInventoryAccessUiTest.flyPointWithInheritedKeeperAndCrewsHead",
+      "roleScopeParameters": {
+        "battalionId": "4809",
+        "warehouseId": "4810",
+        "keeperScopeAtBothLocations": "SUBTREE",
+        "headScope": "SUBTREE",
+        "headStorageKinds": "[LOCATION, CREW]",
+        "workspaceStorageId": "4810",
+        "targetStorageId": "4811"
+      }
+    },
+    {
+      "testId": "TC-CREW-INV-ACCESS-016",
+      "status": "passed",
+      "source": "target\\crew-inventory-scope-matrix-dev-20261022071155\\allure-results\\7cb8ab68-484e-40fb-b727-5a357d1bd9fb-result.json",
+      "method": "com.erp.tests.ui.CrewInventoryAccessUiTest.flyPointWithInheritedKeeperAndFlyPointsHead",
+      "roleScopeParameters": {
+        "battalionId": "4815",
+        "warehouseId": "4816",
+        "keeperScopeAtBothLocations": "SUBTREE",
+        "headScope": "SUBTREE",
+        "headStorageKinds": "[LOCATION, FLY_POINT]",
+        "workspaceStorageId": "4816",
+        "targetStorageId": "4817"
+      }
+    },
+    {
+      "testId": "TC-CREW-INV-ACCESS-017",
+      "status": "passed",
+      "source": "target\\crew-inventory-scope-matrix-dev-20261022071155\\allure-results\\90411fb2-c7b2-4d72-ad60-198adde413ad-result.json",
+      "method": "com.erp.tests.ui.CrewInventoryAccessUiTest.flyPointWithInheritedKeeperAndAllKindsHead",
+      "roleScopeParameters": {
+        "battalionId": "4819",
+        "warehouseId": "4820",
+        "keeperScopeAtBothLocations": "SUBTREE",
+        "headScope": "SUBTREE",
+        "headStorageKinds": "all",
+        "workspaceStorageId": "4820",
+        "targetStorageId": "4821"
+      }
+    },
+    {
+      "testId": "TC-CREW-INV-ACCESS-018",
+      "status": "passed",
+      "source": "target\\crew-inventory-scope-matrix-dev-20261022071155\\allure-results\\f95704f0-69e2-46b6-9abb-72bcd73c22cc-result.json",
+      "method": "com.erp.tests.ui.CrewInventoryAccessUiTest.crewWithLocalKeeperAndCrewsHead",
+      "roleScopeParameters": {
+        "battalionId": "4825",
+        "warehouseId": "4826",
+        "keeperScopeAtBothLocations": "LOCATION",
+        "headScope": "SUBTREE",
+        "headStorageKinds": "[LOCATION, CREW]",
+        "workspaceStorageId": "4826",
+        "targetStorageId": "4827"
+      }
+    },
+    {
+      "testId": "TC-CREW-INV-ACCESS-019",
+      "status": "passed",
+      "source": "target\\crew-inventory-scope-matrix-dev-20261022071155\\allure-results\\8332a153-cfdb-4d53-b11e-2c03132dbfd0-result.json",
+      "method": "com.erp.tests.ui.CrewInventoryAccessUiTest.crewWithLocalKeeperAndFlyPointsHead",
+      "roleScopeParameters": {
+        "battalionId": "4829",
+        "warehouseId": "4830",
+        "keeperScopeAtBothLocations": "LOCATION",
+        "headScope": "SUBTREE",
+        "headStorageKinds": "[LOCATION, FLY_POINT]",
+        "workspaceStorageId": "4830",
+        "targetStorageId": "4831"
+      }
+    }
+  ],
+  "tcmImport": {
+    "projectId": 1,
+    "remoteRunId": "crew-inventory-scope-matrix-dev-20261022071155",
+    "environment": "dev",
+    "suite": "crew-inventory-scope-matrix",
+    "runName": "Інвентаризація — обидві ролі та 403 / dev",
+    "results": [
+      {
+        "testCaseId": "TC-CREW-INV-ACCESS-008",
+        "status": "PASS",
+        "durationMs": 46182,
+        "executedAt": "2026-10-22T10:17:14.158000",
+        "errorMessage": null
+      },
+      {
+        "testCaseId": "TC-CREW-INV-ACCESS-009",
+        "status": "PASS",
+        "durationMs": 32054,
+        "executedAt": "2026-10-22T10:18:18.732000",
+        "errorMessage": null
+      },
+      {
+        "testCaseId": "TC-CREW-INV-ACCESS-010",
+        "status": "PASS",
+        "durationMs": 32229,
+        "executedAt": "2026-10-22T10:19:07.819000",
+        "errorMessage": null
+      },
+      {
+        "testCaseId": "TC-CREW-INV-ACCESS-011",
+        "status": "PASS",
+        "durationMs": 47583,
+        "executedAt": "2026-10-22T10:19:56.717000",
+        "errorMessage": null
+      },
+      {
+        "testCaseId": "TC-CREW-INV-ACCESS-012",
+        "status": "PASS",
+        "durationMs": 44194,
+        "executedAt": "2026-10-22T10:21:00.090000",
+        "errorMessage": null
+      },
+      {
+        "testCaseId": "TC-CREW-INV-ACCESS-013",
+        "status": "PASS",
+        "durationMs": 43206,
+        "executedAt": "2026-10-22T10:22:00.601000",
+        "errorMessage": null
+      },
+      {
+        "testCaseId": "TC-CREW-INV-ACCESS-014",
+        "status": "PASS",
+        "durationMs": 45123,
+        "executedAt": "2026-10-22T10:23:00.680000",
+        "errorMessage": null
+      },
+      {
+        "testCaseId": "TC-CREW-INV-ACCESS-015",
+        "status": "PASS",
+        "durationMs": 45825,
+        "executedAt": "2026-10-22T10:24:03.804000",
+        "errorMessage": null
+      },
+      {
+        "testCaseId": "TC-CREW-INV-ACCESS-016",
+        "status": "PASS",
+        "durationMs": 49822,
+        "executedAt": "2026-10-22T10:25:05.501000",
+        "errorMessage": null
+      },
+      {
+        "testCaseId": "TC-CREW-INV-ACCESS-017",
+        "status": "PASS",
+        "durationMs": 51724,
+        "executedAt": "2026-10-22T10:26:11.315000",
+        "errorMessage": null
+      },
+      {
+        "testCaseId": "TC-CREW-INV-ACCESS-018",
+        "status": "PASS",
+        "durationMs": 41721,
+        "executedAt": "2026-10-22T10:27:18.657000",
+        "errorMessage": null
+      },
+      {
+        "testCaseId": "TC-CREW-INV-ACCESS-019",
+        "status": "PASS",
+        "durationMs": 31341,
+        "executedAt": "2026-10-22T10:28:15.115000",
+        "errorMessage": null
+      }
+    ]
+  }
+}

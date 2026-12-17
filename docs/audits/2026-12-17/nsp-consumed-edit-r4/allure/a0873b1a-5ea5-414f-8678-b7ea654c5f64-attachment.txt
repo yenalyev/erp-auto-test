@@ -1,0 +1,16 @@
+HTTP/1.1 200 OK
+Cache-Control=no-cache, no-store, max-age=0, must-revalidate
+Content-Length=691
+Content-Type=application/json
+Date=Thu, 17 Dec 2026 10:08:07 GMT
+Expires=0
+Pragma=no-cache
+Strict-Transport-Security=max-age=31536000 ; includeSubDomains
+Vary=Origin
+Vary=Access-Control-Request-Method
+Vary=Access-Control-Request-Headers
+X-Content-Type-Options=nosniff
+X-Frame-Options=DENY
+X-Xss-Protection=0
+
+{"storageId":18114,"state":"CLOSED","inventoryId":9052,"reason":"PARTIAL_RECOUNT","diff":[{"resourceId":18616,"resourceName":"nsp-stock-a406bb22-elsewhere_1797501976451_T3","beforeAmount":0.0,"afterAmount":5.0,"diffAmount":5.0,"resourceCategoryId":null}],"events":[{"id":26983,"type":"REQUESTED","createdAt":"2026-12-17T10:06:31.472811Z","createdBy":"vector","comment":"automation inventory request","changes":null},{"id":26984,"type":"OPENED","createdAt":"2026-12-17T10:06:31.844183Z","createdBy":"vector","comment":"automation inventory approval","changes":null},{"id":26985,"type":"COMPLETED","createdAt":"2026-12-17T10:06:32.506672Z","createdBy":"vector","comment":null,"changes":null}]}

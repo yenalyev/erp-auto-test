@@ -1,0 +1,51 @@
+{
+  "projectId": 1,
+  "remoteRunId": "grouping-plan-execution-dev-20261207-03",
+  "environment": "dev",
+  "suite": "plan-execution-grouping",
+  "runName": "Виконання плану по групуючій локації — grouping-plan-execution-dev-20261207-03",
+  "results": [
+    {
+      "testCaseId": "TC-PLAN-GROUP-UI-003",
+      "status": "FAIL",
+      "durationMs": 10902,
+      "executedAt": "2026-12-07T17:26:07",
+      "errorMessage": "Expecting HashSet:\n  []\nto contain:\n  [PRODUCTION_GROUP]\nbut could not find the following element(s):\n  [PRODUCTION_GROUP]"
+    },
+    {
+      "testCaseId": "TC-PLAN-GROUP-UI-004",
+      "status": "BLOCKED",
+      "durationMs": 3100,
+      "executedAt": "2026-12-07T17:26:22",
+      "errorMessage": "Середовище не містить активної локації з точною назвою «Неметали»"
+    },
+    {
+      "testCaseId": "TC-PLAN-GROUP-UI-001",
+      "status": "FAIL",
+      "durationMs": 7735,
+      "executedAt": "2026-12-07T17:26:29",
+      "errorMessage": "Locator expected to be visible\nCall log:\n  - Locator.expect with timeout 5000ms\n  - waiting for getByRole(AriaRole.TAB, new Page.GetByRoleOptions().setName(\"Виконання плану\").setExact(true))"
+    },
+    {
+      "testCaseId": "TC-PLAN-GROUP-UI-006",
+      "status": "PASS",
+      "durationMs": 4769,
+      "executedAt": "2026-12-07T17:26:41",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-PLAN-GROUP-UI-002",
+      "status": "FAIL",
+      "durationMs": 9662,
+      "executedAt": "2026-12-07T17:26:50",
+      "errorMessage": "Locator expected to be visible\nCall log:\n  - Locator.expect with timeout 5000ms\n  - waiting for getByRole(AriaRole.TAB, new Page.GetByRoleOptions().setName(\"Виконання плану\").setExact(true))"
+    },
+    {
+      "testCaseId": "TC-PLAN-GROUP-UI-005",
+      "status": "FAIL",
+      "durationMs": 11074,
+      "executedAt": "2026-12-07T17:27:03",
+      "errorMessage": "Locator expected to be visible\nCall log:\n  - Locator.expect with timeout 5000ms\n  - waiting for getByRole(AriaRole.TAB, new Page.GetByRoleOptions().setName(\"Виконання плану\").setExact(true))"
+    }
+  ]
+}

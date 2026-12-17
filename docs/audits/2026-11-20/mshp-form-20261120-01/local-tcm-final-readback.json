@@ -1,0 +1,1251 @@
+{
+  "endpoint": "http://localhost:18100",
+  "feature": {
+    "id": 189,
+    "featureId": "REQ-MSHP-FORM",
+    "title": "Списання МШП — зміни форми",
+    "description": "Прибрати Видав/Прийняв/Звання, додати обов’язкову причину, перейменувати Коментар на Примітки.",
+    "documentation": "# REQ-MSHP-FORM — зміни форми списання МШП\n\nДжерело: запит користувача 2026-11-20. Батьківська вимога REQ-MSHP. Середовище перевірки ERP dev, project TCM1.\n\nУ формі створення та редагування списання МШП прибрані «Видав», «Прийняв», обидва поля звання. Додане окреме обов'язкове поле «Причина списання». Підпис «Коментар» замінений на «Примітки». Причина й примітки мають різне призначення та зберігаються окремо. Тип контролу, довжину причини та довідник значень запит не визначає; нові обмеження не вигадуються. Значення з пробілів не є заповненою причиною. Перейменування приміток не робить їх обов'язковими.\n\n## AC і автоматизація\n\n- AC-01: у формах створення й редагування немає підписів і editable controls «Видав», «Прийняв», «Звання». TC-MSHP-FORM-UI-001 → LowValueWriteOffFormChangesTest#removedPartyFieldsAreAbsent, create/edit.\n- AC-02: «Причина списання» — окреме видиме обов'язкове поле; порожнє або пробільне значення не дозволяє зберегти/змінити операцію. TC-MSHP-FORM-UI-002 → reasonIsRequired, create/edit. TC-MSHP-FORM-API-001 → missingReasonIsRejectedAtomically: відсутнє, порожнє або пробільне reason відхиляється400, журнал і залишки незмінні.\n- AC-03: точний підпис «Примітки» пов'язаний з полем тексту; «Коментар» у формі відсутній. Збережений раніше comment при редагуванні відображається як примітки. TC-MSHP-FORM-UI-003 → notesLabelReplacesComment, create/edit.\n- AC-04: реальне UI-збереження з причиною й примітками повторно читає обидва значення; редагування метаданих їх оновлює й не списує ресурс повторно. TC-MSHP-FORM-UI-004 → reasonAndNotesPersistThroughUi. Сценарій залежить від працездатності обов'язкового поля AC-02; його відсутність блокує flow. API-ключ причини береться з реального UI payload, не припускається.\n- AC-05: паралельні запити без обов'язкової причини відхиляються400/400 без зміни журналу та запасів A/control. TC-MSHP-FORM-API-002 → concurrentMissingReasonsCannotDebitStock. Warm auth, barrier, клієнтські інтервали й повторний GET. Це негативний конкурентний сценарій; він не доводить конкуренцію валідних нових payload або перекриття транзакцій БД.\n\n- AC-06: сумісні паралельні списання з валідними різними reason/comment зберігають обидва записи й точні метадані; конфліктні не перевитрачають запас. TC-MSHP-FORM-API-003 → concurrentValidReasonsPreserveBalances: із15 списання3+3 дають9 або10+10 дають один успіх і5; control B18 незмінний, скасування повертає15.\n\nДо виконання всі результати заплановані. Фактичні результати та межі: [звіт](audits/2026-11-20/mshp-form-20261120-01/report.md).\n\n## Контракт, ізоляція та регресія\n\nНа прочитаному origin/develop поля причини немає. Реально розгорнутий dev повернув400 з field=reason; публічний bundle index-XsH6OQ6G.js підтвердив payload storageId/date/reason/comment/assets без actors, reason.trim(), notes.trim()||null. Тести використовують цей підтверджений контракт; початкова невдала підготовка збережена як помилка тесту, не дефект ERP. [Доказ](audits/2026-11-20/mshp-form-20261120-01/deployed-contract.md).\n\nНаявний LowValueWriteOffFixture готує власні динамічні A/B/external і чотири ресурси, точні запаси, приймання та списання з валідною причиною. Він відстежує кожен успішний POST, включно з неочікуваним успіхом негативного запиту. Для конкурентного tracking синхронізовано лише запис ID/manifest після HTTP-виклику, не самі HTTP-запити. Cleanup видаляє власні списання/надходження, нульові рядки, архівує власні ресурси/локації й перевіряє GET. Масовий sweep вимкнений.\n\nСуміжна регресія: multi-resource дробові дельти, явна партія й скасування, права журналу/створення, редагування поточного дня й чужа локація; FIFO API/UI4/6/10 та попартійний edit. Це контроль чинної облікової поведінки поточним dev payload з валідною причиною. Повна ERP-регресія, експорт, минулі дати та нові формати/ліміти причини до scope не входять.\n",
+    "module": "MSHP",
+    "priority": "HIGH",
+    "status": "ACTIVE",
+    "treeDepth": 1,
+    "parentFeatureId": "REQ-MSHP",
+    "acceptanceCriteria": [
+      {
+        "id": 940,
+        "acId": "AC-01",
+        "text": "У створенні й редагуванні списання МШП прибрані підписи й editable controls Видав, Прийняв та обидва Звання.",
+        "featureDbId": 189,
+        "featureId": "REQ-MSHP-FORM",
+        "featureTitle": "Списання МШП — зміни форми",
+        "testIds": [
+          "TC-MSHP-FORM-UI-001"
+        ]
+      },
+      {
+        "id": 941,
+        "acId": "AC-02",
+        "text": "Причина списання — окреме видиме обов’язкове поле. Порожнє/пробільне значення не дозволяє створення або редагування. API запит без причини відхиляється400 без зміни журналу й залишків.",
+        "featureDbId": 189,
+        "featureId": "REQ-MSHP-FORM",
+        "featureTitle": "Списання МШП — зміни форми",
+        "testIds": [
+          "TC-MSHP-FORM-API-001",
+          "TC-MSHP-FORM-UI-002"
+        ]
+      },
+      {
+        "id": 942,
+        "acId": "AC-03",
+        "text": "Коментар перейменований на Примітки; точний label пов’язаний з текстовим полем. Збережений раніше comment відображається в ньому при редагуванні.",
+        "featureDbId": 189,
+        "featureId": "REQ-MSHP-FORM",
+        "featureTitle": "Списання МШП — зміни форми",
+        "testIds": [
+          "TC-MSHP-FORM-UI-003"
+        ]
+      },
+      {
+        "id": 943,
+        "acId": "AC-04",
+        "text": "Реальне UI створення з причиною й примітками зберігає окремі значення; GET/reopen їх підтверджують. UI правка метаданих оновлює їх без повторного списання; контрольна локація незмінна.",
+        "featureDbId": 189,
+        "featureId": "REQ-MSHP-FORM",
+        "featureTitle": "Списання МШП — зміни форми",
+        "testIds": [
+          "TC-MSHP-FORM-UI-004"
+        ]
+      },
+      {
+        "id": 944,
+        "acId": "AC-05",
+        "text": "Два одночасні запити без обов’язкової причини повертають400/400; запаси й журнали A/control незмінні. Перекриття перевірене на клієнті; перекриття транзакцій БД не заявляється.",
+        "featureDbId": 189,
+        "featureId": "REQ-MSHP-FORM",
+        "featureTitle": "Списання МШП — зміни форми",
+        "testIds": [
+          "TC-MSHP-FORM-API-002"
+        ]
+      },
+      {
+        "id": 945,
+        "acId": "AC-06",
+        "text": "Паралельні списання з валідними різними reason/comment зберігають точні метадані та баланс. Із15 сумісні3+3 дають два успіхи й9; конфліктні10+10 дають один успіх і5. Контроль B18 незмінний, GET кожного успіху, скасування повертає15.",
+        "featureDbId": 189,
+        "featureId": "REQ-MSHP-FORM",
+        "featureTitle": "Списання МШП — зміни форми",
+        "testIds": [
+          "TC-MSHP-FORM-API-003"
+        ]
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": 2041,
+      "testId": "TC-MSHP-API-003",
+      "title": "Списання кількох ресурсів і дробових кількостей",
+      "description": "LowValueWriteOffTest#multiResourceWriteOffDebitsExactAmounts. Поточний dev payload містить обов’язкову reason і comment, actors прибрані з форми й не надсилаються.",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "FUNCTIONAL",
+      "preconditions": "ERP dev; Chrome; LowValueWriteOffFixture ізолює ресурси, локації, партії та нових акторів. JDBC/SSH не потрібні.",
+      "testData": "Власні A/B/external; gloves/cloth LOW_VALUE_ITEM, regular REGULAR, no-stock без залишку; A gloves=29 після базового списання, cloth=15; B gloves=18. Незалежні кейси з cleanup.",
+      "expectedResult": "HTTP200; reason/comment збережені повторним GET; дві позиції2.5/1.25, точні дельти та повне відновлення після скасування.",
+      "tags": "inventory,mshp,low-value,write-off,automated,dev",
+      "author": "ai-mcp",
+      "jiraIssueKey": null,
+      "dependencies": null,
+      "automation": true,
+      "apiAutomationIds": [
+        "TC-MSHP-API-003"
+      ],
+      "uiAutomationIds": [],
+      "parameterized": false,
+      "executionStatus": "PASS",
+      "executionStatusSource": "AUTO",
+      "executionStatusAt": "2026-11-20T16:55:03",
+      "executionStatusComment": null,
+      "acceptanceCriterionId": 829,
+      "acId": "AC-04",
+      "featureDbId": 175,
+      "featureId": "REQ-MSHP",
+      "featureTitle": "Списання ресурсів — МШП",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Використати валідну причину списання. Запам’ятати залишки; POST 2.5 gloves та 1.25 cloth з reason/примітками.",
+          "expectedText": "Крок виконаний; дані fixture збережені."
+        },
+        {
+          "stepOrder": 2,
+          "actionText": "GET деталі; перевірити точні дельти; DELETE власного списання.",
+          "expectedText": "HTTP 200, дві позиції, поточна дата, WRITE_OFF, reason і comment збережені; точне списання та відновлення залишків."
+        }
+      ],
+      "createdAt": "2026-10-26T09:55:08.85253",
+      "updatedAt": "2026-11-20T15:04:34.392357"
+    },
+    {
+      "id": 2043,
+      "testId": "TC-MSHP-API-005",
+      "title": "Списання конкретної партії та повернення",
+      "description": "LowValueWriteOffTest#explicitBatchWriteOffAndCancellation. Suite low-value-write-off; docs/REQ-MSHP-resource-write-off.md.",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "FUNCTIONAL",
+      "preconditions": "ERP dev; Chrome; LowValueWriteOffFixture ізолює ресурси, локації, партії та нових акторів. JDBC/SSH не потрібні.",
+      "testData": "Власні A/B/external; gloves/cloth LOW_VALUE_ITEM, regular REGULAR, no-stock без залишку; A gloves=29 після базового списання, cloth=15; B gloves=18. Незалежні кейси з cleanup.",
+      "expectedResult": "Лише обрана партія зменшується на 1.5; після скасування всі партії дорівнюють baseline.",
+      "tags": "inventory,mshp,low-value,write-off,automated,dev",
+      "author": "ai-mcp",
+      "jiraIssueKey": null,
+      "dependencies": null,
+      "automation": true,
+      "apiAutomationIds": [
+        "TC-MSHP-API-005"
+      ],
+      "uiAutomationIds": [],
+      "parameterized": false,
+      "executionStatus": "PASS",
+      "executionStatusSource": "AUTO",
+      "executionStatusAt": "2026-11-20T16:55:07",
+      "executionStatusComment": null,
+      "acceptanceCriterionId": 833,
+      "acId": "AC-08",
+      "featureDbId": 175,
+      "featureId": "REQ-MSHP",
+      "featureTitle": "Списання ресурсів — МШП",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Зберегти всі партії gloves; POST 1.5 із конкретної batchId.",
+          "expectedText": "Крок виконаний; дані fixture збережені."
+        },
+        {
+          "stepOrder": 2,
+          "actionText": "Перевірити кожну партію; DELETE списання та повторити GET.",
+          "expectedText": "Лише обрана партія зменшується на 1.5; після скасування всі партії дорівнюють baseline."
+        }
+      ],
+      "createdAt": "2026-10-26T09:55:22.106006",
+      "updatedAt": "2026-11-20T15:04:34.424442"
+    },
+    {
+      "id": 2046,
+      "testId": "TC-MSHP-API-008",
+      "title": "RBAC журналу та прямого створення",
+      "description": "LowValueWriteOffTest#journalRbac. Suite low-value-write-off; docs/REQ-MSHP-resource-write-off.md.",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "FUNCTIONAL",
+      "preconditions": "ERP dev; Chrome; LowValueWriteOffFixture ізолює ресурси, локації, партії та нових акторів. JDBC/SSH не потрібні.",
+      "testData": "Власні A/B/external; gloves/cloth LOW_VALUE_ITEM, regular REGULAR, no-stock без залишку; A gloves=29 після базового списання, cloth=15; B gloves=18. Незалежні кейси з cleanup.",
+      "expectedResult": "Бухгалтер читає з HTTP 200; користувач без права отримує 403; залишок не змінюється.",
+      "tags": "inventory,mshp,low-value,write-off,automated,dev",
+      "author": "ai-mcp",
+      "jiraIssueKey": null,
+      "dependencies": null,
+      "automation": true,
+      "apiAutomationIds": [
+        "TC-MSHP-API-008"
+      ],
+      "uiAutomationIds": [],
+      "parameterized": false,
+      "executionStatus": "PASS",
+      "executionStatusSource": "AUTO",
+      "executionStatusAt": "2026-11-20T16:55:13",
+      "executionStatusComment": null,
+      "acceptanceCriterionId": 831,
+      "acId": "AC-06",
+      "featureDbId": 175,
+      "featureId": "REQ-MSHP",
+      "featureTitle": "Списання ресурсів — МШП",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Автентифікувати нового актора з роллю Бухгалтер; GET журнал і деталі A.",
+          "expectedText": "Крок виконаний; дані fixture збережені."
+        },
+        {
+          "stepOrder": 2,
+          "actionText": "Актором без write-off.read зробити GET журнал, GET деталі й POST списання.",
+          "expectedText": "Бухгалтер читає з HTTP 200; користувач без права отримує 403; залишок не змінюється."
+        }
+      ],
+      "createdAt": "2026-10-26T09:55:41.351752",
+      "updatedAt": "2026-11-20T15:04:34.456493"
+    },
+    {
+      "id": 2047,
+      "testId": "TC-MSHP-API-009",
+      "title": "Редагування дня створення й ізоляція локацій",
+      "description": "LowValueWriteOffTest#sameDayEditAndLocationIsolation. Suite low-value-write-off; docs/REQ-MSHP-resource-write-off.md.",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "FUNCTIONAL",
+      "preconditions": "ERP dev; Chrome; LowValueWriteOffFixture ізолює ресурси, локації, партії та нових акторів. JDBC/SSH не потрібні.",
+      "testData": "Власні A/B/external; gloves/cloth LOW_VALUE_ITEM, regular REGULAR, no-stock без залишку; A gloves=29 після базового списання, cloth=15; B gloves=18. Незалежні кейси з cleanup.",
+      "expectedResult": "PUT замінює дельту (15→11), невалідний PUT атомарний; неправильна локація дає 404; видалення відновлює 15.",
+      "tags": "inventory,mshp,low-value,write-off,automated,dev",
+      "author": "ai-mcp",
+      "jiraIssueKey": null,
+      "dependencies": null,
+      "automation": true,
+      "apiAutomationIds": [
+        "TC-MSHP-API-009"
+      ],
+      "uiAutomationIds": [],
+      "parameterized": false,
+      "executionStatus": "PASS",
+      "executionStatusSource": "AUTO",
+      "executionStatusAt": "2026-11-20T16:55:09",
+      "executionStatusComment": null,
+      "acceptanceCriterionId": 833,
+      "acId": "AC-08",
+      "featureDbId": 175,
+      "featureId": "REQ-MSHP",
+      "featureTitle": "Списання ресурсів — МШП",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "POST 2 cloth; PUT 4 cloth; PUT понад залишок.",
+          "expectedText": "Крок виконаний; дані fixture збережені."
+        },
+        {
+          "stepOrder": 2,
+          "actionText": "GET та DELETE з storageId=B для запису A; видалити з правильною A.",
+          "expectedText": "PUT замінює дельту (15→11), невалідний PUT атомарний; неправильна локація дає 404; видалення відновлює 15."
+        }
+      ],
+      "createdAt": "2026-10-26T09:55:47.668992",
+      "updatedAt": "2026-11-20T15:04:34.48572"
+    },
+    {
+      "id": 2058,
+      "testId": "TC-MSHP-API-010",
+      "title": "API-контроль редагування FIFO: 6 із 10",
+      "description": "LowValueWriteOffEditTest#fifoApiAcceptsValidEdit. Suite low-value-write-off; docs/REQ-MSHP-resource-write-off.md.",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "FUNCTIONAL",
+      "preconditions": "ERP dev; Chrome; LowValueWriteOffFixture ізолює ресурси, локації, партії та нових акторів. JDBC/SSH не потрібні.",
+      "testData": "Ізольований LowValueWriteOffEditTest: cloth=10, власне списання=6, залишок=4; 4/6/10 для FIFO, окремий попартійний контроль. Cleanup відновлює 10.",
+      "expectedResult": "Кожен валідний PUT має HTTP 200; залишок дорівнює 10 мінус нова кількість; видалення відновлює 10.",
+      "tags": "inventory,mshp,low-value,write-off,automated,dev",
+      "author": "ai-mcp",
+      "jiraIssueKey": null,
+      "dependencies": null,
+      "automation": true,
+      "apiAutomationIds": [
+        "TC-MSHP-API-010"
+      ],
+      "uiAutomationIds": [],
+      "parameterized": false,
+      "executionStatus": "PASS",
+      "executionStatusSource": "AUTO",
+      "executionStatusAt": "2026-11-20T16:56:53",
+      "executionStatusComment": null,
+      "acceptanceCriterionId": 833,
+      "acId": "AC-08",
+      "featureDbId": 175,
+      "featureId": "REQ-MSHP",
+      "featureTitle": "Списання ресурсів — МШП",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "На власній локації з 10 одиницями МШП створити FIFO-списання 6; перевірити залишок 4.",
+          "expectedText": "Крок виконаний; дані fixture збережені."
+        },
+        {
+          "stepOrder": 2,
+          "actionText": "Окремо PUT кількість 4, 6 та 10; перевірити збереження й залишок; скасувати власне списання.",
+          "expectedText": "Кожен валідний PUT має HTTP 200; залишок дорівнює 10 мінус нова кількість; видалення відновлює 10."
+        }
+      ],
+      "createdAt": "2026-10-26T12:02:39.702798",
+      "updatedAt": "2026-11-20T15:04:34.516288"
+    },
+    {
+      "id": 2295,
+      "testId": "TC-MSHP-FORM-API-001",
+      "title": "API не дозволяє списання без причини",
+      "description": "src/test/java/com/erp/tests/ui/LowValueWriteOffFormChangesTest.java#missingReasonIsRejectedAtomically; звіт docs/audits/2026-11-20/mshp-form-20261120-01/report.md",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "FUNCTIONAL",
+      "preconditions": "ERP dev; ADMIN; власні динамічні A/B/external, ресурси МШП й надходження. Записи для редагування підготовлені підтвердженим dev payload reason/comment/assets без actors.",
+      "testData": "Маркер mshp-UUID; cleanup лише власних ID з повторними GET; suite sweep=false.",
+      "expectedResult": "HTTP400; stock A15/B18 і журнали незмінні. Невідома назва API-поля причини не вигадується.",
+      "tags": "mshp,form,automated,dev",
+      "author": "ai-mcp",
+      "jiraIssueKey": null,
+      "dependencies": null,
+      "automation": true,
+      "apiAutomationIds": [
+        "TC-MSHP-FORM-API-001"
+      ],
+      "uiAutomationIds": [],
+      "parameterized": false,
+      "executionStatus": "PASS",
+      "executionStatusSource": "AUTO",
+      "executionStatusAt": "2026-11-20T16:52:58",
+      "executionStatusComment": null,
+      "acceptanceCriterionId": 941,
+      "acId": "AC-02",
+      "featureDbId": 189,
+      "featureId": "REQ-MSHP-FORM",
+      "featureTitle": "Списання МШП — зміни форми",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Надіслати реальний payload storageId/date/comment/assets без причини й actors; зіставити HTTP, журнал і запаси до/після. Неочікуваний успішний запис видалити за власним ID.",
+          "expectedText": "HTTP400; stock A15/B18 і журнали незмінні. Невідома назва API-поля причини не вигадується."
+        },
+        {
+          "stepOrder": 2,
+          "actionText": "Cleanup власних списань, надходжень, ресурсів, локацій; GET підтвердження.",
+          "expectedText": "Власні зміни прибрані; active=false у створених ресурсів/локацій."
+        }
+      ],
+      "createdAt": "2026-11-20T15:00:01.519094",
+      "updatedAt": "2026-11-20T15:04:14.804082"
+    },
+    {
+      "id": 2296,
+      "testId": "TC-MSHP-FORM-API-002",
+      "title": "Паралельні запити без причини не списують запаси",
+      "description": "src/test/java/com/erp/tests/ui/LowValueWriteOffFormChangesTest.java#concurrentMissingReasonsCannotDebitStock; звіт docs/audits/2026-11-20/mshp-form-20261120-01/report.md",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "FUNCTIONAL",
+      "preconditions": "ERP dev; ADMIN; власні динамічні A/B/external, ресурси МШП й надходження. Записи для редагування підготовлені підтвердженим dev payload reason/comment/assets без actors.",
+      "testData": "Маркер mshp-UUID; cleanup лише власних ID з повторними GET; suite sweep=false.",
+      "expectedResult": "Два одночасні запити без обов’язкової причини повертають400/400; запаси й журнали A/control незмінні. Перекриття перевірене на клієнті; перекриття транзакцій БД не заявляється.",
+      "tags": "mshp,form,automated,dev",
+      "author": "ai-mcp",
+      "jiraIssueKey": null,
+      "dependencies": null,
+      "automation": true,
+      "apiAutomationIds": [
+        "TC-MSHP-FORM-API-002"
+      ],
+      "uiAutomationIds": [],
+      "parameterized": false,
+      "executionStatus": "PASS",
+      "executionStatusSource": "AUTO",
+      "executionStatusAt": "2026-11-20T16:53:50",
+      "executionStatusComment": null,
+      "acceptanceCriterionId": 944,
+      "acId": "AC-05",
+      "featureDbId": 189,
+      "featureId": "REQ-MSHP-FORM",
+      "featureTitle": "Списання МШП — зміни форми",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Прогріти авторизацію, через barrier одночасно POST два payload без причини, зберегти інтервали, GET журналів/залишків; прибрати всі прийняті власні записи.",
+          "expectedText": "Два одночасні запити без обов’язкової причини повертають400/400; запаси й журнали A/control незмінні. Перекриття перевірене на клієнті; перекриття транзакцій БД не заявляється."
+        },
+        {
+          "stepOrder": 2,
+          "actionText": "Cleanup власних списань, надходжень, ресурсів, локацій; GET підтвердження.",
+          "expectedText": "Власні зміни прибрані; active=false у створених ресурсів/локацій."
+        }
+      ],
+      "createdAt": "2026-11-20T15:00:03.84461",
+      "updatedAt": "2026-11-20T15:04:14.835315"
+    },
+    {
+      "id": 2291,
+      "testId": "TC-MSHP-FORM-UI-001",
+      "title": "Видав, Прийняв і Звання прибрані зі створення та редагування",
+      "description": "src/test/java/com/erp/tests/ui/LowValueWriteOffFormChangesTest.java#removedPartyFieldsAreAbsent; звіт docs/audits/2026-11-20/mshp-form-20261120-01/report.md",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "UI",
+      "preconditions": "ERP dev; ADMIN; власні динамічні A/B/external, ресурси МШП й надходження. Записи для редагування підготовлені підтвердженим dev payload reason/comment/assets без actors.",
+      "testData": "Маркер mshp-UUID; cleanup лише власних ID з повторними GET; suite sweep=false.",
+      "expectedResult": "У створенні й редагуванні списання МШП прибрані підписи й editable controls Видав, Прийняв та обидва Звання.",
+      "tags": "mshp,form,automated,dev",
+      "author": "ai-mcp",
+      "jiraIssueKey": null,
+      "dependencies": null,
+      "automation": true,
+      "apiAutomationIds": [],
+      "uiAutomationIds": [
+        "TC-MSHP-FORM-UI-001"
+      ],
+      "parameterized": false,
+      "executionStatus": "PASS",
+      "executionStatusSource": "AUTO",
+      "executionStatusAt": "2026-11-20T16:53:43",
+      "executionStatusComment": null,
+      "acceptanceCriterionId": 940,
+      "acId": "AC-01",
+      "featureDbId": 189,
+      "featureId": "REQ-MSHP-FORM",
+      "featureTitle": "Списання МШП — зміни форми",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Відкрити обидві реальні форми, зробити скріншоти, перевірити labels та editable party inputs.",
+          "expectedText": "У створенні й редагуванні списання МШП прибрані підписи й editable controls Видав, Прийняв та обидва Звання."
+        },
+        {
+          "stepOrder": 2,
+          "actionText": "Cleanup власних списань, надходжень, ресурсів, локацій; GET підтвердження.",
+          "expectedText": "Власні зміни прибрані; active=false у створених ресурсів/локацій."
+        }
+      ],
+      "createdAt": "2026-11-20T14:59:52.041445",
+      "updatedAt": "2026-11-20T15:04:14.89204"
+    },
+    {
+      "id": 2292,
+      "testId": "TC-MSHP-FORM-UI-002",
+      "title": "Обов’язкова причина у створенні й редагуванні",
+      "description": "src/test/java/com/erp/tests/ui/LowValueWriteOffFormChangesTest.java#reasonIsRequired; звіт docs/audits/2026-11-20/mshp-form-20261120-01/report.md",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "UI",
+      "preconditions": "ERP dev; ADMIN; власні динамічні A/B/external, ресурси МШП й надходження. Записи для редагування підготовлені підтвердженим dev payload reason/comment/assets без actors.",
+      "testData": "Маркер mshp-UUID; cleanup лише власних ID з повторними GET; suite sweep=false.",
+      "expectedResult": "Причина списання — окреме видиме обов’язкове поле. Порожнє/пробільне значення не дозволяє створення або редагування. API запит без причини відхиляється400 без зміни журналу й залишків.",
+      "tags": "mshp,form,automated,dev",
+      "author": "ai-mcp",
+      "jiraIssueKey": null,
+      "dependencies": null,
+      "automation": true,
+      "apiAutomationIds": [],
+      "uiAutomationIds": [
+        "TC-MSHP-FORM-UI-002"
+      ],
+      "parameterized": false,
+      "executionStatus": "PASS",
+      "executionStatusSource": "AUTO",
+      "executionStatusAt": "2026-11-20T16:53:16",
+      "executionStatusComment": null,
+      "acceptanceCriterionId": 941,
+      "acId": "AC-02",
+      "featureDbId": 189,
+      "featureId": "REQ-MSHP-FORM",
+      "featureTitle": "Списання МШП — зміни форми",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Знайти окреме поле за label Причина списання; підготувати валідну кількість. Для порожнього/пробільного значення перевірити відсутність mutation request та side effects; заповнити причину.",
+          "expectedText": "Причина списання — окреме видиме обов’язкове поле. Порожнє/пробільне значення не дозволяє створення або редагування. API запит без причини відхиляється400 без зміни журналу й залишків."
+        },
+        {
+          "stepOrder": 2,
+          "actionText": "Cleanup власних списань, надходжень, ресурсів, локацій; GET підтвердження.",
+          "expectedText": "Власні зміни прибрані; active=false у створених ресурсів/локацій."
+        }
+      ],
+      "createdAt": "2026-11-20T14:59:54.637109",
+      "updatedAt": "2026-11-20T15:04:14.91815"
+    },
+    {
+      "id": 2293,
+      "testId": "TC-MSHP-FORM-UI-003",
+      "title": "Примітки замінюють підпис Коментар",
+      "description": "src/test/java/com/erp/tests/ui/LowValueWriteOffFormChangesTest.java#notesLabelReplacesComment; звіт docs/audits/2026-11-20/mshp-form-20261120-01/report.md",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "UI",
+      "preconditions": "ERP dev; ADMIN; власні динамічні A/B/external, ресурси МШП й надходження. Записи для редагування підготовлені підтвердженим dev payload reason/comment/assets без actors.",
+      "testData": "Маркер mshp-UUID; cleanup лише власних ID з повторними GET; suite sweep=false.",
+      "expectedResult": "Коментар перейменований на Примітки; точний label пов’язаний з текстовим полем. Збережений раніше comment відображається в ньому при редагуванні.",
+      "tags": "mshp,form,automated,dev",
+      "author": "ai-mcp",
+      "jiraIssueKey": null,
+      "dependencies": null,
+      "automation": true,
+      "apiAutomationIds": [],
+      "uiAutomationIds": [
+        "TC-MSHP-FORM-UI-003"
+      ],
+      "parameterized": false,
+      "executionStatus": "PASS",
+      "executionStatusSource": "AUTO",
+      "executionStatusAt": "2026-11-20T16:54:08",
+      "executionStatusComment": null,
+      "acceptanceCriterionId": 942,
+      "acId": "AC-03",
+      "featureDbId": 189,
+      "featureId": "REQ-MSHP-FORM",
+      "featureTitle": "Списання МШП — зміни форми",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "У створенні й редагуванні перевірити точний label/association; повторним GET зіставити значення приміток існуючого запису.",
+          "expectedText": "Коментар перейменований на Примітки; точний label пов’язаний з текстовим полем. Збережений раніше comment відображається в ньому при редагуванні."
+        },
+        {
+          "stepOrder": 2,
+          "actionText": "Cleanup власних списань, надходжень, ресурсів, локацій; GET підтвердження.",
+          "expectedText": "Власні зміни прибрані; active=false у створених ресурсів/локацій."
+        }
+      ],
+      "createdAt": "2026-11-20T14:59:56.970461",
+      "updatedAt": "2026-11-20T15:04:14.946046"
+    },
+    {
+      "id": 2294,
+      "testId": "TC-MSHP-FORM-UI-004",
+      "title": "Причина і примітки зберігаються окремо та редагуються",
+      "description": "src/test/java/com/erp/tests/ui/LowValueWriteOffFormChangesTest.java#reasonAndNotesPersistThroughUi; звіт docs/audits/2026-11-20/mshp-form-20261120-01/report.md",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "UI",
+      "preconditions": "ERP dev; ADMIN; власні динамічні A/B/external, ресурси МШП й надходження. Записи для редагування підготовлені підтвердженим dev payload reason/comment/assets без actors.",
+      "testData": "Маркер mshp-UUID; cleanup лише власних ID з повторними GET; suite sweep=false.",
+      "expectedResult": "Реальне UI створення з причиною й примітками зберігає окремі значення; GET/reopen їх підтверджують. UI правка метаданих оновлює їх без повторного списання; контрольна локація незмінна.",
+      "tags": "mshp,form,automated,dev",
+      "author": "ai-mcp",
+      "jiraIssueKey": null,
+      "dependencies": "TC-MSHP-FORM-UI-002 має пройти для обох форм",
+      "automation": true,
+      "apiAutomationIds": [],
+      "uiAutomationIds": [
+        "TC-MSHP-FORM-UI-004"
+      ],
+      "parameterized": false,
+      "executionStatus": "PASS",
+      "executionStatusSource": "AUTO",
+      "executionStatusAt": "2026-11-20T16:53:34",
+      "executionStatusComment": null,
+      "acceptanceCriterionId": 943,
+      "acId": "AC-04",
+      "featureDbId": 189,
+      "featureId": "REQ-MSHP-FORM",
+      "featureTitle": "Списання МШП — зміни форми",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Після успішної обов’язковості причини створити списання1.5 із15 через UI, GET/reopen, змінити лише метадані, PUT/GET; скасувати власний запис.",
+          "expectedText": "Реальне UI створення з причиною й примітками зберігає окремі значення; GET/reopen їх підтверджують. UI правка метаданих оновлює їх без повторного списання; контрольна локація незмінна."
+        },
+        {
+          "stepOrder": 2,
+          "actionText": "Cleanup власних списань, надходжень, ресурсів, локацій; GET підтвердження.",
+          "expectedText": "Власні зміни прибрані; active=false у створених ресурсів/локацій."
+        }
+      ],
+      "createdAt": "2026-11-20T14:59:59.2315",
+      "updatedAt": "2026-11-20T15:04:14.974067"
+    },
+    {
+      "id": 2059,
+      "testId": "TC-MSHP-UI-011",
+      "title": "Регресія: FIFO-редагування не блокує кількість у доступних межах",
+      "description": "LowValueWriteOffEditTest#fifoUiAcceptsValidEdit. Suite low-value-write-off; docs/REQ-MSHP-resource-write-off.md. Відомий дефект BUG-MSHP-EDIT-FIFO: UI блокує валідну кількість при редагуванні FIFO; API-контроль проходить.",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "UI",
+      "preconditions": "ERP dev; Chrome; LowValueWriteOffFixture ізолює ресурси, локації, партії та нових акторів. JDBC/SSH не потрібні.",
+      "testData": "Ізольований LowValueWriteOffEditTest: cloth=10, власне списання=6, залишок=4; 4/6/10 для FIFO, окремий попартійний контроль. Cleanup відновлює 10.",
+      "expectedResult": "Валідна кількість не позначається перевищенням; Підтвердити активна; PUT 200; залишок 10 мінус нова кількість. Без очищення прихованих batches через JS або API-обходу форми.",
+      "tags": "inventory,mshp,low-value,write-off,automated,dev",
+      "author": "ai-mcp",
+      "jiraIssueKey": null,
+      "dependencies": null,
+      "automation": true,
+      "apiAutomationIds": [],
+      "uiAutomationIds": [
+        "TC-MSHP-UI-011"
+      ],
+      "parameterized": false,
+      "executionStatus": "PASS",
+      "executionStatusSource": "AUTO",
+      "executionStatusAt": "2026-11-20T16:57:04",
+      "executionStatusComment": null,
+      "acceptanceCriterionId": 833,
+      "acId": "AC-08",
+      "featureDbId": 175,
+      "featureId": "REQ-MSHP",
+      "featureTitle": "Списання ресурсів — МШП",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Створити FIFO-списання 6 із 10 на власній локації; відкрити його редагування.",
+          "expectedText": "Крок виконаний; дані fixture збережені."
+        },
+        {
+          "stepOrder": 2,
+          "actionText": "Перевірити доступно 10, очистити та повторно ввести 4, 6 або 10 через звичайне поле кількості.",
+          "expectedText": "Крок виконаний; дані fixture збережені."
+        },
+        {
+          "stepOrder": 3,
+          "actionText": "Перевірити доступність Підтвердити, реальний PUT, збережену кількість і залишок.",
+          "expectedText": "Валідна кількість не позначається перевищенням; Підтвердити активна; PUT 200; залишок 10 мінус нова кількість. Без очищення прихованих batches через JS або API-обходу форми."
+        }
+      ],
+      "createdAt": "2026-10-26T12:02:46.021806",
+      "updatedAt": "2026-11-20T15:04:34.615194"
+    },
+    {
+      "id": 2060,
+      "testId": "TC-MSHP-UI-012",
+      "title": "UI-контроль редагування списання з явним вибором партії",
+      "description": "LowValueWriteOffEditTest#batchTrackedUiAcceptsValidEdit. Suite low-value-write-off; docs/REQ-MSHP-resource-write-off.md.",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "UI",
+      "preconditions": "ERP dev; Chrome; LowValueWriteOffFixture ізолює ресурси, локації, партії та нових акторів. JDBC/SSH не потрібні.",
+      "testData": "Ізольований LowValueWriteOffEditTest: cloth=10, власне списання=6, залишок=4; 4/6/10 для FIFO, окремий попартійний контроль. Cleanup відновлює 10.",
+      "expectedResult": "Партія доступна з урахуванням власних 6; кількість 4 приймається UI та PUT 200; залишок 6, після скасування 10.",
+      "tags": "inventory,mshp,low-value,write-off,automated,dev",
+      "author": "ai-mcp",
+      "jiraIssueKey": null,
+      "dependencies": null,
+      "automation": true,
+      "apiAutomationIds": [],
+      "uiAutomationIds": [
+        "TC-MSHP-UI-012"
+      ],
+      "parameterized": false,
+      "executionStatus": "PASS",
+      "executionStatusSource": "AUTO",
+      "executionStatusAt": "2026-11-20T16:56:44",
+      "executionStatusComment": null,
+      "acceptanceCriterionId": 833,
+      "acId": "AC-08",
+      "featureDbId": 175,
+      "featureId": "REQ-MSHP",
+      "featureTitle": "Списання ресурсів — МШП",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Для власного МШП увімкнути ручний вибір партії; створити списання 6 із партії на 10.",
+          "expectedText": "Крок виконаний; дані fixture збережені."
+        },
+        {
+          "stepOrder": 2,
+          "actionText": "Відкрити редагування, змінити кількість партії на 4 й підтвердити.",
+          "expectedText": "Крок виконаний; дані fixture збережені."
+        },
+        {
+          "stepOrder": 3,
+          "actionText": "Перевірити PUT і залишок, скасувати списання та вимкнути власне налаштування.",
+          "expectedText": "Партія доступна з урахуванням власних 6; кількість 4 приймається UI та PUT 200; залишок 6, після скасування 10."
+        }
+      ],
+      "createdAt": "2026-10-26T12:02:52.288753",
+      "updatedAt": "2026-11-20T15:04:34.652816"
+    },
+    {
+      "id": 2297,
+      "testId": "TC-MSHP-FORM-API-003",
+      "title": "Валідні причини й баланс у сумісних та конфліктних списаннях",
+      "description": "src/test/java/com/erp/tests/ui/LowValueWriteOffFormChangesTest.java#concurrentValidReasonsPreserveBalances; звіт docs/audits/2026-11-20/mshp-form-20261120-01/report.md",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "FUNCTIONAL",
+      "preconditions": "ERP dev; ADMIN; власні динамічні A/B/external, ресурси МШП й надходження. Записи для редагування підготовлені підтвердженим dev payload reason/comment/assets без actors.",
+      "testData": "Маркер mshp-UUID; cleanup лише власних ID з повторними GET; suite sweep=false.",
+      "expectedResult": "Паралельні списання з валідними різними reason/comment зберігають точні метадані та баланс. Із15 сумісні3+3 дають два успіхи й9; конфліктні10+10 дають один успіх і5. Контроль B18 незмінний, GET кожного успіху, скасування повертає15.",
+      "tags": "mshp,form,automated,dev",
+      "author": "ai-mcp",
+      "jiraIssueKey": null,
+      "dependencies": null,
+      "automation": true,
+      "apiAutomationIds": [
+        "TC-MSHP-FORM-API-003"
+      ],
+      "uiAutomationIds": [],
+      "parameterized": false,
+      "executionStatus": "PASS",
+      "executionStatusSource": "AUTO",
+      "executionStatusAt": "2026-11-20T16:53:56",
+      "executionStatusComment": null,
+      "acceptanceCriterionId": 945,
+      "acId": "AC-06",
+      "featureDbId": 189,
+      "featureId": "REQ-MSHP-FORM",
+      "featureTitle": "Списання МШП — зміни форми",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Із запасу15 через barrier виконати сумісні3+3 та окремо конфліктні10+10 з різними reason/comment. GET кожного успіху, журналу та запасів; скасувати лише власні записи.",
+          "expectedText": "Паралельні списання з валідними різними reason/comment зберігають точні метадані та баланс. Із15 сумісні3+3 дають два успіхи й9; конфліктні10+10 дають один успіх і5. Контроль B18 незмінний, GET кожного успіху, скасування повертає15."
+        },
+        {
+          "stepOrder": 2,
+          "actionText": "Cleanup власних списань, надходжень, ресурсів, локацій; GET підтвердження.",
+          "expectedText": "Власні зміни прибрані; active=false у створених ресурсів/локацій."
+        }
+      ],
+      "createdAt": "2026-11-20T15:00:06.122036",
+      "updatedAt": "2026-11-20T15:04:14.862796"
+    },
+    {
+      "id": 2052,
+      "testId": "TC-MSHP-UI-005",
+      "title": "Кнопка залишків, валідація кількості та скасування",
+      "description": "LowValueWriteOffTest#inventoryButtonAndFormValidation. Перед перевірками0/-1/overstock/1.5 заповнена валідна причина; скасування не змінює даних.",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "UI",
+      "preconditions": "ERP dev; Chrome; LowValueWriteOffFixture ізолює ресурси, локації, партії та нових акторів. JDBC/SSH не потрібні.",
+      "testData": "Власні A/B/external; gloves/cloth LOW_VALUE_ITEM, regular REGULAR, no-stock без залишку; A gloves=29 після базового списання, cloth=15; B gloves=18. Незалежні кейси з cleanup.",
+      "expectedResult": "Форма відкривається; невалідні кількості блокують submit, 1.5 дозволена; скасування повертає на залишки без змін.",
+      "tags": "inventory,mshp,low-value,write-off,automated,dev",
+      "author": "ai-mcp",
+      "jiraIssueKey": null,
+      "dependencies": null,
+      "automation": true,
+      "apiAutomationIds": [],
+      "uiAutomationIds": [
+        "TC-MSHP-UI-005"
+      ],
+      "parameterized": false,
+      "executionStatus": "PASS",
+      "executionStatusSource": "AUTO",
+      "executionStatusAt": "2026-11-20T17:00:39",
+      "executionStatusComment": null,
+      "acceptanceCriterionId": 829,
+      "acId": "AC-04",
+      "featureDbId": 175,
+      "featureId": "REQ-MSHP",
+      "featureTitle": "Списання ресурсів — МШП",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Використати валідну причину списання. Натиснути реальну кнопку списання на /inventory; перевірити disabled порожньої форми.",
+          "expectedText": "Крок виконаний; дані fixture збережені."
+        },
+        {
+          "stepOrder": 2,
+          "actionText": "Вибрати cloth; перевірити 0, -1, перевищення, потім 1.5; Скасувати.",
+          "expectedText": "Форма відкривається; невалідні кількості блокують submit, 1.5 дозволена; скасування повертає на залишки без змін."
+        }
+      ],
+      "createdAt": "2026-10-26T09:56:19.412154",
+      "updatedAt": "2026-11-20T15:04:43.128524"
+    },
+    {
+      "id": 2054,
+      "testId": "TC-MSHP-UI-007",
+      "title": "Наскрізне створення списання через UI",
+      "description": "LowValueWriteOffTest#createWriteOffThroughUi. Справжня форма: cloth1.5, обов’язкова причина та Примітки; POST, точна дельта, журнал, cleanup.",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "UI",
+      "preconditions": "ERP dev; Chrome; LowValueWriteOffFixture ізолює ресурси, локації, партії та нових акторів. JDBC/SSH не потрібні.",
+      "testData": "Власні A/B/external; gloves/cloth LOW_VALUE_ITEM, regular REGULAR, no-stock без залишку; A gloves=29 після базового списання, cloth=15; B gloves=18. Незалежні кейси з cleanup.",
+      "expectedResult": "POST 200, залишок 13.5, журнал показує ресурс/кількість/коментар; cleanup відновлює 15.",
+      "tags": "inventory,mshp,low-value,write-off,automated,dev",
+      "author": "ai-mcp",
+      "jiraIssueKey": null,
+      "dependencies": null,
+      "automation": true,
+      "apiAutomationIds": [],
+      "uiAutomationIds": [
+        "TC-MSHP-UI-007"
+      ],
+      "parameterized": false,
+      "executionStatus": "PASS",
+      "executionStatusSource": "AUTO",
+      "executionStatusAt": "2026-11-20T17:00:29",
+      "executionStatusComment": null,
+      "acceptanceCriterionId": 829,
+      "acId": "AC-04",
+      "featureDbId": 175,
+      "featureId": "REQ-MSHP",
+      "featureTitle": "Списання ресурсів — МШП",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Використати валідну причину списання. Вибрати cloth, 1.5 і коментар; Підтвердити; зберегти id реального POST.",
+          "expectedText": "Крок виконаний; дані fixture збережені."
+        },
+        {
+          "stepOrder": 2,
+          "actionText": "Перевірити залишок та рядок історії; скасувати власну операцію через cleanup API.",
+          "expectedText": "POST 200, залишок 13.5, журнал показує ресурс/кількість/коментар; cleanup відновлює 15."
+        }
+      ],
+      "createdAt": "2026-10-26T09:56:32.007565",
+      "updatedAt": "2026-11-20T15:04:43.156184"
+    }
+  ],
+  "runs": [
+    {
+      "id": 406,
+      "name": "AUTO МШП — зміни форми — feature",
+      "status": "COMPLETED",
+      "environment": "dev",
+      "version": null,
+      "assignee": "autotest",
+      "testPlanId": 91,
+      "testPlanName": "AUTO TP REQ-MSHP-FORM",
+      "startedAt": "2026-11-20T15:04:05.987666",
+      "completedAt": "2026-11-20T15:04:06.371939",
+      "createdAt": "2026-11-20T15:04:05.988578",
+      "items": [
+        {
+          "id": 22090,
+          "testId": "TC-MSHP-FORM-API-001",
+          "title": "API не дозволяє списання без причини",
+          "status": "SKIPPED",
+          "actualResult": null,
+          "comment": null,
+          "defectId": null,
+          "automationTestId": "TC-MSHP-FORM-API-001",
+          "executedAt": "2026-11-20T16:42:19"
+        },
+        {
+          "id": 22091,
+          "testId": "TC-MSHP-FORM-API-002",
+          "title": "Паралельні запити без причини не списують запаси",
+          "status": "SKIPPED",
+          "actualResult": null,
+          "comment": null,
+          "defectId": null,
+          "automationTestId": "TC-MSHP-FORM-API-002",
+          "executedAt": "2026-11-20T16:42:19"
+        },
+        {
+          "id": 22092,
+          "testId": "TC-MSHP-FORM-UI-001",
+          "title": "Видав, Прийняв і Звання прибрані зі створення та редагування",
+          "status": "SKIPPED",
+          "actualResult": null,
+          "comment": null,
+          "defectId": null,
+          "automationTestId": "TC-MSHP-FORM-UI-001",
+          "executedAt": "2026-11-20T16:42:18"
+        },
+        {
+          "id": 22093,
+          "testId": "TC-MSHP-FORM-UI-002",
+          "title": "Обов’язкова причина у створенні й редагуванні",
+          "status": "SKIPPED",
+          "actualResult": null,
+          "comment": null,
+          "defectId": null,
+          "automationTestId": "TC-MSHP-FORM-UI-002",
+          "executedAt": "2026-11-20T16:42:16"
+        },
+        {
+          "id": 22094,
+          "testId": "TC-MSHP-FORM-UI-003",
+          "title": "Примітки замінюють підпис Коментар",
+          "status": "SKIPPED",
+          "actualResult": null,
+          "comment": null,
+          "defectId": null,
+          "automationTestId": "TC-MSHP-FORM-UI-003",
+          "executedAt": "2026-11-20T16:42:20"
+        },
+        {
+          "id": 22095,
+          "testId": "TC-MSHP-FORM-UI-004",
+          "title": "Причина і примітки зберігаються окремо та редагуються",
+          "status": "SKIPPED",
+          "actualResult": null,
+          "comment": null,
+          "defectId": null,
+          "automationTestId": "TC-MSHP-FORM-UI-004",
+          "executedAt": "2026-11-20T16:42:17"
+        }
+      ]
+    },
+    {
+      "id": 407,
+      "name": "AUTO МШП — зміни форми — feature",
+      "status": "COMPLETED",
+      "environment": "dev",
+      "version": null,
+      "assignee": "autotest",
+      "testPlanId": 91,
+      "testPlanName": "AUTO TP REQ-MSHP-FORM",
+      "startedAt": "2026-11-20T15:04:14.756893",
+      "completedAt": "2026-11-20T15:04:14.971332",
+      "createdAt": "2026-11-20T15:04:14.757147",
+      "items": [
+        {
+          "id": 22096,
+          "testId": "TC-MSHP-FORM-API-001",
+          "title": "API не дозволяє списання без причини",
+          "status": "PASS",
+          "actualResult": null,
+          "comment": null,
+          "defectId": null,
+          "automationTestId": "TC-MSHP-FORM-API-001",
+          "executedAt": "2026-11-20T16:52:58"
+        },
+        {
+          "id": 22097,
+          "testId": "TC-MSHP-FORM-API-002",
+          "title": "Паралельні запити без причини не списують запаси",
+          "status": "PASS",
+          "actualResult": null,
+          "comment": null,
+          "defectId": null,
+          "automationTestId": "TC-MSHP-FORM-API-002",
+          "executedAt": "2026-11-20T16:53:50"
+        },
+        {
+          "id": 22098,
+          "testId": "TC-MSHP-FORM-API-003",
+          "title": "Валідні причини й баланс у сумісних та конфліктних списаннях",
+          "status": "PASS",
+          "actualResult": null,
+          "comment": null,
+          "defectId": null,
+          "automationTestId": "TC-MSHP-FORM-API-003",
+          "executedAt": "2026-11-20T16:53:56"
+        },
+        {
+          "id": 22099,
+          "testId": "TC-MSHP-FORM-UI-001",
+          "title": "Видав, Прийняв і Звання прибрані зі створення та редагування",
+          "status": "PASS",
+          "actualResult": null,
+          "comment": null,
+          "defectId": null,
+          "automationTestId": "TC-MSHP-FORM-UI-001",
+          "executedAt": "2026-11-20T16:53:43"
+        },
+        {
+          "id": 22100,
+          "testId": "TC-MSHP-FORM-UI-002",
+          "title": "Обов’язкова причина у створенні й редагуванні",
+          "status": "PASS",
+          "actualResult": null,
+          "comment": null,
+          "defectId": null,
+          "automationTestId": "TC-MSHP-FORM-UI-002",
+          "executedAt": "2026-11-20T16:53:16"
+        },
+        {
+          "id": 22101,
+          "testId": "TC-MSHP-FORM-UI-003",
+          "title": "Примітки замінюють підпис Коментар",
+          "status": "PASS",
+          "actualResult": null,
+          "comment": null,
+          "defectId": null,
+          "automationTestId": "TC-MSHP-FORM-UI-003",
+          "executedAt": "2026-11-20T16:54:08"
+        },
+        {
+          "id": 22102,
+          "testId": "TC-MSHP-FORM-UI-004",
+          "title": "Причина і примітки зберігаються окремо та редагуються",
+          "status": "PASS",
+          "actualResult": null,
+          "comment": null,
+          "defectId": null,
+          "automationTestId": "TC-MSHP-FORM-UI-004",
+          "executedAt": "2026-11-20T16:53:34"
+        }
+      ]
+    },
+    {
+      "id": 408,
+      "name": "AUTO МШП — зміни форми — regression",
+      "status": "COMPLETED",
+      "environment": "dev",
+      "version": null,
+      "assignee": "autotest",
+      "testPlanId": 49,
+      "testPlanName": "AUTO TP REQ-MSHP",
+      "startedAt": "2026-11-20T15:04:25.606637",
+      "completedAt": "2026-11-20T15:04:25.837885",
+      "createdAt": "2026-11-20T15:04:25.606859",
+      "items": [
+        {
+          "id": 22103,
+          "testId": "TC-MSHP-API-003",
+          "title": "Списання кількох ресурсів і дробових кількостей",
+          "status": "SKIPPED",
+          "actualResult": null,
+          "comment": null,
+          "defectId": null,
+          "automationTestId": "TC-MSHP-API-003",
+          "executedAt": "2026-11-20T16:42:46"
+        },
+        {
+          "id": 22104,
+          "testId": "TC-MSHP-API-005",
+          "title": "Списання конкретної партії та повернення",
+          "status": "SKIPPED",
+          "actualResult": null,
+          "comment": null,
+          "defectId": null,
+          "automationTestId": "TC-MSHP-API-005",
+          "executedAt": "2026-11-20T16:42:46"
+        },
+        {
+          "id": 22105,
+          "testId": "TC-MSHP-API-008",
+          "title": "RBAC журналу та прямого створення",
+          "status": "SKIPPED",
+          "actualResult": null,
+          "comment": null,
+          "defectId": null,
+          "automationTestId": "TC-MSHP-API-008",
+          "executedAt": "2026-11-20T16:42:48"
+        },
+        {
+          "id": 22106,
+          "testId": "TC-MSHP-API-009",
+          "title": "Редагування дня створення й ізоляція локацій",
+          "status": "SKIPPED",
+          "actualResult": null,
+          "comment": null,
+          "defectId": null,
+          "automationTestId": "TC-MSHP-API-009",
+          "executedAt": "2026-11-20T16:42:47"
+        },
+        {
+          "id": 22107,
+          "testId": "TC-MSHP-API-010",
+          "title": "API-контроль редагування FIFO: 6 із 10",
+          "status": "SKIPPED",
+          "actualResult": null,
+          "comment": null,
+          "defectId": null,
+          "automationTestId": "TC-MSHP-API-010",
+          "executedAt": "2026-11-20T16:43:11"
+        },
+        {
+          "id": 22108,
+          "testId": "TC-MSHP-UI-011",
+          "title": "Регресія: FIFO-редагування не блокує кількість у доступних межах",
+          "status": "SKIPPED",
+          "actualResult": null,
+          "comment": null,
+          "defectId": null,
+          "automationTestId": "TC-MSHP-UI-011",
+          "executedAt": "2026-11-20T16:43:13"
+        },
+        {
+          "id": 22109,
+          "testId": "TC-MSHP-UI-012",
+          "title": "UI-контроль редагування списання з явним вибором партії",
+          "status": "SKIPPED",
+          "actualResult": null,
+          "comment": null,
+          "defectId": null,
+          "automationTestId": "TC-MSHP-UI-012",
+          "executedAt": "2026-11-20T16:43:11"
+        }
+      ]
+    },
+    {
+      "id": 409,
+      "name": "AUTO МШП — зміни форми — regression",
+      "status": "COMPLETED",
+      "environment": "dev",
+      "version": null,
+      "assignee": "autotest",
+      "testPlanId": 49,
+      "testPlanName": "AUTO TP REQ-MSHP",
+      "startedAt": "2026-11-20T15:04:34.337206",
+      "completedAt": "2026-11-20T15:04:34.648265",
+      "createdAt": "2026-11-20T15:04:34.337418",
+      "items": [
+        {
+          "id": 22110,
+          "testId": "TC-MSHP-API-003",
+          "title": "Списання кількох ресурсів і дробових кількостей",
+          "status": "PASS",
+          "actualResult": null,
+          "comment": null,
+          "defectId": null,
+          "automationTestId": "TC-MSHP-API-003",
+          "executedAt": "2026-11-20T16:55:03"
+        },
+        {
+          "id": 22111,
+          "testId": "TC-MSHP-API-005",
+          "title": "Списання конкретної партії та повернення",
+          "status": "PASS",
+          "actualResult": null,
+          "comment": null,
+          "defectId": null,
+          "automationTestId": "TC-MSHP-API-005",
+          "executedAt": "2026-11-20T16:55:07"
+        },
+        {
+          "id": 22112,
+          "testId": "TC-MSHP-API-008",
+          "title": "RBAC журналу та прямого створення",
+          "status": "PASS",
+          "actualResult": null,
+          "comment": null,
+          "defectId": null,
+          "automationTestId": "TC-MSHP-API-008",
+          "executedAt": "2026-11-20T16:55:13"
+        },
+        {
+          "id": 22113,
+          "testId": "TC-MSHP-API-009",
+          "title": "Редагування дня створення й ізоляція локацій",
+          "status": "PASS",
+          "actualResult": null,
+          "comment": null,
+          "defectId": null,
+          "automationTestId": "TC-MSHP-API-009",
+          "executedAt": "2026-11-20T16:55:09"
+        },
+        {
+          "id": 22114,
+          "testId": "TC-MSHP-API-010",
+          "title": "API-контроль редагування FIFO: 6 із 10",
+          "status": "PASS",
+          "actualResult": null,
+          "comment": null,
+          "defectId": null,
+          "automationTestId": "TC-MSHP-API-010",
+          "executedAt": "2026-11-20T16:56:53"
+        },
+        {
+          "id": 22115,
+          "testId": "TC-MSHP-UI-005",
+          "title": "Кнопка залишків, валідація кількості та скасування",
+          "status": "FAIL",
+          "actualResult": "TEST_BUILD_ERROR: stale compiled LowValueWriteOffTest bytecode; old description selector or missing reason. Correct source recompiled and separately retested in run03. Locator expected to be enabled\nCall log:\n  - Locator.expect with timeout 5000ms\n  - waiting for locator(\"internal:attr=[data-testid=\\\"low-value-write-off-submit\\\"]\")\n    9 × locator resolved to <button disabled type=\"submit\" data-slot=\"button\" data-size=\"default\" data-variant=\"default\" data-testid=\"low-value-write-off-submit\" class=\"cursor-pointer focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive dark:aria-invalid:border-destructive/50 rounded-[5px] border border-transparent bg-clip-padding text-sm font-medium focus-visible:ring-[3px] aria-invalid:ring-[3px] [&_svg:not([class*='size-'])]…>Підтвердити</button>\n      - unexpected value \"disabled\"",
+          "comment": null,
+          "defectId": null,
+          "automationTestId": "TC-MSHP-UI-005",
+          "executedAt": "2026-11-20T16:55:21"
+        },
+        {
+          "id": 22116,
+          "testId": "TC-MSHP-UI-007",
+          "title": "Наскрізне створення списання через UI",
+          "status": "FAIL",
+          "actualResult": "TEST_BUILD_ERROR: stale compiled LowValueWriteOffTest bytecode; old description selector or missing reason. Correct source recompiled and separately retested in run03. Error {\n  message='Timeout 30000ms exceeded.\n  name='TimeoutError\n  stack='TimeoutError: Timeout 30000ms exceeded.\n    at ProgressController.run (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-8797084644444786424\\package\\lib\\server\\progress.js:75:26)\n    at Frame.fill (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-8797084644444786424\\package\\lib\\server\\frames.js:1071:23)\n    at FrameDispatcher.fill (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-8797084644444786424\\package\\lib\\server\\dispatchers\\frameDispatcher.js:171:30)\n    at FrameDispatcher._handleCommand (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-8797084644444786424\\package\\lib\\server\\dispatchers\\dispatcher.js:94:40)\n    at DispatcherConnection.dispatch (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-8797084644444786424\\package\\lib\\server\\dispatchers\\dispatcher.js:361:39)\n}\nCall log:\n-   - waiting for locator(\"internal:attr=[data-testid=\\\"low-value-write-off-description\\\"]\")",
+          "comment": null,
+          "defectId": null,
+          "automationTestId": "TC-MSHP-UI-007",
+          "executedAt": "2026-11-20T16:55:31"
+        },
+        {
+          "id": 22117,
+          "testId": "TC-MSHP-UI-011",
+          "title": "Регресія: FIFO-редагування не блокує кількість у доступних межах",
+          "status": "PASS",
+          "actualResult": null,
+          "comment": null,
+          "defectId": null,
+          "automationTestId": "TC-MSHP-UI-011",
+          "executedAt": "2026-11-20T16:57:04"
+        },
+        {
+          "id": 22118,
+          "testId": "TC-MSHP-UI-012",
+          "title": "UI-контроль редагування списання з явним вибором партії",
+          "status": "PASS",
+          "actualResult": null,
+          "comment": null,
+          "defectId": null,
+          "automationTestId": "TC-MSHP-UI-012",
+          "executedAt": "2026-11-20T16:56:44"
+        }
+      ]
+    },
+    {
+      "id": 410,
+      "name": "AUTO МШП — зміни форми — regression",
+      "status": "COMPLETED",
+      "environment": "dev",
+      "version": null,
+      "assignee": "autotest",
+      "testPlanId": 49,
+      "testPlanName": "AUTO TP REQ-MSHP",
+      "startedAt": "2026-11-20T15:04:43.081673",
+      "completedAt": "2026-11-20T15:04:43.153383",
+      "createdAt": "2026-11-20T15:04:43.08188",
+      "items": [
+        {
+          "id": 22119,
+          "testId": "TC-MSHP-UI-005",
+          "title": "Кнопка залишків, валідація кількості та скасування",
+          "status": "PASS",
+          "actualResult": null,
+          "comment": null,
+          "defectId": null,
+          "automationTestId": "TC-MSHP-UI-005",
+          "executedAt": "2026-11-20T17:00:39"
+        },
+        {
+          "id": 22120,
+          "testId": "TC-MSHP-UI-007",
+          "title": "Наскрізне створення списання через UI",
+          "status": "PASS",
+          "actualResult": null,
+          "comment": null,
+          "defectId": null,
+          "automationTestId": "TC-MSHP-UI-007",
+          "executedAt": "2026-11-20T17:00:29"
+        }
+      ]
+    }
+  ],
+  "readbackVerified": true
+}

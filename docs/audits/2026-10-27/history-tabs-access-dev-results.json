@@ -1,0 +1,597 @@
+{
+  "featureId": "REQ-OPER-HIST-TABS",
+  "runDirectory": "target\\history-tabs-access-dev-20261027-verified",
+  "counts": {
+    "PASS": 19,
+    "FAIL": 1,
+    "SKIPPED": 0
+  },
+  "results": [
+    {
+      "testCaseId": "TC-HIST-TABS-UI-001",
+      "status": "PASS",
+      "durationMs": 1783,
+      "executedAt": "2026-10-27T12:41:49",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-HIST-TABS-UI-002",
+      "status": "PASS",
+      "durationMs": 6362,
+      "executedAt": "2026-10-27T12:41:52",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-HIST-TABS-UI-003",
+      "status": "PASS",
+      "durationMs": 9160,
+      "executedAt": "2026-10-27T12:40:38",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-HIST-TABS-UI-004",
+      "status": "PASS",
+      "durationMs": 7950,
+      "executedAt": "2026-10-27T12:41:15",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-HIST-TABS-UI-005",
+      "status": "PASS",
+      "durationMs": 8143,
+      "executedAt": "2026-10-27T12:41:32",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-HIST-TABS-UI-006",
+      "status": "PASS",
+      "durationMs": 8242,
+      "executedAt": "2026-10-27T12:40:58",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-HIST-TABS-UI-007",
+      "status": "PASS",
+      "durationMs": 8137,
+      "executedAt": "2026-10-27T12:40:27",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-HIST-TABS-UI-008",
+      "status": "PASS",
+      "durationMs": 1670,
+      "executedAt": "2026-10-27T12:40:56",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-HIST-TABS-UI-009",
+      "status": "PASS",
+      "durationMs": 19264,
+      "executedAt": "2026-10-27T12:44:35",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-HIST-TABS-UI-010",
+      "status": "PASS",
+      "durationMs": 14711,
+      "executedAt": "2026-10-27T12:42:50",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-HIST-TABS-UI-011",
+      "status": "PASS",
+      "durationMs": 12141,
+      "executedAt": "2026-10-27T12:42:38",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-HIST-TABS-UI-012",
+      "status": "PASS",
+      "durationMs": 11082,
+      "executedAt": "2026-10-27T12:42:26",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-HIST-TABS-UI-013",
+      "status": "PASS",
+      "durationMs": 10112,
+      "executedAt": "2026-10-27T12:42:16",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-HIST-TABS-UI-014",
+      "status": "PASS",
+      "durationMs": 25275,
+      "executedAt": "2026-10-27T12:43:47",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-HIST-TABS-UI-015",
+      "status": "PASS",
+      "durationMs": 24720,
+      "executedAt": "2026-10-27T12:43:22",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-HIST-TABS-UI-016",
+      "status": "PASS",
+      "durationMs": 7758,
+      "executedAt": "2026-10-27T12:45:29",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-HIST-TABS-UI-017",
+      "status": "PASS",
+      "durationMs": 19069,
+      "executedAt": "2026-10-27T12:44:54",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-HIST-TABS-UI-018",
+      "status": "PASS",
+      "durationMs": 16588,
+      "executedAt": "2026-10-27T12:43:05",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-HIST-TABS-UI-019",
+      "status": "PASS",
+      "durationMs": 15169,
+      "executedAt": "2026-10-27T12:45:14",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-HIST-TABS-UI-020",
+      "status": "FAIL",
+      "durationMs": 21700,
+      "executedAt": "2026-10-27T12:44:13",
+      "errorMessage": "LOCATION grant on parent P leaks ungranted child resources A/B in API and UI. Effective permissions on A/B are false; direct child resource request returns 403.\nMultiple Failures (4 failures)\n-- failure 1 --\n[LOCATION parent must not expose child resource 0] \nExpecting actual:\n  \"{\"operationHistoryList\":[{\"date\":\"2026-10-27\",\"amount\":3.00000,\"resource\":{\"active\":true,\"assetCategory\":\"REGULAR\",\"category\":{\"id\":1,\"name\":\"Ресурс\"},\"id\":6016,\"imagePath\":null,\"name\":\"hist-tabs-access-a-resource-_1793097730184_T1\",\"notes\":null,\"properties\":[],\"resourceFaitaAlias\":null,\"unit\":{\"id\":1,\"name\":\"штуки\",\"shortName\":\"шт\",\"active\":true},\"updatedAt\":\"2026-10-27T10:42:10.296228Z\"},\"resourceOperationType\":\"ADDED\",\"fromUnit\":{\"id\":2360,\"name\":\" ПП \\\"Українська підшипникова компанія\\\"\"},\"toUnit\":{\"id\":5271,\"name\":\"hist-tabs-access-a--loc_1793097729858_T1\"},\"comment\":\"erp-auto-test external receive\"},{\"date\":\"2026-10-27\",\"amount\":3.00000,\"resource\":{\"active\":true,\"assetCategory\":\"REGULAR\",\"category\":{\"id\":1,\"name\":\"Ресурс\"},\"id\":6017,\"imagePath\":null,\"name\":\"hist-tabs-access-b-resource-_1793097732537_T1\",\"notes\":null,\"properties\":[],\"resourceFaitaAlias\":null,\"unit\":{\"id\":1,\"name\":\"штуки\",\"shortName\":\"шт\",\"active\":true},\"updatedAt\":\"2026-10-27T10:42:12.659191Z\"},\"resourceOperationType\":\"ADDED\",\"fromUnit\":{\"id\":2360,\"name\":\" ПП \\\"Українська підшипникова компанія\\\"\"},\"toUnit\":{\"id\":5272,\"name\":\"hist-tabs-access-b--loc_1793097732198_T1\"},\"comment\":\"erp-auto-test external receive\"}],\"totalByOperations\":{\"added\":6.00000,\"removed\":null,\"produced\":null,\"used\":null,\"lowValueWriteOff\":null},\"totalAddedResources\":[{\"resource\":{\"active\":null,\"assetCategory\":null,\"category\":null,\"id\":6016,\"imagePath\":null,\"name\":\"hist-tabs-access-a-resource-_1793097730184_T1\",\"notes\":null,\"properties\":null,\"resourceFaitaAlias\":null,\"unit\":null,\"updatedAt\":null},\"amount\":3.00000,"
+    }
+  ],
+  "screenshots": [
+    {
+      "test": "[TC-HIST-TABS-UI-020] parentLocationGrantDoesNotLeakUngrantedChildren",
+      "name": "TC-HIST-TABS-UI-020 — initial workspace/session",
+      "path": "C:\\Users\\gigam\\IdeaProjects\\erp-auto-test\\docs\\audits\\2026-10-27\\history-tabs-access-dev-20261027-verified-evidence\\eb560fc4-6420-498c-be0f-9489adadc393-attachment.png"
+    },
+    {
+      "test": "[TC-HIST-TABS-UI-020] parentLocationGrantDoesNotLeakUngrantedChildren",
+      "name": "TC-HIST-TABS-UI-020 — LOCATION parent, resources must exclude children",
+      "path": "C:\\Users\\gigam\\IdeaProjects\\erp-auto-test\\docs\\audits\\2026-10-27\\history-tabs-access-dev-20261027-verified-evidence\\79d10406-5ba6-4d90-ae78-06cab0feed57-attachment.png"
+    },
+    {
+      "test": "[TC-HIST-TABS-UI-020] parentLocationGrantDoesNotLeakUngrantedChildren",
+      "name": "TC-HIST-TABS-UI-020 - failure",
+      "path": "C:\\Users\\gigam\\IdeaProjects\\erp-auto-test\\docs\\audits\\2026-10-27\\history-tabs-access-dev-20261027-verified-evidence\\20e40698-dc70-45dc-9af9-5765cfa864aa-attachment.png"
+    },
+    {
+      "test": "[TC-HIST-TABS-UI-009] resourceReaderCannotAccessEquipmentOrForeignResources",
+      "name": "TC-HIST-TABS-UI-009 — initial workspace/session",
+      "path": "C:\\Users\\gigam\\IdeaProjects\\erp-auto-test\\docs\\audits\\2026-10-27\\history-tabs-access-dev-20261027-verified-evidence\\e6da2263-cd36-419d-a51b-6356f29ee399-attachment.png"
+    },
+    {
+      "test": "[TC-HIST-TABS-UI-009] resourceReaderCannotAccessEquipmentOrForeignResources",
+      "name": "TC-HIST-TABS-UI-009 — resource reader, no equipment",
+      "path": "C:\\Users\\gigam\\IdeaProjects\\erp-auto-test\\docs\\audits\\2026-10-27\\history-tabs-access-dev-20261027-verified-evidence\\412afbb5-d1b8-4734-8822-f5327b37706e-attachment.png"
+    },
+    {
+      "test": "[TC-HIST-TABS-UI-009] resourceReaderCannotAccessEquipmentOrForeignResources",
+      "name": "TC-HIST-TABS-UI-009 - final state",
+      "path": "C:\\Users\\gigam\\IdeaProjects\\erp-auto-test\\docs\\audits\\2026-10-27\\history-tabs-access-dev-20261027-verified-evidence\\1b28f6d9-b131-4e8b-b439-ebe7d1034da5-attachment.png"
+    },
+    {
+      "test": "[TC-HIST-TABS-UI-011] directHistoryLinkDoesNotBypassMissingPermissions",
+      "name": "TC-HIST-TABS-UI-011 — initial workspace/session",
+      "path": "C:\\Users\\gigam\\IdeaProjects\\erp-auto-test\\docs\\audits\\2026-10-27\\history-tabs-access-dev-20261027-verified-evidence\\37244593-72d3-48c7-ac28-18a9eda6cf29-attachment.png"
+    },
+    {
+      "test": "[TC-HIST-TABS-UI-011] directHistoryLinkDoesNotBypassMissingPermissions",
+      "name": "TC-HIST-TABS-UI-011 — direct URL without read grants",
+      "path": "C:\\Users\\gigam\\IdeaProjects\\erp-auto-test\\docs\\audits\\2026-10-27\\history-tabs-access-dev-20261027-verified-evidence\\e00096e4-57be-4055-890e-bbc53f38afe2-attachment.png"
+    },
+    {
+      "test": "[TC-HIST-TABS-UI-011] directHistoryLinkDoesNotBypassMissingPermissions",
+      "name": "TC-HIST-TABS-UI-011 - final state",
+      "path": "C:\\Users\\gigam\\IdeaProjects\\erp-auto-test\\docs\\audits\\2026-10-27\\history-tabs-access-dev-20261027-verified-evidence\\4fc84bea-6b53-4540-b830-65de68481099-attachment.png"
+    },
+    {
+      "test": "[TC-HIST-TABS-UI-005] resourceSearchSurvivesTabRoundTrip",
+      "name": "TC-HIST-TABS-UI-005 — сторінка перед перевіркою табів",
+      "path": "C:\\Users\\gigam\\IdeaProjects\\erp-auto-test\\docs\\audits\\2026-10-27\\history-tabs-access-dev-20261027-verified-evidence\\14d339c2-1dcc-485f-a924-ef0927d86691-attachment.png"
+    },
+    {
+      "test": "[TC-HIST-TABS-UI-005] resourceSearchSurvivesTabRoundTrip",
+      "name": "TC-HIST-TABS-UI-005 — пошук після повернення",
+      "path": "C:\\Users\\gigam\\IdeaProjects\\erp-auto-test\\docs\\audits\\2026-10-27\\history-tabs-access-dev-20261027-verified-evidence\\41e11a6b-fe96-4733-aa7a-5f388d5840c2-attachment.png"
+    },
+    {
+      "test": "[TC-HIST-TABS-UI-005] resourceSearchSurvivesTabRoundTrip",
+      "name": "TC-HIST-TABS-UI-005 - final state",
+      "path": "C:\\Users\\gigam\\IdeaProjects\\erp-auto-test\\docs\\audits\\2026-10-27\\history-tabs-access-dev-20261027-verified-evidence\\164d29ac-ec71-4af4-b595-0cc0a8b57239-attachment.png"
+    },
+    {
+      "test": "[TC-HIST-TABS-UI-016] workspaceSelectionSurvivesTabChangesAndReload",
+      "name": "TC-HIST-TABS-UI-016 — initial workspace/session",
+      "path": "C:\\Users\\gigam\\IdeaProjects\\erp-auto-test\\docs\\audits\\2026-10-27\\history-tabs-access-dev-20261027-verified-evidence\\c1d8d443-0501-4c29-84be-5ec67c517d1a-attachment.png"
+    },
+    {
+      "test": "[TC-HIST-TABS-UI-016] workspaceSelectionSurvivesTabChangesAndReload",
+      "name": "TC-HIST-TABS-UI-016 — workspace B survives reload",
+      "path": "C:\\Users\\gigam\\IdeaProjects\\erp-auto-test\\docs\\audits\\2026-10-27\\history-tabs-access-dev-20261027-verified-evidence\\ae2f9462-08d8-4724-adc7-7a04649b137a-attachment.png"
+    },
+    {
+      "test": "[TC-HIST-TABS-UI-016] workspaceSelectionSurvivesTabChangesAndReload",
+      "name": "TC-HIST-TABS-UI-016 - final state",
+      "path": "C:\\Users\\gigam\\IdeaProjects\\erp-auto-test\\docs\\audits\\2026-10-27\\history-tabs-access-dev-20261027-verified-evidence\\b06d1098-6ca7-4972-b11f-d58309bf31f8-attachment.png"
+    },
+    {
+      "test": "[TC-HIST-TABS-UI-015] mixedLocationPermissionsDoNotKeepEquipmentFromPreviousWorkspace",
+      "name": "TC-HIST-TABS-UI-015 — initial workspace/session",
+      "path": "C:\\Users\\gigam\\IdeaProjects\\erp-auto-test\\docs\\audits\\2026-10-27\\history-tabs-access-dev-20261027-verified-evidence\\3b3ce8b4-c5af-42f8-8af9-fd1325642ca6-attachment.png"
+    },
+    {
+      "test": "[TC-HIST-TABS-UI-015] mixedLocationPermissionsDoNotKeepEquipmentFromPreviousWorkspace",
+      "name": "TC-HIST-TABS-UI-015 — equipment on A only, resources A+B",
+      "path": "C:\\Users\\gigam\\IdeaProjects\\erp-auto-test\\docs\\audits\\2026-10-27\\history-tabs-access-dev-20261027-verified-evidence\\15afe2ec-4ae4-42b8-b636-7365d236192f-attachment.png"
+    },
+    {
+      "test": "[TC-HIST-TABS-UI-015] mixedLocationPermissionsDoNotKeepEquipmentFromPreviousWorkspace",
+      "name": "TC-HIST-TABS-UI-015 - final state",
+      "path": "C:\\Users\\gigam\\IdeaProjects\\erp-auto-test\\docs\\audits\\2026-10-27\\history-tabs-access-dev-20261027-verified-evidence\\74fee453-5f3e-419f-8715-8f89c95582ae-attachment.png"
+    },
+    {
+      "test": "[TC-HIST-TABS-UI-010] equipmentReaderNeedsHistoryRoutePermission",
+      "name": "TC-HIST-TABS-UI-010 — initial workspace/session",
+      "path": "C:\\Users\\gigam\\IdeaProjects\\erp-auto-test\\docs\\audits\\2026-10-27\\history-tabs-access-dev-20261027-verified-evidence\\87f9871f-7bac-44f0-b640-e834cf3ee9f3-attachment.png"
+    },
+    {
+      "test": "[TC-HIST-TABS-UI-010] equipmentReaderNeedsHistoryRoutePermission",
+      "name": "TC-HIST-TABS-UI-010 — history route granted, scoped equipment visible",
+      "path": "C:\\Users\\gigam\\IdeaProjects\\erp-auto-test\\docs\\audits\\2026-10-27\\history-tabs-access-dev-20261027-verified-evidence\\e9fc6b56-79b9-4969-84bb-a98353a77ad7-attachment.png"
+    },
+    {
+      "test": "[TC-HIST-TABS-UI-010] equipmentReaderNeedsHistoryRoutePermission",
+      "name": "TC-HIST-TABS-UI-010 - final state",
+      "path": "C:\\Users\\gigam\\IdeaProjects\\erp-auto-test\\docs\\audits\\2026-10-27\\history-tabs-access-dev-20261027-verified-evidence\\725f41bd-bb77-4114-b744-163fcae80c5a-attachment.png"
+    },
+    {
+      "test": "[TC-HIST-TABS-UI-019] subtreeGrantsIncludeChildrenButExcludeForeignLocation",
+      "name": "TC-HIST-TABS-UI-019 — initial workspace/session",
+      "path": "C:\\Users\\gigam\\IdeaProjects\\erp-auto-test\\docs\\audits\\2026-10-27\\history-tabs-access-dev-20261027-verified-evidence\\97aea224-7f7e-44c8-abb9-cdaac143bc30-attachment.png"
+    },
+    {
+      "test": "[TC-HIST-TABS-UI-019] subtreeGrantsIncludeChildrenButExcludeForeignLocation",
+      "name": "TC-HIST-TABS-UI-019 — SUBTREE includes A+B, excludes C",
+      "path": "C:\\Users\\gigam\\IdeaProjects\\erp-auto-test\\docs\\audits\\2026-10-27\\history-tabs-access-dev-20261027-verified-evidence\\4d6f325b-3709-4cbf-bffb-499f7c347dd0-attachment.png"
+    },
+    {
+      "test": "[TC-HIST-TABS-UI-019] subtreeGrantsIncludeChildrenButExcludeForeignLocation",
+      "name": "TC-HIST-TABS-UI-019 - final state",
+      "path": "C:\\Users\\gigam\\IdeaProjects\\erp-auto-test\\docs\\audits\\2026-10-27\\history-tabs-access-dev-20261027-verified-evidence\\991fff37-1d15-4747-84ec-6939585d894d-attachment.png"
+    },
+    {
+      "test": "[TC-HIST-TABS-UI-003] equipmentTabContainsOnlyEquipmentHistory",
+      "name": "TC-HIST-TABS-UI-003 — сторінка перед перевіркою табів",
+      "path": "C:\\Users\\gigam\\IdeaProjects\\erp-auto-test\\docs\\audits\\2026-10-27\\history-tabs-access-dev-20261027-verified-evidence\\2f86d2c2-ce96-4626-8e42-8f9931cf2849-attachment.png"
+    },
+    {
+      "test": "[TC-HIST-TABS-UI-003] equipmentTabContainsOnlyEquipmentHistory",
+      "name": "TC-HIST-TABS-UI-003 — обладнання",
+      "path": "C:\\Users\\gigam\\IdeaProjects\\erp-auto-test\\docs\\audits\\2026-10-27\\history-tabs-access-dev-20261027-verified-evidence\\cf864d35-96e7-4778-aa2b-dd2606782d45-attachment.png"
+    },
+    {
+      "test": "[TC-HIST-TABS-UI-003] equipmentTabContainsOnlyEquipmentHistory",
+      "name": "TC-HIST-TABS-UI-003 - final state",
+      "path": "C:\\Users\\gigam\\IdeaProjects\\erp-auto-test\\docs\\audits\\2026-10-27\\history-tabs-access-dev-20261027-verified-evidence\\0dd2caa5-de8d-4817-af66-1cffb781cee5-attachment.png"
+    },
+    {
+      "test": "[TC-HIST-TABS-UI-007] emptyLocationHasIndependentEmptyPanels",
+      "name": "TC-HIST-TABS-UI-007 — сторінка перед перевіркою табів",
+      "path": "C:\\Users\\gigam\\IdeaProjects\\erp-auto-test\\docs\\audits\\2026-10-27\\history-tabs-access-dev-20261027-verified-evidence\\a82d8d09-f5d4-48ae-ba28-767b6930ec6f-attachment.png"
+    },
+    {
+      "test": "[TC-HIST-TABS-UI-007] emptyLocationHasIndependentEmptyPanels",
+      "name": "TC-HIST-TABS-UI-007 — порожні таби",
+      "path": "C:\\Users\\gigam\\IdeaProjects\\erp-auto-test\\docs\\audits\\2026-10-27\\history-tabs-access-dev-20261027-verified-evidence\\c646375e-34fa-48ca-a3a1-876e6b4624e8-attachment.png"
+    },
+    {
+      "test": "[TC-HIST-TABS-UI-007] emptyLocationHasIndependentEmptyPanels",
+      "name": "TC-HIST-TABS-UI-007 - final state",
+      "path": "C:\\Users\\gigam\\IdeaProjects\\erp-auto-test\\docs\\audits\\2026-10-27\\history-tabs-access-dev-20261027-verified-evidence\\9e6de732-aa05-4cd2-a0ea-1d7ca1a700b4-attachment.png"
+    },
+    {
+      "test": "[TC-HIST-TABS-UI-012] adminResourceHistoryFollowsLiveWorkspaceChanges",
+      "name": "TC-HIST-TABS-UI-012 — initial workspace/session",
+      "path": "C:\\Users\\gigam\\IdeaProjects\\erp-auto-test\\docs\\audits\\2026-10-27\\history-tabs-access-dev-20261027-verified-evidence\\1bad61d1-4fbf-44e9-97ab-be1c86b3957e-attachment.png"
+    },
+    {
+      "test": "[TC-HIST-TABS-UI-012] adminResourceHistoryFollowsLiveWorkspaceChanges",
+      "name": "TC-HIST-TABS-UI-012 — admin resources A→B→all→A",
+      "path": "C:\\Users\\gigam\\IdeaProjects\\erp-auto-test\\docs\\audits\\2026-10-27\\history-tabs-access-dev-20261027-verified-evidence\\3b40b5bb-25bc-4fa9-a843-926a720780a3-attachment.png"
+    },
+    {
+      "test": "[TC-HIST-TABS-UI-012] adminResourceHistoryFollowsLiveWorkspaceChanges",
+      "name": "TC-HIST-TABS-UI-012 - final state",
+      "path": "C:\\Users\\gigam\\IdeaProjects\\erp-auto-test\\docs\\audits\\2026-10-27\\history-tabs-access-dev-20261027-verified-evidence\\4f246389-247c-421b-9da9-bb3e99a2c3e6-attachment.png"
+    },
+    {
+      "test": "[TC-HIST-TABS-UI-006] periodSurvivesTabRoundTrip",
+      "name": "TC-HIST-TABS-UI-006 — сторінка перед перевіркою табів",
+      "path": "C:\\Users\\gigam\\IdeaProjects\\erp-auto-test\\docs\\audits\\2026-10-27\\history-tabs-access-dev-20261027-verified-evidence\\4cd06394-da0e-4555-ba58-9dd48b14b9c0-attachment.png"
+    },
+    {
+      "test": "[TC-HIST-TABS-UI-006] periodSurvivesTabRoundTrip",
+      "name": "TC-HIST-TABS-UI-006 — період після перемикання",
+      "path": "C:\\Users\\gigam\\IdeaProjects\\erp-auto-test\\docs\\audits\\2026-10-27\\history-tabs-access-dev-20261027-verified-evidence\\593f7611-94c4-45c5-a6d0-62ddc9e38605-attachment.png"
+    },
+    {
+      "test": "[TC-HIST-TABS-UI-006] periodSurvivesTabRoundTrip",
+      "name": "TC-HIST-TABS-UI-006 - final state",
+      "path": "C:\\Users\\gigam\\IdeaProjects\\erp-auto-test\\docs\\audits\\2026-10-27\\history-tabs-access-dev-20261027-verified-evidence\\338b0273-6de6-4df9-8fcf-f919f933bd06-attachment.png"
+    },
+    {
+      "test": "[TC-HIST-TABS-UI-002] resourcesTabContainsOnlyResourceHistory",
+      "name": "TC-HIST-TABS-UI-002 — сторінка перед перевіркою табів",
+      "path": "C:\\Users\\gigam\\IdeaProjects\\erp-auto-test\\docs\\audits\\2026-10-27\\history-tabs-access-dev-20261027-verified-evidence\\e4ff57f5-6536-44e1-8915-24207c22fc99-attachment.png"
+    },
+    {
+      "test": "[TC-HIST-TABS-UI-002] resourcesTabContainsOnlyResourceHistory",
+      "name": "TC-HIST-TABS-UI-002 — ресурси",
+      "path": "C:\\Users\\gigam\\IdeaProjects\\erp-auto-test\\docs\\audits\\2026-10-27\\history-tabs-access-dev-20261027-verified-evidence\\6e1fa3bf-b88c-4447-bc0b-8b37445f33aa-attachment.png"
+    },
+    {
+      "test": "[TC-HIST-TABS-UI-002] resourcesTabContainsOnlyResourceHistory",
+      "name": "TC-HIST-TABS-UI-002 - final state",
+      "path": "C:\\Users\\gigam\\IdeaProjects\\erp-auto-test\\docs\\audits\\2026-10-27\\history-tabs-access-dev-20261027-verified-evidence\\e0437307-b8ca-4309-9c0e-5feed4d3047e-attachment.png"
+    },
+    {
+      "test": "[TC-HIST-TABS-UI-014] multiLocationOwnerCannotLeakForeignHistoryThroughAllLocations",
+      "name": "TC-HIST-TABS-UI-014 — initial workspace/session",
+      "path": "C:\\Users\\gigam\\IdeaProjects\\erp-auto-test\\docs\\audits\\2026-10-27\\history-tabs-access-dev-20261027-verified-evidence\\74efb9e5-6015-4e84-92f2-a53f297e4e97-attachment.png"
+    },
+    {
+      "test": "[TC-HIST-TABS-UI-014] multiLocationOwnerCannotLeakForeignHistoryThroughAllLocations",
+      "name": "TC-HIST-TABS-UI-014 — owner allowed A+B, forbidden C",
+      "path": "C:\\Users\\gigam\\IdeaProjects\\erp-auto-test\\docs\\audits\\2026-10-27\\history-tabs-access-dev-20261027-verified-evidence\\0c25281a-ab4a-4beb-81cd-7f9aa10b62ae-attachment.png"
+    },
+    {
+      "test": "[TC-HIST-TABS-UI-014] multiLocationOwnerCannotLeakForeignHistoryThroughAllLocations",
+      "name": "TC-HIST-TABS-UI-014 - final state",
+      "path": "C:\\Users\\gigam\\IdeaProjects\\erp-auto-test\\docs\\audits\\2026-10-27\\history-tabs-access-dev-20261027-verified-evidence\\36035d81-3533-48fc-a5aa-0efaa8a36146-attachment.png"
+    },
+    {
+      "test": "[TC-HIST-TABS-UI-013] adminEquipmentHistoryFollowsLiveWorkspaceChanges",
+      "name": "TC-HIST-TABS-UI-013 — initial workspace/session",
+      "path": "C:\\Users\\gigam\\IdeaProjects\\erp-auto-test\\docs\\audits\\2026-10-27\\history-tabs-access-dev-20261027-verified-evidence\\30d340c3-6e37-4f85-b0d6-0ff740810e6e-attachment.png"
+    },
+    {
+      "test": "[TC-HIST-TABS-UI-013] adminEquipmentHistoryFollowsLiveWorkspaceChanges",
+      "name": "TC-HIST-TABS-UI-013 — admin equipment A→B→all→A",
+      "path": "C:\\Users\\gigam\\IdeaProjects\\erp-auto-test\\docs\\audits\\2026-10-27\\history-tabs-access-dev-20261027-verified-evidence\\e2aed74d-9084-46c5-95d6-33fa7e97948a-attachment.png"
+    },
+    {
+      "test": "[TC-HIST-TABS-UI-013] adminEquipmentHistoryFollowsLiveWorkspaceChanges",
+      "name": "TC-HIST-TABS-UI-013 - final state",
+      "path": "C:\\Users\\gigam\\IdeaProjects\\erp-auto-test\\docs\\audits\\2026-10-27\\history-tabs-access-dev-20261027-verified-evidence\\ab0e6879-2335-4c9b-a933-72c279d90e9a-attachment.png"
+    },
+    {
+      "test": "[TC-HIST-TABS-UI-008] keyboardNavigationSelectsAssociatedPanel",
+      "name": "TC-HIST-TABS-UI-008 — сторінка перед перевіркою табів",
+      "path": "C:\\Users\\gigam\\IdeaProjects\\erp-auto-test\\docs\\audits\\2026-10-27\\history-tabs-access-dev-20261027-verified-evidence\\ecfa6f14-9c2e-456d-838c-1e66087c337b-attachment.png"
+    },
+    {
+      "test": "[TC-HIST-TABS-UI-008] keyboardNavigationSelectsAssociatedPanel",
+      "name": "TC-HIST-TABS-UI-008 — клавіатура",
+      "path": "C:\\Users\\gigam\\IdeaProjects\\erp-auto-test\\docs\\audits\\2026-10-27\\history-tabs-access-dev-20261027-verified-evidence\\08c646bb-67e3-4b11-84a3-0e177a809418-attachment.png"
+    },
+    {
+      "test": "[TC-HIST-TABS-UI-008] keyboardNavigationSelectsAssociatedPanel",
+      "name": "TC-HIST-TABS-UI-008 - final state",
+      "path": "C:\\Users\\gigam\\IdeaProjects\\erp-auto-test\\docs\\audits\\2026-10-27\\history-tabs-access-dev-20261027-verified-evidence\\608a4bc2-f942-4cc7-b1e5-265357698fda-attachment.png"
+    },
+    {
+      "test": "[TC-HIST-TABS-UI-017] revokedEquipmentGrantDoesNotSurviveSessionRefresh",
+      "name": "TC-HIST-TABS-UI-017 — initial workspace/session",
+      "path": "C:\\Users\\gigam\\IdeaProjects\\erp-auto-test\\docs\\audits\\2026-10-27\\history-tabs-access-dev-20261027-verified-evidence\\ba4a251b-e9d6-49cc-a2c8-0885dc4af01d-attachment.png"
+    },
+    {
+      "test": "[TC-HIST-TABS-UI-017] revokedEquipmentGrantDoesNotSurviveSessionRefresh",
+      "name": "TC-HIST-TABS-UI-017 — revoked equipment, resources retained",
+      "path": "C:\\Users\\gigam\\IdeaProjects\\erp-auto-test\\docs\\audits\\2026-10-27\\history-tabs-access-dev-20261027-verified-evidence\\a27c5aac-9f72-4c00-a431-0e1391f81d32-attachment.png"
+    },
+    {
+      "test": "[TC-HIST-TABS-UI-017] revokedEquipmentGrantDoesNotSurviveSessionRefresh",
+      "name": "TC-HIST-TABS-UI-017 - final state",
+      "path": "C:\\Users\\gigam\\IdeaProjects\\erp-auto-test\\docs\\audits\\2026-10-27\\history-tabs-access-dev-20261027-verified-evidence\\d01b80bc-f132-40e9-83bc-3e6cd188d3c5-attachment.png"
+    },
+    {
+      "test": "[TC-HIST-TABS-UI-018] globalReadGrantsWorkWithoutAdministratorRole",
+      "name": "TC-HIST-TABS-UI-018 — initial workspace/session",
+      "path": "C:\\Users\\gigam\\IdeaProjects\\erp-auto-test\\docs\\audits\\2026-10-27\\history-tabs-access-dev-20261027-verified-evidence\\3147462a-ab64-493d-acf8-2b8d7a49df07-attachment.png"
+    },
+    {
+      "test": "[TC-HIST-TABS-UI-018] globalReadGrantsWorkWithoutAdministratorRole",
+      "name": "TC-HIST-TABS-UI-018 — ALL grants without admin",
+      "path": "C:\\Users\\gigam\\IdeaProjects\\erp-auto-test\\docs\\audits\\2026-10-27\\history-tabs-access-dev-20261027-verified-evidence\\4f8d1068-ac8c-4dde-8a56-40be4adaf68a-attachment.png"
+    },
+    {
+      "test": "[TC-HIST-TABS-UI-018] globalReadGrantsWorkWithoutAdministratorRole",
+      "name": "TC-HIST-TABS-UI-018 - final state",
+      "path": "C:\\Users\\gigam\\IdeaProjects\\erp-auto-test\\docs\\audits\\2026-10-27\\history-tabs-access-dev-20261027-verified-evidence\\dfc9c0c8-d996-46b9-8dbd-c931b92f0ca5-attachment.png"
+    },
+    {
+      "test": "[TC-HIST-TABS-UI-001] resourcesSelectedByDefault",
+      "name": "TC-HIST-TABS-UI-001 — сторінка перед перевіркою табів",
+      "path": "C:\\Users\\gigam\\IdeaProjects\\erp-auto-test\\docs\\audits\\2026-10-27\\history-tabs-access-dev-20261027-verified-evidence\\f2286203-04ca-4fb8-a153-b6d26534dede-attachment.png"
+    },
+    {
+      "test": "[TC-HIST-TABS-UI-001] resourcesSelectedByDefault",
+      "name": "TC-HIST-TABS-UI-001 - final state",
+      "path": "C:\\Users\\gigam\\IdeaProjects\\erp-auto-test\\docs\\audits\\2026-10-27\\history-tabs-access-dev-20261027-verified-evidence\\b2cc381f-67bb-47c7-9ca8-388af091f62b-attachment.png"
+    },
+    {
+      "test": "[TC-HIST-TABS-UI-004] repeatedSwitchPreservesBothTables",
+      "name": "TC-HIST-TABS-UI-004 — сторінка перед перевіркою табів",
+      "path": "C:\\Users\\gigam\\IdeaProjects\\erp-auto-test\\docs\\audits\\2026-10-27\\history-tabs-access-dev-20261027-verified-evidence\\0d96c617-b2fe-4c11-acaa-a88b42012aa7-attachment.png"
+    },
+    {
+      "test": "[TC-HIST-TABS-UI-004] repeatedSwitchPreservesBothTables",
+      "name": "TC-HIST-TABS-UI-004 — три цикли перемикання",
+      "path": "C:\\Users\\gigam\\IdeaProjects\\erp-auto-test\\docs\\audits\\2026-10-27\\history-tabs-access-dev-20261027-verified-evidence\\cd44dded-3dc8-4889-88e9-c53217f84739-attachment.png"
+    },
+    {
+      "test": "[TC-HIST-TABS-UI-004] repeatedSwitchPreservesBothTables",
+      "name": "TC-HIST-TABS-UI-004 - final state",
+      "path": "C:\\Users\\gigam\\IdeaProjects\\erp-auto-test\\docs\\audits\\2026-10-27\\history-tabs-access-dev-20261027-verified-evidence\\851bb8d8-78c1-4e20-9007-3f385af76d58-attachment.png"
+    }
+  ],
+  "tcmImport": {
+    "projectId": 1,
+    "remoteRunId": "history-tabs-access-dev-20261027-verified",
+    "environment": "dev",
+    "runName": "Історія операцій — таби — dev",
+    "suite": "operation-history-tabs",
+    "results": [
+      {
+        "testCaseId": "TC-HIST-TABS-UI-001",
+        "status": "PASS",
+        "durationMs": 1783,
+        "executedAt": "2026-10-27T12:41:49",
+        "errorMessage": null
+      },
+      {
+        "testCaseId": "TC-HIST-TABS-UI-002",
+        "status": "PASS",
+        "durationMs": 6362,
+        "executedAt": "2026-10-27T12:41:52",
+        "errorMessage": null
+      },
+      {
+        "testCaseId": "TC-HIST-TABS-UI-003",
+        "status": "PASS",
+        "durationMs": 9160,
+        "executedAt": "2026-10-27T12:40:38",
+        "errorMessage": null
+      },
+      {
+        "testCaseId": "TC-HIST-TABS-UI-004",
+        "status": "PASS",
+        "durationMs": 7950,
+        "executedAt": "2026-10-27T12:41:15",
+        "errorMessage": null
+      },
+      {
+        "testCaseId": "TC-HIST-TABS-UI-005",
+        "status": "PASS",
+        "durationMs": 8143,
+        "executedAt": "2026-10-27T12:41:32",
+        "errorMessage": null
+      },
+      {
+        "testCaseId": "TC-HIST-TABS-UI-006",
+        "status": "PASS",
+        "durationMs": 8242,
+        "executedAt": "2026-10-27T12:40:58",
+        "errorMessage": null
+      },
+      {
+        "testCaseId": "TC-HIST-TABS-UI-007",
+        "status": "PASS",
+        "durationMs": 8137,
+        "executedAt": "2026-10-27T12:40:27",
+        "errorMessage": null
+      },
+      {
+        "testCaseId": "TC-HIST-TABS-UI-008",
+        "status": "PASS",
+        "durationMs": 1670,
+        "executedAt": "2026-10-27T12:40:56",
+        "errorMessage": null
+      },
+      {
+        "testCaseId": "TC-HIST-TABS-UI-009",
+        "status": "PASS",
+        "durationMs": 19264,
+        "executedAt": "2026-10-27T12:44:35",
+        "errorMessage": null
+      },
+      {
+        "testCaseId": "TC-HIST-TABS-UI-010",
+        "status": "PASS",
+        "durationMs": 14711,
+        "executedAt": "2026-10-27T12:42:50",
+        "errorMessage": null
+      },
+      {
+        "testCaseId": "TC-HIST-TABS-UI-011",
+        "status": "PASS",
+        "durationMs": 12141,
+        "executedAt": "2026-10-27T12:42:38",
+        "errorMessage": null
+      },
+      {
+        "testCaseId": "TC-HIST-TABS-UI-012",
+        "status": "PASS",
+        "durationMs": 11082,
+        "executedAt": "2026-10-27T12:42:26",
+        "errorMessage": null
+      },
+      {
+        "testCaseId": "TC-HIST-TABS-UI-013",
+        "status": "PASS",
+        "durationMs": 10112,
+        "executedAt": "2026-10-27T12:42:16",
+        "errorMessage": null
+      },
+      {
+        "testCaseId": "TC-HIST-TABS-UI-014",
+        "status": "PASS",
+        "durationMs": 25275,
+        "executedAt": "2026-10-27T12:43:47",
+        "errorMessage": null
+      },
+      {
+        "testCaseId": "TC-HIST-TABS-UI-015",
+        "status": "PASS",
+        "durationMs": 24720,
+        "executedAt": "2026-10-27T12:43:22",
+        "errorMessage": null
+      },
+      {
+        "testCaseId": "TC-HIST-TABS-UI-016",
+        "status": "PASS",
+        "durationMs": 7758,
+        "executedAt": "2026-10-27T12:45:29",
+        "errorMessage": null
+      },
+      {
+        "testCaseId": "TC-HIST-TABS-UI-017",
+        "status": "PASS",
+        "durationMs": 19069,
+        "executedAt": "2026-10-27T12:44:54",
+        "errorMessage": null
+      },
+      {
+        "testCaseId": "TC-HIST-TABS-UI-018",
+        "status": "PASS",
+        "durationMs": 16588,
+        "executedAt": "2026-10-27T12:43:05",
+        "errorMessage": null
+      },
+      {
+        "testCaseId": "TC-HIST-TABS-UI-019",
+        "status": "PASS",
+        "durationMs": 15169,
+        "executedAt": "2026-10-27T12:45:14",
+        "errorMessage": null
+      },
+      {
+        "testCaseId": "TC-HIST-TABS-UI-020",
+        "status": "FAIL",
+        "durationMs": 21700,
+        "executedAt": "2026-10-27T12:44:13",
+        "errorMessage": "LOCATION grant on parent P leaks ungranted child resources A/B in API and UI. Effective permissions on A/B are false; direct child resource request returns 403.\nMultiple Failures (4 failures)\n-- failure 1 --\n[LOCATION parent must not expose child resource 0] \nExpecting actual:\n  \"{\"operationHistoryList\":[{\"date\":\"2026-10-27\",\"amount\":3.00000,\"resource\":{\"active\":true,\"assetCategory\":\"REGULAR\",\"category\":{\"id\":1,\"name\":\"Ресурс\"},\"id\":6016,\"imagePath\":null,\"name\":\"hist-tabs-access-a-resource-_1793097730184_T1\",\"notes\":null,\"properties\":[],\"resourceFaitaAlias\":null,\"unit\":{\"id\":1,\"name\":\"штуки\",\"shortName\":\"шт\",\"active\":true},\"updatedAt\":\"2026-10-27T10:42:10.296228Z\"},\"resourceOperationType\":\"ADDED\",\"fromUnit\":{\"id\":2360,\"name\":\" ПП \\\"Українська підшипникова компанія\\\"\"},\"toUnit\":{\"id\":5271,\"name\":\"hist-tabs-access-a--loc_1793097729858_T1\"},\"comment\":\"erp-auto-test external receive\"},{\"date\":\"2026-10-27\",\"amount\":3.00000,\"resource\":{\"active\":true,\"assetCategory\":\"REGULAR\",\"category\":{\"id\":1,\"name\":\"Ресурс\"},\"id\":6017,\"imagePath\":null,\"name\":\"hist-tabs-access-b-resource-_1793097732537_T1\",\"notes\":null,\"properties\":[],\"resourceFaitaAlias\":null,\"unit\":{\"id\":1,\"name\":\"штуки\",\"shortName\":\"шт\",\"active\":true},\"updatedAt\":\"2026-10-27T10:42:12.659191Z\"},\"resourceOperationType\":\"ADDED\",\"fromUnit\":{\"id\":2360,\"name\":\" ПП \\\"Українська підшипникова компанія\\\"\"},\"toUnit\":{\"id\":5272,\"name\":\"hist-tabs-access-b--loc_1793097732198_T1\"},\"comment\":\"erp-auto-test external receive\"}],\"totalByOperations\":{\"added\":6.00000,\"removed\":null,\"produced\":null,\"used\":null,\"lowValueWriteOff\":null},\"totalAddedResources\":[{\"resource\":{\"active\":null,\"assetCategory\":null,\"category\":null,\"id\":6016,\"imagePath\":null,\"name\":\"hist-tabs-access-a-resource-_1793097730184_T1\",\"notes\":null,\"properties\":null,\"resourceFaitaAlias\":null,\"unit\":null,\"updatedAt\":null},\"amount\":3.00000,"
+      }
+    ]
+  }
+}

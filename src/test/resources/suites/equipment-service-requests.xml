@@ -1,0 +1,16 @@
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<!-- Maintained API/UI feature suite: mvn test -Denv=dev -Dsuite=equipment-service-requests -->
+<suite name="Equipment service requests" parallel="none" verbose="1">
+    <listeners>
+        <listener class-name="com.erp.listeners.TcmScopeListener"/>
+        <listener class-name="com.erp.listeners.TcmReportListener"/>
+        <listener class-name="com.erp.listeners.RunProgressListener"/>
+        <listener class-name="com.erp.listeners.TestCaseIdListener"/>
+    </listeners>
+    <test name="Service marking API and UI">
+        <classes>
+            <class name="com.erp.tests.functional.equipment.EquipmentServiceRequestApiTest"/>
+            <class name="com.erp.tests.ui.EquipmentServiceRequestUiTest"/>
+        </classes>
+    </test>
+</suite>

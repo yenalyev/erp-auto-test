@@ -1,0 +1,70 @@
+{
+  "responses": [
+    {
+      "name": "Resource history ADMIN [6585] HTTP 200",
+      "operations": 2,
+      "amounts": [
+        3,
+        3
+      ],
+      "source": "1bc46e3e-7bdf-41ab-8308-19d8fe2499d0-attachment.json"
+    },
+    {
+      "name": "Resource history DYNAMIC_GLOBAL_ACTOR [6585] HTTP 200",
+      "operations": 0,
+      "amounts": [],
+      "source": "30d29ba0-4b94-4702-8f74-196c6fd43b42-attachment.json"
+    },
+    {
+      "name": "Resource history DYNAMIC_GLOBAL_ACTOR [6586] HTTP 403",
+      "operations": null,
+      "amounts": null,
+      "source": "456a179f-fc88-4ac1-b6ed-c6590ec80af7-attachment.json"
+    },
+    {
+      "name": "Resource history DYNAMIC_GLOBAL_ACTOR [6587] HTTP 403",
+      "operations": null,
+      "amounts": null,
+      "source": "d26e7e84-aab9-4437-aa13-495bbde06f30-attachment.json"
+    },
+    {
+      "name": "Resource history DYNAMIC_GLOBAL_ACTOR [6585, 6586] HTTP 403",
+      "operations": null,
+      "amounts": null,
+      "source": "2e45741f-8778-4445-a83b-8551817c305e-attachment.json"
+    },
+    {
+      "name": "Resource history DYNAMIC_GLOBAL_ACTOR [6585] HTTP 200",
+      "operations": 1,
+      "amounts": [
+        7
+      ],
+      "source": "3da99601-bbbf-4b82-84c0-256b99904c31-attachment.json"
+    }
+  ],
+  "screenshots": [
+    {
+      "name": "TC-HIST-TABS-UI-020 — initial workspace/session",
+      "source": "d4c67a92-4e87-4b3f-9652-3332d003ee8c-attachment.png",
+      "type": "image/png"
+    },
+    {
+      "name": "TC-HIST-TABS-UI-020 — LOCATION parent, resources must exclude children",
+      "source": "28251308-8c22-4e2f-bbec-97e67fe4220b-attachment.png",
+      "type": "image/png"
+    },
+    {
+      "name": "TC-HIST-TABS-UI-020 — own P=7, no child totals",
+      "source": "adcb56b9-269d-48d6-9276-5c5070904f35-attachment.png",
+      "type": "image/png"
+    },
+    {
+      "name": "TC-HIST-TABS-UI-020 - final state",
+      "source": "d03135d4-161f-4bdc-98d7-590e9bb8504e-attachment.png",
+      "type": "image/png"
+    }
+  ],
+  "scope": [
+    "Five direct LOCATION grants on P=6585; all five permissions true on P, false on A/B/C=[6586, 6587, 6588]"
+  ]
+}

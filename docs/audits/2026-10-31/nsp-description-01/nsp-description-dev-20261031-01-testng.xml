@@ -1,0 +1,573 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testng-results ignored="0" total="8" passed="0" failed="8" skipped="0">
+  <reporter-output>
+  </reporter-output>
+  <suite started-at="2026-10-31T10:55:45 EET" name="Non-series output transfers" finished-at="2026-10-31T10:58:25 EET" duration-ms="160116">
+    <groups>
+      <group name="nsp-description">
+        <method signature="NonSeriesAdjacentApiTest.concurrentDefectAndSendCannotSpendSameOutputTwice()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesAdjacentApiTest@64ae105d]" name="concurrentDefectAndSendCannotSpendSameOutputTwice" class="com.erp.tests.functional.non_series_production.NonSeriesAdjacentApiTest"/>
+        <method signature="NonSeriesAdjacentApiTest.concurrentDescriptionAndDefectPreserveBothChanges()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesAdjacentApiTest@64ae105d]" name="concurrentDescriptionAndDefectPreserveBothChanges" class="com.erp.tests.functional.non_series_production.NonSeriesAdjacentApiTest"/>
+        <method signature="NonSeriesAdjacentApiTest.concurrentDescriptionAndTransferPreserveBothChanges()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesAdjacentApiTest@64ae105d]" name="concurrentDescriptionAndTransferPreserveBothChanges" class="com.erp.tests.functional.non_series_production.NonSeriesAdjacentApiTest"/>
+        <method signature="NonSeriesAdjacentApiTest.descriptionEditReplayAndClearWithoutConsumption()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesAdjacentApiTest@64ae105d]" name="descriptionEditReplayAndClearWithoutConsumption" class="com.erp.tests.functional.non_series_production.NonSeriesAdjacentApiTest"/>
+        <method signature="NonSeriesAdjacentApiTest.descriptionRemainsEditableAfterDefect()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesAdjacentApiTest@64ae105d]" name="descriptionRemainsEditableAfterDefect" class="com.erp.tests.functional.non_series_production.NonSeriesAdjacentApiTest"/>
+        <method signature="NonSeriesAdjacentApiTest.descriptionRemainsEditableAfterPartialTransfer()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesAdjacentApiTest@64ae105d]" name="descriptionRemainsEditableAfterPartialTransfer" class="com.erp.tests.functional.non_series_production.NonSeriesAdjacentApiTest"/>
+        <method signature="NonSeriesAdjacentApiTest.storageDefectEditAndCancelRestoreOriginalBatch()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesAdjacentApiTest@64ae105d]" name="storageDefectEditAndCancelRestoreOriginalBatch" class="com.erp.tests.functional.non_series_production.NonSeriesAdjacentApiTest"/>
+        <method signature="NonSeriesTransferApiTest.reductionAndDeletionCannotInvalidateMovedOutput()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesTransferApiTest@51d0ec6f]" name="reductionAndDeletionCannotInvalidateMovedOutput" class="com.erp.tests.functional.non_series_production.NonSeriesTransferApiTest"/>
+      </group> <!-- nsp-description -->
+    </groups>
+    <test started-at="2026-10-31T10:55:45 EET" name="Non-series transfer API" finished-at="2026-10-31T10:58:25 EET" duration-ms="159842">
+      <class name="com.erp.tests.functional.non_series_production.NonSeriesTransferApiTest">
+        <test-method is-config="true" signature="baseTestClassSetup()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesTransferApiTest@51d0ec6f]" started-at="2026-10-31T10:55:45 EET" name="baseTestClassSetup" finished-at="2026-10-31T10:55:45 EET" duration-ms="8" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- baseTestClassSetup -->
+        <test-method is-config="true" signature="setupFunctionalContext()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesTransferApiTest@51d0ec6f]" started-at="2026-10-31T10:55:45 EET" name="setupFunctionalContext" finished-at="2026-10-31T10:55:45 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- setupFunctionalContext -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesTransferApiTest@51d0ec6f]" started-at="2026-10-31T10:55:45 EET" name="testSetup" finished-at="2026-10-31T10:55:45 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="reductionAndDeletionCannotInvalidateMovedOutput()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesTransferApiTest@51d0ec6f]" started-at="2026-10-31T10:55:45 EET" name="reductionAndDeletionCannotInvalidateMovedOutput" finished-at="2026-10-31T10:56:10 EET" duration-ms="24587" status="FAIL">
+          <exception class="org.opentest4j.AssertionFailedError">
+            <message>
+              <![CDATA[[CPMA-1066 create: {"errors":[{"field":"productKind","messages":["Оберіть, куди зберегти виріб"]}]}] 
+expected: 200
+ but was: 400]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[org.opentest4j.AssertionFailedError: [CPMA-1066 create: {"errors":[{"field":"productKind","messages":["Оберіть, куди зберегти виріб"]}]}] 
+expected: 200
+ but was: 400
+at com.erp.fixtures.NonSeriesTransferFixture.create(NonSeriesTransferFixture.java:120)
+at com.erp.fixtures.NonSeriesTransferFixture.prepare(NonSeriesTransferFixture.java:70)
+at com.erp.fixtures.NonSeriesTransferFixture.prepare(NonSeriesTransferFixture.java:57)
+at com.erp.tests.functional.non_series_production.NonSeriesTransferApiTest.prepare(NonSeriesTransferApiTest.java:40)
+at com.erp.tests.functional.non_series_production.NonSeriesTransferApiTest.reductionAndDeletionCannotInvalidateMovedOutput(NonSeriesTransferApiTest.java:104)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:686)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
+at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
+at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:992)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)
+at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)
+at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+at org.testng.TestRunner.privateRun(TestRunner.java:739)
+at org.testng.TestRunner.run(TestRunner.java:614)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+at org.testng.TestNG.runSuites(TestNG.java:1112)
+at org.testng.TestNG.run(TestNG.java:1079)
+at org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:308)
+at org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:71)
+at org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:113)
+at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+]]>
+            </full-stacktrace>
+          </exception> <!-- org.opentest4j.AssertionFailedError -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- reductionAndDeletionCannotInvalidateMovedOutput -->
+        <test-method is-config="true" signature="cleanupTransferData()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesTransferApiTest@51d0ec6f]" started-at="2026-10-31T10:56:10 EET" name="cleanupTransferData" finished-at="2026-10-31T10:56:25 EET" duration-ms="14553" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupTransferData -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesTransferApiTest@51d0ec6f]" started-at="2026-10-31T10:56:25 EET" name="testTeardown" finished-at="2026-10-31T10:56:25 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="classTeardown()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesTransferApiTest@51d0ec6f]" started-at="2026-10-31T10:56:25 EET" name="classTeardown" finished-at="2026-10-31T10:56:25 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- classTeardown -->
+      </class> <!-- com.erp.tests.functional.non_series_production.NonSeriesTransferApiTest -->
+      <class name="com.erp.tests.functional.non_series_production.NonSeriesAdjacentApiTest">
+        <test-method is-config="true" signature="baseTestClassSetup()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesAdjacentApiTest@64ae105d]" started-at="2026-10-31T10:56:25 EET" name="baseTestClassSetup" finished-at="2026-10-31T10:56:25 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- baseTestClassSetup -->
+        <test-method is-config="true" signature="setupFunctionalContext()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesAdjacentApiTest@64ae105d]" started-at="2026-10-31T10:56:25 EET" name="setupFunctionalContext" finished-at="2026-10-31T10:56:25 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- setupFunctionalContext -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesAdjacentApiTest@64ae105d]" started-at="2026-10-31T10:56:25 EET" name="testSetup" finished-at="2026-10-31T10:56:25 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="concurrentDefectAndSendCannotSpendSameOutputTwice()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesAdjacentApiTest@64ae105d]" started-at="2026-10-31T10:56:25 EET" name="concurrentDefectAndSendCannotSpendSameOutputTwice" finished-at="2026-10-31T10:56:30 EET" duration-ms="5762" status="FAIL">
+          <exception class="org.opentest4j.AssertionFailedError">
+            <message>
+              <![CDATA[[CPMA-1066 create: {"errors":[{"field":"productKind","messages":["Оберіть, куди зберегти виріб"]}]}] 
+expected: 200
+ but was: 400]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[org.opentest4j.AssertionFailedError: [CPMA-1066 create: {"errors":[{"field":"productKind","messages":["Оберіть, куди зберегти виріб"]}]}] 
+expected: 200
+ but was: 400
+at com.erp.fixtures.NonSeriesTransferFixture.create(NonSeriesTransferFixture.java:120)
+at com.erp.fixtures.NonSeriesTransferFixture.prepare(NonSeriesTransferFixture.java:70)
+at com.erp.fixtures.NonSeriesTransferFixture.prepare(NonSeriesTransferFixture.java:57)
+at com.erp.tests.functional.non_series_production.NonSeriesAdjacentApiTest.prepare(NonSeriesAdjacentApiTest.java:32)
+at com.erp.tests.functional.non_series_production.NonSeriesAdjacentApiTest.concurrentDefectAndSendCannotSpendSameOutputTwice(NonSeriesAdjacentApiTest.java:221)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:686)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
+at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
+at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:992)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)
+at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)
+at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+at org.testng.TestRunner.privateRun(TestRunner.java:739)
+at org.testng.TestRunner.run(TestRunner.java:614)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+at org.testng.TestNG.runSuites(TestNG.java:1112)
+at org.testng.TestNG.run(TestNG.java:1079)
+at org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:308)
+at org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:71)
+at org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:113)
+at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+]]>
+            </full-stacktrace>
+          </exception> <!-- org.opentest4j.AssertionFailedError -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- concurrentDefectAndSendCannotSpendSameOutputTwice -->
+        <test-method is-config="true" signature="cleanupAdjacentData()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesAdjacentApiTest@64ae105d]" started-at="2026-10-31T10:56:30 EET" name="cleanupAdjacentData" finished-at="2026-10-31T10:56:42 EET" duration-ms="11466" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupAdjacentData -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesAdjacentApiTest@64ae105d]" started-at="2026-10-31T10:56:42 EET" name="testTeardown" finished-at="2026-10-31T10:56:42 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesAdjacentApiTest@64ae105d]" started-at="2026-10-31T10:56:42 EET" name="testSetup" finished-at="2026-10-31T10:56:42 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="concurrentDescriptionAndDefectPreserveBothChanges()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesAdjacentApiTest@64ae105d]" started-at="2026-10-31T10:56:42 EET" name="concurrentDescriptionAndDefectPreserveBothChanges" finished-at="2026-10-31T10:56:48 EET" duration-ms="6304" status="FAIL">
+          <exception class="org.opentest4j.AssertionFailedError">
+            <message>
+              <![CDATA[[CPMA-1066 create: {"errors":[{"field":"productKind","messages":["Оберіть, куди зберегти виріб"]}]}] 
+expected: 200
+ but was: 400]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[org.opentest4j.AssertionFailedError: [CPMA-1066 create: {"errors":[{"field":"productKind","messages":["Оберіть, куди зберегти виріб"]}]}] 
+expected: 200
+ but was: 400
+at com.erp.fixtures.NonSeriesTransferFixture.create(NonSeriesTransferFixture.java:120)
+at com.erp.fixtures.NonSeriesTransferFixture.prepare(NonSeriesTransferFixture.java:70)
+at com.erp.fixtures.NonSeriesTransferFixture.prepare(NonSeriesTransferFixture.java:57)
+at com.erp.tests.functional.non_series_production.NonSeriesAdjacentApiTest.prepare(NonSeriesAdjacentApiTest.java:32)
+at com.erp.tests.functional.non_series_production.NonSeriesAdjacentApiTest.concurrentDescriptionAndDefectPreserveBothChanges(NonSeriesAdjacentApiTest.java:332)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:686)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
+at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
+at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:992)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)
+at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)
+at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+at org.testng.TestRunner.privateRun(TestRunner.java:739)
+at org.testng.TestRunner.run(TestRunner.java:614)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+at org.testng.TestNG.runSuites(TestNG.java:1112)
+at org.testng.TestNG.run(TestNG.java:1079)
+at org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:308)
+at org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:71)
+at org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:113)
+at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+]]>
+            </full-stacktrace>
+          </exception> <!-- org.opentest4j.AssertionFailedError -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- concurrentDescriptionAndDefectPreserveBothChanges -->
+        <test-method is-config="true" signature="cleanupAdjacentData()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesAdjacentApiTest@64ae105d]" started-at="2026-10-31T10:56:48 EET" name="cleanupAdjacentData" finished-at="2026-10-31T10:57:02 EET" duration-ms="14266" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupAdjacentData -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesAdjacentApiTest@64ae105d]" started-at="2026-10-31T10:57:02 EET" name="testTeardown" finished-at="2026-10-31T10:57:02 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesAdjacentApiTest@64ae105d]" started-at="2026-10-31T10:57:02 EET" name="testSetup" finished-at="2026-10-31T10:57:02 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="concurrentDescriptionAndTransferPreserveBothChanges()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesAdjacentApiTest@64ae105d]" started-at="2026-10-31T10:57:02 EET" name="concurrentDescriptionAndTransferPreserveBothChanges" finished-at="2026-10-31T10:57:07 EET" duration-ms="4220" status="FAIL">
+          <exception class="org.opentest4j.AssertionFailedError">
+            <message>
+              <![CDATA[[CPMA-1066 create: {"errors":[{"field":"productKind","messages":["Оберіть, куди зберегти виріб"]}]}] 
+expected: 200
+ but was: 400]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[org.opentest4j.AssertionFailedError: [CPMA-1066 create: {"errors":[{"field":"productKind","messages":["Оберіть, куди зберегти виріб"]}]}] 
+expected: 200
+ but was: 400
+at com.erp.fixtures.NonSeriesTransferFixture.create(NonSeriesTransferFixture.java:120)
+at com.erp.fixtures.NonSeriesTransferFixture.prepare(NonSeriesTransferFixture.java:70)
+at com.erp.fixtures.NonSeriesTransferFixture.prepare(NonSeriesTransferFixture.java:57)
+at com.erp.tests.functional.non_series_production.NonSeriesAdjacentApiTest.prepare(NonSeriesAdjacentApiTest.java:32)
+at com.erp.tests.functional.non_series_production.NonSeriesAdjacentApiTest.concurrentDescriptionAndTransferPreserveBothChanges(NonSeriesAdjacentApiTest.java:315)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:686)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
+at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
+at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:992)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)
+at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)
+at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+at org.testng.TestRunner.privateRun(TestRunner.java:739)
+at org.testng.TestRunner.run(TestRunner.java:614)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+at org.testng.TestNG.runSuites(TestNG.java:1112)
+at org.testng.TestNG.run(TestNG.java:1079)
+at org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:308)
+at org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:71)
+at org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:113)
+at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+]]>
+            </full-stacktrace>
+          </exception> <!-- org.opentest4j.AssertionFailedError -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- concurrentDescriptionAndTransferPreserveBothChanges -->
+        <test-method is-config="true" signature="cleanupAdjacentData()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesAdjacentApiTest@64ae105d]" started-at="2026-10-31T10:57:07 EET" name="cleanupAdjacentData" finished-at="2026-10-31T10:57:16 EET" duration-ms="9852" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupAdjacentData -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesAdjacentApiTest@64ae105d]" started-at="2026-10-31T10:57:16 EET" name="testTeardown" finished-at="2026-10-31T10:57:16 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesAdjacentApiTest@64ae105d]" started-at="2026-10-31T10:57:16 EET" name="testSetup" finished-at="2026-10-31T10:57:16 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="descriptionEditReplayAndClearWithoutConsumption()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesAdjacentApiTest@64ae105d]" started-at="2026-10-31T10:57:16 EET" name="descriptionEditReplayAndClearWithoutConsumption" finished-at="2026-10-31T10:57:21 EET" duration-ms="4219" status="FAIL">
+          <exception class="org.opentest4j.AssertionFailedError">
+            <message>
+              <![CDATA[[CPMA-1066 create: {"errors":[{"field":"productKind","messages":["Оберіть, куди зберегти виріб"]}]}] 
+expected: 200
+ but was: 400]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[org.opentest4j.AssertionFailedError: [CPMA-1066 create: {"errors":[{"field":"productKind","messages":["Оберіть, куди зберегти виріб"]}]}] 
+expected: 200
+ but was: 400
+at com.erp.fixtures.NonSeriesTransferFixture.create(NonSeriesTransferFixture.java:120)
+at com.erp.fixtures.NonSeriesTransferFixture.prepare(NonSeriesTransferFixture.java:70)
+at com.erp.fixtures.NonSeriesTransferFixture.prepare(NonSeriesTransferFixture.java:57)
+at com.erp.tests.functional.non_series_production.NonSeriesAdjacentApiTest.prepare(NonSeriesAdjacentApiTest.java:32)
+at com.erp.tests.functional.non_series_production.NonSeriesAdjacentApiTest.descriptionEditReplayAndClearWithoutConsumption(NonSeriesAdjacentApiTest.java:302)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:686)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
+at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
+at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:992)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)
+at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)
+at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+at org.testng.TestRunner.privateRun(TestRunner.java:739)
+at org.testng.TestRunner.run(TestRunner.java:614)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+at org.testng.TestNG.runSuites(TestNG.java:1112)
+at org.testng.TestNG.run(TestNG.java:1079)
+at org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:308)
+at org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:71)
+at org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:113)
+at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+]]>
+            </full-stacktrace>
+          </exception> <!-- org.opentest4j.AssertionFailedError -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- descriptionEditReplayAndClearWithoutConsumption -->
+        <test-method is-config="true" signature="cleanupAdjacentData()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesAdjacentApiTest@64ae105d]" started-at="2026-10-31T10:57:21 EET" name="cleanupAdjacentData" finished-at="2026-10-31T10:57:32 EET" duration-ms="11300" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupAdjacentData -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesAdjacentApiTest@64ae105d]" started-at="2026-10-31T10:57:32 EET" name="testTeardown" finished-at="2026-10-31T10:57:32 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesAdjacentApiTest@64ae105d]" started-at="2026-10-31T10:57:32 EET" name="testSetup" finished-at="2026-10-31T10:57:32 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="descriptionRemainsEditableAfterDefect()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesAdjacentApiTest@64ae105d]" started-at="2026-10-31T10:57:32 EET" name="descriptionRemainsEditableAfterDefect" finished-at="2026-10-31T10:57:36 EET" duration-ms="4252" status="FAIL">
+          <exception class="org.opentest4j.AssertionFailedError">
+            <message>
+              <![CDATA[[CPMA-1066 create: {"errors":[{"field":"productKind","messages":["Оберіть, куди зберегти виріб"]}]}] 
+expected: 200
+ but was: 400]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[org.opentest4j.AssertionFailedError: [CPMA-1066 create: {"errors":[{"field":"productKind","messages":["Оберіть, куди зберегти виріб"]}]}] 
+expected: 200
+ but was: 400
+at com.erp.fixtures.NonSeriesTransferFixture.create(NonSeriesTransferFixture.java:120)
+at com.erp.fixtures.NonSeriesTransferFixture.prepare(NonSeriesTransferFixture.java:70)
+at com.erp.fixtures.NonSeriesTransferFixture.prepare(NonSeriesTransferFixture.java:57)
+at com.erp.tests.functional.non_series_production.NonSeriesAdjacentApiTest.prepare(NonSeriesAdjacentApiTest.java:32)
+at com.erp.tests.functional.non_series_production.NonSeriesAdjacentApiTest.descriptionRemainsEditableAfterDefect(NonSeriesAdjacentApiTest.java:294)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:686)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
+at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
+at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:992)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)
+at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)
+at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+at org.testng.TestRunner.privateRun(TestRunner.java:739)
+at org.testng.TestRunner.run(TestRunner.java:614)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+at org.testng.TestNG.runSuites(TestNG.java:1112)
+at org.testng.TestNG.run(TestNG.java:1079)
+at org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:308)
+at org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:71)
+at org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:113)
+at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+]]>
+            </full-stacktrace>
+          </exception> <!-- org.opentest4j.AssertionFailedError -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- descriptionRemainsEditableAfterDefect -->
+        <test-method is-config="true" signature="cleanupAdjacentData()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesAdjacentApiTest@64ae105d]" started-at="2026-10-31T10:57:36 EET" name="cleanupAdjacentData" finished-at="2026-10-31T10:57:46 EET" duration-ms="9978" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupAdjacentData -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesAdjacentApiTest@64ae105d]" started-at="2026-10-31T10:57:46 EET" name="testTeardown" finished-at="2026-10-31T10:57:46 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesAdjacentApiTest@64ae105d]" started-at="2026-10-31T10:57:46 EET" name="testSetup" finished-at="2026-10-31T10:57:46 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="descriptionRemainsEditableAfterPartialTransfer()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesAdjacentApiTest@64ae105d]" started-at="2026-10-31T10:57:46 EET" name="descriptionRemainsEditableAfterPartialTransfer" finished-at="2026-10-31T10:57:50 EET" duration-ms="4077" status="FAIL">
+          <exception class="org.opentest4j.AssertionFailedError">
+            <message>
+              <![CDATA[[CPMA-1066 create: {"errors":[{"field":"productKind","messages":["Оберіть, куди зберегти виріб"]}]}] 
+expected: 200
+ but was: 400]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[org.opentest4j.AssertionFailedError: [CPMA-1066 create: {"errors":[{"field":"productKind","messages":["Оберіть, куди зберегти виріб"]}]}] 
+expected: 200
+ but was: 400
+at com.erp.fixtures.NonSeriesTransferFixture.create(NonSeriesTransferFixture.java:120)
+at com.erp.fixtures.NonSeriesTransferFixture.prepare(NonSeriesTransferFixture.java:70)
+at com.erp.fixtures.NonSeriesTransferFixture.prepare(NonSeriesTransferFixture.java:57)
+at com.erp.tests.functional.non_series_production.NonSeriesAdjacentApiTest.prepare(NonSeriesAdjacentApiTest.java:32)
+at com.erp.tests.functional.non_series_production.NonSeriesAdjacentApiTest.descriptionRemainsEditableAfterPartialTransfer(NonSeriesAdjacentApiTest.java:286)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:686)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
+at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
+at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:992)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)
+at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)
+at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+at org.testng.TestRunner.privateRun(TestRunner.java:739)
+at org.testng.TestRunner.run(TestRunner.java:614)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+at org.testng.TestNG.runSuites(TestNG.java:1112)
+at org.testng.TestNG.run(TestNG.java:1079)
+at org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:308)
+at org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:71)
+at org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:113)
+at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+]]>
+            </full-stacktrace>
+          </exception> <!-- org.opentest4j.AssertionFailedError -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- descriptionRemainsEditableAfterPartialTransfer -->
+        <test-method is-config="true" signature="cleanupAdjacentData()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesAdjacentApiTest@64ae105d]" started-at="2026-10-31T10:57:50 EET" name="cleanupAdjacentData" finished-at="2026-10-31T10:58:05 EET" duration-ms="14986" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupAdjacentData -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesAdjacentApiTest@64ae105d]" started-at="2026-10-31T10:58:05 EET" name="testTeardown" finished-at="2026-10-31T10:58:05 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesAdjacentApiTest@64ae105d]" started-at="2026-10-31T10:58:05 EET" name="testSetup" finished-at="2026-10-31T10:58:05 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="storageDefectEditAndCancelRestoreOriginalBatch()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesAdjacentApiTest@64ae105d]" started-at="2026-10-31T10:58:05 EET" name="storageDefectEditAndCancelRestoreOriginalBatch" finished-at="2026-10-31T10:58:12 EET" duration-ms="6193" status="FAIL">
+          <exception class="org.opentest4j.AssertionFailedError">
+            <message>
+              <![CDATA[[CPMA-1066 create: {"errors":[{"field":"productKind","messages":["Оберіть, куди зберегти виріб"]}]}] 
+expected: 200
+ but was: 400]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[org.opentest4j.AssertionFailedError: [CPMA-1066 create: {"errors":[{"field":"productKind","messages":["Оберіть, куди зберегти виріб"]}]}] 
+expected: 200
+ but was: 400
+at com.erp.fixtures.NonSeriesTransferFixture.create(NonSeriesTransferFixture.java:120)
+at com.erp.fixtures.NonSeriesTransferFixture.prepare(NonSeriesTransferFixture.java:70)
+at com.erp.fixtures.NonSeriesTransferFixture.prepare(NonSeriesTransferFixture.java:57)
+at com.erp.tests.functional.non_series_production.NonSeriesAdjacentApiTest.prepare(NonSeriesAdjacentApiTest.java:32)
+at com.erp.tests.functional.non_series_production.NonSeriesAdjacentApiTest.storageDefectEditAndCancelRestoreOriginalBatch(NonSeriesAdjacentApiTest.java:44)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:686)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
+at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
+at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:992)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)
+at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)
+at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+at org.testng.TestRunner.privateRun(TestRunner.java:739)
+at org.testng.TestRunner.run(TestRunner.java:614)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+at org.testng.TestNG.runSuites(TestNG.java:1112)
+at org.testng.TestNG.run(TestNG.java:1079)
+at org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:308)
+at org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:71)
+at org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:113)
+at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+]]>
+            </full-stacktrace>
+          </exception> <!-- org.opentest4j.AssertionFailedError -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- storageDefectEditAndCancelRestoreOriginalBatch -->
+        <test-method is-config="true" signature="cleanupAdjacentData()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesAdjacentApiTest@64ae105d]" started-at="2026-10-31T10:58:12 EET" name="cleanupAdjacentData" finished-at="2026-10-31T10:58:25 EET" duration-ms="13026" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupAdjacentData -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesAdjacentApiTest@64ae105d]" started-at="2026-10-31T10:58:25 EET" name="testTeardown" finished-at="2026-10-31T10:58:25 EET" duration-ms="4" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="classTeardown()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesAdjacentApiTest@64ae105d]" started-at="2026-10-31T10:58:25 EET" name="classTeardown" finished-at="2026-10-31T10:58:25 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- classTeardown -->
+      </class> <!-- com.erp.tests.functional.non_series_production.NonSeriesAdjacentApiTest -->
+    </test> <!-- Non-series transfer API -->
+    <test started-at="2026-10-31T10:58:25 EET" name="Non-series transfer UI" finished-at="2026-10-31T10:58:25 EET" duration-ms="0">
+      <class name="com.erp.tests.ui.NonSeriesTransferUiTest">
+        <test-method is-config="true" signature="globalSetup()[pri:0, instance:com.erp.tests.ui.NonSeriesTransferUiTest@54af3cb9]" started-at="2026-10-31T10:55:30 EET" name="globalSetup" finished-at="2026-10-31T10:55:45 EET" duration-ms="14783" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- globalSetup -->
+        <test-method is-config="true" signature="globalTeardown()[pri:0, instance:com.erp.tests.ui.NonSeriesTransferUiTest@54af3cb9]" started-at="2026-10-31T10:58:25 EET" name="globalTeardown" finished-at="2026-10-31T10:58:25 EET" duration-ms="575" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- globalTeardown -->
+      </class> <!-- com.erp.tests.ui.NonSeriesTransferUiTest -->
+    </test> <!-- Non-series transfer UI -->
+  </suite> <!-- Non-series output transfers -->
+</testng-results>

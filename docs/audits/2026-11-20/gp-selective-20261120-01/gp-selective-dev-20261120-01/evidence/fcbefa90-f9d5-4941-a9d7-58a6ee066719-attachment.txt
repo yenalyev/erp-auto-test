@@ -1,0 +1,16 @@
+HTTP/1.1 200 OK
+Cache-Control=no-cache, no-store, max-age=0, must-revalidate
+Content-Length=379
+Content-Type=application/json
+Date=Fri, 20 Nov 2026 15:32:39 GMT
+Expires=0
+Pragma=no-cache
+Strict-Transport-Security=max-age=31536000 ; includeSubDomains
+Vary=Origin
+Vary=Access-Control-Request-Method
+Vary=Access-Control-Request-Headers
+X-Content-Type-Options=nosniff
+X-Frame-Options=DENY
+X-Xss-Protection=0
+
+{"active":false,"assetCategory":"REGULAR","category":{"id":1,"name":"Ресурс"},"id":7005,"imagePath":null,"name":"gp-selective-f4080afc-0438-485a-9309-011e8df2b45e-manual-_1795188740334_T1","nonSeries":false,"notes":null,"properties":[],"resourceFaitaAlias":null,"unit":{"id":1,"name":"штуки","shortName":"шт","active":true},"updatedAt":"2026-11-20T15:32:39.218235Z"}

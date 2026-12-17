@@ -48,9 +48,19 @@ public class ResourceExcelExportApiTest extends BaseFunctionalTest {
     @TestCaseId("TC-RES-XLS-ID-API-002")
     @Severity(SeverityLevel.CRITICAL)
     @Description("GET без query/body: реальні ID активного/архівованого ресурсів; властивості, порожні клітинки, "
-            + "статуси й сусідній ресурс не зміщені; ID всіх рядків непорожні й унікальні; повторний GET без мутацій.")
+            + "статуси й сусідній ресурс не зміщені; ID всіх рядків непорожні й унікальні; "
+            + "повний набір ID звірено з незмінними контрольними API-вибірками до/після download. "
+            + "Відомий дефект CPMA-6646: OFFSET без Sort може повторити/пропустити ID; assert не послаблено.")
     public void idsMatchResourcesAndDoNotShiftMetadata() throws Exception {
-        ResourceExportAssertions.assertResourceRows(export(), data.expectedRows());
+        var before = data.stableCatalogueIds();
+        byte[] bytes = export();
+        ResourceExportAssertions.assertResourceRows(bytes, data.expectedRows());
+        var after = data.stableCatalogueIds();
+        if (before.isEmpty() || after.isEmpty() || !before.equals(after)) {
+            throw new org.testng.SkipException("Full ID comparison blocked: control catalogue changed or was unavailable; "
+                    + "download, uniqueness and exact active/archived metadata assertions already passed");
+        }
+        ResourceExportAssertions.assertCompleteIds(bytes, before.orElseThrow());
     }
 
     @Test

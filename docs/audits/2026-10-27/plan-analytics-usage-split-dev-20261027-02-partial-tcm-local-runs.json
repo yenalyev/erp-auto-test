@@ -1,0 +1,85 @@
+[
+  {
+    "featureId": "REQ-PLAN-ANL",
+    "importResponse": {
+      "runId": 243,
+      "matched": 5,
+      "created": 5,
+      "updated": 0,
+      "skippedManual": 0,
+      "skippedOutOfScope": 0,
+      "unmatched": [],
+      "outOfScope": []
+    },
+    "run": {
+      "id": 243,
+      "name": "AUTO Аналітика для плану — розподіл використання — dev — main",
+      "status": "COMPLETED",
+      "environment": "dev",
+      "version": null,
+      "assignee": "autotest",
+      "testPlanId": 60,
+      "testPlanName": "AUTO TP REQ-PLAN-ANL",
+      "startedAt": "2026-10-27T11:49:57.758018",
+      "completedAt": "2026-10-27T11:49:57.936317",
+      "createdAt": "2026-10-27T11:49:57.758141",
+      "items": [
+        {
+          "id": 21189,
+          "testId": "TC-PLAN-ANL-SPLIT-API-001",
+          "title": "Розподіл використання та підсумки всіх сторінок за одиницями",
+          "status": "BLOCKED",
+          "actualResult": "Interrupted ERP dev attempt. HTTP 503 no available server confirmed at 13:43 Europe/Kyiv. API setup additionally detected unrelated live stock changing between pages; the new assertion was corrected, final API test bodies not run. Raw Allure status=skipped. Evidence: docs/audits/2026-10-27/plan-analytics-usage-split-dev-20261027-02-evidence/",
+          "comment": null,
+          "defectId": null,
+          "automationTestId": "TC-PLAN-ANL-SPLIT-API-001",
+          "executedAt": "2026-10-27T13:41:25"
+        },
+        {
+          "id": 21190,
+          "testId": "TC-PLAN-ANL-SPLIT-API-002",
+          "title": "Ресурсна ізоляція, пагінація й сортування складових",
+          "status": "BLOCKED",
+          "actualResult": "Interrupted ERP dev attempt. HTTP 503 no available server confirmed at 13:43 Europe/Kyiv. API setup additionally detected unrelated live stock changing between pages; the new assertion was corrected, final API test bodies not run. Raw Allure status=skipped. Evidence: docs/audits/2026-10-27/plan-analytics-usage-split-dev-20261027-02-evidence/",
+          "comment": null,
+          "defectId": null,
+          "automationTestId": "TC-PLAN-ANL-SPLIT-API-002",
+          "executedAt": "2026-10-27T13:41:25"
+        },
+        {
+          "id": 21191,
+          "testId": "TC-PLAN-ANL-SPLIT-API-003",
+          "title": "Періоди, нульове використання, порожні фільтри та права",
+          "status": "BLOCKED",
+          "actualResult": "Interrupted ERP dev attempt. HTTP 503 no available server confirmed at 13:43 Europe/Kyiv. API setup additionally detected unrelated live stock changing between pages; the new assertion was corrected, final API test bodies not run. Raw Allure status=skipped. Evidence: docs/audits/2026-10-27/plan-analytics-usage-split-dev-20261027-02-evidence/",
+          "comment": null,
+          "defectId": null,
+          "automationTestId": "TC-PLAN-ANL-SPLIT-API-003",
+          "executedAt": "2026-10-27T13:41:25"
+        },
+        {
+          "id": 21192,
+          "testId": "TC-PLAN-ANL-SPLIT-UI-001",
+          "title": "Реальні підписи, порядок і значення використання на екрані",
+          "status": "BLOCKED",
+          "actualResult": "Interrupted ERP dev attempt. HTTP 503 no available server confirmed at 13:43 Europe/Kyiv. UI could not reach the application. Raw Allure status=broken. Evidence: docs/audits/2026-10-27/plan-analytics-usage-split-dev-20261027-02-evidence/",
+          "comment": null,
+          "defectId": null,
+          "automationTestId": "TC-PLAN-ANL-SPLIT-UI-001",
+          "executedAt": "2026-10-27T13:41:40"
+        },
+        {
+          "id": 21193,
+          "testId": "TC-PLAN-ANL-SPLIT-UI-002",
+          "title": "Нулі, окремі складові й дроби у Totals та таблиці",
+          "status": "BLOCKED",
+          "actualResult": "Interrupted ERP dev attempt. HTTP 503 no available server confirmed at 13:43 Europe/Kyiv. UI could not reach the application. Raw Allure status=broken. Evidence: docs/audits/2026-10-27/plan-analytics-usage-split-dev-20261027-02-evidence/",
+          "comment": null,
+          "defectId": null,
+          "automationTestId": "TC-PLAN-ANL-SPLIT-UI-002",
+          "executedAt": "2026-10-27T13:41:28"
+        }
+      ]
+    }
+  }
+]

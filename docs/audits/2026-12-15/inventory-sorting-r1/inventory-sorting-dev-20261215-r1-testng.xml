@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testng-results ignored="0" total="4" passed="4" failed="0" skipped="0">
+  <reporter-output>
+  </reporter-output>
+  <suite started-at="2026-12-15T15:49:49 EET" name="Inventory sorting" finished-at="2026-12-15T15:52:05 EET" duration-ms="135878">
+    <groups>
+    </groups>
+    <test started-at="2026-12-15T15:49:49 EET" name="Resource and Total sorting" finished-at="2026-12-15T15:52:05 EET" duration-ms="135878">
+      <class name="com.erp.tests.ui.InventorySortingUiTest">
+        <test-method is-config="true" signature="globalSetup()[pri:0, instance:com.erp.tests.ui.InventorySortingUiTest@721d5b74]" started-at="2026-12-15T15:49:40 EET" name="globalSetup" finished-at="2026-12-15T15:49:49 EET" duration-ms="8441" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- globalSetup -->
+        <test-method is-config="true" signature="baseTestClassSetup()[pri:0, instance:com.erp.tests.ui.InventorySortingUiTest@721d5b74]" started-at="2026-12-15T15:49:49 EET" name="baseTestClassSetup" finished-at="2026-12-15T15:49:49 EET" duration-ms="93" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- baseTestClassSetup -->
+        <test-method is-config="true" signature="prepareSorting()[pri:0, instance:com.erp.tests.ui.InventorySortingUiTest@721d5b74]" started-at="2026-12-15T15:49:49 EET" name="prepareSorting" finished-at="2026-12-15T15:50:29 EET" duration-ms="40225" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- prepareSorting -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.InventorySortingUiTest@721d5b74]" started-at="2026-12-15T15:50:29 EET" name="testSetup" finished-at="2026-12-15T15:50:30 EET" duration-ms="221" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="defaultResourceAscending()[pri:0, instance:com.erp.tests.ui.InventorySortingUiTest@721d5b74]" started-at="2026-12-15T15:50:30 EET" name="defaultResourceAscending" finished-at="2026-12-15T15:50:40 EET" duration-ms="10129" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- defaultResourceAscending -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.InventorySortingUiTest@721d5b74]" started-at="2026-12-15T15:50:42 EET" name="uiTestTeardown" finished-at="2026-12-15T15:50:42 EET" duration-ms="21" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.InventorySortingUiTest@721d5b74]" started-at="2026-12-15T15:50:42 EET" name="testTeardown" finished-at="2026-12-15T15:50:42 EET" duration-ms="8" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.InventorySortingUiTest@721d5b74]" started-at="2026-12-15T15:50:42 EET" name="testSetup" finished-at="2026-12-15T15:50:42 EET" duration-ms="242" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="firstTotalClickDescending()[pri:0, instance:com.erp.tests.ui.InventorySortingUiTest@721d5b74]" started-at="2026-12-15T15:50:42 EET" name="firstTotalClickDescending" finished-at="2026-12-15T15:50:57 EET" duration-ms="14899" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- firstTotalClickDescending -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.InventorySortingUiTest@721d5b74]" started-at="2026-12-15T15:50:59 EET" name="uiTestTeardown" finished-at="2026-12-15T15:50:59 EET" duration-ms="10" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.InventorySortingUiTest@721d5b74]" started-at="2026-12-15T15:50:59 EET" name="testTeardown" finished-at="2026-12-15T15:50:59 EET" duration-ms="3" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.InventorySortingUiTest@721d5b74]" started-at="2026-12-15T15:50:59 EET" name="testSetup" finished-at="2026-12-15T15:50:59 EET" duration-ms="145" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="resourceBothDirections()[pri:0, instance:com.erp.tests.ui.InventorySortingUiTest@721d5b74]" started-at="2026-12-15T15:50:59 EET" name="resourceBothDirections" finished-at="2026-12-15T15:51:11 EET" duration-ms="12183" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- resourceBothDirections -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.InventorySortingUiTest@721d5b74]" started-at="2026-12-15T15:51:13 EET" name="uiTestTeardown" finished-at="2026-12-15T15:51:13 EET" duration-ms="13" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.InventorySortingUiTest@721d5b74]" started-at="2026-12-15T15:51:13 EET" name="testTeardown" finished-at="2026-12-15T15:51:13 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.InventorySortingUiTest@721d5b74]" started-at="2026-12-15T15:51:13 EET" name="testSetup" finished-at="2026-12-15T15:51:13 EET" duration-ms="257" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="totalBothDirectionsAndSearch()[pri:0, instance:com.erp.tests.ui.InventorySortingUiTest@721d5b74]" started-at="2026-12-15T15:51:13 EET" name="totalBothDirectionsAndSearch" finished-at="2026-12-15T15:51:31 EET" duration-ms="18043" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- totalBothDirectionsAndSearch -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.InventorySortingUiTest@721d5b74]" started-at="2026-12-15T15:51:32 EET" name="uiTestTeardown" finished-at="2026-12-15T15:51:32 EET" duration-ms="14" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.InventorySortingUiTest@721d5b74]" started-at="2026-12-15T15:51:32 EET" name="testTeardown" finished-at="2026-12-15T15:51:32 EET" duration-ms="6" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="cleanupSorting()[pri:0, instance:com.erp.tests.ui.InventorySortingUiTest@721d5b74]" started-at="2026-12-15T15:51:32 EET" name="cleanupSorting" finished-at="2026-12-15T15:52:05 EET" duration-ms="33020" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupSorting -->
+        <test-method is-config="true" signature="classTeardown()[pri:0, instance:com.erp.tests.ui.InventorySortingUiTest@721d5b74]" started-at="2026-12-15T15:52:05 EET" name="classTeardown" finished-at="2026-12-15T15:52:05 EET" duration-ms="13" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- classTeardown -->
+        <test-method is-config="true" signature="globalTeardown()[pri:0, instance:com.erp.tests.ui.InventorySortingUiTest@721d5b74]" started-at="2026-12-15T15:52:05 EET" name="globalTeardown" finished-at="2026-12-15T15:52:06 EET" duration-ms="643" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- globalTeardown -->
+      </class> <!-- com.erp.tests.ui.InventorySortingUiTest -->
+    </test> <!-- Resource and Total sorting -->
+  </suite> <!-- Inventory sorting -->
+</testng-results>

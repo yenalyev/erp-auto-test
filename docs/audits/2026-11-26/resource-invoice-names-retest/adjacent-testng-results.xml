@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testng-results ignored="0" total="3" passed="3" failed="0" skipped="0">
+  <reporter-output>
+  </reporter-output>
+  <suite started-at="2026-11-26T11:21:59 EET" name="Resource Modified Sort Suite" finished-at="2026-11-26T11:22:51 EET" duration-ms="52198">
+    <groups>
+    </groups>
+    <test started-at="2026-11-26T11:21:59 EET" name="Resource modified sort API" finished-at="2026-11-26T11:22:36 EET" duration-ms="37294">
+      <class name="com.erp.tests.functional.resource.ResourceModifiedSortApiTest">
+        <test-method is-config="true" signature="baseTestClassSetup()[pri:0, instance:com.erp.tests.functional.resource.ResourceModifiedSortApiTest@51da32e5]" started-at="2026-11-26T11:21:59 EET" name="baseTestClassSetup" finished-at="2026-11-26T11:21:59 EET" duration-ms="7" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- baseTestClassSetup -->
+        <test-method is-config="true" signature="setupFunctionalContext()[pri:0, instance:com.erp.tests.functional.resource.ResourceModifiedSortApiTest@51da32e5]" started-at="2026-11-26T11:21:59 EET" name="setupFunctionalContext" finished-at="2026-11-26T11:21:59 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- setupFunctionalContext -->
+        <test-method is-config="true" signature="prepareSortData()[pri:0, instance:com.erp.tests.functional.resource.ResourceModifiedSortApiTest@51da32e5]" started-at="2026-11-26T11:21:59 EET" name="prepareSortData" finished-at="2026-11-26T11:22:27 EET" depends-on-methods="com.erp.tests.BaseTest.baseTestClassSetup" duration-ms="27433" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- prepareSortData -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.resource.ResourceModifiedSortApiTest@51da32e5]" started-at="2026-11-26T11:22:27 EET" name="testSetup" finished-at="2026-11-26T11:22:27 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="sortsGlobalCatalogByModificationTime()[pri:0, instance:com.erp.tests.functional.resource.ResourceModifiedSortApiTest@51da32e5]" started-at="2026-11-26T11:22:27 EET" name="sortsGlobalCatalogByModificationTime" finished-at="2026-11-26T11:22:28 EET" duration-ms="1332" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- sortsGlobalCatalogByModificationTime -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.resource.ResourceModifiedSortApiTest@51da32e5]" started-at="2026-11-26T11:22:28 EET" name="testTeardown" finished-at="2026-11-26T11:22:28 EET" duration-ms="3" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.resource.ResourceModifiedSortApiTest@51da32e5]" started-at="2026-11-26T11:22:28 EET" name="testSetup" finished-at="2026-11-26T11:22:28 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="sortsRestrictedCatalogAcrossPagesAndFilters()[pri:0, instance:com.erp.tests.functional.resource.ResourceModifiedSortApiTest@51da32e5]" started-at="2026-11-26T11:22:28 EET" name="sortsRestrictedCatalogAcrossPagesAndFilters" finished-at="2026-11-26T11:22:34 EET" duration-ms="5293" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- sortsRestrictedCatalogAcrossPagesAndFilters -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.resource.ResourceModifiedSortApiTest@51da32e5]" started-at="2026-11-26T11:22:34 EET" name="testTeardown" finished-at="2026-11-26T11:22:34 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="cleanupSortData()[pri:0, instance:com.erp.tests.functional.resource.ResourceModifiedSortApiTest@51da32e5]" started-at="2026-11-26T11:22:34 EET" name="cleanupSortData" finished-at="2026-11-26T11:22:36 EET" duration-ms="2653" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupSortData -->
+        <test-method is-config="true" signature="classTeardown()[pri:0, instance:com.erp.tests.functional.resource.ResourceModifiedSortApiTest@51da32e5]" started-at="2026-11-26T11:22:36 EET" name="classTeardown" finished-at="2026-11-26T11:22:36 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- classTeardown -->
+      </class> <!-- com.erp.tests.functional.resource.ResourceModifiedSortApiTest -->
+    </test> <!-- Resource modified sort API -->
+    <test started-at="2026-11-26T11:22:36 EET" name="Resource modified sort UI" finished-at="2026-11-26T11:22:51 EET" duration-ms="14836">
+      <class name="com.erp.tests.ui.ResourceModifiedSortUiTest">
+        <test-method is-config="true" signature="globalSetup()[pri:0, instance:com.erp.tests.ui.ResourceModifiedSortUiTest@3421debd]" started-at="2026-11-26T11:21:38 EET" name="globalSetup" finished-at="2026-11-26T11:21:59 EET" duration-ms="20515" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- globalSetup -->
+        <test-method is-config="true" signature="baseTestClassSetup()[pri:0, instance:com.erp.tests.ui.ResourceModifiedSortUiTest@3421debd]" started-at="2026-11-26T11:22:36 EET" name="baseTestClassSetup" finished-at="2026-11-26T11:22:36 EET" duration-ms="11" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- baseTestClassSetup -->
+        <test-method is-config="true" signature="prepareSortData()[pri:0, instance:com.erp.tests.ui.ResourceModifiedSortUiTest@3421debd]" started-at="2026-11-26T11:22:36 EET" name="prepareSortData" finished-at="2026-11-26T11:22:42 EET" depends-on-methods="com.erp.tests.ui.BaseUITest.baseTestClassSetup" duration-ms="5938" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- prepareSortData -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.ResourceModifiedSortUiTest@3421debd]" started-at="2026-11-26T11:22:42 EET" name="testSetup" finished-at="2026-11-26T11:22:42 EET" duration-ms="87" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="modifiedHeaderSortsBothDirectionsAndResets()[pri:0, instance:com.erp.tests.ui.ResourceModifiedSortUiTest@3421debd]" started-at="2026-11-26T11:22:42 EET" name="modifiedHeaderSortsBothDirectionsAndResets" finished-at="2026-11-26T11:22:49 EET" duration-ms="6332" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- modifiedHeaderSortsBothDirectionsAndResets -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.ResourceModifiedSortUiTest@3421debd]" started-at="2026-11-26T11:22:49 EET" name="uiTestTeardown" finished-at="2026-11-26T11:22:49 EET" duration-ms="10" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.ResourceModifiedSortUiTest@3421debd]" started-at="2026-11-26T11:22:49 EET" name="testTeardown" finished-at="2026-11-26T11:22:49 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="cleanupSortData()[pri:0, instance:com.erp.tests.ui.ResourceModifiedSortUiTest@3421debd]" started-at="2026-11-26T11:22:49 EET" name="cleanupSortData" finished-at="2026-11-26T11:22:51 EET" duration-ms="2237" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupSortData -->
+        <test-method is-config="true" signature="classTeardown()[pri:0, instance:com.erp.tests.ui.ResourceModifiedSortUiTest@3421debd]" started-at="2026-11-26T11:22:51 EET" name="classTeardown" finished-at="2026-11-26T11:22:51 EET" duration-ms="9" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- classTeardown -->
+        <test-method is-config="true" signature="globalTeardown()[pri:0, instance:com.erp.tests.ui.ResourceModifiedSortUiTest@3421debd]" started-at="2026-11-26T11:22:51 EET" name="globalTeardown" finished-at="2026-11-26T11:22:51 EET" duration-ms="144" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- globalTeardown -->
+      </class> <!-- com.erp.tests.ui.ResourceModifiedSortUiTest -->
+    </test> <!-- Resource modified sort UI -->
+  </suite> <!-- Resource Modified Sort Suite -->
+</testng-results>

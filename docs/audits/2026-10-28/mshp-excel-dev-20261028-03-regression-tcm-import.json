@@ -1,0 +1,30 @@
+{
+  "projectId": 1,
+  "remoteRunId": "mshp-excel-dev-20261028-03-journal-regression",
+  "environment": "dev",
+  "suite": "low-value-write-off-export",
+  "runName": "Списання МШП — Excel / dev / mshp-excel-dev-20261028-03 / adjacent journal regression",
+  "results": [
+    {
+      "testCaseId": "TC-MSHP-API-008",
+      "status": "PASS",
+      "durationMs": 8252,
+      "executedAt": "2026-10-28T11:15:50.039000",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-MSHP-API-007",
+      "status": "PASS",
+      "durationMs": 2962,
+      "executedAt": "2026-10-28T11:15:46.800000",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-MSHP-UI-010",
+      "status": "PASS",
+      "durationMs": 6810,
+      "executedAt": "2026-10-28T11:15:58.500000",
+      "errorMessage": null
+    }
+  ]
+}

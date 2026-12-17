@@ -1,0 +1,101 @@
+{
+  "remoteRunId": "nsp-transfer-dev-final-20261028",
+  "runName": "nsp-transfer-dev-final-20261028",
+  "buildName": "CPMA-1066",
+  "environment": "dev",
+  "suite": "non-series-transfer",
+  "featureId": 32,
+  "results": [
+    {
+      "testCaseId": "TC-NSP-MOVE-API-006",
+      "status": "PASS",
+      "durationMs": 39628,
+      "executedAt": null,
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-NSP-MOVE-API-005",
+      "status": "PASS",
+      "durationMs": 8062,
+      "executedAt": null,
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-NSP-MOVE-API-010",
+      "status": "PASS",
+      "durationMs": 13738,
+      "executedAt": null,
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-NSP-MOVE-API-011",
+      "status": "PASS",
+      "durationMs": 16043,
+      "executedAt": null,
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-NSP-MOVE-API-001",
+      "status": "PASS",
+      "durationMs": 6934,
+      "executedAt": null,
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-NSP-MOVE-API-003",
+      "status": "PASS",
+      "durationMs": 14372,
+      "executedAt": null,
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-NSP-MOVE-API-009",
+      "status": "PASS",
+      "durationMs": 32968,
+      "executedAt": null,
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-NSP-MOVE-API-002",
+      "status": "PASS",
+      "durationMs": 12025,
+      "executedAt": null,
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-NSP-MOVE-API-004",
+      "status": "PASS",
+      "durationMs": 13131,
+      "executedAt": null,
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-NSP-MOVE-API-007",
+      "status": "PASS",
+      "durationMs": 9377,
+      "executedAt": null,
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-NSP-MOVE-API-008",
+      "status": "PASS",
+      "durationMs": 37745,
+      "executedAt": null,
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-NSP-MOVE-UI-001",
+      "status": "PASS",
+      "durationMs": 21465,
+      "executedAt": null,
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-NSP-MOVE-UI-002",
+      "status": "FAIL",
+      "durationMs": 46770,
+      "executedAt": null,
+      "errorMessage": "Timeout 30000ms exceeded"
+    }
+  ]
+}

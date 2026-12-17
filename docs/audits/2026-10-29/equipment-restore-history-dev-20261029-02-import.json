@@ -1,0 +1,51 @@
+{
+  "projectId": 1,
+  "remoteRunId": "equipment-restore-history-dev-20261029-02",
+  "environment": "dev",
+  "suite": "equipment-restore-history",
+  "runName": "Повернення зі списання — equipment-restore-history-dev-20261029-02",
+  "results": [
+    {
+      "testCaseId": "TC-EQRH-API-003",
+      "status": "SKIPPED",
+      "durationMs": 1,
+      "executedAt": "2026-10-29T11:39:58",
+      "errorMessage": "[]: Error {\n  message='net::ERR_NAME_NOT_RESOLVED at https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs\n  name='Error\n  stack='Error: net::ERR_NAME_NOT_RESOLVED at https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs\n    at FrameSession._navigate (C:\\Users\\gigam\\AppData\\Local\\Packages\\sandbox.{ead6ac35-904a-4591-9b25-920ee5d7e9b9}\\AC\\Temp\\playwright-java-9436526894701578767\\package\\lib\\server\\chromium\\crPage.js:496:35)\n    at async Frame._gotoAction (C:\\Users\\gigam\\AppData\\Local\\Packages\\sandbox.{ead6ac35-904a-4591-9b25-920ee5d7e9b9}\\AC\\Temp\\playwright-java-9436526894701578767\\package\\lib\\server\\frames.js:539:28)\n}\nCall log:\n-   - navigating to \"https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs\", waiting until \"domcontentloaded\""
+    },
+    {
+      "testCaseId": "TC-EQRH-API-005",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "executedAt": "2026-10-29T11:40:00",
+      "errorMessage": "[]: Error {\n  message='net::ERR_NAME_NOT_RESOLVED at https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs\n  name='Error\n  stack='Error: net::ERR_NAME_NOT_RESOLVED at https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs\n    at FrameSession._navigate (C:\\Users\\gigam\\AppData\\Local\\Packages\\sandbox.{ead6ac35-904a-4591-9b25-920ee5d7e9b9}\\AC\\Temp\\playwright-java-9436526894701578767\\package\\lib\\server\\chromium\\crPage.js:496:35)\n    at async Frame._gotoAction (C:\\Users\\gigam\\AppData\\Local\\Packages\\sandbox.{ead6ac35-904a-4591-9b25-920ee5d7e9b9}\\AC\\Temp\\playwright-java-9436526894701578767\\package\\lib\\server\\frames.js:539:28)\n}\nCall log:\n-   - navigating to \"https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs\", waiting until \"domcontentloaded\""
+    },
+    {
+      "testCaseId": "TC-EQRH-API-002",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "executedAt": "2026-10-29T11:40:02",
+      "errorMessage": "[]: Error {\n  message='net::ERR_NAME_NOT_RESOLVED at https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs\n  name='Error\n  stack='Error: net::ERR_NAME_NOT_RESOLVED at https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs\n    at FrameSession._navigate (C:\\Users\\gigam\\AppData\\Local\\Packages\\sandbox.{ead6ac35-904a-4591-9b25-920ee5d7e9b9}\\AC\\Temp\\playwright-java-9436526894701578767\\package\\lib\\server\\chromium\\crPage.js:496:35)\n    at async Frame._gotoAction (C:\\Users\\gigam\\AppData\\Local\\Packages\\sandbox.{ead6ac35-904a-4591-9b25-920ee5d7e9b9}\\AC\\Temp\\playwright-java-9436526894701578767\\package\\lib\\server\\frames.js:539:28)\n}\nCall log:\n-   - navigating to \"https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs\", waiting until \"domcontentloaded\""
+    },
+    {
+      "testCaseId": "TC-EQRH-API-004",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "executedAt": "2026-10-29T11:40:03",
+      "errorMessage": "[]: Error {\n  message='net::ERR_NAME_NOT_RESOLVED at https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs\n  name='Error\n  stack='Error: net::ERR_NAME_NOT_RESOLVED at https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs\n    at FrameSession._navigate (C:\\Users\\gigam\\AppData\\Local\\Packages\\sandbox.{ead6ac35-904a-4591-9b25-920ee5d7e9b9}\\AC\\Temp\\playwright-java-9436526894701578767\\package\\lib\\server\\chromium\\crPage.js:496:35)\n    at async Frame._gotoAction (C:\\Users\\gigam\\AppData\\Local\\Packages\\sandbox.{ead6ac35-904a-4591-9b25-920ee5d7e9b9}\\AC\\Temp\\playwright-java-9436526894701578767\\package\\lib\\server\\frames.js:539:28)\n}\nCall log:\n-   - navigating to \"https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs\", waiting until \"domcontentloaded\""
+    },
+    {
+      "testCaseId": "TC-EQRH-API-001",
+      "status": "SKIPPED",
+      "durationMs": 1,
+      "executedAt": "2026-10-29T11:40:06",
+      "errorMessage": "['']: Error {\n  message='net::ERR_NAME_NOT_RESOLVED at https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs\n  name='Error\n  stack='Error: net::ERR_NAME_NOT_RESOLVED at https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs\n    at FrameSession._navigate (C:\\Users\\gigam\\AppData\\Local\\Packages\\sandbox.{ead6ac35-904a-4591-9b25-920ee5d7e9b9}\\AC\\Temp\\playwright-java-9436526894701578767\\package\\lib\\server\\chromium\\crPage.js:496:35)\n    at async Frame._gotoAction (C:\\Users\\gigam\\AppData\\Local\\Packages\\sandbox.{ead6ac35-904a-4591-9b25-920ee5d7e9b9}\\AC\\Temp\\playwright-java-9436526894701578767\\package\\lib\\server\\frames.js:539:28)\n}\nCall log:\n-   - navigating to \"https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs\", waiting until \"domcontentloaded\"\n['\\n                Повернено №7 — придатне\\nПеревірено ✓\\n              ']: Comment fixture cleanup failed: eqcomment-2d6fe2c3"
+    },
+    {
+      "testCaseId": "TC-EQRH-UI-001",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "executedAt": "2026-10-29T11:40:08",
+      "errorMessage": "[]: Error {\n  message='net::ERR_NAME_NOT_RESOLVED at https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs\n  name='Error\n  stack='Error: net::ERR_NAME_NOT_RESOLVED at https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs\n    at FrameSession._navigate (C:\\Users\\gigam\\AppData\\Local\\Packages\\sandbox.{ead6ac35-904a-4591-9b25-920ee5d7e9b9}\\AC\\Temp\\playwright-java-9436526894701578767\\package\\lib\\server\\chromium\\crPage.js:496:35)\n    at async Frame._gotoAction (C:\\Users\\gigam\\AppData\\Local\\Packages\\sandbox.{ead6ac35-904a-4591-9b25-920ee5d7e9b9}\\AC\\Temp\\playwright-java-9436526894701578767\\package\\lib\\server\\frames.js:539:28)\n}\nCall log:\n-   - navigating to \"https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs\", waiting until \"domcontentloaded\""
+    }
+  ]
+}

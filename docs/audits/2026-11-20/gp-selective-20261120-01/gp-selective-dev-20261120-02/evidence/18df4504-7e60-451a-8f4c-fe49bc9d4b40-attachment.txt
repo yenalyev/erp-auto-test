@@ -1,0 +1,16 @@
+HTTP/1.1 200 OK
+Cache-Control=no-cache, no-store, max-age=0, must-revalidate
+Content-Length=1176
+Content-Type=application/json
+Date=Fri, 20 Nov 2026 15:37:39 GMT
+Expires=0
+Pragma=no-cache
+Strict-Transport-Security=max-age=31536000 ; includeSubDomains
+Vary=Origin
+Vary=Access-Control-Request-Method
+Vary=Access-Control-Request-Headers
+X-Content-Type-Options=nosniff
+X-Frame-Options=DENY
+X-Xss-Protection=0
+
+{"id":3063,"name":"gp-selective-bccbf747-7a21-4230-a8e4-13d80a9c03db-map-P-1795189052293","type":"PRODUCTION","version":2,"groupId":"b23eafe7-f20d-4c70-8c9b-587bfeac5c2a","dateTime":"2026-11-20T15:37:39.143218260Z","storages":[{"id":7140,"name":"gp-selective-bccbf747-7a21-4230-a8e4-13d80a9c03db-A--loc_1795189047707_T1","notes":null}],"input":[{"resource":{"active":null,"assetCategory":"REGULAR","category":null,"id":7064,"imagePath":null,"name":null,"nonSeries":false,"notes":null,"properties":null,"resourceFaitaAlias":null,"unit":null,"updatedAt":null},"amount":3,"totalAmount":null,"weightSpec":null},{"resource":{"active":null,"assetCategory":"REGULAR","category":null,"id":7069,"imagePath":null,"name":null,"nonSeries":false,"notes":null,"properties":null,"resourceFaitaAlias":null,"unit":null,"updatedAt":null},"amount":1.0,"totalAmount":null,"weightSpec":null}],"output":[{"resource":{"active":null,"assetCategory":"REGULAR","category":null,"id":7063,"imagePath":null,"name":null,"nonSeries":false,"notes":null,"properties":null,"resourceFaitaAlias":null,"unit":null,"updatedAt":null},"amount":1.0,"totalAmount":null,"weightSpec":null}],"groups":[],"attachments":[]}

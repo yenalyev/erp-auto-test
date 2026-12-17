@@ -1,0 +1,26 @@
+{
+  "endpoint": "http://tcm.local",
+  "runs": {
+    "REQ-INV-COMMENTS": {
+      "id": 456,
+      "environment": "dev",
+      "statuses": {
+        "TC-INV-COMMENTS-UI-007": "PASS",
+        "TC-INV-COMMENTS-UI-008": "PASS"
+      }
+    },
+    "REQ-INV-EXPORT": {
+      "id": 457,
+      "environment": "dev",
+      "statuses": {
+        "TC-INV-EXPORT-API-001": "PASS",
+        "TC-INV-EXPORT-API-002": "PASS",
+        "TC-INV-EXPORT-API-003": "PASS",
+        "TC-INV-EXPORT-API-004": "PASS",
+        "TC-INV-EXPORT-API-005": "PASS",
+        "TC-INV-EXPORT-UI-001": "PASS",
+        "TC-INV-EXPORT-UI-002": "PASS"
+      }
+    }
+  }
+}

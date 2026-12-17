@@ -1,0 +1,53 @@
+{
+  "featureId": "REQ-OPER-HIST-TABS",
+  "runDirectory": "target\\equipment-history-excel-dev-20261028-03",
+  "counts": {
+    "PASS": 1,
+    "FAIL": 0,
+    "SKIPPED": 0
+  },
+  "results": [
+    {
+      "testCaseId": "TC-HIST-TABS-UI-028",
+      "status": "PASS",
+      "durationMs": 57010,
+      "executedAt": "2026-10-28T12:55:37",
+      "errorMessage": null
+    }
+  ],
+  "configurationFailures": [],
+  "cleanupRecovery": null,
+  "screenshots": [
+    {
+      "test": "[TC-HIST-TABS-UI-028] equipmentExportUsesHistoricalOperationLocation",
+      "name": "TC-HIST-TABS-UI-028 — initial workspace/session",
+      "path": "C:\\Users\\gigam\\IdeaProjects\\erp-auto-test\\docs\\audits\\2026-10-28\\equipment-history-excel-dev-20261028-03-evidence\\7740d249-5d42-4b6b-bb11-5d2dcf1fcf1d-attachment.png"
+    },
+    {
+      "test": "[TC-HIST-TABS-UI-028] equipmentExportUsesHistoricalOperationLocation",
+      "name": "TC-HIST-TABS-UI-028 — historical scope after opposite-direction moves",
+      "path": "C:\\Users\\gigam\\IdeaProjects\\erp-auto-test\\docs\\audits\\2026-10-28\\equipment-history-excel-dev-20261028-03-evidence\\a351c52c-19f3-4214-b044-929b0321d84a-attachment.png"
+    },
+    {
+      "test": "[TC-HIST-TABS-UI-028] equipmentExportUsesHistoricalOperationLocation",
+      "name": "TC-HIST-TABS-UI-028 - final state",
+      "path": "C:\\Users\\gigam\\IdeaProjects\\erp-auto-test\\docs\\audits\\2026-10-28\\equipment-history-excel-dev-20261028-03-evidence\\f5092ecc-d24d-4b76-941a-fc23b70ba751-attachment.png"
+    }
+  ],
+  "tcmImport": {
+    "projectId": 1,
+    "remoteRunId": "equipment-history-excel-dev-20261028-03",
+    "environment": "dev",
+    "runName": "Історія операцій — таби — dev",
+    "suite": "operation-history-equipment-export",
+    "results": [
+      {
+        "testCaseId": "TC-HIST-TABS-UI-028",
+        "status": "PASS",
+        "durationMs": 57010,
+        "executedAt": "2026-10-28T12:55:37",
+        "errorMessage": null
+      }
+    ]
+  }
+}

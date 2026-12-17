@@ -1,0 +1,279 @@
+{
+  "runId": "plan-analytics-usage-split-dev-20261027-01",
+  "erpFrontend": "https://dev.cukerochka.sbs",
+  "erpBackend": "https://dev.cukerochka.sbs/server",
+  "counts": {
+    "PASS": 0,
+    "FAIL": 1,
+    "SKIPPED": 12
+  },
+  "configurationFailures": [
+    {
+      "className": "com.erp.tests.ui.PlanAnalyticsUiTest",
+      "method": "baseTestClassSetup",
+      "error": "Error {\n  message='net::ERR_NAME_NOT_RESOLVED at https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs\n  name='Error\n  stack='Error: net::ERR_NAME_NOT_RESOLVED at https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs\n    at FrameSession._navigate (C:\\Users\\gigam\\AppData\\Local\\Packages\\sandbox.{3644dbc2-b5b2-42df-b597-ca9b3b5f8dc6}\\AC\\Temp\\playwright-java-4467330344484882098\\package\\lib\\server\\chromium\\crPage.js:496:35)\n    at async Frame._gotoAction (C:\\Users\\gigam\\AppData\\Local\\Packages\\sandbox.{3644dbc2-b5b2-42df-b597-ca9b3b5f8dc6}\\AC\\Temp\\playwright-java-4467330344484882098\\package\\lib\\server\\frames.js:539:28)\n}\nCall log:\n-   - navigating to \"https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs\", waiting until \"domcontentloaded\""
+    },
+    {
+      "className": "com.erp.tests.functional.analytics.PlanAnalyticsUsageSplitApiTest",
+      "method": "readCatalogSelection",
+      "error": "Error {\n  message='net::ERR_NAME_NOT_RESOLVED at https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs\n  name='Error\n  stack='Error: net::ERR_NAME_NOT_RESOLVED at https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs\n    at FrameSession._navigate (C:\\Users\\gigam\\AppData\\Local\\Packages\\sandbox.{3644dbc2-b5b2-42df-b597-ca9b3b5f8dc6}\\AC\\Temp\\playwright-java-4467330344484882098\\package\\lib\\server\\chromium\\crPage.js:496:35)\n    at async Frame._gotoAction (C:\\Users\\gigam\\AppData\\Local\\Packages\\sandbox.{3644dbc2-b5b2-42df-b597-ca9b3b5f8dc6}\\AC\\Temp\\playwright-java-4467330344484882098\\package\\lib\\server\\frames.js:539:28)\n}\nCall log:\n-   - navigating to \"https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs\", waiting until \"domcontentloaded\""
+    },
+    {
+      "className": "com.erp.tests.functional.analytics.PlanAnalyticsExcelExportApiTest",
+      "method": "prepareReadOnlySelection",
+      "error": "Error {\n  message='net::ERR_NAME_NOT_RESOLVED at https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs\n  name='Error\n  stack='Error: net::ERR_NAME_NOT_RESOLVED at https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs\n    at FrameSession._navigate (C:\\Users\\gigam\\AppData\\Local\\Packages\\sandbox.{3644dbc2-b5b2-42df-b597-ca9b3b5f8dc6}\\AC\\Temp\\playwright-java-4467330344484882098\\package\\lib\\server\\chromium\\crPage.js:496:35)\n    at async Frame._gotoAction (C:\\Users\\gigam\\AppData\\Local\\Packages\\sandbox.{3644dbc2-b5b2-42df-b597-ca9b3b5f8dc6}\\AC\\Temp\\playwright-java-4467330344484882098\\package\\lib\\server\\frames.js:539:28)\n}\nCall log:\n-   - navigating to \"https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs\", waiting until \"domcontentloaded\""
+    },
+    {
+      "className": "com.erp.tests.ui.PlanAnalyticsExcelExportUiTest",
+      "method": "baseTestClassSetup",
+      "error": "Error {\n  message='net::ERR_NAME_NOT_RESOLVED at https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs\n  name='Error\n  stack='Error: net::ERR_NAME_NOT_RESOLVED at https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs\n    at FrameSession._navigate (C:\\Users\\gigam\\AppData\\Local\\Packages\\sandbox.{3644dbc2-b5b2-42df-b597-ca9b3b5f8dc6}\\AC\\Temp\\playwright-java-4467330344484882098\\package\\lib\\server\\chromium\\crPage.js:496:35)\n    at async Frame._gotoAction (C:\\Users\\gigam\\AppData\\Local\\Packages\\sandbox.{3644dbc2-b5b2-42df-b597-ca9b3b5f8dc6}\\AC\\Temp\\playwright-java-4467330344484882098\\package\\lib\\server\\frames.js:539:28)\n}\nCall log:\n-   - navigating to \"https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs\", waiting until \"domcontentloaded\""
+    },
+    {
+      "className": "com.erp.tests.ui.PlanAnalyticsUsageSplitUiTest",
+      "method": "baseTestClassSetup",
+      "error": "Error {\n  message='net::ERR_NAME_NOT_RESOLVED at https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs\n  name='Error\n  stack='Error: net::ERR_NAME_NOT_RESOLVED at https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs\n    at FrameSession._navigate (C:\\Users\\gigam\\AppData\\Local\\Packages\\sandbox.{3644dbc2-b5b2-42df-b597-ca9b3b5f8dc6}\\AC\\Temp\\playwright-java-4467330344484882098\\package\\lib\\server\\chromium\\crPage.js:496:35)\n    at async Frame._gotoAction (C:\\Users\\gigam\\AppData\\Local\\Packages\\sandbox.{3644dbc2-b5b2-42df-b597-ca9b3b5f8dc6}\\AC\\Temp\\playwright-java-4467330344484882098\\package\\lib\\server\\frames.js:539:28)\n}\nCall log:\n-   - navigating to \"https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs\", waiting until \"domcontentloaded\""
+    }
+  ],
+  "invocations": [
+    {
+      "className": "com.erp.tests.ui.PlanAnalyticsUiTest",
+      "method": "totalsDoNotAddDifferentMeasurementUnits",
+      "testIds": [
+        "TC-PLAN-ANL-UI-003"
+      ],
+      "status": "SKIPPED",
+      "durationMs": 1,
+      "executedAt": "2026-10-27T13:37:33",
+      "errorMessage": "Error {\n  message='net::ERR_NAME_NOT_RESOLVED at https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs\n  name='Error\n  stack='Error: net::ERR_NAME_NOT_RESOLVED at https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs\n    at FrameSession._navigate (C:\\Users\\gigam\\AppData\\Local\\Packages\\sandbox.{3644dbc2-b5b2-42df-b597-ca9b3b5f8dc6}\\AC\\Temp\\playwright-java-4467330344484882098\\package\\lib\\server\\chromium\\crPage.js:496:35)\n    at async Frame._gotoAction (C:\\Users\\gigam\\AppData\\Local\\Packages\\sandbox.{3644dbc2-b5b2-42df-b597-ca9b3b5f8dc6}\\AC\\Temp\\playwright-java-4467330344484882098\\package\\lib\\server\\frames.js:539:28)\n}\nCall log:\n-   - navigating to \"https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs\", waiting until \"domcontentloaded\""
+    },
+    {
+      "className": "com.erp.tests.functional.analytics.PlanAnalyticsUsageSplitApiTest",
+      "method": "allRowsAndUnitTotalsSplitUsage",
+      "testIds": [
+        "TC-PLAN-ANL-SPLIT-API-001"
+      ],
+      "status": "SKIPPED",
+      "durationMs": 1,
+      "executedAt": "2026-10-27T13:37:29",
+      "errorMessage": "Error {\n  message='net::ERR_NAME_NOT_RESOLVED at https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs\n  name='Error\n  stack='Error: net::ERR_NAME_NOT_RESOLVED at https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs\n    at FrameSession._navigate (C:\\Users\\gigam\\AppData\\Local\\Packages\\sandbox.{3644dbc2-b5b2-42df-b597-ca9b3b5f8dc6}\\AC\\Temp\\playwright-java-4467330344484882098\\package\\lib\\server\\chromium\\crPage.js:496:35)\n    at async Frame._gotoAction (C:\\Users\\gigam\\AppData\\Local\\Packages\\sandbox.{3644dbc2-b5b2-42df-b597-ca9b3b5f8dc6}\\AC\\Temp\\playwright-java-4467330344484882098\\package\\lib\\server\\frames.js:539:28)\n}\nCall log:\n-   - navigating to \"https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs\", waiting until \"domcontentloaded\""
+    },
+    {
+      "className": "com.erp.tests.functional.analytics.PlanAnalyticsUsageSplitApiTest",
+      "method": "periodZeroUsageEmptySelectionAndAnonymousAccess",
+      "testIds": [
+        "TC-PLAN-ANL-SPLIT-API-003"
+      ],
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "executedAt": "2026-10-27T13:37:29",
+      "errorMessage": "Error {\n  message='net::ERR_NAME_NOT_RESOLVED at https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs\n  name='Error\n  stack='Error: net::ERR_NAME_NOT_RESOLVED at https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs\n    at FrameSession._navigate (C:\\Users\\gigam\\AppData\\Local\\Packages\\sandbox.{3644dbc2-b5b2-42df-b597-ca9b3b5f8dc6}\\AC\\Temp\\playwright-java-4467330344484882098\\package\\lib\\server\\chromium\\crPage.js:496:35)\n    at async Frame._gotoAction (C:\\Users\\gigam\\AppData\\Local\\Packages\\sandbox.{3644dbc2-b5b2-42df-b597-ca9b3b5f8dc6}\\AC\\Temp\\playwright-java-4467330344484882098\\package\\lib\\server\\frames.js:539:28)\n}\nCall log:\n-   - navigating to \"https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs\", waiting until \"domcontentloaded\""
+    },
+    {
+      "className": "com.erp.tests.functional.analytics.PlanAnalyticsUsageSplitApiTest",
+      "method": "selectionPaginationAndSortingPreserveSplit",
+      "testIds": [
+        "TC-PLAN-ANL-SPLIT-API-002"
+      ],
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "executedAt": "2026-10-27T13:37:29",
+      "errorMessage": "Error {\n  message='net::ERR_NAME_NOT_RESOLVED at https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs\n  name='Error\n  stack='Error: net::ERR_NAME_NOT_RESOLVED at https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs\n    at FrameSession._navigate (C:\\Users\\gigam\\AppData\\Local\\Packages\\sandbox.{3644dbc2-b5b2-42df-b597-ca9b3b5f8dc6}\\AC\\Temp\\playwright-java-4467330344484882098\\package\\lib\\server\\chromium\\crPage.js:496:35)\n    at async Frame._gotoAction (C:\\Users\\gigam\\AppData\\Local\\Packages\\sandbox.{3644dbc2-b5b2-42df-b597-ca9b3b5f8dc6}\\AC\\Temp\\playwright-java-4467330344484882098\\package\\lib\\server\\frames.js:539:28)\n}\nCall log:\n-   - navigating to \"https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs\", waiting until \"domcontentloaded\""
+    },
+    {
+      "className": "com.erp.tests.functional.analytics.PlanAnalyticsExcelExportApiTest",
+      "method": "exportMatchesFilteredRows",
+      "testIds": [
+        "TC-PLAN-ANL-XLSX-API-002"
+      ],
+      "status": "FAIL",
+      "durationMs": 0,
+      "executedAt": "2026-10-27T13:37:33",
+      "errorMessage": "java.lang.NullPointerException: Cannot invoke \"com.erp.utils.helpers.PlanAnalyticsRowsSnapshot.rows()\" because \"this.baseline\" is null"
+    },
+    {
+      "className": "com.erp.tests.functional.analytics.PlanAnalyticsExcelExportApiTest",
+      "method": "exportWithoutSelectionContainsWholeCatalog",
+      "testIds": [
+        "TC-PLAN-ANL-XLSX-API-003"
+      ],
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "executedAt": "2026-10-27T13:37:33",
+      "errorMessage": "Error {\n  message='net::ERR_NAME_NOT_RESOLVED at https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs\n  name='Error\n  stack='Error: net::ERR_NAME_NOT_RESOLVED at https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs\n    at FrameSession._navigate (C:\\Users\\gigam\\AppData\\Local\\Packages\\sandbox.{3644dbc2-b5b2-42df-b597-ca9b3b5f8dc6}\\AC\\Temp\\playwright-java-4467330344484882098\\package\\lib\\server\\chromium\\crPage.js:496:35)\n    at async Frame._gotoAction (C:\\Users\\gigam\\AppData\\Local\\Packages\\sandbox.{3644dbc2-b5b2-42df-b597-ca9b3b5f8dc6}\\AC\\Temp\\playwright-java-4467330344484882098\\package\\lib\\server\\frames.js:539:28)\n}\nCall log:\n-   - navigating to \"https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs\", waiting until \"domcontentloaded\""
+    },
+    {
+      "className": "com.erp.tests.functional.analytics.PlanAnalyticsExcelExportApiTest",
+      "method": "factoryExportIncludesMatchingResourcesAndExcludesOthers",
+      "testIds": [
+        "TC-PLAN-ANL-XLSX-API-004"
+      ],
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "executedAt": "2026-10-27T13:37:33",
+      "errorMessage": "Error {\n  message='net::ERR_NAME_NOT_RESOLVED at https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs\n  name='Error\n  stack='Error: net::ERR_NAME_NOT_RESOLVED at https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs\n    at FrameSession._navigate (C:\\Users\\gigam\\AppData\\Local\\Packages\\sandbox.{3644dbc2-b5b2-42df-b597-ca9b3b5f8dc6}\\AC\\Temp\\playwright-java-4467330344484882098\\package\\lib\\server\\chromium\\crPage.js:496:35)\n    at async Frame._gotoAction (C:\\Users\\gigam\\AppData\\Local\\Packages\\sandbox.{3644dbc2-b5b2-42df-b597-ca9b3b5f8dc6}\\AC\\Temp\\playwright-java-4467330344484882098\\package\\lib\\server\\frames.js:539:28)\n}\nCall log:\n-   - navigating to \"https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs\", waiting until \"domcontentloaded\""
+    },
+    {
+      "className": "com.erp.tests.functional.analytics.PlanAnalyticsExcelExportApiTest",
+      "method": "workbookIncludesAllPagesAndTotalsByUnit",
+      "testIds": [
+        "TC-PLAN-ANL-XLSX-API-001"
+      ],
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "executedAt": "2026-10-27T13:37:33",
+      "errorMessage": "Error {\n  message='net::ERR_NAME_NOT_RESOLVED at https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs\n  name='Error\n  stack='Error: net::ERR_NAME_NOT_RESOLVED at https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs\n    at FrameSession._navigate (C:\\Users\\gigam\\AppData\\Local\\Packages\\sandbox.{3644dbc2-b5b2-42df-b597-ca9b3b5f8dc6}\\AC\\Temp\\playwright-java-4467330344484882098\\package\\lib\\server\\chromium\\crPage.js:496:35)\n    at async Frame._gotoAction (C:\\Users\\gigam\\AppData\\Local\\Packages\\sandbox.{3644dbc2-b5b2-42df-b597-ca9b3b5f8dc6}\\AC\\Temp\\playwright-java-4467330344484882098\\package\\lib\\server\\frames.js:539:28)\n}\nCall log:\n-   - navigating to \"https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs\", waiting until \"domcontentloaded\""
+    },
+    {
+      "className": "com.erp.tests.ui.PlanAnalyticsExcelExportUiTest",
+      "method": "defaultAmmunitionExportMatchesAllFilteredRows",
+      "testIds": [
+        "TC-PLAN-ANL-XLSX-UI-003"
+      ],
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "executedAt": "2026-10-27T13:37:34",
+      "errorMessage": "Error {\n  message='net::ERR_NAME_NOT_RESOLVED at https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs\n  name='Error\n  stack='Error: net::ERR_NAME_NOT_RESOLVED at https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs\n    at FrameSession._navigate (C:\\Users\\gigam\\AppData\\Local\\Packages\\sandbox.{3644dbc2-b5b2-42df-b597-ca9b3b5f8dc6}\\AC\\Temp\\playwright-java-4467330344484882098\\package\\lib\\server\\chromium\\crPage.js:496:35)\n    at async Frame._gotoAction (C:\\Users\\gigam\\AppData\\Local\\Packages\\sandbox.{3644dbc2-b5b2-42df-b597-ca9b3b5f8dc6}\\AC\\Temp\\playwright-java-4467330344484882098\\package\\lib\\server\\frames.js:539:28)\n}\nCall log:\n-   - navigating to \"https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs\", waiting until \"domcontentloaded\""
+    },
+    {
+      "className": "com.erp.tests.ui.PlanAnalyticsExcelExportUiTest",
+      "method": "downloadedWorkbookMatchesUiFiltersAndAllPages",
+      "testIds": [
+        "TC-PLAN-ANL-XLSX-UI-002"
+      ],
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "executedAt": "2026-10-27T13:37:35",
+      "errorMessage": "Error {\n  message='net::ERR_NAME_NOT_RESOLVED at https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs\n  name='Error\n  stack='Error: net::ERR_NAME_NOT_RESOLVED at https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs\n    at FrameSession._navigate (C:\\Users\\gigam\\AppData\\Local\\Packages\\sandbox.{3644dbc2-b5b2-42df-b597-ca9b3b5f8dc6}\\AC\\Temp\\playwright-java-4467330344484882098\\package\\lib\\server\\chromium\\crPage.js:496:35)\n    at async Frame._gotoAction (C:\\Users\\gigam\\AppData\\Local\\Packages\\sandbox.{3644dbc2-b5b2-42df-b597-ca9b3b5f8dc6}\\AC\\Temp\\playwright-java-4467330344484882098\\package\\lib\\server\\frames.js:539:28)\n}\nCall log:\n-   - navigating to \"https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs\", waiting until \"domcontentloaded\""
+    },
+    {
+      "className": "com.erp.tests.ui.PlanAnalyticsExcelExportUiTest",
+      "method": "exportIsUnavailableWithoutSelection",
+      "testIds": [
+        "TC-PLAN-ANL-XLSX-UI-001"
+      ],
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "executedAt": "2026-10-27T13:37:35",
+      "errorMessage": "Error {\n  message='net::ERR_NAME_NOT_RESOLVED at https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs\n  name='Error\n  stack='Error: net::ERR_NAME_NOT_RESOLVED at https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs\n    at FrameSession._navigate (C:\\Users\\gigam\\AppData\\Local\\Packages\\sandbox.{3644dbc2-b5b2-42df-b597-ca9b3b5f8dc6}\\AC\\Temp\\playwright-java-4467330344484882098\\package\\lib\\server\\chromium\\crPage.js:496:35)\n    at async Frame._gotoAction (C:\\Users\\gigam\\AppData\\Local\\Packages\\sandbox.{3644dbc2-b5b2-42df-b597-ca9b3b5f8dc6}\\AC\\Temp\\playwright-java-4467330344484882098\\package\\lib\\server\\frames.js:539:28)\n}\nCall log:\n-   - navigating to \"https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs\", waiting until \"domcontentloaded\""
+    },
+    {
+      "className": "com.erp.tests.ui.PlanAnalyticsUsageSplitUiTest",
+      "method": "controlledUsageValuesRenderWithoutMixing",
+      "testIds": [
+        "TC-PLAN-ANL-SPLIT-UI-002"
+      ],
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "executedAt": "2026-10-27T13:37:30",
+      "errorMessage": "Error {\n  message='net::ERR_NAME_NOT_RESOLVED at https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs\n  name='Error\n  stack='Error: net::ERR_NAME_NOT_RESOLVED at https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs\n    at FrameSession._navigate (C:\\Users\\gigam\\AppData\\Local\\Packages\\sandbox.{3644dbc2-b5b2-42df-b597-ca9b3b5f8dc6}\\AC\\Temp\\playwright-java-4467330344484882098\\package\\lib\\server\\chromium\\crPage.js:496:35)\n    at async Frame._gotoAction (C:\\Users\\gigam\\AppData\\Local\\Packages\\sandbox.{3644dbc2-b5b2-42df-b597-ca9b3b5f8dc6}\\AC\\Temp\\playwright-java-4467330344484882098\\package\\lib\\server\\frames.js:539:28)\n}\nCall log:\n-   - navigating to \"https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs\", waiting until \"domcontentloaded\""
+    },
+    {
+      "className": "com.erp.tests.ui.PlanAnalyticsUsageSplitUiTest",
+      "method": "livePageShowsSplitAndRefreshesAfterUserActions",
+      "testIds": [
+        "TC-PLAN-ANL-SPLIT-UI-001"
+      ],
+      "status": "SKIPPED",
+      "durationMs": 2,
+      "executedAt": "2026-10-27T13:37:31",
+      "errorMessage": "Error {\n  message='net::ERR_NAME_NOT_RESOLVED at https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs\n  name='Error\n  stack='Error: net::ERR_NAME_NOT_RESOLVED at https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs\n    at FrameSession._navigate (C:\\Users\\gigam\\AppData\\Local\\Packages\\sandbox.{3644dbc2-b5b2-42df-b597-ca9b3b5f8dc6}\\AC\\Temp\\playwright-java-4467330344484882098\\package\\lib\\server\\chromium\\crPage.js:496:35)\n    at async Frame._gotoAction (C:\\Users\\gigam\\AppData\\Local\\Packages\\sandbox.{3644dbc2-b5b2-42df-b597-ca9b3b5f8dc6}\\AC\\Temp\\playwright-java-4467330344484882098\\package\\lib\\server\\frames.js:539:28)\n}\nCall log:\n-   - navigating to \"https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs\", waiting until \"domcontentloaded\""
+    }
+  ],
+  "records": [
+    {
+      "testCaseId": "TC-PLAN-ANL-SPLIT-API-001",
+      "status": "SKIPPED",
+      "durationMs": 1,
+      "executedAt": "2026-10-27T13:37:29",
+      "errorMessage": "Error {\n  message='net::ERR_NAME_NOT_RESOLVED at https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs\n  name='Error\n  stack='Error: net::ERR_NAME_NOT_RESOLVED at https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs\n    at FrameSession._navigate (C:\\Users\\gigam\\AppData\\Local\\Packages\\sandbox.{3644dbc2-b5b2-42df-b597-ca9b3b5f8dc6}\\AC\\Temp\\playwright-java-4467330344484882098\\package\\lib\\server\\chromium\\crPage.js:496:35)\n    at async Frame._gotoAction (C:\\Users\\gigam\\AppData\\Local\\Packages\\sandbox.{3644dbc2-b5b2-42df-b597-ca9b3b5f8dc6}\\AC\\Temp\\playwright-java-4467330344484882098\\package\\lib\\server\\frames.js:539:28)\n}\nCall log:\n-   - navigating to \"https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs\", waiting until \"domcontentloaded\""
+    },
+    {
+      "testCaseId": "TC-PLAN-ANL-SPLIT-API-002",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "executedAt": "2026-10-27T13:37:29",
+      "errorMessage": "Error {\n  message='net::ERR_NAME_NOT_RESOLVED at https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs\n  name='Error\n  stack='Error: net::ERR_NAME_NOT_RESOLVED at https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs\n    at FrameSession._navigate (C:\\Users\\gigam\\AppData\\Local\\Packages\\sandbox.{3644dbc2-b5b2-42df-b597-ca9b3b5f8dc6}\\AC\\Temp\\playwright-java-4467330344484882098\\package\\lib\\server\\chromium\\crPage.js:496:35)\n    at async Frame._gotoAction (C:\\Users\\gigam\\AppData\\Local\\Packages\\sandbox.{3644dbc2-b5b2-42df-b597-ca9b3b5f8dc6}\\AC\\Temp\\playwright-java-4467330344484882098\\package\\lib\\server\\frames.js:539:28)\n}\nCall log:\n-   - navigating to \"https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs\", waiting until \"domcontentloaded\""
+    },
+    {
+      "testCaseId": "TC-PLAN-ANL-SPLIT-API-003",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "executedAt": "2026-10-27T13:37:29",
+      "errorMessage": "Error {\n  message='net::ERR_NAME_NOT_RESOLVED at https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs\n  name='Error\n  stack='Error: net::ERR_NAME_NOT_RESOLVED at https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs\n    at FrameSession._navigate (C:\\Users\\gigam\\AppData\\Local\\Packages\\sandbox.{3644dbc2-b5b2-42df-b597-ca9b3b5f8dc6}\\AC\\Temp\\playwright-java-4467330344484882098\\package\\lib\\server\\chromium\\crPage.js:496:35)\n    at async Frame._gotoAction (C:\\Users\\gigam\\AppData\\Local\\Packages\\sandbox.{3644dbc2-b5b2-42df-b597-ca9b3b5f8dc6}\\AC\\Temp\\playwright-java-4467330344484882098\\package\\lib\\server\\frames.js:539:28)\n}\nCall log:\n-   - navigating to \"https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs\", waiting until \"domcontentloaded\""
+    },
+    {
+      "testCaseId": "TC-PLAN-ANL-SPLIT-UI-001",
+      "status": "SKIPPED",
+      "durationMs": 2,
+      "executedAt": "2026-10-27T13:37:31",
+      "errorMessage": "Error {\n  message='net::ERR_NAME_NOT_RESOLVED at https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs\n  name='Error\n  stack='Error: net::ERR_NAME_NOT_RESOLVED at https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs\n    at FrameSession._navigate (C:\\Users\\gigam\\AppData\\Local\\Packages\\sandbox.{3644dbc2-b5b2-42df-b597-ca9b3b5f8dc6}\\AC\\Temp\\playwright-java-4467330344484882098\\package\\lib\\server\\chromium\\crPage.js:496:35)\n    at async Frame._gotoAction (C:\\Users\\gigam\\AppData\\Local\\Packages\\sandbox.{3644dbc2-b5b2-42df-b597-ca9b3b5f8dc6}\\AC\\Temp\\playwright-java-4467330344484882098\\package\\lib\\server\\frames.js:539:28)\n}\nCall log:\n-   - navigating to \"https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs\", waiting until \"domcontentloaded\""
+    },
+    {
+      "testCaseId": "TC-PLAN-ANL-SPLIT-UI-002",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "executedAt": "2026-10-27T13:37:30",
+      "errorMessage": "Error {\n  message='net::ERR_NAME_NOT_RESOLVED at https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs\n  name='Error\n  stack='Error: net::ERR_NAME_NOT_RESOLVED at https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs\n    at FrameSession._navigate (C:\\Users\\gigam\\AppData\\Local\\Packages\\sandbox.{3644dbc2-b5b2-42df-b597-ca9b3b5f8dc6}\\AC\\Temp\\playwright-java-4467330344484882098\\package\\lib\\server\\chromium\\crPage.js:496:35)\n    at async Frame._gotoAction (C:\\Users\\gigam\\AppData\\Local\\Packages\\sandbox.{3644dbc2-b5b2-42df-b597-ca9b3b5f8dc6}\\AC\\Temp\\playwright-java-4467330344484882098\\package\\lib\\server\\frames.js:539:28)\n}\nCall log:\n-   - navigating to \"https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs\", waiting until \"domcontentloaded\""
+    },
+    {
+      "testCaseId": "TC-PLAN-ANL-UI-003",
+      "status": "SKIPPED",
+      "durationMs": 1,
+      "executedAt": "2026-10-27T13:37:33",
+      "errorMessage": "Error {\n  message='net::ERR_NAME_NOT_RESOLVED at https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs\n  name='Error\n  stack='Error: net::ERR_NAME_NOT_RESOLVED at https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs\n    at FrameSession._navigate (C:\\Users\\gigam\\AppData\\Local\\Packages\\sandbox.{3644dbc2-b5b2-42df-b597-ca9b3b5f8dc6}\\AC\\Temp\\playwright-java-4467330344484882098\\package\\lib\\server\\chromium\\crPage.js:496:35)\n    at async Frame._gotoAction (C:\\Users\\gigam\\AppData\\Local\\Packages\\sandbox.{3644dbc2-b5b2-42df-b597-ca9b3b5f8dc6}\\AC\\Temp\\playwright-java-4467330344484882098\\package\\lib\\server\\frames.js:539:28)\n}\nCall log:\n-   - navigating to \"https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs\", waiting until \"domcontentloaded\""
+    },
+    {
+      "testCaseId": "TC-PLAN-ANL-XLSX-API-001",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "executedAt": "2026-10-27T13:37:33",
+      "errorMessage": "Error {\n  message='net::ERR_NAME_NOT_RESOLVED at https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs\n  name='Error\n  stack='Error: net::ERR_NAME_NOT_RESOLVED at https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs\n    at FrameSession._navigate (C:\\Users\\gigam\\AppData\\Local\\Packages\\sandbox.{3644dbc2-b5b2-42df-b597-ca9b3b5f8dc6}\\AC\\Temp\\playwright-java-4467330344484882098\\package\\lib\\server\\chromium\\crPage.js:496:35)\n    at async Frame._gotoAction (C:\\Users\\gigam\\AppData\\Local\\Packages\\sandbox.{3644dbc2-b5b2-42df-b597-ca9b3b5f8dc6}\\AC\\Temp\\playwright-java-4467330344484882098\\package\\lib\\server\\frames.js:539:28)\n}\nCall log:\n-   - navigating to \"https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs\", waiting until \"domcontentloaded\""
+    },
+    {
+      "testCaseId": "TC-PLAN-ANL-XLSX-API-002",
+      "status": "FAIL",
+      "durationMs": 0,
+      "executedAt": "2026-10-27T13:37:33",
+      "errorMessage": "java.lang.NullPointerException: Cannot invoke \"com.erp.utils.helpers.PlanAnalyticsRowsSnapshot.rows()\" because \"this.baseline\" is null"
+    },
+    {
+      "testCaseId": "TC-PLAN-ANL-XLSX-API-003",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "executedAt": "2026-10-27T13:37:33",
+      "errorMessage": "Error {\n  message='net::ERR_NAME_NOT_RESOLVED at https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs\n  name='Error\n  stack='Error: net::ERR_NAME_NOT_RESOLVED at https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs\n    at FrameSession._navigate (C:\\Users\\gigam\\AppData\\Local\\Packages\\sandbox.{3644dbc2-b5b2-42df-b597-ca9b3b5f8dc6}\\AC\\Temp\\playwright-java-4467330344484882098\\package\\lib\\server\\chromium\\crPage.js:496:35)\n    at async Frame._gotoAction (C:\\Users\\gigam\\AppData\\Local\\Packages\\sandbox.{3644dbc2-b5b2-42df-b597-ca9b3b5f8dc6}\\AC\\Temp\\playwright-java-4467330344484882098\\package\\lib\\server\\frames.js:539:28)\n}\nCall log:\n-   - navigating to \"https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs\", waiting until \"domcontentloaded\""
+    },
+    {
+      "testCaseId": "TC-PLAN-ANL-XLSX-API-004",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "executedAt": "2026-10-27T13:37:33",
+      "errorMessage": "Error {\n  message='net::ERR_NAME_NOT_RESOLVED at https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs\n  name='Error\n  stack='Error: net::ERR_NAME_NOT_RESOLVED at https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs\n    at FrameSession._navigate (C:\\Users\\gigam\\AppData\\Local\\Packages\\sandbox.{3644dbc2-b5b2-42df-b597-ca9b3b5f8dc6}\\AC\\Temp\\playwright-java-4467330344484882098\\package\\lib\\server\\chromium\\crPage.js:496:35)\n    at async Frame._gotoAction (C:\\Users\\gigam\\AppData\\Local\\Packages\\sandbox.{3644dbc2-b5b2-42df-b597-ca9b3b5f8dc6}\\AC\\Temp\\playwright-java-4467330344484882098\\package\\lib\\server\\frames.js:539:28)\n}\nCall log:\n-   - navigating to \"https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs\", waiting until \"domcontentloaded\""
+    },
+    {
+      "testCaseId": "TC-PLAN-ANL-XLSX-UI-001",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "executedAt": "2026-10-27T13:37:35",
+      "errorMessage": "Error {\n  message='net::ERR_NAME_NOT_RESOLVED at https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs\n  name='Error\n  stack='Error: net::ERR_NAME_NOT_RESOLVED at https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs\n    at FrameSession._navigate (C:\\Users\\gigam\\AppData\\Local\\Packages\\sandbox.{3644dbc2-b5b2-42df-b597-ca9b3b5f8dc6}\\AC\\Temp\\playwright-java-4467330344484882098\\package\\lib\\server\\chromium\\crPage.js:496:35)\n    at async Frame._gotoAction (C:\\Users\\gigam\\AppData\\Local\\Packages\\sandbox.{3644dbc2-b5b2-42df-b597-ca9b3b5f8dc6}\\AC\\Temp\\playwright-java-4467330344484882098\\package\\lib\\server\\frames.js:539:28)\n}\nCall log:\n-   - navigating to \"https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs\", waiting until \"domcontentloaded\""
+    },
+    {
+      "testCaseId": "TC-PLAN-ANL-XLSX-UI-002",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "executedAt": "2026-10-27T13:37:35",
+      "errorMessage": "Error {\n  message='net::ERR_NAME_NOT_RESOLVED at https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs\n  name='Error\n  stack='Error: net::ERR_NAME_NOT_RESOLVED at https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs\n    at FrameSession._navigate (C:\\Users\\gigam\\AppData\\Local\\Packages\\sandbox.{3644dbc2-b5b2-42df-b597-ca9b3b5f8dc6}\\AC\\Temp\\playwright-java-4467330344484882098\\package\\lib\\server\\chromium\\crPage.js:496:35)\n    at async Frame._gotoAction (C:\\Users\\gigam\\AppData\\Local\\Packages\\sandbox.{3644dbc2-b5b2-42df-b597-ca9b3b5f8dc6}\\AC\\Temp\\playwright-java-4467330344484882098\\package\\lib\\server\\frames.js:539:28)\n}\nCall log:\n-   - navigating to \"https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs\", waiting until \"domcontentloaded\""
+    },
+    {
+      "testCaseId": "TC-PLAN-ANL-XLSX-UI-003",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "executedAt": "2026-10-27T13:37:34",
+      "errorMessage": "Error {\n  message='net::ERR_NAME_NOT_RESOLVED at https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs\n  name='Error\n  stack='Error: net::ERR_NAME_NOT_RESOLVED at https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs\n    at FrameSession._navigate (C:\\Users\\gigam\\AppData\\Local\\Packages\\sandbox.{3644dbc2-b5b2-42df-b597-ca9b3b5f8dc6}\\AC\\Temp\\playwright-java-4467330344484882098\\package\\lib\\server\\chromium\\crPage.js:496:35)\n    at async Frame._gotoAction (C:\\Users\\gigam\\AppData\\Local\\Packages\\sandbox.{3644dbc2-b5b2-42df-b597-ca9b3b5f8dc6}\\AC\\Temp\\playwright-java-4467330344484882098\\package\\lib\\server\\frames.js:539:28)\n}\nCall log:\n-   - navigating to \"https://dev.cukerochka.sbs/server/login?redirectUri=https%3A%2F%2Fdev.cukerochka.sbs\", waiting until \"domcontentloaded\""
+    }
+  ],
+  "cleanup": "Read-only ERP: no created entities; suite artifact sweep disabled.",
+  "limitations": [
+    "Primary FAITA event classification has no independent source oracle."
+  ]
+}

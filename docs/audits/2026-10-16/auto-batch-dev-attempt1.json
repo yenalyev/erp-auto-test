@@ -1,0 +1,289 @@
+{
+  "environment": "dev",
+  "results": [
+    {
+      "testCaseId": "TC-DIS-008",
+      "method": "disassembleBatchNumberFollowsDateLocationItemAndTechMap",
+      "class": "com.erp.tests.ui.DisassembleBatchNumberUiTest",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "executedAt": "2026-10-16T14:00:32 EEST",
+      "errorMessage": "Cannot invoke \"com.erp.fixtures.UserFixture$BusinessActor.username()\" because \"this.ownerActor\" is null java.lang.NullPointerException: Cannot invoke \"com.erp.fixtures.UserFixture$BusinessActor.username()\" because \"this.ownerActor\" is null at com.erp.tests.ui.DisassembleBatchNumberUiTest.prepareSession(DisassembleBatchNumberUiTest.java:85) at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104) at java.base/java.lang.reflect.Method.invoke(Method.java:565) at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141) at org.testng.internal.invokers.MethodInvocationHelper.invokeMethodConsideringTimeout(MethodInvocationHelper.java:71) at org.testng.internal.invokers.ConfigInvoker.invokeConfigurationMethod(ConfigInvoker.java:400) at org.testng.internal.invokers.ConfigInvoker.invokeConfigurations(ConfigInvoker.java:333) at org.testng.internal.invokers.TestInvoker.runConfigMethods(TestInvoker.java:833) at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:600) at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230) at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63) at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:992) at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203) at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWor",
+      "sourceReport": "target\\batch-autonumber-dev-network\\surefire-reports\\testng-results.xml"
+    },
+    {
+      "testCaseId": "TC-PROD-BATCH-001",
+      "method": "sameRecipeCanBeSavedTwiceAndReturnedAsBatchRecipe",
+      "class": "com.erp.tests.functional.production.ProductionBatchRecipeConsistencyTest",
+      "status": "PASS",
+      "durationMs": 7680,
+      "executedAt": "2026-10-16T13:58:53 EEST",
+      "errorMessage": null,
+      "sourceReport": "target\\batch-autonumber-dev-network\\surefire-reports\\testng-results.xml"
+    },
+    {
+      "testCaseId": "TC-PROD-BATCH-002",
+      "method": "differentTechMapIsRejectedWithoutStockSideEffects",
+      "class": "com.erp.tests.functional.production.ProductionBatchRecipeConsistencyTest",
+      "status": "PASS",
+      "durationMs": 2563,
+      "executedAt": "2026-10-16T13:59:09 EEST",
+      "errorMessage": null,
+      "sourceReport": "target\\batch-autonumber-dev-network\\surefire-reports\\testng-results.xml"
+    },
+    {
+      "testCaseId": "TC-PROD-BATCH-003",
+      "method": "differentAlternativeInOneGroupIsRejected",
+      "class": "com.erp.tests.functional.production.ProductionBatchRecipeConsistencyTest",
+      "status": "PASS",
+      "durationMs": 1381,
+      "executedAt": "2026-10-16T13:59:17 EEST",
+      "errorMessage": null,
+      "sourceReport": "target\\batch-autonumber-dev-network\\surefire-reports\\testng-results.xml"
+    },
+    {
+      "testCaseId": "TC-PROD-BATCH-004",
+      "method": "differentAlternativesInTwoGroupsAreAllReported",
+      "class": "com.erp.tests.functional.production.ProductionBatchRecipeConsistencyTest",
+      "status": "PASS",
+      "durationMs": 2050,
+      "executedAt": "2026-10-16T13:59:24 EEST",
+      "errorMessage": null,
+      "sourceReport": "target\\batch-autonumber-dev-network\\surefire-reports\\testng-results.xml"
+    },
+    {
+      "testCaseId": "TC-PROD-BATCH-005",
+      "method": "differentVersionOfSameMapNamesBothVersions",
+      "class": "com.erp.tests.functional.production.ProductionBatchRecipeConsistencyTest",
+      "status": "PASS",
+      "durationMs": 13928,
+      "executedAt": "2026-10-16T13:59:32 EEST",
+      "errorMessage": null,
+      "sourceReport": "target\\batch-autonumber-dev-network\\surefire-reports\\testng-results.xml"
+    },
+    {
+      "testCaseId": "TC-PROD-BATCH-006",
+      "method": "singleStoredRecordTechMapIsImmutable",
+      "class": "com.erp.tests.functional.production.ProductionBatchRecipeConsistencyTest",
+      "status": "PASS",
+      "durationMs": 2909,
+      "executedAt": "2026-10-16T13:59:51 EEST",
+      "errorMessage": null,
+      "sourceReport": "target\\batch-autonumber-dev-network\\surefire-reports\\testng-results.xml"
+    },
+    {
+      "testCaseId": "TC-PROD-BATCH-007",
+      "method": "techMapChangeInMultiRecordBatchReturnsImmutableError",
+      "class": "com.erp.tests.functional.production.ProductionBatchRecipeConsistencyTest",
+      "status": "PASS",
+      "durationMs": 1794,
+      "executedAt": "2026-10-16T13:59:58 EEST",
+      "errorMessage": null,
+      "sourceReport": "target\\batch-autonumber-dev-network\\surefire-reports\\testng-results.xml"
+    },
+    {
+      "testCaseId": "TC-PROD-BATCH-008",
+      "method": "storedBatchNumberCannotBeChangedToOccupiedOrEmptyBatch",
+      "class": "com.erp.tests.functional.production.ProductionBatchRecipeConsistencyTest",
+      "status": "PASS",
+      "durationMs": 2593,
+      "executedAt": "2026-10-16T14:00:05 EEST",
+      "errorMessage": null,
+      "sourceReport": "target\\batch-autonumber-dev-network\\surefire-reports\\testng-results.xml"
+    },
+    {
+      "testCaseId": "TC-PROD-BATCH-009",
+      "method": "amountDateAndShiftCanBeEditedWithoutChangingRecipe",
+      "class": "com.erp.tests.functional.production.ProductionBatchRecipeConsistencyTest",
+      "status": "PASS",
+      "durationMs": 2671,
+      "executedAt": "2026-10-16T14:00:13 EEST",
+      "errorMessage": null,
+      "sourceReport": "target\\batch-autonumber-dev-network\\surefire-reports\\testng-results.xml"
+    },
+    {
+      "testCaseId": "TC-PROD-BATCH-010",
+      "method": "bulkRequestWithDifferentRecipesIsRejectedAtomically",
+      "class": "com.erp.tests.functional.production.ProductionBatchRecipeConsistencyTest",
+      "status": "PASS",
+      "durationMs": 1738,
+      "executedAt": "2026-10-16T14:00:20 EEST",
+      "errorMessage": null,
+      "sourceReport": "target\\batch-autonumber-dev-network\\surefire-reports\\testng-results.xml"
+    },
+    {
+      "testCaseId": "TC-UI-DIS-BATCH-001",
+      "method": "switchingMapsReplacesSuffix",
+      "class": "com.erp.tests.ui.DisassembleBatchNumberUiTest",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "executedAt": "2026-10-16T14:00:32 EEST",
+      "errorMessage": "Cannot invoke \"com.erp.fixtures.UserFixture$BusinessActor.username()\" because \"this.ownerActor\" is null java.lang.NullPointerException: Cannot invoke \"com.erp.fixtures.UserFixture$BusinessActor.username()\" because \"this.ownerActor\" is null at com.erp.tests.ui.DisassembleBatchNumberUiTest.prepareSession(DisassembleBatchNumberUiTest.java:85) at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104) at java.base/java.lang.reflect.Method.invoke(Method.java:565) at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141) at org.testng.internal.invokers.MethodInvocationHelper.invokeMethodConsideringTimeout(MethodInvocationHelper.java:71) at org.testng.internal.invokers.ConfigInvoker.invokeConfigurationMethod(ConfigInvoker.java:400) at org.testng.internal.invokers.ConfigInvoker.invokeConfigurations(ConfigInvoker.java:333) at org.testng.internal.invokers.TestInvoker.runConfigMethods(TestInvoker.java:833) at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:600) at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230) at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63) at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:992) at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203) at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWor",
+      "sourceReport": "target\\batch-autonumber-dev-network\\surefire-reports\\testng-results.xml"
+    },
+    {
+      "testCaseId": "TC-UI-DIS-BATCH-002",
+      "method": "manualNumberSurvivesProductAndMapSelection",
+      "class": "com.erp.tests.ui.DisassembleBatchNumberUiTest",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "executedAt": "2026-10-16T14:00:32 EEST",
+      "errorMessage": "Cannot invoke \"com.erp.fixtures.UserFixture$BusinessActor.username()\" because \"this.ownerActor\" is null java.lang.NullPointerException: Cannot invoke \"com.erp.fixtures.UserFixture$BusinessActor.username()\" because \"this.ownerActor\" is null at com.erp.tests.ui.DisassembleBatchNumberUiTest.prepareSession(DisassembleBatchNumberUiTest.java:85) at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104) at java.base/java.lang.reflect.Method.invoke(Method.java:565) at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141) at org.testng.internal.invokers.MethodInvocationHelper.invokeMethodConsideringTimeout(MethodInvocationHelper.java:71) at org.testng.internal.invokers.ConfigInvoker.invokeConfigurationMethod(ConfigInvoker.java:400) at org.testng.internal.invokers.ConfigInvoker.invokeConfigurations(ConfigInvoker.java:333) at org.testng.internal.invokers.TestInvoker.runConfigMethods(TestInvoker.java:833) at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:600) at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230) at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63) at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:992) at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203) at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWor",
+      "sourceReport": "target\\batch-autonumber-dev-network\\surefire-reports\\testng-results.xml"
+    },
+    {
+      "testCaseId": "TC-UI-DIS-BATCH-003",
+      "method": "twoTechMapsOnSameDayPersistSeparateDisassembles",
+      "class": "com.erp.tests.ui.DisassembleBatchNumberUiTest",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "executedAt": "2026-10-16T14:00:32 EEST",
+      "errorMessage": "Cannot invoke \"com.erp.fixtures.UserFixture$BusinessActor.username()\" because \"this.ownerActor\" is null java.lang.NullPointerException: Cannot invoke \"com.erp.fixtures.UserFixture$BusinessActor.username()\" because \"this.ownerActor\" is null at com.erp.tests.ui.DisassembleBatchNumberUiTest.prepareSession(DisassembleBatchNumberUiTest.java:85) at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104) at java.base/java.lang.reflect.Method.invoke(Method.java:565) at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141) at org.testng.internal.invokers.MethodInvocationHelper.invokeMethodConsideringTimeout(MethodInvocationHelper.java:71) at org.testng.internal.invokers.ConfigInvoker.invokeConfigurationMethod(ConfigInvoker.java:400) at org.testng.internal.invokers.ConfigInvoker.invokeConfigurations(ConfigInvoker.java:333) at org.testng.internal.invokers.TestInvoker.runConfigMethods(TestInvoker.java:833) at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:600) at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230) at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63) at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:992) at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203) at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWor",
+      "sourceReport": "target\\batch-autonumber-dev-network\\surefire-reports\\testng-results.xml"
+    },
+    {
+      "testCaseId": "TC-UI-DIS-BATCH-004",
+      "method": "singleMapAndResourceChangeRemoveObsoleteSuffix",
+      "class": "com.erp.tests.ui.DisassembleBatchNumberUiTest",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "executedAt": "2026-10-16T14:00:33 EEST",
+      "errorMessage": "Cannot invoke \"com.erp.fixtures.UserFixture$BusinessActor.username()\" because \"this.ownerActor\" is null java.lang.NullPointerException: Cannot invoke \"com.erp.fixtures.UserFixture$BusinessActor.username()\" because \"this.ownerActor\" is null at com.erp.tests.ui.DisassembleBatchNumberUiTest.prepareSession(DisassembleBatchNumberUiTest.java:85) at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104) at java.base/java.lang.reflect.Method.invoke(Method.java:565) at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141) at org.testng.internal.invokers.MethodInvocationHelper.invokeMethodConsideringTimeout(MethodInvocationHelper.java:71) at org.testng.internal.invokers.ConfigInvoker.invokeConfigurationMethod(ConfigInvoker.java:400) at org.testng.internal.invokers.ConfigInvoker.invokeConfigurations(ConfigInvoker.java:333) at org.testng.internal.invokers.TestInvoker.runConfigMethods(TestInvoker.java:833) at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:600) at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230) at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63) at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:992) at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203) at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWor",
+      "sourceReport": "target\\batch-autonumber-dev-network\\surefire-reports\\testng-results.xml"
+    },
+    {
+      "testCaseId": "TC-UI-DIS-BATCH-005",
+      "method": "changingLocationUpdatesOnlyAutomaticNumber",
+      "class": "com.erp.tests.ui.DisassembleBatchNumberUiTest",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "executedAt": "2026-10-16T14:00:33 EEST",
+      "errorMessage": "Cannot invoke \"com.erp.fixtures.UserFixture$BusinessActor.username()\" because \"this.ownerActor\" is null java.lang.NullPointerException: Cannot invoke \"com.erp.fixtures.UserFixture$BusinessActor.username()\" because \"this.ownerActor\" is null at com.erp.tests.ui.DisassembleBatchNumberUiTest.prepareSession(DisassembleBatchNumberUiTest.java:85) at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104) at java.base/java.lang.reflect.Method.invoke(Method.java:565) at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141) at org.testng.internal.invokers.MethodInvocationHelper.invokeMethodConsideringTimeout(MethodInvocationHelper.java:71) at org.testng.internal.invokers.ConfigInvoker.invokeConfigurationMethod(ConfigInvoker.java:400) at org.testng.internal.invokers.ConfigInvoker.invokeConfigurations(ConfigInvoker.java:333) at org.testng.internal.invokers.TestInvoker.runConfigMethods(TestInvoker.java:833) at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:600) at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230) at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63) at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:992) at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203) at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWor",
+      "sourceReport": "target\\batch-autonumber-dev-network\\surefire-reports\\testng-results.xml"
+    },
+    {
+      "testCaseId": "TC-UI-PROD-BATCH-001",
+      "method": "nonEmptyBatchAutofillsAndLocksRecipe",
+      "class": "com.erp.tests.ui.ProductionBatchRecipeConsistencyUiTest",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "executedAt": "2026-10-16T14:01:05 EEST",
+      "errorMessage": "Fixture setup critical failure: Create tech map (status=400, body={\"errors\":[{\"field\":\"name\",\"messages\":[\"Ім'я технологічної карти вже існує в системі\"]}]}, request=Request method: POST Request URI: https://dev.cukerochka.sbs/server/api/v1/technological-maps Proxy: <none> Request params: <none> Query params: <none> Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=application/json Cookies: <redacted> Multiparts: <none> Body: { \"name\": \"AltGroup-TM-1792148455282\", \"type\": \"PRODUCTION\", \"input\": [ { \"resourceId\": 4675, \"amount\": 1.0, \"batchUuid\": null, \"batches\": null } ], \"output\": [ { \"resourceId\": 4678, \"amount\": 1.0, \"batchUuid\": null, \"batches\": null } ], \"storageIds\": [ 3656 ], \"groups\": [ { \"id\": 324, \"name\": \"Клей\", \"alternativeResources\": [ { \"id\": 676, \"resourceId\": 4676, \"amount\": 2.0, \"isDefault\": true }, { \"id\": 677, \"resourceId\": 4677, \"amount\": 2.5, \"isDefault\": false } ] } ] }) java.lang.RuntimeException: Fixture setup critical failure: Create tech map (status=400, body={\"errors\":[{\"field\":\"name\",\"messages\":[\"Ім'я технологічної карти вже існує в системі\"]}]}, request=Request method: POST Request URI: https://dev.cukerochka.sbs/server/api/v1/technological-maps Proxy: <none> Request params: <none> Query params: <none> Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=application/json Cookies",
+      "sourceReport": "target\\batch-autonumber-dev-network\\surefire-reports\\testng-results.xml"
+    },
+    {
+      "testCaseId": "TC-UI-PROD-BATCH-002",
+      "method": "emptyBatchLeavesRecipeFieldsEditable",
+      "class": "com.erp.tests.ui.ProductionBatchRecipeConsistencyUiTest",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "executedAt": "2026-10-16T14:01:11 EEST",
+      "errorMessage": "Fixture setup critical failure: Create tech map (status=400, body={\"errors\":[{\"field\":\"name\",\"messages\":[\"Ім'я технологічної карти вже існує в системі\"]}]}, request=Request method: POST Request URI: https://dev.cukerochka.sbs/server/api/v1/technological-maps Proxy: <none> Request params: <none> Query params: <none> Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=application/json Cookies: <redacted> Multiparts: <none> Body: { \"name\": \"AltGroup-TM-1792148455282\", \"type\": \"PRODUCTION\", \"input\": [ { \"resourceId\": 4675, \"amount\": 1.0, \"batchUuid\": null, \"batches\": null } ], \"output\": [ { \"resourceId\": 4678, \"amount\": 1.0, \"batchUuid\": null, \"batches\": null } ], \"storageIds\": [ 3656 ], \"groups\": [ { \"id\": 324, \"name\": \"Клей\", \"alternativeResources\": [ { \"id\": 676, \"resourceId\": 4676, \"amount\": 2.0, \"isDefault\": true }, { \"id\": 677, \"resourceId\": 4677, \"amount\": 2.5, \"isDefault\": false } ] } ] }) java.lang.RuntimeException: Fixture setup critical failure: Create tech map (status=400, body={\"errors\":[{\"field\":\"name\",\"messages\":[\"Ім'я технологічної карти вже існує в системі\"]}]}, request=Request method: POST Request URI: https://dev.cukerochka.sbs/server/api/v1/technological-maps Proxy: <none> Request params: <none> Query params: <none> Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=application/json Cookies",
+      "sourceReport": "target\\batch-autonumber-dev-network\\surefire-reports\\testng-results.xml"
+    },
+    {
+      "testCaseId": "TC-UI-PROD-BATCH-003",
+      "method": "switchingToEmptyBatchUnlocksAndRetainsRecipe",
+      "class": "com.erp.tests.ui.ProductionBatchRecipeConsistencyUiTest",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "executedAt": "2026-10-16T14:01:16 EEST",
+      "errorMessage": "Fixture setup critical failure: Create tech map (status=400, body={\"errors\":[{\"field\":\"name\",\"messages\":[\"Ім'я технологічної карти вже існує в системі\"]}]}, request=Request method: POST Request URI: https://dev.cukerochka.sbs/server/api/v1/technological-maps Proxy: <none> Request params: <none> Query params: <none> Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=application/json Cookies: <redacted> Multiparts: <none> Body: { \"name\": \"AltGroup-TM-1792148455282\", \"type\": \"PRODUCTION\", \"input\": [ { \"resourceId\": 4675, \"amount\": 1.0, \"batchUuid\": null, \"batches\": null } ], \"output\": [ { \"resourceId\": 4678, \"amount\": 1.0, \"batchUuid\": null, \"batches\": null } ], \"storageIds\": [ 3656 ], \"groups\": [ { \"id\": 324, \"name\": \"Клей\", \"alternativeResources\": [ { \"id\": 676, \"resourceId\": 4676, \"amount\": 2.0, \"isDefault\": true }, { \"id\": 677, \"resourceId\": 4677, \"amount\": 2.5, \"isDefault\": false } ] } ] }) java.lang.RuntimeException: Fixture setup critical failure: Create tech map (status=400, body={\"errors\":[{\"field\":\"name\",\"messages\":[\"Ім'я технологічної карти вже існує в системі\"]}]}, request=Request method: POST Request URI: https://dev.cukerochka.sbs/server/api/v1/technological-maps Proxy: <none> Request params: <none> Query params: <none> Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=application/json Cookies",
+      "sourceReport": "target\\batch-autonumber-dev-network\\surefire-reports\\testng-results.xml"
+    },
+    {
+      "testCaseId": "TC-UI-PROD-BATCH-004",
+      "method": "switchingToAnotherNonEmptyBatchAppliesItsRecipe",
+      "class": "com.erp.tests.ui.ProductionBatchRecipeConsistencyUiTest",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "executedAt": "2026-10-16T14:01:21 EEST",
+      "errorMessage": "Fixture setup critical failure: Create tech map (status=400, body={\"errors\":[{\"field\":\"name\",\"messages\":[\"Ім'я технологічної карти вже існує в системі\"]}]}, request=Request method: POST Request URI: https://dev.cukerochka.sbs/server/api/v1/technological-maps Proxy: <none> Request params: <none> Query params: <none> Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=application/json Cookies: <redacted> Multiparts: <none> Body: { \"name\": \"AltGroup-TM-1792148455282\", \"type\": \"PRODUCTION\", \"input\": [ { \"resourceId\": 4675, \"amount\": 1.0, \"batchUuid\": null, \"batches\": null } ], \"output\": [ { \"resourceId\": 4678, \"amount\": 1.0, \"batchUuid\": null, \"batches\": null } ], \"storageIds\": [ 3656 ], \"groups\": [ { \"id\": 324, \"name\": \"Клей\", \"alternativeResources\": [ { \"id\": 676, \"resourceId\": 4676, \"amount\": 2.0, \"isDefault\": true }, { \"id\": 677, \"resourceId\": 4677, \"amount\": 2.5, \"isDefault\": false } ] } ] }) java.lang.RuntimeException: Fixture setup critical failure: Create tech map (status=400, body={\"errors\":[{\"field\":\"name\",\"messages\":[\"Ім'я технологічної карти вже існує в системі\"]}]}, request=Request method: POST Request URI: https://dev.cukerochka.sbs/server/api/v1/technological-maps Proxy: <none> Request params: <none> Query params: <none> Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=application/json Cookies",
+      "sourceReport": "target\\batch-autonumber-dev-network\\surefire-reports\\testng-results.xml"
+    },
+    {
+      "testCaseId": "TC-UI-PROD-BATCH-005",
+      "method": "editFormDisablesTechMapAndBatchNumber",
+      "class": "com.erp.tests.ui.ProductionBatchRecipeConsistencyUiTest",
+      "status": "SKIPPED",
+      "durationMs": 1,
+      "executedAt": "2026-10-16T14:01:26 EEST",
+      "errorMessage": "Fixture setup critical failure: Create tech map (status=400, body={\"errors\":[{\"field\":\"name\",\"messages\":[\"Ім'я технологічної карти вже існує в системі\"]}]}, request=Request method: POST Request URI: https://dev.cukerochka.sbs/server/api/v1/technological-maps Proxy: <none> Request params: <none> Query params: <none> Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=application/json Cookies: <redacted> Multiparts: <none> Body: { \"name\": \"AltGroup-TM-1792148455282\", \"type\": \"PRODUCTION\", \"input\": [ { \"resourceId\": 4675, \"amount\": 1.0, \"batchUuid\": null, \"batches\": null } ], \"output\": [ { \"resourceId\": 4678, \"amount\": 1.0, \"batchUuid\": null, \"batches\": null } ], \"storageIds\": [ 3656 ], \"groups\": [ { \"id\": 324, \"name\": \"Клей\", \"alternativeResources\": [ { \"id\": 676, \"resourceId\": 4676, \"amount\": 2.0, \"isDefault\": true }, { \"id\": 677, \"resourceId\": 4677, \"amount\": 2.5, \"isDefault\": false } ] } ] }) java.lang.RuntimeException: Fixture setup critical failure: Create tech map (status=400, body={\"errors\":[{\"field\":\"name\",\"messages\":[\"Ім'я технологічної карти вже існує в системі\"]}]}, request=Request method: POST Request URI: https://dev.cukerochka.sbs/server/api/v1/technological-maps Proxy: <none> Request params: <none> Query params: <none> Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=application/json Cookies",
+      "sourceReport": "target\\batch-autonumber-dev-network\\surefire-reports\\testng-results.xml"
+    },
+    {
+      "testCaseId": "TC-UI-PROD-BATCH-006",
+      "method": "defaultBatchNumberIncludesSelectedProduct",
+      "class": "com.erp.tests.ui.ProductionBatchRecipeConsistencyUiTest",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "executedAt": "2026-10-16T14:01:31 EEST",
+      "errorMessage": "Fixture setup critical failure: Create tech map (status=400, body={\"errors\":[{\"field\":\"name\",\"messages\":[\"Ім'я технологічної карти вже існує в системі\"]}]}, request=Request method: POST Request URI: https://dev.cukerochka.sbs/server/api/v1/technological-maps Proxy: <none> Request params: <none> Query params: <none> Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=application/json Cookies: <redacted> Multiparts: <none> Body: { \"name\": \"AltGroup-TM-1792148455282\", \"type\": \"PRODUCTION\", \"input\": [ { \"resourceId\": 4675, \"amount\": 1.0, \"batchUuid\": null, \"batches\": null } ], \"output\": [ { \"resourceId\": 4678, \"amount\": 1.0, \"batchUuid\": null, \"batches\": null } ], \"storageIds\": [ 3656 ], \"groups\": [ { \"id\": 324, \"name\": \"Клей\", \"alternativeResources\": [ { \"id\": 676, \"resourceId\": 4676, \"amount\": 2.0, \"isDefault\": true }, { \"id\": 677, \"resourceId\": 4677, \"amount\": 2.5, \"isDefault\": false } ] } ] }) java.lang.RuntimeException: Fixture setup critical failure: Create tech map (status=400, body={\"errors\":[{\"field\":\"name\",\"messages\":[\"Ім'я технологічної карти вже існує в системі\"]}]}, request=Request method: POST Request URI: https://dev.cukerochka.sbs/server/api/v1/technological-maps Proxy: <none> Request params: <none> Query params: <none> Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=application/json Cookies",
+      "sourceReport": "target\\batch-autonumber-dev-network\\surefire-reports\\testng-results.xml"
+    },
+    {
+      "testCaseId": "TC-UI-PROD-BATCH-007",
+      "method": "selectingProductKeepsManualBatchNumber",
+      "class": "com.erp.tests.ui.ProductionBatchRecipeConsistencyUiTest",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "executedAt": "2026-10-16T14:01:35 EEST",
+      "errorMessage": "Fixture setup critical failure: Create tech map (status=400, body={\"errors\":[{\"field\":\"name\",\"messages\":[\"Ім'я технологічної карти вже існує в системі\"]}]}, request=Request method: POST Request URI: https://dev.cukerochka.sbs/server/api/v1/technological-maps Proxy: <none> Request params: <none> Query params: <none> Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=application/json Cookies: <redacted> Multiparts: <none> Body: { \"name\": \"AltGroup-TM-1792148455282\", \"type\": \"PRODUCTION\", \"input\": [ { \"resourceId\": 4675, \"amount\": 1.0, \"batchUuid\": null, \"batches\": null } ], \"output\": [ { \"resourceId\": 4678, \"amount\": 1.0, \"batchUuid\": null, \"batches\": null } ], \"storageIds\": [ 3656 ], \"groups\": [ { \"id\": 324, \"name\": \"Клей\", \"alternativeResources\": [ { \"id\": 676, \"resourceId\": 4676, \"amount\": 2.0, \"isDefault\": true }, { \"id\": 677, \"resourceId\": 4677, \"amount\": 2.5, \"isDefault\": false } ] } ] }) java.lang.RuntimeException: Fixture setup critical failure: Create tech map (status=400, body={\"errors\":[{\"field\":\"name\",\"messages\":[\"Ім'я технологічної карти вже існує в системі\"]}]}, request=Request method: POST Request URI: https://dev.cukerochka.sbs/server/api/v1/technological-maps Proxy: <none> Request params: <none> Query params: <none> Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=application/json Cookies",
+      "sourceReport": "target\\batch-autonumber-dev-network\\surefire-reports\\testng-results.xml"
+    },
+    {
+      "testCaseId": "TC-UI-PROD-BATCH-008",
+      "method": "changingDateRegeneratesBatchNumber",
+      "class": "com.erp.tests.ui.ProductionBatchRecipeConsistencyUiTest",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "executedAt": "2026-10-16T14:01:40 EEST",
+      "errorMessage": "Fixture setup critical failure: Create tech map (status=400, body={\"errors\":[{\"field\":\"name\",\"messages\":[\"Ім'я технологічної карти вже існує в системі\"]}]}, request=Request method: POST Request URI: https://dev.cukerochka.sbs/server/api/v1/technological-maps Proxy: <none> Request params: <none> Query params: <none> Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=application/json Cookies: <redacted> Multiparts: <none> Body: { \"name\": \"AltGroup-TM-1792148455282\", \"type\": \"PRODUCTION\", \"input\": [ { \"resourceId\": 4675, \"amount\": 1.0, \"batchUuid\": null, \"batches\": null } ], \"output\": [ { \"resourceId\": 4678, \"amount\": 1.0, \"batchUuid\": null, \"batches\": null } ], \"storageIds\": [ 3656 ], \"groups\": [ { \"id\": 324, \"name\": \"Клей\", \"alternativeResources\": [ { \"id\": 676, \"resourceId\": 4676, \"amount\": 2.0, \"isDefault\": true }, { \"id\": 677, \"resourceId\": 4677, \"amount\": 2.5, \"isDefault\": false } ] } ] }) java.lang.RuntimeException: Fixture setup critical failure: Create tech map (status=400, body={\"errors\":[{\"field\":\"name\",\"messages\":[\"Ім'я технологічної карти вже існує в системі\"]}]}, request=Request method: POST Request URI: https://dev.cukerochka.sbs/server/api/v1/technological-maps Proxy: <none> Request params: <none> Query params: <none> Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=application/json Cookies",
+      "sourceReport": "target\\batch-autonumber-dev-network\\surefire-reports\\testng-results.xml"
+    },
+    {
+      "testCaseId": "TC-UI-PROD-BATCH-009",
+      "method": "changingLocationPreservesManualBatchNumber",
+      "class": "com.erp.tests.ui.ProductionBatchRecipeConsistencyUiTest",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "executedAt": "2026-10-16T14:01:45 EEST",
+      "errorMessage": "Fixture setup critical failure: Create tech map (status=400, body={\"errors\":[{\"field\":\"name\",\"messages\":[\"Ім'я технологічної карти вже існує в системі\"]}]}, request=Request method: POST Request URI: https://dev.cukerochka.sbs/server/api/v1/technological-maps Proxy: <none> Request params: <none> Query params: <none> Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=application/json Cookies: <redacted> Multiparts: <none> Body: { \"name\": \"AltGroup-TM-1792148455282\", \"type\": \"PRODUCTION\", \"input\": [ { \"resourceId\": 4675, \"amount\": 1.0, \"batchUuid\": null, \"batches\": null } ], \"output\": [ { \"resourceId\": 4678, \"amount\": 1.0, \"batchUuid\": null, \"batches\": null } ], \"storageIds\": [ 3656 ], \"groups\": [ { \"id\": 324, \"name\": \"Клей\", \"alternativeResources\": [ { \"id\": 676, \"resourceId\": 4676, \"amount\": 2.0, \"isDefault\": true }, { \"id\": 677, \"resourceId\": 4677, \"amount\": 2.5, \"isDefault\": false } ] } ] }) java.lang.RuntimeException: Fixture setup critical failure: Create tech map (status=400, body={\"errors\":[{\"field\":\"name\",\"messages\":[\"Ім'я технологічної карти вже існує в системі\"]}]}, request=Request method: POST Request URI: https://dev.cukerochka.sbs/server/api/v1/technological-maps Proxy: <none> Request params: <none> Query params: <none> Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=application/json Cookies",
+      "sourceReport": "target\\batch-autonumber-dev-network\\surefire-reports\\testng-results.xml"
+    },
+    {
+      "testCaseId": "TC-UI-PROD-BATCH-010",
+      "method": "switchingTechMapsReplacesSuffixWithoutAccumulation",
+      "class": "com.erp.tests.ui.ProductionBatchRecipeConsistencyUiTest",
+      "status": "SKIPPED",
+      "durationMs": 5,
+      "executedAt": "2026-10-16T14:01:49 EEST",
+      "errorMessage": "Fixture setup critical failure: Create tech map (status=400, body={\"errors\":[{\"field\":\"name\",\"messages\":[\"Ім'я технологічної карти вже існує в системі\"]}]}, request=Request method: POST Request URI: https://dev.cukerochka.sbs/server/api/v1/technological-maps Proxy: <none> Request params: <none> Query params: <none> Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=application/json Cookies: <redacted> Multiparts: <none> Body: { \"name\": \"AltGroup-TM-1792148455282\", \"type\": \"PRODUCTION\", \"input\": [ { \"resourceId\": 4675, \"amount\": 1.0, \"batchUuid\": null, \"batches\": null } ], \"output\": [ { \"resourceId\": 4678, \"amount\": 1.0, \"batchUuid\": null, \"batches\": null } ], \"storageIds\": [ 3656 ], \"groups\": [ { \"id\": 324, \"name\": \"Клей\", \"alternativeResources\": [ { \"id\": 676, \"resourceId\": 4676, \"amount\": 2.0, \"isDefault\": true }, { \"id\": 677, \"resourceId\": 4677, \"amount\": 2.5, \"isDefault\": false } ] } ] }) java.lang.RuntimeException: Fixture setup critical failure: Create tech map (status=400, body={\"errors\":[{\"field\":\"name\",\"messages\":[\"Ім'я технологічної карти вже існує в системі\"]}]}, request=Request method: POST Request URI: https://dev.cukerochka.sbs/server/api/v1/technological-maps Proxy: <none> Request params: <none> Query params: <none> Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=application/json Cookies",
+      "sourceReport": "target\\batch-autonumber-dev-network\\surefire-reports\\testng-results.xml"
+    },
+    {
+      "testCaseId": "TC-UI-PROD-BATCH-011",
+      "method": "twoTechMapsOnSameDayPersistSeparateBatches",
+      "class": "com.erp.tests.ui.ProductionBatchRecipeConsistencyUiTest",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "executedAt": "2026-10-16T14:01:54 EEST",
+      "errorMessage": "Fixture setup critical failure: Create tech map (status=400, body={\"errors\":[{\"field\":\"name\",\"messages\":[\"Ім'я технологічної карти вже існує в системі\"]}]}, request=Request method: POST Request URI: https://dev.cukerochka.sbs/server/api/v1/technological-maps Proxy: <none> Request params: <none> Query params: <none> Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=application/json Cookies: <redacted> Multiparts: <none> Body: { \"name\": \"AltGroup-TM-1792148455282\", \"type\": \"PRODUCTION\", \"input\": [ { \"resourceId\": 4675, \"amount\": 1.0, \"batchUuid\": null, \"batches\": null } ], \"output\": [ { \"resourceId\": 4678, \"amount\": 1.0, \"batchUuid\": null, \"batches\": null } ], \"storageIds\": [ 3656 ], \"groups\": [ { \"id\": 324, \"name\": \"Клей\", \"alternativeResources\": [ { \"id\": 676, \"resourceId\": 4676, \"amount\": 2.0, \"isDefault\": true }, { \"id\": 677, \"resourceId\": 4677, \"amount\": 2.5, \"isDefault\": false } ] } ] }) java.lang.RuntimeException: Fixture setup critical failure: Create tech map (status=400, body={\"errors\":[{\"field\":\"name\",\"messages\":[\"Ім'я технологічної карти вже існує в системі\"]}]}, request=Request method: POST Request URI: https://dev.cukerochka.sbs/server/api/v1/technological-maps Proxy: <none> Request params: <none> Query params: <none> Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=application/json Cookies",
+      "sourceReport": "target\\batch-autonumber-dev-network\\surefire-reports\\testng-results.xml"
+    },
+    {
+      "testCaseId": "TC-UI-PROD-BATCH-012",
+      "method": "singleTechMapAndProductChangeKeepCorrectNumber",
+      "class": "com.erp.tests.ui.ProductionBatchRecipeConsistencyUiTest",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "executedAt": "2026-10-16T14:01:58 EEST",
+      "errorMessage": "Fixture setup critical failure: Create tech map (status=400, body={\"errors\":[{\"field\":\"name\",\"messages\":[\"Ім'я технологічної карти вже існує в системі\"]}]}, request=Request method: POST Request URI: https://dev.cukerochka.sbs/server/api/v1/technological-maps Proxy: <none> Request params: <none> Query params: <none> Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=application/json Cookies: <redacted> Multiparts: <none> Body: { \"name\": \"AltGroup-TM-1792148455282\", \"type\": \"PRODUCTION\", \"input\": [ { \"resourceId\": 4675, \"amount\": 1.0, \"batchUuid\": null, \"batches\": null } ], \"output\": [ { \"resourceId\": 4678, \"amount\": 1.0, \"batchUuid\": null, \"batches\": null } ], \"storageIds\": [ 3656 ], \"groups\": [ { \"id\": 324, \"name\": \"Клей\", \"alternativeResources\": [ { \"id\": 676, \"resourceId\": 4676, \"amount\": 2.0, \"isDefault\": true }, { \"id\": 677, \"resourceId\": 4677, \"amount\": 2.5, \"isDefault\": false } ] } ] }) java.lang.RuntimeException: Fixture setup critical failure: Create tech map (status=400, body={\"errors\":[{\"field\":\"name\",\"messages\":[\"Ім'я технологічної карти вже існує в системі\"]}]}, request=Request method: POST Request URI: https://dev.cukerochka.sbs/server/api/v1/technological-maps Proxy: <none> Request params: <none> Query params: <none> Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=application/json Cookies",
+      "sourceReport": "target\\batch-autonumber-dev-network\\surefire-reports\\testng-results.xml"
+    }
+  ],
+  "counts": {
+    "SKIPPED": 18,
+    "PASS": 10
+  }
+}

@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="Failed suite [Resource dictionary Excel export]" guice-stage="DEVELOPMENT" verbose="0">
+  <listeners>
+    <listener class-name="com.erp.listeners.TcmScopeListener"/>
+    <listener class-name="com.erp.listeners.TcmReportListener"/>
+    <listener class-name="com.erp.listeners.RunProgressListener"/>
+    <listener class-name="com.erp.listeners.TestCaseIdListener"/>
+  </listeners>
+  <test thread-count="5" name="ID first column, real resource IDs, legacy metadata and UI download(failed)" verbose="0">
+    <classes>
+      <class name="com.erp.tests.ui.ResourceExcelExportUiTest">
+        <methods>
+          <include name="baseTestClassSetup"/>
+          <include name="classTeardown"/>
+          <include name="globalTeardown"/>
+          <include name="resourcesDownloadHasIdAsFirstColumn"/>
+          <include name="testSetup"/>
+          <include name="testTeardown"/>
+          <include name="cleanupExportResources"/>
+          <include name="globalSetup"/>
+          <include name="uiTestTeardown"/>
+        </methods>
+      </class> <!-- com.erp.tests.ui.ResourceExcelExportUiTest -->
+      <class name="com.erp.tests.functional.resource.ResourceExcelExportApiTest">
+        <methods>
+          <include name="classTeardown"/>
+          <include name="globalTeardown"/>
+          <include name="arrangeExportResources"/>
+          <include name="testTeardown"/>
+          <include name="cleanupExportResources"/>
+          <include name="testSetup"/>
+          <include name="globalSetup"/>
+          <include name="idsMatchResourcesAndDoNotShiftMetadata"/>
+          <include name="setupFunctionalContext"/>
+          <include name="baseTestClassSetup"/>
+        </methods>
+      </class> <!-- com.erp.tests.functional.resource.ResourceExcelExportApiTest -->
+    </classes>
+  </test> <!-- ID first column, real resource IDs, legacy metadata and UI download(failed) -->
+</suite> <!-- Failed suite [Resource dictionary Excel export] -->

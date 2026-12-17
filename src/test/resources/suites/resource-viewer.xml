@@ -33,6 +33,7 @@
             <class name="com.erp.tests.functional.resource_viewer.ResourceViewerFilterApiTest"/>
             <class name="com.erp.tests.functional.resource_viewer.ResourceViewerExportApiTest"/>
             <class name="com.erp.tests.functional.resource_viewer.ResourceViewerNamedListsApiTest"/>
+            <class name="com.erp.tests.functional.resource_viewer.ResourceViewerInvoiceApiTest"/>
         </classes>
     </test>
 
@@ -40,6 +41,7 @@
         <classes>
             <class name="com.erp.tests.ui.ResourceViewerUiTest"/>
             <class name="com.erp.tests.ui.ResourceViewerNamedListsUiTest"/>
+            <class name="com.erp.tests.ui.ResourceViewerInvoiceUiTest"/>
             <class name="com.erp.tests.ui.ResourceAutocompleteUiTest"/>
         </classes>
     </test>

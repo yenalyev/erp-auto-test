@@ -1,0 +1,5 @@
+# Create invoice
+
+```
+{"id":75,"supplier":{"id":15962,"name":"invoice-import-control-loc_1797001823304_T3"},"number":"IP5cd2008598a7-sum-control","documentDate":"2026-12-11","status":"DRAFT","comment":null,"services":[{"id":15963,"name":"IP5cd2008598a7-service-loc_1797001828655_T3"}],"lines":[{"id":82,"position":0,"kind":"RESOURCE","resourceId":17873,"equipmentModelId":null,"itemName":"IP5cd2008598a7 Alpha","unit":"шт","accResourceId":null,"amount":1.0,"unitPrice":null,"nomenclatureCode":null,"documentUnit":null,"grade":null,"sum":null,"matched":0,"matches":[],"units":[]}],"files":[{"id":28,"name":"invoice.png","contentType":"image/png","createdAt":"2026-12-11T15:10:29.125431704Z","createdBy":"vector"}],"declared":1.0,"matched":0,"unit":"шт","awaitingGoods":false,"closedAt":null,"closedBy":null,"cancelledAt":null,"cancelledBy":null,"createdAt":"2026-12-11T15:10:29.117842302Z","createdBy":"vector","version":1,"operations":["EDIT","IDENTIFY","DELETE","ENTER","MATCH","CANCEL"],"closeBlockedBy":"FORBIDDEN","reopened":false,"sourceReceipt":null,"review":{"ready":false,"attention":[],"incompleteKits":[]}}
+```

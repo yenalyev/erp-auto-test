@@ -1,0 +1,16 @@
+HTTP/1.1 200 OK
+Cache-Control=no-cache, no-store, max-age=0, must-revalidate
+Content-Length=728
+Content-Type=application/json
+Date=Mon, 23 Nov 2026 15:26:55 GMT
+Expires=0
+Pragma=no-cache
+Strict-Transport-Security=max-age=31536000 ; includeSubDomains
+Vary=Origin
+Vary=Access-Control-Request-Method
+Vary=Access-Control-Request-Headers
+X-Content-Type-Options=nosniff
+X-Frame-Options=DENY
+X-Xss-Protection=0
+
+[{"id":4582,"userId":"13c4ede2-b9df-4083-94a1-55150c395637","username":"autotest-business-unit-owner-fdddd48cd5bd","role":{"id":3,"name":"Керівник локації"},"permissionKey":null,"name":"Керівник локації","targetScopeKind":"LOCATION","scopeKind":"LOCATION","storage":{"id":7265,"name":"order-merge-603ba23f-9310-4632-aac5-b4132f1b6b39-gathering-H--loc_1795447534321_T1"},"storageKinds":null,"storagePath":" Цукрарня › ПМ Консерва ХХХ › order-merge-603ba23f-9310-4632-aac5-b4132f1b6b39-ready-parent--loc_1795447533990_T1","coveredCount":1,"comment":"Automated test fixture","createdBy":"vector","createdAt":"2026-11-23T15:26:55.340152810Z","revokedAt":null,"revokedBy":null}]

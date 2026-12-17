@@ -1,0 +1,77 @@
+Request method:	POST
+Request URI:	https://dev.cukerochka.sbs/server/api/v1/global-plans/78/generate
+Proxy:			<none>
+Request params:	<none>
+Query params:	<none>
+Form params:	<none>
+Path params:	<none>
+Headers:		Accept=application/json, application/javascript, text/javascript, text/json
+				Content-Type=application/json
+Cookies: <redacted>
+Multiparts:		<none>
+Body:
+{
+    "takeGenerated": [
+        
+    ],
+    "blocks": [
+        {
+            "items": [
+                {
+                    "resourceId": 7042,
+                    "assignments": [
+                        {
+                            "storageId": 7128,
+                            "technologicalMapId": 3040,
+                            "amount": 10
+                        }
+                    ]
+                },
+                {
+                    "resourceId": 7044,
+                    "assignments": [
+                        {
+                            "storageId": 7129,
+                            "technologicalMapId": 3042,
+                            "amount": 5
+                        }
+                    ]
+                },
+                {
+                    "resourceId": 7045,
+                    "assignments": [
+                        {
+                            "storageId": 7129,
+                            "technologicalMapId": 3043,
+                            "amount": 6
+                        }
+                    ]
+                },
+                {
+                    "resourceId": 7046,
+                    "assignments": [
+                        {
+                            "storageId": 7129,
+                            "technologicalMapId": 3044,
+                            "amount": 7
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "items": [
+                {
+                    "resourceId": 7043,
+                    "assignments": [
+                        {
+                            "storageId": 7128,
+                            "technologicalMapId": 3041,
+                            "amount": 20
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

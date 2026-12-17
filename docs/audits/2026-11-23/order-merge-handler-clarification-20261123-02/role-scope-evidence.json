@@ -1,0 +1,69 @@
+[
+  {
+    "name": "[TC-ORD-MERGE-API-002] handlerLocationHeadCanMerge",
+    "result": "failed",
+    "resultFile": "order-merge-handler-dev-20261123-05/evidence/a3f293b4-6cd5-409e-bfea-07d981472b7d-result.json",
+    "attachments": [
+      {
+        "name": "TC-ORD-MERGE-API-002 - failure",
+        "file": "order-merge-handler-dev-20261123-05/evidence/84c47ead-9657-4aa5-8e62-a91e42d6b03a-attachment.png"
+      },
+      {
+        "name": "Requester versus gathering handler",
+        "file": "order-merge-handler-dev-20261123-05/evidence/028bcae4-126e-44d6-a2a8-1b009fd011cc-attachment.txt",
+        "text": "{requesterId=7260, gatheringId=7265, headLocationIds=[7265], sourceOrderIds=[188, 189]}"
+      },
+      {
+        "name": "Scoped head effective permissions",
+        "file": "order-merge-handler-dev-20261123-05/evidence/b78382d0-da10-45ca-8589-1185c64124d1-attachment.txt",
+        "text": "UserMeResponse(username=autotest-business-unit-owner-fdddd48cd5bd, name=Autotest BUSINESS_UNIT_OWNER, rank=null, permissions=[business-unit-alert::create, business-unit-alert::delete, business-unit-alert::read, business-unit-alert::update, business-unit-alert::view, business-unit-list::read, defect::create, defect::delete, defect::dispose, defect::read, defect::update, defect::view, disassemble-list::read, disassemble::create, disassemble::delete, disassemble::update, disassemble::view, employee-list::read, employee::create, employee::delete, employee::update, employee::view, equipment-assignment::update, equipment-category-list::read, equipment-category::view, equipment::create, equipment::read, equipment::update, equipment::view, fly-point-relocation::create, fly-point::read, incident::create, incident::delete, incident::view, inventory-list::read, inventory-processes::view, inventory-write-off::read, inventory-write-off::update, inventory::create, inventory::delete, inventory::update, inventory::view, location-request::create, location-request::read, location-request::respond, location-request::view, low-value-write-off::create, low-value-write-off::delete, low-value-write-off::read, low-value-write-off::update, measurement-unit-list::read, measurement-unit::view, non-series-production::create, non-series-production::delete, non-series-production::read, non-series-production::update, non-series-production::view, order::create, order::read, order::update, order::view, plan-distribution::update, plan-list::read, plan::create, plan::delete, plan::update, plan::view, production-list::read, production-order::read, production-order::tasks, production::create, production::delete, production::update, production::view, project-production-template::create, project-production-template::delete, project-production-template::read, project-production-template::update, project-production-template::view, project-production::create, project-production::delete, project-production::read, project-production::update, project-production::view, relocation-active::update, relocation-list::read, relocation::create, relocation::delete, relocation::update, relocation::view, resource-batch-selection::update, resource-category-list::read, resource-category::view, resource-change-request::create, resource-change-request::read, resource-list::read, resource-operation-history::read, resource-operation-history::view, resource-reconciliation::read, resource-reconciliation::view, resource::view, shift-list::read, shift::create, shift::delete, shift::read, shift::update, shift::view, statistics-plan-execution::read, statistics-plan-execution::view, statistics-plan::read, statistics-plan::view, tech-map-change-request::create, tech-map-change-request::read, tech-map-list::read, tech-map::create, tech-map::delete, tech-map::update, tech-map::view], allowedStorageIds=[7265], isAdmin=false, subscribedToNotifications=false, grants=[AccessGrantSummaryResponse(id=4582, name=Керівник локації, direct=false, scopeKind=LOCATION, storage=SimpleEntityResponse(id=7265, name=order-merge-603ba23f-9310-4632-aac5-b4132f1b6b39-gathering-H--loc_1795447534321_T1, notes=null))])"
+      }
+    ]
+  },
+  {
+    "name": "[TC-ORD-MERGE-API-011] handlerHeadCannotMergeOutsideGrantedLocation",
+    "result": "passed",
+    "resultFile": "order-merge-handler-dev-20261123-05/evidence/b333ce15-9bec-402d-b66c-f9faf0b024f5-result.json",
+    "attachments": [
+      {
+        "name": "TC-ORD-MERGE-API-011 - final state",
+        "file": "order-merge-handler-dev-20261123-05/evidence/6553c5be-3f1d-466c-8cc5-07ff120c9eb6-attachment.png"
+      },
+      {
+        "name": "Requester versus gathering handler",
+        "file": "order-merge-handler-dev-20261123-05/evidence/ee28f094-dfda-40d0-8249-17a8adfae066-attachment.txt",
+        "text": "{requesterId=7260, gatheringId=7265, headLocationIds=[7260], sourceOrderIds=[179, 180]}"
+      },
+      {
+        "name": "Scoped head effective permissions",
+        "file": "order-merge-handler-dev-20261123-05/evidence/8f3c280b-9525-44c3-a5bc-2044954a8b68-attachment.txt",
+        "text": "UserMeResponse(username=autotest-business-unit-owner-172afc3628de, name=Autotest BUSINESS_UNIT_OWNER, rank=null, permissions=[business-unit-alert::create, business-unit-alert::delete, business-unit-alert::read, business-unit-alert::update, business-unit-alert::view, business-unit-list::read, defect::create, defect::delete, defect::dispose, defect::read, defect::update, defect::view, disassemble-list::read, disassemble::create, disassemble::delete, disassemble::update, disassemble::view, employee-list::read, employee::create, employee::delete, employee::update, employee::view, equipment-assignment::update, equipment-category-list::read, equipment-category::view, equipment::create, equipment::read, equipment::update, equipment::view, fly-point-relocation::create, fly-point::read, incident::create, incident::delete, incident::view, inventory-list::read, inventory-processes::view, inventory-write-off::read, inventory-write-off::update, inventory::create, inventory::delete, inventory::update, inventory::view, location-request::create, location-request::read, location-request::respond, location-request::view, low-value-write-off::create, low-value-write-off::delete, low-value-write-off::read, low-value-write-off::update, measurement-unit-list::read, measurement-unit::view, non-series-production::create, non-series-production::delete, non-series-production::read, non-series-production::update, non-series-production::view, order::create, order::read, order::update, order::view, plan-distribution::update, plan-list::read, plan::create, plan::delete, plan::update, plan::view, production-list::read, production-order::read, production-order::tasks, production::create, production::delete, production::update, production::view, project-production-template::create, project-production-template::delete, project-production-template::read, project-production-template::update, project-production-template::view, project-production::create, project-production::delete, project-production::read, project-production::update, project-production::view, relocation-active::update, relocation-list::read, relocation::create, relocation::delete, relocation::update, relocation::view, resource-batch-selection::update, resource-category-list::read, resource-category::view, resource-change-request::create, resource-change-request::read, resource-list::read, resource-operation-history::read, resource-operation-history::view, resource-reconciliation::read, resource-reconciliation::view, resource::view, shift-list::read, shift::create, shift::delete, shift::read, shift::update, shift::view, statistics-plan-execution::read, statistics-plan-execution::view, statistics-plan::read, statistics-plan::view, tech-map-change-request::create, tech-map-change-request::read, tech-map-list::read, tech-map::create, tech-map::delete, tech-map::update, tech-map::view], allowedStorageIds=[7260], isAdmin=false, subscribedToNotifications=false, grants=[AccessGrantSummaryResponse(id=4580, name=Керівник локації, direct=false, scopeKind=LOCATION, storage=SimpleEntityResponse(id=7260, name=order-merge-603ba23f-9310-4632-aac5-b4132f1b6b39-requester-A--loc_1795447486421_T1, notes=null))])"
+      }
+    ]
+  },
+  {
+    "name": "[TC-ORD-MERGE-UI-004] handlerHeadSeesMergeControls",
+    "result": "failed",
+    "resultFile": "order-merge-handler-dev-20261123-05/evidence/dbac2b31-89c0-4f91-91c7-54f2c303f293-result.json",
+    "attachments": [
+      {
+        "name": "TC-ORD-MERGE-UI-004 — assigned gathering head controls",
+        "file": "order-merge-handler-dev-20261123-05/evidence/c624299c-cf79-4d13-9b3e-c6e484b0f82b-attachment.png"
+      },
+      {
+        "name": "TC-ORD-MERGE-UI-004 - failure",
+        "file": "order-merge-handler-dev-20261123-05/evidence/fae6359d-c063-4f9a-bd49-dd824e17fc46-attachment.png"
+      },
+      {
+        "name": "Requester versus gathering handler",
+        "file": "order-merge-handler-dev-20261123-05/evidence/10692421-7425-4065-be22-fcccbfd66876-attachment.txt",
+        "text": "{requesterId=7260, gatheringId=7265, headLocationIds=[7265], sourceOrderIds=[183, 184]}"
+      },
+      {
+        "name": "Scoped head effective permissions",
+        "file": "order-merge-handler-dev-20261123-05/evidence/330cbab2-c729-4893-966f-be0d9ef98531-attachment.txt",
+        "text": "UserMeResponse(username=autotest-business-unit-owner-fdddd48cd5bd, name=Autotest BUSINESS_UNIT_OWNER, rank=null, permissions=[business-unit-alert::create, business-unit-alert::delete, business-unit-alert::read, business-unit-alert::update, business-unit-alert::view, business-unit-list::read, defect::create, defect::delete, defect::dispose, defect::read, defect::update, defect::view, disassemble-list::read, disassemble::create, disassemble::delete, disassemble::update, disassemble::view, employee-list::read, employee::create, employee::delete, employee::update, employee::view, equipment-assignment::update, equipment-category-list::read, equipment-category::view, equipment::create, equipment::read, equipment::update, equipment::view, fly-point-relocation::create, fly-point::read, incident::create, incident::delete, incident::view, inventory-list::read, inventory-processes::view, inventory-write-off::read, inventory-write-off::update, inventory::create, inventory::delete, inventory::update, inventory::view, location-request::create, location-request::read, location-request::respond, location-request::view, low-value-write-off::create, low-value-write-off::delete, low-value-write-off::read, low-value-write-off::update, measurement-unit-list::read, measurement-unit::view, non-series-production::create, non-series-production::delete, non-series-production::read, non-series-production::update, non-series-production::view, order::create, order::read, order::update, order::view, plan-distribution::update, plan-list::read, plan::create, plan::delete, plan::update, plan::view, production-list::read, production-order::read, production-order::tasks, production::create, production::delete, production::update, production::view, project-production-template::create, project-production-template::delete, project-production-template::read, project-production-template::update, project-production-template::view, project-production::create, project-production::delete, project-production::read, project-production::update, project-production::view, relocation-active::update, relocation-list::read, relocation::create, relocation::delete, relocation::update, relocation::view, resource-batch-selection::update, resource-category-list::read, resource-category::view, resource-change-request::create, resource-change-request::read, resource-list::read, resource-operation-history::read, resource-operation-history::view, resource-reconciliation::read, resource-reconciliation::view, resource::view, shift-list::read, shift::create, shift::delete, shift::read, shift::update, shift::view, statistics-plan-execution::read, statistics-plan-execution::view, statistics-plan::read, statistics-plan::view, tech-map-change-request::create, tech-map-change-request::read, tech-map-list::read, tech-map::create, tech-map::delete, tech-map::update, tech-map::view], allowedStorageIds=[7265], isAdmin=false, subscribedToNotifications=false, grants=[AccessGrantSummaryResponse(id=4582, name=Керівник локації, direct=false, scopeKind=LOCATION, storage=SimpleEntityResponse(id=7265, name=order-merge-603ba23f-9310-4632-aac5-b4132f1b6b39-gathering-H--loc_1795447534321_T1, notes=null))])"
+      }
+    ]
+  }
+]

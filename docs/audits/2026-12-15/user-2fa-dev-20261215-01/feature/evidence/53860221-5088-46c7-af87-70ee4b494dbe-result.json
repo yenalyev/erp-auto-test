@@ -1,0 +1,470 @@
+{
+  "uuid": "53860221-5088-46c7-af87-70ee4b494dbe",
+  "historyId": "3987aa28b989f7ff2adfddc5696d6f6",
+  "fullName": "com.erp.tests.ui.UserMfaResetUiTest.readOnlyUserCannotSeeResetButton",
+  "labels": [
+    {
+      "name": "package",
+      "value": "com.erp.tests.ui.UserMfaResetUiTest"
+    },
+    {
+      "name": "testClass",
+      "value": "com.erp.tests.ui.UserMfaResetUiTest"
+    },
+    {
+      "name": "testMethod",
+      "value": "readOnlyUserCannotSeeResetButton"
+    },
+    {
+      "name": "parentSuite",
+      "value": "User two-factor reset"
+    },
+    {
+      "name": "suite",
+      "value": "Two-factor authentication reset API and UI"
+    },
+    {
+      "name": "subSuite",
+      "value": "com.erp.tests.ui.UserMfaResetUiTest"
+    },
+    {
+      "name": "host",
+      "value": "Laptop"
+    },
+    {
+      "name": "thread",
+      "value": "27788@Laptop.main(1)"
+    },
+    {
+      "name": "framework",
+      "value": "testng"
+    },
+    {
+      "name": "language",
+      "value": "java"
+    },
+    {
+      "name": "epic",
+      "value": "Administration"
+    },
+    {
+      "name": "feature",
+      "value": "Скинути 2FA"
+    },
+    {
+      "name": "testCaseId",
+      "value": "TC-UI-USR-2FA-004"
+    }
+  ],
+  "links": [
+    {
+      "name": "TestCase",
+      "url": "TC-UI-USR-2FA-004",
+      "type": "tms"
+    },
+    {
+      "name": "Картка тестового користувача",
+      "url": "https://dev.cukerochka.sbs/users/252ef94e-a444-45e0-a6fb-7cf8dd12f82b"
+    }
+  ],
+  "name": "[TC-UI-USR-2FA-004] readOnlyUserCannotSeeResetButton",
+  "status": "passed",
+  "statusDetails": {
+    "known": false,
+    "muted": false,
+    "flaky": false
+  },
+  "stage": "finished",
+  "steps": [
+    {
+      "name": "Створити ізольованого користувача й встановити початковий пароль",
+      "status": "passed",
+      "stage": "finished",
+      "steps": [
+        {
+          "name": "API Request: POST /api/v1/users [CREATE] → OneTimeUserCredentialsResponse as ADMIN",
+          "status": "passed",
+          "stage": "finished",
+          "steps": [],
+          "attachments": [
+            {
+              "name": "HTTP Request",
+              "source": "5cee261f-4126-4790-83a4-bba0acf067ac-attachment.txt.md",
+              "type": "text/plain"
+            },
+            {
+              "name": "HTTP Response",
+              "source": "948a8af1-640a-4834-bbcd-779d1d63333f-attachment.txt.md",
+              "type": "text/plain"
+            }
+          ],
+          "parameters": [
+            {
+              "name": "endpoint",
+              "value": "POST /api/v1/users [CREATE] → OneTimeUserCredentialsResponse"
+            },
+            {
+              "name": "role",
+              "value": "ADMIN"
+            },
+            {
+              "name": "requestBody",
+              "value": "UserRequest(username=autotest-reset-55c6f034b8e74b38, firstName=Reset, lastName=Autotest, rank=, businessUnit=Тестовий підрозділ, notes=Тестовий профіль, enabled=true)"
+            },
+            {
+              "name": "pathParams",
+              "value": "[]"
+            }
+          ],
+          "start": 1797343813374,
+          "stop": 1797343813865
+        }
+      ],
+      "attachments": [],
+      "parameters": [],
+      "start": 1797343813373,
+      "stop": 1797343816649
+    },
+    {
+      "name": "Створити ізольованого користувача й встановити початковий пароль",
+      "status": "passed",
+      "stage": "finished",
+      "steps": [
+        {
+          "name": "API Request: POST /api/v1/users [CREATE] → OneTimeUserCredentialsResponse as ADMIN",
+          "status": "passed",
+          "stage": "finished",
+          "steps": [],
+          "attachments": [
+            {
+              "name": "HTTP Request",
+              "source": "df47d3d2-c3cc-4d5e-a3c2-76f6594b07d4-attachment.txt.md",
+              "type": "text/plain"
+            },
+            {
+              "name": "HTTP Response",
+              "source": "7679fa16-cd48-4ca7-b2a8-b9355e056501-attachment.txt.md",
+              "type": "text/plain"
+            }
+          ],
+          "parameters": [
+            {
+              "name": "endpoint",
+              "value": "POST /api/v1/users [CREATE] → OneTimeUserCredentialsResponse"
+            },
+            {
+              "name": "role",
+              "value": "ADMIN"
+            },
+            {
+              "name": "requestBody",
+              "value": "UserRequest(username=autotest-reset-b57b2ef852574810, firstName=Reset, lastName=Autotest, rank=, businessUnit=Тестовий підрозділ, notes=Тестовий профіль, enabled=true)"
+            },
+            {
+              "name": "pathParams",
+              "value": "[]"
+            }
+          ],
+          "start": 1797343816649,
+          "stop": 1797343817123
+        }
+      ],
+      "attachments": [],
+      "parameters": [],
+      "start": 1797343816649,
+      "stop": 1797343819864
+    },
+    {
+      "name": "Ensure access grants for user 766173f5-befc-4992-9c7c-324baf60beda",
+      "status": "passed",
+      "stage": "finished",
+      "steps": [
+        {
+          "name": "Ensure kind-filtered access grants for user 766173f5-befc-4992-9c7c-324baf60beda",
+          "status": "passed",
+          "stage": "finished",
+          "steps": [
+            {
+              "name": "Get access roles",
+              "status": "passed",
+              "stage": "finished",
+              "steps": [
+                {
+                  "name": "API Request: GET /api/v1/access/roles [default] → List<AccessRoleResponse> as ADMIN",
+                  "status": "passed",
+                  "stage": "finished",
+                  "steps": [],
+                  "attachments": [
+                    {
+                      "name": "HTTP Request",
+                      "source": "a0e773d0-59b4-48c9-ad02-ebc50f377d40-attachment.txt.md",
+                      "type": "text/plain"
+                    },
+                    {
+                      "name": "HTTP Response",
+                      "source": "f914bb14-2414-44ec-bd81-6d4ddf8bdeca-attachment.txt.md",
+                      "type": "text/plain"
+                    }
+                  ],
+                  "parameters": [
+                    {
+                      "name": "endpoint",
+                      "value": "GET /api/v1/access/roles [default] → List<AccessRoleResponse>"
+                    },
+                    {
+                      "name": "role",
+                      "value": "ADMIN"
+                    },
+                    {
+                      "name": "requestBody",
+                      "value": "null"
+                    },
+                    {
+                      "name": "pathParams",
+                      "value": "[]"
+                    }
+                  ],
+                  "start": 1797343819864,
+                  "stop": 1797343820168
+                }
+              ],
+              "attachments": [],
+              "parameters": [],
+              "start": 1797343819864,
+              "stop": 1797343820199
+            },
+            {
+              "name": "Get canonical permission catalog",
+              "status": "passed",
+              "stage": "finished",
+              "steps": [
+                {
+                  "name": "API Request: GET /api/v1/access/catalog [default] → List<AccessPermissionResponse> as ADMIN",
+                  "status": "passed",
+                  "stage": "finished",
+                  "steps": [],
+                  "attachments": [
+                    {
+                      "name": "HTTP Request",
+                      "source": "208bb845-b151-41fc-b128-7003c79775e4-attachment.txt.md",
+                      "type": "text/plain"
+                    },
+                    {
+                      "name": "HTTP Response",
+                      "source": "a17d3250-43ef-4bfe-97b8-43d0fe887f55-attachment.txt.md",
+                      "type": "text/plain"
+                    }
+                  ],
+                  "parameters": [
+                    {
+                      "name": "endpoint",
+                      "value": "GET /api/v1/access/catalog [default] → List<AccessPermissionResponse>"
+                    },
+                    {
+                      "name": "role",
+                      "value": "ADMIN"
+                    },
+                    {
+                      "name": "requestBody",
+                      "value": "null"
+                    },
+                    {
+                      "name": "pathParams",
+                      "value": "[]"
+                    }
+                  ],
+                  "start": 1797343820200,
+                  "stop": 1797343820532
+                }
+              ],
+              "attachments": [],
+              "parameters": [],
+              "start": 1797343820200,
+              "stop": 1797343820791
+            },
+            {
+              "name": "Get access grants for user 766173f5-befc-4992-9c7c-324baf60beda",
+              "status": "passed",
+              "stage": "finished",
+              "steps": [
+                {
+                  "name": "API Request: GET /api/v1/access/users/{id}/grants [default] → List<AccessGrantResponse> as ADMIN with query params",
+                  "status": "passed",
+                  "stage": "finished",
+                  "steps": [],
+                  "attachments": [
+                    {
+                      "name": "HTTP Request",
+                      "source": "8d21e142-a1e9-42ad-8c75-4f715ff78df1-attachment.txt.md",
+                      "type": "text/plain"
+                    },
+                    {
+                      "name": "HTTP Response",
+                      "source": "c2460b62-97e8-47c4-9a3b-b08856911123-attachment.txt.md",
+                      "type": "text/plain"
+                    }
+                  ],
+                  "parameters": [
+                    {
+                      "name": "endpoint",
+                      "value": "GET /api/v1/access/users/{id}/grants [default] → List<AccessGrantResponse>"
+                    },
+                    {
+                      "name": "role",
+                      "value": "ADMIN"
+                    },
+                    {
+                      "name": "queryParams",
+                      "value": "{includeRevoked=false}"
+                    },
+                    {
+                      "name": "pathParams",
+                      "value": "[766173f5-befc-4992-9c7c-324baf60beda]"
+                    }
+                  ],
+                  "start": 1797343820792,
+                  "stop": 1797343821080
+                }
+              ],
+              "attachments": [],
+              "parameters": [
+                {
+                  "name": "userId",
+                  "value": "766173f5-befc-4992-9c7c-324baf60beda"
+                },
+                {
+                  "name": "includeRevoked",
+                  "value": "false"
+                }
+              ],
+              "start": 1797343820792,
+              "stop": 1797343821081
+            },
+            {
+              "name": "API Request: POST /api/v1/access/users/{id}/grants [GRANT_ACCESS] → List<AccessGrantResponse> as ADMIN",
+              "status": "passed",
+              "stage": "finished",
+              "steps": [],
+              "attachments": [
+                {
+                  "name": "HTTP Request",
+                  "source": "1837b33c-1574-4f86-97f5-fd53ca66d9e2-attachment.txt.md",
+                  "type": "text/plain"
+                },
+                {
+                  "name": "HTTP Response",
+                  "source": "ce1a2a87-7b0c-40aa-a20e-433f5bc81029-attachment.txt.md",
+                  "type": "text/plain"
+                }
+              ],
+              "parameters": [
+                {
+                  "name": "endpoint",
+                  "value": "POST /api/v1/access/users/{id}/grants [GRANT_ACCESS] → List<AccessGrantResponse>"
+                },
+                {
+                  "name": "role",
+                  "value": "ADMIN"
+                },
+                {
+                  "name": "requestBody",
+                  "value": "AccessGrantRequest(roleIds=[], permissionKeys=[users.read], scopeKind=ALL, storageId=null, storageKinds=null, comment=Automated test fixture)"
+                },
+                {
+                  "name": "pathParams",
+                  "value": "[766173f5-befc-4992-9c7c-324baf60beda]"
+                }
+              ],
+              "start": 1797343821081,
+              "stop": 1797343821422
+            }
+          ],
+          "attachments": [],
+          "parameters": [
+            {
+              "name": "userId",
+              "value": "766173f5-befc-4992-9c7c-324baf60beda"
+            },
+            {
+              "name": "roleNames",
+              "value": "[]"
+            },
+            {
+              "name": "permissionKeys",
+              "value": "[users.read]"
+            },
+            {
+              "name": "scopeKind",
+              "value": "ALL"
+            },
+            {
+              "name": "storageId",
+              "value": "null"
+            },
+            {
+              "name": "storageKinds",
+              "value": "null"
+            }
+          ],
+          "start": 1797343819864,
+          "stop": 1797343821424
+        }
+      ],
+      "attachments": [],
+      "parameters": [
+        {
+          "name": "userId",
+          "value": "766173f5-befc-4992-9c7c-324baf60beda"
+        },
+        {
+          "name": "roleNames",
+          "value": "[]"
+        },
+        {
+          "name": "permissionKeys",
+          "value": "[users.read]"
+        },
+        {
+          "name": "scopeKind",
+          "value": "ALL"
+        },
+        {
+          "name": "storageId",
+          "value": "null"
+        }
+      ],
+      "start": 1797343819864,
+      "stop": 1797343821424
+    },
+    {
+      "name": "Перехід: Картка тестового користувача",
+      "status": "passed",
+      "stage": "finished",
+      "steps": [],
+      "attachments": [],
+      "parameters": [],
+      "start": 1797343826761,
+      "stop": 1797343827170
+    }
+  ],
+  "attachments": [
+    {
+      "name": "TC-UI-USR-2FA-004 — read-only profile",
+      "source": "e7858b41-2b63-4c49-aeb5-c783413b5b81-attachment.png",
+      "type": "image/png"
+    },
+    {
+      "name": "TC-UI-USR-2FA-004 - final state",
+      "source": "611ea326-b340-4a0f-aa71-dfcf6babceab-attachment.png",
+      "type": "image/png"
+    }
+  ],
+  "parameters": [
+    {
+      "name": "URL",
+      "value": "https://dev.cukerochka.sbs/users/252ef94e-a444-45e0-a6fb-7cf8dd12f82b"
+    }
+  ],
+  "start": 1797343813372,
+  "stop": 1797343830942
+}

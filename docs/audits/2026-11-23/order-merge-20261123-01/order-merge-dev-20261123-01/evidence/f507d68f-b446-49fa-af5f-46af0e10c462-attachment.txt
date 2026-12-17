@@ -1,0 +1,16 @@
+HTTP/1.1 200 OK
+Cache-Control=no-cache, no-store, max-age=0, must-revalidate
+Content-Length=930
+Content-Type=application/json
+Date=Mon, 23 Nov 2026 14:45:55 GMT
+Expires=0
+Pragma=no-cache
+Strict-Transport-Security=max-age=31536000 ; includeSubDomains
+Vary=Origin
+Vary=Access-Control-Request-Method
+Vary=Access-Control-Request-Headers
+X-Content-Type-Options=nosniff
+X-Frame-Options=DENY
+X-Xss-Protection=0
+
+[{"id":170,"authorName":"Система","text":"Замовлення скасовано. Хто: Max dfdsfdsfs, коли: 23.11.2026 16:34. Коментар: order-merge-f04d85cc-ae42-4f1e-8ec8-2cadbc2eef5b cleanup","createdAt":"2026-11-23T14:34:29.557Z","unread":false},{"id":167,"authorName":"Система","text":"Замовлення створено об'єднанням замовлень #110, #111. Виконав: Autotest ORDER_ADMIN","createdAt":"2026-11-23T14:34:23.726740Z","unread":true},{"id":166,"authorName":"Система","text":"Замовлення об'єднано в замовлення #113. Виконав: Autotest ORDER_ADMIN","createdAt":"2026-11-23T14:34:23.666918Z","unread":true},{"id":165,"authorName":"Система","text":"Замовлення об'єднано в замовлення #113. Виконав: Autotest ORDER_ADMIN","createdAt":"2026-11-23T14:34:23.664392Z","unread":true}]

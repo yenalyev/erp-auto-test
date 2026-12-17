@@ -1,0 +1,16 @@
+HTTP/1.1 200 OK
+Cache-Control=no-cache, no-store, max-age=0, must-revalidate
+Content-Length=1169
+Content-Type=application/json
+Date=Fri, 20 Nov 2026 15:37:34 GMT
+Expires=0
+Pragma=no-cache
+Strict-Transport-Security=max-age=31536000 ; includeSubDomains
+Vary=Origin
+Vary=Access-Control-Request-Method
+Vary=Access-Control-Request-Headers
+X-Content-Type-Options=nosniff
+X-Frame-Options=DENY
+X-Xss-Protection=0
+
+{"id":3060,"name":"gp-selective-bccbf747-7a21-4230-a8e4-13d80a9c03db-map-Q-1795189053796","type":"PRODUCTION","version":1,"groupId":"daab40de-5af9-4328-83e0-fd5786c2c57d","dateTime":"2026-11-20T15:37:34.208946Z","storages":[{"id":7141,"name":"gp-selective-bccbf747-7a21-4230-a8e4-13d80a9c03db-B--loc_1795189048028_T1","notes":null}],"input":[{"resource":{"active":null,"assetCategory":"REGULAR","category":null,"id":7069,"imagePath":null,"name":"gp-selective-bccbf747-7a21-4230-a8e4-13d80a9c03db-raw-_1795189051825_T1","nonSeries":false,"notes":null,"properties":null,"resourceFaitaAlias":null,"unit":{"id":1,"name":"штуки","shortName":"шт","active":true},"updatedAt":null},"amount":1.00000,"totalAmount":null,"weightSpec":null}],"output":[{"resource":{"active":null,"assetCategory":"REGULAR","category":null,"id":7065,"imagePath":null,"name":"gp-selective-bccbf747-7a21-4230-a8e4-13d80a9c03db-Q-_1795189050285_T1","nonSeries":false,"notes":null,"properties":null,"resourceFaitaAlias":null,"unit":{"id":1,"name":"штуки","shortName":"шт","active":true},"updatedAt":null},"amount":1.00000,"totalAmount":null,"weightSpec":null}],"groups":[],"attachments":[]}

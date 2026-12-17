@@ -1,0 +1,97 @@
+{
+  "runId": "gp-improvements-20261028-r1",
+  "environment": "dev",
+  "timezone": "Europe/Kyiv",
+  "utcOffset": "+02:00",
+  "counts": {
+    "FAIL": 3,
+    "PASS": 2
+  },
+  "configurationResults": [
+    {
+      "name": "cleanup",
+      "status": "FAIL",
+      "error": "Multiple Failures (5 failures)\n-- failure 1 --\nExpecting value to be true but was false\nat GlobalPlanImprovementsFixture.lambda$cleanup$5(GlobalPlanImprovementsFixture.java:132)\n-- failure 2 --\nExpecting value to be true but was false\nat GlobalPlanImprovementsFixture.lambda$cleanup$5(GlobalPlanImprovementsFixture.java:132)\n-- failure 3 --\nExpecting value to be true but was false\nat GlobalPlanImprovementsFixture.lambda$cleanup$5(GlobalPlanImprovementsFixture.java:132)\n-- failure 4 --\nExpecting value to be true but was false\nat GlobalPlanImprovementsFixture.lambda$cleanup$5(GlobalPlanImprovementsFixture.java:132)\n-- failure 5 --\nExpecting value to be true but was false\nat GlobalPlanImprovementsFixture.lambda$cleanup$5(GlobalPlanImprovementsFixture.java:132)"
+    },
+    {
+      "name": "cleanup",
+      "status": "FAIL",
+      "error": "Multiple Failures (5 failures)\n-- failure 1 --\nExpecting value to be true but was false\nat GlobalPlanImprovementsFixture.lambda$cleanup$5(GlobalPlanImprovementsFixture.java:132)\n-- failure 2 --\nExpecting value to be true but was false\nat GlobalPlanImprovementsFixture.lambda$cleanup$5(GlobalPlanImprovementsFixture.java:132)\n-- failure 3 --\nExpecting value to be true but was false\nat GlobalPlanImprovementsFixture.lambda$cleanup$5(GlobalPlanImprovementsFixture.java:132)\n-- failure 4 --\nExpecting value to be true but was false\nat GlobalPlanImprovementsFixture.lambda$cleanup$5(GlobalPlanImprovementsFixture.java:132)\n-- failure 5 --\nExpecting value to be true but was false\nat GlobalPlanImprovementsFixture.lambda$cleanup$5(GlobalPlanImprovementsFixture.java:132)"
+    }
+  ],
+  "records": [
+    {
+      "testCaseId": "TC-GP-PREV-UI-001",
+      "status": "FAIL",
+      "durationMs": 5275,
+      "executedAt": "2026-10-28T14:37:40.054000",
+      "errorMessage": "\r\nMultiple Failures (2 failures)\r\n-- failure 1 --\r\n[Початок попереднього місяця плану] \r\nexpected: \"2028-09-01\"\r\n but was: \"2026-09-01\"\r\nat GlobalPlanImprovementsUiTest.assertPreviousMonth(GlobalPlanImprovementsUiTest.java:78)\r\n-- failure 2 --\r\n[Кінець попереднього місяця плану] \r\nexpected: \"2028-09-30\"\r\n but was: \"2026-09-30\"\r\nat GlobalPlanImprovementsUiTest.assertPreviousMonth(GlobalPlanImprovementsUiTest.java:80)"
+    },
+    {
+      "testCaseId": "TC-GP-PREV-UI-002",
+      "status": "FAIL",
+      "durationMs": 9933,
+      "executedAt": "2026-10-28T14:37:29.702000",
+      "errorMessage": "\r\nMultiple Failures (2 failures)\r\n-- failure 1 --\r\n[Початок попереднього місяця плану] \r\nexpected: \"2027-12-01\"\r\n but was: \"2026-09-01\"\r\nat GlobalPlanImprovementsUiTest.assertPreviousMonth(GlobalPlanImprovementsUiTest.java:78)\r\n-- failure 2 --\r\n[Кінець попереднього місяця плану] \r\nexpected: \"2027-12-31\"\r\n but was: \"2026-09-30\"\r\nat GlobalPlanImprovementsUiTest.assertPreviousMonth(GlobalPlanImprovementsUiTest.java:80)"
+    },
+    {
+      "testCaseId": "TC-PLN-SELECT-API-001",
+      "status": "PASS",
+      "durationMs": 4064,
+      "executedAt": "2026-10-28T14:36:48.942000",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-PLN-SELECT-API-002",
+      "status": "PASS",
+      "durationMs": 19149,
+      "executedAt": "2026-10-28T14:36:29.718000",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-PLN-SELECT-UI-001",
+      "status": "FAIL",
+      "durationMs": 33912,
+      "executedAt": "2026-10-28T14:37:45.762000",
+      "errorMessage": "Timeout 30000ms exceeded"
+    }
+  ],
+  "screenshots": [
+    {
+      "testId": "TC-GP-PREV-UI-001",
+      "name": "TC-GP-PREV-UI-001 — перегляд плану й аналітика",
+      "path": "docs\\audits\\2026-10-28\\gp-improvements-20261028-r1-evidence\\TC-GP-PREV-UI-001-0.png"
+    },
+    {
+      "testId": "TC-GP-PREV-UI-001",
+      "name": "TC-GP-PREV-UI-001 - failure",
+      "path": "docs\\audits\\2026-10-28\\gp-improvements-20261028-r1-evidence\\TC-GP-PREV-UI-001-2.png"
+    },
+    {
+      "testId": "TC-GP-PREV-UI-002",
+      "name": "TC-GP-PREV-UI-002 — перегляд плану й аналітика",
+      "path": "docs\\audits\\2026-10-28\\gp-improvements-20261028-r1-evidence\\TC-GP-PREV-UI-002-0.png"
+    },
+    {
+      "testId": "TC-GP-PREV-UI-002",
+      "name": "TC-GP-PREV-UI-002 - failure",
+      "path": "docs\\audits\\2026-10-28\\gp-improvements-20261028-r1-evidence\\TC-GP-PREV-UI-002-2.png"
+    },
+    {
+      "testId": "TC-PLN-SELECT-UI-001",
+      "name": "TC-PLN-SELECT-UI-001 — лише A: 20",
+      "path": "docs\\audits\\2026-10-28\\gp-improvements-20261028-r1-evidence\\TC-PLN-SELECT-UI-001-1.png"
+    },
+    {
+      "testId": "TC-PLN-SELECT-UI-001",
+      "name": "TC-PLN-SELECT-UI-001 - failure",
+      "path": "docs\\audits\\2026-10-28\\gp-improvements-20261028-r1-evidence\\TC-PLN-SELECT-UI-001-3.png"
+    }
+  ],
+  "requests": [
+    "docs\\audits\\2026-10-28\\gp-improvements-20261028-r1-evidence\\TC-GP-PREV-UI-001-request-1.md",
+    "docs\\audits\\2026-10-28\\gp-improvements-20261028-r1-evidence\\TC-GP-PREV-UI-002-request-1.md",
+    "docs\\audits\\2026-10-28\\gp-improvements-20261028-r1-evidence\\TC-PLN-SELECT-UI-001-request-0.md",
+    "docs\\audits\\2026-10-28\\gp-improvements-20261028-r1-evidence\\TC-PLN-SELECT-UI-001-request-2.md"
+  ]
+}

@@ -1,0 +1,283 @@
+{
+  "uuid": "705e1b49-d0d8-4dc8-836a-0a877bc69a09",
+  "historyId": "8f8dc10d38235f33f713458468c849a",
+  "fullName": "com.erp.tests.functional.access.UserMfaResetApiTest.unknownUserReturnsControlledError",
+  "labels": [
+    {
+      "name": "package",
+      "value": "com.erp.tests.functional.access.UserMfaResetApiTest"
+    },
+    {
+      "name": "testClass",
+      "value": "com.erp.tests.functional.access.UserMfaResetApiTest"
+    },
+    {
+      "name": "testMethod",
+      "value": "unknownUserReturnsControlledError"
+    },
+    {
+      "name": "parentSuite",
+      "value": "User two-factor reset"
+    },
+    {
+      "name": "suite",
+      "value": "Two-factor authentication reset API and UI"
+    },
+    {
+      "name": "subSuite",
+      "value": "com.erp.tests.functional.access.UserMfaResetApiTest"
+    },
+    {
+      "name": "host",
+      "value": "Laptop"
+    },
+    {
+      "name": "thread",
+      "value": "27788@Laptop.main(1)"
+    },
+    {
+      "name": "framework",
+      "value": "testng"
+    },
+    {
+      "name": "language",
+      "value": "java"
+    },
+    {
+      "name": "epic",
+      "value": "Administration"
+    },
+    {
+      "name": "feature",
+      "value": "Скинути 2FA"
+    },
+    {
+      "name": "testCaseId",
+      "value": "TC-USR-2FA-003"
+    }
+  ],
+  "links": [
+    {
+      "name": "TestCase",
+      "url": "TC-USR-2FA-003",
+      "type": "tms"
+    }
+  ],
+  "name": "[TC-USR-2FA-003] unknownUserReturnsControlledError",
+  "status": "passed",
+  "statusDetails": {
+    "known": false,
+    "muted": false,
+    "flaky": false
+  },
+  "stage": "finished",
+  "steps": [
+    {
+      "name": "Створити ізольованого користувача й встановити початковий пароль",
+      "status": "passed",
+      "stage": "finished",
+      "steps": [
+        {
+          "name": "API Request: POST /api/v1/users [CREATE] → OneTimeUserCredentialsResponse as ADMIN",
+          "status": "passed",
+          "stage": "finished",
+          "steps": [],
+          "attachments": [
+            {
+              "name": "HTTP Request",
+              "source": "e768b8ba-edc9-4450-9683-0745265c0408-attachment.txt.md",
+              "type": "text/plain"
+            },
+            {
+              "name": "HTTP Response",
+              "source": "fe80f247-6366-4bc4-b6d1-9e604a28c089-attachment.txt.md",
+              "type": "text/plain"
+            }
+          ],
+          "parameters": [
+            {
+              "name": "endpoint",
+              "value": "POST /api/v1/users [CREATE] → OneTimeUserCredentialsResponse"
+            },
+            {
+              "name": "role",
+              "value": "ADMIN"
+            },
+            {
+              "name": "requestBody",
+              "value": "UserRequest(username=autotest-reset-f30120f8a4c5482e, firstName=Reset, lastName=Autotest, rank=, businessUnit=Тестовий підрозділ, notes=Тестовий профіль, enabled=true)"
+            },
+            {
+              "name": "pathParams",
+              "value": "[]"
+            }
+          ],
+          "start": 1797343761588,
+          "stop": 1797343762256
+        }
+      ],
+      "attachments": [],
+      "parameters": [],
+      "start": 1797343761588,
+      "stop": 1797343766040
+    },
+    {
+      "name": "API: отримати користувача b402f128-463d-4f42-b76a-aa71fbec76a0",
+      "status": "passed",
+      "stage": "finished",
+      "steps": [
+        {
+          "name": "API Request: GET /api/v1/users/{id} [default] → UserModelResponse as ADMIN",
+          "status": "passed",
+          "stage": "finished",
+          "steps": [],
+          "attachments": [
+            {
+              "name": "HTTP Request",
+              "source": "8e3852ca-6723-452b-a3e5-d4e31b94bad1-attachment.txt.md",
+              "type": "text/plain"
+            },
+            {
+              "name": "HTTP Response",
+              "source": "ae18d170-34c4-4206-9707-37f78104d510-attachment.txt.md",
+              "type": "text/plain"
+            }
+          ],
+          "parameters": [
+            {
+              "name": "endpoint",
+              "value": "GET /api/v1/users/{id} [default] → UserModelResponse"
+            },
+            {
+              "name": "role",
+              "value": "ADMIN"
+            },
+            {
+              "name": "requestBody",
+              "value": "null"
+            },
+            {
+              "name": "pathParams",
+              "value": "[b402f128-463d-4f42-b76a-aa71fbec76a0]"
+            }
+          ],
+          "start": 1797343766040,
+          "stop": 1797343766434
+        }
+      ],
+      "attachments": [],
+      "parameters": [
+        {
+          "name": "role",
+          "value": "ADMIN"
+        },
+        {
+          "name": "userId",
+          "value": "b402f128-463d-4f42-b76a-aa71fbec76a0"
+        }
+      ],
+      "start": 1797343766040,
+      "stop": 1797343766435
+    },
+    {
+      "name": "API Request: POST /api/v1/users/{id}/reset-mfa [RESET_MFA] → void as ADMIN",
+      "status": "passed",
+      "stage": "finished",
+      "steps": [],
+      "attachments": [
+        {
+          "name": "HTTP Request",
+          "source": "7f689c4c-51e7-4c4f-a27d-6a63281aa857-attachment.txt.md",
+          "type": "text/plain"
+        },
+        {
+          "name": "HTTP Response",
+          "source": "3225e9e9-fe9c-4c49-953a-4ece562b74fe-attachment.txt.md",
+          "type": "text/plain"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "endpoint",
+          "value": "POST /api/v1/users/{id}/reset-mfa [RESET_MFA] → void"
+        },
+        {
+          "name": "role",
+          "value": "ADMIN"
+        },
+        {
+          "name": "requestBody",
+          "value": "null"
+        },
+        {
+          "name": "pathParams",
+          "value": "[5b2cd294-edf9-4239-b614-a1911fc8c448]"
+        }
+      ],
+      "start": 1797343766435,
+      "stop": 1797343766952
+    },
+    {
+      "name": "API: отримати користувача b402f128-463d-4f42-b76a-aa71fbec76a0",
+      "status": "passed",
+      "stage": "finished",
+      "steps": [
+        {
+          "name": "API Request: GET /api/v1/users/{id} [default] → UserModelResponse as ADMIN",
+          "status": "passed",
+          "stage": "finished",
+          "steps": [],
+          "attachments": [
+            {
+              "name": "HTTP Request",
+              "source": "3786ab11-9eae-4405-bfa3-ea7cf2b02327-attachment.txt.md",
+              "type": "text/plain"
+            },
+            {
+              "name": "HTTP Response",
+              "source": "7ef6f023-e456-44ed-8921-0ab2e9fee1d2-attachment.txt.md",
+              "type": "text/plain"
+            }
+          ],
+          "parameters": [
+            {
+              "name": "endpoint",
+              "value": "GET /api/v1/users/{id} [default] → UserModelResponse"
+            },
+            {
+              "name": "role",
+              "value": "ADMIN"
+            },
+            {
+              "name": "requestBody",
+              "value": "null"
+            },
+            {
+              "name": "pathParams",
+              "value": "[b402f128-463d-4f42-b76a-aa71fbec76a0]"
+            }
+          ],
+          "start": 1797343766952,
+          "stop": 1797343767464
+        }
+      ],
+      "attachments": [],
+      "parameters": [
+        {
+          "name": "role",
+          "value": "ADMIN"
+        },
+        {
+          "name": "userId",
+          "value": "b402f128-463d-4f42-b76a-aa71fbec76a0"
+        }
+      ],
+      "start": 1797343766952,
+      "stop": 1797343767465
+    }
+  ],
+  "attachments": [],
+  "parameters": [],
+  "start": 1797343761587,
+  "stop": 1797343767466
+}

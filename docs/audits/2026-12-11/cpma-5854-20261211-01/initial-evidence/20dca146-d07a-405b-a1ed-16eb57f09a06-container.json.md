@@ -1,0 +1,3 @@
+```json
+{"uuid":"20dca146-d07a-405b-a1ed-16eb57f09a06","name":"com.erp.tests.ui.EquipmentBulkEditUiTest","children":["c773ad3b-9612-4df7-a2dc-764d5fdea776","ec4b6e24-ae6d-49cc-b5f5-0b9d4b8199de","eda94ea2-10f9-4a61-8833-058d97acdecf","3b4eb33b-d9c4-4543-8ca8-60a1cdac9855","38835714-f2cd-4914-97ed-0e3bfbc4a22d"],"befores":[{"name":"baseTestClassSetup","status":"passed","stage":"finished","description":"","steps":[],"attachments":[],"parameters":[],"start":1797002298532,"stop":1797002298539}],"afters":[{"name":"classTeardown","status":"passed","stage":"finished","description":"","steps":[],"attachments":[],"parameters":[],"start":1797002407399,"stop":1797002407403}],"start":1797002210819,"stop":1797002407409}
+```

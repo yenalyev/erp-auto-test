@@ -1,0 +1,16 @@
+HTTP/1.1 200 OK
+Cache-Control=no-cache, no-store, max-age=0, must-revalidate
+Content-Length=1338
+Content-Type=application/json
+Date=Sat, 21 Nov 2026 07:06:50 GMT
+Expires=0
+Pragma=no-cache
+Strict-Transport-Security=max-age=31536000 ; includeSubDomains
+Vary=Origin
+Vary=Access-Control-Request-Method
+Vary=Access-Control-Request-Headers
+X-Content-Type-Options=nosniff
+X-Frame-Options=DENY
+X-Xss-Protection=0
+
+[{"id":4491,"userId":"5d65e2cc-ee9b-4ecb-9d66-a6bd7a32c303","username":"autotest-order-admin-eeab2f1510ba","role":{"id":11,"name":"Замовлення: адміністратор"},"permissionKey":null,"name":"Замовлення: адміністратор","targetScopeKind":"LOCATION","scopeKind":"LOCATION","storage":{"id":7152,"name":"order-merge-38471745-46a5-41af-a4d7-2a321e579f9a-handler-A--loc_1795244796449_T1"},"storageKinds":null,"storagePath":"order-merge-38471745-46a5-41af-a4d7-2a321e579f9a-root--loc_1795244786177_T1","coveredCount":1,"comment":"Automated test fixture","createdBy":"vector","createdAt":"2026-11-21T07:06:48.563344Z","revokedAt":null,"revokedBy":null},{"id":4490,"userId":"5d65e2cc-ee9b-4ecb-9d66-a6bd7a32c303","username":"autotest-order-admin-eeab2f1510ba","role":{"id":3,"name":"Керівник локації"},"permissionKey":null,"name":"Керівник локації","targetScopeKind":"LOCATION","scopeKind":"LOCATION","storage":{"id":7152,"name":"order-merge-38471745-46a5-41af-a4d7-2a321e579f9a-handler-A--loc_1795244796449_T1"},"storageKinds":null,"storagePath":"order-merge-38471745-46a5-41af-a4d7-2a321e579f9a-root--loc_1795244786177_T1","coveredCount":1,"comment":"Automated test fixture","createdBy":"vector","createdAt":"2026-11-21T07:06:48.551500Z","revokedAt":null,"revokedBy":null}]

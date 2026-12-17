@@ -1,0 +1,177 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testng-results ignored="0" total="7" passed="7" failed="0" skipped="0">
+  <reporter-output>
+  </reporter-output>
+  <suite started-at="2026-11-26T10:05:27 EET" name="Order filters" finished-at="2026-11-26T10:07:42 EET" duration-ms="135063">
+    <groups>
+    </groups>
+    <test started-at="2026-11-26T10:05:27 EET" name="Order filters API and UI" finished-at="2026-11-26T10:07:42 EET" duration-ms="135063">
+      <class name="com.erp.tests.ui.OrderFiltersTest">
+        <test-method is-config="true" signature="globalSetup()[pri:0, instance:com.erp.tests.ui.OrderFiltersTest@24c685e7]" started-at="2026-11-26T10:05:09 EET" name="globalSetup" finished-at="2026-11-26T10:05:27 EET" duration-ms="17896" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- globalSetup -->
+        <test-method is-config="true" signature="baseTestClassSetup()[pri:0, instance:com.erp.tests.ui.OrderFiltersTest@24c685e7]" started-at="2026-11-26T10:05:27 EET" name="baseTestClassSetup" finished-at="2026-11-26T10:05:27 EET" duration-ms="161" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- baseTestClassSetup -->
+        <test-method is-config="true" signature="prepareFilters()[pri:0, instance:com.erp.tests.ui.OrderFiltersTest@24c685e7]" started-at="2026-11-26T10:05:27 EET" name="prepareFilters" finished-at="2026-11-26T10:06:12 EET" depends-on-methods="com.erp.tests.ui.BaseUITest.baseTestClassSetup" duration-ms="44861" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- prepareFilters -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.OrderFiltersTest@24c685e7]" started-at="2026-11-26T10:06:12 EET" name="testSetup" finished-at="2026-11-26T10:06:12 EET" duration-ms="646" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method is-config="true" signature="loginAdmin()[pri:0, instance:com.erp.tests.ui.OrderFiltersTest@24c685e7]" started-at="2026-11-26T10:06:13 EET" name="loginAdmin" finished-at="2026-11-26T10:06:13 EET" duration-ms="559" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- loginAdmin -->
+        <test-method signature="apiFiltersCannotExposeForeignBattalion()[pri:0, instance:com.erp.tests.ui.OrderFiltersTest@24c685e7]" started-at="2026-11-26T10:06:13 EET" name="apiFiltersCannotExposeForeignBattalion" finished-at="2026-11-26T10:06:16 EET" duration-ms="2430" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- apiFiltersCannotExposeForeignBattalion -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.OrderFiltersTest@24c685e7]" started-at="2026-11-26T10:06:16 EET" name="uiTestTeardown" finished-at="2026-11-26T10:06:16 EET" duration-ms="20" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.OrderFiltersTest@24c685e7]" started-at="2026-11-26T10:06:16 EET" name="testTeardown" finished-at="2026-11-26T10:06:16 EET" duration-ms="3" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.OrderFiltersTest@24c685e7]" started-at="2026-11-26T10:06:16 EET" name="testSetup" finished-at="2026-11-26T10:06:16 EET" duration-ms="246" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method is-config="true" signature="loginAdmin()[pri:0, instance:com.erp.tests.ui.OrderFiltersTest@24c685e7]" started-at="2026-11-26T10:06:16 EET" name="loginAdmin" finished-at="2026-11-26T10:06:17 EET" duration-ms="610" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- loginAdmin -->
+        <test-method signature="apiResourceSearchReturnsExactOrders()[pri:0, instance:com.erp.tests.ui.OrderFiltersTest@24c685e7]" started-at="2026-11-26T10:06:17 EET" name="apiResourceSearchReturnsExactOrders" finished-at="2026-11-26T10:06:19 EET" duration-ms="1514" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- apiResourceSearchReturnsExactOrders -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.OrderFiltersTest@24c685e7]" started-at="2026-11-26T10:06:19 EET" name="uiTestTeardown" finished-at="2026-11-26T10:06:19 EET" duration-ms="146" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.OrderFiltersTest@24c685e7]" started-at="2026-11-26T10:06:19 EET" name="testTeardown" finished-at="2026-11-26T10:06:19 EET" duration-ms="5" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.OrderFiltersTest@24c685e7]" started-at="2026-11-26T10:06:19 EET" name="testSetup" finished-at="2026-11-26T10:06:20 EET" duration-ms="541" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method is-config="true" signature="loginAdmin()[pri:0, instance:com.erp.tests.ui.OrderFiltersTest@24c685e7]" started-at="2026-11-26T10:06:20 EET" name="loginAdmin" finished-at="2026-11-26T10:06:20 EET" duration-ms="761" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- loginAdmin -->
+        <test-method signature="battalionAutomaticallyIncludesDescendants()[pri:0, instance:com.erp.tests.ui.OrderFiltersTest@24c685e7]" started-at="2026-11-26T10:06:20 EET" name="battalionAutomaticallyIncludesDescendants" finished-at="2026-11-26T10:06:29 EET" duration-ms="8728" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- battalionAutomaticallyIncludesDescendants -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.OrderFiltersTest@24c685e7]" started-at="2026-11-26T10:06:30 EET" name="uiTestTeardown" finished-at="2026-11-26T10:06:30 EET" duration-ms="65" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.OrderFiltersTest@24c685e7]" started-at="2026-11-26T10:06:30 EET" name="testTeardown" finished-at="2026-11-26T10:06:30 EET" duration-ms="3" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.OrderFiltersTest@24c685e7]" started-at="2026-11-26T10:06:30 EET" name="testSetup" finished-at="2026-11-26T10:06:30 EET" duration-ms="400" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method is-config="true" signature="loginAdmin()[pri:0, instance:com.erp.tests.ui.OrderFiltersTest@24c685e7]" started-at="2026-11-26T10:06:30 EET" name="loginAdmin" finished-at="2026-11-26T10:06:43 EET" duration-ms="12509" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- loginAdmin -->
+        <test-method signature="customerAndResourceFiltersIntersect()[pri:0, instance:com.erp.tests.ui.OrderFiltersTest@24c685e7]" started-at="2026-11-26T10:06:43 EET" name="customerAndResourceFiltersIntersect" finished-at="2026-11-26T10:06:50 EET" duration-ms="7023" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- customerAndResourceFiltersIntersect -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.OrderFiltersTest@24c685e7]" started-at="2026-11-26T10:06:50 EET" name="uiTestTeardown" finished-at="2026-11-26T10:06:50 EET" duration-ms="10" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.OrderFiltersTest@24c685e7]" started-at="2026-11-26T10:06:50 EET" name="testTeardown" finished-at="2026-11-26T10:06:50 EET" duration-ms="3" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.OrderFiltersTest@24c685e7]" started-at="2026-11-26T10:06:50 EET" name="testSetup" finished-at="2026-11-26T10:06:50 EET" duration-ms="271" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method is-config="true" signature="loginAdmin()[pri:0, instance:com.erp.tests.ui.OrderFiltersTest@24c685e7]" started-at="2026-11-26T10:06:50 EET" name="loginAdmin" finished-at="2026-11-26T10:06:51 EET" duration-ms="740" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- loginAdmin -->
+        <test-method signature="customerFilterHasRequestedName()[pri:0, instance:com.erp.tests.ui.OrderFiltersTest@24c685e7]" started-at="2026-11-26T10:06:51 EET" name="customerFilterHasRequestedName" finished-at="2026-11-26T10:06:55 EET" duration-ms="3774" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- customerFilterHasRequestedName -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.OrderFiltersTest@24c685e7]" started-at="2026-11-26T10:06:55 EET" name="uiTestTeardown" finished-at="2026-11-26T10:06:55 EET" duration-ms="6" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.OrderFiltersTest@24c685e7]" started-at="2026-11-26T10:06:55 EET" name="testTeardown" finished-at="2026-11-26T10:06:55 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.OrderFiltersTest@24c685e7]" started-at="2026-11-26T10:06:55 EET" name="testSetup" finished-at="2026-11-26T10:06:55 EET" duration-ms="210" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method is-config="true" signature="loginAdmin()[pri:0, instance:com.erp.tests.ui.OrderFiltersTest@24c685e7]" started-at="2026-11-26T10:06:55 EET" name="loginAdmin" finished-at="2026-11-26T10:06:56 EET" duration-ms="521" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- loginAdmin -->
+        <test-method signature="idColumnMatchesPersistedOrders()[pri:0, instance:com.erp.tests.ui.OrderFiltersTest@24c685e7]" started-at="2026-11-26T10:06:56 EET" name="idColumnMatchesPersistedOrders" finished-at="2026-11-26T10:07:03 EET" duration-ms="6815" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- idColumnMatchesPersistedOrders -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.OrderFiltersTest@24c685e7]" started-at="2026-11-26T10:07:03 EET" name="uiTestTeardown" finished-at="2026-11-26T10:07:03 EET" duration-ms="36" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.OrderFiltersTest@24c685e7]" started-at="2026-11-26T10:07:03 EET" name="testTeardown" finished-at="2026-11-26T10:07:03 EET" duration-ms="14" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.OrderFiltersTest@24c685e7]" started-at="2026-11-26T10:07:03 EET" name="testSetup" finished-at="2026-11-26T10:07:03 EET" duration-ms="392" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method is-config="true" signature="loginAdmin()[pri:0, instance:com.erp.tests.ui.OrderFiltersTest@24c685e7]" started-at="2026-11-26T10:07:03 EET" name="loginAdmin" finished-at="2026-11-26T10:07:04 EET" duration-ms="687" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- loginAdmin -->
+        <test-method signature="resourceTextSearchAndReset()[pri:0, instance:com.erp.tests.ui.OrderFiltersTest@24c685e7]" started-at="2026-11-26T10:07:04 EET" name="resourceTextSearchAndReset" finished-at="2026-11-26T10:07:20 EET" duration-ms="15926" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- resourceTextSearchAndReset -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.OrderFiltersTest@24c685e7]" started-at="2026-11-26T10:07:20 EET" name="uiTestTeardown" finished-at="2026-11-26T10:07:20 EET" duration-ms="13" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.OrderFiltersTest@24c685e7]" started-at="2026-11-26T10:07:20 EET" name="testTeardown" finished-at="2026-11-26T10:07:20 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="cleanupFilters()[pri:0, instance:com.erp.tests.ui.OrderFiltersTest@24c685e7]" started-at="2026-11-26T10:07:20 EET" name="cleanupFilters" finished-at="2026-11-26T10:07:42 EET" duration-ms="21402" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupFilters -->
+        <test-method is-config="true" signature="classTeardown()[pri:0, instance:com.erp.tests.ui.OrderFiltersTest@24c685e7]" started-at="2026-11-26T10:07:42 EET" name="classTeardown" finished-at="2026-11-26T10:07:42 EET" duration-ms="18" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- classTeardown -->
+        <test-method is-config="true" signature="globalTeardown()[pri:0, instance:com.erp.tests.ui.OrderFiltersTest@24c685e7]" started-at="2026-11-26T10:07:42 EET" name="globalTeardown" finished-at="2026-11-26T10:07:43 EET" duration-ms="1376" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- globalTeardown -->
+      </class> <!-- com.erp.tests.ui.OrderFiltersTest -->
+    </test> <!-- Order filters API and UI -->
+  </suite> <!-- Order filters -->
+</testng-results>

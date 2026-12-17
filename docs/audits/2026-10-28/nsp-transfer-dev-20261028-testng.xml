@@ -1,0 +1,1176 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testng-results ignored="0" total="13" passed="0" failed="2" skipped="11">
+  <reporter-output>
+  </reporter-output>
+  <suite started-at="2026-10-28T16:49:49 EET" name="Non-series output transfers" finished-at="2026-10-28T16:52:24 EET" duration-ms="154787">
+    <groups>
+    </groups>
+    <test started-at="2026-10-28T16:49:49 EET" name="Non-series transfer API" finished-at="2026-10-28T16:51:18 EET" duration-ms="88766">
+      <class name="com.erp.tests.functional.non_series_production.NonSeriesTransferApiTest">
+        <test-method is-config="true" signature="baseTestClassSetup()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesTransferApiTest@cde8c6c]" started-at="2026-10-28T16:49:49 EET" name="baseTestClassSetup" finished-at="2026-10-28T16:49:49 EET" duration-ms="6" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- baseTestClassSetup -->
+        <test-method is-config="true" signature="setupFunctionalContext()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesTransferApiTest@cde8c6c]" started-at="2026-10-28T16:49:49 EET" name="setupFunctionalContext" finished-at="2026-10-28T16:49:49 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- setupFunctionalContext -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesTransferApiTest@cde8c6c]" started-at="2026-10-28T16:49:50 EET" name="testSetup" finished-at="2026-10-28T16:49:50 EET" duration-ms="6" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="compatibleTransfersDoNotLoseStockUpdates()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesTransferApiTest@cde8c6c]" started-at="2026-10-28T16:49:51 EET" name="compatibleTransfersDoNotLoseStockUpdates" finished-at="2026-10-28T16:50:45 EET" duration-ms="53773" status="FAIL">
+          <exception class="java.lang.AssertionError">
+            <message>
+              <![CDATA[
+Expecting all elements of:
+  [io.restassured.internal.RestAssuredResponseImpl@7d9082ec,
+    io.restassured.internal.RestAssuredResponseImpl@7de669f5]
+to satisfy given requirements, but these elements did not:
+
+io.restassured.internal.RestAssuredResponseImpl@7de669f5
+error: org.opentest4j.AssertionFailedError: [{"errors":[{"field":null,"messages":["Дані змінив інший користувач. Оновіть сторінку та повторіть дію"]}]}] 
+expected: 200
+ but was: 409
+at com.erp.tests.functional.non_series_production.NonSeriesTransferApiTest.lambda$compatibleTransfersDoNotLoseStockUpdates$10(NonSeriesTransferApiTest.java:139)
+at com.erp.tests.functional.non_series_production.NonSeriesTransferApiTest.compatibleTransfersDoNotLoseStockUpdates(NonSeriesTransferApiTest.java:139)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+...(29 remaining lines not displayed - this can be changed with Assertions.setMaxStackTraceElementsDisplayed)]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[java.lang.AssertionError: 
+Expecting all elements of:
+  [io.restassured.internal.RestAssuredResponseImpl@7d9082ec,
+    io.restassured.internal.RestAssuredResponseImpl@7de669f5]
+to satisfy given requirements, but these elements did not:
+
+io.restassured.internal.RestAssuredResponseImpl@7de669f5
+error: org.opentest4j.AssertionFailedError: [{"errors":[{"field":null,"messages":["Дані змінив інший користувач. Оновіть сторінку та повторіть дію"]}]}] 
+expected: 200
+ but was: 409
+at com.erp.tests.functional.non_series_production.NonSeriesTransferApiTest.lambda$compatibleTransfersDoNotLoseStockUpdates$10(NonSeriesTransferApiTest.java:139)
+at com.erp.tests.functional.non_series_production.NonSeriesTransferApiTest.compatibleTransfersDoNotLoseStockUpdates(NonSeriesTransferApiTest.java:139)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+...(29 remaining lines not displayed - this can be changed with Assertions.setMaxStackTraceElementsDisplayed)
+at com.erp.tests.functional.non_series_production.NonSeriesTransferApiTest.compatibleTransfersDoNotLoseStockUpdates(NonSeriesTransferApiTest.java:139)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:686)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
+at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
+at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:992)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)
+at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)
+at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+at org.testng.TestRunner.privateRun(TestRunner.java:739)
+at org.testng.TestRunner.run(TestRunner.java:614)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+at org.testng.TestNG.runSuites(TestNG.java:1112)
+at org.testng.TestNG.run(TestNG.java:1079)
+at org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:308)
+at org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:71)
+at org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:113)
+at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+]]>
+            </full-stacktrace>
+          </exception> <!-- java.lang.AssertionError -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- compatibleTransfersDoNotLoseStockUpdates -->
+        <test-method is-config="true" signature="cleanupTransferData()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesTransferApiTest@cde8c6c]" started-at="2026-10-28T16:50:45 EET" name="cleanupTransferData" finished-at="2026-10-28T16:51:17 EET" duration-ms="32164" status="FAIL">
+          <exception class="java.lang.AssertionError">
+            <message>
+              <![CDATA[[Cleanup nsp-transfer-4c075363-b7a9-4030-9e8e-7b31782ed2a8] 
+Expecting empty but was: ["java.lang.RuntimeException: Delete relocation failed: 400 {"errors":[{"field":"state","messages":["Це переміщення вже не можна редагувати чи видалити"]},{"field":"items[0].amount","messages":["Недостатньо залишку ресурсу 'nsp-transfer-4c075363-b7a9-4030-9e8e-7b31782ed2a8-product' у отримувача для скасування переміщення"]}]}",
+    "java.lang.RuntimeException: Fixture setup critical failure: Delete non-series production (status=400, body={"errors":[{"field":null,"messages":["Неможливо відмінити виробництво — продукт \"nsp-transfer-4c075363-b7a9-4030-9e8e-7b31782ed2a8-product\" вже було частково або повністю використано з цієї партії"]}]}, request=Request method: DELETE Request URI: https://dev.cukerochka.sbs/server/api/v1/non-series-production/1119?storageId=5814 Proxy: <none> Request params: <none> Query params: <none> Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=application/json Cookies: <redacted> Multiparts: <none> Body: <none>)",
+    "java.lang.RuntimeException: Delete relocation failed: 400 {"errors":[{"field":"items[0].amount","messages":["Недостатньо залишку ресурсу 'nsp-transfer-4c075363-b7a9-4030-9e8e-7b31782ed2a8-raw-_1793199029589_T1' у отримувача для скасування переміщення"]}]}",
+    "org.opentest4j.AssertionFailedError: 
+expected: 200
+ but was: 400"]]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[java.lang.AssertionError: [Cleanup nsp-transfer-4c075363-b7a9-4030-9e8e-7b31782ed2a8] 
+Expecting empty but was: ["java.lang.RuntimeException: Delete relocation failed: 400 {"errors":[{"field":"state","messages":["Це переміщення вже не можна редагувати чи видалити"]},{"field":"items[0].amount","messages":["Недостатньо залишку ресурсу 'nsp-transfer-4c075363-b7a9-4030-9e8e-7b31782ed2a8-product' у отримувача для скасування переміщення"]}]}",
+    "java.lang.RuntimeException: Fixture setup critical failure: Delete non-series production (status=400, body={"errors":[{"field":null,"messages":["Неможливо відмінити виробництво — продукт \"nsp-transfer-4c075363-b7a9-4030-9e8e-7b31782ed2a8-product\" вже було частково або повністю використано з цієї партії"]}]}, request=Request method: DELETE Request URI: https://dev.cukerochka.sbs/server/api/v1/non-series-production/1119?storageId=5814 Proxy: <none> Request params: <none> Query params: <none> Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=application/json Cookies: <redacted> Multiparts: <none> Body: <none>)",
+    "java.lang.RuntimeException: Delete relocation failed: 400 {"errors":[{"field":"items[0].amount","messages":["Недостатньо залишку ресурсу 'nsp-transfer-4c075363-b7a9-4030-9e8e-7b31782ed2a8-raw-_1793199029589_T1' у отримувача для скасування переміщення"]}]}",
+    "org.opentest4j.AssertionFailedError: 
+expected: 200
+ but was: 400"]
+at com.erp.fixtures.NonSeriesTransferFixture.cleanup(NonSeriesTransferFixture.java:208)
+at com.erp.tests.functional.non_series_production.NonSeriesTransferApiTest.cleanupTransferData(NonSeriesTransferApiTest.java:30)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethodConsideringTimeout(MethodInvocationHelper.java:71)
+at org.testng.internal.invokers.ConfigInvoker.invokeConfigurationMethod(ConfigInvoker.java:400)
+at org.testng.internal.invokers.ConfigInvoker.invokeConfigurations(ConfigInvoker.java:333)
+at org.testng.internal.invokers.TestInvoker.runConfigMethods(TestInvoker.java:833)
+at org.testng.internal.invokers.TestInvoker.runAfterConfigurations(TestInvoker.java:802)
+at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:778)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
+at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
+at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:992)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)
+at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)
+at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+at org.testng.TestRunner.privateRun(TestRunner.java:739)
+at org.testng.TestRunner.run(TestRunner.java:614)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+at org.testng.TestNG.runSuites(TestNG.java:1112)
+at org.testng.TestNG.run(TestNG.java:1079)
+at org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:308)
+at org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:71)
+at org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:113)
+at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+]]>
+            </full-stacktrace>
+          </exception> <!-- java.lang.AssertionError -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupTransferData -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesTransferApiTest@cde8c6c]" started-at="2026-10-28T16:51:17 EET" name="testTeardown" finished-at="2026-10-28T16:51:17 EET" duration-ms="5" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesTransferApiTest@cde8c6c]" started-at="2026-10-28T16:51:17 EET" name="testSetup" finished-at="2026-10-28T16:51:17 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="competingTransfersCannotDoubleSpendOutput()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesTransferApiTest@cde8c6c]" started-at="2026-10-28T16:51:17 EET" name="competingTransfersCannotDoubleSpendOutput" finished-at="2026-10-28T16:51:17 EET" duration-ms="0" status="SKIP">
+          <exception class="java.lang.AssertionError">
+            <message>
+              <![CDATA[[Cleanup nsp-transfer-4c075363-b7a9-4030-9e8e-7b31782ed2a8] 
+Expecting empty but was: ["java.lang.RuntimeException: Delete relocation failed: 400 {"errors":[{"field":"state","messages":["Це переміщення вже не можна редагувати чи видалити"]},{"field":"items[0].amount","messages":["Недостатньо залишку ресурсу 'nsp-transfer-4c075363-b7a9-4030-9e8e-7b31782ed2a8-product' у отримувача для скасування переміщення"]}]}",
+    "java.lang.RuntimeException: Fixture setup critical failure: Delete non-series production (status=400, body={"errors":[{"field":null,"messages":["Неможливо відмінити виробництво — продукт \"nsp-transfer-4c075363-b7a9-4030-9e8e-7b31782ed2a8-product\" вже було частково або повністю використано з цієї партії"]}]}, request=Request method: DELETE Request URI: https://dev.cukerochka.sbs/server/api/v1/non-series-production/1119?storageId=5814 Proxy: <none> Request params: <none> Query params: <none> Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=application/json Cookies: <redacted> Multiparts: <none> Body: <none>)",
+    "java.lang.RuntimeException: Delete relocation failed: 400 {"errors":[{"field":"items[0].amount","messages":["Недостатньо залишку ресурсу 'nsp-transfer-4c075363-b7a9-4030-9e8e-7b31782ed2a8-raw-_1793199029589_T1' у отримувача для скасування переміщення"]}]}",
+    "org.opentest4j.AssertionFailedError: 
+expected: 200
+ but was: 400"]]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[java.lang.AssertionError: [Cleanup nsp-transfer-4c075363-b7a9-4030-9e8e-7b31782ed2a8] 
+Expecting empty but was: ["java.lang.RuntimeException: Delete relocation failed: 400 {"errors":[{"field":"state","messages":["Це переміщення вже не можна редагувати чи видалити"]},{"field":"items[0].amount","messages":["Недостатньо залишку ресурсу 'nsp-transfer-4c075363-b7a9-4030-9e8e-7b31782ed2a8-product' у отримувача для скасування переміщення"]}]}",
+    "java.lang.RuntimeException: Fixture setup critical failure: Delete non-series production (status=400, body={"errors":[{"field":null,"messages":["Неможливо відмінити виробництво — продукт \"nsp-transfer-4c075363-b7a9-4030-9e8e-7b31782ed2a8-product\" вже було частково або повністю використано з цієї партії"]}]}, request=Request method: DELETE Request URI: https://dev.cukerochka.sbs/server/api/v1/non-series-production/1119?storageId=5814 Proxy: <none> Request params: <none> Query params: <none> Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=application/json Cookies: <redacted> Multiparts: <none> Body: <none>)",
+    "java.lang.RuntimeException: Delete relocation failed: 400 {"errors":[{"field":"items[0].amount","messages":["Недостатньо залишку ресурсу 'nsp-transfer-4c075363-b7a9-4030-9e8e-7b31782ed2a8-raw-_1793199029589_T1' у отримувача для скасування переміщення"]}]}",
+    "org.opentest4j.AssertionFailedError: 
+expected: 200
+ but was: 400"]
+at com.erp.fixtures.NonSeriesTransferFixture.cleanup(NonSeriesTransferFixture.java:208)
+at com.erp.tests.functional.non_series_production.NonSeriesTransferApiTest.cleanupTransferData(NonSeriesTransferApiTest.java:30)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethodConsideringTimeout(MethodInvocationHelper.java:71)
+at org.testng.internal.invokers.ConfigInvoker.invokeConfigurationMethod(ConfigInvoker.java:400)
+at org.testng.internal.invokers.ConfigInvoker.invokeConfigurations(ConfigInvoker.java:333)
+at org.testng.internal.invokers.TestInvoker.runConfigMethods(TestInvoker.java:833)
+at org.testng.internal.invokers.TestInvoker.runAfterConfigurations(TestInvoker.java:802)
+at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:778)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
+at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
+at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:992)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)
+at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)
+at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+at org.testng.TestRunner.privateRun(TestRunner.java:739)
+at org.testng.TestRunner.run(TestRunner.java:614)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+at org.testng.TestNG.runSuites(TestNG.java:1112)
+at org.testng.TestNG.run(TestNG.java:1079)
+at org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:308)
+at org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:71)
+at org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:113)
+at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+]]>
+            </full-stacktrace>
+          </exception> <!-- java.lang.AssertionError -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- competingTransfersCannotDoubleSpendOutput -->
+        <test-method is-config="true" signature="cleanupTransferData()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesTransferApiTest@cde8c6c]" started-at="2026-10-28T16:51:17 EET" name="cleanupTransferData" finished-at="2026-10-28T16:51:17 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupTransferData -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesTransferApiTest@cde8c6c]" started-at="2026-10-28T16:51:17 EET" name="testTeardown" finished-at="2026-10-28T16:51:17 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesTransferApiTest@cde8c6c]" started-at="2026-10-28T16:51:17 EET" name="testSetup" finished-at="2026-10-28T16:51:17 EET" duration-ms="17" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="editDeleteAndFilteredTotalPreserveSibling()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesTransferApiTest@cde8c6c]" started-at="2026-10-28T16:51:17 EET" name="editDeleteAndFilteredTotalPreserveSibling" finished-at="2026-10-28T16:51:17 EET" duration-ms="0" status="SKIP">
+          <exception class="java.lang.AssertionError">
+            <message>
+              <![CDATA[[Cleanup nsp-transfer-4c075363-b7a9-4030-9e8e-7b31782ed2a8] 
+Expecting empty but was: ["java.lang.RuntimeException: Delete relocation failed: 400 {"errors":[{"field":"state","messages":["Це переміщення вже не можна редагувати чи видалити"]},{"field":"items[0].amount","messages":["Недостатньо залишку ресурсу 'nsp-transfer-4c075363-b7a9-4030-9e8e-7b31782ed2a8-product' у отримувача для скасування переміщення"]}]}",
+    "java.lang.RuntimeException: Fixture setup critical failure: Delete non-series production (status=400, body={"errors":[{"field":null,"messages":["Неможливо відмінити виробництво — продукт \"nsp-transfer-4c075363-b7a9-4030-9e8e-7b31782ed2a8-product\" вже було частково або повністю використано з цієї партії"]}]}, request=Request method: DELETE Request URI: https://dev.cukerochka.sbs/server/api/v1/non-series-production/1119?storageId=5814 Proxy: <none> Request params: <none> Query params: <none> Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=application/json Cookies: <redacted> Multiparts: <none> Body: <none>)",
+    "java.lang.RuntimeException: Delete relocation failed: 400 {"errors":[{"field":"items[0].amount","messages":["Недостатньо залишку ресурсу 'nsp-transfer-4c075363-b7a9-4030-9e8e-7b31782ed2a8-raw-_1793199029589_T1' у отримувача для скасування переміщення"]}]}",
+    "org.opentest4j.AssertionFailedError: 
+expected: 200
+ but was: 400"]]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[java.lang.AssertionError: [Cleanup nsp-transfer-4c075363-b7a9-4030-9e8e-7b31782ed2a8] 
+Expecting empty but was: ["java.lang.RuntimeException: Delete relocation failed: 400 {"errors":[{"field":"state","messages":["Це переміщення вже не можна редагувати чи видалити"]},{"field":"items[0].amount","messages":["Недостатньо залишку ресурсу 'nsp-transfer-4c075363-b7a9-4030-9e8e-7b31782ed2a8-product' у отримувача для скасування переміщення"]}]}",
+    "java.lang.RuntimeException: Fixture setup critical failure: Delete non-series production (status=400, body={"errors":[{"field":null,"messages":["Неможливо відмінити виробництво — продукт \"nsp-transfer-4c075363-b7a9-4030-9e8e-7b31782ed2a8-product\" вже було частково або повністю використано з цієї партії"]}]}, request=Request method: DELETE Request URI: https://dev.cukerochka.sbs/server/api/v1/non-series-production/1119?storageId=5814 Proxy: <none> Request params: <none> Query params: <none> Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=application/json Cookies: <redacted> Multiparts: <none> Body: <none>)",
+    "java.lang.RuntimeException: Delete relocation failed: 400 {"errors":[{"field":"items[0].amount","messages":["Недостатньо залишку ресурсу 'nsp-transfer-4c075363-b7a9-4030-9e8e-7b31782ed2a8-raw-_1793199029589_T1' у отримувача для скасування переміщення"]}]}",
+    "org.opentest4j.AssertionFailedError: 
+expected: 200
+ but was: 400"]
+at com.erp.fixtures.NonSeriesTransferFixture.cleanup(NonSeriesTransferFixture.java:208)
+at com.erp.tests.functional.non_series_production.NonSeriesTransferApiTest.cleanupTransferData(NonSeriesTransferApiTest.java:30)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethodConsideringTimeout(MethodInvocationHelper.java:71)
+at org.testng.internal.invokers.ConfigInvoker.invokeConfigurationMethod(ConfigInvoker.java:400)
+at org.testng.internal.invokers.ConfigInvoker.invokeConfigurations(ConfigInvoker.java:333)
+at org.testng.internal.invokers.TestInvoker.runConfigMethods(TestInvoker.java:833)
+at org.testng.internal.invokers.TestInvoker.runAfterConfigurations(TestInvoker.java:802)
+at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:778)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
+at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
+at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:992)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)
+at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)
+at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+at org.testng.TestRunner.privateRun(TestRunner.java:739)
+at org.testng.TestRunner.run(TestRunner.java:614)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+at org.testng.TestNG.runSuites(TestNG.java:1112)
+at org.testng.TestNG.run(TestNG.java:1079)
+at org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:308)
+at org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:71)
+at org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:113)
+at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+]]>
+            </full-stacktrace>
+          </exception> <!-- java.lang.AssertionError -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- editDeleteAndFilteredTotalPreserveSibling -->
+        <test-method is-config="true" signature="cleanupTransferData()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesTransferApiTest@cde8c6c]" started-at="2026-10-28T16:51:17 EET" name="cleanupTransferData" finished-at="2026-10-28T16:51:17 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupTransferData -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesTransferApiTest@cde8c6c]" started-at="2026-10-28T16:51:17 EET" name="testTeardown" finished-at="2026-10-28T16:51:18 EET" duration-ms="49" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesTransferApiTest@cde8c6c]" started-at="2026-10-28T16:51:18 EET" name="testSetup" finished-at="2026-10-28T16:51:18 EET" duration-ms="3" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="invalidProductAndAmountDoNotCreatePhantomStock()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesTransferApiTest@cde8c6c]" started-at="2026-10-28T16:51:18 EET" name="invalidProductAndAmountDoNotCreatePhantomStock" finished-at="2026-10-28T16:51:18 EET" duration-ms="0" status="SKIP">
+          <exception class="java.lang.AssertionError">
+            <message>
+              <![CDATA[[Cleanup nsp-transfer-4c075363-b7a9-4030-9e8e-7b31782ed2a8] 
+Expecting empty but was: ["java.lang.RuntimeException: Delete relocation failed: 400 {"errors":[{"field":"state","messages":["Це переміщення вже не можна редагувати чи видалити"]},{"field":"items[0].amount","messages":["Недостатньо залишку ресурсу 'nsp-transfer-4c075363-b7a9-4030-9e8e-7b31782ed2a8-product' у отримувача для скасування переміщення"]}]}",
+    "java.lang.RuntimeException: Fixture setup critical failure: Delete non-series production (status=400, body={"errors":[{"field":null,"messages":["Неможливо відмінити виробництво — продукт \"nsp-transfer-4c075363-b7a9-4030-9e8e-7b31782ed2a8-product\" вже було частково або повністю використано з цієї партії"]}]}, request=Request method: DELETE Request URI: https://dev.cukerochka.sbs/server/api/v1/non-series-production/1119?storageId=5814 Proxy: <none> Request params: <none> Query params: <none> Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=application/json Cookies: <redacted> Multiparts: <none> Body: <none>)",
+    "java.lang.RuntimeException: Delete relocation failed: 400 {"errors":[{"field":"items[0].amount","messages":["Недостатньо залишку ресурсу 'nsp-transfer-4c075363-b7a9-4030-9e8e-7b31782ed2a8-raw-_1793199029589_T1' у отримувача для скасування переміщення"]}]}",
+    "org.opentest4j.AssertionFailedError: 
+expected: 200
+ but was: 400"]]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[java.lang.AssertionError: [Cleanup nsp-transfer-4c075363-b7a9-4030-9e8e-7b31782ed2a8] 
+Expecting empty but was: ["java.lang.RuntimeException: Delete relocation failed: 400 {"errors":[{"field":"state","messages":["Це переміщення вже не можна редагувати чи видалити"]},{"field":"items[0].amount","messages":["Недостатньо залишку ресурсу 'nsp-transfer-4c075363-b7a9-4030-9e8e-7b31782ed2a8-product' у отримувача для скасування переміщення"]}]}",
+    "java.lang.RuntimeException: Fixture setup critical failure: Delete non-series production (status=400, body={"errors":[{"field":null,"messages":["Неможливо відмінити виробництво — продукт \"nsp-transfer-4c075363-b7a9-4030-9e8e-7b31782ed2a8-product\" вже було частково або повністю використано з цієї партії"]}]}, request=Request method: DELETE Request URI: https://dev.cukerochka.sbs/server/api/v1/non-series-production/1119?storageId=5814 Proxy: <none> Request params: <none> Query params: <none> Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=application/json Cookies: <redacted> Multiparts: <none> Body: <none>)",
+    "java.lang.RuntimeException: Delete relocation failed: 400 {"errors":[{"field":"items[0].amount","messages":["Недостатньо залишку ресурсу 'nsp-transfer-4c075363-b7a9-4030-9e8e-7b31782ed2a8-raw-_1793199029589_T1' у отримувача для скасування переміщення"]}]}",
+    "org.opentest4j.AssertionFailedError: 
+expected: 200
+ but was: 400"]
+at com.erp.fixtures.NonSeriesTransferFixture.cleanup(NonSeriesTransferFixture.java:208)
+at com.erp.tests.functional.non_series_production.NonSeriesTransferApiTest.cleanupTransferData(NonSeriesTransferApiTest.java:30)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethodConsideringTimeout(MethodInvocationHelper.java:71)
+at org.testng.internal.invokers.ConfigInvoker.invokeConfigurationMethod(ConfigInvoker.java:400)
+at org.testng.internal.invokers.ConfigInvoker.invokeConfigurations(ConfigInvoker.java:333)
+at org.testng.internal.invokers.TestInvoker.runConfigMethods(TestInvoker.java:833)
+at org.testng.internal.invokers.TestInvoker.runAfterConfigurations(TestInvoker.java:802)
+at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:778)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
+at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
+at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:992)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)
+at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)
+at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+at org.testng.TestRunner.privateRun(TestRunner.java:739)
+at org.testng.TestRunner.run(TestRunner.java:614)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+at org.testng.TestNG.runSuites(TestNG.java:1112)
+at org.testng.TestNG.run(TestNG.java:1079)
+at org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:308)
+at org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:71)
+at org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:113)
+at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+]]>
+            </full-stacktrace>
+          </exception> <!-- java.lang.AssertionError -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- invalidProductAndAmountDoNotCreatePhantomStock -->
+        <test-method is-config="true" signature="cleanupTransferData()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesTransferApiTest@cde8c6c]" started-at="2026-10-28T16:51:18 EET" name="cleanupTransferData" finished-at="2026-10-28T16:51:18 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupTransferData -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesTransferApiTest@cde8c6c]" started-at="2026-10-28T16:51:18 EET" name="testTeardown" finished-at="2026-10-28T16:51:18 EET" duration-ms="4" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesTransferApiTest@cde8c6c]" started-at="2026-10-28T16:51:18 EET" name="testSetup" finished-at="2026-10-28T16:51:18 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="outputIsStockResourceWithBatchWithoutStatus()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesTransferApiTest@cde8c6c]" started-at="2026-10-28T16:51:18 EET" name="outputIsStockResourceWithBatchWithoutStatus" finished-at="2026-10-28T16:51:18 EET" duration-ms="0" status="SKIP">
+          <exception class="java.lang.AssertionError">
+            <message>
+              <![CDATA[[Cleanup nsp-transfer-4c075363-b7a9-4030-9e8e-7b31782ed2a8] 
+Expecting empty but was: ["java.lang.RuntimeException: Delete relocation failed: 400 {"errors":[{"field":"state","messages":["Це переміщення вже не можна редагувати чи видалити"]},{"field":"items[0].amount","messages":["Недостатньо залишку ресурсу 'nsp-transfer-4c075363-b7a9-4030-9e8e-7b31782ed2a8-product' у отримувача для скасування переміщення"]}]}",
+    "java.lang.RuntimeException: Fixture setup critical failure: Delete non-series production (status=400, body={"errors":[{"field":null,"messages":["Неможливо відмінити виробництво — продукт \"nsp-transfer-4c075363-b7a9-4030-9e8e-7b31782ed2a8-product\" вже було частково або повністю використано з цієї партії"]}]}, request=Request method: DELETE Request URI: https://dev.cukerochka.sbs/server/api/v1/non-series-production/1119?storageId=5814 Proxy: <none> Request params: <none> Query params: <none> Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=application/json Cookies: <redacted> Multiparts: <none> Body: <none>)",
+    "java.lang.RuntimeException: Delete relocation failed: 400 {"errors":[{"field":"items[0].amount","messages":["Недостатньо залишку ресурсу 'nsp-transfer-4c075363-b7a9-4030-9e8e-7b31782ed2a8-raw-_1793199029589_T1' у отримувача для скасування переміщення"]}]}",
+    "org.opentest4j.AssertionFailedError: 
+expected: 200
+ but was: 400"]]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[java.lang.AssertionError: [Cleanup nsp-transfer-4c075363-b7a9-4030-9e8e-7b31782ed2a8] 
+Expecting empty but was: ["java.lang.RuntimeException: Delete relocation failed: 400 {"errors":[{"field":"state","messages":["Це переміщення вже не можна редагувати чи видалити"]},{"field":"items[0].amount","messages":["Недостатньо залишку ресурсу 'nsp-transfer-4c075363-b7a9-4030-9e8e-7b31782ed2a8-product' у отримувача для скасування переміщення"]}]}",
+    "java.lang.RuntimeException: Fixture setup critical failure: Delete non-series production (status=400, body={"errors":[{"field":null,"messages":["Неможливо відмінити виробництво — продукт \"nsp-transfer-4c075363-b7a9-4030-9e8e-7b31782ed2a8-product\" вже було частково або повністю використано з цієї партії"]}]}, request=Request method: DELETE Request URI: https://dev.cukerochka.sbs/server/api/v1/non-series-production/1119?storageId=5814 Proxy: <none> Request params: <none> Query params: <none> Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=application/json Cookies: <redacted> Multiparts: <none> Body: <none>)",
+    "java.lang.RuntimeException: Delete relocation failed: 400 {"errors":[{"field":"items[0].amount","messages":["Недостатньо залишку ресурсу 'nsp-transfer-4c075363-b7a9-4030-9e8e-7b31782ed2a8-raw-_1793199029589_T1' у отримувача для скасування переміщення"]}]}",
+    "org.opentest4j.AssertionFailedError: 
+expected: 200
+ but was: 400"]
+at com.erp.fixtures.NonSeriesTransferFixture.cleanup(NonSeriesTransferFixture.java:208)
+at com.erp.tests.functional.non_series_production.NonSeriesTransferApiTest.cleanupTransferData(NonSeriesTransferApiTest.java:30)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethodConsideringTimeout(MethodInvocationHelper.java:71)
+at org.testng.internal.invokers.ConfigInvoker.invokeConfigurationMethod(ConfigInvoker.java:400)
+at org.testng.internal.invokers.ConfigInvoker.invokeConfigurations(ConfigInvoker.java:333)
+at org.testng.internal.invokers.TestInvoker.runConfigMethods(TestInvoker.java:833)
+at org.testng.internal.invokers.TestInvoker.runAfterConfigurations(TestInvoker.java:802)
+at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:778)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
+at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
+at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:992)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)
+at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)
+at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+at org.testng.TestRunner.privateRun(TestRunner.java:739)
+at org.testng.TestRunner.run(TestRunner.java:614)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+at org.testng.TestNG.runSuites(TestNG.java:1112)
+at org.testng.TestNG.run(TestNG.java:1079)
+at org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:308)
+at org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:71)
+at org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:113)
+at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+]]>
+            </full-stacktrace>
+          </exception> <!-- java.lang.AssertionError -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- outputIsStockResourceWithBatchWithoutStatus -->
+        <test-method is-config="true" signature="cleanupTransferData()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesTransferApiTest@cde8c6c]" started-at="2026-10-28T16:51:18 EET" name="cleanupTransferData" finished-at="2026-10-28T16:51:18 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupTransferData -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesTransferApiTest@cde8c6c]" started-at="2026-10-28T16:51:18 EET" name="testTeardown" finished-at="2026-10-28T16:51:18 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesTransferApiTest@cde8c6c]" started-at="2026-10-28T16:51:18 EET" name="testSetup" finished-at="2026-10-28T16:51:18 EET" duration-ms="7" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="overdrawAndZeroTransferLeaveStockUnchanged()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesTransferApiTest@cde8c6c]" started-at="2026-10-28T16:51:18 EET" name="overdrawAndZeroTransferLeaveStockUnchanged" finished-at="2026-10-28T16:51:18 EET" duration-ms="0" status="SKIP">
+          <exception class="java.lang.AssertionError">
+            <message>
+              <![CDATA[[Cleanup nsp-transfer-4c075363-b7a9-4030-9e8e-7b31782ed2a8] 
+Expecting empty but was: ["java.lang.RuntimeException: Delete relocation failed: 400 {"errors":[{"field":"state","messages":["Це переміщення вже не можна редагувати чи видалити"]},{"field":"items[0].amount","messages":["Недостатньо залишку ресурсу 'nsp-transfer-4c075363-b7a9-4030-9e8e-7b31782ed2a8-product' у отримувача для скасування переміщення"]}]}",
+    "java.lang.RuntimeException: Fixture setup critical failure: Delete non-series production (status=400, body={"errors":[{"field":null,"messages":["Неможливо відмінити виробництво — продукт \"nsp-transfer-4c075363-b7a9-4030-9e8e-7b31782ed2a8-product\" вже було частково або повністю використано з цієї партії"]}]}, request=Request method: DELETE Request URI: https://dev.cukerochka.sbs/server/api/v1/non-series-production/1119?storageId=5814 Proxy: <none> Request params: <none> Query params: <none> Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=application/json Cookies: <redacted> Multiparts: <none> Body: <none>)",
+    "java.lang.RuntimeException: Delete relocation failed: 400 {"errors":[{"field":"items[0].amount","messages":["Недостатньо залишку ресурсу 'nsp-transfer-4c075363-b7a9-4030-9e8e-7b31782ed2a8-raw-_1793199029589_T1' у отримувача для скасування переміщення"]}]}",
+    "org.opentest4j.AssertionFailedError: 
+expected: 200
+ but was: 400"]]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[java.lang.AssertionError: [Cleanup nsp-transfer-4c075363-b7a9-4030-9e8e-7b31782ed2a8] 
+Expecting empty but was: ["java.lang.RuntimeException: Delete relocation failed: 400 {"errors":[{"field":"state","messages":["Це переміщення вже не можна редагувати чи видалити"]},{"field":"items[0].amount","messages":["Недостатньо залишку ресурсу 'nsp-transfer-4c075363-b7a9-4030-9e8e-7b31782ed2a8-product' у отримувача для скасування переміщення"]}]}",
+    "java.lang.RuntimeException: Fixture setup critical failure: Delete non-series production (status=400, body={"errors":[{"field":null,"messages":["Неможливо відмінити виробництво — продукт \"nsp-transfer-4c075363-b7a9-4030-9e8e-7b31782ed2a8-product\" вже було частково або повністю використано з цієї партії"]}]}, request=Request method: DELETE Request URI: https://dev.cukerochka.sbs/server/api/v1/non-series-production/1119?storageId=5814 Proxy: <none> Request params: <none> Query params: <none> Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=application/json Cookies: <redacted> Multiparts: <none> Body: <none>)",
+    "java.lang.RuntimeException: Delete relocation failed: 400 {"errors":[{"field":"items[0].amount","messages":["Недостатньо залишку ресурсу 'nsp-transfer-4c075363-b7a9-4030-9e8e-7b31782ed2a8-raw-_1793199029589_T1' у отримувача для скасування переміщення"]}]}",
+    "org.opentest4j.AssertionFailedError: 
+expected: 200
+ but was: 400"]
+at com.erp.fixtures.NonSeriesTransferFixture.cleanup(NonSeriesTransferFixture.java:208)
+at com.erp.tests.functional.non_series_production.NonSeriesTransferApiTest.cleanupTransferData(NonSeriesTransferApiTest.java:30)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethodConsideringTimeout(MethodInvocationHelper.java:71)
+at org.testng.internal.invokers.ConfigInvoker.invokeConfigurationMethod(ConfigInvoker.java:400)
+at org.testng.internal.invokers.ConfigInvoker.invokeConfigurations(ConfigInvoker.java:333)
+at org.testng.internal.invokers.TestInvoker.runConfigMethods(TestInvoker.java:833)
+at org.testng.internal.invokers.TestInvoker.runAfterConfigurations(TestInvoker.java:802)
+at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:778)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
+at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
+at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:992)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)
+at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)
+at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+at org.testng.TestRunner.privateRun(TestRunner.java:739)
+at org.testng.TestRunner.run(TestRunner.java:614)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+at org.testng.TestNG.runSuites(TestNG.java:1112)
+at org.testng.TestNG.run(TestNG.java:1079)
+at org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:308)
+at org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:71)
+at org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:113)
+at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+]]>
+            </full-stacktrace>
+          </exception> <!-- java.lang.AssertionError -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- overdrawAndZeroTransferLeaveStockUnchanged -->
+        <test-method is-config="true" signature="cleanupTransferData()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesTransferApiTest@cde8c6c]" started-at="2026-10-28T16:51:18 EET" name="cleanupTransferData" finished-at="2026-10-28T16:51:18 EET" duration-ms="7" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupTransferData -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesTransferApiTest@cde8c6c]" started-at="2026-10-28T16:51:18 EET" name="testTeardown" finished-at="2026-10-28T16:51:18 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesTransferApiTest@cde8c6c]" started-at="2026-10-28T16:51:18 EET" name="testSetup" finished-at="2026-10-28T16:51:18 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="ownerScopeCannotBeForgedByStorageId()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesTransferApiTest@cde8c6c]" started-at="2026-10-28T16:51:18 EET" name="ownerScopeCannotBeForgedByStorageId" finished-at="2026-10-28T16:51:18 EET" duration-ms="0" status="SKIP">
+          <exception class="java.lang.AssertionError">
+            <message>
+              <![CDATA[[Cleanup nsp-transfer-4c075363-b7a9-4030-9e8e-7b31782ed2a8] 
+Expecting empty but was: ["java.lang.RuntimeException: Delete relocation failed: 400 {"errors":[{"field":"state","messages":["Це переміщення вже не можна редагувати чи видалити"]},{"field":"items[0].amount","messages":["Недостатньо залишку ресурсу 'nsp-transfer-4c075363-b7a9-4030-9e8e-7b31782ed2a8-product' у отримувача для скасування переміщення"]}]}",
+    "java.lang.RuntimeException: Fixture setup critical failure: Delete non-series production (status=400, body={"errors":[{"field":null,"messages":["Неможливо відмінити виробництво — продукт \"nsp-transfer-4c075363-b7a9-4030-9e8e-7b31782ed2a8-product\" вже було частково або повністю використано з цієї партії"]}]}, request=Request method: DELETE Request URI: https://dev.cukerochka.sbs/server/api/v1/non-series-production/1119?storageId=5814 Proxy: <none> Request params: <none> Query params: <none> Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=application/json Cookies: <redacted> Multiparts: <none> Body: <none>)",
+    "java.lang.RuntimeException: Delete relocation failed: 400 {"errors":[{"field":"items[0].amount","messages":["Недостатньо залишку ресурсу 'nsp-transfer-4c075363-b7a9-4030-9e8e-7b31782ed2a8-raw-_1793199029589_T1' у отримувача для скасування переміщення"]}]}",
+    "org.opentest4j.AssertionFailedError: 
+expected: 200
+ but was: 400"]]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[java.lang.AssertionError: [Cleanup nsp-transfer-4c075363-b7a9-4030-9e8e-7b31782ed2a8] 
+Expecting empty but was: ["java.lang.RuntimeException: Delete relocation failed: 400 {"errors":[{"field":"state","messages":["Це переміщення вже не можна редагувати чи видалити"]},{"field":"items[0].amount","messages":["Недостатньо залишку ресурсу 'nsp-transfer-4c075363-b7a9-4030-9e8e-7b31782ed2a8-product' у отримувача для скасування переміщення"]}]}",
+    "java.lang.RuntimeException: Fixture setup critical failure: Delete non-series production (status=400, body={"errors":[{"field":null,"messages":["Неможливо відмінити виробництво — продукт \"nsp-transfer-4c075363-b7a9-4030-9e8e-7b31782ed2a8-product\" вже було частково або повністю використано з цієї партії"]}]}, request=Request method: DELETE Request URI: https://dev.cukerochka.sbs/server/api/v1/non-series-production/1119?storageId=5814 Proxy: <none> Request params: <none> Query params: <none> Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=application/json Cookies: <redacted> Multiparts: <none> Body: <none>)",
+    "java.lang.RuntimeException: Delete relocation failed: 400 {"errors":[{"field":"items[0].amount","messages":["Недостатньо залишку ресурсу 'nsp-transfer-4c075363-b7a9-4030-9e8e-7b31782ed2a8-raw-_1793199029589_T1' у отримувача для скасування переміщення"]}]}",
+    "org.opentest4j.AssertionFailedError: 
+expected: 200
+ but was: 400"]
+at com.erp.fixtures.NonSeriesTransferFixture.cleanup(NonSeriesTransferFixture.java:208)
+at com.erp.tests.functional.non_series_production.NonSeriesTransferApiTest.cleanupTransferData(NonSeriesTransferApiTest.java:30)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethodConsideringTimeout(MethodInvocationHelper.java:71)
+at org.testng.internal.invokers.ConfigInvoker.invokeConfigurationMethod(ConfigInvoker.java:400)
+at org.testng.internal.invokers.ConfigInvoker.invokeConfigurations(ConfigInvoker.java:333)
+at org.testng.internal.invokers.TestInvoker.runConfigMethods(TestInvoker.java:833)
+at org.testng.internal.invokers.TestInvoker.runAfterConfigurations(TestInvoker.java:802)
+at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:778)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
+at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
+at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:992)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)
+at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)
+at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+at org.testng.TestRunner.privateRun(TestRunner.java:739)
+at org.testng.TestRunner.run(TestRunner.java:614)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+at org.testng.TestNG.runSuites(TestNG.java:1112)
+at org.testng.TestNG.run(TestNG.java:1079)
+at org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:308)
+at org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:71)
+at org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:113)
+at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+]]>
+            </full-stacktrace>
+          </exception> <!-- java.lang.AssertionError -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- ownerScopeCannotBeForgedByStorageId -->
+        <test-method is-config="true" signature="cleanupTransferData()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesTransferApiTest@cde8c6c]" started-at="2026-10-28T16:51:18 EET" name="cleanupTransferData" finished-at="2026-10-28T16:51:18 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupTransferData -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesTransferApiTest@cde8c6c]" started-at="2026-10-28T16:51:18 EET" name="testTeardown" finished-at="2026-10-28T16:51:18 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesTransferApiTest@cde8c6c]" started-at="2026-10-28T16:51:18 EET" name="testSetup" finished-at="2026-10-28T16:51:18 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="partialThenFullTransferPreservesBatchAndProduction()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesTransferApiTest@cde8c6c]" started-at="2026-10-28T16:51:18 EET" name="partialThenFullTransferPreservesBatchAndProduction" finished-at="2026-10-28T16:51:18 EET" duration-ms="0" status="SKIP">
+          <exception class="java.lang.AssertionError">
+            <message>
+              <![CDATA[[Cleanup nsp-transfer-4c075363-b7a9-4030-9e8e-7b31782ed2a8] 
+Expecting empty but was: ["java.lang.RuntimeException: Delete relocation failed: 400 {"errors":[{"field":"state","messages":["Це переміщення вже не можна редагувати чи видалити"]},{"field":"items[0].amount","messages":["Недостатньо залишку ресурсу 'nsp-transfer-4c075363-b7a9-4030-9e8e-7b31782ed2a8-product' у отримувача для скасування переміщення"]}]}",
+    "java.lang.RuntimeException: Fixture setup critical failure: Delete non-series production (status=400, body={"errors":[{"field":null,"messages":["Неможливо відмінити виробництво — продукт \"nsp-transfer-4c075363-b7a9-4030-9e8e-7b31782ed2a8-product\" вже було частково або повністю використано з цієї партії"]}]}, request=Request method: DELETE Request URI: https://dev.cukerochka.sbs/server/api/v1/non-series-production/1119?storageId=5814 Proxy: <none> Request params: <none> Query params: <none> Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=application/json Cookies: <redacted> Multiparts: <none> Body: <none>)",
+    "java.lang.RuntimeException: Delete relocation failed: 400 {"errors":[{"field":"items[0].amount","messages":["Недостатньо залишку ресурсу 'nsp-transfer-4c075363-b7a9-4030-9e8e-7b31782ed2a8-raw-_1793199029589_T1' у отримувача для скасування переміщення"]}]}",
+    "org.opentest4j.AssertionFailedError: 
+expected: 200
+ but was: 400"]]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[java.lang.AssertionError: [Cleanup nsp-transfer-4c075363-b7a9-4030-9e8e-7b31782ed2a8] 
+Expecting empty but was: ["java.lang.RuntimeException: Delete relocation failed: 400 {"errors":[{"field":"state","messages":["Це переміщення вже не можна редагувати чи видалити"]},{"field":"items[0].amount","messages":["Недостатньо залишку ресурсу 'nsp-transfer-4c075363-b7a9-4030-9e8e-7b31782ed2a8-product' у отримувача для скасування переміщення"]}]}",
+    "java.lang.RuntimeException: Fixture setup critical failure: Delete non-series production (status=400, body={"errors":[{"field":null,"messages":["Неможливо відмінити виробництво — продукт \"nsp-transfer-4c075363-b7a9-4030-9e8e-7b31782ed2a8-product\" вже було частково або повністю використано з цієї партії"]}]}, request=Request method: DELETE Request URI: https://dev.cukerochka.sbs/server/api/v1/non-series-production/1119?storageId=5814 Proxy: <none> Request params: <none> Query params: <none> Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=application/json Cookies: <redacted> Multiparts: <none> Body: <none>)",
+    "java.lang.RuntimeException: Delete relocation failed: 400 {"errors":[{"field":"items[0].amount","messages":["Недостатньо залишку ресурсу 'nsp-transfer-4c075363-b7a9-4030-9e8e-7b31782ed2a8-raw-_1793199029589_T1' у отримувача для скасування переміщення"]}]}",
+    "org.opentest4j.AssertionFailedError: 
+expected: 200
+ but was: 400"]
+at com.erp.fixtures.NonSeriesTransferFixture.cleanup(NonSeriesTransferFixture.java:208)
+at com.erp.tests.functional.non_series_production.NonSeriesTransferApiTest.cleanupTransferData(NonSeriesTransferApiTest.java:30)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethodConsideringTimeout(MethodInvocationHelper.java:71)
+at org.testng.internal.invokers.ConfigInvoker.invokeConfigurationMethod(ConfigInvoker.java:400)
+at org.testng.internal.invokers.ConfigInvoker.invokeConfigurations(ConfigInvoker.java:333)
+at org.testng.internal.invokers.TestInvoker.runConfigMethods(TestInvoker.java:833)
+at org.testng.internal.invokers.TestInvoker.runAfterConfigurations(TestInvoker.java:802)
+at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:778)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
+at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
+at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:992)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)
+at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)
+at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+at org.testng.TestRunner.privateRun(TestRunner.java:739)
+at org.testng.TestRunner.run(TestRunner.java:614)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+at org.testng.TestNG.runSuites(TestNG.java:1112)
+at org.testng.TestNG.run(TestNG.java:1079)
+at org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:308)
+at org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:71)
+at org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:113)
+at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+]]>
+            </full-stacktrace>
+          </exception> <!-- java.lang.AssertionError -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- partialThenFullTransferPreservesBatchAndProduction -->
+        <test-method is-config="true" signature="cleanupTransferData()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesTransferApiTest@cde8c6c]" started-at="2026-10-28T16:51:18 EET" name="cleanupTransferData" finished-at="2026-10-28T16:51:18 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupTransferData -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesTransferApiTest@cde8c6c]" started-at="2026-10-28T16:51:18 EET" name="testTeardown" finished-at="2026-10-28T16:51:18 EET" duration-ms="6" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesTransferApiTest@cde8c6c]" started-at="2026-10-28T16:51:18 EET" name="testSetup" finished-at="2026-10-28T16:51:18 EET" duration-ms="10" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="reductionAndDeletionCannotInvalidateMovedOutput()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesTransferApiTest@cde8c6c]" started-at="2026-10-28T16:51:18 EET" name="reductionAndDeletionCannotInvalidateMovedOutput" finished-at="2026-10-28T16:51:18 EET" duration-ms="0" status="SKIP">
+          <exception class="java.lang.AssertionError">
+            <message>
+              <![CDATA[[Cleanup nsp-transfer-4c075363-b7a9-4030-9e8e-7b31782ed2a8] 
+Expecting empty but was: ["java.lang.RuntimeException: Delete relocation failed: 400 {"errors":[{"field":"state","messages":["Це переміщення вже не можна редагувати чи видалити"]},{"field":"items[0].amount","messages":["Недостатньо залишку ресурсу 'nsp-transfer-4c075363-b7a9-4030-9e8e-7b31782ed2a8-product' у отримувача для скасування переміщення"]}]}",
+    "java.lang.RuntimeException: Fixture setup critical failure: Delete non-series production (status=400, body={"errors":[{"field":null,"messages":["Неможливо відмінити виробництво — продукт \"nsp-transfer-4c075363-b7a9-4030-9e8e-7b31782ed2a8-product\" вже було частково або повністю використано з цієї партії"]}]}, request=Request method: DELETE Request URI: https://dev.cukerochka.sbs/server/api/v1/non-series-production/1119?storageId=5814 Proxy: <none> Request params: <none> Query params: <none> Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=application/json Cookies: <redacted> Multiparts: <none> Body: <none>)",
+    "java.lang.RuntimeException: Delete relocation failed: 400 {"errors":[{"field":"items[0].amount","messages":["Недостатньо залишку ресурсу 'nsp-transfer-4c075363-b7a9-4030-9e8e-7b31782ed2a8-raw-_1793199029589_T1' у отримувача для скасування переміщення"]}]}",
+    "org.opentest4j.AssertionFailedError: 
+expected: 200
+ but was: 400"]]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[java.lang.AssertionError: [Cleanup nsp-transfer-4c075363-b7a9-4030-9e8e-7b31782ed2a8] 
+Expecting empty but was: ["java.lang.RuntimeException: Delete relocation failed: 400 {"errors":[{"field":"state","messages":["Це переміщення вже не можна редагувати чи видалити"]},{"field":"items[0].amount","messages":["Недостатньо залишку ресурсу 'nsp-transfer-4c075363-b7a9-4030-9e8e-7b31782ed2a8-product' у отримувача для скасування переміщення"]}]}",
+    "java.lang.RuntimeException: Fixture setup critical failure: Delete non-series production (status=400, body={"errors":[{"field":null,"messages":["Неможливо відмінити виробництво — продукт \"nsp-transfer-4c075363-b7a9-4030-9e8e-7b31782ed2a8-product\" вже було частково або повністю використано з цієї партії"]}]}, request=Request method: DELETE Request URI: https://dev.cukerochka.sbs/server/api/v1/non-series-production/1119?storageId=5814 Proxy: <none> Request params: <none> Query params: <none> Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=application/json Cookies: <redacted> Multiparts: <none> Body: <none>)",
+    "java.lang.RuntimeException: Delete relocation failed: 400 {"errors":[{"field":"items[0].amount","messages":["Недостатньо залишку ресурсу 'nsp-transfer-4c075363-b7a9-4030-9e8e-7b31782ed2a8-raw-_1793199029589_T1' у отримувача для скасування переміщення"]}]}",
+    "org.opentest4j.AssertionFailedError: 
+expected: 200
+ but was: 400"]
+at com.erp.fixtures.NonSeriesTransferFixture.cleanup(NonSeriesTransferFixture.java:208)
+at com.erp.tests.functional.non_series_production.NonSeriesTransferApiTest.cleanupTransferData(NonSeriesTransferApiTest.java:30)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethodConsideringTimeout(MethodInvocationHelper.java:71)
+at org.testng.internal.invokers.ConfigInvoker.invokeConfigurationMethod(ConfigInvoker.java:400)
+at org.testng.internal.invokers.ConfigInvoker.invokeConfigurations(ConfigInvoker.java:333)
+at org.testng.internal.invokers.TestInvoker.runConfigMethods(TestInvoker.java:833)
+at org.testng.internal.invokers.TestInvoker.runAfterConfigurations(TestInvoker.java:802)
+at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:778)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
+at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
+at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:992)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)
+at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)
+at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+at org.testng.TestRunner.privateRun(TestRunner.java:739)
+at org.testng.TestRunner.run(TestRunner.java:614)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+at org.testng.TestNG.runSuites(TestNG.java:1112)
+at org.testng.TestNG.run(TestNG.java:1079)
+at org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:308)
+at org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:71)
+at org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:113)
+at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+]]>
+            </full-stacktrace>
+          </exception> <!-- java.lang.AssertionError -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- reductionAndDeletionCannotInvalidateMovedOutput -->
+        <test-method is-config="true" signature="cleanupTransferData()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesTransferApiTest@cde8c6c]" started-at="2026-10-28T16:51:18 EET" name="cleanupTransferData" finished-at="2026-10-28T16:51:18 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupTransferData -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesTransferApiTest@cde8c6c]" started-at="2026-10-28T16:51:18 EET" name="testTeardown" finished-at="2026-10-28T16:51:18 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesTransferApiTest@cde8c6c]" started-at="2026-10-28T16:51:18 EET" name="testSetup" finished-at="2026-10-28T16:51:18 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="simultaneousProductionMintsDistinctBatches()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesTransferApiTest@cde8c6c]" started-at="2026-10-28T16:51:18 EET" name="simultaneousProductionMintsDistinctBatches" finished-at="2026-10-28T16:51:18 EET" duration-ms="1" status="SKIP">
+          <exception class="java.lang.AssertionError">
+            <message>
+              <![CDATA[[Cleanup nsp-transfer-4c075363-b7a9-4030-9e8e-7b31782ed2a8] 
+Expecting empty but was: ["java.lang.RuntimeException: Delete relocation failed: 400 {"errors":[{"field":"state","messages":["Це переміщення вже не можна редагувати чи видалити"]},{"field":"items[0].amount","messages":["Недостатньо залишку ресурсу 'nsp-transfer-4c075363-b7a9-4030-9e8e-7b31782ed2a8-product' у отримувача для скасування переміщення"]}]}",
+    "java.lang.RuntimeException: Fixture setup critical failure: Delete non-series production (status=400, body={"errors":[{"field":null,"messages":["Неможливо відмінити виробництво — продукт \"nsp-transfer-4c075363-b7a9-4030-9e8e-7b31782ed2a8-product\" вже було частково або повністю використано з цієї партії"]}]}, request=Request method: DELETE Request URI: https://dev.cukerochka.sbs/server/api/v1/non-series-production/1119?storageId=5814 Proxy: <none> Request params: <none> Query params: <none> Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=application/json Cookies: <redacted> Multiparts: <none> Body: <none>)",
+    "java.lang.RuntimeException: Delete relocation failed: 400 {"errors":[{"field":"items[0].amount","messages":["Недостатньо залишку ресурсу 'nsp-transfer-4c075363-b7a9-4030-9e8e-7b31782ed2a8-raw-_1793199029589_T1' у отримувача для скасування переміщення"]}]}",
+    "org.opentest4j.AssertionFailedError: 
+expected: 200
+ but was: 400"]]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[java.lang.AssertionError: [Cleanup nsp-transfer-4c075363-b7a9-4030-9e8e-7b31782ed2a8] 
+Expecting empty but was: ["java.lang.RuntimeException: Delete relocation failed: 400 {"errors":[{"field":"state","messages":["Це переміщення вже не можна редагувати чи видалити"]},{"field":"items[0].amount","messages":["Недостатньо залишку ресурсу 'nsp-transfer-4c075363-b7a9-4030-9e8e-7b31782ed2a8-product' у отримувача для скасування переміщення"]}]}",
+    "java.lang.RuntimeException: Fixture setup critical failure: Delete non-series production (status=400, body={"errors":[{"field":null,"messages":["Неможливо відмінити виробництво — продукт \"nsp-transfer-4c075363-b7a9-4030-9e8e-7b31782ed2a8-product\" вже було частково або повністю використано з цієї партії"]}]}, request=Request method: DELETE Request URI: https://dev.cukerochka.sbs/server/api/v1/non-series-production/1119?storageId=5814 Proxy: <none> Request params: <none> Query params: <none> Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=application/json Cookies: <redacted> Multiparts: <none> Body: <none>)",
+    "java.lang.RuntimeException: Delete relocation failed: 400 {"errors":[{"field":"items[0].amount","messages":["Недостатньо залишку ресурсу 'nsp-transfer-4c075363-b7a9-4030-9e8e-7b31782ed2a8-raw-_1793199029589_T1' у отримувача для скасування переміщення"]}]}",
+    "org.opentest4j.AssertionFailedError: 
+expected: 200
+ but was: 400"]
+at com.erp.fixtures.NonSeriesTransferFixture.cleanup(NonSeriesTransferFixture.java:208)
+at com.erp.tests.functional.non_series_production.NonSeriesTransferApiTest.cleanupTransferData(NonSeriesTransferApiTest.java:30)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethodConsideringTimeout(MethodInvocationHelper.java:71)
+at org.testng.internal.invokers.ConfigInvoker.invokeConfigurationMethod(ConfigInvoker.java:400)
+at org.testng.internal.invokers.ConfigInvoker.invokeConfigurations(ConfigInvoker.java:333)
+at org.testng.internal.invokers.TestInvoker.runConfigMethods(TestInvoker.java:833)
+at org.testng.internal.invokers.TestInvoker.runAfterConfigurations(TestInvoker.java:802)
+at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:778)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
+at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
+at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:992)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)
+at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)
+at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+at org.testng.TestRunner.privateRun(TestRunner.java:739)
+at org.testng.TestRunner.run(TestRunner.java:614)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+at org.testng.TestNG.runSuites(TestNG.java:1112)
+at org.testng.TestNG.run(TestNG.java:1079)
+at org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:308)
+at org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:71)
+at org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:113)
+at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+]]>
+            </full-stacktrace>
+          </exception> <!-- java.lang.AssertionError -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- simultaneousProductionMintsDistinctBatches -->
+        <test-method is-config="true" signature="cleanupTransferData()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesTransferApiTest@cde8c6c]" started-at="2026-10-28T16:51:18 EET" name="cleanupTransferData" finished-at="2026-10-28T16:51:18 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupTransferData -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesTransferApiTest@cde8c6c]" started-at="2026-10-28T16:51:18 EET" name="testTeardown" finished-at="2026-10-28T16:51:18 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesTransferApiTest@cde8c6c]" started-at="2026-10-28T16:51:18 EET" name="testSetup" finished-at="2026-10-28T16:51:18 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="twoDayBoundaryUsesStartAndAdminMayBackdate()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesTransferApiTest@cde8c6c]" started-at="2026-10-28T16:51:18 EET" name="twoDayBoundaryUsesStartAndAdminMayBackdate" finished-at="2026-10-28T16:51:18 EET" duration-ms="0" status="SKIP">
+          <exception class="java.lang.AssertionError">
+            <message>
+              <![CDATA[[Cleanup nsp-transfer-4c075363-b7a9-4030-9e8e-7b31782ed2a8] 
+Expecting empty but was: ["java.lang.RuntimeException: Delete relocation failed: 400 {"errors":[{"field":"state","messages":["Це переміщення вже не можна редагувати чи видалити"]},{"field":"items[0].amount","messages":["Недостатньо залишку ресурсу 'nsp-transfer-4c075363-b7a9-4030-9e8e-7b31782ed2a8-product' у отримувача для скасування переміщення"]}]}",
+    "java.lang.RuntimeException: Fixture setup critical failure: Delete non-series production (status=400, body={"errors":[{"field":null,"messages":["Неможливо відмінити виробництво — продукт \"nsp-transfer-4c075363-b7a9-4030-9e8e-7b31782ed2a8-product\" вже було частково або повністю використано з цієї партії"]}]}, request=Request method: DELETE Request URI: https://dev.cukerochka.sbs/server/api/v1/non-series-production/1119?storageId=5814 Proxy: <none> Request params: <none> Query params: <none> Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=application/json Cookies: <redacted> Multiparts: <none> Body: <none>)",
+    "java.lang.RuntimeException: Delete relocation failed: 400 {"errors":[{"field":"items[0].amount","messages":["Недостатньо залишку ресурсу 'nsp-transfer-4c075363-b7a9-4030-9e8e-7b31782ed2a8-raw-_1793199029589_T1' у отримувача для скасування переміщення"]}]}",
+    "org.opentest4j.AssertionFailedError: 
+expected: 200
+ but was: 400"]]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[java.lang.AssertionError: [Cleanup nsp-transfer-4c075363-b7a9-4030-9e8e-7b31782ed2a8] 
+Expecting empty but was: ["java.lang.RuntimeException: Delete relocation failed: 400 {"errors":[{"field":"state","messages":["Це переміщення вже не можна редагувати чи видалити"]},{"field":"items[0].amount","messages":["Недостатньо залишку ресурсу 'nsp-transfer-4c075363-b7a9-4030-9e8e-7b31782ed2a8-product' у отримувача для скасування переміщення"]}]}",
+    "java.lang.RuntimeException: Fixture setup critical failure: Delete non-series production (status=400, body={"errors":[{"field":null,"messages":["Неможливо відмінити виробництво — продукт \"nsp-transfer-4c075363-b7a9-4030-9e8e-7b31782ed2a8-product\" вже було частково або повністю використано з цієї партії"]}]}, request=Request method: DELETE Request URI: https://dev.cukerochka.sbs/server/api/v1/non-series-production/1119?storageId=5814 Proxy: <none> Request params: <none> Query params: <none> Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=application/json Cookies: <redacted> Multiparts: <none> Body: <none>)",
+    "java.lang.RuntimeException: Delete relocation failed: 400 {"errors":[{"field":"items[0].amount","messages":["Недостатньо залишку ресурсу 'nsp-transfer-4c075363-b7a9-4030-9e8e-7b31782ed2a8-raw-_1793199029589_T1' у отримувача для скасування переміщення"]}]}",
+    "org.opentest4j.AssertionFailedError: 
+expected: 200
+ but was: 400"]
+at com.erp.fixtures.NonSeriesTransferFixture.cleanup(NonSeriesTransferFixture.java:208)
+at com.erp.tests.functional.non_series_production.NonSeriesTransferApiTest.cleanupTransferData(NonSeriesTransferApiTest.java:30)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethodConsideringTimeout(MethodInvocationHelper.java:71)
+at org.testng.internal.invokers.ConfigInvoker.invokeConfigurationMethod(ConfigInvoker.java:400)
+at org.testng.internal.invokers.ConfigInvoker.invokeConfigurations(ConfigInvoker.java:333)
+at org.testng.internal.invokers.TestInvoker.runConfigMethods(TestInvoker.java:833)
+at org.testng.internal.invokers.TestInvoker.runAfterConfigurations(TestInvoker.java:802)
+at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:778)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
+at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
+at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:992)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)
+at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)
+at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+at org.testng.TestRunner.privateRun(TestRunner.java:739)
+at org.testng.TestRunner.run(TestRunner.java:614)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+at org.testng.TestNG.runSuites(TestNG.java:1112)
+at org.testng.TestNG.run(TestNG.java:1079)
+at org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:308)
+at org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:71)
+at org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:113)
+at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+]]>
+            </full-stacktrace>
+          </exception> <!-- java.lang.AssertionError -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- twoDayBoundaryUsesStartAndAdminMayBackdate -->
+        <test-method is-config="true" signature="cleanupTransferData()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesTransferApiTest@cde8c6c]" started-at="2026-10-28T16:51:18 EET" name="cleanupTransferData" finished-at="2026-10-28T16:51:18 EET" duration-ms="6" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupTransferData -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesTransferApiTest@cde8c6c]" started-at="2026-10-28T16:51:18 EET" name="testTeardown" finished-at="2026-10-28T16:51:18 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="classTeardown()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesTransferApiTest@cde8c6c]" started-at="2026-10-28T16:51:18 EET" name="classTeardown" finished-at="2026-10-28T16:51:18 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- classTeardown -->
+      </class> <!-- com.erp.tests.functional.non_series_production.NonSeriesTransferApiTest -->
+    </test> <!-- Non-series transfer API -->
+    <test started-at="2026-10-28T16:51:18 EET" name="Non-series transfer UI" finished-at="2026-10-28T16:52:24 EET" duration-ms="65771">
+      <class name="com.erp.tests.ui.NonSeriesTransferUiTest">
+        <test-method is-config="true" signature="globalSetup()[pri:0, instance:com.erp.tests.ui.NonSeriesTransferUiTest@1f782c05]" started-at="2026-10-28T16:49:27 EET" name="globalSetup" finished-at="2026-10-28T16:49:49 EET" duration-ms="22483" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- globalSetup -->
+        <test-method is-config="true" signature="baseTestClassSetup()[pri:0, instance:com.erp.tests.ui.NonSeriesTransferUiTest@1f782c05]" started-at="2026-10-28T16:51:18 EET" name="baseTestClassSetup" finished-at="2026-10-28T16:51:18 EET" duration-ms="37" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- baseTestClassSetup -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.NonSeriesTransferUiTest@1f782c05]" started-at="2026-10-28T16:51:18 EET" name="testSetup" finished-at="2026-10-28T16:51:19 EET" duration-ms="431" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="existingProductCanBeProducedThroughFormWithoutStatus()[pri:0, instance:com.erp.tests.ui.NonSeriesTransferUiTest@1f782c05]" started-at="2026-10-28T16:51:19 EET" name="existingProductCanBeProducedThroughFormWithoutStatus" finished-at="2026-10-28T16:52:06 EET" duration-ms="47004" status="FAIL">
+          <exception class="com.microsoft.playwright.TimeoutError">
+            <message>
+              <![CDATA[Error {
+  message='Timeout 30000ms exceeded.
+  name='TimeoutError
+  stack='TimeoutError: Timeout 30000ms exceeded.
+    at ProgressController.run (C:\Users\gigam\AppData\Local\Temp\playwright-java-10434822213537657850\package\lib\server\progress.js:75:26)
+    at Frame.click (C:\Users\gigam\AppData\Local\Temp\playwright-java-10434822213537657850\package\lib\server\frames.js:1021:23)
+    at FrameDispatcher.click (C:\Users\gigam\AppData\Local\Temp\playwright-java-10434822213537657850\package\lib\server\dispatchers\frameDispatcher.js:159:30)
+    at FrameDispatcher._handleCommand (C:\Users\gigam\AppData\Local\Temp\playwright-java-10434822213537657850\package\lib\server\dispatchers\dispatcher.js:94:40)
+    at DispatcherConnection.dispatch (C:\Users\gigam\AppData\Local\Temp\playwright-java-10434822213537657850\package\lib\server\dispatchers\dispatcher.js:361:39)
+}
+Call log:
+-   - waiting for getByRole(AriaRole.COMBOBOX, new Page.GetByRoleOptions().setName("Оберіть несерійний виріб..."))
+]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[com.microsoft.playwright.TimeoutError: Error {
+  message='Timeout 30000ms exceeded.
+  name='TimeoutError
+  stack='TimeoutError: Timeout 30000ms exceeded.
+    at ProgressController.run (C:\Users\gigam\AppData\Local\Temp\playwright-java-10434822213537657850\package\lib\server\progress.js:75:26)
+    at Frame.click (C:\Users\gigam\AppData\Local\Temp\playwright-java-10434822213537657850\package\lib\server\frames.js:1021:23)
+    at FrameDispatcher.click (C:\Users\gigam\AppData\Local\Temp\playwright-java-10434822213537657850\package\lib\server\dispatchers\frameDispatcher.js:159:30)
+    at FrameDispatcher._handleCommand (C:\Users\gigam\AppData\Local\Temp\playwright-java-10434822213537657850\package\lib\server\dispatchers\dispatcher.js:94:40)
+    at DispatcherConnection.dispatch (C:\Users\gigam\AppData\Local\Temp\playwright-java-10434822213537657850\package\lib\server\dispatchers\dispatcher.js:361:39)
+}
+Call log:
+-   - waiting for getByRole(AriaRole.COMBOBOX, new Page.GetByRoleOptions().setName("Оберіть несерійний виріб..."))
+
+at com.microsoft.playwright.impl.WaitableResult.get(WaitableResult.java:52)
+at com.microsoft.playwright.impl.ChannelOwner.runUntil(ChannelOwner.java:132)
+at com.microsoft.playwright.impl.Connection.sendMessage(Connection.java:130)
+at com.microsoft.playwright.impl.ChannelOwner.sendMessage(ChannelOwner.java:118)
+at com.microsoft.playwright.impl.FrameImpl.clickImpl(FrameImpl.java:252)
+at com.microsoft.playwright.impl.FrameImpl.lambda$click$8(FrameImpl.java:243)
+at com.microsoft.playwright.impl.LoggingSupport.lambda$withLogging$0(LoggingSupport.java:36)
+at com.microsoft.playwright.impl.LoggingSupport.withLogging(LoggingSupport.java:47)
+at com.microsoft.playwright.impl.ChannelOwner.withLogging(ChannelOwner.java:97)
+at com.microsoft.playwright.impl.LoggingSupport.withLogging(LoggingSupport.java:35)
+at com.microsoft.playwright.impl.FrameImpl.click(FrameImpl.java:243)
+at com.microsoft.playwright.impl.LocatorImpl.click(LocatorImpl.java:175)
+at com.microsoft.playwright.Locator.click(Locator.java:2493)
+at com.erp.pages.NonSeriesTransferPage.createExisting(NonSeriesTransferPage.java:17)
+at com.erp.tests.ui.NonSeriesTransferUiTest.existingProductCanBeProducedThroughFormWithoutStatus(NonSeriesTransferUiTest.java:39)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:686)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
+at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
+at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:992)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)
+at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)
+at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+at org.testng.TestRunner.privateRun(TestRunner.java:739)
+at org.testng.TestRunner.run(TestRunner.java:614)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+at org.testng.TestNG.runSuites(TestNG.java:1112)
+at org.testng.TestNG.run(TestNG.java:1079)
+at org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:308)
+at org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:71)
+at org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:113)
+at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+Caused by: com.microsoft.playwright.TimeoutError: Error {
+  message='Timeout 30000ms exceeded.
+  name='TimeoutError
+  stack='TimeoutError: Timeout 30000ms exceeded.
+    at ProgressController.run (C:\Users\gigam\AppData\Local\Temp\playwright-java-10434822213537657850\package\lib\server\progress.js:75:26)
+    at Frame.click (C:\Users\gigam\AppData\Local\Temp\playwright-java-10434822213537657850\package\lib\server\frames.js:1021:23)
+    at FrameDispatcher.click (C:\Users\gigam\AppData\Local\Temp\playwright-java-10434822213537657850\package\lib\server\dispatchers\frameDispatcher.js:159:30)
+    at FrameDispatcher._handleCommand (C:\Users\gigam\AppData\Local\Temp\playwright-java-10434822213537657850\package\lib\server\dispatchers\dispatcher.js:94:40)
+    at DispatcherConnection.dispatch (C:\Users\gigam\AppData\Local\Temp\playwright-java-10434822213537657850\package\lib\server\dispatchers\dispatcher.js:361:39)
+}
+Call log:
+-   - waiting for getByRole(AriaRole.COMBOBOX, new Page.GetByRoleOptions().setName("Оберіть несерійний виріб..."))
+
+at com.microsoft.playwright.impl.Connection.dispatch(Connection.java:254)
+at com.microsoft.playwright.impl.Connection.processOneMessage(Connection.java:211)
+at com.microsoft.playwright.impl.ChannelOwner.runUntil(ChannelOwner.java:130)
+... 43 more
+]]>
+            </full-stacktrace>
+          </exception> <!-- com.microsoft.playwright.TimeoutError -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- existingProductCanBeProducedThroughFormWithoutStatus -->
+        <test-method is-config="true" signature="cleanupTransferData()[pri:0, instance:com.erp.tests.ui.NonSeriesTransferUiTest@1f782c05]" started-at="2026-10-28T16:52:06 EET" name="cleanupTransferData" finished-at="2026-10-28T16:52:23 EET" duration-ms="16719" status="FAIL">
+          <exception class="java.lang.AssertionError">
+            <message>
+              <![CDATA[[Cleanup nsp-transfer-836b3757-639f-4a4c-9d88-1320a2db5c9f] 
+Expecting empty but was: ["org.opentest4j.AssertionFailedError: 
+expected: 200
+ but was: 400",
+    "org.opentest4j.AssertionFailedError: 
+expected: 200
+ but was: 400"]]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[java.lang.AssertionError: [Cleanup nsp-transfer-836b3757-639f-4a4c-9d88-1320a2db5c9f] 
+Expecting empty but was: ["org.opentest4j.AssertionFailedError: 
+expected: 200
+ but was: 400",
+    "org.opentest4j.AssertionFailedError: 
+expected: 200
+ but was: 400"]
+at com.erp.fixtures.NonSeriesTransferFixture.cleanup(NonSeriesTransferFixture.java:208)
+at com.erp.tests.ui.NonSeriesTransferUiTest.cleanupTransferData(NonSeriesTransferUiTest.java:24)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethodConsideringTimeout(MethodInvocationHelper.java:71)
+at org.testng.internal.invokers.ConfigInvoker.invokeConfigurationMethod(ConfigInvoker.java:400)
+at org.testng.internal.invokers.ConfigInvoker.invokeConfigurations(ConfigInvoker.java:333)
+at org.testng.internal.invokers.TestInvoker.runConfigMethods(TestInvoker.java:833)
+at org.testng.internal.invokers.TestInvoker.runAfterConfigurations(TestInvoker.java:802)
+at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:778)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
+at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
+at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:992)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)
+at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)
+at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+at org.testng.TestRunner.privateRun(TestRunner.java:739)
+at org.testng.TestRunner.run(TestRunner.java:614)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+at org.testng.TestNG.runSuites(TestNG.java:1112)
+at org.testng.TestNG.run(TestNG.java:1079)
+at org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:308)
+at org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:71)
+at org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:113)
+at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+]]>
+            </full-stacktrace>
+          </exception> <!-- java.lang.AssertionError -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupTransferData -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.NonSeriesTransferUiTest@1f782c05]" started-at="2026-10-28T16:52:23 EET" name="uiTestTeardown" finished-at="2026-10-28T16:52:23 EET" duration-ms="66" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.NonSeriesTransferUiTest@1f782c05]" started-at="2026-10-28T16:52:23 EET" name="testTeardown" finished-at="2026-10-28T16:52:23 EET" duration-ms="4" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.NonSeriesTransferUiTest@1f782c05]" started-at="2026-10-28T16:52:23 EET" name="testSetup" finished-at="2026-10-28T16:52:24 EET" duration-ms="655" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="nonSeriesCheckboxOffersProductAndSendsItsBatch()[pri:0, instance:com.erp.tests.ui.NonSeriesTransferUiTest@1f782c05]" started-at="2026-10-28T16:52:24 EET" name="nonSeriesCheckboxOffersProductAndSendsItsBatch" finished-at="2026-10-28T16:52:24 EET" duration-ms="0" status="SKIP">
+          <exception class="java.lang.AssertionError">
+            <message>
+              <![CDATA[[Cleanup nsp-transfer-836b3757-639f-4a4c-9d88-1320a2db5c9f] 
+Expecting empty but was: ["org.opentest4j.AssertionFailedError: 
+expected: 200
+ but was: 400",
+    "org.opentest4j.AssertionFailedError: 
+expected: 200
+ but was: 400"]]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[java.lang.AssertionError: [Cleanup nsp-transfer-836b3757-639f-4a4c-9d88-1320a2db5c9f] 
+Expecting empty but was: ["org.opentest4j.AssertionFailedError: 
+expected: 200
+ but was: 400",
+    "org.opentest4j.AssertionFailedError: 
+expected: 200
+ but was: 400"]
+at com.erp.fixtures.NonSeriesTransferFixture.cleanup(NonSeriesTransferFixture.java:208)
+at com.erp.tests.ui.NonSeriesTransferUiTest.cleanupTransferData(NonSeriesTransferUiTest.java:24)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethodConsideringTimeout(MethodInvocationHelper.java:71)
+at org.testng.internal.invokers.ConfigInvoker.invokeConfigurationMethod(ConfigInvoker.java:400)
+at org.testng.internal.invokers.ConfigInvoker.invokeConfigurations(ConfigInvoker.java:333)
+at org.testng.internal.invokers.TestInvoker.runConfigMethods(TestInvoker.java:833)
+at org.testng.internal.invokers.TestInvoker.runAfterConfigurations(TestInvoker.java:802)
+at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:778)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
+at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
+at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:992)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)
+at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)
+at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+at org.testng.TestRunner.privateRun(TestRunner.java:739)
+at org.testng.TestRunner.run(TestRunner.java:614)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+at org.testng.TestNG.runSuites(TestNG.java:1112)
+at org.testng.TestNG.run(TestNG.java:1079)
+at org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:308)
+at org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:71)
+at org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:113)
+at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+]]>
+            </full-stacktrace>
+          </exception> <!-- java.lang.AssertionError -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- nonSeriesCheckboxOffersProductAndSendsItsBatch -->
+        <test-method is-config="true" signature="cleanupTransferData()[pri:0, instance:com.erp.tests.ui.NonSeriesTransferUiTest@1f782c05]" started-at="2026-10-28T16:52:24 EET" name="cleanupTransferData" finished-at="2026-10-28T16:52:24 EET" duration-ms="5" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupTransferData -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.NonSeriesTransferUiTest@1f782c05]" started-at="2026-10-28T16:52:24 EET" name="uiTestTeardown" finished-at="2026-10-28T16:52:24 EET" duration-ms="16" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.NonSeriesTransferUiTest@1f782c05]" started-at="2026-10-28T16:52:24 EET" name="testTeardown" finished-at="2026-10-28T16:52:24 EET" duration-ms="35" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="classTeardown()[pri:0, instance:com.erp.tests.ui.NonSeriesTransferUiTest@1f782c05]" started-at="2026-10-28T16:52:24 EET" name="classTeardown" finished-at="2026-10-28T16:52:24 EET" duration-ms="105" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- classTeardown -->
+        <test-method is-config="true" signature="globalTeardown()[pri:0, instance:com.erp.tests.ui.NonSeriesTransferUiTest@1f782c05]" started-at="2026-10-28T16:52:24 EET" name="globalTeardown" finished-at="2026-10-28T16:52:43 EET" duration-ms="18888" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- globalTeardown -->
+      </class> <!-- com.erp.tests.ui.NonSeriesTransferUiTest -->
+    </test> <!-- Non-series transfer UI -->
+  </suite> <!-- Non-series output transfers -->
+</testng-results>

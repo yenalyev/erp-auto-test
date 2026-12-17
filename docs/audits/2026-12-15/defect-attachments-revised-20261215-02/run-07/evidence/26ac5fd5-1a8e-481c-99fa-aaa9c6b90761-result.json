@@ -1,0 +1,110 @@
+{
+  "uuid": "26ac5fd5-1a8e-481c-99fa-aaa9c6b90761",
+  "historyId": "d4c5c1cc07620b8a1a5af580bf720cf",
+  "fullName": "com.erp.tests.ui.DefectAttachmentsUiTest.badgesShowFullNameWithoutTypeOrProgress",
+  "labels": [
+    {
+      "name": "package",
+      "value": "com.erp.tests.ui.DefectAttachmentsUiTest"
+    },
+    {
+      "name": "testClass",
+      "value": "com.erp.tests.ui.DefectAttachmentsUiTest"
+    },
+    {
+      "name": "testMethod",
+      "value": "badgesShowFullNameWithoutTypeOrProgress"
+    },
+    {
+      "name": "parentSuite",
+      "value": "Surefire suite"
+    },
+    {
+      "name": "suite",
+      "value": "Surefire test"
+    },
+    {
+      "name": "subSuite",
+      "value": "com.erp.tests.ui.DefectAttachmentsUiTest"
+    },
+    {
+      "name": "host",
+      "value": "Laptop"
+    },
+    {
+      "name": "thread",
+      "value": "24164@Laptop.main(3)"
+    },
+    {
+      "name": "framework",
+      "value": "testng"
+    },
+    {
+      "name": "language",
+      "value": "java"
+    },
+    {
+      "name": "feature",
+      "value": "REQ-DEF-ATT: Multiple attachments UI"
+    },
+    {
+      "name": "epic",
+      "value": "Defects"
+    },
+    {
+      "name": "testCaseId",
+      "value": "TC-DEF-ATT-UI-10"
+    }
+  ],
+  "links": [
+    {
+      "name": "TestCase",
+      "url": "TC-DEF-ATT-UI-10",
+      "type": "tms"
+    },
+    {
+      "name": "Новий запис браку (/defects/create)",
+      "url": "https://dev.cukerochka.sbs/defects/create"
+    }
+  ],
+  "name": "[TC-DEF-ATT-UI-10] badgesShowFullNameWithoutTypeOrProgress",
+  "status": "passed",
+  "statusDetails": {
+    "known": false,
+    "muted": false,
+    "flaky": false
+  },
+  "stage": "finished",
+  "steps": [
+    {
+      "name": "Перехід: Новий запис браку (/defects/create)",
+      "status": "passed",
+      "stage": "finished",
+      "steps": [],
+      "attachments": [],
+      "parameters": [],
+      "start": 1797339776716,
+      "stop": 1797339777559
+    }
+  ],
+  "attachments": [
+    {
+      "name": "TC-DEF-ATT-UI-10 — long attachment badge",
+      "source": "db5657bc-e449-4c08-b515-0ec7a7386d7d-attachment.png",
+      "type": "image/png"
+    },
+    {
+      "name": "TC-DEF-ATT-UI-10 - final state",
+      "source": "cb959d00-4d93-49fb-8463-3b5084ff9027-attachment.png",
+      "type": "image/png"
+    }
+  ],
+  "parameters": [
+    {
+      "name": "URL",
+      "value": "https://dev.cukerochka.sbs/defects/create"
+    }
+  ],
+  "start": 1797339776712,
+  "stop": 1797339779101
+}

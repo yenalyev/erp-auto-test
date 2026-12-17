@@ -1,0 +1,20 @@
+{
+  "suite": "framework",
+  "environment": "dev",
+  "testng": {
+    "statuses": {
+      "PASS": 191
+    },
+    "total": "191"
+  },
+  "configuration": [],
+  "cleanup": [],
+  "attachments": [],
+  "results": [],
+  "requiredChecks": [
+    {
+      "name": "RegressionSuiteCompletenessTest#allRunnableErpTestsAreRegisteredInRegressionSuite",
+      "status": "PASS"
+    }
+  ]
+}

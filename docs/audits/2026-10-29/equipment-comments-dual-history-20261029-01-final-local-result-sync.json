@@ -1,0 +1,192 @@
+{
+  "importResponse": {
+    "runId": 340,
+    "matched": 15,
+    "created": 15,
+    "updated": 0,
+    "skippedManual": 0,
+    "skippedOutOfScope": 0,
+    "unmatched": [],
+    "outOfScope": []
+  },
+  "readback": {
+    "id": 340,
+    "name": "AUTO Обладнання: дві історії — dev — 29.10.2026 — зведений поточний результат",
+    "status": "COMPLETED",
+    "environment": "dev",
+    "version": null,
+    "assignee": "autotest",
+    "testPlanId": 80,
+    "testPlanName": "AUTO TP REQ-EQU-COMMENT",
+    "startedAt": "2026-10-29T08:41:55.498499",
+    "completedAt": "2026-10-29T08:41:56.877454",
+    "createdAt": "2026-10-29T08:41:55.499763",
+    "items": [
+      {
+        "id": 21698,
+        "testId": "TC-EQC-API-001",
+        "title": "Списання без змістовної причини відхиляється",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-EQC-API-001",
+        "executedAt": "2026-10-29T10:12:24"
+      },
+      {
+        "id": 21699,
+        "testId": "TC-EQC-API-002",
+        "title": "Причина списання зберігається без втрати тексту",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-EQC-API-002",
+        "executedAt": "2026-10-29T10:10:27"
+      },
+      {
+        "id": 21700,
+        "testId": "TC-EQC-API-003",
+        "title": "Опціональний коментар ремонту, відновлення та зняття зі списання",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-EQC-API-003",
+        "executedAt": "2026-10-29T10:12:58"
+      },
+      {
+        "id": 21701,
+        "testId": "TC-EQC-API-004",
+        "title": "Незалежні коментарі закріплення та повернення",
+        "status": "FAIL",
+        "actualResult": "['\\n                Коментар №2\\nПеревірено ✓\\n              ']: [Persisted comment for ASSIGNED check single element] (1 failure)\n-- failure 1 --\nexpected: \"Коментар №2\nПеревірено ✓\"\n but was: null\nat EquipmentCommentApiTest.lambda$expectComment$1(EquipmentCommentApiTest.java:170)",
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-EQC-API-004",
+        "executedAt": "2026-10-29T10:09:43"
+      },
+      {
+        "id": 21702,
+        "testId": "TC-EQC-API-005",
+        "title": "Опціональні коментарі надходження, передачі й приймання",
+        "status": "FAIL",
+        "actualResult": "['\\n                Коментар №2\\nПеревірено ✓\\n              ']: Multiple Failures (2 failures)\n-- failure 1 --\nExpecting ListN:\n  [null]\nto contain:\n  [\"Коментар №2\nПеревірено ✓\"]\nbut could not find the following element(s):\n  [\"Коментар №2\nПеревірено ✓\"]\nat EquipmentCommentApiTest.receiptSendReceiveHaveOptionalComment(EquipmentCommentApiTest.java:112)\n-- failure 2 --\nExpecting ListN:\n  [\"Коментар №2\nПеревірено ✓\"]\nto contain:\n  [\"Отримання Коментар №2\nПеревірено ✓\"]\nbut could not find the following element(s):\n  [\"Отримання Коментар №2\nПеревірено ✓\"]\nat EquipmentCommentApiTest.receiptSendReceiveHaveOptionalComment(EquipmentCommentApiTest.java:127)",
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-EQC-API-005",
+        "executedAt": "2026-10-29T10:11:00"
+      },
+      {
+        "id": 21703,
+        "testId": "TC-EQC-API-006",
+        "title": "Причина списання не обходить доступ",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-EQC-API-006",
+        "executedAt": "2026-10-29T10:09:59"
+      },
+      {
+        "id": 21704,
+        "testId": "TC-EQC-API-007",
+        "title": "Конкурентні списання без причини не змінюють дані",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-EQC-API-007",
+        "executedAt": "2026-10-29T10:10:13"
+      },
+      {
+        "id": 21705,
+        "testId": "TC-EQC-UI-001",
+        "title": "Причина списання: placeholder, валідація та скасування",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-EQC-UI-001",
+        "executedAt": "2026-10-29T10:22:01"
+      },
+      {
+        "id": 21706,
+        "testId": "TC-EQC-UI-002",
+        "title": "Введення причини списання та reload",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-EQC-UI-002",
+        "executedAt": "2026-10-29T10:21:35"
+      },
+      {
+        "id": 21707,
+        "testId": "TC-EQC-UI-003",
+        "title": "Опціональний коментар статусних операцій",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-EQC-UI-003",
+        "executedAt": "2026-10-29T10:19:45"
+      },
+      {
+        "id": 21708,
+        "testId": "TC-EQC-UI-004",
+        "title": "Опціональні примітки закріплення та повернення",
+        "status": "FAIL",
+        "actualResult": "[]: Expecting any element of:\n  [EquipmentHistoryResponse(dateTime=2026-10-29T08:24:26.007Z, equipment=SimpleEntityResponse(id=2573, name=eqcomment-08a30ac1 assignment, notes=null), storage=SimpleEntityResponse(id=6215, name=eqcomment-08a30ac1-source-loc_1793262252375_T3, notes=null), operation=RETURNED, message=Основний засіб eqcomment-08a30ac1 assignment інв.номер INV-d89d426a-bd71-4e00-b3a9-23a339d483b6 повернуто, invoiceNumber=null, invoiceDownloadUrl=null, comment=null),\n    EquipmentHistoryResponse(dateTime=2026-10-29T08:24:25.014Z, equipment=SimpleEntityResponse(id=2573, name=eqcomment-08a30ac1 assignment, notes=null), storage=SimpleEntityResponse(id=6215, name=eqcomment-08a30ac1-source-loc_1793262252375_T3, notes=null), operation=ASSIGNED, message=Основний засіб eqcomment-08a30ac1 assignment інв.номер INV-d89d426a-bd71-4e00-b3a9-23a339d483b6 закріплено за eqcomment-08a30ac1-employee, invoiceNumber=null, invoiceDownloadUrl=null, comment=null),\n    EquipmentHistoryResponse(dateTime=2026-10-29T08:24:16.601Z, equipment=SimpleEntityResponse(id=2573, name=eqcomment-08a30ac1 assignment, notes=null), storage=SimpleEntityResponse(id=6215, name=eqcomment-08a30ac1-source-loc_1793262252375_T3, notes=null), operation=ADDED, message=Додано основний засіб eqcomment-08a30ac1 assignment, інв.номер INV-d89d426a-bd71-4e00-b3a9-23a339d483b6, invoiceNumber=null, invoiceDownloadUrl=null, comment",
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-EQC-UI-004",
+        "executedAt": "2026-10-29T10:24:15"
+      },
+      {
+        "id": 21709,
+        "testId": "TC-EQC-UI-005",
+        "title": "Опціональний коментар у формі надходження",
+        "status": "FAIL",
+        "actualResult": "[]: Expecting any element of:\n  [EquipmentHistoryResponse(dateTime=2026-10-29T08:20:32.234Z, equipment=SimpleEntityResponse(id=2566, name=eqcomment-d6f1eab1 ui-receipt-0107789c-4ae6-44ea-881f-48077e90c64d, notes=null), storage=SimpleEntityResponse(id=6195, name=eqcomment-d6f1eab1-source-loc_1793262019480_T3, notes=null), operation=ADDED, message=Додано основний засіб eqcomment-d6f1eab1 ui-receipt-0107789c-4ae6-44ea-881f-48077e90c64d, інв.номер EQ-2026-1614, invoiceNumber=null, invoiceDownloadUrl=null, comment=null)]\nto satisfy the given assertions requirements but none did:\n\nEquipmentHistoryResponse(dateTime=2026-10-29T08:20:32.234Z, equipment=SimpleEntityResponse(id=2566, name=eqcomment-d6f1eab1 ui-receipt-0107789c-4ae6-44ea-881f-48077e90c64d, notes=null), storage=SimpleEntityResponse(id=6195, name=eqcomment-d6f1eab1-source-loc_1793262019480_T3, notes=null), operation=ADDED, message=Додано основний засіб eqcomment-d6f1eab1 ui-receipt-0107789c-4ae6-44ea-881f-48077e90c64d, інв.номер EQ-2026-1614, invoiceNumber=null, invoiceDownloadUrl=null, comment=null)\nerror: org.opentest4j.AssertionFailedError: \nexpected: \"eqcomment-d6f1eab1 Отримано без пошкоджень\"\n but was: null\nat com.erp.tests.ui.EquipmentCommentUiTest.lambda$receiptOffersOptionalComment$2(EquipmentCommentUiTest.java:169)\nat com.erp.tests.ui.EquipmentCommentUiTest.receiptOffersOptionalComment(EquipmentCommentUiTest.java:168)\n",
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-EQC-UI-005",
+        "executedAt": "2026-10-29T10:20:21"
+      },
+      {
+        "id": 21710,
+        "testId": "TC-EQC-UI-006",
+        "title": "Коментар передачі через реальну форму",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-EQC-UI-006",
+        "executedAt": "2026-10-29T10:21:10"
+      },
+      {
+        "id": 21711,
+        "testId": "TC-EQC-UI-007",
+        "title": "Опціональний коментар у формі приймання обладнання",
+        "status": "FAIL",
+        "actualResult": "[]: Locator expected to be visible\nCall log:\n  - Locator.expect with timeout 5000ms\n  - waiting for getByRole(AriaRole.ALERTDIALOG).or(getByRole(AriaRole.DIALOG)).last().locator(\"textarea\")",
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-EQC-UI-007",
+        "executedAt": "2026-10-29T10:20:46"
+      },
+      {
+        "id": 21712,
+        "testId": "TC-EQC-UI-008",
+        "title": "Коментарі дев'яти операцій однакові в обох історіях обладнання",
+        "status": "FAIL",
+        "actualResult": "['\\n                ADDED\\n              ', '\\n                Додано\\n              ']: Multiple Failures (6 failures)\n-- failure 1 --\n[ADDED: unit API operation and exact comment] \nExpecting all elements of:\n  [EquipmentHistoryResponse(dateTime=2026-10-29T08:34:53.961Z, equipment=SimpleEntityResponse(id=2595, name=eqcomment-d6a4e41d dual-added, notes=null), storage=SimpleEntityResponse(id=6259, name=eqcomment-d6a4e41d-source-loc_1793262889317_T3, notes=null), operation=ADDED, message=Додано основний засіб eqcomment-d6a4e41d dual-added, інв.номер INV-62601808-58a2-4fb8-884e-1a0c0597ac86, invoiceNumber=null, invoiceDownloadUrl=null, comment=null)]\nto satisfy given requirements, but these elements did not:\n\nEquipmentHistoryResponse(dateTime=2026-10-29T08:34:53.961Z, equipment=SimpleEntityResponse(id=2595, name=eqcomment-d6a4e41d dual-added, notes=null), storage=SimpleEntityResponse(id=6259, name=eqcomment-d6a4e41d-source-loc_1793262889317_T3, notes=null), operation=ADDED, message=Додано основний засіб eqcomment-d6a4e41d dual-added, інв.номер INV-62601808-58a2-4fb8-884e-1a0c0597ac86, invoiceNumber=null, invoiceDownloadUrl=null, comment=null)\nerror: org.opentest4j.AssertionFailedError: \nexpected: \"eqcomment-d6a4e41d коментар ADDED №29 ✓\"\n but was: null\nat com.erp.tests.ui.EquipmentCommentUiTest.lambda$operationCommentAppearsInBothHistories$3(EquipmentCommentUiTest.java:299)\nat com.erp.tests.ui.EquipmentCommentUiTest.operationCommentAppearsInBothHistories(EquipmentComm\n['\\n                ASSIGNED\\n              ', '\\n                Закріплено\\n              ']: Multiple Failures (6 failures)\n-- failure 1 --\n[ASSIGNED: unit API operation and exact comment] \nExpecting all elements of:\n  [EquipmentHistoryResponse(dateTime=2026-10-29T08:35:22.330Z, equipment=SimpleEntityResponse(id=2597, name=eqcomment-8d2d44ab dual-ASSIGNED, notes=null), storage=SimpleEntityResponse(id=6263, name=eqcomment-8d2d44ab-source-loc_1793262917124_T3, notes=null), operation=ASSIGNED, message=Основний засіб eqcomment-8d2d44ab dual-ASSIGNED інв.номер INV-5050930f-9487-41e1-98e7-ef2a756d81e4 закріплено за eqcomment-8d2d44ab-employee, invoiceNumber=null, invoiceDownloadUrl=null, comment=null)]\nto satisfy given requirements, but these elements did not:\n\nEquipmentHistoryResponse(dateTime=2026-10-29T08:35:22.330Z, equipment=SimpleEntityResponse(id=2597, name=eqcomment-8d2d44ab dual-ASSIGNED, notes=null), storage=SimpleEntityResponse(id=6263, name=eqcomment-8d2d44ab-source-loc_1793262917124_T3, notes=null), operation=ASSIGNED, message=Основний засіб eqcomment-8d2d44ab dual-ASSIGNED інв.номер INV-5050930f-9487-41e1-98e7-ef2a756d81e4 закріплено за eqcomment-8d2d44ab-employee, invoiceNumber=null, invoiceDownloadUrl=null, comment=null)\nerror: org.opentest4j.AssertionFailedError: \nexpected: \"eqcomment-8d2d44ab коментар ASSIGNED №29 ✓\"\n but was: null\nat com.erp.tests.ui.EquipmentCommentUiTest.lambda$operationCommentAppearsInBothHistories$3(EquipmentCommentUiTest.java:299)\nat \n['\\n                BROKEN\\n              ', '\\n                Пошкоджено\\n              ']: Multiple Failures (3 failures)\n-- failure 1 --\n[BROKEN: operation-history API operation and exact comment] \nExpected size: 1 but was: 0 in:\n[]\nat EquipmentCommentUiTest.operationCommentAppearsInBothHistories(EquipmentCommentUiTest.java:300)\n-- failure 2 --\n[BROKEN: operation-history UI exact comment cell] \nExpecting value to be true but was false\nat EquipmentCommentUiTest.operationCommentAppearsInBothHistories(Equip",
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-EQC-UI-008",
+        "executedAt": "2026-10-29T10:38:14"
+      }
+    ]
+  }
+}

@@ -1,0 +1,16 @@
+HTTP/1.1 200 OK
+Cache-Control=no-cache, no-store, max-age=0, must-revalidate
+Content-Length=302
+Content-Type=application/json
+Date=Tue, 27 Oct 2026 13:17:56 GMT
+Expires=0
+Pragma=no-cache
+Strict-Transport-Security=max-age=31536000 ; includeSubDomains
+Vary=Origin
+Vary=Access-Control-Request-Method
+Vary=Access-Control-Request-Headers
+X-Content-Type-Options=nosniff
+X-Frame-Options=DENY
+X-Xss-Protection=0
+
+{"id":156,"name":"ПМ 414","alias":null,"items":[],"parent":null,"kind":"LOCATION","features":["EQUIPMENT","RELOCATIONS","CREWS"],"milUnitType":"BRYHADA","milUnitNumber":414,"relation":"EXTERNAL","active":true,"identifierNumber":null,"accessMode":"FULL_ACCESS","nameForInvoices":"ІСР в/ч А4995"}

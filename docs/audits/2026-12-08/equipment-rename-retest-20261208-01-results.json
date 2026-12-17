@@ -1,0 +1,149 @@
+{
+  "runId": "equipment-rename-retest-20261208-01",
+  "environment": "dev",
+  "summary": {
+    "FAIL": 1,
+    "PASS": 15
+  },
+  "results": [
+    {
+      "testCaseId": "TC-EQ-HINT-UI-001",
+      "status": "PASS",
+      "durationMs": 4522,
+      "executedAt": "2026-12-08T17:30:16.913000",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-EQ-HINT-UI-002",
+      "status": "PASS",
+      "durationMs": 8517,
+      "executedAt": "2026-12-08T17:29:36.255000",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-EQ-HINT-UI-003",
+      "status": "PASS",
+      "durationMs": 4270,
+      "executedAt": "2026-12-08T17:30:12.467000",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-EQ-HINT-UI-004",
+      "status": "PASS",
+      "durationMs": 3821,
+      "executedAt": "2026-12-08T17:30:21.627000",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-EQ-HINT-UI-005",
+      "status": "PASS",
+      "durationMs": 15332,
+      "executedAt": "2026-12-08T17:29:45.014000",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-EQ-HINT-UI-006",
+      "status": "PASS",
+      "durationMs": 3427,
+      "executedAt": "2026-12-08T17:30:08.883000",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-EQ-HINT-UI-007",
+      "status": "PASS",
+      "durationMs": 3307,
+      "executedAt": "2026-12-08T17:30:05.363000",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-EQ-HINT-UI-008",
+      "status": "PASS",
+      "durationMs": 4636,
+      "executedAt": "2026-12-08T17:30:00.532000",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-EQU-NAME-API-001",
+      "status": "PASS",
+      "durationMs": 3969,
+      "executedAt": "2026-12-08T17:29:32.064000",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-EQU-NAME-UI-001",
+      "status": "PASS",
+      "durationMs": 2013,
+      "executedAt": "2026-12-08T17:29:15.746000",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-EQU-NAME-UI-002",
+      "status": "PASS",
+      "durationMs": 5235,
+      "executedAt": "2026-12-08T17:28:23.325000",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-EQU-NAME-UI-003",
+      "status": "PASS",
+      "durationMs": 10119,
+      "executedAt": "2026-12-08T17:28:11.994000",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-EQU-NAME-UI-004",
+      "status": "FAIL",
+      "durationMs": 33805,
+      "executedAt": "2026-12-08T17:28:40.738000",
+      "errorMessage": "Error {\n  message='Timeout 30000ms exceeded.\n  name='TimeoutError\n  stack='TimeoutError: Timeout 30000ms exceeded.\n    at ProgressController.run (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-15310549662658431034\\package\\lib\\server\\progress.js:75:26)\n    at Frame.waitForSelector (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-15310549662658431034\\package\\lib\\server\\frames.js:628:23)\n    at FrameDispatcher.waitForSelector (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-15310549662658431034\\package\\lib\\server\\dispatchers\\frameDispatcher.js:107:103)\n    at FrameDispatcher._handleCommand (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-15310549662658431034\\package\\lib\\server\\dispatchers\\dispatcher.js:94:40)\n    at DispatcherConnection.dispatch (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-15310549662658431034\\package\\lib\\server\\dispatchers\\dispatcher.js:361:39)\n}\nCall log:\n-   - waiting for getByRole(AriaRole.TAB, new Page.GetByRoleOptions().setName(\"Майно\")).or(locator(\"[data-slot='tabs-trigger']\").filter(new Locator.FilterOptions().setHasText(\"Майно\"))).first() to be visible\n"
+    },
+    {
+      "testCaseId": "TC-EQU-NAME-UI-005",
+      "status": "PASS",
+      "durationMs": 2944,
+      "executedAt": "2026-12-08T17:28:36.747000",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-EQU-NAME-UI-006",
+      "status": "PASS",
+      "durationMs": 8720,
+      "executedAt": "2026-12-08T17:28:02.101000",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-EQU-NAME-UI-007",
+      "status": "PASS",
+      "durationMs": 6151,
+      "executedAt": "2026-12-08T17:28:29.619000",
+      "errorMessage": null
+    }
+  ],
+  "testng": {
+    "ignored": "0",
+    "total": "16",
+    "passed": "15",
+    "failed": "1",
+    "skipped": "0"
+  },
+  "configurationFailures": [],
+  "cleanup": [
+    {
+      "name": "cleanupOwnedWorkspace",
+      "status": "passed",
+      "source": "8134893a-7a39-4c7a-817e-c6e7b995db0b-container.json"
+    }
+  ],
+  "framework": {
+    "ignored": "0",
+    "total": "191",
+    "passed": "191",
+    "failed": "0",
+    "skipped": "0"
+  },
+  "regressionCompleteness": [
+    {
+      "name": "com.erp.tests.framework.RegressionSuiteCompletenessTest"
+    }
+  ]
+}

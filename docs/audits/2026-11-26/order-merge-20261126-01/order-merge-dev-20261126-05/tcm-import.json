@@ -1,0 +1,30 @@
+{
+  "projectId": 1,
+  "remoteRunId": "order-merge-dev-20261126-05",
+  "environment": "dev",
+  "suite": "order-merge",
+  "runName": "Об’єднання замовлень — order-merge-dev-20261126-05",
+  "results": [
+    {
+      "testCaseId": "TC-ORD-MERGE-UI-008",
+      "status": "PASS",
+      "durationMs": 35093,
+      "executedAt": "2026-11-26T17:23:39",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-ORD-MERGE-API-010",
+      "status": "PASS",
+      "durationMs": 19484,
+      "executedAt": "2026-11-26T17:24:33",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-ORD-MERGE-UI-006",
+      "status": "PASS",
+      "durationMs": 23584,
+      "executedAt": "2026-11-26T17:25:13",
+      "errorMessage": null
+    }
+  ]
+}

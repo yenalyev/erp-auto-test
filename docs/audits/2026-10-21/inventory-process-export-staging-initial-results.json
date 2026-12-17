@@ -1,0 +1,92 @@
+{
+  "environment": "staging",
+  "baseUrl": "https://stage.cukerochka.sbs",
+  "timezone": "Europe/Kyiv",
+  "utcOffset": "+03:00",
+  "testng": "target\\inventory-process-export-staging-20261021\\surefire-reports\\testng-results.xml",
+  "configurationFailures": [
+    {
+      "name": "arrange",
+      "status": "FAIL",
+      "message": "No such host is known (stage.cukerochka.sbs)"
+    },
+    {
+      "name": "baseTestClassSetup",
+      "status": "FAIL",
+      "message": "PlaywrightSessionProvider is not initialised. Make sure Chromium is installed: mvn exec:java@install-chromium"
+    },
+    {
+      "name": "testSetup",
+      "status": "FAIL",
+      "message": "Cannot invoke \"com.microsoft.playwright.BrowserContext.newPage()\" because \"this.browserContext\" is null"
+    },
+    {
+      "name": "testSetup",
+      "status": "FAIL",
+      "message": "Cannot invoke \"com.microsoft.playwright.BrowserContext.newPage()\" because \"this.browserContext\" is null"
+    }
+  ],
+  "counts": {
+    "BLOCKED": 7
+  },
+  "evidence": [],
+  "tcmImport": {
+    "projectId": 1,
+    "featureId": 172,
+    "remoteRunId": "inventory-process-export-staging-initial-20261021",
+    "environment": "staging",
+    "suite": "inventory-process-export",
+    "runName": "Інвентаризація — експорт в Excel / staging",
+    "results": [
+      {
+        "testCaseId": "TC-INV-EXPORT-API-001",
+        "status": "BLOCKED",
+        "durationMs": 0,
+        "executedAt": "2026-10-21T10:11:33",
+        "errorMessage": "No such host is known (stage.cukerochka.sbs)"
+      },
+      {
+        "testCaseId": "TC-INV-EXPORT-API-002",
+        "status": "BLOCKED",
+        "durationMs": 0,
+        "executedAt": "2026-10-21T10:11:33",
+        "errorMessage": "No such host is known (stage.cukerochka.sbs)"
+      },
+      {
+        "testCaseId": "TC-INV-EXPORT-API-003",
+        "status": "BLOCKED",
+        "durationMs": 0,
+        "executedAt": "2026-10-21T10:11:33",
+        "errorMessage": "No such host is known (stage.cukerochka.sbs)"
+      },
+      {
+        "testCaseId": "TC-INV-EXPORT-API-004",
+        "status": "BLOCKED",
+        "durationMs": 0,
+        "executedAt": "2026-10-21T10:11:33",
+        "errorMessage": "No such host is known (stage.cukerochka.sbs)"
+      },
+      {
+        "testCaseId": "TC-INV-EXPORT-API-005",
+        "status": "BLOCKED",
+        "durationMs": 1,
+        "executedAt": "2026-10-21T10:11:33",
+        "errorMessage": "No such host is known (stage.cukerochka.sbs)"
+      },
+      {
+        "testCaseId": "TC-INV-EXPORT-UI-001",
+        "status": "BLOCKED",
+        "durationMs": 0,
+        "executedAt": "2026-10-21T10:11:33",
+        "errorMessage": "Cannot invoke \"com.microsoft.playwright.BrowserContext.newPage()\" because \"this.browserContext\" is null"
+      },
+      {
+        "testCaseId": "TC-INV-EXPORT-UI-002",
+        "status": "BLOCKED",
+        "durationMs": 0,
+        "executedAt": "2026-10-21T10:11:33",
+        "errorMessage": "Cannot invoke \"com.microsoft.playwright.BrowserContext.newPage()\" because \"this.browserContext\" is null"
+      }
+    ]
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "baseUrl": "http://localhost:18100",
+  "importResponse": {
+    "runId": 260,
+    "matched": 3,
+    "created": 3,
+    "updated": 0,
+    "skippedManual": 0,
+    "skippedOutOfScope": 0,
+    "unmatched": [],
+    "outOfScope": []
+  },
+  "run": {
+    "id": 260,
+    "name": "AUTO Історія операцій — Excel scope — dev",
+    "status": "COMPLETED",
+    "environment": "dev",
+    "version": null,
+    "assignee": "autotest",
+    "testPlanId": 53,
+    "testPlanName": "AUTO TP REQ-OPER-HIST-TABS",
+    "startedAt": "2026-10-27T12:31:46.224425",
+    "completedAt": "2026-10-27T12:31:46.332988",
+    "createdAt": "2026-10-27T12:31:46.224586",
+    "items": [
+      {
+        "id": 21265,
+        "testId": "TC-HIST-TABS-UI-021",
+        "title": "Ізоляція дочірніх локацій у Excel-експорті",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-HIST-TABS-UI-021",
+        "executedAt": "2026-10-27T14:29:32"
+      },
+      {
+        "id": 21266,
+        "testId": "TC-HIST-TABS-UI-022",
+        "title": "SUBTREE-експорт батька відповідає історії всіх нащадків",
+        "status": "FAIL",
+        "actualResult": "SUBTREE parent Excel differs from the validated JSON/UI snapshot and explicit-descendants export. See saved parent API/UI XLSX and control workbook for missing descendant operations.\nMultiple Failures (4 failures)\n-- failure 1 --\n[SUBTREE parent API XLSX must match all four history rows] \nexpected: \n  {\"hist-tabs-access-a-resource-_1793104162939_T1\"=[\"hist-tabs-access-a--loc_1793104162282_T1\",\n      \"Отримано\",\n      \"3\",\n      \"erp-auto-test external receive\"], \"hist-tabs-access-b-resource-_1793104167446_T1\"=[\"hist-tabs-access-b--loc_1793104167083_T1\",\n      \"Отримано\",\n      \"3\",\n      \"erp-auto-test external receive\"], \"hist-tabs-access-grandchild-resource-_1793104202478_T1\"=[\"hist-tabs-access-grandchild--loc_1793104202141_T1\",\n      \"Отримано\",\n      \"11\",\n      \"erp-auto-test external receive\"], \"hist-tabs-access-parent-resource-_1793104172709_T1\"=[\"hist-tabs-access-parent--loc_1793104161594_T1\",\n      \"Отримано\",\n      \"7\",\n      \"erp-auto-test external receive\"]}\n but was: \n  {\"hist-tabs-access-parent-resource-_1793104172709_T1\"=[\"hist-tabs-access-parent--loc_1793104161594_T1\",\n      \"Отримано\",\n      \"7\",\n      \"erp-auto-test external receive\"]}\nat OperationHistoryTabsAccessUiTest.parentSubtreeExcelExportMatchesHistoryIncludingDescendants(OperationHistoryTabsAccessUiTest.java:437)\n-- failure 2 --\n[SUBTREE parent UI XLSX must match all four history rows] \nexpected: \n  {\"hist-tabs-access-a-resource-_1793104162939_T1\"=[\"hist-tabs-access-a--loc_1793104162282_T1\",\n      \"Отримано\",\n      \"3\",\n      \"erp-auto-test external receive\"], \"hist-tabs-access-b-resource-_1793104167446_T1\"=[\"hist-tabs-access-b--loc_1793104167083_T1\",\n      \"Отримано\",\n      \"3\",\n      \"erp-auto-test external receive\"], \"hist-tabs-access-grandchild-resource-_1793104202478_T1\"=[\"hist-tabs-access-grandchild--loc_1793104202141_T1\",\n      \"Отримано\",\n      \"11\",\n      \"erp-auto-t",
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-HIST-TABS-UI-022",
+        "executedAt": "2026-10-27T14:30:02"
+      },
+      {
+        "id": 21267,
+        "testId": "TC-HIST-TABS-UI-023",
+        "title": "SUBTREE історія обладнання та доступність Excel лише в ресурсах",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-HIST-TABS-UI-023",
+        "executedAt": "2026-10-27T14:30:20"
+      }
+    ]
+  },
+  "result": "SUCCESS"
+}

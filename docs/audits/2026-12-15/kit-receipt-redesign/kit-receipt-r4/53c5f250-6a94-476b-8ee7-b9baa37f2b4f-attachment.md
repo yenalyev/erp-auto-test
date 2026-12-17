@@ -1,0 +1,5 @@
+# EQUIPMENT_KIT_UNGROUP
+
+```
+{"category":null,"complete":false,"currentAssignee":null,"debts":[],"description":"","id":3844,"imagePath":null,"inventoryNumber":"KIT-2026-0043","items":[{"name":"Антена","itemType":"EQUIPMENT","consumable":false,"required":1,"present":0,"missing":1,"equipment":[],"resources":[]},{"name":"Кабель","itemType":"EQUIPMENT","consumable":false,"required":2,"present":0,"missing":2,"equipment":[],"resources":[]}],"kind":"KIT","kit":null,"kitId":null,"kitItemName":null,"lastRejection":null,"modelId":1982,"modelName":"IPd1970f8584c4 template","name":"IPd1970f8584c4 template","nonSeries":false,"outOfSpecificationEquipment":[],"outOfSpecificationResources":[],"parameters":{},"pendingParts":[],"provider":"VOLUNTEER","responsiblePerson":null,"route":null,"serialNumber":"IPd1970f8584c4-KIT-1","service":null,"serviceCategory":null,"serviceRequest":null,"specification":{"id":36,"version":1,"latestVersion":1,"name":"IPd1970f8584c4 template","status":"ACTIVE","equipmentModelId":1982,"equipmentModelName":"IPd1970f8584c4 template"},"state":"RETIRED","status":"RETIRED","storage":{"id":16948,"name":"invoice-import-recipient-loc_1797346249207_T1"}}
+```

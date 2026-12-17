@@ -1,0 +1,16 @@
+HTTP/1.1 200 OK
+Cache-Control=no-cache, no-store, max-age=0, must-revalidate
+Content-Length=499
+Content-Type=application/json
+Date=Thu, 17 Dec 2026 08:32:35 GMT
+Expires=0
+Pragma=no-cache
+Strict-Transport-Security=max-age=31536000 ; includeSubDomains
+Vary=Origin
+Vary=Access-Control-Request-Method
+Vary=Access-Control-Request-Headers
+X-Content-Type-Options=nosniff
+X-Frame-Options=DENY
+X-Xss-Protection=0
+
+[{"id":6981,"userId":"39c0cbc5-5824-4213-b539-e517e1bb06be","username":"autotest-resource-viewer-84a764be4975","role":{"id":90,"name":"autotest-resource-viewer-84a764be4975-0"},"permissionKey":null,"name":"autotest-resource-viewer-84a764be4975-0","targetScopeKind":"GLOBAL","scopeKind":"ALL","storage":null,"storageKinds":null,"storagePath":null,"coveredCount":null,"comment":"Automated test fixture","createdBy":"vector","createdAt":"2026-12-17T08:31:15.501049Z","revokedAt":null,"revokedBy":null}]

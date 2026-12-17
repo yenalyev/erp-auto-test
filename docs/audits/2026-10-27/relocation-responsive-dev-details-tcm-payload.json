@@ -1,0 +1,29 @@
+{
+  "remoteRunId": "relocation-responsive-dev-20261027-details",
+  "environment": "dev",
+  "suite": "relocations / relocation-responsive",
+  "runName": "Адаптивна таблиця Видано/Отримано — dev — relocation-responsive-dev-20261027-details",
+  "results": [
+    {
+      "testCaseId": "TC-REL-RESP-UI-006",
+      "status": "PASS",
+      "durationMs": 4173,
+      "errorMessage": null,
+      "executedAt": "2026-10-27T18:44:47"
+    },
+    {
+      "testCaseId": "TC-REL-RESP-UI-007",
+      "status": "FAIL",
+      "durationMs": 15564,
+      "errorMessage": "[]: Multiple Failures (1 failure)\n-- failure 1 --\n[Меню Стовпці] \nExpecting value to be true but was false\nat RelocationResponsiveUiTest.everyInformationColumnCanBeHiddenAndChoiceSurvivesReload(RelocationResponsiveUiTest.java:95)",
+      "executedAt": "2026-10-27T18:44:31"
+    },
+    {
+      "testCaseId": "TC-REL-RESP-UI-010",
+      "status": "PASS",
+      "durationMs": 5996,
+      "errorMessage": null,
+      "executedAt": "2026-10-27T18:44:51"
+    }
+  ]
+}

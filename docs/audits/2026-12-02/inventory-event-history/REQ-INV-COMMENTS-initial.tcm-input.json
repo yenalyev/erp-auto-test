@@ -1,0 +1,105 @@
+{
+  "remoteRunId": "inventory-event-history-20261202-inventory-expanded-comments",
+  "runName": "Історія запиту на інвентаризацію · inventory-expanded-comments · 02.12.2026",
+  "suite": "inventory-expanded-comments",
+  "environment": "dev",
+  "results": [
+    {
+      "testCaseId": "TC-INV-COMMENTS-API-001",
+      "status": "FAIL",
+      "durationMs": 907,
+      "executedAt": "2026-12-02T16:54:06",
+      "errorMessage": "\r\nexpected: [InventoryEventResponse[id=24598, type=REQUESTED, createdAt=2026-12-02T14:54:06.372428128Z, createdBy=vector, comment=inv-revert-7452728e request, changes=null]]\r\n but was: [InventoryEventResponse[id=24598, type=REQUESTED, createdAt=2026-12-02T14:54:06.372428Z, createdBy=vector, comment=inv-revert-7452728e request, changes=null]]"
+    },
+    {
+      "testCaseId": "TC-INV-COMMENTS-API-002",
+      "status": "FAIL",
+      "durationMs": 1013,
+      "executedAt": "2026-12-02T16:54:30",
+      "errorMessage": "\r\nexpected: [InventoryEventResponse[id=24612, type=REQUESTED, createdAt=2026-12-02T14:54:30.195186204Z, createdBy=vector, comment=inv-revert-11597a8c request, changes=null]]\r\n but was: [InventoryEventResponse[id=24612, type=REQUESTED, createdAt=2026-12-02T14:54:30.195186Z, createdBy=vector, comment=inv-revert-11597a8c request, changes=null]]"
+    },
+    {
+      "testCaseId": "TC-INV-COMMENTS-API-003",
+      "status": "FAIL",
+      "durationMs": 726,
+      "executedAt": "2026-12-02T16:53:26",
+      "errorMessage": "\r\nexpected: [InventoryEventResponse[id=24570, type=REQUESTED, createdAt=2026-12-02T14:53:26.382737735Z, createdBy=vector, comment=inv-revert-908355c3 request, changes=null]]\r\n but was: [InventoryEventResponse[id=24570, type=REQUESTED, createdAt=2026-12-02T14:53:26.382738Z, createdBy=vector, comment=inv-revert-908355c3 request, changes=null]]"
+    },
+    {
+      "testCaseId": "TC-INV-COMMENTS-API-004",
+      "status": "FAIL",
+      "durationMs": 745,
+      "executedAt": "2026-12-02T16:53:42",
+      "errorMessage": "\r\nexpected: [InventoryEventResponse[id=24584, type=REQUESTED, createdAt=2026-12-02T14:53:42.811002314Z, createdBy=vector, comment=inv-revert-3d8f793c request, changes=null]]\r\n but was: [InventoryEventResponse[id=24584, type=REQUESTED, createdAt=2026-12-02T14:53:42.811002Z, createdBy=vector, comment=inv-revert-3d8f793c request, changes=null]]"
+    },
+    {
+      "testCaseId": "TC-INV-COMMENTS-UI-001",
+      "status": "FAIL",
+      "durationMs": 12707,
+      "executedAt": "2026-12-02T16:51:59",
+      "errorMessage": "Locator expected to be visible\nCall log:\n  - Locator.expect with timeout 5000ms\n  - waiting for getByRole(AriaRole.COLUMNHEADER, new Page.GetByRoleOptions().setName(\"Історія\").setExact(true))"
+    },
+    {
+      "testCaseId": "TC-INV-COMMENTS-UI-002",
+      "status": "FAIL",
+      "durationMs": 9221,
+      "executedAt": "2026-12-02T16:53:04",
+      "errorMessage": "Locator expected to be visible\nCall log:\n  - Locator.expect with timeout 5000ms\n  - waiting for getByRole(AriaRole.COLUMNHEADER, new Page.GetByRoleOptions().setName(\"Історія\").setExact(true))"
+    },
+    {
+      "testCaseId": "TC-INV-COMMENTS-UI-003",
+      "status": "FAIL",
+      "durationMs": 9344,
+      "executedAt": "2026-12-02T16:52:41",
+      "errorMessage": "Locator expected to be visible\nCall log:\n  - Locator.expect with timeout 5000ms\n  - waiting for getByRole(AriaRole.COLUMNHEADER, new Page.GetByRoleOptions().setName(\"Історія\").setExact(true))"
+    },
+    {
+      "testCaseId": "TC-INV-COMMENTS-UI-004",
+      "status": "FAIL",
+      "durationMs": 9208,
+      "executedAt": "2026-12-02T16:52:53",
+      "errorMessage": "Locator expected to be visible\nCall log:\n  - Locator.expect with timeout 5000ms\n  - waiting for getByRole(AriaRole.COLUMNHEADER, new Page.GetByRoleOptions().setName(\"Історія\").setExact(true))"
+    },
+    {
+      "testCaseId": "TC-INV-COMMENTS-UI-005",
+      "status": "FAIL",
+      "durationMs": 8976,
+      "executedAt": "2026-12-02T16:52:30",
+      "errorMessage": "Locator expected to be visible\nCall log:\n  - Locator.expect with timeout 5000ms\n  - waiting for getByRole(AriaRole.COLUMNHEADER, new Page.GetByRoleOptions().setName(\"Історія\").setExact(true))"
+    },
+    {
+      "testCaseId": "TC-INV-COMMENTS-UI-006",
+      "status": "FAIL",
+      "durationMs": 12261,
+      "executedAt": "2026-12-02T16:52:15",
+      "errorMessage": "Locator expected to be visible\nCall log:\n  - Locator.expect with timeout 5000ms\n  - waiting for getByRole(AriaRole.COLUMNHEADER, new Page.GetByRoleOptions().setName(\"Історія\").setExact(true))"
+    },
+    {
+      "testCaseId": "TC-INV-COMMENTS-UI-007",
+      "status": "FAIL",
+      "durationMs": 45489,
+      "executedAt": "2026-12-02T16:56:29",
+      "errorMessage": "Error {\n  message='Timeout 30000ms exceeded.\n  name='TimeoutError\n  stack='TimeoutError: Timeout 30000ms exceeded.\n    at ProgressController.run (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-4038203868727820781\\package\\lib\\server\\progress.js:75:26)\n    at Frame.waitForSelector (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-4038203868727820781\\package\\lib\\server\\frames.js:628:23)\n    at FrameDispatcher.waitForSelector (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-4038203868727820781\\package\\lib\\server\\dispatchers\\frameDispatcher.js:107:103)\n    at FrameDispatcher._handleCommand (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-4038203868727820781\\package\\lib\\server\\dispatchers\\dispatcher.js:94:40)\n    at DispatcherConnection.dispatch (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-4038203868727820781\\package\\lib\\server\\dispatchers\\dispatcher.js:361:39)\n}\nCall log:\n-   - waiting for getByText(Pattern.compile(\"^(Управління запасами|Ресурси та залишки)\")) to be visible\n"
+    },
+    {
+      "testCaseId": "TC-INV-COMMENTS-UI-008",
+      "status": "FAIL",
+      "durationMs": 43747,
+      "executedAt": "2026-12-02T16:57:33",
+      "errorMessage": "Error {\n  message='Timeout 30000ms exceeded.\n  name='TimeoutError\n  stack='TimeoutError: Timeout 30000ms exceeded.\n    at ProgressController.run (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-4038203868727820781\\package\\lib\\server\\progress.js:75:26)\n    at Frame.waitForSelector (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-4038203868727820781\\package\\lib\\server\\frames.js:628:23)\n    at FrameDispatcher.waitForSelector (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-4038203868727820781\\package\\lib\\server\\dispatchers\\frameDispatcher.js:107:103)\n    at FrameDispatcher._handleCommand (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-4038203868727820781\\package\\lib\\server\\dispatchers\\dispatcher.js:94:40)\n    at DispatcherConnection.dispatch (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-4038203868727820781\\package\\lib\\server\\dispatchers\\dispatcher.js:361:39)\n}\nCall log:\n-   - waiting for getByText(Pattern.compile(\"^(Управління запасами|Ресурси та залишки)\")) to be visible\n"
+    },
+    {
+      "testCaseId": "TC-INV-COMMENTS-UI-009",
+      "status": "FAIL",
+      "durationMs": 33847,
+      "executedAt": "2026-12-02T16:54:51",
+      "errorMessage": "Error {\n  message='Timeout 30000ms exceeded.\n  name='TimeoutError\n  stack='TimeoutError: Timeout 30000ms exceeded.\n    at ProgressController.run (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-4038203868727820781\\package\\lib\\server\\progress.js:75:26)\n    at Frame.click (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-4038203868727820781\\package\\lib\\server\\frames.js:1021:23)\n    at FrameDispatcher.click (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-4038203868727820781\\package\\lib\\server\\dispatchers\\frameDispatcher.js:159:30)\n    at FrameDispatcher._handleCommand (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-4038203868727820781\\package\\lib\\server\\dispatchers\\dispatcher.js:94:40)\n    at DispatcherConnection.dispatch (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-4038203868727820781\\package\\lib\\server\\dispatchers\\dispatcher.js:361:39)\n}\nCall log:\n-   - waiting for locator(\"internal:attr=[data-testid=\\\"inventory-process-row-8275-open\\\"]\")\n"
+    },
+    {
+      "testCaseId": "TC-INV-COMMENTS-UI-010",
+      "status": "PASS",
+      "durationMs": 24325,
+      "executedAt": "2026-12-02T16:55:41"
+    }
+  ]
+}

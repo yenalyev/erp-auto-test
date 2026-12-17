@@ -1,0 +1,206 @@
+{
+  "feature": {
+    "featureId": "REQ-MFG-GRAPH",
+    "parentFeatureId": "REQ-MFG-001-03",
+    "module": "MFG",
+    "title": "Техкарти — перегляд графа/дерева",
+    "description": "Кнопка графа в рядках техкарт і рекурсивне розгортання складу виробів.",
+    "priority": "HIGH"
+  },
+  "criteria": [
+    {
+      "acKey": "AC-01",
+      "text": "На сторінці техкарт у рядку кожної техкарти доступна кнопка перегляду графа. Вона відкриває граф вибраної карти в модальному вікні або на сторінці перегляду."
+    },
+    {
+      "acKey": "AC-02",
+      "text": "Граф показує зв’язки вибраної техкарти з виробами та складовими. Якщо складова має техкарту, її склад також розгортається рекурсивно. Сировина без техкарти залишається листком; незалежні карти не домішуються."
+    }
+  ],
+  "cases": [
+    {
+      "testId": "TC-TM-GRAPH-API-001",
+      "acKey": "AC-02",
+      "title": "API: рекурсивний ланцюжок та ізоляція незалежної карти",
+      "description": "Автотест: src/test/java/com/erp/tests/functional/tech_map/TechMapGraphApiTest.java. Покриття AC і результати: docs/audits/2026-10-28/tech-map-graph-dev-report.md.",
+      "preconditions": "ERP dev; власні динамічні локації, ресурси й техкарти; ADMIN для arrange.",
+      "expectedResult": "Chain містить A,B,C, без незалежної карти; норми й версії не змінені.",
+      "status": "ACTIVE",
+      "priority": "HIGH",
+      "testType": "FUNCTIONAL",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Запитати chain для A→B→C→сировина; перевірити точні ID, ресурси та незмінність карт.",
+          "expectedText": "Chain містить A,B,C, без незалежної карти; норми й версії не змінені."
+        }
+      ],
+      "tags": "tech-map,graph,dev,automated",
+      "apiAutomationIds": [
+        "TC-TM-GRAPH-API-001"
+      ],
+      "uiAutomationIds": []
+    },
+    {
+      "testId": "TC-TM-GRAPH-API-002",
+      "acKey": "AC-02",
+      "title": "API: розгортання default складової альтернативної групи",
+      "description": "Автотест: src/test/java/com/erp/tests/functional/tech_map/TechMapGraphApiTest.java. Покриття AC і результати: docs/audits/2026-10-28/tech-map-graph-dev-report.md.",
+      "preconditions": "ERP dev; власні динамічні локації, ресурси й техкарти; ADMIN для arrange.",
+      "expectedResult": "У chain присутня техкарта B та її сировина.",
+      "status": "ACTIVE",
+      "priority": "HIGH",
+      "testType": "FUNCTIONAL",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Коренева карта споживає B як default альтернативу; B має власну техкарту з сировиною. Запитати chain.",
+          "expectedText": "У chain присутня техкарта B та її сировина."
+        }
+      ],
+      "tags": "tech-map,graph,dev,automated",
+      "apiAutomationIds": [
+        "TC-TM-GRAPH-API-002"
+      ],
+      "uiAutomationIds": []
+    },
+    {
+      "testId": "TC-TM-GRAPH-API-003",
+      "acKey": "AC-02",
+      "title": "API: користувач без права читання не отримує chain",
+      "description": "Автотест: src/test/java/com/erp/tests/functional/tech_map/TechMapGraphApiTest.java. Покриття AC і результати: docs/audits/2026-10-28/tech-map-graph-dev-report.md.",
+      "preconditions": "ERP dev; власні динамічні локації, ресурси й техкарти; ADMIN для arrange.",
+      "expectedResult": "HTTP 403; тіло не містить складу техкарти; карти не змінені.",
+      "status": "ACTIVE",
+      "priority": "HIGH",
+      "testType": "FUNCTIONAL",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Створити користувача без tech-map.read та викликати chain відомої власної тестової карти.",
+          "expectedText": "HTTP 403; тіло не містить складу техкарти; карти не змінені."
+        }
+      ],
+      "tags": "tech-map,graph,dev,automated",
+      "apiAutomationIds": [
+        "TC-TM-GRAPH-API-003"
+      ],
+      "uiAutomationIds": []
+    },
+    {
+      "testId": "TC-TM-GRAPH-API-004",
+      "acKey": "AC-02",
+      "title": "API: scoped читач не отримує карти чужої локації",
+      "description": "Автотест: src/test/java/com/erp/tests/functional/tech_map/TechMapGraphApiTest.java. Покриття AC і результати: docs/audits/2026-10-28/tech-map-graph-dev-report.md.",
+      "preconditions": "ERP dev; власні динамічні локації, ресурси й техкарти; ADMIN для arrange.",
+      "expectedResult": "Chain містить доступні карти A,B, не містить C з чужої локації та незалежної карти.",
+      "status": "ACTIVE",
+      "priority": "HIGH",
+      "testType": "FUNCTIONAL",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Створити користувача з tech-map.read лише на створеній локації A; вкладена карта C належить іншій створеній локації. Запитати chain.",
+          "expectedText": "Chain містить доступні карти A,B, не містить C з чужої локації та незалежної карти."
+        }
+      ],
+      "tags": "tech-map,graph,dev,automated",
+      "apiAutomationIds": [
+        "TC-TM-GRAPH-API-004"
+      ],
+      "uiAutomationIds": []
+    },
+    {
+      "testId": "TC-TM-GRAPH-UI-001",
+      "acKey": "AC-01",
+      "title": "Кнопка графа у рядках списку відкриває вибрану карту",
+      "description": "Автотест: src/test/java/com/erp/tests/ui/TechMapGraphUiTest.java. Покриття AC і результати: docs/audits/2026-10-28/tech-map-graph-dev-report.md.",
+      "preconditions": "ERP dev; власні динамічні локації, ресурси й техкарти; ADMIN для arrange.",
+      "expectedResult": "Кнопка є в кожному перевіреному рядку; граф відповідає вибраній карті.",
+      "status": "ACTIVE",
+      "priority": "HIGH",
+      "testType": "UI",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Відкрити список власної локації. У рядках root та незалежної карти перевірити кнопку й натиснути її.",
+          "expectedText": "Кнопка є в кожному перевіреному рядку; граф відповідає вибраній карті."
+        }
+      ],
+      "tags": "tech-map,graph,dev,automated",
+      "apiAutomationIds": [],
+      "uiAutomationIds": [
+        "TC-TM-GRAPH-UI-001"
+      ]
+    },
+    {
+      "testId": "TC-TM-GRAPH-UI-002",
+      "acKey": "AC-02",
+      "title": "Вкладений граф показує точні вузли й ребра",
+      "description": "Автотест: src/test/java/com/erp/tests/ui/TechMapGraphUiTest.java. Покриття AC і результати: docs/audits/2026-10-28/tech-map-graph-dev-report.md.",
+      "preconditions": "ERP dev; власні динамічні локації, ресурси й техкарти; ADMIN для arrange.",
+      "expectedResult": "Всі складові розгорнуті; точні зв’язки, незалежної карти немає; повторне відкриття працює, дані незмінні.",
+      "status": "ACTIVE",
+      "priority": "HIGH",
+      "testType": "UI",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Через історію версій відкрити граф A→B→C→сировина; перевірити вузли й ребра, закрити та повторно відкрити.",
+          "expectedText": "Всі складові розгорнуті; точні зв’язки, незалежної карти немає; повторне відкриття працює, дані незмінні."
+        }
+      ],
+      "tags": "tech-map,graph,dev,automated",
+      "apiAutomationIds": [],
+      "uiAutomationIds": [
+        "TC-TM-GRAPH-UI-002"
+      ]
+    },
+    {
+      "testId": "TC-TM-GRAPH-UI-003",
+      "acKey": "AC-02",
+      "title": "Листок без техкарти та перемикання кореня",
+      "description": "Автотест: src/test/java/com/erp/tests/ui/TechMapGraphUiTest.java. Покриття AC і результати: docs/audits/2026-10-28/tech-map-graph-dev-report.md.",
+      "preconditions": "ERP dev; власні динамічні локації, ресурси й техкарти; ADMIN для arrange.",
+      "expectedResult": "Два вузли й одне ребро у кожному графі; сировина є листком; попередній граф не домішується.",
+      "status": "ACTIVE",
+      "priority": "HIGH",
+      "testType": "UI",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Відкрити граф найнижчої карти C→сировина, закрити; відкрити граф незалежної карти.",
+          "expectedText": "Два вузли й одне ребро у кожному графі; сировина є листком; попередній граф не домішується."
+        }
+      ],
+      "tags": "tech-map,graph,dev,automated",
+      "apiAutomationIds": [],
+      "uiAutomationIds": [
+        "TC-TM-GRAPH-UI-003"
+      ]
+    },
+    {
+      "testId": "TC-TM-GRAPH-UI-004",
+      "acKey": "AC-02",
+      "title": "Граф розгортає default складову альтернативної групи",
+      "description": "Автотест: src/test/java/com/erp/tests/ui/TechMapGraphUiTest.java. Покриття AC і результати: docs/audits/2026-10-28/tech-map-graph-dev-report.md.",
+      "preconditions": "ERP dev; власні динамічні локації, ресурси й техкарти; ADMIN для arrange.",
+      "expectedResult": "Видимі корінь, B та його сировина, між ними правильні ребра.",
+      "status": "ACTIVE",
+      "priority": "HIGH",
+      "testType": "UI",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "В історії версій відкрити граф карти з default B, де B має техкарту із сировиною.",
+          "expectedText": "Видимі корінь, B та його сировина, між ними правильні ребра."
+        }
+      ],
+      "tags": "tech-map,graph,dev,automated",
+      "apiAutomationIds": [],
+      "uiAutomationIds": [
+        "TC-TM-GRAPH-UI-004"
+      ]
+    }
+  ]
+}

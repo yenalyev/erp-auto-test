@@ -1,0 +1,115 @@
+{
+  "remoteRunId": "nsp-excel-columns-dev-20261029",
+  "runName": "nsp-excel-columns-dev-20261029",
+  "buildName": "NSP Excel columns",
+  "environment": "dev",
+  "suite": "non-series-excel-export",
+  "featureId": 154,
+  "results": [
+    {
+      "testCaseId": "TC-NSP-XLSX-UI-002",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "executedAt": "2026-10-29T10:41:18",
+      "errorMessage": "Fixture setup critical failure: Create filter fixture record (status=400, body={\"errors\":[{\"field\":\"productResourceId\",\"messages\":[\"Оберіть несерійний виріб або введіть новий\"]}]}, request=Request method: POST Request URI: https://dev.cukerochka.sbs/server/api/v1/non-series-production Proxy: <none> Request params: <none> Query params: <none> Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=application/json Cookies: <redacted> Multiparts: <none> Body: { \"start\": [ 2026, 10, 29 ], \"end\": [ 2026, 10, 29 ], \"workerQty\": 2, \"product\": \"Альфа nspfilter-b1603d1b\", \"productResourceId\": null, \"newProduct\": null, \"amount\": 2.0, \"description\": \"Опис Альфа nspfilter-b1603d1b: Ґанок, апостроф ' та <>&\\\"\\nДругий рядок\", \"status\": \"IN_PROGRESS\", \"storageId\": 6296, \"resourceUsageList\": [ { \"resourceId\": 6468, \"amount\": 1.25, \"batchUuid\": null } ] })"
+    },
+    {
+      "testCaseId": "TC-NSP-XLSX-UI-001",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "executedAt": "2026-10-29T10:41:19",
+      "errorMessage": "Fixture setup critical failure: Create filter fixture record (status=400, body={\"errors\":[{\"field\":\"productResourceId\",\"messages\":[\"Оберіть несерійний виріб або введіть новий\"]}]}, request=Request method: POST Request URI: https://dev.cukerochka.sbs/server/api/v1/non-series-production Proxy: <none> Request params: <none> Query params: <none> Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=application/json Cookies: <redacted> Multiparts: <none> Body: { \"start\": [ 2026, 10, 29 ], \"end\": [ 2026, 10, 29 ], \"workerQty\": 2, \"product\": \"Альфа nspfilter-b1603d1b\", \"productResourceId\": null, \"newProduct\": null, \"amount\": 2.0, \"description\": \"Опис Альфа nspfilter-b1603d1b: Ґанок, апостроф ' та <>&\\\"\\nДругий рядок\", \"status\": \"IN_PROGRESS\", \"storageId\": 6296, \"resourceUsageList\": [ { \"resourceId\": 6468, \"amount\": 1.25, \"batchUuid\": null } ] })"
+    },
+    {
+      "testCaseId": "TC-NSP-XLSX-UI-003",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "executedAt": "2026-10-29T10:41:19",
+      "errorMessage": "Fixture setup critical failure: Create filter fixture record (status=400, body={\"errors\":[{\"field\":\"productResourceId\",\"messages\":[\"Оберіть несерійний виріб або введіть новий\"]}]}, request=Request method: POST Request URI: https://dev.cukerochka.sbs/server/api/v1/non-series-production Proxy: <none> Request params: <none> Query params: <none> Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=application/json Cookies: <redacted> Multiparts: <none> Body: { \"start\": [ 2026, 10, 29 ], \"end\": [ 2026, 10, 29 ], \"workerQty\": 2, \"product\": \"Альфа nspfilter-b1603d1b\", \"productResourceId\": null, \"newProduct\": null, \"amount\": 2.0, \"description\": \"Опис Альфа nspfilter-b1603d1b: Ґанок, апостроф ' та <>&\\\"\\nДругий рядок\", \"status\": \"IN_PROGRESS\", \"storageId\": 6296, \"resourceUsageList\": [ { \"resourceId\": 6468, \"amount\": 1.25, \"batchUuid\": null } ] })"
+    },
+    {
+      "testCaseId": "TC-NSP-XLSX-UI-005",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "executedAt": "2026-10-29T10:41:20",
+      "errorMessage": "Fixture setup critical failure: Create filter fixture record (status=400, body={\"errors\":[{\"field\":\"productResourceId\",\"messages\":[\"Оберіть несерійний виріб або введіть новий\"]}]}, request=Request method: POST Request URI: https://dev.cukerochka.sbs/server/api/v1/non-series-production Proxy: <none> Request params: <none> Query params: <none> Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=application/json Cookies: <redacted> Multiparts: <none> Body: { \"start\": [ 2026, 10, 29 ], \"end\": [ 2026, 10, 29 ], \"workerQty\": 2, \"product\": \"Альфа nspfilter-b1603d1b\", \"productResourceId\": null, \"newProduct\": null, \"amount\": 2.0, \"description\": \"Опис Альфа nspfilter-b1603d1b: Ґанок, апостроф ' та <>&\\\"\\nДругий рядок\", \"status\": \"IN_PROGRESS\", \"storageId\": 6296, \"resourceUsageList\": [ { \"resourceId\": 6468, \"amount\": 1.25, \"batchUuid\": null } ] })"
+    },
+    {
+      "testCaseId": "TC-NSP-XLSX-UI-004",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "executedAt": "2026-10-29T10:41:20",
+      "errorMessage": "Fixture setup critical failure: Create filter fixture record (status=400, body={\"errors\":[{\"field\":\"productResourceId\",\"messages\":[\"Оберіть несерійний виріб або введіть новий\"]}]}, request=Request method: POST Request URI: https://dev.cukerochka.sbs/server/api/v1/non-series-production Proxy: <none> Request params: <none> Query params: <none> Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=application/json Cookies: <redacted> Multiparts: <none> Body: { \"start\": [ 2026, 10, 29 ], \"end\": [ 2026, 10, 29 ], \"workerQty\": 2, \"product\": \"Альфа nspfilter-b1603d1b\", \"productResourceId\": null, \"newProduct\": null, \"amount\": 2.0, \"description\": \"Опис Альфа nspfilter-b1603d1b: Ґанок, апостроф ' та <>&\\\"\\nДругий рядок\", \"status\": \"IN_PROGRESS\", \"storageId\": 6296, \"resourceUsageList\": [ { \"resourceId\": 6468, \"amount\": 1.25, \"batchUuid\": null } ] })"
+    },
+    {
+      "testCaseId": "TC-NSP-XLSX-API-007",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "executedAt": "2026-10-29T10:41:03",
+      "errorMessage": "Fixture setup critical failure: Create filter fixture record (status=400, body={\"errors\":[{\"field\":\"productResourceId\",\"messages\":[\"Оберіть несерійний виріб або введіть новий\"]}]}, request=Request method: POST Request URI: https://dev.cukerochka.sbs/server/api/v1/non-series-production Proxy: <none> Request params: <none> Query params: <none> Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=application/json Cookies: <redacted> Multiparts: <none> Body: { \"start\": [ 2026, 10, 29 ], \"end\": [ 2026, 10, 29 ], \"workerQty\": 2, \"product\": \"Альфа nspfilter-c5626595\", \"productResourceId\": null, \"newProduct\": null, \"amount\": 2.0, \"description\": \"Опис Альфа nspfilter-c5626595: Ґанок, апостроф ' та <>&\\\"\\nДругий рядок\", \"status\": \"IN_PROGRESS\", \"storageId\": 6292, \"resourceUsageList\": [ { \"resourceId\": 6465, \"amount\": 1.25, \"batchUuid\": null } ] })"
+    },
+    {
+      "testCaseId": "TC-NSP-XLSX-API-010",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "executedAt": "2026-10-29T10:41:03",
+      "errorMessage": "Fixture setup critical failure: Create filter fixture record (status=400, body={\"errors\":[{\"field\":\"productResourceId\",\"messages\":[\"Оберіть несерійний виріб або введіть новий\"]}]}, request=Request method: POST Request URI: https://dev.cukerochka.sbs/server/api/v1/non-series-production Proxy: <none> Request params: <none> Query params: <none> Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=application/json Cookies: <redacted> Multiparts: <none> Body: { \"start\": [ 2026, 10, 29 ], \"end\": [ 2026, 10, 29 ], \"workerQty\": 2, \"product\": \"Альфа nspfilter-c5626595\", \"productResourceId\": null, \"newProduct\": null, \"amount\": 2.0, \"description\": \"Опис Альфа nspfilter-c5626595: Ґанок, апостроф ' та <>&\\\"\\nДругий рядок\", \"status\": \"IN_PROGRESS\", \"storageId\": 6292, \"resourceUsageList\": [ { \"resourceId\": 6465, \"amount\": 1.25, \"batchUuid\": null } ] })"
+    },
+    {
+      "testCaseId": "TC-NSP-XLSX-API-008",
+      "status": "SKIPPED",
+      "durationMs": 1,
+      "executedAt": "2026-10-29T10:41:03",
+      "errorMessage": "Fixture setup critical failure: Create filter fixture record (status=400, body={\"errors\":[{\"field\":\"productResourceId\",\"messages\":[\"Оберіть несерійний виріб або введіть новий\"]}]}, request=Request method: POST Request URI: https://dev.cukerochka.sbs/server/api/v1/non-series-production Proxy: <none> Request params: <none> Query params: <none> Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=application/json Cookies: <redacted> Multiparts: <none> Body: { \"start\": [ 2026, 10, 29 ], \"end\": [ 2026, 10, 29 ], \"workerQty\": 2, \"product\": \"Альфа nspfilter-c5626595\", \"productResourceId\": null, \"newProduct\": null, \"amount\": 2.0, \"description\": \"Опис Альфа nspfilter-c5626595: Ґанок, апостроф ' та <>&\\\"\\nДругий рядок\", \"status\": \"IN_PROGRESS\", \"storageId\": 6292, \"resourceUsageList\": [ { \"resourceId\": 6465, \"amount\": 1.25, \"batchUuid\": null } ] })"
+    },
+    {
+      "testCaseId": "TC-NSP-XLSX-API-001",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "executedAt": "2026-10-29T10:41:03",
+      "errorMessage": "Fixture setup critical failure: Create filter fixture record (status=400, body={\"errors\":[{\"field\":\"productResourceId\",\"messages\":[\"Оберіть несерійний виріб або введіть новий\"]}]}, request=Request method: POST Request URI: https://dev.cukerochka.sbs/server/api/v1/non-series-production Proxy: <none> Request params: <none> Query params: <none> Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=application/json Cookies: <redacted> Multiparts: <none> Body: { \"start\": [ 2026, 10, 29 ], \"end\": [ 2026, 10, 29 ], \"workerQty\": 2, \"product\": \"Альфа nspfilter-c5626595\", \"productResourceId\": null, \"newProduct\": null, \"amount\": 2.0, \"description\": \"Опис Альфа nspfilter-c5626595: Ґанок, апостроф ' та <>&\\\"\\nДругий рядок\", \"status\": \"IN_PROGRESS\", \"storageId\": 6292, \"resourceUsageList\": [ { \"resourceId\": 6465, \"amount\": 1.25, \"batchUuid\": null } ] })"
+    },
+    {
+      "testCaseId": "TC-NSP-XLSX-API-004",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "executedAt": "2026-10-29T10:41:03",
+      "errorMessage": "Fixture setup critical failure: Create filter fixture record (status=400, body={\"errors\":[{\"field\":\"productResourceId\",\"messages\":[\"Оберіть несерійний виріб або введіть новий\"]}]}, request=Request method: POST Request URI: https://dev.cukerochka.sbs/server/api/v1/non-series-production Proxy: <none> Request params: <none> Query params: <none> Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=application/json Cookies: <redacted> Multiparts: <none> Body: { \"start\": [ 2026, 10, 29 ], \"end\": [ 2026, 10, 29 ], \"workerQty\": 2, \"product\": \"Альфа nspfilter-c5626595\", \"productResourceId\": null, \"newProduct\": null, \"amount\": 2.0, \"description\": \"Опис Альфа nspfilter-c5626595: Ґанок, апостроф ' та <>&\\\"\\nДругий рядок\", \"status\": \"IN_PROGRESS\", \"storageId\": 6292, \"resourceUsageList\": [ { \"resourceId\": 6465, \"amount\": 1.25, \"batchUuid\": null } ] })"
+    },
+    {
+      "testCaseId": "TC-NSP-XLSX-API-002",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "executedAt": "2026-10-29T10:41:03",
+      "errorMessage": "Fixture setup critical failure: Create filter fixture record (status=400, body={\"errors\":[{\"field\":\"productResourceId\",\"messages\":[\"Оберіть несерійний виріб або введіть новий\"]}]}, request=Request method: POST Request URI: https://dev.cukerochka.sbs/server/api/v1/non-series-production Proxy: <none> Request params: <none> Query params: <none> Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=application/json Cookies: <redacted> Multiparts: <none> Body: { \"start\": [ 2026, 10, 29 ], \"end\": [ 2026, 10, 29 ], \"workerQty\": 2, \"product\": \"Альфа nspfilter-c5626595\", \"productResourceId\": null, \"newProduct\": null, \"amount\": 2.0, \"description\": \"Опис Альфа nspfilter-c5626595: Ґанок, апостроф ' та <>&\\\"\\nДругий рядок\", \"status\": \"IN_PROGRESS\", \"storageId\": 6292, \"resourceUsageList\": [ { \"resourceId\": 6465, \"amount\": 1.25, \"batchUuid\": null } ] })"
+    },
+    {
+      "testCaseId": "TC-NSP-XLSX-API-003",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "executedAt": "2026-10-29T10:41:03",
+      "errorMessage": "Fixture setup critical failure: Create filter fixture record (status=400, body={\"errors\":[{\"field\":\"productResourceId\",\"messages\":[\"Оберіть несерійний виріб або введіть новий\"]}]}, request=Request method: POST Request URI: https://dev.cukerochka.sbs/server/api/v1/non-series-production Proxy: <none> Request params: <none> Query params: <none> Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=application/json Cookies: <redacted> Multiparts: <none> Body: { \"start\": [ 2026, 10, 29 ], \"end\": [ 2026, 10, 29 ], \"workerQty\": 2, \"product\": \"Альфа nspfilter-c5626595\", \"productResourceId\": null, \"newProduct\": null, \"amount\": 2.0, \"description\": \"Опис Альфа nspfilter-c5626595: Ґанок, апостроф ' та <>&\\\"\\nДругий рядок\", \"status\": \"IN_PROGRESS\", \"storageId\": 6292, \"resourceUsageList\": [ { \"resourceId\": 6465, \"amount\": 1.25, \"batchUuid\": null } ] })"
+    },
+    {
+      "testCaseId": "TC-NSP-XLSX-API-006",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "executedAt": "2026-10-29T10:41:03",
+      "errorMessage": "Fixture setup critical failure: Create filter fixture record (status=400, body={\"errors\":[{\"field\":\"productResourceId\",\"messages\":[\"Оберіть несерійний виріб або введіть новий\"]}]}, request=Request method: POST Request URI: https://dev.cukerochka.sbs/server/api/v1/non-series-production Proxy: <none> Request params: <none> Query params: <none> Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=application/json Cookies: <redacted> Multiparts: <none> Body: { \"start\": [ 2026, 10, 29 ], \"end\": [ 2026, 10, 29 ], \"workerQty\": 2, \"product\": \"Альфа nspfilter-c5626595\", \"productResourceId\": null, \"newProduct\": null, \"amount\": 2.0, \"description\": \"Опис Альфа nspfilter-c5626595: Ґанок, апостроф ' та <>&\\\"\\nДругий рядок\", \"status\": \"IN_PROGRESS\", \"storageId\": 6292, \"resourceUsageList\": [ { \"resourceId\": 6465, \"amount\": 1.25, \"batchUuid\": null } ] })"
+    },
+    {
+      "testCaseId": "TC-NSP-XLSX-API-005",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "executedAt": "2026-10-29T10:41:03",
+      "errorMessage": "Fixture setup critical failure: Create filter fixture record (status=400, body={\"errors\":[{\"field\":\"productResourceId\",\"messages\":[\"Оберіть несерійний виріб або введіть новий\"]}]}, request=Request method: POST Request URI: https://dev.cukerochka.sbs/server/api/v1/non-series-production Proxy: <none> Request params: <none> Query params: <none> Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=application/json Cookies: <redacted> Multiparts: <none> Body: { \"start\": [ 2026, 10, 29 ], \"end\": [ 2026, 10, 29 ], \"workerQty\": 2, \"product\": \"Альфа nspfilter-c5626595\", \"productResourceId\": null, \"newProduct\": null, \"amount\": 2.0, \"description\": \"Опис Альфа nspfilter-c5626595: Ґанок, апостроф ' та <>&\\\"\\nДругий рядок\", \"status\": \"IN_PROGRESS\", \"storageId\": 6292, \"resourceUsageList\": [ { \"resourceId\": 6465, \"amount\": 1.25, \"batchUuid\": null } ] })"
+    },
+    {
+      "testCaseId": "TC-NSP-XLSX-API-009",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "executedAt": "2026-10-29T10:41:03",
+      "errorMessage": "Fixture setup critical failure: Create filter fixture record (status=400, body={\"errors\":[{\"field\":\"productResourceId\",\"messages\":[\"Оберіть несерійний виріб або введіть новий\"]}]}, request=Request method: POST Request URI: https://dev.cukerochka.sbs/server/api/v1/non-series-production Proxy: <none> Request params: <none> Query params: <none> Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=application/json Cookies: <redacted> Multiparts: <none> Body: { \"start\": [ 2026, 10, 29 ], \"end\": [ 2026, 10, 29 ], \"workerQty\": 2, \"product\": \"Альфа nspfilter-c5626595\", \"productResourceId\": null, \"newProduct\": null, \"amount\": 2.0, \"description\": \"Опис Альфа nspfilter-c5626595: Ґанок, апостроф ' та <>&\\\"\\nДругий рядок\", \"status\": \"IN_PROGRESS\", \"storageId\": 6292, \"resourceUsageList\": [ { \"resourceId\": 6465, \"amount\": 1.25, \"batchUuid\": null } ] })"
+    }
+  ]
+}

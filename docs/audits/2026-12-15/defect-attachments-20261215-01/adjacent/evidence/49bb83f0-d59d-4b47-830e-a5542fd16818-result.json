@@ -1,0 +1,120 @@
+{
+  "uuid": "49bb83f0-d59d-4b47-830e-a5542fd16818",
+  "historyId": "218cdb4ca874a4dc582c575c76f763e9",
+  "fullName": "com.erp.tests.ui.DefectExcelExportUiTest.requiresPeriodForGlobalDefectExport",
+  "labels": [
+    {
+      "name": "package",
+      "value": "com.erp.tests.ui.DefectExcelExportUiTest"
+    },
+    {
+      "name": "testClass",
+      "value": "com.erp.tests.ui.DefectExcelExportUiTest"
+    },
+    {
+      "name": "testMethod",
+      "value": "requiresPeriodForGlobalDefectExport"
+    },
+    {
+      "name": "parentSuite",
+      "value": "Брак — експорт в Excel"
+    },
+    {
+      "name": "suite",
+      "value": "Defect Excel export UI and content"
+    },
+    {
+      "name": "subSuite",
+      "value": "com.erp.tests.ui.DefectExcelExportUiTest"
+    },
+    {
+      "name": "host",
+      "value": "Laptop"
+    },
+    {
+      "name": "thread",
+      "value": "23048@Laptop.main(3)"
+    },
+    {
+      "name": "framework",
+      "value": "testng"
+    },
+    {
+      "name": "language",
+      "value": "java"
+    },
+    {
+      "name": "feature",
+      "value": "Брак — експорт в Excel"
+    },
+    {
+      "name": "epic",
+      "value": "Defects"
+    },
+    {
+      "name": "severity",
+      "value": "critical"
+    },
+    {
+      "name": "testCaseId",
+      "value": "TC-DEF-XLSX-010"
+    }
+  ],
+  "links": [
+    {
+      "name": "TestCase",
+      "url": "TC-DEF-XLSX-010",
+      "type": "tms"
+    },
+    {
+      "name": "Експорт даних (/export-analytics)",
+      "url": "https://dev.cukerochka.sbs/export-analytics"
+    }
+  ],
+  "name": "[TC-DEF-XLSX-010] requiresPeriodForGlobalDefectExport",
+  "status": "passed",
+  "statusDetails": {
+    "known": false,
+    "muted": false,
+    "flaky": false
+  },
+  "stage": "finished",
+  "description": "Очікується успішний XLSX із точним складом рядків. Реальні фільтри клієнта: resourceSearch, startDate/endDate, types[], isWriteOff, storageIds. Основні стовпці відповідають поточному журналу. Експорт даних → Брак: період обов'язковий за поточним UX інших експортів; очищення блокує кнопку, повний період активує.",
+  "steps": [
+    {
+      "name": "Перехід: Експорт даних (/export-analytics)",
+      "status": "passed",
+      "stage": "finished",
+      "steps": [],
+      "attachments": [],
+      "parameters": [],
+      "start": 1797337079574,
+      "stop": 1797337079911
+    }
+  ],
+  "attachments": [
+    {
+      "name": "Брак — доступні таблиці експорту",
+      "source": "74d8ffb5-76a2-47e6-b9eb-b0b77400c300-attachment.png",
+      "type": "image/png"
+    },
+    {
+      "name": "TC-DEF-XLSX-010 — період очищено",
+      "source": "1279781f-2c7c-4877-8c6e-a901f094eb08-attachment.png",
+      "type": "image/png"
+    },
+    {
+      "name": "TC-DEF-XLSX-010 - final state",
+      "source": "23231f03-f1b4-4e4a-94c9-14a2b1eed7b9-attachment.png",
+      "type": "image/png"
+    }
+  ],
+  "parameters": [
+    {
+      "name": "URL",
+      "value": "https://dev.cukerochka.sbs/export-analytics"
+    }
+  ],
+  "start": 1797337079573,
+  "stop": 1797337082666
+}

@@ -1,0 +1,152 @@
+{
+  "feature": null,
+  "cases": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+  ],
+  "relatedCases": [
+    {
+      "id": 2041,
+      "testId": "TC-MSHP-API-003",
+      "title": "Списання кількох ресурсів і дробових кількостей",
+      "description": "LowValueWriteOffTest#multiResourceWriteOffDebitsExactAmounts. Suite low-value-write-off; docs/REQ-MSHP-resource-write-off.md.",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "FUNCTIONAL",
+      "preconditions": "ERP dev; Chrome; LowValueWriteOffFixture ізолює ресурси, локації, партії та нових акторів. JDBC/SSH не потрібні.",
+      "testData": "Власні A/B/external; gloves/cloth LOW_VALUE_ITEM, regular REGULAR, no-stock без залишку; A gloves=29 після базового списання, cloth=15; B gloves=18. Незалежні кейси з cleanup.",
+      "expectedResult": "HTTP 200, дві позиції, поточна дата, WRITE_OFF, автори й коментар збережені; точне списання та відновлення залишків.",
+      "tags": "inventory,mshp,low-value,write-off,automated,dev",
+      "author": "ai-mcp",
+      "jiraIssueKey": null,
+      "dependencies": null,
+      "automation": true,
+      "apiAutomationIds": [
+        "TC-MSHP-API-003"
+      ],
+      "uiAutomationIds": [],
+      "parameterized": false,
+      "executionStatus": "PASS",
+      "executionStatusSource": "AUTO",
+      "executionStatusAt": "2026-10-26T12:24:27.563",
+      "executionStatusComment": null,
+      "acceptanceCriterionId": 829,
+      "acId": "AC-04",
+      "featureDbId": 175,
+      "featureId": "REQ-MSHP",
+      "featureTitle": "Списання ресурсів — МШП",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Запам’ятати залишки; POST 2.5 gloves та 1.25 cloth з авторами/коментарем.",
+          "expectedText": "Крок виконаний; дані fixture збережені."
+        },
+        {
+          "stepOrder": 2,
+          "actionText": "GET деталі; перевірити точні дельти; DELETE власного списання.",
+          "expectedText": "HTTP 200, дві позиції, поточна дата, WRITE_OFF, автори й коментар збережені; точне списання та відновлення залишків."
+        }
+      ],
+      "createdAt": "2026-10-26T09:55:08.85253",
+      "updatedAt": "2026-10-26T12:00:52.359262"
+    },
+    {
+      "id": 2052,
+      "testId": "TC-MSHP-UI-005",
+      "title": "Кнопка залишків, валідація кількості та скасування",
+      "description": "LowValueWriteOffTest#inventoryButtonAndFormValidation. Suite low-value-write-off; docs/REQ-MSHP-resource-write-off.md.",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "UI",
+      "preconditions": "ERP dev; Chrome; LowValueWriteOffFixture ізолює ресурси, локації, партії та нових акторів. JDBC/SSH не потрібні.",
+      "testData": "Власні A/B/external; gloves/cloth LOW_VALUE_ITEM, regular REGULAR, no-stock без залишку; A gloves=29 після базового списання, cloth=15; B gloves=18. Незалежні кейси з cleanup.",
+      "expectedResult": "Форма відкривається; невалідні кількості блокують submit, 1.5 дозволена; скасування повертає на залишки без змін.",
+      "tags": "inventory,mshp,low-value,write-off,automated,dev",
+      "author": "ai-mcp",
+      "jiraIssueKey": null,
+      "dependencies": null,
+      "automation": true,
+      "apiAutomationIds": [],
+      "uiAutomationIds": [
+        "TC-MSHP-UI-005"
+      ],
+      "parameterized": false,
+      "executionStatus": "PASS",
+      "executionStatusSource": "AUTO",
+      "executionStatusAt": "2026-10-26T12:23:59.393",
+      "executionStatusComment": null,
+      "acceptanceCriterionId": 829,
+      "acId": "AC-04",
+      "featureDbId": 175,
+      "featureId": "REQ-MSHP",
+      "featureTitle": "Списання ресурсів — МШП",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Натиснути реальну кнопку списання на /inventory; перевірити disabled порожньої форми.",
+          "expectedText": "Крок виконаний; дані fixture збережені."
+        },
+        {
+          "stepOrder": 2,
+          "actionText": "Вибрати cloth; перевірити 0, -1, перевищення, потім 1.5; Скасувати.",
+          "expectedText": "Форма відкривається; невалідні кількості блокують submit, 1.5 дозволена; скасування повертає на залишки без змін."
+        }
+      ],
+      "createdAt": "2026-10-26T09:56:19.412154",
+      "updatedAt": "2026-10-26T12:02:01.751957"
+    },
+    {
+      "id": 2054,
+      "testId": "TC-MSHP-UI-007",
+      "title": "Наскрізне створення списання через UI",
+      "description": "LowValueWriteOffTest#createWriteOffThroughUi. Suite low-value-write-off; docs/REQ-MSHP-resource-write-off.md.",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "UI",
+      "preconditions": "ERP dev; Chrome; LowValueWriteOffFixture ізолює ресурси, локації, партії та нових акторів. JDBC/SSH не потрібні.",
+      "testData": "Власні A/B/external; gloves/cloth LOW_VALUE_ITEM, regular REGULAR, no-stock без залишку; A gloves=29 після базового списання, cloth=15; B gloves=18. Незалежні кейси з cleanup.",
+      "expectedResult": "POST 200, залишок 13.5, журнал показує ресурс/кількість/коментар; cleanup відновлює 15.",
+      "tags": "inventory,mshp,low-value,write-off,automated,dev",
+      "author": "ai-mcp",
+      "jiraIssueKey": null,
+      "dependencies": null,
+      "automation": true,
+      "apiAutomationIds": [],
+      "uiAutomationIds": [
+        "TC-MSHP-UI-007"
+      ],
+      "parameterized": false,
+      "executionStatus": "PASS",
+      "executionStatusSource": "AUTO",
+      "executionStatusAt": "2026-10-26T12:22:54.299",
+      "executionStatusComment": null,
+      "acceptanceCriterionId": 829,
+      "acId": "AC-04",
+      "featureDbId": 175,
+      "featureId": "REQ-MSHP",
+      "featureTitle": "Списання ресурсів — МШП",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Вибрати cloth, 1.5 і коментар; Підтвердити; зберегти id реального POST.",
+          "expectedText": "Крок виконаний; дані fixture збережені."
+        },
+        {
+          "stepOrder": 2,
+          "actionText": "Перевірити залишок та рядок історії; скасувати власну операцію через cleanup API.",
+          "expectedText": "POST 200, залишок 13.5, журнал показує ресурс/кількість/коментар; cleanup відновлює 15."
+        }
+      ],
+      "createdAt": "2026-10-26T09:56:32.007565",
+      "updatedAt": "2026-10-26T12:02:14.433285"
+    }
+  ]
+}

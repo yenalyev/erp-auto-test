@@ -1,0 +1,39 @@
+{
+  "run": "inventory-revert-20261124-compatible",
+  "generatedAt": "2026-11-24T08:51:58.306516+00:00",
+  "environment": "dev",
+  "endpoint": "https://dev.cukerochka.sbs/server",
+  "totals": {
+    "FAIL": 2
+  },
+  "configurations": [],
+  "executions": [
+    {
+      "testId": "TC-INV-REVERT-API-008",
+      "ac": "AC-05",
+      "method": "concurrentIssueAndRevertPreserveBothDeltas",
+      "status": "FAIL",
+      "durationMs": 8521,
+      "executedAt": "2026-11-24T10:42:32 EET",
+      "error": "Delete relocation failed: 400 {\"errors\":[{\"field\":\"state\",\"messages\":[\"Це переміщення вже не можна редагувати чи видалити\"]}]}"
+    },
+    {
+      "testId": "TC-INV-REVERT-API-007",
+      "ac": "AC-05",
+      "method": "usedSurplusRejectsEntireRollback",
+      "status": "FAIL",
+      "durationMs": 11040,
+      "executedAt": "2026-11-24T10:43:00 EET",
+      "error": "Delete relocation failed: 400 {\"errors\":[{\"field\":\"state\",\"messages\":[\"Це переміщення вже не можна редагувати чи видалити\"]}]}"
+    }
+  ],
+  "screenshots": [],
+  "verifiedArchivedLocations": [
+    "archived location 7489",
+    "archived location 7490",
+    "archived location 7491",
+    "archived location 7492",
+    "archived location 7493",
+    "archived location 7494"
+  ]
+}

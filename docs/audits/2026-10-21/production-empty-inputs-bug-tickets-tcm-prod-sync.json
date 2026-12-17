@@ -1,0 +1,21 @@
+{
+  "result": "SUCCESS",
+  "baseUrl": "http://tcm.lab",
+  "featureId": "REQ-PROD-EMPTY",
+  "featureDbId": 173,
+  "bugTicketsAdded": 2,
+  "linkedTestCases": [
+    {
+      "testId": "TC-PROD-EMPTY-API-001",
+      "id": 2057,
+      "title": "Порожній список сировини"
+    },
+    {
+      "testId": "TC-PROD-EMPTY-API-003",
+      "id": 2059,
+      "title": "Пропущений обов'язковий компонент"
+    }
+  ],
+  "documentationReadbackVerified": true,
+  "otherFeatureFieldsUnchanged": true
+}

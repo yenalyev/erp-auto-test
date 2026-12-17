@@ -1,0 +1,5 @@
+# SUPPLIER_INVOICE_GET
+
+```
+{"id":84,"supplier":{"id":15994,"name":"invoice-import-control-loc_1797002239319_T3"},"number":"IP6069b1baa42f-before","documentDate":"2026-12-11","status":"DRAFT","comment":null,"services":[{"id":15995,"name":"IP6069b1baa42f-service-loc_1797002243681_T3"}],"lines":[{"id":92,"position":0,"kind":"RESOURCE","resourceId":17887,"equipmentModelId":null,"itemName":"IP6069b1baa42f Alpha","unit":"шт","accResourceId":null,"amount":8.00000,"unitPrice":null,"nomenclatureCode":null,"documentUnit":null,"grade":null,"sum":null,"matched":0,"matches":[],"units":[]}],"files":[{"id":34,"name":"invoice.png","contentType":"image/png","createdAt":"2026-12-11T15:17:24.267518Z","createdBy":"vector"}],"declared":8.00000,"matched":0,"unit":"шт","awaitingGoods":false,"closedAt":null,"closedBy":null,"cancelledAt":null,"cancelledBy":null,"createdAt":"2026-12-11T15:17:24.256845Z","createdBy":"vector","version":1,"operations":["EDIT","IDENTIFY","DELETE","ENTER","MATCH","CANCEL"],"closeBlockedBy":"FORBIDDEN","reopened":false,"sourceReceipt":null,"review":{"ready":false,"attention":[],"incompleteKits":[]}}
+```

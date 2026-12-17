@@ -1,0 +1,183 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testng-results ignored="0" total="8" passed="8" failed="0" skipped="0">
+  <reporter-output>
+  </reporter-output>
+  <suite started-at="2026-11-23T16:12:06 EET" name="Product weight" finished-at="2026-11-23T16:16:11 EET" duration-ms="244977">
+    <groups>
+    </groups>
+    <test started-at="2026-11-23T16:12:06 EET" name="Product weight API and UI" finished-at="2026-11-23T16:16:11 EET" duration-ms="244977">
+      <class name="com.erp.tests.ui.ProductWeightUiTest">
+        <test-method is-config="true" signature="baseTestClassSetup()[pri:0, instance:com.erp.tests.ui.ProductWeightUiTest@7d8cf9ac]" started-at="2026-11-23T16:14:30 EET" name="baseTestClassSetup" finished-at="2026-11-23T16:14:31 EET" duration-ms="510" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- baseTestClassSetup -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.ProductWeightUiTest@7d8cf9ac]" started-at="2026-11-23T16:14:31 EET" name="testSetup" finished-at="2026-11-23T16:14:31 EET" duration-ms="112" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="newerWeightlessMapKeepsEarlierWeightOnBothPages()[pri:0, instance:com.erp.tests.ui.ProductWeightUiTest@7d8cf9ac]" started-at="2026-11-23T16:14:31 EET" name="newerWeightlessMapKeepsEarlierWeightOnBothPages" finished-at="2026-11-23T16:14:55 EET" duration-ms="23833" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- newerWeightlessMapKeepsEarlierWeightOnBothPages -->
+        <test-method is-config="true" signature="cleanupWeightData()[pri:0, instance:com.erp.tests.ui.ProductWeightUiTest@7d8cf9ac]" started-at="2026-11-23T16:14:55 EET" name="cleanupWeightData" finished-at="2026-11-23T16:15:06 EET" duration-ms="10698" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupWeightData -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.ProductWeightUiTest@7d8cf9ac]" started-at="2026-11-23T16:15:06 EET" name="uiTestTeardown" finished-at="2026-11-23T16:15:06 EET" duration-ms="9" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.ProductWeightUiTest@7d8cf9ac]" started-at="2026-11-23T16:15:06 EET" name="testTeardown" finished-at="2026-11-23T16:15:06 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.ProductWeightUiTest@7d8cf9ac]" started-at="2026-11-23T16:15:06 EET" name="testSetup" finished-at="2026-11-23T16:15:06 EET" duration-ms="203" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="propertyFallbackAndMissingWeightRenderCorrectly()[pri:0, instance:com.erp.tests.ui.ProductWeightUiTest@7d8cf9ac]" started-at="2026-11-23T16:15:06 EET" name="propertyFallbackAndMissingWeightRenderCorrectly" finished-at="2026-11-23T16:15:31 EET" duration-ms="25039" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- propertyFallbackAndMissingWeightRenderCorrectly -->
+        <test-method is-config="true" signature="cleanupWeightData()[pri:0, instance:com.erp.tests.ui.ProductWeightUiTest@7d8cf9ac]" started-at="2026-11-23T16:15:31 EET" name="cleanupWeightData" finished-at="2026-11-23T16:15:39 EET" duration-ms="8232" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupWeightData -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.ProductWeightUiTest@7d8cf9ac]" started-at="2026-11-23T16:15:39 EET" name="uiTestTeardown" finished-at="2026-11-23T16:15:39 EET" duration-ms="5" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.ProductWeightUiTest@7d8cf9ac]" started-at="2026-11-23T16:15:39 EET" name="testTeardown" finished-at="2026-11-23T16:15:39 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.ProductWeightUiTest@7d8cf9ac]" started-at="2026-11-23T16:15:39 EET" name="testSetup" finished-at="2026-11-23T16:15:40 EET" duration-ms="109" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="techMapWeightIsVisibleInResourcesAndInventory()[pri:0, instance:com.erp.tests.ui.ProductWeightUiTest@7d8cf9ac]" started-at="2026-11-23T16:15:40 EET" name="techMapWeightIsVisibleInResourcesAndInventory" finished-at="2026-11-23T16:16:03 EET" duration-ms="23001" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- techMapWeightIsVisibleInResourcesAndInventory -->
+        <test-method is-config="true" signature="cleanupWeightData()[pri:0, instance:com.erp.tests.ui.ProductWeightUiTest@7d8cf9ac]" started-at="2026-11-23T16:16:03 EET" name="cleanupWeightData" finished-at="2026-11-23T16:16:11 EET" duration-ms="8199" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupWeightData -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.ProductWeightUiTest@7d8cf9ac]" started-at="2026-11-23T16:16:11 EET" name="uiTestTeardown" finished-at="2026-11-23T16:16:11 EET" duration-ms="4" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.ProductWeightUiTest@7d8cf9ac]" started-at="2026-11-23T16:16:11 EET" name="testTeardown" finished-at="2026-11-23T16:16:11 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="classTeardown()[pri:0, instance:com.erp.tests.ui.ProductWeightUiTest@7d8cf9ac]" started-at="2026-11-23T16:16:11 EET" name="classTeardown" finished-at="2026-11-23T16:16:11 EET" duration-ms="7" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- classTeardown -->
+      </class> <!-- com.erp.tests.ui.ProductWeightUiTest -->
+      <class name="com.erp.tests.functional.resource.ProductWeightApiTest">
+        <test-method is-config="true" signature="globalSetup()[pri:0, instance:com.erp.tests.functional.resource.ProductWeightApiTest@740b6628]" started-at="2026-11-23T16:11:57 EET" name="globalSetup" finished-at="2026-11-23T16:12:06 EET" duration-ms="8473" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- globalSetup -->
+        <test-method is-config="true" signature="baseTestClassSetup()[pri:0, instance:com.erp.tests.functional.resource.ProductWeightApiTest@740b6628]" started-at="2026-11-23T16:12:06 EET" name="baseTestClassSetup" finished-at="2026-11-23T16:12:06 EET" duration-ms="5" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- baseTestClassSetup -->
+        <test-method is-config="true" signature="setupFunctionalContext()[pri:0, instance:com.erp.tests.functional.resource.ProductWeightApiTest@740b6628]" started-at="2026-11-23T16:12:06 EET" name="setupFunctionalContext" finished-at="2026-11-23T16:12:06 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- setupFunctionalContext -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.resource.ProductWeightApiTest@740b6628]" started-at="2026-11-23T16:12:06 EET" name="testSetup" finished-at="2026-11-23T16:12:06 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="averageAndPriorityAreConsistentAcrossCatalogAndInventory()[pri:0, instance:com.erp.tests.functional.resource.ProductWeightApiTest@740b6628]" started-at="2026-11-23T16:12:06 EET" name="averageAndPriorityAreConsistentAcrossCatalogAndInventory" finished-at="2026-11-23T16:12:39 EET" duration-ms="32395" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- averageAndPriorityAreConsistentAcrossCatalogAndInventory -->
+        <test-method is-config="true" signature="cleanupWeightData()[pri:0, instance:com.erp.tests.functional.resource.ProductWeightApiTest@740b6628]" started-at="2026-11-23T16:12:39 EET" name="cleanupWeightData" finished-at="2026-11-23T16:12:46 EET" duration-ms="7548" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupWeightData -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.resource.ProductWeightApiTest@740b6628]" started-at="2026-11-23T16:12:46 EET" name="testTeardown" finished-at="2026-11-23T16:12:46 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.resource.ProductWeightApiTest@740b6628]" started-at="2026-11-23T16:12:46 EET" name="testSetup" finished-at="2026-11-23T16:12:46 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="latestWeightedProductionMapWins()[pri:0, instance:com.erp.tests.functional.resource.ProductWeightApiTest@740b6628]" started-at="2026-11-23T16:12:46 EET" name="latestWeightedProductionMapWins" finished-at="2026-11-23T16:12:56 EET" duration-ms="9305" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- latestWeightedProductionMapWins -->
+        <test-method is-config="true" signature="cleanupWeightData()[pri:0, instance:com.erp.tests.functional.resource.ProductWeightApiTest@740b6628]" started-at="2026-11-23T16:12:56 EET" name="cleanupWeightData" finished-at="2026-11-23T16:13:03 EET" duration-ms="7728" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupWeightData -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.resource.ProductWeightApiTest@740b6628]" started-at="2026-11-23T16:13:03 EET" name="testTeardown" finished-at="2026-11-23T16:13:03 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method signature="missingWeightStaysAbsent()[pri:0, instance:com.erp.tests.functional.resource.ProductWeightApiTest@740b6628]" started-at="2026-11-23T16:13:03 EET" name="missingWeightStaysAbsent" finished-at="2026-11-23T16:13:26 EET" duration-ms="22656" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- missingWeightStaysAbsent -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.resource.ProductWeightApiTest@740b6628]" started-at="2026-11-23T16:13:03 EET" name="testSetup" finished-at="2026-11-23T16:13:03 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method is-config="true" signature="cleanupWeightData()[pri:0, instance:com.erp.tests.functional.resource.ProductWeightApiTest@740b6628]" started-at="2026-11-23T16:13:26 EET" name="cleanupWeightData" finished-at="2026-11-23T16:13:37 EET" duration-ms="10426" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupWeightData -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.resource.ProductWeightApiTest@740b6628]" started-at="2026-11-23T16:13:37 EET" name="testTeardown" finished-at="2026-11-23T16:13:37 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.resource.ProductWeightApiTest@740b6628]" started-at="2026-11-23T16:13:37 EET" name="testSetup" finished-at="2026-11-23T16:13:37 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="newerMapWithoutWeightDoesNotHideEarlierWeightedMap()[pri:0, instance:com.erp.tests.functional.resource.ProductWeightApiTest@740b6628]" started-at="2026-11-23T16:13:37 EET" name="newerMapWithoutWeightDoesNotHideEarlierWeightedMap" finished-at="2026-11-23T16:13:59 EET" duration-ms="22487" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- newerMapWithoutWeightDoesNotHideEarlierWeightedMap -->
+        <test-method is-config="true" signature="cleanupWeightData()[pri:0, instance:com.erp.tests.functional.resource.ProductWeightApiTest@740b6628]" started-at="2026-11-23T16:13:59 EET" name="cleanupWeightData" finished-at="2026-11-23T16:14:06 EET" duration-ms="7295" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupWeightData -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.resource.ProductWeightApiTest@740b6628]" started-at="2026-11-23T16:14:06 EET" name="testTeardown" finished-at="2026-11-23T16:14:06 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.resource.ProductWeightApiTest@740b6628]" started-at="2026-11-23T16:14:06 EET" name="testSetup" finished-at="2026-11-23T16:14:06 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="propertyFallbackWorksWithoutMapAndWithWeightlessMap()[pri:0, instance:com.erp.tests.functional.resource.ProductWeightApiTest@740b6628]" started-at="2026-11-23T16:14:06 EET" name="propertyFallbackWorksWithoutMapAndWithWeightlessMap" finished-at="2026-11-23T16:14:23 EET" duration-ms="17016" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- propertyFallbackWorksWithoutMapAndWithWeightlessMap -->
+        <test-method is-config="true" signature="cleanupWeightData()[pri:0, instance:com.erp.tests.functional.resource.ProductWeightApiTest@740b6628]" started-at="2026-11-23T16:14:23 EET" name="cleanupWeightData" finished-at="2026-11-23T16:14:30 EET" duration-ms="7040" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupWeightData -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.resource.ProductWeightApiTest@740b6628]" started-at="2026-11-23T16:14:30 EET" name="testTeardown" finished-at="2026-11-23T16:14:30 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="classTeardown()[pri:0, instance:com.erp.tests.functional.resource.ProductWeightApiTest@740b6628]" started-at="2026-11-23T16:14:30 EET" name="classTeardown" finished-at="2026-11-23T16:14:30 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- classTeardown -->
+        <test-method is-config="true" signature="globalTeardown()[pri:0, instance:com.erp.tests.functional.resource.ProductWeightApiTest@740b6628]" started-at="2026-11-23T16:16:11 EET" name="globalTeardown" finished-at="2026-11-23T16:16:11 EET" duration-ms="137" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- globalTeardown -->
+      </class> <!-- com.erp.tests.functional.resource.ProductWeightApiTest -->
+    </test> <!-- Product weight API and UI -->
+  </suite> <!-- Product weight -->
+</testng-results>

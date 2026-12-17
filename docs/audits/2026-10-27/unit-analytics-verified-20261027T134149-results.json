@@ -1,0 +1,388 @@
+{
+  "prefix": "unit-analytics-verified-20261027T134149",
+  "environment": "dev",
+  "endpoint": "https://dev.cukerochka.sbs/server",
+  "totals": {
+    "ignored": "0",
+    "total": "6",
+    "passed": "3",
+    "failed": "0",
+    "skipped": "3"
+  },
+  "invocations": [
+    {
+      "name": "periodHeadingExplainsCukrarniaSource",
+      "status": "PASS",
+      "durationMs": 30156,
+      "executedAt": "2026-10-27T13:45:01 EET",
+      "errorMessage": "",
+      "parameters": [],
+      "testCaseId": "TC-UI-UA-005"
+    },
+    {
+      "name": "periodBattalionsSortNumerically",
+      "status": "PASS",
+      "durationMs": 33131,
+      "executedAt": "2026-10-27T13:45:32 EET",
+      "errorMessage": "",
+      "parameters": [],
+      "testCaseId": "TC-UI-UA-006"
+    },
+    {
+      "name": "stockBattalionsSortNumerically",
+      "status": "PASS",
+      "durationMs": 13364,
+      "executedAt": "2026-10-27T13:46:06 EET",
+      "errorMessage": "",
+      "parameters": [],
+      "testCaseId": "TC-UI-UA-007"
+    },
+    {
+      "name": "receivedAmountsExcludeForeignSenders",
+      "status": "SKIP",
+      "durationMs": 0,
+      "executedAt": "2026-10-27T13:44:59 EET",
+      "errorMessage": "Error {\n  message='Timeout 60000ms exceeded.\n  name='TimeoutError\n  stack='TimeoutError: Timeout 60000ms exceeded.\n    at ProgressController.run (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-7685638727450124163\\package\\lib\\server\\progress.js:75:26)\n    at Frame.waitForSelector (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-7685638727450124163\\package\\lib\\server\\frames.js:628:23)\n    at FrameDispatcher.waitForSelector (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-7685638727450124163\\package\\lib\\server\\dispatchers\\frameDispatcher.js:107:103)\n    at FrameDispatcher._handleCommand (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-7685638727450124163\\package\\lib\\server\\dispatchers\\dispatcher.js:94:40)\n    at DispatcherConnection.dispatch (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-7685638727450124163\\package\\lib\\server\\dispatchers\\dispatcher.js:361:39)\n}\nCall log:\n-   - waiting for locator(\"#username\") to be visible",
+      "parameters": [
+        "\n                GET /api/v1/unit-analytics [default] → void\n              "
+      ],
+      "testCaseId": "TC-UA-API-001"
+    },
+    {
+      "name": "receivedAmountsExcludeForeignSenders",
+      "status": "SKIP",
+      "durationMs": 0,
+      "executedAt": "2026-10-27T13:45:00 EET",
+      "errorMessage": "Error {\n  message='Timeout 60000ms exceeded.\n  name='TimeoutError\n  stack='TimeoutError: Timeout 60000ms exceeded.\n    at ProgressController.run (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-7685638727450124163\\package\\lib\\server\\progress.js:75:26)\n    at Frame.waitForSelector (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-7685638727450124163\\package\\lib\\server\\frames.js:628:23)\n    at FrameDispatcher.waitForSelector (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-7685638727450124163\\package\\lib\\server\\dispatchers\\frameDispatcher.js:107:103)\n    at FrameDispatcher._handleCommand (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-7685638727450124163\\package\\lib\\server\\dispatchers\\dispatcher.js:94:40)\n    at DispatcherConnection.dispatch (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-7685638727450124163\\package\\lib\\server\\dispatchers\\dispatcher.js:361:39)\n}\nCall log:\n-   - waiting for locator(\"#username\") to be visible",
+      "parameters": [
+        "\n                GET /api/v1/unit-analytics/by-month [default] → void\n              "
+      ],
+      "testCaseId": "TC-UA-API-001"
+    },
+    {
+      "name": "receivedAmountsExcludeForeignSenders",
+      "status": "SKIP",
+      "durationMs": 0,
+      "executedAt": "2026-10-27T13:45:00 EET",
+      "errorMessage": "Error {\n  message='Timeout 60000ms exceeded.\n  name='TimeoutError\n  stack='TimeoutError: Timeout 60000ms exceeded.\n    at ProgressController.run (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-7685638727450124163\\package\\lib\\server\\progress.js:75:26)\n    at Frame.waitForSelector (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-7685638727450124163\\package\\lib\\server\\frames.js:628:23)\n    at FrameDispatcher.waitForSelector (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-7685638727450124163\\package\\lib\\server\\dispatchers\\frameDispatcher.js:107:103)\n    at FrameDispatcher._handleCommand (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-7685638727450124163\\package\\lib\\server\\dispatchers\\dispatcher.js:94:40)\n    at DispatcherConnection.dispatch (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-7685638727450124163\\package\\lib\\server\\dispatchers\\dispatcher.js:361:39)\n}\nCall log:\n-   - waiting for locator(\"#username\") to be visible",
+      "parameters": [
+        "\n                GET /api/v1/unit-analytics/by-resource [default] → void\n              "
+      ],
+      "testCaseId": "TC-UA-API-001"
+    }
+  ],
+  "configurationFailures": [
+    {
+      "name": "prepareOwnMovements",
+      "status": "FAIL",
+      "durationMs": 188585,
+      "executedAt": "2026-10-27T13:41:49 EET",
+      "errorMessage": "Error {\n  message='Timeout 60000ms exceeded.\n  name='TimeoutError\n  stack='TimeoutError: Timeout 60000ms exceeded.\n    at ProgressController.run (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-7685638727450124163\\package\\lib\\server\\progress.js:75:26)\n    at Frame.waitForSelector (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-7685638727450124163\\package\\lib\\server\\frames.js:628:23)\n    at FrameDispatcher.waitForSelector (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-7685638727450124163\\package\\lib\\server\\dispatchers\\frameDispatcher.js:107:103)\n    at FrameDispatcher._handleCommand (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-7685638727450124163\\package\\lib\\server\\dispatchers\\dispatcher.js:94:40)\n    at DispatcherConnection.dispatch (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-7685638727450124163\\package\\lib\\server\\dispatchers\\dispatcher.js:361:39)\n}\nCall log:\n-   - waiting for locator(\"#username\") to be visible",
+      "parameters": []
+    }
+  ],
+  "invocationCounts": {
+    "PASS": 3,
+    "SKIP": 3
+  },
+  "tcmCaseCount": 4,
+  "evidence": [
+    {
+      "name": "TC-UI-UA-006 — own battalions in rendered order",
+      "path": "docs/audits/2026-10-27/unit-analytics-verified-20261027T134149-evidence/f3497376-c191-4717-87ce-e89e89f41ff4-attachment.png"
+    },
+    {
+      "name": "Expected/actual battalion order",
+      "path": "docs/audits/2026-10-27/unit-analytics-verified-20261027T134149-evidence/a567406e-b45b-4a35-a8bd-7923fd66526c-attachment.txt"
+    },
+    {
+      "name": "TC-UI-UA-006 - final state",
+      "path": "docs/audits/2026-10-27/unit-analytics-verified-20261027T134149-evidence/a51d35d0-7588-4048-b670-a2f32f0447ca-attachment.png"
+    },
+    {
+      "name": "Own battalions",
+      "path": "docs/audits/2026-10-27/unit-analytics-verified-20261027T134149-evidence/9d697f5b-3291-4311-b768-cc29e3c8a535-attachment.txt"
+    },
+    {
+      "name": "HTTP Request",
+      "path": "docs/audits/2026-10-27/unit-analytics-verified-20261027T134149-evidence/275ec494-8c15-48e7-a239-30b75241eeb4-attachment.txt"
+    },
+    {
+      "name": "HTTP Response",
+      "path": "docs/audits/2026-10-27/unit-analytics-verified-20261027T134149-evidence/2f5af52f-e2a9-4129-ae77-27cc1824ee8a-attachment.txt"
+    },
+    {
+      "name": "HTTP Request",
+      "path": "docs/audits/2026-10-27/unit-analytics-verified-20261027T134149-evidence/a52dfc96-7e7c-4002-b8af-97a59feaeb98-attachment.txt"
+    },
+    {
+      "name": "HTTP Response",
+      "path": "docs/audits/2026-10-27/unit-analytics-verified-20261027T134149-evidence/8649023e-86e8-41d9-82fd-00097350277b-attachment.txt"
+    },
+    {
+      "name": "HTTP Request",
+      "path": "docs/audits/2026-10-27/unit-analytics-verified-20261027T134149-evidence/157c8f7b-d2c3-41fd-8c3c-250fcfe9ad64-attachment.txt"
+    },
+    {
+      "name": "HTTP Response",
+      "path": "docs/audits/2026-10-27/unit-analytics-verified-20261027T134149-evidence/02ff99e5-06e8-431c-83ad-0405dff93346-attachment.txt"
+    },
+    {
+      "name": "Cleanup result",
+      "path": "docs/audits/2026-10-27/unit-analytics-verified-20261027T134149-evidence/f1219f9d-30c7-421e-b83f-38804bd356a7-attachment.txt"
+    },
+    {
+      "name": "HTTP Request",
+      "path": "docs/audits/2026-10-27/unit-analytics-verified-20261027T134149-evidence/e8358ff3-c41d-40dc-851a-325446776459-attachment.txt"
+    },
+    {
+      "name": "HTTP Response",
+      "path": "docs/audits/2026-10-27/unit-analytics-verified-20261027T134149-evidence/b262a6f3-dcc7-4a0f-92e1-6882da79e2d5-attachment.txt"
+    },
+    {
+      "name": "HTTP Request",
+      "path": "docs/audits/2026-10-27/unit-analytics-verified-20261027T134149-evidence/04b52b8f-e989-4433-af27-d44d8e3b82f0-attachment.txt"
+    },
+    {
+      "name": "HTTP Response",
+      "path": "docs/audits/2026-10-27/unit-analytics-verified-20261027T134149-evidence/0ff46365-1395-43e3-96c6-ad7713abfa3e-attachment.txt"
+    },
+    {
+      "name": "HTTP Request",
+      "path": "docs/audits/2026-10-27/unit-analytics-verified-20261027T134149-evidence/9149de3d-67ce-4b11-aee9-22bd79aeb197-attachment.txt"
+    },
+    {
+      "name": "HTTP Response",
+      "path": "docs/audits/2026-10-27/unit-analytics-verified-20261027T134149-evidence/a9d3acec-9ed4-4c95-ba4b-0b55e568a81d-attachment.txt"
+    },
+    {
+      "name": "HTTP Request",
+      "path": "docs/audits/2026-10-27/unit-analytics-verified-20261027T134149-evidence/c41c82e1-3364-4434-afd2-d459f583873c-attachment.txt"
+    },
+    {
+      "name": "HTTP Response",
+      "path": "docs/audits/2026-10-27/unit-analytics-verified-20261027T134149-evidence/49093a74-1587-4a13-b9a0-a0fdac6cbf28-attachment.txt"
+    },
+    {
+      "name": "HTTP Request",
+      "path": "docs/audits/2026-10-27/unit-analytics-verified-20261027T134149-evidence/20b7ed02-1c2e-4e76-a3cc-fc36f4ae7e3d-attachment.txt"
+    },
+    {
+      "name": "HTTP Response",
+      "path": "docs/audits/2026-10-27/unit-analytics-verified-20261027T134149-evidence/413cc840-6aca-40b4-83e9-52712383220a-attachment.txt"
+    },
+    {
+      "name": "HTTP Request",
+      "path": "docs/audits/2026-10-27/unit-analytics-verified-20261027T134149-evidence/dd2e1da2-6bc8-4d3e-8246-cafbf2788085-attachment.txt"
+    },
+    {
+      "name": "HTTP Response",
+      "path": "docs/audits/2026-10-27/unit-analytics-verified-20261027T134149-evidence/ae6f3fa1-cc3a-4efb-af4d-bcdd4fcda369-attachment.txt"
+    },
+    {
+      "name": "HTTP Request",
+      "path": "docs/audits/2026-10-27/unit-analytics-verified-20261027T134149-evidence/4eaa8435-75d3-49bb-8d94-a48e1d164e68-attachment.txt"
+    },
+    {
+      "name": "HTTP Response",
+      "path": "docs/audits/2026-10-27/unit-analytics-verified-20261027T134149-evidence/94f81b2a-d00f-4bc1-b2ef-5984334bbed5-attachment.txt"
+    },
+    {
+      "name": "HTTP Request",
+      "path": "docs/audits/2026-10-27/unit-analytics-verified-20261027T134149-evidence/e38b9568-4e72-40ea-a237-52d6d109bf0a-attachment.txt"
+    },
+    {
+      "name": "HTTP Response",
+      "path": "docs/audits/2026-10-27/unit-analytics-verified-20261027T134149-evidence/558bb413-6ce9-492e-a005-861be6c696be-attachment.txt"
+    },
+    {
+      "name": "HTTP Request",
+      "path": "docs/audits/2026-10-27/unit-analytics-verified-20261027T134149-evidence/816b7edf-8097-460e-8253-244acedea9a9-attachment.txt"
+    },
+    {
+      "name": "HTTP Response",
+      "path": "docs/audits/2026-10-27/unit-analytics-verified-20261027T134149-evidence/7e3137ef-abc6-49fb-959d-f87f197b25cd-attachment.txt"
+    },
+    {
+      "name": "HTTP Request",
+      "path": "docs/audits/2026-10-27/unit-analytics-verified-20261027T134149-evidence/9ce71ee6-4b8b-4b55-95d9-cefc9dfa0a3b-attachment.txt"
+    },
+    {
+      "name": "HTTP Response",
+      "path": "docs/audits/2026-10-27/unit-analytics-verified-20261027T134149-evidence/f2059c49-f02f-4d29-9bf4-60647cfd22ac-attachment.txt"
+    },
+    {
+      "name": "HTTP Request",
+      "path": "docs/audits/2026-10-27/unit-analytics-verified-20261027T134149-evidence/19e1f6f0-2ee8-4c81-be68-9d8d45e04acf-attachment.txt"
+    },
+    {
+      "name": "HTTP Response",
+      "path": "docs/audits/2026-10-27/unit-analytics-verified-20261027T134149-evidence/c71ce785-d674-425e-aba1-54f6f2babbcd-attachment.txt"
+    },
+    {
+      "name": "HTTP Request",
+      "path": "docs/audits/2026-10-27/unit-analytics-verified-20261027T134149-evidence/39498b06-9904-4a7d-b5cd-f875fdd6abc2-attachment.txt"
+    },
+    {
+      "name": "HTTP Response",
+      "path": "docs/audits/2026-10-27/unit-analytics-verified-20261027T134149-evidence/801a6cb4-90c5-434e-bd63-758a7fe59112-attachment.txt"
+    },
+    {
+      "name": "Cleanup result",
+      "path": "docs/audits/2026-10-27/unit-analytics-verified-20261027T134149-evidence/e9bad5c9-d8f3-4b87-82f1-d73becc3fd67-attachment.txt"
+    },
+    {
+      "name": "TC-UI-UA-007 — own battalions in rendered order",
+      "path": "docs/audits/2026-10-27/unit-analytics-verified-20261027T134149-evidence/bd366da6-a125-47a6-a153-0c33a84f5d87-attachment.png"
+    },
+    {
+      "name": "Expected/actual battalion order",
+      "path": "docs/audits/2026-10-27/unit-analytics-verified-20261027T134149-evidence/76ffc76a-c9c8-4c31-af9f-b8c85ffababc-attachment.txt"
+    },
+    {
+      "name": "TC-UI-UA-007 - final state",
+      "path": "docs/audits/2026-10-27/unit-analytics-verified-20261027T134149-evidence/73f0be54-3629-47bc-9dd3-9808656c2027-attachment.png"
+    },
+    {
+      "name": "Own battalions",
+      "path": "docs/audits/2026-10-27/unit-analytics-verified-20261027T134149-evidence/c79077ab-d0e2-44d9-b57e-43ca62f208c9-attachment.txt"
+    },
+    {
+      "name": "HTTP Request",
+      "path": "docs/audits/2026-10-27/unit-analytics-verified-20261027T134149-evidence/1669f9ba-f371-4fed-9fcd-6b2dd643b934-attachment.txt"
+    },
+    {
+      "name": "HTTP Response",
+      "path": "docs/audits/2026-10-27/unit-analytics-verified-20261027T134149-evidence/1684f2c5-6934-4612-ac05-c39a8e7822d7-attachment.txt"
+    },
+    {
+      "name": "HTTP Request",
+      "path": "docs/audits/2026-10-27/unit-analytics-verified-20261027T134149-evidence/49344718-d308-40eb-86c8-e85a3b585c42-attachment.txt"
+    },
+    {
+      "name": "HTTP Response",
+      "path": "docs/audits/2026-10-27/unit-analytics-verified-20261027T134149-evidence/9d64358b-987f-4bfb-91d5-525db8e79bce-attachment.txt"
+    },
+    {
+      "name": "HTTP Request",
+      "path": "docs/audits/2026-10-27/unit-analytics-verified-20261027T134149-evidence/301e2bff-744a-4ce5-ba50-ce866357acc0-attachment.txt"
+    },
+    {
+      "name": "HTTP Response",
+      "path": "docs/audits/2026-10-27/unit-analytics-verified-20261027T134149-evidence/a334040c-7670-4a45-8642-3a3138bbe49f-attachment.txt"
+    },
+    {
+      "name": "Cleanup result",
+      "path": "docs/audits/2026-10-27/unit-analytics-verified-20261027T134149-evidence/658e95e5-fb2f-439a-8372-ee23c93486b5-attachment.txt"
+    },
+    {
+      "name": "HTTP Request",
+      "path": "docs/audits/2026-10-27/unit-analytics-verified-20261027T134149-evidence/483fd596-eaeb-4e5a-86b8-77d3f87b7c9a-attachment.txt"
+    },
+    {
+      "name": "HTTP Response",
+      "path": "docs/audits/2026-10-27/unit-analytics-verified-20261027T134149-evidence/0ca10df0-8993-4d56-a67d-7e44cba91450-attachment.txt"
+    },
+    {
+      "name": "HTTP Request",
+      "path": "docs/audits/2026-10-27/unit-analytics-verified-20261027T134149-evidence/ad1d3012-5e49-4482-9fa1-33e49da80a19-attachment.txt"
+    },
+    {
+      "name": "HTTP Response",
+      "path": "docs/audits/2026-10-27/unit-analytics-verified-20261027T134149-evidence/ec575288-12d6-4df7-866b-4a45813ab9f7-attachment.txt"
+    },
+    {
+      "name": "HTTP Request",
+      "path": "docs/audits/2026-10-27/unit-analytics-verified-20261027T134149-evidence/6043a1b4-6923-4b8f-be60-609826adb982-attachment.txt"
+    },
+    {
+      "name": "HTTP Response",
+      "path": "docs/audits/2026-10-27/unit-analytics-verified-20261027T134149-evidence/354d46d2-46b9-4714-a78f-cd4c18f05d4d-attachment.txt"
+    },
+    {
+      "name": "HTTP Request",
+      "path": "docs/audits/2026-10-27/unit-analytics-verified-20261027T134149-evidence/3987b844-d78f-4200-8584-3da26aeba0e7-attachment.txt"
+    },
+    {
+      "name": "HTTP Response",
+      "path": "docs/audits/2026-10-27/unit-analytics-verified-20261027T134149-evidence/fefcda41-2f98-45e0-99b6-316432b29dea-attachment.txt"
+    },
+    {
+      "name": "HTTP Request",
+      "path": "docs/audits/2026-10-27/unit-analytics-verified-20261027T134149-evidence/7f99ab98-484c-4bcd-990c-be26a02e1302-attachment.txt"
+    },
+    {
+      "name": "HTTP Response",
+      "path": "docs/audits/2026-10-27/unit-analytics-verified-20261027T134149-evidence/0e72eaa8-5bd5-4746-8125-af778bb0a313-attachment.txt"
+    },
+    {
+      "name": "HTTP Request",
+      "path": "docs/audits/2026-10-27/unit-analytics-verified-20261027T134149-evidence/b87c3cc1-4ec2-4562-8969-72e2819b3f2d-attachment.txt"
+    },
+    {
+      "name": "HTTP Response",
+      "path": "docs/audits/2026-10-27/unit-analytics-verified-20261027T134149-evidence/d06bbeb3-f929-4ea2-bf63-ec6ac6fd629c-attachment.txt"
+    },
+    {
+      "name": "HTTP Request",
+      "path": "docs/audits/2026-10-27/unit-analytics-verified-20261027T134149-evidence/c89497f2-edf1-4422-a1e0-6c0beee6a8dc-attachment.txt"
+    },
+    {
+      "name": "HTTP Response",
+      "path": "docs/audits/2026-10-27/unit-analytics-verified-20261027T134149-evidence/1c651055-b781-4ea1-9b33-7753bf8276a0-attachment.txt"
+    },
+    {
+      "name": "HTTP Request",
+      "path": "docs/audits/2026-10-27/unit-analytics-verified-20261027T134149-evidence/7bf3ab6c-1b75-48cc-9a5d-36a9aba6948c-attachment.txt"
+    },
+    {
+      "name": "HTTP Response",
+      "path": "docs/audits/2026-10-27/unit-analytics-verified-20261027T134149-evidence/7a0878c8-7898-458c-8a41-c35cd3ecaca8-attachment.txt"
+    },
+    {
+      "name": "HTTP Request",
+      "path": "docs/audits/2026-10-27/unit-analytics-verified-20261027T134149-evidence/e17052e1-9903-40c8-9956-0b3d16f15090-attachment.txt"
+    },
+    {
+      "name": "HTTP Response",
+      "path": "docs/audits/2026-10-27/unit-analytics-verified-20261027T134149-evidence/79c150b6-8490-48e9-be9a-71788d734adb-attachment.txt"
+    },
+    {
+      "name": "HTTP Request",
+      "path": "docs/audits/2026-10-27/unit-analytics-verified-20261027T134149-evidence/9f9f6bc3-4aff-4dbc-81ed-a336fa78c04d-attachment.txt"
+    },
+    {
+      "name": "HTTP Response",
+      "path": "docs/audits/2026-10-27/unit-analytics-verified-20261027T134149-evidence/5acded1f-b6bc-40ef-b11b-a9cb616c13db-attachment.txt"
+    },
+    {
+      "name": "HTTP Request",
+      "path": "docs/audits/2026-10-27/unit-analytics-verified-20261027T134149-evidence/e5c34209-dd96-4fa2-94a5-606a72c5bd4c-attachment.txt"
+    },
+    {
+      "name": "HTTP Response",
+      "path": "docs/audits/2026-10-27/unit-analytics-verified-20261027T134149-evidence/6e348609-e347-4cb2-9785-672d612f80c7-attachment.txt"
+    },
+    {
+      "name": "HTTP Request",
+      "path": "docs/audits/2026-10-27/unit-analytics-verified-20261027T134149-evidence/c57214bd-5b48-4282-ae6b-d61c06388fd7-attachment.txt"
+    },
+    {
+      "name": "HTTP Response",
+      "path": "docs/audits/2026-10-27/unit-analytics-verified-20261027T134149-evidence/8c65552f-7f1d-420c-ac00-932d539120e8-attachment.txt"
+    },
+    {
+      "name": "TC-UI-UA-005 — heading with categories",
+      "path": "docs/audits/2026-10-27/unit-analytics-verified-20261027T134149-evidence/a9ab5164-4bc7-48e9-9296-d6819ad84077-attachment.png"
+    },
+    {
+      "name": "TC-UI-UA-005 — heading without categories",
+      "path": "docs/audits/2026-10-27/unit-analytics-verified-20261027T134149-evidence/c071cc29-7e41-42ef-84a9-28f452e816a3-attachment.png"
+    },
+    {
+      "name": "TC-UI-UA-005 - final state",
+      "path": "docs/audits/2026-10-27/unit-analytics-verified-20261027T134149-evidence/fde2ce1f-92dc-4404-bcfc-645b59d778c3-attachment.png"
+    }
+  ],
+  "tcmPayload": "unit-analytics-verified-20261027T134149-tcm-import.json"
+}

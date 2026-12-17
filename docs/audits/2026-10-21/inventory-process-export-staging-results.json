@@ -1,0 +1,80 @@
+{
+  "environment": "staging",
+  "baseUrl": "https://stage.cukerochka.sbs",
+  "timezone": "Europe/Kyiv",
+  "utcOffset": "+03:00",
+  "testng": "target\\inventory-process-export-staging-verified-20261021\\surefire-reports\\testng-results.xml",
+  "configurationFailures": [],
+  "counts": {
+    "FAIL": 7
+  },
+  "evidence": [
+    {
+      "file": "docs\\audits\\2026-10-21\\inventory-process-export-staging-evidence\\9d698b8a-0e58-4e73-8885-37dc6f5a3abf-attachment.png",
+      "sha256": "ca145cc83b01fb0db1eabe1032c402e676d2baf163becac22d1025d047b4ea81"
+    },
+    {
+      "file": "docs\\audits\\2026-10-21\\inventory-process-export-staging-evidence\\e4b44264-6539-42ec-b56c-05989cbeb738-attachment.png",
+      "sha256": "ca145cc83b01fb0db1eabe1032c402e676d2baf163becac22d1025d047b4ea81"
+    }
+  ],
+  "tcmImport": {
+    "projectId": 1,
+    "featureId": 172,
+    "remoteRunId": "inventory-process-export-staging-20261021-verified",
+    "environment": "staging",
+    "suite": "inventory-process-export",
+    "runName": "Інвентаризація — експорт в Excel / staging",
+    "results": [
+      {
+        "testCaseId": "TC-INV-EXPORT-API-001",
+        "status": "FAIL",
+        "durationMs": 412,
+        "executedAt": "2026-10-21T10:16:56",
+        "errorMessage": "expected: 200\n but was: 404"
+      },
+      {
+        "testCaseId": "TC-INV-EXPORT-API-002",
+        "status": "FAIL",
+        "durationMs": 630,
+        "executedAt": "2026-10-21T10:16:54",
+        "errorMessage": "expected: 200\n but was: 404"
+      },
+      {
+        "testCaseId": "TC-INV-EXPORT-API-003",
+        "status": "FAIL",
+        "durationMs": 458,
+        "executedAt": "2026-10-21T10:16:57",
+        "errorMessage": "expected: 200\n but was: 404"
+      },
+      {
+        "testCaseId": "TC-INV-EXPORT-API-004",
+        "status": "FAIL",
+        "durationMs": 1008,
+        "executedAt": "2026-10-21T10:17:00",
+        "errorMessage": "expected: 200\n but was: 404"
+      },
+      {
+        "testCaseId": "TC-INV-EXPORT-API-005",
+        "status": "FAIL",
+        "durationMs": 418,
+        "executedAt": "2026-10-21T10:16:59",
+        "errorMessage": "expected: 200\n but was: 404"
+      },
+      {
+        "testCaseId": "TC-INV-EXPORT-UI-001",
+        "status": "FAIL",
+        "durationMs": 33347,
+        "executedAt": "2026-10-21T10:17:35",
+        "errorMessage": "Error {\n  message='Timeout 30000ms exceeded.\n  name='TimeoutError\n  stack='TimeoutError: Timeout 30000ms exceeded.\n    at ProgressController.run (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-7545269377524045770\\package\\lib\\server\\progress.js:75:26)\n    at Frame.click (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-7545269377524045770\\package\\lib\\server\\frames.js:1021:23)\n    at FrameDispatcher.click (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-7545269377524045770\\package\\lib\\server\\dispatchers\\frameDispatcher.js:159:30)\n    at FrameDispatcher._handleCommand (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-7545269377524045770\\package\\lib\\server\\dispatchers\\dispatcher.js:94:40)\n    at DispatcherConnection.dispatch (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-7545269377524045770\\package\\lib\\server\\dispatchers\\dispatcher.js:361:39)\n}\nCall log:\n-   - waiting for locator(\"internal:attr=[data-testid=\\\"inventory-processes-export\\\"]\")"
+      },
+      {
+        "testCaseId": "TC-INV-EXPORT-UI-002",
+        "status": "FAIL",
+        "durationMs": 32199,
+        "executedAt": "2026-10-21T10:18:10",
+        "errorMessage": "Error {\n  message='Timeout 30000ms exceeded.\n  name='TimeoutError\n  stack='TimeoutError: Timeout 30000ms exceeded.\n    at ProgressController.run (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-7545269377524045770\\package\\lib\\server\\progress.js:75:26)\n    at Frame.fill (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-7545269377524045770\\package\\lib\\server\\frames.js:1071:23)\n    at FrameDispatcher.fill (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-7545269377524045770\\package\\lib\\server\\dispatchers\\frameDispatcher.js:171:30)\n    at FrameDispatcher._handleCommand (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-7545269377524045770\\package\\lib\\server\\dispatchers\\dispatcher.js:94:40)\n    at DispatcherConnection.dispatch (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-7545269377524045770\\package\\lib\\server\\dispatchers\\dispatcher.js:361:39)\n}\nCall log:\n-   - waiting for locator(\"internal:attr=[data-testid=\\\"inventory-processes-filter-resource-name\\\"]\")"
+      }
+    ]
+  }
+}

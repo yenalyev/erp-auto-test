@@ -1,0 +1,5 @@
+# EQUIPMENT_KIT_UNGROUP
+
+```
+{"category":null,"complete":false,"currentAssignee":null,"debts":[],"description":"","id":3779,"imagePath":null,"inventoryNumber":"KIT-2026-0028","items":[{"name":"Антена","itemType":"EQUIPMENT","consumable":false,"required":1,"present":0,"missing":1,"equipment":[],"resources":[]},{"name":"Кабель","itemType":"EQUIPMENT","consumable":false,"required":2,"present":0,"missing":2,"equipment":[],"resources":[]}],"kind":"KIT","kit":null,"kitId":null,"kitItemName":null,"lastRejection":null,"modelId":1946,"modelName":"IPe16ac8658045 template","name":"IPe16ac8658045 template","nonSeries":false,"outOfSpecificationEquipment":[],"outOfSpecificationResources":[],"parameters":{},"pendingParts":[],"provider":"VOLUNTEER","responsiblePerson":null,"route":null,"serialNumber":null,"service":null,"serviceCategory":null,"serviceRequest":null,"specification":{"id":21,"version":1,"latestVersion":1,"name":"IPe16ac8658045 template","status":"ACTIVE","equipmentModelId":1946,"equipmentModelName":"IPe16ac8658045 template"},"state":"RETIRED","status":"RETIRED","storage":{"id":16864,"name":"invoice-import-recipient-loc_1797345632258_T1"}}
+```

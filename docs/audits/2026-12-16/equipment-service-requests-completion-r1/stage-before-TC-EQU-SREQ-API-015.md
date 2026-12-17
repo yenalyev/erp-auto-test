@@ -1,0 +1,50 @@
+# TCM evidence
+
+```json
+{
+  "id": 1862,
+  "testId": "TC-EQU-SREQ-API-015",
+  "title": "Створення й скасування сповіщають усіх користувачів адресованої служби",
+  "description": "src/test/java/com/erp/tests/functional/equipment/EquipmentServiceRequestApiTest.java#cancellationNotifiesAllServiceUsersAndExcludesInitiatorAndOtherService",
+  "priority": "HIGH",
+  "severity": "MAJOR",
+  "status": "ACTIVE",
+  "testType": "FUNCTIONAL",
+  "preconditions": "ERP dev; ADMIN створює власні parent/target/control, дві служби та майно; scoped актори на власних локаціях. Cleanup з повторними GET.",
+  "testData": null,
+  "expectedResult": "New і cancelled доставляються обом користувачам A; creator та ізольований B не отримують. Request=CANCELLED, майно без позначки й без зміни бізнес-полів.",
+  "tags": "equipment,service-request,automated",
+  "author": "ai-mcp",
+  "jiraIssueKey": null,
+  "dependencies": null,
+  "automation": true,
+  "apiAutomationIds": [
+    "TC-EQU-SREQ-API-015"
+  ],
+  "uiAutomationIds": [],
+  "parameterized": false,
+  "executionStatus": "NOT_RUN",
+  "executionStatusSource": "AUTO",
+  "executionStatusAt": null,
+  "executionStatusComment": null,
+  "acceptanceCriterionId": 801,
+  "acId": "AC-12",
+  "featureDbId": 160,
+  "featureId": "REQ-EQU-SREQ",
+  "featureTitle": "Запит до служби на закріплення майна",
+  "steps": [
+    {
+      "stepOrder": 1,
+      "actionText": "Новий запит і скасування: creator target, два користувачі A та ізольований B. Обидві події реально створюються незалежно від наявності попереднього сповіщення. Destructive browser pulls накопичуються 15 с; позитив обом A, відсутність ініціатору/B; GET CANCELLED та незмінність майна.",
+      "expectedText": "New і cancelled доставляються обом користувачам A; creator та ізольований B не отримують. Request=CANCELLED, майно без позначки й без зміни бізнес-полів."
+    },
+    {
+      "stepOrder": 2,
+      "actionText": "Повторно прочитати змінені й контрольні сутності; перевірити cleanup.",
+      "expectedText": "Лише очікувані зміни; власні артефакти прибрано; чужі дані незмінні."
+    }
+  ],
+  "createdAt": "2026-12-16T13:50:47.88784",
+  "updatedAt": "2026-12-16T14:01:20.463944"
+}
+```

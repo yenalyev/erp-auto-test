@@ -1,0 +1,59 @@
+{
+  "projectId": 1,
+  "remoteRunId": "CPMA-6658-dev-20261217-r1",
+  "runName": "CPMA-6658 / dev / 2026-12-17 / rvw-invoice-dev-r1",
+  "environment": "dev",
+  "suite": "resource-viewer-invoices",
+  "buildName": "rvw-invoice-dev-r1",
+  "results": [
+    {
+      "testCaseId": "TC-RVW-INV-API-001",
+      "status": "PASS",
+      "durationMs": 3394,
+      "executedAt": "2026-12-17T10:30:39.592000",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-RVW-INV-API-002",
+      "status": "PASS",
+      "durationMs": 4193,
+      "executedAt": "2026-12-17T10:30:31.138000",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-RVW-INV-API-003",
+      "status": "PASS",
+      "durationMs": 3832,
+      "executedAt": "2026-12-17T10:30:42.998000",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-RVW-INV-API-004",
+      "status": "PASS",
+      "durationMs": 4229,
+      "executedAt": "2026-12-17T10:30:35.342000",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-RVW-INV-API-005",
+      "status": "PASS",
+      "durationMs": 4147,
+      "executedAt": "2026-12-17T10:30:26.965000",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-RVW-INV-UI-001",
+      "status": "FAIL",
+      "durationMs": 33290,
+      "executedAt": "2026-12-17T10:31:22",
+      "errorMessage": "Помилка UI-фікстури: глобальна копія ролі не містила resource.read для autocomplete. Виправлено у r2; продуктова декомпозиція до цього кроку не перевірялась. Фактична помилка: Timeout 30000ms exceeded"
+    },
+    {
+      "testCaseId": "TC-RVW-INV-UI-002",
+      "status": "FAIL",
+      "durationMs": 32834,
+      "executedAt": "2026-12-17T10:31:55.387000",
+      "errorMessage": "Помилка UI-фікстури: глобальна копія ролі не містила resource.read для autocomplete. Виправлено у r2; продуктова декомпозиція до цього кроку не перевірялась. Фактична помилка: Timeout 30000ms exceeded"
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+HTTP/1.1 200 OK
+Cache-Control=no-cache, no-store, max-age=0, must-revalidate
+Content-Length=512
+Content-Type=application/json
+Date=Sat, 21 Nov 2026 07:11:39 GMT
+Expires=0
+Pragma=no-cache
+Strict-Transport-Security=max-age=31536000 ; includeSubDomains
+Vary=Origin
+Vary=Access-Control-Request-Method
+Vary=Access-Control-Request-Headers
+X-Content-Type-Options=nosniff
+X-Frame-Options=DENY
+X-Xss-Protection=0
+
+{"id":4501,"userId":"c0f372ae-8e28-4479-8dee-2447e3c5dc7b","username":"autotest-permission-2b7e8f3011b0","role":null,"permissionKey":"order.read","name":"Замовлення: Переглядати замовлення","targetScopeKind":"LOCATION","scopeKind":"ALL","storage":null,"storageKinds":null,"storagePath":null,"coveredCount":null,"comment":"Automated test fixture reset","createdBy":"vector","createdAt":"2026-11-21T07:11:14.910649Z","revokedAt":"2026-11-21T07:11:39.655929279Z","revokedBy":"vector"}

@@ -1,0 +1,16 @@
+HTTP/1.1 200 OK
+Cache-Control=no-cache, no-store, max-age=0, must-revalidate
+Content-Length=852
+Content-Type=application/json
+Date=Thu, 29 Oct 2026 08:53:00 GMT
+Expires=0
+Pragma=no-cache
+Strict-Transport-Security=max-age=31536000 ; includeSubDomains
+Vary=Origin
+Vary=Access-Control-Request-Method
+Vary=Access-Control-Request-Headers
+X-Content-Type-Options=nosniff
+X-Frame-Options=DENY
+X-Xss-Protection=0
+
+{"id":1181,"start":"2026-10-29","end":"2026-10-29","workerQty":1,"product":"nsp-transfer-ea80b148-8fee-4488-b8e2-0e5c73bbd06d-product","productResource":{"id":6521,"name":"nsp-transfer-ea80b148-8fee-4488-b8e2-0e5c73bbd06d-product"},"productUnit":{"id":1,"name":"штуки","shortName":"шт","active":true},"productBatchUuid":"29807b41-00a0-45e8-91b0-d20e45038a42","productBatchName":"29.10.2026-6521-1","amount":10.00000,"description":"nsp-transfer-ea80b148-8fee-4488-b8e2-0e5c73bbd06d","storage":{"id":6343,"name":"nsp-transfer-ea80b148-8fee-4488-b8e2-0e5c73bbd06d-a--loc_1793263972203_T1"},"resourceUsageList":[{"id":3459,"resource":{"id":6520,"name":"nsp-transfer-ea80b148-8fee-4488-b8e2-0e5c73bbd06d-raw-_1793263976290_T1"},"amount":2.00000,"unit":{"id":1,"name":"штуки","shortName":"шт","active":true},"batchUuid":null,"batchName":null}]}

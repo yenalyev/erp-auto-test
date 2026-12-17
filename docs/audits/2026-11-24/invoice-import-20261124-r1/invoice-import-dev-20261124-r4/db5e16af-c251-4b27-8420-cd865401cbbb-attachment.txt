@@ -1,0 +1,16 @@
+HTTP/1.1 200 OK
+Cache-Control=no-cache, no-store, max-age=0, must-revalidate
+Content-Length=579
+Content-Type=application/json
+Date=Tue, 24 Nov 2026 08:08:52 GMT
+Expires=0
+Pragma=no-cache
+Strict-Transport-Security=max-age=31536000 ; includeSubDomains
+Vary=Origin
+Vary=Access-Control-Request-Method
+Vary=Access-Control-Request-Headers
+X-Content-Type-Options=nosniff
+X-Frame-Options=DENY
+X-Xss-Protection=0
+
+[{"id":667,"source":"ACCOUNTING","externalId":"IP56266feec439-same","externalName":"IP56266feec439 external","resource":{"id":7175,"name":"IP56266feec439 Alpha"},"createdBy":"vector","createdAt":"2026-11-24T08:08:47.508795Z","updatedBy":"vector","updatedAt":"2026-11-24T08:08:47.508795Z"},{"id":670,"source":"ACCOUNTING","externalId":"IP56266feec439-shared","externalName":"IP56266feec439 external","resource":{"id":7175,"name":"IP56266feec439 Alpha"},"createdBy":"vector","createdAt":"2026-11-24T08:08:52.012393Z","updatedBy":"vector","updatedAt":"2026-11-24T08:08:52.012393Z"}]

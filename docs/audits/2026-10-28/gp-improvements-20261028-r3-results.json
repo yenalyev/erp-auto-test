@@ -1,0 +1,96 @@
+{
+  "runId": "gp-improvements-20261028-r3",
+  "environment": "dev",
+  "timezone": "Europe/Kyiv",
+  "utcOffset": "+02:00",
+  "counts": {
+    "FAIL": 2,
+    "PASS": 3
+  },
+  "configurationResults": [],
+  "records": [
+    {
+      "testCaseId": "TC-GP-PREV-UI-001",
+      "status": "FAIL",
+      "durationMs": 2950,
+      "executedAt": "2026-10-28T14:55:28.873000",
+      "errorMessage": "\r\nMultiple Failures (2 failures)\r\n-- failure 1 --\r\n[Початок попереднього місяця плану] \r\nexpected: \"2028-09-01\"\r\n but was: \"2026-09-01\"\r\nat GlobalPlanImprovementsUiTest.assertPreviousMonth(GlobalPlanImprovementsUiTest.java:78)\r\n-- failure 2 --\r\n[Кінець попереднього місяця плану] \r\nexpected: \"2028-09-30\"\r\n but was: \"2026-09-30\"\r\nat GlobalPlanImprovementsUiTest.assertPreviousMonth(GlobalPlanImprovementsUiTest.java:80)"
+    },
+    {
+      "testCaseId": "TC-GP-PREV-UI-002",
+      "status": "FAIL",
+      "durationMs": 6044,
+      "executedAt": "2026-10-28T14:55:22.618000",
+      "errorMessage": "\r\nMultiple Failures (2 failures)\r\n-- failure 1 --\r\n[Початок попереднього місяця плану] \r\nexpected: \"2027-12-01\"\r\n but was: \"2026-09-01\"\r\nat GlobalPlanImprovementsUiTest.assertPreviousMonth(GlobalPlanImprovementsUiTest.java:78)\r\n-- failure 2 --\r\n[Кінець попереднього місяця плану] \r\nexpected: \"2027-12-31\"\r\n but was: \"2026-09-30\"\r\nat GlobalPlanImprovementsUiTest.assertPreviousMonth(GlobalPlanImprovementsUiTest.java:80)"
+    },
+    {
+      "testCaseId": "TC-PLN-SELECT-API-001",
+      "status": "PASS",
+      "durationMs": 2841,
+      "executedAt": "2026-10-28T14:55:00.874000",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-PLN-SELECT-API-002",
+      "status": "PASS",
+      "durationMs": 3437,
+      "executedAt": "2026-10-28T14:54:57.411000",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-PLN-SELECT-UI-001",
+      "status": "PASS",
+      "durationMs": 4296,
+      "executedAt": "2026-10-28T14:55:31.998000",
+      "errorMessage": null
+    }
+  ],
+  "screenshots": [
+    {
+      "testId": "TC-GP-PREV-UI-001",
+      "name": "TC-GP-PREV-UI-001 — перегляд плану й аналітика",
+      "path": "docs\\audits\\2026-10-28\\gp-improvements-20261028-r3-evidence\\TC-GP-PREV-UI-001-0.png"
+    },
+    {
+      "testId": "TC-GP-PREV-UI-001",
+      "name": "TC-GP-PREV-UI-001 - failure",
+      "path": "docs\\audits\\2026-10-28\\gp-improvements-20261028-r3-evidence\\TC-GP-PREV-UI-001-2.png"
+    },
+    {
+      "testId": "TC-GP-PREV-UI-002",
+      "name": "TC-GP-PREV-UI-002 — перегляд плану й аналітика",
+      "path": "docs\\audits\\2026-10-28\\gp-improvements-20261028-r3-evidence\\TC-GP-PREV-UI-002-0.png"
+    },
+    {
+      "testId": "TC-GP-PREV-UI-002",
+      "name": "TC-GP-PREV-UI-002 - failure",
+      "path": "docs\\audits\\2026-10-28\\gp-improvements-20261028-r3-evidence\\TC-GP-PREV-UI-002-2.png"
+    },
+    {
+      "testId": "TC-PLN-SELECT-UI-001",
+      "name": "TC-PLN-SELECT-UI-001 — лише A: 20",
+      "path": "docs\\audits\\2026-10-28\\gp-improvements-20261028-r3-evidence\\TC-PLN-SELECT-UI-001-1.png"
+    },
+    {
+      "testId": "TC-PLN-SELECT-UI-001",
+      "name": "TC-PLN-SELECT-UI-001 — A+B: 32 та 20",
+      "path": "docs\\audits\\2026-10-28\\gp-improvements-20261028-r3-evidence\\TC-PLN-SELECT-UI-001-3.png"
+    },
+    {
+      "testId": "TC-PLN-SELECT-UI-001",
+      "name": "TC-PLN-SELECT-UI-001 — весь план: 46 та 20",
+      "path": "docs\\audits\\2026-10-28\\gp-improvements-20261028-r3-evidence\\TC-PLN-SELECT-UI-001-4.png"
+    },
+    {
+      "testId": "TC-PLN-SELECT-UI-001",
+      "name": "TC-PLN-SELECT-UI-001 - final state",
+      "path": "docs\\audits\\2026-10-28\\gp-improvements-20261028-r3-evidence\\TC-PLN-SELECT-UI-001-5.png"
+    }
+  ],
+  "requests": [
+    "docs\\audits\\2026-10-28\\gp-improvements-20261028-r3-evidence\\TC-GP-PREV-UI-001-request-1.md",
+    "docs\\audits\\2026-10-28\\gp-improvements-20261028-r3-evidence\\TC-GP-PREV-UI-002-request-1.md",
+    "docs\\audits\\2026-10-28\\gp-improvements-20261028-r3-evidence\\TC-PLN-SELECT-UI-001-request-0.md",
+    "docs\\audits\\2026-10-28\\gp-improvements-20261028-r3-evidence\\TC-PLN-SELECT-UI-001-request-2.md"
+  ]
+}

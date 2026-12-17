@@ -1,0 +1,5 @@
+# SUPPLIER_INVOICE_GET
+
+```
+{"id":228,"supplier":{"id":17346,"name":"invoice-import-control-loc_1797417831103_T3"},"number":"IP50b733c94980-ui-draft","documentDate":"2026-12-16","status":"DRAFT","comment":null,"services":[{"id":17347,"name":"IP50b733c94980-service-loc_1797417835569_T3"},{"id":14895,"name":"Служба зв'язку"}],"lines":[{"id":269,"position":0,"kind":"UNKNOWN","resourceId":null,"equipmentModelId":null,"itemName":"IP50b733c94980 оригінал №1","unit":"шт.","accResourceId":"IP50b733c94980 оригінал №1","amount":2.00000,"unitPrice":null,"nomenclatureCode":null,"documentUnit":null,"grade":null,"sum":null,"manualSum":null,"matched":0,"matches":[],"units":[]}],"files":[],"declared":2.00000,"matched":0,"unit":"шт.","awaitingGoods":false,"closedAt":null,"closedBy":null,"cancelledAt":null,"cancelledBy":null,"createdAt":"2026-12-16T10:43:59.464077Z","createdBy":"vector","version":1,"operations":["EDIT","IDENTIFY","DELETE","ENTER","MATCH","CANCEL"],"closeBlockedBy":"FORBIDDEN","reopened":false,"sourceReceipt":null,"review":{"ready":false,"attention":[],"incompleteKits":[]}}
+```

@@ -1,0 +1,38 @@
+{
+  "importResponse": {
+    "runId": 375,
+    "matched": 1,
+    "created": 1,
+    "updated": 0,
+    "skippedManual": 0,
+    "skippedOutOfScope": 0,
+    "unmatched": [],
+    "outOfScope": []
+  },
+  "readback": {
+    "id": 375,
+    "name": "AUTO Обладнання: ретест fixture повернення — 29.10.2026 16:30",
+    "status": "COMPLETED",
+    "environment": "dev",
+    "version": null,
+    "assignee": "autotest",
+    "testPlanId": 80,
+    "testPlanName": "AUTO TP REQ-EQU-COMMENT",
+    "startedAt": "2026-10-29T14:40:23.205491",
+    "completedAt": "2026-10-29T14:40:23.252591",
+    "createdAt": "2026-10-29T14:40:23.205627",
+    "items": [
+      {
+        "id": 21937,
+        "testId": "TC-EQC-API-004",
+        "title": "Незалежні коментарі закріплення та повернення",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-EQC-API-004",
+        "executedAt": "2026-10-29T16:30:19"
+      }
+    ]
+  }
+}

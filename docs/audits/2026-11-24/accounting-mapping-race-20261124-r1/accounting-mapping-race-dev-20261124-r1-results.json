@@ -1,0 +1,1609 @@
+{
+  "runId": "accounting-mapping-race-dev-20261124-r1",
+  "environment": "dev",
+  "results": [
+    {
+      "testCaseId": "TC-REL-IP-UI-003",
+      "method": "invalidUploadDoesNotCallParser",
+      "className": "com.erp.tests.ui.InvoiceImportUiTest",
+      "status": "PASS",
+      "durationMs": 18840,
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-REL-IP-UI-004",
+      "method": "rememberedMappingAndReceiptPersist",
+      "className": "com.erp.tests.ui.InvoiceImportUiTest",
+      "status": "PASS",
+      "durationMs": 13651,
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-REL-IP-UI-002",
+      "method": "resolveRowsAndApplyToForm",
+      "className": "com.erp.tests.ui.InvoiceImportUiTest",
+      "status": "PASS",
+      "durationMs": 12343,
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-REL-IP-UI-005",
+      "method": "unknownTemplateHasNoApplicableRows",
+      "className": "com.erp.tests.ui.InvoiceImportUiTest",
+      "status": "PASS",
+      "durationMs": 10965,
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-REL-IP-UI-001",
+      "method": "uploadPreviewAndCancel",
+      "className": "com.erp.tests.ui.InvoiceImportUiTest",
+      "status": "PASS",
+      "durationMs": 12175,
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-REL-IP-API-008",
+      "method": "accountingAliasOverridesNameSuggestions",
+      "className": "com.erp.tests.functional.invoice.InvoiceImportApiTest",
+      "status": "PASS",
+      "durationMs": 7396,
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-REL-IP-API-005",
+      "method": "brokenWorkbookIsRejected",
+      "className": "com.erp.tests.functional.invoice.InvoiceImportApiTest",
+      "status": "PASS",
+      "durationMs": 2783,
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-REL-IP-API-010",
+      "method": "concurrentAccountingMappingsStayUnique",
+      "className": "com.erp.tests.functional.invoice.InvoiceImportApiTest",
+      "status": "PASS",
+      "durationMs": 9752,
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-REL-IP-API-006",
+      "method": "emptyWorkbookIsRejected",
+      "className": "com.erp.tests.functional.invoice.InvoiceImportApiTest",
+      "status": "PASS",
+      "durationMs": 3547,
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-REL-IP-API-003",
+      "method": "partialRowsRemainAvailable",
+      "className": "com.erp.tests.functional.invoice.InvoiceImportApiTest",
+      "status": "PASS",
+      "durationMs": 3416,
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-REL-IP-API-007",
+      "method": "recipientPermissionIsEnforced",
+      "className": "com.erp.tests.functional.invoice.InvoiceImportApiTest",
+      "status": "PASS",
+      "durationMs": 16939,
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-REL-IP-API-009",
+      "method": "unknownTemplateReturnsUnrecognizedRows",
+      "className": "com.erp.tests.functional.invoice.InvoiceImportApiTest",
+      "status": "PASS",
+      "durationMs": 3698,
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-REL-IP-API-004",
+      "method": "unsupportedFileIsRejected",
+      "className": "com.erp.tests.functional.invoice.InvoiceImportApiTest",
+      "status": "PASS",
+      "durationMs": 2725,
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-REL-IP-API-002",
+      "method": "xlsPreservesInvoiceValues",
+      "className": "com.erp.tests.functional.invoice.InvoiceImportApiTest",
+      "status": "PASS",
+      "durationMs": 4932,
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-REL-IP-API-001",
+      "method": "xlsxPreservesInvoiceValues",
+      "className": "com.erp.tests.functional.invoice.InvoiceImportApiTest",
+      "status": "PASS",
+      "durationMs": 4395,
+      "errorMessage": null
+    }
+  ],
+  "counts": {
+    "PASS": 15
+  },
+  "configurationFailures": [],
+  "cleanupResults": [
+    {
+      "className": "com.erp.tests.ui.InvoiceImportUiTest",
+      "status": "PASS",
+      "durationMs": 4929,
+      "error": null
+    },
+    {
+      "className": "com.erp.tests.ui.InvoiceImportUiTest",
+      "status": "PASS",
+      "durationMs": 8930,
+      "error": null
+    },
+    {
+      "className": "com.erp.tests.ui.InvoiceImportUiTest",
+      "status": "PASS",
+      "durationMs": 6071,
+      "error": null
+    },
+    {
+      "className": "com.erp.tests.ui.InvoiceImportUiTest",
+      "status": "PASS",
+      "durationMs": 6698,
+      "error": null
+    },
+    {
+      "className": "com.erp.tests.ui.InvoiceImportUiTest",
+      "status": "PASS",
+      "durationMs": 4917,
+      "error": null
+    },
+    {
+      "className": "com.erp.tests.functional.invoice.InvoiceImportApiTest",
+      "status": "PASS",
+      "durationMs": 6116,
+      "error": null
+    },
+    {
+      "className": "com.erp.tests.functional.invoice.InvoiceImportApiTest",
+      "status": "PASS",
+      "durationMs": 5825,
+      "error": null
+    },
+    {
+      "className": "com.erp.tests.functional.invoice.InvoiceImportApiTest",
+      "status": "PASS",
+      "durationMs": 5934,
+      "error": null
+    },
+    {
+      "className": "com.erp.tests.functional.invoice.InvoiceImportApiTest",
+      "status": "PASS",
+      "durationMs": 6278,
+      "error": null
+    },
+    {
+      "className": "com.erp.tests.functional.invoice.InvoiceImportApiTest",
+      "status": "PASS",
+      "durationMs": 5250,
+      "error": null
+    },
+    {
+      "className": "com.erp.tests.functional.invoice.InvoiceImportApiTest",
+      "status": "PASS",
+      "durationMs": 7471,
+      "error": null
+    },
+    {
+      "className": "com.erp.tests.functional.invoice.InvoiceImportApiTest",
+      "status": "PASS",
+      "durationMs": 5165,
+      "error": null
+    },
+    {
+      "className": "com.erp.tests.functional.invoice.InvoiceImportApiTest",
+      "status": "PASS",
+      "durationMs": 5595,
+      "error": null
+    },
+    {
+      "className": "com.erp.tests.functional.invoice.InvoiceImportApiTest",
+      "status": "PASS",
+      "durationMs": 5011,
+      "error": null
+    },
+    {
+      "className": "com.erp.tests.functional.invoice.InvoiceImportApiTest",
+      "status": "PASS",
+      "durationMs": 5743,
+      "error": null
+    }
+  ],
+  "attachments": [
+    {
+      "test": "com.erp.tests.functional.invoice.InvoiceImportApiTest.brokenWorkbookIsRejected",
+      "name": "Invalid invoice response",
+      "file": "docs\\audits\\2026-11-24\\accounting-mapping-race-20261124-r1\\accounting-mapping-race-dev-20261124-r1\\1ae21cb1-a3e6-4daf-9c41-e700d222efe6-attachment.json"
+    },
+    {
+      "test": "com.erp.tests.ui.InvoiceImportUiTest.uploadPreviewAndCancel",
+      "name": "TC-REL-IP-UI-001 — Excel preview",
+      "file": "docs\\audits\\2026-11-24\\accounting-mapping-race-20261124-r1\\accounting-mapping-race-dev-20261124-r1\\09114d50-5045-4874-a6e5-df31503d87ff-attachment.png"
+    },
+    {
+      "test": "com.erp.tests.ui.InvoiceImportUiTest.uploadPreviewAndCancel",
+      "name": "TC-REL-IP-UI-001 - final state",
+      "file": "docs\\audits\\2026-11-24\\accounting-mapping-race-20261124-r1\\accounting-mapping-race-dev-20261124-r1\\8ebd8f63-57b6-4340-8ae4-7179f6fcb327-attachment.png"
+    },
+    {
+      "test": "com.erp.tests.functional.invoice.InvoiceImportApiTest.partialRowsRemainAvailable",
+      "name": "Invoice parse response",
+      "file": "docs\\audits\\2026-11-24\\accounting-mapping-race-20261124-r1\\accounting-mapping-race-dev-20261124-r1\\fffdbc41-09d3-4a28-9066-a67b18e6ba5a-attachment.json"
+    },
+    {
+      "test": "com.erp.tests.ui.InvoiceImportUiTest.resolveRowsAndApplyToForm",
+      "name": "TC-REL-IP-UI-002 — unknown and unrecognized rows",
+      "file": "docs\\audits\\2026-11-24\\accounting-mapping-race-20261124-r1\\accounting-mapping-race-dev-20261124-r1\\9e1afb86-8f79-4102-8edc-d95f5c92057b-attachment.png"
+    },
+    {
+      "test": "com.erp.tests.ui.InvoiceImportUiTest.resolveRowsAndApplyToForm",
+      "name": "TC-REL-IP-UI-002 — imported values in receive form",
+      "file": "docs\\audits\\2026-11-24\\accounting-mapping-race-20261124-r1\\accounting-mapping-race-dev-20261124-r1\\1aa3b9bf-ae3e-40a8-a222-8182ae142ac0-attachment.png"
+    },
+    {
+      "test": "com.erp.tests.ui.InvoiceImportUiTest.resolveRowsAndApplyToForm",
+      "name": "TC-REL-IP-UI-002 - final state",
+      "file": "docs\\audits\\2026-11-24\\accounting-mapping-race-20261124-r1\\accounting-mapping-race-dev-20261124-r1\\170d240a-0514-4fe4-9921-a44613727441-attachment.png"
+    },
+    {
+      "test": "com.erp.tests.ui.InvoiceImportUiTest.invalidUploadDoesNotCallParser",
+      "name": "TC-REL-IP-UI-003 — invalid file rejected locally",
+      "file": "docs\\audits\\2026-11-24\\accounting-mapping-race-20261124-r1\\accounting-mapping-race-dev-20261124-r1\\ccbd4df0-e5ad-4705-ab7c-ddd388a1f85c-attachment.png"
+    },
+    {
+      "test": "com.erp.tests.ui.InvoiceImportUiTest.invalidUploadDoesNotCallParser",
+      "name": "TC-REL-IP-UI-003 - final state",
+      "file": "docs\\audits\\2026-11-24\\accounting-mapping-race-20261124-r1\\accounting-mapping-race-dev-20261124-r1\\ab7ce9f0-bd15-428e-86fe-ef5184ec6daf-attachment.png"
+    },
+    {
+      "test": "com.erp.tests.ui.InvoiceImportUiTest.unknownTemplateHasNoApplicableRows",
+      "name": "TC-REL-IP-UI-005 — unknown template preview",
+      "file": "docs\\audits\\2026-11-24\\accounting-mapping-race-20261124-r1\\accounting-mapping-race-dev-20261124-r1\\dd24880a-30d7-44e7-9ab5-5250d1f144b5-attachment.png"
+    },
+    {
+      "test": "com.erp.tests.ui.InvoiceImportUiTest.unknownTemplateHasNoApplicableRows",
+      "name": "TC-REL-IP-UI-005 - final state",
+      "file": "docs\\audits\\2026-11-24\\accounting-mapping-race-20261124-r1\\accounting-mapping-race-dev-20261124-r1\\ba7a67b4-dd74-4899-9359-b7bb1bfcae0c-attachment.png"
+    },
+    {
+      "test": "com.erp.tests.functional.invoice.InvoiceImportApiTest.emptyWorkbookIsRejected",
+      "name": "Invalid invoice response",
+      "file": "docs\\audits\\2026-11-24\\accounting-mapping-race-20261124-r1\\accounting-mapping-race-dev-20261124-r1\\a121b541-fe35-4cb5-a4b2-98bb2a9acce5-attachment.json"
+    },
+    {
+      "test": "com.erp.tests.ui.InvoiceImportUiTest.rememberedMappingAndReceiptPersist",
+      "name": "TC-REL-IP-UI-004 — manual candidate and remember",
+      "file": "docs\\audits\\2026-11-24\\accounting-mapping-race-20261124-r1\\accounting-mapping-race-dev-20261124-r1\\4023dc9f-e3c6-47a8-8bc8-5f609c6ec8ec-attachment.png"
+    },
+    {
+      "test": "com.erp.tests.ui.InvoiceImportUiTest.rememberedMappingAndReceiptPersist",
+      "name": "UI receive response",
+      "file": "docs\\audits\\2026-11-24\\accounting-mapping-race-20261124-r1\\accounting-mapping-race-dev-20261124-r1\\912492f3-1b93-4424-b99d-86ab9398e5a4-attachment.json"
+    },
+    {
+      "test": "com.erp.tests.ui.InvoiceImportUiTest.rememberedMappingAndReceiptPersist",
+      "name": "GET saved receipt",
+      "file": "docs\\audits\\2026-11-24\\accounting-mapping-race-20261124-r1\\accounting-mapping-race-dev-20261124-r1\\0b81d7ff-f39e-4072-a59c-630575917437-attachment.json"
+    },
+    {
+      "test": "com.erp.tests.ui.InvoiceImportUiTest.rememberedMappingAndReceiptPersist",
+      "name": "TC-REL-IP-UI-004 — receipt saved in journal",
+      "file": "docs\\audits\\2026-11-24\\accounting-mapping-race-20261124-r1\\accounting-mapping-race-dev-20261124-r1\\066a97be-08bb-4556-9433-c53653aa5c0f-attachment.png"
+    },
+    {
+      "test": "com.erp.tests.ui.InvoiceImportUiTest.rememberedMappingAndReceiptPersist",
+      "name": "TC-REL-IP-UI-004 - final state",
+      "file": "docs\\audits\\2026-11-24\\accounting-mapping-race-20261124-r1\\accounting-mapping-race-dev-20261124-r1\\c584aec0-08e7-4ab5-8de4-69ebd51fa119-attachment.png"
+    },
+    {
+      "test": "com.erp.tests.functional.invoice.InvoiceImportApiTest.unsupportedFileIsRejected",
+      "name": "Invalid invoice response",
+      "file": "docs\\audits\\2026-11-24\\accounting-mapping-race-20261124-r1\\accounting-mapping-race-dev-20261124-r1\\6b64208d-f3fd-4cec-b04a-6cd60c8eef23-attachment.json"
+    },
+    {
+      "test": "com.erp.tests.functional.invoice.InvoiceImportApiTest.concurrentAccountingMappingsStayUnique",
+      "name": "HTTP Request",
+      "file": "docs\\audits\\2026-11-24\\accounting-mapping-race-20261124-r1\\accounting-mapping-race-dev-20261124-r1\\b9b75982-64dd-4dfc-ac2d-3e61f2656089-attachment.txt"
+    },
+    {
+      "test": "com.erp.tests.functional.invoice.InvoiceImportApiTest.concurrentAccountingMappingsStayUnique",
+      "name": "HTTP Response",
+      "file": "docs\\audits\\2026-11-24\\accounting-mapping-race-20261124-r1\\accounting-mapping-race-dev-20261124-r1\\fc7ecce9-2a52-4426-b854-59f9269280eb-attachment.txt"
+    },
+    {
+      "test": "com.erp.tests.functional.invoice.InvoiceImportApiTest.concurrentAccountingMappingsStayUnique",
+      "name": "HTTP Request",
+      "file": "docs\\audits\\2026-11-24\\accounting-mapping-race-20261124-r1\\accounting-mapping-race-dev-20261124-r1\\59f20085-cb14-4a84-993e-7d641b0f79b5-attachment.txt"
+    },
+    {
+      "test": "com.erp.tests.functional.invoice.InvoiceImportApiTest.concurrentAccountingMappingsStayUnique",
+      "name": "HTTP Response",
+      "file": "docs\\audits\\2026-11-24\\accounting-mapping-race-20261124-r1\\accounting-mapping-race-dev-20261124-r1\\2b274b3a-2bf2-4960-80bd-98e5474e8b23-attachment.txt"
+    },
+    {
+      "test": "com.erp.tests.functional.invoice.InvoiceImportApiTest.concurrentAccountingMappingsStayUnique",
+      "name": "HTTP Request",
+      "file": "docs\\audits\\2026-11-24\\accounting-mapping-race-20261124-r1\\accounting-mapping-race-dev-20261124-r1\\ce69288c-9387-4425-b165-24ad5e1f2334-attachment.txt"
+    },
+    {
+      "test": "com.erp.tests.functional.invoice.InvoiceImportApiTest.concurrentAccountingMappingsStayUnique",
+      "name": "HTTP Response",
+      "file": "docs\\audits\\2026-11-24\\accounting-mapping-race-20261124-r1\\accounting-mapping-race-dev-20261124-r1\\e5e6d578-300c-40f0-93c5-1bfdb0079a83-attachment.txt"
+    },
+    {
+      "test": "com.erp.tests.functional.invoice.InvoiceImportApiTest.concurrentAccountingMappingsStayUnique",
+      "name": "HTTP Request",
+      "file": "docs\\audits\\2026-11-24\\accounting-mapping-race-20261124-r1\\accounting-mapping-race-dev-20261124-r1\\92072847-dda4-4c07-bb3d-d65c19562f05-attachment.txt"
+    },
+    {
+      "test": "com.erp.tests.functional.invoice.InvoiceImportApiTest.concurrentAccountingMappingsStayUnique",
+      "name": "HTTP Response",
+      "file": "docs\\audits\\2026-11-24\\accounting-mapping-race-20261124-r1\\accounting-mapping-race-dev-20261124-r1\\0dba556f-67d2-4fd4-8f80-d9893b102650-attachment.txt"
+    },
+    {
+      "test": "com.erp.tests.functional.invoice.InvoiceImportApiTest.concurrentAccountingMappingsStayUnique",
+      "name": "Accounting mapping race IP4493752df930-same",
+      "file": "docs\\audits\\2026-11-24\\accounting-mapping-race-20261124-r1\\accounting-mapping-race-dev-20261124-r1\\6908229e-2ebb-41df-9f29-1be1a0f1ed54-attachment.txt"
+    },
+    {
+      "test": "com.erp.tests.functional.invoice.InvoiceImportApiTest.concurrentAccountingMappingsStayUnique",
+      "name": "HTTP Request",
+      "file": "docs\\audits\\2026-11-24\\accounting-mapping-race-20261124-r1\\accounting-mapping-race-dev-20261124-r1\\ccd0f7b7-9fe6-4d95-982b-c1efae52f71c-attachment.txt"
+    },
+    {
+      "test": "com.erp.tests.functional.invoice.InvoiceImportApiTest.concurrentAccountingMappingsStayUnique",
+      "name": "HTTP Response",
+      "file": "docs\\audits\\2026-11-24\\accounting-mapping-race-20261124-r1\\accounting-mapping-race-dev-20261124-r1\\5d9cd586-fe22-4727-a1b5-182fbd4e75ff-attachment.txt"
+    },
+    {
+      "test": "com.erp.tests.functional.invoice.InvoiceImportApiTest.concurrentAccountingMappingsStayUnique",
+      "name": "HTTP Request",
+      "file": "docs\\audits\\2026-11-24\\accounting-mapping-race-20261124-r1\\accounting-mapping-race-dev-20261124-r1\\8c5f82db-41d1-40b7-96c7-2a1d0e1585b2-attachment.txt"
+    },
+    {
+      "test": "com.erp.tests.functional.invoice.InvoiceImportApiTest.concurrentAccountingMappingsStayUnique",
+      "name": "HTTP Response",
+      "file": "docs\\audits\\2026-11-24\\accounting-mapping-race-20261124-r1\\accounting-mapping-race-dev-20261124-r1\\f94b6714-bf08-4cce-82bf-b107f43d32e7-attachment.txt"
+    },
+    {
+      "test": "com.erp.tests.functional.invoice.InvoiceImportApiTest.concurrentAccountingMappingsStayUnique",
+      "name": "Accounting mapping readback 7411",
+      "file": "docs\\audits\\2026-11-24\\accounting-mapping-race-20261124-r1\\accounting-mapping-race-dev-20261124-r1\\9b558fef-7d46-4098-a1b2-c24f7874b15d-attachment.json"
+    },
+    {
+      "test": "com.erp.tests.functional.invoice.InvoiceImportApiTest.concurrentAccountingMappingsStayUnique",
+      "name": "HTTP Request",
+      "file": "docs\\audits\\2026-11-24\\accounting-mapping-race-20261124-r1\\accounting-mapping-race-dev-20261124-r1\\4da7b955-61a8-4527-a6b3-5bb7e3d8fe68-attachment.txt"
+    },
+    {
+      "test": "com.erp.tests.functional.invoice.InvoiceImportApiTest.concurrentAccountingMappingsStayUnique",
+      "name": "HTTP Response",
+      "file": "docs\\audits\\2026-11-24\\accounting-mapping-race-20261124-r1\\accounting-mapping-race-dev-20261124-r1\\8dba87df-07db-4c2a-a744-6193def8419c-attachment.txt"
+    },
+    {
+      "test": "com.erp.tests.functional.invoice.InvoiceImportApiTest.concurrentAccountingMappingsStayUnique",
+      "name": "Accounting mapping readback 7412",
+      "file": "docs\\audits\\2026-11-24\\accounting-mapping-race-20261124-r1\\accounting-mapping-race-dev-20261124-r1\\b31a7518-1315-458b-aec8-2694b984e52c-attachment.json"
+    },
+    {
+      "test": "com.erp.tests.functional.invoice.InvoiceImportApiTest.concurrentAccountingMappingsStayUnique",
+      "name": "HTTP Request",
+      "file": "docs\\audits\\2026-11-24\\accounting-mapping-race-20261124-r1\\accounting-mapping-race-dev-20261124-r1\\19c51a02-511f-4f42-9b0b-8c82247f53e2-attachment.txt"
+    },
+    {
+      "test": "com.erp.tests.functional.invoice.InvoiceImportApiTest.concurrentAccountingMappingsStayUnique",
+      "name": "HTTP Response",
+      "file": "docs\\audits\\2026-11-24\\accounting-mapping-race-20261124-r1\\accounting-mapping-race-dev-20261124-r1\\4daf51bf-3858-4536-8706-a2c18261ee95-attachment.txt"
+    },
+    {
+      "test": "com.erp.tests.functional.invoice.InvoiceImportApiTest.concurrentAccountingMappingsStayUnique",
+      "name": "HTTP Request",
+      "file": "docs\\audits\\2026-11-24\\accounting-mapping-race-20261124-r1\\accounting-mapping-race-dev-20261124-r1\\95ce0cf6-9b04-4109-be94-909ac49caabb-attachment.txt"
+    },
+    {
+      "test": "com.erp.tests.functional.invoice.InvoiceImportApiTest.concurrentAccountingMappingsStayUnique",
+      "name": "HTTP Response",
+      "file": "docs\\audits\\2026-11-24\\accounting-mapping-race-20261124-r1\\accounting-mapping-race-dev-20261124-r1\\516e8b7e-df0c-459b-a676-18016e303d17-attachment.txt"
+    },
+    {
+      "test": "com.erp.tests.functional.invoice.InvoiceImportApiTest.concurrentAccountingMappingsStayUnique",
+      "name": "Accounting mapping readback 7411",
+      "file": "docs\\audits\\2026-11-24\\accounting-mapping-race-20261124-r1\\accounting-mapping-race-dev-20261124-r1\\e9b0f97b-6528-4921-b0a1-afa1ee4c5de0-attachment.json"
+    },
+    {
+      "test": "com.erp.tests.functional.invoice.InvoiceImportApiTest.concurrentAccountingMappingsStayUnique",
+      "name": "HTTP Request",
+      "file": "docs\\audits\\2026-11-24\\accounting-mapping-race-20261124-r1\\accounting-mapping-race-dev-20261124-r1\\29c796f8-e50a-4b93-8c63-19d749968ed4-attachment.txt"
+    },
+    {
+      "test": "com.erp.tests.functional.invoice.InvoiceImportApiTest.concurrentAccountingMappingsStayUnique",
+      "name": "HTTP Response",
+      "file": "docs\\audits\\2026-11-24\\accounting-mapping-race-20261124-r1\\accounting-mapping-race-dev-20261124-r1\\0a58a20c-0283-412e-b811-ec8a73bb7a5d-attachment.txt"
+    },
+    {
+      "test": "com.erp.tests.functional.invoice.InvoiceImportApiTest.concurrentAccountingMappingsStayUnique",
+      "name": "Accounting mapping race IP4493752df930-shared",
+      "file": "docs\\audits\\2026-11-24\\accounting-mapping-race-20261124-r1\\accounting-mapping-race-dev-20261124-r1\\2b93d14e-ad62-42cf-9b33-5aaeb2017295-attachment.txt"
+    },
+    {
+      "test": "com.erp.tests.functional.invoice.InvoiceImportApiTest.concurrentAccountingMappingsStayUnique",
+      "name": "HTTP Request",
+      "file": "docs\\audits\\2026-11-24\\accounting-mapping-race-20261124-r1\\accounting-mapping-race-dev-20261124-r1\\398a7238-f5ca-4c79-95c9-1cba9b080715-attachment.txt"
+    },
+    {
+      "test": "com.erp.tests.functional.invoice.InvoiceImportApiTest.concurrentAccountingMappingsStayUnique",
+      "name": "HTTP Response",
+      "file": "docs\\audits\\2026-11-24\\accounting-mapping-race-20261124-r1\\accounting-mapping-race-dev-20261124-r1\\6062b4bd-05d6-4ce9-9bf0-952f35f0d95c-attachment.txt"
+    },
+    {
+      "test": "com.erp.tests.functional.invoice.InvoiceImportApiTest.concurrentAccountingMappingsStayUnique",
+      "name": "HTTP Request",
+      "file": "docs\\audits\\2026-11-24\\accounting-mapping-race-20261124-r1\\accounting-mapping-race-dev-20261124-r1\\96efe08e-900b-4740-ad16-1280ed5077d8-attachment.txt"
+    },
+    {
+      "test": "com.erp.tests.functional.invoice.InvoiceImportApiTest.concurrentAccountingMappingsStayUnique",
+      "name": "HTTP Response",
+      "file": "docs\\audits\\2026-11-24\\accounting-mapping-race-20261124-r1\\accounting-mapping-race-dev-20261124-r1\\a8850cce-e478-4793-b877-84b01a33be7d-attachment.txt"
+    },
+    {
+      "test": "com.erp.tests.functional.invoice.InvoiceImportApiTest.concurrentAccountingMappingsStayUnique",
+      "name": "Accounting mapping readback 7411",
+      "file": "docs\\audits\\2026-11-24\\accounting-mapping-race-20261124-r1\\accounting-mapping-race-dev-20261124-r1\\d0b7b303-f4f4-4e08-aa22-4c3c5d328216-attachment.json"
+    },
+    {
+      "test": "com.erp.tests.functional.invoice.InvoiceImportApiTest.concurrentAccountingMappingsStayUnique",
+      "name": "HTTP Request",
+      "file": "docs\\audits\\2026-11-24\\accounting-mapping-race-20261124-r1\\accounting-mapping-race-dev-20261124-r1\\040bbb15-0dfb-43de-8f0f-0cb15f3d275c-attachment.txt"
+    },
+    {
+      "test": "com.erp.tests.functional.invoice.InvoiceImportApiTest.concurrentAccountingMappingsStayUnique",
+      "name": "HTTP Response",
+      "file": "docs\\audits\\2026-11-24\\accounting-mapping-race-20261124-r1\\accounting-mapping-race-dev-20261124-r1\\c46f0dc0-9356-459f-98fa-7e397d5afdb5-attachment.txt"
+    },
+    {
+      "test": "com.erp.tests.functional.invoice.InvoiceImportApiTest.concurrentAccountingMappingsStayUnique",
+      "name": "Accounting mapping readback 7412",
+      "file": "docs\\audits\\2026-11-24\\accounting-mapping-race-20261124-r1\\accounting-mapping-race-dev-20261124-r1\\9fc6c908-3bde-4e18-be07-1d987f5d4e63-attachment.json"
+    },
+    {
+      "test": "com.erp.tests.functional.invoice.InvoiceImportApiTest.concurrentAccountingMappingsStayUnique",
+      "name": "HTTP Request",
+      "file": "docs\\audits\\2026-11-24\\accounting-mapping-race-20261124-r1\\accounting-mapping-race-dev-20261124-r1\\5c9e7585-1777-49ca-ba5f-39a4d99683a8-attachment.txt"
+    },
+    {
+      "test": "com.erp.tests.functional.invoice.InvoiceImportApiTest.concurrentAccountingMappingsStayUnique",
+      "name": "HTTP Response",
+      "file": "docs\\audits\\2026-11-24\\accounting-mapping-race-20261124-r1\\accounting-mapping-race-dev-20261124-r1\\586d7704-7cd7-4a1e-a3cf-846134ccc845-attachment.txt"
+    },
+    {
+      "test": "com.erp.tests.functional.invoice.InvoiceImportApiTest.concurrentAccountingMappingsStayUnique",
+      "name": "HTTP Request",
+      "file": "docs\\audits\\2026-11-24\\accounting-mapping-race-20261124-r1\\accounting-mapping-race-dev-20261124-r1\\f343b7c5-1b69-4b80-9708-61535ee1af79-attachment.txt"
+    },
+    {
+      "test": "com.erp.tests.functional.invoice.InvoiceImportApiTest.concurrentAccountingMappingsStayUnique",
+      "name": "HTTP Response",
+      "file": "docs\\audits\\2026-11-24\\accounting-mapping-race-20261124-r1\\accounting-mapping-race-dev-20261124-r1\\5c755201-16af-4767-98f4-ce5187918a06-attachment.txt"
+    },
+    {
+      "test": "com.erp.tests.functional.invoice.InvoiceImportApiTest.concurrentAccountingMappingsStayUnique",
+      "name": "HTTP Request",
+      "file": "docs\\audits\\2026-11-24\\accounting-mapping-race-20261124-r1\\accounting-mapping-race-dev-20261124-r1\\7eb40fbf-d8de-4807-a130-ce1213055596-attachment.txt"
+    },
+    {
+      "test": "com.erp.tests.functional.invoice.InvoiceImportApiTest.concurrentAccountingMappingsStayUnique",
+      "name": "HTTP Response",
+      "file": "docs\\audits\\2026-11-24\\accounting-mapping-race-20261124-r1\\accounting-mapping-race-dev-20261124-r1\\dca454f5-0ee1-447f-8718-08263773f0b5-attachment.txt"
+    },
+    {
+      "test": "com.erp.tests.functional.invoice.InvoiceImportApiTest.concurrentAccountingMappingsStayUnique",
+      "name": "HTTP Request",
+      "file": "docs\\audits\\2026-11-24\\accounting-mapping-race-20261124-r1\\accounting-mapping-race-dev-20261124-r1\\1302ca90-74b3-4179-b88e-b64e61e58a50-attachment.txt"
+    },
+    {
+      "test": "com.erp.tests.functional.invoice.InvoiceImportApiTest.concurrentAccountingMappingsStayUnique",
+      "name": "HTTP Response",
+      "file": "docs\\audits\\2026-11-24\\accounting-mapping-race-20261124-r1\\accounting-mapping-race-dev-20261124-r1\\c7946740-fd60-44a5-9f20-b25c61b856d3-attachment.txt"
+    },
+    {
+      "test": "com.erp.tests.functional.invoice.InvoiceImportApiTest.concurrentAccountingMappingsStayUnique",
+      "name": "HTTP Request",
+      "file": "docs\\audits\\2026-11-24\\accounting-mapping-race-20261124-r1\\accounting-mapping-race-dev-20261124-r1\\c46d0e83-1fd6-415e-bedf-54672f578f9c-attachment.txt"
+    },
+    {
+      "test": "com.erp.tests.functional.invoice.InvoiceImportApiTest.concurrentAccountingMappingsStayUnique",
+      "name": "HTTP Response",
+      "file": "docs\\audits\\2026-11-24\\accounting-mapping-race-20261124-r1\\accounting-mapping-race-dev-20261124-r1\\ea4b2516-82db-46b8-8012-aa672b5d5322-attachment.txt"
+    },
+    {
+      "test": "com.erp.tests.functional.invoice.InvoiceImportApiTest.concurrentAccountingMappingsStayUnique",
+      "name": "HTTP Request",
+      "file": "docs\\audits\\2026-11-24\\accounting-mapping-race-20261124-r1\\accounting-mapping-race-dev-20261124-r1\\de649dcf-da74-4588-8778-5f7d6d526cc7-attachment.txt"
+    },
+    {
+      "test": "com.erp.tests.functional.invoice.InvoiceImportApiTest.concurrentAccountingMappingsStayUnique",
+      "name": "HTTP Response",
+      "file": "docs\\audits\\2026-11-24\\accounting-mapping-race-20261124-r1\\accounting-mapping-race-dev-20261124-r1\\52880583-f1eb-43e3-9da8-944d160d5921-attachment.txt"
+    },
+    {
+      "test": "com.erp.tests.functional.invoice.InvoiceImportApiTest.concurrentAccountingMappingsStayUnique",
+      "name": "HTTP Request",
+      "file": "docs\\audits\\2026-11-24\\accounting-mapping-race-20261124-r1\\accounting-mapping-race-dev-20261124-r1\\d0aff366-6eb4-47e3-9654-354df624baff-attachment.txt"
+    },
+    {
+      "test": "com.erp.tests.functional.invoice.InvoiceImportApiTest.concurrentAccountingMappingsStayUnique",
+      "name": "HTTP Response",
+      "file": "docs\\audits\\2026-11-24\\accounting-mapping-race-20261124-r1\\accounting-mapping-race-dev-20261124-r1\\246520a8-5f20-48af-9a70-e58288dc6172-attachment.txt"
+    },
+    {
+      "test": "com.erp.tests.functional.invoice.InvoiceImportApiTest.concurrentAccountingMappingsStayUnique",
+      "name": "HTTP Request",
+      "file": "docs\\audits\\2026-11-24\\accounting-mapping-race-20261124-r1\\accounting-mapping-race-dev-20261124-r1\\35cd20a9-1022-42d4-95bd-f4fc14f1a072-attachment.txt"
+    },
+    {
+      "test": "com.erp.tests.functional.invoice.InvoiceImportApiTest.concurrentAccountingMappingsStayUnique",
+      "name": "HTTP Response",
+      "file": "docs\\audits\\2026-11-24\\accounting-mapping-race-20261124-r1\\accounting-mapping-race-dev-20261124-r1\\598f94dc-7828-4c85-96e9-3e4962276dda-attachment.txt"
+    },
+    {
+      "test": "com.erp.tests.functional.invoice.InvoiceImportApiTest.concurrentAccountingMappingsStayUnique",
+      "name": "HTTP Request",
+      "file": "docs\\audits\\2026-11-24\\accounting-mapping-race-20261124-r1\\accounting-mapping-race-dev-20261124-r1\\8c513119-254a-4851-88da-496997214714-attachment.txt"
+    },
+    {
+      "test": "com.erp.tests.functional.invoice.InvoiceImportApiTest.concurrentAccountingMappingsStayUnique",
+      "name": "HTTP Response",
+      "file": "docs\\audits\\2026-11-24\\accounting-mapping-race-20261124-r1\\accounting-mapping-race-dev-20261124-r1\\945aa76e-fc4e-45ec-961f-f71d84241970-attachment.txt"
+    },
+    {
+      "test": "com.erp.tests.functional.invoice.InvoiceImportApiTest.xlsPreservesInvoiceValues",
+      "name": "Invoice parse response",
+      "file": "docs\\audits\\2026-11-24\\accounting-mapping-race-20261124-r1\\accounting-mapping-race-dev-20261124-r1\\f222fa81-297d-439c-9c5f-8ae4b946f4da-attachment.json"
+    },
+    {
+      "test": "com.erp.tests.functional.invoice.InvoiceImportApiTest.xlsxPreservesInvoiceValues",
+      "name": "Invoice parse response",
+      "file": "docs\\audits\\2026-11-24\\accounting-mapping-race-20261124-r1\\accounting-mapping-race-dev-20261124-r1\\734a08f9-fd67-4da5-a960-7b45d4c12292-attachment.json"
+    },
+    {
+      "test": "cleanupImport",
+      "name": "Cleanup resource 7429",
+      "file": "docs\\audits\\2026-11-24\\accounting-mapping-race-20261124-r1\\accounting-mapping-race-dev-20261124-r1\\15ea5919-bbb5-4ee9-bc83-936e650a6c87-attachment.txt"
+    },
+    {
+      "test": "cleanupImport",
+      "name": "Cleanup resource 7430",
+      "file": "docs\\audits\\2026-11-24\\accounting-mapping-race-20261124-r1\\accounting-mapping-race-dev-20261124-r1\\b7682726-0e77-43f0-ad66-7e215b239a30-attachment.txt"
+    },
+    {
+      "test": "cleanupImport",
+      "name": "Cleanup storage 7562",
+      "file": "docs\\audits\\2026-11-24\\accounting-mapping-race-20261124-r1\\accounting-mapping-race-dev-20261124-r1\\15499532-82ea-45e2-9c64-b67d6ee945fa-attachment.txt"
+    },
+    {
+      "test": "cleanupImport",
+      "name": "Cleanup storage 7563",
+      "file": "docs\\audits\\2026-11-24\\accounting-mapping-race-20261124-r1\\accounting-mapping-race-dev-20261124-r1\\e0d91d05-339c-4e9a-ac10-23b6e72b2fe2-attachment.txt"
+    },
+    {
+      "test": "cleanupImport",
+      "name": "Cleanup storage 7564",
+      "file": "docs\\audits\\2026-11-24\\accounting-mapping-race-20261124-r1\\accounting-mapping-race-dev-20261124-r1\\45fafaa2-0834-4b7f-a8ec-13226012e101-attachment.txt"
+    },
+    {
+      "test": "cleanupImport",
+      "name": "HTTP Request",
+      "file": "docs\\audits\\2026-11-24\\accounting-mapping-race-20261124-r1\\accounting-mapping-race-dev-20261124-r1\\c99e1ec4-df5c-4b74-ac7e-a0d1588f246a-attachment.txt"
+    },
+    {
+      "test": "cleanupImport",
+      "name": "HTTP Response",
+      "file": "docs\\audits\\2026-11-24\\accounting-mapping-race-20261124-r1\\accounting-mapping-race-dev-20261124-r1\\5e2fb13d-a55d-4106-b78f-6d9f3561a53e-attachment.txt"
+    },
+    {
+      "test": "cleanupImport",
+      "name": "HTTP Request",
+      "file": "docs\\audits\\2026-11-24\\accounting-mapping-race-20261124-r1\\accounting-mapping-race-dev-20261124-r1\\e44cb7df-087e-48cf-9897-7c54e6b0f598-attachment.txt"
+    },
+    {
+      "test": "cleanupImport",
+      "name": "HTTP Response",
+      "file": "docs\\audits\\2026-11-24\\accounting-mapping-race-20261124-r1\\accounting-mapping-race-dev-20261124-r1\\554c7f14-ee15-4a3a-9456-3238eeff339c-attachment.txt"
+    },
+    {
+      "test": "cleanupImport",
+      "name": "HTTP Request",
+      "file": "docs\\audits\\2026-11-24\\accounting-mapping-race-20261124-r1\\accounting-mapping-race-dev-20261124-r1\\8de098e1-c135-450b-81c5-954c01a85d93-attachment.txt"
+    },
+    {
+      "test": "cleanupImport",
+      "name": "HTTP Response",
+      "file": "docs\\audits\\2026-11-24\\accounting-mapping-race-20261124-r1\\accounting-mapping-race-dev-20261124-r1\\462a7fb2-50c9-4fc9-9c96-dcb70f9e9126-attachment.txt"
+    },
+    {
+      "test": "cleanupImport",
+      "name": "HTTP Request",
+      "file": "docs\\audits\\2026-11-24\\accounting-mapping-race-20261124-r1\\accounting-mapping-race-dev-20261124-r1\\8a70f8c1-0706-41d7-8586-6575ce7041e0-attachment.txt"
+    },
+    {
+      "test": "cleanupImport",
+      "name": "HTTP Response",
+      "file": "docs\\audits\\2026-11-24\\accounting-mapping-race-20261124-r1\\accounting-mapping-race-dev-20261124-r1\\236bb524-4624-40cf-94f3-9612b1695bf3-attachment.txt"
+    },
+    {
+      "test": "cleanupImport",
+      "name": "HTTP Request",
+      "file": "docs\\audits\\2026-11-24\\accounting-mapping-race-20261124-r1\\accounting-mapping-race-dev-20261124-r1\\b364e235-8f2e-486e-92e6-b43ed33b1a0f-attachment.txt"
+    },
+    {
+      "test": "cleanupImport",
+      "name": "HTTP Response",
+      "file": "docs\\audits\\2026-11-24\\accounting-mapping-race-20261124-r1\\accounting-mapping-race-dev-20261124-r1\\fcf18b28-d3f5-47cd-abbc-6180a20648a1-attachment.txt"
+    },
+    {
+      "test": "cleanupImport",
+      "name": "Cleanup resource 7425",
+      "file": "docs\\audits\\2026-11-24\\accounting-mapping-race-20261124-r1\\accounting-mapping-race-dev-20261124-r1\\98b35e74-3f48-49d5-b2ac-afecb3fe4303-attachment.txt"
+    },
+    {
+      "test": "cleanupImport",
+      "name": "Cleanup resource 7426",
+      "file": "docs\\audits\\2026-11-24\\accounting-mapping-race-20261124-r1\\accounting-mapping-race-dev-20261124-r1\\02921de8-3431-45fe-98d1-00d518ee8d00-attachment.txt"
+    },
+    {
+      "test": "cleanupImport",
+      "name": "Cleanup storage 7556",
+      "file": "docs\\audits\\2026-11-24\\accounting-mapping-race-20261124-r1\\accounting-mapping-race-dev-20261124-r1\\a90d8358-fe1e-4c1a-9dc0-e6b4fb9df9c7-attachment.txt"
+    },
+    {
+      "test": "cleanupImport",
+      "name": "Cleanup storage 7557",
+      "file": "docs\\audits\\2026-11-24\\accounting-mapping-race-20261124-r1\\accounting-mapping-race-dev-20261124-r1\\34cd62e2-448f-4558-b3c3-2398d1c2d5c6-attachment.txt"
+    },
+    {
+      "test": "cleanupImport",
+      "name": "Cleanup storage 7558",
+      "file": "docs\\audits\\2026-11-24\\accounting-mapping-race-20261124-r1\\accounting-mapping-race-dev-20261124-r1\\cb1fc38b-5efe-4bf0-a809-6edce25d8bcc-attachment.txt"
+    },
+    {
+      "test": "cleanupImport",
+      "name": "HTTP Request",
+      "file": "docs\\audits\\2026-11-24\\accounting-mapping-race-20261124-r1\\accounting-mapping-race-dev-20261124-r1\\f18155cc-5683-4aaa-9b49-44805cbe5102-attachment.txt"
+    },
+    {
+      "test": "cleanupImport",
+      "name": "HTTP Response",
+      "file": "docs\\audits\\2026-11-24\\accounting-mapping-race-20261124-r1\\accounting-mapping-race-dev-20261124-r1\\37e154db-04c5-4869-9a30-8e0df238ad26-attachment.txt"
+    },
+    {
+      "test": "cleanupImport",
+      "name": "HTTP Request",
+      "file": "docs\\audits\\2026-11-24\\accounting-mapping-race-20261124-r1\\accounting-mapping-race-dev-20261124-r1\\d8e43bfc-594f-48bc-a878-09eea5159ac1-attachment.txt"
+    },
+    {
+      "test": "cleanupImport",
+      "name": "HTTP Response",
+      "file": "docs\\audits\\2026-11-24\\accounting-mapping-race-20261124-r1\\accounting-mapping-race-dev-20261124-r1\\11dfb2be-5cb7-4780-85dd-48935374cf5e-attachment.txt"
+    },
+    {
+      "test": "cleanupImport",
+      "name": "HTTP Request",
+      "file": "docs\\audits\\2026-11-24\\accounting-mapping-race-20261124-r1\\accounting-mapping-race-dev-20261124-r1\\ad81f3ec-1fa3-4876-aab8-5e50b248df9d-attachment.txt"
+    },
+    {
+      "test": "cleanupImport",
+      "name": "HTTP Response",
+      "file": "docs\\audits\\2026-11-24\\accounting-mapping-race-20261124-r1\\accounting-mapping-race-dev-20261124-r1\\527ceab3-795f-4ce1-bd1d-2a0ce8724c4f-attachment.txt"
+    },
+    {
+      "test": "cleanupImport",
+      "name": "HTTP Request",
+      "file": "docs\\audits\\2026-11-24\\accounting-mapping-race-20261124-r1\\accounting-mapping-race-dev-20261124-r1\\5deda468-9113-47ac-91ef-f01ca2ab53b6-attachment.txt"
+    },
+    {
+      "test": "cleanupImport",
+      "name": "HTTP Response",
+      "file": "docs\\audits\\2026-11-24\\accounting-mapping-race-20261124-r1\\accounting-mapping-race-dev-20261124-r1\\0e3871ef-3137-4819-8302-5aef79c5d1fa-attachment.txt"
+    },
+    {
+      "test": "cleanupImport",
+      "name": "Cleanup resource 7435",
+      "file": "docs\\audits\\2026-11-24\\accounting-mapping-race-20261124-r1\\accounting-mapping-race-dev-20261124-r1\\0e6520b6-64f7-4253-8c97-36cf1a84dab0-attachment.txt"
+    },
+    {
+      "test": "cleanupImport",
+      "name": "Cleanup resource 7436",
+      "file": "docs\\audits\\2026-11-24\\accounting-mapping-race-20261124-r1\\accounting-mapping-race-dev-20261124-r1\\1de8e052-4059-4257-91bd-1f4ab2bd491d-attachment.txt"
+    },
+    {
+      "test": "cleanupImport",
+      "name": "Cleanup storage 7571",
+      "file": "docs\\audits\\2026-11-24\\accounting-mapping-race-20261124-r1\\accounting-mapping-race-dev-20261124-r1\\0ec318b0-744b-49b2-a530-028a8032cfd6-attachment.txt"
+    },
+    {
+      "test": "cleanupImport",
+      "name": "Cleanup storage 7572",
+      "file": "docs\\audits\\2026-11-24\\accounting-mapping-race-20261124-r1\\accounting-mapping-race-dev-20261124-r1\\51450f59-c685-46e8-8805-e30a8aea3e06-attachment.txt"
+    },
+    {
+      "test": "cleanupImport",
+      "name": "Cleanup storage 7573",
+      "file": "docs\\audits\\2026-11-24\\accounting-mapping-race-20261124-r1\\accounting-mapping-race-dev-20261124-r1\\717373d4-6e01-4f1b-bced-ba364f42b92b-attachment.txt"
+    },
+    {
+      "test": "cleanupImport",
+      "name": "HTTP Request",
+      "file": "docs\\audits\\2026-11-24\\accounting-mapping-race-20261124-r1\\accounting-mapping-race-dev-20261124-r1\\db66ba90-22e5-40d3-a082-2adec6ea0e05-attachment.txt"
+    },
+    {
+      "test": "cleanupImport",
+      "name": "HTTP Response",
+      "file": "docs\\audits\\2026-11-24\\accounting-mapping-race-20261124-r1\\accounting-mapping-race-dev-20261124-r1\\82470ac9-bf50-4537-b70b-2c26ad74aa62-attachment.txt"
+    },
+    {
+      "test": "cleanupImport",
+      "name": "HTTP Request",
+      "file": "docs\\audits\\2026-11-24\\accounting-mapping-race-20261124-r1\\accounting-mapping-race-dev-20261124-r1\\243c16a9-f557-4433-b7a7-e0f5058ee78a-attachment.txt"
+    },
+    {
+      "test": "cleanupImport",
+      "name": "HTTP Response",
+      "file": "docs\\audits\\2026-11-24\\accounting-mapping-race-20261124-r1\\accounting-mapping-race-dev-20261124-r1\\61482594-bd7a-494c-8979-2c6f854cfa84-attachment.txt"
+    },
+    {
+      "test": "cleanupImport",
+      "name": "HTTP Request",
+      "file": "docs\\audits\\2026-11-24\\accounting-mapping-race-20261124-r1\\accounting-mapping-race-dev-20261124-r1\\f74e62bb-a612-49da-9f19-c5a90d58917f-attachment.txt"
+    },
+    {
+      "test": "cleanupImport",
+      "name": "HTTP Response",
+      "file": "docs\\audits\\2026-11-24\\accounting-mapping-race-20261124-r1\\accounting-mapping-race-dev-20261124-r1\\89f3cb4c-85b0-42c7-8cfe-3c58be87cafc-attachment.txt"
+    },
+    {
+      "test": "cleanupImport",
+      "name": "HTTP Request",
+      "file": "docs\\audits\\2026-11-24\\accounting-mapping-race-20261124-r1\\accounting-mapping-race-dev-20261124-r1\\705f3cfe-ebb2-418e-8636-dab9a768e2ca-attachment.txt"
+    },
+    {
+      "test": "cleanupImport",
+      "name": "HTTP Response",
+      "file": "docs\\audits\\2026-11-24\\accounting-mapping-race-20261124-r1\\accounting-mapping-race-dev-20261124-r1\\8423440f-f4a3-42e0-abd2-c83f5b791463-attachment.txt"
+    },
+    {
+      "test": "cleanupImport",
+      "name": "Cleanup resource 7421",
+      "file": "docs\\audits\\2026-11-24\\accounting-mapping-race-20261124-r1\\accounting-mapping-race-dev-20261124-r1\\b555e839-191c-410d-a621-cbb14552ac83-attachment.txt"
+    },
+    {
+      "test": "cleanupImport",
+      "name": "Cleanup resource 7422",
+      "file": "docs\\audits\\2026-11-24\\accounting-mapping-race-20261124-r1\\accounting-mapping-race-dev-20261124-r1\\b6cfdd7a-8c70-4919-bdd9-3e851bbef743-attachment.txt"
+    },
+    {
+      "test": "cleanupImport",
+      "name": "Cleanup storage 7550",
+      "file": "docs\\audits\\2026-11-24\\accounting-mapping-race-20261124-r1\\accounting-mapping-race-dev-20261124-r1\\4fb7f043-301e-4241-b588-b0ad7e31d403-attachment.txt"
+    },
+    {
+      "test": "cleanupImport",
+      "name": "Cleanup storage 7551",
+      "file": "docs\\audits\\2026-11-24\\accounting-mapping-race-20261124-r1\\accounting-mapping-race-dev-20261124-r1\\687ec40d-89ae-43ec-ae94-fff844be162a-attachment.txt"
+    },
+    {
+      "test": "cleanupImport",
+      "name": "Cleanup storage 7552",
+      "file": "docs\\audits\\2026-11-24\\accounting-mapping-race-20261124-r1\\accounting-mapping-race-dev-20261124-r1\\aca1e4ce-071d-461c-9884-a23eee320cf1-attachment.txt"
+    },
+    {
+      "test": "cleanupImport",
+      "name": "HTTP Request",
+      "file": "docs\\audits\\2026-11-24\\accounting-mapping-race-20261124-r1\\accounting-mapping-race-dev-20261124-r1\\7530ab2d-3a11-44f0-aed8-2594b76e4583-attachment.txt"
+    },
+    {
+      "test": "cleanupImport",
+      "name": "HTTP Response",
+      "file": "docs\\audits\\2026-11-24\\accounting-mapping-race-20261124-r1\\accounting-mapping-race-dev-20261124-r1\\07a984f1-252d-451f-8cdd-f9febe36f3e3-attachment.txt"
+    },
+    {
+      "test": "cleanupImport",
+      "name": "HTTP Request",
+      "file": "docs\\audits\\2026-11-24\\accounting-mapping-race-20261124-r1\\accounting-mapping-race-dev-20261124-r1\\0aa0bf19-a560-481f-9ccd-a367cb217773-attachment.txt"
+    },
+    {
+      "test": "cleanupImport",
+      "name": "HTTP Response",
+      "file": "docs\\audits\\2026-11-24\\accounting-mapping-race-20261124-r1\\accounting-mapping-race-dev-20261124-r1\\e817b14d-ddfc-48f4-a800-bf02e53b12aa-attachment.txt"
+    },
+    {
+      "test": "cleanupImport",
+      "name": "HTTP Request",
+      "file": "docs\\audits\\2026-11-24\\accounting-mapping-race-20261124-r1\\accounting-mapping-race-dev-20261124-r1\\9985a1e2-6c9f-4a9b-ad84-41bb8b10d775-attachment.txt"
+    },
+    {
+      "test": "cleanupImport",
+      "name": "HTTP Response",
+      "file": "docs\\audits\\2026-11-24\\accounting-mapping-race-20261124-r1\\accounting-mapping-race-dev-20261124-r1\\429cec83-29a9-4221-85d5-7551e2f7b363-attachment.txt"
+    },
+    {
+      "test": "cleanupImport",
+      "name": "HTTP Request",
+      "file": "docs\\audits\\2026-11-24\\accounting-mapping-race-20261124-r1\\accounting-mapping-race-dev-20261124-r1\\19795ff9-689f-476e-9089-fbec1f630f72-attachment.txt"
+    },
+    {
+      "test": "cleanupImport",
+      "name": "HTTP Response",
+      "file": "docs\\audits\\2026-11-24\\accounting-mapping-race-20261124-r1\\accounting-mapping-race-dev-20261124-r1\\f90308be-df12-44fd-8707-66ff89dd1eaa-attachment.txt"
+    },
+    {
+      "test": "cleanupImport",
+      "name": "Cleanup resource 7413",
+      "file": "docs\\audits\\2026-11-24\\accounting-mapping-race-20261124-r1\\accounting-mapping-race-dev-20261124-r1\\060ae0c5-77f0-4f56-8db7-a7ead7fd81f6-attachment.txt"
+    },
+    {
+      "test": "cleanupImport",
+      "name": "Cleanup resource 7414",
+      "file": "docs\\audits\\2026-11-24\\accounting-mapping-race-20261124-r1\\accounting-mapping-race-dev-20261124-r1\\ebac988a-20cc-47be-ae6b-747b2422ca84-attachment.txt"
+    },
+    {
+      "test": "cleanupImport",
+      "name": "Cleanup storage 7538",
+      "file": "docs\\audits\\2026-11-24\\accounting-mapping-race-20261124-r1\\accounting-mapping-race-dev-20261124-r1\\3d3af94e-b7c3-4ae9-bb07-24dab47e37ba-attachment.txt"
+    },
+    {
+      "test": "cleanupImport",
+      "name": "Cleanup storage 7539",
+      "file": "docs\\audits\\2026-11-24\\accounting-mapping-race-20261124-r1\\accounting-mapping-race-dev-20261124-r1\\f8734d49-7e43-4a74-8e35-030b6b39fcde-attachment.txt"
+    },
+    {
+      "test": "cleanupImport",
+      "name": "Cleanup storage 7540",
+      "file": "docs\\audits\\2026-11-24\\accounting-mapping-race-20261124-r1\\accounting-mapping-race-dev-20261124-r1\\327176a1-c29c-488d-86ed-1b844fb86ba6-attachment.txt"
+    },
+    {
+      "test": "cleanupImport",
+      "name": "HTTP Request",
+      "file": "docs\\audits\\2026-11-24\\accounting-mapping-race-20261124-r1\\accounting-mapping-race-dev-20261124-r1\\fb9af8d2-3ffd-48ce-b7e9-77e225eaa2f5-attachment.txt"
+    },
+    {
+      "test": "cleanupImport",
+      "name": "HTTP Response",
+      "file": "docs\\audits\\2026-11-24\\accounting-mapping-race-20261124-r1\\accounting-mapping-race-dev-20261124-r1\\d375d6f5-5768-4ca1-81ce-c49f8f5bf195-attachment.txt"
+    },
+    {
+      "test": "cleanupImport",
+      "name": "HTTP Request",
+      "file": "docs\\audits\\2026-11-24\\accounting-mapping-race-20261124-r1\\accounting-mapping-race-dev-20261124-r1\\53609d6f-1db2-402f-8884-c775b9f989bc-attachment.txt"
+    },
+    {
+      "test": "cleanupImport",
+      "name": "HTTP Response",
+      "file": "docs\\audits\\2026-11-24\\accounting-mapping-race-20261124-r1\\accounting-mapping-race-dev-20261124-r1\\b15312ee-986f-4b61-907c-9add1a5ac41f-attachment.txt"
+    },
+    {
+      "test": "cleanupImport",
+      "name": "HTTP Request",
+      "file": "docs\\audits\\2026-11-24\\accounting-mapping-race-20261124-r1\\accounting-mapping-race-dev-20261124-r1\\991b103a-f30f-4086-a857-51b60695ee8b-attachment.txt"
+    },
+    {
+      "test": "cleanupImport",
+      "name": "HTTP Response",
+      "file": "docs\\audits\\2026-11-24\\accounting-mapping-race-20261124-r1\\accounting-mapping-race-dev-20261124-r1\\5000d5b8-15ea-4bec-b0fc-bf140c3cb46a-attachment.txt"
+    },
+    {
+      "test": "cleanupImport",
+      "name": "HTTP Request",
+      "file": "docs\\audits\\2026-11-24\\accounting-mapping-race-20261124-r1\\accounting-mapping-race-dev-20261124-r1\\b4119827-158a-41a3-9f44-fd3e7bba29ad-attachment.txt"
+    },
+    {
+      "test": "cleanupImport",
+      "name": "HTTP Response",
+      "file": "docs\\audits\\2026-11-24\\accounting-mapping-race-20261124-r1\\accounting-mapping-race-dev-20261124-r1\\b42be14e-e3c4-46fe-9141-36640d49461e-attachment.txt"
+    },
+    {
+      "test": "cleanupImport",
+      "name": "Cleanup resource 7423",
+      "file": "docs\\audits\\2026-11-24\\accounting-mapping-race-20261124-r1\\accounting-mapping-race-dev-20261124-r1\\d55518dc-385f-495c-9cd7-f1169f0caa99-attachment.txt"
+    },
+    {
+      "test": "cleanupImport",
+      "name": "Cleanup resource 7424",
+      "file": "docs\\audits\\2026-11-24\\accounting-mapping-race-20261124-r1\\accounting-mapping-race-dev-20261124-r1\\32f207bc-b265-4d1c-a7bd-dc7c0a6b24dd-attachment.txt"
+    },
+    {
+      "test": "cleanupImport",
+      "name": "Cleanup storage 7553",
+      "file": "docs\\audits\\2026-11-24\\accounting-mapping-race-20261124-r1\\accounting-mapping-race-dev-20261124-r1\\da8a73a1-dd25-4970-b661-bf364c000d57-attachment.txt"
+    },
+    {
+      "test": "cleanupImport",
+      "name": "Cleanup storage 7554",
+      "file": "docs\\audits\\2026-11-24\\accounting-mapping-race-20261124-r1\\accounting-mapping-race-dev-20261124-r1\\7a67a0da-ec06-4632-8445-f3618ca422d3-attachment.txt"
+    },
+    {
+      "test": "cleanupImport",
+      "name": "Cleanup storage 7555",
+      "file": "docs\\audits\\2026-11-24\\accounting-mapping-race-20261124-r1\\accounting-mapping-race-dev-20261124-r1\\f8673395-c0b1-4c9f-be5f-f1c59e822a60-attachment.txt"
+    },
+    {
+      "test": "cleanupImport",
+      "name": "HTTP Request",
+      "file": "docs\\audits\\2026-11-24\\accounting-mapping-race-20261124-r1\\accounting-mapping-race-dev-20261124-r1\\6d15047a-a44f-4a8a-91af-35d4a881ccb4-attachment.txt"
+    },
+    {
+      "test": "cleanupImport",
+      "name": "HTTP Response",
+      "file": "docs\\audits\\2026-11-24\\accounting-mapping-race-20261124-r1\\accounting-mapping-race-dev-20261124-r1\\16d93d19-434c-45d4-b6b8-8f3849ea2398-attachment.txt"
+    },
+    {
+      "test": "cleanupImport",
+      "name": "HTTP Request",
+      "file": "docs\\audits\\2026-11-24\\accounting-mapping-race-20261124-r1\\accounting-mapping-race-dev-20261124-r1\\730fb9fa-5c5e-4e09-8a8c-779934223040-attachment.txt"
+    },
+    {
+      "test": "cleanupImport",
+      "name": "HTTP Response",
+      "file": "docs\\audits\\2026-11-24\\accounting-mapping-race-20261124-r1\\accounting-mapping-race-dev-20261124-r1\\b2cf583e-c5c0-44a8-b916-a2a3568e3856-attachment.txt"
+    },
+    {
+      "test": "cleanupImport",
+      "name": "HTTP Request",
+      "file": "docs\\audits\\2026-11-24\\accounting-mapping-race-20261124-r1\\accounting-mapping-race-dev-20261124-r1\\9f2e54b2-32ae-4631-80f9-7b08ad7453ee-attachment.txt"
+    },
+    {
+      "test": "cleanupImport",
+      "name": "HTTP Response",
+      "file": "docs\\audits\\2026-11-24\\accounting-mapping-race-20261124-r1\\accounting-mapping-race-dev-20261124-r1\\a5998cbf-e5ff-40ed-9481-4b5d80db0a3c-attachment.txt"
+    },
+    {
+      "test": "cleanupImport",
+      "name": "HTTP Request",
+      "file": "docs\\audits\\2026-11-24\\accounting-mapping-race-20261124-r1\\accounting-mapping-race-dev-20261124-r1\\86ae404d-d52c-430e-b4fd-790353404b55-attachment.txt"
+    },
+    {
+      "test": "cleanupImport",
+      "name": "HTTP Response",
+      "file": "docs\\audits\\2026-11-24\\accounting-mapping-race-20261124-r1\\accounting-mapping-race-dev-20261124-r1\\479de513-20b6-44fc-8ea8-922005807f36-attachment.txt"
+    },
+    {
+      "test": "cleanupImport",
+      "name": "Cleanup resource 7407",
+      "file": "docs\\audits\\2026-11-24\\accounting-mapping-race-20261124-r1\\accounting-mapping-race-dev-20261124-r1\\a6efb267-3cf6-45db-b895-4bf19b5e6b0c-attachment.txt"
+    },
+    {
+      "test": "cleanupImport",
+      "name": "Cleanup resource 7408",
+      "file": "docs\\audits\\2026-11-24\\accounting-mapping-race-20261124-r1\\accounting-mapping-race-dev-20261124-r1\\6ac0b85d-0d9a-4543-bb9f-ff67818e8a94-attachment.txt"
+    },
+    {
+      "test": "cleanupImport",
+      "name": "Cleanup storage 7529",
+      "file": "docs\\audits\\2026-11-24\\accounting-mapping-race-20261124-r1\\accounting-mapping-race-dev-20261124-r1\\b58bc2cc-4f8e-4825-9c1c-2cd5b37ddb5e-attachment.txt"
+    },
+    {
+      "test": "cleanupImport",
+      "name": "Cleanup storage 7530",
+      "file": "docs\\audits\\2026-11-24\\accounting-mapping-race-20261124-r1\\accounting-mapping-race-dev-20261124-r1\\f129b360-34ab-4955-a3b1-a5cd63d61133-attachment.txt"
+    },
+    {
+      "test": "cleanupImport",
+      "name": "Cleanup storage 7531",
+      "file": "docs\\audits\\2026-11-24\\accounting-mapping-race-20261124-r1\\accounting-mapping-race-dev-20261124-r1\\262dc2cc-97c7-4c8c-a393-60e5a4e8bfe9-attachment.txt"
+    },
+    {
+      "test": "cleanupImport",
+      "name": "HTTP Request",
+      "file": "docs\\audits\\2026-11-24\\accounting-mapping-race-20261124-r1\\accounting-mapping-race-dev-20261124-r1\\c381ddc6-6e16-428c-8ef4-3cb067710094-attachment.txt"
+    },
+    {
+      "test": "cleanupImport",
+      "name": "HTTP Response",
+      "file": "docs\\audits\\2026-11-24\\accounting-mapping-race-20261124-r1\\accounting-mapping-race-dev-20261124-r1\\81f769fc-743b-42b2-bc7c-a887c3940ebf-attachment.txt"
+    },
+    {
+      "test": "cleanupImport",
+      "name": "HTTP Request",
+      "file": "docs\\audits\\2026-11-24\\accounting-mapping-race-20261124-r1\\accounting-mapping-race-dev-20261124-r1\\06b8b78c-6f89-4c86-83c5-4999352034ab-attachment.txt"
+    },
+    {
+      "test": "cleanupImport",
+      "name": "HTTP Response",
+      "file": "docs\\audits\\2026-11-24\\accounting-mapping-race-20261124-r1\\accounting-mapping-race-dev-20261124-r1\\8ea8bcbe-d3b6-4980-b885-c7dbba713a19-attachment.txt"
+    },
+    {
+      "test": "cleanupImport",
+      "name": "HTTP Request",
+      "file": "docs\\audits\\2026-11-24\\accounting-mapping-race-20261124-r1\\accounting-mapping-race-dev-20261124-r1\\26f8b149-f7e6-4243-adfa-80de13aef68e-attachment.txt"
+    },
+    {
+      "test": "cleanupImport",
+      "name": "HTTP Response",
+      "file": "docs\\audits\\2026-11-24\\accounting-mapping-race-20261124-r1\\accounting-mapping-race-dev-20261124-r1\\9824e12b-6908-4c32-b7ac-90a46ab0d8cb-attachment.txt"
+    },
+    {
+      "test": "cleanupImport",
+      "name": "HTTP Request",
+      "file": "docs\\audits\\2026-11-24\\accounting-mapping-race-20261124-r1\\accounting-mapping-race-dev-20261124-r1\\f2d12bcf-31e6-416c-a994-8fd462b4676d-attachment.txt"
+    },
+    {
+      "test": "cleanupImport",
+      "name": "HTTP Response",
+      "file": "docs\\audits\\2026-11-24\\accounting-mapping-race-20261124-r1\\accounting-mapping-race-dev-20261124-r1\\946d9575-7fcc-4af0-8b85-904dbc909141-attachment.txt"
+    },
+    {
+      "test": "cleanupImport",
+      "name": "HTTP Request",
+      "file": "docs\\audits\\2026-11-24\\accounting-mapping-race-20261124-r1\\accounting-mapping-race-dev-20261124-r1\\28e0c3b6-0e80-4b6d-b84d-09fa607f2b8a-attachment.txt"
+    },
+    {
+      "test": "cleanupImport",
+      "name": "HTTP Response",
+      "file": "docs\\audits\\2026-11-24\\accounting-mapping-race-20261124-r1\\accounting-mapping-race-dev-20261124-r1\\2749e0b3-edab-45df-9202-2016ac0650d4-attachment.txt"
+    },
+    {
+      "test": "cleanupImport",
+      "name": "Cleanup resource 7411",
+      "file": "docs\\audits\\2026-11-24\\accounting-mapping-race-20261124-r1\\accounting-mapping-race-dev-20261124-r1\\4759c60e-dd2c-4da2-867f-752966a6a9a0-attachment.txt"
+    },
+    {
+      "test": "cleanupImport",
+      "name": "Cleanup resource 7412",
+      "file": "docs\\audits\\2026-11-24\\accounting-mapping-race-20261124-r1\\accounting-mapping-race-dev-20261124-r1\\23e97370-6632-405a-9183-fb36cee6b9ca-attachment.txt"
+    },
+    {
+      "test": "cleanupImport",
+      "name": "Cleanup storage 7535",
+      "file": "docs\\audits\\2026-11-24\\accounting-mapping-race-20261124-r1\\accounting-mapping-race-dev-20261124-r1\\b6307db6-95d4-48d4-8893-b6f7d4d323e3-attachment.txt"
+    },
+    {
+      "test": "cleanupImport",
+      "name": "Cleanup storage 7536",
+      "file": "docs\\audits\\2026-11-24\\accounting-mapping-race-20261124-r1\\accounting-mapping-race-dev-20261124-r1\\483a332b-2227-48fe-8abe-9114dad69b80-attachment.txt"
+    },
+    {
+      "test": "cleanupImport",
+      "name": "Cleanup storage 7537",
+      "file": "docs\\audits\\2026-11-24\\accounting-mapping-race-20261124-r1\\accounting-mapping-race-dev-20261124-r1\\f12ceb0d-0ede-4127-b0fa-6357f68f6008-attachment.txt"
+    },
+    {
+      "test": "cleanupImport",
+      "name": "HTTP Request",
+      "file": "docs\\audits\\2026-11-24\\accounting-mapping-race-20261124-r1\\accounting-mapping-race-dev-20261124-r1\\75e906db-704d-4d19-a117-b95591664d5b-attachment.txt"
+    },
+    {
+      "test": "cleanupImport",
+      "name": "HTTP Response",
+      "file": "docs\\audits\\2026-11-24\\accounting-mapping-race-20261124-r1\\accounting-mapping-race-dev-20261124-r1\\0d5a4fa9-f91e-43f3-823e-cc3293a4e465-attachment.txt"
+    },
+    {
+      "test": "cleanupImport",
+      "name": "HTTP Request",
+      "file": "docs\\audits\\2026-11-24\\accounting-mapping-race-20261124-r1\\accounting-mapping-race-dev-20261124-r1\\c5784d64-cdc1-4d3c-b3db-b0a8ca116444-attachment.txt"
+    },
+    {
+      "test": "cleanupImport",
+      "name": "HTTP Response",
+      "file": "docs\\audits\\2026-11-24\\accounting-mapping-race-20261124-r1\\accounting-mapping-race-dev-20261124-r1\\f3946023-9bd1-4805-a4a4-a4820d8e53c3-attachment.txt"
+    },
+    {
+      "test": "cleanupImport",
+      "name": "HTTP Request",
+      "file": "docs\\audits\\2026-11-24\\accounting-mapping-race-20261124-r1\\accounting-mapping-race-dev-20261124-r1\\b2933e00-9190-48ec-9930-1b8159d9debe-attachment.txt"
+    },
+    {
+      "test": "cleanupImport",
+      "name": "HTTP Response",
+      "file": "docs\\audits\\2026-11-24\\accounting-mapping-race-20261124-r1\\accounting-mapping-race-dev-20261124-r1\\ecf58a5b-2672-4196-bff8-d81bf13e0ae8-attachment.txt"
+    },
+    {
+      "test": "cleanupImport",
+      "name": "HTTP Request",
+      "file": "docs\\audits\\2026-11-24\\accounting-mapping-race-20261124-r1\\accounting-mapping-race-dev-20261124-r1\\80395c69-3b16-4deb-9d92-b1ea514f65fe-attachment.txt"
+    },
+    {
+      "test": "cleanupImport",
+      "name": "HTTP Response",
+      "file": "docs\\audits\\2026-11-24\\accounting-mapping-race-20261124-r1\\accounting-mapping-race-dev-20261124-r1\\cfd9ee64-0917-4abd-a6ab-803be99acf67-attachment.txt"
+    },
+    {
+      "test": "cleanupImport",
+      "name": "HTTP Request",
+      "file": "docs\\audits\\2026-11-24\\accounting-mapping-race-20261124-r1\\accounting-mapping-race-dev-20261124-r1\\52c7081e-06e1-446d-8f58-0d14b071996b-attachment.txt"
+    },
+    {
+      "test": "cleanupImport",
+      "name": "HTTP Response",
+      "file": "docs\\audits\\2026-11-24\\accounting-mapping-race-20261124-r1\\accounting-mapping-race-dev-20261124-r1\\46f2bb01-ed39-4cdf-b292-443117469564-attachment.txt"
+    },
+    {
+      "test": "cleanupImport",
+      "name": "HTTP Request",
+      "file": "docs\\audits\\2026-11-24\\accounting-mapping-race-20261124-r1\\accounting-mapping-race-dev-20261124-r1\\52a5676b-376a-41d5-b9da-8aa7c3fb53d3-attachment.txt"
+    },
+    {
+      "test": "cleanupImport",
+      "name": "HTTP Response",
+      "file": "docs\\audits\\2026-11-24\\accounting-mapping-race-20261124-r1\\accounting-mapping-race-dev-20261124-r1\\09ae0b5b-1efe-4a9b-8160-5bd7c2c8bada-attachment.txt"
+    },
+    {
+      "test": "cleanupImport",
+      "name": "HTTP Request",
+      "file": "docs\\audits\\2026-11-24\\accounting-mapping-race-20261124-r1\\accounting-mapping-race-dev-20261124-r1\\fc28ba66-39cb-4acd-b01d-5581ac62353f-attachment.txt"
+    },
+    {
+      "test": "cleanupImport",
+      "name": "HTTP Response",
+      "file": "docs\\audits\\2026-11-24\\accounting-mapping-race-20261124-r1\\accounting-mapping-race-dev-20261124-r1\\7b97f698-f3eb-47cc-b634-5ea2f364b5ff-attachment.txt"
+    },
+    {
+      "test": "cleanupImport",
+      "name": "Cleanup resource 7431",
+      "file": "docs\\audits\\2026-11-24\\accounting-mapping-race-20261124-r1\\accounting-mapping-race-dev-20261124-r1\\2d4ead74-9b32-46d7-9f16-1136022cf6b6-attachment.txt"
+    },
+    {
+      "test": "cleanupImport",
+      "name": "Cleanup resource 7432",
+      "file": "docs\\audits\\2026-11-24\\accounting-mapping-race-20261124-r1\\accounting-mapping-race-dev-20261124-r1\\a309d3d3-1649-4d01-8364-22ec8cabc076-attachment.txt"
+    },
+    {
+      "test": "cleanupImport",
+      "name": "Cleanup storage 7565",
+      "file": "docs\\audits\\2026-11-24\\accounting-mapping-race-20261124-r1\\accounting-mapping-race-dev-20261124-r1\\236249d7-9ec3-4ae8-9c47-68a72971ba58-attachment.txt"
+    },
+    {
+      "test": "cleanupImport",
+      "name": "Cleanup storage 7566",
+      "file": "docs\\audits\\2026-11-24\\accounting-mapping-race-20261124-r1\\accounting-mapping-race-dev-20261124-r1\\66034f5e-0d20-4721-b4c3-ca1030407735-attachment.txt"
+    },
+    {
+      "test": "cleanupImport",
+      "name": "Cleanup storage 7567",
+      "file": "docs\\audits\\2026-11-24\\accounting-mapping-race-20261124-r1\\accounting-mapping-race-dev-20261124-r1\\a3dbbc63-b68b-48a2-908f-479661d97c3a-attachment.txt"
+    },
+    {
+      "test": "cleanupImport",
+      "name": "HTTP Request",
+      "file": "docs\\audits\\2026-11-24\\accounting-mapping-race-20261124-r1\\accounting-mapping-race-dev-20261124-r1\\3d5db211-16c4-4d17-ac2a-5573f0e2249b-attachment.txt"
+    },
+    {
+      "test": "cleanupImport",
+      "name": "HTTP Response",
+      "file": "docs\\audits\\2026-11-24\\accounting-mapping-race-20261124-r1\\accounting-mapping-race-dev-20261124-r1\\cb6f536d-d62f-4d20-98e2-859be3e491c2-attachment.txt"
+    },
+    {
+      "test": "cleanupImport",
+      "name": "HTTP Request",
+      "file": "docs\\audits\\2026-11-24\\accounting-mapping-race-20261124-r1\\accounting-mapping-race-dev-20261124-r1\\b71b28ba-f15f-49d6-91c9-9b91a4c98afb-attachment.txt"
+    },
+    {
+      "test": "cleanupImport",
+      "name": "HTTP Response",
+      "file": "docs\\audits\\2026-11-24\\accounting-mapping-race-20261124-r1\\accounting-mapping-race-dev-20261124-r1\\73dcbe64-14a9-4dea-b897-e3b61cb838bf-attachment.txt"
+    },
+    {
+      "test": "cleanupImport",
+      "name": "HTTP Request",
+      "file": "docs\\audits\\2026-11-24\\accounting-mapping-race-20261124-r1\\accounting-mapping-race-dev-20261124-r1\\b9ce8d0e-e66f-4674-8e6c-b3e530203ff0-attachment.txt"
+    },
+    {
+      "test": "cleanupImport",
+      "name": "HTTP Response",
+      "file": "docs\\audits\\2026-11-24\\accounting-mapping-race-20261124-r1\\accounting-mapping-race-dev-20261124-r1\\c245fb01-4ac3-4c61-94d7-9a70ff8c9454-attachment.txt"
+    },
+    {
+      "test": "cleanupImport",
+      "name": "HTTP Request",
+      "file": "docs\\audits\\2026-11-24\\accounting-mapping-race-20261124-r1\\accounting-mapping-race-dev-20261124-r1\\3365dfcd-e639-45c4-90d7-4ebe35a39c01-attachment.txt"
+    },
+    {
+      "test": "cleanupImport",
+      "name": "HTTP Response",
+      "file": "docs\\audits\\2026-11-24\\accounting-mapping-race-20261124-r1\\accounting-mapping-race-dev-20261124-r1\\8cd1de41-f557-46d8-890b-4c1260cb0882-attachment.txt"
+    },
+    {
+      "test": "cleanupImport",
+      "name": "Cleanup resource 7409",
+      "file": "docs\\audits\\2026-11-24\\accounting-mapping-race-20261124-r1\\accounting-mapping-race-dev-20261124-r1\\697df32d-8ad7-47b7-8573-9ae9e9f5b315-attachment.txt"
+    },
+    {
+      "test": "cleanupImport",
+      "name": "Cleanup resource 7410",
+      "file": "docs\\audits\\2026-11-24\\accounting-mapping-race-20261124-r1\\accounting-mapping-race-dev-20261124-r1\\ce6c88e2-3f33-4bef-ac22-21b1b60652c5-attachment.txt"
+    },
+    {
+      "test": "cleanupImport",
+      "name": "Cleanup storage 7532",
+      "file": "docs\\audits\\2026-11-24\\accounting-mapping-race-20261124-r1\\accounting-mapping-race-dev-20261124-r1\\d6b744b5-d4fe-4e27-a929-dedd759cd4e4-attachment.txt"
+    },
+    {
+      "test": "cleanupImport",
+      "name": "Cleanup storage 7533",
+      "file": "docs\\audits\\2026-11-24\\accounting-mapping-race-20261124-r1\\accounting-mapping-race-dev-20261124-r1\\868b4f92-55a4-46d7-ac96-ccc5b501a693-attachment.txt"
+    },
+    {
+      "test": "cleanupImport",
+      "name": "Cleanup storage 7534",
+      "file": "docs\\audits\\2026-11-24\\accounting-mapping-race-20261124-r1\\accounting-mapping-race-dev-20261124-r1\\b3338446-95f0-4fb6-ae5e-2cffa61698b5-attachment.txt"
+    },
+    {
+      "test": "cleanupImport",
+      "name": "HTTP Request",
+      "file": "docs\\audits\\2026-11-24\\accounting-mapping-race-20261124-r1\\accounting-mapping-race-dev-20261124-r1\\0e802ebd-1320-4d4c-90d2-35f72ca69d43-attachment.txt"
+    },
+    {
+      "test": "cleanupImport",
+      "name": "HTTP Response",
+      "file": "docs\\audits\\2026-11-24\\accounting-mapping-race-20261124-r1\\accounting-mapping-race-dev-20261124-r1\\767b03bc-a185-4a57-b68e-c7b4e3941a58-attachment.txt"
+    },
+    {
+      "test": "cleanupImport",
+      "name": "HTTP Request",
+      "file": "docs\\audits\\2026-11-24\\accounting-mapping-race-20261124-r1\\accounting-mapping-race-dev-20261124-r1\\6b58665a-e64d-4cfd-8655-7bbdfd2fcd24-attachment.txt"
+    },
+    {
+      "test": "cleanupImport",
+      "name": "HTTP Response",
+      "file": "docs\\audits\\2026-11-24\\accounting-mapping-race-20261124-r1\\accounting-mapping-race-dev-20261124-r1\\848e429d-053f-42ab-8791-8810cd37cda8-attachment.txt"
+    },
+    {
+      "test": "cleanupImport",
+      "name": "HTTP Request",
+      "file": "docs\\audits\\2026-11-24\\accounting-mapping-race-20261124-r1\\accounting-mapping-race-dev-20261124-r1\\822eb03c-16e4-4796-b0c9-7d25127c6a18-attachment.txt"
+    },
+    {
+      "test": "cleanupImport",
+      "name": "HTTP Response",
+      "file": "docs\\audits\\2026-11-24\\accounting-mapping-race-20261124-r1\\accounting-mapping-race-dev-20261124-r1\\c279462e-1c0c-4770-90ee-ebb8baff23d1-attachment.txt"
+    },
+    {
+      "test": "cleanupImport",
+      "name": "HTTP Request",
+      "file": "docs\\audits\\2026-11-24\\accounting-mapping-race-20261124-r1\\accounting-mapping-race-dev-20261124-r1\\72855434-f62b-4080-9bd2-7ba91305d7cc-attachment.txt"
+    },
+    {
+      "test": "cleanupImport",
+      "name": "HTTP Response",
+      "file": "docs\\audits\\2026-11-24\\accounting-mapping-race-20261124-r1\\accounting-mapping-race-dev-20261124-r1\\0ada6135-d428-4ee2-98d3-6f75eba828d6-attachment.txt"
+    },
+    {
+      "test": "cleanupImport",
+      "name": "Cleanup resource 7419",
+      "file": "docs\\audits\\2026-11-24\\accounting-mapping-race-20261124-r1\\accounting-mapping-race-dev-20261124-r1\\a5fee983-75c2-4a1e-98d3-624a4a6988b3-attachment.txt"
+    },
+    {
+      "test": "cleanupImport",
+      "name": "Cleanup resource 7420",
+      "file": "docs\\audits\\2026-11-24\\accounting-mapping-race-20261124-r1\\accounting-mapping-race-dev-20261124-r1\\b5ef28e8-ce90-4496-b91c-bdc216f5d3b0-attachment.txt"
+    },
+    {
+      "test": "cleanupImport",
+      "name": "Cleanup storage 7547",
+      "file": "docs\\audits\\2026-11-24\\accounting-mapping-race-20261124-r1\\accounting-mapping-race-dev-20261124-r1\\958cf372-d9ff-4289-8515-c73586dcad9e-attachment.txt"
+    },
+    {
+      "test": "cleanupImport",
+      "name": "Cleanup storage 7548",
+      "file": "docs\\audits\\2026-11-24\\accounting-mapping-race-20261124-r1\\accounting-mapping-race-dev-20261124-r1\\ab9f6c01-4204-4ef5-8b3b-afed36e35631-attachment.txt"
+    },
+    {
+      "test": "cleanupImport",
+      "name": "Cleanup storage 7549",
+      "file": "docs\\audits\\2026-11-24\\accounting-mapping-race-20261124-r1\\accounting-mapping-race-dev-20261124-r1\\11e7d039-4b4e-486e-b4be-0104758421a5-attachment.txt"
+    },
+    {
+      "test": "cleanupImport",
+      "name": "HTTP Request",
+      "file": "docs\\audits\\2026-11-24\\accounting-mapping-race-20261124-r1\\accounting-mapping-race-dev-20261124-r1\\6bf48369-2057-49ed-b832-341906490b87-attachment.txt"
+    },
+    {
+      "test": "cleanupImport",
+      "name": "HTTP Response",
+      "file": "docs\\audits\\2026-11-24\\accounting-mapping-race-20261124-r1\\accounting-mapping-race-dev-20261124-r1\\7b1ef791-d4d9-49c4-8316-f1008d1782ed-attachment.txt"
+    },
+    {
+      "test": "cleanupImport",
+      "name": "HTTP Request",
+      "file": "docs\\audits\\2026-11-24\\accounting-mapping-race-20261124-r1\\accounting-mapping-race-dev-20261124-r1\\0f97a678-f029-4acf-8941-f645ba5b0317-attachment.txt"
+    },
+    {
+      "test": "cleanupImport",
+      "name": "HTTP Response",
+      "file": "docs\\audits\\2026-11-24\\accounting-mapping-race-20261124-r1\\accounting-mapping-race-dev-20261124-r1\\4c2ee1cb-dcae-488c-9d01-0df1ce88e7f2-attachment.txt"
+    },
+    {
+      "test": "cleanupImport",
+      "name": "HTTP Request",
+      "file": "docs\\audits\\2026-11-24\\accounting-mapping-race-20261124-r1\\accounting-mapping-race-dev-20261124-r1\\1a1c4d8d-b83e-4c7e-a0a0-e3ea9908f809-attachment.txt"
+    },
+    {
+      "test": "cleanupImport",
+      "name": "HTTP Response",
+      "file": "docs\\audits\\2026-11-24\\accounting-mapping-race-20261124-r1\\accounting-mapping-race-dev-20261124-r1\\f2a2d292-ee1e-4927-8a4d-3ebd1f28c027-attachment.txt"
+    },
+    {
+      "test": "cleanupImport",
+      "name": "HTTP Request",
+      "file": "docs\\audits\\2026-11-24\\accounting-mapping-race-20261124-r1\\accounting-mapping-race-dev-20261124-r1\\47298944-6c11-40f6-a176-010a7a065b58-attachment.txt"
+    },
+    {
+      "test": "cleanupImport",
+      "name": "HTTP Response",
+      "file": "docs\\audits\\2026-11-24\\accounting-mapping-race-20261124-r1\\accounting-mapping-race-dev-20261124-r1\\2b154335-69b5-4c1b-9443-8a7e4561df77-attachment.txt"
+    },
+    {
+      "test": "cleanupImport",
+      "name": "Cleanup actor 9d1413b5-3e1b-4e85-b5fc-d8e7e7c61fb2",
+      "file": "docs\\audits\\2026-11-24\\accounting-mapping-race-20261124-r1\\accounting-mapping-race-dev-20261124-r1\\5b473cb3-8adc-4e07-989b-dbb367a3b3cc-attachment.txt"
+    },
+    {
+      "test": "cleanupImport",
+      "name": "Cleanup resource 7417",
+      "file": "docs\\audits\\2026-11-24\\accounting-mapping-race-20261124-r1\\accounting-mapping-race-dev-20261124-r1\\dbcbb481-58f9-491e-a8cc-912ea9b3d379-attachment.txt"
+    },
+    {
+      "test": "cleanupImport",
+      "name": "Cleanup resource 7418",
+      "file": "docs\\audits\\2026-11-24\\accounting-mapping-race-20261124-r1\\accounting-mapping-race-dev-20261124-r1\\23b1b46c-be9b-4061-898b-1b3077bf4195-attachment.txt"
+    },
+    {
+      "test": "cleanupImport",
+      "name": "Cleanup storage 7544",
+      "file": "docs\\audits\\2026-11-24\\accounting-mapping-race-20261124-r1\\accounting-mapping-race-dev-20261124-r1\\6700a4d8-24db-4652-b6b9-0531a3827ac1-attachment.txt"
+    },
+    {
+      "test": "cleanupImport",
+      "name": "Cleanup storage 7545",
+      "file": "docs\\audits\\2026-11-24\\accounting-mapping-race-20261124-r1\\accounting-mapping-race-dev-20261124-r1\\5d686bff-af3d-493e-b454-cad1c588c61a-attachment.txt"
+    },
+    {
+      "test": "cleanupImport",
+      "name": "Cleanup storage 7546",
+      "file": "docs\\audits\\2026-11-24\\accounting-mapping-race-20261124-r1\\accounting-mapping-race-dev-20261124-r1\\5fef012b-6683-4d68-884d-2f343cd26f05-attachment.txt"
+    },
+    {
+      "test": "cleanupImport",
+      "name": "HTTP Request",
+      "file": "docs\\audits\\2026-11-24\\accounting-mapping-race-20261124-r1\\accounting-mapping-race-dev-20261124-r1\\5b975196-322d-47d2-a172-594d55e2cf6f-attachment.txt"
+    },
+    {
+      "test": "cleanupImport",
+      "name": "HTTP Response",
+      "file": "docs\\audits\\2026-11-24\\accounting-mapping-race-20261124-r1\\accounting-mapping-race-dev-20261124-r1\\cf839766-3014-4f03-85ff-701608ddb4fb-attachment.txt"
+    },
+    {
+      "test": "cleanupImport",
+      "name": "HTTP Request",
+      "file": "docs\\audits\\2026-11-24\\accounting-mapping-race-20261124-r1\\accounting-mapping-race-dev-20261124-r1\\4153be18-8203-4982-86cc-0b8b0555457b-attachment.txt"
+    },
+    {
+      "test": "cleanupImport",
+      "name": "HTTP Response",
+      "file": "docs\\audits\\2026-11-24\\accounting-mapping-race-20261124-r1\\accounting-mapping-race-dev-20261124-r1\\bcd1bda6-a2f7-4766-a8d4-2d61670c61ae-attachment.txt"
+    },
+    {
+      "test": "cleanupImport",
+      "name": "HTTP Request",
+      "file": "docs\\audits\\2026-11-24\\accounting-mapping-race-20261124-r1\\accounting-mapping-race-dev-20261124-r1\\cb9fe62a-f2bf-4f8d-b0d9-4a50d8330b2e-attachment.txt"
+    },
+    {
+      "test": "cleanupImport",
+      "name": "HTTP Response",
+      "file": "docs\\audits\\2026-11-24\\accounting-mapping-race-20261124-r1\\accounting-mapping-race-dev-20261124-r1\\46120161-b217-4469-b00b-752842ed8888-attachment.txt"
+    },
+    {
+      "test": "cleanupImport",
+      "name": "HTTP Request",
+      "file": "docs\\audits\\2026-11-24\\accounting-mapping-race-20261124-r1\\accounting-mapping-race-dev-20261124-r1\\0207286c-5d98-4741-b7dc-71c3723f2a95-attachment.txt"
+    },
+    {
+      "test": "cleanupImport",
+      "name": "HTTP Response",
+      "file": "docs\\audits\\2026-11-24\\accounting-mapping-race-20261124-r1\\accounting-mapping-race-dev-20261124-r1\\6b3d929a-1ed6-4557-aa6d-991eaa129818-attachment.txt"
+    },
+    {
+      "test": "cleanupImport",
+      "name": "Cleanup resource 7433",
+      "file": "docs\\audits\\2026-11-24\\accounting-mapping-race-20261124-r1\\accounting-mapping-race-dev-20261124-r1\\995d9a9d-90d7-4933-80c9-9214d96917e3-attachment.txt"
+    },
+    {
+      "test": "cleanupImport",
+      "name": "Cleanup resource 7434",
+      "file": "docs\\audits\\2026-11-24\\accounting-mapping-race-20261124-r1\\accounting-mapping-race-dev-20261124-r1\\4cd18b2d-420f-4290-915d-9c7064192587-attachment.txt"
+    },
+    {
+      "test": "cleanupImport",
+      "name": "Cleanup storage 7568",
+      "file": "docs\\audits\\2026-11-24\\accounting-mapping-race-20261124-r1\\accounting-mapping-race-dev-20261124-r1\\8b2daa16-4fd2-430e-bcf2-07437bf97a4a-attachment.txt"
+    },
+    {
+      "test": "cleanupImport",
+      "name": "Cleanup storage 7569",
+      "file": "docs\\audits\\2026-11-24\\accounting-mapping-race-20261124-r1\\accounting-mapping-race-dev-20261124-r1\\38fa27f5-0d8c-4e2f-afda-10b41f1916da-attachment.txt"
+    },
+    {
+      "test": "cleanupImport",
+      "name": "Cleanup storage 7570",
+      "file": "docs\\audits\\2026-11-24\\accounting-mapping-race-20261124-r1\\accounting-mapping-race-dev-20261124-r1\\4dbce9d6-d57d-4618-a916-4d3128ab2cf2-attachment.txt"
+    },
+    {
+      "test": "cleanupImport",
+      "name": "HTTP Request",
+      "file": "docs\\audits\\2026-11-24\\accounting-mapping-race-20261124-r1\\accounting-mapping-race-dev-20261124-r1\\a1a97f41-fd17-4d14-b689-e4000d1ab37c-attachment.txt"
+    },
+    {
+      "test": "cleanupImport",
+      "name": "HTTP Response",
+      "file": "docs\\audits\\2026-11-24\\accounting-mapping-race-20261124-r1\\accounting-mapping-race-dev-20261124-r1\\c4d7a62c-43b0-45a1-9794-60c700e38b38-attachment.txt"
+    },
+    {
+      "test": "cleanupImport",
+      "name": "HTTP Request",
+      "file": "docs\\audits\\2026-11-24\\accounting-mapping-race-20261124-r1\\accounting-mapping-race-dev-20261124-r1\\ea8e589e-d02d-4d42-b705-1063030cc3ee-attachment.txt"
+    },
+    {
+      "test": "cleanupImport",
+      "name": "HTTP Response",
+      "file": "docs\\audits\\2026-11-24\\accounting-mapping-race-20261124-r1\\accounting-mapping-race-dev-20261124-r1\\053febf8-378d-4e60-a258-5d0e2d5922e0-attachment.txt"
+    },
+    {
+      "test": "cleanupImport",
+      "name": "HTTP Request",
+      "file": "docs\\audits\\2026-11-24\\accounting-mapping-race-20261124-r1\\accounting-mapping-race-dev-20261124-r1\\f2767eb5-7604-4a82-83dd-58ba02ef855f-attachment.txt"
+    },
+    {
+      "test": "cleanupImport",
+      "name": "HTTP Response",
+      "file": "docs\\audits\\2026-11-24\\accounting-mapping-race-20261124-r1\\accounting-mapping-race-dev-20261124-r1\\a4f0fb23-f85f-496d-8e1d-6bccc4222a1a-attachment.txt"
+    },
+    {
+      "test": "cleanupImport",
+      "name": "HTTP Request",
+      "file": "docs\\audits\\2026-11-24\\accounting-mapping-race-20261124-r1\\accounting-mapping-race-dev-20261124-r1\\39eabbd4-7672-459d-9fcf-0d98039c0353-attachment.txt"
+    },
+    {
+      "test": "cleanupImport",
+      "name": "HTTP Response",
+      "file": "docs\\audits\\2026-11-24\\accounting-mapping-race-20261124-r1\\accounting-mapping-race-dev-20261124-r1\\1ee7ef77-e499-4430-bc8f-d2a464426082-attachment.txt"
+    },
+    {
+      "test": "cleanupImport",
+      "name": "Cleanup resource 7415",
+      "file": "docs\\audits\\2026-11-24\\accounting-mapping-race-20261124-r1\\accounting-mapping-race-dev-20261124-r1\\c76f0d0d-2195-4d5e-8f99-ce54b58fb0d0-attachment.txt"
+    },
+    {
+      "test": "cleanupImport",
+      "name": "Cleanup resource 7416",
+      "file": "docs\\audits\\2026-11-24\\accounting-mapping-race-20261124-r1\\accounting-mapping-race-dev-20261124-r1\\037434e7-9443-4359-b7fd-18d20d43cf81-attachment.txt"
+    },
+    {
+      "test": "cleanupImport",
+      "name": "Cleanup storage 7541",
+      "file": "docs\\audits\\2026-11-24\\accounting-mapping-race-20261124-r1\\accounting-mapping-race-dev-20261124-r1\\8deb2548-6928-4969-b407-ee8b00b91add-attachment.txt"
+    },
+    {
+      "test": "cleanupImport",
+      "name": "Cleanup storage 7542",
+      "file": "docs\\audits\\2026-11-24\\accounting-mapping-race-20261124-r1\\accounting-mapping-race-dev-20261124-r1\\c6e9b6ca-dcad-4010-ac85-729fb203f3f1-attachment.txt"
+    },
+    {
+      "test": "cleanupImport",
+      "name": "Cleanup storage 7543",
+      "file": "docs\\audits\\2026-11-24\\accounting-mapping-race-20261124-r1\\accounting-mapping-race-dev-20261124-r1\\b4568c2d-9c8e-486e-af80-1c5ad601c2e6-attachment.txt"
+    },
+    {
+      "test": "cleanupImport",
+      "name": "HTTP Request",
+      "file": "docs\\audits\\2026-11-24\\accounting-mapping-race-20261124-r1\\accounting-mapping-race-dev-20261124-r1\\81223e11-35d3-465d-854d-d06f57e0cad4-attachment.txt"
+    },
+    {
+      "test": "cleanupImport",
+      "name": "HTTP Response",
+      "file": "docs\\audits\\2026-11-24\\accounting-mapping-race-20261124-r1\\accounting-mapping-race-dev-20261124-r1\\1e63d7cc-ee11-4aa6-8c93-e9056c8e525c-attachment.txt"
+    },
+    {
+      "test": "cleanupImport",
+      "name": "HTTP Request",
+      "file": "docs\\audits\\2026-11-24\\accounting-mapping-race-20261124-r1\\accounting-mapping-race-dev-20261124-r1\\fb970825-2a16-47fb-87e5-901fb2c18d67-attachment.txt"
+    },
+    {
+      "test": "cleanupImport",
+      "name": "HTTP Response",
+      "file": "docs\\audits\\2026-11-24\\accounting-mapping-race-20261124-r1\\accounting-mapping-race-dev-20261124-r1\\13f2e920-1f61-4de8-a782-c0807dd1c3c3-attachment.txt"
+    },
+    {
+      "test": "cleanupImport",
+      "name": "HTTP Request",
+      "file": "docs\\audits\\2026-11-24\\accounting-mapping-race-20261124-r1\\accounting-mapping-race-dev-20261124-r1\\61d51194-a0e2-4052-8cbc-a398d292c020-attachment.txt"
+    },
+    {
+      "test": "cleanupImport",
+      "name": "HTTP Response",
+      "file": "docs\\audits\\2026-11-24\\accounting-mapping-race-20261124-r1\\accounting-mapping-race-dev-20261124-r1\\b24f9cb2-df21-4d6a-a110-1375dcacaec1-attachment.txt"
+    },
+    {
+      "test": "cleanupImport",
+      "name": "HTTP Request",
+      "file": "docs\\audits\\2026-11-24\\accounting-mapping-race-20261124-r1\\accounting-mapping-race-dev-20261124-r1\\fbce935b-46db-4bae-a5c8-ee4b8c409b30-attachment.txt"
+    },
+    {
+      "test": "cleanupImport",
+      "name": "HTTP Response",
+      "file": "docs\\audits\\2026-11-24\\accounting-mapping-race-20261124-r1\\accounting-mapping-race-dev-20261124-r1\\cf946cf0-0fe4-44eb-a2ca-11cb70485d48-attachment.txt"
+    },
+    {
+      "test": "cleanupImport",
+      "name": "Cleanup resource 7427",
+      "file": "docs\\audits\\2026-11-24\\accounting-mapping-race-20261124-r1\\accounting-mapping-race-dev-20261124-r1\\3bee1f05-fde2-42f6-be8a-581235631db4-attachment.txt"
+    },
+    {
+      "test": "cleanupImport",
+      "name": "Cleanup resource 7428",
+      "file": "docs\\audits\\2026-11-24\\accounting-mapping-race-20261124-r1\\accounting-mapping-race-dev-20261124-r1\\4642d3f6-79a3-4a62-835b-1e506d46bbcc-attachment.txt"
+    },
+    {
+      "test": "cleanupImport",
+      "name": "Cleanup storage 7559",
+      "file": "docs\\audits\\2026-11-24\\accounting-mapping-race-20261124-r1\\accounting-mapping-race-dev-20261124-r1\\91a76918-a14f-4f89-b327-0e1ea248e156-attachment.txt"
+    },
+    {
+      "test": "cleanupImport",
+      "name": "Cleanup storage 7560",
+      "file": "docs\\audits\\2026-11-24\\accounting-mapping-race-20261124-r1\\accounting-mapping-race-dev-20261124-r1\\2997f507-6c3f-41d4-b615-6a97506fb6f7-attachment.txt"
+    },
+    {
+      "test": "cleanupImport",
+      "name": "Cleanup storage 7561",
+      "file": "docs\\audits\\2026-11-24\\accounting-mapping-race-20261124-r1\\accounting-mapping-race-dev-20261124-r1\\7dd136fa-aa68-4541-a014-e02a66cb0dbc-attachment.txt"
+    },
+    {
+      "test": "cleanupImport",
+      "name": "HTTP Request",
+      "file": "docs\\audits\\2026-11-24\\accounting-mapping-race-20261124-r1\\accounting-mapping-race-dev-20261124-r1\\b49e7215-1add-4f26-b876-aada9b5057c0-attachment.txt"
+    },
+    {
+      "test": "cleanupImport",
+      "name": "HTTP Response",
+      "file": "docs\\audits\\2026-11-24\\accounting-mapping-race-20261124-r1\\accounting-mapping-race-dev-20261124-r1\\221b260b-0142-4553-b49f-a87980bbb26a-attachment.txt"
+    },
+    {
+      "test": "cleanupImport",
+      "name": "HTTP Request",
+      "file": "docs\\audits\\2026-11-24\\accounting-mapping-race-20261124-r1\\accounting-mapping-race-dev-20261124-r1\\2324829a-6971-4774-b778-293425f59f2e-attachment.txt"
+    },
+    {
+      "test": "cleanupImport",
+      "name": "HTTP Response",
+      "file": "docs\\audits\\2026-11-24\\accounting-mapping-race-20261124-r1\\accounting-mapping-race-dev-20261124-r1\\87426ae8-b62a-449d-a7bc-3cfd3d53eda5-attachment.txt"
+    },
+    {
+      "test": "cleanupImport",
+      "name": "HTTP Request",
+      "file": "docs\\audits\\2026-11-24\\accounting-mapping-race-20261124-r1\\accounting-mapping-race-dev-20261124-r1\\b684e19d-c735-46da-948f-d4ae4523e84e-attachment.txt"
+    },
+    {
+      "test": "cleanupImport",
+      "name": "HTTP Response",
+      "file": "docs\\audits\\2026-11-24\\accounting-mapping-race-20261124-r1\\accounting-mapping-race-dev-20261124-r1\\636c3ac2-f709-41cd-8d69-a49605c28067-attachment.txt"
+    },
+    {
+      "test": "cleanupImport",
+      "name": "HTTP Request",
+      "file": "docs\\audits\\2026-11-24\\accounting-mapping-race-20261124-r1\\accounting-mapping-race-dev-20261124-r1\\32d7630d-c5a7-408d-a231-8924452ff8f1-attachment.txt"
+    },
+    {
+      "test": "cleanupImport",
+      "name": "HTTP Response",
+      "file": "docs\\audits\\2026-11-24\\accounting-mapping-race-20261124-r1\\accounting-mapping-race-dev-20261124-r1\\a3b8f393-a6b1-4617-a09c-0eb67674c048-attachment.txt"
+    }
+  ]
+}

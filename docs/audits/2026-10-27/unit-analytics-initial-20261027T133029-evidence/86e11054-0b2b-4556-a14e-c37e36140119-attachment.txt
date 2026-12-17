@@ -1,0 +1,6 @@
+movements=4; errors=[relocation=26139: Delete relocation failed: 400 {"errors":[{"field":"state","messages":["Це переміщення вже не можна редагувати чи видалити"]}]}, relocation=26138: Delete relocation failed: 400 {"errors":[{"field":"items[0].amount","messages":["Недостатньо залишку ресурсу 'ua-6d4b0070_1793100642240_T3' у отримувача для скасування переміщення"]}]}, relocation=26137: Delete relocation failed: 400 {"errors":[{"field":"state","messages":["Це переміщення вже не можна редагувати чи видалити"]}]}, relocation=26136: Delete relocation failed: 400 {"errors":[{"field":"items[0].amount","messages":["Недостатньо залишку ресурсу 'ua-6d4b0070_1793100642240_T3' у отримувача для скасування переміщення"]}]}, resource=6042: 
+Expecting actual:
+  400
+to be between:
+  [200, 299]
+]

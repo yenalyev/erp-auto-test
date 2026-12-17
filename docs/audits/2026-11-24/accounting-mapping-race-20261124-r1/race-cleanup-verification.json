@@ -1,0 +1,51 @@
+[
+  {
+    "step": "API Request: GET /api/v1/resources/reconciliations/{resourceId}?source={source} [default] → List<ResourceReconciliationResponse> as ADMIN",
+    "requestFile": "75e906db-704d-4d19-a117-b95591664d5b-attachment.txt",
+    "responseFile": "0d5a4fa9-f91e-43f3-823e-cc3293a4e465-attachment.txt",
+    "request": "Request method:\tGET\nRequest URI:\thttps://dev.cukerochka.sbs/server/api/v1/resources/reconciliations/7411?source=ACCOUNTING\nProxy:\t\t\t<none>\nRequest params:\t<none>\nQuery params:\t<none>\nForm params:\t<none>\nPath params:\t<none>\nHeaders:\t\tAccept=application/json, application/javascript, text/javascript, text/json\n\t\t\t\tContent-Type=application/json\nCookies: <redacted>\nMultiparts:\t\t<none>\nBody:\t\t\t<none>\n",
+    "response": "HTTP/1.1 200 OK\nCache-Control=no-cache, no-store, max-age=0, must-revalidate\nContent-Length=579\nContent-Type=application/json\nDate=Tue, 24 Nov 2026 13:51:01 GMT\nExpires=0\nPragma=no-cache\nStrict-Transport-Security=max-age=31536000 ; includeSubDomains\nVary=Origin\nVary=Access-Control-Request-Method\nVary=Access-Control-Request-Headers\nX-Content-Type-Options=nosniff\nX-Frame-Options=DENY\nX-Xss-Protection=0\n\n[{\"id\":674,\"source\":\"ACCOUNTING\",\"externalId\":\"IP4493752df930-same\",\"externalName\":\"IP4493752df930 external\",\"resource\":{\"id\":7411,\"name\":\"IP4493752df930 Alpha\"},\"createdBy\":\"vector\",\"createdAt\":\"2026-11-24T13:50:53.909681Z\",\"updatedBy\":\"vector\",\"updatedAt\":\"2026-11-24T13:50:53.909681Z\"},{\"id\":677,\"source\":\"ACCOUNTING\",\"externalId\":\"IP4493752df930-shared\",\"externalName\":\"IP4493752df930 external\",\"resource\":{\"id\":7411,\"name\":\"IP4493752df930 Alpha\"},\"createdBy\":\"vector\",\"createdAt\":\"2026-11-24T13:50:58.178097Z\",\"updatedBy\":\"vector\",\"updatedAt\":\"2026-11-24T13:50:58.178097Z\"}]"
+  },
+  {
+    "step": "API Request: DELETE /api/v1/resources/reconciliations/{id} [default] → void as ADMIN",
+    "requestFile": "c5784d64-cdc1-4d3c-b3db-b0a8ca116444-attachment.txt",
+    "responseFile": "f3946023-9bd1-4805-a4a4-a4820d8e53c3-attachment.txt",
+    "request": "Request method:\tDELETE\nRequest URI:\thttps://dev.cukerochka.sbs/server/api/v1/resources/reconciliations/674\nProxy:\t\t\t<none>\nRequest params:\t<none>\nQuery params:\t<none>\nForm params:\t<none>\nPath params:\t<none>\nHeaders:\t\tAccept=application/json, application/javascript, text/javascript, text/json\n\t\t\t\tContent-Type=application/json\nCookies: <redacted>\nMultiparts:\t\t<none>\nBody:\t\t\t<none>\n",
+    "response": "HTTP/1.1 200 OK\nCache-Control=no-cache, no-store, max-age=0, must-revalidate\nContent-Length=0\nDate=Tue, 24 Nov 2026 13:51:02 GMT\nExpires=0\nPragma=no-cache\nStrict-Transport-Security=max-age=31536000 ; includeSubDomains\nVary=Origin\nVary=Access-Control-Request-Method\nVary=Access-Control-Request-Headers\nX-Content-Type-Options=nosniff\nX-Frame-Options=DENY\nX-Xss-Protection=0\n\n<binary or unspecified response body omitted>"
+  },
+  {
+    "step": "API Request: DELETE /api/v1/resources/reconciliations/{id} [default] → void as ADMIN",
+    "requestFile": "b2933e00-9190-48ec-9930-1b8159d9debe-attachment.txt",
+    "responseFile": "ecf58a5b-2672-4196-bff8-d81bf13e0ae8-attachment.txt",
+    "request": "Request method:\tDELETE\nRequest URI:\thttps://dev.cukerochka.sbs/server/api/v1/resources/reconciliations/677\nProxy:\t\t\t<none>\nRequest params:\t<none>\nQuery params:\t<none>\nForm params:\t<none>\nPath params:\t<none>\nHeaders:\t\tAccept=application/json, application/javascript, text/javascript, text/json\n\t\t\t\tContent-Type=application/json\nCookies: <redacted>\nMultiparts:\t\t<none>\nBody:\t\t\t<none>\n",
+    "response": "HTTP/1.1 200 OK\nCache-Control=no-cache, no-store, max-age=0, must-revalidate\nContent-Length=0\nDate=Tue, 24 Nov 2026 13:51:02 GMT\nExpires=0\nPragma=no-cache\nStrict-Transport-Security=max-age=31536000 ; includeSubDomains\nVary=Origin\nVary=Access-Control-Request-Method\nVary=Access-Control-Request-Headers\nX-Content-Type-Options=nosniff\nX-Frame-Options=DENY\nX-Xss-Protection=0\n\n<binary or unspecified response body omitted>"
+  },
+  {
+    "step": "API Request: GET /api/v1/resources/reconciliations/{resourceId}?source={source} [default] → List<ResourceReconciliationResponse> as ADMIN",
+    "requestFile": "80395c69-3b16-4deb-9d92-b1ea514f65fe-attachment.txt",
+    "responseFile": "cfd9ee64-0917-4abd-a6ab-803be99acf67-attachment.txt",
+    "request": "Request method:\tGET\nRequest URI:\thttps://dev.cukerochka.sbs/server/api/v1/resources/reconciliations/7411?source=ACCOUNTING\nProxy:\t\t\t<none>\nRequest params:\t<none>\nQuery params:\t<none>\nForm params:\t<none>\nPath params:\t<none>\nHeaders:\t\tAccept=application/json, application/javascript, text/javascript, text/json\n\t\t\t\tContent-Type=application/json\nCookies: <redacted>\nMultiparts:\t\t<none>\nBody:\t\t\t<none>\n",
+    "response": "HTTP/1.1 200 OK\nCache-Control=no-cache, no-store, max-age=0, must-revalidate\nContent-Length=2\nContent-Type=application/json\nDate=Tue, 24 Nov 2026 13:51:02 GMT\nExpires=0\nPragma=no-cache\nStrict-Transport-Security=max-age=31536000 ; includeSubDomains\nVary=Origin\nVary=Access-Control-Request-Method\nVary=Access-Control-Request-Headers\nX-Content-Type-Options=nosniff\nX-Frame-Options=DENY\nX-Xss-Protection=0\n\n[]"
+  },
+  {
+    "step": "API Request: GET /api/v1/resources/reconciliations/{resourceId}?source={source} [default] → List<ResourceReconciliationResponse> as ADMIN",
+    "requestFile": "52c7081e-06e1-446d-8f58-0d14b071996b-attachment.txt",
+    "responseFile": "46f2bb01-ed39-4cdf-b292-443117469564-attachment.txt",
+    "request": "Request method:\tGET\nRequest URI:\thttps://dev.cukerochka.sbs/server/api/v1/resources/reconciliations/7412?source=ACCOUNTING\nProxy:\t\t\t<none>\nRequest params:\t<none>\nQuery params:\t<none>\nForm params:\t<none>\nPath params:\t<none>\nHeaders:\t\tAccept=application/json, application/javascript, text/javascript, text/json\n\t\t\t\tContent-Type=application/json\nCookies: <redacted>\nMultiparts:\t\t<none>\nBody:\t\t\t<none>\n",
+    "response": "HTTP/1.1 200 OK\nCache-Control=no-cache, no-store, max-age=0, must-revalidate\nContent-Length=293\nContent-Type=application/json\nDate=Tue, 24 Nov 2026 13:51:02 GMT\nExpires=0\nPragma=no-cache\nStrict-Transport-Security=max-age=31536000 ; includeSubDomains\nVary=Origin\nVary=Access-Control-Request-Method\nVary=Access-Control-Request-Headers\nX-Content-Type-Options=nosniff\nX-Frame-Options=DENY\nX-Xss-Protection=0\n\n[{\"id\":678,\"source\":\"ACCOUNTING\",\"externalId\":\"IP4493752df930-shared\",\"externalName\":\"IP4493752df930 external\",\"resource\":{\"id\":7412,\"name\":\"IP4493752df930 Sibling\"},\"createdBy\":\"vector\",\"createdAt\":\"2026-11-24T13:50:58.248927Z\",\"updatedBy\":\"vector\",\"updatedAt\":\"2026-11-24T13:50:58.248927Z\"}]"
+  },
+  {
+    "step": "API Request: DELETE /api/v1/resources/reconciliations/{id} [default] → void as ADMIN",
+    "requestFile": "52a5676b-376a-41d5-b9da-8aa7c3fb53d3-attachment.txt",
+    "responseFile": "09ae0b5b-1efe-4a9b-8160-5bd7c2c8bada-attachment.txt",
+    "request": "Request method:\tDELETE\nRequest URI:\thttps://dev.cukerochka.sbs/server/api/v1/resources/reconciliations/678\nProxy:\t\t\t<none>\nRequest params:\t<none>\nQuery params:\t<none>\nForm params:\t<none>\nPath params:\t<none>\nHeaders:\t\tAccept=application/json, application/javascript, text/javascript, text/json\n\t\t\t\tContent-Type=application/json\nCookies: <redacted>\nMultiparts:\t\t<none>\nBody:\t\t\t<none>\n",
+    "response": "HTTP/1.1 200 OK\nCache-Control=no-cache, no-store, max-age=0, must-revalidate\nContent-Length=0\nDate=Tue, 24 Nov 2026 13:51:03 GMT\nExpires=0\nPragma=no-cache\nStrict-Transport-Security=max-age=31536000 ; includeSubDomains\nVary=Origin\nVary=Access-Control-Request-Method\nVary=Access-Control-Request-Headers\nX-Content-Type-Options=nosniff\nX-Frame-Options=DENY\nX-Xss-Protection=0\n\n<binary or unspecified response body omitted>"
+  },
+  {
+    "step": "API Request: GET /api/v1/resources/reconciliations/{resourceId}?source={source} [default] → List<ResourceReconciliationResponse> as ADMIN",
+    "requestFile": "fc28ba66-39cb-4acd-b01d-5581ac62353f-attachment.txt",
+    "responseFile": "7b97f698-f3eb-47cc-b634-5ea2f364b5ff-attachment.txt",
+    "request": "Request method:\tGET\nRequest URI:\thttps://dev.cukerochka.sbs/server/api/v1/resources/reconciliations/7412?source=ACCOUNTING\nProxy:\t\t\t<none>\nRequest params:\t<none>\nQuery params:\t<none>\nForm params:\t<none>\nPath params:\t<none>\nHeaders:\t\tAccept=application/json, application/javascript, text/javascript, text/json\n\t\t\t\tContent-Type=application/json\nCookies: <redacted>\nMultiparts:\t\t<none>\nBody:\t\t\t<none>\n",
+    "response": "HTTP/1.1 200 OK\nCache-Control=no-cache, no-store, max-age=0, must-revalidate\nContent-Length=2\nContent-Type=application/json\nDate=Tue, 24 Nov 2026 13:51:03 GMT\nExpires=0\nPragma=no-cache\nStrict-Transport-Security=max-age=31536000 ; includeSubDomains\nVary=Origin\nVary=Access-Control-Request-Method\nVary=Access-Control-Request-Headers\nX-Content-Type-Options=nosniff\nX-Frame-Options=DENY\nX-Xss-Protection=0\n\n[]"
+  }
+]

@@ -1,0 +1,153 @@
+{
+  "baseUrl": "http://tcm.lab",
+  "projectId": 1,
+  "finalDefinitionsVerified": true,
+  "latestCaseStatuses": [
+    {
+      "testId": "TC-GP-PREV-UI-001",
+      "id": 2272,
+      "featureId": "REQ-GLOBAL-PLAN",
+      "acId": "AC-GP-18",
+      "automation": true,
+      "executionStatus": "FAIL"
+    },
+    {
+      "testId": "TC-GP-PREV-UI-002",
+      "id": 2273,
+      "featureId": "REQ-GLOBAL-PLAN",
+      "acId": "AC-GP-18",
+      "automation": true,
+      "executionStatus": "FAIL"
+    },
+    {
+      "testId": "TC-PLN-SELECT-API-001",
+      "id": 2274,
+      "featureId": "REQ-PLN-002",
+      "acId": "AC-02",
+      "automation": true,
+      "executionStatus": "PASS"
+    },
+    {
+      "testId": "TC-PLN-SELECT-API-002",
+      "id": 2275,
+      "featureId": "REQ-PLN-002",
+      "acId": "AC-02",
+      "automation": true,
+      "executionStatus": "PASS"
+    },
+    {
+      "testId": "TC-PLN-SELECT-UI-001",
+      "id": 2276,
+      "featureId": "REQ-PLN-002",
+      "acId": "AC-02",
+      "automation": true,
+      "executionStatus": "PASS"
+    }
+  ],
+  "runs": [
+    {
+      "runId": 258,
+      "environment": "dev",
+      "items": [
+        {
+          "testId": "TC-GP-PREV-UI-001",
+          "status": "FAIL"
+        },
+        {
+          "testId": "TC-GP-PREV-UI-002",
+          "status": "FAIL"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "runId": 259,
+      "environment": "dev",
+      "items": [
+        {
+          "testId": "TC-PLN-SELECT-API-001",
+          "status": "PASS"
+        },
+        {
+          "testId": "TC-PLN-SELECT-API-002",
+          "status": "PASS"
+        },
+        {
+          "testId": "TC-PLN-SELECT-UI-001",
+          "status": "PASS"
+        }
+      ],
+      "verified": true
+    }
+  ],
+  "history": [
+    {
+      "runId": 251,
+      "environment": "dev",
+      "items": [
+        {
+          "testId": "TC-GP-PREV-UI-001",
+          "status": "FAIL"
+        },
+        {
+          "testId": "TC-GP-PREV-UI-002",
+          "status": "FAIL"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "runId": 252,
+      "environment": "dev",
+      "items": [
+        {
+          "testId": "TC-PLN-SELECT-API-001",
+          "status": "PASS"
+        },
+        {
+          "testId": "TC-PLN-SELECT-API-002",
+          "status": "PASS"
+        },
+        {
+          "testId": "TC-PLN-SELECT-UI-001",
+          "status": "FAIL"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "runId": 253,
+      "environment": "dev",
+      "items": [
+        {
+          "testId": "TC-GP-PREV-UI-001",
+          "status": "FAIL"
+        },
+        {
+          "testId": "TC-GP-PREV-UI-002",
+          "status": "FAIL"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "runId": 254,
+      "environment": "dev",
+      "items": [
+        {
+          "testId": "TC-PLN-SELECT-API-001",
+          "status": "PASS"
+        },
+        {
+          "testId": "TC-PLN-SELECT-API-002",
+          "status": "PASS"
+        },
+        {
+          "testId": "TC-PLN-SELECT-UI-001",
+          "status": "PASS"
+        }
+      ],
+      "verified": true
+    }
+  ]
+}

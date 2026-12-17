@@ -1,0 +1,213 @@
+{
+  "run": "inventory-revert-20261126-r1",
+  "generatedAt": "2026-11-26T08:40:22.627751+00:00",
+  "environment": "dev",
+  "endpoint": "https://dev.cukerochka.sbs/server",
+  "totals": {
+    "PASS": 12,
+    "FAIL": 2
+  },
+  "configurations": [],
+  "executions": [
+    {
+      "testId": "TC-INV-REVERT-UI-002",
+      "ac": "AC-06",
+      "method": "confirmMovesRecordToRequestedAndPersistsAudit",
+      "status": "PASS",
+      "durationMs": 27628,
+      "executedAt": "2026-11-26T10:37:38 EET",
+      "error": ""
+    },
+    {
+      "testId": "TC-INV-REVERT-UI-001",
+      "ac": "AC-06",
+      "method": "confirmationCanBeDismissedWithoutMutation",
+      "status": "PASS",
+      "durationMs": 19690,
+      "executedAt": "2026-11-26T10:38:39 EET",
+      "error": ""
+    },
+    {
+      "testId": "TC-INV-REVERT-UI-003",
+      "ac": "AC-06",
+      "method": "previousRecordHasNoRevertAction",
+      "status": "PASS",
+      "durationMs": 12968,
+      "executedAt": "2026-11-26T10:39:31 EET",
+      "error": ""
+    },
+    {
+      "testId": "TC-INV-REVERT-API-008",
+      "ac": "AC-05",
+      "method": "concurrentIssueAndRevertPreserveBothDeltas",
+      "status": "FAIL",
+      "durationMs": 5293,
+      "executedAt": "2026-11-26T10:31:16 EET",
+      "error": "expected: 200 but was: 409"
+    },
+    {
+      "testId": "TC-INV-REVERT-API-006",
+      "ac": "AC-05",
+      "method": "concurrentRevertAppliesExactlyOnce",
+      "status": "FAIL",
+      "durationMs": 6722,
+      "executedAt": "2026-11-26T10:31:48 EET",
+      "error": "expected: {13062L=10.0, 13063L=5.0, 13064L=7.0} but was: {13062L=10.0, 13063L=8.0, 13064L=7.0}"
+    },
+    {
+      "testId": "TC-INV-REVERT-API-004",
+      "ac": "AC-02",
+      "method": "rejectsPreviousAndMismatchedLocation",
+      "status": "PASS",
+      "durationMs": 14180,
+      "executedAt": "2026-11-26T10:32:20 EET",
+      "error": ""
+    },
+    {
+      "testId": "TC-INV-REVERT-API-003",
+      "ac": "AC-02",
+      "method": "rejectsUncountedStates",
+      "status": "PASS",
+      "durationMs": 6781,
+      "executedAt": "2026-11-26T10:32:58 EET",
+      "error": ""
+    },
+    {
+      "testId": "TC-INV-REVERT-API-003",
+      "ac": "AC-02",
+      "method": "rejectsUncountedStates",
+      "status": "PASS",
+      "durationMs": 6682,
+      "executedAt": "2026-11-26T10:33:30 EET",
+      "error": ""
+    },
+    {
+      "testId": "TC-INV-REVERT-API-003",
+      "ac": "AC-02",
+      "method": "rejectsUncountedStates",
+      "status": "PASS",
+      "durationMs": 6270,
+      "executedAt": "2026-11-26T10:34:01 EET",
+      "error": ""
+    },
+    {
+      "testId": "TC-INV-REVERT-API-003",
+      "ac": "AC-02",
+      "method": "rejectsUncountedStates",
+      "status": "PASS",
+      "durationMs": 7891,
+      "executedAt": "2026-11-26T10:34:29 EET",
+      "error": ""
+    },
+    {
+      "testId": "TC-INV-REVERT-API-005",
+      "ac": "AC-04",
+      "method": "requiresAdjustOnExactLocation",
+      "status": "PASS",
+      "durationMs": 26120,
+      "executedAt": "2026-11-26T10:34:58 EET",
+      "error": ""
+    },
+    {
+      "testId": "TC-INV-REVERT-API-001",
+      "ac": "AC-01",
+      "method": "restoresStockBatchesAndOnlyItsHistory",
+      "status": "PASS",
+      "durationMs": 8918,
+      "executedAt": "2026-11-26T10:35:46 EET",
+      "error": ""
+    },
+    {
+      "testId": "TC-INV-REVERT-API-002",
+      "ac": "AC-03",
+      "method": "sameRequestCanBeCountedAndRevertedAgain",
+      "status": "PASS",
+      "durationMs": 22482,
+      "executedAt": "2026-11-26T10:36:18 EET",
+      "error": ""
+    },
+    {
+      "testId": "TC-INV-REVERT-API-007",
+      "ac": "AC-05",
+      "method": "usedSurplusRejectsEntireRollback",
+      "status": "PASS",
+      "durationMs": 12247,
+      "executedAt": "2026-11-26T10:37:02 EET",
+      "error": ""
+    }
+  ],
+  "screenshots": [
+    {
+      "name": "TC-INV-REVERT-UI-003 — previous record unavailable",
+      "path": "7607e006-6192-4fd9-a2bd-c50a5af2d9a6-attachment.png"
+    },
+    {
+      "name": "TC-INV-REVERT-UI-003 - final state",
+      "path": "b3d2ee9f-f2ba-4b10-8a41-a436378ba07c-attachment.png"
+    },
+    {
+      "name": "TC-INV-REVERT-UI-002 — before submit",
+      "path": "bdf054a7-abf7-4f3c-879c-588f82ee44ba-attachment.png"
+    },
+    {
+      "name": "TC-INV-REVERT-UI-002 — requested with audit",
+      "path": "0539b8b9-95ac-4432-bfc5-b1ccb0689ef4-attachment.png"
+    },
+    {
+      "name": "TC-INV-REVERT-UI-002 - final state",
+      "path": "f15b9fdc-9f4f-47e1-9e42-c492164e3fd3-attachment.png"
+    },
+    {
+      "name": "TC-INV-REVERT-UI-001 — confirmation before dismiss",
+      "path": "7cc0eb2d-5316-407e-8b4f-cc5b17fca7ba-attachment.png"
+    },
+    {
+      "name": "TC-INV-REVERT-UI-001 - final state",
+      "path": "44fed130-acbc-4882-8731-a7aaa19611bf-attachment.png"
+    }
+  ],
+  "verifiedArchivedLocations": [
+    "archived location 10898",
+    "archived location 10899",
+    "archived location 10900",
+    "archived location 10901",
+    "archived location 10902",
+    "archived location 10903",
+    "archived location 10904",
+    "archived location 10905",
+    "archived location 10906",
+    "archived location 10907",
+    "archived location 10908",
+    "archived location 10909",
+    "archived location 10910",
+    "archived location 10911",
+    "archived location 10912",
+    "archived location 10913",
+    "archived location 10914",
+    "archived location 10915",
+    "archived location 10916",
+    "archived location 10917",
+    "archived location 10918",
+    "archived location 10919",
+    "archived location 10920",
+    "archived location 10921",
+    "archived location 10922",
+    "archived location 10923",
+    "archived location 10924",
+    "archived location 10925",
+    "archived location 10926",
+    "archived location 10927",
+    "archived location 10928",
+    "archived location 10929",
+    "archived location 10930",
+    "archived location 10932",
+    "archived location 10933",
+    "archived location 10934",
+    "archived location 10935",
+    "archived location 10936",
+    "archived location 10937",
+    "archived location 10938",
+    "archived location 10939",
+    "archived location 10940"
+  ]
+}

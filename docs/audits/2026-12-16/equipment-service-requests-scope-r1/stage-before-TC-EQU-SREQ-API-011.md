@@ -1,0 +1,50 @@
+# TCM evidence
+
+```json
+{
+  "id": 1848,
+  "testId": "TC-EQU-SREQ-API-011",
+  "title": "Авторизована служба знімає свою позначку; B без manage отримує відмову",
+  "description": "src/test/java/com/erp/tests/functional/equipment/EquipmentServiceRequestApiTest.java#onlyMarkingServiceCanRemoveItsMark",
+  "priority": "HIGH",
+  "severity": "MAJOR",
+  "status": "ACTIVE",
+  "testType": "FUNCTIONAL",
+  "preconditions": "ERP dev; ADMIN створює власні parent/target/control, дві служби та майно; scoped актори на власних локаціях. Cleanup з повторними GET.",
+  "testData": null,
+  "expectedResult": "B без manage не знімає A. A з належними правами на фізичну локацію успішно знімає власну позначку; одиниця вільна для A/B, інші бізнес-поля й контроль незмінні. Це сценарій ролей, не повна перевірка заборони делегованому адміністратору B.",
+  "tags": "equipment,service-request,automated",
+  "author": "ai-mcp",
+  "jiraIssueKey": null,
+  "dependencies": null,
+  "automation": true,
+  "apiAutomationIds": [
+    "TC-EQU-SREQ-API-011"
+  ],
+  "uiAutomationIds": [],
+  "parameterized": false,
+  "executionStatus": "PASS",
+  "executionStatusSource": "AUTO",
+  "executionStatusAt": "2026-12-16T16:41:44",
+  "executionStatusComment": null,
+  "acceptanceCriterionId": 799,
+  "acId": "AC-10",
+  "featureDbId": 160,
+  "featureId": "REQ-EQU-SREQ",
+  "featureTitle": "Запит до служби на закріплення майна",
+  "steps": [
+    {
+      "stepOrder": 1,
+      "actionText": "Позначити одиницю A на фізичній target. B має decide B і update/read на target, але effective equipment.service.manage=false: multipart edit serviceId=null відхилено, GET незмінний. A має decide A та update/read/service.manage на target, effective права підтверджені API: той самий multipart edit успішний. GET лише service=null, фізичні поля й контроль незмінні, free A/B містять одиницю. Старий 400 A без manage — помилка передумови. Не перевіряє B з делегованим адміністративним manage.",
+      "expectedText": "B без manage не знімає A. A з належними правами на фізичну локацію успішно знімає власну позначку; одиниця вільна для A/B, інші бізнес-поля й контроль незмінні. Це сценарій ролей, не повна перевірка заборони делегованому адміністратору B."
+    },
+    {
+      "stepOrder": 2,
+      "actionText": "Повторно прочитати змінені й контрольні сутності; перевірити cleanup.",
+      "expectedText": "Лише очікувані зміни; власні артефакти прибрано; чужі дані незмінні."
+    }
+  ],
+  "createdAt": "2026-12-16T13:14:28.300268",
+  "updatedAt": "2026-12-16T14:43:23.821676"
+}
+```

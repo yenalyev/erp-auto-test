@@ -1,0 +1,16 @@
+HTTP/1.1 200 OK
+Cache-Control=no-cache, no-store, max-age=0, must-revalidate
+Content-Length=2017
+Content-Type=application/json
+Date=Thu, 17 Dec 2026 08:36:33 GMT
+Expires=0
+Pragma=no-cache
+Strict-Transport-Security=max-age=31536000 ; includeSubDomains
+Vary=Origin
+Vary=Access-Control-Request-Method
+Vary=Access-Control-Request-Headers
+X-Content-Type-Options=nosniff
+X-Frame-Options=DENY
+X-Xss-Protection=0
+
+{"id":18005,"name":"rvw-invoice-production-loc_1797496551537_T3","alias":null,"items":[{"id":23555,"resource":{"accountingReconciliations":null,"active":true,"assetCategory":"REGULAR","category":{"id":1,"name":"Ресурс"},"id":18574,"imagePath":null,"ingredientOfTechMaps":[{"id":6182,"groupId":"ec9a16f9-fd1c-4b30-9dca-250e15cb0740","name":"RVW-INV-BOM-1797496555439"}],"name":"RVW-INV-RAW_1797496553272_T3","nonSeries":false,"notes":null,"properties":[{"name":"Постачальник","value":"rvw-invoice-supplier"}],"resourceFaitaAlias":null,"responsibleUnit":"NONE","unit":{"id":1,"name":"штуки","shortName":"шт","active":true},"updatedAt":"2026-12-17T08:35:53.244317Z"},"amount":0.00000,"bookedAmount":null,"weight":0,"alertLimit":null,"version":3},{"id":23556,"resource":{"accountingReconciliations":null,"active":true,"assetCategory":"REGULAR","category":{"id":1,"name":"Ресурс"},"id":18575,"imagePath":null,"name":"RVW-INV-PRODUCT_1797496554483_T3","nonSeries":false,"notes":null,"outputOfTechMaps":[{"id":6182,"groupId":"ec9a16f9-fd1c-4b30-9dca-250e15cb0740","name":"RVW-INV-BOM-1797496555439"}],"properties":[],"resourceFaitaAlias":null,"responsibleUnit":"NONE","unit":{"id":1,"name":"штуки","shortName":"шт","active":true},"updatedAt":"2026-12-17T08:35:54.443961Z"},"amount":0.00000,"bookedAmount":null,"weight":0,"alertLimit":null,"version":5}],"parent":{"id":18004,"name":"rvw-invoice-parent-loc_1797496550529_T3"},"kind":"LOCATION","features":["RELOCATIONS","PRODUCE","EQUIPMENT"],"milUnitType":null,"milUnitNumber":null,"milInfo":{"id":18005,"name":"rvw-invoice-production-loc_1797496551537_T3","milUnitType":null,"korpus":null,"bryhada":null,"polk":null,"batalion":null,"rota":null,"vzvod":null,"hrupa":null},"relation":"INTERNAL","active":false,"identifierNumber":null,"accessMode":"FULL_ACCESS","provider":null,"nameForInvoices":null,"docsTracking":false,"docsTrackingFrom":null,"docsWriteOffUncovered":false,"updatedAt":"2026-12-17T08:36:33.484332Z","updatedBy":"vector"}

@@ -1,0 +1,107 @@
+{
+  "projectId": 1,
+  "remoteRunId": "equipment-rename-dev-20261207-03",
+  "environment": "dev",
+  "suite": "equipment-terminology",
+  "runName": "Обладнання → Майно — dev — спроба 3 (виправлені помилки автотестів)",
+  "results": [
+    {
+      "testCaseId": "TC-EQ-HINT-UI-001",
+      "status": "PASS",
+      "durationMs": 4216,
+      "executedAt": "2026-12-07T16:06:17",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-EQ-HINT-UI-002",
+      "status": "PASS",
+      "durationMs": 7211,
+      "executedAt": "2026-12-07T16:05:42",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-EQ-HINT-UI-003",
+      "status": "PASS",
+      "durationMs": 4223,
+      "executedAt": "2026-12-07T16:06:13",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-EQ-HINT-UI-004",
+      "status": "PASS",
+      "durationMs": 3209,
+      "executedAt": "2026-12-07T16:06:21",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-EQ-HINT-UI-005",
+      "status": "PASS",
+      "durationMs": 13256,
+      "executedAt": "2026-12-07T16:05:50",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-EQ-HINT-UI-006",
+      "status": "PASS",
+      "durationMs": 2475,
+      "executedAt": "2026-12-07T16:06:10",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-EQ-HINT-UI-007",
+      "status": "PASS",
+      "durationMs": 2380,
+      "executedAt": "2026-12-07T16:06:07",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-EQ-HINT-UI-008",
+      "status": "PASS",
+      "durationMs": 4008,
+      "executedAt": "2026-12-07T16:06:03",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-EQU-NAME-UI-001",
+      "status": "PASS",
+      "durationMs": 2236,
+      "executedAt": "2026-12-07T16:05:26",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-EQU-NAME-UI-002",
+      "status": "FAIL",
+      "durationMs": 4831,
+      "executedAt": "2026-12-07T16:05:12",
+      "errorMessage": "TEST_AUTOMATION_ERROR: nested dialog was not closed before clicking the table; native select option (user dictionary data) was incorrectly scanned as system copy. Fixed before run 04.\n\r\nExpecting actual:\r\n  \"Назад\nНове майно\n\nВведіть дані про майно, що надходить\n\nІмпорт з Excel накладної\nЗразок Excel\n2\nПозицій\nЗагальні дані\nОбрати постачальника\nЗвідки\n*\n№ накладної\nФото накладної\nВибрати файл...\nОплата готівкою\nПримітки до надходження\n1.Нова позиція...\nФото\nЗавантажити\nНазва\n*\nІнвентарний номер\nДжерело постачання\n*\nМОУ\nФонд\nАРС\nІнше (волонтери, тощо)\nЦе комплект\nКілька складових (антена, роутер, кабель…) під одним інвентарним номером\nЗасоби захисту та засоби побутового користування, пакування і т.д. не входять в майно\n\nПриклад:\n\nЗахисні окуляри - Засоби захисту, не майно\nНоутбук HP ZBook Power G7 - Майно\n\nУ разі сумнівів або неясності зверніться до адміністратора Цукерочки.\n\nЗгорнути\nСерійний номер\n*\nБез серійного номера\nКількість\ni\n*\nКатегорія\n*\nОберіть категорію\nБез категорії\nВиробниче обладнання\nЕлектроніка\nЗасоби побутового користування\nІнструмент\nКомплектуючі\nМеблі\nОснащення\nОсновні засоби\neqarchive-3487975a\neqarchive-6c6983ca\neqarchive-9b3fb8fa\neqarchive-d6bbb4d8\neqarchive-debe0060\neqarchive-e3a65946\neqarchive-eae57323\neqarchive-eca6097b\neqarchive-fe16509d\neqcomment-0048d648\neqcomment-03f7fd9b\neqcomment-1dcdc635\neqcomment-220f67f4\neqcomment-2eeb3a4e\neqcomm"
+    },
+    {
+      "testCaseId": "TC-EQU-NAME-UI-003",
+      "status": "PASS",
+      "durationMs": 3060,
+      "executedAt": "2026-12-07T16:05:08",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-EQU-NAME-UI-004",
+      "status": "PASS",
+      "durationMs": 2004,
+      "executedAt": "2026-12-07T16:05:22",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-EQU-NAME-UI-005",
+      "status": "PASS",
+      "durationMs": 2982,
+      "executedAt": "2026-12-07T16:05:18",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-EQU-NAME-UI-006",
+      "status": "FAIL",
+      "durationMs": 35039,
+      "executedAt": "2026-12-07T16:04:32",
+      "errorMessage": "TEST_AUTOMATION_ERROR: nested dialog was not closed before clicking the table; native select option (user dictionary data) was incorrectly scanned as system copy. Fixed before run 04.\nError {\n  message='Timeout 30000ms exceeded.\n  name='TimeoutError\n  stack='TimeoutError: Timeout 30000ms exceeded.\n    at ProgressController.run (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-15325941164393436686\\package\\lib\\server\\progress.js:75:26)\n    at Frame.click (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-15325941164393436686\\package\\lib\\server\\frames.js:1021:23)\n    at FrameDispatcher.click (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-15325941164393436686\\package\\lib\\server\\dispatchers\\frameDispatcher.js:159:30)\n    at FrameDispatcher._handleCommand (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-15325941164393436686\\package\\lib\\server\\dispatchers\\dispatcher.js:94:40)\n    at DispatcherConnection.dispatch (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-15325941164393436686\\package\\lib\\server\\dispatchers\\dispatcher.js:361:39)\n}\nCall log:\n-   - waiting for locator(\"[data-slot='table-container']\").first().locator(\"tbody tr\").filter(new Locator.FilterOptions().setHasText(\"eqcomment-2eeb3a4e available\")).first().getByLabel(\"Вибрати\")\n-     - locator resolved to <button value=\"on\" type=\"button\" role=\"checkbox\" aria-checked=\"false\" data-slot=\"checkbox\" aria-l"
+    }
+  ]
+}

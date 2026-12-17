@@ -1,0 +1,229 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testng-results ignored="0" total="11" passed="11" failed="0" skipped="0">
+  <reporter-output>
+  </reporter-output>
+  <suite started-at="2026-10-28T11:12:07 EET" name="Low-value write-off Excel export" finished-at="2026-10-28T11:16:28 EET" duration-ms="261606">
+    <groups>
+    </groups>
+    <test started-at="2026-10-28T11:12:07 EET" name="Isolated МШП Excel and real filters" finished-at="2026-10-28T11:15:20 EET" duration-ms="192847">
+      <class name="com.erp.tests.ui.LowValueWriteOffExportUiTest">
+        <test-method is-config="true" signature="baseTestClassSetup()[pri:0, instance:com.erp.tests.ui.LowValueWriteOffExportUiTest@53eba4b8]" started-at="2026-10-28T11:12:07 EET" name="baseTestClassSetup" finished-at="2026-10-28T11:12:07 EET" duration-ms="125" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- baseTestClassSetup -->
+        <test-method is-config="true" signature="prepareExportData()[pri:0, instance:com.erp.tests.ui.LowValueWriteOffExportUiTest@53eba4b8]" started-at="2026-10-28T11:12:07 EET" name="prepareExportData" finished-at="2026-10-28T11:13:08 EET" depends-on-methods="com.erp.tests.ui.BaseUITest.baseTestClassSetup" duration-ms="61358" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- prepareExportData -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.LowValueWriteOffExportUiTest@53eba4b8]" started-at="2026-10-28T11:13:08 EET" name="testSetup" finished-at="2026-10-28T11:13:09 EET" duration-ms="452" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="enforcesHistoryReadPermission()[pri:0, instance:com.erp.tests.ui.LowValueWriteOffExportUiTest@53eba4b8]" started-at="2026-10-28T11:13:09 EET" name="enforcesHistoryReadPermission" finished-at="2026-10-28T11:13:31 EET" duration-ms="21728" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- enforcesHistoryReadPermission -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.LowValueWriteOffExportUiTest@53eba4b8]" started-at="2026-10-28T11:13:31 EET" name="uiTestTeardown" finished-at="2026-10-28T11:13:31 EET" duration-ms="17" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.LowValueWriteOffExportUiTest@53eba4b8]" started-at="2026-10-28T11:13:31 EET" name="testTeardown" finished-at="2026-10-28T11:13:31 EET" duration-ms="3" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.LowValueWriteOffExportUiTest@53eba4b8]" started-at="2026-10-28T11:13:31 EET" name="testSetup" finished-at="2026-10-28T11:13:31 EET" duration-ms="263" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="exportsCategoriesAndLocations()[pri:0, instance:com.erp.tests.ui.LowValueWriteOffExportUiTest@53eba4b8]" started-at="2026-10-28T11:13:31 EET" name="exportsCategoriesAndLocations" finished-at="2026-10-28T11:13:41 EET" duration-ms="9600" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- exportsCategoriesAndLocations -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.LowValueWriteOffExportUiTest@53eba4b8]" started-at="2026-10-28T11:13:41 EET" name="uiTestTeardown" finished-at="2026-10-28T11:13:41 EET" duration-ms="10" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.LowValueWriteOffExportUiTest@53eba4b8]" started-at="2026-10-28T11:13:41 EET" name="testTeardown" finished-at="2026-10-28T11:13:41 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.LowValueWriteOffExportUiTest@53eba4b8]" started-at="2026-10-28T11:13:41 EET" name="testSetup" finished-at="2026-10-28T11:13:41 EET" duration-ms="237" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="exportsCombinedAndResetFilters()[pri:0, instance:com.erp.tests.ui.LowValueWriteOffExportUiTest@53eba4b8]" started-at="2026-10-28T11:13:41 EET" name="exportsCombinedAndResetFilters" finished-at="2026-10-28T11:13:48 EET" duration-ms="6681" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- exportsCombinedAndResetFilters -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.LowValueWriteOffExportUiTest@53eba4b8]" started-at="2026-10-28T11:13:48 EET" name="uiTestTeardown" finished-at="2026-10-28T11:13:48 EET" duration-ms="15" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.LowValueWriteOffExportUiTest@53eba4b8]" started-at="2026-10-28T11:13:48 EET" name="testTeardown" finished-at="2026-10-28T11:13:48 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.LowValueWriteOffExportUiTest@53eba4b8]" started-at="2026-10-28T11:13:48 EET" name="testSetup" finished-at="2026-10-28T11:13:49 EET" duration-ms="276" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="exportsCurrentHistory()[pri:0, instance:com.erp.tests.ui.LowValueWriteOffExportUiTest@53eba4b8]" started-at="2026-10-28T11:13:49 EET" name="exportsCurrentHistory" finished-at="2026-10-28T11:13:56 EET" duration-ms="7664" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- exportsCurrentHistory -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.LowValueWriteOffExportUiTest@53eba4b8]" started-at="2026-10-28T11:13:56 EET" name="uiTestTeardown" finished-at="2026-10-28T11:13:56 EET" duration-ms="6" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.LowValueWriteOffExportUiTest@53eba4b8]" started-at="2026-10-28T11:13:56 EET" name="testTeardown" finished-at="2026-10-28T11:13:56 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.LowValueWriteOffExportUiTest@53eba4b8]" started-at="2026-10-28T11:13:56 EET" name="testSetup" finished-at="2026-10-28T11:13:56 EET" duration-ms="156" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="exportsEmptySearch()[pri:0, instance:com.erp.tests.ui.LowValueWriteOffExportUiTest@53eba4b8]" started-at="2026-10-28T11:13:56 EET" name="exportsEmptySearch" finished-at="2026-10-28T11:14:00 EET" duration-ms="3094" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- exportsEmptySearch -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.LowValueWriteOffExportUiTest@53eba4b8]" started-at="2026-10-28T11:14:00 EET" name="uiTestTeardown" finished-at="2026-10-28T11:14:00 EET" duration-ms="7" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.LowValueWriteOffExportUiTest@53eba4b8]" started-at="2026-10-28T11:14:00 EET" name="testTeardown" finished-at="2026-10-28T11:14:00 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.LowValueWriteOffExportUiTest@53eba4b8]" started-at="2026-10-28T11:14:00 EET" name="testSetup" finished-at="2026-10-28T11:14:00 EET" duration-ms="144" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="exportsPeriod()[pri:0, instance:com.erp.tests.ui.LowValueWriteOffExportUiTest@53eba4b8]" started-at="2026-10-28T11:14:00 EET" name="exportsPeriod" finished-at="2026-10-28T11:14:05 EET" duration-ms="5585" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- exportsPeriod -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.LowValueWriteOffExportUiTest@53eba4b8]" started-at="2026-10-28T11:14:06 EET" name="uiTestTeardown" finished-at="2026-10-28T11:14:06 EET" duration-ms="14" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.LowValueWriteOffExportUiTest@53eba4b8]" started-at="2026-10-28T11:14:06 EET" name="testTeardown" finished-at="2026-10-28T11:14:06 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.LowValueWriteOffExportUiTest@53eba4b8]" started-at="2026-10-28T11:14:06 EET" name="testSetup" finished-at="2026-10-28T11:14:06 EET" duration-ms="200" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="exportsResourceSearch()[pri:0, instance:com.erp.tests.ui.LowValueWriteOffExportUiTest@53eba4b8]" started-at="2026-10-28T11:14:06 EET" name="exportsResourceSearch" finished-at="2026-10-28T11:14:11 EET" duration-ms="5470" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- exportsResourceSearch -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.LowValueWriteOffExportUiTest@53eba4b8]" started-at="2026-10-28T11:14:11 EET" name="uiTestTeardown" finished-at="2026-10-28T11:14:11 EET" duration-ms="8" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.LowValueWriteOffExportUiTest@53eba4b8]" started-at="2026-10-28T11:14:11 EET" name="testTeardown" finished-at="2026-10-28T11:14:11 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.LowValueWriteOffExportUiTest@53eba4b8]" started-at="2026-10-28T11:14:11 EET" name="testSetup" finished-at="2026-10-28T11:14:12 EET" duration-ms="159" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="exportsAllPages()[pri:100, instance:com.erp.tests.ui.LowValueWriteOffExportUiTest@53eba4b8]" started-at="2026-10-28T11:14:12 EET" name="exportsAllPages" finished-at="2026-10-28T11:14:48 EET" duration-ms="36175" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- exportsAllPages -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.LowValueWriteOffExportUiTest@53eba4b8]" started-at="2026-10-28T11:14:48 EET" name="uiTestTeardown" finished-at="2026-10-28T11:14:48 EET" duration-ms="9" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.LowValueWriteOffExportUiTest@53eba4b8]" started-at="2026-10-28T11:14:48 EET" name="testTeardown" finished-at="2026-10-28T11:14:48 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="cleanupExportData()[pri:0, instance:com.erp.tests.ui.LowValueWriteOffExportUiTest@53eba4b8]" started-at="2026-10-28T11:14:48 EET" name="cleanupExportData" finished-at="2026-10-28T11:15:20 EET" duration-ms="31667" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupExportData -->
+        <test-method is-config="true" signature="classTeardown()[pri:0, instance:com.erp.tests.ui.LowValueWriteOffExportUiTest@53eba4b8]" started-at="2026-10-28T11:15:20 EET" name="classTeardown" finished-at="2026-10-28T11:15:20 EET" duration-ms="10" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- classTeardown -->
+      </class> <!-- com.erp.tests.ui.LowValueWriteOffExportUiTest -->
+    </test> <!-- Isolated МШП Excel and real filters -->
+    <test started-at="2026-10-28T11:15:20 EET" name="Write-off journal adjacent regression" finished-at="2026-10-28T11:16:28 EET" duration-ms="68694">
+      <class name="com.erp.tests.ui.LowValueWriteOffTest">
+        <test-method is-config="true" signature="globalSetup()[pri:0, instance:com.erp.tests.ui.LowValueWriteOffTest@7c11d32]" started-at="2026-10-28T11:11:52 EET" name="globalSetup" finished-at="2026-10-28T11:12:07 EET" duration-ms="14896" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- globalSetup -->
+        <test-method is-config="true" signature="baseTestClassSetup()[pri:0, instance:com.erp.tests.ui.LowValueWriteOffTest@7c11d32]" started-at="2026-10-28T11:15:20 EET" name="baseTestClassSetup" finished-at="2026-10-28T11:15:46 EET" duration-ms="26428" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- baseTestClassSetup -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.LowValueWriteOffTest@7c11d32]" started-at="2026-10-28T11:15:46 EET" name="testSetup" finished-at="2026-10-28T11:15:46 EET" duration-ms="258" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="journalFiltersAndPagination()[pri:0, instance:com.erp.tests.ui.LowValueWriteOffTest@7c11d32]" started-at="2026-10-28T11:15:46 EET" name="journalFiltersAndPagination" finished-at="2026-10-28T11:15:49 EET" duration-ms="2857" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- journalFiltersAndPagination -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.LowValueWriteOffTest@7c11d32]" started-at="2026-10-28T11:15:49 EET" name="uiTestTeardown" finished-at="2026-10-28T11:15:49 EET" duration-ms="13" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.LowValueWriteOffTest@7c11d32]" started-at="2026-10-28T11:15:49 EET" name="testTeardown" finished-at="2026-10-28T11:15:49 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.LowValueWriteOffTest@7c11d32]" started-at="2026-10-28T11:15:49 EET" name="testSetup" finished-at="2026-10-28T11:15:50 EET" duration-ms="247" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="journalRbac()[pri:0, instance:com.erp.tests.ui.LowValueWriteOffTest@7c11d32]" started-at="2026-10-28T11:15:50 EET" name="journalRbac" finished-at="2026-10-28T11:15:58 EET" duration-ms="8148" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- journalRbac -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.LowValueWriteOffTest@7c11d32]" started-at="2026-10-28T11:15:58 EET" name="uiTestTeardown" finished-at="2026-10-28T11:15:58 EET" duration-ms="7" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.LowValueWriteOffTest@7c11d32]" started-at="2026-10-28T11:15:58 EET" name="testTeardown" finished-at="2026-10-28T11:15:58 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.LowValueWriteOffTest@7c11d32]" started-at="2026-10-28T11:15:58 EET" name="testSetup" finished-at="2026-10-28T11:15:58 EET" duration-ms="188" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="journalLocationAndPeriodFilters()[pri:0, instance:com.erp.tests.ui.LowValueWriteOffTest@7c11d32]" started-at="2026-10-28T11:15:58 EET" name="journalLocationAndPeriodFilters" finished-at="2026-10-28T11:16:05 EET" duration-ms="6713" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- journalLocationAndPeriodFilters -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.LowValueWriteOffTest@7c11d32]" started-at="2026-10-28T11:16:05 EET" name="uiTestTeardown" finished-at="2026-10-28T11:16:05 EET" duration-ms="11" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.LowValueWriteOffTest@7c11d32]" started-at="2026-10-28T11:16:05 EET" name="testTeardown" finished-at="2026-10-28T11:16:05 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="cleanup()[pri:0, instance:com.erp.tests.ui.LowValueWriteOffTest@7c11d32]" started-at="2026-10-28T11:16:05 EET" name="cleanup" finished-at="2026-10-28T11:16:28 EET" duration-ms="23454" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanup -->
+        <test-method is-config="true" signature="classTeardown()[pri:0, instance:com.erp.tests.ui.LowValueWriteOffTest@7c11d32]" started-at="2026-10-28T11:16:28 EET" name="classTeardown" finished-at="2026-10-28T11:16:28 EET" duration-ms="8" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- classTeardown -->
+        <test-method is-config="true" signature="globalTeardown()[pri:0, instance:com.erp.tests.ui.LowValueWriteOffTest@7c11d32]" started-at="2026-10-28T11:16:28 EET" name="globalTeardown" finished-at="2026-10-28T11:16:29 EET" duration-ms="250" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- globalTeardown -->
+      </class> <!-- com.erp.tests.ui.LowValueWriteOffTest -->
+    </test> <!-- Write-off journal adjacent regression -->
+  </suite> <!-- Low-value write-off Excel export -->
+</testng-results>

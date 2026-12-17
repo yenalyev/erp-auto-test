@@ -1,0 +1,135 @@
+{
+  "endpoint": "http://tcm.local",
+  "imported": {
+    "runId": 528,
+    "matched": 2,
+    "created": 2,
+    "updated": 0,
+    "skippedManual": 0,
+    "skippedOutOfScope": 0,
+    "unmatched": [],
+    "outOfScope": []
+  },
+  "run": {
+    "id": 528,
+    "name": "AUTO supplier-invoice-flow-dev-20261208-r5",
+    "status": "COMPLETED",
+    "environment": "dev",
+    "version": null,
+    "assignee": "autotest",
+    "testPlanId": 116,
+    "testPlanName": "AUTO TP REQ-SUPPLIER-INVOICE-FLOW",
+    "startedAt": "2026-12-08T08:51:27.137706",
+    "completedAt": "2026-12-08T08:51:27.258649",
+    "createdAt": "2026-12-08T08:51:27.137806",
+    "items": [
+      {
+        "id": 21362,
+        "testId": "TC-SIF-API-015",
+        "title": "Неоднозначні одиниці однієї моделі вимагають підтвердження",
+        "status": "FAIL",
+        "actualResult": "[Ambiguous model-only candidates require explicit selection] \r\nexpected: 0.0\r\n but was: 1.0",
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-SIF-API-015",
+        "executedAt": "2026-12-08T10:47:53"
+      },
+      {
+        "id": 21363,
+        "testId": "TC-SIF-UI-008",
+        "title": "Склад комплекту й пізня складова в попапах із поверненням",
+        "status": "FAIL",
+        "actualResult": "Locator expected to contain text: IP92eb3e262c0d Живлення\nReceived: Документи надходження П-32402Закрито за документамиinvoice-import-control-loc_1796719691697_T1 · invoice-import-recipient-loc_1796719691370_T1 · 08.12.2026 · № накладної IP92eb3e262c0d-equipmentФактично прийнятоIP92eb3e262c0d ui kitМайно · комплект · Інв. № KIT-2026-0014 · S/N IP92eb3e262c0d-KIT · 1 шт.1 з 1 покритоПрийняти складовуШаблон «IP92eb3e262c0d ui kit» · версія 1Модуль · IP92eb3e262c0d Модуль · Інв. № EQ-2026-1819 · S/N IP92eb3e262c0d-MПрийнятоЖивленняОчікуєтьсяПов’язані накладніIP92eb3e262c0d-ui-kitВнесеноClose\n\nCall log:\n  - Locator.expect with timeout 5000ms\n  - waiting for locator(\"internal:attr=[data-testid=\\\"receipt-documents-dialog\\\"]\")\n    9 × locator resolved to <div role=\"dialog\" tabindex=\"-1\" id=\"radix-_r_1v_\" data-state=\"open\" aria-labelledby=\"radix-_r_20_\" aria-describedby=\"radix-_r_21_\" data-testid=\"receipt-documents-dialog\" class=\"fixed left-[50%] top-[50%] z-50 grid w-full translate-x-[-50%] translate-y-[-50%] gap-4 border bg-background p-6 shadow-lg duration-200 data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 data-[st…>…</div>\n      - unexpected value \"Документи надходження П-32402Закрито за документамиinvoice-import-control-loc_1796719691697_T1 · invoice-import-recipient-loc_1796719691370_T1 · 08.12.2026 · № накладної IP92eb3e262c0d-equipmentФактично прийнятоIP92eb3e262c0d ui kitМайно · комплект · Інв. № KIT-2026-0014 · S/N IP92eb3e262c0d-KIT · 1 шт.1 з 1 покритоПрийняти складовуШаблон «IP92eb3e262c0d ui kit» · версія 1Модуль · IP92eb3e262c0d Модуль · Інв. № EQ-2026-1819 · S/N IP92eb3e262c0d-MПрийнятоЖивленняОчікуєтьсяПов’язані накладніIP92eb3e262c0d-ui-kitВнесеноClose\"",
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-SIF-UI-008",
+        "executedAt": "2026-12-08T10:48:11"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": 2725,
+      "testId": "TC-SIF-API-015",
+      "title": "Неоднозначні одиниці однієї моделі вимагають підтвердження",
+      "description": "src/test/java/com/erp/tests/functional/invoice/SupplierInvoiceFlowApiTest.java#ambiguousEquipmentRequiresUserConfirmationBeforeMatching",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "FUNCTIONAL",
+      "preconditions": "ERP dev; ADMIN; власні динамічні supplier/recipient/service/root та ресурси. Рольовий користувач створений у тесті.",
+      "testData": null,
+      "expectedResult": "До підтвердження matched=0 і ENTERED; після ручного вибору зіставлено тільки вибрану одиницю.",
+      "tags": "supplier-invoice,document-flow,dev,automated",
+      "author": "ai-mcp",
+      "jiraIssueKey": null,
+      "dependencies": null,
+      "automation": true,
+      "apiAutomationIds": [
+        "TC-SIF-API-015"
+      ],
+      "uiAutomationIds": [],
+      "parameterized": false,
+      "executionStatus": "FAIL",
+      "executionStatusSource": "AUTO",
+      "executionStatusAt": "2026-12-08T10:47:53",
+      "executionStatusComment": null,
+      "acceptanceCriterionId": 1162,
+      "acId": "AC-02",
+      "featureDbId": 219,
+      "featureId": "REQ-SUPPLIER-INVOICE-FLOW",
+      "featureTitle": "Improvement — документообіг накладних",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Прийняти дві одиниці однієї моделі; накладна з надходження на одну без serial/inventory; GET; користувач обирає другу.",
+          "expectedText": "До підтвердження matched=0 і ENTERED; після ручного вибору зіставлено тільки вибрану одиницю."
+        }
+      ],
+      "createdAt": "2026-12-08T08:47:28.558574",
+      "updatedAt": "2026-12-08T08:51:27.219067"
+    },
+    {
+      "id": 2724,
+      "testId": "TC-SIF-UI-008",
+      "title": "Склад комплекту й пізня складова в попапах із поверненням",
+      "description": "src/test/java/com/erp/tests/ui/SupplierInvoiceFlowUiTest.java#kitCompositionPopupReturnsAndLatePartClosesInvoice",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "UI",
+      "preconditions": "ERP dev; ADMIN; власні динамічні supplier/recipient/service/root та ресурси. Рольовий користувач створений у тесті.",
+      "testData": null,
+      "expectedResult": "Видно обидві складові; cancel зберігає поточний попап; UI submit додає складову в той самий kit; invoice CLOSED.",
+      "tags": "supplier-invoice,document-flow,dev,automated",
+      "author": "ai-mcp",
+      "jiraIssueKey": null,
+      "dependencies": null,
+      "automation": true,
+      "apiAutomationIds": [],
+      "uiAutomationIds": [
+        "TC-SIF-UI-008"
+      ],
+      "parameterized": false,
+      "executionStatus": "FAIL",
+      "executionStatusSource": "AUTO",
+      "executionStatusAt": "2026-12-08T10:48:11",
+      "executionStatusComment": null,
+      "acceptanceCriterionId": 1165,
+      "acId": "AC-05",
+      "featureDbId": 219,
+      "featureId": "REQ-SUPPLIER-INVOICE-FLOW",
+      "featureTitle": "Improvement — документообіг накладних",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Прийняти комплект за v1 з однією відкладеною складовою; картка → надходження → попап складу → пізня складова → cancel → повторити й submit.",
+          "expectedText": "Видно обидві складові; cancel зберігає поточний попап; UI submit додає складову в той самий kit; invoice CLOSED."
+        }
+      ],
+      "createdAt": "2026-12-08T08:47:28.377911",
+      "updatedAt": "2026-12-08T08:51:27.263498"
+    }
+  ],
+  "readbackVerified": true
+}

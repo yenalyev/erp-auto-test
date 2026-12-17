@@ -1,0 +1,16 @@
+HTTP/1.1 200 OK
+Cache-Control=no-cache, no-store, max-age=0, must-revalidate
+Content-Length=675
+Content-Type=application/json
+Date=Thu, 17 Dec 2026 08:30:51 GMT
+Expires=0
+Pragma=no-cache
+Strict-Transport-Security=max-age=31536000 ; includeSubDomains
+Vary=Origin
+Vary=Access-Control-Request-Method
+Vary=Access-Control-Request-Headers
+X-Content-Type-Options=nosniff
+X-Frame-Options=DENY
+X-Xss-Protection=0
+
+{"id":8944,"storage":{"id":17993,"name":"rvw-invoice-production-loc_1797496215104_T3"},"state":"OPEN","requestedAt":"2026-12-17T08:30:51.161637Z","requestedBy":"vector","requestedComment":"automation inventory request","reason":"PARTIAL_RECOUNT","openedAt":"2026-12-17T08:30:51.458889827Z","closedAt":null,"resolutionBy":"vector","completedBy":null,"diff":null,"events":[{"id":26659,"type":"REQUESTED","createdAt":"2026-12-17T08:30:51.161645Z","createdBy":"vector","comment":"automation inventory request","changes":null},{"id":26660,"type":"OPENED","createdAt":"2026-12-17T08:30:51.458903777Z","createdBy":"vector","comment":"automation inventory approval","changes":null}]}

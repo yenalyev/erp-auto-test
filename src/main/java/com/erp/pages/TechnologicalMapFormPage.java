@@ -22,8 +22,10 @@ public class TechnologicalMapFormPage extends BasePage {
     public static final String PATH_CREATE = "/technological-maps/create";
     public static final String TYPE_PRODUCTION = "Виготовлення";
     public static final String TYPE_DISASSEMBLE = "Розбирання";
+    public static final String TYPE_CUTTING = "Карта розкрою";
 
     private static final String INPUT_SECTION_TITLE = "Вхідні ресурси (Витрати)";
+    private static final String CUTTING_INPUT_SECTION_TITLE = "Вхідний ресурс (лист, кг)";
     private static final String OUTPUT_SECTION_TITLE = "Вихідні ресурси (Готова продукція)";
     private static final String ALT_GROUPS_SECTION_TITLE = "Групи альтернативних (взаємозамінних) ресурсів";
     private static final String RESOURCE_PLACEHOLDER = "Оберіть ресурс...";
@@ -115,9 +117,7 @@ public class TechnologicalMapFormPage extends BasePage {
 
     public TechnologicalMapFormPage selectType(String typeLabel) {
         // After a type is chosen the placeholder "Оберіть тип…" is replaced by the selected label.
-        Locator typeCombobox = page.getByRole(AriaRole.COMBOBOX).filter(new Locator.FilterOptions()
-                .setHasText(java.util.regex.Pattern.compile("Оберіть тип|Виготовлення|Розбирання")));
-        typeCombobox.first().click();
+        typeCombobox().first().click();
         page.getByRole(AriaRole.OPTION, new Page.GetByRoleOptions().setName(typeLabel).setExact(true))
                 .click();
         page.waitForTimeout(300);
@@ -156,7 +156,7 @@ public class TechnologicalMapFormPage extends BasePage {
         var search = page.getByPlaceholder("Виберіть підрозділи");
         search.fill(locationName.trim());
         page.getByRole(AriaRole.OPTION, new Page.GetByRoleOptions().setName(locationName.trim()).setExact(true)).click();
-        page.keyboard().press("Escape");
+        page.getByPlaceholder(NAME_PLACEHOLDER).click();
         return this;
     }
 
@@ -358,7 +358,7 @@ public class TechnologicalMapFormPage extends BasePage {
 
     private Locator typeCombobox() {
         return page.getByRole(AriaRole.COMBOBOX).filter(new Locator.FilterOptions()
-                .setHasText(java.util.regex.Pattern.compile("Оберіть тип|Виготовлення|Розбирання")));
+                .setHasText(java.util.regex.Pattern.compile("Оберіть тип|Виготовлення|Розбирання|Карта розкрою")));
     }
 
     private Locator liveGlobalPlanWarning() {
@@ -375,7 +375,7 @@ public class TechnologicalMapFormPage extends BasePage {
 
     private boolean isTypeValueLoaded() {
         Locator type = page.getByRole(AriaRole.COMBOBOX).filter(new Locator.FilterOptions()
-                .setHasText(java.util.regex.Pattern.compile("Виготовлення|Розбирання")));
+                .setHasText(java.util.regex.Pattern.compile("Виготовлення|Розбирання|Карта розкрою")));
         return type.count() > 0 && type.first().isVisible();
     }
 
@@ -413,8 +413,10 @@ public class TechnologicalMapFormPage extends BasePage {
      * ancestors and then {@code combobox} nth(0) is the disabled type Select on update.
      */
     private Locator sectionCard(String sectionTitle) {
+        String heading = INPUT_SECTION_TITLE.equals(sectionTitle) && TYPE_CUTTING.equals(typeComboboxText())
+                ? CUTTING_INPUT_SECTION_TITLE : sectionTitle;
         return page.locator("h3")
-                .filter(new Locator.FilterOptions().setHasText(sectionTitle))
+                .filter(new Locator.FilterOptions().setHasText(heading))
                 .locator("xpath=ancestor::div[.//div[contains(@class,'space-y-3') or contains(@class,'space-y-2')]][1]");
     }
 

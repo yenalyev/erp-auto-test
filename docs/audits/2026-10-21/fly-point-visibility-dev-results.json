@@ -1,0 +1,245 @@
+{
+  "environment": "dev",
+  "featureId": "REQ-FPV",
+  "buildDirectory": "target\\fly-point-visibility-dev-20261021-final",
+  "testngTotals": {
+    "ignored": "0",
+    "total": "11",
+    "passed": "11",
+    "failed": "0",
+    "skipped": "0"
+  },
+  "configurationCounts": {
+    "PASS": 38
+  },
+  "invocationCounts": {
+    "PASS": 11
+  },
+  "caseCounts": {
+    "PASS": 11
+  },
+  "configurationFailures": [],
+  "invocations": [
+    {
+      "testCaseId": "TC-FPV-006",
+      "status": "PASS",
+      "durationMs": 4237,
+      "executedAt": "2026-10-21T17:45:12",
+      "errorMessage": null,
+      "source": "target\\fly-point-visibility-dev-20261021-final\\allure-results\\171e809e-44c9-429a-99c8-ae656f427f82-result.json",
+      "screenshots": [
+        "docs\\audits\\2026-10-21\\fly-point-visibility-evidence\\TC-FPV-006-55c737ce-51f3-4f89-9756-8bd2f2fb4efb-attachment.png",
+        "docs\\audits\\2026-10-21\\fly-point-visibility-evidence\\TC-FPV-006-35c51313-f16d-47d5-9444-11205027e740-attachment.png"
+      ]
+    },
+    {
+      "testCaseId": "TC-FPV-004",
+      "status": "PASS",
+      "durationMs": 6707,
+      "executedAt": "2026-10-21T17:44:49",
+      "errorMessage": null,
+      "source": "target\\fly-point-visibility-dev-20261021-final\\allure-results\\38c66f99-c118-4f98-8a21-73da54aa9ea6-result.json",
+      "screenshots": [
+        "docs\\audits\\2026-10-21\\fly-point-visibility-evidence\\TC-FPV-004-3bf5586c-82c9-4ff3-9012-442fa1ae872b-attachment.png",
+        "docs\\audits\\2026-10-21\\fly-point-visibility-evidence\\TC-FPV-004-481221db-24a3-4548-858a-7d7bcab11794-attachment.png"
+      ]
+    },
+    {
+      "testCaseId": "TC-FPV-005",
+      "status": "PASS",
+      "durationMs": 6816,
+      "executedAt": "2026-10-21T17:44:56",
+      "errorMessage": null,
+      "source": "target\\fly-point-visibility-dev-20261021-final\\allure-results\\3e81c030-2a2e-4fe7-a759-1bb1ec314ce0-result.json",
+      "screenshots": [
+        "docs\\audits\\2026-10-21\\fly-point-visibility-evidence\\TC-FPV-005-66cc7e7a-156c-4837-8a89-30eed3aa67c9-attachment.png",
+        "docs\\audits\\2026-10-21\\fly-point-visibility-evidence\\TC-FPV-005-7ca5bc49-c604-41fb-b93d-a50bbcbe46d1-attachment.png"
+      ]
+    },
+    {
+      "testCaseId": "TC-FPV-009",
+      "status": "PASS",
+      "durationMs": 10698,
+      "executedAt": "2026-10-21T17:43:57",
+      "errorMessage": null,
+      "source": "target\\fly-point-visibility-dev-20261021-final\\allure-results\\3eee5376-6a61-4a42-9914-bb65c2b6dbe9-result.json",
+      "screenshots": [
+        "docs\\audits\\2026-10-21\\fly-point-visibility-evidence\\TC-FPV-009-358d28f9-e830-4925-b919-c9c010219c80-attachment.png",
+        "docs\\audits\\2026-10-21\\fly-point-visibility-evidence\\TC-FPV-009-2fe87956-64da-435b-a9ee-5be851b978ef-attachment.png"
+      ]
+    },
+    {
+      "testCaseId": "TC-FPV-003",
+      "status": "PASS",
+      "durationMs": 9390,
+      "executedAt": "2026-10-21T17:44:14",
+      "errorMessage": null,
+      "source": "target\\fly-point-visibility-dev-20261021-final\\allure-results\\6f43c655-a7c1-46e5-9ff4-a52b77a09876-result.json",
+      "screenshots": [
+        "docs\\audits\\2026-10-21\\fly-point-visibility-evidence\\TC-FPV-003-80cc1855-9bd8-4f9a-812a-80cfb19b018c-attachment.png",
+        "docs\\audits\\2026-10-21\\fly-point-visibility-evidence\\TC-FPV-003-cad68cf7-70cb-42ec-bad5-8927fa0ef2d0-attachment.png"
+      ]
+    },
+    {
+      "testCaseId": "TC-FPV-008",
+      "status": "PASS",
+      "durationMs": 5405,
+      "executedAt": "2026-10-21T17:44:24",
+      "errorMessage": null,
+      "source": "target\\fly-point-visibility-dev-20261021-final\\allure-results\\8c3404cf-5f13-4fb4-91db-21abd0f5df9d-result.json",
+      "screenshots": [
+        "docs\\audits\\2026-10-21\\fly-point-visibility-evidence\\TC-FPV-008-32fe368a-7ed6-498e-bbbc-04d272892f00-attachment.png",
+        "docs\\audits\\2026-10-21\\fly-point-visibility-evidence\\TC-FPV-008-ef29bc98-6185-4bbf-89da-2a1a78ee8d89-attachment.png"
+      ]
+    },
+    {
+      "testCaseId": "TC-FPV-010",
+      "status": "PASS",
+      "durationMs": 19446,
+      "executedAt": "2026-10-21T17:44:29",
+      "errorMessage": null,
+      "source": "target\\fly-point-visibility-dev-20261021-final\\allure-results\\8d26fb8d-13e3-4533-93cb-31b6a5c6895a-result.json",
+      "screenshots": [
+        "docs\\audits\\2026-10-21\\fly-point-visibility-evidence\\TC-FPV-010-6ab36bc6-378a-414c-aa50-aca5d68e728d-attachment.png",
+        "docs\\audits\\2026-10-21\\fly-point-visibility-evidence\\TC-FPV-010-5d8cc5b5-7250-47c4-a2f5-1ae5bc54fa8e-attachment.png",
+        "docs\\audits\\2026-10-21\\fly-point-visibility-evidence\\TC-FPV-010-2b3f736b-b6e3-46b0-8b13-1d246fe70a70-attachment.png",
+        "docs\\audits\\2026-10-21\\fly-point-visibility-evidence\\TC-FPV-010-b2444761-b0b0-40f8-9d96-7b54bbc63d7b-attachment.png"
+      ]
+    },
+    {
+      "testCaseId": "TC-FPV-007",
+      "status": "PASS",
+      "durationMs": 5987,
+      "executedAt": "2026-10-21T17:44:08",
+      "errorMessage": null,
+      "source": "target\\fly-point-visibility-dev-20261021-final\\allure-results\\9f28db76-44b1-4dfe-afa0-cdee6d1380ad-result.json",
+      "screenshots": [
+        "docs\\audits\\2026-10-21\\fly-point-visibility-evidence\\TC-FPV-007-0373eb20-be37-4ac2-bcf7-f6e12e425951-attachment.png",
+        "docs\\audits\\2026-10-21\\fly-point-visibility-evidence\\TC-FPV-007-6b929ee5-1fd4-4f38-b19e-d5f1f887f28d-attachment.png"
+      ]
+    },
+    {
+      "testCaseId": "TC-FPV-011",
+      "status": "PASS",
+      "durationMs": 8609,
+      "executedAt": "2026-10-21T17:45:03",
+      "errorMessage": null,
+      "source": "target\\fly-point-visibility-dev-20261021-final\\allure-results\\a05dd81f-acc7-4279-9e2c-cf97b433a19c-result.json",
+      "screenshots": [
+        "docs\\audits\\2026-10-21\\fly-point-visibility-evidence\\TC-FPV-011-80a0bbc5-2f26-4153-b43e-d46db730fafc-attachment.png",
+        "docs\\audits\\2026-10-21\\fly-point-visibility-evidence\\TC-FPV-011-c3af38c0-e4e5-46aa-a543-fb2a039c65c3-attachment.png"
+      ]
+    },
+    {
+      "testCaseId": "TC-FPV-001",
+      "status": "PASS",
+      "durationMs": 7738,
+      "executedAt": "2026-10-21T17:43:49",
+      "errorMessage": null,
+      "source": "target\\fly-point-visibility-dev-20261021-final\\allure-results\\cdfe6462-8323-4c5c-a424-1587ecddc2f1-result.json",
+      "screenshots": [
+        "docs\\audits\\2026-10-21\\fly-point-visibility-evidence\\TC-FPV-001-7ba7eec8-3e34-41c4-a7db-b6a6c87f20a8-attachment.png",
+        "docs\\audits\\2026-10-21\\fly-point-visibility-evidence\\TC-FPV-001-75f92d77-0817-48dc-9e9f-8a52b4a44a85-attachment.png"
+      ]
+    },
+    {
+      "testCaseId": "TC-FPV-002",
+      "status": "PASS",
+      "durationMs": 12616,
+      "executedAt": "2026-10-21T17:43:36",
+      "errorMessage": null,
+      "source": "target\\fly-point-visibility-dev-20261021-final\\allure-results\\ded88542-1e02-4ebc-bac8-1ac1b6a53609-result.json",
+      "screenshots": [
+        "docs\\audits\\2026-10-21\\fly-point-visibility-evidence\\TC-FPV-002-9d041f5a-e03a-496f-b8ee-f4a70795a2aa-attachment.png",
+        "docs\\audits\\2026-10-21\\fly-point-visibility-evidence\\TC-FPV-002-38ec9861-cbd6-4ef8-b047-4abb60c8c5b1-attachment.png"
+      ]
+    }
+  ],
+  "tcmImport": {
+    "projectId": 1,
+    "remoteRunId": "fly-point-visibility-dev-20261021-final",
+    "environment": "dev",
+    "runName": "Видимість передач між точками вильоту — dev — 21.10.2026",
+    "suite": "fly-point-relocation-visibility",
+    "buildName": "erp-auto-test Java 21 Chrome",
+    "results": [
+      {
+        "testCaseId": "TC-FPV-001",
+        "status": "PASS",
+        "durationMs": 7738,
+        "executedAt": "2026-10-21T17:43:49",
+        "errorMessage": null
+      },
+      {
+        "testCaseId": "TC-FPV-002",
+        "status": "PASS",
+        "durationMs": 12616,
+        "executedAt": "2026-10-21T17:43:36",
+        "errorMessage": null
+      },
+      {
+        "testCaseId": "TC-FPV-003",
+        "status": "PASS",
+        "durationMs": 9390,
+        "executedAt": "2026-10-21T17:44:14",
+        "errorMessage": null
+      },
+      {
+        "testCaseId": "TC-FPV-004",
+        "status": "PASS",
+        "durationMs": 6707,
+        "executedAt": "2026-10-21T17:44:49",
+        "errorMessage": null
+      },
+      {
+        "testCaseId": "TC-FPV-005",
+        "status": "PASS",
+        "durationMs": 6816,
+        "executedAt": "2026-10-21T17:44:56",
+        "errorMessage": null
+      },
+      {
+        "testCaseId": "TC-FPV-006",
+        "status": "PASS",
+        "durationMs": 4237,
+        "executedAt": "2026-10-21T17:45:12",
+        "errorMessage": null
+      },
+      {
+        "testCaseId": "TC-FPV-007",
+        "status": "PASS",
+        "durationMs": 5987,
+        "executedAt": "2026-10-21T17:44:08",
+        "errorMessage": null
+      },
+      {
+        "testCaseId": "TC-FPV-008",
+        "status": "PASS",
+        "durationMs": 5405,
+        "executedAt": "2026-10-21T17:44:24",
+        "errorMessage": null
+      },
+      {
+        "testCaseId": "TC-FPV-009",
+        "status": "PASS",
+        "durationMs": 10698,
+        "executedAt": "2026-10-21T17:43:57",
+        "errorMessage": null
+      },
+      {
+        "testCaseId": "TC-FPV-010",
+        "status": "PASS",
+        "durationMs": 19446,
+        "executedAt": "2026-10-21T17:44:29",
+        "errorMessage": null
+      },
+      {
+        "testCaseId": "TC-FPV-011",
+        "status": "PASS",
+        "durationMs": 8609,
+        "executedAt": "2026-10-21T17:45:03",
+        "errorMessage": null
+      }
+    ]
+  }
+}

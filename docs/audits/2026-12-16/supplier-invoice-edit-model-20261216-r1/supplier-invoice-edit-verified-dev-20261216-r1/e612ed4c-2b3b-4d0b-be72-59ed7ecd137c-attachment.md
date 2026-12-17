@@ -1,0 +1,5 @@
+# SUPPLIER_INVOICE_GET
+
+```
+{"id":181,"supplier":{"id":17155,"name":"invoice-import-control-loc_1797416260732_T3"},"number":"IPf7f083e3310f-edit-fields","documentDate":"2026-12-16","status":"CANCELLED","comment":null,"services":[{"id":17156,"name":"IPf7f083e3310f-service-loc_1797416266952_T3"}],"lines":[{"id":213,"position":0,"kind":"RESOURCE","resourceId":18333,"equipmentModelId":null,"itemName":"IPf7f083e3310f Alpha","unit":"шт","accResourceId":null,"amount":4.00000,"unitPrice":10.00000,"nomenclatureCode":"0002","documentUnit":"ящ.","grade":null,"sum":40.00,"manualSum":null,"matched":0,"matches":[],"units":[]}],"files":[],"declared":4.00000,"matched":0,"unit":"шт","awaitingGoods":false,"closedAt":null,"closedBy":null,"cancelledAt":"2026-12-16T10:17:54.926591Z","cancelledBy":"vector","createdAt":"2026-12-16T10:17:48.951251Z","createdBy":"vector","version":6,"operations":[],"closeBlockedBy":"FORBIDDEN","reopened":true,"sourceReceipt":{"relocationId":33203,"date":"2026-12-16","documentStatus":"OPTIONAL"},"review":{"ready":false,"attention":[],"incompleteKits":[]}}
+```

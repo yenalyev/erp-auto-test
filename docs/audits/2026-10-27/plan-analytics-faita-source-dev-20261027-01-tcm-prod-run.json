@@ -1,0 +1,82 @@
+{
+  "baseUrl": "http://tcm.lab",
+  "importPayload": {
+    "projectId": 1,
+    "acId": 905,
+    "remoteRunId": "plan-analytics-faita-source-dev-20261027-01-main",
+    "environment": "dev",
+    "suite": "plan-analytics-faita-source",
+    "runName": "Аналітика для плану — незалежна звірка первинних FAITA-подій — dev",
+    "results": [
+      {
+        "testCaseId": "TC-PLAN-ANL-FAITA-API-001",
+        "status": "PASS",
+        "durationMs": 77339,
+        "executedAt": "2026-10-27T15:00:36",
+        "errorMessage": null
+      },
+      {
+        "testCaseId": "TC-PLAN-ANL-FAITA-API-002",
+        "status": "PASS",
+        "durationMs": 77151,
+        "executedAt": "2026-10-27T14:59:19",
+        "errorMessage": null
+      },
+      {
+        "testCaseId": "TC-PLAN-ANL-FAITA-API-003",
+        "status": "PASS",
+        "durationMs": 183159,
+        "executedAt": "2026-10-27T14:56:15",
+        "errorMessage": null
+      }
+    ]
+  },
+  "run": {
+    "id": 201,
+    "name": "AUTO Аналітика для плану — незалежна звірка первинних FAITA-подій — dev",
+    "status": "COMPLETED",
+    "environment": "dev",
+    "version": null,
+    "assignee": "autotest",
+    "testPlanId": 54,
+    "testPlanName": "AUTO TP REQ-PLAN-ANL",
+    "startedAt": "2026-10-27T13:02:59.731083",
+    "completedAt": "2026-10-27T13:02:59.928089",
+    "createdAt": "2026-10-27T13:02:59.731185",
+    "items": [
+      {
+        "id": 19392,
+        "testId": "TC-PLAN-ANL-FAITA-API-001",
+        "title": "Первинні події FAITA: мапінг кількостей та дата Києва",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-PLAN-ANL-FAITA-API-001",
+        "executedAt": "2026-10-27T15:00:36"
+      },
+      {
+        "id": 19393,
+        "testId": "TC-PLAN-ANL-FAITA-API-002",
+        "title": "Класифікація PM/SBS/OTHER за первинними подіями",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-PLAN-ANL-FAITA-API-002",
+        "executedAt": "2026-10-27T14:59:19"
+      },
+      {
+        "id": 19394,
+        "testId": "TC-PLAN-ANL-FAITA-API-003",
+        "title": "Рядки API та Totals дорівнюють первинним витратам ПМ і СБС",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-PLAN-ANL-FAITA-API-003",
+        "executedAt": "2026-10-27T14:56:15"
+      }
+    ]
+  }
+}

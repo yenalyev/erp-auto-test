@@ -1,0 +1,585 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report.xsd" version="3.0.2" name="TestSuite" time="169.758" tests="8" errors="0" skipped="0" failures="0">
+  <properties>
+    <property name="tcm.enabled" value="false"/>
+    <property name="surefire.reportsDirectory" value="docs/audits/2026-12-15/tech-map-cukrarnia-export-r1/dev-r1/surefire-reports"/>
+    <property name="java.specification.version" value="25"/>
+    <property name="bot.delivery.data.url" value="https://dev.cukerochka.sbs/server/api/v1/internal/relocations"/>
+    <property name="sun.cpu.isalist" value="amd64"/>
+    <property name="tcm.outbox.only" value="true"/>
+    <property name="sun.jnu.encoding" value="Cp1251"/>
+    <property name="java.class.path" value="C:\Users\gigam\IdeaProjects\erp-auto-test\target\test-classes;C:\Users\gigam\IdeaProjects\erp-auto-test\target\classes;C:\Users\gigam\.m2\repository\org\testng\testng\7.10.2\testng-7.10.2.jar;C:\Users\gigam\.m2\repository\com\beust\jcommander\1.82\jcommander-1.82.jar;C:\Users\gigam\.m2\repository\org\webjars\jquery\3.7.1\jquery-3.7.1.jar;C:\Users\gigam\.m2\repository\io\rest-assured\rest-assured\5.5.0\rest-assured-5.5.0.jar;C:\Users\gigam\.m2\repository\org\apache\groovy\groovy\4.0.22\groovy-4.0.22.jar;C:\Users\gigam\.m2\repository\org\apache\groovy\groovy-xml\4.0.22\groovy-xml-4.0.22.jar;C:\Users\gigam\.m2\repository\org\apache\httpcomponents\httpclient\4.5.13\httpclient-4.5.13.jar;C:\Users\gigam\.m2\repository\org\apache\httpcomponents\httpmime\4.5.13\httpmime-4.5.13.jar;C:\Users\gigam\.m2\repository\org\hamcrest\hamcrest\2.2\hamcrest-2.2.jar;C:\Users\gigam\.m2\repository\org\ccil\cowan\tagsoup\tagsoup\1.2.1\tagsoup-1.2.1.jar;C:\Users\gigam\.m2\repository\io\rest-assured\json-path\5.5.0\json-path-5.5.0.jar;C:\Users\gigam\.m2\repository\org\apache\groovy\groovy-json\4.0.22\groovy-json-4.0.22.jar;C:\Users\gigam\.m2\repository\io\rest-assured\rest-assured-common\5.5.0\rest-assured-common-5.5.0.jar;C:\Users\gigam\.m2\repository\io\rest-assured\xml-path\5.5.0\xml-path-5.5.0.jar;C:\Users\gigam\.m2\repository\io\rest-assured\json-schema-validator\5.5.0\json-schema-validator-5.5.0.jar;C:\Users\gigam\.m2\repository\com\github\java-json-tools\json-schema-validator\2.2.14\json-schema-validator-2.2.14.jar;C:\Users\gigam\.m2\repository\com\github\java-json-tools\jackson-coreutils-equivalence\1.0\jackson-coreutils-equivalence-1.0.jar;C:\Users\gigam\.m2\repository\com\github\java-json-tools\jackson-coreutils\2.0\jackson-coreutils-2.0.jar;C:\Users\gigam\.m2\repository\com\github\java-json-tools\msg-simple\1.2\msg-simple-1.2.jar;C:\Users\gigam\.m2\repository\com\github\java-json-tools\btf\1.3\btf-1.3.jar;C:\Users\gigam\.m2\repository\com\github\java-json-tools\json-schema-core\1.2.14\json-schema-core-1.2.14.jar;C:\Users\gigam\.m2\repository\com\github\java-json-tools\uri-template\0.10\uri-template-0.10.jar;C:\Users\gigam\.m2\repository\org\mozilla\rhino\1.7.7.2\rhino-1.7.7.2.jar;C:\Users\gigam\.m2\repository\com\sun\mail\mailapi\1.6.2\mailapi-1.6.2.jar;C:\Users\gigam\.m2\repository\joda-time\joda-time\2.10.5\joda-time-2.10.5.jar;C:\Users\gigam\.m2\repository\com\googlecode\libphonenumber\libphonenumber\8.11.1\libphonenumber-8.11.1.jar;C:\Users\gigam\.m2\repository\net\sf\jopt-simple\jopt-simple\5.0.4\jopt-simple-5.0.4.jar;C:\Users\gigam\.m2\repository\com\google\guava\guava\33.2.1-jre\guava-33.2.1-jre.jar;C:\Users\gigam\.m2\repository\com\google\guava\failureaccess\1.0.2\failureaccess-1.0.2.jar;C:\Users\gigam\.m2\repository\com\google\guava\listenablefuture\9999.0-empty-to-avoid-conflict-with-guava\listenablefuture-9999.0-empty-to-avoid-conflict-with-guava.jar;C:\Users\gigam\.m2\repository\com\google\errorprone\error_prone_annotations\2.26.1\error_prone_annotations-2.26.1.jar;C:\Users\gigam\.m2\repository\com\google\j2objc\j2objc-annotations\3.0.0\j2objc-annotations-3.0.0.jar;C:\Users\gigam\.m2\repository\io\qameta\allure\allure-testng\2.29.0\allure-testng-2.29.0.jar;C:\Users\gigam\.m2\repository\io\qameta\allure\allure-java-commons\2.29.0\allure-java-commons-2.29.0.jar;C:\Users\gigam\.m2\repository\io\qameta\allure\allure-model\2.29.0\allure-model-2.29.0.jar;C:\Users\gigam\.m2\repository\io\qameta\allure\allure-test-filter\2.29.0\allure-test-filter-2.29.0.jar;C:\Users\gigam\.m2\repository\io\qameta\allure\allure-rest-assured\2.29.0\allure-rest-assured-2.29.0.jar;C:\Users\gigam\.m2\repository\io\qameta\allure\allure-attachments\2.29.0\allure-attachments-2.29.0.jar;C:\Users\gigam\.m2\repository\org\freemarker\freemarker\2.3.33\freemarker-2.3.33.jar;C:\Users\gigam\.m2\repository\org\projectlombok\lombok\1.18.40\lombok-1.18.40.jar;C:\Users\gigam\.m2\repository\org\slf4j\slf4j-api\2.0.16\slf4j-api-2.0.16.jar;C:\Users\gigam\.m2\repository\ch\qos\logback\logback-classic\1.5.12\logback-classic-1.5.12.jar;C:\Users\gigam\.m2\repository\ch\qos\logback\logback-core\1.5.12\logback-core-1.5.12.jar;C:\Users\gigam\.m2\repository\com\fasterxml\jackson\dataformat\jackson-dataformat-yaml\2.18.2\jackson-dataformat-yaml-2.18.2.jar;C:\Users\gigam\.m2\repository\org\yaml\snakeyaml\2.3\snakeyaml-2.3.jar;C:\Users\gigam\.m2\repository\com\fasterxml\jackson\core\jackson-databind\2.18.2\jackson-databind-2.18.2.jar;C:\Users\gigam\.m2\repository\com\fasterxml\jackson\core\jackson-core\2.18.2\jackson-core-2.18.2.jar;C:\Users\gigam\.m2\repository\com\fasterxml\jackson\core\jackson-annotations\2.18.2\jackson-annotations-2.18.2.jar;C:\Users\gigam\.m2\repository\com\fasterxml\jackson\datatype\jackson-datatype-jsr310\2.18.2\jackson-datatype-jsr310-2.18.2.jar;C:\Users\gigam\.m2\repository\com\github\javafaker\javafaker\1.0.2\javafaker-1.0.2.jar;C:\Users\gigam\.m2\repository\org\yaml\snakeyaml\1.23\snakeyaml-1.23-android.jar;C:\Users\gigam\.m2\repository\com\github\mifmif\generex\1.0.2\generex-1.0.2.jar;C:\Users\gigam\.m2\repository\dk\brics\automaton\automaton\1.11-8\automaton-1.11-8.jar;C:\Users\gigam\.m2\repository\org\aeonbits\owner\owner\1.0.12\owner-1.0.12.jar;C:\Users\gigam\.m2\repository\org\assertj\assertj-core\3.27.6\assertj-core-3.27.6.jar;C:\Users\gigam\.m2\repository\net\bytebuddy\byte-buddy\1.17.7\byte-buddy-1.17.7.jar;C:\Users\gigam\.m2\repository\org\apache\pdfbox\pdfbox\3.0.8\pdfbox-3.0.8.jar;C:\Users\gigam\.m2\repository\org\apache\pdfbox\pdfbox-io\3.0.8\pdfbox-io-3.0.8.jar;C:\Users\gigam\.m2\repository\org\apache\pdfbox\fontbox\3.0.8\fontbox-3.0.8.jar;C:\Users\gigam\.m2\repository\commons-logging\commons-logging\1.4.0\commons-logging-1.4.0.jar;C:\Users\gigam\.m2\repository\commons-io\commons-io\2.17.0\commons-io-2.17.0.jar;C:\Users\gigam\.m2\repository\org\apache\poi\poi-ooxml\5.4.0\poi-ooxml-5.4.0.jar;C:\Users\gigam\.m2\repository\org\apache\poi\poi\5.4.0\poi-5.4.0.jar;C:\Users\gigam\.m2\repository\org\apache\commons\commons-math3\3.6.1\commons-math3-3.6.1.jar;C:\Users\gigam\.m2\repository\com\zaxxer\SparseBitSet\1.3\SparseBitSet-1.3.jar;C:\Users\gigam\.m2\repository\org\apache\poi\poi-ooxml-lite\5.4.0\poi-ooxml-lite-5.4.0.jar;C:\Users\gigam\.m2\repository\org\apache\xmlbeans\xmlbeans\5.3.0\xmlbeans-5.3.0.jar;C:\Users\gigam\.m2\repository\org\apache\commons\commons-compress\1.27.1\commons-compress-1.27.1.jar;C:\Users\gigam\.m2\repository\com\github\virtuald\curvesapi\1.08\curvesapi-1.08.jar;C:\Users\gigam\.m2\repository\org\apache\logging\log4j\log4j-api\2.24.3\log4j-api-2.24.3.jar;C:\Users\gigam\.m2\repository\org\apache\commons\commons-collections4\4.4\commons-collections4-4.4.jar;C:\Users\gigam\.m2\repository\com\auth0\java-jwt\4.4.0\java-jwt-4.4.0.jar;C:\Users\gigam\.m2\repository\org\springframework\security\spring-security-core\6.4.1\spring-security-core-6.4.1.jar;C:\Users\gigam\.m2\repository\org\springframework\security\spring-security-crypto\6.4.1\spring-security-crypto-6.4.1.jar;C:\Users\gigam\.m2\repository\org\springframework\spring-aop\6.2.0\spring-aop-6.2.0.jar;C:\Users\gigam\.m2\repository\org\springframework\spring-beans\6.2.0\spring-beans-6.2.0.jar;C:\Users\gigam\.m2\repository\org\springframework\spring-context\6.2.0\spring-context-6.2.0.jar;C:\Users\gigam\.m2\repository\org\springframework\spring-core\6.2.0\spring-core-6.2.0.jar;C:\Users\gigam\.m2\repository\org\springframework\spring-jcl\6.2.0\spring-jcl-6.2.0.jar;C:\Users\gigam\.m2\repository\org\springframework\spring-expression\6.2.0\spring-expression-6.2.0.jar;C:\Users\gigam\.m2\repository\io\micrometer\micrometer-observation\1.14.1\micrometer-observation-1.14.1.jar;C:\Users\gigam\.m2\repository\io\micrometer\micrometer-commons\1.14.1\micrometer-commons-1.14.1.jar;C:\Users\gigam\.m2\repository\org\springframework\security\spring-security-web\6.4.1\spring-security-web-6.4.1.jar;C:\Users\gigam\.m2\repository\org\springframework\spring-web\6.2.0\spring-web-6.2.0.jar;C:\Users\gigam\.m2\repository\org\springframework\security\spring-security-oauth2-core\6.4.1\spring-security-oauth2-core-6.4.1.jar;C:\Users\gigam\.m2\repository\org\springframework\security\spring-security-oauth2-client\6.4.1\spring-security-oauth2-client-6.4.1.jar;C:\Users\gigam\.m2\repository\com\nimbusds\oauth2-oidc-sdk\9.43.4\oauth2-oidc-sdk-9.43.4.jar;C:\Users\gigam\.m2\repository\com\github\stephenc\jcip\jcip-annotations\1.0-1\jcip-annotations-1.0-1.jar;C:\Users\gigam\.m2\repository\com\nimbusds\content-type\2.2\content-type-2.2.jar;C:\Users\gigam\.m2\repository\net\minidev\json-smart\2.4.10\json-smart-2.4.10.jar;C:\Users\gigam\.m2\repository\net\minidev\accessors-smart\2.4.9\accessors-smart-2.4.9.jar;C:\Users\gigam\.m2\repository\org\ow2\asm\asm\9.3\asm-9.3.jar;C:\Users\gigam\.m2\repository\com\nimbusds\lang-tag\1.7\lang-tag-1.7.jar;C:\Users\gigam\.m2\repository\com\nimbusds\nimbus-jose-jwt\9.37.3\nimbus-jose-jwt-9.37.3.jar;C:\Users\gigam\.m2\repository\org\postgresql\postgresql\42.7.4\postgresql-42.7.4.jar;C:\Users\gigam\.m2\repository\org\checkerframework\checker-qual\3.42.0\checker-qual-3.42.0.jar;C:\Users\gigam\.m2\repository\org\testcontainers\testcontainers\1.20.4\testcontainers-1.20.4.jar;C:\Users\gigam\.m2\repository\junit\junit\4.13.2\junit-4.13.2.jar;C:\Users\gigam\.m2\repository\org\hamcrest\hamcrest-core\1.3\hamcrest-core-1.3.jar;C:\Users\gigam\.m2\repository\org\rnorth\duct-tape\duct-tape\1.0.8\duct-tape-1.0.8.jar;C:\Users\gigam\.m2\repository\org\jetbrains\annotations\17.0.0\annotations-17.0.0.jar;C:\Users\gigam\.m2\repository\com\github\docker-java\docker-java-api\3.4.0\docker-java-api-3.4.0.jar;C:\Users\gigam\.m2\repository\com\github\docker-java\docker-java-transport-zerodep\3.4.0\docker-java-transport-zerodep-3.4.0.jar;C:\Users\gigam\.m2\repository\com\github\docker-java\docker-java-transport\3.4.0\docker-java-transport-3.4.0.jar;C:\Users\gigam\.m2\repository\net\java\dev\jna\jna\5.13.0\jna-5.13.0.jar;C:\Users\gigam\.m2\repository\org\testcontainers\postgresql\1.20.4\postgresql-1.20.4.jar;C:\Users\gigam\.m2\repository\org\testcontainers\jdbc\1.20.4\jdbc-1.20.4.jar;C:\Users\gigam\.m2\repository\org\testcontainers\database-commons\1.20.4\database-commons-1.20.4.jar;C:\Users\gigam\.m2\repository\com\google\apis\google-api-services-sheets\v4-rev20220927-2.0.0\google-api-services-sheets-v4-rev20220927-2.0.0.jar;C:\Users\gigam\.m2\repository\com\google\auth\google-auth-library-oauth2-http\1.19.0\google-auth-library-oauth2-http-1.19.0.jar;C:\Users\gigam\.m2\repository\com\google\auto\value\auto-value-annotations\1.10.1\auto-value-annotations-1.10.1.jar;C:\Users\gigam\.m2\repository\com\google\code\findbugs\jsr305\3.0.2\jsr305-3.0.2.jar;C:\Users\gigam\.m2\repository\com\google\auth\google-auth-library-credentials\1.19.0\google-auth-library-credentials-1.19.0.jar;C:\Users\gigam\.m2\repository\com\google\http-client\google-http-client\1.42.3\google-http-client-1.42.3.jar;C:\Users\gigam\.m2\repository\io\opencensus\opencensus-api\0.31.1\opencensus-api-0.31.1.jar;C:\Users\gigam\.m2\repository\io\grpc\grpc-context\1.27.2\grpc-context-1.27.2.jar;C:\Users\gigam\.m2\repository\io\opencensus\opencensus-contrib-http-util\0.31.1\opencensus-contrib-http-util-0.31.1.jar;C:\Users\gigam\.m2\repository\com\google\http-client\google-http-client-gson\1.43.3\google-http-client-gson-1.43.3.jar;C:\Users\gigam\.m2\repository\com\google\api-client\google-api-client\2.2.0\google-api-client-2.2.0.jar;C:\Users\gigam\.m2\repository\commons-codec\commons-codec\1.15\commons-codec-1.15.jar;C:\Users\gigam\.m2\repository\com\google\oauth-client\google-oauth-client\1.34.1\google-oauth-client-1.34.1.jar;C:\Users\gigam\.m2\repository\com\google\http-client\google-http-client-apache-v2\1.42.3\google-http-client-apache-v2-1.42.3.jar;C:\Users\gigam\.m2\repository\org\apache\httpcomponents\httpcore\4.4.16\httpcore-4.4.16.jar;C:\Users\gigam\.m2\repository\com\google\code\gson\gson\2.8.9\gson-2.8.9.jar;C:\Users\gigam\.m2\repository\org\apache\commons\commons-lang3\3.12.0\commons-lang3-3.12.0.jar;C:\Users\gigam\.m2\repository\com\microsoft\playwright\playwright\1.50.0\playwright-1.50.0.jar;C:\Users\gigam\.m2\repository\org\opentest4j\opentest4j\1.3.0\opentest4j-1.3.0.jar;C:\Users\gigam\.m2\repository\com\microsoft\playwright\driver\1.50.0\driver-1.50.0.jar;C:\Users\gigam\.m2\repository\com\microsoft\playwright\driver-bundle\1.50.0\driver-bundle-1.50.0.jar;C:\Users\gigam\.m2\repository\com\github\mwiede\jsch\0.2.20\jsch-0.2.20.jar;"/>
+    <property name="java.vm.vendor" value="Oracle Corporation"/>
+    <property name="sun.arch.data.model" value="64"/>
+    <property name="user.variant" value=""/>
+    <property name="bot.oauth.token.url" value="https://auth.dev.faita.army/realms/cukerochka/protocol/openid-connect/token"/>
+    <property name="java.vendor.url" value="https://java.oracle.com/"/>
+    <property name="user.timezone" value="Europe/Kiev"/>
+    <property name="bot.whatsapp.data.url" value="https://dev.cukerochka.sbs/server/api/v1/internal/storages"/>
+    <property name="java.vm.specification.version" value="25"/>
+    <property name="os.name" value="Windows 11"/>
+    <property name="sun.java.launcher" value="SUN_STANDARD"/>
+    <property name="user.country" value="UA"/>
+    <property name="bot.oauth.client.secret" value="6KP1GeiA7L3gqIL2ISvxzofb5jLsKEyr"/>
+    <property name="sun.boot.library.path" value="C:\Users\gigam\.jdks\openjdk-25.0.1\bin"/>
+    <property name="sun.java.command" value="C:\Users\gigam\AppData\Local\Temp\surefire14674342427841173455\surefirebooter-20261215130748414_3.jar C:\Users\gigam\AppData\Local\Temp\surefire14674342427841173455 2026-12-15T13-07-48_169-jvmRun1 surefire-20261215130748414_1tmp surefire_0-20261215130748414_2tmp"/>
+    <property name="jdk.debug" value="release"/>
+    <property name="surefire.test.class.path" value="C:\Users\gigam\IdeaProjects\erp-auto-test\target\test-classes;C:\Users\gigam\IdeaProjects\erp-auto-test\target\classes;C:\Users\gigam\.m2\repository\org\testng\testng\7.10.2\testng-7.10.2.jar;C:\Users\gigam\.m2\repository\com\beust\jcommander\1.82\jcommander-1.82.jar;C:\Users\gigam\.m2\repository\org\webjars\jquery\3.7.1\jquery-3.7.1.jar;C:\Users\gigam\.m2\repository\io\rest-assured\rest-assured\5.5.0\rest-assured-5.5.0.jar;C:\Users\gigam\.m2\repository\org\apache\groovy\groovy\4.0.22\groovy-4.0.22.jar;C:\Users\gigam\.m2\repository\org\apache\groovy\groovy-xml\4.0.22\groovy-xml-4.0.22.jar;C:\Users\gigam\.m2\repository\org\apache\httpcomponents\httpclient\4.5.13\httpclient-4.5.13.jar;C:\Users\gigam\.m2\repository\org\apache\httpcomponents\httpmime\4.5.13\httpmime-4.5.13.jar;C:\Users\gigam\.m2\repository\org\hamcrest\hamcrest\2.2\hamcrest-2.2.jar;C:\Users\gigam\.m2\repository\org\ccil\cowan\tagsoup\tagsoup\1.2.1\tagsoup-1.2.1.jar;C:\Users\gigam\.m2\repository\io\rest-assured\json-path\5.5.0\json-path-5.5.0.jar;C:\Users\gigam\.m2\repository\org\apache\groovy\groovy-json\4.0.22\groovy-json-4.0.22.jar;C:\Users\gigam\.m2\repository\io\rest-assured\rest-assured-common\5.5.0\rest-assured-common-5.5.0.jar;C:\Users\gigam\.m2\repository\io\rest-assured\xml-path\5.5.0\xml-path-5.5.0.jar;C:\Users\gigam\.m2\repository\io\rest-assured\json-schema-validator\5.5.0\json-schema-validator-5.5.0.jar;C:\Users\gigam\.m2\repository\com\github\java-json-tools\json-schema-validator\2.2.14\json-schema-validator-2.2.14.jar;C:\Users\gigam\.m2\repository\com\github\java-json-tools\jackson-coreutils-equivalence\1.0\jackson-coreutils-equivalence-1.0.jar;C:\Users\gigam\.m2\repository\com\github\java-json-tools\jackson-coreutils\2.0\jackson-coreutils-2.0.jar;C:\Users\gigam\.m2\repository\com\github\java-json-tools\msg-simple\1.2\msg-simple-1.2.jar;C:\Users\gigam\.m2\repository\com\github\java-json-tools\btf\1.3\btf-1.3.jar;C:\Users\gigam\.m2\repository\com\github\java-json-tools\json-schema-core\1.2.14\json-schema-core-1.2.14.jar;C:\Users\gigam\.m2\repository\com\github\java-json-tools\uri-template\0.10\uri-template-0.10.jar;C:\Users\gigam\.m2\repository\org\mozilla\rhino\1.7.7.2\rhino-1.7.7.2.jar;C:\Users\gigam\.m2\repository\com\sun\mail\mailapi\1.6.2\mailapi-1.6.2.jar;C:\Users\gigam\.m2\repository\joda-time\joda-time\2.10.5\joda-time-2.10.5.jar;C:\Users\gigam\.m2\repository\com\googlecode\libphonenumber\libphonenumber\8.11.1\libphonenumber-8.11.1.jar;C:\Users\gigam\.m2\repository\net\sf\jopt-simple\jopt-simple\5.0.4\jopt-simple-5.0.4.jar;C:\Users\gigam\.m2\repository\com\google\guava\guava\33.2.1-jre\guava-33.2.1-jre.jar;C:\Users\gigam\.m2\repository\com\google\guava\failureaccess\1.0.2\failureaccess-1.0.2.jar;C:\Users\gigam\.m2\repository\com\google\guava\listenablefuture\9999.0-empty-to-avoid-conflict-with-guava\listenablefuture-9999.0-empty-to-avoid-conflict-with-guava.jar;C:\Users\gigam\.m2\repository\com\google\errorprone\error_prone_annotations\2.26.1\error_prone_annotations-2.26.1.jar;C:\Users\gigam\.m2\repository\com\google\j2objc\j2objc-annotations\3.0.0\j2objc-annotations-3.0.0.jar;C:\Users\gigam\.m2\repository\io\qameta\allure\allure-testng\2.29.0\allure-testng-2.29.0.jar;C:\Users\gigam\.m2\repository\io\qameta\allure\allure-java-commons\2.29.0\allure-java-commons-2.29.0.jar;C:\Users\gigam\.m2\repository\io\qameta\allure\allure-model\2.29.0\allure-model-2.29.0.jar;C:\Users\gigam\.m2\repository\io\qameta\allure\allure-test-filter\2.29.0\allure-test-filter-2.29.0.jar;C:\Users\gigam\.m2\repository\io\qameta\allure\allure-rest-assured\2.29.0\allure-rest-assured-2.29.0.jar;C:\Users\gigam\.m2\repository\io\qameta\allure\allure-attachments\2.29.0\allure-attachments-2.29.0.jar;C:\Users\gigam\.m2\repository\org\freemarker\freemarker\2.3.33\freemarker-2.3.33.jar;C:\Users\gigam\.m2\repository\org\projectlombok\lombok\1.18.40\lombok-1.18.40.jar;C:\Users\gigam\.m2\repository\org\slf4j\slf4j-api\2.0.16\slf4j-api-2.0.16.jar;C:\Users\gigam\.m2\repository\ch\qos\logback\logback-classic\1.5.12\logback-classic-1.5.12.jar;C:\Users\gigam\.m2\repository\ch\qos\logback\logback-core\1.5.12\logback-core-1.5.12.jar;C:\Users\gigam\.m2\repository\com\fasterxml\jackson\dataformat\jackson-dataformat-yaml\2.18.2\jackson-dataformat-yaml-2.18.2.jar;C:\Users\gigam\.m2\repository\org\yaml\snakeyaml\2.3\snakeyaml-2.3.jar;C:\Users\gigam\.m2\repository\com\fasterxml\jackson\core\jackson-databind\2.18.2\jackson-databind-2.18.2.jar;C:\Users\gigam\.m2\repository\com\fasterxml\jackson\core\jackson-core\2.18.2\jackson-core-2.18.2.jar;C:\Users\gigam\.m2\repository\com\fasterxml\jackson\core\jackson-annotations\2.18.2\jackson-annotations-2.18.2.jar;C:\Users\gigam\.m2\repository\com\fasterxml\jackson\datatype\jackson-datatype-jsr310\2.18.2\jackson-datatype-jsr310-2.18.2.jar;C:\Users\gigam\.m2\repository\com\github\javafaker\javafaker\1.0.2\javafaker-1.0.2.jar;C:\Users\gigam\.m2\repository\org\yaml\snakeyaml\1.23\snakeyaml-1.23-android.jar;C:\Users\gigam\.m2\repository\com\github\mifmif\generex\1.0.2\generex-1.0.2.jar;C:\Users\gigam\.m2\repository\dk\brics\automaton\automaton\1.11-8\automaton-1.11-8.jar;C:\Users\gigam\.m2\repository\org\aeonbits\owner\owner\1.0.12\owner-1.0.12.jar;C:\Users\gigam\.m2\repository\org\assertj\assertj-core\3.27.6\assertj-core-3.27.6.jar;C:\Users\gigam\.m2\repository\net\bytebuddy\byte-buddy\1.17.7\byte-buddy-1.17.7.jar;C:\Users\gigam\.m2\repository\org\apache\pdfbox\pdfbox\3.0.8\pdfbox-3.0.8.jar;C:\Users\gigam\.m2\repository\org\apache\pdfbox\pdfbox-io\3.0.8\pdfbox-io-3.0.8.jar;C:\Users\gigam\.m2\repository\org\apache\pdfbox\fontbox\3.0.8\fontbox-3.0.8.jar;C:\Users\gigam\.m2\repository\commons-logging\commons-logging\1.4.0\commons-logging-1.4.0.jar;C:\Users\gigam\.m2\repository\commons-io\commons-io\2.17.0\commons-io-2.17.0.jar;C:\Users\gigam\.m2\repository\org\apache\poi\poi-ooxml\5.4.0\poi-ooxml-5.4.0.jar;C:\Users\gigam\.m2\repository\org\apache\poi\poi\5.4.0\poi-5.4.0.jar;C:\Users\gigam\.m2\repository\org\apache\commons\commons-math3\3.6.1\commons-math3-3.6.1.jar;C:\Users\gigam\.m2\repository\com\zaxxer\SparseBitSet\1.3\SparseBitSet-1.3.jar;C:\Users\gigam\.m2\repository\org\apache\poi\poi-ooxml-lite\5.4.0\poi-ooxml-lite-5.4.0.jar;C:\Users\gigam\.m2\repository\org\apache\xmlbeans\xmlbeans\5.3.0\xmlbeans-5.3.0.jar;C:\Users\gigam\.m2\repository\org\apache\commons\commons-compress\1.27.1\commons-compress-1.27.1.jar;C:\Users\gigam\.m2\repository\com\github\virtuald\curvesapi\1.08\curvesapi-1.08.jar;C:\Users\gigam\.m2\repository\org\apache\logging\log4j\log4j-api\2.24.3\log4j-api-2.24.3.jar;C:\Users\gigam\.m2\repository\org\apache\commons\commons-collections4\4.4\commons-collections4-4.4.jar;C:\Users\gigam\.m2\repository\com\auth0\java-jwt\4.4.0\java-jwt-4.4.0.jar;C:\Users\gigam\.m2\repository\org\springframework\security\spring-security-core\6.4.1\spring-security-core-6.4.1.jar;C:\Users\gigam\.m2\repository\org\springframework\security\spring-security-crypto\6.4.1\spring-security-crypto-6.4.1.jar;C:\Users\gigam\.m2\repository\org\springframework\spring-aop\6.2.0\spring-aop-6.2.0.jar;C:\Users\gigam\.m2\repository\org\springframework\spring-beans\6.2.0\spring-beans-6.2.0.jar;C:\Users\gigam\.m2\repository\org\springframework\spring-context\6.2.0\spring-context-6.2.0.jar;C:\Users\gigam\.m2\repository\org\springframework\spring-core\6.2.0\spring-core-6.2.0.jar;C:\Users\gigam\.m2\repository\org\springframework\spring-jcl\6.2.0\spring-jcl-6.2.0.jar;C:\Users\gigam\.m2\repository\org\springframework\spring-expression\6.2.0\spring-expression-6.2.0.jar;C:\Users\gigam\.m2\repository\io\micrometer\micrometer-observation\1.14.1\micrometer-observation-1.14.1.jar;C:\Users\gigam\.m2\repository\io\micrometer\micrometer-commons\1.14.1\micrometer-commons-1.14.1.jar;C:\Users\gigam\.m2\repository\org\springframework\security\spring-security-web\6.4.1\spring-security-web-6.4.1.jar;C:\Users\gigam\.m2\repository\org\springframework\spring-web\6.2.0\spring-web-6.2.0.jar;C:\Users\gigam\.m2\repository\org\springframework\security\spring-security-oauth2-core\6.4.1\spring-security-oauth2-core-6.4.1.jar;C:\Users\gigam\.m2\repository\org\springframework\security\spring-security-oauth2-client\6.4.1\spring-security-oauth2-client-6.4.1.jar;C:\Users\gigam\.m2\repository\com\nimbusds\oauth2-oidc-sdk\9.43.4\oauth2-oidc-sdk-9.43.4.jar;C:\Users\gigam\.m2\repository\com\github\stephenc\jcip\jcip-annotations\1.0-1\jcip-annotations-1.0-1.jar;C:\Users\gigam\.m2\repository\com\nimbusds\content-type\2.2\content-type-2.2.jar;C:\Users\gigam\.m2\repository\net\minidev\json-smart\2.4.10\json-smart-2.4.10.jar;C:\Users\gigam\.m2\repository\net\minidev\accessors-smart\2.4.9\accessors-smart-2.4.9.jar;C:\Users\gigam\.m2\repository\org\ow2\asm\asm\9.3\asm-9.3.jar;C:\Users\gigam\.m2\repository\com\nimbusds\lang-tag\1.7\lang-tag-1.7.jar;C:\Users\gigam\.m2\repository\com\nimbusds\nimbus-jose-jwt\9.37.3\nimbus-jose-jwt-9.37.3.jar;C:\Users\gigam\.m2\repository\org\postgresql\postgresql\42.7.4\postgresql-42.7.4.jar;C:\Users\gigam\.m2\repository\org\checkerframework\checker-qual\3.42.0\checker-qual-3.42.0.jar;C:\Users\gigam\.m2\repository\org\testcontainers\testcontainers\1.20.4\testcontainers-1.20.4.jar;C:\Users\gigam\.m2\repository\junit\junit\4.13.2\junit-4.13.2.jar;C:\Users\gigam\.m2\repository\org\hamcrest\hamcrest-core\1.3\hamcrest-core-1.3.jar;C:\Users\gigam\.m2\repository\org\rnorth\duct-tape\duct-tape\1.0.8\duct-tape-1.0.8.jar;C:\Users\gigam\.m2\repository\org\jetbrains\annotations\17.0.0\annotations-17.0.0.jar;C:\Users\gigam\.m2\repository\com\github\docker-java\docker-java-api\3.4.0\docker-java-api-3.4.0.jar;C:\Users\gigam\.m2\repository\com\github\docker-java\docker-java-transport-zerodep\3.4.0\docker-java-transport-zerodep-3.4.0.jar;C:\Users\gigam\.m2\repository\com\github\docker-java\docker-java-transport\3.4.0\docker-java-transport-3.4.0.jar;C:\Users\gigam\.m2\repository\net\java\dev\jna\jna\5.13.0\jna-5.13.0.jar;C:\Users\gigam\.m2\repository\org\testcontainers\postgresql\1.20.4\postgresql-1.20.4.jar;C:\Users\gigam\.m2\repository\org\testcontainers\jdbc\1.20.4\jdbc-1.20.4.jar;C:\Users\gigam\.m2\repository\org\testcontainers\database-commons\1.20.4\database-commons-1.20.4.jar;C:\Users\gigam\.m2\repository\com\google\apis\google-api-services-sheets\v4-rev20220927-2.0.0\google-api-services-sheets-v4-rev20220927-2.0.0.jar;C:\Users\gigam\.m2\repository\com\google\auth\google-auth-library-oauth2-http\1.19.0\google-auth-library-oauth2-http-1.19.0.jar;C:\Users\gigam\.m2\repository\com\google\auto\value\auto-value-annotations\1.10.1\auto-value-annotations-1.10.1.jar;C:\Users\gigam\.m2\repository\com\google\code\findbugs\jsr305\3.0.2\jsr305-3.0.2.jar;C:\Users\gigam\.m2\repository\com\google\auth\google-auth-library-credentials\1.19.0\google-auth-library-credentials-1.19.0.jar;C:\Users\gigam\.m2\repository\com\google\http-client\google-http-client\1.42.3\google-http-client-1.42.3.jar;C:\Users\gigam\.m2\repository\io\opencensus\opencensus-api\0.31.1\opencensus-api-0.31.1.jar;C:\Users\gigam\.m2\repository\io\grpc\grpc-context\1.27.2\grpc-context-1.27.2.jar;C:\Users\gigam\.m2\repository\io\opencensus\opencensus-contrib-http-util\0.31.1\opencensus-contrib-http-util-0.31.1.jar;C:\Users\gigam\.m2\repository\com\google\http-client\google-http-client-gson\1.43.3\google-http-client-gson-1.43.3.jar;C:\Users\gigam\.m2\repository\com\google\api-client\google-api-client\2.2.0\google-api-client-2.2.0.jar;C:\Users\gigam\.m2\repository\commons-codec\commons-codec\1.15\commons-codec-1.15.jar;C:\Users\gigam\.m2\repository\com\google\oauth-client\google-oauth-client\1.34.1\google-oauth-client-1.34.1.jar;C:\Users\gigam\.m2\repository\com\google\http-client\google-http-client-apache-v2\1.42.3\google-http-client-apache-v2-1.42.3.jar;C:\Users\gigam\.m2\repository\org\apache\httpcomponents\httpcore\4.4.16\httpcore-4.4.16.jar;C:\Users\gigam\.m2\repository\com\google\code\gson\gson\2.8.9\gson-2.8.9.jar;C:\Users\gigam\.m2\repository\org\apache\commons\commons-lang3\3.12.0\commons-lang3-3.12.0.jar;C:\Users\gigam\.m2\repository\com\microsoft\playwright\playwright\1.50.0\playwright-1.50.0.jar;C:\Users\gigam\.m2\repository\org\opentest4j\opentest4j\1.3.0\opentest4j-1.3.0.jar;C:\Users\gigam\.m2\repository\com\microsoft\playwright\driver\1.50.0\driver-1.50.0.jar;C:\Users\gigam\.m2\repository\com\microsoft\playwright\driver-bundle\1.50.0\driver-bundle-1.50.0.jar;C:\Users\gigam\.m2\repository\com\github\mwiede\jsch\0.2.20\jsch-0.2.20.jar;"/>
+    <property name="sun.cpu.endian" value="little"/>
+    <property name="allure.results.directory" value="docs/audits/2026-12-15/tech-map-cukrarnia-export-r1/dev-r1/allure-results"/>
+    <property name="user.home" value="C:\Users\gigam"/>
+    <property name="user.language" value="uk"/>
+    <property name="sun.stderr.encoding" value="UTF-8"/>
+    <property name="java.specification.vendor" value="Oracle Corporation"/>
+    <property name="java.version.date" value="2025-10-21"/>
+    <property name="java.home" value="C:\Users\gigam\.jdks\openjdk-25.0.1"/>
+    <property name="suite.artifact.sweep" value="false"/>
+    <property name="file.separator" value="\"/>
+    <property name="basedir" value="C:\Users\gigam\IdeaProjects\erp-auto-test"/>
+    <property name="java.vm.compressedOopsMode" value="Zero based"/>
+    <property name="sun.stdout.encoding" value="UTF-8"/>
+    <property name="line.separator" value="&#10;"/>
+    <property name="bot.oauth.client.id" value="inventory-bot"/>
+    <property name="java.vm.specification.vendor" value="Oracle Corporation"/>
+    <property name="java.specification.name" value="Java Platform API Specification"/>
+    <property name="surefire.real.class.path" value="C:\Users\gigam\AppData\Local\Temp\surefire14674342427841173455\surefirebooter-20261215130748414_3.jar"/>
+    <property name="user.script" value=""/>
+    <property name="sun.management.compiler" value="HotSpot 64-Bit Tiered Compilers"/>
+    <property name="java.runtime.version" value="25.0.1+8-27"/>
+    <property name="user.name" value="gigam"/>
+    <property name="stdout.encoding" value="UTF-8"/>
+    <property name="path.separator" value=";"/>
+    <property name="os.version" value="10.0"/>
+    <property name="java.runtime.name" value="OpenJDK Runtime Environment"/>
+    <property name="file.encoding" value="UTF-8"/>
+    <property name="project.build.sourceEncoding" value="UTF-8"/>
+    <property name="tcm.results.dir" value="docs/audits/2026-12-15/tech-map-cukrarnia-export-r1/dev-r1/tcm-outbox"/>
+    <property name="java.vm.name" value="OpenJDK 64-Bit Server VM"/>
+    <property name="localRepository" value="C:\Users\gigam\.m2\repository"/>
+    <property name="java.vendor.url.bug" value="https://bugreport.java.com/bugreport/"/>
+    <property name="java.io.tmpdir" value="C:\Users\gigam\AppData\Local\Temp\"/>
+    <property name="java.version" value="25.0.1"/>
+    <property name="user.dir" value="C:\Users\gigam\IdeaProjects\erp-auto-test"/>
+    <property name="os.arch" value="amd64"/>
+    <property name="java.vm.specification.name" value="Java Virtual Machine Specification"/>
+    <property name="env" value="dev"/>
+    <property name="sun.os.patch.level" value=""/>
+    <property name="console.encoding" value="UTF-8"/>
+    <property name="native.encoding" value="Cp1251"/>
+    <property name="java.library.path" value="C:\Users\gigam\.jdks\openjdk-25.0.1\bin;C:\WINDOWS\Sun\Java\bin;C:\WINDOWS\system32;C:\WINDOWS;C:\Program Files\WindowsApps\OpenAI.CodexPrimaryRuntime.v26-1123-915-0_26.1123.915.0_x64__3k8sg7r9htsxt\dependencies\native\powershell;C:\Users\gigam\.codex\tmp\arg0-windows\codex-arg002XscP;C:\Program Files\WindowsApps\OpenAI.CodexPrimaryRuntime.v26-1123-915-0_26.1123.915.0_x64__3k8sg7r9htsxt\dependencies\native\powershell;C:\Program Files\WindowsApps\OpenAI.CodexPrimaryRuntime.v26-1123-915-0_26.1123.915.0_x64__3k8sg7r9htsxt\dependencies\native\libheif\libheif\bin;C:\Program Files\WindowsApps\OpenAI.CodexPrimaryRuntime.v26-1123-915-0_26.1123.915.0_x64__3k8sg7r9htsxt\dependencies\native\jxrlib\jxrlib\bin;C:\Program Files\WindowsApps\OpenAI.CodexPrimaryRuntime.v26-1123-915-0_26.1123.915.0_x64__3k8sg7r9htsxt\dependencies\native\poppler\Library\bin;C:\Program Files\WindowsApps\OpenAI.CodexPrimaryRuntime.v26-1123-915-0_26.1123.915.0_x64__3k8sg7r9htsxt\dependencies\native\tectonic;C:\Program Files\WindowsApps\OpenAI.CodexPrimaryRuntime.v26-1123-915-0_26.1123.915.0_x64__3k8sg7r9htsxt\dependencies\bin\override;C:\Python314\Scripts\;C:\Python314\;C:\WINDOWS\system32;C:\WINDOWS;C:\WINDOWS\System32\Wbem;C:\WINDOWS\System32\WindowsPowerShell\v1.0\;C:\WINDOWS\System32\OpenSSH\;C:\Program Files\Git\cmd;C:\Program Files\WireGuard\;C:\Program Files\nodejs\;C:\ProgramData\chocolatey\bin;C:\Program Files\PuTTY\;C:\Users\gigam\.jdks\openjdk-25.0.1\bin;C:\Program Files\JetBrains\IntelliJ IDEA 2025.3\plugins\maven\lib\maven3\bin;C:\Program Files\GitHub CLI\;C:\Program Files\Docker\Docker\resources\bin;c:\Users\gigam\AppData\Local\Programs\cursor\resources\app\codeBin;C:\Users\gigam\AppData\Local\Microsoft\WindowsApps;C:\Program Files\JetBrains\IntelliJ IDEA 2025.3\bin;C:\Users\gigam\AppData\Roaming\npm;C:\Program Files\WindowsApps\OpenAI.CodexPrimaryRuntime.v26-1123-915-0_26.1123.915.0_x64__3k8sg7r9htsxt\dependencies\bin\fallback;C:\Program Files\WindowsApps\OpenAI.CodexPrimaryRuntime.v26-1123-915-0_26.1123.915.0_x64__3k8sg7r9htsxt\dependencies\node\bin;C:\Program Files\WindowsApps\OpenAI.CodexPrimaryRuntime.v26-1123-915-0_26.1123.915.0_x64__3k8sg7r9htsxt\dependencies\native\git\cmd;C:\Program Files\WindowsApps\OpenAI.Codex_26.1212.2500.0_x64__2p2nqsd0c76g0\app\resources;."/>
+    <property name="suite" value="tech-map-excel-export"/>
+    <property name="java.vm.info" value="mixed mode, sharing"/>
+    <property name="stderr.encoding" value="UTF-8"/>
+    <property name="java.vendor" value="Oracle Corporation"/>
+    <property name="java.vm.version" value="25.0.1+8-27"/>
+    <property name="stdin.encoding" value="Cp1251"/>
+    <property name="sun.io.unicode.encoding" value="UnicodeLittle"/>
+    <property name="java.class.version" value="69.0"/>
+  </properties>
+  <testcase name="exportsExactRowsForFiltersAndEmptyResult" classname="com.erp.tests.functional.tech_map.TechMapExcelExportApiTest" time="9.491">
+    <system-out><![CDATA[13:07:53.161 [main] INFO  com.erp.utils.config.ConfigProvider - Loading configuration for environment: dev
+13:07:53.177 [main] INFO  com.erp.utils.config.DotEnvLoader - Loaded 5 entries from C:\Users\gigam\IdeaProjects\erp-auto-test\.env.dev
+13:07:53.279 [main] INFO  com.erp.utils.config.ConfigProvider - ✅ Configuration loaded successfully
+13:07:53.306 [main] INFO  com.erp.utils.config.ConfigProvider - Base URL (frontend): https://dev.cukerochka.sbs
+13:07:53.307 [main] INFO  com.erp.utils.config.ConfigProvider - Backend URL (API): https://dev.cukerochka.sbs/server
+13:07:53.308 [main] INFO  com.erp.utils.config.ConfigProvider - Keycloak URL: http://localhost:8090
+13:07:53.309 [main] INFO  com.erp.utils.config.ConfigProvider - Auth Username: vector
+13:07:53.310 [main] INFO  com.erp.utils.config.ConfigProvider - Bot OAuth: tokenUrl=https://auth.dev.faita.army/realms/cukerochka/protocol/openid-connect/token, clientId=inventory-bot, secretConfigured=true
+13:07:53.320 [main] INFO  com.erp.listeners.TcmReportListener - TCM listener initialized for suite: Tech map Excel export remoteRunId=suite-c464e09f-52bb-4c32-ba2c-9e3f506bcc0a (outbox=C:\Users\gigam\AppData\Local\Temp\tcm-autotest\suite-c464e09f-52bb-4c32-ba2c-9e3f506bcc0a\tcm-results.jsonl)
+13:07:53.375 [main] INFO  com.erp.tests.BaseTest - 🚀 Starting test suite setup...
+13:07:53.377 [main] INFO  com.erp.tests.BaseTest - 📋 Running with profile: dev
+13:07:53.377 [main] INFO  com.erp.tests.BaseTest - 📝 Running WITHOUT Testcontainers (using config from properties)
+13:07:53.378 [main] INFO  com.erp.tests.BaseTest - 🌐 Backend URL (API + login): https://dev.cukerochka.sbs/server
+13:07:53.378 [main] INFO  com.erp.tests.BaseTest - 🖥️  Frontend URL (UI): https://dev.cukerochka.sbs
+13:07:53.386 [main] INFO  com.erp.utils.auth.AuthService - 🔐 AuthService initialized
+13:07:58.071 [main] INFO  c.e.u.auth.PlaywrightSessionProvider - 🎭 Playwright browser initialized (headless Chromium), backend=https://dev.cukerochka.sbs/server
+13:07:58.072 [main] INFO  com.erp.utils.auth.AuthService - 🎭 PlaywrightSessionProvider registered in AuthService
+Standard Commons Logging discovery in action with spring-jcl: please remove commons-logging.jar from classpath in order to avoid potential conflicts
+2026-12-15T11:07:59.096697700Z main ERROR Log4j API could not find a logging provider.
+13:07:59.757 [main] INFO  com.erp.tests.BaseTest - 🎭 Playwright session auth enabled — skipping Keycloak token grant
+13:07:59.851 [main] INFO  com.erp.tests.BaseTest - ✅ RestAssured configured
+13:08:00.051 [main] INFO  com.erp.tests.BaseTest - ✅ Test suite setup completed
+13:08:00.112 [main] INFO  com.erp.tests.BaseTest - 📦 Setting up test class: TechMapExcelExportApiTest
+13:08:00.112 [main] INFO  com.erp.tests.BaseTest - Initializing Base Test Context for: TechMapExcelExportApiTest
+13:08:01.186 [main] INFO  com.erp.api.clients.ApiExecutor - 🔐 Authenticating and caching session for: ADMIN (vector)
+13:08:01.187 [main] INFO  com.erp.utils.auth.AuthService - 🍪 Requesting new session for user: vector
+13:08:01.187 [main] INFO  com.erp.utils.auth.AuthService - 🎭 Delegating login to Playwright (headless browser) for user: vector
+13:08:01.187 [main] INFO  c.e.u.auth.PlaywrightSessionProvider - 🎭 Starting browser-based OAuth2 login for user: vector
+13:08:08.534 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/users/me
+13:08:08.685 [main] INFO  c.e.u.auth.PlaywrightSessionProvider - ✅ Session verified via /api/v1/users/me for user: vector
+13:08:08.685 [main] INFO  c.e.u.auth.PlaywrightSessionProvider - ✅ Browser session acquired for user: vector (JSESSIONID: 40959D52...)
+13:08:09.593 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - POST https://dev.cukerochka.sbs/server/api/v1/storages
+13:08:10.607 [main] INFO  com.erp.fixtures.BaseFixture - ✅ Create storage successful (Status: 200)
+13:08:11.481 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - POST https://dev.cukerochka.sbs/server/api/v1/storages
+13:08:11.511 [main] INFO  com.erp.fixtures.BaseFixture - ✅ Create storage successful (Status: 200)
+13:08:11.871 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - POST https://dev.cukerochka.sbs/server/api/v1/storages
+13:08:11.905 [main] INFO  com.erp.fixtures.BaseFixture - ✅ Create storage successful (Status: 200)
+13:08:12.250 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - POST https://dev.cukerochka.sbs/server/api/v1/storages
+13:08:12.276 [main] INFO  com.erp.fixtures.BaseFixture - ✅ Create storage successful (Status: 200)
+13:08:12.656 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - POST https://dev.cukerochka.sbs/server/api/v1/storages
+13:08:12.683 [main] INFO  com.erp.fixtures.BaseFixture - ✅ Create storage successful (Status: 200)
+13:08:13.019 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/measurement-unit
+13:08:13.135 [main] INFO  com.erp.fixtures.BaseFixture - ✅ Measurement units ready. Total: 21
+13:08:13.458 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/resources/categories
+13:08:13.688 [main] INFO  com.erp.fixtures.BaseFixture - ✅ Resource category ready. Using categoryId: 1
+13:08:14.097 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - POST https://dev.cukerochka.sbs/server/api/v1/resources
+13:08:14.100 [main] INFO  com.erp.fixtures.BaseFixture - ✅ Create isolated resource tm-xlsx-98f2d8b8-raw- successful (Status: 200)
+13:08:14.448 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - POST https://dev.cukerochka.sbs/server/api/v1/resources/categories
+13:08:15.088 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - POST https://dev.cukerochka.sbs/server/api/v1/resources
+13:08:15.092 [main] INFO  com.erp.fixtures.BaseFixture - ✅ Create isolated resource tm-xlsx-98f2d8b8-product- successful (Status: 200)
+13:08:15.457 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - POST https://dev.cukerochka.sbs/server/api/v1/resources
+13:08:15.461 [main] INFO  com.erp.fixtures.BaseFixture - ✅ Create isolated resource tm-xlsx-98f2d8b8-control- successful (Status: 200)
+13:08:15.838 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - POST https://dev.cukerochka.sbs/server/api/v1/resources
+13:08:15.845 [main] INFO  com.erp.fixtures.BaseFixture - ✅ Create isolated resource tm-xlsx-98f2d8b8-alt-a- successful (Status: 200)
+13:08:16.206 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - POST https://dev.cukerochka.sbs/server/api/v1/resources
+13:08:16.209 [main] INFO  com.erp.fixtures.BaseFixture - ✅ Create isolated resource tm-xlsx-98f2d8b8-alt-b- successful (Status: 200)
+13:08:16.548 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - PUT https://dev.cukerochka.sbs/server/api/v1/technological-maps/mode
+13:08:16.550 [main] INFO  com.erp.fixtures.BaseFixture - ✅ Update tech map mode for storage 16667 successful (Status: 200)
+13:08:17.269 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - POST https://dev.cukerochka.sbs/server/api/v1/technological-maps
+13:08:17.272 [main] INFO  com.erp.fixtures.BaseFixture - ✅ Create tech map successful (Status: 200)
+13:08:17.605 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - PATCH https://dev.cukerochka.sbs/server/api/v1/technological-maps/6151/notes?storageId=16667
+13:08:17.608 [main] INFO  com.erp.fixtures.BaseFixture - ✅ Patch tech map notes id=6151 successful (Status: 200)
+13:08:18.802 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - PUT https://dev.cukerochka.sbs/server/api/v1/technological-maps/mode
+13:08:18.809 [main] INFO  com.erp.fixtures.BaseFixture - ✅ Update tech map mode for storage 16667 successful (Status: 200)
+13:08:19.373 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - POST https://dev.cukerochka.sbs/server/api/v1/technological-maps
+13:08:19.419 [main] INFO  com.erp.fixtures.BaseFixture - ✅ Create tech map successful (Status: 200)
+13:08:19.745 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - PUT https://dev.cukerochka.sbs/server/api/v1/technological-maps/mode
+13:08:19.748 [main] INFO  com.erp.fixtures.BaseFixture - ✅ Update tech map mode for storage 16667 successful (Status: 200)
+13:08:20.179 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - POST https://dev.cukerochka.sbs/server/api/v1/technological-maps
+13:08:20.181 [main] INFO  com.erp.fixtures.BaseFixture - ✅ Create tech map successful (Status: 200)
+13:08:20.524 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - DELETE https://dev.cukerochka.sbs/server/api/v1/technological-maps/6153?storageId=16667
+13:08:20.827 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - PUT https://dev.cukerochka.sbs/server/api/v1/technological-maps/mode
+13:08:20.830 [main] INFO  com.erp.fixtures.BaseFixture - ✅ Update tech map mode for storage 16667 successful (Status: 200)
+13:08:21.202 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - POST https://dev.cukerochka.sbs/server/api/v1/technological-maps
+13:08:21.205 [main] INFO  com.erp.fixtures.BaseFixture - ✅ Create tech map successful (Status: 200)
+13:08:21.508 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - PUT https://dev.cukerochka.sbs/server/api/v1/technological-maps/mode
+13:08:21.510 [main] INFO  com.erp.fixtures.BaseFixture - ✅ Update tech map mode for storage 16669 successful (Status: 200)
+13:08:21.971 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - POST https://dev.cukerochka.sbs/server/api/v1/technological-maps
+13:08:21.973 [main] INFO  com.erp.fixtures.BaseFixture - ✅ Create tech map successful (Status: 200)
+13:08:22.286 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/technological-maps/6151?storageId=16667
+13:08:22.332 [main] INFO  com.erp.fixtures.BaseFixture - ✅ Get tech map id=6151 successful (Status: 200)
+13:08:22.665 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/technological-maps/6152?storageId=16667
+13:08:22.667 [main] INFO  com.erp.fixtures.BaseFixture - ✅ Get tech map id=6152 successful (Status: 200)
+13:08:23.006 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/technological-maps/6153?storageId=16667
+13:08:23.009 [main] INFO  com.erp.fixtures.BaseFixture - ✅ Get tech map id=6153 successful (Status: 200)
+13:08:23.330 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/technological-maps/6154?storageId=16667
+13:08:23.332 [main] INFO  com.erp.fixtures.BaseFixture - ✅ Get tech map id=6154 successful (Status: 200)
+13:08:23.642 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/technological-maps/6155?storageId=16669
+13:08:23.645 [main] INFO  com.erp.fixtures.BaseFixture - ✅ Get tech map id=6155 successful (Status: 200)
+13:08:23.685 [main] INFO  com.erp.tests.BaseTest - ▶️  Starting test method
+13:08:23.839 [main] INFO  c.erp.listeners.TestCaseIdListener - 🏷️  Test Case ID: TC-TM-XLSX-API-001
+13:08:25.103 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/export-analytics/technological-maps?storageIds=16667&name=tm-xlsx-98f2d8b8&productTerm=tm-xlsx-98f2d8b8-product-_1797332894711_T3&isActive=true&type=PRODUCTION
+13:08:26.862 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/export-analytics/technological-maps?storageIds=16667&name=tm-xlsx-98f2d8b8&ingredientTerm=tm-xlsx-98f2d8b8-raw-_1797332893693_T3&categoryIds=284&isActive=true&type=PRODUCTION&tags=%23tm-xlsx-98f2d8b8
+13:08:27.298 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/export-analytics/technological-maps?storageIds=16667&name=tm-xlsx-98f2d8b8&ingredientTerm=tm-xlsx-98f2d8b8-missing-ingredient&categoryIds=284&isActive=true&type=PRODUCTION&tags=%23tm-xlsx-98f2d8b8
+13:08:27.701 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/export-analytics/technological-maps?storageIds=16667&name=tm-xlsx-98f2d8b8&productTerm=tm-xlsx-98f2d8b8-missing-product&isActive=true&type=PRODUCTION
+13:08:28.105 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/export-analytics/technological-maps?storageIds=16667&name=tm-xlsx-98f2d8b8&productTerm=tm-xlsx-98f2d8b8-product-_1797332894711_T3&categoryIds=1&isActive=true&type=PRODUCTION
+13:08:28.472 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/export-analytics/technological-maps?storageIds=16667&name=tm-xlsx-98f2d8b8&productTerm=tm-xlsx-98f2d8b8-product-_1797332894711_T3&isActive=true&type=PRODUCTION&tags=%23tm-xlsx-98f2d8b8-missing-tag
+13:08:28.832 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/export-analytics/technological-maps?storageIds=16667&name=tm-xlsx-98f2d8b8-archived&productTerm=tm-xlsx-98f2d8b8-product-_1797332894711_T3&isActive=false&type=DISASSEMBLE
+13:08:29.239 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/export-analytics/technological-maps?storageIds=16667&name=tm-xlsx-98f2d8b8&productTerm=tm-xlsx-98f2d8b8-product-_1797332894711_T3&isActive=true&type=CUTTING
+13:08:29.647 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/export-analytics/technological-maps?storageIds=16667&name=tm-xlsx-98f2d8b8-no-match&productTerm=tm-xlsx-98f2d8b8-product-_1797332894711_T3&isActive=true&type=PRODUCTION
+13:08:29.967 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/technological-maps/6151?storageId=16667
+13:08:30.020 [main] INFO  com.erp.fixtures.BaseFixture - ✅ Get tech map id=6151 successful (Status: 200)
+13:08:30.432 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/technological-maps?storageIds=16667&page=0&size=100&name=tm-xlsx-98f2d8b8-production&isActive=true&type=PRODUCTION
+13:08:30.485 [main] INFO  com.erp.fixtures.BaseFixture - ✅ List technological maps as ADMIN successful (Status: 200)
+13:08:30.803 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/technological-maps/6152?storageId=16667
+13:08:30.806 [main] INFO  com.erp.fixtures.BaseFixture - ✅ Get tech map id=6152 successful (Status: 200)
+13:08:31.149 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/technological-maps?storageIds=16667&page=0&size=100&name=tm-xlsx-98f2d8b8-control&isActive=true&type=PRODUCTION
+13:08:31.151 [main] INFO  com.erp.fixtures.BaseFixture - ✅ List technological maps as ADMIN successful (Status: 200)
+13:08:31.484 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/technological-maps/6153?storageId=16667
+13:08:31.530 [main] INFO  com.erp.fixtures.BaseFixture - ✅ Get tech map id=6153 successful (Status: 200)
+13:08:31.874 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/technological-maps?storageIds=16667&page=0&size=100&name=tm-xlsx-98f2d8b8-archived&isActive=false&type=DISASSEMBLE
+13:08:31.877 [main] INFO  com.erp.fixtures.BaseFixture - ✅ List technological maps as ADMIN successful (Status: 200)
+13:08:32.224 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/technological-maps/6154?storageId=16667
+13:08:32.226 [main] INFO  com.erp.fixtures.BaseFixture - ✅ Get tech map id=6154 successful (Status: 200)
+13:08:32.568 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/technological-maps?storageIds=16667&page=0&size=100&name=tm-xlsx-98f2d8b8-cutting&isActive=true&type=CUTTING
+13:08:32.571 [main] INFO  com.erp.fixtures.BaseFixture - ✅ List technological maps as ADMIN successful (Status: 200)
+13:08:32.895 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/technological-maps/6155?storageId=16669
+13:08:32.897 [main] INFO  com.erp.fixtures.BaseFixture - ✅ Get tech map id=6155 successful (Status: 200)
+13:08:33.229 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/technological-maps?storageIds=16669&page=0&size=100&name=tm-xlsx-98f2d8b8-outside&isActive=true&type=PRODUCTION
+13:08:33.231 [main] INFO  com.erp.fixtures.BaseFixture - ✅ List technological maps as ADMIN successful (Status: 200)
+]]></system-out>
+  </testcase>
+  <testcase name="parentLocationExportsSameMatchesAsList" classname="com.erp.tests.functional.tech_map.TechMapExcelExportApiTest" time="0.783">
+    <system-out><![CDATA[13:08:33.297 [main] INFO  com.erp.tests.BaseTest - 🧹 Cleaning up after test method
+13:08:33.298 [main] INFO  com.erp.tests.BaseTest - ✅ Test method completed
+13:08:33.302 [main] INFO  com.erp.tests.BaseTest - ▶️  Starting test method
+13:08:33.307 [main] INFO  c.erp.listeners.TestCaseIdListener - 🏷️  Test Case ID: TC-TM-XLSX-API-002
+13:08:33.630 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/technological-maps?storageIds=16665&page=0&size=100&name=tm-xlsx-98f2d8b8&productTerm=tm-xlsx-98f2d8b8-product-_1797332894711_T3&isActive=true&type=PRODUCTION
+13:08:33.633 [main] INFO  com.erp.fixtures.BaseFixture - ✅ List technological maps as ADMIN successful (Status: 200)
+13:08:34.054 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/export-analytics/technological-maps?storageIds=16665&name=tm-xlsx-98f2d8b8&productTerm=tm-xlsx-98f2d8b8-product-_1797332894711_T3&isActive=true&type=PRODUCTION
+]]></system-out>
+  </testcase>
+  <testcase name="scopedReaderCanExportOwnLocationOnly" classname="com.erp.tests.functional.tech_map.TechMapExcelExportApiTest" time="11.651">
+    <system-out><![CDATA[13:08:34.088 [main] INFO  com.erp.tests.BaseTest - 🧹 Cleaning up after test method
+13:08:34.088 [main] INFO  com.erp.tests.BaseTest - ✅ Test method completed
+13:08:34.092 [main] INFO  com.erp.tests.BaseTest - ▶️  Starting test method
+13:08:34.097 [main] INFO  c.erp.listeners.TestCaseIdListener - 🏷️  Test Case ID: TC-TM-XLSX-API-003
+13:08:35.073 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - POST https://dev.cukerochka.sbs/server/api/v1/users
+13:08:35.075 [main] INFO  com.erp.fixtures.BaseFixture - ✅ Create user successful (Status: 200)
+13:08:35.080 [main] INFO  c.e.u.auth.PlaywrightSessionProvider - 🎭 Bootstrapping permanent password for user: autotest-business-unit-owner-ccd5f15202f1
+13:08:36.692 [main] INFO  c.e.u.auth.PlaywrightSessionProvider - 🎭 Keycloak UPDATE_PASSWORD detected — setting permanent password
+13:08:38.319 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/users/me
+13:08:38.328 [main] INFO  c.e.u.auth.PlaywrightSessionProvider - ✅ Session verified via /api/v1/users/me for user: autotest-business-unit-owner-ccd5f15202f1
+13:08:38.328 [main] INFO  c.e.u.auth.PlaywrightSessionProvider - ✅ Browser session acquired for user: autotest-business-unit-owner-ccd5f15202f1 (JSESSIONID: 7527A784...)
+13:08:38.336 [main] INFO  c.e.u.auth.PlaywrightSessionProvider - ✅ Permanent password set for user: autotest-business-unit-owner-ccd5f15202f1
+13:08:38.684 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/users/e3e75ee0-4be9-4f48-bbb9-4b11bf372950
+13:08:39.055 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/access/roles
+13:08:39.525 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/access/catalog
+13:08:40.380 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/access/users/e3e75ee0-4be9-4f48-bbb9-4b11bf372950/grants?includeRevoked=false
+13:08:40.797 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - POST https://dev.cukerochka.sbs/server/api/v1/access/users/e3e75ee0-4be9-4f48-bbb9-4b11bf372950/grants
+13:08:41.112 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/access/users/e3e75ee0-4be9-4f48-bbb9-4b11bf372950/grants?includeRevoked=false
+13:08:41.480 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/access/users/e3e75ee0-4be9-4f48-bbb9-4b11bf372950/effective?storageId=16667
+13:08:42.059 [main] INFO  com.erp.fixtures.UserFixture - Created business actor username=autotest-business-unit-owner-ccd5f15202f1 businessRole=BUSINESS_UNIT_OWNER accessRoles=[Керівник локації] storageIds=[16667]
+13:08:42.060 [main] INFO  com.erp.utils.auth.AuthService - 🍪 Requesting new session for user: autotest-business-unit-owner-ccd5f15202f1
+13:08:42.060 [main] INFO  com.erp.utils.auth.AuthService - 🎭 Delegating login to Playwright (headless browser) for user: autotest-business-unit-owner-ccd5f15202f1
+13:08:42.061 [main] INFO  c.e.u.auth.PlaywrightSessionProvider - 🎭 Starting browser-based OAuth2 login for user: autotest-business-unit-owner-ccd5f15202f1
+13:08:44.739 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/users/me
+13:08:44.751 [main] INFO  c.e.u.auth.PlaywrightSessionProvider - ✅ Session verified via /api/v1/users/me for user: autotest-business-unit-owner-ccd5f15202f1
+13:08:44.751 [main] INFO  c.e.u.auth.PlaywrightSessionProvider - ✅ Browser session acquired for user: autotest-business-unit-owner-ccd5f15202f1 (JSESSIONID: D782C64A...)
+13:08:44.760 [main] INFO  com.erp.api.clients.ApiExecutor - 🔐 Binding role DYNAMIC_LOCATION_OWNER to Keycloak user autotest-business-unit-owner-ccd5f15202f1
+13:08:45.040 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/export-analytics/technological-maps?storageIds=16667&name=tm-xlsx-98f2d8b8&productTerm=tm-xlsx-98f2d8b8-product-_1797332894711_T3&isActive=true&type=PRODUCTION
+13:08:45.409 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/export-analytics/technological-maps?storageIds=16669&name=tm-xlsx-98f2d8b8&productTerm=tm-xlsx-98f2d8b8-product-_1797332894711_T3&isActive=true&type=PRODUCTION
+13:08:45.732 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/export-analytics/export-technological-map
+]]></system-out>
+  </testcase>
+  <testcase name="exportsOnlyLatestVersionOfArchivedGroup" classname="com.erp.tests.functional.tech_map.TechMapExcelExportApiTest" time="14.227">
+    <system-out><![CDATA[13:08:45.751 [main] INFO  com.erp.tests.BaseTest - 🧹 Cleaning up after test method
+13:08:45.752 [main] INFO  com.erp.tests.BaseTest - ✅ Test method completed
+13:08:45.756 [main] INFO  com.erp.tests.BaseTest - ▶️  Starting test method
+13:08:45.764 [main] INFO  c.erp.listeners.TestCaseIdListener - 🏷️  Test Case ID: TC-TM-XLSX-API-004
+13:08:46.074 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - PUT https://dev.cukerochka.sbs/server/api/v1/technological-maps/mode
+13:08:46.077 [main] INFO  com.erp.fixtures.BaseFixture - ✅ Update tech map mode for storage 16667 successful (Status: 200)
+13:08:46.524 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - POST https://dev.cukerochka.sbs/server/api/v1/technological-maps
+13:08:46.526 [main] INFO  com.erp.fixtures.BaseFixture - ✅ Create tech map successful (Status: 200)
+13:08:46.986 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - PUT https://dev.cukerochka.sbs/server/api/v1/technological-maps/6156
+13:08:47.319 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/technological-maps/6156?storageId=16667
+13:08:47.322 [main] INFO  com.erp.fixtures.BaseFixture - ✅ Get tech map id=6156 successful (Status: 200)
+13:08:47.653 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/technological-maps/6157?storageId=16667
+13:08:47.656 [main] INFO  com.erp.fixtures.BaseFixture - ✅ Get tech map id=6157 successful (Status: 200)
+13:08:47.996 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/technological-maps/6151?storageId=16667
+13:08:48.000 [main] INFO  com.erp.fixtures.BaseFixture - ✅ Get tech map id=6151 successful (Status: 200)
+13:08:48.341 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/technological-maps/6152?storageId=16667
+13:08:48.344 [main] INFO  com.erp.fixtures.BaseFixture - ✅ Get tech map id=6152 successful (Status: 200)
+13:08:48.666 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/technological-maps/6153?storageId=16667
+13:08:48.669 [main] INFO  com.erp.fixtures.BaseFixture - ✅ Get tech map id=6153 successful (Status: 200)
+13:08:48.926 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/technological-maps/6154?storageId=16667
+13:08:48.929 [main] INFO  com.erp.fixtures.BaseFixture - ✅ Get tech map id=6154 successful (Status: 200)
+13:08:49.271 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/technological-maps/6155?storageId=16669
+13:08:49.284 [main] INFO  com.erp.fixtures.BaseFixture - ✅ Get tech map id=6155 successful (Status: 200)
+13:08:49.643 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/technological-maps?storageIds=16667&page=0&size=100&name=tm-xlsx-98f2d8b8-history&productTerm=tm-xlsx-98f2d8b8-product-_1797332894711_T3&isActive=true&type=PRODUCTION
+13:08:49.692 [main] INFO  com.erp.fixtures.BaseFixture - ✅ List technological maps as ADMIN successful (Status: 200)
+13:08:50.129 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/export-analytics/technological-maps?storageIds=16667&name=tm-xlsx-98f2d8b8-history&productTerm=tm-xlsx-98f2d8b8-product-_1797332894711_T3&isActive=true&type=PRODUCTION
+13:08:50.460 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/technological-maps?storageIds=16667&page=0&size=100&name=tm-xlsx-98f2d8b8-history&productTerm=tm-xlsx-98f2d8b8-product-_1797332894711_T3&isActive=false&type=PRODUCTION
+13:08:50.462 [main] INFO  com.erp.fixtures.BaseFixture - ✅ List technological maps as ADMIN successful (Status: 200)
+13:08:50.868 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/export-analytics/technological-maps?storageIds=16667&name=tm-xlsx-98f2d8b8-history&productTerm=tm-xlsx-98f2d8b8-product-_1797332894711_T3&isActive=false&type=PRODUCTION
+13:08:51.248 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - DELETE https://dev.cukerochka.sbs/server/api/v1/technological-maps/6157?storageId=16667
+13:08:51.571 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/technological-maps?storageIds=16667&page=0&size=100&name=tm-xlsx-98f2d8b8-history&isActive=false&type=PRODUCTION
+13:08:51.575 [main] INFO  com.erp.fixtures.BaseFixture - ✅ List technological maps as ADMIN successful (Status: 200)
+13:08:51.947 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/technological-maps?storageIds=16667&page=0&size=100&name=tm-xlsx-98f2d8b8-history&productTerm=tm-xlsx-98f2d8b8-product-_1797332894711_T3&isActive=false&type=PRODUCTION
+13:08:51.950 [main] INFO  com.erp.fixtures.BaseFixture - ✅ List technological maps as ADMIN successful (Status: 200)
+13:08:52.397 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/export-analytics/technological-maps?storageIds=16667&name=tm-xlsx-98f2d8b8-history&productTerm=tm-xlsx-98f2d8b8-product-_1797332894711_T3&isActive=false&type=PRODUCTION
+13:08:52.742 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/technological-maps?storageIds=16667&page=0&size=100&name=tm-xlsx-98f2d8b8-history&productTerm=tm-xlsx-98f2d8b8-product-_1797332894711_T3&isActive=true&type=PRODUCTION
+13:08:52.744 [main] INFO  com.erp.fixtures.BaseFixture - ✅ List technological maps as ADMIN successful (Status: 200)
+13:08:53.161 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/export-analytics/technological-maps?storageIds=16667&name=tm-xlsx-98f2d8b8-history&productTerm=tm-xlsx-98f2d8b8-product-_1797332894711_T3&isActive=true&type=PRODUCTION
+13:08:53.518 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/technological-maps/versions/c4529bd5-49c3-4d15-a9c6-b043be23acf2?storageId=16667
+13:08:53.521 [main] INFO  com.erp.fixtures.BaseFixture - ✅ Get tech map versions for groupId=c4529bd5-49c3-4d15-a9c6-b043be23acf2 successful (Status: 200)
+13:08:53.847 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/technological-maps/6151?storageId=16667
+13:08:53.851 [main] INFO  com.erp.fixtures.BaseFixture - ✅ Get tech map id=6151 successful (Status: 200)
+13:08:54.214 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/technological-maps?storageIds=16667&page=0&size=100&name=tm-xlsx-98f2d8b8-production&isActive=true&type=PRODUCTION
+13:08:54.218 [main] INFO  com.erp.fixtures.BaseFixture - ✅ List technological maps as ADMIN successful (Status: 200)
+13:08:54.553 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/technological-maps/6152?storageId=16667
+13:08:54.556 [main] INFO  com.erp.fixtures.BaseFixture - ✅ Get tech map id=6152 successful (Status: 200)
+13:08:54.835 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/technological-maps?storageIds=16667&page=0&size=100&name=tm-xlsx-98f2d8b8-control&isActive=true&type=PRODUCTION
+13:08:54.847 [main] INFO  com.erp.fixtures.BaseFixture - ✅ List technological maps as ADMIN successful (Status: 200)
+13:08:55.113 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/technological-maps/6153?storageId=16667
+13:08:55.117 [main] INFO  com.erp.fixtures.BaseFixture - ✅ Get tech map id=6153 successful (Status: 200)
+13:08:55.510 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/technological-maps?storageIds=16667&page=0&size=100&name=tm-xlsx-98f2d8b8-archived&isActive=false&type=DISASSEMBLE
+13:08:55.517 [main] INFO  com.erp.fixtures.BaseFixture - ✅ List technological maps as ADMIN successful (Status: 200)
+13:08:55.953 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/technological-maps/6154?storageId=16667
+13:08:55.956 [main] INFO  com.erp.fixtures.BaseFixture - ✅ Get tech map id=6154 successful (Status: 200)
+13:08:56.450 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/technological-maps?storageIds=16667&page=0&size=100&name=tm-xlsx-98f2d8b8-cutting&isActive=true&type=CUTTING
+13:08:56.454 [main] INFO  com.erp.fixtures.BaseFixture - ✅ List technological maps as ADMIN successful (Status: 200)
+13:08:56.958 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/technological-maps/6155?storageId=16669
+13:08:56.962 [main] INFO  com.erp.fixtures.BaseFixture - ✅ Get tech map id=6155 successful (Status: 200)
+13:08:57.470 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/technological-maps?storageIds=16669&page=0&size=100&name=tm-xlsx-98f2d8b8-outside&isActive=true&type=PRODUCTION
+13:08:57.475 [main] INFO  com.erp.fixtures.BaseFixture - ✅ List technological maps as ADMIN successful (Status: 200)
+13:08:58.001 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/technological-maps/6156?storageId=16667
+13:08:58.004 [main] INFO  com.erp.fixtures.BaseFixture - ✅ Get tech map id=6156 successful (Status: 200)
+13:08:58.533 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/technological-maps/versions/c4529bd5-49c3-4d15-a9c6-b043be23acf2?storageId=16667
+13:08:58.536 [main] INFO  com.erp.fixtures.BaseFixture - ✅ Get tech map versions for groupId=c4529bd5-49c3-4d15-a9c6-b043be23acf2 successful (Status: 200)
+13:08:59.026 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/technological-maps?storageIds=16667&page=0&size=100&name=tm-xlsx-98f2d8b8-history&isActive=true&type=PRODUCTION
+13:08:59.029 [main] INFO  com.erp.fixtures.BaseFixture - ✅ List technological maps as ADMIN successful (Status: 200)
+13:08:59.497 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/technological-maps/6157?storageId=16667
+13:08:59.499 [main] INFO  com.erp.fixtures.BaseFixture - ✅ Get tech map id=6157 successful (Status: 200)
+13:08:59.915 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/technological-maps?storageIds=16667&page=0&size=100&name=tm-xlsx-98f2d8b8-history&isActive=false&type=PRODUCTION
+13:08:59.919 [main] INFO  com.erp.fixtures.BaseFixture - ✅ List technological maps as ADMIN successful (Status: 200)
+]]></system-out>
+  </testcase>
+  <testcase name="dataExportUsesSameWorkbookContract" classname="com.erp.tests.ui.TechMapExcelExportUiTest" time="19.605">
+    <system-out><![CDATA[13:08:59.988 [main] INFO  com.erp.tests.BaseTest - 🧹 Cleaning up after test method
+13:08:59.988 [main] INFO  com.erp.tests.BaseTest - ✅ Test method completed
+13:09:00.328 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/technological-maps?storageIds=16667&page=0&size=100&name=tm-xlsx-98f2d8b8-history&isActive=false&type=PRODUCTION
+13:09:00.331 [main] INFO  com.erp.fixtures.BaseFixture - ✅ List technological maps as ADMIN successful (Status: 200)
+13:09:00.713 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - DELETE https://dev.cukerochka.sbs/server/api/v1/technological-maps/6156?storageId=16667
+13:09:01.039 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/technological-maps/versions/c4529bd5-49c3-4d15-a9c6-b043be23acf2?storageId=16667
+13:09:01.045 [main] INFO  com.erp.fixtures.BaseFixture - ✅ Get tech map versions for groupId=c4529bd5-49c3-4d15-a9c6-b043be23acf2 successful (Status: 200)
+13:09:01.416 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/technological-maps?storageIds=16667&page=0&size=100&name=tm-xlsx-98f2d8b8-history&isActive=true&type=PRODUCTION
+13:09:01.418 [main] INFO  com.erp.fixtures.BaseFixture - ✅ List technological maps as ADMIN successful (Status: 200)
+13:09:01.788 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - DELETE https://dev.cukerochka.sbs/server/api/v1/technological-maps/6155?storageId=16669
+13:09:02.106 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/technological-maps?storageIds=16669&page=0&size=100&name=tm-xlsx-98f2d8b8-outside&isActive=false&type=PRODUCTION
+13:09:02.110 [main] INFO  com.erp.fixtures.BaseFixture - ✅ List technological maps as ADMIN successful (Status: 200)
+13:09:02.465 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - DELETE https://dev.cukerochka.sbs/server/api/v1/technological-maps/6154?storageId=16667
+13:09:02.842 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/technological-maps?storageIds=16667&page=0&size=100&name=tm-xlsx-98f2d8b8-cutting&isActive=false&type=CUTTING
+13:09:02.846 [main] INFO  com.erp.fixtures.BaseFixture - ✅ List technological maps as ADMIN successful (Status: 200)
+13:09:03.215 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/technological-maps?storageIds=16667&page=0&size=100&name=tm-xlsx-98f2d8b8-archived&isActive=false&type=DISASSEMBLE
+13:09:03.222 [main] INFO  com.erp.fixtures.BaseFixture - ✅ List technological maps as ADMIN successful (Status: 200)
+13:09:03.525 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - DELETE https://dev.cukerochka.sbs/server/api/v1/technological-maps/6152?storageId=16667
+13:09:03.841 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/technological-maps?storageIds=16667&page=0&size=100&name=tm-xlsx-98f2d8b8-control&isActive=false&type=PRODUCTION
+13:09:03.844 [main] INFO  com.erp.fixtures.BaseFixture - ✅ List technological maps as ADMIN successful (Status: 200)
+13:09:04.221 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - DELETE https://dev.cukerochka.sbs/server/api/v1/technological-maps/6151?storageId=16667
+13:09:04.534 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/technological-maps?storageIds=16667&page=0&size=100&name=tm-xlsx-98f2d8b8-production&isActive=false&type=PRODUCTION
+13:09:04.538 [main] INFO  com.erp.fixtures.BaseFixture - ✅ List technological maps as ADMIN successful (Status: 200)
+13:09:04.946 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - DELETE https://dev.cukerochka.sbs/server/api/v1/resources/18094
+13:09:05.266 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/resources/18094
+13:09:05.269 [main] INFO  com.erp.fixtures.BaseFixture - ✅ Get resource by id 18094 successful (Status: 200)
+13:09:05.631 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - PUT https://dev.cukerochka.sbs/server/api/v1/resources/18095
+13:09:05.641 [main] INFO  com.erp.fixtures.BaseFixture - ✅ Update resource id=18095 successful (Status: 200)
+13:09:05.910 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - DELETE https://dev.cukerochka.sbs/server/api/v1/resources/18095
+13:09:06.224 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/resources/18095
+13:09:06.227 [main] INFO  com.erp.fixtures.BaseFixture - ✅ Get resource by id 18095 successful (Status: 200)
+13:09:06.627 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - DELETE https://dev.cukerochka.sbs/server/api/v1/resources/18096
+13:09:06.926 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/resources/18096
+13:09:06.929 [main] INFO  com.erp.fixtures.BaseFixture - ✅ Get resource by id 18096 successful (Status: 200)
+13:09:07.262 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - DELETE https://dev.cukerochka.sbs/server/api/v1/resources/18097
+13:09:07.563 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/resources/18097
+13:09:07.566 [main] INFO  com.erp.fixtures.BaseFixture - ✅ Get resource by id 18097 successful (Status: 200)
+13:09:07.904 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - DELETE https://dev.cukerochka.sbs/server/api/v1/resources/18098
+13:09:08.226 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/resources/18098
+13:09:08.229 [main] INFO  com.erp.fixtures.BaseFixture - ✅ Get resource by id 18098 successful (Status: 200)
+13:09:08.553 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - DELETE https://dev.cukerochka.sbs/server/api/v1/resources/categories/284
+13:09:08.846 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/resources/categories
+13:09:09.231 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - DELETE https://dev.cukerochka.sbs/server/api/v1/storages/16669
+13:09:09.604 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/storages/16669
+13:09:09.607 [main] INFO  com.erp.fixtures.BaseFixture - ✅ Get storage by id 16669 successful (Status: 200)
+13:09:09.976 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/storages/16669
+13:09:09.979 [main] INFO  com.erp.fixtures.BaseFixture - ✅ Get storage by id 16669 successful (Status: 200)
+13:09:10.300 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - DELETE https://dev.cukerochka.sbs/server/api/v1/storages/16668
+13:09:10.667 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/storages/16668
+13:09:10.668 [main] INFO  com.erp.fixtures.BaseFixture - ✅ Get storage by id 16668 successful (Status: 200)
+13:09:10.975 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - DELETE https://dev.cukerochka.sbs/server/api/v1/storages/16667
+13:09:11.255 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/storages/16667
+13:09:11.257 [main] INFO  com.erp.fixtures.BaseFixture - ✅ Get storage by id 16667 successful (Status: 200)
+13:09:11.544 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/storages/16667
+13:09:11.546 [main] INFO  com.erp.fixtures.BaseFixture - ✅ Get storage by id 16667 successful (Status: 200)
+13:09:11.838 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - DELETE https://dev.cukerochka.sbs/server/api/v1/storages/16666
+13:09:12.126 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/storages/16666
+13:09:12.127 [main] INFO  com.erp.fixtures.BaseFixture - ✅ Get storage by id 16666 successful (Status: 200)
+13:09:12.420 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/storages/16666
+13:09:12.422 [main] INFO  com.erp.fixtures.BaseFixture - ✅ Get storage by id 16666 successful (Status: 200)
+13:09:12.807 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - DELETE https://dev.cukerochka.sbs/server/api/v1/storages/16665
+13:09:13.097 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/storages/16665
+13:09:13.099 [main] INFO  com.erp.fixtures.BaseFixture - ✅ Get storage by id 16665 successful (Status: 200)
+13:09:13.394 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/access/users/e3e75ee0-4be9-4f48-bbb9-4b11bf372950/grants?includeRevoked=false
+13:09:13.709 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - POST https://dev.cukerochka.sbs/server/api/v1/access/grants/6791/revoke
+13:09:13.710 [main] INFO  com.erp.fixtures.BaseFixture - ✅ Revoke access grant 6791 successful (Status: 200)
+13:09:14.033 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - POST https://dev.cukerochka.sbs/server/api/v1/access/grants/6790/revoke
+13:09:14.035 [main] INFO  com.erp.fixtures.BaseFixture - ✅ Revoke access grant 6790 successful (Status: 200)
+13:09:14.398 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/users/e3e75ee0-4be9-4f48-bbb9-4b11bf372950
+13:09:14.400 [main] INFO  com.erp.fixtures.BaseFixture - ✅ Get user by id successful (Status: 200)
+13:09:14.845 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - PUT https://dev.cukerochka.sbs/server/api/v1/users/e3e75ee0-4be9-4f48-bbb9-4b11bf372950
+13:09:14.847 [main] INFO  com.erp.fixtures.BaseFixture - ✅ Update user successful (Status: 200)
+13:09:14.849 [main] INFO  com.erp.api.clients.ApiExecutor - 🔐 Restored the default actor for role DYNAMIC_LOCATION_OWNER
+13:09:14.851 [main] INFO  com.erp.tests.BaseTest - 🧹 Cleaning up test class: TechMapExcelExportApiTest
+13:09:14.852 [main] INFO  com.erp.tests.BaseTest - 📦 Setting up test class: TechMapExcelExportUiTest
+13:09:14.852 [main] INFO  com.erp.tests.BaseTest - Initializing Base Test Context for: TechMapExcelExportUiTest
+13:09:14.853 [main] INFO  com.erp.tests.ui.BaseUITest - Setting up UI test context for: TechMapExcelExportUiTest
+13:09:14.858 [main] INFO  com.erp.tests.ui.BaseUITest - BrowserContext created for: TechMapExcelExportUiTest
+13:09:14.859 [main] INFO  com.erp.api.clients.ApiExecutor - 🔐 Authenticating and caching session for: ADMIN (vector)
+13:09:15.532 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/users/me
+13:09:15.893 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - POST https://dev.cukerochka.sbs/server/api/v1/storages
+13:09:15.908 [main] INFO  com.erp.fixtures.BaseFixture - ✅ Create storage successful (Status: 200)
+13:09:16.233 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - POST https://dev.cukerochka.sbs/server/api/v1/storages
+13:09:16.249 [main] INFO  com.erp.fixtures.BaseFixture - ✅ Create storage successful (Status: 200)
+13:09:16.599 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - POST https://dev.cukerochka.sbs/server/api/v1/storages
+13:09:16.620 [main] INFO  com.erp.fixtures.BaseFixture - ✅ Create storage successful (Status: 200)
+13:09:16.948 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - POST https://dev.cukerochka.sbs/server/api/v1/storages
+13:09:16.960 [main] INFO  com.erp.fixtures.BaseFixture - ✅ Create storage successful (Status: 200)
+13:09:17.277 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - POST https://dev.cukerochka.sbs/server/api/v1/storages
+13:09:17.291 [main] INFO  com.erp.fixtures.BaseFixture - ✅ Create storage successful (Status: 200)
+13:09:17.568 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/measurement-unit
+13:09:17.645 [main] INFO  com.erp.fixtures.BaseFixture - ✅ Measurement units ready. Total: 21
+13:09:17.933 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/resources/categories
+13:09:17.982 [main] INFO  com.erp.fixtures.BaseFixture - ✅ Resource category ready. Using categoryId: 1
+13:09:18.325 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - POST https://dev.cukerochka.sbs/server/api/v1/resources
+13:09:18.327 [main] INFO  com.erp.fixtures.BaseFixture - ✅ Create isolated resource tm-xlsx-d300a8ed-raw- successful (Status: 200)
+13:09:18.623 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - POST https://dev.cukerochka.sbs/server/api/v1/resources/categories
+13:09:18.963 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - POST https://dev.cukerochka.sbs/server/api/v1/resources
+13:09:18.964 [main] INFO  com.erp.fixtures.BaseFixture - ✅ Create isolated resource tm-xlsx-d300a8ed-product- successful (Status: 200)
+13:09:19.347 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - POST https://dev.cukerochka.sbs/server/api/v1/resources
+13:09:19.349 [main] INFO  com.erp.fixtures.BaseFixture - ✅ Create isolated resource tm-xlsx-d300a8ed-control- successful (Status: 200)
+13:09:19.791 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - POST https://dev.cukerochka.sbs/server/api/v1/resources
+13:09:19.792 [main] INFO  com.erp.fixtures.BaseFixture - ✅ Create isolated resource tm-xlsx-d300a8ed-alt-a- successful (Status: 200)
+13:09:20.130 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - POST https://dev.cukerochka.sbs/server/api/v1/resources
+13:09:20.131 [main] INFO  com.erp.fixtures.BaseFixture - ✅ Create isolated resource tm-xlsx-d300a8ed-alt-b- successful (Status: 200)
+13:09:20.536 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - PUT https://dev.cukerochka.sbs/server/api/v1/technological-maps/mode
+13:09:20.537 [main] INFO  com.erp.fixtures.BaseFixture - ✅ Update tech map mode for storage 16672 successful (Status: 200)
+13:09:20.984 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - POST https://dev.cukerochka.sbs/server/api/v1/technological-maps
+13:09:20.986 [main] INFO  com.erp.fixtures.BaseFixture - ✅ Create tech map successful (Status: 200)
+13:09:21.430 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - PATCH https://dev.cukerochka.sbs/server/api/v1/technological-maps/6158/notes?storageId=16672
+13:09:21.432 [main] INFO  com.erp.fixtures.BaseFixture - ✅ Patch tech map notes id=6158 successful (Status: 200)
+13:09:21.743 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - PUT https://dev.cukerochka.sbs/server/api/v1/technological-maps/mode
+13:09:21.745 [main] INFO  com.erp.fixtures.BaseFixture - ✅ Update tech map mode for storage 16672 successful (Status: 200)
+13:09:22.266 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - POST https://dev.cukerochka.sbs/server/api/v1/technological-maps
+13:09:22.268 [main] INFO  com.erp.fixtures.BaseFixture - ✅ Create tech map successful (Status: 200)
+13:09:22.563 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - PUT https://dev.cukerochka.sbs/server/api/v1/technological-maps/mode
+13:09:22.564 [main] INFO  com.erp.fixtures.BaseFixture - ✅ Update tech map mode for storage 16672 successful (Status: 200)
+13:09:23.029 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - POST https://dev.cukerochka.sbs/server/api/v1/technological-maps
+13:09:23.031 [main] INFO  com.erp.fixtures.BaseFixture - ✅ Create tech map successful (Status: 200)
+13:09:23.334 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - DELETE https://dev.cukerochka.sbs/server/api/v1/technological-maps/6160?storageId=16672
+13:09:23.754 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - PUT https://dev.cukerochka.sbs/server/api/v1/technological-maps/mode
+13:09:23.756 [main] INFO  com.erp.fixtures.BaseFixture - ✅ Update tech map mode for storage 16672 successful (Status: 200)
+13:09:24.115 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - POST https://dev.cukerochka.sbs/server/api/v1/technological-maps
+13:09:24.117 [main] INFO  com.erp.fixtures.BaseFixture - ✅ Create tech map successful (Status: 200)
+13:09:24.537 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - PUT https://dev.cukerochka.sbs/server/api/v1/technological-maps/mode
+13:09:24.539 [main] INFO  com.erp.fixtures.BaseFixture - ✅ Update tech map mode for storage 16674 successful (Status: 200)
+13:09:24.957 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - POST https://dev.cukerochka.sbs/server/api/v1/technological-maps
+13:09:25.004 [main] INFO  com.erp.fixtures.BaseFixture - ✅ Create tech map successful (Status: 200)
+13:09:25.303 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/technological-maps/6158?storageId=16672
+13:09:25.305 [main] INFO  com.erp.fixtures.BaseFixture - ✅ Get tech map id=6158 successful (Status: 200)
+13:09:25.624 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/technological-maps/6159?storageId=16672
+13:09:25.668 [main] INFO  com.erp.fixtures.BaseFixture - ✅ Get tech map id=6159 successful (Status: 200)
+13:09:25.961 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/technological-maps/6160?storageId=16672
+13:09:25.963 [main] INFO  com.erp.fixtures.BaseFixture - ✅ Get tech map id=6160 successful (Status: 200)
+13:09:26.264 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/technological-maps/6161?storageId=16672
+13:09:26.266 [main] INFO  com.erp.fixtures.BaseFixture - ✅ Get tech map id=6161 successful (Status: 200)
+13:09:26.577 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/technological-maps/6162?storageId=16674
+13:09:26.579 [main] INFO  com.erp.fixtures.BaseFixture - ✅ Get tech map id=6162 successful (Status: 200)
+13:09:26.605 [main] INFO  com.erp.tests.BaseTest - ▶️  Starting test method
+13:09:26.688 [main] INFO  c.erp.listeners.TestCaseIdListener - 🏷️  Test Case ID: TC-TM-XLSX-UI-003
+13:09:34.613 [main] INFO  c.e.utils.helpers.AllureScreenshots - Screenshot attached to Allure test case: TC-TM-XLSX-UI-003 — список для звірки двох експортів
+13:09:35.151 [main] INFO  com.erp.pages.BasePage - Navigating to [Експорт даних (/export-analytics)]: https://dev.cukerochka.sbs/export-analytics
+13:09:36.713 [main] INFO  c.e.utils.helpers.AllureScreenshots - Screenshot attached to Allure test case: TC-TM-XLSX-UI-003 — Технологічні карти в Експорті даних
+13:09:42.965 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/technological-maps/6158?storageId=16672
+13:09:42.968 [main] INFO  com.erp.fixtures.BaseFixture - ✅ Get tech map id=6158 successful (Status: 200)
+13:09:43.283 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/technological-maps?storageIds=16672&page=0&size=100&name=tm-xlsx-d300a8ed-production&isActive=true&type=PRODUCTION
+13:09:43.285 [main] INFO  com.erp.fixtures.BaseFixture - ✅ List technological maps as ADMIN successful (Status: 200)
+13:09:43.621 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/technological-maps/6159?storageId=16672
+13:09:43.623 [main] INFO  com.erp.fixtures.BaseFixture - ✅ Get tech map id=6159 successful (Status: 200)
+13:09:43.948 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/technological-maps?storageIds=16672&page=0&size=100&name=tm-xlsx-d300a8ed-control&isActive=true&type=PRODUCTION
+13:09:43.950 [main] INFO  com.erp.fixtures.BaseFixture - ✅ List technological maps as ADMIN successful (Status: 200)
+13:09:44.324 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/technological-maps/6160?storageId=16672
+13:09:44.326 [main] INFO  com.erp.fixtures.BaseFixture - ✅ Get tech map id=6160 successful (Status: 200)
+13:09:44.657 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/technological-maps?storageIds=16672&page=0&size=100&name=tm-xlsx-d300a8ed-archived&isActive=false&type=DISASSEMBLE
+13:09:44.659 [main] INFO  com.erp.fixtures.BaseFixture - ✅ List technological maps as ADMIN successful (Status: 200)
+13:09:44.982 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/technological-maps/6161?storageId=16672
+13:09:44.985 [main] INFO  com.erp.fixtures.BaseFixture - ✅ Get tech map id=6161 successful (Status: 200)
+13:09:45.320 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/technological-maps?storageIds=16672&page=0&size=100&name=tm-xlsx-d300a8ed-cutting&isActive=true&type=CUTTING
+13:09:45.324 [main] INFO  com.erp.fixtures.BaseFixture - ✅ List technological maps as ADMIN successful (Status: 200)
+13:09:45.712 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/technological-maps/6162?storageId=16674
+13:09:45.716 [main] INFO  com.erp.fixtures.BaseFixture - ✅ Get tech map id=6162 successful (Status: 200)
+13:09:46.070 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/technological-maps?storageIds=16674&page=0&size=100&name=tm-xlsx-d300a8ed-outside&isActive=true&type=PRODUCTION
+13:09:46.074 [main] INFO  com.erp.fixtures.BaseFixture - ✅ List technological maps as ADMIN successful (Status: 200)
+13:09:46.284 [main] INFO  c.e.utils.helpers.AllureScreenshots - Screenshot attached to Allure test case: TC-TM-XLSX-UI-003 - final state
+]]></system-out>
+  </testcase>
+  <testcase name="parentLocationDownloadsVisibleChildTechMap" classname="com.erp.tests.ui.TechMapExcelExportUiTest" time="7.267">
+    <system-out><![CDATA[13:09:46.301 [main] INFO  com.erp.tests.BaseTest - 🧹 Cleaning up after test method
+13:09:46.302 [main] INFO  com.erp.tests.BaseTest - ✅ Test method completed
+13:09:46.305 [main] INFO  com.erp.tests.BaseTest - ▶️  Starting test method
+13:09:46.433 [main] INFO  c.erp.listeners.TestCaseIdListener - 🏷️  Test Case ID: TC-TM-XLSX-UI-002
+13:09:53.303 [main] INFO  c.e.utils.helpers.AllureScreenshots - Screenshot attached to Allure test case: TC-TM-XLSX-UI-002 — карта дочірньої локації у списку
+13:09:53.692 [main] INFO  c.e.utils.helpers.AllureScreenshots - Screenshot attached to Allure test case: TC-TM-XLSX-UI-002 - final state
+]]></system-out>
+  </testcase>
+  <testcase name="techMapsButtonDownloadsFilteredWorkbook" classname="com.erp.tests.ui.TechMapExcelExportUiTest" time="12.609">
+    <system-out><![CDATA[13:09:53.702 [main] INFO  com.erp.tests.BaseTest - 🧹 Cleaning up after test method
+13:09:53.702 [main] INFO  com.erp.tests.BaseTest - ✅ Test method completed
+13:09:53.705 [main] INFO  com.erp.tests.BaseTest - ▶️  Starting test method
+13:09:53.790 [main] INFO  c.erp.listeners.TestCaseIdListener - 🏷️  Test Case ID: TC-TM-XLSX-UI-001
+13:10:01.744 [main] INFO  c.e.utils.helpers.AllureScreenshots - Screenshot attached to Allure test case: TC-TM-XLSX-UI-001 — фільтри списку й кнопка Excel
+13:10:02.694 [main] INFO  c.e.utils.helpers.AllureScreenshots - Screenshot attached to Allure test case: TC-TM-XLSX-UI-001 — фільтр без збігів перед експортом
+13:10:03.282 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/technological-maps/6158?storageId=16672
+13:10:03.284 [main] INFO  com.erp.fixtures.BaseFixture - ✅ Get tech map id=6158 successful (Status: 200)
+13:10:03.615 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/technological-maps?storageIds=16672&page=0&size=100&name=tm-xlsx-d300a8ed-production&isActive=true&type=PRODUCTION
+13:10:03.617 [main] INFO  com.erp.fixtures.BaseFixture - ✅ List technological maps as ADMIN successful (Status: 200)
+13:10:03.921 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/technological-maps/6159?storageId=16672
+13:10:03.923 [main] INFO  com.erp.fixtures.BaseFixture - ✅ Get tech map id=6159 successful (Status: 200)
+13:10:04.237 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/technological-maps?storageIds=16672&page=0&size=100&name=tm-xlsx-d300a8ed-control&isActive=true&type=PRODUCTION
+13:10:04.239 [main] INFO  com.erp.fixtures.BaseFixture - ✅ List technological maps as ADMIN successful (Status: 200)
+13:10:04.558 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/technological-maps/6160?storageId=16672
+13:10:04.559 [main] INFO  com.erp.fixtures.BaseFixture - ✅ Get tech map id=6160 successful (Status: 200)
+13:10:04.874 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/technological-maps?storageIds=16672&page=0&size=100&name=tm-xlsx-d300a8ed-archived&isActive=false&type=DISASSEMBLE
+13:10:04.876 [main] INFO  com.erp.fixtures.BaseFixture - ✅ List technological maps as ADMIN successful (Status: 200)
+13:10:05.184 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/technological-maps/6161?storageId=16672
+13:10:05.186 [main] INFO  com.erp.fixtures.BaseFixture - ✅ Get tech map id=6161 successful (Status: 200)
+13:10:05.511 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/technological-maps?storageIds=16672&page=0&size=100&name=tm-xlsx-d300a8ed-cutting&isActive=true&type=CUTTING
+13:10:05.553 [main] INFO  com.erp.fixtures.BaseFixture - ✅ List technological maps as ADMIN successful (Status: 200)
+13:10:05.911 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/technological-maps/6162?storageId=16674
+13:10:05.956 [main] INFO  com.erp.fixtures.BaseFixture - ✅ Get tech map id=6162 successful (Status: 200)
+13:10:06.276 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/technological-maps?storageIds=16674&page=0&size=100&name=tm-xlsx-d300a8ed-outside&isActive=true&type=PRODUCTION
+13:10:06.278 [main] INFO  com.erp.fixtures.BaseFixture - ✅ List technological maps as ADMIN successful (Status: 200)
+13:10:06.393 [main] INFO  c.e.utils.helpers.AllureScreenshots - Screenshot attached to Allure test case: TC-TM-XLSX-UI-001 - final state
+]]></system-out>
+  </testcase>
+  <testcase name="archivedGroupDownloadsOnlyLatestVersionAfterUiEdit" classname="com.erp.tests.ui.TechMapExcelExportUiTest" time="19.647">
+    <system-out><![CDATA[13:10:06.402 [main] INFO  com.erp.tests.BaseTest - 🧹 Cleaning up after test method
+13:10:06.402 [main] INFO  com.erp.tests.BaseTest - ✅ Test method completed
+13:10:06.405 [main] INFO  com.erp.tests.BaseTest - ▶️  Starting test method
+13:10:06.481 [main] INFO  c.erp.listeners.TestCaseIdListener - 🏷️  Test Case ID: TC-TM-XLSX-UI-004
+13:10:06.842 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - PUT https://dev.cukerochka.sbs/server/api/v1/technological-maps/mode
+13:10:06.844 [main] INFO  com.erp.fixtures.BaseFixture - ✅ Update tech map mode for storage 16672 successful (Status: 200)
+13:10:07.429 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - POST https://dev.cukerochka.sbs/server/api/v1/technological-maps
+13:10:07.431 [main] INFO  com.erp.fixtures.BaseFixture - ✅ Create tech map successful (Status: 200)
+13:10:14.995 [main] INFO  c.e.utils.helpers.AllureScreenshots - Screenshot attached to Allure test case: TC-TM-XLSX-UI-004 — вихід 4 перед збереженням нової версії
+13:10:15.656 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/technological-maps/6163?storageId=16672
+13:10:15.658 [main] INFO  com.erp.fixtures.BaseFixture - ✅ Get tech map id=6163 successful (Status: 200)
+13:10:15.905 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/technological-maps/6164?storageId=16672
+13:10:15.907 [main] INFO  com.erp.fixtures.BaseFixture - ✅ Get tech map id=6164 successful (Status: 200)
+13:10:16.207 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/technological-maps/6158?storageId=16672
+13:10:16.209 [main] INFO  com.erp.fixtures.BaseFixture - ✅ Get tech map id=6158 successful (Status: 200)
+13:10:16.452 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/technological-maps/6159?storageId=16672
+13:10:16.453 [main] INFO  com.erp.fixtures.BaseFixture - ✅ Get tech map id=6159 successful (Status: 200)
+13:10:16.738 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/technological-maps/6160?storageId=16672
+13:10:16.739 [main] INFO  com.erp.fixtures.BaseFixture - ✅ Get tech map id=6160 successful (Status: 200)
+13:10:17.043 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/technological-maps/6161?storageId=16672
+13:10:17.045 [main] INFO  com.erp.fixtures.BaseFixture - ✅ Get tech map id=6161 successful (Status: 200)
+13:10:17.330 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/technological-maps/6162?storageId=16674
+13:10:17.376 [main] INFO  com.erp.fixtures.BaseFixture - ✅ Get tech map id=6162 successful (Status: 200)
+13:10:18.789 [main] INFO  c.e.utils.helpers.AllureScreenshots - Screenshot attached to Allure test case: TC-TM-XLSX-UI-004 — архів порожній поки актуальна версія активна
+13:10:20.203 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/technological-maps?storageIds=16672&page=0&size=100&name=tm-xlsx-d300a8ed-ui-history&isActive=false&type=PRODUCTION
+13:10:20.205 [main] INFO  com.erp.fixtures.BaseFixture - ✅ List technological maps as ADMIN successful (Status: 200)
+13:10:20.705 [main] INFO  c.e.utils.helpers.AllureScreenshots - Screenshot attached to Allure test case: TC-TM-XLSX-UI-004 — один архівний рядок групи перед Excel
+13:10:21.334 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/technological-maps/6158?storageId=16672
+13:10:21.388 [main] INFO  com.erp.fixtures.BaseFixture - ✅ Get tech map id=6158 successful (Status: 200)
+13:10:21.717 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/technological-maps?storageIds=16672&page=0&size=100&name=tm-xlsx-d300a8ed-production&isActive=true&type=PRODUCTION
+13:10:21.762 [main] INFO  com.erp.fixtures.BaseFixture - ✅ List technological maps as ADMIN successful (Status: 200)
+13:10:22.071 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/technological-maps/6159?storageId=16672
+13:10:22.073 [main] INFO  com.erp.fixtures.BaseFixture - ✅ Get tech map id=6159 successful (Status: 200)
+13:10:22.390 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/technological-maps?storageIds=16672&page=0&size=100&name=tm-xlsx-d300a8ed-control&isActive=true&type=PRODUCTION
+13:10:22.392 [main] INFO  com.erp.fixtures.BaseFixture - ✅ List technological maps as ADMIN successful (Status: 200)
+13:10:22.706 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/technological-maps/6160?storageId=16672
+13:10:22.707 [main] INFO  com.erp.fixtures.BaseFixture - ✅ Get tech map id=6160 successful (Status: 200)
+13:10:23.016 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/technological-maps?storageIds=16672&page=0&size=100&name=tm-xlsx-d300a8ed-archived&isActive=false&type=DISASSEMBLE
+13:10:23.017 [main] INFO  com.erp.fixtures.BaseFixture - ✅ List technological maps as ADMIN successful (Status: 200)
+13:10:23.339 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/technological-maps/6161?storageId=16672
+13:10:23.340 [main] INFO  com.erp.fixtures.BaseFixture - ✅ Get tech map id=6161 successful (Status: 200)
+13:10:23.660 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/technological-maps?storageIds=16672&page=0&size=100&name=tm-xlsx-d300a8ed-cutting&isActive=true&type=CUTTING
+13:10:23.662 [main] INFO  com.erp.fixtures.BaseFixture - ✅ List technological maps as ADMIN successful (Status: 200)
+13:10:23.976 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/technological-maps/6162?storageId=16674
+13:10:23.977 [main] INFO  com.erp.fixtures.BaseFixture - ✅ Get tech map id=6162 successful (Status: 200)
+13:10:24.320 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/technological-maps?storageIds=16674&page=0&size=100&name=tm-xlsx-d300a8ed-outside&isActive=true&type=PRODUCTION
+13:10:24.326 [main] INFO  com.erp.fixtures.BaseFixture - ✅ List technological maps as ADMIN successful (Status: 200)
+13:10:24.651 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/technological-maps/6163?storageId=16672
+13:10:24.654 [main] INFO  com.erp.fixtures.BaseFixture - ✅ Get tech map id=6163 successful (Status: 200)
+13:10:25.016 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/technological-maps/versions/73b6c62b-3196-4086-97b5-730b7b067fd9?storageId=16672
+13:10:25.018 [main] INFO  com.erp.fixtures.BaseFixture - ✅ Get tech map versions for groupId=73b6c62b-3196-4086-97b5-730b7b067fd9 successful (Status: 200)
+13:10:25.316 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/technological-maps?storageIds=16672&page=0&size=100&name=tm-xlsx-d300a8ed-ui-history&isActive=true&type=PRODUCTION
+13:10:25.318 [main] INFO  com.erp.fixtures.BaseFixture - ✅ List technological maps as ADMIN successful (Status: 200)
+13:10:25.663 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/technological-maps/6164?storageId=16672
+13:10:25.709 [main] INFO  com.erp.fixtures.BaseFixture - ✅ Get tech map id=6164 successful (Status: 200)
+13:10:26.015 [main] INFO  c.e.a.c.SafeHttpDiagnosticsFilter - GET https://dev.cukerochka.sbs/server/api/v1/technological-maps?storageIds=16672&page=0&size=100&name=tm-xlsx-d300a8ed-ui-history&isActive=false&type=PRODUCTION
+13:10:26.017 [main] INFO  com.erp.fixtures.BaseFixture - ✅ List technological maps as ADMIN successful (Status: 200)
+13:10:26.122 [main] INFO  c.e.utils.helpers.AllureScreenshots - Screenshot attached to Allure test case: TC-TM-XLSX-UI-004 - final state
+]]></system-out>
+  </testcase>
+</testsuite>

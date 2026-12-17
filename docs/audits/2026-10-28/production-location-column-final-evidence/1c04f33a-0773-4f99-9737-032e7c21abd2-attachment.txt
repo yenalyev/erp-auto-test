@@ -1,0 +1,16 @@
+HTTP/1.1 200 OK
+Cache-Control=no-cache, no-store, max-age=0, must-revalidate
+Content-Length=997
+Content-Type=application/json
+Date=Wed, 28 Oct 2026 12:50:26 GMT
+Expires=0
+Pragma=no-cache
+Strict-Transport-Security=max-age=31536000 ; includeSubDomains
+Vary=Origin
+Vary=Access-Control-Request-Method
+Vary=Access-Control-Request-Headers
+X-Content-Type-Options=nosniff
+X-Frame-Options=DENY
+X-Xss-Protection=0
+
+{"id":16241,"amount":1.0,"technologicalMap":{"id":2894,"name":"prod-loc-358f76d1-map"},"product":{"id":6361,"name":"prod-loc-358f76d1-output_1793191780350_T1"},"storage":{"id":5709,"name":"prod-loc-358f76d1-A--loc_1793191777476_T1"},"input":[{"resource":{"active":null,"assetCategory":null,"category":null,"id":6359,"imagePath":null,"name":"prod-loc-358f76d1-input1_1793191779570_T1","notes":null,"properties":null,"resourceFaitaAlias":null,"unit":{"id":1,"name":"штуки","shortName":"шт","active":null},"updatedAt":null},"amount":10.00000,"totalAmount":10.00000},{"resource":{"active":null,"assetCategory":null,"category":null,"id":6360,"imagePath":null,"name":"prod-loc-358f76d1-input2_1793191779985_T1","notes":null,"properties":null,"resourceFaitaAlias":null,"unit":{"id":1,"name":"штуки","shortName":"шт","active":null},"updatedAt":null},"amount":5.00000,"totalAmount":5.00000}],"date":"2026-10-28","batchNumber":"prod-loc-358f76d1-batch-0","time":null,"shift":null,"notes":null}

@@ -1,0 +1,306 @@
+{
+  "baseUrl": "http://localhost:18100",
+  "featureId": "REQ-OPER-HIST-TABS",
+  "featureDbId": 178,
+  "documentationMatchesRepository": true,
+  "cases": [
+    {
+      "id": 2095,
+      "testId": "TC-HIST-TABS-UI-019",
+      "title": "SUBTREE на P охоплює A/B без C",
+      "description": "OperationHistoryTabsAccessUiTest#subtreeGrantsIncludeChildrenButExcludeForeignLocation; suite=operation-history-tabs; docs/REQ-OPER-HIST-TABS.md.\nАвтотест: `OperationHistoryTabsAccessUiTest#subtreeGrantsIncludeChildrenButExcludeForeignLocation`\n\n1. Видати SUBTREE-гранти історії та обладнання на P; перевірити effective permissions на A/B та їх відсутність на C.\n2. Відкрити P, вибрати A та «Всі локації»; перевірити правильні позитивні A/B і негативну C в обох табах.\n3. Перевірити API історії P з A/B та відмову/фільтрацію прямих запитів C.\n\nОчікування: успадковане піддерево доступне повністю; C не розкривається через UI або API.",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "UI",
+      "preconditions": "ERP dev; Chrome; реальні сесії й Access API, без mocks. ADMIN створює лише власні дані; тести 009–020 використовують ізольовані actors або керівника A+B згідно кроків. JDBC/SSH не потрібні.",
+      "testData": "Власна P з дочірніми A/B і стороння C з різними ресурсами по 3 та обладнанням. C — негативний контроль. Реальні LOCATION/SUBTREE/ALL grants, без зміни існуючих користувачів. Cleanup користувачів, грантів, отримань, складських рядків, ресурсів і локацій з readback.",
+      "expectedResult": "успадковане піддерево доступне повністю; C не розкривається через UI або API.",
+      "tags": "history,tabs,resources,equipment,automated,dev",
+      "author": "ai-mcp",
+      "jiraIssueKey": null,
+      "dependencies": null,
+      "automation": true,
+      "apiAutomationIds": [],
+      "uiAutomationIds": [
+        "TC-HIST-TABS-UI-019"
+      ],
+      "parameterized": false,
+      "executionStatus": "PASS",
+      "executionStatusSource": "AUTO",
+      "executionStatusAt": "2026-10-29T12:18:16",
+      "executionStatusComment": null,
+      "acceptanceCriterionId": 853,
+      "acId": "AC-09",
+      "featureDbId": 178,
+      "featureId": "REQ-OPER-HIST-TABS",
+      "featureTitle": "Історія операцій — таби «Ресурси», «Обладнання»",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Видати SUBTREE-гранти історії та обладнання на P; перевірити effective permissions на A/B та їх відсутність на C.",
+          "expectedText": "успадковане піддерево доступне повністю; C не розкривається через UI або API."
+        },
+        {
+          "stepOrder": 2,
+          "actionText": "Відкрити P, вибрати A та «Всі локації»; перевірити правильні позитивні A/B і негативну C в обох табах.",
+          "expectedText": "успадковане піддерево доступне повністю; C не розкривається через UI або API."
+        },
+        {
+          "stepOrder": 3,
+          "actionText": "Перевірити API історії P з A/B та відмову/фільтрацію прямих запитів C.",
+          "expectedText": "успадковане піддерево доступне повністю; C не розкривається через UI або API."
+        }
+      ],
+      "createdAt": "2026-10-27T10:43:51.264108",
+      "updatedAt": "2026-10-29T10:22:00.847966"
+    },
+    {
+      "id": 2096,
+      "testId": "TC-HIST-TABS-UI-020",
+      "title": "LOCATION на P не розкриває дочірні A/B",
+      "description": "OperationHistoryTabsAccessUiTest#parentLocationGrantDoesNotLeakUngrantedChildren; suite=operation-history-resource-export; docs/REQ-OPER-HIST-TABS.md.\nАвтотест: `OperationHistoryTabsAccessUiTest#parentLocationGrantDoesNotLeakUngrantedChildren`\n\n1. ADMIN створює окремі динамічні P/A/B та сторонню C; на A/B/C — різні ресурси по 3 з коментарями; P порожня. ADMIN GET P підтверджує лише A/B: 2 операції, 6 одиниць. Позитивні дані існують; C відсутня в історії P.\n2. Створити користувача без ролей; надати рівно location.read, inventory.history.read, relocation.read, resource.read, equipment.read зі scope LOCATION лише P. Перечитати grants і effective permissions P/A/B/C. Лише 5 прямих LOCATION P; P=true, A/B/C=false, жодних ADMIN/SUBTREE/ALL.\n3. Відкрити P → Історія операцій → Ресурси за період отримань. Зберегти query, JSON, таблицю, картку «Отримано» та screenshot. Окремо GET storageIds=P. Запит містить лише P, статус 200; operationHistoryList і totalAddedResources порожні; у таблиці й картці немає дочірніх назв, кількостей чи коментарів.\n4. Під тим самим користувачем GET storageIds=A, B і P,A; перевірити історію обладнання P. Три ресурсні запити дають 403; обладнання P порожнє.\n5. ADMIN додає власне отримання P=7; повторити GET P і reload ресурсного табу. Рівно один рядок P і totalAddedResources=7; у таблиці та картці тільки P, без A/B/C, їхніх кількостей і коментарів.\n6. Cleanup лише власних користувачів, грантів, отримань, ресурсів та локацій; повторно прочитати стан. Користувачі disabled, grants порожні; ресурси й локації inactive; власні незалежні отримання видалені.\n\nОчікування: LOCATION P не розкриває операції та підсумки дітей: порожня P → 200 і порожня історія/картка; P=7 → лише власна операція та 7 одиниць. Прямі A/B та P+A → 403.\n\nІсторичний дефект: 27.10.2026 dev порушував ізоляцію ресурсів; ретест 29.10.2026 підтвердив PASS описаного сценарію. Тест активний і перевіряє погоджену ізоляцію; повторний витік повинен давати FAIL.",
+      "priority": "CRITICAL",
+      "severity": "CRITICAL",
+      "status": "ACTIVE",
+      "testType": "UI",
+      "preconditions": "ERP dev; Chrome; реальні API та UI, без mocks. Окремий користувач без ролей має рівно п’ять LOCATION-грантів лише на P.",
+      "testData": "Окремі динамічні P/A/B/C, незалежні від інших методів. A/B/C: різні ресурси по 3. P спочатку порожня, потім власне отримання 7. Cleanup з GET readback.",
+      "expectedResult": "LOCATION P не розкриває операції та підсумки дітей: порожня P → 200 і порожня історія/картка; P=7 → лише власна операція та 7 одиниць. Прямі A/B та P+A → 403.",
+      "tags": "history,tabs,resources,equipment,automated,dev,rbac,regression,location",
+      "author": "ai-mcp",
+      "jiraIssueKey": null,
+      "dependencies": null,
+      "automation": true,
+      "apiAutomationIds": [],
+      "uiAutomationIds": [
+        "TC-HIST-TABS-UI-020"
+      ],
+      "parameterized": false,
+      "executionStatus": "PASS",
+      "executionStatusSource": "AUTO",
+      "executionStatusAt": "2026-10-29T12:18:45",
+      "executionStatusComment": null,
+      "acceptanceCriterionId": 853,
+      "acId": "AC-09",
+      "featureDbId": 178,
+      "featureId": "REQ-OPER-HIST-TABS",
+      "featureTitle": "Історія операцій — таби «Ресурси», «Обладнання»",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "ADMIN створює окремі динамічні P/A/B та сторонню C; на A/B/C — різні ресурси по 3 з коментарями; P порожня. ADMIN GET P підтверджує лише A/B: 2 операції, 6 одиниць. Позитивні дані існують; C відсутня в історії P.",
+          "expectedText": "LOCATION P не розкриває операції та підсумки дітей: порожня P → 200 і порожня історія/картка; P=7 → лише власна операція та 7 одиниць. Прямі A/B та P+A → 403."
+        },
+        {
+          "stepOrder": 2,
+          "actionText": "Створити користувача без ролей; надати рівно location.read, inventory.history.read, relocation.read, resource.read, equipment.read зі scope LOCATION лише P. Перечитати grants і effective permissions P/A/B/C. Лише 5 прямих LOCATION P; P=true, A/B/C=false, жодних ADMIN/SUBTREE/ALL.",
+          "expectedText": "LOCATION P не розкриває операції та підсумки дітей: порожня P → 200 і порожня історія/картка; P=7 → лише власна операція та 7 одиниць. Прямі A/B та P+A → 403."
+        },
+        {
+          "stepOrder": 3,
+          "actionText": "Відкрити P → Історія операцій → Ресурси за період отримань. Зберегти query, JSON, таблицю, картку «Отримано» та screenshot. Окремо GET storageIds=P. Запит містить лише P, статус 200; operationHistoryList і totalAddedResources порожні; у таблиці й картці немає дочірніх назв, кількостей чи коментарів.",
+          "expectedText": "LOCATION P не розкриває операції та підсумки дітей: порожня P → 200 і порожня історія/картка; P=7 → лише власна операція та 7 одиниць. Прямі A/B та P+A → 403."
+        },
+        {
+          "stepOrder": 4,
+          "actionText": "Під тим самим користувачем GET storageIds=A, B і P,A; перевірити історію обладнання P. Три ресурсні запити дають 403; обладнання P порожнє.",
+          "expectedText": "LOCATION P не розкриває операції та підсумки дітей: порожня P → 200 і порожня історія/картка; P=7 → лише власна операція та 7 одиниць. Прямі A/B та P+A → 403."
+        },
+        {
+          "stepOrder": 5,
+          "actionText": "ADMIN додає власне отримання P=7; повторити GET P і reload ресурсного табу. Рівно один рядок P і totalAddedResources=7; у таблиці та картці тільки P, без A/B/C, їхніх кількостей і коментарів.",
+          "expectedText": "LOCATION P не розкриває операції та підсумки дітей: порожня P → 200 і порожня історія/картка; P=7 → лише власна операція та 7 одиниць. Прямі A/B та P+A → 403."
+        },
+        {
+          "stepOrder": 6,
+          "actionText": "Cleanup лише власних користувачів, грантів, отримань, ресурсів та локацій; повторно прочитати стан. Користувачі disabled, grants порожні; ресурси й локації inactive; власні незалежні отримання видалені.",
+          "expectedText": "LOCATION P не розкриває операції та підсумки дітей: порожня P → 200 і порожня історія/картка; P=7 → лише власна операція та 7 одиниць. Прямі A/B та P+A → 403."
+        }
+      ],
+      "createdAt": "2026-10-27T10:43:57.590928",
+      "updatedAt": "2026-10-29T10:22:01.003909"
+    },
+    {
+      "id": 2097,
+      "testId": "TC-HIST-TABS-UI-021",
+      "title": "Ізоляція дочірніх локацій у Excel-експорті",
+      "description": "OperationHistoryTabsAccessUiTest#parentLocationExcelExportDoesNotLeakUngrantedChildren; suite=operation-history-export; docs/REQ-OPER-HIST-TABS.md.\nАвтотест: `OperationHistoryTabsAccessUiTest#parentLocationExcelExportDoesNotLeakUngrantedChildren`\n\n1. На власній P створити контрольне отримання ресурсу 7 одиниць, на A/B/C — різні отримання по 3. Створити неадміністративного користувача з LOCATION-правами ресурсної історії лише на P, підтвердити відсутність прав A/B/C.\n2. Перевірити 403 експорту прямої A та змішаного P+A. Через API експортувати storage=P, start=today, end=tomorrow; зберегти та розібрати XLSX.\n3. Під тим самим користувачем натиснути «Експорт в Excel» на ресурсному табі P. Перевірити storage/start/end фактичного запиту, успішний Download і вміст завантаженого XLSX.\n4. В обох файлах перевірити власний рядок P=7, відсутність дочірніх A/B та сторонньої C в усіх листах, прихованих рядках і XML-частинах архіву XLSX.\n5. Змінити гранти цього ізольованого користувача на SUBTREE P, підтвердити права A/B без C та експортувати явно задані A+B. Перевірити обидва дочірні рядки по 3 одиниці, відсутність P/C.\n\nОчікування: файл LOCATION містить рівно дозволений рядок P=7 без A/B/C; прямі заборонені параметри дають 403; позитивний контроль SUBTREE містить лише явно запитані A/B. Діти не розкриваються через UI або API Excel-експорту.",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "UI",
+      "preconditions": "ERP dev; Chrome; реальні API, UI Download та XLSX без mocks. Ізольований користувач LOCATION P, потім SUBTREE P; isAdmin=false, effective permissions перевірено. JDBC/SSH не потрібні.",
+      "testData": "Власна P із дозволеним ресурсом 7 одиниць, дочірні A/B і стороння C із різними ресурсами по 3. Два LOCATION XLSX (API/UI) та SUBTREE API XLSX для A+B. Cleanup користувача, грантів, отримань, ресурсів і 4 локацій з readback.",
+      "expectedResult": "файл LOCATION містить рівно дозволений рядок P=7 без A/B/C; прямі заборонені параметри дають 403; позитивний контроль SUBTREE містить лише явно запитані A/B. Діти не розкриваються через UI або API Excel-експорту.",
+      "tags": "history,tabs,resources,equipment,automated,dev",
+      "author": "ai-mcp",
+      "jiraIssueKey": null,
+      "dependencies": null,
+      "automation": true,
+      "apiAutomationIds": [],
+      "uiAutomationIds": [
+        "TC-HIST-TABS-UI-021"
+      ],
+      "parameterized": false,
+      "executionStatus": "PASS",
+      "executionStatusSource": "AUTO",
+      "executionStatusAt": "2026-10-29T12:19:31",
+      "executionStatusComment": null,
+      "acceptanceCriterionId": 854,
+      "acId": "AC-10",
+      "featureDbId": 178,
+      "featureId": "REQ-OPER-HIST-TABS",
+      "featureTitle": "Історія операцій — таби «Ресурси», «Обладнання»",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "На власній P створити контрольне отримання ресурсу 7 одиниць, на A/B/C — різні отримання по 3. Створити неадміністративного користувача з LOCATION-правами ресурсної історії лише на P, підтвердити відсутність прав A/B/C.",
+          "expectedText": "файл LOCATION містить рівно дозволений рядок P=7 без A/B/C; прямі заборонені параметри дають 403; позитивний контроль SUBTREE містить лише явно запитані A/B. Діти не розкриваються через UI або API Excel-експорту."
+        },
+        {
+          "stepOrder": 2,
+          "actionText": "Перевірити 403 експорту прямої A та змішаного P+A. Через API експортувати storage=P, start=today, end=tomorrow; зберегти та розібрати XLSX.",
+          "expectedText": "файл LOCATION містить рівно дозволений рядок P=7 без A/B/C; прямі заборонені параметри дають 403; позитивний контроль SUBTREE містить лише явно запитані A/B. Діти не розкриваються через UI або API Excel-експорту."
+        },
+        {
+          "stepOrder": 3,
+          "actionText": "Під тим самим користувачем натиснути «Експорт в Excel» на ресурсному табі P. Перевірити storage/start/end фактичного запиту, успішний Download і вміст завантаженого XLSX.",
+          "expectedText": "файл LOCATION містить рівно дозволений рядок P=7 без A/B/C; прямі заборонені параметри дають 403; позитивний контроль SUBTREE містить лише явно запитані A/B. Діти не розкриваються через UI або API Excel-експорту."
+        },
+        {
+          "stepOrder": 4,
+          "actionText": "В обох файлах перевірити власний рядок P=7, відсутність дочірніх A/B та сторонньої C в усіх листах, прихованих рядках і XML-частинах архіву XLSX.",
+          "expectedText": "файл LOCATION містить рівно дозволений рядок P=7 без A/B/C; прямі заборонені параметри дають 403; позитивний контроль SUBTREE містить лише явно запитані A/B. Діти не розкриваються через UI або API Excel-експорту."
+        },
+        {
+          "stepOrder": 5,
+          "actionText": "Змінити гранти цього ізольованого користувача на SUBTREE P, підтвердити права A/B без C та експортувати явно задані A+B. Перевірити обидва дочірні рядки по 3 одиниці, відсутність P/C.",
+          "expectedText": "файл LOCATION містить рівно дозволений рядок P=7 без A/B/C; прямі заборонені параметри дають 403; позитивний контроль SUBTREE містить лише явно запитані A/B. Діти не розкриваються через UI або API Excel-експорту."
+        }
+      ],
+      "createdAt": "2026-10-27T11:08:51.665729",
+      "updatedAt": "2026-10-29T10:22:01.118188"
+    },
+    {
+      "id": 2103,
+      "testId": "TC-HIST-TABS-UI-022",
+      "title": "SUBTREE-експорт батька відповідає історії всіх нащадків",
+      "description": "OperationHistoryTabsAccessUiTest#parentSubtreeExcelExportMatchesHistoryIncludingDescendants; suite=operation-history-export; docs/REQ-OPER-HIST-TABS.md.\nАвтотест: `OperationHistoryTabsAccessUiTest#parentSubtreeExcelExportMatchesHistoryIncludingDescendants`\n\n1. Підготувати P із власним отриманням 7, дітей A/B з отриманнями по 3, онука D під A з отриманням 11 і сторонню C. Створити неадміністративного користувача з SUBTREE-правами на P; підтвердити права P/A/B/D та відсутність прав C.\n2. Відкрити ресурсну історію P за поточний період, перевірити один storageIds=P у запиті. Звірити JSON і видимі рядки: рівно чотири операції P/A/B/D, сума 24, правильні локації, види, кількості та коментарі, без C.\n3. Як позитивний контроль експортувати явно перелічені P+A+B+D і перевірити той самий snapshot чотирьох операцій.\n4. Через API експортувати лише storage=P; через справжню кнопку UI завантажити Excel P. Перевірити, що UI також надсилає лише P та ті самі start/end.\n5. Порівняти обидва XLSX зі snapshot таблиці: повний набір чотирьох операцій, без пропусків, дублів і сторонньої C. Зберегти файли й розібрані рядки навіть при FAIL.\n\nОчікування: при виборі батька обидва Excel-файли містять P=7, A=3, B=3 і D=11 та відповідають JSON/таблиці. Користувачеві не потрібно перелічувати дочірні ID, щоб отримати повну дозволену історію.\n\nВідомий дефект dev: обидва файли з одним storage=P містять лише P=7; 3 дозволені операції на 17 одиниць відсутні. Тест активний і має лишатися FAIL до виправлення продукту.\nРесурсний набір: operation-history-resource-export (019/021/022). Перевірити кожне із чотирьох effective permissions на P/A/B/D та відсутність на C. Спільний Allure JSON порівняння збережено перед assert.",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "UI",
+      "preconditions": "ERP dev; Chrome; реальні JSON API, видима таблиця й Excel Download без mocks. Ізольований користувач SUBTREE P без ADMIN, effective permissions P/A/B/D=true, C=false.",
+      "testData": "Власні P=7, діти A/B=3+3, онук D під A=11, стороння C=3. SUBTREE P. Три XLSX: явно перелічені P+A+B+D (контроль), storage=P через API, storage=P через UI. Cleanup 5 локацій, ресурсів, отримань, користувачів і грантів із readback.",
+      "expectedResult": "при виборі батька обидва Excel-файли містять P=7, A=3, B=3 і D=11 та відповідають JSON/таблиці. Користувачеві не потрібно перелічувати дочірні ID, щоб отримати повну дозволену історію.",
+      "tags": "history,tabs,resources,equipment,automated,dev",
+      "author": "ai-mcp",
+      "jiraIssueKey": null,
+      "dependencies": null,
+      "automation": true,
+      "apiAutomationIds": [],
+      "uiAutomationIds": [
+        "TC-HIST-TABS-UI-022"
+      ],
+      "parameterized": false,
+      "executionStatus": "PASS",
+      "executionStatusSource": "AUTO",
+      "executionStatusAt": "2026-10-29T12:19:56",
+      "executionStatusComment": null,
+      "acceptanceCriterionId": 856,
+      "acId": "AC-11",
+      "featureDbId": 178,
+      "featureId": "REQ-OPER-HIST-TABS",
+      "featureTitle": "Історія операцій — таби «Ресурси», «Обладнання»",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Підготувати P із власним отриманням 7, дітей A/B з отриманнями по 3, онука D під A з отриманням 11 і сторонню C. Створити неадміністративного користувача з SUBTREE-правами на P; підтвердити права P/A/B/D та відсутність прав C.",
+          "expectedText": "при виборі батька обидва Excel-файли містять P=7, A=3, B=3 і D=11 та відповідають JSON/таблиці. Користувачеві не потрібно перелічувати дочірні ID, щоб отримати повну дозволену історію."
+        },
+        {
+          "stepOrder": 2,
+          "actionText": "Відкрити ресурсну історію P за поточний період, перевірити один storageIds=P у запиті. Звірити JSON і видимі рядки: рівно чотири операції P/A/B/D, сума 24, правильні локації, види, кількості та коментарі, без C.",
+          "expectedText": "при виборі батька обидва Excel-файли містять P=7, A=3, B=3 і D=11 та відповідають JSON/таблиці. Користувачеві не потрібно перелічувати дочірні ID, щоб отримати повну дозволену історію."
+        },
+        {
+          "stepOrder": 3,
+          "actionText": "Як позитивний контроль експортувати явно перелічені P+A+B+D і перевірити той самий snapshot чотирьох операцій.",
+          "expectedText": "при виборі батька обидва Excel-файли містять P=7, A=3, B=3 і D=11 та відповідають JSON/таблиці. Користувачеві не потрібно перелічувати дочірні ID, щоб отримати повну дозволену історію."
+        },
+        {
+          "stepOrder": 4,
+          "actionText": "Через API експортувати лише storage=P; через справжню кнопку UI завантажити Excel P. Перевірити, що UI також надсилає лише P та ті самі start/end.",
+          "expectedText": "при виборі батька обидва Excel-файли містять P=7, A=3, B=3 і D=11 та відповідають JSON/таблиці. Користувачеві не потрібно перелічувати дочірні ID, щоб отримати повну дозволену історію."
+        },
+        {
+          "stepOrder": 5,
+          "actionText": "Порівняти обидва XLSX зі snapshot таблиці: повний набір чотирьох операцій, без пропусків, дублів і сторонньої C. Зберегти файли й розібрані рядки навіть при FAIL.",
+          "expectedText": "при виборі батька обидва Excel-файли містять P=7, A=3, B=3 і D=11 та відповідають JSON/таблиці. Користувачеві не потрібно перелічувати дочірні ID, щоб отримати повну дозволену історію."
+        }
+      ],
+      "createdAt": "2026-10-27T11:25:16.410882",
+      "updatedAt": "2026-10-29T10:22:01.267095"
+    }
+  ],
+  "run": {
+    "id": 361,
+    "name": "AUTO LOCATION P resource history isolation and adjacent regression — dev",
+    "status": "COMPLETED",
+    "environment": "dev",
+    "version": null,
+    "assignee": "autotest",
+    "testPlanId": 53,
+    "testPlanName": "AUTO TP REQ-OPER-HIST-TABS",
+    "startedAt": "2026-10-29T10:22:00.687923",
+    "completedAt": "2026-10-29T10:22:01.259624",
+    "createdAt": "2026-10-29T10:22:00.688131",
+    "items": [
+      {
+        "id": 21871,
+        "testId": "TC-HIST-TABS-UI-019",
+        "title": "SUBTREE на P охоплює A/B без C",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-HIST-TABS-UI-019",
+        "executedAt": "2026-10-29T12:18:16"
+      },
+      {
+        "id": 21872,
+        "testId": "TC-HIST-TABS-UI-020",
+        "title": "LOCATION на P не розкриває дочірні A/B",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-HIST-TABS-UI-020",
+        "executedAt": "2026-10-29T12:18:45"
+      },
+      {
+        "id": 21873,
+        "testId": "TC-HIST-TABS-UI-021",
+        "title": "Ізоляція дочірніх локацій у Excel-експорті",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-HIST-TABS-UI-021",
+        "executedAt": "2026-10-29T12:19:31"
+      },
+      {
+        "id": 21874,
+        "testId": "TC-HIST-TABS-UI-022",
+        "title": "SUBTREE-експорт батька відповідає історії всіх нащадків",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-HIST-TABS-UI-022",
+        "executedAt": "2026-10-29T12:19:56"
+      }
+    ]
+  }
+}

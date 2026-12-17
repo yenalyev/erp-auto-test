@@ -1,0 +1,176 @@
+[
+  {
+    "baseUrl": "http://localhost:18100",
+    "verification": {
+      "featureId": "REQ-EDIT_REL-011"
+    },
+    "featureDbId": 136,
+    "import": {
+      "runId": 249,
+      "matched": 9,
+      "created": 9,
+      "updated": 0,
+      "skippedManual": 0,
+      "skippedOutOfScope": 0,
+      "unmatched": [],
+      "outOfScope": []
+    },
+    "run": {
+      "id": 249,
+      "name": "AUTO Рефакторинг експорту — dev — 27.10.2026",
+      "status": "COMPLETED",
+      "environment": "dev",
+      "version": null,
+      "assignee": "autotest",
+      "testPlanId": 64,
+      "testPlanName": "AUTO TP REQ-EDIT_REL-011",
+      "startedAt": "2026-10-27T12:08:39.800192",
+      "completedAt": "2026-10-27T12:08:40.127573",
+      "createdAt": "2026-10-27T12:08:39.800349",
+      "items": [
+        {
+          "id": 21227,
+          "testId": "TC-REL-XLS-001",
+          "title": "Умовні колонки журналу",
+          "status": "FAIL",
+          "actualResult": "\r\nExpecting actual:\r\n  [\"ID\",\r\n    \"Надіслано\",\r\n    \"Отримано\",\r\n    \"Відправник\",\r\n    \"Група відправника\",\r\n    \"Отримувач\",\r\n    \"Група отримувача\",\r\n    \"Тип отримувача\",\r\n    \"Категорія\",\r\n    \"Назва\",\r\n    \"Кількість\",\r\n    \"Одиниця виміру\",\r\n    \"Партія\",\r\n    \"Тех карта\",\r\n    \"Накладна\",\r\n    \"Статус\",\r\n    \"Примітки\",\r\n    \"Постачальник\"]\r\nto contain exactly (and in same order):\r\n  [\"ID\",\r\n    \"Надіслано\",\r\n    \"Отримано\",\r\n    \"Відправник\",\r\n    \"Група відправника\",\r\n    \"Отримувач\",\r\n    \"Група отримувача\",\r\n    \"Тип отримувача\",\r\n    \"Назва\",\r\n    \"Кількість\",\r\n    \"Категорія\",\r\n    \"Од. виміру\",\r\n    \"Партія\",\r\n    \"Тех карта\",\r\n    \"Накладна\",\r\n    \"Статус\",\r\n    \"Примітки\",\r\n    \"Постачальник\"]\r\nbut some elements were not found:\r\n  [\"Од. виміру\"]\r\nand others were not expected:\r\n  [\"Одиниця виміру\"]\r\n",
+          "comment": null,
+          "defectId": null,
+          "automationTestId": "TC-REL-XLS-001",
+          "executedAt": "2026-10-27T14:03:21"
+        },
+        {
+          "id": 21228,
+          "testId": "TC-REL-XLS-002",
+          "title": "Кількість і техкарта вироблених партій",
+          "status": "PASS",
+          "actualResult": null,
+          "comment": null,
+          "defectId": null,
+          "automationTestId": "TC-REL-XLS-002",
+          "executedAt": "2026-10-27T14:03:22"
+        },
+        {
+          "id": 21229,
+          "testId": "TC-REL-XLS-003",
+          "title": "Ізоляція партій різних ресурсів",
+          "status": "PASS",
+          "actualResult": null,
+          "comment": null,
+          "defectId": null,
+          "automationTestId": "TC-REL-XLS-003",
+          "executedAt": "2026-10-27T14:03:26"
+        },
+        {
+          "id": 21230,
+          "testId": "TC-REL-XLS-004",
+          "title": "Зовнішня партія без техкарти",
+          "status": "PASS",
+          "actualResult": null,
+          "comment": null,
+          "defectId": null,
+          "automationTestId": "TC-REL-XLS-004",
+          "executedAt": "2026-10-27T14:03:26"
+        },
+        {
+          "id": 21231,
+          "testId": "TC-REL-XLS-005",
+          "title": "Модальне вікно та експорт Отримано",
+          "status": "FAIL",
+          "actualResult": "Locator expected to be visible\nCall log:\n  - Locator.expect with timeout 5000ms\n  - waiting for getByRole(AriaRole.DIALOG)",
+          "comment": null,
+          "defectId": null,
+          "automationTestId": "TC-REL-XLS-005",
+          "executedAt": "2026-10-27T14:04:09"
+        },
+        {
+          "id": 21232,
+          "testId": "TC-REL-XLS-006",
+          "title": "Модальне вікно та експорт Видано",
+          "status": "FAIL",
+          "actualResult": "Locator expected to be visible\nCall log:\n  - Locator.expect with timeout 5000ms\n  - waiting for getByRole(AriaRole.DIALOG)",
+          "comment": null,
+          "defectId": null,
+          "automationTestId": "TC-REL-XLS-006",
+          "executedAt": "2026-10-27T14:04:19"
+        },
+        {
+          "id": 21233,
+          "testId": "TC-REL-XLS-007",
+          "title": "Агрегація за замовчуванням і після деталізації",
+          "status": "FAIL",
+          "actualResult": "\r\nMultiple Failures (4 failures)\r\n-- failure 1 --\r\n[Headers for mode omitted] \r\nExpecting actual:\r\n  [\"ID\",\r\n    \"Надіслано\",\r\n    \"Отримано\",\r\n    \"Відправник\",\r\n    \"Група відправника\",\r\n    \"Отримувач\",\r\n    \"Група отримувача\",\r\n    \"Тип отримувача\",\r\n    \"Категорія\",\r\n    \"Назва\",\r\n    \"Кількість\",\r\n    \"Одиниця виміру\",\r\n    \"Накладна\",\r\n    \"Статус\",\r\n    \"Примітки\",\r\n    \"Постачальник\"]\r\nto contain exactly (and in same order):\r\n  [\"ID\",\r\n    \"Надіслано\",\r\n    \"Отримано\",\r\n    \"Відправник\",\r\n    \"Група відправника\",\r\n    \"Отримувач\",\r\n    \"Група отримувача\",\r\n    \"Тип отримувача\",\r\n    \"Назва\",\r\n    \"Кількість\",\r\n    \"Категорія\",\r\n    \"Од. виміру\",\r\n    \"Накладна\",\r\n    \"Статус\",\r\n    \"Примітки\",\r\n    \"Постачальник\"]\r\nbut some elements were not found:\r\n  [\"Од. виміру\"]\r\nand others were not expected:\r\n  [\"Одиниця виміру\"]\r\nat RelocationBatchTechMapExportTest.lambda$defaultAndFalseAggregateBatchesWithoutChangingRelocation$11(RelocationBatchTechMapExportTest.java:260)\r\n-- failure 2 --\r\n[Headers for mode false] \r\nExpecting actual:\r\n  [\"ID\",\r\n    \"Надіслано\",\r\n    \"Отримано\",\r\n    \"Відправник\",\r\n    \"Група відправника\",\r\n    \"Отримувач\",\r\n    \"Група отримувача\",\r\n    \"Тип отримувача\",\r\n    \"Категорія\",\r\n    \"Назва\",\r\n    \"Кількість\",\r\n    \"Одиниця виміру\",\r\n    \"Накладна\",\r\n    \"Статус\",\r\n    \"Примітки\",\r\n    \"Постачальник\"]\r\nto contain exactly (and in same order):\r\n  [\"ID\",\r\n    \"Надіслано\",\r\n    \"Отримано\",\r\n    \"Відправник\",\r\n    \"Група відправника\",\r\n    \"Отримувач\",\r\n    \"Група отримувача\",\r\n    \"Тип отримувача\",\r\n    \"Назва\",\r\n    \"Кількість\",\r\n    \"Категорія\",\r\n    \"Од. виміру\",\r\n    \"Накладна\",\r\n    \"Статус\",\r\n    \"Примітки\",\r\n    \"Постачальник\"]\r\nbut some elements were not found:\r\n  [\"Од. виміру\"]\r\nand others were not expected:\r\n  [\"Одиниця виміру\"]\r\nat RelocationBatchTechMapExportTest.lambda$defaultAndFalseAggregateBatchesWithoutChangingRelocation$11(RelocationBatchTechMapExportTest.java:260)\r\n-- failure 3 --\r\n[Headers for mode true] \r\nExpecting actual:\r\n  [\"ID\",\r\n    \"Надіслано\",\r\n    \"Отримано\",\r\n    \"Відправник\",\r\n    \"Група відправника\",\r\n    \"Отримувач\",\r\n    \"Група отримувача\",\r\n    \"Тип отримувача\",\r\n    \"Категорія\",\r\n    \"Назва\",\r\n    \"Кількість\",\r\n    \"Одиниця виміру\",\r\n    \"Партія\",\r\n    \"Тех карта\",\r\n    \"Накладна\",\r\n    \"Статус\",\r\n    \"Примітки\",\r\n    \"Постачальник\"]\r\nto contain exactly (and in same order):\r\n  [\"ID\",\r\n    \"Надіслано\",\r\n    \"Отримано\",\r\n    \"Відправник\",\r\n    \"Група відправника\",\r\n    \"Отримувач\",\r\n    \"Група отримувача\",\r\n    \"Тип отримувача\",\r\n    \"Назва\",\r\n    \"Кількість\",\r\n    \"Категорія\",\r\n    \"Од. виміру\",\r\n    \"Партія\",\r\n    \"Тех карта\",\r\n    \"Накладна\",\r\n    \"Статус\",\r\n    \"Примітки\",\r\n    \"Постачальник\"]\r\nbut some elements were not found:\r\n  [\"Од. виміру\"]\r\nand others were not expected:\r\n  [\"Одиниця виміру\"]\r\nat RelocationBatchTechMapExportTest.lambda$defaultAndFalseAggregateBatchesWithoutChangingRelocation$11(RelocationBatchTechMapExportTest.java:260)\r\n-- failure 4 --\r\n[Headers for mode false] \r\nExpecting actual:\r\n  [\"ID\",\r\n    \"Надіслано\",\r\n    \"Отримано\",\r\n    \"Відправник\",\r\n    \"Група відправника\",\r\n    \"Отримувач\",\r\n    \"Група отримувача\",\r\n    \"Тип отримувача\",\r\n    \"Категорія\",\r\n    \"Назва\",\r\n    \"Кількість\",\r\n    \"Одиниця виміру\",\r\n    \"Накладна\",\r\n    \"Статус\",\r\n    \"Примітки\",\r\n    \"Постачальник\"]\r\nto contain exactly (and in same order):\r\n  [\"ID\",\r\n    \"Надіслано\",\r\n    \"Отримано\",\r\n    \"Відправник\",\r\n    \"Група відправника\",\r\n    \"Отримувач\",\r\n    \"Група отримувача\",\r\n    \"Тип отримувача\",\r\n    \"Назва\",\r\n    \"Кількість\",\r\n    \"Категорія\",\r\n    \"Од. виміру\",\r\n    \"Накладна\",\r\n    \"Статус\",\r\n    \"Примітки\",\r\n    \"Постачальник\"]\r\nbut some elements were not found:\r\n  [\"Од. виміру\"]\r\nand others were not expected:\r\n  [\"Одиниця виміру\"]\r\nat RelocationBatchTechMapExportTest.lambda$defaultAndFalseAggregateBatchesWithoutChangingRelocation$11(RelocationBatchTechMapExportTest.java:260)",
+          "comment": null,
+          "defectId": null,
+          "automationTestId": "TC-REL-XLS-007",
+          "executedAt": "2026-10-27T14:03:27"
+        },
+        {
+          "id": 21234,
+          "testId": "TC-REL-XLS-008",
+          "title": "Паритет API та анонімний доступ",
+          "status": "FAIL",
+          "actualResult": "\r\nMultiple Failures (4 failures)\r\n-- failure 1 --\r\nExpecting actual:\r\n  [\"ID\",\r\n    \"Надіслано\",\r\n    \"Отримано\",\r\n    \"Відправник\",\r\n    \"Група відправника\",\r\n    \"Отримувач\",\r\n    \"Група отримувача\",\r\n    \"Тип отримувача\",\r\n    \"Категорія\",\r\n    \"Назва\",\r\n    \"Кількість\",\r\n    \"Одиниця виміру\",\r\n    \"Накладна\",\r\n    \"Статус\",\r\n    \"Примітки\",\r\n    \"Постачальник\"]\r\nto contain exactly (and in same order):\r\n  [\"ID\",\r\n    \"Надіслано\",\r\n    \"Отримано\",\r\n    \"Відправник\",\r\n    \"Група відправника\",\r\n    \"Отримувач\",\r\n    \"Група отримувача\",\r\n    \"Тип отримувача\",\r\n    \"Назва\",\r\n    \"Кількість\",\r\n    \"Категорія\",\r\n    \"Од. виміру\",\r\n    \"Накладна\",\r\n    \"Статус\",\r\n    \"Примітки\",\r\n    \"Постачальник\"]\r\nbut some elements were not found:\r\n  [\"Од. виміру\"]\r\nand others were not expected:\r\n  [\"Одиниця виміру\"]\r\nat RelocationBatchTechMapExportTest.globalAndJournalExportsHaveIdenticalBaseRowsAndDenyAnonymous(RelocationBatchTechMapExportTest.java:289)\r\n-- failure 2 --\r\nExpecting actual:\r\n  [\"ID\",\r\n    \"Надіслано\",\r\n    \"Отримано\",\r\n    \"Відправник\",\r\n    \"Група відправника\",\r\n    \"Отримувач\",\r\n    \"Група отримувача\",\r\n    \"Тип отримувача\",\r\n    \"Категорія\",\r\n    \"Назва\",\r\n    \"Кількість\",\r\n    \"Одиниця виміру\",\r\n    \"Накладна\",\r\n    \"Статус\",\r\n    \"Примітки\",\r\n    \"Постачальник\",\r\n    \"Тип БЧ\",\r\n    \"Тип Носія\",\r\n    \"Завод\",\r\n    \"Вага\"]\r\nto contain exactly (and in same order):\r\n  [\"ID\",\r\n    \"Надіслано\",\r\n    \"Отримано\",\r\n    \"Відправник\",\r\n    \"Група відправника\",\r\n    \"Отримувач\",\r\n    \"Група отримувача\",\r\n    \"Тип отримувача\",\r\n    \"Назва\",\r\n    \"Кількість\",\r\n    \"Категорія\",\r\n    \"Од. виміру\",\r\n    \"Накладна\",\r\n    \"Статус\",\r\n    \"Примітки\",\r\n    \"Постачальник\",\r\n    \"Тип БЧ\",\r\n    \"Тип Носія\",\r\n    \"Завод\",\r\n    \"Вага\"]\r\nbut some elements were not found:\r\n  [\"Од. виміру\"]\r\nand others were not expected:\r\n  [\"Одиниця виміру\"]\r\nat RelocationBatchTechMapExportTest.globalAndJournalExportsHaveIdenticalBaseRowsAndDenyAnonymous(RelocationBatchTechMapExportTest.java:290)\r\n-- failure 3 --\r\nExpecting actual:\r\n  [\"ID\",\r\n    \"Надіслано\",\r\n    \"Отримано\",\r\n    \"Відправник\",\r\n    \"Група відправника\",\r\n    \"Отримувач\",\r\n    \"Група отримувача\",\r\n    \"Тип отримувача\",\r\n    \"Категорія\",\r\n    \"Назва\",\r\n    \"Кількість\",\r\n    \"Одиниця виміру\",\r\n    \"Партія\",\r\n    \"Тех карта\",\r\n    \"Накладна\",\r\n    \"Статус\",\r\n    \"Примітки\",\r\n    \"Постачальник\"]\r\nto contain exactly (and in same order):\r\n  [\"ID\",\r\n    \"Надіслано\",\r\n    \"Отримано\",\r\n    \"Відправник\",\r\n    \"Група відправника\",\r\n    \"Отримувач\",\r\n    \"Група отримувача\",\r\n    \"Тип отримувача\",\r\n    \"Назва\",\r\n    \"Кількість\",\r\n    \"Категорія\",\r\n    \"Од. виміру\",\r\n    \"Партія\",\r\n    \"Тех карта\",\r\n    \"Накладна\",\r\n    \"Статус\",\r\n    \"Примітки\",\r\n    \"Постачальник\"]\r\nbut some elements were not found:\r\n  [\"Од. виміру\"]\r\nand others were not expected:\r\n  [\"Одиниця виміру\"]\r\nat RelocationBatchTechMapExportTest.globalAndJournalExportsHaveIdenticalBaseRowsAndDenyAnonymous(RelocationBatchTechMapExportTest.java:289)\r\n-- failure 4 --\r\nExpecting actual:\r\n  [\"ID\",\r\n    \"Надіслано\",\r\n    \"Отримано\",\r\n    \"Відправник\",\r\n    \"Група відправника\",\r\n    \"Отримувач\",\r\n    \"Група отримувача\",\r\n    \"Тип отримувача\",\r\n    \"Категорія\",\r\n    \"Назва\",\r\n    \"Кількість\",\r\n    \"Одиниця виміру\",\r\n    \"Партія\",\r\n    \"Тех карта\",\r\n    \"Накладна\",\r\n    \"Статус\",\r\n    \"Примітки\",\r\n    \"Постачальник\",\r\n    \"Тип БЧ\",\r\n    \"Тип Носія\",\r\n    \"Завод\",\r\n    \"Вага\"]\r\nto contain exactly (and in same order):\r\n  [\"ID\",\r\n    \"Надіслано\",\r\n    \"Отримано\",\r\n    \"Відправник\",\r\n    \"Група відправника\",\r\n    \"Отримувач\",\r\n    \"Група отримувача\",\r\n    \"Тип отримувача\",\r\n    \"Назва\",\r\n    \"Кількість\",\r\n    \"Категорія\",\r\n    \"Од. виміру\",\r\n    \"Партія\",\r\n    \"Тех карта\",\r\n    \"Накладна\",\r\n    \"Статус\",\r\n    \"Примітки\",\r\n    \"Постачальник\",\r\n    \"Тип БЧ\",\r\n    \"Тип Носія\",\r\n    \"Завод\",\r\n    \"Вага\"]\r\nbut some elements were not found:\r\n  [\"Од. виміру\"]\r\nand others were not expected:\r\n  [\"Одиниця виміру\"]\r\nat RelocationBatchTechMapExportTest.globalAndJournalExportsHaveIdenticalBaseRowsAndDenyAnonymous(RelocationBatchTechMapExportTest.java:290)",
+          "comment": null,
+          "defectId": null,
+          "automationTestId": "TC-REL-XLS-008",
+          "executedAt": "2026-10-27T14:03:30"
+        },
+        {
+          "id": 21235,
+          "testId": "TC-REL-XLS-009",
+          "title": "Реальний експорт Логістики",
+          "status": "FAIL",
+          "actualResult": "\r\nExpecting actual:\r\n  [\"ID\",\r\n    \"Надіслано\",\r\n    \"Отримано\",\r\n    \"Відправник\",\r\n    \"Група відправника\",\r\n    \"Отримувач\",\r\n    \"Група отримувача\",\r\n    \"Тип отримувача\",\r\n    \"Категорія\",\r\n    \"Назва\",\r\n    \"Кількість\",\r\n    \"Одиниця виміру\",\r\n    \"Накладна\",\r\n    \"Статус\",\r\n    \"Примітки\",\r\n    \"Постачальник\"]\r\nto contain exactly (and in same order):\r\n  [\"ID\",\r\n    \"Надіслано\",\r\n    \"Отримано\",\r\n    \"Відправник\",\r\n    \"Група відправника\",\r\n    \"Отримувач\",\r\n    \"Група отримувача\",\r\n    \"Тип отримувача\",\r\n    \"Назва\",\r\n    \"Кількість\",\r\n    \"Категорія\",\r\n    \"Од. виміру\",\r\n    \"Накладна\",\r\n    \"Статус\",\r\n    \"Примітки\",\r\n    \"Постачальник\"]\r\nbut some elements were not found:\r\n  [\"Од. виміру\"]\r\nand others were not expected:\r\n  [\"Одиниця виміру\"]\r\n",
+          "comment": null,
+          "defectId": null,
+          "automationTestId": "TC-REL-XLS-009",
+          "executedAt": "2026-10-27T14:04:30"
+        }
+      ]
+    }
+  },
+  {
+    "baseUrl": "http://localhost:18100",
+    "verification": {
+      "featureId": "REQ-REL-COL"
+    },
+    "featureDbId": 171,
+    "import": {
+      "runId": 250,
+      "matched": 1,
+      "created": 1,
+      "updated": 0,
+      "skippedManual": 0,
+      "skippedOutOfScope": 0,
+      "unmatched": [],
+      "outOfScope": []
+    },
+    "run": {
+      "id": 250,
+      "name": "AUTO Рефакторинг експорту — dev — 27.10.2026",
+      "status": "COMPLETED",
+      "environment": "dev",
+      "version": null,
+      "assignee": "autotest",
+      "testPlanId": 44,
+      "testPlanName": "AUTO TP REQ-REL-COL",
+      "startedAt": "2026-10-27T12:09:09.507104",
+      "completedAt": "2026-10-27T12:09:09.568462",
+      "createdAt": "2026-10-27T12:09:09.507228",
+      "items": [
+        {
+          "id": 21236,
+          "testId": "TC-REL-COL-UI-003",
+          "title": "Чекбокс глобального експорту та обидва режими",
+          "status": "FAIL",
+          "actualResult": "\r\nMultiple Failures (4 failures)\r\n-- failure 1 --\r\n[Точний підпис Включити партії та техкарти] \r\nexpected: 1\r\n but was: 0\r\nat RelocationExportColumnsUiTest.globalCheckboxDefaultsOffAndSwitchesBatchRowsWithoutLosingQuantities(RelocationExportColumnsUiTest.java:97)\r\n-- failure 2 --\r\n[Exact headers for batches=false] \r\nExpecting actual:\r\n  [\"ID\",\r\n    \"Надіслано\",\r\n    \"Отримано\",\r\n    \"Відправник\",\r\n    \"Група відправника\",\r\n    \"Отримувач\",\r\n    \"Група отримувача\",\r\n    \"Тип отримувача\",\r\n    \"Категорія\",\r\n    \"Назва\",\r\n    \"Кількість\",\r\n    \"Одиниця виміру\",\r\n    \"Накладна\",\r\n    \"Статус\",\r\n    \"Примітки\",\r\n    \"Постачальник\",\r\n    \"Тип БЧ\",\r\n    \"Тип Носія\",\r\n    \"Завод\",\r\n    \"Вага\"]\r\nto contain exactly (and in same order):\r\n  [\"ID\",\r\n    \"Надіслано\",\r\n    \"Отримано\",\r\n    \"Відправник\",\r\n    \"Група відправника\",\r\n    \"Отримувач\",\r\n    \"Група отримувача\",\r\n    \"Тип отримувача\",\r\n    \"Назва\",\r\n    \"Кількість\",\r\n    \"Категорія\",\r\n    \"Од. виміру\",\r\n    \"Накладна\",\r\n    \"Статус\",\r\n    \"Примітки\",\r\n    \"Постачальник\",\r\n    \"Тип БЧ\",\r\n    \"Тип Носія\",\r\n    \"Завод\",\r\n    \"Вага\"]\r\nbut some elements were not found:\r\n  [\"Од. виміру\"]\r\nand others were not expected:\r\n  [\"Одиниця виміру\"]\r\nat RelocationExportColumnsUiTest.globalCheckboxDefaultsOffAndSwitchesBatchRowsWithoutLosingQuantities(RelocationExportColumnsUiTest.java:107)\r\n-- failure 3 --\r\n[Exact headers for batches=true] \r\nExpecting actual:\r\n  [\"ID\",\r\n    \"Надіслано\",\r\n    \"Отримано\",\r\n    \"Відправник\",\r\n    \"Група відправника\",\r\n    \"Отримувач\",\r\n    \"Група отримувача\",\r\n    \"Тип отримувача\",\r\n    \"Категорія\",\r\n    \"Назва\",\r\n    \"Кількість\",\r\n    \"Одиниця виміру\",\r\n    \"Партія\",\r\n    \"Тех карта\",\r\n    \"Накладна\",\r\n    \"Статус\",\r\n    \"Примітки\",\r\n    \"Постачальник\",\r\n    \"Тип БЧ\",\r\n    \"Тип Носія\",\r\n    \"Завод\",\r\n    \"Вага\"]\r\nto contain exactly (and in same order):\r\n  [\"ID\",\r\n    \"Надіслано\",\r\n    \"Отримано\",\r\n    \"Відправник\",\r\n    \"Група відправника\",\r\n    \"Отримувач\",\r\n    \"Група отримувача\",\r\n    \"Тип отримувача\",\r\n    \"Назва\",\r\n    \"Кількість\",\r\n    \"Категорія\",\r\n    \"Од. виміру\",\r\n    \"Партія\",\r\n    \"Тех карта\",\r\n    \"Накладна\",\r\n    \"Статус\",\r\n    \"Примітки\",\r\n    \"Постачальник\",\r\n    \"Тип БЧ\",\r\n    \"Тип Носія\",\r\n    \"Завод\",\r\n    \"Вага\"]\r\nbut some elements were not found:\r\n  [\"Од. виміру\"]\r\nand others were not expected:\r\n  [\"Одиниця виміру\"]\r\nat RelocationExportColumnsUiTest.globalCheckboxDefaultsOffAndSwitchesBatchRowsWithoutLosingQuantities(RelocationExportColumnsUiTest.java:107)\r\n-- failure 4 --\r\n[Exact headers for batches=false] \r\nExpecting actual:\r\n  [\"ID\",\r\n    \"Надіслано\",\r\n    \"Отримано\",\r\n    \"Відправник\",\r\n    \"Група відправника\",\r\n    \"Отримувач\",\r\n    \"Група отримувача\",\r\n    \"Тип отримувача\",\r\n    \"Категорія\",\r\n    \"Назва\",\r\n    \"Кількість\",\r\n    \"Одиниця виміру\",\r\n    \"Накладна\",\r\n    \"Статус\",\r\n    \"Примітки\",\r\n    \"Постачальник\",\r\n    \"Тип БЧ\",\r\n    \"Тип Носія\",\r\n    \"Завод\",\r\n    \"Вага\"]\r\nto contain exactly (and in same order):\r\n  [\"ID\",\r\n    \"Надіслано\",\r\n    \"Отримано\",\r\n    \"Відправник\",\r\n    \"Група відправника\",\r\n    \"Отримувач\",\r\n    \"Група отримувача\",\r\n    \"Тип отримувача\",\r\n    \"Назва\",\r\n    \"Кількість\",\r\n    \"Категорія\",\r\n    \"Од. виміру\",\r\n    \"Накладна\",\r\n    \"Статус\",\r\n    \"Примітки\",\r\n    \"Постачальник\",\r\n    \"Тип БЧ\",\r\n    \"Тип Носія\",\r\n    \"Завод\",\r\n    \"Вага\"]\r\nbut some elements were not found:\r\n  [\"Од. виміру\"]\r\nand others were not expected:\r\n  [\"Одиниця виміру\"]\r\nat RelocationExportColumnsUiTest.globalCheckboxDefaultsOffAndSwitchesBatchRowsWithoutLosingQuantities(RelocationExportColumnsUiTest.java:107)",
+          "comment": null,
+          "defectId": null,
+          "automationTestId": "TC-REL-COL-UI-003",
+          "executedAt": "2026-10-27T14:05:00"
+        }
+      ]
+    }
+  }
+]

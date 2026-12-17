@@ -1,0 +1,159 @@
+{
+  "source": "target\\relocation-responsive-20261028-final\\surefire-reports\\testng-results.xml",
+  "environment": "dev",
+  "invocations": {
+    "PASS": 3
+  },
+  "cases": {
+    "PASS": 1
+  },
+  "configurationFailures": [],
+  "tests": [
+    {
+      "method": "mobileCards",
+      "status": "PASS",
+      "durationMs": 16165,
+      "startedAt": "2026-10-28T13:02:21 EET",
+      "parameters": [
+        "\n                375\n              "
+      ],
+      "error": "",
+      "stack": "",
+      "testCaseId": "TC-REL-RESP-UI-005"
+    },
+    {
+      "method": "mobileCards",
+      "status": "PASS",
+      "durationMs": 14982,
+      "startedAt": "2026-10-28T13:02:38 EET",
+      "parameters": [
+        "\n                768\n              "
+      ],
+      "error": "",
+      "stack": "",
+      "testCaseId": "TC-REL-RESP-UI-005"
+    },
+    {
+      "method": "mobileCards",
+      "status": "PASS",
+      "durationMs": 12958,
+      "startedAt": "2026-10-28T13:02:54 EET",
+      "parameters": [
+        "\n                1023\n              "
+      ],
+      "error": "",
+      "stack": "",
+      "testCaseId": "TC-REL-RESP-UI-005"
+    }
+  ],
+  "configurations": [
+    {
+      "method": "baseTestClassSetup",
+      "status": "PASS",
+      "durationMs": 20390,
+      "startedAt": "2026-10-28T13:02:01 EET",
+      "parameters": [],
+      "error": "",
+      "stack": ""
+    },
+    {
+      "method": "testSetup",
+      "status": "PASS",
+      "durationMs": 120,
+      "startedAt": "2026-10-28T13:02:21 EET",
+      "parameters": [],
+      "error": "",
+      "stack": ""
+    },
+    {
+      "method": "uiTestTeardown",
+      "status": "PASS",
+      "durationMs": 6,
+      "startedAt": "2026-10-28T13:02:38 EET",
+      "parameters": [],
+      "error": "",
+      "stack": ""
+    },
+    {
+      "method": "testTeardown",
+      "status": "PASS",
+      "durationMs": 2,
+      "startedAt": "2026-10-28T13:02:38 EET",
+      "parameters": [],
+      "error": "",
+      "stack": ""
+    },
+    {
+      "method": "testSetup",
+      "status": "PASS",
+      "durationMs": 718,
+      "startedAt": "2026-10-28T13:02:38 EET",
+      "parameters": [],
+      "error": "",
+      "stack": ""
+    },
+    {
+      "method": "uiTestTeardown",
+      "status": "PASS",
+      "durationMs": 4,
+      "startedAt": "2026-10-28T13:02:53 EET",
+      "parameters": [],
+      "error": "",
+      "stack": ""
+    },
+    {
+      "method": "testTeardown",
+      "status": "PASS",
+      "durationMs": 0,
+      "startedAt": "2026-10-28T13:02:53 EET",
+      "parameters": [],
+      "error": "",
+      "stack": ""
+    },
+    {
+      "method": "testSetup",
+      "status": "PASS",
+      "durationMs": 582,
+      "startedAt": "2026-10-28T13:02:53 EET",
+      "parameters": [],
+      "error": "",
+      "stack": ""
+    },
+    {
+      "method": "uiTestTeardown",
+      "status": "PASS",
+      "durationMs": 3,
+      "startedAt": "2026-10-28T13:03:07 EET",
+      "parameters": [],
+      "error": "",
+      "stack": ""
+    },
+    {
+      "method": "testTeardown",
+      "status": "PASS",
+      "durationMs": 1,
+      "startedAt": "2026-10-28T13:03:07 EET",
+      "parameters": [],
+      "error": "",
+      "stack": ""
+    },
+    {
+      "method": "cleanupResponsiveData",
+      "status": "PASS",
+      "durationMs": 34369,
+      "startedAt": "2026-10-28T13:03:07 EET",
+      "parameters": [],
+      "error": "",
+      "stack": ""
+    },
+    {
+      "method": "classTeardown",
+      "status": "PASS",
+      "durationMs": 3,
+      "startedAt": "2026-10-28T13:03:41 EET",
+      "parameters": [],
+      "error": "",
+      "stack": ""
+    }
+  ]
+}

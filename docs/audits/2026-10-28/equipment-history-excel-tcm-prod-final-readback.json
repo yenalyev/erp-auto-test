@@ -1,0 +1,75 @@
+{
+  "baseUrl": "http://tcm.lab",
+  "projectId": 1,
+  "featureDbId": 183,
+  "documentationVerified": true,
+  "criteria": 16,
+  "cases": [
+    {
+      "testId": "TC-HIST-TABS-UI-023",
+      "id": 2208,
+      "automation": true,
+      "executionStatus": "PASS",
+      "fieldsMatch": true,
+      "uiIds": [
+        "TC-HIST-TABS-UI-023"
+      ]
+    },
+    {
+      "testId": "TC-HIST-TABS-UI-024",
+      "id": 2254,
+      "automation": true,
+      "executionStatus": "PASS",
+      "fieldsMatch": true,
+      "uiIds": [
+        "TC-HIST-TABS-UI-024"
+      ]
+    },
+    {
+      "testId": "TC-HIST-TABS-UI-025",
+      "id": 2255,
+      "automation": true,
+      "executionStatus": "PASS",
+      "fieldsMatch": true,
+      "uiIds": [
+        "TC-HIST-TABS-UI-025"
+      ]
+    },
+    {
+      "testId": "TC-HIST-TABS-UI-026",
+      "id": 2256,
+      "automation": true,
+      "executionStatus": "PASS",
+      "fieldsMatch": true,
+      "uiIds": [
+        "TC-HIST-TABS-UI-026"
+      ]
+    },
+    {
+      "testId": "TC-HIST-TABS-UI-027",
+      "id": 2257,
+      "automation": true,
+      "executionStatus": "FAIL",
+      "fieldsMatch": true,
+      "uiIds": [
+        "TC-HIST-TABS-UI-027"
+      ]
+    },
+    {
+      "testId": "TC-HIST-TABS-UI-028",
+      "id": 2258,
+      "automation": true,
+      "executionStatus": "PASS",
+      "fieldsMatch": true,
+      "uiIds": [
+        "TC-HIST-TABS-UI-028"
+      ]
+    }
+  ],
+  "runIds": [
+    239,
+    240,
+    241
+  ],
+  "result": "SUCCESS"
+}

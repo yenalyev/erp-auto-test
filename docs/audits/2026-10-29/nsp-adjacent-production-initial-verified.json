@@ -1,0 +1,449 @@
+{
+  "cases": [
+    {
+      "testId": "TC-NSP-ADJ-API-001",
+      "id": 2314,
+      "acId": "AC-14",
+      "executionStatus": "SKIPPED"
+    },
+    {
+      "testId": "TC-NSP-ADJ-API-002",
+      "id": 2315,
+      "acId": "AC-14",
+      "executionStatus": "FAIL"
+    },
+    {
+      "testId": "TC-NSP-ADJ-API-003",
+      "id": 2316,
+      "acId": "AC-14",
+      "executionStatus": "SKIPPED"
+    },
+    {
+      "testId": "TC-NSP-ADJ-API-004",
+      "id": 2317,
+      "acId": "AC-14",
+      "executionStatus": "SKIPPED"
+    },
+    {
+      "testId": "TC-NSP-ADJ-API-005",
+      "id": 2318,
+      "acId": "AC-15",
+      "executionStatus": "PASS"
+    },
+    {
+      "testId": "TC-NSP-ADJ-API-006",
+      "id": 2319,
+      "acId": "AC-15",
+      "executionStatus": "FAIL"
+    },
+    {
+      "testId": "TC-NSP-ADJ-API-007",
+      "id": 2320,
+      "acId": "AC-15",
+      "executionStatus": "SKIPPED"
+    },
+    {
+      "testId": "TC-NSP-ADJ-API-008",
+      "id": 2321,
+      "acId": "AC-16",
+      "executionStatus": "SKIPPED"
+    },
+    {
+      "testId": "TC-NSP-ADJ-API-009",
+      "id": 2322,
+      "acId": "AC-16",
+      "executionStatus": "FAIL"
+    },
+    {
+      "testId": "TC-NSP-ADJ-API-010",
+      "id": 2323,
+      "acId": "AC-15",
+      "executionStatus": "FAIL"
+    },
+    {
+      "testId": "TC-NSP-ADJ-API-011",
+      "id": 2324,
+      "acId": "AC-15",
+      "executionStatus": "PASS"
+    },
+    {
+      "testId": "TC-NSP-ADJ-API-012",
+      "id": 2325,
+      "acId": "AC-17",
+      "executionStatus": "PASS"
+    },
+    {
+      "testId": "TC-NSP-ADJ-API-013",
+      "id": 2326,
+      "acId": "AC-18",
+      "executionStatus": "FAIL"
+    },
+    {
+      "testId": "TC-NSP-ADJ-API-014",
+      "id": 2327,
+      "acId": "AC-18",
+      "executionStatus": "FAIL"
+    },
+    {
+      "testId": "TC-NSP-ADJ-API-015",
+      "id": 2328,
+      "acId": "AC-19",
+      "executionStatus": "FAIL"
+    },
+    {
+      "testId": "TC-NSP-ADJ-API-016",
+      "id": 2329,
+      "acId": "AC-20",
+      "executionStatus": "SKIPPED"
+    },
+    {
+      "testId": "TC-NSP-ADJ-API-017",
+      "id": 2330,
+      "acId": "AC-20",
+      "executionStatus": "SKIPPED"
+    },
+    {
+      "testId": "TC-NSP-ADJ-API-018",
+      "id": 2331,
+      "acId": "AC-17",
+      "executionStatus": "SKIPPED"
+    },
+    {
+      "testId": "TC-NSP-ADJ-API-019",
+      "id": 2332,
+      "acId": "AC-09",
+      "executionStatus": "PASS"
+    },
+    {
+      "testId": "TC-NSP-ADJ-API-020",
+      "id": 2333,
+      "acId": "AC-10",
+      "executionStatus": "PASS"
+    },
+    {
+      "testId": "TC-NSP-ADJ-UI-001",
+      "id": 2334,
+      "acId": "AC-15",
+      "executionStatus": "SKIPPED"
+    },
+    {
+      "testId": "TC-NSP-ADJ-UI-002",
+      "id": 2335,
+      "acId": "AC-14",
+      "executionStatus": "SKIPPED"
+    },
+    {
+      "testId": "TC-NSP-ADJ-UI-003",
+      "id": 2336,
+      "acId": "AC-17",
+      "executionStatus": "FAIL"
+    }
+  ],
+  "runs": [
+    {
+      "id": 283,
+      "name": "AUTO nsp-adjacent-initial-20261029",
+      "status": "COMPLETED",
+      "environment": "dev",
+      "version": null,
+      "assignee": "autotest",
+      "testPlanId": 65,
+      "testPlanName": "AUTO TP REQ-NON-SER-MAN",
+      "startedAt": "2026-10-29T08:57:58.360985",
+      "completedAt": "2026-10-29T08:57:59.388497",
+      "createdAt": "2026-10-29T08:57:58.361057",
+      "items": [
+        {
+          "id": 19878,
+          "testId": "TC-NSP-ADJ-API-001",
+          "title": "Складський брак NSP: редагування й скасування",
+          "status": "SKIPPED",
+          "actualResult": null,
+          "comment": null,
+          "defectId": null,
+          "automationTestId": "TC-NSP-ADJ-API-001",
+          "executedAt": "2026-10-29T10:53:03"
+        },
+        {
+          "id": 19879,
+          "testId": "TC-NSP-ADJ-API-002",
+          "title": "Брак після приймання: списання й відновлення",
+          "status": "FAIL",
+          "actualResult": "[Something went wrong] \nexpected: 200\n but was: 500",
+          "comment": null,
+          "defectId": null,
+          "automationTestId": "TC-NSP-ADJ-API-002",
+          "executedAt": "2026-10-29T10:52:19"
+        },
+        {
+          "id": 19880,
+          "testId": "TC-NSP-ADJ-API-003",
+          "title": "Брак переміщення можливий лише після приймання",
+          "status": "SKIPPED",
+          "actualResult": null,
+          "comment": null,
+          "defectId": null,
+          "automationTestId": "TC-NSP-ADJ-API-003",
+          "executedAt": "2026-10-29T10:53:02"
+        },
+        {
+          "id": 19881,
+          "testId": "TC-NSP-ADJ-API-004",
+          "title": "Інша партія не компенсує витрату доставленої",
+          "status": "SKIPPED",
+          "actualResult": null,
+          "comment": null,
+          "defectId": null,
+          "automationTestId": "TC-NSP-ADJ-API-004",
+          "executedAt": "2026-10-29T10:53:03"
+        },
+        {
+          "id": 19882,
+          "testId": "TC-NSP-ADJ-API-005",
+          "title": "Правка видачі 6→4→7 з точним UUID",
+          "status": "PASS",
+          "actualResult": null,
+          "comment": null,
+          "defectId": null,
+          "automationTestId": "TC-NSP-ADJ-API-005",
+          "executedAt": "2026-10-29T10:48:56"
+        },
+        {
+          "id": 19883,
+          "testId": "TC-NSP-ADJ-API-006",
+          "title": "Змішані рядки й заміна партії у видачі",
+          "status": "FAIL",
+          "actualResult": "[Something went wrong] \nexpected: 200\n but was: 500",
+          "comment": null,
+          "defectId": null,
+          "automationTestId": "TC-NSP-ADJ-API-006",
+          "executedAt": "2026-10-29T10:51:07"
+        },
+        {
+          "id": 19884,
+          "testId": "TC-NSP-ADJ-API-007",
+          "title": "Перенаправлення й захист завершеної видачі",
+          "status": "SKIPPED",
+          "actualResult": null,
+          "comment": null,
+          "defectId": null,
+          "automationTestId": "TC-NSP-ADJ-API-007",
+          "executedAt": "2026-10-29T10:53:02"
+        },
+        {
+          "id": 19885,
+          "testId": "TC-NSP-ADJ-API-008",
+          "title": "Застаріла інвентаризація після видачі NSP",
+          "status": "SKIPPED",
+          "actualResult": null,
+          "comment": null,
+          "defectId": null,
+          "automationTestId": "TC-NSP-ADJ-API-008",
+          "executedAt": "2026-10-29T10:53:03"
+        },
+        {
+          "id": 19886,
+          "testId": "TC-NSP-ADJ-API-009",
+          "title": "Застаріле видалення рядка після приймання NSP",
+          "status": "FAIL",
+          "actualResult": "Fixture setup critical failure: PUT approve inventory process (status=502, body=Bad Gateway, request=Request method: PUT Request URI: https://dev.cukerochka.sbs/server/api/v1/storages/inventory Proxy: <none> Request params: <none> Query params: <none> Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=application/json Cookies: <redacted> Multiparts: <none> Body: { \"storageId\": 6344, \"comment\": \"nsp-transfer-ea80b148-8fee-4488-b8e2-0e5c73bbd06d\" })",
+          "comment": null,
+          "defectId": null,
+          "automationTestId": "TC-NSP-ADJ-API-009",
+          "executedAt": "2026-10-29T10:52:52"
+        },
+        {
+          "id": 19887,
+          "testId": "TC-NSP-ADJ-API-010",
+          "title": "Конкурентні брак і видача не витрачають результат двічі",
+          "status": "FAIL",
+          "actualResult": "Expecting all elements of:\n  [io.restassured.internal.RestAssuredResponseImpl@150a9b58]\nto satisfy given requirements, but these elements did not:\n\nio.restassured.internal.RestAssuredResponseImpl@150a9b58\nerror: java.lang.AssertionError: [Something went wrong] \nExpecting actual:\n  500\nto be in:\n  [400, 409, 422]\n\nat com.erp.tests.functional.non_series_production.NonSeriesAdjacentApiTest.rejected(NonSeriesAdjacentApiTest.java:472)\nat com.erp.tests.functional.non_series_production.NonSeriesAdjacentApiTest.concurrentDefectAndSendCannotSpendSameOutputTwice(NonSeriesAdjacentApiTest.java:225)\nat java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)\n...(30 remaining lines not displayed - this can be changed with Assertions.setMaxStackTraceElementsDisplayed)",
+          "comment": null,
+          "defectId": null,
+          "automationTestId": "TC-NSP-ADJ-API-010",
+          "executedAt": "2026-10-29T10:47:21"
+        },
+        {
+          "id": 19888,
+          "testId": "TC-NSP-ADJ-API-011",
+          "title": "Конкурентні правка й приймання зберігають баланс",
+          "status": "PASS",
+          "actualResult": null,
+          "comment": null,
+          "defectId": null,
+          "automationTestId": "TC-NSP-ADJ-API-011",
+          "executedAt": "2026-10-29T10:47:40"
+        },
+        {
+          "id": 19889,
+          "testId": "TC-NSP-ADJ-API-012",
+          "title": "Інспектор NSP: виробництво, сировина, рух і залишки",
+          "status": "PASS",
+          "actualResult": null,
+          "comment": null,
+          "defectId": null,
+          "automationTestId": "TC-NSP-ADJ-API-012",
+          "executedAt": "2026-10-29T10:46:36"
+        },
+        {
+          "id": 19890,
+          "testId": "TC-NSP-ADJ-API-013",
+          "title": "Зміна опису після часткового переміщення дозволена",
+          "status": "FAIL",
+          "actualResult": "[{\"errors\":[{\"field\":null,\"messages\":[\"Неможливо відмінити виробництво — продукт \\\"nsp-transfer-1dd72090-418b-48dc-be74-38a5c6a4bb5a-product\\\" вже було частково або повністю використано з цієї партії\"]}]}] \nexpected: 200\n but was: 400",
+          "comment": null,
+          "defectId": null,
+          "automationTestId": "TC-NSP-ADJ-API-013",
+          "executedAt": "2026-10-29T10:48:25"
+        },
+        {
+          "id": 19891,
+          "testId": "TC-NSP-ADJ-API-014",
+          "title": "Зміна опису після браку дозволена",
+          "status": "FAIL",
+          "actualResult": "[Something went wrong] \nexpected: 200\n but was: 500",
+          "comment": null,
+          "defectId": null,
+          "automationTestId": "TC-NSP-ADJ-API-014",
+          "executedAt": "2026-10-29T10:48:07"
+        },
+        {
+          "id": 19892,
+          "testId": "TC-NSP-ADJ-API-015",
+          "title": "Вкладене несерійне виробництво й фактичний рецепт",
+          "status": "FAIL",
+          "actualResult": "[CPMA-1066 create: {\"errors\":[{\"field\":\"resourceUsageList[0].batchUuid\",\"messages\":[\"Для ресурсу \\\"nsp-transfer-7b4e4b93-343c-4bb1-a650-1f7971b7b530-product\\\" вибір партії на цій локації не ввімкнено\"]}]}] \nexpected: 200\n but was: 400",
+          "comment": null,
+          "defectId": null,
+          "automationTestId": "TC-NSP-ADJ-API-015",
+          "executedAt": "2026-10-29T10:51:33"
+        },
+        {
+          "id": 19893,
+          "testId": "TC-NSP-ADJ-API-016",
+          "title": "Серійні техкарти й замовлення відхиляють NSP",
+          "status": "SKIPPED",
+          "actualResult": null,
+          "comment": null,
+          "defectId": null,
+          "automationTestId": "TC-NSP-ADJ-API-016",
+          "executedAt": "2026-10-29T10:53:02"
+        },
+        {
+          "id": 19894,
+          "testId": "TC-NSP-ADJ-API-017",
+          "title": "Regular/nonSeries/both у каталозі й autocomplete",
+          "status": "SKIPPED",
+          "actualResult": null,
+          "comment": null,
+          "defectId": null,
+          "automationTestId": "TC-NSP-ADJ-API-017",
+          "executedAt": "2026-10-29T10:53:02"
+        },
+        {
+          "id": 19895,
+          "testId": "TC-NSP-ADJ-API-018",
+          "title": "Різні рецепти партій не змішуються у viewer",
+          "status": "SKIPPED",
+          "actualResult": null,
+          "comment": null,
+          "defectId": null,
+          "automationTestId": "TC-NSP-ADJ-API-018",
+          "executedAt": "2026-10-29T10:53:02"
+        },
+        {
+          "id": 19896,
+          "testId": "TC-NSP-ADJ-API-019",
+          "title": "Excel після руху зберігає output/usage без статусу",
+          "status": "PASS",
+          "actualResult": null,
+          "comment": null,
+          "defectId": null,
+          "automationTestId": "TC-NSP-ADJ-API-019",
+          "executedAt": "2026-10-29T10:51:51"
+        },
+        {
+          "id": 19897,
+          "testId": "TC-NSP-ADJ-API-020",
+          "title": "Обмежений scope: продукт доступний виробнику й отримувачу",
+          "status": "PASS",
+          "actualResult": null,
+          "comment": null,
+          "defectId": null,
+          "automationTestId": "TC-NSP-ADJ-API-020",
+          "executedAt": "2026-10-29T10:49:55"
+        }
+      ]
+    },
+    {
+      "id": 284,
+      "name": "AUTO nsp-adjacent-ui-20261029",
+      "status": "COMPLETED",
+      "environment": "dev",
+      "version": null,
+      "assignee": "autotest",
+      "testPlanId": 65,
+      "testPlanName": "AUTO TP REQ-NON-SER-MAN",
+      "startedAt": "2026-10-29T08:58:07.343949",
+      "completedAt": "2026-10-29T08:58:07.610085",
+      "createdAt": "2026-10-29T08:58:07.344112",
+      "items": [
+        {
+          "id": 19898,
+          "testId": "TC-NSP-ADJ-UI-001",
+          "title": "UI: правка NSP видачі та перемикач типу",
+          "status": "SKIPPED",
+          "actualResult": null,
+          "comment": null,
+          "defectId": null,
+          "automationTestId": "TC-NSP-ADJ-UI-001",
+          "executedAt": "2026-10-29T10:53:10"
+        },
+        {
+          "id": 19899,
+          "testId": "TC-NSP-ADJ-UI-002",
+          "title": "UI: брак отриманого NSP з партією",
+          "status": "SKIPPED",
+          "actualResult": null,
+          "comment": null,
+          "defectId": null,
+          "automationTestId": "TC-NSP-ADJ-UI-002",
+          "executedAt": "2026-10-29T10:53:12"
+        },
+        {
+          "id": 19900,
+          "testId": "TC-NSP-ADJ-UI-003",
+          "title": "UI: інспектор несерійного виробництва",
+          "status": "FAIL",
+          "actualResult": "Fixture setup critical failure: Create storage (status=503, body=no available server, request=Request method: POST Request URI: https://dev.cukerochka.sbs/server/api/v1/storages Proxy: <none> Request params: <none> Query params: <none> Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=application/json Cookies: <redacted> Multiparts: <none> Body: { \"name\": \"nsp-transfer-81db58dd-1e57-4345-bae1-f2ea982491bf-b--loc_1793263986987_T1\", \"alias\": null, \"parentId\": null, \"kind\": \"LOCATION\", \"features\": [ \"RELOCATIONS\", \"PRODUCE\" ], \"milUnitType\": null, \"milUnitNumber\": null, \"relation\": \"INTERNAL\", \"identifierNumber\": null, \"accessMode\": \"FULL_ACCESS\", \"nameForInvoices\": null, \"orderHub\": false, \"productionGroup\": false })",
+          "comment": null,
+          "defectId": null,
+          "automationTestId": "TC-NSP-ADJ-UI-003",
+          "executedAt": "2026-10-29T10:52:44"
+        },
+        {
+          "id": 19901,
+          "testId": "TC-NSP-MOVE-UI-001",
+          "title": "UI створює існуючий несерійний виріб без статусів",
+          "status": "SKIPPED",
+          "actualResult": null,
+          "comment": null,
+          "defectId": null,
+          "automationTestId": "TC-NSP-MOVE-UI-001",
+          "executedAt": "2026-10-29T10:53:11"
+        },
+        {
+          "id": 19902,
+          "testId": "TC-NSP-MOVE-UI-002",
+          "title": "UI видає несерійний виріб з його партією",
+          "status": "SKIPPED",
+          "actualResult": null,
+          "comment": null,
+          "defectId": null,
+          "automationTestId": "TC-NSP-MOVE-UI-002",
+          "executedAt": "2026-10-29T10:53:11"
+        }
+      ]
+    }
+  ]
+}

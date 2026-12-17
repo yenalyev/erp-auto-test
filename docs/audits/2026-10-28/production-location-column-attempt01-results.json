@@ -1,0 +1,37 @@
+{
+  "remoteRunId": "production-location-column-20261028-01",
+  "runName": "Production Location column — sandbox DNS blocked",
+  "suite": "production-location-columns",
+  "environment": "dev",
+  "buildName": "2026-10-28 attempt 01",
+  "results": [
+    {
+      "testCaseId": "TC-PROD-LOC-UI-001",
+      "status": "SKIPPED",
+      "durationMs": 284,
+      "executedAt": "2026-10-28T14:31:45",
+      "errorMessage": "Configuration failure before fixture creation: sandbox DNS net::ERR_NAME_NOT_RESOLVED for dev.cukerochka.sbs. All 6 UI invocations skipped; no product assertion executed."
+    },
+    {
+      "testCaseId": "TC-PROD-LOC-UI-002",
+      "status": "SKIPPED",
+      "durationMs": 218,
+      "executedAt": "2026-10-28T14:31:45",
+      "errorMessage": "Configuration failure before fixture creation: sandbox DNS net::ERR_NAME_NOT_RESOLVED for dev.cukerochka.sbs. All 6 UI invocations skipped; no product assertion executed."
+    },
+    {
+      "testCaseId": "TC-PROD-LOC-UI-003",
+      "status": "SKIPPED",
+      "durationMs": 584,
+      "executedAt": "2026-10-28T14:31:48",
+      "errorMessage": "Configuration failure before fixture creation: sandbox DNS net::ERR_NAME_NOT_RESOLVED for dev.cukerochka.sbs. All 6 UI invocations skipped; no product assertion executed."
+    },
+    {
+      "testCaseId": "TC-PROD-LOC-UI-004",
+      "status": "SKIPPED",
+      "durationMs": 221,
+      "executedAt": "2026-10-28T14:31:46",
+      "errorMessage": "Configuration failure before fixture creation: sandbox DNS net::ERR_NAME_NOT_RESOLVED for dev.cukerochka.sbs. All 6 UI invocations skipped; no product assertion executed."
+    }
+  ]
+}

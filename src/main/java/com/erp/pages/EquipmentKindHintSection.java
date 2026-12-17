@@ -5,9 +5,9 @@ import com.microsoft.playwright.Page;
 
 /** Classification advice inside an equipment item, independent of editable form fields. */
 public class EquipmentKindHintSection {
-    public static final String INTRO = "Засоби захисту та засоби побутового користування, пакування і т.д. не входять в обладнання";
-    public static final String GLASSES = "Захисні окуляри - Засоби захисту, не обладнання";
-    public static final String LAPTOP = "Ноутбук HP ZBook Power G7 - Обладнання";
+    public static final String INTRO = "Засоби захисту та засоби побутового користування, пакування і т.д. не входять в майно";
+    public static final String GLASSES = "Захисні окуляри - Засоби захисту, не майно";
+    public static final String LAPTOP = "Ноутбук HP ZBook Power G7 - Майно";
     public static final String CONTACT = "У разі сумнівів або неясності зверніться до адміністратора Цукерочки.";
 
     private final Locator card;

@@ -1,0 +1,52 @@
+{
+  "endpoint": "http://tcm.local",
+  "featureId": "REQ-INV-REVERT",
+  "featureDbId": 198,
+  "importResponse": {
+    "runId": 352,
+    "matched": 2,
+    "created": 2,
+    "updated": 0,
+    "skippedManual": 0,
+    "skippedOutOfScope": 0,
+    "unmatched": [],
+    "outOfScope": []
+  },
+  "run": {
+    "id": 352,
+    "name": "AUTO Інвентаризація: скасування — inventory-revert-20261124-final",
+    "status": "COMPLETED",
+    "environment": "dev",
+    "version": null,
+    "assignee": "autotest",
+    "testPlanId": 80,
+    "testPlanName": "AUTO TP REQ-INV-REVERT",
+    "startedAt": "2026-11-24T08:49:37.013986",
+    "completedAt": "2026-11-24T08:49:37.140369",
+    "createdAt": "2026-11-24T08:49:37.014131",
+    "items": [
+      {
+        "id": 20281,
+        "testId": "TC-INV-REVERT-API-007",
+        "title": "Після використання надлишку відмова не повертає нестачу й не стирає історію",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-INV-REVERT-API-007",
+        "executedAt": "2026-11-24T10:47:36"
+      },
+      {
+        "id": 20282,
+        "testId": "TC-INV-REVERT-API-008",
+        "title": "Нестача B 5→2; rollback +3 паралельно з видачею -1: обидві дії успішні, B=4 без lost update",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-INV-REVERT-API-008",
+        "executedAt": "2026-11-24T10:47:05"
+      }
+    ]
+  }
+}

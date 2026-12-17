@@ -1,0 +1,38 @@
+{
+  "projectId": 1,
+  "featureId": 193,
+  "remoteRunId": "nsp-model-race-dev-20261031-01",
+  "environment": "dev",
+  "suite": "non-series-output",
+  "runName": "NSP new model race dev — initial test-filter error",
+  "results": [
+    {
+      "testCaseId": "TC-NSP-OUT-API-002",
+      "status": "PASS",
+      "durationMs": 17317,
+      "executedAt": "2026-10-31T09:41:03",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-NSP-OUT-API-004",
+      "status": "PASS",
+      "durationMs": 21684,
+      "executedAt": "2026-10-31T09:41:34",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-NSP-OUT-API-005",
+      "status": "PASS",
+      "durationMs": 21526,
+      "executedAt": "2026-10-31T09:40:25",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-NSP-OUT-API-006",
+      "status": "FAIL",
+      "durationMs": 43212,
+      "executedAt": "2026-10-31T09:39:21",
+      "errorMessage": "TEST_ERROR: helper used name instead of modelName; production POSTs both HTTP200, GET 2 productions / 4 equipment / raw8. Original assertion: Expected size: 1 but was: 0 in:\n[]"
+    }
+  ]
+}

@@ -58,7 +58,8 @@ public class InvoiceImportFixture {
     }
 
     private StorageResponse location(StorageResponse value) { locationIds.add(value.getId()); return value; }
-    private ResourceResponse createResource(String name) {
+    @Step("Create isolated resource with tracked catalogue snapshot and cleanup")
+    public ResourceResponse createResource(String name) {
         var request = ResourceDataFactory.uniqueResource("invoice-import-",
                 context.get(ContextKey.SHARED_UNIT_ID), context.get(ContextKey.SHARED_RESOURCE_CATEGORY_ID))
                 .toBuilder().name(name).build();
@@ -198,6 +199,30 @@ public class InvoiceImportFixture {
         if (actorId!=null) attempt(errors, () -> {
             assertThat(users.getUser(UserRole.ADMIN,actorId).isEnabled()).isFalse();
             Allure.addAttachment("Cleanup actor "+actorId,"enabled=false");
+        });
+        // The current receive form can atomically create an invoice. Release its matches before deleting
+        // the owned receipt; otherwise cleanup fails after an assertion such as a missing original file.
+        Set<Long> linkedInvoices = new LinkedHashSet<>();
+        for(long relocation:relocationIds) attempt(errors, () -> {
+            var docs=api.execute(ApiEndpointDefinition.SUPPLIER_RECEIPT_DOCUMENTS,UserRole.ADMIN,null,relocation);
+            assertThat(docs.statusCode()).isEqualTo(200);
+            List<Map<String,Object>> links=docs.jsonPath().getList("summary.links");
+            for(var link:links) linkedInvoices.add(((Number)link.get("invoiceId")).longValue());
+        });
+        for(long invoice:linkedInvoices) attempt(errors, () -> {
+            var saved=api.execute(ApiEndpointDefinition.SUPPLIER_INVOICE_GET,UserRole.ADMIN,null,invoice);
+            assertThat(saved.statusCode()).isEqualTo(200);
+            assertThat(saved.jsonPath().getString("number")).startsWith(marker);
+            assertThat(saved.jsonPath().getLong("supplier.id")).isEqualTo(control.getId());
+            String status=saved.jsonPath().getString("status");
+            if("CLOSED".equals(status)) assertThat(api.execute(ApiEndpointDefinition.SUPPLIER_INVOICE_REOPEN,
+                    UserRole.ADMIN,Map.of("reason",marker+" cleanup"),invoice).statusCode()).isBetween(200,299);
+            if(!"CANCELLED".equals(status)) assertThat(api.execute(ApiEndpointDefinition.SUPPLIER_INVOICE_CANCEL,
+                    UserRole.ADMIN,null,invoice).statusCode()).isBetween(200,299);
+            var back=api.execute(ApiEndpointDefinition.SUPPLIER_INVOICE_GET,UserRole.ADMIN,null,invoice);
+            assertThat(back.statusCode()).isEqualTo(200);
+            assertThat(back.jsonPath().getString("status")).isEqualTo("CANCELLED");
+            assertThat(back.jsonPath().getDouble("matched")).isZero();
         });
         for(long id:relocationIds) attempt(errors, () -> {
             assertThat(api.executeRelocationDelete(id,recipient.getId(),UserRole.ADMIN).statusCode()).isBetween(200,299);

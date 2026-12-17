@@ -1,0 +1,430 @@
+{
+  "endpoint": "http://localhost:18100",
+  "imported": {
+    "runId": 477,
+    "matched": 7,
+    "created": 7,
+    "updated": 0,
+    "skippedManual": 0,
+    "skippedOutOfScope": 0,
+    "unmatched": [],
+    "outOfScope": []
+  },
+  "run": {
+    "id": 477,
+    "name": "AUTO Отримання: крапка, кома та копіпаст — dev 2026-11-25 r1",
+    "status": "COMPLETED",
+    "environment": "dev",
+    "version": null,
+    "assignee": "autotest",
+    "testPlanId": 110,
+    "testPlanName": "AUTO TP REQ-EDIT_REL-008",
+    "startedAt": "2026-11-25T14:56:21.883269",
+    "completedAt": "2026-11-25T14:56:22.965304",
+    "createdAt": "2026-11-25T14:56:21.883613",
+    "items": [
+      {
+        "id": 22570,
+        "testId": "TC-REL-AMOUNT-UI-001",
+        "title": "Посимвольне введення суми з крапкою",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-REL-AMOUNT-UI-001",
+        "executedAt": "2026-11-25T16:46:49"
+      },
+      {
+        "id": 22571,
+        "testId": "TC-REL-AMOUNT-UI-002",
+        "title": "Посимвольне введення суми з комою",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-REL-AMOUNT-UI-002",
+        "executedAt": "2026-11-25T16:45:58"
+      },
+      {
+        "id": 22572,
+        "testId": "TC-REL-AMOUNT-UI-003",
+        "title": "Копіпаст суми з крапкою через буфер обміну",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-REL-AMOUNT-UI-003",
+        "executedAt": "2026-11-25T16:44:55"
+      },
+      {
+        "id": 22573,
+        "testId": "TC-REL-AMOUNT-UI-004",
+        "title": "Копіпаст суми з комою через буфер обміну",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-REL-AMOUNT-UI-004",
+        "executedAt": "2026-11-25T16:44:07"
+      },
+      {
+        "id": 22574,
+        "testId": "TC-REL-AMOUNT-UI-005",
+        "title": "Підсумок змішаних роздільників і очищення",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-REL-AMOUNT-UI-005",
+        "executedAt": "2026-11-25T16:43:55"
+      },
+      {
+        "id": 22575,
+        "testId": "TC-REL-AMOUNT-UI-006",
+        "title": "Копіпаст замінює виділення та додає дробову частину",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-REL-AMOUNT-UI-006",
+        "executedAt": "2026-11-25T16:45:44"
+      },
+      {
+        "id": 22576,
+        "testId": "TC-REL-AMOUNT-UI-007",
+        "title": "Нечисловий копіпаст не пошкоджує валідну суму",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-REL-AMOUNT-UI-007",
+        "executedAt": "2026-11-25T16:43:41"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": 2473,
+      "testId": "TC-REL-AMOUNT-UI-001",
+      "title": "Посимвольне введення суми з крапкою",
+      "description": "src/test/java/com/erp/tests/ui/RelocationAmountSeparatorsUiTest.java#typeDot",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "UI",
+      "preconditions": "ERP dev; ADMIN; власні parent/sender/recipient/control/supplier та два ресурси через ReceivedDateFixture; tracked cleanup і GET active=false.",
+      "testData": "1234.56; 0.01; 0.00; кожне значення окремо зберегти",
+      "expectedResult": "Повторний GET: paidAmount документа й партії дорівнює введеній сумі; кількість 3; delta залишку +3; контрольний склад=7, sender=100, сторонній ресурс=11.",
+      "tags": "relocation,receipt,amount,separators,clipboard,automated",
+      "author": "ai-mcp",
+      "jiraIssueKey": null,
+      "dependencies": null,
+      "automation": true,
+      "apiAutomationIds": [],
+      "uiAutomationIds": [
+        "TC-REL-AMOUNT-UI-001"
+      ],
+      "parameterized": false,
+      "executionStatus": "PASS",
+      "executionStatusSource": "AUTO",
+      "executionStatusAt": "2026-11-25T16:46:49",
+      "executionStatusComment": null,
+      "acceptanceCriterionId": 1037,
+      "acId": "AC-08",
+      "featureDbId": 122,
+      "featureId": "REQ-EDIT_REL-008",
+      "featureTitle": "Бухгалтерська назва та вартість партії ресурсу",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Відкрити Отримання; обрати власного постачальника й ресурс; кількість 3.",
+          "expectedText": "Форма готова; сума опціональна."
+        },
+        {
+          "stepOrder": 2,
+          "actionText": "1234.56; 0.01; 0.00; кожне значення окремо зберегти",
+          "expectedText": "Повторний GET: paidAmount документа й партії дорівнює введеній сумі; кількість 3; delta залишку +3; контрольний склад=7, sender=100, сторонній ресурс=11."
+        }
+      ],
+      "createdAt": "2026-11-25T14:38:35.840007",
+      "updatedAt": "2026-11-25T14:56:22.106971"
+    },
+    {
+      "id": 2474,
+      "testId": "TC-REL-AMOUNT-UI-002",
+      "title": "Посимвольне введення суми з комою",
+      "description": "src/test/java/com/erp/tests/ui/RelocationAmountSeparatorsUiTest.java#typeComma",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "UI",
+      "preconditions": "ERP dev; ADMIN; власні parent/sender/recipient/control/supplier та два ресурси через ReceivedDateFixture; tracked cleanup і GET active=false.",
+      "testData": "1234,56; 0,01; 0,00; кожне значення окремо зберегти",
+      "expectedResult": "Повторний GET: paidAmount документа й партії дорівнює введеній сумі; кількість 3; delta залишку +3; контрольний склад=7, sender=100, сторонній ресурс=11.",
+      "tags": "relocation,receipt,amount,separators,clipboard,automated",
+      "author": "ai-mcp",
+      "jiraIssueKey": null,
+      "dependencies": null,
+      "automation": true,
+      "apiAutomationIds": [],
+      "uiAutomationIds": [
+        "TC-REL-AMOUNT-UI-002"
+      ],
+      "parameterized": false,
+      "executionStatus": "PASS",
+      "executionStatusSource": "AUTO",
+      "executionStatusAt": "2026-11-25T16:45:58",
+      "executionStatusComment": null,
+      "acceptanceCriterionId": 1037,
+      "acId": "AC-08",
+      "featureDbId": 122,
+      "featureId": "REQ-EDIT_REL-008",
+      "featureTitle": "Бухгалтерська назва та вартість партії ресурсу",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Відкрити Отримання; обрати власного постачальника й ресурс; кількість 3.",
+          "expectedText": "Форма готова; сума опціональна."
+        },
+        {
+          "stepOrder": 2,
+          "actionText": "1234,56; 0,01; 0,00; кожне значення окремо зберегти",
+          "expectedText": "Повторний GET: paidAmount документа й партії дорівнює введеній сумі; кількість 3; delta залишку +3; контрольний склад=7, sender=100, сторонній ресурс=11."
+        }
+      ],
+      "createdAt": "2026-11-25T14:38:42.804198",
+      "updatedAt": "2026-11-25T14:56:22.258521"
+    },
+    {
+      "id": 2475,
+      "testId": "TC-REL-AMOUNT-UI-003",
+      "title": "Копіпаст суми з крапкою через буфер обміну",
+      "description": "src/test/java/com/erp/tests/ui/RelocationAmountSeparatorsUiTest.java#pasteDot",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "UI",
+      "preconditions": "ERP dev; ADMIN; власні parent/sender/recipient/control/supplier та два ресурси через ReceivedDateFixture; tracked cleanup і GET active=false.",
+      "testData": "Ctrl+C/Ctrl+V: 1234.56; 0.01; 0.00; кожне значення окремо зберегти",
+      "expectedResult": "Повторний GET: paidAmount документа й партії дорівнює введеній сумі; кількість 3; delta залишку +3; контрольний склад=7, sender=100, сторонній ресурс=11.",
+      "tags": "relocation,receipt,amount,separators,clipboard,automated",
+      "author": "ai-mcp",
+      "jiraIssueKey": null,
+      "dependencies": null,
+      "automation": true,
+      "apiAutomationIds": [],
+      "uiAutomationIds": [
+        "TC-REL-AMOUNT-UI-003"
+      ],
+      "parameterized": false,
+      "executionStatus": "PASS",
+      "executionStatusSource": "AUTO",
+      "executionStatusAt": "2026-11-25T16:44:55",
+      "executionStatusComment": null,
+      "acceptanceCriterionId": 1038,
+      "acId": "AC-09",
+      "featureDbId": 122,
+      "featureId": "REQ-EDIT_REL-008",
+      "featureTitle": "Бухгалтерська назва та вартість партії ресурсу",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Відкрити Отримання; обрати власного постачальника й ресурс; кількість 3.",
+          "expectedText": "Форма готова; сума опціональна."
+        },
+        {
+          "stepOrder": 2,
+          "actionText": "Ctrl+C/Ctrl+V: 1234.56; 0.01; 0.00; кожне значення окремо зберегти",
+          "expectedText": "Повторний GET: paidAmount документа й партії дорівнює введеній сумі; кількість 3; delta залишку +3; контрольний склад=7, sender=100, сторонній ресурс=11."
+        }
+      ],
+      "createdAt": "2026-11-25T14:38:49.824908",
+      "updatedAt": "2026-11-25T14:56:22.428842"
+    },
+    {
+      "id": 2476,
+      "testId": "TC-REL-AMOUNT-UI-004",
+      "title": "Копіпаст суми з комою через буфер обміну",
+      "description": "src/test/java/com/erp/tests/ui/RelocationAmountSeparatorsUiTest.java#pasteComma",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "UI",
+      "preconditions": "ERP dev; ADMIN; власні parent/sender/recipient/control/supplier та два ресурси через ReceivedDateFixture; tracked cleanup і GET active=false.",
+      "testData": "Ctrl+C/Ctrl+V: 1234,56; 0,01; 0,00; кожне значення окремо зберегти",
+      "expectedResult": "Повторний GET: paidAmount документа й партії дорівнює введеній сумі; кількість 3; delta залишку +3; контрольний склад=7, sender=100, сторонній ресурс=11.",
+      "tags": "relocation,receipt,amount,separators,clipboard,automated",
+      "author": "ai-mcp",
+      "jiraIssueKey": null,
+      "dependencies": null,
+      "automation": true,
+      "apiAutomationIds": [],
+      "uiAutomationIds": [
+        "TC-REL-AMOUNT-UI-004"
+      ],
+      "parameterized": false,
+      "executionStatus": "PASS",
+      "executionStatusSource": "AUTO",
+      "executionStatusAt": "2026-11-25T16:44:07",
+      "executionStatusComment": null,
+      "acceptanceCriterionId": 1038,
+      "acId": "AC-09",
+      "featureDbId": 122,
+      "featureId": "REQ-EDIT_REL-008",
+      "featureTitle": "Бухгалтерська назва та вартість партії ресурсу",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Відкрити Отримання; обрати власного постачальника й ресурс; кількість 3.",
+          "expectedText": "Форма готова; сума опціональна."
+        },
+        {
+          "stepOrder": 2,
+          "actionText": "Ctrl+C/Ctrl+V: 1234,56; 0,01; 0,00; кожне значення окремо зберегти",
+          "expectedText": "Повторний GET: paidAmount документа й партії дорівнює введеній сумі; кількість 3; delta залишку +3; контрольний склад=7, sender=100, сторонній ресурс=11."
+        }
+      ],
+      "createdAt": "2026-11-25T14:38:56.694558",
+      "updatedAt": "2026-11-25T14:56:22.59355"
+    },
+    {
+      "id": 2477,
+      "testId": "TC-REL-AMOUNT-UI-005",
+      "title": "Підсумок змішаних роздільників і очищення",
+      "description": "src/test/java/com/erp/tests/ui/RelocationAmountSeparatorsUiTest.java#mixedSeparatorsRecalculateAndClearTotal",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "UI",
+      "preconditions": "ERP dev; ADMIN; власні parent/sender/recipient/control/supplier та два ресурси через ReceivedDateFixture; tracked cleanup і GET active=false.",
+      "testData": "1200,10 + 300.20 = 1500.30; очистити перший рядок, потім другий",
+      "expectedResult": "1200,10 + 300.20 = 1500.30; очистити перший рядок, потім другий; сторонні залишки незмінні.",
+      "tags": "relocation,receipt,amount,separators,clipboard,automated",
+      "author": "ai-mcp",
+      "jiraIssueKey": null,
+      "dependencies": null,
+      "automation": true,
+      "apiAutomationIds": [],
+      "uiAutomationIds": [
+        "TC-REL-AMOUNT-UI-005"
+      ],
+      "parameterized": false,
+      "executionStatus": "PASS",
+      "executionStatusSource": "AUTO",
+      "executionStatusAt": "2026-11-25T16:43:55",
+      "executionStatusComment": null,
+      "acceptanceCriterionId": 1039,
+      "acId": "AC-10",
+      "featureDbId": 122,
+      "featureId": "REQ-EDIT_REL-008",
+      "featureTitle": "Бухгалтерська назва та вартість партії ресурсу",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Відкрити Отримання; обрати власного постачальника й ресурс; кількість 3.",
+          "expectedText": "Форма готова; сума опціональна."
+        },
+        {
+          "stepOrder": 2,
+          "actionText": "1200,10 + 300.20 = 1500.30; очистити перший рядок, потім другий",
+          "expectedText": "1200,10 + 300.20 = 1500.30; очистити перший рядок, потім другий; сторонні залишки незмінні."
+        }
+      ],
+      "createdAt": "2026-11-25T14:39:03.257743",
+      "updatedAt": "2026-11-25T14:56:22.705677"
+    },
+    {
+      "id": 2478,
+      "testId": "TC-REL-AMOUNT-UI-006",
+      "title": "Копіпаст замінює виділення та додає дробову частину",
+      "description": "src/test/java/com/erp/tests/ui/RelocationAmountSeparatorsUiTest.java#pasteReplacesSelectionAndAppendsFraction",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "UI",
+      "preconditions": "ERP dev; ADMIN; власні parent/sender/recipient/control/supplier та два ресурси через ReceivedDateFixture; tracked cleanup і GET active=false.",
+      "testData": "Замінити 999.99 на 12,34; окремо дописати ,34 через Ctrl+V після 12",
+      "expectedResult": "Замінити 999.99 на 12,34; окремо дописати ,34 через Ctrl+V після 12; сторонні залишки незмінні.",
+      "tags": "relocation,receipt,amount,separators,clipboard,automated",
+      "author": "ai-mcp",
+      "jiraIssueKey": null,
+      "dependencies": null,
+      "automation": true,
+      "apiAutomationIds": [],
+      "uiAutomationIds": [
+        "TC-REL-AMOUNT-UI-006"
+      ],
+      "parameterized": false,
+      "executionStatus": "PASS",
+      "executionStatusSource": "AUTO",
+      "executionStatusAt": "2026-11-25T16:45:44",
+      "executionStatusComment": null,
+      "acceptanceCriterionId": 1038,
+      "acId": "AC-09",
+      "featureDbId": 122,
+      "featureId": "REQ-EDIT_REL-008",
+      "featureTitle": "Бухгалтерська назва та вартість партії ресурсу",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Відкрити Отримання; обрати власного постачальника й ресурс; кількість 3.",
+          "expectedText": "Форма готова; сума опціональна."
+        },
+        {
+          "stepOrder": 2,
+          "actionText": "Замінити 999.99 на 12,34; окремо дописати ,34 через Ctrl+V після 12",
+          "expectedText": "Замінити 999.99 на 12,34; окремо дописати ,34 через Ctrl+V після 12; сторонні залишки незмінні."
+        }
+      ],
+      "createdAt": "2026-11-25T14:39:09.975427",
+      "updatedAt": "2026-11-25T14:56:22.835333"
+    },
+    {
+      "id": 2479,
+      "testId": "TC-REL-AMOUNT-UI-007",
+      "title": "Нечисловий копіпаст не пошкоджує валідну суму",
+      "description": "src/test/java/com/erp/tests/ui/RelocationAmountSeparatorsUiTest.java#invalidPastePreservesValidAmount",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "UI",
+      "preconditions": "ERP dev; ADMIN; власні parent/sender/recipient/control/supplier та два ресурси через ReceivedDateFixture; tracked cleanup і GET active=false.",
+      "testData": "Ввести 12,34; виділити все і вставити abc; сума й підсумок залишаються 12.34",
+      "expectedResult": "Ввести 12,34; виділити все і вставити abc; сума й підсумок залишаються 12.34; сторонні залишки незмінні.",
+      "tags": "relocation,receipt,amount,separators,clipboard,automated",
+      "author": "ai-mcp",
+      "jiraIssueKey": null,
+      "dependencies": null,
+      "automation": true,
+      "apiAutomationIds": [],
+      "uiAutomationIds": [
+        "TC-REL-AMOUNT-UI-007"
+      ],
+      "parameterized": false,
+      "executionStatus": "PASS",
+      "executionStatusSource": "AUTO",
+      "executionStatusAt": "2026-11-25T16:43:41",
+      "executionStatusComment": null,
+      "acceptanceCriterionId": 1039,
+      "acId": "AC-10",
+      "featureDbId": 122,
+      "featureId": "REQ-EDIT_REL-008",
+      "featureTitle": "Бухгалтерська назва та вартість партії ресурсу",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Відкрити Отримання; обрати власного постачальника й ресурс; кількість 3.",
+          "expectedText": "Форма готова; сума опціональна."
+        },
+        {
+          "stepOrder": 2,
+          "actionText": "Ввести 12,34; виділити все і вставити abc; сума й підсумок залишаються 12.34",
+          "expectedText": "Ввести 12,34; виділити все і вставити abc; сума й підсумок залишаються 12.34; сторонні залишки незмінні."
+        }
+      ],
+      "createdAt": "2026-11-25T14:39:16.843424",
+      "updatedAt": "2026-11-25T14:56:22.984201"
+    }
+  ],
+  "readbackVerified": true
+}

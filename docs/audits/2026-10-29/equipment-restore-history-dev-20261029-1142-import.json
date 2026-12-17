@@ -1,0 +1,51 @@
+{
+  "projectId": 1,
+  "remoteRunId": "equipment-restore-history-dev-20261029-1142",
+  "environment": "dev",
+  "suite": "equipment-restore-history",
+  "runName": "Повернення зі списання — equipment-restore-history-dev-20261029-1142",
+  "results": [
+    {
+      "testCaseId": "TC-EQRH-API-003",
+      "status": "PASS",
+      "durationMs": 8423,
+      "executedAt": "2026-10-29T11:41:47",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-EQRH-API-005",
+      "status": "FAIL",
+      "durationMs": 6420,
+      "executedAt": "2026-10-29T11:42:04",
+      "errorMessage": "Дефект dev: два конкурентні PUT equipment/2625/status {status:AVAILABLE,comment:eqcomment-908285e6} зі спільного RETIRED snapshot повернули 200/200. Перекриття запитів 387.655 мс. Історія одиниці: 2→4 записи; історія локації 6505: 3→5. Два ADDED з повідомленням повернення о 2026-10-29T09:42:09.675Z і .685Z замість одного. Статус AVAILABLE, контрольна одиниця незмінна; cleanup підтверджений. Докази: docs/audits/2026-10-29/equipment-restore-history-dev-20261029-1142-evidence/attachments.json."
+    },
+    {
+      "testCaseId": "TC-EQRH-API-002",
+      "status": "PASS",
+      "durationMs": 8836,
+      "executedAt": "2026-10-29T11:42:22",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-EQRH-API-004",
+      "status": "PASS",
+      "durationMs": 8564,
+      "executedAt": "2026-10-29T11:42:42",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-EQRH-API-001",
+      "status": "PASS",
+      "durationMs": 13352,
+      "executedAt": "2026-10-29T11:43:20",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-EQRH-UI-001",
+      "status": "PASS",
+      "durationMs": 18452,
+      "executedAt": "2026-10-29T11:43:41",
+      "errorMessage": null
+    }
+  ]
+}

@@ -1,0 +1,103 @@
+{
+  "id": 232,
+  "name": "AUTO Списання МШП — Excel / dev / mshp-excel-dev-20261028-01",
+  "status": "COMPLETED",
+  "environment": "dev",
+  "version": null,
+  "assignee": "autotest",
+  "testPlanId": 60,
+  "testPlanName": "AUTO TP REQ-MSHP-EXCEL",
+  "startedAt": "2026-10-28T09:05:28.454729",
+  "completedAt": "2026-10-28T09:05:28.752321",
+  "createdAt": "2026-10-28T09:05:28.454856",
+  "items": [
+    {
+      "id": 19554,
+      "testId": "TC-MSHP-XLSX-UI-001",
+      "title": "Завантаження Excel та точний вміст без зміни даних",
+      "status": "FAIL",
+      "actualResult": "Initial test implementation issue, corrected for subsequent run. Error {\n  message='InvalidSelectorError: Error while parsing selector `button[name=/(?i)(експорт.*excel|excel.*експорт)/i]`: Invalid regular expression: /(?i)(експорт.*excel|excel.*експорт)/i: Invalid group\n    at readRegularExpression (<anonymous>:2600:13)\n    at readAttribute (<anonymous>:2646:15)\n    at parseAttributeSelector (<anonymous>:2688:28)\n    at Object.queryAll (<anonymous>:3167:22)\n    at InjectedScript._queryEngineAll",
+      "comment": null,
+      "defectId": null,
+      "automationTestId": "TC-MSHP-XLSX-UI-001",
+      "executedAt": "2026-10-28T10:59:32.858"
+    },
+    {
+      "id": 19555,
+      "testId": "TC-MSHP-XLSX-UI-002",
+      "title": "Пошук ресурсу переноситься до Excel",
+      "status": "FAIL",
+      "actualResult": "Initial test implementation issue, corrected for subsequent run. Error {\n  message='InvalidSelectorError: Error while parsing selector `button[name=/(?i)(експорт.*excel|excel.*експорт)/i]`: Invalid regular expression: /(?i)(експорт.*excel|excel.*експорт)/i: Invalid group\n    at readRegularExpression (<anonymous>:2600:13)\n    at readAttribute (<anonymous>:2646:15)\n    at parseAttributeSelector (<anonymous>:2688:28)\n    at Object.queryAll (<anonymous>:3167:22)\n    at InjectedScript._queryEngineAll",
+      "comment": null,
+      "defectId": null,
+      "automationTestId": "TC-MSHP-XLSX-UI-002",
+      "executedAt": "2026-10-28T10:59:52.821"
+    },
+    {
+      "id": 19556,
+      "testId": "TC-MSHP-XLSX-UI-003",
+      "title": "Категорії та локації застосовуються до Excel",
+      "status": "FAIL",
+      "actualResult": "Initial test implementation issue, corrected for subsequent run. Error {\n  message='InvalidSelectorError: Error while parsing selector `button[name=/(?i)(експорт.*excel|excel.*експорт)/i]`: Invalid regular expression: /(?i)(експорт.*excel|excel.*експорт)/i: Invalid group\n    at readRegularExpression (<anonymous>:2600:13)\n    at readAttribute (<anonymous>:2646:15)\n    at parseAttributeSelector (<anonymous>:2688:28)\n    at Object.queryAll (<anonymous>:3167:22)\n    at InjectedScript._queryEngineAll",
+      "comment": null,
+      "defectId": null,
+      "automationTestId": "TC-MSHP-XLSX-UI-003",
+      "executedAt": "2026-10-28T10:59:22.063"
+    },
+    {
+      "id": 19557,
+      "testId": "TC-MSHP-XLSX-UI-004",
+      "title": "Період із включними межами та день без записів",
+      "status": "FAIL",
+      "actualResult": "Initial test implementation issue, corrected for subsequent run. Error {\n  message='InvalidSelectorError: Error while parsing selector `button[name=/(?i)(експорт.*excel|excel.*експорт)/i]`: Invalid regular expression: /(?i)(експорт.*excel|excel.*експорт)/i: Invalid group\n    at readRegularExpression (<anonymous>:2600:13)\n    at readAttribute (<anonymous>:2646:15)\n    at parseAttributeSelector (<anonymous>:2688:28)\n    at Object.queryAll (<anonymous>:3167:22)\n    at InjectedScript._queryEngineAll",
+      "comment": null,
+      "defectId": null,
+      "automationTestId": "TC-MSHP-XLSX-UI-004",
+      "executedAt": "2026-10-28T10:59:48.656"
+    },
+    {
+      "id": 19558,
+      "testId": "TC-MSHP-XLSX-UI-005",
+      "title": "Перетин та скидання фільтрів",
+      "status": "FAIL",
+      "actualResult": "Initial test implementation issue, corrected for subsequent run. Error {\n  message='InvalidSelectorError: Error while parsing selector `button[name=/(?i)(експорт.*excel|excel.*експорт)/i]`: Invalid regular expression: /(?i)(експорт.*excel|excel.*експорт)/i: Invalid group\n    at readRegularExpression (<anonymous>:2600:13)\n    at readAttribute (<anonymous>:2646:15)\n    at parseAttributeSelector (<anonymous>:2688:28)\n    at Object.queryAll (<anonymous>:3167:22)\n    at InjectedScript._queryEngineAll",
+      "comment": null,
+      "defectId": null,
+      "automationTestId": "TC-MSHP-XLSX-UI-005",
+      "executedAt": "2026-10-28T10:59:27.71"
+    },
+    {
+      "id": 19559,
+      "testId": "TC-MSHP-XLSX-UI-006",
+      "title": "Порожня вибірка не експортує сторонні записи",
+      "status": "FAIL",
+      "actualResult": "Initial test implementation issue, corrected for subsequent run. Locator expected to be visible\nCall log:\n  - Locator.expect with timeout 5000ms\n  - waiting for getByText(\"Записів не знайдено\", new Page.GetByTextOptions().setExact(true))",
+      "comment": null,
+      "defectId": null,
+      "automationTestId": "TC-MSHP-XLSX-UI-006",
+      "executedAt": "2026-10-28T10:59:41.017"
+    },
+    {
+      "id": 19560,
+      "testId": "TC-MSHP-XLSX-UI-007",
+      "title": "Excel із другої сторінки містить усю вибірку",
+      "status": "FAIL",
+      "actualResult": "Initial test implementation issue, corrected for subsequent run. Error {\n  message='Timeout 30000ms exceeded.\n  name='TimeoutError\n  stack='TimeoutError: Timeout 30000ms exceeded.\n    at ProgressController.run (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-10498493586266942842\\package\\lib\\server\\progress.js:75:26)\n    at Frame.click (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-10498493586266942842\\package\\lib\\server\\frames.js:1021:23)\n    at FrameDispatcher.click (C:\\Users\\gigam\\AppDat",
+      "comment": null,
+      "defectId": null,
+      "automationTestId": "TC-MSHP-XLSX-UI-007",
+      "executedAt": "2026-10-28T10:59:56.921"
+    },
+    {
+      "id": 19561,
+      "testId": "TC-MSHP-XLSX-UI-008",
+      "title": "Доступ Бухгалтера й заборона користувачу без права",
+      "status": "FAIL",
+      "actualResult": "Initial test implementation issue, corrected for subsequent run. Error {\n  message='InvalidSelectorError: Error while parsing selector `button[name=/(?i)(експорт.*excel|excel.*експорт)/i]`: Invalid regular expression: /(?i)(експорт.*excel|excel.*експорт)/i: Invalid group\n    at readRegularExpression (<anonymous>:2600:13)\n    at readAttribute (<anonymous>:2646:15)\n    at parseAttributeSelector (<anonymous>:2688:28)\n    at Object.queryAll (<anonymous>:3167:22)\n    at InjectedScript._queryEngineAll",
+      "comment": null,
+      "defectId": null,
+      "automationTestId": "TC-MSHP-XLSX-UI-008",
+      "executedAt": "2026-10-28T10:59:07.855"
+    }
+  ]
+}

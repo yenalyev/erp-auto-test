@@ -1,0 +1,56 @@
+{
+  "id": 2367,
+  "testId": "TC-NSP-OUT-API-006",
+  "title": "Сумісні одночасні виробництва обладнання",
+  "description": "Автотест NonSeriesOutputApiTest#compatibleOutputs, REQ-NSP-OUTPUT AC-06. Початкові докази: docs/audits/2026-10-29/nsp-output-20261029-report.md. Окремий ретест 2026-10-30: docs/audits/2026-10-30/nsp-equipment-race-retest-20261030-report.md. Результат береться з фактичного прогону; очікування не змінюються під реалізацію.",
+  "priority": "HIGH",
+  "severity": "MAJOR",
+  "status": "ACTIVE",
+  "testType": "FUNCTIONAL",
+  "preconditions": "ERP dev. ADMIN створює власні динамічні A/control з PRODUCE/EQUIPMENT, сировину20/9 та категорію. Cleanup лише власних ID з повторним GET. Для обох запитів обрати ту саму ще відсутню модель з унікальною назвою цього прогону та ту саму власну категорію. Авторизацію прогріти до бар’єра.",
+  "testData": "A: raw=20; контрольна C: той самий raw=9. Два EQUIPMENT POST: одна нова modelName, одна categoryId, amount=2 кожен, workerQty=1, витрата raw=3 на одиницю. Серійні номери унікальні та не перетинаються: A1/A2 і B1/B2. Усі storage/resource/category ID отримані з fixtures.",
+  "expectedResult": "Два збережені результати, raw=8, чотири різні інвентарні номери, контроль=9.",
+  "tags": null,
+  "author": "ai-mcp",
+  "jiraIssueKey": null,
+  "dependencies": null,
+  "automation": true,
+  "apiAutomationIds": [
+    "TC-NSP-OUT-API-006"
+  ],
+  "uiAutomationIds": [],
+  "parameterized": false,
+  "executionStatus": "FAIL",
+  "executionStatusSource": "AUTO",
+  "executionStatusAt": "2026-10-29T17:36:09",
+  "executionStatusComment": null,
+  "acceptanceCriterionId": 976,
+  "acId": "AC-06",
+  "featureDbId": 193,
+  "featureId": "REQ-NSP-OUTPUT",
+  "featureTitle": "Несерійне виробництво — місце збереження результату",
+  "steps": [
+    {
+      "stepOrder": 1,
+      "actionText": "Підготувати власні A/C та сировину20/9, категорію; сформувати два payload тієї самої нової моделі з різними серійними номерами.",
+      "expectedText": "Модель ще не існує, загальна потрібна сировина12 не перевищує20; обидва запити валідні."
+    },
+    {
+      "stepOrder": 2,
+      "actionText": "Після прогріву сесії одночасно відправити два POST /non-series-production через barrier; зафіксувати початок/кінець і перевірити перекриття.",
+      "expectedText": "Системного HTTP500 немає; успіх або контрольований409, який можна безпечно повторити після GET."
+    },
+    {
+      "stepOrder": 3,
+      "actionText": "За409 повторити лише відхилений запит після GET. Повторно прочитати виробництва, обладнання та залишки.",
+      "expectedText": "Два збережені результати, raw=8, чотири різні інвентарні номери, контроль=9."
+    },
+    {
+      "stepOrder": 4,
+      "actionText": "Прибрати тільки власні дані й повторити GET видалених виробництв/обладнання та архівованих ресурсів/локацій.",
+      "expectedText": "Cleanup підтверджений; чужі дані не змінені."
+    }
+  ],
+  "createdAt": "2026-10-29T15:21:40.068853",
+  "updatedAt": "2026-10-30T11:35:47.100804"
+}

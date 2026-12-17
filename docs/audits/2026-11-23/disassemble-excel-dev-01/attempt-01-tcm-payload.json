@@ -1,0 +1,23 @@
+{
+  "remoteRunId": "disassemble-excel-dev-20261123-attempt-01",
+  "projectId": 1,
+  "runName": "Disassemble Excel dev 2026-11-23 attempt-01 before column clarification",
+  "environment": "dev",
+  "suite": "disassemble-excel-export",
+  "results": [
+    {
+      "testCaseId": "TC-DIS-XLSX-UI-002",
+      "status": "FAIL",
+      "durationMs": 8750,
+      "executedAt": "2026-11-23T14:27:10.987000",
+      "errorMessage": "First attempt: assertion required batch number. User subsequently confirmed that batch number and technological map are not required. Test oracle corrected; this is not a confirmed product defect. [Exactly one exported record for batch dis-xlsx-5d59ad97-A] \r\nExpected size: 1 but was: 0 in:\r\n[]"
+    },
+    {
+      "testCaseId": "TC-DIS-XLSX-UI-001",
+      "status": "PASS",
+      "durationMs": 2993,
+      "executedAt": "2026-11-23T14:27:19.872000",
+      "errorMessage": null
+    }
+  ]
+}

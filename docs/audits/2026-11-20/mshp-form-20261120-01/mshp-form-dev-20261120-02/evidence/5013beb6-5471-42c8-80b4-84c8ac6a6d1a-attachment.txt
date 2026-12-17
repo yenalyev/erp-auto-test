@@ -1,0 +1,16 @@
+HTTP/1.1 200 OK
+Cache-Control=no-cache, no-store, max-age=0, must-revalidate
+Content-Length=633
+Content-Type=application/json
+Date=Fri, 20 Nov 2026 14:53:23 GMT
+Expires=0
+Pragma=no-cache
+Strict-Transport-Security=max-age=31536000 ; includeSubDomains
+Vary=Origin
+Vary=Access-Control-Request-Method
+Vary=Access-Control-Request-Headers
+X-Content-Type-Options=nosniff
+X-Frame-Options=DENY
+X-Xss-Protection=0
+
+{"content":[{"id":128,"storage":{"id":7076,"name":"mshp-d7376461-b-loc_1795186360992_T1"},"date":"2026-11-20","operationType":"WRITE_OFF","actors":null,"reason":"mshp-d7376461 зношення","comment":"mshp-d7376461 списання","assets":[{"resource":{"id":6956,"name":"mshp-d7376461-gloves_1795186363879_T1"},"unit":{"id":1,"name":"штуки","shortName":"шт","active":true},"batches":[{"id":"f6f2a97e-9804-4b02-865e-14c28335d449","name":"mshp-d7376461-batch-E","amount":2.0}],"amount":2.0}],"createdBy":"vector","createdAt":"2026-11-20T14:52:56.704640Z"}],"page":{"size":100,"number":0,"totalElements":1,"totalPages":1}}

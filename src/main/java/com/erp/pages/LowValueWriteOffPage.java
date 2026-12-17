@@ -1,9 +1,12 @@
 package com.erp.pages;
 
+import com.erp.api.endpoints.ApiEndpointDefinition;
 import com.erp.utils.config.ConfigProvider;
 import com.microsoft.playwright.*;
 import com.microsoft.playwright.options.AriaRole;
+import io.qameta.allure.Step;
 
+import java.net.URI;
 import java.net.URLDecoder;
 import java.nio.charset.StandardCharsets;
 import java.util.List;
@@ -72,7 +75,8 @@ public class LowValueWriteOffPage {
 
     public static String url(Response r) { return URLDecoder.decode(r.url(), StandardCharsets.UTF_8); }
     public static boolean listResponse(Response r) {
-        return r.request().method().equals("GET") && r.url().contains("/low-value-resources?");
+        return r.request().method().equals("GET")
+                && URI.create(r.url()).getPath().endsWith(ApiEndpointDefinition.LOW_VALUE_WRITE_OFF_LIST.getPath());
     }
     public Response search(String name) {
         Response response = page.waitForResponse(r -> listResponse(r) && url(r).contains("resourceName=" + name),
@@ -80,14 +84,20 @@ public class LowValueWriteOffPage {
         assertThat(response.status()).isEqualTo(200);
         return response;
     }
-    public void selectLocations(List<String> names) {
-        Locator field = page.locator("div.space-y-1\\.5").filter(new Locator.FilterOptions()
-                .setHas(page.getByText("Локації", new Page.GetByTextOptions().setExact(true))));
-        field.getByRole(AriaRole.COMBOBOX).click();
-        for (String name : names) {
-            page.getByPlaceholder("Пошук...", new Page.GetByPlaceholderOptions().setExact(true)).fill(name);
-            page.getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName(name).setExact(true)).click();
-        }
-        page.keyboard().press("Escape");
+    @Step("Перевірити, що в основній області журналу немає поля «Локації»")
+    public void assertNoLocationDropdown() {
+        Locator content = page.getByRole(AriaRole.MAIN);
+        assertThat(content.getByText("Локації", new Locator.GetByTextOptions().setExact(true))).hasCount(0);
+    }
+
+    @Step("Вибрати в робочому просторі локацію {name} та дочекатися оновлення журналу")
+    public void selectWorkspace(long id, String name) {
+        var sidebar = new AppSidebarPage(page);
+        var parent = java.util.regex.Pattern.compile("[?&]parentStorageId=" + id + "(?:&|$)");
+        Response response = page.waitForResponse(r -> listResponse(r)
+                        && parent.matcher(r.url()).find(),
+                () -> sidebar.selectWorkspaceByName(name));
+        assertThat(response.status()).isEqualTo(200);
+        assertThat(sidebar.getSelectedLocationName()).contains(name);
     }
 }

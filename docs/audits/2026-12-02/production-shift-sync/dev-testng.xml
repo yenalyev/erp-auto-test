@@ -1,0 +1,615 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testng-results ignored="0" total="8" passed="3" failed="5" skipped="0">
+  <reporter-output>
+  </reporter-output>
+  <suite started-at="2026-12-02T17:33:46 EET" name="Production Shift Synchronization" finished-at="2026-12-02T17:35:04 EET" duration-ms="77478">
+    <groups>
+    </groups>
+    <test started-at="2026-12-02T17:33:46 EET" name="Production shift API and adjacent dictionary regression" finished-at="2026-12-02T17:34:34 EET" duration-ms="47785">
+      <class name="com.erp.tests.functional.shift.PlanningShiftSyncApiTest">
+        <test-method is-config="true" signature="baseTestClassSetup()[pri:0, instance:com.erp.tests.functional.shift.PlanningShiftSyncApiTest@3fcbc766]" started-at="2026-12-02T17:33:46 EET" name="baseTestClassSetup" finished-at="2026-12-02T17:33:46 EET" duration-ms="4" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- baseTestClassSetup -->
+        <test-method is-config="true" signature="setupFunctionalContext()[pri:0, instance:com.erp.tests.functional.shift.PlanningShiftSyncApiTest@3fcbc766]" started-at="2026-12-02T17:33:46 EET" name="setupFunctionalContext" finished-at="2026-12-02T17:33:46 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- setupFunctionalContext -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.shift.PlanningShiftSyncApiTest@3fcbc766]" started-at="2026-12-02T17:33:46 EET" name="testSetup" finished-at="2026-12-02T17:33:46 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method is-config="true" signature="prepareShifts()[pri:0, instance:com.erp.tests.functional.shift.PlanningShiftSyncApiTest@3fcbc766]" started-at="2026-12-02T17:33:46 EET" name="prepareShifts" finished-at="2026-12-02T17:33:59 EET" duration-ms="12404" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- prepareShifts -->
+        <test-method signature="dictionaryReadsCurrentPlanningDayAfterChanges()[pri:0, instance:com.erp.tests.functional.shift.PlanningShiftSyncApiTest@3fcbc766]" started-at="2026-12-02T17:33:59 EET" name="dictionaryReadsCurrentPlanningDayAfterChanges" finished-at="2026-12-02T17:34:06 EET" duration-ms="6802" status="FAIL">
+          <exception class="org.assertj.core.error.AssertJMultipleFailuresError">
+            <message>
+              <![CDATA[
+Multiple Failures (6 failures)
+-- failure 1 --
+[Початок зміни] 
+expected: 09:15
+ but was: 07:00
+at PlanningShiftSyncApiTest.lambda$verifyDictionaryDay$3(PlanningShiftSyncApiTest.java:85)
+-- failure 2 --
+[Завершення зміни] 
+expected: 15:45
+ but was: 19:00
+at PlanningShiftSyncApiTest.lambda$verifyDictionaryDay$3(PlanningShiftSyncApiTest.java:86)
+-- failure 3 --
+[Працівників у зміні] 
+expected: 1
+ but was: 0
+at PlanningShiftSyncApiTest.lambda$verifyDictionaryDay$3(PlanningShiftSyncApiTest.java:87)
+-- failure 4 --
+[Початок зміни] 
+expected: 10:20
+ but was: 07:00
+at PlanningShiftSyncApiTest.lambda$verifyDictionaryDay$3(PlanningShiftSyncApiTest.java:85)
+-- failure 5 --
+[Завершення зміни] 
+expected: 14:35
+ but was: 19:00
+at PlanningShiftSyncApiTest.lambda$verifyDictionaryDay$3(PlanningShiftSyncApiTest.java:86)
+-- failure 6 --
+[Працівників у зміні] 
+expected: 2
+ but was: 0
+at PlanningShiftSyncApiTest.lambda$verifyDictionaryDay$3(PlanningShiftSyncApiTest.java:87)]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[org.assertj.core.error.AssertJMultipleFailuresError: 
+Multiple Failures (6 failures)
+-- failure 1 --
+[Початок зміни] 
+expected: 09:15
+ but was: 07:00
+at PlanningShiftSyncApiTest.lambda$verifyDictionaryDay$3(PlanningShiftSyncApiTest.java:85)
+-- failure 2 --
+[Завершення зміни] 
+expected: 15:45
+ but was: 19:00
+at PlanningShiftSyncApiTest.lambda$verifyDictionaryDay$3(PlanningShiftSyncApiTest.java:86)
+-- failure 3 --
+[Працівників у зміні] 
+expected: 1
+ but was: 0
+at PlanningShiftSyncApiTest.lambda$verifyDictionaryDay$3(PlanningShiftSyncApiTest.java:87)
+-- failure 4 --
+[Початок зміни] 
+expected: 10:20
+ but was: 07:00
+at PlanningShiftSyncApiTest.lambda$verifyDictionaryDay$3(PlanningShiftSyncApiTest.java:85)
+-- failure 5 --
+[Завершення зміни] 
+expected: 14:35
+ but was: 19:00
+at PlanningShiftSyncApiTest.lambda$verifyDictionaryDay$3(PlanningShiftSyncApiTest.java:86)
+-- failure 6 --
+[Працівників у зміні] 
+expected: 2
+ but was: 0
+at PlanningShiftSyncApiTest.lambda$verifyDictionaryDay$3(PlanningShiftSyncApiTest.java:87)
+at com.erp.tests.functional.shift.PlanningShiftSyncApiTest.dictionaryReadsCurrentPlanningDayAfterChanges(PlanningShiftSyncApiTest.java:73)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:686)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
+at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
+at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:992)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)
+at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)
+at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+at org.testng.TestRunner.privateRun(TestRunner.java:739)
+at org.testng.TestRunner.run(TestRunner.java:614)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+at org.testng.TestNG.runSuites(TestNG.java:1112)
+at org.testng.TestNG.run(TestNG.java:1079)
+at org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:308)
+at org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:71)
+at org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:113)
+at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+]]>
+            </full-stacktrace>
+          </exception> <!-- org.assertj.core.error.AssertJMultipleFailuresError -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- dictionaryReadsCurrentPlanningDayAfterChanges -->
+        <test-method is-config="true" signature="cleanupShifts()[pri:0, instance:com.erp.tests.functional.shift.PlanningShiftSyncApiTest@3fcbc766]" started-at="2026-12-02T17:34:06 EET" name="cleanupShifts" finished-at="2026-12-02T17:34:11 EET" duration-ms="5237" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupShifts -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.shift.PlanningShiftSyncApiTest@3fcbc766]" started-at="2026-12-02T17:34:11 EET" name="testTeardown" finished-at="2026-12-02T17:34:11 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.shift.PlanningShiftSyncApiTest@3fcbc766]" started-at="2026-12-02T17:34:11 EET" name="testSetup" finished-at="2026-12-02T17:34:11 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method is-config="true" signature="prepareShifts()[pri:0, instance:com.erp.tests.functional.shift.PlanningShiftSyncApiTest@3fcbc766]" started-at="2026-12-02T17:34:11 EET" name="prepareShifts" finished-at="2026-12-02T17:34:12 EET" duration-ms="1310" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- prepareShifts -->
+        <test-method signature="dictionaryRejectsEditsForBothShiftSources()[pri:0, instance:com.erp.tests.functional.shift.PlanningShiftSyncApiTest@3fcbc766]" started-at="2026-12-02T17:34:12 EET" name="dictionaryRejectsEditsForBothShiftSources" finished-at="2026-12-02T17:34:15 EET" duration-ms="2445" status="FAIL">
+          <exception class="org.assertj.core.error.AssertJMultipleFailuresError">
+            <message>
+              <![CDATA[
+Multiple Failures (3 failures)
+-- failure 1 --
+[PUT /shifts для shift-sync-planning-14885] 
+Expecting actual:
+  200
+to be in:
+  [400, 403, 409, 422]
+at PlanningShiftSyncApiTest.lambda$verifyEditRejected$1(PlanningShiftSyncApiTest.java:64)
+-- failure 2 --
+[PUT /shifts для shift-sync-public-652011] 
+Expecting actual:
+  200
+to be in:
+  [400, 403, 409, 422]
+at PlanningShiftSyncApiTest.lambda$verifyEditRejected$1(PlanningShiftSyncApiTest.java:64)
+-- failure 3 --
+Expecting actual:
+  [ShiftResponse(id=374, name=shift-sync-planning-14885, description=dictionary edit, timeStart=06:20, timeEnd=13:50, workerQty=7),
+    ShiftResponse(id=375, name=shift-sync-public-652011, description=dictionary edit, timeStart=06:20, timeEnd=13:50, workerQty=7)]
+to contain exactly in any order:
+  [ShiftResponse(id=373, name=shift-sync-planning-14885, description=Створено підсистемою планування, timeStart=07:00, timeEnd=19:00, workerQty=0),
+    ShiftResponse(id=372, name=shift-sync-public-652011, description=autotest shift, timeStart=08:00, timeEnd=16:00, workerQty=4)]
+elements not found:
+  [ShiftResponse(id=373, name=shift-sync-planning-14885, description=Створено підсистемою планування, timeStart=07:00, timeEnd=19:00, workerQty=0),
+    ShiftResponse(id=372, name=shift-sync-public-652011, description=autotest shift, timeStart=08:00, timeEnd=16:00, workerQty=4)]
+and elements not expected:
+  [ShiftResponse(id=374, name=shift-sync-planning-14885, description=dictionary edit, timeStart=06:20, timeEnd=13:50, workerQty=7),
+    ShiftResponse(id=375, name=shift-sync-public-652011, description=dictionary edit, timeStart=06:20, timeEnd=13:50, workerQty=7)]
+at PlanningShiftSyncApiTest.lambda$dictionaryRejectsEditsForBothShiftSources$0(PlanningShiftSyncApiTest.java:51)]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[org.assertj.core.error.AssertJMultipleFailuresError: 
+Multiple Failures (3 failures)
+-- failure 1 --
+[PUT /shifts для shift-sync-planning-14885] 
+Expecting actual:
+  200
+to be in:
+  [400, 403, 409, 422]
+at PlanningShiftSyncApiTest.lambda$verifyEditRejected$1(PlanningShiftSyncApiTest.java:64)
+-- failure 2 --
+[PUT /shifts для shift-sync-public-652011] 
+Expecting actual:
+  200
+to be in:
+  [400, 403, 409, 422]
+at PlanningShiftSyncApiTest.lambda$verifyEditRejected$1(PlanningShiftSyncApiTest.java:64)
+-- failure 3 --
+Expecting actual:
+  [ShiftResponse(id=374, name=shift-sync-planning-14885, description=dictionary edit, timeStart=06:20, timeEnd=13:50, workerQty=7),
+    ShiftResponse(id=375, name=shift-sync-public-652011, description=dictionary edit, timeStart=06:20, timeEnd=13:50, workerQty=7)]
+to contain exactly in any order:
+  [ShiftResponse(id=373, name=shift-sync-planning-14885, description=Створено підсистемою планування, timeStart=07:00, timeEnd=19:00, workerQty=0),
+    ShiftResponse(id=372, name=shift-sync-public-652011, description=autotest shift, timeStart=08:00, timeEnd=16:00, workerQty=4)]
+elements not found:
+  [ShiftResponse(id=373, name=shift-sync-planning-14885, description=Створено підсистемою планування, timeStart=07:00, timeEnd=19:00, workerQty=0),
+    ShiftResponse(id=372, name=shift-sync-public-652011, description=autotest shift, timeStart=08:00, timeEnd=16:00, workerQty=4)]
+and elements not expected:
+  [ShiftResponse(id=374, name=shift-sync-planning-14885, description=dictionary edit, timeStart=06:20, timeEnd=13:50, workerQty=7),
+    ShiftResponse(id=375, name=shift-sync-public-652011, description=dictionary edit, timeStart=06:20, timeEnd=13:50, workerQty=7)]
+at PlanningShiftSyncApiTest.lambda$dictionaryRejectsEditsForBothShiftSources$0(PlanningShiftSyncApiTest.java:51)
+at com.erp.tests.functional.shift.PlanningShiftSyncApiTest.dictionaryRejectsEditsForBothShiftSources(PlanningShiftSyncApiTest.java:48)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:686)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
+at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
+at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:992)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)
+at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)
+at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+at org.testng.TestRunner.privateRun(TestRunner.java:739)
+at org.testng.TestRunner.run(TestRunner.java:614)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+at org.testng.TestNG.runSuites(TestNG.java:1112)
+at org.testng.TestNG.run(TestNG.java:1079)
+at org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:308)
+at org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:71)
+at org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:113)
+at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+]]>
+            </full-stacktrace>
+          </exception> <!-- org.assertj.core.error.AssertJMultipleFailuresError -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- dictionaryRejectsEditsForBothShiftSources -->
+        <test-method is-config="true" signature="cleanupShifts()[pri:0, instance:com.erp.tests.functional.shift.PlanningShiftSyncApiTest@3fcbc766]" started-at="2026-12-02T17:34:15 EET" name="cleanupShifts" finished-at="2026-12-02T17:34:18 EET" duration-ms="3329" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupShifts -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.shift.PlanningShiftSyncApiTest@3fcbc766]" started-at="2026-12-02T17:34:18 EET" name="testTeardown" finished-at="2026-12-02T17:34:18 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="classTeardown()[pri:0, instance:com.erp.tests.functional.shift.PlanningShiftSyncApiTest@3fcbc766]" started-at="2026-12-02T17:34:18 EET" name="classTeardown" finished-at="2026-12-02T17:34:18 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- classTeardown -->
+      </class> <!-- com.erp.tests.functional.shift.PlanningShiftSyncApiTest -->
+      <class name="com.erp.tests.functional.shift.ShiftCrudApiTest">
+        <test-method is-config="true" signature="baseTestClassSetup()[pri:0, instance:com.erp.tests.functional.shift.ShiftCrudApiTest@796d33eb]" started-at="2026-12-02T17:34:18 EET" name="baseTestClassSetup" finished-at="2026-12-02T17:34:18 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- baseTestClassSetup -->
+        <test-method is-config="true" signature="setupFunctionalContext()[pri:0, instance:com.erp.tests.functional.shift.ShiftCrudApiTest@796d33eb]" started-at="2026-12-02T17:34:18 EET" name="setupFunctionalContext" finished-at="2026-12-02T17:34:18 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- setupFunctionalContext -->
+        <test-method is-config="true" signature="setupShiftTests()[pri:0, instance:com.erp.tests.functional.shift.ShiftCrudApiTest@796d33eb]" started-at="2026-12-02T17:34:18 EET" name="setupShiftTests" finished-at="2026-12-02T17:34:19 EET" depends-on-methods="com.erp.tests.BaseTest.baseTestClassSetup" duration-ms="956" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- setupShiftTests -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.shift.ShiftCrudApiTest@796d33eb]" started-at="2026-12-02T17:34:19 EET" name="testSetup" finished-at="2026-12-02T17:34:19 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="adminCanCreateReadDeleteShift()[pri:10, instance:com.erp.tests.functional.shift.ShiftCrudApiTest@796d33eb]" started-at="2026-12-02T17:34:19 EET" name="adminCanCreateReadDeleteShift" finished-at="2026-12-02T17:34:20 EET" duration-ms="1169" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- adminCanCreateReadDeleteShift -->
+        <test-method is-config="true" signature="deleteCreatedShift()[pri:0, instance:com.erp.tests.functional.shift.ShiftCrudApiTest@796d33eb]" started-at="2026-12-02T17:34:20 EET" name="deleteCreatedShift" finished-at="2026-12-02T17:34:20 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- deleteCreatedShift -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.shift.ShiftCrudApiTest@796d33eb]" started-at="2026-12-02T17:34:20 EET" name="testTeardown" finished-at="2026-12-02T17:34:20 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.shift.ShiftCrudApiTest@796d33eb]" started-at="2026-12-02T17:34:20 EET" name="testSetup" finished-at="2026-12-02T17:34:20 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="outsiderCannotCreateShiftOnOwner1()[pri:20, instance:com.erp.tests.functional.shift.ShiftCrudApiTest@796d33eb]" started-at="2026-12-02T17:34:20 EET" name="outsiderCannotCreateShiftOnOwner1" finished-at="2026-12-02T17:34:31 EET" duration-ms="11369" status="FAIL">
+          <exception class="java.lang.AssertionError">
+            <message>
+              <![CDATA[
+Expecting actual:
+  200
+to be in:
+  [403, 400]
+]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[java.lang.AssertionError: 
+Expecting actual:
+  200
+to be in:
+  [403, 400]
+
+at com.erp.tests.functional.shift.ShiftCrudApiTest.outsiderCannotCreateShiftOnOwner1(ShiftCrudApiTest.java:99)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:686)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
+at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
+at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:992)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)
+at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)
+at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+at org.testng.TestRunner.privateRun(TestRunner.java:739)
+at org.testng.TestRunner.run(TestRunner.java:614)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+at org.testng.TestNG.runSuites(TestNG.java:1112)
+at org.testng.TestNG.run(TestNG.java:1079)
+at org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:308)
+at org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:71)
+at org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:113)
+at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+]]>
+            </full-stacktrace>
+          </exception> <!-- java.lang.AssertionError -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- outsiderCannotCreateShiftOnOwner1 -->
+        <test-method is-config="true" signature="deleteCreatedShift()[pri:0, instance:com.erp.tests.functional.shift.ShiftCrudApiTest@796d33eb]" started-at="2026-12-02T17:34:31 EET" name="deleteCreatedShift" finished-at="2026-12-02T17:34:32 EET" duration-ms="578" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- deleteCreatedShift -->
+        <test-method is-config="true" signature="archiveOwnedLocations()[pri:0, instance:com.erp.tests.functional.shift.ShiftCrudApiTest@796d33eb]" started-at="2026-12-02T17:34:32 EET" name="archiveOwnedLocations" finished-at="2026-12-02T17:34:34 EET" duration-ms="1807" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- archiveOwnedLocations -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.shift.ShiftCrudApiTest@796d33eb]" started-at="2026-12-02T17:34:32 EET" name="testTeardown" finished-at="2026-12-02T17:34:32 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="classTeardown()[pri:0, instance:com.erp.tests.functional.shift.ShiftCrudApiTest@796d33eb]" started-at="2026-12-02T17:34:34 EET" name="classTeardown" finished-at="2026-12-02T17:34:34 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- classTeardown -->
+      </class> <!-- com.erp.tests.functional.shift.ShiftCrudApiTest -->
+    </test> <!-- Production shift API and adjacent dictionary regression -->
+    <test started-at="2026-12-02T17:34:34 EET" name="Production shift UI" finished-at="2026-12-02T17:35:04 EET" duration-ms="29648">
+      <class name="com.erp.tests.ui.PlanningShiftSyncUiTest">
+        <test-method is-config="true" signature="globalSetup()[pri:0, instance:com.erp.tests.ui.PlanningShiftSyncUiTest@52831a73]" started-at="2026-12-02T17:33:40 EET" name="globalSetup" finished-at="2026-12-02T17:33:46 EET" duration-ms="6469" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- globalSetup -->
+        <test-method is-config="true" signature="baseTestClassSetup()[pri:0, instance:com.erp.tests.ui.PlanningShiftSyncUiTest@52831a73]" started-at="2026-12-02T17:34:34 EET" name="baseTestClassSetup" finished-at="2026-12-02T17:34:34 EET" duration-ms="16" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- baseTestClassSetup -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.PlanningShiftSyncUiTest@52831a73]" started-at="2026-12-02T17:34:34 EET" name="testSetup" finished-at="2026-12-02T17:34:34 EET" duration-ms="64" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method is-config="true" signature="prepareShifts()[pri:0, instance:com.erp.tests.ui.PlanningShiftSyncUiTest@52831a73]" started-at="2026-12-02T17:34:34 EET" name="prepareShifts" finished-at="2026-12-02T17:34:36 EET" duration-ms="1850" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- prepareShifts -->
+        <test-method signature="bothShiftSourcesAreReadOnlyInProductionTab()[pri:0, instance:com.erp.tests.ui.PlanningShiftSyncUiTest@52831a73]" started-at="2026-12-02T17:34:36 EET" name="bothShiftSourcesAreReadOnlyInProductionTab" finished-at="2026-12-02T17:34:38 EET" duration-ms="2165" status="FAIL">
+          <exception class="org.assertj.core.error.AssertJMultipleFailuresError">
+            <message>
+              <![CDATA[
+Multiple Failures (1 failure)
+-- failure 1 --
+[Доступна дія редагування для shift-sync-public-675761] 
+Expecting value to be false but was true
+at PlanningShiftSyncUiTest.lambda$verifyEditUnavailable$6(PlanningShiftSyncUiTest.java:100)]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[org.assertj.core.error.AssertJMultipleFailuresError: 
+Multiple Failures (1 failure)
+-- failure 1 --
+[Доступна дія редагування для shift-sync-public-675761] 
+Expecting value to be false but was true
+at PlanningShiftSyncUiTest.lambda$verifyEditUnavailable$6(PlanningShiftSyncUiTest.java:100)
+at com.erp.tests.ui.PlanningShiftSyncUiTest.bothShiftSourcesAreReadOnlyInProductionTab(PlanningShiftSyncUiTest.java:53)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:686)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
+at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
+at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:992)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)
+at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)
+at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+at org.testng.TestRunner.privateRun(TestRunner.java:739)
+at org.testng.TestRunner.run(TestRunner.java:614)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+at org.testng.TestNG.runSuites(TestNG.java:1112)
+at org.testng.TestNG.run(TestNG.java:1079)
+at org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:308)
+at org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:71)
+at org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:113)
+at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+]]>
+            </full-stacktrace>
+          </exception> <!-- org.assertj.core.error.AssertJMultipleFailuresError -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- bothShiftSourcesAreReadOnlyInProductionTab -->
+        <test-method is-config="true" signature="cleanupShifts()[pri:0, instance:com.erp.tests.ui.PlanningShiftSyncUiTest@52831a73]" started-at="2026-12-02T17:34:38 EET" name="cleanupShifts" finished-at="2026-12-02T17:34:41 EET" duration-ms="3287" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupShifts -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.PlanningShiftSyncUiTest@52831a73]" started-at="2026-12-02T17:34:41 EET" name="uiTestTeardown" finished-at="2026-12-02T17:34:41 EET" duration-ms="5" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.PlanningShiftSyncUiTest@52831a73]" started-at="2026-12-02T17:34:41 EET" name="testTeardown" finished-at="2026-12-02T17:34:41 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.PlanningShiftSyncUiTest@52831a73]" started-at="2026-12-02T17:34:41 EET" name="testSetup" finished-at="2026-12-02T17:34:41 EET" duration-ms="66" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method is-config="true" signature="prepareShifts()[pri:0, instance:com.erp.tests.ui.PlanningShiftSyncUiTest@52831a73]" started-at="2026-12-02T17:34:41 EET" name="prepareShifts" finished-at="2026-12-02T17:34:43 EET" duration-ms="1287" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- prepareShifts -->
+        <test-method signature="productionTabDisplaysCurrentPlanningDayAfterReload()[pri:0, instance:com.erp.tests.ui.PlanningShiftSyncUiTest@52831a73]" started-at="2026-12-02T17:34:43 EET" name="productionTabDisplaysCurrentPlanningDayAfterReload" finished-at="2026-12-02T17:34:49 EET" duration-ms="6409" status="FAIL">
+          <exception class="org.assertj.core.error.AssertJMultipleFailuresError">
+            <message>
+              <![CDATA[
+Multiple Failures (2 failures)
+-- failure 1 --
+[Початок, завершення та кількість працівників після першого відкриття] 
+Expecting actual:
+  ["07:00", "19:00", "0"]
+to contain exactly (and in same order):
+  ["09:15", "15:45", "1"]
+but some elements were not found:
+  ["09:15", "15:45", "1"]
+and others were not expected:
+  ["07:00", "19:00", "0"]
+at PlanningShiftSyncUiTest.lambda$verifyDisplayedDay$7(PlanningShiftSyncUiTest.java:110)
+-- failure 2 --
+[Початок, завершення та кількість працівників після зміни в плануванні й перезавантаження] 
+Expecting actual:
+  ["07:00", "19:00", "0"]
+to contain exactly (and in same order):
+  ["10:20", "14:35", "2"]
+but some elements were not found:
+  ["10:20", "14:35", "2"]
+and others were not expected:
+  ["07:00", "19:00", "0"]
+at PlanningShiftSyncUiTest.lambda$verifyDisplayedDay$7(PlanningShiftSyncUiTest.java:110)]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[org.assertj.core.error.AssertJMultipleFailuresError: 
+Multiple Failures (2 failures)
+-- failure 1 --
+[Початок, завершення та кількість працівників після першого відкриття] 
+Expecting actual:
+  ["07:00", "19:00", "0"]
+to contain exactly (and in same order):
+  ["09:15", "15:45", "1"]
+but some elements were not found:
+  ["09:15", "15:45", "1"]
+and others were not expected:
+  ["07:00", "19:00", "0"]
+at PlanningShiftSyncUiTest.lambda$verifyDisplayedDay$7(PlanningShiftSyncUiTest.java:110)
+-- failure 2 --
+[Початок, завершення та кількість працівників після зміни в плануванні й перезавантаження] 
+Expecting actual:
+  ["07:00", "19:00", "0"]
+to contain exactly (and in same order):
+  ["10:20", "14:35", "2"]
+but some elements were not found:
+  ["10:20", "14:35", "2"]
+and others were not expected:
+  ["07:00", "19:00", "0"]
+at PlanningShiftSyncUiTest.lambda$verifyDisplayedDay$7(PlanningShiftSyncUiTest.java:110)
+at com.erp.tests.ui.PlanningShiftSyncUiTest.productionTabDisplaysCurrentPlanningDayAfterReload(PlanningShiftSyncUiTest.java:65)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:686)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
+at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
+at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:992)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)
+at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)
+at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+at org.testng.TestRunner.privateRun(TestRunner.java:739)
+at org.testng.TestRunner.run(TestRunner.java:614)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+at org.testng.TestNG.runSuites(TestNG.java:1112)
+at org.testng.TestNG.run(TestNG.java:1079)
+at org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:308)
+at org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:71)
+at org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:113)
+at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+]]>
+            </full-stacktrace>
+          </exception> <!-- org.assertj.core.error.AssertJMultipleFailuresError -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- productionTabDisplaysCurrentPlanningDayAfterReload -->
+        <test-method is-config="true" signature="cleanupShifts()[pri:0, instance:com.erp.tests.ui.PlanningShiftSyncUiTest@52831a73]" started-at="2026-12-02T17:34:49 EET" name="cleanupShifts" finished-at="2026-12-02T17:34:53 EET" duration-ms="4056" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupShifts -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.PlanningShiftSyncUiTest@52831a73]" started-at="2026-12-02T17:34:53 EET" name="uiTestTeardown" finished-at="2026-12-02T17:34:53 EET" duration-ms="6" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.PlanningShiftSyncUiTest@52831a73]" started-at="2026-12-02T17:34:53 EET" name="testTeardown" finished-at="2026-12-02T17:34:53 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="classTeardown()[pri:0, instance:com.erp.tests.ui.PlanningShiftSyncUiTest@52831a73]" started-at="2026-12-02T17:34:53 EET" name="classTeardown" finished-at="2026-12-02T17:34:53 EET" duration-ms="6" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- classTeardown -->
+        <test-method is-config="true" signature="globalTeardown()[pri:0, instance:com.erp.tests.ui.PlanningShiftSyncUiTest@52831a73]" started-at="2026-12-02T17:35:04 EET" name="globalTeardown" finished-at="2026-12-02T17:35:07 EET" duration-ms="2971" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- globalTeardown -->
+      </class> <!-- com.erp.tests.ui.PlanningShiftSyncUiTest -->
+      <class name="com.erp.tests.ui.CoverageGapUiSmokeTest">
+        <test-method is-config="true" signature="baseTestClassSetup()[pri:0, instance:com.erp.tests.ui.CoverageGapUiSmokeTest@1416ff46]" started-at="2026-12-02T17:34:53 EET" name="baseTestClassSetup" finished-at="2026-12-02T17:34:57 EET" duration-ms="3725" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- baseTestClassSetup -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.CoverageGapUiSmokeTest@1416ff46]" started-at="2026-12-02T17:34:57 EET" name="testSetup" finished-at="2026-12-02T17:34:57 EET" duration-ms="62" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="shiftsTabOpens()[pri:20, instance:com.erp.tests.ui.CoverageGapUiSmokeTest@1416ff46]" started-at="2026-12-02T17:34:57 EET" name="shiftsTabOpens" finished-at="2026-12-02T17:34:59 EET" duration-ms="1728" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- shiftsTabOpens -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.CoverageGapUiSmokeTest@1416ff46]" started-at="2026-12-02T17:34:59 EET" name="uiTestTeardown" finished-at="2026-12-02T17:34:59 EET" duration-ms="10" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.CoverageGapUiSmokeTest@1416ff46]" started-at="2026-12-02T17:34:59 EET" name="testTeardown" finished-at="2026-12-02T17:34:59 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.CoverageGapUiSmokeTest@1416ff46]" started-at="2026-12-02T17:34:59 EET" name="testSetup" finished-at="2026-12-02T17:34:59 EET" duration-ms="71" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="productionCreateFormHasShiftField()[pri:30, instance:com.erp.tests.ui.CoverageGapUiSmokeTest@1416ff46]" started-at="2026-12-02T17:34:59 EET" name="productionCreateFormHasShiftField" finished-at="2026-12-02T17:35:03 EET" duration-ms="4321" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- productionCreateFormHasShiftField -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.CoverageGapUiSmokeTest@1416ff46]" started-at="2026-12-02T17:35:04 EET" name="uiTestTeardown" finished-at="2026-12-02T17:35:04 EET" duration-ms="5" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.CoverageGapUiSmokeTest@1416ff46]" started-at="2026-12-02T17:35:04 EET" name="testTeardown" finished-at="2026-12-02T17:35:04 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="classTeardown()[pri:0, instance:com.erp.tests.ui.CoverageGapUiSmokeTest@1416ff46]" started-at="2026-12-02T17:35:04 EET" name="classTeardown" finished-at="2026-12-02T17:35:04 EET" duration-ms="5" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- classTeardown -->
+      </class> <!-- com.erp.tests.ui.CoverageGapUiSmokeTest -->
+    </test> <!-- Production shift UI -->
+  </suite> <!-- Production Shift Synchronization -->
+</testng-results>

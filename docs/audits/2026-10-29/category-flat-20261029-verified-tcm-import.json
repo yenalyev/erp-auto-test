@@ -1,0 +1,66 @@
+{
+  "projectId": 1,
+  "remoteRunId": "category-flat-20261029-verified",
+  "runName": "category-flat-20261029-verified",
+  "environment": "dev",
+  "suite": "category-filters",
+  "buildName": "erp-auto-test",
+  "results": [
+    {
+      "testCaseId": "TC-CAT-FLAT-UI-001",
+      "status": "PASS",
+      "durationMs": 8377,
+      "executedAt": "2026-10-29T12:12:03",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-CAT-FLAT-UI-002",
+      "status": "PASS",
+      "durationMs": 3344,
+      "executedAt": "2026-10-29T12:12:50",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-CAT-FLAT-UI-003",
+      "status": "PASS",
+      "durationMs": 10879,
+      "executedAt": "2026-10-29T12:09:54",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-CAT-FLAT-UI-004",
+      "status": "PASS",
+      "durationMs": 17658,
+      "executedAt": "2026-10-29T12:11:17",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-CAT-FLAT-UI-005",
+      "status": "FAIL",
+      "durationMs": 38470,
+      "executedAt": "2026-10-29T12:11:23",
+      "errorMessage": ": Error {\n  message='Timeout 30000ms exceeded.\n  name='TimeoutError\n  stack='TimeoutError: Timeout 30000ms exceeded.\n    at ProgressController.run (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-6726020436156234237\\package\\lib\\server\\progress.js:75:26)\n    at Frame._callOnElementOnceMatches (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-6726020436156234237\\package\\lib\\server\\frames.js:1482:23)\n    at Frame.innerText (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-6726020436156234237\\package\\lib\\server\\frames.js:1091:17)\n    at FrameDispatcher.innerText (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-6726020436156234237\\package\\lib\\server\\dispatchers\\frameDispatcher.js:187:32)\n    at FrameDispatcher._handleCommand (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-6726020436156234237\\package\\lib\\server\\dispatchers\\dispatcher.js:94:40)\n    at DispatcherConnection.dispatch (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-6726020436156234237\\package\\lib\\server\\dispatchers\\dispatcher.js:361:39)\n}\nCall log:\n-   - waiting for locator(\"internal:attr=[data-testid=\\\"resources-category-filter\\\"]\").locator(\"[data-slot='combobox-chip']\").first()"
+    },
+    {
+      "testCaseId": "TC-CAT-FLAT-UI-006",
+      "status": "FAIL",
+      "durationMs": 34630,
+      "executedAt": "2026-10-29T12:12:14",
+      "errorMessage": ": Timeout 30000ms exceeded"
+    },
+    {
+      "testCaseId": "TC-CAT-FLAT-UI-007",
+      "status": "FAIL",
+      "durationMs": 9382,
+      "executedAt": "2026-10-29T12:10:06",
+      "errorMessage": ": Locator expected to have count: 0\nReceived: 1\n\nCall log:\n  - Locator.expect with timeout 5000ms\n  - waiting for getByText(\"flat-cat-e5ca18af-product-3_1793268579254_T1\", new Page.GetByTextOptions().setExact(true))\n    8 × locator resolved to 1 element\n      - unexpected value \"1\""
+    },
+    {
+      "testCaseId": "TC-CAT-FLAT-UI-008",
+      "status": "FAIL",
+      "durationMs": 39303,
+      "executedAt": "2026-10-29T12:10:50",
+      "errorMessage": "\n                active\n              : Locator expected to be visible\nCall log:\n  - Locator.expect with timeout 5000ms\n  - waiting for getByText(\"flat-cat-e5ca18af-product-0_1793268577878_T1\", new Page.GetByTextOptions().setExact(true)).first()\n\n                sent\n              : Locator expected to be visible\nCall log:\n  - Locator.expect with timeout 5000ms\n  - waiting for getByText(\"flat-cat-e5ca18af-product-0_1793268577878_T1\", new Page.GetByTextOptions().setExact(true)).first()\n\n                received\n              : Locator expected to be visible\nCall log:\n  - Locator.expect with timeout 5000ms\n  - waiting for getByText(\"flat-cat-e5ca18af-product-0_1793268577878_T1\", new Page.GetByTextOptions().setExact(true)).first()\n\n                lost\n              : Locator expected to be visible\nCall log:\n  - Locator.expect with timeout 5000ms\n  - waiting for getByText(\"flat-cat-e5ca18af-product-0_1793268577878_T1\", new Page.GetByTextOptions().setExact(true)).first()"
+    }
+  ]
+}

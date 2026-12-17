@@ -1,0 +1,125 @@
+{
+  "id": 228,
+  "name": "AUTO Адаптивна таблиця — dev — проміжна перевірка: 4 PASS / 6 FAIL",
+  "status": "COMPLETED",
+  "environment": "dev",
+  "version": null,
+  "assignee": "autotest",
+  "testPlanId": 59,
+  "testPlanName": "AUTO TP REQ-REL-RESP",
+  "startedAt": "2026-10-27T16:39:49.905509",
+  "completedAt": "2026-10-27T16:39:50.36878",
+  "createdAt": "2026-10-27T16:39:49.90563",
+  "items": [
+    {
+      "id": 19530,
+      "testId": "TC-REL-RESP-UI-001",
+      "title": "Повна таблиця ≥1920",
+      "status": "FAIL",
+      "actualResult": "TEST HARNESS ERROR: Chromium accessibility role did not match visible native TH cells. Corrected in following run.\n['\\n                1920\\n              ']: Multiple Failures (21 failures)\n-- failure 1 --\n[Стовпець Надіслано на 1920] \nExpecting value to be true but was false\nat RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:125)\n-- failure 2 --\n[Стовпець Від на 1920] \nExpecting value to be true but was false\nat RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:125)\n-- failure 3 --\n[Стовпець До на 1920] \nExpecting value to be true but was false\nat RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:125)\n-- failure 4 --\n[Стовпець Ресурси на 1920] \nExpecting value to be true but was false\nat RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:125)\n-- failure 5 --\n[Стовпець № накладної на 1920] \nExpecting value to be true but was false\nat RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:125)\n-- failure 6 --\n[Стовпець Примітки на 1920] \nExpecting value to be true but was false\nat RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:125)\n-- failure 7 --\n[Повний текст після реального кліку] \nExpecting actual:\n  3.0\nto be greater than:\n  3.0\nat RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:162)\n-- failure 8 --\n[Стовпець Надіслано на 1920] \nExpecting value to be true but was false\nat RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:125)\n-- failure 9 --\n[Стовпець Від на 1920] \nExpecting value to be true but was false\nat RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:125)\n-- failure 10 --\n[Стовпець До на 1920] \nExpecting value to be true but was false\nat RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:125)\n-- failure 11 --\n[Стовпець Ресурси на 1920] \nExpecting value to be true but was false\nat RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:125)\n-- failure 12 --\n[Стовпець № накладної на 1920] \nExpecting value to be true but was false\nat RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:125)\n-- failure 13 --\n[Стовпець Примітки на 1920] \nExpecting value to be true but was false\nat RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:125)\n-- failure 14 --\n[Повний текст після реального кліку] \nExpecting actual:\n  3.0\nto be greater than:\n  3.0\nat RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:162)\n-- failure 15 --\n[Стовпець Надіслано на 1920] \nExpecting value to be true but was false\nat RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:125)\n-- failure 16 --\n[Стовпець Від на 1920] \nExpecting value to be true but was false\nat RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:125)\n-- failure 17 --\n[Стовпець До на 1920] \nExpecting value to be true but was false\nat RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:125)\n-- failure 18 --\n[Стовпець Ресурси на 1920] \nExpecting value to be true but was false\nat RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:125)\n-- failure 19 --\n[Стовпець № накладної на 1920] \nExpecting value to be true but was false\nat RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:125)\n-- failure 20 --\n[Стовпець Примітки на 1920] \nExpecting value to be true but was false\nat RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:125)\n-- failure 21 --\n[Повний текст після реального кліку] \nExpecting actual:\n  3.0\nto be greater than:\n  ",
+      "comment": null,
+      "defectId": null,
+      "automationTestId": "TC-REL-RESP-UI-001",
+      "executedAt": "2026-10-27T16:39:49.993434"
+    },
+    {
+      "id": 19531,
+      "testId": "TC-REL-RESP-UI-002",
+      "title": "Компактні дії 1536–1919",
+      "status": "FAIL",
+      "actualResult": "TEST HARNESS ERROR: Chromium accessibility role did not match visible native TH cells. Corrected in following run.\n['\\n                1536\\n              ']: Multiple Failures (18 failures)\n-- failure 1 --\n[Стовпець Надіслано на 1536] \nExpecting value to be true but was false\nat RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:125)\n-- failure 2 --\n[Стовпець Від на 1536] \nExpecting value to be true but was false\nat RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:125)\n-- failure 3 --\n[Стовпець До на 1536] \nExpecting value to be true but was false\nat RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:125)\n-- failure 4 --\n[Стовпець Ресурси на 1536] \nExpecting value to be true but was false\nat RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:125)\n-- failure 5 --\n[Стовпець № накладної на 1536] \nExpecting value to be true but was false\nat RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:125)\n-- failure 6 --\n[Стовпець Примітки на 1536] \nExpecting value to be true but was false\nat RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:125)\n-- failure 7 --\n[Стовпець Надіслано на 1536] \nExpecting value to be true but was false\nat RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:125)\n-- failure 8 --\n[Стовпець Від на 1536] \nExpecting value to be true but was false\nat RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:125)\n-- failure 9 --\n[Стовпець До на 1536] \nExpecting value to be true but was false\nat RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:125)\n-- failure 10 --\n[Стовпець Ресурси на 1536] \nExpecting value to be true but was false\nat RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:125)\n-- failure 11 --\n[Стовпець № накладної на 1536] \nExpecting value to be true but was false\nat RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:125)\n-- failure 12 --\n[Стовпець Примітки на 1536] \nExpecting value to be true but was false\nat RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:125)\n-- failure 13 --\n[Стовпець Надіслано на 1536] \nExpecting value to be true but was false\nat RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:125)\n-- failure 14 --\n[Стовпець Від на 1536] \nExpecting value to be true but was false\nat RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:125)\n-- failure 15 --\n[Стовпець До на 1536] \nExpecting value to be true but was false\nat RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:125)\n-- failure 16 --\n[Стовпець Ресурси на 1536] \nExpecting value to be true but was false\nat RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:125)\n-- failure 17 --\n[Стовпець № накладної на 1536] \nExpecting value to be true but was false\nat RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:125)\n-- failure 18 --\n[Стовпець Примітки на 1536] \nExpecting value to be true but was false\nat RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:125)\n\n['\\n                1919\\n              ']: Multiple Failures (24 failures)\n-- failure 1 --\n[Стовпець Надіслано на 1919] \nExpecting value to be true but was false\nat RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:125)\n-- failure 2 --\n[Стовпець Від на 1919] \nExpecting value to be true but was false\nat RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:125)\n-- failure 3 --\n[Стовпець До на 1919] \nExpecting value to be true ",
+      "comment": null,
+      "defectId": null,
+      "automationTestId": "TC-REL-RESP-UI-002",
+      "executedAt": "2026-10-27T16:39:50.044928"
+    },
+    {
+      "id": 19532,
+      "testId": "TC-REL-RESP-UI-003",
+      "title": "Маршрут 1280–1535",
+      "status": "FAIL",
+      "actualResult": "TEST HARNESS ERROR: Chromium accessibility role did not match visible native TH cells. Corrected in following run.\n['\\n                1280\\n              ']: Multiple Failures (9 failures)\n-- failure 1 --\n[Стовпець Маршрут на 1280] \nExpecting value to be true but was false\nat RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:125)\n-- failure 2 --\n[Стовпець Ресурси на 1280] \nExpecting value to be true but was false\nat RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:125)\n-- failure 3 --\n[Стовпець № накладної на 1280] \nExpecting value to be true but was false\nat RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:125)\n-- failure 4 --\n[Стовпець Маршрут на 1280] \nExpecting value to be true but was false\nat RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:125)\n-- failure 5 --\n[Стовпець Ресурси на 1280] \nExpecting value to be true but was false\nat RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:125)\n-- failure 6 --\n[Стовпець № накладної на 1280] \nExpecting value to be true but was false\nat RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:125)\n-- failure 7 --\n[Стовпець Маршрут на 1280] \nExpecting value to be true but was false\nat RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:125)\n-- failure 8 --\n[Стовпець Ресурси на 1280] \nExpecting value to be true but was false\nat RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:125)\n-- failure 9 --\n[Стовпець № накладної на 1280] \nExpecting value to be true but was false\nat RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:125)\n\n['\\n                1535\\n              ']: Multiple Failures (9 failures)\n-- failure 1 --\n[Стовпець Маршрут на 1535] \nExpecting value to be true but was false\nat RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:125)\n-- failure 2 --\n[Стовпець Ресурси на 1535] \nExpecting value to be true but was false\nat RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:125)\n-- failure 3 --\n[Стовпець № накладної на 1535] \nExpecting value to be true but was false\nat RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:125)\n-- failure 4 --\n[Стовпець Маршрут на 1535] \nExpecting value to be true but was false\nat RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:125)\n-- failure 5 --\n[Стовпець Ресурси на 1535] \nExpecting value to be true but was false\nat RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:125)\n-- failure 6 --\n[Стовпець № накладної на 1535] \nExpecting value to be true but was false\nat RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:125)\n-- failure 7 --\n[Стовпець Маршрут на 1535] \nExpecting value to be true but was false\nat RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:125)\n-- failure 8 --\n[Стовпець Ресурси на 1535] \nExpecting value to be true but was false\nat RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:125)\n-- failure 9 --\n[Стовпець № накладної на 1535] \nExpecting value to be true but was false\nat RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:125)",
+      "comment": null,
+      "defectId": null,
+      "automationTestId": "TC-REL-RESP-UI-003",
+      "executedAt": "2026-10-27T16:39:50.084778"
+    },
+    {
+      "id": 19533,
+      "testId": "TC-REL-RESP-UI-004",
+      "title": "Маршрут без приміток 1024–1279",
+      "status": "FAIL",
+      "actualResult": "TEST HARNESS ERROR: Chromium accessibility role did not match visible native TH cells. Corrected in following run.\n['\\n                1024\\n              ']: Multiple Failures (9 failures)\n-- failure 1 --\n[Стовпець Маршрут на 1024] \nExpecting value to be true but was false\nat RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:125)\n-- failure 2 --\n[Стовпець Ресурси на 1024] \nExpecting value to be true but was false\nat RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:125)\n-- failure 3 --\n[Стовпець № накладної на 1024] \nExpecting value to be true but was false\nat RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:125)\n-- failure 4 --\n[Стовпець Маршрут на 1024] \nExpecting value to be true but was false\nat RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:125)\n-- failure 5 --\n[Стовпець Ресурси на 1024] \nExpecting value to be true but was false\nat RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:125)\n-- failure 6 --\n[Стовпець № накладної на 1024] \nExpecting value to be true but was false\nat RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:125)\n-- failure 7 --\n[Стовпець Маршрут на 1024] \nExpecting value to be true but was false\nat RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:125)\n-- failure 8 --\n[Стовпець Ресурси на 1024] \nExpecting value to be true but was false\nat RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:125)\n-- failure 9 --\n[Стовпець № накладної на 1024] \nExpecting value to be true but was false\nat RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:125)\n\n['\\n                1279\\n              ']: Multiple Failures (9 failures)\n-- failure 1 --\n[Стовпець Маршрут на 1279] \nExpecting value to be true but was false\nat RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:125)\n-- failure 2 --\n[Стовпець Ресурси на 1279] \nExpecting value to be true but was false\nat RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:125)\n-- failure 3 --\n[Стовпець № накладної на 1279] \nExpecting value to be true but was false\nat RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:125)\n-- failure 4 --\n[Стовпець Маршрут на 1279] \nExpecting value to be true but was false\nat RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:125)\n-- failure 5 --\n[Стовпець Ресурси на 1279] \nExpecting value to be true but was false\nat RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:125)\n-- failure 6 --\n[Стовпець № накладної на 1279] \nExpecting value to be true but was false\nat RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:125)\n-- failure 7 --\n[Стовпець Маршрут на 1279] \nExpecting value to be true but was false\nat RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:125)\n-- failure 8 --\n[Стовпець Ресурси на 1279] \nExpecting value to be true but was false\nat RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:125)\n-- failure 9 --\n[Стовпець № накладної на 1279] \nExpecting value to be true but was false\nat RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:125)",
+      "comment": null,
+      "defectId": null,
+      "automationTestId": "TC-REL-RESP-UI-004",
+      "executedAt": "2026-10-27T16:39:50.124729"
+    },
+    {
+      "id": 19534,
+      "testId": "TC-REL-RESP-UI-005",
+      "title": "Картки нижче 1024",
+      "status": "FAIL",
+      "actualResult": "AC CLARIFICATION PENDING: 40 px is an unconfirmed working threshold; actual card action height is 32 px.\n['\\n                375\\n              ']: Multiple Failures (3 failures)\n-- failure 1 --\n[Велика дія Інцидент] \nExpecting actual:\n  32.0\nto be greater than or equal to:\n  40.0\nat RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:119)\n-- failure 2 --\n[Велика дія Прийняти] \nExpecting actual:\n  32.0\nto be greater than or equal to:\n  40.0\nat RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:119)\n-- failure 3 --\n[Велика дія Скасувати] \nExpecting actual:\n  32.0\nto be greater than or equal to:\n  40.0\nat RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:119)\n\n['\\n                768\\n              ']: Multiple Failures (3 failures)\n-- failure 1 --\n[Велика дія Інцидент] \nExpecting actual:\n  32.0\nto be greater than or equal to:\n  40.0\nat RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:119)\n-- failure 2 --\n[Велика дія Прийняти] \nExpecting actual:\n  32.0\nto be greater than or equal to:\n  40.0\nat RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:119)\n-- failure 3 --\n[Велика дія Скасувати] \nExpecting actual:\n  32.0\nto be greater than or equal to:\n  40.0\nat RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:119)\n\n['\\n                1023\\n              ']: Multiple Failures (3 failures)\n-- failure 1 --\n[Велика дія Інцидент] \nExpecting actual:\n  32.0\nto be greater than or equal to:\n  40.0\nat RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:119)\n-- failure 2 --\n[Велика дія Прийняти] \nExpecting actual:\n  32.0\nto be greater than or equal to:\n  40.0\nat RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:119)\n-- failure 3 --\n[Велика дія Скасувати] \nExpecting actual:\n  32.0\nto be greater than or equal to:\n  40.0\nat RelocationResponsivePage.assertTableMode(RelocationResponsivePage.java:119)",
+      "comment": null,
+      "defectId": null,
+      "automationTestId": "TC-REL-RESP-UI-005",
+      "executedAt": "2026-10-27T16:39:50.164149"
+    },
+    {
+      "id": 19535,
+      "testId": "TC-REL-RESP-UI-006",
+      "title": "Повні деталі та індикатор примітки",
+      "status": "PASS",
+      "actualResult": null,
+      "comment": null,
+      "defectId": null,
+      "automationTestId": "TC-REL-RESP-UI-006",
+      "executedAt": "2026-10-27T16:39:50.203305"
+    },
+    {
+      "id": 19536,
+      "testId": "TC-REL-RESP-UI-007",
+      "title": "Довільні стовпці й збереження вибору",
+      "status": "FAIL",
+      "actualResult": "[]: Multiple Failures (1 failure)\n-- failure 1 --\n[Меню Стовпці] \nExpecting value to be true but was false\nat RelocationResponsiveUiTest.everyInformationColumnCanBeHiddenAndChoiceSurvivesReload(RelocationResponsiveUiTest.java:95)",
+      "comment": null,
+      "defectId": null,
+      "automationTestId": "TC-REL-RESP-UI-007",
+      "executedAt": "2026-10-27T16:39:50.240317"
+    },
+    {
+      "id": 19537,
+      "testId": "TC-REL-RESP-UI-008",
+      "title": "Меню ⋯: Esc, клік, scroll та край екрана",
+      "status": "PASS",
+      "actualResult": null,
+      "comment": null,
+      "defectId": null,
+      "automationTestId": "TC-REL-RESP-UI-008",
+      "executedAt": "2026-10-27T16:39:50.276446"
+    },
+    {
+      "id": 19538,
+      "testId": "TC-REL-RESP-UI-009",
+      "title": "Бізнес-регресія дій",
+      "status": "PASS",
+      "actualResult": null,
+      "comment": null,
+      "defectId": null,
+      "automationTestId": "TC-REL-RESP-UI-009",
+      "executedAt": "2026-10-27T16:39:50.310099"
+    },
+    {
+      "id": 19539,
+      "testId": "TC-REL-RESP-UI-010",
+      "title": "Кнопка деталей лише за прихованого вмісту",
+      "status": "PASS",
+      "actualResult": null,
+      "comment": null,
+      "defectId": null,
+      "automationTestId": "TC-REL-RESP-UI-010",
+      "executedAt": "2026-10-27T16:39:50.342177"
+    }
+  ]
+}

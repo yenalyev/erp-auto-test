@@ -1,0 +1,220 @@
+{
+  "remoteRunId": "rel-export-refactor-dev-20261027",
+  "environment": "dev",
+  "backendUrl": "https://dev.cukerochka.sbs/server",
+  "testngTotals": null,
+  "interrupted": true,
+  "rawMethods": [
+    {
+      "testCaseId": "TC-REL-COL-API-001",
+      "status": "FAIL"
+    },
+    {
+      "testCaseId": "TC-REL-COL-API-002",
+      "status": "FAIL"
+    },
+    {
+      "testCaseId": "TC-REL-COL-API-006",
+      "status": "FAIL"
+    },
+    {
+      "testCaseId": "TC-REL-COL-API-004",
+      "status": "FAIL"
+    },
+    {
+      "testCaseId": "TC-REL-COL-API-005",
+      "status": "FAIL"
+    },
+    {
+      "testCaseId": "TC-REL-COL-API-003",
+      "status": "FAIL"
+    }
+  ],
+  "configurationFailures": [
+    {
+      "className": "com.erp.tests.functional.analytics.RelocationExportColumnsApiTest",
+      "method": "cleanup",
+      "status": "INCOMPLETE",
+      "message": "Run stopped after dev API returned HTTP 503 no available server during cleanup and OAuth login. Unstarted cases were not executed."
+    }
+  ],
+  "rawCounts": {
+    "FAIL": 6
+  },
+  "caseCounts": {
+    "FAIL": 6,
+    "BLOCKED": 12
+  },
+  "invocations": [
+    {
+      "testCaseId": "TC-REL-COL-API-001",
+      "status": "FAIL",
+      "durationMs": 15028,
+      "executedAt": "2026-10-27T13:37:31",
+      "errorMessage": "[Exact order and unique headers] \r\nExpecting actual:\r\n  [\"ID\",\r\n    \"Надіслано\",\r\n    \"Отримано\",\r\n    \"Відправник\",\r\n    \"Група відправника\",\r\n    \"Отримувач\",\r\n    \"Група отримувача\",\r\n    \"Тип отримувача\",\r\n    \"Категорія\",\r\n    \"Назва\",\r\n    \"Кількість\",\r\n    \"Одиниця виміру\",\r\n    \"Накладна\",\r\n    \"Статус\",\r\n    \"Примітки\",\r\n    \"Постачальник\",\r\n    \"Тип БЧ\",\r\n    \"Тип Носія\",\r\n    \"Завод\",\r\n    \"Вага\"]\r\nto contain exactly (and in same order):\r\n  [\"ID\",\r\n    \"Надіслано\",\r\n    \"Отримано\",\r\n    \"Відправник\",\r\n    \"Група відправника\",\r\n    \"Отримувач\",\r\n    \"Група отримувача\",\r\n    \"Тип отримувача\",\r\n    \"Назва\",\r\n    \"Кількість\",\r\n    \"Категорія\",\r\n    \"Од. виміру\",\r\n    \"Накладна\",\r\n    \"Статус\",\r\n    \"Примітки\",\r\n    \"Постачальник\",\r\n    \"Тип БЧ\",\r\n    \"Тип Носія\",\r\n    \"Завод\",\r\n    \"Вага\"]\r\nbut some elements were not found:\r\n  [\"Од. виміру\"]\r\nand others were not expected:\r\n  [\"Одиниця виміру\"]\r\n",
+      "attachments": [
+        "docs\\audits\\2026-10-27\\rel-export-refactor-dev-20261027-evidence\\TC-REL-COL-API-001-1748a822-2bc7-44df-942b-23fa1424fe4e-attachment.xlsx"
+      ],
+      "fullName": "com.erp.tests.functional.analytics.RelocationExportColumnsApiTest.exactHeadersAndColumnOrder"
+    },
+    {
+      "testCaseId": "TC-REL-COL-API-002",
+      "status": "FAIL",
+      "durationMs": 24441,
+      "executedAt": "2026-10-27T13:37:46",
+      "errorMessage": "[Exact order and unique headers] \r\nExpecting actual:\r\n  [\"ID\",\r\n    \"Надіслано\",\r\n    \"Отримано\",\r\n    \"Відправник\",\r\n    \"Група відправника\",\r\n    \"Отримувач\",\r\n    \"Група отримувача\",\r\n    \"Тип отримувача\",\r\n    \"Категорія\",\r\n    \"Назва\",\r\n    \"Кількість\",\r\n    \"Одиниця виміру\",\r\n    \"Накладна\",\r\n    \"Статус\",\r\n    \"Примітки\",\r\n    \"Постачальник\",\r\n    \"Тип БЧ\",\r\n    \"Тип Носія\",\r\n    \"Завод\",\r\n    \"Вага\"]\r\nto contain exactly (and in same order):\r\n  [\"ID\",\r\n    \"Надіслано\",\r\n    \"Отримано\",\r\n    \"Відправник\",\r\n    \"Група відправника\",\r\n    \"Отримувач\",\r\n    \"Група отримувача\",\r\n    \"Тип отримувача\",\r\n    \"Назва\",\r\n    \"Кількість\",\r\n    \"Категорія\",\r\n    \"Од. виміру\",\r\n    \"Накладна\",\r\n    \"Статус\",\r\n    \"Примітки\",\r\n    \"Постачальник\",\r\n    \"Тип БЧ\",\r\n    \"Тип Носія\",\r\n    \"Завод\",\r\n    \"Вага\"]\r\nbut some elements were not found:\r\n  [\"Од. виміру\"]\r\nand others were not expected:\r\n  [\"Одиниця виміру\"]\r\n",
+      "attachments": [
+        "docs\\audits\\2026-10-27\\rel-export-refactor-dev-20261027-evidence\\TC-REL-COL-API-002-a4109eff-99ca-4be5-8af6-127dc8cf5c78-attachment.xlsx"
+      ],
+      "fullName": "com.erp.tests.functional.analytics.RelocationExportColumnsApiTest.kindBelongsToRecipientRow"
+    },
+    {
+      "testCaseId": "TC-REL-COL-API-006",
+      "status": "FAIL",
+      "durationMs": 638,
+      "executedAt": "2026-10-27T13:39:13",
+      "errorMessage": "[Exact order and unique headers] \r\nExpecting actual:\r\n  [\"ID\",\r\n    \"Надіслано\",\r\n    \"Отримано\",\r\n    \"Відправник\",\r\n    \"Група відправника\",\r\n    \"Отримувач\",\r\n    \"Група отримувача\",\r\n    \"Тип отримувача\",\r\n    \"Категорія\",\r\n    \"Назва\",\r\n    \"Кількість\",\r\n    \"Одиниця виміру\",\r\n    \"Накладна\",\r\n    \"Статус\",\r\n    \"Примітки\",\r\n    \"Постачальник\",\r\n    \"Тип БЧ\",\r\n    \"Тип Носія\",\r\n    \"Завод\",\r\n    \"Вага\"]\r\nto contain exactly (and in same order):\r\n  [\"ID\",\r\n    \"Надіслано\",\r\n    \"Отримано\",\r\n    \"Відправник\",\r\n    \"Група відправника\",\r\n    \"Отримувач\",\r\n    \"Група отримувача\",\r\n    \"Тип отримувача\",\r\n    \"Назва\",\r\n    \"Кількість\",\r\n    \"Категорія\",\r\n    \"Од. виміру\",\r\n    \"Накладна\",\r\n    \"Статус\",\r\n    \"Примітки\",\r\n    \"Постачальник\",\r\n    \"Тип БЧ\",\r\n    \"Тип Носія\",\r\n    \"Завод\",\r\n    \"Вага\"]\r\nbut some elements were not found:\r\n  [\"Од. виміру\"]\r\nand others were not expected:\r\n  [\"Одиниця виміру\"]\r\n",
+      "attachments": [
+        "docs\\audits\\2026-10-27\\rel-export-refactor-dev-20261027-evidence\\TC-REL-COL-API-006-10e7978e-f154-4733-adef-a5d7bbc663bd-attachment.xlsx"
+      ],
+      "fullName": "com.erp.tests.functional.analytics.RelocationExportColumnsApiTest.dateRangeIncludesTodayAndExcludesTomorrow"
+    },
+    {
+      "testCaseId": "TC-REL-COL-API-004",
+      "status": "FAIL",
+      "durationMs": 1065,
+      "executedAt": "2026-10-27T13:39:06",
+      "errorMessage": "[Exact order and unique headers] \r\nExpecting actual:\r\n  [\"ID\",\r\n    \"Надіслано\",\r\n    \"Отримано\",\r\n    \"Відправник\",\r\n    \"Група відправника\",\r\n    \"Отримувач\",\r\n    \"Група отримувача\",\r\n    \"Тип отримувача\",\r\n    \"Категорія\",\r\n    \"Назва\",\r\n    \"Кількість\",\r\n    \"Одиниця виміру\",\r\n    \"Накладна\",\r\n    \"Статус\",\r\n    \"Примітки\",\r\n    \"Постачальник\",\r\n    \"Тип БЧ\",\r\n    \"Тип Носія\",\r\n    \"Завод\",\r\n    \"Вага\"]\r\nto contain exactly (and in same order):\r\n  [\"ID\",\r\n    \"Надіслано\",\r\n    \"Отримано\",\r\n    \"Відправник\",\r\n    \"Група відправника\",\r\n    \"Отримувач\",\r\n    \"Група отримувача\",\r\n    \"Тип отримувача\",\r\n    \"Назва\",\r\n    \"Кількість\",\r\n    \"Категорія\",\r\n    \"Од. виміру\",\r\n    \"Накладна\",\r\n    \"Статус\",\r\n    \"Примітки\",\r\n    \"Постачальник\",\r\n    \"Тип БЧ\",\r\n    \"Тип Носія\",\r\n    \"Завод\",\r\n    \"Вага\"]\r\nbut some elements were not found:\r\n  [\"Од. виміру\"]\r\nand others were not expected:\r\n  [\"Одиниця виміру\"]\r\n",
+      "attachments": [
+        "docs\\audits\\2026-10-27\\rel-export-refactor-dev-20261027-evidence\\TC-REL-COL-API-004-e375f5ff-9af9-411a-8eb2-075f14305c77-attachment.xlsx"
+      ],
+      "fullName": "com.erp.tests.functional.analytics.RelocationExportColumnsApiTest.senderGroupsAreIndependentOfRecipientGroups"
+    },
+    {
+      "testCaseId": "TC-REL-COL-API-005",
+      "status": "FAIL",
+      "durationMs": 6132,
+      "executedAt": "2026-10-27T13:39:07",
+      "errorMessage": "[Exact order and unique headers] \r\nExpecting actual:\r\n  [\"ID\",\r\n    \"Надіслано\",\r\n    \"Отримано\",\r\n    \"Відправник\",\r\n    \"Група відправника\",\r\n    \"Отримувач\",\r\n    \"Група отримувача\",\r\n    \"Тип отримувача\",\r\n    \"Категорія\",\r\n    \"Назва\",\r\n    \"Кількість\",\r\n    \"Одиниця виміру\",\r\n    \"Накладна\",\r\n    \"Статус\",\r\n    \"Примітки\",\r\n    \"Постачальник\",\r\n    \"Тип БЧ\",\r\n    \"Тип Носія\",\r\n    \"Завод\",\r\n    \"Вага\"]\r\nto contain exactly (and in same order):\r\n  [\"ID\",\r\n    \"Надіслано\",\r\n    \"Отримано\",\r\n    \"Відправник\",\r\n    \"Група відправника\",\r\n    \"Отримувач\",\r\n    \"Група отримувача\",\r\n    \"Тип отримувача\",\r\n    \"Назва\",\r\n    \"Кількість\",\r\n    \"Категорія\",\r\n    \"Од. виміру\",\r\n    \"Накладна\",\r\n    \"Статус\",\r\n    \"Примітки\",\r\n    \"Постачальник\",\r\n    \"Тип БЧ\",\r\n    \"Тип Носія\",\r\n    \"Завод\",\r\n    \"Вага\"]\r\nbut some elements were not found:\r\n  [\"Од. виміру\"]\r\nand others were not expected:\r\n  [\"Одиниця виміру\"]\r\n",
+      "attachments": [
+        "docs\\audits\\2026-10-27\\rel-export-refactor-dev-20261027-evidence\\TC-REL-COL-API-005-c697868f-6628-4420-9eab-b5f7310067eb-attachment.xlsx"
+      ],
+      "fullName": "com.erp.tests.functional.analytics.RelocationExportColumnsApiTest.excelMatchesBothJournalTabsWithoutDuplicatingBatchRows"
+    },
+    {
+      "testCaseId": "TC-REL-COL-API-003",
+      "status": "FAIL",
+      "durationMs": 54876,
+      "executedAt": "2026-10-27T13:38:11",
+      "errorMessage": "[Exact order and unique headers] \r\nExpecting actual:\r\n  [\"ID\",\r\n    \"Надіслано\",\r\n    \"Отримано\",\r\n    \"Відправник\",\r\n    \"Група відправника\",\r\n    \"Отримувач\",\r\n    \"Група отримувача\",\r\n    \"Тип отримувача\",\r\n    \"Категорія\",\r\n    \"Назва\",\r\n    \"Кількість\",\r\n    \"Одиниця виміру\",\r\n    \"Накладна\",\r\n    \"Статус\",\r\n    \"Примітки\",\r\n    \"Постачальник\",\r\n    \"Тип БЧ\",\r\n    \"Тип Носія\",\r\n    \"Завод\",\r\n    \"Вага\"]\r\nto contain exactly (and in same order):\r\n  [\"ID\",\r\n    \"Надіслано\",\r\n    \"Отримано\",\r\n    \"Відправник\",\r\n    \"Група відправника\",\r\n    \"Отримувач\",\r\n    \"Група отримувача\",\r\n    \"Тип отримувача\",\r\n    \"Назва\",\r\n    \"Кількість\",\r\n    \"Категорія\",\r\n    \"Од. виміру\",\r\n    \"Накладна\",\r\n    \"Статус\",\r\n    \"Примітки\",\r\n    \"Постачальник\",\r\n    \"Тип БЧ\",\r\n    \"Тип Носія\",\r\n    \"Завод\",\r\n    \"Вага\"]\r\nbut some elements were not found:\r\n  [\"Од. виміру\"]\r\nand others were not expected:\r\n  [\"Одиниця виміру\"]\r\n",
+      "attachments": [
+        "docs\\audits\\2026-10-27\\rel-export-refactor-dev-20261027-evidence\\TC-REL-COL-API-003-821178f8-81e1-4586-b40f-81e7f8b066bb-attachment.xlsx"
+      ],
+      "fullName": "com.erp.tests.functional.analytics.RelocationExportColumnsApiTest.recipientGroupsAcrossAllKinds"
+    }
+  ],
+  "results": [
+    {
+      "testCaseId": "TC-REL-COL-API-001",
+      "status": "FAIL",
+      "durationMs": 15028,
+      "executedAt": "2026-10-27T13:37:31",
+      "errorMessage": "[Exact order and unique headers] \r\nExpecting actual:\r\n  [\"ID\",\r\n    \"Надіслано\",\r\n    \"Отримано\",\r\n    \"Відправник\",\r\n    \"Група відправника\",\r\n    \"Отримувач\",\r\n    \"Група отримувача\",\r\n    \"Тип отримувача\",\r\n    \"Категорія\",\r\n    \"Назва\",\r\n    \"Кількість\",\r\n    \"Одиниця виміру\",\r\n    \"Накладна\",\r\n    \"Статус\",\r\n    \"Примітки\",\r\n    \"Постачальник\",\r\n    \"Тип БЧ\",\r\n    \"Тип Носія\",\r\n    \"Завод\",\r\n    \"Вага\"]\r\nto contain exactly (and in same order):\r\n  [\"ID\",\r\n    \"Надіслано\",\r\n    \"Отримано\",\r\n    \"Відправник\",\r\n    \"Група відправника\",\r\n    \"Отримувач\",\r\n    \"Група отримувача\",\r\n    \"Тип отримувача\",\r\n    \"Назва\",\r\n    \"Кількість\",\r\n    \"Категорія\",\r\n    \"Од. виміру\",\r\n    \"Накладна\",\r\n    \"Статус\",\r\n    \"Примітки\",\r\n    \"Постачальник\",\r\n    \"Тип БЧ\",\r\n    \"Тип Носія\",\r\n    \"Завод\",\r\n    \"Вага\"]\r\nbut some elements were not found:\r\n  [\"Од. виміру\"]\r\nand others were not expected:\r\n  [\"Одиниця виміру\"]\r\n"
+    },
+    {
+      "testCaseId": "TC-REL-COL-API-002",
+      "status": "FAIL",
+      "durationMs": 24441,
+      "executedAt": "2026-10-27T13:37:46",
+      "errorMessage": "[Exact order and unique headers] \r\nExpecting actual:\r\n  [\"ID\",\r\n    \"Надіслано\",\r\n    \"Отримано\",\r\n    \"Відправник\",\r\n    \"Група відправника\",\r\n    \"Отримувач\",\r\n    \"Група отримувача\",\r\n    \"Тип отримувача\",\r\n    \"Категорія\",\r\n    \"Назва\",\r\n    \"Кількість\",\r\n    \"Одиниця виміру\",\r\n    \"Накладна\",\r\n    \"Статус\",\r\n    \"Примітки\",\r\n    \"Постачальник\",\r\n    \"Тип БЧ\",\r\n    \"Тип Носія\",\r\n    \"Завод\",\r\n    \"Вага\"]\r\nto contain exactly (and in same order):\r\n  [\"ID\",\r\n    \"Надіслано\",\r\n    \"Отримано\",\r\n    \"Відправник\",\r\n    \"Група відправника\",\r\n    \"Отримувач\",\r\n    \"Група отримувача\",\r\n    \"Тип отримувача\",\r\n    \"Назва\",\r\n    \"Кількість\",\r\n    \"Категорія\",\r\n    \"Од. виміру\",\r\n    \"Накладна\",\r\n    \"Статус\",\r\n    \"Примітки\",\r\n    \"Постачальник\",\r\n    \"Тип БЧ\",\r\n    \"Тип Носія\",\r\n    \"Завод\",\r\n    \"Вага\"]\r\nbut some elements were not found:\r\n  [\"Од. виміру\"]\r\nand others were not expected:\r\n  [\"Одиниця виміру\"]\r\n"
+    },
+    {
+      "testCaseId": "TC-REL-COL-API-006",
+      "status": "FAIL",
+      "durationMs": 638,
+      "executedAt": "2026-10-27T13:39:13",
+      "errorMessage": "[Exact order and unique headers] \r\nExpecting actual:\r\n  [\"ID\",\r\n    \"Надіслано\",\r\n    \"Отримано\",\r\n    \"Відправник\",\r\n    \"Група відправника\",\r\n    \"Отримувач\",\r\n    \"Група отримувача\",\r\n    \"Тип отримувача\",\r\n    \"Категорія\",\r\n    \"Назва\",\r\n    \"Кількість\",\r\n    \"Одиниця виміру\",\r\n    \"Накладна\",\r\n    \"Статус\",\r\n    \"Примітки\",\r\n    \"Постачальник\",\r\n    \"Тип БЧ\",\r\n    \"Тип Носія\",\r\n    \"Завод\",\r\n    \"Вага\"]\r\nto contain exactly (and in same order):\r\n  [\"ID\",\r\n    \"Надіслано\",\r\n    \"Отримано\",\r\n    \"Відправник\",\r\n    \"Група відправника\",\r\n    \"Отримувач\",\r\n    \"Група отримувача\",\r\n    \"Тип отримувача\",\r\n    \"Назва\",\r\n    \"Кількість\",\r\n    \"Категорія\",\r\n    \"Од. виміру\",\r\n    \"Накладна\",\r\n    \"Статус\",\r\n    \"Примітки\",\r\n    \"Постачальник\",\r\n    \"Тип БЧ\",\r\n    \"Тип Носія\",\r\n    \"Завод\",\r\n    \"Вага\"]\r\nbut some elements were not found:\r\n  [\"Од. виміру\"]\r\nand others were not expected:\r\n  [\"Одиниця виміру\"]\r\n"
+    },
+    {
+      "testCaseId": "TC-REL-COL-API-004",
+      "status": "FAIL",
+      "durationMs": 1065,
+      "executedAt": "2026-10-27T13:39:06",
+      "errorMessage": "[Exact order and unique headers] \r\nExpecting actual:\r\n  [\"ID\",\r\n    \"Надіслано\",\r\n    \"Отримано\",\r\n    \"Відправник\",\r\n    \"Група відправника\",\r\n    \"Отримувач\",\r\n    \"Група отримувача\",\r\n    \"Тип отримувача\",\r\n    \"Категорія\",\r\n    \"Назва\",\r\n    \"Кількість\",\r\n    \"Одиниця виміру\",\r\n    \"Накладна\",\r\n    \"Статус\",\r\n    \"Примітки\",\r\n    \"Постачальник\",\r\n    \"Тип БЧ\",\r\n    \"Тип Носія\",\r\n    \"Завод\",\r\n    \"Вага\"]\r\nto contain exactly (and in same order):\r\n  [\"ID\",\r\n    \"Надіслано\",\r\n    \"Отримано\",\r\n    \"Відправник\",\r\n    \"Група відправника\",\r\n    \"Отримувач\",\r\n    \"Група отримувача\",\r\n    \"Тип отримувача\",\r\n    \"Назва\",\r\n    \"Кількість\",\r\n    \"Категорія\",\r\n    \"Од. виміру\",\r\n    \"Накладна\",\r\n    \"Статус\",\r\n    \"Примітки\",\r\n    \"Постачальник\",\r\n    \"Тип БЧ\",\r\n    \"Тип Носія\",\r\n    \"Завод\",\r\n    \"Вага\"]\r\nbut some elements were not found:\r\n  [\"Од. виміру\"]\r\nand others were not expected:\r\n  [\"Одиниця виміру\"]\r\n"
+    },
+    {
+      "testCaseId": "TC-REL-COL-API-005",
+      "status": "FAIL",
+      "durationMs": 6132,
+      "executedAt": "2026-10-27T13:39:07",
+      "errorMessage": "[Exact order and unique headers] \r\nExpecting actual:\r\n  [\"ID\",\r\n    \"Надіслано\",\r\n    \"Отримано\",\r\n    \"Відправник\",\r\n    \"Група відправника\",\r\n    \"Отримувач\",\r\n    \"Група отримувача\",\r\n    \"Тип отримувача\",\r\n    \"Категорія\",\r\n    \"Назва\",\r\n    \"Кількість\",\r\n    \"Одиниця виміру\",\r\n    \"Накладна\",\r\n    \"Статус\",\r\n    \"Примітки\",\r\n    \"Постачальник\",\r\n    \"Тип БЧ\",\r\n    \"Тип Носія\",\r\n    \"Завод\",\r\n    \"Вага\"]\r\nto contain exactly (and in same order):\r\n  [\"ID\",\r\n    \"Надіслано\",\r\n    \"Отримано\",\r\n    \"Відправник\",\r\n    \"Група відправника\",\r\n    \"Отримувач\",\r\n    \"Група отримувача\",\r\n    \"Тип отримувача\",\r\n    \"Назва\",\r\n    \"Кількість\",\r\n    \"Категорія\",\r\n    \"Од. виміру\",\r\n    \"Накладна\",\r\n    \"Статус\",\r\n    \"Примітки\",\r\n    \"Постачальник\",\r\n    \"Тип БЧ\",\r\n    \"Тип Носія\",\r\n    \"Завод\",\r\n    \"Вага\"]\r\nbut some elements were not found:\r\n  [\"Од. виміру\"]\r\nand others were not expected:\r\n  [\"Одиниця виміру\"]\r\n"
+    },
+    {
+      "testCaseId": "TC-REL-COL-API-003",
+      "status": "FAIL",
+      "durationMs": 54876,
+      "executedAt": "2026-10-27T13:38:11",
+      "errorMessage": "[Exact order and unique headers] \r\nExpecting actual:\r\n  [\"ID\",\r\n    \"Надіслано\",\r\n    \"Отримано\",\r\n    \"Відправник\",\r\n    \"Група відправника\",\r\n    \"Отримувач\",\r\n    \"Група отримувача\",\r\n    \"Тип отримувача\",\r\n    \"Категорія\",\r\n    \"Назва\",\r\n    \"Кількість\",\r\n    \"Одиниця виміру\",\r\n    \"Накладна\",\r\n    \"Статус\",\r\n    \"Примітки\",\r\n    \"Постачальник\",\r\n    \"Тип БЧ\",\r\n    \"Тип Носія\",\r\n    \"Завод\",\r\n    \"Вага\"]\r\nto contain exactly (and in same order):\r\n  [\"ID\",\r\n    \"Надіслано\",\r\n    \"Отримано\",\r\n    \"Відправник\",\r\n    \"Група відправника\",\r\n    \"Отримувач\",\r\n    \"Група отримувача\",\r\n    \"Тип отримувача\",\r\n    \"Назва\",\r\n    \"Кількість\",\r\n    \"Категорія\",\r\n    \"Од. виміру\",\r\n    \"Накладна\",\r\n    \"Статус\",\r\n    \"Примітки\",\r\n    \"Постачальник\",\r\n    \"Тип БЧ\",\r\n    \"Тип Носія\",\r\n    \"Завод\",\r\n    \"Вага\"]\r\nbut some elements were not found:\r\n  [\"Од. виміру\"]\r\nand others were not expected:\r\n  [\"Одиниця виміру\"]\r\n"
+    },
+    {
+      "testCaseId": "TC-REL-COL-UI-001",
+      "status": "BLOCKED",
+      "errorMessage": "Run stopped after dev API returned HTTP 503 no available server during cleanup and OAuth login. Unstarted cases were not executed."
+    },
+    {
+      "testCaseId": "TC-REL-COL-UI-002",
+      "status": "BLOCKED",
+      "errorMessage": "Run stopped after dev API returned HTTP 503 no available server during cleanup and OAuth login. Unstarted cases were not executed."
+    },
+    {
+      "testCaseId": "TC-REL-COL-UI-003",
+      "status": "BLOCKED",
+      "errorMessage": "Run stopped after dev API returned HTTP 503 no available server during cleanup and OAuth login. Unstarted cases were not executed."
+    },
+    {
+      "testCaseId": "TC-REL-XLS-001",
+      "status": "BLOCKED",
+      "errorMessage": "Run stopped after dev API returned HTTP 503 no available server during cleanup and OAuth login. Unstarted cases were not executed."
+    },
+    {
+      "testCaseId": "TC-REL-XLS-002",
+      "status": "BLOCKED",
+      "errorMessage": "Run stopped after dev API returned HTTP 503 no available server during cleanup and OAuth login. Unstarted cases were not executed."
+    },
+    {
+      "testCaseId": "TC-REL-XLS-003",
+      "status": "BLOCKED",
+      "errorMessage": "Run stopped after dev API returned HTTP 503 no available server during cleanup and OAuth login. Unstarted cases were not executed."
+    },
+    {
+      "testCaseId": "TC-REL-XLS-004",
+      "status": "BLOCKED",
+      "errorMessage": "Run stopped after dev API returned HTTP 503 no available server during cleanup and OAuth login. Unstarted cases were not executed."
+    },
+    {
+      "testCaseId": "TC-REL-XLS-005",
+      "status": "BLOCKED",
+      "errorMessage": "Run stopped after dev API returned HTTP 503 no available server during cleanup and OAuth login. Unstarted cases were not executed."
+    },
+    {
+      "testCaseId": "TC-REL-XLS-006",
+      "status": "BLOCKED",
+      "errorMessage": "Run stopped after dev API returned HTTP 503 no available server during cleanup and OAuth login. Unstarted cases were not executed."
+    },
+    {
+      "testCaseId": "TC-REL-XLS-007",
+      "status": "BLOCKED",
+      "errorMessage": "Run stopped after dev API returned HTTP 503 no available server during cleanup and OAuth login. Unstarted cases were not executed."
+    },
+    {
+      "testCaseId": "TC-REL-XLS-008",
+      "status": "BLOCKED",
+      "errorMessage": "Run stopped after dev API returned HTTP 503 no available server during cleanup and OAuth login. Unstarted cases were not executed."
+    },
+    {
+      "testCaseId": "TC-REL-XLS-009",
+      "status": "BLOCKED",
+      "errorMessage": "Run stopped after dev API returned HTTP 503 no available server during cleanup and OAuth login. Unstarted cases were not executed."
+    }
+  ]
+}

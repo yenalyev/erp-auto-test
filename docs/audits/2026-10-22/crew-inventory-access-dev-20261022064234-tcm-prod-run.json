@@ -1,0 +1,105 @@
+{
+  "result": "SUCCESS",
+  "importResponse": {
+    "runId": 160,
+    "matched": 7,
+    "created": 7,
+    "updated": 0,
+    "skippedManual": 0,
+    "skippedOutOfScope": 0,
+    "unmatched": [],
+    "outOfScope": []
+  },
+  "run": {
+    "id": 160,
+    "name": "AUTO Інвентаризація — обидві ролі та 403 / dev",
+    "status": "COMPLETED",
+    "environment": "dev",
+    "version": null,
+    "assignee": "autotest",
+    "testPlanId": 34,
+    "testPlanName": "AUTO TP REQ-CREW-INVENTORY",
+    "startedAt": "2026-10-22T06:50:53.143034",
+    "completedAt": "2026-10-22T06:50:53.505124",
+    "createdAt": "2026-10-22T06:50:53.143147",
+    "items": [
+      {
+        "id": 19086,
+        "testId": "TC-CREW-INV-ACCESS-001",
+        "title": "Обидві ролі LOCATION безпосередньо на FLY_POINT; жодної доступної звичайної робочої локації",
+        "status": "FAIL",
+        "actualResult": "[Authorized inventory deep link must not redirect to an unrelated page] \r\nExpecting actual:\r\n  \"https://dev.cukerochka.sbs/analytics/production\"\r\nto contain:\r\n  \"/inventory\" ",
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-CREW-INV-ACCESS-001",
+        "executedAt": "2026-10-22T09:47:36.754"
+      },
+      {
+        "id": 19087,
+        "testId": "TC-CREW-INV-ACCESS-002",
+        "title": "Той самий доступ безпосередньо на вільному CREW",
+        "status": "FAIL",
+        "actualResult": "[Authorized inventory deep link must not redirect to an unrelated page] \r\nExpecting actual:\r\n  \"https://dev.cukerochka.sbs/analytics/production\"\r\nto contain:\r\n  \"/inventory\" ",
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-CREW-INV-ACCESS-002",
+        "executedAt": "2026-10-22T09:45:20.654"
+      },
+      {
+        "id": 19088,
+        "testId": "TC-CREW-INV-ACCESS-003",
+        "title": "Обидві ролі SUBTREE на корені, ціль FLY_POINT через проміжний UNIT",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-CREW-INV-ACCESS-003",
+        "executedAt": "2026-10-22T09:48:22.242"
+      },
+      {
+        "id": 19089,
+        "testId": "TC-CREW-INV-ACCESS-004",
+        "title": "Обидві ролі SUBTREE на корені, ціль вільний CREW через проміжний UNIT",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-CREW-INV-ACCESS-004",
+        "executedAt": "2026-10-22T09:46:01.668"
+      },
+      {
+        "id": 19090,
+        "testId": "TC-CREW-INV-ACCESS-005",
+        "title": "Обидві ролі LOCATION лише на корені, FLY_POINT поза сферою прав",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-CREW-INV-ACCESS-005",
+        "executedAt": "2026-10-22T09:46:54.035"
+      },
+      {
+        "id": 19091,
+        "testId": "TC-CREW-INV-ACCESS-006",
+        "title": "Обидві ролі LOCATION лише на корені, CREW поза сферою прав",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-CREW-INV-ACCESS-006",
+        "executedAt": "2026-10-22T09:44:22.866"
+      },
+      {
+        "id": 19092,
+        "testId": "TC-CREW-INV-ACCESS-007",
+        "title": "Звичайний UNIT без дітей, обидві ролі LOCATION безпосередньо на T; T вибрано як робочу локацію",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-CREW-INV-ACCESS-007",
+        "executedAt": "2026-10-22T09:49:15.593"
+      }
+    ]
+  }
+}

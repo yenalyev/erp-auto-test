@@ -1,0 +1,93 @@
+{
+  "result": {
+    "runId": 510,
+    "matched": 6,
+    "created": 6,
+    "updated": 0,
+    "skippedManual": 0,
+    "skippedOutOfScope": 0,
+    "unmatched": [],
+    "outOfScope": []
+  },
+  "run": {
+    "id": 510,
+    "name": "AUTO Виконання плану по групуючій локації — grouping-plan-execution-dev-20261207-01",
+    "status": "COMPLETED",
+    "environment": "dev",
+    "version": null,
+    "assignee": "autotest",
+    "testPlanId": 114,
+    "testPlanName": "AUTO TP REQ-PLAN-EXECUTION-GROUP",
+    "startedAt": "2026-12-07T15:25:16.670143",
+    "completedAt": "2026-12-07T15:25:16.990872",
+    "createdAt": "2026-12-07T15:25:16.670372",
+    "items": [
+      {
+        "id": 21217,
+        "testId": "TC-PLAN-GROUP-UI-001",
+        "title": "Електроніка: ізольована групуюча локація",
+        "status": "BLOCKED",
+        "actualResult": "Configuration failure: [{'method': 'baseTestClassSetup', 'message': 'PlaywrightSessionProvider is not initialised. Make sure Chromium is installed: mvn exec:java@install-chromium'}, {'method': 'prepareGroups', 'message': 'No such host is known (dev.cukerochka.sbs)'}, {'method': 'testSetup', 'message': 'Cannot invoke \"com.microsoft.playwright.BrowserContext.newPage()\" because \"this.browserContext\" is null'}, {'method': 'testSetup', 'message': 'Cannot invoke \"com.microsoft.playwright.BrowserContext.newPage()\" because \"this.browserContext\" is null'}, {'method': 'testSetup', 'message': 'Cannot invoke \"com.microsoft.playwright.BrowserContext.newPage()\" because \"this.browserContext\" is null'}, {'method': 'testSetup', 'message': 'Cannot invoke \"com.microsoft.playwright.BrowserContext.newPage()\" because \"this.browserContext\" is null'}, {'method': 'testSetup', 'message': 'Cannot invoke \"com.microsoft.playwright.BrowserContext.newPage()\" because \"this.browserContext\" is null'}, {'method': 'testSetup', 'message': 'Cannot invoke \"com.microsoft.playwright.BrowserContext.newPage()\" because \"this.browserContext\" is null'}]",
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-PLAN-GROUP-UI-001",
+        "executedAt": "2026-12-07T17:21:12"
+      },
+      {
+        "id": 21218,
+        "testId": "TC-PLAN-GROUP-UI-002",
+        "title": "Неметали: ізольована групуюча локація",
+        "status": "BLOCKED",
+        "actualResult": "Configuration failure: [{'method': 'baseTestClassSetup', 'message': 'PlaywrightSessionProvider is not initialised. Make sure Chromium is installed: mvn exec:java@install-chromium'}, {'method': 'prepareGroups', 'message': 'No such host is known (dev.cukerochka.sbs)'}, {'method': 'testSetup', 'message': 'Cannot invoke \"com.microsoft.playwright.BrowserContext.newPage()\" because \"this.browserContext\" is null'}, {'method': 'testSetup', 'message': 'Cannot invoke \"com.microsoft.playwright.BrowserContext.newPage()\" because \"this.browserContext\" is null'}, {'method': 'testSetup', 'message': 'Cannot invoke \"com.microsoft.playwright.BrowserContext.newPage()\" because \"this.browserContext\" is null'}, {'method': 'testSetup', 'message': 'Cannot invoke \"com.microsoft.playwright.BrowserContext.newPage()\" because \"this.browserContext\" is null'}, {'method': 'testSetup', 'message': 'Cannot invoke \"com.microsoft.playwright.BrowserContext.newPage()\" because \"this.browserContext\" is null'}, {'method': 'testSetup', 'message': 'Cannot invoke \"com.microsoft.playwright.BrowserContext.newPage()\" because \"this.browserContext\" is null'}]",
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-PLAN-GROUP-UI-002",
+        "executedAt": "2026-12-07T17:21:12"
+      },
+      {
+        "id": 21219,
+        "testId": "TC-PLAN-GROUP-UI-003",
+        "title": "Фактична Електроніка на dev: вибір у сайдбарі",
+        "status": "BLOCKED",
+        "actualResult": "Configuration failure: [{'method': 'baseTestClassSetup', 'message': 'PlaywrightSessionProvider is not initialised. Make sure Chromium is installed: mvn exec:java@install-chromium'}, {'method': 'prepareGroups', 'message': 'No such host is known (dev.cukerochka.sbs)'}, {'method': 'testSetup', 'message': 'Cannot invoke \"com.microsoft.playwright.BrowserContext.newPage()\" because \"this.browserContext\" is null'}, {'method': 'testSetup', 'message': 'Cannot invoke \"com.microsoft.playwright.BrowserContext.newPage()\" because \"this.browserContext\" is null'}, {'method': 'testSetup', 'message': 'Cannot invoke \"com.microsoft.playwright.BrowserContext.newPage()\" because \"this.browserContext\" is null'}, {'method': 'testSetup', 'message': 'Cannot invoke \"com.microsoft.playwright.BrowserContext.newPage()\" because \"this.browserContext\" is null'}, {'method': 'testSetup', 'message': 'Cannot invoke \"com.microsoft.playwright.BrowserContext.newPage()\" because \"this.browserContext\" is null'}, {'method': 'testSetup', 'message': 'Cannot invoke \"com.microsoft.playwright.BrowserContext.newPage()\" because \"this.browserContext\" is null'}]",
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-PLAN-GROUP-UI-003",
+        "executedAt": "2026-12-07T17:21:12"
+      },
+      {
+        "id": 21220,
+        "testId": "TC-PLAN-GROUP-UI-004",
+        "title": "Фактичні Неметали на dev: вибір у сайдбарі",
+        "status": "BLOCKED",
+        "actualResult": "Configuration failure: [{'method': 'baseTestClassSetup', 'message': 'PlaywrightSessionProvider is not initialised. Make sure Chromium is installed: mvn exec:java@install-chromium'}, {'method': 'prepareGroups', 'message': 'No such host is known (dev.cukerochka.sbs)'}, {'method': 'testSetup', 'message': 'Cannot invoke \"com.microsoft.playwright.BrowserContext.newPage()\" because \"this.browserContext\" is null'}, {'method': 'testSetup', 'message': 'Cannot invoke \"com.microsoft.playwright.BrowserContext.newPage()\" because \"this.browserContext\" is null'}, {'method': 'testSetup', 'message': 'Cannot invoke \"com.microsoft.playwright.BrowserContext.newPage()\" because \"this.browserContext\" is null'}, {'method': 'testSetup', 'message': 'Cannot invoke \"com.microsoft.playwright.BrowserContext.newPage()\" because \"this.browserContext\" is null'}, {'method': 'testSetup', 'message': 'Cannot invoke \"com.microsoft.playwright.BrowserContext.newPage()\" because \"this.browserContext\" is null'}, {'method': 'testSetup', 'message': 'Cannot invoke \"com.microsoft.playwright.BrowserContext.newPage()\" because \"this.browserContext\" is null'}]",
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-PLAN-GROUP-UI-004",
+        "executedAt": "2026-12-07T17:21:12"
+      },
+      {
+        "id": 21221,
+        "testId": "TC-PLAN-GROUP-UI-005",
+        "title": "Перемикання виробничої локації й двох груп",
+        "status": "BLOCKED",
+        "actualResult": "Configuration failure: [{'method': 'baseTestClassSetup', 'message': 'PlaywrightSessionProvider is not initialised. Make sure Chromium is installed: mvn exec:java@install-chromium'}, {'method': 'prepareGroups', 'message': 'No such host is known (dev.cukerochka.sbs)'}, {'method': 'testSetup', 'message': 'Cannot invoke \"com.microsoft.playwright.BrowserContext.newPage()\" because \"this.browserContext\" is null'}, {'method': 'testSetup', 'message': 'Cannot invoke \"com.microsoft.playwright.BrowserContext.newPage()\" because \"this.browserContext\" is null'}, {'method': 'testSetup', 'message': 'Cannot invoke \"com.microsoft.playwright.BrowserContext.newPage()\" because \"this.browserContext\" is null'}, {'method': 'testSetup', 'message': 'Cannot invoke \"com.microsoft.playwright.BrowserContext.newPage()\" because \"this.browserContext\" is null'}, {'method': 'testSetup', 'message': 'Cannot invoke \"com.microsoft.playwright.BrowserContext.newPage()\" because \"this.browserContext\" is null'}, {'method': 'testSetup', 'message': 'Cannot invoke \"com.microsoft.playwright.BrowserContext.newPage()\" because \"this.browserContext\" is null'}]",
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-PLAN-GROUP-UI-005",
+        "executedAt": "2026-12-07T17:21:12"
+      },
+      {
+        "id": 21222,
+        "testId": "TC-PLAN-GROUP-UI-006",
+        "title": "Контроль без PRODUCE/PRODUCTION_GROUP приховує вкладку",
+        "status": "BLOCKED",
+        "actualResult": "Configuration failure: [{'method': 'baseTestClassSetup', 'message': 'PlaywrightSessionProvider is not initialised. Make sure Chromium is installed: mvn exec:java@install-chromium'}, {'method': 'prepareGroups', 'message': 'No such host is known (dev.cukerochka.sbs)'}, {'method': 'testSetup', 'message': 'Cannot invoke \"com.microsoft.playwright.BrowserContext.newPage()\" because \"this.browserContext\" is null'}, {'method': 'testSetup', 'message': 'Cannot invoke \"com.microsoft.playwright.BrowserContext.newPage()\" because \"this.browserContext\" is null'}, {'method': 'testSetup', 'message': 'Cannot invoke \"com.microsoft.playwright.BrowserContext.newPage()\" because \"this.browserContext\" is null'}, {'method': 'testSetup', 'message': 'Cannot invoke \"com.microsoft.playwright.BrowserContext.newPage()\" because \"this.browserContext\" is null'}, {'method': 'testSetup', 'message': 'Cannot invoke \"com.microsoft.playwright.BrowserContext.newPage()\" because \"this.browserContext\" is null'}, {'method': 'testSetup', 'message': 'Cannot invoke \"com.microsoft.playwright.BrowserContext.newPage()\" because \"this.browserContext\" is null'}]",
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-PLAN-GROUP-UI-006",
+        "executedAt": "2026-12-07T17:21:12"
+      }
+    ]
+  }
+}

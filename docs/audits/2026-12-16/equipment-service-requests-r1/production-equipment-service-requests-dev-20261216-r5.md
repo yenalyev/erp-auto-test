@@ -1,0 +1,66 @@
+# TCM evidence
+
+```json
+{
+  "endpoint": "http://tcm.local",
+  "imported": {
+    "runId": 678,
+    "matched": 3,
+    "created": 3,
+    "updated": 0,
+    "skippedManual": 0,
+    "skippedOutOfScope": 0,
+    "unmatched": [],
+    "outOfScope": []
+  },
+  "run": {
+    "id": 678,
+    "name": "AUTO Equipment service requests / r5",
+    "status": "COMPLETED",
+    "environment": "dev",
+    "version": null,
+    "assignee": "autotest",
+    "testPlanId": 127,
+    "testPlanName": "AUTO TP REQ-EQU-SREQ",
+    "startedAt": "2026-12-16T13:27:46.807243",
+    "completedAt": "2026-12-16T13:27:46.974069",
+    "createdAt": "2026-12-16T13:27:46.807354",
+    "items": [
+      {
+        "id": 22290,
+        "testId": "TC-EQU-SREQ-API-012",
+        "title": "Позначене майно входить у лічильники й фільтри служби",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-EQU-SREQ-API-012",
+        "executedAt": "2026-12-16T15:25:11"
+      },
+      {
+        "id": 22291,
+        "testId": "TC-EQU-SREQ-API-014",
+        "title": "Позначка іншої служби закриває запит як відхилений",
+        "status": "FAIL",
+        "actualResult": "\r\nexpected: \"REJECTED\"\r\n but was: \"SUPERSEDED\"",
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-EQU-SREQ-API-014",
+        "executedAt": "2026-12-16T15:25:33"
+      },
+      {
+        "id": 22292,
+        "testId": "TC-EQU-SREQ-UI-005",
+        "title": "UI скасованого запиту пояснює причину й дозволяє лише читання",
+        "status": "FAIL",
+        "actualResult": "Locator expected to contain text: Локація скасувала цей запит.\nReceived: Запит №32СкасованоЗапит на закріплення майна за службоюМайноeqqty-95fdc727-cancel-ui · EQ-2026-2293Категоріяeqqty-95fdc727Локаціяeqqty-95fdc727-target-loc_1797427545481_T1Службаeqqty-95fdc727-service-A-loc_1797427546844_T1Надісланоvector, 16.12.2026 15:25:49Коментарeqqty-95fdc727Закритоvector, 16.12.2026 15:25:53ОбговоренняКоментарів ще немає.НадіслатиClose\n\nCall log:\n  - Locator.expect with timeout 5000ms\n  - waiting for locator(\"internal:attr=[data-testid=\\\"service-request-dialog\\\"]\")\n    9 × locator resolved to <div role=\"dialog\" tabindex=\"-1\" id=\"radix-_r_1l_\" data-state=\"open\" aria-labelledby=\"radix-_r_1m_\" aria-describedby=\"radix-_r_1n_\" data-testid=\"service-request-dialog\" class=\"fixed left-[50%] top-[50%] z-50 grid w-full translate-x-[-50%] translate-y-[-50%] gap-4 border bg-background p-6 shadow-lg duration-200 data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 data-[stat…>…</div>\n      - unexpected value \"Запит №32СкасованоЗапит на закріплення майна за службоюМайноeqqty-95fdc727-cancel-ui · EQ-2026-2293Категоріяeqqty-95fdc727Локаціяeqqty-95fdc727-target-loc_1797427545481_T1Службаeqqty-95fdc727-service-A-loc_1797427546844_T1Надісланоvector, 16.12.2026 15:25:49Коментарeqqty-95fdc727Закритоvector, 16.12.2026 15:25:53ОбговоренняКоментарів ще немає.НадіслатиClose\"",
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-EQU-SREQ-UI-005",
+        "executedAt": "2026-12-16T15:26:01"
+      }
+    ]
+  },
+  "readbackVerified": true
+}
+```

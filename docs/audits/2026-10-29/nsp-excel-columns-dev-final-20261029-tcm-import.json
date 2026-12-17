@@ -1,0 +1,105 @@
+{
+  "remoteRunId": "nsp-excel-columns-dev-final-20261029",
+  "runName": "nsp-excel-columns-dev-final-20261029",
+  "buildName": "NSP Excel columns",
+  "environment": "dev",
+  "suite": "non-series-excel-export",
+  "featureId": 154,
+  "results": [
+    {
+      "testCaseId": "TC-NSP-XLSX-API-010",
+      "status": "PASS",
+      "durationMs": 370,
+      "executedAt": "2026-10-29T10:52:02.259000",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-NSP-XLSX-API-007",
+      "status": "PASS",
+      "durationMs": 12718,
+      "executedAt": "2026-10-29T10:51:49.484000",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-NSP-XLSX-API-003",
+      "status": "PASS",
+      "durationMs": 991,
+      "executedAt": "2026-10-29T10:52:03.117000",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-NSP-XLSX-API-005",
+      "status": "PASS",
+      "durationMs": 3158,
+      "executedAt": "2026-10-29T10:52:17.411000",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-NSP-XLSX-API-004",
+      "status": "PASS",
+      "durationMs": 4992,
+      "executedAt": "2026-10-29T10:52:05.402000",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-NSP-XLSX-API-002",
+      "status": "PASS",
+      "durationMs": 2579,
+      "executedAt": "2026-10-29T10:52:10.459000",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-NSP-XLSX-API-009",
+      "status": "PASS",
+      "durationMs": 3977,
+      "executedAt": "2026-10-29T10:52:20.599000",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-NSP-XLSX-API-008",
+      "status": "PASS",
+      "durationMs": 444,
+      "executedAt": "2026-10-29T10:52:02.652000",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-NSP-XLSX-API-001",
+      "status": "PASS",
+      "durationMs": 1154,
+      "executedAt": "2026-10-29T10:52:04.228000",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-NSP-XLSX-API-006",
+      "status": "PASS",
+      "durationMs": 4304,
+      "executedAt": "2026-10-29T10:52:13.079000",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-NSP-XLSX-UI-001",
+      "status": "BLOCKED",
+      "errorMessage": "ERP dev returned HTTP 502/503 during API cleanup and UI authentication; run stopped after confirmed outage. UI not executed; cleanup incomplete."
+    },
+    {
+      "testCaseId": "TC-NSP-XLSX-UI-002",
+      "status": "BLOCKED",
+      "errorMessage": "ERP dev returned HTTP 502/503 during API cleanup and UI authentication; run stopped after confirmed outage. UI not executed; cleanup incomplete."
+    },
+    {
+      "testCaseId": "TC-NSP-XLSX-UI-003",
+      "status": "BLOCKED",
+      "errorMessage": "ERP dev returned HTTP 502/503 during API cleanup and UI authentication; run stopped after confirmed outage. UI not executed; cleanup incomplete."
+    },
+    {
+      "testCaseId": "TC-NSP-XLSX-UI-004",
+      "status": "BLOCKED",
+      "errorMessage": "ERP dev returned HTTP 502/503 during API cleanup and UI authentication; run stopped after confirmed outage. UI not executed; cleanup incomplete."
+    },
+    {
+      "testCaseId": "TC-NSP-XLSX-UI-005",
+      "status": "BLOCKED",
+      "errorMessage": "ERP dev returned HTTP 502/503 during API cleanup and UI authentication; run stopped after confirmed outage. UI not executed; cleanup incomplete."
+    }
+  ]
+}

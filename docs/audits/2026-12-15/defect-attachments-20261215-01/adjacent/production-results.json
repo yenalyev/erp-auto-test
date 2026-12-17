@@ -1,0 +1,148 @@
+{
+  "importResult": {
+    "runId": 609,
+    "matched": 11,
+    "created": 11,
+    "updated": 0,
+    "skippedManual": 0,
+    "skippedOutOfScope": 0,
+    "unmatched": [],
+    "outOfScope": []
+  },
+  "readback": {
+    "id": 609,
+    "name": "AUTO Брак: вкладення — adjacent",
+    "status": "COMPLETED",
+    "environment": "dev",
+    "version": null,
+    "assignee": "autotest",
+    "testPlanId": 123,
+    "testPlanName": "AUTO TP REQ-DEF-ATT-REG",
+    "startedAt": "2026-12-15T12:22:07.914021",
+    "completedAt": "2026-12-15T12:22:08.436042",
+    "createdAt": "2026-12-15T12:22:07.914098",
+    "items": [
+      {
+        "id": 21883,
+        "testId": "TC-DEF-XLSX-001",
+        "title": "exportsJournalWithoutChangingDefectsOrStock",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-DEF-XLSX-001",
+        "executedAt": "2026-12-15T14:17:36.273"
+      },
+      {
+        "id": 21884,
+        "testId": "TC-DEF-XLSX-002",
+        "title": "exportsResourceFilter",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-DEF-XLSX-002",
+        "executedAt": "2026-12-15T14:17:42.785"
+      },
+      {
+        "id": 21885,
+        "testId": "TC-DEF-XLSX-003",
+        "title": "exportsSingleAndMultipleTypes",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-DEF-XLSX-003",
+        "executedAt": "2026-12-15T14:17:47.091"
+      },
+      {
+        "id": 21886,
+        "testId": "TC-DEF-XLSX-004",
+        "title": "exportsWriteOffFiltersAndDecimalQuantities",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-DEF-XLSX-004",
+        "executedAt": "2026-12-15T14:17:54.075"
+      },
+      {
+        "id": 21887,
+        "testId": "TC-DEF-XLSX-005",
+        "title": "exportsInclusivePeriodAndSingleDay",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-DEF-XLSX-005",
+        "executedAt": "2026-12-15T14:17:23.289"
+      },
+      {
+        "id": 21888,
+        "testId": "TC-DEF-XLSX-006",
+        "title": "exportsIntersectionOfAllFilters",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-DEF-XLSX-006",
+        "executedAt": "2026-12-15T14:17:29.868"
+      },
+      {
+        "id": 21889,
+        "testId": "TC-DEF-XLSX-007",
+        "title": "exportsChangedAndClearedFilters",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-DEF-XLSX-007",
+        "executedAt": "2026-12-15T14:17:01.265"
+      },
+      {
+        "id": 21890,
+        "testId": "TC-DEF-XLSX-008",
+        "title": "exportsEmptyResult",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-DEF-XLSX-008",
+        "executedAt": "2026-12-15T14:17:18.527"
+      },
+      {
+        "id": 21891,
+        "testId": "TC-DEF-XLSX-009",
+        "title": "exportsDefectsFromDataExportForSelectedPeriod",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-DEF-XLSX-009",
+        "executedAt": "2026-12-15T14:17:13.634"
+      },
+      {
+        "id": 21892,
+        "testId": "TC-DEF-XLSX-010",
+        "title": "requiresPeriodForGlobalDefectExport",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-DEF-XLSX-010",
+        "executedAt": "2026-12-15T14:17:59.573"
+      },
+      {
+        "id": 21893,
+        "testId": "TC-DEF-XLSX-011",
+        "title": "exportsAllPagesFromSecondPage",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-DEF-XLSX-011",
+        "executedAt": "2026-12-15T14:18:02.766"
+      }
+    ]
+  }
+}
