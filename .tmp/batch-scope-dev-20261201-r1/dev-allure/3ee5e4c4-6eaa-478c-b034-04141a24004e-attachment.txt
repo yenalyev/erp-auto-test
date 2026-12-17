@@ -1,0 +1,16 @@
+HTTP/1.1 200 OK
+Cache-Control=no-cache, no-store, max-age=0, must-revalidate
+Content-Length=1621
+Content-Type=application/json
+Date=Tue, 01 Dec 2026 10:06:17 GMT
+Expires=0
+Pragma=no-cache
+Strict-Transport-Security=max-age=31536000 ; includeSubDomains
+Vary=Origin
+Vary=Access-Control-Request-Method
+Vary=Access-Control-Request-Headers
+X-Content-Type-Options=nosniff
+X-Frame-Options=DENY
+X-Xss-Protection=0
+
+{"id":31890,"version":0,"type":"RESOURCE","state":"AUTO_FINISHED","description":"erp-auto-test manual batch selection","invoiceNumber":"split-def-a-07c0adb0-603f-44a4-9cf7-84dbc6253db3","items":[{"resource":{"accountingReconciliations":null,"active":true,"assetCategory":"REGULAR","category":null,"id":15882,"imagePath":null,"name":null,"nonSeries":false,"notes":null,"properties":null,"resourceFaitaAlias":null,"unit":null,"updatedAt":null},"amount":20,"batches":[{"id":57304,"amount":20,"batchUuid":"1b2c735f-044e-4a2c-a87b-c6b34346c662","batchNumber":"split-def-a-07c0adb0-603f-44a4-9cf7-84dbc6253db3","isProduced":false,"paidAmount":null,"accResourceId":null}]}],"equipmentItems":[],"sender":{"id":14131,"name":"autotest-supplier-loc_1796119421803_T3","kind":"LOCATION","features":["EQUIPMENT","RELOCATIONS"],"parentId":null},"recipient":{"id":14130,"name":"prd-isolated--loc_1796119406796_T3","kind":"LOCATION","features":["EQUIPMENT","PRODUCE","RELOCATIONS"],"parentId":14129},"orderId":null,"parcelId":null,"relocationTaskId":null,"relocationTaskOrderId":null,"locationRequestId":null,"locationRequestShort":null,"documents":{"status":"OPTIONAL","docsRequired":false,"covered":0,"received":20.00000,"links":[]},"date":"2026-12-01","receivedAt":"2026-12-01T10:06:17.673872967Z","canGenerateInvoice":false,"hasExternalInvoicePhoto":false,"isPaidByCash":null,"paidAmount":null,"sendingPersonName":null,"sendingPersonRank":null,"receivingPersonName":null,"receivingPersonRank":null,"sendName":null,"receiveName":null,"files":[],"createdAt":"2026-12-01T10:06:17.674044127Z","updatedAt":"2026-12-01T10:06:17.674044127Z"}

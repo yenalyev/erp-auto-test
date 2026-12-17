@@ -1,0 +1,16 @@
+HTTP/1.1 200 OK
+Cache-Control=no-cache, no-store, max-age=0, must-revalidate
+Content-Length=448
+Content-Type=application/json
+Date=Tue, 01 Dec 2026 12:30:24 GMT
+Expires=0
+Pragma=no-cache
+Strict-Transport-Security=max-age=31536000 ; includeSubDomains
+Vary=Origin
+Vary=Access-Control-Request-Method
+Vary=Access-Control-Request-Headers
+X-Content-Type-Options=nosniff
+X-Frame-Options=DENY
+X-Xss-Protection=0
+
+{"id":14185,"name":"batch-scope-root-loc_1796128224149_T3","alias":null,"items":[],"parent":null,"kind":"LOCATION","features":["RELOCATIONS"],"milUnitType":null,"milUnitNumber":null,"milInfo":null,"relation":"INTERNAL","active":true,"identifierNumber":null,"accessMode":"FULL_ACCESS","nameForInvoices":null,"docsTracking":false,"docsTrackingFrom":null,"docsWriteOffUncovered":false,"updatedAt":"2026-12-01T12:30:24.091428928Z","updatedBy":"vector"}

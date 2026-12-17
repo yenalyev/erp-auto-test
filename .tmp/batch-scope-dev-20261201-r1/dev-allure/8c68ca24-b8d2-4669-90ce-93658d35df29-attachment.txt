@@ -1,0 +1,16 @@
+HTTP/1.1 200 OK
+Cache-Control=no-cache, no-store, max-age=0, must-revalidate
+Content-Length=671
+Content-Type=application/json
+Date=Tue, 01 Dec 2026 10:05:58 GMT
+Expires=0
+Pragma=no-cache
+Strict-Transport-Security=max-age=31536000 ; includeSubDomains
+Vary=Origin
+Vary=Access-Control-Request-Method
+Vary=Access-Control-Request-Headers
+X-Content-Type-Options=nosniff
+X-Frame-Options=DENY
+X-Xss-Protection=0
+
+{"id":1885,"start":"2026-12-01","end":"2026-12-02","workerQty":2,"productKind":"NONE","product":"NSP-Fantastic Leather Chair-40e6ef","productResource":null,"productUnit":null,"productBatchUuid":null,"productBatchName":null,"equipment":[],"amount":1.0,"description":"erp-auto-test non-series production","storage":{"id":14130,"name":"prd-isolated--loc_1796119406796_T3"},"resourceUsageList":[{"id":4041,"resource":{"id":15882,"name":"PRD-IN1-1796119419660_1796119419663_T3"},"amount":0.125,"unit":{"id":1,"name":"штуки","shortName":"шт","active":true},"batchUuid":"aa48f2fe-890d-475f-8f68-8d02727cf355","batchName":"fraction-31f251e0-ef10-47b7-bab3-fb21446c7b63"}]}

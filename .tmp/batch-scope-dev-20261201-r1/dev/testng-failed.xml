@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="Failed suite [Manual Input Batches]" guice-stage="DEVELOPMENT" verbose="0">
+  <listeners>
+    <listener class-name="com.erp.listeners.GoogleSheetsReportListener"/>
+    <listener class-name="com.erp.listeners.TcmScopeListener"/>
+    <listener class-name="com.erp.listeners.TcmReportListener"/>
+    <listener class-name="com.erp.listeners.RunProgressListener"/>
+    <listener class-name="com.erp.listeners.TestCaseIdListener"/>
+  </listeners>
+  <test thread-count="5" name="Manual batch API and UI(failed)" verbose="0">
+    <classes>
+      <class name="com.erp.tests.functional.resource.ResourceBatchScopeApiTest">
+        <methods>
+          <include name="classTeardown"/>
+          <include name="globalTeardown"/>
+          <include name="createBatchScopeData"/>
+          <include name="cleanupBatchScopeData"/>
+          <include name="cascadeAlsoEnablesOrdinaryNonProducingChild"/>
+          <include name="testTeardown"/>
+          <include name="testSetup"/>
+          <include name="globalSetup"/>
+          <include name="baseTestClassSetup"/>
+          <include name="setupFunctionalContext"/>
+        </methods>
+      </class> <!-- com.erp.tests.functional.resource.ResourceBatchScopeApiTest -->
+      <class name="com.erp.tests.ui.ResourceBatchScopeUiTest">
+        <methods>
+          <include name="classTeardown"/>
+          <include name="createBatchScopeData"/>
+          <include name="cleanupBatchScopeData"/>
+          <include name="globalTeardown"/>
+          <include name="testSetup"/>
+          <include name="testTeardown"/>
+          <include name="ordinaryParentAlsoOffersBothScopes"/>
+          <include name="baseTestClassSetup"/>
+          <include name="globalSetup"/>
+          <include name="uiTestTeardown"/>
+        </methods>
+      </class> <!-- com.erp.tests.ui.ResourceBatchScopeUiTest -->
+    </classes>
+  </test> <!-- Manual batch API and UI(failed) -->
+</suite> <!-- Failed suite [Manual Input Batches] -->

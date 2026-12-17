@@ -1,0 +1,16 @@
+HTTP/1.1 200 OK
+Cache-Control=no-cache, no-store, max-age=0, must-revalidate
+Content-Length=493
+Content-Type=application/json
+Date=Tue, 01 Dec 2026 10:09:01 GMT
+Expires=0
+Pragma=no-cache
+Strict-Transport-Security=max-age=31536000 ; includeSubDomains
+Vary=Origin
+Vary=Access-Control-Request-Method
+Vary=Access-Control-Request-Headers
+X-Content-Type-Options=nosniff
+X-Frame-Options=DENY
+X-Xss-Protection=0
+
+{"id":150,"createdBy":"vector","start":"2026-12-01","createdAt":"2026-12-01T10:09:01.040092Z","deadlineTo":"2026-12-15","state":"IN_PROGRESS","type":"CREATION","serialNumber":"SN-F7A117F4","description":"erp-auto-test project production","storage":{"id":14161,"name":"ui-manual-batch--loc_1796119670395_T3"},"equipmentCategory":{"id":1,"name":"Без категорії"},"equipmentModel":{"id":1179,"name":"!тест"},"equipment":null,"projectProductionStages":[],"parameters":[],"files":[]}

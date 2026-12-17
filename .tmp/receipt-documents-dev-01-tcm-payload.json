@@ -1,0 +1,142 @@
+{
+  "projectId": 1,
+  "remoteRunId": "receipt-documents-dev-01",
+  "runName": "receipt-documents-dev-01",
+  "environment": "dev",
+  "suite": "receipt-documents",
+  "results": [
+    {
+      "testCaseId": "TC-REL-DOCS-UI-002",
+      "status": "PASS",
+      "durationMs": 2739,
+      "executedAt": "2026-12-15T17:37:05",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-REL-DOCS-UI-007",
+      "status": "PASS",
+      "durationMs": 8126,
+      "executedAt": "2026-12-15T17:37:08",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-REL-DOCS-UI-004",
+      "status": "PASS",
+      "durationMs": 4459,
+      "executedAt": "2026-12-15T17:38:00",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-REL-DOCS-UI-006",
+      "status": "PASS",
+      "durationMs": 8838,
+      "executedAt": "2026-12-15T17:37:17",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-REL-DOCS-API-004",
+      "status": "FAIL",
+      "durationMs": 5575,
+      "executedAt": "2026-12-15T17:28:59",
+      "errorMessage": "TEST ERROR: очікувався неузгоджений контрактом порядок збережених файлів; виправлено порівняння за назвою/ID з точним вмістом.\n\r\nExpecting actual:\r\n  [\"replacement.pdf\", \"акт-1.pdf\", \"акт-2.pdf\", \"акт-3.pdf\", \"акт-4.pdf\"]\r\nto contain exactly (and in same order):\r\n  [\"акт-1.pdf\", \"акт-2.pdf\", \"акт-3.pdf\", \"акт-4.pdf\", \"replacement.pdf\"]\r\nbut there were differences at these indexes:\r\n  - element at index 0: expected \"акт-1.pdf\" but was \"replacement.pdf\"\r\n  - element at index 1: expected \"акт-2.pdf\" but was \"акт-1.pdf\"\r\n  - element at index 2: expected \"акт-3.pdf\" but was \"акт-2.pdf\"\r\n  - element at index 3: expected \"акт-4.pdf\" but was \"акт-3.pdf\"\r\n  - element at index 4: expected \"replacement.pdf\" but was \"акт-4.pdf\"\r\n"
+    },
+    {
+      "testCaseId": "TC-REL-DOCS-API-003",
+      "status": "PASS",
+      "durationMs": 281684,
+      "executedAt": "2026-12-15T17:31:22",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-REL-DOCS-UI-008",
+      "status": "FAIL",
+      "durationMs": 6110,
+      "executedAt": "2026-12-15T17:36:59",
+      "errorMessage": "TEST ERROR: вкладка спочатку about:blank до завершення async fetch; виправлено на очікування URL blob.\n\r\nExpecting actual:\r\n  \"about:blank\"\r\nto start with:\r\n  \"blob:\"\r\n"
+    },
+    {
+      "testCaseId": "TC-REL-DOCS-API-006",
+      "status": "PASS",
+      "durationMs": 5449,
+      "executedAt": "2026-12-15T17:31:04",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-REL-DOCS-UI-010",
+      "status": "FAIL",
+      "durationMs": 9354,
+      "executedAt": "2026-12-15T17:36:32",
+      "errorMessage": "DATA AVAILABILITY: справжній історичний запис 31993/file 1507 має мігровану назву в журналі, але storage download повертає 404. Наявність об’єкта до міграції невідома; причина не встановлена. Наступна перевірка обере незмінений історичний запис із доступним файлом і збереже всі probes.\n[{\"field\":null,\"messages\":[\"Файл не знайдено\"]}] \r\nExpecting actual:\r\n  404\r\nto be in:\r\n  [200, 201]\r\n"
+    },
+    {
+      "testCaseId": "TC-REL-DOCS-API-008",
+      "status": "PASS",
+      "durationMs": 1799,
+      "executedAt": "2026-12-15T17:31:18",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-REL-DOCS-UI-005",
+      "status": "FAIL",
+      "durationMs": 8566,
+      "executedAt": "2026-12-15T17:36:50",
+      "errorMessage": "TEST ERROR: прямий URL редактора не передавав React Router snapshot; виправлено на реальний клік Редагувати з журналу.\nLocator expected to be enabled\nCall log:\n  - Locator.expect with timeout 5000ms\n  - waiting for locator(\"internal:attr=[data-testid=\\\"relocation-input-submit\\\"]\")\n    9 × locator resolved to <button disabled type=\"submit\" data-slot=\"button\" data-size=\"default\" data-variant=\"default\" data-testid=\"relocation-input-submit\" class=\"cursor-pointer focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive dark:aria-invalid:border-destructive/50 rounded-[5px] border border-transparent bg-clip-padding text-sm font-medium focus-visible:ring-[3px] aria-invalid:ring-[3px] [&_svg:not([class*='size-'])]:si…>Підтвердити</button>\n      - unexpected value \"disabled\""
+    },
+    {
+      "testCaseId": "TC-REL-DOCS-API-009",
+      "status": "PASS",
+      "durationMs": 72712,
+      "executedAt": "2026-12-15T17:27:46",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-REL-DOCS-API-001",
+      "status": "PASS",
+      "durationMs": 8481,
+      "executedAt": "2026-12-15T17:31:09",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-REL-DOCS-UI-009",
+      "status": "FAIL",
+      "durationMs": 34654,
+      "executedAt": "2026-12-15T17:37:26",
+      "errorMessage": "TEST ERROR: прямий URL редактора не передавав React Router snapshot; виправлено на реальний клік Редагувати з журналу.\nError {\n  message='Timeout 30000ms exceeded.\n  name='TimeoutError\n  stack='TimeoutError: Timeout 30000ms exceeded.\n    at ProgressController.run (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-4863436086774556547\\package\\lib\\server\\progress.js:75:26)\n    at Frame.click (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-4863436086774556547\\package\\lib\\server\\frames.js:1021:23)\n    at FrameDispatcher.click (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-4863436086774556547\\package\\lib\\server\\dispatchers\\frameDispatcher.js:159:30)\n    at FrameDispatcher._handleCommand (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-4863436086774556547\\package\\lib\\server\\dispatchers\\dispatcher.js:94:40)\n    at DispatcherConnection.dispatch (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-4863436086774556547\\package\\lib\\server\\dispatchers\\dispatcher.js:361:39)\n}\nCall log:\n-   - waiting for getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName(\"Прибрати акт-0.pdf\").setExact(true))\n"
+    },
+    {
+      "testCaseId": "TC-REL-DOCS-API-002",
+      "status": "PASS",
+      "durationMs": 2387,
+      "executedAt": "2026-12-15T17:31:19",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-REL-DOCS-UI-003",
+      "status": "PASS",
+      "durationMs": 3542,
+      "executedAt": "2026-12-15T17:36:42",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-REL-DOCS-API-005",
+      "status": "PASS",
+      "durationMs": 118913,
+      "executedAt": "2026-12-15T17:29:05",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-REL-DOCS-UI-001",
+      "status": "FAIL",
+      "durationMs": 5051,
+      "executedAt": "2026-12-15T17:36:45",
+      "errorMessage": "\r\nexpected: \"Разом: 0 з 50 МБ\"\r\n but was: \"Разом: 0 МБ з 50 МБ\""
+    },
+    {
+      "testCaseId": "TC-REL-DOCS-API-007",
+      "status": "FAIL",
+      "durationMs": 8418,
+      "executedAt": "2026-12-15T17:27:38",
+      "errorMessage": "TEST ERROR: очікувався неузгоджений контрактом порядок збережених файлів; виправлено порівняння за назвою/ID з точним вмістом.\n\r\nExpecting actual:\r\n  [\"left.pdf\", \"акт-0.pdf\"]\r\nto contain exactly (and in same order):\r\n  [\"акт-0.pdf\", \"left.pdf\"]\r\nbut there were differences at these indexes:\r\n  - element at index 0: expected \"акт-0.pdf\" but was \"left.pdf\"\r\n  - element at index 1: expected \"left.pdf\" but was \"акт-0.pdf\"\r\n"
+    }
+  ]
+}

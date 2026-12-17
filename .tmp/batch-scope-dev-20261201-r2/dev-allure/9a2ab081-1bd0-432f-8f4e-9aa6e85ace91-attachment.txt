@@ -1,0 +1,16 @@
+HTTP/1.1 200 OK
+Cache-Control=no-cache, no-store, max-age=0, must-revalidate
+Content-Length=1617
+Content-Type=application/json
+Date=Tue, 01 Dec 2026 12:29:19 GMT
+Expires=0
+Pragma=no-cache
+Strict-Transport-Security=max-age=31536000 ; includeSubDomains
+Vary=Origin
+Vary=Access-Control-Request-Method
+Vary=Access-Control-Request-Headers
+X-Content-Type-Options=nosniff
+X-Frame-Options=DENY
+X-Xss-Protection=0
+
+{"id":31927,"version":0,"type":"RESOURCE","state":"AUTO_FINISHED","description":"erp-auto-test manual batch selection","invoiceNumber":"same-name-61ea5e37-e665-4306-b45d-f740e23407d2","items":[{"resource":{"accountingReconciliations":null,"active":true,"assetCategory":"REGULAR","category":null,"id":15897,"imagePath":null,"name":null,"nonSeries":false,"notes":null,"properties":null,"resourceFaitaAlias":null,"unit":null,"updatedAt":null},"amount":20,"batches":[{"id":57343,"amount":20,"batchUuid":"b636a07b-de82-4e73-94bf-ed0adfb736c0","batchNumber":"same-name-61ea5e37-e665-4306-b45d-f740e23407d2","isProduced":false,"paidAmount":null,"accResourceId":null}]}],"equipmentItems":[],"sender":{"id":14177,"name":"autotest-supplier-loc_1796128030980_T3","kind":"LOCATION","features":["EQUIPMENT","RELOCATIONS"],"parentId":null},"recipient":{"id":14176,"name":"prd-isolated--loc_1796128016590_T3","kind":"LOCATION","features":["EQUIPMENT","PRODUCE","RELOCATIONS"],"parentId":14175},"orderId":null,"parcelId":null,"relocationTaskId":null,"relocationTaskOrderId":null,"locationRequestId":null,"locationRequestShort":null,"documents":{"status":"OPTIONAL","docsRequired":false,"covered":0,"received":20.00000,"links":[]},"date":"2026-12-01","receivedAt":"2026-12-01T12:29:19.305754298Z","canGenerateInvoice":false,"hasExternalInvoicePhoto":false,"isPaidByCash":null,"paidAmount":null,"sendingPersonName":null,"sendingPersonRank":null,"receivingPersonName":null,"receivingPersonRank":null,"sendName":null,"receiveName":null,"files":[],"createdAt":"2026-12-01T12:29:19.305977888Z","updatedAt":"2026-12-01T12:29:19.305977888Z"}

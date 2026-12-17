@@ -1,0 +1,15 @@
+HTTP/1.1 200 OK
+Cache-Control=no-cache, no-store, max-age=0, must-revalidate
+Content-Encoding=gzip
+Content-Type=application/json
+Date=Tue, 01 Dec 2026 12:30:07 GMT
+Expires=0
+Pragma=no-cache
+Strict-Transport-Security=max-age=31536000 ; includeSubDomains
+Vary=origin,access-control-request-method,access-control-request-headers,accept-encoding
+X-Content-Type-Options=nosniff
+X-Frame-Options=DENY
+X-Xss-Protection=0
+Transfer-Encoding=chunked
+
+{"id":14176,"name":"prd-isolated--loc_1796128016590_T3","alias":null,"items":[{"id":22250,"resource":{"accountingReconciliations":null,"active":true,"assetCategory":"REGULAR","category":{"id":1,"name":"Ресурс"},"id":15897,"imagePath":null,"ingredientOfTechMaps":[{"id":5519,"groupId":"1f8fe24f-06aa-40a1-954d-c286bd13b789","name":"Production-TM-1796128030033"}],"name":"PRD-IN1-1796128028957_1796128028960_T3","nonSeries":false,"notes":null,"properties":[],"resourceFaitaAlias":null,"unit":{"id":1,"name":"штуки","shortName":"шт","active":true},"updatedAt":"2026-12-01T12:27:08.851183Z"},"amount":0.0,"bookedAmount":null,"weight":0,"alertLimit":null,"version":70},{"id":22251,"resource":{"accountingReconciliations":null,"active":true,"assetCategory":"REGULAR","category":{"id":1,"name":"Ресурс"},"id":15898,"imagePath":null,"ingredientOfTechMaps":[{"id":5519,"groupId":"1f8fe24f-06aa-40a1-954d-c286bd13b789","name":"Production-TM-1796128030033"}],"name":"PRD-IN2-1796128028957_1796128029356_T3","nonSeries":false,"notes":null,"properties":[],"resourceFaitaAlias":null,"unit":{"id":1,"name":"штуки","shortName":"шт","active":true},"updatedAt":"2026-12-01T12:27:09.225941Z"},"amount":0.0,"bookedAmount":null,"weight":0,"alertLimit":null,"version":17},{"id":22252,"resource":{"accountingReconciliations":null,"active":true,"assetCategory":"REGULAR","category":{"id":1,"name":"Ресурс"},"id":15899,"imagePath":null,"name":"PRD-OUT-1796128028957_1796128029691_T3","nonSeries":false,"notes":null,"outputOfTechMaps":[{"id":5519,"groupId":"1f8fe24f-06aa-40a1-954d-c286bd13b789","name":"Production-TM-1796128030033"}],"properties":[],"resourceFaitaAlias":null,"unit":{"id":1,"name":"штуки","shortName":"шт","active":true},"updatedAt":"2026-12-01T12:27:09.560391Z"},"amount":0.0,"bookedAmount":null,"weight":0,"alertLimit":null,"version":9}],"parent":{"id":14175,"name":"autotest-primary_test_location-loc_1796128005825_T3"},"kind":"LOCATION","features":["EQUIPMENT","PRODUCE","RELOCATIONS"],"milUnitType":null,"milUnitNumber":null,"milInfo":null,"relation":"INTERNAL","active":true,"identifierNumber":null,"accessMode":"FULL_ACCESS","nameForInvoices":null,"docsTracking":false,"docsTrackingFrom":null,"docsWriteOffUncovered":false,"updatedAt":"2026-12-01T12:26:56.474809Z","updatedBy":"vector"}

@@ -18,6 +18,15 @@ import static org.assertj.core.api.Assertions.assertThat;
 @Epic("Equipment")
 @Feature("CPMA-1235 Equipment assignment history migrations")
 public class EquipmentAssignmentMigrationTest {
+    @Test(groups = "equipment-responsibility-migration")
+    @TestCaseId("TC-EQU-RESP-MIG-001")
+    @Feature("REQ-EQU-RESP")
+    @Description("Apply unmodified Forgejo V268 twice to a synthetic pre-feature PostgreSQL snapshot. "
+            + "All legacy current_assignee_id/status/location/service values and history survive; the new FK is nullable and singular. Disposable container, no ERP DB.")
+    public void responsibleMigrationPreservesLegacyTemporaryUse() throws Exception {
+        Allure.step("V268 зберігає legacy тимчасове використання та додає незалежного відповідального", () ->
+                runMigration("test-equipment-responsibility-migration.ps1"));
+    }
     @Test(groups = "equipment-assignment-migration")
     @TestCaseId("TC-EQ-AH-MIG-001")
     @Description("Run unmodified V228 twice against synthetic legacy assignments; preserve all events exactly once. "

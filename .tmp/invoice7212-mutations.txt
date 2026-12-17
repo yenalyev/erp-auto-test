@@ -1,0 +1,8 @@
+PUT https://dev.cukerochka.sbs/server/api/v1/relocation-invoices/7212
+STATUS 200
+REQUEST {"storageId":15142,"date":"2026-12-09","issuedBy":"Max dfdsfdsfs","returnRequired":true,"returnDate":"2026-12-09","returnResponsible":"Max dfdsfdsfs","items":[{"resourceId":3442,"amount":2}]}
+RESPONSE {"id":7212,"number":null,"status":"DRAFT","date":"2026-12-09","storage":{"id":15142,"name":"Випробування"},"issuedBy":"Max dfdsfdsfs","returnRequired":true,"returnDate":"2026-12-09","returnResponsible":"Max dfdsfdsfs","returnNumber":null,"items":[{"resourceId":3442,"name":"1 kOhm 5% 0.125W 150V 0805 (RC0805JR-071KL-Yageo) резистор SMD","amount":2,"unit":"шт"}],"createdBy":"vector","createdAt":"2026-12-09T13:57:38.415857Z"}
+POST https://dev.cukerochka.sbs/server/api/v1/relocation-invoices/7212/generate?storageId=15142
+STATUS 500
+REQUEST null
+RESPONSE Something went wrong

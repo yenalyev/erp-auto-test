@@ -1,0 +1,44 @@
+{
+  "projectId": 1,
+  "remoteRunId": "supplier-invoice-flow-adjacent-ui-dev-20261208-r3",
+  "runName": "supplier-invoice-flow-adjacent-ui-dev-20261208-r3",
+  "environment": "dev",
+  "suite": "invoice-import",
+  "results": [
+    {
+      "testCaseId": "TC-REL-IP-UI-004",
+      "status": "FAIL",
+      "durationMs": 22027,
+      "executedAt": "2026-12-08T10:44:12",
+      "errorMessage": "\r\nexpected: true\r\n but was: false"
+    },
+    {
+      "testCaseId": "TC-REL-IP-UI-001",
+      "status": "PASS",
+      "durationMs": 10571,
+      "executedAt": "2026-12-08T10:45:30",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-REL-IP-UI-003",
+      "status": "PASS",
+      "durationMs": 17890,
+      "executedAt": "2026-12-08T10:43:49",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-REL-IP-UI-002",
+      "status": "PASS",
+      "durationMs": 14948,
+      "executedAt": "2026-12-08T10:44:49",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-REL-IP-UI-005",
+      "status": "PASS",
+      "durationMs": 13334,
+      "executedAt": "2026-12-08T10:45:11",
+      "errorMessage": null
+    }
+  ]
+}

@@ -1,0 +1,114 @@
+{
+  "projectId": 1,
+  "remoteRunId": "supplier-invoice-flow-adjacent-dev-20261208-r1",
+  "runName": "supplier-invoice-flow-adjacent-dev-20261208-r1",
+  "environment": "dev",
+  "suite": "invoice-import",
+  "results": [
+    {
+      "testCaseId": "TC-REL-IP-API-006",
+      "status": "PASS",
+      "durationMs": 3155,
+      "executedAt": "2026-12-08T10:22:48",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-REL-IP-API-009",
+      "status": "PASS",
+      "durationMs": 3142,
+      "executedAt": "2026-12-08T10:23:38",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-REL-IP-API-001",
+      "status": "PASS",
+      "durationMs": 3536,
+      "executedAt": "2026-12-08T10:24:23",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-REL-IP-API-005",
+      "status": "PASS",
+      "durationMs": 3019,
+      "executedAt": "2026-12-08T10:22:17",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-REL-IP-UI-001",
+      "status": "SKIPPED",
+      "durationMs": 1,
+      "executedAt": "2026-12-08T10:24:31",
+      "errorMessage": "Cannot invoke \"com.microsoft.playwright.BrowserContext.newPage()\" because \"this.browserContext\" is null"
+    },
+    {
+      "testCaseId": "TC-REL-IP-UI-003",
+      "status": "SKIPPED",
+      "durationMs": 2,
+      "executedAt": "2026-12-08T10:24:31",
+      "errorMessage": "Cannot invoke \"com.microsoft.playwright.BrowserContext.newPage()\" because \"this.browserContext\" is null"
+    },
+    {
+      "testCaseId": "TC-REL-IP-API-007",
+      "status": "PASS",
+      "durationMs": 12011,
+      "executedAt": "2026-12-08T10:23:14",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-REL-IP-UI-004",
+      "status": "SKIPPED",
+      "durationMs": 1,
+      "executedAt": "2026-12-08T10:24:31",
+      "errorMessage": "Cannot invoke \"com.microsoft.playwright.BrowserContext.newPage()\" because \"this.browserContext\" is null"
+    },
+    {
+      "testCaseId": "TC-REL-IP-API-002",
+      "status": "PASS",
+      "durationMs": 3949,
+      "executedAt": "2026-12-08T10:24:07",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-REL-IP-API-004",
+      "status": "PASS",
+      "durationMs": 3290,
+      "executedAt": "2026-12-08T10:23:53",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-REL-IP-UI-005",
+      "status": "SKIPPED",
+      "durationMs": 1,
+      "executedAt": "2026-12-08T10:24:31",
+      "errorMessage": "Cannot invoke \"com.microsoft.playwright.BrowserContext.newPage()\" because \"this.browserContext\" is null"
+    },
+    {
+      "testCaseId": "TC-REL-IP-API-003",
+      "status": "PASS",
+      "durationMs": 3116,
+      "executedAt": "2026-12-08T10:23:02",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-REL-IP-UI-002",
+      "status": "SKIPPED",
+      "durationMs": 1,
+      "executedAt": "2026-12-08T10:24:31",
+      "errorMessage": "Cannot invoke \"com.microsoft.playwright.BrowserContext.newPage()\" because \"this.browserContext\" is null"
+    },
+    {
+      "testCaseId": "TC-REL-IP-API-008",
+      "status": "PASS",
+      "durationMs": 14420,
+      "executedAt": "2026-12-08T10:21:51",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-REL-IP-API-010",
+      "status": "PASS",
+      "durationMs": 7003,
+      "executedAt": "2026-12-08T10:22:31",
+      "errorMessage": null
+    }
+  ]
+}

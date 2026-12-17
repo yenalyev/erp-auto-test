@@ -1,0 +1,16 @@
+HTTP/1.1 200 OK
+Cache-Control=no-cache, no-store, max-age=0, must-revalidate
+Content-Length=1602
+Content-Type=application/json
+Date=Tue, 01 Dec 2026 12:29:47 GMT
+Expires=0
+Pragma=no-cache
+Strict-Transport-Security=max-age=31536000 ; includeSubDomains
+Vary=Origin
+Vary=Access-Control-Request-Method
+Vary=Access-Control-Request-Headers
+X-Content-Type-Options=nosniff
+X-Frame-Options=DENY
+X-Xss-Protection=0
+
+{"id":31936,"version":1,"type":"RESOURCE","state":"CREATED","description":"TC-MIB-019 missing batch","invoiceNumber":null,"items":[{"resource":{"accountingReconciliations":null,"active":true,"assetCategory":"REGULAR","category":{"id":1,"name":"Ресурс"},"id":15897,"imagePath":null,"name":"PRD-IN1-1796128028957_1796128028960_T3","nonSeries":false,"notes":null,"properties":null,"resourceFaitaAlias":null,"unit":{"id":1,"name":"штуки","shortName":"шт","active":true},"updatedAt":null},"amount":3.0,"batches":[{"id":57353,"amount":3.0,"batchUuid":"403085ff-71cc-4c4f-8833-579a8d2fc8ff","batchNumber":"rel-batch-8808a679-6534-407a-85b2-e0d7d15f7196","isProduced":false,"paidAmount":null,"accResourceId":null}]}],"equipmentItems":[],"sender":{"id":14176,"name":"prd-isolated--loc_1796128016590_T3","kind":"LOCATION","features":["EQUIPMENT","PRODUCE","RELOCATIONS"],"parentId":14175},"recipient":{"id":14175,"name":"autotest-primary_test_location-loc_1796128005825_T3","kind":"LOCATION","features":["EQUIPMENT","PRODUCE","RELOCATIONS","TASKS","ORDERS"],"parentId":2151},"orderId":null,"parcelId":null,"relocationTaskId":null,"relocationTaskOrderId":null,"locationRequestId":null,"locationRequestShort":null,"documents":null,"date":"2026-12-01","receivedAt":null,"canGenerateInvoice":true,"hasExternalInvoicePhoto":null,"isPaidByCash":null,"paidAmount":null,"sendingPersonName":null,"sendingPersonRank":null,"receivingPersonName":null,"receivingPersonRank":null,"sendName":null,"receiveName":null,"files":[],"createdAt":"2026-12-01T12:29:45.480228Z","updatedAt":"2026-12-01T12:29:47.242641338Z"}

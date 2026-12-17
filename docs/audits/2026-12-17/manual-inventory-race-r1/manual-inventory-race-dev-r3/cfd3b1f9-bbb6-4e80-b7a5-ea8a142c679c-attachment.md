@@ -1,0 +1,8 @@
+# Personal receipt concurrency
+
+```
+conflict=true; companion=true; automatic=false; a=472509495258400..472509870577200; b=472509495236700..472509815069100; overlapMs=319.8107
+statusA=201; statusB=409
+{"equipments":[{"id":4147,"name":"IPe580cd66b651-independent-0","modelId":2272,"modelName":"IPe580cd66b651-independent-0","kind":"UNIT","inventoryNumber":"IPe580cd66b651-FREE-0","serialNumber":"IPe580cd66b651-FREE-SERIAL-0","imagePath":null,"category":{"id":684,"name":"IPe580cd66b651 category"},"status":"AVAILABLE","state":"ISSUED","provider":"PERSONAL","storage":{"id":18228,"name":"invoice-import-recipient-loc_1797504307117_T1"},"route":null,"service":null,"serviceCategory":null,"currentAssignee":null,"responsiblePerson":null,"nonSeries":false,"kitId":null,"kit":null,"hasKitDebt":false,"kitDebtId":null,"parameters":{},"description":"IPe580cd66b651 independent description 0","assignments":[]},{"id":4148,"name":"IPe580cd66b651-race-0","modelId":2273,"modelName":"IPe580cd66b651-race-0","kind":"UNIT","inventoryNumber":"IPe580cd66b651-MANUAL","serialNumber":"IPe580cd66b651-SERIAL-0","imagePath":null,"category":{"id":684,"name":"IPe580cd66b651 category"},"status":"AVAILABLE","state":"ISSUED","provider":"PERSONAL","storage":{"id":18228,"name":"invoice-import-recipient-loc_1797504307117_T1"},"route":null,"service":null,"serviceCategory":null,"currentAssignee":null,"responsiblePerson":null,"nonSeries":false,"kitId":null,"kit":null,"hasKitDebt":false,"kitDebtId":null,"parameters":{},"description":"IPe580cd66b651 description 0","assignments":[]}],"kits":[],"supplierInvoiceId":null}
+{"errors":[{"field":null,"messages":["Інвентарний номер вже використовується в іншому отриманні. Вкажіть інший номер і повторіть"]}]}
+```

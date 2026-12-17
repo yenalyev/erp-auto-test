@@ -1,0 +1,16 @@
+HTTP/1.1 200 OK
+Cache-Control=no-cache, no-store, max-age=0, must-revalidate
+Content-Length=1555
+Content-Type=application/json
+Date=Tue, 01 Dec 2026 10:04:03 GMT
+Expires=0
+Pragma=no-cache
+Strict-Transport-Security=max-age=31536000 ; includeSubDomains
+Vary=Origin
+Vary=Access-Control-Request-Method
+Vary=Access-Control-Request-Headers
+X-Content-Type-Options=nosniff
+X-Frame-Options=DENY
+X-Xss-Protection=0
+
+{"id":31853,"version":0,"type":"RESOURCE","state":"AUTO_FINISHED","description":"erp-auto-test manual batch selection","invoiceNumber":"manual-d4fd229b","items":[{"resource":{"accountingReconciliations":null,"active":true,"assetCategory":"REGULAR","category":null,"id":15882,"imagePath":null,"name":null,"nonSeries":false,"notes":null,"properties":null,"resourceFaitaAlias":null,"unit":null,"updatedAt":null},"amount":20,"batches":[{"id":57265,"amount":20,"batchUuid":"28d5aed4-dccc-4724-9a08-f586b395e3f8","batchNumber":"manual-d4fd229b","isProduced":false,"paidAmount":null,"accResourceId":null}]}],"equipmentItems":[],"sender":{"id":14131,"name":"autotest-supplier-loc_1796119421803_T3","kind":"LOCATION","features":["EQUIPMENT","RELOCATIONS"],"parentId":null},"recipient":{"id":14130,"name":"prd-isolated--loc_1796119406796_T3","kind":"LOCATION","features":["EQUIPMENT","PRODUCE","RELOCATIONS"],"parentId":14129},"orderId":null,"parcelId":null,"relocationTaskId":null,"relocationTaskOrderId":null,"locationRequestId":null,"locationRequestShort":null,"documents":{"status":"OPTIONAL","docsRequired":false,"covered":0,"received":20.00000,"links":[]},"date":"2026-12-01","receivedAt":"2026-12-01T10:04:03.553855402Z","canGenerateInvoice":false,"hasExternalInvoicePhoto":false,"isPaidByCash":null,"paidAmount":null,"sendingPersonName":null,"sendingPersonRank":null,"receivingPersonName":null,"receivingPersonRank":null,"sendName":null,"receiveName":null,"files":[],"createdAt":"2026-12-01T10:04:03.554089182Z","updatedAt":"2026-12-01T10:04:03.554089182Z"}

@@ -35,6 +35,14 @@ public class RequestBodyFactory {
         register(ApiEndpointDefinition.EQUIPMENT_KIT_TAKE_OUT, context -> {
             throw new IllegalStateException("Kit take-out requires explicit scenario-owned kit and part IDs");
         });
+        for (var endpoint : List.of(ApiEndpointDefinition.SERVICE_CATEGORY_CREATE,
+                ApiEndpointDefinition.SERVICE_CATEGORY_UPDATE, ApiEndpointDefinition.SERVICE_CATEGORY_ASSIGN)) {
+            register(endpoint, context -> { throw new IllegalStateException(
+                    "Service categories require scenario-owned service/category/equipment and explicit name"); });
+        }
+        register(ApiEndpointDefinition.SERVICE_ASSETS_RESPONSIBLE, context -> {
+            throw new IllegalStateException("Responsible update requires scenario-owned service, assetIds and employeeId");
+        });
         for (ApiEndpointDefinition endpoint : List.of(
                 ApiEndpointDefinition.EQUIPMENT_SERVICE_PREVIEW, ApiEndpointDefinition.EQUIPMENT_SERVICE_CREATE,
                 ApiEndpointDefinition.EQUIPMENT_SERVICE_DECIDE, ApiEndpointDefinition.EQUIPMENT_SERVICE_CANCEL,

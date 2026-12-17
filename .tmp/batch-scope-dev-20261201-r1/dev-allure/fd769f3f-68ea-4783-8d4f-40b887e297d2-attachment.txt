@@ -1,0 +1,16 @@
+HTTP/1.1 200 OK
+Cache-Control=no-cache, no-store, max-age=0, must-revalidate
+Content-Length=1317
+Content-Type=application/json
+Date=Tue, 01 Dec 2026 10:08:20 GMT
+Expires=0
+Pragma=no-cache
+Strict-Transport-Security=max-age=31536000 ; includeSubDomains
+Vary=Origin
+Vary=Access-Control-Request-Method
+Vary=Access-Control-Request-Headers
+X-Content-Type-Options=nosniff
+X-Frame-Options=DENY
+X-Xss-Protection=0
+
+{"id":14129,"name":"autotest-primary_test_location-loc_1796119395786_T3","alias":null,"items":[{"id":22244,"resource":{"accountingReconciliations":null,"active":true,"assetCategory":"REGULAR","category":{"id":1,"name":"Ресурс"},"id":15882,"imagePath":null,"ingredientOfTechMaps":[{"id":5517,"groupId":"bd05aff0-ee88-4346-ae18-923f88856ef2","name":"Production-TM-1796119420750"}],"name":"PRD-IN1-1796119419660_1796119419663_T3","nonSeries":false,"notes":null,"properties":[],"resourceFaitaAlias":null,"unit":{"id":1,"name":"штуки","shortName":"шт","active":true},"updatedAt":"2026-12-01T10:03:39.702516Z"},"amount":18.00000,"bookedAmount":null,"weight":0,"alertLimit":null,"version":3}],"parent":{"id":2151,"name":" Цукрарня"},"kind":"LOCATION","features":["EQUIPMENT","PRODUCE","RELOCATIONS","TASKS","ORDERS"],"milUnitType":null,"milUnitNumber":null,"milInfo":{"id":14129,"name":"autotest-primary_test_location-loc_1796119395786_T3","milUnitType":null,"korpus":null,"bryhada":null,"polk":null,"batalion":null,"rota":null,"vzvod":null,"hrupa":null},"relation":"INTERNAL","active":true,"identifierNumber":null,"accessMode":"FULL_ACCESS","nameForInvoices":null,"docsTracking":false,"docsTrackingFrom":null,"docsWriteOffUncovered":false,"updatedAt":"2026-12-01T10:03:24.971675Z","updatedBy":"vector"}

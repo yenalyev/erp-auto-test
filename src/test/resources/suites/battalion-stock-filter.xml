@@ -1,0 +1,14 @@
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<!-- Maintained CPMA-5879 API/UI filter suite. -->
+<suite name="Battalion stock location filter" parallel="none">
+  <listeners>
+    <listener class-name="com.erp.listeners.TcmScopeListener"/>
+    <listener class-name="com.erp.listeners.TcmReportListener"/>
+    <listener class-name="com.erp.listeners.RunProgressListener"/>
+    <listener class-name="com.erp.listeners.TestCaseIdListener"/>
+  </listeners>
+  <test name="Battalion location filtering"><classes>
+    <class name="com.erp.tests.functional.inventory.BattalionLocationFilterApiTest"/>
+    <class name="com.erp.tests.ui.BattalionLocationFilterUiTest"/>
+  </classes></test>
+</suite>

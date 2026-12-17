@@ -1,0 +1,135 @@
+{
+  "projectId": 1,
+  "remoteRunId": "supplier-invoice-flow-dev-20261208-r1",
+  "runName": "supplier-invoice-flow-dev-20261208-r1",
+  "environment": "dev",
+  "suite": "supplier-invoices",
+  "results": [
+    {
+      "testCaseId": "TC-SIF-UI-003",
+      "status": "PASS",
+      "durationMs": 13711,
+      "executedAt": "2026-12-08T10:22:53",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-SIF-API-012",
+      "status": "FAIL",
+      "durationMs": 284,
+      "executedAt": "2026-12-08T10:20:45",
+      "errorMessage": "TEST ERROR у первинній підготовці: [Response: Something went wrong] \r\nExpecting actual:\r\n  500\r\nto be between:\r\n  [200, 299]\r\n"
+    },
+    {
+      "testCaseId": "TC-SIF-API-011",
+      "status": "FAIL",
+      "durationMs": 704,
+      "executedAt": "2026-12-08T10:20:31",
+      "errorMessage": "TEST ERROR у первинній підготовці: [Response: Something went wrong] \r\nExpecting actual:\r\n  500\r\nto be between:\r\n  [200, 299]\r\n"
+    },
+    {
+      "testCaseId": "TC-SIF-API-007",
+      "status": "FAIL",
+      "durationMs": 1106,
+      "executedAt": "2026-12-08T10:21:18",
+      "errorMessage": "TEST ERROR у первинній підготовці: [Response: {\"errors\":[{\"field\":null,\"messages\":[\"Допустимі формати: PDF, JPG, JPEG, PNG.\"]}]}] \r\nExpecting actual:\r\n  400\r\nto be between:\r\n  [200, 299]\r\n"
+    },
+    {
+      "testCaseId": "TC-SIF-UI-002",
+      "status": "PASS",
+      "durationMs": 11546,
+      "executedAt": "2026-12-08T10:22:19",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-SIF-UI-005",
+      "status": "FAIL",
+      "durationMs": 5427,
+      "executedAt": "2026-12-08T10:22:40",
+      "errorMessage": "TEST ERROR у первинній підготовці: [Response: {\"errors\":[{\"field\":null,\"messages\":[\"Допустимі формати: PDF, JPG, JPEG, PNG.\"]}]}] \r\nExpecting actual:\r\n  400\r\nto be between:\r\n  [200, 299]\r\n"
+    },
+    {
+      "testCaseId": "TC-SIF-API-013",
+      "status": "PASS",
+      "durationMs": 13328,
+      "executedAt": "2026-12-08T10:18:29",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-SIF-API-005",
+      "status": "FAIL",
+      "durationMs": 1228,
+      "executedAt": "2026-12-08T10:21:35",
+      "errorMessage": "TEST ERROR у первинній підготовці: [Response: {\"errors\":[{\"field\":null,\"messages\":[\"Допустимі формати: PDF, JPG, JPEG, PNG.\"]}]}] \r\nExpecting actual:\r\n  400\r\nto be between:\r\n  [200, 299]\r\n"
+    },
+    {
+      "testCaseId": "TC-SIF-API-004",
+      "status": "FAIL",
+      "durationMs": 400,
+      "executedAt": "2026-12-08T10:19:13",
+      "errorMessage": "TEST ERROR у первинній підготовці: [Response: {\"errors\":[{\"field\":null,\"messages\":[\"Допустимі формати: PDF, JPG, JPEG, PNG.\"]}]}] \r\nExpecting actual:\r\n  400\r\nto be between:\r\n  [200, 299]\r\n"
+    },
+    {
+      "testCaseId": "TC-SIF-UI-004",
+      "status": "FAIL",
+      "durationMs": 5982,
+      "executedAt": "2026-12-08T10:22:07",
+      "errorMessage": "TEST ERROR у первинній підготовці: [Response: Something went wrong] \r\nExpecting actual:\r\n  500\r\nto be between:\r\n  [200, 299]\r\n"
+    },
+    {
+      "testCaseId": "TC-SIF-API-002",
+      "status": "PASS",
+      "durationMs": 3883,
+      "executedAt": "2026-12-08T10:20:06",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-SIF-API-006",
+      "status": "PASS",
+      "durationMs": 4069,
+      "executedAt": "2026-12-08T10:20:58",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-SIF-UI-001",
+      "status": "PASS",
+      "durationMs": 13232,
+      "executedAt": "2026-12-08T10:21:47",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-SIF-API-010",
+      "status": "FAIL",
+      "durationMs": 319,
+      "executedAt": "2026-12-08T10:19:25",
+      "errorMessage": "TEST ERROR у первинній підготовці: [Response: Something went wrong] \r\nExpecting actual:\r\n  500\r\nto be between:\r\n  [200, 299]\r\n"
+    },
+    {
+      "testCaseId": "TC-SIF-API-003",
+      "status": "FAIL",
+      "durationMs": 454,
+      "executedAt": "2026-12-08T10:18:59",
+      "errorMessage": "TEST ERROR у первинній підготовці: [Response: {\"errors\":[{\"field\":null,\"messages\":[\"Допустимі формати: PDF, JPG, JPEG, PNG.\"]}]}] \r\nExpecting actual:\r\n  400\r\nto be between:\r\n  [200, 299]\r\n"
+    },
+    {
+      "testCaseId": "TC-SIF-API-008",
+      "status": "FAIL",
+      "durationMs": 2607,
+      "executedAt": "2026-12-08T10:17:50",
+      "errorMessage": "TEST ERROR у первинній підготовці: [Response: {\"errors\":[{\"field\":null,\"messages\":[\"Допустимі формати: PDF, JPG, JPEG, PNG.\"]}]}] \r\nExpecting actual:\r\n  400\r\nto be between:\r\n  [200, 299]\r\n"
+    },
+    {
+      "testCaseId": "TC-SIF-API-009",
+      "status": "FAIL",
+      "durationMs": 1063,
+      "executedAt": "2026-12-08T10:18:10",
+      "errorMessage": "TEST ERROR у первинній підготовці: [Response: {\"errors\":[{\"field\":null,\"messages\":[\"Допустимі формати: PDF, JPG, JPEG, PNG.\"]}]}] \r\nExpecting actual:\r\n  400\r\nto be between:\r\n  [200, 299]\r\n"
+    },
+    {
+      "testCaseId": "TC-SIF-API-001",
+      "status": "PASS",
+      "durationMs": 3253,
+      "executedAt": "2026-12-08T10:19:38",
+      "errorMessage": null
+    }
+  ]
+}

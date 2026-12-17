@@ -1,0 +1,30 @@
+{
+  "projectId": 1,
+  "remoteRunId": "supplier-invoice-edit-verified-dev-20261216-r1",
+  "runName": "supplier-invoice-edit-verified-dev-20261216-r1",
+  "environment": "dev",
+  "suite": "supplier-invoices",
+  "results": [
+    {
+      "testCaseId": "TC-SIF-UI-017",
+      "status": "PASS",
+      "durationMs": 20544,
+      "executedAt": "2026-12-16T12:18:06",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-SIF-API-018",
+      "status": "PASS",
+      "durationMs": 5734,
+      "executedAt": "2026-12-16T12:17:47",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-SIF-API-020",
+      "status": "PASS",
+      "durationMs": 10996,
+      "executedAt": "2026-12-16T12:17:15",
+      "errorMessage": null
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+HTTP/1.1 200 OK
+Cache-Control=no-cache, no-store, max-age=0, must-revalidate
+Content-Length=584
+Content-Type=application/json
+Date=Tue, 01 Dec 2026 12:29:36 GMT
+Expires=0
+Pragma=no-cache
+Strict-Transport-Security=max-age=31536000 ; includeSubDomains
+Vary=Origin
+Vary=Access-Control-Request-Method
+Vary=Access-Control-Request-Headers
+X-Content-Type-Options=nosniff
+X-Frame-Options=DENY
+X-Xss-Protection=0
+
+{"id":765,"date":"2026-12-01","storage":{"id":14176,"name":"prd-isolated--loc_1796128016590_T3"},"resource":{"id":15897,"name":"PRD-IN1-1796128028957_1796128028960_T3"},"resourceNonSeries":false,"description":"erp-auto-test storage explicit-batch defect","amount":4,"type":"STORAGE","relocationId":null,"productionProcessId":null,"sender":null,"isProduced":true,"defectBatches":[{"batchUuid":"fbd04b9b-0457-4562-bf68-6a672b285925","batchNumber":"def-edit-b-cf2c40cc-e0a1-4d7f-bb35-c5cf6d6d3f69","isProduced":false,"amount":4.0}],"writeOffAmount":0,"writeOffs":[],"attachmentUrl":null}

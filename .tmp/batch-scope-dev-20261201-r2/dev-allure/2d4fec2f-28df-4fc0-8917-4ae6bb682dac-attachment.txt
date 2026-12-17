@@ -1,0 +1,40 @@
+Request method:	POST
+Request URI:	https://dev.cukerochka.sbs/server/api/v1/relocations/receive
+Proxy:			<none>
+Request params:	<none>
+Query params:	<none>
+Form params:	<none>
+Path params:	<none>
+Headers:		Accept=application/json, application/javascript, text/javascript, text/json
+				Content-Type=multipart/form-data
+Cookies: <redacted>
+Multiparts:		------------
+				Content-Disposition: form-data; name = request; filename = file
+				Content-Type: application/json
+
+				{
+    "description": "erp-auto-test: seed stock via relocation receive",
+    "items": [
+        {
+            "resourceId": 15898,
+            "amount": 5.0,
+            "batchUuid": null,
+            "version": null,
+            "batches": [
+                {
+                    "batchUuid": null,
+                    "batchNumber": "rel-batch-b80cdc77-a4f5-4df5-80b7-fe90cec38d32",
+                    "amount": 5.0,
+                    "isProduced": false,
+                    "accResourceId": null,
+                    "paidAmount": null
+                }
+            ]
+        }
+    ],
+    "senderId": 14177,
+    "recipientId": 14176,
+    "date": "2026-12-01",
+    "invoiceNumber": "erp-auto-test-seed"
+}
+Body:			<none>

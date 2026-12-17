@@ -1,0 +1,114 @@
+{
+  "projectId": 1,
+  "remoteRunId": "supplier-invoice-flow-adjacent-dev-20261208-r2",
+  "runName": "supplier-invoice-flow-adjacent-dev-20261208-r2",
+  "environment": "dev",
+  "suite": "invoice-import",
+  "results": [
+    {
+      "testCaseId": "TC-REL-IP-API-008",
+      "status": "PASS",
+      "durationMs": 13575,
+      "executedAt": "2026-12-08T10:26:27",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-REL-IP-API-002",
+      "status": "PASS",
+      "durationMs": 3075,
+      "executedAt": "2026-12-08T10:28:32",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-REL-IP-API-007",
+      "status": "PASS",
+      "durationMs": 11016,
+      "executedAt": "2026-12-08T10:27:47",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-REL-IP-UI-004",
+      "status": "FAIL",
+      "durationMs": 16439,
+      "executedAt": "2026-12-08T10:29:13",
+      "errorMessage": "\r\nexpected: true\r\n but was: false"
+    },
+    {
+      "testCaseId": "TC-REL-IP-API-001",
+      "status": "PASS",
+      "durationMs": 2559,
+      "executedAt": "2026-12-08T10:28:44",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-REL-IP-API-006",
+      "status": "PASS",
+      "durationMs": 2689,
+      "executedAt": "2026-12-08T10:27:22",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-REL-IP-API-010",
+      "status": "PASS",
+      "durationMs": 7132,
+      "executedAt": "2026-12-08T10:27:04",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-REL-IP-UI-001",
+      "status": "SKIPPED",
+      "durationMs": 145,
+      "executedAt": "2026-12-08T10:29:39",
+      "errorMessage": "Invoice import cleanup failed"
+    },
+    {
+      "testCaseId": "TC-REL-IP-UI-002",
+      "status": "SKIPPED",
+      "durationMs": 98,
+      "executedAt": "2026-12-08T10:29:39",
+      "errorMessage": "Invoice import cleanup failed"
+    },
+    {
+      "testCaseId": "TC-REL-IP-API-009",
+      "status": "PASS",
+      "durationMs": 3189,
+      "executedAt": "2026-12-08T10:28:09",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-REL-IP-API-005",
+      "status": "PASS",
+      "durationMs": 2360,
+      "executedAt": "2026-12-08T10:26:51",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-REL-IP-UI-003",
+      "status": "PASS",
+      "durationMs": 16218,
+      "executedAt": "2026-12-08T10:28:52",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-REL-IP-UI-005",
+      "status": "SKIPPED",
+      "durationMs": 106,
+      "executedAt": "2026-12-08T10:29:39",
+      "errorMessage": "Invoice import cleanup failed"
+    },
+    {
+      "testCaseId": "TC-REL-IP-API-003",
+      "status": "PASS",
+      "durationMs": 2832,
+      "executedAt": "2026-12-08T10:27:35",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-REL-IP-API-004",
+      "status": "PASS",
+      "durationMs": 2246,
+      "executedAt": "2026-12-08T10:28:21",
+      "errorMessage": null
+    }
+  ]
+}

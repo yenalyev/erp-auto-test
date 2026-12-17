@@ -1,0 +1,16 @@
+# Evidence
+
+- [TC-INV-LEAF-UI-002 — zero leaf after search](06e0ac6d-e3fb-4981-a61c-d7d763376dcc-attachment.png)
+- [TC-INV-LEAF-UI-002 - final state](58dcde47-de29-4ba8-ac23-c061189321ad-attachment.png)
+- [TC-INV-LEAF-UI-004 — parent breakdown](ba3bb9c8-35f9-4206-bc2b-d2ae6ca46364-attachment.png)
+- [TC-INV-LEAF-UI-004 — leaf after archiving child](82bea11b-27fd-443f-87ea-6d8744f36685-attachment.png)
+- [TC-INV-LEAF-UI-004 - final state](1b29b52f-e267-4abe-b783-d0028563dc97-attachment.png)
+- [Cleanup location 19065](6580a6f4-5791-41d9-9779-c97a8f0d9c23-attachment.txt.md)
+- [Cleanup location 19066](cf90c18f-1736-4424-aff4-95fb501ed8eb-attachment.txt.md)
+- [Cleanup location 19067](ef8f3f2f-c07a-49c9-9b61-479b1a7df73a-attachment.txt.md)
+- [Cleanup location 19068](f13af51c-36d6-4570-b827-15d09104092c-attachment.txt.md)
+- [Cleanup location 19069](2bde6761-dc28-46c8-a600-ce304a4a5c30-attachment.txt.md)
+- [Cleanup location 19070](8de69102-1534-48fb-841c-ad02f312b5d9-attachment.txt.md)
+- [Cleanup location 19071](4b80939f-22b9-4dca-b6a0-b1cd0f258231-attachment.txt.md)
+- [Cleanup location 19072](6c010ca0-2ce9-4aeb-acd6-8917f74b7c29-attachment.txt.md)
+- [Cleanup location 19073](ba8cf8fe-dfc8-43a8-9409-b0518801928c-attachment.txt.md)

@@ -1,0 +1,107 @@
+{
+  "baseUrl": "http://tcm.local",
+  "runId": 460,
+  "run": {
+    "id": 460,
+    "name": "AUTO Виробничі зміни та планування — dev 02.12.2026",
+    "status": "COMPLETED",
+    "environment": "dev",
+    "version": null,
+    "assignee": "autotest",
+    "testPlanId": 102,
+    "testPlanName": "AUTO TP REQ-SHIFT",
+    "startedAt": "2026-12-02T15:38:17.488606",
+    "completedAt": "2026-12-02T15:39:03.668164",
+    "createdAt": "2026-12-02T15:38:17.488776",
+    "items": [
+      {
+        "id": 20917,
+        "testId": "TC-SHIFT-001",
+        "title": "Адміністратор створює, читає та видаляє зміну",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-SHIFT-001",
+        "executedAt": "2026-12-02T17:34:19"
+      },
+      {
+        "id": 20918,
+        "testId": "TC-SHIFT-002",
+        "title": "Користувач без доступу до локації не може створити зміну",
+        "status": "FAIL",
+        "actualResult": "POST /shifts від користувача без доступу до створеної виробничої локації повернув HTTP 200 замість 403/400.",
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-SHIFT-002",
+        "executedAt": "2026-12-02T17:34:20"
+      },
+      {
+        "id": 20919,
+        "testId": "TC-SHIFT-SYNC-API-001",
+        "title": "API довідника блокує редагування планової та неперенесеної змін",
+        "status": "FAIL",
+        "actualResult": "Обидва PUT /shifts повернули HTTP 200. GET довідника показав дві змінені версії (06:20–13:50, 7). Запис планування залишився незмінним.",
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-SHIFT-SYNC-API-001",
+        "executedAt": "2026-12-02T17:34:12"
+      },
+      {
+        "id": 20920,
+        "testId": "TC-SHIFT-SYNC-API-002",
+        "title": "API довідника повертає сьогоднішні години та кількість працівників",
+        "status": "FAIL",
+        "actualResult": "Календар на 02.12.2026 підтвердив 09:15–15:45, 1, після збереження 10:20–14:35, 2. API /shifts в обох читаннях повернув 07:00–19:00, 0. Завтрашній розклад залишився незмінним.",
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-SHIFT-SYNC-API-002",
+        "executedAt": "2026-12-02T17:33:59"
+      },
+      {
+        "id": 20921,
+        "testId": "TC-SHIFT-SYNC-UI-001",
+        "title": "На вкладці «Виробнича зміна» усі зміни доступні тільки для перегляду",
+        "status": "FAIL",
+        "actualResult": "Планова зміна заблокована. Кнопка «Редагувати» активна для неперенесеної зміни за доступного планування.",
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-SHIFT-SYNC-UI-001",
+        "executedAt": "2026-12-02T17:34:36"
+      },
+      {
+        "id": 20922,
+        "testId": "TC-SHIFT-SYNC-UI-002",
+        "title": "Вкладка показує години й кількість працівників за сьогоднішнім розкладом",
+        "status": "FAIL",
+        "actualResult": "На /shifts до і після перезавантаження показано 07:00–19:00, 0. Календар на 02.12.2026 підтвердив 09:15–15:45, 1, потім 10:20–14:35, 2.",
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-SHIFT-SYNC-UI-002",
+        "executedAt": "2026-12-02T17:34:43"
+      },
+      {
+        "id": 20923,
+        "testId": "TC-SHIFT-UI-001",
+        "title": "Відкривається вкладка «Виробнича зміна»",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-SHIFT-UI-001",
+        "executedAt": "2026-12-02T17:34:57"
+      },
+      {
+        "id": 20924,
+        "testId": "TC-SHIFT-UI-002",
+        "title": "Форма виготовлення вимагає виробничу зміну",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-SHIFT-UI-002",
+        "executedAt": "2026-12-02T17:34:59"
+      }
+    ]
+  }
+}

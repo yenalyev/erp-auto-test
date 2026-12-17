@@ -4,7 +4,7 @@ from datetime import datetime
 from pathlib import Path
 import sync_tcm_personal_provider as contract
 ROOT=Path(__file__).resolve().parents[1]
-def collect(attempt):
+def collect(attempt,suite='equipment-provider'):
  run=ROOT/'target'/attempt;source=run/'allure-results';audit=contract.AUDIT
  dest=audit/attempt;dest.mkdir(parents=True,exist_ok=True)
  xml=run/'surefire-reports/testng-results.xml';root=ET.parse(xml).getroot()
@@ -21,7 +21,7 @@ def collect(attempt):
     if not original.exists():continue
     if kind=='image/png':
      target=dest/original.name;shutil.copy2(original,target)
-    elif label.startswith(('Kit receipt','Personal receipt','Cleanup','Supplier flow cleanup','Equipment receipt',
+    elif label.startswith(('Kit receipt','Personal ','Cleanup','Supplier flow cleanup','Equipment receipt',
                             'EQUIPMENT_GET_BY_ID','EQUIPMENT_KIT_GET_BY_ID','KIT_SPECIFICATION_VERSION',
                             'KIT_SPECIFICATION_ARCHIVE','Equipment model catalogue readback','EQUIPMENT_MODEL_ARCHIVE')):
      target=dest/(original.stem+'.md');target.write_text('# '+label+'\n\n```\n'+original.read_text(encoding='utf-8',errors='replace')+'\n```\n',encoding='utf-8')
@@ -49,7 +49,9 @@ def collect(attempt):
   merged['status']='FAIL' if any(r['status']=='FAIL' for r in rows) else ('SKIPPED' if any(r['status']=='SKIPPED' for r in rows) else 'PASS')
   merged['errorMessage']='\n'.join(r['errorMessage'] for r in rows if r['errorMessage']) or None
   imports.append(merged)
- payload=dict(projectId=1,remoteRunId=attempt+'-20261216',runName='Особисте при отриманні — '+attempt,environment='dev',suite='equipment-provider',results=imports)
+ assert imports, 'No actual test invocations found; do not create a TCM run'
+ run_date=min(record['executedAt'] for record in imports)[:10].replace('-','')
+ payload=dict(projectId=1,remoteRunId=attempt+'-'+run_date,runName='Особисте при отриманні — '+attempt,environment='dev',suite=suite,results=imports)
  (run/'tcm-payload.json').write_text(json.dumps(payload,ensure_ascii=False,indent=2),encoding='utf-8')
  content=f'# {attempt} — фактичні результати\n\nTestNG: `{root.attrib}`.\n\nInvocations: `{dict(collections.Counter(r["status"] for r in records))}`; configuration failures: {len(configs)}.\n\n'
  for detail in sorted(details,key=lambda d:d['testId']):
@@ -62,4 +64,6 @@ def collect(attempt):
  (audit/f'{attempt}-evidence.md').write_text(content,encoding='utf-8')
  print(json.dumps(dict(attempt=attempt,invocations=dict(collections.Counter(r['status'] for r in records)),cases=len(imports),configurationFailures=len(configs))))
 if __name__=='__main__':
- p=argparse.ArgumentParser();p.add_argument('attempt');collect(p.parse_args().attempt)
+ p=argparse.ArgumentParser();p.add_argument('attempt');p.add_argument('--audit',type=Path);p.add_argument('--suite',default='equipment-provider');a=p.parse_args()
+ if a.audit:contract.AUDIT=a.audit.resolve()
+ collect(a.attempt,a.suite)

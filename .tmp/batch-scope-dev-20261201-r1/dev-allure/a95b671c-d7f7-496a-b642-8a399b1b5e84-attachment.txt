@@ -1,0 +1,41 @@
+Request method:	POST
+Request URI:	https://dev.cukerochka.sbs/server/api/v1/non-series-production
+Proxy:			<none>
+Request params:	<none>
+Query params:	<none>
+Form params:	<none>
+Path params:	<none>
+Headers:		Accept=application/json, application/javascript, text/javascript, text/json
+				Content-Type=application/json
+Cookies: <redacted>
+Multiparts:		<none>
+Body:
+{
+    "productKind": "NONE",
+    "equipment": null,
+    "start": [
+        2026,
+        12,
+        1
+    ],
+    "end": [
+        2026,
+        12,
+        2
+    ],
+    "workerQty": 2,
+    "product": "NSP-Enormous Paper Computer-a30fd0",
+    "productResourceId": null,
+    "newProduct": null,
+    "amount": 1.0,
+    "description": "erp-auto-test non-series production",
+    "status": "IN_PROGRESS",
+    "storageId": 14130,
+    "resourceUsageList": [
+        {
+            "resourceId": 15882,
+            "amount": 20.0,
+            "batchUuid": "aa48f2fe-890d-475f-8f68-8d02727cf355"
+        }
+    ]
+}

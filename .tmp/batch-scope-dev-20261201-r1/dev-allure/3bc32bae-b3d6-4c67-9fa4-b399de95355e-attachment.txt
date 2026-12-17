@@ -1,0 +1,16 @@
+HTTP/1.1 200 OK
+Cache-Control=no-cache, no-store, max-age=0, must-revalidate
+Content-Length=1605
+Content-Type=application/json
+Date=Tue, 01 Dec 2026 10:05:35 GMT
+Expires=0
+Pragma=no-cache
+Strict-Transport-Security=max-age=31536000 ; includeSubDomains
+Vary=Origin
+Vary=Access-Control-Request-Method
+Vary=Access-Control-Request-Headers
+X-Content-Type-Options=nosniff
+X-Frame-Options=DENY
+X-Xss-Protection=0
+
+{"id":31876,"version":0,"type":"RESOURCE","state":"AUTO_FINISHED","description":"erp-auto-test: seed stock via relocation receive","invoiceNumber":"erp-auto-test-seed","items":[{"resource":{"accountingReconciliations":null,"active":true,"assetCategory":"REGULAR","category":null,"id":15883,"imagePath":null,"name":null,"nonSeries":false,"notes":null,"properties":null,"resourceFaitaAlias":null,"unit":null,"updatedAt":null},"amount":15.0,"batches":[{"id":57288,"amount":15.0,"batchUuid":"9d9d4605-b181-4055-a65e-bcfbd6d31243","batchNumber":"rel-batch-f24d7cac-5538-4498-afe3-8410d43b82d2","isProduced":false,"paidAmount":null,"accResourceId":null}]}],"equipmentItems":[],"sender":{"id":14131,"name":"autotest-supplier-loc_1796119421803_T3","kind":"LOCATION","features":["EQUIPMENT","RELOCATIONS"],"parentId":null},"recipient":{"id":14130,"name":"prd-isolated--loc_1796119406796_T3","kind":"LOCATION","features":["EQUIPMENT","PRODUCE","RELOCATIONS"],"parentId":14129},"orderId":null,"parcelId":null,"relocationTaskId":null,"relocationTaskOrderId":null,"locationRequestId":null,"locationRequestShort":null,"documents":{"status":"OPTIONAL","docsRequired":false,"covered":0,"received":15.00000,"links":[]},"date":"2026-12-01","receivedAt":"2026-12-01T10:05:35.607628465Z","canGenerateInvoice":false,"hasExternalInvoicePhoto":false,"isPaidByCash":null,"paidAmount":null,"sendingPersonName":null,"sendingPersonRank":null,"receivingPersonName":null,"receivingPersonRank":null,"sendName":null,"receiveName":null,"files":[],"createdAt":"2026-12-01T10:05:35.607940985Z","updatedAt":"2026-12-01T10:05:35.607940985Z"}

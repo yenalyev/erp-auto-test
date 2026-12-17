@@ -1,0 +1,44 @@
+{
+  "projectId": 1,
+  "remoteRunId": "supplier-invoice-fields-adjacent-dev-20261212-r1",
+  "runName": "supplier-invoice-fields-adjacent-dev-20261212-r1",
+  "environment": "dev",
+  "suite": "supplier-invoices",
+  "results": [
+    {
+      "testCaseId": "TC-SIF-API-001",
+      "status": "PASS",
+      "durationMs": 3173,
+      "executedAt": "2026-12-12T13:50:47",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-SIF-API-008",
+      "status": "PASS",
+      "durationMs": 12163,
+      "executedAt": "2026-12-12T13:49:53",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-SIF-UI-001",
+      "status": "PASS",
+      "durationMs": 13086,
+      "executedAt": "2026-12-12T13:51:24",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-SIF-API-007",
+      "status": "PASS",
+      "durationMs": 6275,
+      "executedAt": "2026-12-12T13:51:06",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-SIF-API-003",
+      "status": "PASS",
+      "durationMs": 4869,
+      "executedAt": "2026-12-12T13:50:24",
+      "errorMessage": null
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "projectId": 1,
+  "remoteRunId": "tech-map-archive-dev-02",
+  "runName": "tech-map-archive-dev-02",
+  "environment": "dev",
+  "suite": "tech-map-excel-export",
+  "results": [
+    {
+      "testCaseId": "TC-TM-XLSX-API-001",
+      "status": "PASS",
+      "durationMs": 14006,
+      "executedAt": "2026-12-12T16:58:08"
+    },
+    {
+      "testCaseId": "TC-TM-XLSX-API-002",
+      "status": "PASS",
+      "durationMs": 1061,
+      "executedAt": "2026-12-12T16:58:22"
+    },
+    {
+      "testCaseId": "TC-TM-XLSX-API-003",
+      "status": "PASS",
+      "durationMs": 22897,
+      "executedAt": "2026-12-12T16:58:23"
+    },
+    {
+      "testCaseId": "TC-TM-XLSX-API-004",
+      "status": "FAIL",
+      "durationMs": 11818,
+      "executedAt": "2026-12-12T16:58:46",
+      "errorMessage": "Multiple Failures (2 failures)\n-- failure 1 --\n[Попередня версія в архівному списку] \nExpecting actual:\n  []\nto contain exactly (and in same order):\n  [6098L]\nbut could not find the following elements:\n  [6098L]\nat TechMapExcelExportApiTest.exportsArchivedVersionShownByList(TechMapExcelExportApiTest.java:90)\n-- failure 2 --\n[Початковий ID, Архівна та вихід 2 в Excel] \nExpecting actual:\n  []\nto contain exactly in any order:\n  [[\"6098\",\n    \"tm-xlsx-015db428-history\",\n    \"Виготовлення\",\n    \"Архівна\",\n    \"tm-xlsx-015db428-raw-_1797087471981_T3\",\n    \"шт\",\n    \"1.5\",\n    \"Вхід\",\n    \"\"],\n    [\"6098\",\n    \"tm-xlsx-015db428-history\",\n    \"Виготовлення\",\n    \"Архівна\",\n    \"tm-xlsx-015db428-product-_1797087473436_T3\",\n    \"шт\",\n    \"2\",\n    \"Вихід\",\n    \"\"]]\nbut could not find the following elements:\n  [[\"6098\",\n    \"tm-xlsx-015db428-history\",\n    \"Виготовлення\",\n    \"Архівна\",\n    \"tm-xlsx-015db428-raw-_1797087471981_T3\",\n    \"шт\",\n    \"1.5\",\n    \"Вхід\",\n    \"\"],\n    [\"6098\",\n    \"tm-xlsx-015db428-history\",\n    \"Виготовлення\",\n    \"Архівна\",\n    \"tm-xlsx-015db428-product-_1797087473436_T3\",\n    \"шт\",\n    \"2\",\n    \"Вихід\",\n    \"\"]]\nat TechMapExcelExportApiTest.exportsArchivedVersionShownByList(TechMapExcelExportApiTest.java:94)"
+    },
+    {
+      "testCaseId": "TC-TM-XLSX-UI-003",
+      "status": "PASS",
+      "durationMs": 34910,
+      "executedAt": "2026-12-12T17:00:35"
+    },
+    {
+      "testCaseId": "TC-TM-XLSX-UI-002",
+      "status": "PASS",
+      "durationMs": 8178,
+      "executedAt": "2026-12-12T17:01:10"
+    },
+    {
+      "testCaseId": "TC-TM-XLSX-UI-001",
+      "status": "PASS",
+      "durationMs": 10496,
+      "executedAt": "2026-12-12T17:01:19"
+    },
+    {
+      "testCaseId": "TC-TM-XLSX-UI-004",
+      "status": "FAIL",
+      "durationMs": 38944,
+      "executedAt": "2026-12-12T17:01:29",
+      "errorMessage": "Multiple Failures (3 failures)\n-- failure 1 --\n[Попередній ID 6105 в архівному списку] \nExpecting value to be true but was false\nat TechMapExcelExportUiTest.archivedPreviousVersionDownloadsAfterUiEdit(TechMapExcelExportUiTest.java:104)\n-- failure 2 --\nExpecting actual:\n  []\nto contain exactly (and in same order):\n  [\"tm-xlsx-8b79a71f-ui-history\"]\nbut could not find the following elements:\n  [\"tm-xlsx-8b79a71f-ui-history\"]\nat TechMapExcelExportUiTest.archivedPreviousVersionDownloadsAfterUiEdit(TechMapExcelExportUiTest.java:105)\n-- failure 3 --\n[Початковий ID, Архівна та вихід 2 в Excel] \nExpecting actual:\n  []\nto contain exactly in any order:\n  [[\"6105\",\n    \"tm-xlsx-8b79a71f-ui-history\",\n    \"Виготовлення\",\n    \"Архівна\",\n    \"tm-xlsx-8b79a71f-raw-_1797087620748_T3\",\n    \"шт\",\n    \"1.5\",\n    \"Вхід\",\n    \"\"],\n    [\"6105\",\n    \"tm-xlsx-8b79a71f-ui-history\",\n    \"Виготовлення\",\n    \"Архівна\",\n    \"tm-xlsx-8b79a71f-product-_1797087622617_T3\",\n    \"шт\",\n    \"2\",\n    \"Вихід\",\n    \"\"]]\nbut could not find the following elements:\n  [[\"6105\",\n    \"tm-xlsx-8b79a71f-ui-history\",\n    \"Виготовлення\",\n    \"Архівна\",\n    \"tm-xlsx-8b79a71f-raw-_1797087620748_T3\",\n    \"шт\",\n    \"1.5\",\n    \"Вхід\",\n    \"\"],\n    [\"6105\",\n    \"tm-xlsx-8b79a71f-ui-history\",\n    \"Виготовлення\",\n    \"Архівна\",\n    \"tm-xlsx-8b79a71f-product-_1797087622617_T3\",\n    \"шт\",\n    \"2\",\n    \"Вихід\",\n    \"\"]]\nat TechMapExcelExportUiTest.archivedPreviousVersionDownloadsAfterUiEdit(TechMapExcelExportUiTest.java:111)"
+    }
+  ]
+}

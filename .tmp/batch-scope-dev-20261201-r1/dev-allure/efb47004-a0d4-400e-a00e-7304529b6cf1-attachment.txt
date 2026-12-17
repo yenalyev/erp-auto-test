@@ -1,0 +1,36 @@
+Request method:	POST
+Request URI:	https://dev.cukerochka.sbs/server/api/v1/relocations/send?generateInvoice=false
+Proxy:			<none>
+Request params:	<none>
+Query params:	<none>
+Form params:	<none>
+Path params:	<none>
+Headers:		Accept=application/json, application/javascript, text/javascript, text/json
+				Content-Type=application/json
+Cookies: <redacted>
+Multiparts:		<none>
+Body:
+{
+    "description": "erp-auto-test send with mixed batches",
+    "items": [
+        {
+            "resourceId": 15882,
+            "amount": 7.0,
+            "batchUuid": null,
+            "version": null,
+            "batches": [
+                {
+                    "batchUuid": "116343fd-991d-496f-b652-204328395d7e",
+                    "batchNumber": "invalid-split-e8d812e5-32c6-47a9-bf1e-4350e4887c6c",
+                    "amount": 8,
+                    "isProduced": false,
+                    "accResourceId": null,
+                    "paidAmount": null
+                }
+            ]
+        }
+    ],
+    "senderId": 14130,
+    "recipientId": 14129,
+    "date": "2026-12-01"
+}

@@ -1,0 +1,2661 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testng-results ignored="0" total="12" passed="1" failed="11" skipped="0">
+  <reporter-output>
+  </reporter-output>
+  <suite started-at="2026-12-17T15:52:02 EET" name="Transport request selector visibility" finished-at="2026-12-17T15:55:45 EET" duration-ms="222641">
+    <groups>
+    </groups>
+    <test started-at="2026-12-17T15:52:02 EET" name="Transport request visibility API and UI" finished-at="2026-12-17T15:55:45 EET" duration-ms="222641">
+      <class name="com.erp.tests.functional.logistics.TransportRequestVisibilityApiTest">
+        <test-method is-config="true" signature="globalSetup()[pri:0, instance:com.erp.tests.functional.logistics.TransportRequestVisibilityApiTest@4f116ca2]" started-at="2026-12-17T15:51:54 EET" name="globalSetup" finished-at="2026-12-17T15:52:02 EET" duration-ms="7766" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- globalSetup -->
+        <test-method is-config="true" signature="baseTestClassSetup()[pri:0, instance:com.erp.tests.functional.logistics.TransportRequestVisibilityApiTest@4f116ca2]" started-at="2026-12-17T15:52:02 EET" name="baseTestClassSetup" finished-at="2026-12-17T15:52:02 EET" duration-ms="5" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- baseTestClassSetup -->
+        <test-method is-config="true" signature="setupFunctionalContext()[pri:0, instance:com.erp.tests.functional.logistics.TransportRequestVisibilityApiTest@4f116ca2]" started-at="2026-12-17T15:52:02 EET" name="setupFunctionalContext" finished-at="2026-12-17T15:52:02 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- setupFunctionalContext -->
+        <test-method is-config="true" signature="arrangeVisibility()[pri:0, instance:com.erp.tests.functional.logistics.TransportRequestVisibilityApiTest@4f116ca2]" started-at="2026-12-17T15:52:02 EET" name="arrangeVisibility" finished-at="2026-12-17T15:52:45 EET" duration-ms="43221" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- arrangeVisibility -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.logistics.TransportRequestVisibilityApiTest@4f116ca2]" started-at="2026-12-17T15:52:45 EET" name="testSetup" finished-at="2026-12-17T15:52:45 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="cargoSearchAndPaginationHonorResourceRegions()[pri:0, instance:com.erp.tests.functional.logistics.TransportRequestVisibilityApiTest@4f116ca2]" started-at="2026-12-17T15:52:45 EET" name="cargoSearchAndPaginationHonorResourceRegions" finished-at="2026-12-17T15:52:50 EET" duration-ms="4103" status="FAIL">
+          <exception class="org.assertj.core.error.AssertJMultipleFailuresError">
+            <message>
+              <![CDATA[
+Multiple Failures (3 failures)
+-- failure 1 --
+Expecting
+  [18718L, 18720L, 18719L]
+not to contain
+  [18720L]
+but found
+  [18720L]
+at TransportRequestVisibilityApiTest.cargoSearchAndPaginationHonorResourceRegions(TransportRequestVisibilityApiTest.java:39)
+-- failure 2 --
+Expecting
+  [18718L, 18720L, 18719L]
+not to contain
+  [18720L]
+but found
+  [18720L]
+at TransportRequestVisibilityApiTest.cargoSearchAndPaginationHonorResourceRegions(TransportRequestVisibilityApiTest.java:42)
+-- failure 3 --
+Expecting empty but was: [18720L]
+at TransportRequestVisibilityApiTest.cargoSearchAndPaginationHonorResourceRegions(TransportRequestVisibilityApiTest.java:43)]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[org.assertj.core.error.AssertJMultipleFailuresError: 
+Multiple Failures (3 failures)
+-- failure 1 --
+Expecting
+  [18718L, 18720L, 18719L]
+not to contain
+  [18720L]
+but found
+  [18720L]
+at TransportRequestVisibilityApiTest.cargoSearchAndPaginationHonorResourceRegions(TransportRequestVisibilityApiTest.java:39)
+-- failure 2 --
+Expecting
+  [18718L, 18720L, 18719L]
+not to contain
+  [18720L]
+but found
+  [18720L]
+at TransportRequestVisibilityApiTest.cargoSearchAndPaginationHonorResourceRegions(TransportRequestVisibilityApiTest.java:42)
+-- failure 3 --
+Expecting empty but was: [18720L]
+at TransportRequestVisibilityApiTest.cargoSearchAndPaginationHonorResourceRegions(TransportRequestVisibilityApiTest.java:43)
+at com.erp.tests.functional.logistics.TransportRequestVisibilityApiTest.cargoSearchAndPaginationHonorResourceRegions(TransportRequestVisibilityApiTest.java:43)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:686)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
+at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
+at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:992)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)
+at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)
+at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+at org.testng.TestRunner.privateRun(TestRunner.java:739)
+at org.testng.TestRunner.run(TestRunner.java:614)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+at org.testng.TestNG.runSuites(TestNG.java:1112)
+at org.testng.TestNG.run(TestNG.java:1079)
+at org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:308)
+at org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:71)
+at org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:113)
+at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+]]>
+            </full-stacktrace>
+          </exception> <!-- org.assertj.core.error.AssertJMultipleFailuresError -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cargoSearchAndPaginationHonorResourceRegions -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.logistics.TransportRequestVisibilityApiTest@4f116ca2]" started-at="2026-12-17T15:52:50 EET" name="testTeardown" finished-at="2026-12-17T15:52:50 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.logistics.TransportRequestVisibilityApiTest@4f116ca2]" started-at="2026-12-17T15:52:50 EET" name="testSetup" finished-at="2026-12-17T15:52:50 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="cargoWithoutDepartureHonorsActorScope()[pri:0, instance:com.erp.tests.functional.logistics.TransportRequestVisibilityApiTest@4f116ca2]" started-at="2026-12-17T15:52:50 EET" name="cargoWithoutDepartureHonorsActorScope" finished-at="2026-12-17T15:52:50 EET" duration-ms="335" status="FAIL">
+          <exception class="java.lang.AssertionError">
+            <message>
+              <![CDATA[
+Expecting
+  [18718L, 18720L, 18719L]
+not to contain
+  [18720L]
+but found
+  [18720L]
+]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[java.lang.AssertionError: 
+Expecting
+  [18718L, 18720L, 18719L]
+not to contain
+  [18720L]
+but found
+  [18720L]
+
+at com.erp.tests.functional.logistics.TransportRequestVisibilityApiTest.cargoWithoutDepartureHonorsActorScope(TransportRequestVisibilityApiTest.java:48)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:686)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
+at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
+at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:992)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)
+at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)
+at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+at org.testng.TestRunner.privateRun(TestRunner.java:739)
+at org.testng.TestRunner.run(TestRunner.java:614)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+at org.testng.TestNG.runSuites(TestNG.java:1112)
+at org.testng.TestNG.run(TestNG.java:1079)
+at org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:308)
+at org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:71)
+at org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:113)
+at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+]]>
+            </full-stacktrace>
+          </exception> <!-- java.lang.AssertionError -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cargoWithoutDepartureHonorsActorScope -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.logistics.TransportRequestVisibilityApiTest@4f116ca2]" started-at="2026-12-17T15:52:50 EET" name="testTeardown" finished-at="2026-12-17T15:52:50 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.logistics.TransportRequestVisibilityApiTest@4f116ca2]" started-at="2026-12-17T15:52:50 EET" name="testSetup" finished-at="2026-12-17T15:52:50 EET" duration-ms="7" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="forgedReferencesAreRejectedWithoutCreatingRequests()[pri:0, instance:com.erp.tests.functional.logistics.TransportRequestVisibilityApiTest@4f116ca2]" started-at="2026-12-17T15:52:50 EET" name="forgedReferencesAreRejectedWithoutCreatingRequests" finished-at="2026-12-17T15:52:57 EET" duration-ms="7211" status="FAIL">
+          <exception class="org.assertj.core.error.AssertJMultipleFailuresError">
+            <message>
+              <![CDATA[
+Multiple Failures (4 failures)
+-- failure 1 --
+[Hidden from must be rejected: {"id":56,"number":"ТР-0056","status":"NEW","version":0,"fromStorageId":18635,"from":{"name":"tr-vis-3ba5a606-hidden-loc_1797515534551_T1","address":null,"addressId":null},"toStorageId":18634,"to":{"name":"tr-vis-3ba5a606-visible-loc_1797515534162_T1","address":null,"addressId":null},"loadingDate":"2026-12-19","loadingTime":"10:30:00","cargo":[{"id":65,"position":1,"cargoType":"OTHER","name":"tr-vis-3ba5a606-allowed_1797515536394_T1","resourceId":18718,"weightKg":1,"pallets":null,"lengthM":null,"volumeM3":null,"dims":null}],"totals":{"weightKg":1,"pallets":0,"volumeM3":0,"maxLengthM":0},"comment":"tr-vis-3ba5a606","declineReason":null,"decidedBy":null,"decidedAt":null,"createdBy":"autotest-business-unit-owner-1b5959704ac9","createdAt":"2026-12-17T13:52:53.838975147Z"}] 
+Expecting actual:
+  200
+to be in:
+  [400, 403]
+at TransportRequestVisibilityApiTest.forgedReferencesAreRejectedWithoutCreatingRequests(TransportRequestVisibilityApiTest.java:82)
+-- failure 2 --
+[Hidden to must be rejected: {"id":57,"number":"ТР-0057","status":"NEW","version":0,"fromStorageId":18632,"from":{"name":"tr-vis-3ba5a606-home-loc_1797515533318_T1","address":null,"addressId":null},"toStorageId":18635,"to":{"name":"tr-vis-3ba5a606-hidden-loc_1797515534551_T1","address":null,"addressId":null},"loadingDate":"2026-12-19","loadingTime":"10:30:00","cargo":[{"id":66,"position":1,"cargoType":"OTHER","name":"tr-vis-3ba5a606-allowed_1797515536394_T1","resourceId":18718,"weightKg":1,"pallets":null,"lengthM":null,"volumeM3":null,"dims":null}],"totals":{"weightKg":1,"pallets":0,"volumeM3":0,"maxLengthM":0},"comment":"tr-vis-3ba5a606","declineReason":null,"decidedBy":null,"decidedAt":null,"createdBy":"autotest-business-unit-owner-1b5959704ac9","createdAt":"2026-12-17T13:52:54.445727550Z"}] 
+Expecting actual:
+  200
+to be in:
+  [400, 403]
+at TransportRequestVisibilityApiTest.forgedReferencesAreRejectedWithoutCreatingRequests(TransportRequestVisibilityApiTest.java:82)
+-- failure 3 --
+[Hidden cargo must be rejected: {"id":58,"number":"ТР-0058","status":"NEW","version":0,"fromStorageId":18632,"from":{"name":"tr-vis-3ba5a606-home-loc_1797515533318_T1","address":null,"addressId":null},"toStorageId":18634,"to":{"name":"tr-vis-3ba5a606-visible-loc_1797515534162_T1","address":null,"addressId":null},"loadingDate":"2026-12-19","loadingTime":"10:30:00","cargo":[{"id":67,"position":1,"cargoType":"OTHER","name":"tr-vis-3ba5a606-hidden_1797515537176_T1","resourceId":18720,"weightKg":1,"pallets":null,"lengthM":null,"volumeM3":null,"dims":null}],"totals":{"weightKg":1,"pallets":0,"volumeM3":0,"maxLengthM":0},"comment":"tr-vis-3ba5a606","declineReason":null,"decidedBy":null,"decidedAt":null,"createdBy":"autotest-business-unit-owner-1b5959704ac9","createdAt":"2026-12-17T13:52:54.778306367Z"}] 
+Expecting actual:
+  200
+to be in:
+  [400, 403]
+at TransportRequestVisibilityApiTest.forgedReferencesAreRejectedWithoutCreatingRequests(TransportRequestVisibilityApiTest.java:82)
+-- failure 4 --
+[Denied submissions create no phantom requests] 
+Expecting actual:
+  [58L, 57L, 56L, 55L]
+to contain exactly in any order:
+  [55L]
+but the following elements were unexpected:
+  [58L, 57L, 56L]
+at TransportRequestVisibilityApiTest.forgedReferencesAreRejectedWithoutCreatingRequests(TransportRequestVisibilityApiTest.java:84)]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[org.assertj.core.error.AssertJMultipleFailuresError: 
+Multiple Failures (4 failures)
+-- failure 1 --
+[Hidden from must be rejected: {"id":56,"number":"ТР-0056","status":"NEW","version":0,"fromStorageId":18635,"from":{"name":"tr-vis-3ba5a606-hidden-loc_1797515534551_T1","address":null,"addressId":null},"toStorageId":18634,"to":{"name":"tr-vis-3ba5a606-visible-loc_1797515534162_T1","address":null,"addressId":null},"loadingDate":"2026-12-19","loadingTime":"10:30:00","cargo":[{"id":65,"position":1,"cargoType":"OTHER","name":"tr-vis-3ba5a606-allowed_1797515536394_T1","resourceId":18718,"weightKg":1,"pallets":null,"lengthM":null,"volumeM3":null,"dims":null}],"totals":{"weightKg":1,"pallets":0,"volumeM3":0,"maxLengthM":0},"comment":"tr-vis-3ba5a606","declineReason":null,"decidedBy":null,"decidedAt":null,"createdBy":"autotest-business-unit-owner-1b5959704ac9","createdAt":"2026-12-17T13:52:53.838975147Z"}] 
+Expecting actual:
+  200
+to be in:
+  [400, 403]
+at TransportRequestVisibilityApiTest.forgedReferencesAreRejectedWithoutCreatingRequests(TransportRequestVisibilityApiTest.java:82)
+-- failure 2 --
+[Hidden to must be rejected: {"id":57,"number":"ТР-0057","status":"NEW","version":0,"fromStorageId":18632,"from":{"name":"tr-vis-3ba5a606-home-loc_1797515533318_T1","address":null,"addressId":null},"toStorageId":18635,"to":{"name":"tr-vis-3ba5a606-hidden-loc_1797515534551_T1","address":null,"addressId":null},"loadingDate":"2026-12-19","loadingTime":"10:30:00","cargo":[{"id":66,"position":1,"cargoType":"OTHER","name":"tr-vis-3ba5a606-allowed_1797515536394_T1","resourceId":18718,"weightKg":1,"pallets":null,"lengthM":null,"volumeM3":null,"dims":null}],"totals":{"weightKg":1,"pallets":0,"volumeM3":0,"maxLengthM":0},"comment":"tr-vis-3ba5a606","declineReason":null,"decidedBy":null,"decidedAt":null,"createdBy":"autotest-business-unit-owner-1b5959704ac9","createdAt":"2026-12-17T13:52:54.445727550Z"}] 
+Expecting actual:
+  200
+to be in:
+  [400, 403]
+at TransportRequestVisibilityApiTest.forgedReferencesAreRejectedWithoutCreatingRequests(TransportRequestVisibilityApiTest.java:82)
+-- failure 3 --
+[Hidden cargo must be rejected: {"id":58,"number":"ТР-0058","status":"NEW","version":0,"fromStorageId":18632,"from":{"name":"tr-vis-3ba5a606-home-loc_1797515533318_T1","address":null,"addressId":null},"toStorageId":18634,"to":{"name":"tr-vis-3ba5a606-visible-loc_1797515534162_T1","address":null,"addressId":null},"loadingDate":"2026-12-19","loadingTime":"10:30:00","cargo":[{"id":67,"position":1,"cargoType":"OTHER","name":"tr-vis-3ba5a606-hidden_1797515537176_T1","resourceId":18720,"weightKg":1,"pallets":null,"lengthM":null,"volumeM3":null,"dims":null}],"totals":{"weightKg":1,"pallets":0,"volumeM3":0,"maxLengthM":0},"comment":"tr-vis-3ba5a606","declineReason":null,"decidedBy":null,"decidedAt":null,"createdBy":"autotest-business-unit-owner-1b5959704ac9","createdAt":"2026-12-17T13:52:54.778306367Z"}] 
+Expecting actual:
+  200
+to be in:
+  [400, 403]
+at TransportRequestVisibilityApiTest.forgedReferencesAreRejectedWithoutCreatingRequests(TransportRequestVisibilityApiTest.java:82)
+-- failure 4 --
+[Denied submissions create no phantom requests] 
+Expecting actual:
+  [58L, 57L, 56L, 55L]
+to contain exactly in any order:
+  [55L]
+but the following elements were unexpected:
+  [58L, 57L, 56L]
+at TransportRequestVisibilityApiTest.forgedReferencesAreRejectedWithoutCreatingRequests(TransportRequestVisibilityApiTest.java:84)
+at com.erp.tests.functional.logistics.TransportRequestVisibilityApiTest.forgedReferencesAreRejectedWithoutCreatingRequests(TransportRequestVisibilityApiTest.java:85)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:686)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
+at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
+at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:992)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)
+at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)
+at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+at org.testng.TestRunner.privateRun(TestRunner.java:739)
+at org.testng.TestRunner.run(TestRunner.java:614)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+at org.testng.TestNG.runSuites(TestNG.java:1112)
+at org.testng.TestNG.run(TestNG.java:1079)
+at org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:308)
+at org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:71)
+at org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:113)
+at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+]]>
+            </full-stacktrace>
+          </exception> <!-- org.assertj.core.error.AssertJMultipleFailuresError -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- forgedReferencesAreRejectedWithoutCreatingRequests -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.logistics.TransportRequestVisibilityApiTest@4f116ca2]" started-at="2026-12-17T15:52:57 EET" name="testTeardown" finished-at="2026-12-17T15:52:57 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.logistics.TransportRequestVisibilityApiTest@4f116ca2]" started-at="2026-12-17T15:52:57 EET" name="testSetup" finished-at="2026-12-17T15:52:57 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="fullAccessAndAdminRetainEligibleOptions()[pri:0, instance:com.erp.tests.functional.logistics.TransportRequestVisibilityApiTest@4f116ca2]" started-at="2026-12-17T15:52:57 EET" name="fullAccessAndAdminRetainEligibleOptions" finished-at="2026-12-17T15:53:00 EET" duration-ms="3077" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- fullAccessAndAdminRetainEligibleOptions -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.logistics.TransportRequestVisibilityApiTest@4f116ca2]" started-at="2026-12-17T15:53:00 EET" name="testTeardown" finished-at="2026-12-17T15:53:00 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method signature="hiddenLocationStockCannotBeReadThroughCargoOptions()[pri:0, instance:com.erp.tests.functional.logistics.TransportRequestVisibilityApiTest@4f116ca2]" started-at="2026-12-17T15:53:00 EET" name="hiddenLocationStockCannotBeReadThroughCargoOptions" finished-at="2026-12-17T15:53:01 EET" duration-ms="356" status="FAIL">
+          <exception class="java.lang.AssertionError">
+            <message>
+              <![CDATA[
+Expecting
+  [18720L]
+not to contain
+  [18720L]
+but found
+  [18720L]
+]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[java.lang.AssertionError: 
+Expecting
+  [18720L]
+not to contain
+  [18720L]
+but found
+  [18720L]
+
+at com.erp.tests.functional.logistics.TransportRequestVisibilityApiTest.hiddenLocationStockCannotBeReadThroughCargoOptions(TransportRequestVisibilityApiTest.java:55)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:686)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
+at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
+at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:992)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)
+at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)
+at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+at org.testng.TestRunner.privateRun(TestRunner.java:739)
+at org.testng.TestRunner.run(TestRunner.java:614)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+at org.testng.TestNG.runSuites(TestNG.java:1112)
+at org.testng.TestNG.run(TestNG.java:1079)
+at org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:308)
+at org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:71)
+at org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:113)
+at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+]]>
+            </full-stacktrace>
+          </exception> <!-- java.lang.AssertionError -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- hiddenLocationStockCannotBeReadThroughCargoOptions -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.logistics.TransportRequestVisibilityApiTest@4f116ca2]" started-at="2026-12-17T15:53:00 EET" name="testSetup" finished-at="2026-12-17T15:53:00 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.logistics.TransportRequestVisibilityApiTest@4f116ca2]" started-at="2026-12-17T15:53:01 EET" name="testTeardown" finished-at="2026-12-17T15:53:01 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method signature="locationSearchHonorsRegions()[pri:0, instance:com.erp.tests.functional.logistics.TransportRequestVisibilityApiTest@4f116ca2]" started-at="2026-12-17T15:53:01 EET" name="locationSearchHonorsRegions" finished-at="2026-12-17T15:53:02 EET" duration-ms="1001" status="FAIL">
+          <exception class="org.assertj.core.error.AssertJMultipleFailuresError">
+            <message>
+              <![CDATA[
+Multiple Failures (2 failures)
+-- failure 1 --
+Expecting
+  [18636L, 18633L, 18635L, 18632L, 18631L, 18634L]
+not to contain
+  [18635L, 18636L]
+but found
+  [18635L, 18636L]
+at TransportRequestVisibilityApiTest.locationSearchHonorsRegions(TransportRequestVisibilityApiTest.java:30)
+-- failure 2 --
+Expecting empty but was: [18635L]
+at TransportRequestVisibilityApiTest.locationSearchHonorsRegions(TransportRequestVisibilityApiTest.java:32)]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[org.assertj.core.error.AssertJMultipleFailuresError: 
+Multiple Failures (2 failures)
+-- failure 1 --
+Expecting
+  [18636L, 18633L, 18635L, 18632L, 18631L, 18634L]
+not to contain
+  [18635L, 18636L]
+but found
+  [18635L, 18636L]
+at TransportRequestVisibilityApiTest.locationSearchHonorsRegions(TransportRequestVisibilityApiTest.java:30)
+-- failure 2 --
+Expecting empty but was: [18635L]
+at TransportRequestVisibilityApiTest.locationSearchHonorsRegions(TransportRequestVisibilityApiTest.java:32)
+at com.erp.tests.functional.logistics.TransportRequestVisibilityApiTest.locationSearchHonorsRegions(TransportRequestVisibilityApiTest.java:32)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:686)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
+at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
+at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:992)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)
+at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)
+at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+at org.testng.TestRunner.privateRun(TestRunner.java:739)
+at org.testng.TestRunner.run(TestRunner.java:614)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+at org.testng.TestNG.runSuites(TestNG.java:1112)
+at org.testng.TestNG.run(TestNG.java:1079)
+at org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:308)
+at org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:71)
+at org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:113)
+at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+]]>
+            </full-stacktrace>
+          </exception> <!-- org.assertj.core.error.AssertJMultipleFailuresError -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- locationSearchHonorsRegions -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.logistics.TransportRequestVisibilityApiTest@4f116ca2]" started-at="2026-12-17T15:53:01 EET" name="testSetup" finished-at="2026-12-17T15:53:01 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.logistics.TransportRequestVisibilityApiTest@4f116ca2]" started-at="2026-12-17T15:53:02 EET" name="testTeardown" finished-at="2026-12-17T15:53:02 EET" duration-ms="10" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.logistics.TransportRequestVisibilityApiTest@4f116ca2]" started-at="2026-12-17T15:53:02 EET" name="testSetup" finished-at="2026-12-17T15:53:02 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="locationTreeHonorsRegions()[pri:0, instance:com.erp.tests.functional.logistics.TransportRequestVisibilityApiTest@4f116ca2]" started-at="2026-12-17T15:53:02 EET" name="locationTreeHonorsRegions" finished-at="2026-12-17T15:53:03 EET" duration-ms="899" status="FAIL">
+          <exception class="java.lang.AssertionError">
+            <message>
+              <![CDATA[
+Expecting
+  [8148L,
+    8919L,
+    8927L,
+    9206L,
+    10717L,
+    11109L,
+    11778L,
+    12143L,
+    12146L,
+    12149L,
+    12152L,
+    12155L,
+    12160L,
+    12164L,
+    12167L,
+    12170L,
+    12173L,
+    12177L,
+    12180L,
+    12543L,
+    13028L,
+    13529L,
+    13525L,
+    13483L,
+    13004L,
+    13003L,
+    13526L,
+    13041L,
+    13536L,
+    12259L,
+    12260L,
+    13317L,
+    13320L,
+    13318L,
+    13321L,
+    13322L,
+    12849L,
+    12852L,
+    12850L,
+    12853L,
+    12854L,
+    13326L,
+    13329L,
+    13327L,
+    13330L,
+    13331L,
+    13333L,
+    13336L,
+    13334L,
+    13337L,
+    13338L,
+    12843L,
+    12846L,
+    12844L,
+    12847L,
+    12848L,
+    13323L,
+    13324L,
+    13325L,
+    12857L,
+    13032L,
+    13034L,
+    13527L,
+    12046L,
+    12061L,
+    12049L,
+    12062L,
+    13229L,
+    13234L,
+    13961L,
+    14733L,
+    14756L,
+    12212L,
+    12144L,
+    12147L,
+    12150L,
+    12153L,
+    12156L,
+    12161L,
+    12165L,
+    12168L,
+    12171L,
+    12174L,
+    12178L,
+    12181L,
+    12224L,
+    12226L,
+    12228L,
+    12230L,
+    12232L,
+    12347L,
+    12350L,
+    12353L,
+    12356L,
+    12383L,
+    12217L,
+    12219L,
+    12185L,
+    12187L,
+    12189L,
+    12191L,
+    12193L,
+    12195L,
+    12197L,
+    12199L,
+    12202L,
+    12204L,
+    12206L,
+    12559L,
+    11671L,
+    11683L,
+    12374L,
+    12371L,
+    12359L,
+    12368L,
+    12380L,
+    12377L,
+    12365L,
+    11669L,
+    11675L,
+    11678L,
+    11681L,
+    11688L,
+    13150L,
+    11657L,
+    11661L,
+    15066L,
+    15142L,
+    14128L,
+    3215L,
+    1L,
+    150L,
+    149L,
+    63L,
+    311L,
+    13L,
+    468L,
+    24L,
+    45L,
+    184L,
+    18L,
+    14L,
+    164L,
+    3078L,
+    2607L,
+    2160L,
+    2172L,
+    147L,
+    13773L,
+    13774L,
+    145L,
+    16L,
+    154L,
+    163L,
+    3079L,
+    378L,
+    254L,
+    183L,
+    153L,
+    25L,
+    12L,
+    175L,
+    151L,
+    3064L,
+    51L,
+    50L,
+    166L,
+    248L,
+    177L,
+    10L,
+    377L,
+    32L,
+    16720L,
+    33L,
+    15L,
+    31L,
+    30L,
+    14895L,
+    23L,
+    14064L,
+    15061L,
+    2518L,
+    2806L,
+    2182L,
+    2100L,
+    2829L,
+    2437L,
+    3192L,
+    444L,
+    2366L,
+    2543L,
+    457L,
+    2422L,
+    158L,
+    159L,
+    4274L,
+    77L,
+    2089L,
+    2090L,
+    2519L,
+    2131L,
+    2132L,
+    2133L,
+    2130L,
+    12201L,
+    2087L,
+    53L,
+    2330L,
+    2328L,
+    65L,
+    2088L,
+    477L,
+    476L,
+    70L,
+    3234L,
+    2308L,
+    3155L,
+    2307L,
+    2309L,
+    66L,
+    2150L,
+    3065L,
+    74L,
+    2432L,
+    2433L,
+    2190L,
+    2189L,
+    64L,
+    2500L,
+    2497L,
+    148L,
+    160L,
+    4480L,
+    4481L,
+    4482L,
+    3199L,
+    138L,
+    161L,
+    162L,
+    2576L,
+    85L,
+    68L,
+    69L,
+    76L,
+    81L,
+    94L,
+    124L,
+    80L,
+    40L,
+    29L,
+    144L,
+    12819L,
+    12821L,
+    75L,
+    61L,
+    2360L,
+    314L,
+    79L,
+    132L,
+    55L,
+    255L,
+    443L,
+    283L,
+    96L,
+    187L,
+    91L,
+    211L,
+    99L,
+    250L,
+    143L,
+    194L,
+    122L,
+    207L,
+    125L,
+    203L,
+    220L,
+    241L,
+    282L,
+    281L,
+    276L,
+    251L,
+    231L,
+    189L,
+    198L,
+    300L,
+    253L,
+    86L,
+    263L,
+    84L,
+    196L,
+    227L,
+    267L,
+    240L,
+    256L,
+    274L,
+    238L,
+    133L,
+    219L,
+    221L,
+    204L,
+    277L,
+    288L,
+    82L,
+    257L,
+    101L,
+    100L,
+    289L,
+    44L,
+    230L,
+    265L,
+    280L,
+    239L,
+    103L,
+    286L,
+    246L,
+    190L,
+    210L,
+    293L,
+    242L,
+    206L,
+    244L,
+    89L,
+    258L,
+    121L,
+    141L,
+    279L,
+    192L,
+    93L,
+    215L,
+    191L,
+    208L,
+    212L,
+    232L,
+    135L,
+    271L,
+    71L,
+    127L,
+    247L,
+    92L,
+    126L,
+    243L,
+    197L,
+    290L,
+    284L,
+    259L,
+    119L,
+    237L,
+    130L,
+    199L,
+    193L,
+    98L,
+    123L,
+    202L,
+    58L,
+    234L,
+    188L,
+    72L,
+    57L,
+    224L,
+    186L,
+    112L,
+    302L,
+    249L,
+    209L,
+    214L,
+    217L,
+    117L,
+    87L,
+    205L,
+    46L,
+    226L,
+    252L,
+    52L,
+    292L,
+    223L,
+    95L,
+    110L,
+    218L,
+    287L,
+    106L,
+    228L,
+    200L,
+    222L,
+    291L,
+    97L,
+    136L,
+    236L,
+    273L,
+    213L,
+    245L,
+    108L,
+    233L,
+    41L,
+    363L,
+    216L,
+    16661L,
+    16662L,
+    16663L,
+    16664L,
+    229L,
+    201L,
+    14065L,
+    2414L,
+    11835L,
+    12574L,
+    12573L,
+    13154L,
+    13153L,
+    12560L,
+    11429L,
+    11672L,
+    11673L,
+    11684L,
+    11685L,
+    13768L,
+    13769L,
+    18636L,
+    18635L,
+    18631L,
+    18633L,
+    18632L,
+    18634L,
+    294L,
+    146L,
+    27L,
+    379L,
+    387L,
+    104L,
+    2489L,
+    2488L,
+    429L,
+    428L,
+    2850L,
+    54L,
+    474L,
+    49L,
+    37L,
+    59L,
+    467L,
+    2487L,
+    47L,
+    48L,
+    62L,
+    2466L,
+    111L,
+    137L,
+    38L,
+    139L,
+    2811L,
+    3089L,
+    362L,
+    115L,
+    134L,
+    176L,
+    355L,
+    303L,
+    116L,
+    22L,
+    2534L,
+    8L,
+    78L,
+    301L,
+    298L,
+    349L,
+    131L,
+    102L,
+    417L,
+    2374L,
+    34L,
+    21L,
+    114L,
+    26L,
+    398L,
+    2314L,
+    171L,
+    2579L,
+    2755L,
+    113L,
+    297L,
+    296L,
+    225L,
+    83L,
+    2840L,
+    170L,
+    2451L,
+    7L,
+    20L,
+    2144L,
+    317L,
+    408L,
+    473L,
+    2580L,
+    2559L,
+    418L,
+    2443L,
+    2528L,
+    385L,
+    455L,
+    319L,
+    4L,
+    438L,
+    73L,
+    235L,
+    56L,
+    185L,
+    422L,
+    2552L,
+    118L,
+    195L,
+    128L,
+    2893L,
+    2499L,
+    376L,
+    383L,
+    434L,
+    2162L,
+    2544L,
+    3200L,
+    405L,
+    3202L,
+    3131L,
+    167L,
+    403L,
+    380L,
+    2503L,
+    388L,
+    2426L,
+    2352L,
+    2351L,
+    466L,
+    3133L,
+    2086L,
+    2363L,
+    2565L,
+    2866L,
+    2838L,
+    381L,
+    2498L,
+    2561L,
+    445L,
+    420L,
+    459L,
+    2455L,
+    442L,
+    3115L,
+    404L,
+    3090L,
+    2906L,
+    2434L,
+    3075L,
+    2535L,
+    462L,
+    436L,
+    2817L,
+    449L,
+    3201L,
+    3071L,
+    2298L,
+    2815L,
+    2799L,
+    2832L,
+    3087L,
+    2181L,
+    364L,
+    3074L,
+    2553L,
+    401L,
+    3150L,
+    351L,
+    416L,
+    2761L,
+    2577L,
+    3148L,
+    2424L,
+    308L,
+    3098L,
+    450L,
+    456L,
+    2436L,
+    2889L,
+    2562L,
+    461L,
+    386L,
+    369L,
+    2828L,
+    2161L,
+    3147L,
+    2481L,
+    2282L,
+    361L,
+    2853L,
+    2852L,
+    36L,
+    2395L,
+    2568L,
+    345L,
+    2505L,
+    3104L,
+    2908L,
+    42L,
+    358L,
+    2504L,
+    321L,
+    313L,
+    2849L,
+    312L,
+    172L,
+    174L,
+    181L,
+    327L,
+    328L,
+    168L,
+    333L,
+    357L,
+    260L,
+    264L,
+    278L,
+    262L,
+    270L,
+    272L,
+    275L,
+    269L,
+    261L,
+    268L,
+    266L,
+    285L,
+    18607L,
+    18606L,
+    463L,
+    323L,
+    3227L,
+    2380L,
+    14063L,
+    2808L,
+    2791L,
+    390L,
+    178L,
+    392L,
+    329L,
+    2566L,
+    2520L,
+    2558L,
+    2140L,
+    347L,
+    3149L,
+    2560L,
+    169L,
+    375L,
+    2444L,
+    425L,
+    471L,
+    440L,
+    3053L,
+    2843L,
+    335L,
+    2892L,
+    395L,
+    406L,
+    2772L,
+    2824L,
+    2134L,
+    2888L,
+    3186L,
+    2885L,
+    396L,
+    2763L,
+    2142L,
+    397L,
+    421L,
+    342L,
+    454L,
+    2430L,
+    344L,
+    338L,
+    2868L,
+    2361L,
+    2550L,
+    346L,
+    413L,
+    2547L,
+    430L,
+    332L,
+    3132L,
+    353L,
+    2334L,
+    2141L,
+    409L,
+    324L,
+    348L,
+    366L,
+    2542L,
+    389L,
+    2350L,
+    2823L,
+    410L,
+    437L,
+    426L,
+    309L,
+    2886L,
+    2421L,
+    179L,
+    2382L,
+    2155L,
+    2411L,
+    2101L,
+    2378L,
+    2285L,
+    2139L,
+    2183L,
+    3228L,
+    3119L,
+    2855L,
+    368L,
+    310L,
+    374L,
+    2415L,
+    1278L,
+    352L,
+    435L,
+    2907L,
+    180L,
+    371L,
+    393L,
+    2511L,
+    3054L,
+    458L,
+    2797L,
+    316L,
+    2762L,
+    2582L,
+    12163L,
+    2446L,
+    427L,
+    336L,
+    350L,
+    2901L,
+    3105L,
+    446L,
+    2286L,
+    3171L,
+    3154L,
+    2858L,
+    318L,
+    2096L,
+    453L,
+    384L,
+    441L,
+    2860L,
+    3146L,
+    2854L,
+    373L,
+    432L,
+    394L,
+    439L,
+    2869L,
+    165L,
+    464L,
+    3077L,
+    325L,
+    391L,
+    2359L,
+    339L,
+    2510L,
+    448L,
+    372L,
+    2355L,
+    3088L,
+    360L,
+    3203L,
+    2482L,
+    28L,
+    415L,
+    3156L,
+    2266L,
+    2484L,
+    2485L,
+    478L,
+    370L,
+    182L,
+    2295L,
+    2429L,
+    2827L,
+    2399L,
+    3134L,
+    11L,
+    3157L,
+    2435L,
+    2873L,
+    2171L,
+    460L,
+    2381L,
+    451L,
+    3193L,
+    3052L,
+    399L,
+    382L,
+    475L,
+    19L,
+    2379L,
+    322L,
+    2416L,
+    2445L,
+    447L,
+    356L,
+    470L,
+    433L,
+    469L,
+    2486L,
+    354L,
+    2902L,
+    419L,
+    9L,
+    2284L,
+    452L,
+    2310L,
+    331L,
+    400L,
+    3072L,
+    340L,
+    337L,
+    472L,
+    424L,
+    2267L,
+    2373L,
+    365L,
+    2825L,
+    2092L,
+    330L,
+    2091L,
+    2154L,
+    326L,
+    2567L,
+    3163L,
+    6L,
+    402L,
+    2304L,
+    2335L,
+    334L,
+    2396L,
+    359L,
+    320L,
+    414L,
+    2333L,
+    367L,
+    2909L,
+    412L,
+    2581L,
+    3164L,
+    411L,
+    465L,
+    407L,
+    3204L,
+    2867L,
+    3073L,
+    90L,
+    67L,
+    2851L,
+    88L,
+    129L,
+    315L,
+    2538L,
+    343L,
+    2372L,
+    13079L]
+not to contain
+  [18635L, 18636L]
+but found
+  [18635L, 18636L]
+]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[java.lang.AssertionError: 
+Expecting
+  [8148L,
+    8919L,
+    8927L,
+    9206L,
+    10717L,
+    11109L,
+    11778L,
+    12143L,
+    12146L,
+    12149L,
+    12152L,
+    12155L,
+    12160L,
+    12164L,
+    12167L,
+    12170L,
+    12173L,
+    12177L,
+    12180L,
+    12543L,
+    13028L,
+    13529L,
+    13525L,
+    13483L,
+    13004L,
+    13003L,
+    13526L,
+    13041L,
+    13536L,
+    12259L,
+    12260L,
+    13317L,
+    13320L,
+    13318L,
+    13321L,
+    13322L,
+    12849L,
+    12852L,
+    12850L,
+    12853L,
+    12854L,
+    13326L,
+    13329L,
+    13327L,
+    13330L,
+    13331L,
+    13333L,
+    13336L,
+    13334L,
+    13337L,
+    13338L,
+    12843L,
+    12846L,
+    12844L,
+    12847L,
+    12848L,
+    13323L,
+    13324L,
+    13325L,
+    12857L,
+    13032L,
+    13034L,
+    13527L,
+    12046L,
+    12061L,
+    12049L,
+    12062L,
+    13229L,
+    13234L,
+    13961L,
+    14733L,
+    14756L,
+    12212L,
+    12144L,
+    12147L,
+    12150L,
+    12153L,
+    12156L,
+    12161L,
+    12165L,
+    12168L,
+    12171L,
+    12174L,
+    12178L,
+    12181L,
+    12224L,
+    12226L,
+    12228L,
+    12230L,
+    12232L,
+    12347L,
+    12350L,
+    12353L,
+    12356L,
+    12383L,
+    12217L,
+    12219L,
+    12185L,
+    12187L,
+    12189L,
+    12191L,
+    12193L,
+    12195L,
+    12197L,
+    12199L,
+    12202L,
+    12204L,
+    12206L,
+    12559L,
+    11671L,
+    11683L,
+    12374L,
+    12371L,
+    12359L,
+    12368L,
+    12380L,
+    12377L,
+    12365L,
+    11669L,
+    11675L,
+    11678L,
+    11681L,
+    11688L,
+    13150L,
+    11657L,
+    11661L,
+    15066L,
+    15142L,
+    14128L,
+    3215L,
+    1L,
+    150L,
+    149L,
+    63L,
+    311L,
+    13L,
+    468L,
+    24L,
+    45L,
+    184L,
+    18L,
+    14L,
+    164L,
+    3078L,
+    2607L,
+    2160L,
+    2172L,
+    147L,
+    13773L,
+    13774L,
+    145L,
+    16L,
+    154L,
+    163L,
+    3079L,
+    378L,
+    254L,
+    183L,
+    153L,
+    25L,
+    12L,
+    175L,
+    151L,
+    3064L,
+    51L,
+    50L,
+    166L,
+    248L,
+    177L,
+    10L,
+    377L,
+    32L,
+    16720L,
+    33L,
+    15L,
+    31L,
+    30L,
+    14895L,
+    23L,
+    14064L,
+    15061L,
+    2518L,
+    2806L,
+    2182L,
+    2100L,
+    2829L,
+    2437L,
+    3192L,
+    444L,
+    2366L,
+    2543L,
+    457L,
+    2422L,
+    158L,
+    159L,
+    4274L,
+    77L,
+    2089L,
+    2090L,
+    2519L,
+    2131L,
+    2132L,
+    2133L,
+    2130L,
+    12201L,
+    2087L,
+    53L,
+    2330L,
+    2328L,
+    65L,
+    2088L,
+    477L,
+    476L,
+    70L,
+    3234L,
+    2308L,
+    3155L,
+    2307L,
+    2309L,
+    66L,
+    2150L,
+    3065L,
+    74L,
+    2432L,
+    2433L,
+    2190L,
+    2189L,
+    64L,
+    2500L,
+    2497L,
+    148L,
+    160L,
+    4480L,
+    4481L,
+    4482L,
+    3199L,
+    138L,
+    161L,
+    162L,
+    2576L,
+    85L,
+    68L,
+    69L,
+    76L,
+    81L,
+    94L,
+    124L,
+    80L,
+    40L,
+    29L,
+    144L,
+    12819L,
+    12821L,
+    75L,
+    61L,
+    2360L,
+    314L,
+    79L,
+    132L,
+    55L,
+    255L,
+    443L,
+    283L,
+    96L,
+    187L,
+    91L,
+    211L,
+    99L,
+    250L,
+    143L,
+    194L,
+    122L,
+    207L,
+    125L,
+    203L,
+    220L,
+    241L,
+    282L,
+    281L,
+    276L,
+    251L,
+    231L,
+    189L,
+    198L,
+    300L,
+    253L,
+    86L,
+    263L,
+    84L,
+    196L,
+    227L,
+    267L,
+    240L,
+    256L,
+    274L,
+    238L,
+    133L,
+    219L,
+    221L,
+    204L,
+    277L,
+    288L,
+    82L,
+    257L,
+    101L,
+    100L,
+    289L,
+    44L,
+    230L,
+    265L,
+    280L,
+    239L,
+    103L,
+    286L,
+    246L,
+    190L,
+    210L,
+    293L,
+    242L,
+    206L,
+    244L,
+    89L,
+    258L,
+    121L,
+    141L,
+    279L,
+    192L,
+    93L,
+    215L,
+    191L,
+    208L,
+    212L,
+    232L,
+    135L,
+    271L,
+    71L,
+    127L,
+    247L,
+    92L,
+    126L,
+    243L,
+    197L,
+    290L,
+    284L,
+    259L,
+    119L,
+    237L,
+    130L,
+    199L,
+    193L,
+    98L,
+    123L,
+    202L,
+    58L,
+    234L,
+    188L,
+    72L,
+    57L,
+    224L,
+    186L,
+    112L,
+    302L,
+    249L,
+    209L,
+    214L,
+    217L,
+    117L,
+    87L,
+    205L,
+    46L,
+    226L,
+    252L,
+    52L,
+    292L,
+    223L,
+    95L,
+    110L,
+    218L,
+    287L,
+    106L,
+    228L,
+    200L,
+    222L,
+    291L,
+    97L,
+    136L,
+    236L,
+    273L,
+    213L,
+    245L,
+    108L,
+    233L,
+    41L,
+    363L,
+    216L,
+    16661L,
+    16662L,
+    16663L,
+    16664L,
+    229L,
+    201L,
+    14065L,
+    2414L,
+    11835L,
+    12574L,
+    12573L,
+    13154L,
+    13153L,
+    12560L,
+    11429L,
+    11672L,
+    11673L,
+    11684L,
+    11685L,
+    13768L,
+    13769L,
+    18636L,
+    18635L,
+    18631L,
+    18633L,
+    18632L,
+    18634L,
+    294L,
+    146L,
+    27L,
+    379L,
+    387L,
+    104L,
+    2489L,
+    2488L,
+    429L,
+    428L,
+    2850L,
+    54L,
+    474L,
+    49L,
+    37L,
+    59L,
+    467L,
+    2487L,
+    47L,
+    48L,
+    62L,
+    2466L,
+    111L,
+    137L,
+    38L,
+    139L,
+    2811L,
+    3089L,
+    362L,
+    115L,
+    134L,
+    176L,
+    355L,
+    303L,
+    116L,
+    22L,
+    2534L,
+    8L,
+    78L,
+    301L,
+    298L,
+    349L,
+    131L,
+    102L,
+    417L,
+    2374L,
+    34L,
+    21L,
+    114L,
+    26L,
+    398L,
+    2314L,
+    171L,
+    2579L,
+    2755L,
+    113L,
+    297L,
+    296L,
+    225L,
+    83L,
+    2840L,
+    170L,
+    2451L,
+    7L,
+    20L,
+    2144L,
+    317L,
+    408L,
+    473L,
+    2580L,
+    2559L,
+    418L,
+    2443L,
+    2528L,
+    385L,
+    455L,
+    319L,
+    4L,
+    438L,
+    73L,
+    235L,
+    56L,
+    185L,
+    422L,
+    2552L,
+    118L,
+    195L,
+    128L,
+    2893L,
+    2499L,
+    376L,
+    383L,
+    434L,
+    2162L,
+    2544L,
+    3200L,
+    405L,
+    3202L,
+    3131L,
+    167L,
+    403L,
+    380L,
+    2503L,
+    388L,
+    2426L,
+    2352L,
+    2351L,
+    466L,
+    3133L,
+    2086L,
+    2363L,
+    2565L,
+    2866L,
+    2838L,
+    381L,
+    2498L,
+    2561L,
+    445L,
+    420L,
+    459L,
+    2455L,
+    442L,
+    3115L,
+    404L,
+    3090L,
+    2906L,
+    2434L,
+    3075L,
+    2535L,
+    462L,
+    436L,
+    2817L,
+    449L,
+    3201L,
+    3071L,
+    2298L,
+    2815L,
+    2799L,
+    2832L,
+    3087L,
+    2181L,
+    364L,
+    3074L,
+    2553L,
+    401L,
+    3150L,
+    351L,
+    416L,
+    2761L,
+    2577L,
+    3148L,
+    2424L,
+    308L,
+    3098L,
+    450L,
+    456L,
+    2436L,
+    2889L,
+    2562L,
+    461L,
+    386L,
+    369L,
+    2828L,
+    2161L,
+    3147L,
+    2481L,
+    2282L,
+    361L,
+    2853L,
+    2852L,
+    36L,
+    2395L,
+    2568L,
+    345L,
+    2505L,
+    3104L,
+    2908L,
+    42L,
+    358L,
+    2504L,
+    321L,
+    313L,
+    2849L,
+    312L,
+    172L,
+    174L,
+    181L,
+    327L,
+    328L,
+    168L,
+    333L,
+    357L,
+    260L,
+    264L,
+    278L,
+    262L,
+    270L,
+    272L,
+    275L,
+    269L,
+    261L,
+    268L,
+    266L,
+    285L,
+    18607L,
+    18606L,
+    463L,
+    323L,
+    3227L,
+    2380L,
+    14063L,
+    2808L,
+    2791L,
+    390L,
+    178L,
+    392L,
+    329L,
+    2566L,
+    2520L,
+    2558L,
+    2140L,
+    347L,
+    3149L,
+    2560L,
+    169L,
+    375L,
+    2444L,
+    425L,
+    471L,
+    440L,
+    3053L,
+    2843L,
+    335L,
+    2892L,
+    395L,
+    406L,
+    2772L,
+    2824L,
+    2134L,
+    2888L,
+    3186L,
+    2885L,
+    396L,
+    2763L,
+    2142L,
+    397L,
+    421L,
+    342L,
+    454L,
+    2430L,
+    344L,
+    338L,
+    2868L,
+    2361L,
+    2550L,
+    346L,
+    413L,
+    2547L,
+    430L,
+    332L,
+    3132L,
+    353L,
+    2334L,
+    2141L,
+    409L,
+    324L,
+    348L,
+    366L,
+    2542L,
+    389L,
+    2350L,
+    2823L,
+    410L,
+    437L,
+    426L,
+    309L,
+    2886L,
+    2421L,
+    179L,
+    2382L,
+    2155L,
+    2411L,
+    2101L,
+    2378L,
+    2285L,
+    2139L,
+    2183L,
+    3228L,
+    3119L,
+    2855L,
+    368L,
+    310L,
+    374L,
+    2415L,
+    1278L,
+    352L,
+    435L,
+    2907L,
+    180L,
+    371L,
+    393L,
+    2511L,
+    3054L,
+    458L,
+    2797L,
+    316L,
+    2762L,
+    2582L,
+    12163L,
+    2446L,
+    427L,
+    336L,
+    350L,
+    2901L,
+    3105L,
+    446L,
+    2286L,
+    3171L,
+    3154L,
+    2858L,
+    318L,
+    2096L,
+    453L,
+    384L,
+    441L,
+    2860L,
+    3146L,
+    2854L,
+    373L,
+    432L,
+    394L,
+    439L,
+    2869L,
+    165L,
+    464L,
+    3077L,
+    325L,
+    391L,
+    2359L,
+    339L,
+    2510L,
+    448L,
+    372L,
+    2355L,
+    3088L,
+    360L,
+    3203L,
+    2482L,
+    28L,
+    415L,
+    3156L,
+    2266L,
+    2484L,
+    2485L,
+    478L,
+    370L,
+    182L,
+    2295L,
+    2429L,
+    2827L,
+    2399L,
+    3134L,
+    11L,
+    3157L,
+    2435L,
+    2873L,
+    2171L,
+    460L,
+    2381L,
+    451L,
+    3193L,
+    3052L,
+    399L,
+    382L,
+    475L,
+    19L,
+    2379L,
+    322L,
+    2416L,
+    2445L,
+    447L,
+    356L,
+    470L,
+    433L,
+    469L,
+    2486L,
+    354L,
+    2902L,
+    419L,
+    9L,
+    2284L,
+    452L,
+    2310L,
+    331L,
+    400L,
+    3072L,
+    340L,
+    337L,
+    472L,
+    424L,
+    2267L,
+    2373L,
+    365L,
+    2825L,
+    2092L,
+    330L,
+    2091L,
+    2154L,
+    326L,
+    2567L,
+    3163L,
+    6L,
+    402L,
+    2304L,
+    2335L,
+    334L,
+    2396L,
+    359L,
+    320L,
+    414L,
+    2333L,
+    367L,
+    2909L,
+    412L,
+    2581L,
+    3164L,
+    411L,
+    465L,
+    407L,
+    3204L,
+    2867L,
+    3073L,
+    90L,
+    67L,
+    2851L,
+    88L,
+    129L,
+    315L,
+    2538L,
+    343L,
+    2372L,
+    13079L]
+not to contain
+  [18635L, 18636L]
+but found
+  [18635L, 18636L]
+
+at com.erp.tests.functional.logistics.TransportRequestVisibilityApiTest.locationTreeHonorsRegions(TransportRequestVisibilityApiTest.java:24)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:686)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
+at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
+at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:992)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)
+at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)
+at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+at org.testng.TestRunner.privateRun(TestRunner.java:739)
+at org.testng.TestRunner.run(TestRunner.java:614)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+at org.testng.TestNG.runSuites(TestNG.java:1112)
+at org.testng.TestNG.run(TestNG.java:1079)
+at org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:308)
+at org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:71)
+at org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:113)
+at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+]]>
+            </full-stacktrace>
+          </exception> <!-- java.lang.AssertionError -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- locationTreeHonorsRegions -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.logistics.TransportRequestVisibilityApiTest@4f116ca2]" started-at="2026-12-17T15:53:03 EET" name="testTeardown" finished-at="2026-12-17T15:53:03 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.logistics.TransportRequestVisibilityApiTest@4f116ca2]" started-at="2026-12-17T15:53:03 EET" name="testSetup" finished-at="2026-12-17T15:53:03 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="revokedResourceDisappearsOnRepeatedSearch()[pri:0, instance:com.erp.tests.functional.logistics.TransportRequestVisibilityApiTest@4f116ca2]" started-at="2026-12-17T15:53:03 EET" name="revokedResourceDisappearsOnRepeatedSearch" finished-at="2026-12-17T15:53:04 EET" duration-ms="1958" status="FAIL">
+          <exception class="org.assertj.core.error.AssertJMultipleFailuresError">
+            <message>
+              <![CDATA[
+Multiple Failures (2 failures)
+-- failure 1 --
+Expecting empty but was: [18719L]
+at TransportRequestVisibilityApiTest.revokedResourceDisappearsOnRepeatedSearch(TransportRequestVisibilityApiTest.java:66)
+-- failure 2 --
+Expecting
+  [18718L, 18720L, 18719L]
+not to contain
+  [18719L, 18720L]
+but found
+  [18719L, 18720L]
+at TransportRequestVisibilityApiTest.revokedResourceDisappearsOnRepeatedSearch(TransportRequestVisibilityApiTest.java:67)]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[org.assertj.core.error.AssertJMultipleFailuresError: 
+Multiple Failures (2 failures)
+-- failure 1 --
+Expecting empty but was: [18719L]
+at TransportRequestVisibilityApiTest.revokedResourceDisappearsOnRepeatedSearch(TransportRequestVisibilityApiTest.java:66)
+-- failure 2 --
+Expecting
+  [18718L, 18720L, 18719L]
+not to contain
+  [18719L, 18720L]
+but found
+  [18719L, 18720L]
+at TransportRequestVisibilityApiTest.revokedResourceDisappearsOnRepeatedSearch(TransportRequestVisibilityApiTest.java:67)
+at com.erp.tests.functional.logistics.TransportRequestVisibilityApiTest.revokedResourceDisappearsOnRepeatedSearch(TransportRequestVisibilityApiTest.java:68)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:686)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
+at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
+at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:992)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)
+at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)
+at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+at org.testng.TestRunner.privateRun(TestRunner.java:739)
+at org.testng.TestRunner.run(TestRunner.java:614)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+at org.testng.TestNG.runSuites(TestNG.java:1112)
+at org.testng.TestNG.run(TestNG.java:1079)
+at org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:308)
+at org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:71)
+at org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:113)
+at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+]]>
+            </full-stacktrace>
+          </exception> <!-- org.assertj.core.error.AssertJMultipleFailuresError -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- revokedResourceDisappearsOnRepeatedSearch -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.logistics.TransportRequestVisibilityApiTest@4f116ca2]" started-at="2026-12-17T15:53:04 EET" name="testTeardown" finished-at="2026-12-17T15:53:04 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="cleanupVisibility()[pri:0, instance:com.erp.tests.functional.logistics.TransportRequestVisibilityApiTest@4f116ca2]" started-at="2026-12-17T15:53:04 EET" name="cleanupVisibility" finished-at="2026-12-17T15:53:31 EET" duration-ms="26593" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupVisibility -->
+        <test-method is-config="true" signature="classTeardown()[pri:0, instance:com.erp.tests.functional.logistics.TransportRequestVisibilityApiTest@4f116ca2]" started-at="2026-12-17T15:53:31 EET" name="classTeardown" finished-at="2026-12-17T15:53:31 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- classTeardown -->
+        <test-method is-config="true" signature="globalTeardown()[pri:0, instance:com.erp.tests.functional.logistics.TransportRequestVisibilityApiTest@4f116ca2]" started-at="2026-12-17T15:55:45 EET" name="globalTeardown" finished-at="2026-12-17T15:55:45 EET" duration-ms="207" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- globalTeardown -->
+      </class> <!-- com.erp.tests.functional.logistics.TransportRequestVisibilityApiTest -->
+      <class name="com.erp.tests.ui.TransportRequestVisibilityUiTest">
+        <test-method is-config="true" signature="baseTestClassSetup()[pri:0, instance:com.erp.tests.ui.TransportRequestVisibilityUiTest@58f2466c]" started-at="2026-12-17T15:53:31 EET" name="baseTestClassSetup" finished-at="2026-12-17T15:53:31 EET" duration-ms="10" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- baseTestClassSetup -->
+        <test-method is-config="true" signature="arrangeVisibilityUi()[pri:0, instance:com.erp.tests.ui.TransportRequestVisibilityUiTest@58f2466c]" started-at="2026-12-17T15:53:31 EET" name="arrangeVisibilityUi" finished-at="2026-12-17T15:54:00 EET" duration-ms="29151" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- arrangeVisibilityUi -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.TransportRequestVisibilityUiTest@58f2466c]" started-at="2026-12-17T15:54:00 EET" name="testSetup" finished-at="2026-12-17T15:54:00 EET" duration-ms="159" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method is-config="true" signature="visibilitySession()[pri:0, instance:com.erp.tests.ui.TransportRequestVisibilityUiTest@58f2466c]" started-at="2026-12-17T15:54:00 EET" name="visibilitySession" finished-at="2026-12-17T15:54:00 EET" duration-ms="48" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- visibilitySession -->
+        <test-method signature="cargoPickerHidesOutsideRegionResource()[pri:0, instance:com.erp.tests.ui.TransportRequestVisibilityUiTest@58f2466c]" started-at="2026-12-17T15:54:00 EET" name="cargoPickerHidesOutsideRegionResource" finished-at="2026-12-17T15:54:33 EET" duration-ms="32528" status="FAIL">
+          <exception class="com.microsoft.playwright.TimeoutError">
+            <message>
+              <![CDATA[Timeout 30000ms exceeded]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[com.microsoft.playwright.TimeoutError: Timeout 30000ms exceeded
+at com.microsoft.playwright.impl.WaitableTimeout.get(WaitableTimeout.java:41)
+at com.microsoft.playwright.impl.WaitableRace.get(WaitableRace.java:46)
+at com.microsoft.playwright.impl.ChannelOwner.runUntil(ChannelOwner.java:132)
+at com.microsoft.playwright.impl.PageImpl.waitForEventWithTimeout(PageImpl.java:535)
+at com.microsoft.playwright.impl.PageImpl.waitForResponseImpl(PageImpl.java:1584)
+at com.microsoft.playwright.impl.PageImpl.lambda$waitForResponse$94(PageImpl.java:1576)
+at com.microsoft.playwright.impl.WaitForEventLogger.lambda$get$0(WaitForEventLogger.java:50)
+at com.microsoft.playwright.impl.LoggingSupport.withLogging(LoggingSupport.java:47)
+at com.microsoft.playwright.impl.ChannelOwner.withLogging(ChannelOwner.java:97)
+at com.microsoft.playwright.impl.WaitForEventLogger.get(WaitForEventLogger.java:41)
+at com.microsoft.playwright.impl.ChannelOwner.withWaitLogging(ChannelOwner.java:87)
+at com.microsoft.playwright.impl.PageImpl.waitForResponse(PageImpl.java:1570)
+at com.microsoft.playwright.impl.PageImpl.waitForResponse(PageImpl.java:1566)
+at com.microsoft.playwright.Page.waitForResponse(Page.java:8220)
+at com.erp.pages.TransportRequestsPage.searchCargo(TransportRequestsPage.java:33)
+at com.erp.tests.ui.TransportRequestVisibilityUiTest.cargoPickerHidesOutsideRegionResource(TransportRequestVisibilityUiTest.java:38)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:686)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
+at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
+at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:992)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)
+at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)
+at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+at org.testng.TestRunner.privateRun(TestRunner.java:739)
+at org.testng.TestRunner.run(TestRunner.java:614)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+at org.testng.TestNG.runSuites(TestNG.java:1112)
+at org.testng.TestNG.run(TestNG.java:1079)
+at org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:308)
+at org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:71)
+at org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:113)
+at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+]]>
+            </full-stacktrace>
+          </exception> <!-- com.microsoft.playwright.TimeoutError -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cargoPickerHidesOutsideRegionResource -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.TransportRequestVisibilityUiTest@58f2466c]" started-at="2026-12-17T15:54:35 EET" name="uiTestTeardown" finished-at="2026-12-17T15:54:35 EET" duration-ms="8" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.TransportRequestVisibilityUiTest@58f2466c]" started-at="2026-12-17T15:54:35 EET" name="testTeardown" finished-at="2026-12-17T15:54:35 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.TransportRequestVisibilityUiTest@58f2466c]" started-at="2026-12-17T15:54:35 EET" name="testSetup" finished-at="2026-12-17T15:54:35 EET" duration-ms="162" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method is-config="true" signature="visibilitySession()[pri:0, instance:com.erp.tests.ui.TransportRequestVisibilityUiTest@58f2466c]" started-at="2026-12-17T15:54:35 EET" name="visibilitySession" finished-at="2026-12-17T15:54:35 EET" duration-ms="38" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- visibilitySession -->
+        <test-method signature="cargoPickerRefreshesAfterResourceRevocation()[pri:0, instance:com.erp.tests.ui.TransportRequestVisibilityUiTest@58f2466c]" started-at="2026-12-17T15:54:35 EET" name="cargoPickerRefreshesAfterResourceRevocation" finished-at="2026-12-17T15:55:08 EET" duration-ms="32186" status="FAIL">
+          <exception class="com.microsoft.playwright.TimeoutError">
+            <message>
+              <![CDATA[Timeout 30000ms exceeded]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[com.microsoft.playwright.TimeoutError: Timeout 30000ms exceeded
+at com.microsoft.playwright.impl.WaitableTimeout.get(WaitableTimeout.java:41)
+at com.microsoft.playwright.impl.WaitableRace.get(WaitableRace.java:46)
+at com.microsoft.playwright.impl.ChannelOwner.runUntil(ChannelOwner.java:132)
+at com.microsoft.playwright.impl.PageImpl.waitForEventWithTimeout(PageImpl.java:535)
+at com.microsoft.playwright.impl.PageImpl.waitForResponseImpl(PageImpl.java:1584)
+at com.microsoft.playwright.impl.PageImpl.lambda$waitForResponse$94(PageImpl.java:1576)
+at com.microsoft.playwright.impl.WaitForEventLogger.lambda$get$0(WaitForEventLogger.java:50)
+at com.microsoft.playwright.impl.LoggingSupport.withLogging(LoggingSupport.java:47)
+at com.microsoft.playwright.impl.ChannelOwner.withLogging(ChannelOwner.java:97)
+at com.microsoft.playwright.impl.WaitForEventLogger.get(WaitForEventLogger.java:41)
+at com.microsoft.playwright.impl.ChannelOwner.withWaitLogging(ChannelOwner.java:87)
+at com.microsoft.playwright.impl.PageImpl.waitForResponse(PageImpl.java:1570)
+at com.microsoft.playwright.impl.PageImpl.waitForResponse(PageImpl.java:1566)
+at com.microsoft.playwright.Page.waitForResponse(Page.java:8220)
+at com.erp.pages.TransportRequestsPage.searchCargo(TransportRequestsPage.java:33)
+at com.erp.tests.ui.TransportRequestVisibilityUiTest.cargoPickerRefreshesAfterResourceRevocation(TransportRequestVisibilityUiTest.java:47)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:686)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
+at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
+at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:992)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)
+at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)
+at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+at org.testng.TestRunner.privateRun(TestRunner.java:739)
+at org.testng.TestRunner.run(TestRunner.java:614)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+at org.testng.TestNG.runSuites(TestNG.java:1112)
+at org.testng.TestNG.run(TestNG.java:1079)
+at org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:308)
+at org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:71)
+at org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:113)
+at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+]]>
+            </full-stacktrace>
+          </exception> <!-- com.microsoft.playwright.TimeoutError -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cargoPickerRefreshesAfterResourceRevocation -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.TransportRequestVisibilityUiTest@58f2466c]" started-at="2026-12-17T15:55:10 EET" name="uiTestTeardown" finished-at="2026-12-17T15:55:10 EET" duration-ms="11" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.TransportRequestVisibilityUiTest@58f2466c]" started-at="2026-12-17T15:55:10 EET" name="testTeardown" finished-at="2026-12-17T15:55:10 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.TransportRequestVisibilityUiTest@58f2466c]" started-at="2026-12-17T15:55:10 EET" name="testSetup" finished-at="2026-12-17T15:55:10 EET" duration-ms="125" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method is-config="true" signature="visibilitySession()[pri:0, instance:com.erp.tests.ui.TransportRequestVisibilityUiTest@58f2466c]" started-at="2026-12-17T15:55:10 EET" name="visibilitySession" finished-at="2026-12-17T15:55:10 EET" duration-ms="17" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- visibilitySession -->
+        <test-method signature="fromPickerHidesOutsideRegionLocation()[pri:0, instance:com.erp.tests.ui.TransportRequestVisibilityUiTest@58f2466c]" started-at="2026-12-17T15:55:10 EET" name="fromPickerHidesOutsideRegionLocation" finished-at="2026-12-17T15:55:17 EET" duration-ms="7622" status="FAIL">
+          <exception class="org.opentest4j.AssertionFailedError">
+            <message>
+              <![CDATA[Locator expected to have count: 0
+Received: 1
+
+Call log:
+  - Locator.expect with timeout 5000ms
+  - waiting for locator("internal:attr=[data-testid=\"logistics-place-from-option-18641\"]")
+    9 × locator resolved to 1 element
+      - unexpected value "1"]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[org.opentest4j.AssertionFailedError: Locator expected to have count: 0
+Received: 1
+
+Call log:
+  - Locator.expect with timeout 5000ms
+  - waiting for locator("internal:attr=[data-testid=\"logistics-place-from-option-18641\"]")
+    9 × locator resolved to 1 element
+      - unexpected value "1"
+at com.microsoft.playwright.impl.AssertionsBase.expectImpl(AssertionsBase.java:74)
+at com.microsoft.playwright.impl.AssertionsBase.expectImpl(AssertionsBase.java:50)
+at com.microsoft.playwright.impl.LocatorAssertionsImpl.hasCount(LocatorAssertionsImpl.java:209)
+at com.microsoft.playwright.assertions.LocatorAssertions.hasCount(LocatorAssertions.java:1634)
+at com.erp.tests.ui.TransportRequestVisibilityUiTest.checkLocation(TransportRequestVisibilityUiTest.java:24)
+at com.erp.tests.ui.TransportRequestVisibilityUiTest.fromPickerHidesOutsideRegionLocation(TransportRequestVisibilityUiTest.java:30)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:686)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
+at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
+at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:992)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)
+at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)
+at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+at org.testng.TestRunner.privateRun(TestRunner.java:739)
+at org.testng.TestRunner.run(TestRunner.java:614)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+at org.testng.TestNG.runSuites(TestNG.java:1112)
+at org.testng.TestNG.run(TestNG.java:1079)
+at org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:308)
+at org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:71)
+at org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:113)
+at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+]]>
+            </full-stacktrace>
+          </exception> <!-- org.opentest4j.AssertionFailedError -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- fromPickerHidesOutsideRegionLocation -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.TransportRequestVisibilityUiTest@58f2466c]" started-at="2026-12-17T15:55:18 EET" name="uiTestTeardown" finished-at="2026-12-17T15:55:18 EET" duration-ms="6" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.TransportRequestVisibilityUiTest@58f2466c]" started-at="2026-12-17T15:55:18 EET" name="testTeardown" finished-at="2026-12-17T15:55:18 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.TransportRequestVisibilityUiTest@58f2466c]" started-at="2026-12-17T15:55:18 EET" name="testSetup" finished-at="2026-12-17T15:55:18 EET" duration-ms="113" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method is-config="true" signature="visibilitySession()[pri:0, instance:com.erp.tests.ui.TransportRequestVisibilityUiTest@58f2466c]" started-at="2026-12-17T15:55:18 EET" name="visibilitySession" finished-at="2026-12-17T15:55:18 EET" duration-ms="17" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- visibilitySession -->
+        <test-method signature="toPickerHidesOutsideRegionLocation()[pri:0, instance:com.erp.tests.ui.TransportRequestVisibilityUiTest@58f2466c]" started-at="2026-12-17T15:55:18 EET" name="toPickerHidesOutsideRegionLocation" finished-at="2026-12-17T15:55:25 EET" duration-ms="7663" status="FAIL">
+          <exception class="org.opentest4j.AssertionFailedError">
+            <message>
+              <![CDATA[Locator expected to have count: 0
+Received: 1
+
+Call log:
+  - Locator.expect with timeout 5000ms
+  - waiting for locator("internal:attr=[data-testid=\"logistics-place-to-option-18641\"]")
+    9 × locator resolved to 1 element
+      - unexpected value "1"]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[org.opentest4j.AssertionFailedError: Locator expected to have count: 0
+Received: 1
+
+Call log:
+  - Locator.expect with timeout 5000ms
+  - waiting for locator("internal:attr=[data-testid=\"logistics-place-to-option-18641\"]")
+    9 × locator resolved to 1 element
+      - unexpected value "1"
+at com.microsoft.playwright.impl.AssertionsBase.expectImpl(AssertionsBase.java:74)
+at com.microsoft.playwright.impl.AssertionsBase.expectImpl(AssertionsBase.java:50)
+at com.microsoft.playwright.impl.LocatorAssertionsImpl.hasCount(LocatorAssertionsImpl.java:209)
+at com.microsoft.playwright.assertions.LocatorAssertions.hasCount(LocatorAssertions.java:1634)
+at com.erp.tests.ui.TransportRequestVisibilityUiTest.checkLocation(TransportRequestVisibilityUiTest.java:24)
+at com.erp.tests.ui.TransportRequestVisibilityUiTest.toPickerHidesOutsideRegionLocation(TransportRequestVisibilityUiTest.java:33)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:686)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
+at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
+at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:992)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)
+at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)
+at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+at org.testng.TestRunner.privateRun(TestRunner.java:739)
+at org.testng.TestRunner.run(TestRunner.java:614)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+at org.testng.TestNG.runSuites(TestNG.java:1112)
+at org.testng.TestNG.run(TestNG.java:1079)
+at org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:308)
+at org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:71)
+at org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:113)
+at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+]]>
+            </full-stacktrace>
+          </exception> <!-- org.opentest4j.AssertionFailedError -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- toPickerHidesOutsideRegionLocation -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.TransportRequestVisibilityUiTest@58f2466c]" started-at="2026-12-17T15:55:26 EET" name="uiTestTeardown" finished-at="2026-12-17T15:55:26 EET" duration-ms="3" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.TransportRequestVisibilityUiTest@58f2466c]" started-at="2026-12-17T15:55:26 EET" name="testTeardown" finished-at="2026-12-17T15:55:26 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="cleanupVisibilityUi()[pri:0, instance:com.erp.tests.ui.TransportRequestVisibilityUiTest@58f2466c]" started-at="2026-12-17T15:55:26 EET" name="cleanupVisibilityUi" finished-at="2026-12-17T15:55:45 EET" duration-ms="18814" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupVisibilityUi -->
+        <test-method is-config="true" signature="classTeardown()[pri:0, instance:com.erp.tests.ui.TransportRequestVisibilityUiTest@58f2466c]" started-at="2026-12-17T15:55:45 EET" name="classTeardown" finished-at="2026-12-17T15:55:45 EET" duration-ms="7" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- classTeardown -->
+      </class> <!-- com.erp.tests.ui.TransportRequestVisibilityUiTest -->
+    </test> <!-- Transport request visibility API and UI -->
+  </suite> <!-- Transport request selector visibility -->
+</testng-results>

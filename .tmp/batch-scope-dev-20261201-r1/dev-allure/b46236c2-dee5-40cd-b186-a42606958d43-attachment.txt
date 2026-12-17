@@ -1,0 +1,16 @@
+HTTP/1.1 200 OK
+Cache-Control=no-cache, no-store, max-age=0, must-revalidate
+Content-Length=1047
+Content-Type=application/json
+Date=Tue, 01 Dec 2026 10:08:41 GMT
+Expires=0
+Pragma=no-cache
+Strict-Transport-Security=max-age=31536000 ; includeSubDomains
+Vary=Origin
+Vary=Access-Control-Request-Method
+Vary=Access-Control-Request-Headers
+X-Content-Type-Options=nosniff
+X-Frame-Options=DENY
+X-Xss-Protection=0
+
+{"id":14162,"name":"unknown-batch-source-loc_1796119719123_T3","alias":null,"items":[{"id":22249,"resource":{"accountingReconciliations":null,"active":true,"assetCategory":"REGULAR","category":{"id":1,"name":"Ресурс"},"id":15891,"imagePath":null,"ingredientOfTechMaps":[{"id":5518,"groupId":"91fdbbb2-b898-4741-b905-cf63a627ac8e","name":"Production-TM-1796119682767"}],"name":"PRD-IN1-1796119681772_1796119681772_T3","nonSeries":false,"notes":null,"properties":[],"resourceFaitaAlias":null,"unit":{"id":1,"name":"штуки","shortName":"шт","active":true},"updatedAt":"2026-12-01T10:08:01.842072Z"},"amount":10.0,"bookedAmount":null,"weight":0,"alertLimit":null,"version":1}],"parent":null,"kind":"LOCATION","features":["RELOCATIONS"],"milUnitType":null,"milUnitNumber":null,"milInfo":null,"relation":"INTERNAL","active":true,"identifierNumber":null,"accessMode":"FULL_ACCESS","nameForInvoices":null,"docsTracking":false,"docsTrackingFrom":null,"docsWriteOffUncovered":false,"updatedAt":"2026-12-01T10:08:39.223981Z","updatedBy":"vector"}

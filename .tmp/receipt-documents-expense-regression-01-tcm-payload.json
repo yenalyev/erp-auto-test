@@ -1,0 +1,16 @@
+{
+  "projectId": 1,
+  "remoteRunId": "receipt-documents-expense-regression-01",
+  "runName": "receipt-documents-expense-regression-01",
+  "environment": "dev",
+  "suite": "expense-write-off",
+  "results": [
+    {
+      "testCaseId": "TC-EXP-UI-003",
+      "status": "FAIL",
+      "durationMs": 46814,
+      "executedAt": "2026-12-15T17:28:21",
+      "errorMessage": "TEST ERROR: застарілий locator expense-write-off-row-{id}-file-{fileId} шукав попереднє відкриття вкладки. Спільна скрепка {id}-files уже працює за новим контрактом одного download; тест виправлено, повторний прогін окремо.\nError {\n  message='Timeout 30000ms exceeded.\n  name='TimeoutError\n  stack='TimeoutError: Timeout 30000ms exceeded.\n    at ProgressController.run (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-1846620234733538529\\package\\lib\\server\\progress.js:75:26)\n    at Frame.click (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-1846620234733538529\\package\\lib\\server\\frames.js:1021:23)\n    at FrameDispatcher.click (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-1846620234733538529\\package\\lib\\server\\dispatchers\\frameDispatcher.js:159:30)\n    at FrameDispatcher._handleCommand (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-1846620234733538529\\package\\lib\\server\\dispatchers\\dispatcher.js:94:40)\n    at DispatcherConnection.dispatch (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-1846620234733538529\\package\\lib\\server\\dispatchers\\dispatcher.js:361:39)\n}\nCall log:\n-   - waiting for locator(\"internal:attr=[data-testid=\\\"expense-write-off-row-34-file-6\\\"]\")\n"
+    }
+  ]
+}

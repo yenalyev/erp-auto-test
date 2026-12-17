@@ -1,0 +1,16 @@
+HTTP/1.1 200 OK
+Cache-Control=no-cache, no-store, max-age=0, must-revalidate
+Content-Length=1048
+Content-Type=application/json
+Date=Tue, 01 Dec 2026 12:28:50 GMT
+Expires=0
+Pragma=no-cache
+Strict-Transport-Security=max-age=31536000 ; includeSubDomains
+Vary=Origin
+Vary=Access-Control-Request-Method
+Vary=Access-Control-Request-Headers
+X-Content-Type-Options=nosniff
+X-Frame-Options=DENY
+X-Xss-Protection=0
+
+[{"id":60505,"amount":5.00000,"date":"2026-11-30T22:00:00Z","batchUuid":"35829dd2-5809-4b7d-9f7e-e8306014cee9","batchNumber":"rel-batch-91612741-b0ba-4d81-912a-1928ed46686d","isProduced":false,"techmap":null,"storage":{"id":14176,"name":"prd-isolated--loc_1796128016590_T3"},"accResourceId":null,"accResourceName":null,"unreconciledReceiptId":null},{"id":60502,"amount":400.00000,"date":"2026-11-30T22:00:00Z","batchUuid":"b461f330-b61c-4d50-92e8-bd5c89a935cb","batchNumber":"rel-batch-2d7ee8ce-cb06-4199-ba23-16081f477ccd","isProduced":false,"techmap":null,"storage":{"id":14176,"name":"prd-isolated--loc_1796128016590_T3"},"accResourceId":null,"accResourceName":null,"unreconciledReceiptId":null},{"id":60500,"amount":95.00000,"date":"2026-11-30T22:00:00Z","batchUuid":"40da04eb-eb21-4fc9-b7ce-37868ab54e0e","batchNumber":"rel-batch-d6037b8e-a96d-40cf-a5ec-d3937f03403b","isProduced":false,"techmap":null,"storage":{"id":14176,"name":"prd-isolated--loc_1796128016590_T3"},"accResourceId":null,"accResourceName":null,"unreconciledReceiptId":null}]

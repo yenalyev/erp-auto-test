@@ -1,0 +1,172 @@
+diff --git a/docs/MANUAL_RESOURCE_BATCH_ACCOUNTING_TEST_CASES.md b/docs/MANUAL_RESOURCE_BATCH_ACCOUNTING_TEST_CASES.md
+index c427c9a94f9aac39378cbb06f98cf85f9f8de578..534828c40f70dded7a6927cd08f8427d88c49a8e 100644
+--- a/docs/MANUAL_RESOURCE_BATCH_ACCOUNTING_TEST_CASES.md
++++ b/docs/MANUAL_RESOURCE_BATCH_ACCOUNTING_TEST_CASES.md
+@@ -30,3 +30,55 @@
+ ## Критерій оцінки
+ 
+ Успіх: усі критичні кейси 1–7 проходять, відмови не змінюють запасу, а звіт TestNG не містить помилок або нез'ясованих пропусків. Кожне падіння слід класифікувати за доказом з відповіді API, UI-скріншота або fixture; тест не пом'якшується під дефект продукту.
++
++## Батьківська локація
++
++Для кожного кейсу фікстура створює окремий ресурс і дерево локацій. Початковий режим цільового ресурсу — FIFO. Після кейсу фікстура архівує створені записи й перевіряє їхній статус через GET.
++
++### TC-MIB-SCOPE-UI-001 · AC-06 · Модальне вікно та вибір за замовчуванням
++
++- Автотест `ResourceBatchScopeUiTest#modalDefaultsToCascadeForBothSwitchDirections`.
++- Дії. Вибрати виробничу батьківську локацію в бічній панелі. Натиснути перемикач, підтвердити область за замовчуванням. Відкрити вікно для вимкнення, скасувати, відкрити знову та підтвердити.
++- Очікування. Обидва напрямки показують дві опції з вибраним каскадом. Скасування зберігає режим. Підтвердження передає правильні `enabled` та `includeChildren=true`. GET підтверджує режим на батьківській, дочірній та внучатій локаціях.
++
++### TC-MIB-SCOPE-UI-002 · AC-08 · Застосування лише до батьківської локації
++
++- Автотест `ResourceBatchScopeUiTest#onlyThisLocationPersistsAndLeavesChildrenIndependent`.
++- Дії. На дочірній локації встановити MANUAL, на внучатій залишити FIFO. Вибрати батьківську в бічній панелі. Ввімкнути та вимкнути перемикач, щоразу вибираючи «Застосувати лише для цієї локації».
++- Очікування. Запит містить `includeChildren=false` та відповідний напрямок перемикання. Після кожного підтвердження GET показує зміну в батьківській, MANUAL у дочірній і FIFO у внучатій.
++
++### TC-MIB-SCOPE-UI-003 · AC-06 · Підтвердження каскаду для батьківської локації без виробництва
++
++- Автотест `ResourceBatchScopeUiTest#nonProducingParentConfirmsCascadeWithoutScopeChoice`.
++- Дії. У бічній панелі вибрати батьківську локацію без виробництва з активними виробничими нащадками і звичайною дочірньою локацією. Увімкнути й вимкнути попартійний облік, щоразу підтверджуючи каскад.
++- Очікування. У кожному напрямку вікно показує підтвердження каскаду лише до виробничих нащадків без перемикача області. Браузер надсилає `includeChildren=true` і відповідний `enabled`. GET підтверджує обидва перемикання виробничих нащадків і FIFO на звичайній дочірній локації.
++
++### TC-MIB-SCOPE-API-001 · AC-07 · Каскад із винятками та контрольними даними
++
++- Автотест `ResourceBatchScopeApiTest#cascadeSetsAndClearsNestedLocationsOnly`.
++- Дії. Створити екіпаж і точку вильоту в піддереві, контрольну локацію за його межами та другий ресурс. Увімкнути MANUAL для першого ресурсу на контрольній локації та для другого на дочірній. Виконати каскадне ввімкнення та вимкнення першого ресурсу.
++- Очікування. GET підтверджує обидва напрямки на виробничій батьківській, дочірній та внучатій локаціях. Екіпаж і точка вильоту зберігають FIFO. Контрольна локація та інший ресурс зберігають MANUAL.
++
++### TC-MIB-SCOPE-API-002 · AC-08 · Локальна зміна зі змішаним режимом нащадків
++
++- Автотест `ResourceBatchScopeApiTest#onlyThisLocationPreservesMixedDescendantSettings`.
++- Дії. Увімкнути MANUAL на дочірній, залишити FIFO на внучатій. Ввімкнути й вимкнути режим на батьківській через PUT із `includeChildren=false`.
++- Очікування. Лише батьківська змінює режим. GET підтверджує MANUAL на дочірній і FIFO на внучатій після обох PUT.
++
++### TC-MIB-SCOPE-API-003 · AC-07 · Каскад зберігає FIFO на звичайній дочірній локації
++
++- Автотест `ResourceBatchScopeApiTest#cascadeLeavesNonProducingChildInFifo`.
++- Дії. Додати до виробничої батьківської активну звичайну дочірню локацію без виробництва. Каскадно ввімкнути й вимкнути попартійний облік для ресурсу.
++- Очікування. GET підтверджує FIFO на невиробничій дочірній після обох дій і перехід FIFO → MANUAL → FIFO на батьківській, виробничій дочірній та внучатій локаціях.
++
++### TC-MIB-SCOPE-API-004 · AC-07 · Межі прав керівника локації
++
++- Автотест `ResourceBatchScopeApiTest#locationHeadCanCascadeOnlyWithinAssignedBranch`.
++- Дії. Керівник із правами на ізольовану гілку виконує каскадний PUT спочатку для чужої, потім для своєї гілки.
++- Очікування. Чужий PUT повертає 403 і зберігає режим. Свій PUT змінює батьківську й дочірню локації. GET підтверджує обидва результати.
++
++### TC-MIB-SCOPE-API-005 · AC-07 · Одночасні каскадні зміни
++
++- Автотест `ResourceBatchScopeApiTest#concurrentCascadesKeepAConsistentSubtree`.
++- Дії. Із бар'єром одночасно надіслати два каскадні ввімкнення. Потім підготувати змішаний стан і одночасно надіслати ввімкнення та вимкнення. Повторити протилежні дії до трьох разів.
++- Очікування. Запити перекриваються за клієнтським часом. Сумісні запити вмикають усе піддерево. Після протилежних запитів GET показує один режим для всього піддерева. Контрольна локація зберігає свій режим.
+diff --git a/docs/MANUAL_RESOURCE_BATCH_ACCOUNTING_TEST_PLAN.md b/docs/MANUAL_RESOURCE_BATCH_ACCOUNTING_TEST_PLAN.md
+index c32ee9c3a0acd2ef2b4f2b084c67fce43ab69688..f599c60d546a3490b31b2b53dae2ee62a4314a0f 100644
+--- a/docs/MANUAL_RESOURCE_BATCH_ACCOUNTING_TEST_PLAN.md
++++ b/docs/MANUAL_RESOURCE_BATCH_ACCOUNTING_TEST_PLAN.md
+@@ -4,7 +4,7 @@
+ 
+ ## Вимога й правило обліку
+ 
+-Керівник локації може увімкнути «Обліковувати попартійно» для пари **ресурс + локація** у списку ресурсів. Фільтр списку показує всі ресурси, ресурси з ручним вибором або ресурси з FIFO. Для нової пари типовий режим — FIFO. Режим іншої локації від перемикання не змінюється.
++Керівник локації може увімкнути «Обліковувати попартійно» для пари **ресурс + локація** у списку ресурсів. Фільтр списку показує всі ресурси, ресурси з ручним вибором або ресурси з FIFO. Для нової пари типовий режим — FIFO. Для виробничої батьківської локації доступні каскад за замовчуванням і зміна лише вибраної локації. Для батьківської локації без виробництва з виробничими нащадками вікно лише підтверджує каскад. Каскад змінює режим на активних виробничих локаціях піддерева. Перевірки обох напрямків, винятків і збереження наведено в [кейсах батьківської локації](MANUAL_RESOURCE_BATCH_ACCOUNTING_TEST_CASES.md#батьківська-локація).
+ 
+ У режимі ручного вибору (`MANUAL`) кожна фактична витрата ресурсу має посилатися на наявну партію цієї локації та не може перевищувати її залишок. Це стосується серійного, несерійного й проєктного виробництва, відправлення на іншу локацію та браку на складі. Запланована, але ще не витрачена кількість у проєкті не потребує партії. Для FIFO явний UUID партії у виробничому запиті не допускається. Відхилена операція не змінює жодного залишку. При скасуванні або редагуванні витрата повертається у правильну партію.
+ 
+diff --git a/docs/REQ-MANUAL_RESOURCE_BATCH_ACCOUNTING.md b/docs/REQ-MANUAL_RESOURCE_BATCH_ACCOUNTING.md
+index 7bb790a6b69c91e9c0aecb29493366bca5649022..d98d21977188b666f3910c31b0f07fb42126344d 100644
+--- a/docs/REQ-MANUAL_RESOURCE_BATCH_ACCOUNTING.md
++++ b/docs/REQ-MANUAL_RESOURCE_BATCH_ACCOUNTING.md
+@@ -21,9 +21,19 @@
+ - При редагуванні, скасуванні чи видаленні операції списані кількості мають повернутися в початкові партії; новий вибір застосовується один раз.
+ - Для передачі режим визначається локацією, з якої знімається запас. Режим локації одержувача від цього не змінюється.
+ 
++## Попартійний облік у батьківській локації
++
++- **AC-06.** На сторінці «Ресурси» ввімкнення і вимкнення перемикача для вибраної виробничої батьківської локації відкриває модальне вікно з двома опціями. За замовчуванням вибрано «Застосувати до цієї і всіх дочірніх локацій». Друга опція — «Застосувати лише для цієї локації». Для батьківської локації без виробництва з активними виробничими нащадками вікно в обох напрямках містить лише підтвердження каскаду до виробничих нащадків.
++- **AC-07.** Каскад зберігає вибраний режим для ресурсу на активних виробничих локаціях піддерева на будь-якій глибині, включно з вибраною локацією за наявності в неї функції виробництва. Звичайні дочірні локації без виробництва зберігають FIFO. Екіпажі, точки вильоту, локації поза піддеревом і налаштування інших ресурсів зберігають попередній режим.
++- **AC-08.** На виробничій батьківській локації «Застосувати лише для цієї локації» зберігає вибраний режим для ресурсу лише на вибраній локації. Кожна дочірня локація зберігає свій попередній режим.
++
++Покриття нових критеріїв наведено у [тест-кейсах](MANUAL_RESOURCE_BATCH_ACCOUNTING_TEST_CASES.md#батьківська-локація).
++
+ ## Операції в межах функції
+ 
+-Серійне виробництво, несерійне виробництво, фактична витрата на етапі проєктного виробництва, передача ресурсу на іншу локацію та брак на складі. API налаштування: `GET /api/v1/storages/{storageId}/batch-selection-resources` повертає ID ресурсів у MANUAL; `PUT /api/v1/storages/{storageId}/batch-selection-resources/{resourceId}` із тілом `{"enabled":true|false}` змінює режим. Список ресурсів підтримує фільтр `storageId` + `batchSelection`.
++Серійне виробництво, несерійне виробництво, фактична витрата на етапі проєктного виробництва, передача ресурсу на іншу локацію та брак на складі.
++
++API налаштування. `GET /api/v1/storages/{storageId}/batch-selection-resources` повертає ID ресурсів у MANUAL. Для невиробничої батьківської локації з виробничими нащадками GET відображає MANUAL для ресурсів, які мають цей режим на всіх таких нащадках. `PUT /api/v1/storages/{storageId}/batch-selection-resources/{resourceId}` приймає `enabled` і `includeChildren`. Значення `includeChildren=true` застосовує режим до виробничих локацій піддерева. Для виробничої локації `false` застосовує режим лише до неї. Список ресурсів підтримує фільтри `storageId` і `batchSelection`.
+ 
+ ## Питання до продукту
+ 
+diff --git a/src/main/java/com/erp/models/request/ResourceBatchSelectionRequest.java b/src/main/java/com/erp/models/request/ResourceBatchSelectionRequest.java
+index bad0c0abf875a467596b8eab57df35003d683b5c..a86ce552a6a581c2887a25f99364b9f27e1e7e1e 100644
+--- a/src/main/java/com/erp/models/request/ResourceBatchSelectionRequest.java
++++ b/src/main/java/com/erp/models/request/ResourceBatchSelectionRequest.java
+@@ -1,5 +1,8 @@
+ package com.erp.models.request;
+ 
+ /** Request for PUT /storages/{storageId}/batch-selection-resources/{resourceId}. */
+-public record ResourceBatchSelectionRequest(boolean enabled) {
++public record ResourceBatchSelectionRequest(boolean enabled, boolean includeChildren) {
++    public ResourceBatchSelectionRequest(boolean enabled) {
++        this(enabled, false);
++    }
+ }
+diff --git a/src/main/java/com/erp/pages/ResourcesListPage.java b/src/main/java/com/erp/pages/ResourcesListPage.java
+index ecd38c6f4e5eec828b53c2fa06798388444ac412..1abe7a77ad2d0c6321443b364d16e153223dc1f7 100644
+--- a/src/main/java/com/erp/pages/ResourcesListPage.java
++++ b/src/main/java/com/erp/pages/ResourcesListPage.java
+@@ -1,5 +1,6 @@
+ package com.erp.pages;
+ 
++import com.erp.api.endpoints.ApiEndpointDefinition;
+ import com.erp.utils.config.ConfigProvider;
+ import com.microsoft.playwright.Locator;
+ import com.microsoft.playwright.Page;
+@@ -36,6 +37,11 @@ public class ResourcesListPage extends BasePage {
+         super(page);
+     }
+ 
++    public ResourcesListPage open() {
++        navigateTo(ConfigProvider.getBaseUrl() + PATH, "Словник ресурсів (/resources)");
++        return waitForLoaded();
++    }
++
+     public ResourcesListPage open(long storageId) {
+         String url = ConfigProvider.getBaseUrl() + PATH;
+         log.info("Opening Resources page for storageId={}: {}", storageId, url);
+@@ -232,6 +238,22 @@ public class ResourcesListPage extends BasePage {
+         return "checked".equals(batchAccountingSwitch(resourceName).getAttribute("data-state"));
+     }
+ 
++    public Locator manualBatchSwitch(long resourceId) {
++        return page.getByTestId("resources-row-" + resourceId + "-batch-selection");
++    }
++
++    public Locator batchScopeDialog() {
++        return page.getByRole(AriaRole.DIALOG);
++    }
++
++    public com.microsoft.playwright.Response confirmBatchScope(long locationId, long resourceId) {
++        String path = ApiEndpointDefinition.RESOURCE_BATCH_SELECTION_PUT.getPath(locationId, resourceId);
++        return page.waitForResponse(response -> response.url().endsWith(path) && response.request().method().equals("PUT"),
++                new Page.WaitForResponseOptions().setTimeout(uiTimeoutMs()),
++                () -> batchScopeDialog().getByRole(AriaRole.BUTTON,
++                        new Locator.GetByRoleOptions().setName("Застосувати").setExact(true)).click());
++    }
++
+     public ResourcesListPage setManualBatchAccounting(String resourceName, boolean enabled) {
+         Locator toggle = batchAccountingSwitch(resourceName);
+         if (isManualBatchAccounting(resourceName) != enabled) {
+diff --git a/src/test/resources/suites/manual-input-batches.xml b/src/test/resources/suites/manual-input-batches.xml
+index 9358fb7ca1724a7ae9237741b2b2061da716ee00..82ae8c8ba47df7082d79faaa3169d6f55ded39ef 100644
+--- a/src/test/resources/suites/manual-input-batches.xml
++++ b/src/test/resources/suites/manual-input-batches.xml
+@@ -10,7 +10,9 @@
+     <test name="Manual batch API and UI">
+         <classes>
+             <class name="com.erp.tests.functional.production.ManualInputBatchAccountingApiTest"/>
++            <class name="com.erp.tests.functional.resource.ResourceBatchScopeApiTest"/>
+             <class name="com.erp.tests.ui.ManualInputBatchAccountingUiTest"/>
++            <class name="com.erp.tests.ui.ResourceBatchScopeUiTest"/>
+         </classes>
+     </test>
+ </suite>

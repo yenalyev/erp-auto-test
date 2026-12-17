@@ -1,0 +1,23 @@
+{
+  "projectId": 1,
+  "remoteRunId": "invoice-horizontal-scroll-dev-20261216-r3",
+  "runName": "invoice-horizontal-scroll-dev-20261216-r3",
+  "environment": "dev",
+  "suite": "supplier-invoices",
+  "results": [
+    {
+      "testCaseId": "TC-SIF-UI-019",
+      "status": "PASS",
+      "durationMs": 28768,
+      "executedAt": "2026-12-16T14:42:23",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-SIF-UI-020",
+      "status": "FAIL",
+      "durationMs": 45851,
+      "executedAt": "2026-12-16T14:41:16",
+      "errorMessage": "ENV/AUTH: failure screenshot shows Keycloak login; layout assertions were not reached. Error {\n  message='Timeout 30000ms exceeded.\n  name='TimeoutError\n  stack='TimeoutError: Timeout 30000ms exceeded.\n    at ProgressController.run (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-4241360664701623326\\package\\lib\\server\\progress.js:75:26)\n    at Frame.click (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-4241360664701623326\\package\\lib\\server\\frames.js:1021:23)\n    at FrameDispatcher.click (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-4241360664701623326\\package\\lib\\server\\dispatchers\\frameDispatcher.js:159:30)\n    at FrameDispatcher._handleCommand (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-4241360664701623326\\package\\lib\\server\\dispatchers\\dispatcher.js:94:40)\n    at DispatcherConnection.dispatch (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-4241360664701623326\\package\\lib\\server\\dispatchers\\dispatcher.js:361:39)\n}\nCall log:\n-   - waiting for locator(\"internal:attr=[data-testid=\\\"supplier-invoice-form-supplier\\\"]\")\n-     - locator resolved to <input value=\"\" type=\"text\" role=\"combobox\" autocorrect=\"off\" data-list-empty=\"\" autocomplete=\"off\" spellcheck=\"false\" id=\"base-ui-_r_1t_\" autocapitalize=\"none\" aria-expanded=\"false\" aria-haspopup=\"listbox\" aria-autocomplete=\"list\" data-slot=\"input-group-control\" placeholder=\"Пошук постачальника...\" data-testid=\"supplier-invoice-form-supplier\" class=\"w-full min-w-0 h-8 px-2.5 py-1 outline-none border-input text-base md:text-sm transition-colors focus-visible:border-ring focus-visible:ring-ring/50 ari…/>\n-   - attempting click action\n-     - waiting for element to be visible, enabled and stable\n-     - element is visible, enabled and stable\n-     - scrolling into view if needed\n"
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "projectId": 1,
+  "remoteRunId": "tech-map-archive-dev-01",
+  "runName": "tech-map-archive-dev-01; cleanup configuration failures=2; recovery verified; see audit",
+  "environment": "dev",
+  "suite": "tech-map-excel-export",
+  "results": [
+    {
+      "testCaseId": "TC-TM-XLSX-API-001",
+      "status": "PASS",
+      "durationMs": 8274,
+      "executedAt": "2026-12-12T16:53:23"
+    },
+    {
+      "testCaseId": "TC-TM-XLSX-API-002",
+      "status": "PASS",
+      "durationMs": 725,
+      "executedAt": "2026-12-12T16:53:32"
+    },
+    {
+      "testCaseId": "TC-TM-XLSX-API-003",
+      "status": "PASS",
+      "durationMs": 11007,
+      "executedAt": "2026-12-12T16:53:32"
+    },
+    {
+      "testCaseId": "TC-TM-XLSX-API-004",
+      "status": "FAIL",
+      "durationMs": 3995,
+      "executedAt": "2026-12-12T16:53:43",
+      "errorMessage": "Expecting actual:\n  []\nto contain exactly (and in same order):\n  [6084L]\nbut could not find the following elements:\n  [6084L]\nInitial cleanup configuration FAIL: historical ID was incorrectly asserted visible in archived list. Other cleanup actions finished; explicit recovery verified. Evidence: docs/audits/2026-12-12/tech-map-archive-xlsx-dev-01/initial-cleanup-recheck.md"
+    },
+    {
+      "testCaseId": "TC-TM-XLSX-UI-003",
+      "status": "PASS",
+      "durationMs": 15148,
+      "executedAt": "2026-12-12T16:54:12"
+    },
+    {
+      "testCaseId": "TC-TM-XLSX-UI-002",
+      "status": "PASS",
+      "durationMs": 6770,
+      "executedAt": "2026-12-12T16:54:27"
+    },
+    {
+      "testCaseId": "TC-TM-XLSX-UI-001",
+      "status": "PASS",
+      "durationMs": 9410,
+      "executedAt": "2026-12-12T16:54:34"
+    },
+    {
+      "testCaseId": "TC-TM-XLSX-UI-004",
+      "status": "FAIL",
+      "durationMs": 15014,
+      "executedAt": "2026-12-12T16:54:44",
+      "errorMessage": "Locator expected to be visible\nCall log:\n  - Locator.expect with timeout 5000ms\n  - waiting for locator(\"internal:attr=[data-testid=\\\"technological-map-row-6091\\\"]\")\nInitial cleanup configuration FAIL: historical ID was incorrectly asserted visible in archived list. Other cleanup actions finished; explicit recovery verified. Evidence: docs/audits/2026-12-12/tech-map-archive-xlsx-dev-01/initial-cleanup-recheck.md"
+    }
+  ]
+}

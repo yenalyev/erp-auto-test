@@ -11,6 +11,7 @@
 
     <test name="Supplier invoice document flow">
         <classes>
+            <class name="com.erp.tests.ui.BattalionLocationFilterUiTest"/>
             <class name="com.erp.tests.ui.SupplierInvoiceFlowUiTest"/>
         </classes>
     </test>
@@ -159,7 +160,9 @@
             <class name="com.erp.tests.ui.EquipmentQuantityUiTest"/>
             <class name="com.erp.tests.ui.PersonalProviderUiTest"/>
             <class name="com.erp.tests.ui.EquipmentBulkEditUiTest"/>
+            <class name="com.erp.tests.ui.EquipmentResponsibilityUiTest"/>
             <class name="com.erp.tests.ui.EquipmentServiceRequestUiTest"/>
+            <class name="com.erp.tests.ui.ServiceCategoryUiTest"/>
             <class name="com.erp.tests.ui.EquipmentKindHintUiTest"/>
             <class name="com.erp.tests.ui.EquipmentGroupSortUITest"/>
             <class name="com.erp.tests.ui.EquipmentRowClickUiTest"/>
@@ -318,6 +321,12 @@
     <test name="Production Groups UI">
         <classes>
             <class name="com.erp.tests.ui.ProductionGroupsUiTest"/>
+        </classes>
+    </test>
+    <test name="Transport requests UI">
+        <classes>
+            <class name="com.erp.tests.ui.TransportRequestUiTest"/>
+            <class name="com.erp.tests.ui.TransportRequestVisibilityUiTest"/>
         </classes>
     </test>
 </suite>

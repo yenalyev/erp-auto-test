@@ -1,0 +1,17 @@
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<!-- Responsible/temporary-use domain flow. Publish to both TCM instances using verified sync script. -->
+<suite name="Equipment responsibility" parallel="none" verbose="1" configfailurepolicy="continue">
+    <listeners>
+        <listener class-name="com.erp.listeners.RunProgressListener"/>
+        <listener class-name="com.erp.listeners.TestCaseIdListener"/>
+    </listeners>
+    <test name="Equipment responsibility API and UI">
+        <classes>
+            <class name="com.erp.tests.functional.equipment.EquipmentResponsibilityApiTest"/>
+            <class name="com.erp.tests.ui.EquipmentResponsibilityUiTest"/>
+            <class name="com.erp.tests.functional.equipment.EquipmentAssignmentMigrationTest">
+                <methods><include name="responsibleMigrationPreservesLegacyTemporaryUse"/></methods>
+            </class>
+        </classes>
+    </test>
+</suite>

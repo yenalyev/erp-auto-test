@@ -1,0 +1,16 @@
+HTTP/1.1 200 OK
+Cache-Control=no-cache, no-store, max-age=0, must-revalidate
+Content-Length=1633
+Content-Type=application/json
+Date=Tue, 01 Dec 2026 10:04:40 GMT
+Expires=0
+Pragma=no-cache
+Strict-Transport-Security=max-age=31536000 ; includeSubDomains
+Vary=Origin
+Vary=Access-Control-Request-Method
+Vary=Access-Control-Request-Headers
+X-Content-Type-Options=nosniff
+X-Frame-Options=DENY
+X-Xss-Protection=0
+
+{"id":31863,"version":0,"type":"RESOURCE","state":"AUTO_FINISHED","description":"erp-auto-test manual batch selection","invoiceNumber":"known-for-unknown-b9040b46-fc0d-445a-b25c-62c3804dd923","items":[{"resource":{"accountingReconciliations":null,"active":true,"assetCategory":"REGULAR","category":null,"id":15882,"imagePath":null,"name":null,"nonSeries":false,"notes":null,"properties":null,"resourceFaitaAlias":null,"unit":null,"updatedAt":null},"amount":10,"batches":[{"id":57275,"amount":10,"batchUuid":"5b4b1b78-4f79-4d6e-b8d2-4c6a2dcfd4fa","batchNumber":"known-for-unknown-b9040b46-fc0d-445a-b25c-62c3804dd923","isProduced":false,"paidAmount":null,"accResourceId":null}]}],"equipmentItems":[],"sender":{"id":14131,"name":"autotest-supplier-loc_1796119421803_T3","kind":"LOCATION","features":["EQUIPMENT","RELOCATIONS"],"parentId":null},"recipient":{"id":14130,"name":"prd-isolated--loc_1796119406796_T3","kind":"LOCATION","features":["EQUIPMENT","PRODUCE","RELOCATIONS"],"parentId":14129},"orderId":null,"parcelId":null,"relocationTaskId":null,"relocationTaskOrderId":null,"locationRequestId":null,"locationRequestShort":null,"documents":{"status":"OPTIONAL","docsRequired":false,"covered":0,"received":10.00000,"links":[]},"date":"2026-12-01","receivedAt":"2026-12-01T10:04:40.014199837Z","canGenerateInvoice":false,"hasExternalInvoicePhoto":false,"isPaidByCash":null,"paidAmount":null,"sendingPersonName":null,"sendingPersonRank":null,"receivingPersonName":null,"receivingPersonRank":null,"sendName":null,"receiveName":null,"files":[],"createdAt":"2026-12-01T10:04:40.014424827Z","updatedAt":"2026-12-01T10:04:40.014424827Z"}

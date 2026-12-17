@@ -1,0 +1,16 @@
+HTTP/1.1 200 OK
+Cache-Control=no-cache, no-store, max-age=0, must-revalidate
+Content-Length=583
+Content-Type=application/json
+Date=Tue, 01 Dec 2026 12:31:17 GMT
+Expires=0
+Pragma=no-cache
+Strict-Transport-Security=max-age=31536000 ; includeSubDomains
+Vary=Origin
+Vary=Access-Control-Request-Method
+Vary=Access-Control-Request-Headers
+X-Content-Type-Options=nosniff
+X-Frame-Options=DENY
+X-Xss-Protection=0
+
+[{"id":6529,"userId":"f5719289-8576-45db-bf4d-55136985ee72","username":"autotest-business-unit-owner-f07eeccc87de","role":{"id":3,"name":"Керівник локації"},"permissionKey":null,"name":"Керівник локації","targetScopeKind":"LOCATION","scopeKind":"LOCATION","storage":{"id":14201,"name":"batch-scope-control-loc_1796128263524_T3"},"storageKinds":null,"storagePath":"batch-scope-root-loc_1796128260876_T3","coveredCount":1,"comment":"Automated test fixture","createdBy":"vector","createdAt":"2026-12-01T12:31:11.030473Z","revokedAt":null,"revokedBy":null}]

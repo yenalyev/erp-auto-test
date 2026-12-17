@@ -1,0 +1,32 @@
+Request method:	POST
+Request URI:	https://dev.cukerochka.sbs/server/api/v1/defects
+Proxy:			<none>
+Request params:	<none>
+Query params:	<none>
+Form params:	<none>
+Path params:	<none>
+Headers:		Accept=application/json, application/javascript, text/javascript, text/json
+				Content-Type=multipart/form-data
+Cookies: <redacted>
+Multiparts:		------------
+				Content-Disposition: form-data; name = request; filename = file
+				Content-Type: application/json
+
+				{
+    "date": "2026-12-01",
+    "storageId": 14176,
+    "resourceId": 15897,
+    "description": "erp-auto-test storage explicit-batch defect",
+    "amount": 3.0,
+    "type": "STORAGE",
+    "isProduced": true,
+    "defectBatches": [
+        {
+            "batchUuid": "33f6882f-1302-4bc0-a2c3-f3d0e1e3c5d6",
+            "batchNumber": "Партія невідомого походження",
+            "isProduced": false,
+            "amount": 3.0
+        }
+    ]
+}
+Body:			<none>

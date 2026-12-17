@@ -1,0 +1,63 @@
+{
+  "projectId": 1,
+  "environment": "dev",
+  "remoteRunId": "production-shift-sync-dev-20261202-173346-01",
+  "suite": "production-shift-sync",
+  "buildName": "production-shift-sync-dev-01",
+  "runName": "Виробничі зміни та планування — dev 02.12.2026",
+  "results": [
+    {
+      "testCaseId": "TC-SHIFT-001",
+      "status": "PASS",
+      "durationMs": 1169,
+      "executedAt": "2026-12-02T17:34:19"
+    },
+    {
+      "testCaseId": "TC-SHIFT-002",
+      "status": "FAIL",
+      "durationMs": 11369,
+      "executedAt": "2026-12-02T17:34:20",
+      "errorMessage": "POST /shifts від користувача без доступу до створеної виробничої локації повернув HTTP 200 замість 403/400."
+    },
+    {
+      "testCaseId": "TC-SHIFT-SYNC-API-001",
+      "status": "FAIL",
+      "durationMs": 2445,
+      "executedAt": "2026-12-02T17:34:12",
+      "errorMessage": "Обидва PUT /shifts повернули HTTP 200. GET довідника показав дві змінені версії (06:20–13:50, 7). Запис планування залишився незмінним."
+    },
+    {
+      "testCaseId": "TC-SHIFT-SYNC-API-002",
+      "status": "FAIL",
+      "durationMs": 6802,
+      "executedAt": "2026-12-02T17:33:59",
+      "errorMessage": "Календар на 02.12.2026 підтвердив 09:15–15:45, 1, після збереження 10:20–14:35, 2. API /shifts в обох читаннях повернув 07:00–19:00, 0. Завтрашній розклад залишився незмінним."
+    },
+    {
+      "testCaseId": "TC-SHIFT-SYNC-UI-001",
+      "status": "FAIL",
+      "durationMs": 2165,
+      "executedAt": "2026-12-02T17:34:36",
+      "errorMessage": "Планова зміна заблокована. Кнопка «Редагувати» активна для неперенесеної зміни за доступного планування."
+    },
+    {
+      "testCaseId": "TC-SHIFT-SYNC-UI-002",
+      "status": "FAIL",
+      "durationMs": 6409,
+      "executedAt": "2026-12-02T17:34:43",
+      "errorMessage": "На /shifts до і після перезавантаження показано 07:00–19:00, 0. Календар на 02.12.2026 підтвердив 09:15–15:45, 1, потім 10:20–14:35, 2."
+    },
+    {
+      "testCaseId": "TC-SHIFT-UI-001",
+      "status": "PASS",
+      "durationMs": 1728,
+      "executedAt": "2026-12-02T17:34:57"
+    },
+    {
+      "testCaseId": "TC-SHIFT-UI-002",
+      "status": "PASS",
+      "durationMs": 4321,
+      "executedAt": "2026-12-02T17:34:59"
+    }
+  ]
+}

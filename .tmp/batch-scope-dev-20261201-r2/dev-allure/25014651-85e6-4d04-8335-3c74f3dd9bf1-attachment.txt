@@ -1,0 +1,16 @@
+HTTP/1.1 200 OK
+Cache-Control=no-cache, no-store, max-age=0, must-revalidate
+Content-Length=670
+Content-Type=application/json
+Date=Tue, 01 Dec 2026 12:29:41 GMT
+Expires=0
+Pragma=no-cache
+Strict-Transport-Security=max-age=31536000 ; includeSubDomains
+Vary=Origin
+Vary=Access-Control-Request-Method
+Vary=Access-Control-Request-Headers
+X-Content-Type-Options=nosniff
+X-Frame-Options=DENY
+X-Xss-Protection=0
+
+{"id":1889,"start":"2026-12-01","end":"2026-12-02","workerQty":2,"productKind":"NONE","product":"NSP-Practical Bronze Plate-33cd49","productResource":null,"productUnit":null,"productBatchUuid":null,"productBatchName":null,"equipment":[],"amount":1.0,"description":"erp-auto-test non-series production","storage":{"id":14176,"name":"prd-isolated--loc_1796128016590_T3"},"resourceUsageList":[{"id":4047,"resource":{"id":15897,"name":"PRD-IN1-1796128028957_1796128028960_T3"},"amount":0.125,"unit":{"id":1,"name":"штуки","shortName":"шт","active":true},"batchUuid":"28dcba93-0099-4faf-940f-51fad4f238f7","batchName":"fraction-94f6356e-2dd4-4a3a-85c0-60d891751a80"}]}

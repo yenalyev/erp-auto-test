@@ -1,0 +1,156 @@
+{
+  "projectId": 1,
+  "remoteRunId": "supplier-invoice-flow-dev-20261208-r2",
+  "runName": "supplier-invoice-flow-dev-20261208-r2",
+  "environment": "dev",
+  "suite": "supplier-invoices",
+  "results": [
+    {
+      "testCaseId": "TC-SIF-UI-006",
+      "status": "FAIL",
+      "durationMs": 15247,
+      "executedAt": "2026-12-08T10:29:51",
+      "errorMessage": "Locator expected to contain text: уже існує\nReceived: <element(s) not found>\n\nCall log:\n  - Locator.expect with timeout 5000ms\n  - waiting for locator(\"internal:attr=[data-testid=\\\"supplier-invoice-form-receipt-duplicates\\\"]\")"
+    },
+    {
+      "testCaseId": "TC-SIF-API-009",
+      "status": "FAIL",
+      "durationMs": 3861,
+      "executedAt": "2026-12-08T10:25:52",
+      "errorMessage": "\r\nexpected: 1L\r\n but was: 0L"
+    },
+    {
+      "testCaseId": "TC-SIF-API-011",
+      "status": "PASS",
+      "durationMs": 5602,
+      "executedAt": "2026-12-08T10:28:06",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-SIF-UI-007",
+      "status": "FAIL",
+      "durationMs": 15119,
+      "executedAt": "2026-12-08T10:33:14",
+      "errorMessage": "Locator expected to be visible\nCall log:\n  - Locator.expect with timeout 5000ms\n  - waiting for locator(\"internal:attr=[data-testid=\\\"supplier-invoice-list-create\\\"]\")\n    - waiting for\" https://dev.cukerochka.sbs/server/login?redirect=%2Fsupplier-invoices\" navigation to finish...\n    - navigated to \"https://auth.dev.faita.army/realms/cukerochka/protocol/openid-connect/auth?response_type=code&client_id=cukerochka-backend&scope=openid%20profile&state=p9qWNzoK_ibQkvRIKJUOg453sRifkoE_TWWYzHyF6q4%3D&…\""
+    },
+    {
+      "testCaseId": "TC-SIF-UI-002",
+      "status": "FAIL",
+      "durationMs": 38863,
+      "executedAt": "2026-12-08T10:31:36",
+      "errorMessage": "Error {\n  message='Timeout 30000ms exceeded.\n  name='TimeoutError\n  stack='TimeoutError: Timeout 30000ms exceeded.\n    at ProgressController.run (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-11225591096060639853\\package\\lib\\server\\progress.js:75:26)\n    at Frame.waitForSelector (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-11225591096060639853\\package\\lib\\server\\frames.js:628:23)\n    at FrameDispatcher.waitForSelector (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-11225591096060639853\\package\\lib\\server\\dispatchers\\frameDispatcher.js:107:103)\n    at FrameDispatcher._handleCommand (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-11225591096060639853\\package\\lib\\server\\dispatchers\\dispatcher.js:94:40)\n    at DispatcherConnection.dispatch (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-11225591096060639853\\package\\lib\\server\\dispatchers\\dispatcher.js:361:39)\n}\nCall log:\n-   - waiting for getByRole(AriaRole.HEADING, new Page.GetByRoleOptions().setName(\"Отримано\")) to be visible\n-     - waiting for\" https://dev.cukerochka.sbs/server/login?redirect=%2Frelocation%2Fcreate-input\" navigation to finish...\n-     - navigated to \"https://auth.dev.faita.army/realms/cukerochka/protocol/openid-connect/auth?response_type=code&client_id=cukerochka-backend&scope=openid%20profile&state=3ITsD7R2lpxmnywKGXJErjjLvtcKF7SqFqV_qspPCaA%3D&…\"\n"
+    },
+    {
+      "testCaseId": "TC-SIF-API-004",
+      "status": "PASS",
+      "durationMs": 2887,
+      "executedAt": "2026-12-08T10:26:55",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-SIF-UI-005",
+      "status": "FAIL",
+      "durationMs": 38126,
+      "executedAt": "2026-12-08T10:32:24",
+      "errorMessage": "Error {\n  message='Timeout 30000ms exceeded.\n  name='TimeoutError\n  stack='TimeoutError: Timeout 30000ms exceeded.\n    at ProgressController.run (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-11225591096060639853\\package\\lib\\server\\progress.js:75:26)\n    at Frame.click (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-11225591096060639853\\package\\lib\\server\\frames.js:1021:23)\n    at FrameDispatcher.click (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-11225591096060639853\\package\\lib\\server\\dispatchers\\frameDispatcher.js:159:30)\n    at FrameDispatcher._handleCommand (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-11225591096060639853\\package\\lib\\server\\dispatchers\\dispatcher.js:94:40)\n    at DispatcherConnection.dispatch (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-11225591096060639853\\package\\lib\\server\\dispatchers\\dispatcher.js:361:39)\n}\nCall log:\n-   - waiting for locator(\"internal:attr=[data-testid=\\\"supplier-invoice-receive-resources\\\"]\")\n-     - waiting for\" https://dev.cukerochka.sbs/server/login?redirect=%2Fsupplier-invoices%2F35\" navigation to finish...\n-     - navigated to \"https://auth.dev.faita.army/realms/cukerochka/protocol/openid-connect/auth?response_type=code&client_id=cukerochka-backend&scope=openid%20profile&state=gZBda1Kf0SVh4CeQtU3mC243G020PyNfYdcmpPkKQbA%3D&…\"\n"
+    },
+    {
+      "testCaseId": "TC-SIF-API-001",
+      "status": "PASS",
+      "durationMs": 2790,
+      "executedAt": "2026-12-08T10:27:33",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-SIF-UI-003",
+      "status": "FAIL",
+      "durationMs": 38428,
+      "executedAt": "2026-12-08T10:33:42",
+      "errorMessage": "Error {\n  message='Timeout 30000ms exceeded.\n  name='TimeoutError\n  stack='TimeoutError: Timeout 30000ms exceeded.\n    at ProgressController.run (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-11225591096060639853\\package\\lib\\server\\progress.js:75:26)\n    at Frame.click (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-11225591096060639853\\package\\lib\\server\\frames.js:1021:23)\n    at FrameDispatcher.click (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-11225591096060639853\\package\\lib\\server\\dispatchers\\frameDispatcher.js:159:30)\n    at FrameDispatcher._handleCommand (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-11225591096060639853\\package\\lib\\server\\dispatchers\\dispatcher.js:94:40)\n    at DispatcherConnection.dispatch (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-11225591096060639853\\package\\lib\\server\\dispatchers\\dispatcher.js:361:39)\n}\nCall log:\n-   - waiting for locator(\"internal:attr=[data-testid=\\\"supplier-invoice-reopen\\\"]\")\n-     - waiting for\" https://dev.cukerochka.sbs/server/login?redirect=%2Fsupplier-invoices%2F40\" navigation to finish...\n-     - navigated to \"https://auth.dev.faita.army/realms/cukerochka/protocol/openid-connect/auth?response_type=code&client_id=cukerochka-backend&scope=openid%20profile&state=drUNPVAOAGhLEFKfE-Vl2IDHJgxc1UXMdqQAzj9voTU%3D&…\"\n"
+    },
+    {
+      "testCaseId": "TC-SIF-UI-001",
+      "status": "PASS",
+      "durationMs": 11882,
+      "executedAt": "2026-12-08T10:30:17",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-SIF-UI-004",
+      "status": "FAIL",
+      "durationMs": 40973,
+      "executedAt": "2026-12-08T10:30:36",
+      "errorMessage": "Error {\n  message='Timeout 30000ms exceeded.\n  name='TimeoutError\n  stack='TimeoutError: Timeout 30000ms exceeded.\n    at ProgressController.run (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-11225591096060639853\\package\\lib\\server\\progress.js:75:26)\n    at Frame.click (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-11225591096060639853\\package\\lib\\server\\frames.js:1021:23)\n    at FrameDispatcher.click (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-11225591096060639853\\package\\lib\\server\\dispatchers\\frameDispatcher.js:159:30)\n    at FrameDispatcher._handleCommand (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-11225591096060639853\\package\\lib\\server\\dispatchers\\dispatcher.js:94:40)\n    at DispatcherConnection.dispatch (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-11225591096060639853\\package\\lib\\server\\dispatchers\\dispatcher.js:361:39)\n}\nCall log:\n-   - waiting for locator(\"internal:attr=[data-testid=\\\"equipment-create-submit\\\"]\")\n-     - locator resolved to <button disabled type=\"submit\" data-testid=\"equipment-create-submit\" class=\"flex items-center rounded-xl px-5 py-3 font-semibold transition-all cursor-not-allowed bg-gray-300 text-gray-500\">Зберегти й зіставити</button>\n-   - attempting click action\n-     2 × waiting for element to be visible, enabled and stable\n-       - element is not enabled\n-     - retrying click action\n-     - waiting 20ms\n-     2 × waiting for element to be visible, enabled and stable\n-       - element is not enabled\n-     - retrying click action\n-       - waiting 100ms\n-     58 × waiting for element to be visible, enabled and stable\n-        - element is not enabled\n-      - retrying click action\n-        - waiting 500ms\n"
+    },
+    {
+      "testCaseId": "TC-SIF-API-002",
+      "status": "PASS",
+      "durationMs": 2493,
+      "executedAt": "2026-12-08T10:27:50",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-SIF-API-012",
+      "status": "FAIL",
+      "durationMs": 535,
+      "executedAt": "2026-12-08T10:28:31",
+      "errorMessage": "[Response: {\"errors\":[{\"field\":\"kits[0].kits[0].parts[1].received\",\"messages\":[\"Очікувати можна лише складову з шаблону комплекту. Прийміть її зараз або приберіть\"]}]}] \r\nExpecting actual:\r\n  400\r\nto be between:\r\n  [200, 299]\r\n"
+    },
+    {
+      "testCaseId": "TC-SIF-API-010",
+      "status": "PASS",
+      "durationMs": 2166,
+      "executedAt": "2026-12-08T10:27:13",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-SIF-API-014",
+      "status": "PASS",
+      "durationMs": 3348,
+      "executedAt": "2026-12-08T10:29:16",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-SIF-API-006",
+      "status": "PASS",
+      "durationMs": 2894,
+      "executedAt": "2026-12-08T10:28:42",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-SIF-API-005",
+      "status": "FAIL",
+      "durationMs": 3305,
+      "executedAt": "2026-12-08T10:29:37",
+      "errorMessage": "[Response: ] \r\nExpecting actual:\r\n  400\r\nto be between:\r\n  [200, 299]\r\n"
+    },
+    {
+      "testCaseId": "TC-SIF-API-007",
+      "status": "FAIL",
+      "durationMs": 1823,
+      "executedAt": "2026-12-08T10:28:59",
+      "errorMessage": "[Response: ] \r\nExpecting actual:\r\n  400\r\nto be between:\r\n  [200, 299]\r\n"
+    },
+    {
+      "testCaseId": "TC-SIF-API-003",
+      "status": "PASS",
+      "durationMs": 4804,
+      "executedAt": "2026-12-08T10:26:35",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-SIF-API-008",
+      "status": "PASS",
+      "durationMs": 12266,
+      "executedAt": "2026-12-08T10:25:21",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-SIF-API-013",
+      "status": "PASS",
+      "durationMs": 4554,
+      "executedAt": "2026-12-08T10:26:15",
+      "errorMessage": null
+    }
+  ]
+}

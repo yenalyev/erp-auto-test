@@ -1,0 +1,17 @@
+Picked up JAVA_TOOL_OPTIONS: -Dfile.encoding=UTF-8
+SUFFIX WITHOUT_DOT
+java.lang.NullPointerException: The target format is missing or not supported
+	at org.jodconverter.core.util.AssertUtils.notNull(AssertUtils.java:132)
+	at org.jodconverter.core.job.AbstractConversionJob.execute(AbstractConversionJob.java:62)
+	at InvoiceTempFormatProbe.main(InvoiceTempFormatProbe.java:18)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at jdk.compiler/com.sun.tools.javac.launcher.SourceLauncher.execute(SourceLauncher.java:258)
+	at jdk.compiler/com.sun.tools.javac.launcher.SourceLauncher.run(SourceLauncher.java:138)
+	at jdk.compiler/com.sun.tools.javac.launcher.SourceLauncher.main(SourceLauncher.java:76)
+SUFFIX WITH_DOT
+SLF4J: Failed to load class "org.slf4j.impl.StaticLoggerBinder".
+SLF4J: Defaulting to no-operation (NOP) logger implementation
+SLF4J: See http://www.slf4j.org/codes.html#StaticLoggerBinder for further details.
+OFFICE_TASK_REACHED
+FORMAT_ACCEPTED

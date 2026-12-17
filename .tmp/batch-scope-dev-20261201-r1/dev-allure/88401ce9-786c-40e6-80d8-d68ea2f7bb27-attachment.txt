@@ -1,0 +1,16 @@
+HTTP/1.1 200 OK
+Cache-Control=no-cache, no-store, max-age=0, must-revalidate
+Content-Length=348
+Content-Type=application/json
+Date=Tue, 01 Dec 2026 10:04:51 GMT
+Expires=0
+Pragma=no-cache
+Strict-Transport-Security=max-age=31536000 ; includeSubDomains
+Vary=Origin
+Vary=Access-Control-Request-Method
+Vary=Access-Control-Request-Headers
+X-Content-Type-Options=nosniff
+X-Frame-Options=DENY
+X-Xss-Protection=0
+
+[{"id":60458,"amount":10.00000,"date":"2026-11-30T22:00:00Z","batchUuid":"4763108b-3ca5-41f1-8a15-f661f1757990","batchNumber":"missing-bb15ccd5-5179-40bd-994f-51a4cd396bdd","isProduced":false,"techmap":null,"storage":{"id":14130,"name":"prd-isolated--loc_1796119406796_T3"},"accResourceId":null,"accResourceName":null,"unreconciledReceiptId":null}]

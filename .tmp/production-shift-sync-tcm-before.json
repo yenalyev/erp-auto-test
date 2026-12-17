@@ -1,0 +1,160 @@
+[
+  [
+    "stage",
+    "features/REQ-SHIFT",
+    {
+      "id": 101,
+      "featureId": "REQ-SHIFT",
+      "title": "Виробничі зміни",
+      "description": "Словник виробничих змін: CRUD+RBAC; поле «Зміна» на формі виготовлення.",
+      "documentation": null,
+      "module": "SHIFT",
+      "priority": "HIGH",
+      "status": "ACTIVE",
+      "treeDepth": 1,
+      "parentFeatureId": "REQ-MFG",
+      "acceptanceCriteria": [
+        {
+          "id": 404,
+          "acId": "AC-01",
+          "text": "Admin CRUD змін на локації; чужа локація → 403/400. UI вкладка «Виробнича зміна» і поле «Зміна» на формі виготовлення.",
+          "featureDbId": 101,
+          "featureId": "REQ-SHIFT",
+          "featureTitle": "Виробничі зміни",
+          "testIds": [
+            "TC-SHIFT-001",
+            "TC-SHIFT-002"
+          ]
+        }
+      ]
+    }
+  ],
+  [
+    "stage",
+    "features/REQ-SHIFT/documentation",
+    {
+      "featureId": "REQ-SHIFT",
+      "title": "Виробничі зміни",
+      "documentation": null
+    }
+  ],
+  [
+    "stage",
+    "test-cases?featureId=REQ-SHIFT",
+    [
+      {
+        "id": 1032,
+        "testId": "TC-SHIFT-001",
+        "title": "Admin CRUD shift",
+        "status": "ACTIVE",
+        "priority": "CRITICAL",
+        "severity": "MAJOR",
+        "testType": "FUNCTIONAL",
+        "executionStatus": "PASS",
+        "acId": "AC-01",
+        "featureId": "REQ-SHIFT"
+      },
+      {
+        "id": 1033,
+        "testId": "TC-SHIFT-002",
+        "title": "Outsider cannot create shift",
+        "status": "ACTIVE",
+        "priority": "HIGH",
+        "severity": "MAJOR",
+        "testType": "SECURITY",
+        "executionStatus": "FAIL",
+        "acId": "AC-01",
+        "featureId": "REQ-SHIFT"
+      }
+    ]
+  ],
+  [
+    "stage",
+    "test-cases?q=planning+shifts&limit=60",
+    []
+  ],
+  [
+    "stage",
+    "test-cases?q=%D0%BF%D0%BB%D0%B0%D0%BD%D1%83%D0%B2%D0%B0%D0%BD%D0%BD%D1%8F+%D0%B7%D0%BC%D1%96%D0%BD&limit=60",
+    []
+  ],
+  [
+    "production",
+    "features/REQ-SHIFT",
+    {
+      "id": 101,
+      "featureId": "REQ-SHIFT",
+      "title": "Виробничі зміни",
+      "description": "Адміністратор веде перелік виробничих змін; під час внесення виготовленої продукції користувач обирає зміну.",
+      "documentation": "# Виробничі зміни\n\nВиробничу зміну прив’язують до локації, щоб записи про виготовлення можна було віднести до потрібної зміни. Адміністратор створює, редагує та видаляє зміни у відповідному довіднику.\n\nНа формі внесення виготовленої продукції користувач обирає зміну зі списку. Зміни іншої локації не можна змінювати без відповідного доступу.",
+      "module": "SHIFT",
+      "priority": "HIGH",
+      "status": "ACTIVE",
+      "treeDepth": 1,
+      "parentFeatureId": "REQ-MFG",
+      "acceptanceCriteria": [
+        {
+          "id": 404,
+          "acId": "AC-01",
+          "text": "Адміністратор може створювати, переглядати, змінювати й видаляти виробничі зміни для доступної локації. Керувати змінами чужої локації не можна. Користувач бачить зміни на вкладці «Виробнича зміна» і вибирає зміну під час внесення виготовлення.",
+          "featureDbId": 101,
+          "featureId": "REQ-SHIFT",
+          "featureTitle": "Виробничі зміни",
+          "testIds": [
+            "TC-SHIFT-001",
+            "TC-SHIFT-002"
+          ]
+        }
+      ]
+    }
+  ],
+  [
+    "production",
+    "features/REQ-SHIFT/documentation",
+    {
+      "featureId": "REQ-SHIFT",
+      "title": "Виробничі зміни",
+      "documentation": "# Виробничі зміни\n\nВиробничу зміну прив’язують до локації, щоб записи про виготовлення можна було віднести до потрібної зміни. Адміністратор створює, редагує та видаляє зміни у відповідному довіднику.\n\nНа формі внесення виготовленої продукції користувач обирає зміну зі списку. Зміни іншої локації не можна змінювати без відповідного доступу."
+    }
+  ],
+  [
+    "production",
+    "test-cases?featureId=REQ-SHIFT",
+    [
+      {
+        "id": 1032,
+        "testId": "TC-SHIFT-001",
+        "title": "Admin CRUD shift",
+        "status": "ACTIVE",
+        "priority": "CRITICAL",
+        "severity": "MAJOR",
+        "testType": "FUNCTIONAL",
+        "executionStatus": "PASS",
+        "acId": "AC-01",
+        "featureId": "REQ-SHIFT"
+      },
+      {
+        "id": 1033,
+        "testId": "TC-SHIFT-002",
+        "title": "Outsider cannot create shift",
+        "status": "ACTIVE",
+        "priority": "HIGH",
+        "severity": "MAJOR",
+        "testType": "SECURITY",
+        "executionStatus": "FAIL",
+        "acId": "AC-01",
+        "featureId": "REQ-SHIFT"
+      }
+    ]
+  ],
+  [
+    "production",
+    "test-cases?q=planning+shifts&limit=60",
+    []
+  ],
+  [
+    "production",
+    "test-cases?q=%D0%BF%D0%BB%D0%B0%D0%BD%D1%83%D0%B2%D0%B0%D0%BD%D0%BD%D1%8F+%D0%B7%D0%BC%D1%96%D0%BD&limit=60",
+    []
+  ]
+]

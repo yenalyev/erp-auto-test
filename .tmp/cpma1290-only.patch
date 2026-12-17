@@ -1,0 +1,72 @@
+--- a/src/main/java/com/erp/api/endpoints/ApiEndpointDefinition.java
++++ b/src/main/java/com/erp/api/endpoints/ApiEndpointDefinition.java
+@@ -3258,6 +3258,11 @@
+             "Ungroup equipment kit", null, new TypeReference<Map<String, Object>>() {}, null
+     ),
+ 
++    EQUIPMENT_KIT_TAKE_OUT(
++            "/api/v1/equipment/kits/{id}/take-out", Method.POST, null,
++            "Take owned parts out of equipment kit", null, new TypeReference<Map<String, Object>>() {}, null
++    ),
++
+     EQUIPMENT_CATEGORY_GET_ALL(
+             "/api/v1/equipment-categories",
+             Method.GET,
+--- a/src/main/java/com/erp/data/RequestBodyFactory.java
++++ b/src/main/java/com/erp/data/RequestBodyFactory.java
+@@ -32,6 +32,9 @@
+             new EnumMap<>(ApiEndpointDefinition.class);
+ 
+     static {
++        register(ApiEndpointDefinition.EQUIPMENT_KIT_TAKE_OUT, context -> {
++            throw new IllegalStateException("Kit take-out requires explicit scenario-owned kit and part IDs");
++        });
+         for (ApiEndpointDefinition endpoint : List.of(
+                 ApiEndpointDefinition.EQUIPMENT_SERVICE_PREVIEW, ApiEndpointDefinition.EQUIPMENT_SERVICE_CREATE,
+                 ApiEndpointDefinition.EQUIPMENT_SERVICE_DECIDE, ApiEndpointDefinition.EQUIPMENT_SERVICE_CANCEL,
+--- a/src/test/resources/suites/equipment.xml
++++ b/src/test/resources/suites/equipment.xml
+@@ -21,6 +21,7 @@
+             <class name="com.erp.tests.functional.equipment.EquipmentCommentApiTest"/>
+             <class name="com.erp.tests.functional.equipment.EquipmentAssignmentHistoryApiTest"/>
+             <class name="com.erp.tests.functional.equipment.EquipmentRestoreHistoryApiTest"/>
++            <class name="com.erp.tests.functional.equipment.EquipmentStateApiTest"/>
+             <class name="com.erp.tests.functional.equipment.EquipmentSelectorContractTest"/>
+             <class name="com.erp.tests.functional.equipment.EquipmentTerminologyApiTest"/>
+             <class name="com.erp.tests.functional.equipment.EquipmentInventoryCreateTest"/>
+@@ -54,6 +55,7 @@
+             <class name="com.erp.tests.ui.EquipmentHistoryOnOperationsUiTest"/>
+             <class name="com.erp.tests.ui.EquipmentUnitHistoryUiTest"/>
+             <class name="com.erp.tests.ui.EquipmentRestoreHistoryUiTest"/>
++            <class name="com.erp.tests.ui.EquipmentStateUiTest"/>
+         </classes>
+     </test>
+ </suite>
+--- a/src/test/resources/suites/regression.xml
++++ b/src/test/resources/suites/regression.xml
+@@ -295,6 +295,7 @@
+             <class name="com.erp.tests.functional.equipment.EquipmentAssignmentHistoryApiTest"/>
+             <class name="com.erp.tests.functional.equipment.EquipmentAssignmentMigrationTest"/>
+             <class name="com.erp.tests.functional.equipment.EquipmentRestoreHistoryApiTest"/>
++            <class name="com.erp.tests.functional.equipment.EquipmentStateApiTest"/>
+             <class name="com.erp.tests.functional.alert.AlertCrudApiTest"/>
+             <class name="com.erp.tests.functional.alert.AlertOwnerSaveApiTest"/>
+             <class name="com.erp.tests.functional.alert.AlertStockHighlightApiTest"/>
+@@ -510,6 +511,7 @@
+             <class name="com.erp.tests.ui.EquipmentUnitHistoryUiTest"/>
+             <class name="com.erp.tests.ui.EquipmentAssignmentHistoryUiTest"/>
+             <class name="com.erp.tests.ui.EquipmentRestoreHistoryUiTest"/>
++            <class name="com.erp.tests.ui.EquipmentStateUiTest"/>
+         </classes>
+     </test>
+ 
+--- a/src/test/resources/suites/ui.xml
++++ b/src/test/resources/suites/ui.xml
+@@ -169,6 +169,7 @@
+             <class name="com.erp.tests.ui.EquipmentUnitHistoryUiTest"/>
+             <class name="com.erp.tests.ui.EquipmentAssignmentHistoryUiTest"/>
+             <class name="com.erp.tests.ui.EquipmentRestoreHistoryUiTest"/>
++            <class name="com.erp.tests.ui.EquipmentStateUiTest"/>
+         </classes>
+     </test>
+ 

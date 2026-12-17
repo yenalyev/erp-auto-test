@@ -1,0 +1,64 @@
+{
+  "remoteRunId": "location-provider-dev-20261215-r1",
+  "runName": "Location provider — dev location-provider-dev-20261215-r1",
+  "environment": "dev",
+  "suite": "location-provider",
+  "results": [
+    {
+      "testCaseId": "TC-LOC-PROVIDER-API-001",
+      "status": "PASS",
+      "durationMs": 7059,
+      "executedAt": "2026-12-15T11:44:11",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-LOC-PROVIDER-API-005",
+      "status": "PASS",
+      "durationMs": 4509,
+      "executedAt": "2026-12-15T11:43:50",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-LOC-PROVIDER-API-003",
+      "status": "PASS",
+      "durationMs": 4209,
+      "executedAt": "2026-12-15T11:44:57",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-LOC-PROVIDER-API-002",
+      "status": "PASS",
+      "durationMs": 7330,
+      "executedAt": "2026-12-15T11:45:06",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-LOC-PROVIDER-UI-002",
+      "status": "PASS",
+      "durationMs": 7530,
+      "executedAt": "2026-12-15T11:46:11",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-LOC-PROVIDER-API-006",
+      "status": "PASS",
+      "durationMs": 2301,
+      "executedAt": "2026-12-15T11:44:02",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-LOC-PROVIDER-API-004",
+      "status": "PASS",
+      "durationMs": 20642,
+      "executedAt": "2026-12-15T11:44:30",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-LOC-PROVIDER-UI-001",
+      "status": "FAIL",
+      "durationMs": 48225,
+      "executedAt": "2026-12-15T11:45:18",
+      "errorMessage": "Error {\n  message='Timeout 30000ms exceeded.\n  name='TimeoutError\n  stack='TimeoutError: Timeout 30000ms exceeded.\n    at ProgressController.run (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-10171709662041917637\\package\\lib\\server\\progress.js:75:26)\n    at Frame.click (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-10171709662041917637\\package\\lib\\server\\frames.js:1021:23)\n    at FrameDispatcher.click (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-10171709662041917637\\package\\lib\\server\\dispatchers\\frameDispatcher.js:159:30)\n    at FrameDispatcher._handleCommand (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-10171709662041917637\\package\\lib\\server\\dispatchers\\dispatcher.js:94:40)\n    at DispatcherConnection.dispatch (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-10171709662041917637\\package\\lib\\server\\dispatchers\\dispatcher.js:361:39)\n}\nCall log:\n-   - waiting for locator(\"internal:attr=[data-testid=\\\"storage-provider\\\"]\").getByRole(AriaRole.BUTTON, new Locator.GetByRoleOptions().setName(\"Clear\").setExact(true))\n"
+    }
+  ]
+}

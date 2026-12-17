@@ -1,0 +1,48 @@
+Request method:	POST
+Request URI:	https://dev.cukerochka.sbs/server/api/v1/productions/14130
+Proxy:			<none>
+Request params:	<none>
+Query params:	<none>
+Form params:	<none>
+Path params:	<none>
+Headers:		Accept=application/json, application/javascript, text/javascript, text/json
+				Content-Type=application/json
+Cookies: <redacted>
+Multiparts:		<none>
+Body:
+{
+    "shift": null,
+    "items": [
+        {
+            "techMapId": 5517,
+            "date": "2026-12-01",
+            "time": null,
+            "inputs": [
+                {
+                    "resourceId": 15882,
+                    "amount": 10.0,
+                    "batchUuid": "1e2d7f16-4336-43f7-9649-812f3547405c",
+                    "version": null,
+                    "batches": null
+                },
+                {
+                    "resourceId": 15883,
+                    "amount": 5.0,
+                    "batchUuid": "3299392d-735d-4582-b8b1-e330dd0cafbf",
+                    "version": null,
+                    "batches": null
+                }
+            ],
+            "alternativeInputs": [
+                
+            ],
+            "amountOfTechMapRuns": 1.0,
+            "outputs": [
+                {
+                    "resourceId": 15884,
+                    "batchNumber": "AT-1a52ab47"
+                }
+            ]
+        }
+    ]
+}

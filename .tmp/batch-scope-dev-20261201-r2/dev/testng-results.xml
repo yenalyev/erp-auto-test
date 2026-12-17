@@ -1,0 +1,731 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testng-results ignored="0" total="38" passed="38" failed="0" skipped="0">
+  <reporter-output>
+  </reporter-output>
+  <suite started-at="2026-12-01T14:26:45 EET" name="Manual Input Batches" finished-at="2026-12-01T14:34:04 EET" duration-ms="438915">
+    <groups>
+    </groups>
+    <test started-at="2026-12-01T14:26:45 EET" name="Manual batch API and UI" finished-at="2026-12-01T14:34:04 EET" duration-ms="438915">
+      <class name="com.erp.tests.ui.ManualInputBatchAccountingUiTest">
+        <test-method is-config="true" signature="baseTestClassSetup()[pri:0, instance:com.erp.tests.ui.ManualInputBatchAccountingUiTest@594131f2]" started-at="2026-12-01T14:31:35 EET" name="baseTestClassSetup" finished-at="2026-12-01T14:31:51 EET" duration-ms="16238" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- baseTestClassSetup -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.ManualInputBatchAccountingUiTest@594131f2]" started-at="2026-12-01T14:31:51 EET" name="testSetup" finished-at="2026-12-01T14:31:51 EET" duration-ms="49" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="manualBatchToggleAndFilterHappyPath()[pri:1, instance:com.erp.tests.ui.ManualInputBatchAccountingUiTest@594131f2]" started-at="2026-12-01T14:31:51 EET" name="manualBatchToggleAndFilterHappyPath" finished-at="2026-12-01T14:31:59 EET" duration-ms="8196" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- manualBatchToggleAndFilterHappyPath -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.ManualInputBatchAccountingUiTest@594131f2]" started-at="2026-12-01T14:32:00 EET" name="uiTestTeardown" finished-at="2026-12-01T14:32:00 EET" duration-ms="5" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.ManualInputBatchAccountingUiTest@594131f2]" started-at="2026-12-01T14:32:00 EET" name="testTeardown" finished-at="2026-12-01T14:32:00 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.ManualInputBatchAccountingUiTest@594131f2]" started-at="2026-12-01T14:32:00 EET" name="testSetup" finished-at="2026-12-01T14:32:00 EET" duration-ms="59" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="serialProductionPicksYoungerBatchInUiHappyPath()[pri:2, instance:com.erp.tests.ui.ManualInputBatchAccountingUiTest@594131f2]" started-at="2026-12-01T14:32:00 EET" name="serialProductionPicksYoungerBatchInUiHappyPath" finished-at="2026-12-01T14:32:04 EET" duration-ms="4348" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- serialProductionPicksYoungerBatchInUiHappyPath -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.ManualInputBatchAccountingUiTest@594131f2]" started-at="2026-12-01T14:32:04 EET" name="uiTestTeardown" finished-at="2026-12-01T14:32:04 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.ManualInputBatchAccountingUiTest@594131f2]" started-at="2026-12-01T14:32:04 EET" name="testTeardown" finished-at="2026-12-01T14:32:04 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.ManualInputBatchAccountingUiTest@594131f2]" started-at="2026-12-01T14:32:04 EET" name="testSetup" finished-at="2026-12-01T14:32:04 EET" duration-ms="52" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="relocationPicksYoungerBatchInUiHappyPath()[pri:3, instance:com.erp.tests.ui.ManualInputBatchAccountingUiTest@594131f2]" started-at="2026-12-01T14:32:04 EET" name="relocationPicksYoungerBatchInUiHappyPath" finished-at="2026-12-01T14:32:09 EET" duration-ms="5198" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- relocationPicksYoungerBatchInUiHappyPath -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.ManualInputBatchAccountingUiTest@594131f2]" started-at="2026-12-01T14:32:09 EET" name="uiTestTeardown" finished-at="2026-12-01T14:32:09 EET" duration-ms="3" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.ManualInputBatchAccountingUiTest@594131f2]" started-at="2026-12-01T14:32:09 EET" name="testTeardown" finished-at="2026-12-01T14:32:09 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.ManualInputBatchAccountingUiTest@594131f2]" started-at="2026-12-01T14:32:09 EET" name="testSetup" finished-at="2026-12-01T14:32:09 EET" duration-ms="52" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="fifoDefectEditRequiresVisibleBatchAfterManualSwitch()[pri:4, instance:com.erp.tests.ui.ManualInputBatchAccountingUiTest@594131f2]" started-at="2026-12-01T14:32:09 EET" name="fifoDefectEditRequiresVisibleBatchAfterManualSwitch" finished-at="2026-12-01T14:32:15 EET" duration-ms="5782" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- fifoDefectEditRequiresVisibleBatchAfterManualSwitch -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.ManualInputBatchAccountingUiTest@594131f2]" started-at="2026-12-01T14:32:15 EET" name="uiTestTeardown" finished-at="2026-12-01T14:32:15 EET" duration-ms="4" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.ManualInputBatchAccountingUiTest@594131f2]" started-at="2026-12-01T14:32:15 EET" name="testTeardown" finished-at="2026-12-01T14:32:15 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.ManualInputBatchAccountingUiTest@594131f2]" started-at="2026-12-01T14:32:15 EET" name="testSetup" finished-at="2026-12-01T14:32:15 EET" duration-ms="55" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="warehouseDefectPicksRawBatchInUiHappyPath()[pri:4, instance:com.erp.tests.ui.ManualInputBatchAccountingUiTest@594131f2]" started-at="2026-12-01T14:32:15 EET" name="warehouseDefectPicksRawBatchInUiHappyPath" finished-at="2026-12-01T14:32:21 EET" duration-ms="5523" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- warehouseDefectPicksRawBatchInUiHappyPath -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.ManualInputBatchAccountingUiTest@594131f2]" started-at="2026-12-01T14:32:21 EET" name="uiTestTeardown" finished-at="2026-12-01T14:32:21 EET" duration-ms="3" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.ManualInputBatchAccountingUiTest@594131f2]" started-at="2026-12-01T14:32:21 EET" name="testTeardown" finished-at="2026-12-01T14:32:21 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.ManualInputBatchAccountingUiTest@594131f2]" started-at="2026-12-01T14:32:21 EET" name="testSetup" finished-at="2026-12-01T14:32:21 EET" duration-ms="50" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="warehouseDefectPicksUnknownBatchInUiHappyPath()[pri:4, instance:com.erp.tests.ui.ManualInputBatchAccountingUiTest@594131f2]" started-at="2026-12-01T14:32:21 EET" name="warehouseDefectPicksUnknownBatchInUiHappyPath" finished-at="2026-12-01T14:32:35 EET" duration-ms="13670" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- warehouseDefectPicksUnknownBatchInUiHappyPath -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.ManualInputBatchAccountingUiTest@594131f2]" started-at="2026-12-01T14:32:35 EET" name="uiTestTeardown" finished-at="2026-12-01T14:32:35 EET" duration-ms="3" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.ManualInputBatchAccountingUiTest@594131f2]" started-at="2026-12-01T14:32:35 EET" name="testTeardown" finished-at="2026-12-01T14:32:35 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.ManualInputBatchAccountingUiTest@594131f2]" started-at="2026-12-01T14:32:35 EET" name="testSetup" finished-at="2026-12-01T14:32:35 EET" duration-ms="55" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="nonSeriesProductionPicksRawBatchInUiHappyPath()[pri:5, instance:com.erp.tests.ui.ManualInputBatchAccountingUiTest@594131f2]" started-at="2026-12-01T14:32:35 EET" name="nonSeriesProductionPicksRawBatchInUiHappyPath" finished-at="2026-12-01T14:32:40 EET" duration-ms="5296" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- nonSeriesProductionPicksRawBatchInUiHappyPath -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.ManualInputBatchAccountingUiTest@594131f2]" started-at="2026-12-01T14:32:40 EET" name="uiTestTeardown" finished-at="2026-12-01T14:32:40 EET" duration-ms="4" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.ManualInputBatchAccountingUiTest@594131f2]" started-at="2026-12-01T14:32:40 EET" name="testTeardown" finished-at="2026-12-01T14:32:40 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.ManualInputBatchAccountingUiTest@594131f2]" started-at="2026-12-01T14:32:40 EET" name="testSetup" finished-at="2026-12-01T14:32:40 EET" duration-ms="59" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="projectStagePicksRawBatchInUiHappyPath()[pri:6, instance:com.erp.tests.ui.ManualInputBatchAccountingUiTest@594131f2]" started-at="2026-12-01T14:32:40 EET" name="projectStagePicksRawBatchInUiHappyPath" finished-at="2026-12-01T14:32:49 EET" duration-ms="8824" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- projectStagePicksRawBatchInUiHappyPath -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.ManualInputBatchAccountingUiTest@594131f2]" started-at="2026-12-01T14:32:49 EET" name="uiTestTeardown" finished-at="2026-12-01T14:32:49 EET" duration-ms="3" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.ManualInputBatchAccountingUiTest@594131f2]" started-at="2026-12-01T14:32:49 EET" name="testTeardown" finished-at="2026-12-01T14:32:49 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="cleanupManualBatchUiData()[pri:0, instance:com.erp.tests.ui.ManualInputBatchAccountingUiTest@594131f2]" started-at="2026-12-01T14:32:49 EET" name="cleanupManualBatchUiData" finished-at="2026-12-01T14:32:58 EET" duration-ms="8827" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupManualBatchUiData -->
+        <test-method is-config="true" signature="classTeardown()[pri:0, instance:com.erp.tests.ui.ManualInputBatchAccountingUiTest@594131f2]" started-at="2026-12-01T14:32:58 EET" name="classTeardown" finished-at="2026-12-01T14:32:58 EET" duration-ms="4" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- classTeardown -->
+      </class> <!-- com.erp.tests.ui.ManualInputBatchAccountingUiTest -->
+      <class name="com.erp.tests.functional.production.ManualInputBatchAccountingApiTest">
+        <test-method is-config="true" signature="globalSetup()[pri:0, instance:com.erp.tests.functional.production.ManualInputBatchAccountingApiTest@3cc053]" started-at="2026-12-01T14:26:39 EET" name="globalSetup" finished-at="2026-12-01T14:26:45 EET" duration-ms="6063" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- globalSetup -->
+        <test-method is-config="true" signature="baseTestClassSetup()[pri:0, instance:com.erp.tests.functional.production.ManualInputBatchAccountingApiTest@3cc053]" started-at="2026-12-01T14:26:45 EET" name="baseTestClassSetup" finished-at="2026-12-01T14:26:45 EET" duration-ms="4" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- baseTestClassSetup -->
+        <test-method is-config="true" signature="setupFunctionalContext()[pri:0, instance:com.erp.tests.functional.production.ManualInputBatchAccountingApiTest@3cc053]" started-at="2026-12-01T14:26:45 EET" name="setupFunctionalContext" finished-at="2026-12-01T14:26:45 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- setupFunctionalContext -->
+        <test-method is-config="true" signature="setupProductionTest()[pri:0, instance:com.erp.tests.functional.production.ManualInputBatchAccountingApiTest@3cc053]" started-at="2026-12-01T14:26:45 EET" name="setupProductionTest" finished-at="2026-12-01T14:27:12 EET" depends-on-methods="com.erp.tests.BaseTest.baseTestClassSetup" duration-ms="26351" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- setupProductionTest -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.production.ManualInputBatchAccountingApiTest@3cc053]" started-at="2026-12-01T14:27:12 EET" name="testSetup" finished-at="2026-12-01T14:27:12 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method is-config="true" signature="ensureInputStockBeforeTest()[pri:0, instance:com.erp.tests.functional.production.ManualInputBatchAccountingApiTest@3cc053]" started-at="2026-12-01T14:27:12 EET" name="ensureInputStockBeforeTest" finished-at="2026-12-01T14:27:14 EET" duration-ms="2660" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- ensureInputStockBeforeTest -->
+        <test-method signature="batchSelectionIsScopedToLocationAndFiltersResources()[pri:11, instance:com.erp.tests.functional.production.ManualInputBatchAccountingApiTest@3cc053]" started-at="2026-12-01T14:27:14 EET" name="batchSelectionIsScopedToLocationAndFiltersResources" finished-at="2026-12-01T14:27:36 EET" duration-ms="21331" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- batchSelectionIsScopedToLocationAndFiltersResources -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.production.ManualInputBatchAccountingApiTest@3cc053]" started-at="2026-12-01T14:27:36 EET" name="testTeardown" finished-at="2026-12-01T14:27:36 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.production.ManualInputBatchAccountingApiTest@3cc053]" started-at="2026-12-01T14:27:36 EET" name="testSetup" finished-at="2026-12-01T14:27:36 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method is-config="true" signature="ensureInputStockBeforeTest()[pri:0, instance:com.erp.tests.functional.production.ManualInputBatchAccountingApiTest@3cc053]" started-at="2026-12-01T14:27:36 EET" name="ensureInputStockBeforeTest" finished-at="2026-12-01T14:27:37 EET" duration-ms="904" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- ensureInputStockBeforeTest -->
+        <test-method signature="serialProductionRequiresAndConsumesSelectedRawBatch()[pri:12, instance:com.erp.tests.functional.production.ManualInputBatchAccountingApiTest@3cc053]" started-at="2026-12-01T14:27:37 EET" name="serialProductionRequiresAndConsumesSelectedRawBatch" finished-at="2026-12-01T14:27:45 EET" duration-ms="8329" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- serialProductionRequiresAndConsumesSelectedRawBatch -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.production.ManualInputBatchAccountingApiTest@3cc053]" started-at="2026-12-01T14:27:45 EET" name="testTeardown" finished-at="2026-12-01T14:27:45 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.production.ManualInputBatchAccountingApiTest@3cc053]" started-at="2026-12-01T14:27:45 EET" name="testSetup" finished-at="2026-12-01T14:27:45 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method is-config="true" signature="ensureInputStockBeforeTest()[pri:0, instance:com.erp.tests.functional.production.ManualInputBatchAccountingApiTest@3cc053]" started-at="2026-12-01T14:27:45 EET" name="ensureInputStockBeforeTest" finished-at="2026-12-01T14:27:47 EET" duration-ms="1981" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- ensureInputStockBeforeTest -->
+        <test-method signature="nonSeriesProductionRequiresAndConsumesSelectedRawBatch()[pri:13, instance:com.erp.tests.functional.production.ManualInputBatchAccountingApiTest@3cc053]" started-at="2026-12-01T14:27:47 EET" name="nonSeriesProductionRequiresAndConsumesSelectedRawBatch" finished-at="2026-12-01T14:27:52 EET" duration-ms="4905" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- nonSeriesProductionRequiresAndConsumesSelectedRawBatch -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.production.ManualInputBatchAccountingApiTest@3cc053]" started-at="2026-12-01T14:27:52 EET" name="testTeardown" finished-at="2026-12-01T14:27:52 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.production.ManualInputBatchAccountingApiTest@3cc053]" started-at="2026-12-01T14:27:52 EET" name="testSetup" finished-at="2026-12-01T14:27:52 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method is-config="true" signature="ensureInputStockBeforeTest()[pri:0, instance:com.erp.tests.functional.production.ManualInputBatchAccountingApiTest@3cc053]" started-at="2026-12-01T14:27:52 EET" name="ensureInputStockBeforeTest" finished-at="2026-12-01T14:27:53 EET" duration-ms="966" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- ensureInputStockBeforeTest -->
+        <test-method signature="projectStageRequiresSelectedBatchOnlyForActualUsage()[pri:14, instance:com.erp.tests.functional.production.ManualInputBatchAccountingApiTest@3cc053]" started-at="2026-12-01T14:27:53 EET" name="projectStageRequiresSelectedBatchOnlyForActualUsage" finished-at="2026-12-01T14:28:04 EET" duration-ms="11520" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- projectStageRequiresSelectedBatchOnlyForActualUsage -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.production.ManualInputBatchAccountingApiTest@3cc053]" started-at="2026-12-01T14:28:04 EET" name="testTeardown" finished-at="2026-12-01T14:28:04 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.production.ManualInputBatchAccountingApiTest@3cc053]" started-at="2026-12-01T14:28:04 EET" name="testSetup" finished-at="2026-12-01T14:28:04 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method is-config="true" signature="ensureInputStockBeforeTest()[pri:0, instance:com.erp.tests.functional.production.ManualInputBatchAccountingApiTest@3cc053]" started-at="2026-12-01T14:28:04 EET" name="ensureInputStockBeforeTest" finished-at="2026-12-01T14:28:05 EET" duration-ms="953" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- ensureInputStockBeforeTest -->
+        <test-method signature="relocationConsumesSelectedBatchAndReceivesItAtDestination()[pri:15, instance:com.erp.tests.functional.production.ManualInputBatchAccountingApiTest@3cc053]" started-at="2026-12-01T14:28:05 EET" name="relocationConsumesSelectedBatchAndReceivesItAtDestination" finished-at="2026-12-01T14:28:15 EET" duration-ms="9991" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- relocationConsumesSelectedBatchAndReceivesItAtDestination -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.production.ManualInputBatchAccountingApiTest@3cc053]" started-at="2026-12-01T14:28:15 EET" name="testTeardown" finished-at="2026-12-01T14:28:15 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.production.ManualInputBatchAccountingApiTest@3cc053]" started-at="2026-12-01T14:28:15 EET" name="testSetup" finished-at="2026-12-01T14:28:15 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method is-config="true" signature="ensureInputStockBeforeTest()[pri:0, instance:com.erp.tests.functional.production.ManualInputBatchAccountingApiTest@3cc053]" started-at="2026-12-01T14:28:15 EET" name="ensureInputStockBeforeTest" finished-at="2026-12-01T14:28:16 EET" duration-ms="931" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- ensureInputStockBeforeTest -->
+        <test-method signature="warehouseDefectConsumesSelectedBatchAndCancelRestoresIt()[pri:16, instance:com.erp.tests.functional.production.ManualInputBatchAccountingApiTest@3cc053]" started-at="2026-12-01T14:28:16 EET" name="warehouseDefectConsumesSelectedBatchAndCancelRestoresIt" finished-at="2026-12-01T14:28:23 EET" duration-ms="6510" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- warehouseDefectConsumesSelectedBatchAndCancelRestoresIt -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.production.ManualInputBatchAccountingApiTest@3cc053]" started-at="2026-12-01T14:28:23 EET" name="testTeardown" finished-at="2026-12-01T14:28:23 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.production.ManualInputBatchAccountingApiTest@3cc053]" started-at="2026-12-01T14:28:23 EET" name="testSetup" finished-at="2026-12-01T14:28:23 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method is-config="true" signature="ensureInputStockBeforeTest()[pri:0, instance:com.erp.tests.functional.production.ManualInputBatchAccountingApiTest@3cc053]" started-at="2026-12-01T14:28:23 EET" name="ensureInputStockBeforeTest" finished-at="2026-12-01T14:28:24 EET" duration-ms="746" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- ensureInputStockBeforeTest -->
+        <test-method signature="warehouseDefectSelectsOnlyExistingUnknownBatch()[pri:16, instance:com.erp.tests.functional.production.ManualInputBatchAccountingApiTest@3cc053]" started-at="2026-12-01T14:28:24 EET" name="warehouseDefectSelectsOnlyExistingUnknownBatch" finished-at="2026-12-01T14:28:33 EET" duration-ms="9709" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- warehouseDefectSelectsOnlyExistingUnknownBatch -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.production.ManualInputBatchAccountingApiTest@3cc053]" started-at="2026-12-01T14:28:33 EET" name="testTeardown" finished-at="2026-12-01T14:28:33 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.production.ManualInputBatchAccountingApiTest@3cc053]" started-at="2026-12-01T14:28:33 EET" name="testSetup" finished-at="2026-12-01T14:28:33 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method is-config="true" signature="ensureInputStockBeforeTest()[pri:0, instance:com.erp.tests.functional.production.ManualInputBatchAccountingApiTest@3cc053]" started-at="2026-12-01T14:28:33 EET" name="ensureInputStockBeforeTest" finished-at="2026-12-01T14:28:34 EET" duration-ms="650" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- ensureInputStockBeforeTest -->
+        <test-method signature="relocationAndWarehouseDefectRejectMissingBatchWithoutStockChange()[pri:17, instance:com.erp.tests.functional.production.ManualInputBatchAccountingApiTest@3cc053]" started-at="2026-12-01T14:28:34 EET" name="relocationAndWarehouseDefectRejectMissingBatchWithoutStockChange" finished-at="2026-12-01T14:28:40 EET" duration-ms="5742" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- relocationAndWarehouseDefectRejectMissingBatchWithoutStockChange -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.production.ManualInputBatchAccountingApiTest@3cc053]" started-at="2026-12-01T14:28:40 EET" name="testTeardown" finished-at="2026-12-01T14:28:40 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.production.ManualInputBatchAccountingApiTest@3cc053]" started-at="2026-12-01T14:28:40 EET" name="testSetup" finished-at="2026-12-01T14:28:40 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method is-config="true" signature="ensureInputStockBeforeTest()[pri:0, instance:com.erp.tests.functional.production.ManualInputBatchAccountingApiTest@3cc053]" started-at="2026-12-01T14:28:40 EET" name="ensureInputStockBeforeTest" finished-at="2026-12-01T14:28:40 EET" duration-ms="798" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- ensureInputStockBeforeTest -->
+        <test-method signature="relocationAndDefectRejectInvalidBatchBreakdowns()[pri:18, instance:com.erp.tests.functional.production.ManualInputBatchAccountingApiTest@3cc053]" started-at="2026-12-01T14:28:41 EET" name="relocationAndDefectRejectInvalidBatchBreakdowns" finished-at="2026-12-01T14:28:48 EET" duration-ms="7572" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- relocationAndDefectRejectInvalidBatchBreakdowns -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.production.ManualInputBatchAccountingApiTest@3cc053]" started-at="2026-12-01T14:28:48 EET" name="testTeardown" finished-at="2026-12-01T14:28:48 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.production.ManualInputBatchAccountingApiTest@3cc053]" started-at="2026-12-01T14:28:48 EET" name="testSetup" finished-at="2026-12-01T14:28:48 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method is-config="true" signature="ensureInputStockBeforeTest()[pri:0, instance:com.erp.tests.functional.production.ManualInputBatchAccountingApiTest@3cc053]" started-at="2026-12-01T14:28:48 EET" name="ensureInputStockBeforeTest" finished-at="2026-12-01T14:28:49 EET" duration-ms="710" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- ensureInputStockBeforeTest -->
+        <test-method signature="serialProductionRejectsForeignMissingAndInsufficientBatches()[pri:18, instance:com.erp.tests.functional.production.ManualInputBatchAccountingApiTest@3cc053]" started-at="2026-12-01T14:28:49 EET" name="serialProductionRejectsForeignMissingAndInsufficientBatches" finished-at="2026-12-01T14:28:53 EET" duration-ms="4457" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- serialProductionRejectsForeignMissingAndInsufficientBatches -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.production.ManualInputBatchAccountingApiTest@3cc053]" started-at="2026-12-01T14:28:53 EET" name="testTeardown" finished-at="2026-12-01T14:28:53 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.production.ManualInputBatchAccountingApiTest@3cc053]" started-at="2026-12-01T14:28:53 EET" name="testSetup" finished-at="2026-12-01T14:28:53 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method is-config="true" signature="ensureInputStockBeforeTest()[pri:0, instance:com.erp.tests.functional.production.ManualInputBatchAccountingApiTest@3cc053]" started-at="2026-12-01T14:28:53 EET" name="ensureInputStockBeforeTest" finished-at="2026-12-01T14:28:54 EET" duration-ms="739" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- ensureInputStockBeforeTest -->
+        <test-method signature="mixedManualAndFifoInputsStayAtomic()[pri:19, instance:com.erp.tests.functional.production.ManualInputBatchAccountingApiTest@3cc053]" started-at="2026-12-01T14:28:54 EET" name="mixedManualAndFifoInputsStayAtomic" finished-at="2026-12-01T14:29:00 EET" duration-ms="5585" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- mixedManualAndFifoInputsStayAtomic -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.production.ManualInputBatchAccountingApiTest@3cc053]" started-at="2026-12-01T14:29:00 EET" name="testTeardown" finished-at="2026-12-01T14:29:00 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.production.ManualInputBatchAccountingApiTest@3cc053]" started-at="2026-12-01T14:29:00 EET" name="testSetup" finished-at="2026-12-01T14:29:00 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method is-config="true" signature="ensureInputStockBeforeTest()[pri:0, instance:com.erp.tests.functional.production.ManualInputBatchAccountingApiTest@3cc053]" started-at="2026-12-01T14:29:00 EET" name="ensureInputStockBeforeTest" finished-at="2026-12-01T14:29:01 EET" duration-ms="1760" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- ensureInputStockBeforeTest -->
+        <test-method signature="separateManualResourcesCanEachUseTheirOwnBatch()[pri:19, instance:com.erp.tests.functional.production.ManualInputBatchAccountingApiTest@3cc053]" started-at="2026-12-01T14:29:01 EET" name="separateManualResourcesCanEachUseTheirOwnBatch" finished-at="2026-12-01T14:29:06 EET" duration-ms="4841" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- separateManualResourcesCanEachUseTheirOwnBatch -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.production.ManualInputBatchAccountingApiTest@3cc053]" started-at="2026-12-01T14:29:06 EET" name="testTeardown" finished-at="2026-12-01T14:29:06 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.production.ManualInputBatchAccountingApiTest@3cc053]" started-at="2026-12-01T14:29:06 EET" name="testSetup" finished-at="2026-12-01T14:29:06 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method is-config="true" signature="ensureInputStockBeforeTest()[pri:0, instance:com.erp.tests.functional.production.ManualInputBatchAccountingApiTest@3cc053]" started-at="2026-12-01T14:29:06 EET" name="ensureInputStockBeforeTest" finished-at="2026-12-01T14:29:08 EET" duration-ms="1416" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- ensureInputStockBeforeTest -->
+        <test-method signature="staleBatchSelectionCannotOverdraw()[pri:21, instance:com.erp.tests.functional.production.ManualInputBatchAccountingApiTest@3cc053]" started-at="2026-12-01T14:29:08 EET" name="staleBatchSelectionCannotOverdraw" finished-at="2026-12-01T14:29:12 EET" duration-ms="3897" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- staleBatchSelectionCannotOverdraw -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.production.ManualInputBatchAccountingApiTest@3cc053]" started-at="2026-12-01T14:29:12 EET" name="testTeardown" finished-at="2026-12-01T14:29:12 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.production.ManualInputBatchAccountingApiTest@3cc053]" started-at="2026-12-01T14:29:12 EET" name="testSetup" finished-at="2026-12-01T14:29:12 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method is-config="true" signature="ensureInputStockBeforeTest()[pri:0, instance:com.erp.tests.functional.production.ManualInputBatchAccountingApiTest@3cc053]" started-at="2026-12-01T14:29:12 EET" name="ensureInputStockBeforeTest" finished-at="2026-12-01T14:29:13 EET" duration-ms="1393" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- ensureInputStockBeforeTest -->
+        <test-method signature="fifoManualFifoSwitchPreservesEarlierBatchDebits()[pri:22, instance:com.erp.tests.functional.production.ManualInputBatchAccountingApiTest@3cc053]" started-at="2026-12-01T14:29:13 EET" name="fifoManualFifoSwitchPreservesEarlierBatchDebits" finished-at="2026-12-01T14:29:17 EET" duration-ms="4374" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- fifoManualFifoSwitchPreservesEarlierBatchDebits -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.production.ManualInputBatchAccountingApiTest@3cc053]" started-at="2026-12-01T14:29:17 EET" name="testTeardown" finished-at="2026-12-01T14:29:17 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.production.ManualInputBatchAccountingApiTest@3cc053]" started-at="2026-12-01T14:29:17 EET" name="testSetup" finished-at="2026-12-01T14:29:17 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method is-config="true" signature="ensureInputStockBeforeTest()[pri:0, instance:com.erp.tests.functional.production.ManualInputBatchAccountingApiTest@3cc053]" started-at="2026-12-01T14:29:17 EET" name="ensureInputStockBeforeTest" finished-at="2026-12-01T14:29:19 EET" duration-ms="1379" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- ensureInputStockBeforeTest -->
+        <test-method signature="repeatedBatchNumberKeepsStableUuidAndDebitsIt()[pri:23, instance:com.erp.tests.functional.production.ManualInputBatchAccountingApiTest@3cc053]" started-at="2026-12-01T14:29:19 EET" name="repeatedBatchNumberKeepsStableUuidAndDebitsIt" finished-at="2026-12-01T14:29:22 EET" duration-ms="3351" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- repeatedBatchNumberKeepsStableUuidAndDebitsIt -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.production.ManualInputBatchAccountingApiTest@3cc053]" started-at="2026-12-01T14:29:22 EET" name="testTeardown" finished-at="2026-12-01T14:29:22 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.production.ManualInputBatchAccountingApiTest@3cc053]" started-at="2026-12-01T14:29:22 EET" name="testSetup" finished-at="2026-12-01T14:29:22 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method is-config="true" signature="ensureInputStockBeforeTest()[pri:0, instance:com.erp.tests.functional.production.ManualInputBatchAccountingApiTest@3cc053]" started-at="2026-12-01T14:29:22 EET" name="ensureInputStockBeforeTest" finished-at="2026-12-01T14:29:23 EET" duration-ms="1398" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- ensureInputStockBeforeTest -->
+        <test-method signature="nonSeriesEditMovesDebitToNewBatchOnceAndRejectsInvalidEdit()[pri:24, instance:com.erp.tests.functional.production.ManualInputBatchAccountingApiTest@3cc053]" started-at="2026-12-01T14:29:23 EET" name="nonSeriesEditMovesDebitToNewBatchOnceAndRejectsInvalidEdit" finished-at="2026-12-01T14:29:32 EET" duration-ms="8166" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- nonSeriesEditMovesDebitToNewBatchOnceAndRejectsInvalidEdit -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.production.ManualInputBatchAccountingApiTest@3cc053]" started-at="2026-12-01T14:29:32 EET" name="testTeardown" finished-at="2026-12-01T14:29:32 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.production.ManualInputBatchAccountingApiTest@3cc053]" started-at="2026-12-01T14:29:32 EET" name="testSetup" finished-at="2026-12-01T14:29:32 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method is-config="true" signature="ensureInputStockBeforeTest()[pri:0, instance:com.erp.tests.functional.production.ManualInputBatchAccountingApiTest@3cc053]" started-at="2026-12-01T14:29:32 EET" name="ensureInputStockBeforeTest" finished-at="2026-12-01T14:29:32 EET" duration-ms="627" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- ensureInputStockBeforeTest -->
+        <test-method signature="warehouseDefectEditMovesDebitAndRejectsInvalidBatch()[pri:24, instance:com.erp.tests.functional.production.ManualInputBatchAccountingApiTest@3cc053]" started-at="2026-12-01T14:29:32 EET" name="warehouseDefectEditMovesDebitAndRejectsInvalidBatch" finished-at="2026-12-01T14:29:39 EET" duration-ms="6412" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- warehouseDefectEditMovesDebitAndRejectsInvalidBatch -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.production.ManualInputBatchAccountingApiTest@3cc053]" started-at="2026-12-01T14:29:39 EET" name="testTeardown" finished-at="2026-12-01T14:29:39 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.production.ManualInputBatchAccountingApiTest@3cc053]" started-at="2026-12-01T14:29:39 EET" name="testSetup" finished-at="2026-12-01T14:29:39 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method is-config="true" signature="ensureInputStockBeforeTest()[pri:0, instance:com.erp.tests.functional.production.ManualInputBatchAccountingApiTest@3cc053]" started-at="2026-12-01T14:29:39 EET" name="ensureInputStockBeforeTest" finished-at="2026-12-01T14:29:39 EET" duration-ms="704" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- ensureInputStockBeforeTest -->
+        <test-method signature="manualBatchKeepsFractionAndRejectsExhaustedSelection()[pri:25, instance:com.erp.tests.functional.production.ManualInputBatchAccountingApiTest@3cc053]" started-at="2026-12-01T14:29:39 EET" name="manualBatchKeepsFractionAndRejectsExhaustedSelection" finished-at="2026-12-01T14:29:43 EET" duration-ms="4001" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- manualBatchKeepsFractionAndRejectsExhaustedSelection -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.production.ManualInputBatchAccountingApiTest@3cc053]" started-at="2026-12-01T14:29:43 EET" name="testTeardown" finished-at="2026-12-01T14:29:43 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.production.ManualInputBatchAccountingApiTest@3cc053]" started-at="2026-12-01T14:29:43 EET" name="testSetup" finished-at="2026-12-01T14:29:43 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method is-config="true" signature="ensureInputStockBeforeTest()[pri:0, instance:com.erp.tests.functional.production.ManualInputBatchAccountingApiTest@3cc053]" started-at="2026-12-01T14:29:43 EET" name="ensureInputStockBeforeTest" finished-at="2026-12-01T14:29:44 EET" duration-ms="634" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- ensureInputStockBeforeTest -->
+        <test-method signature="relocationEditRequiresExplicitSenderBatchAfterModeSwitch()[pri:30, instance:com.erp.tests.functional.production.ManualInputBatchAccountingApiTest@3cc053]" started-at="2026-12-01T14:29:44 EET" name="relocationEditRequiresExplicitSenderBatchAfterModeSwitch" finished-at="2026-12-01T14:29:48 EET" duration-ms="3959" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- relocationEditRequiresExplicitSenderBatchAfterModeSwitch -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.production.ManualInputBatchAccountingApiTest@3cc053]" started-at="2026-12-01T14:29:48 EET" name="testTeardown" finished-at="2026-12-01T14:29:48 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.production.ManualInputBatchAccountingApiTest@3cc053]" started-at="2026-12-01T14:29:48 EET" name="testSetup" finished-at="2026-12-01T14:29:48 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method is-config="true" signature="ensureInputStockBeforeTest()[pri:0, instance:com.erp.tests.functional.production.ManualInputBatchAccountingApiTest@3cc053]" started-at="2026-12-01T14:29:48 EET" name="ensureInputStockBeforeTest" finished-at="2026-12-01T14:29:49 EET" duration-ms="658" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- ensureInputStockBeforeTest -->
+        <test-method signature="fifoStorageDefectEditRequiresOriginalBatchUuidAfterModeSwitch()[pri:31, instance:com.erp.tests.functional.production.ManualInputBatchAccountingApiTest@3cc053]" started-at="2026-12-01T14:29:49 EET" name="fifoStorageDefectEditRequiresOriginalBatchUuidAfterModeSwitch" finished-at="2026-12-01T14:29:52 EET" duration-ms="3103" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- fifoStorageDefectEditRequiresOriginalBatchUuidAfterModeSwitch -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.production.ManualInputBatchAccountingApiTest@3cc053]" started-at="2026-12-01T14:29:52 EET" name="testTeardown" finished-at="2026-12-01T14:29:52 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.production.ManualInputBatchAccountingApiTest@3cc053]" started-at="2026-12-01T14:29:52 EET" name="testSetup" finished-at="2026-12-01T14:29:52 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method is-config="true" signature="ensureInputStockBeforeTest()[pri:0, instance:com.erp.tests.functional.production.ManualInputBatchAccountingApiTest@3cc053]" started-at="2026-12-01T14:29:52 EET" name="ensureInputStockBeforeTest" finished-at="2026-12-01T14:29:52 EET" duration-ms="628" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- ensureInputStockBeforeTest -->
+        <test-method signature="relocationSplitAcrossTwoBatchesRestoresOnReturn()[pri:32, instance:com.erp.tests.functional.production.ManualInputBatchAccountingApiTest@3cc053]" started-at="2026-12-01T14:29:52 EET" name="relocationSplitAcrossTwoBatchesRestoresOnReturn" finished-at="2026-12-01T14:29:59 EET" duration-ms="6797" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- relocationSplitAcrossTwoBatchesRestoresOnReturn -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.production.ManualInputBatchAccountingApiTest@3cc053]" started-at="2026-12-01T14:29:59 EET" name="testTeardown" finished-at="2026-12-01T14:29:59 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.production.ManualInputBatchAccountingApiTest@3cc053]" started-at="2026-12-01T14:29:59 EET" name="testSetup" finished-at="2026-12-01T14:29:59 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method is-config="true" signature="ensureInputStockBeforeTest()[pri:0, instance:com.erp.tests.functional.production.ManualInputBatchAccountingApiTest@3cc053]" started-at="2026-12-01T14:29:59 EET" name="ensureInputStockBeforeTest" finished-at="2026-12-01T14:30:00 EET" duration-ms="702" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- ensureInputStockBeforeTest -->
+        <test-method signature="storageDefectSplitAcrossTwoBatchesRestoresOnDelete()[pri:33, instance:com.erp.tests.functional.production.ManualInputBatchAccountingApiTest@3cc053]" started-at="2026-12-01T14:30:00 EET" name="storageDefectSplitAcrossTwoBatchesRestoresOnDelete" finished-at="2026-12-01T14:30:05 EET" duration-ms="5578" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- storageDefectSplitAcrossTwoBatchesRestoresOnDelete -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.production.ManualInputBatchAccountingApiTest@3cc053]" started-at="2026-12-01T14:30:05 EET" name="testTeardown" finished-at="2026-12-01T14:30:05 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="cleanupProductionLocation()[pri:0, instance:com.erp.tests.functional.production.ManualInputBatchAccountingApiTest@3cc053]" started-at="2026-12-01T14:30:05 EET" name="cleanupProductionLocation" finished-at="2026-12-01T14:30:11 EET" duration-ms="5844" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupProductionLocation -->
+        <test-method is-config="true" signature="classTeardown()[pri:0, instance:com.erp.tests.functional.production.ManualInputBatchAccountingApiTest@3cc053]" started-at="2026-12-01T14:30:11 EET" name="classTeardown" finished-at="2026-12-01T14:30:11 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- classTeardown -->
+        <test-method is-config="true" signature="globalTeardown()[pri:0, instance:com.erp.tests.functional.production.ManualInputBatchAccountingApiTest@3cc053]" started-at="2026-12-01T14:34:04 EET" name="globalTeardown" finished-at="2026-12-01T14:34:10 EET" duration-ms="5374" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- globalTeardown -->
+      </class> <!-- com.erp.tests.functional.production.ManualInputBatchAccountingApiTest -->
+      <class name="com.erp.tests.ui.ResourceBatchScopeUiTest">
+        <test-method is-config="true" signature="baseTestClassSetup()[pri:0, instance:com.erp.tests.ui.ResourceBatchScopeUiTest@51d0ec6f]" started-at="2026-12-01T14:32:58 EET" name="baseTestClassSetup" finished-at="2026-12-01T14:32:58 EET" duration-ms="3" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- baseTestClassSetup -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.ResourceBatchScopeUiTest@51d0ec6f]" started-at="2026-12-01T14:32:58 EET" name="testSetup" finished-at="2026-12-01T14:32:58 EET" duration-ms="49" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method is-config="true" signature="createBatchScopeData()[pri:0, instance:com.erp.tests.ui.ResourceBatchScopeUiTest@51d0ec6f]" started-at="2026-12-01T14:32:58 EET" name="createBatchScopeData" finished-at="2026-12-01T14:33:02 EET" duration-ms="3956" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- createBatchScopeData -->
+        <test-method signature="modalDefaultsToCascadeForBothSwitchDirections()[pri:0, instance:com.erp.tests.ui.ResourceBatchScopeUiTest@51d0ec6f]" started-at="2026-12-01T14:33:02 EET" name="modalDefaultsToCascadeForBothSwitchDirections" finished-at="2026-12-01T14:33:18 EET" duration-ms="15553" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- modalDefaultsToCascadeForBothSwitchDirections -->
+        <test-method is-config="true" signature="cleanupBatchScopeData()[pri:0, instance:com.erp.tests.ui.ResourceBatchScopeUiTest@51d0ec6f]" started-at="2026-12-01T14:33:18 EET" name="cleanupBatchScopeData" finished-at="2026-12-01T14:33:22 EET" duration-ms="4291" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupBatchScopeData -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.ResourceBatchScopeUiTest@51d0ec6f]" started-at="2026-12-01T14:33:22 EET" name="uiTestTeardown" finished-at="2026-12-01T14:33:22 EET" duration-ms="3" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.ResourceBatchScopeUiTest@51d0ec6f]" started-at="2026-12-01T14:33:22 EET" name="testTeardown" finished-at="2026-12-01T14:33:22 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.ResourceBatchScopeUiTest@51d0ec6f]" started-at="2026-12-01T14:33:22 EET" name="testSetup" finished-at="2026-12-01T14:33:22 EET" duration-ms="54" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method is-config="true" signature="createBatchScopeData()[pri:0, instance:com.erp.tests.ui.ResourceBatchScopeUiTest@51d0ec6f]" started-at="2026-12-01T14:33:22 EET" name="createBatchScopeData" finished-at="2026-12-01T14:33:24 EET" duration-ms="2270" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- createBatchScopeData -->
+        <test-method signature="nonProducingParentConfirmsCascadeWithoutScopeChoice()[pri:0, instance:com.erp.tests.ui.ResourceBatchScopeUiTest@51d0ec6f]" started-at="2026-12-01T14:33:24 EET" name="nonProducingParentConfirmsCascadeWithoutScopeChoice" finished-at="2026-12-01T14:33:38 EET" duration-ms="13740" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- nonProducingParentConfirmsCascadeWithoutScopeChoice -->
+        <test-method is-config="true" signature="cleanupBatchScopeData()[pri:0, instance:com.erp.tests.ui.ResourceBatchScopeUiTest@51d0ec6f]" started-at="2026-12-01T14:33:38 EET" name="cleanupBatchScopeData" finished-at="2026-12-01T14:33:44 EET" duration-ms="5501" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupBatchScopeData -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.ResourceBatchScopeUiTest@51d0ec6f]" started-at="2026-12-01T14:33:44 EET" name="uiTestTeardown" finished-at="2026-12-01T14:33:44 EET" duration-ms="4" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.ResourceBatchScopeUiTest@51d0ec6f]" started-at="2026-12-01T14:33:44 EET" name="testTeardown" finished-at="2026-12-01T14:33:44 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.ResourceBatchScopeUiTest@51d0ec6f]" started-at="2026-12-01T14:33:44 EET" name="testSetup" finished-at="2026-12-01T14:33:44 EET" duration-ms="60" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method is-config="true" signature="createBatchScopeData()[pri:0, instance:com.erp.tests.ui.ResourceBatchScopeUiTest@51d0ec6f]" started-at="2026-12-01T14:33:44 EET" name="createBatchScopeData" finished-at="2026-12-01T14:33:47 EET" duration-ms="2619" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- createBatchScopeData -->
+        <test-method signature="onlyThisLocationPersistsAndLeavesChildrenIndependent()[pri:0, instance:com.erp.tests.ui.ResourceBatchScopeUiTest@51d0ec6f]" started-at="2026-12-01T14:33:47 EET" name="onlyThisLocationPersistsAndLeavesChildrenIndependent" finished-at="2026-12-01T14:34:00 EET" duration-ms="13080" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- onlyThisLocationPersistsAndLeavesChildrenIndependent -->
+        <test-method is-config="true" signature="cleanupBatchScopeData()[pri:0, instance:com.erp.tests.ui.ResourceBatchScopeUiTest@51d0ec6f]" started-at="2026-12-01T14:34:00 EET" name="cleanupBatchScopeData" finished-at="2026-12-01T14:34:04 EET" duration-ms="4410" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupBatchScopeData -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.ResourceBatchScopeUiTest@51d0ec6f]" started-at="2026-12-01T14:34:04 EET" name="uiTestTeardown" finished-at="2026-12-01T14:34:04 EET" duration-ms="3" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.ResourceBatchScopeUiTest@51d0ec6f]" started-at="2026-12-01T14:34:04 EET" name="testTeardown" finished-at="2026-12-01T14:34:04 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="classTeardown()[pri:0, instance:com.erp.tests.ui.ResourceBatchScopeUiTest@51d0ec6f]" started-at="2026-12-01T14:34:04 EET" name="classTeardown" finished-at="2026-12-01T14:34:04 EET" duration-ms="4" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- classTeardown -->
+      </class> <!-- com.erp.tests.ui.ResourceBatchScopeUiTest -->
+      <class name="com.erp.tests.functional.resource.ResourceBatchScopeApiTest">
+        <test-method is-config="true" signature="baseTestClassSetup()[pri:0, instance:com.erp.tests.functional.resource.ResourceBatchScopeApiTest@1c628f6a]" started-at="2026-12-01T14:30:11 EET" name="baseTestClassSetup" finished-at="2026-12-01T14:30:11 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- baseTestClassSetup -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.resource.ResourceBatchScopeApiTest@1c628f6a]" started-at="2026-12-01T14:30:11 EET" name="testSetup" finished-at="2026-12-01T14:30:11 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method is-config="true" signature="setupFunctionalContext()[pri:0, instance:com.erp.tests.functional.resource.ResourceBatchScopeApiTest@1c628f6a]" started-at="2026-12-01T14:30:11 EET" name="setupFunctionalContext" finished-at="2026-12-01T14:30:11 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- setupFunctionalContext -->
+        <test-method is-config="true" signature="createBatchScopeData()[pri:0, instance:com.erp.tests.functional.resource.ResourceBatchScopeApiTest@1c628f6a]" started-at="2026-12-01T14:30:11 EET" name="createBatchScopeData" finished-at="2026-12-01T14:30:14 EET" duration-ms="2728" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- createBatchScopeData -->
+        <test-method signature="cascadeLeavesNonProducingChildInFifo()[pri:0, instance:com.erp.tests.functional.resource.ResourceBatchScopeApiTest@1c628f6a]" started-at="2026-12-01T14:30:14 EET" name="cascadeLeavesNonProducingChildInFifo" finished-at="2026-12-01T14:30:18 EET" duration-ms="4282" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cascadeLeavesNonProducingChildInFifo -->
+        <test-method is-config="true" signature="cleanupBatchScopeData()[pri:0, instance:com.erp.tests.functional.resource.ResourceBatchScopeApiTest@1c628f6a]" started-at="2026-12-01T14:30:18 EET" name="cleanupBatchScopeData" finished-at="2026-12-01T14:30:24 EET" duration-ms="5332" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupBatchScopeData -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.resource.ResourceBatchScopeApiTest@1c628f6a]" started-at="2026-12-01T14:30:24 EET" name="testTeardown" finished-at="2026-12-01T14:30:24 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.resource.ResourceBatchScopeApiTest@1c628f6a]" started-at="2026-12-01T14:30:24 EET" name="testSetup" finished-at="2026-12-01T14:30:24 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method is-config="true" signature="createBatchScopeData()[pri:0, instance:com.erp.tests.functional.resource.ResourceBatchScopeApiTest@1c628f6a]" started-at="2026-12-01T14:30:24 EET" name="createBatchScopeData" finished-at="2026-12-01T14:30:26 EET" duration-ms="2431" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- createBatchScopeData -->
+        <test-method signature="cascadeSetsAndClearsNestedLocationsOnly()[pri:0, instance:com.erp.tests.functional.resource.ResourceBatchScopeApiTest@1c628f6a]" started-at="2026-12-01T14:30:26 EET" name="cascadeSetsAndClearsNestedLocationsOnly" finished-at="2026-12-01T14:30:33 EET" duration-ms="6922" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cascadeSetsAndClearsNestedLocationsOnly -->
+        <test-method is-config="true" signature="cleanupBatchScopeData()[pri:0, instance:com.erp.tests.functional.resource.ResourceBatchScopeApiTest@1c628f6a]" started-at="2026-12-01T14:30:33 EET" name="cleanupBatchScopeData" finished-at="2026-12-01T14:30:41 EET" duration-ms="7633" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupBatchScopeData -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.resource.ResourceBatchScopeApiTest@1c628f6a]" started-at="2026-12-01T14:30:41 EET" name="testTeardown" finished-at="2026-12-01T14:30:41 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.resource.ResourceBatchScopeApiTest@1c628f6a]" started-at="2026-12-01T14:30:41 EET" name="testSetup" finished-at="2026-12-01T14:30:41 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method is-config="true" signature="createBatchScopeData()[pri:0, instance:com.erp.tests.functional.resource.ResourceBatchScopeApiTest@1c628f6a]" started-at="2026-12-01T14:30:41 EET" name="createBatchScopeData" finished-at="2026-12-01T14:30:43 EET" duration-ms="2401" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- createBatchScopeData -->
+        <test-method signature="concurrentCascadesKeepAConsistentSubtree()[pri:0, instance:com.erp.tests.functional.resource.ResourceBatchScopeApiTest@1c628f6a]" started-at="2026-12-01T14:30:43 EET" name="concurrentCascadesKeepAConsistentSubtree" finished-at="2026-12-01T14:30:54 EET" duration-ms="11198" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- concurrentCascadesKeepAConsistentSubtree -->
+        <test-method is-config="true" signature="cleanupBatchScopeData()[pri:0, instance:com.erp.tests.functional.resource.ResourceBatchScopeApiTest@1c628f6a]" started-at="2026-12-01T14:30:54 EET" name="cleanupBatchScopeData" finished-at="2026-12-01T14:31:00 EET" duration-ms="6124" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupBatchScopeData -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.resource.ResourceBatchScopeApiTest@1c628f6a]" started-at="2026-12-01T14:31:00 EET" name="testTeardown" finished-at="2026-12-01T14:31:00 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.resource.ResourceBatchScopeApiTest@1c628f6a]" started-at="2026-12-01T14:31:00 EET" name="testSetup" finished-at="2026-12-01T14:31:00 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method is-config="true" signature="createBatchScopeData()[pri:0, instance:com.erp.tests.functional.resource.ResourceBatchScopeApiTest@1c628f6a]" started-at="2026-12-01T14:31:00 EET" name="createBatchScopeData" finished-at="2026-12-01T14:31:03 EET" duration-ms="2643" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- createBatchScopeData -->
+        <test-method signature="locationHeadCanCascadeOnlyWithinAssignedBranch()[pri:0, instance:com.erp.tests.functional.resource.ResourceBatchScopeApiTest@1c628f6a]" started-at="2026-12-01T14:31:03 EET" name="locationHeadCanCascadeOnlyWithinAssignedBranch" finished-at="2026-12-01T14:31:19 EET" duration-ms="16119" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- locationHeadCanCascadeOnlyWithinAssignedBranch -->
+        <test-method is-config="true" signature="cleanupBatchScopeData()[pri:0, instance:com.erp.tests.functional.resource.ResourceBatchScopeApiTest@1c628f6a]" started-at="2026-12-01T14:31:19 EET" name="cleanupBatchScopeData" finished-at="2026-12-01T14:31:25 EET" duration-ms="6209" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupBatchScopeData -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.resource.ResourceBatchScopeApiTest@1c628f6a]" started-at="2026-12-01T14:31:25 EET" name="testTeardown" finished-at="2026-12-01T14:31:25 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.resource.ResourceBatchScopeApiTest@1c628f6a]" started-at="2026-12-01T14:31:25 EET" name="testSetup" finished-at="2026-12-01T14:31:25 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method is-config="true" signature="createBatchScopeData()[pri:0, instance:com.erp.tests.functional.resource.ResourceBatchScopeApiTest@1c628f6a]" started-at="2026-12-01T14:31:25 EET" name="createBatchScopeData" finished-at="2026-12-01T14:31:28 EET" duration-ms="2169" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- createBatchScopeData -->
+        <test-method signature="onlyThisLocationPreservesMixedDescendantSettings()[pri:0, instance:com.erp.tests.functional.resource.ResourceBatchScopeApiTest@1c628f6a]" started-at="2026-12-01T14:31:28 EET" name="onlyThisLocationPreservesMixedDescendantSettings" finished-at="2026-12-01T14:31:30 EET" duration-ms="2481" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- onlyThisLocationPreservesMixedDescendantSettings -->
+        <test-method is-config="true" signature="cleanupBatchScopeData()[pri:0, instance:com.erp.tests.functional.resource.ResourceBatchScopeApiTest@1c628f6a]" started-at="2026-12-01T14:31:30 EET" name="cleanupBatchScopeData" finished-at="2026-12-01T14:31:35 EET" duration-ms="4925" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupBatchScopeData -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.resource.ResourceBatchScopeApiTest@1c628f6a]" started-at="2026-12-01T14:31:35 EET" name="testTeardown" finished-at="2026-12-01T14:31:35 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="classTeardown()[pri:0, instance:com.erp.tests.functional.resource.ResourceBatchScopeApiTest@1c628f6a]" started-at="2026-12-01T14:31:35 EET" name="classTeardown" finished-at="2026-12-01T14:31:35 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- classTeardown -->
+      </class> <!-- com.erp.tests.functional.resource.ResourceBatchScopeApiTest -->
+    </test> <!-- Manual batch API and UI -->
+  </suite> <!-- Manual Input Batches -->
+</testng-results>

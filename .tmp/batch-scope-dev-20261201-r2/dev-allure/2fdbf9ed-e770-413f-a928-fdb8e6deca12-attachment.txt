@@ -1,0 +1,16 @@
+HTTP/1.1 200 OK
+Cache-Control=no-cache, no-store, max-age=0, must-revalidate
+Content-Length=586
+Content-Type=application/json
+Date=Tue, 01 Dec 2026 12:32:14 GMT
+Expires=0
+Pragma=no-cache
+Strict-Transport-Security=max-age=31536000 ; includeSubDomains
+Vary=Origin
+Vary=Access-Control-Request-Method
+Vary=Access-Control-Request-Headers
+X-Content-Type-Options=nosniff
+X-Frame-Options=DENY
+X-Xss-Protection=0
+
+{"id":768,"date":"2026-12-01","storage":{"id":14207,"name":"ui-manual-batch--loc_1796128295454_T3"},"resource":{"id":15906,"name":"PRD-IN1-1796128308577_1796128308578_T3"},"resourceNonSeries":false,"description":"erp-auto-test storage FIFO defect","amount":3.00000,"type":"STORAGE","relocationId":null,"productionProcessId":null,"sender":null,"isProduced":true,"defectBatches":[{"batchUuid":"77029d3b-21ca-4736-9284-a82d85697a3a","batchNumber":"rel-batch-a63431e4-b73d-4f30-b558-4a212a2aa16c","isProduced":false,"amount":3.00000}],"writeOffAmount":0,"writeOffs":[],"attachmentUrl":null}

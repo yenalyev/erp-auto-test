@@ -10,7 +10,10 @@ SPECS=[
  ('API-001','AC-02','Особисте та МОУ зберігаються незалежно','personalAndExistingSourcePersistIndependently','Multipart: PERSONAL count=2 і GOVERNMENT count=1; GET кожної одиниці.','Три одиниці з точними джерелами й локацією; унікальні номери; контроль незмінний.'),
  ('API-002','AC-04','Порожнє й невідоме джерело відхиляються атомарно','missingOrUnknownSourceRejectsWholeReceipt','Два data rows: null, UNKNOWN_PERSONAL; сусідня валідна PERSONAL позиція.','400; жодної нової одиниці; контрольний snapshot та локація незмінні.'),
  ('API-003','AC-04','Особисте не обходить права локації','personalDoesNotBypassLocationPermissions','Новий scoped owner recipient пробує отримання PERSONAL у чужу supplier локацію.','403/404; жодного майна на supplier; recipient і контроль незмінні.'),
- ('API-004','AC-05','Конкурентні отримання Особисте зберігають унікальні номери','concurrentPersonalReceiptsKeepUniqueNumbers','Два прогріті клієнти й barrier: авто номери, потім спільний ручний номер.','HTTP overlap>0; 2 сумісні успіхи, 1 конфліктний успіх та 400/409; точні кількості й джерела після GET, без дублів.'),
+ ('API-004','AC-05','Конфлікт ручного інвентарного номера має зрозумілу відмову','concurrentPersonalReceiptsKeepUniqueNumbers','ADMIN і створений scoped owner: прогріті сесії, barrier; два multipart PERSONAL count=1 з одним вільним ручним номером і різними назвами/серійними номерами.','HTTP overlap>0; рівно 201 + 400/409 із поясненням зайнятого інвентарного номера; без 500. GET: одна нова одиниця й одне отримання з власними даними; контроль незмінний. Також AC-06.'),
+ ('API-005','AC-06','Відхилений конкурентний запит відкочується повністю','rejectedConcurrentReceiptRollsBackAllPositions','Два користувачі й barrier: у кожному multipart спочатку незалежна вільна позиція, потім позиція зі спільним ручним номером. Повторний GET реєстру майна, отримань, моделей та залишків.','201 + 400/409 з поясненням; рівно одне отримання і дві його одиниці, жодної позиції чи моделі від відхиленого запиту. Точні inventory/serial/name/description, контроль і сусідні залишки незмінні.'),
+ ('API-006','AC-07','Різні вільні ручні номери зберігаються незалежно','concurrentDistinctManualNumbersPersistIndependently','Два прогріті користувачі й barrier: різні вільні ручні inventoryNumber, name, serialNumber, description; PERSONAL.','HTTP overlap>0; 201 + 201; GET двох одиниць і двох отримань з точними власними даними; унікальні номери; контроль і сусідні залишки незмінні.'),
+ ('API-007','AC-07','Конкурентна генерація автоматичних номерів без дублів','concurrentAutomaticNumbersRemainUnique','Два прогріті користувачі й barrier: порожні inventoryNumber, різні name, serialNumber, description; PERSONAL.','HTTP overlap>0; 201 + 201; два різні непорожні номери; GET двох одиниць і отримань з власними даними; контроль і сусідні залишки незмінні.'),
  ('UI-001','AC-01','Кнопка Особисте, незалежні позиції та збереження після reload','selectsPersonalIndependentlyAndPersistsAfterReload','Форма отримання: без джерела save disabled; Особисте → МОУ → Особисте; друга позиція МОУ; UI submit; reload та картка.','Чинні кнопки видимі; один активний вибір; позиції незалежні; GET PERSONAL/GOVERNMENT; картка показує Особисте після reload. Також покриває AC-02.'),
  ('UI-002','AC-03','Особисте зберігається у комплекті та складових','receivesPersonalKitAndAllParts','Обрати шаблон з трьома одиницями; Особисте; реальний UI submit; GET kit і всіх parts.','201; комплект і три складові мають PERSONAL, правильні kitId/location та унікальні номери; контроль незмінний.'),
 ]
@@ -21,7 +24,7 @@ def configure():
  import re
  doc=core.DOCUMENTATION_PATH.read_text(encoding='utf-8')
  core.ACCEPTANCE_CRITERIA=[(key,' '.join(text.split())) for key,text in re.findall(r'- \*\*(AC-\d+):\*\* (.*?)(?=\n- \*\*|\n\n##)',doc,re.S)]
- assert len(core.ACCEPTANCE_CRITERIA)==5
+ assert len(core.ACCEPTANCE_CRITERIA)==7
  core.CASES=[]
  for suffix,ac,title,method,action,expected in SPECS:
   ui=suffix.startswith('UI');test='TC-EQU-PERSONAL-'+suffix
@@ -52,7 +55,8 @@ def sync(env):
  print(json.dumps(dict(environment=env,featureId=feature['id'],cases=len(cases),readbackVerified=True)),flush=True)
 if __name__=='__main__':
  socket.getaddrinfo=functools.lru_cache(maxsize=16)(socket.getaddrinfo)
- p=argparse.ArgumentParser();p.add_argument('environment',choices=['production','stage']);p.add_argument('--results',type=Path);a=p.parse_args()
+ p=argparse.ArgumentParser();p.add_argument('environment',choices=['production','stage']);p.add_argument('--results',type=Path);p.add_argument('--audit',type=Path);a=p.parse_args()
+ if a.audit:AUDIT=a.audit.resolve();AUDIT.mkdir(parents=True,exist_ok=True)
  if a.results:
   temp=ROOT/'target/personal-provider-tcm';temp.mkdir(parents=True,exist_ok=True);transport.AUDIT=temp
   transport.import_results(a.environment,a.results,FEATURE)

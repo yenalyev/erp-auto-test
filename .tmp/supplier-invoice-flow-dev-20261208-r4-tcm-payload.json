@@ -1,0 +1,30 @@
+{
+  "projectId": 1,
+  "remoteRunId": "supplier-invoice-flow-dev-20261208-r4",
+  "runName": "supplier-invoice-flow-dev-20261208-r4",
+  "environment": "dev",
+  "suite": "supplier-invoices",
+  "results": [
+    {
+      "testCaseId": "TC-SIF-API-005",
+      "status": "PASS",
+      "durationMs": 6266,
+      "executedAt": "2026-12-08T10:43:30",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-SIF-UI-005",
+      "status": "PASS",
+      "durationMs": 14340,
+      "executedAt": "2026-12-08T10:45:47",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-SIF-API-007",
+      "status": "PASS",
+      "durationMs": 6947,
+      "executedAt": "2026-12-08T10:43:05",
+      "errorMessage": null
+    }
+  ]
+}

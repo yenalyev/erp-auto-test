@@ -1,0 +1,16 @@
+HTTP/1.1 200 OK
+Cache-Control=no-cache, no-store, max-age=0, must-revalidate
+Content-Length=1832
+Content-Type=application/json
+Date=Tue, 01 Dec 2026 10:06:15 GMT
+Expires=0
+Pragma=no-cache
+Strict-Transport-Security=max-age=31536000 ; includeSubDomains
+Vary=Origin
+Vary=Access-Control-Request-Method
+Vary=Access-Control-Request-Headers
+X-Content-Type-Options=nosniff
+X-Frame-Options=DENY
+X-Xss-Protection=0
+
+{"id":31889,"version":3,"type":"RESOURCE","state":"RETURNED","description":"erp-auto-test send with mixed batches","invoiceNumber":null,"items":[{"resource":{"accountingReconciliations":null,"active":true,"assetCategory":"REGULAR","category":{"id":1,"name":"Ресурс"},"id":15882,"imagePath":null,"name":"PRD-IN1-1796119419660_1796119419663_T3","nonSeries":false,"notes":null,"properties":null,"resourceFaitaAlias":null,"unit":{"id":1,"name":"штуки","shortName":"шт","active":true},"updatedAt":null},"amount":5.00000,"batches":[{"id":57302,"amount":2.00000,"batchUuid":"41d8784d-41f5-4a2c-b534-ffda09c1c73e","batchNumber":"split-send-a-bcc3a734-359d-4644-9f32-d6303f92f94c","isProduced":false,"paidAmount":null,"accResourceId":null},{"id":57303,"amount":3.00000,"batchUuid":"ede4ebd4-8d9b-4ae3-99c3-457bc7406565","batchNumber":"split-send-b-95146490-1616-4a6d-a6e2-580c701df96e","isProduced":false,"paidAmount":null,"accResourceId":null}]}],"equipmentItems":[],"sender":{"id":14130,"name":"prd-isolated--loc_1796119406796_T3","kind":"LOCATION","features":["EQUIPMENT","PRODUCE","RELOCATIONS"],"parentId":14129},"recipient":{"id":14129,"name":"autotest-primary_test_location-loc_1796119395786_T3","kind":"LOCATION","features":["EQUIPMENT","PRODUCE","RELOCATIONS","TASKS","ORDERS"],"parentId":2151},"orderId":null,"parcelId":null,"relocationTaskId":null,"relocationTaskOrderId":null,"locationRequestId":null,"locationRequestShort":null,"documents":null,"date":"2026-12-01","receivedAt":null,"canGenerateInvoice":true,"hasExternalInvoicePhoto":null,"isPaidByCash":null,"paidAmount":null,"sendingPersonName":null,"sendingPersonRank":null,"receivingPersonName":null,"receivingPersonRank":null,"sendName":null,"receiveName":null,"files":[],"createdAt":"2026-12-01T10:06:12.891676Z","updatedAt":"2026-12-01T10:06:15.312824527Z"}

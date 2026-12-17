@@ -1,0 +1,16 @@
+HTTP/1.1 200 OK
+Cache-Control=no-cache, no-store, max-age=0, must-revalidate
+Content-Length=1667
+Content-Type=application/json
+Date=Tue, 01 Dec 2026 12:28:00 GMT
+Expires=0
+Pragma=no-cache
+Strict-Transport-Security=max-age=31536000 ; includeSubDomains
+Vary=Origin
+Vary=Access-Control-Request-Method
+Vary=Access-Control-Request-Headers
+X-Content-Type-Options=nosniff
+X-Frame-Options=DENY
+X-Xss-Protection=0
+
+[{"id":60507,"amount":17.00000,"date":"2026-11-30T22:00:00Z","batchUuid":"47c390ff-d816-41b9-8dd9-5160d50797da","batchNumber":"project-manual-24e7977c","isProduced":false,"techmap":null,"storage":{"id":14176,"name":"prd-isolated--loc_1796128016590_T3"},"accResourceId":null,"accResourceName":null,"unreconciledReceiptId":null},{"id":60506,"amount":20.00000,"date":"2026-11-30T22:00:00Z","batchUuid":"7f88cb4c-e5d0-4c48-b787-11d4718cd906","batchNumber":"nsp-manual-70f91fea","isProduced":false,"techmap":null,"storage":{"id":14176,"name":"prd-isolated--loc_1796128016590_T3"},"accResourceId":null,"accResourceName":null,"unreconciledReceiptId":null},{"id":60503,"amount":10.00000,"date":"2026-11-30T22:00:00Z","batchUuid":"005a183a-237a-4b98-8161-96b4af48a06c","batchNumber":"manual-e80969c7","isProduced":false,"techmap":null,"storage":{"id":14176,"name":"prd-isolated--loc_1796128016590_T3"},"accResourceId":null,"accResourceName":null,"unreconciledReceiptId":null},{"id":60501,"amount":400.00000,"date":"2026-11-30T22:00:00Z","batchUuid":"b40588d7-e439-4a5b-bf22-9e7de16fa7a9","batchNumber":"rel-batch-92fa7e9f-e728-4a9b-9d09-a660ee335c67","isProduced":false,"techmap":null,"storage":{"id":14176,"name":"prd-isolated--loc_1796128016590_T3"},"accResourceId":null,"accResourceName":null,"unreconciledReceiptId":null},{"id":60499,"amount":100.00000,"date":"2026-11-30T22:00:00Z","batchUuid":"403085ff-71cc-4c4f-8833-579a8d2fc8ff","batchNumber":"rel-batch-8808a679-6534-407a-85b2-e0d7d15f7196","isProduced":false,"techmap":null,"storage":{"id":14176,"name":"prd-isolated--loc_1796128016590_T3"},"accResourceId":null,"accResourceName":null,"unreconciledReceiptId":null}]

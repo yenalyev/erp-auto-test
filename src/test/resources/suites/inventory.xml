@@ -20,6 +20,7 @@
             <class name="com.erp.tests.ui.LowValueWriteOffTest"/>
             <class name="com.erp.tests.ui.ProductWeightUiTest"/>
             <class name="com.erp.tests.ui.LowValueWriteOffEditTest"/>
+            <class name="com.erp.tests.functional.inventory.BattalionLocationFilterApiTest"/>
             <class name="com.erp.tests.functional.inventory.InventoryNameFilterApiTest"/>
             <class name="com.erp.tests.functional.resource.ProductWeightApiTest"/>
             <class name="com.erp.tests.functional.inventory.InventoryProcessExportApiTest"/>
@@ -55,6 +56,7 @@
             <class name="com.erp.tests.ui.InventoryRevertUiTest"/>
             <class name="com.erp.tests.ui.InventoryNameFilterUiTest"/>
             <class name="com.erp.tests.ui.InventoryAdminUiTest"/>
+            <class name="com.erp.tests.ui.BattalionLocationFilterUiTest"/>
             <class name="com.erp.tests.ui.BattalionInventoryVisibilityUiTest"/>
             <class name="com.erp.tests.ui.InventoryExpandedCommentsUiTest"/>
             <class name="com.erp.tests.ui.InventoryEventUiTest"/>

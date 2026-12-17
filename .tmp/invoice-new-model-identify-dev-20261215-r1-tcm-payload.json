@@ -1,0 +1,23 @@
+{
+  "projectId": 1,
+  "remoteRunId": "invoice-new-model-identify-dev-20261215-r1",
+  "runName": "invoice-new-model-identify-dev-20261215-r1",
+  "environment": "dev",
+  "suite": "supplier-invoices",
+  "results": [
+    {
+      "testCaseId": "TC-SIF-API-029",
+      "status": "PASS",
+      "durationMs": 7127,
+      "executedAt": "2026-12-15T16:01:47",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-SIF-UI-018",
+      "status": "PASS",
+      "durationMs": 21556,
+      "executedAt": "2026-12-15T16:02:05",
+      "errorMessage": null
+    }
+  ]
+}

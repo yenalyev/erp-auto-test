@@ -1,0 +1,24 @@
+Request method:	POST
+Request URI:	https://dev.cukerochka.sbs/server/api/v1/access/users/de32bc5c-f1e1-4820-8fc1-0c0dc3571763/grants
+Proxy:			<none>
+Request params:	<none>
+Query params:	<none>
+Form params:	<none>
+Path params:	<none>
+Headers:		Accept=application/json, application/javascript, text/javascript, text/json
+				Content-Type=application/json
+Cookies: <redacted>
+Multiparts:		<none>
+Body:
+{
+    "roleIds": [
+        3
+    ],
+    "permissionKeys": [
+        
+    ],
+    "scopeKind": "LOCATION",
+    "storageId": 14161,
+    "storageKinds": null,
+    "comment": "Automated test fixture"
+}

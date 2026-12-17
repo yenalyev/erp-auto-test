@@ -1,0 +1,117 @@
+{
+  "TC-SIF-UI-006": {
+    "status": "PASS",
+    "prefix": "sif-r3",
+    "method": "controlEntryBlocksAnyDateDuplicateAndReturnsFromPreview"
+  },
+  "TC-SIF-API-009": {
+    "status": "PASS",
+    "prefix": "sif-r3",
+    "method": "concurrentConflictingAndCompatibleMatchesPreserveReceiptCapacity"
+  },
+  "TC-SIF-API-011": {
+    "status": "PASS",
+    "prefix": "sif-r2",
+    "method": "kitUsesReceivedTemplateVersionAndClosesAfterLatePart"
+  },
+  "TC-SIF-UI-007": {
+    "status": "PASS",
+    "prefix": "sif-r3",
+    "method": "registryShowsAllStatusesAttentionAndOpenActionForEveryOwnedRow"
+  },
+  "TC-SIF-UI-002": {
+    "status": "PASS",
+    "prefix": "sif-r3",
+    "method": "excelPreviewAndReceiveSaveInvoiceTogether"
+  },
+  "TC-SIF-API-004": {
+    "status": "PASS",
+    "prefix": "sif-r2",
+    "method": "duplicateFromReceiptIgnoresDateAndPreservesExistingInvoice"
+  },
+  "TC-SIF-UI-005": {
+    "status": "PASS",
+    "prefix": "sif-r4",
+    "method": "receivingFromInvoicePrefillsOnlyOutstandingQuantity"
+  },
+  "TC-SIF-API-001": {
+    "status": "PASS",
+    "prefix": "sif-r2",
+    "method": "goodsAndInvoiceAreSavedTogether"
+  },
+  "TC-SIF-UI-003": {
+    "status": "PASS",
+    "prefix": "sif-r3",
+    "method": "reopenedCardSupportsAddingAndRemovingPositions"
+  },
+  "TC-SIF-UI-001": {
+    "status": "PASS",
+    "prefix": "sif-r3",
+    "method": "draftCreatedThroughUiReopensFromRegistry"
+  },
+  "TC-SIF-UI-004": {
+    "status": "PASS",
+    "prefix": "sif-r3",
+    "method": "equipmentExcelShowsSerialsAndAccountingNamesBeforeConfirmation"
+  },
+  "TC-SIF-API-002": {
+    "status": "PASS",
+    "prefix": "sif-r2",
+    "method": "invoiceFromReceiptClosesBothImmediately"
+  },
+  "TC-SIF-API-012": {
+    "status": "FAIL",
+    "prefix": "sif-r2",
+    "method": "kitWithoutTemplateKeepsAgreedCompositionAndAcceptsLatePart"
+  },
+  "TC-SIF-API-010": {
+    "status": "PASS",
+    "prefix": "sif-r2",
+    "method": "equipmentSerialAndAccountingNamePersistWithInvoice"
+  },
+  "TC-SIF-API-014": {
+    "status": "PASS",
+    "prefix": "sif-r2",
+    "method": "serialSelectsOnlyTheRequestedPreviouslyReceivedUnit"
+  },
+  "TC-SIF-API-006": {
+    "status": "PASS",
+    "prefix": "sif-r2",
+    "method": "receiptAndInvoiceCloseIndependently"
+  },
+  "TC-SIF-API-005": {
+    "status": "PASS",
+    "prefix": "sif-r4",
+    "method": "unknownNameSurvivesIdentificationAndUnlinkRestoresAvailability"
+  },
+  "TC-SIF-API-007": {
+    "status": "PASS",
+    "prefix": "sif-r4",
+    "method": "reopenedPositionsReleaseOnlyDeletedLineAndRecordHistory"
+  },
+  "TC-SIF-API-003": {
+    "status": "PASS",
+    "prefix": "sif-r2",
+    "method": "draftIsReadBackAndCoversReceiptsOnDifferentDays"
+  },
+  "TC-SIF-API-008": {
+    "status": "PASS",
+    "prefix": "sif-r2",
+    "method": "anonymousCannotReadAndLocationOwnerCannotReadUnrelatedReceipt"
+  },
+  "TC-SIF-API-013": {
+    "status": "PASS",
+    "prefix": "sif-r2",
+    "method": "concurrentDuplicateCreationHasOnePersistedInvoice"
+  },
+  "TC-SIF-API-015": {
+    "status": "FAIL",
+    "prefix": "sif-r5",
+    "method": "ambiguousEquipmentRequiresUserConfirmationBeforeMatching"
+  },
+  "TC-SIF-UI-008": {
+    "status": "PASS",
+    "prefix": "sif-r6",
+    "method": "kitCompositionPopupReturnsAndLatePartClosesInvoice"
+  }
+}

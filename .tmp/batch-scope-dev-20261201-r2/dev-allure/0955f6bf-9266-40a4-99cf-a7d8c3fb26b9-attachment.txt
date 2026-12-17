@@ -1,0 +1,16 @@
+HTTP/1.1 200 OK
+Cache-Control=no-cache, no-store, max-age=0, must-revalidate
+Content-Length=1877
+Content-Type=application/json
+Date=Tue, 01 Dec 2026 12:30:06 GMT
+Expires=0
+Pragma=no-cache
+Strict-Transport-Security=max-age=31536000 ; includeSubDomains
+Vary=Origin
+Vary=Access-Control-Request-Method
+Vary=Access-Control-Request-Headers
+X-Content-Type-Options=nosniff
+X-Frame-Options=DENY
+X-Xss-Protection=0
+
+{"content":[{"id":22252,"resource":{"accountingReconciliations":null,"active":true,"assetCategory":"REGULAR","category":{"id":1,"name":"Ресурс"},"id":15899,"imagePath":null,"name":"PRD-OUT-1796128028957_1796128029691_T3","nonSeries":false,"notes":null,"outputOfTechMaps":[{"id":5519,"groupId":"1f8fe24f-06aa-40a1-954d-c286bd13b789","name":"Production-TM-1796128030033"}],"properties":[],"resourceFaitaAlias":null,"unit":{"id":1,"name":"штуки","shortName":"шт","active":true},"updatedAt":"2026-12-01T12:27:09.560391Z"},"amount":8.00000,"bookedAmount":0,"weight":0,"alertLimit":null,"version":8},{"id":22251,"resource":{"accountingReconciliations":null,"active":true,"assetCategory":"REGULAR","category":{"id":1,"name":"Ресурс"},"id":15898,"imagePath":null,"ingredientOfTechMaps":[{"id":5519,"groupId":"1f8fe24f-06aa-40a1-954d-c286bd13b789","name":"Production-TM-1796128030033"}],"name":"PRD-IN2-1796128028957_1796128029356_T3","nonSeries":false,"notes":null,"properties":[],"resourceFaitaAlias":null,"unit":{"id":1,"name":"штуки","shortName":"шт","active":true},"updatedAt":"2026-12-01T12:27:09.225941Z"},"amount":500.00000,"bookedAmount":0,"weight":0,"alertLimit":null,"version":16},{"id":22250,"resource":{"accountingReconciliations":null,"active":true,"assetCategory":"REGULAR","category":{"id":1,"name":"Ресурс"},"id":15897,"imagePath":null,"ingredientOfTechMaps":[{"id":5519,"groupId":"1f8fe24f-06aa-40a1-954d-c286bd13b789","name":"Production-TM-1796128030033"}],"name":"PRD-IN1-1796128028957_1796128028960_T3","nonSeries":false,"notes":null,"properties":[],"resourceFaitaAlias":null,"unit":{"id":1,"name":"штуки","shortName":"шт","active":true},"updatedAt":"2026-12-01T12:27:08.851183Z"},"amount":895.00000,"bookedAmount":0,"weight":0,"alertLimit":null,"version":69}],"page":{"size":1000,"number":0,"totalElements":3,"totalPages":1}}

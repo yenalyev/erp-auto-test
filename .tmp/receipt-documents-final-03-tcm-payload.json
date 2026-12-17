@@ -1,0 +1,44 @@
+{
+  "projectId": 1,
+  "remoteRunId": "receipt-documents-final-03",
+  "runName": "receipt-documents-final-03",
+  "environment": "dev",
+  "suite": "receipt-documents",
+  "results": [
+    {
+      "testCaseId": "TC-REL-DOCS-UI-009",
+      "status": "PASS",
+      "durationMs": 14720,
+      "executedAt": "2026-12-15T17:46:47",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-REL-DOCS-UI-008",
+      "status": "PASS",
+      "durationMs": 10229,
+      "executedAt": "2026-12-15T17:46:36",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-REL-DOCS-UI-005",
+      "status": "PASS",
+      "durationMs": 6340,
+      "executedAt": "2026-12-15T17:46:30",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-REL-DOCS-UI-010",
+      "status": "FAIL",
+      "durationMs": 11860,
+      "executedAt": "2026-12-15T17:46:18",
+      "errorMessage": "DATA AVAILABILITY / BLOCKED: усі 20 відібраних незмінених історичних файлів (created/updated до V251, size NULL) повернули 404; доступність фізичних об’єктів до міграції невідома. Причина не встановлена; це не доказ регресії саме V251. Фактичний TestNG статус FAIL збережений.\n[An actual pre-V251 file must be available for the UI migration check] \r\nExpecting actual not to be null"
+    },
+    {
+      "testCaseId": "TC-REL-DOCS-API-009",
+      "status": "PASS",
+      "durationMs": 80637,
+      "executedAt": "2026-12-15T17:44:43",
+      "errorMessage": null
+    }
+  ]
+}

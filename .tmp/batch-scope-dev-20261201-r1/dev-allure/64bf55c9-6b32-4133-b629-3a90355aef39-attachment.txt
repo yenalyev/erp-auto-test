@@ -1,0 +1,16 @@
+HTTP/1.1 200 OK
+Cache-Control=no-cache, no-store, max-age=0, must-revalidate
+Content-Length=515
+Content-Type=application/json
+Date=Tue, 01 Dec 2026 10:04:36 GMT
+Expires=0
+Pragma=no-cache
+Strict-Transport-Security=max-age=31536000 ; includeSubDomains
+Vary=Origin
+Vary=Access-Control-Request-Method
+Vary=Access-Control-Request-Headers
+X-Content-Type-Options=nosniff
+X-Frame-Options=DENY
+X-Xss-Protection=0
+
+{"id":753,"date":"2026-12-01","storage":{"id":14130,"name":null},"resource":{"id":15882,"name":null},"resourceNonSeries":false,"description":"erp-auto-test storage explicit-batch defect","amount":3.0,"type":"STORAGE","relocationId":null,"productionProcessId":null,"sender":null,"isProduced":true,"defectBatches":[{"batchUuid":"9d7d4605-adc9-4ff6-81ca-ca735805d4b9","batchNumber":"def-new-4f9da796-8c0c-40ad-87a1-34e1353df2a5","isProduced":false,"amount":3.0}],"writeOffAmount":0,"writeOffs":[],"attachmentUrl":null}

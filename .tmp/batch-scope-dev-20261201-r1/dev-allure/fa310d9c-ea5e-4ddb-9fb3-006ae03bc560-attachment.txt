@@ -1,0 +1,16 @@
+HTTP/1.1 200 OK
+Cache-Control=no-cache, no-store, max-age=0, must-revalidate
+Content-Length=1127
+Content-Type=application/json
+Date=Tue, 01 Dec 2026 10:04:08 GMT
+Expires=0
+Pragma=no-cache
+Strict-Transport-Security=max-age=31536000 ; includeSubDomains
+Vary=Origin
+Vary=Access-Control-Request-Method
+Vary=Access-Control-Request-Headers
+X-Content-Type-Options=nosniff
+X-Frame-Options=DENY
+X-Xss-Protection=0
+
+[{"createdAt":"2026-12-01T10:04:07.596500Z","id":"9c154985-571d-4781-97c5-7c059216a6c2","ingredients":[{"productionId":17140,"resource":{"id":15882,"name":"PRD-IN1-1796119419660_1796119419663_T3"},"batchName":"manual-d4fd229b","selection":"MANUAL","amount":10.00000,"unit":"шт"},{"productionId":17140,"resource":{"id":15883,"name":"PRD-IN2-1796119419660_1796119420058_T3"},"batchName":"rel-batch-a9d67607-93b6-4a3d-bd60-ae22648b3ae4","selection":"FIFO","amount":5.00000,"unit":"шт"}],"legacy":false,"movements":[],"name":"AT-8a118f94","productions":[{"id":17140,"nonSeries":false,"type":"PRODUCTION","date":"2026-12-01","storage":{"id":14130,"name":"prd-isolated--loc_1796119406796_T3"},"techMap":{"id":5517,"name":"Production-TM-1796119420750"},"product":{"id":15884,"name":"PRD-OUT-1796119419660_1796119420407_T3"},"amount":1.00000,"unit":"шт","otherOutputs":[]}],"resource":{"id":15884,"name":"PRD-OUT-1796119419660_1796119420407_T3"},"stock":[{"storage":{"id":14130,"name":"prd-isolated--loc_1796119406796_T3"},"resource":{"id":15884,"name":"PRD-OUT-1796119419660_1796119420407_T3"},"amount":1.00000,"unit":"шт"}]}]

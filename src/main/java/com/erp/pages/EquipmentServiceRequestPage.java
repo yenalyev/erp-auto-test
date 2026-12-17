@@ -61,6 +61,14 @@ public class EquipmentServiceRequestPage extends BasePage {
         page.getByTestId(prefix).click();page.getByTestId(prefix+"-"+value).click();
     }
     public void openDashboard(){navigateTo(ConfigProvider.getBaseUrl()+"/equipment/service","Огляд служби");}
+    public void openCategories(){navigateTo(ConfigProvider.getBaseUrl()+"/equipment-categories","Категорії служби");}
+    @Step("UI: створити категорію служби {name} у довіднику")
+    public void createServiceCategory(String name){
+        openCategories();page.getByTestId("service-category-add").click();
+        page.getByTestId("service-category-new-name").fill(name);page.getByTestId("service-category-new-save").click();
+        assertThat(page.getByTestId("service-category-new-row")).isHidden();
+        assertThat(page.getByTestId(Pattern.compile("service-category-row-\\d+$"))).containsText(new String[]{name});
+    }
     @Step("UI: створити власну категорію служби у bulk edit")
     public void createBulkServiceCategory(String name){
         page.getByTestId("equipment-bulk-service-category").click();page.getByTestId("equipment-bulk-service-category-new").click();

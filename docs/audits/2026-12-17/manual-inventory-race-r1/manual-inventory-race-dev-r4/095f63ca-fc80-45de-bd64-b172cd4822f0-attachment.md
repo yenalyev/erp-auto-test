@@ -1,0 +1,8 @@
+# Personal receipt concurrency
+
+```
+conflict=false; companion=false; automatic=true; a=472967382031900..472967785439500; b=472967382021000..472967769403000; overlapMs=387.3711
+statusA=201; statusB=201
+{"equipments":[{"id":4153,"name":"IP8e67d9df414e-race-0","modelId":2278,"modelName":"IP8e67d9df414e-race-0","kind":"UNIT","inventoryNumber":"EQ-2026-2468","serialNumber":"IP8e67d9df414e-SERIAL-0","imagePath":null,"category":{"id":685,"name":"IP8e67d9df414e category"},"status":"AVAILABLE","state":"ISSUED","provider":"PERSONAL","storage":{"id":18232,"name":"invoice-import-recipient-loc_1797504763266_T1"},"route":null,"service":null,"serviceCategory":null,"currentAssignee":null,"responsiblePerson":null,"nonSeries":false,"kitId":null,"kit":null,"hasKitDebt":false,"kitDebtId":null,"parameters":{},"description":"IP8e67d9df414e description 0","assignments":[]}],"kits":[],"supplierInvoiceId":null}
+{"equipments":[{"id":4152,"name":"IP8e67d9df414e-race-1","modelId":2277,"modelName":"IP8e67d9df414e-race-1","kind":"UNIT","inventoryNumber":"EQ-2026-2467","serialNumber":"IP8e67d9df414e-SERIAL-1","imagePath":null,"category":{"id":685,"name":"IP8e67d9df414e category"},"status":"AVAILABLE","state":"ISSUED","provider":"PERSONAL","storage":{"id":18232,"name":"invoice-import-recipient-loc_1797504763266_T1"},"route":null,"service":null,"serviceCategory":null,"currentAssignee":null,"responsiblePerson":null,"nonSeries":false,"kitId":null,"kit":null,"hasKitDebt":false,"kitDebtId":null,"parameters":{},"description":"IP8e67d9df414e description 1","assignments":[]}],"kits":[],"supplierInvoiceId":null}
+```

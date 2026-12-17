@@ -1,0 +1,16 @@
+HTTP/1.1 200 OK
+Cache-Control=no-cache, no-store, max-age=0, must-revalidate
+Content-Length=1653
+Content-Type=application/json
+Date=Tue, 01 Dec 2026 10:04:59 GMT
+Expires=0
+Pragma=no-cache
+Strict-Transport-Security=max-age=31536000 ; includeSubDomains
+Vary=Origin
+Vary=Access-Control-Request-Method
+Vary=Access-Control-Request-Headers
+X-Content-Type-Options=nosniff
+X-Frame-Options=DENY
+X-Xss-Protection=0
+
+{"id":31867,"version":0,"type":"RESOURCE","state":"AUTO_FINISHED","description":"erp-auto-test external receive","invoiceNumber":"INV-REL-036140a5-c239-427b-a064-85fc30037dfd","items":[{"resource":{"accountingReconciliations":null,"active":true,"assetCategory":"REGULAR","category":null,"id":15882,"imagePath":null,"name":null,"nonSeries":false,"notes":null,"properties":null,"resourceFaitaAlias":null,"unit":null,"updatedAt":null},"amount":10.0,"batches":[{"id":57279,"amount":10.0,"batchUuid":"fe5e152d-ffb1-4cee-8a60-4215aa21e163","batchNumber":"foreign-location-0a40e15b-4cac-480f-a91b-95853dbbdb4d","isProduced":false,"paidAmount":null,"accResourceId":null}]}],"equipmentItems":[],"sender":{"id":14131,"name":"autotest-supplier-loc_1796119421803_T3","kind":"LOCATION","features":["EQUIPMENT","RELOCATIONS"],"parentId":null},"recipient":{"id":14129,"name":"autotest-primary_test_location-loc_1796119395786_T3","kind":"LOCATION","features":["EQUIPMENT","PRODUCE","RELOCATIONS","TASKS","ORDERS"],"parentId":2151},"orderId":null,"parcelId":null,"relocationTaskId":null,"relocationTaskOrderId":null,"locationRequestId":null,"locationRequestShort":null,"documents":{"status":"OPTIONAL","docsRequired":false,"covered":0,"received":10.00000,"links":[]},"date":"2026-12-01","receivedAt":"2026-12-01T10:04:58.998861519Z","canGenerateInvoice":false,"hasExternalInvoicePhoto":false,"isPaidByCash":null,"paidAmount":null,"sendingPersonName":null,"sendingPersonRank":null,"receivingPersonName":null,"receivingPersonRank":null,"sendName":null,"receiveName":null,"files":[],"createdAt":"2026-12-01T10:04:58.999246009Z","updatedAt":"2026-12-01T10:04:58.999246009Z"}

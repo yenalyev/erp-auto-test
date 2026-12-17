@@ -1,0 +1,51 @@
+{
+  "projectId": 1,
+  "remoteRunId": "receipt-documents-corrected-02",
+  "runName": "receipt-documents-corrected-02",
+  "environment": "dev",
+  "suite": "receipt-documents",
+  "results": [
+    {
+      "testCaseId": "TC-REL-DOCS-UI-008",
+      "status": "FAIL",
+      "durationMs": 6417,
+      "executedAt": "2026-12-15T17:36:31",
+      "errorMessage": "TEST ERROR: вкладка спочатку about:blank до завершення async fetch; виправлено на очікування URL blob.\n\r\nExpecting actual:\r\n  \"about:blank\"\r\nto start with:\r\n  \"blob:\"\r\n"
+    },
+    {
+      "testCaseId": "TC-REL-DOCS-API-001",
+      "status": "PASS",
+      "durationMs": 7836,
+      "executedAt": "2026-12-15T17:36:01",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-REL-DOCS-UI-006",
+      "status": "PASS",
+      "durationMs": 8431,
+      "executedAt": "2026-12-15T17:36:38",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-REL-DOCS-UI-009",
+      "status": "FAIL",
+      "durationMs": 34809,
+      "executedAt": "2026-12-15T17:36:46",
+      "errorMessage": "TEST ERROR: прямий URL редактора не передавав React Router snapshot; виправлено на реальний клік Редагувати з журналу.\nError {\n  message='Timeout 30000ms exceeded.\n  name='TimeoutError\n  stack='TimeoutError: Timeout 30000ms exceeded.\n    at ProgressController.run (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-14920432352559502851\\package\\lib\\server\\progress.js:75:26)\n    at Frame.click (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-14920432352559502851\\package\\lib\\server\\frames.js:1021:23)\n    at FrameDispatcher.click (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-14920432352559502851\\package\\lib\\server\\dispatchers\\frameDispatcher.js:159:30)\n    at FrameDispatcher._handleCommand (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-14920432352559502851\\package\\lib\\server\\dispatchers\\dispatcher.js:94:40)\n    at DispatcherConnection.dispatch (C:\\Users\\gigam\\AppData\\Local\\Temp\\playwright-java-14920432352559502851\\package\\lib\\server\\dispatchers\\dispatcher.js:361:39)\n}\nCall log:\n-   - waiting for getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName(\"Прибрати акт-0.pdf\").setExact(true))\n"
+    },
+    {
+      "testCaseId": "TC-REL-DOCS-API-007",
+      "status": "PASS",
+      "durationMs": 11424,
+      "executedAt": "2026-12-15T17:35:37",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-REL-DOCS-API-004",
+      "status": "PASS",
+      "durationMs": 12018,
+      "executedAt": "2026-12-15T17:35:49",
+      "errorMessage": null
+    }
+  ]
+}

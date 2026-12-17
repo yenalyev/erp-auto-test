@@ -285,7 +285,9 @@
             <class name="com.erp.tests.functional.equipment.EquipmentQuantityApiTest"/>
             <class name="com.erp.tests.functional.equipment.PersonalProviderApiTest"/>
             <class name="com.erp.tests.functional.equipment.EquipmentBulkEditApiTest"/>
+            <class name="com.erp.tests.functional.equipment.EquipmentResponsibilityApiTest"/>
             <class name="com.erp.tests.functional.equipment.EquipmentServiceRequestApiTest"/>
+            <class name="com.erp.tests.functional.equipment.ServiceCategoryApiTest"/>
             <class name="com.erp.tests.functional.equipment.EquipmentCategoryCrudApiTest"/>
             <class name="com.erp.tests.functional.equipment.EquipmentDictionaryApiTest"/>
             <class name="com.erp.tests.functional.equipment.EquipmentModelArchiveApiTest"/>
@@ -308,6 +310,7 @@
 
     <test name="Inventory API">
         <classes>
+            <class name="com.erp.tests.functional.inventory.BattalionLocationFilterApiTest"/>
             <class name="com.erp.tests.functional.inventory.InventoryNameFilterApiTest"/>
             <class name="com.erp.tests.functional.inventory.InventoryProcessExportApiTest"/>
             <class name="com.erp.tests.functional.inventory.InventoryCommentMigrationTest"/>
@@ -499,7 +502,9 @@
             <class name="com.erp.tests.ui.EquipmentQuantityUiTest"/>
             <class name="com.erp.tests.ui.PersonalProviderUiTest"/>
             <class name="com.erp.tests.ui.EquipmentBulkEditUiTest"/>
+            <class name="com.erp.tests.ui.EquipmentResponsibilityUiTest"/>
             <class name="com.erp.tests.ui.EquipmentServiceRequestUiTest"/>
+            <class name="com.erp.tests.ui.ServiceCategoryUiTest"/>
             <class name="com.erp.tests.ui.EquipmentKindHintUiTest"/>
             <class name="com.erp.tests.ui.EquipmentGroupSortUITest"/>
             <class name="com.erp.tests.ui.EquipmentRowClickUiTest"/>
@@ -520,6 +525,7 @@
             <class name="com.erp.tests.ui.InventoryRevertUiTest"/>
             <class name="com.erp.tests.ui.InventoryNameFilterUiTest"/>
             <class name="com.erp.tests.ui.InventoryAdminUiTest"/>
+            <class name="com.erp.tests.ui.BattalionLocationFilterUiTest"/>
             <class name="com.erp.tests.ui.BattalionInventoryVisibilityUiTest"/>
             <class name="com.erp.tests.functional.storage.ExpenseWriteOffApiTest"/>
             <class name="com.erp.tests.ui.ExpenseWriteOffUiTest"/>
@@ -677,6 +683,14 @@
     <test name="Flat category filters">
         <classes>
             <class name="com.erp.tests.ui.FlatCategoryFiltersUiTest"/>
+        </classes>
+    </test>
+    <test name="Transport requests">
+        <classes>
+            <class name="com.erp.tests.functional.logistics.TransportRequestApiTest"/>
+            <class name="com.erp.tests.ui.TransportRequestUiTest"/>
+            <class name="com.erp.tests.functional.logistics.TransportRequestVisibilityApiTest"/>
+            <class name="com.erp.tests.ui.TransportRequestVisibilityUiTest"/>
         </classes>
     </test>
 </suite>

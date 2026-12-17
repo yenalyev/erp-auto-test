@@ -1,0 +1,16 @@
+HTTP/1.1 200 OK
+Cache-Control=no-cache, no-store, max-age=0, must-revalidate
+Content-Length=455
+Content-Type=application/json
+Date=Tue, 01 Dec 2026 12:28:00 GMT
+Expires=0
+Pragma=no-cache
+Strict-Transport-Security=max-age=31536000 ; includeSubDomains
+Vary=Origin
+Vary=Access-Control-Request-Method
+Vary=Access-Control-Request-Headers
+X-Content-Type-Options=nosniff
+X-Frame-Options=DENY
+X-Xss-Protection=0
+
+{"id":84,"name":"Stage-1","description":"erp-auto-test project production stage","comment":null,"state":"CREATED","stageOrder":1,"executionPercentage":100,"projectProduction":{"id":151,"name":null},"projectProductionStageResourceUsages":[{"id":106,"resource":{"id":15897,"name":"PRD-IN1-1796128028957_1796128028960_T3"},"amountNeeded":3.00000,"amountUsed":3.00000,"batchUuid":"47c390ff-d816-41b9-8dd9-5160d50797da","batchName":"project-manual-24e7977c"}]}

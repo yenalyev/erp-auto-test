@@ -81,9 +81,13 @@ public class EquipmentServiceRequestFixture extends BaseFixture {
                 .sendingPersonRank("Сержант").receivingPersonName("Autotest receiver").receivingPersonRank("Лейтенант").build();
         var r=apiExecutor.execute(ApiEndpointDefinition.EQUIPMENT_RELOCATION_POST_SEND,UserRole.ADMIN,body);
         if(r.statusCode()>=200&&r.statusCode()<300){
-            long transfer=r.jsonPath().getLong("id");equipment.data.retainHistoricalEquipment(id);equipment.data.retainHistoricalRelocation(transfer);transfers.add(new long[]{transfer,from,to,id});
+            trackOwnedTransfer(r.jsonPath().getLong("id"),from,to,id);
         }
         evidence("Sent ownership transfer",r);ok(r);return r.jsonPath().getMap("$");
+    }
+    public void trackOwnedTransfer(long transfer,Long from,Long to,long id) {
+        equipment.data.retainHistoricalEquipment(id);equipment.data.retainHistoricalRelocation(transfer);
+        if(transfers.stream().noneMatch(t->t[0]==transfer))transfers.add(new long[]{transfer,from,to,id});
     }
     public void receiveTransfer(long transfer,Long from,Long to) {
         var helper=new EquipmentFixture(testContext,apiExecutor);

@@ -1,0 +1,36 @@
+{
+  "environment": "https://dev.cukerochka.sbs",
+  "created": "2026-12-17",
+  "actor": {
+    "id": "2148cb77-5a31-4594-ad4a-2c9dfdb5ffc5",
+    "username": "test-service-a-categories",
+    "displayName": "Оператор служби A Тест категорій"
+  },
+  "A": {
+    "id": 18606,
+    "name": "Тест категорій — Служба A",
+    "role": "Керівник локації",
+    "scope": "LOCATION"
+  },
+  "L": {
+    "id": 18607,
+    "name": "Тест категорій — Віддалений склад L",
+    "role": "Перегляд локації",
+    "scope": "LOCATION"
+  },
+  "directPermissionGrants": 0,
+  "verified": {
+    "A": {
+      "location.read": true,
+      "equipment.read": true,
+      "equipment.update": true,
+      "equipment.service-request.decide": true
+    },
+    "L": {
+      "location.read": true,
+      "equipment.read": true,
+      "equipment.update": false,
+      "equipment.service-request.decide": false
+    }
+  }
+}

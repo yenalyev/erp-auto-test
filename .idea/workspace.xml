@@ -4,20 +4,7 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="d1bb3826-6f4d-4330-8374-dd5cfe6c6117" name="Changes" comment="add resource tests">
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/scripts/generate_tcm_resource_viewer_import.py" beforeDir="false" afterPath="$PROJECT_DIR$/scripts/generate_tcm_resource_viewer_import.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/erp/models/response/ResourceRelocationSumViewerResponse.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/erp/models/response/ResourceRelocationSumViewerResponse.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/erp/models/response/ResourceRelocationViewerResponse.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/erp/models/response/ResourceRelocationViewerResponse.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/erp/pages/ResourceRelocationViewerPage.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/erp/pages/ResourceRelocationViewerPage.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/test/java/com/erp/tests/functional/resource_viewer/ResourceViewerFilterApiTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/com/erp/tests/functional/resource_viewer/ResourceViewerFilterApiTest.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/test/java/com/erp/tests/ui/InventoryUiTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/com/erp/tests/ui/InventoryUiTest.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/test/java/com/erp/tests/ui/ResourceViewerUiTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/com/erp/tests/ui/ResourceViewerUiTest.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/test/resources/config/dev.properties" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/resources/config/dev.properties" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/test/resources/config/staging.properties" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/resources/config/staging.properties" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/test/resources/schemas/resource-viewer/resource-relocation-sum-item-schema.json" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/resources/schemas/resource-viewer/resource-relocation-sum-item-schema.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/test/resources/schemas/resource-viewer/resource-relocation-viewer-item-schema.json" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/resources/schemas/resource-viewer/resource-relocation-viewer-item-schema.json" afterDir="false" />
-    </list>
+    <list default="true" id="d1bb3826-6f4d-4330-8374-dd5cfe6c6117" name="Changes" comment="add resource tests" />
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -88,7 +75,7 @@
     &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
     &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
     &quot;TestNG.AuthTest.executor&quot;: &quot;Run&quot;,
-    &quot;git-widget-placeholder&quot;: &quot;master&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;codex/received-date-tests&quot;,
     &quot;ignore.virus.scanning.warn.message&quot;: &quot;true&quot;,
     &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
     &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
@@ -133,6 +120,15 @@
         <option name="Make" enabled="true" />
       </method>
     </configuration>
+    <configuration default="true" type="JetRunConfigurationType">
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration default="true" type="KotlinStandaloneScriptRunConfigurationType">
+      <option name="filePath" />
+      <method v="2" />
+    </configuration>
     <configuration default="true" type="KotlinStandaloneScriptRunConfigurationType">
       <option name="filePath" />
       <method v="2" />
@@ -170,7 +166,7 @@
       <workItem from="1770051338873" duration="9788000" />
       <workItem from="1771331266972" duration="645000" />
       <workItem from="1789633897534" duration="6842000" />
-      <workItem from="1789983257911" duration="3476000" />
+      <workItem from="1789983257911" duration="5933000" />
     </task>
     <task id="LOCAL-00001" summary="git commit -m &quot;feat: Initial project setup&#10;&#10;- Maven project structure (Java 8)&#10;- Core dependencies (RestAssured, TestNG, Allure, Lombok)&#10;- BaseClient &#10;- Configuration layer (TestConfig, properties)&#10;- Logging and test suite setup&quot;">
       <created>1766953268129</created>

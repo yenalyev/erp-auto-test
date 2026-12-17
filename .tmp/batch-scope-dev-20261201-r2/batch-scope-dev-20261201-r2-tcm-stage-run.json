@@ -1,0 +1,447 @@
+{
+  "endpoint": "http://localhost:18100",
+  "imported": {
+    "runId": 133,
+    "matched": 8,
+    "created": 8,
+    "updated": 0,
+    "skippedManual": 0,
+    "skippedOutOfScope": 0,
+    "unmatched": [],
+    "outOfScope": []
+  },
+  "run": {
+    "id": 133,
+    "name": "AUTO ERP dev — ретест попартійного обліку за уточненим контрактом, 01.12.2026",
+    "status": "COMPLETED",
+    "environment": "dev",
+    "version": null,
+    "assignee": "autotest",
+    "testPlanId": 20,
+    "testPlanName": "AUTO TP REQ-WMS-013",
+    "startedAt": "2026-12-01T12:34:38.432007",
+    "completedAt": "2026-12-01T12:34:38.736297",
+    "createdAt": "2026-12-01T12:34:38.432518",
+    "items": [
+      {
+        "id": 16841,
+        "testId": "TC-MIB-SCOPE-API-001",
+        "title": "Каскад із винятками та контрольними даними",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-MIB-SCOPE-API-001",
+        "executedAt": "2026-12-01T14:30:26"
+      },
+      {
+        "id": 16842,
+        "testId": "TC-MIB-SCOPE-API-002",
+        "title": "Локальна зміна зі змішаним режимом нащадків",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-MIB-SCOPE-API-002",
+        "executedAt": "2026-12-01T14:31:28"
+      },
+      {
+        "id": 16843,
+        "testId": "TC-MIB-SCOPE-API-003",
+        "title": "Каскад зберігає FIFO на звичайній дочірній локації",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-MIB-SCOPE-API-003",
+        "executedAt": "2026-12-01T14:30:14"
+      },
+      {
+        "id": 16844,
+        "testId": "TC-MIB-SCOPE-API-004",
+        "title": "Межі прав керівника локації",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-MIB-SCOPE-API-004",
+        "executedAt": "2026-12-01T14:31:03"
+      },
+      {
+        "id": 16845,
+        "testId": "TC-MIB-SCOPE-API-005",
+        "title": "Одночасні каскадні зміни",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-MIB-SCOPE-API-005",
+        "executedAt": "2026-12-01T14:30:43"
+      },
+      {
+        "id": 16846,
+        "testId": "TC-MIB-SCOPE-UI-001",
+        "title": "Модальне вікно та вибір за замовчуванням",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-MIB-SCOPE-UI-001",
+        "executedAt": "2026-12-01T14:33:02"
+      },
+      {
+        "id": 16847,
+        "testId": "TC-MIB-SCOPE-UI-002",
+        "title": "Застосування лише до батьківської локації",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-MIB-SCOPE-UI-002",
+        "executedAt": "2026-12-01T14:33:47"
+      },
+      {
+        "id": 16848,
+        "testId": "TC-MIB-SCOPE-UI-003",
+        "title": "Підтвердження каскаду для батьківської локації без виробництва",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-MIB-SCOPE-UI-003",
+        "executedAt": "2026-12-01T14:33:24"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": 1334,
+      "testId": "TC-MIB-SCOPE-UI-001",
+      "title": "Модальне вікно та вибір за замовчуванням",
+      "description": "src/test/java/com/erp/tests/ui/ResourceBatchScopeUiTest.java#modalDefaultsToCascadeForBothSwitchDirections",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "UI",
+      "preconditions": "ERP dev. Власний ресурс у FIFO та ізольоване дерево локацій. Для рольового кейсу створено керівника тестової гілки.",
+      "testData": "Батьківська, дочірня, внучата й за потреби контрольні локації. Cleanup підтверджує архівацію власних записів через GET.",
+      "expectedResult": "Обидва напрямки показують дві опції з вибраним каскадом. Скасування зберігає режим. Підтвердження передає правильні `enabled` та `includeChildren=true`. GET підтверджує режим на батьківській, дочірній та внучатій локаціях.",
+      "tags": "resources,batch-accounting,location-scope",
+      "author": "ai-mcp",
+      "jiraIssueKey": null,
+      "dependencies": null,
+      "automation": true,
+      "apiAutomationIds": [],
+      "uiAutomationIds": [
+        "TC-MIB-SCOPE-UI-001"
+      ],
+      "parameterized": false,
+      "executionStatus": "PASS",
+      "executionStatusSource": "AUTO",
+      "executionStatusAt": "2026-12-01T14:33:02",
+      "executionStatusComment": null,
+      "acceptanceCriterionId": 539,
+      "acId": "AC-06",
+      "featureDbId": 119,
+      "featureId": "REQ-WMS-013",
+      "featureTitle": "Ручний вибір партії ресурсу",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Вибрати виробничу батьківську локацію в бічній панелі. Натиснути перемикач, підтвердити область за замовчуванням. Відкрити вікно для вимкнення, скасувати, відкрити знову та підтвердити.",
+          "expectedText": "Обидва напрямки показують дві опції з вибраним каскадом. Скасування зберігає режим. Підтвердження передає правильні `enabled` та `includeChildren=true`. GET підтверджує режим на батьківській, дочірній та внучатій локаціях."
+        }
+      ],
+      "createdAt": "2026-12-01T10:05:07.998795",
+      "updatedAt": "2026-12-01T12:34:38.688418"
+    },
+    {
+      "id": 1336,
+      "testId": "TC-MIB-SCOPE-UI-003",
+      "title": "Підтвердження каскаду для батьківської локації без виробництва",
+      "description": "src/test/java/com/erp/tests/ui/ResourceBatchScopeUiTest.java#nonProducingParentConfirmsCascadeWithoutScopeChoice",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "UI",
+      "preconditions": "ERP dev. Власний ресурс у FIFO та ізольоване дерево локацій. Для рольового кейсу створено керівника тестової гілки.",
+      "testData": "Батьківська, дочірня, внучата й за потреби контрольні локації. Cleanup підтверджує архівацію власних записів через GET.",
+      "expectedResult": "У кожному напрямку вікно показує підтвердження каскаду лише до виробничих нащадків без перемикача області. Браузер надсилає `includeChildren=true` і відповідний `enabled`. GET підтверджує обидва перемикання виробничих нащадків і FIFO на звичайній дочірній локації.",
+      "tags": "resources,batch-accounting,location-scope",
+      "author": "ai-mcp",
+      "jiraIssueKey": null,
+      "dependencies": null,
+      "automation": true,
+      "apiAutomationIds": [],
+      "uiAutomationIds": [
+        "TC-MIB-SCOPE-UI-003"
+      ],
+      "parameterized": false,
+      "executionStatus": "PASS",
+      "executionStatusSource": "AUTO",
+      "executionStatusAt": "2026-12-01T14:33:24",
+      "executionStatusComment": null,
+      "acceptanceCriterionId": 539,
+      "acId": "AC-06",
+      "featureDbId": 119,
+      "featureId": "REQ-WMS-013",
+      "featureTitle": "Ручний вибір партії ресурсу",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "У бічній панелі вибрати батьківську локацію без виробництва з активними виробничими нащадками і звичайною дочірньою локацією. Увімкнути й вимкнути попартійний облік, щоразу підтверджуючи каскад.",
+          "expectedText": "У кожному напрямку вікно показує підтвердження каскаду лише до виробничих нащадків без перемикача області. Браузер надсилає `includeChildren=true` і відповідний `enabled`. GET підтверджує обидва перемикання виробничих нащадків і FIFO на звичайній дочірній локації."
+        }
+      ],
+      "createdAt": "2026-12-01T10:05:20.514713",
+      "updatedAt": "2026-12-01T12:34:38.740482"
+    },
+    {
+      "id": 1335,
+      "testId": "TC-MIB-SCOPE-UI-002",
+      "title": "Застосування лише до батьківської локації",
+      "description": "src/test/java/com/erp/tests/ui/ResourceBatchScopeUiTest.java#onlyThisLocationPersistsAndLeavesChildrenIndependent",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "UI",
+      "preconditions": "ERP dev. Власний ресурс у FIFO та ізольоване дерево локацій. Для рольового кейсу створено керівника тестової гілки.",
+      "testData": "Батьківська, дочірня, внучата й за потреби контрольні локації. Cleanup підтверджує архівацію власних записів через GET.",
+      "expectedResult": "Запит містить `includeChildren=false` та відповідний напрямок перемикання. Після кожного підтвердження GET показує зміну в батьківській, MANUAL у дочірній і FIFO у внучатій.",
+      "tags": "resources,batch-accounting,location-scope",
+      "author": "ai-mcp",
+      "jiraIssueKey": null,
+      "dependencies": null,
+      "automation": true,
+      "apiAutomationIds": [],
+      "uiAutomationIds": [
+        "TC-MIB-SCOPE-UI-002"
+      ],
+      "parameterized": false,
+      "executionStatus": "PASS",
+      "executionStatusSource": "AUTO",
+      "executionStatusAt": "2026-12-01T14:33:47",
+      "executionStatusComment": null,
+      "acceptanceCriterionId": 541,
+      "acId": "AC-08",
+      "featureDbId": 119,
+      "featureId": "REQ-WMS-013",
+      "featureTitle": "Ручний вибір партії ресурсу",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "На дочірній локації встановити MANUAL, на внучатій залишити FIFO. Вибрати батьківську в бічній панелі. Ввімкнути та вимкнути перемикач, щоразу вибираючи «Застосувати лише для цієї локації».",
+          "expectedText": "Запит містить `includeChildren=false` та відповідний напрямок перемикання. Після кожного підтвердження GET показує зміну в батьківській, MANUAL у дочірній і FIFO у внучатій."
+        }
+      ],
+      "createdAt": "2026-12-01T10:05:14.264139",
+      "updatedAt": "2026-12-01T12:34:38.713738"
+    },
+    {
+      "id": 1339,
+      "testId": "TC-MIB-SCOPE-API-003",
+      "title": "Каскад зберігає FIFO на звичайній дочірній локації",
+      "description": "src/test/java/com/erp/tests/functional/resource/ResourceBatchScopeApiTest.java#cascadeLeavesNonProducingChildInFifo",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "FUNCTIONAL",
+      "preconditions": "ERP dev. Власний ресурс у FIFO та ізольоване дерево локацій. Для рольового кейсу створено керівника тестової гілки.",
+      "testData": "Батьківська, дочірня, внучата й за потреби контрольні локації. Cleanup підтверджує архівацію власних записів через GET.",
+      "expectedResult": "GET підтверджує FIFO на невиробничій дочірній після обох дій і перехід FIFO → MANUAL → FIFO на батьківській, виробничій дочірній та внучатій локаціях.",
+      "tags": "resources,batch-accounting,location-scope",
+      "author": "ai-mcp",
+      "jiraIssueKey": null,
+      "dependencies": null,
+      "automation": true,
+      "apiAutomationIds": [
+        "TC-MIB-SCOPE-API-003"
+      ],
+      "uiAutomationIds": [],
+      "parameterized": false,
+      "executionStatus": "PASS",
+      "executionStatusSource": "AUTO",
+      "executionStatusAt": "2026-12-01T14:30:14",
+      "executionStatusComment": null,
+      "acceptanceCriterionId": 540,
+      "acId": "AC-07",
+      "featureDbId": 119,
+      "featureId": "REQ-WMS-013",
+      "featureTitle": "Ручний вибір партії ресурсу",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Додати до виробничої батьківської активну звичайну дочірню локацію без виробництва. Каскадно ввімкнути й вимкнути попартійний облік для ресурсу.",
+          "expectedText": "GET підтверджує FIFO на невиробничій дочірній після обох дій і перехід FIFO → MANUAL → FIFO на батьківській, виробничій дочірній та внучатій локаціях."
+        }
+      ],
+      "createdAt": "2026-12-01T10:05:39.27057",
+      "updatedAt": "2026-12-01T12:34:38.606694"
+    },
+    {
+      "id": 1337,
+      "testId": "TC-MIB-SCOPE-API-001",
+      "title": "Каскад із винятками та контрольними даними",
+      "description": "src/test/java/com/erp/tests/functional/resource/ResourceBatchScopeApiTest.java#cascadeSetsAndClearsNestedLocationsOnly",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "FUNCTIONAL",
+      "preconditions": "ERP dev. Власний ресурс у FIFO та ізольоване дерево локацій. Для рольового кейсу створено керівника тестової гілки.",
+      "testData": "Батьківська, дочірня, внучата й за потреби контрольні локації. Cleanup підтверджує архівацію власних записів через GET.",
+      "expectedResult": "GET підтверджує обидва напрямки на виробничій батьківській, дочірній та внучатій локаціях. Екіпаж і точка вильоту зберігають FIFO. Контрольна локація та інший ресурс зберігають MANUAL.",
+      "tags": "resources,batch-accounting,location-scope",
+      "author": "ai-mcp",
+      "jiraIssueKey": null,
+      "dependencies": null,
+      "automation": true,
+      "apiAutomationIds": [
+        "TC-MIB-SCOPE-API-001"
+      ],
+      "uiAutomationIds": [],
+      "parameterized": false,
+      "executionStatus": "PASS",
+      "executionStatusSource": "AUTO",
+      "executionStatusAt": "2026-12-01T14:30:26",
+      "executionStatusComment": null,
+      "acceptanceCriterionId": 540,
+      "acId": "AC-07",
+      "featureDbId": 119,
+      "featureId": "REQ-WMS-013",
+      "featureTitle": "Ручний вибір партії ресурсу",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Створити екіпаж і точку вильоту в піддереві, контрольну локацію за його межами та другий ресурс. Увімкнути MANUAL для першого ресурсу на контрольній локації та для другого на дочірній. Виконати каскадне ввімкнення та вимкнення першого ресурсу.",
+          "expectedText": "GET підтверджує обидва напрямки на виробничій батьківській, дочірній та внучатій локаціях. Екіпаж і точка вильоту зберігають FIFO. Контрольна локація та інший ресурс зберігають MANUAL."
+        }
+      ],
+      "createdAt": "2026-12-01T10:05:26.772847",
+      "updatedAt": "2026-12-01T12:34:38.556812"
+    },
+    {
+      "id": 1341,
+      "testId": "TC-MIB-SCOPE-API-005",
+      "title": "Одночасні каскадні зміни",
+      "description": "src/test/java/com/erp/tests/functional/resource/ResourceBatchScopeApiTest.java#concurrentCascadesKeepAConsistentSubtree",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "FUNCTIONAL",
+      "preconditions": "ERP dev. Власний ресурс у FIFO та ізольоване дерево локацій. Для рольового кейсу створено керівника тестової гілки.",
+      "testData": "Батьківська, дочірня, внучата й за потреби контрольні локації. Cleanup підтверджує архівацію власних записів через GET.",
+      "expectedResult": "Запити перекриваються за клієнтським часом. Сумісні запити вмикають усе піддерево. Після протилежних запитів GET показує один режим для всього піддерева. Контрольна локація зберігає свій режим.",
+      "tags": "resources,batch-accounting,location-scope",
+      "author": "ai-mcp",
+      "jiraIssueKey": null,
+      "dependencies": null,
+      "automation": true,
+      "apiAutomationIds": [
+        "TC-MIB-SCOPE-API-005"
+      ],
+      "uiAutomationIds": [],
+      "parameterized": false,
+      "executionStatus": "PASS",
+      "executionStatusSource": "AUTO",
+      "executionStatusAt": "2026-12-01T14:30:43",
+      "executionStatusComment": null,
+      "acceptanceCriterionId": 540,
+      "acId": "AC-07",
+      "featureDbId": 119,
+      "featureId": "REQ-WMS-013",
+      "featureTitle": "Ручний вибір партії ресурсу",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Із бар'єром одночасно надіслати два каскадні ввімкнення. Потім підготувати змішаний стан і одночасно надіслати ввімкнення та вимкнення. Повторити протилежні дії до трьох разів.",
+          "expectedText": "Запити перекриваються за клієнтським часом. Сумісні запити вмикають усе піддерево. Після протилежних запитів GET показує один режим для всього піддерева. Контрольна локація зберігає свій режим."
+        }
+      ],
+      "createdAt": "2026-12-01T10:05:51.734738",
+      "updatedAt": "2026-12-01T12:34:38.662084"
+    },
+    {
+      "id": 1340,
+      "testId": "TC-MIB-SCOPE-API-004",
+      "title": "Межі прав керівника локації",
+      "description": "src/test/java/com/erp/tests/functional/resource/ResourceBatchScopeApiTest.java#locationHeadCanCascadeOnlyWithinAssignedBranch",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "FUNCTIONAL",
+      "preconditions": "ERP dev. Власний ресурс у FIFO та ізольоване дерево локацій. Для рольового кейсу створено керівника тестової гілки.",
+      "testData": "Батьківська, дочірня, внучата й за потреби контрольні локації. Cleanup підтверджує архівацію власних записів через GET.",
+      "expectedResult": "Чужий PUT повертає 403 і зберігає режим. Свій PUT змінює батьківську й дочірню локації. GET підтверджує обидва результати.",
+      "tags": "resources,batch-accounting,location-scope",
+      "author": "ai-mcp",
+      "jiraIssueKey": null,
+      "dependencies": null,
+      "automation": true,
+      "apiAutomationIds": [
+        "TC-MIB-SCOPE-API-004"
+      ],
+      "uiAutomationIds": [],
+      "parameterized": false,
+      "executionStatus": "PASS",
+      "executionStatusSource": "AUTO",
+      "executionStatusAt": "2026-12-01T14:31:03",
+      "executionStatusComment": null,
+      "acceptanceCriterionId": 540,
+      "acId": "AC-07",
+      "featureDbId": 119,
+      "featureId": "REQ-WMS-013",
+      "featureTitle": "Ручний вибір партії ресурсу",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Керівник із правами на ізольовану гілку виконує каскадний PUT спочатку для чужої, потім для своєї гілки.",
+          "expectedText": "Чужий PUT повертає 403 і зберігає режим. Свій PUT змінює батьківську й дочірню локації. GET підтверджує обидва результати."
+        }
+      ],
+      "createdAt": "2026-12-01T10:05:45.497669",
+      "updatedAt": "2026-12-01T12:34:38.635056"
+    },
+    {
+      "id": 1338,
+      "testId": "TC-MIB-SCOPE-API-002",
+      "title": "Локальна зміна зі змішаним режимом нащадків",
+      "description": "src/test/java/com/erp/tests/functional/resource/ResourceBatchScopeApiTest.java#onlyThisLocationPreservesMixedDescendantSettings",
+      "priority": "HIGH",
+      "severity": "MAJOR",
+      "status": "ACTIVE",
+      "testType": "FUNCTIONAL",
+      "preconditions": "ERP dev. Власний ресурс у FIFO та ізольоване дерево локацій. Для рольового кейсу створено керівника тестової гілки.",
+      "testData": "Батьківська, дочірня, внучата й за потреби контрольні локації. Cleanup підтверджує архівацію власних записів через GET.",
+      "expectedResult": "Лише батьківська змінює режим. GET підтверджує MANUAL на дочірній і FIFO на внучатій після обох PUT.",
+      "tags": "resources,batch-accounting,location-scope",
+      "author": "ai-mcp",
+      "jiraIssueKey": null,
+      "dependencies": null,
+      "automation": true,
+      "apiAutomationIds": [
+        "TC-MIB-SCOPE-API-002"
+      ],
+      "uiAutomationIds": [],
+      "parameterized": false,
+      "executionStatus": "PASS",
+      "executionStatusSource": "AUTO",
+      "executionStatusAt": "2026-12-01T14:31:28",
+      "executionStatusComment": null,
+      "acceptanceCriterionId": 541,
+      "acId": "AC-08",
+      "featureDbId": 119,
+      "featureId": "REQ-WMS-013",
+      "featureTitle": "Ручний вибір партії ресурсу",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "actionText": "Увімкнути MANUAL на дочірній, залишити FIFO на внучатій. Ввімкнути й вимкнути режим на батьківській через PUT із `includeChildren=false`.",
+          "expectedText": "Лише батьківська змінює режим. GET підтверджує MANUAL на дочірній і FIFO на внучатій після обох PUT."
+        }
+      ],
+      "createdAt": "2026-12-01T10:05:33.080408",
+      "updatedAt": "2026-12-01T12:34:38.580591"
+    }
+  ],
+  "readbackVerified": true
+}

@@ -1,0 +1,40 @@
+Request method:	POST
+Request URI:	https://dev.cukerochka.sbs/server/api/v1/relocations/receive
+Proxy:			<none>
+Request params:	<none>
+Query params:	<none>
+Form params:	<none>
+Path params:	<none>
+Headers:		Accept=application/json, application/javascript, text/javascript, text/json
+				Content-Type=multipart/form-data
+Cookies: <redacted>
+Multiparts:		------------
+				Content-Disposition: form-data; name = request; filename = file
+				Content-Type: application/json
+
+				{
+    "description": "erp-auto-test manual batch selection",
+    "items": [
+        {
+            "resourceId": 15897,
+            "amount": 20,
+            "batchUuid": null,
+            "version": null,
+            "batches": [
+                {
+                    "batchUuid": null,
+                    "batchNumber": "split-def-a-b917e90f-d86b-4181-bf00-3157d4e21e8e",
+                    "amount": 20,
+                    "isProduced": false,
+                    "accResourceId": null,
+                    "paidAmount": null
+                }
+            ]
+        }
+    ],
+    "senderId": 14177,
+    "recipientId": 14176,
+    "date": "2026-12-01",
+    "invoiceNumber": "split-def-a-b917e90f-d86b-4181-bf00-3157d4e21e8e"
+}
+Body:			<none>

@@ -1,0 +1,16 @@
+HTTP/1.1 200 OK
+Cache-Control=no-cache, no-store, max-age=0, must-revalidate
+Content-Length=654
+Content-Type=application/json
+Date=Tue, 01 Dec 2026 12:27:50 GMT
+Expires=0
+Pragma=no-cache
+Strict-Transport-Security=max-age=31536000 ; includeSubDomains
+Vary=Origin
+Vary=Access-Control-Request-Method
+Vary=Access-Control-Request-Headers
+X-Content-Type-Options=nosniff
+X-Frame-Options=DENY
+X-Xss-Protection=0
+
+{"id":1887,"start":"2026-12-01","end":"2026-12-02","workerQty":2,"productKind":"NONE","product":"NSP-Intelligent Paper Computer-db08f2","productResource":null,"productUnit":null,"productBatchUuid":null,"productBatchName":null,"equipment":[],"amount":1.00000,"description":"erp-auto-test non-series production","storage":{"id":14176,"name":"prd-isolated--loc_1796128016590_T3"},"resourceUsageList":[{"id":4043,"resource":{"id":15897,"name":"PRD-IN1-1796128028957_1796128028960_T3"},"amount":2.00000,"unit":{"id":1,"name":"штуки","shortName":"шт","active":true},"batchUuid":"7f88cb4c-e5d0-4c48-b787-11d4718cd906","batchName":"nsp-manual-70f91fea"}]}

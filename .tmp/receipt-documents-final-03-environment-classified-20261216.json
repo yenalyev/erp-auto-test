@@ -1,0 +1,44 @@
+{
+  "projectId": 1,
+  "remoteRunId": "receipt-documents-final-03",
+  "runName": "receipt-documents-final-03",
+  "environment": "dev",
+  "suite": "receipt-documents",
+  "results": [
+    {
+      "testCaseId": "TC-REL-DOCS-UI-009",
+      "status": "PASS",
+      "durationMs": 14720,
+      "executedAt": "2026-12-15T17:46:47",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-REL-DOCS-UI-008",
+      "status": "PASS",
+      "durationMs": 10229,
+      "executedAt": "2026-12-15T17:46:36",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-REL-DOCS-UI-005",
+      "status": "PASS",
+      "durationMs": 6340,
+      "executedAt": "2026-12-15T17:46:30",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-REL-DOCS-UI-010",
+      "status": "BLOCKED",
+      "durationMs": 11860,
+      "executedAt": "2026-12-15T17:46:18",
+      "errorMessage": "Користувач підтвердив 2026-12-16: dev оновлюється копією бази без перенесення файлів. Історичний запис без фізичного файла — відсутня передумова, BLOCKED середовищем, не дефект продукту. AC-08 перевіряється лише на узгоджених базі та файловому сховищі. Початковий технічний FAIL збережено. Уточнено класифікацію того самого виконання, не створено новий прогін.\n[An actual pre-V251 file must be available for the UI migration check] \r\nExpecting actual not to be null"
+    },
+    {
+      "testCaseId": "TC-REL-DOCS-API-009",
+      "status": "PASS",
+      "durationMs": 80637,
+      "executedAt": "2026-12-15T17:44:43",
+      "errorMessage": null
+    }
+  ]
+}

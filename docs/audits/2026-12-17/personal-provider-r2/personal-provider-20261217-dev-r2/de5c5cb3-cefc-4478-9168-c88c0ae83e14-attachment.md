@@ -1,0 +1,8 @@
+# Personal receipt concurrency
+
+```
+conflict=false; companion=false; automatic=false; a=473249887900900..473250259461800; b=473249887863800..473250231133700; overlapMs=343.2328
+statusA=201; statusB=201
+{"equipments":[{"id":4176,"name":"IPe08371e74877-race-0","modelId":2300,"modelName":"IPe08371e74877-race-0","kind":"UNIT","inventoryNumber":"IPe08371e74877-MANUAL-0","serialNumber":"IPe08371e74877-SERIAL-0","imagePath":null,"category":{"id":694,"name":"IPe08371e74877 category"},"status":"AVAILABLE","state":"ISSUED","provider":"PERSONAL","storage":{"id":18268,"name":"invoice-import-recipient-loc_1797505051873_T1"},"route":null,"service":null,"serviceCategory":null,"currentAssignee":null,"responsiblePerson":null,"nonSeries":false,"kitId":null,"kit":null,"hasKitDebt":false,"kitDebtId":null,"parameters":{},"description":"IPe08371e74877 description 0","assignments":[]}],"kits":[],"supplierInvoiceId":null}
+{"equipments":[{"id":4175,"name":"IPe08371e74877-race-1","modelId":2299,"modelName":"IPe08371e74877-race-1","kind":"UNIT","inventoryNumber":"IPe08371e74877-MANUAL-1","serialNumber":"IPe08371e74877-SERIAL-1","imagePath":null,"category":{"id":694,"name":"IPe08371e74877 category"},"status":"AVAILABLE","state":"ISSUED","provider":"PERSONAL","storage":{"id":18268,"name":"invoice-import-recipient-loc_1797505051873_T1"},"route":null,"service":null,"serviceCategory":null,"currentAssignee":null,"responsiblePerson":null,"nonSeries":false,"kitId":null,"kit":null,"hasKitDebt":false,"kitDebtId":null,"parameters":{},"description":"IPe08371e74877 description 1","assignments":[]}],"kits":[],"supplierInvoiceId":null}
+```

@@ -1,0 +1,65 @@
+{
+  "projectId": 1,
+  "remoteRunId": "batch-scope-dev-20261201-r2",
+  "environment": "dev",
+  "suite": "manual-input-batches",
+  "runName": "ERP dev — ретест попартійного обліку за уточненим контрактом, 01.12.2026",
+  "results": [
+    {
+      "testCaseId": "TC-MIB-SCOPE-UI-001",
+      "status": "PASS",
+      "executedAt": "2026-12-01T14:33:02",
+      "durationMs": 15553,
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-MIB-SCOPE-UI-003",
+      "status": "PASS",
+      "executedAt": "2026-12-01T14:33:24",
+      "durationMs": 13740,
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-MIB-SCOPE-UI-002",
+      "status": "PASS",
+      "executedAt": "2026-12-01T14:33:47",
+      "durationMs": 13080,
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-MIB-SCOPE-API-003",
+      "status": "PASS",
+      "executedAt": "2026-12-01T14:30:14",
+      "durationMs": 4282,
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-MIB-SCOPE-API-001",
+      "status": "PASS",
+      "executedAt": "2026-12-01T14:30:26",
+      "durationMs": 6922,
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-MIB-SCOPE-API-005",
+      "status": "PASS",
+      "executedAt": "2026-12-01T14:30:43",
+      "durationMs": 11198,
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-MIB-SCOPE-API-004",
+      "status": "PASS",
+      "executedAt": "2026-12-01T14:31:03",
+      "durationMs": 16119,
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-MIB-SCOPE-API-002",
+      "status": "PASS",
+      "executedAt": "2026-12-01T14:31:28",
+      "durationMs": 2481,
+      "errorMessage": null
+    }
+  ]
+}

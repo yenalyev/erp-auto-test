@@ -1,0 +1,18 @@
+# CPMA-6637 TCM evidence
+
+```json
+{
+  "runId": 747,
+  "matched": 3,
+  "created": 3,
+  "updated": 0,
+  "skippedManual": 0,
+  "skippedOutOfScope": 3,
+  "unmatched": [],
+  "outOfScope": [
+    "TC-EQU-SREQ-API-010",
+    "TC-EQU-SREQ-API-011",
+    "TC-EQU-SREQ-API-012"
+  ]
+}
+```

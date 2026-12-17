@@ -1,0 +1,16 @@
+{
+  "projectId": 1,
+  "remoteRunId": "receipt-documents-popup-04",
+  "runName": "receipt-documents-popup-04",
+  "environment": "dev",
+  "suite": "receipt-documents",
+  "results": [
+    {
+      "testCaseId": "TC-REL-DOCS-UI-008",
+      "status": "FAIL",
+      "durationMs": 15205,
+      "executedAt": "2026-12-15T17:54:42",
+      "errorMessage": "[The requested name action opens XLSX in a new tab] \r\nExpected size: 1 but was: 0 in:\r\n[]"
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+HTTP/1.1 200 OK
+Cache-Control=no-cache, no-store, max-age=0, must-revalidate
+Content-Length=669
+Content-Type=application/json
+Date=Tue, 01 Dec 2026 10:06:20 GMT
+Expires=0
+Pragma=no-cache
+Strict-Transport-Security=max-age=31536000 ; includeSubDomains
+Vary=Origin
+Vary=Access-Control-Request-Method
+Vary=Access-Control-Request-Headers
+X-Content-Type-Options=nosniff
+X-Frame-Options=DENY
+X-Xss-Protection=0
+
+{"id":758,"date":"2026-12-01","storage":{"id":14130,"name":null},"resource":{"id":15882,"name":null},"resourceNonSeries":false,"description":"erp-auto-test storage explicit-batch defect","amount":5.0,"type":"STORAGE","relocationId":null,"productionProcessId":null,"sender":null,"isProduced":true,"defectBatches":[{"batchUuid":"1b2c735f-044e-4a2c-a87b-c6b34346c662","batchNumber":"split-def-a-07c0adb0-603f-44a4-9cf7-84dbc6253db3","isProduced":false,"amount":2.0},{"batchUuid":"24da6212-2a89-4159-a06c-b20cc7a62840","batchNumber":"split-def-b-982e1e9a-9b34-49ce-8272-770ccb92251d","isProduced":false,"amount":3.0}],"writeOffAmount":0,"writeOffs":[],"attachmentUrl":null}

@@ -1,0 +1,338 @@
+{
+  "projectId": 1,
+  "remoteRunId": "supplier-invoices-full-dev-20261216-r1",
+  "runName": "supplier-invoices-full-dev-20261216-r1",
+  "environment": "dev",
+  "suite": "supplier-invoices",
+  "results": [
+    {
+      "testCaseId": "TC-SIF-API-027",
+      "status": "PASS",
+      "durationMs": 21269,
+      "executedAt": "2026-12-16T12:32:11",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-SIF-API-022",
+      "status": "PASS",
+      "durationMs": 9772,
+      "executedAt": "2026-12-16T12:30:22",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-SIF-API-019",
+      "status": "PASS",
+      "durationMs": 4125,
+      "executedAt": "2026-12-16T12:39:36",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-SIF-UI-004",
+      "status": "FAIL",
+      "durationMs": 6815,
+      "executedAt": "2026-12-16T12:44:36",
+      "errorMessage": "TEST DATA CONTRACT: тест надсилає застаріле provider=FUND; dev відхиляє підготовку HTTP 400, предметні перевірки не виконані. Доказ: docs/audits/2026-12-16/supplier-invoices-full-20261216-r1/provider-contract.md. [Response: {\"errors\":[{\"field\":\"items[0].provider\",\"messages\":[\"Некоректні дані запиту\"]}]}] \r\nExpecting actual:\r\n  400\r\nto be between:\r\n  [200, 299]\r\n"
+    },
+    {
+      "testCaseId": "TC-SIF-UI-018",
+      "status": "PASS",
+      "durationMs": 17781,
+      "executedAt": "2026-12-16T12:45:15",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-SIF-UI-011",
+      "status": "PASS",
+      "durationMs": 16890,
+      "executedAt": "2026-12-16T12:41:59",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-SIF-UI-001",
+      "status": "PASS",
+      "durationMs": 12377,
+      "executedAt": "2026-12-16T12:43:50",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-SIF-API-017",
+      "status": "PASS",
+      "durationMs": 5525,
+      "executedAt": "2026-12-16T12:37:55",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-SIF-UI-006",
+      "status": "PASS",
+      "durationMs": 13747,
+      "executedAt": "2026-12-16T12:42:55",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-SIF-API-001",
+      "status": "PASS",
+      "durationMs": 3328,
+      "executedAt": "2026-12-16T12:35:29",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-SIF-UI-005",
+      "status": "PASS",
+      "durationMs": 14707,
+      "executedAt": "2026-12-16T12:47:45",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-SIF-API-021",
+      "status": "PASS",
+      "durationMs": 9960,
+      "executedAt": "2026-12-16T12:38:14",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-SIF-UI-003",
+      "status": "PASS",
+      "durationMs": 14215,
+      "executedAt": "2026-12-16T12:48:52",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-SIF-API-023",
+      "status": "PASS",
+      "durationMs": 5532,
+      "executedAt": "2026-12-16T12:39:53",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-SIF-UI-016",
+      "status": "PASS",
+      "durationMs": 22736,
+      "executedAt": "2026-12-16T12:42:23",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-SIF-UI-008",
+      "status": "FAIL",
+      "durationMs": 8345,
+      "executedAt": "2026-12-16T12:45:42",
+      "errorMessage": "TEST DATA CONTRACT: тест надсилає застаріле provider=FUND; dev відхиляє підготовку HTTP 400, предметні перевірки не виконані. Доказ: docs/audits/2026-12-16/supplier-invoices-full-20261216-r1/provider-contract.md. [Response: {\"errors\":[{\"field\":\"kits[0].provider\",\"messages\":[\"Некоректні дані запиту\"]}]}] \r\nExpecting actual:\r\n  400\r\nto be between:\r\n  [200, 299]\r\n"
+    },
+    {
+      "testCaseId": "TC-SIF-API-009",
+      "status": "PASS",
+      "durationMs": 10238,
+      "executedAt": "2026-12-16T12:30:46",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-SIF-API-010",
+      "status": "FAIL",
+      "durationMs": 565,
+      "executedAt": "2026-12-16T12:35:18",
+      "errorMessage": "TEST DATA CONTRACT: тест надсилає застаріле provider=FUND; dev відхиляє підготовку HTTP 400, предметні перевірки не виконані. Доказ: docs/audits/2026-12-16/supplier-invoices-full-20261216-r1/provider-contract.md. [Response: {\"errors\":[{\"field\":\"items[0].provider\",\"messages\":[\"Некоректні дані запиту\"]}]}] \r\nExpecting actual:\r\n  400\r\nto be between:\r\n  [200, 299]\r\n"
+    },
+    {
+      "testCaseId": "TC-SIF-UI-010",
+      "status": "PASS",
+      "durationMs": 17472,
+      "executedAt": "2026-12-16T12:43:21",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-SIF-API-015",
+      "status": "FAIL",
+      "durationMs": 1111,
+      "executedAt": "2026-12-16T12:29:32",
+      "errorMessage": "TEST DATA CONTRACT: тест надсилає застаріле provider=FUND; dev відхиляє підготовку HTTP 400, предметні перевірки не виконані. Доказ: docs/audits/2026-12-16/supplier-invoices-full-20261216-r1/provider-contract.md. [Response: {\"errors\":[{\"field\":\"items[0].provider\",\"messages\":[\"Некоректні дані запиту\"]}]}] \r\nExpecting actual:\r\n  400\r\nto be between:\r\n  [200, 299]\r\n"
+    },
+    {
+      "testCaseId": "TC-SIF-API-002",
+      "status": "PASS",
+      "durationMs": 2590,
+      "executedAt": "2026-12-16T12:36:51",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-SIF-UI-009",
+      "status": "PASS",
+      "durationMs": 19331,
+      "executedAt": "2026-12-16T12:45:58",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-SIF-API-004",
+      "status": "PASS",
+      "durationMs": 3519,
+      "executedAt": "2026-12-16T12:33:47",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-SIF-API-006",
+      "status": "PASS",
+      "durationMs": 3557,
+      "executedAt": "2026-12-16T12:40:17",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-SIF-API-024",
+      "status": "PASS",
+      "durationMs": 7574,
+      "executedAt": "2026-12-16T12:39:13",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-SIF-API-003",
+      "status": "PASS",
+      "durationMs": 5149,
+      "executedAt": "2026-12-16T12:33:22",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-SIF-API-026",
+      "status": "PASS",
+      "durationMs": 15518,
+      "executedAt": "2026-12-16T12:34:15",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-SIF-API-011",
+      "status": "PASS",
+      "durationMs": 6321,
+      "executedAt": "2026-12-16T12:37:11",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-SIF-UI-013",
+      "status": "PASS",
+      "durationMs": 17976,
+      "executedAt": "2026-12-16T12:41:34",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-SIF-API-013",
+      "status": "PASS",
+      "durationMs": 4413,
+      "executedAt": "2026-12-16T12:31:41",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-SIF-UI-015",
+      "status": "PASS",
+      "durationMs": 18185,
+      "executedAt": "2026-12-16T12:46:51",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-SIF-API-005",
+      "status": "PASS",
+      "durationMs": 6587,
+      "executedAt": "2026-12-16T12:41:14",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-SIF-API-018",
+      "status": "PASS",
+      "durationMs": 4675,
+      "executedAt": "2026-12-16T12:34:55",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-SIF-API-008",
+      "status": "PASS",
+      "durationMs": 14559,
+      "executedAt": "2026-12-16T12:29:48",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-SIF-UI-012",
+      "status": "PASS",
+      "durationMs": 18552,
+      "executedAt": "2026-12-16T12:46:25",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-SIF-API-016",
+      "status": "PASS",
+      "durationMs": 4867,
+      "executedAt": "2026-12-16T12:32:55",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-SIF-API-025",
+      "status": "PASS",
+      "durationMs": 13030,
+      "executedAt": "2026-12-16T12:36:20",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-SIF-API-020",
+      "status": "PASS",
+      "durationMs": 9397,
+      "executedAt": "2026-12-16T12:31:15",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-SIF-UI-002",
+      "status": "PASS",
+      "durationMs": 14292,
+      "executedAt": "2026-12-16T12:44:50",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-SIF-UI-017",
+      "status": "PASS",
+      "durationMs": 16820,
+      "executedAt": "2026-12-16T12:44:10",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-SIF-API-007",
+      "status": "PASS",
+      "durationMs": 6542,
+      "executedAt": "2026-12-16T12:40:37",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-SIF-API-029",
+      "status": "PASS",
+      "durationMs": 7938,
+      "executedAt": "2026-12-16T12:35:50",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-SIF-API-012",
+      "status": "FAIL",
+      "durationMs": 673,
+      "executedAt": "2026-12-16T12:37:42",
+      "errorMessage": "TEST DATA CONTRACT: тест надсилає застаріле provider=FUND; dev відхиляє підготовку HTTP 400, предметні перевірки не виконані. Доказ: docs/audits/2026-12-16/supplier-invoices-full-20261216-r1/provider-contract.md. [Response: {\"errors\":[{\"field\":\"kits[0].provider\",\"messages\":[\"Некоректні дані запиту\"]}]}] \r\nExpecting actual:\r\n  400\r\nto be between:\r\n  [200, 299]\r\n"
+    },
+    {
+      "testCaseId": "TC-SIF-API-028",
+      "status": "PASS",
+      "durationMs": 19123,
+      "executedAt": "2026-12-16T12:38:39",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-SIF-UI-007",
+      "status": "PASS",
+      "durationMs": 15914,
+      "executedAt": "2026-12-16T12:48:16",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-SIF-UI-014",
+      "status": "PASS",
+      "durationMs": 15217,
+      "executedAt": "2026-12-16T12:47:17",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-SIF-API-014",
+      "status": "FAIL",
+      "durationMs": 649,
+      "executedAt": "2026-12-16T12:41:01",
+      "errorMessage": "TEST DATA CONTRACT: тест надсилає застаріле provider=FUND; dev відхиляє підготовку HTTP 400, предметні перевірки не виконані. Доказ: docs/audits/2026-12-16/supplier-invoices-full-20261216-r1/provider-contract.md. [Response: {\"errors\":[{\"field\":\"items[0].provider\",\"messages\":[\"Некоректні дані запиту\"]}]}] \r\nExpecting actual:\r\n  400\r\nto be between:\r\n  [200, 299]\r\n"
+    }
+  ]
+}

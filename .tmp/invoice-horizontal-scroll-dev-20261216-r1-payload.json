@@ -1,0 +1,58 @@
+{
+  "projectId": 1,
+  "remoteRunId": "invoice-horizontal-scroll-dev-20261216-r1",
+  "runName": "invoice-horizontal-scroll-dev-20261216-r1",
+  "environment": "dev",
+  "suite": "supplier-invoices",
+  "results": [
+    {
+      "testCaseId": "TC-SIF-UI-019",
+      "status": "SKIPPED",
+      "durationMs": 2,
+      "executedAt": "2026-12-16T14:34:43",
+      "errorMessage": "Cannot invoke \"com.microsoft.playwright.BrowserContext.newPage()\" because \"this.browserContext\" is null"
+    },
+    {
+      "testCaseId": "TC-SIF-API-008",
+      "status": "SKIPPED",
+      "durationMs": 11,
+      "executedAt": "2026-12-16T14:34:43",
+      "errorMessage": "No such host is known (dev.cukerochka.sbs)"
+    },
+    {
+      "testCaseId": "TC-SIF-UI-001",
+      "status": "SKIPPED",
+      "durationMs": 1,
+      "executedAt": "2026-12-16T14:34:43",
+      "errorMessage": "PlaywrightSessionProvider is not initialised. Make sure Chromium is installed: mvn exec:java@install-chromium"
+    },
+    {
+      "testCaseId": "TC-SIF-API-007",
+      "status": "SKIPPED",
+      "durationMs": 2,
+      "executedAt": "2026-12-16T14:34:43",
+      "errorMessage": "Supplier invoice cleanup failed"
+    },
+    {
+      "testCaseId": "TC-SIF-API-001",
+      "status": "SKIPPED",
+      "durationMs": 2,
+      "executedAt": "2026-12-16T14:34:43",
+      "errorMessage": "Supplier invoice cleanup failed"
+    },
+    {
+      "testCaseId": "TC-SIF-UI-020",
+      "status": "SKIPPED",
+      "durationMs": 2,
+      "executedAt": "2026-12-16T14:34:43",
+      "errorMessage": "PlaywrightSessionProvider is not initialised. Make sure Chromium is installed: mvn exec:java@install-chromium"
+    },
+    {
+      "testCaseId": "TC-SIF-API-003",
+      "status": "SKIPPED",
+      "durationMs": 2,
+      "executedAt": "2026-12-16T14:34:43",
+      "errorMessage": "No such host is known (dev.cukerochka.sbs)"
+    }
+  ]
+}

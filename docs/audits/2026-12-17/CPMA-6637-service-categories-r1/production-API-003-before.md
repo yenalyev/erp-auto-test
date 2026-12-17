@@ -1,0 +1,50 @@
+# CPMA-6637 TCM evidence
+
+```json
+{
+  "id": 3034,
+  "testId": "TC-EQU-SCAT-API-003",
+  "title": "Змішане призначення та очищення змінює лише позначені одиниці",
+  "description": "CPMA-6637; REQ-EQU-SCAT/AC-07; src/test/java/com/erp/tests/functional/equipment/ServiceCategoryApiTest.java#mixedAssignAndClearOnlyTouchMarkedUnits. Поведінка з погодженого опису; assert не узгоджується з дефектом. Додаткові зв’язки AC у звіті.",
+  "priority": "HIGH",
+  "severity": "MAJOR",
+  "status": "ACTIVE",
+  "testType": "FUNCTIONAL",
+  "preconditions": "ERP dev. ADMIN готує власні локації/служби/майно; scoped actors для перевірки прав.",
+  "testData": null,
+  "expectedResult": "Змішане призначення та очищення змінює лише позначені одиниці",
+  "tags": null,
+  "author": "ai-mcp",
+  "jiraIssueKey": null,
+  "dependencies": null,
+  "automation": true,
+  "apiAutomationIds": [
+    "TC-EQU-SCAT-API-003"
+  ],
+  "uiAutomationIds": [],
+  "parameterized": false,
+  "executionStatus": "PASS",
+  "executionStatusSource": "AUTO",
+  "executionStatusAt": "2026-12-17T16:54:08",
+  "executionStatusComment": null,
+  "acceptanceCriterionId": 1334,
+  "acId": "AC-07",
+  "featureDbId": 239,
+  "featureId": "REQ-EQU-SCAT",
+  "featureTitle": "CPMA-6637: Категорії служби для позначеного майна",
+  "steps": [
+    {
+      "stepOrder": 1,
+      "actionText": "Підготувати ізольовані дані та виконати mixedAssignAndClearOnlyTouchMarkedUnits",
+      "expectedText": "Змішане призначення та очищення змінює лише позначені одиниці"
+    },
+    {
+      "stepOrder": 2,
+      "actionText": "Перевірити повторні GET, контроль та cleanup.",
+      "expectedText": "Правильна категорія; сторонні поля/сутності незмінні; власні дані прибрані, локації архівовані."
+    }
+  ],
+  "createdAt": "2026-12-17T14:49:59.116791",
+  "updatedAt": "2026-12-17T15:05:10.264665"
+}
+```

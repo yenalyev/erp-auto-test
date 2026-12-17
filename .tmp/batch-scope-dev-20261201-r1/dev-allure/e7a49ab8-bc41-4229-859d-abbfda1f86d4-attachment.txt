@@ -1,0 +1,16 @@
+HTTP/1.1 200 OK
+Cache-Control=no-cache, no-store, max-age=0, must-revalidate
+Content-Length=383
+Content-Type=application/json
+Date=Tue, 01 Dec 2026 10:09:10 GMT
+Expires=0
+Pragma=no-cache
+Strict-Transport-Security=max-age=31536000 ; includeSubDomains
+Vary=Origin
+Vary=Access-Control-Request-Method
+Vary=Access-Control-Request-Headers
+X-Content-Type-Options=nosniff
+X-Frame-Options=DENY
+X-Xss-Protection=0
+
+{"id":"de32bc5c-f1e1-4820-8fc1-0c0dc3571763","firstName":"Autotest","lastName":"BUSINESS_UNIT_OWNER","rank":null,"enabled":true,"username":"autotest-business-unit-owner-1cc8938788b3","createdTimestamp":"2026-12-01T10:07:51.396Z","businessUnit":"Тестовий підрозділ","notes":"Тестовий профіль","lastActivityAt":"2026-12-01T10:08:12.531653Z","grants":[]}

@@ -1,0 +1,64 @@
+{
+  "remoteRunId": "location-provider-dev-20261215-r2",
+  "runName": "Location provider — dev location-provider-dev-20261215-r2",
+  "environment": "dev",
+  "suite": "location-provider",
+  "results": [
+    {
+      "testCaseId": "TC-LOC-PROVIDER-UI-002",
+      "status": "PASS",
+      "durationMs": 7259,
+      "executedAt": "2026-12-15T11:49:55",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-LOC-PROVIDER-API-002",
+      "status": "PASS",
+      "durationMs": 6703,
+      "executedAt": "2026-12-15T11:49:14",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-LOC-PROVIDER-API-006",
+      "status": "PASS",
+      "durationMs": 1494,
+      "executedAt": "2026-12-15T11:48:27",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-LOC-PROVIDER-API-005",
+      "status": "PASS",
+      "durationMs": 3670,
+      "executedAt": "2026-12-15T11:48:18",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-LOC-PROVIDER-API-001",
+      "status": "PASS",
+      "durationMs": 4988,
+      "executedAt": "2026-12-15T11:48:33",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-LOC-PROVIDER-API-003",
+      "status": "PASS",
+      "durationMs": 4072,
+      "executedAt": "2026-12-15T11:49:05",
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-LOC-PROVIDER-API-004",
+      "status": "FAIL",
+      "durationMs": 14016,
+      "executedAt": "2026-12-15T11:48:45",
+      "errorMessage": "Test setup error: initial control snapshot was captured before asynchronous StorageHierarchyHolder hydrated milInfo (StorageFacade adds this derived view on GET). Persisted fields were unchanged. r3 waits for hierarchy readiness before exact snapshots. Original: \r\nexpected: {\"accessMode\"=\"FULL_ACCESS\", \"active\"=true, \"alias\"=null, \"docsTracking\"=false, \"docsTrackingFrom\"=null, \"docsWriteOffUncovered\"=false, \"features\"=[\"RELOCATIONS\", \"EQUIPMENT\"], \"id\"=16599, \"identifierNumber\"=null, \"items\"=[], \"kind\"=\"LOCATION\", \"milInfo\"=null, \"milUnitNumber\"=null, \"milUnitType\"=null, \"name\"=\"loc-provider-control-loc_1797328125039_T3\", \"nameForInvoices\"=null, \"parent\"={\"id\"=16597, \"name\"=\"loc-provider-parent-loc_1797328124375_T3\"}, \"provider\"=null, \"relation\"=\"INTERNAL\", \"updatedAt\"=\"2026-12-15T09:48:45.075329Z\", \"updatedBy\"=\"vector\"}\r\n but was: {\"accessMode\"=\"FULL_ACCESS\", \"active\"=true, \"alias\"=null, \"docsTracking\"=false, \"docsTrackingFrom\"=null, \"docsWriteOffUncovered\"=false, \"features\"=[\"RELOCATIONS\", \"EQUIPMENT\"], \"id\"=16599, \"identifierNumber\"=null, \"items\"=[], \"kind\"=\"LOCATION\", \"milInfo\"={\"batalion\"=null, \"bryhada\"=null, \"hrupa\"=null, \"id\"=16599, \"korpus\"=null, \"milUnitType\"=null, \"name\"=\"loc-provider-control-loc_1797328125039_T3\", \"polk\"=null, \"rota\"=null, \"vzvod\"=null}, \"milUnitNumber\"=null, \"milUnitType\"=null, \"name\"=\"loc-provider-control-loc_1797328125039_T3\", \"nameForInvoices\"=null, \"parent\"={\"id\"=16597, \"name\"=\"loc-provider-parent-loc_1797328124375_T3\"}, \"provider\"=null, \"relation\"=\"INTERNAL\", \"updatedAt\"=\"2026-12-15T09:48:45.075329Z\", \"updatedBy\"=\"vector\"}"
+    },
+    {
+      "testCaseId": "TC-LOC-PROVIDER-UI-001",
+      "status": "PASS",
+      "durationMs": 23832,
+      "executedAt": "2026-12-15T11:49:26",
+      "errorMessage": null
+    }
+  ]
+}

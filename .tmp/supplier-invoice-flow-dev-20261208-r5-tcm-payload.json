@@ -1,0 +1,23 @@
+{
+  "projectId": 1,
+  "remoteRunId": "supplier-invoice-flow-dev-20261208-r5",
+  "runName": "supplier-invoice-flow-dev-20261208-r5",
+  "environment": "dev",
+  "suite": "supplier-invoices",
+  "results": [
+    {
+      "testCaseId": "TC-SIF-API-015",
+      "status": "FAIL",
+      "durationMs": 2755,
+      "executedAt": "2026-12-08T10:47:53",
+      "errorMessage": "[Ambiguous model-only candidates require explicit selection] \r\nexpected: 0.0\r\n but was: 1.0"
+    },
+    {
+      "testCaseId": "TC-SIF-UI-008",
+      "status": "FAIL",
+      "durationMs": 16252,
+      "executedAt": "2026-12-08T10:48:11",
+      "errorMessage": "Locator expected to contain text: IP92eb3e262c0d Живлення\nReceived: Документи надходження П-32402Закрито за документамиinvoice-import-control-loc_1796719691697_T1 · invoice-import-recipient-loc_1796719691370_T1 · 08.12.2026 · № накладної IP92eb3e262c0d-equipmentФактично прийнятоIP92eb3e262c0d ui kitМайно · комплект · Інв. № KIT-2026-0014 · S/N IP92eb3e262c0d-KIT · 1 шт.1 з 1 покритоПрийняти складовуШаблон «IP92eb3e262c0d ui kit» · версія 1Модуль · IP92eb3e262c0d Модуль · Інв. № EQ-2026-1819 · S/N IP92eb3e262c0d-MПрийнятоЖивленняОчікуєтьсяПов’язані накладніIP92eb3e262c0d-ui-kitВнесеноClose\n\nCall log:\n  - Locator.expect with timeout 5000ms\n  - waiting for locator(\"internal:attr=[data-testid=\\\"receipt-documents-dialog\\\"]\")\n    9 × locator resolved to <div role=\"dialog\" tabindex=\"-1\" id=\"radix-_r_1v_\" data-state=\"open\" aria-labelledby=\"radix-_r_20_\" aria-describedby=\"radix-_r_21_\" data-testid=\"receipt-documents-dialog\" class=\"fixed left-[50%] top-[50%] z-50 grid w-full translate-x-[-50%] translate-y-[-50%] gap-4 border bg-background p-6 shadow-lg duration-200 data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 data-[st…>…</div>\n      - unexpected value \"Документи надходження П-32402Закрито за документамиinvoice-import-control-loc_1796719691697_T1 · invoice-import-recipient-loc_1796719691370_T1 · 08.12.2026 · № накладної IP92eb3e262c0d-equipmentФактично прийнятоIP92eb3e262c0d ui kitМайно · комплект · Інв. № KIT-2026-0014 · S/N IP92eb3e262c0d-KIT · 1 шт.1 з 1 покритоПрийняти складовуШаблон «IP92eb3e262c0d ui kit» · версія 1Модуль · IP92eb3e262c0d Модуль · Інв. № EQ-2026-1819 · S/N IP92eb3e262c0d-MПрийнятоЖивленняОчікуєтьсяПов’язані накладніIP92eb3e262c0d-ui-kitВнесеноClose\""
+    }
+  ]
+}

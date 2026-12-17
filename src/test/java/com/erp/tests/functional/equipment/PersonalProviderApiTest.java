@@ -48,43 +48,123 @@ public class PersonalProviderApiTest extends BaseFunctionalTest {
         assertThat(response.statusCode()).as(response.asString()).isIn(403,404);
     }
     @Test @TestCaseId("TC-EQU-PERSONAL-API-004")
-    @Description("Два прогріті клієнти і barrier: сумісні авто номери та конфлікт одного ручного номера. HTTP overlap не доводить перекриття транзакцій БД.")
+    @Description("Два користувачі одночасно POST multipart request: PERSONAL count=1, різні назви, один ручний inventoryNumber. Очікується 201 + 400/409 з поясненням; відомий дефект до CPMA-6665: 500 Something went wrong. HTTP overlap не доводить overlap транзакцій БД.")
     public void concurrentPersonalReceiptsKeepUniqueNumbers() throws Exception {
-        var clients=List.of(apiExecutor,new ApiExecutor(new SessionClient(),authService));
-        clients.forEach(c->ok(c.execute(EQUIPMENT_CATEGORY_GET_BY_ID,UserRole.ADMIN,null,d.category())));
-        for(boolean conflict:List.of(false,true)) {
-            var before=d.registry(d.recipient());
-            var requests=new ArrayList<Map<String,Object>>();var names=new LinkedHashMap<String,String>();
-            for(int i=0;i<2;i++) {
-                var item=d.item("race-"+conflict+"-"+i,"PERSONAL");
-                if(conflict)item.put("inventoryNumber",d.marker()+"-MANUAL");
-                names.put(item.get("name").toString(),"PERSONAL");requests.add(d.ordinary(List.of(item)));
+        concurrentReceipts(true,false,false);
+    }
+    @Test @TestCaseId("TC-EQU-PERSONAL-API-005")
+    @Description("Конфліктний multipart має спочатку незалежну вільну позицію, потім спільний ручний номер: rollback усього отримання. GET майна, реєстру отримань і залишків після обох відповідей.")
+    public void rejectedConcurrentReceiptRollsBackAllPositions() throws Exception {
+        concurrentReceipts(true,true,false);
+    }
+    @Test @TestCaseId("TC-EQU-PERSONAL-API-006")
+    @Description("Два користувачі одночасно POST multipart PERSONAL з різними вільними ручними inventoryNumber; точні name, serialNumber, description, category, provider та storage після GET.")
+    public void concurrentDistinctManualNumbersPersistIndependently() throws Exception {
+        concurrentReceipts(false,false,false);
+    }
+    @Test @TestCaseId("TC-EQU-PERSONAL-API-007")
+    @Description("Суміжна регресія: два конкурентні отримання з порожнім inventoryNumber генерують різні номери, кожне з власними даними; контроль незмінний.")
+    public void concurrentAutomaticNumbersRemainUnique() throws Exception {
+        concurrentReceipts(false,false,true);
+    }
+
+    private record Call(long start,long end,Response response) {}
+
+    @Step("Два прогріті користувачі, barrier та перевірка атомарності після конкурентних multipart POST")
+    private void concurrentReceipts(boolean conflict,boolean companion,boolean automatic) throws Exception {
+        d.catalog.bindOwner(getPlaywrightSessionProvider());
+        // The owner binding lives on apiExecutor; use a separate admin client.
+        var clients=List.of(new ApiExecutor(new SessionClient(),authService),apiExecutor);
+        var roles=List.of(UserRole.ADMIN,UserRole.DYNAMIC_LOCATION_OWNER);
+        for(int i=0;i<2;i++)ok(clients.get(i).execute(USER_GET_ME,roles.get(i),null));
+        var before=d.registry(d.recipient());var receiptsBefore=d.receipts();
+        var requests=new ArrayList<Map<String,Object>>();
+        for(int i=0;i<2;i++) {
+            var item=d.item("race-"+i,"PERSONAL");
+            item.put("inventoryNumber",automatic?"":d.marker()+(conflict?"-MANUAL":"-MANUAL-"+i));
+            item.put("serialNumber",d.marker()+"-SERIAL-"+i);
+            item.put("description",d.marker()+" description "+i);
+            var items=new ArrayList<Map<String,Object>>();
+            if(companion) {
+                var independent=d.item("independent-"+i,"PERSONAL");
+                independent.put("inventoryNumber",d.marker()+"-FREE-"+i);
+                independent.put("serialNumber",d.marker()+"-FREE-SERIAL-"+i);
+                independent.put("description",d.marker()+" independent description "+i);items.add(independent);
             }
-            var barrier=new CyclicBarrier(2);
-            record Call(long start,long end,Response response){}
-            try(var pool=Executors.newFixedThreadPool(2)) {
-                var futures=new ArrayList<Future<Call>>();
-                for(int i=0;i<2;i++) {final int index=i;futures.add(pool.submit(()->{
-                    barrier.await(15,TimeUnit.SECONDS);long start=System.nanoTime();
-                    var response=clients.get(index).executeEquipmentReceipt(requests.get(index),UserRole.ADMIN);
-                    long end=System.nanoTime();
-                    // Track before any assertion, including unexpectedly accepted conflicts.
-                    synchronized(d){d.trackEquipmentReceipt(response);}
-                    return new Call(start,end,response);
-                }));}
-                var a=futures.get(0).get(90,TimeUnit.SECONDS);var b=futures.get(1).get(90,TimeUnit.SECONDS);
-                double overlap=(Math.min(a.end,b.end)-Math.max(a.start,b.start))/1e6;
-                Allure.addAttachment("Personal receipt concurrency","conflict="+conflict+"; a="+a.start+".."+a.end+"; b="+b.start+".."+b.end+"; overlapMs="+overlap+"\n"+a.response.asString()+"\n"+b.response.asString());
-                assertThat(overlap).isPositive();var responses=List.of(a.response,b.response);
-                int expected=conflict?1:2;
-                assertThat(responses.stream().filter(r->r.statusCode()/100==2).count()).isEqualTo(expected);
-                for(var response:responses) {
-                    if(response.statusCode()/100==2)d.assertUnits(response,names,1);
-                    else assertThat(response.statusCode()).as(response.asString()).isIn(400,409);
+            items.add(item);var request=d.ordinary(items);
+            request.put("invoiceNumber",d.marker()+"-receipt-"+i);requests.add(request);
+        }
+        Allure.addAttachment("Personal race initial snapshot and payloads","application/json",
+                new com.google.gson.Gson().toJson(Map.of("equipment",before,"receipts",receiptsBefore,"requests",requests)),".json");
+        var barrier=new CyclicBarrier(2);var calls=new ArrayList<Call>();
+        try(var pool=Executors.newFixedThreadPool(2)) {
+            var futures=new ArrayList<Future<Call>>();
+            for(int i=0;i<2;i++) {final int index=i;futures.add(pool.submit(()->{
+                barrier.await(15,TimeUnit.SECONDS);long start=System.nanoTime();
+                var response=clients.get(index).executeEquipmentReceipt(requests.get(index),roles.get(index));
+                long end=System.nanoTime();
+                synchronized(d){d.trackEquipmentReceipt(response);}
+                return new Call(start,end,response);
+            }));}
+            for(var future:futures)calls.add(future.get(90,TimeUnit.SECONDS));
+        }
+        var a=calls.get(0);var b=calls.get(1);
+        double overlap=(Math.min(a.end,b.end)-Math.max(a.start,b.start))/1e6;
+        Allure.addAttachment("Personal receipt concurrency","conflict="+conflict+"; companion="+companion+
+                "; automatic="+automatic+"; a="+a.start+".."+a.end+"; b="+b.start+".."+b.end+"; overlapMs="+overlap+
+                "\nstatusA="+a.response.statusCode()+"; statusB="+b.response.statusCode()+"\n"+a.response.asString()+"\n"+b.response.asString());
+        var softly=new org.assertj.core.api.SoftAssertions();
+        softly.assertThat(overlap).as("HTTP requests overlap").isPositive();
+        int expectedReceipts=conflict?1:2;int positions=companion?2:1;
+        softly.assertThat(calls.stream().filter(c->c.response.statusCode()==201).count()).as("Successful receipts").isEqualTo(expectedReceipts);
+        var expectedIds=new ArrayList<Long>();var acceptedInvoiceNumbers=new ArrayList<String>();
+        for(int i=0;i<2;i++) {
+            var response=calls.get(i).response;
+            var items=(List<Map<String,Object>>)requests.get(i).get("items");
+            if(response.statusCode()/100==2) {
+                softly.assertThat(response.statusCode()).isEqualTo(201);
+                d.assertUnits(response,items.stream().collect(java.util.stream.Collectors.toMap(
+                        item->item.get("name").toString(),item->"PERSONAL")),positions);
+                var units=response.jsonPath().<Map<String,Object>>getList("equipments");
+                for(var row:units) {
+                    long id=number(row.get("id"));expectedIds.add(id);
+                    var saved=d.unit(id).jsonPath().<String,Object>getMap("");
+                    var expected=items.stream().filter(item->item.get("name").equals(saved.get("name"))).findFirst().orElseThrow();
+                    for(String key:List.of("name","serialNumber","description"))
+                        if(expected.containsKey(key))softly.assertThat(saved.get(key)).as("Persisted %s of %s",key,id).isEqualTo(expected.get(key));
+                    if(!automatic)softly.assertThat(saved.get("inventoryNumber")).isEqualTo(expected.get("inventoryNumber"));
                 }
-                var after=d.registry(d.recipient());assertThat(after).hasSize(before.size()+expected);
-                assertThat(after.stream().map(row->row.get("inventoryNumber")).toList()).doesNotHaveDuplicates();d.assertIsolation();
+                acceptedInvoiceNumbers.add(requests.get(i).get("invoiceNumber").toString());
+            } else {
+                softly.assertThat(response.statusCode()).as(response.asString()).isIn(400,409);
+                String message=response.asString().toLowerCase(Locale.ROOT);
+                softly.assertThat(message).as("Conflict explains inventory number already used")
+                        .containsPattern("(інвентарн|inventory)").containsPattern("(вже|уже|already|taken|використову|зайнят|exists)");
+                for(var item:items)softly.assertThat(d.modelsNamed(item.get("name").toString())).as("No model from rejected receipt").isEmpty();
             }
         }
+        // Read all state even if the rejected response was 500: HTTP failure must not hide rollback evidence.
+        var after=d.registry(d.recipient());var receiptsAfter=d.receipts();
+        softly.assertThat(after).as("Exact equipment stock delta").hasSize(before.size()+expectedReceipts*positions);
+        softly.assertThat(after).containsAll(before);
+        var added=after.stream().filter(row->before.stream().noneMatch(old->old.get("id").equals(row.get("id")))).toList();
+        added.forEach(row->d.trackEquipment(number(row.get("id"))));
+        softly.assertThat(added.stream().map(row->number(row.get("id"))).toList()).containsExactlyInAnyOrderElementsOf(expectedIds);
+        softly.assertThat(after.stream().map(row->row.get("inventoryNumber")).toList()).doesNotHaveDuplicates();
+        softly.assertThat(receiptsAfter).hasSize(receiptsBefore.size()+expectedReceipts).containsAll(receiptsBefore);
+        var addedReceipts=receiptsAfter.stream().filter(row->receiptsBefore.stream().noneMatch(old->old.get("id").equals(row.get("id")))).toList();
+        softly.assertThat(addedReceipts.stream().map(row->row.get("invoiceNumber").toString()).toList()).containsExactlyInAnyOrderElementsOf(acceptedInvoiceNumbers);
+        var receiptEquipment=new ArrayList<Long>();
+        for(var receipt:addedReceipts) {
+            var units=(List<Map<String,Object>>)receipt.get("equipmentItems");
+            softly.assertThat(units).hasSize(positions);
+            units.forEach(unit->receiptEquipment.add(number(unit.get("id"))));
+        }
+        softly.assertThat(receiptEquipment).containsExactlyInAnyOrderElementsOf(expectedIds);
+        d.assertIsolation();
+        Allure.addAttachment("Personal race persisted invariants","equipmentBefore="+before.size()+"; equipmentAfter="+after.size()+
+                "; receiptsBefore="+receiptsBefore.size()+"; receiptsAfter="+receiptsAfter.size()+"; expectedEquipmentIds="+expectedIds+
+                "; receiptEquipmentIds="+receiptEquipment+"; control and resource stock unchanged");
+        softly.assertAll();
     }
 }

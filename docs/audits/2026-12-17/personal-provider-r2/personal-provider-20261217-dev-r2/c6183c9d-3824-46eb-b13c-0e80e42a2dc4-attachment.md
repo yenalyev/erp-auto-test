@@ -1,0 +1,5 @@
+# EQUIPMENT_MODEL_ARCHIVE
+
+```
+
+```

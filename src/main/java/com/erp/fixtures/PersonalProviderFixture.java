@@ -3,6 +3,7 @@ package com.erp.fixtures;
 import com.erp.api.clients.ApiExecutor;
 import com.erp.test_context.TestContext;
 import io.qameta.allure.Step;
+import io.qameta.allure.Allure;
 import io.restassured.response.Response;
 import java.util.*;
 import static com.erp.api.endpoints.ApiEndpointDefinition.*;
@@ -31,8 +32,19 @@ public class PersonalProviderFixture extends KitReceiptFixture {
     }
     public Response unit(long id) { return ok(call(EQUIPMENT_GET_BY_ID,null,id)); }
     public List<Map<String,Object>> registry(long storage) {
-        return ok(api.executeWithQueryParams(EQUIPMENT_GET_PAGE,com.erp.enums.UserRole.ADMIN,
-                Map.of("storageIds",storage,"size",100))).jsonPath().getList("content");
+        var response=ok(api.executeWithQueryParams(EQUIPMENT_GET_PAGE,com.erp.enums.UserRole.ADMIN,
+                Map.of("storageIds",storage,"size",100)));
+        Allure.addAttachment("Personal registry "+storage,"application/json",response.asString(),".json");
+        assertThat(response.jsonPath().getLong("page.totalElements")).isLessThanOrEqualTo(100);
+        return response.jsonPath().getList("content");
+    }
+    @Step("Повторний GET реєстру отримань власної локації")
+    public List<Map<String,Object>> receipts() {
+        var response=ok(api.executeWithQueryParams(RELOCATION_GET_PAGE,com.erp.enums.UserRole.ADMIN,
+                Map.of("receiverIds",recipient(),"size",100)));
+        Allure.addAttachment("Personal receipts readback","application/json",response.asString(),".json");
+        assertThat(response.jsonPath().getLong("page.totalElements")).isLessThanOrEqualTo(100);
+        return response.jsonPath().getList("content");
     }
     @Step("Повторний GET: кожна одиниця має точне джерело, локацію й унікальний номер")
     public void assertUnits(Response response,Map<String,String> providers,int count) {

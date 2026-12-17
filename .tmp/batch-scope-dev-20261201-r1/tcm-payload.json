@@ -1,0 +1,65 @@
+{
+  "projectId": 1,
+  "remoteRunId": "batch-scope-dev-20261201-r1",
+  "environment": "dev",
+  "suite": "manual-input-batches",
+  "runName": "ERP dev — попартійний облік у батьківській локації, 01.12.2026",
+  "results": [
+    {
+      "testCaseId": "TC-MIB-SCOPE-UI-001",
+      "status": "PASS",
+      "executedAt": "2026-12-01T12:09:14",
+      "durationMs": 14634,
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-MIB-SCOPE-UI-002",
+      "status": "PASS",
+      "executedAt": "2026-12-01T12:09:35",
+      "durationMs": 12932,
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-MIB-SCOPE-UI-003",
+      "status": "FAIL",
+      "executedAt": "2026-12-01T12:09:55",
+      "durationMs": 14238,
+      "errorMessage": "Locator expected to have count: 2\nReceived: 0\n\nCall log:\n  - Locator.expect with timeout 5000ms\n  - waiting for getByRole(AriaRole.DIALOG).getByRole(AriaRole.RADIO)\n    9 × locator resolved to 0 elements\n      - unexpected value \"0\""
+    },
+    {
+      "testCaseId": "TC-MIB-SCOPE-API-003",
+      "status": "FAIL",
+      "executedAt": "2026-12-01T12:06:31",
+      "durationMs": 1546,
+      "errorMessage": "[Ordinary active child 14138 is neither a crew nor a fly point; resource 15885] \nExpecting UnmodifiableList:\n  []\nto contain:\n  [15885L]\nbut could not find the following element(s):\n  [15885L]"
+    },
+    {
+      "testCaseId": "TC-MIB-SCOPE-API-001",
+      "status": "PASS",
+      "executedAt": "2026-12-01T12:06:40",
+      "durationMs": 7725,
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-MIB-SCOPE-API-005",
+      "status": "PASS",
+      "executedAt": "2026-12-01T12:06:58",
+      "durationMs": 12030,
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-MIB-SCOPE-API-004",
+      "status": "PASS",
+      "executedAt": "2026-12-01T12:07:18",
+      "durationMs": 16443,
+      "errorMessage": null
+    },
+    {
+      "testCaseId": "TC-MIB-SCOPE-API-002",
+      "status": "PASS",
+      "executedAt": "2026-12-01T12:07:42",
+      "durationMs": 2704,
+      "errorMessage": null
+    }
+  ]
+}
