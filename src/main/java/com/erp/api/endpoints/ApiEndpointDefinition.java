@@ -3258,6 +3258,11 @@ public enum ApiEndpointDefinition {
             "Ungroup equipment kit", null, new TypeReference<Map<String, Object>>() {}, null
     ),
 
+    EQUIPMENT_KIT_TAKE_OUT(
+            "/api/v1/equipment/kits/{id}/take-out", Method.POST, null,
+            "Take owned parts out of equipment kit", null, new TypeReference<Map<String, Object>>() {}, null
+    ),
+
     EQUIPMENT_CATEGORY_GET_ALL(
             "/api/v1/equipment-categories",
             Method.GET,

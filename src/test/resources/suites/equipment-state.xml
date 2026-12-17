@@ -1,0 +1,16 @@
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<!-- Maintained CPMA-1290 state and kit invariant suite. ERP environment remains dev. -->
+<suite name="Equipment state" parallel="none" verbose="1">
+    <listeners>
+        <listener class-name="com.erp.listeners.TestCaseIdListener"/>
+        <listener class-name="com.erp.listeners.RunProgressListener"/>
+        <listener class-name="com.erp.listeners.TcmScopeListener"/>
+        <listener class-name="com.erp.listeners.TcmReportListener"/>
+    </listeners>
+    <test name="State API and UI">
+        <classes>
+            <class name="com.erp.tests.functional.equipment.EquipmentStateApiTest"/>
+            <class name="com.erp.tests.ui.EquipmentStateUiTest"/>
+        </classes>
+    </test>
+</suite>

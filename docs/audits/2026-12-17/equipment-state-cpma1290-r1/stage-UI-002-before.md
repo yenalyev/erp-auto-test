@@ -1,0 +1,48 @@
+# TCM evidence
+
+```json
+{
+  "id": 1991,
+  "testId": "TC-EQS-UI-002",
+  "title": "UI колонки Локація: напрямок у дорозі та отримувач після приймання",
+  "description": "REQ-EQU-STATE/AC-04; src/test/java/com/erp/tests/ui/EquipmentStateUiTest.java#transitLocationShowsRouteThenRecipient. Погоджений контракт CPMA-1290. Java автоматизація запланована.",
+  "priority": "HIGH",
+  "severity": "MAJOR",
+  "status": "DRAFT",
+  "testType": "UI",
+  "preconditions": "ERP dev; ADMIN arrange; лише власні динамічні локації, служба та майно; tracked cleanup.",
+  "testData": null,
+  "expectedResult": "UI колонки Локація: напрямок у дорозі та отримувач після приймання",
+  "tags": null,
+  "author": "ai-mcp",
+  "jiraIssueKey": null,
+  "dependencies": null,
+  "automation": false,
+  "apiAutomationIds": [],
+  "uiAutomationIds": [],
+  "parameterized": false,
+  "executionStatus": "NOT_RUN",
+  "executionStatusSource": "AUTO",
+  "executionStatusAt": null,
+  "executionStatusComment": null,
+  "acceptanceCriterionId": 881,
+  "acId": "AC-04",
+  "featureDbId": 170,
+  "featureId": "REQ-EQU-STATE",
+  "featureTitle": "Стани майна служби — CPMA-1290",
+  "steps": [
+    {
+      "stepOrder": 1,
+      "actionText": "Створити ізольовані дані та виконати transitLocationShowsRouteThenRecipient",
+      "expectedText": "UI колонки Локація: напрямок у дорозі та отримувач після приймання"
+    },
+    {
+      "stepOrder": 2,
+      "actionText": "Повторно прочитати змінені сутності та контроль; виконати cleanup.",
+      "expectedText": "Контроль незмінний; cleanup підтверджено GET."
+    }
+  ],
+  "createdAt": "2026-12-17T14:53:45.148222",
+  "updatedAt": "2026-12-17T14:53:45.166757"
+}
+```

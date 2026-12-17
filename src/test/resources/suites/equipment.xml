@@ -21,6 +21,7 @@
             <class name="com.erp.tests.functional.equipment.EquipmentCommentApiTest"/>
             <class name="com.erp.tests.functional.equipment.EquipmentAssignmentHistoryApiTest"/>
             <class name="com.erp.tests.functional.equipment.EquipmentRestoreHistoryApiTest"/>
+            <class name="com.erp.tests.functional.equipment.EquipmentStateApiTest"/>
             <class name="com.erp.tests.functional.equipment.EquipmentSelectorContractTest"/>
             <class name="com.erp.tests.functional.equipment.EquipmentTerminologyApiTest"/>
             <class name="com.erp.tests.functional.equipment.EquipmentInventoryCreateTest"/>
@@ -54,6 +55,7 @@
             <class name="com.erp.tests.ui.EquipmentHistoryOnOperationsUiTest"/>
             <class name="com.erp.tests.ui.EquipmentUnitHistoryUiTest"/>
             <class name="com.erp.tests.ui.EquipmentRestoreHistoryUiTest"/>
+            <class name="com.erp.tests.ui.EquipmentStateUiTest"/>
         </classes>
     </test>
 </suite>

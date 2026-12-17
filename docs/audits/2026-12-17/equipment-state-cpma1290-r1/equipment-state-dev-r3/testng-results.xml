@@ -1,0 +1,225 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testng-results ignored="0" total="8" passed="8" failed="0" skipped="0">
+  <reporter-output>
+  </reporter-output>
+  <suite started-at="2026-12-17T17:07:47 EET" name="Equipment state" finished-at="2026-12-17T17:12:13 EET" duration-ms="266630">
+    <groups>
+    </groups>
+    <test started-at="2026-12-17T17:07:47 EET" name="State API and UI" finished-at="2026-12-17T17:12:13 EET" duration-ms="266630">
+      <class name="com.erp.tests.ui.EquipmentStateUiTest">
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.EquipmentStateUiTest@2c719bd4]" started-at="2026-12-17T17:10:47 EET" name="testSetup" finished-at="2026-12-17T17:10:47 EET" duration-ms="151" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method is-config="true" signature="baseTestClassSetup()[pri:0, instance:com.erp.tests.ui.EquipmentStateUiTest@2c719bd4]" started-at="2026-12-17T17:10:47 EET" name="baseTestClassSetup" finished-at="2026-12-17T17:10:47 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- baseTestClassSetup -->
+        <test-method is-config="true" signature="arrange()[pri:0, instance:com.erp.tests.ui.EquipmentStateUiTest@2c719bd4]" started-at="2026-12-17T17:10:47 EET" name="arrange" finished-at="2026-12-17T17:10:50 EET" duration-ms="3185" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- arrange -->
+        <test-method signature="stateLabelsAndFiltersPersist()[pri:0, instance:com.erp.tests.ui.EquipmentStateUiTest@2c719bd4]" started-at="2026-12-17T17:10:50 EET" name="stateLabelsAndFiltersPersist" finished-at="2026-12-17T17:11:23 EET" duration-ms="33000" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- stateLabelsAndFiltersPersist -->
+        <test-method is-config="true" signature="cleanup()[pri:0, instance:com.erp.tests.ui.EquipmentStateUiTest@2c719bd4]" started-at="2026-12-17T17:11:24 EET" name="cleanup" finished-at="2026-12-17T17:11:38 EET" duration-ms="14526" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanup -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.EquipmentStateUiTest@2c719bd4]" started-at="2026-12-17T17:11:38 EET" name="uiTestTeardown" finished-at="2026-12-17T17:11:38 EET" duration-ms="14" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.EquipmentStateUiTest@2c719bd4]" started-at="2026-12-17T17:11:38 EET" name="testTeardown" finished-at="2026-12-17T17:11:38 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.EquipmentStateUiTest@2c719bd4]" started-at="2026-12-17T17:11:38 EET" name="testSetup" finished-at="2026-12-17T17:11:38 EET" duration-ms="110" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method is-config="true" signature="arrange()[pri:0, instance:com.erp.tests.ui.EquipmentStateUiTest@2c719bd4]" started-at="2026-12-17T17:11:38 EET" name="arrange" finished-at="2026-12-17T17:11:41 EET" duration-ms="2682" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- arrange -->
+        <test-method signature="transitLocationShowsRouteThenRecipient()[pri:0, instance:com.erp.tests.ui.EquipmentStateUiTest@2c719bd4]" started-at="2026-12-17T17:11:41 EET" name="transitLocationShowsRouteThenRecipient" finished-at="2026-12-17T17:11:59 EET" duration-ms="17697" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- transitLocationShowsRouteThenRecipient -->
+        <test-method is-config="true" signature="cleanup()[pri:0, instance:com.erp.tests.ui.EquipmentStateUiTest@2c719bd4]" started-at="2026-12-17T17:12:00 EET" name="cleanup" finished-at="2026-12-17T17:12:13 EET" duration-ms="13266" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanup -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.EquipmentStateUiTest@2c719bd4]" started-at="2026-12-17T17:12:13 EET" name="uiTestTeardown" finished-at="2026-12-17T17:12:13 EET" duration-ms="7" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.EquipmentStateUiTest@2c719bd4]" started-at="2026-12-17T17:12:13 EET" name="testTeardown" finished-at="2026-12-17T17:12:13 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="classTeardown()[pri:0, instance:com.erp.tests.ui.EquipmentStateUiTest@2c719bd4]" started-at="2026-12-17T17:12:13 EET" name="classTeardown" finished-at="2026-12-17T17:12:13 EET" duration-ms="35" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- classTeardown -->
+      </class> <!-- com.erp.tests.ui.EquipmentStateUiTest -->
+      <class name="com.erp.tests.functional.equipment.EquipmentStateApiTest">
+        <test-method is-config="true" signature="globalSetup()[pri:0, instance:com.erp.tests.functional.equipment.EquipmentStateApiTest@77cb452c]" started-at="2026-12-17T17:07:37 EET" name="globalSetup" finished-at="2026-12-17T17:07:47 EET" duration-ms="9800" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- globalSetup -->
+        <test-method is-config="true" signature="baseTestClassSetup()[pri:0, instance:com.erp.tests.functional.equipment.EquipmentStateApiTest@77cb452c]" started-at="2026-12-17T17:07:47 EET" name="baseTestClassSetup" finished-at="2026-12-17T17:07:47 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- baseTestClassSetup -->
+        <test-method is-config="true" signature="setupFunctionalContext()[pri:0, instance:com.erp.tests.functional.equipment.EquipmentStateApiTest@77cb452c]" started-at="2026-12-17T17:07:47 EET" name="setupFunctionalContext" finished-at="2026-12-17T17:07:47 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- setupFunctionalContext -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.equipment.EquipmentStateApiTest@77cb452c]" started-at="2026-12-17T17:07:47 EET" name="testSetup" finished-at="2026-12-17T17:07:47 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method is-config="true" signature="arrange()[pri:0, instance:com.erp.tests.functional.equipment.EquipmentStateApiTest@77cb452c]" started-at="2026-12-17T17:07:47 EET" name="arrange" finished-at="2026-12-17T17:08:01 EET" duration-ms="14201" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- arrange -->
+        <test-method signature="anonymousCannotChangeState()[pri:0, instance:com.erp.tests.functional.equipment.EquipmentStateApiTest@77cb452c]" started-at="2026-12-17T17:08:01 EET" name="anonymousCannotChangeState" finished-at="2026-12-17T17:08:20 EET" duration-ms="18999" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- anonymousCannotChangeState -->
+        <test-method is-config="true" signature="cleanup()[pri:0, instance:com.erp.tests.functional.equipment.EquipmentStateApiTest@77cb452c]" started-at="2026-12-17T17:08:20 EET" name="cleanup" finished-at="2026-12-17T17:08:34 EET" duration-ms="13984" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanup -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.equipment.EquipmentStateApiTest@77cb452c]" started-at="2026-12-17T17:08:34 EET" name="testTeardown" finished-at="2026-12-17T17:08:34 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.equipment.EquipmentStateApiTest@77cb452c]" started-at="2026-12-17T17:08:34 EET" name="testSetup" finished-at="2026-12-17T17:08:34 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method is-config="true" signature="arrange()[pri:0, instance:com.erp.tests.functional.equipment.EquipmentStateApiTest@77cb452c]" started-at="2026-12-17T17:08:34 EET" name="arrange" finished-at="2026-12-17T17:08:37 EET" duration-ms="2738" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- arrange -->
+        <test-method signature="concurrentKitAndPartRepairStayUniform()[pri:0, instance:com.erp.tests.functional.equipment.EquipmentStateApiTest@77cb452c]" started-at="2026-12-17T17:08:37 EET" name="concurrentKitAndPartRepairStayUniform" finished-at="2026-12-17T17:08:45 EET" duration-ms="7899" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- concurrentKitAndPartRepairStayUniform -->
+        <test-method is-config="true" signature="cleanup()[pri:0, instance:com.erp.tests.functional.equipment.EquipmentStateApiTest@77cb452c]" started-at="2026-12-17T17:08:45 EET" name="cleanup" finished-at="2026-12-17T17:09:00 EET" duration-ms="14721" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanup -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.equipment.EquipmentStateApiTest@77cb452c]" started-at="2026-12-17T17:09:00 EET" name="testTeardown" finished-at="2026-12-17T17:09:00 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.equipment.EquipmentStateApiTest@77cb452c]" started-at="2026-12-17T17:09:00 EET" name="testSetup" finished-at="2026-12-17T17:09:00 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method is-config="true" signature="arrange()[pri:0, instance:com.erp.tests.functional.equipment.EquipmentStateApiTest@77cb452c]" started-at="2026-12-17T17:09:00 EET" name="arrange" finished-at="2026-12-17T17:09:02 EET" duration-ms="2689" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- arrange -->
+        <test-method signature="kitRepairRequiresTakingPartOut()[pri:0, instance:com.erp.tests.functional.equipment.EquipmentStateApiTest@77cb452c]" started-at="2026-12-17T17:09:02 EET" name="kitRepairRequiresTakingPartOut" finished-at="2026-12-17T17:09:13 EET" duration-ms="10990" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- kitRepairRequiresTakingPartOut -->
+        <test-method is-config="true" signature="cleanup()[pri:0, instance:com.erp.tests.functional.equipment.EquipmentStateApiTest@77cb452c]" started-at="2026-12-17T17:09:13 EET" name="cleanup" finished-at="2026-12-17T17:09:29 EET" duration-ms="16026" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanup -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.equipment.EquipmentStateApiTest@77cb452c]" started-at="2026-12-17T17:09:29 EET" name="testTeardown" finished-at="2026-12-17T17:09:29 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.equipment.EquipmentStateApiTest@77cb452c]" started-at="2026-12-17T17:09:29 EET" name="testSetup" finished-at="2026-12-17T17:09:29 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method is-config="true" signature="arrange()[pri:0, instance:com.erp.tests.functional.equipment.EquipmentStateApiTest@77cb452c]" started-at="2026-12-17T17:09:29 EET" name="arrange" finished-at="2026-12-17T17:09:32 EET" duration-ms="2609" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- arrange -->
+        <test-method signature="repairRetireAndRestoreKeepPlace(boolean)[pri:0, instance:com.erp.tests.functional.equipment.EquipmentStateApiTest@77cb452c]" started-at="2026-12-17T17:09:32 EET" name="repairRetireAndRestoreKeepPlace" data-provider="places" finished-at="2026-12-17T17:09:42 EET" duration-ms="10502" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[false]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- repairRetireAndRestoreKeepPlace -->
+        <test-method is-config="true" signature="cleanup()[pri:0, instance:com.erp.tests.functional.equipment.EquipmentStateApiTest@77cb452c]" started-at="2026-12-17T17:09:42 EET" name="cleanup" finished-at="2026-12-17T17:09:54 EET" duration-ms="11869" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanup -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.equipment.EquipmentStateApiTest@77cb452c]" started-at="2026-12-17T17:09:54 EET" name="testTeardown" finished-at="2026-12-17T17:09:54 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.equipment.EquipmentStateApiTest@77cb452c]" started-at="2026-12-17T17:09:54 EET" name="testSetup" finished-at="2026-12-17T17:09:54 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method is-config="true" signature="arrange()[pri:0, instance:com.erp.tests.functional.equipment.EquipmentStateApiTest@77cb452c]" started-at="2026-12-17T17:09:54 EET" name="arrange" finished-at="2026-12-17T17:09:57 EET" duration-ms="2368" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- arrange -->
+        <test-method signature="repairRetireAndRestoreKeepPlace(boolean)[pri:0, instance:com.erp.tests.functional.equipment.EquipmentStateApiTest@77cb452c]" started-at="2026-12-17T17:09:57 EET" name="repairRetireAndRestoreKeepPlace" data-provider="places" finished-at="2026-12-17T17:10:09 EET" duration-ms="12049" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[true]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- repairRetireAndRestoreKeepPlace -->
+        <test-method is-config="true" signature="cleanup()[pri:0, instance:com.erp.tests.functional.equipment.EquipmentStateApiTest@77cb452c]" started-at="2026-12-17T17:10:09 EET" name="cleanup" finished-at="2026-12-17T17:10:21 EET" duration-ms="12730" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanup -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.equipment.EquipmentStateApiTest@77cb452c]" started-at="2026-12-17T17:10:21 EET" name="testTeardown" finished-at="2026-12-17T17:10:21 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.equipment.EquipmentStateApiTest@77cb452c]" started-at="2026-12-17T17:10:21 EET" name="testSetup" finished-at="2026-12-17T17:10:21 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method is-config="true" signature="arrange()[pri:0, instance:com.erp.tests.functional.equipment.EquipmentStateApiTest@77cb452c]" started-at="2026-12-17T17:10:21 EET" name="arrange" finished-at="2026-12-17T17:10:24 EET" duration-ms="2359" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- arrange -->
+        <test-method signature="stockTransitReceiptAndIssuedFilters()[pri:0, instance:com.erp.tests.functional.equipment.EquipmentStateApiTest@77cb452c]" started-at="2026-12-17T17:10:24 EET" name="stockTransitReceiptAndIssuedFilters" finished-at="2026-12-17T17:10:33 EET" duration-ms="9604" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- stockTransitReceiptAndIssuedFilters -->
+        <test-method is-config="true" signature="cleanup()[pri:0, instance:com.erp.tests.functional.equipment.EquipmentStateApiTest@77cb452c]" started-at="2026-12-17T17:10:33 EET" name="cleanup" finished-at="2026-12-17T17:10:47 EET" duration-ms="13186" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanup -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.equipment.EquipmentStateApiTest@77cb452c]" started-at="2026-12-17T17:10:47 EET" name="testTeardown" finished-at="2026-12-17T17:10:47 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="classTeardown()[pri:0, instance:com.erp.tests.functional.equipment.EquipmentStateApiTest@77cb452c]" started-at="2026-12-17T17:10:47 EET" name="classTeardown" finished-at="2026-12-17T17:10:47 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- classTeardown -->
+        <test-method is-config="true" signature="globalTeardown()[pri:0, instance:com.erp.tests.functional.equipment.EquipmentStateApiTest@77cb452c]" started-at="2026-12-17T17:12:13 EET" name="globalTeardown" finished-at="2026-12-17T17:12:14 EET" duration-ms="288" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- globalTeardown -->
+      </class> <!-- com.erp.tests.functional.equipment.EquipmentStateApiTest -->
+    </test> <!-- State API and UI -->
+  </suite> <!-- Equipment state -->
+</testng-results>

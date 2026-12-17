@@ -32,6 +32,9 @@ public class RequestBodyFactory {
             new EnumMap<>(ApiEndpointDefinition.class);
 
     static {
+        register(ApiEndpointDefinition.EQUIPMENT_KIT_TAKE_OUT, context -> {
+            throw new IllegalStateException("Kit take-out requires explicit scenario-owned kit and part IDs");
+        });
         for (ApiEndpointDefinition endpoint : List.of(
                 ApiEndpointDefinition.EQUIPMENT_SERVICE_PREVIEW, ApiEndpointDefinition.EQUIPMENT_SERVICE_CREATE,
                 ApiEndpointDefinition.EQUIPMENT_SERVICE_DECIDE, ApiEndpointDefinition.EQUIPMENT_SERVICE_CANCEL,

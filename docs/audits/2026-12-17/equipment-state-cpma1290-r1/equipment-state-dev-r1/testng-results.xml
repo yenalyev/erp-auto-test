@@ -1,0 +1,369 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testng-results ignored="0" total="8" passed="5" failed="3" skipped="0">
+  <reporter-output>
+  </reporter-output>
+  <suite started-at="2026-12-17T17:00:13 EET" name="Equipment state" finished-at="2026-12-17T17:05:02 EET" duration-ms="289130">
+    <groups>
+    </groups>
+    <test started-at="2026-12-17T17:00:13 EET" name="State API and UI" finished-at="2026-12-17T17:05:02 EET" duration-ms="289130">
+      <class name="com.erp.tests.ui.EquipmentStateUiTest">
+        <test-method is-config="true" signature="baseTestClassSetup()[pri:0, instance:com.erp.tests.ui.EquipmentStateUiTest@2213639b]" started-at="2026-12-17T17:03:22 EET" name="baseTestClassSetup" finished-at="2026-12-17T17:03:22 EET" duration-ms="34" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- baseTestClassSetup -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.EquipmentStateUiTest@2213639b]" started-at="2026-12-17T17:03:22 EET" name="testSetup" finished-at="2026-12-17T17:03:23 EET" duration-ms="336" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method is-config="true" signature="arrange()[pri:0, instance:com.erp.tests.ui.EquipmentStateUiTest@2213639b]" started-at="2026-12-17T17:03:23 EET" name="arrange" finished-at="2026-12-17T17:03:27 EET" duration-ms="4385" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- arrange -->
+        <test-method signature="stateLabelsAndFiltersPersist()[pri:0, instance:com.erp.tests.ui.EquipmentStateUiTest@2213639b]" started-at="2026-12-17T17:03:27 EET" name="stateLabelsAndFiltersPersist" finished-at="2026-12-17T17:04:08 EET" duration-ms="41323" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- stateLabelsAndFiltersPersist -->
+        <test-method is-config="true" signature="cleanup()[pri:0, instance:com.erp.tests.ui.EquipmentStateUiTest@2213639b]" started-at="2026-12-17T17:04:10 EET" name="cleanup" finished-at="2026-12-17T17:04:26 EET" duration-ms="16198" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanup -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.EquipmentStateUiTest@2213639b]" started-at="2026-12-17T17:04:26 EET" name="uiTestTeardown" finished-at="2026-12-17T17:04:26 EET" duration-ms="19" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.EquipmentStateUiTest@2213639b]" started-at="2026-12-17T17:04:26 EET" name="testTeardown" finished-at="2026-12-17T17:04:26 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.EquipmentStateUiTest@2213639b]" started-at="2026-12-17T17:04:26 EET" name="testSetup" finished-at="2026-12-17T17:04:26 EET" duration-ms="182" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method is-config="true" signature="arrange()[pri:0, instance:com.erp.tests.ui.EquipmentStateUiTest@2213639b]" started-at="2026-12-17T17:04:26 EET" name="arrange" finished-at="2026-12-17T17:04:29 EET" duration-ms="2535" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- arrange -->
+        <test-method signature="transitLocationShowsRouteThenRecipient()[pri:0, instance:com.erp.tests.ui.EquipmentStateUiTest@2213639b]" started-at="2026-12-17T17:04:29 EET" name="transitLocationShowsRouteThenRecipient" finished-at="2026-12-17T17:04:47 EET" duration-ms="18831" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- transitLocationShowsRouteThenRecipient -->
+        <test-method is-config="true" signature="cleanup()[pri:0, instance:com.erp.tests.ui.EquipmentStateUiTest@2213639b]" started-at="2026-12-17T17:04:49 EET" name="cleanup" finished-at="2026-12-17T17:05:02 EET" duration-ms="13242" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanup -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.EquipmentStateUiTest@2213639b]" started-at="2026-12-17T17:05:02 EET" name="uiTestTeardown" finished-at="2026-12-17T17:05:02 EET" duration-ms="15" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.EquipmentStateUiTest@2213639b]" started-at="2026-12-17T17:05:02 EET" name="testTeardown" finished-at="2026-12-17T17:05:02 EET" duration-ms="3" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="classTeardown()[pri:0, instance:com.erp.tests.ui.EquipmentStateUiTest@2213639b]" started-at="2026-12-17T17:05:02 EET" name="classTeardown" finished-at="2026-12-17T17:05:02 EET" duration-ms="45" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- classTeardown -->
+      </class> <!-- com.erp.tests.ui.EquipmentStateUiTest -->
+      <class name="com.erp.tests.functional.equipment.EquipmentStateApiTest">
+        <test-method is-config="true" signature="globalSetup()[pri:0, instance:com.erp.tests.functional.equipment.EquipmentStateApiTest@411cd156]" started-at="2026-12-17T16:59:57 EET" name="globalSetup" finished-at="2026-12-17T17:00:13 EET" duration-ms="15885" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- globalSetup -->
+        <test-method is-config="true" signature="baseTestClassSetup()[pri:0, instance:com.erp.tests.functional.equipment.EquipmentStateApiTest@411cd156]" started-at="2026-12-17T17:00:13 EET" name="baseTestClassSetup" finished-at="2026-12-17T17:00:13 EET" duration-ms="10" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- baseTestClassSetup -->
+        <test-method is-config="true" signature="setupFunctionalContext()[pri:0, instance:com.erp.tests.functional.equipment.EquipmentStateApiTest@411cd156]" started-at="2026-12-17T17:00:13 EET" name="setupFunctionalContext" finished-at="2026-12-17T17:00:13 EET" duration-ms="14" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- setupFunctionalContext -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.equipment.EquipmentStateApiTest@411cd156]" started-at="2026-12-17T17:00:13 EET" name="testSetup" finished-at="2026-12-17T17:00:13 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method is-config="true" signature="arrange()[pri:0, instance:com.erp.tests.functional.equipment.EquipmentStateApiTest@411cd156]" started-at="2026-12-17T17:00:14 EET" name="arrange" finished-at="2026-12-17T17:00:38 EET" duration-ms="24394" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- arrange -->
+        <test-method signature="anonymousCannotChangeState()[pri:0, instance:com.erp.tests.functional.equipment.EquipmentStateApiTest@411cd156]" started-at="2026-12-17T17:00:38 EET" name="anonymousCannotChangeState" finished-at="2026-12-17T17:01:10 EET" duration-ms="32021" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- anonymousCannotChangeState -->
+        <test-method is-config="true" signature="cleanup()[pri:0, instance:com.erp.tests.functional.equipment.EquipmentStateApiTest@411cd156]" started-at="2026-12-17T17:01:10 EET" name="cleanup" finished-at="2026-12-17T17:01:26 EET" duration-ms="16076" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanup -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.equipment.EquipmentStateApiTest@411cd156]" started-at="2026-12-17T17:01:26 EET" name="testTeardown" finished-at="2026-12-17T17:01:26 EET" duration-ms="3" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.equipment.EquipmentStateApiTest@411cd156]" started-at="2026-12-17T17:01:26 EET" name="testSetup" finished-at="2026-12-17T17:01:26 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method is-config="true" signature="arrange()[pri:0, instance:com.erp.tests.functional.equipment.EquipmentStateApiTest@411cd156]" started-at="2026-12-17T17:01:26 EET" name="arrange" finished-at="2026-12-17T17:01:29 EET" duration-ms="2404" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- arrange -->
+        <test-method signature="concurrentKitAndPartRepairStayUniform()[pri:0, instance:com.erp.tests.functional.equipment.EquipmentStateApiTest@411cd156]" started-at="2026-12-17T17:01:29 EET" name="concurrentKitAndPartRepairStayUniform" finished-at="2026-12-17T17:01:34 EET" duration-ms="5420" status="FAIL">
+          <exception class="org.opentest4j.AssertionFailedError">
+            <message>
+              <![CDATA[[{"errors":[{"field":"provider","messages":["Вкажіть джерело постачання"]}]}] 
+expected: 201
+ but was: 400]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[org.opentest4j.AssertionFailedError: [{"errors":[{"field":"provider","messages":["Вкажіть джерело постачання"]}]}] 
+expected: 201
+ but was: 400
+at com.erp.fixtures.EquipmentStateFixture.kit(EquipmentStateFixture.java:54)
+at com.erp.tests.functional.equipment.EquipmentStateApiTest.concurrentKitAndPartRepairStayUniform(EquipmentStateApiTest.java:75)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:686)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
+at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
+at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:992)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)
+at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)
+at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+at org.testng.TestRunner.privateRun(TestRunner.java:739)
+at org.testng.TestRunner.run(TestRunner.java:614)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+at org.testng.TestNG.runSuites(TestNG.java:1112)
+at org.testng.TestNG.run(TestNG.java:1079)
+at org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:308)
+at org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:71)
+at org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:113)
+at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+]]>
+            </full-stacktrace>
+          </exception> <!-- org.opentest4j.AssertionFailedError -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- concurrentKitAndPartRepairStayUniform -->
+        <test-method is-config="true" signature="cleanup()[pri:0, instance:com.erp.tests.functional.equipment.EquipmentStateApiTest@411cd156]" started-at="2026-12-17T17:01:34 EET" name="cleanup" finished-at="2026-12-17T17:01:48 EET" duration-ms="13613" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanup -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.equipment.EquipmentStateApiTest@411cd156]" started-at="2026-12-17T17:01:48 EET" name="testTeardown" finished-at="2026-12-17T17:01:48 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.equipment.EquipmentStateApiTest@411cd156]" started-at="2026-12-17T17:01:48 EET" name="testSetup" finished-at="2026-12-17T17:01:48 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method is-config="true" signature="arrange()[pri:0, instance:com.erp.tests.functional.equipment.EquipmentStateApiTest@411cd156]" started-at="2026-12-17T17:01:48 EET" name="arrange" finished-at="2026-12-17T17:01:50 EET" duration-ms="2741" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- arrange -->
+        <test-method signature="kitRepairRequiresTakingPartOut()[pri:0, instance:com.erp.tests.functional.equipment.EquipmentStateApiTest@411cd156]" started-at="2026-12-17T17:01:50 EET" name="kitRepairRequiresTakingPartOut" finished-at="2026-12-17T17:01:55 EET" duration-ms="4750" status="FAIL">
+          <exception class="org.opentest4j.AssertionFailedError">
+            <message>
+              <![CDATA[[{"errors":[{"field":"provider","messages":["Вкажіть джерело постачання"]}]}] 
+expected: 201
+ but was: 400]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[org.opentest4j.AssertionFailedError: [{"errors":[{"field":"provider","messages":["Вкажіть джерело постачання"]}]}] 
+expected: 201
+ but was: 400
+at com.erp.fixtures.EquipmentStateFixture.kit(EquipmentStateFixture.java:54)
+at com.erp.tests.functional.equipment.EquipmentStateApiTest.kitRepairRequiresTakingPartOut(EquipmentStateApiTest.java:52)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:686)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
+at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
+at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:992)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)
+at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)
+at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+at org.testng.TestRunner.privateRun(TestRunner.java:739)
+at org.testng.TestRunner.run(TestRunner.java:614)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+at org.testng.TestNG.runSuites(TestNG.java:1112)
+at org.testng.TestNG.run(TestNG.java:1079)
+at org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:308)
+at org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:71)
+at org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:113)
+at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+]]>
+            </full-stacktrace>
+          </exception> <!-- org.opentest4j.AssertionFailedError -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- kitRepairRequiresTakingPartOut -->
+        <test-method is-config="true" signature="cleanup()[pri:0, instance:com.erp.tests.functional.equipment.EquipmentStateApiTest@411cd156]" started-at="2026-12-17T17:01:55 EET" name="cleanup" finished-at="2026-12-17T17:02:10 EET" duration-ms="14528" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanup -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.equipment.EquipmentStateApiTest@411cd156]" started-at="2026-12-17T17:02:10 EET" name="testTeardown" finished-at="2026-12-17T17:02:10 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.equipment.EquipmentStateApiTest@411cd156]" started-at="2026-12-17T17:02:10 EET" name="testSetup" finished-at="2026-12-17T17:02:10 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method is-config="true" signature="arrange()[pri:0, instance:com.erp.tests.functional.equipment.EquipmentStateApiTest@411cd156]" started-at="2026-12-17T17:02:10 EET" name="arrange" finished-at="2026-12-17T17:02:12 EET" duration-ms="2299" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- arrange -->
+        <test-method signature="repairRetireAndRestoreKeepPlace(boolean)[pri:0, instance:com.erp.tests.functional.equipment.EquipmentStateApiTest@411cd156]" started-at="2026-12-17T17:02:12 EET" name="repairRetireAndRestoreKeepPlace" data-provider="places" finished-at="2026-12-17T17:02:23 EET" duration-ms="10762" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[false]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- repairRetireAndRestoreKeepPlace -->
+        <test-method is-config="true" signature="cleanup()[pri:0, instance:com.erp.tests.functional.equipment.EquipmentStateApiTest@411cd156]" started-at="2026-12-17T17:02:23 EET" name="cleanup" finished-at="2026-12-17T17:02:36 EET" duration-ms="13057" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanup -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.equipment.EquipmentStateApiTest@411cd156]" started-at="2026-12-17T17:02:36 EET" name="testTeardown" finished-at="2026-12-17T17:02:36 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.equipment.EquipmentStateApiTest@411cd156]" started-at="2026-12-17T17:02:36 EET" name="testSetup" finished-at="2026-12-17T17:02:36 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method is-config="true" signature="arrange()[pri:0, instance:com.erp.tests.functional.equipment.EquipmentStateApiTest@411cd156]" started-at="2026-12-17T17:02:36 EET" name="arrange" finished-at="2026-12-17T17:02:38 EET" duration-ms="2253" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- arrange -->
+        <test-method signature="repairRetireAndRestoreKeepPlace(boolean)[pri:0, instance:com.erp.tests.functional.equipment.EquipmentStateApiTest@411cd156]" started-at="2026-12-17T17:02:38 EET" name="repairRetireAndRestoreKeepPlace" data-provider="places" finished-at="2026-12-17T17:02:50 EET" duration-ms="11950" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[true]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- repairRetireAndRestoreKeepPlace -->
+        <test-method is-config="true" signature="cleanup()[pri:0, instance:com.erp.tests.functional.equipment.EquipmentStateApiTest@411cd156]" started-at="2026-12-17T17:02:50 EET" name="cleanup" finished-at="2026-12-17T17:03:02 EET" duration-ms="11803" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanup -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.equipment.EquipmentStateApiTest@411cd156]" started-at="2026-12-17T17:03:02 EET" name="testTeardown" finished-at="2026-12-17T17:03:02 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.equipment.EquipmentStateApiTest@411cd156]" started-at="2026-12-17T17:03:02 EET" name="testSetup" finished-at="2026-12-17T17:03:02 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method is-config="true" signature="arrange()[pri:0, instance:com.erp.tests.functional.equipment.EquipmentStateApiTest@411cd156]" started-at="2026-12-17T17:03:02 EET" name="arrange" finished-at="2026-12-17T17:03:04 EET" duration-ms="2230" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- arrange -->
+        <test-method signature="stockTransitReceiptAndIssuedFilters()[pri:0, instance:com.erp.tests.functional.equipment.EquipmentStateApiTest@411cd156]" started-at="2026-12-17T17:03:04 EET" name="stockTransitReceiptAndIssuedFilters" finished-at="2026-12-17T17:03:09 EET" duration-ms="4549" status="FAIL">
+          <exception class="org.opentest4j.AssertionFailedError">
+            <message>
+              <![CDATA[
+Expecting actual:
+  []
+to contain exactly (and in same order):
+  [4328L]
+but could not find the following elements:
+  [4328L]
+]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[org.opentest4j.AssertionFailedError: 
+Expecting actual:
+  []
+to contain exactly (and in same order):
+  [4328L]
+but could not find the following elements:
+  [4328L]
+
+at com.erp.tests.functional.equipment.EquipmentStateApiTest.stockTransitReceiptAndIssuedFilters(EquipmentStateApiTest.java:26)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:686)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
+at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
+at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:992)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)
+at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)
+at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+at org.testng.TestRunner.privateRun(TestRunner.java:739)
+at org.testng.TestRunner.run(TestRunner.java:614)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+at org.testng.TestNG.runSuites(TestNG.java:1112)
+at org.testng.TestNG.run(TestNG.java:1079)
+at org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:308)
+at org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:71)
+at org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:113)
+at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+]]>
+            </full-stacktrace>
+          </exception> <!-- org.opentest4j.AssertionFailedError -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- stockTransitReceiptAndIssuedFilters -->
+        <test-method is-config="true" signature="cleanup()[pri:0, instance:com.erp.tests.functional.equipment.EquipmentStateApiTest@411cd156]" started-at="2026-12-17T17:03:09 EET" name="cleanup" finished-at="2026-12-17T17:03:22 EET" duration-ms="13677" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanup -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.equipment.EquipmentStateApiTest@411cd156]" started-at="2026-12-17T17:03:22 EET" name="testTeardown" finished-at="2026-12-17T17:03:22 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="classTeardown()[pri:0, instance:com.erp.tests.functional.equipment.EquipmentStateApiTest@411cd156]" started-at="2026-12-17T17:03:22 EET" name="classTeardown" finished-at="2026-12-17T17:03:22 EET" duration-ms="18" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- classTeardown -->
+        <test-method is-config="true" signature="globalTeardown()[pri:0, instance:com.erp.tests.functional.equipment.EquipmentStateApiTest@411cd156]" started-at="2026-12-17T17:05:02 EET" name="globalTeardown" finished-at="2026-12-17T17:05:03 EET" duration-ms="543" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- globalTeardown -->
+      </class> <!-- com.erp.tests.functional.equipment.EquipmentStateApiTest -->
+    </test> <!-- State API and UI -->
+  </suite> <!-- Equipment state -->
+</testng-results>

@@ -295,6 +295,7 @@
             <class name="com.erp.tests.functional.equipment.EquipmentAssignmentHistoryApiTest"/>
             <class name="com.erp.tests.functional.equipment.EquipmentAssignmentMigrationTest"/>
             <class name="com.erp.tests.functional.equipment.EquipmentRestoreHistoryApiTest"/>
+            <class name="com.erp.tests.functional.equipment.EquipmentStateApiTest"/>
             <class name="com.erp.tests.functional.alert.AlertCrudApiTest"/>
             <class name="com.erp.tests.functional.alert.AlertOwnerSaveApiTest"/>
             <class name="com.erp.tests.functional.alert.AlertStockHighlightApiTest"/>
@@ -510,6 +511,7 @@
             <class name="com.erp.tests.ui.EquipmentUnitHistoryUiTest"/>
             <class name="com.erp.tests.ui.EquipmentAssignmentHistoryUiTest"/>
             <class name="com.erp.tests.ui.EquipmentRestoreHistoryUiTest"/>
+            <class name="com.erp.tests.ui.EquipmentStateUiTest"/>
         </classes>
     </test>
 

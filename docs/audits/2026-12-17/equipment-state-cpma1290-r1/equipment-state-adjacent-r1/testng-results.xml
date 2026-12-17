@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testng-results ignored="0" total="4" passed="4" failed="0" skipped="0">
+  <reporter-output>
+  </reporter-output>
+  <suite started-at="2026-12-17T17:01:37 EET" name="Surefire suite" finished-at="2026-12-17T17:03:50 EET" duration-ms="133384">
+    <groups>
+    </groups>
+    <test started-at="2026-12-17T17:01:37 EET" name="Surefire test" finished-at="2026-12-17T17:03:50 EET" duration-ms="133384">
+      <class name="com.erp.tests.functional.equipment.KitReceiptApiTest">
+        <test-method is-config="true" signature="baseTestClassSetup()[pri:0, instance:com.erp.tests.functional.equipment.KitReceiptApiTest@6fc0bbc6]" started-at="2026-12-17T17:02:58 EET" name="baseTestClassSetup" finished-at="2026-12-17T17:02:58 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- baseTestClassSetup -->
+        <test-method is-config="true" signature="setupFunctionalContext()[pri:0, instance:com.erp.tests.functional.equipment.KitReceiptApiTest@6fc0bbc6]" started-at="2026-12-17T17:02:58 EET" name="setupFunctionalContext" finished-at="2026-12-17T17:02:58 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- setupFunctionalContext -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.equipment.KitReceiptApiTest@6fc0bbc6]" started-at="2026-12-17T17:02:58 EET" name="testSetup" finished-at="2026-12-17T17:02:58 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method is-config="true" signature="arrange()[pri:0, instance:com.erp.tests.functional.equipment.KitReceiptApiTest@6fc0bbc6]" started-at="2026-12-17T17:02:58 EET" name="arrange" finished-at="2026-12-17T17:03:04 EET" duration-ms="6562" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- arrange -->
+        <test-method signature="receivesIndependentKitsAndAssignsEveryPart()[pri:0, instance:com.erp.tests.functional.equipment.KitReceiptApiTest@6fc0bbc6]" started-at="2026-12-17T17:03:04 EET" name="receivesIndependentKitsAndAssignsEveryPart" finished-at="2026-12-17T17:03:14 EET" duration-ms="9719" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- receivesIndependentKitsAndAssignsEveryPart -->
+        <test-method is-config="true" signature="cleanup()[pri:0, instance:com.erp.tests.functional.equipment.KitReceiptApiTest@6fc0bbc6]" started-at="2026-12-17T17:03:14 EET" name="cleanup" finished-at="2026-12-17T17:03:50 EET" duration-ms="36122" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanup -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.equipment.KitReceiptApiTest@6fc0bbc6]" started-at="2026-12-17T17:03:50 EET" name="testTeardown" finished-at="2026-12-17T17:03:50 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="classTeardown()[pri:0, instance:com.erp.tests.functional.equipment.KitReceiptApiTest@6fc0bbc6]" started-at="2026-12-17T17:03:50 EET" name="classTeardown" finished-at="2026-12-17T17:03:50 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- classTeardown -->
+      </class> <!-- com.erp.tests.functional.equipment.KitReceiptApiTest -->
+      <class name="com.erp.tests.functional.equipment.EquipmentRestoreHistoryApiTest">
+        <test-method is-config="true" signature="globalSetup()[pri:0, instance:com.erp.tests.functional.equipment.EquipmentRestoreHistoryApiTest@17e0933c]" started-at="2026-12-17T17:01:18 EET" name="globalSetup" finished-at="2026-12-17T17:01:37 EET" duration-ms="18985" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- globalSetup -->
+        <test-method is-config="true" signature="baseTestClassSetup()[pri:0, instance:com.erp.tests.functional.equipment.EquipmentRestoreHistoryApiTest@17e0933c]" started-at="2026-12-17T17:01:37 EET" name="baseTestClassSetup" finished-at="2026-12-17T17:01:37 EET" duration-ms="8" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- baseTestClassSetup -->
+        <test-method is-config="true" signature="setupFunctionalContext()[pri:0, instance:com.erp.tests.functional.equipment.EquipmentRestoreHistoryApiTest@17e0933c]" started-at="2026-12-17T17:01:37 EET" name="setupFunctionalContext" finished-at="2026-12-17T17:01:37 EET" duration-ms="21" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- setupFunctionalContext -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.equipment.EquipmentRestoreHistoryApiTest@17e0933c]" started-at="2026-12-17T17:01:37 EET" name="testSetup" finished-at="2026-12-17T17:01:37 EET" duration-ms="3" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method is-config="true" signature="prepareRestore()[pri:0, instance:com.erp.tests.functional.equipment.EquipmentRestoreHistoryApiTest@17e0933c]" started-at="2026-12-17T17:01:37 EET" name="prepareRestore" finished-at="2026-12-17T17:01:58 EET" duration-ms="21050" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- prepareRestore -->
+        <test-method signature="anonymousRestoreCannotMutate()[pri:0, instance:com.erp.tests.functional.equipment.EquipmentRestoreHistoryApiTest@17e0933c]" started-at="2026-12-17T17:01:58 EET" name="anonymousRestoreCannotMutate" finished-at="2026-12-17T17:02:10 EET" duration-ms="11531" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- anonymousRestoreCannotMutate -->
+        <test-method is-config="true" signature="cleanupRestore()[pri:0, instance:com.erp.tests.functional.equipment.EquipmentRestoreHistoryApiTest@17e0933c]" started-at="2026-12-17T17:02:10 EET" name="cleanupRestore" finished-at="2026-12-17T17:02:17 EET" duration-ms="6744" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupRestore -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.equipment.EquipmentRestoreHistoryApiTest@17e0933c]" started-at="2026-12-17T17:02:17 EET" name="testTeardown" finished-at="2026-12-17T17:02:17 EET" duration-ms="9" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="prepareRestore()[pri:0, instance:com.erp.tests.functional.equipment.EquipmentRestoreHistoryApiTest@17e0933c]" started-at="2026-12-17T17:02:17 EET" name="prepareRestore" finished-at="2026-12-17T17:02:19 EET" duration-ms="2544" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- prepareRestore -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.equipment.EquipmentRestoreHistoryApiTest@17e0933c]" started-at="2026-12-17T17:02:17 EET" name="testSetup" finished-at="2026-12-17T17:02:17 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="restorePersistsInBothHistories(java.lang.String)[pri:0, instance:com.erp.tests.functional.equipment.EquipmentRestoreHistoryApiTest@17e0933c]" started-at="2026-12-17T17:02:19 EET" name="restorePersistsInBothHistories" data-provider="comments" finished-at="2026-12-17T17:02:27 EET" duration-ms="7811" status="PASS">
+          <params>
+            <param index="0">
+              <value is-null="true"/>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- restorePersistsInBothHistories -->
+        <test-method is-config="true" signature="cleanupRestore()[pri:0, instance:com.erp.tests.functional.equipment.EquipmentRestoreHistoryApiTest@17e0933c]" started-at="2026-12-17T17:02:27 EET" name="cleanupRestore" finished-at="2026-12-17T17:02:37 EET" duration-ms="9831" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupRestore -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.equipment.EquipmentRestoreHistoryApiTest@17e0933c]" started-at="2026-12-17T17:02:37 EET" name="testTeardown" finished-at="2026-12-17T17:02:37 EET" duration-ms="3" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.equipment.EquipmentRestoreHistoryApiTest@17e0933c]" started-at="2026-12-17T17:02:37 EET" name="testSetup" finished-at="2026-12-17T17:02:37 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method is-config="true" signature="prepareRestore()[pri:0, instance:com.erp.tests.functional.equipment.EquipmentRestoreHistoryApiTest@17e0933c]" started-at="2026-12-17T17:02:37 EET" name="prepareRestore" finished-at="2026-12-17T17:02:39 EET" duration-ms="2117" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- prepareRestore -->
+        <test-method signature="restorePersistsInBothHistories(java.lang.String)[pri:0, instance:com.erp.tests.functional.equipment.EquipmentRestoreHistoryApiTest@17e0933c]" started-at="2026-12-17T17:02:39 EET" name="restorePersistsInBothHistories" data-provider="comments" finished-at="2026-12-17T17:02:47 EET" duration-ms="7618" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[Повернено №7 — придатне
+Перевірено ✓]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- restorePersistsInBothHistories -->
+        <test-method is-config="true" signature="cleanupRestore()[pri:0, instance:com.erp.tests.functional.equipment.EquipmentRestoreHistoryApiTest@17e0933c]" started-at="2026-12-17T17:02:47 EET" name="cleanupRestore" finished-at="2026-12-17T17:02:58 EET" duration-ms="10789" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupRestore -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.equipment.EquipmentRestoreHistoryApiTest@17e0933c]" started-at="2026-12-17T17:02:58 EET" name="testTeardown" finished-at="2026-12-17T17:02:58 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="classTeardown()[pri:0, instance:com.erp.tests.functional.equipment.EquipmentRestoreHistoryApiTest@17e0933c]" started-at="2026-12-17T17:02:58 EET" name="classTeardown" finished-at="2026-12-17T17:02:58 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- classTeardown -->
+        <test-method is-config="true" signature="globalTeardown()[pri:0, instance:com.erp.tests.functional.equipment.EquipmentRestoreHistoryApiTest@17e0933c]" started-at="2026-12-17T17:03:50 EET" name="globalTeardown" finished-at="2026-12-17T17:03:50 EET" duration-ms="307" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- globalTeardown -->
+      </class> <!-- com.erp.tests.functional.equipment.EquipmentRestoreHistoryApiTest -->
+    </test> <!-- Surefire test -->
+  </suite> <!-- Surefire suite -->
+</testng-results>
